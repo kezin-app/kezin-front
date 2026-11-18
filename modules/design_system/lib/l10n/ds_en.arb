@@ -1,0 +1,10 @@
+{
+  "@@locale": "en",
+  "countryDialCodeOption": "{dialCode} ({countryCode})",
+  "@countryDialCodeOption": {
+    "placeholders": {
+      "dialCode": { "type": "String" },
+      "countryCode": { "type": "String" }
+    }
+  }
+}
