@@ -1,7 +1,7 @@
 import 'package:client_app/src/common/presentation/widgets/nav_bar_entry.dart';
 import 'package:client_app/src/common/presentation/widgets/nav_bar_item.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class NavBar extends StatefulWidget {
   const NavBar({
@@ -113,35 +113,36 @@ class _NavBarState extends State<NavBar> {
                 child: Stack(
                   children: [
                     if (widget.isSliding)
-                      (_dragLeft != null)
-                          ? Positioned(
-                              left: isRtl ? null : indicatorLeft,
-                              right: isRtl ? indicatorRight : null,
-                              top: 0,
-                              bottom: 0,
-                              child: Container(
-                                width: widget.itemWidth,
-                                decoration: BoxDecoration(
-                                  color: sliderColor,
-                                  borderRadius: BorderRadius.circular(40),
-                                ),
-                              ),
-                            )
-                          : AnimatedPositioned(
-                              duration: const Duration(milliseconds: 200),
-                              curve: Curves.easeOutCubic,
-                              left: isRtl ? null : indicatorLeft,
-                              right: isRtl ? indicatorRight : null,
-                              top: 0,
-                              bottom: 0,
-                              child: Container(
-                                width: widget.itemWidth,
-                                decoration: BoxDecoration(
-                                  color: sliderColor,
-                                  borderRadius: BorderRadius.circular(40),
-                                ),
-                              ),
+                      if (_dragLeft != null)
+                        Positioned(
+                          left: isRtl ? null : indicatorLeft,
+                          right: isRtl ? indicatorRight : null,
+                          top: 0,
+                          bottom: 0,
+                          child: Container(
+                            width: widget.itemWidth,
+                            decoration: BoxDecoration(
+                              color: sliderColor,
+                              borderRadius: BorderRadius.circular(40),
                             ),
+                          ),
+                        )
+                      else
+                        AnimatedPositioned(
+                          duration: const Duration(milliseconds: 200),
+                          curve: Curves.easeOutCubic,
+                          left: isRtl ? null : indicatorLeft,
+                          right: isRtl ? indicatorRight : null,
+                          top: 0,
+                          bottom: 0,
+                          child: Container(
+                            width: widget.itemWidth,
+                            decoration: BoxDecoration(
+                              color: sliderColor,
+                              borderRadius: BorderRadius.circular(40),
+                            ),
+                          ),
+                        ),
                     Row(
                       spacing: spacing,
                       mainAxisSize: MainAxisSize.min,

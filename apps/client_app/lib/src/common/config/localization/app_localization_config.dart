@@ -3,8 +3,7 @@ import 'package:client_auth/gen/l10n/client_auth_localizations.dart';
 import 'package:client_preferences/client_preferences.dart';
 import 'package:client_profile/gen/l10n/client_profile_localizations.dart';
 import 'package:design_system/gen/l10n/design_system_localizations.dart';
-import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 final class AppLocalizationConfig {
@@ -15,9 +14,7 @@ final class AppLocalizationConfig {
 
   static const List<LocalizationsDelegate<dynamic>> appLocalizationsDelegates =
       [
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
         ClientAuthLocalizations.delegate,
         ClientProfileLocalizations.delegate,
         ClientPreferencesLocalizations.delegate,

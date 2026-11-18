@@ -3,8 +3,8 @@ import 'package:client_auth/src/common/presentation/extensions/client_auth_conte
 import 'package:client_auth/src/features/auth/presentation/blocs/auth/auth_bloc.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 @RoutePage()

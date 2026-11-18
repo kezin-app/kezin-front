@@ -2,7 +2,7 @@ import 'package:design_system/gen/fonts.gen.dart';
 import 'package:design_system/src/theme/design_semantic_colors.dart';
 import 'package:design_system/src/theme/design_typography.dart';
 import 'package:design_system/src/tokens/design_tokens.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class DesignTheme {
   const DesignTheme._();

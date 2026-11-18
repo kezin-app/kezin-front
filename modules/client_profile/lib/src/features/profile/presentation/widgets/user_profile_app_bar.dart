@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:client_profile/src/common/presentation/extensions/client_profile_context_x.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 class UserProfileAppBar extends StatelessWidget {

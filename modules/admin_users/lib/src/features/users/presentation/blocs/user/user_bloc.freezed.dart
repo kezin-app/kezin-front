@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'user_bloc.dart';
@@ -9,6 +9,7 @@ part of 'user_bloc.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $UserEventCopyWith<UserEvent> get copyWith => _$UserEventCopyWithImpl<UserEvent>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserEvent&&(identical(other.userId, userId) || other.userId == userId));
+  final _this = this as UserEvent;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserEvent&&(identical(other.userId, _this.userId) || other.userId == _this.userId));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,userId);
+int get hashCode {
+  final _this = this as UserEvent;
+  return Object.hash(runtimeType,_this.userId);
+}
 
 @override
 String toString() {
-  return 'UserEvent(userId: $userId)';
+  final _this = this as UserEvent;
+  return 'UserEvent(userId: ${_this.userId})';
 }
 
 
@@ -92,16 +98,18 @@ _$StartedCopyWith<_Started> get copyWith => __$StartedCopyWithImpl<_Started>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Started&&(identical(other.userId, userId) || other.userId == userId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Started&&(identical(other.userId, userId) || other.userId == userId));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,userId);
+int get hashCode {
+    return Object.hash(runtimeType,userId);
+}
 
 @override
 String toString() {
-  return 'UserEvent.started(userId: $userId)';
+    return 'UserEvent.started(userId: $userId)';
 }
 
 
@@ -158,16 +166,18 @@ _$DeletionApprovedCopyWith<_DeletionApproved> get copyWith => __$DeletionApprove
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DeletionApproved&&(identical(other.userId, userId) || other.userId == userId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DeletionApproved&&(identical(other.userId, userId) || other.userId == userId));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,userId);
+int get hashCode {
+    return Object.hash(runtimeType,userId);
+}
 
 @override
 String toString() {
-  return 'UserEvent.deletionApproved(userId: $userId)';
+    return 'UserEvent.deletionApproved(userId: $userId)';
 }
 
 
@@ -224,16 +234,18 @@ _$BlockedCopyWith<_Blocked> get copyWith => __$BlockedCopyWithImpl<_Blocked>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Blocked&&(identical(other.userId, userId) || other.userId == userId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Blocked&&(identical(other.userId, userId) || other.userId == userId));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,userId);
+int get hashCode {
+    return Object.hash(runtimeType,userId);
+}
 
 @override
 String toString() {
-  return 'UserEvent.blocked(userId: $userId)';
+    return 'UserEvent.blocked(userId: $userId)';
 }
 
 
@@ -290,16 +302,18 @@ _$UnblockedCopyWith<_Unblocked> get copyWith => __$UnblockedCopyWithImpl<_Unbloc
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Unblocked&&(identical(other.userId, userId) || other.userId == userId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Unblocked&&(identical(other.userId, userId) || other.userId == userId));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,userId);
+int get hashCode {
+    return Object.hash(runtimeType,userId);
+}
 
 @override
 String toString() {
-  return 'UserEvent.unblocked(userId: $userId)';
+    return 'UserEvent.unblocked(userId: $userId)';
 }
 
 
@@ -351,16 +365,21 @@ $UserStateCopyWith<UserState> get copyWith => _$UserStateCopyWithImpl<UserState>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserState&&(identical(other.user, user) || other.user == user)&&(identical(other.profile, profile) || other.profile == profile)&&(identical(other.status, status) || other.status == status)&&(identical(other.actionStatus, actionStatus) || other.actionStatus == actionStatus));
+  final _this = this as UserState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserState&&(identical(other.user, _this.user) || other.user == _this.user)&&(identical(other.profile, _this.profile) || other.profile == _this.profile)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.actionStatus, _this.actionStatus) || other.actionStatus == _this.actionStatus));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,user,profile,status,actionStatus);
+int get hashCode {
+  final _this = this as UserState;
+  return Object.hash(runtimeType,_this.user,_this.profile,_this.status,_this.actionStatus);
+}
 
 @override
 String toString() {
-  return 'UserState(user: $user, profile: $profile, status: $status, actionStatus: $actionStatus)';
+  final _this = this as UserState;
+  return 'UserState(user: ${_this.user}, profile: ${_this.profile}, status: ${_this.status}, actionStatus: ${_this.actionStatus})';
 }
 
 
@@ -389,7 +408,7 @@ class _$UserStateCopyWithImpl<$Res>
 /// Create a copy of UserState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? user = freezed,Object? profile = freezed,Object? status = null,Object? actionStatus = null,}) {
-  return _then(_self.copyWith(
+  return _then(UserState(
 user: freezed == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
 as User?,profile: freezed == profile ? _self.profile : profile // ignore: cast_nullable_to_non_nullable
 as UserProfile?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
@@ -442,16 +461,18 @@ _$UserStateCopyWith<_UserState> get copyWith => __$UserStateCopyWithImpl<_UserSt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserState&&(identical(other.user, user) || other.user == user)&&(identical(other.profile, profile) || other.profile == profile)&&(identical(other.status, status) || other.status == status)&&(identical(other.actionStatus, actionStatus) || other.actionStatus == actionStatus));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserState&&(identical(other.user, user) || other.user == user)&&(identical(other.profile, profile) || other.profile == profile)&&(identical(other.status, status) || other.status == status)&&(identical(other.actionStatus, actionStatus) || other.actionStatus == actionStatus));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,user,profile,status,actionStatus);
+int get hashCode {
+    return Object.hash(runtimeType,user,profile,status,actionStatus);
+}
 
 @override
 String toString() {
-  return 'UserState(user: $user, profile: $profile, status: $status, actionStatus: $actionStatus)';
+    return 'UserState(user: $user, profile: $profile, status: $status, actionStatus: $actionStatus)';
 }
 
 

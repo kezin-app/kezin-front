@@ -1,5 +1,5 @@
 import 'package:design_system/src/widgets/base_list_tile.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class BaseRadioListTile<T> extends StatelessWidget {
   const BaseRadioListTile({

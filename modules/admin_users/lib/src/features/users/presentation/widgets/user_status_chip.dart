@@ -1,7 +1,7 @@
 import 'package:admin_users/src/common/presentation/extensions/admin_users_context_x.dart';
 import 'package:admin_users/src/features/users/presentation/extensions/admin_user_localization_x.dart';
 import 'package:admin_users/src/features/users/presentation/extensions/admin_user_status_x.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 class UserStatusChip extends StatelessWidget {

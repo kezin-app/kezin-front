@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'user_profile_bloc.dart';
@@ -9,6 +9,7 @@ part of 'user_profile_bloc.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -19,14 +20,14 @@ mixin _$UserProfileEvent implements DiagnosticableTreeMixin {
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'UserProfileEvent'))
     ;
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileEvent);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileEvent);
 }
 
 
@@ -35,7 +36,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'UserProfileEvent()';
+    return 'UserProfileEvent()';
 }
 
 
@@ -61,14 +62,14 @@ class UserProfileStarted with DiagnosticableTreeMixin implements UserProfileEven
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'UserProfileEvent.started'))
     ;
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileStarted);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileStarted);
 }
 
 
@@ -77,7 +78,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'UserProfileEvent.started()';
+    return 'UserProfileEvent.started()';
 }
 
 
@@ -99,14 +100,14 @@ class UserProfileProfileLoaded with DiagnosticableTreeMixin implements UserProfi
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'UserProfileEvent.profileLoaded'))
     ;
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileProfileLoaded);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileProfileLoaded);
 }
 
 
@@ -115,7 +116,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'UserProfileEvent.profileLoaded()';
+    return 'UserProfileEvent.profileLoaded()';
 }
 
 
@@ -142,23 +143,25 @@ $UserProfileAvatarUploadRequestedCopyWith<UserProfileAvatarUploadRequested> get 
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'UserProfileEvent.avatarUploadRequested'))
     ..add(DiagnosticsProperty('avatar', avatar));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileAvatarUploadRequested&&(identical(other.avatar, avatar) || other.avatar == avatar));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileAvatarUploadRequested&&(identical(other.avatar, avatar) || other.avatar == avatar));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,avatar);
+int get hashCode {
+    return Object.hash(runtimeType,avatar);
+}
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'UserProfileEvent.avatarUploadRequested(avatar: $avatar)';
+    return 'UserProfileEvent.avatarUploadRequested(avatar: $avatar)';
 }
 
 
@@ -209,14 +212,14 @@ class UserProfileAvatarRemoveRequested with DiagnosticableTreeMixin implements U
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'UserProfileEvent.avatarRemoveRequested'))
     ;
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileAvatarRemoveRequested);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileAvatarRemoveRequested);
 }
 
 
@@ -225,7 +228,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'UserProfileEvent.avatarRemoveRequested()';
+    return 'UserProfileEvent.avatarRemoveRequested()';
 }
 
 
@@ -247,14 +250,14 @@ class UserProfileAvatarStatusReset with DiagnosticableTreeMixin implements UserP
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'UserProfileEvent.avatarStatusReset'))
     ;
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileAvatarStatusReset);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileAvatarStatusReset);
 }
 
 
@@ -263,7 +266,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'UserProfileEvent.avatarStatusReset()';
+    return 'UserProfileEvent.avatarStatusReset()';
 }
 
 
@@ -285,14 +288,14 @@ class UserProfileAccountDeletionRequested with DiagnosticableTreeMixin implement
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'UserProfileEvent.accountDeletionRequested'))
     ;
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileAccountDeletionRequested);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileAccountDeletionRequested);
 }
 
 
@@ -301,7 +304,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'UserProfileEvent.accountDeletionRequested()';
+    return 'UserProfileEvent.accountDeletionRequested()';
 }
 
 
@@ -323,14 +326,14 @@ class UserProfileAccountDeletionStatusReset with DiagnosticableTreeMixin impleme
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'UserProfileEvent.accountDeletionStatusReset'))
     ;
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileAccountDeletionStatusReset);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileAccountDeletionStatusReset);
 }
 
 
@@ -339,7 +342,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'UserProfileEvent.accountDeletionStatusReset()';
+    return 'UserProfileEvent.accountDeletionStatusReset()';
 }
 
 
@@ -361,23 +364,29 @@ $UserProfileStateCopyWith<UserProfileState> get copyWith => _$UserProfileStateCo
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  final _this = this as UserProfileState;
   properties
     ..add(DiagnosticsProperty('type', 'UserProfileState'))
-    ..add(DiagnosticsProperty('appInfo', appInfo))..add(DiagnosticsProperty('user', user))..add(DiagnosticsProperty('profile', profile))..add(DiagnosticsProperty('showAppBuildDetails', showAppBuildDetails))..add(DiagnosticsProperty('status', status))..add(DiagnosticsProperty('profileStatus', profileStatus))..add(DiagnosticsProperty('avatarStatus', avatarStatus))..add(DiagnosticsProperty('accountDeletionStatus', accountDeletionStatus))..add(DiagnosticsProperty('avatarUploadProgress', avatarUploadProgress))..add(DiagnosticsProperty('avatarAction', avatarAction));
+    ..add(DiagnosticsProperty('appInfo', _this.appInfo))..add(DiagnosticsProperty('user', _this.user))..add(DiagnosticsProperty('profile', _this.profile))..add(DiagnosticsProperty('showAppBuildDetails', _this.showAppBuildDetails))..add(DiagnosticsProperty('status', _this.status))..add(DiagnosticsProperty('profileStatus', _this.profileStatus))..add(DiagnosticsProperty('avatarStatus', _this.avatarStatus))..add(DiagnosticsProperty('accountDeletionStatus', _this.accountDeletionStatus))..add(DiagnosticsProperty('avatarUploadProgress', _this.avatarUploadProgress))..add(DiagnosticsProperty('avatarAction', _this.avatarAction));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileState&&(identical(other.appInfo, appInfo) || other.appInfo == appInfo)&&(identical(other.user, user) || other.user == user)&&(identical(other.profile, profile) || other.profile == profile)&&(identical(other.showAppBuildDetails, showAppBuildDetails) || other.showAppBuildDetails == showAppBuildDetails)&&(identical(other.status, status) || other.status == status)&&(identical(other.profileStatus, profileStatus) || other.profileStatus == profileStatus)&&(identical(other.avatarStatus, avatarStatus) || other.avatarStatus == avatarStatus)&&(identical(other.accountDeletionStatus, accountDeletionStatus) || other.accountDeletionStatus == accountDeletionStatus)&&(identical(other.avatarUploadProgress, avatarUploadProgress) || other.avatarUploadProgress == avatarUploadProgress)&&(identical(other.avatarAction, avatarAction) || other.avatarAction == avatarAction));
+  final _this = this as UserProfileState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileState&&(identical(other.appInfo, _this.appInfo) || other.appInfo == _this.appInfo)&&(identical(other.user, _this.user) || other.user == _this.user)&&(identical(other.profile, _this.profile) || other.profile == _this.profile)&&(identical(other.showAppBuildDetails, _this.showAppBuildDetails) || other.showAppBuildDetails == _this.showAppBuildDetails)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.profileStatus, _this.profileStatus) || other.profileStatus == _this.profileStatus)&&(identical(other.avatarStatus, _this.avatarStatus) || other.avatarStatus == _this.avatarStatus)&&(identical(other.accountDeletionStatus, _this.accountDeletionStatus) || other.accountDeletionStatus == _this.accountDeletionStatus)&&(identical(other.avatarUploadProgress, _this.avatarUploadProgress) || other.avatarUploadProgress == _this.avatarUploadProgress)&&(identical(other.avatarAction, _this.avatarAction) || other.avatarAction == _this.avatarAction));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,appInfo,user,profile,showAppBuildDetails,status,profileStatus,avatarStatus,accountDeletionStatus,avatarUploadProgress,avatarAction);
+int get hashCode {
+  final _this = this as UserProfileState;
+  return Object.hash(runtimeType,_this.appInfo,_this.user,_this.profile,_this.showAppBuildDetails,_this.status,_this.profileStatus,_this.avatarStatus,_this.accountDeletionStatus,_this.avatarUploadProgress,_this.avatarAction);
+}
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'UserProfileState(appInfo: $appInfo, user: $user, profile: $profile, showAppBuildDetails: $showAppBuildDetails, status: $status, profileStatus: $profileStatus, avatarStatus: $avatarStatus, accountDeletionStatus: $accountDeletionStatus, avatarUploadProgress: $avatarUploadProgress, avatarAction: $avatarAction)';
+  final _this = this as UserProfileState;
+  return 'UserProfileState(appInfo: ${_this.appInfo}, user: ${_this.user}, profile: ${_this.profile}, showAppBuildDetails: ${_this.showAppBuildDetails}, status: ${_this.status}, profileStatus: ${_this.profileStatus}, avatarStatus: ${_this.avatarStatus}, accountDeletionStatus: ${_this.accountDeletionStatus}, avatarUploadProgress: ${_this.avatarUploadProgress}, avatarAction: ${_this.avatarAction})';
 }
 
 
@@ -406,7 +415,7 @@ class _$UserProfileStateCopyWithImpl<$Res>
 /// Create a copy of UserProfileState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? appInfo = freezed,Object? user = freezed,Object? profile = freezed,Object? showAppBuildDetails = null,Object? status = null,Object? profileStatus = null,Object? avatarStatus = null,Object? accountDeletionStatus = null,Object? avatarUploadProgress = freezed,Object? avatarAction = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(UserProfileState(
 appInfo: freezed == appInfo ? _self.appInfo : appInfo // ignore: cast_nullable_to_non_nullable
 as AppInfo?,user: freezed == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
 as User?,profile: freezed == profile ? _self.profile : profile // ignore: cast_nullable_to_non_nullable
@@ -488,23 +497,25 @@ _$UserProfileStateCopyWith<_UserProfileState> get copyWith => __$UserProfileStat
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'UserProfileState'))
     ..add(DiagnosticsProperty('appInfo', appInfo))..add(DiagnosticsProperty('user', user))..add(DiagnosticsProperty('profile', profile))..add(DiagnosticsProperty('showAppBuildDetails', showAppBuildDetails))..add(DiagnosticsProperty('status', status))..add(DiagnosticsProperty('profileStatus', profileStatus))..add(DiagnosticsProperty('avatarStatus', avatarStatus))..add(DiagnosticsProperty('accountDeletionStatus', accountDeletionStatus))..add(DiagnosticsProperty('avatarUploadProgress', avatarUploadProgress))..add(DiagnosticsProperty('avatarAction', avatarAction));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserProfileState&&(identical(other.appInfo, appInfo) || other.appInfo == appInfo)&&(identical(other.user, user) || other.user == user)&&(identical(other.profile, profile) || other.profile == profile)&&(identical(other.showAppBuildDetails, showAppBuildDetails) || other.showAppBuildDetails == showAppBuildDetails)&&(identical(other.status, status) || other.status == status)&&(identical(other.profileStatus, profileStatus) || other.profileStatus == profileStatus)&&(identical(other.avatarStatus, avatarStatus) || other.avatarStatus == avatarStatus)&&(identical(other.accountDeletionStatus, accountDeletionStatus) || other.accountDeletionStatus == accountDeletionStatus)&&(identical(other.avatarUploadProgress, avatarUploadProgress) || other.avatarUploadProgress == avatarUploadProgress)&&(identical(other.avatarAction, avatarAction) || other.avatarAction == avatarAction));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserProfileState&&(identical(other.appInfo, appInfo) || other.appInfo == appInfo)&&(identical(other.user, user) || other.user == user)&&(identical(other.profile, profile) || other.profile == profile)&&(identical(other.showAppBuildDetails, showAppBuildDetails) || other.showAppBuildDetails == showAppBuildDetails)&&(identical(other.status, status) || other.status == status)&&(identical(other.profileStatus, profileStatus) || other.profileStatus == profileStatus)&&(identical(other.avatarStatus, avatarStatus) || other.avatarStatus == avatarStatus)&&(identical(other.accountDeletionStatus, accountDeletionStatus) || other.accountDeletionStatus == accountDeletionStatus)&&(identical(other.avatarUploadProgress, avatarUploadProgress) || other.avatarUploadProgress == avatarUploadProgress)&&(identical(other.avatarAction, avatarAction) || other.avatarAction == avatarAction));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,appInfo,user,profile,showAppBuildDetails,status,profileStatus,avatarStatus,accountDeletionStatus,avatarUploadProgress,avatarAction);
+int get hashCode {
+    return Object.hash(runtimeType,appInfo,user,profile,showAppBuildDetails,status,profileStatus,avatarStatus,accountDeletionStatus,avatarUploadProgress,avatarAction);
+}
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'UserProfileState(appInfo: $appInfo, user: $user, profile: $profile, showAppBuildDetails: $showAppBuildDetails, status: $status, profileStatus: $profileStatus, avatarStatus: $avatarStatus, accountDeletionStatus: $accountDeletionStatus, avatarUploadProgress: $avatarUploadProgress, avatarAction: $avatarAction)';
+    return 'UserProfileState(appInfo: $appInfo, user: $user, profile: $profile, showAppBuildDetails: $showAppBuildDetails, status: $status, profileStatus: $profileStatus, avatarStatus: $avatarStatus, accountDeletionStatus: $accountDeletionStatus, avatarUploadProgress: $avatarUploadProgress, avatarAction: $avatarAction)';
 }
 
 

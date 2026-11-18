@@ -1,6 +1,6 @@
 import 'package:design_system/src/extensions/ds_context_assets.dart';
 import 'package:design_system/src/theme/design_semantic_colors.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 extension BuildContextDesignX on BuildContext {
   ThemeData get designTheme => Theme.of(this);

@@ -1,6 +1,6 @@
 import 'package:admin_users/src/common/presentation/extensions/admin_users_context_x.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class UserVerifiedIcon extends StatelessWidget {
   const UserVerifiedIcon({required this.verified, super.key});

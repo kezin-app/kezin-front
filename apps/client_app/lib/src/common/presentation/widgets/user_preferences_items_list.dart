@@ -1,6 +1,6 @@
 import 'package:client_app/src/common/client_app_localization_x.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class UserPreferencesItemsList extends StatelessWidget {
   const UserPreferencesItemsList({

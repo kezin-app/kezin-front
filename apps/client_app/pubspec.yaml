@@ -5,8 +5,8 @@ version: 0.1.1+5
 resolution: workspace
 
 environment:
-  sdk: ^3.12.0
-  flutter: ">=3.44.0"
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:
@@ -27,7 +27,8 @@ dependencies:
   client_preferences: ^0.1.0
   intl: ^0.20.2
   talker_flutter: ^5.1.17
-
+  get_it: ^9.2.0
+  material_ui: ^1.11.1
 
 dev_dependencies:
   flutter_test:

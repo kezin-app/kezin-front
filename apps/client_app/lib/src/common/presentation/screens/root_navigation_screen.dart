@@ -4,8 +4,8 @@ import 'package:client_app/src/common/presentation/navigation/client_root_route_
 import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 @RoutePage()

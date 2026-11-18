@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'sessions_bloc.dart';
@@ -9,6 +9,7 @@ part of 'sessions_bloc.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -20,7 +21,7 @@ mixin _$SessionsEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionsEvent);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionsEvent);
 }
 
 
@@ -29,7 +30,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'SessionsEvent()';
+    return 'SessionsEvent()';
 }
 
 
@@ -56,7 +57,7 @@ class _Started implements SessionsEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Started);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Started);
 }
 
 
@@ -65,7 +66,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'SessionsEvent.started()';
+    return 'SessionsEvent.started()';
 }
 
 
@@ -88,7 +89,7 @@ class _Refreshed implements SessionsEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Refreshed);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Refreshed);
 }
 
 
@@ -97,7 +98,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'SessionsEvent.refreshed()';
+    return 'SessionsEvent.refreshed()';
 }
 
 
@@ -125,16 +126,18 @@ _$SessionRevokeRequestedCopyWith<_SessionRevokeRequested> get copyWith => __$Ses
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionRevokeRequested&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionRevokeRequested&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,sessionId);
+int get hashCode {
+    return Object.hash(runtimeType,sessionId);
+}
 
 @override
 String toString() {
-  return 'SessionsEvent.sessionRevokeRequested(sessionId: $sessionId)';
+    return 'SessionsEvent.sessionRevokeRequested(sessionId: $sessionId)';
 }
 
 
@@ -186,7 +189,7 @@ class _RevokeAllRequested implements SessionsEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _RevokeAllRequested);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RevokeAllRequested);
 }
 
 
@@ -195,7 +198,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'SessionsEvent.revokeAllRequested()';
+    return 'SessionsEvent.revokeAllRequested()';
 }
 
 
@@ -218,7 +221,7 @@ class _TransientFailureAcknowledged implements SessionsEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TransientFailureAcknowledged);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TransientFailureAcknowledged);
 }
 
 
@@ -227,7 +230,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'SessionsEvent.transientFailureAcknowledged()';
+    return 'SessionsEvent.transientFailureAcknowledged()';
 }
 
 
@@ -250,16 +253,21 @@ $SessionsStateCopyWith<SessionsState> get copyWith => _$SessionsStateCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionsState&&const DeepCollectionEquality().equals(other.sessions, sessions)&&(identical(other.listStatus, listStatus) || other.listStatus == listStatus)&&(identical(other.transientActionFailure, transientActionFailure) || other.transientActionFailure == transientActionFailure)&&(identical(other.revokingSessionId, revokingSessionId) || other.revokingSessionId == revokingSessionId)&&(identical(other.revokingAll, revokingAll) || other.revokingAll == revokingAll)&&(identical(other.navigateToAuthAfterRevokeAll, navigateToAuthAfterRevokeAll) || other.navigateToAuthAfterRevokeAll == navigateToAuthAfterRevokeAll));
+  final _this = this as SessionsState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionsState&&const DeepCollectionEquality().equals(other.sessions, _this.sessions)&&(identical(other.listStatus, _this.listStatus) || other.listStatus == _this.listStatus)&&const DeepCollectionEquality().equals(other.transientActionFailure, _this.transientActionFailure)&&(identical(other.revokingSessionId, _this.revokingSessionId) || other.revokingSessionId == _this.revokingSessionId)&&(identical(other.revokingAll, _this.revokingAll) || other.revokingAll == _this.revokingAll)&&(identical(other.navigateToAuthAfterRevokeAll, _this.navigateToAuthAfterRevokeAll) || other.navigateToAuthAfterRevokeAll == _this.navigateToAuthAfterRevokeAll));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(sessions),listStatus,transientActionFailure,revokingSessionId,revokingAll,navigateToAuthAfterRevokeAll);
+int get hashCode {
+  final _this = this as SessionsState;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.sessions),_this.listStatus,const DeepCollectionEquality().hash(_this.transientActionFailure),_this.revokingSessionId,_this.revokingAll,_this.navigateToAuthAfterRevokeAll);
+}
 
 @override
 String toString() {
-  return 'SessionsState(sessions: $sessions, listStatus: $listStatus, transientActionFailure: $transientActionFailure, revokingSessionId: $revokingSessionId, revokingAll: $revokingAll, navigateToAuthAfterRevokeAll: $navigateToAuthAfterRevokeAll)';
+  final _this = this as SessionsState;
+  return 'SessionsState(sessions: ${_this.sessions}, listStatus: ${_this.listStatus}, transientActionFailure: ${_this.transientActionFailure}, revokingSessionId: ${_this.revokingSessionId}, revokingAll: ${_this.revokingAll}, navigateToAuthAfterRevokeAll: ${_this.navigateToAuthAfterRevokeAll})';
 }
 
 
@@ -288,7 +296,7 @@ class _$SessionsStateCopyWithImpl<$Res>
 /// Create a copy of SessionsState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? sessions = null,Object? listStatus = null,Object? transientActionFailure = freezed,Object? revokingSessionId = freezed,Object? revokingAll = null,Object? navigateToAuthAfterRevokeAll = null,}) {
-  return _then(_self.copyWith(
+  return _then(SessionsState(
 sessions: null == sessions ? _self.sessions : sessions // ignore: cast_nullable_to_non_nullable
 as List<UserSession>,listStatus: null == listStatus ? _self.listStatus : listStatus // ignore: cast_nullable_to_non_nullable
 as StateStatus,transientActionFailure: freezed == transientActionFailure ? _self.transientActionFailure : transientActionFailure // ignore: cast_nullable_to_non_nullable
@@ -316,7 +324,7 @@ $StateStatusCopyWith<$Res> get listStatus {
 
 
 class _SessionsState implements SessionsState {
-  const _SessionsState({final  List<UserSession> sessions = const <UserSession>[], this.listStatus = const StateStatus.initial(), this.transientActionFailure, this.revokingSessionId, this.revokingAll = false, this.navigateToAuthAfterRevokeAll = false}): _sessions = sessions;
+  const _SessionsState({ List<UserSession> sessions = const <UserSession>[], this.listStatus = const StateStatus.initial(), this.transientActionFailure, this.revokingSessionId, this.revokingAll = false, this.navigateToAuthAfterRevokeAll = false}): _sessions = sessions;
   
 
  final  List<UserSession> _sessions;
@@ -342,16 +350,18 @@ _$SessionsStateCopyWith<_SessionsState> get copyWith => __$SessionsStateCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionsState&&const DeepCollectionEquality().equals(other._sessions, _sessions)&&(identical(other.listStatus, listStatus) || other.listStatus == listStatus)&&(identical(other.transientActionFailure, transientActionFailure) || other.transientActionFailure == transientActionFailure)&&(identical(other.revokingSessionId, revokingSessionId) || other.revokingSessionId == revokingSessionId)&&(identical(other.revokingAll, revokingAll) || other.revokingAll == revokingAll)&&(identical(other.navigateToAuthAfterRevokeAll, navigateToAuthAfterRevokeAll) || other.navigateToAuthAfterRevokeAll == navigateToAuthAfterRevokeAll));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionsState&&const DeepCollectionEquality().equals(other.sessions, _sessions)&&(identical(other.listStatus, listStatus) || other.listStatus == listStatus)&&const DeepCollectionEquality().equals(other.transientActionFailure, transientActionFailure)&&(identical(other.revokingSessionId, revokingSessionId) || other.revokingSessionId == revokingSessionId)&&(identical(other.revokingAll, revokingAll) || other.revokingAll == revokingAll)&&(identical(other.navigateToAuthAfterRevokeAll, navigateToAuthAfterRevokeAll) || other.navigateToAuthAfterRevokeAll == navigateToAuthAfterRevokeAll));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_sessions),listStatus,transientActionFailure,revokingSessionId,revokingAll,navigateToAuthAfterRevokeAll);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_sessions),listStatus,const DeepCollectionEquality().hash(transientActionFailure),revokingSessionId,revokingAll,navigateToAuthAfterRevokeAll);
+}
 
 @override
 String toString() {
-  return 'SessionsState(sessions: $sessions, listStatus: $listStatus, transientActionFailure: $transientActionFailure, revokingSessionId: $revokingSessionId, revokingAll: $revokingAll, navigateToAuthAfterRevokeAll: $navigateToAuthAfterRevokeAll)';
+    return 'SessionsState(sessions: $sessions, listStatus: $listStatus, transientActionFailure: $transientActionFailure, revokingSessionId: $revokingSessionId, revokingAll: $revokingAll, navigateToAuthAfterRevokeAll: $navigateToAuthAfterRevokeAll)';
 }
 
 

@@ -3,7 +3,7 @@ import 'package:admin_app/src/common/presentation/widgets/sidebar_item.dart';
 import 'package:admin_app/src/common/presentation/widgets/sidebar_navigation_list.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 class Sidebar extends StatelessWidget {

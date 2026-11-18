@@ -1,9 +1,8 @@
 import 'package:client_profile/gen/l10n/client_profile_localizations.dart';
 import 'package:client_profile/src/features/account_status/presentation/screens/user_deletion_requested_screen.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('shows pending copy for a deletion request', (tester) async {
@@ -35,9 +34,7 @@ Widget _app({required bool isDeleted}) => MaterialApp(
   locale: const Locale('ru'),
   theme: DesignTheme.light(),
   localizationsDelegates: const [
-    GlobalMaterialLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
+    ...GlobalMaterialLocalizations.delegates,
     ClientProfileLocalizations.delegate,
   ],
   supportedLocales: ClientProfileLocalizations.supportedLocales,

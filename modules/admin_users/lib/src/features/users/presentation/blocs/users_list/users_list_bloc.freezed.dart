@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'users_list_bloc.dart';
@@ -9,6 +9,7 @@ part of 'users_list_bloc.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -20,7 +21,7 @@ mixin _$UsersListEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UsersListEvent);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UsersListEvent);
 }
 
 
@@ -29,7 +30,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'UsersListEvent()';
+    return 'UsersListEvent()';
 }
 
 
@@ -56,7 +57,7 @@ class _Started implements UsersListEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Started);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Started);
 }
 
 
@@ -65,7 +66,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'UsersListEvent.started()';
+    return 'UsersListEvent.started()';
 }
 
 
@@ -88,7 +89,7 @@ class _Refreshed implements UsersListEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Refreshed);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Refreshed);
 }
 
 
@@ -97,7 +98,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'UsersListEvent.refreshed()';
+    return 'UsersListEvent.refreshed()';
 }
 
 
@@ -125,16 +126,18 @@ _$SortChangedCopyWith<_SortChanged> get copyWith => __$SortChangedCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SortChanged&&(identical(other.field, field) || other.field == field));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SortChanged&&(identical(other.field, field) || other.field == field));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field);
+int get hashCode {
+    return Object.hash(runtimeType,field);
+}
 
 @override
 String toString() {
-  return 'UsersListEvent.sortChanged(field: $field)';
+    return 'UsersListEvent.sortChanged(field: $field)';
 }
 
 
@@ -191,16 +194,18 @@ _$SearchSubmittedCopyWith<_SearchSubmitted> get copyWith => __$SearchSubmittedCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SearchSubmitted&&(identical(other.search, search) || other.search == search));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SearchSubmitted&&(identical(other.search, search) || other.search == search));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,search);
+int get hashCode {
+    return Object.hash(runtimeType,search);
+}
 
 @override
 String toString() {
-  return 'UsersListEvent.searchSubmitted(search: $search)';
+    return 'UsersListEvent.searchSubmitted(search: $search)';
 }
 
 
@@ -257,16 +262,18 @@ _$StatusChangedCopyWith<_StatusChanged> get copyWith => __$StatusChangedCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _StatusChanged&&(identical(other.status, status) || other.status == status));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _StatusChanged&&(identical(other.status, status) || other.status == status));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status);
+int get hashCode {
+    return Object.hash(runtimeType,status);
+}
 
 @override
 String toString() {
-  return 'UsersListEvent.statusChanged(status: $status)';
+    return 'UsersListEvent.statusChanged(status: $status)';
 }
 
 
@@ -323,16 +330,18 @@ _$RoleChangedCopyWith<_RoleChanged> get copyWith => __$RoleChangedCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _RoleChanged&&(identical(other.role, role) || other.role == role));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RoleChanged&&(identical(other.role, role) || other.role == role));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,role);
+int get hashCode {
+    return Object.hash(runtimeType,role);
+}
 
 @override
 String toString() {
-  return 'UsersListEvent.roleChanged(role: $role)';
+    return 'UsersListEvent.roleChanged(role: $role)';
 }
 
 
@@ -389,16 +398,18 @@ _$IsVerifiedChangedCopyWith<_IsVerifiedChanged> get copyWith => __$IsVerifiedCha
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _IsVerifiedChanged&&(identical(other.isVerified, isVerified) || other.isVerified == isVerified));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _IsVerifiedChanged&&(identical(other.isVerified, isVerified) || other.isVerified == isVerified));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,isVerified);
+int get hashCode {
+    return Object.hash(runtimeType,isVerified);
+}
 
 @override
 String toString() {
-  return 'UsersListEvent.isVerifiedChanged(isVerified: $isVerified)';
+    return 'UsersListEvent.isVerifiedChanged(isVerified: $isVerified)';
 }
 
 
@@ -455,16 +466,18 @@ _$IsProfileCompletedChangedCopyWith<_IsProfileCompletedChanged> get copyWith => 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _IsProfileCompletedChanged&&(identical(other.isProfileCompleted, isProfileCompleted) || other.isProfileCompleted == isProfileCompleted));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _IsProfileCompletedChanged&&(identical(other.isProfileCompleted, isProfileCompleted) || other.isProfileCompleted == isProfileCompleted));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,isProfileCompleted);
+int get hashCode {
+    return Object.hash(runtimeType,isProfileCompleted);
+}
 
 @override
 String toString() {
-  return 'UsersListEvent.isProfileCompletedChanged(isProfileCompleted: $isProfileCompleted)';
+    return 'UsersListEvent.isProfileCompletedChanged(isProfileCompleted: $isProfileCompleted)';
 }
 
 
@@ -522,16 +535,18 @@ _$CreatedAtRangeChangedCopyWith<_CreatedAtRangeChanged> get copyWith => __$Creat
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreatedAtRangeChanged&&(identical(other.from, from) || other.from == from)&&(identical(other.to, to) || other.to == to));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreatedAtRangeChanged&&(identical(other.from, from) || other.from == from)&&(identical(other.to, to) || other.to == to));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,from,to);
+int get hashCode {
+    return Object.hash(runtimeType,from,to);
+}
 
 @override
 String toString() {
-  return 'UsersListEvent.createdAtRangeChanged(from: $from, to: $to)';
+    return 'UsersListEvent.createdAtRangeChanged(from: $from, to: $to)';
 }
 
 
@@ -589,16 +604,18 @@ _$FiltersChangedCopyWith<_FiltersChanged> get copyWith => __$FiltersChangedCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FiltersChanged&&(identical(other.query, query) || other.query == query));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FiltersChanged&&(identical(other.query, query) || other.query == query));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,query);
+int get hashCode {
+    return Object.hash(runtimeType,query);
+}
 
 @override
 String toString() {
-  return 'UsersListEvent.filtersChanged(query: $query)';
+    return 'UsersListEvent.filtersChanged(query: $query)';
 }
 
 
@@ -655,16 +672,18 @@ _$PageChangedCopyWith<_PageChanged> get copyWith => __$PageChangedCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PageChanged&&(identical(other.pageNumber, pageNumber) || other.pageNumber == pageNumber));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PageChanged&&(identical(other.pageNumber, pageNumber) || other.pageNumber == pageNumber));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,pageNumber);
+int get hashCode {
+    return Object.hash(runtimeType,pageNumber);
+}
 
 @override
 String toString() {
-  return 'UsersListEvent.pageChanged(pageNumber: $pageNumber)';
+    return 'UsersListEvent.pageChanged(pageNumber: $pageNumber)';
 }
 
 
@@ -716,16 +735,21 @@ $UsersListStateCopyWith<UsersListState> get copyWith => _$UsersListStateCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UsersListState&&const DeepCollectionEquality().equals(other.users, users)&&(identical(other.query, query) || other.query == query)&&(identical(other.status, status) || other.status == status)&&(identical(other.pagination, pagination) || other.pagination == pagination));
+  final _this = this as UsersListState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UsersListState&&const DeepCollectionEquality().equals(other.users, _this.users)&&(identical(other.query, _this.query) || other.query == _this.query)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.pagination, _this.pagination) || other.pagination == _this.pagination));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(users),query,status,pagination);
+int get hashCode {
+  final _this = this as UsersListState;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.users),_this.query,_this.status,_this.pagination);
+}
 
 @override
 String toString() {
-  return 'UsersListState(users: $users, query: $query, status: $status, pagination: $pagination)';
+  final _this = this as UsersListState;
+  return 'UsersListState(users: ${_this.users}, query: ${_this.query}, status: ${_this.status}, pagination: ${_this.pagination})';
 }
 
 
@@ -754,7 +778,7 @@ class _$UsersListStateCopyWithImpl<$Res>
 /// Create a copy of UsersListState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? users = null,Object? query = null,Object? status = null,Object? pagination = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(UsersListState(
 users: null == users ? _self.users : users // ignore: cast_nullable_to_non_nullable
 as List<User>,query: null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
 as UsersQuery,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
@@ -780,7 +804,7 @@ $StateStatusCopyWith<$Res> get status {
 
 
 class _UsersListState implements UsersListState {
-  const _UsersListState({final  List<User> users = const <User>[], this.query = const UsersQuery(), this.status = const StateStatus.initial(), this.pagination}): _users = users;
+  const _UsersListState({ List<User> users = const <User>[], this.query = const UsersQuery(), this.status = const StateStatus.initial(), this.pagination}): _users = users;
   
 
  final  List<User> _users;
@@ -804,16 +828,18 @@ _$UsersListStateCopyWith<_UsersListState> get copyWith => __$UsersListStateCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UsersListState&&const DeepCollectionEquality().equals(other._users, _users)&&(identical(other.query, query) || other.query == query)&&(identical(other.status, status) || other.status == status)&&(identical(other.pagination, pagination) || other.pagination == pagination));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UsersListState&&const DeepCollectionEquality().equals(other.users, _users)&&(identical(other.query, query) || other.query == query)&&(identical(other.status, status) || other.status == status)&&(identical(other.pagination, pagination) || other.pagination == pagination));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_users),query,status,pagination);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_users),query,status,pagination);
+}
 
 @override
 String toString() {
-  return 'UsersListState(users: $users, query: $query, status: $status, pagination: $pagination)';
+    return 'UsersListState(users: $users, query: $query, status: $status, pagination: $pagination)';
 }
 
 

@@ -4,7 +4,7 @@ import 'package:client_app/src/common/presentation/observers/bottom_nav_visibili
 import 'package:client_app/src/common/presentation/providers/scroll_to_top_provider.dart';
 import 'package:client_app/src/common/presentation/widgets/nav_bar.dart';
 import 'package:client_app/src/common/presentation/widgets/nav_bar_item.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 @RoutePage()
 class MainNavigationScreen extends StatefulWidget {

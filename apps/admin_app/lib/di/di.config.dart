@@ -9,6 +9,7 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+
 import 'package:admin_auth/admin_auth.dart' as _i243;
 import 'package:admin_preferences/admin_preferences.dart' as _i107;
 import 'package:admin_profile/admin_profile.dart' as _i125;

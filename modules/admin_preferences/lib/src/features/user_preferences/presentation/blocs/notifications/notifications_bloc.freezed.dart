@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'notifications_bloc.dart';
@@ -9,6 +9,7 @@ part of 'notifications_bloc.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -20,7 +21,7 @@ mixin _$NotificationsEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NotificationsEvent);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is NotificationsEvent);
 }
 
 
@@ -29,7 +30,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'NotificationsEvent()';
+    return 'NotificationsEvent()';
 }
 
 
@@ -56,7 +57,7 @@ class NotificationsStarted implements NotificationsEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NotificationsStarted);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is NotificationsStarted);
 }
 
 
@@ -65,7 +66,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'NotificationsEvent.started()';
+    return 'NotificationsEvent.started()';
 }
 
 
@@ -94,16 +95,18 @@ $NotificationsChangedCopyWith<NotificationsChanged> get copyWith => _$Notificati
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NotificationsChanged&&(identical(other.type, type) || other.type == type)&&(identical(other.enabled, enabled) || other.enabled == enabled));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is NotificationsChanged&&(identical(other.type, type) || other.type == type)&&(identical(other.enabled, enabled) || other.enabled == enabled));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,type,enabled);
+int get hashCode {
+    return Object.hash(runtimeType,type,enabled);
+}
 
 @override
 String toString() {
-  return 'NotificationsEvent.changed(type: $type, enabled: $enabled)';
+    return 'NotificationsEvent.changed(type: $type, enabled: $enabled)';
 }
 
 
@@ -156,16 +159,21 @@ $NotificationsStateCopyWith<NotificationsState> get copyWith => _$NotificationsS
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NotificationsState&&(identical(other.preferences, preferences) || other.preferences == preferences)&&(identical(other.updatingType, updatingType) || other.updatingType == updatingType)&&(identical(other.status, status) || other.status == status));
+  final _this = this as NotificationsState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NotificationsState&&(identical(other.preferences, _this.preferences) || other.preferences == _this.preferences)&&(identical(other.updatingType, _this.updatingType) || other.updatingType == _this.updatingType)&&(identical(other.status, _this.status) || other.status == _this.status));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,preferences,updatingType,status);
+int get hashCode {
+  final _this = this as NotificationsState;
+  return Object.hash(runtimeType,_this.preferences,_this.updatingType,_this.status);
+}
 
 @override
 String toString() {
-  return 'NotificationsState(preferences: $preferences, updatingType: $updatingType, status: $status)';
+  final _this = this as NotificationsState;
+  return 'NotificationsState(preferences: ${_this.preferences}, updatingType: ${_this.updatingType}, status: ${_this.status})';
 }
 
 
@@ -194,7 +202,7 @@ class _$NotificationsStateCopyWithImpl<$Res>
 /// Create a copy of NotificationsState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? preferences = freezed,Object? updatingType = freezed,Object? status = null,}) {
-  return _then(_self.copyWith(
+  return _then(NotificationsState(
 preferences: freezed == preferences ? _self.preferences : preferences // ignore: cast_nullable_to_non_nullable
 as UserPreferences?,updatingType: freezed == updatingType ? _self.updatingType : updatingType // ignore: cast_nullable_to_non_nullable
 as UserPreferencesNotificationType?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
@@ -236,16 +244,18 @@ _$NotificationsStateCopyWith<_NotificationsState> get copyWith => __$Notificatio
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NotificationsState&&(identical(other.preferences, preferences) || other.preferences == preferences)&&(identical(other.updatingType, updatingType) || other.updatingType == updatingType)&&(identical(other.status, status) || other.status == status));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _NotificationsState&&(identical(other.preferences, preferences) || other.preferences == preferences)&&(identical(other.updatingType, updatingType) || other.updatingType == updatingType)&&(identical(other.status, status) || other.status == status));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,preferences,updatingType,status);
+int get hashCode {
+    return Object.hash(runtimeType,preferences,updatingType,status);
+}
 
 @override
 String toString() {
-  return 'NotificationsState(preferences: $preferences, updatingType: $updatingType, status: $status)';
+    return 'NotificationsState(preferences: $preferences, updatingType: $updatingType, status: $status)';
 }
 
 

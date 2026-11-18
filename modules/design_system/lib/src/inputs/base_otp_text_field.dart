@@ -1,8 +1,8 @@
 import 'package:design_system/src/extensions/build_context_design_x.dart';
 import 'package:design_system/src/inputs/base_input_field.dart';
 import 'package:design_system/src/tokens/design_tokens.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 class BaseOtpTextField extends StatelessWidget {
   const BaseOtpTextField({

@@ -1,6 +1,6 @@
 import 'package:admin_app/src/common/presentation/widgets/talker_dock_control.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AdminDebugOverlay extends StatefulWidget {
   const AdminDebugOverlay({

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'user_profile_bloc.dart';
@@ -9,6 +9,7 @@ part of 'user_profile_bloc.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -20,7 +21,7 @@ mixin _$UserProfileEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileEvent);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileEvent);
 }
 
 
@@ -29,7 +30,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'UserProfileEvent()';
+    return 'UserProfileEvent()';
 }
 
 
@@ -56,7 +57,7 @@ class UserProfileStarted implements UserProfileEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileStarted);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileStarted);
 }
 
 
@@ -65,7 +66,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'UserProfileEvent.started()';
+    return 'UserProfileEvent.started()';
 }
 
 
@@ -88,7 +89,7 @@ class UserProfileProfileLoaded implements UserProfileEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileProfileLoaded);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileProfileLoaded);
 }
 
 
@@ -97,7 +98,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'UserProfileEvent.profileLoaded()';
+    return 'UserProfileEvent.profileLoaded()';
 }
 
 
@@ -125,16 +126,18 @@ $UserProfileAvatarUploadRequestedCopyWith<UserProfileAvatarUploadRequested> get 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileAvatarUploadRequested&&(identical(other.avatar, avatar) || other.avatar == avatar));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileAvatarUploadRequested&&(identical(other.avatar, avatar) || other.avatar == avatar));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,avatar);
+int get hashCode {
+    return Object.hash(runtimeType,avatar);
+}
 
 @override
 String toString() {
-  return 'UserProfileEvent.avatarUploadRequested(avatar: $avatar)';
+    return 'UserProfileEvent.avatarUploadRequested(avatar: $avatar)';
 }
 
 
@@ -186,7 +189,7 @@ class UserProfileAvatarRemoveRequested implements UserProfileEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileAvatarRemoveRequested);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileAvatarRemoveRequested);
 }
 
 
@@ -195,7 +198,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'UserProfileEvent.avatarRemoveRequested()';
+    return 'UserProfileEvent.avatarRemoveRequested()';
 }
 
 
@@ -218,7 +221,7 @@ class UserProfileAvatarStatusReset implements UserProfileEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileAvatarStatusReset);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileAvatarStatusReset);
 }
 
 
@@ -227,7 +230,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'UserProfileEvent.avatarStatusReset()';
+    return 'UserProfileEvent.avatarStatusReset()';
 }
 
 
@@ -250,7 +253,7 @@ class UserProfileAccountDeletionRequested implements UserProfileEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileAccountDeletionRequested);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileAccountDeletionRequested);
 }
 
 
@@ -259,7 +262,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'UserProfileEvent.accountDeletionRequested()';
+    return 'UserProfileEvent.accountDeletionRequested()';
 }
 
 
@@ -282,7 +285,7 @@ class UserProfileAccountDeletionStatusReset implements UserProfileEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileAccountDeletionStatusReset);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileAccountDeletionStatusReset);
 }
 
 
@@ -291,7 +294,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'UserProfileEvent.accountDeletionStatusReset()';
+    return 'UserProfileEvent.accountDeletionStatusReset()';
 }
 
 
@@ -314,16 +317,21 @@ $UserProfileStateCopyWith<UserProfileState> get copyWith => _$UserProfileStateCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileState&&(identical(other.profile, profile) || other.profile == profile)&&(identical(other.profileStatus, profileStatus) || other.profileStatus == profileStatus)&&(identical(other.avatarStatus, avatarStatus) || other.avatarStatus == avatarStatus)&&(identical(other.accountDeletionStatus, accountDeletionStatus) || other.accountDeletionStatus == accountDeletionStatus)&&(identical(other.avatarUploadProgress, avatarUploadProgress) || other.avatarUploadProgress == avatarUploadProgress)&&(identical(other.avatarAction, avatarAction) || other.avatarAction == avatarAction));
+  final _this = this as UserProfileState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileState&&(identical(other.profile, _this.profile) || other.profile == _this.profile)&&(identical(other.profileStatus, _this.profileStatus) || other.profileStatus == _this.profileStatus)&&(identical(other.avatarStatus, _this.avatarStatus) || other.avatarStatus == _this.avatarStatus)&&(identical(other.accountDeletionStatus, _this.accountDeletionStatus) || other.accountDeletionStatus == _this.accountDeletionStatus)&&(identical(other.avatarUploadProgress, _this.avatarUploadProgress) || other.avatarUploadProgress == _this.avatarUploadProgress)&&(identical(other.avatarAction, _this.avatarAction) || other.avatarAction == _this.avatarAction));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,profile,profileStatus,avatarStatus,accountDeletionStatus,avatarUploadProgress,avatarAction);
+int get hashCode {
+  final _this = this as UserProfileState;
+  return Object.hash(runtimeType,_this.profile,_this.profileStatus,_this.avatarStatus,_this.accountDeletionStatus,_this.avatarUploadProgress,_this.avatarAction);
+}
 
 @override
 String toString() {
-  return 'UserProfileState(profile: $profile, profileStatus: $profileStatus, avatarStatus: $avatarStatus, accountDeletionStatus: $accountDeletionStatus, avatarUploadProgress: $avatarUploadProgress, avatarAction: $avatarAction)';
+  final _this = this as UserProfileState;
+  return 'UserProfileState(profile: ${_this.profile}, profileStatus: ${_this.profileStatus}, avatarStatus: ${_this.avatarStatus}, accountDeletionStatus: ${_this.accountDeletionStatus}, avatarUploadProgress: ${_this.avatarUploadProgress}, avatarAction: ${_this.avatarAction})';
 }
 
 
@@ -352,7 +360,7 @@ class _$UserProfileStateCopyWithImpl<$Res>
 /// Create a copy of UserProfileState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? profile = freezed,Object? profileStatus = null,Object? avatarStatus = null,Object? accountDeletionStatus = null,Object? avatarUploadProgress = freezed,Object? avatarAction = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(UserProfileState(
 profile: freezed == profile ? _self.profile : profile // ignore: cast_nullable_to_non_nullable
 as UserProfile?,profileStatus: null == profileStatus ? _self.profileStatus : profileStatus // ignore: cast_nullable_to_non_nullable
 as StateStatus,avatarStatus: null == avatarStatus ? _self.avatarStatus : avatarStatus // ignore: cast_nullable_to_non_nullable
@@ -418,16 +426,18 @@ _$UserProfileStateCopyWith<_UserProfileState> get copyWith => __$UserProfileStat
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserProfileState&&(identical(other.profile, profile) || other.profile == profile)&&(identical(other.profileStatus, profileStatus) || other.profileStatus == profileStatus)&&(identical(other.avatarStatus, avatarStatus) || other.avatarStatus == avatarStatus)&&(identical(other.accountDeletionStatus, accountDeletionStatus) || other.accountDeletionStatus == accountDeletionStatus)&&(identical(other.avatarUploadProgress, avatarUploadProgress) || other.avatarUploadProgress == avatarUploadProgress)&&(identical(other.avatarAction, avatarAction) || other.avatarAction == avatarAction));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserProfileState&&(identical(other.profile, profile) || other.profile == profile)&&(identical(other.profileStatus, profileStatus) || other.profileStatus == profileStatus)&&(identical(other.avatarStatus, avatarStatus) || other.avatarStatus == avatarStatus)&&(identical(other.accountDeletionStatus, accountDeletionStatus) || other.accountDeletionStatus == accountDeletionStatus)&&(identical(other.avatarUploadProgress, avatarUploadProgress) || other.avatarUploadProgress == avatarUploadProgress)&&(identical(other.avatarAction, avatarAction) || other.avatarAction == avatarAction));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,profile,profileStatus,avatarStatus,accountDeletionStatus,avatarUploadProgress,avatarAction);
+int get hashCode {
+    return Object.hash(runtimeType,profile,profileStatus,avatarStatus,accountDeletionStatus,avatarUploadProgress,avatarAction);
+}
 
 @override
 String toString() {
-  return 'UserProfileState(profile: $profile, profileStatus: $profileStatus, avatarStatus: $avatarStatus, accountDeletionStatus: $accountDeletionStatus, avatarUploadProgress: $avatarUploadProgress, avatarAction: $avatarAction)';
+    return 'UserProfileState(profile: $profile, profileStatus: $profileStatus, avatarStatus: $avatarStatus, accountDeletionStatus: $accountDeletionStatus, avatarUploadProgress: $avatarUploadProgress, avatarAction: $avatarAction)';
 }
 
 

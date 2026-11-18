@@ -1,6 +1,6 @@
 import 'package:admin_app/src/common/admin_app_localization_x.dart';
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 @RoutePage()
 class AdminDashboardScreen extends StatelessWidget {

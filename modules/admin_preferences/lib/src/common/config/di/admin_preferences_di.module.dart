@@ -3,6 +3,7 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+
 import 'dart:async' as _i687;
 
 import 'package:admin_preferences/src/features/user_preferences/data/datasources/user_preferences_local_data_source.dart'

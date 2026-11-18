@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'user_profile_edit_bloc.dart';
@@ -9,6 +9,7 @@ part of 'user_profile_edit_bloc.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -19,14 +20,14 @@ mixin _$UserProfileEditEvent implements DiagnosticableTreeMixin {
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'UserProfileEditEvent'))
     ;
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileEditEvent);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileEditEvent);
 }
 
 
@@ -35,7 +36,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'UserProfileEditEvent()';
+    return 'UserProfileEditEvent()';
 }
 
 
@@ -66,23 +67,25 @@ $UserProfileEditStartedCopyWith<UserProfileEditStarted> get copyWith => _$UserPr
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'UserProfileEditEvent.started'))
     ..add(DiagnosticsProperty('profile', profile));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileEditStarted&&(identical(other.profile, profile) || other.profile == profile));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileEditStarted&&(identical(other.profile, profile) || other.profile == profile));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,profile);
+int get hashCode {
+    return Object.hash(runtimeType,profile);
+}
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'UserProfileEditEvent.started(profile: $profile)';
+    return 'UserProfileEditEvent.started(profile: $profile)';
 }
 
 
@@ -138,23 +141,25 @@ $UserProfileEditCountryCodeSelectedCopyWith<UserProfileEditCountryCodeSelected> 
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'UserProfileEditEvent.countryCodeSelected'))
     ..add(DiagnosticsProperty('dialCode', dialCode));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileEditCountryCodeSelected&&(identical(other.dialCode, dialCode) || other.dialCode == dialCode));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileEditCountryCodeSelected&&(identical(other.dialCode, dialCode) || other.dialCode == dialCode));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,dialCode);
+int get hashCode {
+    return Object.hash(runtimeType,dialCode);
+}
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'UserProfileEditEvent.countryCodeSelected(dialCode: $dialCode)';
+    return 'UserProfileEditEvent.countryCodeSelected(dialCode: $dialCode)';
 }
 
 
@@ -210,23 +215,25 @@ $UserProfileEditFullNameChangedCopyWith<UserProfileEditFullNameChanged> get copy
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'UserProfileEditEvent.fullNameChanged'))
     ..add(DiagnosticsProperty('value', value));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileEditFullNameChanged&&(identical(other.value, value) || other.value == value));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileEditFullNameChanged&&(identical(other.value, value) || other.value == value));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,value);
+int get hashCode {
+    return Object.hash(runtimeType,value);
+}
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'UserProfileEditEvent.fullNameChanged(value: $value)';
+    return 'UserProfileEditEvent.fullNameChanged(value: $value)';
 }
 
 
@@ -282,23 +289,25 @@ $UserProfileEditPhoneNumberChangedCopyWith<UserProfileEditPhoneNumberChanged> ge
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'UserProfileEditEvent.phoneNumberChanged'))
     ..add(DiagnosticsProperty('value', value));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileEditPhoneNumberChanged&&(identical(other.value, value) || other.value == value));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileEditPhoneNumberChanged&&(identical(other.value, value) || other.value == value));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,value);
+int get hashCode {
+    return Object.hash(runtimeType,value);
+}
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'UserProfileEditEvent.phoneNumberChanged(value: $value)';
+    return 'UserProfileEditEvent.phoneNumberChanged(value: $value)';
 }
 
 
@@ -349,14 +358,14 @@ class UserProfileEditOtpSheetOpened with DiagnosticableTreeMixin implements User
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'UserProfileEditEvent.otpSheetOpened'))
     ;
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileEditOtpSheetOpened);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileEditOtpSheetOpened);
 }
 
 
@@ -365,7 +374,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'UserProfileEditEvent.otpSheetOpened()';
+    return 'UserProfileEditEvent.otpSheetOpened()';
 }
 
 
@@ -392,23 +401,25 @@ $UserProfileEditOtpSubmittedCopyWith<UserProfileEditOtpSubmitted> get copyWith =
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'UserProfileEditEvent.otpSubmitted'))
     ..add(DiagnosticsProperty('otpCode', otpCode));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileEditOtpSubmitted&&(identical(other.otpCode, otpCode) || other.otpCode == otpCode));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileEditOtpSubmitted&&(identical(other.otpCode, otpCode) || other.otpCode == otpCode));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,otpCode);
+int get hashCode {
+    return Object.hash(runtimeType,otpCode);
+}
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'UserProfileEditEvent.otpSubmitted(otpCode: $otpCode)';
+    return 'UserProfileEditEvent.otpSubmitted(otpCode: $otpCode)';
 }
 
 
@@ -459,14 +470,14 @@ class UserProfileEditSaveChangesRequested with DiagnosticableTreeMixin implement
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'UserProfileEditEvent.saveChangesRequested'))
     ;
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileEditSaveChangesRequested);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileEditSaveChangesRequested);
 }
 
 
@@ -475,7 +486,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'UserProfileEditEvent.saveChangesRequested()';
+    return 'UserProfileEditEvent.saveChangesRequested()';
 }
 
 
@@ -497,14 +508,14 @@ class UserProfileEditResetAfterSave with DiagnosticableTreeMixin implements User
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'UserProfileEditEvent.resetAfterSave'))
     ;
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileEditResetAfterSave);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileEditResetAfterSave);
 }
 
 
@@ -513,7 +524,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'UserProfileEditEvent.resetAfterSave()';
+    return 'UserProfileEditEvent.resetAfterSave()';
 }
 
 
@@ -535,23 +546,29 @@ $UserProfileEditStateCopyWith<UserProfileEditState> get copyWith => _$UserProfil
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  final _this = this as UserProfileEditState;
   properties
     ..add(DiagnosticsProperty('type', 'UserProfileEditState'))
-    ..add(DiagnosticsProperty('fullName', fullName))..add(DiagnosticsProperty('phoneNumber', phoneNumber))..add(DiagnosticsProperty('otpCode', otpCode))..add(DiagnosticsProperty('otpLength', otpLength))..add(DiagnosticsProperty('otpStatus', otpStatus))..add(DiagnosticsProperty('saveStatus', saveStatus))..add(DiagnosticsProperty('phoneNumberSaved', phoneNumberSaved))..add(DiagnosticsProperty('otpInvalid', otpInvalid));
+    ..add(DiagnosticsProperty('fullName', _this.fullName))..add(DiagnosticsProperty('phoneNumber', _this.phoneNumber))..add(DiagnosticsProperty('otpCode', _this.otpCode))..add(DiagnosticsProperty('otpLength', _this.otpLength))..add(DiagnosticsProperty('otpStatus', _this.otpStatus))..add(DiagnosticsProperty('saveStatus', _this.saveStatus))..add(DiagnosticsProperty('phoneNumberSaved', _this.phoneNumberSaved))..add(DiagnosticsProperty('otpInvalid', _this.otpInvalid));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileEditState&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.otpCode, otpCode) || other.otpCode == otpCode)&&(identical(other.otpLength, otpLength) || other.otpLength == otpLength)&&(identical(other.otpStatus, otpStatus) || other.otpStatus == otpStatus)&&(identical(other.saveStatus, saveStatus) || other.saveStatus == saveStatus)&&(identical(other.phoneNumberSaved, phoneNumberSaved) || other.phoneNumberSaved == phoneNumberSaved)&&(identical(other.otpInvalid, otpInvalid) || other.otpInvalid == otpInvalid));
+  final _this = this as UserProfileEditState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileEditState&&(identical(other.fullName, _this.fullName) || other.fullName == _this.fullName)&&(identical(other.phoneNumber, _this.phoneNumber) || other.phoneNumber == _this.phoneNumber)&&(identical(other.otpCode, _this.otpCode) || other.otpCode == _this.otpCode)&&(identical(other.otpLength, _this.otpLength) || other.otpLength == _this.otpLength)&&(identical(other.otpStatus, _this.otpStatus) || other.otpStatus == _this.otpStatus)&&(identical(other.saveStatus, _this.saveStatus) || other.saveStatus == _this.saveStatus)&&(identical(other.phoneNumberSaved, _this.phoneNumberSaved) || other.phoneNumberSaved == _this.phoneNumberSaved)&&(identical(other.otpInvalid, _this.otpInvalid) || other.otpInvalid == _this.otpInvalid));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,fullName,phoneNumber,otpCode,otpLength,otpStatus,saveStatus,phoneNumberSaved,otpInvalid);
+int get hashCode {
+  final _this = this as UserProfileEditState;
+  return Object.hash(runtimeType,_this.fullName,_this.phoneNumber,_this.otpCode,_this.otpLength,_this.otpStatus,_this.saveStatus,_this.phoneNumberSaved,_this.otpInvalid);
+}
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'UserProfileEditState(fullName: $fullName, phoneNumber: $phoneNumber, otpCode: $otpCode, otpLength: $otpLength, otpStatus: $otpStatus, saveStatus: $saveStatus, phoneNumberSaved: $phoneNumberSaved, otpInvalid: $otpInvalid)';
+  final _this = this as UserProfileEditState;
+  return 'UserProfileEditState(fullName: ${_this.fullName}, phoneNumber: ${_this.phoneNumber}, otpCode: ${_this.otpCode}, otpLength: ${_this.otpLength}, otpStatus: ${_this.otpStatus}, saveStatus: ${_this.saveStatus}, phoneNumberSaved: ${_this.phoneNumberSaved}, otpInvalid: ${_this.otpInvalid})';
 }
 
 
@@ -580,7 +597,7 @@ class _$UserProfileEditStateCopyWithImpl<$Res>
 /// Create a copy of UserProfileEditState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? fullName = null,Object? phoneNumber = null,Object? otpCode = null,Object? otpLength = null,Object? otpStatus = null,Object? saveStatus = null,Object? phoneNumberSaved = null,Object? otpInvalid = null,}) {
-  return _then(_self.copyWith(
+  return _then(UserProfileEditState(
 fullName: null == fullName ? _self.fullName : fullName // ignore: cast_nullable_to_non_nullable
 as FieldState<String>,phoneNumber: null == phoneNumber ? _self.phoneNumber : phoneNumber // ignore: cast_nullable_to_non_nullable
 as FieldState<UserPhoneNumber>,otpCode: null == otpCode ? _self.otpCode : otpCode // ignore: cast_nullable_to_non_nullable
@@ -667,23 +684,25 @@ _$UserProfileEditStateCopyWith<_UserProfileEditState> get copyWith => __$UserPro
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'UserProfileEditState'))
     ..add(DiagnosticsProperty('fullName', fullName))..add(DiagnosticsProperty('phoneNumber', phoneNumber))..add(DiagnosticsProperty('otpCode', otpCode))..add(DiagnosticsProperty('otpLength', otpLength))..add(DiagnosticsProperty('otpStatus', otpStatus))..add(DiagnosticsProperty('saveStatus', saveStatus))..add(DiagnosticsProperty('phoneNumberSaved', phoneNumberSaved))..add(DiagnosticsProperty('otpInvalid', otpInvalid));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserProfileEditState&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.otpCode, otpCode) || other.otpCode == otpCode)&&(identical(other.otpLength, otpLength) || other.otpLength == otpLength)&&(identical(other.otpStatus, otpStatus) || other.otpStatus == otpStatus)&&(identical(other.saveStatus, saveStatus) || other.saveStatus == saveStatus)&&(identical(other.phoneNumberSaved, phoneNumberSaved) || other.phoneNumberSaved == phoneNumberSaved)&&(identical(other.otpInvalid, otpInvalid) || other.otpInvalid == otpInvalid));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserProfileEditState&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.otpCode, otpCode) || other.otpCode == otpCode)&&(identical(other.otpLength, otpLength) || other.otpLength == otpLength)&&(identical(other.otpStatus, otpStatus) || other.otpStatus == otpStatus)&&(identical(other.saveStatus, saveStatus) || other.saveStatus == saveStatus)&&(identical(other.phoneNumberSaved, phoneNumberSaved) || other.phoneNumberSaved == phoneNumberSaved)&&(identical(other.otpInvalid, otpInvalid) || other.otpInvalid == otpInvalid));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,fullName,phoneNumber,otpCode,otpLength,otpStatus,saveStatus,phoneNumberSaved,otpInvalid);
+int get hashCode {
+    return Object.hash(runtimeType,fullName,phoneNumber,otpCode,otpLength,otpStatus,saveStatus,phoneNumberSaved,otpInvalid);
+}
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'UserProfileEditState(fullName: $fullName, phoneNumber: $phoneNumber, otpCode: $otpCode, otpLength: $otpLength, otpStatus: $otpStatus, saveStatus: $saveStatus, phoneNumberSaved: $phoneNumberSaved, otpInvalid: $otpInvalid)';
+    return 'UserProfileEditState(fullName: $fullName, phoneNumber: $phoneNumber, otpCode: $otpCode, otpLength: $otpLength, otpStatus: $otpStatus, saveStatus: $saveStatus, phoneNumberSaved: $phoneNumberSaved, otpInvalid: $otpInvalid)';
 }
 
 

@@ -4,7 +4,7 @@ import 'package:design_system/src/inputs/phone/base_country_dial_code_prefix_but
 import 'package:design_system/src/inputs/phone/base_phone_number_input_formatter.dart';
 import 'package:design_system/src/inputs/phone/country_dial_code_option.dart';
 import 'package:design_system/src/tokens/design_tokens.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class BasePhoneNumberTextField extends StatelessWidget {
   const BasePhoneNumberTextField({

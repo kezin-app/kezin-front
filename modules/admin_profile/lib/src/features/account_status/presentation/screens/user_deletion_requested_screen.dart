@@ -2,8 +2,8 @@ import 'package:admin_profile/src/common/presentation/extensions/admin_profile_c
 import 'package:auto_route/auto_route.dart';
 import 'package:core/core_navigation/core_navigation_bloc.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 @RoutePage()
 class UserDeletionRequestedScreen extends StatelessWidget {

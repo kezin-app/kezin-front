@@ -1,5 +1,5 @@
 import 'package:design_system/src/tokens/design_tokens.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class BaseDialog {
   BaseDialog._();

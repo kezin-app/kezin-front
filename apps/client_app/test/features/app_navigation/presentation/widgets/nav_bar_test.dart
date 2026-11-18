@@ -1,8 +1,8 @@
 import 'package:client_app/src/common/presentation/widgets/nav_bar.dart';
 import 'package:client_app/src/common/presentation/widgets/nav_bar_item.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('changes the selected item on tap', (tester) async {

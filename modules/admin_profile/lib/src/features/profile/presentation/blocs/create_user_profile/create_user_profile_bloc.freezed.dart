@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'create_user_profile_bloc.dart';
@@ -9,6 +9,7 @@ part of 'create_user_profile_bloc.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -19,14 +20,14 @@ mixin _$CreateUserProfileEvent implements DiagnosticableTreeMixin {
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'CreateUserProfileEvent'))
     ;
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateUserProfileEvent);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateUserProfileEvent);
 }
 
 
@@ -35,7 +36,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'CreateUserProfileEvent()';
+    return 'CreateUserProfileEvent()';
 }
 
 
@@ -61,14 +62,14 @@ class _Started with DiagnosticableTreeMixin implements CreateUserProfileEvent {
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'CreateUserProfileEvent.started'))
     ;
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Started);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Started);
 }
 
 
@@ -77,7 +78,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'CreateUserProfileEvent.started()';
+    return 'CreateUserProfileEvent.started()';
 }
 
 
@@ -104,23 +105,25 @@ _$CountryCodeSelectedCopyWith<_CountryCodeSelected> get copyWith => __$CountryCo
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'CreateUserProfileEvent.countryCodeSelected'))
     ..add(DiagnosticsProperty('dialCode', dialCode));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CountryCodeSelected&&(identical(other.dialCode, dialCode) || other.dialCode == dialCode));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CountryCodeSelected&&(identical(other.dialCode, dialCode) || other.dialCode == dialCode));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,dialCode);
+int get hashCode {
+    return Object.hash(runtimeType,dialCode);
+}
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'CreateUserProfileEvent.countryCodeSelected(dialCode: $dialCode)';
+    return 'CreateUserProfileEvent.countryCodeSelected(dialCode: $dialCode)';
 }
 
 
@@ -176,23 +179,25 @@ _$FullNameChangedCopyWith<_FullNameChanged> get copyWith => __$FullNameChangedCo
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'CreateUserProfileEvent.fullNameChanged'))
     ..add(DiagnosticsProperty('value', value));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FullNameChanged&&(identical(other.value, value) || other.value == value));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FullNameChanged&&(identical(other.value, value) || other.value == value));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,value);
+int get hashCode {
+    return Object.hash(runtimeType,value);
+}
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'CreateUserProfileEvent.fullNameChanged(value: $value)';
+    return 'CreateUserProfileEvent.fullNameChanged(value: $value)';
 }
 
 
@@ -248,23 +253,25 @@ _$PhoneNumberChangedCopyWith<_PhoneNumberChanged> get copyWith => __$PhoneNumber
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'CreateUserProfileEvent.phoneNumberChanged'))
     ..add(DiagnosticsProperty('value', value));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PhoneNumberChanged&&(identical(other.value, value) || other.value == value));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PhoneNumberChanged&&(identical(other.value, value) || other.value == value));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,value);
+int get hashCode {
+    return Object.hash(runtimeType,value);
+}
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'CreateUserProfileEvent.phoneNumberChanged(value: $value)';
+    return 'CreateUserProfileEvent.phoneNumberChanged(value: $value)';
 }
 
 
@@ -315,14 +322,14 @@ class _SaveRequested with DiagnosticableTreeMixin implements CreateUserProfileEv
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'CreateUserProfileEvent.saveRequested'))
     ;
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SaveRequested);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SaveRequested);
 }
 
 
@@ -331,7 +338,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'CreateUserProfileEvent.saveRequested()';
+    return 'CreateUserProfileEvent.saveRequested()';
 }
 
 
@@ -353,23 +360,29 @@ $CreateUserProfileStateCopyWith<CreateUserProfileState> get copyWith => _$Create
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  final _this = this as CreateUserProfileState;
   properties
     ..add(DiagnosticsProperty('type', 'CreateUserProfileState'))
-    ..add(DiagnosticsProperty('fullName', fullName))..add(DiagnosticsProperty('phoneNumber', phoneNumber))..add(DiagnosticsProperty('saveStatus', saveStatus));
+    ..add(DiagnosticsProperty('fullName', _this.fullName))..add(DiagnosticsProperty('phoneNumber', _this.phoneNumber))..add(DiagnosticsProperty('saveStatus', _this.saveStatus));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateUserProfileState&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.saveStatus, saveStatus) || other.saveStatus == saveStatus));
+  final _this = this as CreateUserProfileState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateUserProfileState&&(identical(other.fullName, _this.fullName) || other.fullName == _this.fullName)&&(identical(other.phoneNumber, _this.phoneNumber) || other.phoneNumber == _this.phoneNumber)&&(identical(other.saveStatus, _this.saveStatus) || other.saveStatus == _this.saveStatus));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,fullName,phoneNumber,saveStatus);
+int get hashCode {
+  final _this = this as CreateUserProfileState;
+  return Object.hash(runtimeType,_this.fullName,_this.phoneNumber,_this.saveStatus);
+}
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'CreateUserProfileState(fullName: $fullName, phoneNumber: $phoneNumber, saveStatus: $saveStatus)';
+  final _this = this as CreateUserProfileState;
+  return 'CreateUserProfileState(fullName: ${_this.fullName}, phoneNumber: ${_this.phoneNumber}, saveStatus: ${_this.saveStatus})';
 }
 
 
@@ -398,7 +411,7 @@ class _$CreateUserProfileStateCopyWithImpl<$Res>
 /// Create a copy of CreateUserProfileState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? fullName = null,Object? phoneNumber = null,Object? saveStatus = null,}) {
-  return _then(_self.copyWith(
+  return _then(CreateUserProfileState(
 fullName: null == fullName ? _self.fullName : fullName // ignore: cast_nullable_to_non_nullable
 as FieldState<String>,phoneNumber: null == phoneNumber ? _self.phoneNumber : phoneNumber // ignore: cast_nullable_to_non_nullable
 as FieldState<UserPhoneNumber>,saveStatus: null == saveStatus ? _self.saveStatus : saveStatus // ignore: cast_nullable_to_non_nullable
@@ -457,23 +470,25 @@ _$CreateUserProfileStateCopyWith<_CreateUserProfileState> get copyWith => __$Cre
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'CreateUserProfileState'))
     ..add(DiagnosticsProperty('fullName', fullName))..add(DiagnosticsProperty('phoneNumber', phoneNumber))..add(DiagnosticsProperty('saveStatus', saveStatus));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreateUserProfileState&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.saveStatus, saveStatus) || other.saveStatus == saveStatus));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreateUserProfileState&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.saveStatus, saveStatus) || other.saveStatus == saveStatus));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,fullName,phoneNumber,saveStatus);
+int get hashCode {
+    return Object.hash(runtimeType,fullName,phoneNumber,saveStatus);
+}
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'CreateUserProfileState(fullName: $fullName, phoneNumber: $phoneNumber, saveStatus: $saveStatus)';
+    return 'CreateUserProfileState(fullName: $fullName, phoneNumber: $phoneNumber, saveStatus: $saveStatus)';
 }
 
 

@@ -5,8 +5,8 @@ import 'package:admin_preferences/src/features/user_preferences/presentation/blo
 import 'package:admin_preferences/src/features/user_preferences/presentation/widgets/user_preferences_notification_switch_card.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 class NotificationsDialogView extends StatefulWidget {

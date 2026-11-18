@@ -6,9 +6,9 @@ import 'package:admin_users/src/features/users/presentation/widgets/user_status_
 import 'package:admin_users/src/features/users/presentation/widgets/user_verified_icon.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 class UsersDataTable extends StatelessWidget {

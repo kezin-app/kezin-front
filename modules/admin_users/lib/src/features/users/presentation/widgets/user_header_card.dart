@@ -2,7 +2,7 @@ import 'package:admin_users/src/common/presentation/extensions/admin_users_conte
 import 'package:admin_users/src/features/users/presentation/extensions/admin_user_localization_x.dart';
 import 'package:admin_users/src/features/users/presentation/widgets/user_status_chip.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 class UserHeaderCard extends StatelessWidget {

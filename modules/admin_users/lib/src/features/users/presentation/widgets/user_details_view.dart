@@ -5,8 +5,8 @@ import 'package:admin_users/src/features/users/presentation/widgets/user_actions
 import 'package:admin_users/src/features/users/presentation/widgets/user_header_card.dart';
 import 'package:admin_users/src/features/users/presentation/widgets/user_info_card.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 class UserDetailsView extends StatelessWidget {

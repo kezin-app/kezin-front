@@ -6,8 +6,8 @@ import 'package:client_profile/src/features/profile/presentation/blocs/user_prof
 import 'package:client_profile/src/features/profile/presentation/widgets/user_profile_edit_form.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 @RoutePage()

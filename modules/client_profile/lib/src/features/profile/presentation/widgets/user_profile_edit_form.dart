@@ -3,7 +3,7 @@ import 'package:client_profile/src/features/profile/presentation/helpers/user_pr
 import 'package:client_profile/src/features/profile/presentation/widgets/user_profile_full_name_text_field.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 class UserProfileEditForm extends StatelessWidget {

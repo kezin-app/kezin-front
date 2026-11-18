@@ -1,5 +1,5 @@
 import 'package:design_system/gen/fonts.gen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 abstract final class DesignTypography {
   static TextTheme textTheme(ColorScheme colors) {

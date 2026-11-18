@@ -4,8 +4,8 @@ import 'package:admin_preferences/src/features/user_preferences/presentation/blo
 import 'package:admin_preferences/src/features/user_preferences/presentation/blocs/theme/theme_bloc.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 class PreferencesDialogView extends StatefulWidget {

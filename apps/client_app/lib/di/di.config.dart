@@ -9,6 +9,7 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+
 import 'package:client_auth/client_auth.dart' as _i798;
 import 'package:client_preferences/client_preferences.dart' as _i344;
 import 'package:client_profile/client_profile.dart' as _i559;

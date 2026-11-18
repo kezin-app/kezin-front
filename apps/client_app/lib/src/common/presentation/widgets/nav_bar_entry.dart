@@ -1,8 +1,6 @@
-import 'dart:async';
-
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 class NavBarEntry extends StatefulWidget {
   const NavBarEntry({
@@ -63,9 +61,9 @@ class _NavBarEntryState extends State<NavBarEntry>
       return;
     }
     if (widget.isSelected) {
-      unawaited(_selectionController.forward());
+      _selectionController.forward();
     } else {
-      unawaited(_selectionController.reverse());
+      _selectionController.reverse();
     }
   }
 
