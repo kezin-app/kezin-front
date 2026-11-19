@@ -8,6 +8,12 @@ Provide the flavor source images at:
 
 - `assets/launcher_icons/development.png`
 - `assets/launcher_icons/production.png`
+- `assets/launcher_icons/development_foreground.png`
+- `assets/launcher_icons/production_foreground.png`
+
+The `*_foreground.png` files are the foreground layer of the Android adaptive
+icon. All four are exports of the Figma component set `Brand/AppIcon`; the
+export rules are in `assets/launcher_icons/README.md`.
 
 Then run `make client-icons` from the repository root. The flavor configurations
 are defined in `flutter_launcher_icons-development.yaml` and
