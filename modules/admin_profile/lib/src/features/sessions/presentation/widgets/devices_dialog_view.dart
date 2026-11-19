@@ -56,71 +56,92 @@ class _DevicesDialogViewState extends State<DevicesDialogView>
 
         return RefreshIndicator.adaptive(
           onRefresh: () => _refresh(context),
-          child: ListView.separated(
+          child: CustomScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.symmetric(
-              horizontal: DesignSpacingTokens.md,
-            ),
-            itemCount: switch ((isInitialLoading, isInitialError)) {
-              (true, _) || (_, true) => 1,
-              _ => sessions.length + 1,
-            },
-            separatorBuilder: (_, _) => const Divider(
-              endIndent: DesignSpacingTokens.md,
-              indent: DesignSpacingTokens.md,
-            ),
-            itemBuilder: (context, index) {
-              if (isInitialLoading) {
-                return const Padding(
-                  padding: EdgeInsets.only(top: DesignSpacingTokens.xl),
-                  child: Center(child: CircularProgressIndicator()),
-                );
-              }
-              if (isInitialError) {
-                return Padding(
-                  padding: const EdgeInsets.only(top: DesignSpacingTokens.xl),
-                  child: KezinButton(
-                    type: KezinButtonType.outlined,
-                    onPressed: () => context.read<SessionsBloc>().add(
-                      const SessionsEvent.refreshed(),
-                    ),
-                    label: context.l10n.sessionsRetry,
+            slivers: [
+              if (isInitialLoading)
+                const SliverPadding(
+                  padding: EdgeInsets.only(top: KezinSpacing.spacing32),
+                  sliver: SliverToBoxAdapter(
+                    child: Center(child: CircularProgressIndicator()),
                   ),
-                );
-              }
-              if (sessions.isEmpty) {
-                return BaseListTile(
-                  margin: EdgeInsets.zero,
-                  title: context.l10n.sessionsListEmptyTitle,
-                );
-              }
-              if (index == sessions.length) {
-                return BaseListTile(
-                  margin: EdgeInsets.zero,
-                  title: context.l10n.revokeAllSessions,
-                  foregroundColor: context.designColors.error,
-                  onTap: state.revokingAll
-                      ? null
-                      : () => _confirmRevokeAllSessions(context),
-                  disableTopRadius: index != 0,
-                );
-              }
-
-              final session = sessions[index];
-              final formatted = DateFormat.yMMMd().add_jm().format(
-                session.lastActive,
-              );
-              return SessionListItem(
-                key: ValueKey(session.id),
-                title: _sessionTitle(session),
-                subtitle: context.l10n.sessionsSessionLastActive(formatted),
-                onRevoke: state.revokingAll || state.revokingSessionId != null
-                    ? null
-                    : () => _confirmRevokeSession(context, session.id),
-                disableTopRadius: index != 0,
-                disableBottomRadius: index != sessions.length,
-              );
-            },
+                )
+              else if (isInitialError)
+                SliverPadding(
+                  padding: const EdgeInsets.all(KezinSpacing.spacing16),
+                  sliver: SliverToBoxAdapter(
+                    child: KezinButton(
+                      type: KezinButtonType.outlined,
+                      onPressed: () => context.read<SessionsBloc>().add(
+                        const SessionsEvent.refreshed(),
+                      ),
+                      label: context.l10n.sessionsRetry,
+                    ),
+                  ),
+                )
+              else
+                // Shared/ListView insets: 16 around, 24 between the groups; the
+                // session rows are built lazily.
+                SliverPadding(
+                  padding: const EdgeInsets.all(KezinSpacing.spacing16),
+                  sliver: SliverMainAxisGroup(
+                    slivers: [
+                      if (sessions.isEmpty)
+                        SliverToBoxAdapter(
+                          child: KezinListGroup(
+                            children: [
+                              KezinSettingsRow(
+                                title: context.l10n.sessionsListEmptyTitle,
+                                accessory: KezinSettingsAccessory.none,
+                              ),
+                            ],
+                          ),
+                        )
+                      else ...[
+                        KezinSliverListGroup(
+                          itemCount: sessions.length,
+                          itemBuilder: (context, index) {
+                            final session = sessions[index];
+                            return SessionListItem(
+                              key: ValueKey(session.id),
+                              title: _sessionTitle(session),
+                              subtitle: context.l10n.sessionsSessionLastActive(
+                                DateFormat.yMMMd().add_jm().format(
+                                  session.lastActive,
+                                ),
+                              ),
+                              onRevoke:
+                                  state.revokingAll ||
+                                      state.revokingSessionId != null
+                                  ? null
+                                  : () => _confirmRevokeSession(
+                                      context,
+                                      session.id,
+                                    ),
+                            );
+                          },
+                        ),
+                        const SliverToBoxAdapter(
+                          child: SizedBox(height: KezinSpacing.spacing24),
+                        ),
+                        SliverToBoxAdapter(
+                          child: KezinListGroup(
+                            children: [
+                              KezinListAction(
+                                title: context.l10n.revokeAllSessions,
+                                tone: KezinActionTone.destructive,
+                                onPressed: state.revokingAll
+                                    ? null
+                                    : () => _confirmRevokeAllSessions(context),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+            ],
           ),
         );
       },

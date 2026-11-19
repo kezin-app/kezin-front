@@ -5,6 +5,7 @@
   "profileAvatarActionChange": "Изменить аватар",
   "profileAvatarActionRemove": "Удалить аватар",
   "profileAvatarActionView": "Посмотреть аватар",
+  "profileAvatarActions": "Действия с аватаром",
   "profileEditFullNameLabel": "Полное имя",
   "profileEditDiscardChanges": "Выйти без сохранения",
   "profileEditDiscardChangesMessage": "Изменения профиля ещё не сохранены.",

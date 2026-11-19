@@ -135,4 +135,35 @@ abstract final class KezinSize {
   /// `Shared/SegmentedControl` minimum width and `/Item` minimum width.
   static const double segmentedControlMinWidth = 240;
   static const double segmentMinWidth = 80;
+
+  /// `Shared/Avatar` `Placeholder Icon` per size (Small, Medium, Large,
+  /// Extra Large).
+  static const double avatarIconSmall = 16;
+  static const double avatarIconMedium = 20;
+  static const double avatarIconLarge = 28;
+  static const double avatarIconExtraLarge = 40;
+
+  /// `Shared/Avatar` `Badge Slot`: Small and Medium, Large and Extra Large.
+  static const double avatarBadgeSlotSmall = 12;
+  static const double avatarBadgeSlotLarge = 16;
+
+  /// `Shared/Badge` `Type=Dot` diameter and `Type=Count` minimum size, per
+  /// `Size` (Small, Medium).
+  static const double badgeDotSmall = 6;
+  static const double badgeDotMedium = 8;
+  static const double badgeCountSmall = 16;
+  static const double badgeCountMedium = 24;
+
+  /// `Shared/StatusLabel` minimum height.
+  static const double statusLabelMinHeight = 32;
+
+  /// `Shared/ListItem` (desktop) minimum height.
+  static const double listItemCompact = 48;
+
+  /// `Shared/ListItem/Settings` `Leading` tile and its icon.
+  static const double settingsLeading = 28;
+  static const double settingsLeadingIcon = 20;
+
+  /// `Shared/ListItem/Settings` `Chevron` accessory.
+  static const double settingsChevron = 20;
 }

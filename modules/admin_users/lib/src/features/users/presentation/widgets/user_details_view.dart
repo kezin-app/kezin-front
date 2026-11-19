@@ -3,8 +3,9 @@ import 'package:admin_users/src/common/presentation/extensions/admin_users_conte
 import 'package:admin_users/src/features/users/presentation/extensions/admin_user_localization_x.dart';
 import 'package:admin_users/src/features/users/presentation/widgets/user_actions.dart';
 import 'package:admin_users/src/features/users/presentation/widgets/user_header_card.dart';
-import 'package:admin_users/src/features/users/presentation/widgets/user_info_card.dart';
 import 'package:design_system/design_system.dart';
+import 'package:flutter/semantics.dart';
+import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
@@ -34,63 +35,94 @@ class UserDetailsView extends StatelessWidget {
     final profile = this.profile;
     final completedAt = profile?.completedAt;
     final hasActions = user.status != UserStatus.deleted;
-    final userCard = UserInfoCard(
-      title: l10n.userCardTitle,
-      rows: [
-        InfoRow(label: l10n.userId, value: user.id),
-        InfoRow(label: l10n.usersColumnEmail, value: user.email),
-        InfoRow(
-          label: l10n.usersColumnRole,
+    final userCard = KezinListGroup(
+      header: l10n.userCardTitle,
+      children: [
+        KezinSettingsRow(
+          title: l10n.userId,
+          value: user.id,
+          onTap: () => _copy(context, user.id),
+          accessory: KezinSettingsAccessory.none,
+          valueMaxLines: null,
+        ),
+        KezinSettingsRow(
+          title: l10n.usersColumnEmail,
+          value: user.email,
+          onTap: () => _copy(context, user.email),
+          accessory: KezinSettingsAccessory.none,
+          valueMaxLines: null,
+        ),
+        KezinSettingsRow(
+          title: l10n.usersColumnRole,
           value: user.role.localizedName(l10n),
+          onTap: () => _copy(context, user.role.localizedName(l10n)),
+          accessory: KezinSettingsAccessory.none,
+          valueMaxLines: null,
         ),
-        InfoRow(
-          label: l10n.usersColumnVerified,
+        KezinSettingsRow(
+          title: l10n.usersColumnVerified,
           value: user.isVerified ? l10n.usersYes : l10n.usersNo,
-          showCopyIcon: false,
+          accessory: KezinSettingsAccessory.none,
+          valueMaxLines: null,
         ),
-        InfoRow(
-          label: l10n.usersColumnProfileCompleted,
+        KezinSettingsRow(
+          title: l10n.usersColumnProfileCompleted,
           value: user.isUserDataUploaded ? l10n.usersYes : l10n.usersNo,
-          showCopyIcon: false,
+          accessory: KezinSettingsAccessory.none,
+          valueMaxLines: null,
         ),
-        InfoRow(
-          label: l10n.usersColumnCreatedAt,
+        KezinSettingsRow(
+          title: l10n.usersColumnCreatedAt,
           value: dateFormat.format(user.createdAt.toLocal()),
-          showCopyIcon: false,
+          accessory: KezinSettingsAccessory.none,
+          valueMaxLines: null,
         ),
       ],
     );
     final profileCard = profile == null
         ? null
-        : UserInfoCard(
-            title: l10n.userProfileCardTitle,
-            rows: [
-              InfoRow(label: l10n.userProfileFullName, value: profile.fullName),
-              InfoRow(
-                label: l10n.userProfilePhone,
+        : KezinListGroup(
+            header: l10n.userProfileCardTitle,
+            children: [
+              KezinSettingsRow(
+                title: l10n.userProfileFullName,
+                value: profile.fullName,
+                onTap: () => _copy(context, profile.fullName),
+                accessory: KezinSettingsAccessory.none,
+                valueMaxLines: null,
+              ),
+              KezinSettingsRow(
+                title: l10n.userProfilePhone,
                 value: _phone(profile.phoneNumber, l10n),
+                onTap: () => _copy(context, _phone(profile.phoneNumber, l10n)),
+                accessory: KezinSettingsAccessory.none,
+                valueMaxLines: null,
               ),
-              InfoRow(
-                label: l10n.userProfileAvatar,
+              KezinSettingsRow(
+                title: l10n.userProfileAvatar,
                 value: profile.avatarUrl == null ? l10n.usersNo : l10n.usersYes,
-                showCopyIcon: false,
+                accessory: KezinSettingsAccessory.none,
+                valueMaxLines: null,
               ),
-              InfoRow(
-                label: l10n.userProfileCreatedAt,
+              KezinSettingsRow(
+                title: l10n.userProfileCreatedAt,
                 value: dateFormat.format(profile.createdAt.toLocal()),
-                showCopyIcon: false,
+                accessory: KezinSettingsAccessory.none,
+                valueMaxLines: null,
               ),
-              InfoRow(
-                label: l10n.userProfileUpdatedAt,
+              KezinSettingsRow(
+                title: l10n.userProfileUpdatedAt,
                 value: dateFormat.format(profile.updatedAt.toLocal()),
-                showCopyIcon: false,
+                accessory: KezinSettingsAccessory.none,
+                valueMaxLines: null,
               ),
-              InfoRow(
-                label: l10n.userProfileCompletedAt,
+              KezinSettingsRow(
+                title: l10n.userProfileCompletedAt,
                 value: completedAt == null
                     ? l10n.usersNo
                     : dateFormat.format(completedAt.toLocal()),
-                showCopyIcon: false,
+                accessory: KezinSettingsAccessory.none,
+                valueMaxLines: null,
               ),
             ],
           );
@@ -136,5 +168,14 @@ class UserDetailsView extends StatelessWidget {
       return l10n.usersNo;
     }
     return '${phoneNumber.dialCode} ${phoneNumber.number}';
+  }
+
+  /// Copies [value] and announces it, in place of the former copy icon.
+  Future<void> _copy(BuildContext context, String value) async {
+    final view = View.of(context);
+    final direction = Directionality.of(context);
+    final message = context.l10n.userValueCopied;
+    await Clipboard.setData(ClipboardData(text: value));
+    await SemanticsService.sendAnnouncement(view, message, direction);
   }
 }

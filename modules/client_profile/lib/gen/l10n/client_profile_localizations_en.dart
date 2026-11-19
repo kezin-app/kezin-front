@@ -27,6 +27,9 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
   String get profileAvatarActionView => 'View avatar';
 
   @override
+  String get profileAvatarActions => 'Avatar actions';
+
+  @override
   String get profileEditFullNameLabel => 'Full Name';
 
   @override

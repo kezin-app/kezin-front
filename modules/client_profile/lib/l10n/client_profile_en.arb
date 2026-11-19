@@ -5,6 +5,7 @@
   "profileAvatarActionChange": "Change avatar",
   "profileAvatarActionRemove": "Remove avatar",
   "profileAvatarActionView": "View avatar",
+  "profileAvatarActions": "Avatar actions",
   "profileEditFullNameLabel": "Full Name",
   "profileEditDiscardChanges": "Discard changes",
   "profileEditDiscardChangesMessage": "Your profile changes have not been saved.",

@@ -69,5 +69,9 @@
   "usersStatusActive": "Active",
   "usersStatusBlocked": "Blocked",
   "usersStatusDeletionRequested": "Deletion requested",
-  "usersStatusDeleted": "Deleted"
+  "usersStatusDeleted": "Deleted",
+  "userValueCopied": "Copied",
+  "@userValueCopied": {
+    "description": "Announced after a user detail value is copied to the clipboard."
+  }
 }

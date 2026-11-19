@@ -1,6 +1,7 @@
 import 'package:admin_users/src/common/presentation/extensions/admin_users_context_x.dart';
 import 'package:admin_users/src/features/users/presentation/extensions/admin_user_localization_x.dart';
 import 'package:admin_users/src/features/users/presentation/widgets/user_status_chip.dart';
+import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
@@ -29,11 +30,18 @@ class UserHeaderCard extends StatelessWidget {
         padding: const EdgeInsets.all(DesignSpacingTokens.lg),
         child: Row(
           children: [
-            UserAvatar(
-              fullName: title,
-              avatarUrl: profile?.avatarUrl,
-              radius: 42,
-              format: UserAvatarFormat.square,
+            KezinAvatar(
+              size: KezinAvatarSize.extraLarge,
+              name: title,
+              image: switch (resolveMediaUrl(
+                profile?.avatarUrl,
+                baseUrl: context.di<CoreAppConfig>().baseUrl,
+              )) {
+                final url? => NetworkImage(url),
+                null => null,
+              },
+              // The name is shown next to it.
+              excludeFromSemantics: true,
             ),
             const SizedBox(width: DesignSpacingTokens.lg),
             Expanded(
@@ -59,11 +67,9 @@ class UserHeaderCard extends StatelessWidget {
                     runSpacing: DesignSpacingTokens.xs,
                     children: [
                       UserStatusChip(status: user.status),
-                      Chip(
-                        label: Text(user.role.localizedName(l10n)),
-                        visualDensity: VisualDensity.compact,
-                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                        side: BorderSide.none,
+                      KezinStatusLabel(
+                        label: user.role.localizedName(l10n),
+                        icon: KezinIcons.person,
                       ),
                     ],
                   ),

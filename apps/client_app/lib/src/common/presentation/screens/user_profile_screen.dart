@@ -51,41 +51,43 @@ class UserProfileScreen extends StatelessWidget with UiFailureHandlerMixin {
               },
             ),
 
-            const SliverToBoxAdapter(
-              child: SizedBox(height: DesignSpacingTokens.xl),
-            ),
-            UserPreferencesItemsList(
-              onNotificationsTap: () => context.read<CoreNavigationBloc>().add(
-                const CoreNavigationEvent.push(
-                  UserPreferencesNotificationsRoute(),
-                ),
-              ),
-              onAppearanceTap: () => context.read<CoreNavigationBloc>().add(
-                const CoreNavigationEvent.push(
-                  UserPreferencesAppearanceRoute(),
-                ),
-              ),
-              onLanguageTap: () => context.read<CoreNavigationBloc>().add(
-                const CoreNavigationEvent.push(UserPreferencesLocaleRoute()),
-              ),
-            ),
-            const SliverToBoxAdapter(
-              child: SizedBox(height: DesignSpacingTokens.md),
-            ),
             SliverToBoxAdapter(
-              child: BaseListTile(
-                trailing: const Icon(Icons.chevron_right),
-                leading: const Icon(Icons.devices),
-                title: context.l10n.profilePreferencesDevices,
-                onTap: () => context.read<CoreNavigationBloc>().add(
-                  const CoreNavigationEvent.push(SessionsRoute()),
-                ),
+              child: KezinListView(
+                groups: [
+                  UserPreferencesItemsList(
+                    onNotificationsTap: () =>
+                        context.read<CoreNavigationBloc>().add(
+                          const CoreNavigationEvent.push(
+                            UserPreferencesNotificationsRoute(),
+                          ),
+                        ),
+                    onAppearanceTap: () =>
+                        context.read<CoreNavigationBloc>().add(
+                          const CoreNavigationEvent.push(
+                            UserPreferencesAppearanceRoute(),
+                          ),
+                        ),
+                    onLanguageTap: () => context.read<CoreNavigationBloc>().add(
+                      const CoreNavigationEvent.push(
+                        UserPreferencesLocaleRoute(),
+                      ),
+                    ),
+                  ),
+                  KezinListGroup(
+                    children: [
+                      KezinSettingsRow(
+                        title: context.l10n.profilePreferencesDevices,
+                        leadingIcon: KezinIcons.settings,
+                        onTap: () => context.read<CoreNavigationBloc>().add(
+                          const CoreNavigationEvent.push(SessionsRoute()),
+                        ),
+                      ),
+                    ],
+                  ),
+                  AppSupportItemsList(onFAQTap: () {}, onSupportTap: () {}),
+                ],
               ),
             ),
-            const SliverToBoxAdapter(
-              child: SizedBox(height: DesignSpacingTokens.md),
-            ),
-            AppSupportItemsList(onFAQTap: () {}, onSupportTap: () {}),
             Builder(
               builder: (context) {
                 final appInfo = context.select<UserProfileBloc, AppInfo?>(
@@ -175,13 +177,18 @@ class UserProfileScreen extends StatelessWidget with UiFailureHandlerMixin {
   ) async {
     await BaseDialog.show<void>(
       context,
-      body: UserAvatar(
-        fullName: fullName,
-        avatarUrl: avatarUrl,
+      body: switch (resolveMediaUrl(
+        avatarUrl,
         baseUrl: context.di<CoreAppConfig>().baseUrl,
-        radius: 120,
-        format: UserAvatarFormat.square,
-      ),
+      )) {
+        // The photo itself, as large as the dialog allows.
+        final url? => Image(
+          image: NetworkImage(url),
+          fit: BoxFit.contain,
+          semanticLabel: fullName,
+        ),
+        null => const SizedBox.shrink(),
+      },
     );
   }
 }

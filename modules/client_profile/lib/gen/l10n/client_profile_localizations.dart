@@ -134,6 +134,12 @@ abstract class ClientProfileLocalizations {
   /// **'View avatar'**
   String get profileAvatarActionView;
 
+  /// No description provided for @profileAvatarActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Avatar actions'**
+  String get profileAvatarActions;
+
   /// No description provided for @profileEditFullNameLabel.
   ///
   /// In en, this message translates to:

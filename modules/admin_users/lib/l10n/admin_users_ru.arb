@@ -63,5 +63,6 @@
   "usersStatusActive": "Активен",
   "usersStatusBlocked": "Заблокирован",
   "usersStatusDeletionRequested": "Запрошено удаление",
-  "usersStatusDeleted": "Удален"
+  "usersStatusDeleted": "Удален",
+  "userValueCopied": "Скопировано"
 }

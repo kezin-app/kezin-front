@@ -1,6 +1,7 @@
 import 'package:admin_app/src/common/admin_app_localization_x.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/shared.dart';
 
 class SidebarAccountMenu extends StatelessWidget {
   const SidebarAccountMenu({
@@ -54,11 +55,17 @@ class SidebarAccountMenu extends StatelessWidget {
           padding: const EdgeInsets.all(DesignSpacingTokens.md),
           child: Row(
             children: [
-              UserAvatar(
-                fullName: userFullName,
-                avatarUrl: userAvatarUrl,
-                baseUrl: baseUrl,
-                radius: 24,
+              KezinAvatar(
+                name: userFullName,
+                image: switch (resolveMediaUrl(
+                  userAvatarUrl,
+                  baseUrl: baseUrl,
+                )) {
+                  final url? => NetworkImage(url),
+                  null => null,
+                },
+                // The full name is shown next to it.
+                excludeFromSemantics: true,
               ),
               const SizedBox(width: DesignSpacingTokens.sm),
               Expanded(
@@ -134,11 +141,12 @@ class SidebarAccountMenu extends StatelessWidget {
           trailing: Icon(
             controller.isOpen ? Icons.arrow_drop_down : Icons.arrow_drop_up,
           ),
-          leading: UserAvatar(
-            fullName: userFullName,
-            avatarUrl: userAvatarUrl,
-            baseUrl: baseUrl,
-            radius: 18,
+          leading: KezinAvatar(
+            name: userFullName,
+            image: switch (resolveMediaUrl(userAvatarUrl, baseUrl: baseUrl)) {
+              final url? => NetworkImage(url),
+              null => null,
+            },
           ),
           title: Text(
             userEmail ?? context.l10n.editProfile,

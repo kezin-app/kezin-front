@@ -421,6 +421,12 @@ abstract class AdminUsersLocalizations {
   /// In en, this message translates to:
   /// **'Deleted'**
   String get usersStatusDeleted;
+
+  /// Announced after a user detail value is copied to the clipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get userValueCopied;
 }
 
 class _AdminUsersLocalizationsDelegate

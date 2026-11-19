@@ -27,6 +27,9 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
   String get profileAvatarActionView => 'Аватарды көру';
 
   @override
+  String get profileAvatarActions => 'Аватармен әрекеттер';
+
+  @override
   String get profileEditFullNameLabel => 'Толық аты';
 
   @override

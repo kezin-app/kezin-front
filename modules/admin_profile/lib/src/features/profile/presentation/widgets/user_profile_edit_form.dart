@@ -82,11 +82,16 @@ class UserProfileEditForm extends StatelessWidget {
                       bottom: DesignSpacingTokens.lg,
                     ),
                     child: Center(
-                      child: UserAvatar(
-                        fullName: fullName.value,
-                        avatarUrl: avatarUrl,
-                        baseUrl: context.di<CoreAppConfig>().baseUrl,
-                        radius: 44,
+                      child: KezinAvatar(
+                        size: KezinAvatarSize.extraLarge,
+                        name: fullName.value,
+                        image: switch (resolveMediaUrl(
+                          avatarUrl,
+                          baseUrl: context.di<CoreAppConfig>().baseUrl,
+                        )) {
+                          final url? => NetworkImage(url),
+                          null => null,
+                        },
                       ),
                     ),
                   ),

@@ -5,6 +5,7 @@
   "profileAvatarActionChange": "Аватарды өзгерту",
   "profileAvatarActionRemove": "Аватарды жою",
   "profileAvatarActionView": "Аватарды көру",
+  "profileAvatarActions": "Аватармен әрекеттер",
   "profileEditFullNameLabel": "Толық аты",
   "profileEditDiscardChanges": "Сақтамай шығу",
   "profileEditDiscardChangesMessage": "Профильдегі өзгерістер әлі сақталған жоқ.",

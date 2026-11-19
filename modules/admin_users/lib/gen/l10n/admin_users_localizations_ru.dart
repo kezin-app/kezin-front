@@ -175,4 +175,7 @@ class AdminUsersLocalizationsRu extends AdminUsersLocalizations {
 
   @override
   String get usersStatusDeleted => 'Удален';
+
+  @override
+  String get userValueCopied => 'Скопировано';
 }

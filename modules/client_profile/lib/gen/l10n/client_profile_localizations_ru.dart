@@ -27,6 +27,9 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
   String get profileAvatarActionView => 'Посмотреть аватар';
 
   @override
+  String get profileAvatarActions => 'Действия с аватаром';
+
+  @override
   String get profileEditFullNameLabel => 'Полное имя';
 
   @override

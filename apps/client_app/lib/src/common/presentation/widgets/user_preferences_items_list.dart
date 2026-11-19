@@ -2,6 +2,8 @@ import 'package:client_app/src/common/client_app_localization_x.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// The preferences group of the profile screen: notifications, appearance
+/// and language, as navigation rows of one `KezinListGroup`.
 class UserPreferencesItemsList extends StatelessWidget {
   const UserPreferencesItemsList({
     required this.onNotificationsTap,
@@ -15,41 +17,24 @@ class UserPreferencesItemsList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SliverList(
-      delegate: SliverChildListDelegate([
-        BaseListTile(
+    return KezinListGroup(
+      children: [
+        KezinSettingsRow(
           onTap: onNotificationsTap,
           title: context.l10n.profilePreferencesNotificationsAndSounds,
-          leading: const Icon(Icons.notifications),
-          disableBottomRadius: true,
-          trailing: const Icon(Icons.chevron_right),
+          leadingIcon: KezinIcons.bell,
         ),
-        const Divider(
-          height: 1,
-          indent: DesignSpacingTokens.lg,
-          endIndent: DesignSpacingTokens.lg,
-        ),
-        BaseListTile(
-          disableTopRadius: true,
-          disableBottomRadius: true,
+        KezinSettingsRow(
           onTap: onAppearanceTap,
           title: context.l10n.profilePreferencesAppearance,
-          leading: const Icon(Icons.palette),
-          trailing: const Icon(Icons.chevron_right),
+          leadingIcon: KezinIcons.visibility,
         ),
-        const Divider(
-          height: 1,
-          indent: DesignSpacingTokens.lg,
-          endIndent: DesignSpacingTokens.lg,
-        ),
-        BaseListTile(
-          disableTopRadius: true,
+        KezinSettingsRow(
           onTap: onLanguageTap,
           title: context.l10n.profilePreferencesLanguage,
-          leading: const Icon(Icons.language),
-          trailing: const Icon(Icons.chevron_right),
+          leadingIcon: KezinIcons.text,
         ),
-      ]),
+      ],
     );
   }
 }

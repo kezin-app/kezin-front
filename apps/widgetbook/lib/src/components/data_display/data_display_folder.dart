@@ -1,0 +1,485 @@
+import 'package:design_system/design_system.dart';
+import 'package:kezin_widgetbook/src/components/actions/action_knobs.dart';
+import 'package:kezin_widgetbook/src/components/actions/action_stage.dart';
+import 'package:kezin_widgetbook/src/components/data_display/data_display_knobs.dart';
+import 'package:kezin_widgetbook/src/components/selection/selection_value_host.dart';
+import 'package:widgetbook/widgetbook.dart';
+
+/// `Components → Data display`: avatars, badges, status labels and the
+/// list family of page `01 — Base · Shared`, one use case per Figma
+/// variant (`Interaction` is runtime state), with a container-width and a
+/// text-length knob. Rows react to taps.
+abstract final class DataDisplayFolder {
+  static const String name = 'Data display';
+
+  /// Families in the order of `component-catalog.md`.
+  static const List<String> families = [
+    'Avatar',
+    'AvatarStack',
+    'Badge',
+    'StatusLabel',
+    'ListItem',
+    'ListItem/Settings',
+    'ListAction',
+    'ListGroup',
+    'ListView',
+    'ListFooter',
+  ];
+
+  /// Figma `Content` of `Shared/Avatar`.
+  static const List<String> avatarVariants = [
+    'Image',
+    'Initials',
+    'Placeholder',
+  ];
+
+  /// Figma `Visible` of `Shared/AvatarStack`.
+  static const Map<String, KezinAvatarStackVisible> stackVariants = {
+    'Three': KezinAvatarStackVisible.three,
+    'Five': KezinAvatarStackVisible.five,
+  };
+
+  /// Figma `Type` of `Shared/Badge`.
+  static const Map<String, KezinBadgeType> badgeVariants = {
+    'Dot': KezinBadgeType.dot,
+    'Count': KezinBadgeType.count,
+  };
+
+  /// Figma `Tone` of `Shared/StatusLabel` with its default icon.
+  static const Map<String, (KezinStatusTone, KezinIcons)> statusVariants = {
+    'Neutral': (KezinStatusTone.neutral, KezinIcons.info),
+    'Info': (KezinStatusTone.info, KezinIcons.info),
+    'Success': (KezinStatusTone.success, KezinIcons.statusSuccess),
+    'Warning': (KezinStatusTone.warning, KezinIcons.warning),
+    'Error': (KezinStatusTone.error, KezinIcons.error),
+  };
+
+  /// Figma `Selection` of `Shared/ListItem`.
+  static const Map<String, bool> selectionVariants = {
+    'Unselected': false,
+    'Selected': true,
+  };
+
+  /// Figma `Accessory` of `Shared/ListItem/Settings`.
+  static const Map<String, KezinSettingsAccessory> accessoryVariants = {
+    'Chevron': KezinSettingsAccessory.chevron,
+    'Switch': KezinSettingsAccessory.toggle,
+    'Check': KezinSettingsAccessory.check,
+    'None': KezinSettingsAccessory.none,
+  };
+
+  /// Figma `Tone` of `Shared/ListAction`.
+  static const Map<String, KezinActionTone> actionVariants = {
+    'Primary': KezinActionTone.normal,
+    'Destructive': KezinActionTone.destructive,
+  };
+
+  /// Figma `Status` of `Shared/ListFooter`.
+  static const Map<String, KezinListFooterStatus> footerVariants = {
+    'Load More': KezinListFooterStatus.loadMore,
+    'Loading': KezinListFooterStatus.loading,
+    'Error': KezinListFooterStatus.error,
+    'End': KezinListFooterStatus.end,
+  };
+
+  static WidgetbookFolder folder() => WidgetbookFolder(
+    name: name,
+    children: [
+      _avatar(),
+      _avatarStack(),
+      _badge(),
+      _statusLabel(),
+      _listItem(),
+      _settingsRow(),
+      _listAction(),
+      _listGroup(),
+      _listView(),
+      _listFooter(),
+    ],
+  );
+
+  static WidgetbookComponent _avatar() => WidgetbookComponent(
+    name: 'Avatar',
+    useCases: [
+      for (final content in avatarVariants)
+        WidgetbookUseCase(
+          name: content,
+          builder: (context) => ActionStage(
+            width: ActionKnobs.width(context),
+            child: KezinAvatar(
+              size: DataDisplayKnobs.avatarSize(context),
+              image: content == 'Image' ? DataDisplayKnobs.photo : null,
+              name: content == 'Placeholder' ? null : DataDisplayKnobs.name,
+              alt: DataDisplayKnobs.alt,
+              // Widgetbook knob name. hardcoded-ui-text: allow
+              showBorder: DataDisplayKnobs.flag(context, 'Show border'),
+              // Widgetbook knob name. hardcoded-ui-text: allow
+              badge: DataDisplayKnobs.flag(context, 'Show badge')
+                  ? const KezinBadge.dot()
+                  : null,
+              // Widgetbook knob name. hardcoded-ui-text: allow
+              loading: DataDisplayKnobs.flag(context, 'Loading'),
+            ),
+          ),
+        ),
+    ],
+  );
+
+  static WidgetbookComponent _avatarStack() => WidgetbookComponent(
+    name: 'AvatarStack',
+    useCases: [
+      for (final MapEntry(key: variant, value: visible)
+          in stackVariants.entries)
+        WidgetbookUseCase(
+          name: variant,
+          builder: (context) => ActionStage(
+            width: ActionKnobs.width(context),
+            child: KezinAvatarStack(
+              visible: visible,
+              avatars: [
+                for (final person in DataDisplayKnobs.people.take(
+                  DataDisplayKnobs.peopleCount(context),
+                ))
+                  KezinAvatar(
+                    size: KezinAvatarSize.small,
+                    name: person,
+                    showBorder: true,
+                  ),
+              ],
+              // Widgetbook knob name. hardcoded-ui-text: allow
+              overflow:
+                  DataDisplayKnobs.flag(
+                    context,
+                    'Show overflow',
+                    initialValue: true,
+                  )
+                  // Sample overflow count. hardcoded-ui-text: allow
+                  ? '+3'
+                  : null,
+              semanticLabel: DataDisplayKnobs.stackLabel,
+            ),
+          ),
+        ),
+    ],
+  );
+
+  static WidgetbookComponent _badge() => WidgetbookComponent(
+    name: 'Badge',
+    useCases: [
+      for (final MapEntry(key: variant, value: type) in badgeVariants.entries)
+        WidgetbookUseCase(
+          name: variant,
+          builder: (context) {
+            final size = DataDisplayKnobs.badgeSize(context);
+            final tone = DataDisplayKnobs.badgeTone(context);
+            return ActionStage(
+              width: ActionKnobs.width(context),
+              child: type == KezinBadgeType.dot
+                  ? KezinBadge.dot(size: size, tone: tone)
+                  : KezinBadge.count(
+                      DataDisplayKnobs.badgeCount(context),
+                      size: size,
+                      tone: tone,
+                    ),
+            );
+          },
+        ),
+    ],
+  );
+
+  static WidgetbookComponent _statusLabel() => WidgetbookComponent(
+    name: 'StatusLabel',
+    useCases: [
+      for (final MapEntry(key: variant, value: (tone, icon))
+          in statusVariants.entries)
+        WidgetbookUseCase(
+          name: variant,
+          builder: (context) => ActionStage(
+            width: ActionKnobs.width(context),
+            child: KezinStatusLabel(
+              label: DataDisplayKnobs.text(
+                context,
+                DataDisplayKnobs.statusLabel,
+                DataDisplayKnobs.longStatusLabel,
+              ),
+              tone: tone,
+              // Widgetbook knob name. hardcoded-ui-text: allow
+              icon:
+                  DataDisplayKnobs.flag(
+                    context,
+                    'Show icon',
+                    initialValue: true,
+                  )
+                  ? icon
+                  : null,
+            ),
+          ),
+        ),
+    ],
+  );
+
+  static WidgetbookComponent _listItem() => WidgetbookComponent(
+    name: 'ListItem',
+    useCases: [
+      for (final MapEntry(key: variant, value: selected)
+          in selectionVariants.entries)
+        WidgetbookUseCase(
+          name: variant,
+          builder: (context) => ActionStage(
+            width: ActionKnobs.width(context),
+            child: SelectionValueHost<bool>(
+              initialValue: selected,
+              builder: (context, value, onChanged) => KezinListItem(
+                label: DataDisplayKnobs.text(
+                  context,
+                  DataDisplayKnobs.shortTitle,
+                  DataDisplayKnobs.longTitle,
+                ),
+                // Widgetbook knob name. hardcoded-ui-text: allow
+                description: DataDisplayKnobs.flag(context, 'Show description')
+                    ? DataDisplayKnobs.description
+                    : null,
+                icon: KezinIcons.feedOutline,
+                selectedIcon: KezinIcons.feedFilled,
+                // Widgetbook knob name. hardcoded-ui-text: allow
+                badge: DataDisplayKnobs.flag(context, 'Show badge')
+                    ? const KezinBadge.count(3)
+                    : null,
+                trailingIcon:
+                    DataDisplayKnobs.flag(
+                      context,
+                      // Widgetbook knob name. hardcoded-ui-text: allow
+                      'Show trailing',
+                      initialValue: true,
+                    )
+                    ? KezinIcons.arrowForward
+                    : null,
+                selected: value,
+                enabled: ActionKnobs.enabled(context),
+                onTap: () => onChanged(!value),
+              ),
+            ),
+          ),
+        ),
+    ],
+  );
+
+  static WidgetbookComponent _settingsRow() => WidgetbookComponent(
+    name: 'ListItem/Settings',
+    useCases: [
+      for (final MapEntry(key: variant, value: accessory)
+          in accessoryVariants.entries)
+        WidgetbookUseCase(
+          name: variant,
+          builder: (context) => ActionStage(
+            width: ActionKnobs.width(context),
+            child: SelectionValueHost<bool>(
+              initialValue: accessory == KezinSettingsAccessory.check,
+              builder: (context, value, onChanged) => KezinListGroup(
+                children: [
+                  KezinSettingsRow(
+                    title: DataDisplayKnobs.text(
+                      context,
+                      DataDisplayKnobs.shortTitle,
+                      DataDisplayKnobs.longTitle,
+                    ),
+                    description:
+                        DataDisplayKnobs.flag(
+                          context,
+                          // Widgetbook knob name. hardcoded-ui-text: allow
+                          'Show description',
+                        )
+                        ? DataDisplayKnobs.description
+                        : null,
+                    leadingIcon:
+                        DataDisplayKnobs.flag(
+                          context,
+                          // Widgetbook knob name. hardcoded-ui-text: allow
+                          'Show leading',
+                          initialValue: true,
+                        )
+                        ? KezinIcons.person
+                        : null,
+                    // Widgetbook knob name. hardcoded-ui-text: allow
+                    value: DataDisplayKnobs.flag(context, 'Show value')
+                        ? DataDisplayKnobs.value
+                        : null,
+                    // Widgetbook knob name. hardcoded-ui-text: allow
+                    badge: DataDisplayKnobs.flag(context, 'Show badge')
+                        ? const KezinBadge.count(2)
+                        : null,
+                    accessory: accessory,
+                    tone: DataDisplayKnobs.tone(context),
+                    selected: value,
+                    onSwitchChanged: onChanged,
+                    onTap: accessory == KezinSettingsAccessory.toggle
+                        ? null
+                        : () => onChanged(!value),
+                    enabled: ActionKnobs.enabled(context),
+                    loading: ActionKnobs.loading(context),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+    ],
+  );
+
+  static WidgetbookComponent _listAction() => WidgetbookComponent(
+    name: 'ListAction',
+    useCases: [
+      for (final MapEntry(key: variant, value: tone) in actionVariants.entries)
+        WidgetbookUseCase(
+          name: variant,
+          builder: (context) => ActionStage(
+            width: ActionKnobs.width(context),
+            child: KezinListGroup(
+              children: [
+                KezinListAction(
+                  title: DataDisplayKnobs.text(
+                    context,
+                    // Sample action title. hardcoded-ui-text: allow
+                    'Изменить фото профиля',
+                    DataDisplayKnobs.longTitle,
+                  ),
+                  icon: KezinIcons.camera,
+                  tone: tone,
+                  onPressed: ActionKnobs.enabled(context) ? () {} : null,
+                ),
+              ],
+            ),
+          ),
+        ),
+    ],
+  );
+
+  static WidgetbookComponent _listGroup() => WidgetbookComponent(
+    name: 'ListGroup',
+    useCases: [
+      WidgetbookUseCase(
+        name: 'Default',
+        builder: (context) {
+          final count = DataDisplayKnobs.rowCount(context);
+          final title = DataDisplayKnobs.text(
+            context,
+            DataDisplayKnobs.shortTitle,
+            DataDisplayKnobs.longTitle,
+          );
+          return ActionStage(
+            width: ActionKnobs.width(context),
+            child: KezinListGroup(
+              // Widgetbook knob name. hardcoded-ui-text: allow
+              header: DataDisplayKnobs.flag(context, 'Show header')
+                  ? DataDisplayKnobs.groupHeader
+                  : null,
+              // Widgetbook knob name. hardcoded-ui-text: allow
+              footer: DataDisplayKnobs.flag(context, 'Show footer')
+                  ? DataDisplayKnobs.groupFooter
+                  : null,
+              children: [
+                for (final (index, (rowTitle, icon))
+                    in DataDisplayKnobs.rows.take(count).indexed)
+                  KezinSettingsRow(
+                    title: index == 0 ? title : rowTitle,
+                    leadingIcon: icon,
+                    onTap: () {},
+                  ),
+              ],
+            ),
+          );
+        },
+      ),
+    ],
+  );
+
+  static WidgetbookComponent _listView() => WidgetbookComponent(
+    name: 'ListView',
+    useCases: [
+      WidgetbookUseCase(
+        name: 'Default',
+        builder: (context) => ActionStage(
+          width: ActionKnobs.width(context),
+          child: SelectionValueHost<bool>(
+            initialValue: true,
+            builder: (context, value, onChanged) => KezinListView(
+              groups: [
+                KezinListGroup(
+                  children: [
+                    KezinListAction(
+                      // Sample action title. hardcoded-ui-text: allow
+                      title: 'Изменить фото профиля',
+                      icon: KezinIcons.camera,
+                      onPressed: () {},
+                    ),
+                  ],
+                ),
+                KezinListGroup(
+                  children: [
+                    for (final (title, icon) in DataDisplayKnobs.rows.take(3))
+                      KezinSettingsRow(
+                        title: title,
+                        leadingIcon: icon,
+                        onTap: () {},
+                      ),
+                  ],
+                ),
+                KezinListGroup(
+                  header: DataDisplayKnobs.groupHeader,
+                  footer: DataDisplayKnobs.groupFooter,
+                  children: [
+                    KezinSettingsRow(
+                      title: DataDisplayKnobs.shortTitle,
+                      leadingIcon: KezinIcons.bell,
+                      accessory: KezinSettingsAccessory.toggle,
+                      selected: value,
+                      onSwitchChanged: onChanged,
+                    ),
+                    KezinSettingsRow(
+                      // Sample row title. hardcoded-ui-text: allow
+                      title: 'Язык',
+                      leadingIcon: KezinIcons.text,
+                      value: DataDisplayKnobs.value,
+                      onTap: () {},
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ],
+  );
+
+  static WidgetbookComponent _listFooter() => WidgetbookComponent(
+    name: 'ListFooter',
+    useCases: [
+      for (final MapEntry(key: variant, value: status)
+          in footerVariants.entries)
+        WidgetbookUseCase(
+          name: variant,
+          builder: (context) => ActionStage(
+            width: ActionKnobs.width(context),
+            child: switch (status) {
+              KezinListFooterStatus.loadMore => KezinListFooter.loadMore(
+                label: DataDisplayKnobs.loadMore,
+                onPressed: () {},
+              ),
+              KezinListFooterStatus.loading => const KezinListFooter.loading(
+                text: DataDisplayKnobs.loading,
+              ),
+              KezinListFooterStatus.error => KezinListFooter.error(
+                message: DataDisplayKnobs.error,
+                retryLabel: DataDisplayKnobs.retry,
+                onRetry: () {},
+              ),
+              KezinListFooterStatus.end => const KezinListFooter.end(
+                text: DataDisplayKnobs.end,
+              ),
+            },
+          ),
+        ),
+    ],
+  );
+}

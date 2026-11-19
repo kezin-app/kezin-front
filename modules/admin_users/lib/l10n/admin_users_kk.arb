@@ -63,5 +63,6 @@
   "usersStatusActive": "Белсенді",
   "usersStatusBlocked": "Бұғатталған",
   "usersStatusDeletionRequested": "Жою сұралды",
-  "usersStatusDeleted": "Жойылған"
+  "usersStatusDeleted": "Жойылған",
+  "userValueCopied": "Көшірілді"
 }

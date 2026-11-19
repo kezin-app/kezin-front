@@ -175,4 +175,7 @@ class AdminUsersLocalizationsKk extends AdminUsersLocalizations {
 
   @override
   String get usersStatusDeleted => 'Жойылған';
+
+  @override
+  String get userValueCopied => 'Көшірілді';
 }

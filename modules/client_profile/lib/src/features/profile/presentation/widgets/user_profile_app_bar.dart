@@ -168,14 +168,25 @@ class ExpandedHeader extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            UserAvatar(
-              fullName: fullName ?? '',
-              avatarUrl: avatarUrl,
-              baseUrl: context.di<CoreAppConfig>().baseUrl,
-              radius: 70,
-              loading: avatarLoading,
-              loadingProgress: avatarLoadingProgress,
+            _TappableAvatar(
               onTap: onAvatarTap,
+              child: KezinAvatar(
+                size: KezinAvatarSize.extraLarge,
+                name: fullName,
+                image: switch (resolveMediaUrl(
+                  avatarUrl,
+                  baseUrl: context.di<CoreAppConfig>().baseUrl,
+                )) {
+                  final url? => NetworkImage(url),
+                  null => null,
+                },
+                // Upload progress is shown as a ring on the loading cover.
+                loading: avatarLoading,
+                progress: avatarLoadingProgress,
+                // The full name is shown below it; a tappable avatar is
+                // named by its button.
+                excludeFromSemantics: fullName != null || onAvatarTap != null,
+              ),
             ),
             const SizedBox(height: 8),
             if (fullName != null)
@@ -209,6 +220,57 @@ class ExpandedHeader extends StatelessWidget {
             ],
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Makes the avatar a circular button when [onTap] is given, named
+/// "Avatar actions": the avatar (80) is the 48 dp target, and the ink
+/// highlight and the keyboard focus ring are drawn above it.
+class _TappableAvatar extends StatefulWidget {
+  const _TappableAvatar({required this.onTap, required this.child});
+
+  final VoidCallback? onTap;
+  final Widget child;
+
+  @override
+  State<_TappableAvatar> createState() => _TappableAvatarState();
+}
+
+class _TappableAvatarState extends State<_TappableAvatar> {
+  bool _focused = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final onTap = widget.onTap;
+    if (onTap == null) return widget.child;
+    final showRing =
+        _focused &&
+        FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
+    return Semantics(
+      button: true,
+      label: context.l10n.profileAvatarActions,
+      child: Stack(
+        children: [
+          widget.child,
+          Positioned.fill(
+            child: Material(
+              type: MaterialType.transparency,
+              shape: CircleBorder(
+                side: showRing
+                    ? context.kezinElevations.focusIndicator
+                    : BorderSide.none,
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                customBorder: const CircleBorder(),
+                onTap: onTap,
+                onFocusChange: (focused) => setState(() => _focused = focused),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

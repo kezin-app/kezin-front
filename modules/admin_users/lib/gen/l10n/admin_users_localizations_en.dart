@@ -175,4 +175,7 @@ class AdminUsersLocalizationsEn extends AdminUsersLocalizations {
 
   @override
   String get usersStatusDeleted => 'Deleted';
+
+  @override
+  String get userValueCopied => 'Copied';
 }
