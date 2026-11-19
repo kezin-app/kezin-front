@@ -73,7 +73,8 @@ class SessionsScreen extends StatelessWidget
                 if (isInitialError) {
                   return Padding(
                     padding: const EdgeInsets.only(top: DesignSpacingTokens.xl),
-                    child: BaseButton.secondary(
+                    child: KezinButton(
+                      type: KezinButtonType.outlined,
                       onPressed: () => context.read<SessionsBloc>().add(
                         const SessionsEvent.refreshed(),
                       ),

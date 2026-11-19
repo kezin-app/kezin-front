@@ -1,4 +1,5 @@
 import 'package:design_system/design_system.dart';
+import 'package:kezin_widgetbook/src/components/actions/actions_folder.dart';
 import 'package:kezin_widgetbook/src/foundations/elevation_page.dart';
 import 'package:kezin_widgetbook/src/foundations/icons_page.dart';
 import 'package:kezin_widgetbook/src/foundations/palette_page.dart';
@@ -20,6 +21,7 @@ class KezinWidgetbook extends StatelessWidget {
   final String initialRoute;
 
   static const String foundationsFolder = 'Foundations';
+  static const String componentsFolder = 'Components';
   static const String lightThemeName = 'Light';
   static const String darkThemeName = 'Dark';
 
@@ -54,6 +56,10 @@ class KezinWidgetbook extends StatelessWidget {
         _page(IconsPage.name, const IconsPage()),
       ],
     ),
+    WidgetbookFolder(
+      name: componentsFolder,
+      children: [ActionsFolder.folder()],
+    ),
   ];
 
   /// A component with a single use case; Widgetbook lists it as one entry.
@@ -75,6 +81,11 @@ class _CatalogueApp extends StatelessWidget {
   Widget build(BuildContext context) => MaterialApp(
     debugShowCheckedModeBanner: false,
     theme: KezinTheme.light(),
+    localizationsDelegates: const [
+      ...GlobalMaterialLocalizations.delegates,
+      DesignSystemLocalizations.delegate,
+    ],
+    supportedLocales: DesignSystemLocalizations.supportedLocales,
     home: child,
   );
 }

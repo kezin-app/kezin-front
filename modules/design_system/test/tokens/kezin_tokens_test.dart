@@ -215,6 +215,13 @@ void main() {
       'tableRow': KezinSize.tableRow,
       'strokeDefault': KezinSize.strokeDefault,
       'strokeEmphasized': KezinSize.strokeEmphasized,
+      'buttonMinWidth': KezinSize.buttonMinWidth,
+      'fab': KezinSize.fab,
+      'brandButtonMinWidth': KezinSize.brandButtonMinWidth,
+      'googleLogo': KezinSize.googleLogo,
+      'iconSmall': KezinSize.iconSmall,
+      'progressCircular': KezinSize.progressCircular,
+      'progressCircularStroke': KezinSize.progressCircularStroke,
     }, expectedComponentSizes);
   });
 

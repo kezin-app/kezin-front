@@ -125,19 +125,21 @@ class UserProfileEditForm extends StatelessWidget {
                         onRemoveAccountPressed != null) ...[
                       const SizedBox(height: DesignSpacingTokens.xl),
                       if (onLogoutPressed != null)
-                        BaseButton.secondary(
+                        KezinButton(
+                          type: KezinButtonType.outlined,
                           onPressed: onLogoutPressed,
                           label: l10n.profileEditLogout,
-                          leadingIcon: const Icon(Icons.logout),
                         ),
                       if (onLogoutPressed != null &&
                           onRemoveAccountPressed != null)
                         const SizedBox(height: DesignSpacingTokens.sm),
                       if (onRemoveAccountPressed != null)
-                        BaseButton.destructive(
+                        KezinButton(
+                          type: KezinButtonType.outlined,
+                          tone: KezinActionTone.destructive,
                           onPressed: onRemoveAccountPressed,
                           label: l10n.profileEditRemoveAccount,
-                          leadingIcon: const Icon(Icons.delete_outline),
+                          leadingIcon: KezinIcons.trash,
                           loading: accountDeletionStatus.isLoading,
                         ),
                     ],
@@ -152,9 +154,8 @@ class UserProfileEditForm extends StatelessWidget {
           padding: const EdgeInsets.symmetric(
             horizontal: DesignSpacingTokens.md,
           ),
-          child: BaseButton.primary(
-            onPressed: onSavePressed,
-            disabled: !canSaveChanges,
+          child: KezinButton(
+            onPressed: canSaveChanges ? onSavePressed : null,
             loading: saveStatus.isLoading,
             label: l10n.profileEditSaveChanges,
           ),

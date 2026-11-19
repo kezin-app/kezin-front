@@ -1,4 +1,11 @@
 {
   "@@locale": "kk",
-  "countryDialCodeOption": "{dialCode} ({countryCode})"
+  "countryDialCodeOption": "{dialCode} ({countryCode})",
+  "appleButtonSignIn": "Apple арқылы кіру",
+  "appleButtonSignUp": "Apple арқылы тіркелу",
+  "appleButtonContinue": "Apple арқылы жалғастыру",
+  "googleButtonSignIn": "Google арқылы кіру",
+  "googleButtonSignUp": "Google арқылы тіркелу",
+  "googleButtonContinue": "Google арқылы жалғастыру",
+  "actionLoading": "Жүктелуде"
 }

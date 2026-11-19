@@ -79,13 +79,14 @@ class _AdminOtpScreenState extends State<AdminOtpScreen>
                             },
                           ),
                           const SizedBox(height: DesignSpacingTokens.md),
-                          BaseButton.primary(
+                          KezinButton(
                             label: context.l10n.authSubmitOtp,
                             loading: state.status.isLoading,
-                            disabled: !canSubmit,
-                            onPressed: () => context.read<AuthBloc>().add(
-                              const AuthEvent.submitOtp(),
-                            ),
+                            onPressed: canSubmit
+                                ? () => context.read<AuthBloc>().add(
+                                    const AuthEvent.submitOtp(),
+                                  )
+                                : null,
                           ),
                           const SizedBox(height: DesignSpacingTokens.lg),
                         ],

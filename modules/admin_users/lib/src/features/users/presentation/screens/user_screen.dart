@@ -87,7 +87,8 @@ class _UserScreenState extends State<UserScreen> {
                         children: [
                           Text(error.messageTextOrDefault(context)),
                           const SizedBox(height: DesignSpacingTokens.md),
-                          BaseButton.secondary(
+                          KezinButton(
+                            type: KezinButtonType.outlined,
                             onPressed: () => context.read<UserBloc>().add(
                               UserEvent.started(widget.userId),
                             ),

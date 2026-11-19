@@ -98,13 +98,14 @@ class _AdminSignInScreenState extends State<AdminSignInScreen>
                         errorText: state.emailField.error,
                       ),
                       const SizedBox(height: DesignSpacingTokens.md),
-                      BaseButton.primary(
+                      KezinButton(
                         label: context.l10n.authSubmitEmail,
                         loading: state.status.isLoading,
-                        disabled: !canSubmit,
-                        onPressed: () => context.read<AuthBloc>().add(
-                          const AuthEvent.submitEmail(),
-                        ),
+                        onPressed: canSubmit
+                            ? () => context.read<AuthBloc>().add(
+                                const AuthEvent.submitEmail(),
+                              )
+                            : null,
                       ),
                       const SizedBox(height: DesignSpacingTokens.lg),
                     ],

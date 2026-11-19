@@ -21,24 +21,24 @@ class UsersPagination extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
-        BaseButton.secondary(
-          onPressed: pagination.hasPrevious
-              ? () => onPageChanged(pagination.page - 1)
-              : null,
-          disabled: loading || !pagination.hasPrevious,
+        KezinButton(
+          type: KezinButtonType.outlined,
+          onPressed: loading || !pagination.hasPrevious
+              ? null
+              : () => onPageChanged(pagination.page - 1),
           label: l10n.usersPreviousPage,
-          leadingIcon: const Icon(Icons.chevron_left),
+          leadingIcon: KezinIcons.arrowBack,
         ),
         const SizedBox(width: DesignSpacingTokens.md),
         Text(l10n.usersPagination(pagination.page, pagination.totalPages)),
         const SizedBox(width: DesignSpacingTokens.md),
-        BaseButton.secondary(
-          onPressed: pagination.hasNext
-              ? () => onPageChanged(pagination.page + 1)
-              : null,
-          disabled: loading || !pagination.hasNext,
+        KezinButton(
+          type: KezinButtonType.outlined,
+          onPressed: loading || !pagination.hasNext
+              ? null
+              : () => onPageChanged(pagination.page + 1),
           label: l10n.usersNextPage,
-          trailingIcon: const Icon(Icons.chevron_right),
+          trailingIcon: KezinIcons.arrowForward,
         ),
       ],
     );

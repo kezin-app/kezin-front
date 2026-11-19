@@ -14,6 +14,20 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart' as _svg;
 import 'package:vector_graphics/vector_graphics.dart' as _vg;
 
+class $AssetsBrandGen {
+  const $AssetsBrandGen();
+
+  /// File path: assets/brand/apple_logo.svg
+  SvgGenImage get appleLogo => const SvgGenImage('assets/brand/apple_logo.svg');
+
+  /// File path: assets/brand/google_logo.svg
+  SvgGenImage get googleLogo =>
+      const SvgGenImage('assets/brand/google_logo.svg');
+
+  /// List of all assets
+  List<SvgGenImage> get values => [appleLogo, googleLogo];
+}
+
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
@@ -274,6 +288,7 @@ class $AssetsIconsKezinGen {
 abstract final class Assets {
   static const String package = 'design_system';
 
+  static const $AssetsBrandGen brand = $AssetsBrandGen();
   static const $AssetsIconsGen icons = $AssetsIconsGen();
 }
 

@@ -124,10 +124,12 @@ class UserProfileEditForm extends StatelessWidget {
                       ),
                       if (onRemoveAccountPressed != null) ...[
                         const SizedBox(height: DesignSpacingTokens.xl),
-                        BaseButton.destructive(
+                        KezinButton(
+                          type: KezinButtonType.outlined,
+                          tone: KezinActionTone.destructive,
                           onPressed: onRemoveAccountPressed,
                           label: l10n.profileEditRemoveAccount,
-                          leadingIcon: const Icon(Icons.delete_outline),
+                          leadingIcon: KezinIcons.trash,
                           loading: accountDeletionStatus.isLoading,
                         ),
                       ],
@@ -143,9 +145,8 @@ class UserProfileEditForm extends StatelessWidget {
           left: DesignSpacingTokens.md,
           right: DesignSpacingTokens.md,
           bottom: DesignSpacingTokens.md,
-          child: BaseButton.primary(
-            onPressed: onSavePressed,
-            disabled: !canSaveChanges,
+          child: KezinButton(
+            onPressed: canSaveChanges ? onSavePressed : null,
             loading: saveStatus.isLoading,
             label: l10n.profileEditSaveChanges,
           ),

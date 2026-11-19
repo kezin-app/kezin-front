@@ -16,6 +16,7 @@ dependencies:
   flutter_svg: ^2.4.0
   intl: ^0.20.2
   material_ui: ^1.11.1
+  sign_in_with_apple: ^8.2.0
 
 dev_dependencies:
   build_runner: ^2.13.0
@@ -31,6 +32,7 @@ index_generator:
     - "src/theme/kezin_color_scheme.dart"
     - "src/theme/kezin_component_themes.dart"
     - "src/theme/kezin_text_theme.dart"
+    - "src/actions/internal/**"
   libraries:
     - directory_path: lib
       include:
@@ -40,6 +42,7 @@ index_generator:
 flutter:
   generate: true
   assets:
+    - assets/brand/
     - assets/icons/country_flags/
     - assets/icons/kezin/
 

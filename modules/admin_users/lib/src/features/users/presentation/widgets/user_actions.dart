@@ -36,25 +36,28 @@ class UserActions extends StatelessWidget {
       runSpacing: DesignSpacingTokens.sm,
       children: [
         if (canApproveDeletion)
-          BaseButton.destructive(
+          KezinButton(
+            type: KezinButtonType.outlined,
+            tone: KezinActionTone.destructive,
             onPressed: onApproveDeletionRequest,
             loading: loading,
             label: l10n.userActionApproveDeletionRequest,
-            leadingIcon: const Icon(Icons.delete_outline),
+            leadingIcon: KezinIcons.trash,
           ),
         if (canBlock)
-          BaseButton.destructive(
+          KezinButton(
+            type: KezinButtonType.outlined,
+            tone: KezinActionTone.destructive,
             onPressed: onBlockUser,
             loading: loading,
             label: l10n.userActionBlock,
-            leadingIcon: const Icon(Icons.block_outlined),
           ),
         if (canUnblock)
-          BaseButton.secondary(
+          KezinButton(
+            type: KezinButtonType.outlined,
             onPressed: onUnblockUser,
             loading: loading,
             label: l10n.userActionUnblock,
-            leadingIcon: const Icon(Icons.lock_open_outlined),
           ),
       ],
     );

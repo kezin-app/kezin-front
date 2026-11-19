@@ -1,0 +1,177 @@
+import 'package:design_system/design_system.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:kezin_widgetbook/src/components/actions/action_knobs.dart';
+import 'package:kezin_widgetbook/src/components/actions/action_stage.dart';
+import 'package:kezin_widgetbook/src/components/actions/actions_folder.dart';
+import 'package:kezin_widgetbook/src/kezin_widgetbook.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:widgetbook/widgetbook.dart';
+
+import '../../../../modules/design_system/test/support/package_assets.dart';
+
+String title(String name) => '${name[0].toUpperCase()}${name.substring(1)}';
+
+void main() {
+  usePackageAssets();
+
+  Future<void> pumpCatalogue(
+    WidgetTester tester, {
+    String initialRoute = '/',
+  }) async {
+    tester.view.physicalSize = const Size(1600, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(KezinWidgetbook(initialRoute: initialRoute));
+    // Loading spinners never settle; a few frames lay the use case out.
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+
+  /// The family components with the widget type each use case shows.
+  const families = {
+    'Button': KezinButton,
+    'IconButton': KezinIconButton,
+    'SplitButton': KezinSplitButton,
+    'ButtonGroup': KezinButtonGroup,
+    'Link': KezinLink,
+    'ToggleIconButton': KezinToggleIconButton,
+    'FAB': KezinFab,
+    'Button/Apple': KezinAppleButton,
+    'Button/Google': KezinGoogleButton,
+  };
+
+  List<WidgetbookComponent> components() => [
+    ...?ActionsFolder.folder().children?.cast<WidgetbookComponent>(),
+  ];
+
+  test('every action family of the component catalog has use cases', () {
+    final all = components();
+    expect(all.map((component) => component.name), families.keys);
+    expect(ActionsFolder.families, families.keys);
+    final useCases = {
+      for (final component in all)
+        component.name: component.useCases.map((useCase) => useCase.name),
+    };
+    expect(useCases['Button'], ['Primary', 'Secondary', 'Outlined', 'Text']);
+    expect(useCases['IconButton'], [
+      'Primary',
+      'Secondary',
+      'Outlined',
+      'Text',
+    ]);
+    expect(useCases['SplitButton'], ['Idle', 'Loading', 'Menu open']);
+    expect(useCases['ButtonGroup'], ['Horizontal', 'Vertical']);
+    expect(useCases['Link'], ['Medium', 'Large']);
+    expect(useCases['ToggleIconButton'], ['Unselected', 'Selected']);
+    expect(useCases['FAB'], ['Regular', 'Extended']);
+    expect(useCases['Button/Apple'], ['White Outline', 'Black', 'White']);
+    expect(useCases['Button/Google'], ['Neutral', 'Light', 'Dark']);
+  });
+
+  testWidgets('navigation lists Components → Actions', (tester) async {
+    await pumpCatalogue(tester);
+    expect(find.text(KezinWidgetbook.componentsFolder), findsOneWidget);
+    expect(find.text(ActionsFolder.name), findsOneWidget);
+  });
+
+  T first<T extends Widget>(WidgetTester tester) =>
+      tester.widget<T>(find.byType(T).first);
+
+  /// Checks that each use case renders its Figma variant.
+  final variants = <String, void Function(WidgetTester, String)>{
+    for (final type in KezinButtonType.values) ...{
+      'Button/${title(type.name)}': (tester, reason) {
+        final button = first<KezinButton>(tester);
+        expect(button.type, type, reason: reason);
+        expect(button.size, KezinButtonSize.medium, reason: reason);
+        expect(button.loading, isFalse, reason: reason);
+      },
+      'IconButton/${title(type.name)}': (tester, reason) {
+        final button = first<KezinIconButton>(tester);
+        expect(button.type, type, reason: reason);
+        expect(button.loading, isFalse, reason: reason);
+      },
+    },
+    for (final (name, loading, menuOpen) in [
+      ('Idle', false, false),
+      ('Loading', true, false),
+      ('Menu open', false, true),
+    ])
+      'SplitButton/$name': (tester, reason) {
+        final split = first<KezinSplitButton>(tester);
+        expect(split.loading, loading, reason: reason);
+        expect(split.menuOpen, menuOpen, reason: reason);
+        expect(split.menuSemanticLabel, ActionKnobs.menuLabel, reason: reason);
+      },
+    for (final orientation in KezinButtonGroupOrientation.values)
+      'ButtonGroup/${title(orientation.name)}': (tester, reason) => expect(
+        first<KezinButtonGroup>(tester).orientation,
+        orientation,
+        reason: reason,
+      ),
+    for (final size in KezinLinkSize.values)
+      'Link/${title(size.name)}': (tester, reason) =>
+          expect(first<KezinLink>(tester).size, size, reason: reason),
+    for (final selected in [false, true])
+      'ToggleIconButton/${selected ? 'Selected' : 'Unselected'}':
+          (tester, reason) => expect(
+            first<KezinToggleIconButton>(tester).selected,
+            selected,
+            reason: reason,
+          ),
+    for (final type in KezinFabType.values)
+      'FAB/${title(type.name)}': (tester, reason) =>
+          expect(first<KezinFab>(tester).type, type, reason: reason),
+    for (final (name, style) in [
+      ('White Outline', KezinAppleButtonStyle.whiteOutline),
+      ('Black', KezinAppleButtonStyle.black),
+      ('White', KezinAppleButtonStyle.white),
+    ])
+      'Button/Apple/$name': (tester, reason) => expect(
+        first<KezinAppleButton>(tester).style,
+        style,
+        reason: reason,
+      ),
+    for (final theme in KezinGoogleButtonTheme.values)
+      'Button/Google/${title(theme.name)}': (tester, reason) => expect(
+        first<KezinGoogleButton>(tester).theme,
+        theme,
+        reason: reason,
+      ),
+  };
+
+  testWidgets('every use case renders its action in a sized stage', (
+    tester,
+  ) async {
+    for (final component in components()) {
+      for (final useCase in component.useCases) {
+        final path = [
+          KezinWidgetbook.componentsFolder,
+          ActionsFolder.name,
+          component.name,
+          useCase.name,
+        ].join('/').replaceAll(' ', '-').toLowerCase();
+        await pumpCatalogue(tester, initialRoute: '/?path=$path');
+
+        final reason = path;
+        expect(tester.takeException(), isNull, reason: reason);
+        expect(
+          find.byType(families[component.name] ?? Never),
+          findsWidgets,
+          reason: reason,
+        );
+        final stage = tester.widget<ActionStage>(find.byType(ActionStage));
+        expect(
+          stage.width,
+          KezinSize.referenceWidthMobile,
+          reason: reason,
+        );
+        final variant = variants['${component.name}/${useCase.name}'];
+        expect(variant, isNotNull, reason: reason);
+        variant?.call(tester, reason);
+
+        await tester.pumpWidget(const SizedBox.shrink());
+      }
+    }
+  });
+}

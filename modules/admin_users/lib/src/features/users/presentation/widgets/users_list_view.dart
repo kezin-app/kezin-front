@@ -116,7 +116,8 @@ class UsersListView extends StatelessWidget {
                       children: [
                         Text(error.messageTextOrDefault(context)),
                         const SizedBox(height: DesignSpacingTokens.md),
-                        BaseButton.secondary(
+                        KezinButton(
+                          type: KezinButtonType.outlined,
                           onPressed: () => context.read<UsersListBloc>().add(
                             const UsersListEvent.refreshed(),
                           ),

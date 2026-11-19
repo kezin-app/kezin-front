@@ -15,4 +15,25 @@ class DesignSystemLocalizationsRu extends DesignSystemLocalizations {
   String countryDialCodeOption(String dialCode, String countryCode) {
     return '$dialCode ($countryCode)';
   }
+
+  @override
+  String get appleButtonSignIn => 'Вход с Apple';
+
+  @override
+  String get appleButtonSignUp => 'Регистрация с Apple';
+
+  @override
+  String get appleButtonContinue => 'Продолжить с Apple';
+
+  @override
+  String get googleButtonSignIn => 'Войти через Google';
+
+  @override
+  String get googleButtonSignUp => 'Зарегистрироваться через Google';
+
+  @override
+  String get googleButtonContinue => 'Продолжить через Google';
+
+  @override
+  String get actionLoading => 'Загрузка';
 }

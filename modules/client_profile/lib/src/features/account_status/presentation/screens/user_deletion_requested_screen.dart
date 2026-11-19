@@ -43,7 +43,7 @@ class UserDeletionRequestedScreen extends StatelessWidget {
                 style: context.designTextTheme.bodyMedium,
               ),
               const SizedBox(height: DesignSpacingTokens.xl),
-              BaseButton.primary(
+              KezinButton(
                 onPressed: () => context.read<CoreNavigationBloc>().add(
                   const CoreNavigationEvent.loggedOut(),
                 ),

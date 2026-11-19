@@ -37,7 +37,7 @@ class UserDeletionRequestedScreen extends StatelessWidget {
                 style: context.designTextTheme.bodyMedium,
               ),
               const SizedBox(height: DesignSpacingTokens.xl),
-              BaseButton.primary(
+              KezinButton(
                 onPressed: () {
                   context.router.markUrlStateForReplace();
                   context.read<CoreNavigationBloc>().add(

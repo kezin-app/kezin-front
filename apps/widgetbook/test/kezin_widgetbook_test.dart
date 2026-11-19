@@ -88,7 +88,8 @@ void main() {
 
     await tester.tap(find.text('Addons'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Light'));
+    // The theme dropdown shows its value in more than one widget.
+    await tester.tap(find.text('Light').last);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Dark').last);
     await tester.pumpAndSettle();

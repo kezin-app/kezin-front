@@ -72,13 +72,16 @@ class _AuthOtpScreenState extends State<AuthOtpScreen>
                     errorText: state.otpCodeField.error,
                   ),
                   const SizedBox(height: DesignSpacingTokens.md),
-                  BaseButton.primary(
+                  KezinButton(
                     label: l10n.authSubmitOtp,
                     loading: state.status.isLoading,
-                    disabled: !canSubmit,
-                    onPressed: () {
-                      context.read<AuthBloc>().add(const AuthEvent.submitOtp());
-                    },
+                    onPressed: canSubmit
+                        ? () {
+                            context.read<AuthBloc>().add(
+                              const AuthEvent.submitOtp(),
+                            );
+                          }
+                        : null,
                   ),
                 ],
               ),

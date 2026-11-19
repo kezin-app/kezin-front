@@ -269,14 +269,15 @@ class _UserProfileEditScreenState extends State<UserProfileEditScreen>
       title: context.l10n.profileEditPhoneVerificationRequestTitle,
       context: context,
       actions: [
-        BaseButton.secondary(
+        KezinButton(
+          type: KezinButtonType.outlined,
           onPressed: () => Navigator.pop<bool>(context, false),
           label: context.l10n.dismiss,
         ),
-        BaseButton.primary(
+        KezinButton(
           onPressed: () => Navigator.pop<bool>(context, true),
           label: context.l10n.profileEditPhoneVerificationSendCode,
-          trailingIcon: const Icon(Icons.chevron_right),
+          trailingIcon: KezinIcons.arrowForward,
         ),
       ],
       builder: (context) => Padding(

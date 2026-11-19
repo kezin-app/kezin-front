@@ -61,6 +61,28 @@ abstract final class KezinSize {
   static const double tableHeaderRow = 56;
   static const double tableRow = 64;
 
+  /// `Shared/Button/*` minimum width.
+  static const double buttonMinWidth = 64;
+
+  /// `Shared/FAB` container height, and width of the Regular type.
+  static const double fab = 56;
+
+  /// `Shared/Button/Apple`, `Shared/Button/Google` minimum width.
+  static const double brandButtonMinWidth = 140;
+
+  /// `Shared/Button/Google` logo.
+  static const double googleLogo = 20;
+
+  /// Small glyph, `Shared/Link` external icon.
+  static const double iconSmall = 16;
+
+  /// `.Shared/Internal/Spinner` diameter.
+  static const double progressCircular = 20;
+
+  /// `.Shared/Internal/Spinner` ring width: the 20 dp arc with a 0.75 inner
+  /// radius ratio.
+  static const double progressCircularStroke = 2.5;
+
   /// Default outline of controls, cards and dividers.
   static const double strokeDefault = 1;
 

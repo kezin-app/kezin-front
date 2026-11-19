@@ -290,6 +290,13 @@ const expectedComponentSizes = <String, double>{
   'tableRow': 64,
   'strokeDefault': 1,
   'strokeEmphasized': 2,
+  'buttonMinWidth': 64,
+  'fab': 56,
+  'brandButtonMinWidth': 140,
+  'googleLogo': 20,
+  'iconSmall': 16,
+  'progressCircular': 20,
+  'progressCircularStroke': 2.5,
 };
 
 /// `KezinElevation.materialLevel*` arguments for Material `elevation`.
