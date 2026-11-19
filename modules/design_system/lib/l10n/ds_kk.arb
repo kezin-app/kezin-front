@@ -26,5 +26,6 @@
   "galleryPrevious": "Алдыңғы сурет",
   "galleryNext": "Келесі сурет",
   "imageEmpty": "Сурет жоқ",
-  "imageError": "Жүктеу мүмкін болмады"
+  "imageError": "Жүктеу мүмкін болмады",
+  "feedbackClose": "Жабу"
 }

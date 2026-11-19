@@ -17,7 +17,11 @@ mixin UiFailureHandlerMixin {
           primaryLabel: l10n.commonOk,
         );
       case FailureType.snackbar:
-        BaseSnackbar.error(context, message: message);
+        KezinSnackbar.show(
+          context,
+          message: message,
+          tone: KezinSnackbarTone.error,
+        );
       case FailureType.banner:
         _showBanner(context, message, l10n.commonDismiss);
       case FailureType.fullScreen:
@@ -26,7 +30,11 @@ mixin UiFailureHandlerMixin {
       case FailureType.silent:
         break;
       case null:
-        BaseSnackbar.error(context, message: message);
+        KezinSnackbar.show(
+          context,
+          message: message,
+          tone: KezinSnackbarTone.error,
+        );
     }
   }
 

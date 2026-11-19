@@ -26,5 +26,6 @@
   "galleryPrevious": "Предыдущее изображение",
   "galleryNext": "Следующее изображение",
   "imageEmpty": "Нет изображения",
-  "imageError": "Не удалось загрузить"
+  "imageError": "Не удалось загрузить",
+  "feedbackClose": "Закрыть"
 }

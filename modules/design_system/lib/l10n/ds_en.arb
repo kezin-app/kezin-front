@@ -135,5 +135,9 @@
   "imageError": "Couldn't load image",
   "@imageError": {
     "description": "Error message of Shared/Image (Status=Error) when the caller gives none."
+  },
+  "feedbackClose": "Close",
+  "@feedbackClose": {
+    "description": "Accessible name of the Close button of Shared/Banner and Desktop/Snackbar."
   }
 }

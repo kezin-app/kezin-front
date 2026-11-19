@@ -99,4 +99,7 @@ class DesignSystemLocalizationsKk extends DesignSystemLocalizations {
 
   @override
   String get imageError => 'Жүктеу мүмкін болмады';
+
+  @override
+  String get feedbackClose => 'Жабу';
 }

@@ -74,9 +74,10 @@ class _UserDataRegistrationScreenState extends State<UserDataRegistrationScreen>
           case ErrorStateStatus(:final failure):
             await handleFailure(failure, context);
           case SuccessStateStatus():
-            BaseSnackbar.success(
+            KezinSnackbar.show(
               context,
               message: l10n.profileSavedSuccessMessage,
+              tone: KezinSnackbarTone.success,
             );
             context.read<CoreNavigationBloc>().add(
               const CoreNavigationEvent.refreshUser(),

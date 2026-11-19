@@ -159,9 +159,10 @@ class _UserProfileEditScreenState extends State<UserProfileEditScreen>
   }
 
   void _handleSaveSuccess(BuildContext context) {
-    BaseSnackbar.success(
+    KezinSnackbar.show(
       context,
       message: context.l10n.profileSavedSuccessMessage,
+      tone: KezinSnackbarTone.success,
     );
     context.read<UserProfileEditBloc>().add(
       const UserProfileEditEvent.resetAfterSave(),

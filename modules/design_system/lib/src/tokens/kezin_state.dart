@@ -8,4 +8,7 @@ abstract final class KezinState {
   static const double disabledContent = 0.38;
   static const double disabledContainer = 0.12;
   static const double overlayScrim = 0.32;
+
+  /// `Shared/Banner` `Background Tint`: `Brand` at this opacity.
+  static const double tint = 0.08;
 }

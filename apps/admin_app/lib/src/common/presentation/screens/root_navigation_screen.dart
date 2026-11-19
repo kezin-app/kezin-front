@@ -19,7 +19,11 @@ class RootNavigationScreen extends StatelessWidget {
         !previous.accessDenied && current.accessDenied,
     listener: (context, state) {
       if (state.accessDenied) {
-        BaseSnackbar.error(context, message: context.l10n.adminAccessRequired);
+        KezinSnackbar.show(
+          context,
+          message: context.l10n.adminAccessRequired,
+          tone: KezinSnackbarTone.error,
+        );
         context.read<UserBloc>().add(
           const UserEvent.accessDeniedAcknowledged(),
         );

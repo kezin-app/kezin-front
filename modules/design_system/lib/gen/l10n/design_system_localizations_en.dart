@@ -99,4 +99,7 @@ class DesignSystemLocalizationsEn extends DesignSystemLocalizations {
 
   @override
   String get imageError => 'Couldn\'t load image';
+
+  @override
+  String get feedbackClose => 'Close';
 }

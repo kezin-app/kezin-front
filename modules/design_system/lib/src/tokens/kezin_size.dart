@@ -175,4 +175,61 @@ abstract final class KezinSize {
 
   /// `Shared/Accordion` disclosure arrow.
   static const double accordionArrow = 20;
+
+  /// Window width from which the expanded (desktop) layouts apply; Figma
+  /// Global Rules breakpoints 600 / 840 / 1200.
+  static const double breakpointExpanded = 840;
+
+  /// `Shared/Container` and `Shared/Card` `Size=Regular` minimum width.
+  static const double containerMinWidth = 240;
+
+  /// `Shared/Divider` minimum width.
+  static const double dividerMinWidth = 64;
+
+  /// `Shared/Progress` `Type=Linear` Figma width, used where the width is
+  /// unbounded.
+  static const double progressLinearDefaultWidth = 320;
+
+  /// `Shared/Banner` Figma width, used where the width is unbounded.
+  static const double bannerDefaultWidth = 360;
+
+  /// `Shared/Progress` `Type=Circular` diameter.
+  static const double progressCircularIndicator = 48;
+
+  /// `Shared/Progress` `Type=Circular` ring width: the 48 dp ring with a
+  /// 0.82 inner radius ratio.
+  static const double progressCircularIndicatorStroke = 4.32;
+
+  /// `Shared/Skeleton` text bone height.
+  static const double skeletonBone = 16;
+
+  /// `Shared/Skeleton` `Type=Avatar` circle.
+  static const double skeletonAvatar = 48;
+
+  /// `Shared/Skeleton` `Type=Text` and `Type=Card` minimum width.
+  static const double skeletonMinWidth = 280;
+
+  /// `Shared/Skeleton` `Type=Card` media bone height and line widths.
+  static const double skeletonCardMedia = 128;
+  static const double skeletonCardLine = 280;
+  static const double skeletonCardShortLine = 208;
+
+  /// `Shared/Banner` `Icon Badge` and its icon.
+  static const double bannerIconBadge = 24;
+  static const double bannerIcon = 20;
+
+  /// `Mobile/Snackbar` width limits.
+  static const double snackbarMinWidthMobile = 280;
+  static const double snackbarMaxWidthMobile = 720;
+
+  /// `Desktop/Snackbar` width limits.
+  static const double snackbarMinWidthDesktop = 344;
+  static const double snackbarMaxWidthDesktop = 560;
+
+  /// `Mobile/Snackbar` `Message` minimum width before the action moves to
+  /// its own row (`Layout=Stacked`).
+  static const double snackbarMessageMinWidth = 160;
+
+  /// `Mobile/Snackbar`, `Desktop/Snackbar` `Timer` bar height.
+  static const double snackbarTimer = 2;
 }

@@ -1,6 +1,8 @@
 import 'package:design_system/design_system.dart';
 import 'package:kezin_widgetbook/src/components/actions/actions_folder.dart';
+import 'package:kezin_widgetbook/src/components/containers/containers_folder.dart';
 import 'package:kezin_widgetbook/src/components/data_display/data_display_folder.dart';
+import 'package:kezin_widgetbook/src/components/feedback/feedback_folder.dart';
 import 'package:kezin_widgetbook/src/components/inputs/inputs_folder.dart';
 import 'package:kezin_widgetbook/src/components/search/search_folder.dart';
 import 'package:kezin_widgetbook/src/components/selection/selection_folder.dart';
@@ -68,6 +70,8 @@ class KezinWidgetbook extends StatelessWidget {
         SearchFolder.folder(),
         SelectionFolder.folder(),
         DataDisplayFolder.folder(),
+        ContainersFolder.folder(),
+        FeedbackFolder.folder(),
       ],
     ),
   ];

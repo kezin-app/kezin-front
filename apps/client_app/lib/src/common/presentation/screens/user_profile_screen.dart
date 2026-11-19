@@ -128,7 +128,11 @@ class UserProfileScreen extends StatelessWidget with UiFailureHandlerMixin {
         final message = state.avatarAction == UserProfileAvatarAction.remove
             ? context.l10n.profileAvatarRemovedSuccessMessage
             : context.l10n.profileAvatarUpdatedSuccessMessage;
-        BaseSnackbar.success(context, message: message);
+        KezinSnackbar.show(
+          context,
+          message: message,
+          tone: KezinSnackbarTone.success,
+        );
       default:
         return;
     }

@@ -139,6 +139,10 @@ class _UserScreenState extends State<UserScreen> {
     if (!context.mounted) {
       return;
     }
-    BaseSnackbar.error(context, message: failure.messageTextOrDefault(context));
+    KezinSnackbar.show(
+      context,
+      message: failure.messageTextOrDefault(context),
+      tone: KezinSnackbarTone.error,
+    );
   }
 }

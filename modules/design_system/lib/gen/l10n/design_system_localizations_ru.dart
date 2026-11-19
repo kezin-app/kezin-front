@@ -99,4 +99,7 @@ class DesignSystemLocalizationsRu extends DesignSystemLocalizations {
 
   @override
   String get imageError => 'Не удалось загрузить';
+
+  @override
+  String get feedbackClose => 'Закрыть';
 }
