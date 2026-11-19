@@ -36,7 +36,7 @@ class _UserDataRegistrationScreenState extends State<UserDataRegistrationScreen>
   final phoneNumberController = TextEditingController();
   final countryCodeSelector = BaseCountryDialCodeSelectorOverlay();
 
-  void _onCountryCodeSelected(CountryDialCodeOption value) {
+  void _onCountryCodeSelected(KezinCountry value) {
     context.read<CreateUserProfileBloc>().add(
       CreateUserProfileEvent.countryCodeSelected(_countryDialCodeFrom(value)),
     );
@@ -91,7 +91,7 @@ class _UserDataRegistrationScreenState extends State<UserDataRegistrationScreen>
         saveStatus: state.saveStatus,
         hasUnsavedChanges: state.hasUnsavedChanges,
         canSaveChanges: state.canSaveChanges,
-        dialCode: _dialCodeFromPhoneNumber(state.phoneNumber.value),
+        country: _countryFromPhoneNumber(state.phoneNumber.value),
         fullNameController: fullNameController,
         phoneNumberController: phoneNumberController,
         phoneFieldLayerLink: phoneFieldLayerLink,
@@ -110,7 +110,7 @@ class _UserDataRegistrationScreenState extends State<UserDataRegistrationScreen>
           countryCodeSelector.show(
             context: context,
             layerLink: phoneFieldLayerLink,
-            dialCodes: _countryDialCodeOptions,
+            dialCodes: _countryOptions,
             onSelected: _onCountryCodeSelected,
           );
         },
@@ -135,30 +135,33 @@ class _UserDataRegistrationScreenState extends State<UserDataRegistrationScreen>
     );
   }
 
-  CountryDialCodeOption? _dialCodeFromPhoneNumber(UserPhoneNumber phoneNumber) {
-    return _countryDialCodeOptions.firstWhere(
-      (code) =>
-          code.countryCode == phoneNumber.countryCode ||
-          code.dialCode == phoneNumber.dialCode,
-      orElse: () => _countryDialCodeOptions.last,
+  KezinCountry _countryFromPhoneNumber(UserPhoneNumber phoneNumber) {
+    final options = _countryOptions;
+    for (final country in options) {
+      if (country.isoCode == phoneNumber.countryCode) return country;
+    }
+    for (final country in options) {
+      if (country.dialCode == phoneNumber.dialCode) return country;
+    }
+    return KezinCountry.fallback;
+  }
+
+  CountryDialCode _countryDialCodeFrom(KezinCountry value) {
+    final codes = ClientProfileConstants.countryDialCodes;
+    for (final code in codes) {
+      if (code.countryCode == value.isoCode) return code;
+    }
+    for (final code in codes) {
+      if (code.dialCode == value.dialCode) return code;
+    }
+    return CountryDialCode(
+      countryCode: value.isoCode,
+      dialCode: value.dialCode,
     );
   }
 
-  CountryDialCode _countryDialCodeFrom(CountryDialCodeOption value) {
-    return ClientProfileConstants.countryDialCodes.firstWhere(
-      (code) =>
-          code.countryCode == value.countryCode ||
-          code.dialCode == value.dialCode,
-    );
-  }
-
-  List<CountryDialCodeOption> get _countryDialCodeOptions =>
-      ClientProfileConstants.countryDialCodes
-          .map(
-            (code) => CountryDialCodeOption(
-              countryCode: code.countryCode,
-              dialCode: code.dialCode,
-            ),
-          )
-          .toList(growable: false);
+  List<KezinCountry> get _countryOptions => [
+    for (final code in ClientProfileConstants.countryDialCodes)
+      ?KezinCountry.fromIsoCode(code.countryCode),
+  ];
 }

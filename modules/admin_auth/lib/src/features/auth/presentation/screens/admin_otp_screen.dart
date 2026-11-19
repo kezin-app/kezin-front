@@ -66,8 +66,10 @@ class _AdminOtpScreenState extends State<AdminOtpScreen>
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           const SizedBox(height: 50),
-                          BaseOtpTextField(
+                          KezinOtpInput(
                             controller: _otpController,
+                            loading: state.status.isLoading,
+                            autofocus: true,
                             errorText: state.otpCodeField.error,
                             focusNode: _otpFocusNode,
                             onSubmitted: (_) {

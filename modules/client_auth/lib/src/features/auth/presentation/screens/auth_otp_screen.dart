@@ -67,8 +67,10 @@ class _AuthOtpScreenState extends State<AuthOtpScreen>
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  BaseOtpTextField(
+                  KezinOtpInput(
                     controller: _otpCodeController,
+                    loading: state.status.isLoading,
+                    autofocus: true,
                     errorText: state.otpCodeField.error,
                   ),
                   const SizedBox(height: DesignSpacingTokens.md),

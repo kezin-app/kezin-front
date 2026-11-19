@@ -13,7 +13,7 @@ class UserProfileEditForm extends StatelessWidget {
     required this.saveStatus,
     required this.hasUnsavedChanges,
     required this.canSaveChanges,
-    required this.dialCode,
+    required this.country,
     required this.fullNameController,
     required this.phoneNumberController,
     required this.phoneFieldLayerLink,
@@ -41,7 +41,7 @@ class UserProfileEditForm extends StatelessWidget {
   final StateStatus accountDeletionStatus;
   final bool showPhoneVerificationPrompt;
   final bool showPhoneVerified;
-  final CountryDialCodeOption? dialCode;
+  final KezinCountry? country;
   final TextEditingController fullNameController;
   final TextEditingController phoneNumberController;
   final LayerLink phoneFieldLayerLink;
@@ -103,25 +103,46 @@ class UserProfileEditForm extends StatelessWidget {
                         onChanged: onFullNameChanged,
                       ),
                       const SizedBox(height: DesignSpacingTokens.md),
-                      BasePhoneNumberTextField(
-                        labelText: l10n.profileEditPhoneNumberLabel,
-                        showVerificationPrompt: showPhoneVerificationPrompt,
-                        showVerified: showPhoneVerified,
-                        verifiedLabel: l10n.profileEditPhoneVerified,
-                        verificationPromptLabel:
-                            l10n.profileEditPhoneVerificationPrompt,
-                        verifyActionLabel: l10n.profileEditVerifyNow,
-                        errorText: mapPhoneNumberErrorText(
-                          context,
-                          phoneNumber.error,
+                      CompositedTransformTarget(
+                        link: phoneFieldLayerLink,
+                        child: KezinPhoneField(
+                          label: l10n.profileEditPhoneNumberLabel,
+                          country: country ?? KezinCountry.fallback,
+                          onCountryPressed: onCountryCodeTap,
+                          controller: phoneNumberController,
+                          textInputAction: TextInputAction.done,
+                          errorText: mapPhoneNumberErrorText(
+                            context,
+                            phoneNumber.error,
+                          ),
+                          successText: showPhoneVerified
+                              ? l10n.profileEditPhoneVerified
+                              : null,
+                          onChanged: (value) => onPhoneNumberChanged(
+                            (country ?? KezinCountry.fallback).nationalOf(
+                              value,
+                            ),
+                          ),
                         ),
-                        onVerifyTap: onVerifyPhonePressed,
-                        controller: phoneNumberController,
-                        onChanged: onPhoneNumberChanged,
-                        layerLink: phoneFieldLayerLink,
-                        dialCode: dialCode,
-                        onCountryCodeTap: onCountryCodeTap,
                       ),
+                      if (showPhoneVerificationPrompt && !showPhoneVerified)
+                        Wrap(
+                          alignment: WrapAlignment.end,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          spacing: KezinSpacing.spacing4,
+                          children: [
+                            Text(
+                              l10n.profileEditPhoneVerificationPrompt,
+                              style: context.kezinText.bodySmall?.copyWith(
+                                color: context.kezinColors.onSurfaceVariant,
+                              ),
+                            ),
+                            KezinLink(
+                              label: l10n.profileEditVerifyNow,
+                              onPressed: onVerifyPhonePressed,
+                            ),
+                          ],
+                        ),
                       if (onRemoveAccountPressed != null) ...[
                         const SizedBox(height: DesignSpacingTokens.xl),
                         KezinButton(

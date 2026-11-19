@@ -7,5 +7,16 @@
   "googleButtonSignIn": "Войти через Google",
   "googleButtonSignUp": "Зарегистрироваться через Google",
   "googleButtonContinue": "Продолжить через Google",
-  "actionLoading": "Загрузка"
+  "actionLoading": "Загрузка",
+  "fieldClear": "Очистить",
+  "passwordShow": "Показать пароль",
+  "passwordHide": "Скрыть пароль",
+  "numberIncrease": "Увеличить",
+  "numberDecrease": "Уменьшить",
+  "phoneCountryCode": "Код страны",
+  "countryKazakhstan": "Казахстан",
+  "countryRussia": "Россия",
+  "countryUnitedStates": "США",
+  "countryUnitedKingdom": "Великобритания",
+  "fieldCounter": "{count} / {max}"
 }

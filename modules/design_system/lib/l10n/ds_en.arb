@@ -38,5 +38,57 @@
   "actionLoading": "Loading",
   "@actionLoading": {
     "description": "Accessibility value of an action while its operation is running."
+  },
+  "fieldClear": "Clear",
+  "@fieldClear": {
+    "description": "Accessible name of the Clear button of a text field."
+  },
+  "passwordShow": "Show password",
+  "@passwordShow": {
+    "description": "Accessible name of the PasswordField visibility toggle while the password is hidden."
+  },
+  "passwordHide": "Hide password",
+  "@passwordHide": {
+    "description": "Accessible name of the PasswordField visibility toggle while the password is shown."
+  },
+  "numberIncrease": "Increase",
+  "@numberIncrease": {
+    "description": "Accessible name of the NumberField increment button."
+  },
+  "numberDecrease": "Decrease",
+  "@numberDecrease": {
+    "description": "Accessible name of the NumberField decrement button."
+  },
+  "phoneCountryCode": "Country code",
+  "@phoneCountryCode": {
+    "description": "Accessible name of the PhoneField country button."
+  },
+  "countryKazakhstan": "Kazakhstan",
+  "@countryKazakhstan": {
+    "description": "Country name in KezinCountryList."
+  },
+  "countryRussia": "Russia",
+  "@countryRussia": {
+    "description": "Country name in KezinCountryList."
+  },
+  "countryUnitedStates": "United States",
+  "@countryUnitedStates": {
+    "description": "Country name in KezinCountryList."
+  },
+  "countryUnitedKingdom": "United Kingdom",
+  "@countryUnitedKingdom": {
+    "description": "Country name in KezinCountryList."
+  },
+  "fieldCounter": "{count} / {max}",
+  "@fieldCounter": {
+    "description": "Character counter of a text field: characters typed / limit.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
   }
 }

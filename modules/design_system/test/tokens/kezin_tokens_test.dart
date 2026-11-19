@@ -222,6 +222,14 @@ void main() {
       'iconSmall': KezinSize.iconSmall,
       'progressCircular': KezinSize.progressCircular,
       'progressCircularStroke': KezinSize.progressCircularStroke,
+      'textFieldCompact': KezinSize.textFieldCompact,
+      'textAreaMin': KezinSize.textAreaMin,
+      'fieldMinWidth': KezinSize.fieldMinWidth,
+      'fieldMaxWidth': KezinSize.fieldMaxWidth,
+      'fieldDefaultWidth': KezinSize.fieldDefaultWidth,
+      'numberFieldTextMinWidth': KezinSize.numberFieldTextMinWidth,
+      'numberFieldValueMinWidth': KezinSize.numberFieldValueMinWidth,
+      'otpCell': KezinSize.otpCell,
     }, expectedComponentSizes);
   });
 

@@ -17,7 +17,7 @@ class UserProfileFullNameTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BaseInputField(
+    return KezinTextField(
       label: context.l10n.profileEditFullNameLabel,
       controller: controller,
       onChanged: onChanged,
@@ -27,7 +27,7 @@ class UserProfileFullNameTextField extends StatelessWidget {
       ],
       autocorrect: false,
       textCapitalization: TextCapitalization.words,
-      decoration: const InputDecoration(prefixIcon: Icon(Icons.person)),
+      leadingIcon: KezinIcons.person,
       errorText: errorText,
     );
   }

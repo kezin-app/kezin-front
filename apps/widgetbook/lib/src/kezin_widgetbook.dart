@@ -1,5 +1,6 @@
 import 'package:design_system/design_system.dart';
 import 'package:kezin_widgetbook/src/components/actions/actions_folder.dart';
+import 'package:kezin_widgetbook/src/components/inputs/inputs_folder.dart';
 import 'package:kezin_widgetbook/src/foundations/elevation_page.dart';
 import 'package:kezin_widgetbook/src/foundations/icons_page.dart';
 import 'package:kezin_widgetbook/src/foundations/palette_page.dart';
@@ -58,7 +59,7 @@ class KezinWidgetbook extends StatelessWidget {
     ),
     WidgetbookFolder(
       name: componentsFolder,
-      children: [ActionsFolder.folder()],
+      children: [ActionsFolder.folder(), InputsFolder.folder()],
     ),
   ];
 

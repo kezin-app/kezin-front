@@ -83,6 +83,25 @@ abstract final class KezinSize {
   /// radius ratio.
   static const double progressCircularStroke = 2.5;
 
+  /// `Shared/TextField/*/Compact` control height.
+  static const double textFieldCompact = 48;
+
+  /// `Shared/TextArea` control minimum height.
+  static const double textAreaMin = 128;
+
+  /// Text entry root width limits and Figma default width
+  /// (`Shared/TextField/*`, `Shared/OTP/Input`).
+  static const double fieldMinWidth = 280;
+  static const double fieldMaxWidth = 840;
+  static const double fieldDefaultWidth = 320;
+
+  /// `Shared/NumberField` text column minimum width and value minimum width.
+  static const double numberFieldTextMinWidth = 120;
+  static const double numberFieldValueMinWidth = 32;
+
+  /// `.Shared/Internal/OTPCell` height.
+  static const double otpCell = 64;
+
   /// Default outline of controls, cards and dividers.
   static const double strokeDefault = 1;
 

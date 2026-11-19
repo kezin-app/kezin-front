@@ -7,5 +7,16 @@
   "googleButtonSignIn": "Google арқылы кіру",
   "googleButtonSignUp": "Google арқылы тіркелу",
   "googleButtonContinue": "Google арқылы жалғастыру",
-  "actionLoading": "Жүктелуде"
+  "actionLoading": "Жүктелуде",
+  "fieldClear": "Тазалау",
+  "passwordShow": "Құпиясөзді көрсету",
+  "passwordHide": "Құпиясөзді жасыру",
+  "numberIncrease": "Арттыру",
+  "numberDecrease": "Азайту",
+  "phoneCountryCode": "Ел коды",
+  "countryKazakhstan": "Қазақстан",
+  "countryRussia": "Ресей",
+  "countryUnitedStates": "АҚШ",
+  "countryUnitedKingdom": "Ұлыбритания",
+  "fieldCounter": "{count} / {max}"
 }

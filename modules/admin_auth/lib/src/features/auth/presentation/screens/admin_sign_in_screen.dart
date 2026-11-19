@@ -80,15 +80,14 @@ class _AdminSignInScreenState extends State<AdminSignInScreen>
                         style: context.designTextTheme.headlineMedium,
                       ),
                       const SizedBox(height: DesignSpacingTokens.lg),
-                      BaseInputField(
+                      KezinTextField(
                         label: context.l10n.authEmailLabel,
                         autofocus: true,
-                        style: context.designTextTheme.bodyMedium,
                         controller: _emailController,
                         keyboardType: TextInputType.emailAddress,
                         textInputAction: TextInputAction.done,
                         focusNode: _emailFocusNode,
-                        onFieldSubmitted: (_) {
+                        onSubmitted: (_) {
                           if (canSubmit) {
                             context.read<AuthBloc>().add(
                               const AuthEvent.submitEmail(),

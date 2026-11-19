@@ -36,4 +36,39 @@ class DesignSystemLocalizationsKk extends DesignSystemLocalizations {
 
   @override
   String get actionLoading => 'Жүктелуде';
+
+  @override
+  String get fieldClear => 'Тазалау';
+
+  @override
+  String get passwordShow => 'Құпиясөзді көрсету';
+
+  @override
+  String get passwordHide => 'Құпиясөзді жасыру';
+
+  @override
+  String get numberIncrease => 'Арттыру';
+
+  @override
+  String get numberDecrease => 'Азайту';
+
+  @override
+  String get phoneCountryCode => 'Ел коды';
+
+  @override
+  String get countryKazakhstan => 'Қазақстан';
+
+  @override
+  String get countryRussia => 'Ресей';
+
+  @override
+  String get countryUnitedStates => 'АҚШ';
+
+  @override
+  String get countryUnitedKingdom => 'Ұлыбритания';
+
+  @override
+  String fieldCounter(int count, int max) {
+    return '$count / $max';
+  }
 }

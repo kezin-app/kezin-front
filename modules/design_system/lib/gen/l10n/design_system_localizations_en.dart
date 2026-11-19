@@ -36,4 +36,39 @@ class DesignSystemLocalizationsEn extends DesignSystemLocalizations {
 
   @override
   String get actionLoading => 'Loading';
+
+  @override
+  String get fieldClear => 'Clear';
+
+  @override
+  String get passwordShow => 'Show password';
+
+  @override
+  String get passwordHide => 'Hide password';
+
+  @override
+  String get numberIncrease => 'Increase';
+
+  @override
+  String get numberDecrease => 'Decrease';
+
+  @override
+  String get phoneCountryCode => 'Country code';
+
+  @override
+  String get countryKazakhstan => 'Kazakhstan';
+
+  @override
+  String get countryRussia => 'Russia';
+
+  @override
+  String get countryUnitedStates => 'United States';
+
+  @override
+  String get countryUnitedKingdom => 'United Kingdom';
+
+  @override
+  String fieldCounter(int count, int max) {
+    return '$count / $max';
+  }
 }

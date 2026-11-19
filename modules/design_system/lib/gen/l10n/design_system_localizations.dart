@@ -151,6 +151,72 @@ abstract class DesignSystemLocalizations {
   /// In en, this message translates to:
   /// **'Loading'**
   String get actionLoading;
+
+  /// Accessible name of the Clear button of a text field.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get fieldClear;
+
+  /// Accessible name of the PasswordField visibility toggle while the password is hidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get passwordShow;
+
+  /// Accessible name of the PasswordField visibility toggle while the password is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get passwordHide;
+
+  /// Accessible name of the NumberField increment button.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase'**
+  String get numberIncrease;
+
+  /// Accessible name of the NumberField decrement button.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease'**
+  String get numberDecrease;
+
+  /// Accessible name of the PhoneField country button.
+  ///
+  /// In en, this message translates to:
+  /// **'Country code'**
+  String get phoneCountryCode;
+
+  /// Country name in KezinCountryList.
+  ///
+  /// In en, this message translates to:
+  /// **'Kazakhstan'**
+  String get countryKazakhstan;
+
+  /// Country name in KezinCountryList.
+  ///
+  /// In en, this message translates to:
+  /// **'Russia'**
+  String get countryRussia;
+
+  /// Country name in KezinCountryList.
+  ///
+  /// In en, this message translates to:
+  /// **'United States'**
+  String get countryUnitedStates;
+
+  /// Country name in KezinCountryList.
+  ///
+  /// In en, this message translates to:
+  /// **'United Kingdom'**
+  String get countryUnitedKingdom;
+
+  /// Character counter of a text field: characters typed / limit.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} / {max}'**
+  String fieldCounter(int count, int max);
 }
 
 class _DesignSystemLocalizationsDelegate

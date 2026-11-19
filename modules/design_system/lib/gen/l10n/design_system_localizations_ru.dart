@@ -36,4 +36,39 @@ class DesignSystemLocalizationsRu extends DesignSystemLocalizations {
 
   @override
   String get actionLoading => 'Загрузка';
+
+  @override
+  String get fieldClear => 'Очистить';
+
+  @override
+  String get passwordShow => 'Показать пароль';
+
+  @override
+  String get passwordHide => 'Скрыть пароль';
+
+  @override
+  String get numberIncrease => 'Увеличить';
+
+  @override
+  String get numberDecrease => 'Уменьшить';
+
+  @override
+  String get phoneCountryCode => 'Код страны';
+
+  @override
+  String get countryKazakhstan => 'Казахстан';
+
+  @override
+  String get countryRussia => 'Россия';
+
+  @override
+  String get countryUnitedStates => 'США';
+
+  @override
+  String get countryUnitedKingdom => 'Великобритания';
+
+  @override
+  String fieldCounter(int count, int max) {
+    return '$count / $max';
+  }
 }

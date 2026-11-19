@@ -297,6 +297,14 @@ const expectedComponentSizes = <String, double>{
   'iconSmall': 16,
   'progressCircular': 20,
   'progressCircularStroke': 2.5,
+  'textFieldCompact': 48,
+  'textAreaMin': 128,
+  'fieldMinWidth': 280,
+  'fieldMaxWidth': 840,
+  'fieldDefaultWidth': 320,
+  'numberFieldTextMinWidth': 120,
+  'numberFieldValueMinWidth': 32,
+  'otpCell': 64,
 };
 
 /// `KezinElevation.materialLevel*` arguments for Material `elevation`.

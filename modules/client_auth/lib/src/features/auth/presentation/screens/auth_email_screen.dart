@@ -72,9 +72,8 @@ class _AuthEmailScreenState extends State<AuthEmailScreen>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                BaseInputField(
+                KezinTextField(
                   label: l10n.authEmailLabel,
-                  style: context.designTextTheme.bodyMedium,
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
                   errorText: state.emailField.error,
