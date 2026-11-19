@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
@@ -61,6 +62,52 @@ abstract final class DataDisplayKnobs {
       'DoPjSkPVIfuAOT4wO5kvnZXNvMy0zXDMb+fVtGY+dhqcV5qqTtknzPn3D4D1v5AoPjEpAAAA'
       'AElFTkSuQmCC',
     ),
+  );
+
+  /// Bytes no codec can decode: `Status=Error` of `Shared/Image`.
+  static final MemoryImage broken = MemoryImage(
+    Uint8List.fromList(const [0, 1, 2, 3]),
+  );
+
+  static const String imageAlt = 'Обложка встречи';
+  static const String imageError = 'Не удалось загрузить';
+  static const String galleryEmpty = 'Пока нет фотографий';
+  static const String galleryError = 'Не удалось загрузить фотографии';
+  static const String accordionTitle = 'Как работает этот сервис?';
+  static const String accordionAnswer =
+      'Ты находишь встречу в ленте, записываешься и приходишь в назначенное '
+      'время и место.';
+
+  /// Figma `Shared/AccordionList` questions.
+  static const List<String> questions = [
+    'Как работает этот сервис?',
+    'Можно ли изменить настройки?',
+    'Где найти сохранённые данные?',
+    'Как отменить действие?',
+    'Как связаться с поддержкой?',
+  ];
+
+  /// Figma `Ratio` of `Shared/Image`.
+  static KezinImageRatio imageRatio(BuildContext context) =>
+      context.knobs.object.segmented(
+        // Widgetbook knob name. hardcoded-ui-text: allow
+        label: 'Ratio',
+        options: KezinImageRatio.values,
+        labelBuilder: (value) => switch (value) {
+          KezinImageRatio.square => '1:1',
+          KezinImageRatio.fourThree => '4:3',
+          KezinImageRatio.sixteenNine => '16:9',
+          KezinImageRatio.threeTwo => '3:2',
+        },
+      );
+
+  /// Number of photos given to the gallery.
+  static int photoCount(BuildContext context) => context.knobs.object.dropdown(
+    // Widgetbook knob name. hardcoded-ui-text: allow
+    label: 'Photos',
+    options: const [1, 2, 3, 4, 5],
+    initialOption: 4,
+    labelBuilder: (value) => '$value',
   );
 
   /// Short or long text, for a `Label length` knob.

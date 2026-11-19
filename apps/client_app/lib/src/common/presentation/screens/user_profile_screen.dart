@@ -32,6 +32,7 @@ class UserProfileScreen extends StatelessWidget with UiFailureHandlerMixin {
                   fullName: state.profile?.fullName,
                   email: state.user?.email,
                   avatarUrl: state.profile?.avatarUrl,
+                  avatarVersion: profile?.updatedAt,
                   avatarLoading: state.avatarStatus.isLoading,
                   avatarLoadingProgress: state.avatarUploadProgress,
                   onShare: () {},
@@ -40,8 +41,12 @@ class UserProfileScreen extends StatelessWidget with UiFailureHandlerMixin {
                   ),
                   onViewAvatar: avatarUrl == null || avatarUrl.trim().isEmpty
                       ? null
-                      : () =>
-                            _showAvatar(context, profile?.fullName, avatarUrl),
+                      : () => _showAvatar(
+                          context,
+                          profile?.fullName,
+                          avatarUrl,
+                          profile?.updatedAt,
+                        ),
                   onChangeAvatar: () => _pickAvatar(context),
                   onRemoveAvatar: profile?.avatarUrl == null
                       ? null
@@ -174,16 +179,18 @@ class UserProfileScreen extends StatelessWidget with UiFailureHandlerMixin {
     BuildContext context,
     String? fullName,
     String avatarUrl,
+    DateTime? avatarVersion,
   ) async {
     await BaseDialog.show<void>(
       context,
-      body: switch (resolveMediaUrl(
+      body: switch (resolveMediaImage(
         avatarUrl,
         baseUrl: context.di<CoreAppConfig>().baseUrl,
+        version: avatarVersion,
       )) {
         // The photo itself, as large as the dialog allows.
-        final url? => Image(
-          image: NetworkImage(url),
+        final image? => Image(
+          image: image,
           fit: BoxFit.contain,
           semanticLabel: fullName,
         ),

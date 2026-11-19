@@ -57,13 +57,18 @@ class SidebarAccountMenu extends StatelessWidget {
             children: [
               KezinAvatar(
                 name: userFullName,
-                image: switch (resolveMediaUrl(
+                image: resolveMediaImage(
                   userAvatarUrl,
                   baseUrl: baseUrl,
-                )) {
-                  final url? => NetworkImage(url),
-                  null => null,
-                },
+                  maxWidth: mediaDecodeSize(
+                    context,
+                    KezinAvatarSize.medium.dimension,
+                  ),
+                  maxHeight: mediaDecodeSize(
+                    context,
+                    KezinAvatarSize.medium.dimension,
+                  ),
+                ),
                 // The full name is shown next to it.
                 excludeFromSemantics: true,
               ),
@@ -143,10 +148,18 @@ class SidebarAccountMenu extends StatelessWidget {
           ),
           leading: KezinAvatar(
             name: userFullName,
-            image: switch (resolveMediaUrl(userAvatarUrl, baseUrl: baseUrl)) {
-              final url? => NetworkImage(url),
-              null => null,
-            },
+            image: resolveMediaImage(
+              userAvatarUrl,
+              baseUrl: baseUrl,
+              maxWidth: mediaDecodeSize(
+                context,
+                KezinAvatarSize.medium.dimension,
+              ),
+              maxHeight: mediaDecodeSize(
+                context,
+                KezinAvatarSize.medium.dimension,
+              ),
+            ),
           ),
           title: Text(
             userEmail ?? context.l10n.editProfile,

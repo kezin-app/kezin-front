@@ -2,6 +2,8 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kezin_widgetbook/src/components/actions/action_stage.dart';
 import 'package:kezin_widgetbook/src/components/data_display/data_display_folder.dart';
+import 'package:kezin_widgetbook/src/components/data_display/data_display_knobs.dart';
+import 'package:kezin_widgetbook/src/components/data_display/pending_image.dart';
 import 'package:kezin_widgetbook/src/kezin_widgetbook.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
@@ -32,6 +34,10 @@ void main() {
     'ListGroup': KezinListGroup,
     'ListView': KezinListView,
     'ListFooter': KezinListFooter,
+    'Image': KezinImage,
+    'Gallery': KezinGallery,
+    'Accordion': KezinAccordion,
+    'AccordionList': KezinAccordionList,
   };
 
   List<WidgetbookComponent> components() => [
@@ -70,6 +76,21 @@ void main() {
     expect(useCases['ListGroup'], ['Default']);
     expect(useCases['ListView'], ['Default']);
     expect(useCases['ListFooter'], ['Load More', 'Loading', 'Error', 'End']);
+    expect(useCases['Image'], ['Loaded', 'Loading', 'Error', 'Empty']);
+    expect(useCases['Gallery'], [
+      'Grid',
+      'Carousel',
+      'Loading',
+      'Empty',
+      'Error',
+    ]);
+    expect(useCases['Accordion'], ['Collapsed', 'Expanded', 'Disabled']);
+    expect(useCases['AccordionList'], [
+      'All Collapsed',
+      'Single Open',
+      'Multiple Open',
+      'Disabled',
+    ]);
   });
 
   /// Checks that each use case renders its Figma variant.
@@ -118,6 +139,49 @@ void main() {
         status,
         reason: reason,
       ),
+    'Image/Loaded': (tester, reason) =>
+        expect(first<KezinImage>(tester).image, isNotNull, reason: reason),
+    'Image/Loading': (tester, reason) {
+      expect(
+        first<KezinImage>(tester).image,
+        isA<PendingImage>(),
+        reason: reason,
+      );
+      expect(
+        find.byType(CircularProgressIndicator),
+        findsOneWidget,
+        reason: reason,
+      );
+    },
+    'Image/Error': (tester, reason) => expect(
+      first<KezinImage>(tester).image,
+      DataDisplayKnobs.broken,
+      reason: reason,
+    ),
+    'Image/Empty': (tester, reason) =>
+        expect(first<KezinImage>(tester).image, isNull, reason: reason),
+    for (final MapEntry(key: name, value: (layout, status))
+        in DataDisplayFolder.galleryVariants.entries)
+      'Gallery/$name': (tester, reason) {
+        final gallery = first<KezinGallery>(tester);
+        expect(gallery.layout, layout, reason: reason);
+        expect(gallery.status, status, reason: reason);
+      },
+    for (final MapEntry(key: name, value: (expanded, enabled))
+        in DataDisplayFolder.accordionVariants.entries)
+      'Accordion/$name': (tester, reason) {
+        final accordion = first<KezinAccordion>(tester);
+        expect(accordion.expanded, expanded, reason: reason);
+        expect(accordion.onExpansionChanged != null, enabled, reason: reason);
+      },
+    for (final MapEntry(key: name, value: (mode, open, enabled))
+        in DataDisplayFolder.accordionListVariants.entries)
+      'AccordionList/$name': (tester, reason) {
+        final list = first<KezinAccordionList>(tester);
+        expect(list.mode, mode, reason: reason);
+        expect(list.initiallyExpanded, open, reason: reason);
+        expect(list.enabled, enabled, reason: reason);
+      },
   };
 
   testWidgets('every use case renders its component in a stage', (
@@ -149,5 +213,32 @@ void main() {
         await tester.pumpWidget(const SizedBox.shrink());
       }
     }
+  });
+
+  testWidgets('Image/Error shows the error icon once the image fails', (
+    tester,
+  ) async {
+    await pumpCatalogue(
+      tester,
+      '/?path=components/data-display/image/error',
+    );
+    for (var i = 0; i < 3; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 200)),
+      );
+      await tester.pump();
+    }
+    expect(tester.takeException(), isNull);
+    expect(
+      tester
+          .widgetList<KezinIcon>(
+            find.descendant(
+              of: find.byType(KezinImage),
+              matching: find.byType(KezinIcon),
+            ),
+          )
+          .map((icon) => icon.icon),
+      [KezinIcons.error],
+    );
   });
 }

@@ -235,6 +235,36 @@ abstract class DesignSystemLocalizations {
   /// In en, this message translates to:
   /// **'Remove {label}'**
   String chipRemove(String label);
+
+  /// Position counter of Shared/Gallery in the Carousel layout: current image / number of images.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} of {total}'**
+  String galleryCounter(int current, int total);
+
+  /// Accessible name of the back arrow of the Shared/Gallery carousel.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous image'**
+  String get galleryPrevious;
+
+  /// Accessible name of the forward arrow of the Shared/Gallery carousel.
+  ///
+  /// In en, this message translates to:
+  /// **'Next image'**
+  String get galleryNext;
+
+  /// Accessibility value of Shared/Image when there is no image (Status=Empty).
+  ///
+  /// In en, this message translates to:
+  /// **'No image'**
+  String get imageEmpty;
+
+  /// Error message of Shared/Image (Status=Error) when the caller gives none.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load image'**
+  String get imageError;
 }
 
 class _DesignSystemLocalizationsDelegate

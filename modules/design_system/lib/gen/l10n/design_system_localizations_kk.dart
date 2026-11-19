@@ -82,4 +82,21 @@ class DesignSystemLocalizationsKk extends DesignSystemLocalizations {
   String chipRemove(String label) {
     return 'Жою: $label';
   }
+
+  @override
+  String galleryCounter(int current, int total) {
+    return '$total ішінен $current';
+  }
+
+  @override
+  String get galleryPrevious => 'Алдыңғы сурет';
+
+  @override
+  String get galleryNext => 'Келесі сурет';
+
+  @override
+  String get imageEmpty => 'Сурет жоқ';
+
+  @override
+  String get imageError => 'Жүктеу мүмкін болмады';
 }

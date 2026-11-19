@@ -85,13 +85,19 @@ class UserProfileEditForm extends StatelessWidget {
                       child: KezinAvatar(
                         size: KezinAvatarSize.extraLarge,
                         name: fullName.value,
-                        image: switch (resolveMediaUrl(
+                        image: resolveMediaImage(
                           avatarUrl,
                           baseUrl: context.di<CoreAppConfig>().baseUrl,
-                        )) {
-                          final url? => NetworkImage(url),
-                          null => null,
-                        },
+                          // No profile version here; uploads evict the URL.
+                          maxWidth: mediaDecodeSize(
+                            context,
+                            KezinAvatarSize.extraLarge.dimension,
+                          ),
+                          maxHeight: mediaDecodeSize(
+                            context,
+                            KezinAvatarSize.extraLarge.dimension,
+                          ),
+                        ),
                       ),
                     ),
                   ),

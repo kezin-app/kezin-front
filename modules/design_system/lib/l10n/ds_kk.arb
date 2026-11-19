@@ -21,5 +21,10 @@
   "fieldCounter": "{count} / {max}",
   "searchClear": "Іздеуді тазарту",
   "searchRemoveRecent": "Тарихтан жою",
-  "chipRemove": "Жою: {label}"
+  "chipRemove": "Жою: {label}",
+  "galleryCounter": "{total} ішінен {current}",
+  "galleryPrevious": "Алдыңғы сурет",
+  "galleryNext": "Келесі сурет",
+  "imageEmpty": "Сурет жоқ",
+  "imageError": "Жүктеу мүмкін болмады"
 }

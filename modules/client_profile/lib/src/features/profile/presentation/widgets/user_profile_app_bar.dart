@@ -18,6 +18,7 @@ class UserProfileAppBar extends StatelessWidget {
     this.email,
     this.phoneNumber,
     this.avatarUrl,
+    this.avatarVersion,
     this.avatarLoading = false,
     this.avatarLoadingProgress,
   });
@@ -31,6 +32,10 @@ class UserProfileAppBar extends StatelessWidget {
   final String? email;
   final String? phoneNumber;
   final String? avatarUrl;
+
+  /// Changes when a new photo is uploaded (the profile's `updatedAt`), so
+  /// the cached avatar is fetched again.
+  final Object? avatarVersion;
   final bool avatarLoading;
   final double? avatarLoadingProgress;
 
@@ -60,6 +65,7 @@ class UserProfileAppBar extends StatelessWidget {
                     key: const ValueKey('expanded_avatar'),
                     fullName: fullName,
                     avatarUrl: avatarUrl,
+                    avatarVersion: avatarVersion,
                     avatarLoading: avatarLoading,
                     avatarLoadingProgress: avatarLoadingProgress,
                     onAvatarTap: _hasAvatarActions
@@ -142,6 +148,7 @@ class ExpandedHeader extends StatelessWidget {
     required this.fullName,
     super.key,
     this.avatarUrl,
+    this.avatarVersion,
     this.avatarLoading = false,
     this.avatarLoadingProgress,
     this.onAvatarTap,
@@ -151,6 +158,10 @@ class ExpandedHeader extends StatelessWidget {
 
   final String? fullName;
   final String? avatarUrl;
+
+  /// Changes when a new photo is uploaded (the profile's `updatedAt`), so
+  /// the cached avatar is fetched again.
+  final Object? avatarVersion;
   final bool avatarLoading;
   final double? avatarLoadingProgress;
   final VoidCallback? onAvatarTap;
@@ -173,13 +184,19 @@ class ExpandedHeader extends StatelessWidget {
               child: KezinAvatar(
                 size: KezinAvatarSize.extraLarge,
                 name: fullName,
-                image: switch (resolveMediaUrl(
+                image: resolveMediaImage(
                   avatarUrl,
                   baseUrl: context.di<CoreAppConfig>().baseUrl,
-                )) {
-                  final url? => NetworkImage(url),
-                  null => null,
-                },
+                  version: avatarVersion,
+                  maxWidth: mediaDecodeSize(
+                    context,
+                    KezinAvatarSize.extraLarge.dimension,
+                  ),
+                  maxHeight: mediaDecodeSize(
+                    context,
+                    KezinAvatarSize.extraLarge.dimension,
+                  ),
+                ),
                 // Upload progress is shown as a ring on the loading cover.
                 loading: avatarLoading,
                 progress: avatarLoadingProgress,

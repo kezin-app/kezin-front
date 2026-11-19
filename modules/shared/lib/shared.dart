@@ -30,6 +30,7 @@ export 'src/models/device/user_device_model/user_device_model.dart';
 export 'src/models/preferences/user_preferences_model/user_preferences_model.dart';
 export 'src/models/sessions/user_session_model/user_session_model.dart';
 export 'src/navigation/core_navigation_listener.dart';
+export 'src/utils/media_image.dart';
 export 'src/utils/media_url.dart';
 export 'src/widgets/debug_overlay.dart';
 export 'src/widgets/system_brightness_observer.dart';

@@ -82,4 +82,21 @@ class DesignSystemLocalizationsRu extends DesignSystemLocalizations {
   String chipRemove(String label) {
     return 'Удалить: $label';
   }
+
+  @override
+  String galleryCounter(int current, int total) {
+    return '$current из $total';
+  }
+
+  @override
+  String get galleryPrevious => 'Предыдущее изображение';
+
+  @override
+  String get galleryNext => 'Следующее изображение';
+
+  @override
+  String get imageEmpty => 'Нет изображения';
+
+  @override
+  String get imageError => 'Не удалось загрузить';
 }

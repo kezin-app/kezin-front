@@ -107,5 +107,33 @@
         "type": "String"
       }
     }
+  },
+  "galleryCounter": "{current} of {total}",
+  "@galleryCounter": {
+    "description": "Position counter of Shared/Gallery in the Carousel layout: current image / number of images.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "galleryPrevious": "Previous image",
+  "@galleryPrevious": {
+    "description": "Accessible name of the back arrow of the Shared/Gallery carousel."
+  },
+  "galleryNext": "Next image",
+  "@galleryNext": {
+    "description": "Accessible name of the forward arrow of the Shared/Gallery carousel."
+  },
+  "imageEmpty": "No image",
+  "@imageEmpty": {
+    "description": "Accessibility value of Shared/Image when there is no image (Status=Empty)."
+  },
+  "imageError": "Couldn't load image",
+  "@imageError": {
+    "description": "Error message of Shared/Image (Status=Error) when the caller gives none."
   }
 }

@@ -82,4 +82,21 @@ class DesignSystemLocalizationsEn extends DesignSystemLocalizations {
   String chipRemove(String label) {
     return 'Remove $label';
   }
+
+  @override
+  String galleryCounter(int current, int total) {
+    return '$current of $total';
+  }
+
+  @override
+  String get galleryPrevious => 'Previous image';
+
+  @override
+  String get galleryNext => 'Next image';
+
+  @override
+  String get imageEmpty => 'No image';
+
+  @override
+  String get imageError => 'Couldn\'t load image';
 }

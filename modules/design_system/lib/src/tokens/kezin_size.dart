@@ -166,4 +166,13 @@ abstract final class KezinSize {
 
   /// `Shared/ListItem/Settings` `Chevron` accessory.
   static const double settingsChevron = 20;
+
+  /// `Shared/Gallery` `Layout=Grid` photo height.
+  static const double galleryGridTile = 160;
+
+  /// `Shared/Gallery` `Layout=Carousel` photo height.
+  static const double galleryCarouselImage = 300;
+
+  /// `Shared/Accordion` disclosure arrow.
+  static const double accordionArrow = 20;
 }

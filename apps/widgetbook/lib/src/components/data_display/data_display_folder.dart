@@ -2,13 +2,16 @@ import 'package:design_system/design_system.dart';
 import 'package:kezin_widgetbook/src/components/actions/action_knobs.dart';
 import 'package:kezin_widgetbook/src/components/actions/action_stage.dart';
 import 'package:kezin_widgetbook/src/components/data_display/data_display_knobs.dart';
+import 'package:kezin_widgetbook/src/components/data_display/pending_image.dart';
 import 'package:kezin_widgetbook/src/components/selection/selection_value_host.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-/// `Components → Data display`: avatars, badges, status labels and the
-/// list family of page `01 — Base · Shared`, one use case per Figma
-/// variant (`Interaction` is runtime state), with a container-width and a
-/// text-length knob. Rows react to taps.
+/// `Components → Data display`: avatars, badges, status labels, the list
+/// family, images, galleries and accordions of page `01 — Base · Shared`,
+/// one use case per Figma variant (`Interaction` is runtime state), with a
+/// container-width and a text-length knob. Rows and accordions react to
+/// taps.
 abstract final class DataDisplayFolder {
   static const String name = 'Data display';
 
@@ -24,6 +27,10 @@ abstract final class DataDisplayFolder {
     'ListGroup',
     'ListView',
     'ListFooter',
+    'Image',
+    'Gallery',
+    'Accordion',
+    'AccordionList',
   ];
 
   /// Figma `Content` of `Shared/Avatar`.
@@ -82,6 +89,41 @@ abstract final class DataDisplayFolder {
     'End': KezinListFooterStatus.end,
   };
 
+  /// Figma `Status` of `Shared/Image`.
+  static const List<String> imageVariants = [
+    'Loaded',
+    'Loading',
+    'Error',
+    'Empty',
+  ];
+
+  /// Figma `Layout` × `Status` of `Shared/Gallery`.
+  static const Map<String, (KezinGalleryLayout, KezinGalleryStatus)>
+  galleryVariants = {
+    'Grid': (KezinGalleryLayout.grid, KezinGalleryStatus.loaded),
+    'Carousel': (KezinGalleryLayout.carousel, KezinGalleryStatus.loaded),
+    'Loading': (KezinGalleryLayout.grid, KezinGalleryStatus.loading),
+    'Empty': (KezinGalleryLayout.grid, KezinGalleryStatus.empty),
+    'Error': (KezinGalleryLayout.grid, KezinGalleryStatus.error),
+  };
+
+  /// Figma `Expansion` × `Availability` of `Shared/Accordion`.
+  static const Map<String, (bool, bool)> accordionVariants = {
+    'Collapsed': (false, true),
+    'Expanded': (true, true),
+    'Disabled': (false, false),
+  };
+
+  /// Figma `Expansion` × `Availability` of `Shared/AccordionList`: mode,
+  /// open items, availability.
+  static const Map<String, (KezinAccordionListMode, Set<int>, bool)>
+  accordionListVariants = {
+    'All Collapsed': (KezinAccordionListMode.single, {}, true),
+    'Single Open': (KezinAccordionListMode.single, {0}, true),
+    'Multiple Open': (KezinAccordionListMode.multiple, {0, 2}, true),
+    'Disabled': (KezinAccordionListMode.single, {}, false),
+  };
+
   static WidgetbookFolder folder() => WidgetbookFolder(
     name: name,
     children: [
@@ -95,6 +137,10 @@ abstract final class DataDisplayFolder {
       _listGroup(),
       _listView(),
       _listFooter(),
+      _image(),
+      _gallery(),
+      _accordion(),
+      _accordionList(),
     ],
   );
 
@@ -478,6 +524,118 @@ abstract final class DataDisplayFolder {
                 text: DataDisplayKnobs.end,
               ),
             },
+          ),
+        ),
+    ],
+  );
+
+  static WidgetbookComponent _image() => WidgetbookComponent(
+    name: 'Image',
+    useCases: [
+      for (final status in imageVariants)
+        WidgetbookUseCase(
+          name: status,
+          builder: (context) => ActionStage(
+            width: ActionKnobs.width(context),
+            child: KezinImage(
+              image: switch (status) {
+                'Loaded' => DataDisplayKnobs.photo,
+                'Loading' => const PendingImage(),
+                'Error' => DataDisplayKnobs.broken,
+                _ => null,
+              },
+              ratio: DataDisplayKnobs.imageRatio(context),
+              alt: DataDisplayKnobs.imageAlt,
+              errorMessage: DataDisplayKnobs.text(
+                context,
+                DataDisplayKnobs.imageError,
+                DataDisplayKnobs.longTitle,
+              ),
+            ),
+          ),
+        ),
+    ],
+  );
+
+  static WidgetbookComponent _gallery() => WidgetbookComponent(
+    name: 'Gallery',
+    useCases: [
+      for (final MapEntry(key: variant, value: (layout, status))
+          in galleryVariants.entries)
+        WidgetbookUseCase(
+          name: variant,
+          builder: (context) => ActionStage(
+            width: ActionKnobs.width(context),
+            child: KezinGallery(
+              layout: layout,
+              status: status,
+              images: [
+                for (var i = 0; i < DataDisplayKnobs.photoCount(context); i++)
+                  KezinGalleryImage(
+                    image: DataDisplayKnobs.photo,
+                    alt: DataDisplayKnobs.imageAlt,
+                  ),
+              ],
+              // Stands in for story 10's StateView.
+              emptyState: const Text(DataDisplayKnobs.galleryEmpty),
+              errorState: const Text(DataDisplayKnobs.galleryError),
+              onImageTap: (_) {},
+            ),
+          ),
+        ),
+    ],
+  );
+
+  static WidgetbookComponent _accordion() => WidgetbookComponent(
+    name: 'Accordion',
+    useCases: [
+      for (final MapEntry(key: variant, value: (expanded, enabled))
+          in accordionVariants.entries)
+        WidgetbookUseCase(
+          name: variant,
+          builder: (context) => ActionStage(
+            width: ActionKnobs.width(context),
+            child: SelectionValueHost<bool>(
+              initialValue: expanded,
+              builder: (context, value, onChanged) => KezinAccordion(
+                title: DataDisplayKnobs.text(
+                  context,
+                  DataDisplayKnobs.accordionTitle,
+                  DataDisplayKnobs.longTitle,
+                ),
+                content: const Text(DataDisplayKnobs.accordionAnswer),
+                expanded: value,
+                onExpansionChanged: enabled ? onChanged : null,
+              ),
+            ),
+          ),
+        ),
+    ],
+  );
+
+  static WidgetbookComponent _accordionList() => WidgetbookComponent(
+    name: 'AccordionList',
+    useCases: [
+      for (final MapEntry(key: variant, value: (mode, open, enabled))
+          in accordionListVariants.entries)
+        WidgetbookUseCase(
+          name: variant,
+          builder: (context) => ActionStage(
+            width: ActionKnobs.width(context),
+            child: KezinAccordionList(
+              // A new variant starts from its own open items.
+              key: ValueKey(variant),
+              mode: mode,
+              initiallyExpanded: open,
+              enabled: enabled,
+              items: [
+                for (final question in DataDisplayKnobs.questions)
+                  KezinAccordionItem(
+                    title: question,
+                    content: const Text(DataDisplayKnobs.accordionAnswer),
+                  ),
+              ],
+            ),
           ),
         ),
     ],

@@ -33,13 +33,19 @@ class UserHeaderCard extends StatelessWidget {
             KezinAvatar(
               size: KezinAvatarSize.extraLarge,
               name: title,
-              image: switch (resolveMediaUrl(
+              image: resolveMediaImage(
                 profile?.avatarUrl,
                 baseUrl: context.di<CoreAppConfig>().baseUrl,
-              )) {
-                final url? => NetworkImage(url),
-                null => null,
-              },
+                version: profile?.updatedAt,
+                maxWidth: mediaDecodeSize(
+                  context,
+                  KezinAvatarSize.extraLarge.dimension,
+                ),
+                maxHeight: mediaDecodeSize(
+                  context,
+                  KezinAvatarSize.extraLarge.dimension,
+                ),
+              ),
               // The name is shown next to it.
               excludeFromSemantics: true,
             ),
