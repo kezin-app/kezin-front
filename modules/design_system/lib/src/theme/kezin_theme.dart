@@ -5,6 +5,7 @@ import 'package:design_system/src/theme/kezin_color_scheme.dart';
 import 'package:design_system/src/theme/kezin_component_themes.dart';
 import 'package:design_system/src/theme/kezin_text_theme.dart';
 import 'package:design_system/src/tokens/kezin_palette.dart';
+import 'package:design_system/src/tokens/kezin_size.dart';
 import 'package:design_system/src/tokens/kezin_type_scale.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -57,6 +58,7 @@ abstract final class KezinTheme {
       elevatedButtonTheme: components.elevatedButton,
       filledButtonTheme: components.filledButton,
       iconButtonTheme: components.iconButton,
+      iconTheme: IconThemeData(color: scheme.onSurface, size: KezinSize.icon),
       inputDecorationTheme: components.inputDecoration,
       listTileTheme: components.listTile,
       menuTheme: components.menu,

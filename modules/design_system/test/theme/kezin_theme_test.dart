@@ -107,6 +107,17 @@ void main() {
     });
   }
 
+  test('icons default to on-surface at 24 dp', () {
+    expect(
+      KezinTheme.light().iconTheme,
+      const IconThemeData(color: Color(0xFF1D1D1D), size: 24),
+    );
+    expect(
+      KezinTheme.dark().iconTheme,
+      const IconThemeData(color: Color(0xFFE6E6E6), size: 24),
+    );
+  });
+
   test('scheme, focus ring, emphasized text and input border follow the '
       'palette passed in', () {
     // The dark palette under light brightness: every derived value must

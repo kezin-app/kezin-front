@@ -9,7 +9,10 @@
 // ignore_for_file: type=lint
 // ignore_for_file: deprecated_member_use,directives_ordering,implicit_dynamic_list_literal,unnecessary_import
 
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_svg/flutter_svg.dart' as _svg;
+import 'package:vector_graphics/vector_graphics.dart' as _vg;
 
 class $AssetsIconsGen {
   const $AssetsIconsGen();
@@ -17,6 +20,9 @@ class $AssetsIconsGen {
   /// Directory path: assets/icons/country_flags
   $AssetsIconsCountryFlagsGen get countryFlags =>
       const $AssetsIconsCountryFlagsGen();
+
+  /// Directory path: assets/icons/kezin
+  $AssetsIconsKezinGen get kezin => const $AssetsIconsKezinGen();
 }
 
 class $AssetsIconsCountryFlagsGen {
@@ -44,6 +50,224 @@ class $AssetsIconsCountryFlagsGen {
     russia,
     unitedKingdom,
     unitedStates,
+  ];
+}
+
+class $AssetsIconsKezinGen {
+  const $AssetsIconsKezinGen();
+
+  /// File path: assets/icons/kezin/add.svg
+  SvgGenImage get add => const SvgGenImage('assets/icons/kezin/add.svg');
+
+  /// File path: assets/icons/kezin/arrow_back.svg
+  SvgGenImage get arrowBack =>
+      const SvgGenImage('assets/icons/kezin/arrow_back.svg');
+
+  /// File path: assets/icons/kezin/arrow_forward.svg
+  SvgGenImage get arrowForward =>
+      const SvgGenImage('assets/icons/kezin/arrow_forward.svg');
+
+  /// File path: assets/icons/kezin/bell.svg
+  SvgGenImage get bell => const SvgGenImage('assets/icons/kezin/bell.svg');
+
+  /// File path: assets/icons/kezin/bookmark.svg
+  SvgGenImage get bookmark =>
+      const SvgGenImage('assets/icons/kezin/bookmark.svg');
+
+  /// File path: assets/icons/kezin/bookmark_filled.svg
+  SvgGenImage get bookmarkFilled =>
+      const SvgGenImage('assets/icons/kezin/bookmark_filled.svg');
+
+  /// File path: assets/icons/kezin/camera.svg
+  SvgGenImage get camera => const SvgGenImage('assets/icons/kezin/camera.svg');
+
+  /// File path: assets/icons/kezin/chart.svg
+  SvgGenImage get chart => const SvgGenImage('assets/icons/kezin/chart.svg');
+
+  /// File path: assets/icons/kezin/chats_filled.svg
+  SvgGenImage get chatsFilled =>
+      const SvgGenImage('assets/icons/kezin/chats_filled.svg');
+
+  /// File path: assets/icons/kezin/chats_outline.svg
+  SvgGenImage get chatsOutline =>
+      const SvgGenImage('assets/icons/kezin/chats_outline.svg');
+
+  /// File path: assets/icons/kezin/check.svg
+  SvgGenImage get check => const SvgGenImage('assets/icons/kezin/check.svg');
+
+  /// File path: assets/icons/kezin/clock.svg
+  SvgGenImage get clock => const SvgGenImage('assets/icons/kezin/clock.svg');
+
+  /// File path: assets/icons/kezin/close.svg
+  SvgGenImage get close => const SvgGenImage('assets/icons/kezin/close.svg');
+
+  /// File path: assets/icons/kezin/error.svg
+  SvgGenImage get error => const SvgGenImage('assets/icons/kezin/error.svg');
+
+  /// File path: assets/icons/kezin/expand_less.svg
+  SvgGenImage get expandLess =>
+      const SvgGenImage('assets/icons/kezin/expand_less.svg');
+
+  /// File path: assets/icons/kezin/expand_more.svg
+  SvgGenImage get expandMore =>
+      const SvgGenImage('assets/icons/kezin/expand_more.svg');
+
+  /// File path: assets/icons/kezin/feed_filled.svg
+  SvgGenImage get feedFilled =>
+      const SvgGenImage('assets/icons/kezin/feed_filled.svg');
+
+  /// File path: assets/icons/kezin/feed_outline.svg
+  SvgGenImage get feedOutline =>
+      const SvgGenImage('assets/icons/kezin/feed_outline.svg');
+
+  /// File path: assets/icons/kezin/filter.svg
+  SvgGenImage get filter => const SvgGenImage('assets/icons/kezin/filter.svg');
+
+  /// File path: assets/icons/kezin/image.svg
+  SvgGenImage get image => const SvgGenImage('assets/icons/kezin/image.svg');
+
+  /// File path: assets/icons/kezin/info.svg
+  SvgGenImage get info => const SvgGenImage('assets/icons/kezin/info.svg');
+
+  /// File path: assets/icons/kezin/map_pin.svg
+  SvgGenImage get mapPin => const SvgGenImage('assets/icons/kezin/map_pin.svg');
+
+  /// File path: assets/icons/kezin/menu.svg
+  SvgGenImage get menu => const SvgGenImage('assets/icons/kezin/menu.svg');
+
+  /// File path: assets/icons/kezin/more_vert.svg
+  SvgGenImage get moreVert =>
+      const SvgGenImage('assets/icons/kezin/more_vert.svg');
+
+  /// File path: assets/icons/kezin/offline.svg
+  SvgGenImage get offline =>
+      const SvgGenImage('assets/icons/kezin/offline.svg');
+
+  /// File path: assets/icons/kezin/open_in_new.svg
+  SvgGenImage get openInNew =>
+      const SvgGenImage('assets/icons/kezin/open_in_new.svg');
+
+  /// File path: assets/icons/kezin/pencil.svg
+  SvgGenImage get pencil => const SvgGenImage('assets/icons/kezin/pencil.svg');
+
+  /// File path: assets/icons/kezin/person.svg
+  SvgGenImage get person => const SvgGenImage('assets/icons/kezin/person.svg');
+
+  /// File path: assets/icons/kezin/plans_filled.svg
+  SvgGenImage get plansFilled =>
+      const SvgGenImage('assets/icons/kezin/plans_filled.svg');
+
+  /// File path: assets/icons/kezin/plans_outline.svg
+  SvgGenImage get plansOutline =>
+      const SvgGenImage('assets/icons/kezin/plans_outline.svg');
+
+  /// File path: assets/icons/kezin/profile_filled.svg
+  SvgGenImage get profileFilled =>
+      const SvgGenImage('assets/icons/kezin/profile_filled.svg');
+
+  /// File path: assets/icons/kezin/profile_outline.svg
+  SvgGenImage get profileOutline =>
+      const SvgGenImage('assets/icons/kezin/profile_outline.svg');
+
+  /// File path: assets/icons/kezin/remove.svg
+  SvgGenImage get remove => const SvgGenImage('assets/icons/kezin/remove.svg');
+
+  /// File path: assets/icons/kezin/search.svg
+  SvgGenImage get search => const SvgGenImage('assets/icons/kezin/search.svg');
+
+  /// File path: assets/icons/kezin/settings.svg
+  SvgGenImage get settings =>
+      const SvgGenImage('assets/icons/kezin/settings.svg');
+
+  /// File path: assets/icons/kezin/status_empty.svg
+  SvgGenImage get statusEmpty =>
+      const SvgGenImage('assets/icons/kezin/status_empty.svg');
+
+  /// File path: assets/icons/kezin/status_error.svg
+  SvgGenImage get statusError =>
+      const SvgGenImage('assets/icons/kezin/status_error.svg');
+
+  /// File path: assets/icons/kezin/status_loading.svg
+  SvgGenImage get statusLoading =>
+      const SvgGenImage('assets/icons/kezin/status_loading.svg');
+
+  /// File path: assets/icons/kezin/status_offline.svg
+  SvgGenImage get statusOffline =>
+      const SvgGenImage('assets/icons/kezin/status_offline.svg');
+
+  /// File path: assets/icons/kezin/status_success.svg
+  SvgGenImage get statusSuccess =>
+      const SvgGenImage('assets/icons/kezin/status_success.svg');
+
+  /// File path: assets/icons/kezin/text.svg
+  SvgGenImage get text => const SvgGenImage('assets/icons/kezin/text.svg');
+
+  /// File path: assets/icons/kezin/trash.svg
+  SvgGenImage get trash => const SvgGenImage('assets/icons/kezin/trash.svg');
+
+  /// File path: assets/icons/kezin/venus.svg
+  SvgGenImage get venus => const SvgGenImage('assets/icons/kezin/venus.svg');
+
+  /// File path: assets/icons/kezin/visibility.svg
+  SvgGenImage get visibility =>
+      const SvgGenImage('assets/icons/kezin/visibility.svg');
+
+  /// File path: assets/icons/kezin/visibility_off.svg
+  SvgGenImage get visibilityOff =>
+      const SvgGenImage('assets/icons/kezin/visibility_off.svg');
+
+  /// File path: assets/icons/kezin/warning.svg
+  SvgGenImage get warning =>
+      const SvgGenImage('assets/icons/kezin/warning.svg');
+
+  /// List of all assets
+  List<SvgGenImage> get values => [
+    add,
+    arrowBack,
+    arrowForward,
+    bell,
+    bookmark,
+    bookmarkFilled,
+    camera,
+    chart,
+    chatsFilled,
+    chatsOutline,
+    check,
+    clock,
+    close,
+    error,
+    expandLess,
+    expandMore,
+    feedFilled,
+    feedOutline,
+    filter,
+    image,
+    info,
+    mapPin,
+    menu,
+    moreVert,
+    offline,
+    openInNew,
+    pencil,
+    person,
+    plansFilled,
+    plansOutline,
+    profileFilled,
+    profileOutline,
+    remove,
+    search,
+    settings,
+    statusEmpty,
+    statusError,
+    statusLoading,
+    statusOffline,
+    statusSuccess,
+    text,
+    trash,
+    venus,
+    visibility,
+    visibilityOff,
+    warning,
   ];
 }
 
@@ -146,4 +370,81 @@ class AssetGenImageAnimation {
   final bool isAnimation;
   final Duration duration;
   final int frames;
+}
+
+class SvgGenImage {
+  const SvgGenImage(this._assetName, {this.size, this.flavors = const {}})
+    : _isVecFormat = false;
+
+  const SvgGenImage.vec(this._assetName, {this.size, this.flavors = const {}})
+    : _isVecFormat = true;
+
+  final String _assetName;
+  final Size? size;
+  final Set<String> flavors;
+  final bool _isVecFormat;
+
+  static const String package = 'design_system';
+
+  _svg.SvgPicture svg({
+    Key? key,
+    bool matchTextDirection = false,
+    AssetBundle? bundle,
+    @Deprecated('Do not specify package for a generated library asset')
+    String? package = package,
+    double? width,
+    double? height,
+    BoxFit fit = BoxFit.contain,
+    AlignmentGeometry alignment = Alignment.center,
+    bool allowDrawingOutsideViewBox = false,
+    WidgetBuilder? placeholderBuilder,
+    String? semanticsLabel,
+    bool excludeFromSemantics = false,
+    _svg.SvgTheme? theme,
+    _svg.ColorMapper? colorMapper,
+    ColorFilter? colorFilter,
+    Clip clipBehavior = Clip.hardEdge,
+    @deprecated Color? color,
+    @deprecated BlendMode colorBlendMode = BlendMode.srcIn,
+    @deprecated bool cacheColorFilter = false,
+  }) {
+    final _svg.BytesLoader loader;
+    if (_isVecFormat) {
+      loader = _vg.AssetBytesLoader(
+        _assetName,
+        assetBundle: bundle,
+        packageName: package,
+      );
+    } else {
+      loader = _svg.SvgAssetLoader(
+        _assetName,
+        assetBundle: bundle,
+        packageName: package,
+        theme: theme,
+        colorMapper: colorMapper,
+      );
+    }
+    return _svg.SvgPicture(
+      loader,
+      key: key,
+      matchTextDirection: matchTextDirection,
+      width: width,
+      height: height,
+      fit: fit,
+      alignment: alignment,
+      allowDrawingOutsideViewBox: allowDrawingOutsideViewBox,
+      placeholderBuilder: placeholderBuilder,
+      semanticsLabel: semanticsLabel,
+      excludeFromSemantics: excludeFromSemantics,
+      colorFilter:
+          colorFilter ??
+          (color == null ? null : ColorFilter.mode(color, colorBlendMode)),
+      clipBehavior: clipBehavior,
+      cacheColorFilter: cacheColorFilter,
+    );
+  }
+
+  String get path => _assetName;
+
+  String get keyName => 'packages/design_system/$_assetName';
 }

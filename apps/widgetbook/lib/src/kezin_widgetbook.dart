@@ -1,5 +1,6 @@
 import 'package:design_system/design_system.dart';
 import 'package:kezin_widgetbook/src/foundations/elevation_page.dart';
+import 'package:kezin_widgetbook/src/foundations/icons_page.dart';
 import 'package:kezin_widgetbook/src/foundations/palette_page.dart';
 import 'package:kezin_widgetbook/src/foundations/shape_page.dart';
 import 'package:kezin_widgetbook/src/foundations/spacing_page.dart';
@@ -50,6 +51,7 @@ class KezinWidgetbook extends StatelessWidget {
         _page(SpacingPage.name, const SpacingPage()),
         _page(ShapePage.name, const ShapePage()),
         _page(ElevationPage.name, const ElevationPage()),
+        _page(IconsPage.name, const IconsPage()),
       ],
     ),
   ];

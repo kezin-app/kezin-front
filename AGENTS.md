@@ -98,6 +98,13 @@ only with `KezinTheme.light()` and `KezinTheme.dark()`. Outside
 values; a role that is missing is added to Figma and to the tokens first.
 `cd modules/design_system && dart run tool/check_design_tokens.dart` enforces
 this inside the design system.
+Icons come only from the design system: `KezinIcon(KezinIcons.arrowBack)`,
+one `KezinIcons` value per Figma `Shared/Icon/*` component. The glyph takes
+its color and size from the parent `IconTheme` (or the `color` / `size`
+arguments; default size `KezinSize.icon`). Do not use Material `Icons.*`, an
+icon font, or another icon set; a missing icon is added to Figma first, then
+exported as SVG to `modules/design_system/assets/icons/kezin/` and declared
+in `KezinIcons`.
 Never write methods or functions that return a widget (e.g.
 `Widget _buildHeader()`); extract a widget class instead, `const` where
 possible. Strict, no exceptions except `build`, builder callbacks

@@ -1,6 +1,7 @@
 import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kezin_widgetbook/src/foundations/elevation_page.dart';
+import 'package:kezin_widgetbook/src/foundations/icons_page.dart';
 import 'package:kezin_widgetbook/src/foundations/palette_page.dart';
 import 'package:kezin_widgetbook/src/foundations/shape_page.dart';
 import 'package:kezin_widgetbook/src/foundations/spacing_page.dart';
@@ -27,7 +28,7 @@ void main() {
   Brightness brightnessOf(WidgetTester tester, Type page) =>
       tester.element(find.byType(page)).kezinColors.brightness;
 
-  testWidgets('navigation lists the five foundation pages', (tester) async {
+  testWidgets('navigation lists the six foundation pages', (tester) async {
     await pumpCatalogue(tester);
 
     expect(find.text('Foundations'), findsOneWidget);
@@ -36,6 +37,7 @@ void main() {
     expect(find.text('Spacing'), findsOneWidget);
     expect(find.text('Shape'), findsOneWidget);
     expect(find.text('Elevation'), findsOneWidget);
+    expect(find.text('Icons'), findsOneWidget);
     expect(find.byType(TokenTile), findsNothing);
   });
 
@@ -55,12 +57,13 @@ void main() {
   });
 
   testWidgets('every page has its own route', (tester) async {
-    const pages = {
+    final pages = {
       'foundations/palette/palette': (PalettePage, 51),
       'foundations/type-scale/type-scale': (TypeScalePage, 30),
       'foundations/spacing/spacing': (SpacingPage, 12),
       'foundations/shape/shape': (ShapePage, 10),
       'foundations/elevation/elevation': (ElevationPage, 7),
+      'foundations/icons/icons': (IconsPage, KezinIcons.values.length),
     };
 
     for (final MapEntry(key: path, value: (page, tiles)) in pages.entries) {

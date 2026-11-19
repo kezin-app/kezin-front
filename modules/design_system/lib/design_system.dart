@@ -11,6 +11,8 @@ export 'gen/l10n/design_system_localizations_ru.dart';
 export 'src/assets/kezin_assets.dart';
 export 'src/extensions/build_context_kezin_x.dart';
 export 'src/extensions/design_system_localization_x.dart';
+export 'src/icons/kezin_icon.dart';
+export 'src/icons/kezin_icons.dart';
 export 'src/inputs/phone/country_dial_code_option.dart';
 export 'src/theme/extensions/kezin_brand_colors.dart';
 export 'src/theme/extensions/kezin_elevations.dart';
