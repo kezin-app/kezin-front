@@ -32,7 +32,13 @@ collection.
 
 `<flavor>.png` is the source of the iOS icons and of the legacy Android icons.
 `<flavor>_foreground.png` is the foreground layer of the Android adaptive icon;
-its background layer is the color `#5726D2` (Figma variable `Schemes/Brand`).
+its background layer is a plain color: `#5726D2` (Figma variable
+`Schemes/Brand`) for production, `#FFFFFF` (`Schemes/On Brand`) for
+development.
+
+The development icon is the production icon inverted: white tile, purple pin,
+white hole. That is the only difference between the flavors. On a white
+background the development tile has no visible edge.
 
 The foreground is the full tile, not a pre-padded adaptive canvas:
 `flutter_launcher_icons` 0.14.4 wraps the adaptive foreground in a 16 % inset,
@@ -40,15 +46,19 @@ which puts the tile into the launcher viewport at the same proportion as the
 plain icon. Do not add padding to the foreground image.
 
 The pin stays inside the central 66 % of the canvas, so Android launcher masks
-do not crop it. The `DEV` ribbon of the development flavor sits outside that
-zone on purpose and may be cropped by a circular mask.
+do not crop it.
 
-The brand color lives in three places that must change together:
+In each flavor the tile color lives in two places that must change together,
+because the hole of the pin is baked into the foreground image and has to match
+the background layer:
 
-- `adaptive_icon_background` in `flutter_launcher_icons-development.yaml`;
-- `adaptive_icon_background` in `flutter_launcher_icons-production.yaml`;
-- the hole of the pin, baked into both `*_foreground.png` files (it keeps its
-  `#5726D2` fill so it matches the background layer).
+| Flavor | `adaptive_icon_background` in `flutter_launcher_icons-<flavor>.yaml` | Hole fill in `<flavor>_foreground.png` |
+| --- | --- | --- |
+| production | `#5726D2` (`Schemes/Brand`) | `#5726D2` |
+| development | `#FFFFFF` (`Schemes/On Brand`) | `#FFFFFF` |
+
+The brand color `#5726D2` is also the pin itself in
+`development_foreground.png`.
 
 ## Generating the icons
 
