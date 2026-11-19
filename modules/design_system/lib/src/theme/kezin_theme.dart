@@ -27,6 +27,7 @@ abstract final class KezinTheme {
 
   /// Builds the whole theme from one palette, so a palette change reaches
   /// the scheme, the component themes and the extensions together.
+  @visibleForTesting
   static ThemeData fromPalette(KezinPalette palette, Brightness brightness) {
     final scheme = KezinColorScheme.fromPalette(palette, brightness);
     final text = KezinTextTheme.fromScheme(scheme);

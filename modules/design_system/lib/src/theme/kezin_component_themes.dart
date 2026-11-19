@@ -139,13 +139,32 @@ final class KezinComponentThemes {
       borderSide: BorderSide(color: color, width: width),
     );
 
+    // Resting color of label, hint, helper and icons.
+    Color content(Set<WidgetState> states) =>
+        states.contains(WidgetState.disabled)
+        ? _disabledContent
+        : scheme.onSurfaceVariant;
+
+    Color label(Set<WidgetState> states) {
+      if (states.contains(WidgetState.disabled)) return _disabledContent;
+      if (states.contains(WidgetState.error)) return scheme.error;
+      return scheme.onSurfaceVariant;
+    }
+
+    final bodyLarge = text.bodyLarge ?? const TextStyle();
+    final bodySmall = text.bodySmall ?? const TextStyle();
+
     return InputDecorationThemeData(
       filled: true,
       fillColor: scheme.surface,
       hoverColor: scheme.onSurface.withValues(alpha: KezinState.hover),
       constraints: const BoxConstraints(minHeight: KezinSize.textFieldMedium),
       contentPadding: const EdgeInsets.all(KezinSpacing.spacing16),
-      labelStyle: text.bodyLarge?.copyWith(color: scheme.onSurfaceVariant),
+      labelStyle: WidgetStateTextStyle.resolveWith(
+        (states) => bodyLarge.copyWith(color: label(states)),
+      ),
+      // Material draws the floated label at 0.75 scale, so body/large here
+      // renders at the size of Figma's label/medium.
       floatingLabelStyle: WidgetStateTextStyle.resolveWith((states) {
         final Color color;
         if (states.contains(WidgetState.error)) {
@@ -157,13 +176,17 @@ final class KezinComponentThemes {
         } else {
           color = scheme.onSurfaceVariant;
         }
-        return (text.labelMedium ?? const TextStyle()).copyWith(color: color);
+        return bodyLarge.copyWith(color: color);
       }),
-      hintStyle: text.bodyLarge?.copyWith(color: scheme.onSurfaceVariant),
-      helperStyle: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
-      errorStyle: text.bodySmall?.copyWith(color: scheme.error),
-      prefixIconColor: scheme.onSurfaceVariant,
-      suffixIconColor: scheme.onSurfaceVariant,
+      hintStyle: WidgetStateTextStyle.resolveWith(
+        (states) => bodyLarge.copyWith(color: content(states)),
+      ),
+      helperStyle: WidgetStateTextStyle.resolveWith(
+        (states) => bodySmall.copyWith(color: content(states)),
+      ),
+      errorStyle: bodySmall.copyWith(color: scheme.error),
+      prefixIconColor: WidgetStateColor.resolveWith(content),
+      suffixIconColor: WidgetStateColor.resolveWith(content),
       border: border(scheme.outline, KezinSize.strokeDefault),
       enabledBorder: border(scheme.outline, KezinSize.strokeDefault),
       disabledBorder: border(_disabledContainer, KezinSize.strokeDefault),

@@ -114,10 +114,17 @@ void main() {
   test('the design system lib is clean', () {
     // The working directory is the package or the workspace root,
     // depending on how the tests are started.
-    final packageLib = [
-      Directory('lib'),
-      Directory('modules/design_system/lib'),
-    ].firstWhere((dir) => File('${dir.path}/design_system.dart').existsSync());
+    final packageLib =
+        [
+          Directory('lib'),
+          Directory('modules/design_system/lib'),
+        ].firstWhere(
+          (dir) => File('${dir.path}/design_system.dart').existsSync(),
+          orElse: () => fail(
+            'design_system lib/ not found from ${Directory.current.path}; '
+            'run the tests from the package or the workspace root.',
+          ),
+        );
 
     expect(findDesignTokenViolations(packageLib), isEmpty);
   });

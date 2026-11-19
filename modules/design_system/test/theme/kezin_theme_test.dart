@@ -1,4 +1,5 @@
 import 'package:design_system/design_system.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -194,6 +195,76 @@ void main() {
         const BorderSide(color: Color(0xFF181818), width: 2),
       );
       expect(error?.borderSide, const BorderSide(color: Color(0xFFBA1A1A)));
+
+      final focusedError = input.focusedErrorBorder as OutlineInputBorder?;
+      final disabled = input.disabledBorder as OutlineInputBorder?;
+      expect(
+        focusedError?.borderSide,
+        const BorderSide(color: Color(0xFFBA1A1A), width: 2),
+      );
+      expect(focusedError?.borderRadius, BorderRadius.circular(12));
+      expect(
+        disabled?.borderSide,
+        BorderSide(color: const Color(0xFF1D1D1D).withValues(alpha: 0.12)),
+      );
+      expect(disabled?.borderRadius, BorderRadius.circular(12));
+    });
+
+    test('text field content dims when disabled, label shows error', () {
+      const off = {WidgetState.disabled};
+      const error = {WidgetState.error};
+      const resting = Color(0xFF4A4A4A);
+      final dimmed = const Color(0xFF1D1D1D).withValues(alpha: 0.38);
+      final input = theme.inputDecorationTheme;
+      final label = input.labelStyle as WidgetStateTextStyle?;
+      final hint = input.hintStyle as WidgetStateTextStyle?;
+      final helper = input.helperStyle as WidgetStateTextStyle?;
+      final prefix = input.prefixIconColor as WidgetStateColor?;
+      final suffix = input.suffixIconColor as WidgetStateColor?;
+
+      expect(label?.resolve({}).color, resting);
+      expect(label?.resolve({}).fontSize, 16);
+      expect(label?.resolve(error).color, const Color(0xFFBA1A1A));
+      expect(label?.resolve(off).color, dimmed);
+      expect(label?.resolve({...off, ...error}).color, dimmed);
+      expect(hint?.resolve({}).color, resting);
+      expect(hint?.resolve({}).fontSize, 16);
+      expect(hint?.resolve(off).color, dimmed);
+      expect(hint?.resolve(error).color, resting);
+      expect(helper?.resolve({}).color, resting);
+      expect(helper?.resolve({}).fontSize, 12);
+      expect(helper?.resolve(off).color, dimmed);
+      expect(prefix?.resolve({}), resting);
+      expect(prefix?.resolve(off), dimmed);
+      expect(suffix?.resolve({}), resting);
+      expect(suffix?.resolve(off), dimmed);
+      expect(input.errorStyle?.color, const Color(0xFFBA1A1A));
+      expect(input.errorStyle?.fontSize, 12);
+    });
+
+    testWidgets('a floated label renders at 12 px', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: theme,
+          home: const Scaffold(
+            body: TextField(
+              autofocus: true,
+              decoration: InputDecoration(labelText: 'Label'),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final label = find.text('Label');
+      final paragraph = tester.renderObject<RenderParagraph>(label);
+      // getRect includes Material's 0.75 float transform; getSize does not.
+      final scale = tester.getRect(label).height / tester.getSize(label).height;
+      final fontSize = paragraph.text.style?.fontSize ?? 0;
+
+      expect(scale, closeTo(0.75, 0.001));
+      expect(fontSize * scale, closeTo(12, 0.01));
+      expect(paragraph.text.style?.color, const Color(0xFF181818));
     });
 
     test('surfaces take their Figma shape and color', () {
@@ -275,6 +346,52 @@ void main() {
       expect(theme.chipTheme.shape, const StadiumBorder());
     });
 
+    test('chip label, outline and fill follow the Figma states', () {
+      const selected = {WidgetState.selected};
+      const off = {WidgetState.disabled};
+      final chip = theme.chipTheme;
+      final labelColor = chip.labelStyle?.color as WidgetStateColor?;
+      final side = chip.side as WidgetStateBorderSide?;
+
+      expect(chip.labelStyle?.fontSize, 14);
+      expect(labelColor?.resolve({}), const Color(0xFF4A4A4A));
+      expect(labelColor?.resolve(selected), const Color(0xFFFFFFFF));
+      expect(
+        labelColor?.resolve(off),
+        const Color(0xFF1D1D1D).withValues(alpha: 0.38),
+      );
+      expect(side?.resolve({}), const BorderSide(color: Color(0xFF7B7B7B)));
+      expect(side?.resolve(selected), BorderSide.none);
+      expect(side?.resolve(off), const BorderSide(color: Color(0xFFC8C8C8)));
+      expect(chip.color?.resolve({}), const Color(0x00000000));
+      expect(chip.color?.resolve(off), const Color(0x00000000));
+      expect(
+        chip.color?.resolve({...selected, ...off}),
+        const Color(0xFF1D1D1D).withValues(alpha: 0.12),
+      );
+      expect(chip.showCheckmark, isFalse);
+    });
+
+    test('disabled switch and radio dim to 38 %', () {
+      const off = {WidgetState.disabled};
+      const onOff = {WidgetState.selected, WidgetState.disabled};
+      Color dim(int hex) => Color(hex).withValues(alpha: 0.38);
+      final switchTheme = theme.switchTheme;
+
+      expect(switchTheme.thumbColor?.resolve(off), dim(0xFF7B7B7B));
+      expect(switchTheme.thumbColor?.resolve(onOff), dim(0xFFFFFFFF));
+      expect(switchTheme.trackColor?.resolve(off), dim(0xFFE6E6E6));
+      expect(switchTheme.trackColor?.resolve(onOff), dim(0xFF181818));
+      expect(
+        switchTheme.trackOutlineColor?.resolve({}),
+        const Color(0xFF7B7B7B),
+      );
+      expect(switchTheme.trackOutlineColor?.resolve(off), dim(0xFF7B7B7B));
+      expect(switchTheme.trackOutlineColor?.resolve(onOff), dim(0xFF181818));
+      expect(theme.radioTheme.fillColor?.resolve(off), dim(0xFF4A4A4A));
+      expect(theme.radioTheme.fillColor?.resolve(onOff), dim(0xFF181818));
+    });
+
     test('light() and dark() return the same instance on every call', () {
       expect(KezinTheme.light(), same(KezinTheme.light()));
       expect(KezinTheme.dark(), same(KezinTheme.dark()));
@@ -325,7 +442,7 @@ void main() {
               as WidgetStateTextStyle?;
 
       expect(style?.resolve({}).color, const Color(0xFF4A4A4A));
-      expect(style?.resolve({}).fontSize, 12);
+      expect(style?.resolve({}).fontSize, 16);
       expect(
         style?.resolve({WidgetState.focused}).color,
         const Color(0xFF181818),

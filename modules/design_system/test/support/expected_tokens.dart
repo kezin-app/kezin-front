@@ -273,3 +273,28 @@ Map<String, TextStyle?> textThemeSlots(TextTheme theme) => {
   'labelMedium': theme.labelMedium,
   'labelSmall': theme.labelSmall,
 };
+
+/// `KezinSize` values read from the base Figma components.
+const expectedComponentSizes = <String, double>{
+  'textFieldMedium': 56,
+  'chip': 32,
+  'appBarCompact': 52,
+  'snackbar': 48,
+  'navigationIndicatorWidth': 56,
+  'navigationIndicatorHeight': 32,
+  'navigationRail': 80,
+  'dragHandleWidth': 32,
+  'dragHandleHeight': 4,
+  'progressLinear': 8,
+  'tableHeaderRow': 56,
+  'tableRow': 64,
+  'strokeDefault': 1,
+  'strokeEmphasized': 2,
+};
+
+/// `KezinElevation.materialLevel*` arguments for Material `elevation`.
+const expectedMaterialLevels = <String, double>{
+  'materialLevel0': 0,
+  'materialLevel1': 1,
+  'materialLevel3': 6,
+};

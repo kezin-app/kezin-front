@@ -27,6 +27,9 @@ dev_dependencies:
 index_generator:
   exclude:
     - "**.g.dart"
+    - "src/theme/kezin_color_scheme.dart"
+    - "src/theme/kezin_component_themes.dart"
+    - "src/theme/kezin_text_theme.dart"
   libraries:
     - directory_path: lib
       include:

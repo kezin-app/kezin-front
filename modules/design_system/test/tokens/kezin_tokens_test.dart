@@ -199,6 +199,33 @@ void main() {
     });
   });
 
+  test('KezinSize matches the base Figma component sizes', () {
+    expect(<String, double>{
+      'textFieldMedium': KezinSize.textFieldMedium,
+      'chip': KezinSize.chip,
+      'appBarCompact': KezinSize.appBarCompact,
+      'snackbar': KezinSize.snackbar,
+      'navigationIndicatorWidth': KezinSize.navigationIndicatorWidth,
+      'navigationIndicatorHeight': KezinSize.navigationIndicatorHeight,
+      'navigationRail': KezinSize.navigationRail,
+      'dragHandleWidth': KezinSize.dragHandleWidth,
+      'dragHandleHeight': KezinSize.dragHandleHeight,
+      'progressLinear': KezinSize.progressLinear,
+      'tableHeaderRow': KezinSize.tableHeaderRow,
+      'tableRow': KezinSize.tableRow,
+      'strokeDefault': KezinSize.strokeDefault,
+      'strokeEmphasized': KezinSize.strokeEmphasized,
+    }, expectedComponentSizes);
+  });
+
+  test('KezinElevation Material levels match their expected values', () {
+    expect(<String, double>{
+      'materialLevel0': KezinElevation.materialLevel0,
+      'materialLevel1': KezinElevation.materialLevel1,
+      'materialLevel3': KezinElevation.materialLevel3,
+    }, expectedMaterialLevels);
+  });
+
   test('KezinSize matches the Figma size rules', () {
     expect(KezinSize.touchTargetMobile, 48);
     expect(KezinSize.touchTargetWeb, 24);

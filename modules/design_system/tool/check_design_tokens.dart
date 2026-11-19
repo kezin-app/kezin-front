@@ -3,8 +3,9 @@ import 'dart:io';
 /// Fails when a file of this package's `lib/` holds a visual literal or a
 /// direct theme lookup outside the token and theme files.
 ///
-/// Run from anywhere:
-/// `dart run tool/check_design_tokens.dart [path-to-lib]`.
+/// Run from the package directory: `dart run tool/check_design_tokens.dart`.
+/// With no argument it scans the `lib/` next to this `tool/`; pass a path to
+/// scan another `lib/`.
 void main(List<String> arguments) {
   final lib = arguments.isEmpty
       ? Directory.fromUri(Platform.script.resolve('../lib/'))
