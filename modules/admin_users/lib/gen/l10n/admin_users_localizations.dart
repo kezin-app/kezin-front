@@ -176,12 +176,6 @@ abstract class AdminUsersLocalizations {
   /// **'Search'**
   String get usersSearch;
 
-  /// No description provided for @usersClearSearch.
-  ///
-  /// In en, this message translates to:
-  /// **'Clear search'**
-  String get usersClearSearch;
-
   /// No description provided for @usersFiltersLabel.
   ///
   /// In en, this message translates to:

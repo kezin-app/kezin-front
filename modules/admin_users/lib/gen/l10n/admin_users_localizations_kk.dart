@@ -48,9 +48,6 @@ class AdminUsersLocalizationsKk extends AdminUsersLocalizations {
   String get usersSearch => 'Іздеу';
 
   @override
-  String get usersClearSearch => 'Іздеуді тазарту';
-
-  @override
   String get usersFiltersLabel => 'Сүзгілер';
 
   @override

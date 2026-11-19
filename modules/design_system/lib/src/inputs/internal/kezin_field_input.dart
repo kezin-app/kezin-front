@@ -24,6 +24,7 @@ class KezinFieldInput extends StatelessWidget {
     this.hint,
     this.invalid = false,
     this.required = false,
+    this.expanded,
     this.onChanged,
     this.onSubmitted,
     this.keyboardType,
@@ -52,6 +53,10 @@ class KezinFieldInput extends StatelessWidget {
   final String? hint;
   final bool invalid;
   final bool required;
+
+  /// Whether a popup list attached to the field is showing; null when the
+  /// field has none.
+  final bool? expanded;
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onSubmitted;
   final TextInputType? keyboardType;
@@ -77,6 +82,7 @@ class KezinFieldInput extends StatelessWidget {
       label: label,
       hint: hint,
       isRequired: required,
+      expanded: expanded,
       validationResult: invalid
           ? SemanticsValidationResult.invalid
           : SemanticsValidationResult.none,

@@ -71,4 +71,10 @@ class DesignSystemLocalizationsEn extends DesignSystemLocalizations {
   String fieldCounter(int count, int max) {
     return '$count / $max';
   }
+
+  @override
+  String get searchClear => 'Clear search';
+
+  @override
+  String get searchRemoveRecent => 'Remove from history';
 }

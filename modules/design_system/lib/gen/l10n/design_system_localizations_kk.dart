@@ -71,4 +71,10 @@ class DesignSystemLocalizationsKk extends DesignSystemLocalizations {
   String fieldCounter(int count, int max) {
     return '$count / $max';
   }
+
+  @override
+  String get searchClear => 'Іздеуді тазарту';
+
+  @override
+  String get searchRemoveRecent => 'Тарихтан жою';
 }

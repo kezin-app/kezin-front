@@ -71,4 +71,10 @@ class DesignSystemLocalizationsRu extends DesignSystemLocalizations {
   String fieldCounter(int count, int max) {
     return '$count / $max';
   }
+
+  @override
+  String get searchClear => 'Очистить поиск';
+
+  @override
+  String get searchRemoveRecent => 'Удалить из истории';
 }

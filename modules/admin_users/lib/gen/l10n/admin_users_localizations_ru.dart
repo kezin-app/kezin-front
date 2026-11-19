@@ -48,9 +48,6 @@ class AdminUsersLocalizationsRu extends AdminUsersLocalizations {
   String get usersSearch => 'Найти';
 
   @override
-  String get usersClearSearch => 'Очистить поиск';
-
-  @override
   String get usersFiltersLabel => 'Фильтры';
 
   @override

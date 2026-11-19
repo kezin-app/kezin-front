@@ -7,7 +7,7 @@ import 'package:widgetbook/widgetbook.dart';
 /// `Components → Inputs`: the text-entry components of page
 /// `01 — Base · Shared`, one use case per Figma variant. Other Figma
 /// properties are knobs, with a label-length and a container-width knob on
-/// every use case. Search is story 6b.
+/// every use case. Search is `Components → Search`.
 abstract final class InputsFolder {
   static const String name = 'Inputs';
 

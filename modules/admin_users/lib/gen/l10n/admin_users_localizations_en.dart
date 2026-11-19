@@ -48,9 +48,6 @@ class AdminUsersLocalizationsEn extends AdminUsersLocalizations {
   String get usersSearch => 'Search';
 
   @override
-  String get usersClearSearch => 'Clear search';
-
-  @override
   String get usersFiltersLabel => 'Filters';
 
   @override

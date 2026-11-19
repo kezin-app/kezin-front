@@ -34,6 +34,7 @@ index_generator:
     - "src/theme/kezin_text_theme.dart"
     - "src/actions/internal/**"
     - "src/inputs/internal/**"
+    - "src/search/internal/**"
   libraries:
     - directory_path: lib
       include:

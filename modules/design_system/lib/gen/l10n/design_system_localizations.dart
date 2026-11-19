@@ -217,6 +217,18 @@ abstract class DesignSystemLocalizations {
   /// In en, this message translates to:
   /// **'{count} / {max}'**
   String fieldCounter(int count, int max);
+
+  /// Accessible name of the Clear button of Shared/SearchBar.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get searchClear;
+
+  /// Accessible name of the remove button of a recent row in Shared/SearchQuickResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from history'**
+  String get searchRemoveRecent;
 }
 
 class _DesignSystemLocalizationsDelegate

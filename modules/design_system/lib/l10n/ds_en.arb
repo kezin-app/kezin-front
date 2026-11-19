@@ -90,5 +90,13 @@
         "type": "int"
       }
     }
+  },
+  "searchClear": "Clear search",
+  "@searchClear": {
+    "description": "Accessible name of the Clear button of Shared/SearchBar."
+  },
+  "searchRemoveRecent": "Remove from history",
+  "@searchRemoveRecent": {
+    "description": "Accessible name of the remove button of a recent row in Shared/SearchQuickResults."
   }
 }

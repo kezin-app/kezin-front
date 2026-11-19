@@ -18,5 +18,7 @@
   "countryRussia": "Ресей",
   "countryUnitedStates": "АҚШ",
   "countryUnitedKingdom": "Ұлыбритания",
-  "fieldCounter": "{count} / {max}"
+  "fieldCounter": "{count} / {max}",
+  "searchClear": "Іздеуді тазарту",
+  "searchRemoveRecent": "Тарихтан жою"
 }
