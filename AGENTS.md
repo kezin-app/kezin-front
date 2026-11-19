@@ -78,16 +78,22 @@ Use `snake_case.dart` filenames, `UpperCamelCase` types, and `lowerCamelCase`
 members. Do not hand-edit `*.g.dart`, `*.freezed.dart`, or other generated files.
 Keep user-facing text in the owning package's ARB files and access it through
 `context.l10n`; do not create handwritten localization message classes.
-When building UI, access theme-dependent values through the public
-`BuildContext` extensions: `context.designColors`,
-`context.designSemanticColors`, `context.designTextTheme`, and
-`context.designAssets`. Access immutable visual tokens through their static
-token classes, such as `DesignSpacingTokens.md`, `DesignRadiusTokens.lg`,
-`DesignSizeTokens.controlLg`, `DesignElevationTokens.sm`,
-`DesignDurationTokens.standard`, `DesignCurveTokens.emphasized`, and
-`DesignShadowTokens.md(color)`. Do not use
-`Theme.of(context)`, legacy context token getters, or literal visual values when
-the design system already defines that role.
+When building UI, read theme-dependent values only through the public
+`BuildContext` extensions of `design_system`: `context.kezinColors`
+(`ColorScheme`), `context.kezinBrand` (`brand`, `onBrand`),
+`context.kezinText` (`TextTheme`), `context.kezinTextEmphasized` (the 15
+emphasized styles), `context.kezinElevations` (shadow lists `level0`–`level5`
+and `focusIndicator`), and `context.kezinAssets`. Read theme-independent
+values from the static token classes: `KezinSpacing.spacing16`,
+`KezinShape.medium` / `KezinShape.radiusMedium` / `KezinShape.shapeMedium`,
+`KezinSize.buttonMedium`, `KezinState.hover`, `KezinMotion.durationMedium` /
+`KezinMotion.easingStandard`, and `KezinFocus.width`. Apps build their theme
+only with `KezinTheme.light()` and `KezinTheme.dark()`. Outside
+`modules/design_system/lib/src/{tokens,theme}` do not write `Color(0x…)`,
+`Colors.*`, `Theme.of(context)`, `ColorScheme.fromSeed`, or literal visual
+values; a role that is missing is added to Figma and to the tokens first.
+`cd modules/design_system && dart run tool/check_design_tokens.dart` enforces
+this inside the design system.
 Keep Blocs and Cubits focused on state coordination; never call
 `Analytics.track` from them. Track business-operation success or failure in the
 owning use case after the repository result, with event definitions under that

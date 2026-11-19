@@ -1,5 +1,5 @@
 name: design_system
-description: Shared design system package for the Flutter template.
+description: Kezin design system - tokens, Material theme and theme extensions from the Kezin Figma file.
 publish_to: none
 version: 0.1.0
 resolution: workspace
@@ -11,7 +11,6 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  cached_network_image: ^4.0.7
   flutter_localizations:
     sdk: flutter
   intl: ^0.20.2
@@ -37,19 +36,17 @@ index_generator:
 flutter:
   generate: true
   assets:
-    - assets/icons/general/
     - assets/icons/country_flags/
-    - assets/launcher_icon/
 
   fonts:
-    - family: Hiatus
+    - family: Roboto
       fonts:
-        - asset: assets/fonts/Hiatus.ttf
-
-    - family: Montserrat
-      fonts:
-        - asset: assets/fonts/Montserrat/Montserrat-VariableFont_wght.ttf
+        - asset: assets/fonts/Roboto/Roboto-Regular.ttf
           weight: 400
+        - asset: assets/fonts/Roboto/Roboto-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Roboto/Roboto-SemiBold.ttf
+          weight: 600
 
 flutter_gen:
   assets:

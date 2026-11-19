@@ -17,28 +17,6 @@ class $AssetsIconsGen {
   /// Directory path: assets/icons/country_flags
   $AssetsIconsCountryFlagsGen get countryFlags =>
       const $AssetsIconsCountryFlagsGen();
-
-  /// Directory path: assets/icons/general
-  $AssetsIconsGeneralGen get general => const $AssetsIconsGeneralGen();
-}
-
-class $AssetsLauncherIconGen {
-  const $AssetsLauncherIconGen();
-
-  /// File path: assets/launcher_icon/development.png
-  AssetGenImage get development =>
-      const AssetGenImage('assets/launcher_icon/development.png');
-
-  /// File path: assets/launcher_icon/production.png
-  AssetGenImage get production =>
-      const AssetGenImage('assets/launcher_icon/production.png');
-
-  /// File path: assets/launcher_icon/staging.png
-  AssetGenImage get staging =>
-      const AssetGenImage('assets/launcher_icon/staging.png');
-
-  /// List of all assets
-  List<AssetGenImage> get values => [development, production, staging];
 }
 
 class $AssetsIconsCountryFlagsGen {
@@ -69,36 +47,10 @@ class $AssetsIconsCountryFlagsGen {
   ];
 }
 
-class $AssetsIconsGeneralGen {
-  const $AssetsIconsGeneralGen();
-
-  /// File path: assets/icons/general/filter.png
-  AssetGenImage get filter =>
-      const AssetGenImage('assets/icons/general/filter.png');
-
-  /// File path: assets/icons/general/location_point.png
-  AssetGenImage get locationPoint =>
-      const AssetGenImage('assets/icons/general/location_point.png');
-
-  /// File path: assets/icons/general/route.png
-  AssetGenImage get route =>
-      const AssetGenImage('assets/icons/general/route.png');
-
-  /// File path: assets/icons/general/sort.png
-  AssetGenImage get sort =>
-      const AssetGenImage('assets/icons/general/sort.png');
-
-  /// List of all assets
-  List<AssetGenImage> get values => [filter, locationPoint, route, sort];
-}
-
-class Assets {
-  const Assets._();
-
+abstract final class Assets {
   static const String package = 'design_system';
 
   static const $AssetsIconsGen icons = $AssetsIconsGen();
-  static const $AssetsLauncherIconGen launcherIcon = $AssetsLauncherIconGen();
 }
 
 class AssetGenImage {

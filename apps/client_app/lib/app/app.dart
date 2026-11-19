@@ -86,8 +86,8 @@ class _AppState extends State<App> {
                     TalkerRouteObserver(context.di<Talker>()),
                   ],
                 ),
-                theme: DesignTheme.light(),
-                darkTheme: DesignTheme.dark(),
+                theme: KezinTheme.light(),
+                darkTheme: KezinTheme.dark(),
                 themeMode: themeMode,
                 localizationsDelegates:
                     AppLocalizationConfig.appLocalizationsDelegates,
