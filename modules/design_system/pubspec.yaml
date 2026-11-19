@@ -35,6 +35,7 @@ index_generator:
     - "src/actions/internal/**"
     - "src/inputs/internal/**"
     - "src/search/internal/**"
+    - "src/selection/internal/**"
   libraries:
     - directory_path: lib
       include:

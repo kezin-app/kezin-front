@@ -229,6 +229,12 @@ abstract class DesignSystemLocalizations {
   /// In en, this message translates to:
   /// **'Remove from history'**
   String get searchRemoveRecent;
+
+  /// Accessible name of the remove target of Shared/Chip/Input; label is the chip label.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {label}'**
+  String chipRemove(String label);
 }
 
 class _DesignSystemLocalizationsDelegate

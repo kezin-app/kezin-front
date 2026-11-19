@@ -77,4 +77,9 @@ class DesignSystemLocalizationsKk extends DesignSystemLocalizations {
 
   @override
   String get searchRemoveRecent => 'Тарихтан жою';
+
+  @override
+  String chipRemove(String label) {
+    return 'Жою: $label';
+  }
 }

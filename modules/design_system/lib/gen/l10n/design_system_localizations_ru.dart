@@ -77,4 +77,9 @@ class DesignSystemLocalizationsRu extends DesignSystemLocalizations {
 
   @override
   String get searchRemoveRecent => 'Удалить из истории';
+
+  @override
+  String chipRemove(String label) {
+    return 'Удалить: $label';
+  }
 }

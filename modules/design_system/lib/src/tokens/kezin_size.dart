@@ -107,4 +107,32 @@ abstract final class KezinSize {
 
   /// Checkbox, radio and switch outline; focused and error field border.
   static const double strokeEmphasized = 2;
+
+  /// `Shared/Checkbox`, `Shared/Radio` indicator.
+  static const double selectionIndicator = 24;
+
+  /// `Shared/Checkbox` `Checked Mark` glyph.
+  static const double checkboxMark = 18;
+
+  /// `Shared/Checkbox` `Indeterminate Mark` bar.
+  static const double checkboxDashWidth = 12;
+  static const double checkboxDashHeight = 2;
+
+  /// `Shared/Radio` `Selected Dot`.
+  static const double radioDot = 12;
+
+  /// `Shared/Switch` `Target` width (height is [touchTargetMobile]).
+  static const double switchTarget = 64;
+
+  /// `Shared/Switch` `Track`.
+  static const double switchTrackWidth = 52;
+  static const double switchTrackHeight = 32;
+
+  /// `Shared/Switch` `Thumb` while Off and while On.
+  static const double switchThumbOff = 16;
+  static const double switchThumbOn = 24;
+
+  /// `Shared/SegmentedControl` minimum width and `/Item` minimum width.
+  static const double segmentedControlMinWidth = 240;
+  static const double segmentMinWidth = 80;
 }

@@ -2,6 +2,7 @@ import 'package:design_system/gen/l10n/design_system_localizations.dart';
 import 'package:design_system/src/actions/internal/kezin_action_style.dart';
 import 'package:design_system/src/actions/internal/kezin_touch_target.dart';
 import 'package:design_system/src/extensions/build_context_kezin_x.dart';
+import 'package:design_system/src/tokens/kezin_size.dart';
 import 'package:design_system/src/tokens/kezin_state.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -27,6 +28,10 @@ class KezinActionFrame extends StatefulWidget {
     this.isLink = false,
     this.toggled,
     this.expanded,
+    this.selected,
+    this.inMutuallyExclusiveGroup = false,
+    this.focusNode,
+    this.touchTarget = const Size.square(KezinSize.touchTargetMobile),
     this.statesController,
     super.key,
   });
@@ -55,6 +60,19 @@ class KezinActionFrame extends StatefulWidget {
   final bool isLink;
   final bool? toggled;
   final bool? expanded;
+
+  /// Selected state of a chip or a segment, announced by screen readers.
+  final bool? selected;
+
+  /// Whether the action is one choice of a group that keeps one selection.
+  final bool inMutuallyExclusiveGroup;
+
+  /// Lets a group move keyboard focus between its actions.
+  final FocusNode? focusNode;
+
+  /// Minimum hit area around the action; [Size.zero] when a parent
+  /// provides it instead.
+  final Size touchTarget;
 
   /// Lets a component restyle itself from the runtime interaction states.
   final WidgetStatesController? statesController;
@@ -103,6 +121,7 @@ class _KezinActionFrameState extends State<KezinActionFrame> {
     final label = widget.semanticLabel;
 
     return KezinTouchTarget(
+      minSize: widget.touchTarget,
       child: Semantics(
         container: true,
         button: !widget.isLink,
@@ -110,6 +129,8 @@ class _KezinActionFrameState extends State<KezinActionFrame> {
         enabled: widget.enabled,
         toggled: widget.toggled,
         expanded: widget.expanded,
+        selected: widget.selected,
+        inMutuallyExclusiveGroup: widget.inMutuallyExclusiveGroup,
         label: label,
         value: loading,
         child: DecoratedBox(
@@ -135,6 +156,7 @@ class _KezinActionFrameState extends State<KezinActionFrame> {
               clipBehavior: Clip.antiAlias,
               child: InkWell(
                 onTap: interactive ? widget.onTap : null,
+                focusNode: widget.focusNode,
                 onFocusChange: _onFocusChange,
                 canRequestFocus: widget.enabled,
                 statesController: widget.statesController,

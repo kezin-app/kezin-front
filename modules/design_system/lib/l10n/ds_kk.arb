@@ -20,5 +20,6 @@
   "countryUnitedKingdom": "Ұлыбритания",
   "fieldCounter": "{count} / {max}",
   "searchClear": "Іздеуді тазарту",
-  "searchRemoveRecent": "Тарихтан жою"
+  "searchRemoveRecent": "Тарихтан жою",
+  "chipRemove": "Жою: {label}"
 }

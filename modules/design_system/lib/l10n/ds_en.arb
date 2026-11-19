@@ -98,5 +98,14 @@
   "searchRemoveRecent": "Remove from history",
   "@searchRemoveRecent": {
     "description": "Accessible name of the remove button of a recent row in Shared/SearchQuickResults."
+  },
+  "chipRemove": "Remove {label}",
+  "@chipRemove": {
+    "description": "Accessible name of the remove target of Shared/Chip/Input; label is the chip label.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
   }
 }
