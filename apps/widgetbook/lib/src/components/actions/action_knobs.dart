@@ -48,6 +48,11 @@ abstract final class ActionKnobs {
       // Widgetbook knob name. hardcoded-ui-text: allow
       context.knobs.boolean(label: 'Loading');
 
+  /// `KezinButton.expand`: fill the stage width.
+  static bool expand(BuildContext context) =>
+      // Widgetbook knob name. hardcoded-ui-text: allow
+      context.knobs.boolean(label: 'Expand', initialValue: true);
+
   /// Figma `Tone`.
   static KezinActionTone tone(BuildContext context) =>
       context.knobs.object.segmented(

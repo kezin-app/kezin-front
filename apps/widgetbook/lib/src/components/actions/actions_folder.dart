@@ -54,6 +54,7 @@ abstract final class ActionsFolder {
               loading: ActionKnobs.loading(context),
               leadingIcon: ActionKnobs.optionalIcon(context, 'Leading icon'),
               trailingIcon: ActionKnobs.optionalIcon(context, 'Trailing icon'),
+              expand: ActionKnobs.expand(context),
               onPressed: ActionKnobs.onPressed(context),
             ),
           ),

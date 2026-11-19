@@ -80,6 +80,8 @@ class KezinOtpResend extends StatelessWidget {
           alignment: AlignmentDirectional.centerStart,
           child: KezinButton(
             type: KezinButtonType.text,
+            // Figma `Shared/OTP/Resend` hugs its label.
+            expand: false,
             label: status == KezinOtpResendStatus.cooldown
                 ? cooldownLabel
                 : label,

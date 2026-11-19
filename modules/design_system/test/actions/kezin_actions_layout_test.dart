@@ -111,7 +111,11 @@ void main() {
       expect(tester.takeException(), isNull, reason: name);
       final width = tester.getSize(find.byWidget(widget)).width;
       final fills = switch (name) {
-        'SplitButton' || 'ButtonGroup' || 'Apple' || 'Google' => true,
+        'Button' ||
+        'SplitButton' ||
+        'ButtonGroup' ||
+        'Apple' ||
+        'Google' => true,
         _ => false,
       };
       if (fills) {

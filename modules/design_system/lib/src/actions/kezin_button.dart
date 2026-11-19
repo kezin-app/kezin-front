@@ -7,6 +7,7 @@ import 'package:design_system/src/icons/kezin_icons.dart';
 import 'package:design_system/src/tokens/kezin_shape.dart';
 import 'package:design_system/src/tokens/kezin_size.dart';
 import 'package:design_system/src/tokens/kezin_spacing.dart';
+import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Figma property `Type`: the four component sets `Shared/Button/Primary`,
@@ -47,9 +48,12 @@ enum KezinActionTone {
 /// `Shared/Button/Primary`, `/Secondary`, `/Outlined` and `/Text` of page
 /// `01 — Base · Shared`.
 ///
-/// Hugs its content (at least 64 wide) and takes the width its parent
-/// forces, for example inside a stretched `Column` or an `Expanded`; the
-/// content stays centred and the label takes the space between the icons.
+/// By default ([expand] true) it takes all the width its parent allows,
+/// with the content centred and the label taking the space between the
+/// icons. Where the width is unbounded, for example directly inside a
+/// `Row`, it hugs its content instead of failing. With [expand] false it
+/// hugs its content (at least 64 wide, Figma `HUG`) unless the parent
+/// forces a width.
 /// Heights are minimums: with large text the button grows instead of
 /// clipping, and the label stays on one line with an ellipsis.
 ///
@@ -66,6 +70,7 @@ class KezinButton extends StatelessWidget {
     this.loading = false,
     this.leadingIcon,
     this.trailingIcon,
+    this.expand = true,
     super.key,
   }) : assert(label != '', 'A button needs a label');
 
@@ -84,6 +89,11 @@ class KezinButton extends StatelessWidget {
 
   /// Figma `Trailing Icon`; null is `Show Trailing Icon` off.
   final KezinIcons? trailingIcon;
+
+  /// Fills the parent's width horizontally (Figma `FILL`); false hugs the
+  /// content (Figma `HUG`). Defaults to true (founder decision
+  /// 2026-11-19). Falls back to hugging where the width is unbounded.
+  final bool expand;
 
   @override
   Widget build(BuildContext context) {
@@ -118,7 +128,7 @@ class KezinButton extends StatelessWidget {
       ),
     );
 
-    return KezinActionFrame(
+    final button = KezinActionFrame(
       style: style,
       shape: KezinShape.shapeFull,
       enabled: enabled,
@@ -133,5 +143,54 @@ class KezinButton extends StatelessWidget {
           ? KezinLoadingContent(color: style.content, child: content)
           : content,
     );
+
+    return expand ? _FillBoundedWidth(child: button) : button;
+  }
+}
+
+/// Gives its child the parent's maximum width when that width is bounded,
+/// and lets it hug otherwise, so an expanded button never fails in a `Row`.
+class _FillBoundedWidth extends SingleChildRenderObjectWidget {
+  const _FillBoundedWidth({required super.child});
+
+  @override
+  RenderObject createRenderObject(BuildContext context) =>
+      _RenderFillBoundedWidth();
+}
+
+class _RenderFillBoundedWidth extends RenderProxyBox {
+  BoxConstraints _childConstraints(BoxConstraints constraints) =>
+      constraints.hasBoundedWidth
+      ? constraints.tighten(width: constraints.maxWidth)
+      : constraints;
+
+  @override
+  void performLayout() {
+    final child = this.child;
+    if (child == null) {
+      size = constraints.smallest;
+      return;
+    }
+    child.layout(_childConstraints(constraints), parentUsesSize: true);
+    size = child.size;
+  }
+
+  /// Forwards hits without checking this box's own bounds, so the 48 dp
+  /// touch target of a Small button still works outside its visual box.
+  @override
+  bool hitTest(BoxHitTestResult result, {required Offset position}) {
+    final child = this.child;
+    if (child == null || !child.hitTest(result, position: position)) {
+      return false;
+    }
+    result.add(BoxHitTestEntry(this, position));
+    return true;
+  }
+
+  @override
+  Size computeDryLayout(covariant BoxConstraints constraints) {
+    final child = this.child;
+    if (child == null) return constraints.smallest;
+    return child.getDryLayout(_childConstraints(constraints));
   }
 }
