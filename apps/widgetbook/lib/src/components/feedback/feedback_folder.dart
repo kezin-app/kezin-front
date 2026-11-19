@@ -3,11 +3,13 @@ import 'package:kezin_widgetbook/src/components/actions/action_knobs.dart';
 import 'package:kezin_widgetbook/src/components/actions/action_stage.dart';
 import 'package:kezin_widgetbook/src/components/data_display/data_display_knobs.dart';
 import 'package:kezin_widgetbook/src/components/feedback/snackbar_stage.dart';
+import 'package:kezin_widgetbook/src/components/feedback/status_use_cases.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-/// `Components → Feedback`: progress, skeleton and banner of page
-/// `01 — Base · Shared` and the snackbar of `Mobile/Snackbar` and
-/// `Desktop/Snackbar`, one use case per Figma variant. The snackbar shows
+/// `Components → Feedback`: progress, skeleton, banner and the status
+/// components (`StatusUseCases`) of page `01 — Base · Shared` and the
+/// snackbar of `Mobile/Snackbar` and `Desktop/Snackbar`, one use case per
+/// Figma variant. The snackbar shows
 /// in a stage of the chosen window width. Sample texts are catalogue
 /// content, not app text.
 abstract final class FeedbackFolder {
@@ -18,6 +20,9 @@ abstract final class FeedbackFolder {
     'Progress',
     'Skeleton',
     'Banner',
+    'StateView',
+    'AnswerPage',
+    'Illustration',
     'Snackbar',
   ];
 
@@ -72,7 +77,15 @@ abstract final class FeedbackFolder {
 
   static WidgetbookFolder folder() => WidgetbookFolder(
     name: name,
-    children: [_progress(), _skeleton(), _banner(), _snackbar()],
+    children: [
+      _progress(),
+      _skeleton(),
+      _banner(),
+      StatusUseCases.stateView(),
+      StatusUseCases.answerPage(),
+      StatusUseCases.illustration(),
+      _snackbar(),
+    ],
   );
 
   static WidgetbookComponent _progress() => WidgetbookComponent(

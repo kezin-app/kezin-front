@@ -232,4 +232,21 @@ abstract final class KezinSize {
 
   /// `Mobile/Snackbar`, `Desktop/Snackbar` `Timer` bar height.
   static const double snackbarTimer = 2;
+
+  /// `Shared/Illustration/Status` width (240 × 180) and its height ratio.
+  static const double illustrationWidth = 240;
+  static const double illustrationAspect = 0.75;
+
+  /// `Shared/StateView` illustration width (160 × 120).
+  static const double stateViewIllustrationWidth = 160;
+
+  /// `Shared/StateView` Figma width, used where the width is unbounded.
+  static const double stateViewDefaultWidth = 358;
+
+  /// `Shared/AnswerPage` content and actions maximum width.
+  static const double answerPageMaxWidth = 480;
+
+  /// `Shared/AnswerPage` `Status=Loading` symbol and its icon.
+  static const double answerPageStatusSymbol = 64;
+  static const double answerPageStatusIcon = 56;
 }

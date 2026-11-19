@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kezin_widgetbook/src/components/actions/action_stage.dart';
 import 'package:kezin_widgetbook/src/components/feedback/feedback_folder.dart';
 import 'package:kezin_widgetbook/src/components/feedback/snackbar_stage.dart';
+import 'package:kezin_widgetbook/src/components/feedback/status_use_cases.dart';
 import 'package:kezin_widgetbook/src/kezin_widgetbook.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
@@ -28,6 +29,9 @@ void main() {
     'Progress': KezinProgress,
     'Skeleton': KezinSkeleton,
     'Banner': KezinBanner,
+    'StateView': KezinStateView,
+    'AnswerPage': KezinAnswerPage,
+    'Illustration': KezinIllustration,
     'Snackbar': SnackbarStage,
   };
 
@@ -60,6 +64,22 @@ void main() {
       'Success',
       'Offline',
     ]);
+    expect(useCases['StateView'], [
+      'Empty',
+      'Error',
+      'Offline',
+      'No Permission',
+    ]);
+    expect(useCases['AnswerPage'], [
+      'Success',
+      'Error',
+      'Empty',
+      'Offline',
+      'Loading',
+    ]);
+    expect(useCases['Illustration'], [
+      for (final scene in KezinIllustrations.values) scene.figmaType,
+    ]);
     expect(useCases['Snackbar'], [
       'Neutral',
       'Info',
@@ -85,6 +105,25 @@ void main() {
         in FeedbackFolder.bannerVariants.entries)
       'Banner/$name': (tester, reason) =>
           expect(first<KezinBanner>(tester).tone, tone, reason: reason),
+    for (final MapEntry(key: name, value: type)
+        in StatusUseCases.stateViewVariants.entries)
+      'StateView/$name': (tester, reason) =>
+          expect(first<KezinStateView>(tester).type, type, reason: reason),
+    for (final MapEntry(key: name, value: status)
+        in StatusUseCases.answerPageVariants.entries)
+      'AnswerPage/$name': (tester, reason) {
+        final page = first<KezinAnswerPage>(tester);
+        expect(page.status, status, reason: reason);
+        final loading = status == KezinAnswerPageStatus.loading;
+        expect(page.primaryActionLabel == null, loading, reason: reason);
+        expect(page.secondaryActionLabel == null, loading, reason: reason);
+      },
+    for (final scene in KezinIllustrations.values)
+      'Illustration/${scene.figmaType}': (tester, reason) => expect(
+        first<KezinIllustration>(tester).illustration,
+        scene,
+        reason: reason,
+      ),
     for (final MapEntry(key: name) in FeedbackFolder.snackbarVariants.entries)
       'Snackbar/$name': (tester, reason) => expect(
         find.text(FeedbackFolder.snackbarMessage),

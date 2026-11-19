@@ -39,6 +39,14 @@ class $AssetsIconsGen {
   $AssetsIconsKezinGen get kezin => const $AssetsIconsKezinGen();
 }
 
+class $AssetsIllustrationsGen {
+  const $AssetsIllustrationsGen();
+
+  /// Directory path: assets/illustrations/status
+  $AssetsIllustrationsStatusGen get status =>
+      const $AssetsIllustrationsStatusGen();
+}
+
 class $AssetsIconsCountryFlagsGen {
   const $AssetsIconsCountryFlagsGen();
 
@@ -285,11 +293,116 @@ class $AssetsIconsKezinGen {
   ];
 }
 
+class $AssetsIllustrationsStatusGen {
+  const $AssetsIllustrationsStatusGen();
+
+  /// File path: assets/illustrations/status/age_restricted.svg
+  SvgGenImage get ageRestricted =>
+      const SvgGenImage('assets/illustrations/status/age_restricted.svg');
+
+  /// File path: assets/illustrations/status/blocked.svg
+  SvgGenImage get blocked =>
+      const SvgGenImage('assets/illustrations/status/blocked.svg');
+
+  /// File path: assets/illustrations/status/camera_off.svg
+  SvgGenImage get cameraOff =>
+      const SvgGenImage('assets/illustrations/status/camera_off.svg');
+
+  /// File path: assets/illustrations/status/celebrate.svg
+  SvgGenImage get celebrate =>
+      const SvgGenImage('assets/illustrations/status/celebrate.svg');
+
+  /// File path: assets/illustrations/status/deleting.svg
+  SvgGenImage get deleting =>
+      const SvgGenImage('assets/illustrations/status/deleting.svg');
+
+  /// File path: assets/illustrations/status/empty.svg
+  SvgGenImage get empty =>
+      const SvgGenImage('assets/illustrations/status/empty.svg');
+
+  /// File path: assets/illustrations/status/error.svg
+  SvgGenImage get error =>
+      const SvgGenImage('assets/illustrations/status/error.svg');
+
+  /// File path: assets/illustrations/status/info.svg
+  SvgGenImage get info =>
+      const SvgGenImage('assets/illustrations/status/info.svg');
+
+  /// File path: assets/illustrations/status/invite_invalid.svg
+  SvgGenImage get inviteInvalid =>
+      const SvgGenImage('assets/illustrations/status/invite_invalid.svg');
+
+  /// File path: assets/illustrations/status/location_off.svg
+  SvgGenImage get locationOff =>
+      const SvgGenImage('assets/illustrations/status/location_off.svg');
+
+  /// File path: assets/illustrations/status/not_found.svg
+  SvgGenImage get notFound =>
+      const SvgGenImage('assets/illustrations/status/not_found.svg');
+
+  /// File path: assets/illustrations/status/offline.svg
+  SvgGenImage get offline =>
+      const SvgGenImage('assets/illustrations/status/offline.svg');
+
+  /// File path: assets/illustrations/status/pending.svg
+  SvgGenImage get pending =>
+      const SvgGenImage('assets/illustrations/status/pending.svg');
+
+  /// File path: assets/illustrations/status/photos_off.svg
+  SvgGenImage get photosOff =>
+      const SvgGenImage('assets/illustrations/status/photos_off.svg');
+
+  /// File path: assets/illustrations/status/rate_limited.svg
+  SvgGenImage get rateLimited =>
+      const SvgGenImage('assets/illustrations/status/rate_limited.svg');
+
+  /// File path: assets/illustrations/status/server_error.svg
+  SvgGenImage get serverError =>
+      const SvgGenImage('assets/illustrations/status/server_error.svg');
+
+  /// File path: assets/illustrations/status/success.svg
+  SvgGenImage get success =>
+      const SvgGenImage('assets/illustrations/status/success.svg');
+
+  /// File path: assets/illustrations/status/update_required.svg
+  SvgGenImage get updateRequired =>
+      const SvgGenImage('assets/illustrations/status/update_required.svg');
+
+  /// File path: assets/illustrations/status/warning.svg
+  SvgGenImage get warning =>
+      const SvgGenImage('assets/illustrations/status/warning.svg');
+
+  /// List of all assets
+  List<SvgGenImage> get values => [
+    ageRestricted,
+    blocked,
+    cameraOff,
+    celebrate,
+    deleting,
+    empty,
+    error,
+    info,
+    inviteInvalid,
+    locationOff,
+    notFound,
+    offline,
+    pending,
+    photosOff,
+    rateLimited,
+    serverError,
+    success,
+    updateRequired,
+    warning,
+  ];
+}
+
 abstract final class Assets {
   static const String package = 'design_system';
 
   static const $AssetsBrandGen brand = $AssetsBrandGen();
   static const $AssetsIconsGen icons = $AssetsIconsGen();
+  static const $AssetsIllustrationsGen illustrations =
+      $AssetsIllustrationsGen();
 }
 
 class AssetGenImage {

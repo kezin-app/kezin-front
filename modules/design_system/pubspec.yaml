@@ -40,6 +40,8 @@ index_generator:
     - "src/display/internal/**"
     - "src/containers/internal/**"
     - "src/feedback/internal/**"
+    - "src/illustrations/internal/**"
+    - "src/tokens/kezin_illustration_colors.dart"
   libraries:
     - directory_path: lib
       include:
@@ -52,6 +54,7 @@ flutter:
     - assets/brand/
     - assets/icons/country_flags/
     - assets/icons/kezin/
+    - assets/illustrations/status/
 
   fonts:
     - family: Roboto
