@@ -3,12 +3,14 @@
 	client-dev client-prod client-apk-dev client-apk-prod client-ios-dev client-ios-prod client-icons \
 	client-android-deploy-dev client-android-deploy-prod \
 	client-ios-deploy-dev client-ios-deploy-prod \
-	admin-dev admin-prod
+	admin-dev admin-prod \
+	widgetbook
 
 .DEFAULT_GOAL := help
 
 CLIENT_APP := apps/client_app
 ADMIN_APP := apps/admin_app
+WIDGETBOOK_APP := apps/widgetbook
 
 CLIENT_CONFIG_DEVELOPMENT := config/config.development.json
 CLIENT_CONFIG_PRODUCTION := config/config.production.json
@@ -35,6 +37,9 @@ help:
 	@echo "Admin"
 	@echo "  make admin-dev        Run admin app with development config"
 	@echo "  make admin-prod       Run admin app with production config"
+	@echo ""
+	@echo "Design system"
+	@echo "  make widgetbook       Run the Widgetbook catalogue in Chrome"
 
 client-dev:
 	cd $(CLIENT_APP) && flutter run --flavor development --dart-define-from-file=$(CLIENT_CONFIG_DEVELOPMENT)
@@ -74,6 +79,9 @@ admin-dev:
 
 admin-prod:
 	cd $(ADMIN_APP) && flutter run --dart-define-from-file=$(ADMIN_CONFIG_PRODUCTION)
+
+widgetbook:
+	cd $(WIDGETBOOK_APP) && flutter run -d chrome
 
 check-hardcoded-ui:
 	dart run tool/validation/check_hardcoded_ui_strings.dart

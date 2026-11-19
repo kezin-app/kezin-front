@@ -3,7 +3,10 @@
 ## Project Structure & Module Organization
 
 This is a Dart workspace. Executable targets live in
-`apps/client_app` and `apps/admin_app`; reusable packages live under `modules/`.
+`apps/client_app`, `apps/admin_app`, and `apps/widgetbook`; reusable packages
+live under `modules/`. `apps/widgetbook` (package `kezin_widgetbook`) is the
+web-only catalogue of the design system: every story that adds or changes a
+component registers its use case there.
 
 - `core`: infrastructure and foundational technical abstractions only.
 - `design_system`: themes, tokens, assets, and reusable visual components only.
@@ -60,6 +63,7 @@ validation paths required to complete the request.
 
 - `flutter pub get`: resolve the workspace from the repository root.
 - `make client-dev` / `make admin-dev`: run an app with development config.
+- `make widgetbook`: run the design system catalogue in Chrome.
 - `dart analyze`: run workspace static analysis.
 - `dart format .`: format Dart sources using the standard formatter.
 - `./tool/scripts/run_all_tests.sh`: run every app and module test suite.
@@ -94,6 +98,10 @@ only with `KezinTheme.light()` and `KezinTheme.dark()`. Outside
 values; a role that is missing is added to Figma and to the tokens first.
 `cd modules/design_system && dart run tool/check_design_tokens.dart` enforces
 this inside the design system.
+Never write methods or functions that return a widget (e.g.
+`Widget _buildHeader()`); extract a widget class instead, `const` where
+possible. Strict, no exceptions except `build`, builder callbacks
+(`builder:`, `itemBuilder:`) and framework overrides.
 Keep Blocs and Cubits focused on state coordination; never call
 `Analytics.track` from them. Track business-operation success or failure in the
 owning use case after the repository result, with event definitions under that
