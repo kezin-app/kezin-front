@@ -256,5 +256,67 @@
         "type": "int"
       }
     }
+  },
+  "rangeValue": "{start}–{end}",
+  "@rangeValue": {
+    "description": "Visible value of a Shared/RangeSlider and its semantics value: the two formatted values, lowest first.",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "rangeSliderStart": "{label}, minimum",
+  "@rangeSliderStart": {
+    "description": "Accessible name of the lower thumb of a Shared/RangeSlider; label is the slider label.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "rangeSliderEnd": "{label}, maximum",
+  "@rangeSliderEnd": {
+    "description": "Accessible name of the upper thumb of a Shared/RangeSlider; label is the slider label.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "rangeFieldInput": "{label}, {limit}",
+  "@rangeFieldInput": {
+    "description": "Accessible name of one input of a Shared/RangeField: the field label and the input label (for example 'From').",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "rangeFieldOrder": "The minimum must not be greater than the maximum",
+  "@rangeFieldOrder": {
+    "description": "Error under a Shared/RangeField when the lower limit is greater than the upper limit."
+  },
+  "rangeFieldBounds": "Enter a value from {min} to {max}",
+  "@rangeFieldBounds": {
+    "description": "Error under a Shared/RangeField when a limit is outside the allowed values.",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "rangeFieldInvalid": "Enter a whole number",
+  "@rangeFieldInvalid": {
+    "description": "Error under a Shared/RangeField when a limit text is not a whole number, for example a lone minus sign."
   }
 }

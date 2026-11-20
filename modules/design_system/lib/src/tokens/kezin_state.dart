@@ -7,6 +7,9 @@ abstract final class KezinState {
   static const double dragged = 0.16;
   static const double disabledContent = 0.38;
   static const double disabledContainer = 0.12;
+
+  /// Full opacity: content that is not dimmed.
+  static const double opaque = 1;
   static const double overlayScrim = 0.32;
 
   /// `Shared/Banner` `Background Tint`: `Brand` at this opacity.

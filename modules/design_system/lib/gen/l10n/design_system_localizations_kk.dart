@@ -184,4 +184,35 @@ class DesignSystemLocalizationsKk extends DesignSystemLocalizations {
   String fieldTimeStep(int step) {
     return 'Минуттарды $step қадаммен таңдаңыз';
   }
+
+  @override
+  String rangeValue(String start, String end) {
+    return '$start–$end';
+  }
+
+  @override
+  String rangeSliderStart(String label) {
+    return '$label, ең аз';
+  }
+
+  @override
+  String rangeSliderEnd(String label) {
+    return '$label, ең көп';
+  }
+
+  @override
+  String rangeFieldInput(String label, String limit) {
+    return '$label, $limit';
+  }
+
+  @override
+  String get rangeFieldOrder => 'Ең аз мән ең көп мәннен аспауы керек';
+
+  @override
+  String rangeFieldBounds(int min, int max) {
+    return '$min–$max аралығындағы мәнді енгізіңіз';
+  }
+
+  @override
+  String get rangeFieldInvalid => 'Бүтін сан енгізіңіз';
 }

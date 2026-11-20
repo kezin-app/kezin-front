@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kezin_widgetbook/src/components/actions/action_stage.dart';
 import 'package:kezin_widgetbook/src/components/inputs/inputs_folder.dart';
 import 'package:kezin_widgetbook/src/components/inputs/selection_field_use_cases.dart';
+import 'package:kezin_widgetbook/src/components/inputs/slider_use_cases.dart';
 import 'package:kezin_widgetbook/src/kezin_widgetbook.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
@@ -39,6 +40,9 @@ void main() {
     'DateField': KezinDateField,
     'DateRangeField': KezinDateRangeField,
     'TimeField': KezinTimeField,
+    'Slider': KezinSlider,
+    'RangeSlider': KezinRangeSlider,
+    'RangeField': KezinRangeField,
   };
 
   List<WidgetbookComponent> components() => [
@@ -67,6 +71,9 @@ void main() {
     for (final family in SelectionFieldUseCases.families) {
       expect(useCases[family], SelectionFieldUseCases.variants.keys);
     }
+    expect(useCases['Slider'], SliderUseCases.sliderVariants.keys);
+    expect(useCases['RangeSlider'], SliderUseCases.sliderVariants.keys);
+    expect(useCases['RangeField'], SliderUseCases.fieldVariants.keys);
   });
 
   /// Checks that each use case renders its Figma variant.
@@ -121,7 +128,37 @@ void main() {
         expect(field.value != null, filled, reason: reason);
       },
     },
+    for (final MapEntry(key: name, value: divisions)
+        in SliderUseCases.sliderVariants.entries) ...{
+      'Slider/$name': (tester, reason) => expect(
+        first<KezinSlider>(tester).divisions,
+        divisions,
+        reason: reason,
+      ),
+      'RangeSlider/$name': (tester, reason) => expect(
+        first<KezinRangeSlider>(tester).divisions,
+        divisions,
+        reason: reason,
+      ),
+    },
+    for (final MapEntry(key: name, value: (initial, min, max))
+        in SliderUseCases.fieldVariants.entries)
+      'RangeField/$name': (tester, reason) {
+        final field = first<KezinRangeField>(tester);
+        expect(field.value, initial, reason: reason);
+        expect((field.min, field.max), (min, max), reason: reason);
+      },
   };
+
+  testWidgets('the RangeField Error use case shows the order error', (
+    tester,
+  ) async {
+    await pumpCatalogue(tester, '/?path=components/inputs/rangefield/error');
+    final l10n = DesignSystemLocalizations.of(
+      tester.element(find.byType(KezinRangeField)),
+    );
+    expect(find.text(l10n.rangeFieldOrder), findsOneWidget);
+  });
 
   testWidgets('a selection field opens its list over the catalogue', (
     tester,

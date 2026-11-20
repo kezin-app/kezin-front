@@ -397,6 +397,48 @@ abstract class DesignSystemLocalizations {
   /// In en, this message translates to:
   /// **'Choose minutes in steps of {step}'**
   String fieldTimeStep(int step);
+
+  /// Visible value of a Shared/RangeSlider and its semantics value: the two formatted values, lowest first.
+  ///
+  /// In en, this message translates to:
+  /// **'{start}–{end}'**
+  String rangeValue(String start, String end);
+
+  /// Accessible name of the lower thumb of a Shared/RangeSlider; label is the slider label.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, minimum'**
+  String rangeSliderStart(String label);
+
+  /// Accessible name of the upper thumb of a Shared/RangeSlider; label is the slider label.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, maximum'**
+  String rangeSliderEnd(String label);
+
+  /// Accessible name of one input of a Shared/RangeField: the field label and the input label (for example 'From').
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, {limit}'**
+  String rangeFieldInput(String label, String limit);
+
+  /// Error under a Shared/RangeField when the lower limit is greater than the upper limit.
+  ///
+  /// In en, this message translates to:
+  /// **'The minimum must not be greater than the maximum'**
+  String get rangeFieldOrder;
+
+  /// Error under a Shared/RangeField when a limit is outside the allowed values.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a value from {min} to {max}'**
+  String rangeFieldBounds(int min, int max);
+
+  /// Error under a Shared/RangeField when a limit text is not a whole number, for example a lone minus sign.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number'**
+  String get rangeFieldInvalid;
 }
 
 class _DesignSystemLocalizationsDelegate

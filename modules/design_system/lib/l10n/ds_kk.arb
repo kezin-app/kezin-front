@@ -48,5 +48,12 @@
   "fieldOpenTimePicker": "Уақытты таңдау",
   "comboboxResults": "{count, plural, =0{Ештеңе табылмады} other{{count} нәтиже}}",
   "fieldDateUnavailable": "Бұл күн қолжетімсіз",
-  "fieldTimeStep": "Минуттарды {step} қадаммен таңдаңыз"
+  "fieldTimeStep": "Минуттарды {step} қадаммен таңдаңыз",
+  "rangeValue": "{start}–{end}",
+  "rangeSliderStart": "{label}, ең аз",
+  "rangeSliderEnd": "{label}, ең көп",
+  "rangeFieldInput": "{label}, {limit}",
+  "rangeFieldOrder": "Ең аз мән ең көп мәннен аспауы керек",
+  "rangeFieldBounds": "{min}–{max} аралығындағы мәнді енгізіңіз",
+  "rangeFieldInvalid": "Бүтін сан енгізіңіз"
 }

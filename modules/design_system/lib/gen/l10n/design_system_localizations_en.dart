@@ -185,4 +185,36 @@ class DesignSystemLocalizationsEn extends DesignSystemLocalizations {
   String fieldTimeStep(int step) {
     return 'Choose minutes in steps of $step';
   }
+
+  @override
+  String rangeValue(String start, String end) {
+    return '$start–$end';
+  }
+
+  @override
+  String rangeSliderStart(String label) {
+    return '$label, minimum';
+  }
+
+  @override
+  String rangeSliderEnd(String label) {
+    return '$label, maximum';
+  }
+
+  @override
+  String rangeFieldInput(String label, String limit) {
+    return '$label, $limit';
+  }
+
+  @override
+  String get rangeFieldOrder =>
+      'The minimum must not be greater than the maximum';
+
+  @override
+  String rangeFieldBounds(int min, int max) {
+    return 'Enter a value from $min to $max';
+  }
+
+  @override
+  String get rangeFieldInvalid => 'Enter a whole number';
 }

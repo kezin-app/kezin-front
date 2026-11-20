@@ -187,4 +187,35 @@ class DesignSystemLocalizationsRu extends DesignSystemLocalizations {
   String fieldTimeStep(int step) {
     return 'Выберите минуты с шагом $step';
   }
+
+  @override
+  String rangeValue(String start, String end) {
+    return '$start–$end';
+  }
+
+  @override
+  String rangeSliderStart(String label) {
+    return '$label, минимум';
+  }
+
+  @override
+  String rangeSliderEnd(String label) {
+    return '$label, максимум';
+  }
+
+  @override
+  String rangeFieldInput(String label, String limit) {
+    return '$label, $limit';
+  }
+
+  @override
+  String get rangeFieldOrder => 'Минимум не должен превышать максимум';
+
+  @override
+  String rangeFieldBounds(int min, int max) {
+    return 'Введите значение от $min до $max';
+  }
+
+  @override
+  String get rangeFieldInvalid => 'Введите целое число';
 }

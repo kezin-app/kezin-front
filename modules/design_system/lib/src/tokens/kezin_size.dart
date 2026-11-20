@@ -327,4 +327,14 @@ abstract final class KezinSize {
 
   /// Width of the list a picker row opens under its pill.
   static const double pickerListWidth = 280;
+
+  /// `Shared/Slider` and `Shared/RangeSlider`: track height, thumb at rest
+  /// and while pressed (Figma `Interaction=Pressed`).
+  static const double sliderTrack = 4;
+  static const double sliderThumb = 24;
+  static const double sliderThumbPressed = 28;
+
+  /// Inner `Surface` stroke of the thumbs of the `Shared/RangeField`
+  /// preview.
+  static const double sliderPreviewThumbStroke = 3;
 }
