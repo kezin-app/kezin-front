@@ -139,12 +139,6 @@ class AdminUsersLocalizationsEn extends AdminUsersLocalizations {
   String get userActionUnblock => 'Unblock user';
 
   @override
-  String get usersPreviousPage => 'Previous';
-
-  @override
-  String get usersNextPage => 'Next';
-
-  @override
   String usersPagination(int page, int totalPages) {
     return 'Page $page of $totalPages';
   }

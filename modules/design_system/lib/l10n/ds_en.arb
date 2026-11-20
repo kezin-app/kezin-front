@@ -407,5 +407,34 @@
   "appBarMenu": "Open menu",
   "@appBarMenu": {
     "description": "Accessible name of the menu button of Mobile/AppBar/Compact that opens the drawer."
+  },
+  "tableSelectAll": "Select all rows",
+  "@tableSelectAll": {
+    "description": "Accessible name of the select-all checkbox in the Desktop/Table header row."
+  },
+  "tableSelectRow": "Select row",
+  "@tableSelectRow": {
+    "description": "Accessible name of the row checkbox of Desktop/Table."
+  },
+  "tableSortedAscending": "Sorted ascending",
+  "@tableSortedAscending": {
+    "description": "Announced state of the sorted Desktop/Table column header (ascending)."
+  },
+  "tableSortedDescending": "Sorted descending",
+  "@tableSortedDescending": {
+    "description": "Announced state of the sorted Desktop/Table column header (descending)."
+  },
+  "tableLoading": "Loading table",
+  "@tableLoading": {
+    "description": "Announcement while Desktop/Table shows its skeleton rows."
+  },
+  "paginationPage": "Page {page}",
+  "@paginationPage": {
+    "description": "Accessible name of a page-number button of Desktop/Pagination.",
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
   }
 }

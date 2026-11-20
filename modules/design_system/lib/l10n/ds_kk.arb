@@ -70,5 +70,11 @@
   "paginationNext": "Келесі бет",
   "paginationLabel": "{count} беттің {current}-беті",
   "appBarClose": "Жабу",
-  "appBarMenu": "Мәзірді ашу"
+  "appBarMenu": "Мәзірді ашу",
+  "tableSelectAll": "Барлық жолды таңдау",
+  "tableSelectRow": "Жолды таңдау",
+  "tableSortedAscending": "Өсу ретімен сұрыпталған",
+  "tableSortedDescending": "Кему ретімен сұрыпталған",
+  "tableLoading": "Кесте жүктелуде",
+  "paginationPage": "{page}-бет"
 }

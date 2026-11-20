@@ -271,4 +271,24 @@ class DesignSystemLocalizationsRu extends DesignSystemLocalizations {
 
   @override
   String get appBarMenu => 'Открыть меню';
+
+  @override
+  String get tableSelectAll => 'Выбрать все строки';
+
+  @override
+  String get tableSelectRow => 'Выбрать строку';
+
+  @override
+  String get tableSortedAscending => 'Сортировка по возрастанию';
+
+  @override
+  String get tableSortedDescending => 'Сортировка по убыванию';
+
+  @override
+  String get tableLoading => 'Загрузка таблицы';
+
+  @override
+  String paginationPage(int page) {
+    return 'Страница $page';
+  }
 }

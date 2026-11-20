@@ -7,8 +7,8 @@ import 'package:flutter/foundation.dart';
 class KezinMenuItem {
   const KezinMenuItem({
     required this.label,
-    required this.icon,
     required this.onSelected,
+    this.icon,
     this.selectedIcon,
     this.description,
     this.selected = false,
@@ -20,8 +20,9 @@ class KezinMenuItem {
   /// Figma `Label` (`Title` in the Sheet type).
   final String label;
 
-  /// Figma `Outline Icon` (`Leading Icon` in the Sheet type).
-  final KezinIcons icon;
+  /// Figma `Outline Icon` (`Leading Icon` in the Sheet type); null shows
+  /// none, for example in a list of plain choices.
+  final KezinIcons? icon;
 
   /// Figma `Filled Icon`, shown while [selected].
   final KezinIcons? selectedIcon;

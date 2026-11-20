@@ -19,7 +19,7 @@ import 'package:material_ui/material_ui.dart';
 class KezinListItem extends StatelessWidget {
   const KezinListItem({
     required this.label,
-    required this.icon,
+    this.icon,
     this.selectedIcon,
     this.description,
     this.badge,
@@ -33,8 +33,8 @@ class KezinListItem extends StatelessWidget {
   /// Figma `Label`.
   final String label;
 
-  /// Figma `Outline Icon`.
-  final KezinIcons icon;
+  /// Figma `Outline Icon`; null shows no leading icon.
+  final KezinIcons? icon;
 
   /// Figma `Filled Icon`, shown while [selected]; defaults to [icon].
   final KezinIcons? selectedIcon;
@@ -78,8 +78,10 @@ class KezinListItem extends StatelessWidget {
       selected: onTap == null ? null : selected,
       child: Row(
         children: [
-          KezinIcon(selected ? selectedIcon ?? icon : icon, color: accent),
-          gap,
+          if (icon case final icon?) ...[
+            KezinIcon(selected ? selectedIcon ?? icon : icon, color: accent),
+            gap,
+          ],
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

@@ -270,4 +270,24 @@ class DesignSystemLocalizationsEn extends DesignSystemLocalizations {
 
   @override
   String get appBarMenu => 'Open menu';
+
+  @override
+  String get tableSelectAll => 'Select all rows';
+
+  @override
+  String get tableSelectRow => 'Select row';
+
+  @override
+  String get tableSortedAscending => 'Sorted ascending';
+
+  @override
+  String get tableSortedDescending => 'Sorted descending';
+
+  @override
+  String get tableLoading => 'Loading table';
+
+  @override
+  String paginationPage(int page) {
+    return 'Page $page';
+  }
 }

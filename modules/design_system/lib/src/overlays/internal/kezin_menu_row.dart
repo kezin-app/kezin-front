@@ -42,6 +42,7 @@ class KezinMenuRow extends StatelessWidget {
 
     final scheme = context.kezinColors;
     final description = item.description;
+    final icon = item.icon;
     return KezinListRowFrame(
       shape: KezinShape.shapeMedium,
       padding: const EdgeInsets.symmetric(
@@ -56,7 +57,7 @@ class KezinMenuRow extends StatelessWidget {
       child: Row(
         spacing: KezinSpacing.spacing12,
         children: [
-          KezinIcon(item.icon, color: scheme.error),
+          if (icon != null) KezinIcon(icon, color: scheme.error),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

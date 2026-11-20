@@ -58,8 +58,6 @@
   "userActionApproveDeletionRequest": "Approve deletion request",
   "userActionBlock": "Block user",
   "userActionUnblock": "Unblock user",
-  "usersPreviousPage": "Previous",
-  "usersNextPage": "Next",
   "usersPagination": "Page {page} of {totalPages}",
   "@usersPagination": {
     "placeholders": {

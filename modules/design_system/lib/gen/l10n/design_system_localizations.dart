@@ -529,6 +529,42 @@ abstract class DesignSystemLocalizations {
   /// In en, this message translates to:
   /// **'Open menu'**
   String get appBarMenu;
+
+  /// Accessible name of the select-all checkbox in the Desktop/Table header row.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all rows'**
+  String get tableSelectAll;
+
+  /// Accessible name of the row checkbox of Desktop/Table.
+  ///
+  /// In en, this message translates to:
+  /// **'Select row'**
+  String get tableSelectRow;
+
+  /// Announced state of the sorted Desktop/Table column header (ascending).
+  ///
+  /// In en, this message translates to:
+  /// **'Sorted ascending'**
+  String get tableSortedAscending;
+
+  /// Announced state of the sorted Desktop/Table column header (descending).
+  ///
+  /// In en, this message translates to:
+  /// **'Sorted descending'**
+  String get tableSortedDescending;
+
+  /// Announcement while Desktop/Table shows its skeleton rows.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading table'**
+  String get tableLoading;
+
+  /// Accessible name of a page-number button of Desktop/Pagination.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page}'**
+  String paginationPage(int page);
 }
 
 class _DesignSystemLocalizationsDelegate

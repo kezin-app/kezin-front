@@ -70,5 +70,11 @@
   "paginationNext": "Следующая страница",
   "paginationLabel": "Страница {current} из {count}",
   "appBarClose": "Закрыть",
-  "appBarMenu": "Открыть меню"
+  "appBarMenu": "Открыть меню",
+  "tableSelectAll": "Выбрать все строки",
+  "tableSelectRow": "Выбрать строку",
+  "tableSortedAscending": "Сортировка по возрастанию",
+  "tableSortedDescending": "Сортировка по убыванию",
+  "tableLoading": "Загрузка таблицы",
+  "paginationPage": "Страница {page}"
 }

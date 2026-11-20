@@ -350,18 +350,6 @@ abstract class AdminUsersLocalizations {
   /// **'Unblock user'**
   String get userActionUnblock;
 
-  /// No description provided for @usersPreviousPage.
-  ///
-  /// In en, this message translates to:
-  /// **'Previous'**
-  String get usersPreviousPage;
-
-  /// No description provided for @usersNextPage.
-  ///
-  /// In en, this message translates to:
-  /// **'Next'**
-  String get usersNextPage;
-
   /// No description provided for @usersPagination.
   ///
   /// In en, this message translates to:

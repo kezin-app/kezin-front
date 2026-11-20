@@ -406,4 +406,32 @@ abstract final class KezinSize {
   /// Width `Mobile/PhotoUpload` and `Mobile/Pagination` fall back to inside
   /// an unbounded row (Figma 408: the 440 reference width minus 16 sides).
   static const double scaffoldDefaultWidth = 408;
+
+  /// `Desktop/Table` selection column width (`TableCell` Kind=Selection).
+  static const double tableSelectionColumn = 56;
+
+  /// `Desktop/Table` column width when the caller gives none (Figma
+  /// `TableCell` Kind=Date).
+  static const double tableColumnDefault = 200;
+
+  /// `Desktop/TableHeader` date filter minimum width (Figma `DateField`).
+  static const double tableFilterMinWidth = 256;
+
+  /// Width kept for the `Desktop/TableHeader` Additional filters button
+  /// when deciding whether the Regular filters row fits.
+  static const double tableHeaderActionReserve = 160;
+
+  /// `Desktop/TableHeader` date filter width (Figma `DateField` 288).
+  static const double tableFilterWidth = 288;
+
+  /// Width of `Desktop/Table` used where its width is unbounded (Figma
+  /// Regular frame 1152).
+  static const double tableDefaultWidth = 1152;
+
+  /// Own width below which `Desktop/Pagination` stacks rows-per-page above
+  /// the navigation and hides the page numbers.
+  static const double paginationStackBreakpoint = 600;
+
+  /// Width of the "…" between `Desktop/Pagination` page numbers.
+  static const double paginationEllipsis = 24;
 }

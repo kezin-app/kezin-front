@@ -3,6 +3,9 @@ import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// The users table pagination: `KezinDesktopPagination` for the 1-based
+/// pages of [pagination] with «Страница 2 из 12» as its range;
+/// [onPageChanged] gets the 1-based page.
 class UsersPagination extends StatelessWidget {
   const UsersPagination({
     required this.pagination,
@@ -17,30 +20,16 @@ class UsersPagination extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.end,
-      children: [
-        KezinButton(
-          type: KezinButtonType.outlined,
-          onPressed: loading || !pagination.hasPrevious
-              ? null
-              : () => onPageChanged(pagination.page - 1),
-          label: l10n.usersPreviousPage,
-          leadingIcon: KezinIcons.arrowBack,
-        ),
-        const SizedBox(width: DesignSpacingTokens.md),
-        Text(l10n.usersPagination(pagination.page, pagination.totalPages)),
-        const SizedBox(width: DesignSpacingTokens.md),
-        KezinButton(
-          type: KezinButtonType.outlined,
-          onPressed: loading || !pagination.hasNext
-              ? null
-              : () => onPageChanged(pagination.page + 1),
-          label: l10n.usersNextPage,
-          trailingIcon: KezinIcons.arrowForward,
-        ),
-      ],
+    final count = pagination.totalPages < 1 ? 1 : pagination.totalPages;
+    // A stale page (after the total shrank) or no pages: show and report
+    // a page that exists.
+    final page = pagination.page.clamp(1, count);
+    return KezinDesktopPagination(
+      currentIndex: page - 1,
+      pageCount: count,
+      rangeLabel: context.l10n.usersPagination(page, count),
+      loading: loading,
+      onChanged: (index) => onPageChanged(index + 1),
     );
   }
 }

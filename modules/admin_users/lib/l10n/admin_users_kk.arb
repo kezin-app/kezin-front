@@ -48,8 +48,6 @@
   "userActionApproveDeletionRequest": "Жою сұрауын мақұлдау",
   "userActionBlock": "Пайдаланушыны бұғаттау",
   "userActionUnblock": "Пайдаланушыны бұғаттан шығару",
-  "usersPreviousPage": "Артқа",
-  "usersNextPage": "Келесі",
   "usersPagination": "{totalPages} беттің {page}-беті",
   "@usersPagination": {
     "placeholders": {

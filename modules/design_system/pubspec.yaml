@@ -45,6 +45,7 @@ index_generator:
     - "src/pickers/internal/**"
     - "src/navigation/internal/**"
     - "src/scaffolds/internal/**"
+    - "src/desktop/internal/**"
     - "src/illustrations/internal/**"
     - "src/tokens/kezin_illustration_colors.dart"
   libraries:

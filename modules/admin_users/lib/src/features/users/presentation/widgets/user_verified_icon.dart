@@ -2,6 +2,9 @@ import 'package:admin_users/src/common/presentation/extensions/admin_users_conte
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Whether the user is verified: `Check` in `Primary` or `Close` in `On
+/// Surface Variant`; the tooltip «Да» / «Нет» also names it for screen
+/// readers (announced once: the glyph has no label of its own).
 class UserVerifiedIcon extends StatelessWidget {
   const UserVerifiedIcon({required this.verified, super.key});
 
@@ -10,16 +13,14 @@ class UserVerifiedIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final color = verified
-        ? context.designColors.primary
-        : context.designColors.onSurfaceVariant;
+    final colors = context.kezinColors;
+    final label = verified ? l10n.usersYes : l10n.usersNo;
 
-    return Tooltip(
-      message: verified ? l10n.usersYes : l10n.usersNo,
-      child: Icon(
-        verified ? Icons.verified_outlined : Icons.cancel_outlined,
-        color: color,
-        size: 22,
+    return KezinTooltip(
+      message: label,
+      child: KezinIcon(
+        verified ? KezinIcons.check : KezinIcons.close,
+        color: verified ? colors.primary : colors.onSurfaceVariant,
       ),
     );
   }

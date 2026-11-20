@@ -48,8 +48,6 @@
   "userActionApproveDeletionRequest": "Одобрить запрос на удаление",
   "userActionBlock": "Заблокировать пользователя",
   "userActionUnblock": "Разблокировать пользователя",
-  "usersPreviousPage": "Назад",
-  "usersNextPage": "Далее",
   "usersPagination": "Страница {page} из {totalPages}",
   "@usersPagination": {
     "placeholders": {

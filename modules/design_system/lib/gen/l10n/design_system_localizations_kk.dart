@@ -268,4 +268,24 @@ class DesignSystemLocalizationsKk extends DesignSystemLocalizations {
 
   @override
   String get appBarMenu => 'Мәзірді ашу';
+
+  @override
+  String get tableSelectAll => 'Барлық жолды таңдау';
+
+  @override
+  String get tableSelectRow => 'Жолды таңдау';
+
+  @override
+  String get tableSortedAscending => 'Өсу ретімен сұрыпталған';
+
+  @override
+  String get tableSortedDescending => 'Кему ретімен сұрыпталған';
+
+  @override
+  String get tableLoading => 'Кесте жүктелуде';
+
+  @override
+  String paginationPage(int page) {
+    return '$page-бет';
+  }
 }

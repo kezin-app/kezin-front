@@ -139,12 +139,6 @@ class AdminUsersLocalizationsKk extends AdminUsersLocalizations {
   String get userActionUnblock => 'Пайдаланушыны бұғаттан шығару';
 
   @override
-  String get usersPreviousPage => 'Артқа';
-
-  @override
-  String get usersNextPage => 'Келесі';
-
-  @override
   String usersPagination(int page, int totalPages) {
     return '$totalPages беттің $page-беті';
   }
