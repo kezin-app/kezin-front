@@ -55,5 +55,14 @@
   "rangeFieldInput": "{label}, {limit}",
   "rangeFieldOrder": "Минимум не должен превышать максимум",
   "rangeFieldBounds": "Введите значение от {min} до {max}",
-  "rangeFieldInvalid": "Введите целое число"
+  "rangeFieldInvalid": "Введите целое число",
+  "breadcrumbsLabel": "Навигационная цепочка",
+  "stepPosition": "Шаг {index} из {count}",
+  "stepCompleted": "Завершено",
+  "stepCurrent": "Текущий шаг",
+  "stepUpcoming": "Следующий шаг",
+  "stepError": "Нужно исправить",
+  "stepIndicatorText": "Шаг {current} из {count}",
+  "stepLater": "Предстоит",
+  "breadcrumbsCollapsed": "ещё {count}"
 }

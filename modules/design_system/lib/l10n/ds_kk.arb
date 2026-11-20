@@ -55,5 +55,14 @@
   "rangeFieldInput": "{label}, {limit}",
   "rangeFieldOrder": "Ең аз мән ең көп мәннен аспауы керек",
   "rangeFieldBounds": "{min}–{max} аралығындағы мәнді енгізіңіз",
-  "rangeFieldInvalid": "Бүтін сан енгізіңіз"
+  "rangeFieldInvalid": "Бүтін сан енгізіңіз",
+  "breadcrumbsLabel": "Навигация жолы",
+  "stepPosition": "{count} қадамның {index}-қадамы",
+  "stepCompleted": "Аяқталды",
+  "stepCurrent": "Ағымдағы қадам",
+  "stepUpcoming": "Келесі қадам",
+  "stepError": "Түзету қажет",
+  "stepIndicatorText": "{count} қадамның {current}-қадамы",
+  "stepLater": "Алда",
+  "breadcrumbsCollapsed": "тағы {count}"
 }

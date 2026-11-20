@@ -217,4 +217,37 @@ class DesignSystemLocalizationsEn extends DesignSystemLocalizations {
 
   @override
   String get rangeFieldInvalid => 'Enter a whole number';
+
+  @override
+  String get breadcrumbsLabel => 'Breadcrumbs';
+
+  @override
+  String stepPosition(int index, int count) {
+    return 'Step $index of $count';
+  }
+
+  @override
+  String get stepCompleted => 'Completed';
+
+  @override
+  String get stepCurrent => 'Current step';
+
+  @override
+  String get stepUpcoming => 'Next step';
+
+  @override
+  String get stepError => 'Needs fixing';
+
+  @override
+  String stepIndicatorText(int current, int count) {
+    return 'Step $current of $count';
+  }
+
+  @override
+  String get stepLater => 'Upcoming';
+
+  @override
+  String breadcrumbsCollapsed(int count) {
+    return '$count more';
+  }
 }

@@ -337,4 +337,48 @@ abstract final class KezinSize {
   /// Inner `Surface` stroke of the thumbs of the `Shared/RangeField`
   /// preview.
   static const double sliderPreviewThumbStroke = 3;
+
+  /// `Shared/Tabs`: least width of the row and height of the selected
+  /// tab's bottom indicator.
+  static const double tabsMinWidth = 240;
+  static const double tabIndicator = 2;
+
+  /// Least label width a fixed tab keeps before it drops its icon (no
+  /// Figma value).
+  static const double tabLabelMinWidth = 48;
+
+  /// Widest badge a fixed tab plans room for (a small '99+' count).
+  static const double tabBadgeMaxWidth = 28;
+
+  /// `Shared/NavigationItem` Horizontal: end padding that keeps the label
+  /// clear of the count badge, and the badge's distance from the end.
+  static const double navigationItemEndInset = 40;
+  static const double navigationItemBadgeInset = 12;
+
+  /// `Shared/NavigationItem` Vertical: offset of the dot badge from the
+  /// top-start corner of the 56 × 32 indicator.
+  static const double navigationBadgeOffsetX = 34;
+  static const double navigationBadgeOffsetY = 4;
+
+  /// `Shared/Breadcrumbs`: the `Arrow Forward` separator.
+  static const double breadcrumbSeparator = 16;
+
+  /// `Shared/Stepper`: marker circle, check icon inside a done marker and
+  /// connector thickness.
+  static const double stepMarker = 32;
+  static const double stepMarkerIcon = 20;
+  static const double stepConnector = 2;
+
+  /// `Shared/StepIndicator`: height of one progress segment.
+  static const double stepIndicatorSegment = 4;
+
+  /// Width the navigation parts fall back to inside an unbounded row
+  /// (Figma Tabs 390, horizontal NavigationItem 232, Stepper and
+  /// Breadcrumbs 560,
+  /// StepIndicator 358).
+  static const double tabsDefaultWidth = 390;
+  static const double navigationItemDefaultWidth = 232;
+  static const double stepperDefaultWidth = 560;
+  static const double breadcrumbsDefaultWidth = 560;
+  static const double stepIndicatorDefaultWidth = 358;
 }

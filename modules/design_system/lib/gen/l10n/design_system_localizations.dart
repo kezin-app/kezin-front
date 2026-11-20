@@ -439,6 +439,60 @@ abstract class DesignSystemLocalizations {
   /// In en, this message translates to:
   /// **'Enter a whole number'**
   String get rangeFieldInvalid;
+
+  /// Accessible name of a Shared/Breadcrumbs path.
+  ///
+  /// In en, this message translates to:
+  /// **'Breadcrumbs'**
+  String get breadcrumbsLabel;
+
+  /// Accessible position of one step of a Shared/Stepper.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {index} of {count}'**
+  String stepPosition(int index, int count);
+
+  /// Status line under a done step of a Shared/Stepper.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get stepCompleted;
+
+  /// Status line under the current step of a Shared/Stepper.
+  ///
+  /// In en, this message translates to:
+  /// **'Current step'**
+  String get stepCurrent;
+
+  /// Status line under the step right after the current step of a Shared/Stepper.
+  ///
+  /// In en, this message translates to:
+  /// **'Next step'**
+  String get stepUpcoming;
+
+  /// Status line under the current step of a Shared/Stepper when it has an error.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs fixing'**
+  String get stepError;
+
+  /// Text of a Shared/StepIndicator.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {count}'**
+  String stepIndicatorText(int current, int count);
+
+  /// Status line under a step of a Shared/Stepper that comes after the next step.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get stepLater;
+
+  /// Accessible name of the '…' in collapsed Shared/Breadcrumbs: how many earlier pages are hidden.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} more'**
+  String breadcrumbsCollapsed(int count);
 }
 
 class _DesignSystemLocalizationsDelegate

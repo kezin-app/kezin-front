@@ -215,4 +215,37 @@ class DesignSystemLocalizationsKk extends DesignSystemLocalizations {
 
   @override
   String get rangeFieldInvalid => 'Бүтін сан енгізіңіз';
+
+  @override
+  String get breadcrumbsLabel => 'Навигация жолы';
+
+  @override
+  String stepPosition(int index, int count) {
+    return '$count қадамның $index-қадамы';
+  }
+
+  @override
+  String get stepCompleted => 'Аяқталды';
+
+  @override
+  String get stepCurrent => 'Ағымдағы қадам';
+
+  @override
+  String get stepUpcoming => 'Келесі қадам';
+
+  @override
+  String get stepError => 'Түзету қажет';
+
+  @override
+  String stepIndicatorText(int current, int count) {
+    return '$count қадамның $current-қадамы';
+  }
+
+  @override
+  String get stepLater => 'Алда';
+
+  @override
+  String breadcrumbsCollapsed(int count) {
+    return 'тағы $count';
+  }
 }

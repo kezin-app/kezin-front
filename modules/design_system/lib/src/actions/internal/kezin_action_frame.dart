@@ -1,9 +1,13 @@
+import 'dart:ui' show SemanticsRole;
+
 import 'package:design_system/gen/l10n/design_system_localizations.dart';
+import 'package:design_system/src/actions/internal/kezin_action_states.dart';
 import 'package:design_system/src/actions/internal/kezin_action_style.dart';
 import 'package:design_system/src/actions/internal/kezin_touch_target.dart';
 import 'package:design_system/src/extensions/build_context_kezin_x.dart';
 import 'package:design_system/src/tokens/kezin_size.dart';
 import 'package:design_system/src/tokens/kezin_state.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The layers every Kezin action shares: `Background` and stroke, `State
@@ -33,6 +37,8 @@ class KezinActionFrame extends StatefulWidget {
     this.focusNode,
     this.touchTarget = const Size.square(KezinSize.touchTargetMobile),
     this.statesController,
+    this.role = SemanticsRole.none,
+    this.delegateStates = false,
     super.key,
   });
 
@@ -48,7 +54,7 @@ class KezinActionFrame extends StatefulWidget {
   final Size minSize;
 
   /// Figma auto-layout padding.
-  final EdgeInsets padding;
+  final EdgeInsetsGeometry padding;
 
   /// Figma `Loading` / `Async=Loading`.
   final bool busy;
@@ -77,6 +83,15 @@ class KezinActionFrame extends StatefulWidget {
   /// Lets a component restyle itself from the runtime interaction states.
   final WidgetStatesController? statesController;
 
+  /// Semantics role of the action; a role other than none (for example a
+  /// tab) replaces the button flag.
+  final SemanticsRole role;
+
+  /// Whether the content paints the state layer and the focus ring itself
+  /// (read with [KezinActionStates.maybeOf]) instead of the frame painting
+  /// them over its whole shape. The whole frame still takes taps and focus.
+  final bool delegateStates;
+
   final Widget child;
 
   @override
@@ -85,17 +100,55 @@ class KezinActionFrame extends StatefulWidget {
 
 class _KezinActionFrameState extends State<KezinActionFrame> {
   bool _focused = false;
+  WidgetStatesController? _ownStates;
+
+  /// Listened to only while [KezinActionFrame.delegateStates] is on.
+  WidgetStatesController? _listened;
+
+  WidgetStatesController? get _states => widget.delegateStates
+      ? widget.statesController ?? (_ownStates ??= WidgetStatesController())
+      : widget.statesController;
 
   @override
   void initState() {
     super.initState();
     FocusManager.instance.addHighlightModeListener(_onHighlightMode);
+    _listen();
+  }
+
+  @override
+  void didUpdateWidget(KezinActionFrame oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _listen();
   }
 
   @override
   void dispose() {
     FocusManager.instance.removeHighlightModeListener(_onHighlightMode);
+    _listened?.removeListener(_onStates);
+    _ownStates?.dispose();
     super.dispose();
+  }
+
+  void _listen() {
+    final next = widget.delegateStates ? _states : null;
+    if (identical(next, _listened)) return;
+    _listened?.removeListener(_onStates);
+    _listened = next?..addListener(_onStates);
+  }
+
+  void _onStates() {
+    if (!mounted) return;
+    // The InkWell updates its states while it builds (for example
+    // `disabled`); rebuild after that frame instead of during it.
+    if (SchedulerBinding.instance.schedulerPhase ==
+        SchedulerPhase.persistentCallbacks) {
+      SchedulerBinding.instance.addPostFrameCallback((_) {
+        if (mounted) setState(() {});
+      });
+      return;
+    }
+    setState(() {});
   }
 
   void _onHighlightMode(FocusHighlightMode mode) {
@@ -119,12 +172,35 @@ class _KezinActionFrameState extends State<KezinActionFrame> {
           )?.actionLoading
         : null;
     final label = widget.semanticLabel;
+    final delegate = widget.delegateStates;
+    final ring = context.kezinElevations.focusIndicator.copyWith(
+      color: style.focusRing,
+    );
+    final states = _states;
+    var content = widget.child;
+    if (delegate) {
+      content = KezinActionStates(
+        stateLayer:
+            _StateLayer(
+              style.stateLayer,
+            ).resolve(
+              widget.enabled
+                  ? states?.value ?? const {}
+                  : const {
+                      WidgetState.disabled,
+                    },
+            ),
+        focusRing: _showFocusRing && widget.enabled ? ring : null,
+        child: content,
+      );
+    }
 
     return KezinTouchTarget(
       minSize: widget.touchTarget,
       child: Semantics(
         container: true,
-        button: !widget.isLink,
+        button: !widget.isLink && widget.role == SemanticsRole.none,
+        role: widget.role,
         link: widget.isLink,
         enabled: widget.enabled,
         toggled: widget.toggled,
@@ -140,14 +216,8 @@ class _KezinActionFrameState extends State<KezinActionFrame> {
             shadows: style.shadows,
           ),
           child: DecoratedBox(
-            decoration: _showFocusRing
-                ? ShapeDecoration(
-                    shape: widget.shape.copyWith(
-                      side: context.kezinElevations.focusIndicator.copyWith(
-                        color: style.focusRing,
-                      ),
-                    ),
-                  )
+            decoration: _showFocusRing && !delegate
+                ? ShapeDecoration(shape: widget.shape.copyWith(side: ring))
                 : const BoxDecoration(),
             position: DecorationPosition.foreground,
             child: Material(
@@ -159,10 +229,14 @@ class _KezinActionFrameState extends State<KezinActionFrame> {
                 focusNode: widget.focusNode,
                 onFocusChange: _onFocusChange,
                 canRequestFocus: widget.enabled,
-                statesController: widget.statesController,
+                statesController: states,
                 customBorder: widget.shape,
                 splashFactory: NoSplash.splashFactory,
-                overlayColor: _StateLayer(style.stateLayer),
+                overlayColor: delegate
+                    ? WidgetStatePropertyAll(
+                        style.stateLayer.withValues(alpha: 0),
+                      )
+                    : _StateLayer(style.stateLayer),
                 child: ConstrainedBox(
                   constraints: BoxConstraints(
                     minWidth: widget.minSize.width,
@@ -174,7 +248,7 @@ class _KezinActionFrameState extends State<KezinActionFrame> {
                       data: IconThemeData(color: style.content),
                       child: DefaultTextStyle.merge(
                         style: TextStyle(color: style.content),
-                        child: widget.child,
+                        child: content,
                       ),
                     ),
                   ),

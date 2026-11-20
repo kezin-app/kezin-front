@@ -218,4 +218,37 @@ class DesignSystemLocalizationsRu extends DesignSystemLocalizations {
 
   @override
   String get rangeFieldInvalid => 'Введите целое число';
+
+  @override
+  String get breadcrumbsLabel => 'Навигационная цепочка';
+
+  @override
+  String stepPosition(int index, int count) {
+    return 'Шаг $index из $count';
+  }
+
+  @override
+  String get stepCompleted => 'Завершено';
+
+  @override
+  String get stepCurrent => 'Текущий шаг';
+
+  @override
+  String get stepUpcoming => 'Следующий шаг';
+
+  @override
+  String get stepError => 'Нужно исправить';
+
+  @override
+  String stepIndicatorText(int current, int count) {
+    return 'Шаг $current из $count';
+  }
+
+  @override
+  String get stepLater => 'Предстоит';
+
+  @override
+  String breadcrumbsCollapsed(int count) {
+    return 'ещё $count';
+  }
 }

@@ -318,5 +318,62 @@
   "rangeFieldInvalid": "Enter a whole number",
   "@rangeFieldInvalid": {
     "description": "Error under a Shared/RangeField when a limit text is not a whole number, for example a lone minus sign."
+  },
+  "breadcrumbsLabel": "Breadcrumbs",
+  "@breadcrumbsLabel": {
+    "description": "Accessible name of a Shared/Breadcrumbs path."
+  },
+  "stepPosition": "Step {index} of {count}",
+  "@stepPosition": {
+    "description": "Accessible position of one step of a Shared/Stepper.",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stepCompleted": "Completed",
+  "@stepCompleted": {
+    "description": "Status line under a done step of a Shared/Stepper."
+  },
+  "stepCurrent": "Current step",
+  "@stepCurrent": {
+    "description": "Status line under the current step of a Shared/Stepper."
+  },
+  "stepUpcoming": "Next step",
+  "@stepUpcoming": {
+    "description": "Status line under the step right after the current step of a Shared/Stepper."
+  },
+  "stepError": "Needs fixing",
+  "@stepError": {
+    "description": "Status line under the current step of a Shared/Stepper when it has an error."
+  },
+  "stepIndicatorText": "Step {current} of {count}",
+  "@stepIndicatorText": {
+    "description": "Text of a Shared/StepIndicator.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stepLater": "Upcoming",
+  "@stepLater": {
+    "description": "Status line under a step of a Shared/Stepper that comes after the next step."
+  },
+  "breadcrumbsCollapsed": "{count} more",
+  "@breadcrumbsCollapsed": {
+    "description": "Accessible name of the '…' in collapsed Shared/Breadcrumbs: how many earlier pages are hidden.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }
