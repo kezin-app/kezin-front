@@ -19,6 +19,12 @@ extension BuildContextKezinX on BuildContext {
 
   KezinAssets get kezinAssets => const KezinAssets();
 
+  /// Whether the platform asks for reduced motion
+  /// (`MediaQuery.disableAnimations`): components then use
+  /// `KezinMotion.durationReduced` or skip the motion.
+  bool get kezinReduceMotion =>
+      MediaQuery.maybeDisableAnimationsOf(this) ?? false;
+
   T _kezinExtension<T extends ThemeExtension<T>>(String name) =>
       Theme.of(this).extension<T>() ??
       (throw StateError(

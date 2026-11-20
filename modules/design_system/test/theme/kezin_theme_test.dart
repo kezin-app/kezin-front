@@ -304,7 +304,10 @@ void main() {
         RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       );
       expect(theme.appBarTheme.toolbarHeight, 52);
-      expect(theme.appBarTheme.backgroundColor, const Color(0xFFFAFAFA));
+      expect(
+        WidgetStateProperty.resolveAs(theme.appBarTheme.backgroundColor, {}),
+        const Color(0xFFFAFAFA),
+      );
       expect(theme.dividerTheme.color, const Color(0xFFC8C8C8));
       expect(theme.dividerTheme.thickness, 1);
       expect(theme.listTileTheme.minTileHeight, 56);

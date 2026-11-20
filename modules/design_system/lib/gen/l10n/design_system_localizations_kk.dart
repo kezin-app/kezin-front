@@ -248,4 +248,24 @@ class DesignSystemLocalizationsKk extends DesignSystemLocalizations {
   String breadcrumbsCollapsed(int count) {
     return 'тағы $count';
   }
+
+  @override
+  String get appBarBack => 'Артқа';
+
+  @override
+  String get paginationPrevious => 'Алдыңғы бет';
+
+  @override
+  String get paginationNext => 'Келесі бет';
+
+  @override
+  String paginationLabel(int current, int count) {
+    return '$count беттің $current-беті';
+  }
+
+  @override
+  String get appBarClose => 'Жабу';
+
+  @override
+  String get appBarMenu => 'Мәзірді ашу';
 }

@@ -65,6 +65,7 @@ abstract final class KezinTheme {
       navigationBarTheme: components.navigationBar,
       navigationRailTheme: components.navigationRail,
       outlinedButtonTheme: components.outlinedButton,
+      pageTransitionsTheme: components.pageTransitions,
       popupMenuTheme: components.popupMenu,
       progressIndicatorTheme: components.progressIndicator,
       radioTheme: components.radio,

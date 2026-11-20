@@ -493,6 +493,42 @@ abstract class DesignSystemLocalizations {
   /// In en, this message translates to:
   /// **'{count} more'**
   String breadcrumbsCollapsed(int count);
+
+  /// Accessible name of the back button of Mobile/AppBar/Compact.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get appBarBack;
+
+  /// Accessible name of the previous-page button of Mobile/Pagination.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous page'**
+  String get paginationPrevious;
+
+  /// Accessible name of the next-page button of Mobile/Pagination.
+  ///
+  /// In en, this message translates to:
+  /// **'Next page'**
+  String get paginationNext;
+
+  /// Page label of Mobile/Pagination.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {current} of {count}'**
+  String paginationLabel(int current, int count);
+
+  /// Accessible name of the close button of Mobile/AppBar/Compact on a full-screen dialog route.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get appBarClose;
+
+  /// Accessible name of the menu button of Mobile/AppBar/Compact that opens the drawer.
+  ///
+  /// In en, this message translates to:
+  /// **'Open menu'**
+  String get appBarMenu;
 }
 
 class _DesignSystemLocalizationsDelegate

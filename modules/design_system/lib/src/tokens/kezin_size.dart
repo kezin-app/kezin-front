@@ -381,4 +381,29 @@ abstract final class KezinSize {
   static const double stepperDefaultWidth = 560;
   static const double breadcrumbsDefaultWidth = 560;
   static const double stepIndicatorDefaultWidth = 358;
+
+  /// `Mobile/AppBar/Large` height: padding 8 + heading 48 + padding 16.
+  static const double appBarLarge = 72;
+
+  /// `Mobile/AppBar/Modal` height: padding 4 + button 48 + padding 4.
+  static const double appBarModal = 56;
+
+  /// Slot of the navigation button of `Mobile/AppBar/Compact`: padding 4 +
+  /// icon button 48 + gap 4.
+  static const double appBarLeadingWidth = 56;
+
+  /// Largest text scale of the texts of every Kezin app bar (compact,
+  /// large, modal), so the fixed Figma heights 52 / 72 / 56 never overflow:
+  /// `headline/large` 40 × 1.2 fills the 48 heading row, a Medium button's
+  /// `label/large` 20 × 1.2 + 24 padding fills 48. Material caps app-bar
+  /// titles at 1.34 for the same reason; Kezin uses one lower cap for all
+  /// three bars.
+  static const double appBarMaxTextScale = 1.2;
+
+  /// `Mobile/PhotoUpload` preview height.
+  static const double photoUploadPreview = 184;
+
+  /// Width `Mobile/PhotoUpload` and `Mobile/Pagination` fall back to inside
+  /// an unbounded row (Figma 408: the 440 reference width minus 16 sides).
+  static const double scaffoldDefaultWidth = 408;
 }

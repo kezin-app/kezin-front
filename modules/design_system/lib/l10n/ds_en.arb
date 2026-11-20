@@ -375,5 +375,37 @@
         "type": "int"
       }
     }
+  },
+  "appBarBack": "Back",
+  "@appBarBack": {
+    "description": "Accessible name of the back button of Mobile/AppBar/Compact."
+  },
+  "paginationPrevious": "Previous page",
+  "@paginationPrevious": {
+    "description": "Accessible name of the previous-page button of Mobile/Pagination."
+  },
+  "paginationNext": "Next page",
+  "@paginationNext": {
+    "description": "Accessible name of the next-page button of Mobile/Pagination."
+  },
+  "paginationLabel": "Page {current} of {count}",
+  "@paginationLabel": {
+    "description": "Page label of Mobile/Pagination.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "appBarClose": "Close",
+  "@appBarClose": {
+    "description": "Accessible name of the close button of Mobile/AppBar/Compact on a full-screen dialog route."
+  },
+  "appBarMenu": "Open menu",
+  "@appBarMenu": {
+    "description": "Accessible name of the menu button of Mobile/AppBar/Compact that opens the drawer."
   }
 }

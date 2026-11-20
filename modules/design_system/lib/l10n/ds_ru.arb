@@ -64,5 +64,11 @@
   "stepError": "Нужно исправить",
   "stepIndicatorText": "Шаг {current} из {count}",
   "stepLater": "Предстоит",
-  "breadcrumbsCollapsed": "ещё {count}"
+  "breadcrumbsCollapsed": "ещё {count}",
+  "appBarBack": "Назад",
+  "paginationPrevious": "Предыдущая страница",
+  "paginationNext": "Следующая страница",
+  "paginationLabel": "Страница {current} из {count}",
+  "appBarClose": "Закрыть",
+  "appBarMenu": "Открыть меню"
 }

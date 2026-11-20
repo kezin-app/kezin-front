@@ -64,5 +64,11 @@
   "stepError": "Түзету қажет",
   "stepIndicatorText": "{count} қадамның {current}-қадамы",
   "stepLater": "Алда",
-  "breadcrumbsCollapsed": "тағы {count}"
+  "breadcrumbsCollapsed": "тағы {count}",
+  "appBarBack": "Артқа",
+  "paginationPrevious": "Алдыңғы бет",
+  "paginationNext": "Келесі бет",
+  "paginationLabel": "{count} беттің {current}-беті",
+  "appBarClose": "Жабу",
+  "appBarMenu": "Мәзірді ашу"
 }

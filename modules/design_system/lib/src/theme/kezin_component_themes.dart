@@ -1,3 +1,4 @@
+import 'package:design_system/src/theme/kezin_page_transitions_builder.dart';
 import 'package:design_system/src/tokens/kezin_elevation.dart';
 import 'package:design_system/src/tokens/kezin_motion.dart';
 import 'package:design_system/src/tokens/kezin_shape.dart';
@@ -61,16 +62,29 @@ final class KezinComponentThemes {
     animationDuration: KezinMotion.durationPressed,
   );
 
-  /// `Mobile/AppBar/Compact`.
+  /// `Mobile/AppBar/Compact`: 52 high on `Surface`, `Surface Container`
+  /// without a shadow once content scrolls under it (Figma `Scroll=Scrolled`),
+  /// the title centred across the bar and never closer than 16 to its
+  /// neighbours, the navigation button in a 56 slot (padding 4 + 48) and
+  /// the actions 4 from the end.
   AppBarThemeData get appBar => AppBarThemeData(
-    backgroundColor: scheme.surface,
+    backgroundColor: WidgetStateColor.resolveWith(
+      (states) => states.contains(WidgetState.scrolledUnder)
+          ? scheme.surfaceContainer
+          : scheme.surface,
+    ),
     foregroundColor: scheme.onSurface,
     surfaceTintColor: Colors.transparent,
-    shadowColor: scheme.shadow,
+    shadowColor: Colors.transparent,
     elevation: KezinElevation.materialLevel0,
-    scrolledUnderElevation: KezinElevation.materialLevel1,
+    scrolledUnderElevation: KezinElevation.materialLevel0,
     toolbarHeight: KezinSize.appBarCompact,
-    titleSpacing: KezinSpacing.spacing4,
+    centerTitle: true,
+    titleSpacing: KezinSpacing.spacing16,
+    leadingWidth: KezinSize.appBarLeadingWidth,
+    actionsPadding: const EdgeInsetsDirectional.only(
+      end: KezinSpacing.spacing4,
+    ),
     titleTextStyle: text.titleMedium,
     iconTheme: IconThemeData(
       color: scheme.onSurface,
@@ -80,6 +94,16 @@ final class KezinComponentThemes {
       color: scheme.onSurface,
       size: KezinSize.icon,
     ),
+  );
+
+  /// Page transitions from the motion tokens on every platform, without
+  /// motion when the platform asks for reduced motion
+  /// (`KezinPageTransitionsBuilder`).
+  PageTransitionsTheme get pageTransitions => PageTransitionsTheme(
+    builders: {
+      for (final platform in TargetPlatform.values)
+        platform: KezinPageTransitionsBuilder(platform: platform),
+    },
   );
 
   /// `Shared/Button/Primary`; `FilledButton.tonal` is

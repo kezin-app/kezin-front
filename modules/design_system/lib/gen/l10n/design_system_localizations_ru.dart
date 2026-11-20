@@ -251,4 +251,24 @@ class DesignSystemLocalizationsRu extends DesignSystemLocalizations {
   String breadcrumbsCollapsed(int count) {
     return 'ещё $count';
   }
+
+  @override
+  String get appBarBack => 'Назад';
+
+  @override
+  String get paginationPrevious => 'Предыдущая страница';
+
+  @override
+  String get paginationNext => 'Следующая страница';
+
+  @override
+  String paginationLabel(int current, int count) {
+    return 'Страница $current из $count';
+  }
+
+  @override
+  String get appBarClose => 'Закрыть';
+
+  @override
+  String get appBarMenu => 'Открыть меню';
 }

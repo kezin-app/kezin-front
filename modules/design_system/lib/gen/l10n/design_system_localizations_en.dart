@@ -250,4 +250,24 @@ class DesignSystemLocalizationsEn extends DesignSystemLocalizations {
   String breadcrumbsCollapsed(int count) {
     return '$count more';
   }
+
+  @override
+  String get appBarBack => 'Back';
+
+  @override
+  String get paginationPrevious => 'Previous page';
+
+  @override
+  String get paginationNext => 'Next page';
+
+  @override
+  String paginationLabel(int current, int count) {
+    return 'Page $current of $count';
+  }
+
+  @override
+  String get appBarClose => 'Close';
+
+  @override
+  String get appBarMenu => 'Open menu';
 }
