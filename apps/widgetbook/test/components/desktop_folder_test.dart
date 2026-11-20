@@ -23,6 +23,11 @@ void main() {
   Type family(String component) => switch (component) {
     'Table' => KezinTable<DesktopSampleRow>,
     'TableHeader' => KezinTableHeader,
+    'FileUpload' => KezinFileUpload,
+    'PhotoUpload' => KezinDesktopPhotoUpload,
+    'PageLayout' => KezinPageLayout,
+    'SplitPane' => KezinSplitPane,
+    'ResizablePanel' => KezinResizablePanel,
     _ => KezinDesktopPagination,
   };
 

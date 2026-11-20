@@ -565,6 +565,24 @@ abstract class DesignSystemLocalizations {
   /// In en, this message translates to:
   /// **'Page {page}'**
   String paginationPage(int page);
+
+  /// Desktop/PageLayout skip link, shown while focused; moves keyboard focus to the main content.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip to main content'**
+  String get pageLayoutSkipToContent;
+
+  /// Accessible name of the Desktop/SplitPane resize handle between the two panes.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize panes'**
+  String get splitPaneResize;
+
+  /// Accessible name of the resize handle of a Desktop/ResizablePanel.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize {title}'**
+  String resizablePanelResize(String title);
 }
 
 class _DesignSystemLocalizationsDelegate

@@ -7,9 +7,11 @@ typedef KezinInteractionBuilder = Widget Function(
   Set<WidgetState> states,
 );
 
-/// Pointer and keyboard handling of the desktop parts whose Figma states
-/// swap the fill instead of adding a state layer (`.Desktop/Internal/
-/// TableRow`, `.Desktop/Internal/PageNumber`).
+/// Pointer and keyboard handling of desktop parts that draw their Figma
+/// interaction states themselves: the fill swaps of
+/// `.Desktop/Internal/TableRow` and `.Desktop/Internal/PageNumber`, and the
+/// idle `Desktop/FileUpload` card (state layer and focus ring over the
+/// whole card, which is one button).
 ///
 /// Reports `hovered`, `pressed`, `focused` (only while focus came from the
 /// keyboard, as the Kezin focus ring) and `disabled` to [builder]. A tap,

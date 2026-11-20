@@ -288,4 +288,15 @@ class DesignSystemLocalizationsKk extends DesignSystemLocalizations {
   String paginationPage(int page) {
     return '$page-бет';
   }
+
+  @override
+  String get pageLayoutSkipToContent => 'Негізгі мазмұнға өту';
+
+  @override
+  String get splitPaneResize => 'Панельдердің өлшемін өзгерту';
+
+  @override
+  String resizablePanelResize(String title) {
+    return 'Енін өзгерту: $title';
+  }
 }

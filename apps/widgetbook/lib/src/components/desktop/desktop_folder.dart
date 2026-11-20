@@ -1,18 +1,25 @@
 import 'package:design_system/design_system.dart';
 import 'package:kezin_widgetbook/src/components/actions/action_knobs.dart';
 import 'package:kezin_widgetbook/src/components/actions/action_stage.dart';
+import 'package:kezin_widgetbook/src/components/desktop/desktop_layout_use_cases.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-/// `Components → Desktop`: the desktop data components of page
-/// `02 — Base · Desktop`, one use case per Figma variant, each in a stage
+/// `Components → Desktop`: the desktop components of page
+/// `02 — Base · Desktop` (the scaffolds come from [DesktopLayoutUseCases]),
+/// one use case per Figma variant, each in a stage
 /// with a container-width knob (the Figma Regular 1152 and Compact 720
 /// frames and the narrowest phone). Sample texts are catalogue content,
 /// not app text.
 abstract final class DesktopFolder {
   static const String name = 'Desktop';
 
-  static const List<String> families = ['Table', 'TableHeader', 'Pagination'];
+  static const List<String> families = [
+    'Table',
+    'TableHeader',
+    'Pagination',
+    ...DesktopLayoutUseCases.families,
+  ];
 
   /// Stage widths: Figma Table Regular and Compact, and 320.
   static const List<double> widths = [1152, 720, 320];
@@ -90,7 +97,12 @@ abstract final class DesktopFolder {
 
   static WidgetbookFolder folder() => WidgetbookFolder(
     name: name,
-    children: [_table(), _tableHeader(), _pagination()],
+    children: [
+      _table(),
+      _tableHeader(),
+      _pagination(),
+      ...DesktopLayoutUseCases.components(),
+    ],
   );
 
   static double width(BuildContext context) => context.knobs.object.segmented(

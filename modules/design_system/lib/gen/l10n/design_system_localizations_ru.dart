@@ -291,4 +291,15 @@ class DesignSystemLocalizationsRu extends DesignSystemLocalizations {
   String paginationPage(int page) {
     return 'Страница $page';
   }
+
+  @override
+  String get pageLayoutSkipToContent => 'Перейти к основному содержимому';
+
+  @override
+  String get splitPaneResize => 'Изменить размер панелей';
+
+  @override
+  String resizablePanelResize(String title) {
+    return 'Изменить ширину: $title';
+  }
 }

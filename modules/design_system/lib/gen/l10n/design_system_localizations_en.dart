@@ -290,4 +290,15 @@ class DesignSystemLocalizationsEn extends DesignSystemLocalizations {
   String paginationPage(int page) {
     return 'Page $page';
   }
+
+  @override
+  String get pageLayoutSkipToContent => 'Skip to main content';
+
+  @override
+  String get splitPaneResize => 'Resize panes';
+
+  @override
+  String resizablePanelResize(String title) {
+    return 'Resize $title';
+  }
 }

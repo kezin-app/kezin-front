@@ -76,5 +76,8 @@
   "tableSortedAscending": "Сортировка по возрастанию",
   "tableSortedDescending": "Сортировка по убыванию",
   "tableLoading": "Загрузка таблицы",
-  "paginationPage": "Страница {page}"
+  "paginationPage": "Страница {page}",
+  "pageLayoutSkipToContent": "Перейти к основному содержимому",
+  "splitPaneResize": "Изменить размер панелей",
+  "resizablePanelResize": "Изменить ширину: {title}"
 }

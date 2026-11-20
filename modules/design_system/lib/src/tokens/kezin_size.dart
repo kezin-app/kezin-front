@@ -180,6 +180,15 @@ abstract final class KezinSize {
   /// Global Rules breakpoints 600 / 840 / 1200.
   static const double breakpointExpanded = 840;
 
+  /// Window or layout width from which the Medium layouts apply (Global
+  /// Rules Compact < 600); [paginationStackBreakpoint] is this value.
+  static const double breakpointMedium = 600;
+
+  /// Layout width from which the full desktop layout applies (Foundations
+  /// Desktop ≥ 1200: 12 columns, margin 32, Sidebar instead of Rail); the
+  /// same 1200 as [pageContainerStandard], which is defined from it.
+  static const double breakpointLarge = 1200;
+
   /// `Shared/Container` and `Shared/Card` `Size=Regular` minimum width.
   static const double containerMinWidth = 240;
 
@@ -429,9 +438,56 @@ abstract final class KezinSize {
   static const double tableDefaultWidth = 1152;
 
   /// Own width below which `Desktop/Pagination` stacks rows-per-page above
-  /// the navigation and hides the page numbers.
-  static const double paginationStackBreakpoint = 600;
+  /// the navigation and hides the page numbers: the Global Rules Compact
+  /// limit, [breakpointMedium].
+  static const double paginationStackBreakpoint = breakpointMedium;
 
   /// Width of the "…" between `Desktop/Pagination` page numbers.
   static const double paginationEllipsis = 24;
+
+  /// `Desktop/FileUpload` Figma width, used where the width is unbounded.
+  static const double fileUploadDefaultWidth = 358;
+
+  /// `Desktop/PhotoUpload` Figma width, used where the width is unbounded.
+  static const double desktopPhotoUploadDefaultWidth = 560;
+
+  /// `Desktop/PageLayout` `Container=Reading` maximum width.
+  static const double pageContainerReading = 720;
+
+  /// `Desktop/PageLayout` `Container=Standard` maximum width (Foundations
+  /// Standard 1200, equal to [breakpointLarge]).
+  static const double pageContainerStandard = breakpointLarge;
+
+  /// Width of the resize handle of `Desktop/SplitPane` (the 24 dp target
+  /// between the panes) and of a resizable `Desktop/ResizablePanel` (on its
+  /// resize edge).
+  static const double resizeHandle = 24;
+
+  /// `Desktop/SplitPane` Figma width, used where the width is unbounded.
+  static const double splitPaneDefaultWidth = 900;
+
+  /// Length of the grip drawn in the middle of a resize handle.
+  static const double resizeGripLength = 48;
+
+  /// Thickness of the grip of a resize handle.
+  static const double resizeGripWidth = 2;
+
+  /// Distance one arrow key moves a resize handle.
+  static const double resizeKeyboardStep = 16;
+
+  /// Default minimum width of a `Desktop/SplitPane` pane (half the Figma
+  /// panel width; Figma gives none).
+  static const double splitPaneMinPane = 240;
+
+  /// Default minimum width of a resizable `Desktop/ResizablePanel` (half
+  /// its Figma width; Figma gives none).
+  static const double resizablePanelMinWidth = 240;
+
+  /// Largest width of a resizable `Desktop/ResizablePanel` in an unbounded
+  /// row without its own `maxWidth`: the Standard content width.
+  static const double resizablePanelUnboundedMaxWidth = pageContainerStandard;
+
+  /// `Desktop/ResizablePanel` Figma width: the initial width of a
+  /// resizable panel and the width used where the width is unbounded.
+  static const double resizablePanelDefaultWidth = 480;
 }

@@ -436,5 +436,22 @@
         "type": "int"
       }
     }
+  },
+  "pageLayoutSkipToContent": "Skip to main content",
+  "@pageLayoutSkipToContent": {
+    "description": "Desktop/PageLayout skip link, shown while focused; moves keyboard focus to the main content."
+  },
+  "splitPaneResize": "Resize panes",
+  "@splitPaneResize": {
+    "description": "Accessible name of the Desktop/SplitPane resize handle between the two panes."
+  },
+  "resizablePanelResize": "Resize {title}",
+  "@resizablePanelResize": {
+    "description": "Accessible name of the resize handle of a Desktop/ResizablePanel.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
   }
 }
