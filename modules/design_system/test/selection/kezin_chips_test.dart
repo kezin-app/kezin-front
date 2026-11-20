@@ -122,6 +122,35 @@ void main() {
   });
 
   group('KezinChoiceChip', () {
+    testWidgets('onReselected: a repeated tap on the selected chip', (
+      tester,
+    ) async {
+      final log = <String>[];
+      await pumpAction(
+        tester,
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            KezinChoiceChip(
+              label: 'Свои даты',
+              selected: true,
+              onSelected: () => log.add('selected'),
+              onReselected: () => log.add('again'),
+            ),
+            KezinChoiceChip(
+              label: 'Сегодня',
+              selected: false,
+              onSelected: () => log.add('today'),
+              onReselected: () => log.add('never'),
+            ),
+          ],
+        ),
+      );
+      await tester.tap(find.text('Свои даты'));
+      await tester.tap(find.text('Сегодня'));
+      expect(log, ['again', 'today']);
+    });
+
     testWidgets('selects on tap; a repeated tap keeps the selection', (
       tester,
     ) async {

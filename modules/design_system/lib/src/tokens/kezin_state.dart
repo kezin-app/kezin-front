@@ -35,4 +35,9 @@ abstract final class KezinState {
   /// Position (0 top … 1 bottom) of the middle stop of the readability
   /// gradient.
   static const double mediaGradientMiddleStop = 0.42;
+
+  /// `Scrim` over the camera preview of `Product/Mobile/QRScanner` outside
+  /// the viewfinder, so the hint stays readable over a live image (Figma
+  /// draws the frame on an opaque `Scrim`; follow-up to add it there).
+  static const double scannerScrim = 0.6;
 }

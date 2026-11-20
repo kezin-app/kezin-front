@@ -644,4 +644,27 @@ abstract final class KezinSize {
 
   /// `Status/Success` glyph of the sent `Product/Shared/ReportForm`.
   static const double reportSentIcon = 48;
+
+  /// Figma width of `Product/Desktop/FilterPanel`; used only when the
+  /// parent gives no width.
+  static const double filterPanelDesktopWidth = 520;
+
+  /// Figma width of `Product/Desktop/LocationPicker` (a dialog panel); used
+  /// only when the parent gives no width.
+  static const double locationPickerDesktopWidth = 960;
+
+  /// Search column of `Product/Desktop/LocationPicker` beside the map.
+  static const double locationPickerSearchWidth = 320;
+
+  /// Narrowest content of `Product/Desktop/LocationPicker` that lays the
+  /// search column beside the map: the map gets at least the column's
+  /// width (320 + 24 + 320); below it the two stack.
+  static const double locationPickerSideBySideMin = 664;
+
+  /// Largest viewfinder of `Product/Mobile/QRScanner` (Figma 344 in a 440
+  /// frame with 48 padding).
+  static const double qrScannerFrameMax = 344;
+
+  /// Stroke of the viewfinder of `Product/Mobile/QRScanner`.
+  static const double qrScannerFrameStroke = 4;
 }

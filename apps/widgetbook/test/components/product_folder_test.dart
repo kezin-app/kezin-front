@@ -43,6 +43,13 @@ void main() {
     'RegistrationWall': KezinRegistrationWall,
     'ReportForm': KezinReportForm,
     'BlockConfirmation': KezinBlockConfirmation,
+    'EventFilterContent': KezinEventFilterContent,
+    'MobileFilterPanel': KezinMobileFilterPanel,
+    'DesktopFilterPanel': KezinDesktopFilterPanel,
+    'UserFilterContent': KezinAdminUserFilterContent,
+    'MobileLocationPicker': KezinMobileLocationPicker,
+    'DesktopLocationPicker': KezinDesktopLocationPicker,
+    'QRScanner': KezinQrScannerFrame,
   };
 
   /// Use cases that show another public widget of the family.
@@ -125,6 +132,26 @@ void main() {
     ]);
     expect(useCases['ReportForm'], ['Form', 'Sent']);
     expect(useCases['BlockConfirmation'], ['Confirm', 'Blocked']);
+    expect(useCases['EventFilterContent'], ['Default']);
+    expect(useCases['MobileFilterPanel'], ['Default']);
+    expect(useCases['DesktopFilterPanel'], [
+      'All',
+      'Active',
+      'Blocked',
+      'Event filters',
+    ]);
+    expect(useCases['UserFilterContent'], ['Default']);
+    const pickerVariants = [
+      'Visit Search',
+      'Visit Selected',
+      'Visit Error',
+      'Meet Search',
+      'Meet Selected',
+      'Meet Error',
+    ];
+    expect(useCases['MobileLocationPicker'], pickerVariants);
+    expect(useCases['DesktopLocationPicker'], pickerVariants);
+    expect(useCases['QRScanner'], ['Scanning', 'Checking']);
   });
 
   testWidgets('every use case renders its component in a stage', (
@@ -269,5 +296,91 @@ void main() {
     first<KezinReportForm>(tester).onReasonChanged('R1');
     await tester.pump();
     expect(first<KezinReportForm>(tester).selectedReasonId, 'R1');
+  });
+
+  testWidgets('filters and pickers variants map to their properties and '
+      'react to taps', (tester) async {
+    for (final (name, id) in [
+      ('All', 'all'),
+      ('Active', 'active'),
+      ('Blocked', 'blocked'),
+    ]) {
+      await pumpCatalogue(
+        tester,
+        '/?path=${path('DesktopFilterPanel', name)}',
+      );
+      expect(
+        first<KezinAdminUserFilterContent>(tester).selectedStatusId,
+        id,
+        reason: name,
+      );
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
+    await pumpCatalogue(
+      tester,
+      '/?path=${path('MobileLocationPicker', 'Meet Error')}',
+    );
+    expect(
+      first<KezinMobileLocationPicker>(tester).target,
+      KezinLocationPickerTarget.meet,
+    );
+    expect(
+      first<KezinMobileLocationPicker>(tester).status,
+      KezinLocationPickerStatus.error,
+    );
+    await tester.pumpWidget(const SizedBox.shrink());
+    await pumpCatalogue(
+      tester,
+      '/?path=${path('DesktopLocationPicker', 'Visit Search')}',
+    );
+    await tester.tap(find.text('Медеу').last);
+    await tester.pump();
+    expect(
+      first<KezinDesktopLocationPicker>(tester).status,
+      KezinLocationPickerStatus.selected,
+    );
+    expect(first<KezinDesktopLocationPicker>(tester).selectedName, 'Медеу');
+    await tester.pumpWidget(const SizedBox.shrink());
+    await pumpCatalogue(
+      tester,
+      '/?path=${path('MobileLocationPicker', 'Visit Search')}',
+    );
+    await tester.tap(find.text('Точка сбора'));
+    await tester.pump();
+    expect(
+      first<KezinMobileLocationPicker>(tester).target,
+      KezinLocationPickerTarget.meet,
+    );
+    await tester.tap(find.text('Парковка у Медеу').last);
+    await tester.pump();
+    expect(
+      first<KezinMobileLocationPicker>(tester).status,
+      KezinLocationPickerStatus.selected,
+    );
+    expect(
+      first<KezinMobileLocationPicker>(tester).selectedName,
+      'Парковка у Медеу',
+    );
+    await tester.pumpWidget(const SizedBox.shrink());
+    await pumpCatalogue(
+      tester,
+      '/?path=${path('DesktopFilterPanel', 'Event filters')}',
+    );
+    expect(find.byType(KezinEventFilterContent), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await pumpCatalogue(tester, '/?path=${path('QRScanner', 'Checking')}');
+    expect(
+      first<KezinQrScannerFrame>(tester).state,
+      KezinQrScannerState.checking,
+    );
+    await tester.pumpWidget(const SizedBox.shrink());
+    await pumpCatalogue(
+      tester,
+      '/?path=${path('EventFilterContent', 'Default')}',
+    );
+    expect(first<KezinEventFilterContent>(tester).selectedDateId, 'today');
+    await tester.tap(find.text('Завтра'));
+    await tester.pump();
+    expect(first<KezinEventFilterContent>(tester).selectedDateId, 'tomorrow');
   });
 }

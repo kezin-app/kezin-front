@@ -57,10 +57,17 @@ class KezinBottomSheet<T> extends StatelessWidget {
     this.showIcon = true,
     this.showHandle = true,
     this.showClose,
+    this.scrollable = true,
     this.primaryAction,
     this.secondaryAction,
     super.key,
   }) : assert(
+         scrollable ||
+             (size == KezinBottomSheetSize.expanded &&
+                 type == KezinBottomSheetType.sheet),
+         'Only an expanded Sheet hands its slot the height to scroll itself',
+       ),
+       assert(
          type == KezinBottomSheetType.sheet || title != null,
          'An alert sheet needs a title',
        ),
@@ -91,8 +98,14 @@ class KezinBottomSheet<T> extends StatelessWidget {
   /// Figma `Show Handle`.
   final bool showHandle;
 
-  /// Figma `Show Close`; null shows it only without actions.
+  /// Figma `Show Close`; null shows it only without actions, and never
+  /// when not [scrollable] (that slot brings its own header and Close).
   final bool? showClose;
+
+  /// False (expanded Sheet only) gives [child] the remaining height instead
+  /// of a scroll view, for a slot that scrolls itself and keeps its own
+  /// actions in view (for example a filter panel).
+  final bool scrollable;
 
   /// Figma `Primary action`; null with [secondaryAction] null is
   /// `Show Actions=false`.
@@ -182,7 +195,8 @@ class _SheetBody<T> extends StatelessWidget {
     final content = sheet.content;
     final child = sheet.child;
     final primaryAction = sheet.primaryAction;
-    final showClose = sheet.showClose ?? primaryAction == null;
+    final showClose =
+        sheet.showClose ?? (sheet.scrollable && primaryAction == null);
     // Medium: the sides are on the header, text and actions, the slot runs
     // edge to edge. Expanded: 16 at the sides of the whole sheet.
     final side = expanded ? KezinSpacing.spacing16 : KezinSpacing.spacing0;
@@ -194,23 +208,31 @@ class _SheetBody<T> extends StatelessWidget {
         ? KezinSpacing.spacing40
         : KezinSpacing.spacing24;
 
-    final body = SingleChildScrollView(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing8,
-        children: [
-          if (content != null)
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: inner),
-              child: Text(
-                content,
-                style: text.bodyLarge?.copyWith(color: scheme.onSurface),
-              ),
+    final contentText = content == null
+        ? null
+        : Padding(
+            padding: EdgeInsets.symmetric(horizontal: inner),
+            child: Text(
+              content,
+              style: text.bodyLarge?.copyWith(color: scheme.onSurface),
             ),
-          ?child,
-        ],
-      ),
-    );
+          );
+    final body = sheet.scrollable
+        ? SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: KezinSpacing.spacing8,
+              children: [?contentText, ?child],
+            ),
+          )
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: KezinSpacing.spacing8,
+            children: [
+              ?contentText,
+              if (child != null) Expanded(child: child),
+            ],
+          );
 
     return Padding(
       padding: EdgeInsets.fromLTRB(

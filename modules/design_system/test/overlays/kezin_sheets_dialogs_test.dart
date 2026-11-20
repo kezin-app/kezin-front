@@ -142,6 +142,46 @@ void main() {
       expect(tester.getRect(find.text('Готово')).bottom, lessThan(800));
     });
 
+    testWidgets('Expanded, not scrollable: the slot gets the height and no '
+        'Close of its own', (tester) async {
+      await pumpOverlayHost(
+        tester,
+        (context) => KezinBottomSheet.show<void>(
+          context,
+          builder: (_) => KezinBottomSheet<void>(
+            size: KezinBottomSheetSize.expanded,
+            scrollable: false,
+            child: ListView(
+              children: [for (var i = 0; i < 80; i++) Text('$i')],
+            ),
+          ),
+        ),
+      );
+      await openOverlay(tester);
+      expect(tester.takeException(), isNull);
+      expect(find.byType(SingleChildScrollView), findsNothing);
+      expect(tester.getSize(find.byType(ListView)).height, greaterThan(600));
+      expect(find.bySemanticsLabel('Close'), findsNothing);
+      expect(
+        () => KezinBottomSheet<void>(
+          scrollable: false,
+          child: const Text(_title),
+        ),
+        throwsAssertionError,
+        reason: 'medium size',
+      );
+      expect(
+        () => KezinBottomSheet<void>(
+          title: _title,
+          size: KezinBottomSheetSize.expanded,
+          type: KezinBottomSheetType.alert,
+          scrollable: false,
+        ),
+        throwsAssertionError,
+        reason: 'alert',
+      );
+    });
+
     for (final tone in KezinOverlayTone.values) {
       testWidgets('Alert ${tone.name}: badge, centred texts, Lowest', (
         tester,

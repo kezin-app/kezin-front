@@ -21,6 +21,7 @@ class KezinChoiceChip extends StatelessWidget {
     required this.selected,
     required this.onSelected,
     this.enabled = true,
+    this.onReselected,
     super.key,
   }) : assert(label != '', 'A chip needs a label');
 
@@ -35,6 +36,11 @@ class KezinChoiceChip extends StatelessWidget {
 
   /// Figma `Availability`.
   final bool enabled;
+
+  /// A repeated tap on the selected chip, for a choice that opens its own
+  /// editor (for example own dates that reopen the range picker); null
+  /// keeps the repeated tap a no-op.
+  final VoidCallback? onReselected;
 
   @override
   Widget build(BuildContext context) {
@@ -84,7 +90,7 @@ class KezinChoiceChip extends StatelessWidget {
       // The selected chip keeps a no-op handler so it stays focusable,
       // hoverable and announced as enabled: it is still part of the set,
       // only a repeated tap must not change anything.
-      onTap: enabled ? (selected ? () {} : onSelected) : null,
+      onTap: enabled ? (selected ? (onReselected ?? () {}) : onSelected) : null,
       leading: selected ? const KezinIcon(KezinIcons.check) : null,
     );
   }

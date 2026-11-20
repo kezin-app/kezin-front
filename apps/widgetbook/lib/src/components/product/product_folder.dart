@@ -1,6 +1,7 @@
 import 'package:kezin_widgetbook/src/components/actions/action_stage.dart';
 import 'package:kezin_widgetbook/src/components/data_display/data_display_knobs.dart';
 import 'package:kezin_widgetbook/src/components/product/product_events_places.dart';
+import 'package:kezin_widgetbook/src/components/product/product_filters_pickers.dart';
 import 'package:kezin_widgetbook/src/components/product/product_messaging_account.dart';
 import 'package:kezin_widgetbook/src/components/selection/selection_value_host.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,7 +12,8 @@ import 'package:widgetbook/widgetbook.dart';
 /// `04 — Product · Shared` (package `shared`) and, from
 /// [ProductEventsPlaces], its events and places components and, from
 /// [ProductMessagingAccount], its notifications, messaging, account, auth
-/// and report / block components; one use case
+/// and report / block components and, from [ProductFiltersPickers], the
+/// filters, location pickers and QR scanner of pages `04`–`06`; one use case
 /// per Figma variant, each in a stage with a container-width knob. Sample
 /// texts are catalogue content in the Figma copy, not app text; captions
 /// are gender-neutral and carry no city or join time (BRQ-05 R11).
@@ -27,6 +29,7 @@ abstract final class ProductFolder {
     'AttendanceSummary',
     ...ProductEventsPlaces.families,
     ...ProductMessagingAccount.families,
+    ...ProductFiltersPickers.families,
   ];
 
   /// Stage widths: Figma 408 / 440, a common 360 and the narrowest 320.
@@ -112,6 +115,7 @@ abstract final class ProductFolder {
       _attendanceSummary(),
       ...ProductEventsPlaces.components(),
       ...ProductMessagingAccount.components(),
+      ...ProductFiltersPickers.components(),
     ],
   );
 
