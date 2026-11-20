@@ -40,6 +40,7 @@ index_generator:
     - "src/display/internal/**"
     - "src/containers/internal/**"
     - "src/feedback/internal/**"
+    - "src/overlays/internal/**"
     - "src/illustrations/internal/**"
     - "src/tokens/kezin_illustration_colors.dart"
   libraries:

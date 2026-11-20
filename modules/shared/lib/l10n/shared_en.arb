@@ -11,5 +11,9 @@
   "errorUnauthorized": "Your session has expired. Sign in again.",
   "errorGetAppInfo": "App information could not be loaded.",
   "errorGetDeviceInfo": "Device information could not be loaded.",
-  "errorUnknown": "Something went wrong. Try again."
+  "errorUnknown": "Something went wrong. Try again.",
+  "failureTitle": "Something went wrong",
+  "@failureTitle": {
+    "description": "Title of the failure alert and the full-screen failure page; the failure message is shown under it."
+  }
 }

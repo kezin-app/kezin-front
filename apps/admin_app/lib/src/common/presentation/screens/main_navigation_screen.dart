@@ -45,26 +45,32 @@ class MainNavigationScreen extends StatelessWidget implements AutoRouteWrapper {
                 userFullName: profile?.fullName,
                 userAvatarUrl: profile?.avatarUrl,
                 onEditProfileTapped: () => _showEditProfileDialog(context),
-                onNotificationsTapped: () => BaseDialog.show<void>(
+                onNotificationsTapped: () => KezinDialog.show<void>(
                   context,
-                  title: context.l10n.notifications,
-                  width: 600,
-                  height: 650,
-                  body: const NotificationsDialogView(),
+                  builder: (_) => KezinDialog<void>(
+                    title: context.l10n.notifications,
+                    length: KezinDialogLength.long,
+                    scrollable: false,
+                    child: const NotificationsDialogView(),
+                  ),
                 ),
-                onPreferencesTapped: () => BaseDialog.show<void>(
+                onPreferencesTapped: () => KezinDialog.show<void>(
                   context,
-                  title: context.l10n.preferences,
-                  width: 600,
-                  height: 650,
-                  body: const PreferencesDialogView(),
+                  builder: (_) => KezinDialog<void>(
+                    title: context.l10n.preferences,
+                    length: KezinDialogLength.long,
+                    scrollable: false,
+                    child: const PreferencesDialogView(),
+                  ),
                 ),
-                onDevicesTapped: () => BaseDialog.show<void>(
+                onDevicesTapped: () => KezinDialog.show<void>(
                   context,
-                  title: context.l10n.devices,
-                  width: 600,
-                  height: 650,
-                  body: const DevicesDialogView(),
+                  builder: (_) => KezinDialog<void>(
+                    title: context.l10n.devices,
+                    length: KezinDialogLength.long,
+                    scrollable: false,
+                    child: const DevicesDialogView(),
+                  ),
                 ),
                 pages: [
                   SidebarItem(
@@ -105,12 +111,15 @@ class MainNavigationScreen extends StatelessWidget implements AutoRouteWrapper {
   );
 
   Future<void> _showEditProfileDialog(BuildContext context) async {
-    await BaseDialog.show<void>(
+    await KezinDialog.show<void>(
       context,
-      title: context.l10n.editProfile,
-      width: 600,
-      height: 650,
-      body: const UserProfileEditView(),
+      builder: (_) => KezinDialog<void>(
+        title: context.l10n.editProfile,
+        length: KezinDialogLength.long,
+        // The view scrolls itself (a Stack around a CustomScrollView).
+        scrollable: false,
+        child: const UserProfileEditView(),
+      ),
     );
     if (context.mounted) {
       context.read<UserProfileBloc>().add(const UserProfileEvent.started());
@@ -118,15 +127,19 @@ class MainNavigationScreen extends StatelessWidget implements AutoRouteWrapper {
   }
 
   Future<void> _showLogoutDialog(BuildContext context) async {
-    final accepted = await BaseDialog.show<bool>(
+    final accepted = await KezinAlert.show<bool>(
       context,
       title: context.l10n.logoutTitle,
       description: context.l10n.logoutMessage,
-      primaryLabel: context.l10n.logout,
-      secondaryLabel: context.l10n.cancel,
-      primaryValue: true,
-      secondaryValue: false,
-      primaryFirst: true,
+      tone: KezinOverlayTone.warning,
+      primaryAction: KezinOverlayAction(
+        label: context.l10n.logout,
+        value: true,
+      ),
+      secondaryAction: KezinOverlayAction(
+        label: context.l10n.cancel,
+        value: false,
+      ),
     );
     if ((accepted ?? false) && context.mounted) {
       context.router.markUrlStateForReplace();

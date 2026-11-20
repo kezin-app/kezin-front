@@ -172,6 +172,12 @@ abstract class SharedLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Try again.'**
   String get errorUnknown;
+
+  /// Title of the failure alert and the full-screen failure page; the failure message is shown under it.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get failureTitle;
 }
 
 class _SharedLocalizationsDelegate

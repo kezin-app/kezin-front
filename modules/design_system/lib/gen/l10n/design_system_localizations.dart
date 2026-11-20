@@ -266,7 +266,7 @@ abstract class DesignSystemLocalizations {
   /// **'Couldn\'t load image'**
   String get imageError;
 
-  /// Accessible name of the Close button of Shared/Banner and Desktop/Snackbar.
+  /// Accessible name of the Close button of Shared/Banner, Desktop/Snackbar, Shared/Popover, Mobile/BottomSheet, Desktop/Dialog and Desktop/Drawer.
   ///
   /// In en, this message translates to:
   /// **'Close'**

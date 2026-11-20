@@ -11,4 +11,8 @@ abstract final class KezinState {
 
   /// `Shared/Banner` `Background Tint`: `Brand` at this opacity.
   static const double tint = 0.08;
+
+  /// `Icon Badge` `Tint` of the Alert overlays: the tone colour at this
+  /// opacity.
+  static const double badgeTint = 0.12;
 }

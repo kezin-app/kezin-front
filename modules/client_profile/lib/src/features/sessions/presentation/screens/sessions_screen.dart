@@ -180,28 +180,34 @@ class SessionsScreen extends StatelessWidget
     String sessionId,
   ) async {
     final bloc = context.read<SessionsBloc>();
-    await BaseDialog.show<void>(
+    await KezinAlert.show<void>(
       context,
       title: context.l10n.revokeSessionDialogTitle,
       description: context.l10n.revokeSessionDialogMessage,
-      primaryLabel: context.l10n.revokeSession,
-      secondaryLabel: context.l10n.dismiss,
-      onPrimary: () =>
-          bloc.add(SessionsEvent.sessionRevokeRequested(sessionId)),
-      primaryFirst: true,
+      tone: KezinOverlayTone.error,
+      primaryAction: KezinOverlayAction(
+        label: context.l10n.revokeSession,
+        destructive: true,
+        onPressed: () =>
+            bloc.add(SessionsEvent.sessionRevokeRequested(sessionId)),
+      ),
+      secondaryAction: KezinOverlayAction(label: context.l10n.dismiss),
     );
   }
 
   Future<void> _confirmRevokeAllSessions(BuildContext context) async {
     final bloc = context.read<SessionsBloc>();
-    await BaseDialog.show<void>(
+    await KezinAlert.show<void>(
       context,
       title: context.l10n.revokeAllSessionsDialogTitle,
       description: context.l10n.revokeAllSessionsDialogMessage,
-      primaryLabel: context.l10n.revokeAllSessions,
-      secondaryLabel: context.l10n.dismiss,
-      onPrimary: () => bloc.add(const SessionsEvent.revokeAllRequested()),
-      primaryFirst: true,
+      tone: KezinOverlayTone.error,
+      primaryAction: KezinOverlayAction(
+        label: context.l10n.revokeAllSessions,
+        destructive: true,
+        onPressed: () => bloc.add(const SessionsEvent.revokeAllRequested()),
+      ),
+      secondaryAction: KezinOverlayAction(label: context.l10n.dismiss),
     );
   }
 

@@ -77,107 +77,110 @@ class UsersFiltersMenuButton extends StatelessWidget {
     final draft = _UsersFilterDraft.fromQuery(query);
     final materialL10n = MaterialLocalizations.of(context);
     var applied = false;
-    await BaseDialog.show<void>(
+    await KezinDialog.show<void>(
       context,
-      title: context.l10n.usersFiltersLabel,
-      width: 560,
-      primaryLabel: materialL10n.okButtonLabel,
-      secondaryLabel: materialL10n.cancelButtonLabel,
-      onPrimary: () {
-        applied = true;
-      },
-      body: StatefulBuilder(
-        builder: (context, setState) {
-          final l10n = context.l10n;
-          return Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton.icon(
-                  onPressed: () => setState(draft.clear),
-                  icon: const Icon(Icons.close),
-                  label: Text(l10n.usersFiltersClearAll),
+      builder: (_) => KezinDialog<void>(
+        title: context.l10n.usersFiltersLabel,
+        primaryAction: KezinOverlayAction(
+          label: materialL10n.okButtonLabel,
+          onPressed: () => applied = true,
+        ),
+        secondaryAction: KezinOverlayAction(
+          label: materialL10n.cancelButtonLabel,
+        ),
+        child: StatefulBuilder(
+          builder: (context, setState) {
+            final l10n = context.l10n;
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton.icon(
+                    onPressed: () => setState(draft.clear),
+                    icon: const Icon(Icons.close),
+                    label: Text(l10n.usersFiltersClearAll),
+                  ),
                 ),
-              ),
-              const SizedBox(height: DesignSpacingTokens.sm),
-              _FilterDropdown<UserStatus>(
-                label: l10n.usersStatusFilterLabel,
-                value: draft.status,
-                allLabel: l10n.usersStatusFilterAll,
-                options: UserStatus.values
-                    .map(
-                      (status) => _FilterOption(
-                        value: status,
-                        label: status.localizedName(l10n),
+                const SizedBox(height: DesignSpacingTokens.sm),
+                _FilterDropdown<UserStatus>(
+                  label: l10n.usersStatusFilterLabel,
+                  value: draft.status,
+                  allLabel: l10n.usersStatusFilterAll,
+                  options: UserStatus.values
+                      .map(
+                        (status) => _FilterOption(
+                          value: status,
+                          label: status.localizedName(l10n),
+                        ),
+                      )
+                      .toList(),
+                  onChanged: (status) => setState(() => draft.status = status),
+                ),
+                const SizedBox(height: DesignSpacingTokens.md),
+                _FilterDropdown<UserRole>(
+                  label: l10n.usersRoleFilterLabel,
+                  value: draft.role,
+                  allLabel: l10n.usersRoleFilterAll,
+                  options: UserRole.values
+                      .map(
+                        (role) => _FilterOption(
+                          value: role,
+                          label: role.localizedName(l10n),
+                        ),
+                      )
+                      .toList(),
+                  onChanged: (role) => setState(() => draft.role = role),
+                ),
+                const SizedBox(height: DesignSpacingTokens.md),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _FilterDropdown<bool>(
+                        label: l10n.usersVerifiedFilterLabel,
+                        value: draft.isVerified,
+                        allLabel: l10n.usersVerifiedFilterAll,
+                        options: [
+                          _FilterOption(value: true, label: l10n.usersYes),
+                          _FilterOption(value: false, label: l10n.usersNo),
+                        ],
+                        onChanged: (value) =>
+                            setState(() => draft.isVerified = value),
                       ),
-                    )
-                    .toList(),
-                onChanged: (status) => setState(() => draft.status = status),
-              ),
-              const SizedBox(height: DesignSpacingTokens.md),
-              _FilterDropdown<UserRole>(
-                label: l10n.usersRoleFilterLabel,
-                value: draft.role,
-                allLabel: l10n.usersRoleFilterAll,
-                options: UserRole.values
-                    .map(
-                      (role) => _FilterOption(
-                        value: role,
-                        label: role.localizedName(l10n),
+                    ),
+                    const SizedBox(width: DesignSpacingTokens.md),
+                    Expanded(
+                      child: _FilterDropdown<bool>(
+                        label: l10n.usersProfileCompletedFilterLabel,
+                        value: draft.isProfileCompleted,
+                        allLabel: l10n.usersProfileCompletedFilterAll,
+                        options: [
+                          _FilterOption(value: true, label: l10n.usersYes),
+                          _FilterOption(value: false, label: l10n.usersNo),
+                        ],
+                        onChanged: (value) =>
+                            setState(() => draft.isProfileCompleted = value),
                       ),
-                    )
-                    .toList(),
-                onChanged: (role) => setState(() => draft.role = role),
-              ),
-              const SizedBox(height: DesignSpacingTokens.md),
-              Row(
-                children: [
-                  Expanded(
-                    child: _FilterDropdown<bool>(
-                      label: l10n.usersVerifiedFilterLabel,
-                      value: draft.isVerified,
-                      allLabel: l10n.usersVerifiedFilterAll,
-                      options: [
-                        _FilterOption(value: true, label: l10n.usersYes),
-                        _FilterOption(value: false, label: l10n.usersNo),
-                      ],
-                      onChanged: (value) =>
-                          setState(() => draft.isVerified = value),
                     ),
-                  ),
-                  const SizedBox(width: DesignSpacingTokens.md),
-                  Expanded(
-                    child: _FilterDropdown<bool>(
-                      label: l10n.usersProfileCompletedFilterLabel,
-                      value: draft.isProfileCompleted,
-                      allLabel: l10n.usersProfileCompletedFilterAll,
-                      options: [
-                        _FilterOption(value: true, label: l10n.usersYes),
-                        _FilterOption(value: false, label: l10n.usersNo),
-                      ],
-                      onChanged: (value) =>
-                          setState(() => draft.isProfileCompleted = value),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: DesignSpacingTokens.md),
-              _CreatedAtRangeTile(
-                from: draft.createdAtFrom,
-                to: draft.createdAtTo,
-                allLabel: l10n.usersCreatedAtFilterAll,
-                label: l10n.usersColumnCreatedAt,
-                onChanged: (from, to) => setState(() {
-                  draft
-                    ..createdAtFrom = from
-                    ..createdAtTo = to;
-                }),
-              ),
-            ],
-          );
-        },
+                  ],
+                ),
+                const SizedBox(height: DesignSpacingTokens.md),
+                _CreatedAtRangeTile(
+                  from: draft.createdAtFrom,
+                  to: draft.createdAtTo,
+                  allLabel: l10n.usersCreatedAtFilterAll,
+                  label: l10n.usersColumnCreatedAt,
+                  onChanged: (from, to) => setState(() {
+                    draft
+                      ..createdAtFrom = from
+                      ..createdAtTo = to;
+                  }),
+                ),
+              ],
+            );
+          },
+        ),
       ),
     );
     if (applied && context.mounted) {

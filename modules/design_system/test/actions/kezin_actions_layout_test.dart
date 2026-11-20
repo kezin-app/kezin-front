@@ -61,7 +61,13 @@ void main() {
         label: label,
         menuSemanticLabel: 'Menu',
         onPressed: noop,
-        onMenuPressed: noop,
+        menuItems: [
+          KezinMenuItem(
+            label: label,
+            icon: KezinIcons.moreVert,
+            onSelected: noop,
+          ),
+        ],
       ),
     ),
     (

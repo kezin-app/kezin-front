@@ -11,11 +11,20 @@ void main() {
   void noop() {}
 
   group('KezinSplitButton', () {
+    List<KezinMenuItem> items(void Function(String) chosen) => [
+      for (final label in ['Дублировать', 'Удалить'])
+        KezinMenuItem(
+          label: label,
+          icon: KezinIcons.moreVert,
+          destructive: label == 'Удалить',
+          onSelected: () => chosen(label),
+        ),
+    ];
+
     testWidgets('main part fills the row, 4 dp gap, 48 dp menu button', (
       tester,
     ) async {
       var main = 0;
-      var menu = 0;
       await pumpAction(
         tester,
         SizedBox(
@@ -24,7 +33,7 @@ void main() {
             label: 'Сохранить',
             menuSemanticLabel: 'Ещё действия',
             onPressed: () => main++,
-            onMenuPressed: () => menu++,
+            menuItems: items((_) {}),
           ),
         ),
       );
@@ -40,28 +49,37 @@ void main() {
       expect(menuButton.left - primary.right, 4);
 
       await tester.tap(find.byType(KezinButton));
-      await tester.tap(find.byType(KezinIconButton));
-      expect((main, menu), (1, 1));
+      expect(main, 1);
     });
 
-    testWidgets('menuOpen is the expanded state of the menu button', (
+    testWidgets('the menu button opens the menu, expanded while open', (
       tester,
     ) async {
       final semantics = tester.ensureSemantics();
+      String? chosen;
       await pumpAction(
         tester,
         KezinSplitButton(
           label: 'Сохранить',
           menuSemanticLabel: 'Ещё действия',
           onPressed: noop,
-          onMenuPressed: noop,
-          menuOpen: true,
+          menuItems: items((label) => chosen = label),
         ),
-        layout: (child) => Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [child],
+        width: 1280,
+        layout: (child) => Center(child: SizedBox(width: 358, child: child)),
+      );
+      expect(
+        tester.getSemantics(find.byType(KezinIconButton)),
+        isSemantics(
+          label: 'Ещё действия',
+          hasExpandedState: true,
+          isExpanded: false,
         ),
       );
+      await tester.tap(find.byType(KezinIconButton));
+      await tester.pumpAndSettle();
+      expect(find.byType(KezinMenu), findsOneWidget);
+      expect(find.byType(KezinPopover), findsOneWidget);
       expect(
         tester.getSemantics(find.byType(KezinIconButton)),
         isSemantics(
@@ -70,6 +88,10 @@ void main() {
           isExpanded: true,
         ),
       );
+      await tester.tap(find.text('Удалить'));
+      await tester.pumpAndSettle();
+      expect(chosen, 'Удалить');
+      expect(find.byType(KezinMenu), findsNothing);
       semantics.dispose();
     });
 
@@ -83,7 +105,7 @@ void main() {
           label: 'Сохранить',
           menuSemanticLabel: 'Ещё действия',
           onPressed: () => main++,
-          onMenuPressed: noop,
+          menuItems: items((_) {}),
           loading: loading,
         ),
         layout: (child) => Column(
@@ -98,59 +120,37 @@ void main() {
       await tester.tap(find.byType(KezinButton));
       expect(main, 0);
     });
-    testWidgets('loading disables the menu part too', (tester) async {
-      var menu = 0;
-      await pumpAction(
-        tester,
-        KezinSplitButton(
-          label: 'Сохранить',
-          menuSemanticLabel: 'Ещё действия',
-          onPressed: noop,
-          onMenuPressed: () => menu++,
-          loading: true,
-        ),
-        layout: (child) => Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [child],
-        ),
-      );
-      expect(
-        tester.widget<KezinIconButton>(find.byType(KezinIconButton)).onPressed,
-        isNull,
-      );
-      await tester.tap(find.byType(KezinIconButton));
-      expect(menu, 0);
-    });
 
-    test('both callbacks are null or neither is', () {
-      expect(
-        () => KezinSplitButton(
-          label: 'Сохранить',
-          menuSemanticLabel: 'Ещё действия',
-          onPressed: noop,
-          onMenuPressed: null,
-        ),
-        throwsAssertionError,
-      );
-      expect(
-        () => KezinSplitButton(
-          label: 'Сохранить',
-          menuSemanticLabel: 'Ещё действия',
-          onPressed: null,
-          onMenuPressed: noop,
-        ),
-        throwsAssertionError,
-      );
-      expect(
-        () => const KezinSplitButton(
-          label: 'Сохранить',
-          menuSemanticLabel: 'Ещё действия',
-          onPressed: null,
-          onMenuPressed: null,
-        ),
-        returnsNormally,
-      );
-    });
+    for (final (name, loading, onPressed) in [
+      ('loading', true, noop),
+      ('disabled', false, null),
+    ]) {
+      testWidgets('$name disables the menu part too', (tester) async {
+        await pumpAction(
+          tester,
+          KezinSplitButton(
+            label: 'Сохранить',
+            menuSemanticLabel: 'Ещё действия',
+            onPressed: onPressed,
+            menuItems: items((_) {}),
+            loading: loading,
+          ),
+          layout: (child) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [child],
+          ),
+        );
+        expect(
+          tester
+              .widget<KezinIconButton>(find.byType(KezinIconButton))
+              .onPressed,
+          isNull,
+        );
+        await tester.tap(find.byType(KezinIconButton), warnIfMissed: false);
+        await tester.pump(const Duration(milliseconds: 400));
+        expect(find.byType(KezinMenu), findsNothing);
+      });
+    }
   });
 
   group('KezinButtonGroup', () {

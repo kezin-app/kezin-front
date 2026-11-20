@@ -249,4 +249,39 @@ abstract final class KezinSize {
   /// `Shared/AnswerPage` `Status=Loading` symbol and its icon.
   static const double answerPageStatusSymbol = 64;
   static const double answerPageStatusIcon = 56;
+
+  /// `Shared/Menu` Actions / Selection width range.
+  static const double menuMinWidth = 256;
+  static const double menuMaxWidth = 480;
+
+  /// `Shared/Popover` `Anchor pointer` (along the edge × away from it).
+  static const double popoverArrowWidth = 16;
+  static const double popoverArrowHeight = 8;
+
+  /// `Desktop/Tooltip` width range.
+  static const double tooltipMinWidth = 64;
+  static const double tooltipMaxWidth = 320;
+
+  /// `Mobile/BottomSheet` maximum width.
+  static const double bottomSheetMaxWidth = 640;
+
+  /// `Desktop/Dialog` widths: Standard maximum, Alert maximum, minimum.
+  static const double dialogMaxWidth = 560;
+  static const double dialogAlertMaxWidth = 400;
+  static const double dialogMinWidth = 280;
+
+  /// `Desktop/Drawer` width.
+  static const double drawerWidth = 480;
+
+  /// `Mobile/PermissionDialog` width and icon.
+  static const double permissionDialogWidth = 320;
+  static const double permissionDialogIcon = 40;
+
+  /// `Icon Badge` of the Alert types of `Mobile/BottomSheet` and
+  /// `Desktop/Dialog`, and its status icon.
+  static const double overlayIconBadge = 64;
+  static const double overlayStatusIcon = 28;
+
+  /// `Shared/Popover` width: the most a popover with text content takes.
+  static const double popoverMaxWidth = 320;
 }

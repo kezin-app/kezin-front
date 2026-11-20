@@ -59,7 +59,7 @@ void main() {
       'Outlined',
       'Text',
     ]);
-    expect(useCases['SplitButton'], ['Idle', 'Loading', 'Menu open']);
+    expect(useCases['SplitButton'], ['Idle', 'Loading']);
     expect(useCases['ButtonGroup'], ['Horizontal', 'Vertical']);
     expect(useCases['Link'], ['Medium', 'Large']);
     expect(useCases['ToggleIconButton'], ['Unselected', 'Selected']);
@@ -92,15 +92,15 @@ void main() {
         expect(button.loading, isFalse, reason: reason);
       },
     },
-    for (final (name, loading, menuOpen) in [
-      ('Idle', false, false),
-      ('Loading', true, false),
-      ('Menu open', false, true),
-    ])
+    for (final (name, loading) in [('Idle', false), ('Loading', true)])
       'SplitButton/$name': (tester, reason) {
         final split = first<KezinSplitButton>(tester);
         expect(split.loading, loading, reason: reason);
-        expect(split.menuOpen, menuOpen, reason: reason);
+        expect(
+          split.menuItems.map((item) => item.label),
+          ActionsFolder.splitMenuItems.map((item) => item.$1),
+          reason: reason,
+        );
         expect(split.menuSemanticLabel, ActionKnobs.menuLabel, reason: reason);
       },
     for (final orientation in KezinButtonGroupOrientation.values)

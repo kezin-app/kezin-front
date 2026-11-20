@@ -22,6 +22,7 @@ class KezinIconButton extends StatelessWidget {
     this.type = KezinButtonType.primary,
     this.tone = KezinActionTone.normal,
     this.loading = false,
+    this.focusNode,
     super.key,
   }) : assert(semanticLabel != '', 'An icon button needs an accessible name');
 
@@ -37,6 +38,10 @@ class KezinIconButton extends StatelessWidget {
 
   /// Figma `Loading`.
   final bool loading;
+
+  /// Lets the owner move focus back to the button (for example after the
+  /// menu it opened closes).
+  final FocusNode? focusNode;
 
   @override
   Widget build(BuildContext context) {
@@ -60,6 +65,7 @@ class KezinIconButton extends StatelessWidget {
         busy: loading,
         onTap: onPressed,
         semanticLabel: semanticLabel,
+        focusNode: focusNode,
         minSize: const Size.square(KezinSize.touchTargetMobile),
         padding: const EdgeInsets.all(KezinSpacing.spacing12),
         child: SizedBox.square(

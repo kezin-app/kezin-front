@@ -6,16 +6,11 @@ import 'package:shared/src/localization/shared_localization_context_x.dart';
 
 mixin UiFailureHandlerMixin {
   Future<void> handleFailure(Failure failure, BuildContext context) async {
-    final l10n = context.l10n;
     final message = failure.messageTextOrDefault(context);
 
     switch (failure.details?.type) {
       case FailureType.alert:
-        await BaseDialog.show<void>(
-          context,
-          title: message,
-          primaryLabel: l10n.commonOk,
-        );
+        await _showAlert(context, message);
       case FailureType.snackbar:
         KezinSnackbar.show(
           context,
@@ -23,7 +18,7 @@ mixin UiFailureHandlerMixin {
           tone: KezinSnackbarTone.error,
         );
       case FailureType.banner:
-        _showBanner(context, message, l10n.commonDismiss);
+        await _showBanner(context, message);
       case FailureType.fullScreen:
         await _showFullscreen(context, message);
       case FailureType.inline:
@@ -38,55 +33,68 @@ mixin UiFailureHandlerMixin {
     }
   }
 
-  void _showBanner(BuildContext context, String message, String dismissLabel) {
-    final messenger = ScaffoldMessenger.of(context);
+  Future<void> _showAlert(BuildContext context, String message) {
+    final l10n = context.l10n;
+    return KezinAlert.show<void>(
+      context,
+      title: l10n.failureTitle,
+      description: message,
+      tone: KezinOverlayTone.error,
+      primaryAction: KezinOverlayAction(label: l10n.commonOk),
+    );
+  }
+
+  Future<void> _showBanner(BuildContext context, String message) async {
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    assert(
+      messenger != null,
+      'A banner failure needs a ScaffoldMessenger above the context',
+    );
+    // Never drop a failure: without a messenger it becomes an alert.
+    if (messenger == null) return _showAlert(context, message);
     messenger
       ..hideCurrentMaterialBanner()
       ..showMaterialBanner(
         MaterialBanner(
-          content: Text(message),
-          actions: [
-            TextButton(
-              onPressed: messenger.hideCurrentMaterialBanner,
-              child: Text(dismissLabel),
-            ),
-          ],
+          // The Kezin banner draws the surface, icon, text and close.
+          padding: EdgeInsets.zero,
+          leadingPadding: EdgeInsets.zero,
+          backgroundColor: context.kezinColors.surface,
+          dividerColor: context.kezinColors.surface,
+          elevation: 0,
+          content: KezinBanner(
+            title: message,
+            tone: KezinBannerTone.error,
+            layout: KezinBannerLayout.fullWidth,
+            onClose: messenger.hideCurrentMaterialBanner,
+          ),
+          // MaterialBanner asserts at least one action; the banner's own
+          // close is the action, so the slot holds an empty box.
+          actions: const [SizedBox.shrink()],
         ),
       );
   }
 
   Future<void> _showFullscreen(BuildContext context, String message) {
-    return showGeneralDialog<void>(
-      context: context,
-      transitionBuilder: (_, animation, _, child) => FadeTransition(
-        opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut),
-        child: child,
-      ),
-      pageBuilder: (dialogContext, _, _) {
-        return PopScope(
+    final l10n = context.l10n;
+    return Navigator.of(context, rootNavigator: true).push<void>(
+      MaterialPageRoute(
+        fullscreenDialog: true,
+        builder: (pageContext) => PopScope(
           canPop: false,
-          child: Dialog.fullscreen(
-            child: Scaffold(
-              appBar: AppBar(
-                title: Text(message),
-                automaticallyImplyLeading: false,
-                actions: [
-                  IconButton(
-                    onPressed: () => Navigator.of(dialogContext).pop(),
-                    icon: const Icon(Icons.close_rounded),
-                  ),
-                ],
-              ),
-              body: const SafeArea(
-                child: Padding(
-                  padding: EdgeInsets.all(24),
-                  child: SizedBox.expand(),
-                ),
+          child: Scaffold(
+            body: SafeArea(
+              child: KezinAnswerPage(
+                status: KezinAnswerPageStatus.error,
+                title: l10n.failureTitle,
+                description: message,
+                primaryActionLabel: l10n.commonDismiss,
+                onPrimaryAction: () => Navigator.of(pageContext).pop(),
               ),
             ),
           ),
-        );
-      },
+        ),
+      ),
     );
   }
 }

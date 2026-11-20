@@ -138,6 +138,6 @@
   },
   "feedbackClose": "Close",
   "@feedbackClose": {
-    "description": "Accessible name of the Close button of Shared/Banner and Desktop/Snackbar."
+    "description": "Accessible name of the Close button of Shared/Banner, Desktop/Snackbar, Shared/Popover, Mobile/BottomSheet, Desktop/Dialog and Desktop/Drawer."
   }
 }

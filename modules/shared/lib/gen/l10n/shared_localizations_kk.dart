@@ -51,4 +51,7 @@ class SharedLocalizationsKk extends SharedLocalizations {
 
   @override
   String get errorUnknown => 'Бірдеңе дұрыс болмады. Қайталап көріңіз.';
+
+  @override
+  String get failureTitle => 'Бірдеңе дұрыс болмады';
 }

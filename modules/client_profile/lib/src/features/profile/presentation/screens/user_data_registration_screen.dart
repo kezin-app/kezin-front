@@ -31,10 +31,8 @@ class UserDataRegistrationScreen extends StatefulWidget
 
 class _UserDataRegistrationScreenState extends State<UserDataRegistrationScreen>
     with UiFailureHandlerMixin {
-  final phoneFieldLayerLink = LayerLink();
   final fullNameController = TextEditingController();
   final phoneNumberController = TextEditingController();
-  final countryCodeSelector = BaseCountryDialCodeSelectorOverlay();
 
   void _onCountryCodeSelected(KezinCountry value) {
     context.read<CreateUserProfileBloc>().add(
@@ -44,7 +42,6 @@ class _UserDataRegistrationScreenState extends State<UserDataRegistrationScreen>
 
   @override
   void dispose() {
-    countryCodeSelector.close();
     fullNameController.dispose();
     phoneNumberController.dispose();
     super.dispose();
@@ -95,26 +92,16 @@ class _UserDataRegistrationScreenState extends State<UserDataRegistrationScreen>
         country: _countryFromPhoneNumber(state.phoneNumber.value),
         fullNameController: fullNameController,
         phoneNumberController: phoneNumberController,
-        phoneFieldLayerLink: phoneFieldLayerLink,
-        onDismissOverlay: countryCodeSelector.hide,
         onFullNameChanged: (value) {
           bloc.add(CreateUserProfileEvent.fullNameChanged(value));
         },
         onPhoneNumberChanged: (value) {
           bloc.add(CreateUserProfileEvent.phoneNumberChanged(value: value));
         },
-        onCountryCodeTap: () {
-          if (countryCodeSelector.isVisible) {
-            countryCodeSelector.hide();
-            return;
-          }
-          countryCodeSelector.show(
-            context: context,
-            layerLink: phoneFieldLayerLink,
-            dialCodes: _countryOptions,
-            onSelected: _onCountryCodeSelected,
-          );
-        },
+        onCountryCodeTap: (anchor) => _pickCountry(
+          anchor,
+          _countryFromPhoneNumber(state.phoneNumber.value),
+        ),
         onSavePressed: () {
           bloc.add(const CreateUserProfileEvent.saveRequested());
         },
@@ -123,16 +110,35 @@ class _UserDataRegistrationScreenState extends State<UserDataRegistrationScreen>
     );
   }
 
+  Future<void> _pickCountry(BuildContext anchor, KezinCountry selected) async {
+    final country = await KezinBottomSheet.show<KezinCountry>(
+      anchor,
+      builder: (sheetContext) => KezinBottomSheet<KezinCountry>(
+        child: KezinCountryList(
+          selected: selected,
+          countries: _countryOptions,
+          onSelected: (value) => Navigator.pop(sheetContext, value),
+        ),
+      ),
+    );
+    if (country != null && mounted) _onCountryCodeSelected(country);
+  }
+
   Future<bool?> showDiscardChangesDialog(BuildContext context) {
-    return BaseDialog.show<bool>(
+    return KezinAlert.show<bool>(
       context,
       title: context.l10n.profileEditDiscardChangesTitle,
       description: context.l10n.profileEditDiscardChangesMessage,
-      primaryLabel: context.l10n.profileEditDiscardChanges,
-      secondaryLabel: context.l10n.dismiss,
-      primaryValue: true,
-      secondaryValue: false,
-      primaryFirst: true,
+      tone: KezinOverlayTone.error,
+      primaryAction: KezinOverlayAction(
+        label: context.l10n.profileEditDiscardChanges,
+        value: true,
+        destructive: true,
+      ),
+      secondaryAction: KezinOverlayAction(
+        label: context.l10n.dismiss,
+        value: false,
+      ),
     );
   }
 

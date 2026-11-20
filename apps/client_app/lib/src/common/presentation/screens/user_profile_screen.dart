@@ -161,15 +161,20 @@ class UserProfileScreen extends StatelessWidget with UiFailureHandlerMixin {
   }
 
   Future<void> _confirmRemoveAvatar(BuildContext context) async {
-    final shouldRemove = await BaseDialog.show<bool>(
+    final shouldRemove = await KezinAlert.show<bool>(
       context,
       title: context.l10n.profileAvatarRemoveDialogTitle,
       description: context.l10n.profileAvatarRemoveDialogMessage,
-      primaryLabel: context.l10n.profileAvatarActionRemove,
-      secondaryLabel: context.l10n.dismiss,
-      primaryValue: true,
-      secondaryValue: false,
-      primaryFirst: true,
+      tone: KezinOverlayTone.error,
+      primaryAction: KezinOverlayAction(
+        label: context.l10n.profileAvatarActionRemove,
+        value: true,
+        destructive: true,
+      ),
+      secondaryAction: KezinOverlayAction(
+        label: context.l10n.dismiss,
+        value: false,
+      ),
     );
     if (shouldRemove != true || !context.mounted) {
       return;
@@ -185,21 +190,27 @@ class UserProfileScreen extends StatelessWidget with UiFailureHandlerMixin {
     String avatarUrl,
     DateTime? avatarVersion,
   ) async {
-    await BaseDialog.show<void>(
+    // Until Mobile/ImageViewer exists (story 11b), the photo opens in the
+    // slot of a bottom sheet.
+    await KezinBottomSheet.show<void>(
       context,
-      body: switch (resolveMediaImage(
-        avatarUrl,
-        baseUrl: context.di<CoreAppConfig>().baseUrl,
-        version: avatarVersion,
-      )) {
-        // The photo itself, as large as the dialog allows.
-        final image? => Image(
-          image: image,
-          fit: BoxFit.contain,
-          semanticLabel: fullName,
-        ),
-        null => const SizedBox.shrink(),
-      },
+      useRootNavigator: true,
+      builder: (_) => KezinBottomSheet<void>(
+        showClose: true,
+        child: switch (resolveMediaImage(
+          avatarUrl,
+          baseUrl: context.di<CoreAppConfig>().baseUrl,
+          version: avatarVersion,
+        )) {
+          // The photo itself, as large as the sheet allows.
+          final image? => Image(
+            image: image,
+            fit: BoxFit.contain,
+            semanticLabel: fullName,
+          ),
+          null => const SizedBox.shrink(),
+        },
+      ),
     );
   }
 }

@@ -16,8 +16,6 @@ class UserProfileEditForm extends StatelessWidget {
     required this.country,
     required this.fullNameController,
     required this.phoneNumberController,
-    required this.phoneFieldLayerLink,
-    required this.onDismissOverlay,
     required this.onFullNameChanged,
     required this.onPhoneNumberChanged,
     required this.onCountryCodeTap,
@@ -44,11 +42,11 @@ class UserProfileEditForm extends StatelessWidget {
   final KezinCountry? country;
   final TextEditingController fullNameController;
   final TextEditingController phoneNumberController;
-  final LayerLink phoneFieldLayerLink;
-  final VoidCallback onDismissOverlay;
   final ValueChanged<String> onFullNameChanged;
   final ValueChanged<String> onPhoneNumberChanged;
-  final VoidCallback onCountryCodeTap;
+
+  /// Opens the country choice anchored to the phone field's context.
+  final ValueChanged<BuildContext> onCountryCodeTap;
   final VoidCallback onSavePressed;
   final VoidCallback? onRemoveAccountPressed;
   final VoidCallback? onVerifyPhonePressed;
@@ -71,7 +69,6 @@ class UserProfileEditForm extends StatelessWidget {
             behavior: HitTestBehavior.opaque,
             onTap: () {
               FocusScope.of(context).unfocus();
-              onDismissOverlay();
             },
             child: CustomScrollView(
               slivers: [
@@ -114,12 +111,12 @@ class UserProfileEditForm extends StatelessWidget {
                         onChanged: onFullNameChanged,
                       ),
                       const SizedBox(height: DesignSpacingTokens.md),
-                      CompositedTransformTarget(
-                        link: phoneFieldLayerLink,
-                        child: KezinPhoneField(
+                      Builder(
+                        builder: (fieldContext) => KezinPhoneField(
                           label: l10n.profileEditPhoneNumberLabel,
                           country: country ?? KezinCountry.fallback,
-                          onCountryPressed: onCountryCodeTap,
+                          onCountryPressed: () =>
+                              onCountryCodeTap(fieldContext),
                           controller: phoneNumberController,
                           textInputAction: TextInputAction.done,
                           errorText: mapPhoneNumberErrorText(

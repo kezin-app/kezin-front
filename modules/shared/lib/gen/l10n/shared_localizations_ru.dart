@@ -50,4 +50,7 @@ class SharedLocalizationsRu extends SharedLocalizations {
 
   @override
   String get errorUnknown => 'Что-то пошло не так. Попробуйте ещё раз.';
+
+  @override
+  String get failureTitle => 'Что-то пошло не так';
 }

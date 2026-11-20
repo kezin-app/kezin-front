@@ -50,4 +50,7 @@ class SharedLocalizationsEn extends SharedLocalizations {
 
   @override
   String get errorUnknown => 'Something went wrong. Try again.';
+
+  @override
+  String get failureTitle => 'Something went wrong';
 }

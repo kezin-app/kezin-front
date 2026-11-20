@@ -28,10 +28,9 @@ class UserProfileEditScreen extends StatefulWidget implements AutoRouteWrapper {
 
 class _UserProfileEditScreenState extends State<UserProfileEditScreen>
     with UiFailureHandlerMixin {
-  final phoneFieldLayerLink = LayerLink();
   final fullNameController = TextEditingController();
   final phoneNumberController = TextEditingController();
-  final countryCodeSelector = BaseCountryDialCodeSelectorOverlay();
+  final otpCodeController = TextEditingController();
   bool _profileInitialized = false;
 
   void _onCountryCodeSelected(KezinCountry value) {
@@ -42,9 +41,9 @@ class _UserProfileEditScreenState extends State<UserProfileEditScreen>
 
   @override
   void dispose() {
-    countryCodeSelector.close();
     fullNameController.dispose();
     phoneNumberController.dispose();
+    otpCodeController.dispose();
     super.dispose();
   }
 
@@ -85,11 +84,12 @@ class _UserProfileEditScreenState extends State<UserProfileEditScreen>
             fullNameController.text.isEmpty,
         fullNameController: fullNameController,
         phoneNumberController: phoneNumberController,
-        phoneFieldLayerLink: phoneFieldLayerLink,
-        onDismissOverlay: countryCodeSelector.hide,
         onFullNameChanged: _onFullNameChanged,
         onPhoneNumberChanged: _onPhoneNumberChanged,
-        onCountryCodeTap: _showCountryCodeOverlay,
+        onCountryCodeTap: (anchor) => _pickCountry(
+          anchor,
+          _countryFromPhoneNumber(editState.phoneNumber.value),
+        ),
         onSavePressed: _onSavePressed,
         onLogoutPressed: _onLogoutPressed,
         onRemoveAccountPressed: _onRemoveAccountPressed,
@@ -189,15 +189,19 @@ class _UserProfileEditScreenState extends State<UserProfileEditScreen>
   }
 
   Future<void> _onLogoutPressed() async {
-    final accepted = await BaseDialog.show<bool>(
+    final accepted = await KezinAlert.show<bool>(
       context,
       title: context.l10n.profileEditLogoutDialogTitle,
       description: context.l10n.profileEditLogoutDialogMessage,
-      primaryLabel: context.l10n.profileEditLogout,
-      secondaryLabel: context.l10n.dismiss,
-      primaryValue: true,
-      secondaryValue: false,
-      primaryFirst: true,
+      tone: KezinOverlayTone.warning,
+      primaryAction: KezinOverlayAction(
+        label: context.l10n.profileEditLogout,
+        value: true,
+      ),
+      secondaryAction: KezinOverlayAction(
+        label: context.l10n.dismiss,
+        value: false,
+      ),
     );
     if ((accepted ?? false) && mounted) {
       context.read<CoreNavigationBloc>().add(
@@ -207,15 +211,20 @@ class _UserProfileEditScreenState extends State<UserProfileEditScreen>
   }
 
   Future<void> _onRemoveAccountPressed() async {
-    final accepted = await BaseDialog.show<bool>(
+    final accepted = await KezinAlert.show<bool>(
       context,
       title: context.l10n.profileEditRemoveAccountDialogTitle,
       description: context.l10n.profileEditRemoveAccountDialogMessage,
-      primaryLabel: context.l10n.profileEditRemoveAccount,
-      secondaryLabel: context.l10n.dismiss,
-      primaryValue: true,
-      secondaryValue: false,
-      primaryFirst: true,
+      tone: KezinOverlayTone.error,
+      primaryAction: KezinOverlayAction(
+        label: context.l10n.profileEditRemoveAccount,
+        value: true,
+        destructive: true,
+      ),
+      secondaryAction: KezinOverlayAction(
+        label: context.l10n.dismiss,
+        value: false,
+      ),
     );
     if ((accepted ?? false) && mounted) {
       context.read<UserProfileBloc>().add(
@@ -225,30 +234,35 @@ class _UserProfileEditScreenState extends State<UserProfileEditScreen>
   }
 
   Future<bool?> _showDiscardChangesDialog() {
-    return BaseDialog.show<bool>(
+    return KezinAlert.show<bool>(
       context,
       title: context.l10n.profileEditDiscardChangesTitle,
       description: context.l10n.profileEditDiscardChangesMessage,
-      primaryLabel: context.l10n.profileEditDiscardChanges,
-      secondaryLabel: context.l10n.dismiss,
-      primaryValue: true,
-      secondaryValue: false,
-      primaryFirst: true,
+      tone: KezinOverlayTone.error,
+      primaryAction: KezinOverlayAction(
+        label: context.l10n.profileEditDiscardChanges,
+        value: true,
+        destructive: true,
+      ),
+      secondaryAction: KezinOverlayAction(
+        label: context.l10n.dismiss,
+        value: false,
+      ),
     );
   }
 
-  void _showCountryCodeOverlay() {
-    if (countryCodeSelector.isVisible) {
-      countryCodeSelector.hide();
-      return;
-    }
-
-    countryCodeSelector.show(
-      context: context,
-      layerLink: phoneFieldLayerLink,
-      dialCodes: _countryOptions,
-      onSelected: _onCountryCodeSelected,
+  Future<void> _pickCountry(BuildContext anchor, KezinCountry selected) async {
+    final country = await KezinBottomSheet.show<KezinCountry>(
+      anchor,
+      builder: (sheetContext) => KezinBottomSheet<KezinCountry>(
+        child: KezinCountryList(
+          selected: selected,
+          countries: _countryOptions,
+          onSelected: (value) => Navigator.pop(sheetContext, value),
+        ),
+      ),
     );
+    if (country != null && mounted) _onCountryCodeSelected(country);
   }
 
   Future<void> _onVerifyPhonePressed(UserProfileEditState editState) async {
@@ -265,28 +279,20 @@ class _UserProfileEditScreenState extends State<UserProfileEditScreen>
   }
 
   Future<bool?> _showVerifyPhoneBottomSheet(UserPhoneNumber phoneNumber) {
-    return BaseBottomSheet.show<bool?>(
-      routeName: 'phone_verification_request',
-      title: context.l10n.profileEditPhoneVerificationRequestTitle,
-      context: context,
-      actions: [
-        KezinButton(
-          type: KezinButtonType.outlined,
-          onPressed: () => Navigator.pop<bool>(context, false),
-          label: context.l10n.dismiss,
+    return KezinBottomSheet.show<bool>(
+      context,
+      builder: (context) => KezinBottomSheet<bool>(
+        title: context.l10n.profileEditPhoneVerificationRequestTitle,
+        content: context.l10n.profileEditPhoneVerificationRequestMessage(
+          phoneNumber.displayValue,
         ),
-        KezinButton(
-          onPressed: () => Navigator.pop<bool>(context, true),
+        primaryAction: KezinOverlayAction(
           label: context.l10n.profileEditPhoneVerificationSendCode,
-          trailingIcon: KezinIcons.arrowForward,
+          value: true,
         ),
-      ],
-      builder: (context) => Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Text(
-          context.l10n.profileEditPhoneVerificationRequestMessage(
-            phoneNumber.displayValue,
-          ),
+        secondaryAction: KezinOverlayAction(
+          label: context.l10n.dismiss,
+          value: false,
         ),
       ),
     );
@@ -296,27 +302,52 @@ class _UserProfileEditScreenState extends State<UserProfileEditScreen>
     UserProfileEditBloc bloc,
     UserPhoneNumber phoneNumber,
   ) {
-    return BaseBottomSheet.show(
-      context: context,
-      title: context.l10n.profileEditOtpBottomSheetTitle,
+    otpCodeController.clear();
+    void submit(String code) =>
+        bloc.add(UserProfileEditEvent.otpSubmitted(code));
+    return KezinBottomSheet.show<void>(
+      context,
       builder: (context) => BlocProvider.value(
         value: bloc,
-        child: BlocBuilder<UserProfileEditBloc, UserProfileEditState>(
-          builder: (context, state) => BaseOtpVerificationBottomSheet(
-            errorText: state.otpInvalid
-                ? context.l10n.profileEditInvalidOtpMessage
-                : null,
-            loading: state.otpStatus.isLoading,
-            buttonLabel: context.l10n.profileEditVerifyNow,
-            otpLength: state.otpLength,
-            onOtpSubmitted: (otpCode) {
-              context.read<UserProfileEditBloc>().add(
-                UserProfileEditEvent.otpSubmitted(otpCode),
-              );
-            },
-            description: context.l10n.profileEditOtpBottomSheetDescription(
-              phoneNumber.displayValue,
-            ),
+        child: BlocListener<UserProfileEditBloc, UserProfileEditState>(
+          // Verified: the overlay has done its job.
+          listenWhen: (previous, current) =>
+              previous.otpStatus != current.otpStatus &&
+              current.otpStatus.isSuccess,
+          listener: (context, _) => Navigator.of(context).pop(),
+          child: BlocBuilder<UserProfileEditBloc, UserProfileEditState>(
+            builder: (context, state) =>
+                ValueListenableBuilder<TextEditingValue>(
+                  valueListenable: otpCodeController,
+                  builder: (context, code, _) => KezinBottomSheet<void>(
+                    title: context.l10n.profileEditOtpBottomSheetTitle,
+                    content: context.l10n.profileEditOtpBottomSheetDescription(
+                      phoneNumber.displayValue,
+                    ),
+                    primaryAction: KezinOverlayAction(
+                      label: context.l10n.profileEditVerifyNow,
+                      closes: false,
+                      // Verify only a complete code.
+                      enabled: code.text.length == state.otpLength,
+                      loading: state.otpStatus.isLoading,
+                      onPressed: () => submit(code.text),
+                    ),
+                    child: KezinOtpInput(
+                      controller: otpCodeController,
+                      length: state.otpLength,
+                      autofocus: true,
+                      loading: state.otpStatus.isLoading,
+                      errorText: state.otpInvalid
+                          ? context.l10n.profileEditInvalidOtpMessage
+                          : null,
+                      // A complete code or the keyboard's done submits it.
+                      onCompleted: submit,
+                      onSubmitted: (code) {
+                        if (code.length == state.otpLength) submit(code);
+                      },
+                    ),
+                  ),
+                ),
           ),
         ),
       ),

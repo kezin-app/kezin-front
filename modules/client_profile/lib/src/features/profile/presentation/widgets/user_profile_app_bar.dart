@@ -83,34 +83,34 @@ class UserProfileAppBar extends StatelessWidget {
   bool get _hasAvatarActions =>
       onViewAvatar != null || onChangeAvatar != null || onRemoveAvatar != null;
 
-  Future<void> _showAvatarOptions(BuildContext context) async {
-    final items = [
-      if (onViewAvatar != null)
-        BottomSheetListItem(
-          labelText: context.l10n.profileAvatarActionView,
-          onTap: onViewAvatar,
-          leading: const Icon(Icons.visibility),
-        ),
-      if (onChangeAvatar != null)
-        BottomSheetListItem(
-          labelText: context.l10n.profileAvatarActionChange,
-          onTap: onChangeAvatar,
-          leading: const Icon(Icons.edit),
-        ),
-      if (onRemoveAvatar != null)
-        BottomSheetListItem(
-          labelText: context.l10n.profileAvatarActionRemove,
-          onTap: onRemoveAvatar,
-          leading: const Icon(Icons.delete),
-        ),
-    ];
-
-    await BaseBottomSheet.showList(
-      rootNavigator: true,
-      routeName: 'avatar_options_bottom_sheet',
-      context: context,
-      divider: const SizedBox.shrink(),
-      items: items,
+  Future<void> _showAvatarOptions(BuildContext context) {
+    final onViewAvatar = this.onViewAvatar;
+    final onChangeAvatar = this.onChangeAvatar;
+    final onRemoveAvatar = this.onRemoveAvatar;
+    return KezinMenu.show(
+      context,
+      useRootNavigator: true,
+      items: [
+        if (onViewAvatar != null)
+          KezinMenuItem(
+            label: context.l10n.profileAvatarActionView,
+            icon: KezinIcons.visibility,
+            onSelected: onViewAvatar,
+          ),
+        if (onChangeAvatar != null)
+          KezinMenuItem(
+            label: context.l10n.profileAvatarActionChange,
+            icon: KezinIcons.pencil,
+            onSelected: onChangeAvatar,
+          ),
+        if (onRemoveAvatar != null)
+          KezinMenuItem(
+            label: context.l10n.profileAvatarActionRemove,
+            icon: KezinIcons.trash,
+            destructive: true,
+            onSelected: onRemoveAvatar,
+          ),
+      ],
     );
   }
 }

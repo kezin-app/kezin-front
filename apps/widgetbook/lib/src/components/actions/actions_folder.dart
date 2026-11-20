@@ -83,14 +83,16 @@ abstract final class ActionsFolder {
     ],
   );
 
+  /// Sample rows of the SplitButton menu (catalogue content).
+  static const List<(String, KezinIcons)> splitMenuItems = [
+    ('Сохранить как черновик', KezinIcons.pencil),
+    ('Запланировать', KezinIcons.clock),
+  ];
+
   static WidgetbookComponent _splitButton() => WidgetbookComponent(
     name: 'SplitButton',
     useCases: [
-      for (final (variant, loading, menuOpen) in [
-        ('Idle', false, false),
-        ('Loading', true, false),
-        ('Menu open', false, true),
-      ])
+      for (final (variant, loading) in [('Idle', false), ('Loading', true)])
         WidgetbookUseCase(
           name: variant,
           builder: (context) => ActionStage(
@@ -99,9 +101,11 @@ abstract final class ActionsFolder {
               label: ActionKnobs.label(context),
               menuSemanticLabel: ActionKnobs.menuSemanticLabel(context),
               loading: loading,
-              menuOpen: menuOpen,
               onPressed: ActionKnobs.onPressed(context),
-              onMenuPressed: ActionKnobs.onPressed(context),
+              menuItems: [
+                for (final (label, icon) in splitMenuItems)
+                  KezinMenuItem(label: label, icon: icon, onSelected: () {}),
+              ],
             ),
           ),
         ),

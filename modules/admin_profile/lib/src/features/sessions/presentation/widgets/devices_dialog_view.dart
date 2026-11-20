@@ -181,26 +181,32 @@ class _DevicesDialogViewState extends State<DevicesDialogView>
   }
 
   Future<void> _confirmRevokeSession(BuildContext context, String sessionId) =>
-      BaseDialog.show<void>(
+      KezinAlert.show<void>(
         context,
         title: context.l10n.revokeSessionDialogTitle,
         description: context.l10n.revokeSessionDialogMessage,
-        primaryLabel: context.l10n.revokeSession,
-        secondaryLabel: context.l10n.dismiss,
-        onPrimary: () =>
-            _bloc.add(SessionsEvent.sessionRevokeRequested(sessionId)),
-        primaryFirst: true,
+        tone: KezinOverlayTone.error,
+        primaryAction: KezinOverlayAction(
+          label: context.l10n.revokeSession,
+          destructive: true,
+          onPressed: () =>
+              _bloc.add(SessionsEvent.sessionRevokeRequested(sessionId)),
+        ),
+        secondaryAction: KezinOverlayAction(label: context.l10n.dismiss),
       );
 
   Future<void> _confirmRevokeAllSessions(BuildContext context) =>
-      BaseDialog.show<void>(
+      KezinAlert.show<void>(
         context,
         title: context.l10n.revokeAllSessionsDialogTitle,
         description: context.l10n.revokeAllSessionsDialogMessage,
-        primaryLabel: context.l10n.revokeAllSessions,
-        secondaryLabel: context.l10n.dismiss,
-        onPrimary: () => _bloc.add(const SessionsEvent.revokeAllRequested()),
-        primaryFirst: true,
+        tone: KezinOverlayTone.error,
+        primaryAction: KezinOverlayAction(
+          label: context.l10n.revokeAllSessions,
+          destructive: true,
+          onPressed: () => _bloc.add(const SessionsEvent.revokeAllRequested()),
+        ),
+        secondaryAction: KezinOverlayAction(label: context.l10n.dismiss),
       );
 
   String _sessionTitle(UserSession session) {
