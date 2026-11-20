@@ -75,7 +75,7 @@ class _AppState extends State<App> {
                   final appConfig = context.di<CoreAppConfig>();
                   return AdminDebugOverlay(
                     environment: appConfig.environment,
-                    bannerColor: context.designColors.primary,
+                    bannerColor: context.kezinColors.primary,
                     showTalkerDock: _showTalkerDock,
                     onOpenTalker: () => _openTalker(context),
                     child: child ?? const SizedBox.shrink(),

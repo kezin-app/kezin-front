@@ -80,5 +80,7 @@
   "paginationPage": "{page}-бет",
   "pageLayoutSkipToContent": "Негізгі мазмұнға өту",
   "splitPaneResize": "Панельдердің өлшемін өзгерту",
-  "resizablePanelResize": "Енін өзгерту: {title}"
+  "resizablePanelResize": "Енін өзгерту: {title}",
+  "navigationRailMenu": "Мәзірді ашу",
+  "navigationLabel": "Навигация"
 }

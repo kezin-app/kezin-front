@@ -76,7 +76,7 @@ class _AppState extends State<App> {
                 builder: (context, child) => DebugOverlay(
                   showTalkerDock: _showTalkerDock,
                   onOpenTalker: () => _openTalker(context),
-                  bannerColor: context.designColors.primary,
+                  bannerColor: context.kezinColors.primary,
                   environment: context.di<CoreAppConfig>().environment,
                   child: child ?? const SizedBox.shrink(),
                 ),

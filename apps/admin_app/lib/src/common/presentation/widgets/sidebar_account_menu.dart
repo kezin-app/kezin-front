@@ -3,8 +3,18 @@ import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
+/// The account row in the sidebar footer: a `KezinNavigationItem` with the
+/// user's avatar and name (or e-mail, or «Аккаунт») that opens the account
+/// `KezinMenu` above it — titled with the name and e-mail — with edit
+/// profile, notifications, preferences, devices and log out (destructive,
+/// separated).
+///
+/// Icons: Logout and Devices have no Figma icon yet (deferred Figma
+/// request); log out uses `Arrow Forward` (leaving) and devices `Settings`,
+/// preferences `Visibility` (theme and language).
 class SidebarAccountMenu extends StatelessWidget {
   const SidebarAccountMenu({
+    required this.compact,
     required this.baseUrl,
     required this.onLogout,
     required this.onEditProfileTapped,
@@ -17,6 +27,8 @@ class SidebarAccountMenu extends StatelessWidget {
     this.userAvatarUrl,
   });
 
+  /// The sidebar is compact: the row shows its avatar only.
+  final bool compact;
   final String baseUrl;
   final VoidCallback onLogout;
   final VoidCallback onEditProfileTapped;
@@ -28,148 +40,72 @@ class SidebarAccountMenu extends StatelessWidget {
   final String? userAvatarUrl;
 
   @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, constraints) => MenuAnchor(
-      crossAxisUnconstrained: false,
-      style: MenuStyle(
-        alignment: AlignmentDirectional.topStart,
-        backgroundColor: WidgetStatePropertyAll(
-          context.designColors.surfaceContainer,
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final name = userFullName?.trim();
+    final email = userEmail?.trim();
+    final hasName = name != null && name.isNotEmpty;
+    final hasEmail = email != null && email.isNotEmpty;
+    final decode = mediaDecodeSize(context, KezinAvatarSize.small.dimension);
+    return KezinNavigationItem(
+      label: hasName
+          ? name
+          : hasEmail
+          ? email
+          : l10n.account,
+      icon: KezinIcons.person,
+      selectedIcon: KezinIcons.person,
+      selected: false,
+      showLabel: !compact,
+      leading: KezinAvatar(
+        size: KezinAvatarSize.small,
+        name: userFullName,
+        image: resolveMediaImage(
+          userAvatarUrl,
+          baseUrl: baseUrl,
+          maxWidth: decode,
+          maxHeight: decode,
         ),
-        elevation: const WidgetStatePropertyAll(0),
-        padding: const WidgetStatePropertyAll(EdgeInsets.zero),
-        fixedSize: WidgetStatePropertyAll(Size.fromWidth(constraints.maxWidth)),
-        side: WidgetStatePropertyAll(
-          BorderSide(color: context.designColors.outlineVariant),
-        ),
-        shape: const WidgetStatePropertyAll(
-          RoundedRectangleBorder(
-            borderRadius: BorderRadius.vertical(
-              top: Radius.circular(DesignRadiusTokens.md),
-            ),
-          ),
-        ),
+        excludeFromSemantics: true,
       ),
-      menuChildren: [
-        Padding(
-          padding: const EdgeInsets.all(DesignSpacingTokens.md),
-          child: Row(
-            children: [
-              KezinAvatar(
-                name: userFullName,
-                image: resolveMediaImage(
-                  userAvatarUrl,
-                  baseUrl: baseUrl,
-                  maxWidth: mediaDecodeSize(
-                    context,
-                    KezinAvatarSize.medium.dimension,
-                  ),
-                  maxHeight: mediaDecodeSize(
-                    context,
-                    KezinAvatarSize.medium.dimension,
-                  ),
-                ),
-                // The full name is shown next to it.
-                excludeFromSemantics: true,
-              ),
-              const SizedBox(width: DesignSpacingTokens.sm),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (userFullName case final fullName?)
-                      Text(
-                        fullName,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: context.designTextTheme.titleSmall,
-                      ),
-                    if (userEmail case final email?)
-                      Text(
-                        email,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: context.designTextTheme.bodySmall?.copyWith(
-                          color: context.designColors.onSurfaceVariant,
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            ],
+      onPressed: () => KezinMenu.show(
+        context,
+        title: hasName && hasEmail
+            ? l10n.accountMenuTitle(name, email)
+            : hasName
+            ? name
+            : email,
+        placement: KezinPopoverPlacement.top,
+        items: [
+          KezinMenuItem(
+            label: l10n.editProfile,
+            icon: KezinIcons.pencil,
+            onSelected: onEditProfileTapped,
           ),
-        ),
-        const Divider(height: 1),
-        MenuItemButton(
-          leadingIcon: const Icon(Icons.edit_outlined),
-          onPressed: onEditProfileTapped,
-          child: Text(context.l10n.editProfile),
-        ),
-        MenuItemButton(
-          leadingIcon: const Icon(Icons.notifications_outlined),
-          onPressed: onNotificationsTapped,
-          child: Text(context.l10n.notifications),
-        ),
-        MenuItemButton(
-          leadingIcon: const Icon(Icons.settings_outlined),
-          onPressed: onPreferencesTapped,
-          child: Text(context.l10n.preferences),
-        ),
-        MenuItemButton(
-          leadingIcon: const Icon(Icons.devices_outlined),
-          onPressed: onDevicesTapped,
-          child: Text(context.l10n.devices),
-        ),
-        const Divider(height: 1),
-        MenuItemButton(
-          leadingIcon: Icon(Icons.logout, color: context.designColors.error),
-          onPressed: onLogout,
-          child: Text(
-            context.l10n.logout,
-            style: TextStyle(color: context.designColors.error),
+          KezinMenuItem(
+            label: l10n.notifications,
+            icon: KezinIcons.bell,
+            onSelected: onNotificationsTapped,
           ),
-        ),
-      ],
-      builder: (context, controller, child) => Material(
-        color: context.designColors.surfaceContainer,
-        shape: RoundedRectangleBorder(
-          side: BorderSide(color: context.designColors.outlineVariant),
-          borderRadius: controller.isOpen
-              ? const BorderRadius.vertical(
-                  bottom: Radius.circular(DesignRadiusTokens.md),
-                )
-              : BorderRadius.circular(DesignRadiusTokens.md),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: ListTile(
-          onTap: controller.isOpen ? controller.close : controller.open,
-          trailing: Icon(
-            controller.isOpen ? Icons.arrow_drop_down : Icons.arrow_drop_up,
+          KezinMenuItem(
+            label: l10n.preferences,
+            icon: KezinIcons.visibility,
+            onSelected: onPreferencesTapped,
           ),
-          leading: KezinAvatar(
-            name: userFullName,
-            image: resolveMediaImage(
-              userAvatarUrl,
-              baseUrl: baseUrl,
-              maxWidth: mediaDecodeSize(
-                context,
-                KezinAvatarSize.medium.dimension,
-              ),
-              maxHeight: mediaDecodeSize(
-                context,
-                KezinAvatarSize.medium.dimension,
-              ),
-            ),
+          KezinMenuItem(
+            label: l10n.devices,
+            icon: KezinIcons.settings,
+            onSelected: onDevicesTapped,
           ),
-          title: Text(
-            userEmail ?? context.l10n.editProfile,
-            style: context.designTextTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w600,
-              color: context.designColors.onSurfaceVariant,
-            ),
+          KezinMenuItem(
+            label: l10n.logout,
+            icon: KezinIcons.arrowForward,
+            destructive: true,
+            separated: true,
+            onSelected: onLogout,
           ),
-        ),
+        ],
       ),
-    ),
-  );
+    );
+  }
 }

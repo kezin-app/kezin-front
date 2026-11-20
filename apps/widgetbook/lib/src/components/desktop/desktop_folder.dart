@@ -2,6 +2,7 @@ import 'package:design_system/design_system.dart';
 import 'package:kezin_widgetbook/src/components/actions/action_knobs.dart';
 import 'package:kezin_widgetbook/src/components/actions/action_stage.dart';
 import 'package:kezin_widgetbook/src/components/desktop/desktop_layout_use_cases.dart';
+import 'package:kezin_widgetbook/src/components/selection/selection_value_host.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -19,7 +20,23 @@ abstract final class DesktopFolder {
     'TableHeader',
     'Pagination',
     ...DesktopLayoutUseCases.families,
+    'NavigationRail',
   ];
+
+  /// Figma `Alignment` of `Desktop/NavigationRail`.
+  static const Map<String, KezinNavigationRailAlignment> railVariants = {
+    'Top': KezinNavigationRailAlignment.top,
+    'Center': KezinNavigationRailAlignment.center,
+  };
+  static const List<String> railLabels = ['Лента', 'Планы', 'Чаты', 'Профиль'];
+  static const List<(KezinIcons, KezinIcons)> railIcons = [
+    (KezinIcons.feedOutline, KezinIcons.feedFilled),
+    (KezinIcons.plansOutline, KezinIcons.plansFilled),
+    (KezinIcons.chatsOutline, KezinIcons.chatsFilled),
+    (KezinIcons.profileOutline, KezinIcons.profileFilled),
+  ];
+  static const String railFabLabel = 'Создать встречу';
+  static const String railBadgeLabel = 'Есть новое';
 
   /// Stage widths: Figma Table Regular and Compact, and 320.
   static const List<double> widths = [1152, 720, 320];
@@ -102,6 +119,68 @@ abstract final class DesktopFolder {
       _tableHeader(),
       _pagination(),
       ...DesktopLayoutUseCases.components(),
+      _navigationRail(),
+    ],
+  );
+
+  static WidgetbookComponent _navigationRail() => WidgetbookComponent(
+    name: 'NavigationRail',
+    useCases: [
+      for (final MapEntry(key: variant, value: alignment)
+          in railVariants.entries)
+        WidgetbookUseCase(
+          name: variant,
+          builder: (context) {
+            final menu = context.knobs.boolean(
+              // Widgetbook knob name. hardcoded-ui-text: allow
+              label: 'Show Menu',
+              initialValue: true,
+            );
+            final fab = context.knobs.boolean(
+              // Widgetbook knob name. hardcoded-ui-text: allow
+              label: 'Show FAB',
+              initialValue: true,
+            );
+            final fourth = context.knobs.boolean(
+              // Widgetbook knob name. hardcoded-ui-text: allow
+              label: 'Show Item 4',
+              initialValue: true,
+            );
+            return ActionStage(
+              width: width(context),
+              child: SizedBox(
+                height: 800,
+                child: SelectionValueHost<int>(
+                  initialValue: 0,
+                  builder: (context, value, onChanged) => KezinNavigationRail(
+                    destinations: [
+                      for (final (i, label)
+                          in railLabels.take(fourth ? 4 : 3).indexed)
+                        KezinNavigationDestination(
+                          label: label,
+                          icon: railIcons[i].$1,
+                          selectedIcon: railIcons[i].$2,
+                          badge: i == 2
+                              ? const KezinBadge.dot(
+                                  size: KezinBadgeSize.small,
+                                  tone: KezinBadgeTone.error,
+                                  semanticLabel: railBadgeLabel,
+                                )
+                              : null,
+                        ),
+                    ],
+                    selectedIndex: value < (fourth ? 4 : 3) ? value : 0,
+                    onSelected: onChanged,
+                    alignment: alignment,
+                    onMenuPressed: menu ? () {} : null,
+                    fabLabel: fab ? railFabLabel : null,
+                    onFabPressed: fab ? () {} : null,
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
     ],
   );
 

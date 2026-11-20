@@ -29,6 +29,7 @@ class KezinActionFrame extends StatefulWidget {
     this.padding = EdgeInsets.zero,
     this.busy = false,
     this.semanticLabel,
+    this.semanticHint,
     this.isLink = false,
     this.toggled,
     this.expanded,
@@ -62,6 +63,9 @@ class KezinActionFrame extends StatefulWidget {
   /// Accessible name when the content has no text, for example an icon.
   /// The tap and focus semantics of the action stay exposed.
   final String? semanticLabel;
+
+  /// What activating the action does, when the label does not say it.
+  final String? semanticHint;
 
   final bool isLink;
   final bool? toggled;
@@ -208,6 +212,7 @@ class _KezinActionFrameState extends State<KezinActionFrame> {
         selected: widget.selected,
         inMutuallyExclusiveGroup: widget.inMutuallyExclusiveGroup,
         label: label,
+        hint: widget.semanticHint,
         value: loading,
         child: DecoratedBox(
           decoration: ShapeDecoration(

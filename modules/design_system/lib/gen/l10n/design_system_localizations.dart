@@ -589,6 +589,18 @@ abstract class DesignSystemLocalizations {
   /// In en, this message translates to:
   /// **'Resize {title}'**
   String resizablePanelResize(String title);
+
+  /// Desktop/NavigationRail menu button (icon only): opens a drawer with the full section labels.
+  ///
+  /// In en, this message translates to:
+  /// **'Open menu'**
+  String get navigationRailMenu;
+
+  /// Default accessible name of a navigation group (Desktop/NavigationRail) when the caller gives none.
+  ///
+  /// In en, this message translates to:
+  /// **'Navigation'**
+  String get navigationLabel;
 }
 
 class _DesignSystemLocalizationsDelegate

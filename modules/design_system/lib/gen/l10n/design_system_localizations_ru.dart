@@ -305,4 +305,10 @@ class DesignSystemLocalizationsRu extends DesignSystemLocalizations {
   String resizablePanelResize(String title) {
     return 'Изменить ширину: $title';
   }
+
+  @override
+  String get navigationRailMenu => 'Открыть меню';
+
+  @override
+  String get navigationLabel => 'Навигация';
 }

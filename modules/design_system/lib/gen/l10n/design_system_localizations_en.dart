@@ -304,4 +304,10 @@ class DesignSystemLocalizationsEn extends DesignSystemLocalizations {
   String resizablePanelResize(String title) {
     return 'Resize $title';
   }
+
+  @override
+  String get navigationRailMenu => 'Open menu';
+
+  @override
+  String get navigationLabel => 'Navigation';
 }

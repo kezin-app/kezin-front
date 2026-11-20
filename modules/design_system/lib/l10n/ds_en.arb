@@ -457,5 +457,13 @@
         "type": "String"
       }
     }
+  },
+  "navigationRailMenu": "Open menu",
+  "@navigationRailMenu": {
+    "description": "Desktop/NavigationRail menu button (icon only): opens a drawer with the full section labels."
+  },
+  "navigationLabel": "Navigation",
+  "@navigationLabel": {
+    "description": "Default accessible name of a navigation group (Desktop/NavigationRail) when the caller gives none."
   }
 }

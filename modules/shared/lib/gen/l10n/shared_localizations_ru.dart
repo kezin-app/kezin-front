@@ -53,4 +53,19 @@ class SharedLocalizationsRu extends SharedLocalizations {
 
   @override
   String get failureTitle => 'Что-то пошло не так';
+
+  @override
+  String get shellMainNavigation => 'Основная навигация';
+
+  @override
+  String get shellWordmark => 'kezin';
+
+  @override
+  String get shellSidebarCollapse => 'Свернуть меню';
+
+  @override
+  String get shellSidebarExpand => 'Развернуть меню';
+
+  @override
+  String get shellCityHint => 'Выбрать город';
 }

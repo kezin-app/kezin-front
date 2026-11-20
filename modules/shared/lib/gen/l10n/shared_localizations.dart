@@ -178,6 +178,36 @@ abstract class SharedLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong'**
   String get failureTitle;
+
+  /// Accessible name of the main navigation (Product/Mobile/BottomNavigation).
+  ///
+  /// In en, this message translates to:
+  /// **'Main navigation'**
+  String get shellMainNavigation;
+
+  /// Kezin wordmark in Product/Mobile/Header; the brand name, the same in every language.
+  ///
+  /// In en, this message translates to:
+  /// **'kezin'**
+  String get shellWordmark;
+
+  /// Product/Desktop/Sidebar icon button (Arrow Back) that switches to the compact layout.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse menu'**
+  String get shellSidebarCollapse;
+
+  /// Product/Desktop/Sidebar icon button (Arrow Forward) that switches to the expanded layout.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand menu'**
+  String get shellSidebarExpand;
+
+  /// Accessibility hint of the tappable city in Product/Mobile/Header: what activating it does.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose city'**
+  String get shellCityHint;
 }
 
 class _SharedLocalizationsDelegate

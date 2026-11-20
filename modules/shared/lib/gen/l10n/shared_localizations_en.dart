@@ -53,4 +53,19 @@ class SharedLocalizationsEn extends SharedLocalizations {
 
   @override
   String get failureTitle => 'Something went wrong';
+
+  @override
+  String get shellMainNavigation => 'Main navigation';
+
+  @override
+  String get shellWordmark => 'kezin';
+
+  @override
+  String get shellSidebarCollapse => 'Collapse menu';
+
+  @override
+  String get shellSidebarExpand => 'Expand menu';
+
+  @override
+  String get shellCityHint => 'Choose city';
 }

@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "adminAppTitle": "Client App Admin",
+  "adminAppTitle": "Kezin Admin",
   "dashboard": "Dashboard",
   "users": "Users",
   "logout": "Log out",
@@ -21,5 +21,25 @@
   "adminAccessRequired": "Only administrators can sign in.",
   "sessionLoadFailureTitle": "Unable to load the admin session",
   "sessionLoadFailureMessage": "Check your connection and try again.",
-  "retry": "Try again"
+  "retry": "Try again",
+  "account": "Account",
+  "adminNavigation": "Admin sections",
+  "accountMenuTitle": "{name} · {email}",
+  "@account": {
+    "description": "Label of the sidebar account row when the user has neither a name nor an e-mail."
+  },
+  "@adminNavigation": {
+    "description": "Accessible name of the admin sidebar navigation."
+  },
+  "@accountMenuTitle": {
+    "description": "Title of the account menu: the user name and e-mail.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "email": {
+        "type": "String"
+      }
+    }
+  }
 }

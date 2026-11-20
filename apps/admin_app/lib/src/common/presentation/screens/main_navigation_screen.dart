@@ -1,7 +1,6 @@
 import 'package:admin_app/src/common/admin_app_localization_x.dart';
 import 'package:admin_app/src/common/config/router/admin_app_router.dart';
 import 'package:admin_app/src/common/presentation/widgets/sidebar.dart';
-import 'package:admin_app/src/common/presentation/widgets/sidebar_item.dart';
 import 'package:admin_preferences/admin_preferences.dart';
 import 'package:admin_profile/admin_profile.dart';
 import 'package:admin_users/admin_users.dart';
@@ -13,7 +12,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 @RoutePage()
-class MainNavigationScreen extends StatelessWidget implements AutoRouteWrapper {
+class MainNavigationScreen extends StatefulWidget implements AutoRouteWrapper {
   const MainNavigationScreen({super.key});
 
   @override
@@ -22,6 +21,21 @@ class MainNavigationScreen extends StatelessWidget implements AutoRouteWrapper {
         context.di<UserProfileBloc>()..add(const UserProfileEvent.started()),
     child: this,
   );
+
+  @override
+  State<MainNavigationScreen> createState() => _MainNavigationScreenState();
+}
+
+class _MainNavigationScreenState extends State<MainNavigationScreen> {
+  /// The layout the user chose with the sidebar toggle for this session
+  /// (not persisted); null follows the window width. Choosing the layout
+  /// the width would give returns to automatic.
+  bool? _collapsed;
+
+  void _setCollapsed(bool collapsed) {
+    final automatic = KezinSidebar.isCompact(context);
+    setState(() => _collapsed = collapsed == automatic ? null : collapsed);
+  }
 
   @override
   Widget build(BuildContext context) => AutoTabsRouter(
@@ -37,72 +51,58 @@ class MainNavigationScreen extends StatelessWidget implements AutoRouteWrapper {
 
       return Scaffold(
         body: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SizedBox(
-              width: 280,
-              child: Sidebar(
-                userEmail: userEmail,
-                userFullName: profile?.fullName,
-                userAvatarUrl: profile?.avatarUrl,
-                onEditProfileTapped: () => _showEditProfileDialog(context),
-                onNotificationsTapped: () => KezinDialog.show<void>(
-                  context,
-                  builder: (_) => KezinDialog<void>(
-                    title: context.l10n.notifications,
-                    length: KezinDialogLength.long,
-                    scrollable: false,
-                    child: const NotificationsDialogView(),
-                  ),
+            Sidebar(
+              userEmail: userEmail,
+              userFullName: profile?.fullName,
+              userAvatarUrl: profile?.avatarUrl,
+              collapsed: _collapsed,
+              onCollapsedChanged: _setCollapsed,
+              onEditProfileTapped: () => _showEditProfileDialog(context),
+              onNotificationsTapped: () => KezinDialog.show<void>(
+                context,
+                builder: (_) => KezinDialog<void>(
+                  title: context.l10n.notifications,
+                  length: KezinDialogLength.long,
+                  scrollable: false,
+                  child: const NotificationsDialogView(),
                 ),
-                onPreferencesTapped: () => KezinDialog.show<void>(
-                  context,
-                  builder: (_) => KezinDialog<void>(
-                    title: context.l10n.preferences,
-                    length: KezinDialogLength.long,
-                    scrollable: false,
-                    child: const PreferencesDialogView(),
-                  ),
-                ),
-                onDevicesTapped: () => KezinDialog.show<void>(
-                  context,
-                  builder: (_) => KezinDialog<void>(
-                    title: context.l10n.devices,
-                    length: KezinDialogLength.long,
-                    scrollable: false,
-                    child: const DevicesDialogView(),
-                  ),
-                ),
-                pages: [
-                  SidebarItem(
-                    name: context.l10n.dashboard,
-                    icon: const Icon(Icons.home_outlined),
-                    routePath: 'home',
-                  ),
-                  SidebarItem(
-                    name: context.l10n.users,
-                    icon: const Icon(Icons.people_outline),
-                    routePath: 'users',
-                  ),
-                ],
-                onPageChanged: (routePath) {
-                  final index = switch (routePath) {
-                    'home' => 0,
-                    'users' => 1,
-                    _ => null,
-                  };
-                  if (index != null) {
-                    tabsRouter.setActiveIndex(index);
-                  }
-                },
-                selectedRoutePath: switch (tabsRouter.activeIndex) {
-                  0 => 'home',
-                  1 => 'users',
-                  _ => null,
-                },
-                onLogout: () => _showLogoutDialog(context),
               ),
+              onPreferencesTapped: () => KezinDialog.show<void>(
+                context,
+                builder: (_) => KezinDialog<void>(
+                  title: context.l10n.preferences,
+                  length: KezinDialogLength.long,
+                  scrollable: false,
+                  child: const PreferencesDialogView(),
+                ),
+              ),
+              onDevicesTapped: () => KezinDialog.show<void>(
+                context,
+                builder: (_) => KezinDialog<void>(
+                  title: context.l10n.devices,
+                  length: KezinDialogLength.long,
+                  scrollable: false,
+                  child: const DevicesDialogView(),
+                ),
+              ),
+              destinations: [
+                KezinNavigationDestination(
+                  label: context.l10n.dashboard,
+                  icon: KezinIcons.feedOutline,
+                  selectedIcon: KezinIcons.feedFilled,
+                ),
+                KezinNavigationDestination(
+                  label: context.l10n.users,
+                  icon: KezinIcons.person,
+                  selectedIcon: KezinIcons.person,
+                ),
+              ],
+              selectedIndex: tabsRouter.activeIndex,
+              onSelected: tabsRouter.setActiveIndex,
+              onLogout: () => _showLogoutDialog(context),
             ),
-            VerticalDivider(width: 1, color: context.designColors.outline),
             Expanded(child: child),
           ],
         ),

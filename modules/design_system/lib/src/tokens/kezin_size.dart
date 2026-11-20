@@ -493,4 +493,45 @@ abstract final class KezinSize {
   /// `Desktop/ResizablePanel` Figma width: the initial width of a
   /// resizable panel and the width used where the width is unbounded.
   static const double resizablePanelDefaultWidth = 480;
+
+  /// `Product/Mobile/BottomNavigation` frame height with the raised ⊕.
+  static const double bottomNavigationHeight = 108;
+
+  /// Height of the bar of `Product/Mobile/BottomNavigation` (without the
+  /// bump); its corners are Corner/ExtraLarge.
+  static const double bottomNavigationBarHeight = 80;
+
+  /// Smallest and largest width of `Product/Mobile/BottomNavigation`.
+  static const double bottomNavigationMinWidth = 288;
+  static const double bottomNavigationMaxWidth = 480;
+
+  /// Width of the bump of `Product/Mobile/BottomNavigation` (Figma vector).
+  static const double bottomNavigationBumpWidth = 136;
+
+  /// Height of the row of destinations of `Product/Mobile/BottomNavigation`.
+  static const double bottomNavigationItemsHeight = 64;
+
+  /// Width kept free for ⊕ between the destinations.
+  static const double bottomNavigationCreateSlot = 72;
+
+  /// Diameter of the raised ⊕ of `Product/Mobile/BottomNavigation`.
+  static const double bottomNavigationCreateButton = 64;
+
+  /// `Add` glyph inside the raised ⊕.
+  static const double bottomNavigationCreateIcon = 28;
+
+  /// Top of the raised ⊕ in the 108 high frame.
+  static const double bottomNavigationCreateTop = 4;
+
+  /// Top of the ⊕ label in the 108 high frame.
+  static const double bottomNavigationCreateLabelTop = 78;
+
+  /// `Product/Desktop/Sidebar` `Layout=Expanded` width.
+  static const double sidebarExpandedWidth = 264;
+
+  /// `Product/Desktop/Sidebar` `Layout=Compact` width.
+  static const double sidebarCompactWidth = 88;
+
+  /// `MapPin` glyph of the city in `Product/Mobile/Header`.
+  static const double headerCityIcon = 20;
 }

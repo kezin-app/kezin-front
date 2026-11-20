@@ -12,5 +12,10 @@
   "errorGetAppInfo": "Қолданба туралы ақпаратты жүктеу мүмкін болмады.",
   "errorGetDeviceInfo": "Құрылғы туралы ақпаратты жүктеу мүмкін болмады.",
   "errorUnknown": "Бірдеңе дұрыс болмады. Қайталап көріңіз.",
-  "failureTitle": "Бірдеңе дұрыс болмады"
+  "failureTitle": "Бірдеңе дұрыс болмады",
+  "shellMainNavigation": "Негізгі навигация",
+  "shellWordmark": "kezin",
+  "shellSidebarCollapse": "Мәзірді жию",
+  "shellSidebarExpand": "Мәзірді жаю",
+  "shellCityHint": "Қаланы таңдау"
 }

@@ -32,8 +32,10 @@ Future<void> _pumpAndHandle(WidgetTester tester, FailureType? type) async {
       supportedLocales: SharedLocalizations.supportedLocales,
       home: Scaffold(
         body: Builder(
-          builder: (context) => TextButton(
-            onPressed: () => _Handler().handleFailure(_failure(type), context),
+          // A plain detector: a Material button's ink-sparkle shader is not
+          // bundled when the tests run from the workspace root.
+          builder: (context) => GestureDetector(
+            onTap: () => _Handler().handleFailure(_failure(type), context),
             child: const Text('fail'),
           ),
         ),

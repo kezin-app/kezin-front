@@ -1,6 +1,6 @@
 {
   "@@locale": "ru",
-  "adminAppTitle": "Client App Admin",
+  "adminAppTitle": "Kezin Админ",
   "dashboard": "Главная",
   "users": "Пользователи",
   "logout": "Выйти",
@@ -21,5 +21,8 @@
   "adminAccessRequired": "Войти могут только администраторы.",
   "sessionLoadFailureTitle": "Не удалось загрузить сессию администратора",
   "sessionLoadFailureMessage": "Проверьте подключение и повторите попытку.",
-  "retry": "Повторить"
+  "retry": "Повторить",
+  "account": "Аккаунт",
+  "adminNavigation": "Разделы админки",
+  "accountMenuTitle": "{name} · {email}"
 }

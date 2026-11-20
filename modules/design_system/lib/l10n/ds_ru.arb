@@ -80,5 +80,7 @@
   "paginationPage": "Страница {page}",
   "pageLayoutSkipToContent": "Перейти к основному содержимому",
   "splitPaneResize": "Изменить размер панелей",
-  "resizablePanelResize": "Изменить ширину: {title}"
+  "resizablePanelResize": "Изменить ширину: {title}",
+  "navigationRailMenu": "Открыть меню",
+  "navigationLabel": "Навигация"
 }

@@ -10,6 +10,7 @@ import 'package:kezin_widgetbook/src/components/overlays/overlays_folder.dart';
 import 'package:kezin_widgetbook/src/components/scaffolds/scaffolds_folder.dart';
 import 'package:kezin_widgetbook/src/components/search/search_folder.dart';
 import 'package:kezin_widgetbook/src/components/selection/selection_folder.dart';
+import 'package:kezin_widgetbook/src/components/shell/shell_folder.dart';
 import 'package:kezin_widgetbook/src/foundations/elevation_page.dart';
 import 'package:kezin_widgetbook/src/foundations/icons_page.dart';
 import 'package:kezin_widgetbook/src/foundations/palette_page.dart';
@@ -17,6 +18,7 @@ import 'package:kezin_widgetbook/src/foundations/shape_page.dart';
 import 'package:kezin_widgetbook/src/foundations/spacing_page.dart';
 import 'package:kezin_widgetbook/src/foundations/type_scale_page.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/shared.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 /// The Kezin design system catalogue.
@@ -80,6 +82,7 @@ class KezinWidgetbook extends StatelessWidget {
         ContainersFolder.folder(),
         FeedbackFolder.folder(),
         OverlaysFolder.folder(),
+        ShellFolder.folder(),
       ],
     ),
   ];
@@ -106,8 +109,13 @@ class _CatalogueApp extends StatelessWidget {
     localizationsDelegates: const [
       ...GlobalMaterialLocalizations.delegates,
       DesignSystemLocalizations.delegate,
+      SharedLocalizations.delegate,
     ],
-    supportedLocales: DesignSystemLocalizations.supportedLocales,
+    // The locales of both catalogued packages.
+    supportedLocales: {
+      ...DesignSystemLocalizations.supportedLocales,
+      ...SharedLocalizations.supportedLocales,
+    }.toList(),
     home: child,
   );
 }

@@ -22,12 +22,21 @@ import 'package:material_ui/material_ui.dart';
 /// carries critical information: [child] keeps its own accessible name
 /// and [message] is added to it as the tooltip of its semantics.
 class KezinTooltip extends StatefulWidget {
-  const KezinTooltip({required this.message, required this.child, super.key});
+  const KezinTooltip({
+    required this.message,
+    required this.child,
+    this.excludeFromSemantics = false,
+    super.key,
+  });
 
   /// Figma `Text`. An empty message shows nothing.
   final String message;
 
   final Widget child;
+
+  /// Leaves [message] out of the semantics, for a [child] whose accessible
+  /// name already says the same (an icon-only navigation item).
+  final bool excludeFromSemantics;
 
   @override
   State<KezinTooltip> createState() => _KezinTooltipState();
@@ -149,7 +158,9 @@ class _KezinTooltipState extends State<KezinTooltip> {
           behavior: HitTestBehavior.translucent,
           excludeFromSemantics: true,
           onLongPress: _onLongPress,
-          child: Semantics(tooltip: widget.message, child: widget.child),
+          child: widget.excludeFromSemantics
+              ? widget.child
+              : Semantics(tooltip: widget.message, child: widget.child),
         ),
       ),
     ),

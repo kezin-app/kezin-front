@@ -54,4 +54,19 @@ class SharedLocalizationsKk extends SharedLocalizations {
 
   @override
   String get failureTitle => 'Бірдеңе дұрыс болмады';
+
+  @override
+  String get shellMainNavigation => 'Негізгі навигация';
+
+  @override
+  String get shellWordmark => 'kezin';
+
+  @override
+  String get shellSidebarCollapse => 'Мәзірді жию';
+
+  @override
+  String get shellSidebarExpand => 'Мәзірді жаю';
+
+  @override
+  String get shellCityHint => 'Қаланы таңдау';
 }

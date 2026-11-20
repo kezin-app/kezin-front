@@ -302,4 +302,10 @@ class DesignSystemLocalizationsKk extends DesignSystemLocalizations {
   String resizablePanelResize(String title) {
     return 'Енін өзгерту: $title';
   }
+
+  @override
+  String get navigationRailMenu => 'Мәзірді ашу';
+
+  @override
+  String get navigationLabel => 'Навигация';
 }

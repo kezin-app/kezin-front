@@ -107,7 +107,7 @@ abstract class AdminAppLocalizations {
   /// No description provided for @adminAppTitle.
   ///
   /// In en, this message translates to:
-  /// **'Client App Admin'**
+  /// **'Kezin Admin'**
   String get adminAppTitle;
 
   /// No description provided for @dashboard.
@@ -235,6 +235,24 @@ abstract class AdminAppLocalizations {
   /// In en, this message translates to:
   /// **'Try again'**
   String get retry;
+
+  /// Label of the sidebar account row when the user has neither a name nor an e-mail.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get account;
+
+  /// Accessible name of the admin sidebar navigation.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin sections'**
+  String get adminNavigation;
+
+  /// Title of the account menu: the user name and e-mail.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {email}'**
+  String accountMenuTitle(String name, String email);
 }
 
 class _AdminAppLocalizationsDelegate

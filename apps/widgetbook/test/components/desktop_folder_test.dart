@@ -28,6 +28,7 @@ void main() {
     'PageLayout' => KezinPageLayout,
     'SplitPane' => KezinSplitPane,
     'ResizablePanel' => KezinResizablePanel,
+    'NavigationRail' => KezinNavigationRail,
     _ => KezinDesktopPagination,
   };
 
@@ -55,6 +56,26 @@ void main() {
     expect(useCases['Table'], DesktopFolder.tableVariants.keys);
     expect(useCases['TableHeader'], DesktopFolder.headerVariants);
     expect(useCases['Pagination'], DesktopFolder.paginationVariants.keys);
+    expect(useCases['NavigationRail'], DesktopFolder.railVariants.keys);
+  });
+
+  testWidgets('rail variants map to Alignment and react to taps', (
+    tester,
+  ) async {
+    for (final MapEntry(key: name, value: alignment)
+        in DesktopFolder.railVariants.entries) {
+      await pumpCatalogue(tester, '/?path=${path('NavigationRail', name)}');
+      final rail = first<KezinNavigationRail>(tester);
+      expect(rail.alignment, alignment, reason: name);
+      expect(rail.destinations, hasLength(4), reason: name);
+      expect(rail.fabLabel, DesktopFolder.railFabLabel, reason: name);
+      expect(rail.onMenuPressed, isNotNull, reason: name);
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
+    await pumpCatalogue(tester, '/?path=${path('NavigationRail', 'Top')}');
+    await tester.tap(find.text('Профиль'));
+    await tester.pump();
+    expect(first<KezinNavigationRail>(tester).selectedIndex, 3);
   });
 
   test('range and page count follow the page size', () {

@@ -15,5 +15,25 @@
   "failureTitle": "Something went wrong",
   "@failureTitle": {
     "description": "Title of the failure alert and the full-screen failure page; the failure message is shown under it."
+  },
+  "shellMainNavigation": "Main navigation",
+  "@shellMainNavigation": {
+    "description": "Accessible name of the main navigation (Product/Mobile/BottomNavigation)."
+  },
+  "shellWordmark": "kezin",
+  "@shellWordmark": {
+    "description": "Kezin wordmark in Product/Mobile/Header; the brand name, the same in every language."
+  },
+  "shellSidebarCollapse": "Collapse menu",
+  "@shellSidebarCollapse": {
+    "description": "Product/Desktop/Sidebar icon button (Arrow Back) that switches to the compact layout."
+  },
+  "shellSidebarExpand": "Expand menu",
+  "@shellSidebarExpand": {
+    "description": "Product/Desktop/Sidebar icon button (Arrow Forward) that switches to the expanded layout."
+  },
+  "shellCityHint": "Choose city",
+  "@shellCityHint": {
+    "description": "Accessibility hint of the tappable city in Product/Mobile/Header: what activating it does."
   }
 }

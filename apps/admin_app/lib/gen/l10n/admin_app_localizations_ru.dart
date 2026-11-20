@@ -12,7 +12,7 @@ class AdminAppLocalizationsRu extends AdminAppLocalizations {
   AdminAppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
-  String get adminAppTitle => 'Client App Admin';
+  String get adminAppTitle => 'Kezin Админ';
 
   @override
   String get dashboard => 'Главная';
@@ -79,4 +79,15 @@ class AdminAppLocalizationsRu extends AdminAppLocalizations {
 
   @override
   String get retry => 'Повторить';
+
+  @override
+  String get account => 'Аккаунт';
+
+  @override
+  String get adminNavigation => 'Разделы админки';
+
+  @override
+  String accountMenuTitle(String name, String email) {
+    return '$name · $email';
+  }
 }

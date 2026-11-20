@@ -1,6 +1,6 @@
 {
   "@@locale": "kk",
-  "adminAppTitle": "Client App Admin",
+  "adminAppTitle": "Kezin Әкімші",
   "dashboard": "Басты бет",
   "users": "Пайдаланушылар",
   "logout": "Шығу",
@@ -21,5 +21,8 @@
   "adminAccessRequired": "Тек әкімшілер кіре алады.",
   "sessionLoadFailureTitle": "Әкімші сессиясын жүктеу мүмкін болмады",
   "sessionLoadFailureMessage": "Қосылымды тексеріп, әрекетті қайталаңыз.",
-  "retry": "Қайталау"
+  "retry": "Қайталау",
+  "account": "Аккаунт",
+  "adminNavigation": "Әкімші бөлімдері",
+  "accountMenuTitle": "{name} · {email}"
 }

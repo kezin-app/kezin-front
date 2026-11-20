@@ -6,6 +6,7 @@ import 'package:design_system/src/extensions/build_context_kezin_x.dart';
 import 'package:design_system/src/icons/kezin_icon.dart';
 import 'package:design_system/src/icons/kezin_icons.dart';
 import 'package:design_system/src/navigation/internal/kezin_vertical_navigation_item.dart';
+import 'package:design_system/src/overlays/kezin_tooltip.dart';
 import 'package:design_system/src/tokens/kezin_shape.dart';
 import 'package:design_system/src/tokens/kezin_size.dart';
 import 'package:design_system/src/tokens/kezin_spacing.dart';
@@ -33,6 +34,11 @@ enum KezinNavigationItemLayout {
 /// least 80 wide) is the hit area. [onPressed] null is
 /// `Availability=Disabled`. Screen readers get a button with the selected
 /// state; the badge's meaning joins the label.
+///
+/// A horizontal item with [showLabel] false is the icon-only item of the
+/// compact `Product/Desktop/Sidebar` (padding 8 · 12, icon centred): the
+/// label becomes its tooltip and accessible name, and a visible badge is
+/// drawn at the icon's top end.
 class KezinNavigationItem extends StatelessWidget {
   const KezinNavigationItem({
     required this.label,
@@ -43,6 +49,8 @@ class KezinNavigationItem extends StatelessWidget {
     this.layout = KezinNavigationItemLayout.horizontal,
     this.badge,
     this.focusNode,
+    this.showLabel = true,
+    this.leading,
     super.key,
   }) : assert(label != '', 'A navigation item needs a label');
 
@@ -68,6 +76,15 @@ class KezinNavigationItem extends StatelessWidget {
 
   final FocusNode? focusNode;
 
+  /// False draws a horizontal item with the icon only (compact sidebar);
+  /// ignored by the vertical layout.
+  final bool showLabel;
+
+  /// Replaces the icon of a horizontal item, for example the user's avatar
+  /// (`KezinAvatar` small) in an account row; it is left out of semantics,
+  /// the label names the item. Ignored by the vertical layout.
+  final Widget? leading;
+
   @override
   Widget build(BuildContext context) {
     if (layout == KezinNavigationItemLayout.vertical) {
@@ -89,15 +106,66 @@ class KezinNavigationItem extends StatelessWidget {
         ? base
         : base.withValues(alpha: KezinState.disabledContent);
     final badge = this.badge;
+    final leading = this.leading;
+    final glyph = leading == null
+        ? KezinIcon(selected ? selectedIcon : icon)
+        : ExcludeSemantics(child: leading);
+    final style = KezinActionStyle(
+      background: selected ? scheme.secondaryContainer : null,
+      content: content,
+      stateLayer: selected ? scheme.primary : scheme.onSurface,
+      focusRing: scheme.primary,
+    );
+    if (!showLabel) {
+      final badgeLabel = KezinVerticalNavigationItem.badgeSemanticLabel(badge);
+      return KezinTooltip(
+        message: label,
+        // The frame's accessible name is the label already.
+        excludeFromSemantics: true,
+        child: KezinActionFrame(
+          style: style,
+          shape: KezinShape.shapeMedium,
+          enabled: enabled,
+          onTap: onPressed,
+          selected: selected,
+          focusNode: focusNode,
+          semanticLabel: badgeLabel == null ? label : '$label\n$badgeLabel',
+          minSize: const Size(KezinSize.buttonMedium, KezinSize.buttonMedium),
+          padding: const EdgeInsets.symmetric(
+            horizontal: KezinSpacing.spacing12,
+            vertical: KezinSpacing.spacing8,
+          ),
+          // The label and the badge's meaning are the frame's name.
+          child: ExcludeSemantics(
+            child: Center(
+              widthFactor: 1,
+              heightFactor: 1,
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  glyph,
+                  if (badge != null && badge.isVisible)
+                    PositionedDirectional(
+                      top: KezinSpacing.spacing0,
+                      end: KezinSpacing.spacing0,
+                      child: Opacity(
+                        opacity: enabled
+                            ? KezinState.opaque
+                            : KezinState.disabledContent,
+                        child: badge,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
     return KezinFiniteWidth(
       fallback: KezinSize.navigationItemDefaultWidth,
       child: KezinActionFrame(
-        style: KezinActionStyle(
-          background: selected ? scheme.secondaryContainer : null,
-          content: content,
-          stateLayer: selected ? scheme.primary : scheme.onSurface,
-          focusRing: scheme.primary,
-        ),
+        style: style,
         shape: KezinShape.shapeMedium,
         enabled: enabled,
         onTap: onPressed,
@@ -112,7 +180,7 @@ class KezinNavigationItem extends StatelessWidget {
         ),
         child: Row(
           children: [
-            KezinIcon(selected ? selectedIcon : icon),
+            glyph,
             const SizedBox(width: KezinSpacing.spacing12),
             Expanded(
               child: Text(

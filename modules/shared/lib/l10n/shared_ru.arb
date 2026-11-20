@@ -12,5 +12,10 @@
   "errorGetAppInfo": "Не удалось загрузить информацию о приложении.",
   "errorGetDeviceInfo": "Не удалось загрузить информацию об устройстве.",
   "errorUnknown": "Что-то пошло не так. Попробуйте ещё раз.",
-  "failureTitle": "Что-то пошло не так"
+  "failureTitle": "Что-то пошло не так",
+  "shellMainNavigation": "Основная навигация",
+  "shellWordmark": "kezin",
+  "shellSidebarCollapse": "Свернуть меню",
+  "shellSidebarExpand": "Развернуть меню",
+  "shellCityHint": "Выбрать город"
 }
