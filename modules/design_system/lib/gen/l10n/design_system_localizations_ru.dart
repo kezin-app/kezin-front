@@ -285,6 +285,9 @@ class DesignSystemLocalizationsRu extends DesignSystemLocalizations {
   String get tableSortedDescending => 'Сортировка по убыванию';
 
   @override
+  String get tableClearSelection => 'Снять выделение';
+
+  @override
   String get tableLoading => 'Загрузка таблицы';
 
   @override

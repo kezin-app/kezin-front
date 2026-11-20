@@ -424,6 +424,10 @@
   "@tableSortedDescending": {
     "description": "Announced state of the sorted Desktop/Table column header (descending)."
   },
+  "tableClearSelection": "Clear selection",
+  "@tableClearSelection": {
+    "description": "Accessible name of the close button of the Desktop/Table bulk bar that clears the selected rows."
+  },
   "tableLoading": "Loading table",
   "@tableLoading": {
     "description": "Announcement while Desktop/Table shows its skeleton rows."

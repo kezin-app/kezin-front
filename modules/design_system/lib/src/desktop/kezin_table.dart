@@ -49,7 +49,8 @@ import 'package:material_ui/material_ui.dart';
 /// Selection (Figma `Selection=Some`): with [selected] and
 /// [onSelectionChanged] a checkbox column comes first; the header checkbox
 /// selects every enabled row or clears them (Indeterminate while some are
-/// selected). With [bulkLabel] the bulk bar shows the label and
+/// selected). With [bulkLabel] the bulk bar shows a clear-selection
+/// button (calls [onSelectionChanged] with an empty set), the label and
 /// [bulkActions] while rows of this page are selected (not in Empty or
 /// Error).
 ///
@@ -113,7 +114,9 @@ class KezinTable<T> extends StatefulWidget {
   /// Text of the bulk bar, for example «Выбрано: 2»; null shows no bar.
   final String? bulkLabel;
 
-  /// `Shared/Button/Outlined` Small actions of the bulk bar.
+  /// Actions of the bulk bar: `KezinButton(type: outlined, size: small,
+  /// expand: false)`, `tone: destructive` for destructive ones. They hug
+  /// their labels on the bar's row and wrap under the label when narrow.
   final List<Widget> bulkActions;
 
   final ValueChanged<T>? onRowTap;
@@ -297,6 +300,7 @@ class _KezinTableState<T> extends State<KezinTable<T>> {
                   KezinTableBulkBar(
                     label: bulkLabel,
                     actions: widget.bulkActions,
+                    onClear: () => widget.onSelectionChanged?.call({}),
                   ),
                 if (refreshing && status == null)
                   SizedBox(

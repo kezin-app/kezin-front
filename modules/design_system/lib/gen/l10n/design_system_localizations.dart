@@ -554,6 +554,12 @@ abstract class DesignSystemLocalizations {
   /// **'Sorted descending'**
   String get tableSortedDescending;
 
+  /// Accessible name of the close button of the Desktop/Table bulk bar that clears the selected rows.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear selection'**
+  String get tableClearSelection;
+
   /// Announcement while Desktop/Table shows its skeleton rows.
   ///
   /// In en, this message translates to:

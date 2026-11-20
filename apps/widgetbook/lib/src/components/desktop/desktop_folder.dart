@@ -327,6 +327,7 @@ class _TableDemoState extends State<_TableDemo> {
           label: DesktopFolder.blockLabel,
           type: KezinButtonType.outlined,
           size: KezinButtonSize.small,
+          expand: false,
           onPressed: () {},
         ),
         KezinButton(
@@ -334,6 +335,8 @@ class _TableDemoState extends State<_TableDemo> {
           type: KezinButtonType.outlined,
           size: KezinButtonSize.small,
           tone: KezinActionTone.destructive,
+          leadingIcon: KezinIcons.trash,
+          expand: false,
           onPressed: () {},
         ),
       ],

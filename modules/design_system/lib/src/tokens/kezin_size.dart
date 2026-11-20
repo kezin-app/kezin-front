@@ -61,6 +61,9 @@ abstract final class KezinSize {
   static const double tableHeaderRow = 56;
   static const double tableRow = 64;
 
+  /// `Desktop/Table` bulk bar minimum height (draft A, compact bar).
+  static const double tableBulkBar = 56;
+
   /// `Shared/Button/*` minimum width.
   static const double buttonMinWidth = 64;
 

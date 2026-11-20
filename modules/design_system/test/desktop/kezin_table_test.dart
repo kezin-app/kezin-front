@@ -1,4 +1,5 @@
 import 'package:design_system/design_system.dart';
+import 'package:design_system/src/desktop/internal/kezin_table_bulk_bar.dart';
 import 'package:design_system/src/desktop/internal/kezin_table_header_row.dart';
 import 'package:design_system/src/desktop/internal/kezin_table_row.dart';
 import 'package:design_system/src/desktop/internal/kezin_table_skeleton_row.dart';
@@ -404,6 +405,126 @@ void main() {
         (bar.decoration as BoxDecoration?)?.color,
         _colors(tester).secondaryContainer,
       );
+    });
+
+    group('bulk bar (draft A, compact)', () {
+      Set<_Person>? changed;
+
+      Future<void> pumpBar(
+        WidgetTester tester, {
+        double width = 1280,
+        double textScale = 1,
+      }) {
+        changed = null;
+        return _pump(
+          tester,
+          MediaQuery.withClampedTextScaling(
+            minScaleFactor: textScale,
+            maxScaleFactor: textScale,
+            child: KezinTable<_Person>(
+              columns: _columns(),
+              rows: _people(3),
+              empty: _empty,
+              selected: {const _Person(0, ''), const _Person(1, '')},
+              onSelectionChanged: (value) => changed = value,
+              bulkLabel: 'Selected: 2',
+              bulkActions: [
+                // Default `expand: true`: the bar still keeps it hugging.
+                KezinButton(
+                  label: 'Block',
+                  type: KezinButtonType.outlined,
+                  size: KezinButtonSize.small,
+                  onPressed: () {},
+                ),
+                KezinButton(
+                  label: 'Delete',
+                  type: KezinButtonType.outlined,
+                  size: KezinButtonSize.small,
+                  tone: KezinActionTone.destructive,
+                  leadingIcon: KezinIcons.trash,
+                  expand: false,
+                  onPressed: () {},
+                ),
+              ],
+            ),
+          ),
+          width: width,
+        );
+      }
+
+      Rect button(WidgetTester tester, String label) =>
+          tester.getRect(find.widgetWithText(KezinButton, label));
+
+      testWidgets('is 56 high at text scale 1', (tester) async {
+        await pumpBar(tester);
+        expect(tester.getSize(find.byType(KezinTableBulkBar)).height, 56);
+        expect(
+          tester.getSize(
+            find.byWidgetPredicate(
+              (w) => w is KezinIconButton && w.icon == KezinIcons.close,
+            ),
+          ),
+          const Size.square(KezinSize.buttonSmall),
+        );
+      });
+
+      testWidgets('actions hug their labels on one row at 1280', (
+        tester,
+      ) async {
+        await pumpBar(tester);
+        final bar = tester.getRect(find.byType(KezinTableBulkBar));
+        final label = tester.getRect(find.text('Selected: 2'));
+        final block = button(tester, 'Block');
+        final delete = button(tester, 'Delete');
+        // Hugging: far from the bar width, and in label order at the end.
+        expect(block.width, lessThan(bar.width / 4));
+        expect(delete.width, lessThan(bar.width / 4));
+        expect(block.right + KezinSpacing.spacing8, closeTo(delete.left, 0.01));
+        expect(delete.right, closeTo(bar.right - KezinSpacing.spacing12, 0.01));
+        expect(label.left, greaterThan(bar.left + KezinSize.buttonSmall));
+        // One row, centred vertically.
+        for (final rect in [block, delete, label]) {
+          expect(rect.center.dy, closeTo(bar.center.dy, 0.01));
+        }
+      });
+
+      testWidgets('the clear button is named and clears the selection', (
+        tester,
+      ) async {
+        final semantics = tester.ensureSemantics();
+        await pumpBar(tester);
+        expect(find.bySemanticsLabel('Clear selection'), findsOneWidget);
+        await tester.tap(find.bySemanticsLabel('Clear selection'));
+        expect(changed, isEmpty);
+        semantics.dispose();
+      });
+
+      testWidgets('actions wrap under the label at 320 without overflow', (
+        tester,
+      ) async {
+        await pumpBar(tester, width: 320);
+        expect(tester.takeException(), isNull);
+        final bar = tester.getRect(find.byType(KezinTableBulkBar));
+        final label = tester.getRect(find.text('Selected: 2'));
+        final block = button(tester, 'Block');
+        final delete = button(tester, 'Delete');
+        expect(block.top, greaterThan(label.bottom));
+        expect(block.left, closeTo(label.left, 0.01));
+        for (final rect in [block, delete]) {
+          expect(bar.contains(rect.topLeft), isTrue);
+          expect(rect.right, lessThanOrEqualTo(bar.right));
+          expect(rect.bottom, lessThanOrEqualTo(bar.bottom));
+        }
+      });
+
+      testWidgets('grows with large text without overflow', (tester) async {
+        await pumpBar(tester, textScale: 2);
+        expect(tester.takeException(), isNull);
+        expect(
+          tester.getSize(find.byType(KezinTableBulkBar)).height,
+          greaterThan(56),
+        );
+      });
     });
 
     testWidgets('row states: hover, press, selected, disabled', (

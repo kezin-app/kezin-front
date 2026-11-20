@@ -75,6 +75,7 @@
   "tableSelectRow": "Жолды таңдау",
   "tableSortedAscending": "Өсу ретімен сұрыпталған",
   "tableSortedDescending": "Кему ретімен сұрыпталған",
+  "tableClearSelection": "Таңдауды алып тастау",
   "tableLoading": "Кесте жүктелуде",
   "paginationPage": "{page}-бет",
   "pageLayoutSkipToContent": "Негізгі мазмұнға өту",

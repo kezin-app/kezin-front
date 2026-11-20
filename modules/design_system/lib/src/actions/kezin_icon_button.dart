@@ -7,10 +7,11 @@ import 'package:design_system/src/icons/kezin_icon.dart';
 import 'package:design_system/src/icons/kezin_icons.dart';
 import 'package:design_system/src/tokens/kezin_shape.dart';
 import 'package:design_system/src/tokens/kezin_size.dart';
-import 'package:design_system/src/tokens/kezin_spacing.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// `Shared/IconButton`: an icon-only action, fixed 48 × 48 with a 24 glyph.
+/// `Shared/IconButton`: an icon-only action with a 24 glyph, fixed
+/// 48 × 48 by default; [size] small makes the visual box 40 × 40 (padding
+/// 8) while the touch target stays 48 × 48.
 ///
 /// [semanticLabel] is the accessible name and must not be empty. The
 /// `Outlined` type draws the `Outline` stroke of `Shared/Button/Outlined`.
@@ -21,6 +22,7 @@ class KezinIconButton extends StatelessWidget {
     required this.onPressed,
     this.type = KezinButtonType.primary,
     this.tone = KezinActionTone.normal,
+    this.size = KezinButtonSize.medium,
     this.loading = false,
     this.focusNode,
     super.key,
@@ -35,6 +37,10 @@ class KezinIconButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final KezinButtonType type;
   final KezinActionTone tone;
+
+  /// Visual size: small 40, medium 48 (the default), large 64; the glyph
+  /// stays 24.
+  final KezinButtonSize size;
 
   /// Figma `Loading`.
   final bool loading;
@@ -54,7 +60,7 @@ class KezinIconButton extends StatelessWidget {
     );
     final glyph = KezinIcon(icon);
 
-    // Fixed 48 × 48 even where the parent forces a larger size.
+    // Fixed to [size] even where the parent forces a larger size.
     return Center(
       widthFactor: 1,
       heightFactor: 1,
@@ -66,8 +72,8 @@ class KezinIconButton extends StatelessWidget {
         onTap: onPressed,
         semanticLabel: semanticLabel,
         focusNode: focusNode,
-        minSize: const Size.square(KezinSize.touchTargetMobile),
-        padding: const EdgeInsets.all(KezinSpacing.spacing12),
+        minSize: Size.square(size.minHeight),
+        padding: EdgeInsets.all(size.verticalPadding),
         child: SizedBox.square(
           dimension: KezinSize.icon,
           child: loading

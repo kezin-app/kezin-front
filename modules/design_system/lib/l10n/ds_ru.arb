@@ -75,6 +75,7 @@
   "tableSelectRow": "Выбрать строку",
   "tableSortedAscending": "Сортировка по возрастанию",
   "tableSortedDescending": "Сортировка по убыванию",
+  "tableClearSelection": "Снять выделение",
   "tableLoading": "Загрузка таблицы",
   "paginationPage": "Страница {page}",
   "pageLayoutSkipToContent": "Перейти к основному содержимому",

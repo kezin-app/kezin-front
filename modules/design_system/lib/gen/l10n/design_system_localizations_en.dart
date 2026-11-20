@@ -284,6 +284,9 @@ class DesignSystemLocalizationsEn extends DesignSystemLocalizations {
   String get tableSortedDescending => 'Sorted descending';
 
   @override
+  String get tableClearSelection => 'Clear selection';
+
+  @override
   String get tableLoading => 'Loading table';
 
   @override

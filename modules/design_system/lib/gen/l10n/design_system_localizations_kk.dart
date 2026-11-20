@@ -282,6 +282,9 @@ class DesignSystemLocalizationsKk extends DesignSystemLocalizations {
   String get tableSortedDescending => 'Кему ретімен сұрыпталған';
 
   @override
+  String get tableClearSelection => 'Таңдауды алып тастау';
+
+  @override
   String get tableLoading => 'Кесте жүктелуде';
 
   @override
