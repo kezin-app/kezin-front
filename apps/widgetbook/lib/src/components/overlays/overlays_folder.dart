@@ -1,13 +1,15 @@
 import 'package:design_system/design_system.dart';
 import 'package:kezin_widgetbook/src/components/actions/action_stage.dart';
 import 'package:kezin_widgetbook/src/components/overlays/overlay_launcher.dart';
+import 'package:kezin_widgetbook/src/components/overlays/picker_use_cases.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 /// `Components → Overlays`: menu, popover and tooltip of page
 /// `01 — Base · Shared` / `02 — Base · Desktop`, the bottom sheet and
 /// permission dialog of `03 — Base · Mobile`, the dialog and drawer of
-/// `02 — Base · Desktop` and the adaptive alert, one use case per Figma
+/// `02 — Base · Desktop`, the adaptive alert, and the pickers and image
+/// viewers of `PickerUseCases`, one use case per Figma
 /// variant. Overlays open from a button in the stage. Sample texts are
 /// catalogue content, not app text.
 abstract final class OverlaysFolder {
@@ -23,6 +25,7 @@ abstract final class OverlaysFolder {
     'Dialog',
     'Drawer',
     'Alert',
+    ...PickerUseCases.families,
   ];
 
   static const String open = 'Открыть';
@@ -427,6 +430,7 @@ abstract final class OverlaysFolder {
           ),
         ],
       ),
+      ...PickerUseCases.components(),
     ],
   );
 }

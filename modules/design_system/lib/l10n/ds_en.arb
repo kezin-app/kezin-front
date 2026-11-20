@@ -139,5 +139,45 @@
   "feedbackClose": "Close",
   "@feedbackClose": {
     "description": "Accessible name of the Close button of Shared/Banner, Desktop/Snackbar, Shared/Popover, Mobile/BottomSheet, Desktop/Dialog and Desktop/Drawer."
+  },
+  "pickerPreviousMonth": "Previous month",
+  "@pickerPreviousMonth": {
+    "description": "Accessible name of the back arrow of the month navigation in Shared/DatePicker and Shared/DateRangePicker."
+  },
+  "pickerNextMonth": "Next month",
+  "@pickerNextMonth": {
+    "description": "Accessible name of the forward arrow of the month navigation in Shared/DatePicker and Shared/DateRangePicker."
+  },
+  "pickerToday": "Today",
+  "@pickerToday": {
+    "description": "Accessibility hint added to the current date in a calendar grid."
+  },
+  "pickerRangeStart": "Start of period",
+  "@pickerRangeStart": {
+    "description": "Accessibility hint added to the first day of the period in Shared/DateRangePicker."
+  },
+  "pickerRangeEnd": "End of period",
+  "@pickerRangeEnd": {
+    "description": "Accessibility hint added to the last day of the period in Shared/DateRangePicker."
+  },
+  "pickerInRange": "In period",
+  "@pickerInRange": {
+    "description": "Accessibility hint added to the days between the first and the last day in Shared/DateRangePicker."
+  },
+  "timePickerHours": "Hours",
+  "@timePickerHours": {
+    "description": "Accessible name of the hours wheel of Shared/TimePicker."
+  },
+  "timePickerMinutes": "Minutes",
+  "@timePickerMinutes": {
+    "description": "Accessible name of the minutes wheel of Shared/TimePicker."
+  },
+  "imageViewerLoading": "Loading photo…",
+  "@imageViewerLoading": {
+    "description": "Label of the image viewer while a photo loads (Status=Loading)."
+  },
+  "imageViewerErrorDescription": "Check your internet connection and open the photo again.",
+  "@imageViewerErrorDescription": {
+    "description": "Description of the image viewer when a photo cannot be loaded (Status=Error)."
   }
 }

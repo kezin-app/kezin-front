@@ -271,6 +271,66 @@ abstract class DesignSystemLocalizations {
   /// In en, this message translates to:
   /// **'Close'**
   String get feedbackClose;
+
+  /// Accessible name of the back arrow of the month navigation in Shared/DatePicker and Shared/DateRangePicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get pickerPreviousMonth;
+
+  /// Accessible name of the forward arrow of the month navigation in Shared/DatePicker and Shared/DateRangePicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get pickerNextMonth;
+
+  /// Accessibility hint added to the current date in a calendar grid.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get pickerToday;
+
+  /// Accessibility hint added to the first day of the period in Shared/DateRangePicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Start of period'**
+  String get pickerRangeStart;
+
+  /// Accessibility hint added to the last day of the period in Shared/DateRangePicker.
+  ///
+  /// In en, this message translates to:
+  /// **'End of period'**
+  String get pickerRangeEnd;
+
+  /// Accessibility hint added to the days between the first and the last day in Shared/DateRangePicker.
+  ///
+  /// In en, this message translates to:
+  /// **'In period'**
+  String get pickerInRange;
+
+  /// Accessible name of the hours wheel of Shared/TimePicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours'**
+  String get timePickerHours;
+
+  /// Accessible name of the minutes wheel of Shared/TimePicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes'**
+  String get timePickerMinutes;
+
+  /// Label of the image viewer while a photo loads (Status=Loading).
+  ///
+  /// In en, this message translates to:
+  /// **'Loading photo…'**
+  String get imageViewerLoading;
+
+  /// Description of the image viewer when a photo cannot be loaded (Status=Error).
+  ///
+  /// In en, this message translates to:
+  /// **'Check your internet connection and open the photo again.'**
+  String get imageViewerErrorDescription;
 }
 
 class _DesignSystemLocalizationsDelegate

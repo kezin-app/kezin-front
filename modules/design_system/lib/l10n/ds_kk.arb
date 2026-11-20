@@ -27,5 +27,15 @@
   "galleryNext": "Келесі сурет",
   "imageEmpty": "Сурет жоқ",
   "imageError": "Жүктеу мүмкін болмады",
-  "feedbackClose": "Жабу"
+  "feedbackClose": "Жабу",
+  "pickerPreviousMonth": "Алдыңғы ай",
+  "pickerNextMonth": "Келесі ай",
+  "pickerToday": "Бүгін",
+  "pickerRangeStart": "Кезеңнің басы",
+  "pickerRangeEnd": "Кезеңнің соңы",
+  "pickerInRange": "Кезең ішінде",
+  "timePickerHours": "Сағат",
+  "timePickerMinutes": "Минут",
+  "imageViewerLoading": "Фотосурет жүктелуде…",
+  "imageViewerErrorDescription": "Интернет байланысын тексеріп, фотосуретті қайта ашыңыз."
 }

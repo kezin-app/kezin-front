@@ -27,5 +27,15 @@
   "galleryNext": "Следующее изображение",
   "imageEmpty": "Нет изображения",
   "imageError": "Не удалось загрузить",
-  "feedbackClose": "Закрыть"
+  "feedbackClose": "Закрыть",
+  "pickerPreviousMonth": "Предыдущий месяц",
+  "pickerNextMonth": "Следующий месяц",
+  "pickerToday": "Сегодня",
+  "pickerRangeStart": "Начало периода",
+  "pickerRangeEnd": "Конец периода",
+  "pickerInRange": "В периоде",
+  "timePickerHours": "Часы",
+  "timePickerMinutes": "Минуты",
+  "imageViewerLoading": "Загружаем фотографию…",
+  "imageViewerErrorDescription": "Проверьте подключение к интернету и откройте фотографию ещё раз."
 }

@@ -284,4 +284,32 @@ abstract final class KezinSize {
 
   /// `Shared/Popover` width: the most a popover with text content takes.
   static const double popoverMaxWidth = 320;
+
+  /// `Shared/DatePicker` / `Shared/DateRangePicker`: one month column and
+  /// the height of a `.Shared/Internal/CalendarDay` row.
+  static const double calendarMonthWidth = 360;
+  static const double calendarDayHeight = 44;
+
+  /// The `Today marker` dot of `.Shared/Internal/CalendarDay`.
+  static const double calendarTodayMarker = 3;
+
+  /// `Shared/DatePicker` and `Shared/DateRangePicker` `Layout=One Month`
+  /// width (a month and padding 16 on both sides).
+  static const double datePickerWidth = 392;
+
+  /// `Shared/DateRangePicker` `Layout=Two Months` width.
+  static const double dateRangePickerTwoMonthsWidth = 776;
+
+  /// `Shared/TimePicker` width.
+  static const double timePickerWidth = 320;
+
+  /// `Desktop/ImageViewer` width.
+  static const double imageViewerMaxWidth = 1040;
+
+  /// Image scale after a double tap in the image viewer (Figma gives no
+  /// value).
+  static const double imageViewerZoom = 2.5;
+
+  /// Most an image viewer image can be pinched up to.
+  static const double imageViewerMaxZoom = 4;
 }

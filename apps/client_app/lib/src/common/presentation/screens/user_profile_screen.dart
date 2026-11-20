@@ -190,27 +190,19 @@ class UserProfileScreen extends StatelessWidget with UiFailureHandlerMixin {
     String avatarUrl,
     DateTime? avatarVersion,
   ) async {
-    // Until Mobile/ImageViewer exists (story 11b), the photo opens in the
-    // slot of a bottom sheet.
-    await KezinBottomSheet.show<void>(
+    final image = resolveMediaImage(
+      avatarUrl,
+      baseUrl: context.di<CoreAppConfig>().baseUrl,
+      version: avatarVersion,
+    );
+    if (image == null) {
+      return;
+    }
+    await KezinImageViewer.show(
       context,
-      useRootNavigator: true,
-      builder: (_) => KezinBottomSheet<void>(
-        showClose: true,
-        child: switch (resolveMediaImage(
-          avatarUrl,
-          baseUrl: context.di<CoreAppConfig>().baseUrl,
-          version: avatarVersion,
-        )) {
-          // The photo itself, as large as the sheet allows.
-          final image? => Image(
-            image: image,
-            fit: BoxFit.contain,
-            semanticLabel: fullName,
-          ),
-          null => const SizedBox.shrink(),
-        },
-      ),
+      // The title names the viewer; the photo needs no second name.
+      title: fullName,
+      images: [KezinGalleryImage(image: image)],
     );
   }
 }

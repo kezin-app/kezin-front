@@ -102,4 +102,35 @@ class DesignSystemLocalizationsRu extends DesignSystemLocalizations {
 
   @override
   String get feedbackClose => 'Закрыть';
+
+  @override
+  String get pickerPreviousMonth => 'Предыдущий месяц';
+
+  @override
+  String get pickerNextMonth => 'Следующий месяц';
+
+  @override
+  String get pickerToday => 'Сегодня';
+
+  @override
+  String get pickerRangeStart => 'Начало периода';
+
+  @override
+  String get pickerRangeEnd => 'Конец периода';
+
+  @override
+  String get pickerInRange => 'В периоде';
+
+  @override
+  String get timePickerHours => 'Часы';
+
+  @override
+  String get timePickerMinutes => 'Минуты';
+
+  @override
+  String get imageViewerLoading => 'Загружаем фотографию…';
+
+  @override
+  String get imageViewerErrorDescription =>
+      'Проверьте подключение к интернету и откройте фотографию ещё раз.';
 }

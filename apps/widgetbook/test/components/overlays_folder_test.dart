@@ -1,7 +1,9 @@
 import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kezin_widgetbook/src/components/data_display/data_display_knobs.dart';
 import 'package:kezin_widgetbook/src/components/overlays/overlay_launcher.dart';
 import 'package:kezin_widgetbook/src/components/overlays/overlays_folder.dart';
+import 'package:kezin_widgetbook/src/components/overlays/picker_use_cases.dart';
 import 'package:kezin_widgetbook/src/kezin_widgetbook.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
@@ -11,12 +13,45 @@ import '../../../../modules/design_system/test/support/package_assets.dart';
 void main() {
   usePackageAssets();
 
-  Future<void> pumpCatalogue(WidgetTester tester, String initialRoute) async {
+  Future<void> pumpCatalogue(
+    WidgetTester tester,
+    String initialRoute, {
+    bool settle = true,
+  }) async {
     tester.view.physicalSize = const Size(1600, 1000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(KezinWidgetbook(initialRoute: initialRoute));
-    await tester.pumpAndSettle();
+    // Images decode outside the fake clock: let them, then rebuild.
+    for (var i = 0; i < 3; i++) {
+      await tester.runAsync(() => Future<void>.delayed(Durations.short4));
+      await tester.pump();
+    }
+    if (settle) {
+      await tester.pumpAndSettle();
+    } else {
+      // A Loading image never finishes: its progress never settles.
+      for (var i = 0; i < 5; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+  }
+
+  /// Decodes the sample photo once, so the viewer use cases show it from
+  /// the image cache at once.
+  Future<void> decodeSamplePhoto(WidgetTester tester) async {
+    late BuildContext context;
+    await tester.pumpWidget(
+      Builder(
+        builder: (built) {
+          context = built;
+          return const SizedBox.shrink();
+        },
+      ),
+    );
+    await tester.runAsync(
+      () => precacheImage(DataDisplayKnobs.photo, context),
+    );
   }
 
   List<WidgetbookComponent> components() => [
@@ -34,6 +69,10 @@ void main() {
     'Drawer': KezinDrawer<bool>,
     // The catalogue is 1600 wide: the desktop alert.
     'Alert': KezinDialog<bool>,
+    'DatePicker': KezinDatePicker,
+    'DateRangePicker': KezinDateRangePicker,
+    'TimePicker': KezinTimePicker,
+    'ImageViewer': KezinImageViewer,
   };
 
   test('every overlay family of the catalog has its variants', () {
@@ -54,6 +93,20 @@ void main() {
     expect(useCases['Tooltip'], ['Tooltip']);
     expect(useCases['PermissionDialog'], ['PermissionDialog']);
     expect(useCases['Alert'], ['Adaptive']);
+    expect(useCases['DatePicker'], ['DatePicker', 'Disabled Days', 'Adaptive']);
+    expect(useCases['DateRangePicker'], [
+      ...PickerUseCases.rangeVariants.keys,
+      'Adaptive',
+    ]);
+    expect(useCases['TimePicker'], [
+      'TimePicker',
+      'No Quick Times',
+      'Adaptive',
+    ]);
+    expect(useCases['ImageViewer'], [
+      ...PickerUseCases.viewerVariants.keys,
+      'Adaptive',
+    ]);
   });
 
   testWidgets('the Alert use case opens a sheet alert at mobile width', (
@@ -82,6 +135,7 @@ void main() {
   });
 
   testWidgets('every use case renders and opens its overlay', (tester) async {
+    await decodeSamplePhoto(tester);
     for (final component in components()) {
       for (final useCase in component.useCases) {
         final path = [
@@ -90,7 +144,11 @@ void main() {
           component.name,
           useCase.name,
         ].join('/').replaceAll(' ', '-').toLowerCase();
-        await pumpCatalogue(tester, '/?path=$path');
+        await pumpCatalogue(
+          tester,
+          '/?path=$path',
+          settle: !useCase.name.contains('Loading'),
+        );
         expect(tester.takeException(), isNull, reason: path);
 
         if (find.byType(OverlayLauncher).evaluate().isNotEmpty) {

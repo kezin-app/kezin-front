@@ -102,4 +102,35 @@ class DesignSystemLocalizationsEn extends DesignSystemLocalizations {
 
   @override
   String get feedbackClose => 'Close';
+
+  @override
+  String get pickerPreviousMonth => 'Previous month';
+
+  @override
+  String get pickerNextMonth => 'Next month';
+
+  @override
+  String get pickerToday => 'Today';
+
+  @override
+  String get pickerRangeStart => 'Start of period';
+
+  @override
+  String get pickerRangeEnd => 'End of period';
+
+  @override
+  String get pickerInRange => 'In period';
+
+  @override
+  String get timePickerHours => 'Hours';
+
+  @override
+  String get timePickerMinutes => 'Minutes';
+
+  @override
+  String get imageViewerLoading => 'Loading photo…';
+
+  @override
+  String get imageViewerErrorDescription =>
+      'Check your internet connection and open the photo again.';
 }

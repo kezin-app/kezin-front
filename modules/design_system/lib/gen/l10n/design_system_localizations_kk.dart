@@ -102,4 +102,35 @@ class DesignSystemLocalizationsKk extends DesignSystemLocalizations {
 
   @override
   String get feedbackClose => 'Жабу';
+
+  @override
+  String get pickerPreviousMonth => 'Алдыңғы ай';
+
+  @override
+  String get pickerNextMonth => 'Келесі ай';
+
+  @override
+  String get pickerToday => 'Бүгін';
+
+  @override
+  String get pickerRangeStart => 'Кезеңнің басы';
+
+  @override
+  String get pickerRangeEnd => 'Кезеңнің соңы';
+
+  @override
+  String get pickerInRange => 'Кезең ішінде';
+
+  @override
+  String get timePickerHours => 'Сағат';
+
+  @override
+  String get timePickerMinutes => 'Минут';
+
+  @override
+  String get imageViewerLoading => 'Фотосурет жүктелуде…';
+
+  @override
+  String get imageViewerErrorDescription =>
+      'Интернет байланысын тексеріп, фотосуретті қайта ашыңыз.';
 }
