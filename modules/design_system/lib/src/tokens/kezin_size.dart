@@ -627,4 +627,21 @@ abstract final class KezinSize {
   /// A map marker beside its label under the map of
   /// `Product/Shared/MapPreview`.
   static const double mapMarkerSmall = 24;
+
+  /// Fallback width of the wide product panels (`Product/Shared/
+  /// NotificationItem`, `ReportForm`, `MessageComposer`; Figma 560).
+  static const double productPanelWidth = 560;
+
+  /// Fallback width of product overlay contents laid in a 440 sheet with a
+  /// 24 padding (`Product/Shared/OTPLimitDialog`, Figma 392).
+  static const double productSheetWidth = 392;
+
+  /// Most a `Product/Shared/MessageBubble` takes (Figma 280).
+  static const double messageBubbleMaxWidth = 280;
+
+  /// `Product/Shared/AuthHero` art frame (Figma 392 × 340).
+  static const Size authHero = Size(392, 340);
+
+  /// `Status/Success` glyph of the sent `Product/Shared/ReportForm`.
+  static const double reportSentIcon = 48;
 }

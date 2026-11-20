@@ -12,6 +12,11 @@ import 'package:material_ui/material_ui.dart';
 /// Semantics: named by [label], described by [hint] (the helper, error or
 /// success message), marked invalid while [invalid] and required while
 /// [required].
+///
+/// Public only as the bare input of product components that draw their own
+/// Figma frame around it (`Product/Shared/MessageComposer`). Screens and
+/// other product code use the composed fields (`KezinTextField`,
+/// `KezinTextArea`, …), which add the label, supporting text and states.
 class KezinFieldInput extends StatelessWidget {
   const KezinFieldInput({
     required this.controller,

@@ -155,4 +155,22 @@ class SharedLocalizationsKk extends SharedLocalizations {
 
   @override
   String get mapRouteHint => 'Карта қолданбасын ашады';
+
+  @override
+  String get notificationUnread => 'Оқылмаған';
+
+  @override
+  String get messageSending => 'Жіберілуде';
+
+  @override
+  String get messageSent => 'Жіберілді';
+
+  @override
+  String get messageFailed => 'Жіберілмеді';
+
+  @override
+  String get messageSend => 'Хабарлама жіберу';
+
+  @override
+  String get messageActions => 'Хабарлама әрекеттері';
 }

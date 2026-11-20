@@ -41,5 +41,11 @@
   "mapUnavailable": "Карта қолжетімсіз",
   "locationSelected": "Таңдалды",
   "eventCancelled": "Кездесу тоқтатылды",
-  "mapRouteHint": "Карта қолданбасын ашады"
+  "mapRouteHint": "Карта қолданбасын ашады",
+  "notificationUnread": "Оқылмаған",
+  "messageSending": "Жіберілуде",
+  "messageSent": "Жіберілді",
+  "messageFailed": "Жіберілмеді",
+  "messageSend": "Хабарлама жіберу",
+  "messageActions": "Хабарлама әрекеттері"
 }

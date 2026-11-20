@@ -169,5 +169,29 @@
   "mapRouteHint": "Opens the maps app",
   "@mapRouteHint": {
     "description": "Accessible hint of the Route button of Product/Shared/MapPreview: it hands off to the device's map app (BRQ-14 S3.3)."
+  },
+  "notificationUnread": "Unread",
+  "@notificationUnread": {
+    "description": "Announced by Product/Shared/NotificationItem while unread, so unread is not shown by colour alone (BRQ-10 S3)."
+  },
+  "messageSending": "Sending",
+  "@messageSending": {
+    "description": "Delivery state of an outgoing Product/Shared/MessageBubble (BRQ-09 S1)."
+  },
+  "messageSent": "Sent",
+  "@messageSent": {
+    "description": "Delivery state of an outgoing Product/Shared/MessageBubble (BRQ-09 S1 step 2)."
+  },
+  "messageFailed": "Not sent",
+  "@messageFailed": {
+    "description": "Delivery state of an outgoing Product/Shared/MessageBubble that failed (BRQ-09 A4)."
+  },
+  "messageSend": "Send message",
+  "@messageSend": {
+    "description": "Accessible name of the send button of Product/Shared/MessageComposer."
+  },
+  "messageActions": "Message actions",
+  "@messageActions": {
+    "description": "Accessible long-press action of Product/Shared/MessageBubble: opens report and block (BRQ-09 S2, S3)."
   }
 }

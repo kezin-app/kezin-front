@@ -33,7 +33,20 @@ void main() {
     'QRCode': KezinEventQrCode,
     'LocationCard': KezinLocationCard,
     'MapPreview': KezinMapPreview,
+    'NotificationItem': KezinNotificationItem,
+    'MessageBubble': KezinMessageBubble,
+    'MessageComposer': KezinMessageComposer,
+    'AccountMenu': KezinAccountMenu,
+    'OTPLimitDialog': KezinOtpLimitDialog,
+    'AuthHero': KezinAuthHero,
+    'LogoutOptions': KezinLogoutOptions,
+    'RegistrationWall': KezinRegistrationWall,
+    'ReportForm': KezinReportForm,
+    'BlockConfirmation': KezinBlockConfirmation,
   };
+
+  /// Use cases that show another public widget of the family.
+  const useCaseTypes = {'ReportForm/Sent': KezinReportSent};
 
   List<WidgetbookComponent> components() => [
     ...?ProductFolder.folder().children?.cast<WidgetbookComponent>(),
@@ -79,6 +92,39 @@ void main() {
     expect(useCases['QRCode'], ['Active', 'Inactive', 'Loading']);
     expect(useCases['LocationCard'], ['None', 'Selected']);
     expect(useCases['MapPreview'], ['Visit', 'Meet', 'Both']);
+    expect(useCases['NotificationItem'], [
+      'Reminder',
+      'Update',
+      'Invitation',
+      'Request',
+      'Chat',
+      'Account',
+    ]);
+    expect(useCases['MessageBubble'], [
+      'Incoming',
+      'Outgoing Sending',
+      'Outgoing Sent',
+      'Outgoing Failed',
+      'Removed',
+    ]);
+    expect(useCases['MessageComposer'], [
+      'Empty',
+      'Text',
+      'Sending',
+      'Disabled',
+    ]);
+    expect(useCases['AccountMenu'], ['Signed In', 'Signed Out']);
+    expect(useCases['OTPLimitDialog'], ['Panel', 'Content']);
+    expect(useCases['AuthHero'], ['Default']);
+    expect(useCases['LogoutOptions'], ['Default']);
+    expect(useCases['RegistrationWall'], [
+      'Profile',
+      'My profile',
+      'MyEvents',
+      'Notifications',
+    ]);
+    expect(useCases['ReportForm'], ['Form', 'Sent']);
+    expect(useCases['BlockConfirmation'], ['Confirm', 'Blocked']);
   });
 
   testWidgets('every use case renders its component in a stage', (
@@ -90,7 +136,11 @@ void main() {
         await pumpCatalogue(tester, '/?path=$route');
         expect(tester.takeException(), isNull, reason: route);
         expect(
-          find.byType(families[component.name] ?? Widget),
+          find.byType(
+            useCaseTypes['${component.name}/${useCase.name}'] ??
+                families[component.name] ??
+                Widget,
+          ),
           findsOneWidget,
           reason: route,
         );
@@ -168,5 +218,56 @@ void main() {
     await tester.tap(find.byType(KezinToggleIconButton));
     await tester.pump();
     expect(first<KezinEventCard>(tester).saved, isTrue);
+  });
+
+  testWidgets('messaging and account variants map to their properties', (
+    tester,
+  ) async {
+    for (final type in KezinNotificationType.values) {
+      final name = type.name[0].toUpperCase() + type.name.substring(1);
+      await pumpCatalogue(tester, '/?path=${path('NotificationItem', name)}');
+      expect(first<KezinNotificationItem>(tester).type, type, reason: name);
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
+    await pumpCatalogue(
+      tester,
+      '/?path=${path('MessageBubble', 'Outgoing Failed')}',
+    );
+    expect(
+      first<KezinMessageBubble>(tester).delivery,
+      KezinMessageDelivery.failed,
+    );
+    await tester.pumpWidget(const SizedBox.shrink());
+    await pumpCatalogue(
+      tester,
+      '/?path=${path('MessageComposer', 'Disabled')}',
+    );
+    expect(first<KezinMessageComposer>(tester).enabled, isFalse);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await pumpCatalogue(tester, '/?path=${path('AccountMenu', 'Signed Out')}');
+    expect(first<KezinAccountMenu>(tester).signedIn, isFalse);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await pumpCatalogue(tester, '/?path=${path('OTPLimitDialog', 'Content')}');
+    expect(
+      first<KezinOtpLimitDialog>(tester).layout,
+      KezinOtpLimitLayout.content,
+    );
+    await tester.pumpWidget(const SizedBox.shrink());
+    await pumpCatalogue(
+      tester,
+      '/?path=${path('BlockConfirmation', 'Blocked')}',
+    );
+    expect(
+      first<KezinBlockConfirmation>(tester).status,
+      KezinBlockStatus.blocked,
+    );
+  });
+
+  testWidgets('the report form keeps the chosen reason', (tester) async {
+    await pumpCatalogue(tester, '/?path=${path('ReportForm', 'Form')}');
+    expect(first<KezinReportForm>(tester).selectedReasonId, isNull);
+    first<KezinReportForm>(tester).onReasonChanged('R1');
+    await tester.pump();
+    expect(first<KezinReportForm>(tester).selectedReasonId, 'R1');
   });
 }

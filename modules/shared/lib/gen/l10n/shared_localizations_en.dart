@@ -154,4 +154,22 @@ class SharedLocalizationsEn extends SharedLocalizations {
 
   @override
   String get mapRouteHint => 'Opens the maps app';
+
+  @override
+  String get notificationUnread => 'Unread';
+
+  @override
+  String get messageSending => 'Sending';
+
+  @override
+  String get messageSent => 'Sent';
+
+  @override
+  String get messageFailed => 'Not sent';
+
+  @override
+  String get messageSend => 'Send message';
+
+  @override
+  String get messageActions => 'Message actions';
 }

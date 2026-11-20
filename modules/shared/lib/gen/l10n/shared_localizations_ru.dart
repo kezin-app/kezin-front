@@ -154,4 +154,22 @@ class SharedLocalizationsRu extends SharedLocalizations {
 
   @override
   String get mapRouteHint => 'Откроет приложение карт';
+
+  @override
+  String get notificationUnread => 'Не прочитано';
+
+  @override
+  String get messageSending => 'Отправляется';
+
+  @override
+  String get messageSent => 'Отправлено';
+
+  @override
+  String get messageFailed => 'Не отправлено';
+
+  @override
+  String get messageSend => 'Отправить сообщение';
+
+  @override
+  String get messageActions => 'Действия с сообщением';
 }

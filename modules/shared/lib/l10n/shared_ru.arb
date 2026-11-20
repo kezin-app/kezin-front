@@ -41,5 +41,11 @@
   "mapUnavailable": "Карта недоступна",
   "locationSelected": "Выбрано",
   "eventCancelled": "Встреча отменена",
-  "mapRouteHint": "Откроет приложение карт"
+  "mapRouteHint": "Откроет приложение карт",
+  "notificationUnread": "Не прочитано",
+  "messageSending": "Отправляется",
+  "messageSent": "Отправлено",
+  "messageFailed": "Не отправлено",
+  "messageSend": "Отправить сообщение",
+  "messageActions": "Действия с сообщением"
 }

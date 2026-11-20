@@ -1,0 +1,23 @@
+import 'package:design_system/design_system.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// `Product/Shared/AuthHero`: the welcome art of the sign-in screen
+/// (BRQ-01 S3 / S4 entry), drawn by the design system's
+/// `KezinAuthHeroArt` in the colours of the current theme.
+///
+/// Fills the width it is given up to the Figma 392 and keeps the 392 × 340
+/// ratio, centred; without a width bound it is 392 × 340. Decorative
+/// (excluded from semantics). Static: the Figma motion is deferred
+/// (decision A1).
+class KezinAuthHero extends StatelessWidget {
+  const KezinAuthHero({super.key});
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: ConstrainedBox(
+      constraints: BoxConstraints(maxWidth: KezinSize.authHero.width),
+      // The art keeps the 392 : 340 ratio.
+      child: const KezinAuthHeroArt(),
+    ),
+  );
+}

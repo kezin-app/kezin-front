@@ -50,12 +50,15 @@ class $AssetsIllustrationsGen {
 class $AssetsMediaGen {
   const $AssetsMediaGen();
 
+  /// File path: assets/media/auth_hero.svg
+  SvgGenImage get authHero => const SvgGenImage('assets/media/auth_hero.svg');
+
   /// File path: assets/media/cover_mountains.svg
   SvgGenImage get coverMountains =>
       const SvgGenImage('assets/media/cover_mountains.svg');
 
   /// List of all assets
-  List<SvgGenImage> get values => [coverMountains];
+  List<SvgGenImage> get values => [authHero, coverMountains];
 }
 
 class $AssetsIconsCountryFlagsGen {

@@ -352,6 +352,42 @@ abstract class SharedLocalizations {
   /// In en, this message translates to:
   /// **'Opens the maps app'**
   String get mapRouteHint;
+
+  /// Announced by Product/Shared/NotificationItem while unread, so unread is not shown by colour alone (BRQ-10 S3).
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get notificationUnread;
+
+  /// Delivery state of an outgoing Product/Shared/MessageBubble (BRQ-09 S1).
+  ///
+  /// In en, this message translates to:
+  /// **'Sending'**
+  String get messageSending;
+
+  /// Delivery state of an outgoing Product/Shared/MessageBubble (BRQ-09 S1 step 2).
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get messageSent;
+
+  /// Delivery state of an outgoing Product/Shared/MessageBubble that failed (BRQ-09 A4).
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent'**
+  String get messageFailed;
+
+  /// Accessible name of the send button of Product/Shared/MessageComposer.
+  ///
+  /// In en, this message translates to:
+  /// **'Send message'**
+  String get messageSend;
+
+  /// Accessible long-press action of Product/Shared/MessageBubble: opens report and block (BRQ-09 S2, S3).
+  ///
+  /// In en, this message translates to:
+  /// **'Message actions'**
+  String get messageActions;
 }
 
 class _SharedLocalizationsDelegate
