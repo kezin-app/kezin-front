@@ -312,4 +312,19 @@ abstract final class KezinSize {
 
   /// Most an image viewer image can be pinched up to.
   static const double imageViewerMaxZoom = 4;
+
+  /// Picker row of the `…/Picker` fields (Figma rule 11.11.2026): the
+  /// label column is at least 120 wide, the value at most 180, the pill at
+  /// least 40 high with a 20 dp leading icon.
+  static const double pickerRowLabelMinWidth = 120;
+  static const double pickerRowValueMaxWidth = 180;
+  static const double pickerRowPill = 40;
+  static const double pickerRowIcon = 20;
+
+  /// The least width the pill keeps beside the label; narrower rows put
+  /// the pill under the label (no Figma value).
+  static const double pickerRowPillMinWidth = 80;
+
+  /// Width of the list a picker row opens under its pill.
+  static const double pickerListWidth = 280;
 }

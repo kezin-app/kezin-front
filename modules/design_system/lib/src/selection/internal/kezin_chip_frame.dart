@@ -20,6 +20,8 @@ class KezinChipFrame extends StatelessWidget {
     this.trailing,
     this.selected,
     this.inMutuallyExclusiveGroup = false,
+    this.expanded,
+    this.focusNode,
     super.key,
   });
 
@@ -42,6 +44,10 @@ class KezinChipFrame extends StatelessWidget {
   final bool? selected;
   final bool inMutuallyExclusiveGroup;
 
+  /// Whether the list the chip opens is showing; null when it opens none.
+  final bool? expanded;
+  final FocusNode? focusNode;
+
   @override
   Widget build(BuildContext context) {
     final leading = this.leading;
@@ -53,6 +59,8 @@ class KezinChipFrame extends StatelessWidget {
       onTap: onTap,
       selected: selected,
       inMutuallyExclusiveGroup: inMutuallyExclusiveGroup,
+      expanded: expanded,
+      focusNode: focusNode,
       minSize: const Size(0, KezinSize.chip),
       padding: EdgeInsetsDirectional.fromSTEB(
         leading == null ? KezinSpacing.spacing12 : KezinSpacing.spacing8,

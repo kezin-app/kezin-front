@@ -1,8 +1,8 @@
 import 'package:admin_users/src/common/presentation/extensions/admin_users_context_x.dart';
 import 'package:admin_users/src/features/users/domain/entities/users_query.dart';
 import 'package:admin_users/src/features/users/presentation/extensions/admin_user_localization_x.dart';
+import 'package:admin_users/src/features/users/presentation/widgets/users_created_at_filter.dart';
 import 'package:design_system/design_system.dart';
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
@@ -166,11 +166,9 @@ class UsersFiltersMenuButton extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: DesignSpacingTokens.md),
-                _CreatedAtRangeTile(
+                UsersCreatedAtFilter(
                   from: draft.createdAtFrom,
                   to: draft.createdAtTo,
-                  allLabel: l10n.usersCreatedAtFilterAll,
-                  label: l10n.usersColumnCreatedAt,
                   onChanged: (from, to) => setState(() {
                     draft
                       ..createdAtFrom = from
@@ -280,86 +278,4 @@ class _FilterDropdown<T extends Object> extends StatelessWidget {
       onChanged: onChanged,
     );
   }
-}
-
-class _CreatedAtRangeTile extends StatelessWidget {
-  const _CreatedAtRangeTile({
-    required this.from,
-    required this.to,
-    required this.label,
-    required this.allLabel,
-    required this.onChanged,
-  });
-
-  final DateTime? from;
-  final DateTime? to;
-  final String label;
-  final String allLabel;
-  final void Function(DateTime? from, DateTime? to) onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final active = from != null || to != null;
-    return Container(
-      decoration: BoxDecoration(
-        border: Border.all(color: context.designColors.outlineVariant),
-        borderRadius: BorderRadius.circular(DesignRadiusTokens.md),
-      ),
-      child: ListTile(
-        leading: const Icon(Icons.calendar_today),
-        title: Text(label),
-        subtitle: Text(_selectedLabel(context)),
-        trailing: active
-            ? IconButton(
-                tooltip: allLabel,
-                icon: const Icon(Icons.close),
-                onPressed: () => onChanged(null, null),
-              )
-            : const Icon(Icons.chevron_right),
-        onTap: () => _selectRange(context),
-      ),
-    );
-  }
-
-  Future<void> _selectRange(BuildContext context) async {
-    final now = DateTime.now();
-    final initialStart =
-        from?.toLocal() ?? now.subtract(const Duration(days: 7));
-    final initialEnd = to?.toLocal() ?? now;
-    final range = await showDateRangePicker(
-      context: context,
-      firstDate: DateTime(2020),
-      lastDate: now,
-      initialDateRange: DateTimeRange(start: initialStart, end: initialEnd),
-    );
-    if (range == null) {
-      return;
-    }
-    onChanged(_startOfDay(range.start), _endOfDay(range.end));
-  }
-
-  String _selectedLabel(BuildContext context) {
-    if (from == null && to == null) {
-      return allLabel;
-    }
-
-    final format = DateFormat.yMd(Localizations.localeOf(context).toString());
-
-    return switch ((from, to)) {
-      (final from?, final to?) =>
-        '${format.format(from.toLocal())} - ${format.format(to.toLocal())}',
-
-      (final from?, null) => '${format.format(from.toLocal())} - ',
-
-      (null, final to?) => ' - ${format.format(to.toLocal())}',
-
-      (null, null) => allLabel,
-    };
-  }
-
-  DateTime _startOfDay(DateTime value) =>
-      DateTime(value.year, value.month, value.day);
-
-  DateTime _endOfDay(DateTime value) =>
-      DateTime(value.year, value.month, value.day, 23, 59, 59, 999);
 }

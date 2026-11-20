@@ -178,4 +178,25 @@ class AdminUsersLocalizationsKk extends AdminUsersLocalizations {
 
   @override
   String get userValueCopied => 'Көшірілді';
+
+  @override
+  String get usersFiltersApply => 'Қолдану';
+
+  @override
+  String get usersFiltersCancel => 'Болдырмау';
+
+  @override
+  String usersCreatedAtFrom(String date) {
+    return '$date бастап';
+  }
+
+  @override
+  String usersCreatedAtUntil(String date) {
+    return '$date дейін';
+  }
+
+  @override
+  String usersCreatedAtRange(String from, String to) {
+    return '$from – $to';
+  }
 }

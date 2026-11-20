@@ -178,4 +178,25 @@ class AdminUsersLocalizationsEn extends AdminUsersLocalizations {
 
   @override
   String get userValueCopied => 'Copied';
+
+  @override
+  String get usersFiltersApply => 'Apply';
+
+  @override
+  String get usersFiltersCancel => 'Cancel';
+
+  @override
+  String usersCreatedAtFrom(String date) {
+    return 'from $date';
+  }
+
+  @override
+  String usersCreatedAtUntil(String date) {
+    return 'until $date';
+  }
+
+  @override
+  String usersCreatedAtRange(String from, String to) {
+    return '$from – $to';
+  }
 }

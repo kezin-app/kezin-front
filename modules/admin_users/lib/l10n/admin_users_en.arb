@@ -26,14 +26,20 @@
   "usersActiveFilter": "{label}: {value}",
   "@usersActiveFilter": {
     "placeholders": {
-      "label": { "type": "String" },
-      "value": { "type": "String" }
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
     }
   },
   "usersSearchResults": "Results for \"{search}\"",
   "@usersSearchResults": {
     "placeholders": {
-      "search": { "type": "String" }
+      "search": {
+        "type": "String"
+      }
     }
   },
   "usersRetry": "Retry",
@@ -57,8 +63,12 @@
   "usersPagination": "Page {page} of {totalPages}",
   "@usersPagination": {
     "placeholders": {
-      "page": { "type": "int" },
-      "totalPages": { "type": "int" }
+      "page": {
+        "type": "int"
+      },
+      "totalPages": {
+        "type": "int"
+      }
     }
   },
   "usersYes": "Yes",
@@ -73,5 +83,43 @@
   "userValueCopied": "Copied",
   "@userValueCopied": {
     "description": "Announced after a user detail value is copied to the clipboard."
+  },
+  "usersFiltersApply": "Apply",
+  "@usersFiltersApply": {
+    "description": "Button that applies the period chosen in the created-at filter picker."
+  },
+  "usersFiltersCancel": "Cancel",
+  "@usersFiltersCancel": {
+    "description": "Button that closes the created-at filter picker without a change."
+  },
+  "usersCreatedAtFrom": "from {date}",
+  "@usersCreatedAtFrom": {
+    "description": "Created-at filter with only a start date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "usersCreatedAtUntil": "until {date}",
+  "@usersCreatedAtUntil": {
+    "description": "Created-at filter with only an end date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "usersCreatedAtRange": "{from} – {to}",
+  "@usersCreatedAtRange": {
+    "description": "Created-at filter whose start and end dates are stored in reverse order; shown as stored.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
   }
 }

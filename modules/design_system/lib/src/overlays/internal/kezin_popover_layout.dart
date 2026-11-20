@@ -22,6 +22,7 @@ class KezinPopoverLayout extends MultiChildLayoutDelegate {
     required this.textDirection,
     required this.arrow,
     required this.gap,
+    this.alignEnd = false,
   });
 
   final Rect anchor;
@@ -30,6 +31,12 @@ class KezinPopoverLayout extends MultiChildLayoutDelegate {
   final TextDirection textDirection;
   final bool arrow;
   final double gap;
+
+  /// Above or below the anchor: the surface's end edge (right in LTR, left
+  /// in RTL) on the anchor's end edge instead of centred, still clamped to
+  /// [bounds]. Ignored for start and end placements, which centre the
+  /// surface vertically on the anchor.
+  final bool alignEnd;
 
   @override
   void performLayout(Size size) {
@@ -79,8 +86,16 @@ class KezinPopoverLayout extends MultiChildLayoutDelegate {
     final double x;
     final double y;
     if (vertical) {
+      final double start;
+      if (!alignEnd) {
+        start = anchor.center.dx - surface.width / 2;
+      } else if (rtl) {
+        start = anchor.left;
+      } else {
+        start = anchor.right - surface.width;
+      }
       x = _clamp(
-        anchor.center.dx - surface.width / 2,
+        start,
         area.left,
         area.right - surface.width,
       );
@@ -165,5 +180,6 @@ class KezinPopoverLayout extends MultiChildLayoutDelegate {
       oldDelegate.placement != placement ||
       oldDelegate.textDirection != textDirection ||
       oldDelegate.arrow != arrow ||
-      oldDelegate.gap != gap;
+      oldDelegate.gap != gap ||
+      oldDelegate.alignEnd != alignEnd;
 }

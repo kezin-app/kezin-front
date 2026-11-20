@@ -1,0 +1,354 @@
+import 'dart:ui' show SemanticsValidationResult;
+
+import 'package:design_system/gen/l10n/design_system_localizations.dart';
+import 'package:design_system/src/actions/kezin_button.dart';
+import 'package:design_system/src/actions/kezin_icon_button.dart';
+import 'package:design_system/src/extensions/build_context_kezin_x.dart';
+import 'package:design_system/src/icons/kezin_icon.dart';
+import 'package:design_system/src/icons/kezin_icons.dart';
+import 'package:design_system/src/inputs/internal/kezin_field_root.dart';
+import 'package:design_system/src/inputs/kezin_field_availability.dart';
+import 'package:design_system/src/tokens/kezin_size.dart';
+import 'package:design_system/src/tokens/kezin_spacing.dart';
+import 'package:design_system/src/tokens/kezin_state.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// The picker row of the `…/Picker` fields (Figma rule "Строка-выбор и
+/// счётчик", 11.11.2026): the label column at the start (`title/medium`,
+/// required asterisk, helper or error `body/small` 4 below) and the value
+/// "pill" at the end, 16 apart.
+///
+/// Pill: `Surface Container High`, Corner/Full, at least 40 high, padding
+/// 8 · 8 · 8 · 16 (12 at the start with a 20 dp leading icon), gap 4; the
+/// value or placeholder in `label/large`, one line, at most 180 wide; the
+/// trailing `Expand More`, `Expand Less` while [open]. Hovered and pressed:
+/// `Surface Container Highest`. Keyboard focus and [open]: a 2 dp `Primary`
+/// stroke inside; an error: an `Error` stroke inside (1 dp, 2 dp while
+/// focused). Read-only: `Surface Container Low`, no chevron, does not
+/// open. Disabled: the row at 38 %, not focusable.
+///
+/// The whole row (at least 48 high) is the target: a tap, Enter or Space
+/// calls [onOpen] with the pill's context, the anchor of the overlay.
+/// Below the width where the pill would get less than 80, the pill goes
+/// under the label. [onClear] adds a clear button after the pill.
+/// Semantics: one button named by the label, valued by the value (or the
+/// placeholder), hinted by the helper or error, `expanded` while [open].
+class KezinPickerRow extends StatefulWidget {
+  const KezinPickerRow({
+    required this.label,
+    required this.onOpen,
+    this.valueText,
+    this.placeholder,
+    this.leadingIcon,
+    this.helperText,
+    this.errorText,
+    this.required = false,
+    this.open = false,
+    this.availability = KezinFieldAvailability.enabled,
+    this.focusNode,
+    this.autofocus = false,
+    this.onClear,
+    super.key,
+  });
+
+  final String label;
+
+  /// Called with the pill's context; null for a row that cannot open.
+  final ValueChanged<BuildContext>? onOpen;
+
+  /// The shown value; null shows [placeholder].
+  final String? valueText;
+  final String? placeholder;
+  final KezinIcons? leadingIcon;
+  final String? helperText;
+  final String? errorText;
+  final bool required;
+  final bool open;
+  final KezinFieldAvailability availability;
+  final FocusNode? focusNode;
+  final bool autofocus;
+
+  /// Non-null shows a clear button (`Close`, named "Clear") after the pill
+  /// while a value is shown and the row is enabled.
+  final VoidCallback? onClear;
+
+  @override
+  State<KezinPickerRow> createState() => _KezinPickerRowState();
+}
+
+class _KezinPickerRowState extends State<KezinPickerRow> {
+  final GlobalKey _pillKey = GlobalKey();
+  bool _hovered = false;
+  bool _pressed = false;
+  bool _focusHighlight = false;
+
+  bool get _interactive =>
+      widget.availability.isEnabled && widget.onOpen != null;
+
+  void _open() {
+    final pill = _pillKey.currentContext;
+    if (!_interactive || pill == null) return;
+    widget.onOpen?.call(pill);
+  }
+
+  void _setHovered(bool value) {
+    if (_hovered != value) setState(() => _hovered = value);
+  }
+
+  void _setPressed(bool value) {
+    if (_pressed != value) setState(() => _pressed = value);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.kezinColors;
+    final text = context.kezinText;
+    final availability = widget.availability;
+    final disabled = availability.isDisabled;
+    final readOnly = availability.isReadOnly;
+    final error = disabled ? null : widget.errorText;
+    final supporting = error ?? widget.helperText;
+    final value = widget.valueText;
+    final shown = value ?? widget.placeholder;
+    final interactive = _interactive;
+    final leadingIcon = widget.leadingIcon;
+
+    final Color fill;
+    if (readOnly) {
+      fill = scheme.surfaceContainerLow;
+    } else if (interactive && (_hovered || _pressed)) {
+      fill = scheme.surfaceContainerHighest;
+    } else {
+      fill = scheme.surfaceContainerHigh;
+    }
+    final emphasized = !disabled && (_focusHighlight || widget.open);
+    final BorderSide stroke;
+    if (error != null) {
+      stroke = BorderSide(
+        color: scheme.error,
+        width: emphasized
+            ? KezinSize.strokeEmphasized
+            : KezinSize.strokeDefault,
+      );
+    } else if (emphasized) {
+      stroke = context.kezinElevations.focusIndicator.copyWith(
+        color: scheme.primary,
+      );
+    } else {
+      stroke = BorderSide.none;
+    }
+
+    final pill = DecoratedBox(
+      key: _pillKey,
+      decoration: ShapeDecoration(
+        color: fill,
+        shape: StadiumBorder(side: stroke),
+      ),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: KezinSize.pickerRowPill),
+        child: Padding(
+          padding: EdgeInsetsDirectional.fromSTEB(
+            leadingIcon == null
+                ? KezinSpacing.spacing16
+                : KezinSpacing.spacing12,
+            KezinSpacing.spacing8,
+            KezinSpacing.spacing8,
+            KezinSpacing.spacing8,
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: KezinSpacing.spacing4,
+            children: [
+              if (leadingIcon != null)
+                KezinIcon(
+                  leadingIcon,
+                  size: KezinSize.pickerRowIcon,
+                  color: scheme.onSurfaceVariant,
+                ),
+              if (shown != null)
+                Flexible(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      maxWidth: KezinSize.pickerRowValueMaxWidth,
+                    ),
+                    child: Text(
+                      shown,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      softWrap: false,
+                      style: text.labelLarge?.copyWith(
+                        color: value == null
+                            ? scheme.onSurfaceVariant
+                            : scheme.onSurface,
+                      ),
+                    ),
+                  ),
+                ),
+              if (!readOnly && (widget.onOpen != null || disabled))
+                KezinIcon(
+                  widget.open ? KezinIcons.expandLess : KezinIcons.expandMore,
+                  color: scheme.onSurfaceVariant,
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    final labelColumn = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: KezinSpacing.spacing4,
+      children: [
+        ExcludeSemantics(
+          child: Row(
+            spacing: KezinSpacing.spacing4,
+            children: [
+              Flexible(
+                child: Text(
+                  widget.label,
+                  style: text.titleMedium?.copyWith(color: scheme.onSurface),
+                ),
+              ),
+              if (widget.required)
+                Text(
+                  '*',
+                  style: text.titleMedium?.copyWith(color: scheme.error),
+                ),
+            ],
+          ),
+        ),
+        // Announced when it appears; the row also reads it as hint.
+        if (error != null)
+          Semantics(
+            container: true,
+            liveRegion: true,
+            child: Text(
+              error,
+              style: text.bodySmall?.copyWith(color: scheme.error),
+            ),
+          )
+        else if (supporting != null)
+          ExcludeSemantics(
+            child: Text(
+              supporting,
+              style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+            ),
+          ),
+      ],
+    );
+
+    final onClear = widget.onClear;
+    final clear = onClear != null && value != null && availability.isEnabled
+        ? KezinIconButton(
+            icon: KezinIcons.close,
+            type: KezinButtonType.text,
+            semanticLabel: DesignSystemLocalizations.of(context).fieldClear,
+            onPressed: onClear,
+          )
+        : null;
+    final trailing = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Flexible(child: ExcludeSemantics(child: pill)),
+        ?clear,
+      ],
+    );
+
+    final row = LayoutBuilder(
+      builder: (context, constraints) {
+        // The label column keeps at least 120 and the pill gets the rest;
+        // when that leaves the pill less than its own minimum, the pill
+        // goes under the label.
+        final reserved = clear == null ? 0 : KezinSize.touchTargetMobile;
+        final pillMax = constraints.hasBoundedWidth
+            ? constraints.maxWidth -
+                  KezinSpacing.spacing16 -
+                  KezinSize.pickerRowLabelMinWidth -
+                  reserved
+            : double.infinity;
+        if (pillMax < KezinSize.pickerRowPillMinWidth) {
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: KezinSpacing.spacing8,
+            children: [labelColumn, trailing],
+          );
+        }
+        return ConstrainedBox(
+          constraints: const BoxConstraints(
+            minHeight: KezinSize.touchTargetMobile,
+          ),
+          child: Row(
+            spacing: KezinSpacing.spacing16,
+            children: [
+              Expanded(child: labelColumn),
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: pillMax + reserved),
+                child: trailing,
+              ),
+            ],
+          ),
+        );
+      },
+    );
+
+    final control = FocusableActionDetector(
+      focusNode: widget.focusNode,
+      autofocus: widget.autofocus,
+      enabled: !disabled,
+      mouseCursor: interactive ? SystemMouseCursors.click : MouseCursor.defer,
+      onShowFocusHighlight: (value) {
+        if (_focusHighlight != value) setState(() => _focusHighlight = value);
+      },
+      onShowHoverHighlight: _setHovered,
+      shortcuts: const {
+        SingleActivator(LogicalKeyboardKey.enter): ActivateIntent(),
+        SingleActivator(LogicalKeyboardKey.numpadEnter): ActivateIntent(),
+        SingleActivator(LogicalKeyboardKey.space): ActivateIntent(),
+      },
+      actions: {
+        ActivateIntent: CallbackAction<ActivateIntent>(
+          onInvoke: (_) {
+            _open();
+            return null;
+          },
+        ),
+      },
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        excludeFromSemantics: true,
+        onTap: interactive ? _open : null,
+        onTapDown: interactive ? (_) => _setPressed(true) : null,
+        onTapUp: interactive ? (_) => _setPressed(false) : null,
+        onTapCancel: interactive ? () => _setPressed(false) : null,
+        child: row,
+      ),
+    );
+
+    return KezinFieldRoot(
+      children: [
+        Opacity(
+          opacity: disabled ? KezinState.disabledContent : 1,
+          child: Semantics(
+            container: true,
+            button: true,
+            enabled: !disabled,
+            readOnly: readOnly,
+            expanded: readOnly || widget.onOpen == null ? null : widget.open,
+            isRequired: widget.required,
+            validationResult: error != null
+                ? SemanticsValidationResult.invalid
+                : SemanticsValidationResult.none,
+            label: widget.label,
+            value: shown,
+            hint: supporting,
+            onTap: interactive ? _open : null,
+            child: control,
+          ),
+        ),
+      ],
+    );
+  }
+}

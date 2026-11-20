@@ -331,6 +331,72 @@ abstract class DesignSystemLocalizations {
   /// In en, this message translates to:
   /// **'Check your internet connection and open the photo again.'**
   String get imageViewerErrorDescription;
+
+  /// Error under an editable Shared/DateField when the text is not a date; example is a sample date in the locale format.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the date as {example}'**
+  String fieldDateInvalid(String example);
+
+  /// Error under an editable Shared/DateField or Shared/DateRangeField when a typed date is outside the allowed dates.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date from {first} to {last}'**
+  String fieldDateOutOfRange(String first, String last);
+
+  /// Error under an editable Shared/DateRangeField when the text is not a period; example is a sample period in the locale format.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the period as {example}'**
+  String fieldDateRangeInvalid(String example);
+
+  /// Error under an editable Shared/DateRangeField when the typed end date is before the start date.
+  ///
+  /// In en, this message translates to:
+  /// **'The end of the period is before its start'**
+  String get fieldDateRangeOrder;
+
+  /// Error under an editable Shared/TimeField when the text is not a time; example is a sample time.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the time as {example}'**
+  String fieldTimeInvalid(String example);
+
+  /// Accessible name of the chevron button of an editable Shared/SelectField or Shared/Combobox.
+  ///
+  /// In en, this message translates to:
+  /// **'Show options'**
+  String get fieldShowOptions;
+
+  /// Accessible name of the chevron button of an editable Shared/DateField or Shared/DateRangeField.
+  ///
+  /// In en, this message translates to:
+  /// **'Open calendar'**
+  String get fieldOpenCalendar;
+
+  /// Accessible name of the chevron button of an editable Shared/TimeField.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose time'**
+  String get fieldOpenTimePicker;
+
+  /// Announced to screen readers when the list of an editable Shared/Combobox or Shared/SelectField opens or changes; count is the number of rows the list shows.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No results} =1{1 result} other{{count} results}}'**
+  String comboboxResults(int count);
+
+  /// Error under an editable Shared/DateField or Shared/DateRangeField when a typed day is within the allowed dates but not selectable.
+  ///
+  /// In en, this message translates to:
+  /// **'This day is not available'**
+  String get fieldDateUnavailable;
+
+  /// Error under an editable Shared/TimeField when the typed minutes are not a multiple of the minute step.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose minutes in steps of {step}'**
+  String fieldTimeStep(int step);
 }
 
 class _DesignSystemLocalizationsDelegate

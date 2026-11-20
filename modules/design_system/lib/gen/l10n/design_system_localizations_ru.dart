@@ -133,4 +133,58 @@ class DesignSystemLocalizationsRu extends DesignSystemLocalizations {
   @override
   String get imageViewerErrorDescription =>
       'Проверьте подключение к интернету и откройте фотографию ещё раз.';
+
+  @override
+  String fieldDateInvalid(String example) {
+    return 'Введите дату в формате $example';
+  }
+
+  @override
+  String fieldDateOutOfRange(String first, String last) {
+    return 'Выберите дату с $first по $last';
+  }
+
+  @override
+  String fieldDateRangeInvalid(String example) {
+    return 'Введите период в формате $example';
+  }
+
+  @override
+  String get fieldDateRangeOrder => 'Конец периода раньше начала';
+
+  @override
+  String fieldTimeInvalid(String example) {
+    return 'Введите время в формате $example';
+  }
+
+  @override
+  String get fieldShowOptions => 'Показать варианты';
+
+  @override
+  String get fieldOpenCalendar => 'Открыть календарь';
+
+  @override
+  String get fieldOpenTimePicker => 'Выбрать время';
+
+  @override
+  String comboboxResults(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count результата',
+      many: '$count результатов',
+      few: '$count результата',
+      one: '$count результат',
+      zero: 'Ничего не найдено',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fieldDateUnavailable => 'Этот день недоступен';
+
+  @override
+  String fieldTimeStep(int step) {
+    return 'Выберите минуты с шагом $step';
+  }
 }

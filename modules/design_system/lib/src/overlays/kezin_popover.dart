@@ -48,7 +48,9 @@ class KezinPopover extends StatelessWidget {
   /// The popover opens on the [placement] side and flips when the window
   /// has no room there; it stays 8 dp inside the safe area. Focus moves
   /// into the popover and returns to the anchor when it closes. A title
-  /// adds a header with a close button.
+  /// adds a header with a close button. [alignEnd] lines the popover's end
+  /// edge up with the anchor's (Figma: the list of a picker row) instead
+  /// of centring it, above or below the anchor.
   static Future<T?> show<T>(
     BuildContext anchorContext, {
     required WidgetBuilder builder,
@@ -56,6 +58,7 @@ class KezinPopover extends StatelessWidget {
     KezinPopoverPlacement placement = KezinPopoverPlacement.bottom,
     bool showArrow = true,
     bool padded = true,
+    bool alignEnd = false,
   }) {
     final navigator = Navigator.of(anchorContext, rootNavigator: true);
     final anchor = _anchorRect(anchorContext, navigator);
@@ -85,6 +88,7 @@ class KezinPopover extends StatelessWidget {
             fallbackAnchor: anchor,
             placement: placement,
             showArrow: showArrow,
+            alignEnd: alignEnd,
             // Built under the route's overlay scope, so close finds it.
             popover: Builder(
               builder: (scoped) => KezinPopover(
@@ -189,6 +193,7 @@ class _AnchoredPopover extends StatefulWidget {
     required this.fallbackAnchor,
     required this.placement,
     required this.showArrow,
+    required this.alignEnd,
     required this.popover,
   });
 
@@ -199,6 +204,7 @@ class _AnchoredPopover extends StatefulWidget {
   final Rect? fallbackAnchor;
   final KezinPopoverPlacement placement;
   final bool showArrow;
+  final bool alignEnd;
   final Widget popover;
 
   @override
@@ -242,6 +248,7 @@ class _AnchoredPopoverState extends State<_AnchoredPopover> {
         placement: widget.placement,
         textDirection: Directionality.of(context),
         arrow: widget.showArrow,
+        alignEnd: widget.alignEnd,
         gap: KezinSpacing.spacing4,
       ),
       children: [

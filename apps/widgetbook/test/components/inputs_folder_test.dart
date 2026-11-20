@@ -2,6 +2,7 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kezin_widgetbook/src/components/actions/action_stage.dart';
 import 'package:kezin_widgetbook/src/components/inputs/inputs_folder.dart';
+import 'package:kezin_widgetbook/src/components/inputs/selection_field_use_cases.dart';
 import 'package:kezin_widgetbook/src/kezin_widgetbook.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
@@ -32,6 +33,12 @@ void main() {
     'FormField': KezinFormField,
     'FormGroup': KezinFormGroup,
     'CountryList': KezinCountryList,
+    'SelectField': KezinSelectField<String>,
+    'Combobox': KezinCombobox<String>,
+    'MultiSelect': KezinMultiSelect<String>,
+    'DateField': KezinDateField,
+    'DateRangeField': KezinDateRangeField,
+    'TimeField': KezinTimeField,
   };
 
   List<WidgetbookComponent> components() => [
@@ -57,6 +64,9 @@ void main() {
     ]);
     expect(useCases['OTP/Input'], ['Length 4', 'Length 6']);
     expect(useCases['OTP/Resend'], ['Cooldown', 'Ready', 'Sending', 'Error']);
+    for (final family in SelectionFieldUseCases.families) {
+      expect(useCases[family], SelectionFieldUseCases.variants.keys);
+    }
   });
 
   /// Checks that each use case renders its Figma variant.
@@ -78,7 +88,78 @@ void main() {
             status,
             reason: reason,
           ),
+    for (final MapEntry(key: name, value: (mode, filled))
+        in SelectionFieldUseCases.variants.entries) ...{
+      'SelectField/$name': (tester, reason) {
+        final field = first<KezinSelectField<String>>(tester);
+        expect(field.inputMode, mode, reason: reason);
+        expect(field.value != null, filled, reason: reason);
+      },
+      'MultiSelect/$name': (tester, reason) {
+        final field = first<KezinMultiSelect<String>>(tester);
+        expect(field.inputMode, mode, reason: reason);
+        expect(field.values.isNotEmpty, filled, reason: reason);
+      },
+      'DateField/$name': (tester, reason) {
+        final field = first<KezinDateField>(tester);
+        expect(field.inputMode, mode, reason: reason);
+        expect(field.value != null, filled, reason: reason);
+      },
+      'DateRangeField/$name': (tester, reason) {
+        final field = first<KezinDateRangeField>(tester);
+        expect(field.inputMode, mode, reason: reason);
+        expect(field.value != null, filled, reason: reason);
+      },
+      'TimeField/$name': (tester, reason) {
+        final field = first<KezinTimeField>(tester);
+        expect(field.inputMode, mode, reason: reason);
+        expect(field.value != null, filled, reason: reason);
+      },
+      'Combobox/$name': (tester, reason) {
+        final field = first<KezinCombobox<String>>(tester);
+        expect(field.inputMode, mode, reason: reason);
+        expect(field.value != null, filled, reason: reason);
+      },
+    },
   };
+
+  testWidgets('a selection field opens its list over the catalogue', (
+    tester,
+  ) async {
+    await pumpCatalogue(
+      tester,
+      '/?path=components/inputs/selectfield/picker-filled',
+    );
+    await tester.tap(find.text('Походы'));
+    await tester.pumpAndSettle();
+    expect(find.byType(KezinPopover), findsOneWidget);
+    await tester.tap(find.text('Бег'));
+    await tester.pumpAndSettle();
+    expect(find.byType(KezinPopover), findsNothing);
+    expect(find.text('Бег'), findsOneWidget);
+  });
+
+  testWidgets('the Combobox use case filters and can show "no results"', (
+    tester,
+  ) async {
+    await pumpCatalogue(
+      tester,
+      '/?path=components/inputs/combobox/editable-empty',
+    );
+    final input = find.descendant(
+      of: find.byType(KezinCombobox<String>),
+      matching: find.byType(EditableText),
+    );
+    await tester.tap(input);
+    await tester.pumpAndSettle();
+    await tester.enterText(input, 'zzz');
+    await tester.pumpAndSettle();
+    expect(find.text('Ничего не найдено'), findsOneWidget);
+    await tester.enterText(input, 'бе');
+    await tester.pumpAndSettle();
+    expect(find.text('Бег'), findsOneWidget);
+    expect(find.text('Кино'), findsNothing);
+  });
 
   testWidgets('every use case renders its input in a sized stage', (
     tester,

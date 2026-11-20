@@ -27,7 +27,9 @@
   "usersSearchResults": "\"{search}\" бойынша нәтижелер",
   "@usersSearchResults": {
     "placeholders": {
-      "search": { "type": "String" }
+      "search": {
+        "type": "String"
+      }
     }
   },
   "usersRetry": "Қайталау",
@@ -51,8 +53,12 @@
   "usersPagination": "{totalPages} беттің {page}-беті",
   "@usersPagination": {
     "placeholders": {
-      "page": { "type": "int" },
-      "totalPages": { "type": "int" }
+      "page": {
+        "type": "int"
+      },
+      "totalPages": {
+        "type": "int"
+      }
     }
   },
   "usersYes": "Иә",
@@ -64,5 +70,10 @@
   "usersStatusBlocked": "Бұғатталған",
   "usersStatusDeletionRequested": "Жою сұралды",
   "usersStatusDeleted": "Жойылған",
-  "userValueCopied": "Көшірілді"
+  "userValueCopied": "Көшірілді",
+  "usersFiltersApply": "Қолдану",
+  "usersFiltersCancel": "Болдырмау",
+  "usersCreatedAtFrom": "{date} бастап",
+  "usersCreatedAtUntil": "{date} дейін",
+  "usersCreatedAtRange": "{from} – {to}"
 }

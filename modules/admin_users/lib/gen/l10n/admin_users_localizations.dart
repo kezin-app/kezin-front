@@ -427,6 +427,36 @@ abstract class AdminUsersLocalizations {
   /// In en, this message translates to:
   /// **'Copied'**
   String get userValueCopied;
+
+  /// Button that applies the period chosen in the created-at filter picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get usersFiltersApply;
+
+  /// Button that closes the created-at filter picker without a change.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get usersFiltersCancel;
+
+  /// Created-at filter with only a start date.
+  ///
+  /// In en, this message translates to:
+  /// **'from {date}'**
+  String usersCreatedAtFrom(String date);
+
+  /// Created-at filter with only an end date.
+  ///
+  /// In en, this message translates to:
+  /// **'until {date}'**
+  String usersCreatedAtUntil(String date);
+
+  /// Created-at filter whose start and end dates are stored in reverse order; shown as stored.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} – {to}'**
+  String usersCreatedAtRange(String from, String to);
 }
 
 class _AdminUsersLocalizationsDelegate

@@ -37,5 +37,16 @@
   "timePickerHours": "Сағат",
   "timePickerMinutes": "Минут",
   "imageViewerLoading": "Фотосурет жүктелуде…",
-  "imageViewerErrorDescription": "Интернет байланысын тексеріп, фотосуретті қайта ашыңыз."
+  "imageViewerErrorDescription": "Интернет байланысын тексеріп, фотосуретті қайта ашыңыз.",
+  "fieldDateInvalid": "Күнді {example} пішімінде енгізіңіз",
+  "fieldDateOutOfRange": "{first} – {last} аралығындағы күнді таңдаңыз",
+  "fieldDateRangeInvalid": "Кезеңді {example} пішімінде енгізіңіз",
+  "fieldDateRangeOrder": "Кезеңнің соңы басынан ерте",
+  "fieldTimeInvalid": "Уақытты {example} пішімінде енгізіңіз",
+  "fieldShowOptions": "Нұсқаларды көрсету",
+  "fieldOpenCalendar": "Күнтізбені ашу",
+  "fieldOpenTimePicker": "Уақытты таңдау",
+  "comboboxResults": "{count, plural, =0{Ештеңе табылмады} other{{count} нәтиже}}",
+  "fieldDateUnavailable": "Бұл күн қолжетімсіз",
+  "fieldTimeStep": "Минуттарды {step} қадаммен таңдаңыз"
 }

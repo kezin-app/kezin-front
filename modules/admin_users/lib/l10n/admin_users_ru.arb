@@ -27,7 +27,9 @@
   "usersSearchResults": "Результаты для \"{search}\"",
   "@usersSearchResults": {
     "placeholders": {
-      "search": { "type": "String" }
+      "search": {
+        "type": "String"
+      }
     }
   },
   "usersRetry": "Повторить",
@@ -51,8 +53,12 @@
   "usersPagination": "Страница {page} из {totalPages}",
   "@usersPagination": {
     "placeholders": {
-      "page": { "type": "int" },
-      "totalPages": { "type": "int" }
+      "page": {
+        "type": "int"
+      },
+      "totalPages": {
+        "type": "int"
+      }
     }
   },
   "usersYes": "Да",
@@ -64,5 +70,10 @@
   "usersStatusBlocked": "Заблокирован",
   "usersStatusDeletionRequested": "Запрошено удаление",
   "usersStatusDeleted": "Удален",
-  "userValueCopied": "Скопировано"
+  "userValueCopied": "Скопировано",
+  "usersFiltersApply": "Применить",
+  "usersFiltersCancel": "Отмена",
+  "usersCreatedAtFrom": "с {date}",
+  "usersCreatedAtUntil": "по {date}",
+  "usersCreatedAtRange": "{from} – {to}"
 }

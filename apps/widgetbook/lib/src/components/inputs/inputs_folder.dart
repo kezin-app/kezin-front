@@ -2,12 +2,14 @@ import 'package:design_system/design_system.dart';
 import 'package:kezin_widgetbook/src/components/actions/action_knobs.dart';
 import 'package:kezin_widgetbook/src/components/actions/action_stage.dart';
 import 'package:kezin_widgetbook/src/components/inputs/input_knobs.dart';
+import 'package:kezin_widgetbook/src/components/inputs/selection_field_use_cases.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 /// `Components → Inputs`: the text-entry components of page
 /// `01 — Base · Shared`, one use case per Figma variant. Other Figma
 /// properties are knobs, with a label-length and a container-width knob on
-/// every use case. Search is `Components → Search`.
+/// every use case. Search is `Components → Search`; the selection fields
+/// come from [SelectionFieldUseCases].
 abstract final class InputsFolder {
   static const String name = 'Inputs';
 
@@ -23,6 +25,7 @@ abstract final class InputsFolder {
     'FormField',
     'FormGroup',
     'CountryList',
+    ...SelectionFieldUseCases.families,
   ];
 
   /// Figma sets of `Shared/TextField/*` as use-case names.
@@ -59,6 +62,7 @@ abstract final class InputsFolder {
       _formField(),
       _formGroup(),
       _countryList(),
+      ...SelectionFieldUseCases.components(),
     ],
   );
 

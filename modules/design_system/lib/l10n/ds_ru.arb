@@ -37,5 +37,16 @@
   "timePickerHours": "Часы",
   "timePickerMinutes": "Минуты",
   "imageViewerLoading": "Загружаем фотографию…",
-  "imageViewerErrorDescription": "Проверьте подключение к интернету и откройте фотографию ещё раз."
+  "imageViewerErrorDescription": "Проверьте подключение к интернету и откройте фотографию ещё раз.",
+  "fieldDateInvalid": "Введите дату в формате {example}",
+  "fieldDateOutOfRange": "Выберите дату с {first} по {last}",
+  "fieldDateRangeInvalid": "Введите период в формате {example}",
+  "fieldDateRangeOrder": "Конец периода раньше начала",
+  "fieldTimeInvalid": "Введите время в формате {example}",
+  "fieldShowOptions": "Показать варианты",
+  "fieldOpenCalendar": "Открыть календарь",
+  "fieldOpenTimePicker": "Выбрать время",
+  "comboboxResults": "{count, plural, =0{Ничего не найдено} one{{count} результат} few{{count} результата} many{{count} результатов} other{{count} результата}}",
+  "fieldDateUnavailable": "Этот день недоступен",
+  "fieldTimeStep": "Выберите минуты с шагом {step}"
 }

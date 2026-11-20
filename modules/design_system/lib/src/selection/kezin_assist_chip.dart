@@ -16,6 +16,8 @@ class KezinAssistChip extends StatelessWidget {
     required this.onPressed,
     this.icon,
     this.enabled = true,
+    this.expanded,
+    this.focusNode,
     super.key,
   }) : assert(label != '', 'A chip needs a label');
 
@@ -29,6 +31,10 @@ class KezinAssistChip extends StatelessWidget {
 
   /// Figma `Availability`.
   final bool enabled;
+
+  /// For a chip that opens a list: whether the list is showing.
+  final bool? expanded;
+  final FocusNode? focusNode;
 
   @override
   Widget build(BuildContext context) {
@@ -51,6 +57,8 @@ class KezinAssistChip extends StatelessWidget {
       label: label,
       enabled: enabled,
       onTap: enabled ? onPressed : null,
+      expanded: expanded,
+      focusNode: focusNode,
       leading: icon == null ? null : KezinIcon(icon),
     );
   }

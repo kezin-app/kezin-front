@@ -133,4 +133,55 @@ class DesignSystemLocalizationsKk extends DesignSystemLocalizations {
   @override
   String get imageViewerErrorDescription =>
       'Интернет байланысын тексеріп, фотосуретті қайта ашыңыз.';
+
+  @override
+  String fieldDateInvalid(String example) {
+    return 'Күнді $example пішімінде енгізіңіз';
+  }
+
+  @override
+  String fieldDateOutOfRange(String first, String last) {
+    return '$first – $last аралығындағы күнді таңдаңыз';
+  }
+
+  @override
+  String fieldDateRangeInvalid(String example) {
+    return 'Кезеңді $example пішімінде енгізіңіз';
+  }
+
+  @override
+  String get fieldDateRangeOrder => 'Кезеңнің соңы басынан ерте';
+
+  @override
+  String fieldTimeInvalid(String example) {
+    return 'Уақытты $example пішімінде енгізіңіз';
+  }
+
+  @override
+  String get fieldShowOptions => 'Нұсқаларды көрсету';
+
+  @override
+  String get fieldOpenCalendar => 'Күнтізбені ашу';
+
+  @override
+  String get fieldOpenTimePicker => 'Уақытты таңдау';
+
+  @override
+  String comboboxResults(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count нәтиже',
+      zero: 'Ештеңе табылмады',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fieldDateUnavailable => 'Бұл күн қолжетімсіз';
+
+  @override
+  String fieldTimeStep(int step) {
+    return 'Минуттарды $step қадаммен таңдаңыз';
+  }
 }

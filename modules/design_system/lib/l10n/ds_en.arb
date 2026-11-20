@@ -179,5 +179,82 @@
   "imageViewerErrorDescription": "Check your internet connection and open the photo again.",
   "@imageViewerErrorDescription": {
     "description": "Description of the image viewer when a photo cannot be loaded (Status=Error)."
+  },
+  "fieldDateInvalid": "Enter the date as {example}",
+  "@fieldDateInvalid": {
+    "description": "Error under an editable Shared/DateField when the text is not a date; example is a sample date in the locale format.",
+    "placeholders": {
+      "example": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldDateOutOfRange": "Choose a date from {first} to {last}",
+  "@fieldDateOutOfRange": {
+    "description": "Error under an editable Shared/DateField or Shared/DateRangeField when a typed date is outside the allowed dates.",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldDateRangeInvalid": "Enter the period as {example}",
+  "@fieldDateRangeInvalid": {
+    "description": "Error under an editable Shared/DateRangeField when the text is not a period; example is a sample period in the locale format.",
+    "placeholders": {
+      "example": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldDateRangeOrder": "The end of the period is before its start",
+  "@fieldDateRangeOrder": {
+    "description": "Error under an editable Shared/DateRangeField when the typed end date is before the start date."
+  },
+  "fieldTimeInvalid": "Enter the time as {example}",
+  "@fieldTimeInvalid": {
+    "description": "Error under an editable Shared/TimeField when the text is not a time; example is a sample time.",
+    "placeholders": {
+      "example": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldShowOptions": "Show options",
+  "@fieldShowOptions": {
+    "description": "Accessible name of the chevron button of an editable Shared/SelectField or Shared/Combobox."
+  },
+  "fieldOpenCalendar": "Open calendar",
+  "@fieldOpenCalendar": {
+    "description": "Accessible name of the chevron button of an editable Shared/DateField or Shared/DateRangeField."
+  },
+  "fieldOpenTimePicker": "Choose time",
+  "@fieldOpenTimePicker": {
+    "description": "Accessible name of the chevron button of an editable Shared/TimeField."
+  },
+  "comboboxResults": "{count, plural, =0{No results} =1{1 result} other{{count} results}}",
+  "@comboboxResults": {
+    "description": "Announced to screen readers when the list of an editable Shared/Combobox or Shared/SelectField opens or changes; count is the number of rows the list shows.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fieldDateUnavailable": "This day is not available",
+  "@fieldDateUnavailable": {
+    "description": "Error under an editable Shared/DateField or Shared/DateRangeField when a typed day is within the allowed dates but not selectable."
+  },
+  "fieldTimeStep": "Choose minutes in steps of {step}",
+  "@fieldTimeStep": {
+    "description": "Error under an editable Shared/TimeField when the typed minutes are not a multiple of the minute step.",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
   }
 }

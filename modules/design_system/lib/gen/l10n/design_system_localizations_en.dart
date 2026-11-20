@@ -133,4 +133,56 @@ class DesignSystemLocalizationsEn extends DesignSystemLocalizations {
   @override
   String get imageViewerErrorDescription =>
       'Check your internet connection and open the photo again.';
+
+  @override
+  String fieldDateInvalid(String example) {
+    return 'Enter the date as $example';
+  }
+
+  @override
+  String fieldDateOutOfRange(String first, String last) {
+    return 'Choose a date from $first to $last';
+  }
+
+  @override
+  String fieldDateRangeInvalid(String example) {
+    return 'Enter the period as $example';
+  }
+
+  @override
+  String get fieldDateRangeOrder => 'The end of the period is before its start';
+
+  @override
+  String fieldTimeInvalid(String example) {
+    return 'Enter the time as $example';
+  }
+
+  @override
+  String get fieldShowOptions => 'Show options';
+
+  @override
+  String get fieldOpenCalendar => 'Open calendar';
+
+  @override
+  String get fieldOpenTimePicker => 'Choose time';
+
+  @override
+  String comboboxResults(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count results',
+      one: '1 result',
+      zero: 'No results',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fieldDateUnavailable => 'This day is not available';
+
+  @override
+  String fieldTimeStep(int step) {
+    return 'Choose minutes in steps of $step';
+  }
 }

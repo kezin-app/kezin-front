@@ -178,4 +178,25 @@ class AdminUsersLocalizationsRu extends AdminUsersLocalizations {
 
   @override
   String get userValueCopied => 'Скопировано';
+
+  @override
+  String get usersFiltersApply => 'Применить';
+
+  @override
+  String get usersFiltersCancel => 'Отмена';
+
+  @override
+  String usersCreatedAtFrom(String date) {
+    return 'с $date';
+  }
+
+  @override
+  String usersCreatedAtUntil(String date) {
+    return 'по $date';
+  }
+
+  @override
+  String usersCreatedAtRange(String from, String to) {
+    return '$from – $to';
+  }
 }
