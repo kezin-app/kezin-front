@@ -31,6 +31,11 @@ abstract final class KezinSize {
   static const double referenceWidthMobile = 440;
   static const double referenceWidthDesktop = 1440;
 
+  /// Width of the public web header and footer in Figma
+  /// (`Product/Desktop/Header`, `Product/Desktop/Footer`): the 1280 page
+  /// container of the web.
+  static const double referenceWidthWeb = 1280;
+
   /// `Shared/TextField/*/Medium` control height.
   static const double textFieldMedium = 56;
 

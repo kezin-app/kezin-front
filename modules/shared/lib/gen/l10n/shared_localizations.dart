@@ -208,6 +208,18 @@ abstract class SharedLocalizations {
   /// In en, this message translates to:
   /// **'Choose city'**
   String get shellCityHint;
+
+  /// Accessibility hint of the language button of Product/Desktop/Header (its label is the current language, e.g. RU) and title of the language menu it opens.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get shellLanguage;
+
+  /// Accessibility hint of the language button of Product/Desktop/Header: what activating it does.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose language'**
+  String get shellLanguageHint;
 }
 
 class _SharedLocalizationsDelegate

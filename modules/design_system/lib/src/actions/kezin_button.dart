@@ -71,6 +71,8 @@ class KezinButton extends StatelessWidget {
     this.leadingIcon,
     this.trailingIcon,
     this.expand = true,
+    this.semanticLabel,
+    this.semanticHint,
     super.key,
   }) : assert(label != '', 'A button needs a label');
 
@@ -94,6 +96,14 @@ class KezinButton extends StatelessWidget {
   /// content (Figma `HUG`). Defaults to true (founder decision
   /// 2026-11-19). Falls back to hugging where the width is unbounded.
   final bool expand;
+
+  /// Accessible name replacing the visible [label] when the label is an
+  /// abbreviation (for example «Русский» for a language button «RU»).
+  final String? semanticLabel;
+
+  /// What pressing the button does, when the label does not say it (for
+  /// example «Выбрать язык»).
+  final String? semanticHint;
 
   @override
   Widget build(BuildContext context) {
@@ -134,14 +144,19 @@ class KezinButton extends StatelessWidget {
       enabled: enabled,
       busy: loading,
       onTap: onPressed,
+      semanticLabel: semanticLabel,
+      semanticHint: semanticHint,
       minSize: Size(KezinSize.buttonMinWidth, size.minHeight),
       padding: EdgeInsets.symmetric(
         horizontal: size.sidePadding,
         vertical: size.verticalPadding,
       ),
-      child: loading
-          ? KezinLoadingContent(color: style.content, child: content)
-          : content,
+      child: ExcludeSemantics(
+        excluding: semanticLabel != null,
+        child: loading
+            ? KezinLoadingContent(color: style.content, child: content)
+            : content,
+      ),
     );
 
     return expand ? _FillBoundedWidth(child: button) : button;

@@ -35,5 +35,13 @@
   "shellCityHint": "Choose city",
   "@shellCityHint": {
     "description": "Accessibility hint of the tappable city in Product/Mobile/Header: what activating it does."
+  },
+  "shellLanguage": "Language",
+  "@shellLanguage": {
+    "description": "Accessibility hint of the language button of Product/Desktop/Header (its label is the current language, e.g. RU) and title of the language menu it opens."
+  },
+  "shellLanguageHint": "Choose language",
+  "@shellLanguageHint": {
+    "description": "Accessibility hint of the language button of Product/Desktop/Header: what activating it does."
   }
 }

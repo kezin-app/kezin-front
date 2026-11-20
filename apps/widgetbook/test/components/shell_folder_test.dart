@@ -24,6 +24,9 @@ void main() {
     'BottomNavigation': KezinBottomNavigation,
     'MobileHeader': KezinMobileHeader,
     'Sidebar': KezinSidebar,
+    'DesktopHeader': KezinDesktopHeader,
+    'DesktopFooter': KezinDesktopFooter,
+    'MobileFooter': KezinMobileFooter,
   };
 
   List<WidgetbookComponent> components() => [
@@ -51,6 +54,9 @@ void main() {
     expect(useCases['BottomNavigation'], ShellFolder.bottomVariants.keys);
     expect(useCases['MobileHeader'], ShellFolder.headerVariants.keys);
     expect(useCases['Sidebar'], ShellFolder.sidebarVariants.keys);
+    expect(useCases['DesktopHeader'], ShellFolder.desktopHeaderVariants.keys);
+    expect(useCases['DesktopFooter'], ShellFolder.footerVariants);
+    expect(useCases['MobileFooter'], ShellFolder.footerVariants);
   });
 
   testWidgets('every use case renders its component in a stage', (
@@ -97,6 +103,14 @@ void main() {
       expect(first<KezinSidebar>(tester).collapsed, collapsed, reason: name);
       await tester.pumpWidget(const SizedBox.shrink());
     }
+    for (final MapEntry(key: name, value: guest)
+        in ShellFolder.desktopHeaderVariants.entries) {
+      await pumpCatalogue(tester, '/?path=${path('DesktopHeader', name)}');
+      final header = first<KezinDesktopHeader>(tester);
+      expect(header.signInLabel != null, guest, reason: name);
+      expect(header.destinations.length, guest ? 3 : 4, reason: name);
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
   });
 
   testWidgets('selection and the sidebar toggle react to taps', (
@@ -115,5 +129,23 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Collapse menu'));
     await tester.pump();
     expect(first<KezinSidebar>(tester).collapsed, isTrue);
+    await tester.pumpWidget(const SizedBox.shrink());
+
+    await pumpCatalogue(
+      tester,
+      '/?path=${path('DesktopHeader', 'Signed in')}',
+    );
+    await tester.tap(find.text('Уведомления'));
+    await tester.pump();
+    expect(first<KezinDesktopHeader>(tester).selectedIndex, 2);
+    // The catalogue panels may cover the end of the stage; choose directly.
+    first<KezinDesktopHeader>(tester).languages[2].onSelected();
+    await tester.pump();
+    expect(first<KezinDesktopHeader>(tester).languageLabel, 'EN');
+    await tester.pumpWidget(const SizedBox.shrink());
+
+    // A selection does not carry over to the guest variant.
+    await pumpCatalogue(tester, '/?path=${path('DesktopHeader', 'Guest')}');
+    expect(first<KezinDesktopHeader>(tester).selectedIndex, 0);
   });
 }

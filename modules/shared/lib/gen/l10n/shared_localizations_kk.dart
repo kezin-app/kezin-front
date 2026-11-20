@@ -69,4 +69,10 @@ class SharedLocalizationsKk extends SharedLocalizations {
 
   @override
   String get shellCityHint => 'Қаланы таңдау';
+
+  @override
+  String get shellLanguage => 'Тіл';
+
+  @override
+  String get shellLanguageHint => 'Тілді таңдау';
 }

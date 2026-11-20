@@ -17,5 +17,7 @@
   "shellWordmark": "kezin",
   "shellSidebarCollapse": "Мәзірді жию",
   "shellSidebarExpand": "Мәзірді жаю",
-  "shellCityHint": "Қаланы таңдау"
+  "shellCityHint": "Қаланы таңдау",
+  "shellLanguage": "Тіл",
+  "shellLanguageHint": "Тілді таңдау"
 }

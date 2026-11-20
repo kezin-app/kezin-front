@@ -24,6 +24,10 @@ import 'package:material_ui/material_ui.dart';
 /// even the label and a full badge do not fit (five tabs with badges at
 /// 320) lets them share the room with the badge clipped. The badge's
 /// meaning joins the tab's accessible label.
+///
+/// [navigation] draws the same item as a navigation link
+/// (`KezinNavigationTab`): link semantics with the selected state
+/// (`aria-current` on the web) instead of a tab of a tab bar.
 class KezinTabItem extends StatelessWidget {
   const KezinTabItem({
     required this.tab,
@@ -33,6 +37,7 @@ class KezinTabItem extends StatelessWidget {
     required this.hug,
     required this.focusNode,
     required this.onTap,
+    this.navigation = false,
     super.key,
   });
 
@@ -41,8 +46,9 @@ class KezinTabItem extends StatelessWidget {
   final bool selected;
   final bool enabled;
   final bool hug;
-  final FocusNode focusNode;
+  final FocusNode? focusNode;
   final VoidCallback onTap;
+  final bool navigation;
 
   @override
   Widget build(BuildContext context) {
@@ -85,9 +91,10 @@ class KezinTabItem extends StatelessWidget {
       enabled: enabled,
       onTap: onTap,
       selected: selected,
-      inMutuallyExclusiveGroup: true,
+      inMutuallyExclusiveGroup: !navigation,
+      isLink: navigation,
       focusNode: focusNode,
-      role: SemanticsRole.tab,
+      role: navigation ? SemanticsRole.none : SemanticsRole.tab,
       minSize: const Size(0, KezinSize.buttonMedium),
       padding: EdgeInsets.symmetric(
         horizontal: filled ? KezinSpacing.spacing8 : KezinSpacing.spacing16,

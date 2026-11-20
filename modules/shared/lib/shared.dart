@@ -31,6 +31,10 @@ export 'src/models/preferences/user_preferences_model/user_preferences_model.dar
 export 'src/models/sessions/user_session_model/user_session_model.dart';
 export 'src/navigation/core_navigation_listener.dart';
 export 'src/shell/kezin_bottom_navigation.dart';
+export 'src/shell/kezin_desktop_footer.dart';
+export 'src/shell/kezin_desktop_header.dart';
+export 'src/shell/kezin_footer_link.dart';
+export 'src/shell/kezin_mobile_footer.dart';
 export 'src/shell/kezin_mobile_header.dart';
 export 'src/shell/kezin_sidebar.dart';
 export 'src/utils/media_image.dart';

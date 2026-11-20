@@ -68,4 +68,10 @@ class SharedLocalizationsEn extends SharedLocalizations {
 
   @override
   String get shellCityHint => 'Choose city';
+
+  @override
+  String get shellLanguage => 'Language';
+
+  @override
+  String get shellLanguageHint => 'Choose language';
 }

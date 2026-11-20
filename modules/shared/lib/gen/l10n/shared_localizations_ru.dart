@@ -68,4 +68,10 @@ class SharedLocalizationsRu extends SharedLocalizations {
 
   @override
   String get shellCityHint => 'Выбрать город';
+
+  @override
+  String get shellLanguage => 'Язык';
+
+  @override
+  String get shellLanguageHint => 'Выбрать язык';
 }

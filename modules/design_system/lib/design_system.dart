@@ -96,6 +96,7 @@ export 'src/navigation/kezin_breadcrumbs.dart';
 export 'src/navigation/kezin_create_destination.dart';
 export 'src/navigation/kezin_navigation_destination.dart';
 export 'src/navigation/kezin_navigation_item.dart';
+export 'src/navigation/kezin_navigation_tab.dart';
 export 'src/navigation/kezin_step.dart';
 export 'src/navigation/kezin_step_indicator.dart';
 export 'src/navigation/kezin_stepper.dart';

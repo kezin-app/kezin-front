@@ -17,5 +17,7 @@
   "shellWordmark": "kezin",
   "shellSidebarCollapse": "Свернуть меню",
   "shellSidebarExpand": "Развернуть меню",
-  "shellCityHint": "Выбрать город"
+  "shellCityHint": "Выбрать город",
+  "shellLanguage": "Язык",
+  "shellLanguageHint": "Выбрать язык"
 }
