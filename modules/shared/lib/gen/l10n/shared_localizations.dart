@@ -298,6 +298,60 @@ abstract class SharedLocalizations {
   /// In en, this message translates to:
   /// **'{value}, restriction applies'**
   String reliabilityRestrictedValue(String value);
+
+  /// Accessible name of the Save toggle (bookmark) of Product/Shared/EventCard; the toggled state is announced separately.
+  ///
+  /// In en, this message translates to:
+  /// **'Save event'**
+  String get eventSave;
+
+  /// Accessible name of Product/Shared/QRCode in State=Active (BRQ-06 S1).
+  ///
+  /// In en, this message translates to:
+  /// **'Event QR code for attendance check-in'**
+  String get qrCodeLabel;
+
+  /// Accessible name of Product/Shared/QRCode in State=Inactive (not yet valid or expired).
+  ///
+  /// In en, this message translates to:
+  /// **'QR code is not active'**
+  String get qrCodeInactive;
+
+  /// Accessible name of Product/Shared/QRCode in State=Loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading QR code'**
+  String get qrCodeLoading;
+
+  /// OpenStreetMap licence attribution, always visible on Product/Shared/MapPreview (BRQ-14 S3.4); the same text in every language.
+  ///
+  /// In en, this message translates to:
+  /// **'© OpenStreetMap contributors'**
+  String get mapAttribution;
+
+  /// Shown in the map area of Product/Shared/MapPreview when no map can be shown (BRQ-14 A5).
+  ///
+  /// In en, this message translates to:
+  /// **'Map unavailable'**
+  String get mapUnavailable;
+
+  /// Mark of Product/Shared/LocationCard in Selection=Selected: the place chosen while creating an event (BRQ-04 S7).
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get locationSelected;
+
+  /// Announced first by Product/Shared/EventCard in Status=Cancelled; the caller's status text may say more.
+  ///
+  /// In en, this message translates to:
+  /// **'Event cancelled'**
+  String get eventCancelled;
+
+  /// Accessible hint of the Route button of Product/Shared/MapPreview: it hands off to the device's map app (BRQ-14 S3.3).
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the maps app'**
+  String get mapRouteHint;
 }
 
 class _SharedLocalizationsDelegate

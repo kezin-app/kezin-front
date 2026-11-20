@@ -127,4 +127,31 @@ class SharedLocalizationsEn extends SharedLocalizations {
   String reliabilityRestrictedValue(String value) {
     return '$value, restriction applies';
   }
+
+  @override
+  String get eventSave => 'Save event';
+
+  @override
+  String get qrCodeLabel => 'Event QR code for attendance check-in';
+
+  @override
+  String get qrCodeInactive => 'QR code is not active';
+
+  @override
+  String get qrCodeLoading => 'Loading QR code';
+
+  @override
+  String get mapAttribution => '© OpenStreetMap contributors';
+
+  @override
+  String get mapUnavailable => 'Map unavailable';
+
+  @override
+  String get locationSelected => 'Selected';
+
+  @override
+  String get eventCancelled => 'Event cancelled';
+
+  @override
+  String get mapRouteHint => 'Opens the maps app';
 }

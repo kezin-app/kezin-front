@@ -20,6 +20,7 @@ class KezinPressable extends StatelessWidget {
     required this.onPressed,
     required this.child,
     this.semanticHint,
+    this.selected,
     this.shape = KezinShape.shapeSmall,
     this.padding = const EdgeInsets.symmetric(
       horizontal: KezinSpacing.spacing4,
@@ -29,6 +30,10 @@ class KezinPressable extends StatelessWidget {
 
   final VoidCallback onPressed;
   final String? semanticHint;
+
+  /// Announced selected state (for example a chosen place card); null
+  /// announces none.
+  final bool? selected;
 
   /// Outline of the state layer and the focus ring.
   final OutlinedBorder shape;
@@ -51,6 +56,7 @@ class KezinPressable extends StatelessWidget {
       enabled: true,
       onTap: onPressed,
       semanticHint: semanticHint,
+      selected: selected,
       minSize: const Size(0, KezinSize.touchTargetMobile),
       padding: padding,
       child: Align(widthFactor: 1, heightFactor: 1, child: child),

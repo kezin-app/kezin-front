@@ -1,15 +1,17 @@
 import 'package:kezin_widgetbook/src/components/actions/action_stage.dart';
 import 'package:kezin_widgetbook/src/components/data_display/data_display_knobs.dart';
+import 'package:kezin_widgetbook/src/components/product/product_events_places.dart';
 import 'package:kezin_widgetbook/src/components/selection/selection_value_host.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 /// `Components → Product`: the people and profile components of page
-/// `04 — Product · Shared` (package `shared`), one use case per Figma
-/// variant, each in a stage with a container-width knob. Sample texts are
-/// catalogue content in the Figma copy, not app text; captions are
-/// gender-neutral and carry no city or join time (BRQ-05 R11).
+/// `04 — Product · Shared` (package `shared`) and, from
+/// [ProductEventsPlaces], its events and places components; one use case
+/// per Figma variant, each in a stage with a container-width knob. Sample
+/// texts are catalogue content in the Figma copy, not app text; captions
+/// are gender-neutral and carry no city or join time (BRQ-05 R11).
 abstract final class ProductFolder {
   static const String name = 'Product';
 
@@ -20,6 +22,7 @@ abstract final class ProductFolder {
     'ProfileStats',
     'ProfileHeader',
     'AttendanceSummary',
+    ...ProductEventsPlaces.families,
   ];
 
   /// Stage widths: Figma 408 / 440, a common 360 and the narrowest 320.
@@ -103,6 +106,7 @@ abstract final class ProductFolder {
       _profileStats(),
       _profileHeader(),
       _attendanceSummary(),
+      ...ProductEventsPlaces.components(),
     ],
   );
 

@@ -128,4 +128,31 @@ class SharedLocalizationsKk extends SharedLocalizations {
   String reliabilityRestrictedValue(String value) {
     return '$value, шектеу қолданылады';
   }
+
+  @override
+  String get eventSave => 'Кездесуді сақтау';
+
+  @override
+  String get qrCodeLabel => 'Қатысуды белгілеуге арналған кездесу QR-коды';
+
+  @override
+  String get qrCodeInactive => 'QR-код белсенді емес';
+
+  @override
+  String get qrCodeLoading => 'QR-код жүктелуде';
+
+  @override
+  String get mapAttribution => '© OpenStreetMap contributors';
+
+  @override
+  String get mapUnavailable => 'Карта қолжетімсіз';
+
+  @override
+  String get locationSelected => 'Таңдалды';
+
+  @override
+  String get eventCancelled => 'Кездесу тоқтатылды';
+
+  @override
+  String get mapRouteHint => 'Карта қолданбасын ашады';
 }

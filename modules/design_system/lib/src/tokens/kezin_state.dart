@@ -18,4 +18,21 @@ abstract final class KezinState {
   /// `Icon Badge` `Tint` of the Alert overlays: the tone colour at this
   /// opacity.
   static const double badgeTint = 0.12;
+
+  /// `Product/Shared/EventCard` `Status=Cancelled`: the whole card at this
+  /// opacity.
+  static const double cancelledCard = 0.65;
+
+  /// Readability gradient over event media: `Scrim` opacity at the top.
+  static const double mediaGradientTop = 0.05;
+
+  /// Readability gradient: `Scrim` opacity at [mediaGradientMiddleStop].
+  static const double mediaGradientMiddle = 0.30;
+
+  /// Readability gradient: `Scrim` opacity at the bottom.
+  static const double mediaGradientBottom = 0.90;
+
+  /// Position (0 top … 1 bottom) of the middle stop of the readability
+  /// gradient.
+  static const double mediaGradientMiddleStop = 0.42;
 }

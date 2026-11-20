@@ -32,5 +32,14 @@
   "profileSettings": "Баптаулар",
   "participantApprove": "Өтінімді мақұлдау: {name}",
   "participantDecline": "Өтінімді қабылдамау: {name}",
-  "reliabilityRestrictedValue": "{value}, шектеу қолданылады"
+  "reliabilityRestrictedValue": "{value}, шектеу қолданылады",
+  "eventSave": "Кездесуді сақтау",
+  "qrCodeLabel": "Қатысуды белгілеуге арналған кездесу QR-коды",
+  "qrCodeInactive": "QR-код белсенді емес",
+  "qrCodeLoading": "QR-код жүктелуде",
+  "mapAttribution": "© OpenStreetMap contributors",
+  "mapUnavailable": "Карта қолжетімсіз",
+  "locationSelected": "Таңдалды",
+  "eventCancelled": "Кездесу тоқтатылды",
+  "mapRouteHint": "Карта қолданбасын ашады"
 }

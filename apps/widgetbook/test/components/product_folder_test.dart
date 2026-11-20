@@ -1,3 +1,4 @@
+import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kezin_widgetbook/src/components/actions/action_stage.dart';
 import 'package:kezin_widgetbook/src/components/product/product_folder.dart';
@@ -27,6 +28,11 @@ void main() {
     'ProfileStats': KezinProfileStats,
     'ProfileHeader': KezinProfileHeader,
     'AttendanceSummary': KezinAttendanceSummary,
+    'EventCard': KezinEventCard,
+    'AttendanceConfirmation': KezinAttendanceConfirmation,
+    'QRCode': KezinEventQrCode,
+    'LocationCard': KezinLocationCard,
+    'MapPreview': KezinMapPreview,
   };
 
   List<WidgetbookComponent> components() => [
@@ -57,6 +63,22 @@ void main() {
     expect(useCases['ProfileStats'], ['Shown', 'Pending']);
     expect(useCases['ProfileHeader'], ['Other', 'Own']);
     expect(useCases['AttendanceSummary'], ['Default']);
+    expect(useCases['EventCard'], [
+      'Available',
+      'Joined',
+      'Requested',
+      'Waitlisted',
+      'Full',
+      'Cancelled',
+    ]);
+    expect(useCases['AttendanceConfirmation'], [
+      'Pending',
+      'Confirmed',
+      'Expired',
+    ]);
+    expect(useCases['QRCode'], ['Active', 'Inactive', 'Loading']);
+    expect(useCases['LocationCard'], ['None', 'Selected']);
+    expect(useCases['MapPreview'], ['Visit', 'Meet', 'Both']);
   });
 
   testWidgets('every use case renders its component in a stage', (
@@ -107,5 +129,44 @@ void main() {
     first<KezinParticipantRow>(tester).onAttendedChanged?.call(true);
     await tester.pump();
     expect(first<KezinParticipantRow>(tester).attended, isTrue);
+  });
+
+  testWidgets('events and places variants map to their properties', (
+    tester,
+  ) async {
+    for (final status in KezinEventCardStatus.values) {
+      final name = status.name[0].toUpperCase() + status.name.substring(1);
+      await pumpCatalogue(tester, '/?path=${path('EventCard', name)}');
+      expect(first<KezinEventCard>(tester).status, status, reason: name);
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
+    await pumpCatalogue(tester, '/?path=${path('LocationCard', 'Selected')}');
+    expect(first<KezinLocationCard>(tester).selected, isTrue);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await pumpCatalogue(tester, '/?path=${path('MapPreview', 'Both')}');
+    expect(first<KezinMapPreview>(tester).target, KezinMapTarget.both);
+    final legend = tester
+        .widgetList<KezinMapMarker>(find.byType(KezinMapMarker))
+        .where((marker) => marker.small);
+    expect(legend.map((marker) => marker.kind), [
+      KezinMapMarkerKind.meet,
+      KezinMapMarkerKind.visit,
+    ]);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await pumpCatalogue(tester, '/?path=${path('QRCode', 'Inactive')}');
+    expect(
+      first<KezinEventQrCode>(tester).state,
+      KezinQrCodeState.inactive,
+    );
+  });
+
+  testWidgets('the Save toggle of the event card reacts to taps', (
+    tester,
+  ) async {
+    await pumpCatalogue(tester, '/?path=${path('EventCard', 'Available')}');
+    expect(first<KezinEventCard>(tester).saved, isFalse);
+    await tester.tap(find.byType(KezinToggleIconButton));
+    await tester.pump();
+    expect(first<KezinEventCard>(tester).saved, isTrue);
   });
 }

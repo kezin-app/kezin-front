@@ -27,6 +27,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   material_ui: ^1.11.1
+  qr: ^4.0.1
 
 dev_dependencies:
   build_runner: ^2.13.0

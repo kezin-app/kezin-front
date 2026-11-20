@@ -127,4 +127,31 @@ class SharedLocalizationsRu extends SharedLocalizations {
   String reliabilityRestrictedValue(String value) {
     return '$value, действует ограничение';
   }
+
+  @override
+  String get eventSave => 'Сохранить встречу';
+
+  @override
+  String get qrCodeLabel => 'QR-код встречи для отметки присутствия';
+
+  @override
+  String get qrCodeInactive => 'QR-код неактивен';
+
+  @override
+  String get qrCodeLoading => 'QR-код загружается';
+
+  @override
+  String get mapAttribution => '© OpenStreetMap contributors';
+
+  @override
+  String get mapUnavailable => 'Карта недоступна';
+
+  @override
+  String get locationSelected => 'Выбрано';
+
+  @override
+  String get eventCancelled => 'Встреча отменена';
+
+  @override
+  String get mapRouteHint => 'Откроет приложение карт';
 }

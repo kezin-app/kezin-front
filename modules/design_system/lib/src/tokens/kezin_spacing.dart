@@ -13,6 +13,12 @@ abstract final class KezinSpacing {
   static const double spacing48 = 48;
   static const double spacing64 = 64;
 
+  /// Off the Figma spacing scale (not in [values]): the 10 inset product
+  /// cards use at the bottom of the `Product/Shared/EventCard` stub, the
+  /// top of the `Product/Shared/LocationCard` body and the bottom of its
+  /// footer.
+  static const double spacing10 = 10;
+
   static const List<double> values = [
     spacing0,
     spacing2,

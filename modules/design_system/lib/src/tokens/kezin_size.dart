@@ -86,6 +86,10 @@ abstract final class KezinSize {
   /// Small glyph, `Shared/Link` external icon.
   static const double iconSmall = 16;
 
+  /// Large glyph: the heading icon of
+  /// `Product/Shared/AttendanceConfirmation`.
+  static const double iconLarge = 32;
+
   /// `.Shared/Internal/Spinner` diameter.
   static const double progressCircular = 20;
 
@@ -579,4 +583,48 @@ abstract final class KezinSize {
 
   /// Figma frame size of the default cover art (`Mountains`).
   static const Size coverArt = Size(440, 200);
+
+  /// Media block of `Product/Shared/EventCard` (Corner/Medium).
+  static const Size eventCardMedia = Size(96, 140);
+
+  /// Height of the perforation row of `Product/Shared/EventCard` and the
+  /// diameter of its two `Surface` notches.
+  static const double ticketPerforation = 20;
+
+  /// Distance of the perforation dashes of `Product/Shared/EventCard` from
+  /// the card edges.
+  static const double ticketDashInset = 14;
+
+  /// Length of one dash, and of the gap after it, of the perforation of
+  /// `Product/Shared/EventCard`.
+  static const double ticketDash = 4;
+
+  /// Height of the media of `Product/Shared/LocationCard`.
+  static const double locationCardMedia = 112;
+
+  /// Figma width of `Product/Shared/LocationCard`; used only when the parent
+  /// gives no width.
+  static const double locationCardWidth = 320;
+
+  /// Padding of the plate of `Product/Shared/QRCode` around the code.
+  static const double qrPlatePadding = 32;
+
+  /// Height of the map area of `Product/Shared/MapPreview`.
+  static const double mapPreviewHeight = 240;
+
+  /// Figma width of `Product/Shared/MapPreview`; used only when the parent
+  /// gives no width.
+  static const double mapPreviewWidth = 560;
+
+  /// A map marker (`KezinMapMarker`) on the map, its 2 dp ring included:
+  /// the Figma marker frame is 32 wide, the same as [iconLarge], and the
+  /// two are kept equal on purpose (one large glyph box).
+  static const double mapMarker = iconLarge;
+
+  /// Glyph inside a 32 map marker.
+  static const double mapMarkerIcon = 20;
+
+  /// A map marker beside its label under the map of
+  /// `Product/Shared/MapPreview`.
+  static const double mapMarkerSmall = 24;
 }

@@ -32,5 +32,14 @@
   "profileSettings": "Настройки",
   "participantApprove": "Одобрить заявку: {name}",
   "participantDecline": "Отклонить заявку: {name}",
-  "reliabilityRestrictedValue": "{value}, действует ограничение"
+  "reliabilityRestrictedValue": "{value}, действует ограничение",
+  "eventSave": "Сохранить встречу",
+  "qrCodeLabel": "QR-код встречи для отметки присутствия",
+  "qrCodeInactive": "QR-код неактивен",
+  "qrCodeLoading": "QR-код загружается",
+  "mapAttribution": "© OpenStreetMap contributors",
+  "mapUnavailable": "Карта недоступна",
+  "locationSelected": "Выбрано",
+  "eventCancelled": "Встреча отменена",
+  "mapRouteHint": "Откроет приложение карт"
 }
