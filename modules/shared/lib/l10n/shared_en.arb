@@ -43,5 +43,95 @@
   "shellLanguageHint": "Choose language",
   "@shellLanguageHint": {
     "description": "Accessibility hint of the language button of Product/Desktop/Header: what activating it does."
+  },
+  "attendanceMeterValue": "{value} of {total}",
+  "@attendanceMeterValue": {
+    "description": "Accessible value of the attendance meter (ReliabilityCard, ProfileStats): filled segments of all segments.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "participantPosition": "Waitlist position {position}",
+  "@participantPosition": {
+    "description": "Accessible name of the waitlist position number at the start of Product/Shared/ParticipantRow.",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "participantMore": "Actions for {name}",
+  "@participantMore": {
+    "description": "Accessible name of the More (⋮) button of Product/Shared/ParticipantRow; name is the participant's display name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "participantAttended": "Mark attendance: {name}",
+  "@participantAttended": {
+    "description": "Accessible name of the attendance checkbox of Product/Shared/ParticipantRow (Role=Attendance); gender-neutral; name is the participant's display name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profileRateUnavailable": "—",
+  "@profileRateUnavailable": {
+    "description": "Value of the attendance rate in Product/Shared/ProfileStats before 3 recorded events (BRQ-02 R3): a dash, the same in every language."
+  },
+  "profileChangeAvatar": "Change profile photo",
+  "@profileChangeAvatar": {
+    "description": "Accessibility hint of the avatar in the own Product/Shared/ProfileHeader: it opens the photo actions."
+  },
+  "profileUploading": "Uploading photo",
+  "@profileUploading": {
+    "description": "Accessible name of the upload progress on the avatar or cover of Product/Shared/ProfileHeader."
+  },
+  "profileBack": "Back",
+  "@profileBack": {
+    "description": "Accessible name of the Back icon button on the cover of another person's Product/Shared/ProfileHeader."
+  },
+  "profileMore": "More actions",
+  "@profileMore": {
+    "description": "Accessible name of the More icon button on the cover of another person's Product/Shared/ProfileHeader."
+  },
+  "profileSettings": "Settings",
+  "@profileSettings": {
+    "description": "Accessible name of the Settings icon button on the cover of the own Product/Shared/ProfileHeader."
+  },
+  "participantApprove": "Approve request: {name}",
+  "@participantApprove": {
+    "description": "Accessible name of the Approve button of Product/Shared/ParticipantRow (Role=Request); name is the requester's display name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "participantDecline": "Decline request: {name}",
+  "@participantDecline": {
+    "description": "Accessible name of the Decline button of Product/Shared/ParticipantRow (Role=Request); name is the requester's display name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reliabilityRestrictedValue": "{value}, restriction applies",
+  "@reliabilityRestrictedValue": {
+    "description": "Accessible text of the value of Product/Shared/ReliabilityCard in State=Restricted (shown in Error colour): the value and that the reliability restriction applies (BRQ-02 R4).",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
   }
 }

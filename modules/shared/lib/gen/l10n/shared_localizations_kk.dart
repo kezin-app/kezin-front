@@ -75,4 +75,57 @@ class SharedLocalizationsKk extends SharedLocalizations {
 
   @override
   String get shellLanguageHint => 'Тілді таңдау';
+
+  @override
+  String attendanceMeterValue(int value, int total) {
+    return '$total-ден $value';
+  }
+
+  @override
+  String participantPosition(int position) {
+    return 'Кезектегі орны: $position';
+  }
+
+  @override
+  String participantMore(String name) {
+    return 'Әрекеттер: $name';
+  }
+
+  @override
+  String participantAttended(String name) {
+    return 'Қатысуды белгілеу: $name';
+  }
+
+  @override
+  String get profileRateUnavailable => '—';
+
+  @override
+  String get profileChangeAvatar => 'Профиль фотосын өзгерту';
+
+  @override
+  String get profileUploading => 'Фото жүктелуде';
+
+  @override
+  String get profileBack => 'Артқа';
+
+  @override
+  String get profileMore => 'Басқа әрекеттер';
+
+  @override
+  String get profileSettings => 'Баптаулар';
+
+  @override
+  String participantApprove(String name) {
+    return 'Өтінімді мақұлдау: $name';
+  }
+
+  @override
+  String participantDecline(String name) {
+    return 'Өтінімді қабылдамау: $name';
+  }
+
+  @override
+  String reliabilityRestrictedValue(String value) {
+    return '$value, шектеу қолданылады';
+  }
 }

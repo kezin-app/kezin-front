@@ -11,16 +11,31 @@ import 'package:material_ui/material_ui.dart';
 /// press 10 %), 2 dp `Primary` focus ring, Corner/Small, at least 48 high,
 /// padding 4 at the sides. Screen readers get a button named by the
 /// content's text, with [semanticHint] telling what it opens.
+///
+/// Product cards and rows (for example `Product/Shared/ParticipantRow`)
+/// pass their own [shape] and [padding]; the layers and the ring follow
+/// the shape.
 class KezinPressable extends StatelessWidget {
   const KezinPressable({
     required this.onPressed,
     required this.child,
     this.semanticHint,
+    this.shape = KezinShape.shapeSmall,
+    this.padding = const EdgeInsets.symmetric(
+      horizontal: KezinSpacing.spacing4,
+    ),
     super.key,
   });
 
   final VoidCallback onPressed;
   final String? semanticHint;
+
+  /// Outline of the state layer and the focus ring.
+  final OutlinedBorder shape;
+
+  /// Space between the outline and [child].
+  final EdgeInsetsGeometry padding;
+
   final Widget child;
 
   @override
@@ -32,12 +47,12 @@ class KezinPressable extends StatelessWidget {
         stateLayer: scheme.onSurface,
         focusRing: scheme.primary,
       ),
-      shape: KezinShape.shapeSmall,
+      shape: shape,
       enabled: true,
       onTap: onPressed,
       semanticHint: semanticHint,
       minSize: const Size(0, KezinSize.touchTargetMobile),
-      padding: const EdgeInsets.symmetric(horizontal: KezinSpacing.spacing4),
+      padding: padding,
       child: Align(widthFactor: 1, heightFactor: 1, child: child),
     );
   }

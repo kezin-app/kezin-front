@@ -41,6 +41,7 @@ export 'src/display/kezin_accordion_list.dart';
 export 'src/display/kezin_avatar.dart';
 export 'src/display/kezin_avatar_stack.dart';
 export 'src/display/kezin_badge.dart';
+export 'src/display/kezin_cover_art.dart';
 export 'src/display/kezin_gallery.dart';
 export 'src/display/kezin_gallery_image.dart';
 export 'src/display/kezin_image.dart';

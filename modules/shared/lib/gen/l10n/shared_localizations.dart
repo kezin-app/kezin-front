@@ -220,6 +220,84 @@ abstract class SharedLocalizations {
   /// In en, this message translates to:
   /// **'Choose language'**
   String get shellLanguageHint;
+
+  /// Accessible value of the attendance meter (ReliabilityCard, ProfileStats): filled segments of all segments.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} of {total}'**
+  String attendanceMeterValue(int value, int total);
+
+  /// Accessible name of the waitlist position number at the start of Product/Shared/ParticipantRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Waitlist position {position}'**
+  String participantPosition(int position);
+
+  /// Accessible name of the More (⋮) button of Product/Shared/ParticipantRow; name is the participant's display name.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {name}'**
+  String participantMore(String name);
+
+  /// Accessible name of the attendance checkbox of Product/Shared/ParticipantRow (Role=Attendance); gender-neutral; name is the participant's display name.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark attendance: {name}'**
+  String participantAttended(String name);
+
+  /// Value of the attendance rate in Product/Shared/ProfileStats before 3 recorded events (BRQ-02 R3): a dash, the same in every language.
+  ///
+  /// In en, this message translates to:
+  /// **'—'**
+  String get profileRateUnavailable;
+
+  /// Accessibility hint of the avatar in the own Product/Shared/ProfileHeader: it opens the photo actions.
+  ///
+  /// In en, this message translates to:
+  /// **'Change profile photo'**
+  String get profileChangeAvatar;
+
+  /// Accessible name of the upload progress on the avatar or cover of Product/Shared/ProfileHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading photo'**
+  String get profileUploading;
+
+  /// Accessible name of the Back icon button on the cover of another person's Product/Shared/ProfileHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get profileBack;
+
+  /// Accessible name of the More icon button on the cover of another person's Product/Shared/ProfileHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get profileMore;
+
+  /// Accessible name of the Settings icon button on the cover of the own Product/Shared/ProfileHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get profileSettings;
+
+  /// Accessible name of the Approve button of Product/Shared/ParticipantRow (Role=Request); name is the requester's display name.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve request: {name}'**
+  String participantApprove(String name);
+
+  /// Accessible name of the Decline button of Product/Shared/ParticipantRow (Role=Request); name is the requester's display name.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline request: {name}'**
+  String participantDecline(String name);
+
+  /// Accessible text of the value of Product/Shared/ReliabilityCard in State=Restricted (shown in Error colour): the value and that the reliability restriction applies (BRQ-02 R4).
+  ///
+  /// In en, this message translates to:
+  /// **'{value}, restriction applies'**
+  String reliabilityRestrictedValue(String value);
 }
 
 class _SharedLocalizationsDelegate

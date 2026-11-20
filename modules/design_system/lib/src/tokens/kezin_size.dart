@@ -1,3 +1,5 @@
+import 'dart:ui' show Size;
+
 /// Layer 2. Sizes in dp from the Figma "Size Usage" rules and from the
 /// base components on pages 00–03 of the Kezin file.
 abstract final class KezinSize {
@@ -539,4 +541,42 @@ abstract final class KezinSize {
 
   /// `MapPin` glyph of the city in `Product/Mobile/Header`.
   static const double headerCityIcon = 20;
+
+  /// Figma width of the product rows and blocks of page `04 — Product ·
+  /// Shared` (`ParticipantRow`, `RequestRow`, `ProfileStats`,
+  /// `AttendanceSummary`); used only when the parent gives no width.
+  static const double productListWidth = 408;
+
+  /// Figma width of the product cards of page `04 — Product · Shared`
+  /// (`ReliabilityCard`); used only when the parent gives no width.
+  static const double productCardWidth = 358;
+
+  /// Height of a segment of `.Product/Shared/Internal/AttendanceMeter`.
+  static const double attendanceMeterHeight = 8;
+
+  /// Number of segments of `.Product/Shared/Internal/AttendanceMeter`.
+  static const int attendanceMeterSegments = 10;
+
+  /// Width ÷ height of the cover of `Product/Shared/ProfileHeader`: 3 : 1,
+  /// the crop of BRQ-02 R12 (Figma draws 440 × 200).
+  static const double profileCoverAspect = 3;
+
+  /// `Surface` ring around the Extra Large avatar of
+  /// `Product/Shared/ProfileHeader`.
+  static const double profileAvatarRing = 88;
+
+  /// How far the avatar ring of `Product/Shared/ProfileHeader` reaches up
+  /// into the cover, as a share of the cover height (Figma 40 of 200).
+  static const double profileAvatarOverlapShare = 0.2;
+
+  /// Camera badge on the avatar of `Product/Shared/ProfileHeader` (own
+  /// view).
+  static const double profileCameraBadge = 28;
+
+  /// Narrowest name column of `Product/Shared/ParticipantRow` beside the
+  /// request actions; with less room the actions move under the name.
+  static const double participantNameMinWidth = 96;
+
+  /// Figma frame size of the default cover art (`Mountains`).
+  static const Size coverArt = Size(440, 200);
 }

@@ -19,5 +19,18 @@
   "shellSidebarExpand": "Развернуть меню",
   "shellCityHint": "Выбрать город",
   "shellLanguage": "Язык",
-  "shellLanguageHint": "Выбрать язык"
+  "shellLanguageHint": "Выбрать язык",
+  "attendanceMeterValue": "{value} из {total}",
+  "participantPosition": "Место в очереди: {position}",
+  "participantMore": "Действия: {name}",
+  "participantAttended": "Отметить присутствие: {name}",
+  "profileRateUnavailable": "—",
+  "profileChangeAvatar": "Изменить фото профиля",
+  "profileUploading": "Загрузка фото",
+  "profileBack": "Назад",
+  "profileMore": "Другие действия",
+  "profileSettings": "Настройки",
+  "participantApprove": "Одобрить заявку: {name}",
+  "participantDecline": "Отклонить заявку: {name}",
+  "reliabilityRestrictedValue": "{value}, действует ограничение"
 }

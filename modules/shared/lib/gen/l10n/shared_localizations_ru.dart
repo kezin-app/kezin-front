@@ -74,4 +74,57 @@ class SharedLocalizationsRu extends SharedLocalizations {
 
   @override
   String get shellLanguageHint => 'Выбрать язык';
+
+  @override
+  String attendanceMeterValue(int value, int total) {
+    return '$value из $total';
+  }
+
+  @override
+  String participantPosition(int position) {
+    return 'Место в очереди: $position';
+  }
+
+  @override
+  String participantMore(String name) {
+    return 'Действия: $name';
+  }
+
+  @override
+  String participantAttended(String name) {
+    return 'Отметить присутствие: $name';
+  }
+
+  @override
+  String get profileRateUnavailable => '—';
+
+  @override
+  String get profileChangeAvatar => 'Изменить фото профиля';
+
+  @override
+  String get profileUploading => 'Загрузка фото';
+
+  @override
+  String get profileBack => 'Назад';
+
+  @override
+  String get profileMore => 'Другие действия';
+
+  @override
+  String get profileSettings => 'Настройки';
+
+  @override
+  String participantApprove(String name) {
+    return 'Одобрить заявку: $name';
+  }
+
+  @override
+  String participantDecline(String name) {
+    return 'Отклонить заявку: $name';
+  }
+
+  @override
+  String reliabilityRestrictedValue(String value) {
+    return '$value, действует ограничение';
+  }
 }

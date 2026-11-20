@@ -19,5 +19,18 @@
   "shellSidebarExpand": "Мәзірді жаю",
   "shellCityHint": "Қаланы таңдау",
   "shellLanguage": "Тіл",
-  "shellLanguageHint": "Тілді таңдау"
+  "shellLanguageHint": "Тілді таңдау",
+  "attendanceMeterValue": "{total}-ден {value}",
+  "participantPosition": "Кезектегі орны: {position}",
+  "participantMore": "Әрекеттер: {name}",
+  "participantAttended": "Қатысуды белгілеу: {name}",
+  "profileRateUnavailable": "—",
+  "profileChangeAvatar": "Профиль фотосын өзгерту",
+  "profileUploading": "Фото жүктелуде",
+  "profileBack": "Артқа",
+  "profileMore": "Басқа әрекеттер",
+  "profileSettings": "Баптаулар",
+  "participantApprove": "Өтінімді мақұлдау: {name}",
+  "participantDecline": "Өтінімді қабылдамау: {name}",
+  "reliabilityRestrictedValue": "{value}, шектеу қолданылады"
 }

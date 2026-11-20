@@ -47,6 +47,17 @@ class $AssetsIllustrationsGen {
       const $AssetsIllustrationsStatusGen();
 }
 
+class $AssetsMediaGen {
+  const $AssetsMediaGen();
+
+  /// File path: assets/media/cover_mountains.svg
+  SvgGenImage get coverMountains =>
+      const SvgGenImage('assets/media/cover_mountains.svg');
+
+  /// List of all assets
+  List<SvgGenImage> get values => [coverMountains];
+}
+
 class $AssetsIconsCountryFlagsGen {
   const $AssetsIconsCountryFlagsGen();
 
@@ -403,6 +414,7 @@ abstract final class Assets {
   static const $AssetsIconsGen icons = $AssetsIconsGen();
   static const $AssetsIllustrationsGen illustrations =
       $AssetsIllustrationsGen();
+  static const $AssetsMediaGen media = $AssetsMediaGen();
 }
 
 class AssetGenImage {

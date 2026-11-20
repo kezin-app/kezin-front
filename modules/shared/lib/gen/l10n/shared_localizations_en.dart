@@ -74,4 +74,57 @@ class SharedLocalizationsEn extends SharedLocalizations {
 
   @override
   String get shellLanguageHint => 'Choose language';
+
+  @override
+  String attendanceMeterValue(int value, int total) {
+    return '$value of $total';
+  }
+
+  @override
+  String participantPosition(int position) {
+    return 'Waitlist position $position';
+  }
+
+  @override
+  String participantMore(String name) {
+    return 'Actions for $name';
+  }
+
+  @override
+  String participantAttended(String name) {
+    return 'Mark attendance: $name';
+  }
+
+  @override
+  String get profileRateUnavailable => '—';
+
+  @override
+  String get profileChangeAvatar => 'Change profile photo';
+
+  @override
+  String get profileUploading => 'Uploading photo';
+
+  @override
+  String get profileBack => 'Back';
+
+  @override
+  String get profileMore => 'More actions';
+
+  @override
+  String get profileSettings => 'Settings';
+
+  @override
+  String participantApprove(String name) {
+    return 'Approve request: $name';
+  }
+
+  @override
+  String participantDecline(String name) {
+    return 'Decline request: $name';
+  }
+
+  @override
+  String reliabilityRestrictedValue(String value) {
+    return '$value, restriction applies';
+  }
 }
