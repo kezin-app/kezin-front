@@ -4,8 +4,8 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// A [LocalFileComparator] that forgives anti-aliasing noise between hosts
-/// (macOS, CI Linux) and nothing else: a pixel counts as different when
+/// A [LocalFileComparator] that forgives anti-aliasing noise between Linux
+/// runs and nothing else: a pixel counts as different when
 /// one of its RGBA channels differs by more than [channelTolerance], and
 /// the golden passes only when at most [maxPixels] pixels — and at most
 /// [maxShare] of all pixels — differ. A missing divider or icon fails. A

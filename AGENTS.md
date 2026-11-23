@@ -192,6 +192,13 @@ where practical. Test changed blocs, repositories, models, routes, and widgets.
 Before submission, run analysis, affected tests, generators, and the string
 check.
 
+Golden images are generated and compared on Linux only (the CI platform);
+on other hosts golden checks pass without comparing and `--update-goldens`
+is refused. To add or change goldens, run the `Update Goldens` workflow on
+your branch (`gh workflow run update-goldens.yml --ref <branch>`), then
+download its `goldens` artifact (`gh run download <run-id> --name goldens
+--dir .`) and commit the images.
+
 ## Commit & Pull Request Guidelines
 
 Use Conventional Commit prefixes such as `feat:`, `fix:`, `refactor:`, `test:`,
