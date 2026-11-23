@@ -1,0 +1,49 @@
+name: Widgetbook Release
+
+# Builds the Widgetbook catalogue for the web when it is published. Pull
+# request checks do not build it; this workflow is the web compile check.
+# Run it on a branch or on main:
+#   gh workflow run widgetbook-release.yml --ref <branch>
+# The build is uploaded as the `widgetbook-web` artifact. Add the deploy step
+# here once the catalogue hosting is chosen.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: widgetbook-release-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
+jobs:
+  build:
+    name: Build Widgetbook web
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the selected branch
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Flutter workspace once
+        uses: ./.github/actions/setup-flutter
+
+      - name: Build Widgetbook web
+        working-directory: apps/widgetbook
+        run: |
+          flutter pub get
+          flutter build web
+
+      - name: Upload the web build
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.0
+        with:
+          name: widgetbook-web
+          path: apps/widgetbook/build/web
+          if-no-files-found: error
+          retention-days: 14
