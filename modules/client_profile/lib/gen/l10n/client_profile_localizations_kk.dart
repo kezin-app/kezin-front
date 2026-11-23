@@ -1,5 +1,8 @@
+// ignore_for_file: deprecated_member_use
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'client_profile_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -22,6 +25,9 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
 
   @override
   String get profileAvatarActionView => 'Аватарды көру';
+
+  @override
+  String get profileAvatarActions => 'Аватармен әрекеттер';
 
   @override
   String get profileEditFullNameLabel => 'Толық аты';

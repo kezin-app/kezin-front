@@ -3,7 +3,7 @@ import 'package:client_profile/src/features/profile/presentation/helpers/user_pr
 import 'package:client_profile/src/features/profile/presentation/widgets/user_profile_full_name_text_field.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 class UserProfileEditForm extends StatelessWidget {
@@ -13,11 +13,9 @@ class UserProfileEditForm extends StatelessWidget {
     required this.saveStatus,
     required this.hasUnsavedChanges,
     required this.canSaveChanges,
-    required this.dialCode,
+    required this.country,
     required this.fullNameController,
     required this.phoneNumberController,
-    required this.phoneFieldLayerLink,
-    required this.onDismissOverlay,
     required this.onFullNameChanged,
     required this.onPhoneNumberChanged,
     required this.onCountryCodeTap,
@@ -41,14 +39,14 @@ class UserProfileEditForm extends StatelessWidget {
   final StateStatus accountDeletionStatus;
   final bool showPhoneVerificationPrompt;
   final bool showPhoneVerified;
-  final CountryDialCodeOption? dialCode;
+  final KezinCountry? country;
   final TextEditingController fullNameController;
   final TextEditingController phoneNumberController;
-  final LayerLink phoneFieldLayerLink;
-  final VoidCallback onDismissOverlay;
   final ValueChanged<String> onFullNameChanged;
   final ValueChanged<String> onPhoneNumberChanged;
-  final VoidCallback onCountryCodeTap;
+
+  /// Opens the country choice anchored to the phone field's context.
+  final ValueChanged<BuildContext> onCountryCodeTap;
   final VoidCallback onSavePressed;
   final VoidCallback? onLogoutPressed;
   final VoidCallback? onRemoveAccountPressed;
@@ -85,59 +83,78 @@ class UserProfileEditForm extends StatelessWidget {
           behavior: HitTestBehavior.opaque,
           onTap: () {
             FocusScope.of(context).unfocus();
-            onDismissOverlay();
           },
           child: CustomScrollView(
             slivers: [
               SliverPadding(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: DesignSpacingTokens.md,
+                  horizontal: KezinSpacing.spacing16,
                 ),
                 sliver: SliverList(
                   delegate: SliverChildListDelegate([
-                    const SizedBox(height: DesignSpacingTokens.xl),
+                    const SizedBox(height: KezinSpacing.spacing32),
                     UserProfileFullNameTextField(
                       controller: fullNameController,
                       errorText: fullName.error,
                       onChanged: onFullNameChanged,
                     ),
-                    const SizedBox(height: DesignSpacingTokens.md),
-                    BasePhoneNumberTextField(
-                      labelText: l10n.profileEditPhoneNumberLabel,
-                      showVerificationPrompt: showPhoneVerificationPrompt,
-                      showVerified: showPhoneVerified,
-                      verifiedLabel: l10n.profileEditPhoneVerified,
-                      verificationPromptLabel:
-                          l10n.profileEditPhoneVerificationPrompt,
-                      verifyActionLabel: l10n.profileEditVerifyNow,
-                      errorText: mapPhoneNumberErrorText(
-                        context,
-                        phoneNumber.error,
+                    const SizedBox(height: KezinSpacing.spacing16),
+                    Builder(
+                      builder: (fieldContext) => KezinPhoneField(
+                        label: l10n.profileEditPhoneNumberLabel,
+                        country: country ?? KezinCountry.fallback,
+                        onCountryPressed: () => onCountryCodeTap(fieldContext),
+                        controller: phoneNumberController,
+                        textInputAction: TextInputAction.done,
+                        errorText: mapPhoneNumberErrorText(
+                          context,
+                          phoneNumber.error,
+                        ),
+                        successText: showPhoneVerified
+                            ? l10n.profileEditPhoneVerified
+                            : null,
+                        onChanged: (value) => onPhoneNumberChanged(
+                          (country ?? KezinCountry.fallback).nationalOf(value),
+                        ),
                       ),
-                      onVerifyTap: onVerifyPhonePressed,
-                      controller: phoneNumberController,
-                      onChanged: onPhoneNumberChanged,
-                      layerLink: phoneFieldLayerLink,
-                      dialCode: dialCode,
-                      onCountryCodeTap: onCountryCodeTap,
                     ),
+                    if (showPhoneVerificationPrompt && !showPhoneVerified)
+                      Wrap(
+                        alignment: WrapAlignment.end,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: KezinSpacing.spacing4,
+                        children: [
+                          Text(
+                            l10n.profileEditPhoneVerificationPrompt,
+                            style: context.kezinText.bodySmall?.copyWith(
+                              color: context.kezinColors.onSurfaceVariant,
+                            ),
+                          ),
+                          KezinLink(
+                            label: l10n.profileEditVerifyNow,
+                            onPressed: onVerifyPhonePressed,
+                          ),
+                        ],
+                      ),
                     if (onLogoutPressed != null ||
                         onRemoveAccountPressed != null) ...[
-                      const SizedBox(height: DesignSpacingTokens.xl),
+                      const SizedBox(height: KezinSpacing.spacing32),
                       if (onLogoutPressed != null)
-                        BaseButton.secondary(
+                        KezinButton(
+                          type: KezinButtonType.outlined,
                           onPressed: onLogoutPressed,
                           label: l10n.profileEditLogout,
-                          leadingIcon: const Icon(Icons.logout),
                         ),
                       if (onLogoutPressed != null &&
                           onRemoveAccountPressed != null)
-                        const SizedBox(height: DesignSpacingTokens.sm),
+                        const SizedBox(height: KezinSpacing.spacing12),
                       if (onRemoveAccountPressed != null)
-                        BaseButton.destructive(
+                        KezinButton(
+                          type: KezinButtonType.outlined,
+                          tone: KezinActionTone.destructive,
                           onPressed: onRemoveAccountPressed,
                           label: l10n.profileEditRemoveAccount,
-                          leadingIcon: const Icon(Icons.delete_outline),
+                          leadingIcon: KezinIcons.trash,
                           loading: accountDeletionStatus.isLoading,
                         ),
                     ],
@@ -150,11 +167,10 @@ class UserProfileEditForm extends StatelessWidget {
         ),
         floatingActionButton: Padding(
           padding: const EdgeInsets.symmetric(
-            horizontal: DesignSpacingTokens.md,
+            horizontal: KezinSpacing.spacing16,
           ),
-          child: BaseButton.primary(
-            onPressed: onSavePressed,
-            disabled: !canSaveChanges,
+          child: KezinButton(
+            onPressed: canSaveChanges ? onSavePressed : null,
             loading: saveStatus.isLoading,
             label: l10n.profileEditSaveChanges,
           ),

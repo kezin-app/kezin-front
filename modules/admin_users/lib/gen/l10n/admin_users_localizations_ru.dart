@@ -1,5 +1,8 @@
+// ignore_for_file: deprecated_member_use
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'admin_users_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -43,9 +46,6 @@ class AdminUsersLocalizationsRu extends AdminUsersLocalizations {
 
   @override
   String get usersSearch => 'Найти';
-
-  @override
-  String get usersClearSearch => 'Очистить поиск';
 
   @override
   String get usersFiltersLabel => 'Фильтры';
@@ -139,12 +139,6 @@ class AdminUsersLocalizationsRu extends AdminUsersLocalizations {
   String get userActionUnblock => 'Разблокировать пользователя';
 
   @override
-  String get usersPreviousPage => 'Назад';
-
-  @override
-  String get usersNextPage => 'Далее';
-
-  @override
   String usersPagination(int page, int totalPages) {
     return 'Страница $page из $totalPages';
   }
@@ -175,4 +169,28 @@ class AdminUsersLocalizationsRu extends AdminUsersLocalizations {
 
   @override
   String get usersStatusDeleted => 'Удален';
+
+  @override
+  String get userValueCopied => 'Скопировано';
+
+  @override
+  String get usersFiltersApply => 'Применить';
+
+  @override
+  String get usersFiltersCancel => 'Отмена';
+
+  @override
+  String usersCreatedAtFrom(String date) {
+    return 'с $date';
+  }
+
+  @override
+  String usersCreatedAtUntil(String date) {
+    return 'по $date';
+  }
+
+  @override
+  String usersCreatedAtRange(String from, String to) {
+    return '$from – $to';
+  }
 }

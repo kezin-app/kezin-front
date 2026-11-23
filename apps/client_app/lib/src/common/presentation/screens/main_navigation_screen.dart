@@ -2,9 +2,9 @@ import 'package:auto_route/auto_route.dart';
 import 'package:client_app/src/common/client_app_localization_x.dart';
 import 'package:client_app/src/common/presentation/observers/bottom_nav_visibility_observer.dart';
 import 'package:client_app/src/common/presentation/providers/scroll_to_top_provider.dart';
-import 'package:client_app/src/common/presentation/widgets/nav_bar.dart';
-import 'package:client_app/src/common/presentation/widgets/nav_bar_item.dart';
-import 'package:flutter/material.dart';
+import 'package:design_system/design_system.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/ui_mobile.dart';
 
 @RoutePage()
 class MainNavigationScreen extends StatefulWidget {
@@ -41,23 +41,27 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
           bottomNavigationBar: ValueListenableBuilder<bool>(
             valueListenable: _bottomNavVisible,
             builder: (context, visible, child) => visible
-                ? NavBar(
-                    initialPage: tabsRouter.activeIndex,
-                    onPageChanged: (index) {
+                ? KezinBottomNavigation(
+                    selectedIndex: tabsRouter.activeIndex,
+                    onSelected: (index) {
                       if (index == tabsRouter.activeIndex) {
                         _scrollToTop?.call();
                       } else {
                         tabsRouter.setActiveIndex(index);
                       }
                     },
-                    items: [
-                      NavBarItem(
-                        icon: const Icon(Icons.home, size: 20),
+                    // My events, Notifications and ⊕ (BRQ-01 R18) join
+                    // when their features exist.
+                    destinations: [
+                      KezinNavigationDestination(
                         label: l10n.home,
+                        icon: KezinIcons.feedOutline,
+                        selectedIcon: KezinIcons.feedFilled,
                       ),
-                      NavBarItem(
-                        icon: const Icon(Icons.person, size: 20),
+                      KezinNavigationDestination(
                         label: l10n.profile,
+                        icon: KezinIcons.profileOutline,
+                        selectedIcon: KezinIcons.profileFilled,
                       ),
                     ],
                   )

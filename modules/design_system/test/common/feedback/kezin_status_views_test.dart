@@ -1,0 +1,709 @@
+import 'package:design_system/design_system.dart';
+import 'package:design_system/src/common/feedback/internal/kezin_answer_page_status_symbol.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../support/package_assets.dart';
+import '../actions/support/action_harness.dart';
+
+const _title = 'Пока нет встреч';
+const _description = 'Попробуй изменить дату или выбрать другие категории.';
+const _details = 'Дополнительная информация';
+const _primary = 'Повторить';
+const _secondary = 'На главную';
+const _long =
+    'Не удалось загрузить данные профиля, потому что соединение с сервером '
+    'прервалось во время отправки запроса, попробуйте ещё раз позже';
+
+/// Lets a full-screen page take the whole test window.
+class _FullScreen extends StatelessWidget {
+  const _FullScreen(this.child);
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => child;
+}
+
+/// Asks for reduced motion below it.
+class _ReducedMotion extends StatelessWidget {
+  const _ReducedMotion(this.child);
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => MediaQuery(
+    data: MediaQuery.of(context).copyWith(disableAnimations: true),
+    child: child,
+  );
+}
+
+/// Resizes the test window to [size] and lays the tree out again.
+Future<void> _resize(WidgetTester tester, Size size) async {
+  tester.view.physicalSize = size;
+  await tester.pump();
+}
+
+bool _isHeader(WidgetTester tester, String text) => tester
+    .getSemantics(find.text(text))
+    .getSemanticsData()
+    .flagsCollection
+    .isHeader;
+
+ColorScheme _scheme(WidgetTester tester) =>
+    tester.element(find.byType(Material).first).kezinColors;
+
+KezinIllustration _illustration(WidgetTester tester) =>
+    tester.widget<KezinIllustration>(find.byType(KezinIllustration));
+
+TextStyle? _style(WidgetTester tester, String text) =>
+    tester.widget<Text>(find.text(text)).style;
+
+void main() {
+  usePackageAssets();
+
+  group('KezinStateView', () {
+    for (final (type, scene) in [
+      (KezinStateViewType.empty, KezinIllustrations.empty),
+      (KezinStateViewType.error, KezinIllustrations.serverError),
+      (KezinStateViewType.offline, KezinIllustrations.offline),
+      (KezinStateViewType.noPermission, KezinIllustrations.locationOff),
+    ]) {
+      testWidgets('${type.name}: ${scene.name} 160 x 120, texts, action', (
+        tester,
+      ) async {
+        var taps = 0;
+        await pumpAction(
+          tester,
+          KezinStateView(
+            type: type,
+            title: _title,
+            description: _description,
+            actionLabel: _primary,
+            onAction: () => taps++,
+          ),
+          width: 358,
+          layout: (child) => Column(children: [child]),
+        );
+        final scheme = _scheme(tester);
+        final text = tester.element(find.text(_title)).kezinText;
+
+        expect(_illustration(tester).illustration, scene);
+        expect(
+          tester.getSize(find.byType(KezinIllustration)),
+          const Size(160, 120),
+        );
+        expect(_style(tester, _title)?.fontSize, text.titleLarge?.fontSize);
+        expect(_style(tester, _title)?.color, scheme.onSurface);
+        expect(
+          _style(tester, _description)?.fontSize,
+          text.bodyMedium?.fontSize,
+        );
+        expect(_style(tester, _description)?.color, scheme.onSurfaceVariant);
+
+        final button = tester.widget<KezinButton>(find.byType(KezinButton));
+        expect(button.type, KezinButtonType.primary);
+        expect(button.size, KezinButtonSize.medium);
+        // Padding 24 on both sides of the 358 view.
+        expect(tester.getSize(find.byType(KezinButton)).width, 358 - 48);
+        await tester.tap(find.text(_primary));
+        expect(taps, 1);
+
+        // Gap 16 between illustration, title, description and action.
+        final illustrationBottom = tester
+            .getRect(find.byType(KezinIllustration))
+            .bottom;
+        expect(tester.getRect(find.text(_title)).top, illustrationBottom + 16);
+        expect(tester.getRect(find.byType(KezinIllustration)).top, 24);
+      });
+    }
+
+    testWidgets('gaps 16, padding 24 at the bottom, title is a heading', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      await pumpAction(
+        tester,
+        const KezinStateView(
+          title: _title,
+          description: _description,
+          actionLabel: _primary,
+          onAction: _noop,
+        ),
+        width: 358,
+        layout: (child) => Column(children: [child]),
+      );
+      final title = tester.getRect(find.text(_title));
+      final description = tester.getRect(find.text(_description));
+      final button = tester.getRect(find.byType(KezinButton));
+      expect(description.top - title.bottom, 16);
+      expect(button.top - description.bottom, 16);
+      expect(
+        tester.getRect(find.byType(KezinStateView)).bottom - button.bottom,
+        24,
+      );
+      expect(_isHeader(tester, _title), isTrue);
+      handle.dispose();
+    });
+
+    test('an action label needs its callback', () {
+      expect(
+        () => KezinStateView(
+          title: _title,
+          description: _description,
+          actionLabel: _primary,
+        ),
+        throwsAssertionError,
+      );
+    });
+
+    testWidgets('a 390 x 500 window: no overflow', (tester) async {
+      await pumpAction(
+        tester,
+        const SingleChildScrollView(
+          child: KezinStateView(
+            title: _long,
+            description: _long,
+            actionLabel: _primary,
+            onAction: _noop,
+          ),
+        ),
+        width: 390,
+      );
+      await _resize(tester, const Size(390, 500));
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('no action label hides the action', (tester) async {
+      await pumpAction(
+        tester,
+        const KezinStateView(title: _title, description: _description),
+      );
+      expect(find.byType(KezinButton), findsNothing);
+    });
+
+    testWidgets('an illustration swap replaces the type default', (
+      tester,
+    ) async {
+      await pumpAction(
+        tester,
+        const KezinStateView(
+          type: KezinStateViewType.noPermission,
+          illustration: KezinIllustrations.cameraOff,
+          title: _title,
+          description: _description,
+        ),
+      );
+      expect(_illustration(tester).illustration, KezinIllustrations.cameraOff);
+    });
+
+    testWidgets('the illustration is decorative', (tester) async {
+      final handle = tester.ensureSemantics();
+      await pumpAction(
+        tester,
+        const KezinStateView(title: _title, description: _description),
+      );
+      expect(_illustration(tester).semanticLabel, isNull);
+      expect(find.bySemanticsLabel(_title), findsOneWidget);
+      handle.dispose();
+    });
+
+    testWidgets('unbounded width falls back to 358', (tester) async {
+      await pumpAction(
+        tester,
+        const SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: KezinStateView(title: _title, description: _description),
+        ),
+      );
+      expect(tester.takeException(), isNull);
+      expect(tester.getSize(find.byType(KezinStateView)).width, 358);
+    });
+
+    for (final (width, scale) in [(320.0, 2.0), (1440.0, 1.0)]) {
+      testWidgets('$width wide at text scale $scale: no overflow', (
+        tester,
+      ) async {
+        await pumpAction(
+          tester,
+          const SingleChildScrollView(
+            child: KezinStateView(
+              title: _long,
+              description: _long,
+              actionLabel: _long,
+              onAction: _noop,
+            ),
+          ),
+          width: width,
+          textScale: scale,
+        );
+        expect(tester.takeException(), isNull);
+        expect(find.text(_long), findsNWidgets(3));
+      });
+    }
+  });
+
+  group('KezinAnswerPage', () {
+    for (final (status, scene) in [
+      (KezinAnswerPageStatus.success, KezinIllustrations.success),
+      (KezinAnswerPageStatus.error, KezinIllustrations.error),
+      (KezinAnswerPageStatus.empty, KezinIllustrations.empty),
+      (KezinAnswerPageStatus.offline, KezinIllustrations.offline),
+    ]) {
+      testWidgets('${status.name}: ${scene.name}, heading, actions at bottom', (
+        tester,
+      ) async {
+        final handle = tester.ensureSemantics();
+        var primary = 0;
+        var secondary = 0;
+        await pumpAction(
+          tester,
+          KezinAnswerPage(
+            status: status,
+            title: _title,
+            description: _description,
+            primaryActionLabel: _primary,
+            onPrimaryAction: () => primary++,
+            secondaryActionLabel: _secondary,
+            onSecondaryAction: () => secondary++,
+          ),
+          width: 390,
+          layout: _FullScreen.new,
+        );
+        final scheme = _scheme(tester);
+        final text = tester.element(find.text(_title)).kezinText;
+
+        expect(_illustration(tester).illustration, scene);
+        expect(
+          tester.getSize(find.byType(KezinIllustration)),
+          const Size(240, 180),
+        );
+        expect(_illustration(tester).semanticLabel, isNull);
+        expect(find.byType(KezinAnswerPageStatusSymbol), findsNothing);
+        expect(_style(tester, _title)?.fontSize, text.headlineSmall?.fontSize);
+        expect(_style(tester, _title)?.color, scheme.onSurface);
+        expect(
+          _style(tester, _description)?.fontSize,
+          text.bodyLarge?.fontSize,
+        );
+        expect(_style(tester, _description)?.color, scheme.onSurfaceVariant);
+        expect(find.text(_details), findsNothing);
+        expect(_isHeader(tester, _title), isTrue);
+
+        final buttons = tester
+            .widgetList<KezinButton>(find.byType(KezinButton))
+            .toList();
+        expect(buttons.map((button) => button.type), [
+          KezinButtonType.primary,
+          KezinButtonType.text,
+        ]);
+        // Actions at the bottom: 24 from the bottom of the 800 viewport,
+        // across the width minus 24 on each side, gap 8.
+        final primaryRect = tester.getRect(find.byType(KezinButton).first);
+        final secondaryRect = tester.getRect(find.byType(KezinButton).last);
+        expect(secondaryRect.bottom, 800 - 24);
+        expect(secondaryRect.top - primaryRect.bottom, 8);
+        expect(primaryRect.width, 390 - 48);
+
+        await tester.tap(find.text(_primary));
+        await tester.tap(find.text(_secondary));
+        expect((primary, secondary), (1, 1));
+
+        expect(
+          tester
+              .widget<Material>(
+                find
+                    .descendant(
+                      of: find.byType(KezinAnswerPage),
+                      matching: find.byType(Material),
+                    )
+                    .first,
+              )
+              .color,
+          scheme.surface,
+        );
+        handle.dispose();
+      });
+    }
+
+    testWidgets('details show in body/small when given', (tester) async {
+      await pumpAction(
+        tester,
+        const KezinAnswerPage(
+          status: KezinAnswerPageStatus.success,
+          title: _title,
+          description: _description,
+          details: _details,
+        ),
+        layout: _FullScreen.new,
+      );
+      final text = tester.element(find.text(_title)).kezinText;
+      expect(_style(tester, _details)?.fontSize, text.bodySmall?.fontSize);
+      expect(_style(tester, _details)?.color, _scheme(tester).onSurfaceVariant);
+      expect(find.byType(KezinButton), findsNothing);
+    });
+
+    testWidgets('only a secondary action shows the text button alone', (
+      tester,
+    ) async {
+      await pumpAction(
+        tester,
+        const KezinAnswerPage(
+          status: KezinAnswerPageStatus.empty,
+          title: _title,
+          description: _description,
+          secondaryActionLabel: _secondary,
+          onSecondaryAction: _noop,
+        ),
+        layout: _FullScreen.new,
+      );
+      expect(
+        tester.widget<KezinButton>(find.byType(KezinButton)).type,
+        KezinButtonType.text,
+      );
+    });
+
+    testWidgets('loading: turning symbol, no actions, live region', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      await pumpAction(
+        tester,
+        const KezinAnswerPage(
+          status: KezinAnswerPageStatus.loading,
+          title: _title,
+          description: _description,
+        ),
+        layout: _FullScreen.new,
+      );
+      expect(find.byType(KezinIllustration), findsNothing);
+      expect(find.byType(KezinButton), findsNothing);
+      expect(
+        tester.getSize(find.byType(KezinAnswerPageStatusSymbol)),
+        const Size(64, 64),
+      );
+      final icon = tester.widget<KezinIcon>(
+        find.descendant(
+          of: find.byType(KezinAnswerPageStatusSymbol),
+          matching: find.byType(KezinIcon),
+        ),
+      );
+      expect(icon.icon, KezinIcons.statusLoading);
+      expect(icon.size, 56);
+      expect(icon.color, _scheme(tester).primary);
+
+      double angle() => tester
+          .widget<Transform>(
+            find.descendant(
+              of: find.byType(KezinAnswerPageStatusSymbol),
+              matching: find.byType(Transform),
+            ),
+          )
+          .transform
+          .storage[1];
+      final before = angle();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(angle(), isNot(before));
+
+      final live = find.ancestor(
+        of: find.text(_title),
+        matching: find.byWidgetPredicate(
+          (widget) =>
+              widget is Semantics && (widget.properties.liveRegion ?? false),
+        ),
+      );
+      expect(live, findsOneWidget);
+      expect(
+        tester
+            .getSemantics(live)
+            .getSemanticsData()
+            .flagsCollection
+            .isLiveRegion,
+        isTrue,
+      );
+      handle.dispose();
+    });
+
+    testWidgets('loading stands still under reduced motion', (tester) async {
+      await pumpAction(
+        tester,
+        const KezinAnswerPage(
+          status: KezinAnswerPageStatus.loading,
+          title: _title,
+          description: _description,
+        ),
+        layout: _ReducedMotion.new,
+      );
+      Matrix4 transform() => tester
+          .widget<Transform>(
+            find.descendant(
+              of: find.byType(KezinAnswerPageStatusSymbol),
+              matching: find.byType(Transform),
+            ),
+          )
+          .transform;
+      final before = transform();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(transform(), before);
+      expect(tester.hasRunningAnimations, isFalse);
+    });
+
+    testWidgets('an illustration swap replaces the status default', (
+      tester,
+    ) async {
+      await pumpAction(
+        tester,
+        const KezinAnswerPage(
+          status: KezinAnswerPageStatus.success,
+          illustration: KezinIllustrations.celebrate,
+          title: _title,
+          description: _description,
+        ),
+        layout: _FullScreen.new,
+      );
+      expect(_illustration(tester).illustration, KezinIllustrations.celebrate);
+    });
+
+    testWidgets('gaps: illustration to texts 24, between texts 12', (
+      tester,
+    ) async {
+      await pumpAction(
+        tester,
+        const KezinAnswerPage(
+          status: KezinAnswerPageStatus.success,
+          title: _title,
+          description: _description,
+          details: _details,
+        ),
+        layout: _FullScreen.new,
+      );
+      final illustration = tester.getRect(find.byType(KezinIllustration));
+      final title = tester.getRect(find.text(_title));
+      final description = tester.getRect(find.text(_description));
+      final details = tester.getRect(find.text(_details));
+      expect(title.top - illustration.bottom, 24);
+      expect(description.top - title.bottom, 12);
+      expect(details.top - description.bottom, 12);
+    });
+
+    for (final withActions in [true, false]) {
+      testWidgets(
+        'content centred above the ${withActions ? 'actions' : 'bottom'}',
+        (tester) async {
+          await pumpAction(
+            tester,
+            KezinAnswerPage(
+              status: KezinAnswerPageStatus.error,
+              title: _title,
+              description: _description,
+              primaryActionLabel: withActions ? _primary : null,
+              onPrimaryAction: withActions ? _noop : null,
+            ),
+            width: 390,
+            layout: _FullScreen.new,
+          );
+          final top = tester.getRect(find.byType(KezinIllustration)).top;
+          final bottom = tester.getRect(find.text(_description)).bottom;
+          // Free space over the content equals the space under it, down to
+          // the actions (with their 24 gap) or to the bottom padding.
+          final limit = withActions
+              ? tester.getRect(find.byType(KezinButton)).top - 24
+              : 800 - 24;
+          expect(top - 24, moreOrLessEquals(limit - bottom, epsilon: 0.5));
+          if (withActions) {
+            expect(tester.getRect(find.byType(KezinButton)).bottom, 800 - 24);
+          }
+        },
+      );
+    }
+
+    testWidgets('a 390 x 500 window scrolls, no overflow', (tester) async {
+      await pumpAction(
+        tester,
+        const KezinAnswerPage(
+          status: KezinAnswerPageStatus.offline,
+          title: _long,
+          description: _long,
+          primaryActionLabel: _primary,
+          onPrimaryAction: _noop,
+          secondaryActionLabel: _secondary,
+          onSecondaryAction: _noop,
+        ),
+        width: 390,
+        layout: _FullScreen.new,
+      );
+      await _resize(tester, const Size(390, 500));
+      expect(tester.takeException(), isNull);
+      await tester.drag(
+        find.byType(SingleChildScrollView),
+        const Offset(0, -10000),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text(_secondary).hitTestable(), findsOneWidget);
+    });
+
+    for (final (name, layout) in [
+      (
+        'a Column',
+        (Widget child) => SingleChildScrollView(
+          child: Column(children: [child]),
+        ),
+      ),
+      ('a ListView', (Widget child) => ListView(children: [child])),
+    ]) {
+      testWidgets('in $name (unbounded height) it is as tall as its content', (
+        tester,
+      ) async {
+        await pumpAction(
+          tester,
+          const KezinAnswerPage(
+            status: KezinAnswerPageStatus.error,
+            title: _title,
+            description: _description,
+            primaryActionLabel: _primary,
+            onPrimaryAction: _noop,
+          ),
+          layout: layout,
+        );
+        expect(tester.takeException(), isNull);
+        final height = tester.getSize(find.byType(KezinAnswerPage)).height;
+        expect(height, lessThan(800));
+        expect(find.text(_primary), findsOneWidget);
+      });
+    }
+
+    testWidgets('the result is announced when loading ends', (tester) async {
+      await pumpAction(
+        tester,
+        const KezinAnswerPage(
+          status: KezinAnswerPageStatus.loading,
+          title: 'Загрузка',
+          description: _description,
+        ),
+        layout: _FullScreen.new,
+      );
+      expect(tester.takeAnnouncements(), isEmpty);
+      await pumpAction(
+        tester,
+        const KezinAnswerPage(
+          status: KezinAnswerPageStatus.success,
+          title: _title,
+          description: _description,
+        ),
+        layout: _FullScreen.new,
+      );
+      final announcements = tester.takeAnnouncements();
+      expect(announcements, hasLength(1));
+      expect(announcements.single.message, '$_title. $_description');
+
+      // A result shown directly, or one result after another, is not
+      // announced again.
+      await pumpAction(
+        tester,
+        const KezinAnswerPage(
+          status: KezinAnswerPageStatus.error,
+          title: _title,
+          description: _description,
+        ),
+        layout: _FullScreen.new,
+      );
+      expect(tester.takeAnnouncements(), isEmpty);
+    });
+
+    test('an action label needs its callback', () {
+      expect(
+        () => KezinAnswerPage(
+          status: KezinAnswerPageStatus.error,
+          title: _title,
+          description: _description,
+          primaryActionLabel: _primary,
+        ),
+        throwsAssertionError,
+      );
+      expect(
+        () => KezinAnswerPage(
+          status: KezinAnswerPageStatus.error,
+          title: _title,
+          description: _description,
+          secondaryActionLabel: _secondary,
+        ),
+        throwsAssertionError,
+      );
+    });
+
+    test('loading rejects an illustration', () {
+      expect(
+        () => KezinAnswerPage(
+          status: KezinAnswerPageStatus.loading,
+          title: _title,
+          description: _description,
+          illustration: KezinIllustrations.pending,
+        ),
+        throwsAssertionError,
+      );
+    });
+
+    test('loading rejects actions', () {
+      expect(
+        () => KezinAnswerPage(
+          status: KezinAnswerPageStatus.loading,
+          title: _title,
+          description: _description,
+          primaryActionLabel: _primary,
+        ),
+        throwsAssertionError,
+      );
+    });
+
+    testWidgets('content is at most 480 wide at 1440', (tester) async {
+      await pumpAction(
+        tester,
+        const KezinAnswerPage(
+          status: KezinAnswerPageStatus.error,
+          title: _long,
+          description: _long,
+          primaryActionLabel: _primary,
+          onPrimaryAction: _noop,
+        ),
+        width: 1440,
+        layout: _FullScreen.new,
+      );
+      expect(tester.getSize(find.text(_long).first).width, 480);
+      expect(tester.getSize(find.byType(KezinButton)).width, 480);
+      expect(tester.getCenter(find.byType(KezinButton)).dx, 720);
+    });
+
+    for (final (width, scale) in [(320.0, 2.0), (1440.0, 2.0)]) {
+      testWidgets('$width wide at text scale $scale scrolls, no overflow', (
+        tester,
+      ) async {
+        await pumpAction(
+          tester,
+          const KezinAnswerPage(
+            status: KezinAnswerPageStatus.offline,
+            title: _long,
+            description: _long,
+            details: _long,
+            primaryActionLabel: _long,
+            onPrimaryAction: _noop,
+            secondaryActionLabel: _secondary,
+            onSecondaryAction: _noop,
+          ),
+          width: width,
+          textScale: scale,
+          layout: _FullScreen.new,
+        );
+        expect(tester.takeException(), isNull);
+        await tester.drag(
+          find.byType(SingleChildScrollView),
+          const Offset(0, -10000),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(find.text(_secondary).hitTestable(), findsOneWidget);
+      });
+    }
+  });
+}
+
+void _noop() {}

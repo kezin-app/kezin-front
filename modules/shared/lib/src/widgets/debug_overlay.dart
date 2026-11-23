@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:inspector/inspector.dart';
+import 'package:material_ui/material_ui.dart';
 
 class DebugOverlay extends StatelessWidget {
   const DebugOverlay({
@@ -29,7 +29,11 @@ class DebugOverlay extends StatelessWidget {
 
     return Stack(
       children: [
-        Inspector(isEnabled: true, child: child),
+        // inspector still builds on the in-framework Material library.
+        // ignore: deprecated_member_use, temporary bridge until inspector migrates to material_ui.
+        MaterialUiCompatibilityBridge(
+          child: Inspector(isEnabled: true, child: child),
+        ),
         ValueListenableBuilder<bool>(
           valueListenable: showTalkerDock,
           builder: (context, showTalkerDock, _) {

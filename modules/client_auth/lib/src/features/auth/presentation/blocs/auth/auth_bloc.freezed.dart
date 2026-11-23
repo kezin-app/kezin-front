@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'auth_bloc.dart';
@@ -9,6 +9,7 @@ part of 'auth_bloc.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -20,7 +21,7 @@ mixin _$AuthEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthEvent);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthEvent);
 }
 
 
@@ -29,7 +30,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'AuthEvent()';
+    return 'AuthEvent()';
 }
 
 
@@ -56,7 +57,7 @@ class _Started implements AuthEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Started);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Started);
 }
 
 
@@ -65,7 +66,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'AuthEvent.started()';
+    return 'AuthEvent.started()';
 }
 
 
@@ -93,16 +94,18 @@ _$EmailChangedCopyWith<_EmailChanged> get copyWith => __$EmailChangedCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EmailChanged&&(identical(other.email, email) || other.email == email));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EmailChanged&&(identical(other.email, email) || other.email == email));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,email);
+int get hashCode {
+    return Object.hash(runtimeType,email);
+}
 
 @override
 String toString() {
-  return 'AuthEvent.emailChanged(email: $email)';
+    return 'AuthEvent.emailChanged(email: $email)';
 }
 
 
@@ -159,16 +162,18 @@ _$OtpCodeChangedCopyWith<_OtpCodeChanged> get copyWith => __$OtpCodeChangedCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OtpCodeChanged&&(identical(other.otpCode, otpCode) || other.otpCode == otpCode));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OtpCodeChanged&&(identical(other.otpCode, otpCode) || other.otpCode == otpCode));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,otpCode);
+int get hashCode {
+    return Object.hash(runtimeType,otpCode);
+}
 
 @override
 String toString() {
-  return 'AuthEvent.otpCodeChanged(otpCode: $otpCode)';
+    return 'AuthEvent.otpCodeChanged(otpCode: $otpCode)';
 }
 
 
@@ -220,7 +225,7 @@ class _SubmitEmail implements AuthEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SubmitEmail);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SubmitEmail);
 }
 
 
@@ -229,7 +234,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'AuthEvent.submitEmail()';
+    return 'AuthEvent.submitEmail()';
 }
 
 
@@ -252,7 +257,7 @@ class _SubmitOtp implements AuthEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SubmitOtp);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SubmitOtp);
 }
 
 
@@ -261,7 +266,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'AuthEvent.submitOtp()';
+    return 'AuthEvent.submitOtp()';
 }
 
 
@@ -284,7 +289,7 @@ class _BackToEmail implements AuthEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BackToEmail);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BackToEmail);
 }
 
 
@@ -293,7 +298,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'AuthEvent.backToEmail()';
+    return 'AuthEvent.backToEmail()';
 }
 
 
@@ -316,16 +321,21 @@ $AuthStateCopyWith<AuthState> get copyWith => _$AuthStateCopyWithImpl<AuthState>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthState&&(identical(other.status, status) || other.status == status)&&(identical(other.emailField, emailField) || other.emailField == emailField)&&(identical(other.otpCodeField, otpCodeField) || other.otpCodeField == otpCodeField)&&(identical(other.step, step) || other.step == step)&&(identical(other.loginRequestId, loginRequestId) || other.loginRequestId == loginRequestId));
+  final _this = this as AuthState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.emailField, _this.emailField) || other.emailField == _this.emailField)&&(identical(other.otpCodeField, _this.otpCodeField) || other.otpCodeField == _this.otpCodeField)&&(identical(other.step, _this.step) || other.step == _this.step)&&(identical(other.loginRequestId, _this.loginRequestId) || other.loginRequestId == _this.loginRequestId));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,emailField,otpCodeField,step,loginRequestId);
+int get hashCode {
+  final _this = this as AuthState;
+  return Object.hash(runtimeType,_this.status,_this.emailField,_this.otpCodeField,_this.step,_this.loginRequestId);
+}
 
 @override
 String toString() {
-  return 'AuthState(status: $status, emailField: $emailField, otpCodeField: $otpCodeField, step: $step, loginRequestId: $loginRequestId)';
+  final _this = this as AuthState;
+  return 'AuthState(status: ${_this.status}, emailField: ${_this.emailField}, otpCodeField: ${_this.otpCodeField}, step: ${_this.step}, loginRequestId: ${_this.loginRequestId})';
 }
 
 
@@ -354,7 +364,7 @@ class _$AuthStateCopyWithImpl<$Res>
 /// Create a copy of AuthState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? emailField = null,Object? otpCodeField = null,Object? step = null,Object? loginRequestId = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(AuthState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as StateStatus,emailField: null == emailField ? _self.emailField : emailField // ignore: cast_nullable_to_non_nullable
 as FieldState<String?>,otpCodeField: null == otpCodeField ? _self.otpCodeField : otpCodeField // ignore: cast_nullable_to_non_nullable
@@ -418,16 +428,18 @@ _$AuthStateCopyWith<_AuthState> get copyWith => __$AuthStateCopyWithImpl<_AuthSt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthState&&(identical(other.status, status) || other.status == status)&&(identical(other.emailField, emailField) || other.emailField == emailField)&&(identical(other.otpCodeField, otpCodeField) || other.otpCodeField == otpCodeField)&&(identical(other.step, step) || other.step == step)&&(identical(other.loginRequestId, loginRequestId) || other.loginRequestId == loginRequestId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthState&&(identical(other.status, status) || other.status == status)&&(identical(other.emailField, emailField) || other.emailField == emailField)&&(identical(other.otpCodeField, otpCodeField) || other.otpCodeField == otpCodeField)&&(identical(other.step, step) || other.step == step)&&(identical(other.loginRequestId, loginRequestId) || other.loginRequestId == loginRequestId));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,emailField,otpCodeField,step,loginRequestId);
+int get hashCode {
+    return Object.hash(runtimeType,status,emailField,otpCodeField,step,loginRequestId);
+}
 
 @override
 String toString() {
-  return 'AuthState(status: $status, emailField: $emailField, otpCodeField: $otpCodeField, step: $step, loginRequestId: $loginRequestId)';
+    return 'AuthState(status: $status, emailField: $emailField, otpCodeField: $otpCodeField, step: $step, loginRequestId: $loginRequestId)';
 }
 
 

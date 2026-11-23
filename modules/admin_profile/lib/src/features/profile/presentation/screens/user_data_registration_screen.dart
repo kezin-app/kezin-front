@@ -5,8 +5,8 @@ import 'package:admin_profile/src/features/profile/presentation/widgets/user_pro
 import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 @RoutePage()
@@ -31,12 +31,10 @@ class UserDataRegistrationScreen extends StatefulWidget
 
 class _UserDataRegistrationScreenState extends State<UserDataRegistrationScreen>
     with UiFailureHandlerMixin {
-  final phoneFieldLayerLink = LayerLink();
   final fullNameController = TextEditingController();
   final phoneNumberController = TextEditingController();
-  final countryCodeSelector = BaseCountryDialCodeSelectorOverlay();
 
-  void _onCountryCodeSelected(CountryDialCodeOption value) {
+  void _onCountryCodeSelected(KezinCountry value) {
     context.read<CreateUserProfileBloc>().add(
       CreateUserProfileEvent.countryCodeSelected(_countryDialCodeFrom(value)),
     );
@@ -44,7 +42,6 @@ class _UserDataRegistrationScreenState extends State<UserDataRegistrationScreen>
 
   @override
   void dispose() {
-    countryCodeSelector.close();
     fullNameController.dispose();
     phoneNumberController.dispose();
     super.dispose();
@@ -74,9 +71,10 @@ class _UserDataRegistrationScreenState extends State<UserDataRegistrationScreen>
           case ErrorStateStatus(:final failure):
             await handleFailure(failure, context);
           case SuccessStateStatus():
-            BaseSnackbar.success(
+            KezinSnackbar.show(
               context,
               message: l10n.profileSavedSuccessMessage,
+              tone: KezinSnackbarTone.success,
             );
             context.read<CoreNavigationBloc>().add(
               const CoreNavigationEvent.refreshUser(),
@@ -91,29 +89,19 @@ class _UserDataRegistrationScreenState extends State<UserDataRegistrationScreen>
         saveStatus: state.saveStatus,
         hasUnsavedChanges: state.hasUnsavedChanges,
         canSaveChanges: state.canSaveChanges,
-        dialCode: _dialCodeFromPhoneNumber(state.phoneNumber.value),
+        country: _countryFromPhoneNumber(state.phoneNumber.value),
         fullNameController: fullNameController,
         phoneNumberController: phoneNumberController,
-        phoneFieldLayerLink: phoneFieldLayerLink,
-        onDismissOverlay: countryCodeSelector.hide,
         onFullNameChanged: (value) {
           bloc.add(CreateUserProfileEvent.fullNameChanged(value));
         },
         onPhoneNumberChanged: (value) {
           bloc.add(CreateUserProfileEvent.phoneNumberChanged(value: value));
         },
-        onCountryCodeTap: () {
-          if (countryCodeSelector.isVisible) {
-            countryCodeSelector.hide();
-            return;
-          }
-          countryCodeSelector.show(
-            context: context,
-            layerLink: phoneFieldLayerLink,
-            dialCodes: _countryDialCodeOptions,
-            onSelected: _onCountryCodeSelected,
-          );
-        },
+        onCountryCodeTap: (anchor) => _pickCountry(
+          anchor,
+          _countryFromPhoneNumber(state.phoneNumber.value),
+        ),
         onSavePressed: () {
           bloc.add(const CreateUserProfileEvent.saveRequested());
         },
@@ -122,43 +110,65 @@ class _UserDataRegistrationScreenState extends State<UserDataRegistrationScreen>
     );
   }
 
+  Future<void> _pickCountry(BuildContext anchor, KezinCountry selected) async {
+    final country = await KezinPopover.show<KezinCountry>(
+      anchor,
+      showArrow: false,
+      padded: false,
+      builder: (popoverContext) => KezinCountryList(
+        selected: selected,
+        countries: _countryOptions,
+        onSelected: (value) => Navigator.pop(popoverContext, value),
+      ),
+    );
+    if (country != null && mounted) _onCountryCodeSelected(country);
+  }
+
   Future<bool?> showDiscardChangesDialog(BuildContext context) {
-    return BaseDialog.show<bool>(
+    return KezinAlert.show<bool>(
       context,
       title: context.l10n.profileEditDiscardChangesTitle,
       description: context.l10n.profileEditDiscardChangesMessage,
-      primaryLabel: context.l10n.profileEditDiscardChanges,
-      secondaryLabel: context.l10n.dismiss,
-      primaryValue: true,
-      secondaryValue: false,
-      primaryFirst: true,
+      tone: KezinOverlayTone.error,
+      primaryAction: KezinOverlayAction(
+        label: context.l10n.profileEditDiscardChanges,
+        value: true,
+        destructive: true,
+      ),
+      secondaryAction: KezinOverlayAction(
+        label: context.l10n.dismiss,
+        value: false,
+      ),
     );
   }
 
-  CountryDialCodeOption? _dialCodeFromPhoneNumber(UserPhoneNumber phoneNumber) {
-    return _countryDialCodeOptions.firstWhere(
-      (code) =>
-          code.countryCode == phoneNumber.countryCode ||
-          code.dialCode == phoneNumber.dialCode,
-      orElse: () => _countryDialCodeOptions.last,
+  KezinCountry _countryFromPhoneNumber(UserPhoneNumber phoneNumber) {
+    final options = _countryOptions;
+    for (final country in options) {
+      if (country.isoCode == phoneNumber.countryCode) return country;
+    }
+    for (final country in options) {
+      if (country.dialCode == phoneNumber.dialCode) return country;
+    }
+    return KezinCountry.fallback;
+  }
+
+  CountryDialCode _countryDialCodeFrom(KezinCountry value) {
+    final codes = AdminProfileConstants.countryDialCodes;
+    for (final code in codes) {
+      if (code.countryCode == value.isoCode) return code;
+    }
+    for (final code in codes) {
+      if (code.dialCode == value.dialCode) return code;
+    }
+    return CountryDialCode(
+      countryCode: value.isoCode,
+      dialCode: value.dialCode,
     );
   }
 
-  CountryDialCode _countryDialCodeFrom(CountryDialCodeOption value) {
-    return AdminProfileConstants.countryDialCodes.firstWhere(
-      (code) =>
-          code.countryCode == value.countryCode ||
-          code.dialCode == value.dialCode,
-    );
-  }
-
-  List<CountryDialCodeOption> get _countryDialCodeOptions =>
-      AdminProfileConstants.countryDialCodes
-          .map(
-            (code) => CountryDialCodeOption(
-              countryCode: code.countryCode,
-              dialCode: code.dialCode,
-            ),
-          )
-          .toList(growable: false);
+  List<KezinCountry> get _countryOptions => [
+    for (final code in AdminProfileConstants.countryDialCodes)
+      ?KezinCountry.fromIsoCode(code.countryCode),
+  ];
 }

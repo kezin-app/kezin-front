@@ -1,6 +1,6 @@
 import 'package:admin_users/src/common/presentation/extensions/admin_users_context_x.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class UsersSearchBar extends StatefulWidget {
   const UsersSearchBar({
@@ -48,124 +48,55 @@ class _UsersSearchBarState extends State<UsersSearchBar> {
     widget.onSearch(_controller.text);
   }
 
-  void _clear() {
-    _controller.clear();
-    widget.onSearch('');
-    _focusNode.requestFocus();
+  /// Text emptied by hand while a search is active resets the search, so
+  /// the list is never left filtered by a query that is no longer shown.
+  /// The clear button empties the text the same way, so this is its only
+  /// reset.
+  void _onChanged(String value) {
+    if (value.isEmpty && widget.activeSearch != null) {
+      widget.onSearch('');
+    }
+  }
+
+  /// Clear without an active search: nothing was reset by [_onChanged].
+  void _onCleared() {
+    if (widget.activeSearch == null) {
+      widget.onSearch('');
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return SizedBox(
-      height: 40,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(
-            child: ValueListenableBuilder(
-              valueListenable: _controller,
-              builder: (context, value, _) {
-                final showClear =
-                    widget.activeSearch != null || value.text.isNotEmpty;
-                return BaseInputField(
-                  focusNode: _focusNode,
-                  controller: _controller,
-                  decoration: InputDecoration(
-                    hintText: l10n.usersSearchHint,
-                    prefixIcon: const Icon(Icons.search, size: 18),
-                    prefixIconConstraints: const BoxConstraints(
-                      minWidth: 40,
-                      minHeight: 40,
-                    ),
-                    suffixIcon: showClear
-                        ? IconButton(
-                            tooltip: l10n.usersClearSearch,
-                            onPressed: _clear,
-                            icon: const Icon(Icons.clear, size: 18),
-                          )
-                        : null,
-                    suffixIconConstraints: const BoxConstraints(
-                      minWidth: 40,
-                      minHeight: 40,
-                    ),
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: DesignSpacingTokens.sm,
-                    ),
-                  ),
-                  textInputAction: TextInputAction.search,
-                  onFieldSubmitted: (_) => _submit(),
-                );
-              },
-            ),
-          ),
-          const SizedBox(width: DesignSpacingTokens.sm),
-          ValueListenableBuilder(
-            valueListenable: _controller,
-            builder: (context, value, _) {
-              final disabled =
-                  value.text.trim().isEmpty ||
-                  value.text.trim() == widget.activeSearch;
-              return _SearchBarActionButton(
-                onPressed: disabled ? null : _submit,
-                label: l10n.usersSearch,
-                icon: Icons.search,
-              );
-            },
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _SearchBarActionButton extends StatelessWidget {
-  const _SearchBarActionButton({
-    required this.onPressed,
-    required this.label,
-    required this.icon,
-  });
-
-  final VoidCallback? onPressed;
-  final String label;
-  final IconData icon;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = context.designColors;
-    return Align(
-      child: SizedBox(
-        width: 172,
-        height: 40,
-        child: OutlinedButton.icon(
-          onPressed: onPressed,
-          icon: Icon(icon, size: 18),
-          label: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
-          style: ButtonStyle(
-            padding: const WidgetStatePropertyAll(
-              EdgeInsets.symmetric(horizontal: DesignSpacingTokens.sm),
-            ),
-            foregroundColor: WidgetStateProperty.resolveWith(
-              (states) => states.contains(WidgetState.disabled)
-                  ? colorScheme.onSurface.withValues(alpha: 0.38)
-                  : colorScheme.primary,
-            ),
-            backgroundColor: WidgetStatePropertyAll(colorScheme.surface),
-            side: WidgetStateProperty.resolveWith(
-              (states) => BorderSide(
-                color: states.contains(WidgetState.disabled)
-                    ? colorScheme.outlineVariant
-                    : colorScheme.primary,
-              ),
-            ),
-            shape: WidgetStatePropertyAll(
-              RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(DesignRadiusTokens.md),
-              ),
-            ),
+    return Row(
+      spacing: KezinSpacing.spacing8,
+      children: [
+        Expanded(
+          child: KezinSearchBar(
+            placeholder: l10n.usersSearchHint,
+            controller: _controller,
+            focusNode: _focusNode,
+            onSubmitted: (_) => _submit(),
+            onChanged: _onChanged,
+            onCleared: _onCleared,
           ),
         ),
-      ),
+        ValueListenableBuilder(
+          valueListenable: _controller,
+          builder: (context, value, _) {
+            final search = value.text.trim();
+            final disabled = search.isEmpty || search == widget.activeSearch;
+            return KezinButton(
+              label: l10n.usersSearch,
+              type: KezinButtonType.outlined,
+              size: KezinButtonSize.small,
+              leadingIcon: KezinIcons.search,
+              expand: false,
+              onPressed: disabled ? null : _submit,
+            );
+          },
+        ),
+      ],
     );
   }
 }

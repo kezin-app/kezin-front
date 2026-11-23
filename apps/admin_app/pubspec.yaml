@@ -5,8 +5,8 @@ version: 0.1.2+3
 resolution: workspace
 
 environment:
-  sdk: ^3.12.0
-  flutter: ">=3.44.0"
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:
@@ -28,6 +28,8 @@ dependencies:
   admin_users: ^0.1.0
   admin_profile: ^0.1.0
   admin_preferences: ^0.1.0
+  get_it: ^9.2.0
+  material_ui: ^1.11.1
 
 dev_dependencies:
   flutter_test:
@@ -37,6 +39,7 @@ dev_dependencies:
   flutter_launcher_icons: ^0.14.4
   flutter_lints: ^6.0.0
   injectable_generator: ^3.0.2
+  mocktail: ^1.0.5
 
 flutter:
   generate: true

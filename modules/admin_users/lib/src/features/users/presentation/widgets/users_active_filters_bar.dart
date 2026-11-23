@@ -2,8 +2,8 @@ import 'package:admin_users/src/common/presentation/extensions/admin_users_conte
 import 'package:admin_users/src/features/users/domain/entities/users_query.dart';
 import 'package:admin_users/src/features/users/presentation/extensions/admin_user_localization_x.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 class UsersActiveFiltersBar extends StatelessWidget {
@@ -31,48 +31,48 @@ class UsersActiveFiltersBar extends StatelessWidget {
     }
     final l10n = context.l10n;
     return Wrap(
-      spacing: DesignSpacingTokens.xs,
-      runSpacing: DesignSpacingTokens.xs,
+      spacing: KezinSpacing.spacing8,
+      runSpacing: KezinSpacing.spacing8,
       children: [
         if (query.status case final UserStatus status)
-          _FilterChip(
+          KezinInputChip(
             label: l10n.usersActiveFilter(
               l10n.usersStatusFilterLabel,
               status.localizedName(l10n),
             ),
-            onDeleted: onStatusCleared,
+            onRemoved: onStatusCleared,
           ),
         if (query.role case final UserRole role)
-          _FilterChip(
+          KezinInputChip(
             label: l10n.usersActiveFilter(
               l10n.usersRoleFilterLabel,
               role.localizedName(l10n),
             ),
-            onDeleted: onRoleCleared,
+            onRemoved: onRoleCleared,
           ),
         if (query.isVerified case final bool isVerified)
-          _FilterChip(
+          KezinInputChip(
             label: l10n.usersActiveFilter(
               l10n.usersVerifiedFilterLabel,
               isVerified ? l10n.usersYes : l10n.usersNo,
             ),
-            onDeleted: onIsVerifiedCleared,
+            onRemoved: onIsVerifiedCleared,
           ),
         if (query.isProfileCompleted case final bool isProfileCompleted)
-          _FilterChip(
+          KezinInputChip(
             label: l10n.usersActiveFilter(
               l10n.usersProfileCompletedFilterLabel,
               isProfileCompleted ? l10n.usersYes : l10n.usersNo,
             ),
-            onDeleted: onIsProfileCompletedCleared,
+            onRemoved: onIsProfileCompletedCleared,
           ),
         if (query.createdAtFrom != null || query.createdAtTo != null)
-          _FilterChip(
+          KezinInputChip(
             label: l10n.usersActiveFilter(
               l10n.usersColumnCreatedAt,
               _dateRangeLabel(context, query),
             ),
-            onDeleted: onCreatedAtRangeCleared,
+            onRemoved: onCreatedAtRangeCleared,
           ),
       ],
     );
@@ -87,24 +87,5 @@ class UsersActiveFiltersBar extends StatelessWidget {
         : format.format(createdAtFrom.toLocal());
     final end = createdAtTo == null ? '' : format.format(createdAtTo.toLocal());
     return '$start - $end';
-  }
-}
-
-class _FilterChip extends StatelessWidget {
-  const _FilterChip({required this.label, required this.onDeleted});
-
-  final String label;
-  final VoidCallback onDeleted;
-
-  @override
-  Widget build(BuildContext context) {
-    return Chip(
-      label: Text(label),
-      deleteIcon: const Icon(Icons.close, size: 16),
-      onDeleted: onDeleted,
-      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-      visualDensity: VisualDensity.compact,
-      side: BorderSide(color: context.designColors.outlineVariant),
-    );
   }
 }

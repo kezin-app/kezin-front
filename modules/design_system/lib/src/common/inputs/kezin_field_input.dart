@@ -1,0 +1,137 @@
+import 'dart:ui' show SemanticsValidationResult;
+
+import 'package:design_system/src/common/inputs/kezin_field_availability.dart';
+import 'package:design_system/src/foundation/extensions/build_context_kezin_x.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Figma text `Input` of a field: the platform text input without any
+/// Material decoration (the component draws the Figma layers around it),
+/// in `body/large`.
+///
+/// Semantics: named by [label], described by [hint] (the helper, error or
+/// success message), marked invalid while [invalid] and required while
+/// [required].
+///
+/// Public only as the bare input of product components that draw their own
+/// Figma frame around it (`Product/Shared/MessageComposer`). Screens and
+/// other product code use the composed fields (`KezinTextField`,
+/// `KezinTextArea`, …), which add the label, supporting text and states.
+class KezinFieldInput extends StatelessWidget {
+  const KezinFieldInput({
+    required this.controller,
+    required this.focusNode,
+    required this.availability,
+    required this.label,
+    required this.inputColor,
+    required this.placeholderColor,
+    this.placeholder,
+    this.hint,
+    this.invalid = false,
+    this.required = false,
+    this.expanded,
+    this.onChanged,
+    this.onSubmitted,
+    this.keyboardType,
+    this.textInputAction,
+    this.textCapitalization = TextCapitalization.none,
+    this.textDirection,
+    this.autocorrect = true,
+    this.enableSuggestions = true,
+    this.autofocus = false,
+    this.obscureText = false,
+    this.inputFormatters,
+    this.autofillHints,
+    this.maxLength,
+    this.maxLines = 1,
+    this.minLines,
+    super.key,
+  });
+
+  final TextEditingController controller;
+  final FocusNode focusNode;
+  final KezinFieldAvailability availability;
+  final String label;
+  final Color inputColor;
+  final Color placeholderColor;
+  final String? placeholder;
+  final String? hint;
+  final bool invalid;
+  final bool required;
+
+  /// Whether a popup list attached to the field is showing; null when the
+  /// field has none.
+  final bool? expanded;
+  final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onSubmitted;
+  final TextInputType? keyboardType;
+  final TextInputAction? textInputAction;
+  final TextCapitalization textCapitalization;
+  final TextDirection? textDirection;
+  final bool autocorrect;
+  final bool enableSuggestions;
+  final bool autofocus;
+  final bool obscureText;
+  final List<TextInputFormatter>? inputFormatters;
+  final Iterable<String>? autofillHints;
+  final int? maxLength;
+  final int? maxLines;
+  final int? minLines;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = context.kezinText.bodyLarge;
+    final singleLine = maxLines == 1;
+
+    return Semantics(
+      label: label,
+      hint: hint,
+      isRequired: required,
+      expanded: expanded,
+      validationResult: invalid
+          ? SemanticsValidationResult.invalid
+          : SemanticsValidationResult.none,
+      child: TextField(
+        controller: controller,
+        focusNode: focusNode,
+        enabled: !availability.isDisabled,
+        readOnly: availability.isReadOnly,
+        onChanged: onChanged,
+        onSubmitted: onSubmitted,
+        keyboardType: keyboardType,
+        textInputAction: textInputAction,
+        textCapitalization: textCapitalization,
+        textDirection: textDirection,
+        autocorrect: autocorrect,
+        enableSuggestions: enableSuggestions,
+        autofocus: autofocus,
+        obscureText: obscureText,
+        inputFormatters: inputFormatters,
+        autofillHints: availability.isEnabled ? autofillHints : null,
+        maxLength: maxLength,
+        // The counter is the Figma `Counter` text under the field.
+        maxLengthEnforcement: MaxLengthEnforcement.enforced,
+        maxLines: obscureText ? 1 : maxLines,
+        minLines: minLines,
+        style: style?.copyWith(color: inputColor),
+        cursorColor: context.kezinColors.primary,
+        decoration: InputDecoration(
+          isCollapsed: true,
+          filled: false,
+          border: InputBorder.none,
+          enabledBorder: InputBorder.none,
+          disabledBorder: InputBorder.none,
+          focusedBorder: InputBorder.none,
+          errorBorder: InputBorder.none,
+          focusedErrorBorder: InputBorder.none,
+          contentPadding: EdgeInsets.zero,
+          constraints: const BoxConstraints(),
+          counterText: '',
+          hintText: placeholder,
+          hintMaxLines: singleLine ? 1 : null,
+          hintStyle: style?.copyWith(color: placeholderColor),
+        ),
+      ),
+    );
+  }
+}

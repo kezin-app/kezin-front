@@ -50,6 +50,70 @@ void main() {
 
     expect(result, isEmpty);
   });
+
+  test('adds the workspace root when tool/ or test/ changes', () {
+    Directory.fromUri(repository.uri.resolve('test/')).createSync();
+    File.fromUri(
+      repository.uri.resolve('pubspec.yaml'),
+    ).writeAsStringSync('name: workspace\n');
+
+    expect(
+      testPackagePathsForChangedFiles(repository, [
+        'tool/validation/check_design_tokens.dart',
+      ]),
+      [rootTestPackage],
+    );
+    expect(
+      testPackagePathsForChangedFiles(repository, [
+        'test/tool/validation/check_design_tokens_test.dart',
+      ]),
+      [rootTestPackage],
+    );
+    expect(
+      testPackagePathsForChangedFiles(repository, ['tool', 'README.md']),
+      isEmpty,
+    );
+  });
+
+  test('adds Widgetbook when design_system or shared changes', () {
+    _createPackage(repository, 'apps/widgetbook');
+    _createPackage(repository, 'modules/design_system');
+    _createPackage(repository, 'modules/shared', withTests: false);
+    _createPackage(repository, 'modules/core');
+
+    for (final barrel in [
+      'design_system.dart',
+      'ui_mobile.dart',
+      'ui_desktop.dart',
+    ]) {
+      expect(
+        testPackagePathsForChangedFiles(repository, [
+          'modules/design_system/lib/$barrel',
+        ]),
+        ['apps/widgetbook', 'modules/design_system'],
+        reason: barrel,
+      );
+    }
+    for (final barrel in ['shared.dart', 'ui_mobile.dart', 'ui_desktop.dart']) {
+      expect(
+        testPackagePathsForChangedFiles(repository, [
+          'modules/shared/lib/$barrel',
+        ]),
+        ['apps/widgetbook'],
+        reason: barrel,
+      );
+    }
+    expect(
+      testPackagePathsForChangedFiles(repository, [
+        'apps/widgetbook/lib/src/catalogue_tree.dart',
+      ]),
+      ['apps/widgetbook'],
+    );
+    expect(
+      testPackagePathsForChangedFiles(repository, ['modules/core/lib/a.dart']),
+      ['modules/core'],
+    );
+  });
 }
 
 void _createPackage(

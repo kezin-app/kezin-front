@@ -1,6 +1,6 @@
 import 'package:client_app/src/common/client_app_localization_x.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppVersionView extends StatelessWidget {
   const AppVersionView({
@@ -20,7 +20,7 @@ class AppVersionView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textStyle = context.designTextTheme.bodyMedium;
+    final textStyle = context.kezinText.bodyMedium;
     final version = this.version;
     final buildNumber = this.buildNumber;
     final appName = this.appName;
@@ -30,14 +30,14 @@ class AppVersionView extends StatelessWidget {
       child: Column(
         children: [
           const Spacer(),
-          const SizedBox(height: DesignSpacingTokens.lg),
+          const SizedBox(height: KezinSpacing.spacing24),
           if (version != null && buildNumber != null)
             SelectableText(
               context.l10n.appVersionWithBuild(version, buildNumber),
               style: textStyle,
             ),
           if (showBuildDetails) ...[
-            const SizedBox(height: DesignSpacingTokens.sm),
+            const SizedBox(height: KezinSpacing.spacing12),
             if (appName != null)
               SelectableText(
                 context.l10n.appNameValue(appName),
@@ -54,7 +54,7 @@ class AppVersionView extends StatelessWidget {
                 style: textStyle,
               ),
           ],
-          const SizedBox(height: DesignSpacingTokens.xl),
+          const SizedBox(height: KezinSpacing.spacing32),
         ],
       ),
     );

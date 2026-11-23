@@ -1,5 +1,8 @@
+// ignore_for_file: deprecated_member_use
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'shared_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -47,4 +50,126 @@ class SharedLocalizationsRu extends SharedLocalizations {
 
   @override
   String get errorUnknown => 'Что-то пошло не так. Попробуйте ещё раз.';
+
+  @override
+  String get failureTitle => 'Что-то пошло не так';
+
+  @override
+  String get shellMainNavigation => 'Основная навигация';
+
+  @override
+  String get shellWordmark => 'kezin';
+
+  @override
+  String get shellSidebarCollapse => 'Свернуть меню';
+
+  @override
+  String get shellSidebarExpand => 'Развернуть меню';
+
+  @override
+  String get shellCityHint => 'Выбрать город';
+
+  @override
+  String get shellLanguage => 'Язык';
+
+  @override
+  String get shellLanguageHint => 'Выбрать язык';
+
+  @override
+  String attendanceMeterValue(int value, int total) {
+    return '$value из $total';
+  }
+
+  @override
+  String participantPosition(int position) {
+    return 'Место в очереди: $position';
+  }
+
+  @override
+  String participantMore(String name) {
+    return 'Действия: $name';
+  }
+
+  @override
+  String participantAttended(String name) {
+    return 'Отметить присутствие: $name';
+  }
+
+  @override
+  String get profileRateUnavailable => '—';
+
+  @override
+  String get profileChangeAvatar => 'Изменить фото профиля';
+
+  @override
+  String get profileUploading => 'Загрузка фото';
+
+  @override
+  String get profileBack => 'Назад';
+
+  @override
+  String get profileMore => 'Другие действия';
+
+  @override
+  String get profileSettings => 'Настройки';
+
+  @override
+  String participantApprove(String name) {
+    return 'Одобрить заявку: $name';
+  }
+
+  @override
+  String participantDecline(String name) {
+    return 'Отклонить заявку: $name';
+  }
+
+  @override
+  String reliabilityRestrictedValue(String value) {
+    return '$value, действует ограничение';
+  }
+
+  @override
+  String get eventSave => 'Сохранить встречу';
+
+  @override
+  String get qrCodeLabel => 'QR-код встречи для отметки присутствия';
+
+  @override
+  String get qrCodeInactive => 'QR-код неактивен';
+
+  @override
+  String get qrCodeLoading => 'QR-код загружается';
+
+  @override
+  String get mapAttribution => '© OpenStreetMap contributors';
+
+  @override
+  String get mapUnavailable => 'Карта недоступна';
+
+  @override
+  String get locationSelected => 'Выбрано';
+
+  @override
+  String get eventCancelled => 'Встреча отменена';
+
+  @override
+  String get mapRouteHint => 'Откроет приложение карт';
+
+  @override
+  String get notificationUnread => 'Не прочитано';
+
+  @override
+  String get messageSending => 'Отправляется';
+
+  @override
+  String get messageSent => 'Отправлено';
+
+  @override
+  String get messageFailed => 'Не отправлено';
+
+  @override
+  String get messageSend => 'Отправить сообщение';
+
+  @override
+  String get messageActions => 'Действия с сообщением';
 }

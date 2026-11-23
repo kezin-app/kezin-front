@@ -2,8 +2,8 @@ import 'package:admin_users/src/features/users/presentation/blocs/users_list/use
 import 'package:admin_users/src/features/users/presentation/widgets/users_list_view.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 @RoutePage()
 class UsersScreen extends StatelessWidget implements AutoRouteWrapper {

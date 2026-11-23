@@ -1,5 +1,8 @@
+// ignore_for_file: deprecated_member_use
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'admin_app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -9,7 +12,7 @@ class AdminAppLocalizationsKk extends AdminAppLocalizations {
   AdminAppLocalizationsKk([String locale = 'kk']) : super(locale);
 
   @override
-  String get adminAppTitle => 'Client App Admin';
+  String get adminAppTitle => 'Kezin Әкімші';
 
   @override
   String get dashboard => 'Басты бет';
@@ -76,4 +79,15 @@ class AdminAppLocalizationsKk extends AdminAppLocalizations {
 
   @override
   String get retry => 'Қайталау';
+
+  @override
+  String get account => 'Аккаунт';
+
+  @override
+  String get adminNavigation => 'Әкімші бөлімдері';
+
+  @override
+  String accountMenuTitle(String name, String email) {
+    return '$name · $email';
+  }
 }

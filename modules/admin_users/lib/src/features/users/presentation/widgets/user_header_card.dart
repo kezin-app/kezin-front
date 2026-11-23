@@ -1,8 +1,9 @@
 import 'package:admin_users/src/common/presentation/extensions/admin_users_context_x.dart';
 import 'package:admin_users/src/features/users/presentation/extensions/admin_user_localization_x.dart';
 import 'package:admin_users/src/features/users/presentation/widgets/user_status_chip.dart';
+import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 class UserHeaderCard extends StatelessWidget {
@@ -22,48 +23,59 @@ class UserHeaderCard extends StatelessWidget {
     return Card(
       elevation: 0,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(DesignRadiusTokens.sm),
-        side: BorderSide(color: context.designColors.outlineVariant),
+        borderRadius: KezinShape.radiusSmall,
+        side: BorderSide(color: context.kezinColors.outlineVariant),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(DesignSpacingTokens.lg),
+        padding: const EdgeInsets.all(KezinSpacing.spacing24),
         child: Row(
           children: [
-            UserAvatar(
-              fullName: title,
-              avatarUrl: profile?.avatarUrl,
-              radius: 42,
-              format: UserAvatarFormat.square,
+            KezinAvatar(
+              size: KezinAvatarSize.extraLarge,
+              name: title,
+              image: resolveMediaImage(
+                profile?.avatarUrl,
+                baseUrl: context.di<CoreAppConfig>().baseUrl,
+                version: profile?.updatedAt,
+                maxWidth: mediaDecodeSize(
+                  context,
+                  KezinAvatarSize.extraLarge.dimension,
+                ),
+                maxHeight: mediaDecodeSize(
+                  context,
+                  KezinAvatarSize.extraLarge.dimension,
+                ),
+              ),
+              // The name is shown next to it.
+              excludeFromSemantics: true,
             ),
-            const SizedBox(width: DesignSpacingTokens.lg),
+            const SizedBox(width: KezinSpacing.spacing24),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     title,
-                    style: context.designTextTheme.headlineSmall?.copyWith(
+                    style: context.kezinText.headlineSmall?.copyWith(
                       fontWeight: FontWeight.w700,
                     ),
                   ),
-                  const SizedBox(height: DesignSpacingTokens.xs),
+                  const SizedBox(height: KezinSpacing.spacing8),
                   SelectableText(
                     user.email,
-                    style: context.designTextTheme.bodyLarge?.copyWith(
-                      color: context.designColors.onSurfaceVariant,
+                    style: context.kezinText.bodyLarge?.copyWith(
+                      color: context.kezinColors.onSurfaceVariant,
                     ),
                   ),
-                  const SizedBox(height: DesignSpacingTokens.sm),
+                  const SizedBox(height: KezinSpacing.spacing12),
                   Wrap(
-                    spacing: DesignSpacingTokens.sm,
-                    runSpacing: DesignSpacingTokens.xs,
+                    spacing: KezinSpacing.spacing12,
+                    runSpacing: KezinSpacing.spacing8,
                     children: [
                       UserStatusChip(status: user.status),
-                      Chip(
-                        label: Text(user.role.localizedName(l10n)),
-                        visualDensity: VisualDensity.compact,
-                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                        side: BorderSide.none,
+                      KezinStatusLabel(
+                        label: user.role.localizedName(l10n),
+                        icon: KezinIcons.person,
                       ),
                     ],
                   ),

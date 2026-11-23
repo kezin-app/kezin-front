@@ -7,8 +7,8 @@ import 'package:client_preferences/client_preferences.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 @RoutePage()
@@ -32,6 +32,7 @@ class UserProfileScreen extends StatelessWidget with UiFailureHandlerMixin {
                   fullName: state.profile?.fullName,
                   email: state.user?.email,
                   avatarUrl: state.profile?.avatarUrl,
+                  avatarVersion: profile?.updatedAt,
                   avatarLoading: state.avatarStatus.isLoading,
                   avatarLoadingProgress: state.avatarUploadProgress,
                   onShare: () {},
@@ -40,8 +41,12 @@ class UserProfileScreen extends StatelessWidget with UiFailureHandlerMixin {
                   ),
                   onViewAvatar: avatarUrl == null || avatarUrl.trim().isEmpty
                       ? null
-                      : () =>
-                            _showAvatar(context, profile?.fullName, avatarUrl),
+                      : () => _showAvatar(
+                          context,
+                          profile?.fullName,
+                          avatarUrl,
+                          profile?.updatedAt,
+                        ),
                   onChangeAvatar: () => _pickAvatar(context),
                   onRemoveAvatar: profile?.avatarUrl == null
                       ? null
@@ -51,41 +56,43 @@ class UserProfileScreen extends StatelessWidget with UiFailureHandlerMixin {
               },
             ),
 
-            const SliverToBoxAdapter(
-              child: SizedBox(height: DesignSpacingTokens.xl),
-            ),
-            UserPreferencesItemsList(
-              onNotificationsTap: () => context.read<CoreNavigationBloc>().add(
-                const CoreNavigationEvent.push(
-                  UserPreferencesNotificationsRoute(),
-                ),
-              ),
-              onAppearanceTap: () => context.read<CoreNavigationBloc>().add(
-                const CoreNavigationEvent.push(
-                  UserPreferencesAppearanceRoute(),
-                ),
-              ),
-              onLanguageTap: () => context.read<CoreNavigationBloc>().add(
-                const CoreNavigationEvent.push(UserPreferencesLocaleRoute()),
-              ),
-            ),
-            const SliverToBoxAdapter(
-              child: SizedBox(height: DesignSpacingTokens.md),
-            ),
             SliverToBoxAdapter(
-              child: BaseListTile(
-                trailing: const Icon(Icons.chevron_right),
-                leading: const Icon(Icons.devices),
-                title: context.l10n.profilePreferencesDevices,
-                onTap: () => context.read<CoreNavigationBloc>().add(
-                  const CoreNavigationEvent.push(SessionsRoute()),
-                ),
+              child: KezinListView(
+                groups: [
+                  UserPreferencesItemsList(
+                    onNotificationsTap: () =>
+                        context.read<CoreNavigationBloc>().add(
+                          const CoreNavigationEvent.push(
+                            UserPreferencesNotificationsRoute(),
+                          ),
+                        ),
+                    onAppearanceTap: () =>
+                        context.read<CoreNavigationBloc>().add(
+                          const CoreNavigationEvent.push(
+                            UserPreferencesAppearanceRoute(),
+                          ),
+                        ),
+                    onLanguageTap: () => context.read<CoreNavigationBloc>().add(
+                      const CoreNavigationEvent.push(
+                        UserPreferencesLocaleRoute(),
+                      ),
+                    ),
+                  ),
+                  KezinListGroup(
+                    children: [
+                      KezinSettingsRow(
+                        title: context.l10n.profilePreferencesDevices,
+                        leadingIcon: KezinIcons.settings,
+                        onTap: () => context.read<CoreNavigationBloc>().add(
+                          const CoreNavigationEvent.push(SessionsRoute()),
+                        ),
+                      ),
+                    ],
+                  ),
+                  AppSupportItemsList(onFAQTap: () {}, onSupportTap: () {}),
+                ],
               ),
             ),
-            const SliverToBoxAdapter(
-              child: SizedBox(height: DesignSpacingTokens.md),
-            ),
-            AppSupportItemsList(onFAQTap: () {}, onSupportTap: () {}),
             Builder(
               builder: (context) {
                 final appInfo = context.select<UserProfileBloc, AppInfo?>(
@@ -121,7 +128,11 @@ class UserProfileScreen extends StatelessWidget with UiFailureHandlerMixin {
         final message = state.avatarAction == UserProfileAvatarAction.remove
             ? context.l10n.profileAvatarRemovedSuccessMessage
             : context.l10n.profileAvatarUpdatedSuccessMessage;
-        BaseSnackbar.success(context, message: message);
+        KezinSnackbar.show(
+          context,
+          message: message,
+          tone: KezinSnackbarTone.success,
+        );
       default:
         return;
     }
@@ -150,15 +161,20 @@ class UserProfileScreen extends StatelessWidget with UiFailureHandlerMixin {
   }
 
   Future<void> _confirmRemoveAvatar(BuildContext context) async {
-    final shouldRemove = await BaseDialog.show<bool>(
+    final shouldRemove = await KezinAlert.show<bool>(
       context,
       title: context.l10n.profileAvatarRemoveDialogTitle,
       description: context.l10n.profileAvatarRemoveDialogMessage,
-      primaryLabel: context.l10n.profileAvatarActionRemove,
-      secondaryLabel: context.l10n.dismiss,
-      primaryValue: true,
-      secondaryValue: false,
-      primaryFirst: true,
+      tone: KezinOverlayTone.error,
+      primaryAction: KezinOverlayAction(
+        label: context.l10n.profileAvatarActionRemove,
+        value: true,
+        destructive: true,
+      ),
+      secondaryAction: KezinOverlayAction(
+        label: context.l10n.dismiss,
+        value: false,
+      ),
     );
     if (shouldRemove != true || !context.mounted) {
       return;
@@ -172,16 +188,21 @@ class UserProfileScreen extends StatelessWidget with UiFailureHandlerMixin {
     BuildContext context,
     String? fullName,
     String avatarUrl,
+    DateTime? avatarVersion,
   ) async {
-    await BaseDialog.show<void>(
+    final image = resolveMediaImage(
+      avatarUrl,
+      baseUrl: context.di<CoreAppConfig>().baseUrl,
+      version: avatarVersion,
+    );
+    if (image == null) {
+      return;
+    }
+    await KezinImageViewer.show(
       context,
-      body: UserAvatar(
-        fullName: fullName,
-        avatarUrl: avatarUrl,
-        baseUrl: context.di<CoreAppConfig>().baseUrl,
-        radius: 120,
-        format: UserAvatarFormat.square,
-      ),
+      // The title names the viewer; the photo needs no second name.
+      title: fullName,
+      images: [KezinGalleryImage(image: image)],
     );
   }
 }

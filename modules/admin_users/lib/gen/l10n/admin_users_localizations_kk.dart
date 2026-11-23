@@ -1,5 +1,8 @@
+// ignore_for_file: deprecated_member_use
+
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'admin_users_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -43,9 +46,6 @@ class AdminUsersLocalizationsKk extends AdminUsersLocalizations {
 
   @override
   String get usersSearch => 'Іздеу';
-
-  @override
-  String get usersClearSearch => 'Іздеуді тазарту';
 
   @override
   String get usersFiltersLabel => 'Сүзгілер';
@@ -139,12 +139,6 @@ class AdminUsersLocalizationsKk extends AdminUsersLocalizations {
   String get userActionUnblock => 'Пайдаланушыны бұғаттан шығару';
 
   @override
-  String get usersPreviousPage => 'Артқа';
-
-  @override
-  String get usersNextPage => 'Келесі';
-
-  @override
   String usersPagination(int page, int totalPages) {
     return '$totalPages беттің $page-беті';
   }
@@ -175,4 +169,28 @@ class AdminUsersLocalizationsKk extends AdminUsersLocalizations {
 
   @override
   String get usersStatusDeleted => 'Жойылған';
+
+  @override
+  String get userValueCopied => 'Көшірілді';
+
+  @override
+  String get usersFiltersApply => 'Қолдану';
+
+  @override
+  String get usersFiltersCancel => 'Болдырмау';
+
+  @override
+  String usersCreatedAtFrom(String date) {
+    return '$date бастап';
+  }
+
+  @override
+  String usersCreatedAtUntil(String date) {
+    return '$date дейін';
+  }
+
+  @override
+  String usersCreatedAtRange(String from, String to) {
+    return '$from – $to';
+  }
 }

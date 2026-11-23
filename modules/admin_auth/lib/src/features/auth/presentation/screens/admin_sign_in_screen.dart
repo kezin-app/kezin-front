@@ -4,8 +4,8 @@ import 'package:admin_auth/src/features/auth/presentation/blocs/auth/auth_bloc.d
 import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 @RoutePage()
@@ -70,25 +70,24 @@ class _AdminSignInScreenState extends State<AdminSignInScreen>
               width: 400,
               child: Card(
                 child: Padding(
-                  padding: const EdgeInsets.all(DesignSpacingTokens.lg),
+                  padding: const EdgeInsets.all(KezinSpacing.spacing24),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
                         context.l10n.authTitle,
-                        style: context.designTextTheme.headlineMedium,
+                        style: context.kezinText.headlineMedium,
                       ),
-                      const SizedBox(height: DesignSpacingTokens.lg),
-                      BaseInputField(
+                      const SizedBox(height: KezinSpacing.spacing24),
+                      KezinTextField(
                         label: context.l10n.authEmailLabel,
                         autofocus: true,
-                        style: context.designTextTheme.bodyMedium,
                         controller: _emailController,
                         keyboardType: TextInputType.emailAddress,
                         textInputAction: TextInputAction.done,
                         focusNode: _emailFocusNode,
-                        onFieldSubmitted: (_) {
+                        onSubmitted: (_) {
                           if (canSubmit) {
                             context.read<AuthBloc>().add(
                               const AuthEvent.submitEmail(),
@@ -97,16 +96,17 @@ class _AdminSignInScreenState extends State<AdminSignInScreen>
                         },
                         errorText: state.emailField.error,
                       ),
-                      const SizedBox(height: DesignSpacingTokens.md),
-                      BaseButton.primary(
+                      const SizedBox(height: KezinSpacing.spacing16),
+                      KezinButton(
                         label: context.l10n.authSubmitEmail,
                         loading: state.status.isLoading,
-                        disabled: !canSubmit,
-                        onPressed: () => context.read<AuthBloc>().add(
-                          const AuthEvent.submitEmail(),
-                        ),
+                        onPressed: canSubmit
+                            ? () => context.read<AuthBloc>().add(
+                                const AuthEvent.submitEmail(),
+                              )
+                            : null,
                       ),
-                      const SizedBox(height: DesignSpacingTokens.lg),
+                      const SizedBox(height: KezinSpacing.spacing24),
                     ],
                   ),
                 ),

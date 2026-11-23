@@ -1,9 +1,12 @@
 import 'package:admin_users/src/common/presentation/extensions/admin_users_context_x.dart';
 import 'package:admin_users/src/features/users/presentation/extensions/admin_user_localization_x.dart';
-import 'package:admin_users/src/features/users/presentation/extensions/admin_user_status_x.dart';
-import 'package:flutter/material.dart';
+import 'package:design_system/design_system.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
+/// The state of a user as a `KezinStatusLabel`: active is Success,
+/// blocked Warning, deleted Error and a deletion request Info, each with
+/// the Figma icon of its tone.
 class UserStatusChip extends StatelessWidget {
   const UserStatusChip({required this.status, super.key});
 
@@ -11,22 +14,16 @@ class UserStatusChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = status.color;
-
-    return Chip(
-      side: BorderSide.none,
-      backgroundColor: color.withValues(alpha: 0.12),
-      label: Text(
-        status.localizedName(context.l10n),
-        style: TextStyle(color: color, fontWeight: FontWeight.w600),
-      ),
-      avatar: Container(
-        width: 8,
-        height: 8,
-        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-      ),
-      visualDensity: VisualDensity.compact,
-      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+    final (tone, icon) = switch (status) {
+      UserStatus.active => (KezinStatusTone.success, KezinIcons.statusSuccess),
+      UserStatus.blocked => (KezinStatusTone.warning, KezinIcons.warning),
+      UserStatus.deleted => (KezinStatusTone.error, KezinIcons.error),
+      UserStatus.deletionRequested => (KezinStatusTone.info, KezinIcons.info),
+    };
+    return KezinStatusLabel(
+      label: status.localizedName(context.l10n),
+      tone: tone,
+      icon: icon,
     );
   }
 }

@@ -44,5 +44,12 @@
                 "--dart-define-from-file=config/config.production.json"
             ]
         },
+        {
+            "name": "widgetbook",
+            "cwd": "apps/widgetbook",
+            "request": "launch",
+            "type": "dart",
+            "deviceId": "chrome"
+        },
     ]
 }

@@ -4,8 +4,8 @@ import 'package:client_app/src/common/presentation/navigation/client_root_route_
 import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 @RoutePage()
@@ -24,13 +24,15 @@ class RootNavigationScreen extends StatelessWidget {
         if (state.user == null)
           if (state.status case ErrorStateStatus(:final failure))
             Positioned.fill(
-              child: BaseRetryErrorView(
+              child: KezinAnswerPage(
+                status: failure is NoConnectionFailure
+                    ? KezinAnswerPageStatus.offline
+                    : KezinAnswerPageStatus.error,
                 title: context.l10n.sessionLoadFailureTitle,
-                message: failure.messageTextOrDefault(context),
-                retryLabel: context.l10n.retry,
-                onRetry: () =>
+                description: failure.messageTextOrDefault(context),
+                primaryActionLabel: context.l10n.retry,
+                onPrimaryAction: () =>
                     context.read<UserBloc>().add(const UserEvent.refreshUser()),
-                icon: const Icon(Icons.cloud_off_outlined, size: 48),
               ),
             ),
       ],

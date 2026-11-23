@@ -1,7 +1,7 @@
 import 'package:admin_profile/src/common/presentation/extensions/admin_profile_context_x.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 class UserProfileFullNameTextField extends StatelessWidget {
   const UserProfileFullNameTextField({
@@ -17,7 +17,7 @@ class UserProfileFullNameTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BaseInputField(
+    return KezinTextField(
       label: context.l10n.profileEditFullNameLabel,
       controller: controller,
       onChanged: onChanged,
@@ -27,7 +27,7 @@ class UserProfileFullNameTextField extends StatelessWidget {
       ],
       autocorrect: false,
       textCapitalization: TextCapitalization.words,
-      decoration: const InputDecoration(prefixIcon: Icon(Icons.person)),
+      leadingIcon: KezinIcons.person,
       errorText: errorText,
     );
   }

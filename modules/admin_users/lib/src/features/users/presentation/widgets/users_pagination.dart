@@ -1,8 +1,11 @@
 import 'package:admin_users/src/common/presentation/extensions/admin_users_context_x.dart';
 import 'package:core/core.dart';
-import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
+import 'package:design_system/ui_desktop.dart';
+import 'package:material_ui/material_ui.dart';
 
+/// The users table pagination: `KezinDesktopPagination` for the 1-based
+/// pages of [pagination] with «Страница 2 из 12» as its range;
+/// [onPageChanged] gets the 1-based page.
 class UsersPagination extends StatelessWidget {
   const UsersPagination({
     required this.pagination,
@@ -17,30 +20,16 @@ class UsersPagination extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.end,
-      children: [
-        BaseButton.secondary(
-          onPressed: pagination.hasPrevious
-              ? () => onPageChanged(pagination.page - 1)
-              : null,
-          disabled: loading || !pagination.hasPrevious,
-          label: l10n.usersPreviousPage,
-          leadingIcon: const Icon(Icons.chevron_left),
-        ),
-        const SizedBox(width: DesignSpacingTokens.md),
-        Text(l10n.usersPagination(pagination.page, pagination.totalPages)),
-        const SizedBox(width: DesignSpacingTokens.md),
-        BaseButton.secondary(
-          onPressed: pagination.hasNext
-              ? () => onPageChanged(pagination.page + 1)
-              : null,
-          disabled: loading || !pagination.hasNext,
-          label: l10n.usersNextPage,
-          trailingIcon: const Icon(Icons.chevron_right),
-        ),
-      ],
+    final count = pagination.totalPages < 1 ? 1 : pagination.totalPages;
+    // A stale page (after the total shrank) or no pages: show and report
+    // a page that exists.
+    final page = pagination.page.clamp(1, count);
+    return KezinDesktopPagination(
+      currentIndex: page - 1,
+      pageCount: count,
+      rangeLabel: context.l10n.usersPagination(page, count),
+      loading: loading,
+      onChanged: (index) => onPageChanged(index + 1),
     );
   }
 }

@@ -6,8 +6,9 @@ import 'package:client_profile/src/features/profile/presentation/blocs/user_prof
 import 'package:client_profile/src/features/profile/presentation/widgets/user_profile_edit_form.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
+import 'package:design_system/ui_mobile.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 @RoutePage()
@@ -28,13 +29,12 @@ class UserProfileEditScreen extends StatefulWidget implements AutoRouteWrapper {
 
 class _UserProfileEditScreenState extends State<UserProfileEditScreen>
     with UiFailureHandlerMixin {
-  final phoneFieldLayerLink = LayerLink();
   final fullNameController = TextEditingController();
   final phoneNumberController = TextEditingController();
-  final countryCodeSelector = BaseCountryDialCodeSelectorOverlay();
+  final otpCodeController = TextEditingController();
   bool _profileInitialized = false;
 
-  void _onCountryCodeSelected(CountryDialCodeOption value) {
+  void _onCountryCodeSelected(KezinCountry value) {
     context.read<UserProfileEditBloc>().add(
       UserProfileEditEvent.countryCodeSelected(_countryDialCodeFrom(value)),
     );
@@ -42,9 +42,9 @@ class _UserProfileEditScreenState extends State<UserProfileEditScreen>
 
   @override
   void dispose() {
-    countryCodeSelector.close();
     fullNameController.dispose();
     phoneNumberController.dispose();
+    otpCodeController.dispose();
     super.dispose();
   }
 
@@ -79,17 +79,18 @@ class _UserProfileEditScreenState extends State<UserProfileEditScreen>
         hasUnsavedChanges: editState.hasUnsavedChanges,
         canSaveChanges: editState.canSaveChanges,
         accountDeletionStatus: profileState.accountDeletionStatus,
-        dialCode: _dialCodeFromPhoneNumber(editState.phoneNumber.value),
+        country: _countryFromPhoneNumber(editState.phoneNumber.value),
         isInitialLoading:
             profileState.profileStatus.isLoading &&
             fullNameController.text.isEmpty,
         fullNameController: fullNameController,
         phoneNumberController: phoneNumberController,
-        phoneFieldLayerLink: phoneFieldLayerLink,
-        onDismissOverlay: countryCodeSelector.hide,
         onFullNameChanged: _onFullNameChanged,
         onPhoneNumberChanged: _onPhoneNumberChanged,
-        onCountryCodeTap: _showCountryCodeOverlay,
+        onCountryCodeTap: (anchor) => _pickCountry(
+          anchor,
+          _countryFromPhoneNumber(editState.phoneNumber.value),
+        ),
         onSavePressed: _onSavePressed,
         onLogoutPressed: _onLogoutPressed,
         onRemoveAccountPressed: _onRemoveAccountPressed,
@@ -159,9 +160,10 @@ class _UserProfileEditScreenState extends State<UserProfileEditScreen>
   }
 
   void _handleSaveSuccess(BuildContext context) {
-    BaseSnackbar.success(
+    KezinSnackbar.show(
       context,
       message: context.l10n.profileSavedSuccessMessage,
+      tone: KezinSnackbarTone.success,
     );
     context.read<UserProfileEditBloc>().add(
       const UserProfileEditEvent.resetAfterSave(),
@@ -188,15 +190,19 @@ class _UserProfileEditScreenState extends State<UserProfileEditScreen>
   }
 
   Future<void> _onLogoutPressed() async {
-    final accepted = await BaseDialog.show<bool>(
+    final accepted = await KezinAlert.show<bool>(
       context,
       title: context.l10n.profileEditLogoutDialogTitle,
       description: context.l10n.profileEditLogoutDialogMessage,
-      primaryLabel: context.l10n.profileEditLogout,
-      secondaryLabel: context.l10n.dismiss,
-      primaryValue: true,
-      secondaryValue: false,
-      primaryFirst: true,
+      tone: KezinOverlayTone.warning,
+      primaryAction: KezinOverlayAction(
+        label: context.l10n.profileEditLogout,
+        value: true,
+      ),
+      secondaryAction: KezinOverlayAction(
+        label: context.l10n.dismiss,
+        value: false,
+      ),
     );
     if ((accepted ?? false) && mounted) {
       context.read<CoreNavigationBloc>().add(
@@ -206,15 +212,20 @@ class _UserProfileEditScreenState extends State<UserProfileEditScreen>
   }
 
   Future<void> _onRemoveAccountPressed() async {
-    final accepted = await BaseDialog.show<bool>(
+    final accepted = await KezinAlert.show<bool>(
       context,
       title: context.l10n.profileEditRemoveAccountDialogTitle,
       description: context.l10n.profileEditRemoveAccountDialogMessage,
-      primaryLabel: context.l10n.profileEditRemoveAccount,
-      secondaryLabel: context.l10n.dismiss,
-      primaryValue: true,
-      secondaryValue: false,
-      primaryFirst: true,
+      tone: KezinOverlayTone.error,
+      primaryAction: KezinOverlayAction(
+        label: context.l10n.profileEditRemoveAccount,
+        value: true,
+        destructive: true,
+      ),
+      secondaryAction: KezinOverlayAction(
+        label: context.l10n.dismiss,
+        value: false,
+      ),
     );
     if ((accepted ?? false) && mounted) {
       context.read<UserProfileBloc>().add(
@@ -224,30 +235,35 @@ class _UserProfileEditScreenState extends State<UserProfileEditScreen>
   }
 
   Future<bool?> _showDiscardChangesDialog() {
-    return BaseDialog.show<bool>(
+    return KezinAlert.show<bool>(
       context,
       title: context.l10n.profileEditDiscardChangesTitle,
       description: context.l10n.profileEditDiscardChangesMessage,
-      primaryLabel: context.l10n.profileEditDiscardChanges,
-      secondaryLabel: context.l10n.dismiss,
-      primaryValue: true,
-      secondaryValue: false,
-      primaryFirst: true,
+      tone: KezinOverlayTone.error,
+      primaryAction: KezinOverlayAction(
+        label: context.l10n.profileEditDiscardChanges,
+        value: true,
+        destructive: true,
+      ),
+      secondaryAction: KezinOverlayAction(
+        label: context.l10n.dismiss,
+        value: false,
+      ),
     );
   }
 
-  void _showCountryCodeOverlay() {
-    if (countryCodeSelector.isVisible) {
-      countryCodeSelector.hide();
-      return;
-    }
-
-    countryCodeSelector.show(
-      context: context,
-      layerLink: phoneFieldLayerLink,
-      dialCodes: _countryDialCodeOptions,
-      onSelected: _onCountryCodeSelected,
+  Future<void> _pickCountry(BuildContext anchor, KezinCountry selected) async {
+    final country = await KezinBottomSheet.show<KezinCountry>(
+      anchor,
+      builder: (sheetContext) => KezinBottomSheet<KezinCountry>(
+        child: KezinCountryList(
+          selected: selected,
+          countries: _countryOptions,
+          onSelected: (value) => Navigator.pop(sheetContext, value),
+        ),
+      ),
     );
+    if (country != null && mounted) _onCountryCodeSelected(country);
   }
 
   Future<void> _onVerifyPhonePressed(UserProfileEditState editState) async {
@@ -264,27 +280,20 @@ class _UserProfileEditScreenState extends State<UserProfileEditScreen>
   }
 
   Future<bool?> _showVerifyPhoneBottomSheet(UserPhoneNumber phoneNumber) {
-    return BaseBottomSheet.show<bool?>(
-      routeName: 'phone_verification_request',
-      title: context.l10n.profileEditPhoneVerificationRequestTitle,
-      context: context,
-      actions: [
-        BaseButton.secondary(
-          onPressed: () => Navigator.pop<bool>(context, false),
-          label: context.l10n.dismiss,
+    return KezinBottomSheet.show<bool>(
+      context,
+      builder: (context) => KezinBottomSheet<bool>(
+        title: context.l10n.profileEditPhoneVerificationRequestTitle,
+        content: context.l10n.profileEditPhoneVerificationRequestMessage(
+          phoneNumber.displayValue,
         ),
-        BaseButton.primary(
-          onPressed: () => Navigator.pop<bool>(context, true),
+        primaryAction: KezinOverlayAction(
           label: context.l10n.profileEditPhoneVerificationSendCode,
-          trailingIcon: const Icon(Icons.chevron_right),
+          value: true,
         ),
-      ],
-      builder: (context) => Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Text(
-          context.l10n.profileEditPhoneVerificationRequestMessage(
-            phoneNumber.displayValue,
-          ),
+        secondaryAction: KezinOverlayAction(
+          label: context.l10n.dismiss,
+          value: false,
         ),
       ),
     );
@@ -294,27 +303,52 @@ class _UserProfileEditScreenState extends State<UserProfileEditScreen>
     UserProfileEditBloc bloc,
     UserPhoneNumber phoneNumber,
   ) {
-    return BaseBottomSheet.show(
-      context: context,
-      title: context.l10n.profileEditOtpBottomSheetTitle,
+    otpCodeController.clear();
+    void submit(String code) =>
+        bloc.add(UserProfileEditEvent.otpSubmitted(code));
+    return KezinBottomSheet.show<void>(
+      context,
       builder: (context) => BlocProvider.value(
         value: bloc,
-        child: BlocBuilder<UserProfileEditBloc, UserProfileEditState>(
-          builder: (context, state) => BaseOtpVerificationBottomSheet(
-            errorText: state.otpInvalid
-                ? context.l10n.profileEditInvalidOtpMessage
-                : null,
-            loading: state.otpStatus.isLoading,
-            buttonLabel: context.l10n.profileEditVerifyNow,
-            otpLength: state.otpLength,
-            onOtpSubmitted: (otpCode) {
-              context.read<UserProfileEditBloc>().add(
-                UserProfileEditEvent.otpSubmitted(otpCode),
-              );
-            },
-            description: context.l10n.profileEditOtpBottomSheetDescription(
-              phoneNumber.displayValue,
-            ),
+        child: BlocListener<UserProfileEditBloc, UserProfileEditState>(
+          // Verified: the overlay has done its job.
+          listenWhen: (previous, current) =>
+              previous.otpStatus != current.otpStatus &&
+              current.otpStatus.isSuccess,
+          listener: (context, _) => Navigator.of(context).pop(),
+          child: BlocBuilder<UserProfileEditBloc, UserProfileEditState>(
+            builder: (context, state) =>
+                ValueListenableBuilder<TextEditingValue>(
+                  valueListenable: otpCodeController,
+                  builder: (context, code, _) => KezinBottomSheet<void>(
+                    title: context.l10n.profileEditOtpBottomSheetTitle,
+                    content: context.l10n.profileEditOtpBottomSheetDescription(
+                      phoneNumber.displayValue,
+                    ),
+                    primaryAction: KezinOverlayAction(
+                      label: context.l10n.profileEditVerifyNow,
+                      closes: false,
+                      // Verify only a complete code.
+                      enabled: code.text.length == state.otpLength,
+                      loading: state.otpStatus.isLoading,
+                      onPressed: () => submit(code.text),
+                    ),
+                    child: KezinOtpInput(
+                      controller: otpCodeController,
+                      length: state.otpLength,
+                      autofocus: true,
+                      loading: state.otpStatus.isLoading,
+                      errorText: state.otpInvalid
+                          ? context.l10n.profileEditInvalidOtpMessage
+                          : null,
+                      // A complete code or the keyboard's done submits it.
+                      onCompleted: submit,
+                      onSubmitted: (code) {
+                        if (code.length == state.otpLength) submit(code);
+                      },
+                    ),
+                  ),
+                ),
           ),
         ),
       ),
@@ -340,38 +374,43 @@ class _UserProfileEditScreenState extends State<UserProfileEditScreen>
   void _initializeProfileForm(UserProfile profile) {
     _profileInitialized = true;
     fullNameController.text = profile.fullName;
-    phoneNumberController.text = BasePhoneNumberInputFormatter.formatForDisplay(
-      profile.phoneNumber?.number ?? '',
-    );
+    final phoneNumber = profile.phoneNumber;
+    phoneNumberController.text = phoneNumber == null
+        ? ''
+        : _countryFromPhoneNumber(phoneNumber)
+              .formatNational(phoneNumber.number);
     context.read<UserProfileEditBloc>().add(
       UserProfileEditEvent.started(profile),
     );
   }
 
-  CountryDialCodeOption? _dialCodeFromPhoneNumber(UserPhoneNumber phoneNumber) {
-    return _countryDialCodeOptions.firstWhere(
-      (code) =>
-          code.countryCode == phoneNumber.countryCode ||
-          code.dialCode == phoneNumber.dialCode,
-      orElse: () => _countryDialCodeOptions.last,
+  KezinCountry _countryFromPhoneNumber(UserPhoneNumber phoneNumber) {
+    final options = _countryOptions;
+    for (final country in options) {
+      if (country.isoCode == phoneNumber.countryCode) return country;
+    }
+    for (final country in options) {
+      if (country.dialCode == phoneNumber.dialCode) return country;
+    }
+    return KezinCountry.fallback;
+  }
+
+  CountryDialCode _countryDialCodeFrom(KezinCountry value) {
+    final codes = ClientProfileConstants.countryDialCodes;
+    for (final code in codes) {
+      if (code.countryCode == value.isoCode) return code;
+    }
+    for (final code in codes) {
+      if (code.dialCode == value.dialCode) return code;
+    }
+    return CountryDialCode(
+      countryCode: value.isoCode,
+      dialCode: value.dialCode,
     );
   }
 
-  CountryDialCode _countryDialCodeFrom(CountryDialCodeOption value) {
-    return ClientProfileConstants.countryDialCodes.firstWhere(
-      (code) =>
-          code.countryCode == value.countryCode ||
-          code.dialCode == value.dialCode,
-    );
-  }
-
-  List<CountryDialCodeOption> get _countryDialCodeOptions =>
-      ClientProfileConstants.countryDialCodes
-          .map(
-            (code) => CountryDialCodeOption(
-              countryCode: code.countryCode,
-              dialCode: code.dialCode,
-            ),
-          )
-          .toList(growable: false);
+  List<KezinCountry> get _countryOptions => [
+    for (final code in ClientProfileConstants.countryDialCodes)
+      ?KezinCountry.fromIsoCode(code.countryCode),
+  ];
 }

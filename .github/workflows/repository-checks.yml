@@ -65,6 +65,15 @@ jobs:
       - name: Validate hardcoded UI text
         run: dart run tool/validation/check_hardcoded_ui_strings.dart
 
+      - name: Check design tokens
+        run: dart run tool/validation/check_design_tokens.dart
+
+      - name: Run root tool tests
+        run: dart test test/tool
+
+      - name: Check Widgetbook catalogue coverage
+        run: flutter test apps/widgetbook/test/catalogue_coverage_test.dart
+
       - name: Run tests for changed packages
         env:
           BASE_SHA: ${{ inputs.base_sha }}

@@ -1,14 +1,14 @@
 import 'package:admin_profile/src/common/presentation/extensions/admin_profile_context_x.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
+import 'package:material_ui/material_ui.dart';
 
-class SessionListItem extends StatelessWidget {
+/// One session in the sessions `KezinListGroup`: a static row with the
+/// device and the last activity; swiping reveals the revoke action.
+class SessionListItem extends StatelessWidget implements KezinGroupedRow {
   const SessionListItem({
     required this.title,
     required this.subtitle,
-    required this.disableTopRadius,
-    required this.disableBottomRadius,
     super.key,
     this.onRevoke,
   });
@@ -16,8 +16,9 @@ class SessionListItem extends StatelessWidget {
   final String title;
   final String subtitle;
   final VoidCallback? onRevoke;
-  final bool disableTopRadius;
-  final bool disableBottomRadius;
+
+  @override
+  bool get hasLeading => false;
 
   @override
   Widget build(BuildContext context) {
@@ -26,29 +27,29 @@ class SessionListItem extends StatelessWidget {
         motion: const ScrollMotion(),
         extentRatio: 0.25,
         children: [
-          SlidableAction(
-            borderRadius: BorderRadius.vertical(
-              top: disableTopRadius
-                  ? Radius.zero
-                  : const Radius.circular(DesignRadiusTokens.lg),
-              bottom: disableBottomRadius
-                  ? Radius.zero
-                  : const Radius.circular(DesignRadiusTokens.lg),
-            ),
+          CustomSlidableAction(
             onPressed: onRevoke == null ? null : (_) => onRevoke?.call(),
-            backgroundColor: context.designColors.error,
-            foregroundColor: context.designColors.onError,
-            icon: Icons.cancel_outlined,
-            label: context.l10n.revokeSession,
+            backgroundColor: context.kezinColors.error,
+            foregroundColor: context.kezinColors.onError,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                KezinIcon(KezinIcons.close, color: context.kezinColors.onError),
+                const SizedBox(height: KezinSpacing.spacing4),
+                Text(
+                  context.l10n.revokeSession,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
           ),
         ],
       ),
-      child: BaseListTile(
-        margin: EdgeInsets.zero,
-        disableTopRadius: disableTopRadius,
-        disableBottomRadius: disableBottomRadius,
+      child: KezinSettingsRow(
         title: title,
-        subtitle: subtitle,
+        description: subtitle,
+        accessory: KezinSettingsAccessory.none,
       ),
     );
   }

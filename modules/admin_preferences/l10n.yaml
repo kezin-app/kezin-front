@@ -4,3 +4,4 @@ output-dir: lib/gen/l10n
 output-localization-file: admin_preferences_localizations.dart
 output-class: AdminPreferencesLocalizations
 nullable-getter: false
+header: "// ignore_for_file: deprecated_member_use"

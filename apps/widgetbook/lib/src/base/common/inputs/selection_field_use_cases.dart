@@ -1,0 +1,325 @@
+import 'package:design_system/design_system.dart';
+import 'package:kezin_widgetbook/src/base/common/actions/action_knobs.dart';
+import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:kezin_widgetbook/src/base/common/inputs/input_knobs.dart';
+import 'package:kezin_widgetbook/src/base/common/selection/selection_value_host.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:widgetbook/widgetbook.dart';
+
+/// The selection fields of `Base / Common / Inputs` (story 7): SelectField,
+/// Combobox, MultiSelect, DateField, DateRangeField and TimeField, one use
+/// case per Figma `Input Mode` × `Value` (Empty / Filled; `Default` looks
+/// like Filled). Availability, validation, required and helper are knobs;
+/// every use case holds its value, so the overlays can be tried.
+abstract final class SelectionFieldUseCases {
+  static const List<String> families = [
+    'SelectField',
+    'Combobox',
+    'MultiSelect',
+    'DateField',
+    'DateRangeField',
+    'TimeField',
+  ];
+
+  /// Use-case names: Figma `Input Mode` and whether a value is set.
+  static const Map<String, (KezinFieldInputMode, bool)> variants = {
+    'Picker Empty': (KezinFieldInputMode.picker, false),
+    'Picker Filled': (KezinFieldInputMode.picker, true),
+    'Editable Empty': (KezinFieldInputMode.editable, false),
+    'Editable Filled': (KezinFieldInputMode.editable, true),
+  };
+
+  // Catalogue sample texts (Figma samples), not app text.
+  static const String categoryLabel = 'Категория';
+  static const String interestsLabel = 'Интересы';
+  static const String dateLabel = 'Дата';
+  static const String periodLabel = 'Период';
+  static const String timeLabel = 'Время начала';
+  static const String notSelected = 'Не выбрано';
+  static const String findCategory = 'Найти категорию';
+  static const String search = 'Поиск';
+  static const String loading = 'Ищем категории…';
+  static const String empty = 'Ничего не найдено';
+  static const String failure = 'Не удалось загрузить. Попробуйте ещё раз.';
+  static const String add = 'Добавить';
+  static const String done = 'Готово';
+  static const String apply = 'Применить';
+  static const String cancel = 'Отмена';
+  static const String timezone = 'Алматы (UTC+5)';
+
+  static const String hiking = 'Походы';
+  static const String boardGames = 'Настольные игры';
+  static const String running = 'Бег';
+  static const String cinema = 'Кино';
+  static const String languageExchange = 'Языковой обмен';
+  static const String photoWalks = 'Фотопрогулки';
+
+  static const List<KezinSelectOption<String>> options = [
+    KezinSelectOption(value: 'hike', label: hiking),
+    KezinSelectOption(value: 'board', label: boardGames),
+    KezinSelectOption(value: 'run', label: running),
+    KezinSelectOption(value: 'cinema', label: cinema),
+    KezinSelectOption(value: 'lang', label: languageExchange),
+    KezinSelectOption(value: 'photo', label: photoWalks),
+  ];
+
+  static final DateTime first = DateTime(2026);
+  static final DateTime last = DateTime(2027, 12, 31);
+  static final DateTime day = DateTime(2026, 11, 7);
+  static final DateTimeRange period = DateTimeRange(
+    start: DateTime(2026, 11, 12),
+    end: DateTime(2026, 11, 18),
+  );
+
+  static List<WidgetbookComponent> components() => [
+    _component('SelectField', _SelectUseCase.new),
+    _component('Combobox', _ComboboxUseCase.new),
+    _component('MultiSelect', _MultiSelectUseCase.new),
+    _component('DateField', _DateUseCase.new),
+    _component('DateRangeField', _RangeUseCase.new),
+    _component('TimeField', _TimeUseCase.new),
+  ];
+
+  static WidgetbookComponent _component(
+    String name,
+    SelectionFieldUseCaseBuilder builder,
+  ) => WidgetbookComponent(
+    name: name,
+    useCases: [
+      for (final MapEntry(key: variant, value: (mode, filled))
+          in variants.entries)
+        WidgetbookUseCase(
+          name: variant,
+          builder: (context) => ActionStage(
+            width: ActionKnobs.width(context),
+            child: builder(mode, filled),
+          ),
+        ),
+    ],
+  );
+
+  static String? helper(BuildContext context) =>
+      // Widgetbook knob name. hardcoded-ui-text: allow
+      InputKnobs.flag(context, 'Show helper') ? InputKnobs.helper : null;
+}
+
+/// Builds the use case of a selection field for its Figma variant.
+typedef SelectionFieldUseCaseBuilder = Widget Function(
+  KezinFieldInputMode mode,
+  bool filled,
+);
+
+class _SelectUseCase extends StatelessWidget {
+  const _SelectUseCase(this.mode, this.filled);
+
+  final KezinFieldInputMode mode;
+  final bool filled;
+
+  @override
+  Widget build(BuildContext context) {
+    final validation = InputKnobs.validation(context);
+    return SelectionValueHost<String?>(
+      initialValue: filled ? 'hike' : null,
+      builder: (context, value, onChanged) => KezinSelectField<String>(
+        label: InputKnobs.label(context, SelectionFieldUseCases.categoryLabel),
+        options: SelectionFieldUseCases.options,
+        value: value,
+        onChanged: onChanged,
+        inputMode: mode,
+        placeholder: SelectionFieldUseCases.notSelected,
+        emptyText: SelectionFieldUseCases.empty,
+        helperText: SelectionFieldUseCases.helper(context),
+        errorText: InputKnobs.errorOf(validation),
+        successText: InputKnobs.successOf(validation),
+        required: InputKnobs.required(context),
+        availability: InputKnobs.availability(context),
+      ),
+    );
+  }
+}
+
+class _ComboboxUseCase extends StatelessWidget {
+  const _ComboboxUseCase(this.mode, this.filled);
+
+  final KezinFieldInputMode mode;
+  final bool filled;
+
+  @override
+  Widget build(BuildContext context) {
+    final validation = InputKnobs.validation(context);
+    final status = context.knobs.object.segmented(
+      // Widgetbook knob name. hardcoded-ui-text: allow
+      label: 'Results',
+      options: KezinComboboxStatus.values,
+      labelBuilder: (value) => value.name,
+    );
+    // The catalogue plays the caller: it holds the query and filters.
+    return SelectionValueHost<String>(
+      initialValue: '',
+      builder: (context, query, onQuery) => SelectionValueHost<String?>(
+        initialValue: filled ? 'hike' : null,
+        builder: (context, value, onChanged) => KezinCombobox<String>(
+          label: InputKnobs.label(
+            context,
+            SelectionFieldUseCases.categoryLabel,
+          ),
+          options: [
+            for (final option in SelectionFieldUseCases.options)
+              if (option.label.toLowerCase().contains(
+                query.trim().toLowerCase(),
+              ))
+                option,
+          ],
+          valueLabel: [
+            for (final option in SelectionFieldUseCases.options)
+              if (option.value == value) option.label,
+          ].firstOrNull,
+          value: value,
+          onChanged: onChanged,
+          onQueryChanged: onQuery,
+          inputMode: mode,
+          status: status,
+          placeholder: mode == KezinFieldInputMode.editable
+              ? SelectionFieldUseCases.findCategory
+              : SelectionFieldUseCases.notSelected,
+          searchPlaceholder: SelectionFieldUseCases.search,
+          loadingText: SelectionFieldUseCases.loading,
+          emptyText: SelectionFieldUseCases.empty,
+          failureText: SelectionFieldUseCases.failure,
+          helperText: SelectionFieldUseCases.helper(context),
+          errorText: InputKnobs.errorOf(validation),
+          required: InputKnobs.required(context),
+          availability: InputKnobs.availability(context),
+        ),
+      ),
+    );
+  }
+}
+
+class _MultiSelectUseCase extends StatelessWidget {
+  const _MultiSelectUseCase(this.mode, this.filled);
+
+  final KezinFieldInputMode mode;
+  final bool filled;
+
+  @override
+  Widget build(BuildContext context) {
+    final validation = InputKnobs.validation(context);
+    return SelectionValueHost<List<String>>(
+      initialValue: filled ? const ['hike', 'board'] : const [],
+      builder: (context, value, onChanged) => KezinMultiSelect<String>(
+        label: InputKnobs.label(context, SelectionFieldUseCases.interestsLabel),
+        options: SelectionFieldUseCases.options,
+        values: value,
+        onChanged: onChanged,
+        inputMode: mode,
+        addLabel: SelectionFieldUseCases.add,
+        doneLabel: SelectionFieldUseCases.done,
+        placeholder: SelectionFieldUseCases.notSelected,
+        searchPlaceholder: SelectionFieldUseCases.search,
+        emptyText: SelectionFieldUseCases.empty,
+        helperText: SelectionFieldUseCases.helper(context),
+        errorText: InputKnobs.errorOf(validation),
+        required: InputKnobs.required(context),
+        availability: InputKnobs.availability(context),
+      ),
+    );
+  }
+}
+
+class _DateUseCase extends StatelessWidget {
+  const _DateUseCase(this.mode, this.filled);
+
+  final KezinFieldInputMode mode;
+  final bool filled;
+
+  @override
+  Widget build(BuildContext context) {
+    final validation = InputKnobs.validation(context);
+    return SelectionValueHost<DateTime?>(
+      initialValue: filled ? SelectionFieldUseCases.day : null,
+      builder: (context, value, onChanged) => KezinDateField(
+        label: InputKnobs.label(context, SelectionFieldUseCases.dateLabel),
+        value: value,
+        onChanged: onChanged,
+        inputMode: mode,
+        firstDate: SelectionFieldUseCases.first,
+        lastDate: SelectionFieldUseCases.last,
+        confirmLabel: SelectionFieldUseCases.done,
+        placeholder: SelectionFieldUseCases.notSelected,
+        helperText: SelectionFieldUseCases.helper(context),
+        errorText: InputKnobs.errorOf(validation),
+        successText: InputKnobs.successOf(validation),
+        required: InputKnobs.required(context),
+        availability: InputKnobs.availability(context),
+      ),
+    );
+  }
+}
+
+class _RangeUseCase extends StatelessWidget {
+  const _RangeUseCase(this.mode, this.filled);
+
+  final KezinFieldInputMode mode;
+  final bool filled;
+
+  @override
+  Widget build(BuildContext context) {
+    final validation = InputKnobs.validation(context);
+    return SelectionValueHost<DateTimeRange?>(
+      initialValue: filled ? SelectionFieldUseCases.period : null,
+      builder: (context, value, onChanged) => KezinDateRangeField(
+        label: InputKnobs.label(context, SelectionFieldUseCases.periodLabel),
+        value: value,
+        onChanged: onChanged,
+        inputMode: mode,
+        firstDate: SelectionFieldUseCases.first,
+        lastDate: SelectionFieldUseCases.last,
+        applyLabel: SelectionFieldUseCases.apply,
+        cancelLabel: SelectionFieldUseCases.cancel,
+        placeholder: SelectionFieldUseCases.notSelected,
+        helperText: SelectionFieldUseCases.helper(context),
+        errorText: InputKnobs.errorOf(validation),
+        successText: InputKnobs.successOf(validation),
+        required: InputKnobs.required(context),
+        availability: InputKnobs.availability(context),
+      ),
+    );
+  }
+}
+
+class _TimeUseCase extends StatelessWidget {
+  const _TimeUseCase(this.mode, this.filled);
+
+  final KezinFieldInputMode mode;
+  final bool filled;
+
+  @override
+  Widget build(BuildContext context) {
+    final validation = InputKnobs.validation(context);
+    return SelectionValueHost<TimeOfDay?>(
+      initialValue: filled ? const TimeOfDay(hour: 8, minute: 0) : null,
+      builder: (context, value, onChanged) => KezinTimeField(
+        label: InputKnobs.label(context, SelectionFieldUseCases.timeLabel),
+        value: value,
+        onChanged: onChanged,
+        inputMode: mode,
+        confirmLabel: SelectionFieldUseCases.done,
+        minuteStep: 5,
+        quickTimes: const [
+          TimeOfDay(hour: 10, minute: 0),
+          TimeOfDay(hour: 12, minute: 0),
+          TimeOfDay(hour: 18, minute: 0),
+          TimeOfDay(hour: 19, minute: 30),
+        ],
+        timezoneLabel: SelectionFieldUseCases.timezone,
+        placeholder: SelectionFieldUseCases.notSelected,
+        helperText: SelectionFieldUseCases.helper(context),
+        errorText: InputKnobs.errorOf(validation),
+        successText: InputKnobs.successOf(validation),
+        required: InputKnobs.required(context),
+        availability: InputKnobs.availability(context),
+      ),
+    );
+  }
+}

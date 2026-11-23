@@ -1,3 +1,4 @@
+// ignore_for_file: deprecated_member_use
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -171,6 +172,222 @@ abstract class SharedLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Try again.'**
   String get errorUnknown;
+
+  /// Title of the failure alert and the full-screen failure page; the failure message is shown under it.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get failureTitle;
+
+  /// Accessible name of the main navigation (Product/Mobile/BottomNavigation).
+  ///
+  /// In en, this message translates to:
+  /// **'Main navigation'**
+  String get shellMainNavigation;
+
+  /// Kezin wordmark in Product/Mobile/Header; the brand name, the same in every language.
+  ///
+  /// In en, this message translates to:
+  /// **'kezin'**
+  String get shellWordmark;
+
+  /// Product/Desktop/Sidebar icon button (Arrow Back) that switches to the compact layout.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse menu'**
+  String get shellSidebarCollapse;
+
+  /// Product/Desktop/Sidebar icon button (Arrow Forward) that switches to the expanded layout.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand menu'**
+  String get shellSidebarExpand;
+
+  /// Accessibility hint of the tappable city in Product/Mobile/Header: what activating it does.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose city'**
+  String get shellCityHint;
+
+  /// Accessibility hint of the language button of Product/Desktop/Header (its label is the current language, e.g. RU) and title of the language menu it opens.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get shellLanguage;
+
+  /// Accessibility hint of the language button of Product/Desktop/Header: what activating it does.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose language'**
+  String get shellLanguageHint;
+
+  /// Accessible value of the attendance meter (ReliabilityCard, ProfileStats): filled segments of all segments.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} of {total}'**
+  String attendanceMeterValue(int value, int total);
+
+  /// Accessible name of the waitlist position number at the start of Product/Shared/ParticipantRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Waitlist position {position}'**
+  String participantPosition(int position);
+
+  /// Accessible name of the More (⋮) button of Product/Shared/ParticipantRow; name is the participant's display name.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions for {name}'**
+  String participantMore(String name);
+
+  /// Accessible name of the attendance checkbox of Product/Shared/ParticipantRow (Role=Attendance); gender-neutral; name is the participant's display name.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark attendance: {name}'**
+  String participantAttended(String name);
+
+  /// Value of the attendance rate in Product/Shared/ProfileStats before 3 recorded events (BRQ-02 R3): a dash, the same in every language.
+  ///
+  /// In en, this message translates to:
+  /// **'—'**
+  String get profileRateUnavailable;
+
+  /// Accessibility hint of the avatar in the own Product/Shared/ProfileHeader: it opens the photo actions.
+  ///
+  /// In en, this message translates to:
+  /// **'Change profile photo'**
+  String get profileChangeAvatar;
+
+  /// Accessible name of the upload progress on the avatar or cover of Product/Shared/ProfileHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading photo'**
+  String get profileUploading;
+
+  /// Accessible name of the Back icon button on the cover of another person's Product/Shared/ProfileHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get profileBack;
+
+  /// Accessible name of the More icon button on the cover of another person's Product/Shared/ProfileHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get profileMore;
+
+  /// Accessible name of the Settings icon button on the cover of the own Product/Shared/ProfileHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get profileSettings;
+
+  /// Accessible name of the Approve button of Product/Shared/ParticipantRow (Role=Request); name is the requester's display name.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve request: {name}'**
+  String participantApprove(String name);
+
+  /// Accessible name of the Decline button of Product/Shared/ParticipantRow (Role=Request); name is the requester's display name.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline request: {name}'**
+  String participantDecline(String name);
+
+  /// Accessible text of the value of Product/Shared/ReliabilityCard in State=Restricted (shown in Error colour): the value and that the reliability restriction applies (BRQ-02 R4).
+  ///
+  /// In en, this message translates to:
+  /// **'{value}, restriction applies'**
+  String reliabilityRestrictedValue(String value);
+
+  /// Accessible name of the Save toggle (bookmark) of Product/Shared/EventCard; the toggled state is announced separately.
+  ///
+  /// In en, this message translates to:
+  /// **'Save event'**
+  String get eventSave;
+
+  /// Accessible name of Product/Shared/QRCode in State=Active (BRQ-06 S1).
+  ///
+  /// In en, this message translates to:
+  /// **'Event QR code for attendance check-in'**
+  String get qrCodeLabel;
+
+  /// Accessible name of Product/Shared/QRCode in State=Inactive (not yet valid or expired).
+  ///
+  /// In en, this message translates to:
+  /// **'QR code is not active'**
+  String get qrCodeInactive;
+
+  /// Accessible name of Product/Shared/QRCode in State=Loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading QR code'**
+  String get qrCodeLoading;
+
+  /// OpenStreetMap licence attribution, always visible on Product/Shared/MapPreview (BRQ-14 S3.4); the same text in every language.
+  ///
+  /// In en, this message translates to:
+  /// **'© OpenStreetMap contributors'**
+  String get mapAttribution;
+
+  /// Shown in the map area of Product/Shared/MapPreview when no map can be shown (BRQ-14 A5).
+  ///
+  /// In en, this message translates to:
+  /// **'Map unavailable'**
+  String get mapUnavailable;
+
+  /// Mark of Product/Shared/LocationCard in Selection=Selected: the place chosen while creating an event (BRQ-04 S7).
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get locationSelected;
+
+  /// Announced first by Product/Shared/EventCard in Status=Cancelled; the caller's status text may say more.
+  ///
+  /// In en, this message translates to:
+  /// **'Event cancelled'**
+  String get eventCancelled;
+
+  /// Accessible hint of the Route button of Product/Shared/MapPreview: it hands off to the device's map app (BRQ-14 S3.3).
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the maps app'**
+  String get mapRouteHint;
+
+  /// Announced by Product/Shared/NotificationItem while unread, so unread is not shown by colour alone (BRQ-10 S3).
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get notificationUnread;
+
+  /// Delivery state of an outgoing Product/Shared/MessageBubble (BRQ-09 S1).
+  ///
+  /// In en, this message translates to:
+  /// **'Sending'**
+  String get messageSending;
+
+  /// Delivery state of an outgoing Product/Shared/MessageBubble (BRQ-09 S1 step 2).
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get messageSent;
+
+  /// Delivery state of an outgoing Product/Shared/MessageBubble that failed (BRQ-09 A4).
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent'**
+  String get messageFailed;
+
+  /// Accessible name of the send button of Product/Shared/MessageComposer.
+  ///
+  /// In en, this message translates to:
+  /// **'Send message'**
+  String get messageSend;
+
+  /// Accessible long-press action of Product/Shared/MessageBubble: opens report and block (BRQ-09 S2, S3).
+  ///
+  /// In en, this message translates to:
+  /// **'Message actions'**
+  String get messageActions;
 }
 
 class _SharedLocalizationsDelegate

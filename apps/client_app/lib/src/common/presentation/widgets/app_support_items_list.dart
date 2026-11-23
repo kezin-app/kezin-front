@@ -1,7 +1,9 @@
 import 'package:client_app/src/common/client_app_localization_x.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
+/// The support group of the profile screen: FAQ and support, as
+/// navigation rows of one `KezinListGroup`.
 class AppSupportItemsList extends StatelessWidget {
   const AppSupportItemsList({
     required this.onFAQTap,
@@ -13,28 +15,19 @@ class AppSupportItemsList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SliverList(
-      delegate: SliverChildListDelegate([
-        BaseListTile(
+    return KezinListGroup(
+      children: [
+        KezinSettingsRow(
           onTap: onFAQTap,
           title: context.l10n.profileSupportFaq,
-          leading: const Icon(Icons.help_outline),
-          trailing: const Icon(Icons.chevron_right),
-          disableBottomRadius: true,
+          leadingIcon: KezinIcons.info,
         ),
-        const Divider(
-          height: 1,
-          indent: DesignSpacingTokens.lg,
-          endIndent: DesignSpacingTokens.lg,
-        ),
-        BaseListTile(
-          disableTopRadius: true,
+        KezinSettingsRow(
           onTap: onSupportTap,
           title: context.l10n.profileSupportSupport,
-          leading: const Icon(Icons.support_agent_outlined),
-          trailing: const Icon(Icons.chevron_right),
+          leadingIcon: KezinIcons.chatsOutline,
         ),
-      ]),
+      ],
     );
   }
 }

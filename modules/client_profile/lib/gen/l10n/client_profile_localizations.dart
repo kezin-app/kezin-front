@@ -1,3 +1,4 @@
+// ignore_for_file: deprecated_member_use
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -132,6 +133,12 @@ abstract class ClientProfileLocalizations {
   /// In en, this message translates to:
   /// **'View avatar'**
   String get profileAvatarActionView;
+
+  /// No description provided for @profileAvatarActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Avatar actions'**
+  String get profileAvatarActions;
 
   /// No description provided for @profileEditFullNameLabel.
   ///

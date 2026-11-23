@@ -1,7 +1,7 @@
 import 'package:admin_app/src/common/admin_app_localization_x.dart';
 import 'package:admin_app/src/common/presentation/widgets/talker_dock_button.dart';
 import 'package:admin_app/src/common/presentation/widgets/talker_dock_swap_button.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TalkerDockControl extends StatelessWidget {
   const TalkerDockControl({

@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:client_profile/src/common/presentation/extensions/client_profile_context_x.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 class UserProfileAppBar extends StatelessWidget {
@@ -18,6 +18,7 @@ class UserProfileAppBar extends StatelessWidget {
     this.email,
     this.phoneNumber,
     this.avatarUrl,
+    this.avatarVersion,
     this.avatarLoading = false,
     this.avatarLoadingProgress,
   });
@@ -31,6 +32,10 @@ class UserProfileAppBar extends StatelessWidget {
   final String? email;
   final String? phoneNumber;
   final String? avatarUrl;
+
+  /// Changes when a new photo is uploaded (the profile's `updatedAt`), so
+  /// the cached avatar is fetched again.
+  final Object? avatarVersion;
   final bool avatarLoading;
   final double? avatarLoadingProgress;
 
@@ -39,7 +44,9 @@ class UserProfileAppBar extends StatelessWidget {
     return SliverAppBar(
       pinned: true,
       leading: IconButton(icon: const Icon(Icons.share), onPressed: onShare),
-      actions: [IconButton(icon: const Icon(Icons.edit), onPressed: onEdit)],
+      actions: [
+        IconButton(icon: const KezinIcon(KezinIcons.pencil), onPressed: onEdit),
+      ],
       expandedHeight: 200,
       flexibleSpace: LayoutBuilder(
         builder: (context, constraints) {
@@ -60,6 +67,7 @@ class UserProfileAppBar extends StatelessWidget {
                     key: const ValueKey('expanded_avatar'),
                     fullName: fullName,
                     avatarUrl: avatarUrl,
+                    avatarVersion: avatarVersion,
                     avatarLoading: avatarLoading,
                     avatarLoadingProgress: avatarLoadingProgress,
                     onAvatarTap: _hasAvatarActions
@@ -77,34 +85,34 @@ class UserProfileAppBar extends StatelessWidget {
   bool get _hasAvatarActions =>
       onViewAvatar != null || onChangeAvatar != null || onRemoveAvatar != null;
 
-  Future<void> _showAvatarOptions(BuildContext context) async {
-    final items = [
-      if (onViewAvatar != null)
-        BottomSheetListItem(
-          labelText: context.l10n.profileAvatarActionView,
-          onTap: onViewAvatar,
-          leading: const Icon(Icons.visibility),
-        ),
-      if (onChangeAvatar != null)
-        BottomSheetListItem(
-          labelText: context.l10n.profileAvatarActionChange,
-          onTap: onChangeAvatar,
-          leading: const Icon(Icons.edit),
-        ),
-      if (onRemoveAvatar != null)
-        BottomSheetListItem(
-          labelText: context.l10n.profileAvatarActionRemove,
-          onTap: onRemoveAvatar,
-          leading: const Icon(Icons.delete),
-        ),
-    ];
-
-    await BaseBottomSheet.showList(
-      rootNavigator: true,
-      routeName: 'avatar_options_bottom_sheet',
-      context: context,
-      divider: const SizedBox.shrink(),
-      items: items,
+  Future<void> _showAvatarOptions(BuildContext context) {
+    final onViewAvatar = this.onViewAvatar;
+    final onChangeAvatar = this.onChangeAvatar;
+    final onRemoveAvatar = this.onRemoveAvatar;
+    return KezinMenu.show(
+      context,
+      useRootNavigator: true,
+      items: [
+        if (onViewAvatar != null)
+          KezinMenuItem(
+            label: context.l10n.profileAvatarActionView,
+            icon: KezinIcons.visibility,
+            onSelected: onViewAvatar,
+          ),
+        if (onChangeAvatar != null)
+          KezinMenuItem(
+            label: context.l10n.profileAvatarActionChange,
+            icon: KezinIcons.pencil,
+            onSelected: onChangeAvatar,
+          ),
+        if (onRemoveAvatar != null)
+          KezinMenuItem(
+            label: context.l10n.profileAvatarActionRemove,
+            icon: KezinIcons.trash,
+            destructive: true,
+            onSelected: onRemoveAvatar,
+          ),
+      ],
     );
   }
 }
@@ -127,7 +135,7 @@ class CollapsedTitle extends StatelessWidget {
                 width: 200,
                 child: Text(
                   fullName,
-                  style: context.designTextTheme.titleLarge?.copyWith(
+                  style: context.kezinText.titleLarge?.copyWith(
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
@@ -142,6 +150,7 @@ class ExpandedHeader extends StatelessWidget {
     required this.fullName,
     super.key,
     this.avatarUrl,
+    this.avatarVersion,
     this.avatarLoading = false,
     this.avatarLoadingProgress,
     this.onAvatarTap,
@@ -151,6 +160,10 @@ class ExpandedHeader extends StatelessWidget {
 
   final String? fullName;
   final String? avatarUrl;
+
+  /// Changes when a new photo is uploaded (the profile's `updatedAt`), so
+  /// the cached avatar is fetched again.
+  final Object? avatarVersion;
   final bool avatarLoading;
   final double? avatarLoadingProgress;
   final VoidCallback? onAvatarTap;
@@ -168,14 +181,31 @@ class ExpandedHeader extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            UserAvatar(
-              fullName: fullName ?? '',
-              avatarUrl: avatarUrl,
-              baseUrl: context.di<CoreAppConfig>().baseUrl,
-              radius: 70,
-              loading: avatarLoading,
-              loadingProgress: avatarLoadingProgress,
+            _TappableAvatar(
               onTap: onAvatarTap,
+              child: KezinAvatar(
+                size: KezinAvatarSize.extraLarge,
+                name: fullName,
+                image: resolveMediaImage(
+                  avatarUrl,
+                  baseUrl: context.di<CoreAppConfig>().baseUrl,
+                  version: avatarVersion,
+                  maxWidth: mediaDecodeSize(
+                    context,
+                    KezinAvatarSize.extraLarge.dimension,
+                  ),
+                  maxHeight: mediaDecodeSize(
+                    context,
+                    KezinAvatarSize.extraLarge.dimension,
+                  ),
+                ),
+                // Upload progress is shown as a ring on the loading cover.
+                loading: avatarLoading,
+                progress: avatarLoadingProgress,
+                // The full name is shown below it; a tappable avatar is
+                // named by its button.
+                excludeFromSemantics: fullName != null || onAvatarTap != null,
+              ),
             ),
             const SizedBox(height: 8),
             if (fullName != null)
@@ -183,32 +213,83 @@ class ExpandedHeader extends StatelessWidget {
                 constraints: const BoxConstraints(maxWidth: 200),
                 child: Text(
                   fullName,
-                  style: context.designTextTheme.titleLarge?.copyWith(
+                  style: context.kezinText.titleLarge?.copyWith(
                     overflow: TextOverflow.ellipsis,
                   ),
                   maxLines: 1,
                 ),
               ),
             if (email != null) ...[
-              const SizedBox(height: 4),
+              const SizedBox(height: KezinSpacing.spacing4),
               Text(
                 email,
-                style: context.designTextTheme.bodyMedium?.copyWith(
-                  color: context.designColors.onSurfaceVariant,
+                style: context.kezinText.bodyMedium?.copyWith(
+                  color: context.kezinColors.onSurfaceVariant,
                 ),
               ),
             ],
             if (phoneNumber != null) ...[
-              const SizedBox(height: 4),
+              const SizedBox(height: KezinSpacing.spacing4),
               Text(
                 phoneNumber,
-                style: context.designTextTheme.bodyMedium?.copyWith(
-                  color: context.designColors.onSurfaceVariant,
+                style: context.kezinText.bodyMedium?.copyWith(
+                  color: context.kezinColors.onSurfaceVariant,
                 ),
               ),
             ],
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Makes the avatar a circular button when [onTap] is given, named
+/// "Avatar actions": the avatar (80) is the 48 dp target, and the ink
+/// highlight and the keyboard focus ring are drawn above it.
+class _TappableAvatar extends StatefulWidget {
+  const _TappableAvatar({required this.onTap, required this.child});
+
+  final VoidCallback? onTap;
+  final Widget child;
+
+  @override
+  State<_TappableAvatar> createState() => _TappableAvatarState();
+}
+
+class _TappableAvatarState extends State<_TappableAvatar> {
+  bool _focused = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final onTap = widget.onTap;
+    if (onTap == null) return widget.child;
+    final showRing =
+        _focused &&
+        FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
+    return Semantics(
+      button: true,
+      label: context.l10n.profileAvatarActions,
+      child: Stack(
+        children: [
+          widget.child,
+          Positioned.fill(
+            child: Material(
+              type: MaterialType.transparency,
+              shape: CircleBorder(
+                side: showRing
+                    ? context.kezinElevations.focusIndicator
+                    : BorderSide.none,
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                customBorder: const CircleBorder(),
+                onTap: onTap,
+                onFocusChange: (focused) => setState(() => _focused = focused),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

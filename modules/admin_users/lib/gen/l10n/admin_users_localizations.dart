@@ -1,3 +1,4 @@
+// ignore_for_file: deprecated_member_use
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -175,12 +176,6 @@ abstract class AdminUsersLocalizations {
   /// **'Search'**
   String get usersSearch;
 
-  /// No description provided for @usersClearSearch.
-  ///
-  /// In en, this message translates to:
-  /// **'Clear search'**
-  String get usersClearSearch;
-
   /// No description provided for @usersFiltersLabel.
   ///
   /// In en, this message translates to:
@@ -355,18 +350,6 @@ abstract class AdminUsersLocalizations {
   /// **'Unblock user'**
   String get userActionUnblock;
 
-  /// No description provided for @usersPreviousPage.
-  ///
-  /// In en, this message translates to:
-  /// **'Previous'**
-  String get usersPreviousPage;
-
-  /// No description provided for @usersNextPage.
-  ///
-  /// In en, this message translates to:
-  /// **'Next'**
-  String get usersNextPage;
-
   /// No description provided for @usersPagination.
   ///
   /// In en, this message translates to:
@@ -426,6 +409,42 @@ abstract class AdminUsersLocalizations {
   /// In en, this message translates to:
   /// **'Deleted'**
   String get usersStatusDeleted;
+
+  /// Announced after a user detail value is copied to the clipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get userValueCopied;
+
+  /// Button that applies the period chosen in the created-at filter picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get usersFiltersApply;
+
+  /// Button that closes the created-at filter picker without a change.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get usersFiltersCancel;
+
+  /// Created-at filter with only a start date.
+  ///
+  /// In en, this message translates to:
+  /// **'from {date}'**
+  String usersCreatedAtFrom(String date);
+
+  /// Created-at filter with only an end date.
+  ///
+  /// In en, this message translates to:
+  /// **'until {date}'**
+  String usersCreatedAtUntil(String date);
+
+  /// Created-at filter whose start and end dates are stored in reverse order; shown as stored.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} – {to}'**
+  String usersCreatedAtRange(String from, String to);
 }
 
 class _AdminUsersLocalizationsDelegate

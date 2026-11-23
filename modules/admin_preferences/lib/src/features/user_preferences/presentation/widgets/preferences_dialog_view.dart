@@ -4,8 +4,8 @@ import 'package:admin_preferences/src/features/user_preferences/presentation/blo
 import 'package:admin_preferences/src/features/user_preferences/presentation/blocs/theme/theme_bloc.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 class PreferencesDialogView extends StatefulWidget {
@@ -72,129 +72,79 @@ class _PreferencesDialogViewState extends State<PreferencesDialogView>
             child: TabBarView(
               controller: _tabController,
               children: [
-                RadioGroup<UserTheme>(
-                  groupValue: selectedThemeMode,
-                  onChanged: (value) {
-                    if (value != null) {
-                      context.read<ThemeBloc>().setThemeMode(value);
-                    }
-                  },
-                  child: BlocBuilder<ThemeBloc, ThemeState>(
-                    builder: (context, state) => ListView(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: DesignSpacingTokens.sm,
+                BlocBuilder<ThemeBloc, ThemeState>(
+                  builder: (context, state) => ListView(
+                    children: [
+                      KezinListView(
+                        groups: [
+                          KezinListGroup(
+                            children: [
+                              for (final (theme, title) in [
+                                (UserTheme.system, context.l10n.themeSystem),
+                                (UserTheme.light, context.l10n.themeLight),
+                                (UserTheme.dark, context.l10n.themeDark),
+                              ])
+                                KezinSettingsRow(
+                                  title: title,
+                                  accessory: KezinSettingsAccessory.check,
+                                  selected: selectedThemeMode == theme,
+                                  loading:
+                                      state.status.isLoading &&
+                                      state.themeMode == theme,
+                                  onTap:
+                                      selectedThemeMode == theme ||
+                                          state.status.isLoading
+                                      ? null
+                                      : () => context
+                                            .read<ThemeBloc>()
+                                            .setThemeMode(theme),
+                                ),
+                            ],
+                          ),
+                        ],
                       ),
-                      children: [
-                        BaseRadioListTile<UserTheme>(
-                          disableBottomRadius: true,
-                          title: context.l10n.themeSystem,
-                          value: UserTheme.system,
-                          icon: selectedThemeMode == UserTheme.system
-                              ? Icon(
-                                  Icons.check,
-                                  color: context.designColors.primary,
-                                )
-                              : null,
-                          loading:
-                              state.status.isLoading &&
-                              state.themeMode == UserTheme.system,
-                        ),
-                        const Divider(
-                          height: 1,
-                          indent: DesignSpacingTokens.lg,
-                          endIndent: DesignSpacingTokens.lg,
-                        ),
-                        BaseRadioListTile<UserTheme>(
-                          disableBottomRadius: true,
-                          disableTopRadius: true,
-                          title: context.l10n.themeLight,
-                          value: UserTheme.light,
-                          icon: selectedThemeMode == UserTheme.light
-                              ? Icon(
-                                  Icons.check,
-                                  color: context.designColors.primary,
-                                )
-                              : null,
-                          loading:
-                              state.status.isLoading &&
-                              state.themeMode == UserTheme.light,
-                        ),
-                        const Divider(
-                          height: 1,
-                          indent: DesignSpacingTokens.lg,
-                          endIndent: DesignSpacingTokens.lg,
-                        ),
-                        BaseRadioListTile<UserTheme>(
-                          disableTopRadius: true,
-                          title: context.l10n.themeDark,
-                          value: UserTheme.dark,
-                          icon: selectedThemeMode == UserTheme.dark
-                              ? Icon(
-                                  Icons.check,
-                                  color: context.designColors.primary,
-                                )
-                              : null,
-                          loading:
-                              state.status.isLoading &&
-                              state.themeMode == UserTheme.dark,
-                        ),
-                      ],
-                    ),
+                    ],
                   ),
                 ),
-                RadioGroup<String>(
-                  groupValue: selectedLanguageCode,
-                  onChanged: (value) {
-                    if (value != null) {
-                      context.read<LocaleBloc>().setLocale(value);
-                    }
-                  },
-                  child: BlocBuilder<LocaleBloc, LocaleState>(
-                    builder: (context, state) => ListView(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: DesignSpacingTokens.sm,
+                BlocBuilder<LocaleBloc, LocaleState>(
+                  builder: (context, state) => ListView(
+                    children: [
+                      KezinListView(
+                        groups: [
+                          KezinListGroup(
+                            children: [
+                              _LanguageTile(
+                                state: state,
+                                selectedLanguageCode: selectedLanguageCode,
+                                title: context.l10n.languageKazakhNative,
+                                subtitle: context.l10n.languageKazakh,
+                                languageCode: AdminPreferencesConstants
+                                    .kazakh
+                                    .languageCode,
+                              ),
+                              _LanguageTile(
+                                state: state,
+                                selectedLanguageCode: selectedLanguageCode,
+                                title: context.l10n.languageRussianNative,
+                                subtitle: context.l10n.languageRussian,
+                                languageCode: AdminPreferencesConstants
+                                    .russian
+                                    .languageCode,
+                              ),
+                              _LanguageTile(
+                                state: state,
+                                selectedLanguageCode: selectedLanguageCode,
+                                title: context.l10n.languageEnglishNative,
+                                subtitle: context.l10n.languageEnglish,
+                                languageCode: AdminPreferencesConstants
+                                    .english
+                                    .languageCode,
+                              ),
+                            ],
+                          ),
+                        ],
                       ),
-                      children: [
-                        _LanguageTile(
-                          state: state,
-                          selectedLanguageCode: selectedLanguageCode,
-                          title: context.l10n.languageKazakhNative,
-                          subtitle: context.l10n.languageKazakh,
-                          languageCode:
-                              AdminPreferencesConstants.kazakh.languageCode,
-                          disableBottomRadius: true,
-                        ),
-                        const Divider(
-                          height: 1,
-                          indent: DesignSpacingTokens.lg,
-                          endIndent: DesignSpacingTokens.lg,
-                        ),
-                        _LanguageTile(
-                          state: state,
-                          selectedLanguageCode: selectedLanguageCode,
-                          title: context.l10n.languageRussianNative,
-                          subtitle: context.l10n.languageRussian,
-                          languageCode:
-                              AdminPreferencesConstants.russian.languageCode,
-                          disableTopRadius: true,
-                          disableBottomRadius: true,
-                        ),
-                        const Divider(
-                          height: 1,
-                          indent: DesignSpacingTokens.lg,
-                          endIndent: DesignSpacingTokens.lg,
-                        ),
-                        _LanguageTile(
-                          state: state,
-                          selectedLanguageCode: selectedLanguageCode,
-                          title: context.l10n.languageEnglishNative,
-                          subtitle: context.l10n.languageEnglish,
-                          languageCode:
-                              AdminPreferencesConstants.english.languageCode,
-                          disableTopRadius: true,
-                        ),
-                      ],
-                    ),
+                    ],
                   ),
                 ),
               ],
@@ -206,15 +156,16 @@ class _PreferencesDialogViewState extends State<PreferencesDialogView>
   }
 }
 
-class _LanguageTile extends StatelessWidget {
+/// One language: a check row that selects [languageCode]. The selected
+/// row and every row while a change runs take no taps, so a request is
+/// never repeated or raced.
+class _LanguageTile extends StatelessWidget implements KezinGroupedRow {
   const _LanguageTile({
     required this.state,
     required this.selectedLanguageCode,
     required this.title,
     required this.subtitle,
     required this.languageCode,
-    this.disableTopRadius = false,
-    this.disableBottomRadius = false,
   });
 
   final LocaleState state;
@@ -222,19 +173,19 @@ class _LanguageTile extends StatelessWidget {
   final String title;
   final String subtitle;
   final String languageCode;
-  final bool disableTopRadius;
-  final bool disableBottomRadius;
 
   @override
-  Widget build(BuildContext context) => BaseRadioListTile<String>(
-    disableTopRadius: disableTopRadius,
-    disableBottomRadius: disableBottomRadius,
+  bool get hasLeading => false;
+
+  @override
+  Widget build(BuildContext context) => KezinSettingsRow(
     title: title,
-    subtitle: subtitle,
-    value: languageCode,
-    icon: selectedLanguageCode == languageCode
-        ? Icon(Icons.check, color: context.designColors.primary)
-        : null,
+    description: subtitle,
+    accessory: KezinSettingsAccessory.check,
+    selected: selectedLanguageCode == languageCode,
     loading: state.status.isLoading && state.languageCode == languageCode,
+    onTap: selectedLanguageCode == languageCode || state.status.isLoading
+        ? null
+        : () => context.read<LocaleBloc>().setLocale(languageCode),
   );
 }

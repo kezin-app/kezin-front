@@ -1,19 +1,20 @@
 import 'package:admin_app/src/common/admin_app_localization_x.dart';
 import 'package:admin_app/src/common/config/router/admin_app_router.dart';
 import 'package:admin_app/src/common/presentation/widgets/sidebar.dart';
-import 'package:admin_app/src/common/presentation/widgets/sidebar_item.dart';
 import 'package:admin_preferences/admin_preferences.dart';
 import 'package:admin_profile/admin_profile.dart';
 import 'package:admin_users/admin_users.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
+import 'package:design_system/ui_desktop.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
+import 'package:shared/ui_desktop.dart';
 
 @RoutePage()
-class MainNavigationScreen extends StatelessWidget implements AutoRouteWrapper {
+class MainNavigationScreen extends StatefulWidget implements AutoRouteWrapper {
   const MainNavigationScreen({super.key});
 
   @override
@@ -22,6 +23,21 @@ class MainNavigationScreen extends StatelessWidget implements AutoRouteWrapper {
         context.di<UserProfileBloc>()..add(const UserProfileEvent.started()),
     child: this,
   );
+
+  @override
+  State<MainNavigationScreen> createState() => _MainNavigationScreenState();
+}
+
+class _MainNavigationScreenState extends State<MainNavigationScreen> {
+  /// The layout the user chose with the sidebar toggle for this session
+  /// (not persisted); null follows the window width. Choosing the layout
+  /// the width would give returns to automatic.
+  bool? _collapsed;
+
+  void _setCollapsed(bool collapsed) {
+    final automatic = KezinSidebar.isCompact(context);
+    setState(() => _collapsed = collapsed == automatic ? null : collapsed);
+  }
 
   @override
   Widget build(BuildContext context) => AutoTabsRouter(
@@ -37,66 +53,58 @@ class MainNavigationScreen extends StatelessWidget implements AutoRouteWrapper {
 
       return Scaffold(
         body: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SizedBox(
-              width: 280,
-              child: Sidebar(
-                userEmail: userEmail,
-                userFullName: profile?.fullName,
-                userAvatarUrl: profile?.avatarUrl,
-                onEditProfileTapped: () => _showEditProfileDialog(context),
-                onNotificationsTapped: () => BaseDialog.show<void>(
-                  context,
+            Sidebar(
+              userEmail: userEmail,
+              userFullName: profile?.fullName,
+              userAvatarUrl: profile?.avatarUrl,
+              collapsed: _collapsed,
+              onCollapsedChanged: _setCollapsed,
+              onEditProfileTapped: () => _showEditProfileDialog(context),
+              onNotificationsTapped: () => KezinDialog.show<void>(
+                context,
+                builder: (_) => KezinDialog<void>(
                   title: context.l10n.notifications,
-                  width: 600,
-                  height: 650,
-                  body: const NotificationsDialogView(),
+                  length: KezinDialogLength.long,
+                  scrollable: false,
+                  child: const NotificationsDialogView(),
                 ),
-                onPreferencesTapped: () => BaseDialog.show<void>(
-                  context,
-                  title: context.l10n.preferences,
-                  width: 600,
-                  height: 650,
-                  body: const PreferencesDialogView(),
-                ),
-                onDevicesTapped: () => BaseDialog.show<void>(
-                  context,
-                  title: context.l10n.devices,
-                  width: 600,
-                  height: 650,
-                  body: const DevicesDialogView(),
-                ),
-                pages: [
-                  SidebarItem(
-                    name: context.l10n.dashboard,
-                    icon: const Icon(Icons.home_outlined),
-                    routePath: 'home',
-                  ),
-                  SidebarItem(
-                    name: context.l10n.users,
-                    icon: const Icon(Icons.people_outline),
-                    routePath: 'users',
-                  ),
-                ],
-                onPageChanged: (routePath) {
-                  final index = switch (routePath) {
-                    'home' => 0,
-                    'users' => 1,
-                    _ => null,
-                  };
-                  if (index != null) {
-                    tabsRouter.setActiveIndex(index);
-                  }
-                },
-                selectedRoutePath: switch (tabsRouter.activeIndex) {
-                  0 => 'home',
-                  1 => 'users',
-                  _ => null,
-                },
-                onLogout: () => _showLogoutDialog(context),
               ),
+              onPreferencesTapped: () => KezinDialog.show<void>(
+                context,
+                builder: (_) => KezinDialog<void>(
+                  title: context.l10n.preferences,
+                  length: KezinDialogLength.long,
+                  scrollable: false,
+                  child: const PreferencesDialogView(),
+                ),
+              ),
+              onDevicesTapped: () => KezinDialog.show<void>(
+                context,
+                builder: (_) => KezinDialog<void>(
+                  title: context.l10n.devices,
+                  length: KezinDialogLength.long,
+                  scrollable: false,
+                  child: const DevicesDialogView(),
+                ),
+              ),
+              destinations: [
+                KezinNavigationDestination(
+                  label: context.l10n.dashboard,
+                  icon: KezinIcons.feedOutline,
+                  selectedIcon: KezinIcons.feedFilled,
+                ),
+                KezinNavigationDestination(
+                  label: context.l10n.users,
+                  icon: KezinIcons.person,
+                  selectedIcon: KezinIcons.person,
+                ),
+              ],
+              selectedIndex: tabsRouter.activeIndex,
+              onSelected: tabsRouter.setActiveIndex,
+              onLogout: () => _showLogoutDialog(context),
             ),
-            VerticalDivider(width: 1, color: context.designColors.outline),
             Expanded(child: child),
           ],
         ),
@@ -105,12 +113,15 @@ class MainNavigationScreen extends StatelessWidget implements AutoRouteWrapper {
   );
 
   Future<void> _showEditProfileDialog(BuildContext context) async {
-    await BaseDialog.show<void>(
+    await KezinDialog.show<void>(
       context,
-      title: context.l10n.editProfile,
-      width: 600,
-      height: 650,
-      body: const UserProfileEditView(),
+      builder: (_) => KezinDialog<void>(
+        title: context.l10n.editProfile,
+        length: KezinDialogLength.long,
+        // The view scrolls itself (a Stack around a CustomScrollView).
+        scrollable: false,
+        child: const UserProfileEditView(),
+      ),
     );
     if (context.mounted) {
       context.read<UserProfileBloc>().add(const UserProfileEvent.started());
@@ -118,15 +129,19 @@ class MainNavigationScreen extends StatelessWidget implements AutoRouteWrapper {
   }
 
   Future<void> _showLogoutDialog(BuildContext context) async {
-    final accepted = await BaseDialog.show<bool>(
+    final accepted = await KezinAlert.show<bool>(
       context,
       title: context.l10n.logoutTitle,
       description: context.l10n.logoutMessage,
-      primaryLabel: context.l10n.logout,
-      secondaryLabel: context.l10n.cancel,
-      primaryValue: true,
-      secondaryValue: false,
-      primaryFirst: true,
+      tone: KezinOverlayTone.warning,
+      primaryAction: KezinOverlayAction(
+        label: context.l10n.logout,
+        value: true,
+      ),
+      secondaryAction: KezinOverlayAction(
+        label: context.l10n.cancel,
+        value: false,
+      ),
     );
     if ((accepted ?? false) && context.mounted) {
       context.router.markUrlStateForReplace();

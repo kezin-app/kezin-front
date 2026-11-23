@@ -1,37 +1,65 @@
-import 'package:admin_users/src/common/config/router/admin_users_router.dart';
 import 'package:admin_users/src/common/presentation/extensions/admin_users_context_x.dart';
 import 'package:admin_users/src/features/users/domain/entities/users_query.dart';
 import 'package:admin_users/src/features/users/presentation/extensions/admin_user_localization_x.dart';
 import 'package:admin_users/src/features/users/presentation/widgets/user_status_chip.dart';
 import 'package:admin_users/src/features/users/presentation/widgets/user_verified_icon.dart';
 import 'package:core/core.dart';
-import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:design_system/ui_desktop.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
+/// The admin users list as a `KezinTable`: email (user cell), role,
+/// status, verified, profile completed and created at; a row calls
+/// [onUserTap]. Loading (skeletons without rows, a progress line while
+/// rows stay), empty and error states, the [header] and the [pagination]
+/// are the table's own.
 class UsersDataTable extends StatelessWidget {
   const UsersDataTable({
     required this.users,
     required this.query,
     required this.onSortChanged,
+    required this.onRetry,
+    required this.onUserTap,
+    this.header,
+    this.loading = false,
+    this.failure,
+    this.pagination,
     super.key,
   });
 
   final List<User> users;
   final UsersQuery query;
   final ValueChanged<UsersSortField> onSortChanged;
+  final VoidCallback onRetry;
+  final ValueChanged<User> onUserTap;
+  final Widget? header;
+  final bool loading;
+
+  /// The load failure; shown as the table's error state.
+  final Failure? failure;
+  final Widget? pagination;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final dateFormat = DateFormat.yMd(l10n.localeName).add_Hm();
-    return DataTable(
-      showCheckboxColumn: false,
-      headingTextStyle: context.designTextTheme.titleMedium?.copyWith(
-        fontWeight: FontWeight.bold,
-      ),
+    final failure = this.failure;
+    return KezinTable<User>(
+      rows: users,
+      loading: loading,
+      empty: KezinTableMessage(title: l10n.usersEmpty),
+      error: failure == null
+          ? null
+          : KezinTableMessage(
+              title: l10n.usersLoadFailed,
+              description: failure.messageTextOrDefault(context),
+              actionLabel: l10n.usersRetry,
+              onAction: onRetry,
+            ),
+      pagination: pagination,
+      header: header,
+      onRowTap: onUserTap,
       sortColumnIndex: switch (query.sortField) {
         UsersSortField.email => 0,
         UsersSortField.role => 1,
@@ -42,109 +70,51 @@ class UsersDataTable extends StatelessWidget {
       },
       sortAscending: query.sortDirection == UsersSortDirection.ascending,
       columns: [
-        DataColumn(
-          label: Expanded(
-            child: Text(
-              l10n.usersColumnEmail,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-          tooltip: l10n.usersColumnEmail,
-          columnWidth: const FlexColumnWidth(2),
-          onSort: (_, _) => onSortChanged(UsersSortField.email),
+        KezinTableColumn(
+          label: l10n.usersColumnEmail,
+          width: 320,
+          flex: 2,
+          onSort: () => onSortChanged(UsersSortField.email),
+          cellBuilder: (context, user) => KezinTableCell.text(user.email),
         ),
-        DataColumn(
-          label: Expanded(
-            child: Text(
-              l10n.usersColumnRole,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-          tooltip: l10n.usersColumnRole,
-          columnWidth: const FlexColumnWidth(),
-          onSort: (_, _) => onSortChanged(UsersSortField.role),
+        KezinTableColumn(
+          label: l10n.usersColumnRole,
+          width: 160,
+          flex: 1,
+          onSort: () => onSortChanged(UsersSortField.role),
+          cellBuilder: (context, user) =>
+              KezinTableCell.text(user.role.localizedName(l10n)),
         ),
-        DataColumn(
-          label: Expanded(
-            child: Text(
-              l10n.usersColumnStatus,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-          tooltip: l10n.usersColumnStatus,
-          columnWidth: const FlexColumnWidth(),
-          onSort: (_, _) => onSortChanged(UsersSortField.status),
+        KezinTableColumn(
+          label: l10n.usersColumnStatus,
+          width: 160,
+          onSort: () => onSortChanged(UsersSortField.status),
+          cellBuilder: (context, user) =>
+              KezinTableCell.status(UserStatusChip(status: user.status)),
         ),
-        DataColumn(
-          label: Expanded(
-            child: Text(
-              l10n.usersColumnVerified,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
+        KezinTableColumn(
+          label: l10n.usersColumnVerified,
+          width: 160,
+          onSort: () => onSortChanged(UsersSortField.isVerified),
+          cellBuilder: (context, user) => KezinTableCell.custom(
+            UserVerifiedIcon(verified: user.isVerified),
           ),
-          tooltip: l10n.usersColumnVerified,
-          columnWidth: const FlexColumnWidth(),
-          onSort: (_, _) => onSortChanged(UsersSortField.isVerified),
         ),
-        DataColumn(
-          label: Expanded(
-            child: Text(
-              l10n.usersColumnProfileCompleted,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
+        KezinTableColumn(
+          label: l10n.usersColumnProfileCompleted,
+          width: 160,
+          cellBuilder: (context, user) => KezinTableCell.text(
+            user.isUserDataUploaded ? l10n.usersYes : l10n.usersNo,
           ),
-          tooltip: l10n.usersColumnProfileCompleted,
-          columnWidth: const FlexColumnWidth(),
         ),
-        DataColumn(
-          label: Expanded(
-            child: Text(
-              l10n.usersColumnCreatedAt,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
+        KezinTableColumn(
+          label: l10n.usersColumnCreatedAt,
+          onSort: () => onSortChanged(UsersSortField.createdAt),
+          cellBuilder: (context, user) => KezinTableCell.date(
+            dateFormat.format(user.createdAt.toLocal()),
           ),
-          tooltip: l10n.usersColumnCreatedAt,
-          columnWidth: const FlexColumnWidth(),
-          onSort: (_, _) => onSortChanged(UsersSortField.createdAt),
         ),
       ],
-      rows: users
-          .map(
-            (user) => DataRow(
-              onSelectChanged: (selected) {
-                if (!(selected ?? false)) {
-                  return;
-                }
-                context.read<CoreNavigationBloc>().add(
-                  CoreNavigationEvent.push(UserRoute(userId: user.id)),
-                );
-              },
-              cells: [
-                DataCell(
-                  Text(
-                    user.email,
-                    style: context.designTextTheme.bodyMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-                DataCell(Text(user.role.localizedName(l10n))),
-                DataCell(UserStatusChip(status: user.status)),
-                DataCell(UserVerifiedIcon(verified: user.isVerified)),
-                DataCell(
-                  Text(user.isUserDataUploaded ? l10n.usersYes : l10n.usersNo),
-                ),
-                DataCell(Text(dateFormat.format(user.createdAt.toLocal()))),
-              ],
-            ),
-          )
-          .toList(),
     );
   }
 }

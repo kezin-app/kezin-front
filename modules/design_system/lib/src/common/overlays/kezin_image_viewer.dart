@@ -1,0 +1,419 @@
+import 'package:design_system/src/common/actions/kezin_button.dart';
+import 'package:design_system/src/common/actions/kezin_icon_button.dart';
+import 'package:design_system/src/common/display/kezin_gallery_image.dart';
+import 'package:design_system/src/common/overlays/internal/kezin_dialog_frame.dart';
+import 'package:design_system/src/common/overlays/internal/kezin_general_route.dart';
+import 'package:design_system/src/common/overlays/internal/kezin_image_viewer_page.dart';
+import 'package:design_system/src/common/overlays/internal/kezin_overlay_close_button.dart';
+import 'package:design_system/src/common/overlays/internal/kezin_overlay_inherit.dart';
+import 'package:design_system/src/common/overlays/internal/kezin_overlay_motion.dart';
+import 'package:design_system/src/common/overlays/internal/kezin_overlay_route.dart';
+import 'package:design_system/src/common/overlays/internal/kezin_overlay_scope.dart';
+import 'package:design_system/src/foundation/extensions/build_context_kezin_x.dart';
+import 'package:design_system/src/foundation/extensions/design_system_localization_x.dart';
+import 'package:design_system/src/foundation/icons/kezin_icons.dart';
+import 'package:design_system/src/foundation/tokens/kezin_motion.dart';
+import 'package:design_system/src/foundation/tokens/kezin_shape.dart';
+import 'package:design_system/src/foundation/tokens/kezin_size.dart';
+import 'package:design_system/src/foundation/tokens/kezin_spacing.dart';
+import 'package:design_system/src/foundation/tokens/kezin_state.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// The family of the image viewer: `Mobile/ImageViewer` or
+/// `Desktop/ImageViewer`.
+enum KezinImageViewerType {
+  /// Full screen on `Surface`, padding 16, title `title/large`.
+  mobile,
+
+  /// A `Surface` panel, Corner/Extra-large, padding 24, title
+  /// `headline/small`, at most 1040 wide over a scrim.
+  desktop,
+}
+
+/// `Mobile/ImageViewer` / `Desktop/ImageViewer`: photos one at a time,
+/// gap 16 — the header (optional [title] and Close), the viewport
+/// (`Surface Container`, Corner/Medium; the photo contained), the optional
+/// caption of the photo and, with more than one photo, the controls (back
+/// arrow, the counter "{current} of {total}" in `label/large`, forward
+/// arrow).
+///
+/// Photos are zoomed with a pinch or a double tap and changed with the
+/// arrows, the arrow keys or a swipe (while not zoomed); the counter is
+/// announced. Each photo shows `Status=Loading` (progress and a label) until
+/// it is decoded and `Status=Error` when it fails. Close calls [onClose]
+/// (by default it closes the viewer's route). Reduced motion removes the
+/// page and zoom animations. Open it with [KezinImageViewer.show].
+class KezinImageViewer extends StatefulWidget {
+  const KezinImageViewer({
+    required this.images,
+    this.title,
+    this.initialIndex = 0,
+    this.type = KezinImageViewerType.mobile,
+    this.onPageChanged,
+    this.onClose,
+    super.key,
+  }) : assert(images.length > 0, 'The viewer needs a photo');
+
+  final List<KezinGalleryImage> images;
+
+  /// Figma `Title`; null keeps only Close in the header.
+  final String? title;
+
+  /// The photo shown first (clamped to the list); read once.
+  final int initialIndex;
+  final KezinImageViewerType type;
+  final ValueChanged<int>? onPageChanged;
+
+  /// Null closes the route the viewer is in; with neither a route nor a
+  /// callback (inline) Close is hidden.
+  final VoidCallback? onClose;
+
+  /// Opens the viewer at [initialIndex] and completes when it is closed
+  /// (Close, Escape or back); an empty [images] list opens nothing. Below
+  /// 840 dp window width it is full screen, from 840 a panel over a scrim
+  /// (a tap on the scrim closes it); the layout follows the window when it
+  /// is resized. Focus moves into the viewer and returns to the opener.
+  /// It opens on the root navigator by default: a full-screen viewer
+  /// covers the app's navigation bar too.
+  static Future<void> show(
+    BuildContext context, {
+    required List<KezinGalleryImage> images,
+    String? title,
+    int initialIndex = 0,
+    bool useRootNavigator = true,
+  }) {
+    if (images.isEmpty) return Future<void>.value();
+    final navigator = Navigator.of(context, rootNavigator: useRootNavigator);
+    final themes = InheritedTheme.capture(
+      from: context,
+      to: navigator.context,
+    );
+    return navigator.push<void>(
+      KezinGeneralRoute<void>(
+        // Dismissible (the default): Escape and back close it. The page
+        // covers the barrier and draws its own scrim when wide.
+        barrierLabel: MaterialLocalizations.of(
+          context,
+        ).modalBarrierDismissLabel,
+        barrierColor: context.kezinColors.scrim.withValues(alpha: 0),
+        transitionDuration: KezinOverlayMotion.duration(context),
+        exitDuration: KezinOverlayMotion.exitDuration(context),
+        transitionBuilder: (context, animation, _, child) =>
+            FadeTransition(opacity: animation, child: child),
+        pageBuilder: (_, _, _) => KezinOverlayInherit(
+          opener: context,
+          themes: themes,
+          child: _AdaptiveViewerPage(
+            images: images,
+            title: title,
+            initialIndex: initialIndex,
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  State<KezinImageViewer> createState() => _KezinImageViewerState();
+}
+
+class _KezinImageViewerState extends State<KezinImageViewer> {
+  late int _index = _clampedIndex(widget.initialIndex);
+  late final PageController _pages = PageController(initialPage: _index);
+
+  /// The current image is zoomed: the page view stops scrolling so the
+  /// image can pan.
+  bool _zoomed = false;
+
+  int _clampedIndex(int index) =>
+      widget.images.isEmpty ? 0 : index.clamp(0, widget.images.length - 1);
+
+  @override
+  void didUpdateWidget(KezinImageViewer oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final index = _clampedIndex(_index);
+    if (index == _index) return;
+    // The list got shorter than the current position.
+    _index = index;
+    _zoomed = false;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _pages.hasClients) _pages.jumpToPage(_index);
+    });
+  }
+
+  @override
+  void dispose() {
+    _pages.dispose();
+    super.dispose();
+  }
+
+  void _go(int delta) {
+    final target = _clampedIndex(_index + delta);
+    if (target == _index) return;
+    if (KezinOverlayMotion.reduced(context)) {
+      _pages.jumpToPage(target);
+    } else {
+      _pages.animateToPage(
+        target,
+        duration: KezinMotion.durationMedium,
+        curve: KezinMotion.easingStandard,
+      );
+    }
+  }
+
+  void _onPageChanged(int index) {
+    setState(() {
+      _index = index;
+      _zoomed = false;
+    });
+    widget.onPageChanged?.call(index);
+  }
+
+  KeyEventResult _onKey(FocusNode node, KeyEvent event) {
+    if (event is KeyUpEvent) return KeyEventResult.ignored;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    final delta = switch (event.logicalKey) {
+      LogicalKeyboardKey.arrowLeft => rtl ? 1 : -1,
+      LogicalKeyboardKey.arrowRight => rtl ? -1 : 1,
+      _ => 0,
+    };
+    if (delta == 0) return KeyEventResult.ignored;
+    _go(delta);
+    return KeyEventResult.handled;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.kezinColors;
+    final text = context.kezinText;
+    final desktop = widget.type == KezinImageViewerType.desktop;
+    final images = widget.images;
+    if (images.isEmpty) return const SizedBox.shrink();
+    final l10n = context.designL10n;
+    final title = widget.title;
+    final caption = images[_index].caption;
+    // Close needs something to do: a callback or the route of `show`.
+    final onClose = widget.onClose;
+    final route = KezinOverlayScope.routeFor(context);
+    final closable = onClose != null || route != null;
+    // The route's name: the title, else the photo's alt, else the counter.
+    final name =
+        title ??
+        images[_index].alt ??
+        l10n.galleryCounter(_index + 1, images.length);
+
+    final content = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: KezinSpacing.spacing16,
+      children: [
+        Row(
+          spacing: KezinSpacing.spacing12,
+          children: [
+            Expanded(
+              child: title == null
+                  ? const SizedBox.shrink()
+                  : Semantics(
+                      header: true,
+                      child: Text(
+                        title,
+                        style: (desktop ? text.headlineSmall : text.titleLarge)
+                            ?.copyWith(color: scheme.onSurface),
+                      ),
+                    ),
+            ),
+            if (closable)
+              KezinOverlayCloseButton(
+                onPressed:
+                    onClose ?? () => KezinOverlayRoute.closeRoute<void>(route),
+              )
+            else
+              // The header keeps its height without Close.
+              const SizedBox(height: KezinSize.touchTargetMobile),
+          ],
+        ),
+        Expanded(
+          child: ClipRRect(
+            borderRadius: KezinShape.radiusMedium,
+            child: ColoredBox(
+              color: scheme.surfaceContainer,
+              child: PageView.builder(
+                controller: _pages,
+                // A zoomed image pans instead of swiping.
+                physics: _zoomed
+                    ? const NeverScrollableScrollPhysics()
+                    : const PageScrollPhysics(),
+                itemCount: images.length,
+                onPageChanged: _onPageChanged,
+                itemBuilder: (context, index) => KezinImageViewerPage(
+                  image: images[index],
+                  onZoomChanged: (zoomed) {
+                    if (index == _index) setState(() => _zoomed = zoomed);
+                  },
+                ),
+              ),
+            ),
+          ),
+        ),
+        if (caption != null)
+          Text(
+            caption,
+            textAlign: TextAlign.center,
+            style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+          ),
+        if (images.length > 1)
+          _Controls(
+            index: _index,
+            total: images.length,
+            onPrevious: _index > 0 ? () => _go(-1) : null,
+            onNext: _index < images.length - 1 ? () => _go(1) : null,
+          ),
+      ],
+    );
+
+    return KezinOverlayClaim(
+      child: Focus(
+        autofocus: true,
+        onKeyEvent: _onKey,
+        child: Semantics(
+          scopesRoute: true,
+          namesRoute: true,
+          explicitChildNodes: true,
+          label: name,
+          // The same widgets in both families, so switching keeps the
+          // page view and its position.
+          child: Material(
+            color: scheme.surface,
+            shape: desktop
+                ? KezinShape.shapeExtraLarge
+                : const RoundedRectangleBorder(),
+            clipBehavior: Clip.antiAlias,
+            child: SafeArea(
+              left: !desktop,
+              top: !desktop,
+              right: !desktop,
+              bottom: !desktop,
+              child: Padding(
+                padding: EdgeInsets.all(
+                  desktop ? KezinSpacing.spacing24 : KezinSpacing.spacing16,
+                ),
+                child: content,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// `Gallery controls`: back arrow, the counter (`label/large`, centred,
+/// announced) and forward arrow, 16 apart.
+class _Controls extends StatelessWidget {
+  const _Controls({
+    required this.index,
+    required this.total,
+    required this.onPrevious,
+    required this.onNext,
+  });
+
+  final int index;
+  final int total;
+  final VoidCallback? onPrevious;
+  final VoidCallback? onNext;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.designL10n;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    return Row(
+      spacing: KezinSpacing.spacing16,
+      children: [
+        KezinIconButton(
+          icon: rtl ? KezinIcons.arrowForward : KezinIcons.arrowBack,
+          semanticLabel: l10n.galleryPrevious,
+          type: KezinButtonType.text,
+          onPressed: onPrevious,
+        ),
+        Expanded(
+          child: Semantics(
+            liveRegion: true,
+            child: Text(
+              l10n.galleryCounter(index + 1, total),
+              textAlign: TextAlign.center,
+              style: context.kezinText.labelLarge?.copyWith(
+                color: context.kezinColors.onSurface,
+              ),
+            ),
+          ),
+        ),
+        KezinIconButton(
+          icon: rtl ? KezinIcons.arrowBack : KezinIcons.arrowForward,
+          semanticLabel: l10n.galleryNext,
+          type: KezinButtonType.text,
+          onPressed: onNext,
+        ),
+      ],
+    );
+  }
+}
+
+/// The page of [KezinImageViewer.show]: picks the family from the current
+/// window width (resizing across 840 dp switches it, keeping the viewer's
+/// state) and, when wide, draws the scrim that closes the viewer on a tap.
+class _AdaptiveViewerPage extends StatefulWidget {
+  const _AdaptiveViewerPage({
+    required this.images,
+    required this.title,
+    required this.initialIndex,
+  });
+
+  final List<KezinGalleryImage> images;
+  final String? title;
+  final int initialIndex;
+
+  @override
+  State<_AdaptiveViewerPage> createState() => _AdaptiveViewerPageState();
+}
+
+class _AdaptiveViewerPageState extends State<_AdaptiveViewerPage> {
+  final GlobalKey _viewer = GlobalKey();
+
+  @override
+  Widget build(BuildContext context) {
+    final wide =
+        MediaQuery.sizeOf(context).width >= KezinSize.breakpointExpanded;
+    final viewer = KezinImageViewer(
+      key: _viewer,
+      images: widget.images,
+      title: widget.title,
+      initialIndex: widget.initialIndex,
+      type: wide ? KezinImageViewerType.desktop : KezinImageViewerType.mobile,
+    );
+    if (!wide) return viewer;
+    void close() => KezinOverlayRoute.closeRoute<void>(ModalRoute.of(context));
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: Semantics(
+            label: MaterialLocalizations.of(context).modalBarrierDismissLabel,
+            onTap: close,
+            child: GestureDetector(
+              onTap: close,
+              child: ColoredBox(
+                color: context.kezinColors.scrim.withValues(
+                  alpha: KezinState.overlayScrim,
+                ),
+              ),
+            ),
+          ),
+        ),
+        KezinDialogFrame(
+          minWidth: KezinSize.dialogMinWidth,
+          maxWidth: KezinSize.imageViewerMaxWidth,
+          child: viewer,
+        ),
+      ],
+    );
+  }
+}

@@ -9,8 +9,8 @@ import 'package:admin_preferences/admin_preferences.dart';
 import 'package:admin_profile/admin_profile.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 import 'package:talker_flutter/talker_flutter.dart';
 
@@ -75,7 +75,7 @@ class _AppState extends State<App> {
                   final appConfig = context.di<CoreAppConfig>();
                   return AdminDebugOverlay(
                     environment: appConfig.environment,
-                    bannerColor: context.designColors.primary,
+                    bannerColor: context.kezinColors.primary,
                     showTalkerDock: _showTalkerDock,
                     onOpenTalker: () => _openTalker(context),
                     child: child ?? const SizedBox.shrink(),
@@ -90,8 +90,8 @@ class _AppState extends State<App> {
                     TalkerRouteObserver(context.di<Talker>()),
                   ],
                 ),
-                theme: DesignTheme.light(),
-                darkTheme: DesignTheme.dark(),
+                theme: KezinTheme.light(),
+                darkTheme: KezinTheme.dark(),
                 themeMode: themeMode,
                 localizationsDelegates:
                     AppLocalizationConfig.appLocalizationsDelegates,
@@ -117,7 +117,11 @@ class _AppState extends State<App> {
     try {
       await _appRouter.navigatorKey.currentState?.push(
         MaterialPageRoute<void>(
-          builder: (_) => TalkerScreen(talker: context.di<Talker>()),
+          // talker_flutter still builds on the in-framework Material library.
+          // ignore: deprecated_member_use, temporary bridge until talker_flutter migrates to material_ui.
+          builder: (_) => MaterialUiCompatibilityBridge(
+            child: TalkerScreen(talker: context.di<Talker>()),
+          ),
           settings: const RouteSettings(name: 'TalkerScreen'),
         ),
       );

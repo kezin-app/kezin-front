@@ -3,8 +3,8 @@ import 'package:admin_auth/src/features/auth/presentation/blocs/auth/auth_bloc.d
 import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 @RoutePage()
@@ -60,14 +60,16 @@ class _AdminOtpScreenState extends State<AdminOtpScreen>
                 child: Stack(
                   children: [
                     Padding(
-                      padding: const EdgeInsets.all(DesignSpacingTokens.lg),
+                      padding: const EdgeInsets.all(KezinSpacing.spacing24),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           const SizedBox(height: 50),
-                          BaseOtpTextField(
+                          KezinOtpInput(
                             controller: _otpController,
+                            loading: state.status.isLoading,
+                            autofocus: true,
                             errorText: state.otpCodeField.error,
                             focusNode: _otpFocusNode,
                             onSubmitted: (_) {
@@ -78,26 +80,27 @@ class _AdminOtpScreenState extends State<AdminOtpScreen>
                               }
                             },
                           ),
-                          const SizedBox(height: DesignSpacingTokens.md),
-                          BaseButton.primary(
+                          const SizedBox(height: KezinSpacing.spacing16),
+                          KezinButton(
                             label: context.l10n.authSubmitOtp,
                             loading: state.status.isLoading,
-                            disabled: !canSubmit,
-                            onPressed: () => context.read<AuthBloc>().add(
-                              const AuthEvent.submitOtp(),
-                            ),
+                            onPressed: canSubmit
+                                ? () => context.read<AuthBloc>().add(
+                                    const AuthEvent.submitOtp(),
+                                  )
+                                : null,
                           ),
-                          const SizedBox(height: DesignSpacingTokens.lg),
+                          const SizedBox(height: KezinSpacing.spacing24),
                         ],
                       ),
                     ),
                     Positioned(
-                      top: DesignSpacingTokens.lg,
-                      left: DesignSpacingTokens.md,
+                      top: KezinSpacing.spacing24,
+                      left: KezinSpacing.spacing16,
                       child: Row(
                         children: [
                           BackButton(
-                            color: context.designColors.onSurface,
+                            color: context.kezinColors.onSurface,
                             onPressed: () async {
                               context.read<AuthBloc>().add(
                                 const AuthEvent.backToEmail(),
@@ -107,7 +110,7 @@ class _AdminOtpScreenState extends State<AdminOtpScreen>
                           ),
                           Text(
                             context.l10n.authTitle,
-                            style: context.designTextTheme.headlineMedium,
+                            style: context.kezinText.headlineMedium,
                           ),
                         ],
                       ),

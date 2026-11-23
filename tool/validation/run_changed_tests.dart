@@ -42,11 +42,13 @@ Future<void> main(List<String> arguments) async {
         workingDirectory: packageDirectory.path,
       );
     } else {
-      await _run(
-        'dart',
-        const ['pub', 'get'],
-        workingDirectory: packageDirectory.path,
-      );
+      if (packagePath != rootTestPackage) {
+        await _run(
+          'dart',
+          const ['pub', 'get'],
+          workingDirectory: packageDirectory.path,
+        );
+      }
       await _run(
         'dart',
         const ['test'],
@@ -58,28 +60,48 @@ Future<void> main(List<String> arguments) async {
   stdout.writeln('\nAll changed-package tests passed.');
 }
 
+/// The workspace root itself, returned when `tool/**` or `test/**`
+/// changes (its tests live in the root `test/`).
+const rootTestPackage = '.';
+
+/// Changes in these packages also run the Widgetbook tests, which hold the
+/// catalogue coverage test of their public widgets.
+const _catalogueSources = {'modules/design_system', 'modules/shared'};
+const _cataloguePackage = 'apps/widgetbook';
+
 List<String> testPackagePathsForChangedFiles(
   Directory repositoryRoot,
   Iterable<String> changedFiles,
 ) {
   final packagePaths = <String>{};
 
+  bool hasTests(String packagePath) {
+    final packageDirectory = Directory.fromUri(
+      repositoryRoot.uri.resolve('$packagePath/'),
+    );
+    return File.fromUri(
+          packageDirectory.uri.resolve('pubspec.yaml'),
+        ).existsSync() &&
+        Directory.fromUri(packageDirectory.uri.resolve('test/')).existsSync();
+  }
+
   for (final changedFile in changedFiles) {
     final segments = changedFile.replaceAll(r'\', '/').split('/');
+    if (segments.length >= 2 &&
+        const {'tool', 'test'}.contains(segments.first)) {
+      if (hasTests(rootTestPackage)) packagePaths.add(rootTestPackage);
+      continue;
+    }
     if (segments.length < 3 ||
         !const {'apps', 'modules', 'packages'}.contains(segments.first)) {
       continue;
     }
 
     final packagePath = '${segments[0]}/${segments[1]}';
-    final packageDirectory = Directory.fromUri(
-      repositoryRoot.uri.resolve('$packagePath/'),
-    );
-    if (File.fromUri(
-          packageDirectory.uri.resolve('pubspec.yaml'),
-        ).existsSync() &&
-        Directory.fromUri(packageDirectory.uri.resolve('test/')).existsSync()) {
-      packagePaths.add(packagePath);
+    if (hasTests(packagePath)) packagePaths.add(packagePath);
+    if (_catalogueSources.contains(packagePath) &&
+        hasTests(_cataloguePackage)) {
+      packagePaths.add(_cataloguePackage);
     }
   }
 

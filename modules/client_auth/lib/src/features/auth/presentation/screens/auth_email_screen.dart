@@ -4,8 +4,8 @@ import 'package:client_auth/src/common/presentation/extensions/client_auth_conte
 import 'package:client_auth/src/features/auth/presentation/blocs/auth/auth_bloc.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 @RoutePage()
@@ -68,25 +68,27 @@ class _AuthEmailScreenState extends State<AuthEmailScreen>
         return Scaffold(
           appBar: AppBar(title: Text(l10n.authTitle)),
           body: Padding(
-            padding: const EdgeInsets.all(DesignSpacingTokens.md),
+            padding: const EdgeInsets.all(KezinSpacing.spacing16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                BaseInputField(
+                KezinTextField(
                   label: l10n.authEmailLabel,
-                  style: context.designTextTheme.bodyMedium,
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
                   errorText: state.emailField.error,
                 ),
-                const SizedBox(height: DesignSpacingTokens.md),
-                BaseButton.primary(
+                const SizedBox(height: KezinSpacing.spacing16),
+                KezinButton(
                   label: l10n.authSubmitEmail,
                   loading: state.status.isLoading,
-                  disabled: !canSubmit,
-                  onPressed: () {
-                    context.read<AuthBloc>().add(const AuthEvent.submitEmail());
-                  },
+                  onPressed: canSubmit
+                      ? () {
+                          context.read<AuthBloc>().add(
+                            const AuthEvent.submitEmail(),
+                          );
+                        }
+                      : null,
                 ),
               ],
             ),

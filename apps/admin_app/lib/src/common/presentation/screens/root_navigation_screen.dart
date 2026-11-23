@@ -5,8 +5,8 @@ import 'package:admin_profile/admin_profile.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 @RoutePage()
@@ -19,7 +19,11 @@ class RootNavigationScreen extends StatelessWidget {
         !previous.accessDenied && current.accessDenied,
     listener: (context, state) {
       if (state.accessDenied) {
-        BaseSnackbar.error(context, message: context.l10n.adminAccessRequired);
+        KezinSnackbar.show(
+          context,
+          message: context.l10n.adminAccessRequired,
+          tone: KezinSnackbarTone.error,
+        );
         context.read<UserBloc>().add(
           const UserEvent.accessDeniedAcknowledged(),
         );
@@ -35,19 +39,21 @@ class RootNavigationScreen extends StatelessWidget {
         if (state.user == null)
           if (state.status case ErrorStateStatus(:final failure))
             Positioned.fill(
-              child: BaseRetryErrorView(
+              child: KezinAnswerPage(
+                status: failure is NoConnectionFailure
+                    ? KezinAnswerPageStatus.offline
+                    : KezinAnswerPageStatus.error,
                 title: context.l10n.sessionLoadFailureTitle,
-                message: failure.messageTextOrDefault(context),
-                retryLabel: context.l10n.retry,
-                onRetry: () =>
+                description: failure.messageTextOrDefault(context),
+                primaryActionLabel: context.l10n.retry,
+                onPrimaryAction: () =>
                     context.read<UserBloc>().add(const UserEvent.refreshUser()),
-                icon: const Icon(Icons.cloud_off_outlined, size: 48),
               ),
             ),
         if (state.status.isSuccess && state.user == null)
           const Positioned(
-            top: DesignSpacingTokens.lg,
-            right: DesignSpacingTokens.lg,
+            top: KezinSpacing.spacing24,
+            right: KezinSpacing.spacing24,
             child: AuthPreferencesToggles(),
           ),
       ],
