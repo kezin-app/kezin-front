@@ -52,8 +52,8 @@ of the right panel. It renders the use case under `KezinTheme.light()` or
 - Icons are `KezinIcon(KezinIcons.x)`; no Material `Icons.*`.
 - Read theme values through `context.kezin*` and the static Kezin token
   classes; no hex, `Colors.`, `Theme.of(` or `fromSeed`. Check with
-  `dart run modules/design_system/tool/check_design_tokens.dart apps/widgetbook/lib`
-  from the repository root.
+  `dart run tool/validation/check_design_tokens.dart --root apps/widgetbook`
+  from the repository root (no `--root` scans the whole workspace).
 - `widgetbook` imports `package:flutter/material.dart`, whose `ThemeData` is
   a different type from the `material_ui` one. Keep `Widgetbook(appBuilder:)`
   with a `material_ui` `MaterialApp` and the generic `ThemeAddon<ThemeData>`;

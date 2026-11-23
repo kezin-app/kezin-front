@@ -38,7 +38,7 @@ class _TestApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp(
     locale: const Locale('ru'),
-    theme: DesignTheme.light(),
+    theme: KezinTheme.light(),
     localizationsDelegates: const [
       ...GlobalMaterialLocalizations.delegates,
       ClientProfileLocalizations.delegate,

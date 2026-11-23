@@ -60,7 +60,7 @@ class _AdminOtpScreenState extends State<AdminOtpScreen>
                 child: Stack(
                   children: [
                     Padding(
-                      padding: const EdgeInsets.all(DesignSpacingTokens.lg),
+                      padding: const EdgeInsets.all(KezinSpacing.spacing24),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -80,7 +80,7 @@ class _AdminOtpScreenState extends State<AdminOtpScreen>
                               }
                             },
                           ),
-                          const SizedBox(height: DesignSpacingTokens.md),
+                          const SizedBox(height: KezinSpacing.spacing16),
                           KezinButton(
                             label: context.l10n.authSubmitOtp,
                             loading: state.status.isLoading,
@@ -90,17 +90,17 @@ class _AdminOtpScreenState extends State<AdminOtpScreen>
                                   )
                                 : null,
                           ),
-                          const SizedBox(height: DesignSpacingTokens.lg),
+                          const SizedBox(height: KezinSpacing.spacing24),
                         ],
                       ),
                     ),
                     Positioned(
-                      top: DesignSpacingTokens.lg,
-                      left: DesignSpacingTokens.md,
+                      top: KezinSpacing.spacing24,
+                      left: KezinSpacing.spacing16,
                       child: Row(
                         children: [
                           BackButton(
-                            color: context.designColors.onSurface,
+                            color: context.kezinColors.onSurface,
                             onPressed: () async {
                               context.read<AuthBloc>().add(
                                 const AuthEvent.backToEmail(),
@@ -110,7 +110,7 @@ class _AdminOtpScreenState extends State<AdminOtpScreen>
                           ),
                           Text(
                             context.l10n.authTitle,
-                            style: context.designTextTheme.headlineMedium,
+                            style: context.kezinText.headlineMedium,
                           ),
                         ],
                       ),

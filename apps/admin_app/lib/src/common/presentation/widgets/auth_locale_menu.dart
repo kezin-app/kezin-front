@@ -23,10 +23,8 @@ class AuthLocaleMenu extends StatelessWidget {
       enabled: !state.status.isLoading,
       tooltip: context.l10n.language,
       position: PopupMenuPosition.under,
-      offset: const Offset(0, DesignSpacingTokens.xs),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(DesignRadiusTokens.md),
-      ),
+      offset: const Offset(0, KezinSpacing.spacing8),
+      shape: KezinShape.shapeMedium,
       onSelected: context.read<LocaleBloc>().setLocale,
       itemBuilder: (context) => languages
           .map(
@@ -38,9 +36,9 @@ class AuthLocaleMenu extends StatelessWidget {
                   children: [
                     Expanded(child: Text(language.name)),
                     if (languageCode == language.code)
-                      Icon(
-                        Icons.check_rounded,
-                        color: context.designColors.primary,
+                      KezinIcon(
+                        KezinIcons.check,
+                        color: context.kezinColors.primary,
                       ),
                   ],
                 ),
@@ -52,8 +50,8 @@ class AuthLocaleMenu extends StatelessWidget {
         opacity: state.status.isLoading ? 0.5 : 1,
         child: Padding(
           padding: const EdgeInsets.symmetric(
-            horizontal: DesignSpacingTokens.sm,
-            vertical: DesignSpacingTokens.xs,
+            horizontal: KezinSpacing.spacing12,
+            vertical: KezinSpacing.spacing8,
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -61,9 +59,9 @@ class AuthLocaleMenu extends StatelessWidget {
               Icon(
                 Icons.language_rounded,
                 size: 20,
-                color: context.designColors.primary,
+                color: context.kezinColors.primary,
               ),
-              const SizedBox(width: DesignSpacingTokens.xs),
+              const SizedBox(width: KezinSpacing.spacing8),
               Text(
                 languages
                     .firstWhere(
@@ -71,10 +69,10 @@ class AuthLocaleMenu extends StatelessWidget {
                       orElse: () => languages.first,
                     )
                     .name,
-                style: context.designTextTheme.labelLarge,
+                style: context.kezinText.labelLarge,
               ),
-              const SizedBox(width: DesignSpacingTokens.xxs),
-              const Icon(Icons.keyboard_arrow_down_rounded, size: 20),
+              const SizedBox(width: KezinSpacing.spacing4),
+              const KezinIcon(KezinIcons.expandMore, size: 20),
             ],
           ),
         ),

@@ -26,6 +26,8 @@ void main() {
     'Breadcrumbs': KezinBreadcrumbs,
     'Stepper': KezinStepper,
     'StepIndicator': KezinStepIndicator,
+    'NavigationTab': KezinNavigationTab,
+    'CreateDestination': KezinCreateDestination,
   };
 
   List<WidgetbookComponent> components() => [
@@ -55,6 +57,8 @@ void main() {
     expect(useCases['Breadcrumbs'], ['Full', 'Collapsed']);
     expect(useCases['Stepper'], NavigationFolder.stepperVariants.keys);
     expect(useCases['StepIndicator'], ['1', '2', '3']);
+    expect(useCases['NavigationTab'], ['Unselected', 'Selected']);
+    expect(useCases['CreateDestination'], ['Default']);
   });
 
   final variants = <String, void Function(WidgetTester, String)>{
@@ -97,6 +101,18 @@ void main() {
         current,
         reason: reason,
       ),
+    for (final MapEntry(key: name, value: selected)
+        in NavigationFolder.navigationTabVariants.entries)
+      'NavigationTab/$name': (tester, reason) => expect(
+        first<KezinNavigationTab>(tester).selected,
+        selected,
+        reason: reason,
+      ),
+    'CreateDestination/Default': (tester, reason) => expect(
+      first<KezinCreateDestination>(tester).label,
+      NavigationFolder.createLabel,
+      reason: reason,
+    ),
   };
 
   testWidgets('every use case renders its component in a stage', (
@@ -142,5 +158,51 @@ void main() {
     await tester.tap(find.text(NavigationFolder.itemLabel));
     await tester.pump();
     expect(first<KezinNavigationItem>(tester).selected, isTrue);
+    await tester.pumpWidget(const SizedBox.shrink());
+
+    await pumpCatalogue(
+      tester,
+      '/?path=${path('NavigationTab', 'Unselected')}',
+    );
+    await tester.tap(find.text(NavigationFolder.itemLabel));
+    await tester.pump();
+    expect(first<KezinNavigationTab>(tester).selected, isTrue);
+  });
+
+  testWidgets('navigation tab shows the badge and can be disabled', (
+    tester,
+  ) async {
+    final route = path('NavigationTab', 'Selected');
+    await pumpCatalogue(tester, '/?path=$route&knobs={Show%20Badge:true}');
+    expect(first<KezinNavigationTab>(tester).badge, isNotNull);
+    expect(
+      find.descendant(
+        of: find.byType(KezinNavigationTab),
+        matching: find.byType(KezinBadge),
+      ),
+      findsOneWidget,
+    );
+    await tester.pumpWidget(const SizedBox.shrink());
+
+    await pumpCatalogue(tester, '/?path=$route&knobs={Enabled:false}');
+    expect(first<KezinNavigationTab>(tester).badge, isNull);
+    expect(first<KezinNavigationTab>(tester).onPressed, isNull);
+    await tester.tap(find.text(NavigationFolder.itemLabel));
+    await tester.pump();
+    expect(first<KezinNavigationTab>(tester).selected, isTrue);
+  });
+
+  testWidgets('create destination falls back to the default label', (
+    tester,
+  ) async {
+    await pumpCatalogue(
+      tester,
+      '/?path=${path('CreateDestination', 'Default')}&knobs={Label:}',
+    );
+    expect(tester.takeException(), isNull);
+    expect(
+      first<KezinCreateDestination>(tester).label,
+      NavigationFolder.createLabel,
+    );
   });
 }

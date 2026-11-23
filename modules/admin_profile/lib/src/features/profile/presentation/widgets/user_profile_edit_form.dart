@@ -75,8 +75,8 @@ class UserProfileEditForm extends StatelessWidget {
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: const EdgeInsets.only(
-                      top: DesignSpacingTokens.xl,
-                      bottom: DesignSpacingTokens.lg,
+                      top: KezinSpacing.spacing32,
+                      bottom: KezinSpacing.spacing24,
                     ),
                     child: Center(
                       child: KezinAvatar(
@@ -101,7 +101,7 @@ class UserProfileEditForm extends StatelessWidget {
                 ),
                 SliverPadding(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: DesignSpacingTokens.md,
+                    horizontal: KezinSpacing.spacing16,
                   ),
                   sliver: SliverList(
                     delegate: SliverChildListDelegate([
@@ -110,7 +110,7 @@ class UserProfileEditForm extends StatelessWidget {
                         errorText: fullName.error,
                         onChanged: onFullNameChanged,
                       ),
-                      const SizedBox(height: DesignSpacingTokens.md),
+                      const SizedBox(height: KezinSpacing.spacing16),
                       Builder(
                         builder: (fieldContext) => KezinPhoneField(
                           label: l10n.profileEditPhoneNumberLabel,
@@ -152,7 +152,7 @@ class UserProfileEditForm extends StatelessWidget {
                           ],
                         ),
                       if (onRemoveAccountPressed != null) ...[
-                        const SizedBox(height: DesignSpacingTokens.xl),
+                        const SizedBox(height: KezinSpacing.spacing32),
                         KezinButton(
                           type: KezinButtonType.outlined,
                           tone: KezinActionTone.destructive,
@@ -171,9 +171,9 @@ class UserProfileEditForm extends StatelessWidget {
           ),
         ),
         Positioned(
-          left: DesignSpacingTokens.md,
-          right: DesignSpacingTokens.md,
-          bottom: DesignSpacingTokens.md,
+          left: KezinSpacing.spacing16,
+          right: KezinSpacing.spacing16,
+          bottom: KezinSpacing.spacing16,
           child: KezinButton(
             onPressed: canSaveChanges ? onSavePressed : null,
             loading: saveStatus.isLoading,

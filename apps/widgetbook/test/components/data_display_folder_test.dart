@@ -40,6 +40,9 @@ void main() {
     'AccordionList': KezinAccordionList,
   };
 
+  /// Use cases that show another widget than their family's.
+  const useCaseTypes = {'ListGroup/Sliver': KezinSliverListGroup};
+
   List<WidgetbookComponent> components() => [
     ...?DataDisplayFolder.folder().children?.cast<WidgetbookComponent>(),
   ];
@@ -73,7 +76,7 @@ void main() {
       'None',
     ]);
     expect(useCases['ListAction'], ['Primary', 'Destructive']);
-    expect(useCases['ListGroup'], ['Default']);
+    expect(useCases['ListGroup'], ['Default', 'Sliver']);
     expect(useCases['ListView'], ['Default']);
     expect(useCases['ListFooter'], ['Load More', 'Loading', 'Error', 'End']);
     expect(useCases['Image'], ['Loaded', 'Loading', 'Error', 'Empty']);
@@ -199,7 +202,11 @@ void main() {
 
         expect(tester.takeException(), isNull, reason: path);
         expect(
-          find.byType(families[component.name] ?? Never),
+          find.byType(
+            useCaseTypes['${component.name}/${useCase.name}'] ??
+                families[component.name] ??
+                Never,
+          ),
           findsWidgets,
           reason: path,
         );
@@ -213,6 +220,35 @@ void main() {
         await tester.pumpWidget(const SizedBox.shrink());
       }
     }
+  });
+
+  testWidgets('ListGroup/Sliver renders its rows, header and footer', (
+    tester,
+  ) async {
+    const route = '/?path=components/data-display/listgroup/sliver';
+    await pumpCatalogue(tester, route);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(KezinSettingsRow), findsNWidgets(4));
+    for (final (title, _) in DataDisplayKnobs.rows.take(4)) {
+      expect(find.text(title), findsOneWidget);
+    }
+    expect(find.text(DataDisplayKnobs.groupHeader), findsNothing);
+    expect(find.text(DataDisplayKnobs.groupFooter), findsNothing);
+    await tester.pumpWidget(const SizedBox.shrink());
+
+    await pumpCatalogue(
+      tester,
+      '$route&knobs={Show%20header:true,Show%20footer:true,Rows:2}',
+    );
+    final group = tester.widget<KezinSliverListGroup>(
+      find.byType(KezinSliverListGroup),
+    );
+    expect(group.header, DataDisplayKnobs.groupHeader);
+    expect(group.footer, DataDisplayKnobs.groupFooter);
+    expect(group.itemCount, 2);
+    expect(find.text(DataDisplayKnobs.groupHeader), findsOneWidget);
+    expect(find.text(DataDisplayKnobs.groupFooter), findsOneWidget);
+    expect(find.byType(KezinSettingsRow), findsNWidgets(2));
   });
 
   testWidgets('Image/Error shows the error icon once the image fails', (

@@ -31,8 +31,8 @@ class UsersActiveFiltersBar extends StatelessWidget {
     }
     final l10n = context.l10n;
     return Wrap(
-      spacing: DesignSpacingTokens.xs,
-      runSpacing: DesignSpacingTokens.xs,
+      spacing: KezinSpacing.spacing8,
+      runSpacing: KezinSpacing.spacing8,
       children: [
         if (query.status case final UserStatus status)
           KezinInputChip(

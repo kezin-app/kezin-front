@@ -14,25 +14,25 @@ class UserBlockedScreen extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(DesignSpacingTokens.md),
+          padding: const EdgeInsets.all(KezinSpacing.spacing16),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Icon(Icons.block, size: 56, color: context.designColors.error),
-              const SizedBox(height: DesignSpacingTokens.lg),
+              Icon(Icons.block, size: 56, color: context.kezinColors.error),
+              const SizedBox(height: KezinSpacing.spacing24),
               Text(
                 context.l10n.userBlockedTitle,
                 textAlign: TextAlign.center,
-                style: context.designTextTheme.headlineSmall,
+                style: context.kezinText.headlineSmall,
               ),
-              const SizedBox(height: DesignSpacingTokens.sm),
+              const SizedBox(height: KezinSpacing.spacing12),
               Text(
                 context.l10n.userBlockedMessage,
                 textAlign: TextAlign.center,
-                style: context.designTextTheme.bodyMedium,
+                style: context.kezinText.bodyMedium,
               ),
-              const SizedBox(height: DesignSpacingTokens.xl),
+              const SizedBox(height: KezinSpacing.spacing32),
               KezinButton(
                 onPressed: () => context.read<CoreNavigationBloc>().add(
                   const CoreNavigationEvent.loggedOut(),

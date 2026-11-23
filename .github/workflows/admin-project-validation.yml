@@ -153,6 +153,12 @@ jobs:
             --root modules/design_system \
             --root modules/shared
 
+      - name: Check Admin design tokens
+        # Scans apps/admin_app and every workspace package it depends on.
+        run: |
+          dart run tool/validation/check_design_tokens.dart \
+            --dependencies-of apps/admin_app
+
   unit-tests:
     name: Admin Unit Tests
     needs: [dependencies]

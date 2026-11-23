@@ -34,16 +34,16 @@ class AuthPreferencesToggles extends StatelessWidget
       ),
     ],
     child: Material(
-      color: context.designColors.surfaceContainerLow,
+      color: context.kezinColors.surfaceContainerLow,
       elevation: 4,
-      shadowColor: context.designColors.shadow.withValues(alpha: 0.08),
+      shadowColor: context.kezinColors.shadow.withValues(alpha: 0.08),
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
-        side: BorderSide(color: context.designColors.outlineVariant),
-        borderRadius: BorderRadius.circular(DesignRadiusTokens.lg),
+        side: BorderSide(color: context.kezinColors.outlineVariant),
+        borderRadius: KezinShape.radiusLarge,
       ),
       child: const Padding(
-        padding: EdgeInsets.all(DesignSpacingTokens.xxs),
+        padding: EdgeInsets.all(KezinSpacing.spacing4),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [AuthThemeToggle(), AuthLocaleMenu()],

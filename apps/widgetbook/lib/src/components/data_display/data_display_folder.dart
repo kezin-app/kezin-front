@@ -436,6 +436,37 @@ abstract final class DataDisplayFolder {
           );
         },
       ),
+      // The lazy form of the same Figma group, for long lists inside a
+      // `CustomScrollView`.
+      WidgetbookUseCase(
+        name: 'Sliver',
+        builder: (context) {
+          final count = DataDisplayKnobs.rowCount(context);
+          // Widgetbook knob name. hardcoded-ui-text: allow
+          final header = DataDisplayKnobs.flag(context, 'Show header');
+          // Widgetbook knob name. hardcoded-ui-text: allow
+          final footer = DataDisplayKnobs.flag(context, 'Show footer');
+          final rows = DataDisplayKnobs.rows.take(count).toList();
+          return ActionStage(
+            width: ActionKnobs.width(context),
+            child: CustomScrollView(
+              shrinkWrap: true,
+              slivers: [
+                KezinSliverListGroup(
+                  header: header ? DataDisplayKnobs.groupHeader : null,
+                  footer: footer ? DataDisplayKnobs.groupFooter : null,
+                  itemCount: rows.length,
+                  itemBuilder: (context, index) => KezinSettingsRow(
+                    title: rows[index].$1,
+                    leadingIcon: rows[index].$2,
+                    onTap: () {},
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
     ],
   );
 

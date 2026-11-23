@@ -70,6 +70,8 @@ validation paths required to complete the request.
 - `flutter test modules/core`: test one package; replace the path as needed.
 - `dart run tool/validation/check_hardcoded_ui_strings.dart`: reject
   user-facing literals.
+- `dart run tool/validation/check_design_tokens.dart`: reject colour
+  literals and theme lookups outside the design system tokens and theme.
 - `cd <package> && dart run build_runner build --delete-conflicting-outputs`:
   regenerate package code.
 - `cd <package> && flutter gen-l10n`: regenerate package-local localization.
@@ -96,8 +98,21 @@ only with `KezinTheme.light()` and `KezinTheme.dark()`. Outside
 `modules/design_system/lib/src/{tokens,theme}` do not write `Color(0x…)`,
 `Colors.*`, `Theme.of(context)`, `ColorScheme.fromSeed`, or literal visual
 values; a role that is missing is added to Figma and to the tokens first.
-`cd modules/design_system && dart run tool/check_design_tokens.dart` enforces
-this inside the design system.
+`dart run tool/validation/check_design_tokens.dart` (from the workspace;
+`--root <package>` or `--dependencies-of <package>` narrows it) scans the
+`lib/` of every workspace package, outside comments, for: `Color(` with a
+literal argument (hex or decimal) and `Color.from…(` (allowed only in
+`modules/design_system/lib/src/tokens/`), `Colors.` (only in its
+`src/tokens/` and `src/theme/`), `Theme.of(` and `Theme.maybeOf(` (only in
+its `src/theme/` and `src/extensions/build_context_kezin_x.dart`),
+`fromSeed` and the retired names `DesignSpacingTokens`,
+`DesignRadiusTokens`, `designColors`, `designTextTheme` (nowhere). It skips
+`lib/gen/` (assets, fonts, gen-l10n output) and `*.g.dart`, `*.gr.dart`,
+`*.gen.dart`, `*.freezed.dart`, `*.config.dart`, `*.mocks.dart`. A
+deliberate exception carries `// design-tokens: allow` and a reason, on the
+line or on a comment line just above it. Other literal values are a review
+rule, not checked by the tool. There is no `Icons.` rule yet: ten Material
+icons stay until Figma provides their glyphs (story 16, decision I2).
 Icons come only from the design system: `KezinIcon(KezinIcons.arrowBack)`,
 one `KezinIcons` value per Figma `Shared/Icon/*` component. The glyph takes
 its color and size from the parent `IconTheme` (or the `color` / `size`

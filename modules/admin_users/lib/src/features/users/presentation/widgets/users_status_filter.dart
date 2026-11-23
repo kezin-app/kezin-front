@@ -21,7 +21,7 @@ class UsersStatusFilter extends StatelessWidget {
     final l10n = context.l10n;
     final selectedLabel =
         value?.localizedName(l10n) ?? l10n.usersStatusFilterAll;
-    final colorScheme = context.designColors;
+    final colorScheme = context.kezinColors;
     final borderColor = !enabled
         ? colorScheme.outlineVariant
         : value == null
@@ -35,16 +35,16 @@ class UsersStatusFilter extends StatelessWidget {
     final backgroundColor = !enabled || value == null
         ? colorScheme.surface
         : colorScheme.primaryContainer.withValues(alpha: 0.24);
-    final borderRadius = BorderRadius.circular(DesignRadiusTokens.md);
+    const borderRadius = KezinShape.radiusMedium;
 
     return PopupMenuButton<UserStatus?>(
       enabled: enabled,
       tooltip: l10n.usersStatusFilterLabel,
-      offset: const Offset(0, DesignSpacingTokens.xs),
+      offset: const Offset(0, KezinSpacing.spacing8),
       initialValue: value,
       onSelected: onChanged,
       borderRadius: borderRadius,
-      shape: RoundedRectangleBorder(borderRadius: borderRadius),
+      shape: KezinShape.shapeMedium,
       itemBuilder: (context) => [
         PopupMenuItem<UserStatus?>(
           child: Text(l10n.usersStatusFilterAll),
@@ -61,7 +61,7 @@ class UsersStatusFilter extends StatelessWidget {
         child: Container(
           height: 40,
           padding: const EdgeInsets.symmetric(
-            horizontal: DesignSpacingTokens.sm,
+            horizontal: KezinSpacing.spacing12,
           ),
           decoration: BoxDecoration(
             color: backgroundColor,
@@ -70,21 +70,25 @@ class UsersStatusFilter extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Icon(Icons.filter_list, size: 18, color: foregroundColor),
-              const SizedBox(width: DesignSpacingTokens.xs),
+              KezinIcon(KezinIcons.filter, size: 18, color: foregroundColor),
+              const SizedBox(width: KezinSpacing.spacing8),
               Expanded(
                 child: Text(
                   selectedLabel,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: context.designTextTheme.bodyMedium?.copyWith(
+                  style: context.kezinText.bodyMedium?.copyWith(
                     color: foregroundColor,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
               ),
-              const SizedBox(width: DesignSpacingTokens.xs),
-              Icon(Icons.expand_more, size: 18, color: foregroundColor),
+              const SizedBox(width: KezinSpacing.spacing8),
+              KezinIcon(
+                KezinIcons.expandMore,
+                size: 18,
+                color: foregroundColor,
+              ),
             ],
           ),
         ),

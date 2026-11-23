@@ -13,13 +13,18 @@ import 'package:widgetbook/widgetbook.dart';
 abstract final class NavigationFolder {
   static const String name = 'Navigation';
 
-  /// Families in the order of `component-catalog.md`.
+  /// Families in the order of `component-catalog.md`, then the two
+  /// navigation parts the shells are built from: the section link of
+  /// `Product/Desktop/Header` and the ⊕ of
+  /// `Product/Mobile/BottomNavigation`.
   static const List<String> families = [
     'Tabs',
     'NavigationItem',
     'Breadcrumbs',
     'Stepper',
     'StepIndicator',
+    'NavigationTab',
+    'CreateDestination',
   ];
 
   static const List<String> tabLabels = [
@@ -41,6 +46,13 @@ abstract final class NavigationFolder {
     'Шаг 5',
   ];
   static const String badgeLabel = 'Есть новое';
+  static const String createLabel = 'Создать встречу';
+
+  /// `Selection` of the section link (`Shared/Tabs/Item`, Primary).
+  static const Map<String, bool> navigationTabVariants = {
+    'Unselected': false,
+    'Selected': true,
+  };
 
   /// Figma `Appearance` × `Layout` of `Shared/Tabs`.
   static const Map<String, (KezinTabsAppearance, KezinTabsLayout)>
@@ -103,6 +115,8 @@ abstract final class NavigationFolder {
       _breadcrumbs(),
       _stepper(),
       _stepIndicator(),
+      _navigationTab(),
+      _createDestination(),
     ],
   );
 
@@ -293,6 +307,60 @@ abstract final class NavigationFolder {
             ),
           ),
         ),
+    ],
+  );
+
+  static WidgetbookComponent _navigationTab() => WidgetbookComponent(
+    name: 'NavigationTab',
+    useCases: [
+      for (final MapEntry(key: variant, value: selected)
+          in navigationTabVariants.entries)
+        WidgetbookUseCase(
+          name: variant,
+          builder: (context) {
+            final enabled = ActionKnobs.enabled(context);
+            final badge = _badge(context);
+            return ActionStage(
+              width: ActionKnobs.width(context),
+              child: SelectionValueHost<bool>(
+                initialValue: selected,
+                builder: (context, value, onChanged) => KezinNavigationTab(
+                  label: itemLabel,
+                  selected: value,
+                  badge: badge ? const KezinBadge.count(3) : null,
+                  onPressed: enabled ? () => onChanged(!value) : null,
+                ),
+              ),
+            );
+          },
+        ),
+    ],
+  );
+
+  static WidgetbookComponent _createDestination() => WidgetbookComponent(
+    name: 'CreateDestination',
+    useCases: [
+      WidgetbookUseCase(
+        name: 'Default',
+        builder: (context) {
+          final label = context.knobs.string(
+            // Widgetbook knob name. hardcoded-ui-text: allow
+            label: 'Label',
+            initialValue: createLabel,
+          );
+          return ActionStage(
+            width: ActionKnobs.width(context),
+            child: SizedBox(
+              width: KezinSize.bottomNavigationCreateSlot,
+              child: KezinCreateDestination(
+                // The component asserts a non-empty label.
+                label: label.trim().isEmpty ? createLabel : label,
+                onPressed: () {},
+              ),
+            ),
+          );
+        },
+      ),
     ],
   );
 }

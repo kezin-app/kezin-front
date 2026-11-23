@@ -70,16 +70,16 @@ class _AdminSignInScreenState extends State<AdminSignInScreen>
               width: 400,
               child: Card(
                 child: Padding(
-                  padding: const EdgeInsets.all(DesignSpacingTokens.lg),
+                  padding: const EdgeInsets.all(KezinSpacing.spacing24),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
                         context.l10n.authTitle,
-                        style: context.designTextTheme.headlineMedium,
+                        style: context.kezinText.headlineMedium,
                       ),
-                      const SizedBox(height: DesignSpacingTokens.lg),
+                      const SizedBox(height: KezinSpacing.spacing24),
                       KezinTextField(
                         label: context.l10n.authEmailLabel,
                         autofocus: true,
@@ -96,7 +96,7 @@ class _AdminSignInScreenState extends State<AdminSignInScreen>
                         },
                         errorText: state.emailField.error,
                       ),
-                      const SizedBox(height: DesignSpacingTokens.md),
+                      const SizedBox(height: KezinSpacing.spacing16),
                       KezinButton(
                         label: context.l10n.authSubmitEmail,
                         loading: state.status.isLoading,
@@ -106,7 +106,7 @@ class _AdminSignInScreenState extends State<AdminSignInScreen>
                               )
                             : null,
                       ),
-                      const SizedBox(height: DesignSpacingTokens.lg),
+                      const SizedBox(height: KezinSpacing.spacing24),
                     ],
                   ),
                 ),

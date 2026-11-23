@@ -22,7 +22,7 @@ class UsersFiltersMenuButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final active = query.hasFilters;
-    final colorScheme = context.designColors;
+    final colorScheme = context.kezinColors;
     final borderColor = !enabled
         ? colorScheme.outlineVariant
         : active
@@ -36,7 +36,7 @@ class UsersFiltersMenuButton extends StatelessWidget {
     final backgroundColor = !enabled || !active
         ? colorScheme.surface
         : colorScheme.primaryContainer.withValues(alpha: 0.24);
-    final borderRadius = BorderRadius.circular(DesignRadiusTokens.md);
+    const borderRadius = KezinShape.radiusMedium;
 
     return InkWell(
       borderRadius: borderRadius,
@@ -44,7 +44,7 @@ class UsersFiltersMenuButton extends StatelessWidget {
       child: Container(
         width: 172,
         height: 40,
-        padding: const EdgeInsets.symmetric(horizontal: DesignSpacingTokens.sm),
+        padding: const EdgeInsets.symmetric(horizontal: KezinSpacing.spacing12),
         decoration: BoxDecoration(
           color: backgroundColor,
           borderRadius: borderRadius,
@@ -52,20 +52,20 @@ class UsersFiltersMenuButton extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Icon(Icons.filter_list, size: 18, color: foregroundColor),
-            const SizedBox(width: DesignSpacingTokens.xs),
+            KezinIcon(KezinIcons.filter, size: 18, color: foregroundColor),
+            const SizedBox(width: KezinSpacing.spacing8),
             Expanded(
               child: Text(
                 l10n.usersFiltersLabel,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: context.designTextTheme.bodyMedium?.copyWith(
+                style: context.kezinText.bodyMedium?.copyWith(
                   color: foregroundColor,
                   fontWeight: FontWeight.w600,
                 ),
               ),
             ),
-            const SizedBox(width: DesignSpacingTokens.xs),
+            const SizedBox(width: KezinSpacing.spacing8),
             Icon(Icons.tune, size: 18, color: foregroundColor),
           ],
         ),
@@ -99,11 +99,11 @@ class UsersFiltersMenuButton extends StatelessWidget {
                   alignment: Alignment.centerRight,
                   child: TextButton.icon(
                     onPressed: () => setState(draft.clear),
-                    icon: const Icon(Icons.close),
+                    icon: const KezinIcon(KezinIcons.close),
                     label: Text(l10n.usersFiltersClearAll),
                   ),
                 ),
-                const SizedBox(height: DesignSpacingTokens.sm),
+                const SizedBox(height: KezinSpacing.spacing12),
                 _FilterDropdown<UserStatus>(
                   label: l10n.usersStatusFilterLabel,
                   value: draft.status,
@@ -118,7 +118,7 @@ class UsersFiltersMenuButton extends StatelessWidget {
                       .toList(),
                   onChanged: (status) => setState(() => draft.status = status),
                 ),
-                const SizedBox(height: DesignSpacingTokens.md),
+                const SizedBox(height: KezinSpacing.spacing16),
                 _FilterDropdown<UserRole>(
                   label: l10n.usersRoleFilterLabel,
                   value: draft.role,
@@ -133,7 +133,7 @@ class UsersFiltersMenuButton extends StatelessWidget {
                       .toList(),
                   onChanged: (role) => setState(() => draft.role = role),
                 ),
-                const SizedBox(height: DesignSpacingTokens.md),
+                const SizedBox(height: KezinSpacing.spacing16),
                 Row(
                   children: [
                     Expanded(
@@ -149,7 +149,7 @@ class UsersFiltersMenuButton extends StatelessWidget {
                             setState(() => draft.isVerified = value),
                       ),
                     ),
-                    const SizedBox(width: DesignSpacingTokens.md),
+                    const SizedBox(width: KezinSpacing.spacing16),
                     Expanded(
                       child: _FilterDropdown<bool>(
                         label: l10n.usersProfileCompletedFilterLabel,
@@ -165,7 +165,7 @@ class UsersFiltersMenuButton extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: DesignSpacingTokens.md),
+                const SizedBox(height: KezinSpacing.spacing16),
                 UsersCreatedAtFilter(
                   from: draft.createdAtFrom,
                   to: draft.createdAtTo,

@@ -52,8 +52,8 @@ class RootNavigationScreen extends StatelessWidget {
             ),
         if (state.status.isSuccess && state.user == null)
           const Positioned(
-            top: DesignSpacingTokens.lg,
-            right: DesignSpacingTokens.lg,
+            top: KezinSpacing.spacing24,
+            right: KezinSpacing.spacing24,
             child: AuthPreferencesToggles(),
           ),
       ],

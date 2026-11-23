@@ -88,17 +88,17 @@ class UserProfileEditForm extends StatelessWidget {
             slivers: [
               SliverPadding(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: DesignSpacingTokens.md,
+                  horizontal: KezinSpacing.spacing16,
                 ),
                 sliver: SliverList(
                   delegate: SliverChildListDelegate([
-                    const SizedBox(height: DesignSpacingTokens.xl),
+                    const SizedBox(height: KezinSpacing.spacing32),
                     UserProfileFullNameTextField(
                       controller: fullNameController,
                       errorText: fullName.error,
                       onChanged: onFullNameChanged,
                     ),
-                    const SizedBox(height: DesignSpacingTokens.md),
+                    const SizedBox(height: KezinSpacing.spacing16),
                     Builder(
                       builder: (fieldContext) => KezinPhoneField(
                         label: l10n.profileEditPhoneNumberLabel,
@@ -138,7 +138,7 @@ class UserProfileEditForm extends StatelessWidget {
                       ),
                     if (onLogoutPressed != null ||
                         onRemoveAccountPressed != null) ...[
-                      const SizedBox(height: DesignSpacingTokens.xl),
+                      const SizedBox(height: KezinSpacing.spacing32),
                       if (onLogoutPressed != null)
                         KezinButton(
                           type: KezinButtonType.outlined,
@@ -147,7 +147,7 @@ class UserProfileEditForm extends StatelessWidget {
                         ),
                       if (onLogoutPressed != null &&
                           onRemoveAccountPressed != null)
-                        const SizedBox(height: DesignSpacingTokens.sm),
+                        const SizedBox(height: KezinSpacing.spacing12),
                       if (onRemoveAccountPressed != null)
                         KezinButton(
                           type: KezinButtonType.outlined,
@@ -167,7 +167,7 @@ class UserProfileEditForm extends StatelessWidget {
         ),
         floatingActionButton: Padding(
           padding: const EdgeInsets.symmetric(
-            horizontal: DesignSpacingTokens.md,
+            horizontal: KezinSpacing.spacing16,
           ),
           child: KezinButton(
             onPressed: canSaveChanges ? onSavePressed : null,

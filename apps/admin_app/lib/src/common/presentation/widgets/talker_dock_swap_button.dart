@@ -23,7 +23,7 @@ class TalkerDockSwapButton extends StatelessWidget {
         width: 30,
         height: 30,
         child: Material(
-          color: context.designColors.surfaceBright,
+          color: context.kezinColors.surfaceBright,
           shape: const CircleBorder(),
           child: IconButton(
             onPressed: onPressed,
@@ -31,7 +31,7 @@ class TalkerDockSwapButton extends StatelessWidget {
               dockedRight ? Icons.chevron_left : Icons.chevron_right,
               size: 30,
             ),
-            color: context.designColors.primary,
+            color: context.kezinColors.primary,
             padding: EdgeInsets.zero,
           ),
         ),

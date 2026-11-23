@@ -32,8 +32,8 @@ class UserActions extends StatelessWidget {
     }
 
     return Wrap(
-      spacing: DesignSpacingTokens.sm,
-      runSpacing: DesignSpacingTokens.sm,
+      spacing: KezinSpacing.spacing12,
+      runSpacing: KezinSpacing.spacing12,
       children: [
         if (canApproveDeletion)
           KezinButton(

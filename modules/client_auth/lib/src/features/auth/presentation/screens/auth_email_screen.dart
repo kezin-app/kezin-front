@@ -68,7 +68,7 @@ class _AuthEmailScreenState extends State<AuthEmailScreen>
         return Scaffold(
           appBar: AppBar(title: Text(l10n.authTitle)),
           body: Padding(
-            padding: const EdgeInsets.all(DesignSpacingTokens.md),
+            padding: const EdgeInsets.all(KezinSpacing.spacing16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -78,7 +78,7 @@ class _AuthEmailScreenState extends State<AuthEmailScreen>
                   keyboardType: TextInputType.emailAddress,
                   errorText: state.emailField.error,
                 ),
-                const SizedBox(height: DesignSpacingTokens.md),
+                const SizedBox(height: KezinSpacing.spacing16),
                 KezinButton(
                   label: l10n.authSubmitEmail,
                   loading: state.status.isLoading,

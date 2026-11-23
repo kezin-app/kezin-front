@@ -44,7 +44,9 @@ class UserProfileAppBar extends StatelessWidget {
     return SliverAppBar(
       pinned: true,
       leading: IconButton(icon: const Icon(Icons.share), onPressed: onShare),
-      actions: [IconButton(icon: const Icon(Icons.edit), onPressed: onEdit)],
+      actions: [
+        IconButton(icon: const KezinIcon(KezinIcons.pencil), onPressed: onEdit),
+      ],
       expandedHeight: 200,
       flexibleSpace: LayoutBuilder(
         builder: (context, constraints) {
@@ -133,7 +135,7 @@ class CollapsedTitle extends StatelessWidget {
                 width: 200,
                 child: Text(
                   fullName,
-                  style: context.designTextTheme.titleLarge?.copyWith(
+                  style: context.kezinText.titleLarge?.copyWith(
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
@@ -211,27 +213,27 @@ class ExpandedHeader extends StatelessWidget {
                 constraints: const BoxConstraints(maxWidth: 200),
                 child: Text(
                   fullName,
-                  style: context.designTextTheme.titleLarge?.copyWith(
+                  style: context.kezinText.titleLarge?.copyWith(
                     overflow: TextOverflow.ellipsis,
                   ),
                   maxLines: 1,
                 ),
               ),
             if (email != null) ...[
-              const SizedBox(height: 4),
+              const SizedBox(height: KezinSpacing.spacing4),
               Text(
                 email,
-                style: context.designTextTheme.bodyMedium?.copyWith(
-                  color: context.designColors.onSurfaceVariant,
+                style: context.kezinText.bodyMedium?.copyWith(
+                  color: context.kezinColors.onSurfaceVariant,
                 ),
               ),
             ],
             if (phoneNumber != null) ...[
-              const SizedBox(height: 4),
+              const SizedBox(height: KezinSpacing.spacing4),
               Text(
                 phoneNumber,
-                style: context.designTextTheme.bodyMedium?.copyWith(
-                  color: context.designColors.onSurfaceVariant,
+                style: context.kezinText.bodyMedium?.copyWith(
+                  color: context.kezinColors.onSurfaceVariant,
                 ),
               ),
             ],

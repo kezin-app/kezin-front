@@ -42,10 +42,10 @@ class _UserScreenState extends State<UserScreen> {
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(
-                  DesignSpacingTokens.lg,
-                  DesignSpacingTokens.md,
-                  DesignSpacingTokens.lg,
-                  DesignSpacingTokens.sm,
+                  KezinSpacing.spacing24,
+                  KezinSpacing.spacing16,
+                  KezinSpacing.spacing24,
+                  KezinSpacing.spacing12,
                 ),
                 child: Row(
                   children: [
@@ -54,11 +54,11 @@ class _UserScreenState extends State<UserScreen> {
                         const CoreNavigationEvent.pop(),
                       ),
                     ),
-                    const SizedBox(width: DesignSpacingTokens.sm),
+                    const SizedBox(width: KezinSpacing.spacing12),
                     Expanded(
                       child: Text(
                         state.user?.email ?? l10n.userTitle,
-                        style: context.designTextTheme.headlineMedium,
+                        style: context.kezinText.headlineMedium,
                       ),
                     ),
                     IconButton(
@@ -76,17 +76,17 @@ class _UserScreenState extends State<UserScreen> {
               const Divider(height: 1),
               if (state.status.isLoading) const LinearProgressIndicator(),
               if (!state.status.isLoading)
-                const SizedBox(height: DesignSpacingTokens.xxs),
+                const SizedBox(height: KezinSpacing.spacing4),
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.all(DesignSpacingTokens.lg),
+                  padding: const EdgeInsets.all(KezinSpacing.spacing24),
                   child: switch ((state.user, failure)) {
                     (_, final Failure error) => Center(
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(error.messageTextOrDefault(context)),
-                          const SizedBox(height: DesignSpacingTokens.md),
+                          const SizedBox(height: KezinSpacing.spacing16),
                           KezinButton(
                             type: KezinButtonType.outlined,
                             onPressed: () => context.read<UserBloc>().add(

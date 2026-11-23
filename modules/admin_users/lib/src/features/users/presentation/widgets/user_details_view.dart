@@ -134,7 +134,7 @@ class UserDetailsView extends StatelessWidget {
           children: [
             UserHeaderCard(user: user, profile: profile),
             if (hasActions) ...[
-              const SizedBox(height: DesignSpacingTokens.md),
+              const SizedBox(height: KezinSpacing.spacing16),
               UserActions(
                 user: user,
                 loading: actionLoading,
@@ -143,13 +143,13 @@ class UserDetailsView extends StatelessWidget {
                 onUnblockUser: onUnblockUser,
               ),
             ],
-            const SizedBox(height: DesignSpacingTokens.md),
+            const SizedBox(height: KezinSpacing.spacing16),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(child: userCard),
                 if (profileCard != null) ...[
-                  const SizedBox(width: DesignSpacingTokens.md),
+                  const SizedBox(width: KezinSpacing.spacing16),
                   Expanded(child: profileCard),
                 ],
               ],

@@ -21,8 +21,8 @@ class AuthThemeToggle extends StatelessWidget {
             ),
       child: Padding(
         padding: const EdgeInsets.symmetric(
-          horizontal: DesignSpacingTokens.xs,
-          vertical: DesignSpacingTokens.xs,
+          horizontal: KezinSpacing.spacing8,
+          vertical: KezinSpacing.spacing8,
         ),
         child: AnimatedSwitcher(
           duration: const Duration(milliseconds: 200),

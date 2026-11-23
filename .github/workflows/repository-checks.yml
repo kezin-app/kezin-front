@@ -65,9 +65,38 @@ jobs:
       - name: Validate hardcoded UI text
         run: dart run tool/validation/check_hardcoded_ui_strings.dart
 
+      - name: Check design tokens
+        run: dart run tool/validation/check_design_tokens.dart
+
+      - name: Run root tool tests
+        run: dart test test/tool
+
+      - name: Check Widgetbook catalogue coverage
+        run: flutter test apps/widgetbook/test/catalogue_coverage_test.dart
+
       - name: Run tests for changed packages
         env:
           BASE_SHA: ${{ inputs.base_sha }}
         run: |
           dart run tool/validation/run_changed_tests.dart \
             --base "${BASE_SHA}"
+
+      - name: Detect Widgetbook changes
+        id: widgetbook
+        env:
+          BASE_SHA: ${{ inputs.base_sha }}
+        run: |
+          set -euo pipefail
+          if git diff --name-only "${BASE_SHA}...HEAD" | grep -qE \
+            '^(apps/widgetbook/|modules/design_system/|modules/shared/|\.github/workflows/repository-checks\.yml$)'; then
+            echo "changed=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "changed=false" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Build Widgetbook web
+        if: steps.widgetbook.outputs.changed == 'true'
+        working-directory: apps/widgetbook
+        run: |
+          flutter pub get
+          flutter build web
