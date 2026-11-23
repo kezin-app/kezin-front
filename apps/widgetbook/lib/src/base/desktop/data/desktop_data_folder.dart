@@ -1,0 +1,381 @@
+import 'package:design_system/design_system.dart';
+import 'package:design_system/ui_desktop.dart';
+import 'package:kezin_widgetbook/src/base/common/actions/action_stage.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:widgetbook/widgetbook.dart';
+
+/// `Base / Desktop / Data`: `Desktop/Table` and `Desktop/TableHeader` of
+/// page `02 — Base · Desktop`, one use case per Figma variant, each in a
+/// stage with a container-width knob (the Figma Regular 1152 and Compact
+/// 720 frames and the narrowest phone). Sample texts are catalogue content,
+/// not app text.
+abstract final class DesktopDataFolder {
+  static const String name = 'Data';
+
+  static const List<String> families = [
+    'Table',
+    'TableHeader',
+  ];
+
+  /// Stage widths: Figma Table Regular and Compact, and 320.
+  static const List<double> widths = [1152, 720, 320];
+
+  static const String title = 'Участники';
+
+  static const String description = 'Просмотр и управление записями';
+
+  static const String addLabel = 'Добавить';
+
+  static const String exportLabel = 'Экспорт';
+
+  static const String resetLabel = 'Сбросить фильтры';
+
+  static const String filtersLabel = 'Фильтры';
+
+  static const String searchLabel = 'Поиск';
+
+  static const String searchField = 'Имя или e-mail';
+
+  static const String dateFrom = 'Дата с';
+
+  static const String dateTo = 'Дата по';
+
+  static const String participantColumn = 'Участник';
+
+  static const String statusColumn = 'Статус';
+
+  static const String dateColumn = 'Дата';
+
+  static const String cityColumn = 'Город';
+
+  static const String actionsColumn = 'Действия';
+
+  static const String moreLabel = 'Ещё действия';
+
+  static const String activeStatus = 'Активен';
+
+  static const String blockLabel = 'Заблокировать';
+
+  static const String deleteLabel = 'Удалить';
+
+  static const String emptyTitle = 'Пока нет участников';
+
+  static const String emptyDescription =
+      'Добавьте первого участника с помощью кнопки выше.';
+
+  static const String errorTitle = 'Не удалось загрузить таблицу';
+
+  static const String errorDescription =
+      'Проверьте соединение и попробуйте ещё раз.';
+
+  static const String retryLabel = 'Повторить';
+
+  static const int pageCount = 12;
+
+  static const int recordCount = 48;
+
+  /// Figma `Content` × `Selection` of `Desktop/Table`: (loading, error,
+  /// empty, preselected).
+  static const Map<String, (bool, bool, bool, bool)> tableVariants = {
+    'Data': (false, false, false, false),
+    'Selected': (false, false, false, true),
+    'Loading': (true, false, false, false),
+    'Empty': (false, false, true, false),
+    'Error': (false, true, false, false),
+  };
+
+  static const List<String> headerVariants = ['Regular', 'Compact'];
+
+  static const List<String> _names = [
+    'Айдана Н.',
+    'Ерлан К.',
+    'Мария С.',
+    'Тимур А.',
+  ];
+
+  static const List<String> _cities = ['Алматы', 'Астана', 'Шымкент'];
+
+  /// The sample rows of the table use cases.
+  static final List<DesktopSampleRow> rows = [
+    for (var i = 0; i < 4; i++)
+      DesktopSampleRow(
+        id: 'user_00${i + 1}',
+        name: _names[i],
+        city: _cities[i % _cities.length],
+        date: '${30 - i}.10.2026',
+      ),
+  ];
+
+  static List<WidgetbookComponent> components() => [
+    _table(),
+    _tableHeader(),
+  ];
+
+  static WidgetbookFolder folder() =>
+      WidgetbookFolder(name: name, children: components());
+
+  static double width(BuildContext context) => context.knobs.object.segmented(
+    // Widgetbook knob name. hardcoded-ui-text: allow
+    label: 'Container width',
+    options: widths,
+    initialOption: widths.first,
+    labelBuilder: (value) => value.toStringAsFixed(0),
+  );
+
+  static WidgetbookComponent _table() => WidgetbookComponent(
+    name: 'Table',
+    useCases: [
+      for (final MapEntry(key: variant, value: (loading, error, empty, some))
+          in tableVariants.entries)
+        WidgetbookUseCase(
+          name: variant,
+          builder: (context) => ActionStage(
+            width: width(context),
+            child: _TableDemo(
+              loading: loading,
+              error: error,
+              empty: empty,
+              preselected: some,
+              showHeader: context.knobs.boolean(
+                // Widgetbook knob name. hardcoded-ui-text: allow
+                label: 'Show Header',
+                initialValue: true,
+              ),
+            ),
+          ),
+        ),
+    ],
+  );
+
+  static WidgetbookComponent _tableHeader() => WidgetbookComponent(
+    name: 'TableHeader',
+    useCases: [
+      for (final variant in headerVariants)
+        WidgetbookUseCase(
+          name: variant,
+          builder: (context) => ActionStage(
+            width: variant == 'Regular' ? widths.first : widths[1],
+            child: const _SampleHeader(),
+          ),
+        ),
+    ],
+  );
+
+  /// Rows per page of the use cases (Figma 4 of 48 gives 12 pages).
+  static const int defaultPageSize = 4;
+
+  /// «1–4 из 48» for page [index] of [size] rows; an index past the end
+  /// shows the last records.
+  static String range(int index, int size) {
+    final first = (index * size + 1).clamp(1, recordCount);
+    final last = ((index + 1) * size).clamp(first, recordCount);
+    return '$first–$last из $recordCount';
+  }
+
+  /// The bulk-bar label «Выбрано: 2».
+  static String selectedLabel(int count) => '$selectedPrefix$count';
+
+  static const String selectedPrefix = 'Выбрано: ';
+}
+
+/// One sample row of the table use cases.
+@immutable
+class DesktopSampleRow {
+  const DesktopSampleRow({
+    required this.id,
+    required this.name,
+    required this.city,
+    required this.date,
+  });
+
+  final String id;
+  final String name;
+  final String city;
+  final String date;
+}
+
+/// The Figma table header: title, count, description, Add, search, the
+/// date range and the filters button.
+class _SampleHeader extends StatelessWidget {
+  const _SampleHeader();
+
+  @override
+  Widget build(BuildContext context) => KezinTableHeader(
+    title: DesktopDataFolder.title,
+    description: DesktopDataFolder.description,
+    recordCount: DesktopDataFolder.recordCount,
+    actions: [
+      KezinButton(
+        label: DesktopDataFolder.exportLabel,
+        type: KezinButtonType.outlined,
+        onPressed: () {},
+      ),
+      KezinButton(
+        label: DesktopDataFolder.addLabel,
+        leadingIcon: KezinIcons.add,
+        onPressed: () {},
+      ),
+    ],
+    searchLabel: DesktopDataFolder.searchLabel,
+    search: const KezinTextField(
+      label: DesktopDataFolder.searchField,
+      size: KezinTextFieldSize.compact,
+    ),
+    filters: const [
+      KezinTextField(
+        label: DesktopDataFolder.dateFrom,
+        size: KezinTextFieldSize.compact,
+      ),
+      KezinTextField(
+        label: DesktopDataFolder.dateTo,
+        size: KezinTextFieldSize.compact,
+      ),
+    ],
+    filtersAction: KezinButton(
+      label: DesktopDataFolder.filtersLabel,
+      type: KezinButtonType.outlined,
+      leadingIcon: KezinIcons.filter,
+      onPressed: () {},
+    ),
+  );
+}
+
+/// A table use case that owns its selection, sort order and page.
+class _TableDemo extends StatefulWidget {
+  const _TableDemo({
+    required this.loading,
+    required this.error,
+    required this.empty,
+    required this.preselected,
+    required this.showHeader,
+  });
+
+  final bool loading;
+  final bool error;
+  final bool empty;
+  final bool preselected;
+  final bool showHeader;
+
+  @override
+  State<_TableDemo> createState() => _TableDemoState();
+}
+
+class _TableDemoState extends State<_TableDemo> {
+  late Set<DesktopSampleRow> _selected = _initialSelection();
+  bool _ascending = true;
+  int _page = 0;
+
+  Set<DesktopSampleRow> _initialSelection() =>
+      widget.preselected ? {DesktopDataFolder.rows.first} : {};
+
+  @override
+  void didUpdateWidget(_TableDemo oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.preselected != widget.preselected) {
+      _selected = _initialSelection();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final rows = widget.empty
+        ? const <DesktopSampleRow>[]
+        : (DesktopDataFolder.rows.toList()..sort(
+            (a, b) => _ascending
+                ? a.name.compareTo(b.name)
+                : b.name.compareTo(a.name),
+          ));
+    return KezinTable<DesktopSampleRow>(
+      header: widget.showHeader ? const _SampleHeader() : null,
+      rows: rows,
+      loading: widget.loading,
+      empty: const KezinTableMessage(
+        title: DesktopDataFolder.emptyTitle,
+        description: DesktopDataFolder.emptyDescription,
+      ),
+      error: widget.error
+          ? KezinTableMessage(
+              title: DesktopDataFolder.errorTitle,
+              description: DesktopDataFolder.errorDescription,
+              actionLabel: DesktopDataFolder.retryLabel,
+              onAction: () {},
+            )
+          : null,
+      selected: _selected,
+      onSelectionChanged: (value) => setState(() => _selected = value),
+      bulkLabel: DesktopDataFolder.selectedLabel(_selected.length),
+      bulkActions: [
+        KezinButton(
+          label: DesktopDataFolder.blockLabel,
+          type: KezinButtonType.outlined,
+          size: KezinButtonSize.small,
+          expand: false,
+          onPressed: () {},
+        ),
+        KezinButton(
+          label: DesktopDataFolder.deleteLabel,
+          type: KezinButtonType.outlined,
+          size: KezinButtonSize.small,
+          tone: KezinActionTone.destructive,
+          leadingIcon: KezinIcons.trash,
+          expand: false,
+          onPressed: () {},
+        ),
+      ],
+      onRowTap: (_) {},
+      sortColumnIndex: 0,
+      sortAscending: _ascending,
+      columns: [
+        KezinTableColumn(
+          label: DesktopDataFolder.participantColumn,
+          width: 320,
+          onSort: () => setState(() => _ascending = !_ascending),
+          cellBuilder: (context, row) =>
+              KezinTableCell.user(row.name, secondary: row.id),
+        ),
+        KezinTableColumn(
+          label: DesktopDataFolder.statusColumn,
+          width: 160,
+          cellBuilder: (context, row) => const KezinTableCell.status(
+            KezinStatusLabel(
+              label: DesktopDataFolder.activeStatus,
+              tone: KezinStatusTone.success,
+            ),
+          ),
+        ),
+        KezinTableColumn(
+          label: DesktopDataFolder.dateColumn,
+          cellBuilder: (context, row) => KezinTableCell.date(row.date),
+        ),
+        KezinTableColumn(
+          label: DesktopDataFolder.cityColumn,
+          width: 256,
+          flex: 1,
+          cellBuilder: (context, row) => KezinTableCell.text(row.city),
+        ),
+        KezinTableColumn(
+          label: DesktopDataFolder.actionsColumn,
+          width: 128,
+          cellBuilder: (context, row) => KezinTableCell.actions([
+            KezinIconButton(
+              icon: KezinIcons.moreVert,
+              semanticLabel: DesktopDataFolder.moreLabel,
+              type: KezinButtonType.text,
+              onPressed: () {},
+            ),
+          ]),
+        ),
+      ],
+      pagination: KezinDesktopPagination(
+        currentIndex: _page,
+        pageCount: DesktopDataFolder.pageCount,
+        onChanged: (value) => setState(() => _page = value),
+        rangeLabel: DesktopDataFolder.range(
+          _page,
+          DesktopDataFolder.defaultPageSize,
+        ),
+        loading: widget.loading,
+      ),
+    );
+  }
+}

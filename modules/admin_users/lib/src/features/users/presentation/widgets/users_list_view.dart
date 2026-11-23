@@ -8,6 +8,7 @@ import 'package:admin_users/src/features/users/presentation/widgets/users_pagina
 import 'package:admin_users/src/features/users/presentation/widgets/users_search_bar.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
+import 'package:design_system/ui_desktop.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';

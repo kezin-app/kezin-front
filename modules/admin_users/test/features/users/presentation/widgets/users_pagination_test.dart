@@ -2,6 +2,7 @@ import 'package:admin_users/gen/l10n/admin_users_localizations.dart';
 import 'package:admin_users/src/features/users/presentation/widgets/users_pagination.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
+import 'package:design_system/ui_desktop.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

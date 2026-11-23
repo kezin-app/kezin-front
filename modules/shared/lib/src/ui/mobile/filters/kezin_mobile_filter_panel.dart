@@ -1,0 +1,74 @@
+import 'package:design_system/design_system.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/src/ui/common/internal/kezin_panel_actions.dart';
+import 'package:shared/src/ui/common/internal/kezin_panel_column.dart';
+import 'package:shared/src/ui/common/internal/kezin_panel_header.dart';
+
+/// `Product/Mobile/FilterPanel`: the filter sheet of the feed and search
+/// (BRQ-03 S3).
+///
+/// Column gap 16: the header ([title] `title/large`, optional [subtitle]
+/// `body/small`, Close), the [content] slot (`KezinEventFilterContent`) and
+/// the actions under a 1 dp `Outline Variant` line: `Button/Outlined`
+/// Medium [resetLabel] («Сбросить», clears all) over `Button/Primary`
+/// Medium [applyLabel] — the caller's live «Показать 12 встреч» (BRQ-03 S3
+/// step 2, decision F8); gap 8. A null [onReset] or [onApply] disables its
+/// button; Close ([onClose]) is always there.
+///
+/// No own surface or side padding: it is the slot of
+/// `KezinBottomSheet(size: expanded, scrollable: false, showClose: false)`,
+/// which gives the `Surface`, the handle and the 16 sides (decision F9).
+/// With a height bound the content scrolls between the fixed header and
+/// actions. The active-filter count on the feed's filter button and the
+/// removable chips are the screen's (decision F4).
+class KezinMobileFilterPanel extends StatelessWidget {
+  const KezinMobileFilterPanel({
+    required this.title,
+    required this.content,
+    required this.resetLabel,
+    required this.onReset,
+    required this.applyLabel,
+    required this.onApply,
+    required this.onClose,
+    this.subtitle,
+    super.key,
+  }) : assert(title != '', 'The panel needs a title'),
+       assert(
+         resetLabel != '' && applyLabel != '',
+         'Reset and Apply need labels',
+       );
+
+  /// For example «Фильтры».
+  final String title;
+
+  /// Optional line under the title; null or empty hides it.
+  final String? subtitle;
+  final Widget content;
+  final String resetLabel;
+  final VoidCallback? onReset;
+  final String applyLabel;
+  final VoidCallback? onApply;
+  final VoidCallback onClose;
+
+  @override
+  Widget build(BuildContext context) => KezinPanelColumn(
+    gap: KezinSpacing.spacing16,
+    header: [
+      KezinPanelHeader(
+        title: title,
+        subtitle: subtitle,
+        titleStyle: context.kezinText.titleLarge,
+        onClose: onClose,
+      ),
+    ],
+    body: content,
+    footer: KezinPanelActions(
+      secondaryLabel: resetLabel,
+      onSecondary: onReset,
+      primaryLabel: applyLabel,
+      onPrimary: onApply,
+      stacked: true,
+      divided: true,
+    ),
+  );
+}

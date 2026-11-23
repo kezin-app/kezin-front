@@ -1,12 +1,13 @@
 import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kezin_widgetbook/src/foundations/elevation_page.dart';
-import 'package:kezin_widgetbook/src/foundations/icons_page.dart';
-import 'package:kezin_widgetbook/src/foundations/palette_page.dart';
-import 'package:kezin_widgetbook/src/foundations/shape_page.dart';
-import 'package:kezin_widgetbook/src/foundations/spacing_page.dart';
-import 'package:kezin_widgetbook/src/foundations/token_tile.dart';
-import 'package:kezin_widgetbook/src/foundations/type_scale_page.dart';
+import 'package:kezin_widgetbook/src/base/foundation/elevation_page.dart';
+import 'package:kezin_widgetbook/src/base/foundation/icons_page.dart';
+import 'package:kezin_widgetbook/src/base/foundation/palette_page.dart';
+import 'package:kezin_widgetbook/src/base/foundation/shape_page.dart';
+import 'package:kezin_widgetbook/src/base/foundation/spacing_page.dart';
+import 'package:kezin_widgetbook/src/base/foundation/token_tile.dart';
+import 'package:kezin_widgetbook/src/base/foundation/type_scale_page.dart';
+import 'package:kezin_widgetbook/src/catalogue_tree.dart';
 import 'package:kezin_widgetbook/src/kezin_widgetbook.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -31,7 +32,8 @@ void main() {
   testWidgets('navigation lists the six foundation pages', (tester) async {
     await pumpCatalogue(tester);
 
-    expect(find.text('Foundations'), findsOneWidget);
+    expect(find.text(CatalogueTree.base), findsOneWidget);
+    expect(find.text(CatalogueTree.foundation), findsOneWidget);
     expect(find.text('Palette'), findsOneWidget);
     expect(find.text('Type scale'), findsOneWidget);
     expect(find.text('Spacing'), findsOneWidget);
@@ -58,12 +60,15 @@ void main() {
 
   testWidgets('every page has its own route', (tester) async {
     final pages = {
-      'foundations/palette/palette': (PalettePage, 51),
-      'foundations/type-scale/type-scale': (TypeScalePage, 30),
-      'foundations/spacing/spacing': (SpacingPage, 12),
-      'foundations/shape/shape': (ShapePage, 10),
-      'foundations/elevation/elevation': (ElevationPage, 7),
-      'foundations/icons/icons': (IconsPage, KezinIcons.values.length),
+      CatalogueTree.pageRoute(PalettePage.name): (PalettePage, 51),
+      CatalogueTree.pageRoute(TypeScalePage.name): (TypeScalePage, 30),
+      CatalogueTree.pageRoute(SpacingPage.name): (SpacingPage, 12),
+      CatalogueTree.pageRoute(ShapePage.name): (ShapePage, 10),
+      CatalogueTree.pageRoute(ElevationPage.name): (ElevationPage, 7),
+      CatalogueTree.pageRoute(IconsPage.name): (
+        IconsPage,
+        KezinIcons.values.length,
+      ),
     };
 
     for (final MapEntry(key: path, value: (page, tiles)) in pages.entries) {
@@ -82,7 +87,7 @@ void main() {
   ) async {
     await pumpCatalogue(
       tester,
-      initialRoute: '/?path=foundations/palette/palette',
+      initialRoute: '/?path=${CatalogueTree.pageRoute(PalettePage.name)}',
     );
     expectToken('Schemes/Primary', '#181818');
 
@@ -115,7 +120,9 @@ void main() {
   testWidgets('the theme addon state is part of the route', (tester) async {
     await pumpCatalogue(
       tester,
-      initialRoute: '/?path=foundations/elevation/elevation&theme={name:Dark}',
+      initialRoute:
+          '/?path=${CatalogueTree.pageRoute(ElevationPage.name)}'
+          '&theme={name:Dark}',
     );
 
     expect(brightnessOf(tester, ElevationPage), Brightness.dark);

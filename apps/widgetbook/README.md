@@ -31,11 +31,29 @@ of the right panel. It renders the use case under `KezinTheme.light()` or
 ## Structure
 
 - `lib/src/kezin_widgetbook.dart` - the `Widgetbook` root: theme addon and the
-  directory tree, written by hand (no `widgetbook_generator`).
-- `lib/src/foundations/` - Palette, Type scale, Spacing, Shape, Elevation.
+  directory tree, written by hand (no `widgetbook_generator`). The tree
+  mirrors the code layout: `Base` → `Foundation` / `Common` / `Mobile` /
+  `Desktop` → category, and `Product` → `Common` / `Mobile` / `Desktop` →
+  domain.
+- `lib/src/catalogue_tree.dart` - `CatalogueTree` places every component.
+  Each `CatalogueSection` (root, platform, category or domain) takes its
+  `families` from the folder class that builds the components; the tree
+  picks the components of each root / platform by name. Building it throws a
+  `StateError` when two components of one platform share a name, a built
+  component is in no section, or a section lists a component nobody builds.
+  `CatalogueTree.route(component, useCase)` gives a use case's route (narrow
+  `platforms` for `Pagination` and `PhotoUpload`, which exist on Mobile and
+  Desktop); `CatalogueTree.pageRoute(page)` gives a foundation page's.
+- `lib/src/base/foundation/` - Palette, Type scale, Spacing, Shape, Elevation.
   Each page lists its tokens explicitly with their Figma names.
   `icons_page.dart` (Icons) is built from `KezinIcons.values` instead: a new
   icon shows up without touching the page.
+- `lib/src/base/{common,mobile,desktop}/<category>/` and
+  `lib/src/product/{common,mobile,desktop}/<domain>/` - the folder classes
+  (`*Folder`), one per catalogue folder, mirroring `design_system` and
+  `shared`. `lib/src/product/common/` keeps the shared product classes
+  (`ProductFolder`, `ProductEventsPlaces`, `ProductMessagingAccount`,
+  `ProductFiltersPickers`), which expose one `families` list per domain.
 - `test/` - widget tests against values typed by hand from the token mapping.
   Only the spacing page is compared with the design system's own list
   (`KezinSpacing.values`), so only a new spacing fails a test by itself. The
@@ -59,4 +77,7 @@ of the right panel. It renders the use case under `KezinTheme.light()` or
   with a `material_ui` `MaterialApp` and the generic `ThemeAddon<ThemeData>`;
   `Widgetbook.material` and `MaterialThemeAddon` do not accept `KezinTheme`.
 - Every component story registers its use cases here: add one
-  `WidgetbookComponent` to `_directories()` in `kezin_widgetbook.dart`.
+  `WidgetbookComponent` to the folder class of its platform and category
+  (or domain), and its name to that class's `families`.
+- `test/` mirrors `lib/`; tests build routes with `CatalogueTree.route`,
+  never by hand.

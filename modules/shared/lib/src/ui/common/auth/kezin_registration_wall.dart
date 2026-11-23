@@ -1,0 +1,132 @@
+import 'package:design_system/design_system.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/src/ui/common/internal/kezin_product_fallback_width.dart';
+
+/// `Product/Shared/RegistrationWall`: the full-screen "Register first"
+/// state a guest sees on a profile or on the My events, Notifications and
+/// Profile tabs (BRQ-01 S11, R17, R18).
+///
+/// Centred column gap 24: the `Celebrate` illustration (240), [title]
+/// (`headline/small`, a header) and [description] (`body/large`, `On
+/// Surface Variant`) centred, the [benefits] as static rows (what an
+/// account unlocks; no data of the protected place, R17), the primary
+/// [registerLabel] and text [signInLabel] buttons, and the optional
+/// [documentsLabel] link (BRQ-14 AC5). The Figma `Context` (Profile, My
+/// profile, MyEvents, Notifications) is the screen's copy; Back and the
+/// main navigation are the screen's (decision W1). Without a width bound
+/// it takes the Figma 408.
+class KezinRegistrationWall extends StatelessWidget {
+  const KezinRegistrationWall({
+    required this.title,
+    required this.registerLabel,
+    required this.onRegister,
+    required this.signInLabel,
+    required this.onSignIn,
+    this.description,
+    this.benefits = const [],
+    this.documentsLabel,
+    this.onDocuments,
+    super.key,
+  });
+
+  /// For example «Зарегистрируйтесь, чтобы открыть профиль».
+  final String title;
+  final String? description;
+
+  /// What an account unlocks; blank entries are skipped and an empty list
+  /// hides the list.
+  final List<String> benefits;
+
+  /// «Зарегистрироваться».
+  final String registerLabel;
+  final VoidCallback onRegister;
+
+  /// «Уже есть аккаунт? Войти».
+  final String signInLabel;
+  final VoidCallback onSignIn;
+
+  /// «Документы и правила»; hidden without [onDocuments].
+  final String? documentsLabel;
+  final VoidCallback? onDocuments;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.kezinColors;
+    final text = context.kezinText;
+    final description = this.description;
+    final documentsLabel = this.documentsLabel;
+    final onDocuments = this.onDocuments;
+    // Empty benefit texts are skipped.
+    final benefits = [
+      for (final benefit in this.benefits)
+        if (benefit.trim().isNotEmpty) benefit,
+    ];
+    return KezinProductFallbackWidth(
+      width: KezinSize.productListWidth,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        spacing: KezinSpacing.spacing24,
+        children: [
+          const Center(child: KezinIllustration(KezinIllustrations.celebrate)),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            spacing: KezinSpacing.spacing8,
+            children: [
+              Semantics(
+                header: true,
+                child: Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  style: text.headlineSmall?.copyWith(
+                    color: scheme.onSurface,
+                  ),
+                ),
+              ),
+              if (description != null && description.isNotEmpty)
+                Text(
+                  description,
+                  textAlign: TextAlign.center,
+                  style: text.bodyLarge?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
+            ],
+          ),
+          if (benefits.isNotEmpty)
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final benefit in benefits)
+                  KezinSettingsRow(
+                    title: benefit,
+                    accessory: KezinSettingsAccessory.none,
+                  ),
+              ],
+            ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            spacing: KezinSpacing.spacing8,
+            children: [
+              KezinButton(label: registerLabel, onPressed: onRegister),
+              KezinButton(
+                label: signInLabel,
+                onPressed: onSignIn,
+                type: KezinButtonType.text,
+              ),
+            ],
+          ),
+          if (documentsLabel != null &&
+              documentsLabel.isNotEmpty &&
+              onDocuments != null)
+            Center(
+              child: KezinLink(label: documentsLabel, onPressed: onDocuments),
+            ),
+        ],
+      ),
+    );
+  }
+}

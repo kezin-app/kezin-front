@@ -1,0 +1,84 @@
+import 'package:design_system/design_system.dart';
+import 'package:flutter/gestures.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../support/package_assets.dart';
+import 'support/action_harness.dart';
+
+void main() {
+  usePackageAssets();
+
+  void noop() {}
+
+  TextDecoration? decorationOf(WidgetTester tester, String label) =>
+      tester.widget<Text>(find.text(label)).style?.decoration;
+
+  testWidgets('hugs its label with 2 · 4 padding in body styles', (
+    tester,
+  ) async {
+    for (final (size, height) in [
+      (KezinLinkSize.medium, 24.0),
+      (KezinLinkSize.large, 28.0),
+    ]) {
+      await pumpAction(
+        tester,
+        KezinLink(label: 'Правила сообщества', onPressed: noop, size: size),
+        width: 1440,
+      );
+      final box = tester.getRect(actionFrame);
+      final label = tester.getRect(find.text('Правила сообщества'));
+      expect(box.height, height, reason: '$size');
+      expect(label.left - box.left, 4, reason: '$size');
+      expect(box.right - label.right, 4, reason: '$size');
+      expect(label.top - box.top, 2, reason: '$size');
+      expect(frameOf(tester).shape, KezinShape.shapeExtraSmall);
+    }
+  });
+
+  testWidgets('the touch target is 48 × 48 without a larger box', (
+    tester,
+  ) async {
+    var taps = 0;
+    await pumpAction(
+      tester,
+      KezinLink(label: 'Ок', onPressed: () => taps++),
+    );
+    final box = tester.getRect(actionFrame);
+    expect(box.height, 24);
+    expect(box.width, lessThan(48));
+
+    await tester.tapAt(box.center - const Offset(0, 23));
+    await tester.tapAt(box.center + const Offset(23, 0));
+    expect(taps, 2);
+    await tester.tapAt(box.center - const Offset(0, 25));
+    expect(taps, 2);
+  });
+
+  testWidgets('underlined while hovered, a link in semantics', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await pumpAction(
+      tester,
+      KezinLink(
+        label: 'Поддержка',
+        onPressed: noop,
+        showExternalIcon: true,
+      ),
+    );
+    expect(decorationOf(tester, 'Поддержка'), TextDecoration.none);
+    expect(tester.getSize(find.byType(KezinIcon)), const Size.square(16));
+    expect(
+      tester.getSemantics(semanticsOf(KezinLink)),
+      isSemantics(isLink: true, label: 'Поддержка'),
+    );
+
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await mouse.addPointer(location: tester.getCenter(actionFrame));
+    addTearDown(mouse.removePointer);
+    await tester.pumpAndSettle();
+    expect(decorationOf(tester, 'Поддержка'), TextDecoration.underline);
+    semantics.dispose();
+  });
+}

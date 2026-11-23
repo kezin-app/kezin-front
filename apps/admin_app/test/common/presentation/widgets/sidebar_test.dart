@@ -8,6 +8,7 @@ import 'package:get_it/get_it.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared/shared.dart';
+import 'package:shared/ui_desktop.dart';
 
 import '../../../../../../modules/design_system/test/support/package_assets.dart';
 

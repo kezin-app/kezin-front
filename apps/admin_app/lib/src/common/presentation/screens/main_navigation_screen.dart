@@ -7,9 +7,11 @@ import 'package:admin_users/admin_users.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
+import 'package:design_system/ui_desktop.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
+import 'package:shared/ui_desktop.dart';
 
 @RoutePage()
 class MainNavigationScreen extends StatefulWidget implements AutoRouteWrapper {

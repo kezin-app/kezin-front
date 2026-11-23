@@ -1,40 +1,26 @@
 import 'package:design_system/design_system.dart';
-import 'package:kezin_widgetbook/src/components/actions/actions_folder.dart';
-import 'package:kezin_widgetbook/src/components/containers/containers_folder.dart';
-import 'package:kezin_widgetbook/src/components/data_display/data_display_folder.dart';
-import 'package:kezin_widgetbook/src/components/desktop/desktop_folder.dart';
-import 'package:kezin_widgetbook/src/components/feedback/feedback_folder.dart';
-import 'package:kezin_widgetbook/src/components/inputs/inputs_folder.dart';
-import 'package:kezin_widgetbook/src/components/navigation/navigation_folder.dart';
-import 'package:kezin_widgetbook/src/components/overlays/overlays_folder.dart';
-import 'package:kezin_widgetbook/src/components/product/product_folder.dart';
-import 'package:kezin_widgetbook/src/components/scaffolds/scaffolds_folder.dart';
-import 'package:kezin_widgetbook/src/components/search/search_folder.dart';
-import 'package:kezin_widgetbook/src/components/selection/selection_folder.dart';
-import 'package:kezin_widgetbook/src/components/shell/shell_folder.dart';
-import 'package:kezin_widgetbook/src/foundations/elevation_page.dart';
-import 'package:kezin_widgetbook/src/foundations/icons_page.dart';
-import 'package:kezin_widgetbook/src/foundations/palette_page.dart';
-import 'package:kezin_widgetbook/src/foundations/shape_page.dart';
-import 'package:kezin_widgetbook/src/foundations/spacing_page.dart';
-import 'package:kezin_widgetbook/src/foundations/type_scale_page.dart';
+import 'package:kezin_widgetbook/src/base/foundation/elevation_page.dart';
+import 'package:kezin_widgetbook/src/base/foundation/icons_page.dart';
+import 'package:kezin_widgetbook/src/base/foundation/palette_page.dart';
+import 'package:kezin_widgetbook/src/base/foundation/shape_page.dart';
+import 'package:kezin_widgetbook/src/base/foundation/spacing_page.dart';
+import 'package:kezin_widgetbook/src/base/foundation/type_scale_page.dart';
+import 'package:kezin_widgetbook/src/catalogue_tree.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 /// The Kezin design system catalogue.
 ///
-/// The directory tree is written by hand: a component story adds one
-/// [WidgetbookComponent] to [_directories].
+/// The directory tree mirrors the code layout (`Base` / `Product`, then
+/// Common / Mobile / Desktop); [CatalogueTree] places every component.
 class KezinWidgetbook extends StatelessWidget {
   const KezinWidgetbook({this.initialRoute = '/', super.key});
 
   /// Widgetbook route opened first, for example
-  /// `/?path=foundations/palette/palette`.
+  /// `/?path=base/foundation/palette/palette`.
   final String initialRoute;
 
-  static const String foundationsFolder = 'Foundations';
-  static const String componentsFolder = 'Components';
   static const String lightThemeName = 'Light';
   static const String darkThemeName = 'Dark';
 
@@ -59,34 +45,35 @@ class KezinWidgetbook extends StatelessWidget {
 
   static List<WidgetbookNode> _directories() => [
     WidgetbookFolder(
-      name: foundationsFolder,
+      name: CatalogueTree.base,
       children: [
-        _page(PalettePage.name, const PalettePage()),
-        _page(TypeScalePage.name, const TypeScalePage()),
-        _page(SpacingPage.name, const SpacingPage()),
-        _page(ShapePage.name, const ShapePage()),
-        _page(ElevationPage.name, const ElevationPage()),
-        _page(IconsPage.name, const IconsPage()),
+        WidgetbookFolder(
+          name: CatalogueTree.foundation,
+          children: [
+            _page(PalettePage.name, const PalettePage()),
+            _page(TypeScalePage.name, const TypeScalePage()),
+            _page(SpacingPage.name, const SpacingPage()),
+            _page(ShapePage.name, const ShapePage()),
+            _page(ElevationPage.name, const ElevationPage()),
+            _page(IconsPage.name, const IconsPage()),
+          ],
+        ),
+        ..._platforms(CatalogueTree.base),
       ],
     ),
     WidgetbookFolder(
-      name: componentsFolder,
-      children: [
-        ActionsFolder.folder(),
-        InputsFolder.folder(),
-        SearchFolder.folder(),
-        SelectionFolder.folder(),
-        NavigationFolder.folder(),
-        ScaffoldsFolder.folder(),
-        DesktopFolder.folder(),
-        DataDisplayFolder.folder(),
-        ContainersFolder.folder(),
-        FeedbackFolder.folder(),
-        OverlaysFolder.folder(),
-        ShellFolder.folder(),
-        ProductFolder.folder(),
-      ],
+      name: CatalogueTree.product,
+      children: _platforms(CatalogueTree.product),
     ),
+  ];
+
+  /// The Common / Mobile / Desktop folders of [root].
+  static List<WidgetbookFolder> _platforms(String root) => [
+    for (final platform in CatalogueTree.platforms)
+      WidgetbookFolder(
+        name: platform,
+        children: CatalogueTree.folders(root, platform),
+      ),
   ];
 
   /// A component with a single use case; Widgetbook lists it as one entry.

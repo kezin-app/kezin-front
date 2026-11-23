@@ -81,15 +81,31 @@ void main() {
     _createPackage(repository, 'modules/shared', withTests: false);
     _createPackage(repository, 'modules/core');
 
+    for (final barrel in [
+      'design_system.dart',
+      'ui_mobile.dart',
+      'ui_desktop.dart',
+    ]) {
+      expect(
+        testPackagePathsForChangedFiles(repository, [
+          'modules/design_system/lib/$barrel',
+        ]),
+        ['apps/widgetbook', 'modules/design_system'],
+        reason: barrel,
+      );
+    }
+    for (final barrel in ['shared.dart', 'ui_mobile.dart', 'ui_desktop.dart']) {
+      expect(
+        testPackagePathsForChangedFiles(repository, [
+          'modules/shared/lib/$barrel',
+        ]),
+        ['apps/widgetbook'],
+        reason: barrel,
+      );
+    }
     expect(
       testPackagePathsForChangedFiles(repository, [
-        'modules/design_system/lib/design_system.dart',
-      ]),
-      ['apps/widgetbook', 'modules/design_system'],
-    );
-    expect(
-      testPackagePathsForChangedFiles(repository, [
-        'modules/shared/lib/shared.dart',
+        'apps/widgetbook/lib/src/catalogue_tree.dart',
       ]),
       ['apps/widgetbook'],
     );

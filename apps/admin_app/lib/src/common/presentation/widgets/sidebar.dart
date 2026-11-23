@@ -4,6 +4,7 @@ import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
+import 'package:shared/ui_desktop.dart';
 
 /// The admin navigation: `KezinSidebar` with the app's sections and the
 /// account menu in its footer. Compact below 1200 unless the user chose a

@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-/// Public `Kezin*` widgets of the two barrels that have no use case of their
+/// Public `Kezin*` widgets of the six barrels that have no use case of their
 /// own, with the reason. Every other public `Kezin*` widget must be named in
 /// a `.dart` file under `apps/widgetbook/lib` (CAP-14).
 const _notInCatalogue = <String, String>{
@@ -23,15 +23,14 @@ const _notInCatalogue = <String, String>{
 };
 
 void main() {
-  test('every public Kezin widget of both barrels is in the catalogue', () {
+  test('every public Kezin widget of the six barrels is in the catalogue', () {
     final workspace = _workspaceRoot();
     final widgets = {
-      ..._publicKezinWidgets(
-        File('${workspace.path}/modules/design_system/lib/design_system.dart'),
-      ),
-      ..._publicKezinWidgets(
-        File('${workspace.path}/modules/shared/lib/shared.dart'),
-      ),
+      for (final MapEntry(key: package, value: barrels) in _barrels.entries)
+        ..._publicKezinWidgets(package, [
+          for (final barrel in barrels)
+            File('${workspace.path}/modules/$package/lib/$barrel'),
+        ]),
     };
     final catalogue = _catalogueSource(
       Directory('${workspace.path}/apps/widgetbook/lib'),
@@ -82,6 +81,13 @@ Directory _workspaceRoot() {
   );
 }
 
+/// The UI barrels of each catalogued package: the overall barrel plus one
+/// barrel per platform.
+const _barrels = <String, List<String>>{
+  'design_system': ['design_system.dart', 'ui_mobile.dart', 'ui_desktop.dart'],
+  'shared': ['shared.dart', 'ui_mobile.dart', 'ui_desktop.dart'],
+};
+
 /// `export 'uri' show A, B hide C;` with either quote style.
 final _export = RegExp(r'''export\s+(['"])([^'"]+)\1([^;]*);''');
 
@@ -91,21 +97,25 @@ final _classDeclaration = RegExp(
   r'(\w+)\b[^{;=]*?\bextends\s+(\w+)',
 );
 
-/// Every public `Kezin*` widget exported by [barrel], following nested
-/// re-exports inside the package and applying `show` / `hide`. A widget is
-/// a class whose superclass, directly or through other classes of the
-/// package, is a `…Widget` or an `Inherited…` class.
-Set<String> _publicKezinWidgets(File barrel) {
-  final lib = barrel.parent.absolute;
-  final package = barrel.uri.pathSegments.last.replaceAll('.dart', '');
+/// Every public `Kezin*` widget exported by the [barrels] of [package],
+/// following nested re-exports inside the package and applying `show` /
+/// `hide`. A widget is a class whose superclass, directly or through other
+/// classes of the package, is a `…Widget` or an `Inherited…` class.
+Set<String> _publicKezinWidgets(String package, List<File> barrels) {
   final superclassOf = <String, String>{};
-  final exported = _exportedNames(
-    barrel.absolute,
-    lib,
-    package,
-    superclassOf,
-    {},
-  );
+  final exported = <String>{};
+  for (final barrel in barrels) {
+    expect(barrel.existsSync(), isTrue, reason: '${barrel.path} is missing');
+    exported.addAll(
+      _exportedNames(
+        barrel.absolute,
+        barrel.parent.absolute,
+        package,
+        superclassOf,
+        {},
+      ),
+    );
+  }
 
   final widgets = <String, bool>{};
   bool isWidget(String name, Set<String> seen) {

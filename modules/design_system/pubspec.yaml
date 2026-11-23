@@ -30,32 +30,28 @@ dev_dependencies:
 index_generator:
   exclude:
     - "**.g.dart"
-    - "src/theme/kezin_color_scheme.dart"
-    - "src/theme/kezin_component_themes.dart"
-    - "src/theme/kezin_text_theme.dart"
-    - "src/actions/internal/**"
-    - "src/inputs/internal/**"
-    - "src/search/internal/**"
-    - "src/selection/internal/**"
-    - "src/lists/internal/**"
-    - "src/display/internal/**"
-    - "src/containers/internal/**"
-    - "src/feedback/internal/**"
-    - "src/overlays/internal/**"
-    - "src/pickers/internal/**"
-    - "src/navigation/internal/**"
-    - "src/scaffolds/internal/**"
-    - "src/desktop/internal/**"
-    - "src/upload/internal/**"
-    - "src/illustrations/internal/**"
-    - "src/tokens/kezin_illustration_colors.dart"
-    - "src/tokens/kezin_cover_art_colors.dart"
-    - "src/tokens/kezin_auth_hero_colors.dart"
+    - "src/foundation/theme/kezin_color_scheme.dart"
+    - "src/foundation/theme/kezin_component_themes.dart"
+    - "src/foundation/theme/kezin_text_theme.dart"
+    - "src/**/internal/**"
+    - "src/foundation/tokens/kezin_illustration_colors.dart"
+    - "src/foundation/tokens/kezin_cover_art_colors.dart"
+    - "src/foundation/tokens/kezin_auth_hero_colors.dart"
   libraries:
     - directory_path: lib
+      file_name: design_system
       include:
         - gen/**.dart
-        - src/**.dart
+        - src/foundation/**.dart
+        - src/common/**.dart
+    - directory_path: lib
+      file_name: ui_mobile
+      include:
+        - src/mobile/**.dart
+    - directory_path: lib
+      file_name: ui_desktop
+      include:
+        - src/desktop/**.dart
 
 flutter:
   generate: true

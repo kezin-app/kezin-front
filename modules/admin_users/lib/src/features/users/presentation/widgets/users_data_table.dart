@@ -4,7 +4,7 @@ import 'package:admin_users/src/features/users/presentation/extensions/admin_use
 import 'package:admin_users/src/features/users/presentation/widgets/user_status_chip.dart';
 import 'package:admin_users/src/features/users/presentation/widgets/user_verified_icon.dart';
 import 'package:core/core.dart';
-import 'package:design_system/design_system.dart';
+import 'package:design_system/ui_desktop.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';

@@ -5,7 +5,12 @@ import 'package:test/test.dart';
 import '../../../tool/validation/check_design_tokens.dart';
 
 const _designAccessors =
-    'modules/design_system/lib/src/extensions/build_context_kezin_x.dart';
+    'modules/design_system/lib/src/foundation/extensions/'
+    'build_context_kezin_x.dart';
+const _designTheme =
+    'modules/design_system/lib/src/foundation/theme/theme.dart';
+const _designPalette =
+    'modules/design_system/lib/src/foundation/tokens/palette.dart';
 const _sharedAccessors =
     'modules/shared/lib/src/extensions/build_context_kezin_x.dart';
 
@@ -175,13 +180,13 @@ void main() {
   test('allows literals in design system token and theme files', () {
     members(['modules/design_system']);
     write(
-      'modules/design_system/lib/src/tokens/palette.dart',
+      _designPalette,
       'const a = Color(0xFF000000);\nfinal b = Color.fromARGB(1, 2, 3, 4);\n',
     );
     write(
-      'modules/design_system/lib/src/theme/theme.dart',
+      _designTheme,
       'final a = Colors.transparent;\nfinal b = Theme.of(context);\n'
-          'final c = Theme.maybeOf(context);\n',
+      'final c = Theme.maybeOf(context);\n',
     );
     write(_designAccessors, 'final a = Theme.of(context).colorScheme;\n');
     final out = StringBuffer();
@@ -211,11 +216,11 @@ void main() {
   test('rejects hex outside tokens and fromSeed everywhere', () {
     members(['modules/design_system']);
     write(
-      'modules/design_system/lib/src/theme/theme.dart',
+      _designTheme,
       'const a = Color(0xFF000000);\n',
     );
     write(
-      'modules/design_system/lib/src/tokens/palette.dart',
+      _designPalette,
       'final s = ColorScheme.fromSeed();\n',
     );
     write(_designAccessors, 'final a = Colors.red;\n');
@@ -223,8 +228,8 @@ void main() {
     expect(
       violations(['modules/design_system']),
       unorderedEquals([
-        'modules/design_system/lib/src/theme/theme.dart:1: Color(literal',
-        'modules/design_system/lib/src/tokens/palette.dart:1: fromSeed',
+        '$_designTheme:1: Color(literal',
+        '$_designPalette:1: fromSeed',
         '$_designAccessors:1: Colors.',
       ]),
     );

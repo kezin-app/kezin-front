@@ -3,6 +3,7 @@ import 'package:admin_users/src/features/users/domain/entities/users_query.dart'
 import 'package:admin_users/src/features/users/presentation/extensions/admin_user_localization_x.dart';
 import 'package:admin_users/src/features/users/presentation/widgets/users_created_at_filter.dart';
 import 'package:design_system/design_system.dart';
+import 'package:design_system/ui_desktop.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 

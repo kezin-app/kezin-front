@@ -228,10 +228,10 @@ final class DesignTokenViolation {
 }
 
 const _designSystemLib = 'modules/design_system/lib/';
-const _tokens = '${_designSystemLib}src/tokens/';
-const _theme = '${_designSystemLib}src/theme/';
+const _tokens = '${_designSystemLib}src/foundation/tokens/';
+const _theme = '${_designSystemLib}src/foundation/theme/';
 const _accessors =
-    '${_designSystemLib}src/extensions/build_context_kezin_x.dart';
+    '${_designSystemLib}src/foundation/extensions/build_context_kezin_x.dart';
 
 final designTokenRules = <DesignTokenRule>[
   // A literal argument: hex (`0x…`, `0X…`) or decimal.
@@ -428,8 +428,8 @@ int runDesignTokenCheck(
   result.violations.forEach(err.writeln);
   err.writeln(
     'Read colors and text styles through context.kezin* and put visual '
-    'values in modules/design_system/lib/src/tokens; mark a deliberate '
-    'exception with "// $designTokenAllowMarker" and a reason.',
+    'values in modules/design_system/lib/src/foundation/tokens; mark a '
+    'deliberate exception with "// $designTokenAllowMarker" and a reason.',
   );
   return 1;
 }
