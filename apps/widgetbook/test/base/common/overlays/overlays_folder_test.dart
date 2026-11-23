@@ -25,7 +25,7 @@ void main() {
     tester.view.physicalSize = const Size(1600, 1000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(KezinWidgetbook(initialRoute: initialRoute));
+    await tester.pumpWidget(KezinWidgetbook(initialRoute: '$initialRoute&preview'));
     // Images decode outside the fake clock: let them, then rebuild.
     for (var i = 0; i < 3; i++) {
       await tester.runAsync(() => Future<void>.delayed(Durations.short4));
