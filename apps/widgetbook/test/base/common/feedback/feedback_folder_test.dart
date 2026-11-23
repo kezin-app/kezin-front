@@ -18,7 +18,9 @@ void main() {
     tester.view.physicalSize = const Size(1600, 1000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(KezinWidgetbook(initialRoute: '$initialRoute&preview'));
+    await tester.pumpWidget(
+      KezinWidgetbook(initialRoute: '$initialRoute&preview'),
+    );
     // The snackbar stage shows its snackbar after the first frames; its
     // entrance takes a few more.
     for (var i = 0; i < 6; i++) {

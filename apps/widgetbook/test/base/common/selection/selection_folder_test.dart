@@ -17,7 +17,9 @@ void main() {
     tester.view.physicalSize = const Size(1600, 1000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(KezinWidgetbook(initialRoute: '$initialRoute&preview'));
+    await tester.pumpWidget(
+      KezinWidgetbook(initialRoute: '$initialRoute&preview'),
+    );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
   }
