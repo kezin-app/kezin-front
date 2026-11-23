@@ -195,8 +195,9 @@ check.
 Golden images are generated and compared on Linux only (the CI platform);
 on other hosts golden checks pass without comparing and `--update-goldens`
 is refused. To add or change goldens, run the `Update Goldens` workflow on
-your branch (`gh workflow run update-goldens.yml --ref <branch>`), then
-download its `goldens` artifact (`gh run download <run-id> --name goldens
+your branch: add the `update-goldens` label to the pull request (`gh pr edit
+<pr> --add-label update-goldens`) or run `gh workflow run update-goldens.yml
+--ref <branch>`; then download its `goldens` artifact (`gh run download <run-id> --name goldens
 --dir .`) and commit the images.
 
 ## Commit & Pull Request Guidelines
