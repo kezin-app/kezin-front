@@ -77,7 +77,7 @@ class _AppState extends State<App> {
                   showTalkerDock: _showTalkerDock,
                   onOpenTalker: () => _openTalker(context),
                   bannerColor: context.kezinColors.primary,
-                  environment: context.di<CoreAppConfig>().environment,
+                  environment: Env.flavor,
                   child: child ?? const SizedBox.shrink(),
                 ),
                 debugShowCheckedModeBanner: false,

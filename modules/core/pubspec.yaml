@@ -67,6 +67,7 @@ index_generator:
         - config/**.dart
         - core_navigation/**.dart
         - di/**.dart
+        - domain/**.dart
         - monitoring/**.dart
         - shared/**.dart
         - storage/**.dart

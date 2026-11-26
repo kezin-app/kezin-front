@@ -35,7 +35,7 @@ class UserHeaderCard extends StatelessWidget {
               name: title,
               image: resolveMediaImage(
                 profile?.avatarUrl,
-                baseUrl: context.di<CoreAppConfig>().baseUrl,
+                baseUrl: Env.api.url,
                 version: profile?.updatedAt,
                 maxWidth: mediaDecodeSize(
                   context,

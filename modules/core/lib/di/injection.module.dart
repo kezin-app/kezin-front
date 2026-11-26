@@ -9,7 +9,6 @@ import 'dart:async' as _i687;
 import 'package:core/api/api.dart' as _i229;
 import 'package:core/api/storage/token_storage.dart' as _i610;
 import 'package:core/api/storage/token_storage_impl.dart' as _i511;
-import 'package:core/config/core_app_config.dart' as _i283;
 import 'package:core/di/core_module.dart' as _i674;
 import 'package:core/shared/repositories/device_info_repository.dart' as _i1036;
 import 'package:core/shared/services/device_info_service.dart' as _i19;
@@ -57,18 +56,12 @@ class CorePackageModule extends _i526.MicroPackageModule {
       () => _i267.GetAppInfoUseCase(gh<_i1036.DeviceInfoRepository>()),
     );
     gh.lazySingleton<_i229.ApiClient>(
-      () => coreModule.publicApiClient(
-        gh<_i283.CoreAppConfig>(),
-        gh<_i229.ApiClientFactory>(),
-      ),
-      instanceName: 'publicApiClient',
+      () => coreModule.protectedApiClient(gh<_i229.ApiClientFactory>()),
+      instanceName: 'protectedApiClient',
     );
     gh.lazySingleton<_i229.ApiClient>(
-      () => coreModule.protectedApiClient(
-        gh<_i283.CoreAppConfig>(),
-        gh<_i229.ApiClientFactory>(),
-      ),
-      instanceName: 'protectedApiClient',
+      () => coreModule.publicApiClient(gh<_i229.ApiClientFactory>()),
+      instanceName: 'publicApiClient',
     );
   }
 }

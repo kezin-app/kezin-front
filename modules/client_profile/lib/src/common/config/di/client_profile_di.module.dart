@@ -128,7 +128,6 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
         gh<_i1046.UpdateUserAvatarUseCase>(),
         gh<_i133.RemoveUserAvatarUseCase>(),
         gh<_i61.RequestAccountDeletionUseCase>(),
-        gh<_i494.CoreAppConfig>(),
       ),
     );
     gh.factory<_i149.UserProfileEditBloc>(

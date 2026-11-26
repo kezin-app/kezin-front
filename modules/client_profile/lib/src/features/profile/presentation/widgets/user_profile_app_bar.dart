@@ -188,7 +188,7 @@ class ExpandedHeader extends StatelessWidget {
                 name: fullName,
                 image: resolveMediaImage(
                   avatarUrl,
-                  baseUrl: context.di<CoreAppConfig>().baseUrl,
+                  baseUrl: Env.api.url,
                   version: avatarVersion,
                   maxWidth: mediaDecodeSize(
                     context,

@@ -72,9 +72,8 @@ class _AppState extends State<App> {
               router: _appRouter,
               child: MaterialApp.router(
                 builder: (context, child) {
-                  final appConfig = context.di<CoreAppConfig>();
                   return AdminDebugOverlay(
-                    environment: appConfig.environment,
+                    environment: Env.flavor,
                     bannerColor: context.kezinColors.primary,
                     showTalkerDock: _showTalkerDock,
                     onOpenTalker: () => _openTalker(context),

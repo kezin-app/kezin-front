@@ -87,27 +87,21 @@ base64 -i apps/client_app/ios/keys/profiles/clientappproductionprofile.mobilepro
 
 If your filenames differ, only change the path after `-i` (match `IOS_BUILD_PROVISION_PROFILE_PATH_DEVELOPMENT` etc.). On Linux, use `base64 -w0 file | xclip -selection clipboard` (or `wl-copy`) instead of `tr … | pbcopy`.
 
-**Build config (flavor-scoped, not iOS-only):** same JSON keys as `config/config.example.json` (`API_URL`, `ENVIRONMENT`, …). **Secret name = `<FLAVOR>_<KEY>`** with **FLAVOR** uppercase: `DEVELOPMENT` | `PRODUCTION` (matches Fastlane `env_suffix`). The secret **value** is the same string as in the matching `config/config.<flavor>.json` for that key. Local builds still use those files; CI passes `--dart-define` from these secrets.
+**Build config (flavor-scoped, not iOS-only):** same JSON keys as `config/config.example.json` (`API_URL`, `FLAVOR`, …). `FLAVOR` has no secret: Fastlane passes the lane's flavor (`development` | `production`). **Secret name = `<FLAVOR>_<KEY>`** with **FLAVOR** uppercase: `DEVELOPMENT` | `PRODUCTION` (matches Fastlane `env_suffix`). The secret **value** is the same string as in the matching `config/config.<flavor>.json` for that key. Local builds still use those files; CI passes `--dart-define` from these secrets.
 
 
 | Secret                                  | JSON field in that flavor’s `config.*.json` |
 | --------------------------------------- | ------------------------------------------- |
 | `DEVELOPMENT_API_URL`                   | `API_URL`                                   |
-| `DEVELOPMENT_ENVIRONMENT`               | `ENVIRONMENT`                               |
 | `DEVELOPMENT_ENABLE_LOGGING`            | `ENABLE_LOGGING`                            |
 | `DEVELOPMENT_ENABLE_ANALYTICS`          | `ENABLE_ANALYTICS`                          |
+| `DEVELOPMENT_ANALYTICS_API_KEY`         | `ANALYTICS_API_KEY`                         |
 | `DEVELOPMENT_ENABLE_CRASHLYTICS`        | `ENABLE_CRASHLYTICS`                        |
-| `DEVELOPMENT_CONNECT_TIMEOUT_SECONDS`   | `CONNECT_TIMEOUT_SECONDS`                   |
-| `DEVELOPMENT_RECEIVE_TIMEOUT_SECONDS`   | `RECEIVE_TIMEOUT_SECONDS`                   |
-| `DEVELOPMENT_SEND_TIMEOUT_SECONDS`      | `SEND_TIMEOUT_SECONDS`                      |
 | `PRODUCTION_API_URL`                    | `API_URL`                                   |
-| `PRODUCTION_ENVIRONMENT`                | `ENVIRONMENT`                               |
 | `PRODUCTION_ENABLE_LOGGING`             | `ENABLE_LOGGING`                            |
 | `PRODUCTION_ENABLE_ANALYTICS`           | `ENABLE_ANALYTICS`                          |
+| `PRODUCTION_ANALYTICS_API_KEY`          | `ANALYTICS_API_KEY`                         |
 | `PRODUCTION_ENABLE_CRASHLYTICS`         | `ENABLE_CRASHLYTICS`                        |
-| `PRODUCTION_CONNECT_TIMEOUT_SECONDS`    | `CONNECT_TIMEOUT_SECONDS`                   |
-| `PRODUCTION_RECEIVE_TIMEOUT_SECONDS`    | `RECEIVE_TIMEOUT_SECONDS`                   |
-| `PRODUCTION_SEND_TIMEOUT_SECONDS`       | `SEND_TIMEOUT_SECONDS`                      |
 
 
 For a given workflow run, the workflow `inputs.flavor` must have its profile pair, the build-config pair for that flavor, and all shared rows above.
@@ -135,6 +129,6 @@ For a given workflow run, the workflow `inputs.flavor` must have its profile pai
 | `beta_production`  | production  |
 
 
-**Dart / compile-time defines:** app-owned `AppConfig` reads required values with `String.fromEnvironment(...)` from `apps/client_app/lib/src/common/config/app_config.dart`. **Local:** `config/*.json`. **CI:** secrets `<FLAVOR>_<KEY>` (see Step 6). New key: add to `config.example.json`, `DART_DEFINE_KEYS` in `ios/fastlane/helpers.rb`, `String.fromEnvironment(...)` in Dart, and the workflow `env` for the iOS job.
+**Dart / compile-time defines:** `Env` in `modules/core/lib/config/env.dart` reads values with `String/bool/int.fromEnvironment(...)`; code uses `Env.*` directly. **Local:** `config/*.json`. **CI:** secrets `<FLAVOR>_<KEY>` (see Step 6). New key: add to `config.example.json`, `DART_DEFINE_KEYS` in `ios/fastlane/helpers.rb`, a field in `Env`, and the workflow `env` for the iOS job.
 
 **Android CI:** [.github/docs/android.md](android.md)

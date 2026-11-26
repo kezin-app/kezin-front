@@ -16,13 +16,10 @@ FLAVORS = {
 
 DART_DEFINE_KEYS = %w[
   API_URL
-  ENVIRONMENT
   ENABLE_LOGGING
   ENABLE_ANALYTICS
+  ANALYTICS_API_KEY
   ENABLE_CRASHLYTICS
-  CONNECT_TIMEOUT_SECONDS
-  RECEIVE_TIMEOUT_SECONDS
-  SEND_TIMEOUT_SECONDS
 ].freeze
 
 DEFAULT_PLAY_TRACK = "internal".freeze
@@ -86,7 +83,7 @@ def flutter_dart_define_args(flavor)
   cfg = flavor_config(flavor)
   if ci?
     sfx = cfg[:env_suffix]
-    DART_DEFINE_KEYS.map do |key|
+    args = DART_DEFINE_KEYS.map do |key|
       env_name = "#{sfx}_#{key}"
       val = ENV[env_name].to_s
       if val.empty?
@@ -97,6 +94,7 @@ def flutter_dart_define_args(flavor)
       end
       "--dart-define=#{key}=#{val}"
     end
+    args + ["--dart-define=FLAVOR=#{flavor}"]
   else
     rel = cfg[:dart_define_file]
     full = File.join(PROJECT_ROOT, rel)

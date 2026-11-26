@@ -3,7 +3,6 @@ import 'package:admin_app/src/common/presentation/widgets/sidebar_account_menu.d
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/shared.dart';
 import 'package:shared/ui_desktop.dart';
 
 /// The admin navigation: `KezinSidebar` with the app's sections and the
@@ -52,7 +51,7 @@ class Sidebar extends StatelessWidget {
     semanticLabel: context.l10n.adminNavigation,
     footerBuilder: (context, compact) => SidebarAccountMenu(
       compact: compact,
-      baseUrl: context.di<CoreAppConfig>().baseUrl,
+      baseUrl: Env.api.url,
       userAvatarUrl: userAvatarUrl,
       userEmail: userEmail,
       userFullName: userFullName,

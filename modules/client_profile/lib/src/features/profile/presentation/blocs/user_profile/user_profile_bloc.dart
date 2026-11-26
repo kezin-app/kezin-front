@@ -25,7 +25,6 @@ class UserProfileBloc extends Bloc<UserProfileEvent, UserProfileState> {
     this._updateUserAvatarUseCase,
     this._removeUserAvatarUseCase,
     this._requestAccountDeletionUseCase,
-    this._appConfig,
   ) : super(const UserProfileState()) {
     on<UserProfileStarted>(_onStarted);
     on<UserProfileProfileLoaded>(_onProfileLoaded);
@@ -41,7 +40,6 @@ class UserProfileBloc extends Bloc<UserProfileEvent, UserProfileState> {
   final UpdateUserAvatarUseCase _updateUserAvatarUseCase;
   final RemoveUserAvatarUseCase _removeUserAvatarUseCase;
   final RequestAccountDeletionUseCase _requestAccountDeletionUseCase;
-  final CoreAppConfig _appConfig;
 
   Future<void> _onStarted(
     UserProfileStarted event,
@@ -55,8 +53,7 @@ class UserProfileBloc extends Bloc<UserProfileEvent, UserProfileState> {
       (appInfo) => emit(
         state.copyWith(
           appInfo: appInfo,
-          showAppBuildDetails:
-              kDebugMode || _appConfig.environment == 'development',
+          showAppBuildDetails: kDebugMode || Env.isDevelopment,
           status: const StateStatus.success(),
         ),
       ),

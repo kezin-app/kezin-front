@@ -302,27 +302,21 @@ If the alias prints, the secret value will work in CI.
 
 ### B3.3 Build config (flavor-scoped — same as iOS)
 
-Same JSON keys as `config/config.example.json` (`API_URL`, `ENVIRONMENT`, …). **Secret name = `<FLAVOR>_<KEY>`** with **FLAVOR** uppercase: `DEVELOPMENT` | `PRODUCTION`. Local builds still read `config/config.<flavor>.json`; CI passes `--dart-define` from these secrets.
+Same JSON keys as `config/config.example.json` (`API_URL`, `FLAVOR`, …). `FLAVOR` has no secret: Fastlane passes the lane's flavor (`development` | `production`). **Secret name = `<FLAVOR>_<KEY>`** with **FLAVOR** uppercase: `DEVELOPMENT` | `PRODUCTION`. Local builds still read `config/config.<flavor>.json`; CI passes `--dart-define` from these secrets.
 
 
 | Secret                                  | JSON field in that flavor's `config.*.json` |
 | --------------------------------------- | ------------------------------------------- |
 | `DEVELOPMENT_API_URL`                   | `API_URL`                                   |
-| `DEVELOPMENT_ENVIRONMENT`               | `ENVIRONMENT`                               |
 | `DEVELOPMENT_ENABLE_LOGGING`            | `ENABLE_LOGGING`                            |
 | `DEVELOPMENT_ENABLE_ANALYTICS`          | `ENABLE_ANALYTICS`                          |
+| `DEVELOPMENT_ANALYTICS_API_KEY`         | `ANALYTICS_API_KEY`                         |
 | `DEVELOPMENT_ENABLE_CRASHLYTICS`        | `ENABLE_CRASHLYTICS`                        |
-| `DEVELOPMENT_CONNECT_TIMEOUT_SECONDS`   | `CONNECT_TIMEOUT_SECONDS`                   |
-| `DEVELOPMENT_RECEIVE_TIMEOUT_SECONDS`   | `RECEIVE_TIMEOUT_SECONDS`                   |
-| `DEVELOPMENT_SEND_TIMEOUT_SECONDS`      | `SEND_TIMEOUT_SECONDS`                      |
 | `PRODUCTION_API_URL`                    | `API_URL`                                   |
-| `PRODUCTION_ENVIRONMENT`                | `ENVIRONMENT`                               |
 | `PRODUCTION_ENABLE_LOGGING`             | `ENABLE_LOGGING`                            |
 | `PRODUCTION_ENABLE_ANALYTICS`           | `ENABLE_ANALYTICS`                          |
+| `PRODUCTION_ANALYTICS_API_KEY`          | `ANALYTICS_API_KEY`                         |
 | `PRODUCTION_ENABLE_CRASHLYTICS`         | `ENABLE_CRASHLYTICS`                        |
-| `PRODUCTION_CONNECT_TIMEOUT_SECONDS`    | `CONNECT_TIMEOUT_SECONDS`                   |
-| `PRODUCTION_RECEIVE_TIMEOUT_SECONDS`    | `RECEIVE_TIMEOUT_SECONDS`                   |
-| `PRODUCTION_SEND_TIMEOUT_SECONDS`       | `SEND_TIMEOUT_SECONDS`                      |
 
 
 For a given workflow run, the workflow `inputs.flavor` must have its keystore quartet (B3.1) **and** its build-config pair (B3.3), plus the shared Play row (B3.2). Tag-based release uses the **flavor in the tag prefix** (see Step B4).
@@ -373,6 +367,6 @@ For a given workflow run, the workflow `inputs.flavor` must have its keystore qu
 | `client-development-vMAJOR.MINOR.PATCH` | `development`   |
 
 
-**Dart / compile-time defines:** app-owned `AppConfig` reads required values with `String.fromEnvironment(...)` from `apps/client_app/lib/src/common/config/app_config.dart`. **Local:** `config/*.json`. **CI:** secrets `<FLAVOR>_<KEY>` (see Step B3.3). New key: add to `config.example.json`, `String.fromEnvironment(...)` in Dart, Fastlane `DART_DEFINE_KEYS`, and `.github/workflows/client-android-deploy.yml`.
+**Dart / compile-time defines:** `Env` in `modules/core/lib/config/env.dart` reads values with `String/bool/int.fromEnvironment(...)`; code uses `Env.*` directly. **Local:** `config/*.json`. **CI:** secrets `<FLAVOR>_<KEY>` (see Step B3.3). New key: add to `config.example.json`, a field in `Env`, Fastlane `DART_DEFINE_KEYS`, and `.github/workflows/client-android-deploy.yml`.
 
 **iOS CI:** [.github/docs/ios.md](ios.md)

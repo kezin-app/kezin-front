@@ -26,16 +26,14 @@ locals {
     },
     merge([
       for environment, config in var.environment_config : {
-        "ADMIN_${upper(environment)}_API_URL"                 = config.api_url
-        "ADMIN_${upper(environment)}_ENVIRONMENT"             = environment
-        "ADMIN_${upper(environment)}_ENABLE_LOGGING"          = tostring(config.enable_logging)
-        "ADMIN_${upper(environment)}_ENABLE_ANALYTICS"        = tostring(config.enable_analytics)
-        "ADMIN_${upper(environment)}_ENABLE_CRASHLYTICS"      = tostring(config.enable_crashlytics)
-        "ADMIN_${upper(environment)}_CONNECT_TIMEOUT_SECONDS" = tostring(config.connect_timeout_seconds)
-        "ADMIN_${upper(environment)}_RECEIVE_TIMEOUT_SECONDS" = tostring(config.receive_timeout_seconds)
-        "ADMIN_${upper(environment)}_SEND_TIMEOUT_SECONDS"    = tostring(config.send_timeout_seconds)
-        "ADMIN_${upper(environment)}_WEB_BUCKET"              = aws_s3_bucket.admin_web[environment].bucket
-        "ADMIN_${upper(environment)}_PUBLISH_ROLE_ARN"        = aws_iam_role.publisher.arn
+        "ADMIN_${upper(environment)}_API_URL"            = config.api_url
+        "ADMIN_${upper(environment)}_ENVIRONMENT"        = environment
+        "ADMIN_${upper(environment)}_ENABLE_LOGGING"     = tostring(config.enable_logging)
+        "ADMIN_${upper(environment)}_ENABLE_ANALYTICS"   = tostring(config.enable_analytics)
+        "ADMIN_${upper(environment)}_ANALYTICS_API_KEY"  = config.analytics_api_key
+        "ADMIN_${upper(environment)}_ENABLE_CRASHLYTICS" = tostring(config.enable_crashlytics)
+        "ADMIN_${upper(environment)}_WEB_BUCKET"         = aws_s3_bucket.admin_web[environment].bucket
+        "ADMIN_${upper(environment)}_PUBLISH_ROLE_ARN"   = aws_iam_role.publisher.arn
       }
     ]...)
   )

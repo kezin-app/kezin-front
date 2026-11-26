@@ -1,18 +1,13 @@
 import 'package:admin_app/gen/l10n/admin_app_localizations.dart';
 import 'package:admin_app/src/common/presentation/widgets/sidebar.dart';
 import 'package:admin_app/src/common/presentation/widgets/sidebar_account_menu.dart';
-import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:get_it/get_it.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mocktail/mocktail.dart';
 import 'package:shared/shared.dart';
 import 'package:shared/ui_desktop.dart';
 
 import '../../../../../../modules/design_system/test/support/package_assets.dart';
-
-class _MockConfig extends Mock implements CoreAppConfig {}
 
 const _destinations = [
   KezinNavigationDestination(
@@ -142,13 +137,6 @@ void main() {
   });
 
   group('Sidebar', () {
-    setUp(() {
-      final config = _MockConfig();
-      when(() => config.baseUrl).thenReturn('https://example.test');
-      GetIt.instance.registerSingleton<CoreAppConfig>(config);
-    });
-    tearDown(() => GetIt.instance.reset());
-
     Sidebar sidebar({
       bool? collapsed,
       ValueChanged<bool>? onCollapsedChanged,

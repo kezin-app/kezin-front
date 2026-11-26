@@ -54,13 +54,11 @@ variable "production_reviewer_user_ids" {
 variable "environment_config" {
   description = "Non-secret Admin Flutter compile-time configuration."
   type = map(object({
-    api_url                 = string
-    enable_logging          = bool
-    enable_analytics        = bool
-    enable_crashlytics      = bool
-    connect_timeout_seconds = number
-    receive_timeout_seconds = number
-    send_timeout_seconds    = number
+    api_url            = string
+    enable_logging     = bool
+    enable_analytics   = bool
+    analytics_api_key  = string
+    enable_crashlytics = bool
   }))
 
   validation {

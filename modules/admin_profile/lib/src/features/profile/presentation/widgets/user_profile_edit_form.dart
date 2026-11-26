@@ -84,7 +84,7 @@ class UserProfileEditForm extends StatelessWidget {
                         name: fullName.value,
                         image: resolveMediaImage(
                           avatarUrl,
-                          baseUrl: context.di<CoreAppConfig>().baseUrl,
+                          baseUrl: Env.api.url,
                           // No profile version here; uploads evict the URL.
                           maxWidth: mediaDecodeSize(
                             context,

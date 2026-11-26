@@ -192,7 +192,7 @@ class UserProfileScreen extends StatelessWidget with UiFailureHandlerMixin {
   ) async {
     final image = resolveMediaImage(
       avatarUrl,
-      baseUrl: context.di<CoreAppConfig>().baseUrl,
+      baseUrl: Env.api.url,
       version: avatarVersion,
     );
     if (image == null) {

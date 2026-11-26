@@ -53,45 +53,37 @@ jobs:
           DEVELOPMENT_ROLE: ${{ vars.ADMIN_DEVELOPMENT_PUBLISH_ROLE_ARN }}
           DEVELOPMENT_ENABLE_LOGGING: ${{ vars.ADMIN_DEVELOPMENT_ENABLE_LOGGING }}
           DEVELOPMENT_ENABLE_ANALYTICS: ${{ vars.ADMIN_DEVELOPMENT_ENABLE_ANALYTICS }}
+          DEVELOPMENT_ANALYTICS_API_KEY: ${{ vars.ADMIN_DEVELOPMENT_ANALYTICS_API_KEY }}
           DEVELOPMENT_ENABLE_CRASHLYTICS: ${{ vars.ADMIN_DEVELOPMENT_ENABLE_CRASHLYTICS }}
-          DEVELOPMENT_CONNECT_TIMEOUT: ${{ vars.ADMIN_DEVELOPMENT_CONNECT_TIMEOUT_SECONDS }}
-          DEVELOPMENT_RECEIVE_TIMEOUT: ${{ vars.ADMIN_DEVELOPMENT_RECEIVE_TIMEOUT_SECONDS }}
-          DEVELOPMENT_SEND_TIMEOUT: ${{ vars.ADMIN_DEVELOPMENT_SEND_TIMEOUT_SECONDS }}
           PRODUCTION_API_URL: ${{ vars.ADMIN_PRODUCTION_API_URL }}
           PRODUCTION_BUCKET: ${{ vars.ADMIN_PRODUCTION_WEB_BUCKET }}
           PRODUCTION_ROLE: ${{ vars.ADMIN_PRODUCTION_PUBLISH_ROLE_ARN }}
           PRODUCTION_ENABLE_LOGGING: ${{ vars.ADMIN_PRODUCTION_ENABLE_LOGGING }}
           PRODUCTION_ENABLE_ANALYTICS: ${{ vars.ADMIN_PRODUCTION_ENABLE_ANALYTICS }}
+          PRODUCTION_ANALYTICS_API_KEY: ${{ vars.ADMIN_PRODUCTION_ANALYTICS_API_KEY }}
           PRODUCTION_ENABLE_CRASHLYTICS: ${{ vars.ADMIN_PRODUCTION_ENABLE_CRASHLYTICS }}
-          PRODUCTION_CONNECT_TIMEOUT: ${{ vars.ADMIN_PRODUCTION_CONNECT_TIMEOUT_SECONDS }}
-          PRODUCTION_RECEIVE_TIMEOUT: ${{ vars.ADMIN_PRODUCTION_RECEIVE_TIMEOUT_SECONDS }}
-          PRODUCTION_SEND_TIMEOUT: ${{ vars.ADMIN_PRODUCTION_SEND_TIMEOUT_SECONDS }}
         run: |
           set -euo pipefail
           case "${TARGET_ENVIRONMENT}" in
             admin-development)
-              echo "environment=development" >>"${GITHUB_OUTPUT}"
+              echo "flavor=development" >>"${GITHUB_OUTPUT}"
               echo "api_url=${DEVELOPMENT_API_URL}" >>"${GITHUB_OUTPUT}"
               echo "bucket=${DEVELOPMENT_BUCKET}" >>"${GITHUB_OUTPUT}"
               echo "role=${DEVELOPMENT_ROLE}" >>"${GITHUB_OUTPUT}"
               echo "enable_logging=${DEVELOPMENT_ENABLE_LOGGING}" >>"${GITHUB_OUTPUT}"
               echo "enable_analytics=${DEVELOPMENT_ENABLE_ANALYTICS}" >>"${GITHUB_OUTPUT}"
+              echo "analytics_api_key=${DEVELOPMENT_ANALYTICS_API_KEY}" >>"${GITHUB_OUTPUT}"
               echo "enable_crashlytics=${DEVELOPMENT_ENABLE_CRASHLYTICS}" >>"${GITHUB_OUTPUT}"
-              echo "connect_timeout=${DEVELOPMENT_CONNECT_TIMEOUT}" >>"${GITHUB_OUTPUT}"
-              echo "receive_timeout=${DEVELOPMENT_RECEIVE_TIMEOUT}" >>"${GITHUB_OUTPUT}"
-              echo "send_timeout=${DEVELOPMENT_SEND_TIMEOUT}" >>"${GITHUB_OUTPUT}"
               ;;
             admin-production)
-              echo "environment=production" >>"${GITHUB_OUTPUT}"
+              echo "flavor=production" >>"${GITHUB_OUTPUT}"
               echo "api_url=${PRODUCTION_API_URL}" >>"${GITHUB_OUTPUT}"
               echo "bucket=${PRODUCTION_BUCKET}" >>"${GITHUB_OUTPUT}"
               echo "role=${PRODUCTION_ROLE}" >>"${GITHUB_OUTPUT}"
               echo "enable_logging=${PRODUCTION_ENABLE_LOGGING}" >>"${GITHUB_OUTPUT}"
               echo "enable_analytics=${PRODUCTION_ENABLE_ANALYTICS}" >>"${GITHUB_OUTPUT}"
+              echo "analytics_api_key=${PRODUCTION_ANALYTICS_API_KEY}" >>"${GITHUB_OUTPUT}"
               echo "enable_crashlytics=${PRODUCTION_ENABLE_CRASHLYTICS}" >>"${GITHUB_OUTPUT}"
-              echo "connect_timeout=${PRODUCTION_CONNECT_TIMEOUT}" >>"${GITHUB_OUTPUT}"
-              echo "receive_timeout=${PRODUCTION_RECEIVE_TIMEOUT}" >>"${GITHUB_OUTPUT}"
-              echo "send_timeout=${PRODUCTION_SEND_TIMEOUT}" >>"${GITHUB_OUTPUT}"
               ;;
             *)
               echo "::error::Unsupported Admin target environment."
@@ -106,24 +98,20 @@ jobs:
         working-directory: apps/admin_app
         env:
           API_URL: ${{ steps.environment.outputs.api_url }}
-          ENVIRONMENT: ${{ steps.environment.outputs.environment }}
+          FLAVOR: ${{ steps.environment.outputs.flavor }}
           ENABLE_LOGGING: ${{ steps.environment.outputs.enable_logging }}
           ENABLE_ANALYTICS: ${{ steps.environment.outputs.enable_analytics }}
+          ANALYTICS_API_KEY: ${{ steps.environment.outputs.analytics_api_key }}
           ENABLE_CRASHLYTICS: ${{ steps.environment.outputs.enable_crashlytics }}
-          CONNECT_TIMEOUT: ${{ steps.environment.outputs.connect_timeout }}
-          RECEIVE_TIMEOUT: ${{ steps.environment.outputs.receive_timeout }}
-          SEND_TIMEOUT: ${{ steps.environment.outputs.send_timeout }}
         run: |
           set -euo pipefail
           flutter build web --release \
             --dart-define="API_URL=${API_URL}" \
-            --dart-define="ENVIRONMENT=${ENVIRONMENT}" \
+            --dart-define="FLAVOR=${FLAVOR}" \
             --dart-define="ENABLE_LOGGING=${ENABLE_LOGGING}" \
             --dart-define="ENABLE_ANALYTICS=${ENABLE_ANALYTICS}" \
-            --dart-define="ENABLE_CRASHLYTICS=${ENABLE_CRASHLYTICS}" \
-            --dart-define="CONNECT_TIMEOUT_SECONDS=${CONNECT_TIMEOUT}" \
-            --dart-define="RECEIVE_TIMEOUT_SECONDS=${RECEIVE_TIMEOUT}" \
-            --dart-define="SEND_TIMEOUT_SECONDS=${SEND_TIMEOUT}"
+            --dart-define="ANALYTICS_API_KEY=${ANALYTICS_API_KEY}" \
+            --dart-define="ENABLE_CRASHLYTICS=${ENABLE_CRASHLYTICS}"
 
       - name: Package immutable Admin release
         id: package

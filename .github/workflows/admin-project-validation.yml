@@ -217,13 +217,11 @@ jobs:
         run: |
           flutter build web --release \
             --dart-define=API_URL=https://admin-ci.invalid \
-            --dart-define=ENVIRONMENT=ci \
+            --dart-define=FLAVOR=ci \
             --dart-define=ENABLE_LOGGING=false \
             --dart-define=ENABLE_ANALYTICS=false \
-            --dart-define=ENABLE_CRASHLYTICS=false \
-            --dart-define=CONNECT_TIMEOUT_SECONDS=30 \
-            --dart-define=RECEIVE_TIMEOUT_SECONDS=30 \
-            --dart-define=SEND_TIMEOUT_SECONDS=30
+            --dart-define=ANALYTICS_API_KEY=ci \
+            --dart-define=ENABLE_CRASHLYTICS=false
 
       - name: Upload Admin Web quality artifact
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.0
