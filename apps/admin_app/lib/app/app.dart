@@ -1,12 +1,11 @@
 import 'dart:async';
 
-import 'package:admin_app/app/theme/app_theme_scope.dart';
 import 'package:admin_app/src/common/admin_app_localization_x.dart';
 import 'package:admin_app/src/common/config/localization/app_localization_config.dart';
 import 'package:admin_app/src/common/config/router/admin_app_router.dart';
 import 'package:admin_app/src/common/presentation/widgets/admin_debug_overlay.dart';
-import 'package:admin_preferences/admin_preferences.dart';
-import 'package:admin_profile/admin_profile.dart';
+import 'package:admin_app/src/common/presentation/widgets/admin_desktop_gate.dart';
+import 'package:admin_auth/admin_auth.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -27,15 +26,9 @@ class _AppState extends State<App> {
   late final Future<void> Function() _unauthorizedHandler = _handleUnauthorized;
   late final CoreNavigationBloc _navigationBloc = CoreNavigationBloc();
   late final AdminAppRouter _appRouter = AdminAppRouter();
-  late final UserBloc _userBloc = sl<UserBloc>()
-    ..add(const UserEvent.refreshUser());
-  late final LocaleBloc _localeBloc = sl<LocaleBloc>()
-    ..add(
-      LocaleEvent.started(
-        deviceLanguageCode:
-            WidgetsBinding.instance.platformDispatcher.locale.languageCode,
-      ),
-    );
+  // No initial event: RootNavigationScreen starts the session check once
+  // the desktop gate builds the content.
+  late final SessionBloc _sessionBloc = sl<SessionBloc>();
 
   @override
   void initState() {
@@ -48,8 +41,7 @@ class _AppState extends State<App> {
     _apiClientFactory.unregisterUnauthorizedHandler(_unauthorizedHandler);
     _showTalkerDock.dispose();
     unawaited(_navigationBloc.close());
-    unawaited(_userBloc.close());
-    unawaited(_localeBloc.close());
+    unawaited(_sessionBloc.close());
     _appRouter.dispose();
     super.dispose();
   }
@@ -58,56 +50,43 @@ class _AppState extends State<App> {
   Widget build(BuildContext context) => MultiBlocProvider(
     providers: [
       BlocProvider.value(value: _navigationBloc),
-      BlocProvider.value(value: _userBloc),
-      BlocProvider.value(value: _localeBloc),
+      BlocProvider.value(value: _sessionBloc),
     ],
-    child: AppThemeScope(
-      builder: (context, themeMode, child) =>
-          BlocBuilder<LocaleBloc, LocaleState>(
-            builder: (context, localeState) => CoreNavigationListener(
-              onAuthenticated: _refreshUser,
-              onLoggedOut: _logout,
-              onRefreshUser: _refreshUser,
-              onNavigationError: _handleNavigationError,
-              router: _appRouter,
-              child: MaterialApp.router(
-                builder: (context, child) {
-                  return AdminDebugOverlay(
-                    environment: Env.flavor,
-                    bannerColor: context.kezinColors.primary,
-                    showTalkerDock: _showTalkerDock,
-                    onOpenTalker: () => _openTalker(context),
-                    child: child ?? const SizedBox.shrink(),
-                  );
-                },
-                debugShowCheckedModeBanner: false,
-                onGenerateTitle: (context) => context.l10n.adminAppTitle,
-                routerConfig: _appRouter.config(
-                  includePrefixMatches: true,
-                  rebuildStackOnDeepLink: true,
-                  navigatorObservers: () => [
-                    TalkerRouteObserver(context.di<Talker>()),
-                  ],
-                ),
-                theme: KezinTheme.light(),
-                darkTheme: KezinTheme.dark(),
-                themeMode: themeMode,
-                localizationsDelegates:
-                    AppLocalizationConfig.appLocalizationsDelegates,
-                supportedLocales: AppLocalizationConfig.supportedLocales,
-                locale: switch (localeState.languageCode) {
-                  final String languageCode => Locale(languageCode),
-                  null => null,
-                },
-                localeResolutionCallback: (deviceLocale, supportedLocales) =>
-                    resolveSupportedLocale(
-                      deviceLocale,
-                      supportedLocales,
-                      fallback: AppLocalizationConfig.defaultLocale,
-                    ),
-              ),
+    child: CoreNavigationListener(
+      onAuthenticated: _checkSession,
+      onLoggedOut: _signOut,
+      onRefreshUser: _checkSession,
+      onNavigationError: _handleNavigationError,
+      router: _appRouter,
+      child: MaterialApp.router(
+        builder: (context, child) => AdminDebugOverlay(
+          environment: Env.flavor,
+          bannerColor: context.kezinColors.primary,
+          showTalkerDock: _showTalkerDock,
+          onOpenTalker: () => _openTalker(context),
+          child: AdminDesktopGate(child: child ?? const SizedBox.shrink()),
+        ),
+        debugShowCheckedModeBanner: false,
+        onGenerateTitle: (context) => context.l10n.adminAppTitle,
+        routerConfig: _appRouter.config(
+          includePrefixMatches: true,
+          rebuildStackOnDeepLink: true,
+          navigatorObservers: () => [
+            TalkerRouteObserver(context.di<Talker>()),
+          ],
+        ),
+        theme: KezinTheme.light(),
+        darkTheme: KezinTheme.dark(),
+        // Theme and language follow the system (themeMode and locale default).
+        localizationsDelegates: AppLocalizationConfig.appLocalizationsDelegates,
+        supportedLocales: AppLocalizationConfig.supportedLocales,
+        localeResolutionCallback: (deviceLocale, supportedLocales) =>
+            resolveSupportedLocale(
+              deviceLocale,
+              supportedLocales,
+              fallback: AppLocalizationConfig.defaultLocale,
             ),
-          ),
+      ),
     ),
   );
 
@@ -129,13 +108,13 @@ class _AppState extends State<App> {
     }
   }
 
-  void _refreshUser() => _userBloc.add(const UserEvent.refreshUser());
+  void _checkSession() => _sessionBloc.add(const SessionEvent.checkRequested());
 
-  void _logout() => _userBloc.add(const UserEvent.logout());
+  void _signOut() => _sessionBloc.add(const SessionEvent.signOutRequested());
 
   Future<void> _handleUnauthorized() async {
     if (mounted) {
-      _userBloc.add(const UserEvent.refreshUser());
+      _checkSession();
     }
   }
 

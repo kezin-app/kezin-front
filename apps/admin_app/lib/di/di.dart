@@ -1,7 +1,5 @@
 import 'package:admin_app/di/di.config.dart';
 import 'package:admin_auth/admin_auth.dart';
-import 'package:admin_preferences/admin_preferences.dart';
-import 'package:admin_profile/admin_profile.dart';
 import 'package:admin_users/admin_users.dart';
 import 'package:core/core.dart'
     show ApiClientFactory, ApiRequestHeadersProvider, sl;
@@ -12,8 +10,6 @@ import 'package:injectable/injectable.dart';
   externalPackageModulesBefore: [
     ExternalModule(CorePackageModule),
     ExternalModule(AdminAuthPackageModule),
-    ExternalModule(AdminProfilePackageModule),
-    ExternalModule(AdminPreferencesPackageModule),
     ExternalModule(AdminUsersPackageModule),
   ],
 )

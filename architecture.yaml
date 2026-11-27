@@ -12,8 +12,6 @@ groups:
 
   features:
     - admin_auth
-    - admin_preferences
-    - admin_profile
     - admin_users
     - client_auth
     - client_preferences
@@ -39,22 +37,6 @@ modules:
 
   admin_auth:
     path: modules/admin_auth
-    allow:
-      groups:
-        - core
-        - ui
-        - shared
-
-  admin_preferences:
-    path: modules/admin_preferences
-    allow:
-      groups:
-        - core
-        - ui
-        - shared
-
-  admin_profile:
-    path: modules/admin_profile
     allow:
       groups:
         - core

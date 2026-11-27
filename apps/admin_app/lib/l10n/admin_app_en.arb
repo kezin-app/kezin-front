@@ -4,14 +4,6 @@
   "dashboard": "Dashboard",
   "users": "Users",
   "logout": "Log out",
-  "editProfile": "Edit profile",
-  "notifications": "Notifications and sounds",
-  "preferences": "Preferences",
-  "devices": "Devices",
-  "language": "Language",
-  "languageEnglishNative": "English",
-  "languageRussianNative": "Русский",
-  "languageKazakhNative": "Қазақ",
   "logoutTitle": "Log out?",
   "logoutMessage": "You will need to sign in again to access the admin panel.",
   "cancel": "Cancel",
@@ -24,22 +16,27 @@
   "retry": "Try again",
   "account": "Account",
   "adminNavigation": "Admin sections",
-  "accountMenuTitle": "{name} · {email}",
+  "desktopGateTitle": "Use a desktop browser",
+  "desktopGateDescription": "Kezin Admin works in a window at least {minWidth} px wide. Open it on a computer or widen the browser window.",
+  "desktopGateSemanticsLabel": "Kezin Admin is available only in a desktop browser",
   "@account": {
-    "description": "Label of the sidebar account row when the user has neither a name nor an e-mail."
+    "description": "Label of the sidebar account row when the user has no e-mail."
   },
   "@adminNavigation": {
     "description": "Accessible name of the admin sidebar navigation."
   },
-  "@accountMenuTitle": {
-    "description": "Title of the account menu: the user name and e-mail.",
+  "@desktopGateTitle": {
+    "description": "Title of the full-screen state shown when the admin window is narrower than the desktop minimum."
+  },
+  "@desktopGateDescription": {
+    "description": "Description of the desktop gate state.",
     "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "email": {
-        "type": "String"
+      "minWidth": {
+        "type": "int"
       }
     }
+  },
+  "@desktopGateSemanticsLabel": {
+    "description": "Accessible label of the desktop gate state."
   }
 }

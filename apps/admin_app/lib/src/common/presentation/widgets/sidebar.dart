@@ -1,6 +1,5 @@
 import 'package:admin_app/src/common/admin_app_localization_x.dart';
 import 'package:admin_app/src/common/presentation/widgets/sidebar_account_menu.dart';
-import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/ui_desktop.dart';
@@ -15,15 +14,9 @@ class Sidebar extends StatelessWidget {
     required this.onSelected,
     required this.onCollapsedChanged,
     required this.onLogout,
-    required this.onEditProfileTapped,
-    required this.onNotificationsTapped,
-    required this.onPreferencesTapped,
-    required this.onDevicesTapped,
     super.key,
     this.collapsed,
     this.userEmail,
-    this.userFullName,
-    this.userAvatarUrl,
   });
 
   final List<KezinNavigationDestination> destinations;
@@ -32,13 +25,7 @@ class Sidebar extends StatelessWidget {
   final bool? collapsed;
   final ValueChanged<bool> onCollapsedChanged;
   final VoidCallback onLogout;
-  final VoidCallback onEditProfileTapped;
-  final VoidCallback onNotificationsTapped;
-  final VoidCallback onPreferencesTapped;
-  final VoidCallback onDevicesTapped;
   final String? userEmail;
-  final String? userFullName;
-  final String? userAvatarUrl;
 
   @override
   Widget build(BuildContext context) => KezinSidebar(
@@ -51,15 +38,8 @@ class Sidebar extends StatelessWidget {
     semanticLabel: context.l10n.adminNavigation,
     footerBuilder: (context, compact) => SidebarAccountMenu(
       compact: compact,
-      baseUrl: Env.api.url,
-      userAvatarUrl: userAvatarUrl,
       userEmail: userEmail,
-      userFullName: userFullName,
       onLogout: onLogout,
-      onEditProfileTapped: onEditProfileTapped,
-      onNotificationsTapped: onNotificationsTapped,
-      onPreferencesTapped: onPreferencesTapped,
-      onDevicesTapped: onDevicesTapped,
     ),
   );
 }

@@ -4,14 +4,6 @@
   "dashboard": "Главная",
   "users": "Пользователи",
   "logout": "Выйти",
-  "editProfile": "Редактировать профиль",
-  "notifications": "Уведомления и звуки",
-  "preferences": "Предпочтения",
-  "devices": "Устройства",
-  "language": "Язык",
-  "languageEnglishNative": "English",
-  "languageRussianNative": "Русский",
-  "languageKazakhNative": "Қазақ",
   "logoutTitle": "Выйти?",
   "logoutMessage": "Для доступа к панели администратора потребуется войти снова.",
   "cancel": "Отмена",
@@ -24,5 +16,7 @@
   "retry": "Повторить",
   "account": "Аккаунт",
   "adminNavigation": "Разделы админки",
-  "accountMenuTitle": "{name} · {email}"
+  "desktopGateTitle": "Откройте в браузере на компьютере",
+  "desktopGateDescription": "Kezin Админ работает в окне шириной от {minWidth} px. Откройте его на компьютере или расширьте окно браузера.",
+  "desktopGateSemanticsLabel": "Kezin Админ доступен только в браузере на компьютере"
 }

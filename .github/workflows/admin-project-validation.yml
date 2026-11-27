@@ -82,8 +82,6 @@ jobs:
           dart format --output=none --set-exit-if-changed \
             apps/admin_app \
             modules/admin_auth \
-            modules/admin_preferences \
-            modules/admin_profile \
             modules/admin_users \
             modules/core \
             modules/design_system \
@@ -110,8 +108,6 @@ jobs:
           packages=(
             apps/admin_app
             modules/admin_auth
-            modules/admin_preferences
-            modules/admin_profile
             modules/admin_users
             modules/core
             modules/design_system
@@ -146,8 +142,6 @@ jobs:
           dart run tool/validation/check_hardcoded_ui_strings.dart \
             --root apps/admin_app \
             --root modules/admin_auth \
-            --root modules/admin_preferences \
-            --root modules/admin_profile \
             --root modules/admin_users \
             --root modules/core \
             --root modules/design_system \
@@ -180,8 +174,6 @@ jobs:
           packages=(
             apps/admin_app
             modules/admin_auth
-            modules/admin_preferences
-            modules/admin_profile
             modules/admin_users
             modules/core
             modules/design_system
