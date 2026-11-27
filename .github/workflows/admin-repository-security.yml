@@ -45,8 +45,6 @@ jobs:
             --exclude-standard \
             apps/admin_app \
             modules/admin_auth \
-            modules/admin_preferences \
-            modules/admin_profile \
             modules/admin_users \
             .github/workflows/admin-\*.yml \
             .github/actions/setup-admin-flutter \

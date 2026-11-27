@@ -58,81 +58,55 @@ void main() {
   usePackageAssets();
 
   group('SidebarAccountMenu', () {
-    final calls = <String>[];
+    var logouts = 0;
 
-    SidebarAccountMenu menu({
-      String? name,
-      String? email,
-      bool compact = false,
-    }) => SidebarAccountMenu(
-      compact: compact,
-      baseUrl: 'https://example.test',
-      userFullName: name,
-      userEmail: email,
-      onLogout: () => calls.add('logout'),
-      onEditProfileTapped: () => calls.add('edit'),
-      onNotificationsTapped: () => calls.add('notifications'),
-      onPreferencesTapped: () => calls.add('preferences'),
-      onDevicesTapped: () => calls.add('devices'),
-    );
+    SidebarAccountMenu menu({String? email, bool compact = false}) =>
+        SidebarAccountMenu(
+          compact: compact,
+          userEmail: email,
+          onLogout: () => logouts++,
+        );
 
     Widget host(SidebarAccountMenu child) => SizedBox(
       width: 264,
       child: Align(alignment: Alignment.bottomCenter, child: child),
     );
 
-    setUp(calls.clear);
+    setUp(() => logouts = 0);
 
-    testWidgets('label: name, else e-mail, else "Account"; avatar', (
-      tester,
-    ) async {
-      await _pump(tester, host(menu(name: 'Aida N.', email: 'a@k.kz')));
-      expect(find.text('Aida N.'), findsOneWidget);
-      expect(find.byType(KezinAvatar), findsOneWidget);
+    testWidgets('label: e-mail, else "Account"', (tester) async {
       await _pump(tester, host(menu(email: 'a@k.kz')));
       expect(find.text('a@k.kz'), findsOneWidget);
+      await _pump(tester, host(menu(email: '  ')));
+      expect(find.text('Account'), findsOneWidget);
       await _pump(tester, host(menu()));
       expect(find.text('Account'), findsOneWidget);
     });
 
-    testWidgets('compact shows the avatar without text', (tester) async {
-      await _pump(tester, host(menu(name: 'Aida N.', compact: true)));
-      expect(find.text('Aida N.'), findsNothing);
-      expect(find.byType(KezinAvatar), findsOneWidget);
+    testWidgets('compact shows the icon without text', (tester) async {
+      await _pump(tester, host(menu(email: 'a@k.kz', compact: true)));
+      expect(find.text('a@k.kz'), findsNothing);
+      expect(find.byType(KezinNavigationItem), findsOneWidget);
     });
 
-    testWidgets('opens the menu; each item calls its callback', (
+    testWidgets('the menu is titled with the e-mail and has log out only', (
       tester,
     ) async {
-      const items = {
-        'Edit profile': 'edit',
-        'Notifications and sounds': 'notifications',
-        'Preferences': 'preferences',
-        'Devices': 'devices',
-        'Log out': 'logout',
-      };
-      for (final MapEntry(key: label, value: call) in items.entries) {
-        await _pump(tester, host(menu(name: 'Aida N.', email: 'a@k.kz')));
-        await tester.tap(find.byType(KezinNavigationItem));
-        await tester.pumpAndSettle();
-        expect(find.text('Aida N. · a@k.kz'), findsOneWidget);
-        await tester.tap(find.text(label));
-        await tester.pumpAndSettle();
-        expect(calls.last, call, reason: label);
-      }
-      expect(calls, items.values.toList());
-    });
-
-    testWidgets('log out is destructive and separated', (tester) async {
-      await _pump(tester, host(menu(name: 'Aida N.')));
+      await _pump(tester, host(menu(email: 'a@k.kz')));
       await tester.tap(find.byType(KezinNavigationItem));
       await tester.pumpAndSettle();
       final shown = tester.widget<KezinMenu>(find.byType(KezinMenu));
-      final logout = shown.items.last;
+      expect(shown.title, 'a@k.kz');
+      expect(shown.items, hasLength(1));
+      final logout = shown.items.single;
       expect(logout.label, 'Log out');
       expect(logout.destructive, isTrue);
       expect(logout.separated, isTrue);
-      expect(shown.items.every((item) => item.icon != null), isTrue);
+      expect(logout.icon, isNotNull);
+
+      await tester.tap(find.text('Log out'));
+      await tester.pumpAndSettle();
+      expect(logouts, 1);
     });
   });
 
@@ -147,15 +121,10 @@ void main() {
       collapsed: collapsed,
       onCollapsedChanged: onCollapsedChanged ?? (_) {},
       onLogout: () {},
-      onEditProfileTapped: () {},
-      onNotificationsTapped: () {},
-      onPreferencesTapped: () {},
-      onDevicesTapped: () {},
-      userFullName: 'Aida N.',
       userEmail: 'a@k.kz',
     );
 
-    testWidgets('brand, admin name, selected section, account row', (
+    testWidgets('brand, admin sections, selected section, account row', (
       tester,
     ) async {
       final handle = tester.ensureSemantics();
@@ -190,7 +159,7 @@ void main() {
             .compact,
         isTrue,
       );
-      expect(find.text('Aida N.'), findsNothing);
+      expect(find.text('a@k.kz'), findsNothing);
     });
   });
 }

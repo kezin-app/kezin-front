@@ -24,30 +24,6 @@ class AdminAppLocalizationsRu extends AdminAppLocalizations {
   String get logout => 'Выйти';
 
   @override
-  String get editProfile => 'Редактировать профиль';
-
-  @override
-  String get notifications => 'Уведомления и звуки';
-
-  @override
-  String get preferences => 'Предпочтения';
-
-  @override
-  String get devices => 'Устройства';
-
-  @override
-  String get language => 'Язык';
-
-  @override
-  String get languageEnglishNative => 'English';
-
-  @override
-  String get languageRussianNative => 'Русский';
-
-  @override
-  String get languageKazakhNative => 'Қазақ';
-
-  @override
   String get logoutTitle => 'Выйти?';
 
   @override
@@ -87,7 +63,14 @@ class AdminAppLocalizationsRu extends AdminAppLocalizations {
   String get adminNavigation => 'Разделы админки';
 
   @override
-  String accountMenuTitle(String name, String email) {
-    return '$name · $email';
+  String get desktopGateTitle => 'Откройте в браузере на компьютере';
+
+  @override
+  String desktopGateDescription(int minWidth) {
+    return 'Kezin Админ работает в окне шириной от $minWidth px. Откройте его на компьютере или расширьте окно браузера.';
   }
+
+  @override
+  String get desktopGateSemanticsLabel =>
+      'Kezin Админ доступен только в браузере на компьютере';
 }
