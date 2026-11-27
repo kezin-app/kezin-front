@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:client_app/app/theme/app_theme_scope.dart';
 import 'package:client_app/src/common/config/localization/app_localization_config.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
+import 'package:client_app/src/common/presentation/navigation/build_client_route_registry.dart';
+import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
 import 'package:client_preferences/client_preferences.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart';
@@ -25,6 +27,11 @@ class _AppState extends State<App> {
   late final Future<void> Function() _unauthorizedHandler = _handleUnauthorized;
   late final CoreNavigationBloc _navigationBloc = CoreNavigationBloc();
   late final ClientAppRouter _appRouter = ClientAppRouter();
+  final SignInRequest _signInRequest = SignInRequest();
+
+  late final ClientRouteRegistry _routeRegistry = buildClientRouteRegistry(
+    _signInRequest,
+  );
   late final UserBloc _userBloc = sl<UserBloc>()
     ..add(const UserEvent.refreshUser());
   late final LocaleBloc _localeBloc = sl<LocaleBloc>()
@@ -45,6 +52,7 @@ class _AppState extends State<App> {
   void dispose() {
     _apiClientFactory.unregisterUnauthorizedHandler(_unauthorizedHandler);
     _showTalkerDock.dispose();
+    _signInRequest.dispose();
     unawaited(_navigationBloc.close());
     unawaited(_userBloc.close());
     unawaited(_localeBloc.close());
@@ -53,58 +61,64 @@ class _AppState extends State<App> {
   }
 
   @override
-  Widget build(BuildContext context) => MultiBlocProvider(
+  Widget build(BuildContext context) => MultiRepositoryProvider(
     providers: [
-      BlocProvider.value(value: _navigationBloc),
-      BlocProvider.value(value: _userBloc),
-      BlocProvider.value(value: _localeBloc),
+      RepositoryProvider.value(value: _signInRequest),
+      RepositoryProvider.value(value: _routeRegistry),
     ],
-    child: AppThemeScope(
-      builder: (context, themeMode, child) =>
-          BlocBuilder<LocaleBloc, LocaleState>(
-            builder: (context, localeState) => CoreNavigationListener(
-              onAuthenticated: () {
-                _userBloc.add(const UserEvent.refreshUser());
-              },
-              onLoggedOut: _logout,
-              onRefreshUser: () {
-                _userBloc.add(const UserEvent.refreshUser());
-              },
-              onNavigationError: _handleNavigationError,
-              router: _appRouter,
-              child: MaterialApp.router(
-                builder: (context, child) => DebugOverlay(
-                  showTalkerDock: _showTalkerDock,
-                  onOpenTalker: () => _openTalker(context),
-                  bannerColor: context.kezinColors.primary,
-                  environment: Env.flavor,
-                  child: child ?? const SizedBox.shrink(),
-                ),
-                debugShowCheckedModeBanner: false,
-                routerConfig: _appRouter.config(
-                  navigatorObservers: () => [
-                    TalkerRouteObserver(context.di<Talker>()),
-                  ],
-                ),
-                theme: KezinTheme.light(),
-                darkTheme: KezinTheme.dark(),
-                themeMode: themeMode,
-                localizationsDelegates:
-                    AppLocalizationConfig.appLocalizationsDelegates,
-                supportedLocales: AppLocalizationConfig.supportedLocales,
-                locale: switch (localeState.languageCode) {
-                  final String languageCode => Locale(languageCode),
-                  null => null,
+    child: MultiBlocProvider(
+      providers: [
+        BlocProvider.value(value: _navigationBloc),
+        BlocProvider.value(value: _userBloc),
+        BlocProvider.value(value: _localeBloc),
+      ],
+      child: AppThemeScope(
+        builder: (context, themeMode, child) =>
+            BlocBuilder<LocaleBloc, LocaleState>(
+              builder: (context, localeState) => CoreNavigationListener(
+                onAuthenticated: () {
+                  _userBloc.add(const UserEvent.refreshUser());
                 },
-                localeResolutionCallback: (deviceLocale, supportedLocales) =>
-                    resolveSupportedLocale(
-                      deviceLocale,
-                      supportedLocales,
-                      fallback: AppLocalizationConfig.defaultLocale,
-                    ),
+                onLoggedOut: _logout,
+                onRefreshUser: () {
+                  _userBloc.add(const UserEvent.refreshUser());
+                },
+                onNavigationError: _handleNavigationError,
+                router: _appRouter,
+                child: MaterialApp.router(
+                  builder: (context, child) => DebugOverlay(
+                    showTalkerDock: _showTalkerDock,
+                    onOpenTalker: () => _openTalker(context),
+                    bannerColor: context.kezinColors.primary,
+                    environment: Env.flavor,
+                    child: child ?? const SizedBox.shrink(),
+                  ),
+                  debugShowCheckedModeBanner: false,
+                  routerConfig: _appRouter.config(
+                    navigatorObservers: () => [
+                      TalkerRouteObserver(context.di<Talker>()),
+                    ],
+                  ),
+                  theme: KezinTheme.light(),
+                  darkTheme: KezinTheme.dark(),
+                  themeMode: themeMode,
+                  localizationsDelegates:
+                      AppLocalizationConfig.appLocalizationsDelegates,
+                  supportedLocales: AppLocalizationConfig.supportedLocales,
+                  locale: switch (localeState.languageCode) {
+                    final String languageCode => Locale(languageCode),
+                    null => null,
+                  },
+                  localeResolutionCallback: (deviceLocale, supportedLocales) =>
+                      resolveSupportedLocale(
+                        deviceLocale,
+                        supportedLocales,
+                        fallback: AppLocalizationConfig.defaultLocale,
+                      ),
+                ),
               ),
             ),
-          ),
+      ),
     ),
   );
 

@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_app/src/common/presentation/navigation/client_root_route_resolver.dart';
 import 'package:client_auth/client_auth.dart';
@@ -6,47 +7,91 @@ import 'package:core/core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/shared.dart';
 
+List<String> _names(
+  UserState state, {
+  bool signInRequested = false,
+}) => [
+  for (final PageRouteInfo<dynamic> route in clientRoutesForUserState(
+    state,
+    signInRequested: signInRequested,
+  ))
+    route.routeName,
+];
+
 void main() {
   test('keeps recoverable session failures away from auth', () {
     const failure = UnknownFailure(source: 'test');
 
+    expect(_names(const UserState()), [SplashRoute.name]);
     expect(
-      clientRouteForUserState(const UserState()).routeName,
-      SplashRoute.name,
+      _names(const UserState(status: StateStatus.loading())),
+      [SplashRoute.name],
     );
     expect(
-      clientRouteForUserState(
+      _names(
         const UserState(status: StateStatus.error(failure)),
-      ).routeName,
-      SplashRoute.name,
+        signInRequested: true,
+      ),
+      [SplashRoute.name],
     );
   });
 
-  test('opens auth only for a confirmed empty session', () {
+  test('opens the shell for a guest (BRQ-01 R18, AC21)', () {
     expect(
-      clientRouteForUserState(
+      _names(const UserState(status: StateStatus.success())),
+      [MainNavigationRoute.name],
+    );
+  });
+
+  test('stacks the auth flow over the shell on request (AC22)', () {
+    expect(
+      _names(
         const UserState(status: StateStatus.success()),
-      ).routeName,
-      AuthWrapperRoute.name,
+        signInRequested: true,
+      ),
+      [MainNavigationRoute.name, AuthWrapperRoute.name],
+    );
+  });
+
+  test('keeps the shell under the flow while the session loads', () {
+    expect(
+      _names(
+        const UserState(status: StateStatus.loading()),
+        signInRequested: true,
+      ),
+      [MainNavigationRoute.name, AuthWrapperRoute.name],
     );
   });
 
   test('opens the main shell for an active configured user', () {
     expect(
-      clientRouteForUserState(
-        UserState(user: _user, status: const StateStatus.success()),
-      ).routeName,
-      MainNavigationRoute.name,
+      _names(
+        UserState(user: _user(), status: const StateStatus.success()),
+        signInRequested: true,
+      ),
+      [MainNavigationRoute.name],
+    );
+  });
+
+  test('opens registration for a user without profile data', () {
+    expect(
+      _names(
+        UserState(
+          user: _user(isUserDataUploaded: false),
+          status: const StateStatus.success(),
+        ),
+      ),
+      [UserDataRegistrationRoute.name],
     );
   });
 }
 
-final _user = User(
+User _user({bool isUserDataUploaded = true}) => User(
   id: 'user-1',
   email: 'user@example.com',
   role: UserRole.user,
   status: UserStatus.active,
   isVerified: true,
   createdAt: DateTime.utc(2026),
-  isUserDataUploaded: true,
+  isUserDataUploaded: isUserDataUploaded,
 );

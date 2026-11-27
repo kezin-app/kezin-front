@@ -1,0 +1,20 @@
+import 'package:flutter/foundation.dart';
+
+/// The declarative "sign-in requested" flag of the root router: while it
+/// is set, a guest sees the auth flow stacked over the main shell (BRQ-01
+/// R18, AC22). Closing the flow or a user appearing clears it. It keeps no
+/// pending destination or action (Story 101.7).
+class SignInRequest {
+  final ValueNotifier<bool> _requested = ValueNotifier(false);
+
+  /// Whether the auth flow is stacked over the shell.
+  ValueListenable<bool> get requested => _requested;
+
+  /// Stacks the auth flow over the shell.
+  void request() => _requested.value = true;
+
+  /// Removes the auth flow from the stack.
+  void clear() => _requested.value = false;
+
+  void dispose() => _requested.dispose();
+}

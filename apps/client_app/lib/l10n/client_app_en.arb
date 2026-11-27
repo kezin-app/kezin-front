@@ -1,13 +1,33 @@
 {
   "@@locale": "en",
-  "home": "Home",
-  "profile": "Profile",
-  "homeItem": "Home item {number}",
-  "@homeItem": {
-    "placeholders": {
-      "number": {"type": "int"}
-    }
-  },
+  "mainNavigationFeed": "Feed",
+  "mainNavigationMyEvents": "My events",
+  "mainNavigationCreate": "Create",
+  "mainNavigationNotifications": "Notifications",
+  "mainNavigationProfile": "Profile",
+  "feedPlaceholderTitle": "No meetups yet",
+  "feedPlaceholderDescription": "Meetups in Almaty will appear here soon.",
+  "myEventsPlaceholderTitle": "Your meetups will be here",
+  "myEventsPlaceholderDescription": "Meetups you join or host will appear here.",
+  "notificationsPlaceholderTitle": "No notifications yet",
+  "notificationsPlaceholderDescription": "Changes to your meetups and replies to your requests will appear here.",
+  "registrationWallRegister": "Register",
+  "registrationWallSignIn": "Already have an account? Sign in",
+  "myEventsWallTitle": "Your meetups will be here",
+  "myEventsWallDescription": "Register and the meetups you join will appear here together with their chats.",
+  "myEventsWallBenefitSignUps": "Your sign-ups and your meetups",
+  "myEventsWallBenefitChats": "Meetup chats",
+  "myEventsWallBenefitReminders": "Reminders and attendance confirmation",
+  "notificationsWallTitle": "Your notifications will be here",
+  "notificationsWallDescription": "After you register, changes to your meetups and replies to your requests and appeals will arrive here.",
+  "notificationsWallBenefitChanges": "Rescheduled and cancelled meetups",
+  "notificationsWallBenefitReplies": "Replies to requests and appeals",
+  "notificationsWallBenefitInvitations": "Meetup invitations",
+  "profileWallTitle": "Create your profile",
+  "profileWallDescription": "With a profile you can join meetups and host your own.",
+  "profileWallBenefitProfile": "A profile with a cover and interests",
+  "profileWallBenefitEvents": "Creating your own meetups",
+  "profileWallBenefitSettings": "Settings, consents and data",
   "profilePreferencesNotificationsAndSounds": "Notifications and sounds",
   "profilePreferencesAppearance": "Appearance",
   "profilePreferencesLanguage": "Language",
@@ -17,21 +37,37 @@
   "appVersionWithBuild": "Version {version} ({buildNumber})",
   "@appVersionWithBuild": {
     "placeholders": {
-      "version": {"type": "String"},
-      "buildNumber": {"type": "String"}
+      "version": {
+        "type": "String"
+      },
+      "buildNumber": {
+        "type": "String"
+      }
     }
   },
   "appNameValue": "App: {appName}",
   "@appNameValue": {
-    "placeholders": {"appName": {"type": "String"}}
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
   },
   "appPackageNameValue": "Package: {packageName}",
   "@appPackageNameValue": {
-    "placeholders": {"packageName": {"type": "String"}}
+    "placeholders": {
+      "packageName": {
+        "type": "String"
+      }
+    }
   },
   "appBuildNumberValue": "Build number: {buildNumber}",
   "@appBuildNumberValue": {
-    "placeholders": {"buildNumber": {"type": "String"}}
+    "placeholders": {
+      "buildNumber": {
+        "type": "String"
+      }
+    }
   },
   "profileAvatarRemoveDialogTitle": "Remove avatar?",
   "profileAvatarRemoveDialogMessage": "Your current avatar will be removed from your profile.",

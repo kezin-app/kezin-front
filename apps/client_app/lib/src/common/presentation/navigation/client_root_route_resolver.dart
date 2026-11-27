@@ -5,25 +5,45 @@ import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart';
 import 'package:shared/shared.dart';
 
-PageRouteInfo<dynamic> clientRouteForUserState(UserState state) {
+/// The declarative root stack for [state].
+///
+/// A guest (a confirmed empty session) lands on the main shell (BRQ-01
+/// R18, S11, AC21); with [signInRequested] the auth flow is stacked over
+/// it (AC22), also while the session loads after sign-in. Otherwise a
+/// loading or failed session without a user keeps the splash.
+List<PageRouteInfo<dynamic>> clientRoutesForUserState(
+  UserState state, {
+  required bool signInRequested,
+}) {
   final user = state.user;
   if (user != null) {
-    return switch (user.status) {
-      UserStatus.blocked => const UserBlockedRoute(),
-      UserStatus.deletionRequested => UserDeletionRequestedRoute(),
-      UserStatus.deleted => UserDeletionRequestedRoute(isDeleted: true),
-      UserStatus.active =>
-        user.isUserDataUploaded
-            ? const MainNavigationRoute()
-            : const UserDataRegistrationRoute(),
-    };
+    return [
+      switch (user.status) {
+        UserStatus.blocked => const UserBlockedRoute(),
+        UserStatus.deletionRequested => UserDeletionRequestedRoute(),
+        UserStatus.deleted => UserDeletionRequestedRoute(isDeleted: true),
+        UserStatus.active =>
+          user.isUserDataUploaded
+              ? const MainNavigationRoute()
+              : const UserDataRegistrationRoute(),
+      },
+    ];
+  }
+
+  // Sign-in completed and the session is loading: keep the shell (and its
+  // selected tab) under the flow until the user appears.
+  if (signInRequested && state.status.isLoading) {
+    return const [MainNavigationRoute(), AuthWrapperRoute()];
   }
 
   if (state.status.isInitial ||
       state.status.isLoading ||
       state.status.isError) {
-    return const SplashRoute();
+    return const [SplashRoute()];
   }
 
-  return const AuthWrapperRoute();
+  return [
+    const MainNavigationRoute(),
+    if (signInRequested) const AuthWrapperRoute(),
+  ];
 }

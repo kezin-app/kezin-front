@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:client_auth/src/common/config/router/client_auth_router.dart';
 import 'package:client_auth/src/common/presentation/extensions/client_auth_context_x.dart';
 import 'package:client_auth/src/features/auth/presentation/blocs/auth/auth_bloc.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
+import 'package:design_system/ui_mobile.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
@@ -65,8 +68,18 @@ class _AuthEmailScreenState extends State<AuthEmailScreen>
       },
       builder: (context, state) {
         final canSubmit = state.emailField.value?.trim().isNotEmpty ?? false;
+        // The flow opens over the guest shell (BRQ-01 R18, AC22): closing
+        // its first screen pops the whole flow from the root router.
+        final flowRouter = context.router.parent<StackRouter>();
+        final close = flowRouter != null && flowRouter.canPop()
+            ? () => unawaited(flowRouter.maybePop())
+            : null;
         return Scaffold(
-          appBar: AppBar(title: Text(l10n.authTitle)),
+          appBar: KezinAppBar(
+            title: l10n.authTitle,
+            showBack: close != null,
+            onBack: close,
+          ),
           body: Padding(
             padding: const EdgeInsets.all(KezinSpacing.spacing16),
             child: Column(

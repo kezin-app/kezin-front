@@ -12,8 +12,22 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 @RoutePage()
-class UserProfileScreen extends StatelessWidget with UiFailureHandlerMixin {
+class UserProfileScreen extends StatefulWidget {
   const UserProfileScreen({super.key});
+
+  @override
+  State<UserProfileScreen> createState() => _UserProfileScreenState();
+}
+
+class _UserProfileScreenState extends State<UserProfileScreen>
+    with UiFailureHandlerMixin {
+  final ScrollController _scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -22,96 +36,102 @@ class UserProfileScreen extends StatelessWidget with UiFailureHandlerMixin {
           previous.avatarStatus != current.avatarStatus,
       listener: _onAvatarStatusChanged,
       child: Scaffold(
-        body: CustomScrollView(
-          slivers: [
-            BlocBuilder<UserProfileBloc, UserProfileState>(
-              builder: (context, state) {
-                final profile = state.profile;
-                final avatarUrl = profile?.avatarUrl;
-                return UserProfileAppBar(
-                  fullName: state.profile?.fullName,
-                  email: state.user?.email,
-                  avatarUrl: state.profile?.avatarUrl,
-                  avatarVersion: profile?.updatedAt,
-                  avatarLoading: state.avatarStatus.isLoading,
-                  avatarLoadingProgress: state.avatarUploadProgress,
-                  onShare: () {},
-                  onEdit: () => context.read<CoreNavigationBloc>().add(
-                    const CoreNavigationEvent.push(UserProfileEditRoute()),
-                  ),
-                  onViewAvatar: avatarUrl == null || avatarUrl.trim().isEmpty
-                      ? null
-                      : () => _showAvatar(
-                          context,
-                          profile?.fullName,
-                          avatarUrl,
-                          profile?.updatedAt,
-                        ),
-                  onChangeAvatar: () => _pickAvatar(context),
-                  onRemoveAvatar: profile?.avatarUrl == null
-                      ? null
-                      : () => _confirmRemoveAvatar(context),
-                  phoneNumber: profile?.phoneNumber?.displayValue,
-                );
-              },
-            ),
-
-            SliverToBoxAdapter(
-              child: KezinListView(
-                groups: [
-                  UserPreferencesItemsList(
-                    onNotificationsTap: () =>
-                        context.read<CoreNavigationBloc>().add(
-                          const CoreNavigationEvent.push(
-                            UserPreferencesNotificationsRoute(),
-                          ),
-                        ),
-                    onAppearanceTap: () =>
-                        context.read<CoreNavigationBloc>().add(
-                          const CoreNavigationEvent.push(
-                            UserPreferencesAppearanceRoute(),
-                          ),
-                        ),
-                    onLanguageTap: () => context.read<CoreNavigationBloc>().add(
-                      const CoreNavigationEvent.push(
-                        UserPreferencesLocaleRoute(),
-                      ),
+        // Re-tapping the Profile tab scrolls back to the top (BRQ-01 R18).
+        body: MainTabScrollToTop(
+          controller: _scrollController,
+          child: CustomScrollView(
+            controller: _scrollController,
+            slivers: [
+              BlocBuilder<UserProfileBloc, UserProfileState>(
+                builder: (context, state) {
+                  final profile = state.profile;
+                  final avatarUrl = profile?.avatarUrl;
+                  return UserProfileAppBar(
+                    fullName: state.profile?.fullName,
+                    email: state.user?.email,
+                    avatarUrl: state.profile?.avatarUrl,
+                    avatarVersion: profile?.updatedAt,
+                    avatarLoading: state.avatarStatus.isLoading,
+                    avatarLoadingProgress: state.avatarUploadProgress,
+                    onShare: () {},
+                    onEdit: () => context.read<CoreNavigationBloc>().add(
+                      const CoreNavigationEvent.push(UserProfileEditRoute()),
                     ),
-                  ),
-                  KezinListGroup(
-                    children: [
-                      KezinSettingsRow(
-                        title: context.l10n.profilePreferencesDevices,
-                        leadingIcon: KezinIcons.settings,
-                        onTap: () => context.read<CoreNavigationBloc>().add(
-                          const CoreNavigationEvent.push(SessionsRoute()),
-                        ),
-                      ),
-                    ],
-                  ),
-                  AppSupportItemsList(onFAQTap: () {}, onSupportTap: () {}),
-                ],
+                    onViewAvatar: avatarUrl == null || avatarUrl.trim().isEmpty
+                        ? null
+                        : () => _showAvatar(
+                            context,
+                            profile?.fullName,
+                            avatarUrl,
+                            profile?.updatedAt,
+                          ),
+                    onChangeAvatar: () => _pickAvatar(context),
+                    onRemoveAvatar: profile?.avatarUrl == null
+                        ? null
+                        : () => _confirmRemoveAvatar(context),
+                    phoneNumber: profile?.phoneNumber?.displayValue,
+                  );
+                },
               ),
-            ),
-            Builder(
-              builder: (context) {
-                final appInfo = context.select<UserProfileBloc, AppInfo?>(
-                  (bloc) => bloc.state.appInfo,
-                );
-                final showAppBuildDetails = context
-                    .select<UserProfileBloc, bool>(
-                      (bloc) => bloc.state.showAppBuildDetails,
-                    );
-                return AppVersionView(
-                  version: appInfo?.version,
-                  buildNumber: appInfo?.buildNumber,
-                  appName: appInfo?.appName,
-                  packageName: appInfo?.packageName,
-                  showBuildDetails: showAppBuildDetails,
-                );
-              },
-            ),
-          ],
+
+              SliverToBoxAdapter(
+                child: KezinListView(
+                  groups: [
+                    UserPreferencesItemsList(
+                      onNotificationsTap: () =>
+                          context.read<CoreNavigationBloc>().add(
+                            const CoreNavigationEvent.push(
+                              UserPreferencesNotificationsRoute(),
+                            ),
+                          ),
+                      onAppearanceTap: () =>
+                          context.read<CoreNavigationBloc>().add(
+                            const CoreNavigationEvent.push(
+                              UserPreferencesAppearanceRoute(),
+                            ),
+                          ),
+                      onLanguageTap: () =>
+                          context.read<CoreNavigationBloc>().add(
+                            const CoreNavigationEvent.push(
+                              UserPreferencesLocaleRoute(),
+                            ),
+                          ),
+                    ),
+                    KezinListGroup(
+                      children: [
+                        KezinSettingsRow(
+                          title: context.l10n.profilePreferencesDevices,
+                          leadingIcon: KezinIcons.settings,
+                          onTap: () => context.read<CoreNavigationBloc>().add(
+                            const CoreNavigationEvent.push(SessionsRoute()),
+                          ),
+                        ),
+                      ],
+                    ),
+                    AppSupportItemsList(onFAQTap: () {}, onSupportTap: () {}),
+                  ],
+                ),
+              ),
+              Builder(
+                builder: (context) {
+                  final appInfo = context.select<UserProfileBloc, AppInfo?>(
+                    (bloc) => bloc.state.appInfo,
+                  );
+                  final showAppBuildDetails = context
+                      .select<UserProfileBloc, bool>(
+                        (bloc) => bloc.state.showAppBuildDetails,
+                      );
+                  return AppVersionView(
+                    version: appInfo?.version,
+                    buildNumber: appInfo?.buildNumber,
+                    appName: appInfo?.appName,
+                    packageName: appInfo?.packageName,
+                    showBuildDetails: showAppBuildDetails,
+                  );
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );

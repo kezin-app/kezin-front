@@ -1,13 +1,33 @@
 {
   "@@locale": "kk",
-  "home": "Басты бет",
-  "profile": "Профиль",
-  "homeItem": "Элемент {number}",
-  "@homeItem": {
-    "placeholders": {
-      "number": {"type": "int"}
-    }
-  },
+  "mainNavigationFeed": "Лента",
+  "mainNavigationMyEvents": "Менің кездесулерім",
+  "mainNavigationCreate": "Құру",
+  "mainNavigationNotifications": "Хабарландырулар",
+  "mainNavigationProfile": "Профиль",
+  "feedPlaceholderTitle": "Әзірге кездесулер жоқ",
+  "feedPlaceholderDescription": "Жақында мұнда Алматыдағы кездесулер пайда болады.",
+  "myEventsPlaceholderTitle": "Мұнда сіздің кездесулеріңіз болады",
+  "myEventsPlaceholderDescription": "Сіз жазылған және өзіңіз өткізетін кездесулер осында пайда болады.",
+  "notificationsPlaceholderTitle": "Әзірге хабарландыру жоқ",
+  "notificationsPlaceholderDescription": "Мұнда кездесулеріңіздегі өзгерістер мен өтінімдерге жауаптар келеді.",
+  "registrationWallRegister": "Тіркелу",
+  "registrationWallSignIn": "Аккаунтыңыз бар ма? Кіру",
+  "myEventsWallTitle": "Мұнда сіздің кездесулеріңіз болады",
+  "myEventsWallDescription": "Тіркеліңіз — сіз жазылған кездесулер чаттарымен бірге осында пайда болады.",
+  "myEventsWallBenefitSignUps": "Сіздің жазылуларыңыз бен кездесулеріңіз",
+  "myEventsWallBenefitChats": "Кездесу чаттары",
+  "myEventsWallBenefitReminders": "Еске салғыштар және қатысуды растау",
+  "notificationsWallTitle": "Мұнда хабарландырулар болады",
+  "notificationsWallDescription": "Тіркелгеннен кейін мұнда кездесулеріңіздегі өзгерістер, өтінімдер мен өтініштерге жауаптар келеді.",
+  "notificationsWallBenefitChanges": "Кездесулеріңізді ауыстыру және болдырмау",
+  "notificationsWallBenefitReplies": "Өтінімдер мен өтініштерге жауаптар",
+  "notificationsWallBenefitInvitations": "Кездесуге шақырулар",
+  "profileWallTitle": "Профиліңізді жасаңыз",
+  "profileWallDescription": "Профильмен кездесулерге жазылып, өз кездесулеріңізді өткізе аласыз.",
+  "profileWallBenefitProfile": "Мұқабасы мен қызығушылықтары бар профиль",
+  "profileWallBenefitEvents": "Өз кездесулеріңізді құру",
+  "profileWallBenefitSettings": "Баптаулар, келісімдер және деректер",
   "profilePreferencesNotificationsAndSounds": "Хабарландырулар мен дыбыстар",
   "profilePreferencesAppearance": "Сыртқы көрініс",
   "profilePreferencesLanguage": "Тіл",
@@ -17,21 +37,37 @@
   "appVersionWithBuild": "Нұсқа {version} ({buildNumber})",
   "@appVersionWithBuild": {
     "placeholders": {
-      "version": {"type": "String"},
-      "buildNumber": {"type": "String"}
+      "version": {
+        "type": "String"
+      },
+      "buildNumber": {
+        "type": "String"
+      }
     }
   },
   "appNameValue": "Қолданба: {appName}",
   "@appNameValue": {
-    "placeholders": {"appName": {"type": "String"}}
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
   },
   "appPackageNameValue": "Пакет: {packageName}",
   "@appPackageNameValue": {
-    "placeholders": {"packageName": {"type": "String"}}
+    "placeholders": {
+      "packageName": {
+        "type": "String"
+      }
+    }
   },
   "appBuildNumberValue": "Жинақ нөмірі: {buildNumber}",
   "@appBuildNumberValue": {
-    "placeholders": {"buildNumber": {"type": "String"}}
+    "placeholders": {
+      "buildNumber": {
+        "type": "String"
+      }
+    }
   },
   "profileAvatarRemoveDialogTitle": "Аватарды жою керек пе?",
   "profileAvatarRemoveDialogMessage": "Қазіргі аватар профиліңізден жойылады.",
