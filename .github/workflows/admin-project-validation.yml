@@ -103,6 +103,10 @@ jobs:
       - name: Restore Admin Flutter and dependencies
         uses: ./.github/actions/setup-admin-flutter
 
+      - name: Check the generated admin_api client
+        working-directory: modules/admin_api
+        run: dart run tool/generate.dart --check
+
       - name: Analyze Admin dependency scope
         run: |
           set -euo pipefail
