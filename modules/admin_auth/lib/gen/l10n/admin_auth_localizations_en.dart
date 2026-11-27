@@ -48,4 +48,55 @@ class AdminAuthLocalizationsEn extends AdminAuthLocalizations {
 
   @override
   String get authErrorGeneric => 'Could not sign in. Try again.';
+
+  @override
+  String get passwordSetupTitle => 'Set your password';
+
+  @override
+  String get passwordSetupDescription =>
+      'You will sign in to the admin with your email and this password.';
+
+  @override
+  String get passwordSetupPasswordLabel => 'New password';
+
+  @override
+  String get passwordSetupPasswordHelper => 'At least 12 characters.';
+
+  @override
+  String get passwordSetupConfirmationLabel => 'Repeat the password';
+
+  @override
+  String get passwordSetupSubmit => 'Set password';
+
+  @override
+  String get passwordSetupErrorTooShort => 'Use at least 12 characters.';
+
+  @override
+  String get passwordSetupErrorTooLong =>
+      'The password is too long. Use fewer characters.';
+
+  @override
+  String get passwordSetupErrorMismatch => 'The passwords do not match.';
+
+  @override
+  String get passwordSetupErrorTooWeak =>
+      'This password is too easy to guess. Choose another one.';
+
+  @override
+  String get passwordSetupErrorGeneric =>
+      'Could not set the password. Try again.';
+
+  @override
+  String get passwordSetupLinkInvalidTitle => 'This link no longer works';
+
+  @override
+  String get passwordSetupLinkInvalidDescription =>
+      'The setup link has already been used or is older than 72 hours. Ask the Admin for a new link.';
+
+  @override
+  String get passwordSetupGoToSignIn => 'Go to sign-in';
+
+  @override
+  String get passwordSetupSuccess =>
+      'Password set. Sign in with your email and the new password.';
 }

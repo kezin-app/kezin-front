@@ -10,12 +10,14 @@ void main() {
     expect(route.page.name, AdminAuthWrapperRoute.name);
   });
 
-  test('declares only the sign-in form as a child route', () {
+  test('declares the sign-in form and password setup as child routes', () {
     final children = adminAuthRoutes.single.children;
 
     expect(children, isNotNull);
-    expect(children, hasLength(1));
-    expect(children?.single.path, AdminAuthNavigationPaths.signInForm);
-    expect(children?.single.page.name, AdminSignInRoute.name);
+    expect(children, hasLength(2));
+    expect(children?.first.path, AdminAuthNavigationPaths.signInForm);
+    expect(children?.first.page.name, AdminSignInRoute.name);
+    expect(children?.last.path, AdminAuthNavigationPaths.passwordSetup);
+    expect(children?.last.page.name, AdminPasswordSetupRoute.name);
   });
 }

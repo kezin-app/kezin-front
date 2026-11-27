@@ -10,5 +10,20 @@
   "authErrorAccountDisabled": "Эта учётная запись отключена. Обратитесь к администратору.",
   "authErrorAccountSuspended": "Эта учётная запись приостановлена.",
   "authErrorRateLimited": "Слишком много попыток входа. Подождите минуту и попробуйте снова.",
-  "authErrorGeneric": "Не удалось войти. Попробуйте ещё раз."
+  "authErrorGeneric": "Не удалось войти. Попробуйте ещё раз.",
+  "passwordSetupTitle": "Задайте пароль",
+  "passwordSetupDescription": "Вы будете входить в панель администратора по электронной почте и этому паролю.",
+  "passwordSetupPasswordLabel": "Новый пароль",
+  "passwordSetupPasswordHelper": "Не менее 12 символов.",
+  "passwordSetupConfirmationLabel": "Повторите пароль",
+  "passwordSetupSubmit": "Задать пароль",
+  "passwordSetupErrorTooShort": "Используйте не менее 12 символов.",
+  "passwordSetupErrorTooLong": "Пароль слишком длинный. Используйте меньше символов.",
+  "passwordSetupErrorMismatch": "Пароли не совпадают.",
+  "passwordSetupErrorTooWeak": "Этот пароль легко подобрать. Выберите другой.",
+  "passwordSetupErrorGeneric": "Не удалось задать пароль. Попробуйте ещё раз.",
+  "passwordSetupLinkInvalidTitle": "Ссылка больше не действует",
+  "passwordSetupLinkInvalidDescription": "Ссылка для создания пароля уже использована или старше 72 часов. Попросите администратора прислать новую ссылку.",
+  "passwordSetupGoToSignIn": "Перейти ко входу",
+  "passwordSetupSuccess": "Пароль задан. Войдите с электронной почтой и новым паролем."
 }

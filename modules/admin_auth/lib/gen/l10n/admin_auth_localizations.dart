@@ -169,6 +169,96 @@ abstract class AdminAuthLocalizations {
   /// In en, this message translates to:
   /// **'Could not sign in. Try again.'**
   String get authErrorGeneric;
+
+  /// No description provided for @passwordSetupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your password'**
+  String get passwordSetupTitle;
+
+  /// No description provided for @passwordSetupDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'You will sign in to the admin with your email and this password.'**
+  String get passwordSetupDescription;
+
+  /// No description provided for @passwordSetupPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get passwordSetupPasswordLabel;
+
+  /// No description provided for @passwordSetupPasswordHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 12 characters.'**
+  String get passwordSetupPasswordHelper;
+
+  /// No description provided for @passwordSetupConfirmationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat the password'**
+  String get passwordSetupConfirmationLabel;
+
+  /// No description provided for @passwordSetupSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Set password'**
+  String get passwordSetupSubmit;
+
+  /// No description provided for @passwordSetupErrorTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 12 characters.'**
+  String get passwordSetupErrorTooShort;
+
+  /// Password setup error for a password over 72 bytes UTF-8 (bcrypt limit).
+  ///
+  /// In en, this message translates to:
+  /// **'The password is too long. Use fewer characters.'**
+  String get passwordSetupErrorTooLong;
+
+  /// No description provided for @passwordSetupErrorMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The passwords do not match.'**
+  String get passwordSetupErrorMismatch;
+
+  /// Password setup error PASSWORD_TOO_WEAK from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'This password is too easy to guess. Choose another one.'**
+  String get passwordSetupErrorTooWeak;
+
+  /// No description provided for @passwordSetupErrorGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not set the password. Try again.'**
+  String get passwordSetupErrorGeneric;
+
+  /// No description provided for @passwordSetupLinkInvalidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This link no longer works'**
+  String get passwordSetupLinkInvalidTitle;
+
+  /// Full-screen state for a used, expired (72 h) or malformed setup link; the Admin issues a new one.
+  ///
+  /// In en, this message translates to:
+  /// **'The setup link has already been used or is older than 72 hours. Ask the Admin for a new link.'**
+  String get passwordSetupLinkInvalidDescription;
+
+  /// No description provided for @passwordSetupGoToSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to sign-in'**
+  String get passwordSetupGoToSignIn;
+
+  /// Snackbar on the sign-in screen after the first password is set.
+  ///
+  /// In en, this message translates to:
+  /// **'Password set. Sign in with your email and the new password.'**
+  String get passwordSetupSuccess;
 }
 
 class _AdminAuthLocalizationsDelegate
