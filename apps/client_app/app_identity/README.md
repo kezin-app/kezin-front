@@ -1,0 +1,141 @@
+# Client app identity
+
+Everything that identifies the client app on a device lives here, one folder
+per flavor: the app name, the bundle id / application id, the launcher icon
+and the splash screen. The files are committed and are the only source of
+these values for local builds, Xcode and CI. They hold no secrets.
+
+```text
+app_identity/
+├── development/
+│   ├── app_identity.xcconfig        # app name, bundle id, icon set, launch screen
+│   ├── flutter_launcher_icons.yaml  # flutter_launcher_icons config
+│   ├── flutter_native_splash.yaml   # flutter_native_splash config
+│   └── images/
+│       ├── icon.png
+│       └── icon_foreground.png
+└── production/                      # same files
+```
+
+## App name and bundle id
+
+`<flavor>/app_identity.xcconfig`:
+
+```text
+APP_DISPLAY_NAME = Kezin
+PRODUCT_BUNDLE_IDENTIFIER = app.kezin.mobile
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon-production
+LAUNCH_SCREEN_STORYBOARD = LaunchScreenProduction
+```
+
+The name is the same in every app language (ru, kk, en).
+
+The file is read directly, with no generation step:
+
+| Reader | How |
+| --- | --- |
+| iOS (`flutter build`, Xcode Run, Fastlane) | `#include` in `ios/Flutter/{Debug,Release,Profile}-<flavor>.xcconfig`; the plain `Debug` and `Release` configurations include the production file. |
+| Android | `android/app/build.gradle.kts` loads it with `java.util.Properties` (UTF-8) and sets `applicationId` and the `appName` manifest placeholder (`android:label`) per flavor. |
+| Fastlane | `ios/fastlane` and `android/fastlane` (`helpers.rb`, `Appfile`) read `PRODUCT_BUNDLE_IDENTIFIER`. |
+
+Dart code does not read this file. Use `package_info_plus` to read the name or
+bundle id at runtime.
+
+Format rules, because Xcode, Gradle and Fastlane all parse the file:
+
+- only `KEY = value` lines;
+- no comments, no quotes, no `$(...)` references, no backslashes;
+- UTF-8.
+
+A bundle id cannot change after the first App Store or Google Play upload.
+
+## Launcher icon
+
+`images/icon.png` and `images/icon_foreground.png` come from the Figma
+component set `Brand/AppIcon` (file `7l2e5xOni22SaMrFMbhnQ5`, page
+`00 — Foundations`, section `07 · App Icon`, node `61982:65`). Never retouch
+the artwork here: change the component in Figma and export again.
+
+| File | Figma variant (node) | Format |
+| --- | --- | --- |
+| `production/images/icon.png` | `Client / Production` (`61982:44`) | 1024 x 1024, opaque, no alpha channel |
+| `development/images/icon.png` | `Client / Development` (`61982:49`) | 1024 x 1024, opaque, no alpha channel |
+| `production/images/icon_foreground.png` | `Client / Production` without the tile background | 1024 x 1024, transparent |
+| `development/images/icon_foreground.png` | `Client / Development` without the tile background | 1024 x 1024, transparent |
+
+The admin web icons come from the third variant, `Admin` (`61982:56`); see
+`apps/admin_app/README.md`.
+
+Export from Figma at 1024 x 1024 in the `Light` mode of the `M3` variable
+collection:
+
+- `icon.png`: export of the variant. Figma always writes RGBA and iOS sources
+  must have no alpha channel, so re-encode the file from RGBA to RGB. This
+  drops the alpha channel only (every alpha value is 255); no pixel changes.
+- `icon_foreground.png`: export of a temporary copy of the variant with the
+  tile background hidden. Delete the copy after the export; the component set
+  itself is not changed. Store the file exactly as exported.
+
+`icon.png` is the source of the iOS icons and of the legacy Android icons.
+`icon_foreground.png` is the foreground layer of the Android adaptive icon. Its
+background layer is a plain color: `#5726D2` (Figma variable `Schemes/Brand`)
+for production, `#FFFFFF` (`Schemes/On Brand`) for development. The
+development icon is the production icon inverted: white tile, purple pin,
+white hole.
+
+The foreground is the full tile, not a pre-padded adaptive canvas:
+`flutter_launcher_icons` 0.14.4 wraps the adaptive foreground in a 16 % inset.
+Do not add padding to the foreground image. The pin stays inside the central
+66 % of the canvas, so Android launcher masks do not crop it.
+
+The tile color lives in two places that must change together, because the
+hole of the pin is baked into the foreground image:
+
+| Flavor | `adaptive_icon_background` in `flutter_launcher_icons.yaml` | Hole fill in `icon_foreground.png` |
+| --- | --- | --- |
+| production | `#5726D2` (`Schemes/Brand`) | `#5726D2` |
+| development | `#FFFFFF` (`Schemes/On Brand`) | `#FFFFFF` |
+
+## Splash screen
+
+`<flavor>/flutter_native_splash.yaml` configures `flutter_native_splash`. It
+currently shows the icon foreground on the tile color of the flavor, for both
+the classic splash and the Android 12+ splash.
+
+iOS picks the storyboard through `LAUNCH_SCREEN_STORYBOARD`
+(`UILaunchStoryboardName` in `Info.plist`). `LaunchScreenDevelopment` and
+`LaunchScreenProduction` are already part of the Runner target; a new flavor
+needs its storyboard added to the target in Xcode once.
+
+## Commands
+
+Run from the `app/` folder:
+
+| Command | What it does |
+| --- | --- |
+| `make client-identity` | `client-icons` and `client-splash` |
+| `make client-icons` | Runs `flutter_launcher_icons` for every flavor. The package only finds configs named `flutter_launcher_icons-<flavor>.yaml` in the app folder, so they are copied there for the run and removed afterwards. |
+| `make client-splash` | Runs `flutter_native_splash:create --path=app_identity/<flavor>/flutter_native_splash.yaml --flavor=<flavor>` for every flavor. |
+| `make client-xcode-dev`, `make client-xcode-prod` | `flutter build ios --config-only` for the flavor, so a build started from Xcode gets the matching Dart defines. Run it again after switching the flavor in Xcode. |
+
+Changing the name or bundle id needs no command: build again. Changing an icon
+or splash image or config needs `make client-identity`; commit the generated
+files.
+
+`flutter_launcher_icons` does not touch the fallback icons, which are copies of
+the production icons. Copy them again after regenerating the production icon:
+
+- `ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-<size>.png` from
+  `AppIcon-production.appiconset/AppIcon-production-<size>.png`;
+- `android/app/src/main/res/mipmap-<density>/ic_launcher.png` from
+  `android/app/src/production/res/mipmap-<density>/ic_launcher.png`.
+
+## Adding a flavor
+
+1. Copy a flavor folder and change its values.
+2. Add the Gradle flavor in `android/app/build.gradle.kts`.
+3. Add the Xcode build configurations and scheme with
+   `ios/Flutter/{Debug,Release,Profile}-<flavor>.xcconfig` including the new
+   identity file.
+4. Add the flavor to `CLIENT_FLAVORS` in the `Makefile` and to `FLAVORS` in
+   both Fastlane `helpers.rb` files, then run `make client-identity`.

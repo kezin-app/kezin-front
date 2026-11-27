@@ -1,6 +1,7 @@
 .PHONY: help \
 	check-hardcoded-ui \
-	client-dev client-prod client-apk-dev client-apk-prod client-ios-dev client-ios-prod client-icons \
+	client-dev client-prod client-apk-dev client-apk-prod client-ios-dev client-ios-prod \
+	client-xcode-dev client-xcode-prod client-identity client-icons client-splash \
 	client-android-deploy-dev client-android-deploy-prod \
 	client-ios-deploy-dev client-ios-deploy-prod \
 	admin-dev admin-prod \
@@ -10,6 +11,7 @@
 
 CLIENT_APP := apps/client_app
 ADMIN_APP := apps/admin_app
+CLIENT_FLAVORS := development production
 WIDGETBOOK_APP := apps/widgetbook
 
 CLIENT_CONFIG_DEVELOPMENT := config/config.development.json
@@ -30,7 +32,11 @@ help:
 	@echo "  make client-apk-prod  Build release APK with production config"
 	@echo "  make client-ios-dev   Build iOS simulator app with development config"
 	@echo "  make client-ios-prod  Build iOS simulator app with production config"
+	@echo "  make client-xcode-dev   Prepare Xcode to build the development flavor"
+	@echo "  make client-xcode-prod  Prepare Xcode to build the production flavor"
+	@echo "  make client-identity  Regenerate icons and splash from app_identity/"
 	@echo "  make client-icons     Generate Android and iOS icons for both flavors"
+	@echo "  make client-splash    Generate Android and iOS splash screens for both flavors"
 	@echo "  make client-android-deploy-dev|prod   Upload AAB with Fastlane"
 	@echo "  make client-ios-deploy-dev|prod       Upload IPA to TestFlight with Fastlane (SPM)"
 	@echo ""
@@ -59,8 +65,27 @@ client-ios-dev:
 client-ios-prod:
 	cd $(CLIENT_APP) && flutter build ios --no-codesign --flavor production --dart-define-from-file=$(CLIENT_CONFIG_PRODUCTION)
 
+client-xcode-dev:
+	cd $(CLIENT_APP) && flutter build ios --config-only --flavor development --dart-define-from-file=$(CLIENT_CONFIG_DEVELOPMENT)
+
+client-xcode-prod:
+	cd $(CLIENT_APP) && flutter build ios --config-only --flavor production --dart-define-from-file=$(CLIENT_CONFIG_PRODUCTION)
+
+client-identity: client-icons client-splash
+
+# flutter_launcher_icons only finds flavor configs named
+# flutter_launcher_icons-<flavor>.yaml in the app folder, so the configs from
+# app_identity/<flavor>/ are copied there for the run and always removed.
 client-icons:
-	cd $(CLIENT_APP) && dart run flutter_launcher_icons
+	cd $(CLIENT_APP) && \
+	trap 'rm -f $(addprefix flutter_launcher_icons-,$(addsuffix .yaml,$(CLIENT_FLAVORS)))' EXIT && \
+	$(foreach flavor,$(CLIENT_FLAVORS),cp app_identity/$(flavor)/flutter_launcher_icons.yaml flutter_launcher_icons-$(flavor).yaml && ) \
+	dart run flutter_launcher_icons
+
+client-splash:
+	cd $(CLIENT_APP) && \
+	$(foreach flavor,$(CLIENT_FLAVORS),dart run flutter_native_splash:create --path=app_identity/$(flavor)/flutter_native_splash.yaml --flavor=$(flavor) && ) \
+	true
 
 client-android-deploy-dev:
 	cd $(CLIENT_APP)/android && bundle exec fastlane beta_development

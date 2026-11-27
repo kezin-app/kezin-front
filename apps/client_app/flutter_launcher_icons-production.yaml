@@ -1,7 +1,0 @@
-flutter_launcher_icons:
-  android: true
-  ios: true
-  image_path: assets/launcher_icons/production.png
-  adaptive_icon_background: "#5726D2"
-  adaptive_icon_foreground: assets/launcher_icons/production_foreground.png
-  remove_alpha_ios: true

@@ -1,0 +1,4 @@
+APP_DISPLAY_NAME = Kezin Dev
+PRODUCT_BUNDLE_IDENTIFIER = app.kezin.mobile.development
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon-development
+LAUNCH_SCREEN_STORYBOARD = LaunchScreenDevelopment

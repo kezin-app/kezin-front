@@ -1,1 +1,2 @@
 #include "Generated.xcconfig"
+#include "../../app_identity/production/app_identity.xcconfig"

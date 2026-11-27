@@ -1,2 +1,8 @@
-app_identifier("com.bakberdi.template")
+# The bundle id comes from app_identity/production/app_identity.xcconfig.
+# Fastlane evaluates this file from the platform folder (ios/ or android/).
+identity_line = File.readlines(
+  File.expand_path("../app_identity/production/app_identity.xcconfig", Dir.pwd),
+  encoding: "UTF-8",
+).find { |line| line.start_with?("PRODUCT_BUNDLE_IDENTIFIER") }
+app_identifier(identity_line.split("=", 2).last.strip)
 team_id("ABCDE12345")

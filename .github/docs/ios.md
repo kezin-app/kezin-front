@@ -118,8 +118,8 @@ For a given workflow run, the workflow `inputs.flavor` must have its profile pai
 
 | Flutter flavor | Bundle ID                             | Config JSON (local / `dart-define-from-file`) |
 | -------------- | ------------------------------------- | --------------------------------------------- |
-| `development`  | `com.bakberdi.template.development` | `config/config.development.json`          |
-| `production`   | `com.bakberdi.template`             | `config/config.production.json`           |
+| `development`  | `app.kezin.mobile.development` | `config/config.development.json`          |
+| `production`   | `app.kezin.mobile`             | `config/config.production.json`           |
 
 
 

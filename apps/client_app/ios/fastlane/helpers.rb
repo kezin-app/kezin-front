@@ -1,14 +1,28 @@
 require "fileutils"
 require "shellwords"
 
+# App name and bundle id live in app_identity/<flavor>/app_identity.xcconfig
+# (plain `KEY = value` lines, shared with the iOS and Android builds).
+def app_identity(flavor)
+  path = File.join(PROJECT_ROOT, "app_identity", flavor, "app_identity.xcconfig")
+  File.readlines(path, encoding: "UTF-8").each_with_object({}) do |line, values|
+    key, value = line.split("=", 2).map(&:strip)
+    values[key] = value unless key.to_s.empty? || value.nil?
+  end
+end
+
+def app_identity_bundle_id(flavor)
+  app_identity(flavor).fetch("PRODUCT_BUNDLE_IDENTIFIER")
+end
+
 FLAVORS = {
   "development" => {
-    bundle_id:        "com.bakberdi.template.development",
+    bundle_id:        app_identity_bundle_id("development"),
     dart_define_file: "config/config.development.json",
     env_suffix:       "DEVELOPMENT",
   },
   "production" => {
-    bundle_id:        "com.bakberdi.template",
+    bundle_id:        app_identity_bundle_id("production"),
     dart_define_file: "config/config.production.json",
     env_suffix:       "PRODUCTION",
   },
