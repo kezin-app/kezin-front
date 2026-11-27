@@ -1,15 +1,11 @@
-import 'package:core/core.dart';
-import 'package:shared/shared.dart';
+import 'package:admin_auth/src/common/domain/entities/staff_member.dart';
 
-/// Interim admin session: whether tokens are stored, the current user, and
-/// sign-out. Replaced by `staff_session` in story 201.4.
+/// Interim admin session on the in-memory staff session that sign-in
+/// opens. Replaced by `staff_session` (refresh, idle, server sign-out) in
+/// story 201.4.
 abstract class SessionRepository {
-  Future<bool> hasSession();
+  StaffMember? currentStaff();
 
-  FutureEither<User> getCurrentUser({ApiCancelToken? cancelToken});
-
-  /// Signs out on the server; the stored tokens are cleared either way.
-  FutureEither<void> signOut();
-
-  Future<void> clearSession();
+  /// Clears the in-memory session (server sign-out comes in 201.4).
+  Future<void> signOut();
 }

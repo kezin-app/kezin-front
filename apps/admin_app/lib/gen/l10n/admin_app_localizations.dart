@@ -164,12 +164,6 @@ abstract class AdminAppLocalizations {
   /// **'Move Talker control to the left'**
   String get devTalkerDockRight;
 
-  /// No description provided for @adminAccessRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Only administrators can sign in.'**
-  String get adminAccessRequired;
-
   /// No description provided for @sessionLoadFailureTitle.
   ///
   /// In en, this message translates to:

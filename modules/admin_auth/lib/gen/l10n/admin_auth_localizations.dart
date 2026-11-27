@@ -104,29 +104,71 @@ abstract class AdminAuthLocalizations {
     Locale('ru'),
   ];
 
+  /// No description provided for @authTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get authTitle;
+
   /// No description provided for @authEmailLabel.
   ///
   /// In en, this message translates to:
   /// **'Email'**
   String get authEmailLabel;
 
-  /// No description provided for @authSubmitEmail.
+  /// No description provided for @authPasswordLabel.
   ///
   /// In en, this message translates to:
-  /// **'Continue'**
-  String get authSubmitEmail;
+  /// **'Password'**
+  String get authPasswordLabel;
 
-  /// No description provided for @authSubmitOtp.
-  ///
-  /// In en, this message translates to:
-  /// **'Verify'**
-  String get authSubmitOtp;
-
-  /// No description provided for @authTitle.
+  /// No description provided for @authSubmit.
   ///
   /// In en, this message translates to:
   /// **'Sign in'**
-  String get authTitle;
+  String get authSubmit;
+
+  /// Sign-in error for a wrong e-mail or a wrong password; it must not say which one was wrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong e-mail or password.'**
+  String get authErrorCredentialsInvalid;
+
+  /// Sign-in error after five failed attempts; time is the local end of the lockout (HH:mm).
+  ///
+  /// In en, this message translates to:
+  /// **'Too many failed attempts. Sign-in is locked until {time}.'**
+  String authErrorAccountLocked(String time);
+
+  /// Sign-in lockout error when the server gives no end time.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many failed attempts. Sign-in is locked for now; try again later.'**
+  String get authErrorAccountLockedNoTime;
+
+  /// No description provided for @authErrorAccountDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is disabled. Contact an administrator.'**
+  String get authErrorAccountDisabled;
+
+  /// No description provided for @authErrorAccountSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is suspended.'**
+  String get authErrorAccountSuspended;
+
+  /// No description provided for @authErrorRateLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many sign-in attempts. Wait a minute and try again.'**
+  String get authErrorRateLimited;
+
+  /// Sign-in error for an unknown error code.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not sign in. Try again.'**
+  String get authErrorGeneric;
 }
 
 class _AdminAuthLocalizationsDelegate

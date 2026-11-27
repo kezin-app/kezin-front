@@ -1,7 +1,14 @@
 {
   "@@locale": "kk",
+  "authTitle": "Кіру",
   "authEmailLabel": "Электрондық пошта",
-  "authSubmitEmail": "Жалғастыру",
-  "authSubmitOtp": "Растау",
-  "authTitle": "Кіру"
+  "authPasswordLabel": "Құпиясөз",
+  "authSubmit": "Кіру",
+  "authErrorCredentialsInvalid": "Электрондық пошта немесе құпиясөз қате.",
+  "authErrorAccountLocked": "Сәтсіз әрекеттер тым көп. Кіру {time} дейін бұғатталды.",
+  "authErrorAccountLockedNoTime": "Сәтсіз әрекеттер тым көп. Кіру уақытша бұғатталды, кейінірек қайталап көріңіз.",
+  "authErrorAccountDisabled": "Бұл тіркелгі өшірілген. Әкімшіге хабарласыңыз.",
+  "authErrorAccountSuspended": "Бұл тіркелгі тоқтатылған.",
+  "authErrorRateLimited": "Кіру әрекеттері тым көп. Бір минут күтіп, қайталап көріңіз.",
+  "authErrorGeneric": "Кіру мүмкін болмады. Қайталап көріңіз."
 }

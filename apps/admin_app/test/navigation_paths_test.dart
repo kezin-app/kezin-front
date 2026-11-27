@@ -12,7 +12,6 @@ void main() {
 
   final cases = <String, String>{
     '/sign-in': AdminSignInRoute.name,
-    '/sign-in/otp': AdminOtpRoute.name,
     AdminAppNavigationPaths.home: AdminDashboardRoute.name,
     AdminAppNavigationPaths.users: UsersRoute.name,
     AdminAppNavigationPaths.user('user-1'): UserRoute.name,

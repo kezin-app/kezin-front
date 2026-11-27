@@ -1,7 +1,32 @@
 {
   "@@locale": "en",
+  "authTitle": "Sign in",
   "authEmailLabel": "Email",
-  "authSubmitEmail": "Continue",
-  "authSubmitOtp": "Verify",
-  "authTitle": "Sign in"
+  "authPasswordLabel": "Password",
+  "authSubmit": "Sign in",
+  "authErrorCredentialsInvalid": "Wrong e-mail or password.",
+  "authErrorAccountLocked": "Too many failed attempts. Sign-in is locked until {time}.",
+  "authErrorAccountLockedNoTime": "Too many failed attempts. Sign-in is locked for now; try again later.",
+  "authErrorAccountDisabled": "This account is disabled. Contact an administrator.",
+  "authErrorAccountSuspended": "This account is suspended.",
+  "authErrorRateLimited": "Too many sign-in attempts. Wait a minute and try again.",
+  "authErrorGeneric": "Could not sign in. Try again.",
+  "@authErrorCredentialsInvalid": {
+    "description": "Sign-in error for a wrong e-mail or a wrong password; it must not say which one was wrong."
+  },
+  "@authErrorAccountLocked": {
+    "description": "Sign-in error after five failed attempts; time is the local end of the lockout (HH:mm).",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "14:05"
+      }
+    }
+  },
+  "@authErrorAccountLockedNoTime": {
+    "description": "Sign-in lockout error when the server gives no end time."
+  },
+  "@authErrorGeneric": {
+    "description": "Sign-in error for an unknown error code."
+  }
 }
