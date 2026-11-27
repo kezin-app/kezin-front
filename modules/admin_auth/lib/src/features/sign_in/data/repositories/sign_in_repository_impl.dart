@@ -9,7 +9,7 @@ import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 
-@Singleton(as: SignInRepository)
+@LazySingleton(as: SignInRepository)
 class SignInRepositoryImpl implements SignInRepository {
   SignInRepositoryImpl(this._remoteDataSource, this._sessionStore);
 

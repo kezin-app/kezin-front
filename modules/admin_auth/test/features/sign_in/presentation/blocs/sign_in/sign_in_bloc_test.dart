@@ -180,4 +180,18 @@ void main() {
       verify: (_) => verifyNever(() => useCase(any())),
     );
   }
+
+  test('toString of the state and the password event hides the password', () {
+    const password = 'kezin-admin-demo';
+    const state = SignInState(email: 'admin@kezin.test', password: password);
+    const event = SignInEvent.passwordChanged(password);
+
+    expect(state.toString(), isNot(contains(password)));
+    expect(state.toString(), contains('admin@kezin.test'));
+    expect(event.toString(), isNot(contains(password)));
+    expect(
+      const SignInEvent.emailChanged('admin@kezin.test').toString(),
+      contains('admin@kezin.test'),
+    );
+  });
 }

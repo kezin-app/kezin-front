@@ -24,7 +24,7 @@ class AdminAuthLocalizationsEn extends AdminAuthLocalizations {
   String get authSubmit => 'Sign in';
 
   @override
-  String get authErrorCredentialsInvalid => 'Wrong e-mail or password.';
+  String get authErrorCredentialsInvalid => 'Wrong email or password.';
 
   @override
   String authErrorAccountLocked(String time) {

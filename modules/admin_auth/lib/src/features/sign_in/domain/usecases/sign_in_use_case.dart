@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:admin_api/admin_api.dart' show AdminApiFailure;
 import 'package:admin_auth/src/common/domain/entities/staff_member.dart';
 import 'package:admin_auth/src/features/sign_in/domain/analytics/sign_in_events.dart';
 import 'package:admin_auth/src/features/sign_in/domain/failures/sign_in_failure.dart';
@@ -55,5 +56,6 @@ String? _errorCode(Failure failure) => switch (failure) {
   StaffAccountDisabledFailure() => 'STAFF_ACCOUNT_DISABLED',
   StaffAccountSuspendedFailure() => 'ACCOUNT_SUSPENDED',
   StaffSignInRateLimitedFailure() => 'RATE_LIMITED',
+  AdminApiFailure(:final errorCode) => errorCode,
   _ => null,
 };

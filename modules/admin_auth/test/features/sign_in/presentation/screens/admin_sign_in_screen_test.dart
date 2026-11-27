@@ -131,7 +131,7 @@ void main() {
       const StaffCredentialsInvalidFailure(source: 'test'),
     );
 
-    expect(find.text('Wrong e-mail or password.'), findsOneWidget);
+    expect(find.text('Wrong email or password.'), findsOneWidget);
     expect(find.byType(KezinBanner), findsOneWidget);
     expect(button(tester).onPressed, isNotNull);
     expect(

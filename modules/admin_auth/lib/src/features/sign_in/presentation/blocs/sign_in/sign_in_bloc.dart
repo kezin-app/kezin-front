@@ -1,11 +1,10 @@
 import 'package:admin_auth/src/features/sign_in/domain/failures/sign_in_failure.dart';
 import 'package:admin_auth/src/features/sign_in/domain/usecases/sign_in_use_case.dart';
 import 'package:core/core.dart';
+import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
 
-part 'sign_in_bloc.freezed.dart';
 part 'sign_in_event.dart';
 part 'sign_in_state.dart';
 

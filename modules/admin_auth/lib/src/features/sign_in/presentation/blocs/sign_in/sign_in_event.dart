@@ -1,7 +1,10 @@
 part of 'sign_in_bloc.dart';
 
-@Freezed(copyWith: false)
-sealed class SignInEvent with _$SignInEvent {
+/// Events of [SignInBloc]. Written by hand (not freezed) so that
+/// [toString] never prints the password: bloc events are logged.
+sealed class SignInEvent extends Equatable {
+  const SignInEvent();
+
   const factory SignInEvent.emailChanged(String email) =
       SignInEmailChangedEvent;
 
@@ -13,4 +16,45 @@ sealed class SignInEvent with _$SignInEvent {
 
   /// The lockout time has passed: the form is enabled again.
   const factory SignInEvent.lockExpired() = SignInLockExpiredEvent;
+
+  @override
+  List<Object?> get props => const [];
+}
+
+final class SignInEmailChangedEvent extends SignInEvent {
+  const SignInEmailChangedEvent(this.email);
+
+  final String email;
+
+  @override
+  List<Object?> get props => [email];
+
+  @override
+  String toString() => 'SignInEvent.emailChanged($email)';
+}
+
+final class SignInPasswordChangedEvent extends SignInEvent {
+  const SignInPasswordChangedEvent(this.password);
+
+  final String password;
+
+  @override
+  List<Object?> get props => [password];
+
+  @override
+  String toString() => 'SignInEvent.passwordChanged(***)';
+}
+
+final class SignInSubmittedEvent extends SignInEvent {
+  const SignInSubmittedEvent();
+
+  @override
+  String toString() => 'SignInEvent.submitted()';
+}
+
+final class SignInLockExpiredEvent extends SignInEvent {
+  const SignInLockExpiredEvent();
+
+  @override
+  String toString() => 'SignInEvent.lockExpired()';
 }

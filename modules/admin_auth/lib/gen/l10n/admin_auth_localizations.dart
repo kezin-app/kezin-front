@@ -128,10 +128,10 @@ abstract class AdminAuthLocalizations {
   /// **'Sign in'**
   String get authSubmit;
 
-  /// Sign-in error for a wrong e-mail or a wrong password; it must not say which one was wrong.
+  /// Sign-in error for a wrong email or a wrong password; it must not say which one was wrong.
   ///
   /// In en, this message translates to:
-  /// **'Wrong e-mail or password.'**
+  /// **'Wrong email or password.'**
   String get authErrorCredentialsInvalid;
 
   /// Sign-in error after five failed attempts; time is the local end of the lockout (HH:mm).

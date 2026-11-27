@@ -58,7 +58,7 @@ class AdminAuthPackageModule extends _i526.MicroPackageModule {
         gh<_i928.SignOutUseCase>(),
       ),
     );
-    gh.singleton<_i308.SignInRepository>(
+    gh.lazySingleton<_i308.SignInRepository>(
       () => _i742.SignInRepositoryImpl(
         gh<_i320.SignInRemoteDataSource>(),
         gh<_i76.StaffSessionStore>(),

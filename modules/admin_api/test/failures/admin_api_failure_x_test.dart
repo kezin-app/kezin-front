@@ -95,14 +95,56 @@ void main() {
       }
     });
 
-    test('an unparsable body is a request failure', () {
+    test('a body with an extra key or an unknown type is read leniently', () {
+      final locked = _errorBody(
+        errorCode: 'STAFF_ACCOUNT_LOCKED',
+        blockedUntil: '2026-11-27T10:15:00Z',
+        retryAt: '2026-11-27T10:16:00Z',
+        type: 'inline',
+      );
+      final details = locked['details'] as Map<String, Object?>?;
+      for (final data in <Map<String, Object?>>[
+        {...locked, 'unexpected': true},
+        {
+          ...locked,
+          'details': {...?details, 'unexpected': true},
+        },
+        {
+          ...locked,
+          'details': {...?details, 'type': 'toast'},
+        },
+      ]) {
+        final failure = _badResponse(
+          403,
+          data,
+        ).toAdminApiFailure(source: _source);
+        expect(failure, isA<AdminApiFailure>(), reason: '$data');
+        failure as AdminApiFailure;
+        expect(failure.errorCode, 'STAFF_ACCOUNT_LOCKED');
+        expect(failure.statusCode, 403);
+        expect(failure.blockedUntil, DateTime.utc(2026, 11, 27, 10, 15));
+        expect(failure.retryAt, DateTime.utc(2026, 11, 27, 10, 16));
+      }
+      final unknownType = _badResponse(403, {
+        ...locked,
+        'details': {...?details, 'type': 'toast'},
+      }).toAdminApiFailure(source: _source);
+      expect(unknownType.details?.type, FailureType.snackbar);
+      final extraKey = _badResponse(403, {
+        ...locked,
+        'unexpected': true,
+      }).toAdminApiFailure(source: _source);
+      expect(extraKey.details?.type, FailureType.inline);
+    });
+
+    test('a body without a string error code is a request failure', () {
       for (final data in <Object?>[
         null,
         'Bad gateway',
         {'message': 'no details'},
         {
-          ..._errorBody(errorCode: 'X'),
-          'unexpected': true,
+          'message': 'm',
+          'details': {'error_code': 42},
         },
       ]) {
         final failure = _badResponse(

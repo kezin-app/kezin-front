@@ -4,7 +4,7 @@
   "authEmailLabel": "Email",
   "authPasswordLabel": "Password",
   "authSubmit": "Sign in",
-  "authErrorCredentialsInvalid": "Wrong e-mail or password.",
+  "authErrorCredentialsInvalid": "Wrong email or password.",
   "authErrorAccountLocked": "Too many failed attempts. Sign-in is locked until {time}.",
   "authErrorAccountLockedNoTime": "Too many failed attempts. Sign-in is locked for now; try again later.",
   "authErrorAccountDisabled": "This account is disabled. Contact an administrator.",
@@ -12,7 +12,7 @@
   "authErrorRateLimited": "Too many sign-in attempts. Wait a minute and try again.",
   "authErrorGeneric": "Could not sign in. Try again.",
   "@authErrorCredentialsInvalid": {
-    "description": "Sign-in error for a wrong e-mail or a wrong password; it must not say which one was wrong."
+    "description": "Sign-in error for a wrong email or a wrong password; it must not say which one was wrong."
   },
   "@authErrorAccountLocked": {
     "description": "Sign-in error after five failed attempts; time is the local end of the lockout (HH:mm).",

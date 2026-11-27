@@ -42,24 +42,21 @@ Failure _fromDioException(DioException error, String source) {
     case DioExceptionType.cancel:
       return Failure.requestCancelled(source);
     case DioExceptionType.badResponse:
-      final body = _errorResponse(error.response?.data);
+      final body = _errorBody(error.response?.data);
       if (body == null) {
         return RequestFailedFailure(
           source: source,
           details: FailureDetails(statusCode: statusCode),
         );
       }
-      final details = body.details;
+      final status = statusCode == 0 ? body.statusCode : statusCode;
       return AdminApiFailure(
         source: source,
-        statusCode: statusCode == 0 ? details.statusCode : statusCode,
-        errorCode: details.errorCode,
-        blockedUntil: details.blockedUntil,
-        retryAt: details.retryAt,
-        details: FailureDetails(
-          statusCode: statusCode == 0 ? details.statusCode : statusCode,
-          type: _failureType(details.type),
-        ),
+        statusCode: status,
+        errorCode: body.errorCode,
+        blockedUntil: body.blockedUntil,
+        retryAt: body.retryAt,
+        details: FailureDetails(statusCode: status, type: body.type),
       );
     case DioExceptionType.badCertificate:
     case DioExceptionType.unknown:
@@ -70,14 +67,58 @@ Failure _fromDioException(DioException error, String source) {
   }
 }
 
-ErrorResponse? _errorResponse(Object? data) {
+typedef _ErrorBody = ({
+  int statusCode,
+  String errorCode,
+  DateTime? blockedUntil,
+  DateTime? retryAt,
+  FailureType type,
+});
+
+/// The error body: parsed strictly as `ErrorResponse`, or, when that fails
+/// (an extra key, an unknown `details.type`), read leniently from the raw
+/// map as long as `details.error_code` is a string.
+_ErrorBody? _errorBody(Object? data) {
   if (data is! Map) return null;
   try {
-    return ErrorResponse.fromJson(Map<String, Object?>.from(data));
+    final details = ErrorResponse.fromJson(
+      Map<String, Object?>.from(data),
+    ).details;
+    return (
+      statusCode: details.statusCode,
+      errorCode: details.errorCode,
+      blockedUntil: details.blockedUntil,
+      retryAt: details.retryAt,
+      type: _failureType(details.type),
+    );
   } on Object {
-    return null;
+    return _lenientErrorBody(data);
   }
 }
+
+_ErrorBody? _lenientErrorBody(Map<dynamic, dynamic> data) {
+  final details = data['details'];
+  if (details is! Map) return null;
+  final errorCode = details['error_code'];
+  if (errorCode is! String) return null;
+  final statusCode = details['status_code'];
+  final type = details['type'];
+  return (
+    statusCode: statusCode is int ? statusCode : 0,
+    errorCode: errorCode,
+    blockedUntil: _dateTime(details['blocked_until']),
+    retryAt: _dateTime(details['retry_at']),
+    type:
+        ErrorPresentation.values
+            .where((value) => value.value == type)
+            .map(_failureType)
+            .firstOrNull ??
+        FailureType.snackbar,
+  );
+}
+
+DateTime? _dateTime(Object? value) =>
+    value is String ? DateTime.tryParse(value)?.toUtc() : null;
 
 FailureType _failureType(ErrorPresentation type) => switch (type) {
   ErrorPresentation.snackbar => FailureType.snackbar,
