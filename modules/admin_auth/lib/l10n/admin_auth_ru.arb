@@ -1,7 +1,14 @@
 {
   "@@locale": "ru",
+  "authTitle": "Вход",
   "authEmailLabel": "Электронная почта",
-  "authSubmitEmail": "Продолжить",
-  "authSubmitOtp": "Подтвердить",
-  "authTitle": "Вход"
+  "authPasswordLabel": "Пароль",
+  "authSubmit": "Войти",
+  "authErrorCredentialsInvalid": "Неверная электронная почта или пароль.",
+  "authErrorAccountLocked": "Слишком много неудачных попыток. Вход заблокирован до {time}.",
+  "authErrorAccountLockedNoTime": "Слишком много неудачных попыток. Вход временно заблокирован, попробуйте позже.",
+  "authErrorAccountDisabled": "Эта учётная запись отключена. Обратитесь к администратору.",
+  "authErrorAccountSuspended": "Эта учётная запись приостановлена.",
+  "authErrorRateLimited": "Слишком много попыток входа. Подождите минуту и попробуйте снова.",
+  "authErrorGeneric": "Не удалось войти. Попробуйте ещё раз."
 }

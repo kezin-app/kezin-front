@@ -1,7 +1,7 @@
-import 'package:core/core.dart';
+import 'package:admin_api/admin_api.dart';
 import 'package:injectable/injectable.dart';
 
 @InjectableInit.microPackage(
-  ignoreUnregisteredTypes: [ApiClient, TokenStorage, DeviceInfoService],
+  ignoreUnregisteredTypes: [AdminApi, StaffAccessTokenStore],
 )
 Future<void> configureAdminAuthDependencies() async {}

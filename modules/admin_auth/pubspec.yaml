@@ -12,8 +12,9 @@ dependencies:
   flutter:
     sdk: flutter
 
+  admin_api:
+    path: ../admin_api
   auto_route: ^11.1.0
-  bloc_concurrency: ^0.3.0
   core:
     path: ../core
   design_system:
@@ -21,6 +22,8 @@ dependencies:
   shared:
     path: ../shared
   dartz: ^0.10.1
+  dio: ^5.9.0
+  equatable: ^3.0.0
   flutter_bloc: ^9.1.1
   freezed_annotation: ^3.1.0
   get_it: ^9.2.0
