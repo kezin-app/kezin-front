@@ -16,6 +16,7 @@ class AuthPhoneBloc extends Bloc<AuthPhoneEvent, AuthPhoneState> {
   AuthPhoneBloc(this._requestSmsCode) : super(const AuthPhoneState()) {
     on<_Submitted>(_onSubmitted);
     on<_Edited>(_onEdited);
+    on<_CodeStepClosed>(_onCodeStepClosed);
   }
 
   final RequestSmsCodeUseCase _requestSmsCode;
@@ -24,7 +25,9 @@ class AuthPhoneBloc extends Bloc<AuthPhoneEvent, AuthPhoneState> {
     _Submitted event,
     Emitter<AuthPhoneState> emit,
   ) async {
-    if (state.status.isLoading) return;
+    // One code per tap: ignored while sending and while the code step
+    // is open.
+    if (state.status.isLoading || state.status.isSuccess) return;
     emit(state.copyWith(status: const StateStatus.loading()));
     final result = await _requestSmsCode(event.phone);
     result.fold(
@@ -37,6 +40,10 @@ class AuthPhoneBloc extends Bloc<AuthPhoneEvent, AuthPhoneState> {
         ),
       ),
     );
+  }
+
+  void _onCodeStepClosed(_CodeStepClosed event, Emitter<AuthPhoneState> emit) {
+    emit(state.copyWith(status: const StateStatus.initial()));
   }
 
   void _onEdited(_Edited event, Emitter<AuthPhoneState> emit) {

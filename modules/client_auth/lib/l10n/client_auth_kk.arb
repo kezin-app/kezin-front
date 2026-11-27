@@ -28,6 +28,6 @@
   "authLimitRetry": "Қайталау",
   "authLimitBack": "Нөмір енгізуге оралу",
   "authRegistrationTitle": "Тіркелу жақында қосылады",
-  "authRegistrationDescription": "Бұл нөмірдің Kezin-де әлі аккаунты жоқ. Аккаунт ашу қолданбаның келесі нұсқасында қосылады.",
+  "authRegistrationDescription": "Бұл нөмірдің Kezin-де әлі аккаунты жоқ. Аккаунт ашу жақында қосылады.",
   "authRegistrationBack": "Қолданбаға оралу"
 }

@@ -80,9 +80,11 @@ class _AuthPhoneScreenState extends State<AuthPhoneScreen> {
         final phone = state.phone;
         final request = state.request;
         if (phone != null && request != null) {
+          final bloc = context.read<AuthPhoneBloc>();
           await context.router.push(
             AuthCodeRoute(phone: phone, request: request),
           );
+          if (!bloc.isClosed) bloc.add(const AuthPhoneEvent.codeStepClosed());
         }
       case ErrorStateStatus(:final failure):
         switch (failure) {

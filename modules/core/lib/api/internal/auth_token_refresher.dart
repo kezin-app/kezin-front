@@ -34,8 +34,15 @@ class AuthTokenRefresher {
       throw StateError('Missing tokens in the refresh response');
     }
 
-    // The refresh token is single use and rotated: keep both.
-    await _tokenStorage.saveAccessToken(newAccessToken);
-    await _tokenStorage.saveRefreshToken(newRefreshToken);
+    // The refresh token is single use and rotated: the new one is written
+    // first, and a failed write clears both instead of keeping the
+    // consumed one.
+    try {
+      await _tokenStorage.saveRefreshToken(newRefreshToken);
+      await _tokenStorage.saveAccessToken(newAccessToken);
+    } on Object {
+      await _tokenStorage.clearTokens();
+      rethrow;
+    }
   }
 }

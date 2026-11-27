@@ -7,4 +7,7 @@ sealed class AuthPhoneEvent with _$AuthPhoneEvent {
 
   /// The number changed: the last error no longer applies.
   const factory AuthPhoneEvent.edited() = _Edited;
+
+  /// The code step was closed: the number can be submitted again.
+  const factory AuthPhoneEvent.codeStepClosed() = _CodeStepClosed;
 }

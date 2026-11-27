@@ -108,6 +108,6 @@
   "authLimitRetry": "Retry",
   "authLimitBack": "Back to the phone number",
   "authRegistrationTitle": "Registration is coming next",
-  "authRegistrationDescription": "This number has no Kezin account yet. Creating an account will be added in the next version of the app.",
+  "authRegistrationDescription": "This number has no Kezin account yet. Account creation is coming soon.",
   "authRegistrationBack": "Back to the app"
 }

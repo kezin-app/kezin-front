@@ -144,6 +144,38 @@ String toString() {
 
 
 /// @nodoc
+
+
+class _CodeStepClosed implements AuthPhoneEvent {
+  const _CodeStepClosed();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CodeStepClosed);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'AuthPhoneEvent.codeStepClosed()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
 mixin _$AuthPhoneState {
 
  StateStatus get status;/// The number of the last sent code.

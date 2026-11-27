@@ -84,9 +84,26 @@ void main() {
     expect(phone.e164, '+77011234567');
     expect(find.byType(AuthCodeScreen), findsOneWidget);
     expect(
-      find.text('We sent a 6-digit code to +7 7011234567'),
+      find.text('We sent a 6-digit code to +7 701 123 45 67'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('back from the code step allows a new Get code', (tester) async {
+    answerRequest(() => Right(smsCodeRequest(clock.now())));
+    await harness.pump(tester);
+    await enterNumber(tester, '7011234567');
+    await tapGetCode(tester);
+    expect(find.byType(AuthCodeScreen), findsOneWidget);
+    expect(find.text('We sent a 6-digit code to +7 701 123 45 67'), findsOne);
+
+    await harness.router.maybePopTop();
+    await tester.pumpAndSettle();
+    expect(find.byType(AuthCodeScreen), findsNothing);
+
+    await tapGetCode(tester);
+    expect(find.byType(AuthCodeScreen), findsOneWidget);
+    verify(() => harness.repository.requestSmsCode(any())).called(2);
   });
 
   testWidgets('the limit sheet shows the exact retry time and ticks (A11)', (

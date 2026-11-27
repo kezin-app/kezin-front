@@ -19,13 +19,14 @@ extension ExceptionX on Exception {
         return clientFailure;
       }
 
-      // The body goes first: a 503 with the error envelope (for example
-      // OTP_DELIVERY_FAILED) keeps its error code.
+      // The body goes first: a 503 with a domain error code (for example
+      // OTP_DELIVERY_FAILED) keeps it; any other 503 is unavailability.
       final error = _errorModel(e);
-      if (error != null) {
+      final statusCode = e.response?.statusCode ?? 0;
+      if (error != null &&
+          (statusCode != 503 || error.details?.errorCode != null)) {
         return error.toFailure(source);
       }
-      final statusCode = e.response?.statusCode ?? 0;
       if (statusCode == 503) {
         return ServiceUnavailableFailure(
           source: source,

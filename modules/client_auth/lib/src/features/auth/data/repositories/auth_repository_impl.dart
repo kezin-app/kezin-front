@@ -1,3 +1,4 @@
+import 'package:characters/characters.dart';
 import 'package:client_auth/src/features/auth/data/api/kezin_auth_api.dart';
 import 'package:client_auth/src/features/auth/data/datasources/auth_remote_data_source.dart';
 import 'package:client_auth/src/features/auth/data/mappers/auth_failure_mapper.dart';
@@ -59,8 +60,9 @@ class AuthRepositoryImpl implements AuthRepository {
       );
       switch (response) {
         case AuthSignedIn(:final userId, :final tokens, :final consentRequired):
-          await _tokenStorage.saveAccessToken(tokens.accessToken);
-          await _tokenStorage.saveRefreshToken(tokens.refreshToken);
+          if (!await _saveTokens(tokens)) {
+            return Left(UnknownFailure(source: '$runtimeType.saveTokens'));
+          }
           return Right(
             SmsSignedIn(userId: userId, consentRequired: consentRequired),
           );
@@ -82,6 +84,23 @@ class AuthRepositoryImpl implements AuthRepository {
     }
   }
 
+  /// Stores the pair, refresh token first; on any write failure clears
+  /// both, so no half-written session is left behind.
+  Future<bool> _saveTokens(AuthTokens tokens) async {
+    try {
+      await _tokenStorage.saveRefreshToken(tokens.refreshToken);
+      await _tokenStorage.saveAccessToken(tokens.accessToken);
+      return true;
+    } on Object {
+      try {
+        await _tokenStorage.clearTokens();
+      } on Object {
+        // Nothing more to do: the session stays signed out.
+      }
+      return false;
+    }
+  }
+
   /// The session-list label only: platform and model, no identifier.
   Future<AuthDeviceInfo> _device() async {
     final info = await _deviceInfoService.getDeviceInfo();
@@ -93,11 +112,10 @@ class AuthRepositoryImpl implements AuthRepository {
         // Web and the desktop development builds.
         _ => ClientPlatform.web,
       },
+      // By characters, so a surrogate pair or emoji is never split.
       deviceLabel: model.isEmpty
           ? null
-          : model.length > _deviceLabelMaxLength
-          ? model.substring(0, _deviceLabelMaxLength)
-          : model,
+          : model.characters.take(_deviceLabelMaxLength).toString(),
     );
   }
 

@@ -84,6 +84,11 @@ void main() {
       expect(refreshState.authorization, isNull);
       expect(tokenState.accessToken, 'new-access');
       expect(tokenState.refreshToken, 'new-refresh');
+      // The rotated refresh token is stored before the access token.
+      verifyInOrder([
+        () => tokenStorage.saveRefreshToken('new-refresh'),
+        () => tokenStorage.saveAccessToken('new-access'),
+      ]);
       expect(protectedState.requests, 2);
     },
   );

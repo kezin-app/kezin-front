@@ -120,7 +120,7 @@ class ClientAuthLocalizationsEn extends ClientAuthLocalizations {
 
   @override
   String get authRegistrationDescription =>
-      'This number has no Kezin account yet. Creating an account will be added in the next version of the app.';
+      'This number has no Kezin account yet. Account creation is coming soon.';
 
   @override
   String get authRegistrationBack => 'Back to the app';

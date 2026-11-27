@@ -121,7 +121,7 @@ class ClientAuthLocalizationsRu extends ClientAuthLocalizations {
 
   @override
   String get authRegistrationDescription =>
-      'У этого номера ещё нет аккаунта в Kezin. Создание аккаунта появится в следующей версии приложения.';
+      'У этого номера ещё нет аккаунта в Kezin. Создание аккаунта скоро появится.';
 
   @override
   String get authRegistrationBack => 'Вернуться в приложение';

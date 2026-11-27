@@ -1,3 +1,4 @@
+import 'package:characters/characters.dart';
 import 'package:client_auth/src/features/auth/data/api/kezin_auth_api.dart';
 import 'package:client_auth/src/features/auth/data/datasources/auth_remote_data_source.dart';
 import 'package:client_auth/src/features/auth/data/repositories/auth_repository_impl.dart';
@@ -8,6 +9,7 @@ import 'package:client_auth/src/features/auth/domain/failures/otp_code_invalid_f
 import 'package:client_auth/src/features/auth/domain/failures/otp_delivery_failed_failure.dart';
 import 'package:core/core.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared/shared.dart';
@@ -66,6 +68,7 @@ void main() {
     repository = AuthRepositoryImpl(remote, tokens, deviceInfo);
     when(() => tokens.saveAccessToken(any())).thenAnswer((_) async {});
     when(() => tokens.saveRefreshToken(any())).thenAnswer((_) async {});
+    when(tokens.clearTokens).thenAnswer((_) async {});
     when(deviceInfo.getDeviceInfo).thenAnswer(
       (_) async => const AppDeviceInfo(
         deviceId: 'hardware-id',
@@ -78,6 +81,23 @@ void main() {
   });
 
   const params = VerifySmsCodeParams(otpRequestId: 'otp-1', code: '000000');
+
+  void stubSignedIn() => when(() => remote.verifySmsCode(any())).thenAnswer(
+    (_) async => AuthSignInResponse.fromJson(const {
+      'outcome': 'signed_in',
+      'user_id': 'user-1',
+      'tokens': {
+        'access_token': 'access',
+        'refresh_token': 'refresh',
+        'token_type': 'bearer',
+        'access_expires_at': '2026-11-27T10:15:00Z',
+        'refresh_expires_at': '2026-12-27T10:00:00Z',
+      },
+      'consent_required': false,
+      'session_scope': 'full',
+      'account_restriction': null,
+    }),
+  );
 
   test('requests a code for the E.164 number', () async {
     when(() => remote.requestSmsCode(any())).thenAnswer(
@@ -156,10 +176,79 @@ void main() {
     expect(body.otpRequestId, 'otp-1');
     expect(body.code, '000000');
     // A label for the sessions list, never a device identifier.
-    expect(body.device.toJson(), {
-      'platform': isIn(['ios', 'android', 'web']),
-      'device_label': 'iPhone 15',
+    expect(body.device.toJson().keys, {'platform', 'device_label'});
+    expect(body.device.deviceLabel, 'iPhone 15');
+  });
+
+  test('writes the refresh token before the access token', () async {
+    stubSignedIn();
+
+    await repository.verifySmsCode(params);
+
+    verifyInOrder([
+      () => tokens.saveRefreshToken('refresh'),
+      () => tokens.saveAccessToken('access'),
+    ]);
+  });
+
+  test('a failed token write clears the tokens and fails', () async {
+    stubSignedIn();
+    when(
+      () => tokens.saveAccessToken(any()),
+    ).thenThrow(Exception('keychain'));
+
+    final result = await repository.verifySmsCode(params);
+
+    expect(result.isLeft(), isTrue);
+    verify(tokens.clearTokens).called(1);
+  });
+
+  group('device info', () {
+    tearDown(() => debugDefaultTargetPlatformOverride = null);
+
+    Future<AuthDeviceInfo> sentDevice({String model = 'iPhone 15'}) async {
+      when(deviceInfo.getDeviceInfo).thenAnswer(
+        (_) async => AppDeviceInfo(
+          deviceId: 'hardware-id',
+          os: 'os',
+          osVersion: '1',
+          model: model,
+          appInfo: _appInfo,
+        ),
+      );
+      stubSignedIn();
+      await repository.verifySmsCode(params);
+      return (verify(() => remote.verifySmsCode(captureAny())).captured.single
+              as AuthSmsCodeVerifyRequest)
+          .device;
+    }
+
+    final platforms = {
+      TargetPlatform.iOS: ClientPlatform.ios,
+      TargetPlatform.android: ClientPlatform.android,
+      TargetPlatform.macOS: ClientPlatform.web,
+    };
+    for (final MapEntry(key: target, value: expected) in platforms.entries) {
+      test('sends $expected on $target', () async {
+        debugDefaultTargetPlatformOverride = target;
+
+        expect((await sentDevice()).platform, expected);
+      });
+    }
+
+    test('an empty model sends no label', () async {
+      expect((await sentDevice(model: '  ')).deviceLabel, isNull);
     });
+
+    test(
+      'a long model is cut to 128 characters, never mid-character',
+      () async {
+        final label = (await sentDevice(model: '📱' * 200)).deviceLabel;
+
+        expect(label?.characters.length, 128);
+        expect(label, '📱' * 128);
+      },
+    );
   });
 
   test('registration_required returns the token and stores nothing', () async {

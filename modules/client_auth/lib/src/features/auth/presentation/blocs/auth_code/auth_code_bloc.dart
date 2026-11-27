@@ -34,7 +34,12 @@ class AuthCodeBloc extends Bloc<AuthCodeEvent, AuthCodeState> {
     _Submitted event,
     Emitter<AuthCodeState> emit,
   ) async {
-    if (state.status.isLoading || state.resendStatus.isLoading) return;
+    // A verified code is used up: a re-completed field must not resend it.
+    if (state.status.isLoading ||
+        state.status.isSuccess ||
+        state.resendStatus.isLoading) {
+      return;
+    }
     emit(state.copyWith(status: const StateStatus.loading()));
     final result = await _verifySmsCode(
       VerifySmsCodeParams(

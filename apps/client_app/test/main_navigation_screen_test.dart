@@ -372,6 +372,24 @@ void main() {
         isTrue,
       );
     });
+
+    testWidgets('a user appearing clears the request', (tester) async {
+      await pumpApp(tester);
+      await tester.tap(find.byType(KezinCreateDestination));
+      await tester.pumpAndSettle();
+      routeRegistry.open(const RegistrationRouteContract());
+      await tester.pumpAndSettle();
+      expect(placeholder, findsOneWidget);
+
+      await emitUser(tester, _signedIn);
+      expect(registrationRequest.requested.value, isFalse);
+      expect(placeholder, findsNothing);
+
+      // Signing out later lands on the guest Feed without the entry.
+      await emitUser(tester, _guest);
+      expect(placeholder, findsNothing);
+      expect(find.text('No meetups yet'), findsOneWidget);
+    });
   });
 
   group('signed in', () {

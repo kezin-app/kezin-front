@@ -28,6 +28,6 @@
   "authLimitRetry": "Повторить",
   "authLimitBack": "Назад к вводу номера",
   "authRegistrationTitle": "Регистрация появится скоро",
-  "authRegistrationDescription": "У этого номера ещё нет аккаунта в Kezin. Создание аккаунта появится в следующей версии приложения.",
+  "authRegistrationDescription": "У этого номера ещё нет аккаунта в Kezin. Создание аккаунта скоро появится.",
   "authRegistrationBack": "Вернуться в приложение"
 }

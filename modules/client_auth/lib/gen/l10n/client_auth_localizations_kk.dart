@@ -118,7 +118,7 @@ class ClientAuthLocalizationsKk extends ClientAuthLocalizations {
 
   @override
   String get authRegistrationDescription =>
-      'Бұл нөмірдің Kezin-де әлі аккаунты жоқ. Аккаунт ашу қолданбаның келесі нұсқасында қосылады.';
+      'Бұл нөмірдің Kezin-де әлі аккаунты жоқ. Аккаунт ашу жақында қосылады.';
 
   @override
   String get authRegistrationBack => 'Қолданбаға оралу';

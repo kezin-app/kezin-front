@@ -63,8 +63,22 @@ class ApiClientFactory {
     dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) async {
-          for (final provider in _headersProviders) {
-            options.headers.addAll(await provider.headers());
+          try {
+            for (final provider in _headersProviders) {
+              options.headers.addAll(await provider.headers());
+            }
+          } on Object catch (error, stackTrace) {
+            // A failing provider must fail the request, never leave it
+            // waiting.
+            talker.handle(error, stackTrace, 'Request headers failed');
+            handler.reject(
+              DioException(
+                requestOptions: options,
+                error: error,
+                stackTrace: stackTrace,
+              ),
+            );
+            return;
           }
           handler.next(options);
         },

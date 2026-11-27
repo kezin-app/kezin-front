@@ -21,6 +21,7 @@ import 'package:core/usecases/get_app_info_use_case.dart' as _i267;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart' as _i558;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
+import 'package:talker/talker.dart' as _i993;
 import 'package:talker_flutter/talker_flutter.dart' as _i207;
 
 class CorePackageModule extends _i526.MicroPackageModule {
@@ -44,12 +45,6 @@ class CorePackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i1036.DeviceInfoRepository>(
       () => _i1036.DeviceInfoRepositoryImpl(gh<_i19.DeviceInfoService>()),
     );
-    gh.lazySingleton<_i677.ClientHeadersProvider>(
-      () => _i677.ClientHeadersProvider(
-        gh<_i423.SecureStorage>(),
-        gh<_i19.DeviceInfoService>(),
-      ),
-    );
     gh.lazySingleton<_i229.ApiClientFactory>(
       () => coreModule.apiClientFactory(
         gh<_i229.TokenStorage>(),
@@ -61,6 +56,13 @@ class CorePackageModule extends _i526.MicroPackageModule {
     );
     gh.lazySingleton<_i267.GetAppInfoUseCase>(
       () => _i267.GetAppInfoUseCase(gh<_i1036.DeviceInfoRepository>()),
+    );
+    gh.lazySingleton<_i677.ClientHeadersProvider>(
+      () => _i677.ClientHeadersProvider(
+        gh<_i423.SecureStorage>(),
+        gh<_i19.DeviceInfoService>(),
+        gh<_i993.Talker>(),
+      ),
     );
     gh.lazySingleton<_i229.ApiClient>(
       () => coreModule.protectedApiClient(gh<_i229.ApiClientFactory>()),

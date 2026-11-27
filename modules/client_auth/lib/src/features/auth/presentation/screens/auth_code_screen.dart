@@ -141,7 +141,7 @@ class _AuthCodeScreenState extends State<AuthCodeScreen> {
           };
           final unusable = failure is OtpCodeUnusableFailure;
           final verifying = state.status.isLoading;
-          final codeLength = state.request.codeLength == 4 ? 4 : 6;
+          final codeLength = state.request.codeLength;
           final phone = state.phone;
           return Scaffold(
             appBar: KezinAppBar(title: l10n.authCodeTitle),
@@ -153,9 +153,7 @@ class _AuthCodeScreenState extends State<AuthCodeScreen> {
                   spacing: KezinSpacing.spacing16,
                   children: [
                     Text(
-                      l10n.authCodeSentTo(
-                        '${phone.dialCode} ${phone.nationalNumber}',
-                      ),
+                      l10n.authCodeSentTo(_formatPhone(phone)),
                       style: text.bodyMedium?.copyWith(
                         color: scheme.onSurfaceVariant,
                       ),
@@ -206,4 +204,14 @@ class _AuthCodeScreenState extends State<AuthCodeScreen> {
       ),
     );
   }
+}
+
+/// [phone] grouped as the phone field shows it, for example
+/// `+7 701 123 45 67`.
+String _formatPhone(PhoneNumber phone) {
+  final country = KezinCountry.fromDialCode(phone.dialCode);
+  final national = country == null
+      ? phone.nationalNumber
+      : country.formatNational(phone.nationalNumber);
+  return '${phone.dialCode} $national';
 }

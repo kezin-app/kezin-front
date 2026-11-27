@@ -152,6 +152,25 @@ void main() {
       expect(failure.details?.offer, FailureOffer.signInWithProvider);
     });
 
+    test('maps a 503 envelope without an error code to unavailable', () async {
+      const exception = ApiException(
+        type: ApiExceptionType.badResponse,
+        response: ApiResponse<Map<String, dynamic>>(
+          data: {
+            'message': 'Service unavailable',
+            'code': 503,
+            'details': {'type': 'snackbar', 'status_code': 503},
+          },
+          statusCode: 503,
+        ),
+      );
+
+      final failure = await exception.toFailure(source: 'auth.sms');
+
+      expect(failure, isA<ServiceUnavailableFailure>());
+      expect(failure.details?.statusCode, 503);
+    });
+
     test('maps Dio errors of generated clients', () async {
       final request = RequestOptions(path: '/v1/auth/sms-code/verify');
       final exception = DioException(

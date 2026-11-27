@@ -275,7 +275,7 @@ abstract class ClientAuthLocalizations {
   /// No description provided for @authRegistrationDescription.
   ///
   /// In en, this message translates to:
-  /// **'This number has no Kezin account yet. Creating an account will be added in the next version of the app.'**
+  /// **'This number has no Kezin account yet. Account creation is coming soon.'**
   String get authRegistrationDescription;
 
   /// No description provided for @authRegistrationBack.
