@@ -12,6 +12,7 @@ workspace:
   - modules/core
   - modules/design_system
   - modules/shared
+  - modules/admin_api
   - modules/admin_users
   - modules/admin_auth
   - modules/client_auth
