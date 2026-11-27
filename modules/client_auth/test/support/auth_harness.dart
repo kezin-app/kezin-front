@@ -1,0 +1,144 @@
+import 'package:auto_route/auto_route.dart';
+import 'package:client_auth/client_auth.dart';
+import 'package:client_auth/src/features/auth/data/storage/in_memory_registration_token_holder.dart';
+import 'package:client_auth/src/features/auth/domain/entities/phone_number.dart';
+import 'package:client_auth/src/features/auth/domain/entities/sms_code_request.dart';
+import 'package:client_auth/src/features/auth/domain/entities/verify_sms_code_params.dart';
+import 'package:client_auth/src/features/auth/domain/repositories/auth_repository.dart';
+import 'package:client_auth/src/features/auth/domain/usecases/request_sms_code_use_case.dart';
+import 'package:client_auth/src/features/auth/domain/usecases/verify_sms_code_use_case.dart';
+import 'package:client_auth/src/features/auth/presentation/blocs/auth_code/auth_code_bloc.dart';
+import 'package:client_auth/src/features/auth/presentation/blocs/auth_phone/auth_phone_bloc.dart';
+import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
+import 'package:design_system/design_system.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:get_it/get_it.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:shared/shared.dart';
+
+class MockAuthRepository extends Mock implements AuthRepository {}
+
+const kzPhone = PhoneNumber(
+  dialCode: '+7',
+  nationalNumber: '7011234567',
+  nationalLength: 10,
+);
+
+/// A code sent at [sentAt]: resend after 60 s, valid 5 minutes.
+SmsCodeRequest smsCodeRequest(DateTime sentAt, {String id = 'otp-1'}) =>
+    SmsCodeRequest(
+      otpRequestId: id,
+      codeLength: 6,
+      expiresAt: sentAt.add(const Duration(minutes: 5)),
+      resendAvailableAt: sentAt.add(const Duration(seconds: 60)),
+    );
+
+/// What `AuthRepository.requestSmsCode` completes with.
+typedef SmsCodeRequestResult = Either<Failure, SmsCodeRequest>;
+
+/// A backend failure with [errorCode] and the envelope's context values.
+BackendFailure backendFailure(
+  String errorCode, {
+  int statusCode = 400,
+  DateTime? retryAt,
+  int? attemptsLeft,
+}) => BackendFailure(
+  source: 'test',
+  message: 'Backend message',
+  details: FailureDetails(
+    statusCode: statusCode,
+    errorCode: errorCode,
+    retryAt: retryAt,
+    attemptsLeft: attemptsLeft,
+  ),
+);
+
+/// The sign-in flow in English with the real blocs and use cases on a
+/// mocked repository.
+class AuthHarness {
+  AuthHarness() {
+    final requestSmsCode = RequestSmsCodeUseCase(repository);
+    final verifySmsCode = VerifySmsCodeUseCase(repository, tokenHolder);
+    GetIt.instance
+      ..registerFactory<AuthPhoneBloc>(() => AuthPhoneBloc(requestSmsCode))
+      ..registerFactoryParam<AuthCodeBloc, PhoneNumber, SmsCodeRequest>(
+        (phone, request) =>
+            AuthCodeBloc(verifySmsCode, requestSmsCode, phone, request),
+      );
+    registry.register<RegistrationRouteContract>(openedContracts.add);
+  }
+
+  final MockAuthRepository repository = MockAuthRepository();
+  final RegistrationTokenHolder tokenHolder = InMemoryRegistrationTokenHolder();
+  final CoreNavigationBloc navigation = CoreNavigationBloc();
+  final ClientRouteRegistry registry = ClientRouteRegistry();
+  final List<ClientRouteContract> openedContracts = [];
+  late AuthTestRouter router;
+
+  static void setUpAll() {
+    registerFallbackValue(kzPhone);
+    registerFallbackValue(
+      const VerifySmsCodeParams(otpRequestId: 'otp', code: '000000'),
+    );
+  }
+
+  Future<void> dispose() async {
+    await navigation.close();
+    await GetIt.instance.reset();
+  }
+
+  /// Pumps the flow with [routes] as the auth flow's stack.
+  Future<void> pump(
+    WidgetTester tester, {
+    List<PageRouteInfo<dynamic>> routes = const [AuthPhoneRoute()],
+  }) async {
+    tester.view.physicalSize = const Size(400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    router = AuthTestRouter();
+    addTearDown(router.dispose);
+    await tester.pumpWidget(
+      RepositoryProvider.value(
+        value: registry,
+        child: BlocProvider.value(
+          value: navigation,
+          child: MaterialApp.router(
+            routerConfig: router.config(
+              deepLinkBuilder: (_) =>
+                  DeepLink([AuthWrapperRoute(children: routes)]),
+            ),
+            theme: KezinTheme.light(),
+            locale: const Locale('en'),
+            localizationsDelegates: const [
+              ...GlobalMaterialLocalizations.delegates,
+              DesignSystemLocalizations.delegate,
+              SharedLocalizations.delegate,
+              ClientAuthLocalizations.delegate,
+            ],
+            supportedLocales: ClientAuthLocalizations.supportedLocales,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+}
+
+/// The flow of `clientAuthRoutes` as the root of a test app.
+class AuthTestRouter extends RootStackRouter {
+  @override
+  List<AutoRoute> get routes => [
+    AutoRoute(
+      page: AuthWrapperRoute.page,
+      path: '/',
+      initial: true,
+      children: [
+        AutoRoute(page: AuthPhoneRoute.page, path: 'phone', initial: true),
+        AutoRoute(page: AuthCodeRoute.page, path: 'code'),
+      ],
+    ),
+  ];
+}

@@ -4,6 +4,7 @@ import 'package:client_app/app/theme/app_theme_scope.dart';
 import 'package:client_app/src/common/config/localization/app_localization_config.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_app/src/common/presentation/navigation/build_client_route_registry.dart';
+import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
 import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
 import 'package:client_preferences/client_preferences.dart';
 import 'package:client_profile/client_profile.dart';
@@ -28,9 +29,11 @@ class _AppState extends State<App> {
   late final CoreNavigationBloc _navigationBloc = CoreNavigationBloc();
   late final ClientAppRouter _appRouter = ClientAppRouter();
   final SignInRequest _signInRequest = SignInRequest();
+  final RegistrationRequest _registrationRequest = RegistrationRequest();
 
   late final ClientRouteRegistry _routeRegistry = buildClientRouteRegistry(
     _signInRequest,
+    _registrationRequest,
   );
   late final UserBloc _userBloc = sl<UserBloc>()
     ..add(const UserEvent.refreshUser());
@@ -53,6 +56,7 @@ class _AppState extends State<App> {
     _apiClientFactory.unregisterUnauthorizedHandler(_unauthorizedHandler);
     _showTalkerDock.dispose();
     _signInRequest.dispose();
+    _registrationRequest.dispose();
     unawaited(_navigationBloc.close());
     unawaited(_userBloc.close());
     unawaited(_localeBloc.close());
@@ -64,6 +68,7 @@ class _AppState extends State<App> {
   Widget build(BuildContext context) => MultiRepositoryProvider(
     providers: [
       RepositoryProvider.value(value: _signInRequest),
+      RepositoryProvider.value(value: _registrationRequest),
       RepositoryProvider.value(value: _routeRegistry),
     ],
     child: MultiBlocProvider(

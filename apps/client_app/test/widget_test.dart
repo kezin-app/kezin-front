@@ -10,10 +10,12 @@ import 'package:shared/shared.dart';
 List<String> _names(
   UserState state, {
   bool signInRequested = false,
+  bool registrationRequested = false,
 }) => [
   for (final PageRouteInfo<dynamic> route in clientRoutesForUserState(
     state,
     signInRequested: signInRequested,
+    registrationRequested: registrationRequested,
   ))
     route.routeName,
 ];
@@ -50,6 +52,16 @@ void main() {
         signInRequested: true,
       ),
       [MainNavigationRoute.name, AuthWrapperRoute.name],
+    );
+  });
+
+  test('stacks the registration entry instead of sign-in (D5)', () {
+    expect(
+      _names(
+        const UserState(status: StateStatus.success()),
+        registrationRequested: true,
+      ),
+      [MainNavigationRoute.name, AuthRegistrationPlaceholderRoute.name],
     );
   });
 

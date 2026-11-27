@@ -5,14 +5,15 @@ import 'package:auto_route/auto_route.dart';
 import 'package:client_app/src/common/config/localization/app_localization_config.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_app/src/common/presentation/navigation/build_client_route_registry.dart';
+import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
 import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
 import 'package:client_app/src/common/presentation/observers/bottom_nav_visibility_observer.dart';
 import 'package:client_app/src/common/presentation/screens/user_profile_screen.dart';
 import 'package:client_app/src/common/presentation/widgets/client_main_navigation_bar.dart';
 import 'package:client_app/src/common/presentation/widgets/guest_tab_wall.dart';
-// The auth flow's bloc is internal to client_auth; the test provides a mock
-// of it the way the app's DI does.
-import 'package:client_auth/src/features/auth/presentation/blocs/auth/auth_bloc.dart';
+// The phone step's bloc is internal to client_auth; the test provides a
+// mock of it the way the app's DI does.
+import 'package:client_auth/src/features/auth/presentation/blocs/auth_phone/auth_phone_bloc.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
@@ -28,7 +29,7 @@ import '../../../modules/design_system/test/support/package_assets.dart';
 
 class _MockUserBloc extends Mock implements UserBloc {}
 
-class _MockAuthBloc extends Mock implements AuthBloc {}
+class _MockAuthPhoneBloc extends Mock implements AuthPhoneBloc {}
 
 const _guest = UserState(status: StateStatus.success());
 
@@ -52,6 +53,8 @@ void main() {
   late StreamController<UserState> userStates;
   late UserState userState;
   late SignInRequest signInRequest;
+  late RegistrationRequest registrationRequest;
+  late ClientRouteRegistry routeRegistry;
 
   setUp(() {
     userBloc = _MockUserBloc();
@@ -60,11 +63,13 @@ void main() {
     when(() => userBloc.state).thenAnswer((_) => userState);
     when(() => userBloc.stream).thenAnswer((_) => userStates.stream);
     when(() => userBloc.close()).thenAnswer((_) async {});
-    final authBloc = _MockAuthBloc();
-    when(() => authBloc.state).thenReturn(const AuthState());
-    when(() => authBloc.stream).thenAnswer((_) => const Stream.empty());
-    when(authBloc.close).thenAnswer((_) async {});
-    GetIt.instance.registerSingleton<AuthBloc>(authBloc);
+    final authPhoneBloc = _MockAuthPhoneBloc();
+    when(() => authPhoneBloc.state).thenReturn(const AuthPhoneState());
+    when(
+      () => authPhoneBloc.stream,
+    ).thenAnswer((_) => const Stream.empty());
+    when(authPhoneBloc.close).thenAnswer((_) async {});
+    GetIt.instance.registerSingleton<AuthPhoneBloc>(authPhoneBloc);
   });
 
   tearDown(() async {
@@ -93,13 +98,17 @@ void main() {
     addTearDown(router.dispose);
     signInRequest = SignInRequest();
     addTearDown(signInRequest.dispose);
+    registrationRequest = RegistrationRequest();
+    addTearDown(registrationRequest.dispose);
+    routeRegistry =
+        registry ??
+        buildClientRouteRegistry(signInRequest, registrationRequest);
     await tester.pumpWidget(
       MultiRepositoryProvider(
         providers: [
           RepositoryProvider.value(value: signInRequest),
-          RepositoryProvider.value(
-            value: registry ?? buildClientRouteRegistry(signInRequest),
-          ),
+          RepositoryProvider.value(value: registrationRequest),
+          RepositoryProvider.value(value: routeRegistry),
         ],
         child: BlocProvider<UserBloc>.value(
           value: userBloc,
@@ -335,6 +344,54 @@ void main() {
     });
   });
 
+  group('registration entry (Story 101.2, D5)', () {
+    final placeholder = find.text('Registration is coming next');
+
+    testWidgets('replaces the flow; back returns to the same tab', (
+      tester,
+    ) async {
+      await pumpApp(tester);
+      await tapTab(tester, 'Notifications');
+      await tester.tap(find.byType(KezinCreateDestination));
+      await tester.pumpAndSettle();
+
+      routeRegistry.open(const RegistrationRouteContract());
+      await tester.pumpAndSettle();
+
+      expect(placeholder, findsOneWidget);
+      expect(find.widgetWithText(KezinAppBar, 'Sign in'), findsNothing);
+
+      await tester.tap(find.text('Back to the app'));
+      await tester.pumpAndSettle();
+
+      expect(placeholder, findsNothing);
+      expect(registrationRequest.requested.value, isFalse);
+      expect(find.text('Your notifications will be here'), findsOneWidget);
+      expect(
+        tester.widget<KezinNavigationItem>(item('Notifications')).selected,
+        isTrue,
+      );
+    });
+
+    testWidgets('a user appearing clears the request', (tester) async {
+      await pumpApp(tester);
+      await tester.tap(find.byType(KezinCreateDestination));
+      await tester.pumpAndSettle();
+      routeRegistry.open(const RegistrationRouteContract());
+      await tester.pumpAndSettle();
+      expect(placeholder, findsOneWidget);
+
+      await emitUser(tester, _signedIn);
+      expect(registrationRequest.requested.value, isFalse);
+      expect(placeholder, findsNothing);
+
+      // Signing out later lands on the guest Feed without the entry.
+      await emitUser(tester, _guest);
+      expect(placeholder, findsNothing);
+      expect(find.text('No meetups yet'), findsOneWidget);
+    });
+  });
+
   group('signed in', () {
     testWidgets('My events and Notifications show placeholders', (
       tester,
@@ -454,12 +511,33 @@ void main() {
       test('SignInRouteContract($mode) requests sign-in', () {
         final request = SignInRequest();
         addTearDown(request.dispose);
+        final registration = RegistrationRequest();
+        addTearDown(registration.dispose);
 
-        buildClientRouteRegistry(request).open(SignInRouteContract(mode: mode));
+        buildClientRouteRegistry(
+          request,
+          registration,
+        ).open(SignInRouteContract(mode: mode));
 
         expect(request.requested.value, isTrue);
+        expect(registration.requested.value, isFalse);
       });
     }
+
+    test('RegistrationRouteContract replaces sign-in with registration', () {
+      final request = SignInRequest()..request();
+      addTearDown(request.dispose);
+      final registration = RegistrationRequest();
+      addTearDown(registration.dispose);
+
+      buildClientRouteRegistry(
+        request,
+        registration,
+      ).open(const RegistrationRouteContract());
+
+      expect(request.requested.value, isFalse);
+      expect(registration.requested.value, isTrue);
+    });
   });
 
   test('a route without showBottomNav hides the bar', () {

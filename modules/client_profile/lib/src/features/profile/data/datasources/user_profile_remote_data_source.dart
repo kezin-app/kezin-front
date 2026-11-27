@@ -1,10 +1,13 @@
 import 'package:client_profile/src/common/config/constants/client_profile_api_endpoints.dart';
+import 'package:client_profile/src/features/profile/data/models/current_user_response_model.dart';
 import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared/shared.dart';
 
 abstract class UserProfileRemoteDataSource {
-  Future<UserModel> getCurrentUser({ApiCancelToken? cancelToken});
+  Future<CurrentUserResponseModel> getCurrentUser({
+    ApiCancelToken? cancelToken,
+  });
 
   Future<UserProfileModel> getCurrentProfile();
 
@@ -36,12 +39,14 @@ class UserProfileRemoteDataSourceImpl implements UserProfileRemoteDataSource {
   final ApiClient _apiClient;
 
   @override
-  Future<UserModel> getCurrentUser({ApiCancelToken? cancelToken}) async {
+  Future<CurrentUserResponseModel> getCurrentUser({
+    ApiCancelToken? cancelToken,
+  }) async {
     final response = await _apiClient.get<Map<String, dynamic>>(
-      ClientProfileApiEndpoints.me,
+      ClientProfileApiEndpoints.currentUser,
       cancelToken: cancelToken,
     );
-    return UserModel.fromJson(_requireData(response.data));
+    return CurrentUserResponseModel.fromJson(_requireData(response.data));
   }
 
   @override
