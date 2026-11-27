@@ -47,39 +47,46 @@ void main() {
     expect(unauthorizedNotifications, 1);
   });
 
-  test('uses refresh token without passing through auth interceptor', () async {
-    final tokenStorage = _MockTokenStorage();
-    final tokenState = _TokenState(
-      accessToken: 'expired-access',
-      refreshToken: 'valid-refresh',
-    );
-    _stubTokenStorage(tokenStorage, tokenState);
-    final protectedAdapter = _MockHttpClientAdapter();
-    final protectedState = _stubRetryAdapter(protectedAdapter);
-    final refreshAdapter = _MockHttpClientAdapter();
-    final refreshState = _stubRefreshAdapter(refreshAdapter, statusCode: 200);
-    final dio = Dio(BaseOptions(baseUrl: 'https://example.test'));
-    final refreshDio = Dio(BaseOptions(baseUrl: 'https://example.test'));
-
-    dio
-      ..httpClientAdapter = protectedAdapter
-      ..interceptors.add(
-        AuthInterceptor(
-          dio,
-          AuthTokenRefresher(refreshDio, tokenStorage),
-          tokenStorage,
-        ),
+  test(
+    'refreshes with POST /v1/auth/refresh and saves nested tokens',
+    () async {
+      final tokenStorage = _MockTokenStorage();
+      final tokenState = _TokenState(
+        accessToken: 'expired-access',
+        refreshToken: 'valid-refresh',
       );
-    refreshDio.httpClientAdapter = refreshAdapter;
+      _stubTokenStorage(tokenStorage, tokenState);
+      final protectedAdapter = _MockHttpClientAdapter();
+      final protectedState = _stubRetryAdapter(protectedAdapter);
+      final refreshAdapter = _MockHttpClientAdapter();
+      final refreshState = _stubRefreshAdapter(refreshAdapter, statusCode: 200);
+      final dio = Dio(BaseOptions(baseUrl: 'https://example.test'));
+      final refreshDio = Dio(BaseOptions(baseUrl: 'https://example.test'));
 
-    final response = await dio.patch<void>('/users/me/profile');
+      dio
+        ..httpClientAdapter = protectedAdapter
+        ..interceptors.add(
+          AuthInterceptor(
+            dio,
+            AuthTokenRefresher(refreshDio, tokenStorage),
+            tokenStorage,
+          ),
+        );
+      refreshDio.httpClientAdapter = refreshAdapter;
 
-    expect(response.statusCode, 200);
-    expect(refreshState.authorization, 'Bearer valid-refresh');
-    expect(tokenState.accessToken, 'new-access');
-    expect(tokenState.refreshToken, 'new-refresh');
-    expect(protectedState.requests, 2);
-  });
+      final response = await dio.patch<void>('/users/me/profile');
+
+      expect(response.statusCode, 200);
+      expect(refreshState.path, '/v1/auth/refresh');
+      expect(refreshState.method, 'POST');
+      expect(refreshState.body, {'refresh_token': 'valid-refresh'});
+      // The refresh token travels in the body only (contract security: []).
+      expect(refreshState.authorization, isNull);
+      expect(tokenState.accessToken, 'new-access');
+      expect(tokenState.refreshToken, 'new-refresh');
+      expect(protectedState.requests, 2);
+    },
+  );
 
   test('notifies only once when refresh is rejected', () async {
     final tokenStorage = _MockTokenStorage();
@@ -113,7 +120,7 @@ void main() {
       throwsA(isA<DioException>()),
     );
 
-    expect(refreshState.authorization, 'Bearer expired-refresh');
+    expect(refreshState.body, {'refresh_token': 'expired-refresh'});
     verify(tokenStorage.clearTokens).called(1);
     expect(unauthorizedNotifications, 1);
   });
@@ -190,12 +197,35 @@ _RefreshState _stubRefreshAdapter(
   final state = _RefreshState();
   when(() => adapter.fetch(any(), any(), any())).thenAnswer((invocation) async {
     final options = invocation.positionalArguments.first as RequestOptions;
-    state.authorization = options.headers['Authorization'] as String?;
+    state
+      ..authorization = options.headers['Authorization'] as String?
+      ..path = options.path
+      ..method = options.method
+      ..body = options.data;
     return ResponseBody.fromString(
       jsonEncode(
         statusCode == 200
-            ? {'access_token': 'new-access', 'refresh_token': 'new-refresh'}
-            : {'message': 'Unauthorized'},
+            ? {
+                'tokens': {
+                  'access_token': 'new-access',
+                  'refresh_token': 'new-refresh',
+                  'token_type': 'bearer',
+                  'access_expires_at': '2026-11-27T10:15:00Z',
+                  'refresh_expires_at': '2026-12-27T10:00:00Z',
+                },
+                'consent_required': false,
+                'session_scope': 'full',
+                'account_restriction': null,
+              }
+            : {
+                'message': 'Unauthorized',
+                'code': 401,
+                'details': {
+                  'type': 'silent',
+                  'status_code': 401,
+                  'error_code': 'REFRESH_TOKEN_INVALID',
+                },
+              },
       ),
       statusCode,
       headers: {
@@ -242,6 +272,9 @@ class _RetryState {
 
 class _RefreshState {
   String? authorization;
+  String? path;
+  String? method;
+  Object? body;
 }
 
 class _MockHttpClientAdapter extends Mock implements HttpClientAdapter {}

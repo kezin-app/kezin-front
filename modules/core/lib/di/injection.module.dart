@@ -7,6 +7,7 @@
 import 'dart:async' as _i687;
 
 import 'package:core/api/api.dart' as _i229;
+import 'package:core/api/client/client_headers_provider.dart' as _i677;
 import 'package:core/api/storage/token_storage.dart' as _i610;
 import 'package:core/api/storage/token_storage_impl.dart' as _i511;
 import 'package:core/di/core_module.dart' as _i674;
@@ -42,6 +43,12 @@ class CorePackageModule extends _i526.MicroPackageModule {
     );
     gh.lazySingleton<_i1036.DeviceInfoRepository>(
       () => _i1036.DeviceInfoRepositoryImpl(gh<_i19.DeviceInfoService>()),
+    );
+    gh.lazySingleton<_i677.ClientHeadersProvider>(
+      () => _i677.ClientHeadersProvider(
+        gh<_i423.SecureStorage>(),
+        gh<_i19.DeviceInfoService>(),
+      ),
     );
     gh.lazySingleton<_i229.ApiClientFactory>(
       () => coreModule.apiClientFactory(

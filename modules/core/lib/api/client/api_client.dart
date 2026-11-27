@@ -21,6 +21,13 @@ class ApiClient {
 
   final Dio _dio;
 
+  /// Builds a client generated from the `/v1` contract (swagger_parser,
+  /// `http_client: dio`) on this client's Dio, so it keeps the base URL,
+  /// headers providers, logging and, for a protected client, the token
+  /// refresh. Its errors are `DioException`s; `ExceptionX.toFailure` maps
+  /// them like `ApiException`s.
+  T createGeneratedClient<T>(T Function(Dio dio) create) => create(_dio);
+
   Future<ApiResponse<T>> get<T>(
     String path, {
     Object? data,

@@ -18,13 +18,33 @@ HttpErrorModel _$HttpErrorModelFromJson(Map<String, dynamic> json) =>
 HttpErrorDetailsModel _$HttpErrorDetailsModelFromJson(
   Map<String, dynamic> json,
 ) => HttpErrorDetailsModel(
-  statusCode: (json['status_code'] as num).toInt(),
+  statusCode: (json['status_code'] as num?)?.toInt(),
   fieldErrors: (json['field_errors'] as List<dynamic>?)
       ?.map((e) => FieldErrorModel.fromJson(e as Map<String, dynamic>))
       .toList(),
   type:
-      $enumDecodeNullable(_$FailureTypeEnumMap, json['type']) ??
+      $enumDecodeNullable(
+        _$FailureTypeEnumMap,
+        json['type'],
+        unknownValue: FailureType.snackbar,
+      ) ??
       FailureType.snackbar,
+  errorCode: json['error_code'] as String?,
+  retryAt: json['retry_at'] == null
+      ? null
+      : DateTime.parse(json['retry_at'] as String),
+  blockedUntil: json['blocked_until'] == null
+      ? null
+      : DateTime.parse(json['blocked_until'] as String),
+  attemptsLeft: (json['attempts_left'] as num?)?.toInt(),
+  offer: $enumDecodeNullable(
+    _$FailureOfferEnumMap,
+    json['offer'],
+    unknownValue: JsonKey.nullForUndefinedEnumValue,
+  ),
+  deletionDueOn: json['deletion_due_on'] == null
+      ? null
+      : DateTime.parse(json['deletion_due_on'] as String),
 );
 
 const _$FailureTypeEnumMap = {
@@ -34,6 +54,13 @@ const _$FailureTypeEnumMap = {
   FailureType.alert: 'alert',
   FailureType.fullScreen: 'full_screen',
   FailureType.silent: 'silent',
+};
+
+const _$FailureOfferEnumMap = {
+  FailureOffer.joinWaitlist: 'join_waitlist',
+  FailureOffer.signInWithProvider: 'sign_in_with_provider',
+  FailureOffer.openSettings: 'open_settings',
+  FailureOffer.updateApp: 'update_app',
 };
 
 FieldErrorModel _$FieldErrorModelFromJson(Map<String, dynamic> json) =>

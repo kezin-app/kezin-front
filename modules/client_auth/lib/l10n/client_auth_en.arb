@@ -1,7 +1,113 @@
 {
   "@@locale": "en",
-  "authEmailLabel": "Email",
-  "authSubmitEmail": "Continue",
-  "authSubmitOtp": "Verify",
-  "authTitle": "Sign in"
+  "authTitle": "Sign in",
+  "@authTitle": {
+    "description": "App bar title of the phone sign-in screen (BRQ-01 S3)."
+  },
+  "authPhoneHeadline": "Enter your phone number",
+  "authPhoneDescription": "We will send you a 6-digit code by SMS.",
+  "authPhoneLabel": "Phone number",
+  "authPhonePlaceholder": "777 000 00 00",
+  "@authPhonePlaceholder": {
+    "description": "Placeholder of the national number in the phone field; digits only, the same in every language."
+  },
+  "authPhoneInvalid": "Enter the full phone number",
+  "@authPhoneInvalid": {
+    "description": "Inline error of an incomplete or invalid number (BRQ-01 A7)."
+  },
+  "authCountryTitle": "Country",
+  "@authCountryTitle": {
+    "description": "Title of the sheet that picks the country of the phone number."
+  },
+  "authGetCode": "Get code",
+  "authCodeTitle": "Enter the code",
+  "authCodeSentTo": "We sent a 6-digit code to {phone}",
+  "@authCodeSentTo": {
+    "placeholders": {
+      "phone": {
+        "type": "String",
+        "example": "+7 7011234567"
+      }
+    }
+  },
+  "authCodeLabel": "Code from the SMS",
+  "@authCodeLabel": {
+    "description": "Label and screen-reader name of the 6-digit code input."
+  },
+  "authCodeSubmit": "Continue",
+  "authCodeWrong": "{count, plural, =0{Wrong code. No attempts left.} =1{Wrong code. 1 attempt left.} other{Wrong code. {count} attempts left.}}",
+  "@authCodeWrong": {
+    "description": "Inline error of a wrong code with the attempts left (BRQ-01 A8).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "authCodeWrongNoCount": "Wrong code.",
+  "authCodeExpired": "The code has expired. Request a new one.",
+  "@authCodeExpired": {
+    "description": "The code is no longer valid (BRQ-01 A9)."
+  },
+  "authCodeInvalidated": "Too many wrong attempts. Request a new code.",
+  "@authCodeInvalidated": {
+    "description": "The third wrong code invalidated it (BRQ-01 A8)."
+  },
+  "authResend": "Send the code again",
+  "authResendIn": "Send again in {time}",
+  "@authResendIn": {
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "00:59"
+      }
+    }
+  },
+  "authDeliveryFailed": "We could not send the code. Try again later.",
+  "@authDeliveryFailed": {
+    "description": "The SMS provider failed (BRQ-01 A10)."
+  },
+  "authLimitTitle": "Too many attempts",
+  "authLimitNumberMessage": "This number has reached the limit of codes. You can request a new code at {time}.",
+  "@authLimitNumberMessage": {
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "14:05"
+      }
+    }
+  },
+  "authLimitDeviceMessage": "This device has requested too many codes. You can request a new code at {time}.",
+  "@authLimitDeviceMessage": {
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "14:05"
+      }
+    }
+  },
+  "authLimitTooEarlyMessage": "A new code can be requested at {time}.",
+  "@authLimitTooEarlyMessage": {
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "14:05"
+      }
+    }
+  },
+  "authLimitTimer": "Retry in {time}",
+  "@authLimitTimer": {
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "00:59"
+      }
+    }
+  },
+  "authLimitReady": "You can request a new code",
+  "authLimitRetry": "Retry",
+  "authLimitBack": "Back to the phone number",
+  "authRegistrationTitle": "Registration is coming next",
+  "authRegistrationDescription": "This number has no Kezin account yet. Creating an account will be added in the next version of the app.",
+  "authRegistrationBack": "Back to the app"
 }
