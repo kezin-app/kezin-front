@@ -9,6 +9,7 @@ import 'package:client_app/src/common/presentation/navigation/sign_in_request.da
 import 'package:client_app/src/common/presentation/observers/bottom_nav_visibility_observer.dart';
 import 'package:client_app/src/common/presentation/screens/user_profile_screen.dart';
 import 'package:client_app/src/common/presentation/widgets/client_main_navigation_bar.dart';
+import 'package:client_app/src/common/presentation/widgets/guest_tab_wall.dart';
 // The auth flow's bloc is internal to client_auth; the test provides a mock
 // of it the way the app's DI does.
 import 'package:client_auth/src/features/auth/presentation/blocs/auth/auth_bloc.dart';
@@ -160,6 +161,30 @@ void main() {
         expect(find.byType(UserProfileScreen), findsNothing);
       });
     }
+
+    testWidgets('the wall scrolls behind the floating bar, not cut at it', (
+      tester,
+    ) async {
+      await pumpApp(tester);
+
+      await tapTab(tester, 'My events');
+
+      final screenHeight =
+          tester.view.physicalSize.height / tester.view.devicePixelRatio;
+      final viewport = tester.getRect(
+        find
+            .descendant(
+              of: find.byType(GuestTabWall),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      expect(viewport.bottom, screenHeight);
+      expect(
+        viewport.bottom,
+        greaterThan(tester.getRect(find.byType(ClientMainNavigationBar)).top),
+      );
+    });
 
     testWidgets('⊕ asks for sign-in', (tester) async {
       await pumpApp(tester);

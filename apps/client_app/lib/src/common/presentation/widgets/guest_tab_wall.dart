@@ -40,34 +40,39 @@ class _GuestTabWallState extends State<GuestTabWall> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    // The viewport runs under the floating main navigation (the shell sets
+    // `Scaffold.extendBody`), so the content scrolls behind the bar instead
+    // of being cut at its edge; the padding keeps it clear of the status
+    // bar and lets its end scroll above the bar.
+    final padding =
+        MediaQuery.paddingOf(context) +
+        const EdgeInsets.all(KezinSpacing.spacing24);
     return Scaffold(
-      body: SafeArea(
-        child: MainTabScrollToTop(
-          controller: _scrollController,
-          child: LayoutBuilder(
-            builder: (context, constraints) => SingleChildScrollView(
-              controller: _scrollController,
-              padding: const EdgeInsets.all(KezinSpacing.spacing24),
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  minHeight: math.max(
-                    0,
-                    constraints.maxHeight - 2 * KezinSpacing.spacing24,
-                  ),
+      body: MainTabScrollToTop(
+        controller: _scrollController,
+        child: LayoutBuilder(
+          builder: (context, constraints) => SingleChildScrollView(
+            controller: _scrollController,
+            padding: padding,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                minHeight: math.max(
+                  0,
+                  constraints.maxHeight - padding.vertical,
                 ),
-                child: Center(
-                  child: KezinRegistrationWall(
-                    title: widget.title,
-                    description: widget.description,
-                    benefits: widget.benefits,
-                    registerLabel: l10n.registrationWallRegister,
-                    onRegister: () => context.openClientRoute(
-                      const SignInRouteContract(mode: SignInMode.register),
-                    ),
-                    signInLabel: l10n.registrationWallSignIn,
-                    onSignIn: () =>
-                        context.openClientRoute(const SignInRouteContract()),
+              ),
+              child: Center(
+                child: KezinRegistrationWall(
+                  title: widget.title,
+                  description: widget.description,
+                  benefits: widget.benefits,
+                  registerLabel: l10n.registrationWallRegister,
+                  onRegister: () => context.openClientRoute(
+                    const SignInRouteContract(mode: SignInMode.register),
                   ),
+                  signInLabel: l10n.registrationWallSignIn,
+                  onSignIn: () =>
+                      context.openClientRoute(const SignInRouteContract()),
                 ),
               ),
             ),
