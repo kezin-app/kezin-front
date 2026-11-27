@@ -19,7 +19,9 @@ class UserProfileRepositoryImpl implements UserProfileRepository {
   FutureEither<User> getCurrentUser({ApiCancelToken? cancelToken}) async {
     try {
       return Right(
-        await _remoteDataSource.getCurrentUser(cancelToken: cancelToken),
+        (await _remoteDataSource.getCurrentUser(
+          cancelToken: cancelToken,
+        )).toEntity(),
       );
     } on Exception catch (e) {
       if (e is ApiException && e.type == ApiExceptionType.cancel) {

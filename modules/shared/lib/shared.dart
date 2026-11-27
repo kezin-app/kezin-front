@@ -33,6 +33,7 @@ export 'src/navigation/client_route_contract.dart';
 export 'src/navigation/client_route_registry.dart';
 export 'src/navigation/core_navigation_listener.dart';
 export 'src/navigation/main_tab_reselection.dart';
+export 'src/navigation/registration_token_holder.dart';
 export 'src/ui/common/account/kezin_account_menu.dart';
 export 'src/ui/common/account/kezin_account_menu_item.dart';
 export 'src/ui/common/account/kezin_logout_options.dart';
