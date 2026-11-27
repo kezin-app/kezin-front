@@ -22,6 +22,18 @@ import 'package:admin_auth/src/features/auth/domain/usecases/auth_verify_use_cas
     as _i1060;
 import 'package:admin_auth/src/features/auth/presentation/blocs/auth/auth_bloc.dart'
     as _i698;
+import 'package:admin_auth/src/features/session/data/datasources/session_remote_data_source.dart'
+    as _i930;
+import 'package:admin_auth/src/features/session/data/repositories/session_repository_impl.dart'
+    as _i496;
+import 'package:admin_auth/src/features/session/domain/repositories/session_repository.dart'
+    as _i160;
+import 'package:admin_auth/src/features/session/domain/usecases/get_current_session_use_case.dart'
+    as _i208;
+import 'package:admin_auth/src/features/session/domain/usecases/sign_out_use_case.dart'
+    as _i928;
+import 'package:admin_auth/src/features/session/presentation/blocs/session/session_bloc.dart'
+    as _i1014;
 import 'package:core/core.dart' as _i494;
 import 'package:injectable/injectable.dart' as _i526;
 
@@ -29,16 +41,39 @@ class AdminAuthPackageModule extends _i526.MicroPackageModule {
   // initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
+    gh.singleton<_i930.SessionRemoteDataSource>(
+      () => _i930.SessionRemoteDataSourceImpl(
+        gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
+      ),
+    );
     gh.singleton<_i655.AuthRemoteDataSource>(
       () => _i655.AuthRemoteDataSourceImpl(
         gh<_i494.ApiClient>(instanceName: 'publicApiClient'),
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
       ),
     );
+    gh.singleton<_i160.SessionRepository>(
+      () => _i496.SessionRepositoryImpl(
+        gh<_i930.SessionRemoteDataSource>(),
+        gh<_i494.TokenStorage>(),
+      ),
+    );
     gh.singleton<_i318.AuthRepository>(
       () => _i71.AuthRepositoryImpl(
         gh<_i655.AuthRemoteDataSource>(),
         gh<_i494.TokenStorage>(),
+      ),
+    );
+    gh.lazySingleton<_i208.GetCurrentSessionUseCase>(
+      () => _i208.GetCurrentSessionUseCase(gh<_i160.SessionRepository>()),
+    );
+    gh.lazySingleton<_i928.SignOutUseCase>(
+      () => _i928.SignOutUseCase(gh<_i160.SessionRepository>()),
+    );
+    gh.factory<_i1014.SessionBloc>(
+      () => _i1014.SessionBloc(
+        gh<_i208.GetCurrentSessionUseCase>(),
+        gh<_i928.SignOutUseCase>(),
       ),
     );
     gh.lazySingleton<_i38.AuthLoginUseCase>(

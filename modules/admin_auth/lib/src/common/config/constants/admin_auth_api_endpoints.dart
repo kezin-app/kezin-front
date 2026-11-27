@@ -3,4 +3,6 @@ abstract final class AdminAuthApiEndpoints {
   static const String verifyEmail = '/auth/verify-email';
   static const String refresh = '/auth/refresh';
   static const String deviceNotifications = '/auth/device/notifications';
+  static const String logOut = '/auth/logout';
+  static const String me = '/users/me';
 }

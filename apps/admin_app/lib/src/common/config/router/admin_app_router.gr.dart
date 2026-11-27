@@ -37,7 +37,7 @@ class MainNavigationRoute extends PageRouteInfo<void> {
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      return WrappedRoute(child: const MainNavigationScreen());
+      return const MainNavigationScreen();
     },
   );
 }

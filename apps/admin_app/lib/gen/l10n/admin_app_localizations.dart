@@ -128,54 +128,6 @@ abstract class AdminAppLocalizations {
   /// **'Log out'**
   String get logout;
 
-  /// No description provided for @editProfile.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit profile'**
-  String get editProfile;
-
-  /// No description provided for @notifications.
-  ///
-  /// In en, this message translates to:
-  /// **'Notifications and sounds'**
-  String get notifications;
-
-  /// No description provided for @preferences.
-  ///
-  /// In en, this message translates to:
-  /// **'Preferences'**
-  String get preferences;
-
-  /// No description provided for @devices.
-  ///
-  /// In en, this message translates to:
-  /// **'Devices'**
-  String get devices;
-
-  /// No description provided for @language.
-  ///
-  /// In en, this message translates to:
-  /// **'Language'**
-  String get language;
-
-  /// No description provided for @languageEnglishNative.
-  ///
-  /// In en, this message translates to:
-  /// **'English'**
-  String get languageEnglishNative;
-
-  /// No description provided for @languageRussianNative.
-  ///
-  /// In en, this message translates to:
-  /// **'Русский'**
-  String get languageRussianNative;
-
-  /// No description provided for @languageKazakhNative.
-  ///
-  /// In en, this message translates to:
-  /// **'Қазақ'**
-  String get languageKazakhNative;
-
   /// No description provided for @logoutTitle.
   ///
   /// In en, this message translates to:
@@ -236,7 +188,7 @@ abstract class AdminAppLocalizations {
   /// **'Try again'**
   String get retry;
 
-  /// Label of the sidebar account row when the user has neither a name nor an e-mail.
+  /// Label of the sidebar account row when the user has no e-mail.
   ///
   /// In en, this message translates to:
   /// **'Account'**
@@ -248,11 +200,23 @@ abstract class AdminAppLocalizations {
   /// **'Admin sections'**
   String get adminNavigation;
 
-  /// Title of the account menu: the user name and e-mail.
+  /// Title of the full-screen state shown when the admin window is narrower than the desktop minimum.
   ///
   /// In en, this message translates to:
-  /// **'{name} · {email}'**
-  String accountMenuTitle(String name, String email);
+  /// **'Use a desktop browser'**
+  String get desktopGateTitle;
+
+  /// Description of the desktop gate state.
+  ///
+  /// In en, this message translates to:
+  /// **'Kezin Admin works in a window at least {minWidth} px wide. Open it on a computer or widen the browser window.'**
+  String desktopGateDescription(int minWidth);
+
+  /// Accessible label of the desktop gate state.
+  ///
+  /// In en, this message translates to:
+  /// **'Kezin Admin is available only in a desktop browser'**
+  String get desktopGateSemanticsLabel;
 }
 
 class _AdminAppLocalizationsDelegate

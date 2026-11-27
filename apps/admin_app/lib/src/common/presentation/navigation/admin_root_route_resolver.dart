@@ -1,22 +1,11 @@
 import 'package:admin_app/src/common/config/router/admin_app_router.dart';
 import 'package:admin_auth/admin_auth.dart';
-import 'package:admin_profile/admin_profile.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
-import 'package:shared/shared.dart';
 
-PageRouteInfo<dynamic> adminRouteForUserState(UserState state) {
-  final user = state.user;
-  if (user != null) {
-    return switch (user.status) {
-      UserStatus.blocked => const UserBlockedRoute(),
-      UserStatus.deletionRequested ||
-      UserStatus.deleted => const UserDeletionRequestedRoute(),
-      UserStatus.active =>
-        user.isUserDataUploaded
-            ? const MainNavigationRoute()
-            : const UserDataRegistrationRoute(),
-    };
+PageRouteInfo<dynamic> adminRouteForSessionState(SessionState state) {
+  if (state.user != null) {
+    return const MainNavigationRoute();
   }
 
   if (state.status.isInitial ||

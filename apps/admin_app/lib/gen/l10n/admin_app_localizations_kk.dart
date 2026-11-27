@@ -24,30 +24,6 @@ class AdminAppLocalizationsKk extends AdminAppLocalizations {
   String get logout => 'Шығу';
 
   @override
-  String get editProfile => 'Профильді өңдеу';
-
-  @override
-  String get notifications => 'Хабарландырулар мен дыбыстар';
-
-  @override
-  String get preferences => 'Қалаулар';
-
-  @override
-  String get devices => 'Құрылғылар';
-
-  @override
-  String get language => 'Тіл';
-
-  @override
-  String get languageEnglishNative => 'English';
-
-  @override
-  String get languageRussianNative => 'Русский';
-
-  @override
-  String get languageKazakhNative => 'Қазақ';
-
-  @override
   String get logoutTitle => 'Шығу керек пе?';
 
   @override
@@ -87,7 +63,14 @@ class AdminAppLocalizationsKk extends AdminAppLocalizations {
   String get adminNavigation => 'Әкімші бөлімдері';
 
   @override
-  String accountMenuTitle(String name, String email) {
-    return '$name · $email';
+  String get desktopGateTitle => 'Компьютердегі браузерде ашыңыз';
+
+  @override
+  String desktopGateDescription(int minWidth) {
+    return 'Kezin Әкімші ені кемінде $minWidth px терезеде жұмыс істейді. Оны компьютерде ашыңыз немесе браузер терезесін кеңейтіңіз.';
   }
+
+  @override
+  String get desktopGateSemanticsLabel =>
+      'Kezin Әкімші тек компьютердегі браузерде қолжетімді';
 }

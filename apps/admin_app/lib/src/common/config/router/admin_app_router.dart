@@ -4,7 +4,6 @@ import 'package:admin_app/src/common/presentation/screens/main_navigation_screen
 import 'package:admin_app/src/common/presentation/screens/root_navigation_screen.dart';
 import 'package:admin_app/src/common/presentation/screens/splash_screen.dart';
 import 'package:admin_auth/admin_auth.dart';
-import 'package:admin_profile/admin_profile.dart';
 import 'package:admin_users/admin_users.dart';
 import 'package:auto_route/auto_route.dart';
 
@@ -24,7 +23,6 @@ class AdminAppRouter extends RootStackRouter {
           path: AdminAppNavigationPaths.splashSegment,
         ),
         ...adminAuthRoutes,
-        ...adminProfileRootRoutes,
         AutoRoute(
           page: MainNavigationRoute.page,
           path: AdminAppNavigationPaths.homeSegment,

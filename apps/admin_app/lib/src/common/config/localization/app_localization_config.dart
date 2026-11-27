@@ -1,23 +1,23 @@
 import 'package:admin_app/gen/l10n/admin_app_localizations.dart';
 import 'package:admin_auth/admin_auth.dart';
-import 'package:admin_preferences/admin_preferences.dart';
-import 'package:admin_profile/admin_profile.dart';
 import 'package:admin_users/admin_users.dart';
 import 'package:design_system/gen/l10n/design_system_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 final class AppLocalizationConfig {
-  static const defaultLocale = AdminPreferencesLocalizationConfig.defaultLocale;
-  static const supportedLocales =
-      AdminPreferencesLocalizationConfig.supportedLocales;
+  static const Locale english = Locale('en');
+  static const Locale russian = Locale('ru');
+  static const Locale kazakh = Locale('kk');
+
+  /// Used when the system language is not supported.
+  static const defaultLocale = english;
+  static const supportedLocales = [english, russian, kazakh];
 
   static const List<LocalizationsDelegate<dynamic>> appLocalizationsDelegates =
       [
         ...GlobalMaterialLocalizations.delegates,
         AdminAuthLocalizations.delegate,
-        AdminProfileLocalizations.delegate,
-        AdminPreferencesLocalizations.delegate,
         AdminUsersLocalizations.delegate,
         DesignSystemLocalizations.delegate,
         SharedLocalizations.delegate,
