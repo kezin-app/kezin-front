@@ -1,0 +1,7 @@
+# Generated Dart code is never edited by hand (AGENTS.md); its whitespace is the
+# generator's (freezed writes `// dart format off`), so whitespace checks skip it.
+*.freezed.dart -whitespace
+*.g.dart -whitespace
+*.gr.dart -whitespace
+*.config.dart -whitespace
+*.module.dart -whitespace
