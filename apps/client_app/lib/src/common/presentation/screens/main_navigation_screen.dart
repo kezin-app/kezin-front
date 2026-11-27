@@ -1,11 +1,16 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:client_app/src/common/client_app_localization_x.dart';
 import 'package:client_app/src/common/presentation/observers/bottom_nav_visibility_observer.dart';
-import 'package:client_app/src/common/presentation/providers/scroll_to_top_provider.dart';
-import 'package:design_system/design_system.dart';
+import 'package:client_app/src/common/presentation/widgets/client_main_navigation_bar.dart';
+import 'package:client_profile/client_profile.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/ui_mobile.dart';
+import 'package:shared/shared.dart';
 
+/// The main shell (BRQ-01 R18): the five-item navigation over the tabs,
+/// for guests and users alike. A guest's ⊕ opens sign-in (AC22); a user's
+/// ⊕ does nothing until event creation exists (Epic 105). Re-tapping the
+/// active tab scrolls its root to the top; a route without
+/// `showBottomNav: true` hides the bar. Signing out lands on the Feed.
 @RoutePage()
 class MainNavigationScreen extends StatefulWidget {
   const MainNavigationScreen({super.key});
@@ -16,61 +21,63 @@ class MainNavigationScreen extends StatefulWidget {
 
 class _MainNavigationScreenState extends State<MainNavigationScreen> {
   final ValueNotifier<bool> _bottomNavVisible = ValueNotifier(true);
-  VoidCallback? _scrollToTop;
+  final MainTabReselection _reselection = MainTabReselection();
 
   @override
   void dispose() {
     _bottomNavVisible.dispose();
+    _reselection.dispose();
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) => ScrollToTopProvider(
-    onScrollToTop: () => _scrollToTop?.call(),
-    onRegisterCallback: (callback) => _scrollToTop = callback,
+  Widget build(BuildContext context) => MainTabReselectionScope(
+    reselection: _reselection,
     child: AutoTabsRouter(
       navigatorObservers: () => [
         BottomNavVisibilityObserver(onVisibilityChanged: _setBottomNavVisible),
       ],
       builder: (context, child) {
         final tabsRouter = context.tabsRouter;
-        final l10n = context.l10n;
-        return Scaffold(
-          extendBody: true,
-          body: child,
-          bottomNavigationBar: ValueListenableBuilder<bool>(
-            valueListenable: _bottomNavVisible,
-            builder: (context, visible, child) => visible
-                ? KezinBottomNavigation(
-                    selectedIndex: tabsRouter.activeIndex,
-                    onSelected: (index) {
-                      if (index == tabsRouter.activeIndex) {
-                        _scrollToTop?.call();
-                      } else {
-                        tabsRouter.setActiveIndex(index);
-                      }
-                    },
-                    // My events, Notifications and ⊕ (BRQ-01 R18) join
-                    // when their features exist.
-                    destinations: [
-                      KezinNavigationDestination(
-                        label: l10n.home,
-                        icon: KezinIcons.feedOutline,
-                        selectedIcon: KezinIcons.feedFilled,
-                      ),
-                      KezinNavigationDestination(
-                        label: l10n.profile,
-                        icon: KezinIcons.profileOutline,
-                        selectedIcon: KezinIcons.profileFilled,
-                      ),
-                    ],
-                  )
-                : const SizedBox.shrink(),
+        return BlocListener<UserBloc, UserState>(
+          listenWhen: (previous, current) =>
+              previous.user != null && current.user == null,
+          listener: (context, state) {
+            _bottomNavVisible.value = true;
+            tabsRouter.setActiveIndex(ClientMainTab.feed.index);
+          },
+          child: Scaffold(
+            extendBody: true,
+            body: child,
+            bottomNavigationBar: ValueListenableBuilder<bool>(
+              valueListenable: _bottomNavVisible,
+              builder: (context, visible, child) => visible
+                  ? ClientMainNavigationBar(
+                      selectedTab: ClientMainTab.values[tabsRouter.activeIndex],
+                      onTabSelected: (tab) {
+                        if (tab.index == tabsRouter.activeIndex) {
+                          _reselection.reselect();
+                        } else {
+                          tabsRouter.setActiveIndex(tab.index);
+                        }
+                      },
+                      onCreate: () => _onCreate(context),
+                    )
+                  : const SizedBox.shrink(),
+            ),
           ),
         );
       },
     ),
   );
+
+  void _onCreate(BuildContext context) {
+    final guest = context.read<UserBloc>().state.user == null;
+    if (guest) {
+      context.openClientRoute(const SignInRouteContract());
+    }
+    // A user's ⊕ opens event creation once it exists (Epic 105).
+  }
 
   void _setBottomNavVisible(bool visible) {
     WidgetsBinding.instance.addPostFrameCallback((_) {

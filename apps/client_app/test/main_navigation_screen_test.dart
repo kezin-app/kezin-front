@@ -1,0 +1,451 @@
+import 'dart:async';
+
+import 'package:auto_route/auto_route.dart';
+
+import 'package:client_app/src/common/config/localization/app_localization_config.dart';
+import 'package:client_app/src/common/config/router/client_app_router.dart';
+import 'package:client_app/src/common/presentation/navigation/build_client_route_registry.dart';
+import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
+import 'package:client_app/src/common/presentation/observers/bottom_nav_visibility_observer.dart';
+import 'package:client_app/src/common/presentation/screens/user_profile_screen.dart';
+import 'package:client_app/src/common/presentation/widgets/client_main_navigation_bar.dart';
+// The auth flow's bloc is internal to client_auth; the test provides a mock
+// of it the way the app's DI does.
+import 'package:client_auth/src/features/auth/presentation/blocs/auth/auth_bloc.dart';
+import 'package:client_profile/client_profile.dart';
+import 'package:core/core.dart';
+import 'package:design_system/design_system.dart';
+import 'package:design_system/ui_mobile.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:get_it/get_it.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:shared/shared.dart';
+
+import '../../../modules/design_system/test/support/package_assets.dart';
+
+class _MockUserBloc extends Mock implements UserBloc {}
+
+class _MockAuthBloc extends Mock implements AuthBloc {}
+
+const _guest = UserState(status: StateStatus.success());
+
+final _signedIn = UserState(
+  user: User(
+    id: 'user-1',
+    email: 'user@example.com',
+    role: UserRole.user,
+    status: UserStatus.active,
+    isVerified: true,
+    createdAt: DateTime.utc(2026),
+    isUserDataUploaded: true,
+  ),
+  status: const StateStatus.success(),
+);
+
+void main() {
+  usePackageAssets();
+
+  late _MockUserBloc userBloc;
+  late StreamController<UserState> userStates;
+  late UserState userState;
+  late SignInRequest signInRequest;
+
+  setUp(() {
+    userBloc = _MockUserBloc();
+    userStates = StreamController<UserState>.broadcast();
+    userState = _guest;
+    when(() => userBloc.state).thenAnswer((_) => userState);
+    when(() => userBloc.stream).thenAnswer((_) => userStates.stream);
+    when(() => userBloc.close()).thenAnswer((_) async {});
+    final authBloc = _MockAuthBloc();
+    when(() => authBloc.state).thenReturn(const AuthState());
+    when(() => authBloc.stream).thenAnswer((_) => const Stream.empty());
+    when(authBloc.close).thenAnswer((_) async {});
+    GetIt.instance.registerSingleton<AuthBloc>(authBloc);
+  });
+
+  tearDown(() async {
+    await userStates.close();
+    await GetIt.instance.reset();
+  });
+
+  Future<void> emitUser(WidgetTester tester, UserState state) async {
+    userState = state;
+    userStates.add(state);
+    await tester.pumpAndSettle();
+  }
+
+  /// Pumps the app router with the app's own route registry, or
+  /// [registry] when given.
+  Future<void> pumpApp(
+    WidgetTester tester, {
+    UserState? state,
+    ClientRouteRegistry? registry,
+  }) async {
+    userState = state ?? _guest;
+    tester.view.physicalSize = const Size(400, 700);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final router = ClientAppRouter();
+    addTearDown(router.dispose);
+    signInRequest = SignInRequest();
+    addTearDown(signInRequest.dispose);
+    await tester.pumpWidget(
+      MultiRepositoryProvider(
+        providers: [
+          RepositoryProvider.value(value: signInRequest),
+          RepositoryProvider.value(
+            value: registry ?? buildClientRouteRegistry(signInRequest),
+          ),
+        ],
+        child: BlocProvider<UserBloc>.value(
+          value: userBloc,
+          child: MaterialApp.router(
+            routerConfig: router.config(),
+            theme: KezinTheme.light(),
+            locale: const Locale('en'),
+            localizationsDelegates:
+                AppLocalizationConfig.appLocalizationsDelegates,
+            supportedLocales: AppLocalizationConfig.supportedLocales,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  Finder item(String label) => find.widgetWithText(KezinNavigationItem, label);
+
+  Future<void> tapTab(WidgetTester tester, String label) async {
+    await tester.tap(item(label));
+    await tester.pumpAndSettle();
+  }
+
+  group('guest', () {
+    testWidgets('lands on the Feed with the five-item navigation', (
+      tester,
+    ) async {
+      await pumpApp(tester);
+
+      expect(find.byType(ClientMainNavigationBar), findsOneWidget);
+      expect(find.byType(KezinCreateDestination), findsOneWidget);
+      final labels = ['Feed', 'My events', 'Notifications', 'Profile'];
+      final xs = [for (final label in labels) tester.getCenter(item(label)).dx];
+      final create = tester.getCenter(find.byType(KezinCreateDestination)).dx;
+      expect(xs[0] < xs[1] && xs[1] < create, isTrue);
+      expect(create < xs[2] && xs[2] < xs[3], isTrue);
+      expect(find.text('No meetups yet'), findsOneWidget);
+      expect(find.byType(KezinRegistrationWall), findsNothing);
+      expect(signInRequest.requested.value, isFalse);
+    });
+
+    for (final (tab, title) in [
+      ('My events', 'Your meetups will be here'),
+      ('Notifications', 'Your notifications will be here'),
+      ('Profile', 'Create your profile'),
+    ]) {
+      testWidgets('sees the registration wall on $tab', (tester) async {
+        await pumpApp(tester);
+
+        await tapTab(tester, tab);
+
+        expect(find.text(title), findsOneWidget);
+        expect(find.byType(KezinRegistrationWall), findsOneWidget);
+        expect(find.byType(ClientMainNavigationBar), findsOneWidget);
+        // The profile shell (and its UserProfileBloc from DI) is never
+        // built: building it without DI would throw.
+        expect(tester.takeException(), isNull);
+        expect(find.byType(UserProfileScreen), findsNothing);
+      });
+    }
+
+    testWidgets('⊕ asks for sign-in', (tester) async {
+      await pumpApp(tester);
+
+      await tester.tap(find.byType(KezinCreateDestination));
+      await tester.pump();
+
+      expect(signInRequest.requested.value, isTrue);
+    });
+
+    testWidgets('the wall actions ask for registration and sign-in', (
+      tester,
+    ) async {
+      final signInRequests = <SignInRouteContract>[];
+      await pumpApp(
+        tester,
+        registry: ClientRouteRegistry()
+          ..register<SignInRouteContract>(signInRequests.add),
+      );
+      await tapTab(tester, 'Notifications');
+
+      await tester.ensureVisible(find.text('Register'));
+      await tester.tap(find.text('Register'));
+      await tester.ensureVisible(
+        find.text('Already have an account? Sign in'),
+      );
+      await tester.tap(find.text('Already have an account? Sign in'));
+      await tester.pump();
+
+      expect(signInRequests, [
+        const SignInRouteContract(mode: SignInMode.register),
+        const SignInRouteContract(),
+      ]);
+    });
+
+    testWidgets('re-tap scrolls only the active tab to its top', (
+      tester,
+    ) async {
+      await pumpApp(tester);
+      ScrollPosition position(String wallTitle) => tester
+          .state<ScrollableState>(
+            find
+                .ancestor(
+                  of: find.text(wallTitle, skipOffstage: false),
+                  matching: find.byType(Scrollable, skipOffstage: false),
+                )
+                .first,
+          )
+          .position;
+      const myEvents = 'Your meetups will be here';
+      const notifications = 'Your notifications will be here';
+
+      await tapTab(tester, 'My events');
+      position(myEvents).jumpTo(150);
+      await tapTab(tester, 'Notifications');
+      position(notifications).jumpTo(150);
+      await tester.pump();
+
+      await tapTab(tester, 'Notifications');
+
+      expect(position(notifications).pixels, 0);
+      expect(position(myEvents).pixels, 150);
+    });
+  });
+
+  group('sign-in flow', () {
+    final authScreen = find.widgetWithText(KezinAppBar, 'Sign in');
+
+    testWidgets('⊕ stacks sign-in over the shell; close returns to the tab', (
+      tester,
+    ) async {
+      await pumpApp(tester);
+      await tapTab(tester, 'Notifications');
+
+      await tester.tap(find.byType(KezinCreateDestination));
+      await tester.pumpAndSettle();
+      expect(authScreen, findsOneWidget);
+
+      await tester.tap(
+        find.descendant(of: authScreen, matching: find.byType(KezinIconButton)),
+      );
+      await tester.pumpAndSettle();
+
+      expect(authScreen, findsNothing);
+      expect(find.text('Your notifications will be here'), findsOneWidget);
+      expect(
+        tester.widget<KezinNavigationItem>(item('Notifications')).selected,
+        isTrue,
+      );
+
+      // The request was cleared, so asking again opens the flow again.
+      await tester.tap(find.byType(KezinCreateDestination));
+      await tester.pumpAndSettle();
+      expect(authScreen, findsOneWidget);
+    });
+
+    testWidgets('system Back closes the flow', (tester) async {
+      await pumpApp(tester);
+      await tapTab(tester, 'My events');
+      await tester.ensureVisible(find.text('Register'));
+      await tester.tap(find.text('Register'));
+      await tester.pumpAndSettle();
+      expect(authScreen, findsOneWidget);
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+
+      expect(authScreen, findsNothing);
+      expect(find.text('Your meetups will be here'), findsOneWidget);
+    });
+
+    testWidgets('the tab survives the session loading after sign-in', (
+      tester,
+    ) async {
+      await pumpApp(tester);
+      await tapTab(tester, 'Notifications');
+      await tester.tap(find.byType(KezinCreateDestination));
+      await tester.pumpAndSettle();
+      expect(authScreen, findsOneWidget);
+
+      await emitUser(tester, const UserState(status: StateStatus.loading()));
+      expect(authScreen, findsOneWidget);
+      await emitUser(tester, _signedIn);
+
+      expect(authScreen, findsNothing);
+      expect(
+        tester.widget<KezinNavigationItem>(item('Notifications')).selected,
+        isTrue,
+      );
+      expect(signInRequest.requested.value, isFalse);
+    });
+
+    testWidgets('a signed-in user replaces the flow with the shell', (
+      tester,
+    ) async {
+      await pumpApp(tester);
+      await tester.tap(find.byType(KezinCreateDestination));
+      await tester.pumpAndSettle();
+
+      await emitUser(tester, _signedIn);
+      expect(authScreen, findsNothing);
+      expect(find.byType(ClientMainNavigationBar), findsOneWidget);
+
+      // Signing out later lands on the guest Feed without the flow.
+      await emitUser(tester, _guest);
+      expect(authScreen, findsNothing);
+      expect(find.text('No meetups yet'), findsOneWidget);
+    });
+  });
+
+  group('signed in', () {
+    testWidgets('My events and Notifications show placeholders', (
+      tester,
+    ) async {
+      await pumpApp(tester, state: _signedIn);
+
+      await tapTab(tester, 'My events');
+      expect(find.byType(KezinRegistrationWall), findsNothing);
+      expect(find.text('Meetups you join or host will appear here.'), findsOne);
+
+      await tapTab(tester, 'Notifications');
+      expect(find.byType(KezinRegistrationWall), findsNothing);
+      expect(find.text('No notifications yet'), findsOneWidget);
+    });
+
+    testWidgets('⊕ does nothing until event creation exists', (tester) async {
+      await pumpApp(tester, state: _signedIn);
+
+      await tester.tap(find.byType(KezinCreateDestination));
+      await tester.pump();
+
+      expect(signInRequest.requested.value, isFalse);
+    });
+
+    testWidgets('signing out lands on the guest Feed', (tester) async {
+      await pumpApp(tester, state: _signedIn);
+      await tapTab(tester, 'Notifications');
+
+      await emitUser(tester, _guest);
+
+      expect(find.text('No meetups yet'), findsOneWidget);
+      final feed = tester.widget<KezinNavigationItem>(item('Feed'));
+      expect(feed.selected, isTrue);
+    });
+  });
+
+  group('ClientMainNavigationBar badges', () {
+    Future<void> pumpBar(
+      WidgetTester tester, {
+      int? myEvents,
+      int? notifications,
+    }) => tester.pumpWidget(
+      MaterialApp(
+        theme: KezinTheme.light(),
+        locale: const Locale('en'),
+        localizationsDelegates: AppLocalizationConfig.appLocalizationsDelegates,
+        supportedLocales: AppLocalizationConfig.supportedLocales,
+        home: Scaffold(
+          bottomNavigationBar: ClientMainNavigationBar(
+            selectedTab: ClientMainTab.feed,
+            onTabSelected: (_) {},
+            onCreate: () {},
+            myEventsBadgeCount: myEvents,
+            notificationsBadgeCount: notifications,
+          ),
+        ),
+      ),
+    );
+
+    testWidgets('are hidden for null or zero', (tester) async {
+      await pumpBar(tester, notifications: 0);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(KezinBadge), findsNothing);
+    });
+
+    testWidgets('show the count on My events and Notifications', (
+      tester,
+    ) async {
+      await pumpBar(tester, myEvents: 3, notifications: 12);
+      await tester.pumpAndSettle();
+
+      final badges = tester
+          .widgetList<KezinBadge>(find.byType(KezinBadge))
+          .map((badge) => badge.count);
+      expect(badges, [3, 12]);
+      expect(
+        find.descendant(
+          of: item('My events'),
+          matching: find.byType(KezinBadge),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: item('Notifications'),
+          matching: find.byType(KezinBadge),
+        ),
+        findsOneWidget,
+      );
+    });
+  });
+
+  test('the shell tabs follow the ClientMainTab order', () {
+    final router = ClientAppRouter();
+    addTearDown(router.dispose);
+    final root = router.routes.single;
+    final shell = (root.children ?? const <AutoRoute>[]).firstWhere(
+      (route) => route.name == MainNavigationRoute.name,
+    );
+
+    final tabs = shell.children ?? const <AutoRoute>[];
+    expect(
+      [for (final route in tabs) route.name],
+      [
+        FeedTabRoute.name,
+        MyEventsTabRoute.name,
+        NotificationsTabRoute.name,
+        ProfileTabRoute.name,
+      ],
+    );
+    expect(ClientMainTab.values.length, tabs.length);
+  });
+
+  group('buildClientRouteRegistry', () {
+    for (final mode in SignInMode.values) {
+      test('SignInRouteContract($mode) requests sign-in', () {
+        final request = SignInRequest();
+        addTearDown(request.dispose);
+
+        buildClientRouteRegistry(request).open(SignInRouteContract(mode: mode));
+
+        expect(request.requested.value, isTrue);
+      });
+    }
+  });
+
+  test('a route without showBottomNav hides the bar', () {
+    final visibility = <bool>[];
+    BottomNavVisibilityObserver(
+      onVisibilityChanged: visibility.add,
+    ).didPush(
+      MaterialPageRoute<void>(builder: (_) => const SizedBox.shrink()),
+      null,
+    );
+
+    expect(visibility, [false]);
+  });
+}

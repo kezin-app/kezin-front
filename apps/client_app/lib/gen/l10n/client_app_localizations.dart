@@ -104,23 +104,173 @@ abstract class ClientAppLocalizations {
     Locale('ru'),
   ];
 
-  /// No description provided for @home.
+  /// No description provided for @mainNavigationFeed.
   ///
   /// In en, this message translates to:
-  /// **'Home'**
-  String get home;
+  /// **'Feed'**
+  String get mainNavigationFeed;
 
-  /// No description provided for @profile.
+  /// No description provided for @mainNavigationMyEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'My events'**
+  String get mainNavigationMyEvents;
+
+  /// No description provided for @mainNavigationCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get mainNavigationCreate;
+
+  /// No description provided for @mainNavigationNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get mainNavigationNotifications;
+
+  /// No description provided for @mainNavigationProfile.
   ///
   /// In en, this message translates to:
   /// **'Profile'**
-  String get profile;
+  String get mainNavigationProfile;
 
-  /// No description provided for @homeItem.
+  /// No description provided for @feedPlaceholderTitle.
   ///
   /// In en, this message translates to:
-  /// **'Home item {number}'**
-  String homeItem(int number);
+  /// **'No meetups yet'**
+  String get feedPlaceholderTitle;
+
+  /// No description provided for @feedPlaceholderDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Meetups in Almaty will appear here soon.'**
+  String get feedPlaceholderDescription;
+
+  /// No description provided for @myEventsPlaceholderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your meetups will be here'**
+  String get myEventsPlaceholderTitle;
+
+  /// No description provided for @myEventsPlaceholderDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Meetups you join or host will appear here.'**
+  String get myEventsPlaceholderDescription;
+
+  /// No description provided for @notificationsPlaceholderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet'**
+  String get notificationsPlaceholderTitle;
+
+  /// No description provided for @notificationsPlaceholderDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes to your meetups and replies to your requests will appear here.'**
+  String get notificationsPlaceholderDescription;
+
+  /// No description provided for @registrationWallRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'Register'**
+  String get registrationWallRegister;
+
+  /// No description provided for @registrationWallSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Sign in'**
+  String get registrationWallSignIn;
+
+  /// No description provided for @myEventsWallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your meetups will be here'**
+  String get myEventsWallTitle;
+
+  /// No description provided for @myEventsWallDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Register and the meetups you join will appear here together with their chats.'**
+  String get myEventsWallDescription;
+
+  /// No description provided for @myEventsWallBenefitSignUps.
+  ///
+  /// In en, this message translates to:
+  /// **'Your sign-ups and your meetups'**
+  String get myEventsWallBenefitSignUps;
+
+  /// No description provided for @myEventsWallBenefitChats.
+  ///
+  /// In en, this message translates to:
+  /// **'Meetup chats'**
+  String get myEventsWallBenefitChats;
+
+  /// No description provided for @myEventsWallBenefitReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders and attendance confirmation'**
+  String get myEventsWallBenefitReminders;
+
+  /// No description provided for @notificationsWallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your notifications will be here'**
+  String get notificationsWallTitle;
+
+  /// No description provided for @notificationsWallDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'After you register, changes to your meetups and replies to your requests and appeals will arrive here.'**
+  String get notificationsWallDescription;
+
+  /// No description provided for @notificationsWallBenefitChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Rescheduled and cancelled meetups'**
+  String get notificationsWallBenefitChanges;
+
+  /// No description provided for @notificationsWallBenefitReplies.
+  ///
+  /// In en, this message translates to:
+  /// **'Replies to requests and appeals'**
+  String get notificationsWallBenefitReplies;
+
+  /// No description provided for @notificationsWallBenefitInvitations.
+  ///
+  /// In en, this message translates to:
+  /// **'Meetup invitations'**
+  String get notificationsWallBenefitInvitations;
+
+  /// No description provided for @profileWallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your profile'**
+  String get profileWallTitle;
+
+  /// No description provided for @profileWallDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'With a profile you can join meetups and host your own.'**
+  String get profileWallDescription;
+
+  /// No description provided for @profileWallBenefitProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'A profile with a cover and interests'**
+  String get profileWallBenefitProfile;
+
+  /// No description provided for @profileWallBenefitEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating your own meetups'**
+  String get profileWallBenefitEvents;
+
+  /// No description provided for @profileWallBenefitSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings, consents and data'**
+  String get profileWallBenefitSettings;
 
   /// No description provided for @profilePreferencesNotificationsAndSounds.
   ///

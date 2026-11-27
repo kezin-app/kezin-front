@@ -1,6 +1,9 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:client_app/src/common/presentation/screens/client_home_screen.dart';
+import 'package:client_app/src/common/presentation/screens/feed_tab_screen.dart';
 import 'package:client_app/src/common/presentation/screens/main_navigation_screen.dart';
+import 'package:client_app/src/common/presentation/screens/my_events_tab_screen.dart';
+import 'package:client_app/src/common/presentation/screens/notifications_tab_screen.dart';
+import 'package:client_app/src/common/presentation/screens/profile_tab_screen.dart';
 import 'package:client_app/src/common/presentation/screens/root_navigation_screen.dart';
 import 'package:client_app/src/common/presentation/screens/splash_screen.dart';
 import 'package:client_app/src/common/presentation/screens/user_profile_screen.dart';
@@ -22,29 +25,50 @@ class ClientAppRouter extends RootStackRouter {
         AutoRoute(page: SplashRoute.page, path: 'splash'),
         ...clientAuthRoutes,
         ...clientProfileRootRoutes,
+        // BRQ-01 R18: Feed · My events · ⊕ · Notifications · Profile, in
+        // the order of `ClientMainTab` (⊕ is an action, not a tab).
         AutoRoute(
           page: MainNavigationRoute.page,
           path: 'home',
           children: [
             AutoRoute(
-              page: ClientHomeRoute.page,
+              page: FeedTabRoute.page,
               path: '',
               initial: true,
               meta: const {'showBottomNav': true},
             ),
             AutoRoute(
-              page: ProfileTabShellRoute.page,
+              page: MyEventsTabRoute.page,
+              path: 'my-events',
+              meta: const {'showBottomNav': true},
+            ),
+            AutoRoute(
+              page: NotificationsTabRoute.page,
+              path: 'notifications',
+              meta: const {'showBottomNav': true},
+            ),
+            AutoRoute(
+              page: ProfileTabRoute.page,
               path: 'profile',
+              meta: const {'showBottomNav': true},
               children: [
                 AutoRoute(
-                  page: UserProfileRoute.page,
+                  page: ProfileTabShellRoute.page,
                   path: '',
                   initial: true,
                   meta: const {'showBottomNav': true},
+                  children: [
+                    AutoRoute(
+                      page: UserProfileRoute.page,
+                      path: '',
+                      initial: true,
+                      meta: const {'showBottomNav': true},
+                    ),
+                    AutoRoute(page: UserProfileEditRoute.page, path: 'edit'),
+                    ...clientPreferencesRoutes,
+                    AutoRoute(page: SessionsRoute.page, path: 'devices'),
+                  ],
                 ),
-                AutoRoute(page: UserProfileEditRoute.page, path: 'edit'),
-                ...clientPreferencesRoutes,
-                AutoRoute(page: SessionsRoute.page, path: 'devices'),
               ],
             ),
           ],

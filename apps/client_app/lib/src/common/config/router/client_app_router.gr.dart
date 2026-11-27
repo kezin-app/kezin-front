@@ -11,17 +11,17 @@
 part of 'client_app_router.dart';
 
 /// generated route for
-/// [ClientHomeScreen]
-class ClientHomeRoute extends PageRouteInfo<void> {
-  const ClientHomeRoute({List<PageRouteInfo>? children})
-    : super(ClientHomeRoute.name, initialChildren: children);
+/// [FeedTabScreen]
+class FeedTabRoute extends PageRouteInfo<void> {
+  const FeedTabRoute({List<PageRouteInfo>? children})
+    : super(FeedTabRoute.name, initialChildren: children);
 
-  static const String name = 'ClientHomeRoute';
+  static const String name = 'FeedTabRoute';
 
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      return const ClientHomeScreen();
+      return const FeedTabScreen();
     },
   );
 }
@@ -38,6 +38,54 @@ class MainNavigationRoute extends PageRouteInfo<void> {
     name,
     builder: (data) {
       return const MainNavigationScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [MyEventsTabScreen]
+class MyEventsTabRoute extends PageRouteInfo<void> {
+  const MyEventsTabRoute({List<PageRouteInfo>? children})
+    : super(MyEventsTabRoute.name, initialChildren: children);
+
+  static const String name = 'MyEventsTabRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const MyEventsTabScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [NotificationsTabScreen]
+class NotificationsTabRoute extends PageRouteInfo<void> {
+  const NotificationsTabRoute({List<PageRouteInfo>? children})
+    : super(NotificationsTabRoute.name, initialChildren: children);
+
+  static const String name = 'NotificationsTabRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const NotificationsTabScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [ProfileTabScreen]
+class ProfileTabRoute extends PageRouteInfo<void> {
+  const ProfileTabRoute({List<PageRouteInfo>? children})
+    : super(ProfileTabRoute.name, initialChildren: children);
+
+  static const String name = 'ProfileTabRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const ProfileTabScreen();
     },
   );
 }

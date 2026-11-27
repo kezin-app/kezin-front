@@ -12,15 +12,95 @@ class ClientAppLocalizationsRu extends ClientAppLocalizations {
   ClientAppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
-  String get home => 'Главная';
+  String get mainNavigationFeed => 'Лента';
 
   @override
-  String get profile => 'Профиль';
+  String get mainNavigationMyEvents => 'Мои встречи';
 
   @override
-  String homeItem(int number) {
-    return 'Элемент $number';
-  }
+  String get mainNavigationCreate => 'Создать';
+
+  @override
+  String get mainNavigationNotifications => 'Уведомления';
+
+  @override
+  String get mainNavigationProfile => 'Профиль';
+
+  @override
+  String get feedPlaceholderTitle => 'Встреч пока нет';
+
+  @override
+  String get feedPlaceholderDescription =>
+      'Скоро здесь появятся встречи в Алматы.';
+
+  @override
+  String get myEventsPlaceholderTitle => 'Здесь будут ваши встречи';
+
+  @override
+  String get myEventsPlaceholderDescription =>
+      'Встречи, на которые вы записались, и ваши встречи появятся здесь.';
+
+  @override
+  String get notificationsPlaceholderTitle => 'Уведомлений пока нет';
+
+  @override
+  String get notificationsPlaceholderDescription =>
+      'Сюда придут изменения ваших встреч и ответы на заявки.';
+
+  @override
+  String get registrationWallRegister => 'Зарегистрироваться';
+
+  @override
+  String get registrationWallSignIn => 'Уже есть аккаунт? Войти';
+
+  @override
+  String get myEventsWallTitle => 'Здесь будут ваши встречи';
+
+  @override
+  String get myEventsWallDescription =>
+      'Зарегистрируйтесь — и встречи, на которые вы записались, появятся здесь вместе с их чатами.';
+
+  @override
+  String get myEventsWallBenefitSignUps => 'Ваши записи и ваши встречи';
+
+  @override
+  String get myEventsWallBenefitChats => 'Чаты встреч';
+
+  @override
+  String get myEventsWallBenefitReminders =>
+      'Напоминания и подтверждение участия';
+
+  @override
+  String get notificationsWallTitle => 'Здесь будут уведомления';
+
+  @override
+  String get notificationsWallDescription =>
+      'После регистрации сюда придут изменения ваших встреч, ответы на заявки и обращения.';
+
+  @override
+  String get notificationsWallBenefitChanges => 'Перенос и отмена ваших встреч';
+
+  @override
+  String get notificationsWallBenefitReplies => 'Ответы на заявки и обращения';
+
+  @override
+  String get notificationsWallBenefitInvitations => 'Приглашения на встречи';
+
+  @override
+  String get profileWallTitle => 'Создайте свой профиль';
+
+  @override
+  String get profileWallDescription =>
+      'С профилем можно записываться на встречи и проводить свои.';
+
+  @override
+  String get profileWallBenefitProfile => 'Профиль с обложкой и интересами';
+
+  @override
+  String get profileWallBenefitEvents => 'Создание своих встреч';
+
+  @override
+  String get profileWallBenefitSettings => 'Настройки, согласия и данные';
 
   @override
   String get profilePreferencesNotificationsAndSounds => 'Уведомления и звуки';

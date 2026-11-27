@@ -11,6 +11,10 @@ void main() {
   tearDown(() => router.dispose());
 
   final cases = <String, String>{
+    ClientAppNavigationPaths.feed: FeedTabRoute.name,
+    ClientAppNavigationPaths.myEvents: MyEventsTabRoute.name,
+    ClientAppNavigationPaths.notifications: NotificationsTabRoute.name,
+    ClientAppNavigationPaths.profile: UserProfileRoute.name,
     ClientAppNavigationPaths.profileEdit: UserProfileEditRoute.name,
     ClientAppNavigationPaths.profileNotifications:
         UserPreferencesNotificationsRoute.name,

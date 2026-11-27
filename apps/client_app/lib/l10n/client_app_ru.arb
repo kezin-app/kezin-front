@@ -1,13 +1,33 @@
 {
   "@@locale": "ru",
-  "home": "Главная",
-  "profile": "Профиль",
-  "homeItem": "Элемент {number}",
-  "@homeItem": {
-    "placeholders": {
-      "number": {"type": "int"}
-    }
-  },
+  "mainNavigationFeed": "Лента",
+  "mainNavigationMyEvents": "Мои встречи",
+  "mainNavigationCreate": "Создать",
+  "mainNavigationNotifications": "Уведомления",
+  "mainNavigationProfile": "Профиль",
+  "feedPlaceholderTitle": "Встреч пока нет",
+  "feedPlaceholderDescription": "Скоро здесь появятся встречи в Алматы.",
+  "myEventsPlaceholderTitle": "Здесь будут ваши встречи",
+  "myEventsPlaceholderDescription": "Встречи, на которые вы записались, и ваши встречи появятся здесь.",
+  "notificationsPlaceholderTitle": "Уведомлений пока нет",
+  "notificationsPlaceholderDescription": "Сюда придут изменения ваших встреч и ответы на заявки.",
+  "registrationWallRegister": "Зарегистрироваться",
+  "registrationWallSignIn": "Уже есть аккаунт? Войти",
+  "myEventsWallTitle": "Здесь будут ваши встречи",
+  "myEventsWallDescription": "Зарегистрируйтесь — и встречи, на которые вы записались, появятся здесь вместе с их чатами.",
+  "myEventsWallBenefitSignUps": "Ваши записи и ваши встречи",
+  "myEventsWallBenefitChats": "Чаты встреч",
+  "myEventsWallBenefitReminders": "Напоминания и подтверждение участия",
+  "notificationsWallTitle": "Здесь будут уведомления",
+  "notificationsWallDescription": "После регистрации сюда придут изменения ваших встреч, ответы на заявки и обращения.",
+  "notificationsWallBenefitChanges": "Перенос и отмена ваших встреч",
+  "notificationsWallBenefitReplies": "Ответы на заявки и обращения",
+  "notificationsWallBenefitInvitations": "Приглашения на встречи",
+  "profileWallTitle": "Создайте свой профиль",
+  "profileWallDescription": "С профилем можно записываться на встречи и проводить свои.",
+  "profileWallBenefitProfile": "Профиль с обложкой и интересами",
+  "profileWallBenefitEvents": "Создание своих встреч",
+  "profileWallBenefitSettings": "Настройки, согласия и данные",
   "profilePreferencesNotificationsAndSounds": "Уведомления и звуки",
   "profilePreferencesAppearance": "Внешний вид",
   "profilePreferencesLanguage": "Язык",
@@ -17,21 +37,37 @@
   "appVersionWithBuild": "Версия {version} ({buildNumber})",
   "@appVersionWithBuild": {
     "placeholders": {
-      "version": {"type": "String"},
-      "buildNumber": {"type": "String"}
+      "version": {
+        "type": "String"
+      },
+      "buildNumber": {
+        "type": "String"
+      }
     }
   },
   "appNameValue": "Приложение: {appName}",
   "@appNameValue": {
-    "placeholders": {"appName": {"type": "String"}}
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
   },
   "appPackageNameValue": "Пакет: {packageName}",
   "@appPackageNameValue": {
-    "placeholders": {"packageName": {"type": "String"}}
+    "placeholders": {
+      "packageName": {
+        "type": "String"
+      }
+    }
   },
   "appBuildNumberValue": "Номер сборки: {buildNumber}",
   "@appBuildNumberValue": {
-    "placeholders": {"buildNumber": {"type": "String"}}
+    "placeholders": {
+      "buildNumber": {
+        "type": "String"
+      }
+    }
   },
   "profileAvatarRemoveDialogTitle": "Удалить аватар?",
   "profileAvatarRemoveDialogMessage": "Текущий аватар будет удалён из вашего профиля.",
