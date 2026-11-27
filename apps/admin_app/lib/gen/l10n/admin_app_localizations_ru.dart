@@ -43,9 +43,6 @@ class AdminAppLocalizationsRu extends AdminAppLocalizations {
   String get devTalkerDockRight => 'Переместить Talker влево';
 
   @override
-  String get adminAccessRequired => 'Войти могут только администраторы.';
-
-  @override
   String get sessionLoadFailureTitle =>
       'Не удалось загрузить сессию администратора';
 

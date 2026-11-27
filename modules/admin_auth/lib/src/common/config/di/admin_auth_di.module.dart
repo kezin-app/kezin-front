@@ -6,24 +6,9 @@
 
 import 'dart:async' as _i687;
 
-import 'package:admin_auth/src/features/auth/data/datasources/auth_remote_data_source.dart'
-    as _i655;
-import 'package:admin_auth/src/features/auth/data/repositories/auth_repository_impl.dart'
-    as _i71;
-import 'package:admin_auth/src/features/auth/domain/repositories/auth_repository.dart'
-    as _i318;
-import 'package:admin_auth/src/features/auth/domain/usecases/auth_login_use_case.dart'
-    as _i38;
-import 'package:admin_auth/src/features/auth/domain/usecases/auth_refresh_token_use_case.dart'
-    as _i751;
-import 'package:admin_auth/src/features/auth/domain/usecases/auth_set_notification_token_use_case.dart'
-    as _i80;
-import 'package:admin_auth/src/features/auth/domain/usecases/auth_verify_use_case.dart'
-    as _i1060;
-import 'package:admin_auth/src/features/auth/presentation/blocs/auth/auth_bloc.dart'
-    as _i698;
-import 'package:admin_auth/src/features/session/data/datasources/session_remote_data_source.dart'
-    as _i930;
+import 'package:admin_api/admin_api.dart' as _i35;
+import 'package:admin_auth/src/common/data/stores/staff_session_store.dart'
+    as _i76;
 import 'package:admin_auth/src/features/session/data/repositories/session_repository_impl.dart'
     as _i496;
 import 'package:admin_auth/src/features/session/domain/repositories/session_repository.dart'
@@ -34,35 +19,32 @@ import 'package:admin_auth/src/features/session/domain/usecases/sign_out_use_cas
     as _i928;
 import 'package:admin_auth/src/features/session/presentation/blocs/session/session_bloc.dart'
     as _i1014;
-import 'package:core/core.dart' as _i494;
+import 'package:admin_auth/src/features/sign_in/data/datasources/fake_sign_in_remote_data_source.dart'
+    as _i380;
+import 'package:admin_auth/src/features/sign_in/data/datasources/sign_in_remote_data_source.dart'
+    as _i320;
+import 'package:admin_auth/src/features/sign_in/data/repositories/sign_in_repository_impl.dart'
+    as _i742;
+import 'package:admin_auth/src/features/sign_in/domain/repositories/sign_in_repository.dart'
+    as _i308;
+import 'package:admin_auth/src/features/sign_in/domain/usecases/sign_in_use_case.dart'
+    as _i702;
+import 'package:admin_auth/src/features/sign_in/presentation/blocs/sign_in/sign_in_bloc.dart'
+    as _i586;
 import 'package:injectable/injectable.dart' as _i526;
 
 class AdminAuthPackageModule extends _i526.MicroPackageModule {
   // initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
-    gh.singleton<_i930.SessionRemoteDataSource>(
-      () => _i930.SessionRemoteDataSourceImpl(
-        gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
-      ),
+    gh.singleton<_i320.SignInRemoteDataSource>(
+      () => _i380.FakeSignInRemoteDataSource(),
     );
-    gh.singleton<_i655.AuthRemoteDataSource>(
-      () => _i655.AuthRemoteDataSourceImpl(
-        gh<_i494.ApiClient>(instanceName: 'publicApiClient'),
-        gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
-      ),
+    gh.lazySingleton<_i76.StaffSessionStore>(
+      () => _i76.StaffSessionStore(gh<_i35.StaffAccessTokenStore>()),
     );
     gh.singleton<_i160.SessionRepository>(
-      () => _i496.SessionRepositoryImpl(
-        gh<_i930.SessionRemoteDataSource>(),
-        gh<_i494.TokenStorage>(),
-      ),
-    );
-    gh.singleton<_i318.AuthRepository>(
-      () => _i71.AuthRepositoryImpl(
-        gh<_i655.AuthRemoteDataSource>(),
-        gh<_i494.TokenStorage>(),
-      ),
+      () => _i496.SessionRepositoryImpl(gh<_i76.StaffSessionStore>()),
     );
     gh.lazySingleton<_i208.GetCurrentSessionUseCase>(
       () => _i208.GetCurrentSessionUseCase(gh<_i160.SessionRepository>()),
@@ -76,23 +58,17 @@ class AdminAuthPackageModule extends _i526.MicroPackageModule {
         gh<_i928.SignOutUseCase>(),
       ),
     );
-    gh.lazySingleton<_i38.AuthLoginUseCase>(
-      () => _i38.AuthLoginUseCase(gh<_i318.AuthRepository>()),
-    );
-    gh.lazySingleton<_i751.AuthRefreshTokenUseCase>(
-      () => _i751.AuthRefreshTokenUseCase(gh<_i318.AuthRepository>()),
-    );
-    gh.lazySingleton<_i80.AuthSetNotificationTokenUseCase>(
-      () => _i80.AuthSetNotificationTokenUseCase(gh<_i318.AuthRepository>()),
-    );
-    gh.lazySingleton<_i1060.AuthVerifyUseCase>(
-      () => _i1060.AuthVerifyUseCase(gh<_i318.AuthRepository>()),
-    );
-    gh.factory<_i698.AuthBloc>(
-      () => _i698.AuthBloc(
-        gh<_i38.AuthLoginUseCase>(),
-        gh<_i1060.AuthVerifyUseCase>(),
+    gh.lazySingleton<_i308.SignInRepository>(
+      () => _i742.SignInRepositoryImpl(
+        gh<_i320.SignInRemoteDataSource>(),
+        gh<_i76.StaffSessionStore>(),
       ),
+    );
+    gh.lazySingleton<_i702.SignInUseCase>(
+      () => _i702.SignInUseCase(gh<_i308.SignInRepository>()),
+    );
+    gh.factory<_i586.SignInBloc>(
+      () => _i586.SignInBloc(gh<_i702.SignInUseCase>()),
     );
   }
 }

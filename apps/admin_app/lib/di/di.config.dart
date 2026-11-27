@@ -10,6 +10,7 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
+import 'package:admin_api/admin_api.dart' as _i35;
 import 'package:admin_app/src/common/config/network/admin_accept_language_headers_provider.dart'
     as _i596;
 import 'package:admin_auth/admin_auth.dart' as _i243;
@@ -26,6 +27,7 @@ extension GetItInjectableX on _i174.GetIt {
   }) async {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     await _i494.CorePackageModule().init(gh);
+    await _i35.AdminApiPackageModule().init(gh);
     await _i243.AdminAuthPackageModule().init(gh);
     await _i736.AdminUsersPackageModule().init(gh);
     gh.lazySingleton<_i494.ApiRequestHeadersProvider>(

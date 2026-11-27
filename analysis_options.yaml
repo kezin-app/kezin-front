@@ -27,6 +27,7 @@ analyzer:
     - .github/**
     - .git/**
     - .dart_tool/**
+    - modules/admin_api/lib/gen/**
 
 linter:
   rules:

@@ -43,9 +43,6 @@ class AdminAppLocalizationsEn extends AdminAppLocalizations {
   String get devTalkerDockRight => 'Move Talker control to the left';
 
   @override
-  String get adminAccessRequired => 'Only administrators can sign in.';
-
-  @override
   String get sessionLoadFailureTitle => 'Unable to load the admin session';
 
   @override

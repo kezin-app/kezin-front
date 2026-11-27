@@ -35,7 +35,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     builder: (context, child) {
       final tabsRouter = context.tabsRouter;
       final userEmail = context.select<SessionBloc, String?>(
-        (bloc) => bloc.state.user?.email,
+        (bloc) => bloc.state.staff?.email,
       );
 
       return Scaffold(

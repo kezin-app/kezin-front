@@ -1,0 +1,17 @@
+# Generates the /v1/admin client from the contract copy in openapi/.
+# Run `dart run tool/generate.dart` (not swagger_parser directly): it strips
+# the `unevaluatedProperties: false` lines swagger_parser cannot read and
+# writes the result to schema_path.
+swagger_parser:
+  schema_path: .dart_tool/admin_api/openapi.yaml
+  output_directory: lib/gen/api
+  generation:
+    root_api_class_name: AdminApi
+    http_client: dio
+    serializer: plain
+    prune_unused_models: true
+    keep_models:
+      - '#/components/schemas/ErrorResponse'
+    operation_filters:
+      include_paths:
+        - '/v1/admin/**'
