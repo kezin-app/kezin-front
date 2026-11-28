@@ -1,3 +1,7 @@
+import 'dart:async';
+
+import 'package:auto_route/auto_route.dart';
+import 'package:client_auth/client_auth.dart';
 import 'package:client_auth/src/features/auth/domain/entities/linked_account.dart';
 import 'package:client_auth/src/features/auth/domain/entities/phone_number.dart';
 import 'package:client_auth/src/features/auth/domain/entities/phone_verification_outcome.dart';
@@ -197,6 +201,53 @@ void main() {
     expect(refreshedUser(harness), isTrue);
   });
 
+  testWidgets('a gate whose opener throws answers false and stays usable', (
+    tester,
+  ) async {
+    final registry = ClientRouteRegistry()
+      ..register<PhoneVerificationRouteContract>(
+        (_) => throw StateError('no router'),
+      );
+    var opened = 0;
+    final gate = ClientPhoneVerificationGate(
+      currentUser: () async => unverifiedUser,
+      routes: registry,
+    );
+
+    expect(await gate.ensureVerified(), isFalse);
+    registry.register<PhoneVerificationRouteContract>((contract) {
+      opened++;
+      contract.onCompleted(true);
+    });
+
+    expect(await gate.ensureVerified(), isTrue);
+    expect(opened, 1);
+    // No opener at all.
+    final empty = ClientPhoneVerificationGate(
+      currentUser: () async => unverifiedUser,
+      routes: ClientRouteRegistry(),
+    );
+    expect(await empty.ensureVerified(), isFalse);
+  });
+
+  testWidgets('PHONE_ALREADY_VERIFIED on the code step is verified', (
+    tester,
+  ) async {
+    answerRequest();
+    answerVerify(
+      const Left(PhoneAlreadyVerifiedFailure(source: 'test')),
+    );
+    await harness.pump(tester);
+    final result = harness.gate.ensureVerified();
+    await tester.pumpAndSettle();
+
+    await enterNumber(tester);
+    await enterCode(tester, '000000');
+    await tester.pumpAndSettle();
+
+    expect(await result, isTrue);
+  });
+
   testWidgets('calls while the flow is open share one flow', (tester) async {
     await harness.pump(tester);
     final first = harness.gate.ensureVerified();
@@ -243,6 +294,45 @@ void main() {
       expect(await result, isTrue);
       expect(refreshedUser(harness), isTrue);
       expect(find.text('Host'), findsOneWidget);
+    });
+
+    testWidgets('PHONE_ALREADY_VERIFIED on confirm counts as verified', (
+      tester,
+    ) async {
+      when(() => harness.repository.confirmLink(any())).thenAnswer(
+        (_) async => const Left(PhoneAlreadyVerifiedFailure(source: 'test')),
+      );
+      final result = await openLink(tester);
+
+      await tester.tap(find.widgetWithText(KezinButton, 'Link and continue'));
+      await tester.pumpAndSettle();
+
+      expect(await result, isTrue);
+      expect(refreshedUser(harness), isTrue);
+    });
+
+    testWidgets('backing out of the link screen frees the code step', (
+      tester,
+    ) async {
+      await openLink(tester);
+      expect(
+        find.textContaining('signed in to that account'),
+        findsOneWidget,
+      );
+
+      unawaited(
+        AutoRouter.of(
+          tester.element(find.byType(PhoneVerificationLinkScreen)),
+        ).maybePop(),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(PhoneVerificationCodeScreen), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(KezinButton, 'Continue'));
+      await tester.pumpAndSettle();
+
+      verify(() => harness.repository.verify(any())).called(2);
+      expect(find.byType(PhoneVerificationLinkScreen), findsOneWidget);
     });
 
     testWidgets('Cancel: not verified, nothing linked', (tester) async {

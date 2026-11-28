@@ -108,6 +108,38 @@ String toString() {
 
 
 /// @nodoc
+
+
+class _FollowUpClosed implements AuthProviderEvent {
+  const _FollowUpClosed();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FollowUpClosed);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'AuthProviderEvent.followUpClosed()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
 mixin _$AuthProviderState {
 
 /// The Apple button is shown (iOS only).

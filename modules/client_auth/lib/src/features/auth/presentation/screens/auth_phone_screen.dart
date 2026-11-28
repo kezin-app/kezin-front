@@ -4,8 +4,10 @@ import 'package:auto_route/auto_route.dart';
 import 'package:client_auth/src/common/config/router/client_auth_router.dart';
 import 'package:client_auth/src/common/presentation/extensions/client_auth_context_x.dart';
 import 'package:client_auth/src/features/auth/domain/entities/phone_number.dart';
+import 'package:client_auth/src/features/auth/domain/entities/sign_in_outcome.dart';
 import 'package:client_auth/src/features/auth/domain/failures/invalid_phone_number_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/otp_limit_failure.dart';
+import 'package:client_auth/src/features/auth/domain/failures/provider_sign_in_failure.dart';
 import 'package:client_auth/src/features/auth/presentation/blocs/auth_phone/auth_phone_bloc.dart';
 import 'package:client_auth/src/features/auth/presentation/blocs/auth_provider/auth_provider_bloc.dart';
 import 'package:client_auth/src/features/auth/presentation/extensions/auth_failure_text_x.dart';
@@ -75,12 +77,22 @@ class _AuthPhoneScreenState extends State<AuthPhoneScreen> {
       case SuccessStateStatus():
         if (state.outcome case final outcome?) {
           context.routeSignInOutcome(outcome);
+          // A new identity moves on to the registration; coming back, the
+          // buttons must work again.
+          if (outcome is RegistrationRequired) {
+            context.read<AuthProviderBloc>().add(
+              const AuthProviderEvent.followUpClosed(),
+            );
+          }
         }
       case ErrorStateStatus(:final failure):
         KezinSnackbar.show(
           context,
           message: failure.authMessage(context),
-          tone: KezinSnackbarTone.error,
+          // Closing the provider's sheet is not an error.
+          tone: failure is ProviderSignInCancelledFailure
+              ? KezinSnackbarTone.neutral
+              : KezinSnackbarTone.error,
         );
       default:
         break;

@@ -365,12 +365,12 @@ class ClientAuthLocalizationsEn extends ClientAuthLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       provider,
       {
-        'apple': 'Apple',
-        'google': 'Google',
-        'other': '',
+        'apple': 'Apple account',
+        'google': 'Google account',
+        'other': 'account',
       },
     );
-    return 'Could not confirm your $_temp0 account. Try again or sign in with your phone number.';
+    return 'Could not confirm your $_temp0. Try again or sign in with your phone number.';
   }
 
   @override
@@ -381,10 +381,14 @@ class ClientAuthLocalizationsEn extends ClientAuthLocalizations {
 
   @override
   String get phoneVerificationDescription =>
-      'To join or publish events, confirm your phone number. We will send you a 6-digit code by SMS.';
+      'To join or publish events, confirm your phone number. We will send you a code by SMS.';
 
   @override
   String get phoneVerificationDone => 'Your phone number is confirmed';
+
+  @override
+  String get phoneVerificationAlreadyVerified =>
+      'This number is already verified';
 
   @override
   String get phoneVerificationLinkTitle => 'Link accounts';
@@ -395,7 +399,7 @@ class ClientAuthLocalizationsEn extends ClientAuthLocalizations {
 
   @override
   String phoneVerificationLinkDescription(String name) {
-    return 'The number belongs to the Kezin account of $name. Link this sign-in to it to continue as this account.';
+    return 'This number belongs to the Kezin account of $name. If you confirm, you will be signed in to that account, and this sign-in will be joined to it.';
   }
 
   @override

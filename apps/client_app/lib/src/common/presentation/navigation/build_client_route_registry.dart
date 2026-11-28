@@ -16,7 +16,7 @@ import 'package:shared/shared.dart';
 ClientRouteRegistry buildClientRouteRegistry(
   SignInRequest signInRequest,
   RegistrationRequest registrationRequest, {
-  Future<bool?> Function()? openPhoneVerification,
+  required Future<bool?> Function() openPhoneVerification,
 }) {
   final registry = ClientRouteRegistry()
     ..register<SignInRouteContract>((_) {
@@ -26,16 +26,22 @@ ClientRouteRegistry buildClientRouteRegistry(
     ..register<RegistrationRouteContract>((_) {
       registrationRequest.request();
       signInRequest.clear();
-    });
-  if (openPhoneVerification != null) {
-    registry.register<PhoneVerificationRouteContract>((contract) {
+    })
+    ..register<PhoneVerificationRouteContract>((contract) {
+      // A synchronous throw of the opener also completes with false.
+      final Future<bool?> opened;
+      try {
+        opened = openPhoneVerification();
+      } on Object {
+        contract.onCompleted(false);
+        return;
+      }
       unawaited(
-        openPhoneVerification().then(
+        opened.then(
           (verified) => contract.onCompleted(verified ?? false),
           onError: (Object _) => contract.onCompleted(false),
         ),
       );
     });
-  }
   return registry;
 }

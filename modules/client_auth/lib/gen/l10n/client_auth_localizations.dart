@@ -617,7 +617,7 @@ abstract class ClientAuthLocalizations {
   /// PROVIDER_TOKEN_INVALID: the provider's token was refused.
   ///
   /// In en, this message translates to:
-  /// **'Could not confirm your {provider, select, apple{Apple} google{Google} other{}} account. Try again or sign in with your phone number.'**
+  /// **'Could not confirm your {provider, select, apple{Apple account} google{Google account} other{account}}. Try again or sign in with your phone number.'**
   String authProviderTokenInvalid(String provider);
 
   /// App bar title of the phone verification before the first join or publication (BRQ-01 R6).
@@ -635,7 +635,7 @@ abstract class ClientAuthLocalizations {
   /// No description provided for @phoneVerificationDescription.
   ///
   /// In en, this message translates to:
-  /// **'To join or publish events, confirm your phone number. We will send you a 6-digit code by SMS.'**
+  /// **'To join or publish events, confirm your phone number. We will send you a code by SMS.'**
   String get phoneVerificationDescription;
 
   /// Snackbar after the phone was verified (BRQ-01 R6).
@@ -643,6 +643,12 @@ abstract class ClientAuthLocalizations {
   /// In en, this message translates to:
   /// **'Your phone number is confirmed'**
   String get phoneVerificationDone;
+
+  /// PHONE_ALREADY_VERIFIED shown where the number cannot be verified again.
+  ///
+  /// In en, this message translates to:
+  /// **'This number is already verified'**
+  String get phoneVerificationAlreadyVerified;
 
   /// No description provided for @phoneVerificationLinkTitle.
   ///
@@ -659,7 +665,7 @@ abstract class ClientAuthLocalizations {
   /// Link confirmation naming the existing account (BRQ-01 A12, AC8).
   ///
   /// In en, this message translates to:
-  /// **'The number belongs to the Kezin account of {name}. Link this sign-in to it to continue as this account.'**
+  /// **'This number belongs to the Kezin account of {name}. If you confirm, you will be signed in to that account, and this sign-in will be joined to it.'**
   String phoneVerificationLinkDescription(String name);
 
   /// No description provided for @phoneVerificationLinkConfirm.

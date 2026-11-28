@@ -370,7 +370,7 @@
       }
     }
   },
-  "authProviderTokenInvalid": "Could not confirm your {provider, select, apple{Apple} google{Google} other{}} account. Try again or sign in with your phone number.",
+  "authProviderTokenInvalid": "Could not confirm your {provider, select, apple{Apple account} google{Google account} other{account}}. Try again or sign in with your phone number.",
   "@authProviderTokenInvalid": {
     "description": "PROVIDER_TOKEN_INVALID: the provider's token was refused.",
     "placeholders": {
@@ -385,14 +385,18 @@
     "description": "App bar title of the phone verification before the first join or publication (BRQ-01 R6)."
   },
   "phoneVerificationHeadline": "Add your phone number",
-  "phoneVerificationDescription": "To join or publish events, confirm your phone number. We will send you a 6-digit code by SMS.",
+  "phoneVerificationDescription": "To join or publish events, confirm your phone number. We will send you a code by SMS.",
   "phoneVerificationDone": "Your phone number is confirmed",
   "@phoneVerificationDone": {
     "description": "Snackbar after the phone was verified (BRQ-01 R6)."
   },
+  "phoneVerificationAlreadyVerified": "This number is already verified",
+  "@phoneVerificationAlreadyVerified": {
+    "description": "PHONE_ALREADY_VERIFIED shown where the number cannot be verified again."
+  },
   "phoneVerificationLinkTitle": "Link accounts",
   "phoneVerificationLinkHeadline": "This number already has an account",
-  "phoneVerificationLinkDescription": "The number belongs to the Kezin account of {name}. Link this sign-in to it to continue as this account.",
+  "phoneVerificationLinkDescription": "This number belongs to the Kezin account of {name}. If you confirm, you will be signed in to that account, and this sign-in will be joined to it.",
   "@phoneVerificationLinkDescription": {
     "description": "Link confirmation naming the existing account (BRQ-01 A12, AC8).",
     "placeholders": {

@@ -10,7 +10,6 @@ import 'package:client_auth/src/features/auth/domain/failures/otp_code_invalid_f
 import 'package:client_auth/src/features/auth/domain/failures/otp_code_unusable_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/otp_delivery_failed_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/otp_limit_failure.dart';
-import 'package:client_auth/src/features/auth/domain/failures/phone_already_verified_failure.dart';
 import 'package:client_auth/src/features/auth/presentation/blocs/phone_verification_code/phone_verification_code_bloc.dart';
 import 'package:client_auth/src/features/auth/presentation/extensions/auth_failure_text_x.dart';
 import 'package:client_auth/src/features/auth/presentation/extensions/auth_phone_text.dart';
@@ -69,6 +68,14 @@ class _PhoneVerificationCodeScreenState
     const PhoneVerificationCodeEvent.resendRequested(),
   );
 
+  Future<void> _openLink(BuildContext context, PhoneLinkRequired link) async {
+    final bloc = context.read<PhoneVerificationCodeBloc>();
+    await context.router.push(PhoneVerificationLinkRoute(link: link));
+    if (!bloc.isClosed) {
+      bloc.add(const PhoneVerificationCodeEvent.linkStepClosed());
+    }
+  }
+
   void _onVerifyChanged(
     BuildContext context,
     PhoneVerificationCodeState state,
@@ -76,6 +83,8 @@ class _PhoneVerificationCodeScreenState
     switch (state.status) {
       case SuccessStateStatus():
         switch (state.outcome) {
+          case PhoneAlreadyVerified():
+            context.finishPhoneVerification(verified: true);
           case PhoneVerified():
             KezinSnackbar.show(
               context,
@@ -84,16 +93,12 @@ class _PhoneVerificationCodeScreenState
             );
             context.finishPhoneVerification(verified: true);
           case final PhoneLinkRequired link:
-            unawaited(
-              context.router.push(PhoneVerificationLinkRoute(link: link)),
-            );
+            unawaited(_openLink(context, link));
           case null:
             break;
         }
       case ErrorStateStatus(:final failure):
         switch (failure) {
-          case PhoneAlreadyVerifiedFailure():
-            context.finishPhoneVerification(verified: true);
           // Shown under the field; the wrong code is cleared.
           case OtpCodeInvalidFailure() || OtpCodeUnusableFailure():
             _controller.clear();

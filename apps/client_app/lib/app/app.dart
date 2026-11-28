@@ -5,6 +5,7 @@ import 'package:client_app/src/common/config/localization/app_localization_confi
 import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_app/src/common/presentation/navigation/build_client_route_registry.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
+import 'package:client_app/src/common/presentation/navigation/settled_user.dart';
 import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_preferences/client_preferences.dart';
@@ -35,12 +36,11 @@ class _AppState extends State<App> {
   late final ClientRouteRegistry _routeRegistry = buildClientRouteRegistry(
     _signInRequest,
     _registrationRequest,
-    openPhoneVerification: () =>
-        _appRouter.push<bool>(const PhoneVerificationWrapperRoute()),
+    openPhoneVerification: _openPhoneVerification,
   );
   late final PhoneVerificationGate _phoneVerificationGate =
       ClientPhoneVerificationGate(
-        currentUser: () => _userBloc.state.user,
+        currentUser: () => settledUser(_userBloc),
         routes: _routeRegistry,
       );
   late final UserBloc _userBloc = sl<UserBloc>()
@@ -52,6 +52,16 @@ class _AppState extends State<App> {
             WidgetsBinding.instance.platformDispatcher.locale.languageCode,
       ),
     );
+
+  /// Pushes the flow; once it ends as verified the refreshed user is
+  /// awaited, so the next gate call sees the verified phone.
+  Future<bool?> _openPhoneVerification() async {
+    final verified = await _appRouter.push<bool>(
+      const PhoneVerificationWrapperRoute(),
+    );
+    if (verified ?? false) await settledUser(_userBloc, refresh: true);
+    return verified;
+  }
 
   @override
   void initState() {

@@ -382,12 +382,12 @@ class ClientAuthLocalizationsRu extends ClientAuthLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       provider,
       {
-        'apple': 'Apple',
-        'google': 'Google',
-        'other': '',
+        'apple': 'аккаунт Apple',
+        'google': 'аккаунт Google',
+        'other': 'аккаунт',
       },
     );
-    return 'Не удалось подтвердить аккаунт $_temp0. Попробуйте ещё раз или войдите по номеру телефона.';
+    return 'Не удалось подтвердить $_temp0. Попробуйте ещё раз или войдите по номеру телефона.';
   }
 
   @override
@@ -398,10 +398,13 @@ class ClientAuthLocalizationsRu extends ClientAuthLocalizations {
 
   @override
   String get phoneVerificationDescription =>
-      'Чтобы участвовать в событиях и публиковать их, подтвердите номер телефона. Мы отправим 6-значный код в SMS.';
+      'Чтобы участвовать в событиях и публиковать их, подтвердите номер телефона. Мы отправим код в SMS.';
 
   @override
   String get phoneVerificationDone => 'Номер телефона подтверждён';
+
+  @override
+  String get phoneVerificationAlreadyVerified => 'Этот номер уже подтверждён';
 
   @override
   String get phoneVerificationLinkTitle => 'Связать аккаунты';
@@ -411,7 +414,7 @@ class ClientAuthLocalizationsRu extends ClientAuthLocalizations {
 
   @override
   String phoneVerificationLinkDescription(String name) {
-    return 'Номер принадлежит аккаунту Kezin пользователя $name. Свяжите с ним этот способ входа, чтобы продолжить в этом аккаунте.';
+    return 'Этот номер принадлежит аккаунту Kezin пользователя $name. Если подтвердить, вы войдёте в тот аккаунт, а этот способ входа будет к нему присоединён.';
   }
 
   @override

@@ -363,12 +363,12 @@ class ClientAuthLocalizationsKk extends ClientAuthLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       provider,
       {
-        'apple': 'Apple',
-        'google': 'Google',
-        'other': '',
+        'apple': 'Apple аккаунтын',
+        'google': 'Google аккаунтын',
+        'other': 'Аккаунтты',
       },
     );
-    return '$_temp0 аккаунтын растау мүмкін болмады. Қайталап көріңіз немесе телефон нөмірі арқылы кіріңіз.';
+    return '$_temp0 растау мүмкін болмады. Қайталап көріңіз немесе телефон нөмірі арқылы кіріңіз.';
   }
 
   @override
@@ -379,10 +379,14 @@ class ClientAuthLocalizationsKk extends ClientAuthLocalizations {
 
   @override
   String get phoneVerificationDescription =>
-      'Іс-шараларға қатысу және оларды жариялау үшін телефон нөміріңізді растаңыз. Біз SMS арқылы 6 таңбалы код жібереміз.';
+      'Іс-шараларға қатысу және оларды жариялау үшін телефон нөміріңізді растаңыз. Біз SMS арқылы код жібереміз.';
 
   @override
   String get phoneVerificationDone => 'Телефон нөмірі расталды';
+
+  @override
+  String get phoneVerificationAlreadyVerified =>
+      'Бұл нөмір әлдеқашан расталған';
 
   @override
   String get phoneVerificationLinkTitle => 'Аккаунттарды байланыстыру';
@@ -392,7 +396,7 @@ class ClientAuthLocalizationsKk extends ClientAuthLocalizations {
 
   @override
   String phoneVerificationLinkDescription(String name) {
-    return 'Нөмір $name пайдаланушысының Kezin аккаунтына тиесілі. Осы аккаунтта жалғастыру үшін бұл кіру тәсілін оған байланыстырыңыз.';
+    return 'Бұл нөмір $name пайдаланушысының Kezin аккаунтына тиесілі. Растасаңыз, сіз сол аккаунтқа кіресіз, ал бұл кіру тәсілі оған қосылады.';
   }
 
   @override

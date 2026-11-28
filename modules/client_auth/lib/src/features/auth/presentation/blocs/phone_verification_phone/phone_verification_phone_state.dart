@@ -10,5 +10,8 @@ sealed class PhoneVerificationPhoneState with _$PhoneVerificationPhoneState {
 
     /// The last sent code; a new value opens the code step.
     SmsCodeRequest? request,
+
+    /// The phone is verified already: the flow ends, no code was sent.
+    @Default(false) bool alreadyVerified,
   }) = _PhoneVerificationPhoneState;
 }

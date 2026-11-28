@@ -3,6 +3,7 @@ import 'package:client_auth/src/common/presentation/extensions/client_auth_conte
 import 'package:client_auth/src/features/auth/domain/entities/phone_verification_outcome.dart';
 import 'package:client_auth/src/features/auth/domain/failures/account_link_not_allowed_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/link_token_invalid_failure.dart';
+import 'package:client_auth/src/features/auth/domain/failures/phone_already_verified_failure.dart';
 import 'package:client_auth/src/features/auth/presentation/blocs/phone_verification_link/phone_verification_link_bloc.dart';
 import 'package:client_auth/src/features/auth/presentation/extensions/auth_failure_text_x.dart';
 import 'package:client_auth/src/features/auth/presentation/extensions/phone_verification_finish_x.dart';
@@ -35,6 +36,11 @@ class PhoneVerificationLinkScreen extends StatelessWidget
       case SuccessStateStatus():
         context.finishPhoneVerification(verified: true);
       case ErrorStateStatus(:final failure):
+        if (failure is PhoneAlreadyVerifiedFailure) {
+          // The account owns this number already: verified.
+          context.finishPhoneVerification(verified: true);
+          return;
+        }
         KezinSnackbar.show(
           context,
           message: failure.authMessage(context),

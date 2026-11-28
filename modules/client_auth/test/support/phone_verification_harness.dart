@@ -76,7 +76,7 @@ class PhoneVerificationHarness {
       contract.onCompleted(verified ?? false);
     });
     gate = ClientPhoneVerificationGate(
-      currentUser: () => user,
+      currentUser: () async => user,
       routes: registry,
     );
   }

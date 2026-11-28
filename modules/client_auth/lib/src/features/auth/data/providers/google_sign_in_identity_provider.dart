@@ -49,6 +49,11 @@ class GoogleSignInIdentityProvider implements GoogleIdentityProvider {
         ProviderSdkFailure(provider: IdentityProvider.google, source: source),
       );
     }
+    if (!signIn.supportsAuthenticate()) {
+      return Left(
+        ProviderSdkFailure(provider: IdentityProvider.google, source: source),
+      );
+    }
     try {
       final account = await signIn.authenticate();
       final idToken = account.authentication.idToken;

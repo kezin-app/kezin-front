@@ -15,6 +15,15 @@ final class PhoneVerified extends PhoneVerificationOutcome {
   List<Object?> get props => const [];
 }
 
+/// The account's phone was verified already (`PHONE_ALREADY_VERIFIED`):
+/// the flow ends as verified, with nothing to confirm.
+final class PhoneAlreadyVerified extends PhoneVerificationOutcome {
+  const PhoneAlreadyVerified();
+
+  @override
+  List<Object?> get props => const [];
+}
+
 /// The number belongs to [existingAccount]: nothing changes until the
 /// person confirms the link with [linkToken] (BRQ-01 A12, AC8).
 final class PhoneLinkRequired extends PhoneVerificationOutcome {

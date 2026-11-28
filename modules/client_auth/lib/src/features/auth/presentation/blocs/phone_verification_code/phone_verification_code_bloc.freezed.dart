@@ -176,6 +176,38 @@ String toString() {
 
 
 /// @nodoc
+
+
+class _LinkStepClosed implements PhoneVerificationCodeEvent {
+  const _LinkStepClosed();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LinkStepClosed);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'PhoneVerificationCodeEvent.linkStepClosed()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
 mixin _$PhoneVerificationCodeState {
 
  PhoneNumber get phone;/// The code being entered; a resend replaces it.

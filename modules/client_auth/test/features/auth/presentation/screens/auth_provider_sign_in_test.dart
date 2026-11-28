@@ -109,6 +109,11 @@ void main() {
     expect(harness.openedContracts, [const RegistrationRouteContract()]);
     expect(harness.tokenHolder.current, token);
     expect(harness.navigation.state.nextCommand, isNull);
+
+    // Back from the registration the buttons work again.
+    await tap(tester, KezinGoogleButton);
+
+    verify(() => harness.repository.signInWithGoogle('google-token')).called(2);
   });
 
   testWidgets('a cancelled sheet: Snackbar, stays, SMS still works (D4)', (

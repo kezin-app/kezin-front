@@ -1,3 +1,4 @@
+import 'package:client_auth/src/features/auth/domain/entities/phone_code_request_outcome.dart';
 import 'package:client_auth/src/features/auth/domain/entities/phone_number.dart';
 import 'package:client_auth/src/features/auth/domain/entities/sms_code_request.dart';
 import 'package:client_auth/src/features/auth/domain/usecases/request_phone_verification_code_use_case.dart';
@@ -32,13 +33,17 @@ class PhoneVerificationPhoneBloc
     final result = await _requestCode(event.phone);
     result.fold(
       (failure) => emit(state.copyWith(status: StateStatus.error(failure))),
-      (request) => emit(
-        state.copyWith(
+      (outcome) => emit(switch (outcome) {
+        PhoneCodeSent(:final request) => state.copyWith(
           status: const StateStatus.success(),
           phone: event.phone,
           request: request,
         ),
-      ),
+        PhoneCodeAlreadyVerified() => state.copyWith(
+          status: const StateStatus.success(),
+          alreadyVerified: true,
+        ),
+      }),
     );
   }
 

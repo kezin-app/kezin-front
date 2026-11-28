@@ -10,4 +10,7 @@ sealed class PhoneVerificationCodeEvent with _$PhoneVerificationCodeEvent {
 
   /// Send a new code to the same number.
   const factory PhoneVerificationCodeEvent.resendRequested() = _ResendRequested;
+
+  /// The link confirmation closed without ending the flow.
+  const factory PhoneVerificationCodeEvent.linkStepClosed() = _LinkStepClosed;
 }

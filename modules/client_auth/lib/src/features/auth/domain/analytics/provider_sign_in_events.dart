@@ -23,4 +23,11 @@ final class ProviderSignInUseCaseEvent extends AnalyticsEvent {
     name: 'auth_provider_sign_in_usecase_failure',
     properties: {'provider': provider.name, ...authFailureProperties(failure)},
   );
+
+  /// The person closed the provider's sheet: not a failure.
+  factory ProviderSignInUseCaseEvent.cancelled(IdentityProvider provider) =>
+      ProviderSignInUseCaseEvent(
+        name: 'auth_provider_sign_in_usecase_cancelled',
+        properties: {'provider': provider.name},
+      );
 }

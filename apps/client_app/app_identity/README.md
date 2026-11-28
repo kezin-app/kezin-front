@@ -55,13 +55,41 @@ The same file carries two iOS-only keys (Story 101.4):
 
 | Key | Value |
 | --- | --- |
-| `CODE_SIGN_ENTITLEMENTS` | `Runner/Runner.entitlements`, which enables Sign in with Apple. The App ID of the bundle id needs the Sign in with Apple capability for device builds. |
-| `GOOGLE_REVERSED_CLIENT_ID` | The reversed iOS OAuth client id of the flavor (`com.googleusercontent.apps.…`), registered as a URL scheme in `ios/Runner/Info.plist` for the Google sign-in callback. Empty until the Google client exists. |
+| `CODE_SIGN_ENTITLEMENTS` | `Runner/Runner.entitlements`, which enables Sign in with Apple. |
+| `GOOGLE_REVERSED_CLIENT_ID` | The reversed iOS OAuth client id of the flavor (`com.googleusercontent.apps.…`), registered as a URL scheme in `ios/Runner/Info.plist` for the Google sign-in callback. It defaults to the placeholder `app.kezin.google.unconfigured`, because an empty URL scheme fails App Store validation. |
 
 The client ids themselves are the optional `GOOGLE_IOS_CLIENT_ID` and
 `GOOGLE_SERVER_CLIENT_ID` of `config/config.<flavor>.json`. Without the id a
 platform needs (iOS: the iOS client id, Android: the server client id), the
 "Continue with Google" button is hidden and SMS sign-in stays.
+
+The reversed id and the iOS client id are two forms of one value: set
+`GOOGLE_REVERSED_CLIENT_ID` in the xcconfig together with
+`GOOGLE_IOS_CLIENT_ID` in the config of the same flavor, never one alone.
+
+### Setup steps
+
+1. Sign in with Apple: in the Apple developer account enable the Sign in
+   with Apple capability on **both** App IDs, `app.kezin.mobile` and
+   `app.kezin.mobile.development`. The entitlements file is already wired
+   through `CODE_SIGN_ENTITLEMENTS`.
+2. Google Cloud Console, one project, OAuth consent screen configured, then
+   create these OAuth clients:
+   - **iOS** per flavor (bundle ids above). Its client id goes to
+     `GOOGLE_IOS_CLIENT_ID` of `config/config.<flavor>.json`; its reversed
+     form (`com.googleusercontent.apps.<id>`) goes to
+     `GOOGLE_REVERSED_CLIENT_ID` of `app_identity/<flavor>/app_identity.xcconfig`.
+   - **Android** per flavor: package name from the app identity and the
+     SHA-1 fingerprint of the signing key (debug keystore for local runs,
+     the upload and Play app-signing keys for releases, once per flavor).
+     Android clients have no key in the app; Google matches package and
+     SHA-1.
+   - **Web (server)**: its client id goes to `GOOGLE_SERVER_CLIENT_ID` of
+     the config. Android requires it, and the backend verifies the ID
+     token against the client ids it is configured with.
+3. Give the backend the same client ids (`GOOGLE_IOS_CLIENT_ID`,
+   `GOOGLE_ANDROID_CLIENT_ID`, `GOOGLE_WEB_CLIENT_ID`) and `APPLE_BUNDLE_ID`
+   of the flavor; without them it answers `PROVIDER_UNAVAILABLE`.
 
 ## Launcher icon
 

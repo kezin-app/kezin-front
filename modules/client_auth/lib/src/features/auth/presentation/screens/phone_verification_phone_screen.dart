@@ -6,7 +6,6 @@ import 'package:client_auth/src/common/presentation/extensions/client_auth_conte
 import 'package:client_auth/src/features/auth/domain/entities/phone_number.dart';
 import 'package:client_auth/src/features/auth/domain/failures/invalid_phone_number_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/otp_limit_failure.dart';
-import 'package:client_auth/src/features/auth/domain/failures/phone_already_verified_failure.dart';
 import 'package:client_auth/src/features/auth/presentation/blocs/phone_verification_phone/phone_verification_phone_bloc.dart';
 import 'package:client_auth/src/features/auth/presentation/extensions/auth_failure_text_x.dart';
 import 'package:client_auth/src/features/auth/presentation/extensions/phone_verification_finish_x.dart';
@@ -78,7 +77,9 @@ class _PhoneVerificationPhoneScreenState
       case SuccessStateStatus():
         final phone = state.phone;
         final request = state.request;
-        if (phone != null && request != null) {
+        if (state.alreadyVerified) {
+          context.finishPhoneVerification(verified: true);
+        } else if (phone != null && request != null) {
           final bloc = context.read<PhoneVerificationPhoneBloc>();
           await context.router.push(
             PhoneVerificationCodeRoute(phone: phone, request: request),
@@ -92,8 +93,6 @@ class _PhoneVerificationPhoneScreenState
           // Shown under the field.
           case InvalidPhoneNumberFailure():
             break;
-          case PhoneAlreadyVerifiedFailure():
-            context.finishPhoneVerification(verified: true);
           case OtpLimitFailure():
             await AuthOtpLimitSheet.show(
               context,

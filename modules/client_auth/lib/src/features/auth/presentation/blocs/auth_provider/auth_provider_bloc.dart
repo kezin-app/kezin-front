@@ -24,6 +24,7 @@ class AuthProviderBloc extends Bloc<AuthProviderEvent, AuthProviderState> {
       ) {
     on<_AppleRequested>(_onAppleRequested);
     on<_GoogleRequested>(_onGoogleRequested);
+    on<_FollowUpClosed>(_onFollowUpClosed);
   }
 
   final SignInWithAppleUseCase _signInWithApple;
@@ -38,6 +39,11 @@ class AuthProviderBloc extends Bloc<AuthProviderEvent, AuthProviderState> {
     _GoogleRequested event,
     Emitter<AuthProviderState> emit,
   ) => _signIn(emit, IdentityProvider.google, _signInWithGoogle.call);
+
+  void _onFollowUpClosed(
+    _FollowUpClosed event,
+    Emitter<AuthProviderState> emit,
+  ) => emit(state.copyWith(status: const StateStatus.initial(), outcome: null));
 
   Future<void> _signIn(
     Emitter<AuthProviderState> emit,

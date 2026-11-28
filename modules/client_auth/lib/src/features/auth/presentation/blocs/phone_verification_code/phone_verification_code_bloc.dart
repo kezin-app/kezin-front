@@ -1,3 +1,4 @@
+import 'package:client_auth/src/features/auth/domain/entities/phone_code_request_outcome.dart';
 import 'package:client_auth/src/features/auth/domain/entities/phone_number.dart';
 import 'package:client_auth/src/features/auth/domain/entities/phone_verification_outcome.dart';
 import 'package:client_auth/src/features/auth/domain/entities/sms_code_request.dart';
@@ -26,6 +27,7 @@ class PhoneVerificationCodeBloc
     on<_Submitted>(_onSubmitted);
     on<_Edited>(_onEdited);
     on<_ResendRequested>(_onResendRequested);
+    on<_LinkStepClosed>(_onLinkStepClosed);
   }
 
   final VerifyPhoneUseCase _verifyPhone;
@@ -71,13 +73,28 @@ class PhoneVerificationCodeBloc
     result.fold(
       (failure) =>
           emit(state.copyWith(resendStatus: StateStatus.error(failure))),
-      (request) => emit(
-        state.copyWith(
+      (outcome) => emit(switch (outcome) {
+        PhoneCodeSent(:final request) => state.copyWith(
           request: request,
           resendStatus: const StateStatus.success(),
           status: const StateStatus.initial(),
         ),
-      ),
+        PhoneCodeAlreadyVerified() => state.copyWith(
+          resendStatus: const StateStatus.success(),
+          status: const StateStatus.success(),
+          outcome: const PhoneAlreadyVerified(),
+        ),
+      }),
+    );
+  }
+
+  /// Back from the link confirmation: the code step is usable again.
+  void _onLinkStepClosed(
+    _LinkStepClosed event,
+    Emitter<PhoneVerificationCodeState> emit,
+  ) {
+    emit(
+      state.copyWith(status: const StateStatus.initial(), outcome: null),
     );
   }
 }

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:client_auth/src/features/auth/domain/analytics/provider_sign_in_events.dart';
 import 'package:client_auth/src/features/auth/domain/entities/identity_provider.dart';
 import 'package:client_auth/src/features/auth/domain/entities/sign_in_outcome.dart';
+import 'package:client_auth/src/features/auth/domain/failures/provider_sign_in_failure.dart';
 import 'package:client_auth/src/features/auth/domain/providers/apple_identity_provider.dart';
 import 'package:client_auth/src/features/auth/domain/repositories/auth_repository.dart';
 import 'package:client_auth/src/features/auth/domain/usecases/sign_in_outcome_tracking.dart';
@@ -39,7 +40,12 @@ class SignInWithAppleUseCase extends UseCase<SignInOutcome, NoParams> {
     result.fold(
       (failure) => unawaited(
         Analytics.track(
-          ProviderSignInUseCaseEvent.failure(IdentityProvider.apple, failure),
+          failure is ProviderSignInCancelledFailure
+              ? ProviderSignInUseCaseEvent.cancelled(IdentityProvider.apple)
+              : ProviderSignInUseCaseEvent.failure(
+                  IdentityProvider.apple,
+                  failure,
+                ),
         ),
       ),
       (outcome) {

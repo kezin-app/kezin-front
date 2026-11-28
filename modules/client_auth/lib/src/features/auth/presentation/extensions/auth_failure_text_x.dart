@@ -6,6 +6,7 @@ import 'package:client_auth/src/features/auth/domain/failures/otp_code_invalid_f
 import 'package:client_auth/src/features/auth/domain/failures/otp_code_unusable_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/otp_delivery_failed_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/otp_limit_failure.dart';
+import 'package:client_auth/src/features/auth/domain/failures/phone_already_verified_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/provider_sign_in_failure.dart';
 import 'package:core/core.dart';
 import 'package:material_ui/material_ui.dart';
@@ -41,6 +42,7 @@ extension AuthFailureTextX on Failure {
         l10n.authProviderUnavailable(provider.name),
       ProviderTokenInvalidFailure(:final provider) =>
         l10n.authProviderTokenInvalid(provider.name),
+      PhoneAlreadyVerifiedFailure() => l10n.phoneVerificationAlreadyVerified,
       LinkTokenInvalidFailure() => l10n.phoneVerificationLinkExpired,
       AccountLinkNotAllowedFailure() => l10n.phoneVerificationLinkNotAllowed,
       BackendFailure() => SharedLocalizations.of(context).errorUnknown,

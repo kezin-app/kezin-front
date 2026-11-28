@@ -148,7 +148,11 @@ void main() {
     addTearDown(registrationRequest.dispose);
     routeRegistry =
         registry ??
-        buildClientRouteRegistry(signInRequest, registrationRequest);
+        buildClientRouteRegistry(
+          signInRequest,
+          registrationRequest,
+          openPhoneVerification: () async => true,
+        );
     await tester.pumpWidget(
       MultiRepositoryProvider(
         providers: [
@@ -588,6 +592,7 @@ void main() {
         buildClientRouteRegistry(
           request,
           registration,
+          openPhoneVerification: () async => true,
         ).open(SignInRouteContract(mode: mode));
 
         expect(request.requested.value, isTrue);
@@ -604,6 +609,7 @@ void main() {
       buildClientRouteRegistry(
         request,
         registration,
+        openPhoneVerification: () async => true,
       ).open(const SignInRouteContract());
 
       expect(request.requested.value, isTrue);
@@ -647,6 +653,41 @@ void main() {
       );
     }
 
+    test('an opener that throws reports false', () async {
+      final request = SignInRequest();
+      addTearDown(request.dispose);
+      final registration = RegistrationRequest();
+      addTearDown(registration.dispose);
+      final results = <bool>[];
+
+      buildClientRouteRegistry(
+        request,
+        registration,
+        openPhoneVerification: () => throw StateError('no router'),
+      ).open(PhoneVerificationRouteContract(onCompleted: results.add));
+      await pumpEventQueue();
+
+      expect(results, [false]);
+    });
+
+    test('the registry can open the phone verification', () {
+      final request = SignInRequest();
+      addTearDown(request.dispose);
+      final registration = RegistrationRequest();
+      addTearDown(registration.dispose);
+
+      final registry = buildClientRouteRegistry(
+        request,
+        registration,
+        openPhoneVerification: () async => true,
+      );
+
+      expect(
+        registry.canOpen(PhoneVerificationRouteContract(onCompleted: (_) {})),
+        isTrue,
+      );
+    });
+
     test('RegistrationRouteContract replaces sign-in with registration', () {
       final request = SignInRequest()..request();
       addTearDown(request.dispose);
@@ -656,6 +697,7 @@ void main() {
       buildClientRouteRegistry(
         request,
         registration,
+        openPhoneVerification: () async => true,
       ).open(const RegistrationRouteContract());
 
       expect(request.requested.value, isFalse);

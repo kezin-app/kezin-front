@@ -7,4 +7,8 @@ sealed class AuthProviderEvent with _$AuthProviderEvent {
 
   /// "Continue with Google".
   const factory AuthProviderEvent.googleRequested() = _GoogleRequested;
+
+  /// The route a sign-in outcome opened (the registration) is closed or
+  /// replaced: the buttons are usable again.
+  const factory AuthProviderEvent.followUpClosed() = _FollowUpClosed;
 }

@@ -1,13 +1,18 @@
 import 'package:client_auth/src/features/auth/data/storage/in_memory_registration_token_holder.dart';
 import 'package:client_auth/src/features/auth/domain/entities/apple_credential.dart';
 import 'package:client_auth/src/features/auth/domain/entities/identity_provider.dart';
+import 'package:client_auth/src/features/auth/domain/entities/phone_code_request_outcome.dart';
 import 'package:client_auth/src/features/auth/domain/entities/phone_number.dart';
+import 'package:client_auth/src/features/auth/domain/entities/phone_verification_outcome.dart';
 import 'package:client_auth/src/features/auth/domain/entities/sign_in_outcome.dart';
+import 'package:client_auth/src/features/auth/domain/entities/verify_sms_code_params.dart';
 import 'package:client_auth/src/features/auth/domain/failures/invalid_phone_number_failure.dart';
+import 'package:client_auth/src/features/auth/domain/failures/phone_already_verified_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/provider_sign_in_failure.dart';
 import 'package:client_auth/src/features/auth/domain/usecases/request_phone_verification_code_use_case.dart';
 import 'package:client_auth/src/features/auth/domain/usecases/sign_in_with_apple_use_case.dart';
 import 'package:client_auth/src/features/auth/domain/usecases/sign_in_with_google_use_case.dart';
+import 'package:client_auth/src/features/auth/domain/usecases/verify_phone_use_case.dart';
 import 'package:clock/clock.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
@@ -139,6 +144,42 @@ void main() {
       )(kzPhone);
 
       expect(result.isRight(), isTrue);
+    });
+
+    test('PHONE_ALREADY_VERIFIED is an outcome, not an error (D5)', () async {
+      final phoneRepository = MockPhoneVerificationRepository();
+      when(() => phoneRepository.requestCode(kzPhone)).thenAnswer(
+        (_) async => const Left(PhoneAlreadyVerifiedFailure(source: 'test')),
+      );
+
+      final result = await RequestPhoneVerificationCodeUseCase(
+        phoneRepository,
+      )(kzPhone);
+
+      expect(
+        result,
+        const Right<Failure, PhoneCodeRequestOutcome>(
+          PhoneCodeAlreadyVerified(),
+        ),
+      );
+    });
+  });
+
+  group('VerifyPhoneUseCase', () {
+    test('PHONE_ALREADY_VERIFIED is an outcome, not an error (D5)', () async {
+      final phoneRepository = MockPhoneVerificationRepository();
+      when(() => phoneRepository.verify(any())).thenAnswer(
+        (_) async => const Left(PhoneAlreadyVerifiedFailure(source: 'test')),
+      );
+
+      final result = await VerifyPhoneUseCase(phoneRepository)(
+        const VerifySmsCodeParams(otpRequestId: 'otp', code: '000000'),
+      );
+
+      expect(
+        result,
+        const Right<Failure, PhoneVerificationOutcome>(PhoneAlreadyVerified()),
+      );
     });
   });
 }
