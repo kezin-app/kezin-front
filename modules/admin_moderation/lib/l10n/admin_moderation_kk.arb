@@ -1,3 +1,153 @@
 {
-  "@@locale": "kk"
+  "@@locale": "kk",
+  "queueTitle": "Модерация кезегі",
+  "queueTableLabel": "Модерация кезегі",
+  "queueRefresh": "Жаңарту",
+  "queueFilters": "Сүзгілер",
+  "queueFiltersWithCount": "Сүзгілер ({count})",
+  "@queueFiltersWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "queueFiltersSubtitle": "Кезекті тарылту",
+  "queueFiltersReset": "Тазалау",
+  "queueFiltersApply": "Қолдану",
+  "queueFiltersClose": "Сүзгілерді жабу",
+  "queueFilterAll": "Барлығы",
+  "queueFilterItemKind": "Элемент",
+  "queueFilterCaseKind": "Өтініш түрі",
+  "queueFilterSeverity": "Маңыздылығы",
+  "queueFilterStatus": "Күйі",
+  "queueFilterAssignee": "Орындаушы",
+  "queueFilterAssigneeAnyone": "Кез келген",
+  "queueFilterAssigneeMe": "Маған тағайындалған",
+  "queueFilterAssigneeUnassigned": "Тағайындалмаған",
+  "queueFilterOverdueOnly": "Тек мерзімі өткендер",
+  "queueColumnCase": "Өтініш",
+  "queueColumnKind": "Түрі",
+  "queueColumnTarget": "Нысан",
+  "queueColumnCategory": "Санат",
+  "queueColumnSeverity": "Маңыздылығы",
+  "queueColumnStatus": "Күйі",
+  "queueColumnReports": "Шағым",
+  "queueColumnAssignee": "Орындаушы",
+  "queueColumnLegalDeadline": "Заңды мерзім",
+  "queueColumnTargetDeadline": "Мақсатты мерзім",
+  "queueEmptyValue": "-",
+  "queueNoCaseNumber": "Нөмірсіз",
+  "queueUnassigned": "Тағайындалмаған",
+  "queueNoCategory": "Санатсыз",
+  "queueNoSeverity": "Берілмеген",
+  "queueItemCase": "Өтініш",
+  "queueItemCaseGroup": "Өтініштер тобы",
+  "queueItemInvitationFile": "Шақырулар файлы",
+  "queueKindReport": "Шағым",
+  "queueKindAppeal": "Апелляция",
+  "queueKindGuestComplaint": "Қонақтың шағымы",
+  "queueKindEventReview": "Кездесуді тексеру",
+  "queueKindStaffReport": "Қызметкердің өтініші",
+  "queueTargetEvent": "Кездесу",
+  "queueTargetUser": "Пайдаланушы",
+  "queueTargetAvatar": "Аватар",
+  "queueTargetCoverPhoto": "Мұқаба",
+  "queueTargetMessage": "Хабарлама",
+  "queueTargetInvitation": "Шақыру",
+  "queueTargetPlatform": "Платформа",
+  "queueTargetPhoto": "Фото",
+  "queueStatusReceived": "Алынды",
+  "queueStatusTriaged": "Қаралды",
+  "queueStatusDecided": "Шешілді",
+  "queueStatusAnswered": "Жауап берілді",
+  "queueStatusAppealed": "Шағымданылды",
+  "queueStatusClosed": "Жабылды",
+  "queueDeadlineOverdue": "Мерзімі өтті",
+  "queueDeadlineAlerted": "Уақыттың 80 % жұмсалды",
+  "queueDueInDays": "{count, plural, one{{count} күннен кейін} other{{count} күннен кейін}}",
+  "@queueDueInDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "queueDueInHours": "{count, plural, one{{count} сағаттан кейін} other{{count} сағаттан кейін}}",
+  "@queueDueInHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "queueDueInMinutes": "{count, plural, one{{count} минуттан кейін} other{{count} минуттан кейін}}",
+  "@queueDueInMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "queueOverdueDays": "{count, plural, one{{count} күнге кешіктірілді} other{{count} күнге кешіктірілді}}",
+  "@queueOverdueDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "queueOverdueHours": "{count, plural, one{{count} сағатқа кешіктірілді} other{{count} сағатқа кешіктірілді}}",
+  "@queueOverdueHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "queueOverdueMinutes": "{count, plural, one{{count} минутқа кешіктірілді} other{{count} минутқа кешіктірілді}}",
+  "@queueOverdueMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "queueEmptyTitle": "Кезек бос",
+  "queueEmptyDescription": "Ашық өтініштер жоқ. Жаңа шағымдар осында шығады.",
+  "queueEmptyFilteredDescription": "Бұл сүзгілерге ештеңе сәйкес келмейді.",
+  "queueErrorTitle": "Кезекті жүктеу мүмкін болмады",
+  "queueErrorDescription": "Бірдеңе дұрыс болмады. Қайталап көріңіз.",
+  "queueOfflineTitle": "Байланыс жоқ",
+  "queueOfflineDescription": "Интернет байланысын тексеріп, қайталап көріңіз.",
+  "queueRetry": "Қайталау",
+  "queuePagination": "{pages} беттің {page}-беті",
+  "@queuePagination": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "pages": {
+        "type": "int"
+      }
+    }
+  },
+  "queueOpenUnavailable": "Өтінішті ашу әзірге мүмкін емес.",
+  "queueCategoryR1": "R1 · Қауіп немесе қауіпті мінез-құлық",
+  "queueCategoryR2": "R2 · Кәмелетке толмағанына күдік",
+  "queueCategoryR3": "R3 · Жыныстық мазмұн немесе ұсыныс",
+  "queueCategoryR4": "R4 · Алаяқтық, жасырын ақша, фишинг",
+  "queueCategoryR5": "R5 · Заңсыз мазмұн",
+  "queueCategoryR6": "R6 · Қудалау немесе қорлау",
+  "queueCategoryR7": "R7 · Кемсіту",
+  "queueCategoryR8": "R8 · Шектелген жарнама",
+  "queueCategoryR9": "R9 · Ұйымдастырушы келмеді немесе кездесу картаға сәйкес емес",
+  "queueCategoryR10": "R10 · Қатысушының жүйелі түрде келмеуі",
+  "queueCategoryR11": "R11 · Спам",
+  "queueCategoryR12": "R12 · Басқа адам болып көрсету",
+  "queueCategoryR13": "R13 · Менің суретім келісімсіз",
+  "queueCategoryR14": "R14 · Саяси жиын",
+  "queueCategoryR15": "R15 · Платформаның әрекеті",
+  "queueCategoryR16": "R16 · Басқа",
+  "queueCategoryR17": "R17 · Жыныстық мақсаттағы немесе танысуға арналған кездесу"
 }

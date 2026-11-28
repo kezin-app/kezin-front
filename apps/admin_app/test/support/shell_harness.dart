@@ -4,6 +4,7 @@ import 'package:admin_api/admin_api.dart' show AdminApiPackageModule;
 import 'package:admin_app/src/common/config/localization/app_localization_config.dart';
 import 'package:admin_app/src/common/config/router/admin_app_router.dart';
 import 'package:admin_auth/admin_auth.dart';
+import 'package:admin_moderation/admin_moderation.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
@@ -48,6 +49,7 @@ class ShellHarness {
     final gh = GetItHelper(sl);
     await AdminApiPackageModule().init(gh);
     await AdminAuthPackageModule().init(gh);
+    await AdminModerationPackageModule().init(gh);
 
     final harness = ShellHarness._()
       .._states = StreamController<StaffSessionState>.broadcast()

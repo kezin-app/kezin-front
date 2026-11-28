@@ -1,0 +1,218 @@
+import 'package:admin_moderation/src/common/presentation/extensions/admin_moderation_context_x.dart';
+import 'package:admin_moderation/src/features/queue/domain/entities/queue_item.dart';
+import 'package:admin_moderation/src/features/queue/domain/entities/queue_item_kind.dart';
+import 'package:admin_moderation/src/features/queue/presentation/blocs/queue/queue_bloc.dart';
+import 'package:admin_moderation/src/features/queue/presentation/extensions/queue_row_mapper.dart';
+import 'package:admin_moderation/src/features/queue/presentation/widgets/queue_filter_panel.dart';
+import 'package:core/core.dart';
+import 'package:design_system/design_system.dart';
+import 'package:design_system/ui_desktop.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/admin_navigation.dart';
+import 'package:shared/shared.dart';
+import 'package:shared/ui_desktop.dart';
+
+/// The moderation queue screen body (BRQ-13 S1): the table of queue items
+/// with the filter panel beside it. A `403` shows "Not available for your
+/// role" and nothing else; other failures are the table's own error state
+/// with a retry (no network has its own text).
+class QueueView extends StatefulWidget {
+  const QueueView({super.key});
+
+  @override
+  State<QueueView> createState() => _QueueViewState();
+}
+
+class _QueueViewState extends State<QueueView> {
+  static const double _panelWidth = 400;
+
+  bool _filtersOpen = false;
+
+  @override
+  Widget build(BuildContext context) => BlocListener<QueueBloc, QueueState>(
+    listenWhen: (previous, current) =>
+        previous.status != current.status &&
+        current.failure != null &&
+        current.items.isNotEmpty,
+    listener: (context, state) => KezinSnackbar.show(
+      context,
+      message: state.failure?.messageTextOrDefault(context) ?? '',
+      tone: KezinSnackbarTone.error,
+    ),
+    child: BlocBuilder<QueueBloc, QueueState>(
+      builder: (context, state) {
+        final failure = state.failure;
+        if (failure != null && failure.isForbidden) {
+          return const Center(child: AdminNotAvailableState());
+        }
+        return Padding(
+          padding: const EdgeInsets.all(KezinSpacing.spacing24),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: KezinSpacing.spacing24,
+            children: [
+              Expanded(
+                child: _QueueTable(
+                  state: state,
+                  onOpen: _open,
+                  onToggleFilters: () =>
+                      setState(() => _filtersOpen = !_filtersOpen),
+                ),
+              ),
+              if (_filtersOpen)
+                SizedBox(
+                  width: _panelWidth,
+                  child: QueueFilterPanel(
+                    filter: state.filter,
+                    onClose: () => setState(() => _filtersOpen = false),
+                    onApply: (filter) {
+                      context.read<QueueBloc>().add(
+                        QueueFilterChangedEvent(filter),
+                      );
+                    },
+                  ),
+                ),
+            ],
+          ),
+        );
+      },
+    ),
+  );
+
+  void _open(QueueItem item) {
+    final contract = _contractOf(item);
+    if (contract != null && context.canOpenAdminRoute(contract)) {
+      context.openAdminRoute(contract);
+      return;
+    }
+    KezinSnackbar.show(context, message: context.l10n.queueOpenUnavailable);
+  }
+
+  static AdminRouteContract? _contractOf(QueueItem item) {
+    final caseId = item.caseId;
+    final groupId = item.caseGroupId;
+    return switch (item.itemKind) {
+      QueueItemKind.singleCase when caseId != null => AdminCaseRouteContract(
+        caseId: caseId,
+      ),
+      QueueItemKind.caseGroup when groupId != null =>
+        AdminCaseGroupRouteContract(caseGroupId: groupId),
+      QueueItemKind.invitationFile when groupId != null =>
+        AdminInvitationFileRouteContract(groupId: groupId),
+      _ => null,
+    };
+  }
+}
+
+class _QueueTable extends StatefulWidget {
+  const _QueueTable({
+    required this.state,
+    required this.onOpen,
+    required this.onToggleFilters,
+  });
+
+  final QueueState state;
+  final ValueChanged<QueueItem> onOpen;
+  final VoidCallback onToggleFilters;
+
+  @override
+  State<_QueueTable> createState() => _QueueTableState();
+}
+
+class _QueueTableState extends State<_QueueTable> {
+  List<KezinQueueRow> _rows = const [];
+  Map<String, QueueItem> _byId = const {};
+  List<QueueItem>? _builtFrom;
+  Locale? _builtLocale;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final state = widget.state;
+    final bloc = context.read<QueueBloc>();
+    final locale = Localizations.localeOf(context);
+    // Rows are rebuilt only for new items or a new language: the table keys
+    // its rows by identity, so a stable list keeps keyboard focus.
+    if (!identical(_builtFrom, state.items) || _builtLocale != locale) {
+      _builtFrom = state.items;
+      _builtLocale = locale;
+      _byId = {for (final item in state.items) item.id: item};
+      _rows = QueueRowMapper(
+        l10n: l10n,
+        now: state.loadedAt ?? DateTime.now(),
+      ).rows(state.items);
+    }
+    final loading = state.status.isLoading;
+    final failure = state.items.isEmpty ? state.failure : null;
+    final offline = failure is NoConnectionFailure;
+    final active = state.filter.activeCount;
+    return KezinQueueTable(
+      rows: _rows,
+      loading: loading,
+      labels: KezinQueueTableLabels(
+        tableLabel: l10n.queueTableLabel,
+        caseColumn: l10n.queueColumnCase,
+        kindColumn: l10n.queueColumnKind,
+        targetColumn: l10n.queueColumnTarget,
+        categoryColumn: l10n.queueColumnCategory,
+        severityColumn: l10n.queueColumnSeverity,
+        statusColumn: l10n.queueColumnStatus,
+        reportsColumn: l10n.queueColumnReports,
+        assigneeColumn: l10n.queueColumnAssignee,
+        legalDeadlineColumn: l10n.queueColumnLegalDeadline,
+        targetDeadlineColumn: l10n.queueColumnTargetDeadline,
+        emptyValue: l10n.queueEmptyValue,
+      ),
+      empty: KezinTableMessage(
+        title: l10n.queueEmptyTitle,
+        description: state.filter.isActive
+            ? l10n.queueEmptyFilteredDescription
+            : l10n.queueEmptyDescription,
+      ),
+      error: failure == null
+          ? null
+          : KezinTableMessage(
+              title: offline ? l10n.queueOfflineTitle : l10n.queueErrorTitle,
+              description: offline
+                  ? l10n.queueOfflineDescription
+                  : l10n.queueErrorDescription,
+              actionLabel: l10n.queueRetry,
+              onAction: () => bloc.add(const QueueRefreshedEvent()),
+            ),
+      onRowTap: (row) {
+        final item = _byId[row.id];
+        if (item != null) widget.onOpen(item);
+      },
+      header: KezinTableHeader(
+        title: l10n.queueTitle,
+        recordCount: failure == null ? state.totalItems : null,
+        actions: [
+          KezinButton(
+            label: l10n.queueRefresh,
+            type: KezinButtonType.text,
+            onPressed: loading
+                ? null
+                : () => bloc.add(const QueueRefreshedEvent()),
+          ),
+          KezinButton(
+            label: active == 0
+                ? l10n.queueFilters
+                : l10n.queueFiltersWithCount(active),
+            type: KezinButtonType.outlined,
+            onPressed: widget.onToggleFilters,
+          ),
+        ],
+      ),
+      pagination: state.totalPages <= 1
+          ? null
+          : KezinDesktopPagination(
+              currentIndex: (state.page - 1).clamp(0, state.totalPages - 1),
+              pageCount: state.totalPages,
+              rangeLabel: l10n.queuePagination(state.page, state.totalPages),
+              loading: loading,
+              onChanged: (index) => bloc.add(QueuePageChangedEvent(index + 1)),
+            ),
+    );
+  }
+}

@@ -1,3 +1,153 @@
 {
-  "@@locale": "ru"
+  "@@locale": "ru",
+  "queueTitle": "Очередь модерации",
+  "queueTableLabel": "Очередь модерации",
+  "queueRefresh": "Обновить",
+  "queueFilters": "Фильтры",
+  "queueFiltersWithCount": "Фильтры ({count})",
+  "@queueFiltersWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "queueFiltersSubtitle": "Сузить очередь",
+  "queueFiltersReset": "Сбросить",
+  "queueFiltersApply": "Применить",
+  "queueFiltersClose": "Закрыть фильтры",
+  "queueFilterAll": "Все",
+  "queueFilterItemKind": "Элемент",
+  "queueFilterCaseKind": "Тип обращения",
+  "queueFilterSeverity": "Серьёзность",
+  "queueFilterStatus": "Статус",
+  "queueFilterAssignee": "Исполнитель",
+  "queueFilterAssigneeAnyone": "Любой",
+  "queueFilterAssigneeMe": "Назначено мне",
+  "queueFilterAssigneeUnassigned": "Не назначено",
+  "queueFilterOverdueOnly": "Только просроченные",
+  "queueColumnCase": "Обращение",
+  "queueColumnKind": "Тип",
+  "queueColumnTarget": "Объект",
+  "queueColumnCategory": "Категория",
+  "queueColumnSeverity": "Серьёзность",
+  "queueColumnStatus": "Статус",
+  "queueColumnReports": "Жалоб",
+  "queueColumnAssignee": "Исполнитель",
+  "queueColumnLegalDeadline": "Юридический срок",
+  "queueColumnTargetDeadline": "Целевой срок",
+  "queueEmptyValue": "-",
+  "queueNoCaseNumber": "Без номера",
+  "queueUnassigned": "Не назначено",
+  "queueNoCategory": "Без категории",
+  "queueNoSeverity": "Не задана",
+  "queueItemCase": "Обращение",
+  "queueItemCaseGroup": "Группа обращений",
+  "queueItemInvitationFile": "Файл приглашений",
+  "queueKindReport": "Жалоба",
+  "queueKindAppeal": "Апелляция",
+  "queueKindGuestComplaint": "Жалоба гостя",
+  "queueKindEventReview": "Проверка встречи",
+  "queueKindStaffReport": "Обращение сотрудника",
+  "queueTargetEvent": "Встреча",
+  "queueTargetUser": "Пользователь",
+  "queueTargetAvatar": "Аватар",
+  "queueTargetCoverPhoto": "Обложка",
+  "queueTargetMessage": "Сообщение",
+  "queueTargetInvitation": "Приглашение",
+  "queueTargetPlatform": "Платформа",
+  "queueTargetPhoto": "Фото",
+  "queueStatusReceived": "Получено",
+  "queueStatusTriaged": "Рассмотрено",
+  "queueStatusDecided": "Решено",
+  "queueStatusAnswered": "Отвечено",
+  "queueStatusAppealed": "Обжаловано",
+  "queueStatusClosed": "Закрыто",
+  "queueDeadlineOverdue": "Просрочено",
+  "queueDeadlineAlerted": "Использовано 80 % времени",
+  "queueDueInDays": "{count, plural, one{через {count} день} few{через {count} дня} many{через {count} дней} other{через {count} дня}}",
+  "@queueDueInDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "queueDueInHours": "{count, plural, one{через {count} час} few{через {count} часа} many{через {count} часов} other{через {count} часа}}",
+  "@queueDueInHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "queueDueInMinutes": "{count, plural, one{через {count} минуту} few{через {count} минуты} many{через {count} минут} other{через {count} минуты}}",
+  "@queueDueInMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "queueOverdueDays": "{count, plural, one{просрочено на {count} день} few{просрочено на {count} дня} many{просрочено на {count} дней} other{просрочено на {count} дня}}",
+  "@queueOverdueDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "queueOverdueHours": "{count, plural, one{просрочено на {count} час} few{просрочено на {count} часа} many{просрочено на {count} часов} other{просрочено на {count} часа}}",
+  "@queueOverdueHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "queueOverdueMinutes": "{count, plural, one{просрочено на {count} минуту} few{просрочено на {count} минуты} many{просрочено на {count} минут} other{просрочено на {count} минуты}}",
+  "@queueOverdueMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "queueEmptyTitle": "Очередь пуста",
+  "queueEmptyDescription": "Открытых обращений нет. Новые жалобы появятся здесь.",
+  "queueEmptyFilteredDescription": "Под эти фильтры ничего не подходит.",
+  "queueErrorTitle": "Не удалось загрузить очередь",
+  "queueErrorDescription": "Что-то пошло не так. Повторите попытку.",
+  "queueOfflineTitle": "Нет соединения",
+  "queueOfflineDescription": "Проверьте подключение к интернету и повторите попытку.",
+  "queueRetry": "Повторить",
+  "queuePagination": "Страница {page} из {pages}",
+  "@queuePagination": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "pages": {
+        "type": "int"
+      }
+    }
+  },
+  "queueOpenUnavailable": "Открыть обращение пока нельзя.",
+  "queueCategoryR1": "R1 · Угроза или опасное поведение",
+  "queueCategoryR2": "R2 · Подозрение на несовершеннолетнего",
+  "queueCategoryR3": "R3 · Сексуальный контент или домогательство",
+  "queueCategoryR4": "R4 · Мошенничество, скрытые деньги, фишинг",
+  "queueCategoryR5": "R5 · Незаконный контент",
+  "queueCategoryR6": "R6 · Преследование или травля",
+  "queueCategoryR7": "R7 · Дискриминация",
+  "queueCategoryR8": "R8 · Запрещённая реклама",
+  "queueCategoryR9": "R9 · Организатор не пришёл или встреча не соответствует карточке",
+  "queueCategoryR10": "R10 · Систематические неявки участника",
+  "queueCategoryR11": "R11 · Спам",
+  "queueCategoryR12": "R12 · Выдача себя за другого",
+  "queueCategoryR13": "R13 · Моё изображение без согласия",
+  "queueCategoryR14": "R14 · Политическое собрание",
+  "queueCategoryR15": "R15 · Действие платформы",
+  "queueCategoryR16": "R16 · Другое",
+  "queueCategoryR17": "R17 · Встреча с сексуальной целью или для знакомств"
 }
