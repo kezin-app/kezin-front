@@ -31,6 +31,17 @@
 
   <title>Client App Admin</title>
   <link rel="manifest" href="manifest.json">
+
+  <!--
+    A horizontal trackpad swipe over a wide table must scroll the table, not
+    trigger the browser's swipe-back/forward navigation (and its overscroll
+    bounce). Flutter handles scrolling itself, so the page never needs it.
+  -->
+  <style>
+    html, body {
+      overscroll-behavior: none;
+    }
+  </style>
 </head>
 <body>
   <!--

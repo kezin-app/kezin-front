@@ -11,16 +11,24 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
+/// The Profile tab: the own profile (BRQ-02 S1, S2, S3, S7, AC1, AC3) with the
+/// settings rows below it until the settings screen takes them over.
 @RoutePage()
-class UserProfileScreen extends StatefulWidget {
+class UserProfileScreen extends StatefulWidget implements AutoRouteWrapper {
   const UserProfileScreen({super.key});
+
+  @override
+  Widget wrappedRoute(BuildContext context) => BlocProvider(
+    create: (context) =>
+        context.di<OwnProfileBloc>()..add(const OwnProfileEvent.started()),
+    child: this,
+  );
 
   @override
   State<UserProfileScreen> createState() => _UserProfileScreenState();
 }
 
-class _UserProfileScreenState extends State<UserProfileScreen>
-    with UiFailureHandlerMixin {
+class _UserProfileScreenState extends State<UserProfileScreen> {
   final ScrollController _scrollController = ScrollController();
 
   @override
@@ -31,71 +39,37 @@ class _UserProfileScreenState extends State<UserProfileScreen>
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<UserProfileBloc, UserProfileState>(
-      listenWhen: (previous, current) =>
-          previous.avatarStatus != current.avatarStatus,
-      listener: _onAvatarStatusChanged,
-      child: Scaffold(
-        // Re-tapping the Profile tab scrolls back to the top (BRQ-01 R18).
-        body: MainTabScrollToTop(
-          controller: _scrollController,
+    void push(PageRouteInfo route) =>
+        context.read<CoreNavigationBloc>().add(CoreNavigationEvent.push(route));
+    return Scaffold(
+      // Re-tapping the Profile tab scrolls back to the top (BRQ-01 R18).
+      body: MainTabScrollToTop(
+        controller: _scrollController,
+        child: RefreshIndicator(
+          onRefresh: () => OwnProfileView.refresh(context),
           child: CustomScrollView(
             controller: _scrollController,
+            physics: const AlwaysScrollableScrollPhysics(),
             slivers: [
-              BlocBuilder<UserProfileBloc, UserProfileState>(
-                builder: (context, state) {
-                  final profile = state.profile;
-                  final avatarUrl = profile?.avatarUrl;
-                  return UserProfileAppBar(
-                    fullName: state.profile?.fullName,
-                    email: state.user?.email,
-                    avatarUrl: state.profile?.avatarUrl,
-                    avatarVersion: profile?.updatedAt,
-                    avatarLoading: state.avatarStatus.isLoading,
-                    avatarLoadingProgress: state.avatarUploadProgress,
-                    onShare: () {},
-                    onEdit: () => context.read<CoreNavigationBloc>().add(
-                      const CoreNavigationEvent.push(UserProfileEditRoute()),
-                    ),
-                    onViewAvatar: avatarUrl == null || avatarUrl.trim().isEmpty
-                        ? null
-                        : () => _showAvatar(
-                            context,
-                            profile?.fullName,
-                            avatarUrl,
-                            profile?.updatedAt,
-                          ),
-                    onChangeAvatar: () => _pickAvatar(context),
-                    onRemoveAvatar: profile?.avatarUrl == null
-                        ? null
-                        : () => _confirmRemoveAvatar(context),
-                    phoneNumber: profile?.phoneNumber?.displayValue,
-                  );
-                },
+              SliverToBoxAdapter(
+                child: OwnProfileView(
+                  onSettings: () =>
+                      push(const UserPreferencesNotificationsRoute()),
+                  // Until the profile editor replaces the template edit screen,
+                  // which also holds Sign out.
+                  onEdit: () => push(const UserProfileEditRoute()),
+                ),
               ),
-
               SliverToBoxAdapter(
                 child: KezinListView(
                   groups: [
                     UserPreferencesItemsList(
                       onNotificationsTap: () =>
-                          context.read<CoreNavigationBloc>().add(
-                            const CoreNavigationEvent.push(
-                              UserPreferencesNotificationsRoute(),
-                            ),
-                          ),
+                          push(const UserPreferencesNotificationsRoute()),
                       onAppearanceTap: () =>
-                          context.read<CoreNavigationBloc>().add(
-                            const CoreNavigationEvent.push(
-                              UserPreferencesAppearanceRoute(),
-                            ),
-                          ),
+                          push(const UserPreferencesAppearanceRoute()),
                       onLanguageTap: () =>
-                          context.read<CoreNavigationBloc>().add(
-                            const CoreNavigationEvent.push(
-                              UserPreferencesLocaleRoute(),
-                            ),
-                          ),
+                          push(const UserPreferencesLocaleRoute()),
                     ),
                     KezinListGroup(
                       rounded: true,
@@ -104,9 +78,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                           title: context.l10n.profilePreferencesDevices,
                           leadingIcon: KezinIcons.settings,
                           leadingTone: KezinSettingsLeadingTone.secondary,
-                          onTap: () => context.read<CoreNavigationBloc>().add(
-                            const CoreNavigationEvent.push(SessionsRoute()),
-                          ),
+                          onTap: () => push(const SessionsRoute()),
                         ),
                       ],
                     ),
@@ -136,95 +108,6 @@ class _UserProfileScreenState extends State<UserProfileScreen>
           ),
         ),
       ),
-    );
-  }
-
-  Future<void> _onAvatarStatusChanged(
-    BuildContext context,
-    UserProfileState state,
-  ) async {
-    switch (state.avatarStatus) {
-      case ErrorStateStatus(:final failure):
-        await handleFailure(failure, context);
-      case SuccessStateStatus():
-        final message = state.avatarAction == UserProfileAvatarAction.remove
-            ? context.l10n.profileAvatarRemovedSuccessMessage
-            : context.l10n.profileAvatarUpdatedSuccessMessage;
-        KezinSnackbar.show(
-          context,
-          message: message,
-          tone: KezinSnackbarTone.success,
-        );
-      default:
-        return;
-    }
-
-    if (!context.mounted) {
-      return;
-    }
-    context.read<UserProfileBloc>().add(
-      const UserProfileEvent.avatarStatusReset(),
-    );
-  }
-
-  Future<void> _pickAvatar(BuildContext context) async {
-    final file = await AppFilePicker.pickFile(
-      maxWidth: 1024,
-      maxHeight: 1024,
-      imageQuality: 85,
-    );
-    if (file == null || !context.mounted) {
-      return;
-    }
-
-    context.read<UserProfileBloc>().add(
-      UserProfileEvent.avatarUploadRequested(file),
-    );
-  }
-
-  Future<void> _confirmRemoveAvatar(BuildContext context) async {
-    final shouldRemove = await KezinAlert.show<bool>(
-      context,
-      title: context.l10n.profileAvatarRemoveDialogTitle,
-      description: context.l10n.profileAvatarRemoveDialogMessage,
-      tone: KezinOverlayTone.error,
-      primaryAction: KezinOverlayAction(
-        label: context.l10n.profileAvatarActionRemove,
-        value: true,
-        destructive: true,
-      ),
-      secondaryAction: KezinOverlayAction(
-        label: context.l10n.dismiss,
-        value: false,
-      ),
-    );
-    if (shouldRemove != true || !context.mounted) {
-      return;
-    }
-    context.read<UserProfileBloc>().add(
-      const UserProfileEvent.avatarRemoveRequested(),
-    );
-  }
-
-  Future<void> _showAvatar(
-    BuildContext context,
-    String? fullName,
-    String avatarUrl,
-    DateTime? avatarVersion,
-  ) async {
-    final image = resolveMediaImage(
-      avatarUrl,
-      baseUrl: Env.api.url,
-      version: avatarVersion,
-    );
-    if (image == null) {
-      return;
-    }
-    await KezinImageViewer.show(
-      context,
-      // The title names the viewer; the photo needs no second name.
-      title: fullName,
-      images: [KezinGalleryImage(image: image)],
     );
   }
 }
