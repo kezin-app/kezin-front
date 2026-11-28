@@ -1,19 +1,27 @@
 import 'package:admin_api/gen/api/admin_api.dart';
+import 'package:admin_api/src/auth/admin_auth_refresh_client.dart';
 import 'package:admin_api/src/network/accept_language_interceptor.dart';
 import 'package:admin_api/src/network/browser_credentials.dart';
 import 'package:admin_api/src/network/staff_bearer_interceptor.dart';
+import 'package:admin_api/src/network/staff_session_interceptor.dart';
 import 'package:admin_api/src/session/staff_access_token_store.dart';
+import 'package:admin_api/src/session/staff_session_renewal.dart';
 import 'package:core/core.dart';
 import 'package:dio/dio.dart';
+import 'package:get_it/get_it.dart';
 import 'package:injectable/injectable.dart';
 
-/// The generated `/v1/admin` client on its own Dio: the API base URL, JSON
-/// headers, browser credentials, `Accept-Language` on every call and
-/// `StaffBearer` on the operations that require it.
+/// The name of the Dio behind the `/v1/admin` clients.
+const adminApiDioName = 'adminApiDio';
+
+/// The `/v1/admin` clients on one Dio: the API base URL, JSON headers,
+/// browser credentials, `Accept-Language` on every call, `StaffBearer` on
+/// the operations that require it, and one session renewal after a `401`.
 @module
 abstract class AdminApiModule {
+  @Named(adminApiDioName)
   @lazySingleton
-  AdminApi adminApi(
+  Dio adminApiDio(
     ApiRequestHeadersProvider headersProvider,
     StaffAccessTokenStore tokenStore,
   ) {
@@ -30,7 +38,26 @@ abstract class AdminApiModule {
     dio.interceptors.addAll([
       AcceptLanguageInterceptor(headersProvider),
       StaffBearerInterceptor(tokenStore),
+      StaffSessionInterceptor(dio: dio, renewal: _registeredRenewal),
     ]);
-    return AdminApi(dio);
+    return dio;
   }
+
+  @lazySingleton
+  AdminApi adminApi(@Named(adminApiDioName) Dio dio) => AdminApi(dio);
+
+  @lazySingleton
+  AdminAuthRefreshClient adminAuthRefreshClient(
+    @Named(adminApiDioName) Dio dio,
+  ) => AdminAuthRefreshClient(dio);
+}
+
+/// Resolved when a `401` arrives, not when the Dio is built: the session
+/// owner that implements [StaffSessionRenewal] itself depends on the
+/// clients built here.
+StaffSessionRenewal? _registeredRenewal() {
+  final getIt = GetIt.instance;
+  return getIt.isRegistered<StaffSessionRenewal>()
+      ? getIt<StaffSessionRenewal>()
+      : null;
 }

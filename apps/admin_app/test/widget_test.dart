@@ -9,28 +9,28 @@ void main() {
     const failure = UnknownFailure(source: 'test');
 
     expect(
-      adminRouteForSessionState(const SessionState()).routeName,
+      adminRoutesForSessionState(const StaffSessionState()).single.routeName,
       SplashRoute.name,
     );
     expect(
-      adminRouteForSessionState(
-        const SessionState(status: StateStatus.loading()),
-      ).routeName,
+      adminRoutesForSessionState(
+        const StaffSessionState(status: StateStatus.loading()),
+      ).single.routeName,
       SplashRoute.name,
     );
     expect(
-      adminRouteForSessionState(
-        const SessionState(status: StateStatus.error(failure)),
-      ).routeName,
+      adminRoutesForSessionState(
+        const StaffSessionState(status: StateStatus.error(failure)),
+      ).single.routeName,
       SplashRoute.name,
     );
   });
 
   test('opens auth only for a confirmed empty session', () {
     expect(
-      adminRouteForSessionState(
-        const SessionState(status: StateStatus.success()),
-      ).routeName,
+      adminRoutesForSessionState(
+        const StaffSessionState(status: StateStatus.success()),
+      ).single.routeName,
       AdminAuthWrapperRoute.name,
     );
   });
@@ -39,24 +39,24 @@ void main() {
     final deepLink = AdminAuthWrapperRoute(
       children: [AdminPasswordSetupRoute(token: 'token')],
     );
-    const signedOut = SessionState(status: StateStatus.success());
+    const signedOut = StaffSessionState(status: StateStatus.success());
 
     expect(
-      adminRouteForSessionState(signedOut, authDeepLink: deepLink),
+      adminRoutesForSessionState(signedOut, authDeepLink: deepLink).single,
       same(deepLink),
     );
     expect(
-      adminRouteForSessionState(
-        const SessionState(),
+      adminRoutesForSessionState(
+        const StaffSessionState(),
         authDeepLink: deepLink,
-      ).routeName,
+      ).single.routeName,
       SplashRoute.name,
     );
     expect(
-      adminRouteForSessionState(
-        const SessionState(staff: _admin, status: StateStatus.success()),
+      adminRoutesForSessionState(
+        const StaffSessionState(staff: _admin, status: StateStatus.success()),
         authDeepLink: deepLink,
-      ).routeName,
+      ).single.routeName,
       MainNavigationRoute.name,
     );
   });
@@ -74,11 +74,45 @@ void main() {
     );
   });
 
+  test('keeps the shell under sign-in after the server ended it', () {
+    const ended = StaffSessionState(
+      status: StateStatus.success(),
+      endReason: StaffSessionEndReason.idle,
+      shellOwnerId: 'staff-admin',
+    );
+
+    expect(adminRoutesForSessionState(ended).map((route) => route.routeName), [
+      MainNavigationRoute.name,
+      AdminAuthWrapperRoute.name,
+    ]);
+    expect(
+      adminRoutesForSessionState(
+        const StaffSessionState(
+          status: StateStatus.loading(),
+          shellOwnerId: 'staff-admin',
+        ),
+      ).map((route) => route.routeName),
+      [MainNavigationRoute.name, AdminAuthWrapperRoute.name],
+    );
+  });
+
+  test('an ended session without a shell opens sign-in only', () {
+    expect(
+      adminRoutesForSessionState(
+        const StaffSessionState(
+          status: StateStatus.success(),
+          endReason: StaffSessionEndReason.revoked,
+        ),
+      ).single.routeName,
+      AdminAuthWrapperRoute.name,
+    );
+  });
+
   test('opens the main shell for a signed-in admin', () {
     expect(
-      adminRouteForSessionState(
-        const SessionState(staff: _admin, status: StateStatus.success()),
-      ).routeName,
+      adminRoutesForSessionState(
+        const StaffSessionState(staff: _admin, status: StateStatus.success()),
+      ).single.routeName,
       MainNavigationRoute.name,
     );
   });

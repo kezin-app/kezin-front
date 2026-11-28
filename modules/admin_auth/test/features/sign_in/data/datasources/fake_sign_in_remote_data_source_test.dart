@@ -1,4 +1,5 @@
 import 'package:admin_api/admin_api.dart';
+import 'package:admin_auth/src/common/data/fakes/fake_staff_auth_server.dart';
 import 'package:admin_auth/src/features/sign_in/data/datasources/fake_sign_in_remote_data_source.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -9,7 +10,10 @@ void main() {
 
   setUp(() {
     now = DateTime.utc(2026, 11, 27, 10);
-    fake = FakeSignInRemoteDataSource.withClock(() => now);
+    fake = FakeSignInRemoteDataSource.withClock(
+      () => now,
+      server: FakeStaffAuthServer.withClock(() => now),
+    );
   });
 
   Future<AuthStaffSessionResponse> signIn(String email, [String? password]) =>

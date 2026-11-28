@@ -11,26 +11,16 @@ import '../../../modules/design_system/test/support/package_assets.dart';
 void main() {
   usePackageAssets();
 
-  setUpAll(() => registerFallbackValue(Future<void>.value));
-
   setUp(() async {
     await sl.reset();
     final sessionBloc = _MockSessionBloc();
-    when(() => sessionBloc.state).thenReturn(const SessionState());
+    when(() => sessionBloc.state).thenReturn(const StaffSessionState());
     when(
       () => sessionBloc.stream,
-    ).thenAnswer((_) => const Stream<SessionState>.empty());
+    ).thenAnswer((_) => const Stream<StaffSessionState>.empty());
     when(sessionBloc.close).thenAnswer((_) async {});
-    final apiClientFactory = _MockApiClientFactory();
-    when(
-      () => apiClientFactory.registerUnauthorizedHandler(any()),
-    ).thenReturn(null);
-    when(
-      () => apiClientFactory.unregisterUnauthorizedHandler(any()),
-    ).thenReturn(null);
     sl
-      ..registerSingleton<ApiClientFactory>(apiClientFactory)
-      ..registerFactory<SessionBloc>(() => sessionBloc)
+      ..registerFactory<StaffSessionBloc>(() => sessionBloc)
       ..registerSingleton<Talker>(Talker());
   });
 
@@ -49,6 +39,4 @@ void main() {
   });
 }
 
-class _MockSessionBloc extends Mock implements SessionBloc {}
-
-class _MockApiClientFactory extends Mock implements ApiClientFactory {}
+class _MockSessionBloc extends Mock implements StaffSessionBloc {}

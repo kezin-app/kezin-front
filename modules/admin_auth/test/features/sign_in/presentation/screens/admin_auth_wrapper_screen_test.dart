@@ -12,6 +12,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared/shared.dart';
 
+import '../../../../helpers/session_end_reason.dart';
 import '../../../../helpers/staff_fixtures.dart';
 
 class _MockSignInUseCase extends Mock implements SignInUseCase {}
@@ -51,7 +52,9 @@ void main() {
     when(
       () => useCase(any()),
     ).thenAnswer((_) async => const Right<Failure, StaffMember>(admin));
-    sl.registerFactory<SignInBloc>(() => SignInBloc(useCase));
+    sl.registerFactory<SignInBloc>(
+      () => SignInBloc(useCase, sessionEndReasonUseCase()),
+    );
   });
 
   tearDown(sl.reset);

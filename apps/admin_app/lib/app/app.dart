@@ -22,23 +22,15 @@ class App extends StatefulWidget {
 
 class _AppState extends State<App> {
   final ValueNotifier<bool> _showTalkerDock = ValueNotifier<bool>(true);
-  late final ApiClientFactory _apiClientFactory = sl<ApiClientFactory>();
-  late final Future<void> Function() _unauthorizedHandler = _handleUnauthorized;
   late final CoreNavigationBloc _navigationBloc = CoreNavigationBloc();
   late final AdminAppRouter _appRouter = AdminAppRouter();
   // No initial event: RootNavigationScreen starts the session check once
-  // the desktop gate builds the content.
-  late final SessionBloc _sessionBloc = sl<SessionBloc>();
-
-  @override
-  void initState() {
-    super.initState();
-    _apiClientFactory.registerUnauthorizedHandler(_unauthorizedHandler);
-  }
+  // the desktop gate builds the content. A `401` from `/v1/admin` is
+  // handled by the admin Dio and this bloc (refresh, or the session ends).
+  late final StaffSessionBloc _sessionBloc = sl<StaffSessionBloc>();
 
   @override
   void dispose() {
-    _apiClientFactory.unregisterUnauthorizedHandler(_unauthorizedHandler);
     _showTalkerDock.dispose();
     unawaited(_navigationBloc.close());
     unawaited(_sessionBloc.close());
@@ -108,15 +100,11 @@ class _AppState extends State<App> {
     }
   }
 
-  void _checkSession() => _sessionBloc.add(const SessionEvent.checkRequested());
+  void _checkSession() =>
+      _sessionBloc.add(const StaffSessionEvent.checkRequested());
 
-  void _signOut() => _sessionBloc.add(const SessionEvent.signOutRequested());
-
-  Future<void> _handleUnauthorized() async {
-    if (mounted) {
-      _checkSession();
-    }
-  }
+  void _signOut() =>
+      _sessionBloc.add(const StaffSessionEvent.signOutRequested());
 
   void _handleNavigationError(Object error, StackTrace stackTrace) {
     sl<Talker>().error('Navigation command failed', error, stackTrace);
