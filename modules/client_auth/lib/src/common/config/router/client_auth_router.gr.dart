@@ -11,33 +11,93 @@
 part of 'client_auth_router.dart';
 
 /// generated route for
-/// [AuthEmailScreen]
-class AuthEmailRoute extends PageRouteInfo<void> {
-  const AuthEmailRoute({List<PageRouteInfo>? children})
-    : super(AuthEmailRoute.name, initialChildren: children);
+/// [AuthCodeScreen]
+class AuthCodeRoute extends PageRouteInfo<AuthCodeRouteArgs> {
+  AuthCodeRoute({
+    required PhoneNumber phone,
+    required SmsCodeRequest request,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         AuthCodeRoute.name,
+         args: AuthCodeRouteArgs(phone: phone, request: request, key: key),
+         initialChildren: children,
+       );
 
-  static const String name = 'AuthEmailRoute';
+  static const String name = 'AuthCodeRoute';
 
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      return const AuthEmailScreen();
+      final args = data.argsAs<AuthCodeRouteArgs>();
+      return WrappedRoute(
+        child: AuthCodeScreen(
+          phone: args.phone,
+          request: args.request,
+          key: args.key,
+        ),
+      );
+    },
+  );
+}
+
+class AuthCodeRouteArgs {
+  const AuthCodeRouteArgs({
+    required this.phone,
+    required this.request,
+    this.key,
+  });
+
+  final PhoneNumber phone;
+
+  final SmsCodeRequest request;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'AuthCodeRouteArgs{phone: $phone, request: $request, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AuthCodeRouteArgs) return false;
+    return phone == other.phone && request == other.request && key == other.key;
+  }
+
+  @override
+  int get hashCode => phone.hashCode ^ request.hashCode ^ key.hashCode;
+}
+
+/// generated route for
+/// [AuthPhoneScreen]
+class AuthPhoneRoute extends PageRouteInfo<void> {
+  const AuthPhoneRoute({List<PageRouteInfo>? children})
+    : super(AuthPhoneRoute.name, initialChildren: children);
+
+  static const String name = 'AuthPhoneRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return WrappedRoute(child: const AuthPhoneScreen());
     },
   );
 }
 
 /// generated route for
-/// [AuthOtpScreen]
-class AuthOtpRoute extends PageRouteInfo<void> {
-  const AuthOtpRoute({List<PageRouteInfo>? children})
-    : super(AuthOtpRoute.name, initialChildren: children);
+/// [AuthRegistrationPlaceholderScreen]
+class AuthRegistrationPlaceholderRoute extends PageRouteInfo<void> {
+  const AuthRegistrationPlaceholderRoute({List<PageRouteInfo>? children})
+    : super(AuthRegistrationPlaceholderRoute.name, initialChildren: children);
 
-  static const String name = 'AuthOtpRoute';
+  static const String name = 'AuthRegistrationPlaceholderRoute';
 
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      return const AuthOtpScreen();
+      return const AuthRegistrationPlaceholderScreen();
     },
   );
 }
@@ -53,7 +113,7 @@ class AuthWrapperRoute extends PageRouteInfo<void> {
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      return WrappedRoute(child: const AuthWrapperScreen());
+      return const AuthWrapperScreen();
     },
   );
 }

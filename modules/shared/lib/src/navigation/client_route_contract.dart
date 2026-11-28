@@ -35,6 +35,16 @@ class SignInRouteContract extends ClientRouteContract {
   List<Object?> get props => [mode];
 }
 
+/// Opens the registration of a new account (BRQ-01 S5) after a sign-in
+/// that returned `registration_required`; the registration token waits in
+/// the `RegistrationTokenHolder`.
+///
+/// Until the registration screens (Story 101.3) the client app opens a
+/// placeholder that returns to the shell.
+class RegistrationRouteContract extends ClientRouteContract {
+  const RegistrationRouteContract();
+}
+
 /// The tabs of the client main navigation, in their order (BRQ-01 R18:
 /// Feed · My events · ⊕ · Notifications · Profile; ⊕ is an action, not a
 /// tab).

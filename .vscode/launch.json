@@ -32,7 +32,8 @@
             "request": "launch",
             "type": "dart",
             "toolArgs": [
-                "--dart-define-from-file=config/config.development.json"
+                "--dart-define-from-file=config/config.development.json",
+                "--flavor", "development"
             ]
         },
         {

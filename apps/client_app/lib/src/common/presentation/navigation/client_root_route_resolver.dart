@@ -9,11 +9,14 @@ import 'package:shared/shared.dart';
 ///
 /// A guest (a confirmed empty session) lands on the main shell (BRQ-01
 /// R18, S11, AC21); with [signInRequested] the auth flow is stacked over
-/// it (AC22), also while the session loads after sign-in. Otherwise a
-/// loading or failed session without a user keeps the splash.
+/// it (AC22), also while the session loads after sign-in, and with
+/// [registrationRequested] the registration entry instead (Story 101.2,
+/// D5). Otherwise a loading or failed session without a user keeps the
+/// splash.
 List<PageRouteInfo<dynamic>> clientRoutesForUserState(
   UserState state, {
   required bool signInRequested,
+  bool registrationRequested = false,
 }) {
   final user = state.user;
   if (user != null) {
@@ -44,6 +47,9 @@ List<PageRouteInfo<dynamic>> clientRoutesForUserState(
 
   return [
     const MainNavigationRoute(),
-    if (signInRequested) const AuthWrapperRoute(),
+    if (registrationRequested)
+      const AuthRegistrationPlaceholderRoute()
+    else if (signInRequested)
+      const AuthWrapperRoute(),
   ];
 }

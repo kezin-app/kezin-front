@@ -1,0 +1,28 @@
+# Generates the `auth` slice of the Kezin `/v1` client (Story 101.2, D1).
+# Source: `openapi/auth.yaml`, the `auth` tag of the architecture contract
+# (`contracts/openapi.yaml`) with the components it references. To update,
+# replace that file and run, from this package:
+#   dart run swagger_parser
+#   dart run build_runner build --delete-conflicting-outputs
+# The client headers (language, platform, app version, client instance)
+# are sent by the core headers provider, so they are not method arguments.
+swagger_parser:
+  schema_path: openapi/auth.yaml
+  output_directory: lib/src/features/auth/data/api
+  generation:
+    root_api_class_name: KezinAuthApi
+    http_client: dio
+    serializer: json_serializable
+    prune_unused_models: true
+    operation_filters:
+      include_tags:
+        - auth
+    exclude_parameters:
+      - name: Accept-Language
+        in: header
+      - name: X-Client-Platform
+        in: header
+      - name: X-App-Version
+        in: header
+      - name: X-Client-Instance
+        in: header
