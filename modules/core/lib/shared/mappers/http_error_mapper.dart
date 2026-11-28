@@ -23,6 +23,8 @@ extension HttpErrorMapper on HttpErrorModel {
       attemptsLeft: parsedDetails?.attemptsLeft,
       offer: parsedDetails?.offer,
       deletionDueOn: parsedDetails?.deletionDueOn,
+      statusReason: parsedDetails?.statusReason,
+      appealCaseId: parsedDetails?.appealCaseId,
     );
 
     return BackendFailure(

@@ -269,10 +269,7 @@ void main() {
   }
 
   test('a refresh answering 403 ends the session', () async {
-    final harness = _Harness(
-      refreshStatus: 403,
-      errorCode: 'ACCOUNT_DELETION_PENDING',
-    );
+    final harness = _Harness(refreshStatus: 403, errorCode: 'OTHER');
 
     await expectLater(
       harness.dio.get<void>('/users/me'),
@@ -280,7 +277,125 @@ void main() {
     );
 
     expect(harness.reasons, [SessionEndReason.expired]);
+    expect(harness.reports, isEmpty);
     verify(harness.tokenStorage.clearTokens).called(1);
+  });
+
+  test(
+    'a refresh refused for a pending deletion ends the session silently and '
+    'reports the deletion date',
+    () async {
+      final harness = _Harness(
+        refreshStatus: 403,
+        errorCode: 'ACCOUNT_DELETION_PENDING',
+        errorDetails: {'deletion_due_on': '2026-12-27'},
+      );
+
+      await expectLater(
+        harness.dio.get<void>('/users/me'),
+        throwsA(isA<DioException>()),
+      );
+
+      expect(harness.reasons, isEmpty);
+      expect(harness.reports, [
+        AccountDeletionPendingReport(dueOn: DateTime.parse('2026-12-27')),
+      ]);
+      verify(harness.tokenStorage.clearTokens).called(1);
+    },
+  );
+
+  test('a refresh of a restricted account reports the restriction', () async {
+    final harness = _Harness(
+      refreshStatus: 200,
+      restriction: {
+        'status': 'suspended',
+        'blocked_until': '2026-12-12T00:00:00Z',
+        'status_reason': 'Spam',
+        'appeal_case_id': 'case-1',
+      },
+    );
+
+    await harness.dio.get<void>('/users/me');
+
+    expect(harness.reports, [
+      AccountRestrictionReport(
+        banned: false,
+        blockedUntil: DateTime.utc(2026, 12, 12),
+        statusReason: 'Spam',
+        appealCaseId: 'case-1',
+      ),
+    ]);
+    expect(harness.reasons, isEmpty);
+  });
+
+  test('a refresh of a normal account reports nothing', () async {
+    final harness = _Harness(refreshStatus: 200);
+
+    await harness.dio.get<void>('/users/me');
+
+    expect(harness.reports, isEmpty);
+  });
+
+  test('a refused operation of a restricted session is reported', () async {
+    final harness = _Harness(
+      refreshStatus: 200,
+      protectedStatus: 403,
+      protectedErrorCode: 'ACCOUNT_BANNED',
+      protectedDetails: {'status_reason': 'Fraud', 'appeal_case_id': 'case-2'},
+    );
+
+    await expectLater(
+      harness.dio.get<void>('/events'),
+      throwsA(
+        isA<DioException>().having(
+          (error) => error.response?.statusCode,
+          'status code',
+          403,
+        ),
+      ),
+    );
+
+    expect(harness.reports, [
+      const AccountRestrictionReport(
+        banned: true,
+        statusReason: 'Fraud',
+        appealCaseId: 'case-2',
+        blockedOperation: true,
+      ),
+    ]);
+    // The session stays: no sign-in is asked for.
+    expect(harness.reasons, isEmpty);
+    verifyNever(harness.tokenStorage.clearTokens);
+  });
+
+  test('a 403 on the current-user request is not reported', () async {
+    final harness = _Harness(
+      refreshStatus: 200,
+      protectedStatus: 403,
+      protectedErrorCode: 'ACCOUNT_SUSPENDED',
+    );
+
+    await expectLater(
+      harness.dio.get<void>('/v1/users/me'),
+      throwsA(isA<DioException>()),
+    );
+
+    expect(harness.reports, isEmpty);
+  });
+
+  test('other 403 answers are not reported', () async {
+    final harness = _Harness(
+      refreshStatus: 200,
+      protectedStatus: 403,
+      protectedErrorCode: 'FORBIDDEN',
+    );
+
+    await expectLater(
+      harness.dio.get<void>('/events'),
+      throwsA(isA<DioException>()),
+    );
+
+    expect(harness.reports, isEmpty);
   });
 
   test('a malformed refresh answer keeps the session', () async {
@@ -368,6 +483,11 @@ class _Harness {
     String? retryErrorCode,
     bool malformedRefresh = false,
     int retryStatus = 200,
+    Map<String, Object?>? restriction,
+    Map<String, Object?> errorDetails = const {},
+    int protectedStatus = 401,
+    String? protectedErrorCode,
+    Map<String, Object?> protectedDetails = const {},
   }) {
     tokenState = _TokenState(
       accessToken: 'expired-access',
@@ -381,6 +501,8 @@ class _Harness {
       errorCode: errorCode,
       connectionFails: connectionFails,
       malformed: malformedRefresh,
+      restriction: restriction,
+      errorDetails: errorDetails,
     );
     final refreshDio = Dio(BaseOptions(baseUrl: 'https://example.test'))
       ..httpClientAdapter = refreshAdapter;
@@ -397,8 +519,18 @@ class _Harness {
                 'code': 401,
                 'details': {'status_code': 401, 'error_code': retryErrorCode},
               })
+            : !fresh && protectedErrorCode != null
+            ? jsonEncode({
+                'message': 'Forbidden',
+                'code': protectedStatus,
+                'details': {
+                  'status_code': protectedStatus,
+                  'error_code': protectedErrorCode,
+                  ...protectedDetails,
+                },
+              })
             : '',
-        fresh ? retryStatus : 401,
+        fresh ? retryStatus : protectedStatus,
         headers: {
           Headers.contentTypeHeader: [Headers.jsonContentType],
         },
@@ -409,15 +541,21 @@ class _Harness {
     dio.interceptors.add(
       AuthInterceptor(
         dio,
-        AuthTokenRefresher(refreshDio, tokenStorage),
+        AuthTokenRefresher(
+          refreshDio,
+          tokenStorage,
+          onAccountState: (report) async => reports.add(report),
+        ),
         tokenStorage,
         onUnauthorized: (reason) async => reasons.add(reason),
+        onAccountState: (report) async => reports.add(report),
       ),
     );
   }
 
   final tokenStorage = _MockTokenStorage();
   final reasons = <SessionEndReason>[];
+  final reports = <AccountStateReport>[];
   late final _TokenState tokenState;
   late final _RefreshState refreshState;
   late final Dio dio;
@@ -450,6 +588,8 @@ _RefreshState _stubRefreshAdapter(
   String errorCode = 'REFRESH_TOKEN_INVALID',
   bool connectionFails = false,
   bool malformed = false,
+  Map<String, Object?>? restriction,
+  Map<String, Object?> errorDetails = const {},
 }) {
   final state = _RefreshState();
   when(() => adapter.fetch(any(), any(), any())).thenAnswer((invocation) async {
@@ -480,8 +620,10 @@ _RefreshState _stubRefreshAdapter(
                   'refresh_expires_at': '2026-12-27T10:00:00Z',
                 },
                 'consent_required': false,
-                'session_scope': 'full',
-                'account_restriction': null,
+                'session_scope': restriction == null
+                    ? 'full'
+                    : 'account_restricted',
+                'account_restriction': restriction,
               }
             : {
                 'message': 'Unauthorized',
@@ -490,6 +632,7 @@ _RefreshState _stubRefreshAdapter(
                   'type': 'silent',
                   'status_code': 401,
                   'error_code': errorCode,
+                  ...errorDetails,
                 },
               },
       ),

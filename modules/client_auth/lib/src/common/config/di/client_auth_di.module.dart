@@ -160,6 +160,7 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
         gh<_i509.GoogleIdentityProvider>(),
         gh<_i296.AuthRepository>(),
         gh<_i811.RegistrationTokenHolder>(),
+        gh<_i811.AccountRestrictionHolder>(),
       ),
     );
     gh.lazySingleton<_i858.RequestSmsCodeUseCase>(
@@ -188,9 +189,39 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
         gh<_i494.DeviceInfoService>(),
       ),
     );
+    gh.lazySingleton<_i631.SignInWithAppleUseCase>(
+      () => _i631.SignInWithAppleUseCase(
+        gh<_i585.AppleIdentityProvider>(),
+        gh<_i296.AuthRepository>(),
+        gh<_i811.RegistrationTokenHolder>(),
+        gh<_i811.AccountRestrictionHolder>(),
+      ),
+    );
     gh.factory<_i964.PhoneVerificationPhoneBloc>(
       () => _i964.PhoneVerificationPhoneBloc(
         gh<_i309.RequestPhoneVerificationCodeUseCase>(),
+      ),
+    );
+    gh.lazySingleton<_i1036.VerifySmsCodeUseCase>(
+      () => _i1036.VerifySmsCodeUseCase(
+        gh<_i296.AuthRepository>(),
+        gh<_i811.RegistrationTokenHolder>(),
+        gh<_i811.AccountRestrictionHolder>(),
+      ),
+    );
+    gh.factoryParam<
+      _i216.AuthCodeBloc,
+      _i637.PhoneNumber,
+      _i369.SmsCodeRequest
+    >(
+      (
+        phone,
+        request,
+      ) => _i216.AuthCodeBloc(
+        gh<_i1036.VerifySmsCodeUseCase>(),
+        gh<_i858.RequestSmsCodeUseCase>(),
+        phone,
+        request,
       ),
     );
     gh.lazySingleton<_i207.RegisterUserUseCase>(
@@ -210,19 +241,6 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
       ) => _i474.PhoneVerificationLinkBloc(
         gh<_i261.ConfirmAccountLinkUseCase>(),
         link,
-      ),
-    );
-    gh.lazySingleton<_i1036.VerifySmsCodeUseCase>(
-      () => _i1036.VerifySmsCodeUseCase(
-        gh<_i296.AuthRepository>(),
-        gh<_i811.RegistrationTokenHolder>(),
-      ),
-    );
-    gh.lazySingleton<_i631.SignInWithAppleUseCase>(
-      () => _i631.SignInWithAppleUseCase(
-        gh<_i585.AppleIdentityProvider>(),
-        gh<_i296.AuthRepository>(),
-        gh<_i811.RegistrationTokenHolder>(),
       ),
     );
     gh.factory<_i262.RegistrationBloc>(
@@ -250,21 +268,6 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
       () => _i723.AuthProviderBloc(
         gh<_i631.SignInWithAppleUseCase>(),
         gh<_i773.SignInWithGoogleUseCase>(),
-      ),
-    );
-    gh.factoryParam<
-      _i216.AuthCodeBloc,
-      _i637.PhoneNumber,
-      _i369.SmsCodeRequest
-    >(
-      (
-        phone,
-        request,
-      ) => _i216.AuthCodeBloc(
-        gh<_i1036.VerifySmsCodeUseCase>(),
-        gh<_i858.RequestSmsCodeUseCase>(),
-        phone,
-        request,
       ),
     );
   }

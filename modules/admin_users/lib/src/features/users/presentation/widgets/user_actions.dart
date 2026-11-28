@@ -24,8 +24,11 @@ class UserActions extends StatelessWidget {
     final l10n = context.l10n;
     final canApproveDeletion = user.status == UserStatus.deletionRequested;
     final canBlock =
-        user.status != UserStatus.blocked && user.status != UserStatus.deleted;
-    final canUnblock = user.status == UserStatus.blocked;
+        user.status != UserStatus.banned &&
+        user.status != UserStatus.suspended &&
+        user.status != UserStatus.deleted;
+    final canUnblock =
+        user.status == UserStatus.banned || user.status == UserStatus.suspended;
 
     if (!canApproveDeletion && !canBlock && !canUnblock) {
       return const SizedBox.shrink();

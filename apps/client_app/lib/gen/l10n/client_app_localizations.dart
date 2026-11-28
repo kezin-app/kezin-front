@@ -427,6 +427,12 @@ abstract class ClientAppLocalizations {
   /// In en, this message translates to:
   /// **'OK'**
   String get sessionRevokedOk;
+
+  /// No description provided for @appealComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Appeals will be available soon'**
+  String get appealComingSoon;
 }
 
 class _ClientAppLocalizationsDelegate

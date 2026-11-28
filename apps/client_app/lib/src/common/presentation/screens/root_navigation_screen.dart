@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:client_app/src/common/client_app_localization_x.dart';
+import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
 import 'package:client_app/src/common/presentation/navigation/client_root_route_resolver.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
 import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
@@ -26,11 +27,14 @@ class RootNavigationScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final signInRequest = context.read<SignInRequest>();
     final registrationRequest = context.read<RegistrationRequest>();
+    final deletionRequest = context.read<AccountDeletionRequest>();
     return BlocListener<UserBloc, UserState>(
       listenWhen: (previous, current) =>
           previous.user == null && current.user != null,
       listener: (context, state) {
         signInRequest.clear();
+        // A user who signed in leaves the refused sign-in behind.
+        deletionRequest.clear();
         if (registrationRequest.requested.value) {
           registrationRequest.complete();
         }
@@ -44,6 +48,7 @@ class RootNavigationScreen extends StatelessWidget {
                   signInRequest.requested,
                   registrationRequest.requested,
                   signInRequest.accountEpoch,
+                  deletionRequest.notice,
                 ]),
                 builder: (context, child) => KeyedSubtree(
                   key: ValueKey(signInRequest.accountEpoch.value),
@@ -53,12 +58,15 @@ class RootNavigationScreen extends StatelessWidget {
                       signInRequested: signInRequest.requested.value,
                       registrationRequested:
                           registrationRequest.requested.value,
+                      deletion: deletionRequest.notice.value,
                     ),
                     onPopRoute: (route, _) {
                       if (route.name == AuthWrapperRoute.name) {
                         _clearAfterBuild(signInRequest.clear);
                       } else if (route.name == RegistrationRoute.name) {
                         _clearAfterBuild(registrationRequest.clear);
+                      } else if (route.name == AccountDeletionRoute.name) {
+                        _clearAfterBuild(deletionRequest.clear);
                       }
                     },
                   ),

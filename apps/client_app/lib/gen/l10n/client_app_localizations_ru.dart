@@ -190,4 +190,7 @@ class ClientAppLocalizationsRu extends ClientAppLocalizations {
 
   @override
   String get sessionRevokedOk => 'Понятно';
+
+  @override
+  String get appealComingSoon => 'Обжалование скоро появится';
 }

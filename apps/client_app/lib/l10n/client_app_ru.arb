@@ -84,5 +84,6 @@
   "sessionExpiredNotNow": "Не сейчас",
   "sessionRevokedTitle": "Вы вышли из аккаунта",
   "sessionRevokedDescription": "Войдите снова, чтобы продолжить.",
-  "sessionRevokedOk": "Понятно"
+  "sessionRevokedOk": "Понятно",
+  "appealComingSoon": "Обжалование скоро появится"
 }

@@ -29,6 +29,7 @@ class SessionEndCoordinator {
     required this.userBloc,
     required this.signInRequest,
     required this.context,
+    this.restrictionHolder,
   }) {
     signInRequest.requested.addListener(_onSignInRequestChanged);
     _userSubscription = userBloc.stream.listen(_onUserState);
@@ -36,6 +37,9 @@ class SessionEndCoordinator {
 
   final UserBloc userBloc;
   final SignInRequest signInRequest;
+
+  /// Forgotten when the session ends, so a later sign-in starts clean.
+  final AccountRestrictionHolder? restrictionHolder;
 
   /// The context of the root navigator, or null before it exists.
   final BuildContext? Function() context;
@@ -77,6 +81,7 @@ class SessionEndCoordinator {
   /// Reports that the session ended. Always resolves; the dialog result is
   /// handled here.
   Future<void> handle(SessionEndReason reason) async {
+    restrictionHolder?.clear();
     if (_busy || _ended) return;
     final overlayContext = context();
     final user = userBloc.state.user;

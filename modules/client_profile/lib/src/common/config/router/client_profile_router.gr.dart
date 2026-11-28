@@ -11,6 +11,130 @@
 part of 'client_profile_router.dart';
 
 /// generated route for
+/// [AccountDeletionScreen]
+class AccountDeletionRoute extends PageRouteInfo<AccountDeletionRouteArgs> {
+  AccountDeletionRoute({
+    DateTime? dueOn,
+    bool isDeleted = false,
+    bool signedIn = true,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         AccountDeletionRoute.name,
+         args: AccountDeletionRouteArgs(
+           dueOn: dueOn,
+           isDeleted: isDeleted,
+           signedIn: signedIn,
+           key: key,
+         ),
+         initialChildren: children,
+       );
+
+  static const String name = 'AccountDeletionRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<AccountDeletionRouteArgs>(
+        orElse: () => const AccountDeletionRouteArgs(),
+      );
+      return AccountDeletionScreen(
+        dueOn: args.dueOn,
+        isDeleted: args.isDeleted,
+        signedIn: args.signedIn,
+        key: args.key,
+      );
+    },
+  );
+}
+
+class AccountDeletionRouteArgs {
+  const AccountDeletionRouteArgs({
+    this.dueOn,
+    this.isDeleted = false,
+    this.signedIn = true,
+    this.key,
+  });
+
+  final DateTime? dueOn;
+
+  final bool isDeleted;
+
+  final bool signedIn;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'AccountDeletionRouteArgs{dueOn: $dueOn, isDeleted: $isDeleted, signedIn: $signedIn, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AccountDeletionRouteArgs) return false;
+    return dueOn == other.dueOn &&
+        isDeleted == other.isDeleted &&
+        signedIn == other.signedIn &&
+        key == other.key;
+  }
+
+  @override
+  int get hashCode =>
+      dueOn.hashCode ^ isDeleted.hashCode ^ signedIn.hashCode ^ key.hashCode;
+}
+
+/// generated route for
+/// [AccountRestrictedScreen]
+class AccountRestrictedRoute extends PageRouteInfo<AccountRestrictedRouteArgs> {
+  AccountRestrictedRoute({
+    required AccountRestriction restriction,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         AccountRestrictedRoute.name,
+         args: AccountRestrictedRouteArgs(restriction: restriction, key: key),
+         initialChildren: children,
+       );
+
+  static const String name = 'AccountRestrictedRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<AccountRestrictedRouteArgs>();
+      return AccountRestrictedScreen(
+        restriction: args.restriction,
+        key: args.key,
+      );
+    },
+  );
+}
+
+class AccountRestrictedRouteArgs {
+  const AccountRestrictedRouteArgs({required this.restriction, this.key});
+
+  final AccountRestriction restriction;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'AccountRestrictedRouteArgs{restriction: $restriction, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AccountRestrictedRouteArgs) return false;
+    return restriction == other.restriction && key == other.key;
+  }
+
+  @override
+  int get hashCode => restriction.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [ProfileTabShellScreen]
 class ProfileTabShellRoute extends PageRouteInfo<void> {
   const ProfileTabShellRoute({List<PageRouteInfo>? children})
@@ -43,22 +167,6 @@ class SessionsRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [UserBlockedScreen]
-class UserBlockedRoute extends PageRouteInfo<void> {
-  const UserBlockedRoute({List<PageRouteInfo>? children})
-    : super(UserBlockedRoute.name, initialChildren: children);
-
-  static const String name = 'UserBlockedRoute';
-
-  static PageInfo page = PageInfo(
-    name,
-    builder: (data) {
-      return const UserBlockedScreen();
-    },
-  );
-}
-
-/// generated route for
 /// [UserDataRegistrationScreen]
 class UserDataRegistrationRoute extends PageRouteInfo<void> {
   const UserDataRegistrationRoute({List<PageRouteInfo>? children})
@@ -72,59 +180,6 @@ class UserDataRegistrationRoute extends PageRouteInfo<void> {
       return WrappedRoute(child: const UserDataRegistrationScreen());
     },
   );
-}
-
-/// generated route for
-/// [UserDeletionRequestedScreen]
-class UserDeletionRequestedRoute
-    extends PageRouteInfo<UserDeletionRequestedRouteArgs> {
-  UserDeletionRequestedRoute({
-    bool isDeleted = false,
-    Key? key,
-    List<PageRouteInfo>? children,
-  }) : super(
-         UserDeletionRequestedRoute.name,
-         args: UserDeletionRequestedRouteArgs(isDeleted: isDeleted, key: key),
-         initialChildren: children,
-       );
-
-  static const String name = 'UserDeletionRequestedRoute';
-
-  static PageInfo page = PageInfo(
-    name,
-    builder: (data) {
-      final args = data.argsAs<UserDeletionRequestedRouteArgs>(
-        orElse: () => const UserDeletionRequestedRouteArgs(),
-      );
-      return UserDeletionRequestedScreen(
-        isDeleted: args.isDeleted,
-        key: args.key,
-      );
-    },
-  );
-}
-
-class UserDeletionRequestedRouteArgs {
-  const UserDeletionRequestedRouteArgs({this.isDeleted = false, this.key});
-
-  final bool isDeleted;
-
-  final Key? key;
-
-  @override
-  String toString() {
-    return 'UserDeletionRequestedRouteArgs{isDeleted: $isDeleted, key: $key}';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    if (other is! UserDeletionRequestedRouteArgs) return false;
-    return isDeleted == other.isDeleted && key == other.key;
-  }
-
-  @override
-  int get hashCode => isDeleted.hashCode ^ key.hashCode;
 }
 
 /// generated route for

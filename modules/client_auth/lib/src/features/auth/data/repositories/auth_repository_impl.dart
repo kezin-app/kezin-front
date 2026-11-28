@@ -114,12 +114,32 @@ class AuthRepositoryImpl implements AuthRepository {
     AuthSignInResponse response,
   ) async {
     switch (response) {
-      case AuthSignedIn(:final userId, :final tokens, :final consentRequired):
+      case AuthSignedIn(
+        :final userId,
+        :final tokens,
+        :final consentRequired,
+        :final accountRestriction,
+      ):
         if (!await _session.saveTokens(tokens)) {
           return Left(UnknownFailure(source: '$runtimeType.saveTokens'));
         }
         return Right(
-          SignedIn(userId: userId, consentRequired: consentRequired),
+          SignedIn(
+            userId: userId,
+            consentRequired: consentRequired,
+            restriction: accountRestriction == null
+                ? null
+                : AccountRestriction(
+                    status: switch (accountRestriction.status) {
+                      AuthAccountRestrictionStatus.suspended =>
+                        UserStatus.suspended,
+                      AuthAccountRestrictionStatus.banned => UserStatus.banned,
+                    },
+                    reason: accountRestriction.statusReason,
+                    blockedUntil: accountRestriction.blockedUntil,
+                    appealCaseId: accountRestriction.appealCaseId,
+                  ),
+          ),
         );
       case AuthRegistrationRequired(
         :final registrationToken,

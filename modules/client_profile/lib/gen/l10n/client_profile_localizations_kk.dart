@@ -147,18 +147,56 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
   String get sessionsTitle => 'Сеанстар';
 
   @override
-  String get userBlockedMessage =>
-      'Аккаунтыңыз бұғатталған. Бұл қате деп ойласаңыз, қолдау қызметіне хабарласыңыз.';
+  String get accountRestrictedSuspendedTitle => 'Аккаунтыңыз тоқтатылды';
 
   @override
-  String get userBlockedTitle => 'Аккаунт бұғатталған';
+  String get accountRestrictedBannedTitle => 'Аккаунтыңыз бұғатталды';
+
+  @override
+  String get accountRestrictedGenericReason =>
+      'Модератор аккаунтыңызды шектеді.';
+
+  @override
+  String accountRestrictedUntil(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString дейін тоқтатылды';
+  }
+
+  @override
+  String get accountRestrictedCheckAgain => 'Қайта тексеру';
+
+  @override
+  String get accountRestrictedAppeal => 'Шағымдану';
+
+  @override
+  String get accountRestrictedSignOut => 'Шығу';
+
+  @override
+  String get accountRestrictedAppealUnavailable =>
+      'Шағымдану жақын арада қолжетімді болады';
+
+  @override
+  String get userDeletionRequestedTitle => 'Аккаунт жоюды күтіп тұр';
 
   @override
   String get userDeletionRequestedMessage =>
-      'Аккаунтты жою сұрауы өңделіп жатыр. Жою аяқталғанша қолданбаға кіру мүмкін емес.';
+      'Бұл аккаунт жоюға жоспарланған, сондықтан оған кіру мүмкін емес.';
 
   @override
-  String get userDeletionRequestedTitle => 'Жою сұралды';
+  String userDeletionRequestedDueOn(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Ол $dateString жойылады.';
+  }
+
+  @override
+  String get userDeletionBackToApp => 'Қолданбаға оралу';
+
+  @override
+  String get userDeletionSignOut => 'Шығу';
 
   @override
   String get userDeletedTitle => 'Аккаунтыңыз жойылды';

@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:client_app/src/common/config/localization/app_localization_config.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
+import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
 import 'package:client_app/src/common/presentation/navigation/build_client_route_registry.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
 import 'package:client_app/src/common/presentation/navigation/session_end_coordinator.dart';
@@ -29,6 +30,8 @@ import '../../../modules/design_system/test/support/package_assets.dart';
 class _MockUserBloc extends Mock implements UserBloc {}
 
 class _MockTokenStorage extends Mock implements TokenStorage {}
+
+class _MockRestrictionHolder extends Mock implements AccountRestrictionHolder {}
 
 class _MockAuthPhoneBloc extends Mock implements AuthPhoneBloc {}
 
@@ -61,6 +64,7 @@ void main() {
   late SessionEndCoordinator coordinator;
   late ApiClientFactory factory;
   late _MockTokenStorage tokenStorage;
+  late _MockRestrictionHolder restrictionHolder;
 
   setUpAll(() {
     registerFallbackValue(const UserEvent.refreshUser());
@@ -69,6 +73,7 @@ void main() {
   setUp(() {
     userBloc = _MockUserBloc();
     tokenStorage = _MockTokenStorage();
+    restrictionHolder = _MockRestrictionHolder();
     when(tokenStorage.getAccessToken).thenAnswer((_) async => 'access');
     when(tokenStorage.getRefreshToken).thenAnswer((_) async => 'refresh');
     when(tokenStorage.containsRefreshToken).thenAnswer((_) async => true);
@@ -111,6 +116,8 @@ void main() {
     addTearDown(signInRequest.dispose);
     final registrationRequest = RegistrationRequest();
     addTearDown(registrationRequest.dispose);
+    final deletionRequest = AccountDeletionRequest();
+    addTearDown(deletionRequest.dispose);
     final routeRegistry = buildClientRouteRegistry(
       signInRequest,
       registrationRequest,
@@ -121,12 +128,14 @@ void main() {
       userBloc: userBloc,
       signInRequest: signInRequest,
       context: () => router.navigatorKey.currentContext,
+      restrictionHolder: restrictionHolder,
     )..bind(factory);
     await tester.pumpWidget(
       MultiRepositoryProvider(
         providers: [
           RepositoryProvider.value(value: signInRequest),
           RepositoryProvider.value(value: registrationRequest),
+          RepositoryProvider.value(value: deletionRequest),
           RepositoryProvider.value(value: routeRegistry),
         ],
         child: BlocProvider<UserBloc>.value(
@@ -155,6 +164,15 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const Key('form')), 'My meetup');
   }
+
+  testWidgets('a forced sign-out forgets a held restriction', (tester) async {
+    await pumpApp(tester);
+
+    unawaited(coordinator.handle(SessionEndReason.revoked));
+    await tester.pumpAndSettle();
+
+    verify(restrictionHolder.clear).called(1);
+  });
 
   testWidgets('an expired session asks to sign in over the same screen and '
       'keeps the form values (AC13)', (tester) async {

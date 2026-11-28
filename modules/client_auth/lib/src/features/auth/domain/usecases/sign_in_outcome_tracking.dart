@@ -5,11 +5,21 @@ import 'package:shared/shared.dart';
 /// SMS and Apple / Google (BRQ-01 S3.4, S4.2), and names the outcome for
 /// analytics.
 extension SignInOutcomeTokenX on SignInOutcome {
-  /// Holds the token of a new identity, clears it for a sign-in.
-  void applyTo(RegistrationTokenHolder holder) {
+  /// Holds the token of a new identity, clears it for a sign-in; a
+  /// restricted session keeps its restriction for the restricted state
+  /// (BRQ-01 A19), any other sign-in drops an old one.
+  void applyTo(
+    RegistrationTokenHolder holder,
+    AccountRestrictionHolder restrictionHolder,
+  ) {
     switch (this) {
-      case SignedIn():
+      case SignedIn(:final restriction):
         holder.clear();
+        if (restriction == null) {
+          restrictionHolder.clear();
+        } else {
+          restrictionHolder.hold(restriction);
+        }
       case RegistrationRequired(:final token):
         holder.hold(token);
     }

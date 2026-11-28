@@ -1,8 +1,11 @@
 import 'dart:async';
 
 import 'package:client_app/app/theme/app_theme_scope.dart';
+import 'package:client_app/src/common/client_app_localization_x.dart';
 import 'package:client_app/src/common/config/localization/app_localization_config.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
+import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
+import 'package:client_app/src/common/presentation/navigation/account_state_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/build_client_route_registry.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
 import 'package:client_app/src/common/presentation/navigation/session_end_coordinator.dart';
@@ -32,11 +35,15 @@ class _AppState extends State<App> {
   late final ClientAppRouter _appRouter = ClientAppRouter();
   final SignInRequest _signInRequest = SignInRequest();
   final RegistrationRequest _registrationRequest = RegistrationRequest();
+  final AccountDeletionRequest _accountDeletionRequest =
+      AccountDeletionRequest();
 
   late final ClientRouteRegistry _routeRegistry = buildClientRouteRegistry(
     _signInRequest,
     _registrationRequest,
     openPhoneVerification: _openPhoneVerification,
+    accountDeletionRequest: _accountDeletionRequest,
+    openAppeal: _showAppealSoon,
   );
   late final PhoneVerificationGate _phoneVerificationGate =
       ClientPhoneVerificationGate(
@@ -49,6 +56,14 @@ class _AppState extends State<App> {
     userBloc: _userBloc,
     signInRequest: _signInRequest,
     context: () => _appRouter.navigatorKey.currentContext,
+    restrictionHolder: sl<AccountRestrictionHolder>(),
+  );
+  late final AccountStateCoordinator _accountState = AccountStateCoordinator(
+    userBloc: _userBloc,
+    restrictionHolder: sl<AccountRestrictionHolder>(),
+    deletionRequest: _accountDeletionRequest,
+    signInRequest: _signInRequest,
+    registrationRequest: _registrationRequest,
   );
   late final LocaleBloc _localeBloc = sl<LocaleBloc>()
     ..add(
@@ -68,18 +83,29 @@ class _AppState extends State<App> {
     return verified;
   }
 
+  /// The appeal flow arrives with Epic 111 (Story 111.6, D5): until then
+  /// the Appeal button says so.
+  void _showAppealSoon(AppealRouteContract contract) {
+    final context = _appRouter.navigatorKey.currentContext;
+    if (context == null || !context.mounted) return;
+    KezinSnackbar.show(context, message: context.l10n.appealComingSoon);
+  }
+
   @override
   void initState() {
     super.initState();
     _sessionEnd.bind(_apiClientFactory);
+    _accountState.bind(_apiClientFactory);
   }
 
   @override
   void dispose() {
+    _accountState.dispose();
     _sessionEnd.dispose();
     _showTalkerDock.dispose();
     _signInRequest.dispose();
     _registrationRequest.dispose();
+    _accountDeletionRequest.dispose();
     unawaited(_navigationBloc.close());
     unawaited(_userBloc.close());
     unawaited(_localeBloc.close());
@@ -92,6 +118,7 @@ class _AppState extends State<App> {
     providers: [
       RepositoryProvider.value(value: _signInRequest),
       RepositoryProvider.value(value: _registrationRequest),
+      RepositoryProvider.value(value: _accountDeletionRequest),
       RepositoryProvider.value(value: _routeRegistry),
       RepositoryProvider<PhoneVerificationGate>.value(
         value: _phoneVerificationGate,

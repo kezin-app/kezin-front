@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:client_profile/src/features/account_status/data/storage/in_memory_account_restriction_holder.dart';
 import 'package:client_profile/src/features/profile/domain/repositories/user_profile_repository.dart';
 import 'package:client_profile/src/features/profile/domain/usecases/get_current_user_use_case.dart';
 import 'package:client_profile/src/features/profile/domain/usecases/log_out_use_case.dart';
@@ -19,8 +20,8 @@ void main() {
       () => repository.getCurrentUser(cancelToken: any(named: 'cancelToken')),
     ).thenAnswer((_) async => Right<Failure, User>(_user));
     final bloc = UserBloc(
-      GetCurrentUserUseCase(repository),
-      LogOutUseCase(repository),
+      GetCurrentUserUseCase(repository, InMemoryAccountRestrictionHolder()),
+      LogOutUseCase(repository, InMemoryAccountRestrictionHolder()),
     );
     addTearDown(bloc.close);
 
@@ -53,8 +54,8 @@ void main() {
         repository.logOut,
       ).thenAnswer((_) async => const Right<Failure, void>(null));
       final bloc = UserBloc(
-        GetCurrentUserUseCase(repository),
-        LogOutUseCase(repository),
+        GetCurrentUserUseCase(repository, InMemoryAccountRestrictionHolder()),
+        LogOutUseCase(repository, InMemoryAccountRestrictionHolder()),
       );
       addTearDown(bloc.close);
 
@@ -83,8 +84,8 @@ void main() {
       (_) async => const Left<Failure, void>(UnknownFailure(source: 'test')),
     );
     final bloc = UserBloc(
-      GetCurrentUserUseCase(repository),
-      LogOutUseCase(repository),
+      GetCurrentUserUseCase(repository, InMemoryAccountRestrictionHolder()),
+      LogOutUseCase(repository, InMemoryAccountRestrictionHolder()),
     );
     addTearDown(bloc.close);
 

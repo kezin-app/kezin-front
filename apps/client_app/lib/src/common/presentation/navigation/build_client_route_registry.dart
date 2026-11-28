@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
 import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
 import 'package:shared/shared.dart';
@@ -13,10 +14,17 @@ import 'package:shared/shared.dart';
 /// account (BRQ-01 S5). The phone verification (BRQ-01 R6, Story 101.4
 /// D5) is pushed over the whole app with [openPhoneVerification], whose
 /// result (null when closed) is reported to the contract.
+///
+/// A sign-in refused for a pending deletion opens the deletion state over
+/// the guest shell and closes the sign-in flow ([accountDeletionRequest],
+/// Story 101.6, D4). The appeal is opened by [openAppeal], which Epic 111
+/// replaces (D5). Without either argument its contract has no opener.
 ClientRouteRegistry buildClientRouteRegistry(
   SignInRequest signInRequest,
   RegistrationRequest registrationRequest, {
   required Future<bool?> Function() openPhoneVerification,
+  AccountDeletionRequest? accountDeletionRequest,
+  void Function(AppealRouteContract contract)? openAppeal,
 }) {
   final registry = ClientRouteRegistry()
     ..register<SignInRouteContract>((_) {
@@ -43,5 +51,15 @@ ClientRouteRegistry buildClientRouteRegistry(
         ),
       );
     });
+  if (accountDeletionRequest != null) {
+    registry.register<AccountDeletionRouteContract>((contract) {
+      signInRequest.clear();
+      registrationRequest.clear();
+      accountDeletionRequest.request(dueOn: contract.dueOn);
+    });
+  }
+  if (openAppeal != null) {
+    registry.register<AppealRouteContract>(openAppeal);
+  }
   return registry;
 }

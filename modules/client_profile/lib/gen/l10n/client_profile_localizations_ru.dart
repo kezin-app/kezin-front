@@ -147,18 +147,55 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
   String get sessionsTitle => 'Сеансы';
 
   @override
-  String get userBlockedMessage =>
-      'Ваш аккаунт заблокирован. Обратитесь в поддержку, если считаете, что это ошибка.';
+  String get accountRestrictedSuspendedTitle => 'Ваш аккаунт приостановлен';
 
   @override
-  String get userBlockedTitle => 'Аккаунт заблокирован';
+  String get accountRestrictedBannedTitle => 'Ваш аккаунт заблокирован';
+
+  @override
+  String get accountRestrictedGenericReason =>
+      'Модератор ограничил ваш аккаунт.';
+
+  @override
+  String accountRestrictedUntil(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Приостановлен до $dateString';
+  }
+
+  @override
+  String get accountRestrictedCheckAgain => 'Проверить снова';
+
+  @override
+  String get accountRestrictedAppeal => 'Обжаловать';
+
+  @override
+  String get accountRestrictedSignOut => 'Выйти';
+
+  @override
+  String get accountRestrictedAppealUnavailable => 'Обжалование скоро появится';
+
+  @override
+  String get userDeletionRequestedTitle => 'Аккаунт ожидает удаления';
 
   @override
   String get userDeletionRequestedMessage =>
-      'Запрос на удаление аккаунта обрабатывается. Пока удаление не завершено, доступ к приложению закрыт.';
+      'Этот аккаунт поставлен на удаление, поэтому войти в него нельзя.';
 
   @override
-  String get userDeletionRequestedTitle => 'Запрошено удаление';
+  String userDeletionRequestedDueOn(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Он будет удалён $dateString.';
+  }
+
+  @override
+  String get userDeletionBackToApp => 'Вернуться в приложение';
+
+  @override
+  String get userDeletionSignOut => 'Выйти';
 
   @override
   String get userDeletedTitle => 'Ваш аккаунт удалён';

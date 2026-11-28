@@ -43,6 +43,8 @@ class HttpErrorDetailsModel {
     this.attemptsLeft,
     this.offer,
     this.deletionDueOn,
+    this.statusReason,
+    this.appealCaseId,
   });
 
   factory HttpErrorDetailsModel.fromJson(Map<String, dynamic> json) =>
@@ -59,6 +61,8 @@ class HttpErrorDetailsModel {
   @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
   final FailureOffer? offer;
   final DateTime? deletionDueOn;
+  final String? statusReason;
+  final String? appealCaseId;
 }
 
 @JsonSerializable(createToJson: false)

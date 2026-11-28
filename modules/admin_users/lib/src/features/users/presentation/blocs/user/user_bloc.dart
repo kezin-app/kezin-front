@@ -93,7 +93,7 @@ class UserBloc extends Bloc<UserEvent, UserState> {
   }
 
   Future<void> _onBlocked(_Blocked event, Emitter<UserState> emit) async {
-    await _changeStatus(event.userId, UserStatus.blocked, emit);
+    await _changeStatus(event.userId, UserStatus.banned, emit);
   }
 
   Future<void> _onUnblocked(_Unblocked event, Emitter<UserState> emit) async {

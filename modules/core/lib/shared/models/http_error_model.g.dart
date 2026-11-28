@@ -45,6 +45,8 @@ HttpErrorDetailsModel _$HttpErrorDetailsModelFromJson(
   deletionDueOn: json['deletion_due_on'] == null
       ? null
       : DateTime.parse(json['deletion_due_on'] as String),
+  statusReason: json['status_reason'] as String?,
+  appealCaseId: json['appeal_case_id'] as String?,
 );
 
 const _$FailureTypeEnumMap = {
