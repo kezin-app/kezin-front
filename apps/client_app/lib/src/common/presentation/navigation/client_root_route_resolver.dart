@@ -9,10 +9,10 @@ import 'package:shared/shared.dart';
 ///
 /// A guest (a confirmed empty session) lands on the main shell (BRQ-01
 /// R18, S11, AC21); with [signInRequested] the auth flow is stacked over
-/// it (AC22), also while the session loads after sign-in, and with
-/// [registrationRequested] the registration entry instead (Story 101.2,
-/// D5). Otherwise a loading or failed session without a user keeps the
-/// splash.
+/// it (AC22), and with [registrationRequested] the registration instead
+/// (BRQ-01 S5), both also while the session loads after the sign-in or
+/// the registration. Otherwise a loading or failed session without a user
+/// keeps the splash.
 List<PageRouteInfo<dynamic>> clientRoutesForUserState(
   UserState state, {
   required bool signInRequested,
@@ -33,10 +33,16 @@ List<PageRouteInfo<dynamic>> clientRoutesForUserState(
     ];
   }
 
-  // Sign-in completed and the session is loading: keep the shell (and its
-  // selected tab) under the flow until the user appears.
-  if (signInRequested && state.status.isLoading) {
-    return const [MainNavigationRoute(), AuthWrapperRoute()];
+  // Sign-in or registration completed and the session is loading: keep
+  // the shell (and its selected tab) under the flow until the user
+  // appears.
+  if (state.status.isLoading) {
+    if (registrationRequested) {
+      return const [MainNavigationRoute(), RegistrationRoute()];
+    }
+    if (signInRequested) {
+      return const [MainNavigationRoute(), AuthWrapperRoute()];
+    }
   }
 
   if (state.status.isInitial ||
@@ -48,7 +54,7 @@ List<PageRouteInfo<dynamic>> clientRoutesForUserState(
   return [
     const MainNavigationRoute(),
     if (registrationRequested)
-      const AuthRegistrationPlaceholderRoute()
+      const RegistrationRoute()
     else if (signInRequested)
       const AuthWrapperRoute(),
   ];

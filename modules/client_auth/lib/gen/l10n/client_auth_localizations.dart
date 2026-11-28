@@ -266,23 +266,323 @@ abstract class ClientAuthLocalizations {
   /// **'Back to the phone number'**
   String get authLimitBack;
 
-  /// No description provided for @authRegistrationTitle.
+  /// App bar title of the registration steps (BRQ-01 S5).
   ///
   /// In en, this message translates to:
-  /// **'Registration is coming next'**
-  String get authRegistrationTitle;
+  /// **'Registration'**
+  String get registrationTitle;
 
-  /// No description provided for @authRegistrationDescription.
+  /// No description provided for @registrationStep.
   ///
   /// In en, this message translates to:
-  /// **'This number has no Kezin account yet. Account creation is coming soon.'**
-  String get authRegistrationDescription;
+  /// **'Step {current} of {total}'**
+  String registrationStep(int current, int total);
 
-  /// No description provided for @authRegistrationBack.
+  /// No description provided for @registrationLoadingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing the registration'**
+  String get registrationLoadingTitle;
+
+  /// No description provided for @registrationLoadingDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'This takes a moment.'**
+  String get registrationLoadingDescription;
+
+  /// No description provided for @registrationLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the registration'**
+  String get registrationLoadErrorTitle;
+
+  /// No description provided for @registrationRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get registrationRetry;
+
+  /// No description provided for @registrationConsentsHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Kezin'**
+  String get registrationConsentsHeadline;
+
+  /// The user agreement summary of the consents step (BRQ-01 S5.1).
+  ///
+  /// In en, this message translates to:
+  /// **'Kezin is a free app for offline meetups in Almaty. To create an account, read the Terms of Service and the Privacy Policy and accept them below.'**
+  String get registrationConsentsSummary;
+
+  /// Opens the Terms of Service (BRQ-01 S5.1).
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get registrationTermsLink;
+
+  /// Opens the Privacy Policy (BRQ-01 S5.1).
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get registrationPrivacyLink;
+
+  /// Summary of the Terms of Service shown in the document sheet until the full text is available (Story 101.3, D3).
+  ///
+  /// In en, this message translates to:
+  /// **'The Terms of Service set out how Kezin works: who may use it (people aged 18 and over), how events are published and joined, what content is not allowed and what happens when the rules are broken. Kezin does not organize events; the organizer of each event is responsible for it.'**
+  String get registrationTermsSummary;
+
+  /// Summary of the Privacy Policy shown in the document sheet until the full text is available (Story 101.3, D3).
+  ///
+  /// In en, this message translates to:
+  /// **'The Privacy Policy explains which personal data Kezin processes (your phone number, name, date of birth, city and interests), why it is needed, how long it is kept and how you can download or delete it. Your date of birth and phone number are never shown to other people. Product analytics is anonymous.'**
+  String get registrationPrivacySummary;
+
+  /// Mandatory consent C1; a checkbox, unticked by default (BRQ-01 S5.2, R9).
+  ///
+  /// In en, this message translates to:
+  /// **'I accept the Terms of Service and the Privacy Policy and consent to the processing of my personal data'**
+  String get registrationC1Label;
+
+  /// No description provided for @registrationC1Description.
+  ///
+  /// In en, this message translates to:
+  /// **'Required to create an account'**
+  String get registrationC1Description;
+
+  /// Optional marketing consent C5; a checkbox, unticked by default (BRQ-01 R9).
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to receive news and offers from Kezin'**
+  String get registrationC5Label;
+
+  /// No description provided for @registrationC5Description.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get registrationC5Description;
+
+  /// No description provided for @registrationContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get registrationContinue;
+
+  /// No description provided for @registrationBirthDateHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Your date of birth'**
+  String get registrationBirthDateHeadline;
+
+  /// No description provided for @registrationBirthDateDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Kezin is for people aged {age} and over. Your date of birth is never shown to other people.'**
+  String registrationBirthDateDescription(int age);
+
+  /// No description provided for @registrationBirthDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get registrationBirthDateLabel;
+
+  /// Confirms the day in the date-of-birth picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get registrationBirthDateConfirm;
+
+  /// Stop screen of a date of birth under 18 (BRQ-01 A14, AC10).
+  ///
+  /// In en, this message translates to:
+  /// **'Kezin is for adults only'**
+  String get registrationUnderAgeTitle;
+
+  /// No description provided for @registrationUnderAgeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'You must be {age} or older to create an account. No account has been created.'**
+  String registrationUnderAgeDescription(int age);
+
+  /// No description provided for @registrationUnderAgeBack.
   ///
   /// In en, this message translates to:
   /// **'Back to the app'**
-  String get authRegistrationBack;
+  String get registrationUnderAgeBack;
+
+  /// No description provided for @registrationProfileHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'About you'**
+  String get registrationProfileHeadline;
+
+  /// No description provided for @registrationProfileDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Other people will see this name.'**
+  String get registrationProfileDescription;
+
+  /// No description provided for @registrationNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get registrationNameLabel;
+
+  /// No description provided for @registrationNameHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'From {min} to {max} characters'**
+  String registrationNameHelper(int min, int max);
+
+  /// Inline error of a display name that is too short or blank (BRQ-01 A16, R11).
+  ///
+  /// In en, this message translates to:
+  /// **'Enter at least {count} characters'**
+  String registrationNameTooShort(int count);
+
+  /// Inline error of a display name that is too long (BRQ-01 A16, R11).
+  ///
+  /// In en, this message translates to:
+  /// **'Use at most {count} characters'**
+  String registrationNameTooLong(int count);
+
+  /// INVALID_DISPLAY_NAME from the backend.
+  ///
+  /// In en, this message translates to:
+  /// **'This name cannot be used. Enter a name from {min} to {max} characters.'**
+  String registrationNameInvalid(int min, int max);
+
+  /// DISPLAY_NAME_NOT_ALLOWED from the backend.
+  ///
+  /// In en, this message translates to:
+  /// **'This name is not allowed by the Community Rules. Choose another one.'**
+  String get registrationNameNotAllowed;
+
+  /// No description provided for @registrationInterestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Interests'**
+  String get registrationInterestsTitle;
+
+  /// No description provided for @registrationInterestsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. Choose what you would like to see in the feed.'**
+  String get registrationInterestsDescription;
+
+  /// No description provided for @registrationCityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get registrationCityLabel;
+
+  /// No description provided for @registrationSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get registrationSubmit;
+
+  /// CONSENT_REQUIRED (BRQ-01 A13).
+  ///
+  /// In en, this message translates to:
+  /// **'Accept the Terms of Service and the Privacy Policy to continue.'**
+  String get registrationErrorConsentRequired;
+
+  /// UNDER_MINIMUM_AGE from the backend (BRQ-01 A14).
+  ///
+  /// In en, this message translates to:
+  /// **'You must be {age} or older to create an account.'**
+  String registrationErrorUnderAge(int age);
+
+  /// REGISTRATION_BLOCKED with the flag end (BRQ-01 A14).
+  ///
+  /// In en, this message translates to:
+  /// **'Registration with this number is unavailable until {date}.'**
+  String registrationErrorBlocked(String date);
+
+  /// REGISTRATION_BLOCKED without the flag end.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration with this number is temporarily unavailable.'**
+  String get registrationErrorBlockedNoDate;
+
+  /// REGISTRATION_TOKEN_INVALID; the flow returns to the phone step (D6).
+  ///
+  /// In en, this message translates to:
+  /// **'Your sign-in has expired. Enter your phone number again.'**
+  String get registrationErrorTokenInvalid;
+
+  /// DOCUMENT_VERSION_NOT_CURRENT.
+  ///
+  /// In en, this message translates to:
+  /// **'The documents have been updated. Close the registration and start it again.'**
+  String get registrationErrorDocumentsChanged;
+
+  /// CATALOG_ITEM_INVALID.
+  ///
+  /// In en, this message translates to:
+  /// **'The selected city or interests are no longer available. Choose again.'**
+  String get registrationErrorCatalogInvalid;
+
+  /// IDENTITY_ALREADY_REGISTERED.
+  ///
+  /// In en, this message translates to:
+  /// **'This number already has a Kezin account. Sign in instead.'**
+  String get registrationErrorAlreadyRegistered;
+
+  /// RATE_LIMITED with the retry time.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Try again at {time}.'**
+  String registrationErrorRateLimited(String time);
+
+  /// RATE_LIMITED without the retry time.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Try again later.'**
+  String get registrationErrorRateLimitedNoTime;
+
+  /// Opens the personal-data consent given with C1 (BRQ-01 S5.2, D4).
+  ///
+  /// In en, this message translates to:
+  /// **'Consent to the processing of personal data'**
+  String get registrationPersonalDataLink;
+
+  /// Summary of the personal-data consent shown in the document sheet (Story 101.3, D3).
+  ///
+  /// In en, this message translates to:
+  /// **'By giving this consent you allow Kezin to process your phone number, name, date of birth, city and interests to create and run your account. You can withdraw it by deleting your account.'**
+  String get registrationPersonalDataSummary;
+
+  /// Opens the marketing consent given with C5 (BRQ-01 R9, D4).
+  ///
+  /// In en, this message translates to:
+  /// **'Consent to receive news and offers'**
+  String get registrationMarketingLink;
+
+  /// Summary of the marketing consent shown in the document sheet (Story 101.3, D3).
+  ///
+  /// In en, this message translates to:
+  /// **'With this consent Kezin may send you news about the app and offers. It is optional, does not affect your account and can be withdrawn at any time.'**
+  String get registrationMarketingSummary;
+
+  /// Stop screen of REGISTRATION_BLOCKED (BRQ-01 A14, AC10).
+  ///
+  /// In en, this message translates to:
+  /// **'Registration is unavailable'**
+  String get registrationBlockedTitle;
+
+  /// RATE_LIMITED with a retry time on another day.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Try again on {date} at {time}.'**
+  String registrationErrorRateLimitedOn(String date, String time);
+
+  /// The account exists but its session could not be stored on the device.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has been created. Sign in to continue.'**
+  String get registrationErrorSessionNotSaved;
 }
 
 class _ClientAuthLocalizationsDelegate

@@ -5,14 +5,18 @@ import 'package:shared/shared.dart';
 /// What each cross-module route contract opens in the client app (BRQ-01
 /// R18, AC22).
 ///
-/// Both sign-in modes open the phone sign-in over the shell until Story
-/// 101.3 splits sign-in and registration. The registration entry replaces
-/// the sign-in flow; until 101.3 it is a placeholder (Story 101.2, D5).
+/// Both sign-in modes open the phone sign-in over the shell; it also
+/// replaces the registration when its token expired (Story 101.3, D6).
+/// The registration replaces the sign-in flow for an identity without an
+/// account (BRQ-01 S5).
 ClientRouteRegistry buildClientRouteRegistry(
   SignInRequest signInRequest,
   RegistrationRequest registrationRequest,
 ) => ClientRouteRegistry()
-  ..register<SignInRouteContract>((_) => signInRequest.request())
+  ..register<SignInRouteContract>((_) {
+    signInRequest.request();
+    registrationRequest.clear();
+  })
   ..register<RegistrationRouteContract>((_) {
     registrationRequest.request();
     signInRequest.clear();
