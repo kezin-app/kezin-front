@@ -35,6 +35,45 @@ void main() {
     );
   });
 
+  test('opens the auth deep link instead of bare sign-in', () {
+    final deepLink = AdminAuthWrapperRoute(
+      children: [AdminPasswordSetupRoute(token: 'token')],
+    );
+    const signedOut = SessionState(status: StateStatus.success());
+
+    expect(
+      adminRouteForSessionState(signedOut, authDeepLink: deepLink),
+      same(deepLink),
+    );
+    expect(
+      adminRouteForSessionState(
+        const SessionState(),
+        authDeepLink: deepLink,
+      ).routeName,
+      SplashRoute.name,
+    );
+    expect(
+      adminRouteForSessionState(
+        const SessionState(staff: _admin, status: StateStatus.success()),
+        authDeepLink: deepLink,
+      ).routeName,
+      MainNavigationRoute.name,
+    );
+  });
+
+  test('picks only an auth-area route as the auth deep link', () {
+    final deepLink = AdminAuthWrapperRoute(
+      children: [AdminPasswordSetupRoute(token: 'token')],
+    );
+
+    expect(adminAuthDeepLink(null), isNull);
+    expect(adminAuthDeepLink(const [MainNavigationRoute()]), isNull);
+    expect(
+      adminAuthDeepLink([const MainNavigationRoute(), deepLink]),
+      same(deepLink),
+    );
+  });
+
   test('opens the main shell for a signed-in admin', () {
     expect(
       adminRouteForSessionState(

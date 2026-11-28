@@ -9,6 +9,18 @@ import 'dart:async' as _i687;
 import 'package:admin_api/admin_api.dart' as _i35;
 import 'package:admin_auth/src/common/data/stores/staff_session_store.dart'
     as _i76;
+import 'package:admin_auth/src/features/password_setup/data/datasources/fake_password_setup_remote_data_source.dart'
+    as _i262;
+import 'package:admin_auth/src/features/password_setup/data/datasources/password_setup_remote_data_source.dart'
+    as _i292;
+import 'package:admin_auth/src/features/password_setup/data/repositories/password_setup_repository_impl.dart'
+    as _i823;
+import 'package:admin_auth/src/features/password_setup/domain/repositories/password_setup_repository.dart'
+    as _i204;
+import 'package:admin_auth/src/features/password_setup/domain/usecases/set_up_password_use_case.dart'
+    as _i533;
+import 'package:admin_auth/src/features/password_setup/presentation/blocs/password_setup/password_setup_bloc.dart'
+    as _i510;
 import 'package:admin_auth/src/features/session/data/repositories/session_repository_impl.dart'
     as _i496;
 import 'package:admin_auth/src/features/session/domain/repositories/session_repository.dart'
@@ -43,8 +55,19 @@ class AdminAuthPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i76.StaffSessionStore>(
       () => _i76.StaffSessionStore(gh<_i35.StaffAccessTokenStore>()),
     );
+    gh.singleton<_i292.PasswordSetupRemoteDataSource>(
+      () => _i262.FakePasswordSetupRemoteDataSource(),
+    );
+    gh.lazySingleton<_i204.PasswordSetupRepository>(
+      () => _i823.PasswordSetupRepositoryImpl(
+        gh<_i292.PasswordSetupRemoteDataSource>(),
+      ),
+    );
     gh.singleton<_i160.SessionRepository>(
       () => _i496.SessionRepositoryImpl(gh<_i76.StaffSessionStore>()),
+    );
+    gh.lazySingleton<_i533.SetUpPasswordUseCase>(
+      () => _i533.SetUpPasswordUseCase(gh<_i204.PasswordSetupRepository>()),
     );
     gh.lazySingleton<_i208.GetCurrentSessionUseCase>(
       () => _i208.GetCurrentSessionUseCase(gh<_i160.SessionRepository>()),
@@ -56,6 +79,15 @@ class AdminAuthPackageModule extends _i526.MicroPackageModule {
       () => _i1014.SessionBloc(
         gh<_i208.GetCurrentSessionUseCase>(),
         gh<_i928.SignOutUseCase>(),
+      ),
+    );
+    gh.factoryParam<_i510.PasswordSetupBloc, String?, dynamic>(
+      (
+        token,
+        _,
+      ) => _i510.PasswordSetupBloc(
+        gh<_i533.SetUpPasswordUseCase>(),
+        token,
       ),
     );
     gh.lazySingleton<_i308.SignInRepository>(

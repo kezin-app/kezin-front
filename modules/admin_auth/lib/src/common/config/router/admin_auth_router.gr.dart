@@ -27,6 +27,61 @@ class AdminAuthWrapperRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [AdminPasswordSetupScreen]
+class AdminPasswordSetupRoute
+    extends PageRouteInfo<AdminPasswordSetupRouteArgs> {
+  AdminPasswordSetupRoute({
+    String? token,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         AdminPasswordSetupRoute.name,
+         args: AdminPasswordSetupRouteArgs(token: token, key: key),
+         rawQueryParams: {'token': token},
+         initialChildren: children,
+       );
+
+  static const String name = 'AdminPasswordSetupRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final queryParams = data.queryParams;
+      final args = data.argsAs<AdminPasswordSetupRouteArgs>(
+        orElse: () =>
+            AdminPasswordSetupRouteArgs(token: queryParams.optString('token')),
+      );
+      return WrappedRoute(
+        child: AdminPasswordSetupScreen(token: args.token, key: args.key),
+      );
+    },
+  );
+}
+
+class AdminPasswordSetupRouteArgs {
+  const AdminPasswordSetupRouteArgs({this.token, this.key});
+
+  final String? token;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'AdminPasswordSetupRouteArgs{token: $token, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AdminPasswordSetupRouteArgs) return false;
+    return token == other.token && key == other.key;
+  }
+
+  @override
+  int get hashCode => token.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [AdminSignInScreen]
 class AdminSignInRoute extends PageRouteInfo<void> {
   const AdminSignInRoute({List<PageRouteInfo>? children})

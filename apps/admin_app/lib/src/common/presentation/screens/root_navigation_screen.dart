@@ -11,6 +11,9 @@ import 'package:shared/shared.dart';
 /// The root of the admin content. It starts the session check when it is
 /// first built; the desktop gate builds it only once the window has been
 /// wide, so a narrow window never sends the request.
+///
+/// An auth-area deep link (such as the password setup link) is kept while
+/// nobody is signed in, and dropped once a staff member is.
 @RoutePage()
 class RootNavigationScreen extends StatefulWidget {
   const RootNavigationScreen({super.key});
@@ -20,6 +23,42 @@ class RootNavigationScreen extends StatefulWidget {
 }
 
 class _RootNavigationScreenState extends State<RootNavigationScreen> {
+  bool _deepLinkRead = false;
+  PageRouteInfo<dynamic>? _authDeepLink;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_deepLinkRead) return;
+    _deepLinkRead = true;
+    // The declarative router below never reads the routes the app was
+    // opened with; they wait here as this route's pending children.
+    _authDeepLink = adminAuthDeepLink([
+      for (final match in context.routeData.pendingChildren)
+        match.toPageRouteInfo(),
+    ]);
+  }
+
+  bool _deepLinkShown = false;
+
+  /// The deep link opens the auth area once: when the session leaves the
+  /// signed-out state after it was shown (a sign-in, a re-check), it is
+  /// dropped, so a used setup link never comes back.
+  List<PageRouteInfo<dynamic>> _routes(SessionState state) {
+    final signedOut = state.staff == null && state.status.isSuccess;
+    if (!signedOut && (_deepLinkShown || state.staff != null)) {
+      _authDeepLink = null;
+    }
+    final route = adminRouteForSessionState(
+      state,
+      authDeepLink: _authDeepLink,
+    );
+    if (_authDeepLink != null && identical(route, _authDeepLink)) {
+      _deepLinkShown = true;
+    }
+    return [route];
+  }
+
   @override
   void initState() {
     super.initState();
@@ -32,7 +71,7 @@ class _RootNavigationScreenState extends State<RootNavigationScreen> {
       children: [
         Positioned.fill(
           child: AutoRouter.declarative(
-            routes: (_) => [adminRouteForSessionState(state)],
+            routes: (_) => _routes(state),
           ),
         ),
         if (state.staff == null)

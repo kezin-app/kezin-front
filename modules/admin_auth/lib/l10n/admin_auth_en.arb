@@ -11,6 +11,21 @@
   "authErrorAccountSuspended": "This account is suspended.",
   "authErrorRateLimited": "Too many sign-in attempts. Wait a minute and try again.",
   "authErrorGeneric": "Could not sign in. Try again.",
+  "passwordSetupTitle": "Set your password",
+  "passwordSetupDescription": "You will sign in to the admin with your email and this password.",
+  "passwordSetupPasswordLabel": "New password",
+  "passwordSetupPasswordHelper": "At least 12 characters.",
+  "passwordSetupConfirmationLabel": "Repeat the password",
+  "passwordSetupSubmit": "Set password",
+  "passwordSetupErrorTooShort": "Use at least 12 characters.",
+  "passwordSetupErrorTooLong": "The password is too long. Use fewer characters.",
+  "passwordSetupErrorMismatch": "The passwords do not match.",
+  "passwordSetupErrorTooWeak": "This password is too easy to guess. Choose another one.",
+  "passwordSetupErrorGeneric": "Could not set the password. Try again.",
+  "passwordSetupLinkInvalidTitle": "This link no longer works",
+  "passwordSetupLinkInvalidDescription": "The setup link has already been used or is older than 72 hours. Ask the Admin for a new link.",
+  "passwordSetupGoToSignIn": "Go to sign-in",
+  "passwordSetupSuccess": "Password set. Sign in with your email and the new password.",
   "@authErrorCredentialsInvalid": {
     "description": "Sign-in error for a wrong email or a wrong password; it must not say which one was wrong."
   },
@@ -28,5 +43,17 @@
   },
   "@authErrorGeneric": {
     "description": "Sign-in error for an unknown error code."
+  },
+  "@passwordSetupErrorTooLong": {
+    "description": "Password setup error for a password over 72 bytes UTF-8 (bcrypt limit)."
+  },
+  "@passwordSetupErrorTooWeak": {
+    "description": "Password setup error PASSWORD_TOO_WEAK from the server."
+  },
+  "@passwordSetupLinkInvalidDescription": {
+    "description": "Full-screen state for a used, expired (72 h) or malformed setup link; the Admin issues a new one."
+  },
+  "@passwordSetupSuccess": {
+    "description": "Snackbar on the sign-in screen after the first password is set."
   }
 }

@@ -49,4 +49,55 @@ class AdminAuthLocalizationsRu extends AdminAuthLocalizations {
 
   @override
   String get authErrorGeneric => 'Не удалось войти. Попробуйте ещё раз.';
+
+  @override
+  String get passwordSetupTitle => 'Задайте пароль';
+
+  @override
+  String get passwordSetupDescription =>
+      'Вы будете входить в панель администратора по электронной почте и этому паролю.';
+
+  @override
+  String get passwordSetupPasswordLabel => 'Новый пароль';
+
+  @override
+  String get passwordSetupPasswordHelper => 'Не менее 12 символов.';
+
+  @override
+  String get passwordSetupConfirmationLabel => 'Повторите пароль';
+
+  @override
+  String get passwordSetupSubmit => 'Задать пароль';
+
+  @override
+  String get passwordSetupErrorTooShort => 'Используйте не менее 12 символов.';
+
+  @override
+  String get passwordSetupErrorTooLong =>
+      'Пароль слишком длинный. Используйте меньше символов.';
+
+  @override
+  String get passwordSetupErrorMismatch => 'Пароли не совпадают.';
+
+  @override
+  String get passwordSetupErrorTooWeak =>
+      'Этот пароль легко подобрать. Выберите другой.';
+
+  @override
+  String get passwordSetupErrorGeneric =>
+      'Не удалось задать пароль. Попробуйте ещё раз.';
+
+  @override
+  String get passwordSetupLinkInvalidTitle => 'Ссылка больше не действует';
+
+  @override
+  String get passwordSetupLinkInvalidDescription =>
+      'Ссылка для создания пароля уже использована или старше 72 часов. Попросите администратора прислать новую ссылку.';
+
+  @override
+  String get passwordSetupGoToSignIn => 'Перейти ко входу';
+
+  @override
+  String get passwordSetupSuccess =>
+      'Пароль задан. Войдите с электронной почтой и новым паролем.';
 }
