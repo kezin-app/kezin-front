@@ -8,44 +8,94 @@ import 'package:admin_auth/admin_auth.dart';
 import 'package:admin_moderation/admin_moderation.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/widgets.dart';
+import 'package:shared/admin_navigation.dart';
 
 part 'admin_app_router.gr.dart';
 
 @AutoRouterConfig(replaceInRouteName: 'Screen,Route')
 class AdminAppRouter extends RootStackRouter {
+  /// The sections whose module is built. Each is one tab of the shell with
+  /// its own router, so the screens opened in a section stay open while the
+  /// user is in another one. A module that is built adds its section host
+  /// route here and its routes to [routes].
+  static final List<PageRouteInfo> sectionTabs = [
+    PageRouteInfo(adminModerationShellRoute.name),
+  ];
+
+  /// The tabs of the shell: the home, the built sections and, last, the
+  /// catch-all for the sections not built yet and for an address that
+  /// matches no section (it is built only once such an address is open).
+  static List<PageRouteInfo> get shellTabs => [
+    const AdminHomeRoute(),
+    ...sectionTabs,
+    AdminSectionRoute(section: ''),
+  ];
+
+  /// The section a tab of the shell shows, null on the home and for an
+  /// address that matches no section.
+  static AdminSection? sectionOfTab(RouteData<dynamic> tab) =>
+      AdminSection.fromSegment(
+        tab.name == AdminSectionRoute.name
+            ? tab.params.optString('section')
+            : tab.path,
+      );
+
+  /// The index of the tab with the own router of [section], null for a
+  /// section whose module is not built.
+  static int? tabIndexOf(TabsRouter tabs, AdminSection section) {
+    final index = tabs.stack.indexWhere(
+      (page) =>
+          page.routeData.name != AdminSectionRoute.name &&
+          page.routeData.path == section.segment,
+    );
+    return index < 0 ? null : index;
+  }
+
   /// Opens the absolute [path] of a screen of the shell (`/home/…`) inside
   /// the shell that is already mounted, so only its content changes and the
-  /// sidebar stays. The screens are pushed on the shell's own stack, so Back
-  /// returns to the queue or to the case the user came from.
+  /// sidebar stays. The screens are pushed on the stack of their section, so
+  /// Back returns to the queue or to the case the user came from, and the
+  /// section's tab is shown.
   ///
   /// Pushing the path on this router would push a whole new root page, a
   /// second shell with its own sidebar over the first; navigating it would
   /// replace a screen of the same kind (a case by another case) and keep its
-  /// state.
-  /// Without a mounted shell (nothing signed in yet) the path is navigated.
+  /// state. Without a mounted shell, or a section that has not been opened
+  /// yet (it has no router), the path is navigated.
   Future<void> openInShell(String path) {
-    final shell = innerRouterOf<StackRouter>(
+    final tabs = innerRouterOf<StackRouter>(
       RootNavigationRoute.name,
-    )?.innerRouterOf<StackRouter>(MainNavigationRoute.name);
-    final screens = _shellMatches(matcher.match(path));
-    if (shell == null || screens == null || screens.isEmpty) {
+    )?.innerRouterOf<TabsRouter>(MainNavigationRoute.name);
+    final section = _sectionMatch(matcher.match(path));
+    final index = tabs == null || section == null
+        ? -1
+        : tabs.stack.indexWhere(
+            (page) =>
+                page.routeData.name == section.name &&
+                page.routeData.path == section.path,
+          );
+    final stack = index < 0 ? null : tabs?.stackRouterOfIndex(index);
+    final screens = section?.children;
+    if (tabs == null || stack == null || screens == null || screens.isEmpty) {
       return navigatePath(path);
     }
-    return shell.pushAll([...screens.map(PageRouteInfo.fromMatch)]);
+    tabs.setActiveIndex(index);
+    return stack.pushAll([...screens.map(PageRouteInfo.fromMatch)]);
   }
 
-  /// The matches below the shell's own in [matches] (those of an address),
-  /// or null when the address is not a screen of the shell.
-  List<RouteMatch<dynamic>>? _shellMatches(List<RouteMatch<dynamic>>? matches) {
+  /// The match of the section in [matches] (those of an address), the one
+  /// below the shell's own, or null when the address is not in the shell.
+  RouteMatch<dynamic>? _sectionMatch(List<RouteMatch<dynamic>>? matches) {
     var level = matches;
-    while (level != null) {
+    while (level != null && level.isNotEmpty) {
       for (final match in level) {
-        if (match.name == MainNavigationRoute.name) return match.children;
+        if (match.name == MainNavigationRoute.name) {
+          return match.children?.firstOrNull;
+        }
       }
       level = level
           .expand((match) => match.children ?? const <RouteMatch<dynamic>>[])
           .toList();
-      if (level.isEmpty) return null;
     }
     return null;
   }
