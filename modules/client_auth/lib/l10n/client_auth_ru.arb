@@ -81,7 +81,6 @@
   "registrationErrorRateLimitedOn": "Слишком много попыток. Повторите {date} в {time}.",
   "registrationErrorSessionNotSaved": "Аккаунт создан. Войдите, чтобы продолжить.",
   "authOr": "или",
-  "authProviderSigningIn": "Выполняется вход",
   "authProviderCancelled": "Вход через {provider, select, apple{Apple} google{Google} other{этот сервис}} отменён. Можно войти по номеру телефона.",
   "authProviderFailed": "Не удалось войти через {provider, select, apple{Apple} google{Google} other{этот сервис}}. Попробуйте ещё раз или войдите по номеру телефона.",
   "authProviderUnavailable": "Вход через {provider, select, apple{Apple} google{Google} other{этот сервис}} сейчас недоступен. Войдите по номеру телефона.",

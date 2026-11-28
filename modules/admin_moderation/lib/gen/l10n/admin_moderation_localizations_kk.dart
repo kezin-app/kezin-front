@@ -1394,4 +1394,138 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
   @override
   String get caseReplySentByEmailNoAddress =>
       'Жауап электрондық пошта арқылы жіберілді.';
+
+  @override
+  String get caseEventReviewTitle => 'Жарияланғанға дейінгі модерация';
+
+  @override
+  String get caseEventReviewPostTitle => 'Жарияланғаннан кейінгі модерация';
+
+  @override
+  String get caseEventReviewLoading =>
+      'Іс-шара модерациясының деректері жүктелуде';
+
+  @override
+  String get caseEventReviewErrorTitle =>
+      'Іс-шара модерациясының деректерін жүктеу мүмкін болмады';
+
+  @override
+  String get caseEventReviewErrorDescription =>
+      'Іс-шара бойынша себептер мен мерзімдер көрсетілмеген. Қайталап көріңіз.';
+
+  @override
+  String get caseEventReviewForbidden =>
+      'Іс-шара модерациясы сіздің рөліңізге қолжетімді емес.';
+
+  @override
+  String get caseEventReviewFactState => 'Іс-шара күйі';
+
+  @override
+  String get caseEventReviewFactReasons => 'Модерация себептері';
+
+  @override
+  String get caseEventReviewFactRequested => 'Модерацияға жіберілді';
+
+  @override
+  String get caseEventReviewFactTarget => 'Шешімнің мақсатты уақыты';
+
+  @override
+  String get caseEventReviewFactMaximum => 'Шешімнің шекті уақыты';
+
+  @override
+  String get caseEventStateDraft => 'Жоба';
+
+  @override
+  String get caseEventStateUnderReview => 'Модерацияда';
+
+  @override
+  String get caseEventStatePublished => 'Жарияланды';
+
+  @override
+  String get caseEventStateHidden => 'Жасырылды';
+
+  @override
+  String get caseEventStateCancelled => 'Бас тартылды';
+
+  @override
+  String get caseEventStateCompleted => 'Аяқталды';
+
+  @override
+  String get caseEventReasonPilot => 'Жария іс-шараның пилоттық модерациясы';
+
+  @override
+  String get caseEventReasonTwoPerson => 'Екі адамға арналған жария іс-шара';
+
+  @override
+  String get caseEventReasonGenderRestricted => 'Жынысы бойынша шектеу';
+
+  @override
+  String get caseEventReasonStopWordAmbiguous =>
+      'Тыйым салынған сөзбен түсініксіз сәйкестік';
+
+  @override
+  String get caseEventReasonStopWordAutoHidden =>
+      'Тыйым салынған сөзге сәйкестіктен кейін жасырылды';
+
+  @override
+  String get caseEventReviewAlwaysTitle => 'Әрдайым модерацияда';
+
+  @override
+  String get caseEventReviewAlwaysMessage =>
+      'Екі адамға арналған жария іс-шаралар, жынысы бойынша шектеуі бар іс-шаралар және тыйым салынған сөздермен түсініксіз сәйкестіктер 24 сағаттан кейін де, тәжірибелі ұйымдастырушыларда да модерацияда қалады.';
+
+  @override
+  String get caseEventReviewFlaggedTitle =>
+      'Автоматты түрде мақұлданды, жарияланғаннан кейінгі модерацияға белгіленді';
+
+  @override
+  String get caseEventReviewFlaggedMessage =>
+      'Шешім уақытында қабылданбады, іс-шара жарияланды. Бұл модерацияны жабу үшін оны жарияланған күйде қалдырыңыз немесе «Қабылданған шаралар» бөлімінде шара қолданыңыз.';
+
+  @override
+  String get caseEventReviewPublishedTitle => 'Осы уақытта жарияланды';
+
+  @override
+  String get caseEventReviewPublishedMessage =>
+      'Іс-шара енді шешімді күтпейді. Оны жарияланғаннан кейін қараңыз: «Қабылданған шаралар» бөлімінде шара қолданыңыз.';
+
+  @override
+  String get caseEventReviewApprove => 'Іс-шараны мақұлдау';
+
+  @override
+  String get caseEventReviewDecline => 'Іс-шарадан бас тарту';
+
+  @override
+  String get caseEventReviewKeep => 'Жарияланған күйде қалдыру';
+
+  @override
+  String get caseEventReviewApproveTitle => 'Іс-шараны мақұлдау';
+
+  @override
+  String get caseEventReviewApproveDescription =>
+      'Іс-шара жарияланады, ұйымдастырушыға хабарлама жіберіледі. Ереже мен себеп міндетті емес.';
+
+  @override
+  String get caseEventReviewApproveSubmit => 'Іс-шараны мақұлдау';
+
+  @override
+  String get caseEventReviewDeclineTitle => 'Іс-шарадан бас тарту';
+
+  @override
+  String get caseEventReviewDeclineDescription =>
+      'Іс-шара жобаға оралады, ұйымдастырушыға хабарлама жіберіледі. Ереже мен себеп міндетті.';
+
+  @override
+  String get caseEventReviewDeclineSubmit => 'Іс-шарадан бас тарту';
+
+  @override
+  String get caseEventReviewKeepTitle =>
+      'Жарияланғаннан кейінгі модерацияны жабу';
+
+  @override
+  String get caseEventReviewKeepDescription =>
+      'Іс-шара жарияланған күйде қалады, шара қолданылмайды. Ереже мен себеп міндетті емес.';
+
+  @override
+  String get caseEventReviewKeepSubmit => 'Жарияланған күйде қалдыру';
 }

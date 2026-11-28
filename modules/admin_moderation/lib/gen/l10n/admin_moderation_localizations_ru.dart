@@ -1427,4 +1427,136 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
   @override
   String get caseReplySentByEmailNoAddress =>
       'Ответ отправлен по электронной почте.';
+
+  @override
+  String get caseEventReviewTitle => 'Модерация перед публикацией';
+
+  @override
+  String get caseEventReviewPostTitle => 'Модерация после публикации';
+
+  @override
+  String get caseEventReviewLoading => 'Загружаем данные модерации события';
+
+  @override
+  String get caseEventReviewErrorTitle =>
+      'Не удалось загрузить данные модерации события';
+
+  @override
+  String get caseEventReviewErrorDescription =>
+      'Причины и сроки по событию не показаны. Попробуйте ещё раз.';
+
+  @override
+  String get caseEventReviewForbidden =>
+      'Модерация события недоступна для вашей роли.';
+
+  @override
+  String get caseEventReviewFactState => 'Состояние события';
+
+  @override
+  String get caseEventReviewFactReasons => 'Причины модерации';
+
+  @override
+  String get caseEventReviewFactRequested => 'Отправлено на модерацию';
+
+  @override
+  String get caseEventReviewFactTarget => 'Целевое время решения';
+
+  @override
+  String get caseEventReviewFactMaximum => 'Предельное время решения';
+
+  @override
+  String get caseEventStateDraft => 'Черновик';
+
+  @override
+  String get caseEventStateUnderReview => 'На модерации';
+
+  @override
+  String get caseEventStatePublished => 'Опубликовано';
+
+  @override
+  String get caseEventStateHidden => 'Скрыто';
+
+  @override
+  String get caseEventStateCancelled => 'Отменено';
+
+  @override
+  String get caseEventStateCompleted => 'Завершено';
+
+  @override
+  String get caseEventReasonPilot => 'Пилотная модерация публичного события';
+
+  @override
+  String get caseEventReasonTwoPerson => 'Публичное событие на двоих';
+
+  @override
+  String get caseEventReasonGenderRestricted => 'Ограничение по полу';
+
+  @override
+  String get caseEventReasonStopWordAmbiguous =>
+      'Неоднозначное совпадение со стоп-словом';
+
+  @override
+  String get caseEventReasonStopWordAutoHidden =>
+      'Скрыто после совпадения со стоп-словом';
+
+  @override
+  String get caseEventReviewAlwaysTitle => 'Всегда на модерации';
+
+  @override
+  String get caseEventReviewAlwaysMessage =>
+      'Публичные события на двоих, события с ограничением по полу и неоднозначные совпадения со стоп-словами остаются на модерации и через 24 часа, в том числе у опытных организаторов.';
+
+  @override
+  String get caseEventReviewFlaggedTitle =>
+      'Одобрено автоматически, отмечено для модерации после публикации';
+
+  @override
+  String get caseEventReviewFlaggedMessage =>
+      'Решение не принято вовремя, событие опубликовано. Оставьте его опубликованным, чтобы закрыть эту модерацию, или примените меру в разделе «Принятые меры».';
+
+  @override
+  String get caseEventReviewPublishedTitle => 'Опубликовано за это время';
+
+  @override
+  String get caseEventReviewPublishedMessage =>
+      'Событие больше не ждёт решения. Проверьте его после публикации: примените меру в разделе «Принятые меры».';
+
+  @override
+  String get caseEventReviewApprove => 'Одобрить событие';
+
+  @override
+  String get caseEventReviewDecline => 'Отклонить событие';
+
+  @override
+  String get caseEventReviewKeep => 'Оставить опубликованным';
+
+  @override
+  String get caseEventReviewApproveTitle => 'Одобрить событие';
+
+  @override
+  String get caseEventReviewApproveDescription =>
+      'Событие будет опубликовано, организатор получит уведомление. Правило и причина необязательны.';
+
+  @override
+  String get caseEventReviewApproveSubmit => 'Одобрить событие';
+
+  @override
+  String get caseEventReviewDeclineTitle => 'Отклонить событие';
+
+  @override
+  String get caseEventReviewDeclineDescription =>
+      'Событие вернётся в черновики, организатор получит уведомление. Правило и причина обязательны.';
+
+  @override
+  String get caseEventReviewDeclineSubmit => 'Отклонить событие';
+
+  @override
+  String get caseEventReviewKeepTitle => 'Закрыть модерацию после публикации';
+
+  @override
+  String get caseEventReviewKeepDescription =>
+      'Событие остаётся опубликованным, меры не применяются. Правило и причина необязательны.';
+
+  @override
+  String get caseEventReviewKeepSubmit => 'Оставить опубликованным';
 }

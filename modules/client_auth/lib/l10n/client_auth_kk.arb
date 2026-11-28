@@ -81,7 +81,6 @@
   "registrationErrorRateLimitedOn": "Тым көп әрекет. {date}, сағат {time}-де қайталаңыз.",
   "registrationErrorSessionNotSaved": "Аккаунт ашылды. Жалғастыру үшін кіріңіз.",
   "authOr": "немесе",
-  "authProviderSigningIn": "Кіру орындалуда",
   "authProviderCancelled": "{provider, select, apple{Apple} google{Google} other{бұл қызмет}} арқылы кіру тоқтатылды. Телефон нөмірі арқылы кіруге болады.",
   "authProviderFailed": "{provider, select, apple{Apple} google{Google} other{бұл қызмет}} арқылы кіру мүмкін болмады. Қайталап көріңіз немесе телефон нөмірі арқылы кіріңіз.",
   "authProviderUnavailable": "{provider, select, apple{Apple} google{Google} other{бұл қызмет}} арқылы кіру қазір қолжетімсіз. Телефон нөмірі арқылы кіріңіз.",

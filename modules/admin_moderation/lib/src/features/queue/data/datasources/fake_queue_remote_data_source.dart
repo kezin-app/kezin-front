@@ -3,6 +3,7 @@ import 'package:admin_moderation/src/common/data/fakes/fake_admin_api_error.dart
 import 'package:admin_moderation/src/common/data/fakes/fake_case_assignments.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_case_replies.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_case_triage.dart';
+import 'package:admin_moderation/src/common/data/fakes/fake_event_reviews.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_report_seed.dart';
 import 'package:admin_moderation/src/features/queue/data/datasources/queue_remote_data_source.dart';
 import 'package:admin_moderation/src/features/queue/data/models/queue_remote_request.dart';
@@ -27,12 +28,14 @@ class FakeQueueRemoteDataSource implements QueueRemoteDataSource {
     FakeCaseAssignments assignments,
     FakeCaseTriage triage,
     FakeCaseReplies replies,
+    FakeEventReviews eventReviews,
   ) : this.withClock(
         DateTime.now,
         delay: const Duration(milliseconds: 300),
         assignments: assignments,
         triage: triage,
         replies: replies,
+        eventReviews: eventReviews,
       );
 
   @visibleForTesting
@@ -42,15 +45,18 @@ class FakeQueueRemoteDataSource implements QueueRemoteDataSource {
     FakeCaseAssignments? assignments,
     FakeCaseTriage? triage,
     FakeCaseReplies? replies,
+    FakeEventReviews? eventReviews,
   }) : _assignments = assignments ?? FakeCaseAssignments(),
        _triage = triage ?? FakeCaseTriage(),
-       _replies = replies ?? FakeCaseReplies();
+       _replies = replies ?? FakeCaseReplies(),
+       _eventReviews = eventReviews ?? FakeEventReviews();
 
   final DateTime Function() _now;
   final Duration delay;
   final FakeCaseAssignments _assignments;
   final FakeCaseTriage _triage;
   final FakeCaseReplies _replies;
+  final FakeEventReviews _eventReviews;
 
   static const _path = '/v1/admin/reports/queue';
   @override
@@ -93,12 +99,16 @@ class FakeQueueRemoteDataSource implements QueueRemoteDataSource {
     );
   }
 
-  /// Whether the item is no longer open: its case got a reply, or every
+  /// Whether the item is no longer open: its case got a reply or, for an
+  /// event review, a decision, or every
   /// member case of its group did (the queue lists open cases only). The
   /// member ids are the ones `FakeCaseRemoteDataSource` gives them.
   bool _answered(AdminReportQueueItem item) {
     final caseId = item.caseId;
-    if (caseId != null) return _replies.of(caseId) != null;
+    if (caseId != null) {
+      return _replies.of(caseId) != null ||
+          _eventReviews.isDecided(FakeEventReviews.eventIdOf(caseId));
+    }
     final groupId = item.caseGroupId;
     if (groupId == null) return false;
     return item.reportsCount > 0 &&

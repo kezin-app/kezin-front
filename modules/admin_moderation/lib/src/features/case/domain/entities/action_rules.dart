@@ -8,6 +8,7 @@ enum ActionFieldError {
   reasonMissing,
   restrictionKindMissing,
   durationInvalid,
+  reviewRoundMissing,
 }
 
 /// An inclusive number of days.
@@ -46,6 +47,12 @@ abstract final class ActionRules {
   static bool needsRuleAndReason(CaseActionType type) =>
       type != CaseActionType.approveEvent && type != CaseActionType.restore;
 
+  /// An approval or a decline of an event under review: it carries the
+  /// review round of the case (BRQ-04 S4).
+  static bool isEventDecision(CaseActionType type) =>
+      type == CaseActionType.approveEvent ||
+      type == CaseActionType.declineEvent;
+
   /// The days a [type] takes, or null when it takes none.
   static ActionDurationRange? durationOf(CaseActionType type) => switch (type) {
     CaseActionType.restrict => restrictDuration,
@@ -71,6 +78,9 @@ abstract final class ActionRules {
     if (request.type == CaseActionType.restrict &&
         request.restrictionKind == null) {
       errors.add(ActionFieldError.restrictionKindMissing);
+    }
+    if (isEventDecision(request.type) && request.reviewRound == null) {
+      errors.add(ActionFieldError.reviewRoundMissing);
     }
     final range = durationOverride ?? durationOf(request.type);
     if (range != null) {

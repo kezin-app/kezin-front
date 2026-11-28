@@ -94,6 +94,12 @@ void main() {
   testWidgets('an invitation file row opens its member cases', (tester) async {
     await openQueue(tester, StaffRole.admin);
 
+    // The file is due later than the event reviews of the seed, so it is
+    // on the second page.
+    await tester.tap(
+      find.bySemanticsLabel(RegExp('Next', caseSensitive: false)).first,
+    );
+    await _wait(tester);
     await tester.tap(find.text('Invitations of Marat'));
     await _wait(tester);
 

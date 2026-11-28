@@ -25,6 +25,7 @@ final class ActionRequest extends Equatable {
     this.authorityOrderRef,
     this.expectedTargetState,
     this.liftReason,
+    this.reviewRound,
   });
 
   /// Null only for removal on an authority order without a case (A8).
@@ -60,6 +61,10 @@ final class ActionRequest extends Equatable {
   /// Only for a restore or a lifted decision.
   final ActionLiftReason? liftReason;
 
+  /// The review round of the `event_review` case; required for
+  /// `approve_event` and `decline_event`.
+  final int? reviewRound;
+
   @override
   List<Object?> get props => [
     caseId,
@@ -78,5 +83,6 @@ final class ActionRequest extends Equatable {
     authorityOrderRef,
     expectedTargetState,
     liftReason,
+    reviewRound,
   ];
 }
