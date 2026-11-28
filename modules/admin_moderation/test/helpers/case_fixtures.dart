@@ -141,8 +141,14 @@ CaseTargetSnapshot snapshotOf(
 OpenedCase openedCase(
   CaseDetail detail, {
   bool canAssign = true,
+  bool canTriage = true,
   List<ReportStaffRef> staff = const [],
-}) => OpenedCase(detail: detail, canAssign: canAssign, assignableStaff: staff);
+}) => OpenedCase(
+  detail: detail,
+  canAssign: canAssign,
+  canTriage: canTriage,
+  assignableStaff: staff,
+);
 
 CaseListItem caseListItem(
   String id, {

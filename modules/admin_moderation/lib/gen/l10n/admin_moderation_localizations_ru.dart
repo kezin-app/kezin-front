@@ -825,4 +825,97 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
   String caseGroupPagination(int page, int pages) {
     return 'Страница $page из $pages';
   }
+
+  @override
+  String get caseSectionTriage => 'Первичная оценка';
+
+  @override
+  String get caseTriageIntro =>
+      'Задайте серьёзность обращения. Сервер пересчитает целевой срок; юридический срок не меняется.';
+
+  @override
+  String caseTriageSuggested(String severity) {
+    return 'Рекомендуемая серьёзность: $severity';
+  }
+
+  @override
+  String caseTriageRepetition(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'За последние 12 месяцев: $count меры того же уровня.',
+      many: 'За последние 12 месяцев: $count мер того же уровня.',
+      few: 'За последние 12 месяцев: $count меры того же уровня.',
+      one: 'За последние 12 месяцев: $count мера того же уровня.',
+      zero: 'За последние 12 месяцев нет мер того же уровня.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get caseTriageRule =>
+      'Две меры одного уровня за 12 месяцев повышают следующее обращение на один уровень.';
+
+  @override
+  String get caseTriageGroupLabel => 'Серьёзность';
+
+  @override
+  String get caseTriageS1 => 'Временная мера немедленно';
+
+  @override
+  String get caseTriageS2 => 'Удаление контента или блокировка на 7–30 дней';
+
+  @override
+  String get caseTriageS3 => 'Предупреждение или исправление';
+
+  @override
+  String get caseTriageS4 => 'Автоматическое ограничение';
+
+  @override
+  String get caseTriageNoteLabel => 'Заметка (необязательно)';
+
+  @override
+  String get caseTriageNoteHelper => 'Видна только сотрудникам.';
+
+  @override
+  String get caseTriageSubmit => 'Задать серьёзность';
+
+  @override
+  String caseTriageSaved(String severity) {
+    return 'Серьёзность: $severity.';
+  }
+
+  @override
+  String get caseTriageErrorClosed =>
+      'Обращение закрыто, оценку задать нельзя.';
+
+  @override
+  String get caseTriageErrorForbidden =>
+      'Ваша роль не позволяет оценивать обращения.';
+
+  @override
+  String get caseTriageErrorNotFound => 'Обращение не найдено.';
+
+  @override
+  String get caseTriageError => 'Серьёзность не сохранена. Попробуйте ещё раз.';
+
+  @override
+  String get caseInterimBannerTitle => 'Нужна временная мера';
+
+  @override
+  String get caseInterimBannerMessage =>
+      'Для обращения S1 нужна временная мера: скрыть контент или приостановить аккаунт до проверки. Обращение остаётся отмеченным, пока мера не применена.';
+
+  @override
+  String get caseInterimDialogTitle => 'Нужна временная мера';
+
+  @override
+  String get caseInterimDialogDescription =>
+      'Для обращения S1 нужна временная мера немедленно: скрыть контент или приостановить аккаунт до проверки. Если применить её позже, обращение остаётся отмеченным, пока мера не применена.';
+
+  @override
+  String get caseInterimDialogUnavailable => 'Применить меру пока нельзя.';
+
+  @override
+  String get caseInterimDialogLater => 'Применить позже';
 }

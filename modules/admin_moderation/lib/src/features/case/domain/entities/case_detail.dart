@@ -230,6 +230,23 @@ final class CaseDetail extends Equatable {
   final CasePartyHistory? reporterHistory;
   final CasePartyHistory? targetOwnerHistory;
 
+  /// Whether the severity can still be set at triage: the case is received
+  /// or triaged (BRQ-13 S1 step 4).
+  bool get isTriageOpen =>
+      status == ReportCaseStatus.received || status == ReportCaseStatus.triaged;
+
+  /// Whether a triaged S1 case still lacks its interim measure (hide
+  /// content, suspend pending review): the case stays flagged until an
+  /// interim action exists (BRQ-13 S1 step 4). Read from the server's own
+  /// actions, so it survives a reload.
+  bool get isInterimMeasurePending =>
+      status == ReportCaseStatus.triaged &&
+      severity == ReportSeverity.s1 &&
+      !actions.any(
+        (action) =>
+            action.isInterim && action.status != CaseActionStatus.reverted,
+      );
+
   @override
   List<Object?> get props => [
     caseId,
@@ -269,6 +286,7 @@ final class OpenedCase extends Equatable {
   const OpenedCase({
     required this.detail,
     required this.canAssign,
+    this.canTriage = false,
     this.assignableStaff = const [],
   });
 
@@ -278,17 +296,22 @@ final class OpenedCase extends Equatable {
   /// authority.
   final bool canAssign;
 
+  /// Whether the signed-in role may set the severity at triage (moderator,
+  /// admin, super admin; false for Support, BRQ-13 4.2).
+  final bool canTriage;
+
   /// Staff the case can be assigned to besides the signed-in member.
   final List<ReportStaffRef> assignableStaff;
 
   OpenedCase withDetail(CaseDetail next) => OpenedCase(
     detail: next,
     canAssign: canAssign,
+    canTriage: canTriage,
     assignableStaff: assignableStaff,
   );
 
   @override
-  List<Object?> get props => [detail, canAssign, assignableStaff];
+  List<Object?> get props => [detail, canAssign, canTriage, assignableStaff];
 }
 
 /// Whom a case is assigned to.

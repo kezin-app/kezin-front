@@ -246,6 +246,15 @@ extension CaseSeverityMapper on api.AdminReportSeverity {
   };
 }
 
+extension CaseSeverityToApiMapper on ReportSeverity {
+  api.AdminReportSeverity toApi() => switch (this) {
+    ReportSeverity.s1 => api.AdminReportSeverity.s1,
+    ReportSeverity.s2 => api.AdminReportSeverity.s2,
+    ReportSeverity.s3 => api.AdminReportSeverity.s3,
+    ReportSeverity.s4 => api.AdminReportSeverity.s4,
+  };
+}
+
 extension CaseStatusMapper on api.AdminReportCaseStatus {
   ReportCaseStatus toEntity() => switch (this) {
     api.AdminReportCaseStatus.received => ReportCaseStatus.received,

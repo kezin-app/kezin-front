@@ -805,4 +805,95 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
   String caseGroupPagination(int page, int pages) {
     return 'Page $page of $pages';
   }
+
+  @override
+  String get caseSectionTriage => 'Triage';
+
+  @override
+  String get caseTriageIntro =>
+      'Set the severity of this case. The server recomputes the target deadline; the legal deadline does not change.';
+
+  @override
+  String caseTriageSuggested(String severity) {
+    return 'Suggested severity: $severity';
+  }
+
+  @override
+  String caseTriageRepetition(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count actions of the same level in the last 12 months.',
+      one: '$count action of the same level in the last 12 months.',
+      zero: 'No actions of the same level in the last 12 months.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get caseTriageRule =>
+      'Two actions of the same level within 12 months raise the next case one level.';
+
+  @override
+  String get caseTriageGroupLabel => 'Severity';
+
+  @override
+  String get caseTriageS1 => 'Interim measure at once';
+
+  @override
+  String get caseTriageS2 => 'Content removed or suspension for 7 to 30 days';
+
+  @override
+  String get caseTriageS3 => 'Warning or correction';
+
+  @override
+  String get caseTriageS4 => 'Automated restriction';
+
+  @override
+  String get caseTriageNoteLabel => 'Note (optional)';
+
+  @override
+  String get caseTriageNoteHelper => 'Visible to staff only.';
+
+  @override
+  String get caseTriageSubmit => 'Set severity';
+
+  @override
+  String caseTriageSaved(String severity) {
+    return 'Severity set to $severity.';
+  }
+
+  @override
+  String get caseTriageErrorClosed =>
+      'The case is closed and cannot be triaged.';
+
+  @override
+  String get caseTriageErrorForbidden => 'Your role cannot triage cases.';
+
+  @override
+  String get caseTriageErrorNotFound => 'Case not found.';
+
+  @override
+  String get caseTriageError => 'The severity was not saved. Try again.';
+
+  @override
+  String get caseInterimBannerTitle => 'Interim measure pending';
+
+  @override
+  String get caseInterimBannerMessage =>
+      'This S1 case needs an interim measure: hide the content or suspend pending review. It stays flagged until one is applied.';
+
+  @override
+  String get caseInterimDialogTitle => 'Interim measure required';
+
+  @override
+  String get caseInterimDialogDescription =>
+      'An S1 case needs an interim measure at once: hide the content or suspend pending review. If you apply it later, the case stays flagged until it is applied.';
+
+  @override
+  String get caseInterimDialogUnavailable =>
+      'Applying an action is not available yet.';
+
+  @override
+  String get caseInterimDialogLater => 'Apply later';
 }

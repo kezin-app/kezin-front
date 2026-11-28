@@ -796,4 +796,95 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
   String caseGroupPagination(int page, int pages) {
     return '$page-бет, барлығы $pages';
   }
+
+  @override
+  String get caseSectionTriage => 'Алғашқы бағалау';
+
+  @override
+  String get caseTriageIntro =>
+      'Өтініштің ауырлығын белгілеңіз. Сервер мақсатты мерзімді қайта есептейді; заңды мерзім өзгермейді.';
+
+  @override
+  String caseTriageSuggested(String severity) {
+    return 'Ұсынылған ауырлық: $severity';
+  }
+
+  @override
+  String caseTriageRepetition(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Соңғы 12 айда сол деңгейдегі $count шара.',
+      one: 'Соңғы 12 айда сол деңгейдегі $count шара.',
+      zero: 'Соңғы 12 айда сол деңгейдегі шара жоқ.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get caseTriageRule =>
+      '12 айдағы бір деңгейдегі екі шара келесі өтінішті бір деңгейге көтереді.';
+
+  @override
+  String get caseTriageGroupLabel => 'Ауырлық';
+
+  @override
+  String get caseTriageS1 => 'Уақытша шара дереу';
+
+  @override
+  String get caseTriageS2 => 'Мазмұнды жою немесе 7–30 күнге тоқтату';
+
+  @override
+  String get caseTriageS3 => 'Ескерту немесе түзету';
+
+  @override
+  String get caseTriageS4 => 'Автоматты шектеу';
+
+  @override
+  String get caseTriageNoteLabel => 'Ескертпе (міндетті емес)';
+
+  @override
+  String get caseTriageNoteHelper => 'Тек қызметкерлерге көрінеді.';
+
+  @override
+  String get caseTriageSubmit => 'Ауырлықты белгілеу';
+
+  @override
+  String caseTriageSaved(String severity) {
+    return 'Ауырлық: $severity.';
+  }
+
+  @override
+  String get caseTriageErrorClosed => 'Өтініш жабылған, бағалау мүмкін емес.';
+
+  @override
+  String get caseTriageErrorForbidden =>
+      'Рөліңіз өтініштерді бағалауға мүмкіндік бермейді.';
+
+  @override
+  String get caseTriageErrorNotFound => 'Өтініш табылмады.';
+
+  @override
+  String get caseTriageError => 'Ауырлық сақталмады. Қайталап көріңіз.';
+
+  @override
+  String get caseInterimBannerTitle => 'Уақытша шара қажет';
+
+  @override
+  String get caseInterimBannerMessage =>
+      'S1 өтініші үшін уақытша шара қажет: мазмұнды жасыру немесе тексеруге дейін тоқтата тұру. Шара қолданылғанша өтініш белгіленген болып қалады.';
+
+  @override
+  String get caseInterimDialogTitle => 'Уақытша шара қажет';
+
+  @override
+  String get caseInterimDialogDescription =>
+      'S1 өтініші үшін уақытша шара дереу қажет: мазмұнды жасыру немесе тексеруге дейін тоқтата тұру. Кейінірек қолдансаңыз, шара қолданылғанша өтініш белгіленген болып қалады.';
+
+  @override
+  String get caseInterimDialogUnavailable =>
+      'Шараны қолдану әзірге мүмкін емес.';
+
+  @override
+  String get caseInterimDialogLater => 'Кейін қолдану';
 }

@@ -26,4 +26,14 @@ extension CaseFailureTextX on Failure {
       _ => l10n.caseAssignError,
     };
   }
+
+  /// The message of a failed triage.
+  String triageMessage(AdminModerationLocalizations l10n) {
+    if (isForbidden) return l10n.caseTriageErrorForbidden;
+    return switch (caseErrorCode) {
+      'ADMIN_REPORT_CASE_CLOSED' => l10n.caseTriageErrorClosed,
+      'REPORT_CASE_NOT_FOUND' => l10n.caseTriageErrorNotFound,
+      _ => l10n.caseTriageError,
+    };
+  }
 }

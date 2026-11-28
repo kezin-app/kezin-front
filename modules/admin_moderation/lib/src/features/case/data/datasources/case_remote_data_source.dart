@@ -13,6 +13,12 @@ abstract class CaseRemoteDataSource {
     required String caseId,
     required String? assigneeStaffId,
   });
+
+  Future<AdminReportCaseResponse> triageCase({
+    required String caseId,
+    required AdminReportSeverity severity,
+    required String? note,
+  });
 }
 
 /// The data source on the generated `/v1/admin` client. Not registered
@@ -46,5 +52,15 @@ class CaseRemoteDataSourceImpl implements CaseRemoteDataSource {
   }) => _api.adminReports.adminReportsAssignCase(
     caseId: caseId,
     body: AdminReportAssignRequest(assigneeStaffId: assigneeStaffId),
+  );
+
+  @override
+  Future<AdminReportCaseResponse> triageCase({
+    required String caseId,
+    required AdminReportSeverity severity,
+    required String? note,
+  }) => _api.adminReports.adminReportsTriageCase(
+    caseId: caseId,
+    body: AdminReportTriageRequest(severity: severity, note: note),
   );
 }

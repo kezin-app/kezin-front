@@ -2,6 +2,7 @@ import 'package:admin_api/admin_api.dart' show AdminApiFailure;
 import 'package:admin_moderation/admin_moderation.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_case_kind.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_case_status.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_severity.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_staff_ref.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_target_type.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_detail.dart';
@@ -12,9 +13,11 @@ import 'package:admin_moderation/src/features/case/domain/entities/case_target.d
 import 'package:admin_moderation/src/features/case/domain/usecases/assign_case_use_case.dart';
 import 'package:admin_moderation/src/features/case/domain/usecases/get_case_use_case.dart';
 import 'package:admin_moderation/src/features/case/domain/usecases/list_cases_use_case.dart';
+import 'package:admin_moderation/src/features/case/domain/usecases/triage_case_use_case.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case/case_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_assignment/case_assignment_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_list/case_list_bloc.dart';
+import 'package:admin_moderation/src/features/case/presentation/blocs/case_triage/case_triage_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_view.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
@@ -36,6 +39,11 @@ class _MockAssign extends Mock implements AssignCaseUseCase {}
 
 class _MockList extends Mock implements ListCasesUseCase {}
 
+class _MockTriage extends Mock implements TriageCaseUseCase {}
+
+Finder _radio(String code) =>
+    find.widgetWithText(KezinRadio<ReportSeverity>, code);
+
 Future<void> _settle(WidgetTester tester) async {
   for (var i = 0; i < 8; i++) {
     await tester.pump(const Duration(milliseconds: 100));
@@ -46,6 +54,7 @@ void main() {
   late _MockGet getCase;
   late _MockAssign assign;
   late _MockList listCases;
+  late _MockTriage triage;
   late AdminRouteRegistry registry;
 
   setUpAll(() {
@@ -56,12 +65,16 @@ void main() {
     registerFallbackValue(
       const ListCasesParams(query: CaseListQuery.group('x')),
     );
+    registerFallbackValue(
+      const TriageCaseParams(caseId: 'x', severity: ReportSeverity.s1),
+    );
   });
 
   setUp(() async {
     getCase = _MockGet();
     assign = _MockAssign();
     listCases = _MockList();
+    triage = _MockTriage();
     registry = AdminRouteRegistry();
     when(() => listCases(any())).thenAnswer(
       (_) async => Right(caseListPage(const [])),
@@ -86,6 +99,8 @@ void main() {
     addTearDown(bloc.close);
     final assignment = CaseAssignmentBloc(assign);
     addTearDown(assignment.close);
+    final triageBloc = CaseTriageBloc(triage);
+    addTearDown(triageBloc.close);
     await tester.pumpWidget(
       RepositoryProvider.value(
         value: registry,
@@ -104,6 +119,7 @@ void main() {
               providers: [
                 BlocProvider.value(value: bloc),
                 BlocProvider.value(value: assignment),
+                BlocProvider.value(value: triageBloc),
               ],
               child: const CaseView(),
             ),
@@ -140,7 +156,8 @@ void main() {
       expect(find.text('Evidence'), findsOneWidget);
       // The advisory severity of the repetition rule differs from S2.
       expect(find.text('Suggested severity'), findsOneWidget);
-      expect(find.text('S1'), findsOneWidget);
+      // The fact "S1" and the radio of the triage choice.
+      expect(find.text('S1'), findsNWidgets(2));
       verify(() => getCase(const GetCaseParams('case-1'))).called(1);
     });
 
@@ -699,6 +716,240 @@ void main() {
       expect(find.text('Unassign'), findsNothing);
       // The assignee is still shown as a fact.
       expect(find.text('Moderator'), findsWidgets);
+    });
+  });
+
+  group('triage', () {
+    testWidgets('shows the suggestion and the repetition count (R5)', (
+      tester,
+    ) async {
+      answer(Right(openedCase(caseDetail())));
+      await pump(tester);
+
+      expect(find.text('Triage'), findsOneWidget);
+      expect(find.text('Suggested severity: S1'), findsOneWidget);
+      expect(
+        find.text('1 action of the same level in the last 12 months.'),
+        findsOneWidget,
+      );
+      expect(
+        find.text(
+          'Two actions of the same level within 12 months raise the next case '
+          'one level.',
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('offers S1 to S4 and sends the choice with the note', (
+      tester,
+    ) async {
+      when(() => triage(any())).thenAnswer(
+        (_) async => Right(
+          caseDetail(
+            status: ReportCaseStatus.triaged,
+            severity: ReportSeverity.s3,
+          ),
+        ),
+      );
+      answer(Right(openedCase(caseDetail())));
+      await pump(tester);
+      for (final code in ['S1', 'S2', 'S3', 'S4']) {
+        expect(_radio(code), findsOneWidget);
+      }
+      // Nothing is chosen on a received case: the button waits.
+      expect(
+        tester
+            .widget<KezinButton>(
+              find.widgetWithText(KezinButton, 'Set severity'),
+            )
+            .onPressed,
+        isNull,
+      );
+
+      await tester.tap(_radio('S3'));
+      await tester.pump();
+      await tester.enterText(find.byType(EditableText).last, '  repeat  ');
+      await tester.tap(find.text('Set severity'));
+      await _settle(tester);
+
+      verify(
+        () => triage(
+          const TriageCaseParams(
+            caseId: 'case-1',
+            severity: ReportSeverity.s3,
+            note: '  repeat  ',
+          ),
+        ),
+      ).called(1);
+      expect(find.text('Severity set to S3.'), findsOneWidget);
+      // The case now shows the server's answer; no dialog for S3.
+      expect(find.text('Interim measure required'), findsNothing);
+    });
+
+    testWidgets('S1 opens the interim measure dialog, "Apply later" flags it', (
+      tester,
+    ) async {
+      when(() => triage(any())).thenAnswer(
+        (_) async => Right(
+          caseDetail(
+            status: ReportCaseStatus.triaged,
+            severity: ReportSeverity.s1,
+          ),
+        ),
+      );
+      answer(Right(openedCase(caseDetail())));
+      await pump(tester);
+
+      expect(find.text('Interim measure pending'), findsNothing);
+      await tester.tap(_radio('S1'));
+      await tester.pump();
+      await tester.tap(find.text('Set severity'));
+      await _settle(tester);
+
+      expect(find.text('Interim measure required'), findsOneWidget);
+      expect(find.text('Applying an action is not available yet.'), findsOne);
+      // The scrim does not dismiss it; only "Apply later" does.
+      await tester.tapAt(const Offset(5, 5));
+      await _settle(tester);
+      expect(find.text('Interim measure required'), findsOneWidget);
+
+      await tester.tap(find.text('Apply later'));
+      await _settle(tester);
+
+      expect(find.text('Interim measure required'), findsNothing);
+      // The case stays flagged.
+      expect(find.text('Interim measure pending'), findsOneWidget);
+    });
+
+    testWidgets('a triaged S1 case with an interim action is not flagged', (
+      tester,
+    ) async {
+      answer(
+        Right(
+          openedCase(
+            caseDetail(
+              status: ReportCaseStatus.triaged,
+              severity: ReportSeverity.s1,
+              actions: [
+                CaseAction(
+                  id: 'a-1',
+                  type: CaseActionType.hideContent,
+                  status: CaseActionStatus.active,
+                  isInterim: true,
+                  createdAt: fixtureNow,
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      await pump(tester);
+
+      expect(find.text('Interim measure pending'), findsNothing);
+    });
+
+    testWidgets('a triaged case shows its severity chosen and can change it', (
+      tester,
+    ) async {
+      answer(
+        Right(
+          openedCase(
+            caseDetail(status: ReportCaseStatus.triaged),
+          ),
+        ),
+      );
+      await pump(tester);
+
+      expect(find.text('Triage'), findsOneWidget);
+      expect(
+        tester
+            .widget<KezinButton>(
+              find.widgetWithText(KezinButton, 'Set severity'),
+            )
+            .onPressed,
+        isNotNull,
+      );
+    });
+
+    testWidgets('a closed case is not offered triage', (tester) async {
+      answer(
+        Right(openedCase(caseDetail(status: ReportCaseStatus.closed))),
+      );
+      await pump(tester);
+
+      expect(find.text('Triage'), findsNothing);
+      expect(find.text('Set severity'), findsNothing);
+    });
+
+    testWidgets('a decided case is not offered triage', (tester) async {
+      answer(
+        Right(openedCase(caseDetail(status: ReportCaseStatus.decided))),
+      );
+      await pump(tester);
+
+      expect(find.text('Triage'), findsNothing);
+    });
+
+    testWidgets('support opens the case without triage', (tester) async {
+      answer(
+        Right(openedCase(caseDetail(), canAssign: false, canTriage: false)),
+      );
+      await pump(tester);
+
+      expect(find.text('Triage'), findsNothing);
+      expect(find.text('Set severity'), findsNothing);
+    });
+
+    testWidgets('a closed case answer shows its message', (tester) async {
+      when(() => triage(any())).thenAnswer(
+        (_) async => const Left(
+          AdminApiFailure(
+            source: 'test',
+            statusCode: 409,
+            errorCode: 'ADMIN_REPORT_CASE_CLOSED',
+            details: FailureDetails(statusCode: 409),
+          ),
+        ),
+      );
+      answer(Right(openedCase(caseDetail())));
+      await pump(tester);
+
+      await tester.tap(_radio('S2'));
+      await tester.pump();
+      await tester.tap(find.text('Set severity'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pump(const Duration(milliseconds: 100));
+
+      expect(
+        find.text('The case is closed and cannot be triaged.'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('a 403 shows that the role cannot triage', (tester) async {
+      when(() => triage(any())).thenAnswer(
+        (_) async => const Left(
+          AdminApiFailure(
+            source: 'test',
+            statusCode: 403,
+            errorCode: 'FORBIDDEN',
+            details: FailureDetails(statusCode: 403),
+          ),
+        ),
+      );
+      answer(Right(openedCase(caseDetail())));
+      await pump(tester);
+
+      await tester.tap(_radio('S2'));
+      await tester.pump();
+      await tester.tap(find.text('Set severity'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pump(const Duration(milliseconds: 100));
+
+      expect(find.text('Your role cannot triage cases.'), findsOneWidget);
     });
   });
 

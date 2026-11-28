@@ -1,4 +1,5 @@
 import 'package:admin_api/admin_api.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_severity.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_staff_ref.dart';
 import 'package:admin_moderation/src/features/case/data/datasources/assignable_staff_remote_data_source.dart';
 import 'package:admin_moderation/src/features/case/data/datasources/case_remote_data_source.dart';
@@ -63,6 +64,25 @@ class CaseRepositoryImpl implements CaseRepository {
       final response = await _remoteDataSource.assignCase(
         caseId: caseId,
         assigneeStaffId: assigneeStaffId,
+      );
+      return Right(response.toEntity());
+    } on Object catch (error) {
+      return Left(error.toAdminApiFailure(source: source));
+    }
+  }
+
+  @override
+  FutureEither<CaseDetail> triageCase({
+    required String caseId,
+    required ReportSeverity severity,
+    required String? note,
+  }) async {
+    final source = '$runtimeType.triageCase';
+    try {
+      final response = await _remoteDataSource.triageCase(
+        caseId: caseId,
+        severity: severity.toApi(),
+        note: note,
       );
       return Right(response.toEntity());
     } on Object catch (error) {
