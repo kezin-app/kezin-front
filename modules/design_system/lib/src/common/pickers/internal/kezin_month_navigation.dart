@@ -5,6 +5,8 @@ import 'package:design_system/src/foundation/extensions/build_context_kezin_x.da
 import 'package:design_system/src/foundation/extensions/design_system_localization_x.dart';
 import 'package:design_system/src/foundation/icons/kezin_icon.dart';
 import 'package:design_system/src/foundation/icons/kezin_icons.dart';
+import 'package:design_system/src/foundation/tokens/kezin_focus.dart';
+import 'package:design_system/src/foundation/tokens/kezin_shape.dart';
 import 'package:design_system/src/foundation/tokens/kezin_size.dart';
 import 'package:design_system/src/foundation/tokens/kezin_spacing.dart';
 import 'package:material_ui/material_ui.dart';
@@ -51,6 +53,7 @@ class KezinMonthNavigation extends StatelessWidget {
     final monthName =
         announcement ?? KezinCalendarText.of(context).month(month);
     final rtl = Directionality.of(context) == TextDirection.rtl;
+    final onLabelTap = this.onLabelTap;
     return Row(
       spacing: KezinSpacing.spacing8,
       children: [
@@ -77,27 +80,10 @@ class KezinMonthNavigation extends StatelessWidget {
                   label: '$monthName, ${l10n.pickerChooseYear}',
                   excludeSemantics: true,
                   onTap: onLabelTap,
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: onLabelTap,
-                    child: MouseRegion(
-                      cursor: SystemMouseCursors.click,
-                      child: SizedBox(
-                        height: KezinSize.touchTargetMobile,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Flexible(child: _MonthLabel(month: month)),
-                            KezinIcon(
-                              labelExpanded
-                                  ? KezinIcons.expandLess
-                                  : KezinIcons.expandMore,
-                              color: context.kezinColors.onSurfaceVariant,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
+                  child: _MonthButton(
+                    month: month,
+                    expanded: labelExpanded,
+                    onPressed: onLabelTap,
                   ),
                 ),
         ),
@@ -127,6 +113,75 @@ class _MonthLabel extends StatelessWidget {
       textAlign: TextAlign.center,
       style: context.kezinText.titleMedium?.copyWith(
         color: context.kezinColors.onSurface,
+      ),
+    );
+  }
+}
+
+/// The month label as a button that opens the years: the label and an
+/// expand arrow, 48 high, reachable with Tab and activated with Enter or
+/// Space; the 2 dp `Primary` ring shows on keyboard focus.
+class _MonthButton extends StatefulWidget {
+  const _MonthButton({
+    required this.month,
+    required this.expanded,
+    required this.onPressed,
+  });
+
+  final DateTime month;
+  final bool expanded;
+  final VoidCallback onPressed;
+
+  @override
+  State<_MonthButton> createState() => _MonthButtonState();
+}
+
+class _MonthButtonState extends State<_MonthButton> {
+  bool _focused = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.kezinColors;
+    return FocusableActionDetector(
+      mouseCursor: SystemMouseCursors.click,
+      onShowFocusHighlight: (value) => setState(() => _focused = value),
+      actions: {
+        ActivateIntent: CallbackAction<ActivateIntent>(
+          onInvoke: (_) {
+            widget.onPressed();
+            return null;
+          },
+        ),
+      },
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: widget.onPressed,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: KezinShape.radiusMedium,
+            border: Border.all(
+              color: _focused
+                  ? scheme.primary
+                  : scheme.surface.withValues(alpha: 0),
+              width: KezinFocus.width,
+            ),
+          ),
+          child: SizedBox(
+            height: KezinSize.touchTargetMobile,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Flexible(child: _MonthLabel(month: widget.month)),
+                KezinIcon(
+                  widget.expanded
+                      ? KezinIcons.expandLess
+                      : KezinIcons.expandMore,
+                  color: scheme.onSurfaceVariant,
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
