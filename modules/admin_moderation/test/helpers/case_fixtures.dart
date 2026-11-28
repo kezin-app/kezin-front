@@ -4,6 +4,7 @@ import 'package:admin_moderation/src/common/domain/entities/report_deadlines.dar
 import 'package:admin_moderation/src/common/domain/entities/report_severity.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_staff_ref.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_target_type.dart';
+import 'package:admin_moderation/src/features/case/domain/entities/appeal_subject.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_detail.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_enums.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_list_item.dart';
@@ -61,6 +62,8 @@ CaseDetail caseDetail({
   DateTime? reviewDueAt,
   ReportSeverity? severity = ReportSeverity.s2,
   CaseOutcome? outcome,
+  AppealSubject? appealSubject,
+  AppealOutcome? appealOutcome,
 }) => CaseDetail(
   caseId: id,
   caseNumber: 'C-$id',
@@ -124,6 +127,8 @@ CaseDetail caseDetail({
   actions: actions,
   reporterHistory: reporterHistory,
   targetOwnerHistory: ownerHistory,
+  appealSubject: appealSubject,
+  appealOutcome: appealOutcome,
 );
 
 CaseTargetSnapshot snapshotOf(
@@ -220,4 +225,30 @@ CaseAction caseAction({
   evidenceRef: evidenceRef,
   authorityOrderRef: authorityOrderRef,
   rejectedAt: rejectedAt,
+);
+
+/// An appeal case: appealed, with a moderation decision of another
+/// moderator as its subject; every part has a default a test overrides.
+CaseDetail appealCase({
+  ReportCaseStatus status = ReportCaseStatus.appealed,
+  AppealSubject? subject = const AppealSubject(
+    type: AppealSubjectType.moderationDecision,
+    caseId: 'case-original',
+    moderationActionId: 'action-9',
+    decidedBy: ReportStaffRef(userId: 'staff-2', displayName: 'Admin'),
+  ),
+  AppealOutcome? outcome,
+  CaseReply? reply,
+  bool overdue = false,
+  String? description = 'The decision was a mistake.',
+}) => caseDetail(
+  id: 'appeal-1',
+  kind: ReportCaseKind.appeal,
+  status: status,
+  appealSubject: subject,
+  appealOutcome: outcome,
+  reply: reply,
+  overdue: overdue,
+  description: description,
+  severity: ReportSeverity.s3,
 );

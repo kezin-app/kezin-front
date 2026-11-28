@@ -82,4 +82,42 @@ extension CaseFailureTextX on Failure {
       _ => l10n.caseReplyError,
     };
   }
+
+  /// Whether the appeal can no longer be decided because it was decided or
+  /// closed meanwhile (`ADMIN_REPORT_NOT_AN_APPEAL`,
+  /// `ADMIN_REPORT_CASE_CLOSED`): the case page reloads it.
+  bool get isAppealStale =>
+      caseErrorCode == 'ADMIN_REPORT_NOT_AN_APPEAL' ||
+      caseErrorCode == 'ADMIN_REPORT_CASE_CLOSED';
+
+  /// Whether the appeal is of the caller's own S1 decision filed under 24
+  /// hours ago (`ADMIN_REPORT_APPEAL_PAUSE_ACTIVE`, BRQ-13 A4).
+  bool get isAppealPause => caseErrorCode == 'ADMIN_REPORT_APPEAL_PAUSE_ACTIVE';
+
+  /// The time the server says the appeal can be decided from
+  /// (`details.retry_at`).
+  DateTime? get appealRetryAt {
+    final failure = this;
+    return failure is AdminApiFailure ? failure.retryAt : null;
+  }
+
+  /// The message of a failed appeal decision; [retryTime] is
+  /// [appealRetryAt] written for the screen. The rule error belongs to its
+  /// field and is not read from here.
+  String appealMessage(AdminModerationLocalizations l10n, {String? retryTime}) {
+    if (isForbidden) return l10n.caseAppealErrorForbidden;
+    if (this is NoConnectionFailure) return l10n.caseOfflineTitle;
+    return switch (caseErrorCode) {
+      'ADMIN_REPORT_APPEAL_PAUSE_ACTIVE' =>
+        retryTime == null
+            ? l10n.caseAppealErrorPauseNoTime
+            : l10n.caseAppealErrorPause(retryTime),
+      'ADMIN_REPORT_NOT_AN_APPEAL' => l10n.caseAppealErrorNotAnAppeal,
+      'ADMIN_REPORT_CASE_CLOSED' => l10n.caseAppealErrorClosed,
+      'ADMIN_REPORT_TEMPLATE_NOT_FOUND' => l10n.caseReplyErrorTemplate,
+      'REPORT_CASE_NOT_FOUND' => l10n.caseActionErrorNotFound,
+      'VALIDATION_ERROR' => l10n.caseReplyErrorInvalid,
+      _ => l10n.caseAppealError,
+    };
+  }
 }

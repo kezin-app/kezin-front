@@ -8,11 +8,17 @@ import 'package:admin_moderation/src/features/case/domain/entities/case_list_ite
 import 'package:admin_moderation/src/features/case/domain/entities/reply_template.dart';
 import 'package:admin_moderation/src/features/case/domain/usecases/apply_action_use_case.dart';
 import 'package:admin_moderation/src/features/case/domain/usecases/assign_case_use_case.dart';
+import 'package:admin_moderation/src/features/case/domain/usecases/decide_appeal_use_case.dart';
 import 'package:admin_moderation/src/features/case/domain/usecases/get_case_use_case.dart';
+import 'package:admin_moderation/src/features/case/domain/usecases/list_appeal_templates_use_case.dart';
+import 'package:admin_moderation/src/features/case/domain/usecases/list_automated_decisions_use_case.dart';
 import 'package:admin_moderation/src/features/case/domain/usecases/list_cases_use_case.dart';
 import 'package:admin_moderation/src/features/case/domain/usecases/list_reply_templates_use_case.dart';
 import 'package:admin_moderation/src/features/case/domain/usecases/reply_to_case_use_case.dart';
 import 'package:admin_moderation/src/features/case/domain/usecases/triage_case_use_case.dart';
+import 'package:admin_moderation/src/features/case/presentation/blocs/appeal_decision/appeal_decision_bloc.dart';
+import 'package:admin_moderation/src/features/case/presentation/blocs/appeal_templates/appeal_templates_bloc.dart';
+import 'package:admin_moderation/src/features/case/presentation/blocs/automated_decisions/automated_decisions_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case/case_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_action/case_action_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_assignment/case_assignment_bloc.dart';
@@ -47,6 +53,12 @@ class _MockApply extends Mock implements ApplyActionUseCase {}
 class _MockReply extends Mock implements ReplyToCaseUseCase {}
 
 class _MockTemplates extends Mock implements ListReplyTemplatesUseCase {}
+
+class _MockDecide extends Mock implements DecideAppealUseCase {}
+
+class _MockAppealTemplates extends Mock implements ListAppealTemplatesUseCase {}
+
+class _MockAutomated extends Mock implements ListAutomatedDecisionsUseCase {}
 
 Future<void> _settle(WidgetTester tester) async {
   for (var i = 0; i < 8; i++) {
@@ -99,6 +111,7 @@ void main() {
   setUpAll(() {
     registerFallbackValue(const GetCaseParams('x'));
     registerFallbackValue(const NoParams());
+    registerFallbackValue(const ListAutomatedDecisionsParams('x'));
     registerFallbackValue(
       const ListCasesParams(query: CaseListQuery.group('x')),
     );
@@ -607,6 +620,23 @@ void main() {
   });
 
   testWidgets('an appeal gets no reply form here', (tester) async {
+    // An appeal is decided in its own section, which reads its blocs.
+    final appealTemplates = _MockAppealTemplates();
+    when(() => appealTemplates(any())).thenAnswer(
+      (_) async => const Right(<ReplyTemplate>[]),
+    );
+    final automated = _MockAutomated();
+    when(() => automated(any())).thenAnswer((_) async => const Right([]));
+    sl
+      ..registerFactory<AppealDecisionBloc>(
+        () => AppealDecisionBloc(_MockDecide()),
+      )
+      ..registerFactory<AppealTemplatesBloc>(
+        () => AppealTemplatesBloc(appealTemplates),
+      )
+      ..registerFactory<AutomatedDecisionsBloc>(
+        () => AutomatedDecisionsBloc(automated),
+      );
     await pump(
       tester,
       openedCase(

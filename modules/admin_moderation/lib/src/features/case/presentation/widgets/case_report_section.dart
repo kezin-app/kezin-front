@@ -9,9 +9,16 @@ import 'package:shared/ui_desktop.dart';
 /// shows the e-mail of the complaint), what they ticked and the evidence
 /// images from the case's signed URLs (BRQ-13 S1 step 3; BRQ-11 R10).
 class CaseReportSection extends StatelessWidget {
-  const CaseReportSection({required this.detail, super.key});
+  const CaseReportSection({
+    required this.detail,
+    this.showDescription = true,
+    super.key,
+  });
 
   final CaseDetail detail;
+
+  /// False for an appeal, whose text its own section shows.
+  final bool showDescription;
 
   @override
   Widget build(BuildContext context) {
@@ -27,14 +34,15 @@ class CaseReportSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: KezinSpacing.spacing12,
         children: [
-          Text(
-            description ?? l10n.caseNoDescription,
-            style: text.bodyMedium?.copyWith(
-              color: description == null
-                  ? scheme.onSurfaceVariant
-                  : scheme.onSurface,
+          if (showDescription)
+            Text(
+              description ?? l10n.caseNoDescription,
+              style: text.bodyMedium?.copyWith(
+                color: description == null
+                    ? scheme.onSurfaceVariant
+                    : scheme.onSurface,
+              ),
             ),
-          ),
           KezinCaseFacts(
             facts: [
               KezinCaseFact(

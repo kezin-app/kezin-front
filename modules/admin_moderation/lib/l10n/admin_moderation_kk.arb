@@ -773,5 +773,132 @@
   "caseEventReviewDeclineSubmit": "Іс-шарадан бас тарту",
   "caseEventReviewKeepTitle": "Жарияланғаннан кейінгі модерацияны жабу",
   "caseEventReviewKeepDescription": "Іс-шара жарияланған күйде қалады, шара қолданылмайды. Ереже мен себеп міндетті емес.",
-  "caseEventReviewKeepSubmit": "Жарияланған күйде қалдыру"
+  "caseEventReviewKeepSubmit": "Жарияланған күйде қалдыру",
+  "caseAppealTitle": "Апелляция",
+  "caseAppealNoText": "Пайдаланушы апелляцияға мәтін қоспаған.",
+  "caseAppealFactSubject": "Даулалған шешім",
+  "caseAppealFactDecidedBy": "Шешімді қабылдаған",
+  "caseAppealDecidedByNone": "Қызметкер емес (автоматты)",
+  "caseAppealFactTarget": "Шешімнің мақсатты уақыты",
+  "caseAppealFactMaximum": "Шешімнің ең соңғы уақыты",
+  "caseAppealFactOutcome": "Апелляция қорытындысы",
+  "caseAppealSubjectCaseReply": "Шағымға жауап",
+  "caseAppealSubjectModerationDecision": "Модерация шешімі",
+  "caseAppealSubjectAutomatedDecision": "Автоматты шешім",
+  "caseAppealOutcomeUpheld": "Қанағаттандырылды",
+  "caseAppealOutcomeRejected": "Қабылданбады",
+  "caseAppealOutcomeResolved": "Қаралды",
+  "caseAppealDecideButton": "Апелляция бойынша шешім қабылдау",
+  "caseAppealOpenOriginal": "Бастапқы өтінішті ашу",
+  "caseAppealDialogTitle": "Апелляция бойынша шешім",
+  "caseAppealDialogDescription": "Апелляция қанағаттандырылса, шара бірден бұзылады, пайдаланушыға хабарланады. Қабылданбаса, шара қалады. Жауап пайдаланушыға жіберіледі.",
+  "caseAppealOutcomeGroup": "Апелляция бойынша шешім",
+  "caseAppealOutcomeUpheldHint": "Даулалған шара бірден бұзылады.",
+  "caseAppealOutcomeRejectedHint": "Даулалған шара қалады.",
+  "caseAppealReasonHelper": "Сіз сүйенген фактілер. Олар шараны бұзумен бірге сақталады.",
+  "caseAppealReplyHelper": "Пайдаланушы бұл мәтінді қолданбада көреді. Оны пайдаланушы тілінде түзетіңіз.",
+  "caseAppealSubmit": "Шешімді жіберу",
+  "caseAppealErrorTemplateMissing": "Үлгіні таңдаңыз.",
+  "caseAppealErrorTextMissing": "Жауап мәтінін жазыңыз.",
+  "caseAppealErrorTitle": "Апелляция бойынша шешім қабылданбады",
+  "caseAppealErrorForbidden": "Рөліңіз апелляция бойынша шешім қабылдауға рұқсат бермейді.",
+  "caseAppealErrorPause": "Бұл өз шешіміңізге апелляция. Оған {time} бастап шешім қабылдауға болады, ол бөлек отырыста қаралады.",
+  "@caseAppealErrorPause": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "caseAppealErrorPauseNoTime": "Бұл өз шешіміңізге апелляция. Оған әзірге шешім қабылдауға болмайды.",
+  "caseAppealErrorNotAnAppeal": "Бұл өтінішті қазір апелляция ретінде шешуге болмайды. Ол қайта жүктелді.",
+  "caseAppealErrorClosed": "Апелляция бойынша шешім қабылданған. Өтініш қайта жүктелді.",
+  "caseAppealError": "Апелляция бойынша шешім қабылдау мүмкін болмады. Қайталап көріңіз.",
+  "caseAppealDecidedUpheld": "Апелляция қанағаттандырылды. Шара бұзылды, пайдаланушыға жауап жіберілді.",
+  "caseAppealDecidedRejected": "Апелляция қабылданбады. Пайдаланушыға жауап жіберілді.",
+  "caseAutomatedTitle": "Автоматты шешімдер",
+  "caseAutomatedIntro": "Жүйе пайдаланушыға шағымдар мен шақыруларды санау бойынша қолданған шаралар. Бұзу бірден күшіне енеді.",
+  "caseAutomatedNoUser": "Бұл өтініштің пайдаланушысы белгісіз, сондықтан автоматты шешімдер көрсетілмейді.",
+  "caseAutomatedLoading": "Автоматты шешімдер жүктелуде",
+  "caseAutomatedErrorTitle": "Автоматты шешімдерді жүктеу мүмкін болмады",
+  "caseAutomatedErrorDescription": "Тізім көрсетілмеді. Қайталап көріңіз.",
+  "caseAutomatedForbidden": "Автоматты шешімдер рөліңізге қолжетімсіз.",
+  "caseAutomatedEmpty": "Жүйе бұл пайдаланушыға автоматты шешім қолданбаған.",
+  "caseAutomatedListLabel": "Пайдаланушының автоматты шешімдері",
+  "caseAutomatedTypeApprovalOnlyJoining": "Тек мақұлдау арқылы қосылу",
+  "caseAutomatedTypeInvitationCooldown": "Шақырулардағы үзіліс",
+  "caseAutomatedTypeEventAutoHide": "Іс-шара автоматты түрде жасырылды",
+  "caseAutomatedLine": "{type}: {status}",
+  "@caseAutomatedLine": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "caseAutomatedStatusApplied": "әрекет етеді",
+  "caseAutomatedStatusLifted": "бұзылды",
+  "caseAutomatedMetricPercent": "{value} % шегі {threshold} % кезінде",
+  "@caseAutomatedMetricPercent": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "threshold": {
+        "type": "int"
+      }
+    }
+  },
+  "caseAutomatedMetricCount": "{value}, шегі {threshold}",
+  "@caseAutomatedMetricCount": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "threshold": {
+        "type": "int"
+      }
+    }
+  },
+  "caseAutomatedEnds": "{time} аяқталады",
+  "@caseAutomatedEnds": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "caseAutomatedLiftedByAppeal": "{time} қанағаттандырылған апелляция бойынша бұзылды",
+  "@caseAutomatedLiftedByAppeal": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "caseAutomatedLiftedByModerator": "{time} модератор бұзды",
+  "@caseAutomatedLiftedByModerator": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "caseAutomatedLift": "Бұзу",
+  "caseAutomatedLiftSemantics": "Бұзу: {type}",
+  "@caseAutomatedLiftSemantics": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "caseAutomatedLiftTitle": "Автоматты шешімді бұзу",
+  "caseAutomatedLiftDescription": "Шара бірден тоқтайды, пайдаланушыға хабарланады. Ереже мен себеп міндетті.",
+  "caseAutomatedLiftSubmit": "Шешімді бұзу",
+  "caseAutomatedErrorAlreadyLifted": "Бұл автоматты шешім бұрын бұзылған.",
+  "caseAutomatedErrorNotFound": "Автоматты шешім табылмады."
 }

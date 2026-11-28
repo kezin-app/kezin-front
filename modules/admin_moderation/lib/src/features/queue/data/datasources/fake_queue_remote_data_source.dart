@@ -1,5 +1,6 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_admin_api_error.dart';
+import 'package:admin_moderation/src/common/data/fakes/fake_appeals.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_case_assignments.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_case_replies.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_case_triage.dart';
@@ -29,6 +30,7 @@ class FakeQueueRemoteDataSource implements QueueRemoteDataSource {
     FakeCaseTriage triage,
     FakeCaseReplies replies,
     FakeEventReviews eventReviews,
+    FakeAppeals appeals,
   ) : this.withClock(
         DateTime.now,
         delay: const Duration(milliseconds: 300),
@@ -36,6 +38,7 @@ class FakeQueueRemoteDataSource implements QueueRemoteDataSource {
         triage: triage,
         replies: replies,
         eventReviews: eventReviews,
+        appeals: appeals,
       );
 
   @visibleForTesting
@@ -46,10 +49,12 @@ class FakeQueueRemoteDataSource implements QueueRemoteDataSource {
     FakeCaseTriage? triage,
     FakeCaseReplies? replies,
     FakeEventReviews? eventReviews,
+    FakeAppeals? appeals,
   }) : _assignments = assignments ?? FakeCaseAssignments(),
        _triage = triage ?? FakeCaseTriage(),
        _replies = replies ?? FakeCaseReplies(),
-       _eventReviews = eventReviews ?? FakeEventReviews();
+       _eventReviews = eventReviews ?? FakeEventReviews(),
+       _appeals = appeals ?? FakeAppeals();
 
   final DateTime Function() _now;
   final Duration delay;
@@ -57,6 +62,7 @@ class FakeQueueRemoteDataSource implements QueueRemoteDataSource {
   final FakeCaseTriage _triage;
   final FakeCaseReplies _replies;
   final FakeEventReviews _eventReviews;
+  final FakeAppeals _appeals;
 
   static const _path = '/v1/admin/reports/queue';
   @override
@@ -107,6 +113,7 @@ class FakeQueueRemoteDataSource implements QueueRemoteDataSource {
     final caseId = item.caseId;
     if (caseId != null) {
       return _replies.of(caseId) != null ||
+          _appeals.of(caseId) != null ||
           _eventReviews.isDecided(FakeEventReviews.eventIdOf(caseId));
     }
     final groupId = item.caseGroupId;

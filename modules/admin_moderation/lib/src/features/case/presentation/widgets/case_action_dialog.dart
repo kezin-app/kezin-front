@@ -5,6 +5,7 @@ import 'package:admin_moderation/src/common/presentation/extensions/admin_modera
 import 'package:admin_moderation/src/features/case/domain/entities/action_options.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/action_request.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/action_rules.dart';
+import 'package:admin_moderation/src/features/case/domain/entities/automated_decision.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_detail.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_enums.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/event_review.dart';
@@ -34,7 +35,9 @@ abstract final class CaseActionDialog {
   /// event of an `event_review` case: an action on the event then expects
   /// the state it shows, and a [decision] (approve, decline or keep
   /// published) is the only action the dialog offers and carries the review
-  /// round. Completes with true when an action was applied.
+  /// round. [lifts] is an automated decision of the user: the dialog then
+  /// offers only "Lift automated decision" for it, with a rule and a reason.
+  /// Completes with true when an action was applied.
   static Future<bool> show(
     BuildContext context, {
     required CaseDetail detail,
@@ -42,6 +45,7 @@ abstract final class CaseActionDialog {
     CaseAction? restores,
     EventReview? review,
     EventReviewDecision? decision,
+    AutomatedDecision? lifts,
   }) async {
     final bloc = context.read<CaseActionBloc>()
       ..add(const CaseActionResetEvent());
@@ -55,6 +59,7 @@ abstract final class CaseActionDialog {
           restores: restores,
           review: review,
           decision: decision,
+          lifts: lifts,
         ),
       ),
     );
@@ -69,6 +74,7 @@ class CaseActionDialogContent extends StatefulWidget {
     this.restores,
     this.review,
     this.decision,
+    this.lifts,
     super.key,
   });
 
@@ -77,6 +83,7 @@ class CaseActionDialogContent extends StatefulWidget {
   final CaseAction? restores;
   final EventReview? review;
   final EventReviewDecision? decision;
+  final AutomatedDecision? lifts;
 
   @override
   State<CaseActionDialogContent> createState() =>
@@ -106,7 +113,16 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
     super.initState();
     final restores = widget.restores;
     final decision = widget.decision;
-    if (decision != null) {
+    final lifts = widget.lifts;
+    if (lifts != null) {
+      _choices = [
+        ActionChoice(
+          type: CaseActionType.liftAutomatedDecision,
+          targetType: ReportTargetType.user,
+          targetId: lifts.userId,
+        ),
+      ];
+    } else if (decision != null) {
       _choices = [
         ActionChoice(
           type: decision.actionType,
@@ -165,6 +181,10 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
       durationDays: int.tryParse(_days.text.trim()),
       isInterim: widget.interim,
       revertsActionId: widget.restores?.id,
+      automatedDecisionId: widget.lifts?.id,
+      liftReason: widget.lifts == null
+          ? null
+          : ActionLiftReason.moderatorLifted,
       evidenceRef: _evidence.text,
       authorityOrderRef: choice.type == CaseActionType.removeContent
           ? _authority.text
@@ -267,6 +287,10 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
           _ruleRejected = true;
         case 'ADMIN_REPORT_DURATION_INVALID':
           _daysRejected = true;
+        case 'ADMIN_REPORT_ACTION_ALREADY_REVERTED' when widget.lifts != null:
+          _failureMessage = l10n.caseAutomatedErrorAlreadyLifted;
+        case 'REPORT_AUTOMATED_DECISION_NOT_FOUND':
+          _failureMessage = l10n.caseAutomatedErrorNotFound;
         default:
           _failureMessage = failure.actionMessage(l10n);
       }
@@ -293,14 +317,18 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
             ? l10n.caseActionErrorReason
             : null;
         return KezinDialog<bool>(
-          title: widget.decision != null
+          title: widget.lifts != null
+              ? l10n.caseAutomatedLiftTitle
+              : widget.decision != null
               ? _decisionTitle(l10n)
               : restores != null
               ? l10n.caseActionRestoreDialogTitle
               : widget.interim
               ? l10n.caseActionInterimDialogTitle
               : l10n.caseActionDialogTitle,
-          description: widget.decision != null
+          description: widget.lifts != null
+              ? l10n.caseAutomatedLiftDescription
+              : widget.decision != null
               ? _decisionDescription(l10n)
               : restores != null
               ? l10n.caseActionRestoreDialogDescription(
@@ -310,7 +338,9 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
               ? l10n.caseActionInterimDialogDescription
               : l10n.caseActionDialogDescription,
           primaryAction: KezinOverlayAction<bool>(
-            label: widget.decision != null
+            label: widget.lifts != null
+                ? l10n.caseAutomatedLiftSubmit
+                : widget.decision != null
                 ? _decisionSubmit(l10n)
                 : restores != null
                 ? l10n.caseActionRestoreSubmit
@@ -417,6 +447,7 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
             evidence:
                 type == null ||
                     type == CaseActionType.restore ||
+                    widget.lifts != null ||
                     widget.decision != null
                 ? null
                 : KezinActionTextInput(

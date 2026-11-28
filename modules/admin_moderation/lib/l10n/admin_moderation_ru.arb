@@ -773,5 +773,132 @@
   "caseEventReviewDeclineSubmit": "Отклонить событие",
   "caseEventReviewKeepTitle": "Закрыть модерацию после публикации",
   "caseEventReviewKeepDescription": "Событие остаётся опубликованным, меры не применяются. Правило и причина необязательны.",
-  "caseEventReviewKeepSubmit": "Оставить опубликованным"
+  "caseEventReviewKeepSubmit": "Оставить опубликованным",
+  "caseAppealTitle": "Апелляция",
+  "caseAppealNoText": "Пользователь не добавил текст к апелляции.",
+  "caseAppealFactSubject": "Оспариваемое решение",
+  "caseAppealFactDecidedBy": "Решение принял",
+  "caseAppealDecidedByNone": "Не сотрудник (автоматически)",
+  "caseAppealFactTarget": "Целевое время решения",
+  "caseAppealFactMaximum": "Предельное время решения",
+  "caseAppealFactOutcome": "Итог апелляции",
+  "caseAppealSubjectCaseReply": "Ответ на жалобу",
+  "caseAppealSubjectModerationDecision": "Решение модерации",
+  "caseAppealSubjectAutomatedDecision": "Автоматическое решение",
+  "caseAppealOutcomeUpheld": "Удовлетворена",
+  "caseAppealOutcomeRejected": "Отклонена",
+  "caseAppealOutcomeResolved": "Рассмотрена",
+  "caseAppealDecideButton": "Решить по апелляции",
+  "caseAppealOpenOriginal": "Открыть исходное обращение",
+  "caseAppealDialogTitle": "Решение по апелляции",
+  "caseAppealDialogDescription": "Если апелляция удовлетворена, мера сразу отменяется, пользователь получает уведомление. Если отклонена, мера остаётся. Ответ отправляется пользователю.",
+  "caseAppealOutcomeGroup": "Решение по апелляции",
+  "caseAppealOutcomeUpheldHint": "Оспариваемая мера отменяется сразу.",
+  "caseAppealOutcomeRejectedHint": "Оспариваемая мера остаётся.",
+  "caseAppealReasonHelper": "Факты, на которые вы опирались. Они сохраняются вместе с отменой меры.",
+  "caseAppealReplyHelper": "Пользователь увидит этот текст в приложении. Отредактируйте его на языке пользователя.",
+  "caseAppealSubmit": "Отправить решение",
+  "caseAppealErrorTemplateMissing": "Выберите шаблон.",
+  "caseAppealErrorTextMissing": "Напишите текст ответа.",
+  "caseAppealErrorTitle": "Решение по апелляции не принято",
+  "caseAppealErrorForbidden": "Ваша роль не позволяет решать апелляции.",
+  "caseAppealErrorPause": "Это апелляция на ваше собственное решение. Решить по ней можно с {time}, чтобы её рассмотрели отдельно.",
+  "@caseAppealErrorPause": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "caseAppealErrorPauseNoTime": "Это апелляция на ваше собственное решение. Решить по ней пока нельзя.",
+  "caseAppealErrorNotAnAppeal": "Это обращение сейчас нельзя решить как апелляцию. Оно перезагружено.",
+  "caseAppealErrorClosed": "По апелляции уже принято решение. Обращение перезагружено.",
+  "caseAppealError": "Не удалось решить по апелляции. Попробуйте ещё раз.",
+  "caseAppealDecidedUpheld": "Апелляция удовлетворена. Мера отменена, пользователь получил ответ.",
+  "caseAppealDecidedRejected": "Апелляция отклонена. Пользователь получил ответ.",
+  "caseAutomatedTitle": "Автоматические решения",
+  "caseAutomatedIntro": "Меры, которые система применила к пользователю по подсчёту жалоб и приглашений. Отмена вступает в силу сразу.",
+  "caseAutomatedNoUser": "Пользователь этого обращения неизвестен, поэтому автоматические решения не показаны.",
+  "caseAutomatedLoading": "Загрузка автоматических решений",
+  "caseAutomatedErrorTitle": "Не удалось загрузить автоматические решения",
+  "caseAutomatedErrorDescription": "Список не показан. Попробуйте ещё раз.",
+  "caseAutomatedForbidden": "Автоматические решения недоступны для вашей роли.",
+  "caseAutomatedEmpty": "Система не применяла к этому пользователю автоматических решений.",
+  "caseAutomatedListLabel": "Автоматические решения пользователя",
+  "caseAutomatedTypeApprovalOnlyJoining": "Вступление только по одобрению",
+  "caseAutomatedTypeInvitationCooldown": "Пауза в приглашениях",
+  "caseAutomatedTypeEventAutoHide": "Событие скрыто автоматически",
+  "caseAutomatedLine": "{type}: {status}",
+  "@caseAutomatedLine": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "caseAutomatedStatusApplied": "действует",
+  "caseAutomatedStatusLifted": "отменено",
+  "caseAutomatedMetricPercent": "{value} % при пороге {threshold} %",
+  "@caseAutomatedMetricPercent": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "threshold": {
+        "type": "int"
+      }
+    }
+  },
+  "caseAutomatedMetricCount": "{value} при пороге {threshold}",
+  "@caseAutomatedMetricCount": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "threshold": {
+        "type": "int"
+      }
+    }
+  },
+  "caseAutomatedEnds": "Заканчивается {time}",
+  "@caseAutomatedEnds": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "caseAutomatedLiftedByAppeal": "Отменено {time} по удовлетворённой апелляции",
+  "@caseAutomatedLiftedByAppeal": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "caseAutomatedLiftedByModerator": "Отменено {time} модератором",
+  "@caseAutomatedLiftedByModerator": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "caseAutomatedLift": "Отменить",
+  "caseAutomatedLiftSemantics": "Отменить: {type}",
+  "@caseAutomatedLiftSemantics": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "caseAutomatedLiftTitle": "Отмена автоматического решения",
+  "caseAutomatedLiftDescription": "Мера сразу прекращается, пользователь получает уведомление. Правило и причина обязательны.",
+  "caseAutomatedLiftSubmit": "Отменить решение",
+  "caseAutomatedErrorAlreadyLifted": "Это автоматическое решение уже отменено.",
+  "caseAutomatedErrorNotFound": "Автоматическое решение не найдено."
 }

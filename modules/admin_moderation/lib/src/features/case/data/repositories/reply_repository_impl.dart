@@ -17,10 +17,19 @@ class ReplyRepositoryImpl implements ReplyRepository {
   final ReplyRemoteDataSource _remoteDataSource;
 
   @override
-  FutureEither<List<ReplyTemplate>> listTemplates() async {
+  FutureEither<List<ReplyTemplate>> listTemplates({
+    ReplyTemplatePurpose purpose = ReplyTemplatePurpose.reporterReply,
+  }) async {
     final source = '$runtimeType.listTemplates';
     try {
-      final response = await _remoteDataSource.listReporterTemplates();
+      final response = await _remoteDataSource.listTemplates(
+        switch (purpose) {
+          ReplyTemplatePurpose.reporterReply =>
+            AdminReportTemplatePurpose.reporterReply,
+          ReplyTemplatePurpose.appealReply =>
+            AdminReportTemplatePurpose.appealReply,
+        },
+      );
       return Right([for (final item in response.items) item.toEntity()]);
     } on Object catch (error) {
       return Left(error.toAdminApiFailure(source: source));
