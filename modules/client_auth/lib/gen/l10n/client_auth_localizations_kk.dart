@@ -317,9 +317,6 @@ class ClientAuthLocalizationsKk extends ClientAuthLocalizations {
   String get authOr => 'немесе';
 
   @override
-  String get authProviderSigningIn => 'Кіру орындалуда';
-
-  @override
   String authProviderCancelled(String provider) {
     String _temp0 = intl.Intl.selectLogic(
       provider,

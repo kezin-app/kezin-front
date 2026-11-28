@@ -216,7 +216,6 @@ class _AuthPhoneScreenState extends State<AuthPhoneScreen> {
                       showApple: providerState.appleAvailable,
                       showGoogle: providerState.googleAvailable,
                       enabled: !providerRunning && !state.status.isLoading,
-                      signingIn: providerState.status.isLoading,
                       onApple: () => context.read<AuthProviderBloc>().add(
                         const AuthProviderEvent.appleRequested(),
                       ),

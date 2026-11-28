@@ -319,9 +319,6 @@ class ClientAuthLocalizationsEn extends ClientAuthLocalizations {
   String get authOr => 'or';
 
   @override
-  String get authProviderSigningIn => 'Signing in';
-
-  @override
   String authProviderCancelled(String provider) {
     String _temp0 = intl.Intl.selectLogic(
       provider,

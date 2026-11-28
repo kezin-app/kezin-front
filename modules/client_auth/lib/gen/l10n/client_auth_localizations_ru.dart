@@ -336,9 +336,6 @@ class ClientAuthLocalizationsRu extends ClientAuthLocalizations {
   String get authOr => 'или';
 
   @override
-  String get authProviderSigningIn => 'Выполняется вход';
-
-  @override
   String authProviderCancelled(String provider) {
     String _temp0 = intl.Intl.selectLogic(
       provider,
