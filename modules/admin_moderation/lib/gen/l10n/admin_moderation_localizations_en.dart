@@ -1393,4 +1393,135 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
 
   @override
   String get caseReplySentByEmailNoAddress => 'The reply was sent by e-mail.';
+
+  @override
+  String get caseEventReviewTitle => 'Pre-publication review';
+
+  @override
+  String get caseEventReviewPostTitle => 'Post-publication review';
+
+  @override
+  String get caseEventReviewLoading => 'Loading the event review';
+
+  @override
+  String get caseEventReviewErrorTitle =>
+      'The event review could not be loaded';
+
+  @override
+  String get caseEventReviewErrorDescription =>
+      'The reasons and deadlines of the event are not shown. Try again.';
+
+  @override
+  String get caseEventReviewForbidden =>
+      'The event review is not available for your role.';
+
+  @override
+  String get caseEventReviewFactState => 'Event state';
+
+  @override
+  String get caseEventReviewFactReasons => 'Review reasons';
+
+  @override
+  String get caseEventReviewFactRequested => 'Sent to review';
+
+  @override
+  String get caseEventReviewFactTarget => 'Target decision time';
+
+  @override
+  String get caseEventReviewFactMaximum => 'Maximum decision time';
+
+  @override
+  String get caseEventStateDraft => 'Draft';
+
+  @override
+  String get caseEventStateUnderReview => 'Under review';
+
+  @override
+  String get caseEventStatePublished => 'Published';
+
+  @override
+  String get caseEventStateHidden => 'Hidden';
+
+  @override
+  String get caseEventStateCancelled => 'Cancelled';
+
+  @override
+  String get caseEventStateCompleted => 'Completed';
+
+  @override
+  String get caseEventReasonPilot => 'Pilot review of a Public Event';
+
+  @override
+  String get caseEventReasonTwoPerson => 'Two-person Public Event';
+
+  @override
+  String get caseEventReasonGenderRestricted => 'Gender restriction';
+
+  @override
+  String get caseEventReasonStopWordAmbiguous => 'Ambiguous stop-word match';
+
+  @override
+  String get caseEventReasonStopWordAutoHidden =>
+      'Hidden after a stop-word match';
+
+  @override
+  String get caseEventReviewAlwaysTitle => 'Always reviewed';
+
+  @override
+  String get caseEventReviewAlwaysMessage =>
+      'Two-person Public Events, events with a gender restriction and ambiguous stop-word matches stay in review after 24 hours, also for experienced Organizers.';
+
+  @override
+  String get caseEventReviewFlaggedTitle =>
+      'Auto-approved, flagged for post-publication review';
+
+  @override
+  String get caseEventReviewFlaggedMessage =>
+      'The event was not decided in time and is published. Keep it published to close this review, or apply an action in the Earlier actions section.';
+
+  @override
+  String get caseEventReviewPublishedTitle => 'Published meanwhile';
+
+  @override
+  String get caseEventReviewPublishedMessage =>
+      'The event no longer waits for a decision. Review it after publication: apply an action in the Earlier actions section.';
+
+  @override
+  String get caseEventReviewApprove => 'Approve event';
+
+  @override
+  String get caseEventReviewDecline => 'Decline event';
+
+  @override
+  String get caseEventReviewKeep => 'Keep published';
+
+  @override
+  String get caseEventReviewApproveTitle => 'Approve the event';
+
+  @override
+  String get caseEventReviewApproveDescription =>
+      'The event is published and the Organizer is notified. A rule and a reason are optional.';
+
+  @override
+  String get caseEventReviewApproveSubmit => 'Approve event';
+
+  @override
+  String get caseEventReviewDeclineTitle => 'Decline the event';
+
+  @override
+  String get caseEventReviewDeclineDescription =>
+      'The event returns to draft and the Organizer is notified. A rule and a reason are required.';
+
+  @override
+  String get caseEventReviewDeclineSubmit => 'Decline event';
+
+  @override
+  String get caseEventReviewKeepTitle => 'Close the post-publication review';
+
+  @override
+  String get caseEventReviewKeepDescription =>
+      'The event stays published and no measure is applied. A rule and a reason are optional.';
+
+  @override
+  String get caseEventReviewKeepSubmit => 'Keep published';
 }

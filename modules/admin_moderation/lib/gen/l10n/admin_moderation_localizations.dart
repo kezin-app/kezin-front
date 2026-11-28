@@ -2503,6 +2503,246 @@ abstract class AdminModerationLocalizations {
   /// In en, this message translates to:
   /// **'The reply was sent by e-mail.'**
   String get caseReplySentByEmailNoAddress;
+
+  /// No description provided for @caseEventReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pre-publication review'**
+  String get caseEventReviewTitle;
+
+  /// No description provided for @caseEventReviewPostTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Post-publication review'**
+  String get caseEventReviewPostTitle;
+
+  /// No description provided for @caseEventReviewLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the event review'**
+  String get caseEventReviewLoading;
+
+  /// No description provided for @caseEventReviewErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The event review could not be loaded'**
+  String get caseEventReviewErrorTitle;
+
+  /// No description provided for @caseEventReviewErrorDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The reasons and deadlines of the event are not shown. Try again.'**
+  String get caseEventReviewErrorDescription;
+
+  /// No description provided for @caseEventReviewForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'The event review is not available for your role.'**
+  String get caseEventReviewForbidden;
+
+  /// No description provided for @caseEventReviewFactState.
+  ///
+  /// In en, this message translates to:
+  /// **'Event state'**
+  String get caseEventReviewFactState;
+
+  /// No description provided for @caseEventReviewFactReasons.
+  ///
+  /// In en, this message translates to:
+  /// **'Review reasons'**
+  String get caseEventReviewFactReasons;
+
+  /// No description provided for @caseEventReviewFactRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to review'**
+  String get caseEventReviewFactRequested;
+
+  /// No description provided for @caseEventReviewFactTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target decision time'**
+  String get caseEventReviewFactTarget;
+
+  /// No description provided for @caseEventReviewFactMaximum.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum decision time'**
+  String get caseEventReviewFactMaximum;
+
+  /// No description provided for @caseEventStateDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get caseEventStateDraft;
+
+  /// No description provided for @caseEventStateUnderReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Under review'**
+  String get caseEventStateUnderReview;
+
+  /// No description provided for @caseEventStatePublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Published'**
+  String get caseEventStatePublished;
+
+  /// No description provided for @caseEventStateHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden'**
+  String get caseEventStateHidden;
+
+  /// No description provided for @caseEventStateCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get caseEventStateCancelled;
+
+  /// No description provided for @caseEventStateCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get caseEventStateCompleted;
+
+  /// No description provided for @caseEventReasonPilot.
+  ///
+  /// In en, this message translates to:
+  /// **'Pilot review of a Public Event'**
+  String get caseEventReasonPilot;
+
+  /// No description provided for @caseEventReasonTwoPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-person Public Event'**
+  String get caseEventReasonTwoPerson;
+
+  /// No description provided for @caseEventReasonGenderRestricted.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender restriction'**
+  String get caseEventReasonGenderRestricted;
+
+  /// No description provided for @caseEventReasonStopWordAmbiguous.
+  ///
+  /// In en, this message translates to:
+  /// **'Ambiguous stop-word match'**
+  String get caseEventReasonStopWordAmbiguous;
+
+  /// No description provided for @caseEventReasonStopWordAutoHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden after a stop-word match'**
+  String get caseEventReasonStopWordAutoHidden;
+
+  /// No description provided for @caseEventReviewAlwaysTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Always reviewed'**
+  String get caseEventReviewAlwaysTitle;
+
+  /// No description provided for @caseEventReviewAlwaysMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-person Public Events, events with a gender restriction and ambiguous stop-word matches stay in review after 24 hours, also for experienced Organizers.'**
+  String get caseEventReviewAlwaysMessage;
+
+  /// No description provided for @caseEventReviewFlaggedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-approved, flagged for post-publication review'**
+  String get caseEventReviewFlaggedTitle;
+
+  /// No description provided for @caseEventReviewFlaggedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The event was not decided in time and is published. Keep it published to close this review, or apply an action in the Earlier actions section.'**
+  String get caseEventReviewFlaggedMessage;
+
+  /// No description provided for @caseEventReviewPublishedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Published meanwhile'**
+  String get caseEventReviewPublishedTitle;
+
+  /// No description provided for @caseEventReviewPublishedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The event no longer waits for a decision. Review it after publication: apply an action in the Earlier actions section.'**
+  String get caseEventReviewPublishedMessage;
+
+  /// No description provided for @caseEventReviewApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve event'**
+  String get caseEventReviewApprove;
+
+  /// No description provided for @caseEventReviewDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline event'**
+  String get caseEventReviewDecline;
+
+  /// No description provided for @caseEventReviewKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep published'**
+  String get caseEventReviewKeep;
+
+  /// No description provided for @caseEventReviewApproveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve the event'**
+  String get caseEventReviewApproveTitle;
+
+  /// No description provided for @caseEventReviewApproveDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The event is published and the Organizer is notified. A rule and a reason are optional.'**
+  String get caseEventReviewApproveDescription;
+
+  /// No description provided for @caseEventReviewApproveSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve event'**
+  String get caseEventReviewApproveSubmit;
+
+  /// No description provided for @caseEventReviewDeclineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline the event'**
+  String get caseEventReviewDeclineTitle;
+
+  /// No description provided for @caseEventReviewDeclineDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The event returns to draft and the Organizer is notified. A rule and a reason are required.'**
+  String get caseEventReviewDeclineDescription;
+
+  /// No description provided for @caseEventReviewDeclineSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline event'**
+  String get caseEventReviewDeclineSubmit;
+
+  /// No description provided for @caseEventReviewKeepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the post-publication review'**
+  String get caseEventReviewKeepTitle;
+
+  /// No description provided for @caseEventReviewKeepDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The event stays published and no measure is applied. A rule and a reason are optional.'**
+  String get caseEventReviewKeepDescription;
+
+  /// No description provided for @caseEventReviewKeepSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep published'**
+  String get caseEventReviewKeepSubmit;
 }
 
 class _AdminModerationLocalizationsDelegate

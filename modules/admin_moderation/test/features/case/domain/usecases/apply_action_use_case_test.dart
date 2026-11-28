@@ -115,6 +115,85 @@ void main() {
     verifyNever(() => actions.createAction(any()));
   });
 
+  test('an approval needs no rule, but its review round is sent', () async {
+    final result = await useCase(
+      const ApplyActionParams(
+        request: ActionRequest(
+          caseId: 'case-1',
+          type: CaseActionType.approveEvent,
+          targetType: ReportTargetType.event,
+          targetId: 'event-1',
+          expectedTargetState: 'under_review',
+          reviewRound: 2,
+        ),
+      ),
+    );
+
+    expect(result.isRight(), isTrue);
+    final sent =
+        verify(() => actions.createAction(captureAny())).captured.single
+            as ActionRequest;
+    expect(sent.type, CaseActionType.approveEvent);
+    expect(sent.ruleCode, isNull);
+    expect(sent.reason, isNull);
+    expect(sent.reviewRound, 2);
+    expect(sent.expectedTargetState, 'under_review');
+  });
+
+  test('a decline needs a rule and a reason before any request', () async {
+    final result = await useCase(
+      const ApplyActionParams(
+        request: ActionRequest(
+          caseId: 'case-1',
+          type: CaseActionType.declineEvent,
+          targetType: ReportTargetType.event,
+          targetId: 'event-1',
+          reviewRound: 1,
+        ),
+      ),
+    );
+
+    expect(_code(result), 'ADMIN_REPORT_RULE_REQUIRED');
+    verifyNever(() => actions.createAction(any()));
+  });
+
+  test('an event decision without a review round is refused', () async {
+    final result = await useCase(
+      const ApplyActionParams(
+        request: ActionRequest(
+          caseId: 'case-1',
+          type: CaseActionType.approveEvent,
+          targetType: ReportTargetType.event,
+          targetId: 'event-1',
+        ),
+      ),
+    );
+
+    expect(_code(result), 'VALIDATION_ERROR');
+    verifyNever(() => actions.createAction(any()));
+  });
+
+  test('the review round is not sent with another action', () async {
+    await useCase(
+      const ApplyActionParams(
+        request: ActionRequest(
+          caseId: 'case-1',
+          type: CaseActionType.hideContent,
+          targetType: ReportTargetType.event,
+          targetId: 'event-1',
+          ruleCode: 'R6',
+          reason: 'Harassment',
+          reviewRound: 3,
+        ),
+      ),
+    );
+
+    final sent =
+        verify(() => actions.createAction(captureAny())).captured.single
+            as ActionRequest;
+    expect(sent.reviewRound, isNull);
+  });
+
   test('a duration outside the range is refused before any request', () async {
     final result = await useCase(
       const ApplyActionParams(

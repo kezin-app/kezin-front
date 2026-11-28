@@ -15,6 +15,7 @@ ActionRequest _request(
   String? reason,
   int? days,
   CaseRestrictionKind? kind,
+  int? round,
 }) => ActionRequest(
   caseId: 'case-1',
   type: type,
@@ -24,6 +25,7 @@ ActionRequest _request(
   reason: reason,
   durationDays: days,
   restrictionKind: kind,
+  reviewRound: round,
 );
 
 CaseTarget _target(ReportTargetType type, {bool owner = true}) => CaseTarget(
@@ -69,10 +71,34 @@ void main() {
 
     test('approve_event and restore need neither', () {
       expect(
-        ActionRules.validate(_request(CaseActionType.approveEvent)),
+        ActionRules.validate(_request(CaseActionType.approveEvent, round: 1)),
         isEmpty,
       );
       expect(ActionRules.validate(_request(CaseActionType.restore)), isEmpty);
+    });
+
+    test('an approval or a decline of an event needs the review round', () {
+      expect(
+        ActionRules.validate(_request(CaseActionType.approveEvent)),
+        {ActionFieldError.reviewRoundMissing},
+      );
+      expect(
+        ActionRules.validate(
+          _request(CaseActionType.declineEvent, rule: 'P19', reason: 'Dating'),
+        ),
+        {ActionFieldError.reviewRoundMissing},
+      );
+      expect(
+        ActionRules.validate(
+          _request(
+            CaseActionType.declineEvent,
+            rule: 'P19',
+            reason: 'Dating',
+            round: 2,
+          ),
+        ),
+        isEmpty,
+      );
     });
 
     test('a blank reason and an unknown rule count as missing', () {

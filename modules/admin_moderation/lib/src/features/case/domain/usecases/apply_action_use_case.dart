@@ -147,6 +147,9 @@ class ApplyActionUseCase extends UseCase<AppliedAction, ApplyActionParams> {
       liftReason: lifts
           ? (request.liftReason ?? ActionLiftReason.moderatorLifted)
           : null,
+      reviewRound: ActionRules.isEventDecision(request.type)
+          ? request.reviewRound
+          : null,
     );
   }
 
@@ -165,6 +168,9 @@ class ApplyActionUseCase extends UseCase<AppliedAction, ApplyActionParams> {
     }
     if (errors.contains(ActionFieldError.durationInvalid)) {
       return _failure(source, 422, 'ADMIN_REPORT_DURATION_INVALID');
+    }
+    if (errors.contains(ActionFieldError.reviewRoundMissing)) {
+      return _failure(source, 422, 'VALIDATION_ERROR');
     }
     if (errors.contains(ActionFieldError.restrictionKindMissing)) {
       return _failure(source, 422, 'VALIDATION_ERROR');

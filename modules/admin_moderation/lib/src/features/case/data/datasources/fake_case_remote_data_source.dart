@@ -4,6 +4,7 @@ import 'package:admin_moderation/src/common/data/fakes/fake_case_actions.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_case_assignments.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_case_replies.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_case_triage.dart';
+import 'package:admin_moderation/src/common/data/fakes/fake_event_reviews.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_report_seed.dart';
 import 'package:admin_moderation/src/features/case/data/datasources/case_remote_data_source.dart';
 import 'package:admin_moderation/src/features/case/data/models/case_list_remote_request.dart';
@@ -31,6 +32,7 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
     FakeCaseTriage triage,
     FakeCaseActions actions,
     FakeCaseReplies replies,
+    FakeEventReviews eventReviews,
   ) : this.withClock(
         DateTime.now,
         delay: const Duration(milliseconds: 300),
@@ -38,6 +40,7 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
         triage: triage,
         actions: actions,
         replies: replies,
+        eventReviews: eventReviews,
       );
 
   @visibleForTesting
@@ -48,10 +51,12 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
     FakeCaseTriage? triage,
     FakeCaseActions? actions,
     FakeCaseReplies? replies,
+    FakeEventReviews? eventReviews,
   }) : _assignments = assignments ?? FakeCaseAssignments(),
        _triage = triage ?? FakeCaseTriage(),
        _actions = actions ?? FakeCaseActions(),
-       _replies = replies ?? FakeCaseReplies();
+       _replies = replies ?? FakeCaseReplies(),
+       _eventReviews = eventReviews ?? FakeEventReviews();
 
   final DateTime Function() _now;
   final Duration delay;
@@ -59,6 +64,7 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
   final FakeCaseTriage _triage;
   final FakeCaseActions _actions;
   final FakeCaseReplies _replies;
+  final FakeEventReviews _eventReviews;
 
   static const _casesPath = '/v1/admin/reports/cases';
 
@@ -303,7 +309,9 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
         caseNumber: number,
         caseGroupId: null,
         kind: queued.caseKind,
-        status: _statusOf(reply, triage, queued),
+        status: _eventReviews.isDecided(FakeEventReviews.eventIdOf(id))
+            ? AdminReportCaseStatus.decided
+            : _statusOf(reply, triage, queued),
         outcome: reply?.outcome,
         category: queued.category,
         severity: triage?.severity ?? queued.severity,
@@ -516,7 +524,15 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
         targetType: item.targetType,
         targetId: item.targetId,
         owner: owner,
-        snapshot: _snapshot(item, received),
+        snapshot: _snapshot(
+          item,
+          received,
+          eventState: item.kind == AdminReportCaseKind.eventReview
+              ? _eventReviews
+                    .snapshotStateOf(FakeEventReviews.eventIdOf(item.caseId))
+                    .value
+              : EventState.published.value,
+        ),
       ),
       evidence: [
         for (var i = 0; i < entry.evidenceCount; i++)
@@ -647,8 +663,9 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
 
   static AdminReportTargetSnapshot? _snapshot(
     AdminReportCaseListItem item,
-    DateTime at,
-  ) {
+    DateTime at, {
+    required String eventState,
+  }) {
     final id = item.caseId;
     switch (item.targetType) {
       case AdminReportTargetType.platform:
@@ -660,7 +677,7 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
             'description': 'An open-air meetup for 12 people.',
             'start_at': at.add(const Duration(days: 3)).toIso8601String(),
             'place': 'Central Park, Almaty',
-            'state': 'published',
+            'state': eventState,
             'history': [
               {
                 'changed_at': at.subtract(const Duration(days: 2)).toString(),

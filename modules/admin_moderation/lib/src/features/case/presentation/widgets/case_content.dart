@@ -1,32 +1,12 @@
-import 'dart:async';
-
-import 'package:admin_moderation/src/common/presentation/extensions/admin_moderation_context_x.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_case_kind.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_detail.dart';
-import 'package:admin_moderation/src/features/case/domain/entities/case_list_item.dart';
-import 'package:admin_moderation/src/features/case/presentation/blocs/case/case_bloc.dart';
-import 'package:admin_moderation/src/features/case/presentation/extensions/case_formatter.dart';
-import 'package:admin_moderation/src/features/case/presentation/widgets/case_actions_section.dart';
-import 'package:admin_moderation/src/features/case/presentation/widgets/case_header.dart';
-import 'package:admin_moderation/src/features/case/presentation/widgets/case_interim_banner.dart';
-import 'package:admin_moderation/src/features/case/presentation/widgets/case_interim_dialog.dart';
-import 'package:admin_moderation/src/features/case/presentation/widgets/case_overview_section.dart';
-import 'package:admin_moderation/src/features/case/presentation/widgets/case_party_cases_section.dart';
-import 'package:admin_moderation/src/features/case/presentation/widgets/case_reply_section.dart';
-import 'package:admin_moderation/src/features/case/presentation/widgets/case_report_section.dart';
-import 'package:admin_moderation/src/features/case/presentation/widgets/case_target_section.dart';
-import 'package:admin_moderation/src/features/case/presentation/widgets/case_timeline_section.dart';
-import 'package:admin_moderation/src/features/case/presentation/widgets/case_triage_section.dart';
-import 'package:auto_route/auto_route.dart';
-import 'package:design_system/design_system.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:admin_moderation/src/features/case/presentation/widgets/case_page.dart';
+import 'package:admin_moderation/src/features/case/presentation/widgets/event_review_scope.dart';
+import 'package:flutter/widgets.dart';
 
-/// An opened case as a page: the head, the interim-measure flag of a triaged
-/// S1 case, then the case, its triage (for the roles that may), the report, the
-/// target as reported, the earlier cases of both parties, the actions, the
-/// reply and the timeline (BRQ-13 S1 step 3). Support sees the same page
-/// without assignment controls. While a refresh runs the page stays and a
-/// progress line shows above it.
+/// An opened case on screen. A pre-publication review case (`event_review`)
+/// also loads the review of its event (reasons, deadlines, state, round);
+/// every other case is the plain [CasePage] (BRQ-13 S1 step 3; BRQ-04 S4).
 class CaseContent extends StatelessWidget {
   const CaseContent({
     required this.opened,
@@ -41,78 +21,24 @@ class CaseContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
     final detail = opened.detail;
-    final formatter = CaseFormatter(l10n: l10n, now: loadedAt);
-    final reporter = detail.reporter;
-    final owner = detail.target.owner;
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(KezinSpacing.spacing24),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1120),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing24,
-            children: [
-              if (refreshing) KezinProgress(semanticLabel: l10n.caseLoading),
-              CaseHeader(
-                detail: detail,
-                formatter: formatter,
-                actions: [
-                  KezinButton(
-                    label: l10n.caseRefresh,
-                    type: KezinButtonType.text,
-                    size: KezinButtonSize.small,
-                    expand: false,
-                    onPressed: refreshing
-                        ? null
-                        : () => context.read<CaseBloc>().add(
-                            const CaseRefreshedEvent(),
-                          ),
-                  ),
-                  KezinButton(
-                    label: l10n.caseBack,
-                    type: KezinButtonType.outlined,
-                    size: KezinButtonSize.small,
-                    expand: false,
-                    onPressed: () => context.router.maybePop(),
-                  ),
-                ],
-              ),
-              if (detail.isInterimMeasurePending)
-                CaseInterimBanner(
-                  onApply: opened.canAct
-                      ? () => unawaited(CaseInterimFlow.run(context))
-                      : null,
-                ),
-              CaseOverviewSection(opened: opened, formatter: formatter),
-              if (opened.canTriage && detail.isTriageOpen)
-                CaseTriageSection(detail: detail),
-              CaseReportSection(detail: detail),
-              CaseTargetSection(detail: detail, formatter: formatter),
-              if (reporter != null)
-                CasePartyCasesSection(
-                  title: l10n.caseSectionReporterCases,
-                  tableLabel: l10n.caseListTableLabelReporter,
-                  history: detail.reporterHistory,
-                  query: CaseListQuery.reporter(reporter.userId),
-                  caseId: detail.caseId,
-                ),
-              if (owner != null)
-                CasePartyCasesSection(
-                  title: l10n.caseSectionOwnerCases,
-                  tableLabel: l10n.caseListTableLabelOwner,
-                  history: detail.targetOwnerHistory,
-                  query: CaseListQuery.targetOwner(owner.userId),
-                  caseId: detail.caseId,
-                ),
-              CaseActionsSection(opened: opened, formatter: formatter),
-              CaseReplySection(opened: opened, formatter: formatter),
-              CaseTimelineSection(detail: detail, formatter: formatter),
-            ],
-          ),
-        ),
+    final eventId = detail.kind == ReportCaseKind.eventReview
+        ? detail.target.id
+        : null;
+    if (eventId == null) {
+      return CasePage(
+        opened: opened,
+        loadedAt: loadedAt,
+        refreshing: refreshing,
+      );
+    }
+    return EventReviewScope(
+      eventId: eventId,
+      builder: (context, review) => CasePage(
+        opened: opened,
+        loadedAt: loadedAt,
+        refreshing: refreshing,
+        eventReview: review,
       ),
     );
   }
