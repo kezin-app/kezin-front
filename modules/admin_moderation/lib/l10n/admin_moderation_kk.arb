@@ -670,5 +670,68 @@
   "moderationRuleR14": "Саяси жиналыс",
   "moderationRuleR15": "Платформа әрекеті",
   "moderationRuleR16": "Басқа",
-  "moderationRuleR17": "Танысуға немесе жыныстық қарым-қатынасқа арналған кездесу"
+  "moderationRuleR17": "Танысуға немесе жыныстық қарым-қатынасқа арналған кездесу",
+  "caseReplyIntro": "Шешімді және үлгіні таңдаңыз, содан кейін мәтінді шағым иесінің тілінде өңдеп, жіберіңіз.",
+  "caseReplyOutcomeGroup": "Шағымның қорытындысы",
+  "caseReplyOutcomeActionTakenHint": "Осы өтініш бойынша әрекет қажет.",
+  "caseReplyOutcomeNoViolationHint": "Шағым иесіне бұзушылық табылмағаны хабарланады.",
+  "caseReplyTemplateLabel": "Үлгі",
+  "caseReplyTemplatePlaceholder": "Үлгіні таңдаңыз",
+  "caseReplyTemplatesLoading": "Үлгілер жүктелуде",
+  "caseReplyTemplatesError": "Жауап үлгілерін жүктеу мүмкін болмады.",
+  "caseReplyTemplatesRetry": "Қайталау",
+  "caseReplyTextLabel": "Жауап мәтіні",
+  "caseReplyTextHelper": "Шағым иесі бұл мәтінді қолданбада көреді. Оны шағым иесінің тілінде өңдеңіз.",
+  "caseReplyErrorPlaceholder": "Жауапты жібермес бұрын жақшадағы бөліктерді толтырыңыз.",
+  "caseReplyErrorTooLong": "Жауап {max} таңбадан ұзын.",
+  "@caseReplyErrorTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "caseReplyGroupLabel": "Осы нысан бойынша әр шағым иесіне жіберу",
+  "caseReplyGroupHelper": "Бұл топта {count} шағым бар. Әр шағым иесі жауап алады, ол әр өтінішке жазылады.",
+  "@caseReplyGroupHelper": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caseReplyBadFaithLabel": "Арам ниетті шағым ретінде белгілеу",
+  "caseReplyBadFaithHelper": "Бір пайдаланушыға қайталанған негізсіз шағымдар шағым иесінің бұзушылығы болып саналады.",
+  "caseReplyEmailNote": "Бұл қонақтың шағымы. Жауап {email} электрондық поштасына жіберіледі.",
+  "@caseReplyEmailNote": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "caseReplyEmailNoteNoAddress": "Бұл қонақтың шағымы. Жауап электрондық пошта арқылы жіберіледі.",
+  "caseReplyReportedUserNote": "Шағым жасалған пайдаланушы шара туралы тек әрекет хабарландыруы арқылы біледі, бұл жауап арқылы емес.",
+  "caseReplySubmit": "Жауапты жіберу",
+  "caseReplyErrorTitle": "Жауап жіберілмеді",
+  "caseReplyErrorForbidden": "Рөліңіз жауап жіберуге мүмкіндік бермейді.",
+  "caseReplyErrorNotAllowed": "Бұл өтінішке қазір жауап беру мүмкін емес. Ол жаңартылды.",
+  "caseReplyErrorActionRequired": "«Шара қабылданды» үшін өтініш бойынша кемінде бір әрекет қажет. Алдымен әрекетті қолданыңыз немесе «Бұзушылық табылмады» таңдаңыз.",
+  "caseReplyErrorTemplate": "Үлгі табылмады. Басқасын таңдаңыз.",
+  "caseReplyErrorClosed": "Өтініш жабылған.",
+  "caseReplyErrorInvalid": "Жауап дұрыс толтырылмаған. Үлгі мен мәтінді тексеріңіз.",
+  "caseReplyError": "Жауапты жіберу мүмкін болмады. Қайталап көріңіз.",
+  "caseReplySentSnackbar": "Жауап жіберілді. Шағым иесі күйді қолданбада көреді.",
+  "caseReplySentSnackbarGuest": "Жауап электрондық пошта арқылы жіберілді.",
+  "caseReplySentSnackbarGroup": "Жауап осы нысан бойынша әр шағым иесіне жіберілді.",
+  "caseReplyVisibleInApp": "Шағым иесі бұл күйді және жауапты қолданбада көреді.",
+  "caseReplySentByEmail": "Жауап {email} электрондық поштасына жіберілді.",
+  "@caseReplySentByEmail": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "caseReplySentByEmailNoAddress": "Жауап электрондық пошта арқылы жіберілді."
 }

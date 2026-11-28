@@ -1,6 +1,7 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_case_assignments.dart';
+import 'package:admin_moderation/src/common/data/fakes/fake_case_replies.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_case_triage.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_report_seed.dart';
 import 'package:admin_moderation/src/features/queue/data/datasources/queue_remote_data_source.dart';
@@ -25,11 +26,13 @@ class FakeQueueRemoteDataSource implements QueueRemoteDataSource {
   FakeQueueRemoteDataSource(
     FakeCaseAssignments assignments,
     FakeCaseTriage triage,
+    FakeCaseReplies replies,
   ) : this.withClock(
         DateTime.now,
         delay: const Duration(milliseconds: 300),
         assignments: assignments,
         triage: triage,
+        replies: replies,
       );
 
   @visibleForTesting
@@ -38,13 +41,16 @@ class FakeQueueRemoteDataSource implements QueueRemoteDataSource {
     this.delay = Duration.zero,
     FakeCaseAssignments? assignments,
     FakeCaseTriage? triage,
+    FakeCaseReplies? replies,
   }) : _assignments = assignments ?? FakeCaseAssignments(),
-       _triage = triage ?? FakeCaseTriage();
+       _triage = triage ?? FakeCaseTriage(),
+       _replies = replies ?? FakeCaseReplies();
 
   final DateTime Function() _now;
   final Duration delay;
   final FakeCaseAssignments _assignments;
   final FakeCaseTriage _triage;
+  final FakeCaseReplies _replies;
 
   static const _path = '/v1/admin/reports/queue';
   @override
@@ -64,7 +70,8 @@ class FakeQueueRemoteDataSource implements QueueRemoteDataSource {
     final now = _now().toUtc();
     final items =
         [
-            for (final item in FakeReportSeed.seed(now)) _changed(item),
+            for (final item in FakeReportSeed.seed(now))
+              if (!_answered(item)) _changed(item),
           ].where((item) => _matches(item, request)).toList()
           ..sort((a, b) => _compare(a, b, request));
 
@@ -84,6 +91,20 @@ class FakeQueueRemoteDataSource implements QueueRemoteDataSource {
         hasPrevious: page > 1,
       ),
     );
+  }
+
+  /// Whether the item is no longer open: its case got a reply, or every
+  /// member case of its group did (the queue lists open cases only). The
+  /// member ids are the ones `FakeCaseRemoteDataSource` gives them.
+  bool _answered(AdminReportQueueItem item) {
+    final caseId = item.caseId;
+    if (caseId != null) return _replies.of(caseId) != null;
+    final groupId = item.caseGroupId;
+    if (groupId == null) return false;
+    return item.reportsCount > 0 &&
+        [
+          for (var i = 0; i < item.reportsCount; i++) 'case-$groupId-${i + 1}',
+        ].every((id) => _replies.of(id) != null);
   }
 
   /// The seeded item with what staff changed since the app started: the

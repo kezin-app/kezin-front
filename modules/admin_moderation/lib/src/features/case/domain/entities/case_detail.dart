@@ -294,6 +294,19 @@ final class CaseDetail extends Equatable {
   bool get isTriageOpen =>
       status == ReportCaseStatus.received || status == ReportCaseStatus.triaged;
 
+  /// Whether the case can still get its reasoned reply: a report or a guest
+  /// complaint that has no reply yet and is received, triaged or decided
+  /// (BRQ-13 S1 step 5; "No violation found" needs no action, so a case need
+  /// not be decided first). The server stays the authority
+  /// (`ADMIN_REPORT_REPLY_NOT_ALLOWED`).
+  bool get canReply =>
+      reply == null &&
+      (kind == ReportCaseKind.report ||
+          kind == ReportCaseKind.guestComplaint) &&
+      (status == ReportCaseStatus.received ||
+          status == ReportCaseStatus.triaged ||
+          status == ReportCaseStatus.decided);
+
   /// Whether a triaged S1 case still lacks its interim measure (hide
   /// content, suspend pending review): the case stays flagged until an
   /// interim action exists (BRQ-13 S1 step 4). Read from the server's own

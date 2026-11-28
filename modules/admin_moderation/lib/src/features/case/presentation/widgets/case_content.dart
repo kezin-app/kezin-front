@@ -108,7 +108,7 @@ class CaseContent extends StatelessWidget {
                   caseId: detail.caseId,
                 ),
               CaseActionsSection(opened: opened, formatter: formatter),
-              CaseReplySection(detail: detail, formatter: formatter),
+              CaseReplySection(opened: opened, formatter: formatter),
               CaseTimelineSection(detail: detail, formatter: formatter),
             ],
           ),

@@ -1,9 +1,11 @@
 import 'dart:async';
 
+import 'package:admin_moderation/src/common/domain/entities/report_case_kind.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/admin_moderation_context_x.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case/case_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_action/case_action_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_assignment/case_assignment_bloc.dart';
+import 'package:admin_moderation/src/features/case/presentation/blocs/case_reply/case_reply_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_triage/case_triage_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/extensions/case_failure_text_x.dart';
 import 'package:admin_moderation/src/features/case/presentation/extensions/case_labels_x.dart';
@@ -92,6 +94,32 @@ class CaseView extends StatelessWidget {
               tone: followUpFailure == null
                   ? KezinSnackbarTone.success
                   : KezinSnackbarTone.error,
+            );
+          }
+        },
+      ),
+      BlocListener<CaseReplyBloc, CaseReplyState>(
+        listenWhen: (previous, current) => previous.status != current.status,
+        listener: (context, state) {
+          final l10n = context.l10n;
+          final failure = state.failure;
+          final replied = state.replied;
+          if (failure != null) {
+            // The form shows the failure and keeps the text; a case that
+            // cannot be answered any more is reloaded.
+            if (failure.isReplyStale) {
+              context.read<CaseBloc>().add(const CaseRefreshedEvent());
+            }
+          } else if (replied != null && state.status is SuccessStateStatus) {
+            context.read<CaseBloc>().add(CaseReplacedEvent(replied));
+            KezinSnackbar.show(
+              context,
+              message: replied.kind == ReportCaseKind.guestComplaint
+                  ? l10n.caseReplySentSnackbarGuest
+                  : state.toGroup
+                  ? l10n.caseReplySentSnackbarGroup
+                  : l10n.caseReplySentSnackbar,
+              tone: KezinSnackbarTone.success,
             );
           }
         },

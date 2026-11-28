@@ -1262,4 +1262,136 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
   @override
   String get moderationRuleR17 =>
       'Танысуға немесе жыныстық қарым-қатынасқа арналған кездесу';
+
+  @override
+  String get caseReplyIntro =>
+      'Шешімді және үлгіні таңдаңыз, содан кейін мәтінді шағым иесінің тілінде өңдеп, жіберіңіз.';
+
+  @override
+  String get caseReplyOutcomeGroup => 'Шағымның қорытындысы';
+
+  @override
+  String get caseReplyOutcomeActionTakenHint =>
+      'Осы өтініш бойынша әрекет қажет.';
+
+  @override
+  String get caseReplyOutcomeNoViolationHint =>
+      'Шағым иесіне бұзушылық табылмағаны хабарланады.';
+
+  @override
+  String get caseReplyTemplateLabel => 'Үлгі';
+
+  @override
+  String get caseReplyTemplatePlaceholder => 'Үлгіні таңдаңыз';
+
+  @override
+  String get caseReplyTemplatesLoading => 'Үлгілер жүктелуде';
+
+  @override
+  String get caseReplyTemplatesError =>
+      'Жауап үлгілерін жүктеу мүмкін болмады.';
+
+  @override
+  String get caseReplyTemplatesRetry => 'Қайталау';
+
+  @override
+  String get caseReplyTextLabel => 'Жауап мәтіні';
+
+  @override
+  String get caseReplyTextHelper =>
+      'Шағым иесі бұл мәтінді қолданбада көреді. Оны шағым иесінің тілінде өңдеңіз.';
+
+  @override
+  String get caseReplyErrorPlaceholder =>
+      'Жауапты жібермес бұрын жақшадағы бөліктерді толтырыңыз.';
+
+  @override
+  String caseReplyErrorTooLong(int max) {
+    return 'Жауап $max таңбадан ұзын.';
+  }
+
+  @override
+  String get caseReplyGroupLabel => 'Осы нысан бойынша әр шағым иесіне жіберу';
+
+  @override
+  String caseReplyGroupHelper(int count) {
+    return 'Бұл топта $count шағым бар. Әр шағым иесі жауап алады, ол әр өтінішке жазылады.';
+  }
+
+  @override
+  String get caseReplyBadFaithLabel => 'Арам ниетті шағым ретінде белгілеу';
+
+  @override
+  String get caseReplyBadFaithHelper =>
+      'Бір пайдаланушыға қайталанған негізсіз шағымдар шағым иесінің бұзушылығы болып саналады.';
+
+  @override
+  String caseReplyEmailNote(String email) {
+    return 'Бұл қонақтың шағымы. Жауап $email электрондық поштасына жіберіледі.';
+  }
+
+  @override
+  String get caseReplyEmailNoteNoAddress =>
+      'Бұл қонақтың шағымы. Жауап электрондық пошта арқылы жіберіледі.';
+
+  @override
+  String get caseReplyReportedUserNote =>
+      'Шағым жасалған пайдаланушы шара туралы тек әрекет хабарландыруы арқылы біледі, бұл жауап арқылы емес.';
+
+  @override
+  String get caseReplySubmit => 'Жауапты жіберу';
+
+  @override
+  String get caseReplyErrorTitle => 'Жауап жіберілмеді';
+
+  @override
+  String get caseReplyErrorForbidden =>
+      'Рөліңіз жауап жіберуге мүмкіндік бермейді.';
+
+  @override
+  String get caseReplyErrorNotAllowed =>
+      'Бұл өтінішке қазір жауап беру мүмкін емес. Ол жаңартылды.';
+
+  @override
+  String get caseReplyErrorActionRequired =>
+      '«Шара қабылданды» үшін өтініш бойынша кемінде бір әрекет қажет. Алдымен әрекетті қолданыңыз немесе «Бұзушылық табылмады» таңдаңыз.';
+
+  @override
+  String get caseReplyErrorTemplate => 'Үлгі табылмады. Басқасын таңдаңыз.';
+
+  @override
+  String get caseReplyErrorClosed => 'Өтініш жабылған.';
+
+  @override
+  String get caseReplyErrorInvalid =>
+      'Жауап дұрыс толтырылмаған. Үлгі мен мәтінді тексеріңіз.';
+
+  @override
+  String get caseReplyError =>
+      'Жауапты жіберу мүмкін болмады. Қайталап көріңіз.';
+
+  @override
+  String get caseReplySentSnackbar =>
+      'Жауап жіберілді. Шағым иесі күйді қолданбада көреді.';
+
+  @override
+  String get caseReplySentSnackbarGuest =>
+      'Жауап электрондық пошта арқылы жіберілді.';
+
+  @override
+  String get caseReplySentSnackbarGroup =>
+      'Жауап осы нысан бойынша әр шағым иесіне жіберілді.';
+
+  @override
+  String get caseReplyVisibleInApp =>
+      'Шағым иесі бұл күйді және жауапты қолданбада көреді.';
+
+  @override
+  String caseReplySentByEmail(String email) {
+    return 'Жауап $email электрондық поштасына жіберілді.';
+  }
+
+  @override
+  String get caseReplySentByEmailNoAddress =>
+      'Жауап электрондық пошта арқылы жіберілді.';
 }
