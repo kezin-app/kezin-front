@@ -26,7 +26,7 @@ extension ActionRequestMapper on ActionRequest {
       evidenceRef: evidenceRef,
       authorityOrderRef: authorityOrderRef,
       expectedTargetState: _eventState(expectedTargetState),
-      reviewRound: null,
+      reviewRound: reviewRound,
       restoreReason: switch (liftReason) {
         ActionLiftReason.appealUpheld => api.LiftReason.appealUpheld,
         ActionLiftReason.moderatorLifted => api.LiftReason.moderatorLifted,

@@ -1,6 +1,7 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_case_actions.dart';
+import 'package:admin_moderation/src/common/data/fakes/fake_event_reviews.dart';
 import 'package:admin_moderation/src/features/case/data/datasources/action_remote_data_source.dart';
 import 'package:admin_moderation/src/features/case/data/datasources/case_remote_data_source.dart';
 import 'package:dio/dio.dart';
@@ -25,6 +26,7 @@ class FakeActionRemoteDataSource implements ActionRemoteDataSource {
   FakeActionRemoteDataSource(
     CaseRemoteDataSource cases,
     FakeCaseActions actions,
+    FakeEventReviews eventReviews,
     AdminStaffSessionContract session,
   ) : this.withClock(
         cases,
@@ -32,6 +34,7 @@ class FakeActionRemoteDataSource implements ActionRemoteDataSource {
         session,
         delay: const Duration(milliseconds: 300),
         actions: actions,
+        eventReviews: eventReviews,
       );
 
   @visibleForTesting
@@ -41,12 +44,15 @@ class FakeActionRemoteDataSource implements ActionRemoteDataSource {
     this._session, {
     this.delay = Duration.zero,
     FakeCaseActions? actions,
-  }) : _actions = actions ?? FakeCaseActions();
+    FakeEventReviews? eventReviews,
+  }) : _actions = actions ?? FakeCaseActions(),
+       _eventReviews = eventReviews ?? FakeEventReviews();
 
   final CaseRemoteDataSource _cases;
   final DateTime Function() _now;
   final Duration delay;
   final FakeCaseActions _actions;
+  final FakeEventReviews _eventReviews;
   final AdminStaffSessionContract? _session;
 
   static const _path = '/v1/admin/reports/actions';
@@ -79,17 +85,55 @@ class FakeActionRemoteDataSource implements ActionRemoteDataSource {
     _validate(request);
     final reverted = _reverted(request, found);
     final expected = request.expectedTargetState;
-    if (request.targetType == AdminReportActionTargetType.event &&
+    final isDecision =
+        request.actionType == AdminReportActionType.approveEvent ||
+        request.actionType == AdminReportActionType.declineEvent;
+    if (isDecision) {
+      _checkEventDecision(request, found);
+    } else if (request.targetType == AdminReportActionTargetType.event &&
         expected != null &&
         expected != _eventState(request.targetId)) {
       throw _error(409, 'ADMIN_REPORT_TARGET_STATE_CONFLICT');
     }
-    return _write(request, found, reverted);
+    final written = _write(request, found, reverted);
+    if (isDecision) {
+      _eventReviews.decide(request.targetId, request.actionType);
+    }
+    return written;
   }
 
-  EventState _eventState(String targetId) => targetId == changedEventTargetId
-      ? EventState.cancelled
-      : EventState.published;
+  /// The event decision of an `event_review` case: the event must still be
+  /// in the state and the round the moderator saw, and still undecided
+  /// (`ADMIN_REPORT_TARGET_STATE_CONFLICT`; adversary F8). An approval of
+  /// an auto-approved event only closes its post-publication review.
+  void _checkEventDecision(
+    AdminReportActionCreateRequest request,
+    AdminReportCaseResponse found,
+  ) {
+    final eventId = request.targetId;
+    final spec = _eventReviews.specOf(eventId);
+    if (found.kind != AdminReportCaseKind.eventReview ||
+        request.targetType != AdminReportActionTargetType.event ||
+        spec == null) {
+      throw _error(422, 'ADMIN_REPORT_TARGET_TYPE_MISMATCH');
+    }
+    final round = request.reviewRound;
+    if (round == null) throw _error(422, 'VALIDATION_ERROR');
+    if (_eventReviews.isDecided(eventId) ||
+        round != spec.round ||
+        request.expectedTargetState != _eventReviews.stateOf(eventId)) {
+      throw _error(409, 'ADMIN_REPORT_TARGET_STATE_CONFLICT');
+    }
+  }
+
+  EventState _eventState(String targetId) {
+    if (_eventReviews.specOf(targetId) != null) {
+      return _eventReviews.stateOf(targetId);
+    }
+    return targetId == changedEventTargetId
+        ? EventState.cancelled
+        : EventState.published;
+  }
 
   void _validate(AdminReportActionCreateRequest request) {
     final type = request.actionType;
@@ -190,7 +234,7 @@ class FakeActionRemoteDataSource implements ActionRemoteDataSource {
       evidenceRef: request.evidenceRef,
       authorityOrderRef: request.authorityOrderRef,
       expectedTargetState: request.expectedTargetState,
-      reviewRound: null,
+      reviewRound: request.reviewRound,
       restoreReason: request.restoreReason,
       rejectedAt: null,
       rejectionReason: null,

@@ -1,3 +1,4 @@
+import 'package:admin_moderation/gen/l10n/admin_moderation_localizations.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_severity.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_target_type.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/admin_moderation_context_x.dart';
@@ -6,6 +7,7 @@ import 'package:admin_moderation/src/features/case/domain/entities/action_reques
 import 'package:admin_moderation/src/features/case/domain/entities/action_rules.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_detail.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_enums.dart';
+import 'package:admin_moderation/src/features/case/domain/entities/event_review.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/moderation_rule.dart';
 import 'package:admin_moderation/src/features/case/domain/usecases/apply_action_use_case.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_action/case_action_bloc.dart';
@@ -28,13 +30,18 @@ import 'package:shared/ui_desktop.dart';
 abstract final class CaseActionDialog {
   /// Opens the dialog for [detail]. [interim] offers only the measures of
   /// an S1 interim measure and sends `is_interim`; [restores] turns it
-  /// into the restore of that earlier action. Completes with true when an
-  /// action was applied.
+  /// into the restore of that earlier action. [review] is the review of the
+  /// event of an `event_review` case: an action on the event then expects
+  /// the state it shows, and a [decision] (approve, decline or keep
+  /// published) is the only action the dialog offers and carries the review
+  /// round. Completes with true when an action was applied.
   static Future<bool> show(
     BuildContext context, {
     required CaseDetail detail,
     bool interim = false,
     CaseAction? restores,
+    EventReview? review,
+    EventReviewDecision? decision,
   }) async {
     final bloc = context.read<CaseActionBloc>()
       ..add(const CaseActionResetEvent());
@@ -46,6 +53,8 @@ abstract final class CaseActionDialog {
           detail: detail,
           interim: interim,
           restores: restores,
+          review: review,
+          decision: decision,
         ),
       ),
     );
@@ -58,12 +67,16 @@ class CaseActionDialogContent extends StatefulWidget {
     required this.detail,
     this.interim = false,
     this.restores,
+    this.review,
+    this.decision,
     super.key,
   });
 
   final CaseDetail detail;
   final bool interim;
   final CaseAction? restores;
+  final EventReview? review;
+  final EventReviewDecision? decision;
 
   @override
   State<CaseActionDialogContent> createState() =>
@@ -92,7 +105,16 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
   void initState() {
     super.initState();
     final restores = widget.restores;
-    if (restores != null) {
+    final decision = widget.decision;
+    if (decision != null) {
+      _choices = [
+        ActionChoice(
+          type: decision.actionType,
+          targetType: ReportTargetType.event,
+          targetId: widget.detail.target.id ?? widget.review?.eventId ?? '',
+        ),
+      ];
+    } else if (restores != null) {
       _choices = [
         ActionChoice(
           type: CaseActionType.restore,
@@ -148,8 +170,10 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
           ? _authority.text
           : null,
       expectedTargetState: choice.targetType == ReportTargetType.event
-          ? detail.target.snapshot?.details.eventState
+          ? widget.review?.state.value ??
+                detail.target.snapshot?.details.eventState
           : null,
+      reviewRound: widget.decision == null ? null : widget.review?.reviewRound,
     );
   }
 
@@ -201,6 +225,28 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
     );
   }
 
+  String _decisionTitle(AdminModerationLocalizations l10n) =>
+      switch (widget.decision) {
+        EventReviewDecision.decline => l10n.caseEventReviewDeclineTitle,
+        EventReviewDecision.keepPublished => l10n.caseEventReviewKeepTitle,
+        _ => l10n.caseEventReviewApproveTitle,
+      };
+
+  String _decisionDescription(AdminModerationLocalizations l10n) =>
+      switch (widget.decision) {
+        EventReviewDecision.decline => l10n.caseEventReviewDeclineDescription,
+        EventReviewDecision.keepPublished =>
+          l10n.caseEventReviewKeepDescription,
+        _ => l10n.caseEventReviewApproveDescription,
+      };
+
+  String _decisionSubmit(AdminModerationLocalizations l10n) =>
+      switch (widget.decision) {
+        EventReviewDecision.decline => l10n.caseEventReviewDeclineSubmit,
+        EventReviewDecision.keepPublished => l10n.caseEventReviewKeepSubmit,
+        _ => l10n.caseEventReviewApproveSubmit,
+      };
+
   void _onResult(BuildContext context, CaseActionState state) {
     final failure = state.failure;
     if (failure == null) {
@@ -247,12 +293,16 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
             ? l10n.caseActionErrorReason
             : null;
         return KezinDialog<bool>(
-          title: restores != null
+          title: widget.decision != null
+              ? _decisionTitle(l10n)
+              : restores != null
               ? l10n.caseActionRestoreDialogTitle
               : widget.interim
               ? l10n.caseActionInterimDialogTitle
               : l10n.caseActionDialogTitle,
-          description: restores != null
+          description: widget.decision != null
+              ? _decisionDescription(l10n)
+              : restores != null
               ? l10n.caseActionRestoreDialogDescription(
                   restores.type.label(l10n),
                 )
@@ -260,7 +310,9 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
               ? l10n.caseActionInterimDialogDescription
               : l10n.caseActionDialogDescription,
           primaryAction: KezinOverlayAction<bool>(
-            label: restores != null
+            label: widget.decision != null
+                ? _decisionSubmit(l10n)
+                : restores != null
                 ? l10n.caseActionRestoreSubmit
                 : l10n.caseActionSubmit,
             closes: false,
@@ -362,7 +414,10 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
                         : null,
                     digitsOnly: true,
                   ),
-            evidence: type == null || type == CaseActionType.restore
+            evidence:
+                type == null ||
+                    type == CaseActionType.restore ||
+                    widget.decision != null
                 ? null
                 : KezinActionTextInput(
                     label: l10n.caseActionEvidenceLabel,

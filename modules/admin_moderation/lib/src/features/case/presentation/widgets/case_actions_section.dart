@@ -6,6 +6,7 @@ import 'package:admin_moderation/src/common/presentation/extensions/admin_modera
 import 'package:admin_moderation/src/features/case/domain/entities/action_options.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_detail.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_enums.dart';
+import 'package:admin_moderation/src/features/case/domain/entities/event_review.dart';
 import 'package:admin_moderation/src/features/case/presentation/extensions/action_labels_x.dart';
 import 'package:admin_moderation/src/features/case/presentation/extensions/case_formatter.dart';
 import 'package:admin_moderation/src/features/case/presentation/extensions/case_labels_x.dart';
@@ -22,11 +23,16 @@ class CaseActionsSection extends StatelessWidget {
   const CaseActionsSection({
     required this.opened,
     required this.formatter,
+    this.eventReview,
     super.key,
   });
 
   final OpenedCase opened;
   final CaseFormatter formatter;
+
+  /// The review of the event of an `event_review` case: an action on the
+  /// event expects the state it shows, not the one of the snapshot.
+  final EventReview? eventReview;
 
   CaseDetail get _detail => opened.detail;
 
@@ -51,8 +57,13 @@ class CaseActionsSection extends StatelessWidget {
               label: l10n.caseActionApplyButton,
               size: KezinButtonSize.small,
               expand: false,
-              onPressed: () =>
-                  unawaited(CaseActionDialog.show(context, detail: detail)),
+              onPressed: () => unawaited(
+                CaseActionDialog.show(
+                  context,
+                  detail: detail,
+                  review: eventReview,
+                ),
+              ),
             )
           : null,
       child: KezinCaseTimeline(

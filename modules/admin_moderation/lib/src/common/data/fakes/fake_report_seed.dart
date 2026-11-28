@@ -245,6 +245,48 @@ abstract final class FakeReportSeed {
               : AdminReportCaseStatus.triaged,
           assignee: i % 3 == 0 ? moderator : null,
         ),
+      // Event reviews of Story 202.6: always reviewed after 24 hours, flagged
+      // after auto-approval, ambiguous match, and one that auto-approves
+      // while a moderator reads it.
+      _case(
+        now,
+        number: 'C-2026-0446',
+        kind: AdminReportCaseKind.eventReview,
+        title: 'Coffee for two',
+        target: AdminReportTargetType.event,
+        age: const Duration(hours: 30),
+        legalDueAt: now.subtract(const Duration(hours: 30)).add(day),
+        targetIn: const Duration(hours: 2),
+      ),
+      _case(
+        now,
+        number: 'C-2026-0447',
+        kind: AdminReportCaseKind.eventReview,
+        title: 'Sunday hike',
+        target: AdminReportTargetType.event,
+        age: const Duration(hours: 26),
+        targetIn: const Duration(hours: 2),
+      ),
+      _case(
+        now,
+        number: 'C-2026-0448',
+        kind: AdminReportCaseKind.eventReview,
+        title: 'Women-only yoga',
+        target: AdminReportTargetType.event,
+        age: const Duration(hours: 5),
+        legalDueAt: now.subtract(const Duration(hours: 5)).add(day),
+        targetIn: const Duration(hours: 2),
+      ),
+      _case(
+        now,
+        number: 'C-2026-0449',
+        kind: AdminReportCaseKind.eventReview,
+        title: 'Quiet reading club',
+        target: AdminReportTargetType.event,
+        age: const Duration(hours: 23),
+        legalDueAt: now.subtract(const Duration(hours: 23)).add(day),
+        targetIn: const Duration(hours: 2),
+      ),
     ];
   }
 }
