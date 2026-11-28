@@ -97,6 +97,7 @@ void main() {
               statusLabel: 'Triaged',
               timeLabel: '1 Dec, 11:00',
               actorLabel: 'Moderator',
+              detailLabel: 'R6: harassment',
             ),
           ],
         ),
@@ -106,6 +107,7 @@ void main() {
         lessThan(tester.getTopLeft(find.text('Triaged')).dy),
       );
       expect(find.text('1 Dec, 11:00 · Moderator'), findsOneWidget);
+      expect(find.text('R6: harassment'), findsOneWidget);
       expect(find.byType(KezinButton), findsNothing);
       expect(find.byType(KezinIconButton), findsNothing);
     });

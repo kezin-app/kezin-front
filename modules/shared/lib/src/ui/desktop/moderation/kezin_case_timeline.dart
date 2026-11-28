@@ -8,6 +8,7 @@ class KezinCaseTimelineEntry {
     required this.statusLabel,
     required this.timeLabel,
     this.actorLabel,
+    this.detailLabel,
   });
 
   /// "Received", "Triaged"; written by the caller.
@@ -19,15 +20,20 @@ class KezinCaseTimelineEntry {
   /// Who moved the case ("Moderator"), or null for the system.
   final String? actorLabel;
 
+  /// A line under the step (the rule and reason of an action), or null.
+  final String? detailLabel;
+
   @override
   bool operator ==(Object other) =>
       other is KezinCaseTimelineEntry &&
       other.statusLabel == statusLabel &&
       other.timeLabel == timeLabel &&
-      other.actorLabel == actorLabel;
+      other.actorLabel == actorLabel &&
+      other.detailLabel == detailLabel;
 
   @override
-  int get hashCode => Object.hash(statusLabel, timeLabel, actorLabel);
+  int get hashCode =>
+      Object.hash(statusLabel, timeLabel, actorLabel, detailLabel);
 }
 
 /// `Product/Desktop/Moderation/CaseTimeline`: the steps of a case in the
@@ -86,18 +92,33 @@ class _Entry extends StatelessWidget {
     final scheme = context.kezinColors;
     final text = context.kezinText;
     final actor = entry.actorLabel;
+    final detail = entry.detailLabel;
     return Semantics(
       container: true,
-      label: [entry.statusLabel, entry.timeLabel, ?actor].join(', '),
+      label: [entry.statusLabel, entry.timeLabel, ?actor, ?detail].join(', '),
       child: ExcludeSemantics(
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           spacing: KezinSpacing.spacing12,
           children: [
             KezinStatusLabel(label: entry.statusLabel),
             Expanded(
-              child: Text(
-                [entry.timeLabel, ?actor].join(' · '),
-                style: text.bodyMedium?.copyWith(color: scheme.onSurface),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: KezinSpacing.spacing2,
+                children: [
+                  Text(
+                    [entry.timeLabel, ?actor].join(' · '),
+                    style: text.bodyMedium?.copyWith(color: scheme.onSurface),
+                  ),
+                  if (detail != null)
+                    Text(
+                      detail,
+                      style: text.bodySmall?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                ],
               ),
             ),
           ],
