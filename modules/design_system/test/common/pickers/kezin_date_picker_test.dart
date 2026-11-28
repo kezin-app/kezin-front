@@ -1,4 +1,5 @@
 import 'package:design_system/design_system.dart';
+import 'package:design_system/src/common/pickers/internal/kezin_year_grid.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart' show DateFormat;
@@ -161,6 +162,48 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('November 2026'), findsOneWidget);
       await tester.fling(dayCell(15), const Offset(200, 0), 1000);
+      await tester.pumpAndSettle();
+      expect(find.text('October 2026'), findsOneWidget);
+    });
+
+    testWidgets('the month label opens the years and a year jumps to it', (
+      tester,
+    ) async {
+      final confirmed = <DateTime>[];
+      await pumpPickerApp(
+        tester,
+        child: _picker(
+          onConfirm: confirmed.add,
+          firstDate: DateTime(2000),
+          lastDate: DateTime(2030, 12, 31),
+        ),
+      );
+      await tester.tap(find.text('October 2026'));
+      await tester.pumpAndSettle();
+      expect(find.text('2020'), findsOneWidget);
+      expect(find.byType(KezinYearGrid), findsOneWidget);
+      await tester.tap(find.text('2020'));
+      await tester.pumpAndSettle();
+      expect(find.text('October 2020'), findsOneWidget);
+      await tester.tap(dayCell(15));
+      await tester.pump();
+      await tester.tap(find.text('Готово'));
+      expect(confirmed, [DateTime(2020, 10, 15)]);
+    });
+
+    testWidgets('a year at the bound keeps the month inside the bounds', (
+      tester,
+    ) async {
+      await pumpPickerApp(
+        tester,
+        child: _picker(
+          firstDate: DateTime(2026, 3, 10),
+          lastDate: DateTime(2030, 12, 31),
+        ),
+      );
+      await tester.tap(find.text('October 2026'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('2026'));
       await tester.pumpAndSettle();
       expect(find.text('October 2026'), findsOneWidget);
     });
