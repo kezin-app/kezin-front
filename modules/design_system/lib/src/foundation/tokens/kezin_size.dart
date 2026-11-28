@@ -179,7 +179,8 @@ abstract final class KezinSize {
   static const double settingsLeadingIcon = 20;
 
   /// `Shared/ListItem/Settings` `Leading` as a tonal tile (the profile
-  /// menu): the rounded square that holds the icon.
+  /// menu): the round tile (full corners, like the buttons) that holds the
+  /// icon.
   static const double settingsLeadingTile = 32;
 
   /// `Shared/ListItem/Settings` `Chevron` accessory.
