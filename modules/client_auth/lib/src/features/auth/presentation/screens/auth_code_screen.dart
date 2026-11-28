@@ -66,6 +66,7 @@ class _AuthCodeScreenState extends State<AuthCodeScreen> {
           case OtpCodeInvalidFailure() || OtpCodeUnusableFailure():
             _controller.clear();
           default:
+            if (context.openDeletionPending(failure)) return;
             KezinSnackbar.show(
               context,
               message: failure.authMessage(context),

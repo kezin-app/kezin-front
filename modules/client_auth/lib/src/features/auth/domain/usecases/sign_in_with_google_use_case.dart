@@ -21,11 +21,13 @@ class SignInWithGoogleUseCase extends UseCase<SignInOutcome, NoParams> {
     this._provider,
     this._repository,
     this._registrationTokenHolder,
+    this._restrictionHolder,
   );
 
   final GoogleIdentityProvider _provider;
   final AuthRepository _repository;
   final RegistrationTokenHolder _registrationTokenHolder;
+  final AccountRestrictionHolder _restrictionHolder;
 
   /// Whether the button is offered on this platform.
   bool get isAvailable => _provider.isAvailable;
@@ -49,7 +51,7 @@ class SignInWithGoogleUseCase extends UseCase<SignInOutcome, NoParams> {
         ),
       ),
       (outcome) {
-        outcome.applyTo(_registrationTokenHolder);
+        outcome.applyTo(_registrationTokenHolder, _restrictionHolder);
         unawaited(
           Analytics.track(
             ProviderSignInUseCaseEvent.success(

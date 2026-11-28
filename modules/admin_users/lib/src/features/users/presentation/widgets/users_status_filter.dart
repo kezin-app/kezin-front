@@ -49,12 +49,14 @@ class UsersStatusFilter extends StatelessWidget {
         PopupMenuItem<UserStatus?>(
           child: Text(l10n.usersStatusFilterAll),
         ),
-        ...UserStatus.values.map(
-          (status) => PopupMenuItem<UserStatus?>(
-            value: status,
-            child: Text(status.localizedName(l10n)),
-          ),
-        ),
+        ...UserStatus.values
+            .where((status) => status != UserStatus.suspended)
+            .map(
+              (status) => PopupMenuItem<UserStatus?>(
+                value: status,
+                child: Text(status.localizedName(l10n)),
+              ),
+            ),
       ],
       child: SizedBox(
         width: 172,

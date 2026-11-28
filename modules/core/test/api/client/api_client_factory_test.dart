@@ -56,6 +56,119 @@ void main() {
     expect(reasons, [SessionEndReason.revoked]);
   });
 
+  test(
+    'delivers a refused restricted operation to the account handler',
+    () async {
+      final reports = <AccountStateReport>[];
+      factory.registerAccountStateHandler(
+        (report) async => reports.add(report),
+      );
+      final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      addTearDown(() => server.close(force: true));
+      server.listen((request) async {
+        await request.drain<void>();
+        request.response
+          ..statusCode = 403
+          ..headers.contentType = ContentType.json
+          ..write(
+            jsonEncode({
+              'message': 'Suspended',
+              'code': 403,
+              'details': {
+                'status_code': 403,
+                'error_code': 'ACCOUNT_SUSPENDED',
+                'status_reason': 'Spam',
+              },
+            }),
+          );
+        await request.response.close();
+      });
+      final client = factory.createProtected(
+        config: ApiConfig(baseUrl: 'http://127.0.0.1:${server.port}'),
+      );
+
+      await expectLater(client.get<void>('/v1/events'), throwsA(isA<Object>()));
+
+      expect(reports, [
+        const AccountRestrictionReport(
+          banned: false,
+          statusReason: 'Spam',
+          blockedOperation: true,
+        ),
+      ]);
+    },
+  );
+
+  test(
+    'a refresh of a restricted account reaches the account handler',
+    () async {
+      var access = 'old';
+      when(tokenStorage.getAccessToken).thenAnswer((_) async => access);
+      when(() => tokenStorage.saveAccessToken(any()))
+          .thenAnswer((invocation) async {
+            access = invocation.positionalArguments.first as String;
+          });
+      when(() => tokenStorage.saveRefreshToken(any())).thenAnswer((_) async {});
+      final reports = <AccountStateReport>[];
+      factory.registerAccountStateHandler(
+        (report) async => reports.add(report),
+      );
+      final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      addTearDown(() => server.close(force: true));
+      server.listen((request) async {
+        await request.drain<void>();
+        final refresh = request.uri.path == '/v1/auth/refresh';
+        final fresh = request.headers.value('authorization') == 'Bearer new';
+        request.response
+          ..statusCode = refresh || fresh ? 200 : 401
+          ..headers.contentType = ContentType.json
+          ..write(
+            jsonEncode(
+              refresh
+                  ? {
+                      'tokens': {
+                        'access_token': 'new',
+                        'refresh_token': 'new-refresh',
+                      },
+                      'consent_required': false,
+                      'session_scope': 'account_restricted',
+                      'account_restriction': {
+                        'status': 'banned',
+                        'blocked_until': null,
+                        'status_reason': 'Fraud',
+                        'appeal_case_id': 'case-9',
+                      },
+                    }
+                  : fresh
+                  ? <String, Object?>{}
+                  : {
+                      'message': 'Unauthorized',
+                      'code': 401,
+                      'details': {
+                        'status_code': 401,
+                        'error_code': 'TOKEN_EXPIRED',
+                      },
+                    },
+            ),
+          );
+        await request.response.close();
+      });
+      final client = factory.createProtected(
+        config: ApiConfig(baseUrl: 'http://127.0.0.1:${server.port}'),
+      );
+
+      await client.get<void>('/v1/events');
+
+      expect(reports, [
+        const AccountRestrictionReport(
+          banned: true,
+          statusReason: 'Fraud',
+          appealCaseId: 'case-9',
+        ),
+      ]);
+    },
+  );
+
   test('unregister removes only the identical handler', () async {
     final first = <SessionEndReason>[];
     final second = <SessionEndReason>[];

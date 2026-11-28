@@ -36,7 +36,8 @@ const _$UserRoleEnumMap = {
 
 const _$UserStatusEnumMap = {
   UserStatus.active: 'active',
-  UserStatus.blocked: 'blocked',
+  UserStatus.suspended: 'suspended',
+  UserStatus.banned: 'banned',
   UserStatus.deletionRequested: 'deletion_requested',
   UserStatus.deleted: 'deleted',
 };

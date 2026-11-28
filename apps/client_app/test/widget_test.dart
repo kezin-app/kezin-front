@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
+import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
 import 'package:client_app/src/common/presentation/navigation/client_root_route_resolver.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_profile/client_profile.dart';
@@ -11,11 +12,13 @@ List<String> _names(
   UserState state, {
   bool signInRequested = false,
   bool registrationRequested = false,
+  AccountDeletionNotice? deletion,
 }) => [
   for (final PageRouteInfo<dynamic> route in clientRoutesForUserState(
     state,
     signInRequested: signInRequested,
     registrationRequested: registrationRequested,
+    deletion: deletion,
   ))
     route.routeName,
 ];
@@ -102,6 +105,80 @@ void main() {
     );
   });
 
+  test('routes each account status to its screen (BRQ-01 A19)', () {
+    UserState with_(UserStatus status) => UserState(
+      user: _user(status: status),
+      status: const StateStatus.success(),
+    );
+
+    expect(_names(with_(UserStatus.active)), [MainNavigationRoute.name]);
+    expect(_names(with_(UserStatus.suspended)), [AccountRestrictedRoute.name]);
+    expect(_names(with_(UserStatus.banned)), [AccountRestrictedRoute.name]);
+    expect(_names(with_(UserStatus.deletionRequested)), [
+      AccountDeletionRoute.name,
+    ]);
+    expect(_names(with_(UserStatus.deleted)), [AccountDeletionRoute.name]);
+  });
+
+  test('hands the restriction details to the restricted screen', () {
+    const restriction = AccountRestriction(
+      status: UserStatus.banned,
+      reason: 'Fraud',
+    );
+    final route =
+        clientRoutesForUserState(
+              UserState(
+                user: _user(
+                  status: UserStatus.banned,
+                  restriction: restriction,
+                ),
+                status: const StateStatus.success(),
+              ),
+              signInRequested: false,
+            ).single
+            as AccountRestrictedRoute;
+
+    expect(route.args?.restriction, restriction);
+  });
+
+  test('a restricted user without details gets the status only', () {
+    final route =
+        clientRoutesForUserState(
+              UserState(
+                user: _user(status: UserStatus.suspended),
+                status: const StateStatus.success(),
+              ),
+              signInRequested: false,
+            ).single
+            as AccountRestrictedRoute;
+
+    expect(
+      route.args?.restriction,
+      const AccountRestriction(status: UserStatus.suspended),
+    );
+  });
+
+  test('a refused sign-in stacks the deletion state over the guest shell', () {
+    expect(
+      _names(
+        const UserState(status: StateStatus.success()),
+        signInRequested: true,
+        deletion: const AccountDeletionNotice(),
+      ),
+      [MainNavigationRoute.name, AccountDeletionRoute.name],
+    );
+  });
+
+  test('a deletion notice does not override a signed-in user', () {
+    expect(
+      _names(
+        UserState(user: _user(), status: const StateStatus.success()),
+        deletion: const AccountDeletionNotice(),
+      ),
+      [MainNavigationRoute.name],
+    );
+  });
+
   test('opens registration for a user without profile data', () {
     expect(
       _names(
@@ -115,12 +192,17 @@ void main() {
   });
 }
 
-User _user({bool isUserDataUploaded = true}) => User(
+User _user({
+  bool isUserDataUploaded = true,
+  UserStatus status = UserStatus.active,
+  AccountRestriction? restriction,
+}) => User(
   id: 'user-1',
   email: 'user@example.com',
   role: UserRole.user,
-  status: UserStatus.active,
+  status: status,
   isVerified: true,
   createdAt: DateTime.utc(2026),
   isUserDataUploaded: isUserDataUploaded,
+  restriction: restriction,
 );

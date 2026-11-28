@@ -27,6 +27,9 @@ import 'package:shared/shared.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
 
+class MockAccountRestrictionHolder extends Mock
+    implements AccountRestrictionHolder {}
+
 class MockAppleIdentityProvider extends Mock implements AppleIdentityProvider {}
 
 class MockGoogleIdentityProvider extends Mock
@@ -88,20 +91,36 @@ BackendFailure backendFailure(
 class AuthHarness {
   AuthHarness() {
     final requestSmsCode = RequestSmsCodeUseCase(repository);
-    final verifySmsCode = VerifySmsCodeUseCase(repository, tokenHolder);
+    final verifySmsCode = VerifySmsCodeUseCase(
+      repository,
+      tokenHolder,
+      restrictionHolder,
+    );
     GetIt.instance
       ..registerFactory<AuthPhoneBloc>(() => AuthPhoneBloc(requestSmsCode))
       ..registerFactory<AuthProviderBloc>(
         () => AuthProviderBloc(
-          SignInWithAppleUseCase(apple, repository, tokenHolder),
-          SignInWithGoogleUseCase(google, repository, tokenHolder),
+          SignInWithAppleUseCase(
+            apple,
+            repository,
+            tokenHolder,
+            restrictionHolder,
+          ),
+          SignInWithGoogleUseCase(
+            google,
+            repository,
+            tokenHolder,
+            restrictionHolder,
+          ),
         ),
       )
       ..registerFactoryParam<AuthCodeBloc, PhoneNumber, SmsCodeRequest>(
         (phone, request) =>
             AuthCodeBloc(verifySmsCode, requestSmsCode, phone, request),
       );
-    registry.register<RegistrationRouteContract>(openedContracts.add);
+    registry
+      ..register<RegistrationRouteContract>(openedContracts.add)
+      ..register<AccountDeletionRouteContract>(openedContracts.add);
     when(() => apple.isAvailable).thenReturn(false);
     when(() => google.isAvailable).thenReturn(false);
   }
@@ -110,6 +129,8 @@ class AuthHarness {
   final MockAppleIdentityProvider apple = MockAppleIdentityProvider();
   final MockGoogleIdentityProvider google = MockGoogleIdentityProvider();
   final RegistrationTokenHolder tokenHolder = InMemoryRegistrationTokenHolder();
+  final MockAccountRestrictionHolder restrictionHolder =
+      MockAccountRestrictionHolder();
   final CoreNavigationBloc navigation = CoreNavigationBloc();
   final ClientRouteRegistry registry = ClientRouteRegistry();
   final List<ClientRouteContract> openedContracts = [];
@@ -117,6 +138,9 @@ class AuthHarness {
 
   static void setUpAll() {
     registerFallbackValue(kzPhone);
+    registerFallbackValue(
+      const AccountRestriction(status: UserStatus.suspended),
+    );
     registerFallbackValue(
       const AppleCredential(identityToken: 'apple-token', nonce: 'nonce'),
     );

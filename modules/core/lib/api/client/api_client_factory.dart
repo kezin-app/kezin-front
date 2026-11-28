@@ -10,6 +10,7 @@ class ApiClientFactory {
   final List<ApiRequestHeadersProvider> _headersProviders = [];
   Future<void> Function()? _unauthorizedHandler;
   Future<void> Function(SessionEndReason reason)? _sessionEndHandler;
+  Future<void> Function(AccountStateReport report)? _accountStateHandler;
 
   void registerHeadersProvider(ApiRequestHeadersProvider provider) {
     if (_headersProviders.any((item) => identical(item, provider))) {
@@ -31,6 +32,22 @@ class ApiClientFactory {
   ) {
     if (identical(_sessionEndHandler, handler)) {
       _sessionEndHandler = null;
+    }
+  }
+
+  /// Called when an answer shows the account is restricted or pending
+  /// deletion (Story 101.6).
+  void registerAccountStateHandler(
+    Future<void> Function(AccountStateReport report) handler,
+  ) {
+    _accountStateHandler = handler;
+  }
+
+  void unregisterAccountStateHandler(
+    Future<void> Function(AccountStateReport report) handler,
+  ) {
+    if (identical(_accountStateHandler, handler)) {
+      _accountStateHandler = null;
     }
   }
 
@@ -56,14 +73,22 @@ class ApiClientFactory {
     dio.interceptors.add(
       AuthInterceptor(
         dio,
-        AuthTokenRefresher(refreshDio, tokenStorage),
+        AuthTokenRefresher(
+          refreshDio,
+          tokenStorage,
+          onAccountState: _notifyAccountState,
+        ),
         tokenStorage,
         onUnauthorized: _notifyUnauthorized,
+        onAccountState: _notifyAccountState,
       ),
     );
 
     return ApiClient._(dio);
   }
+
+  Future<void> _notifyAccountState(AccountStateReport report) async =>
+      _accountStateHandler?.call(report);
 
   Future<void> _notifyUnauthorized(SessionEndReason reason) async {
     try {

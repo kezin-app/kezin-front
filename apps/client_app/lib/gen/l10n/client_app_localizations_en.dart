@@ -196,4 +196,7 @@ class ClientAppLocalizationsEn extends ClientAppLocalizations {
 
   @override
   String get sessionRevokedOk => 'OK';
+
+  @override
+  String get appealComingSoon => 'Appeals will be available soon';
 }

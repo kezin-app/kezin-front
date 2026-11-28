@@ -1,4 +1,5 @@
 import 'package:client_auth/src/features/auth/domain/entities/sign_in_outcome.dart';
+import 'package:client_auth/src/features/auth/domain/failures/account_deletion_pending_failure.dart';
 import 'package:core/core.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -19,5 +20,16 @@ extension SignInOutcomeNavigationX on BuildContext {
       case RegistrationRequired():
         openClientRoute(const RegistrationRouteContract());
     }
+  }
+}
+
+extension SignInFailureNavigationX on BuildContext {
+  /// A sign-in refused for a pending deletion opens the deletion state
+  /// with its date instead of an error message (BRQ-01 A19, Story 101.6,
+  /// D4). Returns whether [failure] was one and was handled.
+  bool openDeletionPending(Failure failure) {
+    if (failure is! AccountDeletionPendingFailure) return false;
+    openClientRoute(AccountDeletionRouteContract(dueOn: failure.dueOn));
+    return true;
   }
 }

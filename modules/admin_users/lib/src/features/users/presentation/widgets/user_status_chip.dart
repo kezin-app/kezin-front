@@ -16,7 +16,8 @@ class UserStatusChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final (tone, icon) = switch (status) {
       UserStatus.active => (KezinStatusTone.success, KezinIcons.statusSuccess),
-      UserStatus.blocked => (KezinStatusTone.warning, KezinIcons.warning),
+      UserStatus.banned ||
+      UserStatus.suspended => (KezinStatusTone.warning, KezinIcons.warning),
       UserStatus.deleted => (KezinStatusTone.error, KezinIcons.error),
       UserStatus.deletionRequested => (KezinStatusTone.info, KezinIcons.info),
     };

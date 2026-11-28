@@ -1,4 +1,5 @@
 import 'package:client_auth/src/features/auth/domain/entities/identity_provider.dart';
+import 'package:client_auth/src/features/auth/domain/failures/account_deletion_pending_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/account_link_not_allowed_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/invalid_phone_number_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/link_token_invalid_failure.dart';
@@ -85,6 +86,11 @@ extension AuthFailureMapper on Failure {
         details: details,
       ),
       'ACCOUNT_LINK_NOT_ALLOWED' => AccountLinkNotAllowedFailure(
+        source: source,
+        details: details,
+      ),
+      'ACCOUNT_DELETION_PENDING' => AccountDeletionPendingFailure(
+        dueOn: details.deletionDueOn,
         source: source,
         details: details,
       ),

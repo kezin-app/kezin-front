@@ -61,10 +61,35 @@
     }
   },
   "sessionsTitle": "Сеанстар",
-  "userBlockedMessage": "Аккаунтыңыз бұғатталған. Бұл қате деп ойласаңыз, қолдау қызметіне хабарласыңыз.",
-  "userBlockedTitle": "Аккаунт бұғатталған",
-  "userDeletionRequestedMessage": "Аккаунтты жою сұрауы өңделіп жатыр. Жою аяқталғанша қолданбаға кіру мүмкін емес.",
-  "userDeletionRequestedTitle": "Жою сұралды",
+  "accountRestrictedSuspendedTitle": "Аккаунтыңыз тоқтатылды",
+  "accountRestrictedBannedTitle": "Аккаунтыңыз бұғатталды",
+  "accountRestrictedGenericReason": "Модератор аккаунтыңызды шектеді.",
+  "accountRestrictedUntil": "{date} дейін тоқтатылды",
+  "@accountRestrictedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMMd"
+      }
+    }
+  },
+  "accountRestrictedCheckAgain": "Қайта тексеру",
+  "accountRestrictedAppeal": "Шағымдану",
+  "accountRestrictedSignOut": "Шығу",
+  "accountRestrictedAppealUnavailable": "Шағымдану жақын арада қолжетімді болады",
+  "userDeletionRequestedTitle": "Аккаунт жоюды күтіп тұр",
+  "userDeletionRequestedMessage": "Бұл аккаунт жоюға жоспарланған, сондықтан оған кіру мүмкін емес.",
+  "userDeletionRequestedDueOn": "Ол {date} жойылады.",
+  "@userDeletionRequestedDueOn": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMMd"
+      }
+    }
+  },
+  "userDeletionBackToApp": "Қолданбаға оралу",
+  "userDeletionSignOut": "Шығу",
   "userDeletedTitle": "Аккаунтыңыз жойылды",
   "userDeletedMessage": "Бұл аккаунт біржола жойылды. Жалғастыру үшін басқа аккаунтпен кіріңіз."
 }

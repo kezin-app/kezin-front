@@ -5,6 +5,7 @@ import 'package:client_profile/src/features/profile/domain/repositories/user_pro
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
+import 'package:shared/shared.dart';
 
 /// Signs out on this device (`auth_sign_out`, scope `this_device`). The
 /// local tokens are cleared whatever the request answers, so the outcome is
@@ -12,12 +13,14 @@ import 'package:injectable/injectable.dart';
 /// returned (BRQ-01 FR-010).
 @lazySingleton
 class LogOutUseCase extends UseCase<void, NoParams> {
-  LogOutUseCase(this._repository);
+  LogOutUseCase(this._repository, this._restrictionHolder);
   final UserProfileRepository _repository;
+  final AccountRestrictionHolder _restrictionHolder;
 
   @override
   FutureEither<void> call(NoParams params) async {
     final result = await _repository.logOut();
+    _restrictionHolder.clear();
     return result.fold(
       (failure) {
         unawaited(

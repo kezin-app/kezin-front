@@ -86,6 +86,7 @@ class _AuthPhoneScreenState extends State<AuthPhoneScreen> {
           }
         }
       case ErrorStateStatus(:final failure):
+        if (context.openDeletionPending(failure)) return;
         KezinSnackbar.show(
           context,
           message: failure.authMessage(context),

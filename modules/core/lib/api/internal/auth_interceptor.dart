@@ -1,6 +1,7 @@
 import 'dart:developer' as developer;
 
 import 'package:core/api/internal/auth_token_refresher.dart';
+import 'package:core/api/models/account_state_report.dart';
 import 'package:core/api/models/session_end_reason.dart';
 import 'package:core/api/storage/token_storage.dart';
 import 'package:core/utils/constants/api_constants.dart';
@@ -12,6 +13,7 @@ class AuthInterceptor extends QueuedInterceptor {
     this._tokenRefresher,
     this._tokenStorage, {
     this.onUnauthorized,
+    this.onAccountState,
   });
 
   final Dio _dio;
@@ -21,6 +23,11 @@ class AuthInterceptor extends QueuedInterceptor {
   /// Called once when the session has ended and the tokens are cleared,
   /// with the reason (BRQ-01 A18, A19).
   final Future<void> Function(SessionEndReason reason)? onUnauthorized;
+
+  /// Told when an answer shows the account is restricted or pending
+  /// deletion (BRQ-01 A19, Story 101.6): a refused operation of a
+  /// restricted session, or a refresh refused for a pending deletion.
+  final Future<void> Function(AccountStateReport report)? onAccountState;
 
   bool _isRefreshing = false;
   Future<void>? _refreshFuture;
@@ -49,6 +56,17 @@ class AuthInterceptor extends QueuedInterceptor {
     DioException err,
     ErrorInterceptorHandler handler,
   ) async {
+    // The current-user request is how the app learns the status: a report
+    // raised by it would only trigger itself again.
+    if (err.response?.statusCode == 403 &&
+        !err.requestOptions.path.endsWith('/users/me')) {
+      // A restricted session refused an operation it may not use: the app
+      // switches to the restricted state. The request fails as before.
+      final report = AccountRestrictionReport.fromErrorDetails(
+        _detailsOf(err),
+      );
+      if (report != null) await _reportAccountState(report);
+    }
     if (err.response?.statusCode != 401) return handler.next(err);
 
     final silent =
@@ -98,9 +116,15 @@ class AuthInterceptor extends QueuedInterceptor {
           ),
         );
       }
+      // A pending deletion refuses the refresh: the session ends without
+      // the "Sign in" dialog and the deletion state is shown instead.
+      final deletion = AccountDeletionPendingReport.fromErrorDetails(
+        _detailsOf(error),
+      );
+      if (deletion != null) await _reportAccountState(deletion);
       await _handleUnauthorized(
         SessionEndReason.fromErrorCode(_errorCodeOf(error)),
-        silent: silent,
+        silent: silent || deletion != null,
       );
       return handler.reject(_toUnauthorizedError(err));
     } on Object catch (error, stackTrace) {
@@ -145,12 +169,29 @@ class AuthInterceptor extends QueuedInterceptor {
   }
 
   static String? _errorCodeOf(DioException error) {
-    final data = error.response?.data;
-    if (data is! Map) return null;
-    final details = data['details'];
+    final details = _detailsOf(error);
     if (details is! Map) return null;
     final code = details['error_code'];
     return code is String ? code : null;
+  }
+
+  static Object? _detailsOf(DioException error) {
+    final data = error.response?.data;
+    return data is Map ? data['details'] : null;
+  }
+
+  Future<void> _reportAccountState(AccountStateReport report) async {
+    try {
+      await onAccountState?.call(report);
+    } on Object catch (error, stackTrace) {
+      // A failing listener must not change the answer of the request.
+      developer.log(
+        'Account state report failed',
+        name: 'AuthInterceptor',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
   }
 
   /// Whether the access token stored now differs from the one [request]

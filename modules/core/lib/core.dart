@@ -9,6 +9,7 @@ export 'api/client/api_client.dart';
 export 'api/client/api_config.dart';
 export 'api/client/api_request_headers_provider.dart';
 export 'api/client/client_headers_provider.dart';
+export 'api/models/account_state_report.dart';
 export 'api/models/api_cancel_token.dart';
 export 'api/models/api_exception.dart';
 export 'api/models/api_form_data.dart';

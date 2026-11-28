@@ -9,15 +9,23 @@ sealed class SignInOutcome extends Equatable {
 
 /// An existing account signed in; its tokens are stored.
 final class SignedIn extends SignInOutcome {
-  const SignedIn({required this.userId, required this.consentRequired});
+  const SignedIn({
+    required this.userId,
+    required this.consentRequired,
+    this.restriction,
+  });
 
   final String userId;
 
   /// A new legal document version needs re-consent (BRQ-01 A22).
   final bool consentRequired;
 
+  /// Why the account has a restricted session (`session_scope:
+  /// account_restricted`, BRQ-01 A19); null for a full session.
+  final AccountRestriction? restriction;
+
   @override
-  List<Object?> get props => [userId, consentRequired];
+  List<Object?> get props => [userId, consentRequired, restriction];
 }
 
 /// The number or identity has no account yet: registration (S5) redeems

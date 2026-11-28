@@ -18,8 +18,12 @@ void main() {
   setUpAll(AuthHarness.setUpAll);
 
   late MockAuthRepository repository;
+  late MockAccountRestrictionHolder restrictionHolder;
 
-  setUp(() => repository = MockAuthRepository());
+  setUp(() {
+    repository = MockAuthRepository();
+    restrictionHolder = MockAccountRestrictionHolder();
+  });
 
   group('RequestSmsCodeUseCase', () {
     final invalid = <String, PhoneNumber>{
@@ -76,7 +80,7 @@ void main() {
         (_) async => Right(RegistrationRequired(token: token)),
       );
 
-      await VerifySmsCodeUseCase(repository, holder)(params);
+      await VerifySmsCodeUseCase(repository, holder, restrictionHolder)(params);
 
       expect(holder.current, token);
     });
@@ -94,9 +98,52 @@ void main() {
             const Right(SignedIn(userId: 'user-1', consentRequired: false)),
       );
 
-      await VerifySmsCodeUseCase(repository, holder)(params);
+      await VerifySmsCodeUseCase(repository, holder, restrictionHolder)(params);
 
       expect(holder.current, isNull);
+      verify(restrictionHolder.clear).called(1);
+    });
+
+    test('holds the restriction of a restricted session (A19)', () async {
+      final holder = InMemoryRegistrationTokenHolder();
+      const restriction = AccountRestriction(
+        status: UserStatus.suspended,
+        reason: 'Spam',
+        appealCaseId: 'case-1',
+      );
+      when(() => repository.verifySmsCode(params)).thenAnswer(
+        (_) async => const Right(
+          SignedIn(
+            userId: 'user-1',
+            consentRequired: false,
+            restriction: restriction,
+          ),
+        ),
+      );
+
+      await VerifySmsCodeUseCase(repository, holder, restrictionHolder)(params);
+
+      verify(() => restrictionHolder.hold(restriction)).called(1);
+      verifyNever(restrictionHolder.clear);
+    });
+
+    test('leaves the restriction alone for a new number', () async {
+      final holder = InMemoryRegistrationTokenHolder();
+      when(() => repository.verifySmsCode(params)).thenAnswer(
+        (_) async => Right(
+          RegistrationRequired(
+            token: RegistrationToken(
+              value: 'r' * 40,
+              expiresAt: clock.now().add(const Duration(minutes: 30)),
+            ),
+          ),
+        ),
+      );
+
+      await VerifySmsCodeUseCase(repository, holder, restrictionHolder)(params);
+
+      verifyNever(restrictionHolder.clear);
+      verifyNever(() => restrictionHolder.hold(any()));
     });
   });
 

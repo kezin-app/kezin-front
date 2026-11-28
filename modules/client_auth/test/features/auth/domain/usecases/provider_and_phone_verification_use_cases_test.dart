@@ -30,12 +30,14 @@ void main() {
   late MockAppleIdentityProvider apple;
   late MockGoogleIdentityProvider google;
   late RegistrationTokenHolder holder;
+  late MockAccountRestrictionHolder restrictionHolder;
 
   setUp(() {
     repository = MockAuthRepository();
     apple = MockAppleIdentityProvider();
     google = MockGoogleIdentityProvider();
     holder = InMemoryRegistrationTokenHolder();
+    restrictionHolder = MockAccountRestrictionHolder();
   });
 
   const credential = AppleCredential(identityToken: 'token', nonce: 'nonce');
@@ -53,6 +55,7 @@ void main() {
         apple,
         repository,
         holder,
+        restrictionHolder,
       )(const NoParams());
 
       expect(result, const Left<Failure, SignInOutcome>(cancelled));
@@ -71,7 +74,12 @@ void main() {
         () => repository.signInWithApple(credential),
       ).thenAnswer((_) async => Right(RegistrationRequired(token: token)));
 
-      await SignInWithAppleUseCase(apple, repository, holder)(const NoParams());
+      await SignInWithAppleUseCase(
+        apple,
+        repository,
+        holder,
+        restrictionHolder,
+      )(const NoParams());
 
       expect(holder.current, token);
     });
@@ -80,7 +88,12 @@ void main() {
       when(() => apple.isAvailable).thenReturn(true);
 
       expect(
-        SignInWithAppleUseCase(apple, repository, holder).isAvailable,
+        SignInWithAppleUseCase(
+          apple,
+          repository,
+          holder,
+          restrictionHolder,
+        ).isAvailable,
         isTrue,
       );
     });
@@ -104,10 +117,69 @@ void main() {
         google,
         repository,
         holder,
+        restrictionHolder,
       )(const NoParams());
 
       expect(result.isRight(), isTrue);
       expect(holder.current, isNull);
+    });
+  });
+
+  group('restriction of a provider sign-in (A19)', () {
+    const restriction = AccountRestriction(
+      status: UserStatus.banned,
+      reason: 'Fraud',
+    );
+
+    Future<void> signInViaApple(SignedIn outcome) async {
+      when(
+        apple.requestCredential,
+      ).thenAnswer((_) async => const Right(credential));
+      when(
+        () => repository.signInWithApple(credential),
+      ).thenAnswer((_) async => Right(outcome));
+      await SignInWithAppleUseCase(
+        apple,
+        repository,
+        holder,
+        restrictionHolder,
+      )(const NoParams());
+    }
+
+    Future<void> signInViaGoogle(SignedIn outcome) async {
+      when(google.requestIdToken).thenAnswer((_) async => const Right('id'));
+      when(
+        () => repository.signInWithGoogle('id'),
+      ).thenAnswer((_) async => Right(outcome));
+      await SignInWithGoogleUseCase(
+        google,
+        repository,
+        holder,
+        restrictionHolder,
+      )(const NoParams());
+    }
+
+    const restricted = SignedIn(
+      userId: 'u',
+      consentRequired: false,
+      restriction: restriction,
+    );
+    const normal = SignedIn(userId: 'u', consentRequired: false);
+
+    test('Apple: a restricted sign-in holds, a normal one clears', () async {
+      await signInViaApple(restricted);
+      verify(() => restrictionHolder.hold(restriction)).called(1);
+
+      await signInViaApple(normal);
+      verify(restrictionHolder.clear).called(1);
+    });
+
+    test('Google: a restricted sign-in holds, a normal one clears', () async {
+      await signInViaGoogle(restricted);
+      verify(() => restrictionHolder.hold(restriction)).called(1);
+
+      await signInViaGoogle(normal);
+      verify(restrictionHolder.clear).called(1);
     });
   });
 

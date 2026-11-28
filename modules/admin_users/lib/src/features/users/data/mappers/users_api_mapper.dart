@@ -12,7 +12,8 @@ extension AdminUserRoleApiMapper on UserRole {
 extension AdminUserStatusApiMapper on UserStatus {
   String get apiValue => switch (this) {
     UserStatus.active => 'active',
-    UserStatus.blocked => 'blocked',
+    UserStatus.banned => 'blocked',
+    UserStatus.suspended => 'suspended',
     UserStatus.deletionRequested => 'deletion_requested',
     UserStatus.deleted => 'deleted',
   };
