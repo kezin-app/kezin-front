@@ -1,3 +1,5 @@
+import 'package:client_profile/src/features/profile/data/datasources/user_profile_remote_data_source.dart';
+import 'package:client_profile/src/features/profile/data/repositories/user_profile_repository_impl.dart';
 import 'package:client_profile/src/features/profile/domain/repositories/user_profile_repository.dart';
 import 'package:client_profile/src/features/profile/domain/usecases/log_out_use_case.dart';
 import 'package:core/core.dart';
@@ -34,7 +36,30 @@ void main() {
 
     expect(result.isRight(), isTrue);
   });
+
+  test(
+    'offline: the remote call fails, tokens are cleared, result is guest',
+    () async {
+      final remote = _MockRemoteDataSource();
+      final tokenStorage = _MockTokenStorage();
+      when(remote.logOut).thenThrow(Exception('offline'));
+      when(tokenStorage.clearTokens).thenAnswer((_) async {});
+      final realUseCase = LogOutUseCase(
+        UserProfileRepositoryImpl(remote, tokenStorage),
+      );
+
+      final result = await realUseCase(const NoParams());
+
+      expect(result.isRight(), isTrue);
+      verify(tokenStorage.clearTokens).called(1);
+    },
+  );
 }
+
+class _MockRemoteDataSource extends Mock
+    implements UserProfileRemoteDataSource {}
+
+class _MockTokenStorage extends Mock implements TokenStorage {}
 
 class _MockUserProfileRepository extends Mock
     implements UserProfileRepository {}

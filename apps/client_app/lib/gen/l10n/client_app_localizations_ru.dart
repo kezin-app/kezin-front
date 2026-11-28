@@ -186,8 +186,7 @@ class ClientAppLocalizationsRu extends ClientAppLocalizations {
   String get sessionRevokedTitle => 'Вы вышли из аккаунта';
 
   @override
-  String get sessionRevokedDescription =>
-      'Сессия была завершена на другом устройстве. Вы можете продолжить как гость.';
+  String get sessionRevokedDescription => 'Войдите снова, чтобы продолжить.';
 
   @override
   String get sessionRevokedOk => 'Понятно';

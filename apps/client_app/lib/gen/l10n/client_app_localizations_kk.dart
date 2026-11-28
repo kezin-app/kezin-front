@@ -192,8 +192,7 @@ class ClientAppLocalizationsKk extends ClientAppLocalizations {
   String get sessionRevokedTitle => 'Сіз аккаунттан шықтыңыз';
 
   @override
-  String get sessionRevokedDescription =>
-      'Сессия басқа құрылғыда аяқталды. Қонақ ретінде жалғастыра аласыз.';
+  String get sessionRevokedDescription => 'Жалғастыру үшін қайта кіріңіз.';
 
   @override
   String get sessionRevokedOk => 'Түсінікті';

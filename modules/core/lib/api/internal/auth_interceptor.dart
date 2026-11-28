@@ -1,3 +1,5 @@
+import 'dart:developer' as developer;
+
 import 'package:core/api/internal/auth_token_refresher.dart';
 import 'package:core/api/models/session_end_reason.dart';
 import 'package:core/api/storage/token_storage.dart';
@@ -101,16 +103,31 @@ class AuthInterceptor extends QueuedInterceptor {
         silent: silent,
       );
       return handler.reject(_toUnauthorizedError(err));
-    } on Object catch (_) {
-      await _handleUnauthorized(SessionEndReason.expired, silent: silent);
-      return handler.reject(_toUnauthorizedError(err));
+    } on Object catch (error, stackTrace) {
+      // A malformed answer or a storage failure is transient: the tokens
+      // stay and the request fails with its original error.
+      developer.log(
+        'Token refresh failed',
+        name: 'AuthInterceptor',
+        error: error,
+        stackTrace: stackTrace,
+      );
+      return handler.reject(err);
     }
 
     try {
       final response = await _retry(err.requestOptions);
       return handler.resolve(response);
     } on DioException catch (retryError) {
-      // The retry's own failure is that request's error, not a session end.
+      if (retryError.response?.statusCode == 401) {
+        // Right after a successful refresh: the session is over (for
+        // example revoked in between).
+        await _handleUnauthorized(
+          SessionEndReason.fromErrorCode(_errorCodeOf(retryError)),
+          silent: silent,
+        );
+      }
+      // Any other failure is that request's own error.
       return handler.reject(retryError);
     } on Object catch (_) {
       await _handleUnauthorized(SessionEndReason.expired, silent: silent);
@@ -118,12 +135,13 @@ class AuthInterceptor extends QueuedInterceptor {
     }
   }
 
-  /// A rejection by the backend ends the session; no response (connection,
-  /// timeout), a server failure, a timeout status or a rate limit does not.
+  /// Only the contract's session rejections end the session: 401
+  /// (`REFRESH_TOKEN_INVALID`, `SESSION_*`) and 403
+  /// (`ACCOUNT_DELETION_PENDING`). A connection problem, a timeout, a rate
+  /// limit, a server failure or another 4xx does not.
   static bool _endsSession(DioException error) {
     final status = error.response?.statusCode;
-    if (status == null) return false;
-    return status >= 400 && status < 500 && status != 408 && status != 429;
+    return status == 401 || status == 403;
   }
 
   static String? _errorCodeOf(DioException error) {

@@ -83,6 +83,6 @@
   "sessionExpiredSignIn": "Войти",
   "sessionExpiredNotNow": "Не сейчас",
   "sessionRevokedTitle": "Вы вышли из аккаунта",
-  "sessionRevokedDescription": "Сессия была завершена на другом устройстве. Вы можете продолжить как гость.",
+  "sessionRevokedDescription": "Войдите снова, чтобы продолжить.",
   "sessionRevokedOk": "Понятно"
 }

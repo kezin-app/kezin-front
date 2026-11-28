@@ -43,20 +43,25 @@ class RootNavigationScreen extends StatelessWidget {
                 listenable: Listenable.merge([
                   signInRequest.requested,
                   registrationRequest.requested,
+                  signInRequest.accountEpoch,
                 ]),
-                builder: (context, child) => AutoRouter.declarative(
-                  routes: (_) => clientRoutesForUserState(
-                    state,
-                    signInRequested: signInRequest.requested.value,
-                    registrationRequested: registrationRequest.requested.value,
+                builder: (context, child) => KeyedSubtree(
+                  key: ValueKey(signInRequest.accountEpoch.value),
+                  child: AutoRouter.declarative(
+                    routes: (_) => clientRoutesForUserState(
+                      state,
+                      signInRequested: signInRequest.requested.value,
+                      registrationRequested:
+                          registrationRequest.requested.value,
+                    ),
+                    onPopRoute: (route, _) {
+                      if (route.name == AuthWrapperRoute.name) {
+                        _clearAfterBuild(signInRequest.clear);
+                      } else if (route.name == RegistrationRoute.name) {
+                        _clearAfterBuild(registrationRequest.clear);
+                      }
+                    },
                   ),
-                  onPopRoute: (route, _) {
-                    if (route.name == AuthWrapperRoute.name) {
-                      _clearAfterBuild(signInRequest.clear);
-                    } else if (route.name == RegistrationRoute.name) {
-                      _clearAfterBuild(registrationRequest.clear);
-                    }
-                  },
                 ),
               ),
             ),

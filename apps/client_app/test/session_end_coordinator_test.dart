@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
 
 import 'package:client_app/src/common/config/localization/app_localization_config.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
@@ -26,13 +28,15 @@ import '../../../modules/design_system/test/support/package_assets.dart';
 
 class _MockUserBloc extends Mock implements UserBloc {}
 
+class _MockTokenStorage extends Mock implements TokenStorage {}
+
 class _MockAuthPhoneBloc extends Mock implements AuthPhoneBloc {}
 
 class _MockAuthProviderBloc extends Mock implements AuthProviderBloc {}
 
-final _signedIn = UserState(
+UserState _signedInAs(String id) => UserState(
   user: User(
-    id: 'user-1',
+    id: id,
     email: 'user@example.com',
     role: UserRole.user,
     status: UserStatus.active,
@@ -43,6 +47,9 @@ final _signedIn = UserState(
   status: const StateStatus.success(),
 );
 
+final _signedIn = _signedInAs('user-1');
+final _otherUser = _signedInAs('user-2');
+
 void main() {
   usePackageAssets();
 
@@ -52,6 +59,8 @@ void main() {
   late SignInRequest signInRequest;
   late ClientAppRouter router;
   late SessionEndCoordinator coordinator;
+  late ApiClientFactory factory;
+  late _MockTokenStorage tokenStorage;
 
   setUpAll(() {
     registerFallbackValue(const UserEvent.refreshUser());
@@ -59,6 +68,11 @@ void main() {
 
   setUp(() {
     userBloc = _MockUserBloc();
+    tokenStorage = _MockTokenStorage();
+    when(tokenStorage.getAccessToken).thenAnswer((_) async => 'access');
+    when(tokenStorage.getRefreshToken).thenAnswer((_) async => 'refresh');
+    when(tokenStorage.containsRefreshToken).thenAnswer((_) async => true);
+    when(tokenStorage.clearTokens).thenAnswer((_) async {});
     userStates = StreamController<UserState>.broadcast();
     userState = _signedIn;
     when(() => userBloc.state).thenAnswer((_) => userState);
@@ -102,11 +116,12 @@ void main() {
       registrationRequest,
       openPhoneVerification: () async => true,
     );
+    factory = ApiClientFactory(tokenStorage: tokenStorage, talker: Talker());
     coordinator = SessionEndCoordinator(
       userBloc: userBloc,
       signInRequest: signInRequest,
       context: () => router.navigatorKey.currentContext,
-    );
+    )..bind(factory);
     await tester.pumpWidget(
       MultiRepositoryProvider(
         providers: [
@@ -234,5 +249,161 @@ void main() {
 
     expect(find.text('Your session has expired'), findsNothing);
     verify(() => userBloc.add(const UserEvent.refreshUser())).called(1);
+  });
+
+  testWidgets('a second report after Not now opens no second dialog', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+
+    unawaited(coordinator.handle(SessionEndReason.expired));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Not now'));
+    await tester.pumpAndSettle();
+    // The stale screen's late 401, while the user is still the stale one.
+    unawaited(coordinator.handle(SessionEndReason.expired));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Your session has expired'), findsNothing);
+
+    // Another account signs in: a later end is reported again.
+    userStates.add(_otherUser);
+    await tester.pump();
+    userState = _otherUser;
+    unawaited(coordinator.handle(SessionEndReason.expired));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Your session has expired'), findsOneWidget);
+  });
+
+  testWidgets('another account signing in lands on the Feed, not on the '
+      'previous form', (tester) async {
+    await pumpApp(tester);
+    await openForm(tester);
+
+    unawaited(coordinator.handle(SessionEndReason.expired));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sign in'));
+    await tester.pumpAndSettle();
+    coordinator.onAuthenticated();
+    await tester.pump();
+    userState = _otherUser;
+    userStates.add(_otherUser);
+    await tester.pumpAndSettle();
+
+    expect(find.text('My meetup'), findsNothing);
+    expect(find.text('No meetups yet'), findsOneWidget);
+  });
+
+  testWidgets('the authenticated event closes the flow and frees the '
+      'coordinator, once', (tester) async {
+    await pumpApp(tester);
+
+    unawaited(coordinator.handle(SessionEndReason.expired));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sign in'));
+    await tester.pumpAndSettle();
+    coordinator
+      ..onAuthenticated()
+      ..onAuthenticated();
+    await tester.pump();
+    userStates.add(_signedIn);
+    await tester.pumpAndSettle();
+
+    verify(() => userBloc.add(any())).called(1);
+    expect(signInRequest.requested.value, isFalse);
+
+    // Not busy any more: a new session end shows the dialog again.
+    unawaited(coordinator.handle(SessionEndReason.expired));
+    await tester.pumpAndSettle();
+    expect(find.text('Your session has expired'), findsOneWidget);
+  });
+
+  testWidgets('a failing user refresh still closes the flow', (tester) async {
+    await pumpApp(tester);
+
+    unawaited(coordinator.handle(SessionEndReason.expired));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sign in'));
+    await tester.pumpAndSettle();
+    var streamReads = 0;
+    when(() => userBloc.stream).thenAnswer((_) {
+      streamReads++;
+      throw StateError('bloc broke');
+    });
+    coordinator.onAuthenticated();
+    await tester.pumpAndSettle();
+
+    expect(streamReads, 1);
+    expect(signInRequest.requested.value, isFalse);
+  });
+
+  testWidgets('a popup that cannot be shown still reloads the user', (
+    tester,
+  ) async {
+    late BuildContext bare;
+    await tester.pumpWidget(
+      Builder(
+        builder: (context) {
+          bare = context;
+          return const SizedBox();
+        },
+      ),
+    );
+    signInRequest = SignInRequest();
+    addTearDown(signInRequest.dispose);
+    coordinator = SessionEndCoordinator(
+      userBloc: userBloc,
+      signInRequest: signInRequest,
+      context: () => bare,
+    );
+
+    await coordinator.handle(SessionEndReason.revoked);
+
+    verify(() => userBloc.add(const UserEvent.refreshUser())).called(1);
+  });
+
+  testWidgets('a session end through the API client factory shows the '
+      'dialog of its reason', (tester) async {
+    await pumpApp(tester);
+    // The test binding blocks real network; this test talks to a local server.
+    final overrides = HttpOverrides.current;
+    HttpOverrides.global = null;
+    addTearDown(() => HttpOverrides.global = overrides);
+    late HttpServer server;
+    await tester.runAsync(() async {
+      server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      // ignore: cascade_invocations, a late assignment cannot be cascaded.
+      server.listen((request) async {
+        await request.drain<void>();
+        request.response
+          ..statusCode = 401
+          ..headers.contentType = ContentType.json
+          ..write(
+            jsonEncode({
+              'message': 'Unauthorized',
+              'code': 401,
+              'details': {
+                'status_code': 401,
+                'error_code': 'SESSION_REVOKED',
+              },
+            }),
+          );
+        await request.response.close();
+      });
+      final client = factory.createProtected(
+        config: ApiConfig(baseUrl: 'http://127.0.0.1:${server.port}'),
+      );
+      try {
+        await client.get<void>('/v1/users/me');
+      } on Object {
+        // The failure itself is not under test.
+      }
+      await server.close(force: true);
+    });
+    await tester.pumpAndSettle();
+
+    expect(find.text('You were signed out'), findsOneWidget);
+    expect(find.text('Your session has expired'), findsNothing);
   });
 }

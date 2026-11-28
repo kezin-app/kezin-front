@@ -83,6 +83,6 @@
   "sessionExpiredSignIn": "Кіру",
   "sessionExpiredNotNow": "Қазір емес",
   "sessionRevokedTitle": "Сіз аккаунттан шықтыңыз",
-  "sessionRevokedDescription": "Сессия басқа құрылғыда аяқталды. Қонақ ретінде жалғастыра аласыз.",
+  "sessionRevokedDescription": "Жалғастыру үшін қайта кіріңіз.",
   "sessionRevokedOk": "Түсінікті"
 }

@@ -192,8 +192,7 @@ class ClientAppLocalizationsEn extends ClientAppLocalizations {
   String get sessionRevokedTitle => 'You were signed out';
 
   @override
-  String get sessionRevokedDescription =>
-      'Your session was ended on another device. You can keep browsing as a guest.';
+  String get sessionRevokedDescription => 'Sign in again to continue.';
 
   @override
   String get sessionRevokedOk => 'OK';

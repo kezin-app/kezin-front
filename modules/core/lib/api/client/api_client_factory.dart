@@ -66,8 +66,11 @@ class ApiClientFactory {
   }
 
   Future<void> _notifyUnauthorized(SessionEndReason reason) async {
-    await _sessionEndHandler?.call(reason);
-    await _unauthorizedHandler?.call();
+    try {
+      await _sessionEndHandler?.call(reason);
+    } finally {
+      await _unauthorizedHandler?.call();
+    }
   }
 
   Dio _createDio({required ApiConfig config}) {

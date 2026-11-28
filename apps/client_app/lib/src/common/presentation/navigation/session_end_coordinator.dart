@@ -7,6 +7,7 @@ import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/shared.dart';
 
 /// What the app does when the session ends (BRQ-01 A18, A19, R13, AC13;
 /// Story 101.5). It is not a user logout: no logout event is dispatched.
@@ -20,7 +21,9 @@ import 'package:material_ui/material_ui.dart';
 /// - [SessionEndReason.revoked]: a "You were signed out" popup, then guest
 ///   mode.
 ///
-/// Only one dialog or popup is open at a time, and a guest sees none.
+/// Only one dialog or popup is open at a time, and a guest sees none. After
+/// the first report no further one is shown while the stale user is still
+/// there; it is forgotten once the user bloc emits a guest or another user.
 class SessionEndCoordinator {
   SessionEndCoordinator({
     required this.userBloc,
@@ -28,6 +31,7 @@ class SessionEndCoordinator {
     required this.context,
   }) {
     signInRequest.requested.addListener(_onSignInRequestChanged);
+    _userSubscription = userBloc.stream.listen(_onUserState);
   }
 
   final UserBloc userBloc;
@@ -36,21 +40,47 @@ class SessionEndCoordinator {
   /// The context of the root navigator, or null before it exists.
   final BuildContext? Function() context;
 
+  StreamSubscription<UserState>? _userSubscription;
+  ApiClientFactory? _factory;
+  Future<void> Function(SessionEndReason)? _factoryHandler;
+
   bool _busy = false;
+  bool _ended = false;
   bool _reSigningIn = false;
+  bool _closing = false;
+  String? _staleUserId;
+
+  /// Reports of the factory's session endings go to [handle]. They are not
+  /// awaited: the interceptor waits for its handler, and the dialog waits
+  /// for the user.
+  void bind(ApiClientFactory factory) {
+    _factory = factory;
+    Future<void> handler(SessionEndReason reason) async =>
+        unawaited(handle(reason));
+    _factoryHandler = handler;
+    factory.registerSessionEndHandler(handler);
+  }
 
   void dispose() {
+    final handler = _factoryHandler;
+    if (handler != null) _factory?.unregisterSessionEndHandler(handler);
     signInRequest.requested.removeListener(_onSignInRequestChanged);
+    unawaited(_userSubscription?.cancel());
+  }
+
+  /// The user signed in (any flow). After an expired session the flow
+  /// closes once the user is refreshed; otherwise the user is refreshed.
+  void onAuthenticated() {
+    if (!completeReSignIn()) userBloc.add(const UserEvent.refreshUser());
   }
 
   /// Reports that the session ended. Always resolves; the dialog result is
   /// handled here.
   Future<void> handle(SessionEndReason reason) async {
-    if (_busy) return;
+    if (_busy || _ended) return;
     final overlayContext = context();
-    if (userBloc.state.user == null ||
-        overlayContext == null ||
-        !overlayContext.mounted) {
+    final user = userBloc.state.user;
+    if (user == null || overlayContext == null || !overlayContext.mounted) {
       // A guest or a session that is still loading has no screen to keep:
       // the user is reloaded as a guest.
       userBloc.add(const UserEvent.refreshUser());
@@ -58,6 +88,8 @@ class SessionEndCoordinator {
     }
 
     _busy = true;
+    _ended = true;
+    _staleUserId = user.id;
     switch (reason) {
       case SessionEndReason.revoked:
         await _showRevoked(overlayContext);
@@ -68,9 +100,12 @@ class SessionEndCoordinator {
 
   /// Called once the user signed in again. Returns whether it ended a
   /// re-sign-in: then the flow closes after the user is refreshed, onto the
-  /// same screen. Otherwise the caller refreshes the user itself.
+  /// same screen (or the Feed for another account). Otherwise the caller
+  /// refreshes the user itself. A second call while closing does nothing.
   bool completeReSignIn() {
     if (!_reSigningIn) return false;
+    if (_closing) return true;
+    _closing = true;
     unawaited(_closeSignInAfterRefresh());
     return true;
   }
@@ -86,10 +121,12 @@ class SessionEndCoordinator {
           label: context.l10n.sessionRevokedOk,
         ),
       );
+    } on Object {
+      // The popup could not be shown: the user is signed out anyway.
     } finally {
       _busy = false;
+      userBloc.add(const UserEvent.refreshUser());
     }
-    userBloc.add(const UserEvent.refreshUser());
   }
 
   Future<void> _showExpired(BuildContext context) async {
@@ -123,17 +160,36 @@ class SessionEndCoordinator {
   }
 
   Future<void> _closeSignInAfterRefresh() async {
-    await settledUser(userBloc, refresh: true);
-    _reSigningIn = false;
-    signInRequest.clear();
-    _busy = false;
+    User? fresh;
+    try {
+      fresh = await settledUser(userBloc, refresh: true);
+    } on Object {
+      userBloc.add(const UserEvent.refreshUser());
+    } finally {
+      _reSigningIn = false;
+      _closing = false;
+      _busy = false;
+      _ended = false;
+      signInRequest.clear();
+      // Another account must not land on the previous user's screens and
+      // forms: the whole stack is rebuilt on the Feed.
+      if (fresh != null && fresh.id != _staleUserId) {
+        signInRequest.resetForNewAccount();
+      }
+    }
   }
 
   /// The flow was closed without signing in: guest mode.
   void _onSignInRequestChanged() {
-    if (signInRequest.requested.value || !_reSigningIn) return;
+    if (signInRequest.requested.value || !_reSigningIn || _closing) return;
     _reSigningIn = false;
     _busy = false;
     userBloc.add(const UserEvent.refreshUser());
+  }
+
+  void _onUserState(UserState state) {
+    if (!_ended || _busy) return;
+    final user = state.user;
+    if (user == null || user.id != _staleUserId) _ended = false;
   }
 }

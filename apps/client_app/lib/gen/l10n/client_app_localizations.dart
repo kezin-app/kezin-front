@@ -419,7 +419,7 @@ abstract class ClientAppLocalizations {
   /// No description provided for @sessionRevokedDescription.
   ///
   /// In en, this message translates to:
-  /// **'Your session was ended on another device. You can keep browsing as a guest.'**
+  /// **'Sign in again to continue.'**
   String get sessionRevokedDescription;
 
   /// No description provided for @sessionRevokedOk.

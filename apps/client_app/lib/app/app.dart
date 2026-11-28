@@ -28,8 +28,6 @@ class App extends StatefulWidget {
 class _AppState extends State<App> {
   final ValueNotifier<bool> _showTalkerDock = ValueNotifier<bool>(true);
   late final ApiClientFactory _apiClientFactory = sl<ApiClientFactory>();
-  late final Future<void> Function(SessionEndReason) _sessionEndHandler =
-      _handleSessionEnd;
   late final CoreNavigationBloc _navigationBloc = CoreNavigationBloc();
   late final ClientAppRouter _appRouter = ClientAppRouter();
   final SignInRequest _signInRequest = SignInRequest();
@@ -73,12 +71,12 @@ class _AppState extends State<App> {
   @override
   void initState() {
     super.initState();
-    _apiClientFactory.registerSessionEndHandler(_sessionEndHandler);
+    _sessionEnd.bind(_apiClientFactory);
   }
 
   @override
   void dispose() {
-    _apiClientFactory.unregisterSessionEndHandler(_sessionEndHandler);
+    _sessionEnd.dispose();
     _showTalkerDock.dispose();
     _signInRequest.dispose();
     _registrationRequest.dispose();
@@ -109,13 +107,7 @@ class _AppState extends State<App> {
         builder: (context, themeMode, child) =>
             BlocBuilder<LocaleBloc, LocaleState>(
               builder: (context, localeState) => CoreNavigationListener(
-                onAuthenticated: () {
-                  // After an expired session the flow closes once the user
-                  // is refreshed; otherwise the user is just refreshed.
-                  if (!_sessionEnd.completeReSignIn()) {
-                    _userBloc.add(const UserEvent.refreshUser());
-                  }
-                },
+                onAuthenticated: _sessionEnd.onAuthenticated,
                 onLoggedOut: _logout,
                 onRefreshUser: () {
                   _userBloc.add(const UserEvent.refreshUser());
@@ -183,14 +175,6 @@ class _AppState extends State<App> {
 
   Future<void> _logoutAndRefreshSession() async {
     _userBloc.add(const UserEvent.logout());
-  }
-
-  Future<void> _handleSessionEnd(SessionEndReason reason) async {
-    // Not awaited: the interceptor waits for this handler, and the dialog
-    // waits for the user.
-    if (mounted) {
-      unawaited(_sessionEnd.handle(reason));
-    }
   }
 
   void _handleNavigationError(Object error, StackTrace stackTrace) {

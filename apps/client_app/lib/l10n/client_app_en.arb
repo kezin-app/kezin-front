@@ -83,6 +83,6 @@
   "sessionExpiredSignIn": "Sign in",
   "sessionExpiredNotNow": "Not now",
   "sessionRevokedTitle": "You were signed out",
-  "sessionRevokedDescription": "Your session was ended on another device. You can keep browsing as a guest.",
+  "sessionRevokedDescription": "Sign in again to continue.",
   "sessionRevokedOk": "OK"
 }
