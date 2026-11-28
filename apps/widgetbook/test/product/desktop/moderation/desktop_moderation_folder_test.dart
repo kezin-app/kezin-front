@@ -23,6 +23,7 @@ void main() {
       'CaseFacts': KezinCaseFacts,
       'CaseTimeline': KezinCaseTimeline,
       'CaseListTable': KezinCaseListTable,
+      'ActionForm': KezinModerationActionForm<Object>,
     },
     path: path,
   );
@@ -39,6 +40,7 @@ void main() {
     expect(useCases['CaseFacts'], ['Default']);
     expect(useCases['CaseTimeline'], ['Default', 'Empty']);
     expect(useCases['CaseListTable'], ['Default', 'Loading', 'Empty']);
+    expect(useCases['ActionForm'], ['Warn', 'Suspend', 'Restore', 'Error']);
   });
 
   testWidgets('the default table lists overdue first', (tester) async {

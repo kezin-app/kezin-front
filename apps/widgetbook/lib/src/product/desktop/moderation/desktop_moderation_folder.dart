@@ -441,7 +441,7 @@ class _ActionFormHost extends StatefulWidget {
 class _ActionFormHostState extends State<_ActionFormHost> {
   final _reason = TextEditingController();
   final _days = TextEditingController(text: '14');
-  String? _type;
+  Object? _type;
   String? _rule;
 
   @override
@@ -467,7 +467,7 @@ class _ActionFormHostState extends State<_ActionFormHost> {
     final suspend = widget.state == 'Suspend';
     final restore = widget.state == 'Restore';
     final failed = widget.state == 'Error';
-    return KezinModerationActionForm<String>(
+    return KezinModerationActionForm<Object>(
       typeLabel: 'Действие',
       typeOptions: const [
         KezinSelectOption(value: 'warn', label: 'Предупредить'),
