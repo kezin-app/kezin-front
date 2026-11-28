@@ -15,11 +15,12 @@ enum KezinSupportingKind { helper, error, success }
 /// Filled: `Surface Container High`, no stroke at rest; `Surface` while
 /// focused; a 2 dp `Error` stroke on error; `Surface Container Low` when
 /// read-only; label `title/medium` in `On Surface` with an `Error` asterisk;
-/// Corner/Large.
+/// Corner/Full, like the buttons (a text area keeps Corner/Large).
 ///
 /// Outlined: `Surface` with a 1 dp `Outline` stroke, `Error` on error;
 /// `Surface Container Low` when read-only; label `label/medium` in
-/// `On Surface Variant`, `Error` on error; Corner/Medium.
+/// `On Surface Variant`, `Error` on error; Corner/Full (a text area keeps
+/// Corner/Medium).
 ///
 /// Both: the focus indicator is a 2 dp inner stroke in `Primary`, `Error`
 /// with an error; the hover layer is `On Surface` at `state/hover`; disabled
@@ -48,6 +49,7 @@ class KezinFieldStyle {
     required bool error,
     required bool focused,
     bool disabledOutline = true,
+    bool multiline = false,
   }) {
     final filled = appearance == KezinTextFieldAppearance.filled;
     final disabled = availability.isDisabled;
@@ -103,7 +105,11 @@ class KezinFieldStyle {
     return KezinFieldStyle._(
       fill: fill,
       border: border,
-      radius: filled ? KezinShape.radiusLarge : KezinShape.radiusMedium,
+      radius: !multiline
+          ? KezinShape.radiusFull
+          : filled
+          ? KezinShape.radiusLarge
+          : KezinShape.radiusMedium,
       focusRing: focused && !disabled
           ? (showError ? scheme.error : scheme.primary)
           : null,
