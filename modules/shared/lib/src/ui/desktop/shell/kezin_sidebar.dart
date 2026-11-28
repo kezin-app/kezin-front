@@ -37,6 +37,7 @@ class KezinSidebar extends StatelessWidget {
     this.collapsed,
     this.onCollapsedChanged,
     this.semanticLabel,
+    this.landmark = true,
     super.key,
   }) : assert(destinations.length >= 1, 'A sidebar needs a destination'),
        assert(
@@ -70,6 +71,11 @@ class KezinSidebar extends StatelessWidget {
   /// Accessible name of the navigation group; null uses the shared
   /// "Main navigation".
   final String? semanticLabel;
+
+  /// Whether the sidebar is a `navigation` landmark of its own. Pass false
+  /// inside `KezinPageLayout`, whose navigation slot is already one, and
+  /// name that landmark instead (two unnamed landmarks are an error).
+  final bool landmark;
 
   /// Whether a sidebar with [collapsed] shows its compact layout in
   /// [context].
@@ -117,10 +123,12 @@ class KezinSidebar extends StatelessWidget {
       ],
     );
     return Semantics(
-      role: SemanticsRole.navigation,
-      container: true,
-      explicitChildNodes: true,
-      label: semanticLabel ?? context.l10n.shellMainNavigation,
+      role: landmark ? SemanticsRole.navigation : null,
+      container: landmark,
+      explicitChildNodes: landmark,
+      label: landmark
+          ? semanticLabel ?? context.l10n.shellMainNavigation
+          : null,
       child: Container(
         width: compact
             ? KezinSize.sidebarCompactWidth

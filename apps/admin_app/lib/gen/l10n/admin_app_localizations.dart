@@ -110,34 +110,22 @@ abstract class AdminAppLocalizations {
   /// **'Kezin Admin'**
   String get adminAppTitle;
 
-  /// No description provided for @dashboard.
-  ///
-  /// In en, this message translates to:
-  /// **'Dashboard'**
-  String get dashboard;
-
-  /// No description provided for @users.
-  ///
-  /// In en, this message translates to:
-  /// **'Users'**
-  String get users;
-
   /// No description provided for @logout.
   ///
   /// In en, this message translates to:
-  /// **'Log out'**
+  /// **'Sign out'**
   String get logout;
 
   /// No description provided for @logoutTitle.
   ///
   /// In en, this message translates to:
-  /// **'Log out?'**
+  /// **'Sign out?'**
   String get logoutTitle;
 
   /// No description provided for @logoutMessage.
   ///
   /// In en, this message translates to:
-  /// **'You will need to sign in again to access the admin panel.'**
+  /// **'You will need to sign in again to use the admin.'**
   String get logoutMessage;
 
   /// No description provided for @cancel.
@@ -211,6 +199,120 @@ abstract class AdminAppLocalizations {
   /// In en, this message translates to:
   /// **'Kezin Admin is available only in a desktop browser'**
   String get desktopGateSemanticsLabel;
+
+  /// Sidebar label of the moderation section (queue and cases).
+  ///
+  /// In en, this message translates to:
+  /// **'Moderation'**
+  String get sectionModeration;
+
+  /// Sidebar label of the users section.
+  ///
+  /// In en, this message translates to:
+  /// **'Users'**
+  String get sectionUsers;
+
+  /// Sidebar label of the events and attendance section.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get sectionEvents;
+
+  /// Sidebar label of the place catalog section.
+  ///
+  /// In en, this message translates to:
+  /// **'Places'**
+  String get sectionPlaces;
+
+  /// Sidebar label of the metrics section.
+  ///
+  /// In en, this message translates to:
+  /// **'Metrics'**
+  String get sectionMetrics;
+
+  /// Sidebar label of the section with logs, legal documents and app configuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Compliance'**
+  String get sectionCompliance;
+
+  /// Sidebar label of the security incidents section.
+  ///
+  /// In en, this message translates to:
+  /// **'Incidents'**
+  String get sectionIncidents;
+
+  /// Name of the super admin staff role (BRQ-13 R11).
+  ///
+  /// In en, this message translates to:
+  /// **'Super admin'**
+  String get roleSuperAdmin;
+
+  /// Name of the admin staff role.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get roleAdmin;
+
+  /// Name of the moderator staff role.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderator'**
+  String get roleModerator;
+
+  /// Name of the support staff role.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get roleSupport;
+
+  /// Title of the admin home state.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Kezin Admin'**
+  String get homeEmptyTitle;
+
+  /// Description of the admin home state.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a section in the sidebar.'**
+  String get homeEmptyDescription;
+
+  /// Title of a section whose module is not built yet.
+  ///
+  /// In en, this message translates to:
+  /// **'{section} is coming soon'**
+  String sectionComingSoonTitle(String section);
+
+  /// Description of a section whose module is not built yet.
+  ///
+  /// In en, this message translates to:
+  /// **'This section is not available in this version yet.'**
+  String get sectionComingSoonDescription;
+
+  /// Title of the state for an admin address that matches no section.
+  ///
+  /// In en, this message translates to:
+  /// **'Page not found'**
+  String get pageNotFoundTitle;
+
+  /// Description of the page-not-found state.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a section in the sidebar.'**
+  String get pageNotFoundDescription;
+
+  /// Accessible label of the count badge on a sidebar item.
+  ///
+  /// In en, this message translates to:
+  /// **'New: {count}'**
+  String sidebarBadgeLabel(int count);
+
+  /// Accessible name of the sidebar account row that opens the account menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Account menu'**
+  String get accountMenuSemanticLabel;
 }
 
 class _AdminAppLocalizationsDelegate

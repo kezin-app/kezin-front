@@ -11,19 +11,71 @@
 part of 'admin_app_router.dart';
 
 /// generated route for
-/// [AdminDashboardScreen]
-class AdminDashboardRoute extends PageRouteInfo<void> {
-  const AdminDashboardRoute({List<PageRouteInfo>? children})
-    : super(AdminDashboardRoute.name, initialChildren: children);
+/// [AdminHomeScreen]
+class AdminHomeRoute extends PageRouteInfo<void> {
+  const AdminHomeRoute({List<PageRouteInfo>? children})
+    : super(AdminHomeRoute.name, initialChildren: children);
 
-  static const String name = 'AdminDashboardRoute';
+  static const String name = 'AdminHomeRoute';
 
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      return const AdminDashboardScreen();
+      return const AdminHomeScreen();
     },
   );
+}
+
+/// generated route for
+/// [AdminSectionScreen]
+class AdminSectionRoute extends PageRouteInfo<AdminSectionRouteArgs> {
+  AdminSectionRoute({
+    required String section,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         AdminSectionRoute.name,
+         args: AdminSectionRouteArgs(section: section, key: key),
+         rawPathParams: {'section': section},
+         initialChildren: children,
+       );
+
+  static const String name = 'AdminSectionRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<AdminSectionRouteArgs>(
+        orElse: () =>
+            AdminSectionRouteArgs(section: pathParams.getString('section')),
+      );
+      return AdminSectionScreen(section: args.section, key: args.key);
+    },
+  );
+}
+
+class AdminSectionRouteArgs {
+  const AdminSectionRouteArgs({required this.section, this.key});
+
+  final String section;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'AdminSectionRouteArgs{section: $section, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AdminSectionRouteArgs) return false;
+    return section == other.section && key == other.key;
+  }
+
+  @override
+  int get hashCode => section.hashCode ^ key.hashCode;
 }
 
 /// generated route for

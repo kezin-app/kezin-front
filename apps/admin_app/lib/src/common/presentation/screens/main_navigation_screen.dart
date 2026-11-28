@@ -1,33 +1,21 @@
 import 'package:admin_app/src/common/admin_app_localization_x.dart';
-import 'package:admin_app/src/common/config/router/admin_app_router.dart';
+import 'package:admin_app/src/common/config/router/admin_app_navigation_paths.dart';
+import 'package:admin_app/src/common/presentation/extensions/staff_role_x.dart';
+import 'package:admin_app/src/common/presentation/widgets/admin_section_gate.dart';
 import 'package:admin_app/src/common/presentation/widgets/sidebar.dart';
 import 'package:admin_auth/admin_auth.dart';
-import 'package:admin_users/admin_users.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
+import 'package:design_system/ui_desktop.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/admin_navigation.dart';
 import 'package:shared/ui_desktop.dart';
 
 @RoutePage()
-class MainNavigationScreen extends StatefulWidget {
+class MainNavigationScreen extends StatelessWidget {
   const MainNavigationScreen({super.key});
-
-  @override
-  State<MainNavigationScreen> createState() => _MainNavigationScreenState();
-}
-
-class _MainNavigationScreenState extends State<MainNavigationScreen> {
-  /// The layout the user chose with the sidebar toggle for this session
-  /// (not persisted); null follows the window width. Choosing the layout
-  /// the width would give returns to automatic.
-  bool? _collapsed;
-
-  void _setCollapsed(bool collapsed) {
-    final automatic = KezinSidebar.isCompact(context);
-    setState(() => _collapsed = collapsed == automatic ? null : collapsed);
-  }
 
   @override
   Widget build(BuildContext context) => KeyedSubtree(
@@ -38,63 +26,89 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
         (bloc) => bloc.state.shellUserId,
       ),
     ),
-    child: _MainNavigationTabs(
-      collapsed: _collapsed,
-      onCollapsedChanged: _setCollapsed,
-    ),
+    child: const _AdminShell(),
   );
 }
 
-class _MainNavigationTabs extends StatelessWidget {
-  const _MainNavigationTabs({
-    required this.collapsed,
-    required this.onCollapsedChanged,
-  });
-
-  final bool? collapsed;
-  final ValueChanged<bool> onCollapsedChanged;
+/// `KezinPageLayout` with the role-aware sidebar and the section content
+/// (BRQ-13 4.2, R11; UX-DR1). The layout gives the landmarks and the skip
+/// link to the main content.
+class _AdminShell extends StatefulWidget {
+  const _AdminShell();
 
   @override
-  Widget build(BuildContext context) => AutoTabsRouter(
-    routes: [const AdminDashboardRoute(), adminUsersShellRoute()],
-    builder: (context, child) {
-      final tabsRouter = context.tabsRouter;
-      final userEmail = context.select<StaffSessionBloc, String?>(
-        (bloc) => bloc.state.staff?.email,
-      );
+  State<_AdminShell> createState() => _AdminShellState();
+}
 
-      return Scaffold(
-        body: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Sidebar(
-              userEmail: userEmail,
-              collapsed: collapsed,
-              onCollapsedChanged: onCollapsedChanged,
-              destinations: [
-                KezinNavigationDestination(
-                  label: context.l10n.dashboard,
-                  icon: KezinIcons.feedOutline,
-                  selectedIcon: KezinIcons.feedFilled,
-                ),
-                KezinNavigationDestination(
-                  label: context.l10n.users,
-                  icon: KezinIcons.person,
-                  selectedIcon: KezinIcons.person,
-                ),
-              ],
-              selectedIndex: tabsRouter.activeIndex,
-              onSelected: tabsRouter.setActiveIndex,
-              onLogout: () => _showLogoutDialog(context),
-            ),
-            Expanded(child: child),
-          ],
+class _AdminShellState extends State<_AdminShell> {
+  /// The layout the user chose with the sidebar toggle for this session
+  /// (not persisted); null follows the window width. Choosing the layout
+  /// the width would give returns to automatic.
+  bool? _collapsed;
+
+  void _setCollapsed(bool collapsed) {
+    final automatic = KezinSidebar.isCompact(context);
+    setState(() => _collapsed = collapsed == automatic ? null : collapsed);
+  }
+
+  /// The last signed-in staff member. While the server has ended the
+  /// session and the shell waits under the sign-in screen there is none,
+  /// and the shell keeps looking as it did, so the screen and its input
+  /// come back unchanged for the same staff member.
+  StaffMember? _lastMember;
+
+  @override
+  Widget build(BuildContext context) {
+    _lastMember =
+        context.select<StaffSessionBloc, StaffMember?>(
+          (bloc) => bloc.state.staff,
+        ) ??
+        _lastMember;
+    final member = _lastMember;
+    final role = member?.role.navigationRole;
+    final staff = member == null || role == null
+        ? null
+        : AdminCurrentStaff(
+            userId: member.userId,
+            email: member.email,
+            displayName: member.displayName,
+            role: role,
+          );
+    final sections = role == null
+        ? const <AdminSection>[]
+        : AdminSection.forRole(role);
+    final current = adminSectionOfPath(context.watchRouter.currentPath);
+
+    return Scaffold(
+      body: KezinPageLayout(
+        container: KezinPageContainer.wide,
+        scrollable: false,
+        navigation: Sidebar(
+          sections: sections,
+          selected: current,
+          badges: context.read<AdminSectionBadges>(),
+          staff: staff,
+          collapsed: _collapsed,
+          onCollapsedChanged: _setCollapsed,
+          onSectionSelected: (section) => context.router.navigatePath(
+            AdminAppNavigationPaths.section(section),
+          ),
+          onSignOut: () => _confirmSignOut(context),
         ),
-      );
-    },
-  );
+        // The router stays mounted, so the sidebar can leave a section the
+        // role cannot use; the gate only withholds its content.
+        body: AutoRouter(
+          builder: (context, content) => AdminSectionGate(
+            section: current,
+            role: role,
+            child: content,
+          ),
+        ),
+      ),
+    );
+  }
 
-  Future<void> _showLogoutDialog(BuildContext context) async {
+  Future<void> _confirmSignOut(BuildContext context) async {
     final accepted = await KezinAlert.show<bool>(
       context,
       title: context.l10n.logoutTitle,

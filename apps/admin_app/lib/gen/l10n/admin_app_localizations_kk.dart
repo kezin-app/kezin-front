@@ -15,20 +15,14 @@ class AdminAppLocalizationsKk extends AdminAppLocalizations {
   String get adminAppTitle => 'Kezin Әкімші';
 
   @override
-  String get dashboard => 'Басты бет';
-
-  @override
-  String get users => 'Пайдаланушылар';
-
-  @override
   String get logout => 'Шығу';
 
   @override
-  String get logoutTitle => 'Шығу керек пе?';
+  String get logoutTitle => 'Шығасыз ба?';
 
   @override
   String get logoutMessage =>
-      'Әкімші панеліне кіру үшін қайта авторизациядан өту қажет.';
+      'Әкімші панелін қолдануды жалғастыру үшін қайта кіру керек.';
 
   @override
   String get cancel => 'Бас тарту';
@@ -70,4 +64,66 @@ class AdminAppLocalizationsKk extends AdminAppLocalizations {
   @override
   String get desktopGateSemanticsLabel =>
       'Kezin Әкімші тек компьютердегі браузерде қолжетімді';
+
+  @override
+  String get sectionModeration => 'Модерация';
+
+  @override
+  String get sectionUsers => 'Пайдаланушылар';
+
+  @override
+  String get sectionEvents => 'Кездесулер';
+
+  @override
+  String get sectionPlaces => 'Орындар';
+
+  @override
+  String get sectionMetrics => 'Метрикалар';
+
+  @override
+  String get sectionCompliance => 'Талаптарға сәйкестік';
+
+  @override
+  String get sectionIncidents => 'Инциденттер';
+
+  @override
+  String get roleSuperAdmin => 'Суперәкімші';
+
+  @override
+  String get roleAdmin => 'Әкімші';
+
+  @override
+  String get roleModerator => 'Модератор';
+
+  @override
+  String get roleSupport => 'Қолдау';
+
+  @override
+  String get homeEmptyTitle => 'Kezin Әкімшісіне қош келдіңіз';
+
+  @override
+  String get homeEmptyDescription => 'Бүйірлік мәзірден бөлімді таңдаңыз.';
+
+  @override
+  String sectionComingSoonTitle(String section) {
+    return '«$section» бөлімі жақында қосылады';
+  }
+
+  @override
+  String get sectionComingSoonDescription =>
+      'Бұл нұсқада бөлім әзірге қолжетімсіз.';
+
+  @override
+  String get pageNotFoundTitle => 'Бет табылмады';
+
+  @override
+  String get pageNotFoundDescription => 'Бүйірлік мәзірден бөлімді таңдаңыз.';
+
+  @override
+  String sidebarBadgeLabel(int count) {
+    return 'Жаңа: $count';
+  }
+
+  @override
+  String get accountMenuSemanticLabel => 'Тіркелгі мәзірі';
 }

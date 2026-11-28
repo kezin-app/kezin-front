@@ -388,6 +388,18 @@ abstract class SharedLocalizations {
   /// In en, this message translates to:
   /// **'Message actions'**
   String get messageActions;
+
+  /// Title of the state a Web Admin screen shows when the staff role cannot open it or the server answers 403 (BRQ-13 R11).
+  ///
+  /// In en, this message translates to:
+  /// **'Not available for your role'**
+  String get adminNotAvailableTitle;
+
+  /// Description under the not-available title of the Web Admin.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role cannot open this screen or this action. Ask a super admin if you need access.'**
+  String get adminNotAvailableDescription;
 }
 
 class _SharedLocalizationsDelegate
