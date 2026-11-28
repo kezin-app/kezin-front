@@ -1,6 +1,6 @@
 import 'package:client_auth/src/features/auth/domain/entities/phone_number.dart';
+import 'package:client_auth/src/features/auth/domain/entities/sign_in_outcome.dart';
 import 'package:client_auth/src/features/auth/domain/entities/sms_code_request.dart';
-import 'package:client_auth/src/features/auth/domain/entities/sms_sign_in_outcome.dart';
 import 'package:client_auth/src/features/auth/domain/entities/verify_sms_code_params.dart';
 import 'package:client_auth/src/features/auth/domain/usecases/request_sms_code_use_case.dart';
 import 'package:client_auth/src/features/auth/domain/usecases/verify_sms_code_use_case.dart';

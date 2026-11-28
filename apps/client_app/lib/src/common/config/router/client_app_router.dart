@@ -17,6 +17,9 @@ part 'client_app_router.gr.dart';
 class ClientAppRouter extends RootStackRouter {
   @override
   List<AutoRoute> get routes => [
+    // Over the whole app, pushed by the phone verification gate (Story
+    // 101.4, D5).
+    ...clientAuthPhoneVerificationRoutes,
     AutoRoute(
       page: RootNavigationRoute.page,
       path: '/',

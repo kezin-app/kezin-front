@@ -14,6 +14,7 @@ import 'package:client_app/src/common/presentation/widgets/guest_tab_wall.dart';
 // The phone step's and the registration's blocs are internal to
 // client_auth; the test provides mocks of them the way the app's DI does.
 import 'package:client_auth/src/features/auth/presentation/blocs/auth_phone/auth_phone_bloc.dart';
+import 'package:client_auth/src/features/auth/presentation/blocs/auth_provider/auth_provider_bloc.dart';
 import 'package:client_auth/src/features/registration/domain/entities/legal_document.dart';
 import 'package:client_auth/src/features/registration/domain/entities/legal_document_type.dart';
 import 'package:client_auth/src/features/registration/domain/entities/registration_data.dart';
@@ -34,6 +35,8 @@ import '../../../modules/design_system/test/support/package_assets.dart';
 class _MockUserBloc extends Mock implements UserBloc {}
 
 class _MockAuthPhoneBloc extends Mock implements AuthPhoneBloc {}
+
+class _MockAuthProviderBloc extends Mock implements AuthProviderBloc {}
 
 class _MockRegistrationBloc extends Mock implements RegistrationBloc {}
 
@@ -76,6 +79,15 @@ void main() {
     ).thenAnswer((_) => const Stream.empty());
     when(authPhoneBloc.close).thenAnswer((_) async {});
     GetIt.instance.registerSingleton<AuthPhoneBloc>(authPhoneBloc);
+    final authProviderBloc = _MockAuthProviderBloc();
+    when(() => authProviderBloc.state).thenReturn(
+      const AuthProviderState(appleAvailable: false, googleAvailable: false),
+    );
+    when(
+      () => authProviderBloc.stream,
+    ).thenAnswer((_) => const Stream.empty());
+    when(authProviderBloc.close).thenAnswer((_) async {});
+    GetIt.instance.registerSingleton<AuthProviderBloc>(authProviderBloc);
     // Loaded: the registration shows its consents step.
     final registrationBloc = _MockRegistrationBloc();
     when(() => registrationBloc.state).thenReturn(
@@ -136,7 +148,11 @@ void main() {
     addTearDown(registrationRequest.dispose);
     routeRegistry =
         registry ??
-        buildClientRouteRegistry(signInRequest, registrationRequest);
+        buildClientRouteRegistry(
+          signInRequest,
+          registrationRequest,
+          openPhoneVerification: () async => true,
+        );
     await tester.pumpWidget(
       MultiRepositoryProvider(
         providers: [
@@ -545,7 +561,9 @@ void main() {
   test('the shell tabs follow the ClientMainTab order', () {
     final router = ClientAppRouter();
     addTearDown(router.dispose);
-    final root = router.routes.single;
+    final root = router.routes.firstWhere(
+      (route) => route.name == RootNavigationRoute.name,
+    );
     final shell = (root.children ?? const <AutoRoute>[]).firstWhere(
       (route) => route.name == MainNavigationRoute.name,
     );
@@ -574,6 +592,7 @@ void main() {
         buildClientRouteRegistry(
           request,
           registration,
+          openPhoneVerification: () async => true,
         ).open(SignInRouteContract(mode: mode));
 
         expect(request.requested.value, isTrue);
@@ -590,6 +609,7 @@ void main() {
       buildClientRouteRegistry(
         request,
         registration,
+        openPhoneVerification: () async => true,
       ).open(const SignInRouteContract());
 
       expect(request.requested.value, isTrue);
@@ -606,6 +626,68 @@ void main() {
       expect(registration.completions.value, 1);
     });
 
+    for (final (opened, reported) in [
+      (true, true),
+      (false, false),
+      (null, false),
+    ]) {
+      test(
+        'PhoneVerificationRouteContract reports $opened as $reported',
+        () async {
+          final request = SignInRequest();
+          addTearDown(request.dispose);
+          final registration = RegistrationRequest();
+          addTearDown(registration.dispose);
+          final results = <bool>[];
+
+          buildClientRouteRegistry(
+            request,
+            registration,
+            openPhoneVerification: () async => opened,
+          ).open(PhoneVerificationRouteContract(onCompleted: results.add));
+          await pumpEventQueue();
+
+          expect(results, [reported]);
+          expect(request.requested.value, isFalse);
+        },
+      );
+    }
+
+    test('an opener that throws reports false', () async {
+      final request = SignInRequest();
+      addTearDown(request.dispose);
+      final registration = RegistrationRequest();
+      addTearDown(registration.dispose);
+      final results = <bool>[];
+
+      buildClientRouteRegistry(
+        request,
+        registration,
+        openPhoneVerification: () => throw StateError('no router'),
+      ).open(PhoneVerificationRouteContract(onCompleted: results.add));
+      await pumpEventQueue();
+
+      expect(results, [false]);
+    });
+
+    test('the registry can open the phone verification', () {
+      final request = SignInRequest();
+      addTearDown(request.dispose);
+      final registration = RegistrationRequest();
+      addTearDown(registration.dispose);
+
+      final registry = buildClientRouteRegistry(
+        request,
+        registration,
+        openPhoneVerification: () async => true,
+      );
+
+      expect(
+        registry.canOpen(PhoneVerificationRouteContract(onCompleted: (_) {})),
+        isTrue,
+      );
+    });
+
     test('RegistrationRouteContract replaces sign-in with registration', () {
       final request = SignInRequest()..request();
       addTearDown(request.dispose);
@@ -615,6 +697,7 @@ void main() {
       buildClientRouteRegistry(
         request,
         registration,
+        openPhoneVerification: () async => true,
       ).open(const RegistrationRouteContract());
 
       expect(request.requested.value, isFalse);

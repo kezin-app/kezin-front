@@ -35,6 +35,7 @@ export 'src/navigation/client_route_contract.dart';
 export 'src/navigation/client_route_registry.dart';
 export 'src/navigation/core_navigation_listener.dart';
 export 'src/navigation/main_tab_reselection.dart';
+export 'src/navigation/phone_verification_gate.dart';
 export 'src/navigation/registration_token_holder.dart';
 export 'src/repositories/catalogs/catalog_repository.dart';
 export 'src/repositories/catalogs/seeded_catalog_repository.dart';

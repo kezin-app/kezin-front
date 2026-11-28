@@ -1,9 +1,14 @@
 import 'package:client_auth/src/features/auth/data/mappers/auth_failure_mapper.dart';
+import 'package:client_auth/src/features/auth/domain/entities/identity_provider.dart';
+import 'package:client_auth/src/features/auth/domain/failures/account_link_not_allowed_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/invalid_phone_number_failure.dart';
+import 'package:client_auth/src/features/auth/domain/failures/link_token_invalid_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/otp_code_invalid_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/otp_code_unusable_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/otp_delivery_failed_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/otp_limit_failure.dart';
+import 'package:client_auth/src/features/auth/domain/failures/phone_already_verified_failure.dart';
+import 'package:client_auth/src/features/auth/domain/failures/provider_sign_in_failure.dart';
 import 'package:core/core.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -30,6 +35,9 @@ void main() {
     'OTP_CODE_INVALIDATED': isA<OtpCodeInvalidatedFailure>(),
     'OTP_CODE_EXPIRED': isA<OtpCodeExpiredFailure>(),
     'OTP_REQUEST_NOT_FOUND': isA<OtpRequestNotFoundFailure>(),
+    'PHONE_ALREADY_VERIFIED': isA<PhoneAlreadyVerifiedFailure>(),
+    'LINK_TOKEN_INVALID': isA<LinkTokenInvalidFailure>(),
+    'ACCOUNT_LINK_NOT_ALLOWED': isA<AccountLinkNotAllowedFailure>(),
   };
 
   for (final MapEntry(key: code, value: matcher) in cases.entries) {
@@ -43,6 +51,40 @@ void main() {
       expect(failure, matcher);
       expect(failure.source, 'test');
       expect(failure.details?.errorCode, code);
+    });
+  }
+
+  final providerCases = <String, Matcher>{
+    'PROVIDER_UNAVAILABLE': isA<ProviderUnavailableFailure>(),
+    'PROVIDER_NOT_AVAILABLE_ON_PLATFORM': isA<ProviderUnavailableFailure>(),
+    'PROVIDER_TOKEN_INVALID': isA<ProviderTokenInvalidFailure>(),
+  };
+
+  for (final MapEntry(key: code, value: matcher) in providerCases.entries) {
+    test('maps $code for a provider sign-in', () {
+      final failure = backendFailure(
+        code,
+        statusCode: 503,
+      ).toAuthFailure(provider: IdentityProvider.google);
+
+      expect(
+        failure,
+        allOf(
+          matcher,
+          isA<ProviderSignInFailure>().having(
+            (f) => f.provider,
+            'provider',
+            IdentityProvider.google,
+          ),
+        ),
+      );
+      expect(failure.details?.errorCode, code);
+    });
+
+    test('keeps $code without a provider', () {
+      final source = backendFailure(code);
+
+      expect(source.toAuthFailure(), same(source));
     });
   }
 

@@ -314,4 +314,108 @@ class ClientAuthLocalizationsEn extends ClientAuthLocalizations {
   @override
   String get registrationErrorSessionNotSaved =>
       'Your account has been created. Sign in to continue.';
+
+  @override
+  String get authOr => 'or';
+
+  @override
+  String get authProviderSigningIn => 'Signing in';
+
+  @override
+  String authProviderCancelled(String provider) {
+    String _temp0 = intl.Intl.selectLogic(
+      provider,
+      {
+        'apple': 'Apple',
+        'google': 'Google',
+        'other': 'this service',
+      },
+    );
+    return 'Sign-in with $_temp0 was cancelled. You can sign in with your phone number.';
+  }
+
+  @override
+  String authProviderFailed(String provider) {
+    String _temp0 = intl.Intl.selectLogic(
+      provider,
+      {
+        'apple': 'Apple',
+        'google': 'Google',
+        'other': 'this service',
+      },
+    );
+    return 'Could not sign in with $_temp0. Try again or sign in with your phone number.';
+  }
+
+  @override
+  String authProviderUnavailable(String provider) {
+    String _temp0 = intl.Intl.selectLogic(
+      provider,
+      {
+        'apple': 'Apple',
+        'google': 'Google',
+        'other': 'this service',
+      },
+    );
+    return 'Sign-in with $_temp0 is unavailable right now. Sign in with your phone number.';
+  }
+
+  @override
+  String authProviderTokenInvalid(String provider) {
+    String _temp0 = intl.Intl.selectLogic(
+      provider,
+      {
+        'apple': 'Apple account',
+        'google': 'Google account',
+        'other': 'account',
+      },
+    );
+    return 'Could not confirm your $_temp0. Try again or sign in with your phone number.';
+  }
+
+  @override
+  String get phoneVerificationTitle => 'Phone number';
+
+  @override
+  String get phoneVerificationHeadline => 'Add your phone number';
+
+  @override
+  String get phoneVerificationDescription =>
+      'To join or publish events, confirm your phone number. We will send you a code by SMS.';
+
+  @override
+  String get phoneVerificationDone => 'Your phone number is confirmed';
+
+  @override
+  String get phoneVerificationAlreadyVerified =>
+      'This number is already verified';
+
+  @override
+  String get phoneVerificationLinkTitle => 'Link accounts';
+
+  @override
+  String get phoneVerificationLinkHeadline =>
+      'This number already has an account';
+
+  @override
+  String phoneVerificationLinkDescription(String name) {
+    return 'This number belongs to the Kezin account of $name. If you confirm, you will be signed in to that account, and this sign-in will be joined to it.';
+  }
+
+  @override
+  String get phoneVerificationLinkConfirm => 'Link and continue';
+
+  @override
+  String get phoneVerificationLinkCancel => 'Cancel';
+
+  @override
+  String get phoneVerificationLinkDeletedAccount => 'Deleted user';
+
+  @override
+  String get phoneVerificationLinkExpired =>
+      'The confirmation has expired. Enter your phone number again.';
+
+  @override
+  String get phoneVerificationLinkNotAllowed =>
+      'These accounts cannot be linked.';
 }

@@ -583,6 +583,120 @@ abstract class ClientAuthLocalizations {
   /// In en, this message translates to:
   /// **'Your account has been created. Sign in to continue.'**
   String get registrationErrorSessionNotSaved;
+
+  /// Separates the phone sign-in from the Apple / Google buttons (BRQ-01 S4).
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get authOr;
+
+  /// Screen-reader label of the progress line while an Apple / Google sign-in runs.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing in'**
+  String get authProviderSigningIn;
+
+  /// The person closed the Apple / Google sheet (Story 101.4, D4).
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in with {provider, select, apple{Apple} google{Google} other{this service}} was cancelled. You can sign in with your phone number.'**
+  String authProviderCancelled(String provider);
+
+  /// The Apple / Google SDK failed on the device (Story 101.4, D4).
+  ///
+  /// In en, this message translates to:
+  /// **'Could not sign in with {provider, select, apple{Apple} google{Google} other{this service}}. Try again or sign in with your phone number.'**
+  String authProviderFailed(String provider);
+
+  /// PROVIDER_UNAVAILABLE: the backend cannot use this provider now (Story 101.4, D3).
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in with {provider, select, apple{Apple} google{Google} other{this service}} is unavailable right now. Sign in with your phone number.'**
+  String authProviderUnavailable(String provider);
+
+  /// PROVIDER_TOKEN_INVALID: the provider's token was refused.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not confirm your {provider, select, apple{Apple account} google{Google account} other{account}}. Try again or sign in with your phone number.'**
+  String authProviderTokenInvalid(String provider);
+
+  /// App bar title of the phone verification before the first join or publication (BRQ-01 R6).
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get phoneVerificationTitle;
+
+  /// No description provided for @phoneVerificationHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your phone number'**
+  String get phoneVerificationHeadline;
+
+  /// No description provided for @phoneVerificationDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'To join or publish events, confirm your phone number. We will send you a code by SMS.'**
+  String get phoneVerificationDescription;
+
+  /// Snackbar after the phone was verified (BRQ-01 R6).
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone number is confirmed'**
+  String get phoneVerificationDone;
+
+  /// PHONE_ALREADY_VERIFIED shown where the number cannot be verified again.
+  ///
+  /// In en, this message translates to:
+  /// **'This number is already verified'**
+  String get phoneVerificationAlreadyVerified;
+
+  /// No description provided for @phoneVerificationLinkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Link accounts'**
+  String get phoneVerificationLinkTitle;
+
+  /// No description provided for @phoneVerificationLinkHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'This number already has an account'**
+  String get phoneVerificationLinkHeadline;
+
+  /// Link confirmation naming the existing account (BRQ-01 A12, AC8).
+  ///
+  /// In en, this message translates to:
+  /// **'This number belongs to the Kezin account of {name}. If you confirm, you will be signed in to that account, and this sign-in will be joined to it.'**
+  String phoneVerificationLinkDescription(String name);
+
+  /// No description provided for @phoneVerificationLinkConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Link and continue'**
+  String get phoneVerificationLinkConfirm;
+
+  /// No description provided for @phoneVerificationLinkCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get phoneVerificationLinkCancel;
+
+  /// Name of a deleted existing account.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted user'**
+  String get phoneVerificationLinkDeletedAccount;
+
+  /// LINK_TOKEN_INVALID: the link token expired or was used; the verification starts again (Story 101.4, D6).
+  ///
+  /// In en, this message translates to:
+  /// **'The confirmation has expired. Enter your phone number again.'**
+  String get phoneVerificationLinkExpired;
+
+  /// ACCOUNT_LINK_NOT_ALLOWED (Story 101.4, D6).
+  ///
+  /// In en, this message translates to:
+  /// **'These accounts cannot be linked.'**
+  String get phoneVerificationLinkNotAllowed;
 }
 
 class _ClientAuthLocalizationsDelegate

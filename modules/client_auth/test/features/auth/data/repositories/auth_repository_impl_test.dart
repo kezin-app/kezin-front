@@ -2,8 +2,8 @@ import 'package:characters/characters.dart';
 import 'package:client_auth/src/features/auth/data/api/kezin_auth_api.dart';
 import 'package:client_auth/src/features/auth/data/datasources/auth_remote_data_source.dart';
 import 'package:client_auth/src/features/auth/data/repositories/auth_repository_impl.dart';
+import 'package:client_auth/src/features/auth/domain/entities/sign_in_outcome.dart';
 import 'package:client_auth/src/features/auth/domain/entities/sms_code_request.dart';
-import 'package:client_auth/src/features/auth/domain/entities/sms_sign_in_outcome.dart';
 import 'package:client_auth/src/features/auth/domain/entities/verify_sms_code_params.dart';
 import 'package:client_auth/src/features/auth/domain/failures/otp_code_invalid_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/otp_delivery_failed_failure.dart';
@@ -166,7 +166,7 @@ void main() {
 
     expect(
       result.getOrElse(() => throw StateError('failed')),
-      const SmsSignedIn(userId: 'user-1', consentRequired: false),
+      const SignedIn(userId: 'user-1', consentRequired: false),
     );
     verify(() => tokens.saveAccessToken('access')).called(1);
     verify(() => tokens.saveRefreshToken('refresh')).called(1);
@@ -265,7 +265,7 @@ void main() {
 
     expect(
       result.getOrElse(() => throw StateError('failed')),
-      SmsRegistrationRequired(
+      RegistrationRequired(
         token: RegistrationToken(
           value: 'r' * 40,
           expiresAt: DateTime.utc(2026, 11, 27, 10, 30),
