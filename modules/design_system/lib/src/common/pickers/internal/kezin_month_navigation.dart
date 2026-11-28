@@ -3,6 +3,7 @@ import 'package:design_system/src/common/actions/kezin_icon_button.dart';
 import 'package:design_system/src/common/pickers/internal/kezin_calendar_text.dart';
 import 'package:design_system/src/foundation/extensions/build_context_kezin_x.dart';
 import 'package:design_system/src/foundation/extensions/design_system_localization_x.dart';
+import 'package:design_system/src/foundation/icons/kezin_icon.dart';
 import 'package:design_system/src/foundation/icons/kezin_icons.dart';
 import 'package:design_system/src/foundation/tokens/kezin_size.dart';
 import 'package:design_system/src/foundation/tokens/kezin_spacing.dart';
@@ -25,8 +26,17 @@ class KezinMonthNavigation extends StatelessWidget {
     this.showPrevious = true,
     this.showNext = true,
     this.announcement,
+    this.onLabelTap,
+    this.labelExpanded = false,
     super.key,
   });
+
+  /// Makes the month label a button (it opens the years) with an expand
+  /// arrow; null leaves it plain text.
+  final VoidCallback? onLabelTap;
+
+  /// Whether the years are open: the arrow points up.
+  final bool labelExpanded;
 
   final DateTime month;
   final VoidCallback? onPrevious;
@@ -38,6 +48,8 @@ class KezinMonthNavigation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.designL10n;
+    final monthName =
+        announcement ?? KezinCalendarText.of(context).month(month);
     final rtl = Directionality.of(context) == TextDirection.rtl;
     return Row(
       spacing: KezinSpacing.spacing8,
@@ -52,18 +64,42 @@ class KezinMonthNavigation extends StatelessWidget {
         else
           const SizedBox(width: KezinSize.touchTargetMobile),
         Expanded(
-          child: Semantics(
-            liveRegion: announcement != null,
-            label: announcement,
-            excludeSemantics: announcement != null,
-            child: Text(
-              KezinCalendarText.of(context).month(month),
-              textAlign: TextAlign.center,
-              style: context.kezinText.titleMedium?.copyWith(
-                color: context.kezinColors.onSurface,
-              ),
-            ),
-          ),
+          child: onLabelTap == null
+              ? Semantics(
+                  liveRegion: announcement != null,
+                  label: announcement,
+                  excludeSemantics: announcement != null,
+                  child: _MonthLabel(month: month),
+                )
+              : Semantics(
+                  button: true,
+                  expanded: labelExpanded,
+                  label: '$monthName, ${l10n.pickerChooseYear}',
+                  excludeSemantics: true,
+                  onTap: onLabelTap,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: onLabelTap,
+                    child: MouseRegion(
+                      cursor: SystemMouseCursors.click,
+                      child: SizedBox(
+                        height: KezinSize.touchTargetMobile,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Flexible(child: _MonthLabel(month: month)),
+                            KezinIcon(
+                              labelExpanded
+                                  ? KezinIcons.expandLess
+                                  : KezinIcons.expandMore,
+                              color: context.kezinColors.onSurfaceVariant,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
         ),
         if (showNext)
           KezinIconButton(
@@ -75,6 +111,23 @@ class KezinMonthNavigation extends StatelessWidget {
         else
           const SizedBox(width: KezinSize.touchTargetMobile),
       ],
+    );
+  }
+}
+
+class _MonthLabel extends StatelessWidget {
+  const _MonthLabel({required this.month});
+
+  final DateTime month;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      KezinCalendarText.of(context).month(month),
+      textAlign: TextAlign.center,
+      style: context.kezinText.titleMedium?.copyWith(
+        color: context.kezinColors.onSurface,
+      ),
     );
   }
 }

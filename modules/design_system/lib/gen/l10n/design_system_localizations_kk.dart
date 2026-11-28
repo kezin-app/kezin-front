@@ -110,6 +110,9 @@ class DesignSystemLocalizationsKk extends DesignSystemLocalizations {
   String get pickerNextMonth => 'Келесі ай';
 
   @override
+  String get pickerChooseYear => 'Жылды таңдау';
+
+  @override
   String get pickerToday => 'Бүгін';
 
   @override

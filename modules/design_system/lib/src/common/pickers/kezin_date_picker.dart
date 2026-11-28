@@ -10,6 +10,7 @@ import 'package:design_system/src/common/pickers/internal/kezin_month_navigation
 import 'package:design_system/src/common/pickers/internal/kezin_month_swipe.dart';
 import 'package:design_system/src/common/pickers/internal/kezin_picker_overlay.dart';
 import 'package:design_system/src/common/pickers/internal/kezin_picker_surface.dart';
+import 'package:design_system/src/common/pickers/internal/kezin_year_grid.dart';
 import 'package:design_system/src/foundation/extensions/build_context_kezin_x.dart';
 import 'package:design_system/src/foundation/tokens/kezin_spacing.dart';
 import 'package:flutter/services.dart';
@@ -129,6 +130,7 @@ class KezinDatePicker extends StatefulWidget {
 class _KezinDatePickerState extends State<KezinDatePicker> {
   late KezinCalendarNavigator _navigator;
   DateTime? _selected;
+  bool _choosingYear = false;
 
   DateTime get _today =>
       KezinCalendarDates.day(widget.currentDate ?? DateTime.now());
@@ -188,6 +190,13 @@ class _KezinDatePickerState extends State<KezinDatePicker> {
 
   void _showMonth(int delta) => setState(() => _navigator.showMonth(delta));
 
+  void _toggleYears() => setState(() => _choosingYear = !_choosingYear);
+
+  void _showYear(int year) => setState(() {
+    _navigator.showYear(year);
+    _choosingYear = false;
+  });
+
   bool _onMove(LogicalKeyboardKey key, {required bool shift}) {
     var handled = false;
     setState(() {
@@ -234,26 +243,39 @@ class _KezinDatePickerState extends State<KezinDatePicker> {
               children: [
                 KezinMonthNavigation(
                   month: _navigator.month,
-                  onPrevious: _navigator.canShowPrevious
+                  onPrevious: !_choosingYear && _navigator.canShowPrevious
                       ? () => _showMonth(-1)
                       : null,
-                  onNext: _navigator.canShowNext ? () => _showMonth(1) : null,
+                  onNext: !_choosingYear && _navigator.canShowNext
+                      ? () => _showMonth(1)
+                      : null,
                   announcement: KezinCalendarText.of(
                     context,
                   ).month(_navigator.month),
+                  onLabelTap: _toggleYears,
+                  labelExpanded: _choosingYear,
                 ),
-                KezinMonthSwipe(
-                  onSwipe: _showMonth,
-                  child: KezinCalendarGrid(
-                    month: _navigator.month,
-                    today: _today,
-                    start: selected,
-                    focused: showRing ? _navigator.focused : null,
-                    isEnabled: _navigator.isEnabled,
-                    onDayTap: _select,
-                    gap: KezinSpacing.spacing12,
+                if (_choosingYear)
+                  KezinYearGrid(
+                    firstYear: widget.firstDate.year,
+                    lastYear: widget.lastDate.year,
+                    selectedYear: _navigator.month.year,
+                    currentYear: _today.year,
+                    onYear: _showYear,
+                  )
+                else
+                  KezinMonthSwipe(
+                    onSwipe: _showMonth,
+                    child: KezinCalendarGrid(
+                      month: _navigator.month,
+                      today: _today,
+                      start: selected,
+                      focused: showRing ? _navigator.focused : null,
+                      isEnabled: _navigator.isEnabled,
+                      onDayTap: _select,
+                      gap: KezinSpacing.spacing12,
+                    ),
                   ),
-                ),
               ],
             ),
           ),

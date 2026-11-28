@@ -110,6 +110,9 @@ class DesignSystemLocalizationsRu extends DesignSystemLocalizations {
   String get pickerNextMonth => 'Следующий месяц';
 
   @override
+  String get pickerChooseYear => 'Выбрать год';
+
+  @override
   String get pickerToday => 'Сегодня';
 
   @override

@@ -75,6 +75,25 @@ class KezinCalendarNavigator {
     _reveal(focused);
   }
 
+  /// Shows the same month of [year], or the nearest allowed month when
+  /// that one is out of the bounds; the focus ring follows to the same day
+  /// of the month where it can.
+  void showYear(int year) {
+    final lastDay = DateUtils.getDaysInMonth(year, focused.month);
+    final target = KezinCalendarDates.clamp(
+      DateTime(
+        year,
+        focused.month,
+        focused.day > lastDay ? lastDay : focused.day,
+      ),
+      firstDate,
+      lastDate,
+    );
+    focused =
+        _nearestEnabled(target, 1) ?? _nearestEnabled(target, -1) ?? target;
+    month = _firstVisibleFor(focused);
+  }
+
   /// Moves the focus ring for a grid key; false when [key] is not a grid
   /// key. A move onto a disabled day goes on in the same direction to the
   /// next enabled day; the ring stays when there is none.
