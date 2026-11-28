@@ -15,12 +15,13 @@ import 'package:dio/dio.dart' as _i361;
 import 'package:injectable/injectable.dart' as _i526;
 
 class AdminApiPackageModule extends _i526.MicroPackageModule {
-// initializes the registration of main-scope dependencies inside of GetIt
+  // initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
     final adminApiModule = _$AdminApiModule();
     gh.lazySingleton<_i464.StaffAccessTokenStore>(
-        () => _i464.StaffAccessTokenStore());
+      () => _i464.StaffAccessTokenStore(),
+    );
     gh.lazySingleton<_i361.Dio>(
       () => adminApiModule.adminApiDio(
         gh<_i494.ApiRequestHeadersProvider>(),
@@ -28,10 +29,14 @@ class AdminApiPackageModule extends _i526.MicroPackageModule {
       ),
       instanceName: 'adminApiDio',
     );
-    gh.lazySingleton<_i599.AdminApi>(() =>
-        adminApiModule.adminApi(gh<_i361.Dio>(instanceName: 'adminApiDio')));
-    gh.lazySingleton<_i1015.AdminAuthRefreshClient>(() => adminApiModule
-        .adminAuthRefreshClient(gh<_i361.Dio>(instanceName: 'adminApiDio')));
+    gh.lazySingleton<_i599.AdminApi>(
+      () => adminApiModule.adminApi(gh<_i361.Dio>(instanceName: 'adminApiDio')),
+    );
+    gh.lazySingleton<_i1015.AdminAuthRefreshClient>(
+      () => adminApiModule.adminAuthRefreshClient(
+        gh<_i361.Dio>(instanceName: 'adminApiDio'),
+      ),
+    );
   }
 }
 
