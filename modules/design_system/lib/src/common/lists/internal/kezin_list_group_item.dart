@@ -13,6 +13,7 @@ class KezinListGroupItem extends StatelessWidget {
     required this.index,
     required this.count,
     required this.child,
+    this.rounded = false,
     super.key,
   });
 
@@ -20,13 +21,18 @@ class KezinListGroupItem extends StatelessWidget {
   final int count;
   final Widget child;
 
+  /// The group has Corner/Extra-large corners.
+  final bool rounded;
+
   @override
   Widget build(BuildContext context) {
     const corner = Radius.circular(KezinShape.large);
+    const roundedCorner = Radius.circular(KezinShape.extraLarge);
+    final radius = rounded ? roundedCorner : corner;
     final row = KezinListGroupScope(
       radius: BorderRadius.vertical(
-        top: index == 0 ? corner : Radius.zero,
-        bottom: index == count - 1 ? corner : Radius.zero,
+        top: index == 0 ? radius : Radius.zero,
+        bottom: index == count - 1 ? radius : Radius.zero,
       ),
       child: child,
     );

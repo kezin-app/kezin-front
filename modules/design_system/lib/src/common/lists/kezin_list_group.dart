@@ -21,6 +21,7 @@ class KezinListGroup extends StatelessWidget {
     required this.children,
     this.header,
     this.footer,
+    this.rounded = false,
     super.key,
   });
 
@@ -32,6 +33,10 @@ class KezinListGroup extends StatelessWidget {
 
   /// Figma `Footer`; null is `Show Footer=false`.
   final String? footer;
+
+  /// Corner/Extra-large instead of Corner/Large: half the height of a
+  /// 56 row, so a one-row group is as round as a button.
+  final bool rounded;
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +53,9 @@ class KezinListGroup extends StatelessWidget {
           const SizedBox(height: KezinSpacing.spacing8),
         ],
         ClipRRect(
-          borderRadius: KezinShape.radiusLarge,
+          borderRadius: rounded
+              ? KezinShape.radiusExtraLarge
+              : KezinShape.radiusLarge,
           child: ColoredBox(
             color: context.kezinColors.surfaceContainerLow,
             child: Column(
@@ -59,6 +66,7 @@ class KezinListGroup extends StatelessWidget {
                   KezinListGroupItem(
                     index: i,
                     count: children.length,
+                    rounded: rounded,
                     child: children[i],
                   ),
               ],
