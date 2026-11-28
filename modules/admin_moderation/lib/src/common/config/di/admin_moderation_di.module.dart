@@ -6,6 +6,8 @@
 
 import 'dart:async' as _i687;
 
+import 'package:admin_moderation/src/common/data/fakes/fake_appeals.dart'
+    as _i140;
 import 'package:admin_moderation/src/common/data/fakes/fake_case_actions.dart'
     as _i91;
 import 'package:admin_moderation/src/common/data/fakes/fake_case_assignments.dart'
@@ -18,14 +20,22 @@ import 'package:admin_moderation/src/common/data/fakes/fake_event_reviews.dart'
     as _i760;
 import 'package:admin_moderation/src/features/case/data/datasources/action_remote_data_source.dart'
     as _i240;
+import 'package:admin_moderation/src/features/case/data/datasources/appeal_remote_data_source.dart'
+    as _i355;
 import 'package:admin_moderation/src/features/case/data/datasources/assignable_staff_remote_data_source.dart'
     as _i327;
+import 'package:admin_moderation/src/features/case/data/datasources/automated_decision_remote_data_source.dart'
+    as _i755;
 import 'package:admin_moderation/src/features/case/data/datasources/case_remote_data_source.dart'
     as _i210;
 import 'package:admin_moderation/src/features/case/data/datasources/event_review_remote_data_source.dart'
     as _i619;
 import 'package:admin_moderation/src/features/case/data/datasources/fake_action_remote_data_source.dart'
     as _i1008;
+import 'package:admin_moderation/src/features/case/data/datasources/fake_appeal_remote_data_source.dart'
+    as _i638;
+import 'package:admin_moderation/src/features/case/data/datasources/fake_automated_decision_remote_data_source.dart'
+    as _i1058;
 import 'package:admin_moderation/src/features/case/data/datasources/fake_case_remote_data_source.dart'
     as _i642;
 import 'package:admin_moderation/src/features/case/data/datasources/fake_event_review_remote_data_source.dart'
@@ -36,6 +46,10 @@ import 'package:admin_moderation/src/features/case/data/datasources/reply_remote
     as _i967;
 import 'package:admin_moderation/src/features/case/data/repositories/action_repository_impl.dart'
     as _i585;
+import 'package:admin_moderation/src/features/case/data/repositories/appeal_repository_impl.dart'
+    as _i657;
+import 'package:admin_moderation/src/features/case/data/repositories/automated_decision_repository_impl.dart'
+    as _i1038;
 import 'package:admin_moderation/src/features/case/data/repositories/case_repository_impl.dart'
     as _i1011;
 import 'package:admin_moderation/src/features/case/data/repositories/event_review_repository_impl.dart'
@@ -44,6 +58,10 @@ import 'package:admin_moderation/src/features/case/data/repositories/reply_repos
     as _i624;
 import 'package:admin_moderation/src/features/case/domain/repositories/action_repository.dart'
     as _i157;
+import 'package:admin_moderation/src/features/case/domain/repositories/appeal_repository.dart'
+    as _i69;
+import 'package:admin_moderation/src/features/case/domain/repositories/automated_decision_repository.dart'
+    as _i306;
 import 'package:admin_moderation/src/features/case/domain/repositories/case_repository.dart'
     as _i889;
 import 'package:admin_moderation/src/features/case/domain/repositories/event_review_repository.dart'
@@ -54,10 +72,16 @@ import 'package:admin_moderation/src/features/case/domain/usecases/apply_action_
     as _i252;
 import 'package:admin_moderation/src/features/case/domain/usecases/assign_case_use_case.dart'
     as _i4;
+import 'package:admin_moderation/src/features/case/domain/usecases/decide_appeal_use_case.dart'
+    as _i425;
 import 'package:admin_moderation/src/features/case/domain/usecases/get_case_use_case.dart'
     as _i959;
 import 'package:admin_moderation/src/features/case/domain/usecases/get_event_review_use_case.dart'
     as _i16;
+import 'package:admin_moderation/src/features/case/domain/usecases/list_appeal_templates_use_case.dart'
+    as _i620;
+import 'package:admin_moderation/src/features/case/domain/usecases/list_automated_decisions_use_case.dart'
+    as _i501;
 import 'package:admin_moderation/src/features/case/domain/usecases/list_cases_use_case.dart'
     as _i470;
 import 'package:admin_moderation/src/features/case/domain/usecases/list_reply_templates_use_case.dart'
@@ -66,6 +90,12 @@ import 'package:admin_moderation/src/features/case/domain/usecases/reply_to_case
     as _i573;
 import 'package:admin_moderation/src/features/case/domain/usecases/triage_case_use_case.dart'
     as _i245;
+import 'package:admin_moderation/src/features/case/presentation/blocs/appeal_decision/appeal_decision_bloc.dart'
+    as _i1048;
+import 'package:admin_moderation/src/features/case/presentation/blocs/appeal_templates/appeal_templates_bloc.dart'
+    as _i316;
+import 'package:admin_moderation/src/features/case/presentation/blocs/automated_decisions/automated_decisions_bloc.dart'
+    as _i490;
 import 'package:admin_moderation/src/features/case/presentation/blocs/case/case_bloc.dart'
     as _i118;
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_action/case_action_bloc.dart'
@@ -79,7 +109,7 @@ import 'package:admin_moderation/src/features/case/presentation/blocs/case_reply
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_triage/case_triage_bloc.dart'
     as _i422;
 import 'package:admin_moderation/src/features/case/presentation/blocs/event_review/event_review_bloc.dart'
-    as _i638;
+    as _i639;
 import 'package:admin_moderation/src/features/case/presentation/blocs/reply_templates/reply_templates_bloc.dart'
     as _i909;
 import 'package:admin_moderation/src/features/queue/data/datasources/fake_queue_remote_data_source.dart'
@@ -101,6 +131,7 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
   // initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
+    gh.lazySingleton<_i140.FakeAppeals>(() => _i140.FakeAppeals());
     gh.lazySingleton<_i91.FakeCaseActions>(() => _i91.FakeCaseActions());
     gh.lazySingleton<_i694.FakeCaseAssignments>(
       () => _i694.FakeCaseAssignments(),
@@ -111,6 +142,10 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
     gh.singleton<_i619.EventReviewRemoteDataSource>(
       () => _i179.FakeEventReviewRemoteDataSource(gh<_i760.FakeEventReviews>()),
     );
+    gh.singleton<_i755.AutomatedDecisionRemoteDataSource>(
+      () =>
+          _i1058.FakeAutomatedDecisionRemoteDataSource(gh<_i140.FakeAppeals>()),
+    );
     gh.singleton<_i210.CaseRemoteDataSource>(
       () => _i642.FakeCaseRemoteDataSource(
         gh<_i694.FakeCaseAssignments>(),
@@ -118,6 +153,7 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
         gh<_i91.FakeCaseActions>(),
         gh<_i1018.FakeCaseReplies>(),
         gh<_i760.FakeEventReviews>(),
+        gh<_i140.FakeAppeals>(),
       ),
     );
     gh.singleton<_i327.AssignableStaffRemoteDataSource>(
@@ -159,14 +195,31 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
+    gh.singleton<_i240.ActionRemoteDataSource>(
+      () => _i1008.FakeActionRemoteDataSource(
+        gh<_i210.CaseRemoteDataSource>(),
+        gh<_i91.FakeCaseActions>(),
+        gh<_i760.FakeEventReviews>(),
+        gh<_i140.FakeAppeals>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.lazySingleton<_i470.ListCasesUseCase>(
       () => _i470.ListCasesUseCase(gh<_i889.CaseRepository>()),
+    );
+    gh.singleton<_i355.AppealRemoteDataSource>(
+      () => _i638.FakeAppealRemoteDataSource(
+        gh<_i210.CaseRemoteDataSource>(),
+        gh<_i140.FakeAppeals>(),
+        gh<_i91.FakeCaseActions>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
     );
     gh.lazySingleton<_i16.GetEventReviewUseCase>(
       () => _i16.GetEventReviewUseCase(gh<_i230.EventReviewRepository>()),
     );
-    gh.factory<_i638.EventReviewBloc>(
-      () => _i638.EventReviewBloc(gh<_i16.GetEventReviewUseCase>()),
+    gh.factory<_i639.EventReviewBloc>(
+      () => _i639.EventReviewBloc(gh<_i16.GetEventReviewUseCase>()),
     );
     gh.singleton<_i928.QueueRemoteDataSource>(
       () => _i594.FakeQueueRemoteDataSource(
@@ -174,7 +227,11 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
         gh<_i759.FakeCaseTriage>(),
         gh<_i1018.FakeCaseReplies>(),
         gh<_i760.FakeEventReviews>(),
+        gh<_i140.FakeAppeals>(),
       ),
+    );
+    gh.lazySingleton<_i69.AppealRepository>(
+      () => _i657.AppealRepositoryImpl(gh<_i355.AppealRemoteDataSource>()),
     );
     gh.factory<_i118.CaseBloc>(
       () => _i118.CaseBloc(gh<_i959.GetCaseUseCase>()),
@@ -182,17 +239,29 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i798.QueueRepository>(
       () => _i63.QueueRepositoryImpl(gh<_i928.QueueRemoteDataSource>()),
     );
+    gh.lazySingleton<_i157.ActionRepository>(
+      () => _i585.ActionRepositoryImpl(gh<_i240.ActionRemoteDataSource>()),
+    );
+    gh.lazySingleton<_i306.AutomatedDecisionRepository>(
+      () => _i1038.AutomatedDecisionRepositoryImpl(
+        gh<_i755.AutomatedDecisionRemoteDataSource>(),
+      ),
+    );
     gh.lazySingleton<_i933.ReplyRepository>(
       () => _i624.ReplyRepositoryImpl(gh<_i967.ReplyRemoteDataSource>()),
     );
     gh.factory<_i643.CaseAssignmentBloc>(
       () => _i643.CaseAssignmentBloc(gh<_i4.AssignCaseUseCase>()),
     );
-    gh.singleton<_i240.ActionRemoteDataSource>(
-      () => _i1008.FakeActionRemoteDataSource(
-        gh<_i210.CaseRemoteDataSource>(),
-        gh<_i91.FakeCaseActions>(),
-        gh<_i760.FakeEventReviews>(),
+    gh.lazySingleton<_i501.ListAutomatedDecisionsUseCase>(
+      () => _i501.ListAutomatedDecisionsUseCase(
+        gh<_i306.AutomatedDecisionRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i252.ApplyActionUseCase>(
+      () => _i252.ApplyActionUseCase(
+        gh<_i157.ActionRepository>(),
+        gh<_i889.CaseRepository>(),
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
@@ -201,6 +270,9 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
     );
     gh.factory<_i422.CaseTriageBloc>(
       () => _i422.CaseTriageBloc(gh<_i245.TriageCaseUseCase>()),
+    );
+    gh.lazySingleton<_i620.ListAppealTemplatesUseCase>(
+      () => _i620.ListAppealTemplatesUseCase(gh<_i933.ReplyRepository>()),
     );
     gh.lazySingleton<_i1009.ListReplyTemplatesUseCase>(
       () => _i1009.ListReplyTemplatesUseCase(gh<_i933.ReplyRepository>()),
@@ -211,11 +283,25 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
+    gh.factory<_i490.AutomatedDecisionsBloc>(
+      () => _i490.AutomatedDecisionsBloc(
+        gh<_i501.ListAutomatedDecisionsUseCase>(),
+      ),
+    );
+    gh.factory<_i544.CaseActionBloc>(
+      () => _i544.CaseActionBloc(gh<_i252.ApplyActionUseCase>()),
+    );
+    gh.lazySingleton<_i425.DecideAppealUseCase>(
+      () => _i425.DecideAppealUseCase(
+        gh<_i69.AppealRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.factory<_i213.QueueBloc>(
       () => _i213.QueueBloc(gh<_i134.GetQueueUseCase>()),
     );
-    gh.lazySingleton<_i157.ActionRepository>(
-      () => _i585.ActionRepositoryImpl(gh<_i240.ActionRemoteDataSource>()),
+    gh.factory<_i316.AppealTemplatesBloc>(
+      () => _i316.AppealTemplatesBloc(gh<_i620.ListAppealTemplatesUseCase>()),
     );
     gh.lazySingleton<_i573.ReplyToCaseUseCase>(
       () => _i573.ReplyToCaseUseCase(
@@ -223,18 +309,11 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
-    gh.lazySingleton<_i252.ApplyActionUseCase>(
-      () => _i252.ApplyActionUseCase(
-        gh<_i157.ActionRepository>(),
-        gh<_i889.CaseRepository>(),
-        gh<_i191.AdminStaffSessionContract>(),
-      ),
+    gh.factory<_i1048.AppealDecisionBloc>(
+      () => _i1048.AppealDecisionBloc(gh<_i425.DecideAppealUseCase>()),
     );
     gh.factory<_i909.ReplyTemplatesBloc>(
       () => _i909.ReplyTemplatesBloc(gh<_i1009.ListReplyTemplatesUseCase>()),
-    );
-    gh.factory<_i544.CaseActionBloc>(
-      () => _i544.CaseActionBloc(gh<_i252.ApplyActionUseCase>()),
     );
     gh.factory<_i239.CaseReplyBloc>(
       () => _i239.CaseReplyBloc(gh<_i573.ReplyToCaseUseCase>()),

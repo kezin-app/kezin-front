@@ -63,6 +63,39 @@ class FakeReplyRemoteDataSource implements ReplyRemoteDataSource {
   static const noViolationTemplateId = 'fake-template-no-violation';
   static const shortTemplateId = 'fake-template-short';
 
+  /// The seeded appeal templates (purpose `appeal_reply`).
+  static const appealUpheldTemplateId = 'fake-template-appeal-upheld';
+  static const appealRejectedTemplateId = 'fake-template-appeal-rejected';
+  static const appealShortTemplateId = 'fake-template-appeal-short';
+
+  static const appealTemplates = [
+    AdminReportReplyTemplate(
+      templateId: appealUpheldTemplateId,
+      purpose: AdminReportTemplatePurpose.appealReply,
+      outcome: AdminReportReplyTemplateOutcome.upheld,
+      title: 'Appeal upheld',
+      body:
+          'Thank you for your appeal {case_number}. We reviewed the decision '
+          'again and reversed it. The measure has been lifted.',
+    ),
+    AdminReportReplyTemplate(
+      templateId: appealRejectedTemplateId,
+      purpose: AdminReportTemplatePurpose.appealReply,
+      outcome: AdminReportReplyTemplateOutcome.rejected,
+      title: 'Appeal rejected',
+      body:
+          'Thank you for your appeal {case_number}. We reviewed the decision '
+          'again and it stays in place under the Community Rules.',
+    ),
+    AdminReportReplyTemplate(
+      templateId: appealShortTemplateId,
+      purpose: AdminReportTemplatePurpose.appealReply,
+      outcome: null,
+      title: 'Short appeal reply',
+      body: 'Thank you for your appeal {case_number}. We have decided on it.',
+    ),
+  ];
+
   static const _templates = [
     AdminReportReplyTemplate(
       templateId: actionTakenTemplateId,
@@ -94,14 +127,19 @@ class FakeReplyRemoteDataSource implements ReplyRemoteDataSource {
   ];
 
   @override
-  Future<AdminReportReplyTemplatePageResponse> listReporterTemplates() async {
+  Future<AdminReportReplyTemplatePageResponse> listTemplates(
+    AdminReportTemplatePurpose purpose,
+  ) async {
     await _wait();
+    final items = purpose == AdminReportTemplatePurpose.appealReply
+        ? appealTemplates
+        : _templates;
     return AdminReportReplyTemplatePageResponse(
-      items: _templates,
+      items: items,
       pagination: PaginationMeta(
         page: 1,
         limit: ReplyRemoteDataSourceImpl.templateLimit,
-        totalItems: _templates.length,
+        totalItems: items.length,
         totalPages: 1,
         hasNext: false,
         hasPrevious: false,

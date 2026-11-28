@@ -7,6 +7,8 @@ import 'package:admin_moderation/src/features/case/presentation/blocs/case/case_
 import 'package:admin_moderation/src/features/case/presentation/blocs/event_review/event_review_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/extensions/case_formatter.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_actions_section.dart';
+import 'package:admin_moderation/src/features/case/presentation/widgets/case_appeal_section.dart';
+import 'package:admin_moderation/src/features/case/presentation/widgets/case_automated_decisions_section.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_event_review_section.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_header.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_interim_banner.dart';
@@ -96,7 +98,12 @@ class CasePage extends StatelessWidget {
               CaseOverviewSection(opened: opened, formatter: formatter),
               if (opened.canTriage && detail.isTriageOpen)
                 CaseTriageSection(detail: detail),
-              CaseReportSection(detail: detail),
+              if (detail.isAppeal)
+                CaseAppealSection(opened: opened, formatter: formatter),
+              CaseReportSection(
+                detail: detail,
+                showDescription: !detail.isAppeal,
+              ),
               CaseTargetSection(detail: detail, formatter: formatter),
               if (reporter != null)
                 CasePartyCasesSection(
@@ -113,6 +120,11 @@ class CasePage extends StatelessWidget {
                   history: detail.targetOwnerHistory,
                   query: CaseListQuery.targetOwner(owner.userId),
                   caseId: detail.caseId,
+                ),
+              if (detail.isAppeal)
+                CaseAutomatedDecisionsSection(
+                  opened: opened,
+                  formatter: formatter,
                 ),
               if (eventReview case final review?)
                 CaseEventReviewSection(
