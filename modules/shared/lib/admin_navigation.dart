@@ -1,0 +1,5 @@
+/// Contracts shared by the Web Admin modules (`admin_*`, `apps/admin_app`).
+/// The mobile client does not import this library.
+library;
+
+export 'src/navigation/admin/admin_staff_session.dart';
