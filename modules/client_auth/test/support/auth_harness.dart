@@ -162,6 +162,10 @@ class AuthHarness {
     tester.view.physicalSize = const Size(400, 1000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
+    // The hero animation loops forever; reduced motion lets it settle.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     router = AuthTestRouter();
     addTearDown(router.dispose);
     await tester.pumpWidget(

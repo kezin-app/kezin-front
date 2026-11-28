@@ -1,20 +1,24 @@
+import 'package:admin_moderation/src/common/domain/entities/report_case_kind.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/admin_moderation_context_x.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_detail.dart';
 import 'package:admin_moderation/src/features/case/presentation/extensions/case_formatter.dart';
+import 'package:admin_moderation/src/features/case/presentation/widgets/case_reply_form.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/ui_desktop.dart';
 
-/// The reply sent to the reporter, if any, and until when it can be
-/// appealed.
+/// The reply to the reporter: the reply sent, with the date until it can be
+/// appealed and where the reporter reads it, or, for the roles that may
+/// reply and a case that can still be answered, the reply form (BRQ-13 S1
+/// steps 5-6). Support sees only what was sent.
 class CaseReplySection extends StatelessWidget {
   const CaseReplySection({
-    required this.detail,
+    required this.opened,
     required this.formatter,
     super.key,
   });
 
-  final CaseDetail detail;
+  final OpenedCase opened;
   final CaseFormatter formatter;
 
   @override
@@ -22,15 +26,22 @@ class CaseReplySection extends StatelessWidget {
     final l10n = context.l10n;
     final scheme = context.kezinColors;
     final text = context.kezinText;
+    final detail = opened.detail;
     final reply = detail.reply;
     final appealUntil = reply?.appealUntil;
+    final email = detail.reporterEmail;
+    final byEmail = detail.kind == ReportCaseKind.guestComplaint;
     return KezinCaseSection(
       title: l10n.caseSectionReply,
       child: reply == null
-          ? Text(
-              l10n.caseNoReply,
-              style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
-            )
+          ? opened.canAct && detail.canReply
+                ? CaseReplyForm(detail: detail)
+                : Text(
+                    l10n.caseNoReply,
+                    style: text.bodyMedium?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  )
           : Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: KezinSpacing.spacing8,
@@ -55,6 +66,16 @@ class CaseReplySection extends StatelessWidget {
                       color: scheme.onSurfaceVariant,
                     ),
                   ),
+                Text(
+                  byEmail
+                      ? (email == null
+                            ? l10n.caseReplySentByEmailNoAddress
+                            : l10n.caseReplySentByEmail(email))
+                      : l10n.caseReplyVisibleInApp,
+                  style: text.labelSmall?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
               ],
             ),
     );

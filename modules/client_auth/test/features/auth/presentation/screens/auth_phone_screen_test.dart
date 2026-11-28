@@ -2,6 +2,7 @@ import 'package:client_auth/src/features/auth/domain/entities/phone_number.dart'
 import 'package:client_auth/src/features/auth/domain/failures/otp_delivery_failed_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/otp_limit_failure.dart';
 import 'package:client_auth/src/features/auth/presentation/screens/auth_code_screen.dart';
+import 'package:client_auth/src/features/auth/presentation/widgets/auth_hero_animation.dart';
 import 'package:client_auth/src/features/auth/presentation/widgets/auth_otp_limit_sheet.dart';
 import 'package:clock/clock.dart';
 import 'package:dartz/dartz.dart';
@@ -9,7 +10,6 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:shared/shared.dart';
 
 import '../../../../../../design_system/test/support/package_assets.dart';
 import '../../../../support/auth_harness.dart';
@@ -47,7 +47,7 @@ void main() {
   testWidgets('shows the hero and +7 preselected (S3.1)', (tester) async {
     await harness.pump(tester);
 
-    expect(find.byType(KezinAuthHero), findsOneWidget);
+    expect(find.byType(AuthHeroAnimation), findsOneWidget);
     expect(find.text('+7'), findsOneWidget);
     expect(find.text('Enter your phone number'), findsOneWidget);
   });

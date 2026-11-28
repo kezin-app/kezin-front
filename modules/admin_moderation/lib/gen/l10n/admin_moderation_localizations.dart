@@ -2293,6 +2293,216 @@ abstract class AdminModerationLocalizations {
   /// In en, this message translates to:
   /// **'Sexual-purpose or dating event'**
   String get moderationRuleR17;
+
+  /// No description provided for @caseReplyIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the outcome and a template, then edit the text in the reporter\'s language before you send it.'**
+  String get caseReplyIntro;
+
+  /// No description provided for @caseReplyOutcomeGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Outcome of the report'**
+  String get caseReplyOutcomeGroup;
+
+  /// No description provided for @caseReplyOutcomeActionTakenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs an action on this case.'**
+  String get caseReplyOutcomeActionTakenHint;
+
+  /// No description provided for @caseReplyOutcomeNoViolationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The reporter is told that no violation was found.'**
+  String get caseReplyOutcomeNoViolationHint;
+
+  /// No description provided for @caseReplyTemplateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Template'**
+  String get caseReplyTemplateLabel;
+
+  /// No description provided for @caseReplyTemplatePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a template'**
+  String get caseReplyTemplatePlaceholder;
+
+  /// No description provided for @caseReplyTemplatesLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading templates'**
+  String get caseReplyTemplatesLoading;
+
+  /// No description provided for @caseReplyTemplatesError.
+  ///
+  /// In en, this message translates to:
+  /// **'The reply templates could not be loaded.'**
+  String get caseReplyTemplatesError;
+
+  /// No description provided for @caseReplyTemplatesRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get caseReplyTemplatesRetry;
+
+  /// No description provided for @caseReplyTextLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply text'**
+  String get caseReplyTextLabel;
+
+  /// No description provided for @caseReplyTextHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'The reporter sees this text in the app. Edit it in the reporter\'s language.'**
+  String get caseReplyTextHelper;
+
+  /// No description provided for @caseReplyErrorPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in the parts in curly braces before you send the reply.'**
+  String get caseReplyErrorPlaceholder;
+
+  /// No description provided for @caseReplyErrorTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'The reply is longer than {max} characters.'**
+  String caseReplyErrorTooLong(int max);
+
+  /// No description provided for @caseReplyGroupLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to every reporter of this target'**
+  String get caseReplyGroupLabel;
+
+  /// No description provided for @caseReplyGroupHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} reports are in this group. Each reporter gets the reply and it is logged on each case.'**
+  String caseReplyGroupHelper(int count);
+
+  /// No description provided for @caseReplyBadFaithLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as bad-faith report'**
+  String get caseReplyBadFaithLabel;
+
+  /// No description provided for @caseReplyBadFaithHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeated unfounded reports against the same user count as a violation by the reporter.'**
+  String get caseReplyBadFaithHelper;
+
+  /// No description provided for @caseReplyEmailNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a guest complaint. The reply is sent by e-mail to {email}.'**
+  String caseReplyEmailNote(String email);
+
+  /// No description provided for @caseReplyEmailNoteNoAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a guest complaint. The reply is sent by e-mail.'**
+  String get caseReplyEmailNoteNoAddress;
+
+  /// No description provided for @caseReplyReportedUserNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The reported user hears of a measure only through the notification of the action, not through this reply.'**
+  String get caseReplyReportedUserNote;
+
+  /// No description provided for @caseReplySubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Send reply'**
+  String get caseReplySubmit;
+
+  /// No description provided for @caseReplyErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The reply was not sent'**
+  String get caseReplyErrorTitle;
+
+  /// No description provided for @caseReplyErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role does not allow sending replies.'**
+  String get caseReplyErrorForbidden;
+
+  /// No description provided for @caseReplyErrorNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'This case cannot be answered now. It was reloaded.'**
+  String get caseReplyErrorNotAllowed;
+
+  /// No description provided for @caseReplyErrorActionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'\"Action taken\" needs at least one action on this case. Apply an action first, or choose \"No violation found\".'**
+  String get caseReplyErrorActionRequired;
+
+  /// No description provided for @caseReplyErrorTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'The template was not found. Choose another one.'**
+  String get caseReplyErrorTemplate;
+
+  /// No description provided for @caseReplyErrorClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'The case is closed.'**
+  String get caseReplyErrorClosed;
+
+  /// No description provided for @caseReplyErrorInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The reply is not valid. Check the template and the text.'**
+  String get caseReplyErrorInvalid;
+
+  /// No description provided for @caseReplyError.
+  ///
+  /// In en, this message translates to:
+  /// **'The reply could not be sent. Try again.'**
+  String get caseReplyError;
+
+  /// No description provided for @caseReplySentSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply sent. The reporter sees the status in the app.'**
+  String get caseReplySentSnackbar;
+
+  /// No description provided for @caseReplySentSnackbarGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply sent by e-mail.'**
+  String get caseReplySentSnackbarGuest;
+
+  /// No description provided for @caseReplySentSnackbarGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply sent to every reporter of this target.'**
+  String get caseReplySentSnackbarGroup;
+
+  /// No description provided for @caseReplyVisibleInApp.
+  ///
+  /// In en, this message translates to:
+  /// **'The reporter sees this status and reply in the app.'**
+  String get caseReplyVisibleInApp;
+
+  /// No description provided for @caseReplySentByEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'The reply was sent by e-mail to {email}.'**
+  String caseReplySentByEmail(String email);
+
+  /// No description provided for @caseReplySentByEmailNoAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'The reply was sent by e-mail.'**
+  String get caseReplySentByEmailNoAddress;
 }
 
 class _AdminModerationLocalizationsDelegate

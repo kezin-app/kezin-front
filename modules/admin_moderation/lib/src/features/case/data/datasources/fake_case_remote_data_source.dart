@@ -2,6 +2,7 @@ import 'package:admin_api/admin_api.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_case_actions.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_case_assignments.dart';
+import 'package:admin_moderation/src/common/data/fakes/fake_case_replies.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_case_triage.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_report_seed.dart';
 import 'package:admin_moderation/src/features/case/data/datasources/case_remote_data_source.dart';
@@ -29,12 +30,14 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
     FakeCaseAssignments assignments,
     FakeCaseTriage triage,
     FakeCaseActions actions,
+    FakeCaseReplies replies,
   ) : this.withClock(
         DateTime.now,
         delay: const Duration(milliseconds: 300),
         assignments: assignments,
         triage: triage,
         actions: actions,
+        replies: replies,
       );
 
   @visibleForTesting
@@ -44,15 +47,18 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
     FakeCaseAssignments? assignments,
     FakeCaseTriage? triage,
     FakeCaseActions? actions,
+    FakeCaseReplies? replies,
   }) : _assignments = assignments ?? FakeCaseAssignments(),
        _triage = triage ?? FakeCaseTriage(),
-       _actions = actions ?? FakeCaseActions();
+       _actions = actions ?? FakeCaseActions(),
+       _replies = replies ?? FakeCaseReplies();
 
   final DateTime Function() _now;
   final Duration delay;
   final FakeCaseAssignments _assignments;
   final FakeCaseTriage _triage;
   final FakeCaseActions _actions;
+  final FakeCaseReplies _replies;
 
   static const _casesPath = '/v1/admin/reports/cases';
 
@@ -289,6 +295,7 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
     int index,
   ) {
     final triage = _triage.of(id);
+    final reply = _replies.of(id);
     final deadlines = _triaged(queued.deadlines, triage);
     return _Seed(
       item: AdminReportCaseListItem(
@@ -296,8 +303,8 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
         caseNumber: number,
         caseGroupId: null,
         kind: queued.caseKind,
-        status: triage?.status ?? queued.status,
-        outcome: null,
+        status: _statusOf(reply, triage, queued),
+        outcome: reply?.outcome,
         category: queued.category,
         severity: triage?.severity ?? queued.severity,
         targetType: queued.targetType,
@@ -310,7 +317,7 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
             ? null
             : _reporters[index % _reporters.length],
         targetOwner: _owner(queued.targetType, index),
-        isBadFaith: false,
+        isBadFaith: reply?.isBadFaith ?? false,
         createdAt: deadlines.createdAt,
         dueAt: deadlines.legalDueAt,
       ),
@@ -366,14 +373,15 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
     );
     final id = 'case-$groupId-${i + 1}';
     final triage = _triage.of(id);
+    final reply = _replies.of(id);
     return _Seed(
       item: AdminReportCaseListItem(
         caseId: id,
         caseNumber: 'C-2026-$number',
         caseGroupId: groupId,
         kind: queued.caseKind,
-        status: triage?.status ?? queued.status,
-        outcome: null,
+        status: _statusOf(reply, triage, queued),
+        outcome: reply?.outcome,
         category: queued.category,
         severity: triage?.severity ?? queued.severity,
         targetType: queued.targetType,
@@ -381,7 +389,7 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
         targetTitle: queued.title,
         reporter: _reporters[(index + i) % _reporters.length],
         targetOwner: _owner(queued.targetType, index),
-        isBadFaith: false,
+        isBadFaith: reply?.isBadFaith ?? false,
         createdAt: createdAt,
         dueAt: deadlines.legalDueAt,
       ),
@@ -400,6 +408,16 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
       ),
     );
   }
+
+  /// The status a case has now: answered once a reply was sent, else what
+  /// triage left or the seed has.
+  static AdminReportCaseStatus _statusOf(
+    FakeReplyResult? reply,
+    FakeTriageResult? triage,
+    AdminReportQueueItem queued,
+  ) => reply != null
+      ? AdminReportCaseStatus.answered
+      : triage?.status ?? queued.status;
 
   /// [deadlines] after triage: the recomputed target deadline, no triage
   /// deadline any more, the legal deadline untouched.
@@ -436,6 +454,17 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
           'The organizer of "$title" asked for money at the door.',
       };
 
+  AdminReportReply? _replyOf(String caseId) {
+    final reply = _replies.of(caseId);
+    if (reply == null) return null;
+    return AdminReportReply(
+      replyText: reply.text,
+      repliedAt: reply.repliedAt,
+      repliedBy: reply.repliedBy,
+      appealUntil: reply.appealUntil,
+    );
+  }
+
   AdminReportCaseResponse _detail(
     DateTime now,
     _Seed entry,
@@ -461,7 +490,7 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
         _ => AdminReportCaseResponseSource.app,
       },
       status: item.status,
-      outcome: null,
+      outcome: item.outcome,
       appealOutcome: null,
       category: category == null
           ? null
@@ -478,7 +507,7 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
       offlineDate: null,
       contactAllowed: reporter != null,
       isDepictedPerson: false,
-      isBadFaith: false,
+      isBadFaith: item.isBadFaith,
       reporter: reporter,
       reporterEmail: kind == AdminReportCaseKind.guestComplaint
           ? 'guest@example.test'
@@ -500,14 +529,20 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
       assignee: assignee,
       group: entry.group,
       appealSubject: null,
-      reply: null,
+      reply: _replyOf(item.caseId),
       timeline: [
         AdminReportTimelineEntry(
           status: AdminReportCaseStatus.received,
           occurredAt: received,
           actor: null,
         ),
-        if (item.status != AdminReportCaseStatus.received)
+        if (_replies.of(item.caseId) case final reply?)
+          AdminReportTimelineEntry(
+            status: AdminReportCaseStatus.answered,
+            occurredAt: reply.repliedAt,
+            actor: reply.repliedBy,
+          )
+        else if (item.status != AdminReportCaseStatus.received)
           AdminReportTimelineEntry(
             status: item.status,
             occurredAt: received.add(const Duration(hours: 1)),
