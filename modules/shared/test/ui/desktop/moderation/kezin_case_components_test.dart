@@ -112,6 +112,49 @@ void main() {
       expect(find.byType(KezinIconButton), findsNothing);
     });
 
+    testWidgets('shows more lines and a trailing control of an entry', (
+      tester,
+    ) async {
+      var restored = 0;
+      await pumpProduct(
+        tester,
+        KezinCaseTimeline(
+          label: 'Actions',
+          entries: [
+            KezinCaseTimelineEntry(
+              statusLabel: 'Suspension',
+              timeLabel: '1 Dec, 11:00',
+              detailLabel: 'P6: fraud',
+              detailLabels: const ['From 1 Dec to 8 Dec', 'Evidence: doc-7'],
+              trailing: KezinButton(
+                label: 'Restore',
+                type: KezinButtonType.text,
+                size: KezinButtonSize.small,
+                expand: false,
+                onPressed: () => restored++,
+              ),
+            ),
+          ],
+        ),
+      );
+      expect(find.text('From 1 Dec to 8 Dec'), findsOneWidget);
+      expect(find.text('Evidence: doc-7'), findsOneWidget);
+      await tester.tap(find.text('Restore'));
+      expect(restored, 1);
+      expect(
+        const KezinCaseTimelineEntry(
+          statusLabel: 'a',
+          timeLabel: 'b',
+          detailLabels: ['x'],
+        ),
+        const KezinCaseTimelineEntry(
+          statusLabel: 'a',
+          timeLabel: 'b',
+          detailLabels: ['x'],
+        ),
+      );
+    });
+
     testWidgets('shows the empty text without entries', (tester) async {
       await pumpProduct(
         tester,
