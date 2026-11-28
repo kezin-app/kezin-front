@@ -55,13 +55,23 @@ void main() {
     );
   });
 
-  test('stacks the registration entry instead of sign-in (D5)', () {
+  test('stacks the registration instead of sign-in (BRQ-01 S5)', () {
     expect(
       _names(
         const UserState(status: StateStatus.success()),
         registrationRequested: true,
       ),
-      [MainNavigationRoute.name, AuthRegistrationPlaceholderRoute.name],
+      [MainNavigationRoute.name, RegistrationRoute.name],
+    );
+  });
+
+  test('keeps the shell under the registration while the session loads', () {
+    expect(
+      _names(
+        const UserState(status: StateStatus.loading()),
+        registrationRequested: true,
+      ),
+      [MainNavigationRoute.name, RegistrationRoute.name],
     );
   });
 

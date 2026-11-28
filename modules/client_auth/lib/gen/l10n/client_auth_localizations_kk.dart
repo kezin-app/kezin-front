@@ -114,12 +114,174 @@ class ClientAuthLocalizationsKk extends ClientAuthLocalizations {
   String get authLimitBack => 'Нөмір енгізуге оралу';
 
   @override
-  String get authRegistrationTitle => 'Тіркелу жақында қосылады';
+  String get registrationTitle => 'Тіркелу';
 
   @override
-  String get authRegistrationDescription =>
-      'Бұл нөмірдің Kezin-де әлі аккаунты жоқ. Аккаунт ашу жақында қосылады.';
+  String registrationStep(int current, int total) {
+    return '$total қадамның $current-қадамы';
+  }
 
   @override
-  String get authRegistrationBack => 'Қолданбаға оралу';
+  String get registrationLoadingTitle => 'Тіркелуді дайындап жатырмыз';
+
+  @override
+  String get registrationLoadingDescription => 'Бұл біраз уақыт алады.';
+
+  @override
+  String get registrationLoadErrorTitle => 'Тіркелуді ашу мүмкін болмады';
+
+  @override
+  String get registrationRetry => 'Қайталау';
+
+  @override
+  String get registrationConsentsHeadline => 'Kezin-ге қош келдіңіз';
+
+  @override
+  String get registrationConsentsSummary =>
+      'Kezin — Алматыдағы офлайн кездесулерге арналған тегін қолданба. Аккаунт ашу үшін Пайдаланушы келісімі мен Құпиялылық саясатын оқып, төменде қабылдаңыз.';
+
+  @override
+  String get registrationTermsLink => 'Пайдаланушы келісімі';
+
+  @override
+  String get registrationPrivacyLink => 'Құпиялылық саясаты';
+
+  @override
+  String get registrationTermsSummary =>
+      'Пайдаланушы келісімі Kezin қалай жұмыс істейтінін сипаттайды: оны кім пайдалана алады (18 жастан асқандар), іс-шаралар қалай жарияланады және оларға қалай қосылуға болады, қандай контентке тыйым салынған және ережелер бұзылса не болады. Kezin іс-шараларды ұйымдастырмайды: әр іс-шара үшін оның ұйымдастырушысы жауап береді.';
+
+  @override
+  String get registrationPrivacySummary =>
+      'Құпиялылық саясаты Kezin қандай дербес деректерді өңдейтінін (телефон нөмірі, аты, туған күні, қаласы және қызығушылықтары), олар не үшін қажет екенін, қанша уақыт сақталатынын және оларды қалай жүктеп алуға немесе жоюға болатынын түсіндіреді. Туған күн мен телефон нөмірі басқа адамдарға ешқашан көрсетілмейді. Өнім аналитикасы анонимді.';
+
+  @override
+  String get registrationC1Label =>
+      'Пайдаланушы келісімі мен Құпиялылық саясатын қабылдаймын және дербес деректерімді өңдеуге келісім беремін';
+
+  @override
+  String get registrationC1Description => 'Аккаунт ашу үшін міндетті';
+
+  @override
+  String get registrationC5Label =>
+      'Kezin-нен жаңалықтар мен ұсыныстар алуға келісемін';
+
+  @override
+  String get registrationC5Description => 'Міндетті емес';
+
+  @override
+  String get registrationContinue => 'Жалғастыру';
+
+  @override
+  String get registrationBirthDateHeadline => 'Туған күніңіз';
+
+  @override
+  String registrationBirthDateDescription(int age) {
+    return 'Kezin — $age жастан асқан адамдарға арналған. Туған күніңіз басқа адамдарға ешқашан көрсетілмейді.';
+  }
+
+  @override
+  String get registrationBirthDateLabel => 'Туған күні';
+
+  @override
+  String get registrationBirthDateConfirm => 'Таңдау';
+
+  @override
+  String get registrationUnderAgeTitle => 'Kezin тек ересектерге арналған';
+
+  @override
+  String registrationUnderAgeDescription(int age) {
+    return 'Аккаунтты $age жастан бастап ашуға болады. Аккаунт ашылған жоқ.';
+  }
+
+  @override
+  String get registrationUnderAgeBack => 'Қолданбаға оралу';
+
+  @override
+  String get registrationProfileHeadline => 'Өзіңіз туралы';
+
+  @override
+  String get registrationProfileDescription => 'Бұл атты басқа адамдар көреді.';
+
+  @override
+  String get registrationNameLabel => 'Аты';
+
+  @override
+  String registrationNameHelper(int min, int max) {
+    return '$min–$max таңба';
+  }
+
+  @override
+  String registrationNameTooShort(int count) {
+    return 'Кемінде $count таңба енгізіңіз';
+  }
+
+  @override
+  String registrationNameTooLong(int count) {
+    return '$count таңбадан аспауы керек';
+  }
+
+  @override
+  String registrationNameInvalid(int min, int max) {
+    return 'Бұл атты пайдалануға болмайды. $min–$max таңбадан тұратын ат енгізіңіз.';
+  }
+
+  @override
+  String get registrationNameNotAllowed =>
+      'Бұл ат Қауымдастық ережелеріне сай емес. Басқасын таңдаңыз.';
+
+  @override
+  String get registrationInterestsTitle => 'Қызығушылықтар';
+
+  @override
+  String get registrationInterestsDescription =>
+      'Міндетті емес. Лентада не көргіңіз келетінін таңдаңыз.';
+
+  @override
+  String get registrationCityLabel => 'Қала';
+
+  @override
+  String get registrationSubmit => 'Аккаунт ашу';
+
+  @override
+  String get registrationErrorConsentRequired =>
+      'Жалғастыру үшін Пайдаланушы келісімі мен Құпиялылық саясатын қабылдаңыз.';
+
+  @override
+  String registrationErrorUnderAge(int age) {
+    return 'Аккаунтты $age жастан бастап ашуға болады.';
+  }
+
+  @override
+  String registrationErrorBlocked(String date) {
+    return 'Бұл нөмірмен тіркелу $date дейін қолжетімсіз.';
+  }
+
+  @override
+  String get registrationErrorBlockedNoDate =>
+      'Бұл нөмірмен тіркелу уақытша қолжетімсіз.';
+
+  @override
+  String get registrationErrorTokenInvalid =>
+      'Кіру уақыты аяқталды. Телефон нөмірін қайта енгізіңіз.';
+
+  @override
+  String get registrationErrorDocumentsChanged =>
+      'Құжаттар жаңартылды. Тіркелуді жауып, қайта бастаңыз.';
+
+  @override
+  String get registrationErrorCatalogInvalid =>
+      'Таңдалған қала немесе қызығушылықтар енді қолжетімсіз. Қайта таңдаңыз.';
+
+  @override
+  String get registrationErrorAlreadyRegistered =>
+      'Бұл нөмірдің Kezin-де аккаунты бар. Соған кіріңіз.';
+
+  @override
+  String registrationErrorRateLimited(String time) {
+    return 'Тым көп әрекет. $time кейін қайталаңыз.';
+  }
+
+  @override
+  String get registrationErrorRateLimitedNoTime =>
+      'Тым көп әрекет. Кейінірек қайталаңыз.';
 }

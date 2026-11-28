@@ -1,0 +1,369 @@
+import 'package:client_auth/src/features/registration/data/mappers/registration_failure_mapper.dart';
+import 'package:client_auth/src/features/registration/presentation/blocs/registration/registration_bloc.dart';
+import 'package:client_auth/src/features/registration/presentation/screens/registration_birth_date_screen.dart';
+import 'package:client_auth/src/features/registration/presentation/screens/registration_consents_screen.dart';
+import 'package:client_auth/src/features/registration/presentation/screens/registration_profile_screen.dart';
+import 'package:client_auth/src/features/registration/presentation/screens/registration_under_age_screen.dart';
+import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
+import 'package:design_system/design_system.dart';
+import 'package:design_system/ui_mobile.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:shared/shared.dart';
+
+import '../../../../../../design_system/test/support/package_assets.dart';
+import '../../../../support/registration_harness.dart';
+
+void main() {
+  usePackageAssets();
+  setUpAll(RegistrationHarness.setUpAll);
+
+  late RegistrationHarness harness;
+
+  setUp(() {
+    harness = RegistrationHarness()..stubData();
+    harness.tokenHolder.hold(registrationToken(DateTime.now()));
+    harness.answerRegister(const Right('user-1'));
+  });
+  tearDown(() => harness.dispose());
+
+  final continueButton = find
+      .widgetWithText(KezinButton, 'Continue')
+      .hitTestable();
+  final createButton = find.widgetWithText(KezinButton, 'Create account');
+  final c1 = find.widgetWithText(
+    KezinCheckbox,
+    'I accept the Terms of Service and the Privacy Policy and consent to '
+    'the processing of my personal data',
+  );
+  final c5 = find.widgetWithText(
+    KezinCheckbox,
+    'I agree to receive news and offers from Kezin',
+  );
+  final nameInput = find.descendant(
+    of: find.byType(KezinTextField),
+    matching: find.byType(EditableText),
+  );
+
+  bool enabled(WidgetTester tester, Finder button) =>
+      tester.widget<KezinButton>(button).onPressed != null;
+
+  RegistrationBloc bloc(WidgetTester tester) => tester
+      .element(find.byType(RegistrationConsentsScreen, skipOffstage: false))
+      .read<RegistrationBloc>();
+
+  /// Not pumpAndSettle: a snackbar's countdown would run out first.
+  Future<void> settle(WidgetTester tester) async {
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+  }
+
+  /// Ticks C1, enters [dateOfBirth] and continues to the profile step.
+  Future<void> toProfile(WidgetTester tester, {DateTime? dateOfBirth}) async {
+    await tester.tap(c1);
+    await tester.pump();
+    await tester.tap(continueButton);
+    await tester.pumpAndSettle();
+    bloc(tester).add(
+      RegistrationEvent.dateOfBirthChanged(dateOfBirth ?? DateTime(1990, 4)),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(continueButton);
+    await tester.pumpAndSettle();
+  }
+
+  group('consents (S5.1–S5.2)', () {
+    testWidgets('Continue waits for C1; C5 alone is not enough (A13, AC9)', (
+      tester,
+    ) async {
+      await harness.pump(tester);
+
+      expect(find.byType(RegistrationConsentsScreen), findsOneWidget);
+      expect(
+        tester.widget<KezinCheckbox>(c1).selection,
+        KezinCheckboxSelection.unchecked,
+      );
+      expect(
+        tester.widget<KezinCheckbox>(c5).selection,
+        KezinCheckboxSelection.unchecked,
+      );
+      expect(enabled(tester, continueButton), isFalse);
+
+      await tester.tap(c5);
+      await tester.pump();
+      expect(enabled(tester, continueButton), isFalse);
+
+      await tester.tap(c1);
+      await tester.pump();
+      expect(enabled(tester, continueButton), isTrue);
+
+      await tester.tap(continueButton);
+      await tester.pumpAndSettle();
+      expect(find.byType(RegistrationBirthDateScreen), findsOneWidget);
+    });
+
+    testWidgets('the Terms link opens its title and summary', (tester) async {
+      await harness.pump(tester);
+
+      await tester.tap(find.widgetWithText(KezinButton, 'Terms of Service'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(KezinBottomSheet<void>), findsOneWidget);
+      expect(find.text('Title termsOfService'), findsOneWidget);
+      expect(
+        find.textContaining('The Terms of Service set out how Kezin works'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('back closes the registration', (tester) async {
+      await harness.pump(tester);
+
+      await tester.tap(
+        find.descendant(
+          of: find.byType(KezinAppBar),
+          matching: find.byType(KezinIconButton),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Shell'), findsOneWidget);
+    });
+
+    testWidgets('a failed load offers a retry', (tester) async {
+      when(
+        () => harness.catalogs.cities(languageCode: 'en'),
+      ).thenAnswer((_) async => const Left(NoConnectionFailure(source: 't')));
+      await harness.pump(tester);
+
+      expect(find.text('Could not open the registration'), findsOneWidget);
+      expect(c1, findsNothing);
+
+      harness.stubData();
+      await tester.tap(find.widgetWithText(KezinButton, 'Retry'));
+      await tester.pumpAndSettle();
+
+      expect(c1, findsOneWidget);
+    });
+  });
+
+  group('date of birth (S5.3)', () {
+    testWidgets('under 18 stops with no request (A14, AC10)', (tester) async {
+      await harness.pump(tester);
+      await tester.tap(c1);
+      await tester.pump();
+      await tester.tap(continueButton);
+      await tester.pumpAndSettle();
+      expect(enabled(tester, continueButton), isFalse);
+
+      final now = DateTime.now();
+      bloc(tester).add(
+        RegistrationEvent.dateOfBirthChanged(
+          DateTime(now.year - 17, now.month, now.day),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(continueButton);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(RegistrationUnderAgeScreen), findsOneWidget);
+      expect(find.text('Kezin is for adults only'), findsOneWidget);
+      verifyNever(() => harness.repository.register(any()));
+
+      await tester.tap(find.text('Back to the app'));
+      await tester.pumpAndSettle();
+      expect(find.text('Shell'), findsOneWidget);
+    });
+
+    testWidgets('an adult continues to the profile', (tester) async {
+      await harness.pump(tester);
+      await toProfile(tester);
+
+      expect(find.byType(RegistrationProfileScreen), findsOneWidget);
+    });
+  });
+
+  group('profile (S5.4–S5.5)', () {
+    testWidgets('hides the interests without categories; city preselected', (
+      tester,
+    ) async {
+      await harness.pump(tester);
+      await toProfile(tester);
+
+      expect(find.text('Interests'), findsNothing);
+      expect(find.byType(KezinFilterChip), findsNothing);
+      expect(
+        tester
+            .widget<KezinSelectField<String>>(
+              find.byType(KezinSelectField<String>),
+            )
+            .value,
+        almaty.id,
+      );
+      // The interface language is never asked (S5.4).
+      expect(find.textContaining('Language'), findsNothing);
+    });
+
+    testWidgets('offers the catalog interests', (tester) async {
+      harness.stubData(categories: [volleyball]);
+      await harness.pump(tester);
+      await toProfile(tester);
+
+      expect(find.text('Interests'), findsOneWidget);
+      expect(find.widgetWithText(KezinFilterChip, 'Volleyball'), findsOne);
+    });
+
+    testWidgets('a blank name shows an inline error and sends nothing', (
+      tester,
+    ) async {
+      await harness.pump(tester);
+      await toProfile(tester);
+
+      await tester.enterText(nameInput, '  A ');
+      await tester.tap(createButton);
+      await settle(tester);
+
+      expect(find.text('Enter at least 2 characters'), findsOneWidget);
+      verifyNever(() => harness.repository.register(any()));
+    });
+
+    testWidgets('creates the account and signs in (D6)', (tester) async {
+      await harness.pump(tester);
+      await toProfile(tester);
+
+      await tester.enterText(nameInput, 'Aigerim');
+      await tester.tap(createButton);
+      await settle(tester);
+
+      verify(() => harness.repository.register(any())).called(1);
+      expect(
+        harness.navigation.state.nextCommand,
+        isA<AuthenticatedNavigationCommand>(),
+      );
+    });
+
+    testWidgets('a refused name is shown under the field', (tester) async {
+      harness.answerRegister(
+        Left(
+          registrationBackendFailure(
+            'DISPLAY_NAME_NOT_ALLOWED',
+          ).toRegistrationFailure(),
+        ),
+      );
+      await harness.pump(tester);
+      await toProfile(tester);
+
+      await tester.enterText(nameInput, 'Aigerim');
+      await tester.tap(createButton);
+      await settle(tester);
+
+      expect(
+        find.descendant(
+          of: find.byType(KezinTextField),
+          matching: find.text(
+            'This name is not allowed by the Community Rules. '
+            'Choose another one.',
+          ),
+        ),
+        findsOneWidget,
+      );
+      expect(find.byType(SnackBar), findsNothing);
+    });
+
+    testWidgets('an expired token returns to the phone step (D6)', (
+      tester,
+    ) async {
+      harness.answerRegister(
+        Left(
+          registrationBackendFailure(
+            'REGISTRATION_TOKEN_INVALID',
+            statusCode: 410,
+          ).toRegistrationFailure(),
+        ),
+      );
+      await harness.pump(tester);
+      await toProfile(tester);
+
+      await tester.enterText(nameInput, 'Aigerim');
+      await tester.tap(createButton);
+      await settle(tester);
+
+      expect(
+        find.text('Your sign-in has expired. Enter your phone number again.'),
+        findsOneWidget,
+      );
+      expect(harness.openedContracts, [const SignInRouteContract()]);
+      expect(harness.tokenHolder.current, isNull);
+    });
+
+    final messages = <String, String>{
+      'UNDER_MINIMUM_AGE': 'You must be 18 or older to create an account.',
+      'CONSENT_REQUIRED':
+          'Accept the Terms of Service and the Privacy Policy to continue.',
+      'DOCUMENT_VERSION_NOT_CURRENT':
+          'The documents have been updated. Close the registration and '
+          'start it again.',
+      'CATALOG_ITEM_INVALID':
+          'The selected city or interests are no longer available. '
+          'Choose again.',
+      'IDENTITY_ALREADY_REGISTERED':
+          'This number already has a Kezin account. Sign in instead.',
+      'RATE_LIMITED': 'Too many attempts. Try again later.',
+      'REGISTRATION_BLOCKED':
+          'Registration with this number is temporarily unavailable.',
+      'SOMETHING_NEW': 'Something went wrong',
+    };
+    for (final MapEntry(key: code, value: message) in messages.entries) {
+      testWidgets('$code shows its message and stays', (tester) async {
+        harness.answerRegister(
+          Left(registrationBackendFailure(code).toRegistrationFailure()),
+        );
+        await harness.pump(tester);
+        await toProfile(tester);
+
+        await tester.enterText(nameInput, 'Aigerim');
+        await tester.tap(createButton);
+        await settle(tester);
+
+        expect(
+          find.descendant(
+            of: find.byType(SnackBar),
+            matching: find.textContaining(message),
+          ),
+          findsOneWidget,
+        );
+        expect(find.byType(RegistrationProfileScreen), findsOneWidget);
+        expect(harness.navigation.state.nextCommand, isNull);
+      });
+    }
+
+    testWidgets('a blocked registration shows its end date', (tester) async {
+      harness.answerRegister(
+        Left(
+          registrationBackendFailure(
+            'REGISTRATION_BLOCKED',
+            statusCode: 403,
+            retryAt: DateTime(2026, 12, 27, 10),
+          ).toRegistrationFailure(),
+        ),
+      );
+      await harness.pump(tester);
+      await toProfile(tester);
+
+      await tester.enterText(nameInput, 'Aigerim');
+      await tester.tap(createButton);
+      await settle(tester);
+
+      expect(
+        find.text(
+          'Registration with this number is unavailable until '
+          'Sunday, December 27, 2026.',
+        ),
+        findsOneWidget,
+      );
+    });
+  });
+}

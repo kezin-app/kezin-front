@@ -116,12 +116,175 @@ class ClientAuthLocalizationsEn extends ClientAuthLocalizations {
   String get authLimitBack => 'Back to the phone number';
 
   @override
-  String get authRegistrationTitle => 'Registration is coming next';
+  String get registrationTitle => 'Registration';
 
   @override
-  String get authRegistrationDescription =>
-      'This number has no Kezin account yet. Account creation is coming soon.';
+  String registrationStep(int current, int total) {
+    return 'Step $current of $total';
+  }
 
   @override
-  String get authRegistrationBack => 'Back to the app';
+  String get registrationLoadingTitle => 'Preparing the registration';
+
+  @override
+  String get registrationLoadingDescription => 'This takes a moment.';
+
+  @override
+  String get registrationLoadErrorTitle => 'Could not open the registration';
+
+  @override
+  String get registrationRetry => 'Retry';
+
+  @override
+  String get registrationConsentsHeadline => 'Welcome to Kezin';
+
+  @override
+  String get registrationConsentsSummary =>
+      'Kezin is a free app for offline meetups in Almaty. To create an account, read the Terms of Service and the Privacy Policy and accept them below.';
+
+  @override
+  String get registrationTermsLink => 'Terms of Service';
+
+  @override
+  String get registrationPrivacyLink => 'Privacy Policy';
+
+  @override
+  String get registrationTermsSummary =>
+      'The Terms of Service set out how Kezin works: who may use it (people aged 18 and over), how events are published and joined, what content is not allowed and what happens when the rules are broken. Kezin does not organize events; the organizer of each event is responsible for it.';
+
+  @override
+  String get registrationPrivacySummary =>
+      'The Privacy Policy explains which personal data Kezin processes (your phone number, name, date of birth, city and interests), why it is needed, how long it is kept and how you can download or delete it. Your date of birth and phone number are never shown to other people. Product analytics is anonymous.';
+
+  @override
+  String get registrationC1Label =>
+      'I accept the Terms of Service and the Privacy Policy and consent to the processing of my personal data';
+
+  @override
+  String get registrationC1Description => 'Required to create an account';
+
+  @override
+  String get registrationC5Label =>
+      'I agree to receive news and offers from Kezin';
+
+  @override
+  String get registrationC5Description => 'Optional';
+
+  @override
+  String get registrationContinue => 'Continue';
+
+  @override
+  String get registrationBirthDateHeadline => 'Your date of birth';
+
+  @override
+  String registrationBirthDateDescription(int age) {
+    return 'Kezin is for people aged $age and over. Your date of birth is never shown to other people.';
+  }
+
+  @override
+  String get registrationBirthDateLabel => 'Date of birth';
+
+  @override
+  String get registrationBirthDateConfirm => 'Select';
+
+  @override
+  String get registrationUnderAgeTitle => 'Kezin is for adults only';
+
+  @override
+  String registrationUnderAgeDescription(int age) {
+    return 'You must be $age or older to create an account. No account has been created.';
+  }
+
+  @override
+  String get registrationUnderAgeBack => 'Back to the app';
+
+  @override
+  String get registrationProfileHeadline => 'About you';
+
+  @override
+  String get registrationProfileDescription =>
+      'Other people will see this name.';
+
+  @override
+  String get registrationNameLabel => 'Name';
+
+  @override
+  String registrationNameHelper(int min, int max) {
+    return 'From $min to $max characters';
+  }
+
+  @override
+  String registrationNameTooShort(int count) {
+    return 'Enter at least $count characters';
+  }
+
+  @override
+  String registrationNameTooLong(int count) {
+    return 'Use at most $count characters';
+  }
+
+  @override
+  String registrationNameInvalid(int min, int max) {
+    return 'This name cannot be used. Enter a name from $min to $max characters.';
+  }
+
+  @override
+  String get registrationNameNotAllowed =>
+      'This name is not allowed by the Community Rules. Choose another one.';
+
+  @override
+  String get registrationInterestsTitle => 'Interests';
+
+  @override
+  String get registrationInterestsDescription =>
+      'Optional. Choose what you would like to see in the feed.';
+
+  @override
+  String get registrationCityLabel => 'City';
+
+  @override
+  String get registrationSubmit => 'Create account';
+
+  @override
+  String get registrationErrorConsentRequired =>
+      'Accept the Terms of Service and the Privacy Policy to continue.';
+
+  @override
+  String registrationErrorUnderAge(int age) {
+    return 'You must be $age or older to create an account.';
+  }
+
+  @override
+  String registrationErrorBlocked(String date) {
+    return 'Registration with this number is unavailable until $date.';
+  }
+
+  @override
+  String get registrationErrorBlockedNoDate =>
+      'Registration with this number is temporarily unavailable.';
+
+  @override
+  String get registrationErrorTokenInvalid =>
+      'Your sign-in has expired. Enter your phone number again.';
+
+  @override
+  String get registrationErrorDocumentsChanged =>
+      'The documents have been updated. Close the registration and start it again.';
+
+  @override
+  String get registrationErrorCatalogInvalid =>
+      'The selected city or interests are no longer available. Choose again.';
+
+  @override
+  String get registrationErrorAlreadyRegistered =>
+      'This number already has a Kezin account. Sign in instead.';
+
+  @override
+  String registrationErrorRateLimited(String time) {
+    return 'Too many attempts. Try again at $time.';
+  }
+
+  @override
+  String get registrationErrorRateLimitedNoTime =>
+      'Too many attempts. Try again later.';
 }

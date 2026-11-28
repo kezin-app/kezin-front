@@ -16,6 +16,7 @@ dependencies:
   cached_network_image: ^4.0.7
   core:
     path: ../core
+  dartz: ^0.10.1
   design_system:
     path: ../design_system
   equatable: ^3.0.0

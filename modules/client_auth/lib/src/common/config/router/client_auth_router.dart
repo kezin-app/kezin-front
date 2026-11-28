@@ -4,8 +4,12 @@ import 'package:client_auth/src/features/auth/domain/entities/phone_number.dart'
 import 'package:client_auth/src/features/auth/domain/entities/sms_code_request.dart';
 import 'package:client_auth/src/features/auth/presentation/screens/auth_code_screen.dart';
 import 'package:client_auth/src/features/auth/presentation/screens/auth_phone_screen.dart';
-import 'package:client_auth/src/features/auth/presentation/screens/auth_registration_placeholder_screen.dart';
 import 'package:client_auth/src/features/auth/presentation/screens/auth_wrapper_screen.dart';
+import 'package:client_auth/src/features/registration/presentation/screens/registration_birth_date_screen.dart';
+import 'package:client_auth/src/features/registration/presentation/screens/registration_consents_screen.dart';
+import 'package:client_auth/src/features/registration/presentation/screens/registration_profile_screen.dart';
+import 'package:client_auth/src/features/registration/presentation/screens/registration_screen.dart';
+import 'package:client_auth/src/features/registration/presentation/screens/registration_under_age_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 part 'client_auth_router.gr.dart';
@@ -15,6 +19,27 @@ class ClientAuthRouter extends RootStackRouter {
   @override
   List<AutoRoute> get routes => clientAuthRoutes;
 }
+
+/// The registration steps (BRQ-01 S5) under `RegistrationRoute`.
+final List<AutoRoute> registrationRoutes = [
+  AutoRoute(
+    page: RegistrationConsentsRoute.page,
+    path: ClientAuthNavigationPaths.registrationConsents,
+    initial: true,
+  ),
+  AutoRoute(
+    page: RegistrationBirthDateRoute.page,
+    path: ClientAuthNavigationPaths.registrationBirthDate,
+  ),
+  AutoRoute(
+    page: RegistrationUnderAgeRoute.page,
+    path: ClientAuthNavigationPaths.registrationUnderAge,
+  ),
+  AutoRoute(
+    page: RegistrationProfileRoute.page,
+    path: ClientAuthNavigationPaths.registrationProfile,
+  ),
+];
 
 final List<AutoRoute> clientAuthRoutes = [
   AutoRoute(
@@ -30,7 +55,8 @@ final List<AutoRoute> clientAuthRoutes = [
     ],
   ),
   AutoRoute(
-    page: AuthRegistrationPlaceholderRoute.page,
+    page: RegistrationRoute.page,
     path: ClientAuthNavigationPaths.registration,
+    children: registrationRoutes,
   ),
 ];
