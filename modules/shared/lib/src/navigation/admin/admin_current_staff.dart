@@ -1,7 +1,5 @@
 import 'package:equatable/equatable.dart';
-
-/// Staff roles of the Web Admin (BRQ-13 R11, Q-ADMIN-USERS-5).
-enum AdminStaffRole { superAdmin, admin, moderator, support }
+import 'package:shared/src/navigation/admin/admin_staff_role.dart';
 
 /// The signed-in staff member as other admin modules see it: enough to
 /// greet the person and to hide what the role cannot do. The server stays
@@ -21,15 +19,4 @@ final class AdminCurrentStaff extends Equatable {
 
   @override
   List<Object?> get props => [userId, email, displayName, role];
-}
-
-/// Read access to the staff session for admin modules (ADMIN-MODULES.md
-/// §4). `admin_auth` owns the session and registers the implementation;
-/// other modules depend on this contract only.
-abstract interface class AdminStaffSessionContract {
-  /// The signed-in staff member, or null while nobody is signed in.
-  AdminCurrentStaff? get currentStaff;
-
-  /// Emits the new [currentStaff] on every change (sign-in, refresh, end).
-  Stream<AdminCurrentStaff?> get currentStaffChanges;
 }
