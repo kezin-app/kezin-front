@@ -117,12 +117,218 @@ class ClientAuthLocalizationsRu extends ClientAuthLocalizations {
   String get authLimitBack => 'Назад к вводу номера';
 
   @override
-  String get authRegistrationTitle => 'Регистрация появится скоро';
+  String get registrationTitle => 'Регистрация';
 
   @override
-  String get authRegistrationDescription =>
-      'У этого номера ещё нет аккаунта в Kezin. Создание аккаунта скоро появится.';
+  String registrationStep(int current, int total) {
+    return 'Шаг $current из $total';
+  }
 
   @override
-  String get authRegistrationBack => 'Вернуться в приложение';
+  String get registrationLoadingTitle => 'Готовим регистрацию';
+
+  @override
+  String get registrationLoadingDescription => 'Это займёт немного времени.';
+
+  @override
+  String get registrationLoadErrorTitle => 'Не удалось открыть регистрацию';
+
+  @override
+  String get registrationRetry => 'Повторить';
+
+  @override
+  String get registrationConsentsHeadline => 'Добро пожаловать в Kezin';
+
+  @override
+  String get registrationConsentsSummary =>
+      'Kezin — бесплатное приложение для офлайн-встреч в Алматы. Чтобы создать аккаунт, прочитайте Пользовательское соглашение и Политику конфиденциальности и примите их ниже.';
+
+  @override
+  String get registrationTermsLink => 'Пользовательское соглашение';
+
+  @override
+  String get registrationPrivacyLink => 'Политика конфиденциальности';
+
+  @override
+  String get registrationTermsSummary =>
+      'Пользовательское соглашение описывает, как работает Kezin: кто может им пользоваться (люди от 18 лет), как публикуются события и как к ним присоединиться, какой контент запрещён и что происходит при нарушении правил. Kezin не организует события: за каждое событие отвечает его организатор.';
+
+  @override
+  String get registrationPrivacySummary =>
+      'Политика конфиденциальности объясняет, какие персональные данные обрабатывает Kezin (номер телефона, имя, дата рождения, город и интересы), зачем они нужны, сколько хранятся и как их выгрузить или удалить. Дата рождения и номер телефона никогда не показываются другим людям. Продуктовая аналитика анонимна.';
+
+  @override
+  String get registrationC1Label =>
+      'Я принимаю Пользовательское соглашение и Политику конфиденциальности и даю согласие на обработку моих персональных данных';
+
+  @override
+  String get registrationC1Description => 'Обязательно для создания аккаунта';
+
+  @override
+  String get registrationC5Label =>
+      'Хочу получать новости и предложения от Kezin';
+
+  @override
+  String get registrationC5Description => 'Необязательно';
+
+  @override
+  String get registrationContinue => 'Продолжить';
+
+  @override
+  String get registrationBirthDateHeadline => 'Ваша дата рождения';
+
+  @override
+  String registrationBirthDateDescription(int age) {
+    return 'Kezin — для людей от $age лет. Дата рождения никогда не показывается другим людям.';
+  }
+
+  @override
+  String get registrationBirthDateLabel => 'Дата рождения';
+
+  @override
+  String get registrationBirthDateConfirm => 'Выбрать';
+
+  @override
+  String get registrationUnderAgeTitle => 'Kezin — только для взрослых';
+
+  @override
+  String registrationUnderAgeDescription(int age) {
+    return 'Создать аккаунт можно с $age лет. Аккаунт не создан.';
+  }
+
+  @override
+  String get registrationUnderAgeBack => 'Вернуться в приложение';
+
+  @override
+  String get registrationProfileHeadline => 'О вас';
+
+  @override
+  String get registrationProfileDescription => 'Это имя увидят другие люди.';
+
+  @override
+  String get registrationNameLabel => 'Имя';
+
+  @override
+  String registrationNameHelper(int min, int max) {
+    return 'От $min до $max символов';
+  }
+
+  @override
+  String registrationNameTooShort(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Введите не меньше $count символа',
+      many: 'Введите не меньше $count символов',
+      few: 'Введите не меньше $count символов',
+      one: 'Введите не меньше $count символа',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String registrationNameTooLong(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Не больше $count символа',
+      many: 'Не больше $count символов',
+      few: 'Не больше $count символов',
+      one: 'Не больше $count символа',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String registrationNameInvalid(int min, int max) {
+    return 'Это имя нельзя использовать. Введите имя от $min до $max символов.';
+  }
+
+  @override
+  String get registrationNameNotAllowed =>
+      'Это имя нарушает Правила сообщества. Выберите другое.';
+
+  @override
+  String get registrationInterestsTitle => 'Интересы';
+
+  @override
+  String get registrationInterestsDescription =>
+      'Необязательно. Выберите, что вам интересно видеть в ленте.';
+
+  @override
+  String get registrationCityLabel => 'Город';
+
+  @override
+  String get registrationSubmit => 'Создать аккаунт';
+
+  @override
+  String get registrationErrorConsentRequired =>
+      'Чтобы продолжить, примите Пользовательское соглашение и Политику конфиденциальности.';
+
+  @override
+  String registrationErrorUnderAge(int age) {
+    return 'Создать аккаунт можно с $age лет.';
+  }
+
+  @override
+  String registrationErrorBlocked(String date) {
+    return 'Регистрация с этим номером недоступна до $date.';
+  }
+
+  @override
+  String get registrationErrorBlockedNoDate =>
+      'Регистрация с этим номером временно недоступна.';
+
+  @override
+  String get registrationErrorTokenInvalid =>
+      'Время входа истекло. Введите номер телефона ещё раз.';
+
+  @override
+  String get registrationErrorDocumentsChanged =>
+      'Документы обновились. Закройте регистрацию и начните её заново.';
+
+  @override
+  String get registrationErrorCatalogInvalid =>
+      'Выбранный город или интересы больше недоступны. Выберите ещё раз.';
+
+  @override
+  String get registrationErrorAlreadyRegistered =>
+      'У этого номера уже есть аккаунт в Kezin. Войдите в него.';
+
+  @override
+  String registrationErrorRateLimited(String time) {
+    return 'Слишком много попыток. Повторите в $time.';
+  }
+
+  @override
+  String get registrationErrorRateLimitedNoTime =>
+      'Слишком много попыток. Повторите позже.';
+
+  @override
+  String get registrationPersonalDataLink =>
+      'Согласие на обработку персональных данных';
+
+  @override
+  String get registrationPersonalDataSummary =>
+      'Давая это согласие, вы разрешаете Kezin обрабатывать номер телефона, имя, дату рождения, город и интересы, чтобы создать и вести ваш аккаунт. Отозвать согласие можно, удалив аккаунт.';
+
+  @override
+  String get registrationMarketingLink =>
+      'Согласие на получение новостей и предложений';
+
+  @override
+  String get registrationMarketingSummary =>
+      'С этим согласием Kezin может присылать вам новости о приложении и предложения. Оно необязательно, не влияет на аккаунт и отзывается в любой момент.';
+
+  @override
+  String get registrationBlockedTitle => 'Регистрация недоступна';
+
+  @override
+  String registrationErrorRateLimitedOn(String date, String time) {
+    return 'Слишком много попыток. Повторите $date в $time.';
+  }
+
+  @override
+  String get registrationErrorSessionNotSaved =>
+      'Аккаунт создан. Войдите, чтобы продолжить.';
 }

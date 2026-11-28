@@ -107,7 +107,229 @@
   "authLimitReady": "You can request a new code",
   "authLimitRetry": "Retry",
   "authLimitBack": "Back to the phone number",
-  "authRegistrationTitle": "Registration is coming next",
-  "authRegistrationDescription": "This number has no Kezin account yet. Account creation is coming soon.",
-  "authRegistrationBack": "Back to the app"
+  "registrationTitle": "Registration",
+  "@registrationTitle": {
+    "description": "App bar title of the registration steps (BRQ-01 S5)."
+  },
+  "registrationStep": "Step {current} of {total}",
+  "@registrationStep": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "registrationLoadingTitle": "Preparing the registration",
+  "registrationLoadingDescription": "This takes a moment.",
+  "registrationLoadErrorTitle": "Could not open the registration",
+  "registrationRetry": "Retry",
+  "registrationConsentsHeadline": "Welcome to Kezin",
+  "registrationConsentsSummary": "Kezin is a free app for offline meetups in Almaty. To create an account, read the Terms of Service and the Privacy Policy and accept them below.",
+  "@registrationConsentsSummary": {
+    "description": "The user agreement summary of the consents step (BRQ-01 S5.1)."
+  },
+  "registrationTermsLink": "Terms of Service",
+  "@registrationTermsLink": {
+    "description": "Opens the Terms of Service (BRQ-01 S5.1)."
+  },
+  "registrationPrivacyLink": "Privacy Policy",
+  "@registrationPrivacyLink": {
+    "description": "Opens the Privacy Policy (BRQ-01 S5.1)."
+  },
+  "registrationTermsSummary": "The Terms of Service set out how Kezin works: who may use it (people aged 18 and over), how events are published and joined, what content is not allowed and what happens when the rules are broken. Kezin does not organize events; the organizer of each event is responsible for it.",
+  "@registrationTermsSummary": {
+    "description": "Summary of the Terms of Service shown in the document sheet until the full text is available (Story 101.3, D3)."
+  },
+  "registrationPrivacySummary": "The Privacy Policy explains which personal data Kezin processes (your phone number, name, date of birth, city and interests), why it is needed, how long it is kept and how you can download or delete it. Your date of birth and phone number are never shown to other people. Product analytics is anonymous.",
+  "@registrationPrivacySummary": {
+    "description": "Summary of the Privacy Policy shown in the document sheet until the full text is available (Story 101.3, D3)."
+  },
+  "registrationC1Label": "I accept the Terms of Service and the Privacy Policy and consent to the processing of my personal data",
+  "@registrationC1Label": {
+    "description": "Mandatory consent C1; a checkbox, unticked by default (BRQ-01 S5.2, R9)."
+  },
+  "registrationC1Description": "Required to create an account",
+  "registrationC5Label": "I agree to receive news and offers from Kezin",
+  "@registrationC5Label": {
+    "description": "Optional marketing consent C5; a checkbox, unticked by default (BRQ-01 R9)."
+  },
+  "registrationC5Description": "Optional",
+  "registrationContinue": "Continue",
+  "registrationBirthDateHeadline": "Your date of birth",
+  "registrationBirthDateDescription": "Kezin is for people aged {age} and over. Your date of birth is never shown to other people.",
+  "@registrationBirthDateDescription": {
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "registrationBirthDateLabel": "Date of birth",
+  "registrationBirthDateConfirm": "Select",
+  "@registrationBirthDateConfirm": {
+    "description": "Confirms the day in the date-of-birth picker."
+  },
+  "registrationUnderAgeTitle": "Kezin is for adults only",
+  "@registrationUnderAgeTitle": {
+    "description": "Stop screen of a date of birth under 18 (BRQ-01 A14, AC10)."
+  },
+  "registrationUnderAgeDescription": "You must be {age} or older to create an account. No account has been created.",
+  "@registrationUnderAgeDescription": {
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "registrationUnderAgeBack": "Back to the app",
+  "registrationProfileHeadline": "About you",
+  "registrationProfileDescription": "Other people will see this name.",
+  "registrationNameLabel": "Name",
+  "registrationNameHelper": "From {min} to {max} characters",
+  "@registrationNameHelper": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "registrationNameTooShort": "Enter at least {count} characters",
+  "@registrationNameTooShort": {
+    "description": "Inline error of a display name that is too short or blank (BRQ-01 A16, R11).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "registrationNameTooLong": "Use at most {count} characters",
+  "@registrationNameTooLong": {
+    "description": "Inline error of a display name that is too long (BRQ-01 A16, R11).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "registrationNameInvalid": "This name cannot be used. Enter a name from {min} to {max} characters.",
+  "@registrationNameInvalid": {
+    "description": "INVALID_DISPLAY_NAME from the backend.",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "registrationNameNotAllowed": "This name is not allowed by the Community Rules. Choose another one.",
+  "@registrationNameNotAllowed": {
+    "description": "DISPLAY_NAME_NOT_ALLOWED from the backend."
+  },
+  "registrationInterestsTitle": "Interests",
+  "registrationInterestsDescription": "Optional. Choose what you would like to see in the feed.",
+  "registrationCityLabel": "City",
+  "registrationSubmit": "Create account",
+  "registrationErrorConsentRequired": "Accept the Terms of Service and the Privacy Policy to continue.",
+  "@registrationErrorConsentRequired": {
+    "description": "CONSENT_REQUIRED (BRQ-01 A13)."
+  },
+  "registrationErrorUnderAge": "You must be {age} or older to create an account.",
+  "@registrationErrorUnderAge": {
+    "description": "UNDER_MINIMUM_AGE from the backend (BRQ-01 A14).",
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "registrationErrorBlocked": "Registration with this number is unavailable until {date}.",
+  "@registrationErrorBlocked": {
+    "description": "REGISTRATION_BLOCKED with the flag end (BRQ-01 A14).",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "27 Dec 2026"
+      }
+    }
+  },
+  "registrationErrorBlockedNoDate": "Registration with this number is temporarily unavailable.",
+  "@registrationErrorBlockedNoDate": {
+    "description": "REGISTRATION_BLOCKED without the flag end."
+  },
+  "registrationErrorTokenInvalid": "Your sign-in has expired. Enter your phone number again.",
+  "@registrationErrorTokenInvalid": {
+    "description": "REGISTRATION_TOKEN_INVALID; the flow returns to the phone step (D6)."
+  },
+  "registrationErrorDocumentsChanged": "The documents have been updated. Close the registration and start it again.",
+  "@registrationErrorDocumentsChanged": {
+    "description": "DOCUMENT_VERSION_NOT_CURRENT."
+  },
+  "registrationErrorCatalogInvalid": "The selected city or interests are no longer available. Choose again.",
+  "@registrationErrorCatalogInvalid": {
+    "description": "CATALOG_ITEM_INVALID."
+  },
+  "registrationErrorAlreadyRegistered": "This number already has a Kezin account. Sign in instead.",
+  "@registrationErrorAlreadyRegistered": {
+    "description": "IDENTITY_ALREADY_REGISTERED."
+  },
+  "registrationErrorRateLimited": "Too many attempts. Try again at {time}.",
+  "@registrationErrorRateLimited": {
+    "description": "RATE_LIMITED with the retry time.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "14:05"
+      }
+    }
+  },
+  "registrationErrorRateLimitedNoTime": "Too many attempts. Try again later.",
+  "@registrationErrorRateLimitedNoTime": {
+    "description": "RATE_LIMITED without the retry time."
+  },
+  "registrationPersonalDataLink": "Consent to the processing of personal data",
+  "@registrationPersonalDataLink": {
+    "description": "Opens the personal-data consent given with C1 (BRQ-01 S5.2, D4)."
+  },
+  "registrationPersonalDataSummary": "By giving this consent you allow Kezin to process your phone number, name, date of birth, city and interests to create and run your account. You can withdraw it by deleting your account.",
+  "@registrationPersonalDataSummary": {
+    "description": "Summary of the personal-data consent shown in the document sheet (Story 101.3, D3)."
+  },
+  "registrationMarketingLink": "Consent to receive news and offers",
+  "@registrationMarketingLink": {
+    "description": "Opens the marketing consent given with C5 (BRQ-01 R9, D4)."
+  },
+  "registrationMarketingSummary": "With this consent Kezin may send you news about the app and offers. It is optional, does not affect your account and can be withdrawn at any time.",
+  "@registrationMarketingSummary": {
+    "description": "Summary of the marketing consent shown in the document sheet (Story 101.3, D3)."
+  },
+  "registrationBlockedTitle": "Registration is unavailable",
+  "@registrationBlockedTitle": {
+    "description": "Stop screen of REGISTRATION_BLOCKED (BRQ-01 A14, AC10)."
+  },
+  "registrationErrorRateLimitedOn": "Too many attempts. Try again on {date} at {time}.",
+  "@registrationErrorRateLimitedOn": {
+    "description": "RATE_LIMITED with a retry time on another day.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Nov 28, 2026"
+      },
+      "time": {
+        "type": "String",
+        "example": "14:05"
+      }
+    }
+  },
+  "registrationErrorSessionNotSaved": "Your account has been created. Sign in to continue.",
+  "@registrationErrorSessionNotSaved": {
+    "description": "The account exists but its session could not be stored on the device."
+  }
 }

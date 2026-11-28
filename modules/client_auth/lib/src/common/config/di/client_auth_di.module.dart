@@ -30,6 +30,26 @@ import 'package:client_auth/src/features/auth/presentation/blocs/auth_code/auth_
     as _i216;
 import 'package:client_auth/src/features/auth/presentation/blocs/auth_phone/auth_phone_bloc.dart'
     as _i710;
+import 'package:client_auth/src/features/registration/data/api/kezin_registration_api.dart'
+    as _i1057;
+import 'package:client_auth/src/features/registration/data/datasources/registration_remote_data_source.dart'
+    as _i740;
+import 'package:client_auth/src/features/registration/data/di/registration_api_module.dart'
+    as _i603;
+import 'package:client_auth/src/features/registration/data/repositories/registration_repository_impl.dart'
+    as _i68;
+import 'package:client_auth/src/features/registration/data/repositories/static_legal_documents_repository.dart'
+    as _i557;
+import 'package:client_auth/src/features/registration/domain/repositories/legal_documents_repository.dart'
+    as _i413;
+import 'package:client_auth/src/features/registration/domain/repositories/registration_repository.dart'
+    as _i961;
+import 'package:client_auth/src/features/registration/domain/usecases/load_registration_data_use_case.dart'
+    as _i165;
+import 'package:client_auth/src/features/registration/domain/usecases/register_user_use_case.dart'
+    as _i207;
+import 'package:client_auth/src/features/registration/presentation/blocs/registration/registration_bloc.dart'
+    as _i261;
 import 'package:core/core.dart' as _i494;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared/shared.dart' as _i811;
@@ -39,16 +59,36 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
     final authApiModule = _$AuthApiModule();
+    final registrationApiModule = _$RegistrationApiModule();
+    gh.singleton<_i413.LegalDocumentsRepository>(
+      () => _i557.StaticLegalDocumentsRepository(),
+    );
     gh.lazySingleton<_i300.KezinAuthApi>(
       () => authApiModule.authApi(
+        gh<_i494.ApiClient>(instanceName: 'publicApiClient'),
+      ),
+    );
+    gh.lazySingleton<_i1057.KezinRegistrationApi>(
+      () => registrationApiModule.registrationApi(
         gh<_i494.ApiClient>(instanceName: 'publicApiClient'),
       ),
     );
     gh.singleton<_i811.RegistrationTokenHolder>(
       () => _i445.InMemoryRegistrationTokenHolder(),
     );
+    gh.lazySingleton<_i165.LoadRegistrationDataUseCase>(
+      () => _i165.LoadRegistrationDataUseCase(
+        gh<_i413.LegalDocumentsRepository>(),
+        gh<_i811.CatalogRepository>(),
+      ),
+    );
     gh.singleton<_i279.AuthRemoteDataSource>(
       () => _i279.AuthRemoteDataSourceImpl(gh<_i300.KezinAuthApi>()),
+    );
+    gh.singleton<_i740.RegistrationRemoteDataSource>(
+      () => _i740.RegistrationRemoteDataSourceImpl(
+        gh<_i1057.KezinRegistrationApi>(),
+      ),
     );
     gh.singleton<_i296.AuthRepository>(
       () => _i201.AuthRepositoryImpl(
@@ -63,10 +103,29 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
     gh.factory<_i710.AuthPhoneBloc>(
       () => _i710.AuthPhoneBloc(gh<_i858.RequestSmsCodeUseCase>()),
     );
+    gh.singleton<_i961.RegistrationRepository>(
+      () => _i68.RegistrationRepositoryImpl(
+        gh<_i740.RegistrationRemoteDataSource>(),
+        gh<_i494.TokenStorage>(),
+        gh<_i494.DeviceInfoService>(),
+      ),
+    );
+    gh.lazySingleton<_i207.RegisterUserUseCase>(
+      () => _i207.RegisterUserUseCase(
+        gh<_i961.RegistrationRepository>(),
+        gh<_i811.RegistrationTokenHolder>(),
+      ),
+    );
     gh.lazySingleton<_i1036.VerifySmsCodeUseCase>(
       () => _i1036.VerifySmsCodeUseCase(
         gh<_i296.AuthRepository>(),
         gh<_i811.RegistrationTokenHolder>(),
+      ),
+    );
+    gh.factory<_i261.RegistrationBloc>(
+      () => _i261.RegistrationBloc(
+        gh<_i165.LoadRegistrationDataUseCase>(),
+        gh<_i207.RegisterUserUseCase>(),
       ),
     );
     gh.factoryParam<
@@ -88,3 +147,5 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
 }
 
 class _$AuthApiModule extends _i30.AuthApiModule {}
+
+class _$RegistrationApiModule extends _i603.RegistrationApiModule {}

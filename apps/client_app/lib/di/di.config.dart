@@ -10,12 +10,14 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
+import 'package:client_app/di/catalog_module.dart' as _i583;
 import 'package:client_auth/client_auth.dart' as _i798;
 import 'package:client_preferences/client_preferences.dart' as _i344;
 import 'package:client_profile/client_profile.dart' as _i559;
 import 'package:core/core.dart' as _i494;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
+import 'package:shared/shared.dart' as _i811;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -28,6 +30,12 @@ extension GetItInjectableX on _i174.GetIt {
     await _i798.ClientAuthPackageModule().init(gh);
     await _i559.ClientProfilePackageModule().init(gh);
     await _i344.ClientPreferencesPackageModule().init(gh);
+    final catalogModule = _$CatalogModule();
+    gh.lazySingleton<_i811.CatalogRepository>(
+      () => catalogModule.catalogRepository(),
+    );
     return this;
   }
 }
+
+class _$CatalogModule extends _i583.CatalogModule {}

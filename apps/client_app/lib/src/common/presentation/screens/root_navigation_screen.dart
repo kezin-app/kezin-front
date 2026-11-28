@@ -14,8 +14,10 @@ import 'package:shared/shared.dart';
 
 /// The declarative root stack: the session decides the screen, and a
 /// guest's sign-in request stacks the auth flow over the shell (BRQ-01
-/// R18, AC21, AC22), or the registration entry for a new number (Story
-/// 101.2, D5). Popping either, or a user appearing, clears its request.
+/// R18, AC21, AC22), or the registration for an identity without an
+/// account (BRQ-01 S5). Popping either, or a user appearing, clears its
+/// request; a user appearing from the registration completes it, so the
+/// shell opens the Feed (Story 101.3, D6).
 @RoutePage()
 class RootNavigationScreen extends StatelessWidget {
   const RootNavigationScreen({super.key});
@@ -29,7 +31,9 @@ class RootNavigationScreen extends StatelessWidget {
           previous.user == null && current.user != null,
       listener: (context, state) {
         signInRequest.clear();
-        registrationRequest.clear();
+        if (registrationRequest.requested.value) {
+          registrationRequest.complete();
+        }
       },
       child: BlocBuilder<UserBloc, UserState>(
         builder: (context, state) => Stack(
@@ -49,8 +53,7 @@ class RootNavigationScreen extends StatelessWidget {
                   onPopRoute: (route, _) {
                     if (route.name == AuthWrapperRoute.name) {
                       _clearAfterBuild(signInRequest.clear);
-                    } else if (route.name ==
-                        AuthRegistrationPlaceholderRoute.name) {
+                    } else if (route.name == RegistrationRoute.name) {
                       _clearAfterBuild(registrationRequest.clear);
                     }
                   },

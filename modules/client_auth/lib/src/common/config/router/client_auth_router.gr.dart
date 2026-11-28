@@ -87,22 +87,6 @@ class AuthPhoneRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [AuthRegistrationPlaceholderScreen]
-class AuthRegistrationPlaceholderRoute extends PageRouteInfo<void> {
-  const AuthRegistrationPlaceholderRoute({List<PageRouteInfo>? children})
-    : super(AuthRegistrationPlaceholderRoute.name, initialChildren: children);
-
-  static const String name = 'AuthRegistrationPlaceholderRoute';
-
-  static PageInfo page = PageInfo(
-    name,
-    builder: (data) {
-      return const AuthRegistrationPlaceholderScreen();
-    },
-  );
-}
-
-/// generated route for
 /// [AuthWrapperScreen]
 class AuthWrapperRoute extends PageRouteInfo<void> {
   const AuthWrapperRoute({List<PageRouteInfo>? children})
@@ -116,4 +100,115 @@ class AuthWrapperRoute extends PageRouteInfo<void> {
       return const AuthWrapperScreen();
     },
   );
+}
+
+/// generated route for
+/// [RegistrationBirthDateScreen]
+class RegistrationBirthDateRoute extends PageRouteInfo<void> {
+  const RegistrationBirthDateRoute({List<PageRouteInfo>? children})
+    : super(RegistrationBirthDateRoute.name, initialChildren: children);
+
+  static const String name = 'RegistrationBirthDateRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const RegistrationBirthDateScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [RegistrationConsentsScreen]
+class RegistrationConsentsRoute extends PageRouteInfo<void> {
+  const RegistrationConsentsRoute({List<PageRouteInfo>? children})
+    : super(RegistrationConsentsRoute.name, initialChildren: children);
+
+  static const String name = 'RegistrationConsentsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const RegistrationConsentsScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [RegistrationProfileScreen]
+class RegistrationProfileRoute extends PageRouteInfo<void> {
+  const RegistrationProfileRoute({List<PageRouteInfo>? children})
+    : super(RegistrationProfileRoute.name, initialChildren: children);
+
+  static const String name = 'RegistrationProfileRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const RegistrationProfileScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [RegistrationScreen]
+class RegistrationRoute extends PageRouteInfo<void> {
+  const RegistrationRoute({List<PageRouteInfo>? children})
+    : super(RegistrationRoute.name, initialChildren: children);
+
+  static const String name = 'RegistrationRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return WrappedRoute(child: const RegistrationScreen());
+    },
+  );
+}
+
+/// generated route for
+/// [RegistrationStopScreen]
+class RegistrationStopRoute extends PageRouteInfo<RegistrationStopRouteArgs> {
+  RegistrationStopRoute({
+    required RegistrationAgeFailure failure,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         RegistrationStopRoute.name,
+         args: RegistrationStopRouteArgs(failure: failure, key: key),
+         initialChildren: children,
+       );
+
+  static const String name = 'RegistrationStopRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<RegistrationStopRouteArgs>();
+      return RegistrationStopScreen(failure: args.failure, key: args.key);
+    },
+  );
+}
+
+class RegistrationStopRouteArgs {
+  const RegistrationStopRouteArgs({required this.failure, this.key});
+
+  final RegistrationAgeFailure failure;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'RegistrationStopRouteArgs{failure: $failure, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! RegistrationStopRouteArgs) return false;
+    return failure == other.failure && key == other.key;
+  }
+
+  @override
+  int get hashCode => failure.hashCode ^ key.hashCode;
 }

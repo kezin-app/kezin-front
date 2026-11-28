@@ -1,0 +1,228 @@
+import 'package:auto_route/auto_route.dart';
+import 'package:client_auth/client_auth.dart';
+import 'package:client_auth/src/features/auth/data/storage/in_memory_registration_token_holder.dart';
+import 'package:client_auth/src/features/registration/domain/entities/legal_document.dart';
+import 'package:client_auth/src/features/registration/domain/entities/legal_document_type.dart';
+import 'package:client_auth/src/features/registration/domain/entities/register_user_params.dart';
+import 'package:client_auth/src/features/registration/domain/entities/registration_data.dart';
+import 'package:client_auth/src/features/registration/domain/entities/registration_submission.dart';
+import 'package:client_auth/src/features/registration/domain/repositories/legal_documents_repository.dart';
+import 'package:client_auth/src/features/registration/domain/repositories/registration_repository.dart';
+import 'package:client_auth/src/features/registration/domain/usecases/load_registration_data_use_case.dart';
+import 'package:client_auth/src/features/registration/domain/usecases/register_user_use_case.dart';
+import 'package:client_auth/src/features/registration/presentation/blocs/registration/registration_bloc.dart';
+import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
+import 'package:design_system/design_system.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:get_it/get_it.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:shared/shared.dart';
+
+class MockRegistrationRepository extends Mock
+    implements RegistrationRepository {}
+
+class MockLegalDocumentsRepository extends Mock
+    implements LegalDocumentsRepository {}
+
+class MockCatalogRepository extends Mock implements CatalogRepository {}
+
+/// The current documents of the backend's static reader.
+final List<LegalDocument> currentDocuments = [
+  for (final type in LegalDocumentType.values)
+    LegalDocument(type: type, version: '1.0', title: 'Title ${type.name}'),
+];
+
+const almaty = CatalogCity(
+  id: SeededCatalogRepository.almatyId,
+  slug: 'almaty',
+  name: 'Almaty',
+  isDefault: true,
+);
+
+const volleyball = CatalogCategory(
+  id: '11111111-1111-5111-8111-111111111111',
+  slug: 'volleyball',
+  name: 'Volleyball',
+  position: 0,
+);
+
+RegistrationData registrationData({
+  List<CatalogCategory> categories = const [],
+}) => RegistrationData(
+  documents: currentDocuments,
+  cities: const [almaty],
+  categories: categories,
+  defaultCityId: almaty.id,
+);
+
+/// A held token, valid for 30 minutes from [now].
+RegistrationToken registrationToken(DateTime now) => RegistrationToken(
+  value: 'r' * 32,
+  expiresAt: now.add(const Duration(minutes: 30)),
+);
+
+/// What `RegistrationRepository.register` completes with.
+typedef RegisterResult = Either<Failure, String>;
+
+/// A backend failure with [errorCode] and the envelope's context values.
+BackendFailure registrationBackendFailure(
+  String errorCode, {
+  int statusCode = 422,
+  DateTime? retryAt,
+}) => BackendFailure(
+  source: 'test',
+  message: 'Backend message',
+  details: FailureDetails(
+    statusCode: statusCode,
+    errorCode: errorCode,
+    retryAt: retryAt,
+  ),
+);
+
+/// The registration in English with the real bloc and use cases on mocked
+/// repositories.
+class RegistrationHarness {
+  RegistrationHarness() {
+    GetIt.instance.registerFactory<RegistrationBloc>(
+      () => RegistrationBloc(
+        LoadRegistrationDataUseCase(legalDocuments, catalogs),
+        RegisterUserUseCase(repository, tokenHolder),
+      ),
+    );
+    registry
+      ..register<SignInRouteContract>(openedContracts.add)
+      ..register<RegistrationRouteContract>(openedContracts.add);
+  }
+
+  final MockRegistrationRepository repository = MockRegistrationRepository();
+  final MockLegalDocumentsRepository legalDocuments =
+      MockLegalDocumentsRepository();
+  final MockCatalogRepository catalogs = MockCatalogRepository();
+  final RegistrationTokenHolder tokenHolder = InMemoryRegistrationTokenHolder();
+  final CoreNavigationBloc navigation = CoreNavigationBloc();
+  final ClientRouteRegistry registry = ClientRouteRegistry();
+  final List<ClientRouteContract> openedContracts = [];
+  late RegistrationTestRouter router;
+
+  static void setUpAll() {
+    registerFallbackValue(
+      RegistrationSubmission(
+        registrationToken: 'token',
+        c5Granted: false,
+        documents: const [],
+        dateOfBirth: DateTime(2000),
+        displayName: 'Name',
+        interestIds: const [],
+        cityId: almaty.id,
+      ),
+    );
+    registerFallbackValue(
+      RegisterUserParams(
+        c1Granted: true,
+        c5Granted: false,
+        documents: const [],
+        dateOfBirth: DateTime(2000),
+        displayName: 'Name',
+        interestIds: const [],
+        cityId: almaty.id,
+      ),
+    );
+  }
+
+  /// The repositories answer with the current documents, Almaty and
+  /// [categories].
+  void stubData({List<CatalogCategory> categories = const []}) {
+    when(
+      () => legalDocuments.currentDocuments(
+        languageCode: any(named: 'languageCode'),
+      ),
+    ).thenAnswer((_) async => Right(currentDocuments));
+    when(
+      () => catalogs.cities(languageCode: any(named: 'languageCode')),
+    ).thenAnswer((_) async => const Right([almaty]));
+    when(
+      () => catalogs.categories(languageCode: any(named: 'languageCode')),
+    ).thenAnswer((_) async => Right(categories));
+  }
+
+  void answerRegister(RegisterResult result) => when(
+    () => repository.register(any()),
+  ).thenAnswer((_) async => result);
+
+  Future<void> dispose() async {
+    await navigation.close();
+    await GetIt.instance.reset();
+  }
+
+  /// Pumps the registration over a placeholder shell route, so its first
+  /// step can close the flow.
+  Future<void> pump(WidgetTester tester) async {
+    tester.view.physicalSize = const Size(400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    router = RegistrationTestRouter();
+    addTearDown(router.dispose);
+    await tester.pumpWidget(
+      RepositoryProvider.value(
+        value: registry,
+        child: BlocProvider.value(
+          value: navigation,
+          child: MaterialApp.router(
+            routerConfig: router.config(
+              deepLinkBuilder: (_) => const DeepLink([
+                RegistrationShellRoute(),
+                RegistrationRoute(),
+              ]),
+            ),
+            theme: KezinTheme.light(),
+            locale: const Locale('en'),
+            localizationsDelegates: const [
+              ...GlobalMaterialLocalizations.delegates,
+              DesignSystemLocalizations.delegate,
+              SharedLocalizations.delegate,
+              ClientAuthLocalizations.delegate,
+            ],
+            supportedLocales: ClientAuthLocalizations.supportedLocales,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+}
+
+/// Stands for the guest shell under the registration.
+class RegistrationShellPage extends StatelessWidget {
+  const RegistrationShellPage({super.key});
+
+  @override
+  Widget build(BuildContext context) => const Scaffold(body: Text('Shell'));
+}
+
+class RegistrationShellRoute extends PageRouteInfo<void> {
+  const RegistrationShellRoute() : super(name);
+
+  static const name = 'RegistrationShellRoute';
+
+  static final PageInfo page = PageInfo(
+    name,
+    builder: (_) => const RegistrationShellPage(),
+  );
+}
+
+/// The registration of `clientAuthRoutes` over a shell, as the client app
+/// stacks it.
+class RegistrationTestRouter extends RootStackRouter {
+  @override
+  List<AutoRoute> get routes => [
+    AutoRoute(page: RegistrationShellRoute.page, path: '/', initial: true),
+    AutoRoute(
+      page: RegistrationRoute.page,
+      path: '/registration',
+      children: registrationRoutes,
+    ),
+  ];
+}

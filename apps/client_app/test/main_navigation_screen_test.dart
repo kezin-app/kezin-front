@@ -11,9 +11,13 @@ import 'package:client_app/src/common/presentation/observers/bottom_nav_visibili
 import 'package:client_app/src/common/presentation/screens/user_profile_screen.dart';
 import 'package:client_app/src/common/presentation/widgets/client_main_navigation_bar.dart';
 import 'package:client_app/src/common/presentation/widgets/guest_tab_wall.dart';
-// The phone step's bloc is internal to client_auth; the test provides a
-// mock of it the way the app's DI does.
+// The phone step's and the registration's blocs are internal to
+// client_auth; the test provides mocks of them the way the app's DI does.
 import 'package:client_auth/src/features/auth/presentation/blocs/auth_phone/auth_phone_bloc.dart';
+import 'package:client_auth/src/features/registration/domain/entities/legal_document.dart';
+import 'package:client_auth/src/features/registration/domain/entities/legal_document_type.dart';
+import 'package:client_auth/src/features/registration/domain/entities/registration_data.dart';
+import 'package:client_auth/src/features/registration/presentation/blocs/registration/registration_bloc.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
@@ -30,6 +34,8 @@ import '../../../modules/design_system/test/support/package_assets.dart';
 class _MockUserBloc extends Mock implements UserBloc {}
 
 class _MockAuthPhoneBloc extends Mock implements AuthPhoneBloc {}
+
+class _MockRegistrationBloc extends Mock implements RegistrationBloc {}
 
 const _guest = UserState(status: StateStatus.success());
 
@@ -70,6 +76,34 @@ void main() {
     ).thenAnswer((_) => const Stream.empty());
     when(authPhoneBloc.close).thenAnswer((_) async {});
     GetIt.instance.registerSingleton<AuthPhoneBloc>(authPhoneBloc);
+    // Loaded: the registration shows its consents step.
+    final registrationBloc = _MockRegistrationBloc();
+    when(() => registrationBloc.state).thenReturn(
+      RegistrationState(
+        loadStatus: const StateStatus.success(),
+        data: RegistrationData(
+          documents: [
+            for (final type in LegalDocumentType.values)
+              LegalDocument(type: type, version: '1.0', title: type.name),
+          ],
+          cities: const [
+            CatalogCity(
+              id: SeededCatalogRepository.almatyId,
+              slug: 'almaty',
+              name: 'Almaty',
+              isDefault: true,
+            ),
+          ],
+          categories: const [],
+          defaultCityId: SeededCatalogRepository.almatyId,
+        ),
+      ),
+    );
+    when(
+      () => registrationBloc.stream,
+    ).thenAnswer((_) => const Stream.empty());
+    when(registrationBloc.close).thenAnswer((_) async {});
+    GetIt.instance.registerSingleton<RegistrationBloc>(registrationBloc);
   });
 
   tearDown(() async {
@@ -344,8 +378,12 @@ void main() {
     });
   });
 
-  group('registration entry (Story 101.2, D5)', () {
-    final placeholder = find.text('Registration is coming next');
+  group('registration (Story 101.3)', () {
+    final registration = find.widgetWithText(KezinAppBar, 'Registration');
+    final back = find.descendant(
+      of: find.byType(KezinAppBar),
+      matching: find.byType(KezinIconButton),
+    );
 
     testWidgets('replaces the flow; back returns to the same tab', (
       tester,
@@ -358,13 +396,13 @@ void main() {
       routeRegistry.open(const RegistrationRouteContract());
       await tester.pumpAndSettle();
 
-      expect(placeholder, findsOneWidget);
+      expect(registration, findsOneWidget);
       expect(find.widgetWithText(KezinAppBar, 'Sign in'), findsNothing);
 
-      await tester.tap(find.text('Back to the app'));
+      await tester.tap(back);
       await tester.pumpAndSettle();
 
-      expect(placeholder, findsNothing);
+      expect(registration, findsNothing);
       expect(registrationRequest.requested.value, isFalse);
       expect(find.text('Your notifications will be here'), findsOneWidget);
       expect(
@@ -373,21 +411,40 @@ void main() {
       );
     });
 
-    testWidgets('a user appearing clears the request', (tester) async {
+    testWidgets('an expired token returns to the phone step (D6)', (
+      tester,
+    ) async {
       await pumpApp(tester);
-      await tester.tap(find.byType(KezinCreateDestination));
-      await tester.pumpAndSettle();
       routeRegistry.open(const RegistrationRouteContract());
       await tester.pumpAndSettle();
-      expect(placeholder, findsOneWidget);
+      expect(registration, findsOneWidget);
+
+      routeRegistry.open(const SignInRouteContract());
+      await tester.pumpAndSettle();
+
+      expect(registration, findsNothing);
+      expect(registrationRequest.requested.value, isFalse);
+      expect(find.widgetWithText(KezinAppBar, 'Sign in'), findsOneWidget);
+    });
+
+    testWidgets('the registered user lands on the Feed (D6)', (tester) async {
+      await pumpApp(tester);
+      await tapTab(tester, 'Notifications');
+      routeRegistry.open(const RegistrationRouteContract());
+      await tester.pumpAndSettle();
+
+      // The account is created: the session loads under the flow.
+      await emitUser(tester, const UserState(status: StateStatus.loading()));
+      expect(registration, findsOneWidget);
 
       await emitUser(tester, _signedIn);
       expect(registrationRequest.requested.value, isFalse);
-      expect(placeholder, findsNothing);
+      expect(registration, findsNothing);
+      expect(tester.widget<KezinNavigationItem>(item('Feed')).selected, isTrue);
 
-      // Signing out later lands on the guest Feed without the entry.
+      // Signing out later lands on the guest Feed without the flow.
       await emitUser(tester, _guest);
-      expect(placeholder, findsNothing);
+      expect(registration, findsNothing);
       expect(find.text('No meetups yet'), findsOneWidget);
     });
   });
@@ -523,6 +580,31 @@ void main() {
         expect(registration.requested.value, isFalse);
       });
     }
+
+    test('SignInRouteContract replaces the registration (D6)', () {
+      final request = SignInRequest();
+      addTearDown(request.dispose);
+      final registration = RegistrationRequest()..request();
+      addTearDown(registration.dispose);
+
+      buildClientRouteRegistry(
+        request,
+        registration,
+      ).open(const SignInRouteContract());
+
+      expect(request.requested.value, isTrue);
+      expect(registration.requested.value, isFalse);
+    });
+
+    test('a completed registration is cleared and counted', () {
+      final registration = RegistrationRequest()..request();
+      addTearDown(registration.dispose);
+
+      registration.complete();
+
+      expect(registration.requested.value, isFalse);
+      expect(registration.completions.value, 1);
+    });
 
     test('RegistrationRouteContract replaces sign-in with registration', () {
       final request = SignInRequest()..request();
