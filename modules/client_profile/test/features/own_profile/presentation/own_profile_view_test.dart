@@ -6,9 +6,11 @@ import 'package:client_profile/gen/l10n/client_profile_localizations.dart';
 import 'package:client_profile/src/features/own_profile/domain/entities/own_appeal_status.dart';
 import 'package:client_profile/src/features/own_profile/domain/entities/own_profile.dart';
 import 'package:client_profile/src/features/own_profile/domain/entities/own_reliability.dart';
+import 'package:client_profile/src/features/own_profile/domain/entities/own_reliability_restriction.dart';
 import 'package:client_profile/src/features/own_profile/domain/entities/own_reputation.dart';
 import 'package:client_profile/src/features/own_profile/domain/usecases/get_own_profile_use_case.dart';
 import 'package:client_profile/src/features/own_profile/presentation/blocs/own_profile/own_profile_bloc.dart';
+import 'package:client_profile/src/features/own_profile/presentation/helpers/own_profile_presentation_x.dart';
 import 'package:client_profile/src/features/own_profile/presentation/widgets/own_profile_view.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
@@ -30,6 +32,8 @@ final _forbidden = {
   'ru': RegExp('проверен|проверк|безопасн', caseSensitive: false),
   'kk': RegExp('тексерілген|қауіпсіз', caseSensitive: false),
 };
+
+final _since = DateTime.utc(2026, 11, 3);
 
 void main() {
   usePackageAssets();
@@ -159,7 +163,7 @@ void main() {
       );
       await pump(tester);
 
-      expect(text('80 %'), findsOneWidget);
+      expect(text('80\u00a0%'), findsOneWidget);
       expect(text('Cancellations in 90 days'), findsOneWidget);
       expect(text('1'), findsOneWidget);
       expect(text('Force majeure: 2'), findsOneWidget);
@@ -182,7 +186,7 @@ void main() {
       );
       await pump(tester);
 
-      expect(text('90 %'), findsOneWidget);
+      expect(text('90\u00a0%'), findsOneWidget);
       expect(
         text('Based on 10 confirmed events. Only you see this.'),
         findsOneWidget,
@@ -212,7 +216,7 @@ void main() {
           findsOneWidget,
         );
         expect(find.textContaining('Restriction since'), findsOneWidget);
-        expect(text('40 %'), findsOneWidget);
+        expect(text('40\u00a0%'), findsOneWidget);
 
         await tester.tap(text('Appeal'));
         await tester.pump();
@@ -249,6 +253,230 @@ void main() {
         expect(text('Appeal'), findsNothing);
       });
     }
+  });
+
+  group('display guards', () {
+    testWidgets('a negative month count reads as less than a month', (
+      tester,
+    ) async {
+      answer(Right(profile(months: -1)));
+      await pump(tester);
+
+      expect(text('Almaty · Less than a month on Kezin'), findsOneWidget);
+    });
+
+    testWidgets('a percent outside 0..100 is clamped', (tester) async {
+      answer(
+        Right(
+          profile(
+            reliability: const OwnReliability(
+              percent: 130,
+              confirmationsCounted: 10,
+            ),
+          ),
+        ),
+      );
+      await pump(tester);
+
+      expect(text('100\u00a0%'), findsOneWidget);
+    });
+
+    testWidgets('a blank restriction reason adds no empty line', (
+      tester,
+    ) async {
+      answer(
+        Right(
+          profile(
+            reliability: OwnReliability(
+              percent: 40,
+              confirmationsCounted: 6,
+              restriction: OwnReliabilityRestriction(
+                since: _since,
+                reason: '  ',
+                decisionId: 'd',
+              ),
+            ),
+          ),
+        ),
+      );
+      await pump(tester);
+
+      final description = tester
+          .widgetList<Text>(find.byType(Text))
+          .map((t) => t.data ?? '')
+          .firstWhere((t) => t.startsWith('Restriction since'));
+      expect(description, isNot(contains('\n')));
+    });
+
+    test('the meter floors: 95 % is not full', () {
+      expect(ownReliabilityMeterValue(95), 9);
+      expect(ownReliabilityMeterValue(100), 10);
+      expect(ownReliabilityMeterValue(130), 10);
+      expect(ownReliabilityMeterValue(-5), 0);
+    });
+  });
+
+  group('plural forms', () {
+    const ru = {
+      1: '1 месяц',
+      2: '2 месяца',
+      5: '5 месяцев',
+      11: '11 месяцев',
+      21: '21 месяц',
+    };
+    for (final MapEntry(key: months, value: expected) in ru.entries) {
+      testWidgets('ru: $months months', (tester) async {
+        answer(Right(profile(months: months)));
+        await pump(tester, locale: 'ru');
+
+        expect(find.textContaining('$expected на Kezin'), findsOneWidget);
+      });
+    }
+
+    for (final months in [1, 2, 5, 11, 21]) {
+      testWidgets('kk: $months months', (tester) async {
+        answer(Right(profile(months: months)));
+        await pump(tester, locale: 'kk');
+
+        expect(find.textContaining('Kezin-де $months ай'), findsOneWidget);
+      });
+    }
+
+    // At most 10 confirmations are counted, so 11 and 21 cannot occur.
+    const ruEvents = {
+      1: 'На основе 1 подтверждённой встречи',
+      2: 'На основе 2 подтверждённых встреч',
+      5: 'На основе 5 подтверждённых встреч',
+      10: 'На основе 10 подтверждённых встреч',
+    };
+    for (final MapEntry(key: count, value: expected) in ruEvents.entries) {
+      testWidgets('ru: $count confirmed events', (tester) async {
+        answer(
+          Right(
+            profile(
+              reliability: OwnReliability(
+                percent: 90,
+                confirmationsCounted: count,
+              ),
+            ),
+          ),
+        );
+        await pump(tester, locale: 'ru');
+
+        expect(find.textContaining(expected), findsOneWidget);
+      });
+    }
+
+    for (final count in [1, 2, 5, 10]) {
+      testWidgets('kk: $count confirmed events', (tester) async {
+        answer(
+          Right(
+            profile(
+              reliability: OwnReliability(
+                percent: 90,
+                confirmationsCounted: count,
+              ),
+            ),
+          ),
+        );
+        await pump(tester, locale: 'kk');
+
+        expect(
+          find.textContaining('$count расталған кездесу негізінде'),
+          findsOneWidget,
+        );
+      });
+    }
+  });
+
+  group('refresh', () {
+    testWidgets('dispatches retried and completes when loading ends', (
+      tester,
+    ) async {
+      answer(Right(profile()));
+      final bloc = await pump(tester);
+      clearInteractions(useCase);
+      late BuildContext context;
+      await tester.pumpWidget(
+        BlocProvider.value(
+          value: bloc,
+          child: Builder(
+            builder: (c) {
+              context = c;
+              return const SizedBox();
+            },
+          ),
+        ),
+      );
+
+      var done = false;
+      unawaited(OwnProfileView.refresh(context).then((_) => done = true));
+      await tester.pump();
+      await tester.pump();
+
+      expect(done, isTrue);
+      verify(() => useCase(any())).called(1);
+    });
+
+    testWidgets('a bloc closed mid-refresh ends the wait without throwing', (
+      tester,
+    ) async {
+      final pending = Completer<Either<Failure, OwnProfile>>();
+      when(() => useCase(any())).thenAnswer((_) => pending.future);
+      final bloc = OwnProfileBloc(useCase);
+      late BuildContext context;
+      await tester.pumpWidget(
+        BlocProvider.value(
+          value: bloc,
+          child: Builder(
+            builder: (c) {
+              context = c;
+              return const SizedBox();
+            },
+          ),
+        ),
+      );
+
+      Object? error;
+      var done = false;
+      unawaited(
+        OwnProfileView.refresh(context).then((_) => done = true).onError((
+          Object e,
+          _,
+        ) {
+          error = e;
+          return false;
+        }),
+      );
+      await tester.pump();
+      unawaited(bloc.close());
+      // The request in flight ends, then the closed bloc's stream ends.
+      pending.complete(const Left(NoConnectionFailure(source: 'test')));
+      await tester.pump();
+      await tester.pump();
+
+      expect(error, isNull);
+      expect(done, isTrue);
+    });
+
+    testWidgets('a failed refresh of a loaded profile shows the failure', (
+      tester,
+    ) async {
+      answer(Right(profile()));
+      final bloc = await pump(tester);
+
+      answer(const Left(ServiceUnavailableFailure(source: 'test')));
+      bloc.add(const OwnProfileEvent.retried());
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 50));
+
+      // The profile stays and the failure is told.
+      expect(text('Aida Nur'), findsOneWidget);
+      expect(
+        find.text('The service is temporarily unavailable. Try again later.'),
+        findsOneWidget,
+      );
+    });
   });
 
   group('states', () {

@@ -10,7 +10,8 @@ part 'own_profile_bloc.freezed.dart';
 part 'own_profile_event.dart';
 part 'own_profile_state.dart';
 
-/// The own profile (BRQ-02 S1, S2, S3, S7): maps events to states and calls
+/// The own profile (BRQ-02 S1, S2, S3, S7, AC1, AC3):
+/// maps events to states and calls
 /// one use case. A second request while one runs is dropped.
 @injectable
 class OwnProfileBloc extends Bloc<OwnProfileEvent, OwnProfileState> {

@@ -227,7 +227,7 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
 
   @override
   String ownProfilePercent(int value) {
-    return '$value %';
+    return '$value %';
   }
 
   @override
@@ -332,4 +332,7 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
 
   @override
   String get ownProfileValueUnavailable => '—';
+
+  @override
+  String get ownProfileEdit => 'Изменить';
 }

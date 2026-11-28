@@ -228,7 +228,7 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
 
   @override
   String ownProfilePercent(int value) {
-    return '$value %';
+    return '$value %';
   }
 
   @override
@@ -242,7 +242,6 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
       count,
       locale: localeName,
       other: 'Kezin-де $count ай',
-      one: 'Kezin-де $count ай',
       zero: 'Kezin-де бір айдан аз',
     );
     return '$_temp0';
@@ -301,7 +300,6 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
       count,
       locale: localeName,
       other: '$count расталған кездесу негізінде',
-      one: '$count расталған кездесу негізінде',
     );
     return '$_temp0. Тек сізге көрінеді.';
   }
@@ -328,4 +326,7 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
 
   @override
   String get ownProfileValueUnavailable => '—';
+
+  @override
+  String get ownProfileEdit => 'Өзгерту';
 }

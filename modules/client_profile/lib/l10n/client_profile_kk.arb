@@ -105,7 +105,7 @@
       }
     }
   },
-  "ownProfilePercent": "{value} %",
+  "ownProfilePercent": "{value} %",
   "@ownProfilePercent": {
     "placeholders": {
       "value": {
@@ -124,7 +124,7 @@
       }
     }
   },
-  "ownProfileMonthsOnPlatform": "{count, plural, =0{Kezin-де бір айдан аз} one{Kezin-де {count} ай} other{Kezin-де {count} ай}}",
+  "ownProfileMonthsOnPlatform": "{count, plural, =0{Kezin-де бір айдан аз} other{Kezin-де {count} ай}}",
   "@ownProfileMonthsOnPlatform": {
     "placeholders": {
       "count": {
@@ -147,7 +147,7 @@
   "ownProfileRetry": "Қайталау",
   "ownReliabilityTitle": "Сенімділігіңіз",
   "ownReliabilityPending": "5 растаудан кейін көрсетіледі. Тек сізге көрінеді.",
-  "ownReliabilityBasedOn": "{count, plural, one{{count} расталған кездесу негізінде} other{{count} расталған кездесу негізінде}}. Тек сізге көрінеді.",
+  "ownReliabilityBasedOn": "{count, plural, other{{count} расталған кездесу негізінде}}. Тек сізге көрінеді.",
   "@ownReliabilityBasedOn": {
     "placeholders": {
       "count": {
@@ -168,5 +168,6 @@
   "ownReliabilityAppealUnderReview": "Шағымыңыз қаралуда",
   "ownReliabilityAppealUpheld": "Шағым қанағаттандырылды",
   "ownReliabilityAppealRejected": "Шағым қабылданбады",
-  "ownProfileValueUnavailable": "—"
+  "ownProfileValueUnavailable": "—",
+  "ownProfileEdit": "Өзгерту"
 }

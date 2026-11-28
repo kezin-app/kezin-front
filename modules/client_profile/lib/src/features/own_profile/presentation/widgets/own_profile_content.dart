@@ -12,10 +12,16 @@ import 'package:shared/shared.dart';
 /// The loaded own profile: header, stats, interests, languages and the
 /// private reliability.
 class OwnProfileContent extends StatelessWidget {
-  const OwnProfileContent({required this.profile, this.onSettings, super.key});
+  const OwnProfileContent({
+    required this.profile,
+    this.onSettings,
+    this.onEdit,
+    super.key,
+  });
 
   final OwnProfile profile;
   final VoidCallback? onSettings;
+  final VoidCallback? onEdit;
 
   static ImageProvider? _image(
     BuildContext context,
@@ -30,12 +36,15 @@ class OwnProfileContent extends StatelessWidget {
           maxWidth: mediaDecodeSize(context, logicalWidth),
         );
 
-  Future<void> _viewAvatar(BuildContext context, ImageProvider avatar) {
+  Future<void> _viewAvatar(BuildContext context, OwnProfileImage image) {
+    // Full size: the header's avatar is decoded small.
+    final full = resolveMediaImage(image.url, baseUrl: Env.api.url);
+    if (full == null) return Future<void>.value();
     return KezinImageViewer.show(
       context,
       // The title names the viewer; the photo needs no second name.
       title: profile.displayName,
-      images: [KezinGalleryImage(image: avatar, alt: profile.avatar?.altText)],
+      images: [KezinGalleryImage(image: full, alt: image.altText)],
     );
   }
 
@@ -43,6 +52,7 @@ class OwnProfileContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final reputation = profile.reputation;
+    final avatarImage = profile.avatar;
     final avatar = _image(context, profile.avatar, logicalWidth: 128);
     final cover = _image(
       context,
@@ -63,10 +73,12 @@ class OwnProfileContent extends StatelessWidget {
           avatar: avatar,
           cover: cover,
           coverAlt: profile.cover?.altText,
+          editLabel: onEdit == null ? null : l10n.ownProfileEdit,
+          onEdit: onEdit,
           onSettings: onSettings,
-          onAvatarTap: avatar == null
+          onAvatarTap: avatarImage == null
               ? null
-              : () => _viewAvatar(context, avatar),
+              : () => _viewAvatar(context, avatarImage),
         ),
         Padding(
           padding: const EdgeInsets.symmetric(

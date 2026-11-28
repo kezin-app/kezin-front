@@ -1,10 +1,13 @@
 import 'package:client_app/src/common/config/localization/app_localization_config.dart';
 import 'package:client_app/src/common/presentation/screens/user_profile_screen.dart';
+import 'package:client_preferences/client_preferences.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:get_it/get_it.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared/shared.dart';
@@ -14,6 +17,63 @@ import '../../../modules/design_system/test/support/package_assets.dart';
 class _MockUserProfileBloc extends Mock implements UserProfileBloc {}
 
 class _MockOwnProfileBloc extends Mock implements OwnProfileBloc {}
+
+class _MockCoreNavigationBloc extends Mock implements CoreNavigationBloc {}
+
+class _MockGetOwnProfileUseCase extends Mock implements GetOwnProfileUseCase {}
+
+const _loaded = OwnProfile(
+  displayName: 'Aida Nur',
+  interests: ['Hiking'],
+  languages: ['ru'],
+  city: 'Almaty',
+  monthsOnPlatform: 3,
+  isCommercial: false,
+  eventsCreated: 0,
+  eventsAttended: 0,
+  reliability: OwnReliability(confirmationsCounted: 0),
+);
+
+Future<void> _pumpScreen(
+  WidgetTester tester, {
+  required Widget Function(BuildContext) screen,
+  required List<BlocProvider> providers,
+}) async {
+  tester.view.physicalSize = const Size(600, 3000);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(
+    MaterialApp(
+      theme: KezinTheme.light(),
+      locale: const Locale('en'),
+      localizationsDelegates: AppLocalizationConfig.appLocalizationsDelegates,
+      supportedLocales: AppLocalizationConfig.supportedLocales,
+      home: MultiBlocProvider(
+        providers: providers,
+        child: Builder(builder: screen),
+      ),
+    ),
+  );
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 50));
+}
+
+_MockCoreNavigationBloc _navigationBloc() {
+  final bloc = _MockCoreNavigationBloc();
+  when(() => bloc.state).thenReturn(const CoreNavigationState());
+  when(() => bloc.stream).thenAnswer((_) => const Stream.empty());
+  when(bloc.close).thenAnswer((_) async {});
+  when(() => bloc.add(any())).thenReturn(null);
+  return bloc;
+}
+
+_MockUserProfileBloc _userProfileBloc() {
+  final bloc = _MockUserProfileBloc();
+  when(() => bloc.state).thenReturn(const UserProfileState());
+  when(() => bloc.stream).thenAnswer((_) => const Stream.empty());
+  when(bloc.close).thenAnswer((_) async {});
+  return bloc;
+}
 
 void main() {
   usePackageAssets();
@@ -77,5 +137,71 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(position.pixels, 0);
+  });
+
+  group('loaded profile', () {
+    testWidgets('Edit and Settings push their routes', (tester) async {
+      registerFallbackValue(const CoreNavigationEvent.loggedOut());
+      final navigation = _navigationBloc();
+      final own = _MockOwnProfileBloc();
+      when(() => own.state).thenReturn(
+        const OwnProfileState(
+          status: StateStatus.success(),
+          profile: _loaded,
+        ),
+      );
+      when(() => own.stream).thenAnswer((_) => const Stream.empty());
+      when(own.close).thenAnswer((_) async {});
+
+      await _pumpScreen(
+        tester,
+        screen: (_) => const UserProfileScreen(),
+        providers: [
+          BlocProvider<UserProfileBloc>.value(value: _userProfileBloc()),
+          BlocProvider<OwnProfileBloc>.value(value: own),
+          BlocProvider<CoreNavigationBloc>.value(value: navigation),
+        ],
+      );
+
+      await tester.tap(find.text('Edit'));
+      await tester.tap(find.bySemanticsLabel('Settings').first);
+
+      verify(
+        () => navigation.add(
+          const CoreNavigationEvent.push(UserProfileEditRoute()),
+        ),
+      ).called(1);
+      verify(
+        () => navigation.add(
+          const CoreNavigationEvent.push(UserPreferencesNotificationsRoute()),
+        ),
+      ).called(1);
+    });
+
+    testWidgets('wrappedRoute builds the bloc from DI and starts it', (
+      tester,
+    ) async {
+      final useCase = _MockGetOwnProfileUseCase();
+      registerFallbackValue(const NoParams());
+      when(
+        () => useCase(any()),
+      ).thenAnswer((_) async => const Right<Failure, OwnProfile>(_loaded));
+      GetIt.instance.registerFactory<OwnProfileBloc>(
+        () => OwnProfileBloc(useCase),
+      );
+      addTearDown(GetIt.instance.reset);
+
+      await _pumpScreen(
+        tester,
+        screen: (context) => const UserProfileScreen().wrappedRoute(context),
+        providers: [
+          BlocProvider<UserProfileBloc>.value(value: _userProfileBloc()),
+          BlocProvider<CoreNavigationBloc>.value(value: _navigationBloc()),
+        ],
+      );
+
+      verify(() => useCase(any())).called(1);
+      expect(find.text('Aida Nur'), findsOneWidget);
+    });
   });
 }

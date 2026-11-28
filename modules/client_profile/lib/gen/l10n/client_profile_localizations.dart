@@ -473,7 +473,7 @@ abstract class ClientProfileLocalizations {
   /// A whole percent, with a space before the sign.
   ///
   /// In en, this message translates to:
-  /// **'{value} %'**
+  /// **'{value} %'**
   String ownProfilePercent(int value);
 
   /// City and time on the platform under the name in the own profile header.
@@ -619,6 +619,12 @@ abstract class ClientProfileLocalizations {
   /// In en, this message translates to:
   /// **'—'**
   String get ownProfileValueUnavailable;
+
+  /// Edit action of the own profile header; opens the profile editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get ownProfileEdit;
 }
 
 class _ClientProfileLocalizationsDelegate

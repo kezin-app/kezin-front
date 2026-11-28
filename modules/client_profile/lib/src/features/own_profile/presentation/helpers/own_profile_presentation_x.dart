@@ -3,8 +3,13 @@ import 'package:client_profile/src/features/own_profile/domain/entities/own_prof
 import 'package:client_profile/src/features/own_profile/domain/entities/own_reputation.dart';
 import 'package:shared/shared.dart';
 
-/// The attendance meter has 10 segments (`KezinAttendanceMeter`).
-int _meterSegments(int percent) => (percent / 10).round().clamp(0, 10);
+/// The attendance meter has 10 segments (`KezinAttendanceMeter`). A segment
+/// fills only when its whole tenth is reached (floor), so 95 % never reads
+/// as full.
+int _meterSegments(int percent) => percent.clamp(0, 100) ~/ 10;
+
+/// A percent from the server, kept in 0..100 for display.
+int displayPercent(int percent) => percent.clamp(0, 100);
 
 extension OwnReputationPresentationX on OwnReputation {
   /// The reputation row of `KezinProfileStats` (BRQ-02 S2, R3, AC3): a
@@ -14,7 +19,9 @@ extension OwnReputationPresentationX on OwnReputation {
     final rate = attendanceRatePercent;
     return KezinProfileReputation(
       rate: rate == null ? KezinRateState.pending : KezinRateState.shown,
-      rateValue: rate == null ? null : l10n.ownProfilePercent(rate),
+      rateValue: rate == null
+          ? null
+          : l10n.ownProfilePercent(displayPercent(rate)),
       rateMeterValue: rate == null ? null : _meterSegments(rate),
       rateLabel: l10n.ownProfileRateLabel,
       rateNote: rate == null ? l10n.ownProfileRateNote : null,
@@ -31,7 +38,9 @@ extension OwnProfilePresentationX on OwnProfile {
   /// City and time on the platform, under the name.
   String metaText(ClientProfileLocalizations l10n) => l10n.ownProfileMeta(
     city,
-    l10n.ownProfileMonthsOnPlatform(monthsOnPlatform),
+    l10n.ownProfileMonthsOnPlatform(
+      monthsOnPlatform < 0 ? 0 : monthsOnPlatform,
+    ),
   );
 }
 

@@ -11,8 +11,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
-/// The Profile tab: the own profile (BRQ-02 S1, S2, S3, S7) with the
-/// settings rows below it until Story 102.5 moves them.
+/// The Profile tab: the own profile (BRQ-02 S1, S2, S3, S7, AC1, AC3) with the
+/// settings rows below it until the settings screen takes them over.
 @RoutePage()
 class UserProfileScreen extends StatefulWidget implements AutoRouteWrapper {
   const UserProfileScreen({super.key});
@@ -55,6 +55,9 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                 child: OwnProfileView(
                   onSettings: () =>
                       push(const UserPreferencesNotificationsRoute()),
+                  // Until the profile editor replaces the template edit screen,
+                  // which also holds Sign out.
+                  onEdit: () => push(const UserProfileEditRoute()),
                 ),
               ),
               SliverToBoxAdapter(

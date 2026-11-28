@@ -105,7 +105,7 @@
       }
     }
   },
-  "ownProfilePercent": "{value} %",
+  "ownProfilePercent": "{value} %",
   "@ownProfilePercent": {
     "placeholders": {
       "value": {
@@ -168,5 +168,6 @@
   "ownReliabilityAppealUnderReview": "Ваша апелляция на рассмотрении",
   "ownReliabilityAppealUpheld": "Апелляция удовлетворена",
   "ownReliabilityAppealRejected": "Апелляция отклонена",
-  "ownProfileValueUnavailable": "—"
+  "ownProfileValueUnavailable": "—",
+  "ownProfileEdit": "Изменить"
 }

@@ -8,7 +8,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
-/// The user's own reliability (BRQ-02 S3, R1, R4): a dash and a note until
+/// The user's own reliability (BRQ-02 S3, R1, R4, AC1): a dash and a note until
 /// there is a value, the restriction with its reason, date and the Appeal
 /// action, or the status of an appeal already made. It lives in this
 /// feature on purpose: reliability is shown only on the own profile, so no
@@ -44,7 +44,7 @@ class OwnReliabilitySection extends StatelessWidget {
       title: l10n.ownReliabilityTitle,
       value: percent == null
           ? l10n.ownProfileValueUnavailable
-          : l10n.ownProfilePercent(percent),
+          : l10n.ownProfilePercent(displayPercent(percent)),
       meterValue: percent == null ? null : ownReliabilityMeterValue(percent),
       description: restriction == null
           ? (percent == null
@@ -65,8 +65,8 @@ class OwnReliabilitySection extends StatelessWidget {
     OwnReliabilityRestriction restriction,
   ) {
     final l10n = context.l10n;
-    return [
-      restriction.reason,
+    return <String?>[
+      if (restriction.reason.trim().isNotEmpty) restriction.reason.trim(),
       l10n.ownReliabilityRestrictedSince(restriction.since.toLocal()),
       switch (restriction.appealStatus) {
         null => null,

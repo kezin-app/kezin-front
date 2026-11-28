@@ -121,7 +121,7 @@
       }
     }
   },
-  "ownProfilePercent": "{value} %",
+  "ownProfilePercent": "{value} %",
   "@ownProfilePercent": {
     "description": "A whole percent, with a space before the sign.",
     "placeholders": {
@@ -249,5 +249,9 @@
   "ownProfileValueUnavailable": "—",
   "@ownProfileValueUnavailable": {
     "description": "Value shown instead of a number that does not exist yet: a dash, the same in every language."
+  },
+  "ownProfileEdit": "Edit",
+  "@ownProfileEdit": {
+    "description": "Edit action of the own profile header; opens the profile editor."
   }
 }

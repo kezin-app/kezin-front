@@ -2,7 +2,7 @@ import 'package:client_profile/src/features/own_profile/domain/entities/own_reli
 import 'package:equatable/equatable.dart';
 
 /// The user's own reliability: private, shown only on the own profile
-/// (BRQ-02 S3, R1, R4).
+/// (BRQ-02 S3, R1, R4, AC1).
 class OwnReliability extends Equatable {
   const OwnReliability({
     required this.confirmationsCounted,

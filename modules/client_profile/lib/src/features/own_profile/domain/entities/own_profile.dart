@@ -3,7 +3,8 @@ import 'package:client_profile/src/features/own_profile/domain/entities/own_reli
 import 'package:client_profile/src/features/own_profile/domain/entities/own_reputation.dart';
 import 'package:equatable/equatable.dart';
 
-/// The signed-in user's own profile (BRQ-02 S1, S2, S3, S7). Owner-only
+/// The signed-in user's own profile (BRQ-02 S1, S2, S3, S7, AC1, AC3).
+/// Owner-only
 /// values that no screen shows yet (gender, who set the Commercial label)
 /// are not read.
 class OwnProfile extends Equatable {

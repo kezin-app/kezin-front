@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-/// The organizer reputation (BRQ-02 S2): present only after the person
+/// The organizer reputation (BRQ-02 S2, R3, AC3): present only after the person
 /// holds a recorded event.
 class OwnReputation extends Equatable {
   const OwnReputation({
