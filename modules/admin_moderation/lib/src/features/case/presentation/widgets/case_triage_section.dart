@@ -62,8 +62,8 @@ class _CaseTriageSectionState extends State<CaseTriageSection> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final scheme = Theme.of(context).colorScheme;
-    final text = Theme.of(context).textTheme;
+    final scheme = context.kezinColors;
+    final text = context.kezinText;
     final guidance = widget.detail.severityGuidance;
     final suggested = guidance.suggestedSeverity;
     final busy = context.select<CaseTriageBloc, bool>(
