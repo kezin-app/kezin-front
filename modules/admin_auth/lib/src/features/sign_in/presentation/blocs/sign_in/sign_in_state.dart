@@ -9,6 +9,7 @@ final class SignInState extends Equatable {
     this.status = const StateStatus.initial(),
     this.failure,
     this.lockedUntil,
+    this.sessionEndReason,
   });
 
   final String email;
@@ -22,6 +23,10 @@ final class SignInState extends Equatable {
   /// End of a lockout (`details.blocked_until`); the form is disabled
   /// until then.
   final DateTime? lockedUntil;
+
+  /// Why the server ended the last session (idle or revoked), shown above
+  /// the form (BRQ-13 A16).
+  final StaffSessionEndReason? sessionEndReason;
 
   bool get isLocked => lockedUntil != null;
 
@@ -39,6 +44,7 @@ final class SignInState extends Equatable {
     StateStatus? status,
     Object? failure = _unchanged,
     Object? lockedUntil = _unchanged,
+    Object? sessionEndReason = _unchanged,
   }) => SignInState(
     email: email ?? this.email,
     password: password ?? this.password,
@@ -49,15 +55,26 @@ final class SignInState extends Equatable {
     lockedUntil: identical(lockedUntil, _unchanged)
         ? this.lockedUntil
         : lockedUntil as DateTime?,
+    sessionEndReason: identical(sessionEndReason, _unchanged)
+        ? this.sessionEndReason
+        : sessionEndReason as StaffSessionEndReason?,
   );
 
   static const Object _unchanged = Object();
 
   @override
-  List<Object?> get props => [email, password, status, failure, lockedUntil];
+  List<Object?> get props => [
+    email,
+    password,
+    status,
+    failure,
+    lockedUntil,
+    sessionEndReason,
+  ];
 
   @override
   String toString() =>
       'SignInState(email: $email, password: ***, status: $status, '
-      'failure: $failure, lockedUntil: $lockedUntil)';
+      'failure: $failure, lockedUntil: $lockedUntil, '
+      'sessionEndReason: $sessionEndReason)';
 }

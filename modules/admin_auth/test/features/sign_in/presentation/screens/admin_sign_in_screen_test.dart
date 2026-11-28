@@ -14,6 +14,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared/shared.dart';
 
+import '../../../../helpers/session_end_reason.dart';
 import '../../../../helpers/staff_fixtures.dart';
 
 class _MockSignInUseCase extends Mock implements SignInUseCase {}
@@ -33,8 +34,12 @@ void main() {
 
   // The bloc is created inside the test so its events run in the test's
   // fake-async zone.
-  Future<void> pump(WidgetTester tester) async {
-    bloc = SignInBloc(useCase);
+  Future<void> pump(
+    WidgetTester tester, {
+    StaffSessionEndReason? sessionEndReason,
+  }) async {
+    bloc = SignInBloc(useCase, sessionEndReasonUseCase(sessionEndReason))
+      ..add(const SignInEvent.started());
     addTearDown(bloc.close);
     tester.view.physicalSize = const Size(1280, 900);
     tester.view.devicePixelRatio = 1;
@@ -79,6 +84,37 @@ void main() {
     await tester.tap(find.byType(KezinButton));
     await tester.pumpAndSettle();
   }
+
+  testWidgets('after an idle end the inactivity message shows', (
+    tester,
+  ) async {
+    await pump(tester, sessionEndReason: StaffSessionEndReason.idle);
+    await _settleBloc(tester);
+
+    expect(
+      find.text('You were signed out after 30 minutes of inactivity.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('after a revoked session the session-ended message shows', (
+    tester,
+  ) async {
+    await pump(tester, sessionEndReason: StaffSessionEndReason.revoked);
+    await _settleBloc(tester);
+
+    expect(
+      find.text('Your session has ended. Sign in again.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('a first open shows no session message', (tester) async {
+    await pump(tester);
+    await _settleBloc(tester);
+
+    expect(find.byType(KezinBanner), findsNothing);
+  });
 
   testWidgets('submit is disabled until both fields are filled', (
     tester,

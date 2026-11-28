@@ -13,7 +13,7 @@ import 'package:injectable/injectable.dart' show GetItHelper;
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
-class _MockSessionBloc extends Mock implements SessionBloc {}
+class _MockSessionBloc extends Mock implements StaffSessionBloc {}
 
 class _MockHeadersProvider extends Mock implements ApiRequestHeadersProvider {}
 
@@ -21,9 +21,11 @@ const _token = 'kezin-setup-demo-0000000000000000000001';
 
 void main() {
   late _MockSessionBloc sessionBloc;
-  late StreamController<SessionState> sessionStates;
+  late StreamController<StaffSessionState> sessionStates;
 
-  setUpAll(() => registerFallbackValue(const SessionEvent.checkRequested()));
+  setUpAll(
+    () => registerFallbackValue(const StaffSessionEvent.checkRequested()),
+  );
 
   setUp(() async {
     await sl.reset();
@@ -33,9 +35,9 @@ void main() {
     await AdminApiPackageModule().init(gh);
     await AdminAuthPackageModule().init(gh);
 
-    sessionStates = StreamController<SessionState>.broadcast();
+    sessionStates = StreamController<StaffSessionState>.broadcast();
     sessionBloc = _MockSessionBloc();
-    var state = const SessionState();
+    var state = const StaffSessionState();
     when(() => sessionBloc.state).thenAnswer((_) => state);
     when(() => sessionBloc.stream).thenAnswer((_) => sessionStates.stream);
     when(sessionBloc.close).thenAnswer((_) async {});
@@ -56,7 +58,7 @@ void main() {
     await tester.pumpWidget(
       MultiBlocProvider(
         providers: [
-          BlocProvider<SessionBloc>.value(value: sessionBloc),
+          BlocProvider<StaffSessionBloc>.value(value: sessionBloc),
           BlocProvider(create: (_) => CoreNavigationBloc()),
         ],
         child: MaterialApp.router(
@@ -74,7 +76,7 @@ void main() {
     );
     await tester.pump();
     // The session check finds nobody signed in.
-    sessionStates.add(const SessionState(status: StateStatus.success()));
+    sessionStates.add(const StaffSessionState(status: StateStatus.success()));
     await tester.pumpAndSettle();
   }
 
@@ -102,10 +104,10 @@ void main() {
     await open(tester, '/sign-in/password-setup?token=$_token');
 
     sessionStates.add(
-      const SessionState(staff: _admin, status: StateStatus.success()),
+      const StaffSessionState(staff: _admin, status: StateStatus.success()),
     );
     await tester.pumpAndSettle();
-    sessionStates.add(const SessionState(status: StateStatus.success()));
+    sessionStates.add(const StaffSessionState(status: StateStatus.success()));
     await tester.pumpAndSettle();
 
     expect(find.text('Set your password'), findsNothing);
@@ -118,14 +120,37 @@ void main() {
     await open(tester, '/sign-in/password-setup?token=$_token');
     expect(find.text('Set your password'), findsOneWidget);
 
-    sessionStates.add(const SessionState(status: StateStatus.loading()));
+    sessionStates.add(const StaffSessionState(status: StateStatus.loading()));
     // The splash spinner never settles.
     await tester.pump(const Duration(milliseconds: 500));
-    sessionStates.add(const SessionState(status: StateStatus.success()));
+    sessionStates.add(const StaffSessionState(status: StateStatus.success()));
     await tester.pumpAndSettle();
 
     expect(find.text('Set your password'), findsNothing);
     expect(find.byType(KezinPasswordField), findsOneWidget);
+  });
+
+  testWidgets('a failed session check shows the failure page and retries', (
+    tester,
+  ) async {
+    await open(tester, '/');
+    clearInteractions(sessionBloc);
+
+    sessionStates.add(
+      const StaffSessionState(
+        status: StateStatus.error(NoConnectionFailure(source: 'test')),
+      ),
+    );
+    // The splash spinner under the failure page never settles.
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(find.byType(KezinAnswerPage), findsOneWidget);
+    await tester.tap(find.text('Try again'));
+    await tester.pump();
+
+    verify(
+      () => sessionBloc.add(const StaffSessionEvent.checkRequested()),
+    ).called(1);
   });
 }
 

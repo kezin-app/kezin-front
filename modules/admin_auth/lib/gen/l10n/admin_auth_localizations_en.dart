@@ -99,4 +99,12 @@ class AdminAuthLocalizationsEn extends AdminAuthLocalizations {
   @override
   String get passwordSetupSuccess =>
       'Password set. Sign in with your email and the new password.';
+
+  @override
+  String get authSessionEndedIdle =>
+      'You were signed out after 30 minutes of inactivity.';
+
+  @override
+  String get authSessionEndedRevoked =>
+      'Your session has ended. Sign in again.';
 }

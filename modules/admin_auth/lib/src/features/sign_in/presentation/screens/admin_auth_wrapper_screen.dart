@@ -11,8 +11,11 @@ class AdminAuthWrapperScreen extends StatelessWidget
   const AdminAuthWrapperScreen({super.key});
 
   @override
-  Widget wrappedRoute(BuildContext context) =>
-      BlocProvider(create: (context) => context.di<SignInBloc>(), child: this);
+  Widget wrappedRoute(BuildContext context) => BlocProvider(
+    create: (context) =>
+        context.di<SignInBloc>()..add(const SignInEvent.started()),
+    child: this,
+  );
 
   @override
   Widget build(BuildContext context) => BlocListener<SignInBloc, SignInState>(

@@ -1,4 +1,5 @@
 import 'package:admin_auth/src/common/domain/entities/staff_member.dart';
+import 'package:admin_auth/src/common/domain/entities/staff_session_end_reason.dart';
 import 'package:core/core.dart';
 
 abstract class SignInRepository {
@@ -8,4 +9,8 @@ abstract class SignInRepository {
     required String email,
     required String password,
   });
+
+  /// Why the server ended the last session, if it did (shown above the
+  /// form until someone signs in).
+  StaffSessionEndReason? get sessionEndReason;
 }

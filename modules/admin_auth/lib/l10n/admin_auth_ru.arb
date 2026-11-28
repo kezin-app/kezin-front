@@ -25,5 +25,7 @@
   "passwordSetupLinkInvalidTitle": "Ссылка больше не действует",
   "passwordSetupLinkInvalidDescription": "Ссылка для создания пароля уже использована или старше 72 часов. Попросите администратора прислать новую ссылку.",
   "passwordSetupGoToSignIn": "Перейти ко входу",
-  "passwordSetupSuccess": "Пароль задан. Войдите с электронной почтой и новым паролем."
+  "passwordSetupSuccess": "Пароль задан. Войдите с электронной почтой и новым паролем.",
+  "authSessionEndedIdle": "Вы вышли из системы после 30 минут бездействия.",
+  "authSessionEndedRevoked": "Ваш сеанс завершён. Войдите снова."
 }

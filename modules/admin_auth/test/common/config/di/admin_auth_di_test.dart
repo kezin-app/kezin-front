@@ -1,13 +1,15 @@
 import 'package:admin_api/admin_api.dart' as api;
 import 'package:admin_auth/admin_auth.dart';
-import 'package:admin_auth/src/features/session/domain/repositories/session_repository.dart';
 import 'package:admin_auth/src/features/sign_in/data/datasources/sign_in_remote_data_source.dart';
 import 'package:admin_auth/src/features/sign_in/domain/repositories/sign_in_repository.dart';
+import 'package:admin_auth/src/features/staff_session/domain/repositories/staff_session_repository.dart';
+import 'package:admin_auth/src/features/staff_session/domain/usecases/restore_staff_session_use_case.dart';
 import 'package:core/core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:injectable/injectable.dart' show GetItHelper;
 import 'package:mocktail/mocktail.dart';
+import 'package:shared/admin_navigation.dart';
 
 import '../../../helpers/staff_fixtures.dart';
 
@@ -50,7 +52,37 @@ void main() {
     );
 
     expect(result.isRight(), isTrue);
-    expect(getIt<SessionRepository>().currentStaff(), admin);
+    expect(getIt<StaffSessionRepository>().accessToken, 'access-9');
     expect(getIt<api.StaffAccessTokenStore>().token, 'access-9');
+    expect(
+      getIt<AdminStaffSessionContract>().currentStaff,
+      const AdminCurrentStaff(
+        userId: 'staff-admin',
+        email: 'admin@kezin.test',
+        displayName: 'Admin',
+        role: AdminStaffRole.admin,
+      ),
+    );
+  });
+
+  test('the fake sign-in opens a session the fake session reads', () async {
+    final signedIn = await getIt<SignInRepository>().signIn(
+      email: 'moderator@kezin.test',
+      password: 'kezin-admin-demo',
+    );
+    expect(signedIn.isRight(), isTrue);
+
+    final restored = await getIt<RestoreStaffSessionUseCase>()(
+      const NoParams(),
+    );
+
+    expect(
+      restored.fold((_) => null, (staff) => staff?.email),
+      'moderator@kezin.test',
+    );
+  });
+
+  test('registers the 401 renewal for the admin Dio', () {
+    expect(getIt<api.StaffSessionRenewal>(), isNotNull);
   });
 }

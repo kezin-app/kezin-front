@@ -20,13 +20,14 @@ class StaffBearerInterceptor extends Interceptor {
     final token = _tokenStore.token;
     if (token != null &&
         token.isNotEmpty &&
-        _requiresStaffBearer(options.extra[securityKey])) {
+        requiresStaffBearer(options.extra[securityKey])) {
       options.headers[_authorizationHeader] = 'Bearer $token';
     }
     handler.next(options);
   }
 
-  static bool _requiresStaffBearer(Object? security) =>
+  /// Whether an operation's OpenAPI [security] entry names `StaffBearer`.
+  static bool requiresStaffBearer(Object? security) =>
       security is List &&
       security.any(
         (requirement) =>

@@ -259,6 +259,18 @@ abstract class AdminAuthLocalizations {
   /// In en, this message translates to:
   /// **'Password set. Sign in with your email and the new password.'**
   String get passwordSetupSuccess;
+
+  /// Shown on the sign-in screen after the server ended the session for 30 minutes without activity (BRQ-13 A16). No warning is shown before.
+  ///
+  /// In en, this message translates to:
+  /// **'You were signed out after 30 minutes of inactivity.'**
+  String get authSessionEndedIdle;
+
+  /// Shown on the sign-in screen after the server ended the session (signed out everywhere, role changed, account disabled).
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has ended. Sign in again.'**
+  String get authSessionEndedRevoked;
 }
 
 class _AdminAuthLocalizationsDelegate

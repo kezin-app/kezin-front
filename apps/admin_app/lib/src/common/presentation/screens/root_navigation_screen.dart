@@ -13,7 +13,8 @@ import 'package:shared/shared.dart';
 /// wide, so a narrow window never sends the request.
 ///
 /// An auth-area deep link (such as the password setup link) is kept while
-/// nobody is signed in, and dropped once a staff member is.
+/// nobody is signed in, and dropped once a staff member is. A session the
+/// server ended keeps the shell under the sign-in screen.
 @RoutePage()
 class RootNavigationScreen extends StatefulWidget {
   const RootNavigationScreen({super.key});
@@ -44,52 +45,56 @@ class _RootNavigationScreenState extends State<RootNavigationScreen> {
   /// The deep link opens the auth area once: when the session leaves the
   /// signed-out state after it was shown (a sign-in, a re-check), it is
   /// dropped, so a used setup link never comes back.
-  List<PageRouteInfo<dynamic>> _routes(SessionState state) {
+  List<PageRouteInfo<dynamic>> _routes(StaffSessionState state) {
     final signedOut = state.staff == null && state.status.isSuccess;
     if (!signedOut && (_deepLinkShown || state.staff != null)) {
       _authDeepLink = null;
     }
-    final route = adminRouteForSessionState(
+    final routes = adminRoutesForSessionState(
       state,
       authDeepLink: _authDeepLink,
     );
-    if (_authDeepLink != null && identical(route, _authDeepLink)) {
+    if (_authDeepLink != null &&
+        routes.any((r) => identical(r, _authDeepLink))) {
       _deepLinkShown = true;
     }
-    return [route];
+    return routes;
   }
 
   @override
   void initState() {
     super.initState();
-    context.read<SessionBloc>().add(const SessionEvent.checkRequested());
+    context.read<StaffSessionBloc>().add(
+      const StaffSessionEvent.checkRequested(),
+    );
   }
 
   @override
-  Widget build(BuildContext context) => BlocBuilder<SessionBloc, SessionState>(
-    builder: (context, state) => Stack(
-      children: [
-        Positioned.fill(
-          child: AutoRouter.declarative(
-            routes: (_) => _routes(state),
-          ),
-        ),
-        if (state.staff == null)
-          if (state.status case ErrorStateStatus(:final failure))
+  Widget build(BuildContext context) =>
+      BlocBuilder<StaffSessionBloc, StaffSessionState>(
+        builder: (context, state) => Stack(
+          children: [
             Positioned.fill(
-              child: KezinAnswerPage(
-                status: failure is NoConnectionFailure
-                    ? KezinAnswerPageStatus.offline
-                    : KezinAnswerPageStatus.error,
-                title: context.l10n.sessionLoadFailureTitle,
-                description: failure.messageTextOrDefault(context),
-                primaryActionLabel: context.l10n.retry,
-                onPrimaryAction: () => context.read<SessionBloc>().add(
-                  const SessionEvent.checkRequested(),
-                ),
+              child: AutoRouter.declarative(
+                routes: (_) => _routes(state),
               ),
             ),
-      ],
-    ),
-  );
+            if (state.staff == null)
+              if (state.status case ErrorStateStatus(:final failure))
+                Positioned.fill(
+                  child: KezinAnswerPage(
+                    status: failure is NoConnectionFailure
+                        ? KezinAnswerPageStatus.offline
+                        : KezinAnswerPageStatus.error,
+                    title: context.l10n.sessionLoadFailureTitle,
+                    description: failure.messageTextOrDefault(context),
+                    primaryActionLabel: context.l10n.retry,
+                    onPrimaryAction: () => context.read<StaffSessionBloc>().add(
+                      const StaffSessionEvent.checkRequested(),
+                    ),
+                  ),
+                ),
+          ],
+        ),
+      );
 }
