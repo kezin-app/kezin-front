@@ -64,6 +64,14 @@ import 'package:client_auth/src/features/auth/presentation/blocs/phone_verificat
     as _i474;
 import 'package:client_auth/src/features/auth/presentation/blocs/phone_verification_phone/phone_verification_phone_bloc.dart'
     as _i964;
+import 'package:client_auth/src/features/pending_intent/data/storage/local_pending_intent_store.dart'
+    as _i966;
+import 'package:client_auth/src/features/pending_intent/domain/usecases/clear_pending_intent_use_case.dart'
+    as _i162;
+import 'package:client_auth/src/features/pending_intent/domain/usecases/resolve_pending_intent_use_case.dart'
+    as _i806;
+import 'package:client_auth/src/features/pending_intent/domain/usecases/save_pending_intent_use_case.dart'
+    as _i517;
 import 'package:client_auth/src/features/registration/data/api/kezin_registration_api.dart'
     as _i1057;
 import 'package:client_auth/src/features/registration/data/datasources/registration_remote_data_source.dart'
@@ -96,6 +104,9 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
     final registrationApiModule = _$RegistrationApiModule();
     gh.singleton<_i509.GoogleIdentityProvider>(
       () => _i151.GoogleSignInIdentityProvider(),
+    );
+    gh.singleton<_i811.PendingIntentStore>(
+      () => _i966.LocalPendingIntentStore(gh<_i494.LocalStorage>()),
     );
     gh.singleton<_i413.LegalDocumentsRepository>(
       () => _i557.StaticLegalDocumentsRepository(),
@@ -135,6 +146,15 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
     );
     gh.singleton<_i279.AuthRemoteDataSource>(
       () => _i279.AuthRemoteDataSourceImpl(gh<_i300.KezinAuthApi>()),
+    );
+    gh.lazySingleton<_i162.ClearPendingIntentUseCase>(
+      () => _i162.ClearPendingIntentUseCase(gh<_i811.PendingIntentStore>()),
+    );
+    gh.lazySingleton<_i806.ResolvePendingIntentUseCase>(
+      () => _i806.ResolvePendingIntentUseCase(gh<_i811.PendingIntentStore>()),
+    );
+    gh.lazySingleton<_i517.SavePendingIntentUseCase>(
+      () => _i517.SavePendingIntentUseCase(gh<_i811.PendingIntentStore>()),
     );
     gh.singleton<_i740.RegistrationRemoteDataSource>(
       () => _i740.RegistrationRemoteDataSourceImpl(

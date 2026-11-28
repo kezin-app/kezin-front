@@ -11,6 +11,7 @@ import 'package:shared/shared.dart';
     DeviceInfoService,
     CatalogRepository,
     AccountRestrictionHolder,
+    LocalStorage,
   ],
 )
 Future<void> configureClientAuthDependencies() async =>

@@ -6,6 +6,7 @@ import 'package:client_app/src/common/config/localization/app_localization_confi
 import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
 import 'package:client_app/src/common/presentation/navigation/build_client_route_registry.dart';
+import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
 import 'package:client_app/src/common/presentation/navigation/session_end_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
@@ -65,6 +66,7 @@ void main() {
   late ApiClientFactory factory;
   late _MockTokenStorage tokenStorage;
   late _MockRestrictionHolder restrictionHolder;
+  late int otherAccountSignIns;
 
   setUpAll(() {
     registerFallbackValue(const UserEvent.refreshUser());
@@ -74,6 +76,7 @@ void main() {
     userBloc = _MockUserBloc();
     tokenStorage = _MockTokenStorage();
     restrictionHolder = _MockRestrictionHolder();
+    otherAccountSignIns = 0;
     when(tokenStorage.getAccessToken).thenAnswer((_) async => 'access');
     when(tokenStorage.getRefreshToken).thenAnswer((_) async => 'refresh');
     when(tokenStorage.containsRefreshToken).thenAnswer((_) async => true);
@@ -118,6 +121,8 @@ void main() {
     addTearDown(registrationRequest.dispose);
     final deletionRequest = AccountDeletionRequest();
     addTearDown(deletionRequest.dispose);
+    final pendingTabs = PendingTabSelection();
+    addTearDown(pendingTabs.dispose);
     final routeRegistry = buildClientRouteRegistry(
       signInRequest,
       registrationRequest,
@@ -129,6 +134,7 @@ void main() {
       signInRequest: signInRequest,
       context: () => router.navigatorKey.currentContext,
       restrictionHolder: restrictionHolder,
+      onOtherAccountSignedIn: () => otherAccountSignIns++,
     )..bind(factory);
     await tester.pumpWidget(
       MultiRepositoryProvider(
@@ -137,6 +143,7 @@ void main() {
           RepositoryProvider.value(value: registrationRequest),
           RepositoryProvider.value(value: deletionRequest),
           RepositoryProvider.value(value: routeRegistry),
+          RepositoryProvider.value(value: pendingTabs),
         ],
         child: BlocProvider<UserBloc>.value(
           value: userBloc,
@@ -208,6 +215,7 @@ void main() {
       tester.state(find.byType(MainNavigationScreen, skipOffstage: false)),
       same(shell),
     );
+    expect(otherAccountSignIns, 0);
   });
 
   testWidgets('Not now ends in guest mode', (tester) async {
@@ -311,6 +319,8 @@ void main() {
 
     expect(find.text('My meetup'), findsNothing);
     expect(find.text('No meetups yet'), findsOneWidget);
+    // The pending intent of the previous account is forgotten (D6).
+    expect(otherAccountSignIns, 1);
   });
 
   testWidgets('the authenticated event closes the flow and frees the '

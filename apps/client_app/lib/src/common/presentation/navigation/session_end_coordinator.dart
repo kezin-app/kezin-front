@@ -30,6 +30,7 @@ class SessionEndCoordinator {
     required this.signInRequest,
     required this.context,
     this.restrictionHolder,
+    this.onOtherAccountSignedIn,
   }) {
     signInRequest.requested.addListener(_onSignInRequestChanged);
     _userSubscription = userBloc.stream.listen(_onUserState);
@@ -40,6 +41,11 @@ class SessionEndCoordinator {
 
   /// Forgotten when the session ends, so a later sign-in starts clean.
   final AccountRestrictionHolder? restrictionHolder;
+
+  /// Called when another account than the one that expired signs in again:
+  /// what the previous account was about to do is forgotten (Story 101.7,
+  /// D6).
+  final VoidCallback? onOtherAccountSignedIn;
 
   /// The context of the root navigator, or null before it exists.
   final BuildContext? Function() context;
@@ -179,6 +185,7 @@ class SessionEndCoordinator {
       // Another account must not land on the previous user's screens and
       // forms: the whole stack is rebuilt on the Feed.
       if (fresh != null && fresh.id != _staleUserId) {
+        onOtherAccountSignedIn?.call();
         signInRequest.resetForNewAccount();
       }
     }

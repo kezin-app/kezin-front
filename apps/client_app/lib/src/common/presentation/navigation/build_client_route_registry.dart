@@ -19,17 +19,54 @@ import 'package:shared/shared.dart';
 /// the guest shell and closes the sign-in flow ([accountDeletionRequest],
 /// Story 101.6, D4). The appeal is opened by [openAppeal], which Epic 111
 /// replaces (D5). Without either argument its contract has no opener.
+///
+/// A [SignInRouteContract] with a pending intent stores it through
+/// [savePendingIntent] before the flow opens, whether or not the save
+/// succeeds; a save that takes longer than [saveTimeout] does not hold the
+/// flow back, and taps while it runs are ignored (Story 101.7, D3).
 ClientRouteRegistry buildClientRouteRegistry(
   SignInRequest signInRequest,
   RegistrationRequest registrationRequest, {
   required Future<bool?> Function() openPhoneVerification,
   AccountDeletionRequest? accountDeletionRequest,
   void Function(AppealRouteContract contract)? openAppeal,
+  Future<void> Function(PendingIntent intent)? savePendingIntent,
+  void Function(Object error, StackTrace stackTrace)? onSaveError,
+  Duration saveTimeout = const Duration(seconds: 2),
 }) {
+  var saving = false;
   final registry = ClientRouteRegistry()
-    ..register<SignInRouteContract>((_) {
-      signInRequest.request();
+    ..register<SignInRouteContract>((contract) {
       registrationRequest.clear();
+      final pending = contract.pending;
+      if (pending == null || savePendingIntent == null) {
+        signInRequest.request();
+        return;
+      }
+      // A second tap while the save runs changes nothing.
+      if (saving) return;
+      saving = true;
+      // The intent is kept until a later sign-in or 24 h, also when the
+      // guest abandons this sign-in (BRQ-01 A5): it is resumed by whichever
+      // sign-in comes next.
+      Future<void> saved;
+      try {
+        saved = savePendingIntent(pending);
+      } on Object catch (error, stackTrace) {
+        onSaveError?.call(error, stackTrace);
+        saved = Future<void>.value();
+      }
+      unawaited(
+        saved
+            .timeout(saveTimeout)
+            .onError<Object>((error, stackTrace) {
+              onSaveError?.call(error, stackTrace);
+            })
+            .whenComplete(() {
+              saving = false;
+              signInRequest.request();
+            }),
+      );
     })
     ..register<RegistrationRouteContract>((_) {
       registrationRequest.request();

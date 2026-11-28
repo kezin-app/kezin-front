@@ -85,5 +85,27 @@
   "sessionRevokedTitle": "Вы вышли из аккаунта",
   "sessionRevokedDescription": "Войдите снова, чтобы продолжить.",
   "sessionRevokedOk": "Понятно",
-  "appealComingSoon": "Обжалование скоро появится"
+  "appealComingSoon": "Обжалование скоро появится",
+  "pendingActionTitle": "Продолжить: {action}?",
+  "@pendingActionTitle": {
+    "description": "Title of the prompt that offers the action a guest started before signing in; the action is a bare noun phrase from the action handler.",
+    "placeholders": {
+      "action": {
+        "type": "String",
+        "example": "joining the event"
+      }
+    }
+  },
+  "pendingActionConfirm": "Продолжить",
+  "@pendingActionConfirm": {
+    "description": "Button that runs the offered action after sign-in."
+  },
+  "pendingActionCancel": "Отмена",
+  "@pendingActionCancel": {
+    "description": "Button that drops the offered action after sign-in."
+  },
+  "pendingActionFailed": "Не удалось выполнить действие. Попробуйте ещё раз.",
+  "@pendingActionFailed": {
+    "description": "Snackbar shown when the confirmed action failed."
+  }
 }

@@ -23,6 +23,7 @@ class ProfileTabScreen extends StatelessWidget {
     return MainTabTickerMode(
       child: guest
           ? GuestTabWall(
+              tab: ClientMainTab.profile,
               title: l10n.profileWallTitle,
               description: l10n.profileWallDescription,
               benefits: [
