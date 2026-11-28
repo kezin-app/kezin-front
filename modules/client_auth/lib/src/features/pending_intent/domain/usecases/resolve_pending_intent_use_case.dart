@@ -2,8 +2,23 @@ import 'package:client_auth/src/features/pending_intent/domain/entities/pending_
 import 'package:client_auth/src/features/pending_intent/domain/failures/pending_intent_storage_failure.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
+import 'package:equatable/equatable.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared/shared.dart';
+
+/// The loaded [user] and the handlers the app registered.
+class ResolvePendingIntentParams extends Equatable {
+  const ResolvePendingIntentParams({
+    required this.user,
+    required this.handlers,
+  });
+
+  final User user;
+  final PendingActionRegistry handlers;
+
+  @override
+  List<Object?> get props => [user, handlers];
+}
 
 /// Takes the pending intent after sign-in or registration and decides what
 /// happens (BRQ-01 S2, A5, AC4; Story 101.7, D4): a destination opens, an
@@ -11,27 +26,39 @@ import 'package:shared/shared.dart';
 /// else (nothing, expired, unreadable, no handler) is dropped. The intent
 /// is removed when taken, so it is resolved once; cancelling the prompt
 /// needs nothing more.
+///
+/// Eligibility lives here: a user who is not active (restricted, deletion)
+/// resumes nothing and the intent is dropped; a user who has not finished
+/// the profile data keeps it for the next resolve.
 @lazySingleton
 class ResolvePendingIntentUseCase
-    extends UseCase<PendingResolution, PendingActionRegistry> {
+    extends UseCase<PendingResolution, ResolvePendingIntentParams> {
   ResolvePendingIntentUseCase(this._store);
 
   final PendingIntentStore _store;
 
-  /// [params] holds the handlers the app registered.
   @override
-  FutureEither<PendingResolution> call(PendingActionRegistry params) async {
-    final PendingIntent? intent;
+  FutureEither<PendingResolution> call(
+    ResolvePendingIntentParams params,
+  ) async {
+    final user = params.user;
     try {
-      intent = await _store.take();
+      if (user.status != UserStatus.active) {
+        await _store.clear();
+        return const Right(NoPendingResolution());
+      }
+      // The profile data comes first; the intent waits for the next resolve.
+      if (!user.isUserDataUploaded) return const Right(NoPendingResolution());
+
+      final intent = await _store.take();
+      return Right(switch (intent) {
+        PendingDestination() => OpenPendingDestination(intent),
+        PendingAction() when params.handlers.hasHandler(intent.type) =>
+          ConfirmPendingAction(intent),
+        _ => const NoPendingResolution(),
+      });
     } on Object {
       return Left(PendingIntentStorageFailure(source: '$runtimeType'));
     }
-    return Right(switch (intent) {
-      PendingDestination() => OpenPendingDestination(intent),
-      PendingAction() when params.hasHandler(intent.type) =>
-        ConfirmPendingAction(intent),
-      _ => const NoPendingResolution(),
-    });
   }
 }

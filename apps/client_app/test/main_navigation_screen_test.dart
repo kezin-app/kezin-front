@@ -751,6 +751,69 @@ void main() {
       expect(request.requested.value, isTrue);
     });
 
+    testWidgets('a hung save still opens the sign-in, once', (tester) async {
+      final request = SignInRequest();
+      addTearDown(request.dispose);
+      final registration = RegistrationRequest();
+      addTearDown(registration.dispose);
+      var opened = 0;
+      request.requested.addListener(() {
+        if (request.requested.value) opened++;
+      });
+
+      buildClientRouteRegistry(
+        request,
+        registration,
+        openPhoneVerification: () async => true,
+        savePendingIntent: (_) => Completer<void>().future,
+      ).open(
+        const SignInRouteContract(
+          pending: PendingDestination.tab(ClientMainTab.profile),
+        ),
+      );
+      await tester.pump(const Duration(seconds: 1));
+      expect(request.requested.value, isFalse);
+
+      await tester.pump(const Duration(seconds: 2));
+
+      expect(request.requested.value, isTrue);
+      expect(opened, 1);
+    });
+
+    testWidgets('a double tap saves and opens once', (tester) async {
+      final request = SignInRequest();
+      addTearDown(request.dispose);
+      final registration = RegistrationRequest();
+      addTearDown(registration.dispose);
+      var saves = 0;
+      var opened = 0;
+      request.requested.addListener(() {
+        if (request.requested.value) opened++;
+      });
+      final gate = Completer<void>();
+      final registry = buildClientRouteRegistry(
+        request,
+        registration,
+        openPhoneVerification: () async => true,
+        savePendingIntent: (_) {
+          saves++;
+          return gate.future;
+        },
+      );
+      const contract = SignInRouteContract(
+        pending: PendingDestination.tab(ClientMainTab.profile),
+      );
+
+      registry
+        ..open(contract)
+        ..open(contract);
+      gate.complete();
+      await tester.pump();
+
+      expect(saves, 1);
+      expect(opened, 1);
+    });
+
     test('a plain sign-in saves nothing', () {
       final request = SignInRequest();
       addTearDown(request.dispose);

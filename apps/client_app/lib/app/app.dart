@@ -8,6 +8,7 @@ import 'package:client_app/src/common/presentation/navigation/account_deletion_r
 import 'package:client_app/src/common/presentation/navigation/account_state_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/build_client_route_registry.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_intent_coordinator.dart';
+import 'package:client_app/src/common/presentation/navigation/pending_intent_wiring.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
 import 'package:client_app/src/common/presentation/navigation/session_end_coordinator.dart';
@@ -53,8 +54,14 @@ class _AppState extends State<App> {
     accountDeletionRequest: _accountDeletionRequest,
     openAppeal: _showAppealSoon,
     savePendingIntent: (intent) async {
-      await sl<SavePendingIntentUseCase>()(intent);
+      final result = await sl<SavePendingIntentUseCase>()(intent);
+      result.fold(
+        (failure) => sl<Talker>().error('Pending intent not saved: $failure'),
+        (_) {},
+      );
     },
+    onSaveError: (error, stackTrace) =>
+        sl<Talker>().error('Pending intent save failed', error, stackTrace),
   );
   late final PhoneVerificationGate _phoneVerificationGate =
       ClientPhoneVerificationGate(
@@ -71,13 +78,19 @@ class _AppState extends State<App> {
     routes: _routeRegistry,
     tabSelection: _pendingTabSelection,
     context: () => _appRouter.navigatorKey.currentContext,
+    onError: (error, stackTrace) =>
+        sl<Talker>().error('Pending route failed', error, stackTrace),
+  );
+  late final PendingIntentWiring _pendingWiring = PendingIntentWiring(
+    coordinator: _pendingIntent,
+    completeReSignIn: () => _sessionEnd.completeReSignIn(),
   );
   late final SessionEndCoordinator _sessionEnd = SessionEndCoordinator(
     userBloc: _userBloc,
     signInRequest: _signInRequest,
     context: () => _appRouter.navigatorKey.currentContext,
     restrictionHolder: sl<AccountRestrictionHolder>(),
-    onOtherAccountSignedIn: () => unawaited(_pendingIntent.clear()),
+    onOtherAccountSignedIn: () => _pendingWiring.onOtherAccountSignedIn(),
   );
   late final AccountStateCoordinator _accountState = AccountStateCoordinator(
     userBloc: _userBloc,
@@ -158,7 +171,7 @@ class _AppState extends State<App> {
         builder: (context, themeMode, child) =>
             BlocBuilder<LocaleBloc, LocaleState>(
               builder: (context, localeState) => CoreNavigationListener(
-                onAuthenticated: _onAuthenticated,
+                onAuthenticated: _pendingWiring.onAuthenticated,
                 onLoggedOut: _logout,
                 onRefreshUser: () {
                   _userBloc.add(const UserEvent.refreshUser());
@@ -220,17 +233,8 @@ class _AppState extends State<App> {
     }
   }
 
-  /// A re-sign-in after an expired session closes onto the same screen;
-  /// any other sign-in or registration refreshes the user and resumes the
-  /// pending intent (Story 101.7, D4).
-  void _onAuthenticated() {
-    if (_sessionEnd.completeReSignIn()) return;
-    unawaited(_pendingIntent.onAuthenticated());
-  }
-
   void _logout() {
-    unawaited(_pendingIntent.clear());
-    unawaited(_logoutAndRefreshSession());
+    unawaited(_pendingWiring.onLoggedOut(_logoutAndRefreshSession));
   }
 
   Future<void> _logoutAndRefreshSession() async {

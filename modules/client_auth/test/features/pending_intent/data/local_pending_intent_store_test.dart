@@ -95,6 +95,27 @@ void main() {
     expect(values, isEmpty);
   });
 
+  test('a saving time in the future is invalid and removed', () async {
+    await save(const PendingDestination.tab(ClientMainTab.profile));
+
+    final earlier = savedAt.subtract(const Duration(minutes: 5));
+    expect(await at(earlier, store.take), isNull);
+    expect(values, isEmpty);
+  });
+
+  test('an intent of an abandoned sign-in is kept up to 24 h (A5)', () async {
+    await save(const PendingDestination.tab(ClientMainTab.myEvents));
+
+    // Peeking again and again, as abandoned sign-ins do, keeps it.
+    final later = savedAt.add(const Duration(hours: 23));
+    expect(await at(later, store.peek), isNotNull);
+    // A later sign-in resumes it.
+    expect(
+      await at(later, store.take),
+      const PendingDestination.tab(ClientMainTab.myEvents),
+    );
+  });
+
   test('25 hours old is discarded', () async {
     await save(const PendingAction(type: 'create_event'));
 

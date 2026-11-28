@@ -69,10 +69,53 @@ void main() {
   });
 
   group('ResolvePendingIntentUseCase', () {
-    Future<PendingResolution?> resolve() async {
-      final result = await ResolvePendingIntentUseCase(store)(handlers);
+    User user({
+      UserStatus status = UserStatus.active,
+      bool uploaded = true,
+    }) => User(
+      id: 'user-1',
+      email: 'user@example.com',
+      role: UserRole.user,
+      status: status,
+      isVerified: true,
+      createdAt: DateTime.utc(2026),
+      isUserDataUploaded: uploaded,
+    );
+
+    Future<PendingResolution?> resolve([User? forUser]) async {
+      final result = await ResolvePendingIntentUseCase(store)(
+        ResolvePendingIntentParams(user: forUser ?? user(), handlers: handlers),
+      );
       return result.fold((_) => null, (resolution) => resolution);
     }
+
+    for (final status in [
+      UserStatus.suspended,
+      UserStatus.banned,
+      UserStatus.deletionRequested,
+    ]) {
+      test(
+        'a $status user resumes nothing and the intent is dropped',
+        () async {
+          when(() => store.clear()).thenAnswer((_) async {});
+
+          expect(
+            await resolve(user(status: status)),
+            const NoPendingResolution(),
+          );
+
+          verify(() => store.clear()).called(1);
+          verifyNever(() => store.take());
+        },
+      );
+    }
+
+    test('a user without profile data keeps the intent', () async {
+      expect(await resolve(user(uploaded: false)), const NoPendingResolution());
+
+      verifyNever(() => store.take());
+      verifyNever(() => store.clear());
+    });
 
     test('nothing pending resolves to nothing', () async {
       when(() => store.take()).thenAnswer((_) async => null);

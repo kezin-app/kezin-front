@@ -67,7 +67,9 @@ class LocalPendingIntentStore implements PendingIntentStore {
       final json = jsonDecode(raw);
       if (json is! Map<String, dynamic>) return null;
       final savedAt = DateTime.parse(json['saved_at'] as String);
-      if (clock.now().difference(savedAt) > lifetime) return null;
+      // A saving time in the future (the clock moved back) is invalid.
+      final age = clock.now().difference(savedAt);
+      if (age.isNegative || age > lifetime) return null;
       return switch (json['kind']) {
         'tab' => PendingDestination.tab(
           ClientMainTab.values.byName(json['tab'] as String),

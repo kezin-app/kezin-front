@@ -7,7 +7,9 @@ class PendingActionHandler {
   const PendingActionHandler({required this.label, required this.run});
 
   /// The localized name of the action for the prompt "Continue with
-  /// <label>?".
+  /// <label>?". It must be a bare noun phrase that reads in that sentence in
+  /// ru, kk and en (e.g. "joining the event"): no capital letter, no end
+  /// punctuation, no verb of its own.
   final String Function(BuildContext context) label;
 
   /// Runs the action; a thrown error is reported to the user.

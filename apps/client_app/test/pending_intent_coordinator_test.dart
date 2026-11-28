@@ -53,7 +53,12 @@ void main() {
   late UserState userState;
 
   setUpAll(() {
-    registerFallbackValue(PendingActionRegistry());
+    registerFallbackValue(
+      ResolvePendingIntentParams(
+        user: _user(),
+        handlers: PendingActionRegistry(),
+      ),
+    );
     registerFallbackValue(const NoParams());
     registerFallbackValue(const UserEvent.refreshUser());
   });
@@ -166,25 +171,72 @@ void main() {
       },
     );
 
-    for (final user in [
-      _user(status: UserStatus.suspended),
-      _user(status: UserStatus.banned),
-      _user(status: UserStatus.deletionRequested),
-      _user(uploaded: false),
-    ]) {
-      test(
-        '${user.status} (uploaded: ${user.isUserDataUploaded}) drops it',
-        () async {
-          userState = _stateOf(user);
+    test('a user the use case refuses leaves no stale tab request', () async {
+      tabs.request(ClientMainTab.profile);
+      resolveTo(const NoPendingResolution());
 
-          await coordinator.onAuthenticated();
+      await coordinator.onAuthenticated();
 
-          verifyNever(() => resolve(any()));
-          verify(() => clear(any())).called(1);
-          expect(tabs.requested.value, isNull);
-        },
+      expect(tabs.requested.value, isNull);
+    });
+  });
+
+  test('two authenticated events resolve once', () async {
+    final gate = Completer<Either<Failure, PendingResolution>>();
+    when(() => resolve(any())).thenAnswer((_) => gate.future);
+
+    final first = coordinator.onAuthenticated();
+    await coordinator.onAuthenticated();
+    gate.complete(const Right(NoPendingResolution()));
+    await first;
+
+    verify(() => resolve(any())).called(1);
+  });
+
+  group('profile destination errors', () {
+    test('a throwing opener is reported and the Feed stays', () async {
+      final errors = <Object>[];
+      coordinator = PendingIntentCoordinator(
+        userBloc: userBloc,
+        resolveUseCase: resolve,
+        clearUseCase: clear,
+        handlers: handlers,
+        routes: routes,
+        tabSelection: tabs,
+        context: () => null,
+        onError: (error, _) => errors.add(error),
       );
-    }
+      routes.register<ProfileRouteContract>((_) => throw StateError('boom'));
+      resolveTo(
+        const OpenPendingDestination(PendingDestination.profile('user-9')),
+      );
+
+      await coordinator.onAuthenticated();
+
+      expect(errors, hasLength(1));
+      expect(tabs.requested.value, isNull);
+    });
+
+    test('a missing opener does nothing and reports nothing', () async {
+      final errors = <Object>[];
+      coordinator = PendingIntentCoordinator(
+        userBloc: userBloc,
+        resolveUseCase: resolve,
+        clearUseCase: clear,
+        handlers: handlers,
+        routes: routes,
+        tabSelection: tabs,
+        context: () => null,
+        onError: (error, _) => errors.add(error),
+      );
+      resolveTo(
+        const OpenPendingDestination(PendingDestination.profile('user-9')),
+      );
+
+      await coordinator.onAuthenticated();
+
+      expect(errors, isEmpty);
+    });
   });
 
   group('actions', () {
@@ -272,8 +324,12 @@ void main() {
     });
   });
 
-  test('clear forgets the pending intent', () async {
+  test('clear forgets the pending intent and a waiting tab', () async {
+    tabs.request(ClientMainTab.profile);
+
     await coordinator.clear();
+
+    expect(tabs.requested.value, isNull);
 
     verify(() => clear(any())).called(1);
   });

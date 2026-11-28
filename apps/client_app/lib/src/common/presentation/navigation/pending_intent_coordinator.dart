@@ -21,8 +21,10 @@ import 'package:shared/shared.dart';
 ///   runs only on Confirm; Cancel or dismissing drops it. A handler that
 ///   throws shows an error Snackbar. The intent is removed when taken, so
 ///   nothing runs twice.
-/// - A user who is not active (restricted, deletion) resumes nothing and
-///   the intent is dropped.
+/// - Whether the user may resume anything is decided by
+///   [ResolvePendingIntentUseCase]; this class only runs the UI effects.
+/// - A second call while one is running returns at once, so the prompt is
+///   never shown twice.
 class PendingIntentCoordinator {
   PendingIntentCoordinator({
     required this.userBloc,
@@ -32,7 +34,13 @@ class PendingIntentCoordinator {
     required this.routes,
     required this.tabSelection,
     required this.context,
+    this.onError,
   });
+
+  /// Told about errors that are swallowed (a throwing route opener).
+  final void Function(Object error, StackTrace stackTrace)? onError;
+
+  bool _running = false;
 
   final UserBloc userBloc;
   final PendingActionRegistry handlers;
@@ -48,6 +56,16 @@ class PendingIntentCoordinator {
   /// The user signed in or registered: waits for the loaded user and
   /// resumes the pending intent, if any.
   Future<void> onAuthenticated() async {
+    if (_running) return;
+    _running = true;
+    try {
+      await _resume();
+    } finally {
+      _running = false;
+    }
+  }
+
+  Future<void> _resume() async {
     final User? user;
     try {
       user = await settledUser(userBloc, refresh: true);
@@ -56,16 +74,15 @@ class PendingIntentCoordinator {
     }
     // The user did not load: the intent stays for the next sign-in.
     if (user == null) return;
-    if (user.status != UserStatus.active || !user.isUserDataUploaded) {
-      await clear();
-      return;
-    }
 
-    final result = await resolveUseCase(handlers);
+    final result = await resolveUseCase(
+      ResolvePendingIntentParams(user: user, handlers: handlers),
+    );
     final resolution = result.fold((_) => null, (resolution) => resolution);
     switch (resolution) {
       case null || NoPendingResolution():
-        return;
+        // Nothing to resume: no stale tab request stays behind.
+        tabSelection.take();
       case OpenPendingDestination(:final destination):
         _open(destination);
       case ConfirmPendingAction(:final action):
@@ -75,6 +92,7 @@ class PendingIntentCoordinator {
 
   /// Forgets the pending intent (sign-out, another account signing in).
   Future<void> clear() async {
+    tabSelection.take();
     await clearUseCase(const NoParams());
   }
 
@@ -85,7 +103,13 @@ class PendingIntentCoordinator {
       case PendingProfileDestination(:final userId):
         final contract = ProfileRouteContract(userId);
         // Without an opener (Story 102.2) the shell stays where it is.
-        if (routes.canOpen(contract)) routes.open(contract);
+        if (!routes.canOpen(contract)) return;
+        try {
+          routes.open(contract);
+        } on Object catch (error, stackTrace) {
+          // The shell stays where it is.
+          onError?.call(error, stackTrace);
+        }
     }
   }
 

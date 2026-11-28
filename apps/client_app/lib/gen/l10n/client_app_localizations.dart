@@ -434,25 +434,25 @@ abstract class ClientAppLocalizations {
   /// **'Appeals will be available soon'**
   String get appealComingSoon;
 
-  /// No description provided for @pendingActionTitle.
+  /// Title of the prompt that offers the action a guest started before signing in; the action is a bare noun phrase from the action handler.
   ///
   /// In en, this message translates to:
   /// **'Continue with {action}?'**
   String pendingActionTitle(String action);
 
-  /// No description provided for @pendingActionConfirm.
+  /// Button that runs the offered action after sign-in.
   ///
   /// In en, this message translates to:
   /// **'Continue'**
   String get pendingActionConfirm;
 
-  /// No description provided for @pendingActionCancel.
+  /// Button that drops the offered action after sign-in.
   ///
   /// In en, this message translates to:
   /// **'Cancel'**
   String get pendingActionCancel;
 
-  /// No description provided for @pendingActionFailed.
+  /// Snackbar shown when the confirmed action failed.
   ///
   /// In en, this message translates to:
   /// **'Could not complete the action. Try again.'**
