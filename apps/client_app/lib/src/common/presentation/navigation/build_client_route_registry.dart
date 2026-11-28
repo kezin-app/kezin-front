@@ -19,17 +19,33 @@ import 'package:shared/shared.dart';
 /// the guest shell and closes the sign-in flow ([accountDeletionRequest],
 /// Story 101.6, D4). The appeal is opened by [openAppeal], which Epic 111
 /// replaces (D5). Without either argument its contract has no opener.
+///
+/// A [SignInRouteContract] with a pending intent stores it through
+/// [savePendingIntent] before the flow opens, whether or not the save
+/// succeeds (Story 101.7, D3).
 ClientRouteRegistry buildClientRouteRegistry(
   SignInRequest signInRequest,
   RegistrationRequest registrationRequest, {
   required Future<bool?> Function() openPhoneVerification,
   AccountDeletionRequest? accountDeletionRequest,
   void Function(AppealRouteContract contract)? openAppeal,
+  Future<void> Function(PendingIntent intent)? savePendingIntent,
 }) {
   final registry = ClientRouteRegistry()
-    ..register<SignInRouteContract>((_) {
-      signInRequest.request();
+    ..register<SignInRouteContract>((contract) {
       registrationRequest.clear();
+      final pending = contract.pending;
+      if (pending == null || savePendingIntent == null) {
+        signInRequest.request();
+        return;
+      }
+      Future<void> saved;
+      try {
+        saved = savePendingIntent(pending);
+      } on Object {
+        saved = Future<void>.value();
+      }
+      unawaited(saved.onError((_, _) {}).whenComplete(signInRequest.request));
     })
     ..register<RegistrationRouteContract>((_) {
       registrationRequest.request();

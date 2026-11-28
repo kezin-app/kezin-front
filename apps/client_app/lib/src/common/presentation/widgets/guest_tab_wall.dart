@@ -11,15 +11,19 @@ import 'package:shared/shared.dart';
 ///
 /// «Зарегистрироваться» and «Уже есть аккаунт? Войти» both open the sign-in
 /// flow over the shell (AC22) through `SignInRouteContract`; the contract
-/// carries the mode until Stories 101.2 / 101.3 split the flows.
+/// carries the mode until Stories 101.2 / 101.3 split the flows, and the
+/// tab to resume after sign-in (BRQ-01 S2, R4; Story 101.7, D3).
 class GuestTabWall extends StatefulWidget {
   const GuestTabWall({
+    required this.tab,
     required this.title,
     required this.description,
     required this.benefits,
     super.key,
   });
 
+  /// The tab this wall stands in for: resumed after sign-in (Story 101.7).
+  final ClientMainTab tab;
   final String title;
   final String description;
   final List<String> benefits;
@@ -67,12 +71,13 @@ class _GuestTabWallState extends State<GuestTabWall> {
                   description: widget.description,
                   benefits: widget.benefits,
                   registerLabel: l10n.registrationWallRegister,
-                  onRegister: () => context.openClientRoute(
-                    const SignInRouteContract(mode: SignInMode.register),
+                  onRegister: () => context.openSignInFor(
+                    PendingDestination.tab(widget.tab),
+                    mode: SignInMode.register,
                   ),
                   signInLabel: l10n.registrationWallSignIn,
                   onSignIn: () =>
-                      context.openClientRoute(const SignInRouteContract()),
+                      context.openSignInFor(PendingDestination.tab(widget.tab)),
                 ),
               ),
             ),

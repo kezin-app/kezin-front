@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared/src/navigation/client_route_contract.dart';
+import 'package:shared/src/navigation/pending_intent.dart';
 
 /// Opens the screen behind a [ClientRouteContract] of type [T].
 typedef ClientRouteOpener<T extends ClientRouteContract> = void Function(
@@ -41,4 +42,13 @@ extension ClientRouteContextX on BuildContext {
   /// Opens [contract] through the [ClientRouteRegistry] provided above.
   void openClientRoute(ClientRouteContract contract) =>
       RepositoryProvider.of<ClientRouteRegistry>(this).open(contract);
+}
+
+extension SignInContextX on BuildContext {
+  /// Opens sign-in and resumes [intent] afterwards: the app stores it
+  /// (replacing an older one) before the flow opens (BRQ-01 R4, S2).
+  void openSignInFor(
+    PendingIntent intent, {
+    SignInMode mode = SignInMode.signIn,
+  }) => openClientRoute(SignInRouteContract(mode: mode, pending: intent));
 }

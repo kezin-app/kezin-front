@@ -24,6 +24,7 @@ class NotificationsTabScreen extends StatelessWidget {
     return MainTabTickerMode(
       child: guest
           ? GuestTabWall(
+              tab: ClientMainTab.notifications,
               title: l10n.notificationsWallTitle,
               description: l10n.notificationsWallDescription,
               benefits: [

@@ -433,6 +433,30 @@ abstract class ClientAppLocalizations {
   /// In en, this message translates to:
   /// **'Appeals will be available soon'**
   String get appealComingSoon;
+
+  /// No description provided for @pendingActionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with {action}?'**
+  String pendingActionTitle(String action);
+
+  /// No description provided for @pendingActionConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get pendingActionConfirm;
+
+  /// No description provided for @pendingActionCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get pendingActionCancel;
+
+  /// No description provided for @pendingActionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not complete the action. Try again.'**
+  String get pendingActionFailed;
 }
 
 class _ClientAppLocalizationsDelegate

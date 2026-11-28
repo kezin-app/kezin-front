@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
 import 'package:client_app/src/common/presentation/observers/bottom_nav_visibility_observer.dart';
 import 'package:client_app/src/common/presentation/widgets/client_main_navigation_bar.dart';
@@ -51,25 +52,28 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
           },
           child: _FeedOnRegistration(
             tabsRouter: tabsRouter,
-            child: Scaffold(
-              extendBody: true,
-              body: child,
-              bottomNavigationBar: ValueListenableBuilder<bool>(
-                valueListenable: _bottomNavVisible,
-                builder: (context, visible, child) => visible
-                    ? ClientMainNavigationBar(
-                        selectedTab:
-                            ClientMainTab.values[tabsRouter.activeIndex],
-                        onTabSelected: (tab) {
-                          if (tab.index == tabsRouter.activeIndex) {
-                            _reselection.reselect();
-                          } else {
-                            tabsRouter.setActiveIndex(tab.index);
-                          }
-                        },
-                        onCreate: () => _onCreate(context),
-                      )
-                    : const SizedBox.shrink(),
+            child: _PendingTabOnSignIn(
+              tabsRouter: tabsRouter,
+              child: Scaffold(
+                extendBody: true,
+                body: child,
+                bottomNavigationBar: ValueListenableBuilder<bool>(
+                  valueListenable: _bottomNavVisible,
+                  builder: (context, visible, child) => visible
+                      ? ClientMainNavigationBar(
+                          selectedTab:
+                              ClientMainTab.values[tabsRouter.activeIndex],
+                          onTabSelected: (tab) {
+                            if (tab.index == tabsRouter.activeIndex) {
+                              _reselection.reselect();
+                            } else {
+                              tabsRouter.setActiveIndex(tab.index);
+                            }
+                          },
+                          onCreate: () => _onCreate(context),
+                        )
+                      : const SizedBox.shrink(),
+                ),
               ),
             ),
           ),
@@ -81,7 +85,9 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
   void _onCreate(BuildContext context) {
     final guest = context.read<UserBloc>().state.user == null;
     if (guest) {
-      context.openClientRoute(const SignInRouteContract());
+      context.openSignInFor(
+        const PendingAction(type: PendingAction.createEventType),
+      );
     }
     // A user's ⊕ opens event creation once it exists (Epic 105).
   }
@@ -126,6 +132,47 @@ class _FeedOnRegistrationState extends State<_FeedOnRegistration> {
 
   void _openFeed() =>
       widget.tabsRouter.setActiveIndex(ClientMainTab.feed.index);
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}
+
+/// Selects the tab a resumed pending destination asks for (BRQ-01 S2, S11;
+/// Story 101.7, D4), also when the request arrived before the shell was
+/// built. It runs after [_FeedOnRegistration], so a registration still ends
+/// on the destination.
+class _PendingTabOnSignIn extends StatefulWidget {
+  const _PendingTabOnSignIn({required this.tabsRouter, required this.child});
+
+  final TabsRouter tabsRouter;
+  final Widget child;
+
+  @override
+  State<_PendingTabOnSignIn> createState() => _PendingTabOnSignInState();
+}
+
+class _PendingTabOnSignInState extends State<_PendingTabOnSignIn> {
+  late final PendingTabSelection _selection = context
+      .read<PendingTabSelection>();
+
+  @override
+  void initState() {
+    super.initState();
+    _selection.requested.addListener(_selectTab);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _selectTab());
+  }
+
+  @override
+  void dispose() {
+    _selection.requested.removeListener(_selectTab);
+    super.dispose();
+  }
+
+  void _selectTab() {
+    if (!mounted) return;
+    final tab = _selection.take();
+    if (tab != null) widget.tabsRouter.setActiveIndex(tab.index);
+  }
 
   @override
   Widget build(BuildContext context) => widget.child;

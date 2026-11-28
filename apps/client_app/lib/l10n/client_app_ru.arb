@@ -85,5 +85,9 @@
   "sessionRevokedTitle": "Вы вышли из аккаунта",
   "sessionRevokedDescription": "Войдите снова, чтобы продолжить.",
   "sessionRevokedOk": "Понятно",
-  "appealComingSoon": "Обжалование скоро появится"
+  "appealComingSoon": "Обжалование скоро появится",
+  "pendingActionTitle": "Продолжить: {action}?",
+  "pendingActionConfirm": "Продолжить",
+  "pendingActionCancel": "Отмена",
+  "pendingActionFailed": "Не удалось выполнить действие. Попробуйте ещё раз."
 }

@@ -85,5 +85,9 @@
   "sessionRevokedTitle": "Сіз аккаунттан шықтыңыз",
   "sessionRevokedDescription": "Жалғастыру үшін қайта кіріңіз.",
   "sessionRevokedOk": "Түсінікті",
-  "appealComingSoon": "Шағымдану жақын арада қолжетімді болады"
+  "appealComingSoon": "Шағымдану жақын арада қолжетімді болады",
+  "pendingActionTitle": "Жалғастыру: {action}?",
+  "pendingActionConfirm": "Жалғастыру",
+  "pendingActionCancel": "Бас тарту",
+  "pendingActionFailed": "Әрекетті орындау мүмкін болмады. Қайталап көріңіз."
 }

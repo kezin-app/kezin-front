@@ -23,6 +23,7 @@ class MyEventsTabScreen extends StatelessWidget {
     return MainTabTickerMode(
       child: guest
           ? GuestTabWall(
+              tab: ClientMainTab.myEvents,
               title: l10n.myEventsWallTitle,
               description: l10n.myEventsWallDescription,
               benefits: [

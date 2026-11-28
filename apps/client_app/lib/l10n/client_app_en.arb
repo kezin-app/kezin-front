@@ -85,5 +85,16 @@
   "sessionRevokedTitle": "You were signed out",
   "sessionRevokedDescription": "Sign in again to continue.",
   "sessionRevokedOk": "OK",
-  "appealComingSoon": "Appeals will be available soon"
+  "appealComingSoon": "Appeals will be available soon",
+  "pendingActionTitle": "Continue with {action}?",
+  "@pendingActionTitle": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "pendingActionConfirm": "Continue",
+  "pendingActionCancel": "Cancel",
+  "pendingActionFailed": "Could not complete the action. Try again."
 }

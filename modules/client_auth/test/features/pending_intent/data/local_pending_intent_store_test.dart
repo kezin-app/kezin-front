@@ -1,0 +1,131 @@
+import 'package:client_auth/src/features/pending_intent/data/storage/local_pending_intent_store.dart';
+import 'package:clock/clock.dart';
+import 'package:core/core.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:shared/shared.dart';
+
+class _MockLocalStorage extends Mock implements LocalStorage {}
+
+void main() {
+  late _MockLocalStorage storage;
+  late Map<String, String> values;
+  late LocalPendingIntentStore store;
+  final savedAt = DateTime.utc(2026, 11, 28, 10);
+
+  setUp(() {
+    storage = _MockLocalStorage();
+    values = {};
+    when(
+      () => storage.write(
+        key: any(named: 'key'),
+        value: any(named: 'value'),
+      ),
+    ).thenAnswer((invocation) async {
+      values[invocation.namedArguments[#key] as String] =
+          invocation.namedArguments[#value] as String;
+    });
+    when(() => storage.read(key: any(named: 'key'))).thenAnswer(
+      (invocation) async => values[invocation.namedArguments[#key] as String],
+    );
+    when(() => storage.delete(key: any(named: 'key'))).thenAnswer(
+      (invocation) async =>
+          values.remove(invocation.namedArguments[#key] as String),
+    );
+    store = LocalPendingIntentStore(storage);
+  });
+
+  Future<T> at<T>(DateTime time, Future<T> Function() body) =>
+      withClock(Clock.fixed(time), body);
+
+  Future<void> save(PendingIntent intent) =>
+      at(savedAt, () => store.save(intent));
+
+  const intents = <PendingIntent>[
+    PendingDestination.tab(ClientMainTab.notifications),
+    PendingDestination.profile('user-9'),
+    PendingAction(type: 'join_event', eventId: 'event-1'),
+    PendingAction(type: 'create_event'),
+  ];
+
+  for (final intent in intents) {
+    test('$intent survives a save and a take', () async {
+      await save(intent);
+
+      expect(await at(savedAt, store.take), intent);
+    });
+  }
+
+  test('take removes the intent, peek keeps it', () async {
+    await save(const PendingDestination.tab(ClientMainTab.myEvents));
+
+    expect(await at(savedAt, store.peek), isNotNull);
+    expect(await at(savedAt, store.peek), isNotNull);
+    expect(await at(savedAt, store.take), isNotNull);
+    expect(await at(savedAt, store.take), isNull);
+    expect(values, isEmpty);
+  });
+
+  test('a new intent replaces the old one (R4)', () async {
+    await save(const PendingDestination.tab(ClientMainTab.myEvents));
+    await save(const PendingAction(type: 'create_event'));
+
+    expect(
+      await at(savedAt, store.take),
+      const PendingAction(type: 'create_event'),
+    );
+    expect(await at(savedAt, store.take), isNull);
+  });
+
+  test('exactly 24 hours old is still valid', () async {
+    await save(const PendingDestination.tab(ClientMainTab.profile));
+
+    expect(
+      await at(savedAt.add(const Duration(hours: 24)), store.take),
+      const PendingDestination.tab(ClientMainTab.profile),
+    );
+  });
+
+  test('older than 24 hours is discarded on read (A5)', () async {
+    await save(const PendingDestination.tab(ClientMainTab.profile));
+
+    final late = savedAt.add(const Duration(hours: 24, seconds: 1));
+    expect(await at(late, store.peek), isNull);
+    // The expired value was removed by the read.
+    expect(values, isEmpty);
+  });
+
+  test('25 hours old is discarded', () async {
+    await save(const PendingAction(type: 'create_event'));
+
+    expect(
+      await at(savedAt.add(const Duration(hours: 25)), store.take),
+      isNull,
+    );
+  });
+
+  for (final raw in [
+    'not json',
+    '[]',
+    '{}',
+    '{"kind":"tab","tab":"nowhere","saved_at":"2026-11-28T10:00:00Z"}',
+    '{"kind":"tab","tab":"feed","saved_at":"yesterday"}',
+    '{"kind":"other","saved_at":"2026-11-28T10:00:00Z"}',
+    '{"kind":"action","saved_at":"2026-11-28T10:00:00Z"}',
+  ]) {
+    test('unreadable $raw reads as empty and is removed (corrupt)', () async {
+      values[LocalPendingIntentStore.key] = raw;
+
+      expect(await at(savedAt, store.take), isNull);
+      expect(values, isEmpty);
+    });
+  }
+
+  test('clear removes the intent', () async {
+    await save(const PendingDestination.tab(ClientMainTab.profile));
+
+    await store.clear();
+
+    expect(await at(savedAt, store.peek), isNull);
+  });
+}
