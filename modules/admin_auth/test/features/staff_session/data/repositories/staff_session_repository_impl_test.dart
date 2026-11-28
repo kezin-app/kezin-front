@@ -7,6 +7,7 @@ import 'package:admin_auth/src/features/staff_session/data/datasources/staff_ses
 import 'package:admin_auth/src/features/staff_session/data/repositories/staff_session_repository_impl.dart';
 import 'package:admin_auth/src/features/staff_session/domain/failures/staff_refresh_token_invalid_failure.dart';
 import 'package:admin_auth/src/features/staff_session/domain/failures/staff_session_ended_failure.dart';
+import 'package:admin_auth/src/features/staff_session/domain/failures/staff_session_superseded_failure.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -118,8 +119,22 @@ void main() {
       repository.endSession(StaffSessionEndReason.idle);
       response.complete(sessionResponse(accessToken: 'access-2'));
 
-      expect(failureOf(await refresh), isA<StaffSessionEndedFailure>());
+      expect(failureOf(await refresh), isA<StaffSessionSupersededFailure>());
       expect(tokenStore.token, isNull);
+    });
+
+    test('a sign-out during a refresh leaves no end reason', () async {
+      store.open(accessToken: 'access-1', staff: admin);
+      final response = Completer<api.AuthStaffSessionResponse>();
+      when(dataSource.refresh).thenAnswer((_) => response.future);
+      when(dataSource.signOut).thenAnswer((_) async {});
+
+      final refresh = repository.refresh();
+      await repository.signOut();
+      response.complete(sessionResponse(accessToken: 'access-2'));
+
+      expect(failureOf(await refresh), isA<StaffSessionSupersededFailure>());
+      expect(repository.lastEndReason, isNull);
     });
   });
 

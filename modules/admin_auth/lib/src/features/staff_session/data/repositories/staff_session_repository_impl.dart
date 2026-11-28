@@ -8,6 +8,7 @@ import 'package:admin_auth/src/common/domain/entities/staff_session_end_reason.d
 import 'package:admin_auth/src/features/staff_session/data/datasources/staff_session_remote_data_source.dart';
 import 'package:admin_auth/src/features/staff_session/domain/failures/staff_refresh_token_invalid_failure.dart';
 import 'package:admin_auth/src/features/staff_session/domain/failures/staff_session_ended_failure.dart';
+import 'package:admin_auth/src/features/staff_session/domain/failures/staff_session_superseded_failure.dart';
 import 'package:admin_auth/src/features/staff_session/domain/repositories/staff_session_repository.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
@@ -32,6 +33,9 @@ class StaffSessionRepositoryImpl implements StaffSessionRepository {
   String? get accessToken => _sessionStore.accessToken;
 
   @override
+  bool isTokenOfOpenSession(String? token) => _sessionStore.ownsToken(token);
+
+  @override
   StaffSessionEndReason? get lastEndReason => _sessionStore.endReason;
 
   @override
@@ -52,12 +56,7 @@ class StaffSessionRepositoryImpl implements StaffSessionRepository {
     try {
       final session = await _remoteDataSource.refresh();
       if (generation != _generation) {
-        return Left(
-          StaffSessionEndedFailure(
-            source: source,
-            reason: lastEndReason ?? StaffSessionEndReason.revoked,
-          ),
-        );
+        return Left(StaffSessionSupersededFailure(source: source));
       }
       final staff = session.staff.toEntity();
       _sessionStore.open(accessToken: session.accessToken, staff: staff);

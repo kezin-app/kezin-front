@@ -5,6 +5,7 @@ import 'package:admin_auth/src/common/domain/entities/staff_session_end_reason.d
 import 'package:admin_auth/src/features/staff_session/domain/analytics/staff_session_events.dart';
 import 'package:admin_auth/src/features/staff_session/domain/failures/staff_refresh_token_invalid_failure.dart';
 import 'package:admin_auth/src/features/staff_session/domain/failures/staff_session_ended_failure.dart';
+import 'package:admin_auth/src/features/staff_session/domain/failures/staff_session_superseded_failure.dart';
 import 'package:admin_auth/src/features/staff_session/domain/repositories/staff_session_repository.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
@@ -16,7 +17,7 @@ import 'package:injectable/injectable.dart';
 ///
 /// Right(null): nobody is signed in (no valid refresh cookie).
 /// Left(StaffSessionEndedFailure): the server ended the session.
-/// Left(other): the session could not be checked (transport); retry.
+/// Left(other): the session could not be verified (transport); retry.
 @lazySingleton
 class RestoreStaffSessionUseCase extends UseCase<StaffMember?, NoParams> {
   RestoreStaffSessionUseCase(this._repository);
@@ -49,7 +50,10 @@ class RestoreStaffSessionUseCase extends UseCase<StaffMember?, NoParams> {
     if (_repository.accessToken == null) {
       final refreshed = await _repository.refresh();
       final failure = refreshed.fold((failure) => failure, (_) => null);
-      if (failure is StaffRefreshTokenInvalidFailure) return const Right(null);
+      if (failure is StaffRefreshTokenInvalidFailure ||
+          failure is StaffSessionSupersededFailure) {
+        return const Right(null);
+      }
       // Nothing is open yet; this keeps the reason for the sign-in screen.
       if (failure is StaffSessionEndedFailure) {
         _repository.endSession(failure.reason);

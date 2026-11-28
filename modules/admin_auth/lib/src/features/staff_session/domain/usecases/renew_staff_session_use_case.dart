@@ -27,7 +27,9 @@ class RenewStaffSessionParams {
 /// again. Right(false): let it fail; the session may have ended.
 ///
 /// - no open session: false (signed out or ended meanwhile);
-/// - the session already holds another token: true (renewed meanwhile);
+/// - the session already holds another token: true when the failed request
+///   carried an earlier token of this session (renewed meanwhile), false
+///   when it came from another session;
 /// - `SESSION_IDLE_EXPIRED` / `SESSION_REVOKED`: end the session, false;
 /// - otherwise (`TOKEN_EXPIRED`, `INVALID_TOKEN`, …): one refresh, shared
 ///   by concurrent calls; a refused refresh ends the session (idle, or
@@ -57,7 +59,13 @@ class RenewStaffSessionUseCase extends UseCase<bool, RenewStaffSessionParams> {
   Future<String> _renew(RenewStaffSessionParams params) async {
     final current = _repository.accessToken;
     if (current == null) return 'no_session';
-    if (current != params.sentToken) return 'renewed_meanwhile';
+    if (current != params.sentToken) {
+      // A token of an earlier or another session must not be retried with
+      // the current session's credentials.
+      return _repository.isTokenOfOpenSession(params.sentToken)
+          ? 'renewed_meanwhile'
+          : 'other_session';
+    }
 
     switch (params.errorCode) {
       case 'SESSION_IDLE_EXPIRED':

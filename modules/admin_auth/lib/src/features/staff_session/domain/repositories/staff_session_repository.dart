@@ -8,6 +8,10 @@ abstract class StaffSessionRepository {
   /// The access token of the open session, or null when none is open.
   String? get accessToken;
 
+  /// Whether [token] was issued to the open session (it may since have been
+  /// renewed); false for a token of an ended or another session.
+  bool isTokenOfOpenSession(String? token);
+
   /// Why the server ended the last session, until a session opens again or
   /// the staff member signs out.
   StaffSessionEndReason? get lastEndReason;

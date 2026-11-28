@@ -15,6 +15,7 @@ class StaffSessionStore {
   final StaffAccessTokenStore _tokenStore;
   final StreamController<StaffMember?> _changes =
       StreamController<StaffMember?>.broadcast(sync: true);
+  final Set<String> _sessionTokens = <String>{};
   StaffMember? _staff;
   StaffSessionEndReason? _endReason;
 
@@ -30,8 +31,14 @@ class StaffSessionStore {
   /// Emits [staff] after every change.
   Stream<StaffMember?> get changes => _changes.stream;
 
+  /// Whether [token] was issued to the open session (any of its renewals),
+  /// not to an earlier or a later one.
+  bool ownsToken(String? token) =>
+      token != null && _sessionTokens.contains(token);
+
   void open({required String accessToken, required StaffMember staff}) {
     _tokenStore.save(accessToken);
+    _sessionTokens.add(accessToken);
     _endReason = null;
     updateStaff(staff);
   }
@@ -47,6 +54,7 @@ class StaffSessionStore {
   /// for a sign-out).
   void clear({StaffSessionEndReason? endReason}) {
     _tokenStore.clear();
+    _sessionTokens.clear();
     _endReason = endReason;
     if (_staff == null) return;
     _staff = null;

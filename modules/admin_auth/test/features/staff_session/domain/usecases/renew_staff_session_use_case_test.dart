@@ -46,8 +46,17 @@ void main() {
     });
 
     test('a token renewed meanwhile: retry without a refresh', () async {
+      when(() => repository.isTokenOfOpenSession('access-0')).thenReturn(true);
       expect(await renew('TOKEN_EXPIRED', sentToken: 'access-0'), isTrue);
       verifyNever(repository.refresh);
+    });
+
+    test('a token of another session is not retried', () async {
+      when(() => repository.isTokenOfOpenSession('access-0')).thenReturn(false);
+
+      expect(await renew('TOKEN_EXPIRED', sentToken: 'access-0'), isFalse);
+      verifyNever(repository.refresh);
+      verifyNever(() => repository.endSession(any()));
     });
 
     test('SESSION_IDLE_EXPIRED ends the session as idle', () async {
