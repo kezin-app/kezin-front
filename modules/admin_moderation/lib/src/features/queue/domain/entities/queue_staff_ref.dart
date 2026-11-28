@@ -1,0 +1,12 @@
+import 'package:equatable/equatable.dart';
+
+/// The staff member a queue item is assigned to.
+final class QueueStaffRef extends Equatable {
+  const QueueStaffRef({required this.userId, required this.displayName});
+
+  final String userId;
+  final String displayName;
+
+  @override
+  List<Object?> get props => [userId, displayName];
+}

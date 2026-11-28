@@ -1,0 +1,197 @@
+import 'package:design_system/design_system.dart';
+import 'package:design_system/ui_desktop.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/ui_desktop.dart';
+
+import '../../../../../design_system/test/support/package_assets.dart';
+import '../../../support/product_harness.dart';
+
+const _labels = KezinQueueTableLabels(
+  tableLabel: 'Moderation queue',
+  caseColumn: 'Case',
+  kindColumn: 'Kind',
+  targetColumn: 'Target',
+  categoryColumn: 'Category',
+  severityColumn: 'Severity',
+  statusColumn: 'Status',
+  reportsColumn: 'Reports',
+  assigneeColumn: 'Assignee',
+  legalDeadlineColumn: 'Legal deadline',
+  targetDeadlineColumn: 'Target deadline',
+  emptyValue: '-',
+);
+
+KezinQueueRow _row(
+  String id, {
+  bool overdue = false,
+  bool alerted = false,
+  bool withTarget = true,
+}) => KezinQueueRow(
+  id: id,
+  itemKindLabel: 'Case',
+  caseNumberLabel: 'C-$id',
+  caseKindLabel: 'Report',
+  targetTypeLabel: 'Event',
+  title: 'Title $id',
+  categoryLabel: 'Spam',
+  severityLabel: 'S2',
+  statusLabel: 'Received',
+  reportsCount: 3,
+  assigneeLabel: 'Unassigned',
+  isOverdue: overdue,
+  legalDeadline: KezinQueueDeadline(
+    relativeLabel: overdue ? '2 days overdue' : 'in 4 days',
+    absoluteLabel: '1 Dec, 10:00',
+    tone: overdue
+        ? KezinDeadlineTone.overdue
+        : alerted
+        ? KezinDeadlineTone.alerted
+        : KezinDeadlineTone.normal,
+    markerLabel: overdue
+        ? 'Overdue'
+        : alerted
+        ? '80 % used'
+        : null,
+  ),
+  targetDeadline: withTarget
+      ? const KezinQueueDeadline(
+          relativeLabel: 'in 1 day',
+          absoluteLabel: '28 Nov, 18:00',
+        )
+      : null,
+);
+
+Future<void> _pump(
+  WidgetTester tester,
+  List<KezinQueueRow> rows, {
+  ValueChanged<KezinQueueRow>? onRowTap,
+  bool loading = false,
+  KezinTableMessage? error,
+}) => pumpProduct(
+  tester,
+  SizedBox(
+    height: 700,
+    child: KezinQueueTable(
+      rows: rows,
+      labels: _labels,
+      empty: const KezinTableMessage(title: 'The queue is empty'),
+      error: error,
+      loading: loading,
+      onRowTap: onRowTap,
+    ),
+  ),
+  width: 1400,
+  locale: const Locale('en'),
+);
+
+void main() {
+  usePackageAssets();
+
+  group('KezinQueueTable', () {
+    testWidgets('shows the columns and rows in the order it is given', (
+      tester,
+    ) async {
+      await _pump(tester, [_row('1', overdue: true), _row('2'), _row('3')]);
+      for (final label in [
+        'Case',
+        'Kind',
+        'Target',
+        'Category',
+        'Severity',
+        'Status',
+        'Reports',
+        'Assignee',
+        'Legal deadline',
+        'Target deadline',
+      ]) {
+        expect(find.text(label), findsWidgets, reason: label);
+      }
+      final tops = [
+        for (final id in ['1', '2', '3'])
+          tester.getTopLeft(find.text('C-$id')).dy,
+      ];
+      expect(tops, [...tops]..sort());
+      expect(find.text('Title 1'), findsOneWidget);
+      expect(find.text('3'), findsNWidgets(3));
+    });
+
+    testWidgets('an overdue row is red and says Overdue in words', (
+      tester,
+    ) async {
+      final scheme = KezinTheme.light().colorScheme;
+      await _pump(tester, [
+        _row('1', overdue: true),
+        _row('2', alerted: true),
+        _row('3'),
+      ]);
+      expect(find.text('Overdue'), findsOneWidget);
+      expect(find.text('80 % used'), findsOneWidget);
+      expect(
+        tester.widget<Text>(find.text('C-1')).style?.color,
+        scheme.error,
+      );
+      expect(
+        tester.widget<Text>(find.text('C-2')).style?.color,
+        scheme.onSurface,
+      );
+      expect(
+        tester.widget<Text>(find.text('2 days overdue')).style?.color,
+        scheme.error,
+      );
+    });
+
+    testWidgets('a missing target deadline shows the dash', (tester) async {
+      await _pump(tester, [_row('1', withTarget: false)]);
+      expect(find.text('-'), findsOneWidget);
+    });
+
+    testWidgets('a tap and the keyboard open a row', (tester) async {
+      final opened = <String>[];
+      await _pump(
+        tester,
+        [_row('1'), _row('2')],
+        onRowTap: (r) {
+          opened.add(r.id);
+        },
+      );
+      await tester.tap(find.text('Title 2'));
+      await tester.pump();
+      expect(opened, ['2']);
+
+      Focus.of(tester.element(find.text('Title 1'))).requestFocus();
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pump();
+      expect(opened.last, '1');
+    });
+
+    testWidgets('names the table for screen readers', (tester) async {
+      final handle = tester.ensureSemantics();
+      await _pump(tester, [_row('1')]);
+      expect(find.bySemanticsLabel('Moderation queue'), findsOneWidget);
+      handle.dispose();
+    });
+
+    testWidgets('the empty and error states are the table messages', (
+      tester,
+    ) async {
+      await _pump(tester, const []);
+      expect(find.text('The queue is empty'), findsOneWidget);
+      await _pump(
+        tester,
+        const [],
+        error: const KezinTableMessage(
+          title: 'Could not load',
+          actionLabel: 'Retry',
+          onAction: _noop,
+        ),
+      );
+      expect(find.text('Could not load'), findsOneWidget);
+      expect(find.text('Retry'), findsOneWidget);
+    });
+  });
+}
+
+void _noop() {}
