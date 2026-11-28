@@ -172,4 +172,11 @@ class SharedLocalizationsRu extends SharedLocalizations {
 
   @override
   String get messageActions => 'Действия с сообщением';
+
+  @override
+  String get adminNotAvailableTitle => 'Недоступно для вашей роли';
+
+  @override
+  String get adminNotAvailableDescription =>
+      'Ваша роль не позволяет открыть этот экран или выполнить это действие. Если нужен доступ, обратитесь к суперадминистратору.';
 }
