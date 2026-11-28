@@ -37,6 +37,7 @@ class QueueBloc extends Bloc<QueueEvent, QueueState> {
     final id = ++_request;
     final nextFilter = filter ?? state.filter;
     final nextPage = page ?? state.page;
+    final previousPage = state.page;
     emit(
       state.copyWith(
         status: const StateStatus.loading(),
@@ -44,6 +45,8 @@ class QueueBloc extends Bloc<QueueEvent, QueueState> {
         page: nextPage,
         // Rows of another filter never stay under the new one.
         items: filter == null ? null : const [],
+        totalPages: filter == null ? null : 1,
+        totalItems: filter == null ? null : 0,
       ),
     );
     final result = await _getQueueUseCase(
@@ -51,7 +54,10 @@ class QueueBloc extends Bloc<QueueEvent, QueueState> {
     );
     if (id != _request || emit.isDone) return;
     result.fold(
-      (failure) => emit(state.copyWith(status: StateStatus.error(failure))),
+      // The rows on screen are still the previous page's.
+      (failure) => emit(
+        state.copyWith(status: StateStatus.error(failure), page: previousPage),
+      ),
       (loaded) => emit(
         state.copyWith(
           status: const StateStatus.success(),
