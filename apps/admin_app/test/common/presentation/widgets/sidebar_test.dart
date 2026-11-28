@@ -4,30 +4,21 @@ import 'package:admin_app/src/common/presentation/widgets/sidebar_account_menu.d
 import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/admin_navigation.dart';
 import 'package:shared/shared.dart';
 import 'package:shared/ui_desktop.dart';
 
 import '../../../../../../modules/design_system/test/support/package_assets.dart';
 
-const _destinations = [
-  KezinNavigationDestination(
-    label: 'Dashboard',
-    icon: KezinIcons.feedOutline,
-    selectedIcon: KezinIcons.feedFilled,
-  ),
-  KezinNavigationDestination(
-    label: 'Users',
-    icon: KezinIcons.person,
-    selectedIcon: KezinIcons.person,
-  ),
-];
+const _staff = AdminCurrentStaff(
+  userId: 'staff-1',
+  email: 'a@k.kz',
+  displayName: 'Aigul',
+  role: AdminStaffRole.moderator,
+);
 
-Future<void> _pump(
-  WidgetTester tester,
-  Widget child, {
-  Size size = const Size(1440, 900),
-}) async {
-  tester.view.physicalSize = size;
+Future<void> _pump(WidgetTester tester, Widget child) async {
+  tester.view.physicalSize = const Size(1440, 900);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
@@ -58,55 +49,48 @@ void main() {
   usePackageAssets();
 
   group('SidebarAccountMenu', () {
-    var logouts = 0;
-
-    SidebarAccountMenu menu({String? email, bool compact = false}) =>
-        SidebarAccountMenu(
-          compact: compact,
-          userEmail: email,
-          onLogout: () => logouts++,
-        );
+    var signOuts = 0;
 
     Widget host(SidebarAccountMenu child) => SizedBox(
       width: 264,
       child: Align(alignment: Alignment.bottomCenter, child: child),
     );
 
-    setUp(() => logouts = 0);
+    SidebarAccountMenu menu({AdminCurrentStaff? staff, bool compact = false}) =>
+        SidebarAccountMenu(
+          compact: compact,
+          staff: staff,
+          onSignOut: () => signOuts++,
+        );
 
-    testWidgets('label: e-mail, else "Account"', (tester) async {
-      await _pump(tester, host(menu(email: 'a@k.kz')));
-      expect(find.text('a@k.kz'), findsOneWidget);
-      await _pump(tester, host(menu(email: '  ')));
-      expect(find.text('Account'), findsOneWidget);
+    setUp(() => signOuts = 0);
+
+    testWidgets('label: the name, else "Account"', (tester) async {
+      await _pump(tester, host(menu(staff: _staff)));
+      expect(find.text('Aigul'), findsOneWidget);
       await _pump(tester, host(menu()));
       expect(find.text('Account'), findsOneWidget);
     });
 
     testWidgets('compact shows the icon without text', (tester) async {
-      await _pump(tester, host(menu(email: 'a@k.kz', compact: true)));
-      expect(find.text('a@k.kz'), findsNothing);
+      await _pump(tester, host(menu(staff: _staff, compact: true)));
+      expect(find.text('Aigul'), findsNothing);
       expect(find.byType(KezinNavigationItem), findsOneWidget);
     });
 
-    testWidgets('the menu is titled with the e-mail and has log out only', (
-      tester,
-    ) async {
-      await _pump(tester, host(menu(email: 'a@k.kz')));
+    testWidgets('the popover shows the identity and Sign out', (tester) async {
+      await _pump(tester, host(menu(staff: _staff)));
       await tester.tap(find.byType(KezinNavigationItem));
-      await tester.pumpAndSettle();
-      final shown = tester.widget<KezinMenu>(find.byType(KezinMenu));
-      expect(shown.title, 'a@k.kz');
-      expect(shown.items, hasLength(1));
-      final logout = shown.items.single;
-      expect(logout.label, 'Log out');
-      expect(logout.destructive, isTrue);
-      expect(logout.separated, isTrue);
-      expect(logout.icon, isNotNull);
+      await tester.pump(const Duration(milliseconds: 400));
 
-      await tester.tap(find.text('Log out'));
-      await tester.pumpAndSettle();
-      expect(logouts, 1);
+      expect(find.byType(KezinAccountMenu), findsOneWidget);
+      expect(find.textContaining('a@k.kz'), findsOneWidget);
+      expect(find.textContaining('Moderator'), findsOneWidget);
+
+      await tester.tap(find.text('Sign out'));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(signOuts, 1);
+      expect(find.byType(KezinAccountMenu), findsNothing);
     });
   });
 
@@ -114,41 +98,57 @@ void main() {
     Sidebar sidebar({
       bool? collapsed,
       ValueChanged<bool>? onCollapsedChanged,
+      AdminSectionBadges? badges,
+      ValueChanged<AdminSection>? onSelected,
     }) => Sidebar(
-      destinations: _destinations,
-      selectedIndex: 1,
-      onSelected: (_) {},
+      sections: AdminSection.forRole(AdminStaffRole.support),
+      selected: AdminSection.users,
+      badges: badges ?? AdminSectionBadges(),
+      onSectionSelected: onSelected ?? (_) {},
       collapsed: collapsed,
       onCollapsedChanged: onCollapsedChanged ?? (_) {},
-      onLogout: () {},
-      userEmail: 'a@k.kz',
+      onSignOut: () {},
+      staff: _staff,
     );
 
-    testWidgets('brand, admin sections, selected section, account row', (
+    testWidgets('brand, the role sections, selected section, account row', (
       tester,
     ) async {
-      final handle = tester.ensureSemantics();
       await _pump(tester, sidebar());
       expect(find.text('Kezin Admin'), findsOneWidget);
       final kezin = tester.widget<KezinSidebar>(find.byType(KezinSidebar));
-      expect(kezin.semanticLabel, 'Admin sections');
+      expect(kezin.destinations, hasLength(5));
       expect(kezin.selectedIndex, 1);
+      expect(kezin.landmark, isFalse);
       expect(find.byType(SidebarAccountMenu), findsOneWidget);
-      handle.dispose();
     });
 
-    testWidgets('toggle 264 ↔ 88; the footer follows compact', (
+    testWidgets('selecting an item reports its section', (tester) async {
+      final selected = <AdminSection>[];
+      await _pump(tester, sidebar(onSelected: selected.add));
+
+      await tester.tap(find.text('Places'));
+
+      expect(selected, [AdminSection.places]);
+    });
+
+    testWidgets('a badge shows while a count is provided', (tester) async {
+      final badges = AdminSectionBadges();
+      await _pump(tester, sidebar(badges: badges));
+      expect(find.byType(KezinBadge), findsNothing);
+
+      badges.setCount(AdminSection.moderation, 5);
+      await tester.pump();
+
+      expect(find.byType(KezinBadge), findsOneWidget);
+    });
+
+    testWidgets('toggle 264 and 88; the footer follows compact', (
       tester,
     ) async {
       final changes = <bool>[];
       await _pump(tester, sidebar(onCollapsedChanged: changes.add));
       expect(tester.getSize(find.byType(KezinSidebar)).width, 264);
-      expect(
-        tester
-            .widget<SidebarAccountMenu>(find.byType(SidebarAccountMenu))
-            .compact,
-        isFalse,
-      );
       await tester.tap(find.bySemanticsLabel('Collapse menu'));
       expect(changes, [true]);
       await _pump(tester, sidebar(collapsed: true));
@@ -159,7 +159,6 @@ void main() {
             .compact,
         isTrue,
       );
-      expect(find.text('a@k.kz'), findsNothing);
     });
   });
 }

@@ -1,8 +1,8 @@
 import 'package:admin_app/src/common/config/router/admin_app_navigation_paths.dart';
 import 'package:admin_app/src/common/config/router/admin_app_router.dart';
 import 'package:admin_auth/admin_auth.dart';
-import 'package:admin_users/admin_users.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared/admin_navigation.dart';
 
 void main() {
   late AdminAppRouter router;
@@ -13,9 +13,11 @@ void main() {
   final cases = <String, String>{
     '/sign-in': AdminSignInRoute.name,
     '/sign-in/password-setup?token=abc': AdminPasswordSetupRoute.name,
-    AdminAppNavigationPaths.home: AdminDashboardRoute.name,
-    AdminAppNavigationPaths.users: UsersRoute.name,
-    AdminAppNavigationPaths.user('user-1'): UserRoute.name,
+    AdminAppNavigationPaths.home: AdminHomeRoute.name,
+    AdminAppNavigationPaths.section(AdminSection.moderation):
+        AdminSectionRoute.name,
+    AdminAppNavigationPaths.section(AdminSection.incidents):
+        AdminSectionRoute.name,
   };
 
   for (final MapEntry(key: path, value: routeName) in cases.entries) {

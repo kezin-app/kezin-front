@@ -1,11 +1,9 @@
 {
   "@@locale": "en",
   "adminAppTitle": "Kezin Admin",
-  "dashboard": "Dashboard",
-  "users": "Users",
-  "logout": "Log out",
-  "logoutTitle": "Log out?",
-  "logoutMessage": "You will need to sign in again to access the admin panel.",
+  "logout": "Sign out",
+  "logoutTitle": "Sign out?",
+  "logoutMessage": "You will need to sign in again to use the admin.",
   "cancel": "Cancel",
   "devTalkerOpen": "Open Talker",
   "devTalkerDockLeft": "Move Talker control to the right",
@@ -37,5 +35,91 @@
   },
   "@desktopGateSemanticsLabel": {
     "description": "Accessible label of the desktop gate state."
+  },
+  "sectionModeration": "Moderation",
+  "sectionUsers": "Users",
+  "sectionEvents": "Events",
+  "sectionPlaces": "Places",
+  "sectionMetrics": "Metrics",
+  "sectionCompliance": "Compliance",
+  "sectionIncidents": "Incidents",
+  "roleSuperAdmin": "Super admin",
+  "roleAdmin": "Admin",
+  "roleModerator": "Moderator",
+  "roleSupport": "Support",
+  "homeEmptyTitle": "Welcome to Kezin Admin",
+  "homeEmptyDescription": "Choose a section in the sidebar.",
+  "sectionComingSoonTitle": "{section} is coming soon",
+  "sectionComingSoonDescription": "This section is not available in this version yet.",
+  "pageNotFoundTitle": "Page not found",
+  "pageNotFoundDescription": "Choose a section in the sidebar.",
+  "sidebarBadgeLabel": "New: {count}",
+  "accountMenuSemanticLabel": "Account menu",
+  "@sectionModeration": {
+    "description": "Sidebar label of the moderation section (queue and cases)."
+  },
+  "@sectionUsers": {
+    "description": "Sidebar label of the users section."
+  },
+  "@sectionEvents": {
+    "description": "Sidebar label of the events and attendance section."
+  },
+  "@sectionPlaces": {
+    "description": "Sidebar label of the place catalog section."
+  },
+  "@sectionMetrics": {
+    "description": "Sidebar label of the metrics section."
+  },
+  "@sectionCompliance": {
+    "description": "Sidebar label of the section with logs, legal documents and app configuration."
+  },
+  "@sectionIncidents": {
+    "description": "Sidebar label of the security incidents section."
+  },
+  "@roleSuperAdmin": {
+    "description": "Name of the super admin staff role (BRQ-13 R11)."
+  },
+  "@roleAdmin": {
+    "description": "Name of the admin staff role."
+  },
+  "@roleModerator": {
+    "description": "Name of the moderator staff role."
+  },
+  "@roleSupport": {
+    "description": "Name of the support staff role."
+  },
+  "@homeEmptyTitle": {
+    "description": "Title of the admin home state."
+  },
+  "@homeEmptyDescription": {
+    "description": "Description of the admin home state."
+  },
+  "@sectionComingSoonDescription": {
+    "description": "Description of a section whose module is not built yet."
+  },
+  "@pageNotFoundTitle": {
+    "description": "Title of the state for an admin address that matches no section."
+  },
+  "@pageNotFoundDescription": {
+    "description": "Description of the page-not-found state."
+  },
+  "@accountMenuSemanticLabel": {
+    "description": "Accessible name of the sidebar account row that opens the account menu."
+  },
+  "@sectionComingSoonTitle": {
+    "description": "Title of a section whose module is not built yet.",
+    "placeholders": {
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "@sidebarBadgeLabel": {
+    "description": "Accessible label of the count badge on a sidebar item.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

@@ -15,20 +15,14 @@ class AdminAppLocalizationsEn extends AdminAppLocalizations {
   String get adminAppTitle => 'Kezin Admin';
 
   @override
-  String get dashboard => 'Dashboard';
+  String get logout => 'Sign out';
 
   @override
-  String get users => 'Users';
-
-  @override
-  String get logout => 'Log out';
-
-  @override
-  String get logoutTitle => 'Log out?';
+  String get logoutTitle => 'Sign out?';
 
   @override
   String get logoutMessage =>
-      'You will need to sign in again to access the admin panel.';
+      'You will need to sign in again to use the admin.';
 
   @override
   String get cancel => 'Cancel';
@@ -69,4 +63,66 @@ class AdminAppLocalizationsEn extends AdminAppLocalizations {
   @override
   String get desktopGateSemanticsLabel =>
       'Kezin Admin is available only in a desktop browser';
+
+  @override
+  String get sectionModeration => 'Moderation';
+
+  @override
+  String get sectionUsers => 'Users';
+
+  @override
+  String get sectionEvents => 'Events';
+
+  @override
+  String get sectionPlaces => 'Places';
+
+  @override
+  String get sectionMetrics => 'Metrics';
+
+  @override
+  String get sectionCompliance => 'Compliance';
+
+  @override
+  String get sectionIncidents => 'Incidents';
+
+  @override
+  String get roleSuperAdmin => 'Super admin';
+
+  @override
+  String get roleAdmin => 'Admin';
+
+  @override
+  String get roleModerator => 'Moderator';
+
+  @override
+  String get roleSupport => 'Support';
+
+  @override
+  String get homeEmptyTitle => 'Welcome to Kezin Admin';
+
+  @override
+  String get homeEmptyDescription => 'Choose a section in the sidebar.';
+
+  @override
+  String sectionComingSoonTitle(String section) {
+    return '$section is coming soon';
+  }
+
+  @override
+  String get sectionComingSoonDescription =>
+      'This section is not available in this version yet.';
+
+  @override
+  String get pageNotFoundTitle => 'Page not found';
+
+  @override
+  String get pageNotFoundDescription => 'Choose a section in the sidebar.';
+
+  @override
+  String sidebarBadgeLabel(int count) {
+    return 'New: $count';
+  }
+
+  @override
+  String get accountMenuSemanticLabel => 'Account menu';
 }

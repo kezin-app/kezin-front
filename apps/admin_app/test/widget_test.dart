@@ -108,6 +108,31 @@ void main() {
     );
   });
 
+  test('opens the section address after sign-in', () {
+    final deepLink = MainNavigationRoute(
+      children: [AdminSectionRoute(section: 'incidents')],
+    );
+    const signedIn = StaffSessionState(
+      staff: _admin,
+      status: StateStatus.success(),
+    );
+
+    expect(
+      adminRoutesForSessionState(signedIn, mainDeepLink: deepLink).single,
+      same(deepLink),
+    );
+    expect(
+      adminRoutesForSessionState(
+        const StaffSessionState(status: StateStatus.success()),
+        mainDeepLink: deepLink,
+      ).single.routeName,
+      AdminAuthWrapperRoute.name,
+    );
+    expect(adminMainDeepLink(null), isNull);
+    expect(adminMainDeepLink([const AdminAuthWrapperRoute()]), isNull);
+    expect(adminMainDeepLink([deepLink]), same(deepLink));
+  });
+
   test('opens the main shell for a signed-in admin', () {
     expect(
       adminRoutesForSessionState(
