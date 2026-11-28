@@ -12,7 +12,7 @@ extension AdminUserRoleLocalizationX on UserRole {
 extension AdminUserStatusLocalizationX on UserStatus {
   String localizedName(AdminUsersLocalizations l10n) => switch (this) {
     UserStatus.active => l10n.usersStatusActive,
-    UserStatus.blocked => l10n.usersStatusBlocked,
+    UserStatus.banned || UserStatus.suspended => l10n.usersStatusBlocked,
     UserStatus.deletionRequested => l10n.usersStatusDeletionRequested,
     UserStatus.deleted => l10n.usersStatusDeleted,
   };

@@ -1,3 +1,4 @@
+import 'package:core/api/models/account_state_report.dart';
 import 'package:core/api/storage/token_storage.dart';
 import 'package:dio/dio.dart';
 
@@ -5,12 +6,16 @@ import 'package:dio/dio.dart';
 /// `auth_refresh_token`): the refresh token goes in the body, the new pair
 /// comes back in `tokens` (`AuthRefreshResponse`).
 class AuthTokenRefresher {
-  AuthTokenRefresher(this._dio, this._tokenStorage);
+  AuthTokenRefresher(this._dio, this._tokenStorage, {this.onAccountState});
 
   static const refreshPath = '/v1/auth/refresh';
 
   final Dio _dio;
   final TokenStorage _tokenStorage;
+
+  /// Told about the `account_restriction` of a successful refresh (a
+  /// suspended or banned account keeps a restricted session, BRQ-01 A19).
+  final Future<void> Function(AccountStateReport report)? onAccountState;
 
   Future<void> refresh() async {
     final refreshToken = await _tokenStorage.getRefreshToken();
@@ -43,6 +48,17 @@ class AuthTokenRefresher {
     } on Object {
       await _tokenStorage.clearTokens();
       rethrow;
+    }
+
+    final restriction = AccountRestrictionReport.fromRestriction(
+      response.data?['account_restriction'],
+    );
+    if (restriction != null) {
+      try {
+        await onAccountState?.call(restriction);
+      } on Object {
+        // A failing listener must not fail a refresh that succeeded.
+      }
     }
   }
 }

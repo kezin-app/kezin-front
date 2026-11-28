@@ -84,5 +84,6 @@
   "sessionExpiredNotNow": "Қазір емес",
   "sessionRevokedTitle": "Сіз аккаунттан шықтыңыз",
   "sessionRevokedDescription": "Жалғастыру үшін қайта кіріңіз.",
-  "sessionRevokedOk": "Түсінікті"
+  "sessionRevokedOk": "Түсінікті",
+  "appealComingSoon": "Шағымдану жақын арада қолжетімді болады"
 }

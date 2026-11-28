@@ -1,6 +1,7 @@
 import 'package:client_auth/src/features/auth/domain/entities/apple_credential.dart';
 import 'package:client_auth/src/features/auth/domain/entities/identity_provider.dart';
 import 'package:client_auth/src/features/auth/domain/entities/sign_in_outcome.dart';
+import 'package:client_auth/src/features/auth/domain/failures/account_deletion_pending_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/provider_sign_in_failure.dart';
 import 'package:client_auth/src/features/auth/presentation/screens/auth_code_screen.dart';
 import 'package:clock/clock.dart';
@@ -86,6 +87,31 @@ void main() {
       isA<AuthenticatedNavigationCommand>(),
     );
     expect(harness.openedContracts, isEmpty);
+  });
+
+  testWidgets('a pending deletion opens the deletion state, no Snackbar', (
+    tester,
+  ) async {
+    offer();
+    when(
+      harness.apple.requestCredential,
+    ).thenAnswer((_) async => const Right(credential));
+    when(() => harness.repository.signInWithApple(any())).thenAnswer(
+      (_) async => Left(
+        AccountDeletionPendingFailure(
+          dueOn: DateTime(2026, 12, 27),
+          source: 'test',
+        ),
+      ),
+    );
+    await harness.pump(tester);
+
+    await tap(tester, KezinAppleButton);
+
+    expect(harness.openedContracts, [
+      AccountDeletionRouteContract(dueOn: DateTime(2026, 12, 27)),
+    ]);
+    expect(find.byType(KezinSnackbar), findsNothing);
   });
 
   testWidgets('a new Google identity opens the registration with its token', (

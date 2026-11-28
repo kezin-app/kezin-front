@@ -40,7 +40,7 @@ void main() {
     seed: () => const UsersListState(
       query: UsersQuery(
         pageNumber: 3,
-        status: UserStatus.blocked,
+        status: UserStatus.banned,
         role: UserRole.admin,
         isVerified: true,
         isProfileCompleted: false,
@@ -62,7 +62,7 @@ void main() {
       expect(query.pageNumber, 1);
       expect(query.sortField, UsersSortField.email);
       expect(query.sortDirection, UsersSortDirection.ascending);
-      expect(query.status, UserStatus.blocked);
+      expect(query.status, UserStatus.banned);
       expect(query.role, UserRole.admin);
       expect(query.isVerified, isTrue);
       expect(query.isProfileCompleted, isFalse);

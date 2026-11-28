@@ -1,5 +1,6 @@
 import 'package:client_auth/src/features/auth/data/mappers/auth_failure_mapper.dart';
 import 'package:client_auth/src/features/auth/domain/entities/identity_provider.dart';
+import 'package:client_auth/src/features/auth/domain/failures/account_deletion_pending_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/account_link_not_allowed_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/invalid_phone_number_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/link_token_invalid_failure.dart';
@@ -88,8 +89,28 @@ void main() {
     });
   }
 
+  test('maps a pending deletion with its date', () {
+    final source = BackendFailure(
+      source: 'test',
+      message: 'Deletion pending',
+      details: FailureDetails(
+        statusCode: 403,
+        errorCode: 'ACCOUNT_DELETION_PENDING',
+        deletionDueOn: DateTime(2026, 12, 27),
+      ),
+    );
+
+    final failure = source.toAuthFailure();
+
+    expect(failure, isA<AccountDeletionPendingFailure>());
+    expect(
+      (failure as AccountDeletionPendingFailure).dueOn,
+      DateTime(2026, 12, 27),
+    );
+  });
+
   test('keeps an unknown error code as a backend failure', () {
-    final source = backendFailure('ACCOUNT_DELETION_PENDING');
+    final source = backendFailure('SOMETHING_NEW');
 
     expect(source.toAuthFailure(), same(source));
   });

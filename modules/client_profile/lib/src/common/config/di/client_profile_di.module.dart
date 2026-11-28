@@ -6,6 +6,8 @@
 
 import 'dart:async' as _i687;
 
+import 'package:client_profile/src/features/account_status/data/storage/in_memory_account_restriction_holder.dart'
+    as _i82;
 import 'package:client_profile/src/features/profile/data/datasources/user_profile_remote_data_source.dart'
     as _i694;
 import 'package:client_profile/src/features/profile/data/repositories/user_profile_repository_impl.dart'
@@ -52,6 +54,7 @@ import 'package:client_profile/src/features/sessions/presentation/blocs/sessions
     as _i186;
 import 'package:core/core.dart' as _i494;
 import 'package:injectable/injectable.dart' as _i526;
+import 'package:shared/shared.dart' as _i811;
 
 class ClientProfilePackageModule extends _i526.MicroPackageModule {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -66,6 +69,9 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
       () => _i279.SessionsRemoteDataSourceImpl(
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
       ),
+    );
+    gh.singleton<_i811.AccountRestrictionHolder>(
+      () => _i82.InMemoryAccountRestrictionHolder(),
     );
     gh.singleton<_i569.UserProfileRepository>(
       () => _i328.UserProfileRepositoryImpl(
@@ -95,12 +101,6 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
       () =>
           _i722.GetCurrentUserProfileUseCase(gh<_i569.UserProfileRepository>()),
     );
-    gh.lazySingleton<_i225.GetCurrentUserUseCase>(
-      () => _i225.GetCurrentUserUseCase(gh<_i569.UserProfileRepository>()),
-    );
-    gh.lazySingleton<_i527.LogOutUseCase>(
-      () => _i527.LogOutUseCase(gh<_i569.UserProfileRepository>()),
-    );
     gh.lazySingleton<_i133.RemoveUserAvatarUseCase>(
       () => _i133.RemoveUserAvatarUseCase(gh<_i569.UserProfileRepository>()),
     );
@@ -113,6 +113,18 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
     );
     gh.lazySingleton<_i302.UpdateUserProfileUseCase>(
       () => _i302.UpdateUserProfileUseCase(gh<_i569.UserProfileRepository>()),
+    );
+    gh.lazySingleton<_i225.GetCurrentUserUseCase>(
+      () => _i225.GetCurrentUserUseCase(
+        gh<_i569.UserProfileRepository>(),
+        gh<_i811.AccountRestrictionHolder>(),
+      ),
+    );
+    gh.lazySingleton<_i527.LogOutUseCase>(
+      () => _i527.LogOutUseCase(
+        gh<_i569.UserProfileRepository>(),
+        gh<_i811.AccountRestrictionHolder>(),
+      ),
     );
     gh.factory<_i100.UserBloc>(
       () => _i100.UserBloc(

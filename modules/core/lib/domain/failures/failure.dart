@@ -111,6 +111,8 @@ class FailureDetails extends Equatable {
     this.attemptsLeft,
     this.offer,
     this.deletionDueOn,
+    this.statusReason,
+    this.appealCaseId,
   });
 
   final int statusCode;
@@ -136,6 +138,12 @@ class FailureDetails extends Equatable {
   /// Date the account will be deleted (a calendar date, no time).
   final DateTime? deletionDueOn;
 
+  /// The localized reason of a suspension or ban (`status_reason`).
+  final String? statusReason;
+
+  /// The moderation decision a restricted user can appeal.
+  final String? appealCaseId;
+
   @override
   List<Object?> get props => [
     statusCode,
@@ -147,6 +155,8 @@ class FailureDetails extends Equatable {
     attemptsLeft,
     offer,
     deletionDueOn,
+    statusReason,
+    appealCaseId,
   ];
 }
 

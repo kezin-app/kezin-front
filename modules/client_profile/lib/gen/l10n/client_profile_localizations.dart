@@ -344,29 +344,77 @@ abstract class ClientProfileLocalizations {
   /// **'Sessions'**
   String get sessionsTitle;
 
-  /// No description provided for @userBlockedMessage.
+  /// No description provided for @accountRestrictedSuspendedTitle.
   ///
   /// In en, this message translates to:
-  /// **'Your account is blocked. Contact support if you think this is a mistake.'**
-  String get userBlockedMessage;
+  /// **'Your account is suspended'**
+  String get accountRestrictedSuspendedTitle;
 
-  /// No description provided for @userBlockedTitle.
+  /// No description provided for @accountRestrictedBannedTitle.
   ///
   /// In en, this message translates to:
-  /// **'Account blocked'**
-  String get userBlockedTitle;
+  /// **'Your account is banned'**
+  String get accountRestrictedBannedTitle;
 
-  /// No description provided for @userDeletionRequestedMessage.
+  /// No description provided for @accountRestrictedGenericReason.
   ///
   /// In en, this message translates to:
-  /// **'Your account deletion request is being processed. You cannot access the app while deletion is pending.'**
-  String get userDeletionRequestedMessage;
+  /// **'A moderator restricted your account.'**
+  String get accountRestrictedGenericReason;
+
+  /// No description provided for @accountRestrictedUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspended until {date}'**
+  String accountRestrictedUntil(DateTime date);
+
+  /// No description provided for @accountRestrictedAppeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Appeal'**
+  String get accountRestrictedAppeal;
+
+  /// No description provided for @accountRestrictedSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get accountRestrictedSignOut;
+
+  /// No description provided for @accountRestrictedAppealUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Appeals will be available soon'**
+  String get accountRestrictedAppealUnavailable;
 
   /// No description provided for @userDeletionRequestedTitle.
   ///
   /// In en, this message translates to:
-  /// **'Deletion requested'**
+  /// **'Account deletion is pending'**
   String get userDeletionRequestedTitle;
+
+  /// No description provided for @userDeletionRequestedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is scheduled for deletion, so you cannot sign in.'**
+  String get userDeletionRequestedMessage;
+
+  /// No description provided for @userDeletionRequestedDueOn.
+  ///
+  /// In en, this message translates to:
+  /// **'It will be deleted on {date}.'**
+  String userDeletionRequestedDueOn(DateTime date);
+
+  /// No description provided for @userDeletionBackToApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the app'**
+  String get userDeletionBackToApp;
+
+  /// No description provided for @userDeletionSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get userDeletionSignOut;
 
   /// No description provided for @userDeletedTitle.
   ///

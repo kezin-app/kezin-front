@@ -61,10 +61,34 @@
     }
   },
   "sessionsTitle": "Сеансы",
-  "userBlockedMessage": "Ваш аккаунт заблокирован. Обратитесь в поддержку, если считаете, что это ошибка.",
-  "userBlockedTitle": "Аккаунт заблокирован",
-  "userDeletionRequestedMessage": "Запрос на удаление аккаунта обрабатывается. Пока удаление не завершено, доступ к приложению закрыт.",
-  "userDeletionRequestedTitle": "Запрошено удаление",
+  "accountRestrictedSuspendedTitle": "Ваш аккаунт приостановлен",
+  "accountRestrictedBannedTitle": "Ваш аккаунт заблокирован",
+  "accountRestrictedGenericReason": "Модератор ограничил ваш аккаунт.",
+  "accountRestrictedUntil": "Приостановлен до {date}",
+  "@accountRestrictedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "MMMMd"
+      }
+    }
+  },
+  "accountRestrictedAppeal": "Обжаловать",
+  "accountRestrictedSignOut": "Выйти",
+  "accountRestrictedAppealUnavailable": "Обжалование скоро появится",
+  "userDeletionRequestedTitle": "Аккаунт ожидает удаления",
+  "userDeletionRequestedMessage": "Этот аккаунт поставлен на удаление, поэтому войти в него нельзя.",
+  "userDeletionRequestedDueOn": "Он будет удалён {date}.",
+  "@userDeletionRequestedDueOn": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "MMMMd"
+      }
+    }
+  },
+  "userDeletionBackToApp": "Вернуться в приложение",
+  "userDeletionSignOut": "Выйти",
   "userDeletedTitle": "Ваш аккаунт удалён",
   "userDeletedMessage": "Этот аккаунт был окончательно удалён. Чтобы продолжить, войдите в другой аккаунт."
 }

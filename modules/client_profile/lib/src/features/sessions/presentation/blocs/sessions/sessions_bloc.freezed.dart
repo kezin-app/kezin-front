@@ -254,14 +254,14 @@ $SessionsStateCopyWith<SessionsState> get copyWith => _$SessionsStateCopyWithImp
 @override
 bool operator ==(Object other) {
   final _this = this as SessionsState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionsState&&const DeepCollectionEquality().equals(other.sessions, _this.sessions)&&(identical(other.listStatus, _this.listStatus) || other.listStatus == _this.listStatus)&&const DeepCollectionEquality().equals(other.transientActionFailure, _this.transientActionFailure)&&(identical(other.revokingSessionId, _this.revokingSessionId) || other.revokingSessionId == _this.revokingSessionId)&&(identical(other.revokingAll, _this.revokingAll) || other.revokingAll == _this.revokingAll)&&(identical(other.navigateToAuthAfterRevokeAll, _this.navigateToAuthAfterRevokeAll) || other.navigateToAuthAfterRevokeAll == _this.navigateToAuthAfterRevokeAll));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionsState&&const DeepCollectionEquality().equals(other.sessions, _this.sessions)&&(identical(other.listStatus, _this.listStatus) || other.listStatus == _this.listStatus)&&(identical(other.transientActionFailure, _this.transientActionFailure) || other.transientActionFailure == _this.transientActionFailure)&&(identical(other.revokingSessionId, _this.revokingSessionId) || other.revokingSessionId == _this.revokingSessionId)&&(identical(other.revokingAll, _this.revokingAll) || other.revokingAll == _this.revokingAll)&&(identical(other.navigateToAuthAfterRevokeAll, _this.navigateToAuthAfterRevokeAll) || other.navigateToAuthAfterRevokeAll == _this.navigateToAuthAfterRevokeAll));
 }
 
 
 @override
 int get hashCode {
   final _this = this as SessionsState;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.sessions),_this.listStatus,const DeepCollectionEquality().hash(_this.transientActionFailure),_this.revokingSessionId,_this.revokingAll,_this.navigateToAuthAfterRevokeAll);
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.sessions),_this.listStatus,_this.transientActionFailure,_this.revokingSessionId,_this.revokingAll,_this.navigateToAuthAfterRevokeAll);
 }
 
 @override
@@ -350,13 +350,13 @@ _$SessionsStateCopyWith<_SessionsState> get copyWith => __$SessionsStateCopyWith
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionsState&&const DeepCollectionEquality().equals(other.sessions, _sessions)&&(identical(other.listStatus, listStatus) || other.listStatus == listStatus)&&const DeepCollectionEquality().equals(other.transientActionFailure, transientActionFailure)&&(identical(other.revokingSessionId, revokingSessionId) || other.revokingSessionId == revokingSessionId)&&(identical(other.revokingAll, revokingAll) || other.revokingAll == revokingAll)&&(identical(other.navigateToAuthAfterRevokeAll, navigateToAuthAfterRevokeAll) || other.navigateToAuthAfterRevokeAll == navigateToAuthAfterRevokeAll));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionsState&&const DeepCollectionEquality().equals(other.sessions, _sessions)&&(identical(other.listStatus, listStatus) || other.listStatus == listStatus)&&(identical(other.transientActionFailure, transientActionFailure) || other.transientActionFailure == transientActionFailure)&&(identical(other.revokingSessionId, revokingSessionId) || other.revokingSessionId == revokingSessionId)&&(identical(other.revokingAll, revokingAll) || other.revokingAll == revokingAll)&&(identical(other.navigateToAuthAfterRevokeAll, navigateToAuthAfterRevokeAll) || other.navigateToAuthAfterRevokeAll == navigateToAuthAfterRevokeAll));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_sessions),listStatus,const DeepCollectionEquality().hash(transientActionFailure),revokingSessionId,revokingAll,navigateToAuthAfterRevokeAll);
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_sessions),listStatus,transientActionFailure,revokingSessionId,revokingAll,navigateToAuthAfterRevokeAll);
 }
 
 @override

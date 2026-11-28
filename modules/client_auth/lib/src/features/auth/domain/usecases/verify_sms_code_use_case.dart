@@ -4,6 +4,7 @@ import 'package:client_auth/src/features/auth/domain/analytics/authorization_eve
 import 'package:client_auth/src/features/auth/domain/entities/sign_in_outcome.dart';
 import 'package:client_auth/src/features/auth/domain/entities/verify_sms_code_params.dart';
 import 'package:client_auth/src/features/auth/domain/repositories/auth_repository.dart';
+import 'package:client_auth/src/features/auth/domain/usecases/sign_in_outcome_tracking.dart';
 import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared/shared.dart';
@@ -13,10 +14,15 @@ import 'package:shared/shared.dart';
 /// the [RegistrationTokenHolder] for the registration (S5, D5).
 @lazySingleton
 class VerifySmsCodeUseCase extends UseCase<SignInOutcome, VerifySmsCodeParams> {
-  VerifySmsCodeUseCase(this._repository, this._registrationTokenHolder);
+  VerifySmsCodeUseCase(
+    this._repository,
+    this._registrationTokenHolder,
+    this._restrictionHolder,
+  );
 
   final AuthRepository _repository;
   final RegistrationTokenHolder _registrationTokenHolder;
+  final AccountRestrictionHolder _restrictionHolder;
 
   @override
   FutureEither<SignInOutcome> call(VerifySmsCodeParams params) async {
@@ -26,12 +32,7 @@ class VerifySmsCodeUseCase extends UseCase<SignInOutcome, VerifySmsCodeParams> {
         Analytics.track(VerifySmsCodeUseCaseEvent.failure(failure)),
       ),
       (outcome) {
-        switch (outcome) {
-          case SignedIn():
-            _registrationTokenHolder.clear();
-          case RegistrationRequired(:final token):
-            _registrationTokenHolder.hold(token);
-        }
+        outcome.applyTo(_registrationTokenHolder, _restrictionHolder);
         unawaited(
           Analytics.track(
             VerifySmsCodeUseCaseEvent.success(

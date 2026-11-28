@@ -196,4 +196,7 @@ class ClientAppLocalizationsKk extends ClientAppLocalizations {
 
   @override
   String get sessionRevokedOk => 'Түсінікті';
+
+  @override
+  String get appealComingSoon => 'Шағымдану жақын арада қолжетімді болады';
 }

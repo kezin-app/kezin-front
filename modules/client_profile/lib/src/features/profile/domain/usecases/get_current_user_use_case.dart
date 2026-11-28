@@ -12,17 +12,23 @@ typedef GetCurrentUserParams = ({
 
 @lazySingleton
 class GetCurrentUserUseCase extends UseCase<User?, GetCurrentUserParams> {
-  GetCurrentUserUseCase(this._repository);
+  GetCurrentUserUseCase(this._repository, this._restrictionHolder);
   final UserProfileRepository _repository;
+  final AccountRestrictionHolder _restrictionHolder;
 
   @override
   FutureEither<User?> call(GetCurrentUserParams params) async {
     if (!await _repository.hasSession()) {
+      _restrictionHolder.clear();
       return const Right(null);
     }
 
     final result = trackUserProfileUseCase(
-      _repository.getCurrentUser(cancelToken: params.cancelToken),
+      _repository
+          .getCurrentUser(cancelToken: params.cancelToken)
+          .then(
+            (result) => result.map(_withRestriction),
+          ),
       'get_current_user',
     );
     final timeout = params.timeout;
@@ -37,5 +43,23 @@ class GetCurrentUserUseCase extends UseCase<User?, GetCurrentUserParams> {
               ),
             ),
           );
+  }
+
+  /// The current-account response carries the status only: a suspended or
+  /// banned account gets the held reason, end date and appeal case (BRQ-01
+  /// A19, D2), or just its status when none are known. Any other status
+  /// drops a held restriction.
+  User _withRestriction(User user) {
+    if (user.status != UserStatus.suspended &&
+        user.status != UserStatus.banned) {
+      _restrictionHolder.clear();
+      return user;
+    }
+    final held = _restrictionHolder.current;
+    return user.withRestriction(
+      held != null && held.status == user.status
+          ? held
+          : AccountRestriction(status: user.status),
+    );
   }
 }

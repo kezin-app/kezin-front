@@ -30,12 +30,14 @@ void main() {
   late MockAppleIdentityProvider apple;
   late MockGoogleIdentityProvider google;
   late RegistrationTokenHolder holder;
+  late MockAccountRestrictionHolder restrictionHolder;
 
   setUp(() {
     repository = MockAuthRepository();
     apple = MockAppleIdentityProvider();
     google = MockGoogleIdentityProvider();
     holder = InMemoryRegistrationTokenHolder();
+    restrictionHolder = MockAccountRestrictionHolder();
   });
 
   const credential = AppleCredential(identityToken: 'token', nonce: 'nonce');
@@ -53,6 +55,7 @@ void main() {
         apple,
         repository,
         holder,
+        restrictionHolder,
       )(const NoParams());
 
       expect(result, const Left<Failure, SignInOutcome>(cancelled));
@@ -71,7 +74,12 @@ void main() {
         () => repository.signInWithApple(credential),
       ).thenAnswer((_) async => Right(RegistrationRequired(token: token)));
 
-      await SignInWithAppleUseCase(apple, repository, holder)(const NoParams());
+      await SignInWithAppleUseCase(
+        apple,
+        repository,
+        holder,
+        restrictionHolder,
+      )(const NoParams());
 
       expect(holder.current, token);
     });
@@ -80,7 +88,12 @@ void main() {
       when(() => apple.isAvailable).thenReturn(true);
 
       expect(
-        SignInWithAppleUseCase(apple, repository, holder).isAvailable,
+        SignInWithAppleUseCase(
+          apple,
+          repository,
+          holder,
+          restrictionHolder,
+        ).isAvailable,
         isTrue,
       );
     });
@@ -104,6 +117,7 @@ void main() {
         google,
         repository,
         holder,
+        restrictionHolder,
       )(const NoParams());
 
       expect(result.isRight(), isTrue);

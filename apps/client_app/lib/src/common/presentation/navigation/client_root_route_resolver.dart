@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
+import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart';
@@ -14,6 +15,11 @@ import 'package:shared/shared.dart';
 /// the registration. Otherwise a loading or failed session without a user
 /// keeps the splash.
 ///
+/// A suspended or banned user sees the restricted state, a user with a
+/// deletion request or a deleted one the deletion state (BRQ-01 A19, Story
+/// 101.6). A sign-in or refresh refused for a pending deletion
+/// ([deletion]) stacks the deletion state over the guest shell instead.
+///
 /// A signed-in user keeps their screen; only a "Sign in" after the session
 /// expired ([signInRequested], Story 101.5) stacks the auth flow over it,
 /// with the screen and its form still mounted underneath.
@@ -21,14 +27,25 @@ List<PageRouteInfo<dynamic>> clientRoutesForUserState(
   UserState state, {
   required bool signInRequested,
   bool registrationRequested = false,
+  AccountDeletionNotice? deletion,
 }) {
+  if (deletion != null) {
+    return [
+      const MainNavigationRoute(),
+      AccountDeletionRoute(dueOn: deletion.dueOn, signedIn: false),
+    ];
+  }
+
   final user = state.user;
   if (user != null) {
     return [
       switch (user.status) {
-        UserStatus.blocked => const UserBlockedRoute(),
-        UserStatus.deletionRequested => UserDeletionRequestedRoute(),
-        UserStatus.deleted => UserDeletionRequestedRoute(isDeleted: true),
+        UserStatus.suspended || UserStatus.banned => AccountRestrictedRoute(
+          restriction:
+              user.restriction ?? AccountRestriction(status: user.status),
+        ),
+        UserStatus.deletionRequested => AccountDeletionRoute(),
+        UserStatus.deleted => AccountDeletionRoute(isDeleted: true),
         UserStatus.active =>
           user.isUserDataUploaded
               ? const MainNavigationRoute()

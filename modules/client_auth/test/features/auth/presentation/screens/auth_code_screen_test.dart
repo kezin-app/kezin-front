@@ -2,6 +2,7 @@ import 'package:client_auth/client_auth.dart';
 import 'package:client_auth/src/features/auth/domain/entities/sign_in_outcome.dart';
 import 'package:client_auth/src/features/auth/domain/entities/sms_code_request.dart';
 import 'package:client_auth/src/features/auth/domain/entities/verify_sms_code_params.dart';
+import 'package:client_auth/src/features/auth/domain/failures/account_deletion_pending_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/otp_code_invalid_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/otp_code_unusable_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/otp_delivery_failed_failure.dart';
@@ -115,6 +116,27 @@ void main() {
             ).captured.single
             as VerifySmsCodeParams;
     expect(params.otpRequestId, 'otp-2');
+  });
+
+  testWidgets('a pending deletion opens the deletion state with its date', (
+    tester,
+  ) async {
+    answerVerify(
+      Left(
+        AccountDeletionPendingFailure(
+          dueOn: DateTime(2026, 12, 27),
+          source: 'test',
+        ),
+      ),
+    );
+    await pumpCode(tester);
+
+    await enterCode(tester, '000000');
+
+    expect(harness.openedContracts, [
+      AccountDeletionRouteContract(dueOn: DateTime(2026, 12, 27)),
+    ]);
+    expect(harness.navigation.state.nextCommand, isNull);
   });
 
   testWidgets('a wrong code shows the attempts left and is cleared (A8)', (

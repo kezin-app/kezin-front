@@ -1,6 +1,7 @@
 library;
 
 export 'gen/l10n/shared_localizations.dart';
+export 'src/entities/auth/account_restriction.dart';
 export 'src/entities/auth/auth_login_request.dart';
 export 'src/entities/auth/auth_login_response.dart';
 export 'src/entities/auth/auth_verify_request.dart';
@@ -31,6 +32,9 @@ export 'src/models/auth/user_profile_model/user_profile_model.dart';
 export 'src/models/device/user_device_model/user_device_model.dart';
 export 'src/models/preferences/user_preferences_model/user_preferences_model.dart';
 export 'src/models/sessions/user_session_model/user_session_model.dart';
+export 'src/navigation/account_deletion_route_contract.dart';
+export 'src/navigation/account_restriction_holder.dart';
+export 'src/navigation/appeal_route_contract.dart';
 export 'src/navigation/client_route_contract.dart';
 export 'src/navigation/client_route_registry.dart';
 export 'src/navigation/core_navigation_listener.dart';

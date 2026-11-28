@@ -4,6 +4,7 @@ import 'package:auto_route/auto_route.dart';
 
 import 'package:client_app/src/common/config/localization/app_localization_config.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
+import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
 import 'package:client_app/src/common/presentation/navigation/build_client_route_registry.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
 import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
@@ -63,6 +64,8 @@ void main() {
   late UserState userState;
   late SignInRequest signInRequest;
   late RegistrationRequest registrationRequest;
+  late AccountDeletionRequest deletionRequest;
+  late List<AppealRouteContract> appeals;
   late ClientRouteRegistry routeRegistry;
 
   setUp(() {
@@ -146,18 +149,24 @@ void main() {
     addTearDown(signInRequest.dispose);
     registrationRequest = RegistrationRequest();
     addTearDown(registrationRequest.dispose);
+    deletionRequest = AccountDeletionRequest();
+    addTearDown(deletionRequest.dispose);
+    appeals = [];
     routeRegistry =
         registry ??
         buildClientRouteRegistry(
           signInRequest,
           registrationRequest,
           openPhoneVerification: () async => true,
+          accountDeletionRequest: deletionRequest,
+          openAppeal: appeals.add,
         );
     await tester.pumpWidget(
       MultiRepositoryProvider(
         providers: [
           RepositoryProvider.value(value: signInRequest),
           RepositoryProvider.value(value: registrationRequest),
+          RepositoryProvider.value(value: deletionRequest),
           RepositoryProvider.value(value: routeRegistry),
         ],
         child: BlocProvider<UserBloc>.value(
@@ -702,6 +711,146 @@ void main() {
 
       expect(request.requested.value, isFalse);
       expect(registration.requested.value, isTrue);
+    });
+  });
+
+  group('account states (Story 101.6)', () {
+    UserState userWith(
+      UserStatus status, {
+      AccountRestriction? restriction,
+    }) => UserState(
+      user: User(
+        id: 'user-1',
+        email: '',
+        role: UserRole.user,
+        status: status,
+        isVerified: true,
+        createdAt: DateTime.utc(2026),
+        isUserDataUploaded: true,
+        restriction: restriction,
+      ),
+      status: const StateStatus.success(),
+    );
+
+    testWidgets('a suspended user sees the restricted state, no shell '
+        '(matrix: Suspended)', (tester) async {
+      await pumpApp(
+        tester,
+        state: userWith(
+          UserStatus.suspended,
+          restriction: AccountRestriction(
+            status: UserStatus.suspended,
+            reason: 'Repeated no-shows',
+            blockedUntil: DateTime(2026, 12, 12, 12),
+            appealCaseId: 'case-1',
+          ),
+        ),
+      );
+
+      expect(find.text('Your account is suspended'), findsOneWidget);
+      expect(find.text('Repeated no-shows'), findsOneWidget);
+      expect(find.text('Suspended until December 12'), findsOneWidget);
+      expect(find.byType(KezinNavigationItem), findsNothing);
+
+      // Appeal opens its contract through the app registry (D5).
+      await tester.tap(find.text('Appeal'));
+      await tester.pumpAndSettle();
+      expect(appeals, [const AppealRouteContract(appealCaseId: 'case-1')]);
+    });
+
+    testWidgets('a banned user without details sees the generic reason '
+        '(matrix: Banned, restricted at start)', (tester) async {
+      await pumpApp(tester, state: userWith(UserStatus.banned));
+
+      expect(find.text('Your account is banned'), findsOneWidget);
+      expect(find.text('A moderator restricted your account.'), findsOneWidget);
+      expect(find.text('Appeal'), findsNothing);
+      expect(find.text('Sign out'), findsOneWidget);
+    });
+
+    testWidgets('a deletion request and a deleted account see the deletion '
+        'state (matrix: Deleted status)', (tester) async {
+      await pumpApp(tester, state: userWith(UserStatus.deletionRequested));
+      expect(find.text('Account deletion is pending'), findsOneWidget);
+
+      await emitUser(tester, userWith(UserStatus.deleted));
+      expect(find.text('Your account has been deleted'), findsOneWidget);
+    });
+
+    testWidgets('an active user sees the shell (matrix: Active user)', (
+      tester,
+    ) async {
+      await pumpApp(tester, state: _signedIn);
+
+      expect(find.byType(KezinNavigationItem), findsWidgets);
+      expect(find.text('Your account is suspended'), findsNothing);
+    });
+
+    testWidgets('a refused sign-in opens the deletion state over the guest '
+        'Feed and Back returns to it (matrix: Deletion at sign-in)', (
+      tester,
+    ) async {
+      await pumpApp(tester);
+      routeRegistry.open(const SignInRouteContract());
+      await tester.pumpAndSettle();
+
+      routeRegistry.open(
+        AccountDeletionRouteContract(dueOn: DateTime(2026, 12, 27)),
+      );
+      await tester.pumpAndSettle();
+
+      expect(signInRequest.requested.value, isFalse);
+      expect(find.text('Account deletion is pending'), findsOneWidget);
+      expect(find.text('It will be deleted on December 27.'), findsOneWidget);
+      expect(find.text('Sign out'), findsNothing);
+
+      await tester.tap(find.text('Back to the app'));
+      await tester.pumpAndSettle();
+
+      expect(deletionRequest.notice.value, isNull);
+      expect(find.text('Account deletion is pending'), findsNothing);
+      expect(find.byType(KezinNavigationItem), findsWidgets);
+    });
+
+    test('the deletion contract replaces the sign-in and registration', () {
+      final signIn = SignInRequest()..request();
+      addTearDown(signIn.dispose);
+      final registration = RegistrationRequest()..request();
+      addTearDown(registration.dispose);
+      final deletion = AccountDeletionRequest();
+      addTearDown(deletion.dispose);
+
+      buildClientRouteRegistry(
+        signIn,
+        registration,
+        openPhoneVerification: () async => true,
+        accountDeletionRequest: deletion,
+      ).open(AccountDeletionRouteContract(dueOn: DateTime(2026, 12, 27)));
+
+      expect(signIn.requested.value, isFalse);
+      expect(registration.requested.value, isFalse);
+      expect(
+        deletion.notice.value,
+        AccountDeletionNotice(dueOn: DateTime(2026, 12, 27)),
+      );
+    });
+
+    test('the appeal has no opener until one is given', () {
+      final signIn = SignInRequest();
+      addTearDown(signIn.dispose);
+      final registration = RegistrationRequest();
+      addTearDown(registration.dispose);
+
+      final registry = buildClientRouteRegistry(
+        signIn,
+        registration,
+        openPhoneVerification: () async => true,
+      );
+
+      expect(
+        registry.canOpen(const AppealRouteContract(appealCaseId: 'case-1')),
+        isFalse,
+      );
     });
   });
 

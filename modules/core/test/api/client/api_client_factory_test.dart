@@ -56,6 +56,49 @@ void main() {
     expect(reasons, [SessionEndReason.revoked]);
   });
 
+  test(
+    'delivers a refused restricted operation to the account handler',
+    () async {
+      final reports = <AccountStateReport>[];
+      factory.registerAccountStateHandler(
+        (report) async => reports.add(report),
+      );
+      final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      addTearDown(() => server.close(force: true));
+      server.listen((request) async {
+        await request.drain<void>();
+        request.response
+          ..statusCode = 403
+          ..headers.contentType = ContentType.json
+          ..write(
+            jsonEncode({
+              'message': 'Suspended',
+              'code': 403,
+              'details': {
+                'status_code': 403,
+                'error_code': 'ACCOUNT_SUSPENDED',
+                'status_reason': 'Spam',
+              },
+            }),
+          );
+        await request.response.close();
+      });
+      final client = factory.createProtected(
+        config: ApiConfig(baseUrl: 'http://127.0.0.1:${server.port}'),
+      );
+
+      await expectLater(client.get<void>('/v1/events'), throwsA(isA<Object>()));
+
+      expect(reports, [
+        const AccountRestrictionReport(
+          banned: false,
+          statusReason: 'Spam',
+          blockedOperation: true,
+        ),
+      ]);
+    },
+  );
+
   test('unregister removes only the identical handler', () async {
     final first = <SessionEndReason>[];
     final second = <SessionEndReason>[];

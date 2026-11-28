@@ -67,7 +67,11 @@ void main() {
   group('AuthCodeBloc', () {
     AuthCodeBloc codeBloc() {
       final bloc = AuthCodeBloc(
-        VerifySmsCodeUseCase(repository, InMemoryRegistrationTokenHolder()),
+        VerifySmsCodeUseCase(
+          repository,
+          InMemoryRegistrationTokenHolder(),
+          MockAccountRestrictionHolder(),
+        ),
         RequestSmsCodeUseCase(repository),
         kzPhone,
         smsCodeRequest(DateTime.utc(2026)),

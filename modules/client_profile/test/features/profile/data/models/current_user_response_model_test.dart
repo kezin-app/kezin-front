@@ -37,8 +37,8 @@ void main() {
 
   final statuses = {
     'active': UserStatus.active,
-    'suspended': UserStatus.active,
-    'banned': UserStatus.active,
+    'suspended': UserStatus.suspended,
+    'banned': UserStatus.banned,
     'deletion_requested': UserStatus.deletionRequested,
     'deletion_pending': UserStatus.deletionRequested,
     'deleted': UserStatus.deleted,

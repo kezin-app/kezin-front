@@ -145,18 +145,53 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
   String get sessionsTitle => 'Sessions';
 
   @override
-  String get userBlockedMessage =>
-      'Your account is blocked. Contact support if you think this is a mistake.';
+  String get accountRestrictedSuspendedTitle => 'Your account is suspended';
 
   @override
-  String get userBlockedTitle => 'Account blocked';
+  String get accountRestrictedBannedTitle => 'Your account is banned';
+
+  @override
+  String get accountRestrictedGenericReason =>
+      'A moderator restricted your account.';
+
+  @override
+  String accountRestrictedUntil(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Suspended until $dateString';
+  }
+
+  @override
+  String get accountRestrictedAppeal => 'Appeal';
+
+  @override
+  String get accountRestrictedSignOut => 'Sign out';
+
+  @override
+  String get accountRestrictedAppealUnavailable =>
+      'Appeals will be available soon';
+
+  @override
+  String get userDeletionRequestedTitle => 'Account deletion is pending';
 
   @override
   String get userDeletionRequestedMessage =>
-      'Your account deletion request is being processed. You cannot access the app while deletion is pending.';
+      'This account is scheduled for deletion, so you cannot sign in.';
 
   @override
-  String get userDeletionRequestedTitle => 'Deletion requested';
+  String userDeletionRequestedDueOn(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'It will be deleted on $dateString.';
+  }
+
+  @override
+  String get userDeletionBackToApp => 'Back to the app';
+
+  @override
+  String get userDeletionSignOut => 'Sign out';
 
   @override
   String get userDeletedTitle => 'Your account has been deleted';

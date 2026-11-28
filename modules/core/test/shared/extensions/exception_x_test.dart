@@ -101,6 +101,32 @@ void main() {
       );
     });
 
+    test('keeps the reason and the appeal case of a restriction', () async {
+      const exception = ApiException(
+        type: ApiExceptionType.badResponse,
+        response: ApiResponse<Map<String, dynamic>>(
+          data: {
+            'message': 'Suspended',
+            'code': 403,
+            'details': {
+              'status_code': 403,
+              'error_code': 'ACCOUNT_SUSPENDED',
+              'blocked_until': '2026-12-12T00:00:00Z',
+              'status_reason': 'Spam',
+              'appeal_case_id': 'case-1',
+            },
+          },
+          statusCode: 403,
+        ),
+      );
+
+      final failure = await exception.toFailure(source: 'users.me');
+
+      expect(failure.details?.statusReason, 'Spam');
+      expect(failure.details?.appealCaseId, 'case-1');
+      expect(failure.details?.blockedUntil, DateTime.utc(2026, 12, 12));
+    });
+
     test('ignores unknown presentation types and offers', () async {
       const exception = ApiException(
         type: ApiExceptionType.badResponse,

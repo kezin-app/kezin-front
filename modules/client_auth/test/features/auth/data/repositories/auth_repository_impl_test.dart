@@ -180,6 +180,79 @@ void main() {
     expect(body.device.deviceLabel, 'iPhone 15');
   });
 
+  test('a restricted session carries its restriction (A19)', () async {
+    when(() => remote.verifySmsCode(any())).thenAnswer(
+      (_) async => AuthSignInResponse.fromJson(const {
+        'outcome': 'signed_in',
+        'user_id': 'user-1',
+        'tokens': {
+          'access_token': 'access',
+          'refresh_token': 'refresh',
+          'token_type': 'bearer',
+          'access_expires_at': '2026-11-27T10:15:00Z',
+          'refresh_expires_at': '2026-12-27T10:00:00Z',
+        },
+        'consent_required': false,
+        'session_scope': 'account_restricted',
+        'account_restriction': {
+          'status': 'suspended',
+          'blocked_until': '2026-12-12T00:00:00Z',
+          'status_reason': 'Spam',
+          'appeal_case_id': 'case-1',
+        },
+      }),
+    );
+
+    final result = await repository.verifySmsCode(params);
+
+    expect(
+      result.getOrElse(() => throw StateError('failed')),
+      SignedIn(
+        userId: 'user-1',
+        consentRequired: false,
+        restriction: AccountRestriction(
+          status: UserStatus.suspended,
+          reason: 'Spam',
+          blockedUntil: DateTime.utc(2026, 12, 12),
+          appealCaseId: 'case-1',
+        ),
+      ),
+    );
+    verify(() => tokens.saveRefreshToken('refresh')).called(1);
+  });
+
+  test('a ban has no end date and may have no appeal case', () async {
+    when(() => remote.verifySmsCode(any())).thenAnswer(
+      (_) async => AuthSignInResponse.fromJson(const {
+        'outcome': 'signed_in',
+        'user_id': 'user-1',
+        'tokens': {
+          'access_token': 'access',
+          'refresh_token': 'refresh',
+          'token_type': 'bearer',
+          'access_expires_at': '2026-11-27T10:15:00Z',
+          'refresh_expires_at': '2026-12-27T10:00:00Z',
+        },
+        'consent_required': false,
+        'session_scope': 'account_restricted',
+        'account_restriction': {
+          'status': 'banned',
+          'blocked_until': null,
+          'status_reason': 'Fraud',
+          'appeal_case_id': null,
+        },
+      }),
+    );
+
+    final result = await repository.verifySmsCode(params);
+
+    final outcome = result.getOrElse(() => throw StateError('failed'));
+    expect(
+      (outcome as SignedIn).restriction,
+      const AccountRestriction(status: UserStatus.banned, reason: 'Fraud'),
+    );
+  });
+
   test('writes the refresh token before the access token', () async {
     stubSignedIn();
 

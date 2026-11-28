@@ -38,8 +38,8 @@ class CurrentUserResponseModel {
   final bool phoneVerified;
   final DateTime createdAt;
 
-  /// Suspended and banned accounts stay [UserStatus.active] until their
-  /// full-screen states (Story 101.6).
+  /// The restriction details are not part of this response: the profile
+  /// use case adds the held ones (Story 101.6, D2).
   User toEntity() => User(
     id: userId,
     email: '',
@@ -48,6 +48,8 @@ class CurrentUserResponseModel {
       'deletion_requested' ||
       'deletion_pending' => UserStatus.deletionRequested,
       'deleted' => UserStatus.deleted,
+      'suspended' => UserStatus.suspended,
+      'banned' => UserStatus.banned,
       _ => UserStatus.active,
     },
     isVerified: phoneVerified,

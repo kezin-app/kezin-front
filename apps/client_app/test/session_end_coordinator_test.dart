@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:client_app/src/common/config/localization/app_localization_config.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
+import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
 import 'package:client_app/src/common/presentation/navigation/build_client_route_registry.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
 import 'package:client_app/src/common/presentation/navigation/session_end_coordinator.dart';
@@ -111,6 +112,8 @@ void main() {
     addTearDown(signInRequest.dispose);
     final registrationRequest = RegistrationRequest();
     addTearDown(registrationRequest.dispose);
+    final deletionRequest = AccountDeletionRequest();
+    addTearDown(deletionRequest.dispose);
     final routeRegistry = buildClientRouteRegistry(
       signInRequest,
       registrationRequest,
@@ -127,6 +130,7 @@ void main() {
         providers: [
           RepositoryProvider.value(value: signInRequest),
           RepositoryProvider.value(value: registrationRequest),
+          RepositoryProvider.value(value: deletionRequest),
           RepositoryProvider.value(value: routeRegistry),
         ],
         child: BlocProvider<UserBloc>.value(
