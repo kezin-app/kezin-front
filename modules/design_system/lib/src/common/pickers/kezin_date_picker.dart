@@ -132,6 +132,9 @@ class _KezinDatePickerState extends State<KezinDatePicker> {
   DateTime? _selected;
   bool _choosingYear = false;
 
+  /// The year with the keyboard focus while the years are open.
+  late int _focusedYear;
+
   DateTime get _today =>
       KezinCalendarDates.day(widget.currentDate ?? DateTime.now());
 
@@ -139,6 +142,7 @@ class _KezinDatePickerState extends State<KezinDatePicker> {
   void initState() {
     super.initState();
     _reset(selectInitial: true);
+    _focusedYear = _navigator.month.year;
   }
 
   @override
@@ -190,14 +194,26 @@ class _KezinDatePickerState extends State<KezinDatePicker> {
 
   void _showMonth(int delta) => setState(() => _navigator.showMonth(delta));
 
-  void _toggleYears() => setState(() => _choosingYear = !_choosingYear);
+  void _toggleYears() => setState(() {
+    _choosingYear = !_choosingYear;
+    _focusedYear = _navigator.month.year;
+  });
 
   void _showYear(int year) => setState(() {
     _navigator.showYear(year);
     _choosingYear = false;
   });
 
+  void _onActivate() {
+    if (_choosingYear) {
+      _showYear(_focusedYear);
+    } else {
+      _select(_navigator.focused);
+    }
+  }
+
   bool _onMove(LogicalKeyboardKey key, {required bool shift}) {
+    if (_choosingYear) return _onMoveYear(key);
     var handled = false;
     setState(() {
       handled = _navigator.moveFocus(
@@ -209,6 +225,19 @@ class _KezinDatePickerState extends State<KezinDatePicker> {
       );
     });
     return handled;
+  }
+
+  bool _onMoveYear(LogicalKeyboardKey key) {
+    final year = KezinYearGrid.move(
+      from: _focusedYear,
+      key: key,
+      firstYear: widget.firstDate.year,
+      lastYear: widget.lastDate.year,
+      textDirection: Directionality.of(context),
+    );
+    if (year == null) return false;
+    setState(() => _focusedYear = year);
+    return true;
   }
 
   @override
@@ -236,7 +265,7 @@ class _KezinDatePickerState extends State<KezinDatePicker> {
           KezinCalendarFocus(
             autofocus: widget.autofocus,
             onMove: _onMove,
-            onActivate: () => _select(_navigator.focused),
+            onActivate: _onActivate,
             builder: (context, showRing) => Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: KezinSpacing.spacing12,
@@ -260,6 +289,8 @@ class _KezinDatePickerState extends State<KezinDatePicker> {
                     firstYear: widget.firstDate.year,
                     lastYear: widget.lastDate.year,
                     selectedYear: _navigator.month.year,
+                    focusedYear: showRing ? _focusedYear : null,
+                    scrollToYear: _focusedYear,
                     currentYear: _today.year,
                     onYear: _showYear,
                   )
