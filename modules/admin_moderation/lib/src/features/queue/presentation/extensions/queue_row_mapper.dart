@@ -1,7 +1,8 @@
 import 'package:admin_moderation/gen/l10n/admin_moderation_localizations.dart';
+import 'package:admin_moderation/src/common/presentation/extensions/report_labels_x.dart';
+import 'package:admin_moderation/src/common/presentation/extensions/report_time_formatter.dart';
 import 'package:admin_moderation/src/features/queue/domain/entities/queue_item.dart';
 import 'package:admin_moderation/src/features/queue/presentation/extensions/queue_labels_x.dart';
-import 'package:intl/intl.dart';
 import 'package:shared/ui_desktop.dart';
 
 /// Turns queue items into the texts of `KezinQueueRow`s. Deadlines come
@@ -33,7 +34,7 @@ class QueueRowMapper {
       title: item.title,
       categoryLabel: category == null
           ? l10n.queueNoCategory
-          : queueCategoryLabel(l10n, category),
+          : reportCategoryLabel(l10n, category),
       severityLabel: severity == null
           ? l10n.queueNoSeverity
           : severity.name.toUpperCase(),
@@ -54,45 +55,10 @@ class QueueRowMapper {
     DateTime dueAt, {
     bool overdue = false,
     bool alerted = false,
-  }) {
-    final tone = overdue
-        ? KezinDeadlineTone.overdue
-        : alerted
-        ? KezinDeadlineTone.alerted
-        : KezinDeadlineTone.normal;
-    return KezinQueueDeadline(
-      relativeLabel: relative(dueAt),
-      absoluteLabel: DateFormat.yMMMd(
-        l10n.localeName,
-      ).add_Hm().format(dueAt.toLocal()),
-      tone: tone,
-      markerLabel: switch (tone) {
-        KezinDeadlineTone.overdue => l10n.queueDeadlineOverdue,
-        KezinDeadlineTone.alerted => l10n.queueDeadlineAlerted,
-        KezinDeadlineTone.normal => null,
-      },
-    );
-  }
+  }) => _time.deadline(dueAt, overdue: overdue, alerted: alerted);
 
-  /// "in 3 days" before [dueAt], "2 hours overdue" after it; the largest
-  /// whole unit among days, hours and minutes (at least one minute).
-  String relative(DateTime dueAt) {
-    final diff = dueAt.difference(now);
-    final late = diff.isNegative;
-    final span = late ? -diff : diff;
-    if (span.inDays >= 1) {
-      return late
-          ? l10n.queueOverdueDays(span.inDays)
-          : l10n.queueDueInDays(span.inDays);
-    }
-    if (span.inHours >= 1) {
-      return late
-          ? l10n.queueOverdueHours(span.inHours)
-          : l10n.queueDueInHours(span.inHours);
-    }
-    final minutes = span.inMinutes < 1 ? 1 : span.inMinutes;
-    return late
-        ? l10n.queueOverdueMinutes(minutes)
-        : l10n.queueDueInMinutes(minutes);
-  }
+  /// "in 3 days" before [dueAt], "2 hours overdue" after it.
+  String relative(DateTime dueAt) => _time.relative(dueAt);
+
+  ReportTimeFormatter get _time => ReportTimeFormatter(l10n: l10n, now: now);
 }

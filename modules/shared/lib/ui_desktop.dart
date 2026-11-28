@@ -2,6 +2,10 @@ library;
 
 export 'src/ui/desktop/filters/kezin_admin_user_filter_content.dart';
 export 'src/ui/desktop/filters/kezin_desktop_filter_panel.dart';
+export 'src/ui/desktop/moderation/kezin_case_facts.dart';
+export 'src/ui/desktop/moderation/kezin_case_list_table.dart';
+export 'src/ui/desktop/moderation/kezin_case_section.dart';
+export 'src/ui/desktop/moderation/kezin_case_timeline.dart';
 export 'src/ui/desktop/moderation/kezin_deadline_badge.dart';
 export 'src/ui/desktop/moderation/kezin_queue_filter_content.dart';
 export 'src/ui/desktop/moderation/kezin_queue_row.dart';

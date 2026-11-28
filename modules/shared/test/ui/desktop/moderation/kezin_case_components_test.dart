@@ -1,0 +1,170 @@
+import 'package:design_system/design_system.dart';
+import 'package:design_system/ui_desktop.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/ui_desktop.dart';
+
+import '../../../../../design_system/test/support/package_assets.dart';
+import '../../../support/product_harness.dart';
+
+KezinCaseListRow _row(
+  String id, {
+  KezinDeadlineTone tone = KezinDeadlineTone.normal,
+}) => KezinCaseListRow(
+  id: id,
+  caseNumberLabel: 'C-$id',
+  caseKindLabel: 'Report',
+  statusLabel: 'Received',
+  severityLabel: 'S2',
+  targetLabel: 'Sunset yoga',
+  reporterLabel: 'Aigerim',
+  deadline: KezinQueueDeadline(
+    relativeLabel: 'in 3 days',
+    absoluteLabel: '1 Dec, 10:00',
+    tone: tone,
+    markerLabel: tone == KezinDeadlineTone.normal ? null : 'Overdue',
+  ),
+);
+
+const _labels = KezinCaseListTableLabels(
+  tableLabel: 'Cases',
+  caseColumn: 'Case',
+  kindColumn: 'Kind',
+  targetColumn: 'Target',
+  reporterColumn: 'Reporter',
+  statusColumn: 'Status',
+  severityColumn: 'Severity',
+  deadlineColumn: 'Deadline',
+);
+
+void main() {
+  usePackageAssets();
+
+  group('KezinCaseSection', () {
+    testWidgets('shows its title as a heading over the child', (tester) async {
+      final handle = tester.ensureSemantics();
+      await pumpProduct(
+        tester,
+        const KezinCaseSection(title: 'Reporter', child: Text('body')),
+      );
+      expect(find.text('Reporter'), findsOneWidget);
+      expect(find.text('body'), findsOneWidget);
+      expect(
+        tester.getSemantics(find.text('Reporter')).flagsCollection.isHeader,
+        isTrue,
+      );
+      handle.dispose();
+    });
+  });
+
+  group('KezinCaseFacts', () {
+    testWidgets('each fact reads its label and value; an alert is red', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      await pumpProduct(
+        tester,
+        const KezinCaseFacts(
+          facts: [
+            KezinCaseFact(label: 'Category', value: 'Spam'),
+            KezinCaseFact(label: 'Deadline', value: 'Overdue', isAlert: true),
+          ],
+        ),
+      );
+      expect(find.bySemanticsLabel('Category, Spam'), findsOneWidget);
+      expect(
+        tester.widget<Text>(find.text('Overdue')).style?.color,
+        KezinTheme.light().colorScheme.error,
+      );
+      handle.dispose();
+    });
+  });
+
+  group('KezinCaseTimeline', () {
+    testWidgets('lists the entries in order without any edit control', (
+      tester,
+    ) async {
+      await pumpProduct(
+        tester,
+        const KezinCaseTimeline(
+          label: 'Timeline',
+          entries: [
+            KezinCaseTimelineEntry(
+              statusLabel: 'Received',
+              timeLabel: '1 Dec, 10:00',
+            ),
+            KezinCaseTimelineEntry(
+              statusLabel: 'Triaged',
+              timeLabel: '1 Dec, 11:00',
+              actorLabel: 'Moderator',
+              detailLabel: 'R6: harassment',
+            ),
+          ],
+        ),
+      );
+      expect(
+        tester.getTopLeft(find.text('Received')).dy,
+        lessThan(tester.getTopLeft(find.text('Triaged')).dy),
+      );
+      expect(find.text('1 Dec, 11:00 · Moderator'), findsOneWidget);
+      expect(find.text('R6: harassment'), findsOneWidget);
+      expect(find.byType(KezinButton), findsNothing);
+      expect(find.byType(KezinIconButton), findsNothing);
+    });
+
+    testWidgets('shows the empty text without entries', (tester) async {
+      await pumpProduct(
+        tester,
+        const KezinCaseTimeline(
+          label: 'Timeline',
+          entries: [],
+          emptyLabel: 'No steps',
+        ),
+      );
+      expect(find.text('No steps'), findsOneWidget);
+    });
+  });
+
+  group('KezinCaseListTable', () {
+    testWidgets('shows a row per case and reports the tapped one', (
+      tester,
+    ) async {
+      KezinCaseListRow? tapped;
+      final rows = [_row('1'), _row('2', tone: KezinDeadlineTone.overdue)];
+      await pumpProduct(
+        tester,
+        SizedBox(
+          height: 400,
+          width: 1400,
+          child: KezinCaseListTable(
+            rows: rows,
+            labels: _labels,
+            empty: const KezinTableMessage(title: 'None', description: ''),
+            onRowTap: (row) => tapped = row,
+          ),
+        ),
+      );
+      expect(find.text('C-1'), findsOneWidget);
+      expect(find.text('C-2'), findsOneWidget);
+      expect(find.text('Overdue'), findsOneWidget);
+      await tester.tap(find.text('C-2'));
+      expect(tapped, same(rows[1]));
+    });
+
+    testWidgets('shows the empty message without rows', (tester) async {
+      await pumpProduct(
+        tester,
+        const SizedBox(
+          height: 400,
+          width: 1400,
+          child: KezinCaseListTable(
+            rows: [],
+            labels: _labels,
+            empty: KezinTableMessage(title: 'No cases', description: 'None'),
+          ),
+        ),
+      );
+      expect(find.text('No cases'), findsOneWidget);
+    });
+  });
+}

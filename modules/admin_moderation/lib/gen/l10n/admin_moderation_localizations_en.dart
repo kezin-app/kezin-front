@@ -338,4 +338,471 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
 
   @override
   String get queueCategoryR17 => 'R17 · Sexual-purpose or dating event';
+
+  @override
+  String get caseBack => 'Back to the queue';
+
+  @override
+  String caseTitle(String number) {
+    return 'Case $number';
+  }
+
+  @override
+  String get caseRefresh => 'Refresh';
+
+  @override
+  String get caseRetry => 'Retry';
+
+  @override
+  String get caseLoading => 'Loading the case';
+
+  @override
+  String get caseErrorTitle => 'The case did not load';
+
+  @override
+  String get caseErrorDescription => 'Try again in a moment.';
+
+  @override
+  String get caseOfflineTitle => 'No connection';
+
+  @override
+  String get caseOfflineDescription => 'Check your connection and try again.';
+
+  @override
+  String get caseNotFoundTitle => 'Case not found';
+
+  @override
+  String get caseNotFoundDescription =>
+      'It may have been removed or the link is wrong.';
+
+  @override
+  String get caseAssignToMe => 'Assign to me';
+
+  @override
+  String caseAssignTo(String name) {
+    return 'Assign to $name';
+  }
+
+  @override
+  String get caseUnassign => 'Unassign';
+
+  @override
+  String caseAssignedTo(String name) {
+    return 'Assigned to $name.';
+  }
+
+  @override
+  String get caseUnassigned => 'The case is now unassigned.';
+
+  @override
+  String get caseAssignErrorClosed =>
+      'The case is closed and cannot be reassigned.';
+
+  @override
+  String get caseAssignErrorInvalid =>
+      'That person cannot be assigned to cases.';
+
+  @override
+  String get caseAssignErrorForbidden => 'Your role cannot assign cases.';
+
+  @override
+  String get caseAssignError => 'The assignment did not go through. Try again.';
+
+  @override
+  String get caseSectionOverview => 'Case';
+
+  @override
+  String get caseFactKind => 'Kind';
+
+  @override
+  String get caseFactSource => 'Source';
+
+  @override
+  String get caseFactStatus => 'Status';
+
+  @override
+  String get caseFactSeverity => 'Severity';
+
+  @override
+  String get caseFactSuggestedSeverity => 'Suggested severity';
+
+  @override
+  String get caseFactCategory => 'Category';
+
+  @override
+  String get caseFactAssignee => 'Assignee';
+
+  @override
+  String get caseFactReceived => 'Received';
+
+  @override
+  String get caseFactLegalDeadline => 'Legal deadline';
+
+  @override
+  String get caseFactTargetDeadline => 'Target deadline';
+
+  @override
+  String get caseFactTriageDeadline => 'Triage deadline';
+
+  @override
+  String get caseFactReviewDue => 'Review due';
+
+  @override
+  String get caseFactOutcome => 'Outcome';
+
+  @override
+  String get caseFactBadFaith => 'Bad-faith report';
+
+  @override
+  String get caseFactGroup => 'Case group';
+
+  @override
+  String get caseYes => 'Yes';
+
+  @override
+  String get caseNo => 'No';
+
+  @override
+  String get caseNone => '-';
+
+  @override
+  String get caseSourceApp => 'App';
+
+  @override
+  String get caseSourceWebForm => 'Web form (guest)';
+
+  @override
+  String get caseSourceStaff => 'Registered by staff';
+
+  @override
+  String get caseSourceSystem => 'System';
+
+  @override
+  String get caseOutcomeActionTaken => 'Action taken';
+
+  @override
+  String get caseOutcomeNoViolation => 'No violation found';
+
+  @override
+  String caseDeadlineOverdue(String relative) {
+    return 'Overdue: $relative';
+  }
+
+  @override
+  String caseDeadlineAlerted(String relative) {
+    return '80 % of the time used: $relative';
+  }
+
+  @override
+  String caseDeadlineValue(String relative, String absolute) {
+    return '$relative, $absolute';
+  }
+
+  @override
+  String caseGroupValue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cases from the same target',
+      one: '$count case from the same target',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String caseInvitationFileValue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reports on the sender',
+      one: '$count report on the sender',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get caseOpenGroup => 'Open the case group';
+
+  @override
+  String get caseOpenInvitationFile => 'Open the invitation file';
+
+  @override
+  String get caseSectionReport => 'Report';
+
+  @override
+  String get caseNoDescription => 'No text: a one-tap report.';
+
+  @override
+  String get caseFactReporter => 'Reporter';
+
+  @override
+  String get caseReporterGuest => 'Guest (no account)';
+
+  @override
+  String get caseFactReporterEmail => 'Reporter e-mail';
+
+  @override
+  String get caseFactHappenedOffline => 'Happened offline';
+
+  @override
+  String get caseFactOfflineDate => 'Offline date';
+
+  @override
+  String get caseFactContactAllowed => 'Contact allowed';
+
+  @override
+  String get caseFactDepicted => 'Reporter is the depicted person';
+
+  @override
+  String get caseSectionEvidence => 'Evidence';
+
+  @override
+  String get caseNoEvidence => 'No evidence images.';
+
+  @override
+  String get caseEvidenceViewer => 'Evidence of the report';
+
+  @override
+  String get caseSectionTarget => 'Target as it was reported';
+
+  @override
+  String get caseFactTargetType => 'Type';
+
+  @override
+  String get caseFactTargetTitle => 'Title';
+
+  @override
+  String get caseFactTargetOwner => 'Owner';
+
+  @override
+  String get caseFactCaptured => 'Captured';
+
+  @override
+  String get caseTargetRemoved =>
+      'The content has been removed. This is the snapshot taken when it was reported.';
+
+  @override
+  String get caseNoSnapshot => 'No snapshot of the target was kept.';
+
+  @override
+  String get caseSnapshotNoDetails => 'The snapshot has no further details.';
+
+  @override
+  String get caseFactDescription => 'Description';
+
+  @override
+  String get caseFactStartsAt => 'Starts';
+
+  @override
+  String get caseFactPlace => 'Place';
+
+  @override
+  String get caseFactAbout => 'About';
+
+  @override
+  String get caseFactInvitationText => 'Invitation text';
+
+  @override
+  String get caseFactSender => 'Sender';
+
+  @override
+  String get caseFactEvent => 'Event';
+
+  @override
+  String get caseFactMessage => 'Reported message';
+
+  @override
+  String get caseSnapshotHistory => 'Change history';
+
+  @override
+  String get caseSnapshotMessages => 'Messages around it';
+
+  @override
+  String get caseSnapshotMessageReported => 'reported';
+
+  @override
+  String caseSnapshotMessageLine(String sender, String text) {
+    return '$sender: $text';
+  }
+
+  @override
+  String get caseSnapshotPhotos => 'Photos in the snapshot';
+
+  @override
+  String get caseSnapshotViewer => 'Snapshot photos';
+
+  @override
+  String get caseOpenProfile => 'Open the owner\'s profile';
+
+  @override
+  String get caseOpenEvent => 'Open the event card';
+
+  @override
+  String get caseSectionReporterCases => 'Earlier cases of the reporter';
+
+  @override
+  String get caseSectionOwnerCases => 'Earlier cases about the target\'s owner';
+
+  @override
+  String get caseHistoryFiled => 'Reports filed';
+
+  @override
+  String get caseHistoryBadFaith => 'Filed in bad faith';
+
+  @override
+  String get caseHistoryAgainst => 'Cases against';
+
+  @override
+  String get caseHistoryActions => 'Actions in the last 12 months';
+
+  @override
+  String get caseListColumnReporter => 'Reporter';
+
+  @override
+  String get caseListEmptyTitle => 'No other cases';
+
+  @override
+  String get caseListEmptyDescription => 'Nothing earlier is on record.';
+
+  @override
+  String get caseListErrorTitle => 'The list did not load';
+
+  @override
+  String get caseListErrorDescription => 'Try again in a moment.';
+
+  @override
+  String get caseListTableLabelReporter => 'Earlier cases of the reporter';
+
+  @override
+  String get caseListTableLabelOwner =>
+      'Earlier cases about the target\'s owner';
+
+  @override
+  String get caseSectionActions => 'Earlier actions';
+
+  @override
+  String get caseNoActions => 'No actions on this case yet.';
+
+  @override
+  String get caseActionsLabel => 'Actions on the case';
+
+  @override
+  String get caseActionInterim => 'interim';
+
+  @override
+  String caseActionLine(String type, String status) {
+    return '$type ($status)';
+  }
+
+  @override
+  String caseActionLineInterim(String type, String status) {
+    return '$type, interim ($status)';
+  }
+
+  @override
+  String caseActionDetail(String rule, String reason) {
+    return '$rule: $reason';
+  }
+
+  @override
+  String get caseActionApproveEvent => 'Event approved';
+
+  @override
+  String get caseActionDeclineEvent => 'Event declined';
+
+  @override
+  String get caseActionHideContent => 'Content hidden';
+
+  @override
+  String get caseActionRemoveContent => 'Content removed';
+
+  @override
+  String get caseActionHideProfilePhoto => 'Profile photo hidden';
+
+  @override
+  String get caseActionUnpublishEvent => 'Event unpublished';
+
+  @override
+  String get caseActionCancelEvent => 'Event cancelled';
+
+  @override
+  String get caseActionWarn => 'Warning';
+
+  @override
+  String get caseActionRestrict => 'Restriction';
+
+  @override
+  String get caseActionSuspend => 'Suspension';
+
+  @override
+  String get caseActionBan => 'Ban';
+
+  @override
+  String get caseActionRestore => 'Restored';
+
+  @override
+  String get caseActionLiftAutomatedDecision => 'Automated decision lifted';
+
+  @override
+  String get caseActionStatusScheduled => 'scheduled';
+
+  @override
+  String get caseActionStatusActive => 'active';
+
+  @override
+  String get caseActionStatusEnded => 'ended';
+
+  @override
+  String get caseActionStatusReverted => 'reverted';
+
+  @override
+  String get caseSectionReply => 'Reply to the reporter';
+
+  @override
+  String get caseNoReply => 'No reply has been sent yet.';
+
+  @override
+  String caseReplySent(String time, String name) {
+    return 'Sent $time by $name';
+  }
+
+  @override
+  String caseReplyAppealUntil(String time) {
+    return 'Can be appealed until $time';
+  }
+
+  @override
+  String get caseSectionTimeline => 'Timeline';
+
+  @override
+  String get caseTimelineLabel => 'Case timeline';
+
+  @override
+  String get caseNoTimeline => 'No steps yet.';
+
+  @override
+  String get caseTimelineSystem => 'System';
+
+  @override
+  String get caseGroupTitle => 'Case group';
+
+  @override
+  String get caseFileTitle => 'Invitation file';
+
+  @override
+  String get caseGroupTableLabel => 'Cases of the group';
+
+  @override
+  String get caseGroupNote => 'Every reporter of this group gets a reply.';
+
+  @override
+  String get caseGroupEmptyTitle => 'No cases in this group';
+
+  @override
+  String get caseGroupEmptyDescription => 'The group has no member cases.';
+
+  @override
+  String caseGroupPagination(int page, int pages) {
+    return 'Page $page of $pages';
+  }
 }

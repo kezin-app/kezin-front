@@ -1,9 +1,9 @@
 import 'package:admin_moderation/admin_moderation.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_severity.dart';
 import 'package:admin_moderation/src/features/queue/domain/entities/queue_assignee_filter.dart';
 import 'package:admin_moderation/src/features/queue/domain/entities/queue_filter.dart';
 import 'package:admin_moderation/src/features/queue/domain/entities/queue_item_kind.dart';
 import 'package:admin_moderation/src/features/queue/domain/entities/queue_page.dart';
-import 'package:admin_moderation/src/features/queue/domain/entities/queue_severity.dart';
 import 'package:admin_moderation/src/features/queue/domain/usecases/get_queue_use_case.dart';
 import 'package:admin_moderation/src/features/queue/presentation/blocs/queue/queue_bloc.dart';
 import 'package:admin_moderation/src/features/queue/presentation/widgets/queue_view.dart';
@@ -189,7 +189,7 @@ void main() {
         const GetQueueParams(
           filter: QueueFilter(
             itemKind: QueueItemKind.caseGroup,
-            severity: QueueSeverity.s1,
+            severity: ReportSeverity.s1,
             assignee: QueueAssigneeFilter.unassigned,
             overdueOnly: true,
           ),
