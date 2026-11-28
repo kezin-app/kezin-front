@@ -1,10 +1,11 @@
+import 'package:admin_moderation/src/common/domain/entities/report_case_kind.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_case_status.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_severity.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/admin_moderation_context_x.dart';
+import 'package:admin_moderation/src/common/presentation/extensions/report_labels_x.dart';
 import 'package:admin_moderation/src/features/queue/domain/entities/queue_assignee_filter.dart';
-import 'package:admin_moderation/src/features/queue/domain/entities/queue_case_kind.dart';
-import 'package:admin_moderation/src/features/queue/domain/entities/queue_case_status.dart';
 import 'package:admin_moderation/src/features/queue/domain/entities/queue_filter.dart';
 import 'package:admin_moderation/src/features/queue/domain/entities/queue_item_kind.dart';
-import 'package:admin_moderation/src/features/queue/domain/entities/queue_severity.dart';
 import 'package:admin_moderation/src/features/queue/presentation/extensions/queue_labels_x.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
@@ -68,12 +69,12 @@ class _QueueFilterPanelState extends State<QueueFilterPanel> {
             title: l10n.queueFilterCaseKind,
             options: [
               all,
-              for (final kind in QueueCaseKind.values)
+              for (final kind in ReportCaseKind.values)
                 KezinFilterOption(id: kind.name, label: kind.label(l10n)),
             ],
             selectedId: _draft.caseKind?.name ?? _all,
             onSelected: (id) => _change(
-              caseKind: QueueCaseKind.values.asNameMap()[id],
+              caseKind: ReportCaseKind.values.asNameMap()[id],
               clearCaseKind: id == _all,
             ),
           ),
@@ -81,7 +82,7 @@ class _QueueFilterPanelState extends State<QueueFilterPanel> {
             title: l10n.queueFilterSeverity,
             options: [
               all,
-              for (final severity in QueueSeverity.values)
+              for (final severity in ReportSeverity.values)
                 KezinFilterOption(
                   id: severity.name,
                   label: severity.name.toUpperCase(),
@@ -89,7 +90,7 @@ class _QueueFilterPanelState extends State<QueueFilterPanel> {
             ],
             selectedId: _draft.severity?.name ?? _all,
             onSelected: (id) => _change(
-              severity: QueueSeverity.values.asNameMap()[id],
+              severity: ReportSeverity.values.asNameMap()[id],
               clearSeverity: id == _all,
             ),
           ),
@@ -97,12 +98,12 @@ class _QueueFilterPanelState extends State<QueueFilterPanel> {
             title: l10n.queueFilterStatus,
             options: [
               all,
-              for (final status in QueueCaseStatus.values)
+              for (final status in ReportCaseStatus.values)
                 KezinFilterOption(id: status.name, label: status.label(l10n)),
             ],
             selectedId: _draft.status?.name ?? _all,
             onSelected: (id) => _change(
-              status: QueueCaseStatus.values.asNameMap()[id],
+              status: ReportCaseStatus.values.asNameMap()[id],
               clearStatus: id == _all,
             ),
           ),
@@ -140,11 +141,11 @@ class _QueueFilterPanelState extends State<QueueFilterPanel> {
   void _change({
     QueueItemKind? itemKind,
     bool clearItemKind = false,
-    QueueCaseKind? caseKind,
+    ReportCaseKind? caseKind,
     bool clearCaseKind = false,
-    QueueSeverity? severity,
+    ReportSeverity? severity,
     bool clearSeverity = false,
-    QueueCaseStatus? status,
+    ReportCaseStatus? status,
     bool clearStatus = false,
     QueueAssigneeFilter? assignee,
     bool? overdueOnly,

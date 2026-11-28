@@ -149,5 +149,271 @@
   "queueCategoryR14": "R14 · Политическое собрание",
   "queueCategoryR15": "R15 · Действие платформы",
   "queueCategoryR16": "R16 · Другое",
-  "queueCategoryR17": "R17 · Встреча с сексуальной целью или для знакомств"
+  "queueCategoryR17": "R17 · Встреча с сексуальной целью или для знакомств",
+  "caseBack": "Назад к очереди",
+  "caseTitle": "Обращение {number}",
+  "@caseTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "caseRefresh": "Обновить",
+  "caseRetry": "Повторить",
+  "caseLoading": "Загрузка обращения",
+  "caseErrorTitle": "Не удалось загрузить обращение",
+  "caseErrorDescription": "Повторите через минуту.",
+  "caseOfflineTitle": "Нет соединения",
+  "caseOfflineDescription": "Проверьте соединение и повторите.",
+  "caseNotFoundTitle": "Обращение не найдено",
+  "caseNotFoundDescription": "Возможно, его удалили или ссылка неверна.",
+  "caseAssignToMe": "Назначить на меня",
+  "caseAssignTo": "Назначить: {name}",
+  "@caseAssignTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "caseUnassign": "Снять исполнителя",
+  "caseAssignedTo": "Исполнитель: {name}.",
+  "@caseAssignedTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "caseUnassigned": "Исполнитель снят.",
+  "caseAssignErrorClosed": "Обращение закрыто, исполнителя нельзя менять.",
+  "caseAssignErrorInvalid": "Этому сотруднику нельзя назначать обращения.",
+  "caseAssignErrorForbidden": "Ваша роль не позволяет назначать исполнителей.",
+  "caseAssignError": "Назначение не сохранилось. Повторите.",
+  "caseSectionOverview": "Обращение",
+  "caseFactKind": "Тип",
+  "caseFactSource": "Источник",
+  "caseFactStatus": "Статус",
+  "caseFactSeverity": "Серьёзность",
+  "caseFactSuggestedSeverity": "Рекомендуемая серьёзность",
+  "caseFactCategory": "Категория",
+  "caseFactAssignee": "Исполнитель",
+  "caseFactReceived": "Получено",
+  "caseFactLegalDeadline": "Юридический срок",
+  "caseFactTargetDeadline": "Целевой срок",
+  "caseFactTriageDeadline": "Срок оценки",
+  "caseFactReviewDue": "Срок проверки",
+  "caseFactOutcome": "Итог",
+  "caseFactBadFaith": "Недобросовестная жалоба",
+  "caseFactGroup": "Группа обращений",
+  "caseYes": "Да",
+  "caseNo": "Нет",
+  "caseNone": "-",
+  "caseSourceApp": "Приложение",
+  "caseSourceWebForm": "Веб-форма (гость)",
+  "caseSourceStaff": "Зарегистрировано сотрудником",
+  "caseSourceSystem": "Система",
+  "caseOutcomeActionTaken": "Принято решение",
+  "caseOutcomeNoViolation": "Нарушение не найдено",
+  "caseDeadlineOverdue": "Просрочено: {relative}",
+  "@caseDeadlineOverdue": {
+    "placeholders": {
+      "relative": {
+        "type": "String"
+      }
+    }
+  },
+  "caseDeadlineAlerted": "Использовано 80 % времени: {relative}",
+  "@caseDeadlineAlerted": {
+    "placeholders": {
+      "relative": {
+        "type": "String"
+      }
+    }
+  },
+  "caseDeadlineValue": "{relative}, {absolute}",
+  "@caseDeadlineValue": {
+    "placeholders": {
+      "relative": {
+        "type": "String"
+      },
+      "absolute": {
+        "type": "String"
+      }
+    }
+  },
+  "caseGroupValue": "{count, plural, one{{count} обращение по одному объекту} few{{count} обращения по одному объекту} many{{count} обращений по одному объекту} other{{count} обращения по одному объекту}}",
+  "@caseGroupValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caseInvitationFileValue": "{count, plural, one{{count} жалоба на отправителя} few{{count} жалобы на отправителя} many{{count} жалоб на отправителя} other{{count} жалобы на отправителя}}",
+  "@caseInvitationFileValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caseOpenGroup": "Открыть группу обращений",
+  "caseOpenInvitationFile": "Открыть досье приглашений",
+  "caseSectionReport": "Жалоба",
+  "caseNoDescription": "Без текста: жалоба в одно нажатие.",
+  "caseFactReporter": "Автор жалобы",
+  "caseReporterGuest": "Гость (без аккаунта)",
+  "caseFactReporterEmail": "E-mail автора",
+  "caseFactHappenedOffline": "Произошло офлайн",
+  "caseFactOfflineDate": "Дата офлайн-встречи",
+  "caseFactContactAllowed": "Можно связаться",
+  "caseFactDepicted": "Автор — изображённый человек",
+  "caseSectionEvidence": "Доказательства",
+  "caseNoEvidence": "Изображений нет.",
+  "caseEvidenceViewer": "Доказательства к жалобе",
+  "caseSectionTarget": "Объект на момент жалобы",
+  "caseFactTargetType": "Тип",
+  "caseFactTargetTitle": "Название",
+  "caseFactTargetOwner": "Владелец",
+  "caseFactCaptured": "Снимок сделан",
+  "caseTargetRemoved": "Контент удалён. Это снимок на момент жалобы.",
+  "caseNoSnapshot": "Снимок объекта не сохранён.",
+  "caseSnapshotNoDetails": "В снимке нет других данных.",
+  "caseFactDescription": "Описание",
+  "caseFactStartsAt": "Начало",
+  "caseFactPlace": "Место",
+  "caseFactAbout": "О себе",
+  "caseFactInvitationText": "Текст приглашения",
+  "caseFactSender": "Отправитель",
+  "caseFactEvent": "Встреча",
+  "caseFactMessage": "Сообщение, на которое пожаловались",
+  "caseSnapshotHistory": "История изменений",
+  "caseSnapshotMessages": "Сообщения рядом",
+  "caseSnapshotMessageReported": "жалоба",
+  "caseSnapshotMessageLine": "{sender}: {text}",
+  "@caseSnapshotMessageLine": {
+    "placeholders": {
+      "sender": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "caseSnapshotPhotos": "Фото в снимке",
+  "caseSnapshotViewer": "Фото из снимка",
+  "caseOpenProfile": "Открыть профиль владельца",
+  "caseOpenEvent": "Открыть карточку встречи",
+  "caseSectionReporterCases": "Другие обращения автора жалобы",
+  "caseSectionOwnerCases": "Другие обращения на владельца объекта",
+  "caseHistoryFiled": "Подано жалоб",
+  "caseHistoryBadFaith": "Недобросовестных",
+  "caseHistoryAgainst": "Жалоб на него",
+  "caseHistoryActions": "Мер за 12 месяцев",
+  "caseListColumnReporter": "Автор жалобы",
+  "caseListEmptyTitle": "Других обращений нет",
+  "caseListEmptyDescription": "Раньше обращений не было.",
+  "caseListErrorTitle": "Не удалось загрузить список",
+  "caseListErrorDescription": "Повторите через минуту.",
+  "caseListTableLabelReporter": "Другие обращения автора жалобы",
+  "caseListTableLabelOwner": "Другие обращения на владельца объекта",
+  "caseSectionActions": "Принятые меры",
+  "caseNoActions": "По обращению мер пока нет.",
+  "caseActionsLabel": "Меры по обращению",
+  "caseActionInterim": "временная",
+  "caseActionLine": "{type} ({status})",
+  "@caseActionLine": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionLineInterim": "{type}, временная ({status})",
+  "@caseActionLineInterim": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionDetail": "{rule}: {reason}",
+  "@caseActionDetail": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionApproveEvent": "Встреча одобрена",
+  "caseActionDeclineEvent": "Встреча отклонена",
+  "caseActionHideContent": "Контент скрыт",
+  "caseActionRemoveContent": "Контент удалён",
+  "caseActionHideProfilePhoto": "Фото профиля скрыто",
+  "caseActionUnpublishEvent": "Встреча снята с публикации",
+  "caseActionCancelEvent": "Встреча отменена",
+  "caseActionWarn": "Предупреждение",
+  "caseActionRestrict": "Ограничение",
+  "caseActionSuspend": "Приостановка",
+  "caseActionBan": "Блокировка",
+  "caseActionRestore": "Восстановлено",
+  "caseActionLiftAutomatedDecision": "Автоматическое решение отменено",
+  "caseActionStatusScheduled": "запланирована",
+  "caseActionStatusActive": "действует",
+  "caseActionStatusEnded": "завершена",
+  "caseActionStatusReverted": "отменена",
+  "caseSectionReply": "Ответ автору жалобы",
+  "caseNoReply": "Ответ ещё не отправлен.",
+  "caseReplySent": "Отправлено {time}, автор ответа: {name}",
+  "@caseReplySent": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "caseReplyAppealUntil": "Можно обжаловать до {time}",
+  "@caseReplyAppealUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "caseSectionTimeline": "История обращения",
+  "caseTimelineLabel": "История обращения",
+  "caseNoTimeline": "Шагов пока нет.",
+  "caseTimelineSystem": "Система",
+  "caseGroupTitle": "Группа обращений",
+  "caseFileTitle": "Досье приглашений",
+  "caseGroupTableLabel": "Обращения группы",
+  "caseGroupNote": "Каждый автор жалобы в этой группе получит ответ.",
+  "caseGroupEmptyTitle": "В группе нет обращений",
+  "caseGroupEmptyDescription": "У группы нет обращений.",
+  "caseGroupPagination": "Страница {page} из {pages}",
+  "@caseGroupPagination": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "pages": {
+        "type": "int"
+      }
+    }
+  }
 }

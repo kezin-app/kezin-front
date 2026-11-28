@@ -1,5 +1,9 @@
+import 'package:admin_moderation/src/features/case/presentation/screens/admin_case_group_screen.dart';
+import 'package:admin_moderation/src/features/case/presentation/screens/admin_case_screen.dart';
+import 'package:admin_moderation/src/features/case/presentation/screens/admin_invitation_file_screen.dart';
 import 'package:admin_moderation/src/features/queue/presentation/screens/admin_queue_screen.dart';
 import 'package:auto_route/auto_route.dart';
+import 'package:flutter/widgets.dart';
 import 'package:shared/admin_navigation.dart';
 
 part 'admin_moderation_router.gr.dart';
@@ -19,4 +23,53 @@ final List<AutoRoute> adminModerationRoutes = [
     page: AdminQueueRoute.page,
     path: AdminSection.moderation.segment,
   ),
+  AutoRoute(
+    page: AdminCaseRoute.page,
+    path: '${AdminModerationPaths.cases}/:caseId',
+  ),
+  AutoRoute(
+    page: AdminCaseGroupRoute.page,
+    path: '${AdminModerationPaths.groups}/:groupId',
+  ),
+  AutoRoute(
+    page: AdminInvitationFileRoute.page,
+    path: '${AdminModerationPaths.files}/:groupId',
+  ),
 ];
+
+/// The paths of the moderation section under `/home`: the queue is the
+/// section's own segment, the rest are below it.
+abstract final class AdminModerationPaths {
+  static const queue = 'moderation';
+  static const cases = 'moderation/cases';
+  static const groups = 'moderation/groups';
+  static const files = 'moderation/files';
+
+  /// The absolute path of a case, a group or an invitation file.
+  static String caseOf(String caseId) =>
+      '/home/$cases/${Uri.encodeComponent(caseId)}';
+  static String groupOf(String groupId) =>
+      '/home/$groups/${Uri.encodeComponent(groupId)}';
+  static String fileOf(String groupId) =>
+      '/home/$files/${Uri.encodeComponent(groupId)}';
+}
+
+/// Registers what opens a case, a case group and an invitation file in
+/// [registry], so a queue row, a prior case or a group member opens its
+/// screen (ADMIN-MODULES.md §4). [open] opens an absolute path of the admin
+/// router; `apps/admin_app` passes its own router's.
+void registerAdminModerationRoutes(
+  AdminRouteRegistry registry,
+  void Function(String path) open,
+) {
+  registry
+    ..register<AdminCaseRouteContract>(
+      (contract) => open(AdminModerationPaths.caseOf(contract.caseId)),
+    )
+    ..register<AdminCaseGroupRouteContract>(
+      (contract) => open(AdminModerationPaths.groupOf(contract.caseGroupId)),
+    )
+    ..register<AdminInvitationFileRouteContract>(
+      (contract) => open(AdminModerationPaths.fileOf(contract.groupId)),
+    );
+}

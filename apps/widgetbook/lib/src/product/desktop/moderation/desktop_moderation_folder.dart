@@ -7,11 +7,12 @@ import 'package:shared/ui_desktop.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 /// `Product / Desktop / Moderation`: the moderation queue components of the
-/// Web Admin (BRQ-13 S1, A2): `DeadlineBadge`, `QueueTable` and
-/// `QueueFilterContent`, one use case per deadline state and per table
-/// state. They are composed from design-system components and are still to
-/// be drawn in Figma (deferred-work entry of story 202.1). Sample texts are
-/// catalogue content, not app text.
+/// Web Admin (BRQ-13 S1, A2, A3): `DeadlineBadge`, `QueueTable`,
+/// `QueueFilterContent` and the case view parts `CaseSection`, `CaseFacts`,
+/// `CaseTimeline` and `CaseListTable`, one use case per deadline state and
+/// per table state. They are composed from design-system components and are
+/// still to be drawn in Figma (deferred-work entries of stories 202.1 and
+/// 202.2). Sample texts are catalogue content, not app text.
 abstract final class DesktopModerationFolder {
   static const String name = 'Moderation';
 
@@ -20,6 +21,10 @@ abstract final class DesktopModerationFolder {
     'DeadlineBadge',
     'QueueTable',
     'QueueFilterContent',
+    'CaseSection',
+    'CaseFacts',
+    'CaseTimeline',
+    'CaseListTable',
   ];
 
   static const List<double> badgeWidths = [240, 160];
@@ -29,6 +34,62 @@ abstract final class DesktopModerationFolder {
   static const List<double> filterWidths = [400, 520];
 
   static const double tableHeight = 560;
+
+  static const List<double> caseWidths = [720, 480];
+
+  static const KezinCaseListTableLabels caseListLabels =
+      KezinCaseListTableLabels(
+        tableLabel: 'Обращения группы',
+        caseColumn: 'Обращение',
+        kindColumn: 'Тип',
+        targetColumn: 'Объект',
+        reporterColumn: 'Автор жалобы',
+        statusColumn: 'Статус',
+        severityColumn: 'Серьёзность',
+        deadlineColumn: 'Юридический срок',
+      );
+
+  static const List<KezinCaseFact> sampleFacts = [
+    KezinCaseFact(label: 'Категория', value: 'Спам'),
+    KezinCaseFact(label: 'Серьёзность', value: 'S2'),
+    KezinCaseFact(label: 'Исполнитель', value: 'Не назначено'),
+    KezinCaseFact(
+      label: 'Юридический срок',
+      value: 'Просрочено на 2 дня',
+      isAlert: true,
+    ),
+  ];
+
+  static const List<KezinCaseTimelineEntry> sampleTimeline = [
+    KezinCaseTimelineEntry(
+      statusLabel: 'Получено',
+      timeLabel: '1 нояб., 10:00',
+    ),
+    KezinCaseTimelineEntry(
+      statusLabel: 'Рассмотрено',
+      timeLabel: '2 нояб., 12:30',
+      actorLabel: 'Модератор',
+    ),
+  ];
+
+  static const List<String> listStates = ['Default', 'Loading', 'Empty'];
+
+  static List<KezinCaseListRow> sampleCases() => [
+    for (final (index, name) in ['Айгерим', 'Дамир', 'Марат'].indexed)
+      KezinCaseListRow(
+        id: 'case-$index',
+        caseNumberLabel: 'C-2026-04${index + 10}',
+        caseKindLabel: 'Жалоба',
+        statusLabel: 'Получено',
+        severityLabel: 'S2',
+        targetLabel: 'Пикник на крыше',
+        reporterLabel: name,
+        deadline: KezinQueueDeadline(
+          relativeLabel: 'через ${index + 2} дня',
+          absoluteLabel: '${index + 5} дек., 10:00',
+        ),
+      ),
+  ];
 
   static const String legalDeadline = 'Юридический срок';
 
@@ -163,6 +224,10 @@ abstract final class DesktopModerationFolder {
     _deadlineBadge(),
     _queueTable(),
     _queueFilterContent(),
+    _caseSection(),
+    _caseFacts(),
+    _caseTimeline(),
+    _caseListTable(),
   ];
 
   static WidgetbookFolder folder() =>
@@ -238,6 +303,100 @@ abstract final class DesktopModerationFolder {
           child: const _QueueFilterHost(),
         ),
       ),
+    ],
+  );
+
+  static WidgetbookComponent _caseSection() => WidgetbookComponent(
+    name: 'CaseSection',
+    useCases: [
+      WidgetbookUseCase(
+        name: 'Default',
+        builder: (context) => ActionStage(
+          width: _width(context, caseWidths),
+          child: const Padding(
+            padding: EdgeInsets.all(KezinSpacing.spacing16),
+            child: KezinCaseSection(
+              title: 'Автор жалобы',
+              child: Text('Айгерим, 3 жалобы за последний год.'),
+            ),
+          ),
+        ),
+      ),
+    ],
+  );
+
+  static WidgetbookComponent _caseFacts() => WidgetbookComponent(
+    name: 'CaseFacts',
+    useCases: [
+      WidgetbookUseCase(
+        name: 'Default',
+        builder: (context) => ActionStage(
+          width: _width(context, caseWidths),
+          child: const Padding(
+            padding: EdgeInsets.all(KezinSpacing.spacing16),
+            child: KezinCaseFacts(facts: sampleFacts),
+          ),
+        ),
+      ),
+    ],
+  );
+
+  static WidgetbookComponent _caseTimeline() => WidgetbookComponent(
+    name: 'CaseTimeline',
+    useCases: [
+      WidgetbookUseCase(
+        name: 'Default',
+        builder: (context) => ActionStage(
+          width: _width(context, caseWidths),
+          child: const Padding(
+            padding: EdgeInsets.all(KezinSpacing.spacing16),
+            child: KezinCaseTimeline(
+              label: 'История обращения',
+              entries: sampleTimeline,
+            ),
+          ),
+        ),
+      ),
+      WidgetbookUseCase(
+        name: 'Empty',
+        builder: (context) => ActionStage(
+          width: _width(context, caseWidths),
+          child: const Padding(
+            padding: EdgeInsets.all(KezinSpacing.spacing16),
+            child: KezinCaseTimeline(
+              label: 'История обращения',
+              entries: [],
+              emptyLabel: 'Шагов пока нет.',
+            ),
+          ),
+        ),
+      ),
+    ],
+  );
+
+  static WidgetbookComponent _caseListTable() => WidgetbookComponent(
+    name: 'CaseListTable',
+    useCases: [
+      for (final state in listStates)
+        WidgetbookUseCase(
+          name: state,
+          builder: (context) => ActionStage(
+            width: _width(context, tableWidths),
+            child: SizedBox(
+              height: tableHeight,
+              child: KezinCaseListTable(
+                rows: state == 'Default' ? sampleCases() : const [],
+                labels: caseListLabels,
+                empty: const KezinTableMessage(
+                  title: 'Обращений нет',
+                  description: 'В этой группе пока нет обращений.',
+                ),
+                loading: state == 'Loading',
+                onRowTap: (_) {},
+              ),
+            ),
+          ),
+        ),
     ],
   );
 }

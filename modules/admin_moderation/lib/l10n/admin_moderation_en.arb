@@ -149,5 +149,271 @@
   "queueCategoryR14": "R14 · Political assembly",
   "queueCategoryR15": "R15 · Platform action",
   "queueCategoryR16": "R16 · Other",
-  "queueCategoryR17": "R17 · Sexual-purpose or dating event"
+  "queueCategoryR17": "R17 · Sexual-purpose or dating event",
+  "caseBack": "Back to the queue",
+  "caseTitle": "Case {number}",
+  "@caseTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "caseRefresh": "Refresh",
+  "caseRetry": "Retry",
+  "caseLoading": "Loading the case",
+  "caseErrorTitle": "The case did not load",
+  "caseErrorDescription": "Try again in a moment.",
+  "caseOfflineTitle": "No connection",
+  "caseOfflineDescription": "Check your connection and try again.",
+  "caseNotFoundTitle": "Case not found",
+  "caseNotFoundDescription": "It may have been removed or the link is wrong.",
+  "caseAssignToMe": "Assign to me",
+  "caseAssignTo": "Assign to {name}",
+  "@caseAssignTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "caseUnassign": "Unassign",
+  "caseAssignedTo": "Assigned to {name}.",
+  "@caseAssignedTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "caseUnassigned": "The case is now unassigned.",
+  "caseAssignErrorClosed": "The case is closed and cannot be reassigned.",
+  "caseAssignErrorInvalid": "That person cannot be assigned to cases.",
+  "caseAssignErrorForbidden": "Your role cannot assign cases.",
+  "caseAssignError": "The assignment did not go through. Try again.",
+  "caseSectionOverview": "Case",
+  "caseFactKind": "Kind",
+  "caseFactSource": "Source",
+  "caseFactStatus": "Status",
+  "caseFactSeverity": "Severity",
+  "caseFactSuggestedSeverity": "Suggested severity",
+  "caseFactCategory": "Category",
+  "caseFactAssignee": "Assignee",
+  "caseFactReceived": "Received",
+  "caseFactLegalDeadline": "Legal deadline",
+  "caseFactTargetDeadline": "Target deadline",
+  "caseFactTriageDeadline": "Triage deadline",
+  "caseFactReviewDue": "Review due",
+  "caseFactOutcome": "Outcome",
+  "caseFactBadFaith": "Bad-faith report",
+  "caseFactGroup": "Case group",
+  "caseYes": "Yes",
+  "caseNo": "No",
+  "caseNone": "-",
+  "caseSourceApp": "App",
+  "caseSourceWebForm": "Web form (guest)",
+  "caseSourceStaff": "Registered by staff",
+  "caseSourceSystem": "System",
+  "caseOutcomeActionTaken": "Action taken",
+  "caseOutcomeNoViolation": "No violation found",
+  "caseDeadlineOverdue": "Overdue: {relative}",
+  "@caseDeadlineOverdue": {
+    "placeholders": {
+      "relative": {
+        "type": "String"
+      }
+    }
+  },
+  "caseDeadlineAlerted": "80 % of the time used: {relative}",
+  "@caseDeadlineAlerted": {
+    "placeholders": {
+      "relative": {
+        "type": "String"
+      }
+    }
+  },
+  "caseDeadlineValue": "{relative}, {absolute}",
+  "@caseDeadlineValue": {
+    "placeholders": {
+      "relative": {
+        "type": "String"
+      },
+      "absolute": {
+        "type": "String"
+      }
+    }
+  },
+  "caseGroupValue": "{count, plural, one{{count} case from the same target} other{{count} cases from the same target}}",
+  "@caseGroupValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caseInvitationFileValue": "{count, plural, one{{count} report on the sender} other{{count} reports on the sender}}",
+  "@caseInvitationFileValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caseOpenGroup": "Open the case group",
+  "caseOpenInvitationFile": "Open the invitation file",
+  "caseSectionReport": "Report",
+  "caseNoDescription": "No text: a one-tap report.",
+  "caseFactReporter": "Reporter",
+  "caseReporterGuest": "Guest (no account)",
+  "caseFactReporterEmail": "Reporter e-mail",
+  "caseFactHappenedOffline": "Happened offline",
+  "caseFactOfflineDate": "Offline date",
+  "caseFactContactAllowed": "Contact allowed",
+  "caseFactDepicted": "Reporter is the depicted person",
+  "caseSectionEvidence": "Evidence",
+  "caseNoEvidence": "No evidence images.",
+  "caseEvidenceViewer": "Evidence of the report",
+  "caseSectionTarget": "Target as it was reported",
+  "caseFactTargetType": "Type",
+  "caseFactTargetTitle": "Title",
+  "caseFactTargetOwner": "Owner",
+  "caseFactCaptured": "Captured",
+  "caseTargetRemoved": "The content has been removed. This is the snapshot taken when it was reported.",
+  "caseNoSnapshot": "No snapshot of the target was kept.",
+  "caseSnapshotNoDetails": "The snapshot has no further details.",
+  "caseFactDescription": "Description",
+  "caseFactStartsAt": "Starts",
+  "caseFactPlace": "Place",
+  "caseFactAbout": "About",
+  "caseFactInvitationText": "Invitation text",
+  "caseFactSender": "Sender",
+  "caseFactEvent": "Event",
+  "caseFactMessage": "Reported message",
+  "caseSnapshotHistory": "Change history",
+  "caseSnapshotMessages": "Messages around it",
+  "caseSnapshotMessageReported": "reported",
+  "caseSnapshotMessageLine": "{sender}: {text}",
+  "@caseSnapshotMessageLine": {
+    "placeholders": {
+      "sender": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "caseSnapshotPhotos": "Photos in the snapshot",
+  "caseSnapshotViewer": "Snapshot photos",
+  "caseOpenProfile": "Open the owner's profile",
+  "caseOpenEvent": "Open the event card",
+  "caseSectionReporterCases": "Earlier cases of the reporter",
+  "caseSectionOwnerCases": "Earlier cases about the target's owner",
+  "caseHistoryFiled": "Reports filed",
+  "caseHistoryBadFaith": "Filed in bad faith",
+  "caseHistoryAgainst": "Cases against",
+  "caseHistoryActions": "Actions in the last 12 months",
+  "caseListColumnReporter": "Reporter",
+  "caseListEmptyTitle": "No other cases",
+  "caseListEmptyDescription": "Nothing earlier is on record.",
+  "caseListErrorTitle": "The list did not load",
+  "caseListErrorDescription": "Try again in a moment.",
+  "caseListTableLabelReporter": "Earlier cases of the reporter",
+  "caseListTableLabelOwner": "Earlier cases about the target's owner",
+  "caseSectionActions": "Earlier actions",
+  "caseNoActions": "No actions on this case yet.",
+  "caseActionsLabel": "Actions on the case",
+  "caseActionInterim": "interim",
+  "caseActionLine": "{type} ({status})",
+  "@caseActionLine": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionLineInterim": "{type}, interim ({status})",
+  "@caseActionLineInterim": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionDetail": "{rule}: {reason}",
+  "@caseActionDetail": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionApproveEvent": "Event approved",
+  "caseActionDeclineEvent": "Event declined",
+  "caseActionHideContent": "Content hidden",
+  "caseActionRemoveContent": "Content removed",
+  "caseActionHideProfilePhoto": "Profile photo hidden",
+  "caseActionUnpublishEvent": "Event unpublished",
+  "caseActionCancelEvent": "Event cancelled",
+  "caseActionWarn": "Warning",
+  "caseActionRestrict": "Restriction",
+  "caseActionSuspend": "Suspension",
+  "caseActionBan": "Ban",
+  "caseActionRestore": "Restored",
+  "caseActionLiftAutomatedDecision": "Automated decision lifted",
+  "caseActionStatusScheduled": "scheduled",
+  "caseActionStatusActive": "active",
+  "caseActionStatusEnded": "ended",
+  "caseActionStatusReverted": "reverted",
+  "caseSectionReply": "Reply to the reporter",
+  "caseNoReply": "No reply has been sent yet.",
+  "caseReplySent": "Sent {time} by {name}",
+  "@caseReplySent": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "caseReplyAppealUntil": "Can be appealed until {time}",
+  "@caseReplyAppealUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "caseSectionTimeline": "Timeline",
+  "caseTimelineLabel": "Case timeline",
+  "caseNoTimeline": "No steps yet.",
+  "caseTimelineSystem": "System",
+  "caseGroupTitle": "Case group",
+  "caseFileTitle": "Invitation file",
+  "caseGroupTableLabel": "Cases of the group",
+  "caseGroupNote": "Every reporter of this group gets a reply.",
+  "caseGroupEmptyTitle": "No cases in this group",
+  "caseGroupEmptyDescription": "The group has no member cases.",
+  "caseGroupPagination": "Page {page} of {pages}",
+  "@caseGroupPagination": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "pages": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -1,0 +1,109 @@
+import 'package:admin_moderation/src/common/presentation/extensions/admin_moderation_context_x.dart';
+import 'package:admin_moderation/src/features/case/presentation/blocs/case/case_bloc.dart';
+import 'package:admin_moderation/src/features/case/presentation/blocs/case_assignment/case_assignment_bloc.dart';
+import 'package:admin_moderation/src/features/case/presentation/extensions/case_failure_text_x.dart';
+import 'package:admin_moderation/src/features/case/presentation/widgets/case_content.dart';
+import 'package:auto_route/auto_route.dart';
+import 'package:core/core.dart';
+import 'package:design_system/design_system.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/admin_navigation.dart';
+import 'package:shared/shared.dart';
+import 'package:shared/ui_desktop.dart';
+
+/// The case screen body (BRQ-13 S1 step 3): loading, the case, or one of
+/// its states: a `403` shows "Not available for your role", a missing case
+/// "Case not found", no network "No connection", any other failure a retry.
+/// An assignment's result is a snackbar and replaces the case on screen.
+class CaseView extends StatelessWidget {
+  const CaseView({super.key});
+
+  @override
+  Widget build(BuildContext context) =>
+      BlocListener<CaseAssignmentBloc, CaseAssignmentState>(
+        listenWhen: (previous, current) => previous.status != current.status,
+        listener: (context, state) {
+          final l10n = context.l10n;
+          final failure = state.failure;
+          final assigned = state.assigned;
+          if (failure != null) {
+            KezinSnackbar.show(
+              context,
+              message: failure.assignmentMessage(l10n),
+              tone: KezinSnackbarTone.error,
+            );
+          } else if (assigned != null && state.status is SuccessStateStatus) {
+            context.read<CaseBloc>().add(CaseReplacedEvent(assigned));
+            final assignee = assigned.assignee;
+            KezinSnackbar.show(
+              context,
+              message: assignee == null
+                  ? l10n.caseUnassigned
+                  : l10n.caseAssignedTo(assignee.displayName),
+            );
+          }
+        },
+        child: BlocConsumer<CaseBloc, CaseState>(
+          listenWhen: (previous, current) =>
+              previous.status != current.status &&
+              current.failure != null &&
+              current.opened != null,
+          listener: (context, state) => KezinSnackbar.show(
+            context,
+            message: state.failure?.messageTextOrDefault(context) ?? '',
+            tone: KezinSnackbarTone.error,
+          ),
+          builder: (context, state) {
+            final l10n = context.l10n;
+            final opened = state.opened;
+            final failure = state.failure;
+            if (opened != null) {
+              return CaseContent(
+                opened: opened,
+                loadedAt: state.loadedAt ?? DateTime.now(),
+                refreshing: state.status.isLoading,
+              );
+            }
+            if (failure == null) {
+              return Center(
+                child: KezinProgress(
+                  type: KezinProgressType.circular,
+                  semanticLabel: l10n.caseLoading,
+                ),
+              );
+            }
+            if (failure.isForbidden) {
+              return const Center(child: AdminNotAvailableState());
+            }
+            final missing = failure.isCaseNotFound;
+            final offline = failure is NoConnectionFailure;
+            return Center(
+              child: KezinStateView(
+                type: missing
+                    ? KezinStateViewType.empty
+                    : offline
+                    ? KezinStateViewType.offline
+                    : KezinStateViewType.error,
+                title: missing
+                    ? l10n.caseNotFoundTitle
+                    : offline
+                    ? l10n.caseOfflineTitle
+                    : l10n.caseErrorTitle,
+                description: missing
+                    ? l10n.caseNotFoundDescription
+                    : offline
+                    ? l10n.caseOfflineDescription
+                    : l10n.caseErrorDescription,
+                actionLabel: missing ? l10n.caseBack : l10n.caseRetry,
+                onAction: missing
+                    ? () => context.router.maybePop()
+                    : () => context.read<CaseBloc>().add(
+                        const CaseRefreshedEvent(),
+                      ),
+              ),
+            );
+          },
+        ),
+      );
+}

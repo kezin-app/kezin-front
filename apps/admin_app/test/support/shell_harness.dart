@@ -21,6 +21,28 @@ class MockCoreNavigationBloc extends Mock implements CoreNavigationBloc {}
 
 class _MockHeadersProvider extends Mock implements ApiRequestHeadersProvider {}
 
+/// The staff the use cases of the modules read through the contract; the
+/// harness sets it when a role signs in, since the mocked session bloc does
+/// not feed the real session store.
+class HarnessStaffSession implements AdminStaffSessionContract {
+  AdminCurrentStaff? staff;
+
+  @override
+  AdminCurrentStaff? get currentStaff => staff;
+
+  @override
+  Stream<AdminCurrentStaff?> get currentStaffChanges =>
+      const Stream<AdminCurrentStaff?>.empty();
+}
+
+/// The ids of the staff the fake reports data sources know, by role.
+String fakeStaffId(StaffRole role) => switch (role) {
+  StaffRole.superAdmin => 'fake-staff-super_admin',
+  StaffRole.admin => 'fake-staff-admin',
+  StaffRole.moderator => 'fake-staff-moderator',
+  StaffRole.support => 'fake-staff-support',
+};
+
 StaffMember staffOf(StaffRole role, {String? id}) => StaffMember(
   userId: id ?? 'staff-${role.name}',
   email: '${role.name}@kezin.test',
@@ -39,6 +61,7 @@ class ShellHarness {
   late final MockCoreNavigationBloc navigation;
   final AdminSectionBadges badges = AdminSectionBadges();
   final AdminRouteRegistry registry = AdminRouteRegistry();
+  final HarnessStaffSession session = HarnessStaffSession();
   late final AdminAppRouter router;
 
   static Future<ShellHarness> create() async {
@@ -62,6 +85,10 @@ class ShellHarness {
     ).thenAnswer((_) => harness._states.stream);
     when(harness.sessionBloc.close).thenAnswer((_) async {});
     harness._states.stream.listen((next) => state = next);
+    if (sl.isRegistered<AdminStaffSessionContract>()) {
+      await sl.unregister<AdminStaffSessionContract>();
+    }
+    sl.registerSingleton<AdminStaffSessionContract>(harness.session);
     when(() => harness.navigation.state).thenReturn(
       const CoreNavigationState(),
     );
@@ -83,6 +110,11 @@ class ShellHarness {
     addTearDown(tester.view.reset);
     router = AdminAppRouter();
     addTearDown(router.dispose);
+    // What the app does: a case, a group and a file open by their path.
+    registerAdminModerationRoutes(
+      registry,
+      (path) => unawaited(router.pushPath(path)),
+    );
     await tester.pumpWidget(
       MultiBlocProvider(
         providers: [
@@ -114,13 +146,25 @@ class ShellHarness {
     await settle(tester);
   }
 
-  Future<void> signIn(WidgetTester tester, StaffRole role) => emit(
-    tester,
-    StaffSessionState(
-      staff: staffOf(role),
-      status: const StateStatus.success(),
-    ),
-  );
+  Future<void> signIn(WidgetTester tester, StaffRole role) {
+    final staff = staffOf(role);
+    // The modules read the contract, whose ids match the fake data sources.
+    session.staff = AdminCurrentStaff(
+      userId: fakeStaffId(role),
+      email: staff.email,
+      displayName: staff.displayName,
+      role: switch (role) {
+        StaffRole.superAdmin => AdminStaffRole.superAdmin,
+        StaffRole.admin => AdminStaffRole.admin,
+        StaffRole.moderator => AdminStaffRole.moderator,
+        StaffRole.support => AdminStaffRole.support,
+      },
+    );
+    return emit(
+      tester,
+      StaffSessionState(staff: staff, status: const StateStatus.success()),
+    );
+  }
 
   /// Timed pumps: a snackbar or the splash spinner never lets
   /// `pumpAndSettle` finish.

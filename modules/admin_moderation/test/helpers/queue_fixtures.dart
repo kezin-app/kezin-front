@@ -1,12 +1,12 @@
-import 'package:admin_moderation/src/features/queue/domain/entities/queue_case_kind.dart';
-import 'package:admin_moderation/src/features/queue/domain/entities/queue_case_status.dart';
-import 'package:admin_moderation/src/features/queue/domain/entities/queue_deadlines.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_case_kind.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_case_status.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_deadlines.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_severity.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_staff_ref.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_target_type.dart';
 import 'package:admin_moderation/src/features/queue/domain/entities/queue_item.dart';
 import 'package:admin_moderation/src/features/queue/domain/entities/queue_item_kind.dart';
 import 'package:admin_moderation/src/features/queue/domain/entities/queue_page.dart';
-import 'package:admin_moderation/src/features/queue/domain/entities/queue_severity.dart';
-import 'package:admin_moderation/src/features/queue/domain/entities/queue_staff_ref.dart';
-import 'package:admin_moderation/src/features/queue/domain/entities/queue_target_type.dart';
 
 /// A Friday, 10:00 UTC: the "now" of the fixtures.
 final DateTime fixtureNow = DateTime.utc(2026, 11, 27, 10);
@@ -14,14 +14,14 @@ final DateTime fixtureNow = DateTime.utc(2026, 11, 27, 10);
 QueueItem queueItem(
   String id, {
   QueueItemKind itemKind = QueueItemKind.singleCase,
-  QueueCaseKind caseKind = QueueCaseKind.report,
+  ReportCaseKind caseKind = ReportCaseKind.report,
   Duration legalIn = const Duration(days: 4),
   bool overdue = false,
   bool alerted = false,
   Duration? targetIn,
-  QueueSeverity? severity = QueueSeverity.s2,
+  ReportSeverity? severity = ReportSeverity.s2,
   String? category = 'r3',
-  QueueStaffRef? assignee,
+  ReportStaffRef? assignee,
   int reportsCount = 1,
 }) {
   final grouped = itemKind != QueueItemKind.singleCase;
@@ -32,13 +32,13 @@ QueueItem queueItem(
     caseNumber: grouped ? null : 'C-$id',
     caseKind: caseKind,
     title: 'Title $id',
-    targetType: QueueTargetType.event,
+    targetType: ReportTargetType.event,
     categoryCode: category,
     severity: severity,
-    status: QueueCaseStatus.received,
+    status: ReportCaseStatus.received,
     reportsCount: reportsCount,
     assignee: assignee,
-    deadlines: QueueDeadlines(
+    deadlines: ReportDeadlines(
       createdAt: fixtureNow.subtract(const Duration(days: 10)),
       legalDueAt: fixtureNow.add(legalIn),
       targetDueAt: targetIn == null ? null : fixtureNow.add(targetIn),

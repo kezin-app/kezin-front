@@ -341,4 +341,459 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
   @override
   String get queueCategoryR17 =>
       'R17 · Жыныстық мақсаттағы немесе танысуға арналған кездесу';
+
+  @override
+  String get caseBack => 'Кезекке оралу';
+
+  @override
+  String caseTitle(String number) {
+    return '$number өтініші';
+  }
+
+  @override
+  String get caseRefresh => 'Жаңарту';
+
+  @override
+  String get caseRetry => 'Қайталау';
+
+  @override
+  String get caseLoading => 'Өтініш жүктелуде';
+
+  @override
+  String get caseErrorTitle => 'Өтініш жүктелмеді';
+
+  @override
+  String get caseErrorDescription => 'Бір минуттан кейін қайталаңыз.';
+
+  @override
+  String get caseOfflineTitle => 'Байланыс жоқ';
+
+  @override
+  String get caseOfflineDescription => 'Байланысты тексеріп, қайталаңыз.';
+
+  @override
+  String get caseNotFoundTitle => 'Өтініш табылмады';
+
+  @override
+  String get caseNotFoundDescription =>
+      'Ол жойылған болуы немесе сілтеме қате болуы мүмкін.';
+
+  @override
+  String get caseAssignToMe => 'Өзіме тағайындау';
+
+  @override
+  String caseAssignTo(String name) {
+    return '$name тағайындау';
+  }
+
+  @override
+  String get caseUnassign => 'Орындаушыны алу';
+
+  @override
+  String caseAssignedTo(String name) {
+    return 'Орындаушы: $name.';
+  }
+
+  @override
+  String get caseUnassigned => 'Орындаушы алынды.';
+
+  @override
+  String get caseAssignErrorClosed =>
+      'Өтініш жабылған, орындаушыны өзгерту мүмкін емес.';
+
+  @override
+  String get caseAssignErrorInvalid =>
+      'Бұл қызметкерге өтініш тағайындауға болмайды.';
+
+  @override
+  String get caseAssignErrorForbidden =>
+      'Сіздің рөліңіз орындаушы тағайындауға мүмкіндік бермейді.';
+
+  @override
+  String get caseAssignError => 'Тағайындау сақталмады. Қайталаңыз.';
+
+  @override
+  String get caseSectionOverview => 'Өтініш';
+
+  @override
+  String get caseFactKind => 'Түрі';
+
+  @override
+  String get caseFactSource => 'Көзі';
+
+  @override
+  String get caseFactStatus => 'Мәртебе';
+
+  @override
+  String get caseFactSeverity => 'Маңыздылығы';
+
+  @override
+  String get caseFactSuggestedSeverity => 'Ұсынылған маңыздылық';
+
+  @override
+  String get caseFactCategory => 'Санат';
+
+  @override
+  String get caseFactAssignee => 'Орындаушы';
+
+  @override
+  String get caseFactReceived => 'Алынды';
+
+  @override
+  String get caseFactLegalDeadline => 'Заңды мерзім';
+
+  @override
+  String get caseFactTargetDeadline => 'Мақсатты мерзім';
+
+  @override
+  String get caseFactTriageDeadline => 'Бағалау мерзімі';
+
+  @override
+  String get caseFactReviewDue => 'Тексеру мерзімі';
+
+  @override
+  String get caseFactOutcome => 'Нәтиже';
+
+  @override
+  String get caseFactBadFaith => 'Адал емес шағым';
+
+  @override
+  String get caseFactGroup => 'Өтініштер тобы';
+
+  @override
+  String get caseYes => 'Иә';
+
+  @override
+  String get caseNo => 'Жоқ';
+
+  @override
+  String get caseNone => '-';
+
+  @override
+  String get caseSourceApp => 'Қолданба';
+
+  @override
+  String get caseSourceWebForm => 'Веб-форма (қонақ)';
+
+  @override
+  String get caseSourceStaff => 'Қызметкер тіркеген';
+
+  @override
+  String get caseSourceSystem => 'Жүйе';
+
+  @override
+  String get caseOutcomeActionTaken => 'Шара қабылданды';
+
+  @override
+  String get caseOutcomeNoViolation => 'Бұзушылық табылмады';
+
+  @override
+  String caseDeadlineOverdue(String relative) {
+    return 'Мерзімі өтті: $relative';
+  }
+
+  @override
+  String caseDeadlineAlerted(String relative) {
+    return 'Уақыттың 80 %-ы пайдаланылды: $relative';
+  }
+
+  @override
+  String caseDeadlineValue(String relative, String absolute) {
+    return '$relative, $absolute';
+  }
+
+  @override
+  String caseGroupValue(int count) {
+    return '$count өтініш бір объект бойынша';
+  }
+
+  @override
+  String caseInvitationFileValue(int count) {
+    return '$count шағым жіберушіге қатысты';
+  }
+
+  @override
+  String get caseOpenGroup => 'Өтініштер тобын ашу';
+
+  @override
+  String get caseOpenInvitationFile => 'Шақыру құжатын ашу';
+
+  @override
+  String get caseSectionReport => 'Шағым';
+
+  @override
+  String get caseNoDescription => 'Мәтінсіз: бір басумен жіберілген шағым.';
+
+  @override
+  String get caseFactReporter => 'Шағым иесі';
+
+  @override
+  String get caseReporterGuest => 'Қонақ (аккаунтсыз)';
+
+  @override
+  String get caseFactReporterEmail => 'Шағым иесінің e-mail-ы';
+
+  @override
+  String get caseFactHappenedOffline => 'Офлайн болды';
+
+  @override
+  String get caseFactOfflineDate => 'Офлайн кездесу күні';
+
+  @override
+  String get caseFactContactAllowed => 'Байланысуға болады';
+
+  @override
+  String get caseFactDepicted => 'Шағым иесі — суреттегі адам';
+
+  @override
+  String get caseSectionEvidence => 'Дәлелдер';
+
+  @override
+  String get caseNoEvidence => 'Суреттер жоқ.';
+
+  @override
+  String get caseEvidenceViewer => 'Шағымға дәлелдер';
+
+  @override
+  String get caseSectionTarget => 'Шағым кезіндегі объект';
+
+  @override
+  String get caseFactTargetType => 'Түрі';
+
+  @override
+  String get caseFactTargetTitle => 'Атауы';
+
+  @override
+  String get caseFactTargetOwner => 'Иесі';
+
+  @override
+  String get caseFactCaptured => 'Түсірілген уақыты';
+
+  @override
+  String get caseTargetRemoved =>
+      'Контент жойылған. Бұл шағым кезіндегі көшірме.';
+
+  @override
+  String get caseNoSnapshot => 'Объектінің көшірмесі сақталмаған.';
+
+  @override
+  String get caseSnapshotNoDetails => 'Көшірмеде басқа деректер жоқ.';
+
+  @override
+  String get caseFactDescription => 'Сипаттамасы';
+
+  @override
+  String get caseFactStartsAt => 'Басталуы';
+
+  @override
+  String get caseFactPlace => 'Орны';
+
+  @override
+  String get caseFactAbout => 'Өзі туралы';
+
+  @override
+  String get caseFactInvitationText => 'Шақыру мәтіні';
+
+  @override
+  String get caseFactSender => 'Жіберуші';
+
+  @override
+  String get caseFactEvent => 'Кездесу';
+
+  @override
+  String get caseFactMessage => 'Шағымданған хабарлама';
+
+  @override
+  String get caseSnapshotHistory => 'Өзгерістер тарихы';
+
+  @override
+  String get caseSnapshotMessages => 'Жақын хабарламалар';
+
+  @override
+  String get caseSnapshotMessageReported => 'шағым';
+
+  @override
+  String caseSnapshotMessageLine(String sender, String text) {
+    return '$sender: $text';
+  }
+
+  @override
+  String get caseSnapshotPhotos => 'Көшірмедегі фотолар';
+
+  @override
+  String get caseSnapshotViewer => 'Көшірмедегі фотолар';
+
+  @override
+  String get caseOpenProfile => 'Иесінің профилін ашу';
+
+  @override
+  String get caseOpenEvent => 'Кездесу карточкасын ашу';
+
+  @override
+  String get caseSectionReporterCases => 'Шағым иесінің басқа өтініштері';
+
+  @override
+  String get caseSectionOwnerCases => 'Объект иесіне қатысты басқа өтініштер';
+
+  @override
+  String get caseHistoryFiled => 'Берілген шағымдар';
+
+  @override
+  String get caseHistoryBadFaith => 'Адал емес шағымдар';
+
+  @override
+  String get caseHistoryAgainst => 'Оған қатысты шағымдар';
+
+  @override
+  String get caseHistoryActions => '12 айдағы шаралар';
+
+  @override
+  String get caseListColumnReporter => 'Шағым иесі';
+
+  @override
+  String get caseListEmptyTitle => 'Басқа өтініштер жоқ';
+
+  @override
+  String get caseListEmptyDescription => 'Бұрын өтініштер болмаған.';
+
+  @override
+  String get caseListErrorTitle => 'Тізім жүктелмеді';
+
+  @override
+  String get caseListErrorDescription => 'Бір минуттан кейін қайталаңыз.';
+
+  @override
+  String get caseListTableLabelReporter => 'Шағым иесінің басқа өтініштері';
+
+  @override
+  String get caseListTableLabelOwner => 'Объект иесіне қатысты басқа өтініштер';
+
+  @override
+  String get caseSectionActions => 'Қабылданған шаралар';
+
+  @override
+  String get caseNoActions => 'Өтініш бойынша шаралар әлі жоқ.';
+
+  @override
+  String get caseActionsLabel => 'Өтініш бойынша шаралар';
+
+  @override
+  String get caseActionInterim => 'уақытша';
+
+  @override
+  String caseActionLine(String type, String status) {
+    return '$type ($status)';
+  }
+
+  @override
+  String caseActionLineInterim(String type, String status) {
+    return '$type, уақытша ($status)';
+  }
+
+  @override
+  String caseActionDetail(String rule, String reason) {
+    return '$rule: $reason';
+  }
+
+  @override
+  String get caseActionApproveEvent => 'Кездесу мақұлданды';
+
+  @override
+  String get caseActionDeclineEvent => 'Кездесу қабылданбады';
+
+  @override
+  String get caseActionHideContent => 'Контент жасырылды';
+
+  @override
+  String get caseActionRemoveContent => 'Контент жойылды';
+
+  @override
+  String get caseActionHideProfilePhoto => 'Профиль фотосы жасырылды';
+
+  @override
+  String get caseActionUnpublishEvent => 'Кездесу жарияланымнан алынды';
+
+  @override
+  String get caseActionCancelEvent => 'Кездесу бас тартылды';
+
+  @override
+  String get caseActionWarn => 'Ескерту';
+
+  @override
+  String get caseActionRestrict => 'Шектеу';
+
+  @override
+  String get caseActionSuspend => 'Тоқтата тұру';
+
+  @override
+  String get caseActionBan => 'Бұғаттау';
+
+  @override
+  String get caseActionRestore => 'Қалпына келтірілді';
+
+  @override
+  String get caseActionLiftAutomatedDecision => 'Автоматты шешім күшін жойды';
+
+  @override
+  String get caseActionStatusScheduled => 'жоспарланған';
+
+  @override
+  String get caseActionStatusActive => 'күшінде';
+
+  @override
+  String get caseActionStatusEnded => 'аяқталған';
+
+  @override
+  String get caseActionStatusReverted => 'қайтарылған';
+
+  @override
+  String get caseSectionReply => 'Шағым иесіне жауап';
+
+  @override
+  String get caseNoReply => 'Жауап әлі жіберілмеген.';
+
+  @override
+  String caseReplySent(String time, String name) {
+    return '$time жіберілді, жауап берген: $name';
+  }
+
+  @override
+  String caseReplyAppealUntil(String time) {
+    return '$time дейін шағымдануға болады';
+  }
+
+  @override
+  String get caseSectionTimeline => 'Өтініш тарихы';
+
+  @override
+  String get caseTimelineLabel => 'Өтініш тарихы';
+
+  @override
+  String get caseNoTimeline => 'Қадамдар әлі жоқ.';
+
+  @override
+  String get caseTimelineSystem => 'Жүйе';
+
+  @override
+  String get caseGroupTitle => 'Өтініштер тобы';
+
+  @override
+  String get caseFileTitle => 'Шақыру құжаты';
+
+  @override
+  String get caseGroupTableLabel => 'Топ өтініштері';
+
+  @override
+  String get caseGroupNote => 'Бұл топтағы әр шағым иесі жауап алады.';
+
+  @override
+  String get caseGroupEmptyTitle => 'Топта өтініштер жоқ';
+
+  @override
+  String get caseGroupEmptyDescription => 'Топта өтініштер жоқ.';
+
+  @override
+  String caseGroupPagination(int page, int pages) {
+    return '$page-бет, барлығы $pages';
+  }
 }

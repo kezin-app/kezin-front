@@ -5,8 +5,8 @@ import 'package:equatable/equatable.dart';
 /// is `due_at` (20 calendar days) or, for an objection, `review_due_at`
 /// (3 working days), and [isOverdue] and [deadlineAlertedAt] (the 80 %
 /// marker) are the server's (BRQ-13 R1, A2; NFR-11).
-final class QueueDeadlines extends Equatable {
-  const QueueDeadlines({
+final class ReportDeadlines extends Equatable {
+  const ReportDeadlines({
     required this.createdAt,
     required this.legalDueAt,
     required this.isOverdue,

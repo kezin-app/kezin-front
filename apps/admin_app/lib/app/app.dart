@@ -6,6 +6,7 @@ import 'package:admin_app/src/common/config/router/admin_app_router.dart';
 import 'package:admin_app/src/common/presentation/widgets/admin_debug_overlay.dart';
 import 'package:admin_app/src/common/presentation/widgets/admin_desktop_gate.dart';
 import 'package:admin_auth/admin_auth.dart';
+import 'package:admin_moderation/admin_moderation.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -33,6 +34,18 @@ class _AppState extends State<App> {
   // their sidebar section; modules register theirs when they are built.
   final AdminRouteRegistry _routeRegistry = AdminRouteRegistry();
   final AdminSectionBadges _sectionBadges = AdminSectionBadges();
+
+  @override
+  void initState() {
+    super.initState();
+    // The moderation module opens a case, a case group and an invitation
+    // file through the registry; the router pushes the path, so Back
+    // returns to the queue or to the case the user came from.
+    registerAdminModerationRoutes(
+      _routeRegistry,
+      (path) => unawaited(_appRouter.pushPath(path)),
+    );
+  }
 
   @override
   void dispose() {
