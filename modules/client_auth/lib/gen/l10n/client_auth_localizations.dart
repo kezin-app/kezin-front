@@ -590,12 +590,6 @@ abstract class ClientAuthLocalizations {
   /// **'or'**
   String get authOr;
 
-  /// Screen-reader label of the progress line while an Apple / Google sign-in runs.
-  ///
-  /// In en, this message translates to:
-  /// **'Signing in'**
-  String get authProviderSigningIn;
-
   /// The person closed the Apple / Google sheet (Story 101.4, D4).
   ///
   /// In en, this message translates to:

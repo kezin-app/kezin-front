@@ -336,10 +336,6 @@
   "@authOr": {
     "description": "Separates the phone sign-in from the Apple / Google buttons (BRQ-01 S4)."
   },
-  "authProviderSigningIn": "Signing in",
-  "@authProviderSigningIn": {
-    "description": "Screen-reader label of the progress line while an Apple / Google sign-in runs."
-  },
   "authProviderCancelled": "Sign-in with {provider, select, apple{Apple} google{Google} other{this service}} was cancelled. You can sign in with your phone number.",
   "@authProviderCancelled": {
     "description": "The person closed the Apple / Google sheet (Story 101.4, D4).",
