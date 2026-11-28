@@ -98,6 +98,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                           ),
                     ),
                     KezinListGroup(
+                      rounded: true,
                       children: [
                         KezinSettingsRow(
                           title: context.l10n.profilePreferencesDevices,

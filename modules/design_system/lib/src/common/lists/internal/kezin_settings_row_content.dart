@@ -61,8 +61,7 @@ class KezinSettingsRowContent extends StatelessWidget {
             DecoratedBox(
               decoration: ShapeDecoration(
                 color: tile.fill,
-                // Full corners, like the buttons.
-                shape: KezinShape.shapeFull,
+                shape: KezinShape.shapeSmall,
               ),
               child: SizedBox.square(
                 dimension: KezinSize.settingsLeadingTile,
