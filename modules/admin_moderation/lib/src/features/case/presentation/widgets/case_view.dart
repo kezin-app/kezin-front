@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:admin_moderation/src/common/presentation/extensions/admin_moderation_context_x.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case/case_bloc.dart';
+import 'package:admin_moderation/src/features/case/presentation/blocs/case_action/case_action_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_assignment/case_assignment_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_triage/case_triage_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/extensions/case_failure_text_x.dart';
@@ -51,8 +52,47 @@ class CaseView extends StatelessWidget {
             // S1: the interim measure is due at once; the dialog cannot be
             // skipped without the explicit "Apply later" (BRQ-13 S1 step 4).
             if (triaged.isInterimMeasurePending) {
-              unawaited(CaseInterimDialog.show(context));
+              unawaited(CaseInterimFlow.run(context));
             }
+          }
+        },
+      ),
+      BlocListener<CaseActionBloc, CaseActionState>(
+        listenWhen: (previous, current) => previous.status != current.status,
+        listener: (context, state) {
+          final l10n = context.l10n;
+          final failure = state.failure;
+          final applied = state.applied;
+          if (failure != null) {
+            // The dialog shows every failure on its fields, except that the
+            // event changed meanwhile: it closes and the case reloads.
+            if (failure.isActionStateConflict) {
+              context.read<CaseBloc>().add(const CaseRefreshedEvent());
+              KezinSnackbar.show(
+                context,
+                message: l10n.caseActionErrorConflict,
+                tone: KezinSnackbarTone.error,
+              );
+            }
+          } else if (applied != null && state.status is SuccessStateStatus) {
+            final detail = applied.detail;
+            context.read<CaseBloc>().add(
+              detail == null
+                  ? const CaseRefreshedEvent()
+                  : CaseReplacedEvent(detail),
+            );
+            final followUpFailure = applied.followUpFailure;
+            KezinSnackbar.show(
+              context,
+              message: followUpFailure == null
+                  ? l10n.caseActionApplied(applied.action.type.label(l10n))
+                  : l10n.caseActionFollowUpFailed(
+                      followUpFailure.actionMessage(l10n),
+                    ),
+              tone: followUpFailure == null
+                  ? KezinSnackbarTone.success
+                  : KezinSnackbarTone.error,
+            );
           }
         },
       ),

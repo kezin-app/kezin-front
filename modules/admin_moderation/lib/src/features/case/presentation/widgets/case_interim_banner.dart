@@ -4,9 +4,12 @@ import 'package:material_ui/material_ui.dart';
 
 /// The flag a triaged S1 case carries until its interim measure exists
 /// (BRQ-13 S1 step 4): it comes from the case the server returned, so it
-/// stays after "Apply later" and after a reload.
+/// stays after "Apply later" and after a reload. [onApply], given to the
+/// roles that may act, opens the interim measure.
 class CaseInterimBanner extends StatelessWidget {
-  const CaseInterimBanner({super.key});
+  const CaseInterimBanner({this.onApply, super.key});
+
+  final VoidCallback? onApply;
 
   @override
   Widget build(BuildContext context) {
@@ -15,6 +18,8 @@ class CaseInterimBanner extends StatelessWidget {
       tone: KezinBannerTone.warning,
       title: l10n.caseInterimBannerTitle,
       message: l10n.caseInterimBannerMessage,
+      primaryActionLabel: onApply == null ? null : l10n.caseInterimBannerAction,
+      onPrimaryAction: onApply,
     );
   }
 }

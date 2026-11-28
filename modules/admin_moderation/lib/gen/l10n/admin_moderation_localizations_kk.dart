@@ -882,9 +882,384 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
       'S1 өтініші үшін уақытша шара дереу қажет: мазмұнды жасыру немесе тексеруге дейін тоқтата тұру. Кейінірек қолдансаңыз, шара қолданылғанша өтініш белгіленген болып қалады.';
 
   @override
-  String get caseInterimDialogUnavailable =>
-      'Шараны қолдану әзірге мүмкін емес.';
+  String get caseInterimDialogLater => 'Кейін қолдану';
 
   @override
-  String get caseInterimDialogLater => 'Кейін қолдану';
+  String get caseActionApplyButton => 'Әрекетті қолдану';
+
+  @override
+  String get caseActionDialogTitle => 'Әрекетті қолдану';
+
+  @override
+  String get caseActionDialogDescription =>
+      'Пайдаланушы ереже, фактілер және шағымдану жолы туралы хабарлама алады. Әрекет журналға жазылады, оны өңдеуге немесе жоюға болмайды.';
+
+  @override
+  String get caseActionInterimDialogTitle => 'Уақытша шараны қолдану';
+
+  @override
+  String get caseActionInterimDialogDescription =>
+      'Мазмұнды жасырыңыз немесе аккаунтты қарауға дейін тоқтатыңыз. Әрекет уақытша шара ретінде жазылады.';
+
+  @override
+  String get caseActionRestoreDialogTitle => 'Қалпына келтіру';
+
+  @override
+  String caseActionRestoreDialogDescription(String action) {
+    return 'Бұрынғы әрекетті кері қайтарады: $action.';
+  }
+
+  @override
+  String get caseActionSubmit => 'Қолдану';
+
+  @override
+  String get caseActionRestoreSubmit => 'Қалпына келтіру';
+
+  @override
+  String get caseActionCancel => 'Бас тарту';
+
+  @override
+  String get caseActionTypeLabel => 'Әрекет';
+
+  @override
+  String get caseActionTypePlaceholder => 'Әрекетті таңдаңыз';
+
+  @override
+  String get caseActionChoiceApproveEvent => 'Кездесуді мақұлдау';
+
+  @override
+  String get caseActionChoiceDeclineEvent => 'Кездесуден бас тарту';
+
+  @override
+  String get caseActionChoiceHideContent => 'Мазмұнды жасыру';
+
+  @override
+  String get caseActionChoiceRemoveContent => 'Мазмұнды жою';
+
+  @override
+  String get caseActionChoiceHideProfilePhoto => 'Профиль суретін жасыру';
+
+  @override
+  String get caseActionChoiceUnpublishEvent => 'Кездесуді жариялаудан алу';
+
+  @override
+  String get caseActionChoiceCancelEvent => 'Кездесуді бас тарту';
+
+  @override
+  String get caseActionChoiceWarn => 'Пайдаланушыны ескерту';
+
+  @override
+  String get caseActionChoiceRestrict => 'Пайдаланушыны шектеу';
+
+  @override
+  String get caseActionChoiceSuspend => 'Аккаунтты тоқтата тұру';
+
+  @override
+  String get caseActionChoiceBan => 'Біржола бұғаттау';
+
+  @override
+  String get caseActionChoiceRestore => 'Қалпына келтіру';
+
+  @override
+  String get caseActionChoiceLiftAutomatedDecision =>
+      'Автоматты шешімді алып тастау';
+
+  @override
+  String get caseActionRuleLabel => 'Ереже';
+
+  @override
+  String get caseActionRuleLabelOptional => 'Ереже (міндетті емес)';
+
+  @override
+  String get caseActionRuleHelper => 'Пайдаланушыға көрсетіледі.';
+
+  @override
+  String get caseActionReasonLabel => 'Негіздеме';
+
+  @override
+  String get caseActionReasonLabelOptional => 'Негіздеме (міндетті емес)';
+
+  @override
+  String get caseActionReasonHelper =>
+      'Негізге алынған фактілер. Оларды пайдаланушы көреді.';
+
+  @override
+  String get caseActionRestrictionLabel => 'Шектеу';
+
+  @override
+  String get caseActionRestrictionNoPublicEvents =>
+      'Жария кездесу құруға тыйым';
+
+  @override
+  String get caseActionRestrictionApprovalOnly => 'Тек өтінім бойынша қатысу';
+
+  @override
+  String get caseActionRestrictionInvitationCooldown => 'Шақыруларға үзіліс';
+
+  @override
+  String get caseActionDurationLabel => 'Мерзімі, күн';
+
+  @override
+  String caseActionDurationHelper(int min, int max) {
+    return '$min бастап $max күнге дейін.';
+  }
+
+  @override
+  String get caseActionEvidenceLabel => 'Дәлелге сілтеме (міндетті емес)';
+
+  @override
+  String get caseActionEvidenceHelper => 'Скриншот, құжат немесе сілтеме.';
+
+  @override
+  String get caseActionAuthorityLabel =>
+      'Орган нұсқамасының нөмірі (міндетті емес)';
+
+  @override
+  String get caseActionAuthorityHelper =>
+      'Мазмұн органның нұсқамасымен жойылса, толтырыңыз. Нұсқаманың мерзімін негіздемеде көрсетіңіз.';
+
+  @override
+  String get caseActionFollowUpLabel =>
+      'Иесінің аккаунтын да тоқтата тұру (P19)';
+
+  @override
+  String get caseActionFollowUpDurationLabel => 'Тоқтата тұру, күн';
+
+  @override
+  String get caseActionNoticeBanTitle => 'Мерзімсіз бұғаттау';
+
+  @override
+  String get caseActionNoticeBanCooling =>
+      'Өтініш S1 болмаса, бұғаттау 24 сағаттық күтуден кейін күшіне енеді. Оған дейін жоспарланған болып көрсетіледі.';
+
+  @override
+  String get caseActionNoticeBanImmediate =>
+      'S1 өтінішінде бұғаттау бірден күшіне енеді.';
+
+  @override
+  String get caseActionNoticeSuspendTitle => 'Аккаунтты тоқтата тұру';
+
+  @override
+  String get caseActionNoticeSuspend =>
+      'Пайдаланушының болашақ жарияланған кездесулері жарияланымнан алынады, қатысушыларға хабарланады, чаттар қатырылады. Аккаунт тек шектеулі сеансты пайдалана алады.';
+
+  @override
+  String get caseActionErrorRule => 'Әрекет сілтейтін ережені таңдаңыз.';
+
+  @override
+  String get caseActionErrorReason => 'Негіздемені жазыңыз.';
+
+  @override
+  String get caseActionErrorRestriction => 'Шектеуді таңдаңыз.';
+
+  @override
+  String caseActionErrorDuration(int min, int max) {
+    return '$min бастап $max күнге дейін енгізіңіз.';
+  }
+
+  @override
+  String get caseActionErrorTitle => 'Әрекет қолданылмады';
+
+  @override
+  String get caseActionError => 'Қайталап көріңіз.';
+
+  @override
+  String get caseActionErrorForbidden =>
+      'Рөліңіз әрекеттерді қолдануға мүмкіндік бермейді.';
+
+  @override
+  String get caseActionErrorClosed => 'Өтініш жабылған.';
+
+  @override
+  String get caseActionErrorNotRevertible =>
+      'Бұл әрекетті қалпына келтіруге болмайды.';
+
+  @override
+  String get caseActionErrorAlreadyReverted =>
+      'Бұл әрекет бұрын қалпына келтірілген.';
+
+  @override
+  String get caseActionErrorTargetNotFound =>
+      'Нысан табылмады. Ол жойылған болуы мүмкін.';
+
+  @override
+  String get caseActionErrorTargetMismatch =>
+      'Бұл әрекет нысанға сәйкес келмейді.';
+
+  @override
+  String get caseActionErrorConflict =>
+      'Кездесу өзгерген. Өтініш жаңартылды. Оны қарап шығып, әрекетті қайта қолданыңыз.';
+
+  @override
+  String get caseActionErrorNotFound => 'Өтініш табылмады.';
+
+  @override
+  String caseActionApplied(String action) {
+    return 'Қолданылды: $action.';
+  }
+
+  @override
+  String caseActionFollowUpFailed(String reason) {
+    return 'Бірінші әрекет қолданылды, ал тоқтата тұру қолданылмады. $reason';
+  }
+
+  @override
+  String caseActionFromTo(String start, String end) {
+    return '$start бастап $end дейін';
+  }
+
+  @override
+  String caseActionFrom(String start) {
+    return '$start бастап';
+  }
+
+  @override
+  String caseActionScheduledFor(String date) {
+    return 'Күшіне енеді: $date';
+  }
+
+  @override
+  String caseActionEvidence(String ref) {
+    return 'Дәлел: $ref';
+  }
+
+  @override
+  String caseActionAuthorityOrder(String ref) {
+    return 'Орган нұсқамасы: $ref';
+  }
+
+  @override
+  String caseActionRejected(String date) {
+    return 'Қолданылмады: нысан өзгерді ($date)';
+  }
+
+  @override
+  String caseActionRestriction(String kind) {
+    return 'Шектеу: $kind';
+  }
+
+  @override
+  String get caseActionRestoreButton => 'Қалпына келтіру';
+
+  @override
+  String caseActionRestoreSemantics(String action) {
+    return 'Қалпына келтіру: $action';
+  }
+
+  @override
+  String get caseInterimDialogApply => 'Уақытша шараны қолдану';
+
+  @override
+  String get caseInterimBannerAction => 'Уақытша шараны қолдану';
+
+  @override
+  String get moderationRuleP1 => 'Зорлық-зомбылық, терроризм, экстремизм';
+
+  @override
+  String get moderationRuleP2 => 'Өшпенділікті қоздыру';
+
+  @override
+  String get moderationRuleP3 => 'Сепаратизм';
+
+  @override
+  String get moderationRuleP4 => 'Суицид пен есірткіні насихаттау';
+
+  @override
+  String get moderationRuleP5 => 'Порнография және жыныстық қызметтер';
+
+  @override
+  String get moderationRuleP6 => 'Алаяқтық және алдау';
+
+  @override
+  String get moderationRuleP7 => 'Көрінеу жалған ақпарат';
+
+  @override
+  String get moderationRuleP8 => 'Заңмен қорғалатын құпиялар';
+
+  @override
+  String get moderationRuleP9 => 'Тыйым салынған жарнама';
+
+  @override
+  String get moderationRuleP10 => 'Жарияланбаған төлем';
+
+  @override
+  String get moderationRuleP11 => 'Саяси жиналыстар';
+
+  @override
+  String get moderationRuleP12 => 'Қудалау, қорқыту, деректерді жария ету';
+
+  @override
+  String get moderationRuleP13 => 'Кемсітушілік';
+
+  @override
+  String get moderationRuleP14 => 'Қару және қауіпті әрекеттер';
+
+  @override
+  String get moderationRuleP15 => 'Спам';
+
+  @override
+  String get moderationRuleP16 => 'Басқа адамның атынан әрекет ету';
+
+  @override
+  String get moderationRuleP17 => 'Шектеулерден жалтару';
+
+  @override
+  String get moderationRuleP18 => 'Кәмелетке толмағандар';
+
+  @override
+  String get moderationRuleP19 =>
+      'Танысуға немесе жыныстық қарым-қатынасқа арналған кездесу';
+
+  @override
+  String get moderationRuleR1 => 'Қауіп немесе қауіпті мінез-құлық';
+
+  @override
+  String get moderationRuleR2 => 'Кәмелетке толмаған болуы мүмкін';
+
+  @override
+  String get moderationRuleR3 => 'Жыныстық мазмұн немесе қызмет ұсыну';
+
+  @override
+  String get moderationRuleR4 => 'Алаяқтық, жасырын ақша, фишинг';
+
+  @override
+  String get moderationRuleR5 => 'Заңсыз мазмұн';
+
+  @override
+  String get moderationRuleR6 => 'Қудалау немесе аңдып жүру';
+
+  @override
+  String get moderationRuleR7 => 'Кемсітушілік';
+
+  @override
+  String get moderationRuleR8 => 'Тыйым салынған жарнама';
+
+  @override
+  String get moderationRuleR9 =>
+      'Ұйымдастырушы келмеді немесе кездесу карточкасынан өзгеше';
+
+  @override
+  String get moderationRuleR10 => 'Қатысушының жүйелі түрде келмеуі';
+
+  @override
+  String get moderationRuleR11 => 'Спам';
+
+  @override
+  String get moderationRuleR12 => 'Басқа адамның атынан әрекет ету';
+
+  @override
+  String get moderationRuleR13 => 'Менің суретім келісімсіз';
+
+  @override
+  String get moderationRuleR14 => 'Саяси жиналыс';
+
+  @override
+  String get moderationRuleR15 => 'Платформа әрекеті';
+
+  @override
+  String get moderationRuleR16 => 'Басқа';
+
+  @override
+  String get moderationRuleR17 =>
+      'Танысуға немесе жыныстық қарым-қатынасқа арналған кездесу';
 }

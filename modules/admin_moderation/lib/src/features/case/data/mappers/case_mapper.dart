@@ -207,6 +207,31 @@ extension CaseActionMapper on api.AdminReportActionResponse {
     severity: severity?.toEntity(),
     actor: actor?.toEntity(),
     createdAt: createdAt,
+    targetType: switch (targetType) {
+      api.AdminReportActionTargetType.event => ReportTargetType.event,
+      api.AdminReportActionTargetType.user => ReportTargetType.user,
+      api.AdminReportActionTargetType.avatar => ReportTargetType.avatar,
+      api.AdminReportActionTargetType.coverPhoto => ReportTargetType.coverPhoto,
+      api.AdminReportActionTargetType.message => ReportTargetType.message,
+      api.AdminReportActionTargetType.photo => ReportTargetType.photo,
+      api.AdminReportActionTargetType.invitation => ReportTargetType.invitation,
+    },
+    targetId: targetId,
+    restrictionKind: switch (restrictionKind) {
+      api.AdminReportRestrictionKind.noPublicEventCreation =>
+        CaseRestrictionKind.noPublicEventCreation,
+      api.AdminReportRestrictionKind.approvalOnlyJoining =>
+        CaseRestrictionKind.approvalOnlyJoining,
+      api.AdminReportRestrictionKind.invitationCooldown =>
+        CaseRestrictionKind.invitationCooldown,
+      null => null,
+    },
+    startsAt: startsAt,
+    endsAt: endsAt,
+    revertsActionId: revertsActionId,
+    evidenceRef: evidenceRef,
+    authorityOrderRef: authorityOrderRef,
+    rejectedAt: rejectedAt,
   );
 }
 

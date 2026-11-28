@@ -459,6 +459,216 @@
   "caseInterimBannerMessage": "Для обращения S1 нужна временная мера: скрыть контент или приостановить аккаунт до проверки. Обращение остаётся отмеченным, пока мера не применена.",
   "caseInterimDialogTitle": "Нужна временная мера",
   "caseInterimDialogDescription": "Для обращения S1 нужна временная мера немедленно: скрыть контент или приостановить аккаунт до проверки. Если применить её позже, обращение остаётся отмеченным, пока мера не применена.",
-  "caseInterimDialogUnavailable": "Применить меру пока нельзя.",
-  "caseInterimDialogLater": "Применить позже"
+  "caseInterimDialogLater": "Применить позже",
+  "caseActionApplyButton": "Применить действие",
+  "caseActionDialogTitle": "Применить действие",
+  "caseActionDialogDescription": "Пользователь получит уведомление с правилом, фактами и способом обжалования. Действие записывается в журнал и не редактируется.",
+  "caseActionInterimDialogTitle": "Применить временную меру",
+  "caseActionInterimDialogDescription": "Скройте контент или приостановите аккаунт до рассмотрения. Действие записывается как временная мера.",
+  "caseActionRestoreDialogTitle": "Восстановить",
+  "caseActionRestoreDialogDescription": "Отменяет прежнее действие: {action}.",
+  "@caseActionRestoreDialogDescription": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionSubmit": "Применить",
+  "caseActionRestoreSubmit": "Восстановить",
+  "caseActionCancel": "Отмена",
+  "caseActionTypeLabel": "Действие",
+  "caseActionTypePlaceholder": "Выберите действие",
+  "caseActionChoiceApproveEvent": "Одобрить встречу",
+  "caseActionChoiceDeclineEvent": "Отклонить встречу",
+  "caseActionChoiceHideContent": "Скрыть контент",
+  "caseActionChoiceRemoveContent": "Удалить контент",
+  "caseActionChoiceHideProfilePhoto": "Скрыть фото профиля",
+  "caseActionChoiceUnpublishEvent": "Снять встречу с публикации",
+  "caseActionChoiceCancelEvent": "Отменить встречу",
+  "caseActionChoiceWarn": "Предупредить пользователя",
+  "caseActionChoiceRestrict": "Ограничить пользователя",
+  "caseActionChoiceSuspend": "Приостановить аккаунт",
+  "caseActionChoiceBan": "Заблокировать навсегда",
+  "caseActionChoiceRestore": "Восстановить",
+  "caseActionChoiceLiftAutomatedDecision": "Снять автоматическое решение",
+  "caseActionRuleLabel": "Правило",
+  "caseActionRuleLabelOptional": "Правило (необязательно)",
+  "caseActionRuleHelper": "Указывается пользователю.",
+  "caseActionReasonLabel": "Основание",
+  "caseActionReasonLabelOptional": "Основание (необязательно)",
+  "caseActionReasonHelper": "Факты, на которые вы опираетесь. Их увидит пользователь.",
+  "caseActionRestrictionLabel": "Ограничение",
+  "caseActionRestrictionNoPublicEvents": "Без создания публичных встреч",
+  "caseActionRestrictionApprovalOnly": "Участие только по заявке",
+  "caseActionRestrictionInvitationCooldown": "Пауза в приглашениях",
+  "caseActionDurationLabel": "Срок, дней",
+  "caseActionDurationHelper": "От {min} до {max} дней.",
+  "@caseActionDurationHelper": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "caseActionEvidenceLabel": "Ссылка на доказательство (необязательно)",
+  "caseActionEvidenceHelper": "Скриншот, документ или ссылка.",
+  "caseActionAuthorityLabel": "Номер предписания органа (необязательно)",
+  "caseActionAuthorityHelper": "Заполните, если контент удаляется по предписанию органа. Срок предписания укажите в основании.",
+  "caseActionFollowUpLabel": "Также приостановить аккаунт владельца (P19)",
+  "caseActionFollowUpDurationLabel": "Приостановка, дней",
+  "caseActionNoticeBanTitle": "Бессрочная блокировка",
+  "caseActionNoticeBanCooling": "Если обращение не S1, блокировка вступает в силу после 24 часов ожидания. До этого она отображается как запланированная.",
+  "caseActionNoticeBanImmediate": "Для обращения S1 блокировка вступает в силу сразу.",
+  "caseActionNoticeSuspendTitle": "Приостановка аккаунта",
+  "caseActionNoticeSuspend": "Будущие опубликованные встречи пользователя снимаются с публикации, участники получают уведомление, чаты замораживаются. Аккаунт работает только в ограниченном сеансе.",
+  "caseActionErrorRule": "Выберите правило, на которое ссылается действие.",
+  "caseActionErrorReason": "Укажите основание.",
+  "caseActionErrorRestriction": "Выберите ограничение.",
+  "caseActionErrorDuration": "Укажите от {min} до {max} дней.",
+  "@caseActionErrorDuration": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "caseActionErrorTitle": "Действие не применено",
+  "caseActionError": "Повторите попытку.",
+  "caseActionErrorForbidden": "Ваша роль не позволяет применять действия.",
+  "caseActionErrorClosed": "Обращение закрыто.",
+  "caseActionErrorNotRevertible": "Это действие нельзя восстановить.",
+  "caseActionErrorAlreadyReverted": "Это действие уже восстановлено.",
+  "caseActionErrorTargetNotFound": "Объект не найден. Возможно, он удалён.",
+  "caseActionErrorTargetMismatch": "Это действие не подходит для объекта.",
+  "caseActionErrorConflict": "Встреча изменилась. Обращение обновлено. Изучите его и примените действие снова.",
+  "caseActionErrorNotFound": "Обращение не найдено.",
+  "caseActionApplied": "Применено: {action}.",
+  "@caseActionApplied": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionFollowUpFailed": "Первое действие применено, а приостановка нет. {reason}",
+  "@caseActionFollowUpFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionFromTo": "С {start} по {end}",
+  "@caseActionFromTo": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionFrom": "С {start}",
+  "@caseActionFrom": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionScheduledFor": "Вступит в силу {date}",
+  "@caseActionScheduledFor": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionEvidence": "Доказательство: {ref}",
+  "@caseActionEvidence": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionAuthorityOrder": "Предписание органа: {ref}",
+  "@caseActionAuthorityOrder": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionRejected": "Не применено: объект изменился ({date})",
+  "@caseActionRejected": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionRestriction": "Ограничение: {kind}",
+  "@caseActionRestriction": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionRestoreButton": "Восстановить",
+  "caseActionRestoreSemantics": "Восстановить: {action}",
+  "@caseActionRestoreSemantics": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "caseInterimDialogApply": "Применить временную меру",
+  "caseInterimBannerAction": "Применить временную меру",
+  "moderationRuleP1": "Насилие, терроризм, экстремизм",
+  "moderationRuleP2": "Разжигание вражды",
+  "moderationRuleP3": "Сепаратизм",
+  "moderationRuleP4": "Пропаганда суицида и наркотиков",
+  "moderationRuleP5": "Порнография и сексуальные услуги",
+  "moderationRuleP6": "Мошенничество и обман",
+  "moderationRuleP7": "Заведомо ложная информация",
+  "moderationRuleP8": "Охраняемые тайны",
+  "moderationRuleP9": "Запрещённая реклама",
+  "moderationRuleP10": "Нераскрытая оплата",
+  "moderationRuleP11": "Политические собрания",
+  "moderationRuleP12": "Травля, угрозы, раскрытие данных",
+  "moderationRuleP13": "Дискриминация",
+  "moderationRuleP14": "Оружие и опасные занятия",
+  "moderationRuleP15": "Спам",
+  "moderationRuleP16": "Выдача себя за другого",
+  "moderationRuleP17": "Обход санкций",
+  "moderationRuleP18": "Несовершеннолетние",
+  "moderationRuleP19": "Встреча для знакомств или сексуальных контактов",
+  "moderationRuleR1": "Угроза или опасное поведение",
+  "moderationRuleR2": "Возможно, несовершеннолетний",
+  "moderationRuleR3": "Сексуальный контент или предложение услуг",
+  "moderationRuleR4": "Мошенничество, скрытые деньги, фишинг",
+  "moderationRuleR5": "Незаконный контент",
+  "moderationRuleR6": "Травля или преследование",
+  "moderationRuleR7": "Дискриминация",
+  "moderationRuleR8": "Запрещённая реклама",
+  "moderationRuleR9": "Организатор не пришёл или встреча отличается от карточки",
+  "moderationRuleR10": "Систематические неявки участника",
+  "moderationRuleR11": "Спам",
+  "moderationRuleR12": "Выдача себя за другого",
+  "moderationRuleR13": "Моё изображение без согласия",
+  "moderationRuleR14": "Политическое собрание",
+  "moderationRuleR15": "Действие платформы",
+  "moderationRuleR16": "Другое",
+  "moderationRuleR17": "Встреча для знакомств или сексуальных контактов"
 }

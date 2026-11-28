@@ -35,7 +35,8 @@ final class CaseSnapshotMessage extends Equatable {
 /// the contract leaves the payload's shape to each target reader, so a
 /// missing key is simply absent here (BRQ-11 S1 step 3, A7).
 ///
-/// - event: [description], [startsAt], [placeName], [history];
+/// - event: [description], [startsAt], [placeName], [eventState],
+///   [history];
 /// - user, avatar, cover photo, photo: [about] (the photos are the
 ///   snapshot's images);
 /// - message: [text] and the surrounding [messages];
@@ -49,6 +50,7 @@ final class CaseSnapshotDetails extends Equatable {
     this.text,
     this.senderName,
     this.eventTitle,
+    this.eventState,
     this.history = const [],
     this.messages = const [],
   });
@@ -62,6 +64,10 @@ final class CaseSnapshotDetails extends Equatable {
   final String? text;
   final String? senderName;
   final String? eventTitle;
+
+  /// The event's state when it was reported (`published`, `hidden`, ...);
+  /// an action on the event carries it as `expected_target_state`.
+  final String? eventState;
   final List<CaseSnapshotLine> history;
   final List<CaseSnapshotMessage> messages;
 
@@ -77,6 +83,7 @@ final class CaseSnapshotDetails extends Equatable {
     text,
     senderName,
     eventTitle,
+    eventState,
     history,
     messages,
   ];

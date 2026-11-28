@@ -12,6 +12,7 @@ abstract final class CaseSnapshotReader {
         text: _string(payload['text']),
         senderName: _string(payload['sender']),
         eventTitle: _string(payload['event_title']),
+        eventState: _string(payload['state']),
         history: [
           for (final line in _list(payload['history']))
             if (_string(line['summary']) case final summary?)
