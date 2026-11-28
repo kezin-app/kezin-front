@@ -85,6 +85,26 @@
   "sessionRevokedTitle": "You were signed out",
   "sessionRevokedDescription": "Sign in again to continue.",
   "sessionRevokedOk": "OK",
+  "appUpdateBannerTitle": "A new version is available",
+  "@appUpdateBannerTitle": {
+    "description": "Title of the dismissible banner shown when a newer app version exists (BRQ-01 S9.2)."
+  },
+  "appUpdateAction": "Update",
+  "@appUpdateAction": {
+    "description": "Action that opens the app store page to update the app."
+  },
+  "appUpdateRequiredTitle": "Update the app",
+  "@appUpdateRequiredTitle": {
+    "description": "Title of the blocking full-screen state shown when the installed version is below the minimum supported one (BRQ-01 S9.3)."
+  },
+  "appUpdateRequiredDescription": "This version of Kezin is no longer supported. Update the app to keep using it.",
+  "@appUpdateRequiredDescription": {
+    "description": "Explanation on the blocking update screen."
+  },
+  "appUpdateStoreFailedDescription": "We couldn't open the store. Try again, or find Kezin in your app store.",
+  "@appUpdateStoreFailedDescription": {
+    "description": "Shown on the blocking update screen when the store page could not be opened (BRQ-01 A24); the action then reads Try again."
+  },
   "appealComingSoon": "Appeals will be available soon",
   "pendingActionTitle": "Continue with {action}?",
   "@pendingActionTitle": {

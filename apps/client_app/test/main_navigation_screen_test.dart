@@ -13,8 +13,10 @@ import 'package:client_app/src/common/presentation/observers/bottom_nav_visibili
 import 'package:client_app/src/common/presentation/screens/user_profile_screen.dart';
 import 'package:client_app/src/common/presentation/widgets/client_main_navigation_bar.dart';
 import 'package:client_app/src/common/presentation/widgets/guest_tab_wall.dart';
+import 'package:client_app/src/common/presentation/widgets/mandatory_update_overlay.dart';
 // The phone step's and the registration's blocs are internal to
 // client_auth; the test provides mocks of them the way the app's DI does.
+import 'package:client_auth/client_auth.dart';
 import 'package:client_auth/src/features/auth/presentation/blocs/auth_phone/auth_phone_bloc.dart';
 import 'package:client_auth/src/features/auth/presentation/blocs/auth_provider/auth_provider_bloc.dart';
 import 'package:client_auth/src/features/registration/domain/entities/legal_document.dart';
@@ -35,6 +37,8 @@ import 'package:shared/shared.dart';
 import '../../../modules/design_system/test/support/package_assets.dart';
 
 class _MockUserBloc extends Mock implements UserBloc {}
+
+class _MockAppUpdateBloc extends Mock implements AppUpdateBloc {}
 
 class _MockAuthPhoneBloc extends Mock implements AuthPhoneBloc {}
 
@@ -61,6 +65,9 @@ void main() {
   usePackageAssets();
 
   late _MockUserBloc userBloc;
+  late _MockAppUpdateBloc appUpdateBloc;
+  late StreamController<AppUpdateState> appUpdateStates;
+  late AppUpdateState appUpdateState;
   late StreamController<UserState> userStates;
   late UserState userState;
   late SignInRequest signInRequest;
@@ -72,6 +79,12 @@ void main() {
 
   setUp(() {
     userBloc = _MockUserBloc();
+    appUpdateBloc = _MockAppUpdateBloc();
+    appUpdateStates = StreamController<AppUpdateState>.broadcast();
+    appUpdateState = const AppUpdateState();
+    when(() => appUpdateBloc.state).thenAnswer((_) => appUpdateState);
+    when(() => appUpdateBloc.stream).thenAnswer((_) => appUpdateStates.stream);
+    when(() => appUpdateBloc.close()).thenAnswer((_) async {});
     userStates = StreamController<UserState>.broadcast();
     userState = _guest;
     when(() => userBloc.state).thenAnswer((_) => userState);
@@ -125,8 +138,15 @@ void main() {
 
   tearDown(() async {
     await userStates.close();
+    await appUpdateStates.close();
     await GetIt.instance.reset();
   });
+
+  Future<void> emitAppUpdate(WidgetTester tester, AppUpdateState state) async {
+    appUpdateState = state;
+    appUpdateStates.add(state);
+    await tester.pumpAndSettle();
+  }
 
   Future<void> emitUser(WidgetTester tester, UserState state) async {
     userState = state;
@@ -140,8 +160,10 @@ void main() {
     WidgetTester tester, {
     UserState? state,
     ClientRouteRegistry? registry,
+    AppUpdateState appUpdate = const AppUpdateState(),
   }) async {
     userState = state ?? _guest;
+    appUpdateState = appUpdate;
     tester.view.physicalSize = const Size(400, 700);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -174,10 +196,16 @@ void main() {
           RepositoryProvider.value(value: routeRegistry),
           RepositoryProvider.value(value: pendingTabs),
         ],
-        child: BlocProvider<UserBloc>.value(
-          value: userBloc,
+        child: MultiBlocProvider(
+          providers: [
+            BlocProvider<UserBloc>.value(value: userBloc),
+            BlocProvider<AppUpdateBloc>.value(value: appUpdateBloc),
+          ],
           child: MaterialApp.router(
             routerConfig: router.config(),
+            builder: (context, child) => MandatoryUpdateOverlay(
+              child: child ?? const SizedBox.shrink(),
+            ),
             theme: KezinTheme.light(),
             locale: const Locale('en'),
             localizationsDelegates:
@@ -196,6 +224,238 @@ void main() {
     await tester.tap(item(label));
     await tester.pumpAndSettle();
   }
+
+  group('app update (Story 101.8)', () {
+    const optional = AppUpdateState(
+      update: AppUpdate.optional(
+        latestVersion: '1.4.0',
+        storeUrl: 'https://store.example/kezin',
+      ),
+    );
+    const mandatory = AppUpdateState(
+      update: AppUpdate.mandatory(storeUrl: 'https://store.example/kezin'),
+    );
+
+    setUp(() {
+      when(() => appUpdateBloc.add(any())).thenReturn(null);
+    });
+
+    setUpAll(() => registerFallbackValue(const AppUpdateEvent.started()));
+
+    testWidgets('nothing is shown when the app is up to date', (tester) async {
+      await pumpApp(tester);
+
+      expect(find.byType(KezinBanner), findsNothing);
+      expect(find.text('Update the app'), findsNothing);
+    });
+
+    testWidgets('an optional update shows a banner above the feed (AC16)', (
+      tester,
+    ) async {
+      await pumpApp(tester);
+      await emitAppUpdate(tester, optional);
+
+      expect(find.byType(KezinBanner), findsOneWidget);
+      expect(find.text('A new version is available'), findsOneWidget);
+      expect(item('Feed'), findsOneWidget);
+      expect(find.text('Update the app'), findsNothing);
+    });
+
+    testWidgets('Update opens the store and the close button dismisses', (
+      tester,
+    ) async {
+      await pumpApp(tester, appUpdate: optional);
+
+      await tester.tap(find.widgetWithText(KezinButton, 'Update'));
+      verify(
+        () => appUpdateBloc.add(const AppUpdateEvent.openStoreRequested()),
+      ).called(1);
+
+      await tester.tap(find.byType(KezinIconButton));
+      verify(
+        () => appUpdateBloc.add(const AppUpdateEvent.dismissed()),
+      ).called(1);
+    });
+
+    testWidgets('the banner reads "Try again" after the store failed (A24)', (
+      tester,
+    ) async {
+      await pumpApp(
+        tester,
+        appUpdate: optional.copyWith(storeFailed: true),
+      );
+
+      expect(find.widgetWithText(KezinButton, 'Try again'), findsOneWidget);
+    });
+
+    testWidgets('the tabs keep their state while the banner comes and goes', (
+      tester,
+    ) async {
+      await pumpApp(tester);
+      await tapTab(tester, 'Notifications');
+      final before = tester.state<State>(
+        find.byType(GuestTabWall).first,
+      );
+
+      await emitAppUpdate(tester, optional);
+      expect(find.byType(KezinBanner), findsOneWidget);
+      expect(
+        tester.state<State>(find.byType(GuestTabWall).first),
+        same(before),
+      );
+
+      await emitAppUpdate(tester, const AppUpdateState());
+      expect(find.byType(KezinBanner), findsNothing);
+      expect(
+        tester.state<State>(find.byType(GuestTabWall).first),
+        same(before),
+      );
+    });
+
+    testWidgets('the banner goes when the update is dismissed', (tester) async {
+      await pumpApp(tester, appUpdate: optional);
+
+      await emitAppUpdate(tester, const AppUpdateState());
+
+      expect(find.byType(KezinBanner), findsNothing);
+    });
+
+    testWidgets('a mandatory update blocks with only "Update" (AC17, R15)', (
+      tester,
+    ) async {
+      await pumpApp(tester);
+      await emitAppUpdate(tester, mandatory);
+
+      expect(find.text('Update the app'), findsOneWidget);
+      expect(find.widgetWithText(KezinButton, 'Update'), findsOneWidget);
+      expect(find.byType(KezinBanner), findsNothing);
+
+      await tester.tap(find.widgetWithText(KezinButton, 'Update'));
+      verify(
+        () => appUpdateBloc.add(const AppUpdateEvent.openStoreRequested()),
+      ).called(1);
+    });
+
+    testWidgets('a mandatory update has no Back', (tester) async {
+      await pumpApp(tester, appUpdate: mandatory);
+
+      final handled = await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+
+      expect(handled, isTrue);
+      expect(find.text('Update the app'), findsOneWidget);
+    });
+
+    testWidgets('a route and a dialog opened while mandatory stay covered', (
+      tester,
+    ) async {
+      await pumpApp(tester, appUpdate: mandatory);
+      final navigator = tester.state<NavigatorState>(
+        find.byType(Navigator).first,
+      );
+
+      showDialog<void>(
+        context: navigator.context,
+        builder: (_) => const AlertDialog(content: Text('Dialog body')),
+      ).ignore();
+      navigator
+          .push<void>(
+            MaterialPageRoute<void>(
+              builder: (_) => const Scaffold(body: Text('Pushed page')),
+            ),
+          )
+          .ignore();
+      await tester.pumpAndSettle();
+
+      expect(find.text('Dialog body').hitTestable(), findsNothing);
+      expect(find.text('Pushed page').hitTestable(), findsNothing);
+      expect(find.text('Update the app').hitTestable(), findsOneWidget);
+    });
+
+    testWidgets('the content beneath is out of semantics and focus', (
+      tester,
+    ) async {
+      ExcludeSemantics semantics() => tester.widget(
+        find
+            .descendant(
+              of: find.byType(MandatoryUpdateOverlay),
+              matching: find.byType(ExcludeSemantics),
+            )
+            .first,
+      );
+      ExcludeFocus focus() => tester.widget(
+        find
+            .descendant(
+              of: find.byType(MandatoryUpdateOverlay),
+              matching: find.byType(ExcludeFocus),
+            )
+            .first,
+      );
+      await pumpApp(tester);
+      expect(semantics().excluding, isFalse);
+      expect(focus().excluding, isFalse);
+
+      await emitAppUpdate(tester, mandatory);
+
+      expect(semantics().excluding, isTrue);
+      expect(focus().excluding, isTrue);
+    });
+
+    testWidgets('Back does not pop what is beneath', (tester) async {
+      await pumpApp(tester);
+      await tester.tap(find.byType(KezinCreateDestination));
+      await tester.pumpAndSettle();
+      expect(signInRequest.requested.value, isTrue);
+
+      await emitAppUpdate(tester, mandatory);
+      final handled = await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+
+      expect(handled, isTrue);
+      expect(signInRequest.requested.value, isTrue);
+      expect(find.text('Update the app'), findsOneWidget);
+    });
+
+    testWidgets('a mandatory update covers the registration walls and nav', (
+      tester,
+    ) async {
+      await pumpApp(tester, appUpdate: mandatory);
+
+      // The overlay is the topmost layer of the root: a tap where the
+      // bottom navigation sits reaches the page, not the bar.
+      await tester.tapAt(tester.getCenter(item('Profile')));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(KezinRegistrationWall), findsNothing);
+      expect(find.text('Update the app'), findsOneWidget);
+    });
+
+    testWidgets('"Try again" replaces "Update" after the store failed (A24)', (
+      tester,
+    ) async {
+      await pumpApp(
+        tester,
+        appUpdate: mandatory.copyWith(storeFailed: true),
+      );
+
+      expect(find.widgetWithText(KezinButton, 'Try again'), findsOneWidget);
+      expect(find.widgetWithText(KezinButton, 'Update'), findsNothing);
+      expect(
+        find.textContaining("couldn't open the store"),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('the blocking state clears once the app is up to date', (
+      tester,
+    ) async {
+      await pumpApp(tester, appUpdate: mandatory);
+
+      await emitAppUpdate(tester, const AppUpdateState());
+
+      expect(find.text('Update the app'), findsNothing);
+    });
+  });
 
   group('guest', () {
     testWidgets('lands on the Feed with the five-item navigation', (

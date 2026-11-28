@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
 import 'package:client_app/src/common/presentation/observers/bottom_nav_visibility_observer.dart';
+import 'package:client_app/src/common/presentation/widgets/app_update_banner_host.dart';
 import 'package:client_app/src/common/presentation/widgets/client_main_navigation_bar.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:flutter/foundation.dart';
@@ -56,7 +57,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
               tabsRouter: tabsRouter,
               child: Scaffold(
                 extendBody: true,
-                body: child,
+                body: AppUpdateBannerHost(child: child),
                 bottomNavigationBar: ValueListenableBuilder<bool>(
                   valueListenable: _bottomNavVisible,
                   builder: (context, visible, child) => visible

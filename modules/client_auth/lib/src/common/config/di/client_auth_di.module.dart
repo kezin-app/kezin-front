@@ -6,6 +6,32 @@
 
 import 'dart:async' as _i687;
 
+import 'package:client_auth/src/features/app_update/data/api/kezin_app_config_api.dart'
+    as _i377;
+import 'package:client_auth/src/features/app_update/data/datasources/app_config_remote_data_source.dart'
+    as _i392;
+import 'package:client_auth/src/features/app_update/data/di/app_config_api_module.dart'
+    as _i929;
+import 'package:client_auth/src/features/app_update/data/repositories/app_config_repository_impl.dart'
+    as _i755;
+import 'package:client_auth/src/features/app_update/data/services/url_launcher_store_opener.dart'
+    as _i387;
+import 'package:client_auth/src/features/app_update/data/storage/local_app_update_dismissal_store.dart'
+    as _i580;
+import 'package:client_auth/src/features/app_update/domain/repositories/app_config_repository.dart'
+    as _i75;
+import 'package:client_auth/src/features/app_update/domain/repositories/app_update_dismissal_store.dart'
+    as _i319;
+import 'package:client_auth/src/features/app_update/domain/repositories/store_opener.dart'
+    as _i482;
+import 'package:client_auth/src/features/app_update/domain/usecases/dismiss_app_update_use_case.dart'
+    as _i1071;
+import 'package:client_auth/src/features/app_update/domain/usecases/load_app_update_use_case.dart'
+    as _i1044;
+import 'package:client_auth/src/features/app_update/domain/usecases/open_store_use_case.dart'
+    as _i664;
+import 'package:client_auth/src/features/app_update/presentation/blocs/app_update/app_update_bloc.dart'
+    as _i986;
 import 'package:client_auth/src/features/auth/data/api/kezin_auth_api.dart'
     as _i300;
 import 'package:client_auth/src/features/auth/data/datasources/auth_remote_data_source.dart'
@@ -100,8 +126,10 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
   // initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
+    final appConfigApiModule = _$AppConfigApiModule();
     final authApiModule = _$AuthApiModule();
     final registrationApiModule = _$RegistrationApiModule();
+    gh.singleton<_i482.StoreOpener>(() => _i387.UrlLauncherStoreOpener());
     gh.singleton<_i509.GoogleIdentityProvider>(
       () => _i151.GoogleSignInIdentityProvider(),
     );
@@ -110,6 +138,11 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
     );
     gh.singleton<_i413.LegalDocumentsRepository>(
       () => _i557.StaticLegalDocumentsRepository(),
+    );
+    gh.lazySingleton<_i377.KezinAppConfigApi>(
+      () => appConfigApiModule.appConfigApi(
+        gh<_i494.ApiClient>(instanceName: 'publicApiClient'),
+      ),
     );
     gh.lazySingleton<_i300.KezinAuthApi>(
       () => authApiModule.authApi(
@@ -124,6 +157,9 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
     gh.singleton<_i585.AppleIdentityProvider>(
       () => _i123.SignInWithAppleIdentityProvider(),
     );
+    gh.singleton<_i319.AppUpdateDismissalStore>(
+      () => _i580.LocalAppUpdateDismissalStore(gh<_i494.LocalStorage>()),
+    );
     gh.lazySingleton<_i300.KezinAuthApi>(
       () => authApiModule.protectedAuthApiClient(
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
@@ -137,6 +173,12 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
       () => _i644.PhoneVerificationRemoteDataSourceImpl(
         gh<_i300.KezinAuthApi>(instanceName: 'protectedAuthApi'),
       ),
+    );
+    gh.lazySingleton<_i664.OpenStoreUseCase>(
+      () => _i664.OpenStoreUseCase(gh<_i482.StoreOpener>()),
+    );
+    gh.singleton<_i392.AppConfigRemoteDataSource>(
+      () => _i392.AppConfigRemoteDataSourceImpl(gh<_i377.KezinAppConfigApi>()),
     );
     gh.lazySingleton<_i165.LoadRegistrationDataUseCase>(
       () => _i165.LoadRegistrationDataUseCase(
@@ -167,6 +209,13 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
         gh<_i494.TokenStorage>(),
         gh<_i494.DeviceInfoService>(),
       ),
+    );
+    gh.lazySingleton<_i1071.DismissAppUpdateUseCase>(
+      () => _i1071.DismissAppUpdateUseCase(gh<_i319.AppUpdateDismissalStore>()),
+    );
+    gh.singleton<_i75.AppConfigRepository>(
+      () =>
+          _i755.AppConfigRepositoryImpl(gh<_i392.AppConfigRemoteDataSource>()),
     );
     gh.singleton<_i296.AuthRepository>(
       () => _i201.AuthRepositoryImpl(
@@ -201,6 +250,12 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
     );
     gh.factory<_i710.AuthPhoneBloc>(
       () => _i710.AuthPhoneBloc(gh<_i858.RequestSmsCodeUseCase>()),
+    );
+    gh.lazySingleton<_i1044.LoadAppUpdateUseCase>(
+      () => _i1044.LoadAppUpdateUseCase(
+        gh<_i75.AppConfigRepository>(),
+        gh<_i319.AppUpdateDismissalStore>(),
+      ),
     );
     gh.singleton<_i961.RegistrationRepository>(
       () => _i68.RegistrationRepositoryImpl(
@@ -290,8 +345,17 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
         gh<_i773.SignInWithGoogleUseCase>(),
       ),
     );
+    gh.factory<_i986.AppUpdateBloc>(
+      () => _i986.AppUpdateBloc(
+        gh<_i1044.LoadAppUpdateUseCase>(),
+        gh<_i1071.DismissAppUpdateUseCase>(),
+        gh<_i664.OpenStoreUseCase>(),
+      ),
+    );
   }
 }
+
+class _$AppConfigApiModule extends _i929.AppConfigApiModule {}
 
 class _$AuthApiModule extends _i30.AuthApiModule {}
 

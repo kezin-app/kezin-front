@@ -198,6 +198,23 @@ class ClientAppLocalizationsKk extends ClientAppLocalizations {
   String get sessionRevokedOk => 'Түсінікті';
 
   @override
+  String get appUpdateBannerTitle => 'Жаңа нұсқа қолжетімді';
+
+  @override
+  String get appUpdateAction => 'Жаңарту';
+
+  @override
+  String get appUpdateRequiredTitle => 'Қолданбаны жаңартыңыз';
+
+  @override
+  String get appUpdateRequiredDescription =>
+      'Kezin-нің бұл нұсқасына қолдау көрсетілмейді. Жалғастыру үшін қолданбаны жаңартыңыз.';
+
+  @override
+  String get appUpdateStoreFailedDescription =>
+      'Қолданбалар дүкенін ашу мүмкін болмады. Қайталап көріңіз немесе Kezin-ді дүкеннен өзіңіз табыңыз.';
+
+  @override
   String get appealComingSoon => 'Шағымдану жақын арада қолжетімді болады';
 
   @override

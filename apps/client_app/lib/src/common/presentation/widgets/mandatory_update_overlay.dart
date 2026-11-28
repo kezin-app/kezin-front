@@ -1,0 +1,89 @@
+import 'package:client_app/src/common/client_app_localization_x.dart';
+import 'package:client_auth/client_auth.dart';
+import 'package:design_system/design_system.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Wraps the navigator of the app. Below the minimum supported version
+/// (BRQ-01 S9.3, R15, AC17) it covers everything the navigator shows
+/// (routes, dialogs, sheets, guests included) with the blocking full-screen
+/// state: only "Update", no Back. The content beneath takes no touch, focus
+/// or screen-reader input, and Back is consumed here (a binding observer
+/// registered before the router's own, so it also beats nested routers).
+/// When the store cannot be opened the action reads "Try again" (A24).
+///
+/// Meant for `MaterialApp.builder`, above the navigator; [child] stays
+/// mounted whether the state shows or not.
+class MandatoryUpdateOverlay extends StatefulWidget {
+  const MandatoryUpdateOverlay({required this.child, super.key});
+
+  final Widget child;
+
+  @override
+  State<MandatoryUpdateOverlay> createState() => _MandatoryUpdateOverlayState();
+}
+
+class _MandatoryUpdateOverlayState extends State<MandatoryUpdateOverlay>
+    with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  /// Back does nothing while blocking: it must not pop what is beneath.
+  @override
+  Future<bool> didPopRoute() async =>
+      context.read<AppUpdateBloc>().state.update is AppUpdateMandatory;
+
+  @override
+  Widget build(BuildContext context) =>
+      BlocBuilder<AppUpdateBloc, AppUpdateState>(
+        buildWhen: (previous, current) =>
+            (previous.update is AppUpdateMandatory) !=
+                (current.update is AppUpdateMandatory) ||
+            previous.storeFailed != current.storeFailed,
+        builder: (context, state) {
+          final blocking = state.update is AppUpdateMandatory;
+          return Stack(
+            fit: StackFit.expand,
+            children: [
+              ExcludeFocus(
+                excluding: blocking,
+                child: ExcludeSemantics(
+                  excluding: blocking,
+                  child: widget.child,
+                ),
+              ),
+              if (blocking) ...[
+                const ModalBarrier(dismissible: false),
+                PopScope(
+                  canPop: false,
+                  child: KezinAnswerPage(
+                    status: KezinAnswerPageStatus.empty,
+                    illustration: KezinIllustrations.updateRequired,
+                    title: context.l10n.appUpdateRequiredTitle,
+                    description: state.storeFailed
+                        ? context.l10n.appUpdateStoreFailedDescription
+                        : context.l10n.appUpdateRequiredDescription,
+                    primaryActionLabel: state.storeFailed
+                        ? context.l10n.retry
+                        : context.l10n.appUpdateAction,
+                    onPrimaryAction: () => context.read<AppUpdateBloc>().add(
+                      const AppUpdateEvent.openStoreRequested(),
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          );
+        },
+      );
+}
