@@ -4,8 +4,10 @@ import 'package:admin_api/admin_api.dart';
 /// answers with the response or throws what the generated client throws (a
 /// `DioException`).
 abstract class ReplyRemoteDataSource {
-  /// The templates of the purpose `reporter_reply`, in the server's order.
-  Future<AdminReportReplyTemplatePageResponse> listReporterTemplates();
+  /// The templates of [purpose], in the server's order.
+  Future<AdminReportReplyTemplatePageResponse> listTemplates(
+    AdminReportTemplatePurpose purpose,
+  );
 
   Future<AdminReportCaseResponse> replyToCase({
     required String caseId,
@@ -26,11 +28,12 @@ class ReplyRemoteDataSourceImpl implements ReplyRemoteDataSource {
   final AdminApi _api;
 
   @override
-  Future<AdminReportReplyTemplatePageResponse> listReporterTemplates() =>
-      _api.adminReports.adminReportsListReplyTemplates(
-        limit: templateLimit,
-        purpose: AdminReportTemplatePurpose.reporterReply,
-      );
+  Future<AdminReportReplyTemplatePageResponse> listTemplates(
+    AdminReportTemplatePurpose purpose,
+  ) => _api.adminReports.adminReportsListReplyTemplates(
+    limit: templateLimit,
+    purpose: purpose,
+  );
 
   @override
   Future<AdminReportCaseResponse> replyToCase({

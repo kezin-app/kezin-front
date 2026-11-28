@@ -287,6 +287,46 @@ abstract final class FakeReportSeed {
         legalDueAt: now.subtract(const Duration(hours: 23)).add(day),
         targetIn: const Duration(hours: 2),
       ),
+      // Appeals of Story 202.7: of a moderation decision (10 / 20 days), of
+      // the signed-in moderator's own S1 decision filed an hour ago (the
+      // 24-hour pause, A4) and of a case reply.
+      _case(
+        now,
+        number: 'C-2026-0451',
+        kind: AdminReportCaseKind.appeal,
+        title: 'Aigerim',
+        target: AdminReportTargetType.user,
+        age: const Duration(days: 3),
+        category: 'r6',
+        severity: AdminReportSeverity.s2,
+        status: AdminReportCaseStatus.appealed,
+        targetIn: const Duration(days: 10),
+        assignee: admin,
+      ),
+      _case(
+        now,
+        number: 'C-2026-0452',
+        kind: AdminReportCaseKind.appeal,
+        title: 'Rooftop picnic',
+        target: AdminReportTargetType.event,
+        age: const Duration(hours: 1),
+        category: 'r1',
+        severity: AdminReportSeverity.s1,
+        status: AdminReportCaseStatus.appealed,
+        targetIn: const Duration(days: 10),
+      ),
+      _case(
+        now,
+        number: 'C-2026-0453',
+        kind: AdminReportCaseKind.appeal,
+        title: 'Reply to a report',
+        target: AdminReportTargetType.user,
+        age: const Duration(days: 6),
+        category: 'r3',
+        severity: AdminReportSeverity.s3,
+        status: AdminReportCaseStatus.appealed,
+        targetIn: const Duration(days: 10),
+      ),
     ];
   }
 }

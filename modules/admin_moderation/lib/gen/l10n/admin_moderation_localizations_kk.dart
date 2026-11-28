@@ -1528,4 +1528,226 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
 
   @override
   String get caseEventReviewKeepSubmit => 'Жарияланған күйде қалдыру';
+
+  @override
+  String get caseAppealTitle => 'Апелляция';
+
+  @override
+  String get caseAppealNoText => 'Пайдаланушы апелляцияға мәтін қоспаған.';
+
+  @override
+  String get caseAppealFactSubject => 'Даулалған шешім';
+
+  @override
+  String get caseAppealFactDecidedBy => 'Шешімді қабылдаған';
+
+  @override
+  String get caseAppealDecidedByNone => 'Қызметкер емес (автоматты)';
+
+  @override
+  String get caseAppealFactTarget => 'Шешімнің мақсатты уақыты';
+
+  @override
+  String get caseAppealFactMaximum => 'Шешімнің ең соңғы уақыты';
+
+  @override
+  String get caseAppealFactOutcome => 'Апелляция қорытындысы';
+
+  @override
+  String get caseAppealSubjectCaseReply => 'Шағымға жауап';
+
+  @override
+  String get caseAppealSubjectModerationDecision => 'Модерация шешімі';
+
+  @override
+  String get caseAppealSubjectAutomatedDecision => 'Автоматты шешім';
+
+  @override
+  String get caseAppealOutcomeUpheld => 'Қанағаттандырылды';
+
+  @override
+  String get caseAppealOutcomeRejected => 'Қабылданбады';
+
+  @override
+  String get caseAppealOutcomeResolved => 'Қаралды';
+
+  @override
+  String get caseAppealDecideButton => 'Апелляция бойынша шешім қабылдау';
+
+  @override
+  String get caseAppealOpenOriginal => 'Бастапқы өтінішті ашу';
+
+  @override
+  String get caseAppealDialogTitle => 'Апелляция бойынша шешім';
+
+  @override
+  String get caseAppealDialogDescription =>
+      'Апелляция қанағаттандырылса, шара бірден бұзылады, пайдаланушыға хабарланады. Қабылданбаса, шара қалады. Жауап пайдаланушыға жіберіледі.';
+
+  @override
+  String get caseAppealOutcomeGroup => 'Апелляция бойынша шешім';
+
+  @override
+  String get caseAppealOutcomeUpheldHint => 'Даулалған шара бірден бұзылады.';
+
+  @override
+  String get caseAppealOutcomeRejectedHint => 'Даулалған шара қалады.';
+
+  @override
+  String get caseAppealReasonHelper =>
+      'Сіз сүйенген фактілер. Олар шараны бұзумен бірге сақталады.';
+
+  @override
+  String get caseAppealReplyHelper =>
+      'Пайдаланушы бұл мәтінді қолданбада көреді. Оны пайдаланушы тілінде түзетіңіз.';
+
+  @override
+  String get caseAppealSubmit => 'Шешімді жіберу';
+
+  @override
+  String get caseAppealErrorTemplateMissing => 'Үлгіні таңдаңыз.';
+
+  @override
+  String get caseAppealErrorTextMissing => 'Жауап мәтінін жазыңыз.';
+
+  @override
+  String get caseAppealErrorTitle => 'Апелляция бойынша шешім қабылданбады';
+
+  @override
+  String get caseAppealErrorForbidden =>
+      'Рөліңіз апелляция бойынша шешім қабылдауға рұқсат бермейді.';
+
+  @override
+  String caseAppealErrorPause(String time) {
+    return 'Бұл өз шешіміңізге апелляция. Оған $time бастап шешім қабылдауға болады, ол бөлек отырыста қаралады.';
+  }
+
+  @override
+  String get caseAppealErrorPauseNoTime =>
+      'Бұл өз шешіміңізге апелляция. Оған әзірге шешім қабылдауға болмайды.';
+
+  @override
+  String get caseAppealErrorNotAnAppeal =>
+      'Бұл өтінішті қазір апелляция ретінде шешуге болмайды. Ол қайта жүктелді.';
+
+  @override
+  String get caseAppealErrorClosed =>
+      'Апелляция бойынша шешім қабылданған. Өтініш қайта жүктелді.';
+
+  @override
+  String get caseAppealError =>
+      'Апелляция бойынша шешім қабылдау мүмкін болмады. Қайталап көріңіз.';
+
+  @override
+  String get caseAppealDecidedUpheld =>
+      'Апелляция қанағаттандырылды. Шара бұзылды, пайдаланушыға жауап жіберілді.';
+
+  @override
+  String get caseAppealDecidedRejected =>
+      'Апелляция қабылданбады. Пайдаланушыға жауап жіберілді.';
+
+  @override
+  String get caseAutomatedTitle => 'Автоматты шешімдер';
+
+  @override
+  String get caseAutomatedIntro =>
+      'Жүйе пайдаланушыға шағымдар мен шақыруларды санау бойынша қолданған шаралар. Бұзу бірден күшіне енеді.';
+
+  @override
+  String get caseAutomatedNoUser =>
+      'Бұл өтініштің пайдаланушысы белгісіз, сондықтан автоматты шешімдер көрсетілмейді.';
+
+  @override
+  String get caseAutomatedLoading => 'Автоматты шешімдер жүктелуде';
+
+  @override
+  String get caseAutomatedErrorTitle =>
+      'Автоматты шешімдерді жүктеу мүмкін болмады';
+
+  @override
+  String get caseAutomatedErrorDescription =>
+      'Тізім көрсетілмеді. Қайталап көріңіз.';
+
+  @override
+  String get caseAutomatedForbidden =>
+      'Автоматты шешімдер рөліңізге қолжетімсіз.';
+
+  @override
+  String get caseAutomatedEmpty =>
+      'Жүйе бұл пайдаланушыға автоматты шешім қолданбаған.';
+
+  @override
+  String get caseAutomatedListLabel => 'Пайдаланушының автоматты шешімдері';
+
+  @override
+  String get caseAutomatedTypeApprovalOnlyJoining =>
+      'Тек мақұлдау арқылы қосылу';
+
+  @override
+  String get caseAutomatedTypeInvitationCooldown => 'Шақырулардағы үзіліс';
+
+  @override
+  String get caseAutomatedTypeEventAutoHide =>
+      'Іс-шара автоматты түрде жасырылды';
+
+  @override
+  String caseAutomatedLine(String type, String status) {
+    return '$type: $status';
+  }
+
+  @override
+  String get caseAutomatedStatusApplied => 'әрекет етеді';
+
+  @override
+  String get caseAutomatedStatusLifted => 'бұзылды';
+
+  @override
+  String caseAutomatedMetricPercent(int value, int threshold) {
+    return '$value % шегі $threshold % кезінде';
+  }
+
+  @override
+  String caseAutomatedMetricCount(int value, int threshold) {
+    return '$value, шегі $threshold';
+  }
+
+  @override
+  String caseAutomatedEnds(String time) {
+    return '$time аяқталады';
+  }
+
+  @override
+  String caseAutomatedLiftedByAppeal(String time) {
+    return '$time қанағаттандырылған апелляция бойынша бұзылды';
+  }
+
+  @override
+  String caseAutomatedLiftedByModerator(String time) {
+    return '$time модератор бұзды';
+  }
+
+  @override
+  String get caseAutomatedLift => 'Бұзу';
+
+  @override
+  String caseAutomatedLiftSemantics(String type) {
+    return 'Бұзу: $type';
+  }
+
+  @override
+  String get caseAutomatedLiftTitle => 'Автоматты шешімді бұзу';
+
+  @override
+  String get caseAutomatedLiftDescription =>
+      'Шара бірден тоқтайды, пайдаланушыға хабарланады. Ереже мен себеп міндетті.';
+
+  @override
+  String get caseAutomatedLiftSubmit => 'Шешімді бұзу';
+
+  @override
+  String get caseAutomatedErrorAlreadyLifted =>
+      'Бұл автоматты шешім бұрын бұзылған.';
+
+  @override
+  String get caseAutomatedErrorNotFound => 'Автоматты шешім табылмады.';
 }

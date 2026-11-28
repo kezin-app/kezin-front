@@ -1,5 +1,6 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_admin_api_error.dart';
+import 'package:admin_moderation/src/common/data/fakes/fake_appeals.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_case_actions.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_case_assignments.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_case_replies.dart';
@@ -33,6 +34,7 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
     FakeCaseActions actions,
     FakeCaseReplies replies,
     FakeEventReviews eventReviews,
+    FakeAppeals appeals,
   ) : this.withClock(
         DateTime.now,
         delay: const Duration(milliseconds: 300),
@@ -41,6 +43,7 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
         actions: actions,
         replies: replies,
         eventReviews: eventReviews,
+        appeals: appeals,
       );
 
   @visibleForTesting
@@ -52,11 +55,13 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
     FakeCaseActions? actions,
     FakeCaseReplies? replies,
     FakeEventReviews? eventReviews,
+    FakeAppeals? appeals,
   }) : _assignments = assignments ?? FakeCaseAssignments(),
        _triage = triage ?? FakeCaseTriage(),
        _actions = actions ?? FakeCaseActions(),
        _replies = replies ?? FakeCaseReplies(),
-       _eventReviews = eventReviews ?? FakeEventReviews();
+       _eventReviews = eventReviews ?? FakeEventReviews(),
+       _appeals = appeals ?? FakeAppeals();
 
   final DateTime Function() _now;
   final Duration delay;
@@ -65,6 +70,7 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
   final FakeCaseActions _actions;
   final FakeCaseReplies _replies;
   final FakeEventReviews _eventReviews;
+  final FakeAppeals _appeals;
 
   static const _casesPath = '/v1/admin/reports/cases';
 
@@ -309,7 +315,9 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
         caseNumber: number,
         caseGroupId: null,
         kind: queued.caseKind,
-        status: _eventReviews.isDecided(FakeEventReviews.eventIdOf(id))
+        status: _appeals.of(id) != null
+            ? AdminReportCaseStatus.closed
+            : _eventReviews.isDecided(FakeEventReviews.eventIdOf(id))
             ? AdminReportCaseStatus.decided
             : _statusOf(reply, triage, queued),
         outcome: reply?.outcome,
@@ -463,6 +471,15 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
       };
 
   AdminReportReply? _replyOf(String caseId) {
+    final appeal = _appeals.of(caseId);
+    if (appeal != null) {
+      return AdminReportReply(
+        replyText: appeal.text,
+        repliedAt: appeal.repliedAt,
+        repliedBy: appeal.repliedBy,
+        appealUntil: null,
+      );
+    }
     final reply = _replies.of(caseId);
     if (reply == null) return null;
     return AdminReportReply(
@@ -499,7 +516,7 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
       },
       status: item.status,
       outcome: item.outcome,
-      appealOutcome: null,
+      appealOutcome: _appeals.of(item.caseId)?.outcome,
       category: category == null
           ? null
           : AdminReportCategory(
@@ -544,7 +561,7 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
           : null,
       assignee: assignee,
       group: entry.group,
-      appealSubject: null,
+      appealSubject: _appealSubject(item),
       reply: _replyOf(item.caseId),
       timeline: [
         AdminReportTimelineEntry(
@@ -552,7 +569,13 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
           occurredAt: received,
           actor: null,
         ),
-        if (_replies.of(item.caseId) case final reply?)
+        if (_appeals.of(item.caseId) case final appeal?)
+          AdminReportTimelineEntry(
+            status: AdminReportCaseStatus.closed,
+            occurredAt: appeal.repliedAt,
+            actor: appeal.repliedBy,
+          )
+        else if (_replies.of(item.caseId) case final reply?)
           AdminReportTimelineEntry(
             status: AdminReportCaseStatus.answered,
             occurredAt: reply.repliedAt,
@@ -578,6 +601,47 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
           ? null
           : _history(owner.userId, items, byReporter: false),
     );
+  }
+
+  /// What the seeded appeal contests: the reply of a case (C-2026-0453), a
+  /// moderation decision (C-2026-0451: the interim measure of C-2026-0431,
+  /// decided by the admin), the signed-in moderator's own S1 decision
+  /// (C-2026-0452) or an automated decision of the appellant (C-2026-0441).
+  AdminReportAppealSubject? _appealSubject(AdminReportCaseListItem item) {
+    if (item.kind != AdminReportCaseKind.appeal) return null;
+    return switch (item.caseNumber) {
+      'C-2026-0451' => const AdminReportAppealSubject(
+        subjectType: AdminReportAppealSubjectSubjectType.moderationDecision,
+        caseId: 'case-C-2026-0431',
+        moderationActionId: 'fake-action-case-C-2026-0431',
+        automatedDecisionId: null,
+        decidedBy: FakeReportSeed.admin,
+      ),
+      'C-2026-0452' => const AdminReportAppealSubject(
+        subjectType: AdminReportAppealSubjectSubjectType.moderationDecision,
+        caseId: 'case-C-2026-0412',
+        moderationActionId: 'fake-action-case-C-2026-0412',
+        automatedDecisionId: null,
+        decidedBy: FakeReportSeed.moderator,
+      ),
+      'C-2026-0453' => const AdminReportAppealSubject(
+        subjectType: AdminReportAppealSubjectSubjectType.caseReply,
+        caseId: 'case-C-2026-0412',
+        moderationActionId: null,
+        automatedDecisionId: null,
+        decidedBy: FakeReportSeed.admin,
+      ),
+      _ => AdminReportAppealSubject(
+        subjectType: AdminReportAppealSubjectSubjectType.automatedDecision,
+        caseId: null,
+        moderationActionId: null,
+        automatedDecisionId: FakeAppeals.automatedIdOf(
+          item.reporter?.userId ?? 'unknown',
+          1,
+        ),
+        decidedBy: null,
+      ),
+    };
   }
 
   /// R5: the seeded staff report C-2026-0450 has two actions of its level
