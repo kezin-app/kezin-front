@@ -1524,4 +1524,226 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
 
   @override
   String get caseEventReviewKeepSubmit => 'Keep published';
+
+  @override
+  String get caseAppealTitle => 'Appeal';
+
+  @override
+  String get caseAppealNoText => 'The user wrote no text with the appeal.';
+
+  @override
+  String get caseAppealFactSubject => 'Appealed decision';
+
+  @override
+  String get caseAppealFactDecidedBy => 'Decided by';
+
+  @override
+  String get caseAppealDecidedByNone => 'No staff member (automated)';
+
+  @override
+  String get caseAppealFactTarget => 'Target decision time';
+
+  @override
+  String get caseAppealFactMaximum => 'Maximum decision time';
+
+  @override
+  String get caseAppealFactOutcome => 'Appeal outcome';
+
+  @override
+  String get caseAppealSubjectCaseReply => 'Reply to a report';
+
+  @override
+  String get caseAppealSubjectModerationDecision => 'Moderation decision';
+
+  @override
+  String get caseAppealSubjectAutomatedDecision => 'Automated decision';
+
+  @override
+  String get caseAppealOutcomeUpheld => 'Upheld';
+
+  @override
+  String get caseAppealOutcomeRejected => 'Rejected';
+
+  @override
+  String get caseAppealOutcomeResolved => 'Resolved';
+
+  @override
+  String get caseAppealDecideButton => 'Decide appeal';
+
+  @override
+  String get caseAppealOpenOriginal => 'Open the original case';
+
+  @override
+  String get caseAppealDialogTitle => 'Decide the appeal';
+
+  @override
+  String get caseAppealDialogDescription =>
+      'Upholding reverts the measure at once and the user is told. Rejecting keeps it. The reply is sent to the user.';
+
+  @override
+  String get caseAppealOutcomeGroup => 'Decision on the appeal';
+
+  @override
+  String get caseAppealOutcomeUpheldHint =>
+      'The appealed measure is reverted at once.';
+
+  @override
+  String get caseAppealOutcomeRejectedHint =>
+      'The appealed measure stays in place.';
+
+  @override
+  String get caseAppealReasonHelper =>
+      'The facts you relied on. They are kept with the restore or the lift.';
+
+  @override
+  String get caseAppealReplyHelper =>
+      'The user sees this text in the app. Edit it in the user\'s language.';
+
+  @override
+  String get caseAppealSubmit => 'Send decision';
+
+  @override
+  String get caseAppealErrorTemplateMissing => 'Choose a template.';
+
+  @override
+  String get caseAppealErrorTextMissing => 'Write the reply text.';
+
+  @override
+  String get caseAppealErrorTitle => 'The appeal was not decided';
+
+  @override
+  String get caseAppealErrorForbidden =>
+      'Your role does not allow deciding appeals.';
+
+  @override
+  String caseAppealErrorPause(String time) {
+    return 'This appeal is of your own decision. It can be decided from $time, so another moderator or a separate sitting reviews it.';
+  }
+
+  @override
+  String get caseAppealErrorPauseNoTime =>
+      'This appeal is of your own decision. It cannot be decided yet.';
+
+  @override
+  String get caseAppealErrorNotAnAppeal =>
+      'This case is not an appeal that can be decided now. It was reloaded.';
+
+  @override
+  String get caseAppealErrorClosed =>
+      'The appeal is already decided. The case was reloaded.';
+
+  @override
+  String get caseAppealError => 'The appeal could not be decided. Try again.';
+
+  @override
+  String get caseAppealDecidedUpheld =>
+      'Appeal upheld. The measure was reverted and the user was answered.';
+
+  @override
+  String get caseAppealDecidedRejected =>
+      'Appeal rejected. The user was answered.';
+
+  @override
+  String get caseAutomatedTitle => 'Automated decisions';
+
+  @override
+  String get caseAutomatedIntro =>
+      'Measures the system applied to the user from counted reports and invitations. Lifting one takes effect at once.';
+
+  @override
+  String get caseAutomatedNoUser =>
+      'The user of this case is not known, so no automated decisions are shown.';
+
+  @override
+  String get caseAutomatedLoading => 'Loading automated decisions';
+
+  @override
+  String get caseAutomatedErrorTitle =>
+      'The automated decisions could not be loaded';
+
+  @override
+  String get caseAutomatedErrorDescription =>
+      'The list is not shown. Try again.';
+
+  @override
+  String get caseAutomatedForbidden =>
+      'Automated decisions are not available for your role.';
+
+  @override
+  String get caseAutomatedEmpty =>
+      'The system applied no automated decision to this user.';
+
+  @override
+  String get caseAutomatedListLabel => 'Automated decisions of the user';
+
+  @override
+  String get caseAutomatedTypeApprovalOnlyJoining => 'Approval-only joining';
+
+  @override
+  String get caseAutomatedTypeInvitationCooldown => 'Invitation cooldown';
+
+  @override
+  String get caseAutomatedTypeEventAutoHide => 'Event hidden automatically';
+
+  @override
+  String caseAutomatedLine(String type, String status) {
+    return '$type: $status';
+  }
+
+  @override
+  String get caseAutomatedStatusApplied => 'in effect';
+
+  @override
+  String get caseAutomatedStatusLifted => 'lifted';
+
+  @override
+  String caseAutomatedMetricPercent(int value, int threshold) {
+    return '$value % against a threshold of $threshold %';
+  }
+
+  @override
+  String caseAutomatedMetricCount(int value, int threshold) {
+    return '$value against a threshold of $threshold';
+  }
+
+  @override
+  String caseAutomatedEnds(String time) {
+    return 'Ends $time';
+  }
+
+  @override
+  String caseAutomatedLiftedByAppeal(String time) {
+    return 'Lifted $time after an upheld appeal';
+  }
+
+  @override
+  String caseAutomatedLiftedByModerator(String time) {
+    return 'Lifted $time by a moderator';
+  }
+
+  @override
+  String get caseAutomatedLift => 'Lift';
+
+  @override
+  String caseAutomatedLiftSemantics(String type) {
+    return 'Lift $type';
+  }
+
+  @override
+  String get caseAutomatedLiftTitle => 'Lift the automated decision';
+
+  @override
+  String get caseAutomatedLiftDescription =>
+      'The measure ends at once and the user is notified. A rule and a reason are required.';
+
+  @override
+  String get caseAutomatedLiftSubmit => 'Lift decision';
+
+  @override
+  String get caseAutomatedErrorAlreadyLifted =>
+      'This automated decision was already lifted.';
+
+  @override
+  String get caseAutomatedErrorNotFound =>
+      'The automated decision was not found.';
 }

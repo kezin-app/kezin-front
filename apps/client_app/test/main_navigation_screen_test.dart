@@ -167,6 +167,11 @@ void main() {
     tester.view.physicalSize = const Size(400, 700);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
+    // The phone sign-in hero animation loops forever; reduced motion lets
+    // `pumpAndSettle` finish (the same setting the client_auth harness uses).
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     final router = ClientAppRouter();
     addTearDown(router.dispose);
     signInRequest = SignInRequest();

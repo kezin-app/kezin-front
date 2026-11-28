@@ -773,5 +773,132 @@
   "caseEventReviewDeclineSubmit": "Decline event",
   "caseEventReviewKeepTitle": "Close the post-publication review",
   "caseEventReviewKeepDescription": "The event stays published and no measure is applied. A rule and a reason are optional.",
-  "caseEventReviewKeepSubmit": "Keep published"
+  "caseEventReviewKeepSubmit": "Keep published",
+  "caseAppealTitle": "Appeal",
+  "caseAppealNoText": "The user wrote no text with the appeal.",
+  "caseAppealFactSubject": "Appealed decision",
+  "caseAppealFactDecidedBy": "Decided by",
+  "caseAppealDecidedByNone": "No staff member (automated)",
+  "caseAppealFactTarget": "Target decision time",
+  "caseAppealFactMaximum": "Maximum decision time",
+  "caseAppealFactOutcome": "Appeal outcome",
+  "caseAppealSubjectCaseReply": "Reply to a report",
+  "caseAppealSubjectModerationDecision": "Moderation decision",
+  "caseAppealSubjectAutomatedDecision": "Automated decision",
+  "caseAppealOutcomeUpheld": "Upheld",
+  "caseAppealOutcomeRejected": "Rejected",
+  "caseAppealOutcomeResolved": "Resolved",
+  "caseAppealDecideButton": "Decide appeal",
+  "caseAppealOpenOriginal": "Open the original case",
+  "caseAppealDialogTitle": "Decide the appeal",
+  "caseAppealDialogDescription": "Upholding reverts the measure at once and the user is told. Rejecting keeps it. The reply is sent to the user.",
+  "caseAppealOutcomeGroup": "Decision on the appeal",
+  "caseAppealOutcomeUpheldHint": "The appealed measure is reverted at once.",
+  "caseAppealOutcomeRejectedHint": "The appealed measure stays in place.",
+  "caseAppealReasonHelper": "The facts you relied on. They are kept with the restore or the lift.",
+  "caseAppealReplyHelper": "The user sees this text in the app. Edit it in the user's language.",
+  "caseAppealSubmit": "Send decision",
+  "caseAppealErrorTemplateMissing": "Choose a template.",
+  "caseAppealErrorTextMissing": "Write the reply text.",
+  "caseAppealErrorTitle": "The appeal was not decided",
+  "caseAppealErrorForbidden": "Your role does not allow deciding appeals.",
+  "caseAppealErrorPause": "This appeal is of your own decision. It can be decided from {time}, so another moderator or a separate sitting reviews it.",
+  "@caseAppealErrorPause": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "caseAppealErrorPauseNoTime": "This appeal is of your own decision. It cannot be decided yet.",
+  "caseAppealErrorNotAnAppeal": "This case is not an appeal that can be decided now. It was reloaded.",
+  "caseAppealErrorClosed": "The appeal is already decided. The case was reloaded.",
+  "caseAppealError": "The appeal could not be decided. Try again.",
+  "caseAppealDecidedUpheld": "Appeal upheld. The measure was reverted and the user was answered.",
+  "caseAppealDecidedRejected": "Appeal rejected. The user was answered.",
+  "caseAutomatedTitle": "Automated decisions",
+  "caseAutomatedIntro": "Measures the system applied to the user from counted reports and invitations. Lifting one takes effect at once.",
+  "caseAutomatedNoUser": "The user of this case is not known, so no automated decisions are shown.",
+  "caseAutomatedLoading": "Loading automated decisions",
+  "caseAutomatedErrorTitle": "The automated decisions could not be loaded",
+  "caseAutomatedErrorDescription": "The list is not shown. Try again.",
+  "caseAutomatedForbidden": "Automated decisions are not available for your role.",
+  "caseAutomatedEmpty": "The system applied no automated decision to this user.",
+  "caseAutomatedListLabel": "Automated decisions of the user",
+  "caseAutomatedTypeApprovalOnlyJoining": "Approval-only joining",
+  "caseAutomatedTypeInvitationCooldown": "Invitation cooldown",
+  "caseAutomatedTypeEventAutoHide": "Event hidden automatically",
+  "caseAutomatedLine": "{type}: {status}",
+  "@caseAutomatedLine": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "caseAutomatedStatusApplied": "in effect",
+  "caseAutomatedStatusLifted": "lifted",
+  "caseAutomatedMetricPercent": "{value} % against a threshold of {threshold} %",
+  "@caseAutomatedMetricPercent": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "threshold": {
+        "type": "int"
+      }
+    }
+  },
+  "caseAutomatedMetricCount": "{value} against a threshold of {threshold}",
+  "@caseAutomatedMetricCount": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "threshold": {
+        "type": "int"
+      }
+    }
+  },
+  "caseAutomatedEnds": "Ends {time}",
+  "@caseAutomatedEnds": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "caseAutomatedLiftedByAppeal": "Lifted {time} after an upheld appeal",
+  "@caseAutomatedLiftedByAppeal": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "caseAutomatedLiftedByModerator": "Lifted {time} by a moderator",
+  "@caseAutomatedLiftedByModerator": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "caseAutomatedLift": "Lift",
+  "caseAutomatedLiftSemantics": "Lift {type}",
+  "@caseAutomatedLiftSemantics": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "caseAutomatedLiftTitle": "Lift the automated decision",
+  "caseAutomatedLiftDescription": "The measure ends at once and the user is notified. A rule and a reason are required.",
+  "caseAutomatedLiftSubmit": "Lift decision",
+  "caseAutomatedErrorAlreadyLifted": "This automated decision was already lifted.",
+  "caseAutomatedErrorNotFound": "The automated decision was not found."
 }

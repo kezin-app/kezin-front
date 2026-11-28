@@ -4,6 +4,7 @@ import 'package:admin_moderation/src/common/domain/entities/report_deadlines.dar
 import 'package:admin_moderation/src/common/domain/entities/report_severity.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_staff_ref.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_target_type.dart';
+import 'package:admin_moderation/src/features/case/domain/entities/appeal_subject.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_enums.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_person.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_target.dart';
@@ -254,6 +255,8 @@ final class CaseDetail extends Equatable {
     this.reply,
     this.reporterHistory,
     this.targetOwnerHistory,
+    this.appealSubject,
+    this.appealOutcome,
   });
 
   final String caseId;
@@ -288,6 +291,27 @@ final class CaseDetail extends Equatable {
   final List<CaseAction> actions;
   final CasePartyHistory? reporterHistory;
   final CasePartyHistory? targetOwnerHistory;
+
+  /// What an `appeal` case contests; null for any other kind.
+  final AppealSubject? appealSubject;
+
+  /// How the appeal was decided; null until it is.
+  final AppealOutcome? appealOutcome;
+
+  /// Whether the case is an appeal or an objection to an automated decision
+  /// (the contract has one kind for both).
+  bool get isAppeal => kind == ReportCaseKind.appeal;
+
+  /// Whether the appeal can still be decided: an appeal with no outcome and
+  /// no reply that is not answered or closed (BRQ-13 A10, 4.6). The server
+  /// stays the authority (`ADMIN_REPORT_NOT_AN_APPEAL`,
+  /// `ADMIN_REPORT_CASE_CLOSED`).
+  bool get canDecideAppeal =>
+      isAppeal &&
+      appealOutcome == null &&
+      reply == null &&
+      status != ReportCaseStatus.answered &&
+      status != ReportCaseStatus.closed;
 
   /// Whether the severity can still be set at triage: the case is received
   /// or triaged (BRQ-13 S1 step 4).
@@ -349,6 +373,8 @@ final class CaseDetail extends Equatable {
     actions,
     reporterHistory,
     targetOwnerHistory,
+    appealSubject,
+    appealOutcome,
   ];
 }
 

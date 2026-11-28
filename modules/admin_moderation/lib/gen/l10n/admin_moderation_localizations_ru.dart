@@ -1559,4 +1559,226 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
 
   @override
   String get caseEventReviewKeepSubmit => 'Оставить опубликованным';
+
+  @override
+  String get caseAppealTitle => 'Апелляция';
+
+  @override
+  String get caseAppealNoText => 'Пользователь не добавил текст к апелляции.';
+
+  @override
+  String get caseAppealFactSubject => 'Оспариваемое решение';
+
+  @override
+  String get caseAppealFactDecidedBy => 'Решение принял';
+
+  @override
+  String get caseAppealDecidedByNone => 'Не сотрудник (автоматически)';
+
+  @override
+  String get caseAppealFactTarget => 'Целевое время решения';
+
+  @override
+  String get caseAppealFactMaximum => 'Предельное время решения';
+
+  @override
+  String get caseAppealFactOutcome => 'Итог апелляции';
+
+  @override
+  String get caseAppealSubjectCaseReply => 'Ответ на жалобу';
+
+  @override
+  String get caseAppealSubjectModerationDecision => 'Решение модерации';
+
+  @override
+  String get caseAppealSubjectAutomatedDecision => 'Автоматическое решение';
+
+  @override
+  String get caseAppealOutcomeUpheld => 'Удовлетворена';
+
+  @override
+  String get caseAppealOutcomeRejected => 'Отклонена';
+
+  @override
+  String get caseAppealOutcomeResolved => 'Рассмотрена';
+
+  @override
+  String get caseAppealDecideButton => 'Решить по апелляции';
+
+  @override
+  String get caseAppealOpenOriginal => 'Открыть исходное обращение';
+
+  @override
+  String get caseAppealDialogTitle => 'Решение по апелляции';
+
+  @override
+  String get caseAppealDialogDescription =>
+      'Если апелляция удовлетворена, мера сразу отменяется, пользователь получает уведомление. Если отклонена, мера остаётся. Ответ отправляется пользователю.';
+
+  @override
+  String get caseAppealOutcomeGroup => 'Решение по апелляции';
+
+  @override
+  String get caseAppealOutcomeUpheldHint =>
+      'Оспариваемая мера отменяется сразу.';
+
+  @override
+  String get caseAppealOutcomeRejectedHint => 'Оспариваемая мера остаётся.';
+
+  @override
+  String get caseAppealReasonHelper =>
+      'Факты, на которые вы опирались. Они сохраняются вместе с отменой меры.';
+
+  @override
+  String get caseAppealReplyHelper =>
+      'Пользователь увидит этот текст в приложении. Отредактируйте его на языке пользователя.';
+
+  @override
+  String get caseAppealSubmit => 'Отправить решение';
+
+  @override
+  String get caseAppealErrorTemplateMissing => 'Выберите шаблон.';
+
+  @override
+  String get caseAppealErrorTextMissing => 'Напишите текст ответа.';
+
+  @override
+  String get caseAppealErrorTitle => 'Решение по апелляции не принято';
+
+  @override
+  String get caseAppealErrorForbidden =>
+      'Ваша роль не позволяет решать апелляции.';
+
+  @override
+  String caseAppealErrorPause(String time) {
+    return 'Это апелляция на ваше собственное решение. Решить по ней можно с $time, чтобы её рассмотрели отдельно.';
+  }
+
+  @override
+  String get caseAppealErrorPauseNoTime =>
+      'Это апелляция на ваше собственное решение. Решить по ней пока нельзя.';
+
+  @override
+  String get caseAppealErrorNotAnAppeal =>
+      'Это обращение сейчас нельзя решить как апелляцию. Оно перезагружено.';
+
+  @override
+  String get caseAppealErrorClosed =>
+      'По апелляции уже принято решение. Обращение перезагружено.';
+
+  @override
+  String get caseAppealError =>
+      'Не удалось решить по апелляции. Попробуйте ещё раз.';
+
+  @override
+  String get caseAppealDecidedUpheld =>
+      'Апелляция удовлетворена. Мера отменена, пользователь получил ответ.';
+
+  @override
+  String get caseAppealDecidedRejected =>
+      'Апелляция отклонена. Пользователь получил ответ.';
+
+  @override
+  String get caseAutomatedTitle => 'Автоматические решения';
+
+  @override
+  String get caseAutomatedIntro =>
+      'Меры, которые система применила к пользователю по подсчёту жалоб и приглашений. Отмена вступает в силу сразу.';
+
+  @override
+  String get caseAutomatedNoUser =>
+      'Пользователь этого обращения неизвестен, поэтому автоматические решения не показаны.';
+
+  @override
+  String get caseAutomatedLoading => 'Загрузка автоматических решений';
+
+  @override
+  String get caseAutomatedErrorTitle =>
+      'Не удалось загрузить автоматические решения';
+
+  @override
+  String get caseAutomatedErrorDescription =>
+      'Список не показан. Попробуйте ещё раз.';
+
+  @override
+  String get caseAutomatedForbidden =>
+      'Автоматические решения недоступны для вашей роли.';
+
+  @override
+  String get caseAutomatedEmpty =>
+      'Система не применяла к этому пользователю автоматических решений.';
+
+  @override
+  String get caseAutomatedListLabel => 'Автоматические решения пользователя';
+
+  @override
+  String get caseAutomatedTypeApprovalOnlyJoining =>
+      'Вступление только по одобрению';
+
+  @override
+  String get caseAutomatedTypeInvitationCooldown => 'Пауза в приглашениях';
+
+  @override
+  String get caseAutomatedTypeEventAutoHide => 'Событие скрыто автоматически';
+
+  @override
+  String caseAutomatedLine(String type, String status) {
+    return '$type: $status';
+  }
+
+  @override
+  String get caseAutomatedStatusApplied => 'действует';
+
+  @override
+  String get caseAutomatedStatusLifted => 'отменено';
+
+  @override
+  String caseAutomatedMetricPercent(int value, int threshold) {
+    return '$value % при пороге $threshold %';
+  }
+
+  @override
+  String caseAutomatedMetricCount(int value, int threshold) {
+    return '$value при пороге $threshold';
+  }
+
+  @override
+  String caseAutomatedEnds(String time) {
+    return 'Заканчивается $time';
+  }
+
+  @override
+  String caseAutomatedLiftedByAppeal(String time) {
+    return 'Отменено $time по удовлетворённой апелляции';
+  }
+
+  @override
+  String caseAutomatedLiftedByModerator(String time) {
+    return 'Отменено $time модератором';
+  }
+
+  @override
+  String get caseAutomatedLift => 'Отменить';
+
+  @override
+  String caseAutomatedLiftSemantics(String type) {
+    return 'Отменить: $type';
+  }
+
+  @override
+  String get caseAutomatedLiftTitle => 'Отмена автоматического решения';
+
+  @override
+  String get caseAutomatedLiftDescription =>
+      'Мера сразу прекращается, пользователь получает уведомление. Правило и причина обязательны.';
+
+  @override
+  String get caseAutomatedLiftSubmit => 'Отменить решение';
+
+  @override
+  String get caseAutomatedErrorAlreadyLifted =>
+      'Это автоматическое решение уже отменено.';
+
+  @override
+  String get caseAutomatedErrorNotFound => 'Автоматическое решение не найдено.';
 }

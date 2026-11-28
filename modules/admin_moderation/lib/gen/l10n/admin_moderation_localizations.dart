@@ -2743,6 +2743,378 @@ abstract class AdminModerationLocalizations {
   /// In en, this message translates to:
   /// **'Keep published'**
   String get caseEventReviewKeepSubmit;
+
+  /// No description provided for @caseAppealTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Appeal'**
+  String get caseAppealTitle;
+
+  /// No description provided for @caseAppealNoText.
+  ///
+  /// In en, this message translates to:
+  /// **'The user wrote no text with the appeal.'**
+  String get caseAppealNoText;
+
+  /// No description provided for @caseAppealFactSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Appealed decision'**
+  String get caseAppealFactSubject;
+
+  /// No description provided for @caseAppealFactDecidedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Decided by'**
+  String get caseAppealFactDecidedBy;
+
+  /// No description provided for @caseAppealDecidedByNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No staff member (automated)'**
+  String get caseAppealDecidedByNone;
+
+  /// No description provided for @caseAppealFactTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target decision time'**
+  String get caseAppealFactTarget;
+
+  /// No description provided for @caseAppealFactMaximum.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum decision time'**
+  String get caseAppealFactMaximum;
+
+  /// No description provided for @caseAppealFactOutcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Appeal outcome'**
+  String get caseAppealFactOutcome;
+
+  /// No description provided for @caseAppealSubjectCaseReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply to a report'**
+  String get caseAppealSubjectCaseReply;
+
+  /// No description provided for @caseAppealSubjectModerationDecision.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderation decision'**
+  String get caseAppealSubjectModerationDecision;
+
+  /// No description provided for @caseAppealSubjectAutomatedDecision.
+  ///
+  /// In en, this message translates to:
+  /// **'Automated decision'**
+  String get caseAppealSubjectAutomatedDecision;
+
+  /// No description provided for @caseAppealOutcomeUpheld.
+  ///
+  /// In en, this message translates to:
+  /// **'Upheld'**
+  String get caseAppealOutcomeUpheld;
+
+  /// No description provided for @caseAppealOutcomeRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get caseAppealOutcomeRejected;
+
+  /// No description provided for @caseAppealOutcomeResolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolved'**
+  String get caseAppealOutcomeResolved;
+
+  /// No description provided for @caseAppealDecideButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Decide appeal'**
+  String get caseAppealDecideButton;
+
+  /// No description provided for @caseAppealOpenOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the original case'**
+  String get caseAppealOpenOriginal;
+
+  /// No description provided for @caseAppealDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Decide the appeal'**
+  String get caseAppealDialogTitle;
+
+  /// No description provided for @caseAppealDialogDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Upholding reverts the measure at once and the user is told. Rejecting keeps it. The reply is sent to the user.'**
+  String get caseAppealDialogDescription;
+
+  /// No description provided for @caseAppealOutcomeGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Decision on the appeal'**
+  String get caseAppealOutcomeGroup;
+
+  /// No description provided for @caseAppealOutcomeUpheldHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The appealed measure is reverted at once.'**
+  String get caseAppealOutcomeUpheldHint;
+
+  /// No description provided for @caseAppealOutcomeRejectedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The appealed measure stays in place.'**
+  String get caseAppealOutcomeRejectedHint;
+
+  /// No description provided for @caseAppealReasonHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'The facts you relied on. They are kept with the restore or the lift.'**
+  String get caseAppealReasonHelper;
+
+  /// No description provided for @caseAppealReplyHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'The user sees this text in the app. Edit it in the user\'s language.'**
+  String get caseAppealReplyHelper;
+
+  /// No description provided for @caseAppealSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Send decision'**
+  String get caseAppealSubmit;
+
+  /// No description provided for @caseAppealErrorTemplateMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a template.'**
+  String get caseAppealErrorTemplateMissing;
+
+  /// No description provided for @caseAppealErrorTextMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the reply text.'**
+  String get caseAppealErrorTextMissing;
+
+  /// No description provided for @caseAppealErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The appeal was not decided'**
+  String get caseAppealErrorTitle;
+
+  /// No description provided for @caseAppealErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role does not allow deciding appeals.'**
+  String get caseAppealErrorForbidden;
+
+  /// No description provided for @caseAppealErrorPause.
+  ///
+  /// In en, this message translates to:
+  /// **'This appeal is of your own decision. It can be decided from {time}, so another moderator or a separate sitting reviews it.'**
+  String caseAppealErrorPause(String time);
+
+  /// No description provided for @caseAppealErrorPauseNoTime.
+  ///
+  /// In en, this message translates to:
+  /// **'This appeal is of your own decision. It cannot be decided yet.'**
+  String get caseAppealErrorPauseNoTime;
+
+  /// No description provided for @caseAppealErrorNotAnAppeal.
+  ///
+  /// In en, this message translates to:
+  /// **'This case is not an appeal that can be decided now. It was reloaded.'**
+  String get caseAppealErrorNotAnAppeal;
+
+  /// No description provided for @caseAppealErrorClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'The appeal is already decided. The case was reloaded.'**
+  String get caseAppealErrorClosed;
+
+  /// No description provided for @caseAppealError.
+  ///
+  /// In en, this message translates to:
+  /// **'The appeal could not be decided. Try again.'**
+  String get caseAppealError;
+
+  /// No description provided for @caseAppealDecidedUpheld.
+  ///
+  /// In en, this message translates to:
+  /// **'Appeal upheld. The measure was reverted and the user was answered.'**
+  String get caseAppealDecidedUpheld;
+
+  /// No description provided for @caseAppealDecidedRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Appeal rejected. The user was answered.'**
+  String get caseAppealDecidedRejected;
+
+  /// No description provided for @caseAutomatedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Automated decisions'**
+  String get caseAutomatedTitle;
+
+  /// No description provided for @caseAutomatedIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Measures the system applied to the user from counted reports and invitations. Lifting one takes effect at once.'**
+  String get caseAutomatedIntro;
+
+  /// No description provided for @caseAutomatedNoUser.
+  ///
+  /// In en, this message translates to:
+  /// **'The user of this case is not known, so no automated decisions are shown.'**
+  String get caseAutomatedNoUser;
+
+  /// No description provided for @caseAutomatedLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading automated decisions'**
+  String get caseAutomatedLoading;
+
+  /// No description provided for @caseAutomatedErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The automated decisions could not be loaded'**
+  String get caseAutomatedErrorTitle;
+
+  /// No description provided for @caseAutomatedErrorDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The list is not shown. Try again.'**
+  String get caseAutomatedErrorDescription;
+
+  /// No description provided for @caseAutomatedForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Automated decisions are not available for your role.'**
+  String get caseAutomatedForbidden;
+
+  /// No description provided for @caseAutomatedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'The system applied no automated decision to this user.'**
+  String get caseAutomatedEmpty;
+
+  /// No description provided for @caseAutomatedListLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Automated decisions of the user'**
+  String get caseAutomatedListLabel;
+
+  /// No description provided for @caseAutomatedTypeApprovalOnlyJoining.
+  ///
+  /// In en, this message translates to:
+  /// **'Approval-only joining'**
+  String get caseAutomatedTypeApprovalOnlyJoining;
+
+  /// No description provided for @caseAutomatedTypeInvitationCooldown.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation cooldown'**
+  String get caseAutomatedTypeInvitationCooldown;
+
+  /// No description provided for @caseAutomatedTypeEventAutoHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Event hidden automatically'**
+  String get caseAutomatedTypeEventAutoHide;
+
+  /// No description provided for @caseAutomatedLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{type}: {status}'**
+  String caseAutomatedLine(String type, String status);
+
+  /// No description provided for @caseAutomatedStatusApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'in effect'**
+  String get caseAutomatedStatusApplied;
+
+  /// No description provided for @caseAutomatedStatusLifted.
+  ///
+  /// In en, this message translates to:
+  /// **'lifted'**
+  String get caseAutomatedStatusLifted;
+
+  /// No description provided for @caseAutomatedMetricPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} % against a threshold of {threshold} %'**
+  String caseAutomatedMetricPercent(int value, int threshold);
+
+  /// No description provided for @caseAutomatedMetricCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} against a threshold of {threshold}'**
+  String caseAutomatedMetricCount(int value, int threshold);
+
+  /// No description provided for @caseAutomatedEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends {time}'**
+  String caseAutomatedEnds(String time);
+
+  /// No description provided for @caseAutomatedLiftedByAppeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifted {time} after an upheld appeal'**
+  String caseAutomatedLiftedByAppeal(String time);
+
+  /// No description provided for @caseAutomatedLiftedByModerator.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifted {time} by a moderator'**
+  String caseAutomatedLiftedByModerator(String time);
+
+  /// No description provided for @caseAutomatedLift.
+  ///
+  /// In en, this message translates to:
+  /// **'Lift'**
+  String get caseAutomatedLift;
+
+  /// No description provided for @caseAutomatedLiftSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Lift {type}'**
+  String caseAutomatedLiftSemantics(String type);
+
+  /// No description provided for @caseAutomatedLiftTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lift the automated decision'**
+  String get caseAutomatedLiftTitle;
+
+  /// No description provided for @caseAutomatedLiftDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The measure ends at once and the user is notified. A rule and a reason are required.'**
+  String get caseAutomatedLiftDescription;
+
+  /// No description provided for @caseAutomatedLiftSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Lift decision'**
+  String get caseAutomatedLiftSubmit;
+
+  /// No description provided for @caseAutomatedErrorAlreadyLifted.
+  ///
+  /// In en, this message translates to:
+  /// **'This automated decision was already lifted.'**
+  String get caseAutomatedErrorAlreadyLifted;
+
+  /// No description provided for @caseAutomatedErrorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'The automated decision was not found.'**
+  String get caseAutomatedErrorNotFound;
 }
 
 class _AdminModerationLocalizationsDelegate

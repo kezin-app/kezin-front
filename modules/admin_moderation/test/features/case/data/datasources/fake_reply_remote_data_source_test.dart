@@ -72,7 +72,9 @@ void main() {
       );
 
   test('the reporter templates come with their outcomes', () async {
-    final page = await fake.listReporterTemplates();
+    final page = await fake.listTemplates(
+      AdminReportTemplatePurpose.reporterReply,
+    );
 
     expect(page.items.map((t) => t.outcome), [
       AdminReportReplyTemplateOutcome.actionTaken,
@@ -80,6 +82,24 @@ void main() {
       null,
     ]);
     expect(page.items.first.body, contains('{case_number}'));
+  });
+
+  test('the appeal templates come with upheld and rejected outcomes', () async {
+    final page = await fake.listTemplates(
+      AdminReportTemplatePurpose.appealReply,
+    );
+
+    expect(page.items.map((t) => t.outcome), [
+      AdminReportReplyTemplateOutcome.upheld,
+      AdminReportReplyTemplateOutcome.rejected,
+      null,
+    ]);
+    expect(
+      page.items.every(
+        (t) => t.purpose == AdminReportTemplatePurpose.appealReply,
+      ),
+      isTrue,
+    );
   });
 
   test('a reply answers the case with the text and the appeal date', () async {

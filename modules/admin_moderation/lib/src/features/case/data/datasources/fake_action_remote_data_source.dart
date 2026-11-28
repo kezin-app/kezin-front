@@ -1,5 +1,6 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_admin_api_error.dart';
+import 'package:admin_moderation/src/common/data/fakes/fake_appeals.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_case_actions.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_event_reviews.dart';
 import 'package:admin_moderation/src/features/case/data/datasources/action_remote_data_source.dart';
@@ -27,6 +28,7 @@ class FakeActionRemoteDataSource implements ActionRemoteDataSource {
     CaseRemoteDataSource cases,
     FakeCaseActions actions,
     FakeEventReviews eventReviews,
+    FakeAppeals appeals,
     AdminStaffSessionContract session,
   ) : this.withClock(
         cases,
@@ -35,6 +37,7 @@ class FakeActionRemoteDataSource implements ActionRemoteDataSource {
         delay: const Duration(milliseconds: 300),
         actions: actions,
         eventReviews: eventReviews,
+        appeals: appeals,
       );
 
   @visibleForTesting
@@ -45,14 +48,17 @@ class FakeActionRemoteDataSource implements ActionRemoteDataSource {
     this.delay = Duration.zero,
     FakeCaseActions? actions,
     FakeEventReviews? eventReviews,
+    FakeAppeals? appeals,
   }) : _actions = actions ?? FakeCaseActions(),
-       _eventReviews = eventReviews ?? FakeEventReviews();
+       _eventReviews = eventReviews ?? FakeEventReviews(),
+       _appeals = appeals ?? FakeAppeals();
 
   final CaseRemoteDataSource _cases;
   final DateTime Function() _now;
   final Duration delay;
   final FakeCaseActions _actions;
   final FakeEventReviews _eventReviews;
+  final FakeAppeals _appeals;
   final AdminStaffSessionContract? _session;
 
   static const _path = '/v1/admin/reports/actions';
@@ -84,6 +90,7 @@ class FakeActionRemoteDataSource implements ActionRemoteDataSource {
     }
     _validate(request);
     final reverted = _reverted(request, found);
+    final lifted = _lifted(request);
     final expected = request.expectedTargetState;
     final isDecision =
         request.actionType == AdminReportActionType.approveEvent ||
@@ -96,6 +103,15 @@ class FakeActionRemoteDataSource implements ActionRemoteDataSource {
       throw _error(409, 'ADMIN_REPORT_TARGET_STATE_CONFLICT');
     }
     final written = _write(request, found, reverted);
+    if (lifted != null) {
+      _appeals.lift(
+        lifted,
+        FakeLiftedDecision(
+          liftedAt: written.createdAt,
+          reason: request.restoreReason ?? LiftReason.moderatorLifted,
+        ),
+      );
+    }
     if (isDecision) {
       _eventReviews.decide(request.targetId, request.actionType);
     }
@@ -185,6 +201,23 @@ class FakeActionRemoteDataSource implements ActionRemoteDataSource {
       return action;
     }
     throw _error(404, 'REPORT_DECISION_NOT_FOUND');
+  }
+
+  /// The automated decision a `lift_automated_decision` lifts; throws when it
+  /// cannot (`REPORT_AUTOMATED_DECISION_NOT_FOUND`,
+  /// `ADMIN_REPORT_ACTION_ALREADY_REVERTED`).
+  String? _lifted(AdminReportActionCreateRequest request) {
+    if (request.actionType != AdminReportActionType.liftAutomatedDecision) {
+      return null;
+    }
+    final id = request.automatedDecisionId;
+    if (id == null || !FakeAppeals.isKnownAutomatedId(id)) {
+      throw _error(404, 'REPORT_AUTOMATED_DECISION_NOT_FOUND');
+    }
+    if (_appeals.liftOf(id) != null) {
+      throw _error(409, 'ADMIN_REPORT_ACTION_ALREADY_REVERTED');
+    }
+    return id;
   }
 
   AdminReportActionResponse _write(

@@ -8,6 +8,7 @@ DioException fakeAdminApiError({
   required String method,
   required int statusCode,
   required String errorCode,
+  DateTime? retryAt,
 }) {
   final request = RequestOptions(path: path, method: method);
   final body = ErrorResponse(
@@ -17,6 +18,7 @@ DioException fakeAdminApiError({
       type: ErrorPresentation.banner,
       statusCode: statusCode,
       errorCode: errorCode,
+      retryAt: retryAt,
     ),
   );
   return DioException.badResponse(

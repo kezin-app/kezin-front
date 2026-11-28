@@ -5,6 +5,7 @@ import 'package:admin_moderation/src/common/domain/entities/report_deadlines.dar
 import 'package:admin_moderation/src/common/domain/entities/report_severity.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_staff_ref.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_target_type.dart';
+import 'package:admin_moderation/src/features/case/data/mappers/appeal_mapper.dart';
 import 'package:admin_moderation/src/features/case/data/mappers/case_snapshot_reader.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_detail.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_enums.dart';
@@ -93,6 +94,8 @@ extension CaseDetailMapper on api.AdminReportCaseResponse {
       actions: [for (final action in actions) action.toEntity()],
       reporterHistory: reporterHistory?.toEntity(),
       targetOwnerHistory: targetOwnerHistory?.toEntity(),
+      appealSubject: appealSubject?.toEntity(),
+      appealOutcome: appealOutcome?.toEntity(),
     );
   }
 }

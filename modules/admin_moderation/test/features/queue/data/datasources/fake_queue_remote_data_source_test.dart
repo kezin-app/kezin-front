@@ -128,7 +128,18 @@ void main() {
     final page = await fake.listQueue(
       _request(caseKind: [AdminReportCaseKind.appeal]),
     );
-    final objection = page.items.single;
+    expect(
+      page.items.map((item) => item.caseNumber),
+      unorderedEquals([
+        'C-2026-0441',
+        'C-2026-0451',
+        'C-2026-0452',
+        'C-2026-0453',
+      ]),
+    );
+    final objection = page.items.firstWhere(
+      (item) => item.caseNumber == 'C-2026-0441',
+    );
     expect(objection.deadlines.createdAt.weekday, DateTime.friday);
     expect(objection.deadlines.legalDueAt.weekday, DateTime.wednesday);
   });
