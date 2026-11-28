@@ -31,8 +31,14 @@ class AdminAuthRefreshClient {
       ),
       cancelToken: cancelToken,
     );
-    return AuthStaffSessionResponse.fromJson(
-      response.data! as Map<String, Object?>,
-    );
+    final data = response.data;
+    if (data is! Map<String, Object?>) {
+      throw DioException.badResponse(
+        statusCode: response.statusCode ?? 200,
+        requestOptions: response.requestOptions,
+        response: response,
+      );
+    }
+    return AuthStaffSessionResponse.fromJson(data);
   }
 }

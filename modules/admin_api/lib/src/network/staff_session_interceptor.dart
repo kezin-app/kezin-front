@@ -11,10 +11,9 @@ import 'package:dio/dio.dart';
 /// [skipRenewalKey] (sign-out) are passed through unchanged.
 class StaffSessionInterceptor extends Interceptor {
   StaffSessionInterceptor({
-    required Dio dio,
-    required StaffSessionRenewal? Function() renewal,
-  }) : _dio = dio,
-       _renewal = renewal;
+    required this._dio,
+    required this._renewal,
+  });
 
   /// Set on the retried request so a second `401` is not renewed again.
   static const retriedKey = 'kezin.staffSession.retried';
