@@ -415,5 +415,50 @@
         "type": "int"
       }
     }
-  }
+  },
+  "caseSectionTriage": "Triage",
+  "caseTriageIntro": "Set the severity of this case. The server recomputes the target deadline; the legal deadline does not change.",
+  "caseTriageSuggested": "Suggested severity: {severity}",
+  "@caseTriageSuggested": {
+    "placeholders": {
+      "severity": {
+        "type": "String"
+      }
+    }
+  },
+  "caseTriageRepetition": "{count, plural, =0{No actions of the same level in the last 12 months.} one{{count} action of the same level in the last 12 months.} other{{count} actions of the same level in the last 12 months.}}",
+  "@caseTriageRepetition": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caseTriageRule": "Two actions of the same level within 12 months raise the next case one level.",
+  "caseTriageGroupLabel": "Severity",
+  "caseTriageS1": "Interim measure at once",
+  "caseTriageS2": "Content removed or suspension for 7 to 30 days",
+  "caseTriageS3": "Warning or correction",
+  "caseTriageS4": "Automated restriction",
+  "caseTriageNoteLabel": "Note (optional)",
+  "caseTriageNoteHelper": "Visible to staff only.",
+  "caseTriageSubmit": "Set severity",
+  "caseTriageSaved": "Severity set to {severity}.",
+  "@caseTriageSaved": {
+    "placeholders": {
+      "severity": {
+        "type": "String"
+      }
+    }
+  },
+  "caseTriageErrorClosed": "The case is closed and cannot be triaged.",
+  "caseTriageErrorForbidden": "Your role cannot triage cases.",
+  "caseTriageErrorNotFound": "Case not found.",
+  "caseTriageError": "The severity was not saved. Try again.",
+  "caseInterimBannerTitle": "Interim measure pending",
+  "caseInterimBannerMessage": "This S1 case needs an interim measure: hide the content or suspend pending review. It stays flagged until one is applied.",
+  "caseInterimDialogTitle": "Interim measure required",
+  "caseInterimDialogDescription": "An S1 case needs an interim measure at once: hide the content or suspend pending review. If you apply it later, the case stays flagged until it is applied.",
+  "caseInterimDialogUnavailable": "Applying an action is not available yet.",
+  "caseInterimDialogLater": "Apply later"
 }

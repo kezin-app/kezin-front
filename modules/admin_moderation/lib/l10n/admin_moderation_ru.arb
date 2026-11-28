@@ -415,5 +415,50 @@
         "type": "int"
       }
     }
-  }
+  },
+  "caseSectionTriage": "Первичная оценка",
+  "caseTriageIntro": "Задайте серьёзность обращения. Сервер пересчитает целевой срок; юридический срок не меняется.",
+  "caseTriageSuggested": "Рекомендуемая серьёзность: {severity}",
+  "@caseTriageSuggested": {
+    "placeholders": {
+      "severity": {
+        "type": "String"
+      }
+    }
+  },
+  "caseTriageRepetition": "{count, plural, =0{За последние 12 месяцев нет мер того же уровня.} one{За последние 12 месяцев: {count} мера того же уровня.} few{За последние 12 месяцев: {count} меры того же уровня.} many{За последние 12 месяцев: {count} мер того же уровня.} other{За последние 12 месяцев: {count} меры того же уровня.}}",
+  "@caseTriageRepetition": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caseTriageRule": "Две меры одного уровня за 12 месяцев повышают следующее обращение на один уровень.",
+  "caseTriageGroupLabel": "Серьёзность",
+  "caseTriageS1": "Временная мера немедленно",
+  "caseTriageS2": "Удаление контента или блокировка на 7–30 дней",
+  "caseTriageS3": "Предупреждение или исправление",
+  "caseTriageS4": "Автоматическое ограничение",
+  "caseTriageNoteLabel": "Заметка (необязательно)",
+  "caseTriageNoteHelper": "Видна только сотрудникам.",
+  "caseTriageSubmit": "Задать серьёзность",
+  "caseTriageSaved": "Серьёзность: {severity}.",
+  "@caseTriageSaved": {
+    "placeholders": {
+      "severity": {
+        "type": "String"
+      }
+    }
+  },
+  "caseTriageErrorClosed": "Обращение закрыто, оценку задать нельзя.",
+  "caseTriageErrorForbidden": "Ваша роль не позволяет оценивать обращения.",
+  "caseTriageErrorNotFound": "Обращение не найдено.",
+  "caseTriageError": "Серьёзность не сохранена. Попробуйте ещё раз.",
+  "caseInterimBannerTitle": "Нужна временная мера",
+  "caseInterimBannerMessage": "Для обращения S1 нужна временная мера: скрыть контент или приостановить аккаунт до проверки. Обращение остаётся отмеченным, пока мера не применена.",
+  "caseInterimDialogTitle": "Нужна временная мера",
+  "caseInterimDialogDescription": "Для обращения S1 нужна временная мера немедленно: скрыть контент или приостановить аккаунт до проверки. Если применить её позже, обращение остаётся отмеченным, пока мера не применена.",
+  "caseInterimDialogUnavailable": "Применить меру пока нельзя.",
+  "caseInterimDialogLater": "Применить позже"
 }

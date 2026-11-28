@@ -1,6 +1,7 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_case_assignments.dart';
+import 'package:admin_moderation/src/common/data/fakes/fake_case_triage.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_report_seed.dart';
 import 'package:admin_moderation/src/features/case/data/datasources/case_remote_data_source.dart';
 import 'package:admin_moderation/src/features/case/data/models/case_list_remote_request.dart';
@@ -23,11 +24,14 @@ import 'package:injectable/injectable.dart';
 /// (409). The signed image URLs are placeholders that do not load.
 @Singleton(as: CaseRemoteDataSource)
 class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
-  FakeCaseRemoteDataSource(FakeCaseAssignments assignments)
-    : this.withClock(
+  FakeCaseRemoteDataSource(
+    FakeCaseAssignments assignments,
+    FakeCaseTriage triage,
+  ) : this.withClock(
         DateTime.now,
         delay: const Duration(milliseconds: 300),
         assignments: assignments,
+        triage: triage,
       );
 
   @visibleForTesting
@@ -35,11 +39,14 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
     this._now, {
     this.delay = Duration.zero,
     FakeCaseAssignments? assignments,
-  }) : _assignments = assignments ?? FakeCaseAssignments();
+    FakeCaseTriage? triage,
+  }) : _assignments = assignments ?? FakeCaseAssignments(),
+       _triage = triage ?? FakeCaseTriage();
 
   final DateTime Function() _now;
   final Duration delay;
   final FakeCaseAssignments _assignments;
+  final FakeCaseTriage _triage;
 
   static const _casesPath = '/v1/admin/reports/cases';
 
@@ -174,6 +181,37 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
     return _find(caseId).detail;
   }
 
+  @override
+  Future<AdminReportCaseResponse> triageCase({
+    required String caseId,
+    required AdminReportSeverity severity,
+    required String? note,
+  }) async {
+    await _wait();
+    final found = _find(caseId);
+    final status = found.detail.status;
+    if (status == AdminReportCaseStatus.closed) {
+      throw _error(409, 'ADMIN_REPORT_CASE_CLOSED', 'POST');
+    }
+    // S1 and S2 are due in 5 days, S3 and S4 in 10, counted from receipt;
+    // the legal deadline never changes (BRQ-11 R3).
+    final days =
+        severity == AdminReportSeverity.s1 || severity == AdminReportSeverity.s2
+        ? 5
+        : 10;
+    _triage.save(
+      caseId,
+      FakeTriageResult(
+        severity: severity,
+        status: status == AdminReportCaseStatus.received
+            ? AdminReportCaseStatus.triaged
+            : status,
+        targetDueAt: found.detail.deadlines.createdAt.add(Duration(days: days)),
+      ),
+    );
+    return _find(caseId).detail;
+  }
+
   Future<void> _wait() async {
     if (delay > Duration.zero) await Future<void>.delayed(delay);
   }
@@ -244,17 +282,18 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
     String number,
     int index,
   ) {
-    final deadlines = queued.deadlines;
+    final triage = _triage.of(id);
+    final deadlines = _triaged(queued.deadlines, triage);
     return _Seed(
       item: AdminReportCaseListItem(
         caseId: id,
         caseNumber: number,
         caseGroupId: null,
         kind: queued.caseKind,
-        status: queued.status,
+        status: triage?.status ?? queued.status,
         outcome: null,
         category: queued.category,
-        severity: queued.severity,
+        severity: triage?.severity ?? queued.severity,
         targetType: queued.targetType,
         targetId: 'fake-target-$id',
         targetTitle: queued.title,
@@ -320,16 +359,17 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
           : createdAt.add(const Duration(days: 5)),
     );
     final id = 'case-$groupId-${i + 1}';
+    final triage = _triage.of(id);
     return _Seed(
       item: AdminReportCaseListItem(
         caseId: id,
         caseNumber: 'C-2026-$number',
         caseGroupId: groupId,
         kind: queued.caseKind,
-        status: queued.status,
+        status: triage?.status ?? queued.status,
         outcome: null,
         category: queued.category,
-        severity: queued.severity,
+        severity: triage?.severity ?? queued.severity,
         targetType: queued.targetType,
         targetId: 'fake-target-$groupId',
         targetTitle: queued.title,
@@ -339,7 +379,7 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
         createdAt: createdAt,
         dueAt: deadlines.legalDueAt,
       ),
-      deadlines: deadlines,
+      deadlines: _triaged(deadlines, triage),
       assignee: queued.assignee,
       // A one-tap invitation report has no text.
       description: isFile ? null : _description(queued.caseKind, queued.title),
@@ -354,6 +394,23 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
       ),
     );
   }
+
+  /// [deadlines] after triage: the recomputed target deadline, no triage
+  /// deadline any more, the legal deadline untouched.
+  static AdminReportDeadlines _triaged(
+    AdminReportDeadlines deadlines,
+    FakeTriageResult? triage,
+  ) => triage == null
+      ? deadlines
+      : AdminReportDeadlines(
+          createdAt: deadlines.createdAt,
+          legalDueAt: deadlines.legalDueAt,
+          targetDueAt: triage.targetDueAt,
+          triageDueAt: null,
+          deadlineAlertedAt: deadlines.deadlineAlertedAt,
+          overdueAt: deadlines.overdueAt,
+          isOverdue: deadlines.isOverdue,
+        );
 
   static PersonRef? _owner(AdminReportTargetType type, int index) =>
       type == AdminReportTargetType.platform
@@ -407,11 +464,7 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
               name: 'Category ${category.value.toUpperCase()}',
             ),
       severity: item.severity,
-      severityGuidance: AdminReportSeverityGuidance(
-        defaultSeverity: item.severity,
-        sameLevelActionsLast12Months: 0,
-        suggestedSeverity: item.severity,
-      ),
+      severityGuidance: _guidance(item),
       description: entry.description,
       happenedOffline:
           kind == AdminReportCaseKind.report &&
@@ -465,6 +518,24 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
       targetOwnerHistory: owner == null
           ? null
           : _history(owner.userId, items, byReporter: false),
+    );
+  }
+
+  /// R5: the seeded staff report C-2026-0450 has two actions of its level
+  /// within 12 months, so its suggestion is one level higher than the
+  /// default; every other case repeats nothing.
+  static AdminReportSeverityGuidance _guidance(AdminReportCaseListItem item) {
+    if (item.caseNumber == 'C-2026-0450') {
+      return const AdminReportSeverityGuidance(
+        defaultSeverity: AdminReportSeverity.s2,
+        sameLevelActionsLast12Months: 2,
+        suggestedSeverity: AdminReportSeverity.s1,
+      );
+    }
+    return AdminReportSeverityGuidance(
+      defaultSeverity: item.severity,
+      sameLevelActionsLast12Months: 0,
+      suggestedSeverity: item.severity,
     );
   }
 

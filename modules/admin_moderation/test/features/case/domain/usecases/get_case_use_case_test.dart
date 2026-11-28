@@ -51,6 +51,7 @@ void main() {
 
       final opened = result.getOrElse(() => throw StateError('failed'));
       expect(opened.canAssign, isTrue);
+      expect(opened.canTriage, isTrue);
       expect(opened.detail.caseId, 'case-1');
       // The signed-in member is not offered as "another" staff member.
       expect(opened.assignableStaff.map((s) => s.userId), ['staff-admin']);
@@ -68,6 +69,8 @@ void main() {
       );
 
       expect(opened.canAssign, isFalse);
+
+      expect(opened.canTriage, isFalse);
       expect(opened.assignableStaff, isEmpty);
       verifyNever(() => repository.listAssignableStaff());
     },
@@ -81,6 +84,8 @@ void main() {
     );
 
     expect(opened.canAssign, isFalse);
+
+    expect(opened.canTriage, isFalse);
   });
 
   test('a staff list that fails leaves the case open', () async {
@@ -96,6 +101,8 @@ void main() {
     );
 
     expect(opened.canAssign, isTrue);
+
+    expect(opened.canTriage, isTrue);
     expect(opened.assignableStaff, isEmpty);
   });
 

@@ -1489,6 +1489,150 @@ abstract class AdminModerationLocalizations {
   /// In en, this message translates to:
   /// **'Page {page} of {pages}'**
   String caseGroupPagination(int page, int pages);
+
+  /// No description provided for @caseSectionTriage.
+  ///
+  /// In en, this message translates to:
+  /// **'Triage'**
+  String get caseSectionTriage;
+
+  /// No description provided for @caseTriageIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the severity of this case. The server recomputes the target deadline; the legal deadline does not change.'**
+  String get caseTriageIntro;
+
+  /// No description provided for @caseTriageSuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested severity: {severity}'**
+  String caseTriageSuggested(String severity);
+
+  /// No description provided for @caseTriageRepetition.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No actions of the same level in the last 12 months.} one{{count} action of the same level in the last 12 months.} other{{count} actions of the same level in the last 12 months.}}'**
+  String caseTriageRepetition(int count);
+
+  /// No description provided for @caseTriageRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Two actions of the same level within 12 months raise the next case one level.'**
+  String get caseTriageRule;
+
+  /// No description provided for @caseTriageGroupLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Severity'**
+  String get caseTriageGroupLabel;
+
+  /// No description provided for @caseTriageS1.
+  ///
+  /// In en, this message translates to:
+  /// **'Interim measure at once'**
+  String get caseTriageS1;
+
+  /// No description provided for @caseTriageS2.
+  ///
+  /// In en, this message translates to:
+  /// **'Content removed or suspension for 7 to 30 days'**
+  String get caseTriageS2;
+
+  /// No description provided for @caseTriageS3.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning or correction'**
+  String get caseTriageS3;
+
+  /// No description provided for @caseTriageS4.
+  ///
+  /// In en, this message translates to:
+  /// **'Automated restriction'**
+  String get caseTriageS4;
+
+  /// No description provided for @caseTriageNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get caseTriageNoteLabel;
+
+  /// No description provided for @caseTriageNoteHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Visible to staff only.'**
+  String get caseTriageNoteHelper;
+
+  /// No description provided for @caseTriageSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Set severity'**
+  String get caseTriageSubmit;
+
+  /// No description provided for @caseTriageSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Severity set to {severity}.'**
+  String caseTriageSaved(String severity);
+
+  /// No description provided for @caseTriageErrorClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'The case is closed and cannot be triaged.'**
+  String get caseTriageErrorClosed;
+
+  /// No description provided for @caseTriageErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role cannot triage cases.'**
+  String get caseTriageErrorForbidden;
+
+  /// No description provided for @caseTriageErrorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Case not found.'**
+  String get caseTriageErrorNotFound;
+
+  /// No description provided for @caseTriageError.
+  ///
+  /// In en, this message translates to:
+  /// **'The severity was not saved. Try again.'**
+  String get caseTriageError;
+
+  /// No description provided for @caseInterimBannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Interim measure pending'**
+  String get caseInterimBannerTitle;
+
+  /// No description provided for @caseInterimBannerMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This S1 case needs an interim measure: hide the content or suspend pending review. It stays flagged until one is applied.'**
+  String get caseInterimBannerMessage;
+
+  /// No description provided for @caseInterimDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Interim measure required'**
+  String get caseInterimDialogTitle;
+
+  /// No description provided for @caseInterimDialogDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'An S1 case needs an interim measure at once: hide the content or suspend pending review. If you apply it later, the case stays flagged until it is applied.'**
+  String get caseInterimDialogDescription;
+
+  /// No description provided for @caseInterimDialogUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Applying an action is not available yet.'**
+  String get caseInterimDialogUnavailable;
+
+  /// No description provided for @caseInterimDialogLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply later'**
+  String get caseInterimDialogLater;
 }
 
 class _AdminModerationLocalizationsDelegate

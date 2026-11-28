@@ -5,18 +5,21 @@ import 'package:admin_moderation/src/features/case/presentation/blocs/case/case_
 import 'package:admin_moderation/src/features/case/presentation/extensions/case_formatter.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_actions_section.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_header.dart';
+import 'package:admin_moderation/src/features/case/presentation/widgets/case_interim_banner.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_overview_section.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_party_cases_section.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_reply_section.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_report_section.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_target_section.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_timeline_section.dart';
+import 'package:admin_moderation/src/features/case/presentation/widgets/case_triage_section.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// An opened case as a page: the head, then the case, the report, the
+/// An opened case as a page: the head, the interim-measure flag of a triaged
+/// S1 case, then the case, its triage (for the roles that may), the report, the
 /// target as reported, the earlier cases of both parties, the actions, the
 /// reply and the timeline (BRQ-13 S1 step 3). Support sees the same page
 /// without assignment controls. While a refresh runs the page stays and a
@@ -74,7 +77,10 @@ class CaseContent extends StatelessWidget {
                   ),
                 ],
               ),
+              if (detail.isInterimMeasurePending) const CaseInterimBanner(),
               CaseOverviewSection(opened: opened, formatter: formatter),
+              if (opened.canTriage && detail.isTriageOpen)
+                CaseTriageSection(detail: detail),
               CaseReportSection(detail: detail),
               CaseTargetSection(detail: detail, formatter: formatter),
               if (reporter != null)

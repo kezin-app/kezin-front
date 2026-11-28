@@ -1,4 +1,5 @@
 import 'package:admin_moderation/gen/l10n/admin_moderation_localizations.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_severity.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_enums.dart';
 
 extension CaseSourceLabelX on CaseSource {
@@ -42,5 +43,18 @@ extension CaseActionStatusLabelX on CaseActionStatus {
     CaseActionStatus.active => l10n.caseActionStatusActive,
     CaseActionStatus.ended => l10n.caseActionStatusEnded,
     CaseActionStatus.reverted => l10n.caseActionStatusReverted,
+  };
+}
+
+extension ReportSeverityTriageLabelX on ReportSeverity {
+  /// "S1" to "S4".
+  String get code => name.toUpperCase();
+
+  /// What the severity means (BRQ-13 R5).
+  String meaning(AdminModerationLocalizations l10n) => switch (this) {
+    ReportSeverity.s1 => l10n.caseTriageS1,
+    ReportSeverity.s2 => l10n.caseTriageS2,
+    ReportSeverity.s3 => l10n.caseTriageS3,
+    ReportSeverity.s4 => l10n.caseTriageS4,
   };
 }

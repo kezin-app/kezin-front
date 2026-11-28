@@ -1,5 +1,6 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_case_assignments.dart';
+import 'package:admin_moderation/src/common/data/fakes/fake_case_triage.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_report_seed.dart';
 import 'package:admin_moderation/src/features/case/data/datasources/fake_case_remote_data_source.dart';
 import 'package:admin_moderation/src/features/case/data/models/case_list_remote_request.dart';
@@ -20,18 +21,22 @@ void main() {
   // A Friday, 10:00 UTC, like the queue fake's tests.
   final now = DateTime.utc(2026, 11, 27, 10);
   late FakeCaseAssignments assignments;
+  late FakeCaseTriage triage;
   late FakeCaseRemoteDataSource fake;
   late FakeQueueRemoteDataSource queue;
 
   setUp(() {
     assignments = FakeCaseAssignments();
+    triage = FakeCaseTriage();
     fake = FakeCaseRemoteDataSource.withClock(
       () => now,
       assignments: assignments,
+      triage: triage,
     );
     queue = FakeQueueRemoteDataSource.withClock(
       () => now,
       assignments: assignments,
+      triage: triage,
     );
   });
 
@@ -180,6 +185,92 @@ void main() {
 
   test('an unknown case is REPORT_CASE_NOT_FOUND (404)', () async {
     await expectStatus(fake.getCase('nope'), 404, 'REPORT_CASE_NOT_FOUND');
+  });
+
+  group('triage', () {
+    const received = 'case-C-2026-0412';
+
+    test('moves a received case to triaged and the queue shows it', () async {
+      final before = await fake.getCase(received);
+      expect(before.status, AdminReportCaseStatus.received);
+
+      final after = await fake.triageCase(
+        caseId: received,
+        severity: AdminReportSeverity.s3,
+        note: 'n',
+      );
+
+      expect(after.status, AdminReportCaseStatus.triaged);
+      expect(after.severity, AdminReportSeverity.s3);
+      // The target deadline is recomputed, the legal one never changes.
+      expect(
+        after.deadlines.targetDueAt,
+        before.deadlines.createdAt.add(const Duration(days: 10)),
+      );
+      expect(after.deadlines.legalDueAt, before.deadlines.legalDueAt);
+      final inQueue = (await queuePage(1)).items.firstWhere(
+        (i) => i.caseId == received,
+      );
+      expect(inQueue.status, AdminReportCaseStatus.triaged);
+      expect(inQueue.severity, AdminReportSeverity.s3);
+      expect(inQueue.deadlines.targetDueAt, after.deadlines.targetDueAt);
+      expect(inQueue.deadlines.legalDueAt, before.deadlines.legalDueAt);
+    });
+
+    test('S1 and S2 are due in 5 days, S3 and S4 in 10', () async {
+      for (final entry in {
+        AdminReportSeverity.s1: 5,
+        AdminReportSeverity.s2: 5,
+        AdminReportSeverity.s3: 10,
+        AdminReportSeverity.s4: 10,
+      }.entries) {
+        final detail = await fake.triageCase(
+          caseId: received,
+          severity: entry.key,
+          note: null,
+        );
+        expect(
+          detail.deadlines.targetDueAt,
+          detail.deadlines.createdAt.add(Duration(days: entry.value)),
+        );
+      }
+    });
+
+    test('a triaged case can change its severity and stays triaged', () async {
+      await fake.triageCase(
+        caseId: received,
+        severity: AdminReportSeverity.s2,
+        note: null,
+      );
+      final changed = await fake.triageCase(
+        caseId: received,
+        severity: AdminReportSeverity.s4,
+        note: null,
+      );
+
+      expect(changed.status, AdminReportCaseStatus.triaged);
+      expect(changed.severity, AdminReportSeverity.s4);
+    });
+
+    test('an unknown case is REPORT_CASE_NOT_FOUND (404)', () async {
+      await expectStatus(
+        fake.triageCase(
+          caseId: 'nope',
+          severity: AdminReportSeverity.s1,
+          note: null,
+        ),
+        404,
+        'REPORT_CASE_NOT_FOUND',
+      );
+    });
+
+    test('the staff report repeats its level: suggestion one higher', () async {
+      final detail = await fake.getCase('case-C-2026-0450');
+
+      expect(detail.severityGuidance.sameLevelActionsLast12Months, 2);
+      expect(detail.severityGuidance.defaultSeverity, AdminReportSeverity.s2);
+      expect(detail.severityGuidance.suggestedSeverity, AdminReportSeverity.s1);
+    });
   });
 
   group('assignment', () {

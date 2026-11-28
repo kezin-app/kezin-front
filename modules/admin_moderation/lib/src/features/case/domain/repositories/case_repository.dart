@@ -1,3 +1,4 @@
+import 'package:admin_moderation/src/common/domain/entities/report_severity.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_staff_ref.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_detail.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_list_item.dart';
@@ -21,6 +22,15 @@ abstract class CaseRepository {
   FutureEither<CaseDetail> assignCase({
     required String caseId,
     required String? assigneeStaffId,
+  });
+
+  /// `admin_reports_triage_case`: sets the severity [severity] with an
+  /// optional [note]; the server moves a received case to triaged and
+  /// recomputes the target deadline (the legal deadline never changes).
+  FutureEither<CaseDetail> triageCase({
+    required String caseId,
+    required ReportSeverity severity,
+    required String? note,
   });
 
   /// The staff a case can be assigned to (moderator, admin, super admin).

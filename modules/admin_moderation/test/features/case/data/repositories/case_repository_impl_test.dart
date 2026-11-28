@@ -1,5 +1,6 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_admin_api_error.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_severity.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_staff_ref.dart';
 import 'package:admin_moderation/src/features/case/data/datasources/assignable_staff_remote_data_source.dart';
 import 'package:admin_moderation/src/features/case/data/datasources/case_remote_data_source.dart';
@@ -25,6 +26,7 @@ void main() {
     registerFallbackValue(
       const CaseListRemoteRequest(pageNumber: 1, limit: 20),
     );
+    registerFallbackValue(AdminReportSeverity.s1);
   });
 
   setUp(() {
@@ -166,6 +168,43 @@ void main() {
         assigneeStaffId: 's-1',
       )).swap().getOrElse(() => throw StateError('passed'));
 
+      expect(
+        (failure as AdminApiFailure).errorCode,
+        'ADMIN_REPORT_CASE_CLOSED',
+      );
+    });
+  });
+
+  group('triageCase', () {
+    test('sends the severity and the note, as the API enum', () async {
+      when(
+        () => source.triageCase(
+          caseId: any(named: 'caseId'),
+          severity: any(named: 'severity'),
+          note: any(named: 'note'),
+        ),
+      ).thenThrow(
+        fakeAdminApiError(
+          path: '/v1/admin/reports/cases/x/triage',
+          method: 'POST',
+          statusCode: 409,
+          errorCode: 'ADMIN_REPORT_CASE_CLOSED',
+        ),
+      );
+
+      final failure = (await repository.triageCase(
+        caseId: 'x',
+        severity: ReportSeverity.s1,
+        note: 'n',
+      )).swap().getOrElse(() => throw StateError('passed'));
+
+      verify(
+        () => source.triageCase(
+          caseId: 'x',
+          severity: AdminReportSeverity.s1,
+          note: 'n',
+        ),
+      ).called(1);
       expect(
         (failure as AdminApiFailure).errorCode,
         'ADMIN_REPORT_CASE_CLOSED',
