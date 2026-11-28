@@ -1,0 +1,39 @@
+import 'package:admin_moderation/gen/l10n/admin_moderation_localizations.dart';
+import 'package:admin_moderation/src/common/presentation/extensions/report_labels_x.dart';
+import 'package:admin_moderation/src/common/presentation/extensions/report_time_formatter.dart';
+import 'package:admin_moderation/src/features/case/domain/entities/case_list_item.dart';
+import 'package:shared/ui_desktop.dart';
+
+/// Turns cases of a list into the texts of `KezinCaseListRow`s. The
+/// deadline is the case's own `due_at` from the server written as a local
+/// date and time and as a distance from [now]; the list item carries no
+/// overdue flag, so no marker is drawn here (open question for the architect
+/// in `deferred-work.md`). Nothing is computed (BRQ-13 R1; NFR-11).
+class CaseRowMapper {
+  const CaseRowMapper({required this.l10n, required this.now});
+
+  final AdminModerationLocalizations l10n;
+  final DateTime now;
+
+  List<KezinCaseListRow> rows(List<CaseListItem> items) => [
+    for (final item in items) row(item),
+  ];
+
+  KezinCaseListRow row(CaseListItem item) {
+    final severity = item.severity;
+    final reporter = item.reporter;
+    final time = ReportTimeFormatter(l10n: l10n, now: now);
+    return KezinCaseListRow(
+      id: item.caseId,
+      caseNumberLabel: item.caseNumber,
+      caseKindLabel: item.kind.label(l10n),
+      statusLabel: item.status.label(l10n),
+      severityLabel: severity == null
+          ? l10n.queueNoSeverity
+          : severity.name.toUpperCase(),
+      targetLabel: '${item.targetType.label(l10n)}: ${item.targetTitle}',
+      reporterLabel: reporter?.displayName ?? l10n.caseReporterGuest,
+      deadline: time.deadline(item.dueAt),
+    );
+  }
+}

@@ -352,4 +352,477 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
   @override
   String get queueCategoryR17 =>
       'R17 · Встреча с сексуальной целью или для знакомств';
+
+  @override
+  String get caseBack => 'Назад к очереди';
+
+  @override
+  String caseTitle(String number) {
+    return 'Обращение $number';
+  }
+
+  @override
+  String get caseRefresh => 'Обновить';
+
+  @override
+  String get caseRetry => 'Повторить';
+
+  @override
+  String get caseLoading => 'Загрузка обращения';
+
+  @override
+  String get caseErrorTitle => 'Не удалось загрузить обращение';
+
+  @override
+  String get caseErrorDescription => 'Повторите через минуту.';
+
+  @override
+  String get caseOfflineTitle => 'Нет соединения';
+
+  @override
+  String get caseOfflineDescription => 'Проверьте соединение и повторите.';
+
+  @override
+  String get caseNotFoundTitle => 'Обращение не найдено';
+
+  @override
+  String get caseNotFoundDescription =>
+      'Возможно, его удалили или ссылка неверна.';
+
+  @override
+  String get caseAssignToMe => 'Назначить на меня';
+
+  @override
+  String caseAssignTo(String name) {
+    return 'Назначить: $name';
+  }
+
+  @override
+  String get caseUnassign => 'Снять исполнителя';
+
+  @override
+  String caseAssignedTo(String name) {
+    return 'Исполнитель: $name.';
+  }
+
+  @override
+  String get caseUnassigned => 'Исполнитель снят.';
+
+  @override
+  String get caseAssignErrorClosed =>
+      'Обращение закрыто, исполнителя нельзя менять.';
+
+  @override
+  String get caseAssignErrorInvalid =>
+      'Этому сотруднику нельзя назначать обращения.';
+
+  @override
+  String get caseAssignErrorForbidden =>
+      'Ваша роль не позволяет назначать исполнителей.';
+
+  @override
+  String get caseAssignError => 'Назначение не сохранилось. Повторите.';
+
+  @override
+  String get caseSectionOverview => 'Обращение';
+
+  @override
+  String get caseFactKind => 'Тип';
+
+  @override
+  String get caseFactSource => 'Источник';
+
+  @override
+  String get caseFactStatus => 'Статус';
+
+  @override
+  String get caseFactSeverity => 'Серьёзность';
+
+  @override
+  String get caseFactSuggestedSeverity => 'Рекомендуемая серьёзность';
+
+  @override
+  String get caseFactCategory => 'Категория';
+
+  @override
+  String get caseFactAssignee => 'Исполнитель';
+
+  @override
+  String get caseFactReceived => 'Получено';
+
+  @override
+  String get caseFactLegalDeadline => 'Юридический срок';
+
+  @override
+  String get caseFactTargetDeadline => 'Целевой срок';
+
+  @override
+  String get caseFactTriageDeadline => 'Срок оценки';
+
+  @override
+  String get caseFactReviewDue => 'Срок проверки';
+
+  @override
+  String get caseFactOutcome => 'Итог';
+
+  @override
+  String get caseFactBadFaith => 'Недобросовестная жалоба';
+
+  @override
+  String get caseFactGroup => 'Группа обращений';
+
+  @override
+  String get caseYes => 'Да';
+
+  @override
+  String get caseNo => 'Нет';
+
+  @override
+  String get caseNone => '-';
+
+  @override
+  String get caseSourceApp => 'Приложение';
+
+  @override
+  String get caseSourceWebForm => 'Веб-форма (гость)';
+
+  @override
+  String get caseSourceStaff => 'Зарегистрировано сотрудником';
+
+  @override
+  String get caseSourceSystem => 'Система';
+
+  @override
+  String get caseOutcomeActionTaken => 'Принято решение';
+
+  @override
+  String get caseOutcomeNoViolation => 'Нарушение не найдено';
+
+  @override
+  String caseDeadlineOverdue(String relative) {
+    return 'Просрочено: $relative';
+  }
+
+  @override
+  String caseDeadlineAlerted(String relative) {
+    return 'Использовано 80 % времени: $relative';
+  }
+
+  @override
+  String caseDeadlineValue(String relative, String absolute) {
+    return '$relative, $absolute';
+  }
+
+  @override
+  String caseGroupValue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count обращения по одному объекту',
+      many: '$count обращений по одному объекту',
+      few: '$count обращения по одному объекту',
+      one: '$count обращение по одному объекту',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String caseInvitationFileValue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count жалобы на отправителя',
+      many: '$count жалоб на отправителя',
+      few: '$count жалобы на отправителя',
+      one: '$count жалоба на отправителя',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get caseOpenGroup => 'Открыть группу обращений';
+
+  @override
+  String get caseOpenInvitationFile => 'Открыть досье приглашений';
+
+  @override
+  String get caseSectionReport => 'Жалоба';
+
+  @override
+  String get caseNoDescription => 'Без текста: жалоба в одно нажатие.';
+
+  @override
+  String get caseFactReporter => 'Автор жалобы';
+
+  @override
+  String get caseReporterGuest => 'Гость (без аккаунта)';
+
+  @override
+  String get caseFactReporterEmail => 'E-mail автора';
+
+  @override
+  String get caseFactHappenedOffline => 'Произошло офлайн';
+
+  @override
+  String get caseFactOfflineDate => 'Дата офлайн-встречи';
+
+  @override
+  String get caseFactContactAllowed => 'Можно связаться';
+
+  @override
+  String get caseFactDepicted => 'Автор — изображённый человек';
+
+  @override
+  String get caseSectionEvidence => 'Доказательства';
+
+  @override
+  String get caseNoEvidence => 'Изображений нет.';
+
+  @override
+  String get caseEvidenceViewer => 'Доказательства к жалобе';
+
+  @override
+  String get caseSectionTarget => 'Объект на момент жалобы';
+
+  @override
+  String get caseFactTargetType => 'Тип';
+
+  @override
+  String get caseFactTargetTitle => 'Название';
+
+  @override
+  String get caseFactTargetOwner => 'Владелец';
+
+  @override
+  String get caseFactCaptured => 'Снимок сделан';
+
+  @override
+  String get caseTargetRemoved =>
+      'Контент удалён. Это снимок на момент жалобы.';
+
+  @override
+  String get caseNoSnapshot => 'Снимок объекта не сохранён.';
+
+  @override
+  String get caseSnapshotNoDetails => 'В снимке нет других данных.';
+
+  @override
+  String get caseFactDescription => 'Описание';
+
+  @override
+  String get caseFactStartsAt => 'Начало';
+
+  @override
+  String get caseFactPlace => 'Место';
+
+  @override
+  String get caseFactAbout => 'О себе';
+
+  @override
+  String get caseFactInvitationText => 'Текст приглашения';
+
+  @override
+  String get caseFactSender => 'Отправитель';
+
+  @override
+  String get caseFactEvent => 'Встреча';
+
+  @override
+  String get caseFactMessage => 'Сообщение, на которое пожаловались';
+
+  @override
+  String get caseSnapshotHistory => 'История изменений';
+
+  @override
+  String get caseSnapshotMessages => 'Сообщения рядом';
+
+  @override
+  String get caseSnapshotMessageReported => 'жалоба';
+
+  @override
+  String caseSnapshotMessageLine(String sender, String text) {
+    return '$sender: $text';
+  }
+
+  @override
+  String get caseSnapshotPhotos => 'Фото в снимке';
+
+  @override
+  String get caseSnapshotViewer => 'Фото из снимка';
+
+  @override
+  String get caseOpenProfile => 'Открыть профиль владельца';
+
+  @override
+  String get caseOpenEvent => 'Открыть карточку встречи';
+
+  @override
+  String get caseSectionReporterCases => 'Другие обращения автора жалобы';
+
+  @override
+  String get caseSectionOwnerCases => 'Другие обращения на владельца объекта';
+
+  @override
+  String get caseHistoryFiled => 'Подано жалоб';
+
+  @override
+  String get caseHistoryBadFaith => 'Недобросовестных';
+
+  @override
+  String get caseHistoryAgainst => 'Жалоб на него';
+
+  @override
+  String get caseHistoryActions => 'Мер за 12 месяцев';
+
+  @override
+  String get caseListColumnReporter => 'Автор жалобы';
+
+  @override
+  String get caseListEmptyTitle => 'Других обращений нет';
+
+  @override
+  String get caseListEmptyDescription => 'Раньше обращений не было.';
+
+  @override
+  String get caseListErrorTitle => 'Не удалось загрузить список';
+
+  @override
+  String get caseListErrorDescription => 'Повторите через минуту.';
+
+  @override
+  String get caseListTableLabelReporter => 'Другие обращения автора жалобы';
+
+  @override
+  String get caseListTableLabelOwner => 'Другие обращения на владельца объекта';
+
+  @override
+  String get caseSectionActions => 'Принятые меры';
+
+  @override
+  String get caseNoActions => 'По обращению мер пока нет.';
+
+  @override
+  String get caseActionsLabel => 'Меры по обращению';
+
+  @override
+  String get caseActionInterim => 'временная';
+
+  @override
+  String caseActionLine(String type, String status) {
+    return '$type ($status)';
+  }
+
+  @override
+  String caseActionLineInterim(String type, String status) {
+    return '$type, временная ($status)';
+  }
+
+  @override
+  String caseActionDetail(String rule, String reason) {
+    return '$rule: $reason';
+  }
+
+  @override
+  String get caseActionApproveEvent => 'Встреча одобрена';
+
+  @override
+  String get caseActionDeclineEvent => 'Встреча отклонена';
+
+  @override
+  String get caseActionHideContent => 'Контент скрыт';
+
+  @override
+  String get caseActionRemoveContent => 'Контент удалён';
+
+  @override
+  String get caseActionHideProfilePhoto => 'Фото профиля скрыто';
+
+  @override
+  String get caseActionUnpublishEvent => 'Встреча снята с публикации';
+
+  @override
+  String get caseActionCancelEvent => 'Встреча отменена';
+
+  @override
+  String get caseActionWarn => 'Предупреждение';
+
+  @override
+  String get caseActionRestrict => 'Ограничение';
+
+  @override
+  String get caseActionSuspend => 'Приостановка';
+
+  @override
+  String get caseActionBan => 'Блокировка';
+
+  @override
+  String get caseActionRestore => 'Восстановлено';
+
+  @override
+  String get caseActionLiftAutomatedDecision =>
+      'Автоматическое решение отменено';
+
+  @override
+  String get caseActionStatusScheduled => 'запланирована';
+
+  @override
+  String get caseActionStatusActive => 'действует';
+
+  @override
+  String get caseActionStatusEnded => 'завершена';
+
+  @override
+  String get caseActionStatusReverted => 'отменена';
+
+  @override
+  String get caseSectionReply => 'Ответ автору жалобы';
+
+  @override
+  String get caseNoReply => 'Ответ ещё не отправлен.';
+
+  @override
+  String caseReplySent(String time, String name) {
+    return 'Отправлено $time, автор ответа: $name';
+  }
+
+  @override
+  String caseReplyAppealUntil(String time) {
+    return 'Можно обжаловать до $time';
+  }
+
+  @override
+  String get caseSectionTimeline => 'История обращения';
+
+  @override
+  String get caseTimelineLabel => 'История обращения';
+
+  @override
+  String get caseNoTimeline => 'Шагов пока нет.';
+
+  @override
+  String get caseTimelineSystem => 'Система';
+
+  @override
+  String get caseGroupTitle => 'Группа обращений';
+
+  @override
+  String get caseFileTitle => 'Досье приглашений';
+
+  @override
+  String get caseGroupTableLabel => 'Обращения группы';
+
+  @override
+  String get caseGroupNote =>
+      'Каждый автор жалобы в этой группе получит ответ.';
+
+  @override
+  String get caseGroupEmptyTitle => 'В группе нет обращений';
+
+  @override
+  String get caseGroupEmptyDescription => 'У группы нет обращений.';
+
+  @override
+  String caseGroupPagination(int page, int pages) {
+    return 'Страница $page из $pages';
+  }
 }

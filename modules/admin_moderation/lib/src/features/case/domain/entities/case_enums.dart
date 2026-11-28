@@ -1,0 +1,31 @@
+/// Where a case came from (`AdminReportCaseResponse.source`).
+enum CaseSource { app, webForm, staffRegistered, system }
+
+/// How a decided case ended (`AdminReportOutcome`).
+enum CaseOutcome { actionTaken, noViolationFound }
+
+/// What a case group is made of (`AdminReportGroupSummary.kind`).
+enum CaseGroupKind { target, invitationSender }
+
+/// The state of a case group (`AdminReportGroupSummary.status`).
+enum CaseGroupStatus { open, decided, replied, closed }
+
+/// What a moderation action did (`AdminReportActionType`).
+enum CaseActionType {
+  approveEvent,
+  declineEvent,
+  hideContent,
+  removeContent,
+  hideProfilePhoto,
+  unpublishEvent,
+  cancelEvent,
+  warn,
+  restrict,
+  suspend,
+  ban,
+  restore,
+  liftAutomatedDecision,
+}
+
+/// Where a moderation action stands (`AdminReportActionStatus`).
+enum CaseActionStatus { scheduled, active, ended, reverted }

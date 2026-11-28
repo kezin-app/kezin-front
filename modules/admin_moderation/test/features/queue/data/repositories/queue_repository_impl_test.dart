@@ -1,14 +1,14 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_admin_api_error.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_case_kind.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_case_status.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_severity.dart';
 import 'package:admin_moderation/src/features/queue/data/datasources/queue_remote_data_source.dart';
 import 'package:admin_moderation/src/features/queue/data/models/queue_remote_request.dart';
 import 'package:admin_moderation/src/features/queue/data/repositories/queue_repository_impl.dart';
 import 'package:admin_moderation/src/features/queue/domain/entities/queue_assignee_filter.dart';
-import 'package:admin_moderation/src/features/queue/domain/entities/queue_case_kind.dart';
-import 'package:admin_moderation/src/features/queue/domain/entities/queue_case_status.dart';
 import 'package:admin_moderation/src/features/queue/domain/entities/queue_filter.dart';
 import 'package:admin_moderation/src/features/queue/domain/entities/queue_item_kind.dart';
-import 'package:admin_moderation/src/features/queue/domain/entities/queue_severity.dart';
 import 'package:core/core.dart' hide PaginationMeta;
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -130,9 +130,9 @@ void main() {
     await repository.listQueue(
       filter: const QueueFilter(
         itemKind: QueueItemKind.invitationFile,
-        caseKind: QueueCaseKind.eventReview,
-        severity: QueueSeverity.s1,
-        status: QueueCaseStatus.closed,
+        caseKind: ReportCaseKind.eventReview,
+        severity: ReportSeverity.s1,
+        status: ReportCaseStatus.closed,
         assignee: QueueAssigneeFilter.me,
         overdueOnly: true,
       ),

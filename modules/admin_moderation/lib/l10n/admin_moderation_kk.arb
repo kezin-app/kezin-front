@@ -149,5 +149,271 @@
   "queueCategoryR14": "R14 · Саяси жиын",
   "queueCategoryR15": "R15 · Платформаның әрекеті",
   "queueCategoryR16": "R16 · Басқа",
-  "queueCategoryR17": "R17 · Жыныстық мақсаттағы немесе танысуға арналған кездесу"
+  "queueCategoryR17": "R17 · Жыныстық мақсаттағы немесе танысуға арналған кездесу",
+  "caseBack": "Кезекке оралу",
+  "caseTitle": "{number} өтініші",
+  "@caseTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "caseRefresh": "Жаңарту",
+  "caseRetry": "Қайталау",
+  "caseLoading": "Өтініш жүктелуде",
+  "caseErrorTitle": "Өтініш жүктелмеді",
+  "caseErrorDescription": "Бір минуттан кейін қайталаңыз.",
+  "caseOfflineTitle": "Байланыс жоқ",
+  "caseOfflineDescription": "Байланысты тексеріп, қайталаңыз.",
+  "caseNotFoundTitle": "Өтініш табылмады",
+  "caseNotFoundDescription": "Ол жойылған болуы немесе сілтеме қате болуы мүмкін.",
+  "caseAssignToMe": "Өзіме тағайындау",
+  "caseAssignTo": "{name} тағайындау",
+  "@caseAssignTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "caseUnassign": "Орындаушыны алу",
+  "caseAssignedTo": "Орындаушы: {name}.",
+  "@caseAssignedTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "caseUnassigned": "Орындаушы алынды.",
+  "caseAssignErrorClosed": "Өтініш жабылған, орындаушыны өзгерту мүмкін емес.",
+  "caseAssignErrorInvalid": "Бұл қызметкерге өтініш тағайындауға болмайды.",
+  "caseAssignErrorForbidden": "Сіздің рөліңіз орындаушы тағайындауға мүмкіндік бермейді.",
+  "caseAssignError": "Тағайындау сақталмады. Қайталаңыз.",
+  "caseSectionOverview": "Өтініш",
+  "caseFactKind": "Түрі",
+  "caseFactSource": "Көзі",
+  "caseFactStatus": "Мәртебе",
+  "caseFactSeverity": "Маңыздылығы",
+  "caseFactSuggestedSeverity": "Ұсынылған маңыздылық",
+  "caseFactCategory": "Санат",
+  "caseFactAssignee": "Орындаушы",
+  "caseFactReceived": "Алынды",
+  "caseFactLegalDeadline": "Заңды мерзім",
+  "caseFactTargetDeadline": "Мақсатты мерзім",
+  "caseFactTriageDeadline": "Бағалау мерзімі",
+  "caseFactReviewDue": "Тексеру мерзімі",
+  "caseFactOutcome": "Нәтиже",
+  "caseFactBadFaith": "Адал емес шағым",
+  "caseFactGroup": "Өтініштер тобы",
+  "caseYes": "Иә",
+  "caseNo": "Жоқ",
+  "caseNone": "-",
+  "caseSourceApp": "Қолданба",
+  "caseSourceWebForm": "Веб-форма (қонақ)",
+  "caseSourceStaff": "Қызметкер тіркеген",
+  "caseSourceSystem": "Жүйе",
+  "caseOutcomeActionTaken": "Шара қабылданды",
+  "caseOutcomeNoViolation": "Бұзушылық табылмады",
+  "caseDeadlineOverdue": "Мерзімі өтті: {relative}",
+  "@caseDeadlineOverdue": {
+    "placeholders": {
+      "relative": {
+        "type": "String"
+      }
+    }
+  },
+  "caseDeadlineAlerted": "Уақыттың 80 %-ы пайдаланылды: {relative}",
+  "@caseDeadlineAlerted": {
+    "placeholders": {
+      "relative": {
+        "type": "String"
+      }
+    }
+  },
+  "caseDeadlineValue": "{relative}, {absolute}",
+  "@caseDeadlineValue": {
+    "placeholders": {
+      "relative": {
+        "type": "String"
+      },
+      "absolute": {
+        "type": "String"
+      }
+    }
+  },
+  "caseGroupValue": "{count} өтініш бір объект бойынша",
+  "@caseGroupValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caseInvitationFileValue": "{count} шағым жіберушіге қатысты",
+  "@caseInvitationFileValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caseOpenGroup": "Өтініштер тобын ашу",
+  "caseOpenInvitationFile": "Шақыру құжатын ашу",
+  "caseSectionReport": "Шағым",
+  "caseNoDescription": "Мәтінсіз: бір басумен жіберілген шағым.",
+  "caseFactReporter": "Шағым иесі",
+  "caseReporterGuest": "Қонақ (аккаунтсыз)",
+  "caseFactReporterEmail": "Шағым иесінің e-mail-ы",
+  "caseFactHappenedOffline": "Офлайн болды",
+  "caseFactOfflineDate": "Офлайн кездесу күні",
+  "caseFactContactAllowed": "Байланысуға болады",
+  "caseFactDepicted": "Шағым иесі — суреттегі адам",
+  "caseSectionEvidence": "Дәлелдер",
+  "caseNoEvidence": "Суреттер жоқ.",
+  "caseEvidenceViewer": "Шағымға дәлелдер",
+  "caseSectionTarget": "Шағым кезіндегі объект",
+  "caseFactTargetType": "Түрі",
+  "caseFactTargetTitle": "Атауы",
+  "caseFactTargetOwner": "Иесі",
+  "caseFactCaptured": "Түсірілген уақыты",
+  "caseTargetRemoved": "Контент жойылған. Бұл шағым кезіндегі көшірме.",
+  "caseNoSnapshot": "Объектінің көшірмесі сақталмаған.",
+  "caseSnapshotNoDetails": "Көшірмеде басқа деректер жоқ.",
+  "caseFactDescription": "Сипаттамасы",
+  "caseFactStartsAt": "Басталуы",
+  "caseFactPlace": "Орны",
+  "caseFactAbout": "Өзі туралы",
+  "caseFactInvitationText": "Шақыру мәтіні",
+  "caseFactSender": "Жіберуші",
+  "caseFactEvent": "Кездесу",
+  "caseFactMessage": "Шағымданған хабарлама",
+  "caseSnapshotHistory": "Өзгерістер тарихы",
+  "caseSnapshotMessages": "Жақын хабарламалар",
+  "caseSnapshotMessageReported": "шағым",
+  "caseSnapshotMessageLine": "{sender}: {text}",
+  "@caseSnapshotMessageLine": {
+    "placeholders": {
+      "sender": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "caseSnapshotPhotos": "Көшірмедегі фотолар",
+  "caseSnapshotViewer": "Көшірмедегі фотолар",
+  "caseOpenProfile": "Иесінің профилін ашу",
+  "caseOpenEvent": "Кездесу карточкасын ашу",
+  "caseSectionReporterCases": "Шағым иесінің басқа өтініштері",
+  "caseSectionOwnerCases": "Объект иесіне қатысты басқа өтініштер",
+  "caseHistoryFiled": "Берілген шағымдар",
+  "caseHistoryBadFaith": "Адал емес шағымдар",
+  "caseHistoryAgainst": "Оған қатысты шағымдар",
+  "caseHistoryActions": "12 айдағы шаралар",
+  "caseListColumnReporter": "Шағым иесі",
+  "caseListEmptyTitle": "Басқа өтініштер жоқ",
+  "caseListEmptyDescription": "Бұрын өтініштер болмаған.",
+  "caseListErrorTitle": "Тізім жүктелмеді",
+  "caseListErrorDescription": "Бір минуттан кейін қайталаңыз.",
+  "caseListTableLabelReporter": "Шағым иесінің басқа өтініштері",
+  "caseListTableLabelOwner": "Объект иесіне қатысты басқа өтініштер",
+  "caseSectionActions": "Қабылданған шаралар",
+  "caseNoActions": "Өтініш бойынша шаралар әлі жоқ.",
+  "caseActionsLabel": "Өтініш бойынша шаралар",
+  "caseActionInterim": "уақытша",
+  "caseActionLine": "{type} ({status})",
+  "@caseActionLine": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionLineInterim": "{type}, уақытша ({status})",
+  "@caseActionLineInterim": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionDetail": "{rule}: {reason}",
+  "@caseActionDetail": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionApproveEvent": "Кездесу мақұлданды",
+  "caseActionDeclineEvent": "Кездесу қабылданбады",
+  "caseActionHideContent": "Контент жасырылды",
+  "caseActionRemoveContent": "Контент жойылды",
+  "caseActionHideProfilePhoto": "Профиль фотосы жасырылды",
+  "caseActionUnpublishEvent": "Кездесу жарияланымнан алынды",
+  "caseActionCancelEvent": "Кездесу бас тартылды",
+  "caseActionWarn": "Ескерту",
+  "caseActionRestrict": "Шектеу",
+  "caseActionSuspend": "Тоқтата тұру",
+  "caseActionBan": "Бұғаттау",
+  "caseActionRestore": "Қалпына келтірілді",
+  "caseActionLiftAutomatedDecision": "Автоматты шешім күшін жойды",
+  "caseActionStatusScheduled": "жоспарланған",
+  "caseActionStatusActive": "күшінде",
+  "caseActionStatusEnded": "аяқталған",
+  "caseActionStatusReverted": "қайтарылған",
+  "caseSectionReply": "Шағым иесіне жауап",
+  "caseNoReply": "Жауап әлі жіберілмеген.",
+  "caseReplySent": "{time} жіберілді, жауап берген: {name}",
+  "@caseReplySent": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "caseReplyAppealUntil": "{time} дейін шағымдануға болады",
+  "@caseReplyAppealUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "caseSectionTimeline": "Өтініш тарихы",
+  "caseTimelineLabel": "Өтініш тарихы",
+  "caseNoTimeline": "Қадамдар әлі жоқ.",
+  "caseTimelineSystem": "Жүйе",
+  "caseGroupTitle": "Өтініштер тобы",
+  "caseFileTitle": "Шақыру құжаты",
+  "caseGroupTableLabel": "Топ өтініштері",
+  "caseGroupNote": "Бұл топтағы әр шағым иесі жауап алады.",
+  "caseGroupEmptyTitle": "Топта өтініштер жоқ",
+  "caseGroupEmptyDescription": "Топта өтініштер жоқ.",
+  "caseGroupPagination": "{page}-бет, барлығы {pages}",
+  "@caseGroupPagination": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "pages": {
+        "type": "int"
+      }
+    }
+  }
 }

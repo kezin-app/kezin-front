@@ -1,0 +1,177 @@
+import 'package:admin_moderation/src/common/domain/entities/report_case_kind.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_case_status.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_deadlines.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_severity.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_staff_ref.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_target_type.dart';
+import 'package:admin_moderation/src/features/case/domain/entities/case_detail.dart';
+import 'package:admin_moderation/src/features/case/domain/entities/case_enums.dart';
+import 'package:admin_moderation/src/features/case/domain/entities/case_list_item.dart';
+import 'package:admin_moderation/src/features/case/domain/entities/case_person.dart';
+import 'package:admin_moderation/src/features/case/domain/entities/case_target.dart';
+
+import 'queue_fixtures.dart';
+
+const reporterPerson = CasePerson(
+  userId: 'user-reporter',
+  displayName: 'Aigerim',
+  isDeleted: false,
+);
+
+const ownerPerson = CasePerson(
+  userId: 'user-owner',
+  displayName: 'Askar',
+  isDeleted: false,
+);
+
+const moderatorRef = ReportStaffRef(
+  userId: 'staff-1',
+  displayName: 'Moderator',
+);
+
+CaseImage caseImage(String id) => CaseImage(
+  url: 'https://media.kezin.test/signed/$id.jpg',
+  width: 1200,
+  height: 800,
+  altText: 'Image $id',
+);
+
+/// An opened case; every part has a default a test overrides.
+CaseDetail caseDetail({
+  String id = 'case-1',
+  ReportCaseKind kind = ReportCaseKind.report,
+  ReportCaseStatus status = ReportCaseStatus.received,
+  ReportTargetType targetType = ReportTargetType.event,
+  CaseTargetSnapshot? snapshot,
+  bool noSnapshot = false,
+  CasePerson? owner = ownerPerson,
+  CasePerson? reporter = reporterPerson,
+  String? reporterEmail,
+  String? description = 'The organizer asked for money at the door.',
+  bool overdue = false,
+  bool alerted = false,
+  ReportStaffRef? assignee,
+  CaseGroupSummary? group,
+  List<CaseImage> evidence = const [],
+  List<CaseAction> actions = const [],
+  CaseReply? reply,
+  List<CaseTimelineStep>? timeline,
+  CasePartyHistory? reporterHistory,
+  CasePartyHistory? ownerHistory,
+  DateTime? reviewDueAt,
+  ReportSeverity? severity = ReportSeverity.s2,
+  CaseOutcome? outcome,
+}) => CaseDetail(
+  caseId: id,
+  caseNumber: 'C-$id',
+  kind: kind,
+  source: CaseSource.app,
+  status: status,
+  outcome: outcome,
+  category: const CaseCategory(code: 'r3', name: 'R3'),
+  severity: severity,
+  severityGuidance: const CaseSeverityGuidance(
+    defaultSeverity: ReportSeverity.s2,
+    sameLevelActionsLast12Months: 1,
+    suggestedSeverity: ReportSeverity.s1,
+  ),
+  description: description,
+  happenedOffline: true,
+  offlineDate: '2026-11-20',
+  contactAllowed: true,
+  isDepictedPerson: false,
+  isBadFaith: false,
+  reporter: reporter,
+  reporterEmail: reporterEmail,
+  target: CaseTarget(
+    type: targetType,
+    id: 'target-1',
+    owner: owner,
+    snapshot: noSnapshot
+        ? null
+        : snapshot ??
+              CaseTargetSnapshot(
+                title: 'Sunset yoga',
+                details: CaseSnapshotDetails.empty,
+                images: const [],
+                capturedAt: fixtureNow.subtract(const Duration(days: 1)),
+                isRemoved: false,
+              ),
+  ),
+  evidence: evidence,
+  deadlines: ReportDeadlines(
+    createdAt: fixtureNow.subtract(const Duration(days: 10)),
+    legalDueAt: fixtureNow.add(Duration(days: overdue ? -2 : 4)),
+    targetDueAt: fixtureNow.add(const Duration(days: 1)),
+    deadlineAlertedAt: alerted || overdue
+        ? fixtureNow.subtract(const Duration(days: 1))
+        : null,
+    overdueAt: overdue ? fixtureNow.subtract(const Duration(days: 2)) : null,
+    isOverdue: overdue,
+  ),
+  reviewDueAt: reviewDueAt,
+  assignee: assignee,
+  group: group,
+  reply: reply,
+  timeline:
+      timeline ??
+      [
+        CaseTimelineStep(
+          status: ReportCaseStatus.received,
+          occurredAt: fixtureNow.subtract(const Duration(days: 10)),
+        ),
+      ],
+  actions: actions,
+  reporterHistory: reporterHistory,
+  targetOwnerHistory: ownerHistory,
+);
+
+CaseTargetSnapshot snapshotOf(
+  CaseSnapshotDetails details, {
+  List<CaseImage> images = const [],
+  bool removed = false,
+}) => CaseTargetSnapshot(
+  title: 'Snapshot title',
+  details: details,
+  images: images,
+  capturedAt: fixtureNow.subtract(const Duration(days: 1)),
+  isRemoved: removed,
+);
+
+OpenedCase openedCase(
+  CaseDetail detail, {
+  bool canAssign = true,
+  List<ReportStaffRef> staff = const [],
+}) => OpenedCase(detail: detail, canAssign: canAssign, assignableStaff: staff);
+
+CaseListItem caseListItem(
+  String id, {
+  CasePerson? reporter = reporterPerson,
+  String? groupId,
+  Duration dueIn = const Duration(days: 5),
+}) => CaseListItem(
+  caseId: 'case-$id',
+  caseNumber: 'C-$id',
+  caseGroupId: groupId,
+  kind: ReportCaseKind.report,
+  status: ReportCaseStatus.received,
+  targetType: ReportTargetType.event,
+  targetTitle: 'Title $id',
+  severity: ReportSeverity.s3,
+  reporter: reporter,
+  isBadFaith: false,
+  createdAt: fixtureNow.subtract(const Duration(days: 3)),
+  dueAt: fixtureNow.add(dueIn),
+);
+
+CaseListPage caseListPage(
+  List<CaseListItem> items, {
+  int page = 1,
+  int totalPages = 1,
+  int? totalItems,
+}) => CaseListPage(
+  items: items,
+  page: page,
+  totalPages: totalPages,
+  totalItems: totalItems ?? items.length,
+);

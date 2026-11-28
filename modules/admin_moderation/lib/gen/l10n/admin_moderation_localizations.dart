@@ -649,6 +649,846 @@ abstract class AdminModerationLocalizations {
   /// In en, this message translates to:
   /// **'R17 · Sexual-purpose or dating event'**
   String get queueCategoryR17;
+
+  /// No description provided for @caseBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the queue'**
+  String get caseBack;
+
+  /// No description provided for @caseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Case {number}'**
+  String caseTitle(String number);
+
+  /// No description provided for @caseRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get caseRefresh;
+
+  /// No description provided for @caseRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get caseRetry;
+
+  /// No description provided for @caseLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the case'**
+  String get caseLoading;
+
+  /// No description provided for @caseErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The case did not load'**
+  String get caseErrorTitle;
+
+  /// No description provided for @caseErrorDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again in a moment.'**
+  String get caseErrorDescription;
+
+  /// No description provided for @caseOfflineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection'**
+  String get caseOfflineTitle;
+
+  /// No description provided for @caseOfflineDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get caseOfflineDescription;
+
+  /// No description provided for @caseNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Case not found'**
+  String get caseNotFoundTitle;
+
+  /// No description provided for @caseNotFoundDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been removed or the link is wrong.'**
+  String get caseNotFoundDescription;
+
+  /// No description provided for @caseAssignToMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign to me'**
+  String get caseAssignToMe;
+
+  /// No description provided for @caseAssignTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign to {name}'**
+  String caseAssignTo(String name);
+
+  /// No description provided for @caseUnassign.
+  ///
+  /// In en, this message translates to:
+  /// **'Unassign'**
+  String get caseUnassign;
+
+  /// No description provided for @caseAssignedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned to {name}.'**
+  String caseAssignedTo(String name);
+
+  /// No description provided for @caseUnassigned.
+  ///
+  /// In en, this message translates to:
+  /// **'The case is now unassigned.'**
+  String get caseUnassigned;
+
+  /// No description provided for @caseAssignErrorClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'The case is closed and cannot be reassigned.'**
+  String get caseAssignErrorClosed;
+
+  /// No description provided for @caseAssignErrorInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That person cannot be assigned to cases.'**
+  String get caseAssignErrorInvalid;
+
+  /// No description provided for @caseAssignErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role cannot assign cases.'**
+  String get caseAssignErrorForbidden;
+
+  /// No description provided for @caseAssignError.
+  ///
+  /// In en, this message translates to:
+  /// **'The assignment did not go through. Try again.'**
+  String get caseAssignError;
+
+  /// No description provided for @caseSectionOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Case'**
+  String get caseSectionOverview;
+
+  /// No description provided for @caseFactKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind'**
+  String get caseFactKind;
+
+  /// No description provided for @caseFactSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get caseFactSource;
+
+  /// No description provided for @caseFactStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get caseFactStatus;
+
+  /// No description provided for @caseFactSeverity.
+  ///
+  /// In en, this message translates to:
+  /// **'Severity'**
+  String get caseFactSeverity;
+
+  /// No description provided for @caseFactSuggestedSeverity.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested severity'**
+  String get caseFactSuggestedSeverity;
+
+  /// No description provided for @caseFactCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get caseFactCategory;
+
+  /// No description provided for @caseFactAssignee.
+  ///
+  /// In en, this message translates to:
+  /// **'Assignee'**
+  String get caseFactAssignee;
+
+  /// No description provided for @caseFactReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get caseFactReceived;
+
+  /// No description provided for @caseFactLegalDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal deadline'**
+  String get caseFactLegalDeadline;
+
+  /// No description provided for @caseFactTargetDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Target deadline'**
+  String get caseFactTargetDeadline;
+
+  /// No description provided for @caseFactTriageDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Triage deadline'**
+  String get caseFactTriageDeadline;
+
+  /// No description provided for @caseFactReviewDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Review due'**
+  String get caseFactReviewDue;
+
+  /// No description provided for @caseFactOutcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Outcome'**
+  String get caseFactOutcome;
+
+  /// No description provided for @caseFactBadFaith.
+  ///
+  /// In en, this message translates to:
+  /// **'Bad-faith report'**
+  String get caseFactBadFaith;
+
+  /// No description provided for @caseFactGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Case group'**
+  String get caseFactGroup;
+
+  /// No description provided for @caseYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get caseYes;
+
+  /// No description provided for @caseNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get caseNo;
+
+  /// No description provided for @caseNone.
+  ///
+  /// In en, this message translates to:
+  /// **'-'**
+  String get caseNone;
+
+  /// No description provided for @caseSourceApp.
+  ///
+  /// In en, this message translates to:
+  /// **'App'**
+  String get caseSourceApp;
+
+  /// No description provided for @caseSourceWebForm.
+  ///
+  /// In en, this message translates to:
+  /// **'Web form (guest)'**
+  String get caseSourceWebForm;
+
+  /// No description provided for @caseSourceStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered by staff'**
+  String get caseSourceStaff;
+
+  /// No description provided for @caseSourceSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get caseSourceSystem;
+
+  /// No description provided for @caseOutcomeActionTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Action taken'**
+  String get caseOutcomeActionTaken;
+
+  /// No description provided for @caseOutcomeNoViolation.
+  ///
+  /// In en, this message translates to:
+  /// **'No violation found'**
+  String get caseOutcomeNoViolation;
+
+  /// No description provided for @caseDeadlineOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue: {relative}'**
+  String caseDeadlineOverdue(String relative);
+
+  /// No description provided for @caseDeadlineAlerted.
+  ///
+  /// In en, this message translates to:
+  /// **'80 % of the time used: {relative}'**
+  String caseDeadlineAlerted(String relative);
+
+  /// No description provided for @caseDeadlineValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{relative}, {absolute}'**
+  String caseDeadlineValue(String relative, String absolute);
+
+  /// No description provided for @caseGroupValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} case from the same target} other{{count} cases from the same target}}'**
+  String caseGroupValue(int count);
+
+  /// No description provided for @caseInvitationFileValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} report on the sender} other{{count} reports on the sender}}'**
+  String caseInvitationFileValue(int count);
+
+  /// No description provided for @caseOpenGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the case group'**
+  String get caseOpenGroup;
+
+  /// No description provided for @caseOpenInvitationFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the invitation file'**
+  String get caseOpenInvitationFile;
+
+  /// No description provided for @caseSectionReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get caseSectionReport;
+
+  /// No description provided for @caseNoDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'No text: a one-tap report.'**
+  String get caseNoDescription;
+
+  /// No description provided for @caseFactReporter.
+  ///
+  /// In en, this message translates to:
+  /// **'Reporter'**
+  String get caseFactReporter;
+
+  /// No description provided for @caseReporterGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest (no account)'**
+  String get caseReporterGuest;
+
+  /// No description provided for @caseFactReporterEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Reporter e-mail'**
+  String get caseFactReporterEmail;
+
+  /// No description provided for @caseFactHappenedOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Happened offline'**
+  String get caseFactHappenedOffline;
+
+  /// No description provided for @caseFactOfflineDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline date'**
+  String get caseFactOfflineDate;
+
+  /// No description provided for @caseFactContactAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact allowed'**
+  String get caseFactContactAllowed;
+
+  /// No description provided for @caseFactDepicted.
+  ///
+  /// In en, this message translates to:
+  /// **'Reporter is the depicted person'**
+  String get caseFactDepicted;
+
+  /// No description provided for @caseSectionEvidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Evidence'**
+  String get caseSectionEvidence;
+
+  /// No description provided for @caseNoEvidence.
+  ///
+  /// In en, this message translates to:
+  /// **'No evidence images.'**
+  String get caseNoEvidence;
+
+  /// No description provided for @caseEvidenceViewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Evidence of the report'**
+  String get caseEvidenceViewer;
+
+  /// No description provided for @caseSectionTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target as it was reported'**
+  String get caseSectionTarget;
+
+  /// No description provided for @caseFactTargetType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get caseFactTargetType;
+
+  /// No description provided for @caseFactTargetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get caseFactTargetTitle;
+
+  /// No description provided for @caseFactTargetOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get caseFactTargetOwner;
+
+  /// No description provided for @caseFactCaptured.
+  ///
+  /// In en, this message translates to:
+  /// **'Captured'**
+  String get caseFactCaptured;
+
+  /// No description provided for @caseTargetRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'The content has been removed. This is the snapshot taken when it was reported.'**
+  String get caseTargetRemoved;
+
+  /// No description provided for @caseNoSnapshot.
+  ///
+  /// In en, this message translates to:
+  /// **'No snapshot of the target was kept.'**
+  String get caseNoSnapshot;
+
+  /// No description provided for @caseSnapshotNoDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'The snapshot has no further details.'**
+  String get caseSnapshotNoDetails;
+
+  /// No description provided for @caseFactDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get caseFactDescription;
+
+  /// No description provided for @caseFactStartsAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts'**
+  String get caseFactStartsAt;
+
+  /// No description provided for @caseFactPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get caseFactPlace;
+
+  /// No description provided for @caseFactAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get caseFactAbout;
+
+  /// No description provided for @caseFactInvitationText.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation text'**
+  String get caseFactInvitationText;
+
+  /// No description provided for @caseFactSender.
+  ///
+  /// In en, this message translates to:
+  /// **'Sender'**
+  String get caseFactSender;
+
+  /// No description provided for @caseFactEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get caseFactEvent;
+
+  /// No description provided for @caseFactMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported message'**
+  String get caseFactMessage;
+
+  /// No description provided for @caseSnapshotHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Change history'**
+  String get caseSnapshotHistory;
+
+  /// No description provided for @caseSnapshotMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages around it'**
+  String get caseSnapshotMessages;
+
+  /// No description provided for @caseSnapshotMessageReported.
+  ///
+  /// In en, this message translates to:
+  /// **'reported'**
+  String get caseSnapshotMessageReported;
+
+  /// No description provided for @caseSnapshotMessageLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{sender}: {text}'**
+  String caseSnapshotMessageLine(String sender, String text);
+
+  /// No description provided for @caseSnapshotPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos in the snapshot'**
+  String get caseSnapshotPhotos;
+
+  /// No description provided for @caseSnapshotViewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Snapshot photos'**
+  String get caseSnapshotViewer;
+
+  /// No description provided for @caseOpenProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the owner\'s profile'**
+  String get caseOpenProfile;
+
+  /// No description provided for @caseOpenEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the event card'**
+  String get caseOpenEvent;
+
+  /// No description provided for @caseSectionReporterCases.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier cases of the reporter'**
+  String get caseSectionReporterCases;
+
+  /// No description provided for @caseSectionOwnerCases.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier cases about the target\'s owner'**
+  String get caseSectionOwnerCases;
+
+  /// No description provided for @caseHistoryFiled.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports filed'**
+  String get caseHistoryFiled;
+
+  /// No description provided for @caseHistoryBadFaith.
+  ///
+  /// In en, this message translates to:
+  /// **'Filed in bad faith'**
+  String get caseHistoryBadFaith;
+
+  /// No description provided for @caseHistoryAgainst.
+  ///
+  /// In en, this message translates to:
+  /// **'Cases against'**
+  String get caseHistoryAgainst;
+
+  /// No description provided for @caseHistoryActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions in the last 12 months'**
+  String get caseHistoryActions;
+
+  /// No description provided for @caseListColumnReporter.
+  ///
+  /// In en, this message translates to:
+  /// **'Reporter'**
+  String get caseListColumnReporter;
+
+  /// No description provided for @caseListEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No other cases'**
+  String get caseListEmptyTitle;
+
+  /// No description provided for @caseListEmptyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing earlier is on record.'**
+  String get caseListEmptyDescription;
+
+  /// No description provided for @caseListErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The list did not load'**
+  String get caseListErrorTitle;
+
+  /// No description provided for @caseListErrorDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again in a moment.'**
+  String get caseListErrorDescription;
+
+  /// No description provided for @caseListTableLabelReporter.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier cases of the reporter'**
+  String get caseListTableLabelReporter;
+
+  /// No description provided for @caseListTableLabelOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier cases about the target\'s owner'**
+  String get caseListTableLabelOwner;
+
+  /// No description provided for @caseSectionActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier actions'**
+  String get caseSectionActions;
+
+  /// No description provided for @caseNoActions.
+  ///
+  /// In en, this message translates to:
+  /// **'No actions on this case yet.'**
+  String get caseNoActions;
+
+  /// No description provided for @caseActionsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions on the case'**
+  String get caseActionsLabel;
+
+  /// No description provided for @caseActionInterim.
+  ///
+  /// In en, this message translates to:
+  /// **'interim'**
+  String get caseActionInterim;
+
+  /// No description provided for @caseActionLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{type} ({status})'**
+  String caseActionLine(String type, String status);
+
+  /// No description provided for @caseActionLineInterim.
+  ///
+  /// In en, this message translates to:
+  /// **'{type}, interim ({status})'**
+  String caseActionLineInterim(String type, String status);
+
+  /// No description provided for @caseActionDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{rule}: {reason}'**
+  String caseActionDetail(String rule, String reason);
+
+  /// No description provided for @caseActionApproveEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Event approved'**
+  String get caseActionApproveEvent;
+
+  /// No description provided for @caseActionDeclineEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Event declined'**
+  String get caseActionDeclineEvent;
+
+  /// No description provided for @caseActionHideContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Content hidden'**
+  String get caseActionHideContent;
+
+  /// No description provided for @caseActionRemoveContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Content removed'**
+  String get caseActionRemoveContent;
+
+  /// No description provided for @caseActionHideProfilePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile photo hidden'**
+  String get caseActionHideProfilePhoto;
+
+  /// No description provided for @caseActionUnpublishEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Event unpublished'**
+  String get caseActionUnpublishEvent;
+
+  /// No description provided for @caseActionCancelEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Event cancelled'**
+  String get caseActionCancelEvent;
+
+  /// No description provided for @caseActionWarn.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning'**
+  String get caseActionWarn;
+
+  /// No description provided for @caseActionRestrict.
+  ///
+  /// In en, this message translates to:
+  /// **'Restriction'**
+  String get caseActionRestrict;
+
+  /// No description provided for @caseActionSuspend.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspension'**
+  String get caseActionSuspend;
+
+  /// No description provided for @caseActionBan.
+  ///
+  /// In en, this message translates to:
+  /// **'Ban'**
+  String get caseActionBan;
+
+  /// No description provided for @caseActionRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored'**
+  String get caseActionRestore;
+
+  /// No description provided for @caseActionLiftAutomatedDecision.
+  ///
+  /// In en, this message translates to:
+  /// **'Automated decision lifted'**
+  String get caseActionLiftAutomatedDecision;
+
+  /// No description provided for @caseActionStatusScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'scheduled'**
+  String get caseActionStatusScheduled;
+
+  /// No description provided for @caseActionStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'active'**
+  String get caseActionStatusActive;
+
+  /// No description provided for @caseActionStatusEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'ended'**
+  String get caseActionStatusEnded;
+
+  /// No description provided for @caseActionStatusReverted.
+  ///
+  /// In en, this message translates to:
+  /// **'reverted'**
+  String get caseActionStatusReverted;
+
+  /// No description provided for @caseSectionReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply to the reporter'**
+  String get caseSectionReply;
+
+  /// No description provided for @caseNoReply.
+  ///
+  /// In en, this message translates to:
+  /// **'No reply has been sent yet.'**
+  String get caseNoReply;
+
+  /// No description provided for @caseReplySent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent {time} by {name}'**
+  String caseReplySent(String time, String name);
+
+  /// No description provided for @caseReplyAppealUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Can be appealed until {time}'**
+  String caseReplyAppealUntil(String time);
+
+  /// No description provided for @caseSectionTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Timeline'**
+  String get caseSectionTimeline;
+
+  /// No description provided for @caseTimelineLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Case timeline'**
+  String get caseTimelineLabel;
+
+  /// No description provided for @caseNoTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'No steps yet.'**
+  String get caseNoTimeline;
+
+  /// No description provided for @caseTimelineSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get caseTimelineSystem;
+
+  /// No description provided for @caseGroupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Case group'**
+  String get caseGroupTitle;
+
+  /// No description provided for @caseFileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation file'**
+  String get caseFileTitle;
+
+  /// No description provided for @caseGroupTableLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cases of the group'**
+  String get caseGroupTableLabel;
+
+  /// No description provided for @caseGroupNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Every reporter of this group gets a reply.'**
+  String get caseGroupNote;
+
+  /// No description provided for @caseGroupEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No cases in this group'**
+  String get caseGroupEmptyTitle;
+
+  /// No description provided for @caseGroupEmptyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The group has no member cases.'**
+  String get caseGroupEmptyDescription;
+
+  /// No description provided for @caseGroupPagination.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {pages}'**
+  String caseGroupPagination(int page, int pages);
 }
 
 class _AdminModerationLocalizationsDelegate

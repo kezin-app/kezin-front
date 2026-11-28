@@ -1,0 +1,187 @@
+import 'package:admin_app/src/common/config/router/admin_app_navigation_paths.dart';
+import 'package:admin_auth/admin_auth.dart';
+import 'package:admin_moderation/admin_moderation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared/admin_navigation.dart';
+import 'package:shared/ui_desktop.dart';
+
+import '../../../../../../modules/design_system/test/support/package_assets.dart';
+import '../../../support/shell_harness.dart';
+
+/// The seeded fake answers after a short delay.
+Future<void> _wait(WidgetTester tester) async {
+  await tester.pump(const Duration(seconds: 1));
+  await ShellHarness.settle(tester);
+}
+
+void main() {
+  usePackageAssets();
+
+  late ShellHarness harness;
+
+  setUp(() async => harness = await ShellHarness.create());
+  tearDown(() => harness.dispose());
+
+  Future<void> openQueue(WidgetTester tester, StaffRole role) async {
+    await harness.pump(
+      tester,
+      initialPath: AdminAppNavigationPaths.section(AdminSection.moderation),
+      size: const Size(1280, 2400),
+    );
+    await harness.signIn(tester, role);
+    await _wait(tester);
+  }
+
+  testWidgets('a queue row opens its case and Back returns to the queue', (
+    tester,
+  ) async {
+    await openQueue(tester, StaffRole.moderator);
+
+    await tester.tap(find.text('C-2026-0412'));
+    await _wait(tester);
+
+    expect(find.text('Case C-2026-0412'), findsOneWidget);
+    expect(find.text('Target as it was reported'), findsOneWidget);
+    expect(find.text('Sunset yoga'), findsWidgets);
+    expect(find.byType(KezinQueueTable), findsNothing);
+
+    await tester.tap(find.text('Back to the queue'));
+    await _wait(tester);
+
+    expect(find.byType(KezinQueueTable), findsOneWidget);
+    expect(find.text('Case C-2026-0412'), findsNothing);
+  });
+
+  testWidgets('a case opens from its address with the overdue marker', (
+    tester,
+  ) async {
+    await harness.pump(
+      tester,
+      initialPath: AdminModerationPaths.caseOf('case-C-2026-0412'),
+    );
+    await harness.signIn(tester, StaffRole.admin);
+    await _wait(tester);
+
+    expect(find.text('Case C-2026-0412'), findsOneWidget);
+    expect(find.text('Overdue'), findsOneWidget);
+    expect(find.text('Assign to me'), findsOneWidget);
+  });
+
+  testWidgets('a case group row opens the list of its member cases', (
+    tester,
+  ) async {
+    await openQueue(tester, StaffRole.moderator);
+
+    await tester.tap(find.text('Rooftop picnic'));
+    await _wait(tester);
+
+    expect(find.text('Case group'), findsOneWidget);
+    expect(find.text('C-2026-0460'), findsOneWidget);
+    expect(find.text('C-2026-0463'), findsOneWidget);
+    expect(
+      find.text('Every reporter of this group gets a reply.'),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.text('C-2026-0461'));
+    await _wait(tester);
+
+    expect(find.text('Case C-2026-0461'), findsOneWidget);
+    expect(find.text('Case group'), findsWidgets);
+  });
+
+  testWidgets('an invitation file row opens its member cases', (tester) async {
+    await openQueue(tester, StaffRole.admin);
+
+    await tester.tap(find.text('Invitations of Marat'));
+    await _wait(tester);
+
+    expect(find.text('Invitation file'), findsOneWidget);
+    expect(find.text('C-2026-0470'), findsOneWidget);
+    expect(find.text('C-2026-0476'), findsOneWidget);
+  });
+
+  testWidgets('an earlier case of a party opens in the same screen', (
+    tester,
+  ) async {
+    await harness.pump(
+      tester,
+      initialPath: AdminModerationPaths.caseOf('case-C-2026-0431'),
+      size: const Size(1280, 3200),
+    );
+    await harness.signIn(tester, StaffRole.moderator);
+    await _wait(tester);
+    expect(find.text('Case C-2026-0431'), findsOneWidget);
+    expect(find.text('Earlier cases of the reporter'), findsOneWidget);
+
+    // The first earlier case listed for the reporter, never the case itself.
+    final table = tester.widget<KezinCaseListTable>(
+      find.byType(KezinCaseListTable).first,
+    );
+    expect(table.rows, isNotEmpty);
+    final next = table.rows.first.caseNumberLabel;
+    expect(next, isNot('C-2026-0431'));
+
+    await tester.tap(find.text(next).first);
+    await _wait(tester);
+
+    expect(find.text('Case $next'), findsOneWidget);
+  });
+
+  testWidgets('assigning to me shows the assignee and Unassign', (
+    tester,
+  ) async {
+    await harness.pump(
+      tester,
+      initialPath: AdminModerationPaths.caseOf('case-C-2026-0412'),
+    );
+    await harness.signIn(tester, StaffRole.moderator);
+    await _wait(tester);
+    expect(find.text('Unassign'), findsNothing);
+
+    await tester.tap(find.text('Assign to me'));
+    await _wait(tester);
+
+    expect(find.text('Unassign'), findsOneWidget);
+    expect(find.text('Assigned to Moderator.'), findsOneWidget);
+  });
+
+  for (final role in [StaffRole.moderator, StaffRole.admin]) {
+    testWidgets('${role.name} sees the assignment controls', (tester) async {
+      await harness.pump(
+        tester,
+        initialPath: AdminModerationPaths.caseOf('case-C-2026-0431'),
+      );
+      await harness.signIn(tester, role);
+      await _wait(tester);
+
+      expect(find.text('Assign to me'), findsOneWidget);
+      expect(find.text('Unassign'), findsOneWidget);
+    });
+  }
+
+  testWidgets('support opens a case read-only', (tester) async {
+    await harness.pump(
+      tester,
+      initialPath: AdminModerationPaths.caseOf('case-C-2026-0431'),
+    );
+    await harness.signIn(tester, StaffRole.support);
+    await _wait(tester);
+
+    expect(find.text('Case C-2026-0431'), findsOneWidget);
+    expect(find.text('Assign to me'), findsNothing);
+    expect(find.text('Unassign'), findsNothing);
+  });
+
+  testWidgets('a case that does not exist says so', (tester) async {
+    await harness.pump(
+      tester,
+      initialPath: AdminModerationPaths.caseOf('nope'),
+    );
+    await harness.signIn(tester, StaffRole.moderator);
+    await _wait(tester);
+
+    expect(find.text('Case not found'), findsOneWidget);
+  });
+}

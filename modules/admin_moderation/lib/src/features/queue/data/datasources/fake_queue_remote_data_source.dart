@@ -1,5 +1,7 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_admin_api_error.dart';
+import 'package:admin_moderation/src/common/data/fakes/fake_case_assignments.dart';
+import 'package:admin_moderation/src/common/data/fakes/fake_report_seed.dart';
 import 'package:admin_moderation/src/features/queue/data/datasources/queue_remote_data_source.dart';
 import 'package:admin_moderation/src/features/queue/data/models/queue_remote_request.dart';
 import 'package:flutter/foundation.dart';
@@ -19,37 +21,25 @@ import 'package:injectable/injectable.dart';
 /// 20 more reports so the queue has two pages. Every staff role is let in.
 @Singleton(as: QueueRemoteDataSource)
 class FakeQueueRemoteDataSource implements QueueRemoteDataSource {
-  FakeQueueRemoteDataSource()
-    : this.withClock(DateTime.now, delay: const Duration(milliseconds: 300));
+  FakeQueueRemoteDataSource(FakeCaseAssignments assignments)
+    : this.withClock(
+        DateTime.now,
+        delay: const Duration(milliseconds: 300),
+        assignments: assignments,
+      );
 
   @visibleForTesting
   FakeQueueRemoteDataSource.withClock(
     this._now, {
     this.delay = Duration.zero,
-  });
+    FakeCaseAssignments? assignments,
+  }) : _assignments = assignments ?? FakeCaseAssignments();
 
   final DateTime Function() _now;
   final Duration delay;
+  final FakeCaseAssignments _assignments;
 
   static const _path = '/v1/admin/reports/queue';
-  static const _alertShare = 0.8;
-  static const _legalDays = 20;
-
-  /// The staff the seed assigns items to; the ids are the ones of the fake
-  /// sign-in accounts, so "assigned to me" finds items for them.
-  static const moderatorId = 'fake-staff-moderator';
-  static const adminId = 'fake-staff-admin';
-  static const _moderator = AdminReportStaffRef(
-    userId: moderatorId,
-    displayName: 'Moderator',
-    role: StaffRole.moderator,
-  );
-  static const _admin = AdminReportStaffRef(
-    userId: adminId,
-    displayName: 'Admin',
-    role: StaffRole.admin,
-  );
-
   @override
   Future<AdminReportQueueItemPageResponse> listQueue(
     QueueRemoteRequest request,
@@ -65,8 +55,11 @@ class FakeQueueRemoteDataSource implements QueueRemoteDataSource {
       );
     }
     final now = _now().toUtc();
-    final items = _seed(now).where((item) => _matches(item, request)).toList()
-      ..sort((a, b) => _compare(a, b, request));
+    final items =
+        [
+            for (final item in FakeReportSeed.seed(now)) _assigned(item),
+          ].where((item) => _matches(item, request)).toList()
+          ..sort((a, b) => _compare(a, b, request));
 
     final limit = request.limit < 1 ? 20 : request.limit;
     final totalPages = items.isEmpty ? 1 : (items.length / limit).ceil();
@@ -83,6 +76,27 @@ class FakeQueueRemoteDataSource implements QueueRemoteDataSource {
         hasNext: page < totalPages,
         hasPrevious: page > 1,
       ),
+    );
+  }
+
+  /// The seeded item with the assignee staff gave it since the app started.
+  AdminReportQueueItem _assigned(AdminReportQueueItem item) {
+    final id = item.caseId ?? item.caseGroupId;
+    if (id == null || !_assignments.isChanged(id)) return item;
+    return AdminReportQueueItem(
+      itemKind: item.itemKind,
+      caseId: item.caseId,
+      caseGroupId: item.caseGroupId,
+      caseNumber: item.caseNumber,
+      caseKind: item.caseKind,
+      title: item.title,
+      targetType: item.targetType,
+      category: item.category,
+      severity: item.severity,
+      status: item.status,
+      reportsCount: item.reportsCount,
+      deadlines: item.deadlines,
+      assignee: _assignments.assigneeOf(id),
     );
   }
 
@@ -137,227 +151,4 @@ class FakeQueueRemoteDataSource implements QueueRemoteDataSource {
 
   static int _severityRank(AdminReportQueueItem item) =>
       item.severity?.index ?? AdminReportSeverity.values.length;
-
-  /// `due` plus the 80 % marker and the overdue flag, as the server sets
-  /// them from the clock.
-  static AdminReportDeadlines _deadlines(
-    DateTime now, {
-    required DateTime createdAt,
-    required DateTime legalDueAt,
-    DateTime? targetDueAt,
-    DateTime? triageDueAt,
-  }) {
-    final total = legalDueAt.difference(createdAt);
-    final alertAt = createdAt.add(
-      Duration(microseconds: (total.inMicroseconds * _alertShare).round()),
-    );
-    final overdue = now.isAfter(legalDueAt);
-    return AdminReportDeadlines(
-      createdAt: createdAt,
-      legalDueAt: legalDueAt,
-      targetDueAt: targetDueAt,
-      triageDueAt: triageDueAt,
-      deadlineAlertedAt: now.isAfter(alertAt) ? alertAt : null,
-      overdueAt: overdue ? legalDueAt : null,
-      isOverdue: overdue,
-    );
-  }
-
-  /// [days] working days after [from] (Monday to Friday; the official
-  /// holiday calendar is the server's business).
-  static DateTime addWorkingDays(DateTime from, int days) {
-    var date = from;
-    var left = days;
-    while (left > 0) {
-      date = date.add(const Duration(days: 1));
-      if (date.weekday != DateTime.saturday &&
-          date.weekday != DateTime.sunday) {
-        left--;
-      }
-    }
-    return date;
-  }
-
-  static AdminReportQueueItem _case(
-    DateTime now, {
-    required String number,
-    required AdminReportCaseKind kind,
-    required String title,
-    required AdminReportTargetType target,
-    required Duration age,
-    String? category,
-    AdminReportSeverity? severity,
-    AdminReportCaseStatus status = AdminReportCaseStatus.received,
-    AdminReportStaffRef? assignee,
-    DateTime? legalDueAt,
-    Duration? targetIn,
-    Duration? triageIn,
-  }) {
-    final createdAt = now.subtract(age);
-    return AdminReportQueueItem(
-      itemKind: AdminReportQueueItemKind.case2,
-      caseId: 'case-$number',
-      caseGroupId: null,
-      caseNumber: number,
-      caseKind: kind,
-      title: title,
-      targetType: target,
-      category: category == null ? null : AdminReportCategoryCode(category),
-      severity: severity,
-      status: status,
-      reportsCount: 1,
-      deadlines: _deadlines(
-        now,
-        createdAt: createdAt,
-        legalDueAt:
-            legalDueAt ?? createdAt.add(const Duration(days: _legalDays)),
-        targetDueAt: targetIn == null ? null : createdAt.add(targetIn),
-        triageDueAt: triageIn == null ? null : createdAt.add(triageIn),
-      ),
-      assignee: assignee,
-    );
-  }
-
-  static List<AdminReportQueueItem> _seed(DateTime now) {
-    // The latest Friday 10:00 UTC: an objection created then is due the
-    // following Wednesday (3 working days, AC2).
-    var friday = DateTime.utc(now.year, now.month, now.day, 10);
-    while (friday.weekday != DateTime.friday || friday.isAfter(now)) {
-      friday = friday.subtract(const Duration(days: 1));
-    }
-    const day = Duration(days: 1);
-    final groupCreated = now.subtract(const Duration(days: 9));
-    final fileCreated = now.subtract(const Duration(days: 4));
-    return [
-      _case(
-        now,
-        number: 'C-2026-0412',
-        kind: AdminReportCaseKind.report,
-        title: 'Sunset yoga',
-        target: AdminReportTargetType.event,
-        age: const Duration(days: 23),
-        category: 'r1',
-        severity: AdminReportSeverity.s1,
-        triageIn: const Duration(hours: 4),
-      ),
-      _case(
-        now,
-        number: 'C-2026-0431',
-        kind: AdminReportCaseKind.report,
-        title: 'Aigerim',
-        target: AdminReportTargetType.user,
-        age: const Duration(days: 17),
-        category: 'r6',
-        severity: AdminReportSeverity.s2,
-        status: AdminReportCaseStatus.triaged,
-        assignee: _moderator,
-        targetIn: const Duration(days: 5),
-      ),
-      _case(
-        now,
-        number: 'C-2026-0440',
-        kind: AdminReportCaseKind.guestComplaint,
-        title: 'Platform',
-        target: AdminReportTargetType.platform,
-        age: Duration.zero,
-        category: 'r16',
-      ),
-      AdminReportQueueItem(
-        itemKind: AdminReportQueueItemKind.case2,
-        caseId: 'case-C-2026-0441',
-        caseGroupId: null,
-        caseNumber: 'C-2026-0441',
-        caseKind: AdminReportCaseKind.appeal,
-        title: 'Objection to an automated decision',
-        targetType: AdminReportTargetType.user,
-        category: const AdminReportCategoryCode('r15'),
-        severity: AdminReportSeverity.s3,
-        status: AdminReportCaseStatus.appealed,
-        reportsCount: 1,
-        deadlines: _deadlines(
-          now,
-          createdAt: friday,
-          legalDueAt: addWorkingDays(friday, 3),
-          targetDueAt: addWorkingDays(friday, 2),
-        ),
-        assignee: _admin,
-      ),
-      _case(
-        now,
-        number: 'C-2026-0445',
-        kind: AdminReportCaseKind.eventReview,
-        title: 'Board games night',
-        target: AdminReportTargetType.event,
-        age: const Duration(hours: 20),
-        legalDueAt: now.subtract(const Duration(hours: 20)).add(day),
-        targetIn: const Duration(hours: 2),
-        assignee: _moderator,
-      ),
-      _case(
-        now,
-        number: 'C-2026-0450',
-        kind: AdminReportCaseKind.staffReport,
-        title: 'Dias',
-        target: AdminReportTargetType.avatar,
-        age: const Duration(days: 2),
-        category: 'r13',
-        severity: AdminReportSeverity.s2,
-        assignee: _admin,
-      ),
-      AdminReportQueueItem(
-        itemKind: AdminReportQueueItemKind.caseGroup,
-        caseId: null,
-        caseGroupId: 'group-1',
-        caseNumber: null,
-        caseKind: AdminReportCaseKind.report,
-        title: 'Rooftop picnic',
-        targetType: AdminReportTargetType.event,
-        category: const AdminReportCategoryCode('r5'),
-        severity: AdminReportSeverity.s2,
-        status: AdminReportCaseStatus.triaged,
-        reportsCount: 4,
-        deadlines: _deadlines(
-          now,
-          createdAt: groupCreated,
-          legalDueAt: groupCreated.add(const Duration(days: _legalDays)),
-          targetDueAt: groupCreated.add(const Duration(days: 5)),
-        ),
-        assignee: _moderator,
-      ),
-      AdminReportQueueItem(
-        itemKind: AdminReportQueueItemKind.invitationFile,
-        caseId: null,
-        caseGroupId: 'file-1',
-        caseNumber: null,
-        caseKind: AdminReportCaseKind.report,
-        title: 'Invitations of Marat',
-        targetType: AdminReportTargetType.invitation,
-        category: const AdminReportCategoryCode('r11'),
-        severity: AdminReportSeverity.s3,
-        status: AdminReportCaseStatus.received,
-        reportsCount: 7,
-        deadlines: _deadlines(
-          now,
-          createdAt: fileCreated,
-          legalDueAt: fileCreated.add(const Duration(days: _legalDays)),
-        ),
-        assignee: null,
-      ),
-      for (var i = 0; i < 20; i++)
-        _case(
-          now,
-          number: 'C-2026-${500 + i}',
-          kind: AdminReportCaseKind.report,
-          title: 'Meetup ${i + 1}',
-          target: AdminReportTargetType.event,
-          age: Duration(days: i % 14, hours: i),
-          category: 'r${i % 17 + 1}',
-          severity: AdminReportSeverity.values[i % 4],
-          status: i.isEven
-              ? AdminReportCaseStatus.received
-              : AdminReportCaseStatus.triaged,
-          assignee: i % 3 == 0 ? _moderator : null,
-        ),
-    ];
-  }
 }

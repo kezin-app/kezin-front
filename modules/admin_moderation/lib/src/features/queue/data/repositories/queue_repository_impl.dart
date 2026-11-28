@@ -1,14 +1,14 @@
 import 'package:admin_api/admin_api.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_case_kind.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_case_status.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_severity.dart';
 import 'package:admin_moderation/src/features/queue/data/datasources/queue_remote_data_source.dart';
 import 'package:admin_moderation/src/features/queue/data/mappers/queue_item_mapper.dart';
 import 'package:admin_moderation/src/features/queue/data/models/queue_remote_request.dart';
 import 'package:admin_moderation/src/features/queue/domain/entities/queue_assignee_filter.dart';
-import 'package:admin_moderation/src/features/queue/domain/entities/queue_case_kind.dart';
-import 'package:admin_moderation/src/features/queue/domain/entities/queue_case_status.dart';
 import 'package:admin_moderation/src/features/queue/domain/entities/queue_filter.dart';
 import 'package:admin_moderation/src/features/queue/domain/entities/queue_item_kind.dart';
 import 'package:admin_moderation/src/features/queue/domain/entities/queue_page.dart';
-import 'package:admin_moderation/src/features/queue/domain/entities/queue_severity.dart';
 import 'package:admin_moderation/src/features/queue/domain/repositories/queue_repository.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
@@ -49,29 +49,29 @@ class QueueRepositoryImpl implements QueueRepository {
             null => null,
           },
           caseKind: switch (filter.caseKind) {
-            QueueCaseKind.report => [AdminReportCaseKind.report],
-            QueueCaseKind.appeal => [AdminReportCaseKind.appeal],
-            QueueCaseKind.guestComplaint => [
+            ReportCaseKind.report => [AdminReportCaseKind.report],
+            ReportCaseKind.appeal => [AdminReportCaseKind.appeal],
+            ReportCaseKind.guestComplaint => [
               AdminReportCaseKind.guestComplaint,
             ],
-            QueueCaseKind.eventReview => [AdminReportCaseKind.eventReview],
-            QueueCaseKind.staffReport => [AdminReportCaseKind.staffReport],
+            ReportCaseKind.eventReview => [AdminReportCaseKind.eventReview],
+            ReportCaseKind.staffReport => [AdminReportCaseKind.staffReport],
             null => null,
           },
           severity: switch (filter.severity) {
-            QueueSeverity.s1 => [AdminReportSeverity.s1],
-            QueueSeverity.s2 => [AdminReportSeverity.s2],
-            QueueSeverity.s3 => [AdminReportSeverity.s3],
-            QueueSeverity.s4 => [AdminReportSeverity.s4],
+            ReportSeverity.s1 => [AdminReportSeverity.s1],
+            ReportSeverity.s2 => [AdminReportSeverity.s2],
+            ReportSeverity.s3 => [AdminReportSeverity.s3],
+            ReportSeverity.s4 => [AdminReportSeverity.s4],
             null => null,
           },
           status: switch (filter.status) {
-            QueueCaseStatus.received => [AdminReportCaseStatus.received],
-            QueueCaseStatus.triaged => [AdminReportCaseStatus.triaged],
-            QueueCaseStatus.decided => [AdminReportCaseStatus.decided],
-            QueueCaseStatus.answered => [AdminReportCaseStatus.answered],
-            QueueCaseStatus.appealed => [AdminReportCaseStatus.appealed],
-            QueueCaseStatus.closed => [AdminReportCaseStatus.closed],
+            ReportCaseStatus.received => [AdminReportCaseStatus.received],
+            ReportCaseStatus.triaged => [AdminReportCaseStatus.triaged],
+            ReportCaseStatus.decided => [AdminReportCaseStatus.decided],
+            ReportCaseStatus.answered => [AdminReportCaseStatus.answered],
+            ReportCaseStatus.appealed => [AdminReportCaseStatus.appealed],
+            ReportCaseStatus.closed => [AdminReportCaseStatus.closed],
             null => null,
           },
           assigneeStaffId: filter.assignee == QueueAssigneeFilter.me

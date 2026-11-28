@@ -1,4 +1,5 @@
 import 'package:admin_api/admin_api.dart';
+import 'package:admin_moderation/src/common/data/fakes/fake_report_seed.dart';
 import 'package:admin_moderation/src/features/queue/data/datasources/fake_queue_remote_data_source.dart';
 import 'package:admin_moderation/src/features/queue/data/models/queue_remote_request.dart';
 import 'package:dio/dio.dart';
@@ -111,14 +112,14 @@ void main() {
 
   test('an objection created on a Friday is due the following Wednesday', () {
     expect(
-      FakeQueueRemoteDataSource.addWorkingDays(
+      FakeReportSeed.addWorkingDays(
         DateTime.utc(2026, 11, 27),
         3,
       ).weekday,
       DateTime.wednesday,
     );
     expect(
-      FakeQueueRemoteDataSource.addWorkingDays(DateTime.utc(2026, 11, 27), 3),
+      FakeReportSeed.addWorkingDays(DateTime.utc(2026, 11, 27), 3),
       DateTime.utc(2026, 12, 2),
     );
   });
@@ -174,12 +175,12 @@ void main() {
     expect(s1.items.every((i) => i.severity == AdminReportSeverity.s1), isTrue);
 
     final mine = await fake.listQueue(
-      _request(assignee: FakeQueueRemoteDataSource.moderatorId),
+      _request(assignee: FakeReportSeed.moderatorId),
     );
     expect(mine.items, isNotEmpty);
     expect(
       mine.items.every(
-        (i) => i.assignee?.userId == FakeQueueRemoteDataSource.moderatorId,
+        (i) => i.assignee?.userId == FakeReportSeed.moderatorId,
       ),
       isTrue,
     );

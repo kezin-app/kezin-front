@@ -1,5 +1,5 @@
 /// What a case is about (`AdminReportTargetType`).
-enum QueueTargetType {
+enum ReportTargetType {
   event,
   user,
   avatar,

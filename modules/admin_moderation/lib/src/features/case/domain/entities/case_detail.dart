@@ -1,0 +1,320 @@
+import 'package:admin_moderation/src/common/domain/entities/report_case_kind.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_case_status.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_deadlines.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_severity.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_staff_ref.dart';
+import 'package:admin_moderation/src/features/case/domain/entities/case_enums.dart';
+import 'package:admin_moderation/src/features/case/domain/entities/case_person.dart';
+import 'package:admin_moderation/src/features/case/domain/entities/case_target.dart';
+import 'package:equatable/equatable.dart';
+
+/// The report category with the server's localized name.
+final class CaseCategory extends Equatable {
+  const CaseCategory({required this.code, required this.name});
+
+  /// `r1` to `r17`.
+  final String code;
+  final String name;
+
+  @override
+  List<Object?> get props => [code, name];
+}
+
+/// The advisory severity of the repetition rule (BRQ-13 R5).
+final class CaseSeverityGuidance extends Equatable {
+  const CaseSeverityGuidance({
+    required this.sameLevelActionsLast12Months,
+    this.defaultSeverity,
+    this.suggestedSeverity,
+  });
+
+  final ReportSeverity? defaultSeverity;
+  final int sameLevelActionsLast12Months;
+  final ReportSeverity? suggestedSeverity;
+
+  @override
+  List<Object?> get props => [
+    defaultSeverity,
+    sameLevelActionsLast12Months,
+    suggestedSeverity,
+  ];
+}
+
+/// A status the case entered, with who moved it (null: the system).
+final class CaseTimelineStep extends Equatable {
+  const CaseTimelineStep({
+    required this.status,
+    required this.occurredAt,
+    this.actor,
+  });
+
+  final ReportCaseStatus status;
+  final DateTime occurredAt;
+  final ReportStaffRef? actor;
+
+  @override
+  List<Object?> get props => [status, occurredAt, actor];
+}
+
+/// The reply sent to the reporter (`AdminReportReply`).
+final class CaseReply extends Equatable {
+  const CaseReply({
+    required this.text,
+    required this.repliedAt,
+    required this.repliedBy,
+    this.appealUntil,
+  });
+
+  final String text;
+  final DateTime repliedAt;
+  final ReportStaffRef repliedBy;
+  final DateTime? appealUntil;
+
+  @override
+  List<Object?> get props => [text, repliedAt, repliedBy, appealUntil];
+}
+
+/// The case group the case belongs to (`AdminReportGroupSummary`).
+final class CaseGroupSummary extends Equatable {
+  const CaseGroupSummary({
+    required this.groupId,
+    required this.kind,
+    required this.status,
+    required this.memberCount,
+  });
+
+  final String groupId;
+  final CaseGroupKind kind;
+  final CaseGroupStatus status;
+  final int memberCount;
+
+  @override
+  List<Object?> get props => [groupId, kind, status, memberCount];
+}
+
+/// An earlier moderation action on the case: an immutable record, with no
+/// edit or delete (BRQ-13 R6).
+final class CaseAction extends Equatable {
+  const CaseAction({
+    required this.id,
+    required this.type,
+    required this.status,
+    required this.isInterim,
+    required this.createdAt,
+    this.ruleCode,
+    this.reason,
+    this.severity,
+    this.actor,
+  });
+
+  final String id;
+  final CaseActionType type;
+  final CaseActionStatus status;
+  final bool isInterim;
+
+  /// `P1` to `P19` or `R1` to `R17`.
+  final String? ruleCode;
+  final String? reason;
+  final ReportSeverity? severity;
+
+  /// Null for a system action.
+  final ReportStaffRef? actor;
+  final DateTime createdAt;
+
+  @override
+  List<Object?> get props => [
+    id,
+    type,
+    status,
+    isInterim,
+    ruleCode,
+    reason,
+    severity,
+    actor,
+    createdAt,
+  ];
+}
+
+/// How often a party appears in cases (`AdminReportPartyHistory`).
+final class CasePartyHistory extends Equatable {
+  const CasePartyHistory({
+    required this.userId,
+    required this.reportsFiled,
+    required this.reportsFiledBadFaith,
+    required this.casesAgainst,
+    required this.actionsLast12Months,
+  });
+
+  final String userId;
+  final int reportsFiled;
+  final int reportsFiledBadFaith;
+  final int casesAgainst;
+  final int actionsLast12Months;
+
+  @override
+  List<Object?> get props => [
+    userId,
+    reportsFiled,
+    reportsFiledBadFaith,
+    casesAgainst,
+    actionsLast12Months,
+  ];
+}
+
+/// An opened case (`AdminReportCaseResponse`, BRQ-13 S1 step 3): the target
+/// as it was reported, the reporter's text and evidence, the deadlines as
+/// the server sent them (the client computes none), the timeline, earlier
+/// actions and the reply.
+final class CaseDetail extends Equatable {
+  const CaseDetail({
+    required this.caseId,
+    required this.caseNumber,
+    required this.kind,
+    required this.source,
+    required this.status,
+    required this.severityGuidance,
+    required this.happenedOffline,
+    required this.contactAllowed,
+    required this.isDepictedPerson,
+    required this.isBadFaith,
+    required this.target,
+    required this.evidence,
+    required this.deadlines,
+    required this.timeline,
+    required this.actions,
+    this.outcome,
+    this.category,
+    this.severity,
+    this.description,
+    this.offlineDate,
+    this.reporter,
+    this.reporterEmail,
+    this.reviewDueAt,
+    this.assignee,
+    this.group,
+    this.reply,
+    this.reporterHistory,
+    this.targetOwnerHistory,
+  });
+
+  final String caseId;
+  final String caseNumber;
+  final ReportCaseKind kind;
+  final CaseSource source;
+  final ReportCaseStatus status;
+  final CaseOutcome? outcome;
+  final CaseCategory? category;
+  final ReportSeverity? severity;
+  final CaseSeverityGuidance severityGuidance;
+
+  /// The reporter's text; null for a one-tap invitation report.
+  final String? description;
+  final bool happenedOffline;
+  final String? offlineDate;
+  final bool contactAllowed;
+  final bool isDepictedPerson;
+  final bool isBadFaith;
+  final CasePerson? reporter;
+
+  /// Guest complaints only.
+  final String? reporterEmail;
+  final CaseTarget target;
+  final List<CaseImage> evidence;
+  final ReportDeadlines deadlines;
+  final DateTime? reviewDueAt;
+  final ReportStaffRef? assignee;
+  final CaseGroupSummary? group;
+  final CaseReply? reply;
+  final List<CaseTimelineStep> timeline;
+  final List<CaseAction> actions;
+  final CasePartyHistory? reporterHistory;
+  final CasePartyHistory? targetOwnerHistory;
+
+  @override
+  List<Object?> get props => [
+    caseId,
+    caseNumber,
+    kind,
+    source,
+    status,
+    outcome,
+    category,
+    severity,
+    severityGuidance,
+    description,
+    happenedOffline,
+    offlineDate,
+    contactAllowed,
+    isDepictedPerson,
+    isBadFaith,
+    reporter,
+    reporterEmail,
+    target,
+    evidence,
+    deadlines,
+    reviewDueAt,
+    assignee,
+    group,
+    reply,
+    timeline,
+    actions,
+    reporterHistory,
+    targetOwnerHistory,
+  ];
+}
+
+/// A case as the screen needs it: the detail plus what the signed-in role
+/// may do with it and whom it can be assigned to.
+final class OpenedCase extends Equatable {
+  const OpenedCase({
+    required this.detail,
+    required this.canAssign,
+    this.assignableStaff = const [],
+  });
+
+  final CaseDetail detail;
+
+  /// False for Support (read-only, BRQ-13 4.2); the server stays the
+  /// authority.
+  final bool canAssign;
+
+  /// Staff the case can be assigned to besides the signed-in member.
+  final List<ReportStaffRef> assignableStaff;
+
+  OpenedCase withDetail(CaseDetail next) => OpenedCase(
+    detail: next,
+    canAssign: canAssign,
+    assignableStaff: assignableStaff,
+  );
+
+  @override
+  List<Object?> get props => [detail, canAssign, assignableStaff];
+}
+
+/// Whom a case is assigned to.
+sealed class CaseAssignee extends Equatable {
+  const CaseAssignee();
+
+  @override
+  List<Object?> get props => const [];
+}
+
+/// The signed-in staff member.
+final class CaseAssigneeMe extends CaseAssignee {
+  const CaseAssigneeMe();
+}
+
+/// Another staff member, by id.
+final class CaseAssigneeStaff extends CaseAssignee {
+  const CaseAssigneeStaff(this.userId);
+
+  final String userId;
+
+  @override
+  List<Object?> get props => [userId];
+}
+
+/// Nobody: the case is unassigned.
+final class CaseAssigneeNobody extends CaseAssignee {
+  const CaseAssigneeNobody();
+}
