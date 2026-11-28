@@ -24,17 +24,23 @@ void main() {
     expect(pubspecViolations(workspace), isEmpty);
   });
 
-  test('admin_auth, admin_users and admin_app may use admin_api', () {
-    final architecture = _architecture(workspace);
-    expect(_modulesAllowing(architecture, 'admin_api'), {
-      'admin_auth',
-      'admin_users',
-    });
-    expect(
-      _dependsOnAdminApi(File('${workspace.path}/apps/admin_app/pubspec.yaml')),
-      isTrue,
-    );
-  });
+  test(
+    'admin_auth, admin_moderation, admin_users and admin_app may use admin_api',
+    () {
+      final architecture = _architecture(workspace);
+      expect(_modulesAllowing(architecture, 'admin_api'), {
+        'admin_auth',
+        'admin_moderation',
+        'admin_users',
+      });
+      expect(
+        _dependsOnAdminApi(
+          File('${workspace.path}/apps/admin_app/pubspec.yaml'),
+        ),
+        isTrue,
+      );
+    },
+  );
 
   group('fixtures', () {
     late Directory fixture;

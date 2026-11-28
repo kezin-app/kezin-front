@@ -1,0 +1,153 @@
+{
+  "@@locale": "en",
+  "queueTitle": "Moderation queue",
+  "queueTableLabel": "Moderation queue",
+  "queueRefresh": "Refresh",
+  "queueFilters": "Filters",
+  "queueFiltersWithCount": "Filters ({count})",
+  "@queueFiltersWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "queueFiltersSubtitle": "Narrow the queue",
+  "queueFiltersReset": "Reset",
+  "queueFiltersApply": "Apply",
+  "queueFiltersClose": "Close filters",
+  "queueFilterAll": "All",
+  "queueFilterItemKind": "Item",
+  "queueFilterCaseKind": "Case kind",
+  "queueFilterSeverity": "Severity",
+  "queueFilterStatus": "Status",
+  "queueFilterAssignee": "Assignee",
+  "queueFilterAssigneeAnyone": "Anyone",
+  "queueFilterAssigneeMe": "Assigned to me",
+  "queueFilterAssigneeUnassigned": "Unassigned",
+  "queueFilterOverdueOnly": "Overdue only",
+  "queueColumnCase": "Case",
+  "queueColumnKind": "Kind",
+  "queueColumnTarget": "Target",
+  "queueColumnCategory": "Category",
+  "queueColumnSeverity": "Severity",
+  "queueColumnStatus": "Status",
+  "queueColumnReports": "Reports",
+  "queueColumnAssignee": "Assignee",
+  "queueColumnLegalDeadline": "Legal deadline",
+  "queueColumnTargetDeadline": "Target deadline",
+  "queueEmptyValue": "-",
+  "queueNoCaseNumber": "No case number",
+  "queueUnassigned": "Unassigned",
+  "queueNoCategory": "No category",
+  "queueNoSeverity": "Not set",
+  "queueItemCase": "Case",
+  "queueItemCaseGroup": "Case group",
+  "queueItemInvitationFile": "Invitation file",
+  "queueKindReport": "Report",
+  "queueKindAppeal": "Appeal",
+  "queueKindGuestComplaint": "Guest complaint",
+  "queueKindEventReview": "Event review",
+  "queueKindStaffReport": "Staff report",
+  "queueTargetEvent": "Event",
+  "queueTargetUser": "User",
+  "queueTargetAvatar": "Avatar",
+  "queueTargetCoverPhoto": "Cover photo",
+  "queueTargetMessage": "Message",
+  "queueTargetInvitation": "Invitation",
+  "queueTargetPlatform": "Platform",
+  "queueTargetPhoto": "Photo",
+  "queueStatusReceived": "Received",
+  "queueStatusTriaged": "Triaged",
+  "queueStatusDecided": "Decided",
+  "queueStatusAnswered": "Answered",
+  "queueStatusAppealed": "Appealed",
+  "queueStatusClosed": "Closed",
+  "queueDeadlineOverdue": "Overdue",
+  "queueDeadlineAlerted": "80 % of the time used",
+  "queueDueInDays": "{count, plural, one{in {count} day} other{in {count} days}}",
+  "@queueDueInDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "queueDueInHours": "{count, plural, one{in {count} hour} other{in {count} hours}}",
+  "@queueDueInHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "queueDueInMinutes": "{count, plural, one{in {count} minute} other{in {count} minutes}}",
+  "@queueDueInMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "queueOverdueDays": "{count, plural, one{{count} day overdue} other{{count} days overdue}}",
+  "@queueOverdueDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "queueOverdueHours": "{count, plural, one{{count} hour overdue} other{{count} hours overdue}}",
+  "@queueOverdueHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "queueOverdueMinutes": "{count, plural, one{{count} minute overdue} other{{count} minutes overdue}}",
+  "@queueOverdueMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "queueEmptyTitle": "The queue is empty",
+  "queueEmptyDescription": "No open cases match. New reports appear here.",
+  "queueEmptyFilteredDescription": "No items match these filters.",
+  "queueErrorTitle": "Could not load the queue",
+  "queueErrorDescription": "Something went wrong. Try again.",
+  "queueOfflineTitle": "No connection",
+  "queueOfflineDescription": "Check your internet connection and try again.",
+  "queueRetry": "Try again",
+  "queuePagination": "Page {page} of {pages}",
+  "@queuePagination": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "pages": {
+        "type": "int"
+      }
+    }
+  },
+  "queueOpenUnavailable": "Opening a case is not available yet.",
+  "queueCategoryR1": "R1 · Threat or dangerous behavior",
+  "queueCategoryR2": "R2 · Suspected minor",
+  "queueCategoryR3": "R3 · Sexual content or solicitation",
+  "queueCategoryR4": "R4 · Fraud, undisclosed money, phishing",
+  "queueCategoryR5": "R5 · Illegal content",
+  "queueCategoryR6": "R6 · Harassment or stalking",
+  "queueCategoryR7": "R7 · Discrimination",
+  "queueCategoryR8": "R8 · Restricted advertising",
+  "queueCategoryR9": "R9 · Organizer no-show or event differs from its card",
+  "queueCategoryR10": "R10 · Participant no-show pattern",
+  "queueCategoryR11": "R11 · Spam",
+  "queueCategoryR12": "R12 · Impersonation",
+  "queueCategoryR13": "R13 · My image without consent",
+  "queueCategoryR14": "R14 · Political assembly",
+  "queueCategoryR15": "R15 · Platform action",
+  "queueCategoryR16": "R16 · Other",
+  "queueCategoryR17": "R17 · Sexual-purpose or dating event"
+}

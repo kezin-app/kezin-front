@@ -1,0 +1,7 @@
+arb-dir: lib/l10n
+template-arb-file: admin_moderation_en.arb
+output-dir: lib/gen/l10n
+output-localization-file: admin_moderation_localizations.dart
+output-class: AdminModerationLocalizations
+nullable-getter: false
+header: "// ignore_for_file: deprecated_member_use"
