@@ -38,8 +38,8 @@ abstract final class KezinSize {
   /// container of the web.
   static const double referenceWidthWeb = 1280;
 
-  /// `Shared/TextField/*/Medium` control height.
-  static const double textFieldMedium = 56;
+  /// `Shared/TextField/*/Medium` control height: as `Button/Medium`.
+  static const double textFieldMedium = 48;
 
   /// `Shared/Chip/*` height.
   static const double chip = 32;
@@ -97,8 +97,8 @@ abstract final class KezinSize {
   /// radius ratio.
   static const double progressCircularStroke = 2.5;
 
-  /// `Shared/TextField/*/Compact` control height.
-  static const double textFieldCompact = 48;
+  /// `Shared/TextField/*/Compact` control height: as `Button/Small`.
+  static const double textFieldCompact = 40;
 
   /// `Shared/TextArea` control minimum height.
   static const double textAreaMin = 128;

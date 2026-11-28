@@ -83,6 +83,7 @@ class _KezinTextAreaState extends State<KezinTextArea>
       availability: availability,
       error: error != null,
       focused: focusNode.hasFocus,
+      multiline: true,
     );
     final message = error ?? widget.helperText;
     final maxLength = widget.maxLength;

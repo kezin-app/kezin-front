@@ -30,13 +30,13 @@ void main() {
   usePackageAssets();
 
   group('KezinSearchBar layout', () {
-    testWidgets('empty: fills the width, 56 high, padding 4 · 16, gap 12', (
+    testWidgets('empty: fills the width, 48 high, padding 4 · 16, gap 12', (
       tester,
     ) async {
       await pumpField(tester, const KezinSearchBar(placeholder: _placeholder));
       final bar = tester.getRect(_control);
       expect(bar.width, 440);
-      expect(bar.height, 56);
+      expect(bar.height, 48);
       final icon = tester.getRect(find.byType(KezinIcon));
       expect(icon.size, const Size.square(20));
       expect(icon.left - bar.left, 16);

@@ -291,7 +291,7 @@ void main() {
           .onPressed,
       isNull,
     );
-    expect(find.byType(KezinProgress), findsOneWidget);
+    expect(find.byType(KezinProgress), findsNothing);
     expect(
       tester
           .widget<KezinButton>(find.widgetWithText(KezinButton, 'Get code'))

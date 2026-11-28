@@ -13,6 +13,7 @@ import 'package:client_auth/src/features/auth/presentation/blocs/auth_provider/a
 import 'package:client_auth/src/features/auth/presentation/extensions/auth_failure_text_x.dart';
 import 'package:client_auth/src/features/auth/presentation/extensions/sign_in_outcome_navigation_x.dart';
 import 'package:client_auth/src/features/auth/presentation/widgets/auth_country_picker.dart';
+import 'package:client_auth/src/features/auth/presentation/widgets/auth_hero_animation.dart';
 import 'package:client_auth/src/features/auth/presentation/widgets/auth_otp_limit_sheet.dart';
 import 'package:client_auth/src/features/auth/presentation/widgets/auth_provider_buttons.dart';
 import 'package:core/core.dart';
@@ -179,7 +180,7 @@ class _AuthPhoneScreenState extends State<AuthPhoneScreen> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   spacing: KezinSpacing.spacing16,
                   children: [
-                    const KezinAuthHero(),
+                    const AuthHeroAnimation(),
                     Semantics(
                       header: true,
                       child: Text(
@@ -215,7 +216,6 @@ class _AuthPhoneScreenState extends State<AuthPhoneScreen> {
                       showApple: providerState.appleAvailable,
                       showGoogle: providerState.googleAvailable,
                       enabled: !providerRunning && !state.status.isLoading,
-                      signingIn: providerState.status.isLoading,
                       onApple: () => context.read<AuthProviderBloc>().add(
                         const AuthProviderEvent.appleRequested(),
                       ),

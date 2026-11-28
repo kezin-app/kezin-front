@@ -22,11 +22,12 @@ import 'package:material_ui/material_ui.dart';
 /// `Shared/TextField/Outlined/*`.
 enum KezinTextFieldAppearance { filled, outlined }
 
-/// Figma `Size`: `Shared/TextField/*/Medium` (control at least 56 high,
-/// padding 4 · 16) and `/Compact` (48, padding 0 · 16).
+/// Figma `Size`: `Shared/TextField/*/Medium` (control at least 48 high,
+/// padding 0 · 16) and `/Compact` (40, padding 0 · 16; its icon buttons are
+/// Small).
 enum KezinTextFieldSize {
   /// Mobile forms and desktop forms; pairs with Button Medium.
-  medium(KezinSize.textFieldMedium, KezinSpacing.spacing4),
+  medium(KezinSize.textFieldMedium, KezinSpacing.spacing0),
 
   /// Desktop tables, filters and toolbars; pairs with Button Small.
   compact(KezinSize.textFieldCompact, KezinSpacing.spacing0);
@@ -262,6 +263,9 @@ class _KezinTextFieldState extends State<KezinTextField>
                     context,
                   ).fieldClear,
                   onPressed: _clear,
+                  size: widget.size == KezinTextFieldSize.compact
+                      ? KezinButtonSize.small
+                      : KezinButtonSize.medium,
                 ),
             ],
           ),

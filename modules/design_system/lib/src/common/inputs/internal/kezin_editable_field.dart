@@ -112,7 +112,7 @@ class KezinEditableField extends StatelessWidget {
             availability: availability,
             error: error != null,
             focusNode: focusNode,
-            minHeight: KezinTextFieldSize.compact.minHeight,
+            minHeight: KezinTextFieldSize.medium.minHeight,
             disabledOutline: false,
             padding: EdgeInsetsDirectional.only(
               start: KezinSpacing.spacing16,

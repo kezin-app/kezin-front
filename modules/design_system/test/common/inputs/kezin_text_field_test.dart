@@ -26,10 +26,10 @@ void main() {
           final scheme = schemeIn(tester);
           final filled = appearance == KezinTextFieldAppearance.filled;
 
-          // Control height: Medium 56, Compact 48.
+          // Control height: Medium 48 (as Button/Medium), Compact 40.
           expect(
             tester.getSize(control).height,
-            size == KezinTextFieldSize.medium ? 56 : 48,
+            size == KezinTextFieldSize.medium ? 48 : 40,
           );
           // Control padding 16 at the sides.
           final input = tester.getTopLeft(find.byType(EditableText));
@@ -39,7 +39,7 @@ void main() {
           final shape = decoration.shape as RoundedRectangleBorder;
           expect(
             shape.borderRadius,
-            filled ? KezinShape.radiusLarge : KezinShape.radiusMedium,
+            KezinShape.radiusFull,
           );
           expect(
             decoration.color,
@@ -243,9 +243,9 @@ void main() {
       await tester.enterText(find.byType(EditableText), 'Baha');
       await tester.pump();
       expect(find.byType(KezinIconButton), findsOneWidget);
-      // Clear is 48 × 48 and the Medium control stays 56.
+      // Clear is 48 × 48 and the Medium control stays 48.
       expect(tester.getSize(find.byType(KezinIconButton)), const Size(48, 48));
-      expect(tester.getSize(control).height, 56);
+      expect(tester.getSize(control).height, 48);
 
       await tester.tap(find.byType(KezinIconButton));
       await tester.pump();
@@ -308,7 +308,7 @@ void main() {
         const IntrinsicHeight(child: KezinTextField(label: label)),
       );
       expect(tester.takeException(), isNull);
-      expect(tester.getSize(control).height, 56);
+      expect(tester.getSize(control).height, 48);
     });
 
     testWidgets('required adds the asterisk and required semantics', (
