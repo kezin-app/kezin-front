@@ -1,14 +1,18 @@
 import 'package:client_auth/src/common/presentation/extensions/client_auth_context_x.dart';
+import 'package:client_auth/src/features/auth/domain/failures/account_link_not_allowed_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/invalid_phone_number_failure.dart';
+import 'package:client_auth/src/features/auth/domain/failures/link_token_invalid_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/otp_code_invalid_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/otp_code_unusable_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/otp_delivery_failed_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/otp_limit_failure.dart';
+import 'package:client_auth/src/features/auth/domain/failures/provider_sign_in_failure.dart';
 import 'package:core/core.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
-/// The localized text of a failure of the SMS sign-in.
+/// The localized text of a failure of the sign-in (SMS, Apple, Google)
+/// and of the phone verification.
 extension AuthFailureTextX on Failure {
   /// The message of this failure; a backend error code this flow does not
   /// know shows the generic error (AD-7), transport failures their shared
@@ -28,6 +32,17 @@ extension AuthFailureTextX on Failure {
       OtpLimitFailure(:final retryAt) => l10n.authLimitTooEarlyMessage(
         authClockTime(context, retryAt),
       ),
+      ProviderSignInCancelledFailure(:final provider) =>
+        l10n.authProviderCancelled(provider.name),
+      ProviderSdkFailure(:final provider) => l10n.authProviderFailed(
+        provider.name,
+      ),
+      ProviderUnavailableFailure(:final provider) =>
+        l10n.authProviderUnavailable(provider.name),
+      ProviderTokenInvalidFailure(:final provider) =>
+        l10n.authProviderTokenInvalid(provider.name),
+      LinkTokenInvalidFailure() => l10n.phoneVerificationLinkExpired,
+      AccountLinkNotAllowedFailure() => l10n.phoneVerificationLinkNotAllowed,
       BackendFailure() => SharedLocalizations.of(context).errorUnknown,
       _ => messageTextOrDefault(context),
     };

@@ -312,4 +312,103 @@ class ClientAuthLocalizationsKk extends ClientAuthLocalizations {
   @override
   String get registrationErrorSessionNotSaved =>
       'Аккаунт ашылды. Жалғастыру үшін кіріңіз.';
+
+  @override
+  String get authOr => 'немесе';
+
+  @override
+  String get authProviderSigningIn => 'Кіру орындалуда';
+
+  @override
+  String authProviderCancelled(String provider) {
+    String _temp0 = intl.Intl.selectLogic(
+      provider,
+      {
+        'apple': 'Apple',
+        'google': 'Google',
+        'other': 'бұл қызмет',
+      },
+    );
+    return '$_temp0 арқылы кіру тоқтатылды. Телефон нөмірі арқылы кіруге болады.';
+  }
+
+  @override
+  String authProviderFailed(String provider) {
+    String _temp0 = intl.Intl.selectLogic(
+      provider,
+      {
+        'apple': 'Apple',
+        'google': 'Google',
+        'other': 'бұл қызмет',
+      },
+    );
+    return '$_temp0 арқылы кіру мүмкін болмады. Қайталап көріңіз немесе телефон нөмірі арқылы кіріңіз.';
+  }
+
+  @override
+  String authProviderUnavailable(String provider) {
+    String _temp0 = intl.Intl.selectLogic(
+      provider,
+      {
+        'apple': 'Apple',
+        'google': 'Google',
+        'other': 'бұл қызмет',
+      },
+    );
+    return '$_temp0 арқылы кіру қазір қолжетімсіз. Телефон нөмірі арқылы кіріңіз.';
+  }
+
+  @override
+  String authProviderTokenInvalid(String provider) {
+    String _temp0 = intl.Intl.selectLogic(
+      provider,
+      {
+        'apple': 'Apple',
+        'google': 'Google',
+        'other': '',
+      },
+    );
+    return '$_temp0 аккаунтын растау мүмкін болмады. Қайталап көріңіз немесе телефон нөмірі арқылы кіріңіз.';
+  }
+
+  @override
+  String get phoneVerificationTitle => 'Телефон нөмірі';
+
+  @override
+  String get phoneVerificationHeadline => 'Телефон нөміріңізді қосыңыз';
+
+  @override
+  String get phoneVerificationDescription =>
+      'Іс-шараларға қатысу және оларды жариялау үшін телефон нөміріңізді растаңыз. Біз SMS арқылы 6 таңбалы код жібереміз.';
+
+  @override
+  String get phoneVerificationDone => 'Телефон нөмірі расталды';
+
+  @override
+  String get phoneVerificationLinkTitle => 'Аккаунттарды байланыстыру';
+
+  @override
+  String get phoneVerificationLinkHeadline => 'Бұл нөмірдің аккаунты бар';
+
+  @override
+  String phoneVerificationLinkDescription(String name) {
+    return 'Нөмір $name пайдаланушысының Kezin аккаунтына тиесілі. Осы аккаунтта жалғастыру үшін бұл кіру тәсілін оған байланыстырыңыз.';
+  }
+
+  @override
+  String get phoneVerificationLinkConfirm => 'Байланыстырып, жалғастыру';
+
+  @override
+  String get phoneVerificationLinkCancel => 'Бас тарту';
+
+  @override
+  String get phoneVerificationLinkDeletedAccount => 'Жойылған пайдаланушы';
+
+  @override
+  String get phoneVerificationLinkExpired =>
+      'Растау мерзімі өтті. Телефон нөмірін қайта енгізіңіз.';
+
+  @override
+  String get phoneVerificationLinkNotAllowed =>
+      'Бұл аккаунттарды байланыстыру мүмкін емес.';
 }

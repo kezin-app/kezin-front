@@ -49,6 +49,20 @@ Format rules, because Xcode, Gradle and Fastlane all parse the file:
 
 A bundle id cannot change after the first App Store or Google Play upload.
 
+## Sign in with Apple and Google
+
+The same file carries two iOS-only keys (Story 101.4):
+
+| Key | Value |
+| --- | --- |
+| `CODE_SIGN_ENTITLEMENTS` | `Runner/Runner.entitlements`, which enables Sign in with Apple. The App ID of the bundle id needs the Sign in with Apple capability for device builds. |
+| `GOOGLE_REVERSED_CLIENT_ID` | The reversed iOS OAuth client id of the flavor (`com.googleusercontent.apps.…`), registered as a URL scheme in `ios/Runner/Info.plist` for the Google sign-in callback. Empty until the Google client exists. |
+
+The client ids themselves are the optional `GOOGLE_IOS_CLIENT_ID` and
+`GOOGLE_SERVER_CLIENT_ID` of `config/config.<flavor>.json`. Without the id a
+platform needs (iOS: the iOS client id, Android: the server client id), the
+"Continue with Google" button is hidden and SMS sign-in stays.
+
 ## Launcher icon
 
 `images/icon.png` and `images/icon_foreground.png` come from the Figma

@@ -1,14 +1,20 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_auth/src/features/auth/data/storage/in_memory_registration_token_holder.dart';
+import 'package:client_auth/src/features/auth/domain/entities/apple_credential.dart';
 import 'package:client_auth/src/features/auth/domain/entities/phone_number.dart';
 import 'package:client_auth/src/features/auth/domain/entities/sms_code_request.dart';
 import 'package:client_auth/src/features/auth/domain/entities/verify_sms_code_params.dart';
+import 'package:client_auth/src/features/auth/domain/providers/apple_identity_provider.dart';
+import 'package:client_auth/src/features/auth/domain/providers/google_identity_provider.dart';
 import 'package:client_auth/src/features/auth/domain/repositories/auth_repository.dart';
 import 'package:client_auth/src/features/auth/domain/usecases/request_sms_code_use_case.dart';
+import 'package:client_auth/src/features/auth/domain/usecases/sign_in_with_apple_use_case.dart';
+import 'package:client_auth/src/features/auth/domain/usecases/sign_in_with_google_use_case.dart';
 import 'package:client_auth/src/features/auth/domain/usecases/verify_sms_code_use_case.dart';
 import 'package:client_auth/src/features/auth/presentation/blocs/auth_code/auth_code_bloc.dart';
 import 'package:client_auth/src/features/auth/presentation/blocs/auth_phone/auth_phone_bloc.dart';
+import 'package:client_auth/src/features/auth/presentation/blocs/auth_provider/auth_provider_bloc.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:design_system/design_system.dart';
@@ -20,6 +26,27 @@ import 'package:mocktail/mocktail.dart';
 import 'package:shared/shared.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
+
+class MockAppleIdentityProvider extends Mock implements AppleIdentityProvider {}
+
+class MockGoogleIdentityProvider extends Mock
+    implements GoogleIdentityProvider {}
+
+/// A signed-in sign-in response of the contract.
+const Map<String, Object?> signedInJson = {
+  'outcome': 'signed_in',
+  'user_id': 'user-1',
+  'tokens': {
+    'access_token': 'access',
+    'refresh_token': 'refresh',
+    'token_type': 'bearer',
+    'access_expires_at': '2026-11-27T10:15:00Z',
+    'refresh_expires_at': '2026-12-27T10:00:00Z',
+  },
+  'consent_required': false,
+  'session_scope': 'full',
+  'account_restriction': null,
+};
 
 const kzPhone = PhoneNumber(
   dialCode: '+7',
@@ -64,14 +91,24 @@ class AuthHarness {
     final verifySmsCode = VerifySmsCodeUseCase(repository, tokenHolder);
     GetIt.instance
       ..registerFactory<AuthPhoneBloc>(() => AuthPhoneBloc(requestSmsCode))
+      ..registerFactory<AuthProviderBloc>(
+        () => AuthProviderBloc(
+          SignInWithAppleUseCase(apple, repository, tokenHolder),
+          SignInWithGoogleUseCase(google, repository, tokenHolder),
+        ),
+      )
       ..registerFactoryParam<AuthCodeBloc, PhoneNumber, SmsCodeRequest>(
         (phone, request) =>
             AuthCodeBloc(verifySmsCode, requestSmsCode, phone, request),
       );
     registry.register<RegistrationRouteContract>(openedContracts.add);
+    when(() => apple.isAvailable).thenReturn(false);
+    when(() => google.isAvailable).thenReturn(false);
   }
 
   final MockAuthRepository repository = MockAuthRepository();
+  final MockAppleIdentityProvider apple = MockAppleIdentityProvider();
+  final MockGoogleIdentityProvider google = MockGoogleIdentityProvider();
   final RegistrationTokenHolder tokenHolder = InMemoryRegistrationTokenHolder();
   final CoreNavigationBloc navigation = CoreNavigationBloc();
   final ClientRouteRegistry registry = ClientRouteRegistry();
@@ -80,6 +117,9 @@ class AuthHarness {
 
   static void setUpAll() {
     registerFallbackValue(kzPhone);
+    registerFallbackValue(
+      const AppleCredential(identityToken: 'apple-token', nonce: 'nonce'),
+    );
     registerFallbackValue(
       const VerifySmsCodeParams(otpRequestId: 'otp', code: '000000'),
     );

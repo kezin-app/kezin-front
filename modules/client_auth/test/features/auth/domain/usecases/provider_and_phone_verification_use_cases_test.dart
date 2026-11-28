@@ -1,0 +1,144 @@
+import 'package:client_auth/src/features/auth/data/storage/in_memory_registration_token_holder.dart';
+import 'package:client_auth/src/features/auth/domain/entities/apple_credential.dart';
+import 'package:client_auth/src/features/auth/domain/entities/identity_provider.dart';
+import 'package:client_auth/src/features/auth/domain/entities/phone_number.dart';
+import 'package:client_auth/src/features/auth/domain/entities/sign_in_outcome.dart';
+import 'package:client_auth/src/features/auth/domain/failures/invalid_phone_number_failure.dart';
+import 'package:client_auth/src/features/auth/domain/failures/provider_sign_in_failure.dart';
+import 'package:client_auth/src/features/auth/domain/usecases/request_phone_verification_code_use_case.dart';
+import 'package:client_auth/src/features/auth/domain/usecases/sign_in_with_apple_use_case.dart';
+import 'package:client_auth/src/features/auth/domain/usecases/sign_in_with_google_use_case.dart';
+import 'package:clock/clock.dart';
+import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:shared/shared.dart';
+
+import '../../../../support/auth_harness.dart';
+import '../../../../support/phone_verification_harness.dart';
+
+void main() {
+  setUpAll(PhoneVerificationHarness.setUpAll);
+
+  late MockAuthRepository repository;
+  late MockAppleIdentityProvider apple;
+  late MockGoogleIdentityProvider google;
+  late RegistrationTokenHolder holder;
+
+  setUp(() {
+    repository = MockAuthRepository();
+    apple = MockAppleIdentityProvider();
+    google = MockGoogleIdentityProvider();
+    holder = InMemoryRegistrationTokenHolder();
+  });
+
+  const credential = AppleCredential(identityToken: 'token', nonce: 'nonce');
+
+  group('SignInWithAppleUseCase', () {
+    test('a cancelled sheet fails without calling the backend', () async {
+      const cancelled = ProviderSignInCancelledFailure(
+        provider: IdentityProvider.apple,
+        source: 'test',
+      );
+      when(apple.requestCredential)
+          .thenAnswer((_) async => const Left(cancelled));
+
+      final result = await SignInWithAppleUseCase(
+        apple,
+        repository,
+        holder,
+      )(const NoParams());
+
+      expect(result, const Left<Failure, SignInOutcome>(cancelled));
+      verifyNever(() => repository.signInWithApple(any()));
+    });
+
+    test('a new identity holds its registration token (S4.2)', () async {
+      final token = RegistrationToken(
+        value: 'r' * 40,
+        expiresAt: clock.now().add(const Duration(minutes: 30)),
+      );
+      when(
+        apple.requestCredential,
+      ).thenAnswer((_) async => const Right(credential));
+      when(
+        () => repository.signInWithApple(credential),
+      ).thenAnswer((_) async => Right(RegistrationRequired(token: token)));
+
+      await SignInWithAppleUseCase(apple, repository, holder)(const NoParams());
+
+      expect(holder.current, token);
+    });
+
+    test('reports availability from the provider', () {
+      when(() => apple.isAvailable).thenReturn(true);
+
+      expect(
+        SignInWithAppleUseCase(apple, repository, holder).isAvailable,
+        isTrue,
+      );
+    });
+  });
+
+  group('SignInWithGoogleUseCase', () {
+    test('a sign-in clears a held registration token', () async {
+      holder.hold(
+        RegistrationToken(
+          value: 'old',
+          expiresAt: clock.now().add(const Duration(minutes: 30)),
+        ),
+      );
+      when(google.requestIdToken).thenAnswer((_) async => const Right('id'));
+      when(() => repository.signInWithGoogle('id')).thenAnswer(
+        (_) async =>
+            const Right(SignedIn(userId: 'user-1', consentRequired: false)),
+      );
+
+      final result = await SignInWithGoogleUseCase(
+        google,
+        repository,
+        holder,
+      )(const NoParams());
+
+      expect(result.isRight(), isTrue);
+      expect(holder.current, isNull);
+    });
+  });
+
+  group('RequestPhoneVerificationCodeUseCase', () {
+    test('an incomplete number sends nothing (A7)', () async {
+      final phoneRepository = MockPhoneVerificationRepository();
+
+      final result =
+          await RequestPhoneVerificationCodeUseCase(
+            phoneRepository,
+          )(
+            const PhoneNumber(
+              dialCode: '+7',
+              nationalNumber: '701',
+              nationalLength: 10,
+            ),
+          );
+
+      expect(
+        result.fold((failure) => failure, (_) => null),
+        isA<InvalidPhoneNumberFailure>(),
+      );
+      verifyZeroInteractions(phoneRepository);
+    });
+
+    test('a full number is sent', () async {
+      final phoneRepository = MockPhoneVerificationRepository();
+      when(
+        () => phoneRepository.requestCode(kzPhone),
+      ).thenAnswer((_) async => Right(smsCodeRequest(DateTime.utc(2026))));
+
+      final result = await RequestPhoneVerificationCodeUseCase(
+        phoneRepository,
+      )(kzPhone);
+
+      expect(result.isRight(), isTrue);
+    });
+  });
+}

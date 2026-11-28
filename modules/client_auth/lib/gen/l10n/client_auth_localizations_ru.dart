@@ -331,4 +331,102 @@ class ClientAuthLocalizationsRu extends ClientAuthLocalizations {
   @override
   String get registrationErrorSessionNotSaved =>
       'Аккаунт создан. Войдите, чтобы продолжить.';
+
+  @override
+  String get authOr => 'или';
+
+  @override
+  String get authProviderSigningIn => 'Выполняется вход';
+
+  @override
+  String authProviderCancelled(String provider) {
+    String _temp0 = intl.Intl.selectLogic(
+      provider,
+      {
+        'apple': 'Apple',
+        'google': 'Google',
+        'other': 'этот сервис',
+      },
+    );
+    return 'Вход через $_temp0 отменён. Можно войти по номеру телефона.';
+  }
+
+  @override
+  String authProviderFailed(String provider) {
+    String _temp0 = intl.Intl.selectLogic(
+      provider,
+      {
+        'apple': 'Apple',
+        'google': 'Google',
+        'other': 'этот сервис',
+      },
+    );
+    return 'Не удалось войти через $_temp0. Попробуйте ещё раз или войдите по номеру телефона.';
+  }
+
+  @override
+  String authProviderUnavailable(String provider) {
+    String _temp0 = intl.Intl.selectLogic(
+      provider,
+      {
+        'apple': 'Apple',
+        'google': 'Google',
+        'other': 'этот сервис',
+      },
+    );
+    return 'Вход через $_temp0 сейчас недоступен. Войдите по номеру телефона.';
+  }
+
+  @override
+  String authProviderTokenInvalid(String provider) {
+    String _temp0 = intl.Intl.selectLogic(
+      provider,
+      {
+        'apple': 'Apple',
+        'google': 'Google',
+        'other': '',
+      },
+    );
+    return 'Не удалось подтвердить аккаунт $_temp0. Попробуйте ещё раз или войдите по номеру телефона.';
+  }
+
+  @override
+  String get phoneVerificationTitle => 'Номер телефона';
+
+  @override
+  String get phoneVerificationHeadline => 'Добавьте номер телефона';
+
+  @override
+  String get phoneVerificationDescription =>
+      'Чтобы участвовать в событиях и публиковать их, подтвердите номер телефона. Мы отправим 6-значный код в SMS.';
+
+  @override
+  String get phoneVerificationDone => 'Номер телефона подтверждён';
+
+  @override
+  String get phoneVerificationLinkTitle => 'Связать аккаунты';
+
+  @override
+  String get phoneVerificationLinkHeadline => 'У этого номера уже есть аккаунт';
+
+  @override
+  String phoneVerificationLinkDescription(String name) {
+    return 'Номер принадлежит аккаунту Kezin пользователя $name. Свяжите с ним этот способ входа, чтобы продолжить в этом аккаунте.';
+  }
+
+  @override
+  String get phoneVerificationLinkConfirm => 'Связать и продолжить';
+
+  @override
+  String get phoneVerificationLinkCancel => 'Отмена';
+
+  @override
+  String get phoneVerificationLinkDeletedAccount => 'Удалённый пользователь';
+
+  @override
+  String get phoneVerificationLinkExpired =>
+      'Срок подтверждения истёк. Введите номер телефона ещё раз.';
+
+  @override
+  String get phoneVerificationLinkNotAllowed => 'Эти аккаунты нельзя связать.';
 }

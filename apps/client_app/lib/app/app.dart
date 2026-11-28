@@ -6,6 +6,7 @@ import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_app/src/common/presentation/navigation/build_client_route_registry.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
 import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
+import 'package:client_auth/client_auth.dart';
 import 'package:client_preferences/client_preferences.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart';
@@ -34,7 +35,14 @@ class _AppState extends State<App> {
   late final ClientRouteRegistry _routeRegistry = buildClientRouteRegistry(
     _signInRequest,
     _registrationRequest,
+    openPhoneVerification: () =>
+        _appRouter.push<bool>(const PhoneVerificationWrapperRoute()),
   );
+  late final PhoneVerificationGate _phoneVerificationGate =
+      ClientPhoneVerificationGate(
+        currentUser: () => _userBloc.state.user,
+        routes: _routeRegistry,
+      );
   late final UserBloc _userBloc = sl<UserBloc>()
     ..add(const UserEvent.refreshUser());
   late final LocaleBloc _localeBloc = sl<LocaleBloc>()
@@ -70,6 +78,9 @@ class _AppState extends State<App> {
       RepositoryProvider.value(value: _signInRequest),
       RepositoryProvider.value(value: _registrationRequest),
       RepositoryProvider.value(value: _routeRegistry),
+      RepositoryProvider<PhoneVerificationGate>.value(
+        value: _phoneVerificationGate,
+      ),
     ],
     child: MultiBlocProvider(
       providers: [

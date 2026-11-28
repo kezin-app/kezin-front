@@ -1,0 +1,300 @@
+import 'package:client_auth/src/features/auth/domain/entities/linked_account.dart';
+import 'package:client_auth/src/features/auth/domain/entities/phone_number.dart';
+import 'package:client_auth/src/features/auth/domain/entities/phone_verification_outcome.dart';
+import 'package:client_auth/src/features/auth/domain/entities/verify_sms_code_params.dart';
+import 'package:client_auth/src/features/auth/domain/failures/account_link_not_allowed_failure.dart';
+import 'package:client_auth/src/features/auth/domain/failures/link_token_invalid_failure.dart';
+import 'package:client_auth/src/features/auth/domain/failures/otp_code_invalid_failure.dart';
+import 'package:client_auth/src/features/auth/domain/failures/phone_already_verified_failure.dart';
+import 'package:client_auth/src/features/auth/presentation/screens/phone_verification_code_screen.dart';
+import 'package:client_auth/src/features/auth/presentation/screens/phone_verification_link_screen.dart';
+import 'package:client_auth/src/features/auth/presentation/screens/phone_verification_phone_screen.dart';
+import 'package:clock/clock.dart';
+import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
+import 'package:design_system/design_system.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:shared/shared.dart';
+
+import '../../../../../../design_system/test/support/package_assets.dart';
+import '../../../../support/auth_harness.dart';
+import '../../../../support/phone_verification_harness.dart';
+
+void main() {
+  usePackageAssets();
+  setUpAll(PhoneVerificationHarness.setUpAll);
+
+  late PhoneVerificationHarness harness;
+
+  setUp(() => harness = PhoneVerificationHarness());
+  tearDown(() => harness.dispose());
+
+  final link = PhoneLinkRequired(
+    linkToken: 'l' * 40,
+    linkExpiresAt: DateTime.utc(2026, 11, 28, 10, 10),
+    existingAccount: const LinkedAccount(
+      userId: 'user-a',
+      displayName: 'Aigerim',
+      isDeleted: false,
+    ),
+  );
+
+  void answerRequest() => when(
+    () => harness.repository.requestCode(any()),
+  ).thenAnswer((_) async => Right(smsCodeRequest(clock.now())));
+
+  void answerVerify(Either<Failure, PhoneVerificationOutcome> result) => when(
+    () => harness.repository.verify(any()),
+  ).thenAnswer((_) async => result);
+
+  Future<void> enterNumber(WidgetTester tester) async {
+    await tester.enterText(
+      find.descendant(
+        of: find.byType(KezinPhoneField),
+        matching: find.byType(EditableText),
+      ),
+      '7011234567',
+    );
+    await tester.tap(find.widgetWithText(KezinButton, 'Get code'));
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> enterCode(WidgetTester tester, String code) async {
+    await tester.enterText(
+      find.descendant(
+        of: find.byType(KezinOtpInput),
+        matching: find.byType(EditableText),
+      ),
+      code,
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+  }
+
+  Future<void> tapBack(WidgetTester tester) async {
+    await tester.tap(find.bySemanticsLabel('Back').last);
+    await tester.pumpAndSettle();
+  }
+
+  bool refreshedUser(PhoneVerificationHarness harness) =>
+      harness.navigation.state.nextCommand is RefreshUserNavigationCommand;
+
+  testWidgets('a verified account passes the gate with no UI (D5)', (
+    tester,
+  ) async {
+    harness.user = User(
+      id: 'user-a',
+      email: '',
+      role: UserRole.user,
+      status: UserStatus.active,
+      isVerified: true,
+      createdAt: DateTime.utc(2026, 11),
+      isUserDataUploaded: true,
+    );
+    await harness.pump(tester);
+
+    expect(await harness.ensureVerified(tester), isTrue);
+    expect(find.byType(PhoneVerificationPhoneScreen), findsNothing);
+    verifyZeroInteractions(harness.repository);
+  });
+
+  testWidgets('a guest is refused by the gate without UI', (tester) async {
+    harness.user = null;
+    await harness.pump(tester);
+
+    expect(await harness.ensureVerified(tester), isFalse);
+    expect(find.byType(PhoneVerificationPhoneScreen), findsNothing);
+  });
+
+  testWidgets('phone and code (000000): verified, user refreshed (R6)', (
+    tester,
+  ) async {
+    answerRequest();
+    answerVerify(const Right(PhoneVerified()));
+    await harness.pump(tester);
+
+    final result = harness.gate.ensureVerified();
+    await tester.pumpAndSettle();
+    expect(find.byType(PhoneVerificationPhoneScreen), findsOneWidget);
+
+    await enterNumber(tester);
+    expect(find.byType(PhoneVerificationCodeScreen), findsOneWidget);
+    await enterCode(tester, '000000');
+    // Before settling: the snackbar's 4 s countdown would run out.
+    expect(find.text('Your phone number is confirmed'), findsOneWidget);
+    await tester.pumpAndSettle();
+
+    expect(await result, isTrue);
+    expect(find.text('Host'), findsOneWidget);
+    expect(refreshedUser(harness), isTrue);
+    final params =
+        verify(
+              () => harness.repository.verify(captureAny()),
+            ).captured.single
+            as VerifySmsCodeParams;
+    expect(params.code, '000000');
+    final phone =
+        verify(
+              () => harness.repository.requestCode(captureAny()),
+            ).captured.single
+            as PhoneNumber;
+    expect(phone.e164, '+77011234567');
+  });
+
+  testWidgets('a wrong code is shown under the field, as in 101.2', (
+    tester,
+  ) async {
+    answerRequest();
+    answerVerify(
+      const Left(OtpCodeInvalidFailure(attemptsLeft: 2, source: 'test')),
+    );
+    await harness.pump(tester);
+    final result = harness.gate.ensureVerified();
+    await tester.pumpAndSettle();
+    await enterNumber(tester);
+
+    await enterCode(tester, '111111');
+
+    expect(find.text('Wrong code. 2 attempts left.'), findsOneWidget);
+    expect(find.byType(PhoneVerificationCodeScreen), findsOneWidget);
+
+    // Backing out of the flow answers the gate with false.
+    await tapBack(tester);
+    await tester.pumpAndSettle();
+    await tapBack(tester);
+    await tester.pumpAndSettle();
+    expect(await result, isFalse);
+    expect(refreshedUser(harness), isFalse);
+  });
+
+  testWidgets('backing out of the phone step answers false', (tester) async {
+    await harness.pump(tester);
+    final result = harness.gate.ensureVerified();
+    await tester.pumpAndSettle();
+
+    await tapBack(tester);
+    await tester.pumpAndSettle();
+
+    expect(await result, isFalse);
+    expect(find.text('Host'), findsOneWidget);
+  });
+
+  testWidgets('PHONE_ALREADY_VERIFIED counts as verified (D5)', (
+    tester,
+  ) async {
+    when(() => harness.repository.requestCode(any())).thenAnswer(
+      (_) async => const Left(PhoneAlreadyVerifiedFailure(source: 'test')),
+    );
+    await harness.pump(tester);
+    final result = harness.gate.ensureVerified();
+    await tester.pumpAndSettle();
+
+    await enterNumber(tester);
+
+    expect(await result, isTrue);
+    expect(refreshedUser(harness), isTrue);
+  });
+
+  testWidgets('calls while the flow is open share one flow', (tester) async {
+    await harness.pump(tester);
+    final first = harness.gate.ensureVerified();
+    final second = harness.gate.ensureVerified();
+    await tester.pumpAndSettle();
+
+    expect(find.byType(PhoneVerificationPhoneScreen), findsOneWidget);
+    await tapBack(tester);
+    await tester.pumpAndSettle();
+
+    expect(await first, isFalse);
+    expect(await second, isFalse);
+  });
+
+  group('number of another account (A12, AC8)', () {
+    Future<Future<bool>> openLink(WidgetTester tester) async {
+      answerRequest();
+      answerVerify(Right(link));
+      await harness.pump(tester);
+      final result = harness.gate.ensureVerified();
+      await tester.pumpAndSettle();
+      await enterNumber(tester);
+      await enterCode(tester, '000000');
+      await tester.pumpAndSettle();
+      return result;
+    }
+
+    testWidgets('names the account; confirm links and passes (D6)', (
+      tester,
+    ) async {
+      when(
+        () => harness.repository.confirmLink(any()),
+      ).thenAnswer((_) async => const Right(unit));
+      final result = await openLink(tester);
+
+      expect(find.byType(PhoneVerificationLinkScreen), findsOneWidget);
+      expect(find.text('Aigerim'), findsOneWidget);
+      expect(find.textContaining('account of Aigerim'), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(KezinButton, 'Link and continue'));
+      await tester.pumpAndSettle();
+
+      verify(() => harness.repository.confirmLink(link.linkToken)).called(1);
+      expect(await result, isTrue);
+      expect(refreshedUser(harness), isTrue);
+      expect(find.text('Host'), findsOneWidget);
+    });
+
+    testWidgets('Cancel: not verified, nothing linked', (tester) async {
+      final result = await openLink(tester);
+
+      await tester.tap(find.widgetWithText(KezinButton, 'Cancel'));
+      await tester.pumpAndSettle();
+
+      expect(await result, isFalse);
+      verifyNever(() => harness.repository.confirmLink(any()));
+      expect(refreshedUser(harness), isFalse);
+    });
+
+    testWidgets('LINK_TOKEN_INVALID: message, verification restarts', (
+      tester,
+    ) async {
+      when(() => harness.repository.confirmLink(any())).thenAnswer(
+        (_) async => const Left(LinkTokenInvalidFailure(source: 'test')),
+      );
+      await openLink(tester);
+
+      await tester.tap(find.widgetWithText(KezinButton, 'Link and continue'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+
+      expect(
+        find.text(
+          'The confirmation has expired. Enter your phone number again.',
+        ),
+        findsOneWidget,
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(PhoneVerificationPhoneScreen), findsOneWidget);
+      expect(find.byType(PhoneVerificationLinkScreen), findsNothing);
+    });
+
+    testWidgets('ACCOUNT_LINK_NOT_ALLOWED: message, not verified', (
+      tester,
+    ) async {
+      when(() => harness.repository.confirmLink(any())).thenAnswer(
+        (_) async => const Left(AccountLinkNotAllowedFailure(source: 'test')),
+      );
+      final result = await openLink(tester);
+
+      await tester.tap(find.widgetWithText(KezinButton, 'Link and continue'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+
+      expect(find.text('These accounts cannot be linked.'), findsOneWidget);
+      await tester.pumpAndSettle();
+      expect(await result, isFalse);
+      expect(refreshedUser(harness), isFalse);
+    });
+  });
+}

@@ -7,8 +7,12 @@ import 'package:client_auth/src/features/auth/domain/entities/phone_number.dart'
 import 'package:client_auth/src/features/auth/domain/failures/invalid_phone_number_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/otp_limit_failure.dart';
 import 'package:client_auth/src/features/auth/presentation/blocs/auth_phone/auth_phone_bloc.dart';
+import 'package:client_auth/src/features/auth/presentation/blocs/auth_provider/auth_provider_bloc.dart';
 import 'package:client_auth/src/features/auth/presentation/extensions/auth_failure_text_x.dart';
+import 'package:client_auth/src/features/auth/presentation/extensions/sign_in_outcome_navigation_x.dart';
+import 'package:client_auth/src/features/auth/presentation/widgets/auth_country_picker.dart';
 import 'package:client_auth/src/features/auth/presentation/widgets/auth_otp_limit_sheet.dart';
+import 'package:client_auth/src/features/auth/presentation/widgets/auth_provider_buttons.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_mobile.dart';
@@ -17,14 +21,19 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 /// Sign-in, step 1: the phone number, +7 preselected (BRQ-01 S3.1, A7,
-/// A10, A11).
+/// A10, A11), or "Continue with Apple / Google" (S4): a provider sign-in
+/// is routed like the SMS one; a cancel or failure stays here with a
+/// Snackbar.
 @RoutePage()
 class AuthPhoneScreen extends StatefulWidget implements AutoRouteWrapper {
   const AuthPhoneScreen({super.key});
 
   @override
-  Widget wrappedRoute(BuildContext context) => BlocProvider(
-    create: (context) => context.di<AuthPhoneBloc>(),
+  Widget wrappedRoute(BuildContext context) => MultiBlocProvider(
+    providers: [
+      BlocProvider(create: (context) => context.di<AuthPhoneBloc>()),
+      BlocProvider(create: (context) => context.di<AuthProviderBloc>()),
+    ],
     child: this,
   );
 
@@ -55,20 +64,27 @@ class _AuthPhoneScreenState extends State<AuthPhoneScreen> {
       context.read<AuthPhoneBloc>().add(const AuthPhoneEvent.edited());
 
   Future<void> _pickCountry() async {
-    final picked = await KezinBottomSheet.show<KezinCountry>(
-      context,
-      useRootNavigator: true,
-      builder: (sheetContext) => KezinBottomSheet<KezinCountry>(
-        title: context.l10n.authCountryTitle,
-        child: KezinCountryList(
-          selected: _country,
-          onSelected: (country) => Navigator.of(sheetContext).pop(country),
-        ),
-      ),
-    );
+    final picked = await pickAuthCountry(context, selected: _country);
     if (picked == null || picked == _country || !mounted) return;
     setState(() => _country = picked);
     _edited();
+  }
+
+  void _onProviderChanged(BuildContext context, AuthProviderState state) {
+    switch (state.status) {
+      case SuccessStateStatus():
+        if (state.outcome case final outcome?) {
+          context.routeSignInOutcome(outcome);
+        }
+      case ErrorStateStatus(:final failure):
+        KezinSnackbar.show(
+          context,
+          message: failure.authMessage(context),
+          tone: KezinSnackbarTone.error,
+        );
+      default:
+        break;
+    }
   }
 
   Future<void> _onStateChanged(
@@ -122,66 +138,85 @@ class _AuthPhoneScreenState extends State<AuthPhoneScreen> {
     final close = flowRouter != null && flowRouter.canPop()
         ? () => unawaited(flowRouter.maybePop())
         : null;
-    return BlocConsumer<AuthPhoneBloc, AuthPhoneState>(
+    final providerState = context.watch<AuthProviderBloc>().state;
+    final providerRunning =
+        providerState.status.isLoading || providerState.status.isSuccess;
+    return BlocListener<AuthProviderBloc, AuthProviderState>(
       listenWhen: (previous, current) => previous.status != current.status,
-      listener: _onStateChanged,
-      builder: (context, state) {
-        final invalid = switch (state.status) {
-          ErrorStateStatus(:final failure) =>
-            failure is InvalidPhoneNumberFailure,
-          _ => false,
-        };
-        return Scaffold(
-          appBar: KezinAppBar(
-            title: l10n.authTitle,
-            showBack: close != null,
-            onBack: close,
-          ),
-          body: SafeArea(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(KezinSpacing.spacing16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: KezinSpacing.spacing16,
-                children: [
-                  const KezinAuthHero(),
-                  Semantics(
-                    header: true,
-                    child: Text(
-                      l10n.authPhoneHeadline,
-                      style: text.headlineSmall?.copyWith(
-                        color: scheme.onSurface,
+      listener: _onProviderChanged,
+      child: BlocConsumer<AuthPhoneBloc, AuthPhoneState>(
+        listenWhen: (previous, current) => previous.status != current.status,
+        listener: _onStateChanged,
+        builder: (context, state) {
+          final invalid = switch (state.status) {
+            ErrorStateStatus(:final failure) =>
+              failure is InvalidPhoneNumberFailure,
+            _ => false,
+          };
+          return Scaffold(
+            appBar: KezinAppBar(
+              title: l10n.authTitle,
+              showBack: close != null,
+              onBack: close,
+            ),
+            body: SafeArea(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(KezinSpacing.spacing16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: KezinSpacing.spacing16,
+                  children: [
+                    const KezinAuthHero(),
+                    Semantics(
+                      header: true,
+                      child: Text(
+                        l10n.authPhoneHeadline,
+                        style: text.headlineSmall?.copyWith(
+                          color: scheme.onSurface,
+                        ),
                       ),
                     ),
-                  ),
-                  Text(
-                    l10n.authPhoneDescription,
-                    style: text.bodyMedium?.copyWith(
-                      color: scheme.onSurfaceVariant,
+                    Text(
+                      l10n.authPhoneDescription,
+                      style: text.bodyMedium?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
                     ),
-                  ),
-                  KezinPhoneField(
-                    label: l10n.authPhoneLabel,
-                    country: _country,
-                    onCountryPressed: () => unawaited(_pickCountry()),
-                    controller: _controller,
-                    placeholder: l10n.authPhonePlaceholder,
-                    errorText: invalid ? l10n.authPhoneInvalid : null,
-                    textInputAction: TextInputAction.done,
-                    onChanged: (_) => _edited(),
-                    onSubmitted: (_) => _submit(),
-                  ),
-                  KezinButton(
-                    label: l10n.authGetCode,
-                    loading: state.status.isLoading,
-                    onPressed: _submit,
-                  ),
-                ],
+                    KezinPhoneField(
+                      label: l10n.authPhoneLabel,
+                      country: _country,
+                      onCountryPressed: () => unawaited(_pickCountry()),
+                      controller: _controller,
+                      placeholder: l10n.authPhonePlaceholder,
+                      errorText: invalid ? l10n.authPhoneInvalid : null,
+                      textInputAction: TextInputAction.done,
+                      onChanged: (_) => _edited(),
+                      onSubmitted: (_) => _submit(),
+                    ),
+                    KezinButton(
+                      label: l10n.authGetCode,
+                      loading: state.status.isLoading,
+                      onPressed: providerRunning ? null : _submit,
+                    ),
+                    AuthProviderButtons(
+                      showApple: providerState.appleAvailable,
+                      showGoogle: providerState.googleAvailable,
+                      enabled: !providerRunning && !state.status.isLoading,
+                      signingIn: providerState.status.isLoading,
+                      onApple: () => context.read<AuthProviderBloc>().add(
+                        const AuthProviderEvent.appleRequested(),
+                      ),
+                      onGoogle: () => context.read<AuthProviderBloc>().add(
+                        const AuthProviderEvent.googleRequested(),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 }
