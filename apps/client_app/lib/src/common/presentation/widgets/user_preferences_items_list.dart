@@ -23,16 +23,19 @@ class UserPreferencesItemsList extends StatelessWidget {
           onTap: onNotificationsTap,
           title: context.l10n.profilePreferencesNotificationsAndSounds,
           leadingIcon: KezinIcons.bell,
+          leadingTone: KezinSettingsLeadingTone.primary,
         ),
         KezinSettingsRow(
           onTap: onAppearanceTap,
           title: context.l10n.profilePreferencesAppearance,
           leadingIcon: KezinIcons.visibility,
+          leadingTone: KezinSettingsLeadingTone.tertiary,
         ),
         KezinSettingsRow(
           onTap: onLanguageTap,
           title: context.l10n.profilePreferencesLanguage,
           leadingIcon: KezinIcons.text,
+          leadingTone: KezinSettingsLeadingTone.secondary,
         ),
       ],
     );

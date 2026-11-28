@@ -1,0 +1,62 @@
+import 'package:equatable/equatable.dart';
+import 'package:shared/src/navigation/client_route_contract.dart';
+
+/// What a guest was about to do when the registration wall or ⊕ sent them
+/// to sign-in (BRQ-01 S2, S11, R4, A5): exactly one destination or action,
+/// resumed after sign-in or registration.
+sealed class PendingIntent extends Equatable {
+  const PendingIntent();
+
+  @override
+  List<Object?> get props => const [];
+}
+
+/// A screen the guest was heading to; it is opened without a prompt.
+sealed class PendingDestination extends PendingIntent {
+  const PendingDestination();
+
+  /// A main tab, e.g. the one whose registration wall was tapped.
+  const factory PendingDestination.tab(ClientMainTab tab) =
+      PendingTabDestination;
+
+  /// The profile of the user [userId].
+  const factory PendingDestination.profile(String userId) =
+      PendingProfileDestination;
+}
+
+class PendingTabDestination extends PendingDestination {
+  const PendingTabDestination(this.tab);
+
+  final ClientMainTab tab;
+
+  @override
+  List<Object?> get props => [tab];
+}
+
+class PendingProfileDestination extends PendingDestination {
+  const PendingProfileDestination(this.userId);
+
+  final String userId;
+
+  @override
+  List<Object?> get props => [userId];
+}
+
+/// An operation the guest started (join an event, create an event, ...).
+/// It is only offered behind a confirmation prompt, never run silently
+/// (BRQ-01 S2, AC4).
+///
+/// [type] is a string key each epic owns (`join_event`, `create_event`,
+/// ...); the handler registered for it (`PendingActionRegistry`) runs it.
+class PendingAction extends PendingIntent {
+  const PendingAction({required this.type, this.eventId});
+
+  /// The ⊕ action of the main navigation.
+  static const createEventType = 'create_event';
+
+  final String type;
+  final String? eventId;
+
+  @override
+  List<Object?> get props => [type, eventId];
+}

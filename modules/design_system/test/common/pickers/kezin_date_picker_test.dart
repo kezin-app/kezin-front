@@ -191,6 +191,52 @@ void main() {
       expect(confirmed, [DateTime(2020, 10, 15)]);
     });
 
+    testWidgets('the years scroll to far years and keep the keyboard focus '
+        'in view', (tester) async {
+      await pumpPickerApp(
+        tester,
+        child: _picker(
+          initialDate: DateTime(2026, 10, 14),
+          firstDate: DateTime(1900),
+          lastDate: DateTime(2030, 12, 31),
+        ),
+      );
+      await tester.tap(find.text('October 2026'));
+      await tester.pumpAndSettle();
+      expect(find.text('1950'), findsNothing);
+      await tester.drag(find.text('2026'), const Offset(0, 4000));
+      await tester.pumpAndSettle();
+      expect(find.text('1900'), findsOneWidget);
+      // The ring follows the keys and the grid scrolls to it.
+      await tester.sendKeyEvent(LogicalKeyboardKey.pageDown);
+      await tester.sendKeyEvent(LogicalKeyboardKey.pageDown);
+      await tester.sendKeyEvent(LogicalKeyboardKey.pageDown);
+      await tester.sendKeyEvent(LogicalKeyboardKey.pageDown);
+      await tester.pumpAndSettle();
+      expect(find.text('1900'), findsNothing);
+    });
+
+    testWidgets('keyboard: arrows move the year, Enter opens its month', (
+      tester,
+    ) async {
+      await pumpPickerApp(
+        tester,
+        child: _picker(
+          initialDate: DateTime(2026, 10, 14),
+          firstDate: DateTime(2000),
+          lastDate: DateTime(2030, 12, 31),
+        ),
+      );
+      await tester.tap(find.text('October 2026'));
+      await tester.pumpAndSettle();
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+      // 2026 - 1 - 3 = 2022.
+      expect(find.text('October 2022'), findsOneWidget);
+    });
+
     testWidgets('a year at the bound keeps the month inside the bounds', (
       tester,
     ) async {

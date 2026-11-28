@@ -7,6 +7,9 @@ import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
 import 'package:client_app/src/common/presentation/navigation/account_state_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/build_client_route_registry.dart';
+import 'package:client_app/src/common/presentation/navigation/pending_intent_coordinator.dart';
+import 'package:client_app/src/common/presentation/navigation/pending_intent_wiring.dart';
+import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
 import 'package:client_app/src/common/presentation/navigation/session_end_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/settled_user.dart';
@@ -38,12 +41,27 @@ class _AppState extends State<App> {
   final AccountDeletionRequest _accountDeletionRequest =
       AccountDeletionRequest();
 
+  final PendingTabSelection _pendingTabSelection = PendingTabSelection();
+
+  /// Epics 104-111 register the handlers of their pending actions here
+  /// (Story 101.7, D5).
+  final PendingActionRegistry _pendingActions = PendingActionRegistry();
+
   late final ClientRouteRegistry _routeRegistry = buildClientRouteRegistry(
     _signInRequest,
     _registrationRequest,
     openPhoneVerification: _openPhoneVerification,
     accountDeletionRequest: _accountDeletionRequest,
     openAppeal: _showAppealSoon,
+    savePendingIntent: (intent) async {
+      final result = await sl<SavePendingIntentUseCase>()(intent);
+      result.fold(
+        (failure) => sl<Talker>().error('Pending intent not saved: $failure'),
+        (_) {},
+      );
+    },
+    onSaveError: (error, stackTrace) =>
+        sl<Talker>().error('Pending intent save failed', error, stackTrace),
   );
   late final PhoneVerificationGate _phoneVerificationGate =
       ClientPhoneVerificationGate(
@@ -52,11 +70,27 @@ class _AppState extends State<App> {
       );
   late final UserBloc _userBloc = sl<UserBloc>()
     ..add(const UserEvent.refreshUser());
+  late final PendingIntentCoordinator _pendingIntent = PendingIntentCoordinator(
+    userBloc: _userBloc,
+    resolveUseCase: sl<ResolvePendingIntentUseCase>(),
+    clearUseCase: sl<ClearPendingIntentUseCase>(),
+    handlers: _pendingActions,
+    routes: _routeRegistry,
+    tabSelection: _pendingTabSelection,
+    context: () => _appRouter.navigatorKey.currentContext,
+    onError: (error, stackTrace) =>
+        sl<Talker>().error('Pending route failed', error, stackTrace),
+  );
+  late final PendingIntentWiring _pendingWiring = PendingIntentWiring(
+    coordinator: _pendingIntent,
+    completeReSignIn: () => _sessionEnd.completeReSignIn(),
+  );
   late final SessionEndCoordinator _sessionEnd = SessionEndCoordinator(
     userBloc: _userBloc,
     signInRequest: _signInRequest,
     context: () => _appRouter.navigatorKey.currentContext,
     restrictionHolder: sl<AccountRestrictionHolder>(),
+    onOtherAccountSignedIn: () => _pendingWiring.onOtherAccountSignedIn(),
   );
   late final AccountStateCoordinator _accountState = AccountStateCoordinator(
     userBloc: _userBloc,
@@ -106,6 +140,7 @@ class _AppState extends State<App> {
     _signInRequest.dispose();
     _registrationRequest.dispose();
     _accountDeletionRequest.dispose();
+    _pendingTabSelection.dispose();
     unawaited(_navigationBloc.close());
     unawaited(_userBloc.close());
     unawaited(_localeBloc.close());
@@ -120,6 +155,8 @@ class _AppState extends State<App> {
       RepositoryProvider.value(value: _registrationRequest),
       RepositoryProvider.value(value: _accountDeletionRequest),
       RepositoryProvider.value(value: _routeRegistry),
+      RepositoryProvider.value(value: _pendingTabSelection),
+      RepositoryProvider.value(value: _pendingActions),
       RepositoryProvider<PhoneVerificationGate>.value(
         value: _phoneVerificationGate,
       ),
@@ -134,7 +171,7 @@ class _AppState extends State<App> {
         builder: (context, themeMode, child) =>
             BlocBuilder<LocaleBloc, LocaleState>(
               builder: (context, localeState) => CoreNavigationListener(
-                onAuthenticated: _sessionEnd.onAuthenticated,
+                onAuthenticated: _pendingWiring.onAuthenticated,
                 onLoggedOut: _logout,
                 onRefreshUser: () {
                   _userBloc.add(const UserEvent.refreshUser());
@@ -197,7 +234,7 @@ class _AppState extends State<App> {
   }
 
   void _logout() {
-    unawaited(_logoutAndRefreshSession());
+    unawaited(_pendingWiring.onLoggedOut(_logoutAndRefreshSession));
   }
 
   Future<void> _logoutAndRefreshSession() async {

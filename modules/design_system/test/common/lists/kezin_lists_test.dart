@@ -63,6 +63,47 @@ void main() {
       );
     });
 
+    testWidgets('a leading tone draws the icon on a 32 tonal tile', (
+      tester,
+    ) async {
+      await pumpAction(
+        tester,
+        KezinSettingsRow(
+          title: 'Язык',
+          leadingIcon: KezinIcons.text,
+          leadingTone: KezinSettingsLeadingTone.tertiary,
+          onTap: () {},
+        ),
+        layout: _stretched,
+      );
+      final scheme = _scheme(tester);
+      final icon = tester.widget<KezinIcon>(find.byType(KezinIcon).first);
+      expect(icon.color, scheme.onTertiaryContainer);
+      final tile = tester.widget<DecoratedBox>(
+        find
+            .ancestor(
+              of: find.byType(KezinIcon).first,
+              matching: find.byType(DecoratedBox),
+            )
+            .first,
+      );
+      expect(
+        (tile.decoration as ShapeDecoration).color,
+        scheme.tertiaryContainer,
+      );
+      final tileRect = tester.getRect(
+        find
+            .ancestor(
+              of: find.byType(KezinIcon).first,
+              matching: find.byType(DecoratedBox),
+            )
+            .first,
+      );
+      expect(tileRect.size, const Size.square(KezinSize.settingsLeadingTile));
+      // The row keeps its 56 height.
+      expect(tester.getRect(find.byType(KezinSettingsRow)).height, 56);
+    });
+
     testWidgets('grows for a description and for the switch', (tester) async {
       await pumpAction(
         tester,
