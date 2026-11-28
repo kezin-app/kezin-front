@@ -43,9 +43,6 @@ class AdminAppLocalizationsKk extends AdminAppLocalizations {
   String get devTalkerDockRight => 'Talker басқаруын солға жылжыту';
 
   @override
-  String get adminAccessRequired => 'Тек әкімшілер кіре алады.';
-
-  @override
   String get sessionLoadFailureTitle =>
       'Әкімші сессиясын жүктеу мүмкін болмады';
 

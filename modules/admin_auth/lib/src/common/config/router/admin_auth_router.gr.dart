@@ -27,22 +27,6 @@ class AdminAuthWrapperRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [AdminOtpScreen]
-class AdminOtpRoute extends PageRouteInfo<void> {
-  const AdminOtpRoute({List<PageRouteInfo>? children})
-    : super(AdminOtpRoute.name, initialChildren: children);
-
-  static const String name = 'AdminOtpRoute';
-
-  static PageInfo page = PageInfo(
-    name,
-    builder: (data) {
-      return const AdminOtpScreen();
-    },
-  );
-}
-
-/// generated route for
 /// [AdminSignInScreen]
 class AdminSignInRoute extends PageRouteInfo<void> {
   const AdminSignInRoute({List<PageRouteInfo>? children})

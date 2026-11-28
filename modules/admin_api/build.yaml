@@ -1,0 +1,13 @@
+targets:
+  $default:
+    builders:
+      injectable_generator:injectable_builder:
+        generate_for:
+          - lib/src/**.dart
+        options:
+          auto_register: true
+          generate_for_injectable: true
+
+      injectable_generator:injectable_config_builder:
+        generate_for:
+          - lib/src/config/di/admin_api_di.dart

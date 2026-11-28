@@ -10,6 +10,9 @@ groups:
   shared:
     - shared
 
+  admin_api:
+    - admin_api
+
   features:
     - admin_auth
     - admin_users
@@ -35,6 +38,12 @@ modules:
         - core
         - ui
 
+  admin_api:
+    path: modules/admin_api
+    allow:
+      groups:
+        - core
+
   admin_auth:
     path: modules/admin_auth
     allow:
@@ -42,6 +51,7 @@ modules:
         - core
         - ui
         - shared
+        - admin_api
 
   admin_users:
     path: modules/admin_users
@@ -50,6 +60,7 @@ modules:
         - core
         - ui
         - shared
+        - admin_api
 
   client_auth:
     path: modules/client_auth

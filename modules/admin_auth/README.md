@@ -2,31 +2,45 @@
 
 ## Responsibility
 
-Owns the complete admin sign-in flow: email and OTP presentation, authentication state, API access, token persistence, localization, DI, and routes.
+Owns staff sign-in with e-mail and password (BRQ-13 R11, A16; D-32, no
+code or MFA step) and the interim in-memory staff session, with their
+localization, DI and routes.
 
 ## Features
 
-- `auth`: login, OTP verification, refresh, logout, and notification-token registration.
+- `sign_in`: the sign-in form, error-code mapping (wrong credentials,
+  lockout with `blocked_until`, disabled, suspended, rate limited) and
+  opening the in-memory session.
+- `session`: interim session state (`SessionBloc`) read from the in-memory
+  store; replaced by `staff_session` (refresh, idle sign-out, server
+  sign-out) in story 201.4.
+
+Until the staff auth backend exists, `FakeSignInRemoteDataSource` serves
+`SignInRemoteDataSource` with seeded accounts (see its doc comment);
+`SignInRemoteDataSourceImpl` on the generated `admin_api` client replaces
+it by one DI annotation.
 
 ## Public API
 
 - localization delegate;
 - DI package module;
-- `adminAuthRoutes` and generated route classes.
+- `adminAuthRoutes` and generated route classes;
+- `SessionBloc`, `StaffMember`, `StaffRole`.
 
 ## External DI dependencies
 
-- named public and protected `ApiClient` instances;
-- `TokenStorage`, `DeviceInfoService`, and analytics services from `core`.
+- `AdminApi` and `StaffAccessTokenStore` from `admin_api`;
+- analytics services from `core`.
 
 ## Routes
 
-- `sign-in` with the initial email screen;
-- `sign-in/otp` for code verification.
+- `sign-in` with the sign-in form as its only child.
 
-## Endpoints
+## Session storage
 
-All paths are private constants in `admin_auth_api_endpoints.dart` and cover login, verification, refresh, logout, and device notifications.
+The access token is kept in memory only, in `StaffAccessTokenStore`; the
+refresh token is the httpOnly cookie `kezin_staff_refresh`, which the app
+never reads or stores (D-8). A reload starts signed out until 201.4.
 
 ## Assets
 

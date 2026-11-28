@@ -105,41 +105,9 @@ String toString() {
 
 
 /// @nodoc
-
-
-class SessionAccessDeniedAcknowledgedEvent implements SessionEvent {
-  const SessionAccessDeniedAcknowledgedEvent();
-  
-
-
-
-
-
-
-@override
-bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionAccessDeniedAcknowledgedEvent);
-}
-
-
-@override
-int get hashCode => runtimeType.hashCode;
-
-@override
-String toString() {
-    return 'SessionEvent.accessDeniedAcknowledged()';
-}
-
-
-}
-
-
-
-
-/// @nodoc
 mixin _$SessionState {
 
- User? get user; bool get accessDenied; StateStatus get status;
+ StaffMember? get staff; StateStatus get status;
 /// Create a copy of SessionState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -151,20 +119,20 @@ $SessionStateCopyWith<SessionState> get copyWith => _$SessionStateCopyWithImpl<S
 @override
 bool operator ==(Object other) {
   final _this = this as SessionState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionState&&(identical(other.user, _this.user) || other.user == _this.user)&&(identical(other.accessDenied, _this.accessDenied) || other.accessDenied == _this.accessDenied)&&(identical(other.status, _this.status) || other.status == _this.status));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionState&&(identical(other.staff, _this.staff) || other.staff == _this.staff)&&(identical(other.status, _this.status) || other.status == _this.status));
 }
 
 
 @override
 int get hashCode {
   final _this = this as SessionState;
-  return Object.hash(runtimeType,_this.user,_this.accessDenied,_this.status);
+  return Object.hash(runtimeType,_this.staff,_this.status);
 }
 
 @override
 String toString() {
   final _this = this as SessionState;
-  return 'SessionState(user: ${_this.user}, accessDenied: ${_this.accessDenied}, status: ${_this.status})';
+  return 'SessionState(staff: ${_this.staff}, status: ${_this.status})';
 }
 
 
@@ -175,7 +143,7 @@ abstract mixin class $SessionStateCopyWith<$Res>  {
   factory $SessionStateCopyWith(SessionState value, $Res Function(SessionState) _then) = _$SessionStateCopyWithImpl;
 @useResult
 $Res call({
- User? user, bool accessDenied, StateStatus status
+ StaffMember? staff, StateStatus status
 });
 
 
@@ -192,11 +160,10 @@ class _$SessionStateCopyWithImpl<$Res>
 
 /// Create a copy of SessionState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? user = freezed,Object? accessDenied = null,Object? status = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? staff = freezed,Object? status = null,}) {
   return _then(SessionState(
-user: freezed == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
-as User?,accessDenied: null == accessDenied ? _self.accessDenied : accessDenied // ignore: cast_nullable_to_non_nullable
-as bool,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+staff: freezed == staff ? _self.staff : staff // ignore: cast_nullable_to_non_nullable
+as StaffMember?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as StateStatus,
   ));
 }
@@ -218,11 +185,10 @@ $StateStatusCopyWith<$Res> get status {
 
 
 class _SessionState implements SessionState {
-  const _SessionState({this.user, this.accessDenied = false, this.status = const StateStatus.initial()});
+  const _SessionState({this.staff, this.status = const StateStatus.initial()});
   
 
-@override final  User? user;
-@override@JsonKey() final  bool accessDenied;
+@override final  StaffMember? staff;
 @override@JsonKey() final  StateStatus status;
 
 /// Create a copy of SessionState
@@ -235,18 +201,18 @@ _$SessionStateCopyWith<_SessionState> get copyWith => __$SessionStateCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionState&&(identical(other.user, user) || other.user == user)&&(identical(other.accessDenied, accessDenied) || other.accessDenied == accessDenied)&&(identical(other.status, status) || other.status == status));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionState&&(identical(other.staff, staff) || other.staff == staff)&&(identical(other.status, status) || other.status == status));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,user,accessDenied,status);
+    return Object.hash(runtimeType,staff,status);
 }
 
 @override
 String toString() {
-    return 'SessionState(user: $user, accessDenied: $accessDenied, status: $status)';
+    return 'SessionState(staff: $staff, status: $status)';
 }
 
 
@@ -257,7 +223,7 @@ abstract mixin class _$SessionStateCopyWith<$Res> implements $SessionStateCopyWi
   factory _$SessionStateCopyWith(_SessionState value, $Res Function(_SessionState) _then) = __$SessionStateCopyWithImpl;
 @override @useResult
 $Res call({
- User? user, bool accessDenied, StateStatus status
+ StaffMember? staff, StateStatus status
 });
 
 
@@ -274,11 +240,10 @@ class __$SessionStateCopyWithImpl<$Res>
 
 /// Create a copy of SessionState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? user = freezed,Object? accessDenied = null,Object? status = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? staff = freezed,Object? status = null,}) {
   return _then(_SessionState(
-user: freezed == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
-as User?,accessDenied: null == accessDenied ? _self.accessDenied : accessDenied // ignore: cast_nullable_to_non_nullable
-as bool,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+staff: freezed == staff ? _self.staff : staff // ignore: cast_nullable_to_non_nullable
+as StaffMember?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as StateStatus,
   ));
 }

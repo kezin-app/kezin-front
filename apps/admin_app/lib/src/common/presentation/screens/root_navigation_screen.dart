@@ -27,19 +27,7 @@ class _RootNavigationScreenState extends State<RootNavigationScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => BlocConsumer<SessionBloc, SessionState>(
-    listenWhen: (previous, current) =>
-        !previous.accessDenied && current.accessDenied,
-    listener: (context, state) {
-      KezinSnackbar.show(
-        context,
-        message: context.l10n.adminAccessRequired,
-        tone: KezinSnackbarTone.error,
-      );
-      context.read<SessionBloc>().add(
-        const SessionEvent.accessDeniedAcknowledged(),
-      );
-    },
+  Widget build(BuildContext context) => BlocBuilder<SessionBloc, SessionState>(
     builder: (context, state) => Stack(
       children: [
         Positioned.fill(
@@ -47,7 +35,7 @@ class _RootNavigationScreenState extends State<RootNavigationScreen> {
             routes: (_) => [adminRouteForSessionState(state)],
           ),
         ),
-        if (state.user == null)
+        if (state.staff == null)
           if (state.status case ErrorStateStatus(:final failure))
             Positioned.fill(
               child: KezinAnswerPage(

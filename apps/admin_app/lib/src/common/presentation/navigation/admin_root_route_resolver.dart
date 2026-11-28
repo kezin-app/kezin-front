@@ -4,7 +4,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
 
 PageRouteInfo<dynamic> adminRouteForSessionState(SessionState state) {
-  if (state.user != null) {
+  if (state.staff != null) {
     return const MainNavigationRoute();
   }
 
