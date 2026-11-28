@@ -203,4 +203,136 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
   @override
   String get userDeletedMessage =>
       'Этот аккаунт был окончательно удалён. Чтобы продолжить, войдите в другой аккаунт.';
+
+  @override
+  String get ownProfileEventsCreated => 'Создано встреч';
+
+  @override
+  String get ownProfileEventsAttended => 'Посещено встреч';
+
+  @override
+  String get ownProfileRateLabel => 'Явка на ваших встречах';
+
+  @override
+  String get ownProfileRateNote =>
+      'Появится после 3 встреч с отметкой о посещении';
+
+  @override
+  String get ownProfileCancellationsLabel => 'Отмен за 90 дней';
+
+  @override
+  String ownProfileForceMajeureNote(int count) {
+    return 'Форс-мажор: $count';
+  }
+
+  @override
+  String ownProfilePercent(int value) {
+    return '$value %';
+  }
+
+  @override
+  String ownProfileMeta(String city, String months) {
+    return '$city · $months';
+  }
+
+  @override
+  String ownProfileMonthsOnPlatform(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count месяца на Kezin',
+      many: '$count месяцев на Kezin',
+      few: '$count месяца на Kezin',
+      one: '$count месяц на Kezin',
+      zero: 'Меньше месяца на Kezin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ownProfileCommercial => 'Коммерческий';
+
+  @override
+  String get ownProfileInterestsTitle => 'Интересы';
+
+  @override
+  String get ownProfileLanguagesTitle => 'Языки';
+
+  @override
+  String get ownProfileLanguageRu => 'Русский';
+
+  @override
+  String get ownProfileLanguageKk => 'Казахский';
+
+  @override
+  String get ownProfileLanguageEn => 'Английский';
+
+  @override
+  String get ownProfileLanguageOther => 'Другой';
+
+  @override
+  String get ownProfileLoadingTitle => 'Загружаем ваш профиль';
+
+  @override
+  String get ownProfileLoadingDescription => 'Это займёт немного времени.';
+
+  @override
+  String get ownProfileErrorTitle => 'Не удалось загрузить профиль';
+
+  @override
+  String get ownProfileOfflineTitle => 'Нет подключения';
+
+  @override
+  String get ownProfileOfflineDescription =>
+      'Подключитесь к интернету и повторите попытку.';
+
+  @override
+  String get ownProfileRetry => 'Повторить';
+
+  @override
+  String get ownReliabilityTitle => 'Ваша надёжность';
+
+  @override
+  String get ownReliabilityPending =>
+      'Появится после 5 подтверждений. Видно только вам.';
+
+  @override
+  String ownReliabilityBasedOn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'На основе $count подтверждённой встречи',
+      many: 'На основе $count подтверждённых встреч',
+      few: 'На основе $count подтверждённых встреч',
+      one: 'На основе $count подтверждённой встречи',
+    );
+    return '$_temp0. Видно только вам.';
+  }
+
+  @override
+  String ownReliabilityRestrictedSince(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Ограничение действует с $dateString';
+  }
+
+  @override
+  String get ownReliabilityAppeal => 'Оспорить';
+
+  @override
+  String get ownReliabilityAppealUnderReview =>
+      'Ваша апелляция на рассмотрении';
+
+  @override
+  String get ownReliabilityAppealUpheld => 'Апелляция удовлетворена';
+
+  @override
+  String get ownReliabilityAppealRejected => 'Апелляция отклонена';
+
+  @override
+  String get ownProfileValueUnavailable => '—';
+
+  @override
+  String get ownProfileEdit => 'Изменить';
 }

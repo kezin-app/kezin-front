@@ -202,4 +202,130 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
   @override
   String get userDeletedMessage =>
       'This account has been permanently deleted. Sign in with another account to continue.';
+
+  @override
+  String get ownProfileEventsCreated => 'Events created';
+
+  @override
+  String get ownProfileEventsAttended => 'Events attended';
+
+  @override
+  String get ownProfileRateLabel => 'Attendance at your events';
+
+  @override
+  String get ownProfileRateNote => 'Shown after 3 events with attendance';
+
+  @override
+  String get ownProfileCancellationsLabel => 'Cancellations in 90 days';
+
+  @override
+  String ownProfileForceMajeureNote(int count) {
+    return 'Force majeure: $count';
+  }
+
+  @override
+  String ownProfilePercent(int value) {
+    return '$value %';
+  }
+
+  @override
+  String ownProfileMeta(String city, String months) {
+    return '$city · $months';
+  }
+
+  @override
+  String ownProfileMonthsOnPlatform(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months on Kezin',
+      one: '$count month on Kezin',
+      zero: 'Less than a month on Kezin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ownProfileCommercial => 'Commercial';
+
+  @override
+  String get ownProfileInterestsTitle => 'Interests';
+
+  @override
+  String get ownProfileLanguagesTitle => 'Languages';
+
+  @override
+  String get ownProfileLanguageRu => 'Russian';
+
+  @override
+  String get ownProfileLanguageKk => 'Kazakh';
+
+  @override
+  String get ownProfileLanguageEn => 'English';
+
+  @override
+  String get ownProfileLanguageOther => 'Other';
+
+  @override
+  String get ownProfileLoadingTitle => 'Loading your profile';
+
+  @override
+  String get ownProfileLoadingDescription => 'Just a moment.';
+
+  @override
+  String get ownProfileErrorTitle => 'Could not load your profile';
+
+  @override
+  String get ownProfileOfflineTitle => 'No connection';
+
+  @override
+  String get ownProfileOfflineDescription =>
+      'Connect to the internet and try again.';
+
+  @override
+  String get ownProfileRetry => 'Try again';
+
+  @override
+  String get ownReliabilityTitle => 'Your reliability';
+
+  @override
+  String get ownReliabilityPending =>
+      'Shown after 5 confirmations. Only you see this.';
+
+  @override
+  String ownReliabilityBasedOn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Based on $count confirmed events',
+      one: 'Based on $count confirmed event',
+    );
+    return '$_temp0. Only you see this.';
+  }
+
+  @override
+  String ownReliabilityRestrictedSince(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Restriction since $dateString';
+  }
+
+  @override
+  String get ownReliabilityAppeal => 'Appeal';
+
+  @override
+  String get ownReliabilityAppealUnderReview => 'Your appeal is under review';
+
+  @override
+  String get ownReliabilityAppealUpheld => 'Appeal upheld';
+
+  @override
+  String get ownReliabilityAppealRejected => 'Appeal rejected';
+
+  @override
+  String get ownProfileValueUnavailable => '—';
+
+  @override
+  String get ownProfileEdit => 'Edit';
 }

@@ -433,6 +433,198 @@ abstract class ClientProfileLocalizations {
   /// In en, this message translates to:
   /// **'This account has been permanently deleted. Sign in with another account to continue.'**
   String get userDeletedMessage;
+
+  /// Stat tile label of the own profile: events the person created (BRQ-02 S1.1). Gender-neutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Events created'**
+  String get ownProfileEventsCreated;
+
+  /// Stat tile label of the own profile: events the person attended (BRQ-02 R15).
+  ///
+  /// In en, this message translates to:
+  /// **'Events attended'**
+  String get ownProfileEventsAttended;
+
+  /// Label of the attendance-rate tile of the organizer reputation (BRQ-02 S2.1).
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance at your events'**
+  String get ownProfileRateLabel;
+
+  /// Note under the dash of the attendance-rate tile before 3 recorded events (BRQ-02 R3, AC3).
+  ///
+  /// In en, this message translates to:
+  /// **'Shown after 3 events with attendance'**
+  String get ownProfileRateNote;
+
+  /// Label of the cancellations tile: cancellations in the last 90 days (BRQ-02 S2.1).
+  ///
+  /// In en, this message translates to:
+  /// **'Cancellations in 90 days'**
+  String get ownProfileCancellationsLabel;
+
+  /// Note of the cancellations tile: force majeure cancellations, shown separately (BRQ-02 S2.1).
+  ///
+  /// In en, this message translates to:
+  /// **'Force majeure: {count}'**
+  String ownProfileForceMajeureNote(int count);
+
+  /// A whole percent, with a space before the sign.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} %'**
+  String ownProfilePercent(int value);
+
+  /// City and time on the platform under the name in the own profile header.
+  ///
+  /// In en, this message translates to:
+  /// **'{city} · {months}'**
+  String ownProfileMeta(String city, String months);
+
+  /// Time on the platform in months (BRQ-02 S1.1).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Less than a month on Kezin} one{{count} month on Kezin} other{{count} months on Kezin}}'**
+  String ownProfileMonthsOnPlatform(int count);
+
+  /// Status label next to the name of a Commercial profile (BRQ-02 R9).
+  ///
+  /// In en, this message translates to:
+  /// **'Commercial'**
+  String get ownProfileCommercial;
+
+  /// Section title of the interests of the own profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Interests'**
+  String get ownProfileInterestsTitle;
+
+  /// Section title of the spoken languages of the own profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Languages'**
+  String get ownProfileLanguagesTitle;
+
+  /// Name of the Russian language.
+  ///
+  /// In en, this message translates to:
+  /// **'Russian'**
+  String get ownProfileLanguageRu;
+
+  /// Name of the Kazakh language.
+  ///
+  /// In en, this message translates to:
+  /// **'Kazakh'**
+  String get ownProfileLanguageKk;
+
+  /// Name of the English language.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get ownProfileLanguageEn;
+
+  /// Name of a spoken language that is none of Russian, Kazakh, English.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get ownProfileLanguageOther;
+
+  /// Title of the loading state of the own profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your profile'**
+  String get ownProfileLoadingTitle;
+
+  /// Description of the loading state of the own profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Just a moment.'**
+  String get ownProfileLoadingDescription;
+
+  /// Title of the error state of the own profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your profile'**
+  String get ownProfileErrorTitle;
+
+  /// Title of the offline state of the own profile.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection'**
+  String get ownProfileOfflineTitle;
+
+  /// Description of the offline state of the own profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to the internet and try again.'**
+  String get ownProfileOfflineDescription;
+
+  /// Retry action of the error and offline states of the own profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get ownProfileRetry;
+
+  /// Title of the private reliability card, shown only on the own profile (BRQ-02 S3).
+  ///
+  /// In en, this message translates to:
+  /// **'Your reliability'**
+  String get ownReliabilityTitle;
+
+  /// Note of the reliability card while there is no value yet (BRQ-02 R4): it appears after 5 confirmations.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown after 5 confirmations. Only you see this.'**
+  String get ownReliabilityPending;
+
+  /// Description of the reliability card: how many confirmed events it is based on, and that only the owner sees it.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Based on {count} confirmed event} other{Based on {count} confirmed events}}. Only you see this.'**
+  String ownReliabilityBasedOn(int count);
+
+  /// Line of the restricted reliability card: when the restriction started (BRQ-02 S3.3).
+  ///
+  /// In en, this message translates to:
+  /// **'Restriction since {date}'**
+  String ownReliabilityRestrictedSince(DateTime date);
+
+  /// Action of the restricted reliability card: appeal the restriction (BRQ-02 S3.4).
+  ///
+  /// In en, this message translates to:
+  /// **'Appeal'**
+  String get ownReliabilityAppeal;
+
+  /// Status line of the restricted reliability card: the appeal is being reviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your appeal is under review'**
+  String get ownReliabilityAppealUnderReview;
+
+  /// Status line of the restricted reliability card: the appeal was upheld.
+  ///
+  /// In en, this message translates to:
+  /// **'Appeal upheld'**
+  String get ownReliabilityAppealUpheld;
+
+  /// Status line of the restricted reliability card: the appeal was rejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Appeal rejected'**
+  String get ownReliabilityAppealRejected;
+
+  /// Value shown instead of a number that does not exist yet: a dash, the same in every language.
+  ///
+  /// In en, this message translates to:
+  /// **'—'**
+  String get ownProfileValueUnavailable;
+
+  /// Edit action of the own profile header; opens the profile editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get ownProfileEdit;
 }
 
 class _ClientProfileLocalizationsDelegate

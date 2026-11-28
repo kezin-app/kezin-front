@@ -204,4 +204,129 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
   @override
   String get userDeletedMessage =>
       'Бұл аккаунт біржола жойылды. Жалғастыру үшін басқа аккаунтпен кіріңіз.';
+
+  @override
+  String get ownProfileEventsCreated => 'Құрылған кездесулер';
+
+  @override
+  String get ownProfileEventsAttended => 'Қатысқан кездесулер';
+
+  @override
+  String get ownProfileRateLabel => 'Кездесулеріңізге келу';
+
+  @override
+  String get ownProfileRateNote =>
+      'Қатысу белгіленген 3 кездесуден кейін көрсетіледі';
+
+  @override
+  String get ownProfileCancellationsLabel => '90 күндегі бас тартулар';
+
+  @override
+  String ownProfileForceMajeureNote(int count) {
+    return 'Форс-мажор: $count';
+  }
+
+  @override
+  String ownProfilePercent(int value) {
+    return '$value %';
+  }
+
+  @override
+  String ownProfileMeta(String city, String months) {
+    return '$city · $months';
+  }
+
+  @override
+  String ownProfileMonthsOnPlatform(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kezin-де $count ай',
+      zero: 'Kezin-де бір айдан аз',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ownProfileCommercial => 'Коммерциялық';
+
+  @override
+  String get ownProfileInterestsTitle => 'Қызығушылықтар';
+
+  @override
+  String get ownProfileLanguagesTitle => 'Тілдер';
+
+  @override
+  String get ownProfileLanguageRu => 'Орысша';
+
+  @override
+  String get ownProfileLanguageKk => 'Қазақша';
+
+  @override
+  String get ownProfileLanguageEn => 'Ағылшынша';
+
+  @override
+  String get ownProfileLanguageOther => 'Басқа';
+
+  @override
+  String get ownProfileLoadingTitle => 'Профиліңіз жүктелуде';
+
+  @override
+  String get ownProfileLoadingDescription => 'Бір сәт күте тұрыңыз.';
+
+  @override
+  String get ownProfileErrorTitle => 'Профиль жүктелмеді';
+
+  @override
+  String get ownProfileOfflineTitle => 'Байланыс жоқ';
+
+  @override
+  String get ownProfileOfflineDescription =>
+      'Интернетке қосылып, қайталап көріңіз.';
+
+  @override
+  String get ownProfileRetry => 'Қайталау';
+
+  @override
+  String get ownReliabilityTitle => 'Сенімділігіңіз';
+
+  @override
+  String get ownReliabilityPending =>
+      '5 растаудан кейін көрсетіледі. Тек сізге көрінеді.';
+
+  @override
+  String ownReliabilityBasedOn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count расталған кездесу негізінде',
+    );
+    return '$_temp0. Тек сізге көрінеді.';
+  }
+
+  @override
+  String ownReliabilityRestrictedSince(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Шектеу $dateString бастап күшінде';
+  }
+
+  @override
+  String get ownReliabilityAppeal => 'Шағымдану';
+
+  @override
+  String get ownReliabilityAppealUnderReview => 'Шағымыңыз қаралуда';
+
+  @override
+  String get ownReliabilityAppealUpheld => 'Шағым қанағаттандырылды';
+
+  @override
+  String get ownReliabilityAppealRejected => 'Шағым қабылданбады';
+
+  @override
+  String get ownProfileValueUnavailable => '—';
+
+  @override
+  String get ownProfileEdit => 'Өзгерту';
 }
