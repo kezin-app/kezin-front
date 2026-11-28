@@ -43,11 +43,24 @@ class UserProfileAppBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return SliverAppBar(
       pinned: true,
-      leading: IconButton(icon: const Icon(Icons.share), onPressed: onShare),
+      leading: Padding(
+        padding: const EdgeInsets.all(KezinSpacing.spacing4),
+        child: IconButton.filledTonal(
+          icon: const Icon(Icons.share),
+          onPressed: onShare,
+        ),
+      ),
       actions: [
-        IconButton(icon: const KezinIcon(KezinIcons.pencil), onPressed: onEdit),
+        Padding(
+          padding: const EdgeInsets.all(KezinSpacing.spacing4),
+          child: IconButton.filledTonal(
+            icon: const KezinIcon(KezinIcons.pencil),
+            onPressed: onEdit,
+          ),
+        ),
+        const SizedBox(width: KezinSpacing.spacing8),
       ],
-      expandedHeight: 200,
+      expandedHeight: 240,
       flexibleSpace: LayoutBuilder(
         builder: (context, constraints) {
           final topPadding = MediaQuery.paddingOf(context).top;
@@ -173,10 +186,10 @@ class ExpandedHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fullName = this.fullName;
-    final email = this.email;
-    final phoneNumber = this.phoneNumber;
+    // One line under the name, like the Telegram settings: phone · e-mail.
+    final contact = [?phoneNumber, ?email].join(' · ');
     return Padding(
-      padding: const EdgeInsets.only(top: 70, bottom: 12),
+      padding: const EdgeInsets.only(top: 64, bottom: 16),
       child: FittedBox(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.end,
@@ -207,33 +220,31 @@ class ExpandedHeader extends StatelessWidget {
                 excludeFromSemantics: fullName != null || onAvatarTap != null,
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: KezinSpacing.spacing12),
             if (fullName != null)
               ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 200),
+                constraints: const BoxConstraints(maxWidth: 320),
                 child: Text(
                   fullName,
-                  style: context.kezinText.titleLarge?.copyWith(
+                  textAlign: TextAlign.center,
+                  style: context.kezinText.headlineSmall?.copyWith(
                     overflow: TextOverflow.ellipsis,
                   ),
                   maxLines: 1,
                 ),
               ),
-            if (email != null) ...[
+            if (contact.isNotEmpty) ...[
               const SizedBox(height: KezinSpacing.spacing4),
-              Text(
-                email,
-                style: context.kezinText.bodyMedium?.copyWith(
-                  color: context.kezinColors.onSurfaceVariant,
-                ),
-              ),
-            ],
-            if (phoneNumber != null) ...[
-              const SizedBox(height: KezinSpacing.spacing4),
-              Text(
-                phoneNumber,
-                style: context.kezinText.bodyMedium?.copyWith(
-                  color: context.kezinColors.onSurfaceVariant,
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 320),
+                child: Text(
+                  contact,
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.kezinText.bodyMedium?.copyWith(
+                    color: context.kezinColors.onSurfaceVariant,
+                  ),
                 ),
               ),
             ],

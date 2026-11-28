@@ -4,6 +4,7 @@ import 'package:design_system/src/common/display/kezin_badge.dart';
 import 'package:design_system/src/common/inputs/kezin_field_availability.dart';
 import 'package:design_system/src/common/lists/internal/kezin_list_group_scope.dart';
 import 'package:design_system/src/common/lists/internal/kezin_list_row_frame.dart';
+import 'package:design_system/src/common/lists/internal/kezin_settings_leading_tile.dart';
 import 'package:design_system/src/common/lists/internal/kezin_settings_row_content.dart';
 import 'package:design_system/src/common/lists/kezin_grouped_row.dart';
 import 'package:design_system/src/common/selection/kezin_switch.dart';
@@ -13,6 +14,10 @@ import 'package:design_system/src/foundation/icons/kezin_icons.dart';
 import 'package:design_system/src/foundation/tokens/kezin_size.dart';
 import 'package:design_system/src/foundation/tokens/kezin_spacing.dart';
 import 'package:material_ui/material_ui.dart';
+
+/// The colour role of a leading icon drawn on a tonal tile (the profile
+/// menu): the container role of the tile and its on-colour for the icon.
+enum KezinSettingsLeadingTone { primary, secondary, tertiary }
 
 /// Figma property `Accessory` of `Shared/ListItem/Settings`.
 enum KezinSettingsAccessory {
@@ -56,6 +61,7 @@ class KezinSettingsRow extends StatelessWidget implements KezinGroupedRow {
     required this.title,
     this.description,
     this.leadingIcon,
+    this.leadingTone,
     this.value,
     this.valueMaxLines = 1,
     this.badge,
@@ -81,6 +87,11 @@ class KezinSettingsRow extends StatelessWidget implements KezinGroupedRow {
 
   /// Figma `Leading Icon`; null is `Show Leading=false`.
   final KezinIcons? leadingIcon;
+
+  /// Draws [leadingIcon] on a rounded tonal tile of this colour role
+  /// instead of bare; null keeps the bare icon. Ignored for a destructive
+  /// row, whose icon stays `Error`.
+  final KezinSettingsLeadingTone? leadingTone;
 
   /// Figma `Value`; null is `Show Value=false`.
   final String? value;
@@ -112,6 +123,22 @@ class KezinSettingsRow extends StatelessWidget implements KezinGroupedRow {
 
   @override
   bool get hasLeading => leadingIcon != null;
+
+  KezinSettingsLeadingTile? _tile(ColorScheme scheme) => switch (leadingTone) {
+    KezinSettingsLeadingTone.primary => KezinSettingsLeadingTile(
+      fill: scheme.primaryContainer,
+      icon: scheme.onPrimaryContainer,
+    ),
+    KezinSettingsLeadingTone.secondary => KezinSettingsLeadingTile(
+      fill: scheme.secondaryContainer,
+      icon: scheme.onSecondaryContainer,
+    ),
+    KezinSettingsLeadingTone.tertiary => KezinSettingsLeadingTile(
+      fill: scheme.tertiaryContainer,
+      icon: scheme.onTertiaryContainer,
+    ),
+    null => null,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -176,6 +203,7 @@ class KezinSettingsRow extends StatelessWidget implements KezinGroupedRow {
         titleColor: destructive ? scheme.error : scheme.onSurface,
         leadingIcon: leadingIcon,
         leadingColor: destructive ? scheme.error : scheme.primary,
+        leadingTile: destructive ? null : _tile(scheme),
         description: description,
         value: value,
         valueMaxLines: valueMaxLines,
