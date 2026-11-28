@@ -7,7 +7,9 @@ abstract final class ClientProfileApiEndpoints {
   static const String avatar = '$me/avatar';
   static const String accountDeletion = '$me/delete-request';
   static const String sessions = '/auth/sessions';
-  static const String logOut = '/auth/logout';
+
+  /// Contract `auth_sign_out`.
+  static const String signOut = '/v1/auth/sign-out';
 
   static String session(String sessionId) => '$sessions/$sessionId';
 }

@@ -121,8 +121,14 @@ class UserProfileRemoteDataSourceImpl implements UserProfileRemoteDataSource {
 
   @override
   Future<void> logOut() async {
+    // `AuthSignOutRequest`: this device only. The request does not report a
+    // session end to the app: the user is leaving anyway.
     await _apiClient.post<Map<String, dynamic>>(
-      ClientProfileApiEndpoints.logOut,
+      ClientProfileApiEndpoints.signOut,
+      data: const {'scope': 'this_device'},
+      options: const ApiOptions(
+        extra: {ApiConstants.silentSessionEndExtra: true},
+      ),
     );
   }
 

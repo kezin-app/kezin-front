@@ -1,4 +1,5 @@
 import 'package:core/api/internal/auth_token_refresher.dart';
+import 'package:core/api/models/session_end_reason.dart';
 import 'package:core/api/storage/token_storage.dart';
 import 'package:core/utils/constants/api_constants.dart';
 import 'package:dio/dio.dart';
@@ -14,7 +15,10 @@ class AuthInterceptor extends QueuedInterceptor {
   final Dio _dio;
   final AuthTokenRefresher _tokenRefresher;
   final TokenStorage _tokenStorage;
-  final Future<void> Function()? onUnauthorized;
+
+  /// Called once when the session has ended and the tokens are cleared,
+  /// with the reason (BRQ-01 A18, A19).
+  final Future<void> Function(SessionEndReason reason)? onUnauthorized;
 
   bool _isRefreshing = false;
   Future<void>? _refreshFuture;
@@ -45,41 +49,111 @@ class AuthInterceptor extends QueuedInterceptor {
   ) async {
     if (err.response?.statusCode != 401) return handler.next(err);
 
+    final silent =
+        err.requestOptions.extra[ApiConstants.silentSessionEndExtra] == true;
+
     final path = err.requestOptions.path;
     if (path.contains(AuthTokenRefresher.refreshPath) ||
         path.contains('refresh')) {
-      await _handleUnauthorized();
+      await _handleUnauthorized(
+        SessionEndReason.fromErrorCode(_errorCodeOf(err)),
+        silent: silent,
+      );
       return handler.reject(_toUnauthorizedError(err));
     }
 
     final hasRefresh = await _tokenStorage.containsRefreshToken();
     if (!hasRefresh) {
-      await _handleUnauthorized();
+      await _handleUnauthorized(SessionEndReason.expired, silent: silent);
       return handler.reject(_toUnauthorizedError(err));
     }
 
     try {
-      if (!_isRefreshing) {
-        _isRefreshing = true;
-        _refreshFuture = _tokenRefresher.refresh().whenComplete(
-          () => _isRefreshing = false,
+      // Another request may already have rotated the tokens while this one
+      // was in flight: then only the retry is left (one refresh serves all
+      // concurrent requests).
+      if (!await _wasRefreshedSince(err.requestOptions)) {
+        if (!_isRefreshing) {
+          _isRefreshing = true;
+          _refreshFuture = _tokenRefresher.refresh().whenComplete(
+            () => _isRefreshing = false,
+          );
+        }
+        await _refreshFuture;
+      }
+    } on DioException catch (error) {
+      if (!_endsSession(error)) {
+        // A connection problem or a server failure is not the end of the
+        // session: the tokens stay and the request fails with its error.
+        return handler.reject(
+          DioException(
+            requestOptions: err.requestOptions,
+            response: error.response,
+            type: error.type,
+            error: error.error,
+            stackTrace: error.stackTrace,
+            message: error.message,
+          ),
         );
       }
-      await _refreshFuture;
-
-      final response = await _retry(err.requestOptions);
-      return handler.resolve(response);
-    } on Exception catch (_) {
-      await _handleUnauthorized();
+      await _handleUnauthorized(
+        SessionEndReason.fromErrorCode(_errorCodeOf(error)),
+        silent: silent,
+      );
+      return handler.reject(_toUnauthorizedError(err));
+    } on Object catch (_) {
+      await _handleUnauthorized(SessionEndReason.expired, silent: silent);
       return handler.reject(_toUnauthorizedError(err));
     }
+
+    try {
+      final response = await _retry(err.requestOptions);
+      return handler.resolve(response);
+    } on DioException catch (retryError) {
+      // The retry's own failure is that request's error, not a session end.
+      return handler.reject(retryError);
+    } on Object catch (_) {
+      await _handleUnauthorized(SessionEndReason.expired, silent: silent);
+      return handler.reject(_toUnauthorizedError(err));
+    }
+  }
+
+  /// A rejection by the backend ends the session; no response (connection,
+  /// timeout), a server failure, a timeout status or a rate limit does not.
+  static bool _endsSession(DioException error) {
+    final status = error.response?.statusCode;
+    if (status == null) return false;
+    return status >= 400 && status < 500 && status != 408 && status != 429;
+  }
+
+  static String? _errorCodeOf(DioException error) {
+    final data = error.response?.data;
+    if (data is! Map) return null;
+    final details = data['details'];
+    if (details is! Map) return null;
+    final code = details['error_code'];
+    return code is String ? code : null;
+  }
+
+  /// Whether the access token stored now differs from the one [request]
+  /// was sent with.
+  Future<bool> _wasRefreshedSince(RequestOptions request) async {
+    final sent = request.headers[ApiConstants.authorizationHeader];
+    final current = await _tokenStorage.getAccessToken();
+    return current != null && sent != '${ApiConstants.bearerPrefix} $current';
   }
 
   Future<Response<dynamic>> _retry(RequestOptions original) async {
     final token = await _tokenStorage.getAccessToken();
     if (token == null) throw Exception('No access token after refresh');
 
-    return _dio.request<dynamic>(
+    // A client of its own, without the auth interceptor: a request made
+    // from inside this queued interceptor would wait for itself, and the
+    // retry happens once. The headers of the original request travel with
+    // it.
+    final retryDio = Dio(_dio.options)
+      ..httpClientAdapter = _dio.httpClientAdapter;
+    return retryDio.request<dynamic>(
       original.path,
       data: original.data,
       queryParameters: original.queryParameters,
@@ -109,7 +183,10 @@ class AuthInterceptor extends QueuedInterceptor {
     );
   }
 
-  Future<void> _handleUnauthorized() {
+  Future<void> _handleUnauthorized(
+    SessionEndReason reason, {
+    required bool silent,
+  }) {
     if (_sessionInvalidated) {
       return Future<void>.value();
     }
@@ -119,7 +196,7 @@ class AuthInterceptor extends QueuedInterceptor {
       return activeCleanup;
     }
 
-    final cleanup = _clearUnauthorizedSession();
+    final cleanup = _clearUnauthorizedSession(reason, silent: silent);
     _sessionInvalidated = true;
     _unauthorizedFuture = cleanup;
     return cleanup.whenComplete(() {
@@ -129,9 +206,12 @@ class AuthInterceptor extends QueuedInterceptor {
     });
   }
 
-  Future<void> _clearUnauthorizedSession() async {
+  Future<void> _clearUnauthorizedSession(
+    SessionEndReason reason, {
+    required bool silent,
+  }) async {
     await _tokenStorage.clearTokens();
-    await onUnauthorized?.call();
+    if (!silent) await onUnauthorized?.call(reason);
   }
 
   DioException _toUnauthorizedError(DioException source) {

@@ -8,6 +8,7 @@ import 'package:core/api/models/api_form_data.dart';
 import 'package:core/api/models/api_options.dart';
 import 'package:core/api/models/api_progress_callback.dart';
 import 'package:core/api/models/api_response.dart';
+import 'package:core/api/models/session_end_reason.dart';
 import 'package:core/api/storage/token_storage.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';

@@ -5,6 +5,7 @@ import 'package:client_app/src/common/config/localization/app_localization_confi
 import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_app/src/common/presentation/navigation/build_client_route_registry.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
+import 'package:client_app/src/common/presentation/navigation/session_end_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/settled_user.dart';
 import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
 import 'package:client_auth/client_auth.dart';
@@ -27,7 +28,8 @@ class App extends StatefulWidget {
 class _AppState extends State<App> {
   final ValueNotifier<bool> _showTalkerDock = ValueNotifier<bool>(true);
   late final ApiClientFactory _apiClientFactory = sl<ApiClientFactory>();
-  late final Future<void> Function() _unauthorizedHandler = _handleUnauthorized;
+  late final Future<void> Function(SessionEndReason) _sessionEndHandler =
+      _handleSessionEnd;
   late final CoreNavigationBloc _navigationBloc = CoreNavigationBloc();
   late final ClientAppRouter _appRouter = ClientAppRouter();
   final SignInRequest _signInRequest = SignInRequest();
@@ -45,6 +47,11 @@ class _AppState extends State<App> {
       );
   late final UserBloc _userBloc = sl<UserBloc>()
     ..add(const UserEvent.refreshUser());
+  late final SessionEndCoordinator _sessionEnd = SessionEndCoordinator(
+    userBloc: _userBloc,
+    signInRequest: _signInRequest,
+    context: () => _appRouter.navigatorKey.currentContext,
+  );
   late final LocaleBloc _localeBloc = sl<LocaleBloc>()
     ..add(
       LocaleEvent.started(
@@ -66,12 +73,12 @@ class _AppState extends State<App> {
   @override
   void initState() {
     super.initState();
-    _apiClientFactory.registerUnauthorizedHandler(_unauthorizedHandler);
+    _apiClientFactory.registerSessionEndHandler(_sessionEndHandler);
   }
 
   @override
   void dispose() {
-    _apiClientFactory.unregisterUnauthorizedHandler(_unauthorizedHandler);
+    _apiClientFactory.unregisterSessionEndHandler(_sessionEndHandler);
     _showTalkerDock.dispose();
     _signInRequest.dispose();
     _registrationRequest.dispose();
@@ -103,7 +110,11 @@ class _AppState extends State<App> {
             BlocBuilder<LocaleBloc, LocaleState>(
               builder: (context, localeState) => CoreNavigationListener(
                 onAuthenticated: () {
-                  _userBloc.add(const UserEvent.refreshUser());
+                  // After an expired session the flow closes once the user
+                  // is refreshed; otherwise the user is just refreshed.
+                  if (!_sessionEnd.completeReSignIn()) {
+                    _userBloc.add(const UserEvent.refreshUser());
+                  }
                 },
                 onLoggedOut: _logout,
                 onRefreshUser: () {
@@ -174,9 +185,11 @@ class _AppState extends State<App> {
     _userBloc.add(const UserEvent.logout());
   }
 
-  Future<void> _handleUnauthorized() async {
+  Future<void> _handleSessionEnd(SessionEndReason reason) async {
+    // Not awaited: the interceptor waits for this handler, and the dialog
+    // waits for the user.
     if (mounted) {
-      _userBloc.add(const UserEvent.refreshUser());
+      unawaited(_sessionEnd.handle(reason));
     }
   }
 

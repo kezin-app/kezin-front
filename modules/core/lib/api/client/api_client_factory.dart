@@ -9,6 +9,7 @@ class ApiClientFactory {
   final Talker talker;
   final List<ApiRequestHeadersProvider> _headersProviders = [];
   Future<void> Function()? _unauthorizedHandler;
+  Future<void> Function(SessionEndReason reason)? _sessionEndHandler;
 
   void registerHeadersProvider(ApiRequestHeadersProvider provider) {
     if (_headersProviders.any((item) => identical(item, provider))) {
@@ -17,6 +18,24 @@ class ApiClientFactory {
     _headersProviders.add(provider);
   }
 
+  /// Called when the session ended, with the reason (Story 101.5); it sees
+  /// the same endings as [registerUnauthorizedHandler].
+  void registerSessionEndHandler(
+    Future<void> Function(SessionEndReason reason) handler,
+  ) {
+    _sessionEndHandler = handler;
+  }
+
+  void unregisterSessionEndHandler(
+    Future<void> Function(SessionEndReason reason) handler,
+  ) {
+    if (identical(_sessionEndHandler, handler)) {
+      _sessionEndHandler = null;
+    }
+  }
+
+  /// Reason-less handler, kept for apps that only need to know the session
+  /// ended.
   void registerUnauthorizedHandler(Future<void> Function() handler) {
     _unauthorizedHandler = handler;
   }
@@ -46,7 +65,8 @@ class ApiClientFactory {
     return ApiClient._(dio);
   }
 
-  Future<void> _notifyUnauthorized() async {
+  Future<void> _notifyUnauthorized(SessionEndReason reason) async {
+    await _sessionEndHandler?.call(reason);
     await _unauthorizedHandler?.call();
   }
 

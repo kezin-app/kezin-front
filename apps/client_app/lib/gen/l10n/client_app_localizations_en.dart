@@ -174,4 +174,27 @@ class ClientAppLocalizationsEn extends ClientAppLocalizations {
 
   @override
   String get retry => 'Try again';
+
+  @override
+  String get sessionExpiredTitle => 'Your session has expired';
+
+  @override
+  String get sessionExpiredDescription =>
+      'Sign in again to continue where you left off.';
+
+  @override
+  String get sessionExpiredSignIn => 'Sign in';
+
+  @override
+  String get sessionExpiredNotNow => 'Not now';
+
+  @override
+  String get sessionRevokedTitle => 'You were signed out';
+
+  @override
+  String get sessionRevokedDescription =>
+      'Your session was ended on another device. You can keep browsing as a guest.';
+
+  @override
+  String get sessionRevokedOk => 'OK';
 }
