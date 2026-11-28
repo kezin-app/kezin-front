@@ -9,7 +9,8 @@ import 'package:widgetbook/widgetbook.dart';
 /// `Product / Desktop / Moderation`: the moderation queue components of the
 /// Web Admin (BRQ-13 S1, A2, A3): `DeadlineBadge`, `QueueTable`,
 /// `QueueFilterContent` and the case view parts `CaseSection`, `CaseFacts`,
-/// `CaseTimeline` and `CaseListTable`, one use case per deadline state and
+/// `CaseTimeline`, `CaseListTable` and the `ActionForm` of the action dialog
+/// (story 202.4), one use case per deadline state and
 /// per table state. They are composed from design-system components and are
 /// still to be drawn in Figma (deferred-work entries of stories 202.1 and
 /// 202.2). Sample texts are catalogue content, not app text.
@@ -25,6 +26,7 @@ abstract final class DesktopModerationFolder {
     'CaseFacts',
     'CaseTimeline',
     'CaseListTable',
+    'ActionForm',
   ];
 
   static const List<double> badgeWidths = [240, 160];
@@ -36,6 +38,13 @@ abstract final class DesktopModerationFolder {
   static const double tableHeight = 560;
 
   static const List<double> caseWidths = [720, 480];
+
+  static const List<String> actionFormStates = [
+    'Warn',
+    'Suspend',
+    'Restore',
+    'Error',
+  ];
 
   static const KezinCaseListTableLabels caseListLabels =
       KezinCaseListTableLabels(
@@ -228,6 +237,7 @@ abstract final class DesktopModerationFolder {
     _caseFacts(),
     _caseTimeline(),
     _caseListTable(),
+    _actionForm(),
   ];
 
   static WidgetbookFolder folder() =>
@@ -399,6 +409,104 @@ abstract final class DesktopModerationFolder {
         ),
     ],
   );
+
+  static WidgetbookComponent _actionForm() => WidgetbookComponent(
+    name: 'ActionForm',
+    useCases: [
+      for (final state in actionFormStates)
+        WidgetbookUseCase(
+          name: state,
+          builder: (context) => ActionStage(
+            width: _width(context, caseWidths),
+            child: Padding(
+              padding: const EdgeInsets.all(KezinSpacing.spacing16),
+              child: _ActionFormHost(state: state),
+            ),
+          ),
+        ),
+    ],
+  );
+}
+
+/// Holds the controllers so the fields can be typed in.
+class _ActionFormHost extends StatefulWidget {
+  const _ActionFormHost({required this.state});
+
+  final String state;
+
+  @override
+  State<_ActionFormHost> createState() => _ActionFormHostState();
+}
+
+class _ActionFormHostState extends State<_ActionFormHost> {
+  final _reason = TextEditingController();
+  final _days = TextEditingController(text: '14');
+  Object? _type;
+  String? _rule;
+
+  @override
+  void initState() {
+    super.initState();
+    _type = switch (widget.state) {
+      'Suspend' => 'suspend',
+      'Restore' => 'restore',
+      _ => 'warn',
+    };
+    _rule = widget.state == 'Restore' ? null : 'P6';
+  }
+
+  @override
+  void dispose() {
+    _reason.dispose();
+    _days.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final suspend = widget.state == 'Suspend';
+    final restore = widget.state == 'Restore';
+    final failed = widget.state == 'Error';
+    return KezinModerationActionForm<Object>(
+      typeLabel: 'Действие',
+      typeOptions: const [
+        KezinSelectOption(value: 'warn', label: 'Предупредить'),
+        KezinSelectOption(value: 'suspend', label: 'Приостановить аккаунт'),
+        KezinSelectOption(value: 'restore', label: 'Восстановить'),
+      ],
+      type: _type,
+      onTypeChanged: restore ? null : (value) => setState(() => _type = value),
+      ruleLabel: 'Правило',
+      ruleOptions: const [
+        KezinSelectOption(value: 'P6', label: 'P6 · Мошенничество и обман'),
+        KezinSelectOption(value: 'P12', label: 'P12 · Травля и угрозы'),
+      ],
+      rule: _rule,
+      onRuleChanged: (value) => setState(() => _rule = value),
+      ruleRequired: !restore,
+      ruleError: failed ? 'Выберите правило' : null,
+      reasonLabel: 'Основание',
+      reasonController: _reason,
+      reasonRequired: !restore,
+      reasonError: failed ? 'Опишите основание' : null,
+      reasonMaxLength: 1000,
+      duration: suspend
+          ? KezinActionTextInput(
+              label: 'Срок, дней',
+              controller: _days,
+              helperText: 'От 7 до 90 дней.',
+              digitsOnly: true,
+            )
+          : null,
+      noticeTitle: suspend ? 'Что произойдёт' : null,
+      notice: suspend
+          ? 'Будущие опубликованные встречи снимутся с публикации, '
+                'участники получат уведомление, чаты будут заморожены.'
+          : null,
+      errorTitle: failed ? 'Действие не применено' : null,
+      errorMessage: failed ? 'Повторите попытку.' : null,
+    );
+  }
 }
 
 /// Holds the selections so taps change them.

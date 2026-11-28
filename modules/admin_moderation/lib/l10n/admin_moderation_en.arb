@@ -459,6 +459,216 @@
   "caseInterimBannerMessage": "This S1 case needs an interim measure: hide the content or suspend pending review. It stays flagged until one is applied.",
   "caseInterimDialogTitle": "Interim measure required",
   "caseInterimDialogDescription": "An S1 case needs an interim measure at once: hide the content or suspend pending review. If you apply it later, the case stays flagged until it is applied.",
-  "caseInterimDialogUnavailable": "Applying an action is not available yet.",
-  "caseInterimDialogLater": "Apply later"
+  "caseInterimDialogLater": "Apply later",
+  "caseActionApplyButton": "Apply action",
+  "caseActionDialogTitle": "Apply action",
+  "caseActionDialogDescription": "The user is told the rule, the facts and how to appeal. The action is logged and cannot be edited or deleted.",
+  "caseActionInterimDialogTitle": "Apply interim measure",
+  "caseActionInterimDialogDescription": "Hide the content or suspend the account pending review. The action is logged as an interim measure.",
+  "caseActionRestoreDialogTitle": "Restore",
+  "caseActionRestoreDialogDescription": "Reverts the earlier action: {action}.",
+  "@caseActionRestoreDialogDescription": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionSubmit": "Apply",
+  "caseActionRestoreSubmit": "Restore",
+  "caseActionCancel": "Cancel",
+  "caseActionTypeLabel": "Action",
+  "caseActionTypePlaceholder": "Choose an action",
+  "caseActionChoiceApproveEvent": "Approve the event",
+  "caseActionChoiceDeclineEvent": "Decline the event",
+  "caseActionChoiceHideContent": "Hide content",
+  "caseActionChoiceRemoveContent": "Remove content",
+  "caseActionChoiceHideProfilePhoto": "Hide profile photo",
+  "caseActionChoiceUnpublishEvent": "Unpublish the event",
+  "caseActionChoiceCancelEvent": "Cancel the event",
+  "caseActionChoiceWarn": "Warn the user",
+  "caseActionChoiceRestrict": "Restrict the user",
+  "caseActionChoiceSuspend": "Suspend the account",
+  "caseActionChoiceBan": "Ban permanently",
+  "caseActionChoiceRestore": "Restore",
+  "caseActionChoiceLiftAutomatedDecision": "Lift an automated decision",
+  "caseActionRuleLabel": "Rule",
+  "caseActionRuleLabelOptional": "Rule (optional)",
+  "caseActionRuleHelper": "Cited to the user.",
+  "caseActionReasonLabel": "Reason",
+  "caseActionReasonLabelOptional": "Reason (optional)",
+  "caseActionReasonHelper": "The facts relied on. The user sees them.",
+  "caseActionRestrictionLabel": "Restriction",
+  "caseActionRestrictionNoPublicEvents": "No Public Event creation",
+  "caseActionRestrictionApprovalOnly": "Approval-only joining",
+  "caseActionRestrictionInvitationCooldown": "Invitation cooldown",
+  "caseActionDurationLabel": "Duration, days",
+  "caseActionDurationHelper": "{min} to {max} days.",
+  "@caseActionDurationHelper": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "caseActionEvidenceLabel": "Evidence reference (optional)",
+  "caseActionEvidenceHelper": "A screenshot, a document or a link.",
+  "caseActionAuthorityLabel": "Authority order reference (optional)",
+  "caseActionAuthorityHelper": "Fill in when content is removed on an order of an authority. Note the deadline of the order in the reason.",
+  "caseActionFollowUpLabel": "Also suspend the owner (P19)",
+  "caseActionFollowUpDurationLabel": "Suspension, days",
+  "caseActionNoticeBanTitle": "Permanent ban",
+  "caseActionNoticeBanCooling": "On a case that is not S1 the ban takes effect after a 24-hour cooling period. Until then it shows as scheduled.",
+  "caseActionNoticeBanImmediate": "On an S1 case the ban takes effect at once.",
+  "caseActionNoticeSuspendTitle": "Suspension",
+  "caseActionNoticeSuspend": "Future Published events of the user are unpublished, participants are notified and chats are frozen. The account can only use the restricted session.",
+  "caseActionErrorRule": "Choose the rule the action cites.",
+  "caseActionErrorReason": "Write the reason.",
+  "caseActionErrorRestriction": "Choose the restriction.",
+  "caseActionErrorDuration": "Enter {min} to {max} days.",
+  "@caseActionErrorDuration": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "caseActionErrorTitle": "The action was not applied",
+  "caseActionError": "Try again.",
+  "caseActionErrorForbidden": "Your role cannot apply actions.",
+  "caseActionErrorClosed": "The case is closed.",
+  "caseActionErrorNotRevertible": "This action cannot be restored.",
+  "caseActionErrorAlreadyReverted": "This action was already restored.",
+  "caseActionErrorTargetNotFound": "The target was not found. It may have been removed.",
+  "caseActionErrorTargetMismatch": "This action does not fit the target.",
+  "caseActionErrorConflict": "The event changed meanwhile. The case was reloaded. Review it and apply the action again.",
+  "caseActionErrorNotFound": "Case not found.",
+  "caseActionApplied": "Applied: {action}.",
+  "@caseActionApplied": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionFollowUpFailed": "The first action was applied, but the suspension was not. {reason}",
+  "@caseActionFollowUpFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionFromTo": "From {start} to {end}",
+  "@caseActionFromTo": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionFrom": "From {start}",
+  "@caseActionFrom": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionScheduledFor": "Takes effect {date}",
+  "@caseActionScheduledFor": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionEvidence": "Evidence: {ref}",
+  "@caseActionEvidence": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionAuthorityOrder": "Authority order: {ref}",
+  "@caseActionAuthorityOrder": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionRejected": "Not applied: the target changed ({date})",
+  "@caseActionRejected": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionRestriction": "Restriction: {kind}",
+  "@caseActionRestriction": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionRestoreButton": "Restore",
+  "caseActionRestoreSemantics": "Restore: {action}",
+  "@caseActionRestoreSemantics": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "caseInterimDialogApply": "Apply interim measure",
+  "caseInterimBannerAction": "Apply interim measure",
+  "moderationRuleP1": "Violence, terrorism, extremism",
+  "moderationRuleP2": "Incitement of hatred",
+  "moderationRuleP3": "Separatism",
+  "moderationRuleP4": "Promotion of suicide and drugs",
+  "moderationRuleP5": "Pornography and sexual solicitation",
+  "moderationRuleP6": "Fraud and deception",
+  "moderationRuleP7": "Knowingly false information",
+  "moderationRuleP8": "Protected secrets",
+  "moderationRuleP9": "Restricted advertising",
+  "moderationRuleP10": "Undisclosed payment",
+  "moderationRuleP11": "Political assemblies",
+  "moderationRuleP12": "Harassment, threats, doxxing",
+  "moderationRuleP13": "Discrimination",
+  "moderationRuleP14": "Weapons and unsafe activities",
+  "moderationRuleP15": "Spam",
+  "moderationRuleP16": "Impersonation",
+  "moderationRuleP17": "Circumventing enforcement",
+  "moderationRuleP18": "Minors",
+  "moderationRuleP19": "Sexual-purpose or dating event",
+  "moderationRuleR1": "Threat or dangerous behavior",
+  "moderationRuleR2": "Suspected minor",
+  "moderationRuleR3": "Sexual content or solicitation",
+  "moderationRuleR4": "Fraud, undisclosed money, phishing",
+  "moderationRuleR5": "Illegal content",
+  "moderationRuleR6": "Harassment or stalking",
+  "moderationRuleR7": "Discrimination",
+  "moderationRuleR8": "Restricted advertising",
+  "moderationRuleR9": "Organizer no-show or event differs from the card",
+  "moderationRuleR10": "Participant no-show pattern",
+  "moderationRuleR11": "Spam",
+  "moderationRuleR12": "Impersonation",
+  "moderationRuleR13": "My image without consent",
+  "moderationRuleR14": "Political assembly",
+  "moderationRuleR15": "Platform action",
+  "moderationRuleR16": "Other",
+  "moderationRuleR17": "Sexual-purpose or dating event"
 }

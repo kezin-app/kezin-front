@@ -142,11 +142,13 @@ OpenedCase openedCase(
   CaseDetail detail, {
   bool canAssign = true,
   bool canTriage = true,
+  bool canAct = true,
   List<ReportStaffRef> staff = const [],
 }) => OpenedCase(
   detail: detail,
   canAssign: canAssign,
   canTriage: canTriage,
+  canAct: canAct,
   assignableStaff: staff,
 );
 
@@ -180,4 +182,42 @@ CaseListPage caseListPage(
   page: page,
   totalPages: totalPages,
   totalItems: totalItems ?? items.length,
+);
+
+/// An earlier action on a case; every part has a default a test overrides.
+CaseAction caseAction({
+  String id = 'action-1',
+  CaseActionType type = CaseActionType.hideContent,
+  CaseActionStatus status = CaseActionStatus.active,
+  bool isInterim = false,
+  String? ruleCode,
+  String? reason,
+  ReportTargetType? targetType = ReportTargetType.event,
+  String? targetId = 'target-1',
+  CaseRestrictionKind? restrictionKind,
+  DateTime? startsAt,
+  DateTime? endsAt,
+  String? revertsActionId,
+  String? evidenceRef,
+  String? authorityOrderRef,
+  DateTime? rejectedAt,
+  ReportStaffRef? actor = moderatorRef,
+}) => CaseAction(
+  id: id,
+  type: type,
+  status: status,
+  isInterim: isInterim,
+  ruleCode: ruleCode,
+  reason: reason,
+  actor: actor,
+  createdAt: fixtureNow,
+  targetType: targetType,
+  targetId: targetId,
+  restrictionKind: restrictionKind,
+  startsAt: startsAt,
+  endsAt: endsAt,
+  revertsActionId: revertsActionId,
+  evidenceRef: evidenceRef,
+  authorityOrderRef: authorityOrderRef,
+  rejectedAt: rejectedAt,
 );

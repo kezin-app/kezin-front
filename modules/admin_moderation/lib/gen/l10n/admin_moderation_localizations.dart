@@ -1622,17 +1622,677 @@ abstract class AdminModerationLocalizations {
   /// **'An S1 case needs an interim measure at once: hide the content or suspend pending review. If you apply it later, the case stays flagged until it is applied.'**
   String get caseInterimDialogDescription;
 
-  /// No description provided for @caseInterimDialogUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Applying an action is not available yet.'**
-  String get caseInterimDialogUnavailable;
-
   /// No description provided for @caseInterimDialogLater.
   ///
   /// In en, this message translates to:
   /// **'Apply later'**
   String get caseInterimDialogLater;
+
+  /// No description provided for @caseActionApplyButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply action'**
+  String get caseActionApplyButton;
+
+  /// No description provided for @caseActionDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply action'**
+  String get caseActionDialogTitle;
+
+  /// No description provided for @caseActionDialogDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The user is told the rule, the facts and how to appeal. The action is logged and cannot be edited or deleted.'**
+  String get caseActionDialogDescription;
+
+  /// No description provided for @caseActionInterimDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply interim measure'**
+  String get caseActionInterimDialogTitle;
+
+  /// No description provided for @caseActionInterimDialogDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide the content or suspend the account pending review. The action is logged as an interim measure.'**
+  String get caseActionInterimDialogDescription;
+
+  /// No description provided for @caseActionRestoreDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get caseActionRestoreDialogTitle;
+
+  /// No description provided for @caseActionRestoreDialogDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverts the earlier action: {action}.'**
+  String caseActionRestoreDialogDescription(String action);
+
+  /// No description provided for @caseActionSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get caseActionSubmit;
+
+  /// No description provided for @caseActionRestoreSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get caseActionRestoreSubmit;
+
+  /// No description provided for @caseActionCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get caseActionCancel;
+
+  /// No description provided for @caseActionTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Action'**
+  String get caseActionTypeLabel;
+
+  /// No description provided for @caseActionTypePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an action'**
+  String get caseActionTypePlaceholder;
+
+  /// No description provided for @caseActionChoiceApproveEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve the event'**
+  String get caseActionChoiceApproveEvent;
+
+  /// No description provided for @caseActionChoiceDeclineEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline the event'**
+  String get caseActionChoiceDeclineEvent;
+
+  /// No description provided for @caseActionChoiceHideContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide content'**
+  String get caseActionChoiceHideContent;
+
+  /// No description provided for @caseActionChoiceRemoveContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove content'**
+  String get caseActionChoiceRemoveContent;
+
+  /// No description provided for @caseActionChoiceHideProfilePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide profile photo'**
+  String get caseActionChoiceHideProfilePhoto;
+
+  /// No description provided for @caseActionChoiceUnpublishEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpublish the event'**
+  String get caseActionChoiceUnpublishEvent;
+
+  /// No description provided for @caseActionChoiceCancelEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the event'**
+  String get caseActionChoiceCancelEvent;
+
+  /// No description provided for @caseActionChoiceWarn.
+  ///
+  /// In en, this message translates to:
+  /// **'Warn the user'**
+  String get caseActionChoiceWarn;
+
+  /// No description provided for @caseActionChoiceRestrict.
+  ///
+  /// In en, this message translates to:
+  /// **'Restrict the user'**
+  String get caseActionChoiceRestrict;
+
+  /// No description provided for @caseActionChoiceSuspend.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspend the account'**
+  String get caseActionChoiceSuspend;
+
+  /// No description provided for @caseActionChoiceBan.
+  ///
+  /// In en, this message translates to:
+  /// **'Ban permanently'**
+  String get caseActionChoiceBan;
+
+  /// No description provided for @caseActionChoiceRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get caseActionChoiceRestore;
+
+  /// No description provided for @caseActionChoiceLiftAutomatedDecision.
+  ///
+  /// In en, this message translates to:
+  /// **'Lift an automated decision'**
+  String get caseActionChoiceLiftAutomatedDecision;
+
+  /// No description provided for @caseActionRuleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule'**
+  String get caseActionRuleLabel;
+
+  /// No description provided for @caseActionRuleLabelOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule (optional)'**
+  String get caseActionRuleLabelOptional;
+
+  /// No description provided for @caseActionRuleHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Cited to the user.'**
+  String get caseActionRuleHelper;
+
+  /// No description provided for @caseActionReasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get caseActionReasonLabel;
+
+  /// No description provided for @caseActionReasonLabelOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (optional)'**
+  String get caseActionReasonLabelOptional;
+
+  /// No description provided for @caseActionReasonHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'The facts relied on. The user sees them.'**
+  String get caseActionReasonHelper;
+
+  /// No description provided for @caseActionRestrictionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Restriction'**
+  String get caseActionRestrictionLabel;
+
+  /// No description provided for @caseActionRestrictionNoPublicEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'No Public Event creation'**
+  String get caseActionRestrictionNoPublicEvents;
+
+  /// No description provided for @caseActionRestrictionApprovalOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Approval-only joining'**
+  String get caseActionRestrictionApprovalOnly;
+
+  /// No description provided for @caseActionRestrictionInvitationCooldown.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation cooldown'**
+  String get caseActionRestrictionInvitationCooldown;
+
+  /// No description provided for @caseActionDurationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration, days'**
+  String get caseActionDurationLabel;
+
+  /// No description provided for @caseActionDurationHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'{min} to {max} days.'**
+  String caseActionDurationHelper(int min, int max);
+
+  /// No description provided for @caseActionEvidenceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Evidence reference (optional)'**
+  String get caseActionEvidenceLabel;
+
+  /// No description provided for @caseActionEvidenceHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'A screenshot, a document or a link.'**
+  String get caseActionEvidenceHelper;
+
+  /// No description provided for @caseActionAuthorityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Authority order reference (optional)'**
+  String get caseActionAuthorityLabel;
+
+  /// No description provided for @caseActionAuthorityHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in when content is removed on an order of an authority. Note the deadline of the order in the reason.'**
+  String get caseActionAuthorityHelper;
+
+  /// No description provided for @caseActionFollowUpLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Also suspend the owner (P19)'**
+  String get caseActionFollowUpLabel;
+
+  /// No description provided for @caseActionFollowUpDurationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspension, days'**
+  String get caseActionFollowUpDurationLabel;
+
+  /// No description provided for @caseActionNoticeBanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanent ban'**
+  String get caseActionNoticeBanTitle;
+
+  /// No description provided for @caseActionNoticeBanCooling.
+  ///
+  /// In en, this message translates to:
+  /// **'On a case that is not S1 the ban takes effect after a 24-hour cooling period. Until then it shows as scheduled.'**
+  String get caseActionNoticeBanCooling;
+
+  /// No description provided for @caseActionNoticeBanImmediate.
+  ///
+  /// In en, this message translates to:
+  /// **'On an S1 case the ban takes effect at once.'**
+  String get caseActionNoticeBanImmediate;
+
+  /// No description provided for @caseActionNoticeSuspendTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspension'**
+  String get caseActionNoticeSuspendTitle;
+
+  /// No description provided for @caseActionNoticeSuspend.
+  ///
+  /// In en, this message translates to:
+  /// **'Future Published events of the user are unpublished, participants are notified and chats are frozen. The account can only use the restricted session.'**
+  String get caseActionNoticeSuspend;
+
+  /// No description provided for @caseActionErrorRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the rule the action cites.'**
+  String get caseActionErrorRule;
+
+  /// No description provided for @caseActionErrorReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the reason.'**
+  String get caseActionErrorReason;
+
+  /// No description provided for @caseActionErrorRestriction.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the restriction.'**
+  String get caseActionErrorRestriction;
+
+  /// No description provided for @caseActionErrorDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter {min} to {max} days.'**
+  String caseActionErrorDuration(int min, int max);
+
+  /// No description provided for @caseActionErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The action was not applied'**
+  String get caseActionErrorTitle;
+
+  /// No description provided for @caseActionError.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again.'**
+  String get caseActionError;
+
+  /// No description provided for @caseActionErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role cannot apply actions.'**
+  String get caseActionErrorForbidden;
+
+  /// No description provided for @caseActionErrorClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'The case is closed.'**
+  String get caseActionErrorClosed;
+
+  /// No description provided for @caseActionErrorNotRevertible.
+  ///
+  /// In en, this message translates to:
+  /// **'This action cannot be restored.'**
+  String get caseActionErrorNotRevertible;
+
+  /// No description provided for @caseActionErrorAlreadyReverted.
+  ///
+  /// In en, this message translates to:
+  /// **'This action was already restored.'**
+  String get caseActionErrorAlreadyReverted;
+
+  /// No description provided for @caseActionErrorTargetNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'The target was not found. It may have been removed.'**
+  String get caseActionErrorTargetNotFound;
+
+  /// No description provided for @caseActionErrorTargetMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'This action does not fit the target.'**
+  String get caseActionErrorTargetMismatch;
+
+  /// No description provided for @caseActionErrorConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'The event changed meanwhile. The case was reloaded. Review it and apply the action again.'**
+  String get caseActionErrorConflict;
+
+  /// No description provided for @caseActionErrorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Case not found.'**
+  String get caseActionErrorNotFound;
+
+  /// No description provided for @caseActionApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied: {action}.'**
+  String caseActionApplied(String action);
+
+  /// No description provided for @caseActionFollowUpFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The first action was applied, but the suspension was not. {reason}'**
+  String caseActionFollowUpFailed(String reason);
+
+  /// No description provided for @caseActionFromTo.
+  ///
+  /// In en, this message translates to:
+  /// **'From {start} to {end}'**
+  String caseActionFromTo(String start, String end);
+
+  /// No description provided for @caseActionFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {start}'**
+  String caseActionFrom(String start);
+
+  /// No description provided for @caseActionScheduledFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes effect {date}'**
+  String caseActionScheduledFor(String date);
+
+  /// No description provided for @caseActionEvidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Evidence: {ref}'**
+  String caseActionEvidence(String ref);
+
+  /// No description provided for @caseActionAuthorityOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Authority order: {ref}'**
+  String caseActionAuthorityOrder(String ref);
+
+  /// No description provided for @caseActionRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not applied: the target changed ({date})'**
+  String caseActionRejected(String date);
+
+  /// No description provided for @caseActionRestriction.
+  ///
+  /// In en, this message translates to:
+  /// **'Restriction: {kind}'**
+  String caseActionRestriction(String kind);
+
+  /// No description provided for @caseActionRestoreButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get caseActionRestoreButton;
+
+  /// No description provided for @caseActionRestoreSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore: {action}'**
+  String caseActionRestoreSemantics(String action);
+
+  /// No description provided for @caseInterimDialogApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply interim measure'**
+  String get caseInterimDialogApply;
+
+  /// No description provided for @caseInterimBannerAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply interim measure'**
+  String get caseInterimBannerAction;
+
+  /// No description provided for @moderationRuleP1.
+  ///
+  /// In en, this message translates to:
+  /// **'Violence, terrorism, extremism'**
+  String get moderationRuleP1;
+
+  /// No description provided for @moderationRuleP2.
+  ///
+  /// In en, this message translates to:
+  /// **'Incitement of hatred'**
+  String get moderationRuleP2;
+
+  /// No description provided for @moderationRuleP3.
+  ///
+  /// In en, this message translates to:
+  /// **'Separatism'**
+  String get moderationRuleP3;
+
+  /// No description provided for @moderationRuleP4.
+  ///
+  /// In en, this message translates to:
+  /// **'Promotion of suicide and drugs'**
+  String get moderationRuleP4;
+
+  /// No description provided for @moderationRuleP5.
+  ///
+  /// In en, this message translates to:
+  /// **'Pornography and sexual solicitation'**
+  String get moderationRuleP5;
+
+  /// No description provided for @moderationRuleP6.
+  ///
+  /// In en, this message translates to:
+  /// **'Fraud and deception'**
+  String get moderationRuleP6;
+
+  /// No description provided for @moderationRuleP7.
+  ///
+  /// In en, this message translates to:
+  /// **'Knowingly false information'**
+  String get moderationRuleP7;
+
+  /// No description provided for @moderationRuleP8.
+  ///
+  /// In en, this message translates to:
+  /// **'Protected secrets'**
+  String get moderationRuleP8;
+
+  /// No description provided for @moderationRuleP9.
+  ///
+  /// In en, this message translates to:
+  /// **'Restricted advertising'**
+  String get moderationRuleP9;
+
+  /// No description provided for @moderationRuleP10.
+  ///
+  /// In en, this message translates to:
+  /// **'Undisclosed payment'**
+  String get moderationRuleP10;
+
+  /// No description provided for @moderationRuleP11.
+  ///
+  /// In en, this message translates to:
+  /// **'Political assemblies'**
+  String get moderationRuleP11;
+
+  /// No description provided for @moderationRuleP12.
+  ///
+  /// In en, this message translates to:
+  /// **'Harassment, threats, doxxing'**
+  String get moderationRuleP12;
+
+  /// No description provided for @moderationRuleP13.
+  ///
+  /// In en, this message translates to:
+  /// **'Discrimination'**
+  String get moderationRuleP13;
+
+  /// No description provided for @moderationRuleP14.
+  ///
+  /// In en, this message translates to:
+  /// **'Weapons and unsafe activities'**
+  String get moderationRuleP14;
+
+  /// No description provided for @moderationRuleP15.
+  ///
+  /// In en, this message translates to:
+  /// **'Spam'**
+  String get moderationRuleP15;
+
+  /// No description provided for @moderationRuleP16.
+  ///
+  /// In en, this message translates to:
+  /// **'Impersonation'**
+  String get moderationRuleP16;
+
+  /// No description provided for @moderationRuleP17.
+  ///
+  /// In en, this message translates to:
+  /// **'Circumventing enforcement'**
+  String get moderationRuleP17;
+
+  /// No description provided for @moderationRuleP18.
+  ///
+  /// In en, this message translates to:
+  /// **'Minors'**
+  String get moderationRuleP18;
+
+  /// No description provided for @moderationRuleP19.
+  ///
+  /// In en, this message translates to:
+  /// **'Sexual-purpose or dating event'**
+  String get moderationRuleP19;
+
+  /// No description provided for @moderationRuleR1.
+  ///
+  /// In en, this message translates to:
+  /// **'Threat or dangerous behavior'**
+  String get moderationRuleR1;
+
+  /// No description provided for @moderationRuleR2.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspected minor'**
+  String get moderationRuleR2;
+
+  /// No description provided for @moderationRuleR3.
+  ///
+  /// In en, this message translates to:
+  /// **'Sexual content or solicitation'**
+  String get moderationRuleR3;
+
+  /// No description provided for @moderationRuleR4.
+  ///
+  /// In en, this message translates to:
+  /// **'Fraud, undisclosed money, phishing'**
+  String get moderationRuleR4;
+
+  /// No description provided for @moderationRuleR5.
+  ///
+  /// In en, this message translates to:
+  /// **'Illegal content'**
+  String get moderationRuleR5;
+
+  /// No description provided for @moderationRuleR6.
+  ///
+  /// In en, this message translates to:
+  /// **'Harassment or stalking'**
+  String get moderationRuleR6;
+
+  /// No description provided for @moderationRuleR7.
+  ///
+  /// In en, this message translates to:
+  /// **'Discrimination'**
+  String get moderationRuleR7;
+
+  /// No description provided for @moderationRuleR8.
+  ///
+  /// In en, this message translates to:
+  /// **'Restricted advertising'**
+  String get moderationRuleR8;
+
+  /// No description provided for @moderationRuleR9.
+  ///
+  /// In en, this message translates to:
+  /// **'Organizer no-show or event differs from the card'**
+  String get moderationRuleR9;
+
+  /// No description provided for @moderationRuleR10.
+  ///
+  /// In en, this message translates to:
+  /// **'Participant no-show pattern'**
+  String get moderationRuleR10;
+
+  /// No description provided for @moderationRuleR11.
+  ///
+  /// In en, this message translates to:
+  /// **'Spam'**
+  String get moderationRuleR11;
+
+  /// No description provided for @moderationRuleR12.
+  ///
+  /// In en, this message translates to:
+  /// **'Impersonation'**
+  String get moderationRuleR12;
+
+  /// No description provided for @moderationRuleR13.
+  ///
+  /// In en, this message translates to:
+  /// **'My image without consent'**
+  String get moderationRuleR13;
+
+  /// No description provided for @moderationRuleR14.
+  ///
+  /// In en, this message translates to:
+  /// **'Political assembly'**
+  String get moderationRuleR14;
+
+  /// No description provided for @moderationRuleR15.
+  ///
+  /// In en, this message translates to:
+  /// **'Platform action'**
+  String get moderationRuleR15;
+
+  /// No description provided for @moderationRuleR16.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get moderationRuleR16;
+
+  /// No description provided for @moderationRuleR17.
+  ///
+  /// In en, this message translates to:
+  /// **'Sexual-purpose or dating event'**
+  String get moderationRuleR17;
 }
 
 class _AdminModerationLocalizationsDelegate

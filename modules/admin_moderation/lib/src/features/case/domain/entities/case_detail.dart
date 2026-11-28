@@ -3,6 +3,7 @@ import 'package:admin_moderation/src/common/domain/entities/report_case_status.d
 import 'package:admin_moderation/src/common/domain/entities/report_deadlines.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_severity.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_staff_ref.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_target_type.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_enums.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_person.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_target.dart';
@@ -105,6 +106,15 @@ final class CaseAction extends Equatable {
     this.reason,
     this.severity,
     this.actor,
+    this.targetType,
+    this.targetId,
+    this.restrictionKind,
+    this.startsAt,
+    this.endsAt,
+    this.revertsActionId,
+    this.evidenceRef,
+    this.authorityOrderRef,
+    this.rejectedAt,
   });
 
   final String id;
@@ -121,6 +131,46 @@ final class CaseAction extends Equatable {
   final ReportStaffRef? actor;
   final DateTime createdAt;
 
+  /// What the action was applied to (the content, the event or the user).
+  final ReportTargetType? targetType;
+  final String? targetId;
+
+  /// Set for a restriction.
+  final CaseRestrictionKind? restrictionKind;
+
+  /// When the effect starts; later than [createdAt] for a scheduled ban
+  /// (BRQ-13 A5).
+  final DateTime? startsAt;
+
+  /// When a restriction or suspension ends; null for the open-ended.
+  final DateTime? endsAt;
+
+  /// The earlier action a restore reverts.
+  final String? revertsActionId;
+  final String? evidenceRef;
+  final String? authorityOrderRef;
+
+  /// Set when the owner module did not apply the action because the target
+  /// changed meanwhile.
+  final DateTime? rejectedAt;
+
+  /// Whether a restore can still revert this action: it is in effect or
+  /// scheduled and is a measure, not a restore, a decision on an event
+  /// review, a lifted decision or a warning (BRQ-13 A10). The server stays
+  /// the authority (`ADMIN_REPORT_ACTION_NOT_REVERTIBLE`).
+  bool get isRevertible =>
+      rejectedAt == null &&
+      (status == CaseActionStatus.active ||
+          status == CaseActionStatus.scheduled) &&
+      switch (type) {
+        CaseActionType.restore ||
+        CaseActionType.approveEvent ||
+        CaseActionType.declineEvent ||
+        CaseActionType.liftAutomatedDecision ||
+        CaseActionType.warn => false,
+        _ => true,
+      };
+
   @override
   List<Object?> get props => [
     id,
@@ -132,6 +182,15 @@ final class CaseAction extends Equatable {
     severity,
     actor,
     createdAt,
+    targetType,
+    targetId,
+    restrictionKind,
+    startsAt,
+    endsAt,
+    revertsActionId,
+    evidenceRef,
+    authorityOrderRef,
+    rejectedAt,
   ];
 }
 
@@ -287,6 +346,7 @@ final class OpenedCase extends Equatable {
     required this.detail,
     required this.canAssign,
     this.canTriage = false,
+    this.canAct = false,
     this.assignableStaff = const [],
   });
 
@@ -300,6 +360,10 @@ final class OpenedCase extends Equatable {
   /// admin, super admin; false for Support, BRQ-13 4.2).
   final bool canTriage;
 
+  /// Whether the signed-in role may apply moderation actions (moderator,
+  /// admin, super admin; false for Support, BRQ-13 4.2).
+  final bool canAct;
+
   /// Staff the case can be assigned to besides the signed-in member.
   final List<ReportStaffRef> assignableStaff;
 
@@ -307,11 +371,18 @@ final class OpenedCase extends Equatable {
     detail: next,
     canAssign: canAssign,
     canTriage: canTriage,
+    canAct: canAct,
     assignableStaff: assignableStaff,
   );
 
   @override
-  List<Object?> get props => [detail, canAssign, canTriage, assignableStaff];
+  List<Object?> get props => [
+    detail,
+    canAssign,
+    canTriage,
+    canAct,
+    assignableStaff,
+  ];
 }
 
 /// Whom a case is assigned to.
