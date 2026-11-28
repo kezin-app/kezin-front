@@ -13,6 +13,10 @@ import 'package:shared/shared.dart';
 /// (BRQ-01 S5), both also while the session loads after the sign-in or
 /// the registration. Otherwise a loading or failed session without a user
 /// keeps the splash.
+///
+/// A signed-in user keeps their screen; only a "Sign in" after the session
+/// expired ([signInRequested], Story 101.5) stacks the auth flow over it,
+/// with the screen and its form still mounted underneath.
 List<PageRouteInfo<dynamic>> clientRoutesForUserState(
   UserState state, {
   required bool signInRequested,
@@ -30,6 +34,7 @@ List<PageRouteInfo<dynamic>> clientRoutesForUserState(
               ? const MainNavigationRoute()
               : const UserDataRegistrationRoute(),
       },
+      if (signInRequested) const AuthWrapperRoute(),
     ];
   }
 

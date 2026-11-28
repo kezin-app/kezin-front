@@ -72,6 +72,31 @@ void main() {
       expect(bloc.state.status.isSuccess, isTrue);
     },
   );
+
+  test('a failed sign-out request still ends as a signed-out guest', () async {
+    final repository = _MockUserProfileRepository();
+    when(repository.hasSession).thenAnswer((_) async => true);
+    when(
+      () => repository.getCurrentUser(cancelToken: any(named: 'cancelToken')),
+    ).thenAnswer((_) async => Right<Failure, User>(_user));
+    when(repository.logOut).thenAnswer(
+      (_) async => const Left<Failure, void>(UnknownFailure(source: 'test')),
+    );
+    final bloc = UserBloc(
+      GetCurrentUserUseCase(repository),
+      LogOutUseCase(repository),
+    );
+    addTearDown(bloc.close);
+
+    bloc.add(const UserEvent.refreshUser());
+    await bloc.stream.firstWhere((state) => state.user == _user);
+    bloc.add(const UserEvent.logout());
+    await bloc.stream.firstWhere(
+      (state) => state.status.isSuccess && state.user == null,
+    );
+
+    expect(bloc.state.status.isError, isFalse);
+  });
 }
 
 final _user = User(

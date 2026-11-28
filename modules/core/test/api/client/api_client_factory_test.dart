@@ -1,0 +1,90 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:core/core.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+
+void main() {
+  late _MockTokenStorage tokenStorage;
+  late ApiClientFactory factory;
+
+  setUp(() {
+    tokenStorage = _MockTokenStorage();
+    when(tokenStorage.getAccessToken).thenAnswer((_) async => 'access');
+    when(tokenStorage.getRefreshToken).thenAnswer((_) async => 'refresh');
+    when(tokenStorage.containsRefreshToken).thenAnswer((_) async => true);
+    when(tokenStorage.clearTokens).thenAnswer((_) async {});
+    factory = ApiClientFactory(tokenStorage: tokenStorage, talker: Talker());
+  });
+
+  /// Ends the session: every call, the refresh included, answers 401 with
+  /// [errorCode] from a local server.
+  Future<void> endSession(String errorCode) async {
+    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    addTearDown(() => server.close(force: true));
+    server.listen((request) async {
+      await request.drain<void>();
+      request.response
+        ..statusCode = 401
+        ..headers.contentType = ContentType.json
+        ..write(
+          jsonEncode({
+            'message': 'Unauthorized',
+            'code': 401,
+            'details': {'status_code': 401, 'error_code': errorCode},
+          }),
+        );
+      await request.response.close();
+    });
+    final client = factory.createProtected(
+      config: ApiConfig(baseUrl: 'http://127.0.0.1:${server.port}'),
+    );
+    try {
+      await client.get<void>('/v1/users/me');
+    } on Object {
+      // The failure itself is not under test.
+    }
+  }
+
+  test('delivers the reason to the session-end handler', () async {
+    final reasons = <SessionEndReason>[];
+    factory.registerSessionEndHandler((reason) async => reasons.add(reason));
+
+    await endSession('SESSION_REVOKED');
+
+    expect(reasons, [SessionEndReason.revoked]);
+  });
+
+  test('unregister removes only the identical handler', () async {
+    final first = <SessionEndReason>[];
+    final second = <SessionEndReason>[];
+    Future<void> firstHandler(SessionEndReason reason) async =>
+        first.add(reason);
+    Future<void> secondHandler(SessionEndReason reason) async =>
+        second.add(reason);
+    factory
+      ..registerSessionEndHandler(firstHandler)
+      ..unregisterSessionEndHandler(secondHandler);
+
+    await endSession('SESSION_REVOKED');
+    expect(first, hasLength(1));
+
+    factory.unregisterSessionEndHandler(firstHandler);
+    await endSession('SESSION_REVOKED');
+    expect(first, hasLength(1));
+  });
+
+  test('a throwing handler still reaches the legacy handler', () async {
+    var legacyCalls = 0;
+    factory
+      ..registerSessionEndHandler((_) async => throw StateError('boom'))
+      ..registerUnauthorizedHandler(() async => legacyCalls++);
+
+    await endSession('SESSION_EXPIRED');
+
+    expect(legacyCalls, 1);
+  });
+}
+
+class _MockTokenStorage extends Mock implements TokenStorage {}
