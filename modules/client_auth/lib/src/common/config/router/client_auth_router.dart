@@ -1,10 +1,15 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:client_auth/src/common/config/constants/client_auth_navigation_paths.dart';
 import 'package:client_auth/src/features/auth/domain/entities/phone_number.dart';
+import 'package:client_auth/src/features/auth/domain/entities/phone_verification_outcome.dart';
 import 'package:client_auth/src/features/auth/domain/entities/sms_code_request.dart';
 import 'package:client_auth/src/features/auth/presentation/screens/auth_code_screen.dart';
 import 'package:client_auth/src/features/auth/presentation/screens/auth_phone_screen.dart';
 import 'package:client_auth/src/features/auth/presentation/screens/auth_wrapper_screen.dart';
+import 'package:client_auth/src/features/auth/presentation/screens/phone_verification_code_screen.dart';
+import 'package:client_auth/src/features/auth/presentation/screens/phone_verification_link_screen.dart';
+import 'package:client_auth/src/features/auth/presentation/screens/phone_verification_phone_screen.dart';
+import 'package:client_auth/src/features/auth/presentation/screens/phone_verification_wrapper_screen.dart';
 import 'package:client_auth/src/features/registration/domain/failures/registration_age_failure.dart';
 import 'package:client_auth/src/features/registration/presentation/screens/registration_birth_date_screen.dart';
 import 'package:client_auth/src/features/registration/presentation/screens/registration_consents_screen.dart';
@@ -18,7 +23,10 @@ part 'client_auth_router.gr.dart';
 @AutoRouterConfig(replaceInRouteName: 'Screen,Route')
 class ClientAuthRouter extends RootStackRouter {
   @override
-  List<AutoRoute> get routes => clientAuthRoutes;
+  List<AutoRoute> get routes => [
+    ...clientAuthRoutes,
+    ...clientAuthPhoneVerificationRoutes,
+  ];
 }
 
 /// The registration steps (BRQ-01 S5) under `RegistrationRoute`.
@@ -59,5 +67,30 @@ final List<AutoRoute> clientAuthRoutes = [
     page: RegistrationRoute.page,
     path: ClientAuthNavigationPaths.registration,
     children: registrationRoutes,
+  ),
+];
+
+/// The phone verification (BRQ-01 R6, A12, Story 101.4 D5): the client app
+/// places it on its root router, above the whole shell, and pushes it for
+/// the `PhoneVerificationGate`; it pops with true once verified.
+final List<AutoRoute> clientAuthPhoneVerificationRoutes = [
+  AutoRoute(
+    page: PhoneVerificationWrapperRoute.page,
+    path: ClientAuthNavigationPaths.phoneVerification,
+    children: [
+      AutoRoute(
+        page: PhoneVerificationPhoneRoute.page,
+        path: ClientAuthNavigationPaths.phone,
+        initial: true,
+      ),
+      AutoRoute(
+        page: PhoneVerificationCodeRoute.page,
+        path: ClientAuthNavigationPaths.code,
+      ),
+      AutoRoute(
+        page: PhoneVerificationLinkRoute.page,
+        path: ClientAuthNavigationPaths.phoneVerificationLink,
+      ),
+    ],
   ),
 ];

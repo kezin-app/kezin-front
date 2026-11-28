@@ -1,10 +1,11 @@
-import 'package:characters/characters.dart';
 import 'package:client_auth/src/features/auth/data/api/kezin_auth_api.dart';
 import 'package:client_auth/src/features/auth/data/datasources/auth_remote_data_source.dart';
-import 'package:client_auth/src/features/auth/data/mappers/auth_failure_mapper.dart';
+import 'package:client_auth/src/features/auth/data/repositories/auth_session_support.dart';
+import 'package:client_auth/src/features/auth/domain/entities/apple_credential.dart';
+import 'package:client_auth/src/features/auth/domain/entities/identity_provider.dart';
 import 'package:client_auth/src/features/auth/domain/entities/phone_number.dart';
+import 'package:client_auth/src/features/auth/domain/entities/sign_in_outcome.dart';
 import 'package:client_auth/src/features/auth/domain/entities/sms_code_request.dart';
-import 'package:client_auth/src/features/auth/domain/entities/sms_sign_in_outcome.dart';
 import 'package:client_auth/src/features/auth/domain/entities/verify_sms_code_params.dart';
 import 'package:client_auth/src/features/auth/domain/repositories/auth_repository.dart';
 import 'package:core/core.dart';
@@ -16,16 +17,12 @@ import 'package:shared/shared.dart';
 class AuthRepositoryImpl implements AuthRepository {
   AuthRepositoryImpl(
     this._remoteDataSource,
-    this._tokenStorage,
-    this._deviceInfoService,
-  );
-
-  /// Contract `AuthDeviceInfo.device_label` limit.
-  static const _deviceLabelMaxLength = 128;
+    TokenStorage tokenStorage,
+    DeviceInfoService deviceInfoService,
+  ) : _session = AuthSessionSupport(tokenStorage, deviceInfoService);
 
   final AuthRemoteDataSource _remoteDataSource;
-  final TokenStorage _tokenStorage;
-  final DeviceInfoService _deviceInfoService;
+  final AuthSessionSupport _session;
 
   @override
   FutureEither<SmsCodeRequest> requestSmsCode(PhoneNumber phone) async {
@@ -42,89 +39,100 @@ class AuthRepositoryImpl implements AuthRepository {
         ),
       );
     } on Object catch (error) {
-      return Left(await _failure(error, '$runtimeType.requestSmsCode'));
+      return Left(
+        await AuthSessionSupport.failure(error, '$runtimeType.requestSmsCode'),
+      );
     }
   }
 
   @override
-  FutureEither<SmsSignInOutcome> verifySmsCode(
-    VerifySmsCodeParams params,
-  ) async {
+  FutureEither<SignInOutcome> verifySmsCode(VerifySmsCodeParams params) async {
     try {
       final response = await _remoteDataSource.verifySmsCode(
         AuthSmsCodeVerifyRequest(
           otpRequestId: params.otpRequestId,
           code: params.code,
-          device: await _device(),
+          device: await _session.device(),
         ),
       );
-      switch (response) {
-        case AuthSignedIn(:final userId, :final tokens, :final consentRequired):
-          if (!await _saveTokens(tokens)) {
-            return Left(UnknownFailure(source: '$runtimeType.saveTokens'));
-          }
-          return Right(
-            SmsSignedIn(userId: userId, consentRequired: consentRequired),
-          );
-        case AuthRegistrationRequired(
-          :final registrationToken,
-          :final registrationExpiresAt,
-        ):
-          return Right(
-            SmsRegistrationRequired(
-              token: RegistrationToken(
-                value: registrationToken,
-                expiresAt: registrationExpiresAt,
-              ),
-            ),
-          );
-      }
+      return await _outcome(response);
     } on Object catch (error) {
-      return Left(await _failure(error, '$runtimeType.verifySmsCode'));
+      return Left(
+        await AuthSessionSupport.failure(error, '$runtimeType.verifySmsCode'),
+      );
     }
   }
 
-  /// Stores the pair, refresh token first; on any write failure clears
-  /// both, so no half-written session is left behind.
-  Future<bool> _saveTokens(AuthTokens tokens) async {
+  @override
+  FutureEither<SignInOutcome> signInWithApple(
+    AppleCredential credential,
+  ) async {
     try {
-      await _tokenStorage.saveRefreshToken(tokens.refreshToken);
-      await _tokenStorage.saveAccessToken(tokens.accessToken);
-      return true;
-    } on Object {
-      try {
-        await _tokenStorage.clearTokens();
-      } on Object {
-        // Nothing more to do: the session stays signed out.
-      }
-      return false;
+      final response = await _remoteDataSource.signInWithApple(
+        AuthAppleSignInRequest(
+          identityToken: credential.identityToken,
+          nonce: credential.nonce,
+          device: await _session.device(),
+        ),
+      );
+      return await _outcome(response);
+    } on Object catch (error) {
+      return Left(
+        await AuthSessionSupport.failure(
+          error,
+          '$runtimeType.signInWithApple',
+          provider: IdentityProvider.apple,
+        ),
+      );
     }
   }
 
-  /// The session-list label only: platform and model, no identifier.
-  Future<AuthDeviceInfo> _device() async {
-    final info = await _deviceInfoService.getDeviceInfo();
-    final model = info.model.trim();
-    return AuthDeviceInfo(
-      platform: switch (ClientHeadersProvider.clientPlatform) {
-        'ios' => ClientPlatform.ios,
-        'android' => ClientPlatform.android,
-        // Web and the desktop development builds.
-        _ => ClientPlatform.web,
-      },
-      // By characters, so a surrogate pair or emoji is never split.
-      deviceLabel: model.isEmpty
-          ? null
-          : model.characters.take(_deviceLabelMaxLength).toString(),
-    );
+  @override
+  FutureEither<SignInOutcome> signInWithGoogle(String idToken) async {
+    try {
+      final response = await _remoteDataSource.signInWithGoogle(
+        AuthGoogleSignInRequest(
+          idToken: idToken,
+          device: await _session.device(),
+        ),
+      );
+      return await _outcome(response);
+    } on Object catch (error) {
+      return Left(
+        await AuthSessionSupport.failure(
+          error,
+          '$runtimeType.signInWithGoogle',
+          provider: IdentityProvider.google,
+        ),
+      );
+    }
   }
 
-  Future<Failure> _failure(Object error, String source) async {
-    if (error is Exception) {
-      return (await error.toFailure(source: source)).toAuthFailure();
+  /// A sign-in stores the tokens before it returns; a new identity keeps
+  /// its registration token.
+  Future<Either<Failure, SignInOutcome>> _outcome(
+    AuthSignInResponse response,
+  ) async {
+    switch (response) {
+      case AuthSignedIn(:final userId, :final tokens, :final consentRequired):
+        if (!await _session.saveTokens(tokens)) {
+          return Left(UnknownFailure(source: '$runtimeType.saveTokens'));
+        }
+        return Right(
+          SignedIn(userId: userId, consentRequired: consentRequired),
+        );
+      case AuthRegistrationRequired(
+        :final registrationToken,
+        :final registrationExpiresAt,
+      ):
+        return Right(
+          RegistrationRequired(
+            token: RegistrationToken(
+              value: registrationToken,
+              expiresAt: registrationExpiresAt,
+            ),
+          ),
+        );
     }
-    // A response that does not match the contract (generated decoders
-    // throw errors, not exceptions).
-    return InvalidResponseFailure(source: source);
   }
 }

@@ -2,13 +2,14 @@ import 'package:auto_route/auto_route.dart';
 import 'package:client_auth/src/common/presentation/extensions/client_auth_context_x.dart';
 import 'package:client_auth/src/features/auth/domain/entities/phone_number.dart';
 import 'package:client_auth/src/features/auth/domain/entities/sms_code_request.dart';
-import 'package:client_auth/src/features/auth/domain/entities/sms_sign_in_outcome.dart';
 import 'package:client_auth/src/features/auth/domain/failures/otp_code_invalid_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/otp_code_unusable_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/otp_delivery_failed_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/otp_limit_failure.dart';
 import 'package:client_auth/src/features/auth/presentation/blocs/auth_code/auth_code_bloc.dart';
 import 'package:client_auth/src/features/auth/presentation/extensions/auth_failure_text_x.dart';
+import 'package:client_auth/src/features/auth/presentation/extensions/auth_phone_text.dart';
+import 'package:client_auth/src/features/auth/presentation/extensions/sign_in_outcome_navigation_x.dart';
 import 'package:client_auth/src/features/auth/presentation/widgets/auth_otp_limit_sheet.dart';
 import 'package:client_auth/src/features/auth/presentation/widgets/auth_resend_countdown.dart';
 import 'package:core/core.dart';
@@ -56,16 +57,8 @@ class _AuthCodeScreenState extends State<AuthCodeScreen> {
   void _onVerifyChanged(BuildContext context, AuthCodeState state) {
     switch (state.status) {
       case SuccessStateStatus():
-        switch (state.outcome) {
-          // The root resolver drops the flow once the user loads (D6).
-          case SmsSignedIn():
-            context.read<CoreNavigationBloc>().add(
-              const CoreNavigationEvent.authenticated(),
-            );
-          case SmsRegistrationRequired():
-            context.openClientRoute(const RegistrationRouteContract());
-          case null:
-            break;
+        if (state.outcome case final outcome?) {
+          context.routeSignInOutcome(outcome);
         }
       case ErrorStateStatus(:final failure):
         switch (failure) {
@@ -153,7 +146,7 @@ class _AuthCodeScreenState extends State<AuthCodeScreen> {
                   spacing: KezinSpacing.spacing16,
                   children: [
                     Text(
-                      l10n.authCodeSentTo(_formatPhone(phone)),
+                      l10n.authCodeSentTo(authPhoneText(phone)),
                       style: text.bodyMedium?.copyWith(
                         color: scheme.onSurfaceVariant,
                       ),
@@ -204,14 +197,4 @@ class _AuthCodeScreenState extends State<AuthCodeScreen> {
       ),
     );
   }
-}
-
-/// [phone] grouped as the phone field shows it, for example
-/// `+7 701 123 45 67`.
-String _formatPhone(PhoneNumber phone) {
-  final country = KezinCountry.fromDialCode(phone.dialCode);
-  final national = country == null
-      ? phone.nationalNumber
-      : country.formatNational(phone.nationalNumber);
-  return '${phone.dialCode} $national';
 }

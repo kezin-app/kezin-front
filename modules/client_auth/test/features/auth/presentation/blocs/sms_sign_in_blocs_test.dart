@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:client_auth/src/features/auth/data/storage/in_memory_registration_token_holder.dart';
-import 'package:client_auth/src/features/auth/domain/entities/sms_sign_in_outcome.dart';
+import 'package:client_auth/src/features/auth/domain/entities/sign_in_outcome.dart';
 import 'package:client_auth/src/features/auth/domain/usecases/request_sms_code_use_case.dart';
 import 'package:client_auth/src/features/auth/domain/usecases/verify_sms_code_use_case.dart';
 import 'package:client_auth/src/features/auth/presentation/blocs/auth_code/auth_code_bloc.dart';
@@ -79,7 +79,7 @@ void main() {
     test('never verifies the used code again after a sign-in', () async {
       when(() => repository.verifySmsCode(any())).thenAnswer(
         (_) async =>
-            const Right(SmsSignedIn(userId: 'user-1', consentRequired: false)),
+            const Right(SignedIn(userId: 'user-1', consentRequired: false)),
       );
       final bloc = codeBloc()..add(const AuthCodeEvent.submitted('000000'));
       await pumpEventQueue();
@@ -92,7 +92,7 @@ void main() {
     });
 
     test('ignores a second code while one is being verified', () async {
-      final pending = Completer<Either<Failure, SmsSignInOutcome>>();
+      final pending = Completer<Either<Failure, SignInOutcome>>();
       when(
         () => repository.verifySmsCode(any()),
       ).thenAnswer((_) => pending.future);
@@ -101,11 +101,11 @@ void main() {
         ..add(const AuthCodeEvent.submitted('111111'));
       await pumpEventQueue();
       pending.complete(
-        const Right(SmsSignedIn(userId: 'user-1', consentRequired: false)),
+        const Right(SignedIn(userId: 'user-1', consentRequired: false)),
       );
       await pumpEventQueue();
 
-      expect(bloc.state.outcome, isA<SmsSignedIn>());
+      expect(bloc.state.outcome, isA<SignedIn>());
       verify(() => repository.verifySmsCode(any())).called(1);
     });
   });

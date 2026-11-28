@@ -182,7 +182,7 @@ mixin _$AuthCodeState {
  SmsCodeRequest get request;/// Verification of the entered code.
  StateStatus get status;/// Sending a new code.
  StateStatus get resendStatus;/// Set once the code is verified.
- SmsSignInOutcome? get outcome;
+ SignInOutcome? get outcome;
 /// Create a copy of AuthCodeState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -218,7 +218,7 @@ abstract mixin class $AuthCodeStateCopyWith<$Res>  {
   factory $AuthCodeStateCopyWith(AuthCodeState value, $Res Function(AuthCodeState) _then) = _$AuthCodeStateCopyWithImpl;
 @useResult
 $Res call({
- PhoneNumber phone, SmsCodeRequest request, StateStatus status, StateStatus resendStatus, SmsSignInOutcome? outcome
+ PhoneNumber phone, SmsCodeRequest request, StateStatus status, StateStatus resendStatus, SignInOutcome? outcome
 });
 
 
@@ -242,7 +242,7 @@ as PhoneNumber,request: null == request ? _self.request : request // ignore: cas
 as SmsCodeRequest,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as StateStatus,resendStatus: null == resendStatus ? _self.resendStatus : resendStatus // ignore: cast_nullable_to_non_nullable
 as StateStatus,outcome: freezed == outcome ? _self.outcome : outcome // ignore: cast_nullable_to_non_nullable
-as SmsSignInOutcome?,
+as SignInOutcome?,
   ));
 }
 /// Create a copy of AuthCodeState
@@ -283,7 +283,7 @@ class _AuthCodeState implements AuthCodeState {
 /// Sending a new code.
 @override@JsonKey() final  StateStatus resendStatus;
 /// Set once the code is verified.
-@override final  SmsSignInOutcome? outcome;
+@override final  SignInOutcome? outcome;
 
 /// Create a copy of AuthCodeState
 /// with the given fields replaced by the non-null parameter values.
@@ -317,7 +317,7 @@ abstract mixin class _$AuthCodeStateCopyWith<$Res> implements $AuthCodeStateCopy
   factory _$AuthCodeStateCopyWith(_AuthCodeState value, $Res Function(_AuthCodeState) _then) = __$AuthCodeStateCopyWithImpl;
 @override @useResult
 $Res call({
- PhoneNumber phone, SmsCodeRequest request, StateStatus status, StateStatus resendStatus, SmsSignInOutcome? outcome
+ PhoneNumber phone, SmsCodeRequest request, StateStatus status, StateStatus resendStatus, SignInOutcome? outcome
 });
 
 
@@ -341,7 +341,7 @@ as PhoneNumber,request: null == request ? _self.request : request // ignore: cas
 as SmsCodeRequest,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as StateStatus,resendStatus: null == resendStatus ? _self.resendStatus : resendStatus // ignore: cast_nullable_to_non_nullable
 as StateStatus,outcome: freezed == outcome ? _self.outcome : outcome // ignore: cast_nullable_to_non_nullable
-as SmsSignInOutcome?,
+as SignInOutcome?,
   ));
 }
 

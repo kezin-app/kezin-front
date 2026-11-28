@@ -15,6 +15,6 @@ sealed class AuthCodeState with _$AuthCodeState {
     @Default(StateStatus.initial()) StateStatus resendStatus,
 
     /// Set once the code is verified.
-    SmsSignInOutcome? outcome,
+    SignInOutcome? outcome,
   }) = _AuthCodeState;
 }

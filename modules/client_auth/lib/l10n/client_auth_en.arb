@@ -331,5 +331,93 @@
   "registrationErrorSessionNotSaved": "Your account has been created. Sign in to continue.",
   "@registrationErrorSessionNotSaved": {
     "description": "The account exists but its session could not be stored on the device."
+  },
+  "authOr": "or",
+  "@authOr": {
+    "description": "Separates the phone sign-in from the Apple / Google buttons (BRQ-01 S4)."
+  },
+  "authProviderSigningIn": "Signing in",
+  "@authProviderSigningIn": {
+    "description": "Screen-reader label of the progress line while an Apple / Google sign-in runs."
+  },
+  "authProviderCancelled": "Sign-in with {provider, select, apple{Apple} google{Google} other{this service}} was cancelled. You can sign in with your phone number.",
+  "@authProviderCancelled": {
+    "description": "The person closed the Apple / Google sheet (Story 101.4, D4).",
+    "placeholders": {
+      "provider": {
+        "type": "String",
+        "example": "google"
+      }
+    }
+  },
+  "authProviderFailed": "Could not sign in with {provider, select, apple{Apple} google{Google} other{this service}}. Try again or sign in with your phone number.",
+  "@authProviderFailed": {
+    "description": "The Apple / Google SDK failed on the device (Story 101.4, D4).",
+    "placeholders": {
+      "provider": {
+        "type": "String",
+        "example": "google"
+      }
+    }
+  },
+  "authProviderUnavailable": "Sign-in with {provider, select, apple{Apple} google{Google} other{this service}} is unavailable right now. Sign in with your phone number.",
+  "@authProviderUnavailable": {
+    "description": "PROVIDER_UNAVAILABLE: the backend cannot use this provider now (Story 101.4, D3).",
+    "placeholders": {
+      "provider": {
+        "type": "String",
+        "example": "google"
+      }
+    }
+  },
+  "authProviderTokenInvalid": "Could not confirm your {provider, select, apple{Apple account} google{Google account} other{account}}. Try again or sign in with your phone number.",
+  "@authProviderTokenInvalid": {
+    "description": "PROVIDER_TOKEN_INVALID: the provider's token was refused.",
+    "placeholders": {
+      "provider": {
+        "type": "String",
+        "example": "google"
+      }
+    }
+  },
+  "phoneVerificationTitle": "Phone number",
+  "@phoneVerificationTitle": {
+    "description": "App bar title of the phone verification before the first join or publication (BRQ-01 R6)."
+  },
+  "phoneVerificationHeadline": "Add your phone number",
+  "phoneVerificationDescription": "To join or publish events, confirm your phone number. We will send you a code by SMS.",
+  "phoneVerificationDone": "Your phone number is confirmed",
+  "@phoneVerificationDone": {
+    "description": "Snackbar after the phone was verified (BRQ-01 R6)."
+  },
+  "phoneVerificationAlreadyVerified": "This number is already verified",
+  "@phoneVerificationAlreadyVerified": {
+    "description": "PHONE_ALREADY_VERIFIED shown where the number cannot be verified again."
+  },
+  "phoneVerificationLinkTitle": "Link accounts",
+  "phoneVerificationLinkHeadline": "This number already has an account",
+  "phoneVerificationLinkDescription": "This number belongs to the Kezin account of {name}. If you confirm, you will be signed in to that account, and this sign-in will be joined to it.",
+  "@phoneVerificationLinkDescription": {
+    "description": "Link confirmation naming the existing account (BRQ-01 A12, AC8).",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Aigerim"
+      }
+    }
+  },
+  "phoneVerificationLinkConfirm": "Link and continue",
+  "phoneVerificationLinkCancel": "Cancel",
+  "phoneVerificationLinkDeletedAccount": "Deleted user",
+  "@phoneVerificationLinkDeletedAccount": {
+    "description": "Name of a deleted existing account."
+  },
+  "phoneVerificationLinkExpired": "The confirmation has expired. Enter your phone number again.",
+  "@phoneVerificationLinkExpired": {
+    "description": "LINK_TOKEN_INVALID: the link token expired or was used; the verification starts again (Story 101.4, D6)."
+  },
+  "phoneVerificationLinkNotAllowed": "These accounts cannot be linked.",
+  "@phoneVerificationLinkNotAllowed": {
+    "description": "ACCOUNT_LINK_NOT_ALLOWED (Story 101.4, D6)."
   }
 }

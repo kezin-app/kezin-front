@@ -1,6 +1,6 @@
 import 'package:client_auth/src/features/auth/data/storage/in_memory_registration_token_holder.dart';
 import 'package:client_auth/src/features/auth/domain/entities/phone_number.dart';
-import 'package:client_auth/src/features/auth/domain/entities/sms_sign_in_outcome.dart';
+import 'package:client_auth/src/features/auth/domain/entities/sign_in_outcome.dart';
 import 'package:client_auth/src/features/auth/domain/entities/verify_sms_code_params.dart';
 import 'package:client_auth/src/features/auth/domain/failures/invalid_phone_number_failure.dart';
 import 'package:client_auth/src/features/auth/domain/usecases/request_sms_code_use_case.dart';
@@ -73,7 +73,7 @@ void main() {
         expiresAt: clock.now().add(const Duration(minutes: 30)),
       );
       when(() => repository.verifySmsCode(params)).thenAnswer(
-        (_) async => Right(SmsRegistrationRequired(token: token)),
+        (_) async => Right(RegistrationRequired(token: token)),
       );
 
       await VerifySmsCodeUseCase(repository, holder)(params);
@@ -91,7 +91,7 @@ void main() {
         );
       when(() => repository.verifySmsCode(params)).thenAnswer(
         (_) async =>
-            const Right(SmsSignedIn(userId: 'user-1', consentRequired: false)),
+            const Right(SignedIn(userId: 'user-1', consentRequired: false)),
       );
 
       await VerifySmsCodeUseCase(repository, holder)(params);

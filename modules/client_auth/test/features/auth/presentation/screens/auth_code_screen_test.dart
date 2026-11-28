@@ -1,6 +1,6 @@
 import 'package:client_auth/client_auth.dart';
+import 'package:client_auth/src/features/auth/domain/entities/sign_in_outcome.dart';
 import 'package:client_auth/src/features/auth/domain/entities/sms_code_request.dart';
-import 'package:client_auth/src/features/auth/domain/entities/sms_sign_in_outcome.dart';
 import 'package:client_auth/src/features/auth/domain/entities/verify_sms_code_params.dart';
 import 'package:client_auth/src/features/auth/domain/failures/otp_code_invalid_failure.dart';
 import 'package:client_auth/src/features/auth/domain/failures/otp_code_unusable_failure.dart';
@@ -47,7 +47,7 @@ void main() {
         ],
       );
 
-  void answerVerify(Either<Failure, SmsSignInOutcome> result) => when(
+  void answerVerify(Either<Failure, SignInOutcome> result) => when(
     () => harness.repository.verifySmsCode(any()),
   ).thenAnswer((_) async => result);
 
@@ -106,7 +106,7 @@ void main() {
 
     // The new code is the one verified.
     answerVerify(
-      const Right(SmsSignedIn(userId: 'user-1', consentRequired: false)),
+      const Right(SignedIn(userId: 'user-1', consentRequired: false)),
     );
     await enterCode(tester, '000000');
     final params =
@@ -191,7 +191,7 @@ void main() {
 
   testWidgets('an existing account signs in (D6)', (tester) async {
     answerVerify(
-      const Right(SmsSignedIn(userId: 'user-1', consentRequired: false)),
+      const Right(SignedIn(userId: 'user-1', consentRequired: false)),
     );
     await pumpCode(tester);
 
@@ -211,7 +211,7 @@ void main() {
       value: 'r' * 40,
       expiresAt: clock.now().add(const Duration(minutes: 30)),
     );
-    answerVerify(Right(SmsRegistrationRequired(token: token)));
+    answerVerify(Right(RegistrationRequired(token: token)));
     await pumpCode(tester);
 
     await enterCode(tester, '000000');
