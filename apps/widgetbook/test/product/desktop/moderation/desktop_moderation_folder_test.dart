@@ -19,6 +19,10 @@ void main() {
       'DeadlineBadge': KezinDeadlineBadge,
       'QueueTable': KezinQueueTable,
       'QueueFilterContent': KezinQueueFilterContent,
+      'CaseSection': KezinCaseSection,
+      'CaseFacts': KezinCaseFacts,
+      'CaseTimeline': KezinCaseTimeline,
+      'CaseListTable': KezinCaseListTable,
     },
     path: path,
   );
@@ -31,6 +35,10 @@ void main() {
     expect(useCases['DeadlineBadge'], ['Normal', 'Alerted', 'Overdue']);
     expect(useCases['QueueTable'], ['Default', 'Loading', 'Empty', 'Error']);
     expect(useCases['QueueFilterContent'], ['Default']);
+    expect(useCases['CaseSection'], ['Default']);
+    expect(useCases['CaseFacts'], ['Default']);
+    expect(useCases['CaseTimeline'], ['Default', 'Empty']);
+    expect(useCases['CaseListTable'], ['Default', 'Loading', 'Empty']);
   });
 
   testWidgets('the default table lists overdue first', (tester) async {
