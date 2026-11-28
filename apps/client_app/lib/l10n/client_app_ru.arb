@@ -85,6 +85,11 @@
   "sessionRevokedTitle": "Вы вышли из аккаунта",
   "sessionRevokedDescription": "Войдите снова, чтобы продолжить.",
   "sessionRevokedOk": "Понятно",
+  "appUpdateBannerTitle": "Доступна новая версия",
+  "appUpdateAction": "Обновить",
+  "appUpdateRequiredTitle": "Обновите приложение",
+  "appUpdateRequiredDescription": "Эта версия Kezin больше не поддерживается. Обновите приложение, чтобы продолжить.",
+  "appUpdateStoreFailedDescription": "Не удалось открыть магазин приложений. Повторите попытку или найдите Kezin в магазине вручную.",
   "appealComingSoon": "Обжалование скоро появится",
   "pendingActionTitle": "Продолжить: {action}?",
   "@pendingActionTitle": {

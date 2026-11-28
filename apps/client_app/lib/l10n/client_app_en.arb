@@ -85,6 +85,11 @@
   "sessionRevokedTitle": "You were signed out",
   "sessionRevokedDescription": "Sign in again to continue.",
   "sessionRevokedOk": "OK",
+  "appUpdateBannerTitle": "A new version is available",
+  "appUpdateAction": "Update",
+  "appUpdateRequiredTitle": "Update the app",
+  "appUpdateRequiredDescription": "This version of Kezin is no longer supported. Update the app to keep using it.",
+  "appUpdateStoreFailedDescription": "We couldn't open the store. Try again, or find Kezin in your app store.",
   "appealComingSoon": "Appeals will be available soon",
   "pendingActionTitle": "Continue with {action}?",
   "@pendingActionTitle": {

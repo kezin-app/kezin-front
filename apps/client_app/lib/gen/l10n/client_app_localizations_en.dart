@@ -198,6 +198,23 @@ class ClientAppLocalizationsEn extends ClientAppLocalizations {
   String get sessionRevokedOk => 'OK';
 
   @override
+  String get appUpdateBannerTitle => 'A new version is available';
+
+  @override
+  String get appUpdateAction => 'Update';
+
+  @override
+  String get appUpdateRequiredTitle => 'Update the app';
+
+  @override
+  String get appUpdateRequiredDescription =>
+      'This version of Kezin is no longer supported. Update the app to keep using it.';
+
+  @override
+  String get appUpdateStoreFailedDescription =>
+      'We couldn\'t open the store. Try again, or find Kezin in your app store.';
+
+  @override
   String get appealComingSoon => 'Appeals will be available soon';
 
   @override

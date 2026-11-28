@@ -1,0 +1,54 @@
+import 'package:client_app/src/common/client_app_localization_x.dart';
+import 'package:client_auth/client_auth.dart';
+import 'package:design_system/design_system.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Shows the dismissible "A new version is available" banner above [child]
+/// while an optional update exists (BRQ-01 S9.2, AC16). The banner takes
+/// the top inset of the screen; [child] then loses it, so nothing is
+/// padded twice. Without an optional update it is just [child].
+class AppUpdateBannerHost extends StatelessWidget {
+  const AppUpdateBannerHost({required this.child, super.key});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) =>
+      BlocBuilder<AppUpdateBloc, AppUpdateState>(
+        buildWhen: (previous, current) =>
+            (previous.update is AppUpdateOptional) !=
+                (current.update is AppUpdateOptional) ||
+            previous.storeFailed != current.storeFailed,
+        builder: (context, state) {
+          if (state.update is! AppUpdateOptional) return child;
+          return Column(
+            children: [
+              SafeArea(
+                bottom: false,
+                child: KezinBanner(
+                  title: context.l10n.appUpdateBannerTitle,
+                  layout: KezinBannerLayout.fullWidth,
+                  primaryActionLabel: state.storeFailed
+                      ? context.l10n.retry
+                      : context.l10n.appUpdateAction,
+                  onPrimaryAction: () => context.read<AppUpdateBloc>().add(
+                    const AppUpdateEvent.openStoreRequested(),
+                  ),
+                  onClose: () => context.read<AppUpdateBloc>().add(
+                    const AppUpdateEvent.dismissed(),
+                  ),
+                ),
+              ),
+              Expanded(
+                child: MediaQuery.removePadding(
+                  context: context,
+                  removeTop: true,
+                  child: child,
+                ),
+              ),
+            ],
+          );
+        },
+      );
+}

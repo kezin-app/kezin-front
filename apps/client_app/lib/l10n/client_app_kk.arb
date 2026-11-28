@@ -85,6 +85,11 @@
   "sessionRevokedTitle": "Сіз аккаунттан шықтыңыз",
   "sessionRevokedDescription": "Жалғастыру үшін қайта кіріңіз.",
   "sessionRevokedOk": "Түсінікті",
+  "appUpdateBannerTitle": "Жаңа нұсқа қолжетімді",
+  "appUpdateAction": "Жаңарту",
+  "appUpdateRequiredTitle": "Қолданбаны жаңартыңыз",
+  "appUpdateRequiredDescription": "Kezin-нің бұл нұсқасына қолдау көрсетілмейді. Жалғастыру үшін қолданбаны жаңартыңыз.",
+  "appUpdateStoreFailedDescription": "Қолданбалар дүкенін ашу мүмкін болмады. Қайталап көріңіз немесе Kezin-ді дүкеннен өзіңіз табыңыз.",
   "appealComingSoon": "Шағымдану жақын арада қолжетімді болады",
   "pendingActionTitle": "Жалғастыру: {action}?",
   "@pendingActionTitle": {

@@ -428,6 +428,36 @@ abstract class ClientAppLocalizations {
   /// **'OK'**
   String get sessionRevokedOk;
 
+  /// No description provided for @appUpdateBannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A new version is available'**
+  String get appUpdateBannerTitle;
+
+  /// No description provided for @appUpdateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get appUpdateAction;
+
+  /// No description provided for @appUpdateRequiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update the app'**
+  String get appUpdateRequiredTitle;
+
+  /// No description provided for @appUpdateRequiredDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'This version of Kezin is no longer supported. Update the app to keep using it.'**
+  String get appUpdateRequiredDescription;
+
+  /// No description provided for @appUpdateStoreFailedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t open the store. Try again, or find Kezin in your app store.'**
+  String get appUpdateStoreFailedDescription;
+
   /// No description provided for @appealComingSoon.
   ///
   /// In en, this message translates to:
