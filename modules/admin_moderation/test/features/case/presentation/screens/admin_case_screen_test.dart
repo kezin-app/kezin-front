@@ -473,7 +473,7 @@ void main() {
     );
 
     testWidgets('a case with no actions and no reply says so', (tester) async {
-      answer(Right(openedCase(caseDetail())));
+      answer(Right(openedCase(caseDetail(), canAct: false)));
       await pump(tester);
 
       expect(find.text('No actions on this case yet.'), findsOneWidget);
@@ -795,7 +795,15 @@ void main() {
 
       await tester.tap(_radio('S3'));
       await tester.pump();
-      await tester.enterText(find.byType(EditableText).last, '  repeat  ');
+      await tester.enterText(
+        find.descendant(
+          of: find.widgetWithText(KezinTextArea, 'Note (optional)'),
+          matching: find.byType(EditableText),
+        ),
+        '  repeat  ',
+      );
+      await tester.ensureVisible(find.text('Set severity'));
+      await _settle(tester);
       await tester.tap(find.text('Set severity'));
       await _settle(tester);
 

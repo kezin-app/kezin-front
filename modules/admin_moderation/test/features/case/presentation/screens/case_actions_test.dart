@@ -332,7 +332,12 @@ void main() {
 
       await choose(
         tester,
-        find.byType(KezinSelectField<String>).first,
+        find
+            .descendant(
+              of: find.byType(KezinDialog<bool>),
+              matching: find.byType(KezinSelectField<String>),
+            )
+            .first,
         'Approval-only joining',
       );
       await tester.enterText(
