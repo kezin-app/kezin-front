@@ -30,11 +30,36 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
   }
 
   @override
+  Widget build(BuildContext context) => KeyedSubtree(
+    // A different staff member signing in after a session ended gets a
+    // fresh shell; the same one returns to their screen and input.
+    key: ValueKey(
+      context.select<StaffSessionBloc, String?>(
+        (bloc) => bloc.state.shellUserId,
+      ),
+    ),
+    child: _MainNavigationTabs(
+      collapsed: _collapsed,
+      onCollapsedChanged: _setCollapsed,
+    ),
+  );
+}
+
+class _MainNavigationTabs extends StatelessWidget {
+  const _MainNavigationTabs({
+    required this.collapsed,
+    required this.onCollapsedChanged,
+  });
+
+  final bool? collapsed;
+  final ValueChanged<bool> onCollapsedChanged;
+
+  @override
   Widget build(BuildContext context) => AutoTabsRouter(
     routes: [const AdminDashboardRoute(), adminUsersShellRoute()],
     builder: (context, child) {
       final tabsRouter = context.tabsRouter;
-      final userEmail = context.select<SessionBloc, String?>(
+      final userEmail = context.select<StaffSessionBloc, String?>(
         (bloc) => bloc.state.staff?.email,
       );
 
@@ -44,8 +69,8 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
           children: [
             Sidebar(
               userEmail: userEmail,
-              collapsed: _collapsed,
-              onCollapsedChanged: _setCollapsed,
+              collapsed: collapsed,
+              onCollapsedChanged: onCollapsedChanged,
               destinations: [
                 KezinNavigationDestination(
                   label: context.l10n.dashboard,

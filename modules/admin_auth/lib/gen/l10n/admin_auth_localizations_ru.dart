@@ -100,4 +100,11 @@ class AdminAuthLocalizationsRu extends AdminAuthLocalizations {
   @override
   String get passwordSetupSuccess =>
       'Пароль задан. Войдите с электронной почтой и новым паролем.';
+
+  @override
+  String get authSessionEndedIdle =>
+      'Вы вышли из системы после 30 минут бездействия.';
+
+  @override
+  String get authSessionEndedRevoked => 'Ваш сеанс завершён. Войдите снова.';
 }

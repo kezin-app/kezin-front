@@ -19,6 +19,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared/shared.dart';
 
+import '../../../../helpers/session_end_reason.dart';
+
 class _MockPasswordSetupRepository extends Mock
     implements PasswordSetupRepository {}
 
@@ -51,7 +53,9 @@ void main() {
       ..registerFactoryParam<PasswordSetupBloc, String?, void>(
         (token, _) => PasswordSetupBloc(useCase, token),
       )
-      ..registerFactory<SignInBloc>(() => SignInBloc(_MockSignInUseCase()));
+      ..registerFactory<SignInBloc>(
+        () => SignInBloc(_MockSignInUseCase(), sessionEndReasonUseCase()),
+      );
   });
 
   tearDown(() => GetIt.instance.reset());

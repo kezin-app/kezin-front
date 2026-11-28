@@ -8,6 +8,7 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../../../../helpers/session_end_reason.dart';
 import '../../../../../helpers/staff_fixtures.dart';
 
 class _MockSignInUseCase extends Mock implements SignInUseCase {}
@@ -25,12 +26,33 @@ void main() {
     useCase = _MockSignInUseCase();
   });
 
-  SignInBloc build() => SignInBloc(useCase, now: () => _now);
+  SignInBloc build() =>
+      SignInBloc(useCase, sessionEndReasonUseCase(), now: () => _now);
 
   void answer(Either<Failure, StaffMember> result) =>
       when(() => useCase(any())).thenAnswer((_) async => result);
 
   const filled = SignInState(email: 'admin@kezin.test', password: 'secret');
+
+  blocTest<SignInBloc, SignInState>(
+    'started reads why the last session ended',
+    build: () => SignInBloc(
+      useCase,
+      sessionEndReasonUseCase(StaffSessionEndReason.idle),
+      now: () => _now,
+    ),
+    act: (bloc) => bloc.add(const SignInEvent.started()),
+    expect: () => [
+      const SignInState(sessionEndReason: StaffSessionEndReason.idle),
+    ],
+  );
+
+  blocTest<SignInBloc, SignInState>(
+    'started without an ended session changes nothing',
+    build: build,
+    act: (bloc) => bloc.add(const SignInEvent.started()),
+    expect: () => const <SignInState>[],
+  );
 
   blocTest<SignInBloc, SignInState>(
     'field changes update the state',

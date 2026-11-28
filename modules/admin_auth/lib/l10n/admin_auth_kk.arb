@@ -25,5 +25,7 @@
   "passwordSetupLinkInvalidTitle": "Сілтеме енді жарамсыз",
   "passwordSetupLinkInvalidDescription": "Құпиясөз орнату сілтемесі пайдаланылған немесе 72 сағаттан ескі. Әкімшіден жаңа сілтеме сұраңыз.",
   "passwordSetupGoToSignIn": "Кіруге өту",
-  "passwordSetupSuccess": "Құпиясөз орнатылды. Электрондық пошта мен жаңа құпиясөз арқылы кіріңіз."
+  "passwordSetupSuccess": "Құпиясөз орнатылды. Электрондық пошта мен жаңа құпиясөз арқылы кіріңіз.",
+  "authSessionEndedIdle": "30 минут әрекетсіздіктен кейін жүйеден шықтыңыз.",
+  "authSessionEndedRevoked": "Сеансыңыз аяқталды. Қайта кіріңіз."
 }

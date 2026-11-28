@@ -100,4 +100,11 @@ class AdminAuthLocalizationsKk extends AdminAuthLocalizations {
   @override
   String get passwordSetupSuccess =>
       'Құпиясөз орнатылды. Электрондық пошта мен жаңа құпиясөз арқылы кіріңіз.';
+
+  @override
+  String get authSessionEndedIdle =>
+      '30 минут әрекетсіздіктен кейін жүйеден шықтыңыз.';
+
+  @override
+  String get authSessionEndedRevoked => 'Сеансыңыз аяқталды. Қайта кіріңіз.';
 }

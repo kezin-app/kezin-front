@@ -1,4 +1,5 @@
 import 'package:admin_api/admin_api.dart';
+import 'package:admin_auth/src/common/data/fakes/fake_staff_auth_server.dart';
 import 'package:admin_auth/src/features/sign_in/data/datasources/sign_in_remote_data_source.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
@@ -15,16 +16,27 @@ import 'package:injectable/injectable.dart';
 /// `disabled@kezin.test` and `suspended@kezin.test` are refused. Any other
 /// e-mail or a wrong password is `STAFF_CREDENTIALS_INVALID`; the fifth
 /// failure in a row for one e-mail locks it for 15 minutes (A16); more than
-/// 20 attempts in a minute are `RATE_LIMITED`.
+/// 20 attempts in a minute are `RATE_LIMITED`. A successful sign-in opens
+/// a session in [FakeStaffAuthServer], as the server sets the refresh
+/// cookie.
 @Singleton(as: SignInRemoteDataSource)
 class FakeSignInRemoteDataSource implements SignInRemoteDataSource {
-  FakeSignInRemoteDataSource()
-    : this.withClock(DateTime.now, delay: const Duration(milliseconds: 300));
+  FakeSignInRemoteDataSource(FakeStaffAuthServer server)
+    : this.withClock(
+        DateTime.now,
+        server: server,
+        delay: const Duration(milliseconds: 300),
+      );
 
   @visibleForTesting
-  FakeSignInRemoteDataSource.withClock(this._now, {this.delay = Duration.zero});
+  FakeSignInRemoteDataSource.withClock(
+    this._now, {
+    required this._server,
+    this.delay = Duration.zero,
+  });
 
   final DateTime Function() _now;
+  final FakeStaffAuthServer _server;
   final Duration delay;
 
   static const password = 'kezin-admin-demo';
@@ -49,7 +61,6 @@ class FakeSignInRemoteDataSource implements SignInRemoteDataSource {
   final List<DateTime> _attempts = [];
   final Map<String, int> _failures = {};
   final Map<String, DateTime> _lockedUntil = {};
-  int _sessions = 0;
 
   @override
   Future<AuthStaffSessionResponse> signIn(
@@ -101,13 +112,8 @@ class FakeSignInRemoteDataSource implements SignInRemoteDataSource {
     }
 
     _failures.remove(email);
-    _sessions++;
-    return AuthStaffSessionResponse(
-      accessToken: 'fake-staff-access-$_sessions',
-      tokenType: AuthStaffSessionResponseTokenType.bearer,
-      accessExpiresAt: now.add(const Duration(minutes: 5)),
-      idleExpiresAt: now.add(const Duration(minutes: 30)),
-      staff: AuthStaffIdentity(
+    return _server.startSession(
+      AuthStaffIdentity(
         userId:
             'fake-staff-${account.role.value}'
             '${account.isEmergency ? '-emergency' : ''}',

@@ -5,6 +5,9 @@ part of 'sign_in_bloc.dart';
 sealed class SignInEvent extends Equatable {
   const SignInEvent();
 
+  /// The screen opened: reads why the last session ended, if it did.
+  const factory SignInEvent.started() = SignInStartedEvent;
+
   const factory SignInEvent.emailChanged(String email) =
       SignInEmailChangedEvent;
 
@@ -19,6 +22,13 @@ sealed class SignInEvent extends Equatable {
 
   @override
   List<Object?> get props => const [];
+}
+
+final class SignInStartedEvent extends SignInEvent {
+  const SignInStartedEvent();
+
+  @override
+  String toString() => 'SignInEvent.started()';
 }
 
 final class SignInEmailChangedEvent extends SignInEvent {

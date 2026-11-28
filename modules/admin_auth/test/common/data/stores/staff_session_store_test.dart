@@ -30,6 +30,35 @@ void main() {
     expect(store.staff, isNull);
   });
 
+  test('changes emit the staff on open and null on clear', () {
+    final changes = <StaffMember?>[];
+    final subscription = store.changes.listen(changes.add);
+    addTearDown(subscription.cancel);
+
+    store
+      ..open(accessToken: 'access-1', staff: admin)
+      ..open(accessToken: 'access-2', staff: admin)
+      ..clear()
+      ..clear();
+
+    expect(changes, [admin, null]);
+  });
+
+  test('clear keeps the end reason until a session opens', () {
+    store
+      ..open(accessToken: 'access-1', staff: admin)
+      ..clear(endReason: StaffSessionEndReason.idle);
+    expect(store.endReason, StaffSessionEndReason.idle);
+
+    store.open(accessToken: 'access-2', staff: admin);
+    expect(store.endReason, isNull);
+
+    store
+      ..clear(endReason: StaffSessionEndReason.revoked)
+      ..clear();
+    expect(store.endReason, isNull);
+  });
+
   test('a member is equal by value', () {
     expect(
       admin,

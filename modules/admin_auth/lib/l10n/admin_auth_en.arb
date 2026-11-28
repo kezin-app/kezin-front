@@ -55,5 +55,13 @@
   },
   "@passwordSetupSuccess": {
     "description": "Snackbar on the sign-in screen after the first password is set."
+  },
+  "authSessionEndedIdle": "You were signed out after 30 minutes of inactivity.",
+  "authSessionEndedRevoked": "Your session has ended. Sign in again.",
+  "@authSessionEndedIdle": {
+    "description": "Shown on the sign-in screen after the server ended the session for 30 minutes without activity (BRQ-13 A16). No warning is shown before."
+  },
+  "@authSessionEndedRevoked": {
+    "description": "Shown on the sign-in screen after the server ended the session (signed out everywhere, role changed, account disabled)."
   }
 }

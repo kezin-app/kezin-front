@@ -1,8 +1,9 @@
 import 'package:admin_api/admin_api.dart';
+import 'package:admin_auth/src/common/data/mappers/auth_staff_identity_mapper.dart';
 import 'package:admin_auth/src/common/data/stores/staff_session_store.dart';
 import 'package:admin_auth/src/common/domain/entities/staff_member.dart';
+import 'package:admin_auth/src/common/domain/entities/staff_session_end_reason.dart';
 import 'package:admin_auth/src/features/sign_in/data/datasources/sign_in_remote_data_source.dart';
-import 'package:admin_auth/src/features/sign_in/data/mappers/auth_staff_identity_mapper.dart';
 import 'package:admin_auth/src/features/sign_in/domain/failures/sign_in_failure.dart';
 import 'package:admin_auth/src/features/sign_in/domain/repositories/sign_in_repository.dart';
 import 'package:core/core.dart';
@@ -15,6 +16,9 @@ class SignInRepositoryImpl implements SignInRepository {
 
   final SignInRemoteDataSource _remoteDataSource;
   final StaffSessionStore _sessionStore;
+
+  @override
+  StaffSessionEndReason? get sessionEndReason => _sessionStore.endReason;
 
   @override
   FutureEither<StaffMember> signIn({

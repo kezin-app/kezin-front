@@ -1,9 +1,0 @@
-part of 'session_bloc.dart';
-
-@freezed
-sealed class SessionState with _$SessionState {
-  const factory SessionState({
-    StaffMember? staff,
-    @Default(StateStatus.initial()) StateStatus status,
-  }) = _SessionState;
-}

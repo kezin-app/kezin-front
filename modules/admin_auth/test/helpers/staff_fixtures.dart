@@ -26,3 +26,16 @@ api.AuthStaffSessionResponse sessionResponse({
     isEmergency: isEmergency,
   ),
 );
+
+const moderator = StaffMember(
+  userId: 'staff-moderator',
+  email: 'moderator@kezin.test',
+  displayName: 'Moderator',
+  role: StaffRole.moderator,
+  isEmergency: false,
+);
+
+api.AuthStaffMeResponse meResponse() => api.AuthStaffMeResponse(
+  staff: sessionResponse().staff,
+  idleExpiresAt: DateTime.utc(2026, 11, 27, 10, 30),
+);

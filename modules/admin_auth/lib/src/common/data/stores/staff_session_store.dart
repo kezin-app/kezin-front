@@ -1,26 +1,55 @@
+import 'dart:async';
+
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_auth/src/common/domain/entities/staff_member.dart';
+import 'package:admin_auth/src/common/domain/entities/staff_session_end_reason.dart';
 import 'package:injectable/injectable.dart';
 
 /// The open staff session, in memory only: the access token lives in
 /// [StaffAccessTokenStore] (sent as `StaffBearer`), the staff member here.
-/// A reload starts empty (no startup refresh until story 201.4).
+/// A reload starts empty; the startup refresh (cookie) opens it again.
 @lazySingleton
 class StaffSessionStore {
   StaffSessionStore(this._tokenStore);
 
   final StaffAccessTokenStore _tokenStore;
+  final StreamController<StaffMember?> _changes =
+      StreamController<StaffMember?>.broadcast(sync: true);
   StaffMember? _staff;
+  StaffSessionEndReason? _endReason;
 
   StaffMember? get staff => _staff;
 
+  /// Why the server ended the last session, until a session opens again or
+  /// the staff member signs out (shown on the sign-in screen).
+  StaffSessionEndReason? get endReason => _endReason;
+
+  /// The access token held for the open session, if any.
+  String? get accessToken => _tokenStore.token;
+
+  /// Emits [staff] after every change.
+  Stream<StaffMember?> get changes => _changes.stream;
+
   void open({required String accessToken, required StaffMember staff}) {
     _tokenStore.save(accessToken);
-    _staff = staff;
+    _endReason = null;
+    updateStaff(staff);
   }
 
-  void clear() {
+  /// Replaces the staff member of the open session (from `auth/me`).
+  void updateStaff(StaffMember staff) {
+    if (_staff == staff) return;
+    _staff = staff;
+    _changes.add(staff);
+  }
+
+  /// Drops the session; [endReason] tells why the server ended it (null
+  /// for a sign-out).
+  void clear({StaffSessionEndReason? endReason}) {
     _tokenStore.clear();
+    _endReason = endReason;
+    if (_staff == null) return;
     _staff = null;
+    _changes.add(null);
   }
 }

@@ -128,28 +128,19 @@ void main() {
     late _MockSessionBloc sessionBloc;
 
     setUpAll(() {
-      registerFallbackValue(const SessionEvent.checkRequested());
-      registerFallbackValue(Future<void>.value);
+      registerFallbackValue(const StaffSessionEvent.checkRequested());
     });
 
     setUp(() async {
       await sl.reset();
       sessionBloc = _MockSessionBloc();
-      when(() => sessionBloc.state).thenReturn(const SessionState());
+      when(() => sessionBloc.state).thenReturn(const StaffSessionState());
       when(
         () => sessionBloc.stream,
-      ).thenAnswer((_) => const Stream<SessionState>.empty());
+      ).thenAnswer((_) => const Stream<StaffSessionState>.empty());
       when(sessionBloc.close).thenAnswer((_) async {});
-      final apiClientFactory = _MockApiClientFactory();
-      when(
-        () => apiClientFactory.registerUnauthorizedHandler(any()),
-      ).thenReturn(null);
-      when(
-        () => apiClientFactory.unregisterUnauthorizedHandler(any()),
-      ).thenReturn(null);
       sl
-        ..registerSingleton<ApiClientFactory>(apiClientFactory)
-        ..registerFactory<SessionBloc>(() => sessionBloc)
+        ..registerFactory<StaffSessionBloc>(() => sessionBloc)
         ..registerSingleton<Talker>(Talker());
     });
 
@@ -179,7 +170,7 @@ void main() {
 
       expect(find.byType(AdminDesktopGatePage), findsNothing);
       verify(
-        () => sessionBloc.add(const SessionEvent.checkRequested()),
+        () => sessionBloc.add(const StaffSessionEvent.checkRequested()),
       ).called(1);
 
       // Narrowing and widening again sends no new check.
@@ -215,6 +206,4 @@ class _ContentState extends State<_Content> {
       const Scaffold(body: Center(child: TextField()));
 }
 
-class _MockSessionBloc extends Mock implements SessionBloc {}
-
-class _MockApiClientFactory extends Mock implements ApiClientFactory {}
+class _MockSessionBloc extends Mock implements StaffSessionBloc {}

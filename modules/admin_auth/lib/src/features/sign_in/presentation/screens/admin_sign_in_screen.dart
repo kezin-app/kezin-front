@@ -1,6 +1,8 @@
 import 'dart:async';
 
+import 'package:admin_auth/src/common/domain/entities/staff_session_end_reason.dart';
 import 'package:admin_auth/src/common/presentation/extensions/admin_auth_context_x.dart';
+import 'package:admin_auth/src/common/presentation/extensions/staff_session_end_reason_text_x.dart';
 import 'package:admin_auth/src/features/sign_in/presentation/blocs/sign_in/sign_in_bloc.dart';
 import 'package:admin_auth/src/features/sign_in/presentation/extensions/sign_in_failure_text_x.dart';
 import 'package:auto_route/auto_route.dart';
@@ -11,7 +13,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// Staff sign-in with e-mail and password (BRQ-13 R11, A16; D-32): no code
 /// step. A failure shows above the fields; a lockout disables the form until
-/// its end.
+/// its end. After the server ended the session, the reason shows first.
 @RoutePage()
 class AdminSignInScreen extends StatefulWidget {
   const AdminSignInScreen({super.key});
@@ -76,6 +78,8 @@ class _AdminSignInScreenState extends State<AdminSignInScreen> {
                         style: context.kezinText.headlineMedium,
                       ),
                       const SizedBox(height: KezinSpacing.spacing24),
+                      if (state.sessionEndReason case final reason?)
+                        _SessionEndedNotice(reason: reason),
                       if (failure != null) ...[
                         KezinBanner(
                           title: failure.signInMessage(context),
@@ -125,5 +129,19 @@ class _AdminSignInScreenState extends State<AdminSignInScreen> {
         ),
       );
     },
+  );
+}
+
+/// "Signed out after 30 minutes of inactivity" or "Your session has ended"
+/// (BRQ-13 A16).
+class _SessionEndedNotice extends StatelessWidget {
+  const _SessionEndedNotice({required this.reason});
+
+  final StaffSessionEndReason reason;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: KezinSpacing.spacing16),
+    child: KezinBanner(title: reason.message(context)),
   );
 }
