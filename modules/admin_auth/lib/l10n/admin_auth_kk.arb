@@ -10,5 +10,20 @@
   "authErrorAccountDisabled": "Бұл тіркелгі өшірілген. Әкімшіге хабарласыңыз.",
   "authErrorAccountSuspended": "Бұл тіркелгі тоқтатылған.",
   "authErrorRateLimited": "Кіру әрекеттері тым көп. Бір минут күтіп, қайталап көріңіз.",
-  "authErrorGeneric": "Кіру мүмкін болмады. Қайталап көріңіз."
+  "authErrorGeneric": "Кіру мүмкін болмады. Қайталап көріңіз.",
+  "passwordSetupTitle": "Құпиясөз орнатыңыз",
+  "passwordSetupDescription": "Әкімші панеліне электрондық пошта мен осы құпиясөз арқылы кіресіз.",
+  "passwordSetupPasswordLabel": "Жаңа құпиясөз",
+  "passwordSetupPasswordHelper": "Кемінде 12 таңба.",
+  "passwordSetupConfirmationLabel": "Құпиясөзді қайталаңыз",
+  "passwordSetupSubmit": "Құпиясөз орнату",
+  "passwordSetupErrorTooShort": "Кемінде 12 таңба пайдаланыңыз.",
+  "passwordSetupErrorTooLong": "Құпиясөз тым ұзын. Азырақ таңба пайдаланыңыз.",
+  "passwordSetupErrorMismatch": "Құпиясөздер сәйкес келмейді.",
+  "passwordSetupErrorTooWeak": "Бұл құпиясөзді табу оңай. Басқасын таңдаңыз.",
+  "passwordSetupErrorGeneric": "Құпиясөзді орнату мүмкін болмады. Қайталап көріңіз.",
+  "passwordSetupLinkInvalidTitle": "Сілтеме енді жарамсыз",
+  "passwordSetupLinkInvalidDescription": "Құпиясөз орнату сілтемесі пайдаланылған немесе 72 сағаттан ескі. Әкімшіден жаңа сілтеме сұраңыз.",
+  "passwordSetupGoToSignIn": "Кіруге өту",
+  "passwordSetupSuccess": "Құпиясөз орнатылды. Электрондық пошта мен жаңа құпиясөз арқылы кіріңіз."
 }
