@@ -33,12 +33,9 @@ class UserBloc extends Bloc<UserEvent, UserState> {
       case UserLoggedOutEvent():
         _getCurrentUserCancelToken?.cancel();
         _getCurrentUserCancelToken = null;
-        final result = await logOutUseCase(const NoParams());
-
-        result.fold(
-          (failure) => emit(state.copyWith(status: StateStatus.error(failure))),
-          (_) => emit(const UserState(status: StateStatus.success())),
-        );
+        // The use case clears the tokens whatever the request answers.
+        await logOutUseCase(const NoParams());
+        emit(const UserState(status: StateStatus.success()));
         return;
     }
   }

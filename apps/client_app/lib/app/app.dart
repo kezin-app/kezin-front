@@ -5,6 +5,7 @@ import 'package:client_app/src/common/config/localization/app_localization_confi
 import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_app/src/common/presentation/navigation/build_client_route_registry.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
+import 'package:client_app/src/common/presentation/navigation/session_end_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/settled_user.dart';
 import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
 import 'package:client_auth/client_auth.dart';
@@ -27,7 +28,6 @@ class App extends StatefulWidget {
 class _AppState extends State<App> {
   final ValueNotifier<bool> _showTalkerDock = ValueNotifier<bool>(true);
   late final ApiClientFactory _apiClientFactory = sl<ApiClientFactory>();
-  late final Future<void> Function() _unauthorizedHandler = _handleUnauthorized;
   late final CoreNavigationBloc _navigationBloc = CoreNavigationBloc();
   late final ClientAppRouter _appRouter = ClientAppRouter();
   final SignInRequest _signInRequest = SignInRequest();
@@ -45,6 +45,11 @@ class _AppState extends State<App> {
       );
   late final UserBloc _userBloc = sl<UserBloc>()
     ..add(const UserEvent.refreshUser());
+  late final SessionEndCoordinator _sessionEnd = SessionEndCoordinator(
+    userBloc: _userBloc,
+    signInRequest: _signInRequest,
+    context: () => _appRouter.navigatorKey.currentContext,
+  );
   late final LocaleBloc _localeBloc = sl<LocaleBloc>()
     ..add(
       LocaleEvent.started(
@@ -66,12 +71,12 @@ class _AppState extends State<App> {
   @override
   void initState() {
     super.initState();
-    _apiClientFactory.registerUnauthorizedHandler(_unauthorizedHandler);
+    _sessionEnd.bind(_apiClientFactory);
   }
 
   @override
   void dispose() {
-    _apiClientFactory.unregisterUnauthorizedHandler(_unauthorizedHandler);
+    _sessionEnd.dispose();
     _showTalkerDock.dispose();
     _signInRequest.dispose();
     _registrationRequest.dispose();
@@ -102,9 +107,7 @@ class _AppState extends State<App> {
         builder: (context, themeMode, child) =>
             BlocBuilder<LocaleBloc, LocaleState>(
               builder: (context, localeState) => CoreNavigationListener(
-                onAuthenticated: () {
-                  _userBloc.add(const UserEvent.refreshUser());
-                },
+                onAuthenticated: _sessionEnd.onAuthenticated,
                 onLoggedOut: _logout,
                 onRefreshUser: () {
                   _userBloc.add(const UserEvent.refreshUser());
@@ -172,12 +175,6 @@ class _AppState extends State<App> {
 
   Future<void> _logoutAndRefreshSession() async {
     _userBloc.add(const UserEvent.logout());
-  }
-
-  Future<void> _handleUnauthorized() async {
-    if (mounted) {
-      _userBloc.add(const UserEvent.refreshUser());
-    }
   }
 
   void _handleNavigationError(Object error, StackTrace stackTrace) {

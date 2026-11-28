@@ -29,7 +29,7 @@ void main() {
           dio,
           AuthTokenRefresher(refreshDio, tokenStorage),
           tokenStorage,
-          onUnauthorized: () async => unauthorizedNotifications++,
+          onUnauthorized: (_) async => unauthorizedNotifications++,
         ),
       );
 
@@ -115,7 +115,7 @@ void main() {
           dio,
           AuthTokenRefresher(refreshDio, tokenStorage),
           tokenStorage,
-          onUnauthorized: () async => unauthorizedNotifications++,
+          onUnauthorized: (_) async => unauthorizedNotifications++,
         ),
       );
     refreshDio.httpClientAdapter = refreshAdapter;
@@ -154,7 +154,7 @@ void main() {
           dio,
           AuthTokenRefresher(refreshDio, tokenStorage),
           tokenStorage,
-          onUnauthorized: () async {
+          onUnauthorized: (_) async {
             unauthorizedNotifications++;
             await notificationCompleter.future;
           },
@@ -172,6 +172,255 @@ void main() {
     verify(tokenStorage.clearTokens).called(1);
     expect(unauthorizedNotifications, 1);
   });
+
+  for (final (errorCode, reason) in [
+    ('SESSION_EXPIRED', SessionEndReason.expired),
+    ('REFRESH_TOKEN_INVALID', SessionEndReason.expired),
+    ('SESSION_REVOKED', SessionEndReason.revoked),
+    ('SOMETHING_ELSE', SessionEndReason.expired),
+  ]) {
+    test('reports $reason for the refresh error $errorCode', () async {
+      final harness = _Harness(refreshStatus: 401, errorCode: errorCode);
+
+      await expectLater(
+        harness.dio.get<void>('/users/me'),
+        throwsA(isA<DioException>()),
+      );
+
+      expect(harness.reasons, [reason]);
+      verify(harness.tokenStorage.clearTokens).called(1);
+    });
+  }
+
+  test('a silent request clears the tokens without reporting', () async {
+    final harness = _Harness(refreshStatus: 401, errorCode: 'SESSION_REVOKED');
+
+    await expectLater(
+      harness.dio.post<void>(
+        '/v1/auth/sign-out',
+        options: Options(extra: {ApiConstants.silentSessionEndExtra: true}),
+      ),
+      throwsA(isA<DioException>()),
+    );
+
+    expect(harness.reasons, isEmpty);
+    verify(harness.tokenStorage.clearTokens).called(1);
+  });
+
+  test('reports expired when there is no refresh token', () async {
+    final harness = _Harness(refreshStatus: 200, refreshToken: null);
+
+    await expectLater(
+      harness.dio.get<void>('/users/me'),
+      throwsA(isA<DioException>()),
+    );
+
+    expect(harness.reasons, [SessionEndReason.expired]);
+    expect(harness.refreshState.calls, 0);
+  });
+
+  test('one refresh serves concurrent requests, each retried once', () async {
+    final harness = _Harness(refreshStatus: 200);
+
+    final responses = await Future.wait([
+      harness.dio.get<void>('/users/me'),
+      harness.dio.get<void>('/users/me/profile'),
+      harness.dio.get<void>('/users/me/avatar'),
+    ]);
+
+    expect(responses.map((response) => response.statusCode), [200, 200, 200]);
+    expect(harness.refreshState.calls, 1);
+    expect(harness.reasons, isEmpty);
+    verifyNever(harness.tokenStorage.clearTokens);
+  });
+
+  test('a refresh network failure keeps the tokens and the session', () async {
+    final harness = _Harness(refreshStatus: 200, connectionFails: true);
+
+    await expectLater(
+      harness.dio.get<void>('/users/me'),
+      throwsA(
+        isA<DioException>().having(
+          (error) => error.type,
+          'type',
+          DioExceptionType.connectionError,
+        ),
+      ),
+    );
+
+    expect(harness.reasons, isEmpty);
+    expect(harness.tokenState.refreshToken, 'valid-refresh');
+    verifyNever(harness.tokenStorage.clearTokens);
+  });
+
+  for (final status in [400, 404, 408, 429, 500]) {
+    test('a refresh answering $status keeps the session', () async {
+      final harness = _Harness(refreshStatus: status, errorCode: 'OTHER');
+
+      await expectLater(
+        harness.dio.get<void>('/users/me'),
+        throwsA(isA<DioException>()),
+      );
+
+      expect(harness.reasons, isEmpty);
+      expect(harness.tokenState.refreshToken, 'valid-refresh');
+      verifyNever(harness.tokenStorage.clearTokens);
+    });
+  }
+
+  test('a refresh answering 403 ends the session', () async {
+    final harness = _Harness(
+      refreshStatus: 403,
+      errorCode: 'ACCOUNT_DELETION_PENDING',
+    );
+
+    await expectLater(
+      harness.dio.get<void>('/users/me'),
+      throwsA(isA<DioException>()),
+    );
+
+    expect(harness.reasons, [SessionEndReason.expired]);
+    verify(harness.tokenStorage.clearTokens).called(1);
+  });
+
+  test('a malformed refresh answer keeps the session', () async {
+    final harness = _Harness(refreshStatus: 200, malformedRefresh: true);
+
+    await expectLater(
+      harness.dio.get<void>('/users/me'),
+      throwsA(
+        isA<DioException>().having(
+          (error) => error.response?.statusCode,
+          'status code',
+          401,
+        ),
+      ),
+    );
+
+    expect(harness.reasons, isEmpty);
+    verifyNever(harness.tokenStorage.clearTokens);
+  });
+
+  test('a 401 on the retry after the refresh ends the session', () async {
+    final harness = _Harness(
+      refreshStatus: 200,
+      retryStatus: 401,
+      retryErrorCode: 'SESSION_REVOKED',
+    );
+
+    await expectLater(
+      harness.dio.get<void>('/users/me'),
+      throwsA(isA<DioException>()),
+    );
+
+    expect(harness.reasons, [SessionEndReason.revoked]);
+    verify(harness.tokenStorage.clearTokens).called(1);
+  });
+
+  test('a refresh server failure keeps the tokens and the session', () async {
+    final harness = _Harness(refreshStatus: 503, errorCode: 'DEPENDENCY');
+
+    await expectLater(
+      harness.dio.get<void>('/users/me'),
+      throwsA(
+        isA<DioException>().having(
+          (error) => error.response?.statusCode,
+          'status code',
+          503,
+        ),
+      ),
+    );
+
+    expect(harness.reasons, isEmpty);
+    verifyNever(harness.tokenStorage.clearTokens);
+  });
+
+  test(
+    'a failing retry is not a session end and is not refreshed again',
+    () async {
+      final harness = _Harness(refreshStatus: 200, retryStatus: 500);
+
+      await expectLater(
+        harness.dio.get<void>('/users/me'),
+        throwsA(
+          isA<DioException>().having(
+            (error) => error.response?.statusCode,
+            'status code',
+            500,
+          ),
+        ),
+      );
+
+      expect(harness.refreshState.calls, 1);
+      expect(harness.reasons, isEmpty);
+      verifyNever(harness.tokenStorage.clearTokens);
+    },
+  );
+}
+
+/// An [AuthInterceptor] on a Dio whose protected calls first answer 401.
+class _Harness {
+  _Harness({
+    required int refreshStatus,
+    String errorCode = 'REFRESH_TOKEN_INVALID',
+    bool connectionFails = false,
+    String? refreshToken = 'valid-refresh',
+    String? retryErrorCode,
+    bool malformedRefresh = false,
+    int retryStatus = 200,
+  }) {
+    tokenState = _TokenState(
+      accessToken: 'expired-access',
+      refreshToken: refreshToken,
+    );
+    _stubTokenStorage(tokenStorage, tokenState);
+    final refreshAdapter = _MockHttpClientAdapter();
+    refreshState = _stubRefreshAdapter(
+      refreshAdapter,
+      statusCode: refreshStatus,
+      errorCode: errorCode,
+      connectionFails: connectionFails,
+      malformed: malformedRefresh,
+    );
+    final refreshDio = Dio(BaseOptions(baseUrl: 'https://example.test'))
+      ..httpClientAdapter = refreshAdapter;
+    final protectedAdapter = _MockHttpClientAdapter();
+    when(() => protectedAdapter.fetch(any(), any(), any())).thenAnswer((
+      invocation,
+    ) async {
+      final options = invocation.positionalArguments.first as RequestOptions;
+      final fresh = options.headers['Authorization'] == 'Bearer new-access';
+      return ResponseBody.fromString(
+        fresh && retryErrorCode != null
+            ? jsonEncode({
+                'message': 'Unauthorized',
+                'code': 401,
+                'details': {'status_code': 401, 'error_code': retryErrorCode},
+              })
+            : '',
+        fresh ? retryStatus : 401,
+        headers: {
+          Headers.contentTypeHeader: [Headers.jsonContentType],
+        },
+      );
+    });
+    dio = Dio(BaseOptions(baseUrl: 'https://example.test'))
+      ..httpClientAdapter = protectedAdapter;
+    dio.interceptors.add(
+      AuthInterceptor(
+        dio,
+        AuthTokenRefresher(refreshDio, tokenStorage),
+        tokenStorage,
+        onUnauthorized: (reason) async => reasons.add(reason),
+      ),
+    );
+  }
+
+  final tokenStorage = _MockTokenStorage();
+  final reasons = <SessionEndReason>[];
+  late final _TokenState tokenState;
+  late final _RefreshState refreshState;
+  late final Dio dio;
 }
 
 void _stubUnauthorizedAdapter(_MockHttpClientAdapter adapter) {
@@ -198,10 +447,20 @@ _RetryState _stubRetryAdapter(_MockHttpClientAdapter adapter) {
 _RefreshState _stubRefreshAdapter(
   _MockHttpClientAdapter adapter, {
   required int statusCode,
+  String errorCode = 'REFRESH_TOKEN_INVALID',
+  bool connectionFails = false,
+  bool malformed = false,
 }) {
   final state = _RefreshState();
   when(() => adapter.fetch(any(), any(), any())).thenAnswer((invocation) async {
     final options = invocation.positionalArguments.first as RequestOptions;
+    state.calls++;
+    if (connectionFails) {
+      throw DioException.connectionError(
+        requestOptions: options,
+        reason: 'offline',
+      );
+    }
     state
       ..authorization = options.headers['Authorization'] as String?
       ..path = options.path
@@ -209,7 +468,9 @@ _RefreshState _stubRefreshAdapter(
       ..body = options.data;
     return ResponseBody.fromString(
       jsonEncode(
-        statusCode == 200
+        malformed
+            ? {'tokens': 'not-a-map'}
+            : statusCode == 200
             ? {
                 'tokens': {
                   'access_token': 'new-access',
@@ -228,7 +489,7 @@ _RefreshState _stubRefreshAdapter(
                 'details': {
                   'type': 'silent',
                   'status_code': 401,
-                  'error_code': 'REFRESH_TOKEN_INVALID',
+                  'error_code': errorCode,
                 },
               },
       ),
@@ -276,6 +537,7 @@ class _RetryState {
 }
 
 class _RefreshState {
+  int calls = 0;
   String? authorization;
   String? path;
   String? method;

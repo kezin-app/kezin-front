@@ -1,0 +1,409 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:client_app/src/common/config/localization/app_localization_config.dart';
+import 'package:client_app/src/common/config/router/client_app_router.dart';
+import 'package:client_app/src/common/presentation/navigation/build_client_route_registry.dart';
+import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
+import 'package:client_app/src/common/presentation/navigation/session_end_coordinator.dart';
+import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
+import 'package:client_app/src/common/presentation/screens/main_navigation_screen.dart';
+// The phone step's bloc is internal to client_auth; the test provides a mock
+// of it the way the app's DI does.
+import 'package:client_auth/src/features/auth/presentation/blocs/auth_phone/auth_phone_bloc.dart';
+import 'package:client_auth/src/features/auth/presentation/blocs/auth_provider/auth_provider_bloc.dart';
+import 'package:client_profile/client_profile.dart';
+import 'package:core/core.dart';
+import 'package:design_system/design_system.dart';
+import 'package:design_system/ui_mobile.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:get_it/get_it.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:shared/shared.dart';
+
+import '../../../modules/design_system/test/support/package_assets.dart';
+
+class _MockUserBloc extends Mock implements UserBloc {}
+
+class _MockTokenStorage extends Mock implements TokenStorage {}
+
+class _MockAuthPhoneBloc extends Mock implements AuthPhoneBloc {}
+
+class _MockAuthProviderBloc extends Mock implements AuthProviderBloc {}
+
+UserState _signedInAs(String id) => UserState(
+  user: User(
+    id: id,
+    email: 'user@example.com',
+    role: UserRole.user,
+    status: UserStatus.active,
+    isVerified: true,
+    createdAt: DateTime.utc(2026),
+    isUserDataUploaded: true,
+  ),
+  status: const StateStatus.success(),
+);
+
+final _signedIn = _signedInAs('user-1');
+final _otherUser = _signedInAs('user-2');
+
+void main() {
+  usePackageAssets();
+
+  late _MockUserBloc userBloc;
+  late StreamController<UserState> userStates;
+  late UserState userState;
+  late SignInRequest signInRequest;
+  late ClientAppRouter router;
+  late SessionEndCoordinator coordinator;
+  late ApiClientFactory factory;
+  late _MockTokenStorage tokenStorage;
+
+  setUpAll(() {
+    registerFallbackValue(const UserEvent.refreshUser());
+  });
+
+  setUp(() {
+    userBloc = _MockUserBloc();
+    tokenStorage = _MockTokenStorage();
+    when(tokenStorage.getAccessToken).thenAnswer((_) async => 'access');
+    when(tokenStorage.getRefreshToken).thenAnswer((_) async => 'refresh');
+    when(tokenStorage.containsRefreshToken).thenAnswer((_) async => true);
+    when(tokenStorage.clearTokens).thenAnswer((_) async {});
+    userStates = StreamController<UserState>.broadcast();
+    userState = _signedIn;
+    when(() => userBloc.state).thenAnswer((_) => userState);
+    when(() => userBloc.stream).thenAnswer((_) => userStates.stream);
+    when(() => userBloc.close()).thenAnswer((_) async {});
+    final authPhoneBloc = _MockAuthPhoneBloc();
+    when(() => authPhoneBloc.state).thenReturn(const AuthPhoneState());
+    when(() => authPhoneBloc.stream).thenAnswer((_) => const Stream.empty());
+    when(authPhoneBloc.close).thenAnswer((_) async {});
+    GetIt.instance.registerSingleton<AuthPhoneBloc>(authPhoneBloc);
+    final authProviderBloc = _MockAuthProviderBloc();
+    when(() => authProviderBloc.state).thenReturn(
+      const AuthProviderState(appleAvailable: false, googleAvailable: false),
+    );
+    when(
+      () => authProviderBloc.stream,
+    ).thenAnswer((_) => const Stream.empty());
+    when(authProviderBloc.close).thenAnswer((_) async {});
+    GetIt.instance.registerSingleton<AuthProviderBloc>(authProviderBloc);
+  });
+
+  tearDown(() async {
+    coordinator.dispose();
+    await userStates.close();
+    await GetIt.instance.reset();
+  });
+
+  Future<void> pumpApp(WidgetTester tester, {UserState? state}) async {
+    userState = state ?? _signedIn;
+    tester.view.physicalSize = const Size(400, 700);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    router = ClientAppRouter();
+    addTearDown(router.dispose);
+    signInRequest = SignInRequest();
+    addTearDown(signInRequest.dispose);
+    final registrationRequest = RegistrationRequest();
+    addTearDown(registrationRequest.dispose);
+    final routeRegistry = buildClientRouteRegistry(
+      signInRequest,
+      registrationRequest,
+      openPhoneVerification: () async => true,
+    );
+    factory = ApiClientFactory(tokenStorage: tokenStorage, talker: Talker());
+    coordinator = SessionEndCoordinator(
+      userBloc: userBloc,
+      signInRequest: signInRequest,
+      context: () => router.navigatorKey.currentContext,
+    )..bind(factory);
+    await tester.pumpWidget(
+      MultiRepositoryProvider(
+        providers: [
+          RepositoryProvider.value(value: signInRequest),
+          RepositoryProvider.value(value: registrationRequest),
+          RepositoryProvider.value(value: routeRegistry),
+        ],
+        child: BlocProvider<UserBloc>.value(
+          value: userBloc,
+          child: MaterialApp.router(
+            routerConfig: router.config(),
+            theme: KezinTheme.light(),
+            locale: const Locale('en'),
+            localizationsDelegates:
+                AppLocalizationConfig.appLocalizationsDelegates,
+            supportedLocales: AppLocalizationConfig.supportedLocales,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  /// A form pushed over the Feed tab, the way a feature screen is.
+  Future<void> openForm(WidgetTester tester) async {
+    Navigator.of(tester.element(find.text('No meetups yet'))).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const Scaffold(body: TextField(key: Key('form'))),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('form')), 'My meetup');
+  }
+
+  testWidgets('an expired session asks to sign in over the same screen and '
+      'keeps the form values (AC13)', (tester) async {
+    await pumpApp(tester);
+    await openForm(tester);
+    final shell = tester.state(
+      find.byType(MainNavigationScreen, skipOffstage: false),
+    );
+
+    unawaited(coordinator.handle(SessionEndReason.expired));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Your session has expired'), findsOneWidget);
+    expect(find.text('My meetup'), findsOneWidget);
+
+    await tester.tap(find.text('Sign in'));
+    await tester.pumpAndSettle();
+
+    expect(signInRequest.requested.value, isTrue);
+    expect(find.widgetWithText(KezinAppBar, 'Sign in'), findsOneWidget);
+
+    // The user signs in again: the flow closes onto the same screen.
+    expect(coordinator.completeReSignIn(), isTrue);
+    await tester.pump();
+    verify(() => userBloc.add(any())).called(1);
+    userStates.add(_signedIn);
+    await tester.pumpAndSettle();
+
+    expect(signInRequest.requested.value, isFalse);
+    expect(find.widgetWithText(KezinAppBar, 'Sign in'), findsNothing);
+    expect(find.text('My meetup'), findsOneWidget);
+    expect(
+      tester.state(find.byType(MainNavigationScreen, skipOffstage: false)),
+      same(shell),
+    );
+  });
+
+  testWidgets('Not now ends in guest mode', (tester) async {
+    await pumpApp(tester);
+
+    unawaited(coordinator.handle(SessionEndReason.expired));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Not now'));
+    await tester.pumpAndSettle();
+
+    verify(() => userBloc.add(const UserEvent.refreshUser())).called(1);
+    expect(signInRequest.requested.value, isFalse);
+  });
+
+  testWidgets('closing the sign-in flow without signing in ends in guest '
+      'mode', (tester) async {
+    await pumpApp(tester);
+
+    unawaited(coordinator.handle(SessionEndReason.expired));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sign in'));
+    await tester.pumpAndSettle();
+    signInRequest.clear();
+    await tester.pumpAndSettle();
+
+    verify(() => userBloc.add(const UserEvent.refreshUser())).called(1);
+  });
+
+  testWidgets('a revoked session shows one popup, then guest mode (A19)', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+
+    unawaited(coordinator.handle(SessionEndReason.revoked));
+    unawaited(coordinator.handle(SessionEndReason.revoked));
+    unawaited(coordinator.handle(SessionEndReason.expired));
+    await tester.pumpAndSettle();
+
+    expect(find.text('You were signed out'), findsOneWidget);
+    verifyNever(() => userBloc.add(any()));
+
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('You were signed out'), findsNothing);
+    verify(() => userBloc.add(const UserEvent.refreshUser())).called(1);
+  });
+
+  testWidgets('a guest sees no dialog, only a reload', (tester) async {
+    await pumpApp(
+      tester,
+      state: const UserState(status: StateStatus.success()),
+    );
+
+    await coordinator.handle(SessionEndReason.expired);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Your session has expired'), findsNothing);
+    verify(() => userBloc.add(const UserEvent.refreshUser())).called(1);
+  });
+
+  testWidgets('a second report after Not now opens no second dialog', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+
+    unawaited(coordinator.handle(SessionEndReason.expired));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Not now'));
+    await tester.pumpAndSettle();
+    // The stale screen's late 401, while the user is still the stale one.
+    unawaited(coordinator.handle(SessionEndReason.expired));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Your session has expired'), findsNothing);
+
+    // Another account signs in: a later end is reported again.
+    userStates.add(_otherUser);
+    await tester.pump();
+    userState = _otherUser;
+    unawaited(coordinator.handle(SessionEndReason.expired));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Your session has expired'), findsOneWidget);
+  });
+
+  testWidgets('another account signing in lands on the Feed, not on the '
+      'previous form', (tester) async {
+    await pumpApp(tester);
+    await openForm(tester);
+
+    unawaited(coordinator.handle(SessionEndReason.expired));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sign in'));
+    await tester.pumpAndSettle();
+    coordinator.onAuthenticated();
+    await tester.pump();
+    userState = _otherUser;
+    userStates.add(_otherUser);
+    await tester.pumpAndSettle();
+
+    expect(find.text('My meetup'), findsNothing);
+    expect(find.text('No meetups yet'), findsOneWidget);
+  });
+
+  testWidgets('the authenticated event closes the flow and frees the '
+      'coordinator, once', (tester) async {
+    await pumpApp(tester);
+
+    unawaited(coordinator.handle(SessionEndReason.expired));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sign in'));
+    await tester.pumpAndSettle();
+    coordinator
+      ..onAuthenticated()
+      ..onAuthenticated();
+    await tester.pump();
+    userStates.add(_signedIn);
+    await tester.pumpAndSettle();
+
+    verify(() => userBloc.add(any())).called(1);
+    expect(signInRequest.requested.value, isFalse);
+
+    // Not busy any more: a new session end shows the dialog again.
+    unawaited(coordinator.handle(SessionEndReason.expired));
+    await tester.pumpAndSettle();
+    expect(find.text('Your session has expired'), findsOneWidget);
+  });
+
+  testWidgets('a failing user refresh still closes the flow', (tester) async {
+    await pumpApp(tester);
+
+    unawaited(coordinator.handle(SessionEndReason.expired));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sign in'));
+    await tester.pumpAndSettle();
+    var streamReads = 0;
+    when(() => userBloc.stream).thenAnswer((_) {
+      streamReads++;
+      throw StateError('bloc broke');
+    });
+    coordinator.onAuthenticated();
+    await tester.pumpAndSettle();
+
+    expect(streamReads, 1);
+    expect(signInRequest.requested.value, isFalse);
+  });
+
+  testWidgets('a popup that cannot be shown still reloads the user', (
+    tester,
+  ) async {
+    late BuildContext bare;
+    await tester.pumpWidget(
+      Builder(
+        builder: (context) {
+          bare = context;
+          return const SizedBox();
+        },
+      ),
+    );
+    signInRequest = SignInRequest();
+    addTearDown(signInRequest.dispose);
+    coordinator = SessionEndCoordinator(
+      userBloc: userBloc,
+      signInRequest: signInRequest,
+      context: () => bare,
+    );
+
+    await coordinator.handle(SessionEndReason.revoked);
+
+    verify(() => userBloc.add(const UserEvent.refreshUser())).called(1);
+  });
+
+  testWidgets('a session end through the API client factory shows the '
+      'dialog of its reason', (tester) async {
+    await pumpApp(tester);
+    // The test binding blocks real network; this test talks to a local server.
+    final overrides = HttpOverrides.current;
+    HttpOverrides.global = null;
+    addTearDown(() => HttpOverrides.global = overrides);
+    late HttpServer server;
+    await tester.runAsync(() async {
+      server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      // ignore: cascade_invocations, a late assignment cannot be cascaded.
+      server.listen((request) async {
+        await request.drain<void>();
+        request.response
+          ..statusCode = 401
+          ..headers.contentType = ContentType.json
+          ..write(
+            jsonEncode({
+              'message': 'Unauthorized',
+              'code': 401,
+              'details': {
+                'status_code': 401,
+                'error_code': 'SESSION_REVOKED',
+              },
+            }),
+          );
+        await request.response.close();
+      });
+      final client = factory.createProtected(
+        config: ApiConfig(baseUrl: 'http://127.0.0.1:${server.port}'),
+      );
+      try {
+        await client.get<void>('/v1/users/me');
+      } on Object {
+        // The failure itself is not under test.
+      }
+      await server.close(force: true);
+    });
+    await tester.pumpAndSettle();
+
+    expect(find.text('You were signed out'), findsOneWidget);
+    expect(find.text('Your session has expired'), findsNothing);
+  });
+}

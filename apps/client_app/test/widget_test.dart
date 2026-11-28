@@ -87,11 +87,18 @@ void main() {
 
   test('opens the main shell for an active configured user', () {
     expect(
+      _names(UserState(user: _user(), status: const StateStatus.success())),
+      [MainNavigationRoute.name],
+    );
+  });
+
+  test('keeps the shell under the sign-in after the session expired', () {
+    expect(
       _names(
         UserState(user: _user(), status: const StateStatus.success()),
         signInRequested: true,
       ),
-      [MainNavigationRoute.name],
+      [MainNavigationRoute.name, AuthWrapperRoute.name],
     );
   });
 
