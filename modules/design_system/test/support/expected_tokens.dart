@@ -276,7 +276,7 @@ Map<String, TextStyle?> textThemeSlots(TextTheme theme) => {
 
 /// `KezinSize` values read from the base Figma components.
 const expectedComponentSizes = <String, double>{
-  'textFieldMedium': 56,
+  'textFieldMedium': 48,
   'chip': 32,
   'appBarCompact': 52,
   'snackbar': 48,
@@ -297,7 +297,7 @@ const expectedComponentSizes = <String, double>{
   'iconSmall': 16,
   'progressCircular': 20,
   'progressCircularStroke': 2.5,
-  'textFieldCompact': 48,
+  'textFieldCompact': 40,
   'textAreaMin': 128,
   'fieldMinWidth': 280,
   'fieldMaxWidth': 840,

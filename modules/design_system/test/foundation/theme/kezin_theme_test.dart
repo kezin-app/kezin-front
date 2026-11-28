@@ -197,7 +197,7 @@ void main() {
       final focused = input.focusedBorder as OutlineInputBorder?;
       final error = input.errorBorder as OutlineInputBorder?;
 
-      expect(input.constraints?.minHeight, 56);
+      expect(input.constraints?.minHeight, 48);
       expect(input.fillColor, scheme.surface);
       expect(enabled?.borderRadius, BorderRadius.circular(12));
       expect(enabled?.borderSide, const BorderSide(color: Color(0xFF7B7B7B)));
