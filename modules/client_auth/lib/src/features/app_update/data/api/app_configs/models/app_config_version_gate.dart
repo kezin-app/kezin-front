@@ -2,9 +2,6 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
-import 'app_config_version_gate_update.dart';
-import 'client_platform.dart';
-
 part 'app_config_version_gate.g.dart';
 
 @JsonSerializable(
@@ -14,11 +11,10 @@ part 'app_config_version_gate.g.dart';
 )
 class AppConfigVersionGate {
   const AppConfigVersionGate({
-    required this.platform,
     required this.latestVersion,
     required this.minimumVersion,
 
-    /// Trace BRQ-01 S9.2–S9.3, R15.
+    /// `none`, `optional` or `mandatory` (Trace BRQ-01 S9.2-S9.3, R15). Kept a plain string so a value this client does not know reads as `none` instead of failing the decode.
     required this.update,
 
     /// App Store / Google Play page; null on the web.
@@ -29,35 +25,21 @@ class AppConfigVersionGate {
   factory AppConfigVersionGate.fromJson(Map<String, Object?> json) =>
       _$AppConfigVersionGateFromJson(json);
 
-  @JsonKey(
-    required: true,
-    disallowNullValue: true,
-    fromJson: AppConfigVersionGate._read_platform,
-    toJson: AppConfigVersionGate._write_platform,
-  )
-  final ClientPlatform platform;
-
   @JsonKey(name: "latest_version", required: true, disallowNullValue: true)
   final String latestVersion;
 
   @JsonKey(name: "minimum_version", required: true, disallowNullValue: true)
   final String minimumVersion;
 
-  /// Trace BRQ-01 S9.2–S9.3, R15.
-  @JsonKey(
-    required: true,
-    disallowNullValue: true,
-    fromJson: AppConfigVersionGate._read_update,
-    toJson: AppConfigVersionGate._write_update,
-  )
-  final AppConfigVersionGateUpdate update;
+  /// `none`, `optional` or `mandatory` (Trace BRQ-01 S9.2-S9.3, R15). Kept a plain string so a value this client does not know reads as `none` instead of failing the decode.
+  @JsonKey(required: true, disallowNullValue: true)
+  final String update;
 
   /// App Store / Google Play page; null on the web.
   @JsonKey(name: "store_url", required: true)
   final String? storeUrl;
 
   static const _knownKeys = <String>{
-    "platform",
     "latest_version",
     "minimum_version",
     "update",
@@ -70,17 +52,6 @@ class AppConfigVersionGate {
     includeToJson: false,
   )
   final Map<String, Object?> additionalProperties;
-
-  static ClientPlatform _read_platform(Object? value) =>
-      ClientPlatform.fromJson(value);
-
-  static Object? _write_platform(ClientPlatform value) => value.toJson();
-
-  static AppConfigVersionGateUpdate _read_update(Object? value) =>
-      AppConfigVersionGateUpdate.fromJson(value);
-
-  static Object? _write_update(AppConfigVersionGateUpdate value) =>
-      value.toJson();
 
   static Object? _extras(Map map, String _) => {
     for (final entry in map.entries)

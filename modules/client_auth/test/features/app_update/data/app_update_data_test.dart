@@ -12,6 +12,8 @@ class _MockRemote extends Mock implements AppConfigRemoteDataSource {}
 
 class _MockStorage extends Mock implements LocalStorage {}
 
+const _storeUrl = 'https://store.example/kezin';
+
 Map<String, Object?> _gate(String update, {String? storeUrl}) => {
   'platform': 'ios',
   'latest_version': '1.4.0',
@@ -19,6 +21,27 @@ Map<String, Object?> _gate(String update, {String? storeUrl}) => {
   'update': update,
   'store_url': storeUrl,
 };
+
+AppConfigResponse _response(String update) => AppConfigResponse.fromJson({
+  'version_gate': _gate(update, storeUrl: _storeUrl),
+});
+
+DioException _dioError(int status) {
+  final request = RequestOptions(path: '/v1/app-config');
+  return DioException(
+    requestOptions: request,
+    type: DioExceptionType.badResponse,
+    response: Response<Map<String, dynamic>>(
+      requestOptions: request,
+      statusCode: status,
+      data: <String, dynamic>{
+        'message': 'x',
+        'code': status,
+        'details': <String, dynamic>{'status_code': status},
+      },
+    ),
+  );
+}
 
 void main() {
   group('AppConfigRepositoryImpl', () {
@@ -30,19 +53,16 @@ void main() {
       repository = AppConfigRepositoryImpl(remote);
     });
 
-    test('maps the version gate', () async {
-      for (final (update, kind) in [
-        ('none', AppUpdateKind.none),
-        ('optional', AppUpdateKind.optional),
-        ('mandatory', AppUpdateKind.mandatory),
-      ]) {
-        when(() => remote.getConfig()).thenAnswer(
-          (_) async => AppConfigResponse(
-            versionGate: AppConfigVersionGate.fromJson(
-              _gate(update, storeUrl: 'https://store.example/kezin'),
-            ),
-          ),
-        );
+    for (final (update, kind) in [
+      ('none', AppUpdateKind.none),
+      ('optional', AppUpdateKind.optional),
+      ('mandatory', AppUpdateKind.mandatory),
+      // Never block on a value this client does not know.
+      ('required_soon', AppUpdateKind.none),
+    ]) {
+      test('maps update "$update" to $kind', () async {
+        when(() => remote.getConfig())
+            .thenAnswer((_) async => _response(update));
 
         final result = await repository.versionGate();
 
@@ -51,21 +71,22 @@ void main() {
           AppVersionGate(
             kind: kind,
             latestVersion: '1.4.0',
-            storeUrl: 'https://store.example/kezin',
+            storeUrl: _storeUrl,
           ),
         );
-      }
-    });
+      });
+    }
 
     test('the full contract response decodes, extra keys included', () {
       final response = AppConfigResponse.fromJson({
-        'version_gate': _gate('optional'),
+        'version_gate': {..._gate('optional'), 'added_later': true},
         'map': {'tile_url_template': 'https://tile.example/{z}/{x}/{y}.png'},
         'limits': {'otp_code_length': 6, 'added_later': 1},
         'fetched_at': '2026-11-28T10:00:00Z',
+        'added_later': {'x': 1},
       });
 
-      expect(response.versionGate?.update, AppConfigVersionGateUpdate.optional);
+      expect(response.versionGate?.update, 'optional');
       expect(response.versionGate?.storeUrl, isNull);
     });
 
@@ -77,61 +98,53 @@ void main() {
       final result = await repository.versionGate();
 
       expect(result.isRight(), isTrue);
-      expect(result.getOrElse(() => null), isNull);
+      expect(result.getOrElse(() => throw StateError('left')), isNull);
     });
 
-    test('transport and server failures become failures', () async {
-      for (final status in [404, 429, 500]) {
-        final request = RequestOptions(path: '/v1/app-config');
-        when(() => remote.getConfig()).thenThrow(
-          DioException(
-            requestOptions: request,
-            type: DioExceptionType.badResponse,
-            response: Response<Map<String, dynamic>>(
-              requestOptions: request,
-              statusCode: status,
-              data: const <String, dynamic>{
-                'message': 'x',
-                'code': 0,
-                'details': <String, dynamic>{},
-              },
-            ),
-          ),
-        );
+    test('a missing module (404) is a failure', () async {
+      when(() => remote.getConfig()).thenThrow(_dioError(404));
 
-        expect(
-          (await repository.versionGate()).isLeft(),
-          isTrue,
-          reason: '$status',
-        );
-      }
+      final failure = (await repository.versionGate()).swap().getOrElse(
+        () => throw StateError('right'),
+      );
+
+      expect(failure, isA<BackendFailure>());
+      expect(failure.details?.statusCode, 404);
+    });
+
+    test('a rate limit (429) is a failure', () async {
+      when(() => remote.getConfig()).thenThrow(_dioError(429));
+
+      final failure = (await repository.versionGate()).swap().getOrElse(
+        () => throw StateError('right'),
+      );
+
+      expect(failure, isA<BackendFailure>());
+      expect(failure.details?.statusCode, 429);
     });
 
     test('a malformed response is an invalid response', () async {
-      when(() => remote.getConfig()).thenThrow(const FormatException('bad'));
-      expect(
-        (await repository.versionGate()).swap().getOrElse(
-          () => throw StateError('no'),
-        ),
-        isA<InvalidResponseFailure>(),
-      );
+      for (final error in [const FormatException('bad'), TypeError()]) {
+        when(() => remote.getConfig()).thenThrow(error);
 
-      when(() => remote.getConfig()).thenThrow(
-        TypeError(),
-      );
-      expect(
-        (await repository.versionGate()).swap().getOrElse(
-          () => throw StateError('no'),
-        ),
-        isA<InvalidResponseFailure>(),
-      );
+        expect(
+          (await repository.versionGate()).swap().getOrElse(
+            () => throw StateError('right'),
+          ),
+          isA<InvalidResponseFailure>(),
+        );
+      }
     });
   });
 
   group('LocalAppUpdateDismissalStore', () {
-    test('keeps the dismissed version under its key', () async {
-      final storage = _MockStorage();
-      final values = <String, String>{};
+    late _MockStorage storage;
+    late Map<String, String> values;
+    late LocalAppUpdateDismissalStore store;
+
+    setUp(() {
+      storage = _MockStorage();
+      values = {};
       when(
         () => storage.write(
           key: any(named: 'key'),
@@ -144,12 +157,27 @@ void main() {
       when(() => storage.read(key: any(named: 'key'))).thenAnswer(
         (i) async => values[i.namedArguments[#key] as String],
       );
-      final store = LocalAppUpdateDismissalStore(storage);
+      store = LocalAppUpdateDismissalStore(storage);
+    });
 
+    test('keeps the dismissed version under its key', () async {
       expect(await store.read(), isNull);
       await store.write('1.4.0');
 
       expect(values, {LocalAppUpdateDismissalStore.key: '1.4.0'});
+      expect(await store.read(), '1.4.0');
+    });
+
+    test('a failed write is still remembered for this run', () async {
+      when(
+        () => storage.write(
+          key: any(named: 'key'),
+          value: any(named: 'value'),
+        ),
+      ).thenAnswer((_) => Future<void>.error(Exception('disk')));
+
+      await expectLater(store.write('1.4.0'), throwsException);
+
       expect(await store.read(), '1.4.0');
     });
   });

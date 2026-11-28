@@ -4,7 +4,6 @@ import 'package:client_app/src/common/presentation/navigation/account_deletion_r
 import 'package:client_app/src/common/presentation/navigation/client_root_route_resolver.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
 import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
-import 'package:client_app/src/common/presentation/widgets/mandatory_update_overlay.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart';
@@ -89,9 +88,6 @@ class RootNavigationScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-            // Above everything the root router shows, guests included
-            // (Story 101.8, D4).
-            const MandatoryUpdateOverlay(),
           ],
         ),
       ),

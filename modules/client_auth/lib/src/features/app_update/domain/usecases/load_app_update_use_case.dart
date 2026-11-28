@@ -17,7 +17,9 @@ import 'package:injectable/injectable.dart';
 /// while one request runs share it. An optional update the user dismissed
 /// for this very `latest_version` reads as [AppUpdate.none]; a newer
 /// version shows again (A23). A failed request is a failure: the caller
-/// keeps what it shows.
+/// keeps what it shows. After a failure the endpoint is not called again
+/// for [failureBackoff] (a missing module, no connection or a rate limit
+/// is not retried on every resume), and the failure is tracked once.
 @lazySingleton
 class LoadAppUpdateUseCase extends UseCase<AppUpdate, NoParams> {
   LoadAppUpdateUseCase(this._config, this._dismissal);
@@ -25,11 +27,16 @@ class LoadAppUpdateUseCase extends UseCase<AppUpdate, NoParams> {
   /// How long an answer is reused.
   static const freshness = Duration(minutes: 5);
 
+  /// How long a failure is answered without a new request.
+  static const failureBackoff = Duration(minutes: 1);
+
   final AppConfigRepository _config;
   final AppUpdateDismissalStore _dismissal;
 
   AppVersionGate? _gate;
   DateTime? _fetchedAt;
+  DateTime? _failedAt;
+  Failure? _failure;
   Future<Either<Failure, AppVersionGate?>>? _inFlight;
 
   @override
@@ -37,12 +44,12 @@ class LoadAppUpdateUseCase extends UseCase<AppUpdate, NoParams> {
     try {
       final fetched = await _gateOrFetch();
       return await fetched.fold<FutureEither<AppUpdate>>(
-        (failure) async => _failed(failure),
+        (failure) async => Left(failure),
         (gate) async => Right(await _decide(gate)),
       );
     } on Object {
       // A repository must not throw; if one does, nothing is shown.
-      return _failed(UnknownFailure(source: '$runtimeType'));
+      return _track(UnknownFailure(source: '$runtimeType'));
     }
   }
 
@@ -52,15 +59,32 @@ class LoadAppUpdateUseCase extends UseCase<AppUpdate, NoParams> {
       final age = clock.now().difference(fetchedAt);
       if (!age.isNegative && age < freshness) return Future.value(Right(_gate));
     }
+    final failedAt = _failedAt;
+    final failure = _failure;
+    if (failedAt != null && failure != null) {
+      final age = clock.now().difference(failedAt);
+      if (!age.isNegative && age < failureBackoff) {
+        return Future.value(Left(failure));
+      }
+    }
     return _inFlight ??= _fetch().whenComplete(() => _inFlight = null);
   }
 
   Future<Either<Failure, AppVersionGate?>> _fetch() async {
     final result = await _config.versionGate();
-    result.fold((_) {}, (gate) {
-      _gate = gate;
-      _fetchedAt = clock.now();
-    });
+    result.fold(
+      (failure) {
+        _failedAt = clock.now();
+        _failure = failure;
+        unawaited(Analytics.track(LoadAppUpdateUseCaseEvent.failure(failure)));
+      },
+      (gate) {
+        _gate = gate;
+        _fetchedAt = clock.now();
+        _failedAt = null;
+        _failure = null;
+      },
+    );
     return result;
   }
 
@@ -86,7 +110,7 @@ class LoadAppUpdateUseCase extends UseCase<AppUpdate, NoParams> {
     }
   }
 
-  Either<Failure, AppUpdate> _failed(Failure failure) {
+  Either<Failure, AppUpdate> _track(Failure failure) {
     unawaited(Analytics.track(LoadAppUpdateUseCaseEvent.failure(failure)));
     return Left(failure);
   }

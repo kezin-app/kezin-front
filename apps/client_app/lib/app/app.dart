@@ -14,7 +14,8 @@ import 'package:client_app/src/common/presentation/navigation/registration_reque
 import 'package:client_app/src/common/presentation/navigation/session_end_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/settled_user.dart';
 import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
-import 'package:client_app/src/common/presentation/widgets/app_update_lifecycle_observer.dart';
+import 'package:client_app/src/common/presentation/widgets/app_update_scope.dart';
+import 'package:client_app/src/common/presentation/widgets/mandatory_update_overlay.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_preferences/client_preferences.dart';
 import 'package:client_profile/client_profile.dart';
@@ -169,9 +170,9 @@ class _AppState extends State<App> {
         BlocProvider.value(value: _navigationBloc),
         BlocProvider.value(value: _userBloc),
         BlocProvider.value(value: _localeBloc),
-        BlocProvider.value(value: _appUpdateBloc),
       ],
-      child: AppUpdateLifecycleObserver(
+      child: AppUpdateScope(
+        bloc: _appUpdateBloc,
         child: AppThemeScope(
           builder: (context, themeMode, child) =>
               BlocBuilder<LocaleBloc, LocaleState>(
@@ -189,7 +190,11 @@ class _AppState extends State<App> {
                       onOpenTalker: () => _openTalker(context),
                       bannerColor: context.kezinColors.primary,
                       environment: Env.flavor,
-                      child: child ?? const SizedBox.shrink(),
+                      // Above the navigator, so nothing it shows escapes the
+                      // blocking update state (Story 101.8, D4).
+                      child: MandatoryUpdateOverlay(
+                        child: child ?? const SizedBox.shrink(),
+                      ),
                     ),
                     debugShowCheckedModeBanner: false,
                     routerConfig: _appRouter.config(

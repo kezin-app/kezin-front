@@ -8,7 +8,9 @@
 #   `app_configs_get_config`, narrowed to the version gate: `map`, `limits`
 #   and `fetched_at` are left out of `AppConfigResponse` (later stories read
 #   them) and unknown keys are accepted, so a field added to the response
-#   never hides an update. Keep both when the slice is refreshed.
+#   never hides an update. `update` is a plain string and `platform` is left
+#   out: an unknown `update` value reads as `none`. Keep all of it when the
+#   slice is refreshed.
 # To update, replace the slice file and run, from this package:
 #   dart run swagger_parser
 #   dart run build_runner build --delete-conflicting-outputs

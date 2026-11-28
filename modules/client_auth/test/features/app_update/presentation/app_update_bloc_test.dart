@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:client_auth/src/features/app_update/domain/entities/app_update.dart';
 import 'package:client_auth/src/features/app_update/domain/failures/app_store_unavailable_failure.dart';
 import 'package:client_auth/src/features/app_update/domain/usecases/dismiss_app_update_use_case.dart';
@@ -183,5 +185,59 @@ void main() {
     await add(const AppUpdateEvent.openStoreRequested());
 
     verifyNever(() => openStore(any()));
+  });
+
+  test(
+    'a dismissal during a check in flight is not undone by it (A23)',
+    () async {
+      answer(_optional);
+      await add(const AppUpdateEvent.started());
+      final slow = Completer<Either<Failure, AppUpdate>>();
+      when(() => load(any())).thenAnswer((_) => slow.future);
+
+      bloc
+        ..add(const AppUpdateEvent.resumed())
+        ..add(const AppUpdateEvent.dismissed());
+      await pumpEventQueue();
+      slow.complete(const Right(_optional));
+      await pumpEventQueue();
+
+      expect(bloc.state.update, const AppUpdate.none());
+      verify(() => dismiss('1.4.0')).called(1);
+    },
+  );
+
+  test('a double tap on Update opens the store once', () async {
+    answer(_mandatory);
+    await add(const AppUpdateEvent.started());
+    final slow = Completer<Either<Failure, Unit>>();
+    when(() => openStore(any())).thenAnswer((_) => slow.future);
+
+    bloc
+      ..add(const AppUpdateEvent.openStoreRequested())
+      ..add(const AppUpdateEvent.openStoreRequested());
+    await pumpEventQueue();
+    slow.complete(const Right(unit));
+    await pumpEventQueue();
+
+    verify(() => openStore(any())).called(1);
+  });
+
+  test('a store failure never lands on a notice that has cleared', () async {
+    answer(_mandatory);
+    await add(const AppUpdateEvent.started());
+    final slow = Completer<Either<Failure, Unit>>();
+    when(() => openStore(any())).thenAnswer((_) => slow.future);
+
+    bloc.add(const AppUpdateEvent.openStoreRequested());
+    await pumpEventQueue();
+    answer(const AppUpdate.none());
+    await add(const AppUpdateEvent.resumed());
+    slow.complete(
+      const Left(AppStoreUnavailableFailure(source: 'test')),
+    );
+    await pumpEventQueue();
+
+    expect(bloc.state, const AppUpdateState());
   });
 }

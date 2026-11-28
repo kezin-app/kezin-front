@@ -124,14 +124,11 @@ components:
       type: object
       additionalProperties: true
       required:
-      - platform
       - latest_version
       - minimum_version
       - update
       - store_url
       properties:
-        platform:
-          $ref: '#/components/schemas/ClientPlatform'
         latest_version:
           type: string
           pattern: ^\d+\.\d+\.\d+$
@@ -140,23 +137,14 @@ components:
           pattern: ^\d+\.\d+\.\d+$
         update:
           type: string
-          enum:
-          - none
-          - optional
-          - mandatory
-          description: Trace BRQ-01 S9.2–S9.3, R15.
+          description: '`none`, `optional` or `mandatory` (Trace BRQ-01 S9.2-S9.3, R15). Kept a plain
+            string so a value this client does not know reads as `none` instead of failing the decode.'
         store_url:
           type:
           - string
           - 'null'
           format: uri
           description: App Store / Google Play page; null on the web.
-    ClientPlatform:
-      type: string
-      enum:
-      - ios
-      - android
-      - web
     ErrorDetails:
       type: object
       additionalProperties: false
@@ -277,3 +265,9 @@ components:
         message:
           type: string
           description: Localized display message.
+    ClientPlatform:
+      type: string
+      enum:
+      - ios
+      - android
+      - web

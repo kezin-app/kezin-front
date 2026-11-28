@@ -23,9 +23,7 @@ class _AppUpdateLifecycleObserverState extends State<AppUpdateLifecycleObserver>
     WidgetsBinding.instance
       ..addObserver(this)
       ..addPostFrameCallback((_) {
-        if (mounted) {
-          context.read<AppUpdateBloc>().add(const AppUpdateEvent.started());
-        }
+        if (mounted) _add(const AppUpdateEvent.started());
       });
   }
 
@@ -38,8 +36,15 @@ class _AppUpdateLifecycleObserverState extends State<AppUpdateLifecycleObserver>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      context.read<AppUpdateBloc>().add(const AppUpdateEvent.resumed());
+      _add(const AppUpdateEvent.resumed());
     }
+  }
+
+  /// A callback may arrive after the bloc was closed (the app is being
+  /// torn down); adding to a closed bloc throws.
+  void _add(AppUpdateEvent event) {
+    final bloc = context.read<AppUpdateBloc>();
+    if (!bloc.isClosed) bloc.add(event);
   }
 
   @override

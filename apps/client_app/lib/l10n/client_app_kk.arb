@@ -86,10 +86,25 @@
   "sessionRevokedDescription": "Жалғастыру үшін қайта кіріңіз.",
   "sessionRevokedOk": "Түсінікті",
   "appUpdateBannerTitle": "Жаңа нұсқа қолжетімді",
+  "@appUpdateBannerTitle": {
+    "description": "Title of the dismissible banner shown when a newer app version exists (BRQ-01 S9.2)."
+  },
   "appUpdateAction": "Жаңарту",
+  "@appUpdateAction": {
+    "description": "Action that opens the app store page to update the app."
+  },
   "appUpdateRequiredTitle": "Қолданбаны жаңартыңыз",
+  "@appUpdateRequiredTitle": {
+    "description": "Title of the blocking full-screen state shown when the installed version is below the minimum supported one (BRQ-01 S9.3)."
+  },
   "appUpdateRequiredDescription": "Kezin-нің бұл нұсқасына қолдау көрсетілмейді. Жалғастыру үшін қолданбаны жаңартыңыз.",
+  "@appUpdateRequiredDescription": {
+    "description": "Explanation on the blocking update screen."
+  },
   "appUpdateStoreFailedDescription": "Қолданбалар дүкенін ашу мүмкін болмады. Қайталап көріңіз немесе Kezin-ді дүкеннен өзіңіз табыңыз.",
+  "@appUpdateStoreFailedDescription": {
+    "description": "Shown on the blocking update screen when the store page could not be opened (BRQ-01 A24); the action then reads Try again."
+  },
   "appealComingSoon": "Шағымдану жақын арада қолжетімді болады",
   "pendingActionTitle": "Жалғастыру: {action}?",
   "@pendingActionTitle": {

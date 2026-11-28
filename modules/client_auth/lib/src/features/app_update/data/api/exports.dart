@@ -3,5 +3,3 @@
 export 'app_configs/app_configs_client.dart';
 export 'app_configs/models/app_config_response.dart';
 export 'app_configs/models/app_config_version_gate.dart';
-export 'app_configs/models/app_config_version_gate_update.dart';
-export 'app_configs/models/client_platform.dart';

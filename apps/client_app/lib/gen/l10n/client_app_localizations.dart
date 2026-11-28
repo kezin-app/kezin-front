@@ -428,31 +428,31 @@ abstract class ClientAppLocalizations {
   /// **'OK'**
   String get sessionRevokedOk;
 
-  /// No description provided for @appUpdateBannerTitle.
+  /// Title of the dismissible banner shown when a newer app version exists (BRQ-01 S9.2).
   ///
   /// In en, this message translates to:
   /// **'A new version is available'**
   String get appUpdateBannerTitle;
 
-  /// No description provided for @appUpdateAction.
+  /// Action that opens the app store page to update the app.
   ///
   /// In en, this message translates to:
   /// **'Update'**
   String get appUpdateAction;
 
-  /// No description provided for @appUpdateRequiredTitle.
+  /// Title of the blocking full-screen state shown when the installed version is below the minimum supported one (BRQ-01 S9.3).
   ///
   /// In en, this message translates to:
   /// **'Update the app'**
   String get appUpdateRequiredTitle;
 
-  /// No description provided for @appUpdateRequiredDescription.
+  /// Explanation on the blocking update screen.
   ///
   /// In en, this message translates to:
   /// **'This version of Kezin is no longer supported. Update the app to keep using it.'**
   String get appUpdateRequiredDescription;
 
-  /// No description provided for @appUpdateStoreFailedDescription.
+  /// Shown on the blocking update screen when the store page could not be opened (BRQ-01 A24); the action then reads Try again.
   ///
   /// In en, this message translates to:
   /// **'We couldn\'t open the store. Try again, or find Kezin in your app store.'**

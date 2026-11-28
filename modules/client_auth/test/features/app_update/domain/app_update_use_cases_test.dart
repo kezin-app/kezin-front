@@ -13,6 +13,7 @@ import 'package:client_auth/src/features/app_update/domain/usecases/open_store_u
 import 'package:clock/clock.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -22,13 +23,28 @@ class _MockDismissal extends Mock implements AppUpdateDismissalStore {}
 
 class _MockOpener extends Mock implements StoreOpener {}
 
+class _MockAnalyticsProvider extends Mock implements AnalyticsProvider {}
+
 const _storeUrl = 'https://apps.apple.com/app/kezin/id1';
 
 AppVersionGate _gate(AppUpdateKind kind, {String latest = '1.4.0'}) =>
     AppVersionGate(kind: kind, latestVersion: latest, storeUrl: _storeUrl);
 
 void main() {
-  setUpAll(() => registerFallbackValue(Uri()));
+  late _MockAnalyticsProvider analytics;
+
+  setUpAll(() {
+    registerFallbackValue(Uri());
+    registerFallbackValue(const AnalyticsEvent(name: 'fallback'));
+  });
+
+  setUp(() {
+    analytics = _MockAnalyticsProvider();
+    when(() => analytics.track(any())).thenAnswer((_) async {});
+    Analytics.initialize([analytics]);
+  });
+
+  tearDown(() => Analytics.initialize([]));
 
   group('LoadAppUpdateUseCase', () {
     late _MockConfig config;
@@ -156,14 +172,51 @@ void main() {
       verify(() => config.versionGate()).called(1);
     });
 
-    test('a failed read is a failure and is not cached', () async {
+    test('a failure is not cached beyond the 1 minute back-off', () async {
       const failure = NoConnectionFailure(source: 'test');
-      when(() => config.versionGate())
-          .thenAnswer((_) async => const Left(failure));
+      when(
+        () => config.versionGate(),
+      ).thenAnswer((_) async => const Left(failure));
       expect(await at(start), const Left<Failure, AppUpdate>(failure));
 
       answer(_gate(AppUpdateKind.none));
-      expect((await at(start)).isRight(), isTrue);
+      expect(
+        await at(start.add(const Duration(minutes: 1, seconds: 1))),
+        const Right<Failure, AppUpdate>(AppUpdate.none()),
+      );
+      verify(() => config.versionGate()).called(2);
+    });
+
+    test(
+      'a failing endpoint is not called or tracked again within 1 minute',
+      () async {
+        const failure = NoConnectionFailure(source: 'test');
+        when(
+          () => config.versionGate(),
+        ).thenAnswer((_) async => const Left(failure));
+
+        await at(start);
+        final again = await at(start.add(const Duration(seconds: 59)));
+        await pumpEventQueue();
+
+        expect(again, const Left<Failure, AppUpdate>(failure));
+        verify(() => config.versionGate()).called(1);
+        verify(() => analytics.track(any())).called(1);
+      },
+    );
+
+    test('a success after the back-off caches for 5 minutes', () async {
+      const failure = NoConnectionFailure(source: 'test');
+      when(
+        () => config.versionGate(),
+      ).thenAnswer((_) async => const Left(failure));
+      await at(start);
+
+      answer(_gate(AppUpdateKind.none));
+      final later = start.add(const Duration(minutes: 2));
+      await at(later);
+      await at(later.add(const Duration(minutes: 4)));
+
       verify(() => config.versionGate()).called(2);
     });
 
@@ -256,10 +309,90 @@ void main() {
         '',
         'javascript:alert(1)',
         'file:///etc/hosts',
+        'http://store.example/kezin',
+        'https:///kezin',
+        'https://',
       ]) {
         expect(await useCase(url), unavailable, reason: '$url');
       }
       verifyNever(() => opener.open(any()));
+    });
+
+    test('a store scheme opens only on its own platform', () async {
+      when(() => opener.open(any())).thenAnswer((_) async => true);
+      const cases = {
+        'itms-apps://apps.apple.com/app/id1': TargetPlatform.iOS,
+        'market://details?id=kz.kezin': TargetPlatform.android,
+      };
+      for (final MapEntry(key: url, value: own) in cases.entries) {
+        for (final platform in [TargetPlatform.iOS, TargetPlatform.android]) {
+          debugDefaultTargetPlatformOverride = platform;
+          addTearDown(() => debugDefaultTargetPlatformOverride = null);
+          expect(
+            await useCase(url),
+            platform == own ? const Right<Failure, Unit>(unit) : unavailable,
+            reason: '$url on $platform',
+          );
+        }
+      }
+      debugDefaultTargetPlatformOverride = null;
+    });
+  });
+
+  group('analytics (BRQ-14 anonymous)', () {
+    late _MockConfig config;
+    late _MockDismissal dismissal;
+    late LoadAppUpdateUseCase useCase;
+
+    setUp(() {
+      config = _MockConfig();
+      dismissal = _MockDismissal();
+      when(() => dismissal.read()).thenAnswer((_) async => null);
+      when(() => dismissal.write(any())).thenAnswer((_) async {});
+      useCase = LoadAppUpdateUseCase(config, dismissal);
+    });
+
+    test('a failure tracks one event with failure properties only', () async {
+      when(() => config.versionGate()).thenAnswer(
+        (_) async => const Left<Failure, AppVersionGate?>(
+          BackendFailure(
+            source: 'test',
+            message: 'Not found',
+            details: FailureDetails(
+              statusCode: 404,
+              type: FailureType.alert,
+              errorCode: 'NOT_FOUND',
+            ),
+          ),
+        ),
+      );
+
+      await useCase(const NoParams());
+      await pumpEventQueue();
+
+      final event =
+          verify(() => analytics.track(captureAny())).captured.single
+              as AnalyticsEvent;
+      expect(event.name, 'app_update_load_usecase_failure');
+      expect(event.properties, {
+        AnalyticsPropertyKeys.failureType: FailureType.alert.name,
+        AnalyticsPropertyKeys.errorCode: 'NOT_FOUND',
+        AnalyticsPropertyKeys.failureSource: 'test',
+      });
+    });
+
+    test('none, optional, mandatory and dismissal track nothing', () async {
+      for (final kind in AppUpdateKind.values) {
+        when(
+          () => config.versionGate(),
+        ).thenAnswer((_) async => Right(_gate(kind)));
+        await LoadAppUpdateUseCase(config, dismissal)(const NoParams());
+      }
+      await DismissAppUpdateUseCase(dismissal)('1.4.0');
+      await OpenStoreUseCase(_MockOpener())(null);
+      await pumpEventQueue();
+
+      verifyNever(() => analytics.track(any()));
     });
   });
 }

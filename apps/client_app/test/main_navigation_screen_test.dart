@@ -13,6 +13,7 @@ import 'package:client_app/src/common/presentation/observers/bottom_nav_visibili
 import 'package:client_app/src/common/presentation/screens/user_profile_screen.dart';
 import 'package:client_app/src/common/presentation/widgets/client_main_navigation_bar.dart';
 import 'package:client_app/src/common/presentation/widgets/guest_tab_wall.dart';
+import 'package:client_app/src/common/presentation/widgets/mandatory_update_overlay.dart';
 // The phone step's and the registration's blocs are internal to
 // client_auth; the test provides mocks of them the way the app's DI does.
 import 'package:client_auth/client_auth.dart';
@@ -202,6 +203,9 @@ void main() {
           ],
           child: MaterialApp.router(
             routerConfig: router.config(),
+            builder: (context, child) => MandatoryUpdateOverlay(
+              child: child ?? const SizedBox.shrink(),
+            ),
             theme: KezinTheme.light(),
             locale: const Locale('en'),
             localizationsDelegates:
@@ -284,6 +288,30 @@ void main() {
       expect(find.widgetWithText(KezinButton, 'Try again'), findsOneWidget);
     });
 
+    testWidgets('the tabs keep their state while the banner comes and goes', (
+      tester,
+    ) async {
+      await pumpApp(tester);
+      await tapTab(tester, 'Notifications');
+      final before = tester.state<State>(
+        find.byType(GuestTabWall).first,
+      );
+
+      await emitAppUpdate(tester, optional);
+      expect(find.byType(KezinBanner), findsOneWidget);
+      expect(
+        tester.state<State>(find.byType(GuestTabWall).first),
+        same(before),
+      );
+
+      await emitAppUpdate(tester, const AppUpdateState());
+      expect(find.byType(KezinBanner), findsNothing);
+      expect(
+        tester.state<State>(find.byType(GuestTabWall).first),
+        same(before),
+      );
+    });
+
     testWidgets('the banner goes when the update is dismissed', (tester) async {
       await pumpApp(tester, appUpdate: optional);
 
@@ -315,6 +343,76 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(handled, isTrue);
+      expect(find.text('Update the app'), findsOneWidget);
+    });
+
+    testWidgets('a route and a dialog opened while mandatory stay covered', (
+      tester,
+    ) async {
+      await pumpApp(tester, appUpdate: mandatory);
+      final navigator = tester.state<NavigatorState>(
+        find.byType(Navigator).first,
+      );
+
+      showDialog<void>(
+        context: navigator.context,
+        builder: (_) => const AlertDialog(content: Text('Dialog body')),
+      ).ignore();
+      navigator
+          .push<void>(
+            MaterialPageRoute<void>(
+              builder: (_) => const Scaffold(body: Text('Pushed page')),
+            ),
+          )
+          .ignore();
+      await tester.pumpAndSettle();
+
+      expect(find.text('Dialog body').hitTestable(), findsNothing);
+      expect(find.text('Pushed page').hitTestable(), findsNothing);
+      expect(find.text('Update the app').hitTestable(), findsOneWidget);
+    });
+
+    testWidgets('the content beneath is out of semantics and focus', (
+      tester,
+    ) async {
+      ExcludeSemantics semantics() => tester.widget(
+        find
+            .descendant(
+              of: find.byType(MandatoryUpdateOverlay),
+              matching: find.byType(ExcludeSemantics),
+            )
+            .first,
+      );
+      ExcludeFocus focus() => tester.widget(
+        find
+            .descendant(
+              of: find.byType(MandatoryUpdateOverlay),
+              matching: find.byType(ExcludeFocus),
+            )
+            .first,
+      );
+      await pumpApp(tester);
+      expect(semantics().excluding, isFalse);
+      expect(focus().excluding, isFalse);
+
+      await emitAppUpdate(tester, mandatory);
+
+      expect(semantics().excluding, isTrue);
+      expect(focus().excluding, isTrue);
+    });
+
+    testWidgets('Back does not pop what is beneath', (tester) async {
+      await pumpApp(tester);
+      await tester.tap(find.byType(KezinCreateDestination));
+      await tester.pumpAndSettle();
+      expect(signInRequest.requested.value, isTrue);
+
+      await emitAppUpdate(tester, mandatory);
+      final handled = await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+
+      expect(handled, isTrue);
+      expect(signInRequest.requested.value, isTrue);
       expect(find.text('Update the app'), findsOneWidget);
     });
 

@@ -1,5 +1,3 @@
-import 'package:client_auth/src/features/app_update/data/api/kezin_app_config_api.dart'
-    as api;
 import 'package:client_auth/src/features/app_update/data/datasources/app_config_remote_data_source.dart';
 import 'package:client_auth/src/features/app_update/domain/entities/app_version_gate.dart';
 import 'package:client_auth/src/features/app_update/domain/repositories/app_config_repository.dart';
@@ -21,12 +19,11 @@ class AppConfigRepositoryImpl implements AppConfigRepository {
         gate == null
             ? null
             : AppVersionGate(
+                // Never block on a value this client does not know.
                 kind: switch (gate.update) {
-                  api.AppConfigVersionGateUpdate.none => AppUpdateKind.none,
-                  api.AppConfigVersionGateUpdate.optional =>
-                    AppUpdateKind.optional,
-                  api.AppConfigVersionGateUpdate.mandatory =>
-                    AppUpdateKind.mandatory,
+                  'optional' => AppUpdateKind.optional,
+                  'mandatory' => AppUpdateKind.mandatory,
+                  _ => AppUpdateKind.none,
                 },
                 latestVersion: gate.latestVersion,
                 storeUrl: gate.storeUrl,

@@ -12,24 +12,17 @@ AppConfigVersionGate _$AppConfigVersionGateFromJson(Map<String, dynamic> json) {
   $checkKeys(
     json,
     requiredKeys: const [
-      'platform',
       'latest_version',
       'minimum_version',
       'update',
       'store_url',
     ],
-    disallowNullValues: const [
-      'platform',
-      'latest_version',
-      'minimum_version',
-      'update',
-    ],
+    disallowNullValues: const ['latest_version', 'minimum_version', 'update'],
   );
   return AppConfigVersionGate(
-    platform: AppConfigVersionGate._read_platform(json['platform']),
     latestVersion: json['latest_version'] as String,
     minimumVersion: json['minimum_version'] as String,
-    update: AppConfigVersionGate._read_update(json['update']),
+    update: json['update'] as String,
     storeUrl: json['store_url'] as String?,
     additionalProperties:
         AppConfigVersionGate._extras(json, 'additionalProperties') == null
@@ -43,9 +36,8 @@ AppConfigVersionGate _$AppConfigVersionGateFromJson(Map<String, dynamic> json) {
 Map<String, dynamic> _$AppConfigVersionGateToJson(
   AppConfigVersionGate instance,
 ) => <String, dynamic>{
-  'platform': ?AppConfigVersionGate._write_platform(instance.platform),
   'latest_version': instance.latestVersion,
   'minimum_version': instance.minimumVersion,
-  'update': ?AppConfigVersionGate._write_update(instance.update),
+  'update': instance.update,
   'store_url': instance.storeUrl,
 };

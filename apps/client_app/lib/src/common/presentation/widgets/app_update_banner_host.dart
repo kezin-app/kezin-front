@@ -21,29 +21,34 @@ class AppUpdateBannerHost extends StatelessWidget {
                 (current.update is AppUpdateOptional) ||
             previous.storeFailed != current.storeFailed,
         builder: (context, state) {
-          if (state.update is! AppUpdateOptional) return child;
+          final showBanner = state.update is AppUpdateOptional;
+          // The same tree whether the banner shows or not, so the child
+          // (the tabs) keeps its state when the banner comes and goes.
           return Column(
             children: [
-              SafeArea(
-                bottom: false,
-                child: KezinBanner(
-                  title: context.l10n.appUpdateBannerTitle,
-                  layout: KezinBannerLayout.fullWidth,
-                  primaryActionLabel: state.storeFailed
-                      ? context.l10n.retry
-                      : context.l10n.appUpdateAction,
-                  onPrimaryAction: () => context.read<AppUpdateBloc>().add(
-                    const AppUpdateEvent.openStoreRequested(),
+              if (showBanner)
+                SafeArea(
+                  bottom: false,
+                  child: KezinBanner(
+                    title: context.l10n.appUpdateBannerTitle,
+                    layout: KezinBannerLayout.fullWidth,
+                    primaryActionLabel: state.storeFailed
+                        ? context.l10n.retry
+                        : context.l10n.appUpdateAction,
+                    onPrimaryAction: () => context.read<AppUpdateBloc>().add(
+                      const AppUpdateEvent.openStoreRequested(),
+                    ),
+                    onClose: () => context.read<AppUpdateBloc>().add(
+                      const AppUpdateEvent.dismissed(),
+                    ),
                   ),
-                  onClose: () => context.read<AppUpdateBloc>().add(
-                    const AppUpdateEvent.dismissed(),
-                  ),
-                ),
-              ),
+                )
+              else
+                const SizedBox.shrink(),
               Expanded(
                 child: MediaQuery.removePadding(
                   context: context,
-                  removeTop: true,
+                  removeTop: showBanner,
                   child: child,
                 ),
               ),
