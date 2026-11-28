@@ -39,28 +39,23 @@ class UserProfileAppBar extends StatelessWidget {
   final bool avatarLoading;
   final double? avatarLoadingProgress;
 
+  /// The expanded header fits its content: the avatar, plus a line for the
+  /// name and one for the contact when there are any, so a profile without
+  /// them has no empty gap under the avatar.
+  double get _expandedHeight =>
+      172 +
+      (fullName != null ? 32 : 0) +
+      (phoneNumber != null || email != null ? 24 : 0);
+
   @override
   Widget build(BuildContext context) {
     return SliverAppBar(
       pinned: true,
-      leading: Padding(
-        padding: const EdgeInsets.all(KezinSpacing.spacing4),
-        child: IconButton.filledTonal(
-          icon: const Icon(Icons.share),
-          onPressed: onShare,
-        ),
-      ),
+      leading: IconButton(icon: const Icon(Icons.share), onPressed: onShare),
       actions: [
-        Padding(
-          padding: const EdgeInsets.all(KezinSpacing.spacing4),
-          child: IconButton.filledTonal(
-            icon: const KezinIcon(KezinIcons.pencil),
-            onPressed: onEdit,
-          ),
-        ),
-        const SizedBox(width: KezinSpacing.spacing8),
+        IconButton(icon: const KezinIcon(KezinIcons.pencil), onPressed: onEdit),
       ],
-      expandedHeight: 240,
+      expandedHeight: _expandedHeight,
       flexibleSpace: LayoutBuilder(
         builder: (context, constraints) {
           final topPadding = MediaQuery.paddingOf(context).top;
