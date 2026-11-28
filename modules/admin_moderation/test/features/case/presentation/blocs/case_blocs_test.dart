@@ -1,11 +1,15 @@
+import 'package:admin_moderation/src/common/domain/entities/report_case_status.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_severity.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_detail.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_list_item.dart';
 import 'package:admin_moderation/src/features/case/domain/usecases/assign_case_use_case.dart';
 import 'package:admin_moderation/src/features/case/domain/usecases/get_case_use_case.dart';
 import 'package:admin_moderation/src/features/case/domain/usecases/list_cases_use_case.dart';
+import 'package:admin_moderation/src/features/case/domain/usecases/triage_case_use_case.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case/case_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_assignment/case_assignment_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_list/case_list_bloc.dart';
+import 'package:admin_moderation/src/features/case/presentation/blocs/case_triage/case_triage_bloc.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
@@ -21,6 +25,8 @@ class _MockAssign extends Mock implements AssignCaseUseCase {}
 
 class _MockList extends Mock implements ListCasesUseCase {}
 
+class _MockTriage extends Mock implements TriageCaseUseCase {}
+
 void main() {
   setUpAll(() {
     registerFallbackValue(const GetCaseParams('x'));
@@ -29,6 +35,101 @@ void main() {
     );
     registerFallbackValue(
       const ListCasesParams(query: CaseListQuery.group('x')),
+    );
+  });
+
+  group('CaseTriageBloc', () {
+    late _MockTriage useCase;
+
+    setUp(() {
+      useCase = _MockTriage();
+      registerFallbackValue(
+        const TriageCaseParams(caseId: 'x', severity: ReportSeverity.s1),
+      );
+    });
+
+    blocTest<CaseTriageBloc, CaseTriageState>(
+      'submitted calls the use case once and holds the triaged case',
+      setUp: () => when(() => useCase(any())).thenAnswer(
+        (_) async => Right(caseDetail(status: ReportCaseStatus.triaged)),
+      ),
+      build: () => CaseTriageBloc(useCase),
+      act: (bloc) => bloc.add(
+        const CaseTriageSubmittedEvent(
+          caseId: 'case-1',
+          severity: ReportSeverity.s2,
+          note: 'n',
+        ),
+      ),
+      expect: () => [
+        isA<CaseTriageState>().having(
+          (s) => s.status.isLoading,
+          'loading',
+          isTrue,
+        ),
+        isA<CaseTriageState>()
+            .having((s) => s.status.isSuccess, 'success', isTrue)
+            .having(
+              (s) => s.triaged?.status,
+              'status',
+              ReportCaseStatus.triaged,
+            ),
+      ],
+      verify: (_) => verify(
+        () => useCase(
+          const TriageCaseParams(
+            caseId: 'case-1',
+            severity: ReportSeverity.s2,
+            note: 'n',
+          ),
+        ),
+      ).called(1),
+    );
+
+    blocTest<CaseTriageBloc, CaseTriageState>(
+      'a failure is held as the failure',
+      setUp: () => when(() => useCase(any())).thenAnswer(
+        (_) async => const Left(UnauthorizedFailure(source: 'test')),
+      ),
+      build: () => CaseTriageBloc(useCase),
+      act: (bloc) => bloc.add(
+        const CaseTriageSubmittedEvent(
+          caseId: 'case-1',
+          severity: ReportSeverity.s2,
+        ),
+      ),
+      expect: () => [
+        isA<CaseTriageState>().having(
+          (s) => s.status.isLoading,
+          'loading',
+          isTrue,
+        ),
+        isA<CaseTriageState>().having((s) => s.failure, 'failure', isNotNull),
+      ],
+    );
+
+    blocTest<CaseTriageBloc, CaseTriageState>(
+      'a second tap while a request runs is ignored',
+      setUp: () => when(() => useCase(any())).thenAnswer((_) async {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        return Right(caseDetail(status: ReportCaseStatus.triaged));
+      }),
+      build: () => CaseTriageBloc(useCase),
+      act: (bloc) => bloc
+        ..add(
+          const CaseTriageSubmittedEvent(
+            caseId: 'case-1',
+            severity: ReportSeverity.s2,
+          ),
+        )
+        ..add(
+          const CaseTriageSubmittedEvent(
+            caseId: 'case-1',
+            severity: ReportSeverity.s4,
+          ),
+        ),
+      wait: const Duration(milliseconds: 60),
+      verify: (_) => verify(() => useCase(any())).called(1),
     );
   });
 

@@ -1,6 +1,7 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_case_assignments.dart';
+import 'package:admin_moderation/src/common/data/fakes/fake_case_triage.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_report_seed.dart';
 import 'package:admin_moderation/src/features/queue/data/datasources/queue_remote_data_source.dart';
 import 'package:admin_moderation/src/features/queue/data/models/queue_remote_request.dart';
@@ -21,11 +22,14 @@ import 'package:injectable/injectable.dart';
 /// 20 more reports so the queue has two pages. Every staff role is let in.
 @Singleton(as: QueueRemoteDataSource)
 class FakeQueueRemoteDataSource implements QueueRemoteDataSource {
-  FakeQueueRemoteDataSource(FakeCaseAssignments assignments)
-    : this.withClock(
+  FakeQueueRemoteDataSource(
+    FakeCaseAssignments assignments,
+    FakeCaseTriage triage,
+  ) : this.withClock(
         DateTime.now,
         delay: const Duration(milliseconds: 300),
         assignments: assignments,
+        triage: triage,
       );
 
   @visibleForTesting
@@ -33,11 +37,14 @@ class FakeQueueRemoteDataSource implements QueueRemoteDataSource {
     this._now, {
     this.delay = Duration.zero,
     FakeCaseAssignments? assignments,
-  }) : _assignments = assignments ?? FakeCaseAssignments();
+    FakeCaseTriage? triage,
+  }) : _assignments = assignments ?? FakeCaseAssignments(),
+       _triage = triage ?? FakeCaseTriage();
 
   final DateTime Function() _now;
   final Duration delay;
   final FakeCaseAssignments _assignments;
+  final FakeCaseTriage _triage;
 
   static const _path = '/v1/admin/reports/queue';
   @override
@@ -57,7 +64,7 @@ class FakeQueueRemoteDataSource implements QueueRemoteDataSource {
     final now = _now().toUtc();
     final items =
         [
-            for (final item in FakeReportSeed.seed(now)) _assigned(item),
+            for (final item in FakeReportSeed.seed(now)) _changed(item),
           ].where((item) => _matches(item, request)).toList()
           ..sort((a, b) => _compare(a, b, request));
 
@@ -79,10 +86,16 @@ class FakeQueueRemoteDataSource implements QueueRemoteDataSource {
     );
   }
 
-  /// The seeded item with the assignee staff gave it since the app started.
-  AdminReportQueueItem _assigned(AdminReportQueueItem item) {
+  /// The seeded item with what staff changed since the app started: the
+  /// assignee and the triage (severity, status, target deadline).
+  AdminReportQueueItem _changed(AdminReportQueueItem item) {
     final id = item.caseId ?? item.caseGroupId;
-    if (id == null || !_assignments.isChanged(id)) return item;
+    if (id == null) return item;
+    final assigned = _assignments.isChanged(id);
+    final caseId = item.caseId;
+    final triage = caseId == null ? null : _triage.of(caseId);
+    if (!assigned && triage == null) return item;
+    final deadlines = item.deadlines;
     return AdminReportQueueItem(
       itemKind: item.itemKind,
       caseId: item.caseId,
@@ -92,11 +105,21 @@ class FakeQueueRemoteDataSource implements QueueRemoteDataSource {
       title: item.title,
       targetType: item.targetType,
       category: item.category,
-      severity: item.severity,
-      status: item.status,
+      severity: triage?.severity ?? item.severity,
+      status: triage?.status ?? item.status,
       reportsCount: item.reportsCount,
-      deadlines: item.deadlines,
-      assignee: _assignments.assigneeOf(id),
+      deadlines: triage == null
+          ? deadlines
+          : AdminReportDeadlines(
+              createdAt: deadlines.createdAt,
+              legalDueAt: deadlines.legalDueAt,
+              targetDueAt: triage.targetDueAt,
+              triageDueAt: null,
+              deadlineAlertedAt: deadlines.deadlineAlertedAt,
+              overdueAt: deadlines.overdueAt,
+              isOverdue: deadlines.isOverdue,
+            ),
+      assignee: assigned ? _assignments.assigneeOf(id) : item.assignee,
     );
   }
 

@@ -284,6 +284,12 @@ abstract class DesignSystemLocalizations {
   /// **'Next month'**
   String get pickerNextMonth;
 
+  /// Accessible name of the month label of Shared/DatePicker, which opens the list of years.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose year'**
+  String get pickerChooseYear;
+
   /// Accessibility hint added to the current date in a calendar grid.
   ///
   /// In en, this message translates to:

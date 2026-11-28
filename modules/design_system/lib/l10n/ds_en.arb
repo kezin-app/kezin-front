@@ -148,6 +148,10 @@
   "@pickerNextMonth": {
     "description": "Accessible name of the forward arrow of the month navigation in Shared/DatePicker and Shared/DateRangePicker."
   },
+  "pickerChooseYear": "Choose year",
+  "@pickerChooseYear": {
+    "description": "Accessible name of the month label of Shared/DatePicker, which opens the list of years."
+  },
   "pickerToday": "Today",
   "@pickerToday": {
     "description": "Accessibility hint added to the current date in a calendar grid."
