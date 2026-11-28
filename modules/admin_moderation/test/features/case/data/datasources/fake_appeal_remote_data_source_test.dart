@@ -263,20 +263,20 @@ void main() {
   });
 
   test('the own S1 decision of the moderator waits 24 hours', () async {
-    Object? error;
+    DioException? dio;
     try {
       await decide.decideAppeal(caseId: 'case-C-2026-0452', body: _decision());
     } on DioException catch (e) {
-      error = e;
+      dio = e;
     }
 
-    final dio = error! as DioException;
-    final details = _details(dio.response?.data);
-    expect(dio.response?.statusCode, 409);
+    expect(dio, isNotNull);
+    final details = _details(dio?.response?.data);
+    expect(dio?.response?.statusCode, 409);
     expect(details?['error_code'], 'ADMIN_REPORT_APPEAL_PAUSE_ACTIVE');
     final filed = (await cases.getCase('case-C-2026-0452')).deadlines.createdAt;
     expect(
-      DateTime.parse(details!['retry_at']! as String),
+      DateTime.parse('${details?['retry_at']}'),
       filed.add(const Duration(hours: 24)),
     );
     expect((await cases.getCase('case-C-2026-0452')).reply, isNull);
