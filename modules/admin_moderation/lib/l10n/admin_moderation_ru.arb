@@ -670,5 +670,68 @@
   "moderationRuleR14": "Политическое собрание",
   "moderationRuleR15": "Действие платформы",
   "moderationRuleR16": "Другое",
-  "moderationRuleR17": "Встреча для знакомств или сексуальных контактов"
+  "moderationRuleR17": "Встреча для знакомств или сексуальных контактов",
+  "caseReplyIntro": "Выберите решение и шаблон, затем отредактируйте текст на языке автора жалобы и отправьте его.",
+  "caseReplyOutcomeGroup": "Итог жалобы",
+  "caseReplyOutcomeActionTakenHint": "Нужно действие по этому обращению.",
+  "caseReplyOutcomeNoViolationHint": "Автору жалобы сообщат, что нарушение не найдено.",
+  "caseReplyTemplateLabel": "Шаблон",
+  "caseReplyTemplatePlaceholder": "Выберите шаблон",
+  "caseReplyTemplatesLoading": "Загружаем шаблоны",
+  "caseReplyTemplatesError": "Не удалось загрузить шаблоны ответа.",
+  "caseReplyTemplatesRetry": "Повторить",
+  "caseReplyTextLabel": "Текст ответа",
+  "caseReplyTextHelper": "Автор жалобы увидит этот текст в приложении. Отредактируйте его на языке автора.",
+  "caseReplyErrorPlaceholder": "Заполните части в фигурных скобках перед отправкой ответа.",
+  "caseReplyErrorTooLong": "Ответ длиннее {max} символов.",
+  "@caseReplyErrorTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "caseReplyGroupLabel": "Отправить каждому автору жалобы на этот объект",
+  "caseReplyGroupHelper": "В этой группе жалоб: {count}. Каждый автор получит ответ, он записывается в каждое обращение.",
+  "@caseReplyGroupHelper": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caseReplyBadFaithLabel": "Отметить как недобросовестную жалобу",
+  "caseReplyBadFaithHelper": "Повторные необоснованные жалобы на одного пользователя считаются нарушением со стороны автора.",
+  "caseReplyEmailNote": "Это жалоба гостя. Ответ уйдёт по электронной почте на {email}.",
+  "@caseReplyEmailNote": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "caseReplyEmailNoteNoAddress": "Это жалоба гостя. Ответ уйдёт по электронной почте.",
+  "caseReplyReportedUserNote": "Пользователь, на которого пожаловались, узнаёт о мере только из уведомления о действии, а не из этого ответа.",
+  "caseReplySubmit": "Отправить ответ",
+  "caseReplyErrorTitle": "Ответ не отправлен",
+  "caseReplyErrorForbidden": "Ваша роль не позволяет отправлять ответы.",
+  "caseReplyErrorNotAllowed": "На это обращение сейчас нельзя ответить. Оно обновлено.",
+  "caseReplyErrorActionRequired": "Для исхода «Принято решение» нужно хотя бы одно действие по обращению. Сначала примените действие или выберите «Нарушение не найдено».",
+  "caseReplyErrorTemplate": "Шаблон не найден. Выберите другой.",
+  "caseReplyErrorClosed": "Обращение закрыто.",
+  "caseReplyErrorInvalid": "Ответ заполнен неверно. Проверьте шаблон и текст.",
+  "caseReplyError": "Не удалось отправить ответ. Повторите попытку.",
+  "caseReplySentSnackbar": "Ответ отправлен. Автор жалобы увидит статус в приложении.",
+  "caseReplySentSnackbarGuest": "Ответ отправлен по электронной почте.",
+  "caseReplySentSnackbarGroup": "Ответ отправлен каждому автору жалобы на этот объект.",
+  "caseReplyVisibleInApp": "Автор жалобы видит этот статус и ответ в приложении.",
+  "caseReplySentByEmail": "Ответ отправлен по электронной почте на {email}.",
+  "@caseReplySentByEmail": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "caseReplySentByEmailNoAddress": "Ответ отправлен по электронной почте."
 }

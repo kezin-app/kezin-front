@@ -1264,4 +1264,133 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
 
   @override
   String get moderationRuleR17 => 'Sexual-purpose or dating event';
+
+  @override
+  String get caseReplyIntro =>
+      'Choose the outcome and a template, then edit the text in the reporter\'s language before you send it.';
+
+  @override
+  String get caseReplyOutcomeGroup => 'Outcome of the report';
+
+  @override
+  String get caseReplyOutcomeActionTakenHint => 'Needs an action on this case.';
+
+  @override
+  String get caseReplyOutcomeNoViolationHint =>
+      'The reporter is told that no violation was found.';
+
+  @override
+  String get caseReplyTemplateLabel => 'Template';
+
+  @override
+  String get caseReplyTemplatePlaceholder => 'Choose a template';
+
+  @override
+  String get caseReplyTemplatesLoading => 'Loading templates';
+
+  @override
+  String get caseReplyTemplatesError =>
+      'The reply templates could not be loaded.';
+
+  @override
+  String get caseReplyTemplatesRetry => 'Try again';
+
+  @override
+  String get caseReplyTextLabel => 'Reply text';
+
+  @override
+  String get caseReplyTextHelper =>
+      'The reporter sees this text in the app. Edit it in the reporter\'s language.';
+
+  @override
+  String get caseReplyErrorPlaceholder =>
+      'Fill in the parts in curly braces before you send the reply.';
+
+  @override
+  String caseReplyErrorTooLong(int max) {
+    return 'The reply is longer than $max characters.';
+  }
+
+  @override
+  String get caseReplyGroupLabel => 'Send to every reporter of this target';
+
+  @override
+  String caseReplyGroupHelper(int count) {
+    return '$count reports are in this group. Each reporter gets the reply and it is logged on each case.';
+  }
+
+  @override
+  String get caseReplyBadFaithLabel => 'Mark as bad-faith report';
+
+  @override
+  String get caseReplyBadFaithHelper =>
+      'Repeated unfounded reports against the same user count as a violation by the reporter.';
+
+  @override
+  String caseReplyEmailNote(String email) {
+    return 'This is a guest complaint. The reply is sent by e-mail to $email.';
+  }
+
+  @override
+  String get caseReplyEmailNoteNoAddress =>
+      'This is a guest complaint. The reply is sent by e-mail.';
+
+  @override
+  String get caseReplyReportedUserNote =>
+      'The reported user hears of a measure only through the notification of the action, not through this reply.';
+
+  @override
+  String get caseReplySubmit => 'Send reply';
+
+  @override
+  String get caseReplyErrorTitle => 'The reply was not sent';
+
+  @override
+  String get caseReplyErrorForbidden =>
+      'Your role does not allow sending replies.';
+
+  @override
+  String get caseReplyErrorNotAllowed =>
+      'This case cannot be answered now. It was reloaded.';
+
+  @override
+  String get caseReplyErrorActionRequired =>
+      '\"Action taken\" needs at least one action on this case. Apply an action first, or choose \"No violation found\".';
+
+  @override
+  String get caseReplyErrorTemplate =>
+      'The template was not found. Choose another one.';
+
+  @override
+  String get caseReplyErrorClosed => 'The case is closed.';
+
+  @override
+  String get caseReplyErrorInvalid =>
+      'The reply is not valid. Check the template and the text.';
+
+  @override
+  String get caseReplyError => 'The reply could not be sent. Try again.';
+
+  @override
+  String get caseReplySentSnackbar =>
+      'Reply sent. The reporter sees the status in the app.';
+
+  @override
+  String get caseReplySentSnackbarGuest => 'Reply sent by e-mail.';
+
+  @override
+  String get caseReplySentSnackbarGroup =>
+      'Reply sent to every reporter of this target.';
+
+  @override
+  String get caseReplyVisibleInApp =>
+      'The reporter sees this status and reply in the app.';
+
+  @override
+  String caseReplySentByEmail(String email) {
+    return 'The reply was sent by e-mail to $email.';
+  }
+
+  @override
+  String get caseReplySentByEmailNoAddress => 'The reply was sent by e-mail.';
 }

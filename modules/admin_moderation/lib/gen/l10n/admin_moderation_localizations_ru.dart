@@ -1296,4 +1296,135 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
   @override
   String get moderationRuleR17 =>
       'Встреча для знакомств или сексуальных контактов';
+
+  @override
+  String get caseReplyIntro =>
+      'Выберите решение и шаблон, затем отредактируйте текст на языке автора жалобы и отправьте его.';
+
+  @override
+  String get caseReplyOutcomeGroup => 'Итог жалобы';
+
+  @override
+  String get caseReplyOutcomeActionTakenHint =>
+      'Нужно действие по этому обращению.';
+
+  @override
+  String get caseReplyOutcomeNoViolationHint =>
+      'Автору жалобы сообщат, что нарушение не найдено.';
+
+  @override
+  String get caseReplyTemplateLabel => 'Шаблон';
+
+  @override
+  String get caseReplyTemplatePlaceholder => 'Выберите шаблон';
+
+  @override
+  String get caseReplyTemplatesLoading => 'Загружаем шаблоны';
+
+  @override
+  String get caseReplyTemplatesError => 'Не удалось загрузить шаблоны ответа.';
+
+  @override
+  String get caseReplyTemplatesRetry => 'Повторить';
+
+  @override
+  String get caseReplyTextLabel => 'Текст ответа';
+
+  @override
+  String get caseReplyTextHelper =>
+      'Автор жалобы увидит этот текст в приложении. Отредактируйте его на языке автора.';
+
+  @override
+  String get caseReplyErrorPlaceholder =>
+      'Заполните части в фигурных скобках перед отправкой ответа.';
+
+  @override
+  String caseReplyErrorTooLong(int max) {
+    return 'Ответ длиннее $max символов.';
+  }
+
+  @override
+  String get caseReplyGroupLabel =>
+      'Отправить каждому автору жалобы на этот объект';
+
+  @override
+  String caseReplyGroupHelper(int count) {
+    return 'В этой группе жалоб: $count. Каждый автор получит ответ, он записывается в каждое обращение.';
+  }
+
+  @override
+  String get caseReplyBadFaithLabel => 'Отметить как недобросовестную жалобу';
+
+  @override
+  String get caseReplyBadFaithHelper =>
+      'Повторные необоснованные жалобы на одного пользователя считаются нарушением со стороны автора.';
+
+  @override
+  String caseReplyEmailNote(String email) {
+    return 'Это жалоба гостя. Ответ уйдёт по электронной почте на $email.';
+  }
+
+  @override
+  String get caseReplyEmailNoteNoAddress =>
+      'Это жалоба гостя. Ответ уйдёт по электронной почте.';
+
+  @override
+  String get caseReplyReportedUserNote =>
+      'Пользователь, на которого пожаловались, узнаёт о мере только из уведомления о действии, а не из этого ответа.';
+
+  @override
+  String get caseReplySubmit => 'Отправить ответ';
+
+  @override
+  String get caseReplyErrorTitle => 'Ответ не отправлен';
+
+  @override
+  String get caseReplyErrorForbidden =>
+      'Ваша роль не позволяет отправлять ответы.';
+
+  @override
+  String get caseReplyErrorNotAllowed =>
+      'На это обращение сейчас нельзя ответить. Оно обновлено.';
+
+  @override
+  String get caseReplyErrorActionRequired =>
+      'Для исхода «Принято решение» нужно хотя бы одно действие по обращению. Сначала примените действие или выберите «Нарушение не найдено».';
+
+  @override
+  String get caseReplyErrorTemplate => 'Шаблон не найден. Выберите другой.';
+
+  @override
+  String get caseReplyErrorClosed => 'Обращение закрыто.';
+
+  @override
+  String get caseReplyErrorInvalid =>
+      'Ответ заполнен неверно. Проверьте шаблон и текст.';
+
+  @override
+  String get caseReplyError => 'Не удалось отправить ответ. Повторите попытку.';
+
+  @override
+  String get caseReplySentSnackbar =>
+      'Ответ отправлен. Автор жалобы увидит статус в приложении.';
+
+  @override
+  String get caseReplySentSnackbarGuest =>
+      'Ответ отправлен по электронной почте.';
+
+  @override
+  String get caseReplySentSnackbarGroup =>
+      'Ответ отправлен каждому автору жалобы на этот объект.';
+
+  @override
+  String get caseReplyVisibleInApp =>
+      'Автор жалобы видит этот статус и ответ в приложении.';
+
+  @override
+  String caseReplySentByEmail(String email) {
+    return 'Ответ отправлен по электронной почте на $email.';
+  }
+
+  @override
+  String get caseReplySentByEmailNoAddress =>
+      'Ответ отправлен по электронной почте.';
 }

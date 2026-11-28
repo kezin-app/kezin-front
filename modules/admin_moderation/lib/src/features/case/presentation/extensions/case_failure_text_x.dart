@@ -60,4 +60,26 @@ extension CaseFailureTextX on Failure {
       _ => l10n.caseActionError,
     };
   }
+
+  /// Whether the case changed since the moderator saw it, so a reply is no
+  /// longer possible (`ADMIN_REPORT_REPLY_NOT_ALLOWED`,
+  /// `ADMIN_REPORT_CASE_CLOSED`): the case page reloads it.
+  bool get isReplyStale =>
+      caseErrorCode == 'ADMIN_REPORT_REPLY_NOT_ALLOWED' ||
+      caseErrorCode == 'ADMIN_REPORT_CASE_CLOSED';
+
+  /// The message of a failed reply.
+  String replyMessage(AdminModerationLocalizations l10n) {
+    if (isForbidden) return l10n.caseReplyErrorForbidden;
+    if (this is NoConnectionFailure) return l10n.caseOfflineTitle;
+    return switch (caseErrorCode) {
+      'ADMIN_REPORT_REPLY_NOT_ALLOWED' => l10n.caseReplyErrorNotAllowed,
+      'ADMIN_REPORT_ACTION_REQUIRED' => l10n.caseReplyErrorActionRequired,
+      'ADMIN_REPORT_TEMPLATE_NOT_FOUND' => l10n.caseReplyErrorTemplate,
+      'ADMIN_REPORT_CASE_CLOSED' => l10n.caseReplyErrorClosed,
+      'REPORT_CASE_NOT_FOUND' => l10n.caseActionErrorNotFound,
+      'VALIDATION_ERROR' => l10n.caseReplyErrorInvalid,
+      _ => l10n.caseReplyError,
+    };
+  }
 }

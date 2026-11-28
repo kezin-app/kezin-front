@@ -670,5 +670,68 @@
   "moderationRuleR14": "Political assembly",
   "moderationRuleR15": "Platform action",
   "moderationRuleR16": "Other",
-  "moderationRuleR17": "Sexual-purpose or dating event"
+  "moderationRuleR17": "Sexual-purpose or dating event",
+  "caseReplyIntro": "Choose the outcome and a template, then edit the text in the reporter's language before you send it.",
+  "caseReplyOutcomeGroup": "Outcome of the report",
+  "caseReplyOutcomeActionTakenHint": "Needs an action on this case.",
+  "caseReplyOutcomeNoViolationHint": "The reporter is told that no violation was found.",
+  "caseReplyTemplateLabel": "Template",
+  "caseReplyTemplatePlaceholder": "Choose a template",
+  "caseReplyTemplatesLoading": "Loading templates",
+  "caseReplyTemplatesError": "The reply templates could not be loaded.",
+  "caseReplyTemplatesRetry": "Try again",
+  "caseReplyTextLabel": "Reply text",
+  "caseReplyTextHelper": "The reporter sees this text in the app. Edit it in the reporter's language.",
+  "caseReplyErrorPlaceholder": "Fill in the parts in curly braces before you send the reply.",
+  "caseReplyErrorTooLong": "The reply is longer than {max} characters.",
+  "@caseReplyErrorTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "caseReplyGroupLabel": "Send to every reporter of this target",
+  "caseReplyGroupHelper": "{count} reports are in this group. Each reporter gets the reply and it is logged on each case.",
+  "@caseReplyGroupHelper": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "caseReplyBadFaithLabel": "Mark as bad-faith report",
+  "caseReplyBadFaithHelper": "Repeated unfounded reports against the same user count as a violation by the reporter.",
+  "caseReplyEmailNote": "This is a guest complaint. The reply is sent by e-mail to {email}.",
+  "@caseReplyEmailNote": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "caseReplyEmailNoteNoAddress": "This is a guest complaint. The reply is sent by e-mail.",
+  "caseReplyReportedUserNote": "The reported user hears of a measure only through the notification of the action, not through this reply.",
+  "caseReplySubmit": "Send reply",
+  "caseReplyErrorTitle": "The reply was not sent",
+  "caseReplyErrorForbidden": "Your role does not allow sending replies.",
+  "caseReplyErrorNotAllowed": "This case cannot be answered now. It was reloaded.",
+  "caseReplyErrorActionRequired": "\"Action taken\" needs at least one action on this case. Apply an action first, or choose \"No violation found\".",
+  "caseReplyErrorTemplate": "The template was not found. Choose another one.",
+  "caseReplyErrorClosed": "The case is closed.",
+  "caseReplyErrorInvalid": "The reply is not valid. Check the template and the text.",
+  "caseReplyError": "The reply could not be sent. Try again.",
+  "caseReplySentSnackbar": "Reply sent. The reporter sees the status in the app.",
+  "caseReplySentSnackbarGuest": "Reply sent by e-mail.",
+  "caseReplySentSnackbarGroup": "Reply sent to every reporter of this target.",
+  "caseReplyVisibleInApp": "The reporter sees this status and reply in the app.",
+  "caseReplySentByEmail": "The reply was sent by e-mail to {email}.",
+  "@caseReplySentByEmail": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "caseReplySentByEmailNoAddress": "The reply was sent by e-mail."
 }

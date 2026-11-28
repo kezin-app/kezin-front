@@ -14,12 +14,16 @@ import 'package:admin_moderation/src/features/case/domain/usecases/apply_action_
 import 'package:admin_moderation/src/features/case/domain/usecases/assign_case_use_case.dart';
 import 'package:admin_moderation/src/features/case/domain/usecases/get_case_use_case.dart';
 import 'package:admin_moderation/src/features/case/domain/usecases/list_cases_use_case.dart';
+import 'package:admin_moderation/src/features/case/domain/usecases/list_reply_templates_use_case.dart';
+import 'package:admin_moderation/src/features/case/domain/usecases/reply_to_case_use_case.dart';
 import 'package:admin_moderation/src/features/case/domain/usecases/triage_case_use_case.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case/case_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_action/case_action_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_assignment/case_assignment_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_list/case_list_bloc.dart';
+import 'package:admin_moderation/src/features/case/presentation/blocs/case_reply/case_reply_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_triage/case_triage_bloc.dart';
+import 'package:admin_moderation/src/features/case/presentation/blocs/reply_templates/reply_templates_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_view.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
@@ -45,6 +49,10 @@ class _MockTriage extends Mock implements TriageCaseUseCase {}
 
 class _MockApply extends Mock implements ApplyActionUseCase {}
 
+class _MockReply extends Mock implements ReplyToCaseUseCase {}
+
+class _MockTemplates extends Mock implements ListReplyTemplatesUseCase {}
+
 Finder _radio(String code) =>
     find.widgetWithText(KezinRadio<ReportSeverity>, code);
 
@@ -64,6 +72,7 @@ void main() {
 
   setUpAll(() {
     registerFallbackValue(const GetCaseParams('x'));
+    registerFallbackValue(const NoParams());
     registerFallbackValue(
       const AssignCaseParams(caseId: 'x', assignee: CaseAssigneeMe()),
     );
@@ -109,6 +118,12 @@ void main() {
     addTearDown(triageBloc.close);
     final actionBloc = CaseActionBloc(apply);
     addTearDown(actionBloc.close);
+    final replyBloc = CaseReplyBloc(_MockReply());
+    addTearDown(replyBloc.close);
+    final templates = _MockTemplates();
+    when(() => templates(any())).thenAnswer((_) async => const Right([]));
+    final templatesBloc = ReplyTemplatesBloc(templates);
+    addTearDown(templatesBloc.close);
     await tester.pumpWidget(
       RepositoryProvider.value(
         value: registry,
@@ -129,6 +144,8 @@ void main() {
                 BlocProvider.value(value: assignment),
                 BlocProvider.value(value: triageBloc),
                 BlocProvider.value(value: actionBloc),
+                BlocProvider.value(value: replyBloc),
+                BlocProvider.value(value: templatesBloc),
               ],
               child: const CaseView(),
             ),
@@ -456,7 +473,7 @@ void main() {
     );
 
     testWidgets('a case with no actions and no reply says so', (tester) async {
-      answer(Right(openedCase(caseDetail())));
+      answer(Right(openedCase(caseDetail(), canAct: false)));
       await pump(tester);
 
       expect(find.text('No actions on this case yet.'), findsOneWidget);
@@ -778,7 +795,15 @@ void main() {
 
       await tester.tap(_radio('S3'));
       await tester.pump();
-      await tester.enterText(find.byType(EditableText).last, '  repeat  ');
+      await tester.enterText(
+        find.descendant(
+          of: find.widgetWithText(KezinTextArea, 'Note (optional)'),
+          matching: find.byType(EditableText),
+        ),
+        '  repeat  ',
+      );
+      await tester.ensureVisible(find.text('Set severity'));
+      await _settle(tester);
       await tester.tap(find.text('Set severity'));
       await _settle(tester);
 
