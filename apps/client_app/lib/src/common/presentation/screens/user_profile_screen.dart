@@ -102,6 +102,7 @@ class _UserProfileScreenState extends State<UserProfileScreen>
                         KezinSettingsRow(
                           title: context.l10n.profilePreferencesDevices,
                           leadingIcon: KezinIcons.settings,
+                          leadingTone: KezinSettingsLeadingTone.secondary,
                           onTap: () => context.read<CoreNavigationBloc>().add(
                             const CoreNavigationEvent.push(SessionsRoute()),
                           ),

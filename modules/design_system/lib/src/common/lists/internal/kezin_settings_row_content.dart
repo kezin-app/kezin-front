@@ -1,7 +1,9 @@
 import 'package:design_system/src/common/display/kezin_badge.dart';
+import 'package:design_system/src/common/lists/internal/kezin_settings_leading_tile.dart';
 import 'package:design_system/src/foundation/extensions/build_context_kezin_x.dart';
 import 'package:design_system/src/foundation/icons/kezin_icon.dart';
 import 'package:design_system/src/foundation/icons/kezin_icons.dart';
+import 'package:design_system/src/foundation/tokens/kezin_shape.dart';
 import 'package:design_system/src/foundation/tokens/kezin_size.dart';
 import 'package:design_system/src/foundation/tokens/kezin_spacing.dart';
 import 'package:material_ui/material_ui.dart';
@@ -19,6 +21,7 @@ class KezinSettingsRowContent extends StatelessWidget {
     required this.titleColor,
     required this.leadingColor,
     this.leadingIcon,
+    this.leadingTile,
     this.titleMaxLines,
     this.description,
     this.value,
@@ -32,6 +35,9 @@ class KezinSettingsRowContent extends StatelessWidget {
   final Color titleColor;
   final Color leadingColor;
   final KezinIcons? leadingIcon;
+
+  /// Draws the leading icon on a rounded tonal tile; null draws it bare.
+  final KezinSettingsLeadingTile? leadingTile;
   final int? titleMaxLines;
   final String? description;
   final String? value;
@@ -51,16 +57,34 @@ class KezinSettingsRowContent extends StatelessWidget {
     return Row(
       children: [
         if (leadingIcon != null) ...[
-          SizedBox.square(
-            dimension: KezinSize.settingsLeading,
-            child: Center(
-              child: KezinIcon(
-                leadingIcon,
-                size: KezinSize.settingsLeadingIcon,
-                color: leadingColor,
+          if (leadingTile case final tile?)
+            DecoratedBox(
+              decoration: ShapeDecoration(
+                color: tile.fill,
+                shape: KezinShape.shapeSmall,
+              ),
+              child: SizedBox.square(
+                dimension: KezinSize.settingsLeadingTile,
+                child: Center(
+                  child: KezinIcon(
+                    leadingIcon,
+                    size: KezinSize.settingsLeadingIcon,
+                    color: tile.icon,
+                  ),
+                ),
+              ),
+            )
+          else
+            SizedBox.square(
+              dimension: KezinSize.settingsLeading,
+              child: Center(
+                child: KezinIcon(
+                  leadingIcon,
+                  size: KezinSize.settingsLeadingIcon,
+                  color: leadingColor,
+                ),
               ),
             ),
-          ),
           gap,
         ],
         Expanded(
