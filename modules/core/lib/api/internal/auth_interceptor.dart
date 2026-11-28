@@ -56,7 +56,10 @@ class AuthInterceptor extends QueuedInterceptor {
     DioException err,
     ErrorInterceptorHandler handler,
   ) async {
-    if (err.response?.statusCode == 403) {
+    // The current-user request is how the app learns the status: a report
+    // raised by it would only trigger itself again.
+    if (err.response?.statusCode == 403 &&
+        !err.requestOptions.path.endsWith('/users/me')) {
       // A restricted session refused an operation it may not use: the app
       // switches to the restricted state. The request fails as before.
       final report = AccountRestrictionReport.fromErrorDetails(

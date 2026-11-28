@@ -1,3 +1,7 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
 import 'package:client_app/src/common/presentation/navigation/account_state_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
@@ -20,6 +24,7 @@ void main() {
   late RegistrationRequest registration;
   late AccountStateCoordinator coordinator;
   late UserState userState;
+  late StreamController<UserState> userStates;
 
   User userWith({
     UserStatus status = UserStatus.active,
@@ -50,7 +55,9 @@ void main() {
       user: userWith(),
       status: const StateStatus.success(),
     );
+    userStates = StreamController<UserState>.broadcast();
     when(() => userBloc.state).thenAnswer((_) => userState);
+    when(() => userBloc.stream).thenAnswer((_) => userStates.stream);
     coordinator = AccountStateCoordinator(
       userBloc: userBloc,
       restrictionHolder: holder,
@@ -60,7 +67,8 @@ void main() {
     );
   });
 
-  tearDown(() {
+  tearDown(() async {
+    await userStates.close();
     deletion.dispose();
     signIn.dispose();
     registration.dispose();
@@ -142,4 +150,82 @@ void main() {
     expect(registration.requested.value, isFalse);
     verify(() => userBloc.add(const UserEvent.refreshUser())).called(1);
   });
+
+  test('parallel reports share one refresh until it settles', () async {
+    for (var i = 0; i < 5; i++) {
+      coordinator.handle(report(blockedOperation: true));
+    }
+
+    verify(() => userBloc.add(const UserEvent.refreshUser())).called(1);
+
+    userStates
+      ..add(const UserState(status: StateStatus.loading()))
+      ..add(const UserState(status: StateStatus.success()));
+    await pumpEventQueue();
+
+    coordinator.handle(report(blockedOperation: true));
+    verify(() => userBloc.add(const UserEvent.refreshUser())).called(1);
+  });
+
+  test('a pending deletion forgets a held restriction', () {
+    coordinator.handle(const AccountDeletionPendingReport());
+
+    verify(holder.clear).called(1);
+  });
+
+  test('a bound coordinator receives reports of a real factory until '
+      'disposed', () async {
+    final tokens = _MockTokenStorage();
+    when(tokens.getAccessToken).thenAnswer((_) async => 'access');
+    when(tokens.getRefreshToken).thenAnswer((_) async => 'refresh');
+    when(tokens.containsRefreshToken).thenAnswer((_) async => true);
+    final factory = ApiClientFactory(tokenStorage: tokens, talker: Talker());
+    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    addTearDown(() => server.close(force: true));
+    server.listen((request) async {
+      await request.drain<void>();
+      request.response
+        ..statusCode = 403
+        ..headers.contentType = ContentType.json
+        ..write(
+          jsonEncode({
+            'message': 'Suspended',
+            'code': 403,
+            'details': {
+              'status_code': 403,
+              'error_code': 'ACCOUNT_SUSPENDED',
+              'status_reason': 'Spam',
+            },
+          }),
+        );
+      await request.response.close();
+    });
+    final client = factory.createProtected(
+      config: ApiConfig(baseUrl: 'http://127.0.0.1:${server.port}'),
+    );
+    Future<void> call() async {
+      try {
+        await client.get<void>('/v1/events');
+      } on Object {
+        // The failure itself is not under test.
+      }
+    }
+
+    coordinator.bind(factory);
+    await call();
+    verify(
+      () => holder.hold(
+        const AccountRestriction(
+          status: UserStatus.suspended,
+          reason: 'Spam',
+        ),
+      ),
+    ).called(1);
+
+    coordinator.dispose();
+    await call();
+    verifyNever(() => holder.hold(any()));
+  });
 }
+
+class _MockTokenStorage extends Mock implements TokenStorage {}

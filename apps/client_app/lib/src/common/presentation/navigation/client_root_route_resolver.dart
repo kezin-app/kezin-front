@@ -29,7 +29,7 @@ List<PageRouteInfo<dynamic>> clientRoutesForUserState(
   bool registrationRequested = false,
   AccountDeletionNotice? deletion,
 }) {
-  if (deletion != null) {
+  if (deletion != null && state.user == null) {
     return [
       const MainNavigationRoute(),
       AccountDeletionRoute(dueOn: deletion.dueOn, signedIn: false),

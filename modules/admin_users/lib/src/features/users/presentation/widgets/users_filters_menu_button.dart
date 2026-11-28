@@ -110,6 +110,7 @@ class UsersFiltersMenuButton extends StatelessWidget {
                   value: draft.status,
                   allLabel: l10n.usersStatusFilterAll,
                   options: UserStatus.values
+                      .where((status) => status != UserStatus.suspended)
                       .map(
                         (status) => _FilterOption(
                           value: status,

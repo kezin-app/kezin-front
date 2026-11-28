@@ -20,6 +20,13 @@ class AccountRestrictedScreen extends StatelessWidget {
     const CoreNavigationEvent.loggedOut(),
   );
 
+  /// The suspension may have ended or been lifted: ask for the status again
+  /// (`users_get_current_user` is allowed in a restricted session).
+  void _checkAgain(BuildContext context) =>
+      context.read<CoreNavigationBloc>().add(
+        const CoreNavigationEvent.refreshUser(),
+      );
+
   void _appeal(BuildContext context, String appealCaseId) {
     final contract = AppealRouteContract(appealCaseId: appealCaseId);
     final registry = context.read<ClientRouteRegistry>();
@@ -39,32 +46,52 @@ class AccountRestrictedScreen extends StatelessWidget {
     final banned = restriction.status == UserStatus.banned;
     final blockedUntil = restriction.blockedUntil;
     final appealCaseId = restriction.appealCaseId;
+    // An end date in the past says nothing: show no date and no old reason.
+    final ended = blockedUntil != null && blockedUntil.isBefore(DateTime.now());
     return PopScope(
       canPop: false,
       child: Scaffold(
-        body: KezinAnswerPage(
-          status: KezinAnswerPageStatus.error,
-          illustration: KezinIllustrations.blocked,
-          title: banned
-              ? l10n.accountRestrictedBannedTitle
-              : l10n.accountRestrictedSuspendedTitle,
-          description:
-              restriction.reason ?? l10n.accountRestrictedGenericReason,
-          details: !banned && blockedUntil != null
-              ? l10n.accountRestrictedUntil(blockedUntil.toLocal())
-              : null,
-          primaryActionLabel: appealCaseId == null
-              ? l10n.accountRestrictedSignOut
-              : l10n.accountRestrictedAppeal,
-          onPrimaryAction: appealCaseId == null
-              ? () => _signOut(context)
-              : () => _appeal(context, appealCaseId),
-          secondaryActionLabel: appealCaseId == null
-              ? null
-              : l10n.accountRestrictedSignOut,
-          onSecondaryAction: appealCaseId == null
-              ? null
-              : () => _signOut(context),
+        body: Column(
+          children: [
+            Expanded(
+              child: KezinAnswerPage(
+                status: KezinAnswerPageStatus.error,
+                illustration: KezinIllustrations.blocked,
+                title: banned
+                    ? l10n.accountRestrictedBannedTitle
+                    : l10n.accountRestrictedSuspendedTitle,
+                description: ended
+                    ? l10n.accountRestrictedGenericReason
+                    : restriction.reason ?? l10n.accountRestrictedGenericReason,
+                details: !banned && blockedUntil != null && !ended
+                    ? l10n.accountRestrictedUntil(blockedUntil.toLocal())
+                    : null,
+                primaryActionLabel: appealCaseId == null
+                    ? l10n.accountRestrictedSignOut
+                    : l10n.accountRestrictedAppeal,
+                onPrimaryAction: appealCaseId == null
+                    ? () => _signOut(context)
+                    : () => _appeal(context, appealCaseId),
+                secondaryActionLabel: appealCaseId == null
+                    ? null
+                    : l10n.accountRestrictedSignOut,
+                onSecondaryAction: appealCaseId == null
+                    ? null
+                    : () => _signOut(context),
+              ),
+            ),
+            SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: KezinSpacing.spacing8),
+                child: KezinButton(
+                  label: l10n.accountRestrictedCheckAgain,
+                  type: KezinButtonType.text,
+                  onPressed: () => _checkAgain(context),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

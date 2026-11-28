@@ -56,6 +56,7 @@ class _AppState extends State<App> {
     userBloc: _userBloc,
     signInRequest: _signInRequest,
     context: () => _appRouter.navigatorKey.currentContext,
+    restrictionHolder: sl<AccountRestrictionHolder>(),
   );
   late final AccountStateCoordinator _accountState = AccountStateCoordinator(
     userBloc: _userBloc,

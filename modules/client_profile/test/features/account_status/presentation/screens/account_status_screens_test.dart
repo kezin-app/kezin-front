@@ -8,6 +8,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
+PopScope<Object?> _popScope(WidgetTester tester) =>
+    tester.widget<PopScope<Object?>>(
+      find.byWidgetPredicate(
+        (widget) => widget is PopScope<Object?> && widget.child is Scaffold,
+      ),
+    );
+
 void main() {
   late CoreNavigationBloc navigation;
   late ClientRouteRegistry registry;
@@ -21,14 +28,18 @@ void main() {
 
   tearDown(() => navigation.close());
 
-  Future<void> pump(WidgetTester tester, Widget screen) async {
+  Future<void> pump(
+    WidgetTester tester,
+    Widget screen, {
+    Locale locale = const Locale('en'),
+  }) async {
     await tester.pumpWidget(
       MultiRepositoryProvider(
         providers: [RepositoryProvider.value(value: registry)],
         child: BlocProvider.value(
           value: navigation,
           child: MaterialApp(
-            locale: const Locale('en'),
+            locale: locale,
             theme: KezinTheme.light(),
             localizationsDelegates: const [
               ...GlobalMaterialLocalizations.delegates,
@@ -52,7 +63,7 @@ void main() {
           restriction: AccountRestriction(
             status: UserStatus.suspended,
             reason: 'Repeated no-shows',
-            blockedUntil: DateTime(2026, 12, 12, 12),
+            blockedUntil: DateTime(2099, 12, 12, 12),
             appealCaseId: 'case-1',
           ),
         ),
@@ -60,7 +71,7 @@ void main() {
 
       expect(find.text('Your account is suspended'), findsOneWidget);
       expect(find.text('Repeated no-shows'), findsOneWidget);
-      expect(find.text('Suspended until December 12'), findsOneWidget);
+      expect(find.text('Suspended until December 12, 2099'), findsOneWidget);
       expect(find.text('Appeal'), findsOneWidget);
       expect(find.text('Sign out'), findsOneWidget);
     });
@@ -96,7 +107,7 @@ void main() {
       expect(find.textContaining('until'), findsNothing);
       expect(find.text('Appeal'), findsNothing);
       expect(find.text('Sign out'), findsOneWidget);
-      expect(find.byType(KezinButton), findsOneWidget);
+      expect(find.byType(KezinButton), findsNWidgets(2));
     });
 
     testWidgets('Appeal opens the contract with the case id', (tester) async {
@@ -155,6 +166,124 @@ void main() {
     });
   });
 
+  group('AccountRestrictedScreen (review)', () {
+    testWidgets('Check again refreshes the user', (tester) async {
+      await pump(
+        tester,
+        const AccountRestrictedScreen(
+          restriction: AccountRestriction(status: UserStatus.suspended),
+        ),
+      );
+
+      await tester.tap(find.text('Check again'));
+      await tester.pump();
+
+      expect(navigation.state.nextCommand, isA<RefreshUserNavigationCommand>());
+    });
+
+    testWidgets('a past end date shows no date and the generic reason', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        AccountRestrictedScreen(
+          restriction: AccountRestriction(
+            status: UserStatus.suspended,
+            reason: 'Old reason',
+            blockedUntil: DateTime(2020),
+          ),
+        ),
+      );
+
+      expect(find.textContaining('until'), findsNothing);
+      expect(find.text('Old reason'), findsNothing);
+      expect(find.text('A moderator restricted your account.'), findsOneWidget);
+      expect(find.text('Check again'), findsOneWidget);
+    });
+
+    testWidgets('a UTC timestamp is shown in the local zone, a date-only '
+        'value as it is', (tester) async {
+      final until = DateTime.utc(2099, 12, 12, 23, 30);
+      await pump(
+        tester,
+        AccountRestrictedScreen(
+          restriction: AccountRestriction(
+            status: UserStatus.suspended,
+            blockedUntil: until,
+          ),
+        ),
+      );
+      final local = until.toLocal();
+      expect(
+        find.text('Suspended until December ${local.day}, ${local.year}'),
+        findsOneWidget,
+      );
+
+      await pump(tester, AccountDeletionScreen(dueOn: DateTime(2026, 12, 31)));
+      expect(
+        find.text('It will be deleted on December 31, 2026.'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('renders the dates in ru and kk', (tester) async {
+      final screen = AccountRestrictedScreen(
+        restriction: AccountRestriction(
+          status: UserStatus.suspended,
+          blockedUntil: DateTime(2099, 12, 12, 12),
+        ),
+      );
+      await pump(tester, screen, locale: const Locale('ru'));
+      expect(find.textContaining('12 декабря 2099'), findsOneWidget);
+      expect(find.text('Проверить снова'), findsOneWidget);
+
+      await pump(tester, screen, locale: const Locale('kk'));
+      expect(find.textContaining('2099'), findsOneWidget);
+      expect(find.text('Қайта тексеру'), findsOneWidget);
+
+      await pump(
+        tester,
+        AccountDeletionScreen(dueOn: DateTime(2026, 12, 27)),
+        locale: const Locale('ru'),
+      );
+      expect(find.textContaining('27 декабря 2026'), findsOneWidget);
+
+      await pump(
+        tester,
+        AccountDeletionScreen(dueOn: DateTime(2026, 12, 27)),
+        locale: const Locale('kk'),
+      );
+      expect(find.textContaining('2026'), findsOneWidget);
+    });
+
+    testWidgets('canPop: restricted never, deletion only for a guest', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        const AccountRestrictedScreen(
+          restriction: AccountRestriction(status: UserStatus.banned),
+        ),
+      );
+      expect(
+        _popScope(tester).canPop,
+        isFalse,
+      );
+
+      await pump(tester, const AccountDeletionScreen());
+      expect(
+        _popScope(tester).canPop,
+        isFalse,
+      );
+
+      await pump(tester, const AccountDeletionScreen(signedIn: false));
+      expect(
+        _popScope(tester).canPop,
+        isTrue,
+      );
+    });
+  });
+
   group('AccountDeletionScreen', () {
     testWidgets('a pending deletion shows the date and Sign out', (
       tester,
@@ -165,7 +294,10 @@ void main() {
       );
 
       expect(find.text('Account deletion is pending'), findsOneWidget);
-      expect(find.text('It will be deleted on December 27.'), findsOneWidget);
+      expect(
+        find.text('It will be deleted on December 27, 2026.'),
+        findsOneWidget,
+      );
       expect(find.text('Sign out'), findsOneWidget);
 
       await tester.tap(find.text('Sign out'));
@@ -192,7 +324,7 @@ void main() {
       );
 
       expect(find.text('Your account has been deleted'), findsOneWidget);
-      expect(find.textContaining('December'), findsNothing);
+      expect(find.textContaining('2026'), findsNothing);
     });
 
     testWidgets('a refused sign-in offers Back to the app and no sign out', (
@@ -205,7 +337,10 @@ void main() {
 
       expect(find.text('Back to the app'), findsOneWidget);
       expect(find.text('Sign out'), findsNothing);
-      expect(find.text('It will be deleted on December 27.'), findsOneWidget);
+      expect(
+        find.text('It will be deleted on December 27, 2026.'),
+        findsOneWidget,
+      );
     });
   });
 }

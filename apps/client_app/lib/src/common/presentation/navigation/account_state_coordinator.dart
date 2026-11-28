@@ -55,8 +55,9 @@ class AccountStateCoordinator {
         // The session ended: a guest sees the state over the Feed.
         signInRequest.clear();
         registrationRequest.clear();
+        restrictionHolder.clear();
         deletionRequest.request(dueOn: dueOn);
-        userBloc.add(const UserEvent.refreshUser());
+        _refresh();
     }
   }
 
@@ -76,7 +77,23 @@ class AccountStateCoordinator {
     // does when a user is shown and no load is running (a running load
     // already reads the restricted status).
     if (report.blockedOperation || (user != null && !state.status.isLoading)) {
-      userBloc.add(const UserEvent.refreshUser());
+      _refresh();
     }
+  }
+
+  bool _refreshing = false;
+
+  /// One refresh at a time: parallel reports share it.
+  void _refresh() {
+    if (_refreshing) return;
+    _refreshing = true;
+    userBloc.add(const UserEvent.refreshUser());
+    unawaited(
+      userBloc.stream
+          .firstWhere((state) => !state.status.isLoading)
+          .timeout(const Duration(seconds: 15))
+          .then<void>((_) {}, onError: (Object _) {})
+          .whenComplete(() => _refreshing = false),
+    );
   }
 }

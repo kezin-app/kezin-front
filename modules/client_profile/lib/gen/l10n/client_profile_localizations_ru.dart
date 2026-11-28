@@ -158,11 +158,14 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
 
   @override
   String accountRestrictedUntil(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMd(localeName);
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
     final String dateString = dateDateFormat.format(date);
 
     return 'Приостановлен до $dateString';
   }
+
+  @override
+  String get accountRestrictedCheckAgain => 'Проверить снова';
 
   @override
   String get accountRestrictedAppeal => 'Обжаловать';
@@ -182,7 +185,7 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
 
   @override
   String userDeletionRequestedDueOn(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMd(localeName);
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
     final String dateString = dateDateFormat.format(date);
 
     return 'Он будет удалён $dateString.';

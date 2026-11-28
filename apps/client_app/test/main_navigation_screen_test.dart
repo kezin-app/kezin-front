@@ -741,7 +741,7 @@ void main() {
           restriction: AccountRestriction(
             status: UserStatus.suspended,
             reason: 'Repeated no-shows',
-            blockedUntil: DateTime(2026, 12, 12, 12),
+            blockedUntil: DateTime(2099, 12, 12, 12),
             appealCaseId: 'case-1',
           ),
         ),
@@ -749,7 +749,7 @@ void main() {
 
       expect(find.text('Your account is suspended'), findsOneWidget);
       expect(find.text('Repeated no-shows'), findsOneWidget);
-      expect(find.text('Suspended until December 12'), findsOneWidget);
+      expect(find.text('Suspended until December 12, 2099'), findsOneWidget);
       expect(find.byType(KezinNavigationItem), findsNothing);
 
       // Appeal opens its contract through the app registry (D5).
@@ -801,11 +801,29 @@ void main() {
 
       expect(signInRequest.requested.value, isFalse);
       expect(find.text('Account deletion is pending'), findsOneWidget);
-      expect(find.text('It will be deleted on December 27.'), findsOneWidget);
+      expect(
+        find.text('It will be deleted on December 27, 2026.'),
+        findsOneWidget,
+      );
       expect(find.text('Sign out'), findsNothing);
 
       await tester.tap(find.text('Back to the app'));
       await tester.pumpAndSettle();
+
+      expect(deletionRequest.notice.value, isNull);
+      expect(find.text('Account deletion is pending'), findsNothing);
+      expect(find.byType(KezinNavigationItem), findsWidgets);
+    });
+
+    testWidgets('a leftover deletion notice is cleared when a user signs in', (
+      tester,
+    ) async {
+      await pumpApp(tester);
+      deletionRequest.request(dueOn: DateTime(2026, 12, 27));
+      await tester.pumpAndSettle();
+      expect(find.text('Account deletion is pending'), findsOneWidget);
+
+      await emitUser(tester, _signedIn);
 
       expect(deletionRequest.notice.value, isNull);
       expect(find.text('Account deletion is pending'), findsNothing);

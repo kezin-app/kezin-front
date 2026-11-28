@@ -368,6 +368,12 @@ abstract class ClientProfileLocalizations {
   /// **'Suspended until {date}'**
   String accountRestrictedUntil(DateTime date);
 
+  /// No description provided for @accountRestrictedCheckAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get accountRestrictedCheckAgain;
+
   /// No description provided for @accountRestrictedAppeal.
   ///
   /// In en, this message translates to:

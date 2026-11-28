@@ -19,7 +19,6 @@ class GetCurrentUserUseCase extends UseCase<User?, GetCurrentUserParams> {
   @override
   FutureEither<User?> call(GetCurrentUserParams params) async {
     if (!await _repository.hasSession()) {
-      _restrictionHolder.clear();
       return const Right(null);
     }
 
@@ -47,12 +46,12 @@ class GetCurrentUserUseCase extends UseCase<User?, GetCurrentUserParams> {
 
   /// The current-account response carries the status only: a suspended or
   /// banned account gets the held reason, end date and appeal case (BRQ-01
-  /// A19, D2), or just its status when none are known. Any other status
-  /// drops a held restriction.
+  /// A19, D2), or just its status when none are known. The holder is not
+  /// touched here: a late answer must not wipe fresh details. It is cleared
+  /// on sign-out, sign-in, session end and a pending deletion.
   User _withRestriction(User user) {
     if (user.status != UserStatus.suspended &&
         user.status != UserStatus.banned) {
-      _restrictionHolder.clear();
       return user;
     }
     final held = _restrictionHolder.current;

@@ -69,10 +69,11 @@
     "placeholders": {
       "date": {
         "type": "DateTime",
-        "format": "MMMMd"
+        "format": "yMMMMd"
       }
     }
   },
+  "accountRestrictedCheckAgain": "Қайта тексеру",
   "accountRestrictedAppeal": "Шағымдану",
   "accountRestrictedSignOut": "Шығу",
   "accountRestrictedAppealUnavailable": "Шағымдану жақын арада қолжетімді болады",
@@ -83,7 +84,7 @@
     "placeholders": {
       "date": {
         "type": "DateTime",
-        "format": "MMMMd"
+        "format": "yMMMMd"
       }
     }
   },

@@ -69,10 +69,11 @@
     "placeholders": {
       "date": {
         "type": "DateTime",
-        "format": "MMMMd"
+        "format": "yMMMMd"
       }
     }
   },
+  "accountRestrictedCheckAgain": "Проверить снова",
   "accountRestrictedAppeal": "Обжаловать",
   "accountRestrictedSignOut": "Выйти",
   "accountRestrictedAppealUnavailable": "Обжалование скоро появится",
@@ -83,7 +84,7 @@
     "placeholders": {
       "date": {
         "type": "DateTime",
-        "format": "MMMMd"
+        "format": "yMMMMd"
       }
     }
   },

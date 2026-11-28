@@ -103,23 +103,34 @@ void main() {
       );
     });
 
-    test('an active account drops the held details', () async {
-      holder.hold(const AccountRestriction(status: UserStatus.suspended));
+    test('an active answer does not wipe freshly held details', () async {
+      const held = AccountRestriction(status: UserStatus.suspended);
+      holder.hold(held);
       answer(UserStatus.active);
 
       final result = await useCase(_params);
 
       expect(result.fold((_) => null, (user) => user)?.restriction, isNull);
-      expect(holder.current, isNull);
+      expect(holder.current, held);
     });
 
-    test('a guest drops the held details', () async {
+    test('restricted, then deleted: no restriction on the user', () async {
       holder.hold(const AccountRestriction(status: UserStatus.suspended));
+      answer(UserStatus.deleted);
+
+      final result = await useCase(_params);
+
+      expect(result.fold((_) => null, (user) => user)?.restriction, isNull);
+    });
+
+    test('a guest leaves the holder alone', () async {
+      const held = AccountRestriction(status: UserStatus.suspended);
+      holder.hold(held);
       when(repository.hasSession).thenAnswer((_) async => false);
 
       await useCase(_params);
 
-      expect(holder.current, isNull);
+      expect(holder.current, held);
     });
   });
 }

@@ -125,6 +125,64 @@ void main() {
     });
   });
 
+  group('restriction of a provider sign-in (A19)', () {
+    const restriction = AccountRestriction(
+      status: UserStatus.banned,
+      reason: 'Fraud',
+    );
+
+    Future<void> signInViaApple(SignedIn outcome) async {
+      when(
+        apple.requestCredential,
+      ).thenAnswer((_) async => const Right(credential));
+      when(
+        () => repository.signInWithApple(credential),
+      ).thenAnswer((_) async => Right(outcome));
+      await SignInWithAppleUseCase(
+        apple,
+        repository,
+        holder,
+        restrictionHolder,
+      )(const NoParams());
+    }
+
+    Future<void> signInViaGoogle(SignedIn outcome) async {
+      when(google.requestIdToken).thenAnswer((_) async => const Right('id'));
+      when(
+        () => repository.signInWithGoogle('id'),
+      ).thenAnswer((_) async => Right(outcome));
+      await SignInWithGoogleUseCase(
+        google,
+        repository,
+        holder,
+        restrictionHolder,
+      )(const NoParams());
+    }
+
+    const restricted = SignedIn(
+      userId: 'u',
+      consentRequired: false,
+      restriction: restriction,
+    );
+    const normal = SignedIn(userId: 'u', consentRequired: false);
+
+    test('Apple: a restricted sign-in holds, a normal one clears', () async {
+      await signInViaApple(restricted);
+      verify(() => restrictionHolder.hold(restriction)).called(1);
+
+      await signInViaApple(normal);
+      verify(restrictionHolder.clear).called(1);
+    });
+
+    test('Google: a restricted sign-in holds, a normal one clears', () async {
+      await signInViaGoogle(restricted);
+      verify(() => restrictionHolder.hold(restriction)).called(1);
+
+      await signInViaGoogle(normal);
+      verify(restrictionHolder.clear).called(1);
+    });
+  });
+
   group('RequestPhoneVerificationCodeUseCase', () {
     test('an incomplete number sends nothing (A7)', () async {
       final phoneRepository = MockPhoneVerificationRepository();

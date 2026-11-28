@@ -368,6 +368,21 @@ void main() {
     verifyNever(harness.tokenStorage.clearTokens);
   });
 
+  test('a 403 on the current-user request is not reported', () async {
+    final harness = _Harness(
+      refreshStatus: 200,
+      protectedStatus: 403,
+      protectedErrorCode: 'ACCOUNT_SUSPENDED',
+    );
+
+    await expectLater(
+      harness.dio.get<void>('/v1/users/me'),
+      throwsA(isA<DioException>()),
+    );
+
+    expect(harness.reports, isEmpty);
+  });
+
   test('other 403 answers are not reported', () async {
     final harness = _Harness(
       refreshStatus: 200,

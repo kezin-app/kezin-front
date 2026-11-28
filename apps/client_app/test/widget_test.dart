@@ -169,6 +169,16 @@ void main() {
     );
   });
 
+  test('a deletion notice does not override a signed-in user', () {
+    expect(
+      _names(
+        UserState(user: _user(), status: const StateStatus.success()),
+        deletion: const AccountDeletionNotice(),
+      ),
+      [MainNavigationRoute.name],
+    );
+  });
+
   test('opens registration for a user without profile data', () {
     expect(
       _names(
