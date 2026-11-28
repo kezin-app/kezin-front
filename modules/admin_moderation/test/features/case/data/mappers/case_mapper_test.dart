@@ -59,6 +59,7 @@ void main() {
         'description': 'Open-air meetup',
         'start_at': '2026-12-01T18:00:00Z',
         'place': 'Central Park',
+        'state': 'published',
         'history': [
           {'changed_at': '2026-11-25T10:00:00Z', 'summary': 'Time moved'},
         ],
@@ -67,6 +68,7 @@ void main() {
       expect(details.description, 'Open-air meetup');
       expect(details.startsAt, DateTime.utc(2026, 12, 1, 18));
       expect(details.placeName, 'Central Park');
+      expect(details.eventState, 'published');
       expect(details.history.single.text, 'Time moved');
       expect(details.history.single.at, DateTime.utc(2026, 11, 25, 10));
     });

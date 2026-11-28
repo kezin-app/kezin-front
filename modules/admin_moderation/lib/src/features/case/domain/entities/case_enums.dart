@@ -29,3 +29,10 @@ enum CaseActionType {
 
 /// Where a moderation action stands (`AdminReportActionStatus`).
 enum CaseActionStatus { scheduled, active, ended, reverted }
+
+/// The kind of a restriction (`AdminReportRestrictionKind`).
+enum CaseRestrictionKind {
+  noPublicEventCreation,
+  approvalOnlyJoining,
+  invitationCooldown,
+}

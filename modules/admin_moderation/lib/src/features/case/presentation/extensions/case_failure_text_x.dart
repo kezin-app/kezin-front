@@ -36,4 +36,28 @@ extension CaseFailureTextX on Failure {
       _ => l10n.caseTriageError,
     };
   }
+
+  /// Whether the event changed since the moderator saw it
+  /// (`ADMIN_REPORT_TARGET_STATE_CONFLICT`).
+  bool get isActionStateConflict =>
+      caseErrorCode == 'ADMIN_REPORT_TARGET_STATE_CONFLICT';
+
+  /// The message of a failed action. The rule and duration errors belong to
+  /// their fields and are not read from here.
+  String actionMessage(AdminModerationLocalizations l10n) {
+    if (isForbidden) return l10n.caseActionErrorForbidden;
+    if (this is NoConnectionFailure) return l10n.caseOfflineTitle;
+    return switch (caseErrorCode) {
+      'ADMIN_REPORT_CASE_CLOSED' => l10n.caseActionErrorClosed,
+      'ADMIN_REPORT_ACTION_NOT_REVERTIBLE' => l10n.caseActionErrorNotRevertible,
+      'ADMIN_REPORT_ACTION_ALREADY_REVERTED' =>
+        l10n.caseActionErrorAlreadyReverted,
+      'ADMIN_REPORT_TARGET_NOT_FOUND' => l10n.caseActionErrorTargetNotFound,
+      'ADMIN_REPORT_TARGET_TYPE_MISMATCH' => l10n.caseActionErrorTargetMismatch,
+      'ADMIN_REPORT_TARGET_STATE_CONFLICT' => l10n.caseActionErrorConflict,
+      'REPORT_CASE_NOT_FOUND' ||
+      'REPORT_DECISION_NOT_FOUND' => l10n.caseActionErrorNotFound,
+      _ => l10n.caseActionError,
+    };
+  }
 }

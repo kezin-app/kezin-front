@@ -891,9 +891,377 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
       'An S1 case needs an interim measure at once: hide the content or suspend pending review. If you apply it later, the case stays flagged until it is applied.';
 
   @override
-  String get caseInterimDialogUnavailable =>
-      'Applying an action is not available yet.';
+  String get caseInterimDialogLater => 'Apply later';
 
   @override
-  String get caseInterimDialogLater => 'Apply later';
+  String get caseActionApplyButton => 'Apply action';
+
+  @override
+  String get caseActionDialogTitle => 'Apply action';
+
+  @override
+  String get caseActionDialogDescription =>
+      'The user is told the rule, the facts and how to appeal. The action is logged and cannot be edited or deleted.';
+
+  @override
+  String get caseActionInterimDialogTitle => 'Apply interim measure';
+
+  @override
+  String get caseActionInterimDialogDescription =>
+      'Hide the content or suspend the account pending review. The action is logged as an interim measure.';
+
+  @override
+  String get caseActionRestoreDialogTitle => 'Restore';
+
+  @override
+  String caseActionRestoreDialogDescription(String action) {
+    return 'Reverts the earlier action: $action.';
+  }
+
+  @override
+  String get caseActionSubmit => 'Apply';
+
+  @override
+  String get caseActionRestoreSubmit => 'Restore';
+
+  @override
+  String get caseActionCancel => 'Cancel';
+
+  @override
+  String get caseActionTypeLabel => 'Action';
+
+  @override
+  String get caseActionTypePlaceholder => 'Choose an action';
+
+  @override
+  String get caseActionChoiceApproveEvent => 'Approve the event';
+
+  @override
+  String get caseActionChoiceDeclineEvent => 'Decline the event';
+
+  @override
+  String get caseActionChoiceHideContent => 'Hide content';
+
+  @override
+  String get caseActionChoiceRemoveContent => 'Remove content';
+
+  @override
+  String get caseActionChoiceHideProfilePhoto => 'Hide profile photo';
+
+  @override
+  String get caseActionChoiceUnpublishEvent => 'Unpublish the event';
+
+  @override
+  String get caseActionChoiceCancelEvent => 'Cancel the event';
+
+  @override
+  String get caseActionChoiceWarn => 'Warn the user';
+
+  @override
+  String get caseActionChoiceRestrict => 'Restrict the user';
+
+  @override
+  String get caseActionChoiceSuspend => 'Suspend the account';
+
+  @override
+  String get caseActionChoiceBan => 'Ban permanently';
+
+  @override
+  String get caseActionChoiceRestore => 'Restore';
+
+  @override
+  String get caseActionChoiceLiftAutomatedDecision =>
+      'Lift an automated decision';
+
+  @override
+  String get caseActionRuleLabel => 'Rule';
+
+  @override
+  String get caseActionRuleLabelOptional => 'Rule (optional)';
+
+  @override
+  String get caseActionRuleHelper => 'Cited to the user.';
+
+  @override
+  String get caseActionReasonLabel => 'Reason';
+
+  @override
+  String get caseActionReasonLabelOptional => 'Reason (optional)';
+
+  @override
+  String get caseActionReasonHelper =>
+      'The facts relied on. The user sees them.';
+
+  @override
+  String get caseActionRestrictionLabel => 'Restriction';
+
+  @override
+  String get caseActionRestrictionNoPublicEvents => 'No Public Event creation';
+
+  @override
+  String get caseActionRestrictionApprovalOnly => 'Approval-only joining';
+
+  @override
+  String get caseActionRestrictionInvitationCooldown => 'Invitation cooldown';
+
+  @override
+  String get caseActionDurationLabel => 'Duration, days';
+
+  @override
+  String caseActionDurationHelper(int min, int max) {
+    return '$min to $max days.';
+  }
+
+  @override
+  String get caseActionEvidenceLabel => 'Evidence reference (optional)';
+
+  @override
+  String get caseActionEvidenceHelper => 'A screenshot, a document or a link.';
+
+  @override
+  String get caseActionAuthorityLabel => 'Authority order reference (optional)';
+
+  @override
+  String get caseActionAuthorityHelper =>
+      'Fill in when content is removed on an order of an authority. Note the deadline of the order in the reason.';
+
+  @override
+  String get caseActionFollowUpLabel => 'Also suspend the owner (P19)';
+
+  @override
+  String get caseActionFollowUpDurationLabel => 'Suspension, days';
+
+  @override
+  String get caseActionNoticeBanTitle => 'Permanent ban';
+
+  @override
+  String get caseActionNoticeBanCooling =>
+      'On a case that is not S1 the ban takes effect after a 24-hour cooling period. Until then it shows as scheduled.';
+
+  @override
+  String get caseActionNoticeBanImmediate =>
+      'On an S1 case the ban takes effect at once.';
+
+  @override
+  String get caseActionNoticeSuspendTitle => 'Suspension';
+
+  @override
+  String get caseActionNoticeSuspend =>
+      'Future Published events of the user are unpublished, participants are notified and chats are frozen. The account can only use the restricted session.';
+
+  @override
+  String get caseActionErrorRule => 'Choose the rule the action cites.';
+
+  @override
+  String get caseActionErrorReason => 'Write the reason.';
+
+  @override
+  String get caseActionErrorRestriction => 'Choose the restriction.';
+
+  @override
+  String caseActionErrorDuration(int min, int max) {
+    return 'Enter $min to $max days.';
+  }
+
+  @override
+  String get caseActionErrorTitle => 'The action was not applied';
+
+  @override
+  String get caseActionError => 'Try again.';
+
+  @override
+  String get caseActionErrorForbidden => 'Your role cannot apply actions.';
+
+  @override
+  String get caseActionErrorClosed => 'The case is closed.';
+
+  @override
+  String get caseActionErrorNotRevertible => 'This action cannot be restored.';
+
+  @override
+  String get caseActionErrorAlreadyReverted =>
+      'This action was already restored.';
+
+  @override
+  String get caseActionErrorTargetNotFound =>
+      'The target was not found. It may have been removed.';
+
+  @override
+  String get caseActionErrorTargetMismatch =>
+      'This action does not fit the target.';
+
+  @override
+  String get caseActionErrorConflict =>
+      'The event changed meanwhile. The case was reloaded. Review it and apply the action again.';
+
+  @override
+  String get caseActionErrorNotFound => 'Case not found.';
+
+  @override
+  String caseActionApplied(String action) {
+    return 'Applied: $action.';
+  }
+
+  @override
+  String caseActionFollowUpFailed(String reason) {
+    return 'The first action was applied, but the suspension was not. $reason';
+  }
+
+  @override
+  String caseActionFromTo(String start, String end) {
+    return 'From $start to $end';
+  }
+
+  @override
+  String caseActionFrom(String start) {
+    return 'From $start';
+  }
+
+  @override
+  String caseActionScheduledFor(String date) {
+    return 'Takes effect $date';
+  }
+
+  @override
+  String caseActionEvidence(String ref) {
+    return 'Evidence: $ref';
+  }
+
+  @override
+  String caseActionAuthorityOrder(String ref) {
+    return 'Authority order: $ref';
+  }
+
+  @override
+  String caseActionRejected(String date) {
+    return 'Not applied: the target changed ($date)';
+  }
+
+  @override
+  String caseActionRestriction(String kind) {
+    return 'Restriction: $kind';
+  }
+
+  @override
+  String get caseActionRestoreButton => 'Restore';
+
+  @override
+  String caseActionRestoreSemantics(String action) {
+    return 'Restore: $action';
+  }
+
+  @override
+  String get caseInterimDialogApply => 'Apply interim measure';
+
+  @override
+  String get caseInterimBannerAction => 'Apply interim measure';
+
+  @override
+  String get moderationRuleP1 => 'Violence, terrorism, extremism';
+
+  @override
+  String get moderationRuleP2 => 'Incitement of hatred';
+
+  @override
+  String get moderationRuleP3 => 'Separatism';
+
+  @override
+  String get moderationRuleP4 => 'Promotion of suicide and drugs';
+
+  @override
+  String get moderationRuleP5 => 'Pornography and sexual solicitation';
+
+  @override
+  String get moderationRuleP6 => 'Fraud and deception';
+
+  @override
+  String get moderationRuleP7 => 'Knowingly false information';
+
+  @override
+  String get moderationRuleP8 => 'Protected secrets';
+
+  @override
+  String get moderationRuleP9 => 'Restricted advertising';
+
+  @override
+  String get moderationRuleP10 => 'Undisclosed payment';
+
+  @override
+  String get moderationRuleP11 => 'Political assemblies';
+
+  @override
+  String get moderationRuleP12 => 'Harassment, threats, doxxing';
+
+  @override
+  String get moderationRuleP13 => 'Discrimination';
+
+  @override
+  String get moderationRuleP14 => 'Weapons and unsafe activities';
+
+  @override
+  String get moderationRuleP15 => 'Spam';
+
+  @override
+  String get moderationRuleP16 => 'Impersonation';
+
+  @override
+  String get moderationRuleP17 => 'Circumventing enforcement';
+
+  @override
+  String get moderationRuleP18 => 'Minors';
+
+  @override
+  String get moderationRuleP19 => 'Sexual-purpose or dating event';
+
+  @override
+  String get moderationRuleR1 => 'Threat or dangerous behavior';
+
+  @override
+  String get moderationRuleR2 => 'Suspected minor';
+
+  @override
+  String get moderationRuleR3 => 'Sexual content or solicitation';
+
+  @override
+  String get moderationRuleR4 => 'Fraud, undisclosed money, phishing';
+
+  @override
+  String get moderationRuleR5 => 'Illegal content';
+
+  @override
+  String get moderationRuleR6 => 'Harassment or stalking';
+
+  @override
+  String get moderationRuleR7 => 'Discrimination';
+
+  @override
+  String get moderationRuleR8 => 'Restricted advertising';
+
+  @override
+  String get moderationRuleR9 =>
+      'Organizer no-show or event differs from the card';
+
+  @override
+  String get moderationRuleR10 => 'Participant no-show pattern';
+
+  @override
+  String get moderationRuleR11 => 'Spam';
+
+  @override
+  String get moderationRuleR12 => 'Impersonation';
+
+  @override
+  String get moderationRuleR13 => 'My image without consent';
+
+  @override
+  String get moderationRuleR14 => 'Political assembly';
+
+  @override
+  String get moderationRuleR15 => 'Platform action';
+
+  @override
+  String get moderationRuleR16 => 'Other';
+
+  @override
+  String get moderationRuleR17 => 'Sexual-purpose or dating event';
 }

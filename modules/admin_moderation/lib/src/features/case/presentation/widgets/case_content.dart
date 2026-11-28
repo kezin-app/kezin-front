@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:admin_moderation/src/common/presentation/extensions/admin_moderation_context_x.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_detail.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_list_item.dart';
@@ -6,6 +8,7 @@ import 'package:admin_moderation/src/features/case/presentation/extensions/case_
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_actions_section.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_header.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_interim_banner.dart';
+import 'package:admin_moderation/src/features/case/presentation/widgets/case_interim_dialog.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_overview_section.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_party_cases_section.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_reply_section.dart';
@@ -77,7 +80,12 @@ class CaseContent extends StatelessWidget {
                   ),
                 ],
               ),
-              if (detail.isInterimMeasurePending) const CaseInterimBanner(),
+              if (detail.isInterimMeasurePending)
+                CaseInterimBanner(
+                  onApply: opened.canAct
+                      ? () => unawaited(CaseInterimFlow.run(context))
+                      : null,
+                ),
               CaseOverviewSection(opened: opened, formatter: formatter),
               if (opened.canTriage && detail.isTriageOpen)
                 CaseTriageSection(detail: detail),
@@ -99,7 +107,7 @@ class CaseContent extends StatelessWidget {
                   query: CaseListQuery.targetOwner(owner.userId),
                   caseId: detail.caseId,
                 ),
-              CaseActionsSection(detail: detail, formatter: formatter),
+              CaseActionsSection(opened: opened, formatter: formatter),
               CaseReplySection(detail: detail, formatter: formatter),
               CaseTimelineSection(detail: detail, formatter: formatter),
             ],

@@ -459,6 +459,216 @@
   "caseInterimBannerMessage": "S1 өтініші үшін уақытша шара қажет: мазмұнды жасыру немесе тексеруге дейін тоқтата тұру. Шара қолданылғанша өтініш белгіленген болып қалады.",
   "caseInterimDialogTitle": "Уақытша шара қажет",
   "caseInterimDialogDescription": "S1 өтініші үшін уақытша шара дереу қажет: мазмұнды жасыру немесе тексеруге дейін тоқтата тұру. Кейінірек қолдансаңыз, шара қолданылғанша өтініш белгіленген болып қалады.",
-  "caseInterimDialogUnavailable": "Шараны қолдану әзірге мүмкін емес.",
-  "caseInterimDialogLater": "Кейін қолдану"
+  "caseInterimDialogLater": "Кейін қолдану",
+  "caseActionApplyButton": "Әрекетті қолдану",
+  "caseActionDialogTitle": "Әрекетті қолдану",
+  "caseActionDialogDescription": "Пайдаланушы ереже, фактілер және шағымдану жолы туралы хабарлама алады. Әрекет журналға жазылады, оны өңдеуге немесе жоюға болмайды.",
+  "caseActionInterimDialogTitle": "Уақытша шараны қолдану",
+  "caseActionInterimDialogDescription": "Мазмұнды жасырыңыз немесе аккаунтты қарауға дейін тоқтатыңыз. Әрекет уақытша шара ретінде жазылады.",
+  "caseActionRestoreDialogTitle": "Қалпына келтіру",
+  "caseActionRestoreDialogDescription": "Бұрынғы әрекетті кері қайтарады: {action}.",
+  "@caseActionRestoreDialogDescription": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionSubmit": "Қолдану",
+  "caseActionRestoreSubmit": "Қалпына келтіру",
+  "caseActionCancel": "Бас тарту",
+  "caseActionTypeLabel": "Әрекет",
+  "caseActionTypePlaceholder": "Әрекетті таңдаңыз",
+  "caseActionChoiceApproveEvent": "Кездесуді мақұлдау",
+  "caseActionChoiceDeclineEvent": "Кездесуден бас тарту",
+  "caseActionChoiceHideContent": "Мазмұнды жасыру",
+  "caseActionChoiceRemoveContent": "Мазмұнды жою",
+  "caseActionChoiceHideProfilePhoto": "Профиль суретін жасыру",
+  "caseActionChoiceUnpublishEvent": "Кездесуді жариялаудан алу",
+  "caseActionChoiceCancelEvent": "Кездесуді бас тарту",
+  "caseActionChoiceWarn": "Пайдаланушыны ескерту",
+  "caseActionChoiceRestrict": "Пайдаланушыны шектеу",
+  "caseActionChoiceSuspend": "Аккаунтты тоқтата тұру",
+  "caseActionChoiceBan": "Біржола бұғаттау",
+  "caseActionChoiceRestore": "Қалпына келтіру",
+  "caseActionChoiceLiftAutomatedDecision": "Автоматты шешімді алып тастау",
+  "caseActionRuleLabel": "Ереже",
+  "caseActionRuleLabelOptional": "Ереже (міндетті емес)",
+  "caseActionRuleHelper": "Пайдаланушыға көрсетіледі.",
+  "caseActionReasonLabel": "Негіздеме",
+  "caseActionReasonLabelOptional": "Негіздеме (міндетті емес)",
+  "caseActionReasonHelper": "Негізге алынған фактілер. Оларды пайдаланушы көреді.",
+  "caseActionRestrictionLabel": "Шектеу",
+  "caseActionRestrictionNoPublicEvents": "Жария кездесу құруға тыйым",
+  "caseActionRestrictionApprovalOnly": "Тек өтінім бойынша қатысу",
+  "caseActionRestrictionInvitationCooldown": "Шақыруларға үзіліс",
+  "caseActionDurationLabel": "Мерзімі, күн",
+  "caseActionDurationHelper": "{min} бастап {max} күнге дейін.",
+  "@caseActionDurationHelper": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "caseActionEvidenceLabel": "Дәлелге сілтеме (міндетті емес)",
+  "caseActionEvidenceHelper": "Скриншот, құжат немесе сілтеме.",
+  "caseActionAuthorityLabel": "Орган нұсқамасының нөмірі (міндетті емес)",
+  "caseActionAuthorityHelper": "Мазмұн органның нұсқамасымен жойылса, толтырыңыз. Нұсқаманың мерзімін негіздемеде көрсетіңіз.",
+  "caseActionFollowUpLabel": "Иесінің аккаунтын да тоқтата тұру (P19)",
+  "caseActionFollowUpDurationLabel": "Тоқтата тұру, күн",
+  "caseActionNoticeBanTitle": "Мерзімсіз бұғаттау",
+  "caseActionNoticeBanCooling": "Өтініш S1 болмаса, бұғаттау 24 сағаттық күтуден кейін күшіне енеді. Оған дейін жоспарланған болып көрсетіледі.",
+  "caseActionNoticeBanImmediate": "S1 өтінішінде бұғаттау бірден күшіне енеді.",
+  "caseActionNoticeSuspendTitle": "Аккаунтты тоқтата тұру",
+  "caseActionNoticeSuspend": "Пайдаланушының болашақ жарияланған кездесулері жарияланымнан алынады, қатысушыларға хабарланады, чаттар қатырылады. Аккаунт тек шектеулі сеансты пайдалана алады.",
+  "caseActionErrorRule": "Әрекет сілтейтін ережені таңдаңыз.",
+  "caseActionErrorReason": "Негіздемені жазыңыз.",
+  "caseActionErrorRestriction": "Шектеуді таңдаңыз.",
+  "caseActionErrorDuration": "{min} бастап {max} күнге дейін енгізіңіз.",
+  "@caseActionErrorDuration": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "caseActionErrorTitle": "Әрекет қолданылмады",
+  "caseActionError": "Қайталап көріңіз.",
+  "caseActionErrorForbidden": "Рөліңіз әрекеттерді қолдануға мүмкіндік бермейді.",
+  "caseActionErrorClosed": "Өтініш жабылған.",
+  "caseActionErrorNotRevertible": "Бұл әрекетті қалпына келтіруге болмайды.",
+  "caseActionErrorAlreadyReverted": "Бұл әрекет бұрын қалпына келтірілген.",
+  "caseActionErrorTargetNotFound": "Нысан табылмады. Ол жойылған болуы мүмкін.",
+  "caseActionErrorTargetMismatch": "Бұл әрекет нысанға сәйкес келмейді.",
+  "caseActionErrorConflict": "Кездесу өзгерген. Өтініш жаңартылды. Оны қарап шығып, әрекетті қайта қолданыңыз.",
+  "caseActionErrorNotFound": "Өтініш табылмады.",
+  "caseActionApplied": "Қолданылды: {action}.",
+  "@caseActionApplied": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionFollowUpFailed": "Бірінші әрекет қолданылды, ал тоқтата тұру қолданылмады. {reason}",
+  "@caseActionFollowUpFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionFromTo": "{start} бастап {end} дейін",
+  "@caseActionFromTo": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionFrom": "{start} бастап",
+  "@caseActionFrom": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionScheduledFor": "Күшіне енеді: {date}",
+  "@caseActionScheduledFor": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionEvidence": "Дәлел: {ref}",
+  "@caseActionEvidence": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionAuthorityOrder": "Орган нұсқамасы: {ref}",
+  "@caseActionAuthorityOrder": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionRejected": "Қолданылмады: нысан өзгерді ({date})",
+  "@caseActionRejected": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionRestriction": "Шектеу: {kind}",
+  "@caseActionRestriction": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "caseActionRestoreButton": "Қалпына келтіру",
+  "caseActionRestoreSemantics": "Қалпына келтіру: {action}",
+  "@caseActionRestoreSemantics": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "caseInterimDialogApply": "Уақытша шараны қолдану",
+  "caseInterimBannerAction": "Уақытша шараны қолдану",
+  "moderationRuleP1": "Зорлық-зомбылық, терроризм, экстремизм",
+  "moderationRuleP2": "Өшпенділікті қоздыру",
+  "moderationRuleP3": "Сепаратизм",
+  "moderationRuleP4": "Суицид пен есірткіні насихаттау",
+  "moderationRuleP5": "Порнография және жыныстық қызметтер",
+  "moderationRuleP6": "Алаяқтық және алдау",
+  "moderationRuleP7": "Көрінеу жалған ақпарат",
+  "moderationRuleP8": "Заңмен қорғалатын құпиялар",
+  "moderationRuleP9": "Тыйым салынған жарнама",
+  "moderationRuleP10": "Жарияланбаған төлем",
+  "moderationRuleP11": "Саяси жиналыстар",
+  "moderationRuleP12": "Қудалау, қорқыту, деректерді жария ету",
+  "moderationRuleP13": "Кемсітушілік",
+  "moderationRuleP14": "Қару және қауіпті әрекеттер",
+  "moderationRuleP15": "Спам",
+  "moderationRuleP16": "Басқа адамның атынан әрекет ету",
+  "moderationRuleP17": "Шектеулерден жалтару",
+  "moderationRuleP18": "Кәмелетке толмағандар",
+  "moderationRuleP19": "Танысуға немесе жыныстық қарым-қатынасқа арналған кездесу",
+  "moderationRuleR1": "Қауіп немесе қауіпті мінез-құлық",
+  "moderationRuleR2": "Кәмелетке толмаған болуы мүмкін",
+  "moderationRuleR3": "Жыныстық мазмұн немесе қызмет ұсыну",
+  "moderationRuleR4": "Алаяқтық, жасырын ақша, фишинг",
+  "moderationRuleR5": "Заңсыз мазмұн",
+  "moderationRuleR6": "Қудалау немесе аңдып жүру",
+  "moderationRuleR7": "Кемсітушілік",
+  "moderationRuleR8": "Тыйым салынған жарнама",
+  "moderationRuleR9": "Ұйымдастырушы келмеді немесе кездесу карточкасынан өзгеше",
+  "moderationRuleR10": "Қатысушының жүйелі түрде келмеуі",
+  "moderationRuleR11": "Спам",
+  "moderationRuleR12": "Басқа адамның атынан әрекет ету",
+  "moderationRuleR13": "Менің суретім келісімсіз",
+  "moderationRuleR14": "Саяси жиналыс",
+  "moderationRuleR15": "Платформа әрекеті",
+  "moderationRuleR16": "Басқа",
+  "moderationRuleR17": "Танысуға немесе жыныстық қарым-қатынасқа арналған кездесу"
 }

@@ -10,11 +10,13 @@ import 'package:admin_moderation/src/features/case/domain/entities/case_enums.da
 import 'package:admin_moderation/src/features/case/domain/entities/case_list_item.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_person.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_target.dart';
+import 'package:admin_moderation/src/features/case/domain/usecases/apply_action_use_case.dart';
 import 'package:admin_moderation/src/features/case/domain/usecases/assign_case_use_case.dart';
 import 'package:admin_moderation/src/features/case/domain/usecases/get_case_use_case.dart';
 import 'package:admin_moderation/src/features/case/domain/usecases/list_cases_use_case.dart';
 import 'package:admin_moderation/src/features/case/domain/usecases/triage_case_use_case.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case/case_bloc.dart';
+import 'package:admin_moderation/src/features/case/presentation/blocs/case_action/case_action_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_assignment/case_assignment_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_list/case_list_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_triage/case_triage_bloc.dart';
@@ -41,6 +43,8 @@ class _MockList extends Mock implements ListCasesUseCase {}
 
 class _MockTriage extends Mock implements TriageCaseUseCase {}
 
+class _MockApply extends Mock implements ApplyActionUseCase {}
+
 Finder _radio(String code) =>
     find.widgetWithText(KezinRadio<ReportSeverity>, code);
 
@@ -55,6 +59,7 @@ void main() {
   late _MockAssign assign;
   late _MockList listCases;
   late _MockTriage triage;
+  late _MockApply apply;
   late AdminRouteRegistry registry;
 
   setUpAll(() {
@@ -75,6 +80,7 @@ void main() {
     assign = _MockAssign();
     listCases = _MockList();
     triage = _MockTriage();
+    apply = _MockApply();
     registry = AdminRouteRegistry();
     when(() => listCases(any())).thenAnswer(
       (_) async => Right(caseListPage(const [])),
@@ -101,6 +107,8 @@ void main() {
     addTearDown(assignment.close);
     final triageBloc = CaseTriageBloc(triage);
     addTearDown(triageBloc.close);
+    final actionBloc = CaseActionBloc(apply);
+    addTearDown(actionBloc.close);
     await tester.pumpWidget(
       RepositoryProvider.value(
         value: registry,
@@ -120,6 +128,7 @@ void main() {
                 BlocProvider.value(value: bloc),
                 BlocProvider.value(value: assignment),
                 BlocProvider.value(value: triageBloc),
+                BlocProvider.value(value: actionBloc),
               ],
               child: const CaseView(),
             ),
@@ -808,7 +817,7 @@ void main() {
       await _settle(tester);
 
       expect(find.text('Interim measure required'), findsOneWidget);
-      expect(find.text('Applying an action is not available yet.'), findsOne);
+      expect(find.text('Apply interim measure'), findsWidgets);
       // The scrim does not dismiss it; only "Apply later" does.
       await tester.tapAt(const Offset(5, 5));
       await _settle(tester);

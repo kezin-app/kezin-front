@@ -1,5 +1,6 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_admin_api_error.dart';
+import 'package:admin_moderation/src/common/data/fakes/fake_case_actions.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_case_assignments.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_case_triage.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_report_seed.dart';
@@ -27,11 +28,13 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
   FakeCaseRemoteDataSource(
     FakeCaseAssignments assignments,
     FakeCaseTriage triage,
+    FakeCaseActions actions,
   ) : this.withClock(
         DateTime.now,
         delay: const Duration(milliseconds: 300),
         assignments: assignments,
         triage: triage,
+        actions: actions,
       );
 
   @visibleForTesting
@@ -40,13 +43,16 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
     this.delay = Duration.zero,
     FakeCaseAssignments? assignments,
     FakeCaseTriage? triage,
+    FakeCaseActions? actions,
   }) : _assignments = assignments ?? FakeCaseAssignments(),
-       _triage = triage ?? FakeCaseTriage();
+       _triage = triage ?? FakeCaseTriage(),
+       _actions = actions ?? FakeCaseActions();
 
   final DateTime Function() _now;
   final Duration delay;
   final FakeCaseAssignments _assignments;
   final FakeCaseTriage _triage;
+  final FakeCaseActions _actions;
 
   static const _casesPath = '/v1/admin/reports/cases';
 
@@ -508,9 +514,11 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
             actor: _staff.first,
           ),
       ],
-      actions: item.caseNumber == 'C-2026-0431'
-          ? [_interimAction(item, received)]
-          : const [],
+      actions: [
+        if (item.caseNumber == 'C-2026-0431')
+          _actions.withRevert(_interimAction(item, received)),
+        ..._actions.of(item.caseId),
+      ],
       policeReports: const [],
       reporterHistory: reporter == null
           ? null
@@ -617,6 +625,7 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
             'description': 'An open-air meetup for 12 people.',
             'start_at': at.add(const Duration(days: 3)).toIso8601String(),
             'place': 'Central Park, Almaty',
+            'state': 'published',
             'history': [
               {
                 'changed_at': at.subtract(const Duration(days: 2)).toString(),

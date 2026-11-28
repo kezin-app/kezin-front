@@ -914,8 +914,386 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
       'Для обращения S1 нужна временная мера немедленно: скрыть контент или приостановить аккаунт до проверки. Если применить её позже, обращение остаётся отмеченным, пока мера не применена.';
 
   @override
-  String get caseInterimDialogUnavailable => 'Применить меру пока нельзя.';
+  String get caseInterimDialogLater => 'Применить позже';
 
   @override
-  String get caseInterimDialogLater => 'Применить позже';
+  String get caseActionApplyButton => 'Применить действие';
+
+  @override
+  String get caseActionDialogTitle => 'Применить действие';
+
+  @override
+  String get caseActionDialogDescription =>
+      'Пользователь получит уведомление с правилом, фактами и способом обжалования. Действие записывается в журнал и не редактируется.';
+
+  @override
+  String get caseActionInterimDialogTitle => 'Применить временную меру';
+
+  @override
+  String get caseActionInterimDialogDescription =>
+      'Скройте контент или приостановите аккаунт до рассмотрения. Действие записывается как временная мера.';
+
+  @override
+  String get caseActionRestoreDialogTitle => 'Восстановить';
+
+  @override
+  String caseActionRestoreDialogDescription(String action) {
+    return 'Отменяет прежнее действие: $action.';
+  }
+
+  @override
+  String get caseActionSubmit => 'Применить';
+
+  @override
+  String get caseActionRestoreSubmit => 'Восстановить';
+
+  @override
+  String get caseActionCancel => 'Отмена';
+
+  @override
+  String get caseActionTypeLabel => 'Действие';
+
+  @override
+  String get caseActionTypePlaceholder => 'Выберите действие';
+
+  @override
+  String get caseActionChoiceApproveEvent => 'Одобрить встречу';
+
+  @override
+  String get caseActionChoiceDeclineEvent => 'Отклонить встречу';
+
+  @override
+  String get caseActionChoiceHideContent => 'Скрыть контент';
+
+  @override
+  String get caseActionChoiceRemoveContent => 'Удалить контент';
+
+  @override
+  String get caseActionChoiceHideProfilePhoto => 'Скрыть фото профиля';
+
+  @override
+  String get caseActionChoiceUnpublishEvent => 'Снять встречу с публикации';
+
+  @override
+  String get caseActionChoiceCancelEvent => 'Отменить встречу';
+
+  @override
+  String get caseActionChoiceWarn => 'Предупредить пользователя';
+
+  @override
+  String get caseActionChoiceRestrict => 'Ограничить пользователя';
+
+  @override
+  String get caseActionChoiceSuspend => 'Приостановить аккаунт';
+
+  @override
+  String get caseActionChoiceBan => 'Заблокировать навсегда';
+
+  @override
+  String get caseActionChoiceRestore => 'Восстановить';
+
+  @override
+  String get caseActionChoiceLiftAutomatedDecision =>
+      'Снять автоматическое решение';
+
+  @override
+  String get caseActionRuleLabel => 'Правило';
+
+  @override
+  String get caseActionRuleLabelOptional => 'Правило (необязательно)';
+
+  @override
+  String get caseActionRuleHelper => 'Указывается пользователю.';
+
+  @override
+  String get caseActionReasonLabel => 'Основание';
+
+  @override
+  String get caseActionReasonLabelOptional => 'Основание (необязательно)';
+
+  @override
+  String get caseActionReasonHelper =>
+      'Факты, на которые вы опираетесь. Их увидит пользователь.';
+
+  @override
+  String get caseActionRestrictionLabel => 'Ограничение';
+
+  @override
+  String get caseActionRestrictionNoPublicEvents =>
+      'Без создания публичных встреч';
+
+  @override
+  String get caseActionRestrictionApprovalOnly => 'Участие только по заявке';
+
+  @override
+  String get caseActionRestrictionInvitationCooldown => 'Пауза в приглашениях';
+
+  @override
+  String get caseActionDurationLabel => 'Срок, дней';
+
+  @override
+  String caseActionDurationHelper(int min, int max) {
+    return 'От $min до $max дней.';
+  }
+
+  @override
+  String get caseActionEvidenceLabel =>
+      'Ссылка на доказательство (необязательно)';
+
+  @override
+  String get caseActionEvidenceHelper => 'Скриншот, документ или ссылка.';
+
+  @override
+  String get caseActionAuthorityLabel =>
+      'Номер предписания органа (необязательно)';
+
+  @override
+  String get caseActionAuthorityHelper =>
+      'Заполните, если контент удаляется по предписанию органа. Срок предписания укажите в основании.';
+
+  @override
+  String get caseActionFollowUpLabel =>
+      'Также приостановить аккаунт владельца (P19)';
+
+  @override
+  String get caseActionFollowUpDurationLabel => 'Приостановка, дней';
+
+  @override
+  String get caseActionNoticeBanTitle => 'Бессрочная блокировка';
+
+  @override
+  String get caseActionNoticeBanCooling =>
+      'Если обращение не S1, блокировка вступает в силу после 24 часов ожидания. До этого она отображается как запланированная.';
+
+  @override
+  String get caseActionNoticeBanImmediate =>
+      'Для обращения S1 блокировка вступает в силу сразу.';
+
+  @override
+  String get caseActionNoticeSuspendTitle => 'Приостановка аккаунта';
+
+  @override
+  String get caseActionNoticeSuspend =>
+      'Будущие опубликованные встречи пользователя снимаются с публикации, участники получают уведомление, чаты замораживаются. Аккаунт работает только в ограниченном сеансе.';
+
+  @override
+  String get caseActionErrorRule =>
+      'Выберите правило, на которое ссылается действие.';
+
+  @override
+  String get caseActionErrorReason => 'Укажите основание.';
+
+  @override
+  String get caseActionErrorRestriction => 'Выберите ограничение.';
+
+  @override
+  String caseActionErrorDuration(int min, int max) {
+    return 'Укажите от $min до $max дней.';
+  }
+
+  @override
+  String get caseActionErrorTitle => 'Действие не применено';
+
+  @override
+  String get caseActionError => 'Повторите попытку.';
+
+  @override
+  String get caseActionErrorForbidden =>
+      'Ваша роль не позволяет применять действия.';
+
+  @override
+  String get caseActionErrorClosed => 'Обращение закрыто.';
+
+  @override
+  String get caseActionErrorNotRevertible =>
+      'Это действие нельзя восстановить.';
+
+  @override
+  String get caseActionErrorAlreadyReverted =>
+      'Это действие уже восстановлено.';
+
+  @override
+  String get caseActionErrorTargetNotFound =>
+      'Объект не найден. Возможно, он удалён.';
+
+  @override
+  String get caseActionErrorTargetMismatch =>
+      'Это действие не подходит для объекта.';
+
+  @override
+  String get caseActionErrorConflict =>
+      'Встреча изменилась. Обращение обновлено. Изучите его и примените действие снова.';
+
+  @override
+  String get caseActionErrorNotFound => 'Обращение не найдено.';
+
+  @override
+  String caseActionApplied(String action) {
+    return 'Применено: $action.';
+  }
+
+  @override
+  String caseActionFollowUpFailed(String reason) {
+    return 'Первое действие применено, а приостановка нет. $reason';
+  }
+
+  @override
+  String caseActionFromTo(String start, String end) {
+    return 'С $start по $end';
+  }
+
+  @override
+  String caseActionFrom(String start) {
+    return 'С $start';
+  }
+
+  @override
+  String caseActionScheduledFor(String date) {
+    return 'Вступит в силу $date';
+  }
+
+  @override
+  String caseActionEvidence(String ref) {
+    return 'Доказательство: $ref';
+  }
+
+  @override
+  String caseActionAuthorityOrder(String ref) {
+    return 'Предписание органа: $ref';
+  }
+
+  @override
+  String caseActionRejected(String date) {
+    return 'Не применено: объект изменился ($date)';
+  }
+
+  @override
+  String caseActionRestriction(String kind) {
+    return 'Ограничение: $kind';
+  }
+
+  @override
+  String get caseActionRestoreButton => 'Восстановить';
+
+  @override
+  String caseActionRestoreSemantics(String action) {
+    return 'Восстановить: $action';
+  }
+
+  @override
+  String get caseInterimDialogApply => 'Применить временную меру';
+
+  @override
+  String get caseInterimBannerAction => 'Применить временную меру';
+
+  @override
+  String get moderationRuleP1 => 'Насилие, терроризм, экстремизм';
+
+  @override
+  String get moderationRuleP2 => 'Разжигание вражды';
+
+  @override
+  String get moderationRuleP3 => 'Сепаратизм';
+
+  @override
+  String get moderationRuleP4 => 'Пропаганда суицида и наркотиков';
+
+  @override
+  String get moderationRuleP5 => 'Порнография и сексуальные услуги';
+
+  @override
+  String get moderationRuleP6 => 'Мошенничество и обман';
+
+  @override
+  String get moderationRuleP7 => 'Заведомо ложная информация';
+
+  @override
+  String get moderationRuleP8 => 'Охраняемые тайны';
+
+  @override
+  String get moderationRuleP9 => 'Запрещённая реклама';
+
+  @override
+  String get moderationRuleP10 => 'Нераскрытая оплата';
+
+  @override
+  String get moderationRuleP11 => 'Политические собрания';
+
+  @override
+  String get moderationRuleP12 => 'Травля, угрозы, раскрытие данных';
+
+  @override
+  String get moderationRuleP13 => 'Дискриминация';
+
+  @override
+  String get moderationRuleP14 => 'Оружие и опасные занятия';
+
+  @override
+  String get moderationRuleP15 => 'Спам';
+
+  @override
+  String get moderationRuleP16 => 'Выдача себя за другого';
+
+  @override
+  String get moderationRuleP17 => 'Обход санкций';
+
+  @override
+  String get moderationRuleP18 => 'Несовершеннолетние';
+
+  @override
+  String get moderationRuleP19 =>
+      'Встреча для знакомств или сексуальных контактов';
+
+  @override
+  String get moderationRuleR1 => 'Угроза или опасное поведение';
+
+  @override
+  String get moderationRuleR2 => 'Возможно, несовершеннолетний';
+
+  @override
+  String get moderationRuleR3 => 'Сексуальный контент или предложение услуг';
+
+  @override
+  String get moderationRuleR4 => 'Мошенничество, скрытые деньги, фишинг';
+
+  @override
+  String get moderationRuleR5 => 'Незаконный контент';
+
+  @override
+  String get moderationRuleR6 => 'Травля или преследование';
+
+  @override
+  String get moderationRuleR7 => 'Дискриминация';
+
+  @override
+  String get moderationRuleR8 => 'Запрещённая реклама';
+
+  @override
+  String get moderationRuleR9 =>
+      'Организатор не пришёл или встреча отличается от карточки';
+
+  @override
+  String get moderationRuleR10 => 'Систематические неявки участника';
+
+  @override
+  String get moderationRuleR11 => 'Спам';
+
+  @override
+  String get moderationRuleR12 => 'Выдача себя за другого';
+
+  @override
+  String get moderationRuleR13 => 'Моё изображение без согласия';
+
+  @override
+  String get moderationRuleR14 => 'Политическое собрание';
+
+  @override
+  String get moderationRuleR15 => 'Действие платформы';
+
+  @override
+  String get moderationRuleR16 => 'Другое';
+
+  @override
+  String get moderationRuleR17 =>
+      'Встреча для знакомств или сексуальных контактов';
 }

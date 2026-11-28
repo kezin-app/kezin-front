@@ -1,0 +1,426 @@
+import 'package:admin_moderation/src/common/domain/entities/report_severity.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_target_type.dart';
+import 'package:admin_moderation/src/common/presentation/extensions/admin_moderation_context_x.dart';
+import 'package:admin_moderation/src/features/case/domain/entities/action_options.dart';
+import 'package:admin_moderation/src/features/case/domain/entities/action_request.dart';
+import 'package:admin_moderation/src/features/case/domain/entities/action_rules.dart';
+import 'package:admin_moderation/src/features/case/domain/entities/case_detail.dart';
+import 'package:admin_moderation/src/features/case/domain/entities/case_enums.dart';
+import 'package:admin_moderation/src/features/case/domain/entities/moderation_rule.dart';
+import 'package:admin_moderation/src/features/case/domain/usecases/apply_action_use_case.dart';
+import 'package:admin_moderation/src/features/case/presentation/blocs/case_action/case_action_bloc.dart';
+import 'package:admin_moderation/src/features/case/presentation/extensions/action_labels_x.dart';
+import 'package:admin_moderation/src/features/case/presentation/extensions/case_failure_text_x.dart';
+import 'package:admin_moderation/src/features/case/presentation/extensions/case_labels_x.dart';
+import 'package:core/core.dart';
+import 'package:design_system/design_system.dart';
+import 'package:design_system/ui_desktop.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/ui_desktop.dart';
+
+/// The dialog in which a moderator applies a moderation action (BRQ-13 S2
+/// steps 1-2): the types valid for the target, the rule P1 to P19 or R1 to
+/// R17, the reason, the restriction kind and the duration where the type
+/// needs them. It stays open on a failure and writes the server's error on
+/// its field; it closes when the action is applied or when the event
+/// changed meanwhile. Needs the [CaseActionBloc] of the case screen.
+abstract final class CaseActionDialog {
+  /// Opens the dialog for [detail]. [interim] offers only the measures of
+  /// an S1 interim measure and sends `is_interim`; [restores] turns it
+  /// into the restore of that earlier action. Completes with true when an
+  /// action was applied.
+  static Future<bool> show(
+    BuildContext context, {
+    required CaseDetail detail,
+    bool interim = false,
+    CaseAction? restores,
+  }) async {
+    final bloc = context.read<CaseActionBloc>()
+      ..add(const CaseActionResetEvent());
+    final applied = await KezinDialog.show<bool>(
+      context,
+      builder: (_) => BlocProvider.value(
+        value: bloc,
+        child: CaseActionDialogContent(
+          detail: detail,
+          interim: interim,
+          restores: restores,
+        ),
+      ),
+    );
+    return applied ?? false;
+  }
+}
+
+class CaseActionDialogContent extends StatefulWidget {
+  const CaseActionDialogContent({
+    required this.detail,
+    this.interim = false,
+    this.restores,
+    super.key,
+  });
+
+  final CaseDetail detail;
+  final bool interim;
+  final CaseAction? restores;
+
+  @override
+  State<CaseActionDialogContent> createState() =>
+      _CaseActionDialogContentState();
+}
+
+class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
+  final _reason = TextEditingController();
+  final _days = TextEditingController();
+  final _evidence = TextEditingController();
+  final _authority = TextEditingController();
+  final _followDays = TextEditingController();
+
+  late final List<ActionChoice> _choices;
+  ActionChoice? _choice;
+  String? _rule;
+  CaseRestrictionKind? _restriction;
+  bool _followUp = false;
+  Set<ActionFieldError> _errors = {};
+  bool _followDaysInvalid = false;
+  bool _ruleRejected = false;
+  bool _daysRejected = false;
+  String? _failureMessage;
+
+  @override
+  void initState() {
+    super.initState();
+    final restores = widget.restores;
+    if (restores != null) {
+      _choices = [
+        ActionChoice(
+          type: CaseActionType.restore,
+          targetType: restores.targetType ?? ReportTargetType.user,
+          targetId: restores.targetId ?? '',
+        ),
+      ];
+    } else {
+      _choices = ActionOptions.forTarget(
+        widget.detail.target,
+        interim: widget.interim,
+      );
+    }
+    if (_choices.length == 1) _choice = _choices.first;
+  }
+
+  @override
+  void dispose() {
+    _reason.dispose();
+    _days.dispose();
+    _evidence.dispose();
+    _authority.dispose();
+    _followDays.dispose();
+    super.dispose();
+  }
+
+  CaseActionType? get _type => _choice?.type;
+
+  bool get _offersFollowUp =>
+      _type == CaseActionType.removeContent &&
+      _rule == ActionRules.p19 &&
+      widget.detail.target.type == ReportTargetType.event &&
+      widget.detail.target.owner != null;
+
+  ActionRequest? _request() {
+    final choice = _choice;
+    if (choice == null) return null;
+    final detail = widget.detail;
+    return ActionRequest(
+      caseId: detail.caseId,
+      type: choice.type,
+      targetType: choice.targetType,
+      targetId: choice.targetId,
+      ruleCode: _rule,
+      reason: _reason.text,
+      severity: detail.severity,
+      restrictionKind: _restriction,
+      durationDays: int.tryParse(_days.text.trim()),
+      isInterim: widget.interim,
+      revertsActionId: widget.restores?.id,
+      evidenceRef: _evidence.text,
+      authorityOrderRef: choice.type == CaseActionType.removeContent
+          ? _authority.text
+          : null,
+      expectedTargetState: choice.targetType == ReportTargetType.event
+          ? detail.target.snapshot?.details.eventState
+          : null,
+    );
+  }
+
+  ActionRequest? _followUpRequest(ActionRequest first) {
+    final owner = widget.detail.target.owner;
+    if (!_followUp || !_offersFollowUp || owner == null) return null;
+    return ActionRequest(
+      caseId: first.caseId,
+      type: CaseActionType.suspend,
+      targetType: ReportTargetType.user,
+      targetId: owner.userId,
+      ruleCode: first.ruleCode,
+      reason: first.reason,
+      severity: first.severity,
+      durationDays: int.tryParse(_followDays.text.trim()),
+    );
+  }
+
+  void _submit() {
+    final request = _request();
+    if (request == null) return;
+    final followUp = _followUpRequest(request);
+    final errors = ActionRules.validate(request);
+    final followErrors = followUp == null
+        ? const <ActionFieldError>{}
+        : ActionRules.validate(
+            followUp,
+            durationOverride: ActionRules.p19SuspendDuration,
+          );
+    if (errors.isNotEmpty || followErrors.isNotEmpty) {
+      setState(() {
+        _errors = errors;
+        _followDaysInvalid = followErrors.isNotEmpty;
+        _failureMessage = null;
+      });
+      return;
+    }
+    setState(() {
+      _errors = {};
+      _followDaysInvalid = false;
+      _ruleRejected = false;
+      _daysRejected = false;
+      _failureMessage = null;
+    });
+    context.read<CaseActionBloc>().add(
+      CaseActionSubmittedEvent(
+        ApplyActionParams(request: request, followUp: followUp),
+      ),
+    );
+  }
+
+  void _onResult(BuildContext context, CaseActionState state) {
+    final failure = state.failure;
+    if (failure == null) {
+      if (state.status is SuccessStateStatus) {
+        Navigator.of(context, rootNavigator: true).pop(true);
+      }
+      return;
+    }
+    if (failure.isActionStateConflict) {
+      // The case reloads behind the dialog; the moderator reads it again.
+      Navigator.of(context, rootNavigator: true).pop(false);
+      return;
+    }
+    final l10n = context.l10n;
+    setState(() {
+      switch (failure.caseErrorCode) {
+        case 'ADMIN_REPORT_RULE_REQUIRED':
+          _ruleRejected = true;
+        case 'ADMIN_REPORT_DURATION_INVALID':
+          _daysRejected = true;
+        default:
+          _failureMessage = failure.actionMessage(l10n);
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final restores = widget.restores;
+    final type = _type;
+    final needsRule = type == null || ActionRules.needsRuleAndReason(type);
+    final range = type == null ? null : ActionRules.durationOf(type);
+    return BlocConsumer<CaseActionBloc, CaseActionState>(
+      listenWhen: (previous, current) => previous.status != current.status,
+      listener: _onResult,
+      builder: (context, state) {
+        final busy = state.status.isLoading;
+        final ruleError =
+            _errors.contains(ActionFieldError.ruleMissing) || _ruleRejected
+            ? l10n.caseActionErrorRule
+            : null;
+        final reasonError = _errors.contains(ActionFieldError.reasonMissing)
+            ? l10n.caseActionErrorReason
+            : null;
+        return KezinDialog<bool>(
+          title: restores != null
+              ? l10n.caseActionRestoreDialogTitle
+              : widget.interim
+              ? l10n.caseActionInterimDialogTitle
+              : l10n.caseActionDialogTitle,
+          description: restores != null
+              ? l10n.caseActionRestoreDialogDescription(
+                  restores.type.label(l10n),
+                )
+              : widget.interim
+              ? l10n.caseActionInterimDialogDescription
+              : l10n.caseActionDialogDescription,
+          primaryAction: KezinOverlayAction<bool>(
+            label: restores != null
+                ? l10n.caseActionRestoreSubmit
+                : l10n.caseActionSubmit,
+            closes: false,
+            enabled: _choice != null && !busy,
+            loading: busy,
+            onPressed: _submit,
+          ),
+          secondaryAction: KezinOverlayAction<bool>(
+            label: l10n.caseActionCancel,
+            value: false,
+            enabled: !busy,
+          ),
+          child: KezinModerationActionForm<CaseActionType>(
+            typeLabel: l10n.caseActionTypeLabel,
+            typePlaceholder: l10n.caseActionTypePlaceholder,
+            typeOptions: [
+              for (final choice in _choices)
+                KezinSelectOption(
+                  value: choice.type,
+                  label: choice.type.choiceLabel(l10n),
+                ),
+            ],
+            type: type,
+            onTypeChanged: restores != null || _choices.length == 1
+                ? null
+                : (value) => setState(() {
+                    _choice = _choices
+                        .where((choice) => choice.type == value)
+                        .firstOrNull;
+                    _errors = {};
+                    _followUp = false;
+                    _followDaysInvalid = false;
+                    _daysRejected = false;
+                    _failureMessage = null;
+                  }),
+            ruleLabel: needsRule
+                ? l10n.caseActionRuleLabel
+                : l10n.caseActionRuleLabelOptional,
+            ruleOptions: [
+              for (final rule in ModerationRule.all)
+                KezinSelectOption(
+                  value: rule.code,
+                  label: rule.optionLabel(l10n),
+                ),
+            ],
+            rule: _rule,
+            onRuleChanged: (value) => setState(() {
+              _rule = value;
+              _errors = {..._errors}..remove(ActionFieldError.ruleMissing);
+              _ruleRejected = false;
+              if (!_offersFollowUp) _followUp = false;
+            }),
+            ruleRequired: needsRule,
+            ruleHelperText: l10n.caseActionRuleHelper,
+            ruleError: ruleError,
+            reasonLabel: needsRule
+                ? l10n.caseActionReasonLabel
+                : l10n.caseActionReasonLabelOptional,
+            reasonController: _reason,
+            reasonRequired: needsRule,
+            reasonHelperText: l10n.caseActionReasonHelper,
+            reasonError: reasonError,
+            reasonMaxLength: ActionRules.reasonMaxLength,
+            restrictionLabel: l10n.caseActionRestrictionLabel,
+            restrictionOptions: type == CaseActionType.restrict
+                ? [
+                    for (final kind in CaseRestrictionKind.values)
+                      KezinSelectOption(
+                        value: kind.name,
+                        label: kind.label(l10n),
+                      ),
+                  ]
+                : const [],
+            restriction: _restriction?.name,
+            onRestrictionChanged: (value) => setState(() {
+              _restriction = CaseRestrictionKind.values
+                  .where((kind) => kind.name == value)
+                  .firstOrNull;
+              _errors = {..._errors}
+                ..remove(ActionFieldError.restrictionKindMissing);
+            }),
+            restrictionError:
+                _errors.contains(ActionFieldError.restrictionKindMissing)
+                ? l10n.caseActionErrorRestriction
+                : null,
+            duration: range == null
+                ? null
+                : KezinActionTextInput(
+                    label: l10n.caseActionDurationLabel,
+                    controller: _days,
+                    helperText: l10n.caseActionDurationHelper(
+                      range.min,
+                      range.max,
+                    ),
+                    errorText:
+                        _errors.contains(ActionFieldError.durationInvalid) ||
+                            _daysRejected
+                        ? l10n.caseActionErrorDuration(range.min, range.max)
+                        : null,
+                    digitsOnly: true,
+                  ),
+            evidence: type == null || type == CaseActionType.restore
+                ? null
+                : KezinActionTextInput(
+                    label: l10n.caseActionEvidenceLabel,
+                    controller: _evidence,
+                    helperText: l10n.caseActionEvidenceHelper,
+                    maxLength: ActionRules.evidenceMaxLength,
+                  ),
+            authorityOrder: type == CaseActionType.removeContent
+                ? KezinActionTextInput(
+                    label: l10n.caseActionAuthorityLabel,
+                    controller: _authority,
+                    helperText: l10n.caseActionAuthorityHelper,
+                    maxLength: ActionRules.evidenceMaxLength,
+                  )
+                : null,
+            followUp: _offersFollowUp
+                ? KezinActionFollowUp(
+                    label: l10n.caseActionFollowUpLabel,
+                    value: _followUp,
+                    onChanged: (value) => setState(() => _followUp = value),
+                    duration: KezinActionTextInput(
+                      label: l10n.caseActionFollowUpDurationLabel,
+                      controller: _followDays,
+                      helperText: l10n.caseActionDurationHelper(
+                        ActionRules.p19SuspendDuration.min,
+                        ActionRules.p19SuspendDuration.max,
+                      ),
+                      errorText: _followDaysInvalid
+                          ? l10n.caseActionErrorDuration(
+                              ActionRules.p19SuspendDuration.min,
+                              ActionRules.p19SuspendDuration.max,
+                            )
+                          : null,
+                      digitsOnly: true,
+                    ),
+                  )
+                : null,
+            noticeTitle: switch (type) {
+              CaseActionType.ban => l10n.caseActionNoticeBanTitle,
+              CaseActionType.suspend => l10n.caseActionNoticeSuspendTitle,
+              _ => null,
+            },
+            notice: switch (type) {
+              CaseActionType.ban =>
+                widget.detail.severity == ReportSeverity.s1
+                    ? l10n.caseActionNoticeBanImmediate
+                    : l10n.caseActionNoticeBanCooling,
+              CaseActionType.suspend => l10n.caseActionNoticeSuspend,
+              _ => null,
+            },
+            errorTitle: _failureMessage == null
+                ? null
+                : l10n.caseActionErrorTitle,
+            errorMessage: _failureMessage,
+            busy: busy,
+          ),
+        );
+      },
+    );
+  }
+}

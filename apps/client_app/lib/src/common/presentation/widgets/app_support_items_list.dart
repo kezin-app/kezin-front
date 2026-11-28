@@ -16,6 +16,7 @@ class AppSupportItemsList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return KezinListGroup(
+      rounded: true,
       children: [
         KezinSettingsRow(
           onTap: onFAQTap,
