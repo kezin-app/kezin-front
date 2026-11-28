@@ -192,6 +192,23 @@ class ClientAppLocalizationsRu extends ClientAppLocalizations {
   String get sessionRevokedOk => 'Понятно';
 
   @override
+  String get appUpdateBannerTitle => 'Доступна новая версия';
+
+  @override
+  String get appUpdateAction => 'Обновить';
+
+  @override
+  String get appUpdateRequiredTitle => 'Обновите приложение';
+
+  @override
+  String get appUpdateRequiredDescription =>
+      'Эта версия Kezin больше не поддерживается. Обновите приложение, чтобы продолжить.';
+
+  @override
+  String get appUpdateStoreFailedDescription =>
+      'Не удалось открыть магазин приложений. Повторите попытку или найдите Kezin в магазине вручную.';
+
+  @override
   String get appealComingSoon => 'Обжалование скоро появится';
 
   @override

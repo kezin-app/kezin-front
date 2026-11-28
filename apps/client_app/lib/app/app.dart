@@ -14,6 +14,8 @@ import 'package:client_app/src/common/presentation/navigation/registration_reque
 import 'package:client_app/src/common/presentation/navigation/session_end_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/settled_user.dart';
 import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
+import 'package:client_app/src/common/presentation/widgets/app_update_scope.dart';
+import 'package:client_app/src/common/presentation/widgets/mandatory_update_overlay.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_preferences/client_preferences.dart';
 import 'package:client_profile/client_profile.dart';
@@ -99,6 +101,7 @@ class _AppState extends State<App> {
     signInRequest: _signInRequest,
     registrationRequest: _registrationRequest,
   );
+  late final AppUpdateBloc _appUpdateBloc = sl<AppUpdateBloc>();
   late final LocaleBloc _localeBloc = sl<LocaleBloc>()
     ..add(
       LocaleEvent.started(
@@ -144,6 +147,7 @@ class _AppState extends State<App> {
     unawaited(_navigationBloc.close());
     unawaited(_userBloc.close());
     unawaited(_localeBloc.close());
+    unawaited(_appUpdateBloc.close());
     _appRouter.dispose();
     super.dispose();
   }
@@ -167,50 +171,58 @@ class _AppState extends State<App> {
         BlocProvider.value(value: _userBloc),
         BlocProvider.value(value: _localeBloc),
       ],
-      child: AppThemeScope(
-        builder: (context, themeMode, child) =>
-            BlocBuilder<LocaleBloc, LocaleState>(
-              builder: (context, localeState) => CoreNavigationListener(
-                onAuthenticated: _pendingWiring.onAuthenticated,
-                onLoggedOut: _logout,
-                onRefreshUser: () {
-                  _userBloc.add(const UserEvent.refreshUser());
-                },
-                onNavigationError: _handleNavigationError,
-                router: _appRouter,
-                child: MaterialApp.router(
-                  builder: (context, child) => DebugOverlay(
-                    showTalkerDock: _showTalkerDock,
-                    onOpenTalker: () => _openTalker(context),
-                    bannerColor: context.kezinColors.primary,
-                    environment: Env.flavor,
-                    child: child ?? const SizedBox.shrink(),
-                  ),
-                  debugShowCheckedModeBanner: false,
-                  routerConfig: _appRouter.config(
-                    navigatorObservers: () => [
-                      TalkerRouteObserver(context.di<Talker>()),
-                    ],
-                  ),
-                  theme: KezinTheme.light(),
-                  darkTheme: KezinTheme.dark(),
-                  themeMode: themeMode,
-                  localizationsDelegates:
-                      AppLocalizationConfig.appLocalizationsDelegates,
-                  supportedLocales: AppLocalizationConfig.supportedLocales,
-                  locale: switch (localeState.languageCode) {
-                    final String languageCode => Locale(languageCode),
-                    null => null,
+      child: AppUpdateScope(
+        bloc: _appUpdateBloc,
+        child: AppThemeScope(
+          builder: (context, themeMode, child) =>
+              BlocBuilder<LocaleBloc, LocaleState>(
+                builder: (context, localeState) => CoreNavigationListener(
+                  onAuthenticated: _pendingWiring.onAuthenticated,
+                  onLoggedOut: _logout,
+                  onRefreshUser: () {
+                    _userBloc.add(const UserEvent.refreshUser());
                   },
-                  localeResolutionCallback: (deviceLocale, supportedLocales) =>
-                      resolveSupportedLocale(
-                        deviceLocale,
-                        supportedLocales,
-                        fallback: AppLocalizationConfig.defaultLocale,
+                  onNavigationError: _handleNavigationError,
+                  router: _appRouter,
+                  child: MaterialApp.router(
+                    builder: (context, child) => DebugOverlay(
+                      showTalkerDock: _showTalkerDock,
+                      onOpenTalker: () => _openTalker(context),
+                      bannerColor: context.kezinColors.primary,
+                      environment: Env.flavor,
+                      // Above the navigator, so nothing it shows escapes the
+                      // blocking update state (Story 101.8, D4).
+                      child: MandatoryUpdateOverlay(
+                        child: child ?? const SizedBox.shrink(),
                       ),
+                    ),
+                    debugShowCheckedModeBanner: false,
+                    routerConfig: _appRouter.config(
+                      navigatorObservers: () => [
+                        TalkerRouteObserver(context.di<Talker>()),
+                      ],
+                    ),
+                    theme: KezinTheme.light(),
+                    darkTheme: KezinTheme.dark(),
+                    themeMode: themeMode,
+                    localizationsDelegates:
+                        AppLocalizationConfig.appLocalizationsDelegates,
+                    supportedLocales: AppLocalizationConfig.supportedLocales,
+                    locale: switch (localeState.languageCode) {
+                      final String languageCode => Locale(languageCode),
+                      null => null,
+                    },
+                    localeResolutionCallback:
+                        (deviceLocale, supportedLocales) =>
+                            resolveSupportedLocale(
+                              deviceLocale,
+                              supportedLocales,
+                              fallback: AppLocalizationConfig.defaultLocale,
+                            ),
+                  ),
                 ),
               ),
-            ),
+        ),
       ),
     ),
   );

@@ -13,6 +13,7 @@ import 'package:client_app/src/common/presentation/navigation/sign_in_request.da
 import 'package:client_app/src/common/presentation/screens/main_navigation_screen.dart';
 // The phone step's bloc is internal to client_auth; the test provides a mock
 // of it the way the app's DI does.
+import 'package:client_auth/client_auth.dart';
 import 'package:client_auth/src/features/auth/presentation/blocs/auth_phone/auth_phone_bloc.dart';
 import 'package:client_auth/src/features/auth/presentation/blocs/auth_provider/auth_provider_bloc.dart';
 import 'package:client_profile/client_profile.dart';
@@ -29,6 +30,8 @@ import 'package:shared/shared.dart';
 import '../../../modules/design_system/test/support/package_assets.dart';
 
 class _MockUserBloc extends Mock implements UserBloc {}
+
+class _MockAppUpdateBloc extends Mock implements AppUpdateBloc {}
 
 class _MockTokenStorage extends Mock implements TokenStorage {}
 
@@ -58,6 +61,7 @@ void main() {
   usePackageAssets();
 
   late _MockUserBloc userBloc;
+  late _MockAppUpdateBloc appUpdateBloc;
   late StreamController<UserState> userStates;
   late UserState userState;
   late SignInRequest signInRequest;
@@ -74,6 +78,13 @@ void main() {
 
   setUp(() {
     userBloc = _MockUserBloc();
+    // Nothing to say about the app version in these tests.
+    appUpdateBloc = _MockAppUpdateBloc();
+    when(() => appUpdateBloc.state).thenReturn(const AppUpdateState());
+    when(
+      () => appUpdateBloc.stream,
+    ).thenAnswer((_) => const Stream.empty());
+    when(() => appUpdateBloc.close()).thenAnswer((_) async {});
     tokenStorage = _MockTokenStorage();
     restrictionHolder = _MockRestrictionHolder();
     otherAccountSignIns = 0;
@@ -145,8 +156,11 @@ void main() {
           RepositoryProvider.value(value: routeRegistry),
           RepositoryProvider.value(value: pendingTabs),
         ],
-        child: BlocProvider<UserBloc>.value(
-          value: userBloc,
+        child: MultiBlocProvider(
+          providers: [
+            BlocProvider<UserBloc>.value(value: userBloc),
+            BlocProvider<AppUpdateBloc>.value(value: appUpdateBloc),
+          ],
           child: MaterialApp.router(
             routerConfig: router.config(),
             theme: KezinTheme.light(),
