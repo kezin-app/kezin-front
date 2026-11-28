@@ -293,5 +293,43 @@
   "registrationErrorRateLimitedNoTime": "Too many attempts. Try again later.",
   "@registrationErrorRateLimitedNoTime": {
     "description": "RATE_LIMITED without the retry time."
+  },
+  "registrationPersonalDataLink": "Consent to the processing of personal data",
+  "@registrationPersonalDataLink": {
+    "description": "Opens the personal-data consent given with C1 (BRQ-01 S5.2, D4)."
+  },
+  "registrationPersonalDataSummary": "By giving this consent you allow Kezin to process your phone number, name, date of birth, city and interests to create and run your account. You can withdraw it by deleting your account.",
+  "@registrationPersonalDataSummary": {
+    "description": "Summary of the personal-data consent shown in the document sheet (Story 101.3, D3)."
+  },
+  "registrationMarketingLink": "Consent to receive news and offers",
+  "@registrationMarketingLink": {
+    "description": "Opens the marketing consent given with C5 (BRQ-01 R9, D4)."
+  },
+  "registrationMarketingSummary": "With this consent Kezin may send you news about the app and offers. It is optional, does not affect your account and can be withdrawn at any time.",
+  "@registrationMarketingSummary": {
+    "description": "Summary of the marketing consent shown in the document sheet (Story 101.3, D3)."
+  },
+  "registrationBlockedTitle": "Registration is unavailable",
+  "@registrationBlockedTitle": {
+    "description": "Stop screen of REGISTRATION_BLOCKED (BRQ-01 A14, AC10)."
+  },
+  "registrationErrorRateLimitedOn": "Too many attempts. Try again on {date} at {time}.",
+  "@registrationErrorRateLimitedOn": {
+    "description": "RATE_LIMITED with a retry time on another day.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Nov 28, 2026"
+      },
+      "time": {
+        "type": "String",
+        "example": "14:05"
+      }
+    }
+  },
+  "registrationErrorSessionNotSaved": "Your account has been created. Sign in to continue.",
+  "@registrationErrorSessionNotSaved": {
+    "description": "The account exists but its session could not be stored on the device."
   }
 }

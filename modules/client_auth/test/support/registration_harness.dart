@@ -8,7 +8,6 @@ import 'package:client_auth/src/features/registration/domain/entities/registrati
 import 'package:client_auth/src/features/registration/domain/entities/registration_submission.dart';
 import 'package:client_auth/src/features/registration/domain/repositories/legal_documents_repository.dart';
 import 'package:client_auth/src/features/registration/domain/repositories/registration_repository.dart';
-import 'package:client_auth/src/features/registration/domain/usecases/check_registration_age_use_case.dart';
 import 'package:client_auth/src/features/registration/domain/usecases/load_registration_data_use_case.dart';
 import 'package:client_auth/src/features/registration/domain/usecases/register_user_use_case.dart';
 import 'package:client_auth/src/features/registration/presentation/blocs/registration/registration_bloc.dart';
@@ -90,7 +89,6 @@ class RegistrationHarness {
     GetIt.instance.registerFactory<RegistrationBloc>(
       () => RegistrationBloc(
         LoadRegistrationDataUseCase(legalDocuments, catalogs),
-        CheckRegistrationAgeUseCase(),
         RegisterUserUseCase(repository, tokenHolder),
       ),
     );

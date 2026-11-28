@@ -44,8 +44,6 @@ import 'package:client_auth/src/features/registration/domain/repositories/legal_
     as _i413;
 import 'package:client_auth/src/features/registration/domain/repositories/registration_repository.dart'
     as _i961;
-import 'package:client_auth/src/features/registration/domain/usecases/check_registration_age_use_case.dart'
-    as _i553;
 import 'package:client_auth/src/features/registration/domain/usecases/load_registration_data_use_case.dart'
     as _i165;
 import 'package:client_auth/src/features/registration/domain/usecases/register_user_use_case.dart'
@@ -62,9 +60,6 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
     final authApiModule = _$AuthApiModule();
     final registrationApiModule = _$RegistrationApiModule();
-    gh.lazySingleton<_i553.CheckRegistrationAgeUseCase>(
-      () => _i553.CheckRegistrationAgeUseCase(),
-    );
     gh.singleton<_i413.LegalDocumentsRepository>(
       () => _i557.StaticLegalDocumentsRepository(),
     );
@@ -130,7 +125,6 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
     gh.factory<_i261.RegistrationBloc>(
       () => _i261.RegistrationBloc(
         gh<_i165.LoadRegistrationDataUseCase>(),
-        gh<_i553.CheckRegistrationAgeUseCase>(),
         gh<_i207.RegisterUserUseCase>(),
       ),
     );

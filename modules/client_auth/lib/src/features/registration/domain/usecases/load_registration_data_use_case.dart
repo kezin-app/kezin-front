@@ -23,6 +23,15 @@ class LoadRegistrationDataUseCase extends UseCase<RegistrationData, String> {
 
   @override
   FutureEither<RegistrationData> call(String params) async {
+    try {
+      return await _load(params);
+    } on Object {
+      // A repository must not throw; if one does, the retry state shows.
+      return _failed(UnknownFailure(source: '$runtimeType'));
+    }
+  }
+
+  FutureEither<RegistrationData> _load(String params) async {
     final (documents, cities, categories) = await (
       _legalDocuments.currentDocuments(languageCode: params),
       _catalogs.cities(languageCode: params),

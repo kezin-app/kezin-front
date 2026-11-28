@@ -1,6 +1,14 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
+import 'package:client_auth/src/common/config/router/client_auth_router.dart';
 import 'package:client_auth/src/common/presentation/extensions/client_auth_context_x.dart';
+import 'package:client_auth/src/features/registration/domain/failures/catalog_item_invalid_failure.dart';
 import 'package:client_auth/src/features/registration/domain/failures/display_name_failure.dart';
+import 'package:client_auth/src/features/registration/domain/failures/document_version_not_current_failure.dart';
+import 'package:client_auth/src/features/registration/domain/failures/identity_already_registered_failure.dart';
+import 'package:client_auth/src/features/registration/domain/failures/registration_age_failure.dart';
+import 'package:client_auth/src/features/registration/domain/failures/registration_session_not_saved_failure.dart';
 import 'package:client_auth/src/features/registration/domain/failures/registration_token_invalid_failure.dart';
 import 'package:client_auth/src/features/registration/domain/rules/display_name_rule.dart';
 import 'package:client_auth/src/features/registration/presentation/blocs/registration/registration_bloc.dart';
@@ -15,7 +23,8 @@ import 'package:shared/shared.dart';
 /// Registration, step 3 (BRQ-01 S5.4–S5.5, R11, A16): the display name,
 /// the optional interests (hidden while the catalog has none) and the
 /// preselected city to confirm; the interface language is not asked.
-/// Creating the account signs in and the shell opens on the Feed (D6).
+/// Creating the account signs in and the shell opens on the Feed (D6); a
+/// refused age replaces the flow with the stop screen (D5).
 @RoutePage()
 class RegistrationProfileScreen extends StatefulWidget {
   const RegistrationProfileScreen({super.key});
@@ -47,29 +56,53 @@ class _RegistrationProfileScreenState extends State<RegistrationProfileScreen> {
           const CoreNavigationEvent.authenticated(),
         );
       case ErrorStateStatus(:final failure):
+        final bloc = context.read<RegistrationBloc>();
+        final languageCode = Localizations.localeOf(context).languageCode;
         switch (failure) {
           // Shown under the name field.
           case DisplayNameFailure():
             break;
-          case RegistrationTokenInvalidFailure():
-            KezinSnackbar.show(
-              context,
-              message: failure.registrationMessage(context),
-              tone: KezinSnackbarTone.error,
+          // The backend refused the age: a full-screen stop (A14, AC10).
+          case RegistrationAgeFailure():
+            unawaited(
+              context.router.replaceAll([
+                RegistrationStopRoute(failure: failure),
+              ]),
             );
-            // Back to the phone step (D6).
+          // The token is used up: back to the phone step (D6).
+          case RegistrationTokenInvalidFailure() ||
+              IdentityAlreadyRegisteredFailure() ||
+              RegistrationSessionNotSavedFailure():
+            _showError(context, failure);
             context.openClientRoute(const SignInRouteContract());
-          default:
-            KezinSnackbar.show(
-              context,
-              message: failure.registrationMessage(context),
-              tone: KezinSnackbarTone.error,
+          // New document versions: consent again to the reloaded ones.
+          case DocumentVersionNotCurrentFailure():
+            _showError(context, failure);
+            bloc.add(
+              RegistrationEvent.started(
+                languageCode: languageCode,
+                resetConsents: true,
+              ),
             );
+            context.router.popUntilRoot();
+          // The catalog changed: choose again from the reloaded one.
+          case CatalogItemInvalidFailure():
+            _showError(context, failure);
+            bloc.add(RegistrationEvent.started(languageCode: languageCode));
+          default:
+            _showError(context, failure);
         }
       default:
         break;
     }
   }
+
+  static void _showError(BuildContext context, Failure failure) =>
+      KezinSnackbar.show(
+        context,
+        message: failure.registrationMessage(context),
+        tone: KezinSnackbarTone.error,
+      );
 
   @override
   Widget build(BuildContext context) {

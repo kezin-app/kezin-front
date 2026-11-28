@@ -166,7 +166,7 @@ class ClientAuthLocalizationsRu extends ClientAuthLocalizations {
 
   @override
   String get registrationC5Label =>
-      'Я согласен получать новости и предложения от Kezin';
+      'Хочу получать новости и предложения от Kezin';
 
   @override
   String get registrationC5Description => 'Необязательно';
@@ -303,4 +303,32 @@ class ClientAuthLocalizationsRu extends ClientAuthLocalizations {
   @override
   String get registrationErrorRateLimitedNoTime =>
       'Слишком много попыток. Повторите позже.';
+
+  @override
+  String get registrationPersonalDataLink =>
+      'Согласие на обработку персональных данных';
+
+  @override
+  String get registrationPersonalDataSummary =>
+      'Давая это согласие, вы разрешаете Kezin обрабатывать номер телефона, имя, дату рождения, город и интересы, чтобы создать и вести ваш аккаунт. Отозвать согласие можно, удалив аккаунт.';
+
+  @override
+  String get registrationMarketingLink =>
+      'Согласие на получение новостей и предложений';
+
+  @override
+  String get registrationMarketingSummary =>
+      'С этим согласием Kezin может присылать вам новости о приложении и предложения. Оно необязательно, не влияет на аккаунт и отзывается в любой момент.';
+
+  @override
+  String get registrationBlockedTitle => 'Регистрация недоступна';
+
+  @override
+  String registrationErrorRateLimitedOn(String date, String time) {
+    return 'Слишком много попыток. Повторите $date в $time.';
+  }
+
+  @override
+  String get registrationErrorSessionNotSaved =>
+      'Аккаунт создан. Войдите, чтобы продолжить.';
 }

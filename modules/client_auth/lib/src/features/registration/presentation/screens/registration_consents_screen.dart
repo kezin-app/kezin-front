@@ -73,6 +73,10 @@ class _ConsentsStep extends StatelessWidget {
     final bloc = context.read<RegistrationBloc>();
     final terms = data.document(LegalDocumentType.termsOfService);
     final privacy = data.document(LegalDocumentType.privacyPolicy);
+    final personalData = data.document(
+      LegalDocumentType.personalDataConsent,
+    );
+    final marketing = data.document(LegalDocumentType.consentC5Marketing);
     return RegistrationStepLayout(
       step: 1,
       headline: l10n.registrationConsentsHeadline,
@@ -82,7 +86,8 @@ class _ConsentsStep extends StatelessWidget {
         label: l10n.registrationContinue,
         onPressed: c1Granted
             ? () => unawaited(
-                context.router.push(const RegistrationBirthDateRoute()),
+                // Navigate, not push: a double tap opens it once.
+                context.router.navigate(const RegistrationBirthDateRoute()),
               )
             : null,
       ),
@@ -112,6 +117,12 @@ class _ConsentsStep extends StatelessWidget {
           onChanged: (granted) =>
               bloc.add(RegistrationEvent.c1Changed(granted: granted)),
         ),
+        // C1 is also given with the personal-data consent (D4).
+        RegistrationDocumentLink(
+          label: l10n.registrationPersonalDataLink,
+          title: personalData?.title ?? l10n.registrationPersonalDataLink,
+          summary: l10n.registrationPersonalDataSummary,
+        ),
         KezinCheckbox(
           selection: c5Granted
               ? KezinCheckboxSelection.checked
@@ -120,6 +131,11 @@ class _ConsentsStep extends StatelessWidget {
           description: l10n.registrationC5Description,
           onChanged: (granted) =>
               bloc.add(RegistrationEvent.c5Changed(granted: granted)),
+        ),
+        RegistrationDocumentLink(
+          label: l10n.registrationMarketingLink,
+          title: marketing?.title ?? l10n.registrationMarketingLink,
+          summary: l10n.registrationMarketingSummary,
         ),
       ],
     );

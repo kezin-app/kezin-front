@@ -41,7 +41,7 @@
   "registrationPrivacySummary": "Политика конфиденциальности объясняет, какие персональные данные обрабатывает Kezin (номер телефона, имя, дата рождения, город и интересы), зачем они нужны, сколько хранятся и как их выгрузить или удалить. Дата рождения и номер телефона никогда не показываются другим людям. Продуктовая аналитика анонимна.",
   "registrationC1Label": "Я принимаю Пользовательское соглашение и Политику конфиденциальности и даю согласие на обработку моих персональных данных",
   "registrationC1Description": "Обязательно для создания аккаунта",
-  "registrationC5Label": "Я согласен получать новости и предложения от Kezin",
+  "registrationC5Label": "Хочу получать новости и предложения от Kezin",
   "registrationC5Description": "Необязательно",
   "registrationContinue": "Продолжить",
   "registrationBirthDateHeadline": "Ваша дата рождения",
@@ -72,5 +72,12 @@
   "registrationErrorCatalogInvalid": "Выбранный город или интересы больше недоступны. Выберите ещё раз.",
   "registrationErrorAlreadyRegistered": "У этого номера уже есть аккаунт в Kezin. Войдите в него.",
   "registrationErrorRateLimited": "Слишком много попыток. Повторите в {time}.",
-  "registrationErrorRateLimitedNoTime": "Слишком много попыток. Повторите позже."
+  "registrationErrorRateLimitedNoTime": "Слишком много попыток. Повторите позже.",
+  "registrationPersonalDataLink": "Согласие на обработку персональных данных",
+  "registrationPersonalDataSummary": "Давая это согласие, вы разрешаете Kezin обрабатывать номер телефона, имя, дату рождения, город и интересы, чтобы создать и вести ваш аккаунт. Отозвать согласие можно, удалив аккаунт.",
+  "registrationMarketingLink": "Согласие на получение новостей и предложений",
+  "registrationMarketingSummary": "С этим согласием Kezin может присылать вам новости о приложении и предложения. Оно необязательно, не влияет на аккаунт и отзывается в любой момент.",
+  "registrationBlockedTitle": "Регистрация недоступна",
+  "registrationErrorRateLimitedOn": "Слишком много попыток. Повторите {date} в {time}.",
+  "registrationErrorSessionNotSaved": "Аккаунт создан. Войдите, чтобы продолжить."
 }

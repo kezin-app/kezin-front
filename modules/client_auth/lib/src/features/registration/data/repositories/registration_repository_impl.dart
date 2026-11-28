@@ -5,6 +5,7 @@ import 'package:client_auth/src/features/registration/data/datasources/registrat
 import 'package:client_auth/src/features/registration/data/mappers/registration_failure_mapper.dart';
 import 'package:client_auth/src/features/registration/domain/entities/legal_document_type.dart';
 import 'package:client_auth/src/features/registration/domain/entities/registration_submission.dart';
+import 'package:client_auth/src/features/registration/domain/failures/registration_session_not_saved_failure.dart';
 import 'package:client_auth/src/features/registration/domain/repositories/registration_repository.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
@@ -50,7 +51,9 @@ class RegistrationRepositoryImpl implements RegistrationRepository {
         ),
       );
       if (!await _saveTokens(response.tokens)) {
-        return Left(UnknownFailure(source: '$runtimeType.saveTokens'));
+        return Left(
+          RegistrationSessionNotSavedFailure(source: '$runtimeType.saveTokens'),
+        );
       }
       return Right(response.userId);
     } on Object catch (error) {
@@ -75,10 +78,16 @@ class RegistrationRepositoryImpl implements RegistrationRepository {
     }
   }
 
-  /// The session-list label only: platform and model, no identifier.
+  /// The session-list label only: platform and model, no identifier. A
+  /// failing device lookup never blocks the registration: the label is
+  /// then null.
   Future<api.UserRegistrationDevice> _device() async {
-    final info = await _deviceInfoService.getDeviceInfo();
-    final model = info.model.trim();
+    String model;
+    try {
+      model = (await _deviceInfoService.getDeviceInfo()).model.trim();
+    } on Object {
+      model = '';
+    }
     return api.UserRegistrationDevice(
       platform: switch (ClientHeadersProvider.clientPlatform) {
         'ios' => api.ClientPlatform.ios,

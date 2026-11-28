@@ -4,10 +4,11 @@ import 'package:client_auth/src/features/registration/domain/entities/register_u
 import 'package:client_auth/src/features/registration/domain/entities/registration_submission.dart';
 import 'package:client_auth/src/features/registration/domain/failures/consent_required_failure.dart';
 import 'package:client_auth/src/features/registration/domain/failures/display_name_failure.dart';
+import 'package:client_auth/src/features/registration/domain/failures/identity_already_registered_failure.dart';
 import 'package:client_auth/src/features/registration/domain/failures/registration_age_failure.dart';
+import 'package:client_auth/src/features/registration/domain/failures/registration_session_not_saved_failure.dart';
 import 'package:client_auth/src/features/registration/domain/failures/registration_token_invalid_failure.dart';
 import 'package:client_auth/src/features/registration/domain/rules/registration_age.dart';
-import 'package:client_auth/src/features/registration/domain/usecases/check_registration_age_use_case.dart';
 import 'package:client_auth/src/features/registration/domain/usecases/load_registration_data_use_case.dart';
 import 'package:client_auth/src/features/registration/domain/usecases/register_user_use_case.dart';
 import 'package:clock/clock.dart';
@@ -66,33 +67,6 @@ void main() {
         RegistrationAge.isAdultAt(leap, DateTime.utc(2026, 3, 1, 12)),
         isTrue,
       );
-    });
-  });
-
-  group('CheckRegistrationAgeUseCase (A14, D5)', () {
-    test('stops under 18 in Asia/Almaty', () async {
-      final result = await withClock(
-        Clock.fixed(_now),
-        () => CheckRegistrationAgeUseCase()(_almost18),
-      );
-
-      expect(
-        _failure(result),
-        isA<UnderMinimumAgeFailure>().having(
-          (f) => f.minimumAge,
-          'minimumAge',
-          18,
-        ),
-      );
-    });
-
-    test('continues at exactly 18 today', () async {
-      final result = await withClock(
-        Clock.fixed(_now),
-        () => CheckRegistrationAgeUseCase()(_exactly18),
-      );
-
-      expect(result, Right<Failure, DateTime>(_exactly18));
     });
   });
 
@@ -174,6 +148,19 @@ void main() {
       )('kk');
 
       expect(_failure(result), isA<InvalidResponseFailure>());
+    });
+
+    test('a throwing repository fails instead of hanging', () async {
+      when(
+        () => catalogs.categories(languageCode: 'kk'),
+      ).thenThrow(StateError('broken'));
+
+      final result = await LoadRegistrationDataUseCase(
+        legalDocuments,
+        catalogs,
+      )('kk');
+
+      expect(_failure(result), isA<UnknownFailure>());
     });
 
     test('fails without a city', () async {
@@ -267,12 +254,43 @@ void main() {
       );
     });
 
-    test('sends nothing under 18 in Asia/Almaty (A14)', () async {
-      final result = await register(params(dateOfBirth: _almost18));
+    test(
+      'sends a date under 18 as entered for the backend (A14, D5)',
+      () async {
+        await register(params(dateOfBirth: _almost18));
 
-      expect(_failure(result), isA<UnderMinimumAgeFailure>());
-      verifyNever(() => repository.register(any()));
-    });
+        expect(sent().dateOfBirth, _almost18);
+      },
+    );
+
+    final ending = <String, Failure>{
+      'UNDER_MINIMUM_AGE': const UnderMinimumAgeFailure(
+        minimumAge: 18,
+        source: 'x',
+      ),
+      'REGISTRATION_BLOCKED': RegistrationBlockedFailure(
+        retryAt: DateTime.utc(2026, 12, 27),
+        source: 'x',
+      ),
+      'IDENTITY_ALREADY_REGISTERED': const IdentityAlreadyRegisteredFailure(
+        source: 'x',
+      ),
+      'session not saved': const RegistrationSessionNotSavedFailure(
+        source: 'x',
+      ),
+    };
+    for (final MapEntry(key: name, value: failure) in ending.entries) {
+      test('$name clears the held token', () async {
+        when(
+          () => repository.register(any()),
+        ).thenAnswer((_) async => Left(failure));
+
+        final result = await register(params(dateOfBirth: _almost18));
+
+        expect(_failure(result), failure);
+        expect(tokenHolder.current, isNull);
+      });
+    }
 
     final names = <String, Matcher?>{
       '': isA<DisplayNameTooShortFailure>(),
@@ -364,4 +382,84 @@ void main() {
       );
     });
   });
+
+  group('analytics (BRQ-14 anonymous)', () {
+    late _MockAnalyticsProvider analytics;
+    late MockRegistrationRepository repository;
+    late RegistrationTokenHolder tokenHolder;
+
+    setUpAll(() {
+      registerFallbackValue(const AnalyticsEvent(name: 'fallback'));
+    });
+
+    setUp(() {
+      analytics = _MockAnalyticsProvider();
+      when(() => analytics.track(any())).thenAnswer((_) async {});
+      Analytics.initialize([analytics]);
+      repository = MockRegistrationRepository();
+      tokenHolder = InMemoryRegistrationTokenHolder()
+        ..hold(registrationToken(_now));
+    });
+
+    tearDown(() => Analytics.initialize([]));
+
+    final params = RegisterUserParams(
+      c1Granted: true,
+      c5Granted: true,
+      documents: currentDocuments,
+      dateOfBirth: _exactly18,
+      displayName: 'Aigerim',
+      interestIds: [volleyball.id],
+      cityId: almaty.id,
+    );
+
+    Future<AnalyticsEvent> tracked() async {
+      await withClock(
+        Clock.fixed(_now),
+        () => RegisterUserUseCase(repository, tokenHolder)(params),
+      );
+      await pumpEventQueue();
+      return verify(() => analytics.track(captureAny())).captured.single
+          as AnalyticsEvent;
+    }
+
+    test('success carries only c5_granted', () async {
+      when(
+        () => repository.register(any()),
+      ).thenAnswer((_) async => const Right('user-1'));
+
+      final event = await tracked();
+
+      expect(event.name, 'registration_register_user_usecase_success');
+      expect(event.properties, const {'c5_granted': true});
+    });
+
+    test('a failure carries no name, date of birth, token or id', () async {
+      when(() => repository.register(any())).thenAnswer(
+        (_) async =>
+            Left(registrationBackendFailure('DISPLAY_NAME_NOT_ALLOWED')),
+      );
+
+      final event = await tracked();
+
+      expect(event.name, 'registration_register_user_usecase_failure');
+      final values = '${event.properties}';
+      for (final secret in [
+        'Aigerim',
+        '2008',
+        'r' * 32,
+        volleyball.id,
+        almaty.id,
+        'user-1',
+      ]) {
+        expect(values, isNot(contains(secret)));
+      }
+      expect(
+        event.properties?[AnalyticsPropertyKeys.errorCode],
+        'DISPLAY_NAME_NOT_ALLOWED',
+      );
+    });
+  });
 }
+
+class _MockAnalyticsProvider extends Mock implements AnalyticsProvider {}

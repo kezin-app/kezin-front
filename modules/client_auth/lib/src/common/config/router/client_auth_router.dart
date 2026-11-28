@@ -5,11 +5,12 @@ import 'package:client_auth/src/features/auth/domain/entities/sms_code_request.d
 import 'package:client_auth/src/features/auth/presentation/screens/auth_code_screen.dart';
 import 'package:client_auth/src/features/auth/presentation/screens/auth_phone_screen.dart';
 import 'package:client_auth/src/features/auth/presentation/screens/auth_wrapper_screen.dart';
+import 'package:client_auth/src/features/registration/domain/failures/registration_age_failure.dart';
 import 'package:client_auth/src/features/registration/presentation/screens/registration_birth_date_screen.dart';
 import 'package:client_auth/src/features/registration/presentation/screens/registration_consents_screen.dart';
 import 'package:client_auth/src/features/registration/presentation/screens/registration_profile_screen.dart';
 import 'package:client_auth/src/features/registration/presentation/screens/registration_screen.dart';
-import 'package:client_auth/src/features/registration/presentation/screens/registration_under_age_screen.dart';
+import 'package:client_auth/src/features/registration/presentation/screens/registration_stop_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 part 'client_auth_router.gr.dart';
@@ -32,8 +33,8 @@ final List<AutoRoute> registrationRoutes = [
     path: ClientAuthNavigationPaths.registrationBirthDate,
   ),
   AutoRoute(
-    page: RegistrationUnderAgeRoute.page,
-    path: ClientAuthNavigationPaths.registrationUnderAge,
+    page: RegistrationStopRoute.page,
+    path: ClientAuthNavigationPaths.registrationStop,
   ),
   AutoRoute(
     page: RegistrationProfileRoute.page,

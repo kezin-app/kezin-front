@@ -71,6 +71,13 @@
   "registrationErrorDocumentsChanged": "Құжаттар жаңартылды. Тіркелуді жауып, қайта бастаңыз.",
   "registrationErrorCatalogInvalid": "Таңдалған қала немесе қызығушылықтар енді қолжетімсіз. Қайта таңдаңыз.",
   "registrationErrorAlreadyRegistered": "Бұл нөмірдің Kezin-де аккаунты бар. Соған кіріңіз.",
-  "registrationErrorRateLimited": "Тым көп әрекет. {time} кейін қайталаңыз.",
-  "registrationErrorRateLimitedNoTime": "Тым көп әрекет. Кейінірек қайталаңыз."
+  "registrationErrorRateLimited": "Тым көп әрекет. Сағат {time}-де қайталаңыз.",
+  "registrationErrorRateLimitedNoTime": "Тым көп әрекет. Кейінірек қайталаңыз.",
+  "registrationPersonalDataLink": "Дербес деректерді өңдеуге келісім",
+  "registrationPersonalDataSummary": "Осы келісімді бере отырып, сіз аккаунтыңызды ашу және жүргізу үшін Kezin-ге телефон нөміріңізді, атыңызды, туған күніңізді, қалаңызды және қызығушылықтарыңызды өңдеуге рұқсат бересіз. Аккаунтты жою арқылы келісімді қайтарып алуға болады.",
+  "registrationMarketingLink": "Жаңалықтар мен ұсыныстар алуға келісім",
+  "registrationMarketingSummary": "Осы келісіммен Kezin сізге қолданба жаңалықтары мен ұсыныстарын жібере алады. Ол міндетті емес, аккаунтқа әсер етпейді және кез келген уақытта қайтарып алынады.",
+  "registrationBlockedTitle": "Тіркелу қолжетімсіз",
+  "registrationErrorRateLimitedOn": "Тым көп әрекет. {date}, сағат {time}-де қайталаңыз.",
+  "registrationErrorSessionNotSaved": "Аккаунт ашылды. Жалғастыру үшін кіріңіз."
 }

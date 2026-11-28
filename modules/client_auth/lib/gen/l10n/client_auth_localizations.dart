@@ -541,6 +541,48 @@ abstract class ClientAuthLocalizations {
   /// In en, this message translates to:
   /// **'Too many attempts. Try again later.'**
   String get registrationErrorRateLimitedNoTime;
+
+  /// Opens the personal-data consent given with C1 (BRQ-01 S5.2, D4).
+  ///
+  /// In en, this message translates to:
+  /// **'Consent to the processing of personal data'**
+  String get registrationPersonalDataLink;
+
+  /// Summary of the personal-data consent shown in the document sheet (Story 101.3, D3).
+  ///
+  /// In en, this message translates to:
+  /// **'By giving this consent you allow Kezin to process your phone number, name, date of birth, city and interests to create and run your account. You can withdraw it by deleting your account.'**
+  String get registrationPersonalDataSummary;
+
+  /// Opens the marketing consent given with C5 (BRQ-01 R9, D4).
+  ///
+  /// In en, this message translates to:
+  /// **'Consent to receive news and offers'**
+  String get registrationMarketingLink;
+
+  /// Summary of the marketing consent shown in the document sheet (Story 101.3, D3).
+  ///
+  /// In en, this message translates to:
+  /// **'With this consent Kezin may send you news about the app and offers. It is optional, does not affect your account and can be withdrawn at any time.'**
+  String get registrationMarketingSummary;
+
+  /// Stop screen of REGISTRATION_BLOCKED (BRQ-01 A14, AC10).
+  ///
+  /// In en, this message translates to:
+  /// **'Registration is unavailable'**
+  String get registrationBlockedTitle;
+
+  /// RATE_LIMITED with a retry time on another day.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Try again on {date} at {time}.'**
+  String registrationErrorRateLimitedOn(String date, String time);
+
+  /// The account exists but its session could not be stored on the device.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has been created. Sign in to continue.'**
+  String get registrationErrorSessionNotSaved;
 }
 
 class _ClientAuthLocalizationsDelegate

@@ -2,9 +2,13 @@ part of 'registration_bloc.dart';
 
 @freezed
 sealed class RegistrationEvent with _$RegistrationEvent {
-  /// Load the documents and catalogs in [languageCode]; also the retry.
-  const factory RegistrationEvent.started({required String languageCode}) =
-      _Started;
+  /// Load the documents and catalogs in [languageCode]; also the retry and
+  /// the reload. [resetConsents] unticks C1 and C5 (new document
+  /// versions).
+  const factory RegistrationEvent.started({
+    required String languageCode,
+    @Default(false) bool resetConsents,
+  }) = _Started;
 
   /// The mandatory consent C1 was ticked or unticked.
   const factory RegistrationEvent.c1Changed({required bool granted}) =
@@ -16,10 +20,6 @@ sealed class RegistrationEvent with _$RegistrationEvent {
 
   const factory RegistrationEvent.dateOfBirthChanged(DateTime? dateOfBirth) =
       _DateOfBirthChanged;
-
-  /// Continue from the date of birth: the 18+ check.
-  const factory RegistrationEvent.dateOfBirthSubmitted() =
-      _DateOfBirthSubmitted;
 
   const factory RegistrationEvent.displayNameChanged(String displayName) =
       _DisplayNameChanged;

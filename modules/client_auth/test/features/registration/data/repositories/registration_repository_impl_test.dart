@@ -4,9 +4,11 @@ import 'package:client_auth/src/features/registration/data/repositories/registra
 import 'package:client_auth/src/features/registration/domain/entities/registration_submission.dart';
 import 'package:client_auth/src/features/registration/domain/failures/display_name_failure.dart';
 import 'package:client_auth/src/features/registration/domain/failures/registration_age_failure.dart';
+import 'package:client_auth/src/features/registration/domain/failures/registration_session_not_saved_failure.dart';
 import 'package:client_auth/src/features/registration/domain/failures/registration_token_invalid_failure.dart';
 import 'package:core/core.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -164,9 +166,68 @@ void main() {
 
     expect(
       result.fold((failure) => failure, (_) => null),
-      isA<UnknownFailure>(),
+      isA<RegistrationSessionNotSavedFailure>(),
     );
     expect(calls, ['refresh', 'clear']);
+  });
+
+  group('device', () {
+    setUp(() => debugDefaultTargetPlatformOverride = TargetPlatform.android);
+    tearDown(() => debugDefaultTargetPlatformOverride = null);
+
+    void model(String model) => when(deviceInfo.getDeviceInfo).thenAnswer(
+      (_) async => AppDeviceInfo(
+        deviceId: 'hardware-id',
+        os: 'android',
+        osVersion: '15',
+        model: model,
+        appInfo: _appInfo,
+      ),
+    );
+
+    Future<UserRegistrationDevice> sentDevice() async {
+      when(() => remote.register(any())).thenAnswer((_) async => _response);
+      final result = await repository.register(submission());
+      expect(result.isRight(), isTrue);
+      return (verify(() => remote.register(captureAny())).captured.single
+              as UserRegistrationRequest)
+          .device;
+    }
+
+    test('sends the exact platform value', () async {
+      model('Pixel 9');
+
+      final device = await sentDevice();
+
+      expect(device.toJson(), {
+        'platform': 'android',
+        'device_label': 'Pixel 9',
+      });
+    });
+
+    test('truncates a long model by characters to 128', () async {
+      // 130 emoji: each a surrogate pair, never split.
+      model('😀' * 130);
+
+      final label = (await sentDevice()).deviceLabel;
+
+      expect(label, '😀' * 128);
+    });
+
+    test('a blank model sends no label', () async {
+      model('   ');
+
+      expect((await sentDevice()).deviceLabel, isNull);
+    });
+
+    test('a failing device lookup still registers, without a label', () async {
+      when(deviceInfo.getDeviceInfo).thenThrow(Exception('no plugin'));
+
+      final device = await sentDevice();
+
+      expect(device.platform, ClientPlatform.android);
+      expect(device.deviceLabel, isNull);
+    });
   });
 
   final errors = <String, (int, Matcher)>{

@@ -5,26 +5,27 @@ import 'package:client_auth/src/features/registration/domain/entities/register_u
 import 'package:client_auth/src/features/registration/domain/entities/registration_submission.dart';
 import 'package:client_auth/src/features/registration/domain/failures/consent_required_failure.dart';
 import 'package:client_auth/src/features/registration/domain/failures/display_name_failure.dart';
+import 'package:client_auth/src/features/registration/domain/failures/identity_already_registered_failure.dart';
 import 'package:client_auth/src/features/registration/domain/failures/registration_age_failure.dart';
+import 'package:client_auth/src/features/registration/domain/failures/registration_session_not_saved_failure.dart';
 import 'package:client_auth/src/features/registration/domain/failures/registration_token_invalid_failure.dart';
 import 'package:client_auth/src/features/registration/domain/repositories/registration_repository.dart';
 import 'package:client_auth/src/features/registration/domain/rules/display_name_rule.dart';
-import 'package:client_auth/src/features/registration/domain/rules/registration_age.dart';
 import 'package:client_auth/src/features/registration/domain/rules/registration_documents.dart';
-import 'package:clock/clock.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared/shared.dart';
 
 /// Creates the account and signs in (BRQ-01 S5.2–S5.5, R9–R11, A13, A14,
-/// A16). Nothing is sent without C1 ([ConsentRequiredFailure]), under 18
-/// in Asia/Almaty ([UnderMinimumAgeFailure]), with a name outside 2–40
-/// characters after trimming ([DisplayNameFailure]) or without a held
-/// registration token ([RegistrationTokenInvalidFailure]). The consents
-/// carry the C1 documents and, with C5, the marketing consent (D4). The
-/// token is cleared once redeemed or refused as invalid (D6); the session
-/// tokens are stored by the repository.
+/// A16). Nothing is sent without C1 ([ConsentRequiredFailure]), with a
+/// name outside 2–40 characters after trimming ([DisplayNameFailure]) or
+/// without a held registration token ([RegistrationTokenInvalidFailure]).
+/// The date of birth is sent as entered, also under 18: the backend
+/// refuses it and flags the identity (A14, AC10, D5). The consents carry
+/// the C1 documents and, with C5, the marketing consent (D4). The token is
+/// cleared once redeemed or when the attempt ends ([endsRegistration],
+/// D6); the session tokens are stored by the repository.
 @lazySingleton
 class RegisterUserUseCase extends UseCase<String, RegisterUserParams> {
   RegisterUserUseCase(this._repository, this._registrationTokenHolder);
@@ -36,14 +37,6 @@ class RegisterUserUseCase extends UseCase<String, RegisterUserParams> {
   FutureEither<String> call(RegisterUserParams params) async {
     final source = '$runtimeType';
     if (!params.c1Granted) return Left(ConsentRequiredFailure(source: source));
-    if (!RegistrationAge.isAdultAt(params.dateOfBirth, clock.now())) {
-      return Left(
-        UnderMinimumAgeFailure(
-          minimumAge: RegistrationAge.minimum,
-          source: source,
-        ),
-      );
-    }
     final displayName = params.displayName.trim();
     final nameFailure = validateDisplayName(displayName, source: source);
     if (nameFailure != null) return Left(nameFailure);
@@ -71,9 +64,7 @@ class RegisterUserUseCase extends UseCase<String, RegisterUserParams> {
     );
     result.fold(
       (failure) {
-        if (failure is RegistrationTokenInvalidFailure) {
-          _registrationTokenHolder.clear();
-        }
+        if (endsRegistration(failure)) _registrationTokenHolder.clear();
         unawaited(Analytics.track(RegisterUserUseCaseEvent.failure(failure)));
       },
       (_) {
@@ -87,6 +78,18 @@ class RegisterUserUseCase extends UseCase<String, RegisterUserParams> {
     );
     return result;
   }
+
+  /// Whether [failure] ends this registration attempt, so the held token
+  /// can no longer be redeemed: the token is refused or used, the identity
+  /// has an account, or the backend refused the age (A14, AC10: it flags
+  /// the identity; a later attempt starts with a new sign-in).
+  static bool endsRegistration(Failure failure) => switch (failure) {
+    RegistrationTokenInvalidFailure() ||
+    IdentityAlreadyRegisteredFailure() ||
+    RegistrationSessionNotSavedFailure() ||
+    RegistrationAgeFailure() => true,
+    _ => false,
+  };
 
   /// The failure of a [trimmed] name outside 2–40 characters, or null.
   static DisplayNameFailure? validateDisplayName(

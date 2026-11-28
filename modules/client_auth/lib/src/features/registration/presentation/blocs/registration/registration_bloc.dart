@@ -1,7 +1,6 @@
 import 'package:client_auth/src/features/registration/domain/entities/register_user_params.dart';
 import 'package:client_auth/src/features/registration/domain/entities/registration_data.dart';
 import 'package:client_auth/src/features/registration/domain/failures/display_name_failure.dart';
-import 'package:client_auth/src/features/registration/domain/usecases/check_registration_age_use_case.dart';
 import 'package:client_auth/src/features/registration/domain/usecases/load_registration_data_use_case.dart';
 import 'package:client_auth/src/features/registration/domain/usecases/register_user_use_case.dart';
 import 'package:core/core.dart';
@@ -14,16 +13,15 @@ part 'registration_event.dart';
 part 'registration_state.dart';
 
 /// The registration flow (BRQ-01 S5): consents, date of birth, then name,
-/// interests and city. Each step's event calls one use case.
+/// interests and city. Loading and submitting each call one use case.
 @injectable
 class RegistrationBloc extends Bloc<RegistrationEvent, RegistrationState> {
-  RegistrationBloc(this._loadData, this._checkAge, this._registerUser)
+  RegistrationBloc(this._loadData, this._registerUser)
     : super(const RegistrationState()) {
     on<_Started>(_onStarted);
     on<_C1Changed>(_onC1Changed);
     on<_C5Changed>(_onC5Changed);
     on<_DateOfBirthChanged>(_onDateOfBirthChanged);
-    on<_DateOfBirthSubmitted>(_onDateOfBirthSubmitted);
     on<_DisplayNameChanged>(_onDisplayNameChanged);
     on<_InterestToggled>(_onInterestToggled);
     on<_CityChanged>(_onCityChanged);
@@ -31,16 +29,26 @@ class RegistrationBloc extends Bloc<RegistrationEvent, RegistrationState> {
   }
 
   final LoadRegistrationDataUseCase _loadData;
-  final CheckRegistrationAgeUseCase _checkAge;
   final RegisterUserUseCase _registerUser;
 
+  /// Loads in [_Started.languageCode]; a newer start (another language)
+  /// wins over a load still running.
   Future<void> _onStarted(
     _Started event,
     Emitter<RegistrationState> emit,
   ) async {
-    if (state.loadStatus.isLoading) return;
-    emit(state.copyWith(loadStatus: const StateStatus.loading()));
-    final result = await _loadData(event.languageCode);
+    final languageCode = event.languageCode;
+    emit(
+      state.copyWith(
+        languageCode: languageCode,
+        loadStatus: const StateStatus.loading(),
+        // New document versions need a new consent.
+        c1Granted: !event.resetConsents && state.c1Granted,
+        c5Granted: !event.resetConsents && state.c5Granted,
+      ),
+    );
+    final result = await _loadData(languageCode);
+    if (state.languageCode != languageCode) return;
     result.fold(
       (failure) => emit(state.copyWith(loadStatus: StateStatus.error(failure))),
       (data) => emit(
@@ -51,6 +59,11 @@ class RegistrationBloc extends Bloc<RegistrationEvent, RegistrationState> {
           cityId: data.cities.any((city) => city.id == state.cityId)
               ? state.cityId
               : data.defaultCityId,
+          // Interests no longer offered are dropped.
+          interestIds: {
+            for (final id in state.interestIds)
+              if (data.categories.any((category) => category.id == id)) id,
+          },
         ),
       ),
     );
@@ -65,26 +78,7 @@ class RegistrationBloc extends Bloc<RegistrationEvent, RegistrationState> {
   void _onDateOfBirthChanged(
     _DateOfBirthChanged event,
     Emitter<RegistrationState> emit,
-  ) => emit(
-    state.copyWith(
-      dateOfBirth: event.dateOfBirth,
-      ageStatus: const StateStatus.initial(),
-    ),
-  );
-
-  Future<void> _onDateOfBirthSubmitted(
-    _DateOfBirthSubmitted event,
-    Emitter<RegistrationState> emit,
-  ) async {
-    final dateOfBirth = state.dateOfBirth;
-    if (dateOfBirth == null || state.ageStatus.isLoading) return;
-    emit(state.copyWith(ageStatus: const StateStatus.loading()));
-    final result = await _checkAge(dateOfBirth);
-    result.fold(
-      (failure) => emit(state.copyWith(ageStatus: StateStatus.error(failure))),
-      (_) => emit(state.copyWith(ageStatus: const StateStatus.success())),
-    );
-  }
+  ) => emit(state.copyWith(dateOfBirth: event.dateOfBirth));
 
   void _onDisplayNameChanged(
     _DisplayNameChanged event,

@@ -3,6 +3,9 @@ part of 'registration_bloc.dart';
 @freezed
 sealed class RegistrationState with _$RegistrationState {
   const factory RegistrationState({
+    /// The language of the latest load.
+    String? languageCode,
+
     /// Loading of the documents and catalogs.
     @Default(StateStatus.initial()) StateStatus loadStatus,
 
@@ -15,9 +18,6 @@ sealed class RegistrationState with _$RegistrationState {
 
     /// A calendar date from the date field.
     DateTime? dateOfBirth,
-
-    /// The 18+ check of [dateOfBirth].
-    @Default(StateStatus.initial()) StateStatus ageStatus,
 
     /// As typed.
     @Default('') String displayName,

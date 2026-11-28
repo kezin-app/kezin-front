@@ -287,4 +287,31 @@ class ClientAuthLocalizationsEn extends ClientAuthLocalizations {
   @override
   String get registrationErrorRateLimitedNoTime =>
       'Too many attempts. Try again later.';
+
+  @override
+  String get registrationPersonalDataLink =>
+      'Consent to the processing of personal data';
+
+  @override
+  String get registrationPersonalDataSummary =>
+      'By giving this consent you allow Kezin to process your phone number, name, date of birth, city and interests to create and run your account. You can withdraw it by deleting your account.';
+
+  @override
+  String get registrationMarketingLink => 'Consent to receive news and offers';
+
+  @override
+  String get registrationMarketingSummary =>
+      'With this consent Kezin may send you news about the app and offers. It is optional, does not affect your account and can be withdrawn at any time.';
+
+  @override
+  String get registrationBlockedTitle => 'Registration is unavailable';
+
+  @override
+  String registrationErrorRateLimitedOn(String date, String time) {
+    return 'Too many attempts. Try again on $date at $time.';
+  }
+
+  @override
+  String get registrationErrorSessionNotSaved =>
+      'Your account has been created. Sign in to continue.';
 }

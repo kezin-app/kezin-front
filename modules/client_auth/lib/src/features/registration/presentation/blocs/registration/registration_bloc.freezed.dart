@@ -47,10 +47,11 @@ $RegistrationEventCopyWith(RegistrationEvent _, $Res Function(RegistrationEvent)
 
 
 class _Started implements RegistrationEvent {
-  const _Started({required this.languageCode});
+  const _Started({required this.languageCode, this.resetConsents = false});
   
 
  final  String languageCode;
+@JsonKey() final  bool resetConsents;
 
 /// Create a copy of RegistrationEvent
 /// with the given fields replaced by the non-null parameter values.
@@ -62,18 +63,18 @@ _$StartedCopyWith<_Started> get copyWith => __$StartedCopyWithImpl<_Started>(thi
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Started&&(identical(other.languageCode, languageCode) || other.languageCode == languageCode));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Started&&(identical(other.languageCode, languageCode) || other.languageCode == languageCode)&&(identical(other.resetConsents, resetConsents) || other.resetConsents == resetConsents));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,languageCode);
+    return Object.hash(runtimeType,languageCode,resetConsents);
 }
 
 @override
 String toString() {
-    return 'RegistrationEvent.started(languageCode: $languageCode)';
+    return 'RegistrationEvent.started(languageCode: $languageCode, resetConsents: $resetConsents)';
 }
 
 
@@ -84,7 +85,7 @@ abstract mixin class _$StartedCopyWith<$Res> implements $RegistrationEventCopyWi
   factory _$StartedCopyWith(_Started value, $Res Function(_Started) _then) = __$StartedCopyWithImpl;
 @useResult
 $Res call({
- String languageCode
+ String languageCode, bool resetConsents
 });
 
 
@@ -101,10 +102,11 @@ class __$StartedCopyWithImpl<$Res>
 
 /// Create a copy of RegistrationEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? languageCode = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? languageCode = null,Object? resetConsents = null,}) {
   return _then(_Started(
 languageCode: null == languageCode ? _self.languageCode : languageCode // ignore: cast_nullable_to_non_nullable
-as String,
+as String,resetConsents: null == resetConsents ? _self.resetConsents : resetConsents // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -314,38 +316,6 @@ as DateTime?,
 
 
 }
-
-/// @nodoc
-
-
-class _DateOfBirthSubmitted implements RegistrationEvent {
-  const _DateOfBirthSubmitted();
-  
-
-
-
-
-
-
-@override
-bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DateOfBirthSubmitted);
-}
-
-
-@override
-int get hashCode => runtimeType.hashCode;
-
-@override
-String toString() {
-    return 'RegistrationEvent.dateOfBirthSubmitted()';
-}
-
-
-}
-
-
-
 
 /// @nodoc
 
@@ -588,12 +558,12 @@ String toString() {
 /// @nodoc
 mixin _$RegistrationState {
 
-/// Loading of the documents and catalogs.
+/// The language of the latest load.
+ String? get languageCode;/// Loading of the documents and catalogs.
  StateStatus get loadStatus;/// Set once loaded.
  RegistrationData? get data;/// C1 and C5 start unticked (BRQ-01 R9).
  bool get c1Granted; bool get c5Granted;/// A calendar date from the date field.
- DateTime? get dateOfBirth;/// The 18+ check of [dateOfBirth].
- StateStatus get ageStatus;/// As typed.
+ DateTime? get dateOfBirth;/// As typed.
  String get displayName; Set<String> get interestIds;/// Preselected with the default city once loaded.
  String? get cityId;/// Creation of the account.
  StateStatus get submitStatus;
@@ -608,20 +578,20 @@ $RegistrationStateCopyWith<RegistrationState> get copyWith => _$RegistrationStat
 @override
 bool operator ==(Object other) {
   final _this = this as RegistrationState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RegistrationState&&(identical(other.loadStatus, _this.loadStatus) || other.loadStatus == _this.loadStatus)&&(identical(other.data, _this.data) || other.data == _this.data)&&(identical(other.c1Granted, _this.c1Granted) || other.c1Granted == _this.c1Granted)&&(identical(other.c5Granted, _this.c5Granted) || other.c5Granted == _this.c5Granted)&&(identical(other.dateOfBirth, _this.dateOfBirth) || other.dateOfBirth == _this.dateOfBirth)&&(identical(other.ageStatus, _this.ageStatus) || other.ageStatus == _this.ageStatus)&&(identical(other.displayName, _this.displayName) || other.displayName == _this.displayName)&&const DeepCollectionEquality().equals(other.interestIds, _this.interestIds)&&(identical(other.cityId, _this.cityId) || other.cityId == _this.cityId)&&(identical(other.submitStatus, _this.submitStatus) || other.submitStatus == _this.submitStatus));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RegistrationState&&(identical(other.languageCode, _this.languageCode) || other.languageCode == _this.languageCode)&&(identical(other.loadStatus, _this.loadStatus) || other.loadStatus == _this.loadStatus)&&(identical(other.data, _this.data) || other.data == _this.data)&&(identical(other.c1Granted, _this.c1Granted) || other.c1Granted == _this.c1Granted)&&(identical(other.c5Granted, _this.c5Granted) || other.c5Granted == _this.c5Granted)&&(identical(other.dateOfBirth, _this.dateOfBirth) || other.dateOfBirth == _this.dateOfBirth)&&(identical(other.displayName, _this.displayName) || other.displayName == _this.displayName)&&const DeepCollectionEquality().equals(other.interestIds, _this.interestIds)&&(identical(other.cityId, _this.cityId) || other.cityId == _this.cityId)&&(identical(other.submitStatus, _this.submitStatus) || other.submitStatus == _this.submitStatus));
 }
 
 
 @override
 int get hashCode {
   final _this = this as RegistrationState;
-  return Object.hash(runtimeType,_this.loadStatus,_this.data,_this.c1Granted,_this.c5Granted,_this.dateOfBirth,_this.ageStatus,_this.displayName,const DeepCollectionEquality().hash(_this.interestIds),_this.cityId,_this.submitStatus);
+  return Object.hash(runtimeType,_this.languageCode,_this.loadStatus,_this.data,_this.c1Granted,_this.c5Granted,_this.dateOfBirth,_this.displayName,const DeepCollectionEquality().hash(_this.interestIds),_this.cityId,_this.submitStatus);
 }
 
 @override
 String toString() {
   final _this = this as RegistrationState;
-  return 'RegistrationState(loadStatus: ${_this.loadStatus}, data: ${_this.data}, c1Granted: ${_this.c1Granted}, c5Granted: ${_this.c5Granted}, dateOfBirth: ${_this.dateOfBirth}, ageStatus: ${_this.ageStatus}, displayName: ${_this.displayName}, interestIds: ${_this.interestIds}, cityId: ${_this.cityId}, submitStatus: ${_this.submitStatus})';
+  return 'RegistrationState(languageCode: ${_this.languageCode}, loadStatus: ${_this.loadStatus}, data: ${_this.data}, c1Granted: ${_this.c1Granted}, c5Granted: ${_this.c5Granted}, dateOfBirth: ${_this.dateOfBirth}, displayName: ${_this.displayName}, interestIds: ${_this.interestIds}, cityId: ${_this.cityId}, submitStatus: ${_this.submitStatus})';
 }
 
 
@@ -632,11 +602,11 @@ abstract mixin class $RegistrationStateCopyWith<$Res>  {
   factory $RegistrationStateCopyWith(RegistrationState value, $Res Function(RegistrationState) _then) = _$RegistrationStateCopyWithImpl;
 @useResult
 $Res call({
- StateStatus loadStatus, RegistrationData? data, bool c1Granted, bool c5Granted, DateTime? dateOfBirth, StateStatus ageStatus, String displayName, Set<String> interestIds, String? cityId, StateStatus submitStatus
+ String? languageCode, StateStatus loadStatus, RegistrationData? data, bool c1Granted, bool c5Granted, DateTime? dateOfBirth, String displayName, Set<String> interestIds, String? cityId, StateStatus submitStatus
 });
 
 
-$StateStatusCopyWith<$Res> get loadStatus;$StateStatusCopyWith<$Res> get ageStatus;$StateStatusCopyWith<$Res> get submitStatus;
+$StateStatusCopyWith<$Res> get loadStatus;$StateStatusCopyWith<$Res> get submitStatus;
 
 }
 /// @nodoc
@@ -649,15 +619,15 @@ class _$RegistrationStateCopyWithImpl<$Res>
 
 /// Create a copy of RegistrationState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? loadStatus = null,Object? data = freezed,Object? c1Granted = null,Object? c5Granted = null,Object? dateOfBirth = freezed,Object? ageStatus = null,Object? displayName = null,Object? interestIds = null,Object? cityId = freezed,Object? submitStatus = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? languageCode = freezed,Object? loadStatus = null,Object? data = freezed,Object? c1Granted = null,Object? c5Granted = null,Object? dateOfBirth = freezed,Object? displayName = null,Object? interestIds = null,Object? cityId = freezed,Object? submitStatus = null,}) {
   return _then(RegistrationState(
-loadStatus: null == loadStatus ? _self.loadStatus : loadStatus // ignore: cast_nullable_to_non_nullable
+languageCode: freezed == languageCode ? _self.languageCode : languageCode // ignore: cast_nullable_to_non_nullable
+as String?,loadStatus: null == loadStatus ? _self.loadStatus : loadStatus // ignore: cast_nullable_to_non_nullable
 as StateStatus,data: freezed == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
 as RegistrationData?,c1Granted: null == c1Granted ? _self.c1Granted : c1Granted // ignore: cast_nullable_to_non_nullable
 as bool,c5Granted: null == c5Granted ? _self.c5Granted : c5Granted // ignore: cast_nullable_to_non_nullable
 as bool,dateOfBirth: freezed == dateOfBirth ? _self.dateOfBirth : dateOfBirth // ignore: cast_nullable_to_non_nullable
-as DateTime?,ageStatus: null == ageStatus ? _self.ageStatus : ageStatus // ignore: cast_nullable_to_non_nullable
-as StateStatus,displayName: null == displayName ? _self.displayName : displayName // ignore: cast_nullable_to_non_nullable
+as DateTime?,displayName: null == displayName ? _self.displayName : displayName // ignore: cast_nullable_to_non_nullable
 as String,interestIds: null == interestIds ? _self.interestIds : interestIds // ignore: cast_nullable_to_non_nullable
 as Set<String>,cityId: freezed == cityId ? _self.cityId : cityId // ignore: cast_nullable_to_non_nullable
 as String?,submitStatus: null == submitStatus ? _self.submitStatus : submitStatus // ignore: cast_nullable_to_non_nullable
@@ -677,15 +647,6 @@ $StateStatusCopyWith<$Res> get loadStatus {
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$StateStatusCopyWith<$Res> get ageStatus {
-  
-  return $StateStatusCopyWith<$Res>(_self.ageStatus, (value) {
-    return _then(_self.copyWith(ageStatus: value));
-  });
-}/// Create a copy of RegistrationState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
 $StateStatusCopyWith<$Res> get submitStatus {
   
   return $StateStatusCopyWith<$Res>(_self.submitStatus, (value) {
@@ -700,9 +661,11 @@ $StateStatusCopyWith<$Res> get submitStatus {
 
 
 class _RegistrationState implements RegistrationState {
-  const _RegistrationState({this.loadStatus = const StateStatus.initial(), this.data, this.c1Granted = false, this.c5Granted = false, this.dateOfBirth, this.ageStatus = const StateStatus.initial(), this.displayName = '',  Set<String> interestIds = const <String>{}, this.cityId, this.submitStatus = const StateStatus.initial()}): _interestIds = interestIds;
+  const _RegistrationState({this.languageCode, this.loadStatus = const StateStatus.initial(), this.data, this.c1Granted = false, this.c5Granted = false, this.dateOfBirth, this.displayName = '',  Set<String> interestIds = const <String>{}, this.cityId, this.submitStatus = const StateStatus.initial()}): _interestIds = interestIds;
   
 
+/// The language of the latest load.
+@override final  String? languageCode;
 /// Loading of the documents and catalogs.
 @override@JsonKey() final  StateStatus loadStatus;
 /// Set once loaded.
@@ -712,8 +675,6 @@ class _RegistrationState implements RegistrationState {
 @override@JsonKey() final  bool c5Granted;
 /// A calendar date from the date field.
 @override final  DateTime? dateOfBirth;
-/// The 18+ check of [dateOfBirth].
-@override@JsonKey() final  StateStatus ageStatus;
 /// As typed.
 @override@JsonKey() final  String displayName;
  final  Set<String> _interestIds;
@@ -738,18 +699,18 @@ _$RegistrationStateCopyWith<_RegistrationState> get copyWith => __$RegistrationS
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RegistrationState&&(identical(other.loadStatus, loadStatus) || other.loadStatus == loadStatus)&&(identical(other.data, data) || other.data == data)&&(identical(other.c1Granted, c1Granted) || other.c1Granted == c1Granted)&&(identical(other.c5Granted, c5Granted) || other.c5Granted == c5Granted)&&(identical(other.dateOfBirth, dateOfBirth) || other.dateOfBirth == dateOfBirth)&&(identical(other.ageStatus, ageStatus) || other.ageStatus == ageStatus)&&(identical(other.displayName, displayName) || other.displayName == displayName)&&const DeepCollectionEquality().equals(other.interestIds, _interestIds)&&(identical(other.cityId, cityId) || other.cityId == cityId)&&(identical(other.submitStatus, submitStatus) || other.submitStatus == submitStatus));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RegistrationState&&(identical(other.languageCode, languageCode) || other.languageCode == languageCode)&&(identical(other.loadStatus, loadStatus) || other.loadStatus == loadStatus)&&(identical(other.data, data) || other.data == data)&&(identical(other.c1Granted, c1Granted) || other.c1Granted == c1Granted)&&(identical(other.c5Granted, c5Granted) || other.c5Granted == c5Granted)&&(identical(other.dateOfBirth, dateOfBirth) || other.dateOfBirth == dateOfBirth)&&(identical(other.displayName, displayName) || other.displayName == displayName)&&const DeepCollectionEquality().equals(other.interestIds, _interestIds)&&(identical(other.cityId, cityId) || other.cityId == cityId)&&(identical(other.submitStatus, submitStatus) || other.submitStatus == submitStatus));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,loadStatus,data,c1Granted,c5Granted,dateOfBirth,ageStatus,displayName,const DeepCollectionEquality().hash(_interestIds),cityId,submitStatus);
+    return Object.hash(runtimeType,languageCode,loadStatus,data,c1Granted,c5Granted,dateOfBirth,displayName,const DeepCollectionEquality().hash(_interestIds),cityId,submitStatus);
 }
 
 @override
 String toString() {
-    return 'RegistrationState(loadStatus: $loadStatus, data: $data, c1Granted: $c1Granted, c5Granted: $c5Granted, dateOfBirth: $dateOfBirth, ageStatus: $ageStatus, displayName: $displayName, interestIds: $interestIds, cityId: $cityId, submitStatus: $submitStatus)';
+    return 'RegistrationState(languageCode: $languageCode, loadStatus: $loadStatus, data: $data, c1Granted: $c1Granted, c5Granted: $c5Granted, dateOfBirth: $dateOfBirth, displayName: $displayName, interestIds: $interestIds, cityId: $cityId, submitStatus: $submitStatus)';
 }
 
 
@@ -760,11 +721,11 @@ abstract mixin class _$RegistrationStateCopyWith<$Res> implements $RegistrationS
   factory _$RegistrationStateCopyWith(_RegistrationState value, $Res Function(_RegistrationState) _then) = __$RegistrationStateCopyWithImpl;
 @override @useResult
 $Res call({
- StateStatus loadStatus, RegistrationData? data, bool c1Granted, bool c5Granted, DateTime? dateOfBirth, StateStatus ageStatus, String displayName, Set<String> interestIds, String? cityId, StateStatus submitStatus
+ String? languageCode, StateStatus loadStatus, RegistrationData? data, bool c1Granted, bool c5Granted, DateTime? dateOfBirth, String displayName, Set<String> interestIds, String? cityId, StateStatus submitStatus
 });
 
 
-@override $StateStatusCopyWith<$Res> get loadStatus;@override $StateStatusCopyWith<$Res> get ageStatus;@override $StateStatusCopyWith<$Res> get submitStatus;
+@override $StateStatusCopyWith<$Res> get loadStatus;@override $StateStatusCopyWith<$Res> get submitStatus;
 
 }
 /// @nodoc
@@ -777,15 +738,15 @@ class __$RegistrationStateCopyWithImpl<$Res>
 
 /// Create a copy of RegistrationState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? loadStatus = null,Object? data = freezed,Object? c1Granted = null,Object? c5Granted = null,Object? dateOfBirth = freezed,Object? ageStatus = null,Object? displayName = null,Object? interestIds = null,Object? cityId = freezed,Object? submitStatus = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? languageCode = freezed,Object? loadStatus = null,Object? data = freezed,Object? c1Granted = null,Object? c5Granted = null,Object? dateOfBirth = freezed,Object? displayName = null,Object? interestIds = null,Object? cityId = freezed,Object? submitStatus = null,}) {
   return _then(_RegistrationState(
-loadStatus: null == loadStatus ? _self.loadStatus : loadStatus // ignore: cast_nullable_to_non_nullable
+languageCode: freezed == languageCode ? _self.languageCode : languageCode // ignore: cast_nullable_to_non_nullable
+as String?,loadStatus: null == loadStatus ? _self.loadStatus : loadStatus // ignore: cast_nullable_to_non_nullable
 as StateStatus,data: freezed == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
 as RegistrationData?,c1Granted: null == c1Granted ? _self.c1Granted : c1Granted // ignore: cast_nullable_to_non_nullable
 as bool,c5Granted: null == c5Granted ? _self.c5Granted : c5Granted // ignore: cast_nullable_to_non_nullable
 as bool,dateOfBirth: freezed == dateOfBirth ? _self.dateOfBirth : dateOfBirth // ignore: cast_nullable_to_non_nullable
-as DateTime?,ageStatus: null == ageStatus ? _self.ageStatus : ageStatus // ignore: cast_nullable_to_non_nullable
-as StateStatus,displayName: null == displayName ? _self.displayName : displayName // ignore: cast_nullable_to_non_nullable
+as DateTime?,displayName: null == displayName ? _self.displayName : displayName // ignore: cast_nullable_to_non_nullable
 as String,interestIds: null == interestIds ? _self._interestIds : interestIds // ignore: cast_nullable_to_non_nullable
 as Set<String>,cityId: freezed == cityId ? _self.cityId : cityId // ignore: cast_nullable_to_non_nullable
 as String?,submitStatus: null == submitStatus ? _self.submitStatus : submitStatus // ignore: cast_nullable_to_non_nullable
@@ -801,15 +762,6 @@ $StateStatusCopyWith<$Res> get loadStatus {
   
   return $StateStatusCopyWith<$Res>(_self.loadStatus, (value) {
     return _then(_self.copyWith(loadStatus: value));
-  });
-}/// Create a copy of RegistrationState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$StateStatusCopyWith<$Res> get ageStatus {
-  
-  return $StateStatusCopyWith<$Res>(_self.ageStatus, (value) {
-    return _then(_self.copyWith(ageStatus: value));
   });
 }/// Create a copy of RegistrationState
 /// with the given fields replaced by the non-null parameter values.

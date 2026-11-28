@@ -1,9 +1,12 @@
 import 'package:client_auth/src/features/registration/data/mappers/registration_failure_mapper.dart';
+import 'package:client_auth/src/features/registration/domain/entities/registration_submission.dart';
+import 'package:client_auth/src/features/registration/domain/failures/registration_session_not_saved_failure.dart';
+import 'package:client_auth/src/features/registration/domain/rules/registration_age.dart';
 import 'package:client_auth/src/features/registration/presentation/blocs/registration/registration_bloc.dart';
 import 'package:client_auth/src/features/registration/presentation/screens/registration_birth_date_screen.dart';
 import 'package:client_auth/src/features/registration/presentation/screens/registration_consents_screen.dart';
 import 'package:client_auth/src/features/registration/presentation/screens/registration_profile_screen.dart';
-import 'package:client_auth/src/features/registration/presentation/screens/registration_under_age_screen.dart';
+import 'package:client_auth/src/features/registration/presentation/screens/registration_stop_screen.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:design_system/design_system.dart';
@@ -16,6 +19,12 @@ import 'package:shared/shared.dart';
 
 import '../../../../../../design_system/test/support/package_assets.dart';
 import '../../../../support/registration_harness.dart';
+
+/// 17 years and 364 days old today in Asia/Almaty.
+DateTime _almost18() {
+  final today = RegistrationAge.almatyDate(DateTime.now());
+  return DateTime(today.year - 18, today.month, today.day + 1);
+}
 
 void main() {
   usePackageAssets();
@@ -119,6 +128,34 @@ void main() {
       );
     });
 
+    testWidgets('the consent documents open their sheets (D4)', (
+      tester,
+    ) async {
+      await harness.pump(tester);
+
+      await tester.tap(
+        find.widgetWithText(
+          KezinButton,
+          'Consent to the processing of personal data',
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Title personalDataConsent'), findsOneWidget);
+      expect(
+        find.textContaining('By giving this consent you allow Kezin'),
+        findsOneWidget,
+      );
+      Navigator.of(tester.element(find.text('Title personalDataConsent')))
+          .pop();
+      await tester.pumpAndSettle();
+
+      await tester.tap(
+        find.widgetWithText(KezinButton, 'Consent to receive news and offers'),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Title consentC5Marketing'), findsOneWidget);
+    });
+
     testWidgets('back closes the registration', (tester) async {
       await harness.pump(tester);
 
@@ -151,31 +188,21 @@ void main() {
   });
 
   group('date of birth (S5.3)', () {
-    testWidgets('under 18 stops with no request (A14, AC10)', (tester) async {
+    testWidgets('Continue waits for a date; a double tap opens one step', (
+      tester,
+    ) async {
       await harness.pump(tester);
       await tester.tap(c1);
       await tester.pump();
       await tester.tap(continueButton);
+      await tester.tap(continueButton, warnIfMissed: false);
       await tester.pumpAndSettle();
-      expect(enabled(tester, continueButton), isFalse);
 
-      final now = DateTime.now();
-      bloc(tester).add(
-        RegistrationEvent.dateOfBirthChanged(
-          DateTime(now.year - 17, now.month, now.day),
-        ),
+      expect(
+        find.byType(RegistrationBirthDateScreen, skipOffstage: false),
+        findsOneWidget,
       );
-      await tester.pumpAndSettle();
-      await tester.tap(continueButton);
-      await tester.pumpAndSettle();
-
-      expect(find.byType(RegistrationUnderAgeScreen), findsOneWidget);
-      expect(find.text('Kezin is for adults only'), findsOneWidget);
-      verifyNever(() => harness.repository.register(any()));
-
-      await tester.tap(find.text('Back to the app'));
-      await tester.pumpAndSettle();
-      expect(find.text('Shell'), findsOneWidget);
+      expect(enabled(tester, continueButton), isFalse);
     });
 
     testWidgets('an adult continues to the profile', (tester) async {
@@ -300,20 +327,9 @@ void main() {
     });
 
     final messages = <String, String>{
-      'UNDER_MINIMUM_AGE': 'You must be 18 or older to create an account.',
       'CONSENT_REQUIRED':
           'Accept the Terms of Service and the Privacy Policy to continue.',
-      'DOCUMENT_VERSION_NOT_CURRENT':
-          'The documents have been updated. Close the registration and '
-          'start it again.',
-      'CATALOG_ITEM_INVALID':
-          'The selected city or interests are no longer available. '
-          'Choose again.',
-      'IDENTITY_ALREADY_REGISTERED':
-          'This number already has a Kezin account. Sign in instead.',
       'RATE_LIMITED': 'Too many attempts. Try again later.',
-      'REGISTRATION_BLOCKED':
-          'Registration with this number is temporarily unavailable.',
       'SOMETHING_NEW': 'Something went wrong',
     };
     for (final MapEntry(key: code, value: message) in messages.entries) {
@@ -340,23 +356,58 @@ void main() {
       });
     }
 
-    testWidgets('a blocked registration shows its end date', (tester) async {
-      harness.answerRegister(
-        Left(
-          registrationBackendFailure(
-            'REGISTRATION_BLOCKED',
-            statusCode: 403,
-            retryAt: DateTime(2026, 12, 27, 10),
-          ).toRegistrationFailure(),
-        ),
-      );
+    /// Enters a valid name and creates the account answering [failure].
+    Future<void> submitWith(WidgetTester tester, Failure failure) async {
+      harness.answerRegister(Left(failure));
       await harness.pump(tester);
-      await toProfile(tester);
-
+      await toProfile(tester, dateOfBirth: _almost18());
       await tester.enterText(nameInput, 'Aigerim');
       await tester.tap(createButton);
       await settle(tester);
+    }
 
+    testWidgets('under 18 is sent; the refusal stops the flow (A14, AC10)', (
+      tester,
+    ) async {
+      await submitWith(
+        tester,
+        registrationBackendFailure(
+          'UNDER_MINIMUM_AGE',
+          statusCode: 403,
+        ).toRegistrationFailure(),
+      );
+      await tester.pumpAndSettle();
+
+      final sent =
+          verify(() => harness.repository.register(captureAny()))
+                  .captured
+                  .single
+              as RegistrationSubmission;
+      expect(sent.dateOfBirth, _almost18());
+      expect(find.byType(RegistrationStopScreen), findsOneWidget);
+      expect(find.text('Kezin is for adults only'), findsOneWidget);
+      expect(harness.tokenHolder.current, isNull);
+
+      await tester.tap(find.text('Back to the app'));
+      await tester.pumpAndSettle();
+      expect(find.text('Shell'), findsOneWidget);
+    });
+
+    testWidgets('a blocked identity stops with the end date (A14)', (
+      tester,
+    ) async {
+      await submitWith(
+        tester,
+        registrationBackendFailure(
+          'REGISTRATION_BLOCKED',
+          statusCode: 403,
+          retryAt: DateTime(2026, 12, 27, 10),
+        ).toRegistrationFailure(),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(RegistrationStopScreen), findsOneWidget);
+      expect(find.text('Registration is unavailable'), findsOneWidget);
       expect(
         find.text(
           'Registration with this number is unavailable until '
@@ -364,6 +415,95 @@ void main() {
         ),
         findsOneWidget,
       );
+      expect(harness.tokenHolder.current, isNull);
+    });
+
+    final toSignIn = <String, (Failure, String)>{
+      'IDENTITY_ALREADY_REGISTERED': (
+        registrationBackendFailure(
+          'IDENTITY_ALREADY_REGISTERED',
+          statusCode: 409,
+        ).toRegistrationFailure(),
+        'This number already has a Kezin account. Sign in instead.',
+      ),
+      'a session that was not saved': (
+        const RegistrationSessionNotSavedFailure(source: 'test'),
+        'Your account has been created. Sign in to continue.',
+      ),
+    };
+    for (final MapEntry(key: name, value: (failure, message))
+        in toSignIn.entries) {
+      testWidgets('$name clears the token and opens sign-in', (tester) async {
+        await submitWith(tester, failure);
+
+        expect(find.text(message), findsOneWidget);
+        expect(harness.openedContracts, [const SignInRouteContract()]);
+        expect(harness.tokenHolder.current, isNull);
+      });
+    }
+
+    testWidgets('new document versions reload and ask for consent again', (
+      tester,
+    ) async {
+      await submitWith(
+        tester,
+        registrationBackendFailure(
+          'DOCUMENT_VERSION_NOT_CURRENT',
+          statusCode: 409,
+        ).toRegistrationFailure(),
+      );
+      expect(
+        find.textContaining('The documents have been updated'),
+        findsOneWidget,
+      );
+      await tester.pumpAndSettle();
+
+      verify(
+        () => harness.legalDocuments.currentDocuments(languageCode: 'en'),
+      ).called(2);
+      expect(find.byType(RegistrationConsentsScreen), findsOneWidget);
+      expect(find.byType(RegistrationProfileScreen), findsNothing);
+      expect(
+        tester.widget<KezinCheckbox>(c1).selection,
+        KezinCheckboxSelection.unchecked,
+      );
+      expect(enabled(tester, continueButton), isFalse);
+    });
+
+    testWidgets('a changed catalog reloads and stays on the profile', (
+      tester,
+    ) async {
+      await submitWith(
+        tester,
+        registrationBackendFailure(
+          'CATALOG_ITEM_INVALID',
+        ).toRegistrationFailure(),
+      );
+      expect(
+        find.textContaining('no longer available'),
+        findsOneWidget,
+      );
+      await tester.pumpAndSettle();
+
+      verify(() => harness.catalogs.cities(languageCode: 'en')).called(2);
+      expect(find.byType(RegistrationProfileScreen), findsOneWidget);
+    });
+
+    testWidgets('a rate limit on another day shows the date and time', (
+      tester,
+    ) async {
+      final tomorrow = DateTime.now().add(const Duration(days: 1));
+      await submitWith(
+        tester,
+        registrationBackendFailure(
+          'RATE_LIMITED',
+          statusCode: 429,
+          retryAt: DateTime(tomorrow.year, tomorrow.month, tomorrow.day, 14, 5),
+        ).toRegistrationFailure(),
+      );
+
+      expect(find.textContaining('Try again on '), findsOneWidget);
+      expect(find.textContaining(' at 2:05 PM.'), findsOneWidget);
     });
   });
 }

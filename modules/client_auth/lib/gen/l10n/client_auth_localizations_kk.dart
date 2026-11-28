@@ -278,10 +278,38 @@ class ClientAuthLocalizationsKk extends ClientAuthLocalizations {
 
   @override
   String registrationErrorRateLimited(String time) {
-    return 'Тым көп әрекет. $time кейін қайталаңыз.';
+    return 'Тым көп әрекет. Сағат $time-де қайталаңыз.';
   }
 
   @override
   String get registrationErrorRateLimitedNoTime =>
       'Тым көп әрекет. Кейінірек қайталаңыз.';
+
+  @override
+  String get registrationPersonalDataLink =>
+      'Дербес деректерді өңдеуге келісім';
+
+  @override
+  String get registrationPersonalDataSummary =>
+      'Осы келісімді бере отырып, сіз аккаунтыңызды ашу және жүргізу үшін Kezin-ге телефон нөміріңізді, атыңызды, туған күніңізді, қалаңызды және қызығушылықтарыңызды өңдеуге рұқсат бересіз. Аккаунтты жою арқылы келісімді қайтарып алуға болады.';
+
+  @override
+  String get registrationMarketingLink =>
+      'Жаңалықтар мен ұсыныстар алуға келісім';
+
+  @override
+  String get registrationMarketingSummary =>
+      'Осы келісіммен Kezin сізге қолданба жаңалықтары мен ұсыныстарын жібере алады. Ол міндетті емес, аккаунтқа әсер етпейді және кез келген уақытта қайтарып алынады.';
+
+  @override
+  String get registrationBlockedTitle => 'Тіркелу қолжетімсіз';
+
+  @override
+  String registrationErrorRateLimitedOn(String date, String time) {
+    return 'Тым көп әрекет. $date, сағат $time-де қайталаңыз.';
+  }
+
+  @override
+  String get registrationErrorSessionNotSaved =>
+      'Аккаунт ашылды. Жалғастыру үшін кіріңіз.';
 }

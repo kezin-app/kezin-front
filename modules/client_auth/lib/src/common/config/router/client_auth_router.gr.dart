@@ -167,17 +167,48 @@ class RegistrationRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [RegistrationUnderAgeScreen]
-class RegistrationUnderAgeRoute extends PageRouteInfo<void> {
-  const RegistrationUnderAgeRoute({List<PageRouteInfo>? children})
-    : super(RegistrationUnderAgeRoute.name, initialChildren: children);
+/// [RegistrationStopScreen]
+class RegistrationStopRoute extends PageRouteInfo<RegistrationStopRouteArgs> {
+  RegistrationStopRoute({
+    required RegistrationAgeFailure failure,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         RegistrationStopRoute.name,
+         args: RegistrationStopRouteArgs(failure: failure, key: key),
+         initialChildren: children,
+       );
 
-  static const String name = 'RegistrationUnderAgeRoute';
+  static const String name = 'RegistrationStopRoute';
 
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      return const RegistrationUnderAgeScreen();
+      final args = data.argsAs<RegistrationStopRouteArgs>();
+      return RegistrationStopScreen(failure: args.failure, key: args.key);
     },
   );
+}
+
+class RegistrationStopRouteArgs {
+  const RegistrationStopRouteArgs({required this.failure, this.key});
+
+  final RegistrationAgeFailure failure;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'RegistrationStopRouteArgs{failure: $failure, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! RegistrationStopRouteArgs) return false;
+    return failure == other.failure && key == other.key;
+  }
+
+  @override
+  int get hashCode => failure.hashCode ^ key.hashCode;
 }

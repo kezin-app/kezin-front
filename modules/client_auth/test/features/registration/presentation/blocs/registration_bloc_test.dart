@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:client_auth/src/features/registration/domain/entities/register_user_params.dart';
+import 'package:client_auth/src/features/registration/domain/entities/registration_data.dart';
 import 'package:client_auth/src/features/registration/domain/failures/display_name_failure.dart';
 import 'package:client_auth/src/features/registration/domain/failures/registration_age_failure.dart';
-import 'package:client_auth/src/features/registration/domain/usecases/check_registration_age_use_case.dart';
 import 'package:client_auth/src/features/registration/domain/usecases/load_registration_data_use_case.dart';
 import 'package:client_auth/src/features/registration/domain/usecases/register_user_use_case.dart';
 import 'package:client_auth/src/features/registration/presentation/blocs/registration/registration_bloc.dart';
@@ -16,36 +16,26 @@ import '../../../../support/registration_harness.dart';
 
 class _MockLoad extends Mock implements LoadRegistrationDataUseCase {}
 
-class _MockCheckAge extends Mock implements CheckRegistrationAgeUseCase {}
-
 class _MockRegister extends Mock implements RegisterUserUseCase {}
 
 void main() {
-  setUpAll(() {
-    RegistrationHarness.setUpAll();
-    registerFallbackValue(DateTime(2000));
-  });
+  setUpAll(RegistrationHarness.setUpAll);
 
   late _MockLoad load;
-  late _MockCheckAge checkAge;
   late _MockRegister registerUser;
   late RegistrationBloc bloc;
   final dateOfBirth = DateTime(2000, 5, 17);
 
   setUp(() {
     load = _MockLoad();
-    checkAge = _MockCheckAge();
     registerUser = _MockRegister();
     when(() => load(any())).thenAnswer(
       (_) async => Right(registrationData(categories: [volleyball])),
     );
     when(
-      () => checkAge(any()),
-    ).thenAnswer((invocation) async => Right(dateOfBirth));
-    when(
       () => registerUser(any()),
     ).thenAnswer((_) async => const Right('user-1'));
-    bloc = RegistrationBloc(load, checkAge, registerUser);
+    bloc = RegistrationBloc(load, registerUser);
     addTearDown(bloc.close);
   });
 
@@ -82,30 +72,67 @@ void main() {
     expect(bloc.state.data, registrationData());
   });
 
-  test('the date step checks the age once per submit', () async {
-    bloc.add(RegistrationEvent.dateOfBirthChanged(dateOfBirth));
+  test('a reload in another language wins over the running one', () async {
+    final slow = Completer<Either<Failure, RegistrationData>>();
+    when(() => load('ru')).thenAnswer((_) => slow.future);
+    when(() => load('kk')).thenAnswer((_) async => Right(registrationData()));
+
+    bloc.add(const RegistrationEvent.started(languageCode: 'ru'));
     await pumpEventQueue();
-    bloc.add(const RegistrationEvent.dateOfBirthSubmitted());
+    bloc.add(const RegistrationEvent.started(languageCode: 'kk'));
+    await pumpEventQueue();
+    slow.complete(Right(registrationData(categories: [volleyball])));
     await pumpEventQueue();
 
-    verify(() => checkAge(dateOfBirth)).called(1);
-    expect(bloc.state.ageStatus, const StateStatus.success());
-
-    // A new date resets the check.
-    bloc.add(RegistrationEvent.dateOfBirthChanged(DateTime(2001)));
-    await pumpEventQueue();
-    expect(bloc.state.ageStatus, const StateStatus.initial());
+    expect(bloc.state.languageCode, 'kk');
+    expect(bloc.state.data, registrationData());
   });
 
-  test('an under-age date is an age error', () async {
-    const failure = UnderMinimumAgeFailure(minimumAge: 18, source: 'test');
-    when(() => checkAge(any())).thenAnswer((_) async => const Left(failure));
-    bloc.add(RegistrationEvent.dateOfBirthChanged(dateOfBirth));
-    await pumpEventQueue();
-    bloc.add(const RegistrationEvent.dateOfBirthSubmitted());
+  test('a reload for new documents unticks the consents', () async {
+    await started();
+    bloc
+      ..add(const RegistrationEvent.c1Changed(granted: true))
+      ..add(const RegistrationEvent.c5Changed(granted: true))
+      ..add(
+        const RegistrationEvent.started(
+          languageCode: 'ru',
+          resetConsents: true,
+        ),
+      );
     await pumpEventQueue();
 
-    expect(bloc.state.ageStatus, const StateStatus.error(failure));
+    expect(bloc.state.c1Granted, isFalse);
+    expect(bloc.state.c5Granted, isFalse);
+    expect(bloc.state.loadStatus, const StateStatus.success());
+  });
+
+  test('a reload drops interests no longer offered', () async {
+    await started();
+    bloc.add(
+      RegistrationEvent.interestToggled(id: volleyball.id, selected: true),
+    );
+    when(
+      () => load(any()),
+    ).thenAnswer((_) async => Right(registrationData()));
+    await started();
+
+    expect(bloc.state.interestIds, isEmpty);
+  });
+
+  test('a submit after the account is created sends nothing', () async {
+    await started();
+    bloc
+      ..add(const RegistrationEvent.c1Changed(granted: true))
+      ..add(RegistrationEvent.dateOfBirthChanged(dateOfBirth))
+      ..add(const RegistrationEvent.displayNameChanged('Aigerim'))
+      ..add(const RegistrationEvent.submitted());
+    await pumpEventQueue();
+    expect(bloc.state.submitStatus, const StateStatus.success());
+
+    bloc.add(const RegistrationEvent.submitted());
+    await pumpEventQueue();
+
+    verify(() => registerUser(any())).called(1);
   });
 
   test('submits what was entered, once', () async {
