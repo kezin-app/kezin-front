@@ -5,6 +5,7 @@ import 'package:client_profile/src/features/account_status/presentation/screens/
 import 'package:client_profile/src/features/profile/presentation/screens/profile_tab_shell_screen.dart';
 import 'package:client_profile/src/features/profile/presentation/screens/user_data_registration_screen.dart';
 import 'package:client_profile/src/features/profile/presentation/screens/user_profile_edit_screen.dart';
+import 'package:client_profile/src/features/public_profile/presentation/screens/public_profile_screen.dart';
 import 'package:client_profile/src/features/sessions/presentation/screens/sessions_screen.dart';
 import 'package:flutter/widgets.dart';
 import 'package:shared/shared.dart';
@@ -15,10 +16,20 @@ part 'client_profile_router.gr.dart';
 class ClientProfileRouter extends RootStackRouter {
   @override
   List<AutoRoute> get routes => [
+    ...clientProfilePublicRoutes,
     ...clientProfileRootRoutes,
     ...clientProfileFeatureRoutes,
   ];
 }
+
+/// Over the whole app, pushed by the `ProfileRouteContract` opener of the
+/// client app for a signed-in viewer (Story 102.2, D2).
+final List<AutoRoute> clientProfilePublicRoutes = [
+  AutoRoute(
+    page: PublicProfileRoute.page,
+    path: ClientProfileNavigationPaths.publicProfile,
+  ),
+];
 
 final List<AutoRoute> clientProfileRootRoutes = [
   AutoRoute(

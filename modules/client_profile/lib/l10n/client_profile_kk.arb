@@ -169,5 +169,14 @@
   "ownReliabilityAppealUpheld": "Шағым қанағаттандырылды",
   "ownReliabilityAppealRejected": "Шағым қабылданбады",
   "ownProfileValueUnavailable": "—",
-  "ownProfileEdit": "Өзгерту"
+  "ownProfileEdit": "Өзгерту",
+  "publicProfileRateLabel": "Өткізілген кездесулерге келу",
+  "publicProfileLoadingTitle": "Профиль жүктелуде",
+  "publicProfileLoadingDescription": "Бір сәт күте тұрыңыз.",
+  "publicProfileErrorTitle": "Профиль жүктелмеді",
+  "publicProfileUnavailableTitle": "Профиль қолжетімсіз",
+  "publicProfileUnavailableDescription": "Бұл профильді көре алмайсыз.",
+  "publicProfileDeletedTitle": "Жойылған пайдаланушы",
+  "publicProfileDeletedDescription": "Бұл аккаунт жойылған.",
+  "publicProfileBack": "Артқа"
 }

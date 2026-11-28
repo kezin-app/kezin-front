@@ -55,6 +55,9 @@ class _AppState extends State<App> {
     openPhoneVerification: _openPhoneVerification,
     accountDeletionRequest: _accountDeletionRequest,
     openAppeal: _showAppealSoon,
+    isSignedIn: () => _userBloc.state.user != null,
+    openPublicProfile: _openPublicProfile,
+    openProfileWall: _openProfileWall,
     savePendingIntent: (intent) async {
       final result = await sl<SavePendingIntentUseCase>()(intent);
       result.fold(
@@ -119,6 +122,18 @@ class _AppState extends State<App> {
     if (verified ?? false) await settledUser(_userBloc, refresh: true);
     return verified;
   }
+
+  /// A signed-in viewer sees the public profile. The wall a guest met before
+  /// signing in is dropped first, so Back leaves the profile for the screen
+  /// the guest came from (Story 102.2, D2).
+  void _openPublicProfile(String userId) {
+    _appRouter.removeWhere((route) => route.name == ProfileWallRoute.name);
+    unawaited(_appRouter.push(PublicProfileRoute(userId: userId)));
+  }
+
+  /// A guest meets the registration wall; no profile request is made.
+  void _openProfileWall(String userId) =>
+      unawaited(_appRouter.push(ProfileWallRoute(userId: userId)));
 
   /// The appeal flow arrives with Epic 111 (Story 111.6, D5): until then
   /// the Appeal button says so.

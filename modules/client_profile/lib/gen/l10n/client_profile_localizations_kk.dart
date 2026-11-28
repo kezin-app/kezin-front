@@ -329,4 +329,32 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
 
   @override
   String get ownProfileEdit => 'Өзгерту';
+
+  @override
+  String get publicProfileRateLabel => 'Өткізілген кездесулерге келу';
+
+  @override
+  String get publicProfileLoadingTitle => 'Профиль жүктелуде';
+
+  @override
+  String get publicProfileLoadingDescription => 'Бір сәт күте тұрыңыз.';
+
+  @override
+  String get publicProfileErrorTitle => 'Профиль жүктелмеді';
+
+  @override
+  String get publicProfileUnavailableTitle => 'Профиль қолжетімсіз';
+
+  @override
+  String get publicProfileUnavailableDescription =>
+      'Бұл профильді көре алмайсыз.';
+
+  @override
+  String get publicProfileDeletedTitle => 'Жойылған пайдаланушы';
+
+  @override
+  String get publicProfileDeletedDescription => 'Бұл аккаунт жойылған.';
+
+  @override
+  String get publicProfileBack => 'Артқа';
 }

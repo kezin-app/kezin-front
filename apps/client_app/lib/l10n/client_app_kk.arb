@@ -127,5 +127,10 @@
   "pendingActionFailed": "Әрекетті орындау мүмкін болмады. Қайталап көріңіз.",
   "@pendingActionFailed": {
     "description": "Snackbar shown when the confirmed action failed."
-  }
+  },
+  "otherProfileWallTitle": "Профильді ашу үшін тіркеліңіз",
+  "otherProfileWallDescription": "Адамдардың профильдерін тек Kezin қатысушылары көреді. Тіркелу бірнеше минутты алады.",
+  "otherProfileWallBenefitProfiles": "Ұйымдастырушылардың профильдері мен статистикасы",
+  "otherProfileWallBenefitJoin": "Кездесулерге жазылу және күту тізімі",
+  "otherProfileWallBenefitChats": "Кездесу чаттары мен еске салулар"
 }

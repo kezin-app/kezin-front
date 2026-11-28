@@ -40,7 +40,8 @@ enum KezinProfileUpload {
 /// `On Surface Variant`).
 ///
 /// In the own view the avatar ([onAvatarTap]) and the cover ([onCoverTap])
-/// open the photo actions (BRQ-02 R14). The cover itself reacts to pointers
+/// open the photo actions (BRQ-02 R14); in the other view the avatar opens
+/// the photo itself (BRQ-02 S9.6). The cover itself reacts to pointers
 /// only; keyboard and screen-reader users reach the same action through
 /// the cover-action button, so pass [coverActionLabel] with [onCoverTap].
 /// Each part is inert while its photo uploads; the cover upload progress
@@ -101,7 +102,8 @@ class KezinProfileHeader extends StatelessWidget {
   /// Opens the cover actions (own view): the cover and its button.
   final VoidCallback? onCoverTap;
 
-  /// Opens the avatar actions (own view).
+  /// Own view: opens the avatar actions. Other view: opens the photo full
+  /// screen (BRQ-02 S9.6, AC19); null keeps the avatar inert.
   final VoidCallback? onAvatarTap;
 
   /// For example «Редактировать» (own view).
@@ -185,7 +187,7 @@ class KezinProfileHeader extends StatelessWidget {
                       own: own,
                       uploading: upload == KezinProfileUpload.avatar,
                       progress: uploadProgress,
-                      onAvatarTap: own && upload != KezinProfileUpload.avatar
+                      onAvatarTap: upload != KezinProfileUpload.avatar
                           ? onAvatarTap
                           : null,
                       editLabel: own ? editLabel : null,
@@ -467,7 +469,9 @@ class _AvatarRow extends StatelessWidget {
             onPressed: onAvatarTap,
             shape: const CircleBorder(),
             padding: EdgeInsets.zero,
-            semanticHint: context.l10n.profileChangeAvatar,
+            semanticHint: own
+                ? context.l10n.profileChangeAvatar
+                : context.l10n.profileViewAvatar,
             child: ring,
           ),
         Expanded(

@@ -225,4 +225,22 @@ class ClientAppLocalizationsRu extends ClientAppLocalizations {
   @override
   String get pendingActionFailed =>
       'Не удалось выполнить действие. Попробуйте ещё раз.';
+
+  @override
+  String get otherProfileWallTitle =>
+      'Зарегистрируйтесь, чтобы открыть профиль';
+
+  @override
+  String get otherProfileWallDescription =>
+      'Профили людей видны только участникам Kezin. Регистрация займёт пару минут.';
+
+  @override
+  String get otherProfileWallBenefitProfiles =>
+      'Профили и статистика организаторов';
+
+  @override
+  String get otherProfileWallBenefitJoin => 'Запись на встречи и лист ожидания';
+
+  @override
+  String get otherProfileWallBenefitChats => 'Чаты встреч и напоминания';
 }

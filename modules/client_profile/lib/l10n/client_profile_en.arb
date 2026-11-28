@@ -253,5 +253,41 @@
   "ownProfileEdit": "Edit",
   "@ownProfileEdit": {
     "description": "Edit action of the own profile header; opens the profile editor."
+  },
+  "publicProfileRateLabel": "Attendance at hosted events",
+  "@publicProfileRateLabel": {
+    "description": "Label of the attendance-rate tile on someone else's profile (BRQ-02 S2.1). Gender-neutral."
+  },
+  "publicProfileLoadingTitle": "Loading the profile",
+  "@publicProfileLoadingTitle": {
+    "description": "Title of the loading state of someone else's profile."
+  },
+  "publicProfileLoadingDescription": "Just a moment.",
+  "@publicProfileLoadingDescription": {
+    "description": "Description of the loading state of someone else's profile."
+  },
+  "publicProfileErrorTitle": "Could not load the profile",
+  "@publicProfileErrorTitle": {
+    "description": "Title of the error state of someone else's profile."
+  },
+  "publicProfileUnavailableTitle": "Profile not available",
+  "@publicProfileUnavailableTitle": {
+    "description": "Title when the owner blocked the viewer (BRQ-02 A1, AC2)."
+  },
+  "publicProfileUnavailableDescription": "You cannot view this profile.",
+  "@publicProfileUnavailableDescription": {
+    "description": "Description when the owner blocked the viewer (BRQ-02 A1, AC2)."
+  },
+  "publicProfileDeletedTitle": "Deleted user",
+  "@publicProfileDeletedTitle": {
+    "description": "Title for a deleted or deletion-pending account (BRQ-02 A2)."
+  },
+  "publicProfileDeletedDescription": "This account has been deleted.",
+  "@publicProfileDeletedDescription": {
+    "description": "Description for a deleted or deletion-pending account (BRQ-02 A2)."
+  },
+  "publicProfileBack": "Back",
+  "@publicProfileBack": {
+    "description": "Action of the unavailable and deleted states of someone else's profile: leave the screen."
   }
 }

@@ -3,6 +3,9 @@ abstract final class ClientProfileNavigationPaths {
   static const String restricted = 'restricted';
   static const String deletion = 'deletion';
   static const String profile = 'profile';
+
+  /// A root path: the route sits over the whole app (Story 102.2, D2).
+  static const String publicProfile = '/user-profile';
   static const String profileEdit = 'edit';
   static const String sessions = 'devices';
 }

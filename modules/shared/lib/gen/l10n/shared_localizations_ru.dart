@@ -179,4 +179,7 @@ class SharedLocalizationsRu extends SharedLocalizations {
   @override
   String get adminNotAvailableDescription =>
       'Ваша роль не позволяет открыть этот экран или выполнить это действие. Если нужен доступ, обратитесь к суперадминистратору.';
+
+  @override
+  String get profileViewAvatar => 'Открыть фото профиля';
 }

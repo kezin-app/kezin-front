@@ -151,6 +151,55 @@ class ProfileTabShellRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [PublicProfileScreen]
+class PublicProfileRoute extends PageRouteInfo<PublicProfileRouteArgs> {
+  PublicProfileRoute({
+    required String userId,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         PublicProfileRoute.name,
+         args: PublicProfileRouteArgs(userId: userId, key: key),
+         initialChildren: children,
+       );
+
+  static const String name = 'PublicProfileRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<PublicProfileRouteArgs>();
+      return WrappedRoute(
+        child: PublicProfileScreen(userId: args.userId, key: args.key),
+      );
+    },
+  );
+}
+
+class PublicProfileRouteArgs {
+  const PublicProfileRouteArgs({required this.userId, this.key});
+
+  final String userId;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'PublicProfileRouteArgs{userId: $userId, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! PublicProfileRouteArgs) return false;
+    return userId == other.userId && key == other.key;
+  }
+
+  @override
+  int get hashCode => userId.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [SessionsScreen]
 class SessionsRoute extends PageRouteInfo<void> {
   const SessionsRoute({List<PageRouteInfo>? children})

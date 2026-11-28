@@ -180,4 +180,7 @@ class SharedLocalizationsKk extends SharedLocalizations {
   @override
   String get adminNotAvailableDescription =>
       'Рөліңіз бұл экранды ашуға немесе бұл әрекетті орындауға мүмкіндік бермейді. Қолжетімділік қажет болса, суперәкімшіге хабарласыңыз.';
+
+  @override
+  String get profileViewAvatar => 'Профиль фотосын ашу';
 }
