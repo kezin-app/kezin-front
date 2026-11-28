@@ -91,5 +91,82 @@
   "userDeletionBackToApp": "Қолданбаға оралу",
   "userDeletionSignOut": "Шығу",
   "userDeletedTitle": "Аккаунтыңыз жойылды",
-  "userDeletedMessage": "Бұл аккаунт біржола жойылды. Жалғастыру үшін басқа аккаунтпен кіріңіз."
+  "userDeletedMessage": "Бұл аккаунт біржола жойылды. Жалғастыру үшін басқа аккаунтпен кіріңіз.",
+  "ownProfileEventsCreated": "Құрылған кездесулер",
+  "ownProfileEventsAttended": "Қатысқан кездесулер",
+  "ownProfileRateLabel": "Кездесулеріңізге келу",
+  "ownProfileRateNote": "Қатысу белгіленген 3 кездесуден кейін көрсетіледі",
+  "ownProfileCancellationsLabel": "90 күндегі бас тартулар",
+  "ownProfileForceMajeureNote": "Форс-мажор: {count}",
+  "@ownProfileForceMajeureNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ownProfilePercent": "{value} %",
+  "@ownProfilePercent": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "ownProfileMeta": "{city} · {months}",
+  "@ownProfileMeta": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "ownProfileMonthsOnPlatform": "{count, plural, =0{Kezin-де бір айдан аз} one{Kezin-де {count} ай} other{Kezin-де {count} ай}}",
+  "@ownProfileMonthsOnPlatform": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ownProfileCommercial": "Коммерциялық",
+  "ownProfileInterestsTitle": "Қызығушылықтар",
+  "ownProfileLanguagesTitle": "Тілдер",
+  "ownProfileLanguageRu": "Орысша",
+  "ownProfileLanguageKk": "Қазақша",
+  "ownProfileLanguageEn": "Ағылшынша",
+  "ownProfileLanguageOther": "Басқа",
+  "ownProfileLoadingTitle": "Профиліңіз жүктелуде",
+  "ownProfileLoadingDescription": "Бір сәт күте тұрыңыз.",
+  "ownProfileErrorTitle": "Профиль жүктелмеді",
+  "ownProfileOfflineTitle": "Байланыс жоқ",
+  "ownProfileOfflineDescription": "Интернетке қосылып, қайталап көріңіз.",
+  "ownProfileRetry": "Қайталау",
+  "ownReliabilityTitle": "Сенімділігіңіз",
+  "ownReliabilityPending": "5 растаудан кейін көрсетіледі. Тек сізге көрінеді.",
+  "ownReliabilityBasedOn": "{count, plural, one{{count} расталған кездесу негізінде} other{{count} расталған кездесу негізінде}}. Тек сізге көрінеді.",
+  "@ownReliabilityBasedOn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ownReliabilityRestrictedSince": "Шектеу {date} бастап күшінде",
+  "@ownReliabilityRestrictedSince": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMMd"
+      }
+    }
+  },
+  "ownReliabilityAppeal": "Шағымдану",
+  "ownReliabilityAppealUnderReview": "Шағымыңыз қаралуда",
+  "ownReliabilityAppealUpheld": "Шағым қанағаттандырылды",
+  "ownReliabilityAppealRejected": "Шағым қабылданбады",
+  "ownProfileValueUnavailable": "—"
 }

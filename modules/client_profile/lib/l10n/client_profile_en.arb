@@ -91,5 +91,163 @@
   "userDeletionBackToApp": "Back to the app",
   "userDeletionSignOut": "Sign out",
   "userDeletedTitle": "Your account has been deleted",
-  "userDeletedMessage": "This account has been permanently deleted. Sign in with another account to continue."
+  "userDeletedMessage": "This account has been permanently deleted. Sign in with another account to continue.",
+  "ownProfileEventsCreated": "Events created",
+  "@ownProfileEventsCreated": {
+    "description": "Stat tile label of the own profile: events the person created (BRQ-02 S1.1). Gender-neutral."
+  },
+  "ownProfileEventsAttended": "Events attended",
+  "@ownProfileEventsAttended": {
+    "description": "Stat tile label of the own profile: events the person attended (BRQ-02 R15)."
+  },
+  "ownProfileRateLabel": "Attendance at your events",
+  "@ownProfileRateLabel": {
+    "description": "Label of the attendance-rate tile of the organizer reputation (BRQ-02 S2.1)."
+  },
+  "ownProfileRateNote": "Shown after 3 events with attendance",
+  "@ownProfileRateNote": {
+    "description": "Note under the dash of the attendance-rate tile before 3 recorded events (BRQ-02 R3, AC3)."
+  },
+  "ownProfileCancellationsLabel": "Cancellations in 90 days",
+  "@ownProfileCancellationsLabel": {
+    "description": "Label of the cancellations tile: cancellations in the last 90 days (BRQ-02 S2.1)."
+  },
+  "ownProfileForceMajeureNote": "Force majeure: {count}",
+  "@ownProfileForceMajeureNote": {
+    "description": "Note of the cancellations tile: force majeure cancellations, shown separately (BRQ-02 S2.1).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ownProfilePercent": "{value} %",
+  "@ownProfilePercent": {
+    "description": "A whole percent, with a space before the sign.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "ownProfileMeta": "{city} · {months}",
+  "@ownProfileMeta": {
+    "description": "City and time on the platform under the name in the own profile header.",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "ownProfileMonthsOnPlatform": "{count, plural, =0{Less than a month on Kezin} one{{count} month on Kezin} other{{count} months on Kezin}}",
+  "@ownProfileMonthsOnPlatform": {
+    "description": "Time on the platform in months (BRQ-02 S1.1).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ownProfileCommercial": "Commercial",
+  "@ownProfileCommercial": {
+    "description": "Status label next to the name of a Commercial profile (BRQ-02 R9)."
+  },
+  "ownProfileInterestsTitle": "Interests",
+  "@ownProfileInterestsTitle": {
+    "description": "Section title of the interests of the own profile."
+  },
+  "ownProfileLanguagesTitle": "Languages",
+  "@ownProfileLanguagesTitle": {
+    "description": "Section title of the spoken languages of the own profile."
+  },
+  "ownProfileLanguageRu": "Russian",
+  "@ownProfileLanguageRu": {
+    "description": "Name of the Russian language."
+  },
+  "ownProfileLanguageKk": "Kazakh",
+  "@ownProfileLanguageKk": {
+    "description": "Name of the Kazakh language."
+  },
+  "ownProfileLanguageEn": "English",
+  "@ownProfileLanguageEn": {
+    "description": "Name of the English language."
+  },
+  "ownProfileLanguageOther": "Other",
+  "@ownProfileLanguageOther": {
+    "description": "Name of a spoken language that is none of Russian, Kazakh, English."
+  },
+  "ownProfileLoadingTitle": "Loading your profile",
+  "@ownProfileLoadingTitle": {
+    "description": "Title of the loading state of the own profile."
+  },
+  "ownProfileLoadingDescription": "Just a moment.",
+  "@ownProfileLoadingDescription": {
+    "description": "Description of the loading state of the own profile."
+  },
+  "ownProfileErrorTitle": "Could not load your profile",
+  "@ownProfileErrorTitle": {
+    "description": "Title of the error state of the own profile."
+  },
+  "ownProfileOfflineTitle": "No connection",
+  "@ownProfileOfflineTitle": {
+    "description": "Title of the offline state of the own profile."
+  },
+  "ownProfileOfflineDescription": "Connect to the internet and try again.",
+  "@ownProfileOfflineDescription": {
+    "description": "Description of the offline state of the own profile."
+  },
+  "ownProfileRetry": "Try again",
+  "@ownProfileRetry": {
+    "description": "Retry action of the error and offline states of the own profile."
+  },
+  "ownReliabilityTitle": "Your reliability",
+  "@ownReliabilityTitle": {
+    "description": "Title of the private reliability card, shown only on the own profile (BRQ-02 S3)."
+  },
+  "ownReliabilityPending": "Shown after 5 confirmations. Only you see this.",
+  "@ownReliabilityPending": {
+    "description": "Note of the reliability card while there is no value yet (BRQ-02 R4): it appears after 5 confirmations."
+  },
+  "ownReliabilityBasedOn": "{count, plural, one{Based on {count} confirmed event} other{Based on {count} confirmed events}}. Only you see this.",
+  "@ownReliabilityBasedOn": {
+    "description": "Description of the reliability card: how many confirmed events it is based on, and that only the owner sees it.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ownReliabilityRestrictedSince": "Restriction since {date}",
+  "@ownReliabilityRestrictedSince": {
+    "description": "Line of the restricted reliability card: when the restriction started (BRQ-02 S3.3).",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMMd"
+      }
+    }
+  },
+  "ownReliabilityAppeal": "Appeal",
+  "@ownReliabilityAppeal": {
+    "description": "Action of the restricted reliability card: appeal the restriction (BRQ-02 S3.4)."
+  },
+  "ownReliabilityAppealUnderReview": "Your appeal is under review",
+  "@ownReliabilityAppealUnderReview": {
+    "description": "Status line of the restricted reliability card: the appeal is being reviewed."
+  },
+  "ownReliabilityAppealUpheld": "Appeal upheld",
+  "@ownReliabilityAppealUpheld": {
+    "description": "Status line of the restricted reliability card: the appeal was upheld."
+  },
+  "ownReliabilityAppealRejected": "Appeal rejected",
+  "@ownReliabilityAppealRejected": {
+    "description": "Status line of the restricted reliability card: the appeal was rejected."
+  },
+  "ownProfileValueUnavailable": "—",
+  "@ownProfileValueUnavailable": {
+    "description": "Value shown instead of a number that does not exist yet: a dash, the same in every language."
+  }
 }

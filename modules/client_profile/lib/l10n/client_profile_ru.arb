@@ -91,5 +91,82 @@
   "userDeletionBackToApp": "Вернуться в приложение",
   "userDeletionSignOut": "Выйти",
   "userDeletedTitle": "Ваш аккаунт удалён",
-  "userDeletedMessage": "Этот аккаунт был окончательно удалён. Чтобы продолжить, войдите в другой аккаунт."
+  "userDeletedMessage": "Этот аккаунт был окончательно удалён. Чтобы продолжить, войдите в другой аккаунт.",
+  "ownProfileEventsCreated": "Создано встреч",
+  "ownProfileEventsAttended": "Посещено встреч",
+  "ownProfileRateLabel": "Явка на ваших встречах",
+  "ownProfileRateNote": "Появится после 3 встреч с отметкой о посещении",
+  "ownProfileCancellationsLabel": "Отмен за 90 дней",
+  "ownProfileForceMajeureNote": "Форс-мажор: {count}",
+  "@ownProfileForceMajeureNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ownProfilePercent": "{value} %",
+  "@ownProfilePercent": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "ownProfileMeta": "{city} · {months}",
+  "@ownProfileMeta": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "ownProfileMonthsOnPlatform": "{count, plural, =0{Меньше месяца на Kezin} one{{count} месяц на Kezin} few{{count} месяца на Kezin} many{{count} месяцев на Kezin} other{{count} месяца на Kezin}}",
+  "@ownProfileMonthsOnPlatform": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ownProfileCommercial": "Коммерческий",
+  "ownProfileInterestsTitle": "Интересы",
+  "ownProfileLanguagesTitle": "Языки",
+  "ownProfileLanguageRu": "Русский",
+  "ownProfileLanguageKk": "Казахский",
+  "ownProfileLanguageEn": "Английский",
+  "ownProfileLanguageOther": "Другой",
+  "ownProfileLoadingTitle": "Загружаем ваш профиль",
+  "ownProfileLoadingDescription": "Это займёт немного времени.",
+  "ownProfileErrorTitle": "Не удалось загрузить профиль",
+  "ownProfileOfflineTitle": "Нет подключения",
+  "ownProfileOfflineDescription": "Подключитесь к интернету и повторите попытку.",
+  "ownProfileRetry": "Повторить",
+  "ownReliabilityTitle": "Ваша надёжность",
+  "ownReliabilityPending": "Появится после 5 подтверждений. Видно только вам.",
+  "ownReliabilityBasedOn": "{count, plural, one{На основе {count} подтверждённой встречи} few{На основе {count} подтверждённых встреч} many{На основе {count} подтверждённых встреч} other{На основе {count} подтверждённой встречи}}. Видно только вам.",
+  "@ownReliabilityBasedOn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ownReliabilityRestrictedSince": "Ограничение действует с {date}",
+  "@ownReliabilityRestrictedSince": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMMd"
+      }
+    }
+  },
+  "ownReliabilityAppeal": "Оспорить",
+  "ownReliabilityAppealUnderReview": "Ваша апелляция на рассмотрении",
+  "ownReliabilityAppealUpheld": "Апелляция удовлетворена",
+  "ownReliabilityAppealRejected": "Апелляция отклонена",
+  "ownProfileValueUnavailable": "—"
 }
