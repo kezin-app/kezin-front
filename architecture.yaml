@@ -15,6 +15,7 @@ groups:
 
   features:
     - admin_auth
+    - admin_moderation
     - admin_users
     - client_auth
     - client_preferences
@@ -55,6 +56,15 @@ modules:
 
   admin_users:
     path: modules/admin_users
+    allow:
+      groups:
+        - core
+        - ui
+        - shared
+        - admin_api
+
+  admin_moderation:
+    path: modules/admin_moderation
     allow:
       groups:
         - core

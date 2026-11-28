@@ -83,6 +83,7 @@ jobs:
             apps/admin_app \
             modules/admin_api \
             modules/admin_auth \
+            modules/admin_moderation \
             modules/admin_users \
             modules/core \
             modules/design_system \
@@ -114,6 +115,7 @@ jobs:
             apps/admin_app
             modules/admin_api
             modules/admin_auth
+            modules/admin_moderation
             modules/admin_users
             modules/core
             modules/design_system
@@ -149,6 +151,7 @@ jobs:
             --root apps/admin_app \
             --root modules/admin_api \
             --root modules/admin_auth \
+            --root modules/admin_moderation \
             --root modules/admin_users \
             --root modules/core \
             --root modules/design_system \
@@ -182,6 +185,7 @@ jobs:
             apps/admin_app
             modules/admin_api
             modules/admin_auth
+            modules/admin_moderation
             modules/admin_users
             modules/core
             modules/design_system
