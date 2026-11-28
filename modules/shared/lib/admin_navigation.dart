@@ -3,5 +3,10 @@
 library;
 
 export 'src/navigation/admin/admin_current_staff.dart';
+export 'src/navigation/admin/admin_forbidden_x.dart';
+export 'src/navigation/admin/admin_route_contract.dart';
+export 'src/navigation/admin/admin_route_registry.dart';
+export 'src/navigation/admin/admin_section.dart';
+export 'src/navigation/admin/admin_section_badges.dart';
 export 'src/navigation/admin/admin_staff_role.dart';
 export 'src/navigation/admin/admin_staff_session_contract.dart';

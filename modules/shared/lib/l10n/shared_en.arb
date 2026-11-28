@@ -193,5 +193,13 @@
   "messageActions": "Message actions",
   "@messageActions": {
     "description": "Accessible long-press action of Product/Shared/MessageBubble: opens report and block (BRQ-09 S2, S3)."
+  },
+  "adminNotAvailableTitle": "Not available for your role",
+  "adminNotAvailableDescription": "Your role cannot open this screen or this action. Ask a super admin if you need access.",
+  "@adminNotAvailableTitle": {
+    "description": "Title of the state a Web Admin screen shows when the staff role cannot open it or the server answers 403 (BRQ-13 R11)."
+  },
+  "@adminNotAvailableDescription": {
+    "description": "Description under the not-available title of the Web Admin."
   }
 }

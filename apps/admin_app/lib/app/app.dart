@@ -10,6 +10,7 @@ import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/admin_navigation.dart';
 import 'package:shared/shared.dart';
 import 'package:talker_flutter/talker_flutter.dart';
 
@@ -28,6 +29,10 @@ class _AppState extends State<App> {
   // the desktop gate builds the content. A `401` from `/v1/admin` is
   // handled by the admin Dio and this bloc (refresh, or the session ends).
   late final StaffSessionBloc _sessionBloc = sl<StaffSessionBloc>();
+  // What modules use to open each other's screens and to show a count on
+  // their sidebar section; modules register theirs when they are built.
+  final AdminRouteRegistry _routeRegistry = AdminRouteRegistry();
+  final AdminSectionBadges _sectionBadges = AdminSectionBadges();
 
   @override
   void dispose() {
@@ -35,6 +40,7 @@ class _AppState extends State<App> {
     unawaited(_navigationBloc.close());
     unawaited(_sessionBloc.close());
     _appRouter.dispose();
+    _sectionBadges.dispose();
     super.dispose();
   }
 
@@ -43,6 +49,8 @@ class _AppState extends State<App> {
     providers: [
       BlocProvider.value(value: _navigationBloc),
       BlocProvider.value(value: _sessionBloc),
+      RepositoryProvider.value(value: _routeRegistry),
+      RepositoryProvider.value(value: _sectionBadges),
     ],
     child: CoreNavigationListener(
       onAuthenticated: _checkSession,

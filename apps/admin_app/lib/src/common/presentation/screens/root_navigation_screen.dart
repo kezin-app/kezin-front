@@ -26,6 +26,7 @@ class RootNavigationScreen extends StatefulWidget {
 class _RootNavigationScreenState extends State<RootNavigationScreen> {
   bool _deepLinkRead = false;
   PageRouteInfo<dynamic>? _authDeepLink;
+  PageRouteInfo<dynamic>? _mainDeepLink;
 
   @override
   void didChangeDependencies() {
@@ -34,10 +35,12 @@ class _RootNavigationScreenState extends State<RootNavigationScreen> {
     _deepLinkRead = true;
     // The declarative router below never reads the routes the app was
     // opened with; they wait here as this route's pending children.
-    _authDeepLink = adminAuthDeepLink([
+    final opened = [
       for (final match in context.routeData.pendingChildren)
         match.toPageRouteInfo(),
-    ]);
+    ];
+    _authDeepLink = adminAuthDeepLink(opened);
+    _mainDeepLink = adminMainDeepLink(opened);
   }
 
   bool _deepLinkShown = false;
@@ -50,9 +53,14 @@ class _RootNavigationScreenState extends State<RootNavigationScreen> {
     if (!signedOut && (_deepLinkShown || state.staff != null)) {
       _authDeepLink = null;
     }
+    // A section address opens after sign-in, once; a sign-out drops it.
+    if (state.staff == null && !state.keepsShell && state.status.isSuccess) {
+      _mainDeepLink = null;
+    }
     final routes = adminRoutesForSessionState(
       state,
       authDeepLink: _authDeepLink,
+      mainDeepLink: _mainDeepLink,
     );
     if (_authDeepLink != null &&
         routes.any((r) => identical(r, _authDeepLink))) {

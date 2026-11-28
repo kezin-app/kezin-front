@@ -9,17 +9,24 @@ import 'package:core/core.dart';
 /// sign-in route. Pass the same instance on every call so the declarative
 /// router keeps the auth area's own navigation.
 ///
+/// [mainDeepLink] is the shell route the app was opened with (a section
+/// address); it opens that section once a staff member is signed in.
+///
 /// When the server ended the session (idle or revoked), the shell stays in
 /// the stack under the sign-in screen, so signing in again returns to the
 /// same screen with its unsaved input (BRQ-13 A16, NFR-08).
 List<PageRouteInfo<dynamic>> adminRoutesForSessionState(
   StaffSessionState state, {
   PageRouteInfo<dynamic>? authDeepLink,
+  PageRouteInfo<dynamic>? mainDeepLink,
 }) {
-  if (state.staff != null) return const [MainNavigationRoute()];
+  if (state.staff != null) return [mainDeepLink ?? const MainNavigationRoute()];
 
   if (state.keepsShell) {
-    return const [MainNavigationRoute(), AdminAuthWrapperRoute()];
+    return [
+      mainDeepLink ?? const MainNavigationRoute(),
+      const AdminAuthWrapperRoute(),
+    ];
   }
 
   if (state.status.isInitial ||
@@ -37,6 +44,16 @@ PageRouteInfo<dynamic>? adminAuthDeepLink(
 ) {
   for (final route in routes ?? const <PageRouteInfo<dynamic>>[]) {
     if (route.routeName == AdminAuthWrapperRoute.name) return route;
+  }
+  return null;
+}
+
+/// The shell route among the routes the app was opened with, if any.
+PageRouteInfo<dynamic>? adminMainDeepLink(
+  List<PageRouteInfo<dynamic>>? routes,
+) {
+  for (final route in routes ?? const <PageRouteInfo<dynamic>>[]) {
+    if (route.routeName == MainNavigationRoute.name) return route;
   }
   return null;
 }

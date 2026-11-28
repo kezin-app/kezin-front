@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:injectable/injectable.dart' show GetItHelper;
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shared/admin_navigation.dart';
 
 class _MockSessionBloc extends Mock implements StaffSessionBloc {}
 
@@ -60,6 +61,8 @@ void main() {
         providers: [
           BlocProvider<StaffSessionBloc>.value(value: sessionBloc),
           BlocProvider(create: (_) => CoreNavigationBloc()),
+          RepositoryProvider(create: (_) => AdminRouteRegistry()),
+          RepositoryProvider(create: (_) => AdminSectionBadges()),
         ],
         child: MaterialApp.router(
           theme: KezinTheme.light(),
