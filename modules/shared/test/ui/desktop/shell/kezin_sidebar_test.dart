@@ -173,6 +173,31 @@ void main() {
     handle.dispose();
   });
 
+  testWidgets('landmark false is not a navigation node of its own', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
+    await pumpShell(
+      tester,
+      size: const Size(1440, 900),
+      child: Row(
+        children: [
+          KezinSidebar(
+            destinations: _destinations(),
+            selectedIndex: 0,
+            onSelected: (_) {},
+            landmark: false,
+            semanticLabel: 'Разделы админки',
+          ),
+        ],
+      ),
+    );
+
+    expect(find.bySemanticsLabel('Разделы админки'), findsNothing);
+    expect(find.bySemanticsLabel('Пользователи'), findsOneWidget);
+    handle.dispose();
+  });
+
   testWidgets('↓ / ↑ move focus between destinations', (tester) async {
     await pumpSidebar(tester);
     FocusNode node(String label) => Focus.of(tester.element(find.text(label)));

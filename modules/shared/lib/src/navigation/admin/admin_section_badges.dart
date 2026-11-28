@@ -6,9 +6,18 @@ import 'package:shared/src/navigation/admin/admin_section.dart';
 ///
 /// A section without a count shows no badge: the owning module sets a count
 /// with [setCount] when it has one and clears it with `null`. The shell
-/// listens and redraws. A count of zero shows no badge either.
-class AdminSectionBadges extends ChangeNotifier {
+/// listens to [changes] and redraws. A count of zero shows no badge either.
+///
+/// Not a `Listenable` itself, so that a `RepositoryProvider` can hold it.
+class AdminSectionBadges {
   final Map<AdminSection, int> _counts = {};
+  final _Changes _changes = _Changes();
+
+  /// Notifies when a count was set or cleared.
+  Listenable get changes => _changes;
+
+  /// Releases [changes]; the app calls it when it closes.
+  void dispose() => _changes.dispose();
 
   /// The badge count of [section], or null while none is provided.
   int? countOf(AdminSection section) {
@@ -24,6 +33,10 @@ class AdminSectionBadges extends ChangeNotifier {
       if (_counts[section] == count) return;
       _counts[section] = count;
     }
-    notifyListeners();
+    _changes.notify();
   }
+}
+
+class _Changes extends ChangeNotifier {
+  void notify() => notifyListeners();
 }

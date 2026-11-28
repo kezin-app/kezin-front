@@ -63,8 +63,8 @@ void main() {
     test('notifies only on a change', () {
       final badges = AdminSectionBadges();
       var notified = 0;
+      badges.changes.addListener(() => notified++);
       badges
-        ..addListener(() => notified++)
         ..setCount(AdminSection.moderation, 2)
         ..setCount(AdminSection.moderation, 2)
         ..setCount(AdminSection.users, null)
