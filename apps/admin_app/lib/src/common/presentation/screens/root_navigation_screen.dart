@@ -39,9 +39,24 @@ class _RootNavigationScreenState extends State<RootNavigationScreen> {
     ]);
   }
 
+  bool _deepLinkShown = false;
+
+  /// The deep link opens the auth area once: when the session leaves the
+  /// signed-out state after it was shown (a sign-in, a re-check), it is
+  /// dropped, so a used setup link never comes back.
   List<PageRouteInfo<dynamic>> _routes(SessionState state) {
-    if (state.staff != null) _authDeepLink = null;
-    return [adminRouteForSessionState(state, authDeepLink: _authDeepLink)];
+    final signedOut = state.staff == null && state.status.isSuccess;
+    if (!signedOut && (_deepLinkShown || state.staff != null)) {
+      _authDeepLink = null;
+    }
+    final route = adminRouteForSessionState(
+      state,
+      authDeepLink: _authDeepLink,
+    );
+    if (_authDeepLink != null && identical(route, _authDeepLink)) {
+      _deepLinkShown = true;
+    }
+    return [route];
   }
 
   @override

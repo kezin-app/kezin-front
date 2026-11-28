@@ -95,4 +95,44 @@ void main() {
     expect(find.text('Set your password'), findsNothing);
     expect(find.byType(KezinPasswordField), findsOneWidget);
   });
+
+  testWidgets('the deep link is dropped after a sign-in and sign-out', (
+    tester,
+  ) async {
+    await open(tester, '/sign-in/password-setup?token=$_token');
+
+    sessionStates.add(
+      const SessionState(staff: _admin, status: StateStatus.success()),
+    );
+    await tester.pumpAndSettle();
+    sessionStates.add(const SessionState(status: StateStatus.success()));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Set your password'), findsNothing);
+    expect(find.byType(KezinPasswordField), findsOneWidget);
+  });
+
+  testWidgets('the deep link is dropped after a session re-check', (
+    tester,
+  ) async {
+    await open(tester, '/sign-in/password-setup?token=$_token');
+    expect(find.text('Set your password'), findsOneWidget);
+
+    sessionStates.add(const SessionState(status: StateStatus.loading()));
+    // The splash spinner never settles.
+    await tester.pump(const Duration(milliseconds: 500));
+    sessionStates.add(const SessionState(status: StateStatus.success()));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Set your password'), findsNothing);
+    expect(find.byType(KezinPasswordField), findsOneWidget);
+  });
 }
+
+const _admin = StaffMember(
+  userId: 'staff-admin',
+  email: 'admin@kezin.test',
+  displayName: 'Admin',
+  role: StaffRole.admin,
+  isEmergency: false,
+);

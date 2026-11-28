@@ -1,3 +1,4 @@
+import 'package:admin_api/admin_api.dart' show AdminApiFailure;
 import 'package:admin_auth/admin_auth.dart';
 import 'package:admin_auth/src/features/password_setup/domain/failures/password_setup_failure.dart';
 import 'package:admin_auth/src/features/password_setup/domain/repositories/password_setup_repository.dart';
@@ -227,6 +228,24 @@ void main() {
 
     expect(find.byType(KezinBanner), findsOneWidget);
     expect(find.byType(AdminPasswordSetupScreen), findsOneWidget);
+  });
+
+  testWidgets('another error code shows the generic message', (tester) async {
+    answer(
+      const Left(
+        AdminApiFailure(
+          source: 'test',
+          statusCode: 422,
+          errorCode: 'VALIDATION_FAILED',
+        ),
+      ),
+    );
+    await openWithToken(tester);
+    await fillIn(tester, _password);
+    await submit(tester);
+
+    expect(find.text('Could not set the password. Try again.'), findsOneWidget);
+    expect(editableText(tester, 0), isEmpty);
   });
 
   testWidgets('after setup the sign-in screen opens with a confirmation', (

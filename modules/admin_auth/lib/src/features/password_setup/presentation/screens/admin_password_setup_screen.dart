@@ -69,7 +69,8 @@ class _AdminPasswordSetupScreenState extends State<AdminPasswordSetupScreen> {
     final router = context.router;
     final message = context.l10n.passwordSetupSuccess;
     _goToSignIn();
-    // Shown once the sign-in screen is in place, on its scaffold.
+    // Shown after the frame that builds the sign-in screen, through the
+    // app's messenger, so it is not tied to this screen's scaffold.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final signInContext = router.navigatorKey.currentContext;
       if (signInContext == null || !signInContext.mounted) return;
@@ -120,9 +121,12 @@ class _AdminPasswordSetupScreenState extends State<AdminPasswordSetupScreen> {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text(
-                            context.l10n.passwordSetupTitle,
-                            style: context.kezinText.headlineMedium,
+                          Semantics(
+                            header: true,
+                            child: Text(
+                              context.l10n.passwordSetupTitle,
+                              style: context.kezinText.headlineMedium,
+                            ),
                           ),
                           const SizedBox(height: KezinSpacing.spacing8),
                           Text(
