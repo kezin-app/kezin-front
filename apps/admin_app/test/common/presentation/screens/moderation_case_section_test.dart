@@ -1,4 +1,6 @@
 import 'package:admin_app/src/common/config/router/admin_app_navigation_paths.dart';
+import 'package:admin_app/src/common/presentation/screens/main_navigation_screen.dart';
+import 'package:admin_app/src/common/presentation/widgets/sidebar.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:admin_moderation/admin_moderation.dart';
 import 'package:flutter/widgets.dart';
@@ -51,6 +53,27 @@ void main() {
 
     expect(find.byType(KezinQueueTable), findsOneWidget);
     expect(find.text('Case C-2026-0412'), findsNothing);
+  });
+
+  testWidgets('opening a case keeps the one shell and its sidebar', (
+    tester,
+  ) async {
+    await openQueue(tester, StaffRole.moderator);
+    expect(
+      find.byType(MainNavigationScreen, skipOffstage: false),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.text('C-2026-0412'));
+    await _wait(tester);
+
+    // A second shell under the case would be a whole new page with its own
+    // sidebar, instead of only the content area changing.
+    expect(
+      find.byType(MainNavigationScreen, skipOffstage: false),
+      findsOneWidget,
+    );
+    expect(find.byType(Sidebar, skipOffstage: false), findsOneWidget);
   });
 
   testWidgets('a case opens from its address with the overdue marker', (
