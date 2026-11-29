@@ -11,6 +11,7 @@ import 'package:admin_moderation/src/features/case/presentation/extensions/actio
 import 'package:admin_moderation/src/features/case/presentation/extensions/case_formatter.dart';
 import 'package:admin_moderation/src/features/case/presentation/extensions/case_labels_x.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_action_dialog.dart';
+import 'package:admin_moderation/src/features/case/presentation/widgets/case_age_check_dialog.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/ui_desktop.dart';
@@ -85,7 +86,24 @@ class CaseActionsSection extends StatelessWidget {
               actorLabel: action.actor?.displayName ?? l10n.caseTimelineSystem,
               detailLabel: _detailOf(l10n, action),
               detailLabels: _linesOf(l10n, action),
-              trailing: _canRestore && action.isRevertible
+              trailing: _canRestore && action.isAgeCheckPending
+                  ? KezinButton(
+                      label: l10n.caseAgeCheckButton,
+                      type: KezinButtonType.outlined,
+                      size: KezinButtonSize.small,
+                      expand: false,
+                      semanticLabel: l10n.caseAgeCheckSemantics(
+                        action.type.label(l10n),
+                      ),
+                      onPressed: () => unawaited(
+                        CaseAgeCheckDialog.show(
+                          context,
+                          detail: detail,
+                          suspension: action,
+                        ),
+                      ),
+                    )
+                  : _canRestore && action.isRevertible
                   ? KezinButton(
                       label: l10n.caseActionRestoreButton,
                       type: KezinButtonType.text,
@@ -134,6 +152,8 @@ class CaseActionsSection extends StatelessWidget {
     final reverted = _detail.actions
         .where((other) => other.id == action.revertsActionId)
         .firstOrNull;
+    final dueAt = action.ageCheckDueAt;
+    final outcome = action.ageCheckOutcome;
     return [
       if (kind != null) l10n.caseActionRestriction(kind.label(l10n)),
       if (startsAt != null && endsAt != null)
@@ -143,6 +163,19 @@ class CaseActionsSection extends StatelessWidget {
         )
       else if (startsAt != null && action.status == CaseActionStatus.scheduled)
         l10n.caseActionScheduledFor(formatter.dateTime(startsAt)),
+      if (action.isSuspectedMinor) ...[
+        if (dueAt != null && outcome == null)
+          l10n.caseAgeCheckDue(formatter.dateTime(dueAt)),
+        l10n.caseAgeCheckEffects,
+        if (outcome != null)
+          switch (outcome) {
+            AgeCheckOutcome.refuted => l10n.caseAgeCheckOutcomeRefuted,
+            AgeCheckOutcome.confirmedMinor => l10n.caseAgeCheckOutcomeConfirmed,
+            AgeCheckOutcome.expired => l10n.caseAgeCheckOutcomeExpired(
+              dueAt == null ? '' : formatter.dateTime(dueAt),
+            ),
+          },
+      ],
       if (evidence != null) l10n.caseActionEvidence(evidence),
       if (order != null) l10n.caseActionAuthorityOrder(order),
       if (reverted != null)

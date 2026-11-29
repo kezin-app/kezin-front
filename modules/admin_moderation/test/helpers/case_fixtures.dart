@@ -207,6 +207,9 @@ CaseAction caseAction({
   String? authorityOrderRef,
   DateTime? rejectedAt,
   ReportStaffRef? actor = moderatorRef,
+  bool isSuspectedMinor = false,
+  DateTime? ageCheckDueAt,
+  AgeCheckOutcome? ageCheckOutcome,
 }) => CaseAction(
   id: id,
   type: type,
@@ -225,6 +228,9 @@ CaseAction caseAction({
   evidenceRef: evidenceRef,
   authorityOrderRef: authorityOrderRef,
   rejectedAt: rejectedAt,
+  isSuspectedMinor: isSuspectedMinor,
+  ageCheckDueAt: ageCheckDueAt,
+  ageCheckOutcome: ageCheckOutcome,
 );
 
 /// An appeal case: appealed, with a moderation decision of another

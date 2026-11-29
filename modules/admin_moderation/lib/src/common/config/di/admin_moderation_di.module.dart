@@ -20,8 +20,26 @@ import 'package:admin_moderation/src/common/data/fakes/fake_event_reviews.dart'
     as _i760;
 import 'package:admin_moderation/src/common/data/fakes/fake_invitation_files.dart'
     as _i878;
+import 'package:admin_moderation/src/features/age_reviews/data/datasources/age_review_remote_data_source.dart'
+    as _i566;
+import 'package:admin_moderation/src/features/age_reviews/data/datasources/fake_age_review_remote_data_source.dart'
+    as _i977;
+import 'package:admin_moderation/src/features/age_reviews/data/repositories/age_review_repository_impl.dart'
+    as _i106;
+import 'package:admin_moderation/src/features/age_reviews/domain/repositories/age_review_repository.dart'
+    as _i706;
+import 'package:admin_moderation/src/features/age_reviews/domain/usecases/decide_age_review_use_case.dart'
+    as _i556;
+import 'package:admin_moderation/src/features/age_reviews/domain/usecases/list_age_reviews_use_case.dart'
+    as _i35;
+import 'package:admin_moderation/src/features/age_reviews/presentation/blocs/age_review_decision/age_review_decision_bloc.dart'
+    as _i56;
+import 'package:admin_moderation/src/features/age_reviews/presentation/blocs/age_reviews/age_reviews_bloc.dart'
+    as _i196;
 import 'package:admin_moderation/src/features/case/data/datasources/action_remote_data_source.dart'
     as _i240;
+import 'package:admin_moderation/src/features/case/data/datasources/age_check_remote_data_source.dart'
+    as _i213;
 import 'package:admin_moderation/src/features/case/data/datasources/appeal_remote_data_source.dart'
     as _i355;
 import 'package:admin_moderation/src/features/case/data/datasources/assignable_staff_remote_data_source.dart'
@@ -34,6 +52,8 @@ import 'package:admin_moderation/src/features/case/data/datasources/event_review
     as _i619;
 import 'package:admin_moderation/src/features/case/data/datasources/fake_action_remote_data_source.dart'
     as _i1008;
+import 'package:admin_moderation/src/features/case/data/datasources/fake_age_check_remote_data_source.dart'
+    as _i124;
 import 'package:admin_moderation/src/features/case/data/datasources/fake_appeal_remote_data_source.dart'
     as _i638;
 import 'package:admin_moderation/src/features/case/data/datasources/fake_automated_decision_remote_data_source.dart'
@@ -52,6 +72,8 @@ import 'package:admin_moderation/src/features/case/data/datasources/reply_remote
     as _i967;
 import 'package:admin_moderation/src/features/case/data/repositories/action_repository_impl.dart'
     as _i585;
+import 'package:admin_moderation/src/features/case/data/repositories/age_check_repository_impl.dart'
+    as _i886;
 import 'package:admin_moderation/src/features/case/data/repositories/appeal_repository_impl.dart'
     as _i657;
 import 'package:admin_moderation/src/features/case/data/repositories/automated_decision_repository_impl.dart'
@@ -66,6 +88,8 @@ import 'package:admin_moderation/src/features/case/data/repositories/reply_repos
     as _i624;
 import 'package:admin_moderation/src/features/case/domain/repositories/action_repository.dart'
     as _i157;
+import 'package:admin_moderation/src/features/case/domain/repositories/age_check_repository.dart'
+    as _i586;
 import 'package:admin_moderation/src/features/case/domain/repositories/appeal_repository.dart'
     as _i69;
 import 'package:admin_moderation/src/features/case/domain/repositories/automated_decision_repository.dart'
@@ -102,6 +126,8 @@ import 'package:admin_moderation/src/features/case/domain/usecases/list_reply_te
     as _i1009;
 import 'package:admin_moderation/src/features/case/domain/usecases/reply_to_case_use_case.dart'
     as _i573;
+import 'package:admin_moderation/src/features/case/domain/usecases/resolve_age_check_use_case.dart'
+    as _i541;
 import 'package:admin_moderation/src/features/case/domain/usecases/resolve_invitation_file_use_case.dart'
     as _i800;
 import 'package:admin_moderation/src/features/case/domain/usecases/triage_case_use_case.dart'
@@ -116,6 +142,8 @@ import 'package:admin_moderation/src/features/case/presentation/blocs/case/case_
     as _i118;
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_action/case_action_bloc.dart'
     as _i544;
+import 'package:admin_moderation/src/features/case/presentation/blocs/case_age_check/case_age_check_bloc.dart'
+    as _i199;
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_assignment/case_assignment_bloc.dart'
     as _i643;
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_list/case_list_bloc.dart'
@@ -145,7 +173,7 @@ import 'package:admin_moderation/src/features/queue/domain/repositories/queue_re
 import 'package:admin_moderation/src/features/queue/domain/usecases/get_queue_use_case.dart'
     as _i134;
 import 'package:admin_moderation/src/features/queue/presentation/blocs/queue/queue_bloc.dart'
-    as _i213;
+    as _i214;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared/admin_navigation.dart' as _i191;
 
@@ -255,6 +283,18 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
         gh<_i140.FakeAppeals>(),
       ),
     );
+    gh.singleton<_i566.AgeReviewRemoteDataSource>(
+      () => _i977.FakeAgeReviewRemoteDataSource(
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.singleton<_i213.AgeCheckRemoteDataSource>(
+      () => _i124.FakeAgeCheckRemoteDataSource(
+        gh<_i210.CaseRemoteDataSource>(),
+        gh<_i91.FakeCaseActions>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.lazySingleton<_i69.AppealRepository>(
       () => _i657.AppealRepositoryImpl(gh<_i355.AppealRemoteDataSource>()),
     );
@@ -290,6 +330,13 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
       () => _i501.ListAutomatedDecisionsUseCase(
         gh<_i306.AutomatedDecisionRepository>(),
       ),
+    );
+    gh.lazySingleton<_i706.AgeReviewRepository>(
+      () =>
+          _i106.AgeReviewRepositoryImpl(gh<_i566.AgeReviewRemoteDataSource>()),
+    );
+    gh.lazySingleton<_i586.AgeCheckRepository>(
+      () => _i886.AgeCheckRepositoryImpl(gh<_i213.AgeCheckRemoteDataSource>()),
     );
     gh.lazySingleton<_i60.InvitationFileRepository>(
       () => _i784.InvitationFileRepositoryImpl(
@@ -344,11 +391,23 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
         gh<_i251.ListInvitationFileTemplatesUseCase>(),
       ),
     );
-    gh.factory<_i213.QueueBloc>(
-      () => _i213.QueueBloc(gh<_i134.GetQueueUseCase>()),
+    gh.factory<_i214.QueueBloc>(
+      () => _i214.QueueBloc(gh<_i134.GetQueueUseCase>()),
     );
     gh.factory<_i316.AppealTemplatesBloc>(
       () => _i316.AppealTemplatesBloc(gh<_i620.ListAppealTemplatesUseCase>()),
+    );
+    gh.lazySingleton<_i556.DecideAgeReviewUseCase>(
+      () => _i556.DecideAgeReviewUseCase(
+        gh<_i706.AgeReviewRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i35.ListAgeReviewsUseCase>(
+      () => _i35.ListAgeReviewsUseCase(
+        gh<_i706.AgeReviewRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
     );
     gh.lazySingleton<_i573.ReplyToCaseUseCase>(
       () => _i573.ReplyToCaseUseCase(
@@ -371,8 +430,24 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
+    gh.lazySingleton<_i541.ResolveAgeCheckUseCase>(
+      () => _i541.ResolveAgeCheckUseCase(
+        gh<_i586.AgeCheckRepository>(),
+        gh<_i889.CaseRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.factory<_i909.ReplyTemplatesBloc>(
       () => _i909.ReplyTemplatesBloc(gh<_i1009.ListReplyTemplatesUseCase>()),
+    );
+    gh.factory<_i56.AgeReviewDecisionBloc>(
+      () => _i56.AgeReviewDecisionBloc(gh<_i556.DecideAgeReviewUseCase>()),
+    );
+    gh.factory<_i196.AgeReviewsBloc>(
+      () => _i196.AgeReviewsBloc(gh<_i35.ListAgeReviewsUseCase>()),
+    );
+    gh.factory<_i199.CaseAgeCheckBloc>(
+      () => _i199.CaseAgeCheckBloc(gh<_i541.ResolveAgeCheckUseCase>()),
     );
     gh.factory<_i258.InvitationFileDecisionBloc>(
       () => _i258.InvitationFileDecisionBloc(

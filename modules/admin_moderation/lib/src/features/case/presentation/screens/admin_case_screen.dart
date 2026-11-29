@@ -1,5 +1,6 @@
 import 'package:admin_moderation/src/features/case/presentation/blocs/case/case_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_action/case_action_bloc.dart';
+import 'package:admin_moderation/src/features/case/presentation/blocs/case_age_check/case_age_check_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_assignment/case_assignment_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_reply/case_reply_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_triage/case_triage_bloc.dart';
@@ -27,6 +28,7 @@ class AdminCaseScreen extends StatelessWidget implements AutoRouteWrapper {
       BlocProvider(create: (context) => sl<CaseAssignmentBloc>()),
       BlocProvider(create: (context) => sl<CaseTriageBloc>()),
       BlocProvider(create: (context) => sl<CaseActionBloc>()),
+      BlocProvider(create: (context) => sl<CaseAgeCheckBloc>()),
       BlocProvider(create: (context) => sl<CaseReplyBloc>()),
       BlocProvider(create: (context) => sl<ReplyTemplatesBloc>()),
     ],

@@ -102,6 +102,7 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
   String? _rule;
   CaseRestrictionKind? _restriction;
   bool _followUp = false;
+  bool _suspectedMinor = false;
   Set<ActionFieldError> _errors = {};
   bool _followDaysInvalid = false;
   bool _ruleRejected = false;
@@ -194,6 +195,8 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
                 detail.target.snapshot?.details.eventState
           : null,
       reviewRound: widget.decision == null ? null : widget.review?.reviewRound,
+      isSuspectedMinor:
+          choice.type == CaseActionType.suspend && _suspectedMinor,
     );
   }
 
@@ -374,6 +377,7 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
                         .firstOrNull;
                     _errors = {};
                     _followUp = false;
+                    _suspectedMinor = false;
                     _followDaysInvalid = false;
                     _daysRejected = false;
                     _failureMessage = null;
@@ -484,6 +488,15 @@ class _CaseActionDialogContentState extends State<CaseActionDialogContent> {
                           : null,
                       digitsOnly: true,
                     ),
+                  )
+                : null,
+            flag: type == CaseActionType.suspend && !widget.interim
+                ? KezinActionFlag(
+                    label: l10n.caseActionSuspectedMinorLabel,
+                    helperText: l10n.caseActionSuspectedMinorHelper,
+                    value: _suspectedMinor,
+                    onChanged: (value) =>
+                        setState(() => _suspectedMinor = value),
                   )
                 : null,
             noticeTitle: switch (type) {

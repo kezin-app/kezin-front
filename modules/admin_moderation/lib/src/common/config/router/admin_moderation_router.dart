@@ -1,3 +1,4 @@
+import 'package:admin_moderation/src/features/age_reviews/presentation/screens/admin_age_reviews_screen.dart';
 import 'package:admin_moderation/src/features/case/presentation/screens/admin_case_group_screen.dart';
 import 'package:admin_moderation/src/features/case/presentation/screens/admin_case_screen.dart';
 import 'package:admin_moderation/src/features/case/presentation/screens/admin_invitation_file_screen.dart';
@@ -46,6 +47,10 @@ final List<AutoRoute> adminModerationRoutes = [
         page: AdminInvitationFileRoute.page,
         path: '${AdminModerationPaths.filesSegment}/:groupId',
       ),
+      AutoRoute(
+        page: AdminAgeReviewsRoute.page,
+        path: AdminModerationPaths.ageReviewsSegment,
+      ),
     ],
   ),
 ];
@@ -58,11 +63,13 @@ abstract final class AdminModerationPaths {
   static const casesSegment = 'cases';
   static const groupsSegment = 'groups';
   static const filesSegment = 'files';
+  static const ageReviewsSegment = 'age-reviews';
 
   static const queue = 'moderation';
   static const cases = 'moderation/cases';
   static const groups = 'moderation/groups';
   static const files = 'moderation/files';
+  static const ageReviews = 'moderation/age-reviews';
 
   /// The absolute path of a case, a group or an invitation file.
   static String caseOf(String caseId) =>
@@ -71,12 +78,15 @@ abstract final class AdminModerationPaths {
       '/home/$groups/${Uri.encodeComponent(groupId)}';
   static String fileOf(String groupId) =>
       '/home/$files/${Uri.encodeComponent(groupId)}';
+
+  /// The absolute path of the age reviews list.
+  static const ageReviewsPath = '/home/$ageReviews';
 }
 
-/// Registers what opens a case, a case group and an invitation file in
-/// [registry], so a queue row, a prior case or a group member opens its
-/// screen (ADMIN-MODULES.md §4). [open] opens an absolute path of the admin
-/// router; `apps/admin_app` passes its own router's.
+/// Registers what opens a case, a case group, an invitation file and the
+/// age reviews in [registry], so a queue row, a prior case or a group member
+/// opens its screen (ADMIN-MODULES.md §4). [open] opens an absolute path of
+/// the admin router; `apps/admin_app` passes its own router's.
 void registerAdminModerationRoutes(
   AdminRouteRegistry registry,
   void Function(String path) open,
@@ -90,5 +100,8 @@ void registerAdminModerationRoutes(
     )
     ..register<AdminInvitationFileRouteContract>(
       (contract) => open(AdminModerationPaths.fileOf(contract.groupId)),
+    )
+    ..register<AdminAgeReviewsRouteContract>(
+      (contract) => open(AdminModerationPaths.ageReviewsPath),
     );
 }

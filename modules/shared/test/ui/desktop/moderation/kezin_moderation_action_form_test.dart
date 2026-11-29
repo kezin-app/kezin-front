@@ -39,6 +39,7 @@ void main() {
     String? errorMessage,
     String? notice,
     KezinActionFollowUp? followUp,
+    KezinActionFlag? flag,
     bool busy = false,
     bool withDuration = false,
   }) => KezinModerationActionForm<String>(
@@ -62,6 +63,7 @@ void main() {
           )
         : null,
     followUp: followUp,
+    flag: flag,
     notice: notice,
     noticeTitle: notice == null ? null : 'Note',
     errorMessage: errorMessage,
@@ -130,6 +132,26 @@ void main() {
       ticked = true;
       await pumpProduct(tester, build());
       expect(find.text('Suspension days'), findsWidgets);
+    });
+
+    testWidgets('the flag shows a checkbox that reports a tap', (tester) async {
+      bool? changed;
+      await pumpProduct(
+        tester,
+        form(
+          type: 'suspend',
+          flag: KezinActionFlag(
+            label: 'Suspected minor',
+            helperText: 'Starts a 7-day age check',
+            value: false,
+            onChanged: (value) => changed = value,
+          ),
+        ),
+      );
+      expect(find.text('Suspected minor'), findsOneWidget);
+      expect(find.text('Starts a 7-day age check'), findsOneWidget);
+      await tester.tap(find.byType(KezinCheckbox));
+      expect(changed, isTrue);
     });
 
     testWidgets('a fixed type is read-only and busy disables the fields', (

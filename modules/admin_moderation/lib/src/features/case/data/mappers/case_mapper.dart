@@ -235,6 +235,17 @@ extension CaseActionMapper on api.AdminReportActionResponse {
     evidenceRef: evidenceRef,
     authorityOrderRef: authorityOrderRef,
     rejectedAt: rejectedAt,
+    isSuspectedMinor: isSuspectedMinor,
+    ageCheckDueAt: ageCheckDueAt,
+    ageCheckOutcome: switch (ageCheckOutcome) {
+      api.AdminReportActionResponseAgeCheckOutcome.confirmedMinor =>
+        AgeCheckOutcome.confirmedMinor,
+      api.AdminReportActionResponseAgeCheckOutcome.refuted =>
+        AgeCheckOutcome.refuted,
+      api.AdminReportActionResponseAgeCheckOutcome.expired =>
+        AgeCheckOutcome.expired,
+      null => null,
+    },
   );
 }
 

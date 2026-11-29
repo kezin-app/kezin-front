@@ -4,6 +4,7 @@ import 'package:admin_moderation/src/common/domain/entities/report_case_kind.dar
 import 'package:admin_moderation/src/common/presentation/extensions/admin_moderation_context_x.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case/case_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_action/case_action_bloc.dart';
+import 'package:admin_moderation/src/features/case/presentation/blocs/case_age_check/case_age_check_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_assignment/case_assignment_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_reply/case_reply_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_triage/case_triage_bloc.dart';
@@ -94,6 +95,41 @@ class CaseView extends StatelessWidget {
               tone: followUpFailure == null
                   ? KezinSnackbarTone.success
                   : KezinSnackbarTone.error,
+            );
+          }
+        },
+      ),
+      BlocListener<CaseAgeCheckBloc, CaseAgeCheckState>(
+        listenWhen: (previous, current) => previous.status != current.status,
+        listener: (context, state) {
+          final l10n = context.l10n;
+          final failure = state.failure;
+          final applied = state.applied;
+          if (failure != null) {
+            // The dialog shows every failure on its fields, except that the
+            // check was decided meanwhile: it closes and the case reloads.
+            if (failure.isAgeCheckStale) {
+              context.read<CaseBloc>().add(const CaseRefreshedEvent());
+              KezinSnackbar.show(
+                context,
+                message: l10n.caseAgeCheckErrorNotPending,
+                tone: KezinSnackbarTone.error,
+              );
+            }
+          } else if (applied != null && state.status is SuccessStateStatus) {
+            final detail = applied.detail;
+            context.read<CaseBloc>().add(
+              detail == null
+                  ? const CaseRefreshedEvent()
+                  : CaseReplacedEvent(detail),
+            );
+            final outcome = applied.action.ageCheckOutcome;
+            KezinSnackbar.show(
+              context,
+              message: l10n.caseAgeCheckRecorded(
+                outcome == null ? '' : outcome.label(l10n),
+              ),
+              tone: KezinSnackbarTone.success,
             );
           }
         },

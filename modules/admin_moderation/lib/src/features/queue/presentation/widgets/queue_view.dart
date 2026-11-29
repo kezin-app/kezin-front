@@ -195,6 +195,13 @@ class _QueueTableState extends State<_QueueTable> {
                 ? null
                 : () => bloc.add(const QueueRefreshedEvent()),
           ),
+          if (context.canOpenAdminRoute(const AdminAgeReviewsRouteContract()))
+            KezinButton(
+              label: l10n.queueAgeReviews,
+              type: KezinButtonType.text,
+              onPressed: () =>
+                  context.openAdminRoute(const AdminAgeReviewsRouteContract()),
+            ),
           KezinButton(
             label: active == 0
                 ? l10n.queueFilters

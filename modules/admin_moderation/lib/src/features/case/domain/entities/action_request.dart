@@ -26,6 +26,7 @@ final class ActionRequest extends Equatable {
     this.expectedTargetState,
     this.liftReason,
     this.reviewRound,
+    this.isSuspectedMinor = false,
   });
 
   /// Null only for removal on an authority order without a case (A8).
@@ -65,6 +66,10 @@ final class ActionRequest extends Equatable {
   /// `approve_event` and `decline_event`.
   final int? reviewRound;
 
+  /// A suspension of a suspected minor: starts the 7-day age check
+  /// (BRQ-13 A7). Only for `suspend`.
+  final bool isSuspectedMinor;
+
   @override
   List<Object?> get props => [
     caseId,
@@ -84,5 +89,6 @@ final class ActionRequest extends Equatable {
     expectedTargetState,
     liftReason,
     reviewRound,
+    isSuspectedMinor,
   ];
 }

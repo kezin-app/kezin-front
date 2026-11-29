@@ -37,6 +37,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:shared/admin_navigation.dart';
 import 'package:shared/shared.dart';
 
+import '../../../../helpers/age_check_fixtures.dart';
 import '../../../../helpers/case_fixtures.dart';
 import '../../../../helpers/queue_fixtures.dart';
 
@@ -177,6 +178,7 @@ void main() {
           home: Scaffold(
             body: MultiBlocProvider(
               providers: [
+                idleAgeCheckProvider(),
                 BlocProvider.value(value: bloc),
                 BlocProvider.value(value: assignment),
                 BlocProvider.value(value: triage),

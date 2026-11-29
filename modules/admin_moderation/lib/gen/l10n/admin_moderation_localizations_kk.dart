@@ -1976,4 +1976,222 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
   @override
   String get inviteFileNotFoundDescription =>
       'Файл жойылған болуы мүмкін. Кезекке оралыңыз.';
+
+  @override
+  String get caseActionSuspectedMinorLabel => 'Кәмелетке толмағанға күдік';
+
+  @override
+  String get caseActionSuspectedMinorHelper =>
+      'Жасты тексеруді 7 күнге бастайды. Пайдаланушының кездесулері жарияланымнан алынады. Пайдаланушы теріске шығармаса, аккаунт жойылады, телефон нөмірі 30 күнге белгіленеді.';
+
+  @override
+  String caseAgeCheckDue(String date) {
+    return 'Жасты тексеру $date дейін';
+  }
+
+  @override
+  String get caseAgeCheckEffects =>
+      'Тексеру кезінде пайдаланушының кездесулері жарияланымнан алынған. Кәмелетке толмағаны расталса немесе 7 күнде шешім болмаса, аккаунт жойылады, телефон нөмірі 30 күнге белгіленеді.';
+
+  @override
+  String get caseAgeCheckOutcomeRefuted =>
+      'Жасты тексеру: теріске шығарылды. Аккаунт қалпына келтірілді.';
+
+  @override
+  String get caseAgeCheckOutcomeConfirmed =>
+      'Жасты тексеру: кәмелетке толмағаны расталды. Аккаунт жойылды, телефон нөмірі 30 күнге белгіленді.';
+
+  @override
+  String caseAgeCheckOutcomeExpired(String date) {
+    return 'Жасты тексеру: $date дейін шешім болмады. Аккаунт жойылды, телефон нөмірі 30 күнге белгіленді.';
+  }
+
+  @override
+  String get caseAgeCheckButton => 'Тексеру нәтижесін жазу';
+
+  @override
+  String caseAgeCheckSemantics(String action) {
+    return 'Жасты тексеру нәтижесін жазу: $action';
+  }
+
+  @override
+  String get caseAgeCheckDialogTitle => 'Жасты тексеру нәтижесі';
+
+  @override
+  String get caseAgeCheckDialogDescription =>
+      '«Теріске шығарылды» аккаунтты қалпына келтіреді. «Кәмелетке толмағаны расталды» оны жойып, телефон нөмірін 30 күнге белгілейді.';
+
+  @override
+  String get caseAgeCheckOutcomeLabel => 'Нәтиже';
+
+  @override
+  String get caseAgeCheckOutcomePlaceholder => 'Нәтижені таңдаңыз';
+
+  @override
+  String get caseAgeCheckRefuted => 'Теріске шығарылды';
+
+  @override
+  String get caseAgeCheckConfirmedMinor => 'Кәмелетке толмағаны расталды';
+
+  @override
+  String get caseAgeCheckSubmit => 'Нәтижені жазу';
+
+  @override
+  String caseAgeCheckRecorded(String outcome) {
+    return 'Жасты тексеру нәтижесі жазылды: $outcome.';
+  }
+
+  @override
+  String get caseAgeCheckErrorTitle => 'Нәтиже жазылмады';
+
+  @override
+  String get caseAgeCheckError => 'Сәлден соң қайталаңыз.';
+
+  @override
+  String get caseAgeCheckErrorForbidden =>
+      'Сіздің рөліңіз жасты тексеру нәтижесін жазуға рұқсат бермейді.';
+
+  @override
+  String get caseAgeCheckErrorNotPending =>
+      'Бұл тексерудің нәтижесі жазылып қойған немесе тексеру аяқталған. Өтініш қайта жүктелді.';
+
+  @override
+  String get caseAgeCheckErrorNotFound => 'Бұл тоқтата тұру табылмады.';
+
+  @override
+  String get caseAgeCheckExpiredLabel => 'Мерзімі өтті';
+
+  @override
+  String get queueAgeReviews => 'Жасты тексеру';
+
+  @override
+  String get ageReviewsTitle => 'Жасты тексеру';
+
+  @override
+  String get ageReviewsTableLabel =>
+      'Жасты тексеру: басқа туған күнмен қайта тіркелу';
+
+  @override
+  String get ageReviewsDescription =>
+      'Тұлға белгіленген кезде басқа туған күнмен қайта тіркелуге әрекеттер. Күндерді тек қызметкерлер көреді.';
+
+  @override
+  String get ageReviewsFilterLabel => 'Күйі';
+
+  @override
+  String get ageReviewsFilterAll => 'Барлығы';
+
+  @override
+  String get ageReviewStatusOpen => 'Ашық';
+
+  @override
+  String get ageReviewStatusRefused => 'Бас тарту сақталды';
+
+  @override
+  String get ageReviewStatusAllowed => 'Тіркелуге рұқсат етілді';
+
+  @override
+  String get ageReviewsColumnAttempted => 'Жаңа туған күн';
+
+  @override
+  String get ageReviewsColumnFirst => 'Алғашқы туған күн';
+
+  @override
+  String get ageReviewsColumnReceived => 'Келіп түсті';
+
+  @override
+  String get ageReviewsColumnFlaggedUntil => 'Белгі мерзімі';
+
+  @override
+  String get ageReviewsColumnStatus => 'Күйі';
+
+  @override
+  String get ageReviewsColumnDecision => 'Шешім';
+
+  @override
+  String get ageReviewsColumnActions => 'Әрекеттер';
+
+  @override
+  String get ageReviewsEmptyTitle => 'Жасты тексеру жоқ';
+
+  @override
+  String get ageReviewsEmptyDescription =>
+      'Ешкім басқа туған күнмен қайта тіркелуге әрекет жасаған жоқ.';
+
+  @override
+  String get ageReviewsErrorTitle => 'Жасты тексеру жүктелмеді';
+
+  @override
+  String get ageReviewsErrorDescription => 'Сәлден кейін қайталап көріңіз.';
+
+  @override
+  String get ageReviewsDateErased => 'Өшірілген';
+
+  @override
+  String ageReviewDecidedBy(String name, String date, String note) {
+    return '$name, $date: $note';
+  }
+
+  @override
+  String get ageReviewKeepRefusal => 'Бас тартуды сақтау';
+
+  @override
+  String get ageReviewAllowRegistration => 'Тіркелуге рұқсат ету';
+
+  @override
+  String ageReviewKeepSemantics(String date) {
+    return '$date күнгі әрекет бойынша бас тартуды сақтау';
+  }
+
+  @override
+  String ageReviewAllowSemantics(String date) {
+    return '$date күнгі әрекет бойынша тіркелуге рұқсат ету';
+  }
+
+  @override
+  String get ageReviewKeepTitle => 'Бас тартуды сақтау';
+
+  @override
+  String get ageReviewKeepDescription =>
+      'Тұлғаның 30 күндік белгісі қалады. Шешім сіздің жазбаңызбен сақталады, оны өзгертуге болмайды.';
+
+  @override
+  String get ageReviewAllowTitle => 'Тіркелуге рұқсат ету';
+
+  @override
+  String get ageReviewAllowDescription =>
+      'Тұлғаның белгісі алынады, адам қайта тіркеле алады. Шешім сіздің жазбаңызбен сақталады, оны өзгертуге болмайды.';
+
+  @override
+  String get ageReviewNoteLabel => 'Жазба';
+
+  @override
+  String get ageReviewNoteHelper => 'Шешімнің себебі. 5-тен 500 таңбаға дейін.';
+
+  @override
+  String get ageReviewNoteError => '5-тен 500 таңбаға дейін жазба жазыңыз.';
+
+  @override
+  String get ageReviewErrorTitle => 'Шешім сақталмады';
+
+  @override
+  String get ageReviewError => 'Сәлден кейін қайталап көріңіз.';
+
+  @override
+  String get ageReviewErrorForbidden =>
+      'Сіздің рөліңіз жасты тексеру бойынша шешім қабылдауға мүмкіндік бермейді.';
+
+  @override
+  String get ageReviewErrorAlreadyDecided =>
+      'Бұл тексеру бойынша шешім бұрын қабылданған. Тізім қайта жүктелді.';
+
+  @override
+  String get ageReviewErrorNotFound =>
+      'Бұл тексеру табылмады. Тізім қайта жүктелді.';
+
+  @override
+  String get ageReviewDecidedKept => 'Бас тарту сақталды.';
+
+  @override
+  String get ageReviewDecidedAllowed => 'Тіркелуге рұқсат етілді.';
 }

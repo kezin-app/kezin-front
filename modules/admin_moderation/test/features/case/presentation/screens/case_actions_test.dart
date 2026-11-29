@@ -35,6 +35,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:shared/admin_navigation.dart';
 import 'package:shared/shared.dart';
 
+import '../../../../helpers/age_check_fixtures.dart';
 import '../../../../helpers/case_fixtures.dart';
 import '../../../../helpers/queue_fixtures.dart';
 
@@ -158,6 +159,7 @@ void main() {
           home: Scaffold(
             body: MultiBlocProvider(
               providers: [
+                idleAgeCheckProvider(),
                 BlocProvider.value(value: bloc),
                 BlocProvider.value(value: assignment),
                 BlocProvider.value(value: triageBloc),
@@ -373,6 +375,53 @@ void main() {
 
       expect(find.textContaining('chats are frozen'), findsOneWidget);
       expect(find.text('7 to 90 days.'), findsOneWidget);
+    });
+
+    testWidgets('only a suspension offers "Suspected minor"', (tester) async {
+      await pump(tester, openedCase(_eventCase()));
+      await openDialog(tester);
+      expect(find.text('Suspected minor'), findsNothing);
+      await choose(tester, typeField(), 'Warn the user');
+      expect(find.text('Suspected minor'), findsNothing);
+      await choose(tester, typeField(), 'Suspend the account');
+      expect(find.text('Suspected minor'), findsOneWidget);
+      expect(find.textContaining('Starts a 7-day age check'), findsOneWidget);
+    });
+
+    testWidgets('a suspected-minor suspension is sent with the flag', (
+      tester,
+    ) async {
+      answerApplied();
+      await pump(tester, openedCase(_eventCase()));
+      await openDialog(tester);
+      await choose(tester, typeField(), 'Suspend the account');
+      await tester.tap(find.text('Suspected minor'));
+      await _settle(tester);
+      await choose(tester, ruleField(), 'P15 · Spam');
+      await tester.enterText(reasonField(), 'Looks under 18');
+      await tester.enterText(input('Duration, days'), '7');
+      await tester.tap(dialogButton('Apply'));
+      await _settle(tester);
+
+      final request = sent().request;
+      expect(request.type, CaseActionType.suspend);
+      expect(request.isSuspectedMinor, isTrue);
+    });
+
+    testWidgets('a suspension without the flag is not a suspected minor', (
+      tester,
+    ) async {
+      answerApplied();
+      await pump(tester, openedCase(_eventCase()));
+      await openDialog(tester);
+      await choose(tester, typeField(), 'Suspend the account');
+      await choose(tester, ruleField(), 'P15 · Spam');
+      await tester.enterText(reasonField(), 'Spam wave');
+      await tester.enterText(input('Duration, days'), '7');
+      await tester.tap(dialogButton('Apply'));
+      await _settle(tester);
+
+      expect(sent().request.isSuspectedMinor, isFalse);
     });
 
     testWidgets('a ban says that it waits 24 hours, except on an S1 case', (

@@ -257,6 +257,22 @@ void main() {
     ]);
   });
 
+  testWidgets('"Age reviews" opens the registered list when there is one', (
+    tester,
+  ) async {
+    answer(Right(queuePage([queueItem('1')])));
+    await pump(tester);
+    expect(find.text('Age reviews'), findsNothing);
+
+    final opened = <AdminRouteContract>[];
+    registry.register<AdminAgeReviewsRouteContract>(opened.add);
+    await pump(tester);
+    await tester.tap(find.text('Age reviews'));
+    await tester.pump();
+
+    expect(opened, [const AdminAgeReviewsRouteContract()]);
+  });
+
   testWidgets('a row opens by keyboard; without a screen it says so', (
     tester,
   ) async {

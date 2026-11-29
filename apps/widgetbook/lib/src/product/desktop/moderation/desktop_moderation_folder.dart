@@ -443,6 +443,7 @@ class _ActionFormHostState extends State<_ActionFormHost> {
   final _days = TextEditingController(text: '14');
   Object? _type;
   String? _rule;
+  bool _minor = false;
 
   @override
   void initState() {
@@ -496,6 +497,14 @@ class _ActionFormHostState extends State<_ActionFormHost> {
               controller: _days,
               helperText: 'От 7 до 90 дней.',
               digitsOnly: true,
+            )
+          : null,
+      flag: suspend
+          ? KezinActionFlag(
+              label: 'Подозрение на несовершеннолетнего',
+              helperText: 'Запускает проверку возраста на 7 дней.',
+              value: _minor,
+              onChanged: (value) => setState(() => _minor = value),
             )
           : null,
       noticeTitle: suspend ? 'Что произойдёт' : null,

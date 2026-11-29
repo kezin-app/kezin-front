@@ -1001,5 +1001,123 @@
   "inviteFileError": "The decision could not be sent. Try again.",
   "inviteFileDecidedSnackbar": "Invitation file decided. Every reporter was answered.",
   "inviteFileNotFoundTitle": "Invitation file not found",
-  "inviteFileNotFoundDescription": "The file may have been removed. Go back to the queue."
+  "inviteFileNotFoundDescription": "The file may have been removed. Go back to the queue.",
+  "caseActionSuspectedMinorLabel": "Suspected minor",
+  "caseActionSuspectedMinorHelper": "Starts a 7-day age check. The user's events are unpublished. Unless the user refutes it, the account is deleted and the phone number is flagged for 30 days.",
+  "caseAgeCheckDue": "Age check until {date}",
+  "@caseAgeCheckDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "caseAgeCheckEffects": "The user's events are unpublished while the check runs. A confirmed minor, or no decision in 7 days, deletes the account and flags the phone number for 30 days.",
+  "caseAgeCheckOutcomeRefuted": "Age check: refuted. The account is restored.",
+  "caseAgeCheckOutcomeConfirmed": "Age check: confirmed minor. The account is deleted and the phone number is flagged for 30 days.",
+  "caseAgeCheckOutcomeExpired": "Age check: no decision by {date}. The account is deleted and the phone number is flagged for 30 days.",
+  "@caseAgeCheckOutcomeExpired": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "caseAgeCheckButton": "Record age check",
+  "caseAgeCheckSemantics": "Record the age check of: {action}",
+  "@caseAgeCheckSemantics": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "caseAgeCheckDialogTitle": "Record the age check",
+  "caseAgeCheckDialogDescription": "Refuted restores the account. Confirmed minor deletes it and flags the phone number for 30 days.",
+  "caseAgeCheckOutcomeLabel": "Outcome",
+  "caseAgeCheckOutcomePlaceholder": "Choose the outcome",
+  "caseAgeCheckRefuted": "Refuted",
+  "caseAgeCheckConfirmedMinor": "Confirmed minor",
+  "caseAgeCheckSubmit": "Record outcome",
+  "caseAgeCheckRecorded": "Age check recorded: {outcome}.",
+  "@caseAgeCheckRecorded": {
+    "placeholders": {
+      "outcome": {
+        "type": "String"
+      }
+    }
+  },
+  "caseAgeCheckErrorTitle": "The outcome was not recorded",
+  "caseAgeCheckError": "Try again in a moment.",
+  "caseAgeCheckErrorForbidden": "Your role cannot record an age check.",
+  "caseAgeCheckErrorNotPending": "This age check was already decided or has ended. The case is reloaded.",
+  "caseAgeCheckErrorNotFound": "This suspension was not found.",
+  "caseAgeCheckExpiredLabel": "Expired",
+  "queueAgeReviews": "Age reviews",
+  "ageReviewsTitle": "Age reviews",
+  "ageReviewsTableLabel": "Age reviews: retries to register with another date of birth",
+  "ageReviewsDescription": "Retries to register with another date of birth while the identity is flagged. The dates are shown to staff only.",
+  "ageReviewsFilterLabel": "Status",
+  "ageReviewsFilterAll": "All",
+  "ageReviewStatusOpen": "Open",
+  "ageReviewStatusRefused": "Refusal kept",
+  "ageReviewStatusAllowed": "Registration allowed",
+  "ageReviewsColumnAttempted": "New date of birth",
+  "ageReviewsColumnFirst": "First date of birth",
+  "ageReviewsColumnReceived": "Received",
+  "ageReviewsColumnFlaggedUntil": "Flagged until",
+  "ageReviewsColumnStatus": "Status",
+  "ageReviewsColumnDecision": "Decision",
+  "ageReviewsColumnActions": "Actions",
+  "ageReviewsEmptyTitle": "No age reviews",
+  "ageReviewsEmptyDescription": "Nobody has retried to register with another date of birth.",
+  "ageReviewsErrorTitle": "Age reviews did not load",
+  "ageReviewsErrorDescription": "Try again in a moment.",
+  "ageReviewsDateErased": "Erased",
+  "ageReviewDecidedBy": "{name}, {date}: {note}",
+  "@ageReviewDecidedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "ageReviewKeepRefusal": "Keep refusal",
+  "ageReviewAllowRegistration": "Allow registration",
+  "ageReviewKeepSemantics": "Keep the refusal for the attempt received {date}",
+  "@ageReviewKeepSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ageReviewAllowSemantics": "Allow registration for the attempt received {date}",
+  "@ageReviewAllowSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ageReviewKeepTitle": "Keep the refusal",
+  "ageReviewKeepDescription": "The 30-day flag on the identity stays. The decision is saved with your note and cannot be changed.",
+  "ageReviewAllowTitle": "Allow registration",
+  "ageReviewAllowDescription": "The flag on the identity is lifted and the person may register again. The decision is saved with your note and cannot be changed.",
+  "ageReviewNoteLabel": "Note",
+  "ageReviewNoteHelper": "Why you decided this. 5 to 500 characters.",
+  "ageReviewNoteError": "Write a note of 5 to 500 characters.",
+  "ageReviewErrorTitle": "The decision was not saved",
+  "ageReviewError": "Try again in a moment.",
+  "ageReviewErrorForbidden": "Your role cannot decide age reviews.",
+  "ageReviewErrorAlreadyDecided": "This review was already decided. The list is reloaded.",
+  "ageReviewErrorNotFound": "This review was not found. The list is reloaded.",
+  "ageReviewDecidedKept": "Refusal kept.",
+  "ageReviewDecidedAllowed": "Registration allowed."
 }

@@ -11,6 +11,22 @@
 part of 'admin_moderation_router.dart';
 
 /// generated route for
+/// [AdminAgeReviewsScreen]
+class AdminAgeReviewsRoute extends PageRouteInfo<void> {
+  const AdminAgeReviewsRoute({List<PageRouteInfo>? children})
+    : super(AdminAgeReviewsRoute.name, initialChildren: children);
+
+  static const String name = 'AdminAgeReviewsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return WrappedRoute(child: const AdminAgeReviewsScreen());
+    },
+  );
+}
+
+/// generated route for
 /// [AdminCaseGroupScreen]
 class AdminCaseGroupRoute extends PageRouteInfo<AdminCaseGroupRouteArgs> {
   AdminCaseGroupRoute({

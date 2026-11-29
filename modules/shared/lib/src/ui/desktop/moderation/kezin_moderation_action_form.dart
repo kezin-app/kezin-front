@@ -45,6 +45,25 @@ class KezinActionFollowUp {
   final KezinActionTextInput duration;
 }
 
+/// A yes-or-no option of the form, shown as a checkbox after the duration
+/// (for example "Suspected minor" on a suspension, BRQ-13 A7).
+@immutable
+class KezinActionFlag {
+  const KezinActionFlag({
+    required this.label,
+    required this.value,
+    required this.onChanged,
+    this.helperText,
+  });
+
+  final String label;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  /// What ticking the option does, under the checkbox.
+  final String? helperText;
+}
+
 /// `Product/Desktop/Moderation/ActionForm`: the fields of the dialog in
 /// which a moderator applies a moderation action (BRQ-13 S2 steps 1-2): the
 /// action type, the rule reference, the reason, then, where the type needs
@@ -86,6 +105,7 @@ class KezinModerationActionForm<T extends Object> extends StatelessWidget {
     this.evidence,
     this.authorityOrder,
     this.followUp,
+    this.flag,
     this.noticeTitle,
     this.notice,
     this.errorTitle,
@@ -134,6 +154,9 @@ class KezinModerationActionForm<T extends Object> extends StatelessWidget {
 
   final KezinActionFollowUp? followUp;
 
+  /// A checkbox after the duration; null shows none.
+  final KezinActionFlag? flag;
+
   /// A note under the fields that states what the action does (the 24-hour
   /// cooling period of a ban, what a suspension does).
   final String? noticeTitle;
@@ -157,6 +180,7 @@ class KezinModerationActionForm<T extends Object> extends StatelessWidget {
     final evidence = this.evidence;
     final authorityOrder = this.authorityOrder;
     final followUp = this.followUp;
+    final flag = this.flag;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: KezinSpacing.spacing16,
@@ -189,6 +213,16 @@ class KezinModerationActionForm<T extends Object> extends StatelessWidget {
             availability: availability,
           ),
         if (duration != null) _TextInput(input: duration, busy: busy),
+        if (flag != null)
+          KezinCheckbox(
+            label: flag.label,
+            description: flag.helperText,
+            selection: flag.value
+                ? KezinCheckboxSelection.checked
+                : KezinCheckboxSelection.unchecked,
+            onChanged: flag.onChanged,
+            availability: availability,
+          ),
         KezinSelectField<String>(
           label: ruleLabel,
           options: ruleOptions,
