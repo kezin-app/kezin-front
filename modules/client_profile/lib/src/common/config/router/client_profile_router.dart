@@ -5,6 +5,7 @@ import 'package:client_profile/src/features/account_status/presentation/screens/
 import 'package:client_profile/src/features/profile/presentation/screens/profile_tab_shell_screen.dart';
 import 'package:client_profile/src/features/profile/presentation/screens/user_data_registration_screen.dart';
 import 'package:client_profile/src/features/profile/presentation/screens/user_profile_edit_screen.dart';
+import 'package:client_profile/src/features/profile_editor/presentation/screens/profile_editor_screen.dart';
 import 'package:client_profile/src/features/public_profile/presentation/screens/public_profile_screen.dart';
 import 'package:client_profile/src/features/sessions/presentation/screens/sessions_screen.dart';
 import 'package:flutter/widgets.dart';
@@ -54,6 +55,10 @@ final List<AutoRoute> clientProfileFeatureRoutes = [
       AutoRoute(
         page: UserProfileEditRoute.page,
         path: ClientProfileNavigationPaths.profileEdit,
+      ),
+      AutoRoute(
+        page: ProfileEditorRoute.page,
+        path: ClientProfileNavigationPaths.profileEditor,
       ),
       AutoRoute(
         page: SessionsRoute.page,

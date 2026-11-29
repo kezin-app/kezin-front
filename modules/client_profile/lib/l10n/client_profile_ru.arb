@@ -178,5 +178,17 @@
   "publicProfileUnavailableDescription": "Вы не можете посмотреть этот профиль.",
   "publicProfileDeletedTitle": "Удалённый пользователь",
   "publicProfileDeletedDescription": "Этот аккаунт удалён.",
-  "publicProfileBack": "Назад"
+  "publicProfileBack": "Назад",
+  "profileEditorSave": "Сохранить",
+  "profileEditorSaved": "Сохранено",
+  "profileEditorNameLabel": "Имя",
+  "profileEditorNameHelper": "{min}–{max} символов",
+  "profileEditorNameTooShort": "Имя должно содержать не менее {min} символов",
+  "profileEditorNameTooLong": "Имя должно содержать не более {max} символов",
+  "profileEditorNameInvalid": "Имя должно содержать {min}–{max} символов",
+  "profileEditorNameNotAllowed": "Это имя не разрешено Правилами сообщества. Выберите другое.",
+  "profileEditorInterestsTitle": "Интересы",
+  "profileEditorLanguagesTitle": "Языки, на которых вы говорите",
+  "profileEditorCityLabel": "Город",
+  "profileEditorCatalogInvalid": "Некоторые варианты изменились. Проверьте выбор и сохраните снова."
 }

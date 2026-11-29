@@ -6,6 +6,8 @@
 
 import 'dart:async' as _i687;
 
+import 'package:client_profile/src/common/domain/own_profile_changes.dart'
+    as _i122;
 import 'package:client_profile/src/features/account_status/data/storage/in_memory_account_restriction_holder.dart'
     as _i82;
 import 'package:client_profile/src/features/own_profile/data/api/kezin_own_profile_api.dart'
@@ -52,6 +54,22 @@ import 'package:client_profile/src/features/profile/presentation/blocs/user_prof
     as _i922;
 import 'package:client_profile/src/features/profile/presentation/blocs/user_profile_edit/user_profile_edit_bloc.dart'
     as _i149;
+import 'package:client_profile/src/features/profile_editor/data/api/kezin_profile_editor_api.dart'
+    as _i437;
+import 'package:client_profile/src/features/profile_editor/data/datasources/profile_editor_remote_data_source.dart'
+    as _i262;
+import 'package:client_profile/src/features/profile_editor/data/di/profile_editor_api_module.dart'
+    as _i849;
+import 'package:client_profile/src/features/profile_editor/data/repositories/profile_editor_repository_impl.dart'
+    as _i365;
+import 'package:client_profile/src/features/profile_editor/domain/repositories/profile_editor_repository.dart'
+    as _i363;
+import 'package:client_profile/src/features/profile_editor/domain/usecases/load_profile_editor_use_case.dart'
+    as _i336;
+import 'package:client_profile/src/features/profile_editor/domain/usecases/save_profile_use_case.dart'
+    as _i455;
+import 'package:client_profile/src/features/profile_editor/presentation/blocs/profile_editor/profile_editor_bloc.dart'
+    as _i47;
 import 'package:client_profile/src/features/public_profile/data/api/kezin_public_profile_api.dart'
     as _i646;
 import 'package:client_profile/src/features/public_profile/data/datasources/public_profile_remote_data_source.dart'
@@ -89,7 +107,9 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
     final ownProfileApiModule = _$OwnProfileApiModule();
+    final profileEditorApiModule = _$ProfileEditorApiModule();
     final publicProfileApiModule = _$PublicProfileApiModule();
+    gh.lazySingleton<_i122.OwnProfileChanges>(() => _i122.OwnProfileChanges());
     gh.singleton<_i694.UserProfileRemoteDataSource>(
       () => _i694.UserProfileRemoteDataSourceImpl(
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
@@ -97,6 +117,11 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
     );
     gh.lazySingleton<_i466.KezinOwnProfileApi>(
       () => ownProfileApiModule.ownProfileApi(
+        gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
+      ),
+    );
+    gh.lazySingleton<_i437.KezinProfileEditorApi>(
+      () => profileEditorApiModule.profileEditorApi(
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
       ),
     );
@@ -118,6 +143,22 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
     gh.singleton<_i811.AccountRestrictionHolder>(
       () => _i82.InMemoryAccountRestrictionHolder(),
     );
+    gh.singleton<_i262.ProfileEditorRemoteDataSource>(
+      () => _i262.ProfileEditorRemoteDataSourceImpl(
+        gh<_i437.KezinProfileEditorApi>(),
+      ),
+    );
+    gh.singleton<_i363.ProfileEditorRepository>(
+      () => _i365.ProfileEditorRepositoryImpl(
+        gh<_i262.ProfileEditorRemoteDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i336.LoadProfileEditorUseCase>(
+      () => _i336.LoadProfileEditorUseCase(
+        gh<_i363.ProfileEditorRepository>(),
+        gh<_i811.CatalogRepository>(),
+      ),
+    );
     gh.singleton<_i569.UserProfileRepository>(
       () => _i328.UserProfileRepositoryImpl(
         gh<_i694.UserProfileRemoteDataSource>(),
@@ -128,9 +169,21 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
       () =>
           _i270.OwnProfileRemoteDataSourceImpl(gh<_i466.KezinOwnProfileApi>()),
     );
+    gh.lazySingleton<_i455.SaveProfileUseCase>(
+      () => _i455.SaveProfileUseCase(
+        gh<_i363.ProfileEditorRepository>(),
+        gh<_i122.OwnProfileChanges>(),
+      ),
+    );
     gh.singleton<_i525.OwnProfileRepository>(
       () => _i1056.OwnProfileRepositoryImpl(
         gh<_i270.OwnProfileRemoteDataSource>(),
+      ),
+    );
+    gh.factory<_i47.ProfileEditorBloc>(
+      () => _i47.ProfileEditorBloc(
+        gh<_i336.LoadProfileEditorUseCase>(),
+        gh<_i455.SaveProfileUseCase>(),
       ),
     );
     gh.singleton<_i295.PublicProfileRepository>(
@@ -207,9 +260,6 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
         gh<_i61.RequestAccountDeletionUseCase>(),
       ),
     );
-    gh.factory<_i707.OwnProfileBloc>(
-      () => _i707.OwnProfileBloc(gh<_i897.GetOwnProfileUseCase>()),
-    );
     gh.factoryParam<_i176.PublicProfileBloc, String, dynamic>(
       (
         userId,
@@ -232,9 +282,17 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
         gh<_i57.RevokeAllSessionsUseCase>(),
       ),
     );
+    gh.factory<_i707.OwnProfileBloc>(
+      () => _i707.OwnProfileBloc(
+        gh<_i897.GetOwnProfileUseCase>(),
+        gh<_i122.OwnProfileChanges>(),
+      ),
+    );
   }
 }
 
 class _$OwnProfileApiModule extends _i215.OwnProfileApiModule {}
+
+class _$ProfileEditorApiModule extends _i849.ProfileEditorApiModule {}
 
 class _$PublicProfileApiModule extends _i1003.PublicProfileApiModule {}

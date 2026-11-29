@@ -47,12 +47,11 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
         controller: _scrollController,
         child: KezinRefreshIndicator(
           onRefresh: () => OwnProfileView.refresh(context),
-          // The cover and the avatar stay put while the page is pulled, so
-          // the spinner opens under them.
-          edgeOffset: KezinProfileHeader.pinnedExtent(
+          // The cover stays put while the page is pulled; the spinner slides
+          // out of its bottom edge.
+          edgeOffset: KezinProfileHeader.coverExtent(
             MediaQuery.sizeOf(context).width,
           ),
-          displacement: KezinSpacing.spacing4,
           child: CustomScrollView(
             controller: _scrollController,
             physics: const AlwaysScrollableScrollPhysics(),
@@ -61,9 +60,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                 child: OwnProfileView(
                   onSettings: () =>
                       push(const UserPreferencesNotificationsRoute()),
-                  // Until the profile editor replaces the template edit screen,
-                  // which also holds Sign out.
-                  onEdit: () => push(const UserProfileEditRoute()),
+                  onEdit: () => push(const ProfileEditorRoute()),
                 ),
               ),
               SliverToBoxAdapter(
@@ -89,6 +86,8 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                       ],
                     ),
                     AppSupportItemsList(onFAQTap: () {}, onSupportTap: () {}),
+                    // Moved here from the template edit screen (Story 102.3).
+                    const ProfileSignOutGroup(),
                   ],
                 ),
               ),

@@ -679,6 +679,78 @@ abstract class ClientProfileLocalizations {
   /// In en, this message translates to:
   /// **'Back'**
   String get publicProfileBack;
+
+  /// Profile editor button label.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get profileEditorSave;
+
+  /// Snackbar after the profile changes were saved (BRQ-02 S4.1).
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get profileEditorSaved;
+
+  /// Label of the display name field of the profile editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get profileEditorNameLabel;
+
+  /// Helper under the display name field; {min} and {max} are the allowed lengths.
+  ///
+  /// In en, this message translates to:
+  /// **'{min}–{max} characters'**
+  String profileEditorNameHelper(int min, int max);
+
+  /// Inline error under the name field.
+  ///
+  /// In en, this message translates to:
+  /// **'The name must be at least {min} characters'**
+  String profileEditorNameTooShort(int min);
+
+  /// Inline error under the name field.
+  ///
+  /// In en, this message translates to:
+  /// **'The name must be at most {max} characters'**
+  String profileEditorNameTooLong(int max);
+
+  /// Inline error when the server refuses the name's form.
+  ///
+  /// In en, this message translates to:
+  /// **'The name must be {min}–{max} characters'**
+  String profileEditorNameInvalid(int min, int max);
+
+  /// Inline error when the name breaks the Community Rules.
+  ///
+  /// In en, this message translates to:
+  /// **'This name is not allowed by the Community Rules. Choose another one.'**
+  String get profileEditorNameNotAllowed;
+
+  /// Section title of the interest chips in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Interests'**
+  String get profileEditorInterestsTitle;
+
+  /// Section title of the language chips in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Languages you speak'**
+  String get profileEditorLanguagesTitle;
+
+  /// Label of the city field in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get profileEditorCityLabel;
+
+  /// Error when an interest or city is no longer in the catalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Some options have changed. Check your choices and save again.'**
+  String get profileEditorCatalogInvalid;
 }
 
 class _ClientProfileLocalizationsDelegate

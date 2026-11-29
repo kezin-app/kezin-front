@@ -289,5 +289,85 @@
   "publicProfileBack": "Back",
   "@publicProfileBack": {
     "description": "Action of the unavailable and deleted states of someone else's profile: leave the screen."
+  },
+  "profileEditorSave": "Save",
+  "@profileEditorSave": {
+    "description": "Profile editor button label."
+  },
+  "profileEditorSaved": "Saved",
+  "@profileEditorSaved": {
+    "description": "Snackbar after the profile changes were saved (BRQ-02 S4.1)."
+  },
+  "profileEditorNameLabel": "Name",
+  "@profileEditorNameLabel": {
+    "description": "Label of the display name field of the profile editor."
+  },
+  "profileEditorNameHelper": "{min}–{max} characters",
+  "@profileEditorNameHelper": {
+    "description": "Helper under the display name field; {min} and {max} are the allowed lengths.",
+    "placeholders": {
+      "min": {
+        "type": "int",
+        "example": "2"
+      },
+      "max": {
+        "type": "int",
+        "example": "40"
+      }
+    }
+  },
+  "profileEditorNameTooShort": "The name must be at least {min} characters",
+  "@profileEditorNameTooShort": {
+    "description": "Inline error under the name field.",
+    "placeholders": {
+      "min": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "profileEditorNameTooLong": "The name must be at most {max} characters",
+  "@profileEditorNameTooLong": {
+    "description": "Inline error under the name field.",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "40"
+      }
+    }
+  },
+  "profileEditorNameInvalid": "The name must be {min}–{max} characters",
+  "@profileEditorNameInvalid": {
+    "description": "Inline error when the server refuses the name's form.",
+    "placeholders": {
+      "min": {
+        "type": "int",
+        "example": "2"
+      },
+      "max": {
+        "type": "int",
+        "example": "40"
+      }
+    }
+  },
+  "profileEditorNameNotAllowed": "This name is not allowed by the Community Rules. Choose another one.",
+  "@profileEditorNameNotAllowed": {
+    "description": "Inline error when the name breaks the Community Rules."
+  },
+  "profileEditorInterestsTitle": "Interests",
+  "@profileEditorInterestsTitle": {
+    "description": "Section title of the interest chips in the editor."
+  },
+  "profileEditorLanguagesTitle": "Languages you speak",
+  "@profileEditorLanguagesTitle": {
+    "description": "Section title of the language chips in the editor."
+  },
+  "profileEditorCityLabel": "City",
+  "@profileEditorCityLabel": {
+    "description": "Label of the city field in the editor."
+  },
+  "profileEditorCatalogInvalid": "Some options have changed. Check your choices and save again.",
+  "@profileEditorCatalogInvalid": {
+    "description": "Error when an interest or city is no longer in the catalog."
   }
 }

@@ -357,4 +357,50 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
 
   @override
   String get publicProfileBack => 'Артқа';
+
+  @override
+  String get profileEditorSave => 'Сақтау';
+
+  @override
+  String get profileEditorSaved => 'Сақталды';
+
+  @override
+  String get profileEditorNameLabel => 'Аты';
+
+  @override
+  String profileEditorNameHelper(int min, int max) {
+    return '$min–$max таңба';
+  }
+
+  @override
+  String profileEditorNameTooShort(int min) {
+    return 'Аты кемінде $min таңбадан тұруы керек';
+  }
+
+  @override
+  String profileEditorNameTooLong(int max) {
+    return 'Аты көбі $max таңбадан тұруы керек';
+  }
+
+  @override
+  String profileEditorNameInvalid(int min, int max) {
+    return 'Аты $min–$max таңбадан тұруы керек';
+  }
+
+  @override
+  String get profileEditorNameNotAllowed =>
+      'Бұл атқа Қауымдастық ережелері рұқсат етпейді. Басқасын таңдаңыз.';
+
+  @override
+  String get profileEditorInterestsTitle => 'Қызығушылықтар';
+
+  @override
+  String get profileEditorLanguagesTitle => 'Сіз сөйлейтін тілдер';
+
+  @override
+  String get profileEditorCityLabel => 'Қала';
+
+  @override
+  String get profileEditorCatalogInvalid =>
+      'Кейбір нұсқалар өзгерді. Таңдауыңызды тексеріп, қайта сақтаңыз.';
 }
