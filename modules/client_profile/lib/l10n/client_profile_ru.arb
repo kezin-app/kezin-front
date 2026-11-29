@@ -169,5 +169,14 @@
   "ownReliabilityAppealUpheld": "Апелляция удовлетворена",
   "ownReliabilityAppealRejected": "Апелляция отклонена",
   "ownProfileValueUnavailable": "—",
-  "ownProfileEdit": "Изменить"
+  "ownProfileEdit": "Изменить",
+  "publicProfileRateLabel": "Явка на проведённых встречах",
+  "publicProfileLoadingTitle": "Загружаем профиль",
+  "publicProfileLoadingDescription": "Это займёт немного времени.",
+  "publicProfileErrorTitle": "Не удалось загрузить профиль",
+  "publicProfileUnavailableTitle": "Профиль недоступен",
+  "publicProfileUnavailableDescription": "Вы не можете посмотреть этот профиль.",
+  "publicProfileDeletedTitle": "Удалённый пользователь",
+  "publicProfileDeletedDescription": "Этот аккаунт удалён.",
+  "publicProfileBack": "Назад"
 }

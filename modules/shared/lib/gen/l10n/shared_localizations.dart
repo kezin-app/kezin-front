@@ -400,6 +400,12 @@ abstract class SharedLocalizations {
   /// In en, this message translates to:
   /// **'Your role cannot open this screen or this action. Ask a super admin if you need access.'**
   String get adminNotAvailableDescription;
+
+  /// Accessibility hint of the avatar in the other-view Product/Shared/ProfileHeader: it opens the photo full screen.
+  ///
+  /// In en, this message translates to:
+  /// **'View profile photo'**
+  String get profileViewAvatar;
 }
 
 class _SharedLocalizationsDelegate

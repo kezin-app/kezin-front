@@ -250,4 +250,22 @@ class ClientAppLocalizationsKk extends ClientAppLocalizations {
   @override
   String get pendingActionFailed =>
       'Әрекетті орындау мүмкін болмады. Қайталап көріңіз.';
+
+  @override
+  String get otherProfileWallTitle => 'Профильді ашу үшін тіркеліңіз';
+
+  @override
+  String get otherProfileWallDescription =>
+      'Адамдардың профильдерін тек Kezin қатысушылары көреді. Тіркелу бірнеше минутты алады.';
+
+  @override
+  String get otherProfileWallBenefitProfiles =>
+      'Ұйымдастырушылардың профильдері мен статистикасы';
+
+  @override
+  String get otherProfileWallBenefitJoin =>
+      'Кездесулерге жазылу және күту тізімі';
+
+  @override
+  String get otherProfileWallBenefitChats => 'Кездесу чаттары мен еске салулар';
 }

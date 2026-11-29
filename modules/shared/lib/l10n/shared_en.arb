@@ -201,5 +201,9 @@
   },
   "@adminNotAvailableDescription": {
     "description": "Description under the not-available title of the Web Admin."
+  },
+  "profileViewAvatar": "View profile photo",
+  "@profileViewAvatar": {
+    "description": "Accessibility hint of the avatar in the other-view Product/Shared/ProfileHeader: it opens the photo full screen."
   }
 }

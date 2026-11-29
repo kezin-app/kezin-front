@@ -179,4 +179,7 @@ class SharedLocalizationsEn extends SharedLocalizations {
   @override
   String get adminNotAvailableDescription =>
       'Your role cannot open this screen or this action. Ask a super admin if you need access.';
+
+  @override
+  String get profileViewAvatar => 'View profile photo';
 }

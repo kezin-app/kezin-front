@@ -249,4 +249,20 @@ class ClientAppLocalizationsEn extends ClientAppLocalizations {
 
   @override
   String get pendingActionFailed => 'Could not complete the action. Try again.';
+
+  @override
+  String get otherProfileWallTitle => 'Register to open the profile';
+
+  @override
+  String get otherProfileWallDescription =>
+      'Profiles are visible only to Kezin members. Registration takes a couple of minutes.';
+
+  @override
+  String get otherProfileWallBenefitProfiles => 'Organizer profiles and stats';
+
+  @override
+  String get otherProfileWallBenefitJoin => 'Joining meetups and the waitlist';
+
+  @override
+  String get otherProfileWallBenefitChats => 'Meetup chats and reminders';
 }

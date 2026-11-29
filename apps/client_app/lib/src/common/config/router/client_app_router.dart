@@ -4,12 +4,14 @@ import 'package:client_app/src/common/presentation/screens/main_navigation_scree
 import 'package:client_app/src/common/presentation/screens/my_events_tab_screen.dart';
 import 'package:client_app/src/common/presentation/screens/notifications_tab_screen.dart';
 import 'package:client_app/src/common/presentation/screens/profile_tab_screen.dart';
+import 'package:client_app/src/common/presentation/screens/profile_wall_screen.dart';
 import 'package:client_app/src/common/presentation/screens/root_navigation_screen.dart';
 import 'package:client_app/src/common/presentation/screens/splash_screen.dart';
 import 'package:client_app/src/common/presentation/screens/user_profile_screen.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_preferences/client_preferences.dart';
 import 'package:client_profile/client_profile.dart';
+import 'package:flutter/widgets.dart';
 
 part 'client_app_router.gr.dart';
 
@@ -20,6 +22,10 @@ class ClientAppRouter extends RootStackRouter {
     // Over the whole app, pushed by the phone verification gate (Story
     // 101.4, D5).
     ...clientAuthPhoneVerificationRoutes,
+    // Over the whole app, pushed by the `ProfileRouteContract` opener (Story
+    // 102.2, D2): the public profile, or the wall for a guest.
+    ...clientProfilePublicRoutes,
+    AutoRoute(page: ProfileWallRoute.page, path: '/profile-wall'),
     AutoRoute(
       page: RootNavigationRoute.page,
       path: '/',

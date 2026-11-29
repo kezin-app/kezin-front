@@ -625,6 +625,60 @@ abstract class ClientProfileLocalizations {
   /// In en, this message translates to:
   /// **'Edit'**
   String get ownProfileEdit;
+
+  /// Label of the attendance-rate tile on someone else's profile (BRQ-02 S2.1). Gender-neutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance at hosted events'**
+  String get publicProfileRateLabel;
+
+  /// Title of the loading state of someone else's profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the profile'**
+  String get publicProfileLoadingTitle;
+
+  /// Description of the loading state of someone else's profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Just a moment.'**
+  String get publicProfileLoadingDescription;
+
+  /// Title of the error state of someone else's profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the profile'**
+  String get publicProfileErrorTitle;
+
+  /// Title when the owner blocked the viewer (BRQ-02 A1, AC2).
+  ///
+  /// In en, this message translates to:
+  /// **'Profile not available'**
+  String get publicProfileUnavailableTitle;
+
+  /// Description when the owner blocked the viewer (BRQ-02 A1, AC2).
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot view this profile.'**
+  String get publicProfileUnavailableDescription;
+
+  /// Title for a deleted or deletion-pending account (BRQ-02 A2).
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted user'**
+  String get publicProfileDeletedTitle;
+
+  /// Description for a deleted or deletion-pending account (BRQ-02 A2).
+  ///
+  /// In en, this message translates to:
+  /// **'This account has been deleted.'**
+  String get publicProfileDeletedDescription;
+
+  /// Action of the unavailable and deleted states of someone else's profile: leave the screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get publicProfileBack;
 }
 
 class _ClientProfileLocalizationsDelegate

@@ -335,4 +335,32 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
 
   @override
   String get ownProfileEdit => 'Изменить';
+
+  @override
+  String get publicProfileRateLabel => 'Явка на проведённых встречах';
+
+  @override
+  String get publicProfileLoadingTitle => 'Загружаем профиль';
+
+  @override
+  String get publicProfileLoadingDescription => 'Это займёт немного времени.';
+
+  @override
+  String get publicProfileErrorTitle => 'Не удалось загрузить профиль';
+
+  @override
+  String get publicProfileUnavailableTitle => 'Профиль недоступен';
+
+  @override
+  String get publicProfileUnavailableDescription =>
+      'Вы не можете посмотреть этот профиль.';
+
+  @override
+  String get publicProfileDeletedTitle => 'Удалённый пользователь';
+
+  @override
+  String get publicProfileDeletedDescription => 'Этот аккаунт удалён.';
+
+  @override
+  String get publicProfileBack => 'Назад';
 }
