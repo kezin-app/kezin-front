@@ -1,4 +1,5 @@
 import 'package:client_profile/src/common/presentation/extensions/client_profile_context_x.dart';
+import 'package:client_profile/src/features/own_profile/presentation/widgets/own_profile_skeleton.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
@@ -17,11 +18,7 @@ class OwnProfileLoadState extends StatelessWidget {
     final l10n = context.l10n;
     final failure = this.failure;
     if (failure == null) {
-      return KezinAnswerPage(
-        status: KezinAnswerPageStatus.loading,
-        title: l10n.ownProfileLoadingTitle,
-        description: l10n.ownProfileLoadingDescription,
-      );
+      return const OwnProfileSkeleton();
     }
     final offline = failure is NoConnectionFailure;
     return KezinAnswerPage(

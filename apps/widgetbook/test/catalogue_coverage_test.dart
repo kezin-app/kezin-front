@@ -21,6 +21,9 @@ const _notInCatalogue = <String, String>{
   'KezinRefreshIndicator':
       'Pull-to-refresh wrapper around a scroll view; its spinner shows in '
       'the screens that refresh.',
+  'KezinSkeletonBone':
+      'Building block of custom skeleton layouts, sized by the real content '
+      'it stands in for; its look is the Skeleton use case.',
   'KezinShimmerScope':
       'Animation scope of the skeletons; shown in the Skeleton use case.',
 };

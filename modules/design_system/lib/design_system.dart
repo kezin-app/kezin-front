@@ -40,6 +40,7 @@ export 'src/common/feedback/kezin_progress.dart';
 export 'src/common/feedback/kezin_refresh_indicator.dart';
 export 'src/common/feedback/kezin_shimmer_scope.dart';
 export 'src/common/feedback/kezin_skeleton.dart';
+export 'src/common/feedback/kezin_skeleton_bone.dart';
 export 'src/common/feedback/kezin_snackbar.dart';
 export 'src/common/feedback/kezin_state_view.dart';
 export 'src/common/inputs/forms/kezin_form_field.dart';
