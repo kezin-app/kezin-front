@@ -37,6 +37,7 @@ export 'src/common/display/kezin_status_label.dart';
 export 'src/common/feedback/kezin_answer_page.dart';
 export 'src/common/feedback/kezin_banner.dart';
 export 'src/common/feedback/kezin_progress.dart';
+export 'src/common/feedback/kezin_refresh_indicator.dart';
 export 'src/common/feedback/kezin_shimmer_scope.dart';
 export 'src/common/feedback/kezin_skeleton.dart';
 export 'src/common/feedback/kezin_snackbar.dart';

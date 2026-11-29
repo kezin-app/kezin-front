@@ -158,6 +158,12 @@ Never write methods or functions that return a widget (e.g.
 `Widget _buildHeader()`); extract a widget class instead, `const` where
 possible. Strict, no exceptions except `build`, builder callbacks
 (`builder:`, `itemBuilder:`) and framework overrides.
+Pull to refresh uses one widget everywhere: `KezinRefreshIndicator` from
+`design_system`. Do not use `RefreshIndicator` (adaptive or not),
+`CupertinoSliverRefreshControl`, `CircularProgressIndicator` as a pull
+spinner, or a custom one, so every screen shows the same spinner. A screen
+whose header stays put while the page is pulled passes the header's height as
+`edgeOffset`.
 Keep Blocs and Cubits focused on state coordination; never call
 `Analytics.track` from them. Track business-operation success or failure in the
 owning use case after the repository result, with event definitions under that

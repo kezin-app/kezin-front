@@ -48,7 +48,7 @@ class SessionsScreen extends StatelessWidget
 
         return Scaffold(
           appBar: AppBar(title: Text(context.l10n.sessionsTitle)),
-          body: RefreshIndicator.adaptive(
+          body: KezinRefreshIndicator(
             onRefresh: () => _refresh(context),
             child: CustomScrollView(
               physics: const AlwaysScrollableScrollPhysics(),

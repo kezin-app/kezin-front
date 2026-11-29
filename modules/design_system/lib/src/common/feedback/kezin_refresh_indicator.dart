@@ -1,0 +1,49 @@
+import 'package:design_system/src/foundation/extensions/build_context_kezin_x.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// The one pull-to-refresh of the app: wrap the scroll view of a screen that
+/// reloads its content.
+///
+/// The spinner is the same on every platform and screen (`Primary` on
+/// `Surface Container High`). It appears [displacement] below [edgeOffset]
+/// from the top of the scroll view; a screen with a header that stays put
+/// while the page is pulled passes the header's height as [edgeOffset], so
+/// the spinner opens beneath it instead of over it.
+///
+/// [onRefresh] completes when the reload ends; the spinner goes away then.
+/// The scroll view needs `AlwaysScrollableScrollPhysics` to be pulled when
+/// its content is short.
+class KezinRefreshIndicator extends StatelessWidget {
+  const KezinRefreshIndicator({
+    required this.onRefresh,
+    required this.child,
+    this.edgeOffset = 0,
+    this.displacement = 40,
+    super.key,
+  });
+
+  /// Reloads the content; completes when the request ends.
+  final RefreshCallback onRefresh;
+
+  /// The scroll view.
+  final Widget child;
+
+  /// Distance of the spinner's start from the top of the scroll view.
+  final double edgeOffset;
+
+  /// Distance of the spinner from [edgeOffset] while it spins.
+  final double displacement;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.kezinColors;
+    return RefreshIndicator(
+      onRefresh: onRefresh,
+      edgeOffset: edgeOffset,
+      displacement: displacement,
+      color: scheme.primary,
+      backgroundColor: scheme.surfaceContainerHigh,
+      child: child,
+    );
+  }
+}

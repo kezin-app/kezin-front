@@ -1,6 +1,7 @@
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/src/localization/shared_localization_context_x.dart';
+import 'package:shared/src/ui/common/internal/kezin_overscroll_pin.dart';
 import 'package:shared/src/ui/common/internal/kezin_product_fallback_width.dart';
 
 /// Figma `View` of `Product/Shared/ProfileHeader`.
@@ -49,6 +50,12 @@ enum KezinProfileUpload {
 /// location and reliability never go in [meta] (BRQ-02 R1). An empty
 /// [commercialLabel] hides like null. Without a width bound the header
 /// takes the Figma 440.
+///
+/// While the scroll view above is pulled past its start (pull to refresh),
+/// the cover and the avatar stay in place and the identity column moves
+/// down; [pinnedExtent] is the height of that part, for the refresh
+/// indicator's `edgeOffset`. [refreshing] opens a gap below it for the
+/// refresh spinner.
 class KezinProfileHeader extends StatelessWidget {
   const KezinProfileHeader({
     required this.name,
@@ -68,8 +75,20 @@ class KezinProfileHeader extends StatelessWidget {
     this.onSettings,
     this.onBack,
     this.onMore,
+    this.refreshing = false,
     super.key,
   });
+
+  /// Height of the cover with the avatar row for a header [width] wide:
+  /// the part that stays in place while the page is pulled down.
+  static double pinnedExtent(double width) {
+    final coverHeight = width / KezinSize.profileCoverAspect;
+    final overlap = coverHeight * KezinSize.profileAvatarOverlapShare;
+    return coverHeight + KezinSize.profileAvatarRing - overlap;
+  }
+
+  /// Room under the cover and avatar for the refresh spinner.
+  static const double refreshGap = KezinSpacing.spacing40;
 
   final KezinProfileView view;
 
@@ -119,6 +138,10 @@ class KezinProfileHeader extends StatelessWidget {
   /// More icon button (other view); null hides it.
   final VoidCallback? onMore;
 
+  /// The page is reloading: the identity column makes room for the spinner
+  /// under the cover and avatar.
+  final bool refreshing;
+
   @override
   Widget build(BuildContext context) {
     final scheme = context.kezinColors;
@@ -141,66 +164,72 @@ class KezinProfileHeader extends StatelessWidget {
               final coverHeight =
                   constraints.maxWidth / KezinSize.profileCoverAspect;
               final overlap = coverHeight * KezinSize.profileAvatarOverlapShare;
-              return Stack(
-                children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      SizedBox(
-                        height: coverHeight,
-                        child: _Cover(
-                          cover: cover,
-                          coverAlt: coverAlt,
-                          uploading: upload == KezinProfileUpload.cover,
-                          progress: uploadProgress,
-                          onTap: own && upload != KezinProfileUpload.cover
-                              ? onCoverTap
-                              : null,
+              return KezinOverscrollPin(
+                child: Stack(
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        SizedBox(
+                          height: coverHeight,
+                          child: _Cover(
+                            cover: cover,
+                            coverAlt: coverAlt,
+                            uploading: upload == KezinProfileUpload.cover,
+                            progress: uploadProgress,
+                            onTap: own && upload != KezinProfileUpload.cover
+                                ? onCoverTap
+                                : null,
+                          ),
                         ),
+                        SizedBox(height: KezinSize.profileAvatarRing - overlap),
+                      ],
+                    ),
+                    PositionedDirectional(
+                      top: KezinSpacing.spacing12,
+                      start: KezinSpacing.spacing16,
+                      end: KezinSpacing.spacing16,
+                      child: _TopActions(
+                        own: own,
+                        onPhoto: cover != null,
+                        coverActionLabel: coverActionLabel,
+                        onCoverAction: upload == KezinProfileUpload.cover
+                            ? null
+                            : onCoverTap,
+                        onSettings: onSettings,
+                        onBack: onBack,
+                        onMore: onMore,
                       ),
-                      SizedBox(height: KezinSize.profileAvatarRing - overlap),
-                    ],
-                  ),
-                  PositionedDirectional(
-                    top: KezinSpacing.spacing12,
-                    start: KezinSpacing.spacing16,
-                    end: KezinSpacing.spacing16,
-                    child: _TopActions(
-                      own: own,
-                      onPhoto: cover != null,
-                      coverActionLabel: coverActionLabel,
-                      onCoverAction: upload == KezinProfileUpload.cover
-                          ? null
-                          : onCoverTap,
-                      onSettings: onSettings,
-                      onBack: onBack,
-                      onMore: onMore,
                     ),
-                  ),
-                  PositionedDirectional(
-                    bottom: 0,
-                    start: KezinSpacing.spacing16,
-                    end: KezinSpacing.spacing16,
-                    child: _AvatarRow(
-                      name: name,
-                      avatar: avatar,
-                      own: own,
-                      uploading: upload == KezinProfileUpload.avatar,
-                      progress: uploadProgress,
-                      onAvatarTap: upload != KezinProfileUpload.avatar
-                          ? onAvatarTap
-                          : null,
-                      editLabel: own ? editLabel : null,
-                      onEdit: onEdit,
+                    PositionedDirectional(
+                      bottom: 0,
+                      start: KezinSpacing.spacing16,
+                      end: KezinSpacing.spacing16,
+                      child: _AvatarRow(
+                        name: name,
+                        avatar: avatar,
+                        own: own,
+                        uploading: upload == KezinProfileUpload.avatar,
+                        progress: uploadProgress,
+                        onAvatarTap: upload != KezinProfileUpload.avatar
+                            ? onAvatarTap
+                            : null,
+                        editLabel: own ? editLabel : null,
+                        onEdit: onEdit,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               );
             },
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: KezinSpacing.spacing16,
+          AnimatedPadding(
+            duration: KezinMotion.durationMedium,
+            curve: KezinMotion.easingStandard,
+            padding: EdgeInsetsDirectional.only(
+              start: KezinSpacing.spacing16,
+              end: KezinSpacing.spacing16,
+              top: refreshing ? refreshGap : 0,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

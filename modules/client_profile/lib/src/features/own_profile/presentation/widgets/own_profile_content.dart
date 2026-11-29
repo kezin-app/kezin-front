@@ -16,12 +16,17 @@ class OwnProfileContent extends StatelessWidget {
     required this.profile,
     this.onSettings,
     this.onEdit,
+    this.refreshing = false,
     super.key,
   });
 
   final OwnProfile profile;
   final VoidCallback? onSettings;
   final VoidCallback? onEdit;
+
+  /// The profile is reloading: the header leaves room for the refresh
+  /// spinner under the cover.
+  final bool refreshing;
 
   @override
   Widget build(BuildContext context) {
