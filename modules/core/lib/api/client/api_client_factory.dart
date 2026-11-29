@@ -11,6 +11,7 @@ class ApiClientFactory {
   Future<void> Function()? _unauthorizedHandler;
   Future<void> Function(SessionEndReason reason)? _sessionEndHandler;
   Future<void> Function(AccountStateReport report)? _accountStateHandler;
+  void Function()? _serviceUnavailableHandler;
 
   void registerHeadersProvider(ApiRequestHeadersProvider provider) {
     if (_headersProviders.any((item) => identical(item, provider))) {
@@ -48,6 +49,19 @@ class ApiClientFactory {
   ) {
     if (identical(_accountStateHandler, handler)) {
       _accountStateHandler = null;
+    }
+  }
+
+  /// Called when the service answers that it is unavailable (HTTP 502, 504,
+  /// or 503 other than a single `DEPENDENCY_UNAVAILABLE`), the signal of
+  /// planned maintenance (Story 101.9, D4). The request still fails.
+  void registerServiceUnavailableHandler(void Function() handler) {
+    _serviceUnavailableHandler = handler;
+  }
+
+  void unregisterServiceUnavailableHandler(void Function() handler) {
+    if (identical(_serviceUnavailableHandler, handler)) {
+      _serviceUnavailableHandler = null;
     }
   }
 
@@ -133,6 +147,14 @@ class ApiClientFactory {
       ),
     );
     dio.interceptors.add(
+      InterceptorsWrapper(
+        onError: (error, handler) {
+          if (isServiceUnavailable(error)) _serviceUnavailableHandler?.call();
+          handler.next(error);
+        },
+      ),
+    );
+    dio.interceptors.add(
       TalkerDioLogger(
         talker: talker,
         settings: const TalkerDioLoggerSettings(
@@ -145,4 +167,18 @@ class ApiClientFactory {
 
     return dio;
   }
+}
+
+/// The answer says the whole service is unavailable: 502, 504, or 503 that
+/// is not the `DEPENDENCY_UNAVAILABLE` of one dependency (a media service,
+/// say), which is no maintenance.
+@visibleForTesting
+bool isServiceUnavailable(DioException error) {
+  final response = error.response;
+  final status = response?.statusCode;
+  if (status == 502 || status == 504) return true;
+  if (status != 503) return false;
+  final data = response?.data;
+  final details = data is Map ? data['details'] : null;
+  return !(details is Map && details['error_code'] == 'DEPENDENCY_UNAVAILABLE');
 }

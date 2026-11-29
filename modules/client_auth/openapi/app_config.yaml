@@ -117,9 +117,27 @@ components:
           - $ref: '#/components/schemas/AppConfigVersionGate'
           - type: 'null'
           description: Null when X-Client-Platform is missing.
+        maintenance:
+          oneOf:
+          - $ref: '#/components/schemas/AppConfigMaintenance'
+          - type: 'null'
+          description: Planned maintenance window (Story 101.9, D1). Not in the contract yet; absent or null means none.
       description: 'Slice of the contract response: only the version gate. `map`, `limits` and `fetched_at`
         are left out on purpose, and unknown keys are accepted, so a field added there never hides an
         update.'
+    AppConfigMaintenance:
+      type: object
+      additionalProperties: true
+      required:
+      - starts_at
+      - ends_at
+      properties:
+        starts_at:
+          type: string
+          format: date-time
+        ends_at:
+          type: string
+          format: date-time
     AppConfigVersionGate:
       type: object
       additionalProperties: true

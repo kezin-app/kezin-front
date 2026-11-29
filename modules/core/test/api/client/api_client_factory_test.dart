@@ -47,6 +47,62 @@ void main() {
     }
   }
 
+  Future<int> callWithStatus(
+    int status, {
+    Map<String, Object?>? details,
+  }) async {
+    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    addTearDown(() => server.close(force: true));
+    server.listen((request) async {
+      await request.drain<void>();
+      request.response
+        ..statusCode = status
+        ..headers.contentType = ContentType.json
+        ..write(
+          jsonEncode({
+            'message': 'x',
+            'code': status,
+            'details': {'status_code': status, ...?details},
+          }),
+        );
+      await request.response.close();
+    });
+    var told = 0;
+    factory.registerServiceUnavailableHandler(() => told++);
+    final client = factory.createPublic(
+      config: ApiConfig(baseUrl: 'http://127.0.0.1:${server.port}'),
+    );
+    try {
+      await client.get<void>('/v1/app-config');
+    } on Object {
+      // The failure itself is not under test.
+    }
+    return told;
+  }
+
+  group('service unavailable', () {
+    test('503, 502 and 504 are reported', () async {
+      expect(await callWithStatus(503), 1);
+      expect(await callWithStatus(502), 1);
+      expect(await callWithStatus(504), 1);
+    });
+
+    test('a single dependency being down is not', () async {
+      expect(
+        await callWithStatus(
+          503,
+          details: {'error_code': 'DEPENDENCY_UNAVAILABLE'},
+        ),
+        0,
+      );
+    });
+
+    test('other errors are not', () async {
+      expect(await callWithStatus(500), 0);
+      expect(await callWithStatus(404), 0);
+    });
+  });
+
   test('delivers the reason to the session-end handler', () async {
     final reasons = <SessionEndReason>[];
     factory.registerSessionEndHandler((reason) async => reasons.add(reason));
