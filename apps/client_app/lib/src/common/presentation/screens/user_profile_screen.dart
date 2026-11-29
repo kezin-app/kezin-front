@@ -45,8 +45,14 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
       // Re-tapping the Profile tab scrolls back to the top (BRQ-01 R18).
       body: MainTabScrollToTop(
         controller: _scrollController,
-        child: RefreshIndicator(
+        child: KezinRefreshIndicator(
           onRefresh: () => OwnProfileView.refresh(context),
+          // The cover and the avatar stay put while the page is pulled, so
+          // the spinner opens under them.
+          edgeOffset: KezinProfileHeader.pinnedExtent(
+            MediaQuery.sizeOf(context).width,
+          ),
+          displacement: KezinSpacing.spacing4,
           child: CustomScrollView(
             controller: _scrollController,
             physics: const AlwaysScrollableScrollPhysics(),
