@@ -3,9 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
-Future<void> _pump(
-  WidgetTester tester,
-) async {
+Future<void> _pump(WidgetTester tester, {bool refreshing = false}) async {
   tester.view.physicalSize = const Size(390, 800);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -27,6 +25,7 @@ Future<void> _pump(
               child: KezinProfileHeader(
                 view: KezinProfileView.own,
                 name: 'Айдана К.',
+                refreshing: refreshing,
               ),
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 1200)),
@@ -53,6 +52,21 @@ void main() {
     expect(tester.getTopLeft(name).dy, greaterThan(nameTop));
     await gesture.up();
     await tester.pumpAndSettle();
+  });
+
+  testWidgets('refreshing moves the name down by the refresh gap', (
+    tester,
+  ) async {
+    await _pump(tester);
+    final before = tester.getTopLeft(find.text('Айдана К.')).dy;
+
+    await _pump(tester, refreshing: true);
+    await tester.pumpAndSettle();
+
+    expect(
+      tester.getTopLeft(find.text('Айдана К.')).dy - before,
+      KezinProfileHeader.refreshGap,
+    );
   });
 
   test('the cover extent follows the cover aspect', () {

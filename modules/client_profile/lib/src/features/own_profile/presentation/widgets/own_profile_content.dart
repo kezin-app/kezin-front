@@ -18,6 +18,7 @@ class OwnProfileContent extends StatelessWidget {
     this.onSettings,
     this.onEdit,
     this.photos,
+    this.refreshing = false,
     super.key,
   });
 
@@ -28,6 +29,10 @@ class OwnProfileContent extends StatelessWidget {
   /// What the Profile tab does with the photos (Story 102.4); without it
   /// the avatar opens full screen and the cover is inert.
   final OwnProfilePhotos? photos;
+
+  /// The profile is reloading: the header leaves room for the refresh
+  /// spinner under the cover.
+  final bool refreshing;
 
   @override
   Widget build(BuildContext context) {
@@ -52,6 +57,7 @@ class OwnProfileContent extends StatelessWidget {
       children: [
         KezinProfileHeader(
           view: KezinProfileView.own,
+          refreshing: refreshing,
           name: profile.displayName,
           meta: profile.metaText(l10n),
           commercialLabel: profile.isCommercial

@@ -24,7 +24,7 @@ class KezinRefreshIndicator extends StatefulWidget {
     required this.onRefresh,
     required this.child,
     this.edgeOffset = 0,
-    this.displacement = KezinSpacing.spacing8,
+    this.displacement = KezinSpacing.spacing40,
     super.key,
   });
 

@@ -66,6 +66,7 @@ class OwnProfileView extends StatelessWidget with UiFailureHandlerMixin {
             onSettings: onSettings,
             onEdit: onEdit,
             photos: photos,
+            refreshing: state.status.isLoading,
           );
         }
         return OwnProfileLoadState(
