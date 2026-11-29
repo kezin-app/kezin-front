@@ -1,3 +1,4 @@
+import 'package:design_system/src/common/actions/internal/kezin_action_spinner.dart';
 import 'package:design_system/src/foundation/extensions/build_context_kezin_x.dart';
 import 'package:design_system/src/foundation/tokens/kezin_motion.dart';
 import 'package:design_system/src/foundation/tokens/kezin_spacing.dart';
@@ -6,13 +7,14 @@ import 'package:material_ui/material_ui.dart';
 /// The one pull-to-refresh of the app: wrap the scroll view of a screen that
 /// reloads its content.
 ///
-/// The spinner is the same on every platform and screen: a plain `Primary`
-/// ring, no background and no arrowhead. It slides out of the line
-/// [edgeOffset] from the top of the scroll view, fully visible from the first
-/// pixel of the pull (no fade-in), and stops [displacement] below that line
-/// while it spins. A screen with a header that stays put while the page is
-/// pulled passes the header's height as [edgeOffset], so the spinner comes out
-/// from under it instead of appearing over it.
+/// The spinner is the same on every platform and screen: a small plain
+/// `Primary` ring (the action spinner), no background and no arrowhead. It
+/// slides out of the line [edgeOffset] from the top of the scroll view, fully
+/// visible from the first pixel of the pull (no fade-in), and stops
+/// [displacement] below that line while it spins. A screen with a header that
+/// stays put while the page is pulled passes the header's height as
+/// [edgeOffset], so the spinner comes out from under it instead of appearing
+/// over it.
 ///
 /// [onRefresh] completes when the reload ends; the spinner goes away then.
 /// The scroll view needs `AlwaysScrollableScrollPhysics` to be pulled when
@@ -157,12 +159,14 @@ class _SpinnerReveal extends StatelessWidget {
       ),
       child: Padding(
         padding: EdgeInsets.only(top: displacement),
-        child: CircularProgressIndicator(
-          semanticsLabel: MaterialLocalizations.of(
+        child: Semantics(
+          label: MaterialLocalizations.of(
             context,
           ).refreshIndicatorSemanticLabel,
-          value: spinning ? null : 0.75,
-          color: scheme.primary,
+          child: KezinActionSpinner(
+            color: scheme.primary,
+            value: spinning ? null : 0.75,
+          ),
         ),
       ),
     );

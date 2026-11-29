@@ -1,4 +1,5 @@
 import 'package:design_system/design_system.dart';
+import 'package:design_system/src/common/actions/internal/kezin_action_spinner.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -50,14 +51,13 @@ void main() {
     expect(tester.getSize(reveal).height, greaterThan(0));
     expect(
       tester.getSize(reveal).height,
-      lessThan(tester.getSize(find.byType(CircularProgressIndicator)).height),
+      lessThan(tester.getSize(find.byType(KezinActionSpinner)).height),
     );
-    final spinner = tester.widget<CircularProgressIndicator>(
-      find.byType(CircularProgressIndicator),
+    final spinner = tester.widget<KezinActionSpinner>(
+      find.byType(KezinActionSpinner),
     );
     // Fully opaque from the start: no fade-in.
-    expect(spinner.color?.a, 1);
-    expect(spinner.backgroundColor, isNull);
+    expect(spinner.color.a, 1);
 
     await gesture.up();
     await tester.pumpAndSettle();
