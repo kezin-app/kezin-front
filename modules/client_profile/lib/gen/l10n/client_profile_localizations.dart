@@ -751,6 +751,144 @@ abstract class ClientProfileLocalizations {
   /// In en, this message translates to:
   /// **'Some options have changed. Check your choices and save again.'**
   String get profileEditorCatalogInvalid;
+
+  /// Title of the action sheet of the avatar (BRQ-02 S9 step 1).
+  ///
+  /// In en, this message translates to:
+  /// **'Profile photo'**
+  String get photoSheetAvatarTitle;
+
+  /// Title of the action sheet of the cover.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover'**
+  String get photoSheetCoverTitle;
+
+  /// Avatar action: pick a new photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get photoChange;
+
+  /// Avatar action: edit the description read by screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo description'**
+  String get photoDescribe;
+
+  /// Avatar action: remove the photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get photoRemove;
+
+  /// Cover action label on the profile when there is no cover.
+  ///
+  /// In en, this message translates to:
+  /// **'Add cover'**
+  String get coverAdd;
+
+  /// Cover action: pick a new cover.
+  ///
+  /// In en, this message translates to:
+  /// **'Change cover'**
+  String get coverChange;
+
+  /// Cover action: edit the description.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover description'**
+  String get coverDescribe;
+
+  /// Cover action: remove the cover.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove cover'**
+  String get coverRemove;
+
+  /// Title of the system crop editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop photo'**
+  String get photoEditorTitle;
+
+  /// Snackbar after a photo was uploaded (S9 step 3).
+  ///
+  /// In en, this message translates to:
+  /// **'Photo updated'**
+  String get photoUpdated;
+
+  /// Snackbar after a photo was removed (S9 step 5).
+  ///
+  /// In en, this message translates to:
+  /// **'Photo removed'**
+  String get photoRemoved;
+
+  /// Action of the removal Snackbar (A21).
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get photoUndo;
+
+  /// Title of the description sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get photoDescriptionTitle;
+
+  /// Label of the description field.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get photoDescriptionLabel;
+
+  /// Helper of the description field; {max} is the limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {max} characters. Screen readers read it aloud.'**
+  String photoDescriptionHelper(int max);
+
+  /// Saves the description.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get photoDescriptionSave;
+
+  /// Snackbar after the description was saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Description saved'**
+  String get photoDescriptionSaved;
+
+  /// Reason shown when the photo is over 10 MB (A14, A19).
+  ///
+  /// In en, this message translates to:
+  /// **'The photo is larger than 10 MB. Choose a smaller one.'**
+  String get photoErrorTooLarge;
+
+  /// Reason shown for another format (A14, A19).
+  ///
+  /// In en, this message translates to:
+  /// **'Use a JPEG, PNG or HEIC photo.'**
+  String get photoErrorFormat;
+
+  /// Title of the state shown when library access is denied (A20).
+  ///
+  /// In en, this message translates to:
+  /// **'Allow access to your photos'**
+  String get photoAccessTitle;
+
+  /// Explanation of the denied-access state.
+  ///
+  /// In en, this message translates to:
+  /// **'Kezin needs access to your photo library to set a photo. Your profile has not changed.'**
+  String get photoAccessDescription;
+
+  /// Opens the system settings of the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get photoAccessOpenSettings;
 }
 
 class _ClientProfileLocalizationsDelegate

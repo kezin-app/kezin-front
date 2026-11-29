@@ -12,6 +12,7 @@ dependencies:
   flutter:
     sdk: flutter
 
+  app_settings: ^9.0.1
   auto_route: ^11.1.0
   bloc_concurrency: ^0.3.0
   core:
@@ -24,6 +25,8 @@ dependencies:
   equatable: ^3.0.0
   flutter_bloc: ^9.1.1
   flutter_slidable: ^5.2.0
+  image_cropper: ^14.0.0
+  image_picker: ^1.2.1
   freezed_annotation: ^3.1.0
   get_it: ^9.2.0
   injectable: ^3.0.0

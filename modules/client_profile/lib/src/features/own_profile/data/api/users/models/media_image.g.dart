@@ -12,9 +12,10 @@ MediaImage _$MediaImageFromJson(Map<String, dynamic> json) {
   $checkKeys(
     json,
     requiredKeys: const ['url', 'alt_text'],
-    disallowNullValues: const ['url', 'width', 'height'],
+    disallowNullValues: const ['media_id', 'url', 'width', 'height'],
   );
   return MediaImage(
+    mediaId: json['media_id'] as String?,
     url: json['url'] as String,
     altText: json['alt_text'] as String?,
     width: MediaImage._read_width(json['width']),
@@ -30,6 +31,7 @@ MediaImage _$MediaImageFromJson(Map<String, dynamic> json) {
 
 Map<String, dynamic> _$MediaImageToJson(MediaImage instance) =>
     <String, dynamic>{
+      'media_id': ?instance.mediaId,
       'url': instance.url,
       'alt_text': instance.altText,
       'width': ?MediaImage._write_width(instance.width),

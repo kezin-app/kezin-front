@@ -409,4 +409,78 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
   @override
   String get profileEditorCatalogInvalid =>
       'Некоторые варианты изменились. Проверьте выбор и сохраните снова.';
+
+  @override
+  String get photoSheetAvatarTitle => 'Фото профиля';
+
+  @override
+  String get photoSheetCoverTitle => 'Обложка';
+
+  @override
+  String get photoChange => 'Изменить фото';
+
+  @override
+  String get photoDescribe => 'Описание фото';
+
+  @override
+  String get photoRemove => 'Удалить фото';
+
+  @override
+  String get coverAdd => 'Добавить обложку';
+
+  @override
+  String get coverChange => 'Изменить обложку';
+
+  @override
+  String get coverDescribe => 'Описание обложки';
+
+  @override
+  String get coverRemove => 'Удалить обложку';
+
+  @override
+  String get photoEditorTitle => 'Обрезка фото';
+
+  @override
+  String get photoUpdated => 'Фото обновлено';
+
+  @override
+  String get photoRemoved => 'Фото удалено';
+
+  @override
+  String get photoUndo => 'Отменить';
+
+  @override
+  String get photoDescriptionTitle => 'Описание';
+
+  @override
+  String get photoDescriptionLabel => 'Описание';
+
+  @override
+  String photoDescriptionHelper(int max) {
+    return 'До $max символов. Его зачитывают программы чтения с экрана.';
+  }
+
+  @override
+  String get photoDescriptionSave => 'Сохранить';
+
+  @override
+  String get photoDescriptionSaved => 'Описание сохранено';
+
+  @override
+  String get photoErrorTooLarge =>
+      'Фото больше 10 МБ. Выберите файл меньшего размера.';
+
+  @override
+  String get photoErrorFormat =>
+      'Используйте фото в формате JPEG, PNG или HEIC.';
+
+  @override
+  String get photoAccessTitle => 'Разрешите доступ к фото';
+
+  @override
+  String get photoAccessDescription =>
+      'Kezin нужен доступ к фотографиям на устройстве, чтобы поставить фото. Профиль не изменился.';
+
+  @override
+  String get photoAccessOpenSettings => 'Открыть настройки';
 }

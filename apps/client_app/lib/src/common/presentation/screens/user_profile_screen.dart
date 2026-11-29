@@ -18,9 +18,14 @@ class UserProfileScreen extends StatefulWidget implements AutoRouteWrapper {
   const UserProfileScreen({super.key});
 
   @override
-  Widget wrappedRoute(BuildContext context) => BlocProvider(
-    create: (context) =>
-        context.di<OwnProfileBloc>()..add(const OwnProfileEvent.started()),
+  Widget wrappedRoute(BuildContext context) => MultiBlocProvider(
+    providers: [
+      BlocProvider(
+        create: (context) =>
+            context.di<OwnProfileBloc>()..add(const OwnProfileEvent.started()),
+      ),
+      BlocProvider(create: (context) => context.di<ProfilePhotosBloc>()),
+    ],
     child: this,
   );
 
@@ -35,6 +40,22 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
   void dispose() {
     _scrollController.dispose();
     super.dispose();
+  }
+
+  /// The photo of [kind] on the profile now shown (Story 102.4).
+  static ProfilePhoto? _photoOf(BuildContext context, PhotoKind kind) {
+    final profile = context.read<OwnProfileBloc>().state.profile;
+    final image = switch (kind) {
+      PhotoKind.avatar => profile?.avatar,
+      PhotoKind.cover => profile?.cover,
+    };
+    return image == null
+        ? null
+        : ProfilePhoto(
+            url: image.url,
+            mediaId: image.mediaId,
+            altText: image.altText,
+          );
   }
 
   @override
@@ -57,10 +78,14 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
             physics: const AlwaysScrollableScrollPhysics(),
             slivers: [
               SliverToBoxAdapter(
-                child: OwnProfileView(
-                  onSettings: () =>
-                      push(const UserPreferencesNotificationsRoute()),
-                  onEdit: () => push(const ProfileEditorRoute()),
+                child: ProfilePhotosHost(
+                  photoOf: (kind) => _photoOf(context, kind),
+                  builder: (context, photos) => OwnProfileView(
+                    onSettings: () =>
+                        push(const UserPreferencesNotificationsRoute()),
+                    onEdit: () => push(const ProfileEditorRoute()),
+                    photos: photos,
+                  ),
                 ),
               ),
               SliverToBoxAdapter(

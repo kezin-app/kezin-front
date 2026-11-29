@@ -18,6 +18,16 @@ class _MockUserProfileBloc extends Mock implements UserProfileBloc {}
 
 class _MockOwnProfileBloc extends Mock implements OwnProfileBloc {}
 
+class _MockProfilePhotosBloc extends Mock implements ProfilePhotosBloc {}
+
+_MockProfilePhotosBloc _photosBloc() {
+  final bloc = _MockProfilePhotosBloc();
+  when(() => bloc.state).thenReturn(const ProfilePhotosState());
+  when(() => bloc.stream).thenAnswer((_) => const Stream.empty());
+  when(bloc.close).thenAnswer((_) async {});
+  return bloc;
+}
+
 class _MockCoreNavigationBloc extends Mock implements CoreNavigationBloc {}
 
 class _MockGetOwnProfileUseCase extends Mock implements GetOwnProfileUseCase {}
@@ -112,6 +122,7 @@ void main() {
             providers: [
               BlocProvider<UserProfileBloc>.value(value: bloc),
               BlocProvider<OwnProfileBloc>.value(value: ownProfile),
+              BlocProvider<ProfilePhotosBloc>.value(value: _photosBloc()),
             ],
             child: const UserProfileScreen(),
           ),
@@ -159,6 +170,7 @@ void main() {
         providers: [
           BlocProvider<UserProfileBloc>.value(value: _userProfileBloc()),
           BlocProvider<OwnProfileBloc>.value(value: own),
+          BlocProvider<ProfilePhotosBloc>.value(value: _photosBloc()),
           BlocProvider<CoreNavigationBloc>.value(value: navigation),
         ],
       );
@@ -189,6 +201,7 @@ void main() {
       GetIt.instance.registerFactory<OwnProfileBloc>(
         () => OwnProfileBloc(useCase, OwnProfileChanges()),
       );
+      GetIt.instance.registerFactory<ProfilePhotosBloc>(_photosBloc);
       addTearDown(GetIt.instance.reset);
 
       await _pumpScreen(

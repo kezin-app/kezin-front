@@ -403,4 +403,77 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
   @override
   String get profileEditorCatalogInvalid =>
       'Some options have changed. Check your choices and save again.';
+
+  @override
+  String get photoSheetAvatarTitle => 'Profile photo';
+
+  @override
+  String get photoSheetCoverTitle => 'Cover';
+
+  @override
+  String get photoChange => 'Change photo';
+
+  @override
+  String get photoDescribe => 'Photo description';
+
+  @override
+  String get photoRemove => 'Remove photo';
+
+  @override
+  String get coverAdd => 'Add cover';
+
+  @override
+  String get coverChange => 'Change cover';
+
+  @override
+  String get coverDescribe => 'Cover description';
+
+  @override
+  String get coverRemove => 'Remove cover';
+
+  @override
+  String get photoEditorTitle => 'Crop photo';
+
+  @override
+  String get photoUpdated => 'Photo updated';
+
+  @override
+  String get photoRemoved => 'Photo removed';
+
+  @override
+  String get photoUndo => 'Undo';
+
+  @override
+  String get photoDescriptionTitle => 'Description';
+
+  @override
+  String get photoDescriptionLabel => 'Description';
+
+  @override
+  String photoDescriptionHelper(int max) {
+    return 'Up to $max characters. Screen readers read it aloud.';
+  }
+
+  @override
+  String get photoDescriptionSave => 'Save';
+
+  @override
+  String get photoDescriptionSaved => 'Description saved';
+
+  @override
+  String get photoErrorTooLarge =>
+      'The photo is larger than 10 MB. Choose a smaller one.';
+
+  @override
+  String get photoErrorFormat => 'Use a JPEG, PNG or HEIC photo.';
+
+  @override
+  String get photoAccessTitle => 'Allow access to your photos';
+
+  @override
+  String get photoAccessDescription =>
+      'Kezin needs access to your photo library to set a photo. Your profile has not changed.';
+
+  @override
+  String get photoAccessOpenSettings => 'Open settings';
 }
