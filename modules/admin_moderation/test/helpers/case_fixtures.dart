@@ -10,6 +10,7 @@ import 'package:admin_moderation/src/features/case/domain/entities/case_enums.da
 import 'package:admin_moderation/src/features/case/domain/entities/case_list_item.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_person.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_target.dart';
+import 'package:admin_moderation/src/features/case/domain/entities/police_report.dart';
 
 import 'queue_fixtures.dart';
 
@@ -64,6 +65,7 @@ CaseDetail caseDetail({
   CaseOutcome? outcome,
   AppealSubject? appealSubject,
   AppealOutcome? appealOutcome,
+  List<PoliceReport> policeReports = const [],
 }) => CaseDetail(
   caseId: id,
   caseNumber: 'C-$id',
@@ -129,6 +131,7 @@ CaseDetail caseDetail({
   targetOwnerHistory: ownerHistory,
   appealSubject: appealSubject,
   appealOutcome: appealOutcome,
+  policeReports: policeReports,
 );
 
 CaseTargetSnapshot snapshotOf(

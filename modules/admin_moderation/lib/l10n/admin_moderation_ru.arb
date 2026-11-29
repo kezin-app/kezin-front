@@ -1091,5 +1091,109 @@
   "ageReviewErrorAlreadyDecided": "По этой проверке уже есть решение. Список перезагружен.",
   "ageReviewErrorNotFound": "Эта проверка не найдена. Список перезагружен.",
   "ageReviewDecidedKept": "Отказ сохранён.",
-  "ageReviewDecidedAllowed": "Регистрация разрешена."
+  "ageReviewDecidedAllowed": "Регистрация разрешена.",
+  "queueRegisterCase": "Зарегистрировать обращение",
+  "registerCaseTitle": "Регистрация обращения",
+  "registerCaseDescription": "Введите жалобу гостя, пришедшую по e-mail, или то, что вы нашли сами. Обращение попадёт в очередь с законным сроком.",
+  "registerCaseSubmit": "Зарегистрировать",
+  "registerCaseConfirm": "Подтвердить",
+  "registerCaseKindGroup": "Вид обращения",
+  "registerCaseKindGuest": "Жалоба гостя по e-mail",
+  "registerCaseKindGuestHint": "Срок в 20 дней считается со времени получения письма.",
+  "registerCaseKindStaff": "Обнаружено сотрудником",
+  "registerCaseKindStaffHint": "Например, подозрение на несовершеннолетнего. Заявителю ответ не отправляется.",
+  "registerCaseStaffNote": "Обращение принято сейчас и не имеет заявителя, поэтому ответ не отправляется.",
+  "registerCaseEmailLabel": "E-mail гостя",
+  "registerCaseEmailHelper": "Адрес, с которого пришла жалоба.",
+  "registerCaseErrorEmail": "Введите корректный адрес e-mail.",
+  "registerCaseReceivedDateLabel": "Дата получения",
+  "registerCaseReceivedTimeLabel": "Время получения",
+  "registerCaseReceivedHelper": "Когда пришло письмо. Не в будущем.",
+  "registerCaseErrorReceivedAt": "Время получения не может быть в будущем.",
+  "registerCaseTargetTypeLabel": "Объект",
+  "registerCaseTargetIdLabel": "ID объекта",
+  "registerCaseTargetIdHelper": "Идентификатор события, профиля, фото, сообщения или приглашения.",
+  "registerCaseErrorTargetId": "Введите ID объекта (UUID).",
+  "registerCaseErrorTargetNotFound": "Такой объект не найден.",
+  "registerCaseCategoryLabel": "Категория",
+  "registerCaseCategoryPlaceholder": "Выберите категорию",
+  "registerCaseCategoryHelper": "Одна из категорий жалоб R1–R17.",
+  "registerCaseErrorCategory": "Выберите категорию.",
+  "registerCaseErrorCategoryNotAllowed": "Эта категория не подходит для обращения.",
+  "registerCaseDescriptionLabel": "Описание",
+  "registerCaseDescriptionHelper": "Что написал гость или что вы обнаружили.",
+  "registerCaseErrorDescription": "Напишите от {min} до {max} символов.",
+  "@registerCaseErrorDescription": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "registerCaseErrorTitle": "Обращение не зарегистрировано",
+  "registerCaseError": "Повторите попытку чуть позже.",
+  "registerCaseErrorForbidden": "Ваша роль не позволяет регистрировать обращения.",
+  "registerCaseErrorInvalid": "Исправьте адрес e-mail, время получения и описание.",
+  "registerCaseRegistered": "Обращение {number} зарегистрировано. Законный срок: {due}.",
+  "@registerCaseRegistered": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "casePoliceSection": "Заявление в полицию",
+  "casePoliceLabel": "Заявления в полицию по обращению",
+  "casePoliceNone": "По этому обращению заявление в полицию не записано.",
+  "casePoliceImmutable": "Записи нельзя изменить или удалить.",
+  "casePoliceRecordButton": "Записать заявление в полицию",
+  "casePoliceEntry": "Заявление {reference}",
+  "@casePoliceEntry": {
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "casePoliceReportedAt": "Заявлено в полицию {time}",
+  "@casePoliceReportedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "casePoliceNote": "Примечание: {note}",
+  "@casePoliceNote": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "casePoliceDialogTitle": "Запись заявления в полицию",
+  "casePoliceDialogDescription": "Для достоверно известного преступления по ст. 434 УК: подготовленного или совершённого тяжкого преступления против половой неприкосновенности несовершеннолетнего, особо тяжкого преступления или подготовленного теракта. Заявление подаётся вне Kezin без промедления; запишите здесь его номер и время. Запись нельзя изменить или удалить.",
+  "casePoliceRefLabel": "Номер заявления",
+  "casePoliceRefHelper": "Номер или отметка, которые выдала полиция. До 200 символов.",
+  "casePoliceErrorRef": "Введите номер заявления, до 200 символов.",
+  "casePoliceDateLabel": "Дата заявления",
+  "casePoliceTimeLabel": "Время заявления",
+  "casePoliceConfirm": "Подтвердить",
+  "casePoliceErrorReportedAt": "Время заявления не может быть в будущем.",
+  "casePoliceNoteLabel": "Примечание (необязательно)",
+  "casePoliceNoteHelper": "До 1000 символов.",
+  "casePoliceErrorNote": "Примечание длиннее 1000 символов.",
+  "casePoliceSubmit": "Записать заявление",
+  "casePoliceErrorTitle": "Заявление не записано",
+  "casePoliceError": "Повторите попытку чуть позже.",
+  "casePoliceErrorForbidden": "Ваша роль не позволяет записывать заявления в полицию.",
+  "casePoliceErrorNotFound": "Обращение не найдено.",
+  "casePoliceErrorInvalid": "Исправьте номер заявления, время и примечание.",
+  "casePoliceRecorded": "Заявление в полицию записано."
 }

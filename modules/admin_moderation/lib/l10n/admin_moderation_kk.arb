@@ -1091,5 +1091,109 @@
   "ageReviewErrorAlreadyDecided": "Бұл тексеру бойынша шешім бұрын қабылданған. Тізім қайта жүктелді.",
   "ageReviewErrorNotFound": "Бұл тексеру табылмады. Тізім қайта жүктелді.",
   "ageReviewDecidedKept": "Бас тарту сақталды.",
-  "ageReviewDecidedAllowed": "Тіркелуге рұқсат етілді."
+  "ageReviewDecidedAllowed": "Тіркелуге рұқсат етілді.",
+  "queueRegisterCase": "Өтінішті тіркеу",
+  "registerCaseTitle": "Өтінішті тіркеу",
+  "registerCaseDescription": "Қонақтың e-mail арқылы келген шағымын немесе өзіңіз тапқан жайтты енгізіңіз. Өтініш заңды мерзімімен кезекке түседі.",
+  "registerCaseSubmit": "Тіркеу",
+  "registerCaseConfirm": "Растау",
+  "registerCaseKindGroup": "Өтініш түрі",
+  "registerCaseKindGuest": "Қонақтың e-mail шағымы",
+  "registerCaseKindGuestHint": "20 күндік мерзім хат келген уақыттан бастап есептеледі.",
+  "registerCaseKindStaff": "Қызметкер анықтаған",
+  "registerCaseKindStaffHint": "Мысалы, кәмелетке толмаған деп күдік. Өтініш берушіге жауап жіберілмейді.",
+  "registerCaseStaffNote": "Өтініш қазір қабылданады, өтініш берушісі жоқ, сондықтан жауап жіберілмейді.",
+  "registerCaseEmailLabel": "Қонақтың e-mail мекенжайы",
+  "registerCaseEmailHelper": "Шағым келген мекенжай.",
+  "registerCaseErrorEmail": "Дұрыс e-mail мекенжайын енгізіңіз.",
+  "registerCaseReceivedDateLabel": "Алынған күні",
+  "registerCaseReceivedTimeLabel": "Алынған уақыты",
+  "registerCaseReceivedHelper": "Хат қашан келді. Болашақта болмауы керек.",
+  "registerCaseErrorReceivedAt": "Алынған уақыт болашақта болмауы керек.",
+  "registerCaseTargetTypeLabel": "Нысан",
+  "registerCaseTargetIdLabel": "Нысан ID",
+  "registerCaseTargetIdHelper": "Іс-шара, профиль, фото, хабарлама немесе шақыру идентификаторы.",
+  "registerCaseErrorTargetId": "Нысан ID енгізіңіз (UUID).",
+  "registerCaseErrorTargetNotFound": "Мұндай нысан табылмады.",
+  "registerCaseCategoryLabel": "Санат",
+  "registerCaseCategoryPlaceholder": "Санатты таңдаңыз",
+  "registerCaseCategoryHelper": "R1–R17 шағым санаттарының бірі.",
+  "registerCaseErrorCategory": "Санатты таңдаңыз.",
+  "registerCaseErrorCategoryNotAllowed": "Бұл санат осы өтінішке жарамайды.",
+  "registerCaseDescriptionLabel": "Сипаттама",
+  "registerCaseDescriptionHelper": "Қонақ не жазды немесе сіз не таптыңыз.",
+  "registerCaseErrorDescription": "{min}–{max} таңба жазыңыз.",
+  "@registerCaseErrorDescription": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "registerCaseErrorTitle": "Өтініш тіркелмеді",
+  "registerCaseError": "Сәлден кейін қайталап көріңіз.",
+  "registerCaseErrorForbidden": "Рөліңіз өтініш тіркеуге рұқсат бермейді.",
+  "registerCaseErrorInvalid": "E-mail мекенжайын, алынған уақытты және сипаттаманы түзетіңіз.",
+  "registerCaseRegistered": "{number} өтініші тіркелді. Заңды мерзімі: {due}.",
+  "@registerCaseRegistered": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "casePoliceSection": "Полицияға арыз",
+  "casePoliceLabel": "Өтініш бойынша полицияға арыздар",
+  "casePoliceNone": "Бұл өтініш бойынша полицияға арыз жазылмаған.",
+  "casePoliceImmutable": "Жазбаларды өзгертуге немесе жоюға болмайды.",
+  "casePoliceRecordButton": "Полицияға арызды жазу",
+  "casePoliceEntry": "Арыз {reference}",
+  "@casePoliceEntry": {
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "casePoliceReportedAt": "Полицияға хабарланған уақыты {time}",
+  "@casePoliceReportedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "casePoliceNote": "Ескертпе: {note}",
+  "@casePoliceNote": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "casePoliceDialogTitle": "Полицияға арызды жазу",
+  "casePoliceDialogDescription": "Қылмыстық кодекстің 434-бабындағы анық белгілі қылмыс үшін: кәмелетке толмағанның жыныстық қол сұғылмаушылығына қарсы дайындалған не жасалған ауыр қылмыс, аса ауыр қылмыс немесе дайындалған лаңкестік әрекет. Арыз Kezin-нен тыс кідіріссіз беріледі; оның нөмірі мен уақытын осында жазыңыз. Жазбаны өзгертуге немесе жоюға болмайды.",
+  "casePoliceRefLabel": "Арыз нөмірі",
+  "casePoliceRefHelper": "Полиция берген нөмір немесе белгі. 200 таңбаға дейін.",
+  "casePoliceErrorRef": "Арыз нөмірін енгізіңіз, 200 таңбаға дейін.",
+  "casePoliceDateLabel": "Арыз берілген күн",
+  "casePoliceTimeLabel": "Арыз берілген уақыт",
+  "casePoliceConfirm": "Растау",
+  "casePoliceErrorReportedAt": "Арыз берілген уақыт болашақта болмауы керек.",
+  "casePoliceNoteLabel": "Ескертпе (міндетті емес)",
+  "casePoliceNoteHelper": "1000 таңбаға дейін.",
+  "casePoliceErrorNote": "Ескертпе 1000 таңбадан ұзын.",
+  "casePoliceSubmit": "Арызды жазу",
+  "casePoliceErrorTitle": "Арыз жазылмады",
+  "casePoliceError": "Сәлден кейін қайталап көріңіз.",
+  "casePoliceErrorForbidden": "Рөліңіз полицияға арызды жазуға рұқсат бермейді.",
+  "casePoliceErrorNotFound": "Өтініш табылмады.",
+  "casePoliceErrorInvalid": "Арыз нөмірін, уақытын және ескертпені түзетіңіз.",
+  "casePoliceRecorded": "Полицияға арыз жазылды."
 }

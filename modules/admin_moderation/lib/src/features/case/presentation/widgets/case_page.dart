@@ -15,6 +15,7 @@ import 'package:admin_moderation/src/features/case/presentation/widgets/case_int
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_interim_dialog.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_overview_section.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_party_cases_section.dart';
+import 'package:admin_moderation/src/features/case/presentation/widgets/case_police_report_section.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_reply_section.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_report_section.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_target_section.dart';
@@ -137,6 +138,7 @@ class CasePage extends StatelessWidget {
                 formatter: formatter,
                 eventReview: eventReview?.review,
               ),
+              CasePoliceReportSection(opened: opened, formatter: formatter),
               CaseReplySection(opened: opened, formatter: formatter),
               CaseTimelineSection(detail: detail, formatter: formatter),
             ],

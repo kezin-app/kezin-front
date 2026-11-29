@@ -1119,5 +1119,109 @@
   "ageReviewErrorAlreadyDecided": "This review was already decided. The list is reloaded.",
   "ageReviewErrorNotFound": "This review was not found. The list is reloaded.",
   "ageReviewDecidedKept": "Refusal kept.",
-  "ageReviewDecidedAllowed": "Registration allowed."
+  "ageReviewDecidedAllowed": "Registration allowed.",
+  "queueRegisterCase": "Register a case",
+  "registerCaseTitle": "Register a case",
+  "registerCaseDescription": "Enter a complaint a guest sent by e-mail, or something you found yourself. The case enters the queue with its legal deadline.",
+  "registerCaseSubmit": "Register",
+  "registerCaseConfirm": "Confirm",
+  "registerCaseKindGroup": "Kind of case",
+  "registerCaseKindGuest": "E-mail complaint from a guest",
+  "registerCaseKindGuestHint": "The 20-day deadline counts from the time the e-mail arrived.",
+  "registerCaseKindStaff": "Found by staff",
+  "registerCaseKindStaffHint": "For example a suspected minor. No reply goes to a reporter.",
+  "registerCaseStaffNote": "The case is received now and has no reporter, so no reply is sent.",
+  "registerCaseEmailLabel": "Guest's e-mail address",
+  "registerCaseEmailHelper": "The address the complaint came from.",
+  "registerCaseErrorEmail": "Enter a valid e-mail address.",
+  "registerCaseReceivedDateLabel": "Date received",
+  "registerCaseReceivedTimeLabel": "Time received",
+  "registerCaseReceivedHelper": "When the e-mail arrived. Not in the future.",
+  "registerCaseErrorReceivedAt": "The time received cannot be in the future.",
+  "registerCaseTargetTypeLabel": "Target",
+  "registerCaseTargetIdLabel": "Target ID",
+  "registerCaseTargetIdHelper": "The identifier of the event, profile, photo, message or invitation.",
+  "registerCaseErrorTargetId": "Enter the ID of the target (a UUID).",
+  "registerCaseErrorTargetNotFound": "This target was not found.",
+  "registerCaseCategoryLabel": "Category",
+  "registerCaseCategoryPlaceholder": "Choose a category",
+  "registerCaseCategoryHelper": "One of the report categories R1 to R17.",
+  "registerCaseErrorCategory": "Choose a category.",
+  "registerCaseErrorCategoryNotAllowed": "This category cannot be used for this case.",
+  "registerCaseDescriptionLabel": "Description",
+  "registerCaseDescriptionHelper": "What the guest wrote or what you found.",
+  "registerCaseErrorDescription": "Write {min} to {max} characters.",
+  "@registerCaseErrorDescription": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "registerCaseErrorTitle": "The case was not registered",
+  "registerCaseError": "Try again in a moment.",
+  "registerCaseErrorForbidden": "Your role cannot register cases.",
+  "registerCaseErrorInvalid": "Review the e-mail address, the time received and the description.",
+  "registerCaseRegistered": "Case {number} registered. Legal deadline: {due}.",
+  "@registerCaseRegistered": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "casePoliceSection": "Police report",
+  "casePoliceLabel": "Police reports of this case",
+  "casePoliceNone": "No police report is recorded for this case.",
+  "casePoliceImmutable": "Records cannot be edited or deleted.",
+  "casePoliceRecordButton": "Record police report",
+  "casePoliceEntry": "Report {reference}",
+  "@casePoliceEntry": {
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "casePoliceReportedAt": "Reported to the police {time}",
+  "@casePoliceReportedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "casePoliceNote": "Note: {note}",
+  "@casePoliceNote": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "casePoliceDialogTitle": "Record a police report",
+  "casePoliceDialogDescription": "For a reliably known crime listed in Criminal Code art. 434: a prepared or committed grave crime against a minor's sexual inviolability, an especially grave crime or a prepared terrorist act. The report is made outside Kezin without delay; record its reference and time here. The record cannot be edited or deleted.",
+  "casePoliceRefLabel": "Report reference",
+  "casePoliceRefHelper": "The number or reference the police gave. Up to 200 characters.",
+  "casePoliceErrorRef": "Enter the reference, up to 200 characters.",
+  "casePoliceDateLabel": "Date reported",
+  "casePoliceTimeLabel": "Time reported",
+  "casePoliceConfirm": "Confirm",
+  "casePoliceErrorReportedAt": "The time reported cannot be in the future.",
+  "casePoliceNoteLabel": "Note (optional)",
+  "casePoliceNoteHelper": "Up to 1000 characters.",
+  "casePoliceErrorNote": "The note is longer than 1000 characters.",
+  "casePoliceSubmit": "Record report",
+  "casePoliceErrorTitle": "The report was not recorded",
+  "casePoliceError": "Try again in a moment.",
+  "casePoliceErrorForbidden": "Your role cannot record police reports.",
+  "casePoliceErrorNotFound": "This case was not found.",
+  "casePoliceErrorInvalid": "Review the reference, the time reported and the note.",
+  "casePoliceRecorded": "Police report recorded."
 }

@@ -6,6 +6,8 @@ import 'package:admin_moderation/src/common/data/fakes/fake_case_assignments.dar
 import 'package:admin_moderation/src/common/data/fakes/fake_case_replies.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_case_triage.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_event_reviews.dart';
+import 'package:admin_moderation/src/common/data/fakes/fake_police_reports.dart';
+import 'package:admin_moderation/src/common/data/fakes/fake_registered_cases.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_report_seed.dart';
 import 'package:admin_moderation/src/features/case/data/datasources/case_remote_data_source.dart';
 import 'package:admin_moderation/src/features/case/data/models/case_list_remote_request.dart';
@@ -35,6 +37,8 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
     FakeCaseReplies replies,
     FakeEventReviews eventReviews,
     FakeAppeals appeals,
+    FakeRegisteredCases registered,
+    FakePoliceReports police,
   ) : this.withClock(
         DateTime.now,
         delay: const Duration(milliseconds: 300),
@@ -44,6 +48,8 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
         replies: replies,
         eventReviews: eventReviews,
         appeals: appeals,
+        registered: registered,
+        police: police,
       );
 
   @visibleForTesting
@@ -56,12 +62,16 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
     FakeCaseReplies? replies,
     FakeEventReviews? eventReviews,
     FakeAppeals? appeals,
+    FakeRegisteredCases? registered,
+    FakePoliceReports? police,
   }) : _assignments = assignments ?? FakeCaseAssignments(),
        _triage = triage ?? FakeCaseTriage(),
        _actions = actions ?? FakeCaseActions(),
        _replies = replies ?? FakeCaseReplies(),
        _eventReviews = eventReviews ?? FakeEventReviews(),
-       _appeals = appeals ?? FakeAppeals();
+       _appeals = appeals ?? FakeAppeals(),
+       _registered = registered ?? FakeRegisteredCases(),
+       _police = police ?? FakePoliceReports();
 
   final DateTime Function() _now;
   final Duration delay;
@@ -71,6 +81,8 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
   final FakeCaseReplies _replies;
   final FakeEventReviews _eventReviews;
   final FakeAppeals _appeals;
+  final FakeRegisteredCases _registered;
+  final FakePoliceReports _police;
 
   static const _casesPath = '/v1/admin/reports/cases';
 
@@ -270,7 +282,10 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
     final now = _now().toUtc();
     final seeds = <_Seed>[];
     var index = 0;
-    for (final queued in FakeReportSeed.seed(now)) {
+    for (final queued in [
+      ...FakeReportSeed.seed(now),
+      for (final registered in _registered.all) registered.item,
+    ]) {
       index++;
       switch (queued.itemKind) {
         case AdminReportQueueItemKind.case2:
@@ -324,7 +339,7 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
         category: queued.category,
         severity: triage?.severity ?? queued.severity,
         targetType: queued.targetType,
-        targetId: 'fake-target-$id',
+        targetId: _registered.of(id)?.targetId ?? 'fake-target-$id',
         targetTitle: queued.title,
         reporter:
             queued.caseKind == AdminReportCaseKind.guestComplaint ||
@@ -339,8 +354,14 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
       ),
       deadlines: deadlines,
       assignee: queued.assignee,
-      description: _description(queued.caseKind, queued.title),
-      evidenceCount: index == 1 ? 2 : (index.isEven ? 1 : 0),
+      description:
+          _registered.of(id)?.description ??
+          _description(queued.caseKind, queued.title),
+      evidenceCount: _registered.of(id) != null
+          ? 0
+          : index == 1
+          ? 2
+          : (index.isEven ? 1 : 0),
     );
   }
 
@@ -507,6 +528,8 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
       caseNumber: item.caseNumber,
       kind: kind,
       source: switch (kind) {
+        _ when _registered.of(item.caseId) != null =>
+          AdminReportCaseResponseSource.staffRegistered,
         AdminReportCaseKind.guestComplaint =>
           AdminReportCaseResponseSource.webForm,
         AdminReportCaseKind.staffReport =>
@@ -534,9 +557,11 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
       isDepictedPerson: false,
       isBadFaith: item.isBadFaith,
       reporter: reporter,
-      reporterEmail: kind == AdminReportCaseKind.guestComplaint
-          ? 'guest@example.test'
-          : null,
+      reporterEmail:
+          _registered.of(item.caseId)?.reporterEmail ??
+          (kind == AdminReportCaseKind.guestComplaint
+              ? 'guest@example.test'
+              : null),
       target: AdminReportTarget(
         targetType: item.targetType,
         targetId: item.targetId,
@@ -595,7 +620,7 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
           _actions.withRevert(seeded),
         ..._actions.of(item.caseId),
       ],
-      policeReports: const [],
+      policeReports: _police.of(item.caseId),
       reporterHistory: reporter == null
           ? null
           : _history(reporter.userId, items, byReporter: true),

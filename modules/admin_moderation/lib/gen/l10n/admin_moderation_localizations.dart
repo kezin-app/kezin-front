@@ -3895,6 +3895,384 @@ abstract class AdminModerationLocalizations {
   /// In en, this message translates to:
   /// **'Registration allowed.'**
   String get ageReviewDecidedAllowed;
+
+  /// No description provided for @queueRegisterCase.
+  ///
+  /// In en, this message translates to:
+  /// **'Register a case'**
+  String get queueRegisterCase;
+
+  /// No description provided for @registerCaseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Register a case'**
+  String get registerCaseTitle;
+
+  /// No description provided for @registerCaseDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a complaint a guest sent by e-mail, or something you found yourself. The case enters the queue with its legal deadline.'**
+  String get registerCaseDescription;
+
+  /// No description provided for @registerCaseSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Register'**
+  String get registerCaseSubmit;
+
+  /// No description provided for @registerCaseConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get registerCaseConfirm;
+
+  /// No description provided for @registerCaseKindGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind of case'**
+  String get registerCaseKindGroup;
+
+  /// No description provided for @registerCaseKindGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'E-mail complaint from a guest'**
+  String get registerCaseKindGuest;
+
+  /// No description provided for @registerCaseKindGuestHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The 20-day deadline counts from the time the e-mail arrived.'**
+  String get registerCaseKindGuestHint;
+
+  /// No description provided for @registerCaseKindStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Found by staff'**
+  String get registerCaseKindStaff;
+
+  /// No description provided for @registerCaseKindStaffHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example a suspected minor. No reply goes to a reporter.'**
+  String get registerCaseKindStaffHint;
+
+  /// No description provided for @registerCaseStaffNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The case is received now and has no reporter, so no reply is sent.'**
+  String get registerCaseStaffNote;
+
+  /// No description provided for @registerCaseEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest\'s e-mail address'**
+  String get registerCaseEmailLabel;
+
+  /// No description provided for @registerCaseEmailHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'The address the complaint came from.'**
+  String get registerCaseEmailHelper;
+
+  /// No description provided for @registerCaseErrorEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid e-mail address.'**
+  String get registerCaseErrorEmail;
+
+  /// No description provided for @registerCaseReceivedDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date received'**
+  String get registerCaseReceivedDateLabel;
+
+  /// No description provided for @registerCaseReceivedTimeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Time received'**
+  String get registerCaseReceivedTimeLabel;
+
+  /// No description provided for @registerCaseReceivedHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'When the e-mail arrived. Not in the future.'**
+  String get registerCaseReceivedHelper;
+
+  /// No description provided for @registerCaseErrorReceivedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'The time received cannot be in the future.'**
+  String get registerCaseErrorReceivedAt;
+
+  /// No description provided for @registerCaseTargetTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Target'**
+  String get registerCaseTargetTypeLabel;
+
+  /// No description provided for @registerCaseTargetIdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Target ID'**
+  String get registerCaseTargetIdLabel;
+
+  /// No description provided for @registerCaseTargetIdHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'The identifier of the event, profile, photo, message or invitation.'**
+  String get registerCaseTargetIdHelper;
+
+  /// No description provided for @registerCaseErrorTargetId.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the ID of the target (a UUID).'**
+  String get registerCaseErrorTargetId;
+
+  /// No description provided for @registerCaseErrorTargetNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This target was not found.'**
+  String get registerCaseErrorTargetNotFound;
+
+  /// No description provided for @registerCaseCategoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get registerCaseCategoryLabel;
+
+  /// No description provided for @registerCaseCategoryPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category'**
+  String get registerCaseCategoryPlaceholder;
+
+  /// No description provided for @registerCaseCategoryHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'One of the report categories R1 to R17.'**
+  String get registerCaseCategoryHelper;
+
+  /// No description provided for @registerCaseErrorCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category.'**
+  String get registerCaseErrorCategory;
+
+  /// No description provided for @registerCaseErrorCategoryNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'This category cannot be used for this case.'**
+  String get registerCaseErrorCategoryNotAllowed;
+
+  /// No description provided for @registerCaseDescriptionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get registerCaseDescriptionLabel;
+
+  /// No description provided for @registerCaseDescriptionHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'What the guest wrote or what you found.'**
+  String get registerCaseDescriptionHelper;
+
+  /// No description provided for @registerCaseErrorDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Write {min} to {max} characters.'**
+  String registerCaseErrorDescription(int min, int max);
+
+  /// No description provided for @registerCaseErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The case was not registered'**
+  String get registerCaseErrorTitle;
+
+  /// No description provided for @registerCaseError.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again in a moment.'**
+  String get registerCaseError;
+
+  /// No description provided for @registerCaseErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role cannot register cases.'**
+  String get registerCaseErrorForbidden;
+
+  /// No description provided for @registerCaseErrorInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Review the e-mail address, the time received and the description.'**
+  String get registerCaseErrorInvalid;
+
+  /// No description provided for @registerCaseRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'Case {number} registered. Legal deadline: {due}.'**
+  String registerCaseRegistered(String number, String due);
+
+  /// No description provided for @casePoliceSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Police report'**
+  String get casePoliceSection;
+
+  /// No description provided for @casePoliceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Police reports of this case'**
+  String get casePoliceLabel;
+
+  /// No description provided for @casePoliceNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No police report is recorded for this case.'**
+  String get casePoliceNone;
+
+  /// No description provided for @casePoliceImmutable.
+  ///
+  /// In en, this message translates to:
+  /// **'Records cannot be edited or deleted.'**
+  String get casePoliceImmutable;
+
+  /// No description provided for @casePoliceRecordButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Record police report'**
+  String get casePoliceRecordButton;
+
+  /// No description provided for @casePoliceEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Report {reference}'**
+  String casePoliceEntry(String reference);
+
+  /// No description provided for @casePoliceReportedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported to the police {time}'**
+  String casePoliceReportedAt(String time);
+
+  /// No description provided for @casePoliceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note: {note}'**
+  String casePoliceNote(String note);
+
+  /// No description provided for @casePoliceDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a police report'**
+  String get casePoliceDialogTitle;
+
+  /// No description provided for @casePoliceDialogDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'For a reliably known crime listed in Criminal Code art. 434: a prepared or committed grave crime against a minor\'s sexual inviolability, an especially grave crime or a prepared terrorist act. The report is made outside Kezin without delay; record its reference and time here. The record cannot be edited or deleted.'**
+  String get casePoliceDialogDescription;
+
+  /// No description provided for @casePoliceRefLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Report reference'**
+  String get casePoliceRefLabel;
+
+  /// No description provided for @casePoliceRefHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'The number or reference the police gave. Up to 200 characters.'**
+  String get casePoliceRefHelper;
+
+  /// No description provided for @casePoliceErrorRef.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the reference, up to 200 characters.'**
+  String get casePoliceErrorRef;
+
+  /// No description provided for @casePoliceDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date reported'**
+  String get casePoliceDateLabel;
+
+  /// No description provided for @casePoliceTimeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Time reported'**
+  String get casePoliceTimeLabel;
+
+  /// No description provided for @casePoliceConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get casePoliceConfirm;
+
+  /// No description provided for @casePoliceErrorReportedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'The time reported cannot be in the future.'**
+  String get casePoliceErrorReportedAt;
+
+  /// No description provided for @casePoliceNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get casePoliceNoteLabel;
+
+  /// No description provided for @casePoliceNoteHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 1000 characters.'**
+  String get casePoliceNoteHelper;
+
+  /// No description provided for @casePoliceErrorNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The note is longer than 1000 characters.'**
+  String get casePoliceErrorNote;
+
+  /// No description provided for @casePoliceSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Record report'**
+  String get casePoliceSubmit;
+
+  /// No description provided for @casePoliceErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The report was not recorded'**
+  String get casePoliceErrorTitle;
+
+  /// No description provided for @casePoliceError.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again in a moment.'**
+  String get casePoliceError;
+
+  /// No description provided for @casePoliceErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role cannot record police reports.'**
+  String get casePoliceErrorForbidden;
+
+  /// No description provided for @casePoliceErrorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This case was not found.'**
+  String get casePoliceErrorNotFound;
+
+  /// No description provided for @casePoliceErrorInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Review the reference, the time reported and the note.'**
+  String get casePoliceErrorInvalid;
+
+  /// No description provided for @casePoliceRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Police report recorded.'**
+  String get casePoliceRecorded;
 }
 
 class _AdminModerationLocalizationsDelegate

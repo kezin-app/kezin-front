@@ -66,6 +66,7 @@ class QueueBloc extends Bloc<QueueEvent, QueueState> {
           totalPages: loaded.totalPages,
           totalItems: loaded.totalItems,
           loadedAt: _now(),
+          canRegister: loaded.canRegister,
         ),
       ),
     );

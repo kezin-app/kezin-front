@@ -9,6 +9,7 @@ final class QueuePage extends Equatable {
     required this.page,
     required this.totalPages,
     required this.totalItems,
+    this.canRegister = false,
   });
 
   final List<QueueItem> items;
@@ -18,6 +19,25 @@ final class QueuePage extends Equatable {
   final int totalPages;
   final int totalItems;
 
+  /// Whether the signed-in role may register a case by hand (moderator,
+  /// admin, super admin; false for Support, BRQ-13 4.2); the server stays
+  /// the authority.
+  final bool canRegister;
+
+  QueuePage withCanRegister({required bool canRegister}) => QueuePage(
+    items: items,
+    page: page,
+    totalPages: totalPages,
+    totalItems: totalItems,
+    canRegister: canRegister,
+  );
+
   @override
-  List<Object?> get props => [items, page, totalPages, totalItems];
+  List<Object?> get props => [
+    items,
+    page,
+    totalPages,
+    totalItems,
+    canRegister,
+  ];
 }

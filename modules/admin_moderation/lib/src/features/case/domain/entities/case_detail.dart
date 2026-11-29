@@ -8,6 +8,7 @@ import 'package:admin_moderation/src/features/case/domain/entities/appeal_subjec
 import 'package:admin_moderation/src/features/case/domain/entities/case_enums.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_person.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_target.dart';
+import 'package:admin_moderation/src/features/case/domain/entities/police_report.dart';
 import 'package:equatable/equatable.dart';
 
 /// The report category with the server's localized name.
@@ -284,6 +285,7 @@ final class CaseDetail extends Equatable {
     this.targetOwnerHistory,
     this.appealSubject,
     this.appealOutcome,
+    this.policeReports = const [],
   });
 
   final String caseId;
@@ -316,6 +318,10 @@ final class CaseDetail extends Equatable {
   final CaseReply? reply;
   final List<CaseTimelineStep> timeline;
   final List<CaseAction> actions;
+
+  /// The police reports recorded on the case, oldest first; immutable
+  /// records (BRQ-13 A9, R6).
+  final List<PoliceReport> policeReports;
   final CasePartyHistory? reporterHistory;
   final CasePartyHistory? targetOwnerHistory;
 
@@ -398,6 +404,7 @@ final class CaseDetail extends Equatable {
     reply,
     timeline,
     actions,
+    policeReports,
     reporterHistory,
     targetOwnerHistory,
     appealSubject,
