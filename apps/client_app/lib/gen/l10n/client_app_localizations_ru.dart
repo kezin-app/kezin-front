@@ -209,6 +209,25 @@ class ClientAppLocalizationsRu extends ClientAppLocalizations {
       'Не удалось открыть магазин приложений. Повторите попытку или найдите Kezin в магазине вручную.';
 
   @override
+  String maintenanceBannerTitle(String date, String start, String end) {
+    return 'Плановые работы $date $start–$end';
+  }
+
+  @override
+  String maintenanceBannerTitleMultiDay(String start, String end) {
+    return 'Плановые работы $start – $end';
+  }
+
+  @override
+  String maintenanceBlockingTitle(String end) {
+    return 'Kezin на техническом обслуживании до $end';
+  }
+
+  @override
+  String get maintenanceBlockingDescription =>
+      'Несохранённые изменения не потеряются. Повторите попытку чуть позже.';
+
+  @override
   String get appealComingSoon => 'Обжалование скоро появится';
 
   @override

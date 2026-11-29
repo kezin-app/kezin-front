@@ -105,6 +105,52 @@
   "@appUpdateStoreFailedDescription": {
     "description": "Shown on the blocking update screen when the store page could not be opened (BRQ-01 A24); the action then reads Try again."
   },
+  "maintenanceBannerTitle": "Planned maintenance {date} {start}–{end}",
+  "@maintenanceBannerTitle": {
+    "description": "Banner while a maintenance window is near or running, within one day (BRQ-01 S9 step 5, R19). Times are Asia/Almaty.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "1 Dec"
+      },
+      "start": {
+        "type": "String",
+        "example": "20:00"
+      },
+      "end": {
+        "type": "String",
+        "example": "22:00"
+      }
+    }
+  },
+  "maintenanceBannerTitleMultiDay": "Planned maintenance {start} – {end}",
+  "@maintenanceBannerTitleMultiDay": {
+    "description": "Banner for a window that crosses midnight; start and end each carry a date and time.",
+    "placeholders": {
+      "start": {
+        "type": "String",
+        "example": "1 Dec 22:00"
+      },
+      "end": {
+        "type": "String",
+        "example": "1 Dec 22:00"
+      }
+    }
+  },
+  "maintenanceBlockingTitle": "Kezin is under maintenance until {end}",
+  "@maintenanceBlockingTitle": {
+    "description": "Title of the blocking state shown while the service is down inside the window; {end} is a date and time in Asia/Almaty.",
+    "placeholders": {
+      "end": {
+        "type": "String",
+        "example": "1 Dec 22:00"
+      }
+    }
+  },
+  "maintenanceBlockingDescription": "Your unsaved changes are kept. Try again in a moment.",
+  "@maintenanceBlockingDescription": {
+    "description": "Explanation on the maintenance screen; the action reads Try again."
+  },
   "appealComingSoon": "Appeals will be available soon",
   "pendingActionTitle": "Continue with {action}?",
   "@pendingActionTitle": {

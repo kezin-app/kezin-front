@@ -3115,6 +3115,408 @@ abstract class AdminModerationLocalizations {
   /// In en, this message translates to:
   /// **'The automated decision was not found.'**
   String get caseAutomatedErrorNotFound;
+
+  /// No description provided for @inviteFileHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitations of {sender}'**
+  String inviteFileHeading(String sender);
+
+  /// No description provided for @inviteFileStatusOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get inviteFileStatusOpen;
+
+  /// No description provided for @inviteFileStatusDecided.
+  ///
+  /// In en, this message translates to:
+  /// **'Decided'**
+  String get inviteFileStatusDecided;
+
+  /// No description provided for @inviteFileStatusReplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Reporters answered'**
+  String get inviteFileStatusReplied;
+
+  /// No description provided for @inviteFileStatusClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get inviteFileStatusClosed;
+
+  /// No description provided for @inviteFileDecisionNoViolation.
+  ///
+  /// In en, this message translates to:
+  /// **'No violation'**
+  String get inviteFileDecisionNoViolation;
+
+  /// No description provided for @inviteFileDecisionWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning'**
+  String get inviteFileDecisionWarning;
+
+  /// No description provided for @inviteFileDecisionCooldown.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation cooldown'**
+  String get inviteFileDecisionCooldown;
+
+  /// No description provided for @inviteFileSectionOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get inviteFileSectionOverview;
+
+  /// No description provided for @inviteFileFactSender.
+  ///
+  /// In en, this message translates to:
+  /// **'Sender'**
+  String get inviteFileFactSender;
+
+  /// No description provided for @inviteFileFactOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'Opened'**
+  String get inviteFileFactOpened;
+
+  /// No description provided for @inviteFileFactReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get inviteFileFactReports;
+
+  /// No description provided for @inviteFileFactNearestDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest legal deadline'**
+  String get inviteFileFactNearestDue;
+
+  /// No description provided for @inviteFileFactDecision.
+  ///
+  /// In en, this message translates to:
+  /// **'Decision'**
+  String get inviteFileFactDecision;
+
+  /// No description provided for @inviteFileFactDecidedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Decided'**
+  String get inviteFileFactDecidedAt;
+
+  /// No description provided for @inviteFileOpenProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Open sender profile'**
+  String get inviteFileOpenProfile;
+
+  /// No description provided for @inviteFileSectionHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation history of the sender'**
+  String get inviteFileSectionHistory;
+
+  /// No description provided for @inviteFileFactSentTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitations sent'**
+  String get inviteFileFactSentTotal;
+
+  /// No description provided for @inviteFileFactSentMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent in the last 30 days'**
+  String get inviteFileFactSentMonth;
+
+  /// No description provided for @inviteFileFactReportedMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported in the last 30 days'**
+  String get inviteFileFactReportedMonth;
+
+  /// No description provided for @inviteFileCooldownsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation cooldowns'**
+  String get inviteFileCooldownsLabel;
+
+  /// No description provided for @inviteFileCooldownsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No earlier cooldowns.'**
+  String get inviteFileCooldownsEmpty;
+
+  /// No description provided for @inviteFileCooldownLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{source} cooldown ({state})'**
+  String inviteFileCooldownLine(String source, String state);
+
+  /// No description provided for @inviteFileCooldownSourceAutomated.
+  ///
+  /// In en, this message translates to:
+  /// **'automatic'**
+  String get inviteFileCooldownSourceAutomated;
+
+  /// No description provided for @inviteFileCooldownSourceModerator.
+  ///
+  /// In en, this message translates to:
+  /// **'by a moderator'**
+  String get inviteFileCooldownSourceModerator;
+
+  /// No description provided for @inviteFileCooldownActive.
+  ///
+  /// In en, this message translates to:
+  /// **'in effect'**
+  String get inviteFileCooldownActive;
+
+  /// No description provided for @inviteFileCooldownEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'ended'**
+  String get inviteFileCooldownEnded;
+
+  /// No description provided for @inviteFileCooldownPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'From {from} to {until}'**
+  String inviteFileCooldownPeriod(String from, String until);
+
+  /// No description provided for @inviteFileSectionRestrictions.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier restrictions'**
+  String get inviteFileSectionRestrictions;
+
+  /// No description provided for @inviteFileRestrictionsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier restrictions of the sender'**
+  String get inviteFileRestrictionsLabel;
+
+  /// No description provided for @inviteFileRestrictionsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No earlier restrictions.'**
+  String get inviteFileRestrictionsEmpty;
+
+  /// No description provided for @inviteFileSectionReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports in this file'**
+  String get inviteFileSectionReports;
+
+  /// No description provided for @inviteFileReportsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'One decision answers every reporter. The sender never sees who reported.'**
+  String get inviteFileReportsNote;
+
+  /// No description provided for @inviteFileReportsTableLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports of the invitation file'**
+  String get inviteFileReportsTableLabel;
+
+  /// No description provided for @inviteFileReportsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No reports in this file'**
+  String get inviteFileReportsEmptyTitle;
+
+  /// No description provided for @inviteFileReportsEmptyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The file has no reports.'**
+  String get inviteFileReportsEmptyDescription;
+
+  /// No description provided for @inviteFileSectionDecision.
+  ///
+  /// In en, this message translates to:
+  /// **'Decision'**
+  String get inviteFileSectionDecision;
+
+  /// No description provided for @inviteFileDecideButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Decide file'**
+  String get inviteFileDecideButton;
+
+  /// No description provided for @inviteFileDecisionDecided.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is decided. A new report opens a new file.'**
+  String get inviteFileDecisionDecided;
+
+  /// No description provided for @inviteFileDecisionReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role can read this file but not decide it.'**
+  String get inviteFileDecisionReadOnly;
+
+  /// No description provided for @inviteFileAutomatedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The automatic cooldown is already in effect'**
+  String get inviteFileAutomatedTitle;
+
+  /// No description provided for @inviteFileAutomatedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The third report within 30 days started a cooldown until {until}. \"Invitation cooldown\" confirms it without a second action, and reporters are told only \"Action taken\".'**
+  String inviteFileAutomatedMessage(String until);
+
+  /// No description provided for @inviteFileDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Decide invitation file'**
+  String get inviteFileDialogTitle;
+
+  /// No description provided for @inviteFileDialogDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'One decision for every report in this file. Every reporter gets the reply, and the sender is not told who reported.'**
+  String get inviteFileDialogDescription;
+
+  /// No description provided for @inviteFileDecisionGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Decision on the file'**
+  String get inviteFileDecisionGroup;
+
+  /// No description provided for @inviteFileHintNoViolation.
+  ///
+  /// In en, this message translates to:
+  /// **'Reporters are told that no violation was found. The sender is not notified.'**
+  String get inviteFileHintNoViolation;
+
+  /// No description provided for @inviteFileHintWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'The sender gets a warning that names no reporter and no invitation.'**
+  String get inviteFileHintWarning;
+
+  /// No description provided for @inviteFileHintCooldown.
+  ///
+  /// In en, this message translates to:
+  /// **'The sender cannot send invitations for the chosen days.'**
+  String get inviteFileHintCooldown;
+
+  /// No description provided for @inviteFileDaysLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooldown in days'**
+  String get inviteFileDaysLabel;
+
+  /// No description provided for @inviteFileDaysHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'From 7 to 30 days.'**
+  String get inviteFileDaysHelper;
+
+  /// No description provided for @inviteFileErrorDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number from 7 to 30.'**
+  String get inviteFileErrorDays;
+
+  /// No description provided for @inviteFileConfirmAutomated.
+  ///
+  /// In en, this message translates to:
+  /// **'The automatic cooldown stays as it is. No second action is written.'**
+  String get inviteFileConfirmAutomated;
+
+  /// No description provided for @inviteFileReasonHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Facts for the notice to the sender. Name no reporter.'**
+  String get inviteFileReasonHelper;
+
+  /// No description provided for @inviteFileTemplateHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Reporters get this reply. It says only \"Action taken\" or \"No violation found\".'**
+  String get inviteFileTemplateHelper;
+
+  /// No description provided for @inviteFileTemplatePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply to every reporter'**
+  String get inviteFileTemplatePreview;
+
+  /// No description provided for @inviteFileSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Send decision'**
+  String get inviteFileSubmit;
+
+  /// No description provided for @inviteFileErrorDecision.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a decision.'**
+  String get inviteFileErrorDecision;
+
+  /// No description provided for @inviteFileErrorTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a template.'**
+  String get inviteFileErrorTemplate;
+
+  /// No description provided for @inviteFileErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The file was not decided'**
+  String get inviteFileErrorTitle;
+
+  /// No description provided for @inviteFileErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role does not allow deciding invitation files.'**
+  String get inviteFileErrorForbidden;
+
+  /// No description provided for @inviteFileErrorAlreadyDecided.
+  ///
+  /// In en, this message translates to:
+  /// **'This file was already decided. It has been reloaded.'**
+  String get inviteFileErrorAlreadyDecided;
+
+  /// No description provided for @inviteFileErrorDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'The cooldown must last from 7 to 30 days.'**
+  String get inviteFileErrorDuration;
+
+  /// No description provided for @inviteFileErrorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'The invitation file was not found.'**
+  String get inviteFileErrorNotFound;
+
+  /// No description provided for @inviteFileError.
+  ///
+  /// In en, this message translates to:
+  /// **'The decision could not be sent. Try again.'**
+  String get inviteFileError;
+
+  /// No description provided for @inviteFileDecidedSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation file decided. Every reporter was answered.'**
+  String get inviteFileDecidedSnackbar;
+
+  /// No description provided for @inviteFileNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation file not found'**
+  String get inviteFileNotFoundTitle;
+
+  /// No description provided for @inviteFileNotFoundDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The file may have been removed. Go back to the queue.'**
+  String get inviteFileNotFoundDescription;
 }
 
 class _AdminModerationLocalizationsDelegate

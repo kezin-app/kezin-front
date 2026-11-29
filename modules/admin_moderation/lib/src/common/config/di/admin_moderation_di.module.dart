@@ -18,6 +18,8 @@ import 'package:admin_moderation/src/common/data/fakes/fake_case_triage.dart'
     as _i759;
 import 'package:admin_moderation/src/common/data/fakes/fake_event_reviews.dart'
     as _i760;
+import 'package:admin_moderation/src/common/data/fakes/fake_invitation_files.dart'
+    as _i878;
 import 'package:admin_moderation/src/features/case/data/datasources/action_remote_data_source.dart'
     as _i240;
 import 'package:admin_moderation/src/features/case/data/datasources/appeal_remote_data_source.dart'
@@ -40,8 +42,12 @@ import 'package:admin_moderation/src/features/case/data/datasources/fake_case_re
     as _i642;
 import 'package:admin_moderation/src/features/case/data/datasources/fake_event_review_remote_data_source.dart'
     as _i179;
+import 'package:admin_moderation/src/features/case/data/datasources/fake_invitation_file_remote_data_source.dart'
+    as _i70;
 import 'package:admin_moderation/src/features/case/data/datasources/fake_reply_remote_data_source.dart'
     as _i512;
+import 'package:admin_moderation/src/features/case/data/datasources/invitation_file_remote_data_source.dart'
+    as _i410;
 import 'package:admin_moderation/src/features/case/data/datasources/reply_remote_data_source.dart'
     as _i967;
 import 'package:admin_moderation/src/features/case/data/repositories/action_repository_impl.dart'
@@ -54,6 +60,8 @@ import 'package:admin_moderation/src/features/case/data/repositories/case_reposi
     as _i1011;
 import 'package:admin_moderation/src/features/case/data/repositories/event_review_repository_impl.dart'
     as _i802;
+import 'package:admin_moderation/src/features/case/data/repositories/invitation_file_repository_impl.dart'
+    as _i784;
 import 'package:admin_moderation/src/features/case/data/repositories/reply_repository_impl.dart'
     as _i624;
 import 'package:admin_moderation/src/features/case/domain/repositories/action_repository.dart'
@@ -66,6 +74,8 @@ import 'package:admin_moderation/src/features/case/domain/repositories/case_repo
     as _i889;
 import 'package:admin_moderation/src/features/case/domain/repositories/event_review_repository.dart'
     as _i230;
+import 'package:admin_moderation/src/features/case/domain/repositories/invitation_file_repository.dart'
+    as _i60;
 import 'package:admin_moderation/src/features/case/domain/repositories/reply_repository.dart'
     as _i933;
 import 'package:admin_moderation/src/features/case/domain/usecases/apply_action_use_case.dart'
@@ -78,16 +88,22 @@ import 'package:admin_moderation/src/features/case/domain/usecases/get_case_use_
     as _i959;
 import 'package:admin_moderation/src/features/case/domain/usecases/get_event_review_use_case.dart'
     as _i16;
+import 'package:admin_moderation/src/features/case/domain/usecases/get_invitation_file_use_case.dart'
+    as _i131;
 import 'package:admin_moderation/src/features/case/domain/usecases/list_appeal_templates_use_case.dart'
     as _i620;
 import 'package:admin_moderation/src/features/case/domain/usecases/list_automated_decisions_use_case.dart'
     as _i501;
 import 'package:admin_moderation/src/features/case/domain/usecases/list_cases_use_case.dart'
     as _i470;
+import 'package:admin_moderation/src/features/case/domain/usecases/list_invitation_file_templates_use_case.dart'
+    as _i251;
 import 'package:admin_moderation/src/features/case/domain/usecases/list_reply_templates_use_case.dart'
     as _i1009;
 import 'package:admin_moderation/src/features/case/domain/usecases/reply_to_case_use_case.dart'
     as _i573;
+import 'package:admin_moderation/src/features/case/domain/usecases/resolve_invitation_file_use_case.dart'
+    as _i800;
 import 'package:admin_moderation/src/features/case/domain/usecases/triage_case_use_case.dart'
     as _i245;
 import 'package:admin_moderation/src/features/case/presentation/blocs/appeal_decision/appeal_decision_bloc.dart'
@@ -110,6 +126,12 @@ import 'package:admin_moderation/src/features/case/presentation/blocs/case_triag
     as _i422;
 import 'package:admin_moderation/src/features/case/presentation/blocs/event_review/event_review_bloc.dart'
     as _i639;
+import 'package:admin_moderation/src/features/case/presentation/blocs/invitation_file/invitation_file_bloc.dart'
+    as _i460;
+import 'package:admin_moderation/src/features/case/presentation/blocs/invitation_file_decision/invitation_file_decision_bloc.dart'
+    as _i258;
+import 'package:admin_moderation/src/features/case/presentation/blocs/invitation_file_templates/invitation_file_templates_bloc.dart'
+    as _i647;
 import 'package:admin_moderation/src/features/case/presentation/blocs/reply_templates/reply_templates_bloc.dart'
     as _i909;
 import 'package:admin_moderation/src/features/queue/data/datasources/fake_queue_remote_data_source.dart'
@@ -139,6 +161,9 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i1018.FakeCaseReplies>(() => _i1018.FakeCaseReplies());
     gh.lazySingleton<_i759.FakeCaseTriage>(() => _i759.FakeCaseTriage());
     gh.lazySingleton<_i760.FakeEventReviews>(() => _i760.FakeEventReviews());
+    gh.lazySingleton<_i878.FakeInvitationFiles>(
+      () => _i878.FakeInvitationFiles(),
+    );
     gh.singleton<_i619.EventReviewRemoteDataSource>(
       () => _i179.FakeEventReviewRemoteDataSource(gh<_i760.FakeEventReviews>()),
     );
@@ -253,9 +278,22 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
     gh.factory<_i643.CaseAssignmentBloc>(
       () => _i643.CaseAssignmentBloc(gh<_i4.AssignCaseUseCase>()),
     );
+    gh.singleton<_i410.InvitationFileRemoteDataSource>(
+      () => _i70.FakeInvitationFileRemoteDataSource(
+        gh<_i210.CaseRemoteDataSource>(),
+        gh<_i878.FakeInvitationFiles>(),
+        gh<_i1018.FakeCaseReplies>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.lazySingleton<_i501.ListAutomatedDecisionsUseCase>(
       () => _i501.ListAutomatedDecisionsUseCase(
         gh<_i306.AutomatedDecisionRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i60.InvitationFileRepository>(
+      () => _i784.InvitationFileRepositoryImpl(
+        gh<_i410.InvitationFileRemoteDataSource>(),
       ),
     );
     gh.lazySingleton<_i252.ApplyActionUseCase>(
@@ -273,6 +311,10 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
     );
     gh.lazySingleton<_i620.ListAppealTemplatesUseCase>(
       () => _i620.ListAppealTemplatesUseCase(gh<_i933.ReplyRepository>()),
+    );
+    gh.lazySingleton<_i251.ListInvitationFileTemplatesUseCase>(
+      () =>
+          _i251.ListInvitationFileTemplatesUseCase(gh<_i933.ReplyRepository>()),
     );
     gh.lazySingleton<_i1009.ListReplyTemplatesUseCase>(
       () => _i1009.ListReplyTemplatesUseCase(gh<_i933.ReplyRepository>()),
@@ -297,6 +339,11 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
+    gh.factory<_i647.InvitationFileTemplatesBloc>(
+      () => _i647.InvitationFileTemplatesBloc(
+        gh<_i251.ListInvitationFileTemplatesUseCase>(),
+      ),
+    );
     gh.factory<_i213.QueueBloc>(
       () => _i213.QueueBloc(gh<_i134.GetQueueUseCase>()),
     );
@@ -312,11 +359,31 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
     gh.factory<_i1048.AppealDecisionBloc>(
       () => _i1048.AppealDecisionBloc(gh<_i425.DecideAppealUseCase>()),
     );
+    gh.lazySingleton<_i131.GetInvitationFileUseCase>(
+      () => _i131.GetInvitationFileUseCase(
+        gh<_i60.InvitationFileRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i800.ResolveInvitationFileUseCase>(
+      () => _i800.ResolveInvitationFileUseCase(
+        gh<_i60.InvitationFileRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.factory<_i909.ReplyTemplatesBloc>(
       () => _i909.ReplyTemplatesBloc(gh<_i1009.ListReplyTemplatesUseCase>()),
     );
+    gh.factory<_i258.InvitationFileDecisionBloc>(
+      () => _i258.InvitationFileDecisionBloc(
+        gh<_i800.ResolveInvitationFileUseCase>(),
+      ),
+    );
     gh.factory<_i239.CaseReplyBloc>(
       () => _i239.CaseReplyBloc(gh<_i573.ReplyToCaseUseCase>()),
+    );
+    gh.factory<_i460.InvitationFileBloc>(
+      () => _i460.InvitationFileBloc(gh<_i131.GetInvitationFileUseCase>()),
     );
   }
 }

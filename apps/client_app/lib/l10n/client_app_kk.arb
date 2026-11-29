@@ -105,6 +105,10 @@
   "@appUpdateStoreFailedDescription": {
     "description": "Shown on the blocking update screen when the store page could not be opened (BRQ-01 A24); the action then reads Try again."
   },
+  "maintenanceBannerTitle": "Жоспарлы жұмыстар {date} {start}–{end}",
+  "maintenanceBannerTitleMultiDay": "Жоспарлы жұмыстар {start} – {end}",
+  "maintenanceBlockingTitle": "Kezin {end} дейін техникалық қызмет көрсетуде",
+  "maintenanceBlockingDescription": "Сақталмаған өзгерістер жоғалмайды. Сәлден кейін қайталап көріңіз.",
   "appealComingSoon": "Шағымдану жақын арада қолжетімді болады",
   "pendingActionTitle": "Жалғастыру: {action}?",
   "@pendingActionTitle": {

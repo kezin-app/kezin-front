@@ -28,6 +28,8 @@ class ReplyRepositoryImpl implements ReplyRepository {
             AdminReportTemplatePurpose.reporterReply,
           ReplyTemplatePurpose.appealReply =>
             AdminReportTemplatePurpose.appealReply,
+          ReplyTemplatePurpose.invitationFileReply =>
+            AdminReportTemplatePurpose.invitationFileReply,
         },
       );
       return Right([for (final item in response.items) item.toEntity()]);

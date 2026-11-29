@@ -68,6 +68,32 @@ class FakeReplyRemoteDataSource implements ReplyRemoteDataSource {
   static const appealRejectedTemplateId = 'fake-template-appeal-rejected';
   static const appealShortTemplateId = 'fake-template-appeal-short';
 
+  /// The seeded invitation-file templates (purpose `invitation_file_reply`):
+  /// they say only "Action taken" or "No violation found" (BRQ-13 R15).
+  static const fileActionTakenTemplateId = 'fake-template-file-action-taken';
+  static const fileNoViolationTemplateId = 'fake-template-file-no-violation';
+
+  static const invitationFileTemplates = [
+    AdminReportReplyTemplate(
+      templateId: fileActionTakenTemplateId,
+      purpose: AdminReportTemplatePurpose.invitationFileReply,
+      outcome: AdminReportReplyTemplateOutcome.actionTaken,
+      title: 'Action taken',
+      body:
+          'Thank you for your report {case_number}. We reviewed it and took '
+          'action under the Community Rules.',
+    ),
+    AdminReportReplyTemplate(
+      templateId: fileNoViolationTemplateId,
+      purpose: AdminReportTemplatePurpose.invitationFileReply,
+      outcome: AdminReportReplyTemplateOutcome.noViolationFound,
+      title: 'No violation found',
+      body:
+          'Thank you for your report {case_number}. We reviewed it and found '
+          'no violation of the Community Rules.',
+    ),
+  ];
+
   static const appealTemplates = [
     AdminReportReplyTemplate(
       templateId: appealUpheldTemplateId,
@@ -131,9 +157,11 @@ class FakeReplyRemoteDataSource implements ReplyRemoteDataSource {
     AdminReportTemplatePurpose purpose,
   ) async {
     await _wait();
-    final items = purpose == AdminReportTemplatePurpose.appealReply
-        ? appealTemplates
-        : _templates;
+    final items = switch (purpose) {
+      AdminReportTemplatePurpose.appealReply => appealTemplates,
+      AdminReportTemplatePurpose.invitationFileReply => invitationFileTemplates,
+      AdminReportTemplatePurpose.reporterReply => _templates,
+    };
     return AdminReportReplyTemplatePageResponse(
       items: items,
       pagination: PaginationMeta(

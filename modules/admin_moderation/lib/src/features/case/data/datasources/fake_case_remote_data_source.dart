@@ -352,7 +352,7 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
   ) {
     final isFile = queued.itemKind == AdminReportQueueItemKind.invitationFile;
     final first = queued.deadlines.createdAt;
-    final base = isFile ? 470 : 460;
+    final base = isFile ? (groupId == 'file-2' ? 480 : 470) : 460;
     return [
       for (var i = 0; i < queued.reportsCount; i++)
         _member(

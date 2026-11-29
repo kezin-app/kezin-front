@@ -215,6 +215,25 @@ class ClientAppLocalizationsKk extends ClientAppLocalizations {
       'Қолданбалар дүкенін ашу мүмкін болмады. Қайталап көріңіз немесе Kezin-ді дүкеннен өзіңіз табыңыз.';
 
   @override
+  String maintenanceBannerTitle(String date, String start, String end) {
+    return 'Жоспарлы жұмыстар $date $start–$end';
+  }
+
+  @override
+  String maintenanceBannerTitleMultiDay(String start, String end) {
+    return 'Жоспарлы жұмыстар $start – $end';
+  }
+
+  @override
+  String maintenanceBlockingTitle(String end) {
+    return 'Kezin $end дейін техникалық қызмет көрсетуде';
+  }
+
+  @override
+  String get maintenanceBlockingDescription =>
+      'Сақталмаған өзгерістер жоғалмайды. Сәлден кейін қайталап көріңіз.';
+
+  @override
   String get appealComingSoon => 'Шағымдану жақын арада қолжетімді болады';
 
   @override
