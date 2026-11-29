@@ -16,6 +16,11 @@ AppConfigResponse _$AppConfigResponseFromJson(Map<String, dynamic> json) {
         : AppConfigVersionGate.fromJson(
             json['version_gate'] as Map<String, dynamic>,
           ),
+    maintenance: json['maintenance'] == null
+        ? null
+        : AppConfigMaintenance.fromJson(
+            json['maintenance'] as Map<String, dynamic>,
+          ),
     additionalProperties:
         AppConfigResponse._extras(json, 'additionalProperties') == null
         ? const {}
@@ -26,4 +31,7 @@ AppConfigResponse _$AppConfigResponseFromJson(Map<String, dynamic> json) {
 }
 
 Map<String, dynamic> _$AppConfigResponseToJson(AppConfigResponse instance) =>
-    <String, dynamic>{'version_gate': instance.versionGate?.toJson()};
+    <String, dynamic>{
+      'version_gate': instance.versionGate?.toJson(),
+      'maintenance': ?instance.maintenance?.toJson(),
+    };

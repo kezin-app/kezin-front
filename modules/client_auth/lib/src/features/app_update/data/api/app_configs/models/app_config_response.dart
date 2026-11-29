@@ -2,6 +2,7 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
+import 'app_config_maintenance.dart';
 import 'app_config_version_gate.dart';
 
 part 'app_config_response.g.dart';
@@ -16,6 +17,9 @@ class AppConfigResponse {
   const AppConfigResponse({
     /// Null when X-Client-Platform is missing.
     required this.versionGate,
+
+    /// Planned maintenance window (Story 101.9, D1). Not in the contract yet; absent or null means none.
+    this.maintenance,
     this.additionalProperties = const {},
   });
 
@@ -26,7 +30,11 @@ class AppConfigResponse {
   @JsonKey(name: "version_gate", required: true)
   final AppConfigVersionGate? versionGate;
 
-  static const _knownKeys = <String>{"version_gate"};
+  /// Planned maintenance window (Story 101.9, D1). Not in the contract yet; absent or null means none.
+  @JsonKey(includeIfNull: false)
+  final AppConfigMaintenance? maintenance;
+
+  static const _knownKeys = <String>{"version_gate", "maintenance"};
 
   @JsonKey(
     readValue: AppConfigResponse._extras,

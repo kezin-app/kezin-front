@@ -215,6 +215,25 @@ class ClientAppLocalizationsEn extends ClientAppLocalizations {
       'We couldn\'t open the store. Try again, or find Kezin in your app store.';
 
   @override
+  String maintenanceBannerTitle(String date, String start, String end) {
+    return 'Planned maintenance $date $start–$end';
+  }
+
+  @override
+  String maintenanceBannerTitleMultiDay(String start, String end) {
+    return 'Planned maintenance $start – $end';
+  }
+
+  @override
+  String maintenanceBlockingTitle(String end) {
+    return 'Kezin is under maintenance until $end';
+  }
+
+  @override
+  String get maintenanceBlockingDescription =>
+      'Your unsaved changes are kept. Try again in a moment.';
+
+  @override
   String get appealComingSoon => 'Appeals will be available soon';
 
   @override

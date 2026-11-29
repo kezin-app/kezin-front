@@ -105,6 +105,10 @@
   "@appUpdateStoreFailedDescription": {
     "description": "Shown on the blocking update screen when the store page could not be opened (BRQ-01 A24); the action then reads Try again."
   },
+  "maintenanceBannerTitle": "Плановые работы {date} {start}–{end}",
+  "maintenanceBannerTitleMultiDay": "Плановые работы {start} – {end}",
+  "maintenanceBlockingTitle": "Kezin на техническом обслуживании до {end}",
+  "maintenanceBlockingDescription": "Несохранённые изменения не потеряются. Повторите попытку чуть позже.",
   "appealComingSoon": "Обжалование скоро появится",
   "pendingActionTitle": "Продолжить: {action}?",
   "@pendingActionTitle": {
