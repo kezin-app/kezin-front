@@ -120,4 +120,29 @@ extension CaseFailureTextX on Failure {
       _ => l10n.caseAppealError,
     };
   }
+
+  /// Whether the invitation file can no longer be decided because it was
+  /// decided meanwhile (`ADMIN_REPORT_FILE_ALREADY_DECIDED`): the page
+  /// reloads it (BRQ-13 A24).
+  bool get isFileStale => caseErrorCode == 'ADMIN_REPORT_FILE_ALREADY_DECIDED';
+
+  /// Whether the invitation file is not there
+  /// (`ADMIN_REPORT_FILE_NOT_FOUND`, 404).
+  bool get isFileNotFound =>
+      details?.statusCode == 404 ||
+      caseErrorCode == 'ADMIN_REPORT_FILE_NOT_FOUND';
+
+  /// The message of a failed file decision. The rule error belongs to its
+  /// field and is not read from here.
+  String fileMessage(AdminModerationLocalizations l10n) {
+    if (isForbidden) return l10n.inviteFileErrorForbidden;
+    if (this is NoConnectionFailure) return l10n.caseOfflineTitle;
+    return switch (caseErrorCode) {
+      'ADMIN_REPORT_FILE_ALREADY_DECIDED' => l10n.inviteFileErrorAlreadyDecided,
+      'ADMIN_REPORT_DURATION_INVALID' => l10n.inviteFileErrorDuration,
+      'ADMIN_REPORT_TEMPLATE_NOT_FOUND' => l10n.caseReplyErrorTemplate,
+      'ADMIN_REPORT_FILE_NOT_FOUND' => l10n.inviteFileErrorNotFound,
+      _ => l10n.inviteFileError,
+    };
+  }
 }

@@ -1781,4 +1781,228 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
 
   @override
   String get caseAutomatedErrorNotFound => 'Автоматическое решение не найдено.';
+
+  @override
+  String inviteFileHeading(String sender) {
+    return 'Приглашения: $sender';
+  }
+
+  @override
+  String get inviteFileStatusOpen => 'Открыт';
+
+  @override
+  String get inviteFileStatusDecided => 'Решён';
+
+  @override
+  String get inviteFileStatusReplied => 'Заявители получили ответ';
+
+  @override
+  String get inviteFileStatusClosed => 'Закрыт';
+
+  @override
+  String get inviteFileDecisionNoViolation => 'Нарушения нет';
+
+  @override
+  String get inviteFileDecisionWarning => 'Предупреждение';
+
+  @override
+  String get inviteFileDecisionCooldown => 'Пауза в приглашениях';
+
+  @override
+  String get inviteFileSectionOverview => 'Файл';
+
+  @override
+  String get inviteFileFactSender => 'Отправитель';
+
+  @override
+  String get inviteFileFactOpened => 'Открыт';
+
+  @override
+  String get inviteFileFactReports => 'Жалобы';
+
+  @override
+  String get inviteFileFactNearestDue => 'Ближайший юридический срок';
+
+  @override
+  String get inviteFileFactDecision => 'Решение';
+
+  @override
+  String get inviteFileFactDecidedAt => 'Решено';
+
+  @override
+  String get inviteFileOpenProfile => 'Открыть профиль отправителя';
+
+  @override
+  String get inviteFileSectionHistory => 'История приглашений отправителя';
+
+  @override
+  String get inviteFileFactSentTotal => 'Отправлено приглашений';
+
+  @override
+  String get inviteFileFactSentMonth => 'Отправлено за 30 дней';
+
+  @override
+  String get inviteFileFactReportedMonth => 'Жалоб за 30 дней';
+
+  @override
+  String get inviteFileCooldownsLabel => 'Паузы в приглашениях';
+
+  @override
+  String get inviteFileCooldownsEmpty => 'Прежних пауз не было.';
+
+  @override
+  String inviteFileCooldownLine(String source, String state) {
+    return 'Пауза: $source ($state)';
+  }
+
+  @override
+  String get inviteFileCooldownSourceAutomated => 'автоматическая';
+
+  @override
+  String get inviteFileCooldownSourceModerator => 'модератор';
+
+  @override
+  String get inviteFileCooldownActive => 'действует';
+
+  @override
+  String get inviteFileCooldownEnded => 'закончилась';
+
+  @override
+  String inviteFileCooldownPeriod(String from, String until) {
+    return 'С $from до $until';
+  }
+
+  @override
+  String get inviteFileSectionRestrictions => 'Прежние ограничения';
+
+  @override
+  String get inviteFileRestrictionsLabel => 'Прежние ограничения отправителя';
+
+  @override
+  String get inviteFileRestrictionsEmpty => 'Прежних ограничений нет.';
+
+  @override
+  String get inviteFileSectionReports => 'Жалобы в этом файле';
+
+  @override
+  String get inviteFileReportsNote =>
+      'Одно решение даёт ответ каждому заявителю. Отправитель не видит, кто пожаловался.';
+
+  @override
+  String get inviteFileReportsTableLabel => 'Жалобы файла приглашений';
+
+  @override
+  String get inviteFileReportsEmptyTitle => 'В файле нет жалоб';
+
+  @override
+  String get inviteFileReportsEmptyDescription => 'В файле нет жалоб.';
+
+  @override
+  String get inviteFileSectionDecision => 'Решение';
+
+  @override
+  String get inviteFileDecideButton => 'Принять решение';
+
+  @override
+  String get inviteFileDecisionDecided =>
+      'Файл решён. Новая жалоба откроет новый файл.';
+
+  @override
+  String get inviteFileDecisionReadOnly =>
+      'Ваша роль может читать файл, но не принимать решение.';
+
+  @override
+  String get inviteFileAutomatedTitle => 'Автоматическая пауза уже действует';
+
+  @override
+  String inviteFileAutomatedMessage(String until) {
+    return 'Третья жалоба за 30 дней запустила паузу до $until. «Пауза в приглашениях» подтверждает её без второго действия, заявители получают только ответ «Принятые меры».';
+  }
+
+  @override
+  String get inviteFileDialogTitle => 'Решение по файлу приглашений';
+
+  @override
+  String get inviteFileDialogDescription =>
+      'Одно решение для всех жалоб в файле. Каждый заявитель получает ответ, отправитель не узнаёт, кто пожаловался.';
+
+  @override
+  String get inviteFileDecisionGroup => 'Решение по файлу';
+
+  @override
+  String get inviteFileHintNoViolation =>
+      'Заявителям сообщают, что нарушения не найдено. Отправителя не уведомляют.';
+
+  @override
+  String get inviteFileHintWarning =>
+      'Отправитель получает предупреждение без имён заявителей и приглашений.';
+
+  @override
+  String get inviteFileHintCooldown =>
+      'Отправитель не сможет отправлять приглашения выбранное число дней.';
+
+  @override
+  String get inviteFileDaysLabel => 'Пауза, дней';
+
+  @override
+  String get inviteFileDaysHelper => 'От 7 до 30 дней.';
+
+  @override
+  String get inviteFileErrorDays => 'Введите целое число от 7 до 30.';
+
+  @override
+  String get inviteFileConfirmAutomated =>
+      'Автоматическая пауза остаётся как есть. Второе действие не создаётся.';
+
+  @override
+  String get inviteFileReasonHelper =>
+      'Факты для уведомления отправителя. Не называйте заявителей.';
+
+  @override
+  String get inviteFileTemplateHelper =>
+      'Заявители получат этот ответ. В нём только «Принятые меры» или «Нарушение не найдено».';
+
+  @override
+  String get inviteFileTemplatePreview => 'Ответ каждому заявителю';
+
+  @override
+  String get inviteFileSubmit => 'Отправить решение';
+
+  @override
+  String get inviteFileErrorDecision => 'Выберите решение.';
+
+  @override
+  String get inviteFileErrorTemplate => 'Выберите шаблон.';
+
+  @override
+  String get inviteFileErrorTitle => 'Файл не решён';
+
+  @override
+  String get inviteFileErrorForbidden =>
+      'Ваша роль не позволяет принимать решения по файлам приглашений.';
+
+  @override
+  String get inviteFileErrorAlreadyDecided =>
+      'Этот файл уже решён. Он перезагружен.';
+
+  @override
+  String get inviteFileErrorDuration => 'Пауза должна длиться от 7 до 30 дней.';
+
+  @override
+  String get inviteFileErrorNotFound => 'Файл приглашений не найден.';
+
+  @override
+  String get inviteFileError =>
+      'Не удалось отправить решение. Попробуйте ещё раз.';
+
+  @override
+  String get inviteFileDecidedSnackbar =>
+      'Файл решён. Каждый заявитель получил ответ.';
+
+  @override
+  String get inviteFileNotFoundTitle => 'Файл приглашений не найден';
+
+  @override
+  String get inviteFileNotFoundDescription =>
+      'Возможно, файл удалён. Вернитесь в очередь.';
 }

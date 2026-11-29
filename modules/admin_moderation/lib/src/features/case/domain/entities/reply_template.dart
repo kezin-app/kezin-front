@@ -2,9 +2,8 @@ import 'package:admin_moderation/src/features/case/domain/entities/appeal_subjec
 import 'package:admin_moderation/src/features/case/domain/entities/case_enums.dart';
 import 'package:equatable/equatable.dart';
 
-/// What a reply template is written for (`AdminReportTemplatePurpose`); the
-/// invitation-file purpose belongs to Story 202.8.
-enum ReplyTemplatePurpose { reporterReply, appealReply }
+/// What a reply template is written for (`AdminReportTemplatePurpose`).
+enum ReplyTemplatePurpose { reporterReply, appealReply, invitationFileReply }
 
 /// A reply template for reporters (`AdminReportReplyTemplate`, purpose
 /// `reporter_reply`): the server's localized title and body. The body may

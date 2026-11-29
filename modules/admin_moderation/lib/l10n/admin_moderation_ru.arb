@@ -900,5 +900,106 @@
   "caseAutomatedLiftDescription": "Мера сразу прекращается, пользователь получает уведомление. Правило и причина обязательны.",
   "caseAutomatedLiftSubmit": "Отменить решение",
   "caseAutomatedErrorAlreadyLifted": "Это автоматическое решение уже отменено.",
-  "caseAutomatedErrorNotFound": "Автоматическое решение не найдено."
+  "caseAutomatedErrorNotFound": "Автоматическое решение не найдено.",
+  "inviteFileHeading": "Приглашения: {sender}",
+  "@inviteFileHeading": {
+    "placeholders": {
+      "sender": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteFileStatusOpen": "Открыт",
+  "inviteFileStatusDecided": "Решён",
+  "inviteFileStatusReplied": "Заявители получили ответ",
+  "inviteFileStatusClosed": "Закрыт",
+  "inviteFileDecisionNoViolation": "Нарушения нет",
+  "inviteFileDecisionWarning": "Предупреждение",
+  "inviteFileDecisionCooldown": "Пауза в приглашениях",
+  "inviteFileSectionOverview": "Файл",
+  "inviteFileFactSender": "Отправитель",
+  "inviteFileFactOpened": "Открыт",
+  "inviteFileFactReports": "Жалобы",
+  "inviteFileFactNearestDue": "Ближайший юридический срок",
+  "inviteFileFactDecision": "Решение",
+  "inviteFileFactDecidedAt": "Решено",
+  "inviteFileOpenProfile": "Открыть профиль отправителя",
+  "inviteFileSectionHistory": "История приглашений отправителя",
+  "inviteFileFactSentTotal": "Отправлено приглашений",
+  "inviteFileFactSentMonth": "Отправлено за 30 дней",
+  "inviteFileFactReportedMonth": "Жалоб за 30 дней",
+  "inviteFileCooldownsLabel": "Паузы в приглашениях",
+  "inviteFileCooldownsEmpty": "Прежних пауз не было.",
+  "inviteFileCooldownLine": "Пауза: {source} ({state})",
+  "@inviteFileCooldownLine": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteFileCooldownSourceAutomated": "автоматическая",
+  "inviteFileCooldownSourceModerator": "модератор",
+  "inviteFileCooldownActive": "действует",
+  "inviteFileCooldownEnded": "закончилась",
+  "inviteFileCooldownPeriod": "С {from} до {until}",
+  "@inviteFileCooldownPeriod": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteFileSectionRestrictions": "Прежние ограничения",
+  "inviteFileRestrictionsLabel": "Прежние ограничения отправителя",
+  "inviteFileRestrictionsEmpty": "Прежних ограничений нет.",
+  "inviteFileSectionReports": "Жалобы в этом файле",
+  "inviteFileReportsNote": "Одно решение даёт ответ каждому заявителю. Отправитель не видит, кто пожаловался.",
+  "inviteFileReportsTableLabel": "Жалобы файла приглашений",
+  "inviteFileReportsEmptyTitle": "В файле нет жалоб",
+  "inviteFileReportsEmptyDescription": "В файле нет жалоб.",
+  "inviteFileSectionDecision": "Решение",
+  "inviteFileDecideButton": "Принять решение",
+  "inviteFileDecisionDecided": "Файл решён. Новая жалоба откроет новый файл.",
+  "inviteFileDecisionReadOnly": "Ваша роль может читать файл, но не принимать решение.",
+  "inviteFileAutomatedTitle": "Автоматическая пауза уже действует",
+  "inviteFileAutomatedMessage": "Третья жалоба за 30 дней запустила паузу до {until}. «Пауза в приглашениях» подтверждает её без второго действия, заявители получают только ответ «Принятые меры».",
+  "@inviteFileAutomatedMessage": {
+    "placeholders": {
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteFileDialogTitle": "Решение по файлу приглашений",
+  "inviteFileDialogDescription": "Одно решение для всех жалоб в файле. Каждый заявитель получает ответ, отправитель не узнаёт, кто пожаловался.",
+  "inviteFileDecisionGroup": "Решение по файлу",
+  "inviteFileHintNoViolation": "Заявителям сообщают, что нарушения не найдено. Отправителя не уведомляют.",
+  "inviteFileHintWarning": "Отправитель получает предупреждение без имён заявителей и приглашений.",
+  "inviteFileHintCooldown": "Отправитель не сможет отправлять приглашения выбранное число дней.",
+  "inviteFileDaysLabel": "Пауза, дней",
+  "inviteFileDaysHelper": "От 7 до 30 дней.",
+  "inviteFileErrorDays": "Введите целое число от 7 до 30.",
+  "inviteFileConfirmAutomated": "Автоматическая пауза остаётся как есть. Второе действие не создаётся.",
+  "inviteFileReasonHelper": "Факты для уведомления отправителя. Не называйте заявителей.",
+  "inviteFileTemplateHelper": "Заявители получат этот ответ. В нём только «Принятые меры» или «Нарушение не найдено».",
+  "inviteFileTemplatePreview": "Ответ каждому заявителю",
+  "inviteFileSubmit": "Отправить решение",
+  "inviteFileErrorDecision": "Выберите решение.",
+  "inviteFileErrorTemplate": "Выберите шаблон.",
+  "inviteFileErrorTitle": "Файл не решён",
+  "inviteFileErrorForbidden": "Ваша роль не позволяет принимать решения по файлам приглашений.",
+  "inviteFileErrorAlreadyDecided": "Этот файл уже решён. Он перезагружен.",
+  "inviteFileErrorDuration": "Пауза должна длиться от 7 до 30 дней.",
+  "inviteFileErrorNotFound": "Файл приглашений не найден.",
+  "inviteFileError": "Не удалось отправить решение. Попробуйте ещё раз.",
+  "inviteFileDecidedSnackbar": "Файл решён. Каждый заявитель получил ответ.",
+  "inviteFileNotFoundTitle": "Файл приглашений не найден",
+  "inviteFileNotFoundDescription": "Возможно, файл удалён. Вернитесь в очередь."
 }
