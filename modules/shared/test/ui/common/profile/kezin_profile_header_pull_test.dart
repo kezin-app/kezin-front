@@ -3,9 +3,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
-Future<void> _pump(WidgetTester tester, {bool refreshing = false}) async {
+Future<void> _pump(
+  WidgetTester tester, {
+  bool refreshing = false,
+  double topInset = 0,
+}) async {
   tester.view.physicalSize = const Size(390, 800);
   tester.view.devicePixelRatio = 1;
+  tester.view.padding = FakeViewPadding(top: topInset);
+  tester.view.viewPadding = FakeViewPadding(top: topInset);
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     MaterialApp(
@@ -13,8 +19,9 @@ Future<void> _pump(WidgetTester tester, {bool refreshing = false}) async {
       localizationsDelegates: const [
         ...GlobalMaterialLocalizations.delegates,
         DesignSystemLocalizations.delegate,
+        SharedLocalizations.delegate,
       ],
-      supportedLocales: DesignSystemLocalizations.supportedLocales,
+      supportedLocales: SharedLocalizations.supportedLocales,
       home: Scaffold(
         body: CustomScrollView(
           physics: const BouncingScrollPhysics(
@@ -26,6 +33,10 @@ Future<void> _pump(WidgetTester tester, {bool refreshing = false}) async {
                 view: KezinProfileView.own,
                 name: 'Айдана К.',
                 refreshing: refreshing,
+                onAvatarTap: () {},
+                onSettings: () {},
+                coverActionLabel: 'Добавить обложку',
+                onCoverTap: () {},
               ),
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 1200)),
@@ -66,6 +77,43 @@ void main() {
     expect(
       tester.getTopLeft(find.text('Айдана К.')).dy - before,
       KezinProfileHeader.refreshGap,
+    );
+  });
+
+  testWidgets('the cover actions sit below the status bar inset', (
+    tester,
+  ) async {
+    await _pump(tester, topInset: 59);
+
+    final top = tester.getTopLeft(find.byType(KezinIconButton)).dy;
+    expect(top, greaterThanOrEqualTo(59));
+    expect(
+      tester
+          .getTopLeft(find.widgetWithText(KezinButton, 'Добавить обложку'))
+          .dy,
+      greaterThanOrEqualTo(59),
+    );
+  });
+
+  testWidgets('the camera badge is not clipped by the avatar button', (
+    tester,
+  ) async {
+    await _pump(tester);
+
+    expect(
+      find.descendant(
+        of: find.byType(KezinPressable),
+        matching: find.byWidgetPredicate(
+          (widget) => widget.runtimeType.toString() == '_CameraBadge',
+        ),
+      ),
+      findsNothing,
+    );
+    expect(
+      find.byWidgetPredicate(
+        (widget) => widget.runtimeType.toString() == '_CameraBadge',
+      ),
+      findsOneWidget,
     );
   });
 

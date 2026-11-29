@@ -183,7 +183,10 @@ class KezinProfileHeader extends StatelessWidget {
                       ],
                     ),
                     PositionedDirectional(
-                      top: KezinSpacing.spacing12,
+                      // Below the status bar and the camera cut-out.
+                      top:
+                          MediaQuery.paddingOf(context).top +
+                          KezinSpacing.spacing12,
                       start: KezinSpacing.spacing16,
                       end: KezinSpacing.spacing16,
                       child: _TopActions(
@@ -457,41 +460,28 @@ class _AvatarRow extends StatelessWidget {
     final onAvatarTap = this.onAvatarTap;
     final ring = SizedBox.square(
       dimension: KezinSize.profileAvatarRing,
-      child: Stack(
-        children: [
-          DecoratedBox(
-            decoration: ShapeDecoration(
-              color: scheme.surface,
-              shape: const CircleBorder(),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(KezinSpacing.spacing4),
-              child: KezinAvatar(
-                size: KezinAvatarSize.extraLarge,
-                image: avatar,
-                name: name,
-                loading: uploading,
-                progress: uploading ? progress : null,
-              ),
-            ),
+      child: DecoratedBox(
+        decoration: ShapeDecoration(
+          color: scheme.surface,
+          shape: const CircleBorder(),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(KezinSpacing.spacing4),
+          child: KezinAvatar(
+            size: KezinAvatarSize.extraLarge,
+            image: avatar,
+            name: name,
+            loading: uploading,
+            progress: uploading ? progress : null,
           ),
-          if (own && !uploading)
-            const PositionedDirectional(
-              end: 0,
-              bottom: 0,
-              child: _CameraBadge(),
-            ),
-        ],
+        ),
       ),
     );
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.end,
-      spacing: KezinSpacing.spacing8,
-      children: [
-        if (onAvatarTap == null)
-          ring
-        else
-          KezinPressable(
+    // The badge sits outside the pressable: its circular shape would clip
+    // the badge's corner, which lies beyond the ring.
+    final avatarButton = onAvatarTap == null
+        ? ring
+        : KezinPressable(
             onPressed: onAvatarTap,
             shape: const CircleBorder(),
             padding: EdgeInsets.zero,
@@ -499,7 +489,22 @@ class _AvatarRow extends StatelessWidget {
                 ? context.l10n.profileChangeAvatar
                 : context.l10n.profileViewAvatar,
             child: ring,
-          ),
+          );
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      spacing: KezinSpacing.spacing8,
+      children: [
+        Stack(
+          children: [
+            avatarButton,
+            if (own && !uploading)
+              const PositionedDirectional(
+                end: 0,
+                bottom: 0,
+                child: IgnorePointer(child: _CameraBadge()),
+              ),
+          ],
+        ),
         Expanded(
           child: Align(
             alignment: AlignmentDirectional.bottomEnd,
