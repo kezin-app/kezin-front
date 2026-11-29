@@ -52,6 +52,9 @@ components:
       - url
       - alt_text
       properties:
+        media_id:
+          type: string
+          description: Needed to describe, remove and restore the photo (Story 102.4).
         url:
           type: string
         alt_text:

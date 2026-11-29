@@ -70,6 +70,32 @@ import 'package:client_profile/src/features/profile_editor/domain/usecases/save_
     as _i455;
 import 'package:client_profile/src/features/profile_editor/presentation/blocs/profile_editor/profile_editor_bloc.dart'
     as _i47;
+import 'package:client_profile/src/features/profile_photos/data/api/kezin_profile_photos_api.dart'
+    as _i50;
+import 'package:client_profile/src/features/profile_photos/data/datasources/profile_photos_remote_data_source.dart'
+    as _i372;
+import 'package:client_profile/src/features/profile_photos/data/di/profile_photos_api_module.dart'
+    as _i549;
+import 'package:client_profile/src/features/profile_photos/data/repositories/profile_photos_repository_impl.dart'
+    as _i99;
+import 'package:client_profile/src/features/profile_photos/data/services/app_settings_opener_impl.dart'
+    as _i124;
+import 'package:client_profile/src/features/profile_photos/data/services/image_picker_photo_selector.dart'
+    as _i503;
+import 'package:client_profile/src/features/profile_photos/domain/repositories/profile_photos_repository.dart'
+    as _i632;
+import 'package:client_profile/src/features/profile_photos/domain/usecases/change_photo_use_case.dart'
+    as _i691;
+import 'package:client_profile/src/features/profile_photos/domain/usecases/describe_photo_use_case.dart'
+    as _i318;
+import 'package:client_profile/src/features/profile_photos/domain/usecases/open_app_settings_use_case.dart'
+    as _i116;
+import 'package:client_profile/src/features/profile_photos/domain/usecases/remove_photo_use_case.dart'
+    as _i1013;
+import 'package:client_profile/src/features/profile_photos/domain/usecases/restore_photo_use_case.dart'
+    as _i150;
+import 'package:client_profile/src/features/profile_photos/presentation/blocs/profile_photos/profile_photos_bloc.dart'
+    as _i29;
 import 'package:client_profile/src/features/public_profile/data/api/kezin_public_profile_api.dart'
     as _i646;
 import 'package:client_profile/src/features/public_profile/data/datasources/public_profile_remote_data_source.dart'
@@ -108,8 +134,15 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
     final ownProfileApiModule = _$OwnProfileApiModule();
     final profileEditorApiModule = _$ProfileEditorApiModule();
+    final profilePhotosApiModule = _$ProfilePhotosApiModule();
     final publicProfileApiModule = _$PublicProfileApiModule();
     gh.lazySingleton<_i122.OwnProfileChanges>(() => _i122.OwnProfileChanges());
+    gh.singleton<_i632.AppSettingsOpener>(
+      () => const _i124.AppSettingsOpenerImpl(),
+    );
+    gh.singleton<_i632.PhotoSelector>(
+      () => const _i503.ImagePickerPhotoSelector(),
+    );
     gh.singleton<_i694.UserProfileRemoteDataSource>(
       () => _i694.UserProfileRemoteDataSourceImpl(
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
@@ -122,6 +155,11 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
     );
     gh.lazySingleton<_i437.KezinProfileEditorApi>(
       () => profileEditorApiModule.profileEditorApi(
+        gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
+      ),
+    );
+    gh.lazySingleton<_i50.KezinProfilePhotosApi>(
+      () => profilePhotosApiModule.profilePhotosApi(
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
       ),
     );
@@ -142,6 +180,9 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
     );
     gh.singleton<_i811.AccountRestrictionHolder>(
       () => _i82.InMemoryAccountRestrictionHolder(),
+    );
+    gh.lazySingleton<_i116.OpenAppSettingsUseCase>(
+      () => _i116.OpenAppSettingsUseCase(gh<_i632.AppSettingsOpener>()),
     );
     gh.singleton<_i262.ProfileEditorRemoteDataSource>(
       () => _i262.ProfileEditorRemoteDataSourceImpl(
@@ -184,6 +225,16 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
       () => _i47.ProfileEditorBloc(
         gh<_i336.LoadProfileEditorUseCase>(),
         gh<_i455.SaveProfileUseCase>(),
+      ),
+    );
+    gh.singleton<_i372.ProfilePhotosRemoteDataSource>(
+      () => _i372.ProfilePhotosRemoteDataSourceImpl(
+        gh<_i50.KezinProfilePhotosApi>(),
+      ),
+    );
+    gh.singleton<_i632.ProfilePhotosRepository>(
+      () => _i99.ProfilePhotosRepositoryImpl(
+        gh<_i372.ProfilePhotosRemoteDataSource>(),
       ),
     );
     gh.singleton<_i295.PublicProfileRepository>(
@@ -229,6 +280,24 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i302.UpdateUserProfileUseCase>(
       () => _i302.UpdateUserProfileUseCase(gh<_i569.UserProfileRepository>()),
     );
+    gh.lazySingleton<_i318.DescribePhotoUseCase>(
+      () => _i318.DescribePhotoUseCase(
+        gh<_i632.ProfilePhotosRepository>(),
+        gh<_i122.OwnProfileChanges>(),
+      ),
+    );
+    gh.lazySingleton<_i1013.RemovePhotoUseCase>(
+      () => _i1013.RemovePhotoUseCase(
+        gh<_i632.ProfilePhotosRepository>(),
+        gh<_i122.OwnProfileChanges>(),
+      ),
+    );
+    gh.lazySingleton<_i150.RestorePhotoUseCase>(
+      () => _i150.RestorePhotoUseCase(
+        gh<_i632.ProfilePhotosRepository>(),
+        gh<_i122.OwnProfileChanges>(),
+      ),
+    );
     gh.lazySingleton<_i225.GetCurrentUserUseCase>(
       () => _i225.GetCurrentUserUseCase(
         gh<_i569.UserProfileRepository>(),
@@ -260,6 +329,13 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
         gh<_i61.RequestAccountDeletionUseCase>(),
       ),
     );
+    gh.lazySingleton<_i691.ChangePhotoUseCase>(
+      () => _i691.ChangePhotoUseCase(
+        gh<_i632.PhotoSelector>(),
+        gh<_i632.ProfilePhotosRepository>(),
+        gh<_i122.OwnProfileChanges>(),
+      ),
+    );
     gh.factoryParam<_i176.PublicProfileBloc, String, dynamic>(
       (
         userId,
@@ -271,6 +347,15 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
     );
     gh.factory<_i149.UserProfileEditBloc>(
       () => _i149.UserProfileEditBloc(gh<_i302.UpdateUserProfileUseCase>()),
+    );
+    gh.factory<_i29.ProfilePhotosBloc>(
+      () => _i29.ProfilePhotosBloc(
+        gh<_i691.ChangePhotoUseCase>(),
+        gh<_i318.DescribePhotoUseCase>(),
+        gh<_i1013.RemovePhotoUseCase>(),
+        gh<_i150.RestorePhotoUseCase>(),
+        gh<_i116.OpenAppSettingsUseCase>(),
+      ),
     );
     gh.factory<_i773.CreateUserProfileBloc>(
       () => _i773.CreateUserProfileBloc(gh<_i243.CreateUserProfileUseCase>()),
@@ -294,5 +379,7 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
 class _$OwnProfileApiModule extends _i215.OwnProfileApiModule {}
 
 class _$ProfileEditorApiModule extends _i849.ProfileEditorApiModule {}
+
+class _$ProfilePhotosApiModule extends _i549.ProfilePhotosApiModule {}
 
 class _$PublicProfileApiModule extends _i1003.PublicProfileApiModule {}

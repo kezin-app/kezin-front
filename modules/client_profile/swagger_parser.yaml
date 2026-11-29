@@ -9,6 +9,9 @@
 # date of birth or location, and unknown keys are accepted too.
 # The editor slice (Story 102.3, D1) is `openapi/profile_editor.yaml`:
 # `users_get_own_profile` (to read ids) and `users_update_own_profile`.
+# The photos slice (Story 102.4) is `openapi/profile_photos.yaml`, extracted
+# from the contract: avatar and cover set / remove and the media upload flow
+# (`media_create_upload`, `media_complete_upload`, `media_update_alt_text`).
 # To update, replace the slice file and run, from this package:
 #   dart run swagger_parser
 #   dart run build_runner build --delete-conflicting-outputs
@@ -40,3 +43,8 @@ swagger_parser:
       output_directory: lib/src/features/profile_editor/data/api
       generation:
         root_api_class_name: KezinProfileEditorApi
+    profile_photos:
+      schema_path: openapi/profile_photos.yaml
+      output_directory: lib/src/features/profile_photos/data/api
+      generation:
+        root_api_class_name: KezinProfilePhotosApi

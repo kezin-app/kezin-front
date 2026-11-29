@@ -403,4 +403,78 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
   @override
   String get profileEditorCatalogInvalid =>
       'Кейбір нұсқалар өзгерді. Таңдауыңызды тексеріп, қайта сақтаңыз.';
+
+  @override
+  String get photoSheetAvatarTitle => 'Профиль суреті';
+
+  @override
+  String get photoSheetCoverTitle => 'Мұқаба';
+
+  @override
+  String get photoChange => 'Суретті өзгерту';
+
+  @override
+  String get photoDescribe => 'Сурет сипаттамасы';
+
+  @override
+  String get photoRemove => 'Суретті жою';
+
+  @override
+  String get coverAdd => 'Мұқаба қосу';
+
+  @override
+  String get coverChange => 'Мұқабаны өзгерту';
+
+  @override
+  String get coverDescribe => 'Мұқаба сипаттамасы';
+
+  @override
+  String get coverRemove => 'Мұқабаны жою';
+
+  @override
+  String get photoEditorTitle => 'Суретті қию';
+
+  @override
+  String get photoUpdated => 'Сурет жаңартылды';
+
+  @override
+  String get photoRemoved => 'Сурет жойылды';
+
+  @override
+  String get photoUndo => 'Болдырмау';
+
+  @override
+  String get photoDescriptionTitle => 'Сипаттама';
+
+  @override
+  String get photoDescriptionLabel => 'Сипаттама';
+
+  @override
+  String photoDescriptionHelper(int max) {
+    return '$max таңбаға дейін. Оны экранды оқу бағдарламалары дауыстап оқиды.';
+  }
+
+  @override
+  String get photoDescriptionSave => 'Сақтау';
+
+  @override
+  String get photoDescriptionSaved => 'Сипаттама сақталды';
+
+  @override
+  String get photoErrorTooLarge =>
+      'Сурет 10 МБ-тан үлкен. Кішірек файл таңдаңыз.';
+
+  @override
+  String get photoErrorFormat =>
+      'JPEG, PNG немесе HEIC форматындағы суретті пайдаланыңыз.';
+
+  @override
+  String get photoAccessTitle => 'Суреттерге рұқсат беріңіз';
+
+  @override
+  String get photoAccessDescription =>
+      'Сурет қою үшін Kezin-ге құрылғыдағы суреттерге қол жеткізу керек. Профиль өзгерген жоқ.';
+
+  @override
+  String get photoAccessOpenSettings => 'Параметрлерді ашу';
 }

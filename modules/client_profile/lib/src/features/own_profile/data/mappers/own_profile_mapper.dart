@@ -24,7 +24,11 @@ extension UserOwnProfileResponseMapper on UserOwnProfileResponse {
 }
 
 extension on MediaImage {
-  OwnProfileImage toEntity() => OwnProfileImage(url: url, altText: altText);
+  OwnProfileImage toEntity() => OwnProfileImage(
+    url: url,
+    altText: altText,
+    mediaId: mediaId,
+  );
 }
 
 extension on UserReputation {

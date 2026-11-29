@@ -1,6 +1,7 @@
 import 'package:client_profile/src/common/presentation/extensions/client_profile_context_x.dart';
 import 'package:client_profile/src/common/presentation/helpers/profile_media.dart';
 import 'package:client_profile/src/common/presentation/helpers/profile_presentation.dart';
+import 'package:client_profile/src/common/presentation/models/own_profile_photos.dart';
 import 'package:client_profile/src/common/presentation/widgets/profile_tags.dart';
 import 'package:client_profile/src/features/own_profile/domain/entities/own_profile.dart';
 import 'package:client_profile/src/features/own_profile/presentation/helpers/own_profile_presentation_x.dart';
@@ -17,6 +18,7 @@ class OwnProfileContent extends StatelessWidget {
     this.onSettings,
     this.onEdit,
     this.refreshing = false,
+    this.photos,
     super.key,
   });
 
@@ -28,11 +30,17 @@ class OwnProfileContent extends StatelessWidget {
   /// spinner under the cover.
   final bool refreshing;
 
+  /// What the Profile tab does with the photos (Story 102.4); without it
+  /// the avatar opens full screen and the cover is inert.
+  final OwnProfilePhotos? photos;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final reputation = profile.reputation;
-    final avatarImage = profile.avatar;
+    final photos = this.photos;
+    final avatarImage = photos?.hideAvatar ?? false ? null : profile.avatar;
+    final coverImage = photos?.hideCover ?? false ? null : profile.cover;
     final avatar = profileImageProvider(
       context,
       avatarImage?.url,
@@ -40,7 +48,7 @@ class OwnProfileContent extends StatelessWidget {
     );
     final cover = profileImageProvider(
       context,
-      profile.cover?.url,
+      coverImage?.url,
       logicalWidth: MediaQuery.sizeOf(context).width,
     );
     return Column(
@@ -56,18 +64,28 @@ class OwnProfileContent extends StatelessWidget {
               : null,
           avatar: avatar,
           cover: cover,
-          coverAlt: profile.cover?.altText,
+          coverAlt: coverImage?.altText,
+          upload: photos?.upload ?? KezinProfileUpload.none,
+          uploadProgress: photos?.uploadProgress,
+          coverActionLabel: photos?.onCoverTap == null
+              ? null
+              : coverImage == null
+              ? l10n.coverAdd
+              : l10n.coverChange,
+          onCoverTap: photos?.onCoverTap,
           editLabel: onEdit == null ? null : l10n.ownProfileEdit,
           onEdit: onEdit,
           onSettings: onSettings,
-          onAvatarTap: avatarImage == null
-              ? null
-              : () => viewProfileAvatar(
-                  context,
-                  title: profile.displayName,
-                  url: avatarImage.url,
-                  alt: avatarImage.altText,
-                ),
+          onAvatarTap:
+              photos?.onAvatarTap ??
+              (avatarImage == null
+                  ? null
+                  : () => viewProfileAvatar(
+                      context,
+                      title: profile.displayName,
+                      url: avatarImage.url,
+                      alt: avatarImage.altText,
+                    )),
         ),
         Padding(
           padding: const EdgeInsets.symmetric(

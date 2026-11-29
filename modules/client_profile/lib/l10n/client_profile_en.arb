@@ -369,5 +369,103 @@
   "profileEditorCatalogInvalid": "Some options have changed. Check your choices and save again.",
   "@profileEditorCatalogInvalid": {
     "description": "Error when an interest or city is no longer in the catalog."
+  },
+  "photoSheetAvatarTitle": "Profile photo",
+  "@photoSheetAvatarTitle": {
+    "description": "Title of the action sheet of the avatar (BRQ-02 S9 step 1)."
+  },
+  "photoSheetCoverTitle": "Cover",
+  "@photoSheetCoverTitle": {
+    "description": "Title of the action sheet of the cover."
+  },
+  "photoChange": "Change photo",
+  "@photoChange": {
+    "description": "Avatar action: pick a new photo."
+  },
+  "photoDescribe": "Photo description",
+  "@photoDescribe": {
+    "description": "Avatar action: edit the description read by screen readers."
+  },
+  "photoRemove": "Remove photo",
+  "@photoRemove": {
+    "description": "Avatar action: remove the photo."
+  },
+  "coverAdd": "Add cover",
+  "@coverAdd": {
+    "description": "Cover action label on the profile when there is no cover."
+  },
+  "coverChange": "Change cover",
+  "@coverChange": {
+    "description": "Cover action: pick a new cover."
+  },
+  "coverDescribe": "Cover description",
+  "@coverDescribe": {
+    "description": "Cover action: edit the description."
+  },
+  "coverRemove": "Remove cover",
+  "@coverRemove": {
+    "description": "Cover action: remove the cover."
+  },
+  "photoEditorTitle": "Crop photo",
+  "@photoEditorTitle": {
+    "description": "Title of the system crop editor."
+  },
+  "photoUpdated": "Photo updated",
+  "@photoUpdated": {
+    "description": "Snackbar after a photo was uploaded (S9 step 3)."
+  },
+  "photoRemoved": "Photo removed",
+  "@photoRemoved": {
+    "description": "Snackbar after a photo was removed (S9 step 5)."
+  },
+  "photoUndo": "Undo",
+  "@photoUndo": {
+    "description": "Action of the removal Snackbar (A21)."
+  },
+  "photoDescriptionTitle": "Description",
+  "@photoDescriptionTitle": {
+    "description": "Title of the description sheet."
+  },
+  "photoDescriptionLabel": "Description",
+  "@photoDescriptionLabel": {
+    "description": "Label of the description field."
+  },
+  "photoDescriptionHelper": "Up to {max} characters. Screen readers read it aloud.",
+  "@photoDescriptionHelper": {
+    "description": "Helper of the description field; {max} is the limit.",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "120"
+      }
+    }
+  },
+  "photoDescriptionSave": "Save",
+  "@photoDescriptionSave": {
+    "description": "Saves the description."
+  },
+  "photoDescriptionSaved": "Description saved",
+  "@photoDescriptionSaved": {
+    "description": "Snackbar after the description was saved."
+  },
+  "photoErrorTooLarge": "The photo is larger than 10 MB. Choose a smaller one.",
+  "@photoErrorTooLarge": {
+    "description": "Reason shown when the photo is over 10 MB (A14, A19)."
+  },
+  "photoErrorFormat": "Use a JPEG, PNG or HEIC photo.",
+  "@photoErrorFormat": {
+    "description": "Reason shown for another format (A14, A19)."
+  },
+  "photoAccessTitle": "Allow access to your photos",
+  "@photoAccessTitle": {
+    "description": "Title of the state shown when library access is denied (A20)."
+  },
+  "photoAccessDescription": "Kezin needs access to your photo library to set a photo. Your profile has not changed.",
+  "@photoAccessDescription": {
+    "description": "Explanation of the denied-access state."
+  },
+  "photoAccessOpenSettings": "Open settings",
+  "@photoAccessOpenSettings": {
+    "description": "Opens the system settings of the app."
   }
 }

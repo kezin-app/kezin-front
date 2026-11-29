@@ -11,6 +11,8 @@ part 'media_image.g.dart';
 )
 class MediaImage {
   const MediaImage({
+    /// Needed to describe, remove and restore the photo (Story 102.4).
+    this.mediaId,
     required this.url,
     required this.altText,
     this.width,
@@ -20,6 +22,10 @@ class MediaImage {
 
   factory MediaImage.fromJson(Map<String, Object?> json) =>
       _$MediaImageFromJson(json);
+
+  /// Needed to describe, remove and restore the photo (Story 102.4).
+  @JsonKey(name: "media_id", disallowNullValue: true, includeIfNull: false)
+  final String? mediaId;
 
   @JsonKey(required: true, disallowNullValue: true)
   final String url;
@@ -43,7 +49,13 @@ class MediaImage {
   )
   final int? height;
 
-  static const _knownKeys = <String>{"url", "alt_text", "width", "height"};
+  static const _knownKeys = <String>{
+    "media_id",
+    "url",
+    "alt_text",
+    "width",
+    "height",
+  };
 
   @JsonKey(
     readValue: MediaImage._extras,

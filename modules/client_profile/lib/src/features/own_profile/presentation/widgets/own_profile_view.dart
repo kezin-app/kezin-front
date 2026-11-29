@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:client_profile/src/common/presentation/models/own_profile_photos.dart';
 import 'package:client_profile/src/features/own_profile/presentation/blocs/own_profile/own_profile_bloc.dart';
 import 'package:client_profile/src/features/own_profile/presentation/widgets/own_profile_content.dart';
 import 'package:client_profile/src/features/own_profile/presentation/widgets/own_profile_load_state.dart';
@@ -17,13 +18,21 @@ import 'package:shared/shared.dart';
 /// to refresh is [refresh]. A refresh that fails keeps the profile on
 /// screen and tells the failure.
 class OwnProfileView extends StatelessWidget with UiFailureHandlerMixin {
-  const OwnProfileView({this.onSettings, this.onEdit, super.key});
+  const OwnProfileView({
+    this.onSettings,
+    this.onEdit,
+    this.photos,
+    super.key,
+  });
 
   /// The Settings action on the cover.
   final VoidCallback? onSettings;
 
   /// The Edit action next to the avatar.
   final VoidCallback? onEdit;
+
+  /// The photo actions (Story 102.4); see [OwnProfilePhotos].
+  final OwnProfilePhotos? photos;
 
   /// Loads the profile again; completes when the request ends.
   static Future<void> refresh(BuildContext context) {
@@ -56,6 +65,7 @@ class OwnProfileView extends StatelessWidget with UiFailureHandlerMixin {
             profile: profile,
             onSettings: onSettings,
             onEdit: onEdit,
+            photos: photos,
             refreshing: state.status.isLoading,
           );
         }
