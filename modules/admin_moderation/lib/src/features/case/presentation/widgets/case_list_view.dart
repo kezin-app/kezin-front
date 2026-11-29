@@ -98,7 +98,6 @@ class _CaseListViewState extends State<CaseListView> {
                 state.page,
                 state.totalPages,
               ),
-              loading: loading,
               onChanged: (index) =>
                   bloc.add(CaseListPageChangedEvent(index + 1)),
             ),

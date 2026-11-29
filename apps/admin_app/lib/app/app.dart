@@ -39,14 +39,12 @@ class _AppState extends State<App> {
   void initState() {
     super.initState();
     // The moderation module opens a case, a case group and an invitation
-    // file through the registry. The path is navigated, not pushed: a push
-    // on the root router would stack a second shell (with its own sidebar)
-    // over the first, while navigating keeps the mounted shell and only
-    // changes its content router, so Back still returns to the queue or to
-    // the case the user came from.
+    // file through the registry. They open inside the mounted shell (only
+    // its content changes, the sidebar stays) and Back returns to the queue
+    // or to the case the user came from.
     registerAdminModerationRoutes(
       _routeRegistry,
-      (path) => unawaited(_appRouter.navigatePath(path)),
+      (path) => unawaited(_appRouter.openInShell(path)),
     );
   }
 

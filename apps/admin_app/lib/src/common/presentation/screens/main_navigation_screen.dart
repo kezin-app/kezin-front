@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:admin_app/src/common/admin_app_localization_x.dart';
 import 'package:admin_app/src/common/config/router/admin_app_navigation_paths.dart';
+import 'package:admin_app/src/common/config/router/admin_app_router.dart';
 import 'package:admin_app/src/common/presentation/extensions/staff_role_x.dart';
 import 'package:admin_app/src/common/presentation/widgets/admin_section_gate.dart';
 import 'package:admin_app/src/common/presentation/widgets/sidebar.dart';
@@ -77,35 +80,56 @@ class _AdminShellState extends State<_AdminShell> {
     final sections = role == null
         ? const <AdminSection>[]
         : AdminSection.forRole(role);
-    final current = adminSectionOfPath(context.watchRouter.currentPath);
 
-    return Scaffold(
-      body: KezinPageLayout(
-        container: KezinPageContainer.wide,
-        scrollable: false,
-        navigation: Sidebar(
-          sections: sections,
-          selected: current,
-          badges: context.read<AdminSectionBadges>(),
-          staff: staff,
-          collapsed: _collapsed,
-          onCollapsedChanged: _setCollapsed,
-          onSectionSelected: (section) => context.router.navigatePath(
-            AdminAppNavigationPaths.section(section),
+    // Each built section is a tab with its own router: leaving a section
+    // for another keeps the screens opened in it, and the sidebar returns
+    // to them (selecting the section shown goes back to its first screen).
+    return AutoTabsRouter(
+      routes: AdminAppRouter.shellTabs,
+      builder: (context, content) {
+        final tabs = AutoTabsRouter.of(context, watch: true);
+        final current = AdminAppRouter.sectionOfTab(tabs.current);
+        return Scaffold(
+          body: KezinPageLayout(
+            container: KezinPageContainer.wide,
+            scrollable: false,
+            navigation: Sidebar(
+              sections: sections,
+              selected: current,
+              badges: context.read<AdminSectionBadges>(),
+              staff: staff,
+              collapsed: _collapsed,
+              onCollapsedChanged: _setCollapsed,
+              onSectionSelected: (section) => _selectSection(tabs, section),
+              onSignOut: () => _confirmSignOut(context),
+            ),
+            // The router stays mounted, so the sidebar can leave a section
+            // the role cannot use; the gate only withholds its content.
+            body: AdminSectionGate(
+              section: current,
+              role: role,
+              child: content,
+            ),
           ),
-          onSignOut: () => _confirmSignOut(context),
-        ),
-        // The router stays mounted, so the sidebar can leave a section the
-        // role cannot use; the gate only withholds its content.
-        body: AutoRouter(
-          builder: (context, content) => AdminSectionGate(
-            section: current,
-            role: role,
-            child: content,
-          ),
-        ),
-      ),
+        );
+      },
     );
+  }
+
+  /// Shows [section]: its own tab when its module is built (back to its
+  /// first screen when it is the one shown), otherwise the section's page
+  /// of the catch-all tab.
+  void _selectSection(TabsRouter tabs, AdminSection section) {
+    final index = AdminAppRouter.tabIndexOf(tabs, section);
+    if (index == null) {
+      unawaited(
+        tabs.navigatePath(AdminAppNavigationPaths.section(section)),
+      );
+    } else if (tabs.activeIndex == index) {
+      tabs.stackRouterOfIndex(index)?.popUntilRoot();
+    } else {
+      tabs.setActiveIndex(index);
+    }
   }
 
   Future<void> _confirmSignOut(BuildContext context) async {

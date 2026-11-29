@@ -11,12 +11,10 @@ class UsersPagination extends StatelessWidget {
     required this.pagination,
     required this.onPageChanged,
     super.key,
-    this.loading = false,
   });
 
   final PaginationMeta pagination;
   final ValueChanged<int> onPageChanged;
-  final bool loading;
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +26,6 @@ class UsersPagination extends StatelessWidget {
       currentIndex: page - 1,
       pageCount: count,
       rangeLabel: context.l10n.usersPagination(page, count),
-      loading: loading,
       onChanged: (index) => onPageChanged(index + 1),
     );
   }
