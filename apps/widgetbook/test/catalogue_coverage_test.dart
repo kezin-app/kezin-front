@@ -18,6 +18,9 @@ const _notInCatalogue = <String, String>{
   'KezinPressable':
       'Interaction frame without a look of its own; shown in every product '
       'row use case.',
+  'KezinRefreshIndicator':
+      'Pull-to-refresh wrapper around a scroll view; its spinner shows in '
+      'the screens that refresh.',
   'KezinShimmerScope':
       'Animation scope of the skeletons; shown in the Skeleton use case.',
 };

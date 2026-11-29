@@ -33,6 +33,8 @@ class _MockUserBloc extends Mock implements UserBloc {}
 
 class _MockAppUpdateBloc extends Mock implements AppUpdateBloc {}
 
+class _MockMaintenanceBloc extends Mock implements MaintenanceBloc {}
+
 class _MockTokenStorage extends Mock implements TokenStorage {}
 
 class _MockRestrictionHolder extends Mock implements AccountRestrictionHolder {}
@@ -62,6 +64,7 @@ void main() {
 
   late _MockUserBloc userBloc;
   late _MockAppUpdateBloc appUpdateBloc;
+  late _MockMaintenanceBloc maintenanceBloc;
   late StreamController<UserState> userStates;
   late UserState userState;
   late SignInRequest signInRequest;
@@ -79,6 +82,12 @@ void main() {
   setUp(() {
     userBloc = _MockUserBloc();
     // Nothing to say about the app version in these tests.
+    maintenanceBloc = _MockMaintenanceBloc();
+    when(() => maintenanceBloc.state).thenReturn(const MaintenanceState());
+    when(
+      () => maintenanceBloc.stream,
+    ).thenAnswer((_) => const Stream.empty());
+    when(() => maintenanceBloc.close()).thenAnswer((_) async {});
     appUpdateBloc = _MockAppUpdateBloc();
     when(() => appUpdateBloc.state).thenReturn(const AppUpdateState());
     when(
@@ -165,6 +174,7 @@ void main() {
           providers: [
             BlocProvider<UserBloc>.value(value: userBloc),
             BlocProvider<AppUpdateBloc>.value(value: appUpdateBloc),
+            BlocProvider<MaintenanceBloc>.value(value: maintenanceBloc),
           ],
           child: MaterialApp.router(
             routerConfig: router.config(),

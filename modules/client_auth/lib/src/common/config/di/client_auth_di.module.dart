@@ -14,24 +14,38 @@ import 'package:client_auth/src/features/app_update/data/di/app_config_api_modul
     as _i929;
 import 'package:client_auth/src/features/app_update/data/repositories/app_config_repository_impl.dart'
     as _i755;
+import 'package:client_auth/src/features/app_update/data/repositories/maintenance_repository_impl.dart'
+    as _i540;
 import 'package:client_auth/src/features/app_update/data/services/url_launcher_store_opener.dart'
     as _i387;
 import 'package:client_auth/src/features/app_update/data/storage/local_app_update_dismissal_store.dart'
     as _i580;
+import 'package:client_auth/src/features/app_update/data/storage/local_maintenance_dismissal_store.dart'
+    as _i601;
 import 'package:client_auth/src/features/app_update/domain/repositories/app_config_repository.dart'
     as _i75;
 import 'package:client_auth/src/features/app_update/domain/repositories/app_update_dismissal_store.dart'
     as _i319;
+import 'package:client_auth/src/features/app_update/domain/repositories/maintenance_repository.dart'
+    as _i293;
 import 'package:client_auth/src/features/app_update/domain/repositories/store_opener.dart'
     as _i482;
 import 'package:client_auth/src/features/app_update/domain/usecases/dismiss_app_update_use_case.dart'
     as _i1071;
+import 'package:client_auth/src/features/app_update/domain/usecases/dismiss_maintenance_banner_use_case.dart'
+    as _i1058;
 import 'package:client_auth/src/features/app_update/domain/usecases/load_app_update_use_case.dart'
     as _i1044;
+import 'package:client_auth/src/features/app_update/domain/usecases/load_maintenance_use_case.dart'
+    as _i766;
 import 'package:client_auth/src/features/app_update/domain/usecases/open_store_use_case.dart'
     as _i664;
+import 'package:client_auth/src/features/app_update/domain/usecases/resolve_outage_use_case.dart'
+    as _i39;
 import 'package:client_auth/src/features/app_update/presentation/blocs/app_update/app_update_bloc.dart'
     as _i986;
+import 'package:client_auth/src/features/app_update/presentation/blocs/maintenance/maintenance_bloc.dart'
+    as _i131;
 import 'package:client_auth/src/features/auth/data/api/kezin_auth_api.dart'
     as _i300;
 import 'package:client_auth/src/features/auth/data/datasources/auth_remote_data_source.dart'
@@ -177,6 +191,9 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i664.OpenStoreUseCase>(
       () => _i664.OpenStoreUseCase(gh<_i482.StoreOpener>()),
     );
+    gh.singleton<_i293.MaintenanceDismissalStore>(
+      () => _i601.LocalMaintenanceDismissalStore(gh<_i494.LocalStorage>()),
+    );
     gh.singleton<_i392.AppConfigRemoteDataSource>(
       () => _i392.AppConfigRemoteDataSourceImpl(gh<_i377.KezinAppConfigApi>()),
     );
@@ -201,6 +218,16 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
     gh.singleton<_i740.RegistrationRemoteDataSource>(
       () => _i740.RegistrationRemoteDataSourceImpl(
         gh<_i1057.KezinRegistrationApi>(),
+      ),
+    );
+    gh.singleton<_i293.MaintenanceRepository>(
+      () => _i540.MaintenanceRepositoryImpl(
+        gh<_i392.AppConfigRemoteDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i1058.DismissMaintenanceBannerUseCase>(
+      () => _i1058.DismissMaintenanceBannerUseCase(
+        gh<_i293.MaintenanceDismissalStore>(),
       ),
     );
     gh.singleton<_i903.PhoneVerificationRepository>(
@@ -277,6 +304,12 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
         gh<_i309.RequestPhoneVerificationCodeUseCase>(),
       ),
     );
+    gh.lazySingleton<_i766.LoadMaintenanceUseCase>(
+      () => _i766.LoadMaintenanceUseCase(
+        gh<_i293.MaintenanceRepository>(),
+        gh<_i293.MaintenanceDismissalStore>(),
+      ),
+    );
     gh.lazySingleton<_i1036.VerifySmsCodeUseCase>(
       () => _i1036.VerifySmsCodeUseCase(
         gh<_i296.AuthRepository>(),
@@ -318,10 +351,20 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
         link,
       ),
     );
+    gh.lazySingleton<_i39.ResolveOutageUseCase>(
+      () => _i39.ResolveOutageUseCase(gh<_i766.LoadMaintenanceUseCase>()),
+    );
     gh.factory<_i262.RegistrationBloc>(
       () => _i262.RegistrationBloc(
         gh<_i165.LoadRegistrationDataUseCase>(),
         gh<_i207.RegisterUserUseCase>(),
+      ),
+    );
+    gh.factory<_i131.MaintenanceBloc>(
+      () => _i131.MaintenanceBloc(
+        gh<_i766.LoadMaintenanceUseCase>(),
+        gh<_i1058.DismissMaintenanceBannerUseCase>(),
+        gh<_i39.ResolveOutageUseCase>(),
       ),
     );
     gh.factoryParam<

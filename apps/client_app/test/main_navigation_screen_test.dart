@@ -13,6 +13,7 @@ import 'package:client_app/src/common/presentation/observers/bottom_nav_visibili
 import 'package:client_app/src/common/presentation/screens/user_profile_screen.dart';
 import 'package:client_app/src/common/presentation/widgets/client_main_navigation_bar.dart';
 import 'package:client_app/src/common/presentation/widgets/guest_tab_wall.dart';
+import 'package:client_app/src/common/presentation/widgets/maintenance_overlay.dart';
 import 'package:client_app/src/common/presentation/widgets/mandatory_update_overlay.dart';
 // The phone step's and the registration's blocs are internal to
 // client_auth; the test provides mocks of them the way the app's DI does.
@@ -40,6 +41,8 @@ class _MockUserBloc extends Mock implements UserBloc {}
 
 class _MockAppUpdateBloc extends Mock implements AppUpdateBloc {}
 
+class _MockMaintenanceBloc extends Mock implements MaintenanceBloc {}
+
 class _MockAuthPhoneBloc extends Mock implements AuthPhoneBloc {}
 
 class _MockAuthProviderBloc extends Mock implements AuthProviderBloc {}
@@ -66,6 +69,9 @@ void main() {
 
   late _MockUserBloc userBloc;
   late _MockAppUpdateBloc appUpdateBloc;
+  late _MockMaintenanceBloc maintenanceBloc;
+  late StreamController<MaintenanceState> maintenanceStates;
+  late MaintenanceState maintenanceState;
   late StreamController<AppUpdateState> appUpdateStates;
   late AppUpdateState appUpdateState;
   late StreamController<UserState> userStates;
@@ -80,6 +86,15 @@ void main() {
   setUp(() {
     userBloc = _MockUserBloc();
     appUpdateBloc = _MockAppUpdateBloc();
+    maintenanceBloc = _MockMaintenanceBloc();
+    maintenanceStates = StreamController<MaintenanceState>.broadcast();
+    maintenanceState = const MaintenanceState();
+    when(() => maintenanceBloc.state).thenAnswer((_) => maintenanceState);
+    when(
+      () => maintenanceBloc.stream,
+    ).thenAnswer((_) => maintenanceStates.stream);
+    when(() => maintenanceBloc.close()).thenAnswer((_) async {});
+    when(() => maintenanceBloc.add(any())).thenReturn(null);
     appUpdateStates = StreamController<AppUpdateState>.broadcast();
     appUpdateState = const AppUpdateState();
     when(() => appUpdateBloc.state).thenAnswer((_) => appUpdateState);
@@ -139,12 +154,22 @@ void main() {
   tearDown(() async {
     await userStates.close();
     await appUpdateStates.close();
+    await maintenanceStates.close();
     await GetIt.instance.reset();
   });
 
   Future<void> emitAppUpdate(WidgetTester tester, AppUpdateState state) async {
     appUpdateState = state;
     appUpdateStates.add(state);
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> emitMaintenance(
+    WidgetTester tester,
+    MaintenanceState state,
+  ) async {
+    maintenanceState = state;
+    maintenanceStates.add(state);
     await tester.pumpAndSettle();
   }
 
@@ -205,11 +230,14 @@ void main() {
           providers: [
             BlocProvider<UserBloc>.value(value: userBloc),
             BlocProvider<AppUpdateBloc>.value(value: appUpdateBloc),
+            BlocProvider<MaintenanceBloc>.value(value: maintenanceBloc),
           ],
           child: MaterialApp.router(
             routerConfig: router.config(),
             builder: (context, child) => MandatoryUpdateOverlay(
-              child: child ?? const SizedBox.shrink(),
+              child: MaintenanceOverlay(
+                child: child ?? const SizedBox.shrink(),
+              ),
             ),
             theme: KezinTheme.light(),
             locale: const Locale('en'),
@@ -229,6 +257,115 @@ void main() {
     await tester.tap(item(label));
     await tester.pumpAndSettle();
   }
+
+  group('maintenance (Story 101.9)', () {
+    // 20:00-22:00 Asia/Almaty on 1 Dec = 15:00-17:00 UTC.
+    final window = MaintenanceWindow(
+      startsAt: DateTime.utc(2026, 12, 1, 15),
+      endsAt: DateTime.utc(2026, 12, 1, 17),
+    );
+    final banner = MaintenanceState(
+      notice: MaintenanceNotice.banner(window),
+      window: window,
+    );
+    final blocking = MaintenanceState(blocking: true, window: window);
+
+    setUpAll(() => registerFallbackValue(const MaintenanceEvent.started()));
+
+    testWidgets('nothing is shown without a window', (tester) async {
+      await pumpApp(tester);
+
+      expect(find.byType(KezinBanner), findsNothing);
+      expect(find.textContaining('under maintenance'), findsNothing);
+    });
+
+    testWidgets('the banner shows the Almaty times and the feed stays '
+        'usable (AC23)', (tester) async {
+      await pumpApp(tester);
+      await emitMaintenance(tester, banner);
+
+      expect(
+        find.text('Planned maintenance Dec 1 20:00–22:00'),
+        findsOneWidget,
+      );
+      expect(item('Feed'), findsOneWidget);
+    });
+
+    testWidgets('the close button dismisses the banner', (tester) async {
+      await pumpApp(tester);
+      await emitMaintenance(tester, banner);
+
+      await tester.tap(find.byType(KezinIconButton));
+
+      verify(
+        () => maintenanceBloc.add(const MaintenanceEvent.dismissed()),
+      ).called(1);
+    });
+
+    testWidgets('a window across midnight shows both dates', (tester) async {
+      final longWindow = MaintenanceWindow(
+        startsAt: DateTime.utc(2026, 12, 1, 18),
+        endsAt: DateTime.utc(2026, 12, 2, 2),
+      );
+      await pumpApp(tester);
+      await emitMaintenance(
+        tester,
+        MaintenanceState(
+          notice: MaintenanceNotice.banner(longWindow),
+          window: longWindow,
+        ),
+      );
+
+      expect(
+        find.text('Planned maintenance Dec 1 23:00 – Dec 2 07:00'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('the blocking state names the end and Try again asks again', (
+      tester,
+    ) async {
+      await pumpApp(tester);
+      await emitMaintenance(tester, blocking);
+
+      expect(
+        find.text('Kezin is under maintenance until Dec 1 22:00'),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Try again'));
+      verify(
+        () => maintenanceBloc.add(const MaintenanceEvent.retryRequested()),
+      ).called(1);
+    });
+
+    testWidgets('the screen beneath keeps its state and returns after the '
+        'state goes (R13)', (tester) async {
+      await pumpApp(tester);
+      await tapTab(tester, 'My events');
+      final before = tester.state<State>(find.byType(GuestTabWall).first);
+
+      await emitMaintenance(tester, blocking);
+      await emitMaintenance(tester, const MaintenanceState());
+
+      expect(find.textContaining('under maintenance'), findsNothing);
+      expect(
+        tester.state<State>(find.byType(GuestTabWall).first),
+        same(before),
+      );
+    });
+
+    testWidgets('a mandatory update wins over maintenance', (tester) async {
+      await pumpApp(
+        tester,
+        appUpdate: const AppUpdateState(
+          update: AppUpdate.mandatory(storeUrl: 'https://store.example/kezin'),
+        ),
+      );
+      await emitMaintenance(tester, blocking);
+
+      expect(find.text('Update the app'), findsOneWidget);
+    });
+  });
 
   group('app update (Story 101.8)', () {
     const optional = AppUpdateState(
