@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:client_profile/src/common/presentation/extensions/client_profile_context_x.dart';
+import 'package:client_profile/src/features/sessions/domain/entities/device_session.dart';
 import 'package:client_profile/src/features/sessions/presentation/blocs/sessions/sessions_bloc.dart';
 import 'package:client_profile/src/features/sessions/presentation/widgets/session_list_item.dart';
 import 'package:core/core.dart';
@@ -11,6 +12,10 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
+/// Devices and sessions (BRQ-01 A19, Story 102.6): where the user is signed
+/// in, with this device marked; swipe a row to sign that device out, or
+/// "Sign out all other devices" (disabled and replaced by the empty state
+/// when there are none). Revoking this device signs the user out.
 @RoutePage()
 class SessionsScreen extends StatelessWidget
     with UiFailureHandlerMixin
@@ -29,190 +34,255 @@ class SessionsScreen extends StatelessWidget
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<SessionsBloc, SessionsState>(
-      listenWhen: (previous, current) {
-        return previous.transientActionFailure == null &&
-                current.transientActionFailure != null ||
-            !previous.listStatus.isError &&
-                current.listStatus.isError &&
-                current.sessions.isNotEmpty ||
-            !previous.navigateToAuthAfterRevokeAll &&
-                current.navigateToAuthAfterRevokeAll;
-      },
-      listener: _onSessionsStateChanged,
+      listenWhen: (previous, current) =>
+          (previous.transientActionFailure == null &&
+              current.transientActionFailure != null) ||
+          (!previous.signedOutThisDevice && current.signedOutThisDevice) ||
+          (!previous.listStatus.isError &&
+              current.listStatus.isError &&
+              current.sessions.isNotEmpty),
+      listener: _onChanged,
       builder: (context, state) {
-        final sessions = state.sessions.where((s) => !s.isRevoked).toList();
-        final isInitialLoading =
-            state.listStatus.isLoading && state.sessions.isEmpty;
-        final isInitialError =
-            state.listStatus is ErrorStateStatus && state.sessions.isEmpty;
-
+        final loaded = state.listStatus.isSuccess || state.sessions.isNotEmpty;
         return Scaffold(
           appBar: AppBar(title: Text(context.l10n.sessionsTitle)),
-          body: KezinRefreshIndicator(
-            onRefresh: () => _refresh(context),
-            child: CustomScrollView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              slivers: [
-                if (isInitialLoading)
-                  const SliverPadding(
-                    padding: EdgeInsets.only(top: KezinSpacing.spacing32),
-                    sliver: SliverToBoxAdapter(
-                      child: Center(child: CircularProgressIndicator()),
-                    ),
-                  )
-                else if (isInitialError)
-                  SliverPadding(
-                    padding: const EdgeInsets.all(KezinSpacing.spacing16),
-                    sliver: SliverToBoxAdapter(
-                      child: KezinButton(
-                        type: KezinButtonType.outlined,
-                        onPressed: () => context.read<SessionsBloc>().add(
-                          const SessionsEvent.refreshed(),
-                        ),
-                        label: context.l10n.sessionsRetry,
-                      ),
-                    ),
-                  )
-                else
-                  // Shared/ListView insets: 16 around, 24 between the groups; the
-                  // session rows are built lazily.
-                  SliverPadding(
-                    padding: const EdgeInsets.all(KezinSpacing.spacing16),
-                    sliver: SliverMainAxisGroup(
-                      slivers: [
-                        if (sessions.isEmpty)
-                          SliverToBoxAdapter(
-                            child: KezinListGroup(
-                              children: [
-                                KezinSettingsRow(
-                                  title: context.l10n.sessionsListEmptyTitle,
-                                  accessory: KezinSettingsAccessory.none,
-                                ),
-                              ],
-                            ),
-                          )
-                        else ...[
-                          KezinSliverListGroup(
-                            itemCount: sessions.length,
-                            itemBuilder: (context, index) {
-                              final session = sessions[index];
-                              return SessionListItem(
-                                key: ValueKey(session.id),
-                                title: _sessionTitle(session),
-                                subtitle: context.l10n
-                                    .sessionsSessionLastActive(
-                                      DateFormat.yMMMd().add_jm().format(
-                                        session.lastActive,
-                                      ),
-                                    ),
-                                onRevoke:
-                                    state.revokingAll ||
-                                        state.revokingSessionId != null
-                                    ? null
-                                    : () => _confirmRevokeSession(
-                                        context,
-                                        session.id,
-                                      ),
-                              );
-                            },
-                          ),
-                          const SliverToBoxAdapter(
-                            child: SizedBox(height: KezinSpacing.spacing24),
-                          ),
-                          SliverToBoxAdapter(
-                            child: KezinListGroup(
-                              children: [
-                                KezinListAction(
-                                  title: context.l10n.revokeAllSessions,
-                                  tone: KezinActionTone.destructive,
-                                  onPressed: state.revokingAll
-                                      ? null
-                                      : () =>
-                                            _confirmRevokeAllSessions(context),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
-              ],
-            ),
-          ),
+          body: loaded
+              ? _SessionsList(state: state)
+              : _LoadState(
+                  failure: switch (state.listStatus) {
+                    ErrorStateStatus(:final failure) => failure,
+                    _ => null,
+                  },
+                ),
         );
       },
     );
   }
 
-  Future<void> _onSessionsStateChanged(
-    BuildContext context,
-    SessionsState state,
-  ) async {
-    final transient = state.transientActionFailure;
-    if (transient != null) {
-      final bloc = context.read<SessionsBloc>();
-      await handleFailure(transient, context);
-      bloc.add(const SessionsEvent.transientFailureAcknowledged());
-      return;
-    }
-
-    if (state.navigateToAuthAfterRevokeAll) {
+  Future<void> _onChanged(BuildContext context, SessionsState state) async {
+    if (state.signedOutThisDevice) {
+      // Revoking this device is sign-out (Story 101.5).
       context.read<CoreNavigationBloc>().add(
-        const CoreNavigationEvent.refreshUser(),
+        const CoreNavigationEvent.loggedOut(),
       );
       return;
     }
+    final bloc = context.read<SessionsBloc>();
+    final failure =
+        state.transientActionFailure ??
+        switch (state.listStatus) {
+          ErrorStateStatus(:final failure) => failure,
+          _ => null,
+        };
+    if (failure == null) return;
+    await handleFailure(failure, context);
+    bloc.add(const SessionsEvent.transientFailureAcknowledged());
+  }
+}
 
-    if (state.listStatus case ErrorStateStatus(:final failure)) {
-      await handleFailure(failure, context);
+class _LoadState extends StatelessWidget {
+  const _LoadState({this.failure});
+
+  final Failure? failure;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final failure = this.failure;
+    if (failure == null) {
+      return KezinAnswerPage(
+        status: KezinAnswerPageStatus.loading,
+        title: l10n.ownProfileLoadingTitle,
+        description: l10n.ownProfileLoadingDescription,
+      );
     }
+    final offline = failure is NoConnectionFailure;
+    return KezinAnswerPage(
+      status: offline
+          ? KezinAnswerPageStatus.offline
+          : KezinAnswerPageStatus.error,
+      title: offline ? l10n.sessionsOfflineTitle : l10n.sessionsErrorTitle,
+      description: failure.messageTextOrDefault(context),
+      primaryActionLabel: l10n.sessionsRetry,
+      onPrimaryAction: () =>
+          context.read<SessionsBloc>().add(const SessionsEvent.refreshed()),
+    );
   }
+}
 
-  Future<void> _refresh(BuildContext context) async {
-    final bloc = context.read<SessionsBloc>()
-      ..add(const SessionsEvent.refreshed());
-    await bloc.stream.firstWhere((state) => !state.listStatus.isLoading);
-  }
+class _SessionsList extends StatelessWidget {
+  const _SessionsList({required this.state});
 
-  Future<void> _confirmRevokeSession(
-    BuildContext context,
-    String sessionId,
-  ) async {
+  final SessionsState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final bloc = context.read<SessionsBloc>();
-    await KezinAlert.show<void>(
+    final current = [
+      for (final session in state.sessions)
+        if (session.isCurrent) session,
+    ];
+    final others = state.others;
+    return KezinRefreshIndicator(
+      onRefresh: () async {
+        bloc.add(const SessionsEvent.refreshed());
+        await bloc.stream.firstWhere((state) => !state.listStatus.isLoading);
+      },
+      child: ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.all(KezinSpacing.spacing16),
+        children: [
+          if (current.isNotEmpty)
+            KezinListGroup(
+              children: [
+                for (final session in current)
+                  _SessionRow(
+                    session: session,
+                    busy: state.busy,
+                    onRevoke: _confirmCurrent,
+                  ),
+              ],
+            ),
+          const SizedBox(height: KezinSpacing.spacing24),
+          KezinListGroup(
+            children: [
+              if (others.isEmpty)
+                KezinSettingsRow(
+                  title: l10n.sessionsOthersEmptyTitle,
+                  description: l10n.sessionsOthersEmptyDescription,
+                  accessory: KezinSettingsAccessory.none,
+                )
+              else
+                for (final session in others)
+                  _SessionRow(
+                    session: session,
+                    busy: state.busy,
+                    onRevoke: _confirmOther,
+                  ),
+            ],
+          ),
+          const SizedBox(height: KezinSpacing.spacing24),
+          KezinListGroup(
+            children: [
+              KezinListAction(
+                title: l10n.revokeOthers,
+                tone: KezinActionTone.destructive,
+                onPressed: others.isEmpty || state.busy
+                    ? null
+                    : () => unawaited(_confirmOthers(context)),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  static Future<void> _confirmOther(BuildContext context, String id) =>
+      _confirm(
+        context,
+        title: context.l10n.revokeSessionDialogTitle,
+        message: context.l10n.revokeSessionDialogMessage,
+        action: context.l10n.revokeSession,
+        event: SessionsEvent.sessionRevokeRequested(id),
+      );
+
+  static Future<void> _confirmCurrent(BuildContext context, String id) =>
+      _confirm(
+        context,
+        title: context.l10n.revokeCurrentDialogTitle,
+        message: context.l10n.revokeCurrentDialogMessage,
+        action: context.l10n.profileEditLogout,
+        event: SessionsEvent.sessionRevokeRequested(id),
+      );
+
+  static Future<void> _confirmOthers(BuildContext context) => _confirm(
+    context,
+    title: context.l10n.revokeOthersDialogTitle,
+    message: context.l10n.revokeOthersDialogMessage,
+    action: context.l10n.revokeOthers,
+    event: const SessionsEvent.revokeOthersRequested(),
+  );
+
+  static Future<void> _confirm(
+    BuildContext context, {
+    required String title,
+    required String message,
+    required String action,
+    required SessionsEvent event,
+  }) {
+    final bloc = context.read<SessionsBloc>();
+    return KezinAlert.show<void>(
       context,
-      title: context.l10n.revokeSessionDialogTitle,
-      description: context.l10n.revokeSessionDialogMessage,
+      title: title,
+      description: message,
       tone: KezinOverlayTone.error,
       primaryAction: KezinOverlayAction(
-        label: context.l10n.revokeSession,
+        label: action,
         destructive: true,
-        onPressed: () =>
-            bloc.add(SessionsEvent.sessionRevokeRequested(sessionId)),
+        onPressed: () => bloc.add(event),
       ),
       secondaryAction: KezinOverlayAction(label: context.l10n.dismiss),
     );
   }
+}
 
-  Future<void> _confirmRevokeAllSessions(BuildContext context) async {
-    final bloc = context.read<SessionsBloc>();
-    await KezinAlert.show<void>(
-      context,
-      title: context.l10n.revokeAllSessionsDialogTitle,
-      description: context.l10n.revokeAllSessionsDialogMessage,
-      tone: KezinOverlayTone.error,
-      primaryAction: KezinOverlayAction(
-        label: context.l10n.revokeAllSessions,
-        destructive: true,
-        onPressed: () => bloc.add(const SessionsEvent.revokeAllRequested()),
-      ),
-      secondaryAction: KezinOverlayAction(label: context.l10n.dismiss),
-    );
+/// One device in the list; the revoke action is inert while one runs.
+class _SessionRow extends StatelessWidget implements KezinGroupedRow {
+  const _SessionRow({
+    required this.session,
+    required this.busy,
+    required this.onRevoke,
+  });
+
+  final DeviceSession session;
+  final bool busy;
+  final Future<void> Function(BuildContext context, String id) onRevoke;
+
+  @override
+  bool get hasLeading => false;
+
+  @override
+  Widget build(BuildContext context) => SessionListItem(
+    key: ValueKey(session.id),
+    title: session.title(context),
+    subtitle: session.subtitle(context),
+    onRevoke: busy ? null : () => unawaited(onRevoke(context, session.id)),
+  );
+}
+
+extension on DeviceSession {
+  String _platformName(BuildContext context) {
+    final l10n = context.l10n;
+    return switch (platform) {
+      'ios' => l10n.sessionsPlatformIos,
+      'android' => l10n.sessionsPlatformAndroid,
+      'web' => l10n.sessionsPlatformWeb,
+      _ => platform,
+    };
   }
 
-  String _sessionTitle(UserSession session) {
-    final device = session.device;
-    return '${device.model} - ${device.os} ${device.osVersion}';
+  /// The device label, else the platform.
+  String title(BuildContext context) {
+    final platformName = _platformName(context);
+    final label = deviceLabel;
+    return label == null || label.trim().isEmpty
+        ? platformName
+        : '$label · $platformName';
+  }
+
+  /// "This device", the app version and the last activity.
+  String subtitle(BuildContext context) {
+    final l10n = context.l10n;
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    final lastActive = l10n.sessionsSessionLastActive(
+      DateFormat.yMMMd(locale).add_jm().format(lastActiveAt.toLocal()),
+    );
+    return [
+      if (isCurrent) l10n.sessionsThisDevice,
+      if (appVersion != null) appVersion,
+      lastActive,
+    ].join(' · ');
   }
 }

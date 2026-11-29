@@ -144,7 +144,7 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
   }
 
   @override
-  String get sessionsTitle => 'Сеансы';
+  String get sessionsTitle => 'Устройства';
 
   @override
   String get accountRestrictedSuspendedTitle => 'Ваш аккаунт приостановлен';
@@ -483,4 +483,46 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
 
   @override
   String get photoAccessOpenSettings => 'Открыть настройки';
+
+  @override
+  String get sessionsThisDevice => 'Это устройство';
+
+  @override
+  String get sessionsPlatformIos => 'iOS';
+
+  @override
+  String get sessionsPlatformAndroid => 'Android';
+
+  @override
+  String get sessionsPlatformWeb => 'Веб';
+
+  @override
+  String get sessionsOthersEmptyTitle => 'Других устройств нет';
+
+  @override
+  String get sessionsOthersEmptyDescription =>
+      'Вы вошли только на этом устройстве.';
+
+  @override
+  String get revokeOthers => 'Выйти на всех остальных устройствах';
+
+  @override
+  String get revokeOthersDialogTitle => 'Выйти на всех остальных устройствах?';
+
+  @override
+  String get revokeOthersDialogMessage =>
+      'На остальных устройствах нужно будет войти снова. Здесь вы останетесь в аккаунте.';
+
+  @override
+  String get revokeCurrentDialogTitle => 'Выйти на этом устройстве?';
+
+  @override
+  String get revokeCurrentDialogMessage =>
+      'На этом устройстве нужно будет войти снова.';
+
+  @override
+  String get sessionsOfflineTitle => 'Нет подключения';
+
+  @override
+  String get sessionsErrorTitle => 'Не удалось загрузить устройства';
 }

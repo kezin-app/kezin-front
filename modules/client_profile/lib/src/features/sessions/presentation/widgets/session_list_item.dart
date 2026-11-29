@@ -3,8 +3,8 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// One session in the sessions `KezinListGroup`: a static row with the
-/// device and the last activity; swiping reveals the revoke action.
+/// One session in the devices `KezinListGroup`: a static row with the device
+/// and the last activity; swiping reveals the revoke action.
 class SessionListItem extends StatelessWidget implements KezinGroupedRow {
   const SessionListItem({
     required this.title,

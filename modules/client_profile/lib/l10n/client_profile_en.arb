@@ -60,7 +60,7 @@
       }
     }
   },
-  "sessionsTitle": "Sessions",
+  "sessionsTitle": "Devices",
   "accountRestrictedSuspendedTitle": "Your account is suspended",
   "accountRestrictedBannedTitle": "Your account is banned",
   "accountRestrictedGenericReason": "A moderator restricted your account.",
@@ -467,5 +467,31 @@
   "photoAccessOpenSettings": "Open settings",
   "@photoAccessOpenSettings": {
     "description": "Opens the system settings of the app."
-  }
+  },
+  "sessionsThisDevice": "This device",
+  "@sessionsThisDevice": {"description": "Marks the current device in the devices list (BRQ-01 A19)."},
+  "sessionsPlatformIos": "iOS",
+  "@sessionsPlatformIos": {"description": "Platform name in the devices list."},
+  "sessionsPlatformAndroid": "Android",
+  "@sessionsPlatformAndroid": {"description": "Platform name in the devices list."},
+  "sessionsPlatformWeb": "Web",
+  "@sessionsPlatformWeb": {"description": "Platform name in the devices list."},
+  "sessionsOthersEmptyTitle": "No other devices",
+  "@sessionsOthersEmptyTitle": {"description": "Empty state when the user is signed in on this device only."},
+  "sessionsOthersEmptyDescription": "You are signed in only on this device.",
+  "@sessionsOthersEmptyDescription": {"description": "Description of the empty state."},
+  "revokeOthers": "Sign out all other devices",
+  "@revokeOthers": {"description": "Action that revokes every session but this one."},
+  "revokeOthersDialogTitle": "Sign out all other devices?",
+  "@revokeOthersDialogTitle": {"description": "Title of the confirmation Dialog."},
+  "revokeOthersDialogMessage": "Every other device will need to sign in again. You stay signed in here.",
+  "@revokeOthersDialogMessage": {"description": "Message of the confirmation Dialog."},
+  "revokeCurrentDialogTitle": "Sign out of this device?",
+  "@revokeCurrentDialogTitle": {"description": "Title of the Dialog when the user revokes this device."},
+  "revokeCurrentDialogMessage": "You will need to sign in again on this device.",
+  "@revokeCurrentDialogMessage": {"description": "Message of the Dialog when the user revokes this device."},
+  "sessionsOfflineTitle": "No connection",
+  "@sessionsOfflineTitle": {"description": "Title of the offline state of the devices list."},
+  "sessionsErrorTitle": "Could not load your devices",
+  "@sessionsErrorTitle": {"description": "Title of the error state of the devices list."}
 }

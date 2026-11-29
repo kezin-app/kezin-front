@@ -110,16 +110,20 @@ import 'package:client_profile/src/features/public_profile/domain/usecases/get_p
     as _i419;
 import 'package:client_profile/src/features/public_profile/presentation/blocs/public_profile/public_profile_bloc.dart'
     as _i176;
+import 'package:client_profile/src/features/sessions/data/api/kezin_sessions_api.dart'
+    as _i316;
 import 'package:client_profile/src/features/sessions/data/datasources/sessions_remote_data_source.dart'
     as _i279;
+import 'package:client_profile/src/features/sessions/data/di/sessions_api_module.dart'
+    as _i697;
 import 'package:client_profile/src/features/sessions/data/repositories/sessions_repository_impl.dart'
     as _i814;
 import 'package:client_profile/src/features/sessions/domain/repositories/sessions_repository.dart'
     as _i481;
 import 'package:client_profile/src/features/sessions/domain/usecases/get_sessions_use_case.dart'
     as _i956;
-import 'package:client_profile/src/features/sessions/domain/usecases/revoke_all_sessions_use_case.dart'
-    as _i57;
+import 'package:client_profile/src/features/sessions/domain/usecases/revoke_other_sessions_use_case.dart'
+    as _i685;
 import 'package:client_profile/src/features/sessions/domain/usecases/revoke_session_use_case.dart'
     as _i764;
 import 'package:client_profile/src/features/sessions/presentation/blocs/sessions/sessions_bloc.dart'
@@ -136,6 +140,7 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
     final profileEditorApiModule = _$ProfileEditorApiModule();
     final profilePhotosApiModule = _$ProfilePhotosApiModule();
     final publicProfileApiModule = _$PublicProfileApiModule();
+    final sessionsApiModule = _$SessionsApiModule();
     gh.lazySingleton<_i122.OwnProfileChanges>(() => _i122.OwnProfileChanges());
     gh.singleton<_i632.AppSettingsOpener>(
       () => const _i124.AppSettingsOpenerImpl(),
@@ -168,8 +173,8 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
       ),
     );
-    gh.singleton<_i279.SessionsRemoteDataSource>(
-      () => _i279.SessionsRemoteDataSourceImpl(
+    gh.lazySingleton<_i316.KezinSessionsApi>(
+      () => sessionsApiModule.sessionsApi(
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
       ),
     );
@@ -181,8 +186,14 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
     gh.singleton<_i811.AccountRestrictionHolder>(
       () => _i82.InMemoryAccountRestrictionHolder(),
     );
+    gh.singleton<_i279.SessionsRemoteDataSource>(
+      () => _i279.SessionsRemoteDataSourceImpl(gh<_i316.KezinSessionsApi>()),
+    );
     gh.lazySingleton<_i116.OpenAppSettingsUseCase>(
       () => _i116.OpenAppSettingsUseCase(gh<_i632.AppSettingsOpener>()),
+    );
+    gh.singleton<_i481.SessionsRepository>(
+      () => _i814.SessionsRepositoryImpl(gh<_i279.SessionsRemoteDataSource>()),
     );
     gh.singleton<_i262.ProfileEditorRemoteDataSource>(
       () => _i262.ProfileEditorRemoteDataSourceImpl(
@@ -245,17 +256,8 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i419.GetPublicProfileUseCase>(
       () => _i419.GetPublicProfileUseCase(gh<_i295.PublicProfileRepository>()),
     );
-    gh.singleton<_i481.SessionsRepository>(
-      () => _i814.SessionsRepositoryImpl(
-        gh<_i279.SessionsRemoteDataSource>(),
-        gh<_i494.TokenStorage>(),
-      ),
-    );
     gh.lazySingleton<_i956.GetSessionsUseCase>(
       () => _i956.GetSessionsUseCase(gh<_i481.SessionsRepository>()),
-    );
-    gh.lazySingleton<_i57.RevokeAllSessionsUseCase>(
-      () => _i57.RevokeAllSessionsUseCase(gh<_i481.SessionsRepository>()),
     );
     gh.lazySingleton<_i764.RevokeSessionUseCase>(
       () => _i764.RevokeSessionUseCase(gh<_i481.SessionsRepository>()),
@@ -279,6 +281,9 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
     );
     gh.lazySingleton<_i302.UpdateUserProfileUseCase>(
       () => _i302.UpdateUserProfileUseCase(gh<_i569.UserProfileRepository>()),
+    );
+    gh.lazySingleton<_i685.RevokeOtherSessionsUseCase>(
+      () => _i685.RevokeOtherSessionsUseCase(gh<_i764.RevokeSessionUseCase>()),
     );
     gh.lazySingleton<_i318.DescribePhotoUseCase>(
       () => _i318.DescribePhotoUseCase(
@@ -308,6 +313,13 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
       () => _i527.LogOutUseCase(
         gh<_i569.UserProfileRepository>(),
         gh<_i811.AccountRestrictionHolder>(),
+      ),
+    );
+    gh.factory<_i186.SessionsBloc>(
+      () => _i186.SessionsBloc(
+        gh<_i956.GetSessionsUseCase>(),
+        gh<_i764.RevokeSessionUseCase>(),
+        gh<_i685.RevokeOtherSessionsUseCase>(),
       ),
     );
     gh.factory<_i100.UserBloc>(
@@ -360,13 +372,6 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
     gh.factory<_i773.CreateUserProfileBloc>(
       () => _i773.CreateUserProfileBloc(gh<_i243.CreateUserProfileUseCase>()),
     );
-    gh.factory<_i186.SessionsBloc>(
-      () => _i186.SessionsBloc(
-        gh<_i956.GetSessionsUseCase>(),
-        gh<_i764.RevokeSessionUseCase>(),
-        gh<_i57.RevokeAllSessionsUseCase>(),
-      ),
-    );
     gh.factory<_i707.OwnProfileBloc>(
       () => _i707.OwnProfileBloc(
         gh<_i897.GetOwnProfileUseCase>(),
@@ -383,3 +388,5 @@ class _$ProfileEditorApiModule extends _i849.ProfileEditorApiModule {}
 class _$ProfilePhotosApiModule extends _i549.ProfilePhotosApiModule {}
 
 class _$PublicProfileApiModule extends _i1003.PublicProfileApiModule {}
+
+class _$SessionsApiModule extends _i697.SessionsApiModule {}
