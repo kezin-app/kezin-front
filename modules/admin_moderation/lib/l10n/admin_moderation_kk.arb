@@ -900,5 +900,106 @@
   "caseAutomatedLiftDescription": "Шара бірден тоқтайды, пайдаланушыға хабарланады. Ереже мен себеп міндетті.",
   "caseAutomatedLiftSubmit": "Шешімді бұзу",
   "caseAutomatedErrorAlreadyLifted": "Бұл автоматты шешім бұрын бұзылған.",
-  "caseAutomatedErrorNotFound": "Автоматты шешім табылмады."
+  "caseAutomatedErrorNotFound": "Автоматты шешім табылмады.",
+  "inviteFileHeading": "Шақырулар: {sender}",
+  "@inviteFileHeading": {
+    "placeholders": {
+      "sender": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteFileStatusOpen": "Ашық",
+  "inviteFileStatusDecided": "Шешілді",
+  "inviteFileStatusReplied": "Шағымданушыларға жауап берілді",
+  "inviteFileStatusClosed": "Жабық",
+  "inviteFileDecisionNoViolation": "Бұзушылық жоқ",
+  "inviteFileDecisionWarning": "Ескерту",
+  "inviteFileDecisionCooldown": "Шақыруларға үзіліс",
+  "inviteFileSectionOverview": "Файл",
+  "inviteFileFactSender": "Жіберуші",
+  "inviteFileFactOpened": "Ашылды",
+  "inviteFileFactReports": "Шағымдар",
+  "inviteFileFactNearestDue": "Жақын заңды мерзім",
+  "inviteFileFactDecision": "Шешім",
+  "inviteFileFactDecidedAt": "Шешілген уақыты",
+  "inviteFileOpenProfile": "Жіберуші профилін ашу",
+  "inviteFileSectionHistory": "Жіберушінің шақыру тарихы",
+  "inviteFileFactSentTotal": "Жіберілген шақырулар",
+  "inviteFileFactSentMonth": "Соңғы 30 күнде жіберілген",
+  "inviteFileFactReportedMonth": "Соңғы 30 күндегі шағымдар",
+  "inviteFileCooldownsLabel": "Шақыруларға үзілістер",
+  "inviteFileCooldownsEmpty": "Бұрынғы үзілістер болмаған.",
+  "inviteFileCooldownLine": "Үзіліс: {source} ({state})",
+  "@inviteFileCooldownLine": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteFileCooldownSourceAutomated": "автоматты",
+  "inviteFileCooldownSourceModerator": "модератор",
+  "inviteFileCooldownActive": "күшінде",
+  "inviteFileCooldownEnded": "аяқталды",
+  "inviteFileCooldownPeriod": "{from} бастап {until} дейін",
+  "@inviteFileCooldownPeriod": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteFileSectionRestrictions": "Бұрынғы шектеулер",
+  "inviteFileRestrictionsLabel": "Жіберушінің бұрынғы шектеулері",
+  "inviteFileRestrictionsEmpty": "Бұрынғы шектеулер жоқ.",
+  "inviteFileSectionReports": "Осы файлдағы шағымдар",
+  "inviteFileReportsNote": "Бір шешім әр шағымданушыға жауап береді. Жіберуші кім шағымданғанын көрмейді.",
+  "inviteFileReportsTableLabel": "Шақыру файлының шағымдары",
+  "inviteFileReportsEmptyTitle": "Файлда шағым жоқ",
+  "inviteFileReportsEmptyDescription": "Файлда шағым жоқ.",
+  "inviteFileSectionDecision": "Шешім",
+  "inviteFileDecideButton": "Шешім қабылдау",
+  "inviteFileDecisionDecided": "Файл шешілді. Жаңа шағым жаңа файл ашады.",
+  "inviteFileDecisionReadOnly": "Рөліңіз файлды оқи алады, бірақ шешім қабылдай алмайды.",
+  "inviteFileAutomatedTitle": "Автоматты үзіліс қазірдің өзінде күшінде",
+  "inviteFileAutomatedMessage": "30 күндегі үшінші шағым {until} дейін үзіліс бастады. «Шақыруларға үзіліс» оны екінші әрекетсіз растайды, шағымданушылар тек «Шара қабылданды» жауабын алады.",
+  "@inviteFileAutomatedMessage": {
+    "placeholders": {
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteFileDialogTitle": "Шақыру файлы бойынша шешім",
+  "inviteFileDialogDescription": "Файлдағы барлық шағымға бір шешім. Әр шағымданушы жауап алады, жіберуші кім шағымданғанын білмейді.",
+  "inviteFileDecisionGroup": "Файл бойынша шешім",
+  "inviteFileHintNoViolation": "Шағымданушыларға бұзушылық табылмағаны айтылады. Жіберушіге хабарланбайды.",
+  "inviteFileHintWarning": "Жіберуші шағымданушыларды және шақыруларды атамайтын ескерту алады.",
+  "inviteFileHintCooldown": "Жіберуші таңдалған күндер бойы шақыру жібере алмайды.",
+  "inviteFileDaysLabel": "Үзіліс, күн",
+  "inviteFileDaysHelper": "7-ден 30 күнге дейін.",
+  "inviteFileErrorDays": "7-ден 30-ға дейінгі бүтін сан енгізіңіз.",
+  "inviteFileConfirmAutomated": "Автоматты үзіліс өзгеріссіз қалады. Екінші әрекет жасалмайды.",
+  "inviteFileReasonHelper": "Жіберушіге хабарлама үшін фактілер. Шағымданушыны атамаңыз.",
+  "inviteFileTemplateHelper": "Шағымданушылар осы жауапты алады. Онда тек «Шара қабылданды» немесе «Бұзушылық табылмады» айтылады.",
+  "inviteFileTemplatePreview": "Әр шағымданушыға жауап",
+  "inviteFileSubmit": "Шешімді жіберу",
+  "inviteFileErrorDecision": "Шешімді таңдаңыз.",
+  "inviteFileErrorTemplate": "Үлгіні таңдаңыз.",
+  "inviteFileErrorTitle": "Файл шешілмеді",
+  "inviteFileErrorForbidden": "Рөліңіз шақыру файлдары бойынша шешім қабылдауға рұқсат бермейді.",
+  "inviteFileErrorAlreadyDecided": "Бұл файл бұрын шешілген. Ол қайта жүктелді.",
+  "inviteFileErrorDuration": "Үзіліс 7-ден 30 күнге дейін созылуы керек.",
+  "inviteFileErrorNotFound": "Шақыру файлы табылмады.",
+  "inviteFileError": "Шешімді жіберу мүмкін болмады. Қайталап көріңіз.",
+  "inviteFileDecidedSnackbar": "Файл шешілді. Әр шағымданушыға жауап берілді.",
+  "inviteFileNotFoundTitle": "Шақыру файлы табылмады",
+  "inviteFileNotFoundDescription": "Файл жойылған болуы мүмкін. Кезекке оралыңыз."
 }

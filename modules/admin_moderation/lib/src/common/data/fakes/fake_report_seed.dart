@@ -115,6 +115,7 @@ abstract final class FakeReportSeed {
     const day = Duration(days: 1);
     final groupCreated = now.subtract(const Duration(days: 9));
     final fileCreated = now.subtract(const Duration(days: 4));
+    final secondFileCreated = now.subtract(const Duration(days: 6));
     return [
       _case(
         now,
@@ -326,6 +327,27 @@ abstract final class FakeReportSeed {
         severity: AdminReportSeverity.s3,
         status: AdminReportCaseStatus.appealed,
         targetIn: const Duration(days: 10),
+      ),
+      // The invitation file of Story 202.8 whose third report within 30 days
+      // already applied the automatic cooldown (A25).
+      AdminReportQueueItem(
+        itemKind: AdminReportQueueItemKind.invitationFile,
+        caseId: null,
+        caseGroupId: 'file-2',
+        caseNumber: null,
+        caseKind: AdminReportCaseKind.report,
+        title: 'Invitations of Dana',
+        targetType: AdminReportTargetType.invitation,
+        category: const AdminReportCategoryCode('r11'),
+        severity: AdminReportSeverity.s3,
+        status: AdminReportCaseStatus.received,
+        reportsCount: 3,
+        deadlines: deadlinesFor(
+          now,
+          createdAt: secondFileCreated,
+          legalDueAt: secondFileCreated.add(const Duration(days: _legalDays)),
+        ),
+        assignee: null,
       ),
     ];
   }

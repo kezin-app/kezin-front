@@ -1746,4 +1746,230 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
   @override
   String get caseAutomatedErrorNotFound =>
       'The automated decision was not found.';
+
+  @override
+  String inviteFileHeading(String sender) {
+    return 'Invitations of $sender';
+  }
+
+  @override
+  String get inviteFileStatusOpen => 'Open';
+
+  @override
+  String get inviteFileStatusDecided => 'Decided';
+
+  @override
+  String get inviteFileStatusReplied => 'Reporters answered';
+
+  @override
+  String get inviteFileStatusClosed => 'Closed';
+
+  @override
+  String get inviteFileDecisionNoViolation => 'No violation';
+
+  @override
+  String get inviteFileDecisionWarning => 'Warning';
+
+  @override
+  String get inviteFileDecisionCooldown => 'Invitation cooldown';
+
+  @override
+  String get inviteFileSectionOverview => 'File';
+
+  @override
+  String get inviteFileFactSender => 'Sender';
+
+  @override
+  String get inviteFileFactOpened => 'Opened';
+
+  @override
+  String get inviteFileFactReports => 'Reports';
+
+  @override
+  String get inviteFileFactNearestDue => 'Nearest legal deadline';
+
+  @override
+  String get inviteFileFactDecision => 'Decision';
+
+  @override
+  String get inviteFileFactDecidedAt => 'Decided';
+
+  @override
+  String get inviteFileOpenProfile => 'Open sender profile';
+
+  @override
+  String get inviteFileSectionHistory => 'Invitation history of the sender';
+
+  @override
+  String get inviteFileFactSentTotal => 'Invitations sent';
+
+  @override
+  String get inviteFileFactSentMonth => 'Sent in the last 30 days';
+
+  @override
+  String get inviteFileFactReportedMonth => 'Reported in the last 30 days';
+
+  @override
+  String get inviteFileCooldownsLabel => 'Invitation cooldowns';
+
+  @override
+  String get inviteFileCooldownsEmpty => 'No earlier cooldowns.';
+
+  @override
+  String inviteFileCooldownLine(String source, String state) {
+    return '$source cooldown ($state)';
+  }
+
+  @override
+  String get inviteFileCooldownSourceAutomated => 'automatic';
+
+  @override
+  String get inviteFileCooldownSourceModerator => 'by a moderator';
+
+  @override
+  String get inviteFileCooldownActive => 'in effect';
+
+  @override
+  String get inviteFileCooldownEnded => 'ended';
+
+  @override
+  String inviteFileCooldownPeriod(String from, String until) {
+    return 'From $from to $until';
+  }
+
+  @override
+  String get inviteFileSectionRestrictions => 'Earlier restrictions';
+
+  @override
+  String get inviteFileRestrictionsLabel =>
+      'Earlier restrictions of the sender';
+
+  @override
+  String get inviteFileRestrictionsEmpty => 'No earlier restrictions.';
+
+  @override
+  String get inviteFileSectionReports => 'Reports in this file';
+
+  @override
+  String get inviteFileReportsNote =>
+      'One decision answers every reporter. The sender never sees who reported.';
+
+  @override
+  String get inviteFileReportsTableLabel => 'Reports of the invitation file';
+
+  @override
+  String get inviteFileReportsEmptyTitle => 'No reports in this file';
+
+  @override
+  String get inviteFileReportsEmptyDescription => 'The file has no reports.';
+
+  @override
+  String get inviteFileSectionDecision => 'Decision';
+
+  @override
+  String get inviteFileDecideButton => 'Decide file';
+
+  @override
+  String get inviteFileDecisionDecided =>
+      'The file is decided. A new report opens a new file.';
+
+  @override
+  String get inviteFileDecisionReadOnly =>
+      'Your role can read this file but not decide it.';
+
+  @override
+  String get inviteFileAutomatedTitle =>
+      'The automatic cooldown is already in effect';
+
+  @override
+  String inviteFileAutomatedMessage(String until) {
+    return 'The third report within 30 days started a cooldown until $until. \"Invitation cooldown\" confirms it without a second action, and reporters are told only \"Action taken\".';
+  }
+
+  @override
+  String get inviteFileDialogTitle => 'Decide invitation file';
+
+  @override
+  String get inviteFileDialogDescription =>
+      'One decision for every report in this file. Every reporter gets the reply, and the sender is not told who reported.';
+
+  @override
+  String get inviteFileDecisionGroup => 'Decision on the file';
+
+  @override
+  String get inviteFileHintNoViolation =>
+      'Reporters are told that no violation was found. The sender is not notified.';
+
+  @override
+  String get inviteFileHintWarning =>
+      'The sender gets a warning that names no reporter and no invitation.';
+
+  @override
+  String get inviteFileHintCooldown =>
+      'The sender cannot send invitations for the chosen days.';
+
+  @override
+  String get inviteFileDaysLabel => 'Cooldown in days';
+
+  @override
+  String get inviteFileDaysHelper => 'From 7 to 30 days.';
+
+  @override
+  String get inviteFileErrorDays => 'Enter a whole number from 7 to 30.';
+
+  @override
+  String get inviteFileConfirmAutomated =>
+      'The automatic cooldown stays as it is. No second action is written.';
+
+  @override
+  String get inviteFileReasonHelper =>
+      'Facts for the notice to the sender. Name no reporter.';
+
+  @override
+  String get inviteFileTemplateHelper =>
+      'Reporters get this reply. It says only \"Action taken\" or \"No violation found\".';
+
+  @override
+  String get inviteFileTemplatePreview => 'Reply to every reporter';
+
+  @override
+  String get inviteFileSubmit => 'Send decision';
+
+  @override
+  String get inviteFileErrorDecision => 'Choose a decision.';
+
+  @override
+  String get inviteFileErrorTemplate => 'Choose a template.';
+
+  @override
+  String get inviteFileErrorTitle => 'The file was not decided';
+
+  @override
+  String get inviteFileErrorForbidden =>
+      'Your role does not allow deciding invitation files.';
+
+  @override
+  String get inviteFileErrorAlreadyDecided =>
+      'This file was already decided. It has been reloaded.';
+
+  @override
+  String get inviteFileErrorDuration =>
+      'The cooldown must last from 7 to 30 days.';
+
+  @override
+  String get inviteFileErrorNotFound => 'The invitation file was not found.';
+
+  @override
+  String get inviteFileError => 'The decision could not be sent. Try again.';
+
+  @override
+  String get inviteFileDecidedSnackbar =>
+      'Invitation file decided. Every reporter was answered.';
+
+  @override
+  String get inviteFileNotFoundTitle => 'Invitation file not found';
+
+  @override
+  String get inviteFileNotFoundDescription =>
+      'The file may have been removed. Go back to the queue.';
 }

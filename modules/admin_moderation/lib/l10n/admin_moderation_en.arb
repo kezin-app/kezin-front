@@ -900,5 +900,106 @@
   "caseAutomatedLiftDescription": "The measure ends at once and the user is notified. A rule and a reason are required.",
   "caseAutomatedLiftSubmit": "Lift decision",
   "caseAutomatedErrorAlreadyLifted": "This automated decision was already lifted.",
-  "caseAutomatedErrorNotFound": "The automated decision was not found."
+  "caseAutomatedErrorNotFound": "The automated decision was not found.",
+  "inviteFileHeading": "Invitations of {sender}",
+  "@inviteFileHeading": {
+    "placeholders": {
+      "sender": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteFileStatusOpen": "Open",
+  "inviteFileStatusDecided": "Decided",
+  "inviteFileStatusReplied": "Reporters answered",
+  "inviteFileStatusClosed": "Closed",
+  "inviteFileDecisionNoViolation": "No violation",
+  "inviteFileDecisionWarning": "Warning",
+  "inviteFileDecisionCooldown": "Invitation cooldown",
+  "inviteFileSectionOverview": "File",
+  "inviteFileFactSender": "Sender",
+  "inviteFileFactOpened": "Opened",
+  "inviteFileFactReports": "Reports",
+  "inviteFileFactNearestDue": "Nearest legal deadline",
+  "inviteFileFactDecision": "Decision",
+  "inviteFileFactDecidedAt": "Decided",
+  "inviteFileOpenProfile": "Open sender profile",
+  "inviteFileSectionHistory": "Invitation history of the sender",
+  "inviteFileFactSentTotal": "Invitations sent",
+  "inviteFileFactSentMonth": "Sent in the last 30 days",
+  "inviteFileFactReportedMonth": "Reported in the last 30 days",
+  "inviteFileCooldownsLabel": "Invitation cooldowns",
+  "inviteFileCooldownsEmpty": "No earlier cooldowns.",
+  "inviteFileCooldownLine": "{source} cooldown ({state})",
+  "@inviteFileCooldownLine": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteFileCooldownSourceAutomated": "automatic",
+  "inviteFileCooldownSourceModerator": "by a moderator",
+  "inviteFileCooldownActive": "in effect",
+  "inviteFileCooldownEnded": "ended",
+  "inviteFileCooldownPeriod": "From {from} to {until}",
+  "@inviteFileCooldownPeriod": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteFileSectionRestrictions": "Earlier restrictions",
+  "inviteFileRestrictionsLabel": "Earlier restrictions of the sender",
+  "inviteFileRestrictionsEmpty": "No earlier restrictions.",
+  "inviteFileSectionReports": "Reports in this file",
+  "inviteFileReportsNote": "One decision answers every reporter. The sender never sees who reported.",
+  "inviteFileReportsTableLabel": "Reports of the invitation file",
+  "inviteFileReportsEmptyTitle": "No reports in this file",
+  "inviteFileReportsEmptyDescription": "The file has no reports.",
+  "inviteFileSectionDecision": "Decision",
+  "inviteFileDecideButton": "Decide file",
+  "inviteFileDecisionDecided": "The file is decided. A new report opens a new file.",
+  "inviteFileDecisionReadOnly": "Your role can read this file but not decide it.",
+  "inviteFileAutomatedTitle": "The automatic cooldown is already in effect",
+  "inviteFileAutomatedMessage": "The third report within 30 days started a cooldown until {until}. \"Invitation cooldown\" confirms it without a second action, and reporters are told only \"Action taken\".",
+  "@inviteFileAutomatedMessage": {
+    "placeholders": {
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteFileDialogTitle": "Decide invitation file",
+  "inviteFileDialogDescription": "One decision for every report in this file. Every reporter gets the reply, and the sender is not told who reported.",
+  "inviteFileDecisionGroup": "Decision on the file",
+  "inviteFileHintNoViolation": "Reporters are told that no violation was found. The sender is not notified.",
+  "inviteFileHintWarning": "The sender gets a warning that names no reporter and no invitation.",
+  "inviteFileHintCooldown": "The sender cannot send invitations for the chosen days.",
+  "inviteFileDaysLabel": "Cooldown in days",
+  "inviteFileDaysHelper": "From 7 to 30 days.",
+  "inviteFileErrorDays": "Enter a whole number from 7 to 30.",
+  "inviteFileConfirmAutomated": "The automatic cooldown stays as it is. No second action is written.",
+  "inviteFileReasonHelper": "Facts for the notice to the sender. Name no reporter.",
+  "inviteFileTemplateHelper": "Reporters get this reply. It says only \"Action taken\" or \"No violation found\".",
+  "inviteFileTemplatePreview": "Reply to every reporter",
+  "inviteFileSubmit": "Send decision",
+  "inviteFileErrorDecision": "Choose a decision.",
+  "inviteFileErrorTemplate": "Choose a template.",
+  "inviteFileErrorTitle": "The file was not decided",
+  "inviteFileErrorForbidden": "Your role does not allow deciding invitation files.",
+  "inviteFileErrorAlreadyDecided": "This file was already decided. It has been reloaded.",
+  "inviteFileErrorDuration": "The cooldown must last from 7 to 30 days.",
+  "inviteFileErrorNotFound": "The invitation file was not found.",
+  "inviteFileError": "The decision could not be sent. Try again.",
+  "inviteFileDecidedSnackbar": "Invitation file decided. Every reporter was answered.",
+  "inviteFileNotFoundTitle": "Invitation file not found",
+  "inviteFileNotFoundDescription": "The file may have been removed. Go back to the queue."
 }

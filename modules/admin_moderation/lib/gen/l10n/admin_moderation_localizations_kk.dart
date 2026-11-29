@@ -1750,4 +1750,230 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
 
   @override
   String get caseAutomatedErrorNotFound => 'Автоматты шешім табылмады.';
+
+  @override
+  String inviteFileHeading(String sender) {
+    return 'Шақырулар: $sender';
+  }
+
+  @override
+  String get inviteFileStatusOpen => 'Ашық';
+
+  @override
+  String get inviteFileStatusDecided => 'Шешілді';
+
+  @override
+  String get inviteFileStatusReplied => 'Шағымданушыларға жауап берілді';
+
+  @override
+  String get inviteFileStatusClosed => 'Жабық';
+
+  @override
+  String get inviteFileDecisionNoViolation => 'Бұзушылық жоқ';
+
+  @override
+  String get inviteFileDecisionWarning => 'Ескерту';
+
+  @override
+  String get inviteFileDecisionCooldown => 'Шақыруларға үзіліс';
+
+  @override
+  String get inviteFileSectionOverview => 'Файл';
+
+  @override
+  String get inviteFileFactSender => 'Жіберуші';
+
+  @override
+  String get inviteFileFactOpened => 'Ашылды';
+
+  @override
+  String get inviteFileFactReports => 'Шағымдар';
+
+  @override
+  String get inviteFileFactNearestDue => 'Жақын заңды мерзім';
+
+  @override
+  String get inviteFileFactDecision => 'Шешім';
+
+  @override
+  String get inviteFileFactDecidedAt => 'Шешілген уақыты';
+
+  @override
+  String get inviteFileOpenProfile => 'Жіберуші профилін ашу';
+
+  @override
+  String get inviteFileSectionHistory => 'Жіберушінің шақыру тарихы';
+
+  @override
+  String get inviteFileFactSentTotal => 'Жіберілген шақырулар';
+
+  @override
+  String get inviteFileFactSentMonth => 'Соңғы 30 күнде жіберілген';
+
+  @override
+  String get inviteFileFactReportedMonth => 'Соңғы 30 күндегі шағымдар';
+
+  @override
+  String get inviteFileCooldownsLabel => 'Шақыруларға үзілістер';
+
+  @override
+  String get inviteFileCooldownsEmpty => 'Бұрынғы үзілістер болмаған.';
+
+  @override
+  String inviteFileCooldownLine(String source, String state) {
+    return 'Үзіліс: $source ($state)';
+  }
+
+  @override
+  String get inviteFileCooldownSourceAutomated => 'автоматты';
+
+  @override
+  String get inviteFileCooldownSourceModerator => 'модератор';
+
+  @override
+  String get inviteFileCooldownActive => 'күшінде';
+
+  @override
+  String get inviteFileCooldownEnded => 'аяқталды';
+
+  @override
+  String inviteFileCooldownPeriod(String from, String until) {
+    return '$from бастап $until дейін';
+  }
+
+  @override
+  String get inviteFileSectionRestrictions => 'Бұрынғы шектеулер';
+
+  @override
+  String get inviteFileRestrictionsLabel => 'Жіберушінің бұрынғы шектеулері';
+
+  @override
+  String get inviteFileRestrictionsEmpty => 'Бұрынғы шектеулер жоқ.';
+
+  @override
+  String get inviteFileSectionReports => 'Осы файлдағы шағымдар';
+
+  @override
+  String get inviteFileReportsNote =>
+      'Бір шешім әр шағымданушыға жауап береді. Жіберуші кім шағымданғанын көрмейді.';
+
+  @override
+  String get inviteFileReportsTableLabel => 'Шақыру файлының шағымдары';
+
+  @override
+  String get inviteFileReportsEmptyTitle => 'Файлда шағым жоқ';
+
+  @override
+  String get inviteFileReportsEmptyDescription => 'Файлда шағым жоқ.';
+
+  @override
+  String get inviteFileSectionDecision => 'Шешім';
+
+  @override
+  String get inviteFileDecideButton => 'Шешім қабылдау';
+
+  @override
+  String get inviteFileDecisionDecided =>
+      'Файл шешілді. Жаңа шағым жаңа файл ашады.';
+
+  @override
+  String get inviteFileDecisionReadOnly =>
+      'Рөліңіз файлды оқи алады, бірақ шешім қабылдай алмайды.';
+
+  @override
+  String get inviteFileAutomatedTitle =>
+      'Автоматты үзіліс қазірдің өзінде күшінде';
+
+  @override
+  String inviteFileAutomatedMessage(String until) {
+    return '30 күндегі үшінші шағым $until дейін үзіліс бастады. «Шақыруларға үзіліс» оны екінші әрекетсіз растайды, шағымданушылар тек «Шара қабылданды» жауабын алады.';
+  }
+
+  @override
+  String get inviteFileDialogTitle => 'Шақыру файлы бойынша шешім';
+
+  @override
+  String get inviteFileDialogDescription =>
+      'Файлдағы барлық шағымға бір шешім. Әр шағымданушы жауап алады, жіберуші кім шағымданғанын білмейді.';
+
+  @override
+  String get inviteFileDecisionGroup => 'Файл бойынша шешім';
+
+  @override
+  String get inviteFileHintNoViolation =>
+      'Шағымданушыларға бұзушылық табылмағаны айтылады. Жіберушіге хабарланбайды.';
+
+  @override
+  String get inviteFileHintWarning =>
+      'Жіберуші шағымданушыларды және шақыруларды атамайтын ескерту алады.';
+
+  @override
+  String get inviteFileHintCooldown =>
+      'Жіберуші таңдалған күндер бойы шақыру жібере алмайды.';
+
+  @override
+  String get inviteFileDaysLabel => 'Үзіліс, күн';
+
+  @override
+  String get inviteFileDaysHelper => '7-ден 30 күнге дейін.';
+
+  @override
+  String get inviteFileErrorDays => '7-ден 30-ға дейінгі бүтін сан енгізіңіз.';
+
+  @override
+  String get inviteFileConfirmAutomated =>
+      'Автоматты үзіліс өзгеріссіз қалады. Екінші әрекет жасалмайды.';
+
+  @override
+  String get inviteFileReasonHelper =>
+      'Жіберушіге хабарлама үшін фактілер. Шағымданушыны атамаңыз.';
+
+  @override
+  String get inviteFileTemplateHelper =>
+      'Шағымданушылар осы жауапты алады. Онда тек «Шара қабылданды» немесе «Бұзушылық табылмады» айтылады.';
+
+  @override
+  String get inviteFileTemplatePreview => 'Әр шағымданушыға жауап';
+
+  @override
+  String get inviteFileSubmit => 'Шешімді жіберу';
+
+  @override
+  String get inviteFileErrorDecision => 'Шешімді таңдаңыз.';
+
+  @override
+  String get inviteFileErrorTemplate => 'Үлгіні таңдаңыз.';
+
+  @override
+  String get inviteFileErrorTitle => 'Файл шешілмеді';
+
+  @override
+  String get inviteFileErrorForbidden =>
+      'Рөліңіз шақыру файлдары бойынша шешім қабылдауға рұқсат бермейді.';
+
+  @override
+  String get inviteFileErrorAlreadyDecided =>
+      'Бұл файл бұрын шешілген. Ол қайта жүктелді.';
+
+  @override
+  String get inviteFileErrorDuration =>
+      'Үзіліс 7-ден 30 күнге дейін созылуы керек.';
+
+  @override
+  String get inviteFileErrorNotFound => 'Шақыру файлы табылмады.';
+
+  @override
+  String get inviteFileError =>
+      'Шешімді жіберу мүмкін болмады. Қайталап көріңіз.';
+
+  @override
+  String get inviteFileDecidedSnackbar =>
+      'Файл шешілді. Әр шағымданушыға жауап берілді.';
+
+  @override
+  String get inviteFileNotFoundTitle => 'Шақыру файлы табылмады';
+
+  @override
+  String get inviteFileNotFoundDescription =>
+      'Файл жойылған болуы мүмкін. Кезекке оралыңыз.';
 }
