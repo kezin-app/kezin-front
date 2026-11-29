@@ -50,13 +50,14 @@ void main() {
     expect(tester.getSize(reveal).height, greaterThan(0));
     expect(
       tester.getSize(reveal).height,
-      lessThan(tester.getSize(find.byType(RefreshProgressIndicator)).height),
+      lessThan(tester.getSize(find.byType(CircularProgressIndicator)).height),
     );
-    final spinner = tester.widget<RefreshProgressIndicator>(
-      find.byType(RefreshProgressIndicator),
+    final spinner = tester.widget<CircularProgressIndicator>(
+      find.byType(CircularProgressIndicator),
     );
     // Fully opaque from the start: no fade-in.
-    expect(spinner.valueColor?.value?.a, 1);
+    expect(spinner.color?.a, 1);
+    expect(spinner.backgroundColor, isNull);
 
     await gesture.up();
     await tester.pumpAndSettle();
