@@ -113,7 +113,7 @@ class ShellHarness {
     // What the app does: a case, a group and a file open by their path.
     registerAdminModerationRoutes(
       registry,
-      (path) => unawaited(router.pushPath(path)),
+      (path) => unawaited(router.openInShell(path)),
     );
     await tester.pumpWidget(
       MultiBlocProvider(

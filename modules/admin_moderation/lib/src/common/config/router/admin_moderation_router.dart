@@ -14,32 +14,51 @@ class AdminModerationRouter extends RootStackRouter {
   List<AutoRoute> get routes => adminModerationRoutes;
 }
 
-/// The routes of the moderation section, under the path segment of
-/// `AdminSection.moderation`. `apps/admin_app` lists them among the shell's
-/// children before the `:section` catch-all; the shell's role gate covers
-/// them.
+/// The host of the moderation section: an empty page with the section's own
+/// router, so the section keeps its own stack of screens (the queue, a case
+/// opened from it, …) while the user is in another section.
+const adminModerationShellRoute = EmptyShellRoute('AdminModerationShellRoute');
+
+/// The moderation section, under the path segment of
+/// `AdminSection.moderation`: the section's host route with its screens
+/// below it. `apps/admin_app` lists it among the shell's children and as one
+/// of the shell's tabs (`AdminAppRouter.sectionTabs`) before the `:section`
+/// catch-all; the shell's role gate covers it.
 final List<AutoRoute> adminModerationRoutes = [
   AutoRoute(
-    page: AdminQueueRoute.page,
+    page: adminModerationShellRoute.page,
     path: AdminSection.moderation.segment,
-  ),
-  AutoRoute(
-    page: AdminCaseRoute.page,
-    path: '${AdminModerationPaths.cases}/:caseId',
-  ),
-  AutoRoute(
-    page: AdminCaseGroupRoute.page,
-    path: '${AdminModerationPaths.groups}/:groupId',
-  ),
-  AutoRoute(
-    page: AdminInvitationFileRoute.page,
-    path: '${AdminModerationPaths.files}/:groupId',
+    children: [
+      AutoRoute(
+        page: AdminQueueRoute.page,
+        path: AdminModerationPaths.queueSegment,
+        initial: true,
+      ),
+      AutoRoute(
+        page: AdminCaseRoute.page,
+        path: '${AdminModerationPaths.casesSegment}/:caseId',
+      ),
+      AutoRoute(
+        page: AdminCaseGroupRoute.page,
+        path: '${AdminModerationPaths.groupsSegment}/:groupId',
+      ),
+      AutoRoute(
+        page: AdminInvitationFileRoute.page,
+        path: '${AdminModerationPaths.filesSegment}/:groupId',
+      ),
+    ],
   ),
 ];
 
 /// The paths of the moderation section under `/home`: the queue is the
 /// section's own segment, the rest are below it.
 abstract final class AdminModerationPaths {
+  /// The segments below the section's own, in its router.
+  static const queueSegment = '';
+  static const casesSegment = 'cases';
+  static const groupsSegment = 'groups';
+  static const filesSegment = 'files';
+
   static const queue = 'moderation';
   static const cases = 'moderation/cases';
   static const groups = 'moderation/groups';
