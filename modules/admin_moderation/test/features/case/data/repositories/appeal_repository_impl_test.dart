@@ -95,14 +95,9 @@ void main() {
 
       final failure = result.fold((f) => f, (_) => null);
       expect(failure, isA<AdminApiFailure>());
-      expect(
-        (failure! as AdminApiFailure).errorCode,
-        'ADMIN_REPORT_APPEAL_PAUSE_ACTIVE',
-      );
-      expect(
-        (failure as AdminApiFailure).retryAt,
-        DateTime.utc(2026, 11, 28, 10),
-      );
+      final api = failure is AdminApiFailure ? failure : null;
+      expect(api?.errorCode, 'ADMIN_REPORT_APPEAL_PAUSE_ACTIVE');
+      expect(api?.retryAt, DateTime.utc(2026, 11, 28, 10));
     });
   });
 
