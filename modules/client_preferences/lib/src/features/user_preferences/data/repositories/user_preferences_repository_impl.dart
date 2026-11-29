@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:client_preferences/src/common/config/constants/client_preferences_constants.dart';
+import 'package:client_preferences/src/common/domain/interface_language_sync.dart';
 import 'package:client_preferences/src/features/user_preferences/data/datasources/user_preferences_local_data_source.dart';
 import 'package:client_preferences/src/features/user_preferences/data/datasources/user_preferences_remote_data_source.dart';
 import 'package:client_preferences/src/features/user_preferences/domain/repositories/user_preferences_repository.dart';
@@ -11,9 +12,14 @@ import 'package:shared/shared.dart';
 
 @Singleton(as: UserPreferencesRepository)
 class UserPreferencesRepositoryImpl implements UserPreferencesRepository {
-  UserPreferencesRepositoryImpl(this._localDataSource, this._remoteDataSource);
+  UserPreferencesRepositoryImpl(
+    this._localDataSource,
+    this._remoteDataSource,
+    this._languageSync,
+  );
   final UserPreferencesLocalDataSource _localDataSource;
   final UserPreferencesRemoteDataSource _remoteDataSource;
+  final InterfaceLanguageSync _languageSync;
 
   @override
   FutureEither<UserPreferences?> getPreferences() async {
@@ -50,8 +56,9 @@ class UserPreferencesRepositoryImpl implements UserPreferencesRepository {
   @override
   FutureEither<void> setTheme(UserTheme theme) async {
     try {
+      // The contract has no theme setting: it stays on the device
+      // (Story 102.5, D3).
       await _writeLocalTheme(theme);
-      unawaited(_syncPreferences(theme: theme));
       return const Right(null);
     } on Exception catch (e) {
       return Left(await e.toFailure(source: '$runtimeType.setTheme'));
@@ -59,10 +66,15 @@ class UserPreferencesRepositoryImpl implements UserPreferencesRepository {
   }
 
   @override
-  FutureEither<void> setLanguage(UserLanguage language) async {
+  FutureEither<void> setLanguage(UserLanguage? language) async {
     try {
-      await _writeLocalLanguage(language);
-      unawaited(_syncPreferences(language: language));
+      // Null is "system default": nothing is stored (BRQ-02 R11).
+      await (language == null
+          ? _localDataSource.removeUserPreference(
+              key: ClientPreferencesConstants.localeStorageKey,
+            )
+          : _writeLocalLanguage(language));
+      unawaited(_pushLanguage(language));
       return const Right(null);
     } on Exception catch (e) {
       return Left(await e.toFailure(source: '$runtimeType.setLanguage'));
@@ -127,42 +139,12 @@ class UserPreferencesRepositoryImpl implements UserPreferencesRepository {
     }
   }
 
-  Future<void> _syncPreferences({
-    UserLanguage? language,
-    UserTheme? theme,
-  }) async {
+  /// The choice goes to `users_update_settings`; a guest, or no connection,
+  /// keeps the choice on the device only.
+  Future<void> _pushLanguage(UserLanguage? language) async {
     try {
-      final remotePreferences = await _safeReadRemotePreferences();
-      if (remotePreferences == null) {
-        await _createRemotePreferences(
-          language: language ?? await _readLocalLanguage() ?? UserLanguage.en,
-          theme: theme ?? await _readLocalTheme() ?? UserTheme.system,
-        );
-        return;
-      }
-
-      if (language == null && theme == null) {
-        return;
-      }
-
-      final changedLanguage =
-          language != null && language != remotePreferences.language
-          ? language
-          : null;
-      final changedTheme = theme != null && theme != remotePreferences.theme
-          ? theme
-          : null;
-      if (changedLanguage == null && changedTheme == null) {
-        await _cachePreferences(remotePreferences);
-        return;
-      }
-
-      final updatedPreferences = await _remoteDataSource.updatePreferences(
-        language: changedLanguage,
-        theme: changedTheme,
-      );
-      await _cachePreferences(updatedPreferences);
-    } on Exception {
+      await _languageSync.push(language?.languageCode);
+    } on Object {
       return;
     }
   }

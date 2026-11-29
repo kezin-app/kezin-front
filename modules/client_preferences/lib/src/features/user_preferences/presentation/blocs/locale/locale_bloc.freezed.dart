@@ -180,6 +180,38 @@ as String,
 }
 
 /// @nodoc
+
+
+class LocaleSystemSelected implements LocaleEvent {
+  const LocaleSystemSelected();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is LocaleSystemSelected);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'LocaleEvent.systemSelected()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
 mixin _$LocaleState {
 
  String? get languageCode; StateStatus get status;

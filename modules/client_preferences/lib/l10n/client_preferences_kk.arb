@@ -14,5 +14,19 @@
   "languageEnglish": "Ағылшынша",
   "languageEnglishNative": "English",
   "languageRussianNative": "Русский",
-  "languageKazakhNative": "Қазақ"
+  "languageKazakhNative": "Қазақ",
+  "languageSystemDefault": "Жүйедегідей",
+  "settingsTitle": "Баптаулар",
+  "settingsFeedTitle": "Жекелендірілмеген лента",
+  "settingsFeedDescription": "Іс-шараларды қызығушылықтарыңызды ескермей көрсету.",
+  "settingsConsentsTitle": "Келісімдеріңіз",
+  "settingsConsentLocationLabel": "Нақты геолокация",
+  "settingsConsentLocationDescription": "Жақын маңдағы іс-шараларды көрсету үшін нақты геолокациямды пайдалану.",
+  "settingsConsentMarketingLabel": "Жарнамалық хабарламалар",
+  "settingsConsentMarketingDescription": "Kezin ұсыныстары мен жаңалықтары, аптасына {count} реттен жиі емес.",
+  "settingsLoadingTitle": "Баптаулар жүктелуде",
+  "settingsOfflineTitle": "Байланыс жоқ",
+  "settingsErrorTitle": "Баптауларды жүктеу мүмкін болмады",
+  "settingsRetry": "Қайталау",
+  "settingsLoadingDescription": "Бір сәт."
 }

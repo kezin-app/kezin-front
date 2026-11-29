@@ -193,6 +193,90 @@ abstract class ClientPreferencesLocalizations {
   /// In en, this message translates to:
   /// **'Қазақ'**
   String get languageKazakhNative;
+
+  /// Interface language option that follows the device language; Russian when it is not supported (BRQ-02 R11).
+  ///
+  /// In en, this message translates to:
+  /// **'System default'**
+  String get languageSystemDefault;
+
+  /// Title of the Settings screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// Switch that turns feed personalization off (BRQ-02 S4 step 2).
+  ///
+  /// In en, this message translates to:
+  /// **'Non-personalized feed'**
+  String get settingsFeedTitle;
+
+  /// Description of the non-personalized feed switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Show events without using your interests to order them.'**
+  String get settingsFeedDescription;
+
+  /// Title of the consents section.
+  ///
+  /// In en, this message translates to:
+  /// **'Your consents'**
+  String get settingsConsentsTitle;
+
+  /// Consent C2 checkbox label.
+  ///
+  /// In en, this message translates to:
+  /// **'Precise location'**
+  String get settingsConsentLocationLabel;
+
+  /// Consent C2 checkbox description.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my precise location to show events near me.'**
+  String get settingsConsentLocationDescription;
+
+  /// Consent C5 checkbox label.
+  ///
+  /// In en, this message translates to:
+  /// **'Marketing messages'**
+  String get settingsConsentMarketingLabel;
+
+  /// Consent C5 checkbox description; {count} is the weekly limit (BRQ-10 R3).
+  ///
+  /// In en, this message translates to:
+  /// **'Offers and news from Kezin, at most {count} a week.'**
+  String settingsConsentMarketingDescription(int count);
+
+  /// Title while the settings load.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading settings'**
+  String get settingsLoadingTitle;
+
+  /// Title of the offline state of Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection'**
+  String get settingsOfflineTitle;
+
+  /// Title of the error state of Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load settings'**
+  String get settingsErrorTitle;
+
+  /// Retry action of the Settings load state.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get settingsRetry;
+
+  /// Description while the settings load.
+  ///
+  /// In en, this message translates to:
+  /// **'Just a moment.'**
+  String get settingsLoadingDescription;
 }
 
 class _ClientPreferencesLocalizationsDelegate

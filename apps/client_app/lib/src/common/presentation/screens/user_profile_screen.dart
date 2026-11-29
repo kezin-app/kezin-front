@@ -81,8 +81,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                 child: ProfilePhotosHost(
                   photoOf: (kind) => _photoOf(context, kind),
                   builder: (context, photos) => OwnProfileView(
-                    onSettings: () =>
-                        push(const UserPreferencesNotificationsRoute()),
+                    onSettings: () => push(const SettingsRoute()),
                     onEdit: () => push(const ProfileEditorRoute()),
                     photos: photos,
                   ),

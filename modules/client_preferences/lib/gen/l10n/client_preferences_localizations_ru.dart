@@ -55,4 +55,50 @@ class ClientPreferencesLocalizationsRu extends ClientPreferencesLocalizations {
 
   @override
   String get languageKazakhNative => 'Қазақ';
+
+  @override
+  String get languageSystemDefault => 'Как в системе';
+
+  @override
+  String get settingsTitle => 'Настройки';
+
+  @override
+  String get settingsFeedTitle => 'Лента без персонализации';
+
+  @override
+  String get settingsFeedDescription =>
+      'Показывать события, не учитывая ваши интересы при сортировке.';
+
+  @override
+  String get settingsConsentsTitle => 'Ваши согласия';
+
+  @override
+  String get settingsConsentLocationLabel => 'Точная геолокация';
+
+  @override
+  String get settingsConsentLocationDescription =>
+      'Использовать мою точную геолокацию, чтобы показывать события рядом.';
+
+  @override
+  String get settingsConsentMarketingLabel => 'Рекламные сообщения';
+
+  @override
+  String settingsConsentMarketingDescription(int count) {
+    return 'Предложения и новости Kezin, не чаще $count в неделю.';
+  }
+
+  @override
+  String get settingsLoadingTitle => 'Загружаем настройки';
+
+  @override
+  String get settingsOfflineTitle => 'Нет подключения';
+
+  @override
+  String get settingsErrorTitle => 'Не удалось загрузить настройки';
+
+  @override
+  String get settingsRetry => 'Повторить';
+
+  @override
+  String get settingsLoadingDescription => 'Минуту.';
 }

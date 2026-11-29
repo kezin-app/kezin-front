@@ -55,4 +55,50 @@ class ClientPreferencesLocalizationsEn extends ClientPreferencesLocalizations {
 
   @override
   String get languageKazakhNative => 'Қазақ';
+
+  @override
+  String get languageSystemDefault => 'System default';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsFeedTitle => 'Non-personalized feed';
+
+  @override
+  String get settingsFeedDescription =>
+      'Show events without using your interests to order them.';
+
+  @override
+  String get settingsConsentsTitle => 'Your consents';
+
+  @override
+  String get settingsConsentLocationLabel => 'Precise location';
+
+  @override
+  String get settingsConsentLocationDescription =>
+      'Use my precise location to show events near me.';
+
+  @override
+  String get settingsConsentMarketingLabel => 'Marketing messages';
+
+  @override
+  String settingsConsentMarketingDescription(int count) {
+    return 'Offers and news from Kezin, at most $count a week.';
+  }
+
+  @override
+  String get settingsLoadingTitle => 'Loading settings';
+
+  @override
+  String get settingsOfflineTitle => 'No connection';
+
+  @override
+  String get settingsErrorTitle => 'Could not load settings';
+
+  @override
+  String get settingsRetry => 'Try again';
+
+  @override
+  String get settingsLoadingDescription => 'Just a moment.';
 }
