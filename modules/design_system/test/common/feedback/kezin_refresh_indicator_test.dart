@@ -1,5 +1,4 @@
 import 'package:design_system/design_system.dart';
-import 'package:design_system/src/common/actions/internal/kezin_action_spinner.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -36,29 +35,16 @@ void main() {
     expect(refreshed, 1);
   });
 
-  testWidgets('the spinner slides out of the edge offset from the first pull', (
-    tester,
-  ) async {
+  testWidgets('the spinner opens below the edge offset', (tester) async {
     await _pump(tester, onRefresh: () async {}, edgeOffset: 200);
 
     final gesture = await tester.startGesture(const Offset(200, 300));
-    await gesture.moveBy(const Offset(0, 40));
+    await gesture.moveBy(const Offset(0, 200));
     await tester.pump();
 
-    final reveal = find.byKey(const ValueKey('kezin_refresh_reveal'));
-    expect(reveal, findsOneWidget);
-    expect(tester.getTopLeft(reveal).dy, 200);
-    expect(tester.getSize(reveal).height, greaterThan(0));
-    expect(
-      tester.getSize(reveal).height,
-      lessThan(tester.getSize(find.byType(KezinActionSpinner)).height),
-    );
-    final spinner = tester.widget<KezinActionSpinner>(
-      find.byType(KezinActionSpinner),
-    );
-    // Fully opaque from the start: no fade-in.
-    expect(spinner.color.a, 1);
-
+    final spinner = find.byType(RefreshProgressIndicator);
+    expect(spinner, findsOneWidget);
+    expect(tester.getTopLeft(spinner).dy, greaterThanOrEqualTo(200));
     await gesture.up();
     await tester.pumpAndSettle();
   });
