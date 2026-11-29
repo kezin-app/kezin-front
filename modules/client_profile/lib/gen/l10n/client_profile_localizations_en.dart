@@ -357,4 +357,50 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
 
   @override
   String get publicProfileBack => 'Back';
+
+  @override
+  String get profileEditorSave => 'Save';
+
+  @override
+  String get profileEditorSaved => 'Saved';
+
+  @override
+  String get profileEditorNameLabel => 'Name';
+
+  @override
+  String profileEditorNameHelper(int min, int max) {
+    return '$min–$max characters';
+  }
+
+  @override
+  String profileEditorNameTooShort(int min) {
+    return 'The name must be at least $min characters';
+  }
+
+  @override
+  String profileEditorNameTooLong(int max) {
+    return 'The name must be at most $max characters';
+  }
+
+  @override
+  String profileEditorNameInvalid(int min, int max) {
+    return 'The name must be $min–$max characters';
+  }
+
+  @override
+  String get profileEditorNameNotAllowed =>
+      'This name is not allowed by the Community Rules. Choose another one.';
+
+  @override
+  String get profileEditorInterestsTitle => 'Interests';
+
+  @override
+  String get profileEditorLanguagesTitle => 'Languages you speak';
+
+  @override
+  String get profileEditorCityLabel => 'City';
+
+  @override
+  String get profileEditorCatalogInvalid =>
+      'Some options have changed. Check your choices and save again.';
 }

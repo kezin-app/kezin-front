@@ -363,4 +363,50 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
 
   @override
   String get publicProfileBack => 'Назад';
+
+  @override
+  String get profileEditorSave => 'Сохранить';
+
+  @override
+  String get profileEditorSaved => 'Сохранено';
+
+  @override
+  String get profileEditorNameLabel => 'Имя';
+
+  @override
+  String profileEditorNameHelper(int min, int max) {
+    return '$min–$max символов';
+  }
+
+  @override
+  String profileEditorNameTooShort(int min) {
+    return 'Имя должно содержать не менее $min символов';
+  }
+
+  @override
+  String profileEditorNameTooLong(int max) {
+    return 'Имя должно содержать не более $max символов';
+  }
+
+  @override
+  String profileEditorNameInvalid(int min, int max) {
+    return 'Имя должно содержать $min–$max символов';
+  }
+
+  @override
+  String get profileEditorNameNotAllowed =>
+      'Это имя не разрешено Правилами сообщества. Выберите другое.';
+
+  @override
+  String get profileEditorInterestsTitle => 'Интересы';
+
+  @override
+  String get profileEditorLanguagesTitle => 'Языки, на которых вы говорите';
+
+  @override
+  String get profileEditorCityLabel => 'Город';
+
+  @override
+  String get profileEditorCatalogInvalid =>
+      'Некоторые варианты изменились. Проверьте выбор и сохраните снова.';
 }

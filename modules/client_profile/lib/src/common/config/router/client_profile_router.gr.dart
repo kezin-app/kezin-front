@@ -135,6 +135,22 @@ class AccountRestrictedRouteArgs {
 }
 
 /// generated route for
+/// [ProfileEditorScreen]
+class ProfileEditorRoute extends PageRouteInfo<void> {
+  const ProfileEditorRoute({List<PageRouteInfo>? children})
+    : super(ProfileEditorRoute.name, initialChildren: children);
+
+  static const String name = 'ProfileEditorRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return WrappedRoute(child: const ProfileEditorScreen());
+    },
+  );
+}
+
+/// generated route for
 /// [ProfileTabShellScreen]
 class ProfileTabShellRoute extends PageRouteInfo<void> {
   const ProfileTabShellRoute({List<PageRouteInfo>? children})

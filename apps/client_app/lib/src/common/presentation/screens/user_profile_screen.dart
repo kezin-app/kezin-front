@@ -61,9 +61,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                 child: OwnProfileView(
                   onSettings: () =>
                       push(const UserPreferencesNotificationsRoute()),
-                  // Until the profile editor replaces the template edit screen,
-                  // which also holds Sign out.
-                  onEdit: () => push(const UserProfileEditRoute()),
+                  onEdit: () => push(const ProfileEditorRoute()),
                 ),
               ),
               SliverToBoxAdapter(
@@ -89,6 +87,8 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                       ],
                     ),
                     AppSupportItemsList(onFAQTap: () {}, onSupportTap: () {}),
+                    // Moved here from the template edit screen (Story 102.3).
+                    const ProfileSignOutGroup(),
                   ],
                 ),
               ),

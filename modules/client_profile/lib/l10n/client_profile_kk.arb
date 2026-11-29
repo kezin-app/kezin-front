@@ -178,5 +178,17 @@
   "publicProfileUnavailableDescription": "Бұл профильді көре алмайсыз.",
   "publicProfileDeletedTitle": "Жойылған пайдаланушы",
   "publicProfileDeletedDescription": "Бұл аккаунт жойылған.",
-  "publicProfileBack": "Артқа"
+  "publicProfileBack": "Артқа",
+  "profileEditorSave": "Сақтау",
+  "profileEditorSaved": "Сақталды",
+  "profileEditorNameLabel": "Аты",
+  "profileEditorNameHelper": "{min}–{max} таңба",
+  "profileEditorNameTooShort": "Аты кемінде {min} таңбадан тұруы керек",
+  "profileEditorNameTooLong": "Аты көбі {max} таңбадан тұруы керек",
+  "profileEditorNameInvalid": "Аты {min}–{max} таңбадан тұруы керек",
+  "profileEditorNameNotAllowed": "Бұл атқа Қауымдастық ережелері рұқсат етпейді. Басқасын таңдаңыз.",
+  "profileEditorInterestsTitle": "Қызығушылықтар",
+  "profileEditorLanguagesTitle": "Сіз сөйлейтін тілдер",
+  "profileEditorCityLabel": "Қала",
+  "profileEditorCatalogInvalid": "Кейбір нұсқалар өзгерді. Таңдауыңызды тексеріп, қайта сақтаңыз."
 }
