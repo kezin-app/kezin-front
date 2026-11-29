@@ -7,6 +7,8 @@
 # The public-profile slice (Story 102.2, D1) is `openapi/public_profile.yaml`,
 # the operation `users_get_public_profile`: no reliability, gender, phone,
 # date of birth or location, and unknown keys are accepted too.
+# The editor slice (Story 102.3, D1) is `openapi/profile_editor.yaml`:
+# `users_get_own_profile` (to read ids) and `users_update_own_profile`.
 # To update, replace the slice file and run, from this package:
 #   dart run swagger_parser
 #   dart run build_runner build --delete-conflicting-outputs
@@ -33,3 +35,8 @@ swagger_parser:
       output_directory: lib/src/features/public_profile/data/api
       generation:
         root_api_class_name: KezinPublicProfileApi
+    profile_editor:
+      schema_path: openapi/profile_editor.yaml
+      output_directory: lib/src/features/profile_editor/data/api
+      generation:
+        root_api_class_name: KezinProfileEditorApi

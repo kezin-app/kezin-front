@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:client_profile/gen/l10n/client_profile_localizations.dart';
+import 'package:client_profile/src/common/domain/own_profile_changes.dart';
 import 'package:client_profile/src/features/own_profile/domain/entities/own_appeal_status.dart';
 import 'package:client_profile/src/features/own_profile/domain/entities/own_profile.dart';
 import 'package:client_profile/src/features/own_profile/domain/entities/own_reliability.dart';
@@ -60,7 +61,8 @@ void main() {
     tester.view.physicalSize = const Size(600, 3000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    final bloc = OwnProfileBloc(useCase)..add(const OwnProfileEvent.started());
+    final bloc = OwnProfileBloc(useCase, OwnProfileChanges())
+      ..add(const OwnProfileEvent.started());
     // Closing inside the fake-async test zone is not awaited: it would hang.
     addTearDown(() => unawaited(bloc.close()));
     await tester.pumpWidget(
@@ -423,7 +425,7 @@ void main() {
     ) async {
       final pending = Completer<Either<Failure, OwnProfile>>();
       when(() => useCase(any())).thenAnswer((_) => pending.future);
-      final bloc = OwnProfileBloc(useCase);
+      final bloc = OwnProfileBloc(useCase, OwnProfileChanges());
       late BuildContext context;
       await tester.pumpWidget(
         BlocProvider.value(

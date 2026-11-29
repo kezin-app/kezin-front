@@ -1,0 +1,43 @@
+import 'package:client_profile/src/common/presentation/extensions/client_profile_context_x.dart';
+import 'package:core/core.dart';
+import 'package:design_system/design_system.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/shared.dart';
+
+/// The editor while it loads, or after loading failed with [failure] (the
+/// offline state when there is no connection) with Retry.
+class ProfileEditorLoadState extends StatelessWidget {
+  const ProfileEditorLoadState({
+    required this.onRetry,
+    this.failure,
+    super.key,
+  });
+
+  final Failure? failure;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final failure = this.failure;
+    if (failure == null) {
+      return KezinAnswerPage(
+        status: KezinAnswerPageStatus.loading,
+        title: l10n.ownProfileLoadingTitle,
+        description: l10n.ownProfileLoadingDescription,
+      );
+    }
+    final offline = failure is NoConnectionFailure;
+    return KezinAnswerPage(
+      status: offline
+          ? KezinAnswerPageStatus.offline
+          : KezinAnswerPageStatus.error,
+      title: offline ? l10n.ownProfileOfflineTitle : l10n.ownProfileErrorTitle,
+      description: offline
+          ? l10n.ownProfileOfflineDescription
+          : failure.messageTextOrDefault(context),
+      primaryActionLabel: l10n.ownProfileRetry,
+      onPrimaryAction: onRetry,
+    );
+  }
+}

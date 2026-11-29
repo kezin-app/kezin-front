@@ -168,7 +168,7 @@ void main() {
 
       verify(
         () => navigation.add(
-          const CoreNavigationEvent.push(UserProfileEditRoute()),
+          const CoreNavigationEvent.push(ProfileEditorRoute()),
         ),
       ).called(1);
       verify(
@@ -187,7 +187,7 @@ void main() {
         () => useCase(any()),
       ).thenAnswer((_) async => const Right<Failure, OwnProfile>(_loaded));
       GetIt.instance.registerFactory<OwnProfileBloc>(
-        () => OwnProfileBloc(useCase),
+        () => OwnProfileBloc(useCase, OwnProfileChanges()),
       );
       addTearDown(GetIt.instance.reset);
 
