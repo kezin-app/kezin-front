@@ -20,8 +20,8 @@ enum KezinProfileUpload {
   /// The avatar shows its loading state.
   avatar,
 
-  /// The cover is dimmed (`Scrim` 32 %) with a linear progress at its
-  /// bottom; the cover action is disabled.
+  /// The cover is dimmed (`Scrim` 32 %) and the cover action shows its
+  /// loading state.
   cover,
 }
 
@@ -45,8 +45,8 @@ enum KezinProfileUpload {
 /// the photo itself (BRQ-02 S9.6). The cover itself reacts to pointers
 /// only; keyboard and screen-reader users reach the same action through
 /// the cover-action button, so pass [coverActionLabel] with [onCoverTap].
-/// Each part is inert while its photo uploads; the cover upload progress
-/// runs along the bottom of the cover past the avatar. Phone, age, exact
+/// Each part is inert while its photo uploads; a cover upload shows as the
+/// loading state of the cover action. Phone, age, exact
 /// location and reliability never go in [meta] (BRQ-02 R1). An empty
 /// [commercialLabel] hides like null. Without a width bound the header
 /// takes the Figma 440.
@@ -173,7 +173,6 @@ class KezinProfileHeader extends StatelessWidget {
                             cover: cover,
                             coverAlt: coverAlt,
                             uploading: upload == KezinProfileUpload.cover,
-                            progress: uploadProgress,
                             onTap: own && upload != KezinProfileUpload.cover
                                 ? onCoverTap
                                 : null,
@@ -193,9 +192,8 @@ class KezinProfileHeader extends StatelessWidget {
                         own: own,
                         onPhoto: cover != null,
                         coverActionLabel: coverActionLabel,
-                        onCoverAction: upload == KezinProfileUpload.cover
-                            ? null
-                            : onCoverTap,
+                        onCoverAction: onCoverTap,
+                        coverUploading: upload == KezinProfileUpload.cover,
                         onSettings: onSettings,
                         onBack: onBack,
                         onMore: onMore,
@@ -277,14 +275,12 @@ class _Cover extends StatelessWidget {
     required this.cover,
     required this.coverAlt,
     required this.uploading,
-    required this.progress,
     required this.onTap,
   });
 
   final ImageProvider? cover;
   final String? coverAlt;
   final bool uploading;
-  final double? progress;
   final VoidCallback? onTap;
 
   @override
@@ -318,29 +314,10 @@ class _Cover extends StatelessWidget {
       fit: StackFit.expand,
       children: [
         art,
-        if (uploading) ...[
+        if (uploading)
           ColoredBox(
             color: scheme.scrim.withValues(alpha: KezinState.overlayScrim),
           ),
-          // Along the bottom, past the avatar ring that covers its start.
-          Align(
-            alignment: AlignmentDirectional.bottomEnd,
-            child: Padding(
-              padding: const EdgeInsetsDirectional.only(
-                start:
-                    KezinSpacing.spacing16 +
-                    KezinSize.profileAvatarRing +
-                    KezinSpacing.spacing8,
-                end: KezinSpacing.spacing16,
-                bottom: KezinSpacing.spacing8,
-              ),
-              child: KezinProgress(
-                value: progress,
-                semanticLabel: context.l10n.profileUploading,
-              ),
-            ),
-          ),
-        ],
       ],
     );
     if (onTap == null) return layers;
@@ -367,6 +344,7 @@ class _TopActions extends StatelessWidget {
     required this.onPhoto,
     required this.coverActionLabel,
     required this.onCoverAction,
+    required this.coverUploading,
     required this.onSettings,
     required this.onBack,
     required this.onMore,
@@ -376,6 +354,7 @@ class _TopActions extends StatelessWidget {
   final bool onPhoto;
   final String? coverActionLabel;
   final VoidCallback? onCoverAction;
+  final bool coverUploading;
   final VoidCallback? onSettings;
   final VoidCallback? onBack;
   final VoidCallback? onMore;
@@ -406,6 +385,7 @@ class _TopActions extends StatelessWidget {
                     type: KezinButtonType.secondary,
                     size: KezinButtonSize.small,
                     expand: false,
+                    loading: coverUploading,
                     onPressed: onCoverAction,
                   )
                 : null,

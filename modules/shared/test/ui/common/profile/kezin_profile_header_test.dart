@@ -281,7 +281,7 @@ void main() {
     );
   });
 
-  testWidgets('upload cover: scrim, progress, cover action disabled', (
+  testWidgets('upload cover: scrim, loading on the cover action', (
     tester,
   ) async {
     var coverTaps = 0;
@@ -298,18 +298,14 @@ void main() {
     // The cover is inert while it uploads.
     await tester.tapAt(tester.getTopLeft(header) + const Offset(200, 90));
     expect(coverTaps, 0);
-    // The progress runs past the avatar ring.
-    final bar = tester.getRect(find.byType(KezinProgress));
-    final ring = tester.getRect(find.byType(KezinAvatar));
-    expect(bar.left, greaterThan(ring.right + 4));
-    expect(bar.right, tester.getRect(header).right - 16);
-    expect(
-      bar.bottom,
-      moreOrLessEquals(tester.getTopLeft(header).dy + coverHeight - 8),
+    // The upload shows on the cover action, not as a bar on the cover.
+    expect(find.byType(KezinProgress), findsNothing);
+    final action = tester.widget<KezinButton>(
+      find.widgetWithText(KezinButton, 'Изменить обложку'),
     );
-    final progress = tester.widget<KezinProgress>(find.byType(KezinProgress));
-    expect(progress.value, 0.6);
-    expect(progress.semanticLabel, 'Загрузка фото');
+    expect(action.loading, isTrue);
+    await tester.tap(find.widgetWithText(KezinButton, 'Изменить обложку'));
+    expect(coverTaps, 0);
     final scrimColor = theme.colorScheme.scrim.withValues(
       alpha: KezinState.overlayScrim,
     );
@@ -318,14 +314,6 @@ void main() {
         (widget) => widget is ColoredBox && widget.color == scrimColor,
       ),
       findsOneWidget,
-    );
-    expect(
-      tester
-          .widget<KezinButton>(
-            find.widgetWithText(KezinButton, 'Изменить обложку'),
-          )
-          .onPressed,
-      isNull,
     );
   });
 
