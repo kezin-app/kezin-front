@@ -64,7 +64,6 @@ class UsersListView extends StatelessWidget {
                     ? null
                     : UsersPagination(
                         pagination: pagination,
-                        loading: loading,
                         onPageChanged: (pageNumber) =>
                             bloc.add(UsersListEvent.pageChanged(pageNumber)),
                       ),
