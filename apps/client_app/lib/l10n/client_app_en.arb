@@ -173,5 +173,13 @@
   "pendingActionFailed": "Could not complete the action. Try again.",
   "@pendingActionFailed": {
     "description": "Snackbar shown when the confirmed action failed."
-  }
+  },
+  "otherProfileWallTitle": "Register to open the profile",
+  "@otherProfileWallTitle": {
+    "description": "Title of the registration wall a guest sees when opening someone else's profile (BRQ-01 S11, AC20)."
+  },
+  "otherProfileWallDescription": "Profiles are visible only to Kezin members. Registration takes a couple of minutes.",
+  "otherProfileWallBenefitProfiles": "Organizer profiles and stats",
+  "otherProfileWallBenefitJoin": "Joining meetups and the waitlist",
+  "otherProfileWallBenefitChats": "Meetup chats and reminders"
 }

@@ -218,6 +218,44 @@ void main() {
     handle.dispose();
   });
 
+  testWidgets('other view: the avatar opens the photo when asked to', (
+    tester,
+  ) async {
+    var taps = 0;
+    await pumpProduct(
+      tester,
+      KezinProfileHeader(
+        name: _name,
+        meta: _meta,
+        onBack: () {},
+        onAvatarTap: () => taps++,
+      ),
+      width: 440,
+    );
+    await tester.tap(find.byType(KezinAvatar));
+    expect(taps, 1);
+    // No camera badge: the photo is only viewed.
+    expect(
+      find.byWidgetPredicate(
+        (widget) => widget is KezinIcon && widget.icon == KezinIcons.camera,
+      ),
+      findsNothing,
+    );
+  });
+
+  testWidgets('other view: the avatar is inert without a callback', (
+    tester,
+  ) async {
+    await pumpProduct(tester, _other(), width: 440);
+    expect(
+      find.ancestor(
+        of: find.byType(KezinAvatar),
+        matching: find.byType(KezinPressable),
+      ),
+      findsNothing,
+    );
+  });
+
   testWidgets('upload avatar: loading avatar, no badge', (tester) async {
     var avatarTaps = 0;
     await pumpProduct(

@@ -20,6 +20,12 @@ import 'package:shared/shared.dart';
 /// Story 101.6, D4). The appeal is opened by [openAppeal], which Epic 111
 /// replaces (D5). Without either argument its contract has no opener.
 ///
+/// A [ProfileRouteContract] opens the public profile for a signed-in viewer
+/// ([isSignedIn]) through [openPublicProfile], and the registration wall
+/// through [openProfileWall] for a guest, who triggers no profile request
+/// (BRQ-01 S11, A26, AC20; BRQ-02 A13, AC13; Story 102.2, D2). Without both
+/// arguments its contract has no opener.
+///
 /// A [SignInRouteContract] with a pending intent stores it through
 /// [savePendingIntent] before the flow opens, whether or not the save
 /// succeeds; a save that takes longer than [saveTimeout] does not hold the
@@ -30,6 +36,9 @@ ClientRouteRegistry buildClientRouteRegistry(
   required Future<bool?> Function() openPhoneVerification,
   AccountDeletionRequest? accountDeletionRequest,
   void Function(AppealRouteContract contract)? openAppeal,
+  bool Function()? isSignedIn,
+  void Function(String userId)? openPublicProfile,
+  void Function(String userId)? openProfileWall,
   Future<void> Function(PendingIntent intent)? savePendingIntent,
   void Function(Object error, StackTrace stackTrace)? onSaveError,
   Duration saveTimeout = const Duration(seconds: 2),
@@ -97,6 +106,17 @@ ClientRouteRegistry buildClientRouteRegistry(
   }
   if (openAppeal != null) {
     registry.register<AppealRouteContract>(openAppeal);
+  }
+  if (isSignedIn != null &&
+      openPublicProfile != null &&
+      openProfileWall != null) {
+    registry.register<ProfileRouteContract>((contract) {
+      if (isSignedIn()) {
+        openPublicProfile(contract.userId);
+      } else {
+        openProfileWall(contract.userId);
+      }
+    });
   }
   return registry;
 }

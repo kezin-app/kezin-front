@@ -91,6 +91,53 @@ class ProfileTabRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [ProfileWallScreen]
+class ProfileWallRoute extends PageRouteInfo<ProfileWallRouteArgs> {
+  ProfileWallRoute({
+    required String userId,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         ProfileWallRoute.name,
+         args: ProfileWallRouteArgs(userId: userId, key: key),
+         initialChildren: children,
+       );
+
+  static const String name = 'ProfileWallRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<ProfileWallRouteArgs>();
+      return ProfileWallScreen(userId: args.userId, key: args.key);
+    },
+  );
+}
+
+class ProfileWallRouteArgs {
+  const ProfileWallRouteArgs({required this.userId, this.key});
+
+  final String userId;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'ProfileWallRouteArgs{userId: $userId, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! ProfileWallRouteArgs) return false;
+    return userId == other.userId && key == other.key;
+  }
+
+  @override
+  int get hashCode => userId.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [RootNavigationScreen]
 class RootNavigationRoute extends PageRouteInfo<void> {
   const RootNavigationRoute({List<PageRouteInfo>? children})
@@ -133,7 +180,7 @@ class UserProfileRoute extends PageRouteInfo<void> {
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      return const UserProfileScreen();
+      return WrappedRoute(child: const UserProfileScreen());
     },
   );
 }

@@ -328,4 +328,33 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
 
   @override
   String get ownProfileEdit => 'Edit';
+
+  @override
+  String get publicProfileRateLabel => 'Attendance at hosted events';
+
+  @override
+  String get publicProfileLoadingTitle => 'Loading the profile';
+
+  @override
+  String get publicProfileLoadingDescription => 'Just a moment.';
+
+  @override
+  String get publicProfileErrorTitle => 'Could not load the profile';
+
+  @override
+  String get publicProfileUnavailableTitle => 'Profile not available';
+
+  @override
+  String get publicProfileUnavailableDescription =>
+      'You cannot view this profile.';
+
+  @override
+  String get publicProfileDeletedTitle => 'Deleted user';
+
+  @override
+  String get publicProfileDeletedDescription =>
+      'This account has been deleted.';
+
+  @override
+  String get publicProfileBack => 'Back';
 }

@@ -511,6 +511,36 @@ abstract class ClientAppLocalizations {
   /// In en, this message translates to:
   /// **'Could not complete the action. Try again.'**
   String get pendingActionFailed;
+
+  /// Title of the registration wall a guest sees when opening someone else's profile (BRQ-01 S11, AC20).
+  ///
+  /// In en, this message translates to:
+  /// **'Register to open the profile'**
+  String get otherProfileWallTitle;
+
+  /// No description provided for @otherProfileWallDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Profiles are visible only to Kezin members. Registration takes a couple of minutes.'**
+  String get otherProfileWallDescription;
+
+  /// No description provided for @otherProfileWallBenefitProfiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Organizer profiles and stats'**
+  String get otherProfileWallBenefitProfiles;
+
+  /// No description provided for @otherProfileWallBenefitJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Joining meetups and the waitlist'**
+  String get otherProfileWallBenefitJoin;
+
+  /// No description provided for @otherProfileWallBenefitChats.
+  ///
+  /// In en, this message translates to:
+  /// **'Meetup chats and reminders'**
+  String get otherProfileWallBenefitChats;
 }
 
 class _ClientAppLocalizationsDelegate

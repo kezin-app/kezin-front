@@ -11,6 +11,7 @@ import 'package:client_profile/src/features/own_profile/domain/entities/own_repu
 import 'package:client_profile/src/features/own_profile/domain/usecases/get_own_profile_use_case.dart';
 import 'package:client_profile/src/features/own_profile/presentation/blocs/own_profile/own_profile_bloc.dart';
 import 'package:client_profile/src/features/own_profile/presentation/helpers/own_profile_presentation_x.dart';
+import 'package:client_profile/src/features/own_profile/presentation/widgets/own_profile_skeleton.dart';
 import 'package:client_profile/src/features/own_profile/presentation/widgets/own_profile_view.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
@@ -485,7 +486,8 @@ void main() {
       when(() => useCase(any())).thenAnswer((_) => pending.future);
       await pump(tester);
 
-      expect(text('Loading your profile'), findsOneWidget);
+      expect(find.byType(OwnProfileSkeleton), findsOneWidget);
+      expect(find.bySemanticsLabel('Loading your profile'), findsOneWidget);
       expect(text('Aida Nur'), findsNothing);
     });
 

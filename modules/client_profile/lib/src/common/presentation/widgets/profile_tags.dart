@@ -1,10 +1,10 @@
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// A titled group of read-only tags: the interests or the languages of the
-/// own profile.
-class OwnProfileTags extends StatelessWidget {
-  const OwnProfileTags({required this.title, required this.tags, super.key});
+/// A titled group of read-only tags: the interests or the languages of a
+/// profile, own or someone else's.
+class ProfileTags extends StatelessWidget {
+  const ProfileTags({required this.title, required this.tags, super.key});
 
   final String title;
   final List<String> tags;

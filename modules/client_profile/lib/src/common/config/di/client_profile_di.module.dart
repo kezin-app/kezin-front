@@ -52,6 +52,20 @@ import 'package:client_profile/src/features/profile/presentation/blocs/user_prof
     as _i922;
 import 'package:client_profile/src/features/profile/presentation/blocs/user_profile_edit/user_profile_edit_bloc.dart'
     as _i149;
+import 'package:client_profile/src/features/public_profile/data/api/kezin_public_profile_api.dart'
+    as _i646;
+import 'package:client_profile/src/features/public_profile/data/datasources/public_profile_remote_data_source.dart'
+    as _i248;
+import 'package:client_profile/src/features/public_profile/data/di/public_profile_api_module.dart'
+    as _i1003;
+import 'package:client_profile/src/features/public_profile/data/repositories/public_profile_repository_impl.dart'
+    as _i914;
+import 'package:client_profile/src/features/public_profile/domain/repositories/public_profile_repository.dart'
+    as _i295;
+import 'package:client_profile/src/features/public_profile/domain/usecases/get_public_profile_use_case.dart'
+    as _i419;
+import 'package:client_profile/src/features/public_profile/presentation/blocs/public_profile/public_profile_bloc.dart'
+    as _i176;
 import 'package:client_profile/src/features/sessions/data/datasources/sessions_remote_data_source.dart'
     as _i279;
 import 'package:client_profile/src/features/sessions/data/repositories/sessions_repository_impl.dart'
@@ -75,6 +89,7 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
     final ownProfileApiModule = _$OwnProfileApiModule();
+    final publicProfileApiModule = _$PublicProfileApiModule();
     gh.singleton<_i694.UserProfileRemoteDataSource>(
       () => _i694.UserProfileRemoteDataSourceImpl(
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
@@ -85,9 +100,19 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
       ),
     );
+    gh.lazySingleton<_i646.KezinPublicProfileApi>(
+      () => publicProfileApiModule.publicProfileApi(
+        gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
+      ),
+    );
     gh.singleton<_i279.SessionsRemoteDataSource>(
       () => _i279.SessionsRemoteDataSourceImpl(
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
+      ),
+    );
+    gh.singleton<_i248.PublicProfileRemoteDataSource>(
+      () => _i248.PublicProfileRemoteDataSourceImpl(
+        gh<_i646.KezinPublicProfileApi>(),
       ),
     );
     gh.singleton<_i811.AccountRestrictionHolder>(
@@ -107,6 +132,14 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
       () => _i1056.OwnProfileRepositoryImpl(
         gh<_i270.OwnProfileRemoteDataSource>(),
       ),
+    );
+    gh.singleton<_i295.PublicProfileRepository>(
+      () => _i914.PublicProfileRepositoryImpl(
+        gh<_i248.PublicProfileRemoteDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i419.GetPublicProfileUseCase>(
+      () => _i419.GetPublicProfileUseCase(gh<_i295.PublicProfileRepository>()),
     );
     gh.singleton<_i481.SessionsRepository>(
       () => _i814.SessionsRepositoryImpl(
@@ -177,6 +210,15 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
     gh.factory<_i707.OwnProfileBloc>(
       () => _i707.OwnProfileBloc(gh<_i897.GetOwnProfileUseCase>()),
     );
+    gh.factoryParam<_i176.PublicProfileBloc, String, dynamic>(
+      (
+        userId,
+        _,
+      ) => _i176.PublicProfileBloc(
+        userId,
+        gh<_i419.GetPublicProfileUseCase>(),
+      ),
+    );
     gh.factory<_i149.UserProfileEditBloc>(
       () => _i149.UserProfileEditBloc(gh<_i302.UpdateUserProfileUseCase>()),
     );
@@ -194,3 +236,5 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
 }
 
 class _$OwnProfileApiModule extends _i215.OwnProfileApiModule {}
+
+class _$PublicProfileApiModule extends _i1003.PublicProfileApiModule {}
