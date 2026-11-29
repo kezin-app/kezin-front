@@ -2005,4 +2005,224 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
   @override
   String get inviteFileNotFoundDescription =>
       'Возможно, файл удалён. Вернитесь в очередь.';
+
+  @override
+  String get caseActionSuspectedMinorLabel =>
+      'Подозрение на несовершеннолетнего';
+
+  @override
+  String get caseActionSuspectedMinorHelper =>
+      'Запускает проверку возраста на 7 дней. Встречи пользователя снимаются с публикации. Если пользователь не опровергнет, аккаунт будет удалён, а номер телефона помечен на 30 дней.';
+
+  @override
+  String caseAgeCheckDue(String date) {
+    return 'Проверка возраста до $date';
+  }
+
+  @override
+  String get caseAgeCheckEffects =>
+      'Пока идёт проверка, встречи пользователя сняты с публикации. Подтверждённый несовершеннолетний или отсутствие решения за 7 дней: аккаунт удаляется, номер телефона помечается на 30 дней.';
+
+  @override
+  String get caseAgeCheckOutcomeRefuted =>
+      'Проверка возраста: опровергнуто. Аккаунт восстановлен.';
+
+  @override
+  String get caseAgeCheckOutcomeConfirmed =>
+      'Проверка возраста: несовершеннолетний подтверждён. Аккаунт удалён, номер телефона помечен на 30 дней.';
+
+  @override
+  String caseAgeCheckOutcomeExpired(String date) {
+    return 'Проверка возраста: решения не было до $date. Аккаунт удалён, номер телефона помечен на 30 дней.';
+  }
+
+  @override
+  String get caseAgeCheckButton => 'Записать итог проверки';
+
+  @override
+  String caseAgeCheckSemantics(String action) {
+    return 'Записать итог проверки возраста: $action';
+  }
+
+  @override
+  String get caseAgeCheckDialogTitle => 'Итог проверки возраста';
+
+  @override
+  String get caseAgeCheckDialogDescription =>
+      '«Опровергнуто» восстанавливает аккаунт. «Несовершеннолетний подтверждён» удаляет его и помечает номер телефона на 30 дней.';
+
+  @override
+  String get caseAgeCheckOutcomeLabel => 'Итог';
+
+  @override
+  String get caseAgeCheckOutcomePlaceholder => 'Выберите итог';
+
+  @override
+  String get caseAgeCheckRefuted => 'Опровергнуто';
+
+  @override
+  String get caseAgeCheckConfirmedMinor => 'Несовершеннолетний подтверждён';
+
+  @override
+  String get caseAgeCheckSubmit => 'Записать итог';
+
+  @override
+  String caseAgeCheckRecorded(String outcome) {
+    return 'Итог проверки возраста записан: $outcome.';
+  }
+
+  @override
+  String get caseAgeCheckErrorTitle => 'Итог не записан';
+
+  @override
+  String get caseAgeCheckError => 'Повторите попытку чуть позже.';
+
+  @override
+  String get caseAgeCheckErrorForbidden =>
+      'Ваша роль не позволяет записывать итог проверки возраста.';
+
+  @override
+  String get caseAgeCheckErrorNotPending =>
+      'Итог этой проверки уже записан, или проверка завершилась. Обращение перезагружено.';
+
+  @override
+  String get caseAgeCheckErrorNotFound => 'Это приостановление не найдено.';
+
+  @override
+  String get caseAgeCheckExpiredLabel => 'Срок истёк';
+
+  @override
+  String get queueAgeReviews => 'Проверки возраста';
+
+  @override
+  String get ageReviewsTitle => 'Проверки возраста';
+
+  @override
+  String get ageReviewsTableLabel =>
+      'Проверки возраста: повторные регистрации с другой датой рождения';
+
+  @override
+  String get ageReviewsDescription =>
+      'Повторные попытки зарегистрироваться с другой датой рождения, пока личность помечена. Даты видны только сотрудникам.';
+
+  @override
+  String get ageReviewsFilterLabel => 'Статус';
+
+  @override
+  String get ageReviewsFilterAll => 'Все';
+
+  @override
+  String get ageReviewStatusOpen => 'Открыта';
+
+  @override
+  String get ageReviewStatusRefused => 'Отказ сохранён';
+
+  @override
+  String get ageReviewStatusAllowed => 'Регистрация разрешена';
+
+  @override
+  String get ageReviewsColumnAttempted => 'Новая дата рождения';
+
+  @override
+  String get ageReviewsColumnFirst => 'Первая дата рождения';
+
+  @override
+  String get ageReviewsColumnReceived => 'Получена';
+
+  @override
+  String get ageReviewsColumnFlaggedUntil => 'Пометка до';
+
+  @override
+  String get ageReviewsColumnStatus => 'Статус';
+
+  @override
+  String get ageReviewsColumnDecision => 'Решение';
+
+  @override
+  String get ageReviewsColumnActions => 'Действия';
+
+  @override
+  String get ageReviewsEmptyTitle => 'Нет проверок возраста';
+
+  @override
+  String get ageReviewsEmptyDescription =>
+      'Никто не пытался зарегистрироваться повторно с другой датой рождения.';
+
+  @override
+  String get ageReviewsErrorTitle => 'Проверки возраста не загрузились';
+
+  @override
+  String get ageReviewsErrorDescription => 'Повторите попытку чуть позже.';
+
+  @override
+  String get ageReviewsDateErased => 'Стёрта';
+
+  @override
+  String ageReviewDecidedBy(String name, String date, String note) {
+    return '$name, $date: $note';
+  }
+
+  @override
+  String get ageReviewKeepRefusal => 'Сохранить отказ';
+
+  @override
+  String get ageReviewAllowRegistration => 'Разрешить регистрацию';
+
+  @override
+  String ageReviewKeepSemantics(String date) {
+    return 'Сохранить отказ по попытке от $date';
+  }
+
+  @override
+  String ageReviewAllowSemantics(String date) {
+    return 'Разрешить регистрацию по попытке от $date';
+  }
+
+  @override
+  String get ageReviewKeepTitle => 'Сохранить отказ';
+
+  @override
+  String get ageReviewKeepDescription =>
+      'Пометка личности на 30 дней остаётся. Решение сохраняется с вашей заметкой, изменить его нельзя.';
+
+  @override
+  String get ageReviewAllowTitle => 'Разрешить регистрацию';
+
+  @override
+  String get ageReviewAllowDescription =>
+      'Пометка личности снимается, человек сможет зарегистрироваться снова. Решение сохраняется с вашей заметкой, изменить его нельзя.';
+
+  @override
+  String get ageReviewNoteLabel => 'Заметка';
+
+  @override
+  String get ageReviewNoteHelper =>
+      'Почему вы приняли это решение. От 5 до 500 символов.';
+
+  @override
+  String get ageReviewNoteError => 'Напишите заметку от 5 до 500 символов.';
+
+  @override
+  String get ageReviewErrorTitle => 'Решение не сохранено';
+
+  @override
+  String get ageReviewError => 'Повторите попытку чуть позже.';
+
+  @override
+  String get ageReviewErrorForbidden =>
+      'Ваша роль не позволяет решать проверки возраста.';
+
+  @override
+  String get ageReviewErrorAlreadyDecided =>
+      'По этой проверке уже есть решение. Список перезагружен.';
+
+  @override
+  String get ageReviewErrorNotFound =>
+      'Эта проверка не найдена. Список перезагружен.';
+
+  @override
+  String get ageReviewDecidedKept => 'Отказ сохранён.';
+
+  @override
+  String get ageReviewDecidedAllowed => 'Регистрация разрешена.';
 }

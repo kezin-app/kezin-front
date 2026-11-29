@@ -591,6 +591,8 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
       actions: [
         if (item.caseNumber == 'C-2026-0431')
           _actions.withRevert(_interimAction(item, received)),
+        if (_suspectedMinorAction(item, received) case final seeded?)
+          _actions.withRevert(seeded),
         ..._actions.of(item.caseId),
       ],
       policeReports: const [],
@@ -684,6 +686,58 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
       casesAgainst: against.length,
       actionsLast12Months: 0,
       recentCases: recent.take(10).toList(),
+    );
+  }
+
+  /// The suspension of a suspected minor of a seeded case (Story 202.9):
+  /// C-2026-0490 has its 7-day age check running, C-2026-0491 let it expire.
+  static AdminReportActionResponse? _suspectedMinorAction(
+    AdminReportCaseListItem item,
+    DateTime received,
+  ) {
+    final expired = switch (item.caseNumber) {
+      'C-2026-0490' => false,
+      'C-2026-0491' => true,
+      _ => null,
+    };
+    if (expired == null) return null;
+    final at = received.add(const Duration(hours: 1));
+    return AdminReportActionResponse(
+      moderationActionId:
+          '${FakeCaseActions.suspectedMinorActionPrefix}${item.caseId}',
+      caseId: item.caseId,
+      groupId: null,
+      actorKind: AdminReportActionResponseActorKind.staff,
+      actor: _staff.first,
+      actionType: AdminReportActionType.suspend,
+      restrictionKind: null,
+      targetType: AdminReportActionTargetType.user,
+      targetId: item.targetOwner?.userId ?? item.targetId ?? '',
+      subject: item.targetOwner,
+      ruleCode: const AdminReportRuleCode('R2'),
+      reason: 'The profile and the messages suggest the user is under 18.',
+      severity: item.severity,
+      isInterim: false,
+      isSuspectedMinor: true,
+      ageCheckDueAt: at.add(FakeCaseActions.ageCheckWindow),
+      ageCheckOutcome: expired
+          ? AdminReportActionResponseAgeCheckOutcome.expired
+          : null,
+      startsAt: at,
+      endsAt: at.add(const Duration(days: 30)),
+      appealUntil: null,
+      revertsActionId: null,
+      revertedByActionId: null,
+      automatedDecisionId: null,
+      evidenceRef: null,
+      authorityOrderRef: null,
+      expectedTargetState: null,
+      reviewRound: null,
+      restoreReason: null,
+      rejectedAt: null,
+      rejectionReason: null,
+      status: AdminReportActionStatus.active,
+      createdAt: at,
     );
   }
 

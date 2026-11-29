@@ -1001,5 +1001,95 @@
   "inviteFileError": "Не удалось отправить решение. Попробуйте ещё раз.",
   "inviteFileDecidedSnackbar": "Файл решён. Каждый заявитель получил ответ.",
   "inviteFileNotFoundTitle": "Файл приглашений не найден",
-  "inviteFileNotFoundDescription": "Возможно, файл удалён. Вернитесь в очередь."
+  "inviteFileNotFoundDescription": "Возможно, файл удалён. Вернитесь в очередь.",
+  "caseActionSuspectedMinorLabel": "Подозрение на несовершеннолетнего",
+  "caseActionSuspectedMinorHelper": "Запускает проверку возраста на 7 дней. Встречи пользователя снимаются с публикации. Если пользователь не опровергнет, аккаунт будет удалён, а номер телефона помечен на 30 дней.",
+  "caseAgeCheckDue": "Проверка возраста до {date}",
+  "caseAgeCheckEffects": "Пока идёт проверка, встречи пользователя сняты с публикации. Подтверждённый несовершеннолетний или отсутствие решения за 7 дней: аккаунт удаляется, номер телефона помечается на 30 дней.",
+  "caseAgeCheckOutcomeRefuted": "Проверка возраста: опровергнуто. Аккаунт восстановлен.",
+  "caseAgeCheckOutcomeConfirmed": "Проверка возраста: несовершеннолетний подтверждён. Аккаунт удалён, номер телефона помечен на 30 дней.",
+  "caseAgeCheckOutcomeExpired": "Проверка возраста: решения не было до {date}. Аккаунт удалён, номер телефона помечен на 30 дней.",
+  "caseAgeCheckButton": "Записать итог проверки",
+  "caseAgeCheckSemantics": "Записать итог проверки возраста: {action}",
+  "caseAgeCheckDialogTitle": "Итог проверки возраста",
+  "caseAgeCheckDialogDescription": "«Опровергнуто» восстанавливает аккаунт. «Несовершеннолетний подтверждён» удаляет его и помечает номер телефона на 30 дней.",
+  "caseAgeCheckOutcomeLabel": "Итог",
+  "caseAgeCheckOutcomePlaceholder": "Выберите итог",
+  "caseAgeCheckRefuted": "Опровергнуто",
+  "caseAgeCheckConfirmedMinor": "Несовершеннолетний подтверждён",
+  "caseAgeCheckSubmit": "Записать итог",
+  "caseAgeCheckRecorded": "Итог проверки возраста записан: {outcome}.",
+  "caseAgeCheckErrorTitle": "Итог не записан",
+  "caseAgeCheckError": "Повторите попытку чуть позже.",
+  "caseAgeCheckErrorForbidden": "Ваша роль не позволяет записывать итог проверки возраста.",
+  "caseAgeCheckErrorNotPending": "Итог этой проверки уже записан, или проверка завершилась. Обращение перезагружено.",
+  "caseAgeCheckErrorNotFound": "Это приостановление не найдено.",
+  "caseAgeCheckExpiredLabel": "Срок истёк",
+  "queueAgeReviews": "Проверки возраста",
+  "ageReviewsTitle": "Проверки возраста",
+  "ageReviewsTableLabel": "Проверки возраста: повторные регистрации с другой датой рождения",
+  "ageReviewsDescription": "Повторные попытки зарегистрироваться с другой датой рождения, пока личность помечена. Даты видны только сотрудникам.",
+  "ageReviewsFilterLabel": "Статус",
+  "ageReviewsFilterAll": "Все",
+  "ageReviewStatusOpen": "Открыта",
+  "ageReviewStatusRefused": "Отказ сохранён",
+  "ageReviewStatusAllowed": "Регистрация разрешена",
+  "ageReviewsColumnAttempted": "Новая дата рождения",
+  "ageReviewsColumnFirst": "Первая дата рождения",
+  "ageReviewsColumnReceived": "Получена",
+  "ageReviewsColumnFlaggedUntil": "Пометка до",
+  "ageReviewsColumnStatus": "Статус",
+  "ageReviewsColumnDecision": "Решение",
+  "ageReviewsColumnActions": "Действия",
+  "ageReviewsEmptyTitle": "Нет проверок возраста",
+  "ageReviewsEmptyDescription": "Никто не пытался зарегистрироваться повторно с другой датой рождения.",
+  "ageReviewsErrorTitle": "Проверки возраста не загрузились",
+  "ageReviewsErrorDescription": "Повторите попытку чуть позже.",
+  "ageReviewsDateErased": "Стёрта",
+  "ageReviewDecidedBy": "{name}, {date}: {note}",
+  "@ageReviewDecidedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "ageReviewKeepRefusal": "Сохранить отказ",
+  "ageReviewAllowRegistration": "Разрешить регистрацию",
+  "ageReviewKeepSemantics": "Сохранить отказ по попытке от {date}",
+  "@ageReviewKeepSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ageReviewAllowSemantics": "Разрешить регистрацию по попытке от {date}",
+  "@ageReviewAllowSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ageReviewKeepTitle": "Сохранить отказ",
+  "ageReviewKeepDescription": "Пометка личности на 30 дней остаётся. Решение сохраняется с вашей заметкой, изменить его нельзя.",
+  "ageReviewAllowTitle": "Разрешить регистрацию",
+  "ageReviewAllowDescription": "Пометка личности снимается, человек сможет зарегистрироваться снова. Решение сохраняется с вашей заметкой, изменить его нельзя.",
+  "ageReviewNoteLabel": "Заметка",
+  "ageReviewNoteHelper": "Почему вы приняли это решение. От 5 до 500 символов.",
+  "ageReviewNoteError": "Напишите заметку от 5 до 500 символов.",
+  "ageReviewErrorTitle": "Решение не сохранено",
+  "ageReviewError": "Повторите попытку чуть позже.",
+  "ageReviewErrorForbidden": "Ваша роль не позволяет решать проверки возраста.",
+  "ageReviewErrorAlreadyDecided": "По этой проверке уже есть решение. Список перезагружен.",
+  "ageReviewErrorNotFound": "Эта проверка не найдена. Список перезагружен.",
+  "ageReviewDecidedKept": "Отказ сохранён.",
+  "ageReviewDecidedAllowed": "Регистрация разрешена."
 }

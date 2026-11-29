@@ -173,6 +173,9 @@ class FakeActionRemoteDataSource implements ActionRemoteDataSource {
         request.restrictionKind == null) {
       throw _error(422, 'VALIDATION_ERROR');
     }
+    if (request.isSuspectedMinor && type != AdminReportActionType.suspend) {
+      throw _error(422, 'VALIDATION_ERROR');
+    }
   }
 
   /// The action a restore reverts; throws when it cannot.
@@ -255,8 +258,10 @@ class FakeActionRemoteDataSource implements ActionRemoteDataSource {
       reason: request.reason?.trim().isEmpty ?? true ? null : request.reason,
       severity: severity,
       isInterim: request.isInterim,
-      isSuspectedMinor: false,
-      ageCheckDueAt: null,
+      isSuspectedMinor: request.isSuspectedMinor,
+      ageCheckDueAt: request.isSuspectedMinor
+          ? now.add(FakeCaseActions.ageCheckWindow)
+          : null,
       ageCheckOutcome: null,
       startsAt: startsAt,
       endsAt: days == null ? null : startsAt.add(Duration(days: days)),

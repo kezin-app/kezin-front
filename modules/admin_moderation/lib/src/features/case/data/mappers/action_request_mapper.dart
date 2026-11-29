@@ -20,7 +20,7 @@ extension ActionRequestMapper on ActionRequest {
       restrictionKind: restrictionKind?.toApi(),
       durationDays: durationDays,
       isInterim: isInterim,
-      isSuspectedMinor: false,
+      isSuspectedMinor: isSuspectedMinor,
       revertsActionId: revertsActionId,
       automatedDecisionId: automatedDecisionId,
       evidenceRef: evidenceRef,

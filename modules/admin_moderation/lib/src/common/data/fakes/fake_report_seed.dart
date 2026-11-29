@@ -349,6 +349,33 @@ abstract final class FakeReportSeed {
         ),
         assignee: null,
       ),
+      // Story 202.9: two suspected minors suspended pending age
+      // confirmation, one with the 7-day check still running and one whose
+      // check expired without a decision (BRQ-13 A7).
+      _case(
+        now,
+        number: 'C-2026-0490',
+        kind: AdminReportCaseKind.report,
+        title: 'Alikhan',
+        target: AdminReportTargetType.user,
+        age: const Duration(days: 3),
+        category: 'r2',
+        severity: AdminReportSeverity.s2,
+        status: AdminReportCaseStatus.decided,
+        targetIn: const Duration(days: 5),
+      ),
+      _case(
+        now,
+        number: 'C-2026-0491',
+        kind: AdminReportCaseKind.report,
+        title: 'Timur',
+        target: AdminReportTargetType.user,
+        age: const Duration(days: 10),
+        category: 'r2',
+        severity: AdminReportSeverity.s2,
+        status: AdminReportCaseStatus.decided,
+        targetIn: const Duration(days: 5),
+      ),
     ];
   }
 }

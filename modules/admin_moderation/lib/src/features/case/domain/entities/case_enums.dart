@@ -36,3 +36,8 @@ enum CaseRestrictionKind {
   approvalOnlyJoining,
   invitationCooldown,
 }
+
+/// How the 7-day age check of a suspected minor ended
+/// (`AdminReportAction.age_check_outcome`): a moderator's decision, or
+/// `expired` when the server found no decision after 7 days (BRQ-13 A7).
+enum AgeCheckOutcome { confirmedMinor, refuted, expired }

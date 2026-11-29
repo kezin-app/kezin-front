@@ -1,5 +1,6 @@
 import 'package:admin_moderation/gen/l10n/admin_moderation_localizations.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_severity.dart';
+import 'package:admin_moderation/src/features/case/domain/entities/age_check_resolution.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_enums.dart';
 
 extension CaseSourceLabelX on CaseSource {
@@ -56,5 +57,21 @@ extension ReportSeverityTriageLabelX on ReportSeverity {
     ReportSeverity.s2 => l10n.caseTriageS2,
     ReportSeverity.s3 => l10n.caseTriageS3,
     ReportSeverity.s4 => l10n.caseTriageS4,
+  };
+}
+
+extension AgeCheckOutcomeLabelX on AgeCheckOutcome {
+  /// The name of an outcome in the confirmation snackbar.
+  String label(AdminModerationLocalizations l10n) => switch (this) {
+    AgeCheckOutcome.refuted => l10n.caseAgeCheckRefuted,
+    AgeCheckOutcome.confirmedMinor => l10n.caseAgeCheckConfirmedMinor,
+    AgeCheckOutcome.expired => l10n.caseAgeCheckExpiredLabel,
+  };
+}
+
+extension AgeCheckResolutionLabelX on AgeCheckResolution {
+  String label(AdminModerationLocalizations l10n) => switch (this) {
+    AgeCheckResolution.refuted => l10n.caseAgeCheckRefuted,
+    AgeCheckResolution.confirmedMinor => l10n.caseAgeCheckConfirmedMinor,
   };
 }

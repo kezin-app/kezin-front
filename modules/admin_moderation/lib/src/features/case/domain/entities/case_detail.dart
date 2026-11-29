@@ -116,6 +116,9 @@ final class CaseAction extends Equatable {
     this.evidenceRef,
     this.authorityOrderRef,
     this.rejectedAt,
+    this.isSuspectedMinor = false,
+    this.ageCheckDueAt,
+    this.ageCheckOutcome,
   });
 
   final String id;
@@ -155,12 +158,33 @@ final class CaseAction extends Equatable {
   /// changed meanwhile.
   final DateTime? rejectedAt;
 
+  /// A suspension of a suspected minor, with a 7-day age check (BRQ-13 A7,
+  /// BRQ-01 A15).
+  final bool isSuspectedMinor;
+
+  /// When the age check ends without a decision; the server's time (the
+  /// client counts none).
+  final DateTime? ageCheckDueAt;
+
+  /// How the age check ended; null while it runs.
+  final AgeCheckOutcome? ageCheckOutcome;
+
+  /// Whether the age check of this suspension still waits for a decision.
+  /// The server stays the authority (`ADMIN_REPORT_AGE_CHECK_NOT_PENDING`).
+  bool get isAgeCheckPending =>
+      isSuspectedMinor &&
+      ageCheckOutcome == null &&
+      status == CaseActionStatus.active;
+
   /// Whether a restore can still revert this action: it is in effect or
   /// scheduled and is a measure, not a restore, a decision on an event
-  /// review, a lifted decision or a warning (BRQ-13 A10). The server stays
-  /// the authority (`ADMIN_REPORT_ACTION_NOT_REVERTIBLE`).
+  /// review, a lifted decision or a warning (BRQ-13 A10). While its age
+  /// check runs a suspension is decided by the age check, not restored
+  /// (BRQ-13 A7). The server stays the authority
+  /// (`ADMIN_REPORT_ACTION_NOT_REVERTIBLE`).
   bool get isRevertible =>
       rejectedAt == null &&
+      !isAgeCheckPending &&
       (status == CaseActionStatus.active ||
           status == CaseActionStatus.scheduled) &&
       switch (type) {
@@ -192,6 +216,9 @@ final class CaseAction extends Equatable {
     evidenceRef,
     authorityOrderRef,
     rejectedAt,
+    isSuspectedMinor,
+    ageCheckDueAt,
+    ageCheckOutcome,
   ];
 }
 

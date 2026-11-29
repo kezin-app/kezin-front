@@ -99,6 +99,7 @@ class ApplyActionUseCase extends UseCase<AppliedAction, ApplyActionParams> {
             'type': request.type.name,
             'interim': request.isInterim,
             'follow_up': followUp != null,
+            'suspected_minor': request.isSuspectedMinor,
           },
         ),
       ),
@@ -150,6 +151,8 @@ class ApplyActionUseCase extends UseCase<AppliedAction, ApplyActionParams> {
       reviewRound: ActionRules.isEventDecision(request.type)
           ? request.reviewRound
           : null,
+      isSuspectedMinor:
+          request.type == CaseActionType.suspend && request.isSuspectedMinor,
     );
   }
 

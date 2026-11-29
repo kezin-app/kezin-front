@@ -1001,5 +1001,95 @@
   "inviteFileError": "Шешімді жіберу мүмкін болмады. Қайталап көріңіз.",
   "inviteFileDecidedSnackbar": "Файл шешілді. Әр шағымданушыға жауап берілді.",
   "inviteFileNotFoundTitle": "Шақыру файлы табылмады",
-  "inviteFileNotFoundDescription": "Файл жойылған болуы мүмкін. Кезекке оралыңыз."
+  "inviteFileNotFoundDescription": "Файл жойылған болуы мүмкін. Кезекке оралыңыз.",
+  "caseActionSuspectedMinorLabel": "Кәмелетке толмағанға күдік",
+  "caseActionSuspectedMinorHelper": "Жасты тексеруді 7 күнге бастайды. Пайдаланушының кездесулері жарияланымнан алынады. Пайдаланушы теріске шығармаса, аккаунт жойылады, телефон нөмірі 30 күнге белгіленеді.",
+  "caseAgeCheckDue": "Жасты тексеру {date} дейін",
+  "caseAgeCheckEffects": "Тексеру кезінде пайдаланушының кездесулері жарияланымнан алынған. Кәмелетке толмағаны расталса немесе 7 күнде шешім болмаса, аккаунт жойылады, телефон нөмірі 30 күнге белгіленеді.",
+  "caseAgeCheckOutcomeRefuted": "Жасты тексеру: теріске шығарылды. Аккаунт қалпына келтірілді.",
+  "caseAgeCheckOutcomeConfirmed": "Жасты тексеру: кәмелетке толмағаны расталды. Аккаунт жойылды, телефон нөмірі 30 күнге белгіленді.",
+  "caseAgeCheckOutcomeExpired": "Жасты тексеру: {date} дейін шешім болмады. Аккаунт жойылды, телефон нөмірі 30 күнге белгіленді.",
+  "caseAgeCheckButton": "Тексеру нәтижесін жазу",
+  "caseAgeCheckSemantics": "Жасты тексеру нәтижесін жазу: {action}",
+  "caseAgeCheckDialogTitle": "Жасты тексеру нәтижесі",
+  "caseAgeCheckDialogDescription": "«Теріске шығарылды» аккаунтты қалпына келтіреді. «Кәмелетке толмағаны расталды» оны жойып, телефон нөмірін 30 күнге белгілейді.",
+  "caseAgeCheckOutcomeLabel": "Нәтиже",
+  "caseAgeCheckOutcomePlaceholder": "Нәтижені таңдаңыз",
+  "caseAgeCheckRefuted": "Теріске шығарылды",
+  "caseAgeCheckConfirmedMinor": "Кәмелетке толмағаны расталды",
+  "caseAgeCheckSubmit": "Нәтижені жазу",
+  "caseAgeCheckRecorded": "Жасты тексеру нәтижесі жазылды: {outcome}.",
+  "caseAgeCheckErrorTitle": "Нәтиже жазылмады",
+  "caseAgeCheckError": "Сәлден соң қайталаңыз.",
+  "caseAgeCheckErrorForbidden": "Сіздің рөліңіз жасты тексеру нәтижесін жазуға рұқсат бермейді.",
+  "caseAgeCheckErrorNotPending": "Бұл тексерудің нәтижесі жазылып қойған немесе тексеру аяқталған. Өтініш қайта жүктелді.",
+  "caseAgeCheckErrorNotFound": "Бұл тоқтата тұру табылмады.",
+  "caseAgeCheckExpiredLabel": "Мерзімі өтті",
+  "queueAgeReviews": "Жасты тексеру",
+  "ageReviewsTitle": "Жасты тексеру",
+  "ageReviewsTableLabel": "Жасты тексеру: басқа туған күнмен қайта тіркелу",
+  "ageReviewsDescription": "Тұлға белгіленген кезде басқа туған күнмен қайта тіркелуге әрекеттер. Күндерді тек қызметкерлер көреді.",
+  "ageReviewsFilterLabel": "Күйі",
+  "ageReviewsFilterAll": "Барлығы",
+  "ageReviewStatusOpen": "Ашық",
+  "ageReviewStatusRefused": "Бас тарту сақталды",
+  "ageReviewStatusAllowed": "Тіркелуге рұқсат етілді",
+  "ageReviewsColumnAttempted": "Жаңа туған күн",
+  "ageReviewsColumnFirst": "Алғашқы туған күн",
+  "ageReviewsColumnReceived": "Келіп түсті",
+  "ageReviewsColumnFlaggedUntil": "Белгі мерзімі",
+  "ageReviewsColumnStatus": "Күйі",
+  "ageReviewsColumnDecision": "Шешім",
+  "ageReviewsColumnActions": "Әрекеттер",
+  "ageReviewsEmptyTitle": "Жасты тексеру жоқ",
+  "ageReviewsEmptyDescription": "Ешкім басқа туған күнмен қайта тіркелуге әрекет жасаған жоқ.",
+  "ageReviewsErrorTitle": "Жасты тексеру жүктелмеді",
+  "ageReviewsErrorDescription": "Сәлден кейін қайталап көріңіз.",
+  "ageReviewsDateErased": "Өшірілген",
+  "ageReviewDecidedBy": "{name}, {date}: {note}",
+  "@ageReviewDecidedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "ageReviewKeepRefusal": "Бас тартуды сақтау",
+  "ageReviewAllowRegistration": "Тіркелуге рұқсат ету",
+  "ageReviewKeepSemantics": "{date} күнгі әрекет бойынша бас тартуды сақтау",
+  "@ageReviewKeepSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ageReviewAllowSemantics": "{date} күнгі әрекет бойынша тіркелуге рұқсат ету",
+  "@ageReviewAllowSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ageReviewKeepTitle": "Бас тартуды сақтау",
+  "ageReviewKeepDescription": "Тұлғаның 30 күндік белгісі қалады. Шешім сіздің жазбаңызбен сақталады, оны өзгертуге болмайды.",
+  "ageReviewAllowTitle": "Тіркелуге рұқсат ету",
+  "ageReviewAllowDescription": "Тұлғаның белгісі алынады, адам қайта тіркеле алады. Шешім сіздің жазбаңызбен сақталады, оны өзгертуге болмайды.",
+  "ageReviewNoteLabel": "Жазба",
+  "ageReviewNoteHelper": "Шешімнің себебі. 5-тен 500 таңбаға дейін.",
+  "ageReviewNoteError": "5-тен 500 таңбаға дейін жазба жазыңыз.",
+  "ageReviewErrorTitle": "Шешім сақталмады",
+  "ageReviewError": "Сәлден кейін қайталап көріңіз.",
+  "ageReviewErrorForbidden": "Сіздің рөліңіз жасты тексеру бойынша шешім қабылдауға мүмкіндік бермейді.",
+  "ageReviewErrorAlreadyDecided": "Бұл тексеру бойынша шешім бұрын қабылданған. Тізім қайта жүктелді.",
+  "ageReviewErrorNotFound": "Бұл тексеру табылмады. Тізім қайта жүктелді.",
+  "ageReviewDecidedKept": "Бас тарту сақталды.",
+  "ageReviewDecidedAllowed": "Тіркелуге рұқсат етілді."
 }

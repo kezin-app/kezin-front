@@ -1,0 +1,210 @@
+import 'package:admin_moderation/src/common/presentation/extensions/admin_moderation_context_x.dart';
+import 'package:admin_moderation/src/features/age_reviews/domain/entities/age_review.dart';
+import 'package:admin_moderation/src/features/age_reviews/presentation/blocs/age_review_decision/age_review_decision_bloc.dart';
+import 'package:admin_moderation/src/features/age_reviews/presentation/blocs/age_reviews/age_reviews_bloc.dart';
+import 'package:admin_moderation/src/features/age_reviews/presentation/extensions/age_review_formatter.dart';
+import 'package:admin_moderation/src/features/age_reviews/presentation/extensions/age_review_labels_x.dart';
+import 'package:admin_moderation/src/features/age_reviews/presentation/widgets/age_review_decision_dialog.dart';
+import 'package:core/core.dart';
+import 'package:design_system/design_system.dart';
+import 'package:design_system/ui_desktop.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/admin_navigation.dart';
+import 'package:shared/ui_desktop.dart';
+
+/// The age reviews (BRQ-01 A14, AC10; BRQ-13 A7): the retries to register
+/// with another date of birth while the identity is flagged, newest first,
+/// narrowed by status. An open review is decided with "Keep refusal" or
+/// "Allow registration" and a note; Support sees the table without those
+/// buttons. A `403` shows "Not available for your role".
+class AgeReviewsView extends StatelessWidget {
+  const AgeReviewsView({super.key});
+
+  static const _filters = <AgeReviewStatus?>[
+    null,
+    AgeReviewStatus.open,
+    AgeReviewStatus.refused,
+    AgeReviewStatus.allowed,
+  ];
+
+  Future<void> _decide(
+    BuildContext context,
+    AgeReview review,
+    AgeReviewDecision decision,
+  ) async {
+    final bloc = context.read<AgeReviewsBloc>();
+    final decisionBloc = context.read<AgeReviewDecisionBloc>();
+    final decided = await AgeReviewDecisionDialog.show(
+      context,
+      reviewId: review.reviewId,
+      decision: decision,
+    );
+    bloc.add(const AgeReviewsRefreshedEvent());
+    if (decided && context.mounted) {
+      KezinSnackbar.show(
+        context,
+        message: decision.decidedMessage(context.l10n),
+        tone: KezinSnackbarTone.success,
+      );
+      return;
+    }
+    // Decided or removed meanwhile: the list reloaded, and says why.
+    final failure = decisionBloc.state.failure;
+    if (!decided && failure != null && failure.isAgeReviewStale) {
+      if (!context.mounted) return;
+      KezinSnackbar.show(
+        context,
+        message: failure.ageReviewMessage(context.l10n),
+        tone: KezinSnackbarTone.error,
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final bloc = context.read<AgeReviewsBloc>();
+    final state = context.watch<AgeReviewsBloc>().state;
+    final failure = state.items.isEmpty ? state.failure : null;
+    if (failure != null && failure.isForbidden) {
+      return const Center(child: AdminNotAvailableState());
+    }
+    final offline = failure is NoConnectionFailure;
+    final loading = state.status.isLoading;
+    final format = AgeReviewFormatter(l10n);
+    return Padding(
+      padding: const EdgeInsets.all(KezinSpacing.spacing24),
+      child: Semantics(
+        container: true,
+        explicitChildNodes: true,
+        label: l10n.ageReviewsTableLabel,
+        child: KezinTable<AgeReview>(
+          rows: state.items,
+          loading: loading,
+          empty: KezinTableMessage(
+            title: l10n.ageReviewsEmptyTitle,
+            description: l10n.ageReviewsEmptyDescription,
+          ),
+          error: failure == null
+              ? null
+              : KezinTableMessage(
+                  title: offline
+                      ? l10n.caseOfflineTitle
+                      : l10n.ageReviewsErrorTitle,
+                  description: offline
+                      ? l10n.caseOfflineDescription
+                      : l10n.ageReviewsErrorDescription,
+                  actionLabel: l10n.caseRetry,
+                  onAction: () => bloc.add(const AgeReviewsRefreshedEvent()),
+                ),
+          header: KezinTableHeader(
+            title: l10n.ageReviewsTitle,
+            description: l10n.ageReviewsDescription,
+            recordCount: failure == null ? state.totalItems : null,
+            actions: [
+              KezinButton(
+                label: l10n.queueRefresh,
+                type: KezinButtonType.text,
+                onPressed: loading
+                    ? null
+                    : () => bloc.add(const AgeReviewsRefreshedEvent()),
+              ),
+            ],
+            filters: [
+              KezinSegmentedControl(
+                segments: [
+                  KezinSegment(label: l10n.ageReviewsFilterAll),
+                  for (final status in AgeReviewStatus.values)
+                    KezinSegment(label: status.label(l10n)),
+                ],
+                selectedIndex: _filters.indexOf(state.filter),
+                onChanged: (index) =>
+                    bloc.add(AgeReviewsFilterChangedEvent(_filters[index])),
+              ),
+            ],
+          ),
+          columns: [
+            KezinTableColumn<AgeReview>(
+              label: l10n.ageReviewsColumnAttempted,
+              width: 160,
+              cellBuilder: (context, row) => KezinTableCell.text(
+                format.birthDate(row.attemptedDateOfBirth),
+              ),
+            ),
+            KezinTableColumn<AgeReview>(
+              label: l10n.ageReviewsColumnFirst,
+              width: 160,
+              cellBuilder: (context, row) =>
+                  KezinTableCell.text(format.birthDate(row.firstDateOfBirth)),
+            ),
+            KezinTableColumn<AgeReview>(
+              label: l10n.ageReviewsColumnReceived,
+              width: 176,
+              cellBuilder: (context, row) =>
+                  KezinTableCell.text(format.dateTime(row.createdAt)),
+            ),
+            KezinTableColumn<AgeReview>(
+              label: l10n.ageReviewsColumnFlaggedUntil,
+              width: 144,
+              cellBuilder: (context, row) =>
+                  KezinTableCell.text(format.date(row.flaggedUntil)),
+            ),
+            KezinTableColumn<AgeReview>(
+              label: l10n.ageReviewsColumnStatus,
+              width: 192,
+              cellBuilder: (context, row) => KezinTableCell.status(
+                KezinStatusLabel(label: row.status.label(l10n)),
+              ),
+            ),
+            KezinTableColumn<AgeReview>(
+              label: l10n.ageReviewsColumnDecision,
+              width: 240,
+              flex: 1,
+              cellBuilder: (context, row) =>
+                  KezinTableCell.text(format.decision(row)),
+            ),
+            if (state.canDecide)
+              KezinTableColumn<AgeReview>(
+                label: l10n.ageReviewsColumnActions,
+                width: 560,
+                cellBuilder: (context, row) => row.isOpen
+                    ? KezinTableCell.actions([
+                        for (final decision in AgeReviewDecision.values)
+                          KezinButton(
+                            label: decision.label(l10n),
+                            type: decision == AgeReviewDecision.refused
+                                ? KezinButtonType.outlined
+                                : KezinButtonType.primary,
+                            size: KezinButtonSize.small,
+                            expand: false,
+                            semanticLabel: decision.semantics(
+                              l10n,
+                              format.dateTime(row.createdAt),
+                            ),
+                            onPressed: () => _decide(context, row, decision),
+                          ),
+                      ])
+                    : const KezinTableCell.text(''),
+              ),
+          ],
+          pagination: state.totalPages <= 1
+              ? null
+              : KezinDesktopPagination(
+                  currentIndex: (state.page - 1).clamp(
+                    0,
+                    state.totalPages - 1,
+                  ),
+                  pageCount: state.totalPages,
+                  rangeLabel: l10n.caseGroupPagination(
+                    state.page,
+                    state.totalPages,
+                  ),
+                  onChanged: (index) =>
+                      bloc.add(AgeReviewsPageChangedEvent(index + 1)),
+                ),
+        ),
+      ),
+    );
+  }
+}

@@ -3517,6 +3517,384 @@ abstract class AdminModerationLocalizations {
   /// In en, this message translates to:
   /// **'The file may have been removed. Go back to the queue.'**
   String get inviteFileNotFoundDescription;
+
+  /// No description provided for @caseActionSuspectedMinorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspected minor'**
+  String get caseActionSuspectedMinorLabel;
+
+  /// No description provided for @caseActionSuspectedMinorHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts a 7-day age check. The user\'s events are unpublished. Unless the user refutes it, the account is deleted and the phone number is flagged for 30 days.'**
+  String get caseActionSuspectedMinorHelper;
+
+  /// No description provided for @caseAgeCheckDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Age check until {date}'**
+  String caseAgeCheckDue(String date);
+
+  /// No description provided for @caseAgeCheckEffects.
+  ///
+  /// In en, this message translates to:
+  /// **'The user\'s events are unpublished while the check runs. A confirmed minor, or no decision in 7 days, deletes the account and flags the phone number for 30 days.'**
+  String get caseAgeCheckEffects;
+
+  /// No description provided for @caseAgeCheckOutcomeRefuted.
+  ///
+  /// In en, this message translates to:
+  /// **'Age check: refuted. The account is restored.'**
+  String get caseAgeCheckOutcomeRefuted;
+
+  /// No description provided for @caseAgeCheckOutcomeConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Age check: confirmed minor. The account is deleted and the phone number is flagged for 30 days.'**
+  String get caseAgeCheckOutcomeConfirmed;
+
+  /// No description provided for @caseAgeCheckOutcomeExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Age check: no decision by {date}. The account is deleted and the phone number is flagged for 30 days.'**
+  String caseAgeCheckOutcomeExpired(String date);
+
+  /// No description provided for @caseAgeCheckButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Record age check'**
+  String get caseAgeCheckButton;
+
+  /// No description provided for @caseAgeCheckSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Record the age check of: {action}'**
+  String caseAgeCheckSemantics(String action);
+
+  /// No description provided for @caseAgeCheckDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record the age check'**
+  String get caseAgeCheckDialogTitle;
+
+  /// No description provided for @caseAgeCheckDialogDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Refuted restores the account. Confirmed minor deletes it and flags the phone number for 30 days.'**
+  String get caseAgeCheckDialogDescription;
+
+  /// No description provided for @caseAgeCheckOutcomeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Outcome'**
+  String get caseAgeCheckOutcomeLabel;
+
+  /// No description provided for @caseAgeCheckOutcomePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the outcome'**
+  String get caseAgeCheckOutcomePlaceholder;
+
+  /// No description provided for @caseAgeCheckRefuted.
+  ///
+  /// In en, this message translates to:
+  /// **'Refuted'**
+  String get caseAgeCheckRefuted;
+
+  /// No description provided for @caseAgeCheckConfirmedMinor.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed minor'**
+  String get caseAgeCheckConfirmedMinor;
+
+  /// No description provided for @caseAgeCheckSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Record outcome'**
+  String get caseAgeCheckSubmit;
+
+  /// No description provided for @caseAgeCheckRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Age check recorded: {outcome}.'**
+  String caseAgeCheckRecorded(String outcome);
+
+  /// No description provided for @caseAgeCheckErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The outcome was not recorded'**
+  String get caseAgeCheckErrorTitle;
+
+  /// No description provided for @caseAgeCheckError.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again in a moment.'**
+  String get caseAgeCheckError;
+
+  /// No description provided for @caseAgeCheckErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role cannot record an age check.'**
+  String get caseAgeCheckErrorForbidden;
+
+  /// No description provided for @caseAgeCheckErrorNotPending.
+  ///
+  /// In en, this message translates to:
+  /// **'This age check was already decided or has ended. The case is reloaded.'**
+  String get caseAgeCheckErrorNotPending;
+
+  /// No description provided for @caseAgeCheckErrorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This suspension was not found.'**
+  String get caseAgeCheckErrorNotFound;
+
+  /// No description provided for @caseAgeCheckExpiredLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get caseAgeCheckExpiredLabel;
+
+  /// No description provided for @queueAgeReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Age reviews'**
+  String get queueAgeReviews;
+
+  /// No description provided for @ageReviewsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Age reviews'**
+  String get ageReviewsTitle;
+
+  /// No description provided for @ageReviewsTableLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Age reviews: retries to register with another date of birth'**
+  String get ageReviewsTableLabel;
+
+  /// No description provided for @ageReviewsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Retries to register with another date of birth while the identity is flagged. The dates are shown to staff only.'**
+  String get ageReviewsDescription;
+
+  /// No description provided for @ageReviewsFilterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get ageReviewsFilterLabel;
+
+  /// No description provided for @ageReviewsFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get ageReviewsFilterAll;
+
+  /// No description provided for @ageReviewStatusOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get ageReviewStatusOpen;
+
+  /// No description provided for @ageReviewStatusRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Refusal kept'**
+  String get ageReviewStatusRefused;
+
+  /// No description provided for @ageReviewStatusAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration allowed'**
+  String get ageReviewStatusAllowed;
+
+  /// No description provided for @ageReviewsColumnAttempted.
+  ///
+  /// In en, this message translates to:
+  /// **'New date of birth'**
+  String get ageReviewsColumnAttempted;
+
+  /// No description provided for @ageReviewsColumnFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'First date of birth'**
+  String get ageReviewsColumnFirst;
+
+  /// No description provided for @ageReviewsColumnReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get ageReviewsColumnReceived;
+
+  /// No description provided for @ageReviewsColumnFlaggedUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Flagged until'**
+  String get ageReviewsColumnFlaggedUntil;
+
+  /// No description provided for @ageReviewsColumnStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get ageReviewsColumnStatus;
+
+  /// No description provided for @ageReviewsColumnDecision.
+  ///
+  /// In en, this message translates to:
+  /// **'Decision'**
+  String get ageReviewsColumnDecision;
+
+  /// No description provided for @ageReviewsColumnActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get ageReviewsColumnActions;
+
+  /// No description provided for @ageReviewsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No age reviews'**
+  String get ageReviewsEmptyTitle;
+
+  /// No description provided for @ageReviewsEmptyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has retried to register with another date of birth.'**
+  String get ageReviewsEmptyDescription;
+
+  /// No description provided for @ageReviewsErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Age reviews did not load'**
+  String get ageReviewsErrorTitle;
+
+  /// No description provided for @ageReviewsErrorDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again in a moment.'**
+  String get ageReviewsErrorDescription;
+
+  /// No description provided for @ageReviewsDateErased.
+  ///
+  /// In en, this message translates to:
+  /// **'Erased'**
+  String get ageReviewsDateErased;
+
+  /// No description provided for @ageReviewDecidedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {date}: {note}'**
+  String ageReviewDecidedBy(String name, String date, String note);
+
+  /// No description provided for @ageReviewKeepRefusal.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep refusal'**
+  String get ageReviewKeepRefusal;
+
+  /// No description provided for @ageReviewAllowRegistration.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow registration'**
+  String get ageReviewAllowRegistration;
+
+  /// No description provided for @ageReviewKeepSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the refusal for the attempt received {date}'**
+  String ageReviewKeepSemantics(String date);
+
+  /// No description provided for @ageReviewAllowSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow registration for the attempt received {date}'**
+  String ageReviewAllowSemantics(String date);
+
+  /// No description provided for @ageReviewKeepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the refusal'**
+  String get ageReviewKeepTitle;
+
+  /// No description provided for @ageReviewKeepDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The 30-day flag on the identity stays. The decision is saved with your note and cannot be changed.'**
+  String get ageReviewKeepDescription;
+
+  /// No description provided for @ageReviewAllowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow registration'**
+  String get ageReviewAllowTitle;
+
+  /// No description provided for @ageReviewAllowDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The flag on the identity is lifted and the person may register again. The decision is saved with your note and cannot be changed.'**
+  String get ageReviewAllowDescription;
+
+  /// No description provided for @ageReviewNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get ageReviewNoteLabel;
+
+  /// No description provided for @ageReviewNoteHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Why you decided this. 5 to 500 characters.'**
+  String get ageReviewNoteHelper;
+
+  /// No description provided for @ageReviewNoteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a note of 5 to 500 characters.'**
+  String get ageReviewNoteError;
+
+  /// No description provided for @ageReviewErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The decision was not saved'**
+  String get ageReviewErrorTitle;
+
+  /// No description provided for @ageReviewError.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again in a moment.'**
+  String get ageReviewError;
+
+  /// No description provided for @ageReviewErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role cannot decide age reviews.'**
+  String get ageReviewErrorForbidden;
+
+  /// No description provided for @ageReviewErrorAlreadyDecided.
+  ///
+  /// In en, this message translates to:
+  /// **'This review was already decided. The list is reloaded.'**
+  String get ageReviewErrorAlreadyDecided;
+
+  /// No description provided for @ageReviewErrorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This review was not found. The list is reloaded.'**
+  String get ageReviewErrorNotFound;
+
+  /// No description provided for @ageReviewDecidedKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Refusal kept.'**
+  String get ageReviewDecidedKept;
+
+  /// No description provided for @ageReviewDecidedAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration allowed.'**
+  String get ageReviewDecidedAllowed;
 }
 
 class _AdminModerationLocalizationsDelegate

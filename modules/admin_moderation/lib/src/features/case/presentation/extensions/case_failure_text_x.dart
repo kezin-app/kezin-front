@@ -145,4 +145,22 @@ extension CaseFailureTextX on Failure {
       _ => l10n.inviteFileError,
     };
   }
+
+  /// Whether the age check can no longer be decided because it was decided
+  /// or ended meanwhile (`ADMIN_REPORT_AGE_CHECK_NOT_PENDING`): the case
+  /// page reloads it (BRQ-13 A7).
+  bool get isAgeCheckStale =>
+      caseErrorCode == 'ADMIN_REPORT_AGE_CHECK_NOT_PENDING';
+
+  /// The message of a failed age check decision. The rule error belongs to
+  /// its field and is not read from here.
+  String ageCheckMessage(AdminModerationLocalizations l10n) {
+    if (isForbidden) return l10n.caseAgeCheckErrorForbidden;
+    if (this is NoConnectionFailure) return l10n.caseOfflineTitle;
+    return switch (caseErrorCode) {
+      'ADMIN_REPORT_AGE_CHECK_NOT_PENDING' => l10n.caseAgeCheckErrorNotPending,
+      'REPORT_DECISION_NOT_FOUND' => l10n.caseAgeCheckErrorNotFound,
+      _ => l10n.caseAgeCheckError,
+    };
+  }
 }

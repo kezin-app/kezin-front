@@ -1972,4 +1972,222 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
   @override
   String get inviteFileNotFoundDescription =>
       'The file may have been removed. Go back to the queue.';
+
+  @override
+  String get caseActionSuspectedMinorLabel => 'Suspected minor';
+
+  @override
+  String get caseActionSuspectedMinorHelper =>
+      'Starts a 7-day age check. The user\'s events are unpublished. Unless the user refutes it, the account is deleted and the phone number is flagged for 30 days.';
+
+  @override
+  String caseAgeCheckDue(String date) {
+    return 'Age check until $date';
+  }
+
+  @override
+  String get caseAgeCheckEffects =>
+      'The user\'s events are unpublished while the check runs. A confirmed minor, or no decision in 7 days, deletes the account and flags the phone number for 30 days.';
+
+  @override
+  String get caseAgeCheckOutcomeRefuted =>
+      'Age check: refuted. The account is restored.';
+
+  @override
+  String get caseAgeCheckOutcomeConfirmed =>
+      'Age check: confirmed minor. The account is deleted and the phone number is flagged for 30 days.';
+
+  @override
+  String caseAgeCheckOutcomeExpired(String date) {
+    return 'Age check: no decision by $date. The account is deleted and the phone number is flagged for 30 days.';
+  }
+
+  @override
+  String get caseAgeCheckButton => 'Record age check';
+
+  @override
+  String caseAgeCheckSemantics(String action) {
+    return 'Record the age check of: $action';
+  }
+
+  @override
+  String get caseAgeCheckDialogTitle => 'Record the age check';
+
+  @override
+  String get caseAgeCheckDialogDescription =>
+      'Refuted restores the account. Confirmed minor deletes it and flags the phone number for 30 days.';
+
+  @override
+  String get caseAgeCheckOutcomeLabel => 'Outcome';
+
+  @override
+  String get caseAgeCheckOutcomePlaceholder => 'Choose the outcome';
+
+  @override
+  String get caseAgeCheckRefuted => 'Refuted';
+
+  @override
+  String get caseAgeCheckConfirmedMinor => 'Confirmed minor';
+
+  @override
+  String get caseAgeCheckSubmit => 'Record outcome';
+
+  @override
+  String caseAgeCheckRecorded(String outcome) {
+    return 'Age check recorded: $outcome.';
+  }
+
+  @override
+  String get caseAgeCheckErrorTitle => 'The outcome was not recorded';
+
+  @override
+  String get caseAgeCheckError => 'Try again in a moment.';
+
+  @override
+  String get caseAgeCheckErrorForbidden =>
+      'Your role cannot record an age check.';
+
+  @override
+  String get caseAgeCheckErrorNotPending =>
+      'This age check was already decided or has ended. The case is reloaded.';
+
+  @override
+  String get caseAgeCheckErrorNotFound => 'This suspension was not found.';
+
+  @override
+  String get caseAgeCheckExpiredLabel => 'Expired';
+
+  @override
+  String get queueAgeReviews => 'Age reviews';
+
+  @override
+  String get ageReviewsTitle => 'Age reviews';
+
+  @override
+  String get ageReviewsTableLabel =>
+      'Age reviews: retries to register with another date of birth';
+
+  @override
+  String get ageReviewsDescription =>
+      'Retries to register with another date of birth while the identity is flagged. The dates are shown to staff only.';
+
+  @override
+  String get ageReviewsFilterLabel => 'Status';
+
+  @override
+  String get ageReviewsFilterAll => 'All';
+
+  @override
+  String get ageReviewStatusOpen => 'Open';
+
+  @override
+  String get ageReviewStatusRefused => 'Refusal kept';
+
+  @override
+  String get ageReviewStatusAllowed => 'Registration allowed';
+
+  @override
+  String get ageReviewsColumnAttempted => 'New date of birth';
+
+  @override
+  String get ageReviewsColumnFirst => 'First date of birth';
+
+  @override
+  String get ageReviewsColumnReceived => 'Received';
+
+  @override
+  String get ageReviewsColumnFlaggedUntil => 'Flagged until';
+
+  @override
+  String get ageReviewsColumnStatus => 'Status';
+
+  @override
+  String get ageReviewsColumnDecision => 'Decision';
+
+  @override
+  String get ageReviewsColumnActions => 'Actions';
+
+  @override
+  String get ageReviewsEmptyTitle => 'No age reviews';
+
+  @override
+  String get ageReviewsEmptyDescription =>
+      'Nobody has retried to register with another date of birth.';
+
+  @override
+  String get ageReviewsErrorTitle => 'Age reviews did not load';
+
+  @override
+  String get ageReviewsErrorDescription => 'Try again in a moment.';
+
+  @override
+  String get ageReviewsDateErased => 'Erased';
+
+  @override
+  String ageReviewDecidedBy(String name, String date, String note) {
+    return '$name, $date: $note';
+  }
+
+  @override
+  String get ageReviewKeepRefusal => 'Keep refusal';
+
+  @override
+  String get ageReviewAllowRegistration => 'Allow registration';
+
+  @override
+  String ageReviewKeepSemantics(String date) {
+    return 'Keep the refusal for the attempt received $date';
+  }
+
+  @override
+  String ageReviewAllowSemantics(String date) {
+    return 'Allow registration for the attempt received $date';
+  }
+
+  @override
+  String get ageReviewKeepTitle => 'Keep the refusal';
+
+  @override
+  String get ageReviewKeepDescription =>
+      'The 30-day flag on the identity stays. The decision is saved with your note and cannot be changed.';
+
+  @override
+  String get ageReviewAllowTitle => 'Allow registration';
+
+  @override
+  String get ageReviewAllowDescription =>
+      'The flag on the identity is lifted and the person may register again. The decision is saved with your note and cannot be changed.';
+
+  @override
+  String get ageReviewNoteLabel => 'Note';
+
+  @override
+  String get ageReviewNoteHelper =>
+      'Why you decided this. 5 to 500 characters.';
+
+  @override
+  String get ageReviewNoteError => 'Write a note of 5 to 500 characters.';
+
+  @override
+  String get ageReviewErrorTitle => 'The decision was not saved';
+
+  @override
+  String get ageReviewError => 'Try again in a moment.';
+
+  @override
+  String get ageReviewErrorForbidden => 'Your role cannot decide age reviews.';
+
+  @override
+  String get ageReviewErrorAlreadyDecided =>
+      'This review was already decided. The list is reloaded.';
+
+  @override
+  String get ageReviewErrorNotFound =>
+      'This review was not found. The list is reloaded.';
+
+  @override
+  String get ageReviewDecidedKept => 'Refusal kept.';
+
+  @override
+  String get ageReviewDecidedAllowed => 'Registration allowed.';
 }
