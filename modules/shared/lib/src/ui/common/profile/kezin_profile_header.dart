@@ -53,9 +53,8 @@ enum KezinProfileUpload {
 ///
 /// While the scroll view above is pulled past its start (pull to refresh),
 /// the cover and the avatar stay in place and the identity column moves
-/// down; [pinnedExtent] is the height of that part, for the refresh
-/// indicator's `edgeOffset`. [refreshing] opens a gap below it for the
-/// refresh spinner.
+/// down; [coverExtent] is the height of the cover, the line the refresh
+/// spinner slides out of (the indicator's `edgeOffset`).
 class KezinProfileHeader extends StatelessWidget {
   const KezinProfileHeader({
     required this.name,
@@ -75,21 +74,13 @@ class KezinProfileHeader extends StatelessWidget {
     this.onSettings,
     this.onBack,
     this.onMore,
-    this.refreshing = false,
     super.key,
   });
 
-  /// Height of the cover with the avatar row for a header [width] wide:
-  /// the part that stays in place while the page is pulled down.
-  static double pinnedExtent(double width) {
-    final coverHeight = width / KezinSize.profileCoverAspect;
-    final overlap = coverHeight * KezinSize.profileAvatarOverlapShare;
-    return coverHeight + KezinSize.profileAvatarRing - overlap;
-  }
-
-  /// Room under the cover and avatar for the refresh spinner.
-  static const double refreshGap =
-      KezinSpacing.spacing4 + KezinRefreshIndicator.spinnerSize;
+  /// Height of the cover for a header [width] wide: the line the refresh
+  /// spinner slides out of while the page is pulled down.
+  static double coverExtent(double width) =>
+      width / KezinSize.profileCoverAspect;
 
   final KezinProfileView view;
 
@@ -138,10 +129,6 @@ class KezinProfileHeader extends StatelessWidget {
 
   /// More icon button (other view); null hides it.
   final VoidCallback? onMore;
-
-  /// The page is reloading: the identity column makes room for the spinner
-  /// under the cover and avatar.
-  final bool refreshing;
 
   @override
   Widget build(BuildContext context) {
@@ -224,13 +211,9 @@ class KezinProfileHeader extends StatelessWidget {
               );
             },
           ),
-          AnimatedPadding(
-            duration: KezinMotion.durationMedium,
-            curve: KezinMotion.easingStandard,
-            padding: EdgeInsetsDirectional.only(
-              start: KezinSpacing.spacing16,
-              end: KezinSpacing.spacing16,
-              top: refreshing ? refreshGap : 0,
+          Padding(
+            padding: const EdgeInsetsDirectional.symmetric(
+              horizontal: KezinSpacing.spacing16,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

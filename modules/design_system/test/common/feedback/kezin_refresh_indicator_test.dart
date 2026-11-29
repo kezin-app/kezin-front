@@ -48,6 +48,10 @@ void main() {
     expect(reveal, findsOneWidget);
     expect(tester.getTopLeft(reveal).dy, 200);
     expect(tester.getSize(reveal).height, greaterThan(0));
+    expect(
+      tester.getSize(reveal).height,
+      lessThan(tester.getSize(find.byType(RefreshProgressIndicator)).height),
+    );
     final spinner = tester.widget<RefreshProgressIndicator>(
       find.byType(RefreshProgressIndicator),
     );

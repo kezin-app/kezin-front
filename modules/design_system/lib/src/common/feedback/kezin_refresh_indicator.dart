@@ -1,4 +1,6 @@
 import 'package:design_system/src/foundation/extensions/build_context_kezin_x.dart';
+import 'package:design_system/src/foundation/tokens/kezin_motion.dart';
+import 'package:design_system/src/foundation/tokens/kezin_spacing.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The one pull-to-refresh of the app: wrap the scroll view of a screen that
@@ -20,7 +22,7 @@ class KezinRefreshIndicator extends StatefulWidget {
     required this.onRefresh,
     required this.child,
     this.edgeOffset = 0,
-    this.displacement = 40,
+    this.displacement = KezinSpacing.spacing8,
     super.key,
   });
 
@@ -37,16 +39,14 @@ class KezinRefreshIndicator extends StatefulWidget {
   /// Distance of the spinner from [edgeOffset] while it spins.
   final double displacement;
 
-  /// Diameter of the spinner.
-  static const double spinnerSize = 49;
-
   @override
   State<KezinRefreshIndicator> createState() => _KezinRefreshIndicatorState();
 }
 
 class _KezinRefreshIndicatorState extends State<KezinRefreshIndicator> {
-  /// How far the scroll view is pulled past its start, 0 or more.
-  double _pulled = 0;
+  /// How far the pull has gone toward arming the refresh, 0 to 1. Measured
+  /// against the view, like the stock indicator's drag container.
+  double _progress = 0;
 
   /// The pull on a platform that clamps at the start (no negative pixels):
   /// the over-scroll the scroll view refused, halved as the stock indicator
@@ -54,14 +54,14 @@ class _KezinRefreshIndicatorState extends State<KezinRefreshIndicator> {
   double _clampedPull = 0;
   RefreshIndicatorStatus? _status;
 
-  double get _fullExtent =>
-      widget.displacement + KezinRefreshIndicator.spinnerSize;
-
   bool get _spinning =>
       _status == RefreshIndicatorStatus.snap ||
       _status == RefreshIndicatorStatus.refresh;
 
   bool get _settling => _spinning || _status == RefreshIndicatorStatus.done;
+
+  /// Share of the view the pull must cover to arm, as in the stock indicator.
+  static const double _armShare = 0.25;
 
   bool _onScroll(ScrollNotification notification) {
     if (notification.depth != 0) return false;
@@ -76,7 +76,11 @@ class _KezinRefreshIndicatorState extends State<KezinRefreshIndicator> {
     }
     final bounce = metrics.pixels < 0 ? -metrics.pixels : 0.0;
     final pulled = bounce > _clampedPull ? bounce : _clampedPull;
-    if (pulled != _pulled) setState(() => _pulled = pulled);
+    final progress = (pulled / (metrics.viewportDimension * _armShare)).clamp(
+      0.0,
+      1.0,
+    );
+    if (progress != _progress) setState(() => _progress = progress);
     return false;
   }
 
@@ -86,11 +90,10 @@ class _KezinRefreshIndicatorState extends State<KezinRefreshIndicator> {
 
   @override
   Widget build(BuildContext context) {
-    final visible = switch (_status) {
-      RefreshIndicatorStatus.snap ||
-      RefreshIndicatorStatus.refresh => _fullExtent,
+    final revealed = switch (_status) {
+      RefreshIndicatorStatus.snap || RefreshIndicatorStatus.refresh => 1.0,
       RefreshIndicatorStatus.done => 0.0,
-      _ => _pulled.clamp(0.0, _fullExtent),
+      _ => _progress,
     };
     return Stack(
       children: [
@@ -108,8 +111,7 @@ class _KezinRefreshIndicatorState extends State<KezinRefreshIndicator> {
           end: 0,
           child: IgnorePointer(
             child: _SpinnerReveal(
-              height: visible,
-              fullExtent: _fullExtent,
+              revealed: revealed,
               displacement: widget.displacement,
               spinning: _spinning,
               // Follows the finger while pulled, eases only once released.
@@ -122,19 +124,18 @@ class _KezinRefreshIndicatorState extends State<KezinRefreshIndicator> {
   }
 }
 
-/// The spinner clipped to [height] below the edge line, its bottom leading:
-/// it slides out of the line as [height] grows.
+/// The spinner clipped to its [revealed] share (0 to 1) below the edge line,
+/// its bottom leading: it slides out of the line as [revealed] grows. The
+/// share is taken of the spinner's own height, so no size is fixed here.
 class _SpinnerReveal extends StatelessWidget {
   const _SpinnerReveal({
-    required this.height,
-    required this.fullExtent,
+    required this.revealed,
     required this.displacement,
     required this.spinning,
     required this.animate,
   });
 
-  final double height;
-  final double fullExtent;
+  final double revealed;
   final double displacement;
   final bool spinning;
   final bool animate;
@@ -143,33 +144,26 @@ class _SpinnerReveal extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = context.kezinColors;
     return TweenAnimationBuilder<double>(
-      tween: Tween(end: height),
-      duration: animate ? const Duration(milliseconds: 200) : Duration.zero,
-      curve: Curves.easeOutCubic,
-      builder: (context, height, spinner) => SizedBox(
+      tween: Tween(end: revealed),
+      duration: animate ? KezinMotion.durationMedium : Duration.zero,
+      curve: KezinMotion.easingStandard,
+      builder: (context, factor, spinner) => ClipRect(
         key: const ValueKey('kezin_refresh_reveal'),
-        height: height,
-        child: ClipRect(
-          child: OverflowBox(
-            alignment: Alignment.bottomCenter,
-            minHeight: fullExtent,
-            maxHeight: fullExtent,
-            child: spinner,
-          ),
+        child: Align(
+          alignment: Alignment.bottomCenter,
+          heightFactor: factor,
+          child: spinner,
         ),
       ),
       child: Padding(
         padding: EdgeInsets.only(top: displacement),
-        child: Align(
-          alignment: Alignment.topCenter,
-          child: RefreshProgressIndicator(
-            semanticsLabel: MaterialLocalizations.of(
-              context,
-            ).refreshIndicatorSemanticLabel,
-            value: spinning ? null : 0.75,
-            valueColor: AlwaysStoppedAnimation(scheme.primary),
-            backgroundColor: scheme.surfaceContainerHigh,
-          ),
+        child: RefreshProgressIndicator(
+          semanticsLabel: MaterialLocalizations.of(
+            context,
+          ).refreshIndicatorSemanticLabel,
+          value: spinning ? null : 0.75,
+          valueColor: AlwaysStoppedAnimation(scheme.primary),
+          backgroundColor: scheme.surfaceContainerHigh,
         ),
       ),
     );
