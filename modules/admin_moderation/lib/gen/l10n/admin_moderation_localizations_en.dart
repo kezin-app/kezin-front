@@ -2190,4 +2190,220 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
 
   @override
   String get ageReviewDecidedAllowed => 'Registration allowed.';
+
+  @override
+  String get queueRegisterCase => 'Register a case';
+
+  @override
+  String get registerCaseTitle => 'Register a case';
+
+  @override
+  String get registerCaseDescription =>
+      'Enter a complaint a guest sent by e-mail, or something you found yourself. The case enters the queue with its legal deadline.';
+
+  @override
+  String get registerCaseSubmit => 'Register';
+
+  @override
+  String get registerCaseConfirm => 'Confirm';
+
+  @override
+  String get registerCaseKindGroup => 'Kind of case';
+
+  @override
+  String get registerCaseKindGuest => 'E-mail complaint from a guest';
+
+  @override
+  String get registerCaseKindGuestHint =>
+      'The 20-day deadline counts from the time the e-mail arrived.';
+
+  @override
+  String get registerCaseKindStaff => 'Found by staff';
+
+  @override
+  String get registerCaseKindStaffHint =>
+      'For example a suspected minor. No reply goes to a reporter.';
+
+  @override
+  String get registerCaseStaffNote =>
+      'The case is received now and has no reporter, so no reply is sent.';
+
+  @override
+  String get registerCaseEmailLabel => 'Guest\'s e-mail address';
+
+  @override
+  String get registerCaseEmailHelper => 'The address the complaint came from.';
+
+  @override
+  String get registerCaseErrorEmail => 'Enter a valid e-mail address.';
+
+  @override
+  String get registerCaseReceivedDateLabel => 'Date received';
+
+  @override
+  String get registerCaseReceivedTimeLabel => 'Time received';
+
+  @override
+  String get registerCaseReceivedHelper =>
+      'When the e-mail arrived. Not in the future.';
+
+  @override
+  String get registerCaseErrorReceivedAt =>
+      'The time received cannot be in the future.';
+
+  @override
+  String get registerCaseTargetTypeLabel => 'Target';
+
+  @override
+  String get registerCaseTargetIdLabel => 'Target ID';
+
+  @override
+  String get registerCaseTargetIdHelper =>
+      'The identifier of the event, profile, photo, message or invitation.';
+
+  @override
+  String get registerCaseErrorTargetId =>
+      'Enter the ID of the target (a UUID).';
+
+  @override
+  String get registerCaseErrorTargetNotFound => 'This target was not found.';
+
+  @override
+  String get registerCaseCategoryLabel => 'Category';
+
+  @override
+  String get registerCaseCategoryPlaceholder => 'Choose a category';
+
+  @override
+  String get registerCaseCategoryHelper =>
+      'One of the report categories R1 to R17.';
+
+  @override
+  String get registerCaseErrorCategory => 'Choose a category.';
+
+  @override
+  String get registerCaseErrorCategoryNotAllowed =>
+      'This category cannot be used for this case.';
+
+  @override
+  String get registerCaseDescriptionLabel => 'Description';
+
+  @override
+  String get registerCaseDescriptionHelper =>
+      'What the guest wrote or what you found.';
+
+  @override
+  String registerCaseErrorDescription(int min, int max) {
+    return 'Write $min to $max characters.';
+  }
+
+  @override
+  String get registerCaseErrorTitle => 'The case was not registered';
+
+  @override
+  String get registerCaseError => 'Try again in a moment.';
+
+  @override
+  String get registerCaseErrorForbidden => 'Your role cannot register cases.';
+
+  @override
+  String get registerCaseErrorInvalid =>
+      'Review the e-mail address, the time received and the description.';
+
+  @override
+  String registerCaseRegistered(String number, String due) {
+    return 'Case $number registered. Legal deadline: $due.';
+  }
+
+  @override
+  String get casePoliceSection => 'Police report';
+
+  @override
+  String get casePoliceLabel => 'Police reports of this case';
+
+  @override
+  String get casePoliceNone => 'No police report is recorded for this case.';
+
+  @override
+  String get casePoliceImmutable => 'Records cannot be edited or deleted.';
+
+  @override
+  String get casePoliceRecordButton => 'Record police report';
+
+  @override
+  String casePoliceEntry(String reference) {
+    return 'Report $reference';
+  }
+
+  @override
+  String casePoliceReportedAt(String time) {
+    return 'Reported to the police $time';
+  }
+
+  @override
+  String casePoliceNote(String note) {
+    return 'Note: $note';
+  }
+
+  @override
+  String get casePoliceDialogTitle => 'Record a police report';
+
+  @override
+  String get casePoliceDialogDescription =>
+      'For a reliably known crime listed in Criminal Code art. 434: a prepared or committed grave crime against a minor\'s sexual inviolability, an especially grave crime or a prepared terrorist act. The report is made outside Kezin without delay; record its reference and time here. The record cannot be edited or deleted.';
+
+  @override
+  String get casePoliceRefLabel => 'Report reference';
+
+  @override
+  String get casePoliceRefHelper =>
+      'The number or reference the police gave. Up to 200 characters.';
+
+  @override
+  String get casePoliceErrorRef => 'Enter the reference, up to 200 characters.';
+
+  @override
+  String get casePoliceDateLabel => 'Date reported';
+
+  @override
+  String get casePoliceTimeLabel => 'Time reported';
+
+  @override
+  String get casePoliceConfirm => 'Confirm';
+
+  @override
+  String get casePoliceErrorReportedAt =>
+      'The time reported cannot be in the future.';
+
+  @override
+  String get casePoliceNoteLabel => 'Note (optional)';
+
+  @override
+  String get casePoliceNoteHelper => 'Up to 1000 characters.';
+
+  @override
+  String get casePoliceErrorNote => 'The note is longer than 1000 characters.';
+
+  @override
+  String get casePoliceSubmit => 'Record report';
+
+  @override
+  String get casePoliceErrorTitle => 'The report was not recorded';
+
+  @override
+  String get casePoliceError => 'Try again in a moment.';
+
+  @override
+  String get casePoliceErrorForbidden =>
+      'Your role cannot record police reports.';
+
+  @override
+  String get casePoliceErrorNotFound => 'This case was not found.';
+
+  @override
+  String get casePoliceErrorInvalid =>
+      'Review the reference, the time reported and the note.';
+
+  @override
+  String get casePoliceRecorded => 'Police report recorded.';
 }

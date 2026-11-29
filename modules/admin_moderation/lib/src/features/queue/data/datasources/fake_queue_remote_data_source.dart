@@ -5,6 +5,7 @@ import 'package:admin_moderation/src/common/data/fakes/fake_case_assignments.dar
 import 'package:admin_moderation/src/common/data/fakes/fake_case_replies.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_case_triage.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_event_reviews.dart';
+import 'package:admin_moderation/src/common/data/fakes/fake_registered_cases.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_report_seed.dart';
 import 'package:admin_moderation/src/features/queue/data/datasources/queue_remote_data_source.dart';
 import 'package:admin_moderation/src/features/queue/data/models/queue_remote_request.dart';
@@ -31,6 +32,7 @@ class FakeQueueRemoteDataSource implements QueueRemoteDataSource {
     FakeCaseReplies replies,
     FakeEventReviews eventReviews,
     FakeAppeals appeals,
+    FakeRegisteredCases registered,
   ) : this.withClock(
         DateTime.now,
         delay: const Duration(milliseconds: 300),
@@ -39,6 +41,7 @@ class FakeQueueRemoteDataSource implements QueueRemoteDataSource {
         replies: replies,
         eventReviews: eventReviews,
         appeals: appeals,
+        registered: registered,
       );
 
   @visibleForTesting
@@ -50,11 +53,13 @@ class FakeQueueRemoteDataSource implements QueueRemoteDataSource {
     FakeCaseReplies? replies,
     FakeEventReviews? eventReviews,
     FakeAppeals? appeals,
+    FakeRegisteredCases? registered,
   }) : _assignments = assignments ?? FakeCaseAssignments(),
        _triage = triage ?? FakeCaseTriage(),
        _replies = replies ?? FakeCaseReplies(),
        _eventReviews = eventReviews ?? FakeEventReviews(),
-       _appeals = appeals ?? FakeAppeals();
+       _appeals = appeals ?? FakeAppeals(),
+       _registered = registered ?? FakeRegisteredCases();
 
   final DateTime Function() _now;
   final Duration delay;
@@ -63,6 +68,7 @@ class FakeQueueRemoteDataSource implements QueueRemoteDataSource {
   final FakeCaseReplies _replies;
   final FakeEventReviews _eventReviews;
   final FakeAppeals _appeals;
+  final FakeRegisteredCases _registered;
 
   static const _path = '/v1/admin/reports/queue';
   @override
@@ -82,7 +88,10 @@ class FakeQueueRemoteDataSource implements QueueRemoteDataSource {
     final now = _now().toUtc();
     final items =
         [
-            for (final item in FakeReportSeed.seed(now))
+            for (final item in [
+              ...FakeReportSeed.seed(now),
+              for (final registered in _registered.all) registered.item,
+            ])
               if (!_answered(item)) _changed(item),
           ].where((item) => _matches(item, request)).toList()
           ..sort((a, b) => _compare(a, b, request));

@@ -45,7 +45,34 @@ void main() {
         page: 1,
       ),
     ).called(1);
-    verifyNever(() => session.currentStaff);
+    // Without a signed-in role nothing may be registered.
+    expect(
+      result.getOrElse(() => throw StateError('no page')).canRegister,
+      isFalse,
+    );
+  });
+
+  test('every role but Support may register a case', () async {
+    for (final role in AdminStaffRole.values) {
+      when(() => session.currentStaff).thenReturn(
+        AdminCurrentStaff(
+          userId: 'staff-1',
+          email: 'm@kezin.test',
+          displayName: 'M',
+          role: role,
+        ),
+      );
+
+      final result = await useCase(
+        const GetQueueParams(filter: QueueFilter.none),
+      );
+
+      expect(
+        result.getOrElse(() => throw StateError('no page')).canRegister,
+        role != AdminStaffRole.support,
+        reason: role.name,
+      );
+    }
   });
 
   test('assigned to me sends the signed-in staff id', () async {

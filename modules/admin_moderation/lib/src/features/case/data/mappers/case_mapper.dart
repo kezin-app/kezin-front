@@ -12,6 +12,7 @@ import 'package:admin_moderation/src/features/case/domain/entities/case_enums.da
 import 'package:admin_moderation/src/features/case/domain/entities/case_list_item.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_person.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_target.dart';
+import 'package:admin_moderation/src/features/case/domain/entities/police_report.dart';
 
 extension CasePageMapper on api.AdminReportCasePageResponse {
   CaseListPage toEntity() => CaseListPage(
@@ -92,12 +93,25 @@ extension CaseDetailMapper on api.AdminReportCaseResponse {
           ),
       ],
       actions: [for (final action in actions) action.toEntity()],
+      policeReports: [for (final report in policeReports) report.toEntity()],
       reporterHistory: reporterHistory?.toEntity(),
       targetOwnerHistory: targetOwnerHistory?.toEntity(),
       appealSubject: appealSubject?.toEntity(),
       appealOutcome: appealOutcome?.toEntity(),
     );
   }
+}
+
+extension CasePoliceReportMapper on api.AdminReportPoliceReport {
+  PoliceReport toEntity() => PoliceReport(
+    id: policeReportId,
+    caseId: caseId,
+    reference: policeReportRef,
+    reportedAt: reportedAt,
+    note: note,
+    recordedBy: recordedBy.toEntity(),
+    recordedAt: recordedAt,
+  );
 }
 
 extension CaseStaffRefMapper on api.AdminReportStaffRef {

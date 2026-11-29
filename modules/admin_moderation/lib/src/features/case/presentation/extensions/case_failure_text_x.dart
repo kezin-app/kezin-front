@@ -163,4 +163,15 @@ extension CaseFailureTextX on Failure {
       _ => l10n.caseAgeCheckError,
     };
   }
+
+  /// The message of a failed police report record.
+  String policeReportMessage(AdminModerationLocalizations l10n) {
+    if (isForbidden) return l10n.casePoliceErrorForbidden;
+    if (this is NoConnectionFailure) return l10n.caseOfflineTitle;
+    return switch (caseErrorCode) {
+      'REPORT_CASE_NOT_FOUND' => l10n.casePoliceErrorNotFound,
+      'VALIDATION_ERROR' => l10n.casePoliceErrorInvalid,
+      _ => l10n.casePoliceError,
+    };
+  }
 }

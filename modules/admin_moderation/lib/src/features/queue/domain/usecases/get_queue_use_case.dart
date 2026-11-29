@@ -73,6 +73,8 @@ class GetQueueUseCase extends UseCase<QueuePage, GetQueueParams> {
         ),
       ),
     );
-    return result;
+    final role = _session.currentStaff?.role;
+    final canRegister = role != null && role != AdminStaffRole.support;
+    return result.map((page) => page.withCanRegister(canRegister: canRegister));
   }
 }

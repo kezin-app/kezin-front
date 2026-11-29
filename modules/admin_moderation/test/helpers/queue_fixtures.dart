@@ -56,9 +56,11 @@ QueuePage queuePage(
   int page = 1,
   int totalPages = 1,
   int? totalItems,
+  bool canRegister = false,
 }) => QueuePage(
   items: items,
   page: page,
   totalPages: totalPages,
   totalItems: totalItems ?? items.length,
+  canRegister: canRegister,
 );

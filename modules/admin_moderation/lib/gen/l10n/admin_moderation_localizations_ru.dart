@@ -2225,4 +2225,219 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
 
   @override
   String get ageReviewDecidedAllowed => 'Регистрация разрешена.';
+
+  @override
+  String get queueRegisterCase => 'Зарегистрировать обращение';
+
+  @override
+  String get registerCaseTitle => 'Регистрация обращения';
+
+  @override
+  String get registerCaseDescription =>
+      'Введите жалобу гостя, пришедшую по e-mail, или то, что вы нашли сами. Обращение попадёт в очередь с законным сроком.';
+
+  @override
+  String get registerCaseSubmit => 'Зарегистрировать';
+
+  @override
+  String get registerCaseConfirm => 'Подтвердить';
+
+  @override
+  String get registerCaseKindGroup => 'Вид обращения';
+
+  @override
+  String get registerCaseKindGuest => 'Жалоба гостя по e-mail';
+
+  @override
+  String get registerCaseKindGuestHint =>
+      'Срок в 20 дней считается со времени получения письма.';
+
+  @override
+  String get registerCaseKindStaff => 'Обнаружено сотрудником';
+
+  @override
+  String get registerCaseKindStaffHint =>
+      'Например, подозрение на несовершеннолетнего. Заявителю ответ не отправляется.';
+
+  @override
+  String get registerCaseStaffNote =>
+      'Обращение принято сейчас и не имеет заявителя, поэтому ответ не отправляется.';
+
+  @override
+  String get registerCaseEmailLabel => 'E-mail гостя';
+
+  @override
+  String get registerCaseEmailHelper => 'Адрес, с которого пришла жалоба.';
+
+  @override
+  String get registerCaseErrorEmail => 'Введите корректный адрес e-mail.';
+
+  @override
+  String get registerCaseReceivedDateLabel => 'Дата получения';
+
+  @override
+  String get registerCaseReceivedTimeLabel => 'Время получения';
+
+  @override
+  String get registerCaseReceivedHelper => 'Когда пришло письмо. Не в будущем.';
+
+  @override
+  String get registerCaseErrorReceivedAt =>
+      'Время получения не может быть в будущем.';
+
+  @override
+  String get registerCaseTargetTypeLabel => 'Объект';
+
+  @override
+  String get registerCaseTargetIdLabel => 'ID объекта';
+
+  @override
+  String get registerCaseTargetIdHelper =>
+      'Идентификатор события, профиля, фото, сообщения или приглашения.';
+
+  @override
+  String get registerCaseErrorTargetId => 'Введите ID объекта (UUID).';
+
+  @override
+  String get registerCaseErrorTargetNotFound => 'Такой объект не найден.';
+
+  @override
+  String get registerCaseCategoryLabel => 'Категория';
+
+  @override
+  String get registerCaseCategoryPlaceholder => 'Выберите категорию';
+
+  @override
+  String get registerCaseCategoryHelper => 'Одна из категорий жалоб R1–R17.';
+
+  @override
+  String get registerCaseErrorCategory => 'Выберите категорию.';
+
+  @override
+  String get registerCaseErrorCategoryNotAllowed =>
+      'Эта категория не подходит для обращения.';
+
+  @override
+  String get registerCaseDescriptionLabel => 'Описание';
+
+  @override
+  String get registerCaseDescriptionHelper =>
+      'Что написал гость или что вы обнаружили.';
+
+  @override
+  String registerCaseErrorDescription(int min, int max) {
+    return 'Напишите от $min до $max символов.';
+  }
+
+  @override
+  String get registerCaseErrorTitle => 'Обращение не зарегистрировано';
+
+  @override
+  String get registerCaseError => 'Повторите попытку чуть позже.';
+
+  @override
+  String get registerCaseErrorForbidden =>
+      'Ваша роль не позволяет регистрировать обращения.';
+
+  @override
+  String get registerCaseErrorInvalid =>
+      'Исправьте адрес e-mail, время получения и описание.';
+
+  @override
+  String registerCaseRegistered(String number, String due) {
+    return 'Обращение $number зарегистрировано. Законный срок: $due.';
+  }
+
+  @override
+  String get casePoliceSection => 'Заявление в полицию';
+
+  @override
+  String get casePoliceLabel => 'Заявления в полицию по обращению';
+
+  @override
+  String get casePoliceNone =>
+      'По этому обращению заявление в полицию не записано.';
+
+  @override
+  String get casePoliceImmutable => 'Записи нельзя изменить или удалить.';
+
+  @override
+  String get casePoliceRecordButton => 'Записать заявление в полицию';
+
+  @override
+  String casePoliceEntry(String reference) {
+    return 'Заявление $reference';
+  }
+
+  @override
+  String casePoliceReportedAt(String time) {
+    return 'Заявлено в полицию $time';
+  }
+
+  @override
+  String casePoliceNote(String note) {
+    return 'Примечание: $note';
+  }
+
+  @override
+  String get casePoliceDialogTitle => 'Запись заявления в полицию';
+
+  @override
+  String get casePoliceDialogDescription =>
+      'Для достоверно известного преступления по ст. 434 УК: подготовленного или совершённого тяжкого преступления против половой неприкосновенности несовершеннолетнего, особо тяжкого преступления или подготовленного теракта. Заявление подаётся вне Kezin без промедления; запишите здесь его номер и время. Запись нельзя изменить или удалить.';
+
+  @override
+  String get casePoliceRefLabel => 'Номер заявления';
+
+  @override
+  String get casePoliceRefHelper =>
+      'Номер или отметка, которые выдала полиция. До 200 символов.';
+
+  @override
+  String get casePoliceErrorRef => 'Введите номер заявления, до 200 символов.';
+
+  @override
+  String get casePoliceDateLabel => 'Дата заявления';
+
+  @override
+  String get casePoliceTimeLabel => 'Время заявления';
+
+  @override
+  String get casePoliceConfirm => 'Подтвердить';
+
+  @override
+  String get casePoliceErrorReportedAt =>
+      'Время заявления не может быть в будущем.';
+
+  @override
+  String get casePoliceNoteLabel => 'Примечание (необязательно)';
+
+  @override
+  String get casePoliceNoteHelper => 'До 1000 символов.';
+
+  @override
+  String get casePoliceErrorNote => 'Примечание длиннее 1000 символов.';
+
+  @override
+  String get casePoliceSubmit => 'Записать заявление';
+
+  @override
+  String get casePoliceErrorTitle => 'Заявление не записано';
+
+  @override
+  String get casePoliceError => 'Повторите попытку чуть позже.';
+
+  @override
+  String get casePoliceErrorForbidden =>
+      'Ваша роль не позволяет записывать заявления в полицию.';
+
+  @override
+  String get casePoliceErrorNotFound => 'Обращение не найдено.';
+
+  @override
+  String get casePoliceErrorInvalid =>
+      'Исправьте номер заявления, время и примечание.';
+
+  @override
+  String get casePoliceRecorded => 'Заявление в полицию записано.';
 }

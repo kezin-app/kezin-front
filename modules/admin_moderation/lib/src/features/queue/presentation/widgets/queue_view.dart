@@ -1,8 +1,12 @@
+import 'dart:async';
+
 import 'package:admin_moderation/src/common/presentation/extensions/admin_moderation_context_x.dart';
+import 'package:admin_moderation/src/common/presentation/extensions/report_time_formatter.dart';
 import 'package:admin_moderation/src/features/queue/domain/entities/queue_item.dart';
 import 'package:admin_moderation/src/features/queue/domain/entities/queue_item_kind.dart';
 import 'package:admin_moderation/src/features/queue/presentation/blocs/queue/queue_bloc.dart';
 import 'package:admin_moderation/src/features/queue/presentation/extensions/queue_row_mapper.dart';
+import 'package:admin_moderation/src/features/queue/presentation/widgets/case_registration_dialog.dart';
 import 'package:admin_moderation/src/features/queue/presentation/widgets/queue_filter_panel.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
@@ -121,6 +125,27 @@ class _QueueTable extends StatefulWidget {
 }
 
 class _QueueTableState extends State<_QueueTable> {
+  /// Opens the registration dialog; a registered case reloads the queue,
+  /// where it sits at its legal deadline, and its number and deadline show
+  /// in a snackbar (BRQ-13 4.3, §5).
+  Future<void> _register(BuildContext context, QueueBloc bloc) async {
+    final registered = await CaseRegistrationDialog.show(context);
+    if (registered == null || !context.mounted) return;
+    bloc.add(const QueueRefreshedEvent());
+    final l10n = context.l10n;
+    KezinSnackbar.show(
+      context,
+      message: l10n.registerCaseRegistered(
+        registered.caseNumber,
+        ReportTimeFormatter(
+          l10n: l10n,
+          now: DateTime.now(),
+        ).dateTime(registered.dueAt),
+      ),
+      tone: KezinSnackbarTone.success,
+    );
+  }
+
   List<KezinQueueRow> _rows = const [];
   Map<String, QueueItem> _byId = const {};
   List<QueueItem>? _builtFrom;
@@ -195,6 +220,12 @@ class _QueueTableState extends State<_QueueTable> {
                 ? null
                 : () => bloc.add(const QueueRefreshedEvent()),
           ),
+          if (state.canRegister)
+            KezinButton(
+              label: l10n.queueRegisterCase,
+              type: KezinButtonType.text,
+              onPressed: () => unawaited(_register(context, bloc)),
+            ),
           if (context.canOpenAdminRoute(const AdminAgeReviewsRouteContract()))
             KezinButton(
               label: l10n.queueAgeReviews,

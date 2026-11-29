@@ -9,6 +9,7 @@ final class QueueState extends Equatable {
     this.totalPages = 1,
     this.totalItems = 0,
     this.loadedAt,
+    this.canRegister = false,
   });
 
   final StateStatus status;
@@ -26,6 +27,9 @@ final class QueueState extends Equatable {
   /// When [items] arrived: the clock the relative deadline texts count from.
   final DateTime? loadedAt;
 
+  /// Whether the signed-in role may register a case by hand.
+  final bool canRegister;
+
   /// The failure of the last load, if it failed.
   Failure? get failure => switch (status) {
     ErrorStateStatus(:final failure) => failure,
@@ -40,6 +44,7 @@ final class QueueState extends Equatable {
     int? totalPages,
     int? totalItems,
     DateTime? loadedAt,
+    bool? canRegister,
   }) => QueueState(
     status: status ?? this.status,
     items: items ?? this.items,
@@ -48,6 +53,7 @@ final class QueueState extends Equatable {
     totalPages: totalPages ?? this.totalPages,
     totalItems: totalItems ?? this.totalItems,
     loadedAt: loadedAt ?? this.loadedAt,
+    canRegister: canRegister ?? this.canRegister,
   );
 
   @override
@@ -59,5 +65,6 @@ final class QueueState extends Equatable {
     totalPages,
     totalItems,
     loadedAt,
+    canRegister,
   ];
 }

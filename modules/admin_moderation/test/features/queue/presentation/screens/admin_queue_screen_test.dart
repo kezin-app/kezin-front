@@ -96,6 +96,22 @@ void main() {
     ).called(1);
   });
 
+  testWidgets('a role that may register a case sees the button', (
+    tester,
+  ) async {
+    answer(Right(queuePage([queueItem('1')], canRegister: true)));
+    await pump(tester);
+
+    expect(find.text('Register a case'), findsOneWidget);
+  });
+
+  testWidgets('Support gets no button to register a case', (tester) async {
+    answer(Right(queuePage([queueItem('1')])));
+    await pump(tester);
+
+    expect(find.text('Register a case'), findsNothing);
+  });
+
   testWidgets('marks the overdue row and the 80 % item in words', (
     tester,
   ) async {

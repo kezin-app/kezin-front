@@ -2194,4 +2194,220 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
 
   @override
   String get ageReviewDecidedAllowed => 'Тіркелуге рұқсат етілді.';
+
+  @override
+  String get queueRegisterCase => 'Өтінішті тіркеу';
+
+  @override
+  String get registerCaseTitle => 'Өтінішті тіркеу';
+
+  @override
+  String get registerCaseDescription =>
+      'Қонақтың e-mail арқылы келген шағымын немесе өзіңіз тапқан жайтты енгізіңіз. Өтініш заңды мерзімімен кезекке түседі.';
+
+  @override
+  String get registerCaseSubmit => 'Тіркеу';
+
+  @override
+  String get registerCaseConfirm => 'Растау';
+
+  @override
+  String get registerCaseKindGroup => 'Өтініш түрі';
+
+  @override
+  String get registerCaseKindGuest => 'Қонақтың e-mail шағымы';
+
+  @override
+  String get registerCaseKindGuestHint =>
+      '20 күндік мерзім хат келген уақыттан бастап есептеледі.';
+
+  @override
+  String get registerCaseKindStaff => 'Қызметкер анықтаған';
+
+  @override
+  String get registerCaseKindStaffHint =>
+      'Мысалы, кәмелетке толмаған деп күдік. Өтініш берушіге жауап жіберілмейді.';
+
+  @override
+  String get registerCaseStaffNote =>
+      'Өтініш қазір қабылданады, өтініш берушісі жоқ, сондықтан жауап жіберілмейді.';
+
+  @override
+  String get registerCaseEmailLabel => 'Қонақтың e-mail мекенжайы';
+
+  @override
+  String get registerCaseEmailHelper => 'Шағым келген мекенжай.';
+
+  @override
+  String get registerCaseErrorEmail => 'Дұрыс e-mail мекенжайын енгізіңіз.';
+
+  @override
+  String get registerCaseReceivedDateLabel => 'Алынған күні';
+
+  @override
+  String get registerCaseReceivedTimeLabel => 'Алынған уақыты';
+
+  @override
+  String get registerCaseReceivedHelper =>
+      'Хат қашан келді. Болашақта болмауы керек.';
+
+  @override
+  String get registerCaseErrorReceivedAt =>
+      'Алынған уақыт болашақта болмауы керек.';
+
+  @override
+  String get registerCaseTargetTypeLabel => 'Нысан';
+
+  @override
+  String get registerCaseTargetIdLabel => 'Нысан ID';
+
+  @override
+  String get registerCaseTargetIdHelper =>
+      'Іс-шара, профиль, фото, хабарлама немесе шақыру идентификаторы.';
+
+  @override
+  String get registerCaseErrorTargetId => 'Нысан ID енгізіңіз (UUID).';
+
+  @override
+  String get registerCaseErrorTargetNotFound => 'Мұндай нысан табылмады.';
+
+  @override
+  String get registerCaseCategoryLabel => 'Санат';
+
+  @override
+  String get registerCaseCategoryPlaceholder => 'Санатты таңдаңыз';
+
+  @override
+  String get registerCaseCategoryHelper => 'R1–R17 шағым санаттарының бірі.';
+
+  @override
+  String get registerCaseErrorCategory => 'Санатты таңдаңыз.';
+
+  @override
+  String get registerCaseErrorCategoryNotAllowed =>
+      'Бұл санат осы өтінішке жарамайды.';
+
+  @override
+  String get registerCaseDescriptionLabel => 'Сипаттама';
+
+  @override
+  String get registerCaseDescriptionHelper =>
+      'Қонақ не жазды немесе сіз не таптыңыз.';
+
+  @override
+  String registerCaseErrorDescription(int min, int max) {
+    return '$min–$max таңба жазыңыз.';
+  }
+
+  @override
+  String get registerCaseErrorTitle => 'Өтініш тіркелмеді';
+
+  @override
+  String get registerCaseError => 'Сәлден кейін қайталап көріңіз.';
+
+  @override
+  String get registerCaseErrorForbidden =>
+      'Рөліңіз өтініш тіркеуге рұқсат бермейді.';
+
+  @override
+  String get registerCaseErrorInvalid =>
+      'E-mail мекенжайын, алынған уақытты және сипаттаманы түзетіңіз.';
+
+  @override
+  String registerCaseRegistered(String number, String due) {
+    return '$number өтініші тіркелді. Заңды мерзімі: $due.';
+  }
+
+  @override
+  String get casePoliceSection => 'Полицияға арыз';
+
+  @override
+  String get casePoliceLabel => 'Өтініш бойынша полицияға арыздар';
+
+  @override
+  String get casePoliceNone => 'Бұл өтініш бойынша полицияға арыз жазылмаған.';
+
+  @override
+  String get casePoliceImmutable =>
+      'Жазбаларды өзгертуге немесе жоюға болмайды.';
+
+  @override
+  String get casePoliceRecordButton => 'Полицияға арызды жазу';
+
+  @override
+  String casePoliceEntry(String reference) {
+    return 'Арыз $reference';
+  }
+
+  @override
+  String casePoliceReportedAt(String time) {
+    return 'Полицияға хабарланған уақыты $time';
+  }
+
+  @override
+  String casePoliceNote(String note) {
+    return 'Ескертпе: $note';
+  }
+
+  @override
+  String get casePoliceDialogTitle => 'Полицияға арызды жазу';
+
+  @override
+  String get casePoliceDialogDescription =>
+      'Қылмыстық кодекстің 434-бабындағы анық белгілі қылмыс үшін: кәмелетке толмағанның жыныстық қол сұғылмаушылығына қарсы дайындалған не жасалған ауыр қылмыс, аса ауыр қылмыс немесе дайындалған лаңкестік әрекет. Арыз Kezin-нен тыс кідіріссіз беріледі; оның нөмірі мен уақытын осында жазыңыз. Жазбаны өзгертуге немесе жоюға болмайды.';
+
+  @override
+  String get casePoliceRefLabel => 'Арыз нөмірі';
+
+  @override
+  String get casePoliceRefHelper =>
+      'Полиция берген нөмір немесе белгі. 200 таңбаға дейін.';
+
+  @override
+  String get casePoliceErrorRef => 'Арыз нөмірін енгізіңіз, 200 таңбаға дейін.';
+
+  @override
+  String get casePoliceDateLabel => 'Арыз берілген күн';
+
+  @override
+  String get casePoliceTimeLabel => 'Арыз берілген уақыт';
+
+  @override
+  String get casePoliceConfirm => 'Растау';
+
+  @override
+  String get casePoliceErrorReportedAt =>
+      'Арыз берілген уақыт болашақта болмауы керек.';
+
+  @override
+  String get casePoliceNoteLabel => 'Ескертпе (міндетті емес)';
+
+  @override
+  String get casePoliceNoteHelper => '1000 таңбаға дейін.';
+
+  @override
+  String get casePoliceErrorNote => 'Ескертпе 1000 таңбадан ұзын.';
+
+  @override
+  String get casePoliceSubmit => 'Арызды жазу';
+
+  @override
+  String get casePoliceErrorTitle => 'Арыз жазылмады';
+
+  @override
+  String get casePoliceError => 'Сәлден кейін қайталап көріңіз.';
+
+  @override
+  String get casePoliceErrorForbidden =>
+      'Рөліңіз полицияға арызды жазуға рұқсат бермейді.';
+
+  @override
+  String get casePoliceErrorNotFound => 'Өтініш табылмады.';
+
+  @override
+  String get casePoliceErrorInvalid =>
+      'Арыз нөмірін, уақытын және ескертпені түзетіңіз.';
+
+  @override
+  String get casePoliceRecorded => 'Полицияға арыз жазылды.';
 }
