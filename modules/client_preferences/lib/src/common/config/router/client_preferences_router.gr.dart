@@ -11,6 +11,22 @@
 part of 'client_preferences_router.dart';
 
 /// generated route for
+/// [SettingsScreen]
+class SettingsRoute extends PageRouteInfo<void> {
+  const SettingsRoute({List<PageRouteInfo>? children})
+    : super(SettingsRoute.name, initialChildren: children);
+
+  static const String name = 'SettingsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return WrappedRoute(child: const SettingsScreen());
+    },
+  );
+}
+
+/// generated route for
 /// [UserPreferencesAppearanceScreen]
 class UserPreferencesAppearanceRoute extends PageRouteInfo<void> {
   const UserPreferencesAppearanceRoute({List<PageRouteInfo>? children})

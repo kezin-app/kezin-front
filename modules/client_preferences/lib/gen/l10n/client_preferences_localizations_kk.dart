@@ -55,4 +55,50 @@ class ClientPreferencesLocalizationsKk extends ClientPreferencesLocalizations {
 
   @override
   String get languageKazakhNative => 'Қазақ';
+
+  @override
+  String get languageSystemDefault => 'Жүйедегідей';
+
+  @override
+  String get settingsTitle => 'Баптаулар';
+
+  @override
+  String get settingsFeedTitle => 'Жекелендірілмеген лента';
+
+  @override
+  String get settingsFeedDescription =>
+      'Іс-шараларды қызығушылықтарыңызды ескермей көрсету.';
+
+  @override
+  String get settingsConsentsTitle => 'Келісімдеріңіз';
+
+  @override
+  String get settingsConsentLocationLabel => 'Нақты геолокация';
+
+  @override
+  String get settingsConsentLocationDescription =>
+      'Жақын маңдағы іс-шараларды көрсету үшін нақты геолокациямды пайдалану.';
+
+  @override
+  String get settingsConsentMarketingLabel => 'Жарнамалық хабарламалар';
+
+  @override
+  String settingsConsentMarketingDescription(int count) {
+    return 'Kezin ұсыныстары мен жаңалықтары, аптасына $count реттен жиі емес.';
+  }
+
+  @override
+  String get settingsLoadingTitle => 'Баптаулар жүктелуде';
+
+  @override
+  String get settingsOfflineTitle => 'Байланыс жоқ';
+
+  @override
+  String get settingsErrorTitle => 'Баптауларды жүктеу мүмкін болмады';
+
+  @override
+  String get settingsRetry => 'Қайталау';
+
+  @override
+  String get settingsLoadingDescription => 'Бір сәт.';
 }

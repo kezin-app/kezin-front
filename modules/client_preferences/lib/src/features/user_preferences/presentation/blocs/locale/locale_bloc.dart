@@ -20,6 +20,7 @@ class LocaleBloc extends Bloc<LocaleEvent, LocaleState> {
     : super(const LocaleState()) {
     on<LocaleStarted>(_onStarted);
     on<LocaleChanged>(_onLocaleChanged);
+    on<LocaleSystemSelected>(_onSystemSelected);
   }
   final GetUserLanguageUseCase _getUserLanguageUseCase;
   final SetUserLanguageUseCase _setUserLanguageUseCase;
@@ -38,36 +39,37 @@ class LocaleBloc extends Bloc<LocaleEvent, LocaleState> {
 
     final result = await _getUserLanguageUseCase(const NoParams());
 
-    await result.fold(
+    result.fold(
       (Failure failure) {
         emit(state.copyWith(status: StateStatus.error(failure)));
       },
-      (language) async {
-        if (language != null) {
-          emit(
-            state.copyWith(
-              languageCode: language.languageCode,
-              status: const StateStatus.success(),
-            ),
-          );
-        } else {
-          final deviceLanguage =
-              UserLanguage.fromLanguageCode(event.deviceLanguageCode) ??
-              UserLanguage.en;
-          await _setUserLanguageUseCase(
-            SetUserLanguageUseCaseParams(language: deviceLanguage),
-          );
-          if (emit.isDone) {
-            return;
-          }
-          emit(
-            state.copyWith(
-              languageCode: deviceLanguage.languageCode,
-              status: const StateStatus.success(),
-            ),
-          );
-        }
+      (language) {
+        // Nothing stored is "system default" (BRQ-02 R11): the app follows
+        // the device language, Russian when it is not supported.
+        emit(
+          state.copyWith(
+            languageCode: language?.languageCode,
+            status: const StateStatus.success(),
+          ),
+        );
       },
+    );
+  }
+
+  Future<void> _onSystemSelected(
+    LocaleSystemSelected event,
+    Emitter<LocaleState> emit,
+  ) async {
+    emit(
+      state.copyWith(languageCode: null, status: const StateStatus.loading()),
+    );
+    final result = await _setUserLanguageUseCase(
+      const SetUserLanguageUseCaseParams(language: null),
+    );
+    result.fold(
+      (Failure failure) =>
+          emit(state.copyWith(status: StateStatus.error(failure))),
+      (_) => emit(state.copyWith(status: const StateStatus.success())),
     );
   }
 

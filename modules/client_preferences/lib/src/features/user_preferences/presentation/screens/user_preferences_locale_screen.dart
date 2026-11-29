@@ -42,6 +42,21 @@ class UserPreferencesLocaleScreen extends StatelessWidget
                     groups: [
                       KezinListGroup(
                         children: [
+                          KezinSettingsRow(
+                            title: context.l10n.languageSystemDefault,
+                            accessory: KezinSettingsAccessory.check,
+                            selected: selectedLanguageCode == null,
+                            loading:
+                                state.status.isLoading &&
+                                selectedLanguageCode == null,
+                            onTap:
+                                selectedLanguageCode == null ||
+                                    state.status.isLoading
+                                ? null
+                                : () => context.read<LocaleBloc>().add(
+                                    const LocaleEvent.systemSelected(),
+                                  ),
+                          ),
                           for (final (code, title, description) in [
                             (
                               ClientPreferencesConstants.kazakh.languageCode,

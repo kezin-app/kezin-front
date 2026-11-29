@@ -1,0 +1,174 @@
+import 'package:client_preferences/src/common/presentation/extensions/client_preferences_context_x.dart';
+import 'package:client_preferences/src/features/user_preferences/domain/entities/consent_kind.dart';
+import 'package:client_preferences/src/features/user_preferences/presentation/blocs/settings/settings_bloc.dart';
+import 'package:core/core.dart';
+import 'package:design_system/design_system.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/shared.dart';
+
+/// The body of the Settings screen: navigation rows, the feed switch and the
+/// consent checkboxes, with loading, offline and error states with Retry.
+class SettingsContent extends StatelessWidget {
+  const SettingsContent({
+    required this.languageName,
+    required this.onLanguageTap,
+    required this.onAppearanceTap,
+    required this.onNotificationsTap,
+    super.key,
+  });
+
+  final String languageName;
+  final VoidCallback onLanguageTap;
+  final VoidCallback onAppearanceTap;
+  final VoidCallback onNotificationsTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final text = context.kezinText;
+    final scheme = context.kezinColors;
+    return BlocBuilder<SettingsBloc, SettingsState>(
+      builder: (context, state) {
+        final bloc = context.read<SettingsBloc>();
+        final data = state.data;
+        return ListView(
+          padding: const EdgeInsets.only(bottom: KezinSpacing.spacing32),
+          children: [
+            KezinListView(
+              groups: [
+                KezinListGroup(
+                  rounded: true,
+                  children: [
+                    KezinSettingsRow(
+                      title: l10n.languageTitle,
+                      value: languageName,
+                      onTap: onLanguageTap,
+                    ),
+                    KezinSettingsRow(
+                      title: l10n.appearanceTitle,
+                      onTap: onAppearanceTap,
+                    ),
+                    KezinSettingsRow(
+                      title: l10n.notificationsTitle,
+                      onTap: onNotificationsTap,
+                    ),
+                  ],
+                ),
+                if (data != null)
+                  KezinListGroup(
+                    rounded: true,
+                    children: [
+                      KezinSettingsRow(
+                        title: l10n.settingsFeedTitle,
+                        description: l10n.settingsFeedDescription,
+                        accessory: KezinSettingsAccessory.toggle,
+                        selected: !data.feedPersonalized,
+                        loading: state.saving.contains(SettingsChange.feed),
+                        onSwitchChanged: (off) => bloc.add(
+                          SettingsEvent.feedChanged(personalized: !off),
+                        ),
+                      ),
+                    ],
+                  ),
+              ],
+            ),
+            if (data == null)
+              SizedBox(
+                height: 360,
+                child: _LoadState(
+                  failure: switch (state.loadStatus) {
+                    ErrorStateStatus(:final failure) => failure,
+                    _ => null,
+                  },
+                  onRetry: () => bloc.add(const SettingsEvent.started()),
+                ),
+              )
+            else
+              Padding(
+                padding: const EdgeInsets.all(KezinSpacing.spacing16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: KezinSpacing.spacing12,
+                  children: [
+                    Text(
+                      l10n.settingsConsentsTitle,
+                      style: text.titleMedium?.copyWith(
+                        color: scheme.onSurface,
+                      ),
+                    ),
+                    KezinCheckbox(
+                      selection: data.location.granted
+                          ? KezinCheckboxSelection.checked
+                          : KezinCheckboxSelection.unchecked,
+                      label: l10n.settingsConsentLocationLabel,
+                      description: l10n.settingsConsentLocationDescription,
+                      availability:
+                          state.saving.contains(SettingsChange.location)
+                          ? KezinFieldAvailability.disabled
+                          : KezinFieldAvailability.enabled,
+                      onChanged: (granted) => bloc.add(
+                        SettingsEvent.consentChanged(
+                          kind: ConsentKind.location,
+                          granted: granted,
+                        ),
+                      ),
+                    ),
+                    KezinCheckbox(
+                      selection: data.marketing.granted
+                          ? KezinCheckboxSelection.checked
+                          : KezinCheckboxSelection.unchecked,
+                      label: l10n.settingsConsentMarketingLabel,
+                      description: l10n.settingsConsentMarketingDescription(
+                        data.marketingMaxPerWeek,
+                      ),
+                      availability:
+                          state.saving.contains(SettingsChange.marketing)
+                          ? KezinFieldAvailability.disabled
+                          : KezinFieldAvailability.enabled,
+                      onChanged: (granted) => bloc.add(
+                        SettingsEvent.consentChanged(
+                          kind: ConsentKind.marketing,
+                          granted: granted,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _LoadState extends StatelessWidget {
+  const _LoadState({required this.onRetry, this.failure});
+
+  final Failure? failure;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final failure = this.failure;
+    if (failure == null) {
+      return KezinAnswerPage(
+        status: KezinAnswerPageStatus.loading,
+        title: l10n.settingsLoadingTitle,
+        description: l10n.settingsLoadingDescription,
+      );
+    }
+    final offline = failure is NoConnectionFailure;
+    return KezinAnswerPage(
+      status: offline
+          ? KezinAnswerPageStatus.offline
+          : KezinAnswerPageStatus.error,
+      title: offline ? l10n.settingsOfflineTitle : l10n.settingsErrorTitle,
+      description: failure.messageTextOrDefault(context),
+      primaryActionLabel: l10n.settingsRetry,
+      onPrimaryAction: onRetry,
+    );
+  }
+}

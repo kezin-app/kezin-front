@@ -14,5 +14,65 @@
   "languageEnglish": "English",
   "languageEnglishNative": "English",
   "languageRussianNative": "Русский",
-  "languageKazakhNative": "Қазақ"
+  "languageKazakhNative": "Қазақ",
+  "languageSystemDefault": "System default",
+  "@languageSystemDefault": {
+    "description": "Interface language option that follows the device language; Russian when it is not supported (BRQ-02 R11)."
+  },
+  "settingsTitle": "Settings",
+  "@settingsTitle": {
+    "description": "Title of the Settings screen."
+  },
+  "settingsFeedTitle": "Non-personalized feed",
+  "@settingsFeedTitle": {
+    "description": "Switch that turns feed personalization off (BRQ-02 S4 step 2)."
+  },
+  "settingsFeedDescription": "Show events without using your interests to order them.",
+  "@settingsFeedDescription": {
+    "description": "Description of the non-personalized feed switch."
+  },
+  "settingsConsentsTitle": "Your consents",
+  "@settingsConsentsTitle": {
+    "description": "Title of the consents section."
+  },
+  "settingsConsentLocationLabel": "Precise location",
+  "@settingsConsentLocationLabel": {
+    "description": "Consent C2 checkbox label."
+  },
+  "settingsConsentLocationDescription": "Use my precise location to show events near me.",
+  "@settingsConsentLocationDescription": {
+    "description": "Consent C2 checkbox description."
+  },
+  "settingsConsentMarketingLabel": "Marketing messages",
+  "@settingsConsentMarketingLabel": {
+    "description": "Consent C5 checkbox label."
+  },
+  "settingsConsentMarketingDescription": "Offers and news from Kezin, at most {count} a week.",
+  "@settingsConsentMarketingDescription": {
+    "description": "Consent C5 checkbox description; {count} is the weekly limit (BRQ-10 R3).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "settingsLoadingTitle": "Loading settings",
+  "@settingsLoadingTitle": {
+    "description": "Title while the settings load."
+  },
+  "settingsOfflineTitle": "No connection",
+  "@settingsOfflineTitle": {
+    "description": "Title of the offline state of Settings."
+  },
+  "settingsErrorTitle": "Could not load settings",
+  "@settingsErrorTitle": {
+    "description": "Title of the error state of Settings."
+  },
+  "settingsRetry": "Try again",
+  "@settingsRetry": {
+    "description": "Retry action of the Settings load state."
+  },
+  "settingsLoadingDescription": "Just a moment.",
+  "@settingsLoadingDescription": {"description": "Description while the settings load."}
 }

@@ -185,7 +185,7 @@ void main() {
       ).called(1);
       verify(
         () => navigation.add(
-          const CoreNavigationEvent.push(UserPreferencesNotificationsRoute()),
+          const CoreNavigationEvent.push(SettingsRoute()),
         ),
       ).called(1);
     });

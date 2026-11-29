@@ -14,5 +14,19 @@
   "languageEnglish": "Английский",
   "languageEnglishNative": "English",
   "languageRussianNative": "Русский",
-  "languageKazakhNative": "Қазақ"
+  "languageKazakhNative": "Қазақ",
+  "languageSystemDefault": "Как в системе",
+  "settingsTitle": "Настройки",
+  "settingsFeedTitle": "Лента без персонализации",
+  "settingsFeedDescription": "Показывать события, не учитывая ваши интересы при сортировке.",
+  "settingsConsentsTitle": "Ваши согласия",
+  "settingsConsentLocationLabel": "Точная геолокация",
+  "settingsConsentLocationDescription": "Использовать мою точную геолокацию, чтобы показывать события рядом.",
+  "settingsConsentMarketingLabel": "Рекламные сообщения",
+  "settingsConsentMarketingDescription": "Предложения и новости Kezin, не чаще {count} в неделю.",
+  "settingsLoadingTitle": "Загружаем настройки",
+  "settingsOfflineTitle": "Нет подключения",
+  "settingsErrorTitle": "Не удалось загрузить настройки",
+  "settingsRetry": "Повторить",
+  "settingsLoadingDescription": "Минуту."
 }
