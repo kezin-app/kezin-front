@@ -88,7 +88,8 @@ class KezinProfileHeader extends StatelessWidget {
   }
 
   /// Room under the cover and avatar for the refresh spinner.
-  static const double refreshGap = KezinSpacing.spacing40;
+  static const double refreshGap =
+      KezinSpacing.spacing4 + KezinRefreshIndicator.spinnerSize;
 
   final KezinProfileView view;
 
