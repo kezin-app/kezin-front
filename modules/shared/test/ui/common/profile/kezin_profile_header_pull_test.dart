@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
-Future<void> _pump(WidgetTester tester, {bool refreshing = false}) async {
+Future<void> _pump(WidgetTester tester, ) async {
   tester.view.physicalSize = const Size(390, 800);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -25,7 +25,6 @@ Future<void> _pump(WidgetTester tester, {bool refreshing = false}) async {
               child: KezinProfileHeader(
                 view: KezinProfileView.own,
                 name: 'Айдана К.',
-                refreshing: refreshing,
               ),
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 1200)),
@@ -54,23 +53,10 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets('refreshing moves the name down by the refresh gap', (
-    tester,
-  ) async {
-    await _pump(tester);
-    final before = tester.getTopLeft(find.text('Айдана К.')).dy;
-
-    await _pump(tester, refreshing: true);
-    await tester.pumpAndSettle();
-
+  test('the cover extent follows the cover aspect', () {
     expect(
-      tester.getTopLeft(find.text('Айдана К.')).dy - before,
-      KezinProfileHeader.refreshGap,
+      KezinProfileHeader.coverExtent(390),
+      closeTo(390 / KezinSize.profileCoverAspect, 0.01),
     );
-  });
-
-  test('pinned extent is the cover with the avatar row', () {
-    // 390 / 3 = 130 cover, 88 ring minus a fifth of the cover as overlap.
-    expect(KezinProfileHeader.pinnedExtent(390), closeTo(130 + 88 - 26, 0.01));
   });
 }

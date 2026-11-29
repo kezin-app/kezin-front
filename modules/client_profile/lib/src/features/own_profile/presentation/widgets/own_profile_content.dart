@@ -17,7 +17,6 @@ class OwnProfileContent extends StatelessWidget {
     required this.profile,
     this.onSettings,
     this.onEdit,
-    this.refreshing = false,
     this.photos,
     super.key,
   });
@@ -25,10 +24,6 @@ class OwnProfileContent extends StatelessWidget {
   final OwnProfile profile;
   final VoidCallback? onSettings;
   final VoidCallback? onEdit;
-
-  /// The profile is reloading: the header leaves room for the refresh
-  /// spinner under the cover.
-  final bool refreshing;
 
   /// What the Profile tab does with the photos (Story 102.4); without it
   /// the avatar opens full screen and the cover is inert.

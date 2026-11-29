@@ -68,12 +68,11 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
         controller: _scrollController,
         child: KezinRefreshIndicator(
           onRefresh: () => OwnProfileView.refresh(context),
-          // The cover and the avatar stay put while the page is pulled, so
-          // the spinner opens under them.
-          edgeOffset: KezinProfileHeader.pinnedExtent(
+          // The cover stays put while the page is pulled; the spinner slides
+          // out of its bottom edge.
+          edgeOffset: KezinProfileHeader.coverExtent(
             MediaQuery.sizeOf(context).width,
           ),
-          displacement: KezinSpacing.spacing4,
           child: CustomScrollView(
             controller: _scrollController,
             physics: const AlwaysScrollableScrollPhysics(),

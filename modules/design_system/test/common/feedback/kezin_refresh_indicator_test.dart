@@ -35,16 +35,29 @@ void main() {
     expect(refreshed, 1);
   });
 
-  testWidgets('the spinner opens below the edge offset', (tester) async {
+  testWidgets('the spinner slides out of the edge offset from the first pull', (
+    tester,
+  ) async {
     await _pump(tester, onRefresh: () async {}, edgeOffset: 200);
 
     final gesture = await tester.startGesture(const Offset(200, 300));
-    await gesture.moveBy(const Offset(0, 200));
+    await gesture.moveBy(const Offset(0, 40));
     await tester.pump();
 
-    final spinner = find.byType(RefreshProgressIndicator);
-    expect(spinner, findsOneWidget);
-    expect(tester.getTopLeft(spinner).dy, greaterThanOrEqualTo(200));
+    final reveal = find.byKey(const ValueKey('kezin_refresh_reveal'));
+    expect(reveal, findsOneWidget);
+    expect(tester.getTopLeft(reveal).dy, 200);
+    expect(tester.getSize(reveal).height, greaterThan(0));
+    expect(
+      tester.getSize(reveal).height,
+      lessThan(tester.getSize(find.byType(RefreshProgressIndicator)).height),
+    );
+    final spinner = tester.widget<RefreshProgressIndicator>(
+      find.byType(RefreshProgressIndicator),
+    );
+    // Fully opaque from the start: no fade-in.
+    expect(spinner.valueColor?.value?.a, 1);
+
     await gesture.up();
     await tester.pumpAndSettle();
   });
