@@ -141,7 +141,9 @@ void main() {
     expect(find.text('Case group'), findsWidgets);
   });
 
-  testWidgets('an invitation file row opens its member cases', (tester) async {
+  testWidgets('an invitation file row opens the file with its reports', (
+    tester,
+  ) async {
     await openQueue(tester, StaffRole.admin);
 
     // The file is due later than the event reviews of the seed, so it is
@@ -153,7 +155,8 @@ void main() {
     await tester.tap(find.text('Invitations of Marat'));
     await _wait(tester);
 
-    expect(find.text('Invitation file'), findsOneWidget);
+    expect(find.text('Reports in this file'), findsOneWidget);
+    expect(find.text('Decide file'), findsOneWidget);
     expect(find.text('C-2026-0470'), findsOneWidget);
     expect(find.text('C-2026-0476'), findsOneWidget);
   });
