@@ -210,7 +210,6 @@ class _QueueTableState extends State<_QueueTable> {
               currentIndex: (state.page - 1).clamp(0, state.totalPages - 1),
               pageCount: state.totalPages,
               rangeLabel: l10n.queuePagination(state.page, state.totalPages),
-              loading: loading,
               onChanged: (index) => bloc.add(QueuePageChangedEvent(index + 1)),
             ),
     );

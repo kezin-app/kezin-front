@@ -1,4 +1,6 @@
 import 'package:admin_app/src/common/config/router/admin_app_navigation_paths.dart';
+import 'package:admin_app/src/common/presentation/screens/main_navigation_screen.dart';
+import 'package:admin_app/src/common/presentation/widgets/sidebar.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:admin_moderation/admin_moderation.dart';
 import 'package:flutter/widgets.dart';
@@ -49,6 +51,54 @@ void main() {
     await tester.tap(find.text('Back to the queue'));
     await _wait(tester);
 
+    expect(find.byType(KezinQueueTable), findsOneWidget);
+    expect(find.text('Case C-2026-0412'), findsNothing);
+  });
+
+  testWidgets('opening a case keeps the one shell and its sidebar', (
+    tester,
+  ) async {
+    await openQueue(tester, StaffRole.moderator);
+    expect(
+      find.byType(MainNavigationScreen, skipOffstage: false),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.text('C-2026-0412'));
+    await _wait(tester);
+
+    // A second shell under the case would be a whole new page with its own
+    // sidebar, instead of only the content area changing.
+    expect(
+      find.byType(MainNavigationScreen, skipOffstage: false),
+      findsOneWidget,
+    );
+    expect(find.byType(Sidebar, skipOffstage: false), findsOneWidget);
+  });
+
+  testWidgets('a case stays open while another section is shown', (
+    tester,
+  ) async {
+    await openQueue(tester, StaffRole.moderator);
+    await tester.tap(find.text('C-2026-0412'));
+    await _wait(tester);
+    expect(find.text('Case C-2026-0412'), findsOneWidget);
+
+    await tester.tap(find.text('Metrics'));
+    await _wait(tester);
+    expect(find.text('Metrics is coming soon'), findsOneWidget);
+    expect(find.text('Case C-2026-0412'), findsNothing);
+
+    // Back in the section, the case is still the screen on its stack, not
+    // the queue.
+    await tester.tap(find.text('Moderation'));
+    await _wait(tester);
+    expect(find.text('Case C-2026-0412'), findsOneWidget);
+    expect(find.byType(KezinQueueTable), findsNothing);
+
+    // Selecting the section already shown goes back to its first screen.
+    await tester.tap(find.text('Moderation'));
+    await _wait(tester);
     expect(find.byType(KezinQueueTable), findsOneWidget);
     expect(find.text('Case C-2026-0412'), findsNothing);
   });
