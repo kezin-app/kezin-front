@@ -19,9 +19,8 @@ void main() {
         supportedLocales: ClientAuthLocalizations.supportedLocales,
         home: Builder(
           builder: (context) {
-            message = const PhoneAlreadyVerifiedFailure(
-              source: 'test',
-            ).authMessage(context);
+            message = const PhoneAlreadyVerifiedFailure(source: 'test')
+                .authMessage(context);
             return const SizedBox.shrink();
           },
         ),

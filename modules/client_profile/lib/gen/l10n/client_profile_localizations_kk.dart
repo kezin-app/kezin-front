@@ -641,4 +641,150 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
   @override
   String get commercialSetByModerator =>
       'Профиліңіздегі «Коммерциялық» белгісін модератор қойды, сондықтан оны өшіру мүмкін емес.';
+
+  @override
+  String get myRequestsTitle => 'Менің сұраныстарым';
+
+  @override
+  String get requestsChipActive => 'Белсенді';
+
+  @override
+  String get requestsChipCompleted => 'Аяқталған';
+
+  @override
+  String get requestsEmptyActiveTitle => 'Белсенді сұраныстар жоқ';
+
+  @override
+  String get requestsEmptyCompletedTitle => 'Аяқталған сұраныстар жоқ';
+
+  @override
+  String get requestsEmptyDescription =>
+      'Мұнда шағымданулар, қатысуға өтінімдер, деректерді жүктеу және сіз берген шағымдар көрінеді.';
+
+  @override
+  String get requestsOfflineNote =>
+      'Байланыс жоқ. Соңғы жүктелген тізім көрсетілді.';
+
+  @override
+  String get requestsOfflineTitle => 'Байланыс жоқ';
+
+  @override
+  String get requestsErrorTitle => 'Сұраныстарды жүктеу мүмкін болмады';
+
+  @override
+  String get requestsLoadingTitle => 'Сұраныстар жүктелуде';
+
+  @override
+  String requestRowSubtitle(String subject, String date) {
+    return '$subject · $date';
+  }
+
+  @override
+  String get requestTypeAppeal => 'Шағымдану';
+
+  @override
+  String get requestTypeJoinRequest => 'Қатысуға өтінім';
+
+  @override
+  String get requestTypeExport => 'Деректерді жүктеу';
+
+  @override
+  String get requestTypeReport => 'Шағым';
+
+  @override
+  String get requestTypeModerationDecision => 'Модерация шешімі';
+
+  @override
+  String get requestTypeOther => 'Сұраныс';
+
+  @override
+  String get requestStatusPending => 'Ұйымдастырушыны күтуде';
+
+  @override
+  String get requestStatusApproved => 'Мақұлданды';
+
+  @override
+  String get requestStatusApprovedWaitlisted => 'Мақұлданды, күту тізімінде';
+
+  @override
+  String get requestStatusDeclined => 'Қабылданбады';
+
+  @override
+  String get requestStatusExpired => 'Мерзімі өтті';
+
+  @override
+  String get requestStatusCancelled => 'Бас тартылды';
+
+  @override
+  String get requestStatusUnderReview => 'Қарастырылуда';
+
+  @override
+  String get requestStatusUpheld => 'Шағым қанағаттандырылды';
+
+  @override
+  String get requestStatusRejected => 'Қабылданбады';
+
+  @override
+  String get requestStatusResolved => 'Шешілді';
+
+  @override
+  String get requestStatusReceived => 'Алынды';
+
+  @override
+  String get requestStatusInReview => 'Қарастырылуда';
+
+  @override
+  String get requestStatusAnswered => 'Жауап алынды';
+
+  @override
+  String get requestStatusClosed => 'Жабылды';
+
+  @override
+  String get requestStatusPreparing => 'Дайындалуда';
+
+  @override
+  String get requestStatusReady => 'Дайын';
+
+  @override
+  String get requestStatusApplied => 'Қолданылды';
+
+  @override
+  String get requestStatusAppealed => 'Шағымданылды';
+
+  @override
+  String get requestStatusLifted => 'Алынып тасталды';
+
+  @override
+  String get requestStatusOther => 'Жаңартылды';
+
+  @override
+  String get requestDetailTitle => 'Сұраныс';
+
+  @override
+  String get requestDetailTimeline => 'Күйі';
+
+  @override
+  String get requestDetailReason => 'Себебі';
+
+  @override
+  String get requestDetailReplyActionTaken => 'Шаралар қабылданды.';
+
+  @override
+  String get requestDetailReplyNoViolation => 'Бұзушылық табылмады.';
+
+  @override
+  String requestDetailDeadline(String date) {
+    return 'Жауап беру мерзімі: $date';
+  }
+
+  @override
+  String requestDetailActionUntil(String date) {
+    return '$date дейін қолжетімді';
+  }
+
+  @override
+  String get requestDetailNotFound => 'Бұл сұраныс енді жоқ.';
+
+  @override
+  String get requestDetailActionFailed => 'Болмады. Қайталап көріңіз.';
 }

@@ -51,9 +51,8 @@ void main() {
       createdAt: DateTime.utc(2026),
       isUserDataUploaded: true,
     );
-    when(() => userBloc.state).thenReturn(
-      UserState(user: user, status: const StateStatus.success()),
-    );
+    when(() => userBloc.state)
+        .thenReturn(UserState(user: user, status: const StateStatus.success()));
     when(() => userBloc.stream).thenAnswer((_) => const Stream.empty());
     resolve = _MockResolve();
     clear = _MockClear();

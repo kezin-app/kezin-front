@@ -26,9 +26,7 @@ String _runtime(String value) => value;
 /// The screen's place search.
 Widget _search({String? value}) => KezinCombobox<String>(
   label: 'Название или адрес',
-  options: [
-    if (value != null) KezinSelectOption(value: value, label: value),
-  ],
+  options: [if (value != null) KezinSelectOption(value: value, label: value)],
   value: value,
   placeholder: 'Найти место',
 );
@@ -135,9 +133,7 @@ void locationPickerCases({required bool desktop}) {
   final width = desktop ? 960.0 : 408.0;
 
   group('$kind LocationPicker', () {
-    testWidgets('search: field, results, map; Choose disabled', (
-      tester,
-    ) async {
+    testWidgets('search: field, results, map; Choose disabled', (tester) async {
       final log = <String>[];
       await pumpProduct(
         tester,
@@ -297,9 +293,7 @@ void locationPickerCases({required bool desktop}) {
       handle.dispose();
     });
 
-    testWidgets('asserts: way out, selected name, error texts', (
-      tester,
-    ) async {
+    testWidgets('asserts: way out, selected name, error texts', (tester) async {
       expect(
         () => KezinMobileLocationPicker(
           title: _title,
@@ -358,9 +352,7 @@ void locationPickerCases({required bool desktop}) {
       );
     });
 
-    testWidgets('bounded height: actions fixed at the bottom', (
-      tester,
-    ) async {
+    testWidgets('bounded height: actions fixed at the bottom', (tester) async {
       await pumpProduct(
         tester,
         SizedBox(height: 400, child: _picker(desktop: desktop)),
@@ -372,12 +364,8 @@ void locationPickerCases({required bool desktop}) {
           desktop ? KezinDesktopLocationPicker : KezinMobileLocationPicker,
         ),
       );
-      final cancel = tester.getRect(
-        find.widgetWithText(KezinButton, _cancel),
-      );
-      final choose = tester.getRect(
-        find.widgetWithText(KezinButton, _choose),
-      );
+      final cancel = tester.getRect(find.widgetWithText(KezinButton, _cancel));
+      final choose = tester.getRect(find.widgetWithText(KezinButton, _choose));
       final padding = desktop ? 24.0 : 16.0;
       expect(choose.bottom, closeTo(box.bottom - padding, 1));
       if (desktop) {
@@ -401,10 +389,7 @@ void locationPickerCases({required bool desktop}) {
         ),
       );
       final padding = desktop ? 24.0 : 16.0;
-      expect(
-        tester.getRect(_close).left,
-        closeTo(box.left + padding, 1),
-      );
+      expect(tester.getRect(_close).left, closeTo(box.left + padding, 1));
       await pumpProduct(
         tester,
         _picker(desktop: desktop, status: KezinLocationPickerStatus.selected),

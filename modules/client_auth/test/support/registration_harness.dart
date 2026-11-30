@@ -140,17 +140,14 @@ class RegistrationHarness {
         languageCode: any(named: 'languageCode'),
       ),
     ).thenAnswer((_) async => Right(currentDocuments));
-    when(
-      () => catalogs.cities(languageCode: any(named: 'languageCode')),
-    ).thenAnswer((_) async => const Right([almaty]));
-    when(
-      () => catalogs.categories(languageCode: any(named: 'languageCode')),
-    ).thenAnswer((_) async => Right(categories));
+    when(() => catalogs.cities(languageCode: any(named: 'languageCode')))
+        .thenAnswer((_) async => const Right([almaty]));
+    when(() => catalogs.categories(languageCode: any(named: 'languageCode')))
+        .thenAnswer((_) async => Right(categories));
   }
 
-  void answerRegister(RegisterResult result) => when(
-    () => repository.register(any()),
-  ).thenAnswer((_) async => result);
+  void answerRegister(RegisterResult result) =>
+      when(() => repository.register(any())).thenAnswer((_) async => result);
 
   Future<void> dispose() async {
     await navigation.close();

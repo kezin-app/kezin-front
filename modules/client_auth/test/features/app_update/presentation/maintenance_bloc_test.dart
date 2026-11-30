@@ -37,9 +37,8 @@ void main() {
     dismiss = _MockDismiss();
     outage = _MockOutage();
     when(() => load.window).thenReturn(_window);
-    when(() => load(any())).thenAnswer(
-      (_) async => Right(MaintenanceNotice.banner(_window)),
-    );
+    when(() => load(any()))
+        .thenAnswer((_) async => Right(MaintenanceNotice.banner(_window)));
     when(() => dismiss(any())).thenAnswer((_) async => const Right(unit));
     when(() => outage(any())).thenAnswer((_) async => const Right(true));
     bloc = MaintenanceBloc(load, dismiss, outage);
@@ -57,9 +56,8 @@ void main() {
   });
 
   test('a failed check changes nothing', () async {
-    when(() => load(any())).thenAnswer(
-      (_) async => const Left(UnknownFailure(source: 't')),
-    );
+    when(() => load(any()))
+        .thenAnswer((_) async => const Left(UnknownFailure(source: 't')));
     bloc.add(const MaintenanceEvent.resumed());
     await settle();
     expect(bloc.state, const MaintenanceState());
@@ -91,9 +89,8 @@ void main() {
   test('try again: still down keeps the state', () async {
     bloc.add(const MaintenanceEvent.serviceUnavailable());
     await settle();
-    when(() => load(any())).thenAnswer(
-      (_) async => const Left(UnknownFailure(source: 't')),
-    );
+    when(() => load(any()))
+        .thenAnswer((_) async => const Left(UnknownFailure(source: 't')));
     bloc.add(const MaintenanceEvent.retryRequested());
     await settle();
     expect(bloc.state.blocking, isTrue);
@@ -114,9 +111,8 @@ void main() {
   test('try again: service up or window ended unblocks', () async {
     bloc.add(const MaintenanceEvent.serviceUnavailable());
     await settle();
-    when(() => load(any())).thenAnswer(
-      (_) async => const Right(MaintenanceNotice.none()),
-    );
+    when(() => load(any()))
+        .thenAnswer((_) async => const Right(MaintenanceNotice.none()));
     bloc.add(const MaintenanceEvent.retryRequested());
     await settle();
     expect(bloc.state.blocking, isFalse);

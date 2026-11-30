@@ -52,9 +52,8 @@ Future<void> pumpProduct(
       supportedLocales: SharedLocalizations.supportedLocales,
       home: Builder(
         builder: (context) => MediaQuery(
-          data: MediaQuery.of(
-            context,
-          ).copyWith(textScaler: TextScaler.linear(textScale)),
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(textScale)),
           child: Directionality(
             textDirection: direction ?? Directionality.of(context),
             child: Material(

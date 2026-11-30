@@ -4,6 +4,8 @@ import 'package:client_profile/src/features/account_status/presentation/screens/
 import 'package:client_profile/src/features/account_status/presentation/screens/account_restricted_screen.dart';
 import 'package:client_profile/src/features/data_export/presentation/screens/data_export_screen.dart';
 import 'package:client_profile/src/features/delete_account/presentation/screens/delete_account_screen.dart';
+import 'package:client_profile/src/features/my_requests/presentation/screens/my_requests_screen.dart';
+import 'package:client_profile/src/features/my_requests/presentation/screens/request_detail_screen.dart';
 import 'package:client_profile/src/features/profile/presentation/screens/profile_tab_shell_screen.dart';
 import 'package:client_profile/src/features/profile/presentation/screens/user_data_registration_screen.dart';
 import 'package:client_profile/src/features/profile/presentation/screens/user_profile_edit_screen.dart';
@@ -31,6 +33,14 @@ final List<AutoRoute> clientProfilePublicRoutes = [
   AutoRoute(
     page: PublicProfileRoute.page,
     path: ClientProfileNavigationPaths.publicProfile,
+  ),
+  AutoRoute(
+    page: MyRequestsRoute.page,
+    path: ClientProfileNavigationPaths.myRequests,
+  ),
+  AutoRoute(
+    page: RequestDetailRoute.page,
+    path: ClientProfileNavigationPaths.requestDetail,
   ),
   AutoRoute(
     page: DataExportRoute.page,

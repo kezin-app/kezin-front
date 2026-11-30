@@ -5,6 +5,7 @@ import 'package:client_app/src/common/presentation/screens/my_events_tab_screen.
 import 'package:client_app/src/common/presentation/screens/notifications_tab_screen.dart';
 import 'package:client_app/src/common/presentation/screens/profile_tab_screen.dart';
 import 'package:client_app/src/common/presentation/screens/profile_wall_screen.dart';
+import 'package:client_app/src/common/presentation/screens/request_wall_screen.dart';
 import 'package:client_app/src/common/presentation/screens/root_navigation_screen.dart';
 import 'package:client_app/src/common/presentation/screens/splash_screen.dart';
 import 'package:client_app/src/common/presentation/screens/user_profile_screen.dart';
@@ -26,6 +27,7 @@ class ClientAppRouter extends RootStackRouter {
     // 102.2, D2): the public profile, or the wall for a guest.
     ...clientProfilePublicRoutes,
     AutoRoute(page: ProfileWallRoute.page, path: '/profile-wall'),
+    AutoRoute(page: RequestWallRoute.page, path: '/request-wall'),
     AutoRoute(
       page: RootNavigationRoute.page,
       path: '/',

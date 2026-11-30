@@ -210,9 +210,7 @@ void main() {
     expect(node('Очередь').hasFocus, isTrue);
   });
 
-  testWidgets('short height: destinations scroll, no overflow', (
-    tester,
-  ) async {
+  testWidgets('short height: destinations scroll, no overflow', (tester) async {
     await pumpSidebar(
       tester,
       size: const Size(1440, 300),

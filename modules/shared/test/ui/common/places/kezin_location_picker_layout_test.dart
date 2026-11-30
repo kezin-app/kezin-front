@@ -17,9 +17,7 @@ const _address = 'Алматы, Казахстан';
 /// The screen's place search.
 Widget _search({String? value}) => KezinCombobox<String>(
   label: 'Название или адрес',
-  options: [
-    if (value != null) KezinSelectOption(value: value, label: value),
-  ],
+  options: [if (value != null) KezinSelectOption(value: value, label: value)],
   value: value,
   placeholder: 'Найти место',
 );

@@ -11,6 +11,7 @@ import 'package:client_app/src/common/presentation/navigation/pending_intent_coo
 import 'package:client_app/src/common/presentation/navigation/pending_intent_wiring.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
+import 'package:client_app/src/common/presentation/navigation/request_actions.dart';
 import 'package:client_app/src/common/presentation/navigation/session_end_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/settled_user.dart';
 import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
@@ -51,6 +52,12 @@ class _AppState extends State<App> {
   /// (Story 101.7, D5).
   final PendingActionRegistry _pendingActions = PendingActionRegistry();
 
+  /// The actions a request offers; Epics 104 and 111 register theirs
+  /// (Story 102.10).
+  late final RequestActionRegistry _requestActions = buildRequestActionRegistry(
+    downloadExport: sl<OpenDataExportUseCase>().call,
+  );
+
   late final ClientRouteRegistry _routeRegistry = buildClientRouteRegistry(
     _signInRequest,
     _registrationRequest,
@@ -62,6 +69,9 @@ class _AppState extends State<App> {
     openProfileWall: _openProfileWall,
     openAccountDeletion: _openAccountDeletion,
     openDataExport: _openDataExport,
+    openRequest: _openRequest,
+    openRequestWall: _openRequestWall,
+    openMyRequests: _openMyRequests,
     savePendingIntent: (intent) async {
       final result = await sl<SavePendingIntentUseCase>()(intent);
       result.fold(
@@ -136,6 +146,20 @@ class _AppState extends State<App> {
     unawaited(_appRouter.push(PublicProfileRoute(userId: userId)));
   }
 
+  /// A signed-in user sees the request; the wall a guest met before signing
+  /// in is dropped first, so Back leaves the request (Story 102.10, A18).
+  void _openRequest(String requestId) {
+    _appRouter.removeWhere((route) => route.name == RequestWallRoute.name);
+    unawaited(_appRouter.push(RequestDetailRoute(requestId: requestId)));
+  }
+
+  /// A guest meets the registration wall; no request is loaded.
+  void _openRequestWall(String requestId) =>
+      unawaited(_appRouter.push(RequestWallRoute(requestId: requestId)));
+
+  void _openMyRequests(MyRequestsRouteContract contract) =>
+      unawaited(_appRouter.push(const MyRequestsRoute()));
+
   /// "Download my data" (Story 102.8).
   void _openDataExport(DataExportRouteContract contract) =>
       unawaited(_appRouter.push(const DataExportRoute()));
@@ -209,6 +233,7 @@ class _AppState extends State<App> {
       RepositoryProvider.value(value: _routeRegistry),
       RepositoryProvider.value(value: _pendingTabSelection),
       RepositoryProvider.value(value: _pendingActions),
+      RepositoryProvider.value(value: _requestActions),
       RepositoryProvider<PhoneVerificationGate>.value(
         value: _phoneVerificationGate,
       ),

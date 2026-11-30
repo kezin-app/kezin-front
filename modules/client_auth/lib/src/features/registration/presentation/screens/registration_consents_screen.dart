@@ -73,9 +73,7 @@ class _ConsentsStep extends StatelessWidget {
     final bloc = context.read<RegistrationBloc>();
     final terms = data.document(LegalDocumentType.termsOfService);
     final privacy = data.document(LegalDocumentType.privacyPolicy);
-    final personalData = data.document(
-      LegalDocumentType.personalDataConsent,
-    );
+    final personalData = data.document(LegalDocumentType.personalDataConsent);
     final marketing = data.document(LegalDocumentType.consentC5Marketing);
     return RegistrationStepLayout(
       step: 1,

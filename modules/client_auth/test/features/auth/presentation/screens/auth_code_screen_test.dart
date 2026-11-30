@@ -48,13 +48,13 @@ void main() {
         ],
       );
 
-  void answerVerify(Either<Failure, SignInOutcome> result) => when(
-    () => harness.repository.verifySmsCode(any()),
-  ).thenAnswer((_) async => result);
+  void answerVerify(Either<Failure, SignInOutcome> result) =>
+      when(() => harness.repository.verifySmsCode(any()))
+          .thenAnswer((_) async => result);
 
-  void answerRequest(SmsCodeRequestResult Function() answer) => when(
-    () => harness.repository.requestSmsCode(any()),
-  ).thenAnswer((_) async => answer());
+  void answerRequest(SmsCodeRequestResult Function() answer) =>
+      when(() => harness.repository.requestSmsCode(any()))
+          .thenAnswer((_) async => answer());
 
   /// Not pumpAndSettle: a snackbar's countdown would run out first.
   Future<void> settle(WidgetTester tester) async {
@@ -76,9 +76,7 @@ void main() {
   testWidgets('resend is disabled for 60 s with a countdown (R7, AC6)', (
     tester,
   ) async {
-    answerRequest(
-      () => Right(smsCodeRequest(clock.now(), id: 'otp-2')),
-    );
+    answerRequest(() => Right(smsCodeRequest(clock.now(), id: 'otp-2')));
     await pumpCode(tester);
 
     expect(resend(tester).status, KezinOtpResendStatus.cooldown);
@@ -111,9 +109,9 @@ void main() {
     );
     await enterCode(tester, '000000');
     final params =
-        verify(
-              () => harness.repository.verifySmsCode(captureAny()),
-            ).captured.single
+        verify(() => harness.repository.verifySmsCode(captureAny()))
+                .captured
+                .single
             as VerifySmsCodeParams;
     expect(params.otpRequestId, 'otp-2');
   });
@@ -152,9 +150,9 @@ void main() {
     expect(find.text('Wrong code. 2 attempts left.'), findsOneWidget);
     expect(codeText(tester), isEmpty);
     final params =
-        verify(
-              () => harness.repository.verifySmsCode(captureAny()),
-            ).captured.single
+        verify(() => harness.repository.verifySmsCode(captureAny()))
+                .captured
+                .single
             as VerifySmsCodeParams;
     expect(
       params,
@@ -253,9 +251,7 @@ void main() {
     await pumpCode(
       tester,
       // Resend allowed already, so the button can be tapped.
-      request: smsCodeRequest(
-        clock.now().subtract(const Duration(minutes: 2)),
-      ),
+      request: smsCodeRequest(clock.now().subtract(const Duration(minutes: 2))),
     );
 
     await tester.tap(find.text('Send the code again'));
@@ -272,15 +268,11 @@ void main() {
     expect(find.byType(AuthPhoneScreen), findsOneWidget);
   });
 
-  testWidgets('a failed resend shows the delivery error (A10)', (
-    tester,
-  ) async {
+  testWidgets('a failed resend shows the delivery error (A10)', (tester) async {
     answerRequest(() => const Left(OtpDeliveryFailedFailure(source: 'test')));
     await pumpCode(
       tester,
-      request: smsCodeRequest(
-        clock.now().subtract(const Duration(minutes: 2)),
-      ),
+      request: smsCodeRequest(clock.now().subtract(const Duration(minutes: 2))),
     );
 
     await tester.tap(find.text('Send the code again'));

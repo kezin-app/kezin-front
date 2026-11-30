@@ -657,4 +657,150 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
   @override
   String get commercialSetByModerator =>
       'Метку «Коммерческий» в вашем профиле поставил модератор, поэтому снять её нельзя.';
+
+  @override
+  String get myRequestsTitle => 'Мои запросы';
+
+  @override
+  String get requestsChipActive => 'Активные';
+
+  @override
+  String get requestsChipCompleted => 'Завершённые';
+
+  @override
+  String get requestsEmptyActiveTitle => 'Активных запросов нет';
+
+  @override
+  String get requestsEmptyCompletedTitle => 'Завершённых запросов нет';
+
+  @override
+  String get requestsEmptyDescription =>
+      'Здесь появятся обжалования, заявки на участие, выгрузки данных и поданные вами жалобы.';
+
+  @override
+  String get requestsOfflineNote =>
+      'Нет подключения. Показан последний загруженный список.';
+
+  @override
+  String get requestsOfflineTitle => 'Нет подключения';
+
+  @override
+  String get requestsErrorTitle => 'Не удалось загрузить запросы';
+
+  @override
+  String get requestsLoadingTitle => 'Загружаем запросы';
+
+  @override
+  String requestRowSubtitle(String subject, String date) {
+    return '$subject · $date';
+  }
+
+  @override
+  String get requestTypeAppeal => 'Обжалование';
+
+  @override
+  String get requestTypeJoinRequest => 'Заявка на участие';
+
+  @override
+  String get requestTypeExport => 'Выгрузка данных';
+
+  @override
+  String get requestTypeReport => 'Жалоба';
+
+  @override
+  String get requestTypeModerationDecision => 'Решение модерации';
+
+  @override
+  String get requestTypeOther => 'Запрос';
+
+  @override
+  String get requestStatusPending => 'Ждёт организатора';
+
+  @override
+  String get requestStatusApproved => 'Одобрено';
+
+  @override
+  String get requestStatusApprovedWaitlisted => 'Одобрено, в листе ожидания';
+
+  @override
+  String get requestStatusDeclined => 'Отклонено';
+
+  @override
+  String get requestStatusExpired => 'Истекло';
+
+  @override
+  String get requestStatusCancelled => 'Отменено';
+
+  @override
+  String get requestStatusUnderReview => 'На рассмотрении';
+
+  @override
+  String get requestStatusUpheld => 'Обжалование удовлетворено';
+
+  @override
+  String get requestStatusRejected => 'Отклонено';
+
+  @override
+  String get requestStatusResolved => 'Решено';
+
+  @override
+  String get requestStatusReceived => 'Получено';
+
+  @override
+  String get requestStatusInReview => 'На рассмотрении';
+
+  @override
+  String get requestStatusAnswered => 'Получен ответ';
+
+  @override
+  String get requestStatusClosed => 'Закрыто';
+
+  @override
+  String get requestStatusPreparing => 'Готовится';
+
+  @override
+  String get requestStatusReady => 'Готово';
+
+  @override
+  String get requestStatusApplied => 'Применено';
+
+  @override
+  String get requestStatusAppealed => 'Обжаловано';
+
+  @override
+  String get requestStatusLifted => 'Снято';
+
+  @override
+  String get requestStatusOther => 'Обновлено';
+
+  @override
+  String get requestDetailTitle => 'Запрос';
+
+  @override
+  String get requestDetailTimeline => 'Статус';
+
+  @override
+  String get requestDetailReason => 'Причина';
+
+  @override
+  String get requestDetailReplyActionTaken => 'Меры приняты.';
+
+  @override
+  String get requestDetailReplyNoViolation => 'Нарушений не найдено.';
+
+  @override
+  String requestDetailDeadline(String date) {
+    return 'Ответ до $date';
+  }
+
+  @override
+  String requestDetailActionUntil(String date) {
+    return 'Доступно до $date';
+  }
+
+  @override
+  String get requestDetailNotFound => 'Этого запроса больше нет.';
+
+  @override
+  String get requestDetailActionFailed => 'Не получилось. Повторите попытку.';
 }

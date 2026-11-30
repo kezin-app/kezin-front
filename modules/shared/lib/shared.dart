@@ -46,6 +46,8 @@ export 'src/navigation/pending_intent.dart';
 export 'src/navigation/pending_intent_store.dart';
 export 'src/navigation/phone_verification_gate.dart';
 export 'src/navigation/registration_token_holder.dart';
+export 'src/navigation/request_action_registry.dart';
+export 'src/navigation/request_route_contract.dart';
 export 'src/repositories/catalogs/catalog_repository.dart';
 export 'src/repositories/catalogs/seeded_catalog_repository.dart';
 export 'src/ui/common/account/kezin_account_menu.dart';

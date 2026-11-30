@@ -643,4 +643,150 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
   @override
   String get commercialSetByModerator =>
       'A moderator set the Commercial label on your profile, so you cannot turn it off.';
+
+  @override
+  String get myRequestsTitle => 'My requests';
+
+  @override
+  String get requestsChipActive => 'Active';
+
+  @override
+  String get requestsChipCompleted => 'Completed';
+
+  @override
+  String get requestsEmptyActiveTitle => 'No active requests';
+
+  @override
+  String get requestsEmptyCompletedTitle => 'No completed requests';
+
+  @override
+  String get requestsEmptyDescription =>
+      'Appeals, join requests, data exports and reports you file will appear here.';
+
+  @override
+  String get requestsOfflineNote =>
+      'No connection. Showing the last loaded list.';
+
+  @override
+  String get requestsOfflineTitle => 'No connection';
+
+  @override
+  String get requestsErrorTitle => 'Could not load your requests';
+
+  @override
+  String get requestsLoadingTitle => 'Loading your requests';
+
+  @override
+  String requestRowSubtitle(String subject, String date) {
+    return '$subject · $date';
+  }
+
+  @override
+  String get requestTypeAppeal => 'Appeal';
+
+  @override
+  String get requestTypeJoinRequest => 'Join request';
+
+  @override
+  String get requestTypeExport => 'Data export';
+
+  @override
+  String get requestTypeReport => 'Report';
+
+  @override
+  String get requestTypeModerationDecision => 'Moderation decision';
+
+  @override
+  String get requestTypeOther => 'Request';
+
+  @override
+  String get requestStatusPending => 'Waiting for the organizer';
+
+  @override
+  String get requestStatusApproved => 'Approved';
+
+  @override
+  String get requestStatusApprovedWaitlisted => 'Approved, on the waitlist';
+
+  @override
+  String get requestStatusDeclined => 'Declined';
+
+  @override
+  String get requestStatusExpired => 'Expired';
+
+  @override
+  String get requestStatusCancelled => 'Cancelled';
+
+  @override
+  String get requestStatusUnderReview => 'Under review';
+
+  @override
+  String get requestStatusUpheld => 'Upheld';
+
+  @override
+  String get requestStatusRejected => 'Rejected';
+
+  @override
+  String get requestStatusResolved => 'Resolved';
+
+  @override
+  String get requestStatusReceived => 'Received';
+
+  @override
+  String get requestStatusInReview => 'In review';
+
+  @override
+  String get requestStatusAnswered => 'Answered';
+
+  @override
+  String get requestStatusClosed => 'Closed';
+
+  @override
+  String get requestStatusPreparing => 'Preparing';
+
+  @override
+  String get requestStatusReady => 'Ready';
+
+  @override
+  String get requestStatusApplied => 'Applied';
+
+  @override
+  String get requestStatusAppealed => 'Appealed';
+
+  @override
+  String get requestStatusLifted => 'Lifted';
+
+  @override
+  String get requestStatusOther => 'Updated';
+
+  @override
+  String get requestDetailTitle => 'Request';
+
+  @override
+  String get requestDetailTimeline => 'Status';
+
+  @override
+  String get requestDetailReason => 'Reason';
+
+  @override
+  String get requestDetailReplyActionTaken => 'Action was taken.';
+
+  @override
+  String get requestDetailReplyNoViolation => 'No violation was found.';
+
+  @override
+  String requestDetailDeadline(String date) {
+    return 'Reply by $date';
+  }
+
+  @override
+  String requestDetailActionUntil(String date) {
+    return 'Available until $date';
+  }
+
+  @override
+  String get requestDetailNotFound => 'This request no longer exists.';
+
+  @override
+  String get requestDetailActionFailed => 'The action did not work. Try again.';
 }

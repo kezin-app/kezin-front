@@ -45,13 +45,13 @@ void main() {
     ),
   );
 
-  void answerRequest() => when(
-    () => harness.repository.requestCode(any()),
-  ).thenAnswer((_) async => Right(smsCodeRequest(clock.now())));
+  void answerRequest() =>
+      when(() => harness.repository.requestCode(any()))
+          .thenAnswer((_) async => Right(smsCodeRequest(clock.now())));
 
-  void answerVerify(Either<Failure, PhoneVerificationOutcome> result) => when(
-    () => harness.repository.verify(any()),
-  ).thenAnswer((_) async => result);
+  void answerVerify(Either<Failure, PhoneVerificationOutcome> result) =>
+      when(() => harness.repository.verify(any()))
+          .thenAnswer((_) async => result);
 
   Future<void> enterNumber(WidgetTester tester) async {
     await tester.enterText(
@@ -134,15 +134,13 @@ void main() {
     expect(find.text('Host'), findsOneWidget);
     expect(refreshedUser(harness), isTrue);
     final params =
-        verify(
-              () => harness.repository.verify(captureAny()),
-            ).captured.single
+        verify(() => harness.repository.verify(captureAny())).captured.single
             as VerifySmsCodeParams;
     expect(params.code, '000000');
     final phone =
-        verify(
-              () => harness.repository.requestCode(captureAny()),
-            ).captured.single
+        verify(() => harness.repository.requestCode(captureAny()))
+                .captured
+                .single
             as PhoneNumber;
     expect(phone.e164, '+77011234567');
   });
@@ -185,9 +183,7 @@ void main() {
     expect(find.text('Host'), findsOneWidget);
   });
 
-  testWidgets('PHONE_ALREADY_VERIFIED counts as verified (D5)', (
-    tester,
-  ) async {
+  testWidgets('PHONE_ALREADY_VERIFIED counts as verified (D5)', (tester) async {
     when(() => harness.repository.requestCode(any())).thenAnswer(
       (_) async => const Left(PhoneAlreadyVerifiedFailure(source: 'test')),
     );
@@ -234,9 +230,7 @@ void main() {
     tester,
   ) async {
     answerRequest();
-    answerVerify(
-      const Left(PhoneAlreadyVerifiedFailure(source: 'test')),
-    );
+    answerVerify(const Left(PhoneAlreadyVerifiedFailure(source: 'test')));
     await harness.pump(tester);
     final result = harness.gate.ensureVerified();
     await tester.pumpAndSettle();
@@ -278,9 +272,8 @@ void main() {
     testWidgets('names the account; confirm links and passes (D6)', (
       tester,
     ) async {
-      when(
-        () => harness.repository.confirmLink(any()),
-      ).thenAnswer((_) async => const Right(unit));
+      when(() => harness.repository.confirmLink(any()))
+          .thenAnswer((_) async => const Right(unit));
       final result = await openLink(tester);
 
       expect(find.byType(PhoneVerificationLinkScreen), findsOneWidget);
@@ -315,15 +308,11 @@ void main() {
       tester,
     ) async {
       await openLink(tester);
-      expect(
-        find.textContaining('signed in to that account'),
-        findsOneWidget,
-      );
+      expect(find.textContaining('signed in to that account'), findsOneWidget);
 
       unawaited(
-        AutoRouter.of(
-          tester.element(find.byType(PhoneVerificationLinkScreen)),
-        ).maybePop(),
+        AutoRouter.of(tester.element(find.byType(PhoneVerificationLinkScreen)))
+            .maybePop(),
       );
       await tester.pumpAndSettle();
       expect(find.byType(PhoneVerificationCodeScreen), findsOneWidget);

@@ -136,9 +136,7 @@ class _Plate extends StatelessWidget {
       child: loading
           ? const Padding(
               padding: EdgeInsets.all(KezinSize.qrPlatePadding),
-              child: Center(
-                child: KezinSkeleton(type: KezinSkeletonType.card),
-              ),
+              child: Center(child: KezinSkeleton(type: KezinSkeletonType.card)),
             )
           : image == null
           ? const SizedBox.expand()

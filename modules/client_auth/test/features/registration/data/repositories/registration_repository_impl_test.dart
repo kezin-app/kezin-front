@@ -231,10 +231,7 @@ void main() {
   });
 
   final errors = <String, (int, Matcher)>{
-    'REGISTRATION_TOKEN_INVALID': (
-      410,
-      isA<RegistrationTokenInvalidFailure>(),
-    ),
+    'REGISTRATION_TOKEN_INVALID': (410, isA<RegistrationTokenInvalidFailure>()),
     'UNDER_MINIMUM_AGE': (403, isA<UnderMinimumAgeFailure>()),
     'REGISTRATION_BLOCKED': (
       403,

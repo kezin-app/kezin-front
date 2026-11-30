@@ -5,10 +5,8 @@ import 'package:shared/shared.dart';
 
 void main() {
   group('PendingActionRegistry', () {
-    PendingActionHandler handler(String label) => PendingActionHandler(
-      label: (_) => label,
-      run: (_, _) async {},
-    );
+    PendingActionHandler handler(String label) =>
+        PendingActionHandler(label: (_) => label, run: (_, _) async {});
 
     test('finds the handler of a registered type only', () {
       final registry = PendingActionRegistry()
