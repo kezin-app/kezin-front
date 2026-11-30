@@ -27,13 +27,16 @@ void main() {
         ..open(const AdminCaseRouteContract(caseId: 'case-1'))
         ..open(const AdminCaseGroupRouteContract(caseGroupId: 'group-1'))
         ..open(const AdminInvitationFileRouteContract(groupId: 'file-1'))
-        ..open(const AdminAgeReviewsRouteContract());
+        ..open(const AdminAgeReviewsRouteContract())
+        ..open(const AdminStopWordsRouteContract());
       expect(registry.canOpen(const AdminAgeReviewsRouteContract()), isTrue);
+      expect(registry.canOpen(const AdminStopWordsRouteContract()), isTrue);
       expect(opened, [
         '/home/moderation/cases/case-1',
         '/home/moderation/groups/group-1',
         '/home/moderation/files/file-1',
         '/home/moderation/age-reviews',
+        '/home/moderation/stop-words',
       ]);
     },
   );
@@ -52,6 +55,7 @@ void main() {
       AdminModerationPaths.groups,
       AdminModerationPaths.files,
       AdminModerationPaths.ageReviews,
+      AdminModerationPaths.stopWords,
     ]) {
       expect(path, startsWith(AdminSection.moderation.segment));
     }

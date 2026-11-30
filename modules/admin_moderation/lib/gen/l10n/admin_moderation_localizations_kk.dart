@@ -2549,4 +2549,201 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
 
   @override
   String get queueStaffAlerts => 'Хабарландырулар';
+
+  @override
+  String get queueStopWords => 'Тыйым сөздер';
+
+  @override
+  String get stopWordsTitle => 'Тыйым сөздер';
+
+  @override
+  String get stopWordsTableLabel =>
+      'Тыйым сөздер: оқиғалар жарияланбай тұрып іріктелетін терминдер';
+
+  @override
+  String get stopWordsDescription =>
+      'Оқиғалар жарияланбай тұрып іріктелетін қазақ, орыс және ағылшын тіліндегі терминдер. Нақты сәйкестік P19 ережесіне сілтеме жасап жариялауды қабылдамайды, түсініксіз сәйкестік оқиғаны қарауға жібереді.';
+
+  @override
+  String get stopWordsFilterAll => 'Барлығы';
+
+  @override
+  String get stopWordsAdd => 'Термин қосу';
+
+  @override
+  String get stopWordsColumnTerm => 'Термин';
+
+  @override
+  String get stopWordsColumnLanguage => 'Тіл';
+
+  @override
+  String get stopWordsColumnSeverity => 'Қатаңдық';
+
+  @override
+  String get stopWordsColumnAdded => 'Қосылған';
+
+  @override
+  String get stopWordsColumnUpdated => 'Өзгертілген';
+
+  @override
+  String get stopWordsColumnActions => 'Әрекеттер';
+
+  @override
+  String get stopWordsEmptyTitle => 'Тыйым сөздер жоқ';
+
+  @override
+  String get stopWordsEmptyDescription => 'Бұл сүзгілерге сәйкес термин жоқ.';
+
+  @override
+  String get stopWordsErrorTitle => 'Тыйым сөздер жүктелмеді';
+
+  @override
+  String get stopWordsErrorDescription => 'Сәлден соң қайталап көріңіз.';
+
+  @override
+  String get stopWordLanguageKk => 'Қазақша';
+
+  @override
+  String get stopWordLanguageRu => 'Орысша';
+
+  @override
+  String get stopWordLanguageEn => 'Ағылшынша';
+
+  @override
+  String get stopWordSeverityClear => 'Нақты';
+
+  @override
+  String get stopWordSeverityAmbiguous => 'Түсініксіз';
+
+  @override
+  String get stopWordSeverityClearHint =>
+      'Сәйкестік P19 ережесіне сілтеме жасап жариялауды қабылдамайды.';
+
+  @override
+  String get stopWordSeverityAmbiguousHint =>
+      'Сәйкестік оқиғаны қарауға жібереді.';
+
+  @override
+  String stopWordDateBy(String date, String name) {
+    return '$date, $name';
+  }
+
+  @override
+  String get stopWordTermLabel => 'Термин';
+
+  @override
+  String get stopWordTermHelper => '1-ден 100-ге дейін таңба.';
+
+  @override
+  String get stopWordTermError =>
+      '1-ден 100-ге дейінгі таңбадан тұратын термин жазыңыз.';
+
+  @override
+  String get stopWordLanguageLabel => 'Тіл';
+
+  @override
+  String get stopWordSeverityLabel => 'Қатаңдық';
+
+  @override
+  String get stopWordAddTitle => 'Тыйым сөз қосу';
+
+  @override
+  String get stopWordAddDescription =>
+      'Нақты сәйкестік P19 ережесіне сілтеме жасап жариялауды қабылдамайды. Түсініксіз сәйкестік оқиғаны қарауға жібереді. Өзгеріс сіздің атыңызбен сақталады.';
+
+  @override
+  String get stopWordAddSubmit => 'Қосу';
+
+  @override
+  String get stopWordAdded => 'Тыйым сөз қосылды.';
+
+  @override
+  String get stopWordEdit => 'Өзгерту';
+
+  @override
+  String stopWordEditSemantics(String term) {
+    return '$term терминін өзгерту';
+  }
+
+  @override
+  String get stopWordEditTitle => 'Тыйым сөзді өзгерту';
+
+  @override
+  String get stopWordEditDescription =>
+      'Терминді немесе оның қатаңдығын өзгертіңіз, мысалы, рұқсат етілген мәтін сәйкес келіп қалса. Тіл өзгеріссіз қалады. Өзгеріс сіздің атыңызбен сақталады.';
+
+  @override
+  String get stopWordEditSubmit => 'Сақтау';
+
+  @override
+  String get stopWordEditUnchanged =>
+      'Алдымен терминді немесе қатаңдықты өзгертіңіз.';
+
+  @override
+  String get stopWordSaved => 'Тыйым сөз сақталды.';
+
+  @override
+  String get stopWordReasonOptionalLabel => 'Себебі (міндетті емес)';
+
+  @override
+  String get stopWordReasonOptionalHelper =>
+      'Неге өзгертетініңіз. 5-тен 1000-ға дейін таңба.';
+
+  @override
+  String get stopWordReasonOptionalError =>
+      '5-тен 1000-ға дейінгі таңбадан тұратын себеп жазыңыз немесе бос қалдырыңыз.';
+
+  @override
+  String get stopWordRemove => 'Жою';
+
+  @override
+  String stopWordRemoveSemantics(String term) {
+    return '$term терминін жою';
+  }
+
+  @override
+  String get stopWordRemoveTitle => 'Іріктеуден алып тастау';
+
+  @override
+  String stopWordRemoveDescription(String term) {
+    return '«$term» термині іріктеуде қолданылмайды. Жою сіздің себебіңізбен сақталады, оны өзгертуге немесе өшіруге болмайды.';
+  }
+
+  @override
+  String get stopWordRemoveSubmit => 'Жою';
+
+  @override
+  String get stopWordReasonLabel => 'Себебі';
+
+  @override
+  String get stopWordReasonHelper =>
+      'Терминді неге жоятыныңыз. 5-тен 1000-ға дейін таңба.';
+
+  @override
+  String get stopWordReasonError =>
+      '5-тен 1000-ға дейінгі таңбадан тұратын себеп жазыңыз.';
+
+  @override
+  String get stopWordRemoved => 'Термин жойылды.';
+
+  @override
+  String get stopWordErrorTitle => 'Өзгеріс сақталмады';
+
+  @override
+  String get stopWordError => 'Сәлден соң қайталап көріңіз.';
+
+  @override
+  String get stopWordErrorForbidden =>
+      'Сіздің рөліңіз тыйым сөздерді өзгерте алмайды.';
+
+  @override
+  String get stopWordErrorDuplicate =>
+      'Бұл термин осы тілге арналған тізімде бар.';
+
+  @override
+  String get stopWordErrorNotFound => 'Бұл термин табылмады. Тізім жаңартылды.';
+
+  @override
+  String get stopWordErrorArchived =>
+      'Бұл термин бұрын жойылған. Тізім жаңартылды.';
 }

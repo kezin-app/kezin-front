@@ -221,3 +221,19 @@ class AdminStaffAlertsRoute extends PageRouteInfo<void> {
     },
   );
 }
+
+/// generated route for
+/// [AdminStopWordsScreen]
+class AdminStopWordsRoute extends PageRouteInfo<void> {
+  const AdminStopWordsRoute({List<PageRouteInfo>? children})
+    : super(AdminStopWordsRoute.name, initialChildren: children);
+
+  static const String name = 'AdminStopWordsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return WrappedRoute(child: const AdminStopWordsScreen());
+    },
+  );
+}

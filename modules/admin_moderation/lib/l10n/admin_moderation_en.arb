@@ -1286,5 +1286,94 @@
   "staffAlertErrorForbidden": "Your role cannot open alerts.",
   "staffAlertErrorNotFound": "This alert was not found.",
   "staffAlertError": "The alert could not be marked as read. Try again.",
-  "queueStaffAlerts": "Alerts"
+  "queueStaffAlerts": "Alerts",
+  "queueStopWords": "Stop words",
+  "stopWordsTitle": "Stop words",
+  "stopWordsTableLabel": "Stop words: terms that screen events before publication",
+  "stopWordsDescription": "Terms in Kazakh, Russian and English that screen events before publication. A clear match refuses publication citing rule P19; an ambiguous match sends the event to review.",
+  "stopWordsFilterAll": "All",
+  "stopWordsAdd": "Add a term",
+  "stopWordsColumnTerm": "Term",
+  "stopWordsColumnLanguage": "Language",
+  "stopWordsColumnSeverity": "Severity",
+  "stopWordsColumnAdded": "Added",
+  "stopWordsColumnUpdated": "Updated",
+  "stopWordsColumnActions": "Actions",
+  "stopWordsEmptyTitle": "No stop words",
+  "stopWordsEmptyDescription": "No term matches these filters.",
+  "stopWordsErrorTitle": "Stop words did not load",
+  "stopWordsErrorDescription": "Try again in a moment.",
+  "stopWordLanguageKk": "Kazakh",
+  "stopWordLanguageRu": "Russian",
+  "stopWordLanguageEn": "English",
+  "stopWordSeverityClear": "Clear",
+  "stopWordSeverityAmbiguous": "Ambiguous",
+  "stopWordSeverityClearHint": "A match refuses publication citing rule P19.",
+  "stopWordSeverityAmbiguousHint": "A match sends the event to review.",
+  "stopWordDateBy": "{date}, {name}",
+  "@stopWordDateBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stopWordTermLabel": "Term",
+  "stopWordTermHelper": "1 to 100 characters.",
+  "stopWordTermError": "Write a term of 1 to 100 characters.",
+  "stopWordLanguageLabel": "Language",
+  "stopWordSeverityLabel": "Severity",
+  "stopWordAddTitle": "Add a stop word",
+  "stopWordAddDescription": "A clear match refuses publication citing rule P19. An ambiguous match sends the event to review. The change is saved with your name.",
+  "stopWordAddSubmit": "Add",
+  "stopWordAdded": "Stop word added.",
+  "stopWordEdit": "Edit",
+  "stopWordEditSemantics": "Edit the term {term}",
+  "@stopWordEditSemantics": {
+    "placeholders": {
+      "term": {
+        "type": "String"
+      }
+    }
+  },
+  "stopWordEditTitle": "Edit a stop word",
+  "stopWordEditDescription": "Change the term or its severity, for example when a legitimate text matched. The language stays the same. The change is saved with your name.",
+  "stopWordEditSubmit": "Save",
+  "stopWordEditUnchanged": "Change the term or the severity first.",
+  "stopWordSaved": "Stop word saved.",
+  "stopWordReasonOptionalLabel": "Reason (optional)",
+  "stopWordReasonOptionalHelper": "Why you change it. 5 to 1000 characters.",
+  "stopWordReasonOptionalError": "Write a reason of 5 to 1000 characters or leave it empty.",
+  "stopWordRemove": "Remove",
+  "stopWordRemoveSemantics": "Remove the term {term}",
+  "@stopWordRemoveSemantics": {
+    "placeholders": {
+      "term": {
+        "type": "String"
+      }
+    }
+  },
+  "stopWordRemoveTitle": "Remove from screening",
+  "stopWordRemoveDescription": "Screening stops using the term \"{term}\". The removal is saved with your reason and cannot be edited or deleted.",
+  "@stopWordRemoveDescription": {
+    "placeholders": {
+      "term": {
+        "type": "String"
+      }
+    }
+  },
+  "stopWordRemoveSubmit": "Remove",
+  "stopWordReasonLabel": "Reason",
+  "stopWordReasonHelper": "Why you remove it. 5 to 1000 characters.",
+  "stopWordReasonError": "Write a reason of 5 to 1000 characters.",
+  "stopWordRemoved": "Term removed.",
+  "stopWordErrorTitle": "The change was not saved",
+  "stopWordError": "Try again in a moment.",
+  "stopWordErrorForbidden": "Your role cannot change the stop words.",
+  "stopWordErrorDuplicate": "This term is already on the list for this language.",
+  "stopWordErrorNotFound": "This term was not found. The list is reloaded.",
+  "stopWordErrorArchived": "This term was already removed. The list is reloaded."
 }

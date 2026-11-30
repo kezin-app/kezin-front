@@ -2543,4 +2543,198 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
 
   @override
   String get queueStaffAlerts => 'Alerts';
+
+  @override
+  String get queueStopWords => 'Stop words';
+
+  @override
+  String get stopWordsTitle => 'Stop words';
+
+  @override
+  String get stopWordsTableLabel =>
+      'Stop words: terms that screen events before publication';
+
+  @override
+  String get stopWordsDescription =>
+      'Terms in Kazakh, Russian and English that screen events before publication. A clear match refuses publication citing rule P19; an ambiguous match sends the event to review.';
+
+  @override
+  String get stopWordsFilterAll => 'All';
+
+  @override
+  String get stopWordsAdd => 'Add a term';
+
+  @override
+  String get stopWordsColumnTerm => 'Term';
+
+  @override
+  String get stopWordsColumnLanguage => 'Language';
+
+  @override
+  String get stopWordsColumnSeverity => 'Severity';
+
+  @override
+  String get stopWordsColumnAdded => 'Added';
+
+  @override
+  String get stopWordsColumnUpdated => 'Updated';
+
+  @override
+  String get stopWordsColumnActions => 'Actions';
+
+  @override
+  String get stopWordsEmptyTitle => 'No stop words';
+
+  @override
+  String get stopWordsEmptyDescription => 'No term matches these filters.';
+
+  @override
+  String get stopWordsErrorTitle => 'Stop words did not load';
+
+  @override
+  String get stopWordsErrorDescription => 'Try again in a moment.';
+
+  @override
+  String get stopWordLanguageKk => 'Kazakh';
+
+  @override
+  String get stopWordLanguageRu => 'Russian';
+
+  @override
+  String get stopWordLanguageEn => 'English';
+
+  @override
+  String get stopWordSeverityClear => 'Clear';
+
+  @override
+  String get stopWordSeverityAmbiguous => 'Ambiguous';
+
+  @override
+  String get stopWordSeverityClearHint =>
+      'A match refuses publication citing rule P19.';
+
+  @override
+  String get stopWordSeverityAmbiguousHint =>
+      'A match sends the event to review.';
+
+  @override
+  String stopWordDateBy(String date, String name) {
+    return '$date, $name';
+  }
+
+  @override
+  String get stopWordTermLabel => 'Term';
+
+  @override
+  String get stopWordTermHelper => '1 to 100 characters.';
+
+  @override
+  String get stopWordTermError => 'Write a term of 1 to 100 characters.';
+
+  @override
+  String get stopWordLanguageLabel => 'Language';
+
+  @override
+  String get stopWordSeverityLabel => 'Severity';
+
+  @override
+  String get stopWordAddTitle => 'Add a stop word';
+
+  @override
+  String get stopWordAddDescription =>
+      'A clear match refuses publication citing rule P19. An ambiguous match sends the event to review. The change is saved with your name.';
+
+  @override
+  String get stopWordAddSubmit => 'Add';
+
+  @override
+  String get stopWordAdded => 'Stop word added.';
+
+  @override
+  String get stopWordEdit => 'Edit';
+
+  @override
+  String stopWordEditSemantics(String term) {
+    return 'Edit the term $term';
+  }
+
+  @override
+  String get stopWordEditTitle => 'Edit a stop word';
+
+  @override
+  String get stopWordEditDescription =>
+      'Change the term or its severity, for example when a legitimate text matched. The language stays the same. The change is saved with your name.';
+
+  @override
+  String get stopWordEditSubmit => 'Save';
+
+  @override
+  String get stopWordEditUnchanged => 'Change the term or the severity first.';
+
+  @override
+  String get stopWordSaved => 'Stop word saved.';
+
+  @override
+  String get stopWordReasonOptionalLabel => 'Reason (optional)';
+
+  @override
+  String get stopWordReasonOptionalHelper =>
+      'Why you change it. 5 to 1000 characters.';
+
+  @override
+  String get stopWordReasonOptionalError =>
+      'Write a reason of 5 to 1000 characters or leave it empty.';
+
+  @override
+  String get stopWordRemove => 'Remove';
+
+  @override
+  String stopWordRemoveSemantics(String term) {
+    return 'Remove the term $term';
+  }
+
+  @override
+  String get stopWordRemoveTitle => 'Remove from screening';
+
+  @override
+  String stopWordRemoveDescription(String term) {
+    return 'Screening stops using the term \"$term\". The removal is saved with your reason and cannot be edited or deleted.';
+  }
+
+  @override
+  String get stopWordRemoveSubmit => 'Remove';
+
+  @override
+  String get stopWordReasonLabel => 'Reason';
+
+  @override
+  String get stopWordReasonHelper => 'Why you remove it. 5 to 1000 characters.';
+
+  @override
+  String get stopWordReasonError => 'Write a reason of 5 to 1000 characters.';
+
+  @override
+  String get stopWordRemoved => 'Term removed.';
+
+  @override
+  String get stopWordErrorTitle => 'The change was not saved';
+
+  @override
+  String get stopWordError => 'Try again in a moment.';
+
+  @override
+  String get stopWordErrorForbidden =>
+      'Your role cannot change the stop words.';
+
+  @override
+  String get stopWordErrorDuplicate =>
+      'This term is already on the list for this language.';
+
+  @override
+  String get stopWordErrorNotFound =>
+      'This term was not found. The list is reloaded.';
+
+  @override
+  String get stopWordErrorArchived =>
+      'This term was already removed. The list is reloaded.';
 }

@@ -222,6 +222,30 @@ import 'package:admin_moderation/src/features/staff_alerts/presentation/blocs/st
     as _i183;
 import 'package:admin_moderation/src/features/staff_alerts/presentation/blocs/staff_alerts_badge/staff_alerts_badge_bloc.dart'
     as _i523;
+import 'package:admin_moderation/src/features/stop_words/data/datasources/fake_stop_word_remote_data_source.dart'
+    as _i128;
+import 'package:admin_moderation/src/features/stop_words/data/datasources/stop_word_remote_data_source.dart'
+    as _i611;
+import 'package:admin_moderation/src/features/stop_words/data/repositories/stop_word_repository_impl.dart'
+    as _i398;
+import 'package:admin_moderation/src/features/stop_words/domain/repositories/stop_word_repository.dart'
+    as _i901;
+import 'package:admin_moderation/src/features/stop_words/domain/usecases/archive_stop_word_use_case.dart'
+    as _i844;
+import 'package:admin_moderation/src/features/stop_words/domain/usecases/create_stop_word_use_case.dart'
+    as _i57;
+import 'package:admin_moderation/src/features/stop_words/domain/usecases/list_stop_words_use_case.dart'
+    as _i905;
+import 'package:admin_moderation/src/features/stop_words/domain/usecases/update_stop_word_use_case.dart'
+    as _i532;
+import 'package:admin_moderation/src/features/stop_words/presentation/blocs/stop_word_archive/stop_word_archive_bloc.dart'
+    as _i852;
+import 'package:admin_moderation/src/features/stop_words/presentation/blocs/stop_word_create/stop_word_create_bloc.dart'
+    as _i216;
+import 'package:admin_moderation/src/features/stop_words/presentation/blocs/stop_word_update/stop_word_update_bloc.dart'
+    as _i966;
+import 'package:admin_moderation/src/features/stop_words/presentation/blocs/stop_words/stop_words_bloc.dart'
+    as _i969;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared/admin_navigation.dart' as _i191;
 
@@ -357,6 +381,11 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
         gh<_i494.FakeRegisteredCases>(),
       ),
     );
+    gh.singleton<_i611.StopWordRemoteDataSource>(
+      () => _i128.FakeStopWordRemoteDataSource(
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.lazySingleton<_i742.StaffAlertRemoteDataSource>(
       () => _i977.FakeStaffAlertRemoteDataSource(
         gh<_i191.AdminStaffSessionContract>(),
@@ -379,6 +408,9 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
     );
     gh.lazySingleton<_i69.AppealRepository>(
       () => _i657.AppealRepositoryImpl(gh<_i355.AppealRemoteDataSource>()),
+    );
+    gh.lazySingleton<_i901.StopWordRepository>(
+      () => _i398.StopWordRepositoryImpl(gh<_i611.StopWordRemoteDataSource>()),
     );
     gh.factory<_i118.CaseBloc>(
       () => _i118.CaseBloc(gh<_i959.GetCaseUseCase>()),
@@ -500,6 +532,30 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
     gh.factory<_i214.QueueBloc>(
       () => _i214.QueueBloc(gh<_i134.GetQueueUseCase>()),
     );
+    gh.lazySingleton<_i844.ArchiveStopWordUseCase>(
+      () => _i844.ArchiveStopWordUseCase(
+        gh<_i901.StopWordRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i57.CreateStopWordUseCase>(
+      () => _i57.CreateStopWordUseCase(
+        gh<_i901.StopWordRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i905.ListStopWordsUseCase>(
+      () => _i905.ListStopWordsUseCase(
+        gh<_i901.StopWordRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i532.UpdateStopWordUseCase>(
+      () => _i532.UpdateStopWordUseCase(
+        gh<_i901.StopWordRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.factory<_i316.AppealTemplatesBloc>(
       () => _i316.AppealTemplatesBloc(gh<_i620.ListAppealTemplatesUseCase>()),
     );
@@ -533,6 +589,9 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
+    gh.factory<_i966.StopWordUpdateBloc>(
+      () => _i966.StopWordUpdateBloc(gh<_i532.UpdateStopWordUseCase>()),
+    );
     gh.lazySingleton<_i573.ReplyToCaseUseCase>(
       () => _i573.ReplyToCaseUseCase(
         gh<_i933.ReplyRepository>(),
@@ -559,6 +618,9 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
         gh<_i334.GetUnreadStaffAlertCountUseCase>(),
       ),
     );
+    gh.factory<_i216.StopWordCreateBloc>(
+      () => _i216.StopWordCreateBloc(gh<_i57.CreateStopWordUseCase>()),
+    );
     gh.lazySingleton<_i541.ResolveAgeCheckUseCase>(
       () => _i541.ResolveAgeCheckUseCase(
         gh<_i586.AgeCheckRepository>(),
@@ -568,6 +630,9 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
     );
     gh.factory<_i909.ReplyTemplatesBloc>(
       () => _i909.ReplyTemplatesBloc(gh<_i1009.ListReplyTemplatesUseCase>()),
+    );
+    gh.factory<_i852.StopWordArchiveBloc>(
+      () => _i852.StopWordArchiveBloc(gh<_i844.ArchiveStopWordUseCase>()),
     );
     gh.factory<_i56.AgeReviewDecisionBloc>(
       () => _i56.AgeReviewDecisionBloc(gh<_i556.DecideAgeReviewUseCase>()),
@@ -580,6 +645,9 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
     );
     gh.factory<_i196.AgeReviewsBloc>(
       () => _i196.AgeReviewsBloc(gh<_i35.ListAgeReviewsUseCase>()),
+    );
+    gh.factory<_i969.StopWordsBloc>(
+      () => _i969.StopWordsBloc(gh<_i905.ListStopWordsUseCase>()),
     );
     gh.factory<_i199.CaseAgeCheckBloc>(
       () => _i199.CaseAgeCheckBloc(gh<_i541.ResolveAgeCheckUseCase>()),

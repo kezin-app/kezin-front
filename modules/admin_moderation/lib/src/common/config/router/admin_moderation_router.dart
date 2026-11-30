@@ -4,6 +4,7 @@ import 'package:admin_moderation/src/features/case/presentation/screens/admin_ca
 import 'package:admin_moderation/src/features/case/presentation/screens/admin_invitation_file_screen.dart';
 import 'package:admin_moderation/src/features/queue/presentation/screens/admin_queue_screen.dart';
 import 'package:admin_moderation/src/features/staff_alerts/presentation/screens/admin_staff_alerts_screen.dart';
+import 'package:admin_moderation/src/features/stop_words/presentation/screens/admin_stop_words_screen.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/widgets.dart';
 import 'package:shared/admin_navigation.dart';
@@ -56,6 +57,10 @@ final List<AutoRoute> adminModerationRoutes = [
         page: AdminStaffAlertsRoute.page,
         path: AdminModerationPaths.alertsSegment,
       ),
+      AutoRoute(
+        page: AdminStopWordsRoute.page,
+        path: AdminModerationPaths.stopWordsSegment,
+      ),
     ],
   ),
 ];
@@ -70,6 +75,7 @@ abstract final class AdminModerationPaths {
   static const filesSegment = 'files';
   static const ageReviewsSegment = 'age-reviews';
   static const alertsSegment = 'alerts';
+  static const stopWordsSegment = 'stop-words';
 
   static const queue = 'moderation';
   static const cases = 'moderation/cases';
@@ -77,6 +83,7 @@ abstract final class AdminModerationPaths {
   static const files = 'moderation/files';
   static const ageReviews = 'moderation/age-reviews';
   static const alerts = 'moderation/alerts';
+  static const stopWords = 'moderation/stop-words';
 
   /// The absolute path of a case, a group or an invitation file.
   static String caseOf(String caseId) =>
@@ -91,6 +98,9 @@ abstract final class AdminModerationPaths {
 
   /// The absolute path of the staff alerts.
   static const alertsPath = '/home/$alerts';
+
+  /// The absolute path of the stop-word list.
+  static const stopWordsPath = '/home/$stopWords';
 }
 
 /// Registers what opens a case, a case group, an invitation file, the age
@@ -117,5 +127,8 @@ void registerAdminModerationRoutes(
     )
     ..register<AdminStaffAlertsRouteContract>(
       (contract) => open(AdminModerationPaths.alertsPath),
+    )
+    ..register<AdminStopWordsRouteContract>(
+      (contract) => open(AdminModerationPaths.stopWordsPath),
     );
 }
