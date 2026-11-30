@@ -5,6 +5,7 @@ import 'package:admin_app/src/common/config/localization/app_localization_config
 import 'package:admin_app/src/common/config/router/admin_app_router.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:admin_moderation/admin_moderation.dart';
+import 'package:admin_users/admin_users.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
@@ -73,6 +74,7 @@ class ShellHarness {
     await AdminApiPackageModule().init(gh);
     await AdminAuthPackageModule().init(gh);
     await AdminModerationPackageModule().init(gh);
+    await AdminUsersPackageModule().init(gh);
     // No browser in tests: web push is unsupported.
     sl.registerSingleton<StaffWebPushGateway>(
       webPush ?? const UnsupportedStaffWebPushGateway(),

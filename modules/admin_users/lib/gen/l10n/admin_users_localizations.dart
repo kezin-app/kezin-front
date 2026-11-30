@@ -110,64 +110,16 @@ abstract class AdminUsersLocalizations {
   /// **'Users'**
   String get usersTitle;
 
-  /// No description provided for @usersColumnEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'Email'**
-  String get usersColumnEmail;
-
-  /// No description provided for @usersColumnRole.
-  ///
-  /// In en, this message translates to:
-  /// **'Role'**
-  String get usersColumnRole;
-
-  /// No description provided for @usersColumnStatus.
-  ///
-  /// In en, this message translates to:
-  /// **'Status'**
-  String get usersColumnStatus;
-
-  /// No description provided for @usersColumnVerified.
-  ///
-  /// In en, this message translates to:
-  /// **'Verified'**
-  String get usersColumnVerified;
-
-  /// No description provided for @usersColumnProfileCompleted.
-  ///
-  /// In en, this message translates to:
-  /// **'Profile completed'**
-  String get usersColumnProfileCompleted;
-
-  /// No description provided for @usersColumnCreatedAt.
-  ///
-  /// In en, this message translates to:
-  /// **'Created at'**
-  String get usersColumnCreatedAt;
-
-  /// No description provided for @usersEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No users found'**
-  String get usersEmpty;
-
-  /// No description provided for @usersLoadFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load users'**
-  String get usersLoadFailed;
-
   /// No description provided for @usersRefresh.
   ///
   /// In en, this message translates to:
-  /// **'Refresh users'**
+  /// **'Refresh'**
   String get usersRefresh;
 
   /// No description provided for @usersSearchHint.
   ///
   /// In en, this message translates to:
-  /// **'Search users'**
+  /// **'Phone, display name, user ID or event ID'**
   String get usersSearchHint;
 
   /// No description provided for @usersSearch.
@@ -176,215 +128,143 @@ abstract class AdminUsersLocalizations {
   /// **'Search'**
   String get usersSearch;
 
-  /// No description provided for @usersFiltersLabel.
+  /// No description provided for @usersSearchHelp.
   ///
   /// In en, this message translates to:
-  /// **'Filters'**
-  String get usersFiltersLabel;
+  /// **'A search by phone is recorded in the access log with the masked number.'**
+  String get usersSearchHelp;
 
-  /// No description provided for @usersFiltersClearAll.
+  /// No description provided for @usersSearchByLabel.
   ///
   /// In en, this message translates to:
-  /// **'Clear all'**
-  String get usersFiltersClearAll;
+  /// **'Search by'**
+  String get usersSearchByLabel;
 
-  /// No description provided for @usersStatusFilterLabel.
+  /// No description provided for @usersSearchByAuto.
   ///
   /// In en, this message translates to:
-  /// **'Status'**
-  String get usersStatusFilterLabel;
+  /// **'Automatic'**
+  String get usersSearchByAuto;
 
-  /// No description provided for @usersStatusFilterAll.
-  ///
-  /// In en, this message translates to:
-  /// **'All statuses'**
-  String get usersStatusFilterAll;
-
-  /// No description provided for @usersRoleFilterLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Role'**
-  String get usersRoleFilterLabel;
-
-  /// No description provided for @usersRoleFilterAll.
-  ///
-  /// In en, this message translates to:
-  /// **'All roles'**
-  String get usersRoleFilterAll;
-
-  /// No description provided for @usersVerifiedFilterLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Verified'**
-  String get usersVerifiedFilterLabel;
-
-  /// No description provided for @usersVerifiedFilterAll.
-  ///
-  /// In en, this message translates to:
-  /// **'All verification'**
-  String get usersVerifiedFilterAll;
-
-  /// No description provided for @usersProfileCompletedFilterLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Profile'**
-  String get usersProfileCompletedFilterLabel;
-
-  /// No description provided for @usersProfileCompletedFilterAll.
-  ///
-  /// In en, this message translates to:
-  /// **'All profiles'**
-  String get usersProfileCompletedFilterAll;
-
-  /// No description provided for @usersCreatedAtFilterAll.
-  ///
-  /// In en, this message translates to:
-  /// **'All dates'**
-  String get usersCreatedAtFilterAll;
-
-  /// No description provided for @usersActiveFilter.
-  ///
-  /// In en, this message translates to:
-  /// **'{label}: {value}'**
-  String usersActiveFilter(String label, String value);
-
-  /// No description provided for @usersSearchResults.
-  ///
-  /// In en, this message translates to:
-  /// **'Results for \"{search}\"'**
-  String usersSearchResults(String search);
-
-  /// No description provided for @usersRetry.
-  ///
-  /// In en, this message translates to:
-  /// **'Retry'**
-  String get usersRetry;
-
-  /// No description provided for @usersBack.
-  ///
-  /// In en, this message translates to:
-  /// **'Back'**
-  String get usersBack;
-
-  /// No description provided for @userTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'User'**
-  String get userTitle;
-
-  /// No description provided for @userLoadFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load user'**
-  String get userLoadFailed;
-
-  /// No description provided for @userCardTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'User data'**
-  String get userCardTitle;
-
-  /// No description provided for @userProfileCardTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Profile data'**
-  String get userProfileCardTitle;
-
-  /// No description provided for @userId.
-  ///
-  /// In en, this message translates to:
-  /// **'User ID'**
-  String get userId;
-
-  /// No description provided for @userProfileFullName.
-  ///
-  /// In en, this message translates to:
-  /// **'Full name'**
-  String get userProfileFullName;
-
-  /// No description provided for @userProfilePhone.
+  /// No description provided for @usersSearchByPhone.
   ///
   /// In en, this message translates to:
   /// **'Phone'**
-  String get userProfilePhone;
+  String get usersSearchByPhone;
 
-  /// No description provided for @userProfileAvatar.
+  /// No description provided for @usersSearchByDisplayName.
   ///
   /// In en, this message translates to:
-  /// **'Avatar'**
-  String get userProfileAvatar;
+  /// **'Display name'**
+  String get usersSearchByDisplayName;
 
-  /// No description provided for @userProfileCreatedAt.
+  /// No description provided for @usersSearchByUserId.
   ///
   /// In en, this message translates to:
-  /// **'Profile created at'**
-  String get userProfileCreatedAt;
+  /// **'User ID'**
+  String get usersSearchByUserId;
 
-  /// No description provided for @userProfileUpdatedAt.
+  /// No description provided for @usersSearchByEventId.
   ///
   /// In en, this message translates to:
-  /// **'Profile updated at'**
-  String get userProfileUpdatedAt;
+  /// **'Event ID'**
+  String get usersSearchByEventId;
 
-  /// No description provided for @userProfileCompletedAt.
+  /// No description provided for @usersFilters.
   ///
   /// In en, this message translates to:
-  /// **'Profile completed at'**
-  String get userProfileCompletedAt;
+  /// **'Filters'**
+  String get usersFilters;
 
-  /// No description provided for @userActionApproveDeletionRequest.
+  /// No description provided for @usersFiltersWithCount.
   ///
   /// In en, this message translates to:
-  /// **'Approve deletion request'**
-  String get userActionApproveDeletionRequest;
+  /// **'Filters ({count})'**
+  String usersFiltersWithCount(int count);
 
-  /// No description provided for @userActionBlock.
+  /// No description provided for @usersFiltersSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Block user'**
-  String get userActionBlock;
+  /// **'Narrow the list of users'**
+  String get usersFiltersSubtitle;
 
-  /// No description provided for @userActionUnblock.
+  /// No description provided for @usersFiltersReset.
   ///
   /// In en, this message translates to:
-  /// **'Unblock user'**
-  String get userActionUnblock;
+  /// **'Reset'**
+  String get usersFiltersReset;
 
-  /// No description provided for @usersPagination.
+  /// No description provided for @usersFiltersApply.
   ///
   /// In en, this message translates to:
-  /// **'Page {page} of {totalPages}'**
-  String usersPagination(int page, int totalPages);
+  /// **'Apply'**
+  String get usersFiltersApply;
 
-  /// No description provided for @usersYes.
+  /// No description provided for @usersFilterStatus.
   ///
   /// In en, this message translates to:
-  /// **'Yes'**
-  String get usersYes;
+  /// **'User status'**
+  String get usersFilterStatus;
 
-  /// No description provided for @usersNo.
+  /// No description provided for @usersFilterStatusAll.
   ///
   /// In en, this message translates to:
-  /// **'No'**
-  String get usersNo;
+  /// **'All statuses'**
+  String get usersFilterStatusAll;
 
-  /// No description provided for @usersRoleSuperAdmin.
+  /// No description provided for @usersFilterStatusActive.
   ///
   /// In en, this message translates to:
-  /// **'Super admin'**
-  String get usersRoleSuperAdmin;
+  /// **'Active'**
+  String get usersFilterStatusActive;
 
-  /// No description provided for @usersRoleAdmin.
+  /// No description provided for @usersFilterStatusBlocked.
   ///
   /// In en, this message translates to:
-  /// **'Admin'**
-  String get usersRoleAdmin;
+  /// **'Blocked'**
+  String get usersFilterStatusBlocked;
 
-  /// No description provided for @usersRoleUser.
+  /// No description provided for @usersColumnName.
   ///
   /// In en, this message translates to:
-  /// **'User'**
-  String get usersRoleUser;
+  /// **'Display name'**
+  String get usersColumnName;
+
+  /// No description provided for @usersColumnPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get usersColumnPhone;
+
+  /// No description provided for @usersColumnStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get usersColumnStatus;
+
+  /// No description provided for @usersColumnRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered'**
+  String get usersColumnRegistered;
+
+  /// No description provided for @usersErasedName.
+  ///
+  /// In en, this message translates to:
+  /// **'Erased account'**
+  String get usersErasedName;
+
+  /// No description provided for @usersNoPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'No phone'**
+  String get usersNoPhone;
+
+  /// No description provided for @usersPhoneMasked.
+  ///
+  /// In en, this message translates to:
+  /// **'•••• {last4}'**
+  String usersPhoneMasked(String last4);
 
   /// No description provided for @usersStatusActive.
   ///
@@ -392,11 +272,17 @@ abstract class AdminUsersLocalizations {
   /// **'Active'**
   String get usersStatusActive;
 
-  /// No description provided for @usersStatusBlocked.
+  /// No description provided for @usersStatusSuspended.
   ///
   /// In en, this message translates to:
-  /// **'Blocked'**
-  String get usersStatusBlocked;
+  /// **'Suspended'**
+  String get usersStatusSuspended;
+
+  /// No description provided for @usersStatusBanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Banned'**
+  String get usersStatusBanned;
 
   /// No description provided for @usersStatusDeletionRequested.
   ///
@@ -410,41 +296,77 @@ abstract class AdminUsersLocalizations {
   /// **'Deleted'**
   String get usersStatusDeleted;
 
-  /// Announced after a user detail value is copied to the clipboard.
+  /// No description provided for @usersEmptyTitle.
   ///
   /// In en, this message translates to:
-  /// **'Copied'**
-  String get userValueCopied;
+  /// **'No users found'**
+  String get usersEmptyTitle;
 
-  /// Button that applies the period chosen in the created-at filter picker.
+  /// No description provided for @usersEmptyDescription.
   ///
   /// In en, this message translates to:
-  /// **'Apply'**
-  String get usersFiltersApply;
+  /// **'There are no accounts yet.'**
+  String get usersEmptyDescription;
 
-  /// Button that closes the created-at filter picker without a change.
+  /// No description provided for @usersEmptyFilteredDescription.
   ///
   /// In en, this message translates to:
-  /// **'Cancel'**
-  String get usersFiltersCancel;
+  /// **'Nothing matches this search or filter. Check the text and the search type.'**
+  String get usersEmptyFilteredDescription;
 
-  /// Created-at filter with only a start date.
+  /// No description provided for @usersErrorTitle.
   ///
   /// In en, this message translates to:
-  /// **'from {date}'**
-  String usersCreatedAtFrom(String date);
+  /// **'The users could not be loaded'**
+  String get usersErrorTitle;
 
-  /// Created-at filter with only an end date.
+  /// No description provided for @usersErrorDescription.
   ///
   /// In en, this message translates to:
-  /// **'until {date}'**
-  String usersCreatedAtUntil(String date);
+  /// **'Try again in a moment.'**
+  String get usersErrorDescription;
 
-  /// Created-at filter whose start and end dates are stored in reverse order; shown as stored.
+  /// No description provided for @usersOfflineTitle.
   ///
   /// In en, this message translates to:
-  /// **'{from} – {to}'**
-  String usersCreatedAtRange(String from, String to);
+  /// **'No connection'**
+  String get usersOfflineTitle;
+
+  /// No description provided for @usersOfflineDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get usersOfflineDescription;
+
+  /// No description provided for @usersSearchRefusedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This search cannot be run'**
+  String get usersSearchRefusedTitle;
+
+  /// No description provided for @usersErrorSearchInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The search text does not fit the search type: a phone is written with the country code (+7…), an ID is a UUID, and the text is up to 100 characters.'**
+  String get usersErrorSearchInvalid;
+
+  /// No description provided for @usersRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get usersRetry;
+
+  /// No description provided for @usersOpenUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The profile is not available yet.'**
+  String get usersOpenUnavailable;
+
+  /// No description provided for @usersPagination.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {total}'**
+  String usersPagination(int page, int total);
 }
 
 class _AdminUsersLocalizationsDelegate

@@ -15,182 +15,141 @@ class AdminUsersLocalizationsRu extends AdminUsersLocalizations {
   String get usersTitle => 'Пользователи';
 
   @override
-  String get usersColumnEmail => 'Электронная почта';
+  String get usersRefresh => 'Обновить';
 
   @override
-  String get usersColumnRole => 'Роль';
-
-  @override
-  String get usersColumnStatus => 'Статус';
-
-  @override
-  String get usersColumnVerified => 'Подтвержден';
-
-  @override
-  String get usersColumnProfileCompleted => 'Профиль заполнен';
-
-  @override
-  String get usersColumnCreatedAt => 'Дата создания';
-
-  @override
-  String get usersEmpty => 'Пользователи не найдены';
-
-  @override
-  String get usersLoadFailed => 'Не удалось загрузить пользователей';
-
-  @override
-  String get usersRefresh => 'Обновить пользователей';
-
-  @override
-  String get usersSearchHint => 'Поиск пользователей';
+  String get usersSearchHint => 'Телефон, имя, ID пользователя или ID события';
 
   @override
   String get usersSearch => 'Найти';
 
   @override
-  String get usersFiltersLabel => 'Фильтры';
+  String get usersSearchHelp =>
+      'Поиск по телефону записывается в журнал доступа с замаскированным номером.';
 
   @override
-  String get usersFiltersClearAll => 'Сбросить все';
+  String get usersSearchByLabel => 'Искать по';
 
   @override
-  String get usersStatusFilterLabel => 'Статус';
+  String get usersSearchByAuto => 'Автоматически';
 
   @override
-  String get usersStatusFilterAll => 'Все статусы';
+  String get usersSearchByPhone => 'Телефон';
 
   @override
-  String get usersRoleFilterLabel => 'Роль';
+  String get usersSearchByDisplayName => 'Имя';
 
   @override
-  String get usersRoleFilterAll => 'Все роли';
+  String get usersSearchByUserId => 'ID пользователя';
 
   @override
-  String get usersVerifiedFilterLabel => 'Подтвержден';
+  String get usersSearchByEventId => 'ID события';
 
   @override
-  String get usersVerifiedFilterAll => 'Все подтверждения';
+  String get usersFilters => 'Фильтры';
 
   @override
-  String get usersProfileCompletedFilterLabel => 'Профиль';
-
-  @override
-  String get usersProfileCompletedFilterAll => 'Все профили';
-
-  @override
-  String get usersCreatedAtFilterAll => 'Все даты';
-
-  @override
-  String usersActiveFilter(String label, String value) {
-    return '$label: $value';
+  String usersFiltersWithCount(int count) {
+    return 'Фильтры ($count)';
   }
 
   @override
-  String usersSearchResults(String search) {
-    return 'Результаты для \"$search\"';
-  }
+  String get usersFiltersSubtitle => 'Сузить список пользователей';
 
   @override
-  String get usersRetry => 'Повторить';
-
-  @override
-  String get usersBack => 'Назад';
-
-  @override
-  String get userTitle => 'Пользователь';
-
-  @override
-  String get userLoadFailed => 'Не удалось загрузить пользователя';
-
-  @override
-  String get userCardTitle => 'Данные пользователя';
-
-  @override
-  String get userProfileCardTitle => 'Данные профиля';
-
-  @override
-  String get userId => 'ID пользователя';
-
-  @override
-  String get userProfileFullName => 'Полное имя';
-
-  @override
-  String get userProfilePhone => 'Телефон';
-
-  @override
-  String get userProfileAvatar => 'Аватар';
-
-  @override
-  String get userProfileCreatedAt => 'Профиль создан';
-
-  @override
-  String get userProfileUpdatedAt => 'Профиль обновлен';
-
-  @override
-  String get userProfileCompletedAt => 'Профиль заполнен';
-
-  @override
-  String get userActionApproveDeletionRequest => 'Одобрить запрос на удаление';
-
-  @override
-  String get userActionBlock => 'Заблокировать пользователя';
-
-  @override
-  String get userActionUnblock => 'Разблокировать пользователя';
-
-  @override
-  String usersPagination(int page, int totalPages) {
-    return 'Страница $page из $totalPages';
-  }
-
-  @override
-  String get usersYes => 'Да';
-
-  @override
-  String get usersNo => 'Нет';
-
-  @override
-  String get usersRoleSuperAdmin => 'Суперадминистратор';
-
-  @override
-  String get usersRoleAdmin => 'Администратор';
-
-  @override
-  String get usersRoleUser => 'Пользователь';
-
-  @override
-  String get usersStatusActive => 'Активен';
-
-  @override
-  String get usersStatusBlocked => 'Заблокирован';
-
-  @override
-  String get usersStatusDeletionRequested => 'Запрошено удаление';
-
-  @override
-  String get usersStatusDeleted => 'Удален';
-
-  @override
-  String get userValueCopied => 'Скопировано';
+  String get usersFiltersReset => 'Сбросить';
 
   @override
   String get usersFiltersApply => 'Применить';
 
   @override
-  String get usersFiltersCancel => 'Отмена';
+  String get usersFilterStatus => 'Статус пользователя';
 
   @override
-  String usersCreatedAtFrom(String date) {
-    return 'с $date';
+  String get usersFilterStatusAll => 'Все статусы';
+
+  @override
+  String get usersFilterStatusActive => 'Активные';
+
+  @override
+  String get usersFilterStatusBlocked => 'Заблокированные';
+
+  @override
+  String get usersColumnName => 'Имя';
+
+  @override
+  String get usersColumnPhone => 'Телефон';
+
+  @override
+  String get usersColumnStatus => 'Статус';
+
+  @override
+  String get usersColumnRegistered => 'Регистрация';
+
+  @override
+  String get usersErasedName => 'Удалённый аккаунт';
+
+  @override
+  String get usersNoPhone => 'Нет телефона';
+
+  @override
+  String usersPhoneMasked(String last4) {
+    return '•••• $last4';
   }
 
   @override
-  String usersCreatedAtUntil(String date) {
-    return 'по $date';
-  }
+  String get usersStatusActive => 'Активен';
 
   @override
-  String usersCreatedAtRange(String from, String to) {
-    return '$from – $to';
+  String get usersStatusSuspended => 'Приостановлен';
+
+  @override
+  String get usersStatusBanned => 'Заблокирован';
+
+  @override
+  String get usersStatusDeletionRequested => 'Запрошено удаление';
+
+  @override
+  String get usersStatusDeleted => 'Удалён';
+
+  @override
+  String get usersEmptyTitle => 'Пользователи не найдены';
+
+  @override
+  String get usersEmptyDescription => 'Аккаунтов пока нет.';
+
+  @override
+  String get usersEmptyFilteredDescription =>
+      'Ничего не подходит под этот поиск или фильтр. Проверьте текст и тип поиска.';
+
+  @override
+  String get usersErrorTitle => 'Не удалось загрузить пользователей';
+
+  @override
+  String get usersErrorDescription => 'Попробуйте ещё раз чуть позже.';
+
+  @override
+  String get usersOfflineTitle => 'Нет соединения';
+
+  @override
+  String get usersOfflineDescription =>
+      'Проверьте соединение и попробуйте снова.';
+
+  @override
+  String get usersSearchRefusedTitle => 'Этот поиск выполнить нельзя';
+
+  @override
+  String get usersErrorSearchInvalid =>
+      'Текст не подходит к типу поиска: телефон пишется с кодом страны (+7…), ID — это UUID, длина текста — до 100 символов.';
+
+  @override
+  String get usersRetry => 'Повторить';
+
+  @override
+  String get usersOpenUnavailable => 'Профиль пока недоступен.';
+
+  @override
+  String usersPagination(int page, int total) {
+    return 'Страница $page из $total';
   }
 }

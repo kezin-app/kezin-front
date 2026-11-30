@@ -15,154 +15,96 @@ class AdminUsersLocalizationsEn extends AdminUsersLocalizations {
   String get usersTitle => 'Users';
 
   @override
-  String get usersColumnEmail => 'Email';
+  String get usersRefresh => 'Refresh';
 
   @override
-  String get usersColumnRole => 'Role';
-
-  @override
-  String get usersColumnStatus => 'Status';
-
-  @override
-  String get usersColumnVerified => 'Verified';
-
-  @override
-  String get usersColumnProfileCompleted => 'Profile completed';
-
-  @override
-  String get usersColumnCreatedAt => 'Created at';
-
-  @override
-  String get usersEmpty => 'No users found';
-
-  @override
-  String get usersLoadFailed => 'Could not load users';
-
-  @override
-  String get usersRefresh => 'Refresh users';
-
-  @override
-  String get usersSearchHint => 'Search users';
+  String get usersSearchHint => 'Phone, display name, user ID or event ID';
 
   @override
   String get usersSearch => 'Search';
 
   @override
-  String get usersFiltersLabel => 'Filters';
+  String get usersSearchHelp =>
+      'A search by phone is recorded in the access log with the masked number.';
 
   @override
-  String get usersFiltersClearAll => 'Clear all';
+  String get usersSearchByLabel => 'Search by';
 
   @override
-  String get usersStatusFilterLabel => 'Status';
+  String get usersSearchByAuto => 'Automatic';
 
   @override
-  String get usersStatusFilterAll => 'All statuses';
+  String get usersSearchByPhone => 'Phone';
 
   @override
-  String get usersRoleFilterLabel => 'Role';
+  String get usersSearchByDisplayName => 'Display name';
 
   @override
-  String get usersRoleFilterAll => 'All roles';
+  String get usersSearchByUserId => 'User ID';
 
   @override
-  String get usersVerifiedFilterLabel => 'Verified';
+  String get usersSearchByEventId => 'Event ID';
 
   @override
-  String get usersVerifiedFilterAll => 'All verification';
+  String get usersFilters => 'Filters';
 
   @override
-  String get usersProfileCompletedFilterLabel => 'Profile';
-
-  @override
-  String get usersProfileCompletedFilterAll => 'All profiles';
-
-  @override
-  String get usersCreatedAtFilterAll => 'All dates';
-
-  @override
-  String usersActiveFilter(String label, String value) {
-    return '$label: $value';
+  String usersFiltersWithCount(int count) {
+    return 'Filters ($count)';
   }
 
   @override
-  String usersSearchResults(String search) {
-    return 'Results for \"$search\"';
+  String get usersFiltersSubtitle => 'Narrow the list of users';
+
+  @override
+  String get usersFiltersReset => 'Reset';
+
+  @override
+  String get usersFiltersApply => 'Apply';
+
+  @override
+  String get usersFilterStatus => 'User status';
+
+  @override
+  String get usersFilterStatusAll => 'All statuses';
+
+  @override
+  String get usersFilterStatusActive => 'Active';
+
+  @override
+  String get usersFilterStatusBlocked => 'Blocked';
+
+  @override
+  String get usersColumnName => 'Display name';
+
+  @override
+  String get usersColumnPhone => 'Phone';
+
+  @override
+  String get usersColumnStatus => 'Status';
+
+  @override
+  String get usersColumnRegistered => 'Registered';
+
+  @override
+  String get usersErasedName => 'Erased account';
+
+  @override
+  String get usersNoPhone => 'No phone';
+
+  @override
+  String usersPhoneMasked(String last4) {
+    return '•••• $last4';
   }
-
-  @override
-  String get usersRetry => 'Retry';
-
-  @override
-  String get usersBack => 'Back';
-
-  @override
-  String get userTitle => 'User';
-
-  @override
-  String get userLoadFailed => 'Could not load user';
-
-  @override
-  String get userCardTitle => 'User data';
-
-  @override
-  String get userProfileCardTitle => 'Profile data';
-
-  @override
-  String get userId => 'User ID';
-
-  @override
-  String get userProfileFullName => 'Full name';
-
-  @override
-  String get userProfilePhone => 'Phone';
-
-  @override
-  String get userProfileAvatar => 'Avatar';
-
-  @override
-  String get userProfileCreatedAt => 'Profile created at';
-
-  @override
-  String get userProfileUpdatedAt => 'Profile updated at';
-
-  @override
-  String get userProfileCompletedAt => 'Profile completed at';
-
-  @override
-  String get userActionApproveDeletionRequest => 'Approve deletion request';
-
-  @override
-  String get userActionBlock => 'Block user';
-
-  @override
-  String get userActionUnblock => 'Unblock user';
-
-  @override
-  String usersPagination(int page, int totalPages) {
-    return 'Page $page of $totalPages';
-  }
-
-  @override
-  String get usersYes => 'Yes';
-
-  @override
-  String get usersNo => 'No';
-
-  @override
-  String get usersRoleSuperAdmin => 'Super admin';
-
-  @override
-  String get usersRoleAdmin => 'Admin';
-
-  @override
-  String get usersRoleUser => 'User';
 
   @override
   String get usersStatusActive => 'Active';
 
   @override
-  String get usersStatusBlocked => 'Blocked';
+  String get usersStatusSuspended => 'Suspended';
+
+  @override
+  String get usersStatusBanned => 'Banned';
 
   @override
   String get usersStatusDeletionRequested => 'Deletion requested';
@@ -171,26 +113,42 @@ class AdminUsersLocalizationsEn extends AdminUsersLocalizations {
   String get usersStatusDeleted => 'Deleted';
 
   @override
-  String get userValueCopied => 'Copied';
+  String get usersEmptyTitle => 'No users found';
 
   @override
-  String get usersFiltersApply => 'Apply';
+  String get usersEmptyDescription => 'There are no accounts yet.';
 
   @override
-  String get usersFiltersCancel => 'Cancel';
+  String get usersEmptyFilteredDescription =>
+      'Nothing matches this search or filter. Check the text and the search type.';
 
   @override
-  String usersCreatedAtFrom(String date) {
-    return 'from $date';
-  }
+  String get usersErrorTitle => 'The users could not be loaded';
 
   @override
-  String usersCreatedAtUntil(String date) {
-    return 'until $date';
-  }
+  String get usersErrorDescription => 'Try again in a moment.';
 
   @override
-  String usersCreatedAtRange(String from, String to) {
-    return '$from – $to';
+  String get usersOfflineTitle => 'No connection';
+
+  @override
+  String get usersOfflineDescription => 'Check your connection and try again.';
+
+  @override
+  String get usersSearchRefusedTitle => 'This search cannot be run';
+
+  @override
+  String get usersErrorSearchInvalid =>
+      'The search text does not fit the search type: a phone is written with the country code (+7…), an ID is a UUID, and the text is up to 100 characters.';
+
+  @override
+  String get usersRetry => 'Try again';
+
+  @override
+  String get usersOpenUnavailable => 'The profile is not available yet.';
+
+  @override
+  String usersPagination(int page, int total) {
+    return 'Page $page of $total';
   }
 }

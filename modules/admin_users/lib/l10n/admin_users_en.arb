@@ -1,122 +1,70 @@
 {
   "@@locale": "en",
   "usersTitle": "Users",
-  "usersColumnEmail": "Email",
-  "usersColumnRole": "Role",
-  "usersColumnStatus": "Status",
-  "usersColumnVerified": "Verified",
-  "usersColumnProfileCompleted": "Profile completed",
-  "usersColumnCreatedAt": "Created at",
-  "usersEmpty": "No users found",
-  "usersLoadFailed": "Could not load users",
-  "usersRefresh": "Refresh users",
-  "usersSearchHint": "Search users",
+  "usersRefresh": "Refresh",
+  "usersSearchHint": "Phone, display name, user ID or event ID",
   "usersSearch": "Search",
-  "usersFiltersLabel": "Filters",
-  "usersFiltersClearAll": "Clear all",
-  "usersStatusFilterLabel": "Status",
-  "usersStatusFilterAll": "All statuses",
-  "usersRoleFilterLabel": "Role",
-  "usersRoleFilterAll": "All roles",
-  "usersVerifiedFilterLabel": "Verified",
-  "usersVerifiedFilterAll": "All verification",
-  "usersProfileCompletedFilterLabel": "Profile",
-  "usersProfileCompletedFilterAll": "All profiles",
-  "usersCreatedAtFilterAll": "All dates",
-  "usersActiveFilter": "{label}: {value}",
-  "@usersActiveFilter": {
+  "usersSearchHelp": "A search by phone is recorded in the access log with the masked number.",
+  "usersSearchByLabel": "Search by",
+  "usersSearchByAuto": "Automatic",
+  "usersSearchByPhone": "Phone",
+  "usersSearchByDisplayName": "Display name",
+  "usersSearchByUserId": "User ID",
+  "usersSearchByEventId": "Event ID",
+  "usersFilters": "Filters",
+  "usersFiltersWithCount": "Filters ({count})",
+  "@usersFiltersWithCount": {
     "placeholders": {
-      "label": {
-        "type": "String"
-      },
-      "value": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "usersFiltersSubtitle": "Narrow the list of users",
+  "usersFiltersReset": "Reset",
+  "usersFiltersApply": "Apply",
+  "usersFilterStatus": "User status",
+  "usersFilterStatusAll": "All statuses",
+  "usersFilterStatusActive": "Active",
+  "usersFilterStatusBlocked": "Blocked",
+  "usersColumnName": "Display name",
+  "usersColumnPhone": "Phone",
+  "usersColumnStatus": "Status",
+  "usersColumnRegistered": "Registered",
+  "usersErasedName": "Erased account",
+  "usersNoPhone": "No phone",
+  "usersPhoneMasked": "•••• {last4}",
+  "@usersPhoneMasked": {
+    "placeholders": {
+      "last4": {
         "type": "String"
       }
     }
   },
-  "usersSearchResults": "Results for \"{search}\"",
-  "@usersSearchResults": {
-    "placeholders": {
-      "search": {
-        "type": "String"
-      }
-    }
-  },
-  "usersRetry": "Retry",
-  "usersBack": "Back",
-  "userTitle": "User",
-  "userLoadFailed": "Could not load user",
-  "userCardTitle": "User data",
-  "userProfileCardTitle": "Profile data",
-  "userId": "User ID",
-  "userProfileFullName": "Full name",
-  "userProfilePhone": "Phone",
-  "userProfileAvatar": "Avatar",
-  "userProfileCreatedAt": "Profile created at",
-  "userProfileUpdatedAt": "Profile updated at",
-  "userProfileCompletedAt": "Profile completed at",
-  "userActionApproveDeletionRequest": "Approve deletion request",
-  "userActionBlock": "Block user",
-  "userActionUnblock": "Unblock user",
-  "usersPagination": "Page {page} of {totalPages}",
+  "usersStatusActive": "Active",
+  "usersStatusSuspended": "Suspended",
+  "usersStatusBanned": "Banned",
+  "usersStatusDeletionRequested": "Deletion requested",
+  "usersStatusDeleted": "Deleted",
+  "usersEmptyTitle": "No users found",
+  "usersEmptyDescription": "There are no accounts yet.",
+  "usersEmptyFilteredDescription": "Nothing matches this search or filter. Check the text and the search type.",
+  "usersErrorTitle": "The users could not be loaded",
+  "usersErrorDescription": "Try again in a moment.",
+  "usersOfflineTitle": "No connection",
+  "usersOfflineDescription": "Check your connection and try again.",
+  "usersSearchRefusedTitle": "This search cannot be run",
+  "usersErrorSearchInvalid": "The search text does not fit the search type: a phone is written with the country code (+7…), an ID is a UUID, and the text is up to 100 characters.",
+  "usersRetry": "Try again",
+  "usersOpenUnavailable": "The profile is not available yet.",
+  "usersPagination": "Page {page} of {total}",
   "@usersPagination": {
     "placeholders": {
       "page": {
         "type": "int"
       },
-      "totalPages": {
+      "total": {
         "type": "int"
-      }
-    }
-  },
-  "usersYes": "Yes",
-  "usersNo": "No",
-  "usersRoleSuperAdmin": "Super admin",
-  "usersRoleAdmin": "Admin",
-  "usersRoleUser": "User",
-  "usersStatusActive": "Active",
-  "usersStatusBlocked": "Blocked",
-  "usersStatusDeletionRequested": "Deletion requested",
-  "usersStatusDeleted": "Deleted",
-  "userValueCopied": "Copied",
-  "@userValueCopied": {
-    "description": "Announced after a user detail value is copied to the clipboard."
-  },
-  "usersFiltersApply": "Apply",
-  "@usersFiltersApply": {
-    "description": "Button that applies the period chosen in the created-at filter picker."
-  },
-  "usersFiltersCancel": "Cancel",
-  "@usersFiltersCancel": {
-    "description": "Button that closes the created-at filter picker without a change."
-  },
-  "usersCreatedAtFrom": "from {date}",
-  "@usersCreatedAtFrom": {
-    "description": "Created-at filter with only a start date.",
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "usersCreatedAtUntil": "until {date}",
-  "@usersCreatedAtUntil": {
-    "description": "Created-at filter with only an end date.",
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "usersCreatedAtRange": "{from} – {to}",
-  "@usersCreatedAtRange": {
-    "description": "Created-at filter whose start and end dates are stored in reverse order; shown as stored.",
-    "placeholders": {
-      "from": {
-        "type": "String"
-      },
-      "to": {
-        "type": "String"
       }
     }
   }
