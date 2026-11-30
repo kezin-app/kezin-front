@@ -135,6 +135,70 @@ class AccountRestrictedRouteArgs {
 }
 
 /// generated route for
+/// [DeleteAccountScreen]
+class DeleteAccountRoute extends PageRouteInfo<DeleteAccountRouteArgs> {
+  DeleteAccountRoute({
+    required void Function(DateTime) onRequested,
+    DeleteAccountReason reason = DeleteAccountReason.userRequest,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         DeleteAccountRoute.name,
+         args: DeleteAccountRouteArgs(
+           onRequested: onRequested,
+           reason: reason,
+           key: key,
+         ),
+         initialChildren: children,
+       );
+
+  static const String name = 'DeleteAccountRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<DeleteAccountRouteArgs>();
+      return WrappedRoute(
+        child: DeleteAccountScreen(
+          onRequested: args.onRequested,
+          reason: args.reason,
+          key: args.key,
+        ),
+      );
+    },
+  );
+}
+
+class DeleteAccountRouteArgs {
+  const DeleteAccountRouteArgs({
+    required this.onRequested,
+    this.reason = DeleteAccountReason.userRequest,
+    this.key,
+  });
+
+  final void Function(DateTime) onRequested;
+
+  final DeleteAccountReason reason;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'DeleteAccountRouteArgs{onRequested: $onRequested, reason: $reason, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! DeleteAccountRouteArgs) return false;
+    return reason == other.reason && key == other.key;
+  }
+
+  @override
+  int get hashCode => reason.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [ProfileEditorScreen]
 class ProfileEditorRoute extends PageRouteInfo<void> {
   const ProfileEditorRoute({List<PageRouteInfo>? children})

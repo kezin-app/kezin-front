@@ -19,6 +19,8 @@ class _MockBloc extends Mock implements SettingsBloc {}
 void main() {
   late _MockBloc bloc;
   late int languageTaps;
+  late int deleteTaps;
+  late int withdrawTaps;
 
   setUpAll(() {
     registerFallbackValue(const SettingsEvent.started());
@@ -27,6 +29,8 @@ void main() {
   setUp(() {
     bloc = _MockBloc();
     languageTaps = 0;
+    deleteTaps = 0;
+    withdrawTaps = 0;
     when(() => bloc.stream).thenAnswer((_) => const Stream.empty());
     when(() => bloc.add(any())).thenReturn(null);
     when(bloc.close).thenAnswer((_) async {});
@@ -60,6 +64,8 @@ void main() {
               onLanguageTap: () => languageTaps++,
               onAppearanceTap: () {},
               onNotificationsTap: () {},
+              onDeleteAccount: () => deleteTaps++,
+              onWithdrawPersonalData: () => withdrawTaps++,
             ),
           ),
         ),
@@ -78,7 +84,7 @@ void main() {
   ) async {
     await pump(tester, loaded);
 
-    expect(find.byType(KezinCheckbox), findsNWidgets(2));
+    expect(find.byType(KezinCheckbox), findsNWidgets(3));
     expect(find.text('Precise location'), findsOneWidget);
     expect(find.text('Marketing messages'), findsOneWidget);
     expect(
@@ -92,8 +98,9 @@ void main() {
         .map((box) => box.selection)
         .toList();
     expect(boxes, [
-      KezinCheckboxSelection.unchecked,
-      KezinCheckboxSelection.checked,
+      KezinCheckboxSelection.checked, // C1, given at registration
+      KezinCheckboxSelection.unchecked, // C2
+      KezinCheckboxSelection.checked, // C5
     ]);
   });
 
@@ -118,6 +125,26 @@ void main() {
         granted: false,
       ),
     ]);
+  });
+
+  testWidgets('unticking C1 asks to confirm the deletion (A7)', (tester) async {
+    await pump(tester, loaded);
+
+    await tester.tap(find.text('Personal data processing'));
+    await tester.pump();
+
+    expect(withdrawTaps, 1);
+    verifyNever(() => bloc.add(any()));
+  });
+
+  testWidgets('Delete account opens the deletion flow', (tester) async {
+    await pump(tester, loaded);
+
+    await tester.ensureVisible(find.text('Delete account'));
+    await tester.tap(find.text('Delete account'));
+    await tester.pump();
+
+    expect(deleteTaps, 1);
   });
 
   testWidgets('the personalization switch turns the feed mode off', (

@@ -520,4 +520,70 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
 
   @override
   String get sessionsErrorTitle => 'Құрылғыларды жүктеу мүмкін болмады';
+
+  @override
+  String get deleteAccountTitle => 'Аккаунтты жою';
+
+  @override
+  String get deleteAccountHeadline => 'Аккаунтты жою керек пе?';
+
+  @override
+  String get deleteAccountIntro =>
+      'Жалғастырмас бұрын не болатынын біліп алыңыз:';
+
+  @override
+  String deleteAccountEvents(int events, int participants) {
+    String _temp0 = intl.Intl.pluralLogic(
+      events,
+      locale: localeName,
+      other:
+          'Алдағы $events іс-шараңыз бас тартылады, қатысушылар ($participants) хабардар етіледі.',
+      zero: 'Бас тартатын алдағы іс-шараларыңыз жоқ.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deleteAccountJoins(int joins, int waitlist) {
+    String _temp0 = intl.Intl.pluralLogic(
+      joins,
+      locale: localeName,
+      other: 'Сіз қатысатын $joins іс-шара жоспарларыңыздан алынады.',
+      zero: 'Сіз ешбір іс-шараға қатыспайсыз.',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      waitlist,
+      locale: localeName,
+      other: 'Сіз сондай-ақ $waitlist күту тізімінен шығасыз.',
+      zero: '',
+    );
+    return '$_temp0 $_temp1';
+  }
+
+  @override
+  String deleteAccountErasure(int days) {
+    return 'Жеке деректеріңіз ең кеш дегенде $days жұмыс күні ішінде жойылады. Сіз бірден шығасыз және қайта кіре алмайсыз.';
+  }
+
+  @override
+  String get deleteAccountDeletedUser =>
+      'Басқа адамдар профиліңізді «Жойылған пайдаланушы» ретінде көреді.';
+
+  @override
+  String get deleteAccountAction => 'Аккаунтты жою';
+
+  @override
+  String get deleteAccountDialogTitle => 'Аккаунтты жою керек пе?';
+
+  @override
+  String get deleteAccountDialogMessage => 'Мұны болдырмау мүмкін емес.';
+
+  @override
+  String get deleteAccountConfirm => 'Аккаунтты жою';
+
+  @override
+  String get deleteAccountLoadingTitle => 'Аккаунт тексерілуде';
+
+  @override
+  String get deleteAccountErrorTitle => 'Мәліметтерді жүктеу мүмкін болмады';
 }

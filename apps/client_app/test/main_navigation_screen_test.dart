@@ -1084,6 +1084,42 @@ void main() {
   });
 
   group('buildClientRouteRegistry', () {
+    test('DeleteAccountRouteContract opens the deletion flow (102.7)', () {
+      final request = SignInRequest();
+      addTearDown(request.dispose);
+      final registration = RegistrationRequest();
+      addTearDown(registration.dispose);
+      final opened = <DeleteAccountRouteContract>[];
+      final registry = buildClientRouteRegistry(
+        request,
+        registration,
+        openPhoneVerification: () async => true,
+        openAccountDeletion: opened.add,
+      );
+
+      const contract = DeleteAccountRouteContract(
+        reason: DeleteAccountReason.consentWithdrawn,
+      );
+      registry.open(contract);
+
+      expect(opened, [contract]);
+    });
+
+    test('without an opener the contract is not registered', () {
+      final request = SignInRequest();
+      addTearDown(request.dispose);
+      final registration = RegistrationRequest();
+      addTearDown(registration.dispose);
+
+      final registry = buildClientRouteRegistry(
+        request,
+        registration,
+        openPhoneVerification: () async => true,
+      );
+
+      expect(registry.canOpen(const DeleteAccountRouteContract()), isFalse);
+    });
+
     for (final mode in SignInMode.values) {
       test('SignInRouteContract($mode) requests sign-in', () {
         final request = SignInRequest();

@@ -60,6 +60,7 @@ class _AppState extends State<App> {
     isSignedIn: () => _userBloc.state.user != null,
     openPublicProfile: _openPublicProfile,
     openProfileWall: _openProfileWall,
+    openAccountDeletion: _openAccountDeletion,
     savePendingIntent: (intent) async {
       final result = await sl<SavePendingIntentUseCase>()(intent);
       result.fold(
@@ -132,6 +133,29 @@ class _AppState extends State<App> {
   void _openPublicProfile(String userId) {
     _appRouter.removeWhere((route) => route.name == ProfileWallRoute.name);
     unawaited(_appRouter.push(PublicProfileRoute(userId: userId)));
+  }
+
+  /// The deletion flow (Story 102.7): the consequences, then the
+  /// confirmation. A requested deletion ends the session on the server, so
+  /// the tokens go, the flow closes and the deletion-pending state shows
+  /// (BRQ-01 A19).
+  void _openAccountDeletion(DeleteAccountRouteContract contract) => unawaited(
+    _appRouter.push(
+      DeleteAccountRoute(
+        reason: contract.reason,
+        onRequested: (dueOn) => unawaited(_onDeletionRequested(dueOn)),
+      ),
+    ),
+  );
+
+  Future<void> _onDeletionRequested(DateTime dueOn) async {
+    try {
+      await sl<TokenStorage>().clearTokens();
+    } on Object catch (error, stackTrace) {
+      sl<Talker>().error('Tokens not cleared', error, stackTrace);
+    }
+    _appRouter.removeWhere((route) => route.name == DeleteAccountRoute.name);
+    _accountState.handle(AccountDeletionPendingReport(dueOn: dueOn));
   }
 
   /// A guest meets the registration wall; no profile request is made.

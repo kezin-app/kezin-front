@@ -15,6 +15,8 @@ class SettingsContent extends StatelessWidget {
     required this.onLanguageTap,
     required this.onAppearanceTap,
     required this.onNotificationsTap,
+    required this.onDeleteAccount,
+    required this.onWithdrawPersonalData,
     super.key,
   });
 
@@ -22,6 +24,13 @@ class SettingsContent extends StatelessWidget {
   final VoidCallback onLanguageTap;
   final VoidCallback onAppearanceTap;
   final VoidCallback onNotificationsTap;
+
+  /// "Delete account" (BRQ-02 S5).
+  final VoidCallback onDeleteAccount;
+
+  /// The C1 checkbox was unticked: withdrawing it means deleting the
+  /// account, which the screen confirms first (BRQ-02 A7).
+  final VoidCallback onWithdrawPersonalData;
 
   @override
   Widget build(BuildContext context) {
@@ -98,6 +107,18 @@ class SettingsContent extends StatelessWidget {
                       ),
                     ),
                     KezinCheckbox(
+                      selection: data.personalData.granted
+                          ? KezinCheckboxSelection.checked
+                          : KezinCheckboxSelection.unchecked,
+                      label: l10n.settingsConsentPersonalDataLabel,
+                      description: l10n.settingsConsentPersonalDataDescription,
+                      // Only unticking does anything: it asks to delete the
+                      // account (A7); the box stays ticked meanwhile.
+                      onChanged: (granted) {
+                        if (!granted) onWithdrawPersonalData();
+                      },
+                    ),
+                    KezinCheckbox(
                       selection: data.location.granted
                           ? KezinCheckboxSelection.checked
                           : KezinCheckboxSelection.unchecked,
@@ -132,6 +153,16 @@ class SettingsContent extends StatelessWidget {
                           granted: granted,
                         ),
                       ),
+                    ),
+                    KezinListGroup(
+                      rounded: true,
+                      children: [
+                        KezinListAction(
+                          title: l10n.settingsDeleteAccount,
+                          tone: KezinActionTone.destructive,
+                          onPressed: onDeleteAccount,
+                        ),
+                      ],
                     ),
                   ],
                 ),

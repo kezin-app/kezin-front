@@ -277,6 +277,48 @@ abstract class ClientPreferencesLocalizations {
   /// In en, this message translates to:
   /// **'Just a moment.'**
   String get settingsLoadingDescription;
+
+  /// Consent C1 checkbox label (given at registration).
+  ///
+  /// In en, this message translates to:
+  /// **'Personal data processing'**
+  String get settingsConsentPersonalDataLabel;
+
+  /// Consent C1 checkbox description (BRQ-02 A7).
+  ///
+  /// In en, this message translates to:
+  /// **'Needed to have an account. Withdrawing it deletes your account.'**
+  String get settingsConsentPersonalDataDescription;
+
+  /// Title of the Dialog shown when C1 is unticked.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw this consent?'**
+  String get settingsWithdrawTitle;
+
+  /// Message of the Dialog shown when C1 is unticked.
+  ///
+  /// In en, this message translates to:
+  /// **'Without it Kezin cannot keep your account. Continuing starts the deletion of your account; you will see what happens and confirm before anything is deleted.'**
+  String get settingsWithdrawMessage;
+
+  /// Continues into the account deletion flow.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get settingsWithdrawContinue;
+
+  /// Destructive row that opens the account deletion flow.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get settingsDeleteAccount;
+
+  /// Closes a Dialog without doing anything.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get dismiss;
 }
 
 class _ClientPreferencesLocalizationsDelegate

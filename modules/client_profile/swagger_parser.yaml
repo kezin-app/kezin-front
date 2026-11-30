@@ -53,3 +53,8 @@ swagger_parser:
       output_directory: lib/src/features/sessions/data/api
       generation:
         root_api_class_name: KezinSessionsApi
+    account_deletion:
+      schema_path: openapi/account_deletion.yaml
+      output_directory: lib/src/features/delete_account/data/api
+      generation:
+        root_api_class_name: KezinAccountDeletionApi

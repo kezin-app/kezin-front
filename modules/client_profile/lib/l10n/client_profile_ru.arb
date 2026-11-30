@@ -226,5 +226,18 @@
   "revokeCurrentDialogTitle": "Выйти на этом устройстве?",
   "revokeCurrentDialogMessage": "На этом устройстве нужно будет войти снова.",
   "sessionsOfflineTitle": "Нет подключения",
-  "sessionsErrorTitle": "Не удалось загрузить устройства"
+  "sessionsErrorTitle": "Не удалось загрузить устройства",
+  "deleteAccountTitle": "Удаление аккаунта",
+  "deleteAccountHeadline": "Удалить аккаунт?",
+  "deleteAccountIntro": "Прежде чем продолжить, вот что произойдёт:",
+  "deleteAccountEvents": "{events, plural, =0{У вас нет предстоящих событий для отмены.} one{Ваше предстоящее событие будет отменено, участников ({participants}) уведомят.} few{Ваши {events} предстоящих события будут отменены, участников ({participants}) уведомят.} many{Ваши {events} предстоящих событий будут отменены, участников ({participants}) уведомят.} other{Ваши {events} предстоящих событий будут отменены, участников ({participants}) уведомят.}}",
+  "deleteAccountJoins": "{joins, plural, =0{Вы ни в одном событии не участвуете.} one{{joins} событие, в котором вы участвуете, уберут из ваших планов.} few{{joins} события, в которых вы участвуете, уберут из ваших планов.} many{{joins} событий, в которых вы участвуете, уберут из ваших планов.} other{{joins} событий, в которых вы участвуете, уберут из ваших планов.}} {waitlist, plural, =0{} one{Вы также покинете {waitlist} лист ожидания.} few{Вы также покинете {waitlist} листа ожидания.} many{Вы также покинете {waitlist} листов ожидания.} other{Вы также покинете {waitlist} листов ожидания.}}",
+  "deleteAccountErasure": "Ваши персональные данные будут удалены не позднее чем через {days} рабочих дней. Вы выйдете сразу и больше не сможете войти.",
+  "deleteAccountDeletedUser": "Другие люди увидят ваш профиль как «Удалённый пользователь».",
+  "deleteAccountAction": "Удалить аккаунт",
+  "deleteAccountDialogTitle": "Удалить аккаунт?",
+  "deleteAccountDialogMessage": "Это нельзя отменить.",
+  "deleteAccountConfirm": "Удалить аккаунт",
+  "deleteAccountLoadingTitle": "Проверяем аккаунт",
+  "deleteAccountErrorTitle": "Не удалось загрузить сведения"
 }
