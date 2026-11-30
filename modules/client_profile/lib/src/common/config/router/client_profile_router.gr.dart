@@ -135,6 +135,22 @@ class AccountRestrictedRouteArgs {
 }
 
 /// generated route for
+/// [DataExportScreen]
+class DataExportRoute extends PageRouteInfo<void> {
+  const DataExportRoute({List<PageRouteInfo>? children})
+    : super(DataExportRoute.name, initialChildren: children);
+
+  static const String name = 'DataExportRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return WrappedRoute(child: const DataExportScreen());
+    },
+  );
+}
+
+/// generated route for
 /// [DeleteAccountScreen]
 class DeleteAccountRoute extends PageRouteInfo<DeleteAccountRouteArgs> {
   DeleteAccountRoute({

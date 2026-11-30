@@ -88,5 +88,7 @@
   "settingsDeleteAccount": "Delete account",
   "@settingsDeleteAccount": {"description": "Destructive row that opens the account deletion flow."},
   "dismiss": "Cancel",
-  "@dismiss": {"description": "Closes a Dialog without doing anything."}
+  "@dismiss": {"description": "Closes a Dialog without doing anything."},
+  "settingsDownloadData": "Download my data",
+  "@settingsDownloadData": {"description": "Row that opens the data export (BRQ-02 S6)."}
 }

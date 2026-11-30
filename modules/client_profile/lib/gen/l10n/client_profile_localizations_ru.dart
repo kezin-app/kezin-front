@@ -602,4 +602,48 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
 
   @override
   String get deleteAccountErrorTitle => 'Не удалось загрузить сведения';
+
+  @override
+  String get dataExportTitle => 'Скачать мои данные';
+
+  @override
+  String get dataExportIntro =>
+      'Вы можете получить копию своих данных: профиль, согласия, события, которые вы организовали и в которых участвовали, посещаемость, ваши сообщения и поданные жалобы. Копия готовится файлом, обычно в течение суток и не позднее чем через 15 рабочих дней.';
+
+  @override
+  String dataExportPreparing(String requested, String due) {
+    return 'Готовится. Запрошено $requested; будет готово не позднее $due.';
+  }
+
+  @override
+  String dataExportReady(String expires) {
+    return 'Готово. Ссылка в приложении действует до $expires.';
+  }
+
+  @override
+  String get dataExportExpired =>
+      'Срок ссылки истёк. Можно запросить новую копию.';
+
+  @override
+  String dataExportNextRequest(String when) {
+    return 'Запросить снова можно после $when.';
+  }
+
+  @override
+  String get dataExportRequest => 'Запросить копию';
+
+  @override
+  String get dataExportRequestNew => 'Запросить новую копию';
+
+  @override
+  String get dataExportRefresh => 'Обновить статус';
+
+  @override
+  String get dataExportDownload => 'Скачать';
+
+  @override
+  String get dataExportLoadingTitle => 'Проверяем копию данных';
+
+  @override
+  String get dataExportErrorTitle => 'Не удалось загрузить статус';
 }

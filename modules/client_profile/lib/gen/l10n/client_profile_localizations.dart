@@ -1045,6 +1045,78 @@ abstract class ClientProfileLocalizations {
   /// In en, this message translates to:
   /// **'Could not load the details'**
   String get deleteAccountErrorTitle;
+
+  /// Title of the data export screen (BRQ-02 S6).
+  ///
+  /// In en, this message translates to:
+  /// **'Download my data'**
+  String get dataExportTitle;
+
+  /// Introduction of the data export screen (S6 steps 1–2).
+  ///
+  /// In en, this message translates to:
+  /// **'You can get a copy of your data: profile, consents, events you organized and joined, attendance, your messages and reports you filed. It is prepared as a file, usually within a day and at the latest in 15 working days.'**
+  String get dataExportIntro;
+
+  /// Status Preparing; {requested} is a date and time, {due} a date.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing. Requested {requested}; it will be ready by {due} at the latest.'**
+  String dataExportPreparing(String requested, String due);
+
+  /// Status Ready; {expires} is a date and time (7 days, S6 step 3).
+  ///
+  /// In en, this message translates to:
+  /// **'Ready. The link in the app works until {expires}.'**
+  String dataExportReady(String expires);
+
+  /// Status Expired (A12).
+  ///
+  /// In en, this message translates to:
+  /// **'The link has expired. You can request a new copy.'**
+  String get dataExportExpired;
+
+  /// Shown while a new request is not possible yet (24 h, R8).
+  ///
+  /// In en, this message translates to:
+  /// **'You can request again after {when}.'**
+  String dataExportNextRequest(String when);
+
+  /// Button that requests the export.
+  ///
+  /// In en, this message translates to:
+  /// **'Request a copy'**
+  String get dataExportRequest;
+
+  /// Button that requests a new export after the old one expired.
+  ///
+  /// In en, this message translates to:
+  /// **'Request a new copy'**
+  String get dataExportRequestNew;
+
+  /// Button that reads the status again.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh status'**
+  String get dataExportRefresh;
+
+  /// Button that opens the download link.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get dataExportDownload;
+
+  /// Title while the status loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your data copy'**
+  String get dataExportLoadingTitle;
+
+  /// Title of the error state.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the status'**
+  String get dataExportErrorTitle;
 }
 
 class _ClientProfileLocalizationsDelegate

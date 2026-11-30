@@ -1105,6 +1105,24 @@ void main() {
       expect(opened, [contract]);
     });
 
+    test('DataExportRouteContract opens "Download my data" (102.8)', () {
+      final request = SignInRequest();
+      addTearDown(request.dispose);
+      final registration = RegistrationRequest();
+      addTearDown(registration.dispose);
+      final opened = <DataExportRouteContract>[];
+      final registry = buildClientRouteRegistry(
+        request,
+        registration,
+        openPhoneVerification: () async => true,
+        openDataExport: opened.add,
+      );
+
+      registry.open(const DataExportRouteContract());
+
+      expect(opened, [const DataExportRouteContract()]);
+    });
+
     test('without an opener the contract is not registered', () {
       final request = SignInRequest();
       addTearDown(request.dispose);

@@ -15,6 +15,7 @@ class SettingsContent extends StatelessWidget {
     required this.onLanguageTap,
     required this.onAppearanceTap,
     required this.onNotificationsTap,
+    required this.onDownloadData,
     required this.onDeleteAccount,
     required this.onWithdrawPersonalData,
     super.key,
@@ -24,6 +25,9 @@ class SettingsContent extends StatelessWidget {
   final VoidCallback onLanguageTap;
   final VoidCallback onAppearanceTap;
   final VoidCallback onNotificationsTap;
+
+  /// "Download my data" (BRQ-02 S6).
+  final VoidCallback onDownloadData;
 
   /// "Delete account" (BRQ-02 S5).
   final VoidCallback onDeleteAccount;
@@ -157,6 +161,10 @@ class SettingsContent extends StatelessWidget {
                     KezinListGroup(
                       rounded: true,
                       children: [
+                        KezinSettingsRow(
+                          title: l10n.settingsDownloadData,
+                          onTap: onDownloadData,
+                        ),
                         KezinListAction(
                           title: l10n.settingsDeleteAccount,
                           tone: KezinActionTone.destructive,

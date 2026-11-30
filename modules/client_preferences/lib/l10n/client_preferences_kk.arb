@@ -35,5 +35,6 @@
   "settingsWithdrawMessage": "Онсыз Kezin аккаунтыңызды сақтай алмайды. Жалғастырсаңыз, аккаунтты жою басталады: не болатынын көресіз және жоюдан бұрын растайсыз.",
   "settingsWithdrawContinue": "Жалғастыру",
   "settingsDeleteAccount": "Аккаунтты жою",
-  "dismiss": "Бас тарту"
+  "dismiss": "Бас тарту",
+  "settingsDownloadData": "Деректерімді жүктеу"
 }

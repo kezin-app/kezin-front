@@ -124,4 +124,7 @@ class ClientPreferencesLocalizationsKk extends ClientPreferencesLocalizations {
 
   @override
   String get dismiss => 'Бас тарту';
+
+  @override
+  String get settingsDownloadData => 'Деректерімді жүктеу';
 }

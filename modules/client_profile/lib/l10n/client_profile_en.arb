@@ -571,5 +571,71 @@
   "deleteAccountErrorTitle": "Could not load the details",
   "@deleteAccountErrorTitle": {
     "description": "Title of the error state."
+  },
+  "dataExportTitle": "Download my data",
+  "@dataExportTitle": {
+    "description": "Title of the data export screen (BRQ-02 S6)."
+  },
+  "dataExportIntro": "You can get a copy of your data: profile, consents, events you organized and joined, attendance, your messages and reports you filed. It is prepared as a file, usually within a day and at the latest in 15 working days.",
+  "@dataExportIntro": {
+    "description": "Introduction of the data export screen (S6 steps 1–2)."
+  },
+  "dataExportPreparing": "Preparing. Requested {requested}; it will be ready by {due} at the latest.",
+  "@dataExportPreparing": {
+    "description": "Status Preparing; {requested} is a date and time, {due} a date.",
+    "placeholders": {
+      "requested": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "dataExportReady": "Ready. The link in the app works until {expires}.",
+  "@dataExportReady": {
+    "description": "Status Ready; {expires} is a date and time (7 days, S6 step 3).",
+    "placeholders": {
+      "expires": {
+        "type": "String"
+      }
+    }
+  },
+  "dataExportExpired": "The link has expired. You can request a new copy.",
+  "@dataExportExpired": {
+    "description": "Status Expired (A12)."
+  },
+  "dataExportNextRequest": "You can request again after {when}.",
+  "@dataExportNextRequest": {
+    "description": "Shown while a new request is not possible yet (24 h, R8).",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "dataExportRequest": "Request a copy",
+  "@dataExportRequest": {
+    "description": "Button that requests the export."
+  },
+  "dataExportRequestNew": "Request a new copy",
+  "@dataExportRequestNew": {
+    "description": "Button that requests a new export after the old one expired."
+  },
+  "dataExportRefresh": "Refresh status",
+  "@dataExportRefresh": {
+    "description": "Button that reads the status again."
+  },
+  "dataExportDownload": "Download",
+  "@dataExportDownload": {
+    "description": "Button that opens the download link."
+  },
+  "dataExportLoadingTitle": "Checking your data copy",
+  "@dataExportLoadingTitle": {
+    "description": "Title while the status loads."
+  },
+  "dataExportErrorTitle": "Could not load the status",
+  "@dataExportErrorTitle": {
+    "description": "Title of the error state."
   }
 }

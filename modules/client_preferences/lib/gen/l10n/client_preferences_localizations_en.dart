@@ -124,4 +124,7 @@ class ClientPreferencesLocalizationsEn extends ClientPreferencesLocalizations {
 
   @override
   String get dismiss => 'Cancel';
+
+  @override
+  String get settingsDownloadData => 'Download my data';
 }

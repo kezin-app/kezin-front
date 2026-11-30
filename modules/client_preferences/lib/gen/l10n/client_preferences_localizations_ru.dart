@@ -125,4 +125,7 @@ class ClientPreferencesLocalizationsRu extends ClientPreferencesLocalizations {
 
   @override
   String get dismiss => 'Отмена';
+
+  @override
+  String get settingsDownloadData => 'Скачать мои данные';
 }

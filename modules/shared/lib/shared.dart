@@ -38,6 +38,7 @@ export 'src/navigation/appeal_route_contract.dart';
 export 'src/navigation/client_route_contract.dart';
 export 'src/navigation/client_route_registry.dart';
 export 'src/navigation/core_navigation_listener.dart';
+export 'src/navigation/data_export_route_contract.dart';
 export 'src/navigation/delete_account_route_contract.dart';
 export 'src/navigation/main_tab_reselection.dart';
 export 'src/navigation/pending_action_registry.dart';

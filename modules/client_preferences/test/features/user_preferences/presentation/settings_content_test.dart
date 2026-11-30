@@ -20,6 +20,7 @@ void main() {
   late _MockBloc bloc;
   late int languageTaps;
   late int deleteTaps;
+  late int downloadTaps;
   late int withdrawTaps;
 
   setUpAll(() {
@@ -30,6 +31,7 @@ void main() {
     bloc = _MockBloc();
     languageTaps = 0;
     deleteTaps = 0;
+    downloadTaps = 0;
     withdrawTaps = 0;
     when(() => bloc.stream).thenAnswer((_) => const Stream.empty());
     when(() => bloc.add(any())).thenReturn(null);
@@ -64,6 +66,7 @@ void main() {
               onLanguageTap: () => languageTaps++,
               onAppearanceTap: () {},
               onNotificationsTap: () {},
+              onDownloadData: () => downloadTaps++,
               onDeleteAccount: () => deleteTaps++,
               onWithdrawPersonalData: () => withdrawTaps++,
             ),
@@ -135,6 +138,16 @@ void main() {
 
     expect(withdrawTaps, 1);
     verifyNever(() => bloc.add(any()));
+  });
+
+  testWidgets('Download my data opens the data export (S6)', (tester) async {
+    await pump(tester, loaded);
+
+    await tester.ensureVisible(find.text('Download my data'));
+    await tester.tap(find.text('Download my data'));
+    await tester.pump();
+
+    expect(downloadTaps, 1);
   });
 
   testWidgets('Delete account opens the deletion flow', (tester) async {
