@@ -4873,6 +4873,66 @@ abstract class AdminModerationLocalizations {
   /// In en, this message translates to:
   /// **'This term was already removed. The list is reloaded.'**
   String get stopWordErrorArchived;
+
+  /// No description provided for @webPushPromptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get deadline alerts in your browser'**
+  String get webPushPromptTitle;
+
+  /// No description provided for @webPushPromptDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'When a case reaches 80 % of its legal deadline, Kezin sends you an e-mail and a browser notification, even when this tab is not in front of you. Your browser will ask for permission next.'**
+  String get webPushPromptDescription;
+
+  /// No description provided for @webPushAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications'**
+  String get webPushAllow;
+
+  /// No description provided for @webPushNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get webPushNotNow;
+
+  /// No description provided for @webPushOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Browser notifications are off'**
+  String get webPushOffTitle;
+
+  /// No description provided for @webPushOffUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This browser cannot show push notifications. The alerts below and the badge in the sidebar still work, and the 80 % alert is also sent by e-mail.'**
+  String get webPushOffUnsupported;
+
+  /// No description provided for @webPushOffDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are blocked for this site. To turn them on, open the site settings of your browser (the icon next to the address), allow notifications for this site and reload the page.'**
+  String get webPushOffDenied;
+
+  /// No description provided for @webPushOffDismissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn them on to get an alert when a case reaches 80 % of its deadline while this tab is in the background.'**
+  String get webPushOffDismissed;
+
+  /// No description provided for @webPushOffFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are allowed, but this browser could not be registered for them. The alerts below and the badge still work.'**
+  String get webPushOffFailed;
+
+  /// No description provided for @webPushTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get webPushTryAgain;
 }
 
 class _AdminModerationLocalizationsDelegate
