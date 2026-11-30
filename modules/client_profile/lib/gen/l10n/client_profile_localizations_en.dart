@@ -588,4 +588,48 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
 
   @override
   String get deleteAccountErrorTitle => 'Could not load the details';
+
+  @override
+  String get dataExportTitle => 'Download my data';
+
+  @override
+  String get dataExportIntro =>
+      'You can get a copy of your data: profile, consents, events you organized and joined, attendance, your messages and reports you filed. It is prepared as a file, usually within a day and at the latest in 15 working days.';
+
+  @override
+  String dataExportPreparing(String requested, String due) {
+    return 'Preparing. Requested $requested; it will be ready by $due at the latest.';
+  }
+
+  @override
+  String dataExportReady(String expires) {
+    return 'Ready. The link in the app works until $expires.';
+  }
+
+  @override
+  String get dataExportExpired =>
+      'The link has expired. You can request a new copy.';
+
+  @override
+  String dataExportNextRequest(String when) {
+    return 'You can request again after $when.';
+  }
+
+  @override
+  String get dataExportRequest => 'Request a copy';
+
+  @override
+  String get dataExportRequestNew => 'Request a new copy';
+
+  @override
+  String get dataExportRefresh => 'Refresh status';
+
+  @override
+  String get dataExportDownload => 'Download';
+
+  @override
+  String get dataExportLoadingTitle => 'Checking your data copy';
+
+  @override
+  String get dataExportErrorTitle => 'Could not load the status';
 }

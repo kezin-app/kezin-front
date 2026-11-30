@@ -10,6 +10,28 @@ import 'package:client_profile/src/common/domain/own_profile_changes.dart'
     as _i122;
 import 'package:client_profile/src/features/account_status/data/storage/in_memory_account_restriction_holder.dart'
     as _i82;
+import 'package:client_profile/src/features/data_export/data/api/kezin_data_export_api.dart'
+    as _i148;
+import 'package:client_profile/src/features/data_export/data/datasources/data_export_remote_data_source.dart'
+    as _i140;
+import 'package:client_profile/src/features/data_export/data/di/data_export_api_module.dart'
+    as _i789;
+import 'package:client_profile/src/features/data_export/data/repositories/data_export_repository_impl.dart'
+    as _i946;
+import 'package:client_profile/src/features/data_export/data/services/local_data_export_id_store.dart'
+    as _i168;
+import 'package:client_profile/src/features/data_export/data/services/url_launcher_data_export_launcher.dart'
+    as _i199;
+import 'package:client_profile/src/features/data_export/domain/repositories/data_export_repository.dart'
+    as _i210;
+import 'package:client_profile/src/features/data_export/domain/usecases/load_data_export_use_case.dart'
+    as _i263;
+import 'package:client_profile/src/features/data_export/domain/usecases/open_data_export_use_case.dart'
+    as _i802;
+import 'package:client_profile/src/features/data_export/domain/usecases/request_data_export_use_case.dart'
+    as _i343;
+import 'package:client_profile/src/features/data_export/presentation/blocs/data_export/data_export_bloc.dart'
+    as _i74;
 import 'package:client_profile/src/features/delete_account/data/api/kezin_account_deletion_api.dart'
     as _i174;
 import 'package:client_profile/src/features/delete_account/data/datasources/account_deletion_remote_data_source.dart'
@@ -154,6 +176,7 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
   // initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
+    final dataExportApiModule = _$DataExportApiModule();
     final accountDeletionApiModule = _$AccountDeletionApiModule();
     final ownProfileApiModule = _$OwnProfileApiModule();
     final profileEditorApiModule = _$ProfileEditorApiModule();
@@ -169,6 +192,14 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
     );
     gh.singleton<_i694.UserProfileRemoteDataSource>(
       () => _i694.UserProfileRemoteDataSourceImpl(
+        gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
+      ),
+    );
+    gh.singleton<_i210.DataExportLauncher>(
+      () => const _i199.UrlLauncherDataExportLauncher(),
+    );
+    gh.lazySingleton<_i148.KezinDataExportApi>(
+      () => dataExportApiModule.dataExportApi(
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
       ),
     );
@@ -200,6 +231,15 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i316.KezinSessionsApi>(
       () => sessionsApiModule.sessionsApi(
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
+      ),
+    );
+    gh.singleton<_i210.DataExportIdStore>(
+      () => _i168.LocalDataExportIdStore(gh<_i494.LocalStorage>()),
+    );
+    gh.singleton<_i140.DataExportRemoteDataSource>(
+      () => _i140.DataExportRemoteDataSourceImpl(
+        gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
+        gh<_i148.KezinDataExportApi>(),
       ),
     );
     gh.singleton<_i248.PublicProfileRemoteDataSource>(
@@ -244,6 +284,12 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
     gh.singleton<_i270.OwnProfileRemoteDataSource>(
       () =>
           _i270.OwnProfileRemoteDataSourceImpl(gh<_i466.KezinOwnProfileApi>()),
+    );
+    gh.singleton<_i210.DataExportRepository>(
+      () => _i946.DataExportRepositoryImpl(
+        gh<_i140.DataExportRemoteDataSource>(),
+        gh<_i210.DataExportIdStore>(),
+      ),
     );
     gh.lazySingleton<_i455.SaveProfileUseCase>(
       () => _i455.SaveProfileUseCase(
@@ -351,10 +397,22 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
         gh<_i685.RevokeOtherSessionsUseCase>(),
       ),
     );
+    gh.lazySingleton<_i802.OpenDataExportUseCase>(
+      () => _i802.OpenDataExportUseCase(
+        gh<_i210.DataExportRepository>(),
+        gh<_i210.DataExportLauncher>(),
+      ),
+    );
     gh.singleton<_i555.AccountDeletionRepository>(
       () => _i759.AccountDeletionRepositoryImpl(
         gh<_i418.AccountDeletionRemoteDataSource>(),
       ),
+    );
+    gh.lazySingleton<_i263.LoadDataExportUseCase>(
+      () => _i263.LoadDataExportUseCase(gh<_i210.DataExportRepository>()),
+    );
+    gh.lazySingleton<_i343.RequestDataExportUseCase>(
+      () => _i343.RequestDataExportUseCase(gh<_i210.DataExportRepository>()),
     );
     gh.factory<_i100.UserBloc>(
       () => _i100.UserBloc(
@@ -390,6 +448,13 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
         gh<_i632.PhotoSelector>(),
         gh<_i632.ProfilePhotosRepository>(),
         gh<_i122.OwnProfileChanges>(),
+      ),
+    );
+    gh.factory<_i74.DataExportBloc>(
+      () => _i74.DataExportBloc(
+        gh<_i263.LoadDataExportUseCase>(),
+        gh<_i343.RequestDataExportUseCase>(),
+        gh<_i802.OpenDataExportUseCase>(),
       ),
     );
     gh.factoryParam<_i176.PublicProfileBloc, String, dynamic>(
@@ -434,6 +499,8 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
     );
   }
 }
+
+class _$DataExportApiModule extends _i789.DataExportApiModule {}
 
 class _$AccountDeletionApiModule extends _i426.AccountDeletionApiModule {}
 

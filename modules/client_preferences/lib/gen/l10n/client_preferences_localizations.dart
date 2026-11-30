@@ -319,6 +319,12 @@ abstract class ClientPreferencesLocalizations {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get dismiss;
+
+  /// Row that opens the data export (BRQ-02 S6).
+  ///
+  /// In en, this message translates to:
+  /// **'Download my data'**
+  String get settingsDownloadData;
 }
 
 class _ClientPreferencesLocalizationsDelegate

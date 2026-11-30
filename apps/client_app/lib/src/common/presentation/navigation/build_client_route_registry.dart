@@ -26,6 +26,9 @@ import 'package:shared/shared.dart';
 /// (BRQ-01 S11, A26, AC20; BRQ-02 A13, AC13; Story 102.2, D2). Without both
 /// arguments its contract has no opener.
 ///
+/// A [DataExportRouteContract] opens "Download my data" through
+/// [openDataExport] (Story 102.8).
+///
 /// A [DeleteAccountRouteContract] opens the deletion flow through
 /// [openAccountDeletion] (Story 102.7); without it the contract has no
 /// opener.
@@ -44,6 +47,7 @@ ClientRouteRegistry buildClientRouteRegistry(
   void Function(String userId)? openPublicProfile,
   void Function(String userId)? openProfileWall,
   void Function(DeleteAccountRouteContract contract)? openAccountDeletion,
+  void Function(DataExportRouteContract contract)? openDataExport,
   Future<void> Function(PendingIntent intent)? savePendingIntent,
   void Function(Object error, StackTrace stackTrace)? onSaveError,
   Duration saveTimeout = const Duration(seconds: 2),
@@ -111,6 +115,9 @@ ClientRouteRegistry buildClientRouteRegistry(
   }
   if (openAppeal != null) {
     registry.register<AppealRouteContract>(openAppeal);
+  }
+  if (openDataExport != null) {
+    registry.register<DataExportRouteContract>(openDataExport);
   }
   if (openAccountDeletion != null) {
     registry.register<DeleteAccountRouteContract>(openAccountDeletion);

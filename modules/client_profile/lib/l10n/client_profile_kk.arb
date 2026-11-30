@@ -239,5 +239,17 @@
   "deleteAccountDialogMessage": "Мұны болдырмау мүмкін емес.",
   "deleteAccountConfirm": "Аккаунтты жою",
   "deleteAccountLoadingTitle": "Аккаунт тексерілуде",
-  "deleteAccountErrorTitle": "Мәліметтерді жүктеу мүмкін болмады"
+  "deleteAccountErrorTitle": "Мәліметтерді жүктеу мүмкін болмады",
+  "dataExportTitle": "Деректерімді жүктеу",
+  "dataExportIntro": "Деректеріңіздің көшірмесін алуға болады: профиль, келісімдер, ұйымдастырған және қатысқан іс-шаралар, қатысу, хабарламаларыңыз және берген шағымдар. Көшірме файл болып дайындалады, әдетте бір тәулік ішінде, ең кеш дегенде 15 жұмыс күнінде.",
+  "dataExportPreparing": "Дайындалуда. Сұратылды: {requested}; ең кеш {due} дейін дайын болады.",
+  "dataExportReady": "Дайын. Қолданбадағы сілтеме {expires} дейін жарамды.",
+  "dataExportExpired": "Сілтеменің мерзімі аяқталды. Жаңа көшірме сұратуға болады.",
+  "dataExportNextRequest": "{when} кейін қайта сұратуға болады.",
+  "dataExportRequest": "Көшірме сұрату",
+  "dataExportRequestNew": "Жаңа көшірме сұрату",
+  "dataExportRefresh": "Күйді жаңарту",
+  "dataExportDownload": "Жүктеу",
+  "dataExportLoadingTitle": "Деректер көшірмесі тексерілуде",
+  "dataExportErrorTitle": "Күйді жүктеу мүмкін болмады"
 }

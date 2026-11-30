@@ -239,5 +239,17 @@
   "deleteAccountDialogMessage": "Это нельзя отменить.",
   "deleteAccountConfirm": "Удалить аккаунт",
   "deleteAccountLoadingTitle": "Проверяем аккаунт",
-  "deleteAccountErrorTitle": "Не удалось загрузить сведения"
+  "deleteAccountErrorTitle": "Не удалось загрузить сведения",
+  "dataExportTitle": "Скачать мои данные",
+  "dataExportIntro": "Вы можете получить копию своих данных: профиль, согласия, события, которые вы организовали и в которых участвовали, посещаемость, ваши сообщения и поданные жалобы. Копия готовится файлом, обычно в течение суток и не позднее чем через 15 рабочих дней.",
+  "dataExportPreparing": "Готовится. Запрошено {requested}; будет готово не позднее {due}.",
+  "dataExportReady": "Готово. Ссылка в приложении действует до {expires}.",
+  "dataExportExpired": "Срок ссылки истёк. Можно запросить новую копию.",
+  "dataExportNextRequest": "Запросить снова можно после {when}.",
+  "dataExportRequest": "Запросить копию",
+  "dataExportRequestNew": "Запросить новую копию",
+  "dataExportRefresh": "Обновить статус",
+  "dataExportDownload": "Скачать",
+  "dataExportLoadingTitle": "Проверяем копию данных",
+  "dataExportErrorTitle": "Не удалось загрузить статус"
 }

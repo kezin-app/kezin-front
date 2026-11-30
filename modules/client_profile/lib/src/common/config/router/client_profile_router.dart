@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:client_profile/src/common/config/constants/client_profile_navigation_paths.dart';
 import 'package:client_profile/src/features/account_status/presentation/screens/account_deletion_screen.dart';
 import 'package:client_profile/src/features/account_status/presentation/screens/account_restricted_screen.dart';
+import 'package:client_profile/src/features/data_export/presentation/screens/data_export_screen.dart';
 import 'package:client_profile/src/features/delete_account/presentation/screens/delete_account_screen.dart';
 import 'package:client_profile/src/features/profile/presentation/screens/profile_tab_shell_screen.dart';
 import 'package:client_profile/src/features/profile/presentation/screens/user_data_registration_screen.dart';
@@ -30,6 +31,10 @@ final List<AutoRoute> clientProfilePublicRoutes = [
   AutoRoute(
     page: PublicProfileRoute.page,
     path: ClientProfileNavigationPaths.publicProfile,
+  ),
+  AutoRoute(
+    page: DataExportRoute.page,
+    path: ClientProfileNavigationPaths.dataExport,
   ),
   AutoRoute(
     page: DeleteAccountRoute.page,

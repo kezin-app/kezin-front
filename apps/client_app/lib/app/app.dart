@@ -61,6 +61,7 @@ class _AppState extends State<App> {
     openPublicProfile: _openPublicProfile,
     openProfileWall: _openProfileWall,
     openAccountDeletion: _openAccountDeletion,
+    openDataExport: _openDataExport,
     savePendingIntent: (intent) async {
       final result = await sl<SavePendingIntentUseCase>()(intent);
       result.fold(
@@ -134,6 +135,10 @@ class _AppState extends State<App> {
     _appRouter.removeWhere((route) => route.name == ProfileWallRoute.name);
     unawaited(_appRouter.push(PublicProfileRoute(userId: userId)));
   }
+
+  /// "Download my data" (Story 102.8).
+  void _openDataExport(DataExportRouteContract contract) =>
+      unawaited(_appRouter.push(const DataExportRoute()));
 
   /// The deletion flow (Story 102.7): the consequences, then the
   /// confirmation. A requested deletion ends the session on the server, so

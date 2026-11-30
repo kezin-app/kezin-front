@@ -586,4 +586,48 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
 
   @override
   String get deleteAccountErrorTitle => 'Мәліметтерді жүктеу мүмкін болмады';
+
+  @override
+  String get dataExportTitle => 'Деректерімді жүктеу';
+
+  @override
+  String get dataExportIntro =>
+      'Деректеріңіздің көшірмесін алуға болады: профиль, келісімдер, ұйымдастырған және қатысқан іс-шаралар, қатысу, хабарламаларыңыз және берген шағымдар. Көшірме файл болып дайындалады, әдетте бір тәулік ішінде, ең кеш дегенде 15 жұмыс күнінде.';
+
+  @override
+  String dataExportPreparing(String requested, String due) {
+    return 'Дайындалуда. Сұратылды: $requested; ең кеш $due дейін дайын болады.';
+  }
+
+  @override
+  String dataExportReady(String expires) {
+    return 'Дайын. Қолданбадағы сілтеме $expires дейін жарамды.';
+  }
+
+  @override
+  String get dataExportExpired =>
+      'Сілтеменің мерзімі аяқталды. Жаңа көшірме сұратуға болады.';
+
+  @override
+  String dataExportNextRequest(String when) {
+    return '$when кейін қайта сұратуға болады.';
+  }
+
+  @override
+  String get dataExportRequest => 'Көшірме сұрату';
+
+  @override
+  String get dataExportRequestNew => 'Жаңа көшірме сұрату';
+
+  @override
+  String get dataExportRefresh => 'Күйді жаңарту';
+
+  @override
+  String get dataExportDownload => 'Жүктеу';
+
+  @override
+  String get dataExportLoadingTitle => 'Деректер көшірмесі тексерілуде';
+
+  @override
+  String get dataExportErrorTitle => 'Күйді жүктеу мүмкін болмады';
 }

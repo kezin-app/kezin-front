@@ -1,0 +1,181 @@
+import 'package:auto_route/auto_route.dart';
+import 'package:client_profile/src/common/presentation/extensions/client_profile_context_x.dart';
+import 'package:client_profile/src/features/data_export/domain/entities/data_export.dart';
+import 'package:client_profile/src/features/data_export/presentation/blocs/data_export/data_export_bloc.dart';
+import 'package:clock/clock.dart';
+import 'package:core/core.dart';
+import 'package:design_system/design_system.dart';
+import 'package:design_system/ui_mobile.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/shared.dart';
+
+/// "Download my data" (BRQ-02 S6, R8, A10, A12): request a copy of the
+/// personal data, see it prepared, download it while the in-app link is
+/// valid (7 days), and ask for a new copy once it expired and 24 h passed.
+@RoutePage()
+class DataExportScreen extends StatelessWidget implements AutoRouteWrapper {
+  const DataExportScreen({super.key});
+
+  @override
+  Widget wrappedRoute(BuildContext context) => BlocProvider(
+    create: (context) =>
+        context.di<DataExportBloc>()..add(const DataExportEvent.started()),
+    child: this,
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return BlocConsumer<DataExportBloc, DataExportState>(
+      listenWhen: (previous, current) =>
+          previous.failureSerial != current.failureSerial,
+      listener: (context, state) {
+        final failure = state.actionFailure;
+        if (failure == null) return;
+        KezinSnackbar.show(
+          context,
+          message: failure.messageTextOrDefault(context),
+          tone: KezinSnackbarTone.error,
+        );
+      },
+      builder: (context, state) => Scaffold(
+        appBar: KezinAppBar(title: l10n.dataExportTitle),
+        body: SafeArea(
+          child: state.loadStatus.isSuccess
+              ? _ExportBody(state: state)
+              : _LoadState(
+                  failure: switch (state.loadStatus) {
+                    ErrorStateStatus(:final failure) => failure,
+                    _ => null,
+                  },
+                ),
+        ),
+      ),
+    );
+  }
+}
+
+class _LoadState extends StatelessWidget {
+  const _LoadState({this.failure});
+
+  final Failure? failure;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final failure = this.failure;
+    if (failure == null) {
+      return KezinAnswerPage(
+        status: KezinAnswerPageStatus.loading,
+        title: l10n.dataExportLoadingTitle,
+        description: l10n.ownProfileLoadingDescription,
+      );
+    }
+    final offline = failure is NoConnectionFailure;
+    return KezinAnswerPage(
+      status: offline
+          ? KezinAnswerPageStatus.offline
+          : KezinAnswerPageStatus.error,
+      title: offline ? l10n.sessionsOfflineTitle : l10n.dataExportErrorTitle,
+      description: failure.messageTextOrDefault(context),
+      primaryActionLabel: l10n.sessionsRetry,
+      onPrimaryAction: () => context.read<DataExportBloc>().add(
+        const DataExportEvent.started(),
+      ),
+    );
+  }
+}
+
+class _ExportBody extends StatelessWidget {
+  const _ExportBody({required this.state});
+
+  final DataExportState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final text = context.kezinText;
+    final scheme = context.kezinColors;
+    final bloc = context.read<DataExportBloc>();
+    final export = state.export;
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    String when(DateTime value) =>
+        DateFormat.yMMMd(locale).add_jm().format(value.toLocal());
+    final lines = <String>[
+      l10n.dataExportIntro,
+      if (export != null)
+        switch (export.status) {
+          DataExportStatus.preparing => l10n.dataExportPreparing(
+            when(export.requestedAt),
+            DateFormat.yMMMd(locale).format(export.dueOn),
+          ),
+          DataExportStatus.ready => l10n.dataExportReady(
+            when(export.linkExpiresAt ?? export.dueOn),
+          ),
+          DataExportStatus.expired => l10n.dataExportExpired,
+        },
+    ];
+    final again = export?.canRequestAgain(clock.now()) ?? false;
+    return ListView(
+      padding: const EdgeInsets.all(KezinSpacing.spacing16),
+      children: [
+        for (final line in lines)
+          Padding(
+            padding: const EdgeInsets.only(bottom: KezinSpacing.spacing12),
+            child: Text(
+              line,
+              style: text.bodyLarge?.copyWith(color: scheme.onSurface),
+            ),
+          ),
+        const SizedBox(height: KezinSpacing.spacing8),
+        if (export == null)
+          KezinButton(
+            label: l10n.dataExportRequest,
+            loading: state.working,
+            onPressed: state.working
+                ? null
+                : () => bloc.add(const DataExportEvent.requested()),
+          )
+        else
+          switch (export.status) {
+            DataExportStatus.preparing => KezinButton(
+              type: KezinButtonType.outlined,
+              label: l10n.dataExportRefresh,
+              onPressed: () => bloc.add(const DataExportEvent.started()),
+            ),
+            DataExportStatus.ready => KezinButton(
+              label: l10n.dataExportDownload,
+              loading: state.working,
+              onPressed: state.working
+                  ? null
+                  : () => bloc.add(const DataExportEvent.downloadRequested()),
+            ),
+            DataExportStatus.expired => Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: KezinSpacing.spacing12,
+              children: [
+                KezinButton(
+                  label: l10n.dataExportRequestNew,
+                  loading: state.working,
+                  onPressed: state.working || !again
+                      ? null
+                      : () => bloc.add(const DataExportEvent.requested()),
+                ),
+                if (!again)
+                  Text(
+                    l10n.dataExportNextRequest(
+                      when(export.nextRequestAvailableAt),
+                    ),
+                    style: text.bodyMedium?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+              ],
+            ),
+          },
+      ],
+    );
+  }
+}

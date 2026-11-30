@@ -35,5 +35,6 @@
   "settingsWithdrawMessage": "Без него Kezin не может хранить ваш аккаунт. Если продолжить, начнётся удаление аккаунта: вы увидите, что произойдёт, и подтвердите до удаления.",
   "settingsWithdrawContinue": "Продолжить",
   "settingsDeleteAccount": "Удалить аккаунт",
-  "dismiss": "Отмена"
+  "dismiss": "Отмена",
+  "settingsDownloadData": "Скачать мои данные"
 }
