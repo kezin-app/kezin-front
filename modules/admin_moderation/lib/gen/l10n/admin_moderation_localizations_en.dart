@@ -2406,4 +2406,141 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
 
   @override
   String get casePoliceRecorded => 'Police report recorded.';
+
+  @override
+  String get staffAlertsTitle => 'Alerts';
+
+  @override
+  String get staffAlertsTableLabel =>
+      'Staff alerts: deadlines, user-count warning, incidents and emergency admin activity';
+
+  @override
+  String get staffAlertsDescription =>
+      'Deadline alerts at 80 %, the user-count early warning, incident countdowns and emergency admin activity, newest first.';
+
+  @override
+  String get staffAlertsFilterAll => 'All';
+
+  @override
+  String staffAlertsFilterUnread(int count) {
+    return 'Unread ($count)';
+  }
+
+  @override
+  String get staffAlertsColumnType => 'Type';
+
+  @override
+  String get staffAlertsColumnAlert => 'Alert';
+
+  @override
+  String get staffAlertsColumnReceived => 'Received';
+
+  @override
+  String get staffAlertsColumnStatus => 'Status';
+
+  @override
+  String get staffAlertsColumnActions => 'Actions';
+
+  @override
+  String get staffAlertUnread => 'Unread';
+
+  @override
+  String get staffAlertRead => 'Read';
+
+  @override
+  String get staffAlertsEmptyTitle => 'No alerts';
+
+  @override
+  String get staffAlertsEmptyUnreadTitle => 'No unread alerts';
+
+  @override
+  String get staffAlertsEmptyDescription =>
+      'Alerts about deadlines and incidents appear here.';
+
+  @override
+  String get staffAlertsErrorTitle => 'Alerts did not load';
+
+  @override
+  String get staffAlertsErrorDescription => 'Try again in a moment.';
+
+  @override
+  String get staffAlertTypeCaseDeadline80 => 'Case at 80 % of its deadline';
+
+  @override
+  String get staffAlertTypeCaseOverdue => 'Case overdue';
+
+  @override
+  String get staffAlertTypeEmergencyAdminActivity => 'Emergency admin activity';
+
+  @override
+  String get staffAlertTypeDailyUsersThreshold => 'User-count warning';
+
+  @override
+  String get staffAlertTypeIncidentRegistered => 'Incident registered';
+
+  @override
+  String get staffAlertTypeIncidentDeadline75 =>
+      'Incident at 75 % of its deadline';
+
+  @override
+  String get staffAlertTypeIncidentOverdue => 'Incident overdue';
+
+  @override
+  String get staffAlertTypeDeletionDueSoon => 'Deletion due soon';
+
+  @override
+  String get staffAlertTypeStaffAccountLocked => 'Staff account locked';
+
+  @override
+  String get staffAlertTypeAgeReviewQueued => 'Age review waiting';
+
+  @override
+  String get staffAlertTypeAuditChainMismatch => 'Audit log check failed';
+
+  @override
+  String get staffAlertTypeUnknown => 'Alert';
+
+  @override
+  String get staffAlertOpenCase => 'Open case';
+
+  @override
+  String get staffAlertOpenCaseGroup => 'Open case group';
+
+  @override
+  String get staffAlertOpenIncident => 'Open incident';
+
+  @override
+  String get staffAlertOpenUser => 'Open user';
+
+  @override
+  String get staffAlertOpenUserCount => 'Open user count';
+
+  @override
+  String get staffAlertOpenAgeReviews => 'Open age reviews';
+
+  @override
+  String staffAlertOpenSemantics(String title) {
+    return 'Open the alert: $title';
+  }
+
+  @override
+  String get staffAlertMarkRead => 'Mark as read';
+
+  @override
+  String staffAlertMarkReadSemantics(String title) {
+    return 'Mark as read: $title';
+  }
+
+  @override
+  String get staffAlertErrorForbidden => 'Your role cannot open alerts.';
+
+  @override
+  String get staffAlertErrorNotFound => 'This alert was not found.';
+
+  @override
+  String get staffAlertError =>
+      'The alert could not be marked as read. Try again.';
+
+  @override
+  String get queueStaffAlerts => 'Alerts';
 }

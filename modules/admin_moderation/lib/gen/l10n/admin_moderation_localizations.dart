@@ -4273,6 +4273,258 @@ abstract class AdminModerationLocalizations {
   /// In en, this message translates to:
   /// **'Police report recorded.'**
   String get casePoliceRecorded;
+
+  /// No description provided for @staffAlertsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts'**
+  String get staffAlertsTitle;
+
+  /// No description provided for @staffAlertsTableLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff alerts: deadlines, user-count warning, incidents and emergency admin activity'**
+  String get staffAlertsTableLabel;
+
+  /// No description provided for @staffAlertsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Deadline alerts at 80 %, the user-count early warning, incident countdowns and emergency admin activity, newest first.'**
+  String get staffAlertsDescription;
+
+  /// No description provided for @staffAlertsFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get staffAlertsFilterAll;
+
+  /// No description provided for @staffAlertsFilterUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread ({count})'**
+  String staffAlertsFilterUnread(int count);
+
+  /// No description provided for @staffAlertsColumnType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get staffAlertsColumnType;
+
+  /// No description provided for @staffAlertsColumnAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert'**
+  String get staffAlertsColumnAlert;
+
+  /// No description provided for @staffAlertsColumnReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get staffAlertsColumnReceived;
+
+  /// No description provided for @staffAlertsColumnStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get staffAlertsColumnStatus;
+
+  /// No description provided for @staffAlertsColumnActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get staffAlertsColumnActions;
+
+  /// No description provided for @staffAlertUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get staffAlertUnread;
+
+  /// No description provided for @staffAlertRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get staffAlertRead;
+
+  /// No description provided for @staffAlertsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No alerts'**
+  String get staffAlertsEmptyTitle;
+
+  /// No description provided for @staffAlertsEmptyUnreadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No unread alerts'**
+  String get staffAlertsEmptyUnreadTitle;
+
+  /// No description provided for @staffAlertsEmptyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts about deadlines and incidents appear here.'**
+  String get staffAlertsEmptyDescription;
+
+  /// No description provided for @staffAlertsErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts did not load'**
+  String get staffAlertsErrorTitle;
+
+  /// No description provided for @staffAlertsErrorDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again in a moment.'**
+  String get staffAlertsErrorDescription;
+
+  /// No description provided for @staffAlertTypeCaseDeadline80.
+  ///
+  /// In en, this message translates to:
+  /// **'Case at 80 % of its deadline'**
+  String get staffAlertTypeCaseDeadline80;
+
+  /// No description provided for @staffAlertTypeCaseOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Case overdue'**
+  String get staffAlertTypeCaseOverdue;
+
+  /// No description provided for @staffAlertTypeEmergencyAdminActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency admin activity'**
+  String get staffAlertTypeEmergencyAdminActivity;
+
+  /// No description provided for @staffAlertTypeDailyUsersThreshold.
+  ///
+  /// In en, this message translates to:
+  /// **'User-count warning'**
+  String get staffAlertTypeDailyUsersThreshold;
+
+  /// No description provided for @staffAlertTypeIncidentRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'Incident registered'**
+  String get staffAlertTypeIncidentRegistered;
+
+  /// No description provided for @staffAlertTypeIncidentDeadline75.
+  ///
+  /// In en, this message translates to:
+  /// **'Incident at 75 % of its deadline'**
+  String get staffAlertTypeIncidentDeadline75;
+
+  /// No description provided for @staffAlertTypeIncidentOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Incident overdue'**
+  String get staffAlertTypeIncidentOverdue;
+
+  /// No description provided for @staffAlertTypeDeletionDueSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletion due soon'**
+  String get staffAlertTypeDeletionDueSoon;
+
+  /// No description provided for @staffAlertTypeStaffAccountLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff account locked'**
+  String get staffAlertTypeStaffAccountLocked;
+
+  /// No description provided for @staffAlertTypeAgeReviewQueued.
+  ///
+  /// In en, this message translates to:
+  /// **'Age review waiting'**
+  String get staffAlertTypeAgeReviewQueued;
+
+  /// No description provided for @staffAlertTypeAuditChainMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit log check failed'**
+  String get staffAlertTypeAuditChainMismatch;
+
+  /// No description provided for @staffAlertTypeUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert'**
+  String get staffAlertTypeUnknown;
+
+  /// No description provided for @staffAlertOpenCase.
+  ///
+  /// In en, this message translates to:
+  /// **'Open case'**
+  String get staffAlertOpenCase;
+
+  /// No description provided for @staffAlertOpenCaseGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Open case group'**
+  String get staffAlertOpenCaseGroup;
+
+  /// No description provided for @staffAlertOpenIncident.
+  ///
+  /// In en, this message translates to:
+  /// **'Open incident'**
+  String get staffAlertOpenIncident;
+
+  /// No description provided for @staffAlertOpenUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Open user'**
+  String get staffAlertOpenUser;
+
+  /// No description provided for @staffAlertOpenUserCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Open user count'**
+  String get staffAlertOpenUserCount;
+
+  /// No description provided for @staffAlertOpenAgeReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Open age reviews'**
+  String get staffAlertOpenAgeReviews;
+
+  /// No description provided for @staffAlertOpenSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the alert: {title}'**
+  String staffAlertOpenSemantics(String title);
+
+  /// No description provided for @staffAlertMarkRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as read'**
+  String get staffAlertMarkRead;
+
+  /// No description provided for @staffAlertMarkReadSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as read: {title}'**
+  String staffAlertMarkReadSemantics(String title);
+
+  /// No description provided for @staffAlertErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role cannot open alerts.'**
+  String get staffAlertErrorForbidden;
+
+  /// No description provided for @staffAlertErrorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This alert was not found.'**
+  String get staffAlertErrorNotFound;
+
+  /// No description provided for @staffAlertError.
+  ///
+  /// In en, this message translates to:
+  /// **'The alert could not be marked as read. Try again.'**
+  String get staffAlertError;
+
+  /// No description provided for @queueStaffAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts'**
+  String get queueStaffAlerts;
 }
 
 class _AdminModerationLocalizationsDelegate
