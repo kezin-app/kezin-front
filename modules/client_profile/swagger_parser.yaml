@@ -65,3 +65,8 @@ swagger_parser:
       output_directory: lib/src/features/data_export/data/api
       generation:
         root_api_class_name: KezinDataExportApi
+    commercial:
+      schema_path: openapi/commercial.yaml
+      output_directory: lib/src/features/commercial/data/api
+      generation:
+        root_api_class_name: KezinCommercialApi

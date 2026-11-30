@@ -637,5 +637,11 @@
   "dataExportErrorTitle": "Could not load the status",
   "@dataExportErrorTitle": {
     "description": "Title of the error state."
-  }
+  },
+  "commercialTitle": "I organize commercially",
+  "@commercialTitle": {"description": "Switch that shows the Commercial label (BRQ-02 S7)."},
+  "commercialDescription": "Turn this on if you charge participants for your events outside Kezin: trainers, clubs, venues and guides. It is mandatory then. Your profile and event cards show \"Commercial\"; the label is your own declaration.",
+  "@commercialDescription": {"description": "Explains when the Commercial label is mandatory (R9); it never claims verification (R10)."},
+  "commercialSetByModerator": "A moderator set the Commercial label on your profile, so you cannot turn it off.",
+  "@commercialSetByModerator": {"description": "Shown when the label was set by a moderator; also the error COMMERCIAL_SET_BY_MODERATOR."}
 }

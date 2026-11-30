@@ -646,4 +646,15 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
 
   @override
   String get dataExportErrorTitle => 'Не удалось загрузить статус';
+
+  @override
+  String get commercialTitle => 'Я организую на коммерческой основе';
+
+  @override
+  String get commercialDescription =>
+      'Включите, если берёте с участников плату за свои события вне Kezin: тренеры, клубы, площадки и гиды. Тогда это обязательно. В профиле и на карточках событий появится «Коммерческий»; метка — ваше собственное заявление.';
+
+  @override
+  String get commercialSetByModerator =>
+      'Метку «Коммерческий» в вашем профиле поставил модератор, поэтому снять её нельзя.';
 }

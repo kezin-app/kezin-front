@@ -68,13 +68,17 @@ components:
     UserCommercialState:
       type: object
       additionalProperties: true
-      description: Slice of the contract schema; `set_by` is owner-only and not read here (Story
-        102.9).
+      description: Slice of the contract schema; `set_by` tells whether a moderator set the badge,
+        which the owner cannot turn off (Story 102.9).
       required:
       - is_commercial
       properties:
         is_commercial:
           type: boolean
+        set_by:
+          type:
+          - string
+          - 'null'
     UserReputation:
       type: object
       additionalProperties: true
