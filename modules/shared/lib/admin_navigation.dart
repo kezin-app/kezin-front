@@ -18,4 +18,5 @@ export 'src/navigation/admin/admin_section_badges.dart';
 export 'src/navigation/admin/admin_staff_alerts_route_contract.dart';
 export 'src/navigation/admin/admin_staff_role.dart';
 export 'src/navigation/admin/admin_staff_session_contract.dart';
+export 'src/navigation/admin/admin_stop_words_route_contract.dart';
 export 'src/navigation/admin/admin_user_profile_route_contract.dart';
