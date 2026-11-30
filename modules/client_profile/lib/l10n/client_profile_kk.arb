@@ -60,7 +60,7 @@
       }
     }
   },
-  "sessionsTitle": "Сеанстар",
+  "sessionsTitle": "Құрылғылар",
   "accountRestrictedSuspendedTitle": "Аккаунтыңыз тоқтатылды",
   "accountRestrictedBannedTitle": "Аккаунтыңыз бұғатталды",
   "accountRestrictedGenericReason": "Модератор аккаунтыңызды шектеді.",
@@ -213,5 +213,18 @@
   "photoErrorFormat": "JPEG, PNG немесе HEIC форматындағы суретті пайдаланыңыз.",
   "photoAccessTitle": "Суреттерге рұқсат беріңіз",
   "photoAccessDescription": "Сурет қою үшін Kezin-ге құрылғыдағы суреттерге қол жеткізу керек. Профиль өзгерген жоқ.",
-  "photoAccessOpenSettings": "Параметрлерді ашу"
+  "photoAccessOpenSettings": "Параметрлерді ашу",
+  "sessionsThisDevice": "Осы құрылғы",
+  "sessionsPlatformIos": "iOS",
+  "sessionsPlatformAndroid": "Android",
+  "sessionsPlatformWeb": "Веб",
+  "sessionsOthersEmptyTitle": "Басқа құрылғылар жоқ",
+  "sessionsOthersEmptyDescription": "Сіз тек осы құрылғыда кірдіңіз.",
+  "revokeOthers": "Барлық басқа құрылғылардан шығу",
+  "revokeOthersDialogTitle": "Барлық басқа құрылғылардан шығасыз ба?",
+  "revokeOthersDialogMessage": "Басқа құрылғыларда қайта кіру керек болады. Мұнда аккаунтта қаласыз.",
+  "revokeCurrentDialogTitle": "Осы құрылғыдан шығасыз ба?",
+  "revokeCurrentDialogMessage": "Осы құрылғыда қайта кіру керек болады.",
+  "sessionsOfflineTitle": "Байланыс жоқ",
+  "sessionsErrorTitle": "Құрылғыларды жүктеу мүмкін болмады"
 }

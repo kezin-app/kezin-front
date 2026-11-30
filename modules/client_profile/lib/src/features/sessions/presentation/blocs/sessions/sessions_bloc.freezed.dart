@@ -178,8 +178,8 @@ as String,
 /// @nodoc
 
 
-class _RevokeAllRequested implements SessionsEvent {
-  const _RevokeAllRequested();
+class _RevokeOthersRequested implements SessionsEvent {
+  const _RevokeOthersRequested();
   
 
 
@@ -189,7 +189,7 @@ class _RevokeAllRequested implements SessionsEvent {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RevokeAllRequested);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RevokeOthersRequested);
 }
 
 
@@ -198,7 +198,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-    return 'SessionsEvent.revokeAllRequested()';
+    return 'SessionsEvent.revokeOthersRequested()';
 }
 
 
@@ -242,7 +242,10 @@ String toString() {
 /// @nodoc
 mixin _$SessionsState {
 
- List<UserSession> get sessions; StateStatus get listStatus; Failure? get transientActionFailure; String? get revokingSessionId; bool get revokingAll; bool get navigateToAuthAfterRevokeAll;
+ List<DeviceSession> get sessions; StateStatus get listStatus;/// The failure of the last revoke, shown once.
+ Failure? get transientActionFailure; String? get revokingSessionId; bool get revokingOthers;/// This device's own session was revoked: the user is signed out
+/// (Story 101.5).
+ bool get signedOutThisDevice;
 /// Create a copy of SessionsState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -254,20 +257,20 @@ $SessionsStateCopyWith<SessionsState> get copyWith => _$SessionsStateCopyWithImp
 @override
 bool operator ==(Object other) {
   final _this = this as SessionsState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionsState&&const DeepCollectionEquality().equals(other.sessions, _this.sessions)&&(identical(other.listStatus, _this.listStatus) || other.listStatus == _this.listStatus)&&(identical(other.transientActionFailure, _this.transientActionFailure) || other.transientActionFailure == _this.transientActionFailure)&&(identical(other.revokingSessionId, _this.revokingSessionId) || other.revokingSessionId == _this.revokingSessionId)&&(identical(other.revokingAll, _this.revokingAll) || other.revokingAll == _this.revokingAll)&&(identical(other.navigateToAuthAfterRevokeAll, _this.navigateToAuthAfterRevokeAll) || other.navigateToAuthAfterRevokeAll == _this.navigateToAuthAfterRevokeAll));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionsState&&const DeepCollectionEquality().equals(other.sessions, _this.sessions)&&(identical(other.listStatus, _this.listStatus) || other.listStatus == _this.listStatus)&&(identical(other.transientActionFailure, _this.transientActionFailure) || other.transientActionFailure == _this.transientActionFailure)&&(identical(other.revokingSessionId, _this.revokingSessionId) || other.revokingSessionId == _this.revokingSessionId)&&(identical(other.revokingOthers, _this.revokingOthers) || other.revokingOthers == _this.revokingOthers)&&(identical(other.signedOutThisDevice, _this.signedOutThisDevice) || other.signedOutThisDevice == _this.signedOutThisDevice));
 }
 
 
 @override
 int get hashCode {
   final _this = this as SessionsState;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.sessions),_this.listStatus,_this.transientActionFailure,_this.revokingSessionId,_this.revokingAll,_this.navigateToAuthAfterRevokeAll);
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.sessions),_this.listStatus,_this.transientActionFailure,_this.revokingSessionId,_this.revokingOthers,_this.signedOutThisDevice);
 }
 
 @override
 String toString() {
   final _this = this as SessionsState;
-  return 'SessionsState(sessions: ${_this.sessions}, listStatus: ${_this.listStatus}, transientActionFailure: ${_this.transientActionFailure}, revokingSessionId: ${_this.revokingSessionId}, revokingAll: ${_this.revokingAll}, navigateToAuthAfterRevokeAll: ${_this.navigateToAuthAfterRevokeAll})';
+  return 'SessionsState(sessions: ${_this.sessions}, listStatus: ${_this.listStatus}, transientActionFailure: ${_this.transientActionFailure}, revokingSessionId: ${_this.revokingSessionId}, revokingOthers: ${_this.revokingOthers}, signedOutThisDevice: ${_this.signedOutThisDevice})';
 }
 
 
@@ -278,7 +281,7 @@ abstract mixin class $SessionsStateCopyWith<$Res>  {
   factory $SessionsStateCopyWith(SessionsState value, $Res Function(SessionsState) _then) = _$SessionsStateCopyWithImpl;
 @useResult
 $Res call({
- List<UserSession> sessions, StateStatus listStatus, Failure? transientActionFailure, String? revokingSessionId, bool revokingAll, bool navigateToAuthAfterRevokeAll
+ List<DeviceSession> sessions, StateStatus listStatus, Failure? transientActionFailure, String? revokingSessionId, bool revokingOthers, bool signedOutThisDevice
 });
 
 
@@ -295,14 +298,14 @@ class _$SessionsStateCopyWithImpl<$Res>
 
 /// Create a copy of SessionsState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? sessions = null,Object? listStatus = null,Object? transientActionFailure = freezed,Object? revokingSessionId = freezed,Object? revokingAll = null,Object? navigateToAuthAfterRevokeAll = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? sessions = null,Object? listStatus = null,Object? transientActionFailure = freezed,Object? revokingSessionId = freezed,Object? revokingOthers = null,Object? signedOutThisDevice = null,}) {
   return _then(SessionsState(
 sessions: null == sessions ? _self.sessions : sessions // ignore: cast_nullable_to_non_nullable
-as List<UserSession>,listStatus: null == listStatus ? _self.listStatus : listStatus // ignore: cast_nullable_to_non_nullable
+as List<DeviceSession>,listStatus: null == listStatus ? _self.listStatus : listStatus // ignore: cast_nullable_to_non_nullable
 as StateStatus,transientActionFailure: freezed == transientActionFailure ? _self.transientActionFailure : transientActionFailure // ignore: cast_nullable_to_non_nullable
 as Failure?,revokingSessionId: freezed == revokingSessionId ? _self.revokingSessionId : revokingSessionId // ignore: cast_nullable_to_non_nullable
-as String?,revokingAll: null == revokingAll ? _self.revokingAll : revokingAll // ignore: cast_nullable_to_non_nullable
-as bool,navigateToAuthAfterRevokeAll: null == navigateToAuthAfterRevokeAll ? _self.navigateToAuthAfterRevokeAll : navigateToAuthAfterRevokeAll // ignore: cast_nullable_to_non_nullable
+as String?,revokingOthers: null == revokingOthers ? _self.revokingOthers : revokingOthers // ignore: cast_nullable_to_non_nullable
+as bool,signedOutThisDevice: null == signedOutThisDevice ? _self.signedOutThisDevice : signedOutThisDevice // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
@@ -323,22 +326,25 @@ $StateStatusCopyWith<$Res> get listStatus {
 /// @nodoc
 
 
-class _SessionsState implements SessionsState {
-  const _SessionsState({ List<UserSession> sessions = const <UserSession>[], this.listStatus = const StateStatus.initial(), this.transientActionFailure, this.revokingSessionId, this.revokingAll = false, this.navigateToAuthAfterRevokeAll = false}): _sessions = sessions;
+class _SessionsState extends SessionsState {
+  const _SessionsState({ List<DeviceSession> sessions = const <DeviceSession>[], this.listStatus = const StateStatus.initial(), this.transientActionFailure, this.revokingSessionId, this.revokingOthers = false, this.signedOutThisDevice = false}): _sessions = sessions,super._();
   
 
- final  List<UserSession> _sessions;
-@override@JsonKey() List<UserSession> get sessions {
+ final  List<DeviceSession> _sessions;
+@override@JsonKey() List<DeviceSession> get sessions {
   if (_sessions is EqualUnmodifiableListView) return _sessions;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_sessions);
 }
 
 @override@JsonKey() final  StateStatus listStatus;
+/// The failure of the last revoke, shown once.
 @override final  Failure? transientActionFailure;
 @override final  String? revokingSessionId;
-@override@JsonKey() final  bool revokingAll;
-@override@JsonKey() final  bool navigateToAuthAfterRevokeAll;
+@override@JsonKey() final  bool revokingOthers;
+/// This device's own session was revoked: the user is signed out
+/// (Story 101.5).
+@override@JsonKey() final  bool signedOutThisDevice;
 
 /// Create a copy of SessionsState
 /// with the given fields replaced by the non-null parameter values.
@@ -350,18 +356,18 @@ _$SessionsStateCopyWith<_SessionsState> get copyWith => __$SessionsStateCopyWith
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionsState&&const DeepCollectionEquality().equals(other.sessions, _sessions)&&(identical(other.listStatus, listStatus) || other.listStatus == listStatus)&&(identical(other.transientActionFailure, transientActionFailure) || other.transientActionFailure == transientActionFailure)&&(identical(other.revokingSessionId, revokingSessionId) || other.revokingSessionId == revokingSessionId)&&(identical(other.revokingAll, revokingAll) || other.revokingAll == revokingAll)&&(identical(other.navigateToAuthAfterRevokeAll, navigateToAuthAfterRevokeAll) || other.navigateToAuthAfterRevokeAll == navigateToAuthAfterRevokeAll));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionsState&&const DeepCollectionEquality().equals(other.sessions, _sessions)&&(identical(other.listStatus, listStatus) || other.listStatus == listStatus)&&(identical(other.transientActionFailure, transientActionFailure) || other.transientActionFailure == transientActionFailure)&&(identical(other.revokingSessionId, revokingSessionId) || other.revokingSessionId == revokingSessionId)&&(identical(other.revokingOthers, revokingOthers) || other.revokingOthers == revokingOthers)&&(identical(other.signedOutThisDevice, signedOutThisDevice) || other.signedOutThisDevice == signedOutThisDevice));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_sessions),listStatus,transientActionFailure,revokingSessionId,revokingAll,navigateToAuthAfterRevokeAll);
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_sessions),listStatus,transientActionFailure,revokingSessionId,revokingOthers,signedOutThisDevice);
 }
 
 @override
 String toString() {
-    return 'SessionsState(sessions: $sessions, listStatus: $listStatus, transientActionFailure: $transientActionFailure, revokingSessionId: $revokingSessionId, revokingAll: $revokingAll, navigateToAuthAfterRevokeAll: $navigateToAuthAfterRevokeAll)';
+    return 'SessionsState(sessions: $sessions, listStatus: $listStatus, transientActionFailure: $transientActionFailure, revokingSessionId: $revokingSessionId, revokingOthers: $revokingOthers, signedOutThisDevice: $signedOutThisDevice)';
 }
 
 
@@ -372,7 +378,7 @@ abstract mixin class _$SessionsStateCopyWith<$Res> implements $SessionsStateCopy
   factory _$SessionsStateCopyWith(_SessionsState value, $Res Function(_SessionsState) _then) = __$SessionsStateCopyWithImpl;
 @override @useResult
 $Res call({
- List<UserSession> sessions, StateStatus listStatus, Failure? transientActionFailure, String? revokingSessionId, bool revokingAll, bool navigateToAuthAfterRevokeAll
+ List<DeviceSession> sessions, StateStatus listStatus, Failure? transientActionFailure, String? revokingSessionId, bool revokingOthers, bool signedOutThisDevice
 });
 
 
@@ -389,14 +395,14 @@ class __$SessionsStateCopyWithImpl<$Res>
 
 /// Create a copy of SessionsState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? sessions = null,Object? listStatus = null,Object? transientActionFailure = freezed,Object? revokingSessionId = freezed,Object? revokingAll = null,Object? navigateToAuthAfterRevokeAll = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? sessions = null,Object? listStatus = null,Object? transientActionFailure = freezed,Object? revokingSessionId = freezed,Object? revokingOthers = null,Object? signedOutThisDevice = null,}) {
   return _then(_SessionsState(
 sessions: null == sessions ? _self._sessions : sessions // ignore: cast_nullable_to_non_nullable
-as List<UserSession>,listStatus: null == listStatus ? _self.listStatus : listStatus // ignore: cast_nullable_to_non_nullable
+as List<DeviceSession>,listStatus: null == listStatus ? _self.listStatus : listStatus // ignore: cast_nullable_to_non_nullable
 as StateStatus,transientActionFailure: freezed == transientActionFailure ? _self.transientActionFailure : transientActionFailure // ignore: cast_nullable_to_non_nullable
 as Failure?,revokingSessionId: freezed == revokingSessionId ? _self.revokingSessionId : revokingSessionId // ignore: cast_nullable_to_non_nullable
-as String?,revokingAll: null == revokingAll ? _self.revokingAll : revokingAll // ignore: cast_nullable_to_non_nullable
-as bool,navigateToAuthAfterRevokeAll: null == navigateToAuthAfterRevokeAll ? _self.navigateToAuthAfterRevokeAll : navigateToAuthAfterRevokeAll // ignore: cast_nullable_to_non_nullable
+as String?,revokingOthers: null == revokingOthers ? _self.revokingOthers : revokingOthers // ignore: cast_nullable_to_non_nullable
+as bool,signedOutThisDevice: null == signedOutThisDevice ? _self.signedOutThisDevice : signedOutThisDevice // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }

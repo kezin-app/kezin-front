@@ -3,36 +3,41 @@ import 'dart:async';
 import 'package:client_profile/src/features/sessions/domain/analytics/sessions_events.dart';
 import 'package:client_profile/src/features/sessions/domain/repositories/sessions_repository.dart';
 import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 
+/// Revokes one session of the user (BRQ-01 A19): that device is signed out.
+/// A session that is already gone counts as revoked. A failure is tracked
+/// once.
 @lazySingleton
-class RevokeSessionUseCase extends UseCase<void, String> {
+class RevokeSessionUseCase extends UseCase<Unit, String> {
   RevokeSessionUseCase(this._repository);
+
   final SessionsRepository _repository;
 
   @override
-  FutureEither<void> call(String params) async {
-    final result = await _repository.revokeSession(params);
-    return result.fold(
-      (failure) {
-        unawaited(
-          Analytics.track(
-            RevokeSessionUseCaseEvent.failure(
-              properties: {
-                if (failure case BackendFailure(:final message))
-                  AnalyticsPropertyKeys.failureMessage: message,
-                AnalyticsPropertyKeys.failureType: failure.details?.type.name,
-                AnalyticsPropertyKeys.failureSource: failure.source,
-              },
-            ),
-          ),
-        );
-        return result;
-      },
-      (_) {
-        unawaited(Analytics.track(RevokeSessionUseCaseEvent.success()));
-        return result;
-      },
-    );
+  FutureEither<Unit> call(String params) async {
+    try {
+      final result = await _repository.revoke(params);
+      return result.fold<Either<Failure, Unit>>(
+        (failure) {
+          // `SESSION_NOT_FOUND`: another device or the server ended it.
+          if (failure.details?.errorCode == 'SESSION_NOT_FOUND') {
+            return const Right(unit);
+          }
+          unawaited(
+            Analytics.track(SessionsUseCaseEvent.failure('revoke', failure)),
+          );
+          return Left(failure);
+        },
+        Right.new,
+      );
+    } on Object {
+      final failure = UnknownFailure(source: '$runtimeType');
+      unawaited(
+        Analytics.track(SessionsUseCaseEvent.failure('revoke', failure)),
+      );
+      return Left(failure);
+    }
   }
 }
