@@ -61,9 +61,9 @@ void main() {
       useCase = LoadMaintenanceUseCase(repo, store);
     });
 
-    void answer(MaintenanceWindow? window) => when(
-      () => repo.window(force: any(named: 'force')),
-    ).thenAnswer((_) async => Right(window));
+    void answer(MaintenanceWindow? window) =>
+        when(() => repo.window(force: any(named: 'force')))
+            .thenAnswer((_) async => Right(window));
 
     Future<Either<Failure, MaintenanceNotice>> at(
       DateTime time, {
@@ -117,9 +117,9 @@ void main() {
       () async {
         answer(_window);
         await at(DateTime.utc(2026, 12, 1, 21));
-        when(() => repo.window(force: any(named: 'force'))).thenAnswer(
-          (_) async => const Left(UnknownFailure(source: 'test')),
-        );
+        when(
+          () => repo.window(force: any(named: 'force')),
+        ).thenAnswer((_) async => const Left(UnknownFailure(source: 'test')));
         expect(
           (await at(DateTime.utc(2026, 12, 1, 21), force: true)).isLeft(),
           isTrue,

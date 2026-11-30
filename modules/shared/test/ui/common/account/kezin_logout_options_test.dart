@@ -51,9 +51,7 @@ void main() {
     ]);
     expect(
       rows.map((row) => row.accessory),
-      everyElement(
-        KezinSettingsAccessory.none,
-      ),
+      everyElement(KezinSettingsAccessory.none),
     );
     final cancel = tester.widget<KezinButton>(find.byType(KezinButton));
     expect(cancel.type, KezinButtonType.secondary);

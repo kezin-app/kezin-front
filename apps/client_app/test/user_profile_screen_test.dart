@@ -22,6 +22,16 @@ class _MockProfilePhotosBloc extends Mock implements ProfilePhotosBloc {}
 
 class _MockCommercialBloc extends Mock implements CommercialBloc {}
 
+class _MockSummaryBloc extends Mock implements RequestsSummaryBloc {}
+
+_MockSummaryBloc _summaryBloc() {
+  final bloc = _MockSummaryBloc();
+  when(() => bloc.state).thenReturn(const RequestsSummaryState());
+  when(() => bloc.stream).thenAnswer((_) => const Stream.empty());
+  when(bloc.close).thenAnswer((_) async {});
+  return bloc;
+}
+
 _MockCommercialBloc _commercialBloc() {
   final bloc = _MockCommercialBloc();
   when(() => bloc.state).thenReturn(const CommercialState());
@@ -134,6 +144,7 @@ void main() {
               BlocProvider<OwnProfileBloc>.value(value: ownProfile),
               BlocProvider<ProfilePhotosBloc>.value(value: _photosBloc()),
               BlocProvider<CommercialBloc>.value(value: _commercialBloc()),
+              BlocProvider<RequestsSummaryBloc>.value(value: _summaryBloc()),
             ],
             child: const UserProfileScreen(),
           ),
@@ -167,10 +178,7 @@ void main() {
       final navigation = _navigationBloc();
       final own = _MockOwnProfileBloc();
       when(() => own.state).thenReturn(
-        const OwnProfileState(
-          status: StateStatus.success(),
-          profile: _loaded,
-        ),
+        const OwnProfileState(status: StateStatus.success(), profile: _loaded),
       );
       when(() => own.stream).thenAnswer((_) => const Stream.empty());
       when(own.close).thenAnswer((_) async {});
@@ -183,6 +191,7 @@ void main() {
           BlocProvider<OwnProfileBloc>.value(value: own),
           BlocProvider<ProfilePhotosBloc>.value(value: _photosBloc()),
           BlocProvider<CommercialBloc>.value(value: _commercialBloc()),
+          BlocProvider<RequestsSummaryBloc>.value(value: _summaryBloc()),
           BlocProvider<CoreNavigationBloc>.value(value: navigation),
         ],
       );
@@ -196,9 +205,7 @@ void main() {
         ),
       ).called(1);
       verify(
-        () => navigation.add(
-          const CoreNavigationEvent.push(SettingsRoute()),
-        ),
+        () => navigation.add(const CoreNavigationEvent.push(SettingsRoute())),
       ).called(1);
     });
 
@@ -207,14 +214,14 @@ void main() {
     ) async {
       final useCase = _MockGetOwnProfileUseCase();
       registerFallbackValue(const NoParams());
-      when(
-        () => useCase(any()),
-      ).thenAnswer((_) async => const Right<Failure, OwnProfile>(_loaded));
+      when(() => useCase(any()))
+          .thenAnswer((_) async => const Right<Failure, OwnProfile>(_loaded));
       GetIt.instance.registerFactory<OwnProfileBloc>(
         () => OwnProfileBloc(useCase, OwnProfileChanges()),
       );
       GetIt.instance.registerFactory<ProfilePhotosBloc>(_photosBloc);
       GetIt.instance.registerFactory<CommercialBloc>(_commercialBloc);
+      GetIt.instance.registerFactory<RequestsSummaryBloc>(_summaryBloc);
       addTearDown(GetIt.instance.reset);
 
       await _pumpScreen(

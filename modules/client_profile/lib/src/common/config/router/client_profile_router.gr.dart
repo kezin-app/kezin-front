@@ -215,6 +215,22 @@ class DeleteAccountRouteArgs {
 }
 
 /// generated route for
+/// [MyRequestsScreen]
+class MyRequestsRoute extends PageRouteInfo<void> {
+  const MyRequestsRoute({List<PageRouteInfo>? children})
+    : super(MyRequestsRoute.name, initialChildren: children);
+
+  static const String name = 'MyRequestsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return WrappedRoute(child: const MyRequestsScreen());
+    },
+  );
+}
+
+/// generated route for
 /// [ProfileEditorScreen]
 class ProfileEditorRoute extends PageRouteInfo<void> {
   const ProfileEditorRoute({List<PageRouteInfo>? children})
@@ -293,6 +309,55 @@ class PublicProfileRouteArgs {
 
   @override
   int get hashCode => userId.hashCode ^ key.hashCode;
+}
+
+/// generated route for
+/// [RequestDetailScreen]
+class RequestDetailRoute extends PageRouteInfo<RequestDetailRouteArgs> {
+  RequestDetailRoute({
+    required String requestId,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         RequestDetailRoute.name,
+         args: RequestDetailRouteArgs(requestId: requestId, key: key),
+         initialChildren: children,
+       );
+
+  static const String name = 'RequestDetailRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<RequestDetailRouteArgs>();
+      return WrappedRoute(
+        child: RequestDetailScreen(requestId: args.requestId, key: args.key),
+      );
+    },
+  );
+}
+
+class RequestDetailRouteArgs {
+  const RequestDetailRouteArgs({required this.requestId, this.key});
+
+  final String requestId;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'RequestDetailRouteArgs{requestId: $requestId, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! RequestDetailRouteArgs) return false;
+    return requestId == other.requestId && key == other.key;
+  }
+
+  @override
+  int get hashCode => requestId.hashCode ^ key.hashCode;
 }
 
 /// generated route for

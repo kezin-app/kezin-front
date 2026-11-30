@@ -22,6 +22,10 @@ sealed class PendingDestination extends PendingIntent {
   /// The profile of the user [userId].
   const factory PendingDestination.profile(String userId) =
       PendingProfileDestination;
+
+  /// The request [requestId] of the user (BRQ-02 S8, A18).
+  const factory PendingDestination.request(String requestId) =
+      PendingRequestDestination;
 }
 
 class PendingTabDestination extends PendingDestination {
@@ -40,6 +44,15 @@ class PendingProfileDestination extends PendingDestination {
 
   @override
   List<Object?> get props => [userId];
+}
+
+class PendingRequestDestination extends PendingDestination {
+  const PendingRequestDestination(this.requestId);
+
+  final String requestId;
+
+  @override
+  List<Object?> get props => [requestId];
 }
 
 /// An operation the guest started (join an event, create an event, ...).

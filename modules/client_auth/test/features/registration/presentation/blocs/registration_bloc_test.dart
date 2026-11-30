@@ -32,9 +32,8 @@ void main() {
     when(() => load(any())).thenAnswer(
       (_) async => Right(registrationData(categories: [volleyball])),
     );
-    when(
-      () => registerUser(any()),
-    ).thenAnswer((_) async => const Right('user-1'));
+    when(() => registerUser(any()))
+        .thenAnswer((_) async => const Right('user-1'));
     bloc = RegistrationBloc(load, registerUser);
     addTearDown(bloc.close);
   });
@@ -63,9 +62,7 @@ void main() {
     await started();
     expect(bloc.state.loadStatus, const StateStatus.error(failure));
 
-    when(
-      () => load(any()),
-    ).thenAnswer((_) async => Right(registrationData()));
+    when(() => load(any())).thenAnswer((_) async => Right(registrationData()));
     await started();
 
     expect(bloc.state.loadStatus, const StateStatus.success());
@@ -111,9 +108,7 @@ void main() {
     bloc.add(
       RegistrationEvent.interestToggled(id: volleyball.id, selected: true),
     );
-    when(
-      () => load(any()),
-    ).thenAnswer((_) async => Right(registrationData()));
+    when(() => load(any())).thenAnswer((_) async => Right(registrationData()));
     await started();
 
     expect(bloc.state.interestIds, isEmpty);
@@ -178,9 +173,8 @@ void main() {
       minLength: 2,
       source: 'test',
     );
-    when(
-      () => registerUser(any()),
-    ).thenAnswer((_) async => const Left(nameFailure));
+    when(() => registerUser(any()))
+        .thenAnswer((_) async => const Left(nameFailure));
     bloc.add(const RegistrationEvent.submitted());
     await pumpEventQueue();
     expect(bloc.state.submitStatus, const StateStatus.error(nameFailure));
@@ -190,9 +184,8 @@ void main() {
     expect(bloc.state.submitStatus, const StateStatus.initial());
 
     const blocked = RegistrationBlockedFailure(retryAt: null, source: 'test');
-    when(
-      () => registerUser(any()),
-    ).thenAnswer((_) async => const Left(blocked));
+    when(() => registerUser(any()))
+        .thenAnswer((_) async => const Left(blocked));
     bloc.add(const RegistrationEvent.submitted());
     await pumpEventQueue();
     bloc.add(const RegistrationEvent.displayNameChanged('Aig'));

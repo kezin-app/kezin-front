@@ -8,10 +8,7 @@ void main() {
         AdminSection.forRole(AdminStaffRole.superAdmin),
         AdminSection.values,
       );
-      expect(
-        AdminSection.forRole(AdminStaffRole.admin),
-        AdminSection.values,
-      );
+      expect(AdminSection.forRole(AdminStaffRole.admin), AdminSection.values);
     });
 
     test('moderator does not see incidents', () {

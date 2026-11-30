@@ -11,9 +11,7 @@ const _types = [
   KezinSelectOption(value: 'suspend', label: 'Suspend'),
 ];
 
-const _rules = [
-  KezinSelectOption(value: 'P6', label: 'P6 · Fraud'),
-];
+const _rules = [KezinSelectOption(value: 'P6', label: 'P6 · Fraud')];
 
 void main() {
   usePackageAssets();

@@ -123,9 +123,8 @@ void main() {
 
     test('Apple sends the token and the raw nonce; signed_in stores the '
         'tokens', () async {
-      when(
-        () => remote.signInWithApple(any()),
-      ).thenAnswer((_) async => AuthSignInResponse.fromJson(signedInJson));
+      when(() => remote.signInWithApple(any()))
+          .thenAnswer((_) async => AuthSignInResponse.fromJson(signedInJson));
 
       final result = await auth.signInWithApple(credential);
 
@@ -177,9 +176,8 @@ void main() {
     );
 
     test('PROVIDER_UNAVAILABLE (503) maps to the provider failure', () async {
-      when(
-        () => remote.signInWithGoogle(any()),
-      ).thenThrow(_dioError(503, 'PROVIDER_UNAVAILABLE'));
+      when(() => remote.signInWithGoogle(any()))
+          .thenThrow(_dioError(503, 'PROVIDER_UNAVAILABLE'));
 
       final result = await auth.signInWithGoogle('google-token');
 
@@ -194,9 +192,8 @@ void main() {
     });
 
     test('PROVIDER_TOKEN_INVALID maps to the provider failure', () async {
-      when(
-        () => remote.signInWithApple(any()),
-      ).thenThrow(_dioError(400, 'PROVIDER_TOKEN_INVALID'));
+      when(() => remote.signInWithApple(any()))
+          .thenThrow(_dioError(400, 'PROVIDER_TOKEN_INVALID'));
 
       final result = await auth.signInWithApple(credential);
 
@@ -234,9 +231,8 @@ void main() {
     });
 
     test('PHONE_ALREADY_VERIFIED maps to its failure', () async {
-      when(
-        () => phoneRemote.requestCode(any()),
-      ).thenThrow(_dioError(409, 'PHONE_ALREADY_VERIFIED'));
+      when(() => phoneRemote.requestCode(any()))
+          .thenThrow(_dioError(409, 'PHONE_ALREADY_VERIFIED'));
 
       final result = await phone.requestCode(kzPhone);
 
@@ -328,9 +324,8 @@ void main() {
           Map.of(signedInJson)..remove('outcome'),
         ),
       );
-      when(
-        () => tokens.saveAccessToken(any()),
-      ).thenThrow(Exception('keychain'));
+      when(() => tokens.saveAccessToken(any()))
+          .thenThrow(Exception('keychain'));
 
       final result = await phone.confirmLink('link');
 
@@ -339,17 +334,15 @@ void main() {
     });
 
     test('LINK_TOKEN_INVALID and ACCOUNT_LINK_NOT_ALLOWED map', () async {
-      when(
-        () => phoneRemote.confirmLink(any()),
-      ).thenThrow(_dioError(410, 'LINK_TOKEN_INVALID'));
+      when(() => phoneRemote.confirmLink(any()))
+          .thenThrow(_dioError(410, 'LINK_TOKEN_INVALID'));
       expect(
         _failureOf(await phone.confirmLink('link')),
         isA<LinkTokenInvalidFailure>(),
       );
 
-      when(
-        () => phoneRemote.confirmLink(any()),
-      ).thenThrow(_dioError(409, 'ACCOUNT_LINK_NOT_ALLOWED'));
+      when(() => phoneRemote.confirmLink(any()))
+          .thenThrow(_dioError(409, 'ACCOUNT_LINK_NOT_ALLOWED'));
       expect(
         _failureOf(await phone.confirmLink('link')),
         isA<AccountLinkNotAllowedFailure>(),

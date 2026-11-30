@@ -30,9 +30,7 @@ class ClientRouteRegistry {
   void open(ClientRouteContract contract) {
     final opener = _openers[contract.runtimeType];
     if (opener == null) {
-      throw StateError(
-        'No route is registered for ${contract.runtimeType}.',
-      );
+      throw StateError('No route is registered for ${contract.runtimeType}.');
     }
     opener(contract);
   }

@@ -26,6 +26,11 @@ class UserProfileScreen extends StatefulWidget implements AutoRouteWrapper {
       ),
       BlocProvider(create: (context) => context.di<ProfilePhotosBloc>()),
       BlocProvider(create: (context) => context.di<CommercialBloc>()),
+      BlocProvider(
+        create: (context) =>
+            context.di<RequestsSummaryBloc>()
+              ..add(const RequestsSummaryEvent.started()),
+      ),
     ],
     child: this,
   );
@@ -92,6 +97,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                 child: KezinListView(
                   groups: [
                     const _CommercialGroup(),
+                    MyRequestsRow(onTap: () => push(const MyRequestsRoute())),
                     UserPreferencesItemsList(
                       onNotificationsTap: () =>
                           push(const UserPreferencesNotificationsRoute()),

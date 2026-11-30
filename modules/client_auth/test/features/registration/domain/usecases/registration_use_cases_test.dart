@@ -77,15 +77,12 @@ void main() {
     setUp(() {
       legalDocuments = MockLegalDocumentsRepository();
       catalogs = MockCatalogRepository();
-      when(
-        () => legalDocuments.currentDocuments(languageCode: 'kk'),
-      ).thenAnswer((_) async => Right(currentDocuments));
-      when(
-        () => catalogs.cities(languageCode: 'kk'),
-      ).thenAnswer((_) async => const Right([almaty]));
-      when(
-        () => catalogs.categories(languageCode: 'kk'),
-      ).thenAnswer((_) async => const Right([]));
+      when(() => legalDocuments.currentDocuments(languageCode: 'kk'))
+          .thenAnswer((_) async => Right(currentDocuments));
+      when(() => catalogs.cities(languageCode: 'kk'))
+          .thenAnswer((_) async => const Right([almaty]));
+      when(() => catalogs.categories(languageCode: 'kk'))
+          .thenAnswer((_) async => const Right([]));
     });
 
     test('loads the documents and catalogs in the language', () async {
@@ -104,26 +101,24 @@ void main() {
         name: 'Hiking',
         position: 1,
       );
-      when(
-        () => catalogs.categories(languageCode: 'kk'),
-      ).thenAnswer((_) async => const Right([second, volleyball]));
+      when(() => catalogs.categories(languageCode: 'kk'))
+          .thenAnswer((_) async => const Right([second, volleyball]));
 
       final result = await LoadRegistrationDataUseCase(
         legalDocuments,
         catalogs,
       )('kk');
 
-      expect(
-        result.getOrElse(() => throw StateError('failed')).categories,
-        [volleyball, second],
-      );
+      expect(result.getOrElse(() => throw StateError('failed')).categories, [
+        volleyball,
+        second,
+      ]);
     });
 
     test('passes a repository failure on', () async {
       const failure = NoConnectionFailure(source: 'test');
-      when(
-        () => catalogs.cities(languageCode: 'kk'),
-      ).thenAnswer((_) async => const Left(failure));
+      when(() => catalogs.cities(languageCode: 'kk'))
+          .thenAnswer((_) async => const Left(failure));
 
       final result = await LoadRegistrationDataUseCase(
         legalDocuments,
@@ -138,9 +133,8 @@ void main() {
         for (final document in currentDocuments)
           if (document.type != LegalDocumentType.privacyPolicy) document,
       ];
-      when(
-        () => legalDocuments.currentDocuments(languageCode: 'kk'),
-      ).thenAnswer((_) async => Right(withoutPrivacy));
+      when(() => legalDocuments.currentDocuments(languageCode: 'kk'))
+          .thenAnswer((_) async => Right(withoutPrivacy));
 
       final result = await LoadRegistrationDataUseCase(
         legalDocuments,
@@ -151,9 +145,8 @@ void main() {
     });
 
     test('a throwing repository fails instead of hanging', () async {
-      when(
-        () => catalogs.categories(languageCode: 'kk'),
-      ).thenThrow(StateError('broken'));
+      when(() => catalogs.categories(languageCode: 'kk'))
+          .thenThrow(StateError('broken'));
 
       final result = await LoadRegistrationDataUseCase(
         legalDocuments,
@@ -164,9 +157,8 @@ void main() {
     });
 
     test('fails without a city', () async {
-      when(
-        () => catalogs.cities(languageCode: 'kk'),
-      ).thenAnswer((_) async => const Right([]));
+      when(() => catalogs.cities(languageCode: 'kk'))
+          .thenAnswer((_) async => const Right([]));
 
       final result = await LoadRegistrationDataUseCase(
         legalDocuments,
@@ -185,9 +177,8 @@ void main() {
       repository = MockRegistrationRepository();
       tokenHolder = InMemoryRegistrationTokenHolder()
         ..hold(registrationToken(_now));
-      when(
-        () => repository.register(any()),
-      ).thenAnswer((_) async => const Right('user-1'));
+      when(() => repository.register(any()))
+          .thenAnswer((_) async => const Right('user-1'));
     });
 
     RegisterUserParams params({
@@ -243,10 +234,9 @@ void main() {
 
       final submission = sent();
       expect(submission.c5Granted, isTrue);
-      expect(
-        [for (final d in submission.documents) d.type],
-        contains(LegalDocumentType.consentC5Marketing),
-      );
+      expect([
+        for (final d in submission.documents) d.type,
+      ], contains(LegalDocumentType.consentC5Marketing));
       expect(submission.documents, hasLength(4));
       expect(
         submission.documents.every((document) => document.version == '1.0'),
@@ -281,9 +271,8 @@ void main() {
     };
     for (final MapEntry(key: name, value: failure) in ending.entries) {
       test('$name clears the held token', () async {
-        when(
-          () => repository.register(any()),
-        ).thenAnswer((_) async => Left(failure));
+        when(() => repository.register(any()))
+            .thenAnswer((_) async => Left(failure));
 
         final result = await register(params(dateOfBirth: _almost18));
 
@@ -424,9 +413,8 @@ void main() {
     }
 
     test('success carries only c5_granted', () async {
-      when(
-        () => repository.register(any()),
-      ).thenAnswer((_) async => const Right('user-1'));
+      when(() => repository.register(any()))
+          .thenAnswer((_) async => const Right('user-1'));
 
       final event = await tracked();
 

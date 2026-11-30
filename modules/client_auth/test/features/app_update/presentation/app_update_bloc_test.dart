@@ -41,9 +41,8 @@ void main() {
     addTearDown(bloc.close);
   });
 
-  void answer(AppUpdate update) => when(
-    () => load(any()),
-  ).thenAnswer((_) async => Right(update));
+  void answer(AppUpdate update) =>
+      when(() => load(any())).thenAnswer((_) async => Right(update));
 
   Future<void> add(AppUpdateEvent event) async {
     bloc.add(event);
@@ -79,17 +78,17 @@ void main() {
   });
 
   test('a failed check shows nothing and keeps what is shown', () async {
-    when(() => load(any())).thenAnswer(
-      (_) async => const Left(NoConnectionFailure(source: 'test')),
-    );
+    when(
+      () => load(any()),
+    ).thenAnswer((_) async => const Left(NoConnectionFailure(source: 'test')));
     await add(const AppUpdateEvent.started());
     expect(bloc.state, const AppUpdateState());
 
     answer(_mandatory);
     await add(const AppUpdateEvent.resumed());
-    when(() => load(any())).thenAnswer(
-      (_) async => const Left(NoConnectionFailure(source: 'test')),
-    );
+    when(
+      () => load(any()),
+    ).thenAnswer((_) async => const Left(NoConnectionFailure(source: 'test')));
     await add(const AppUpdateEvent.resumed());
 
     expect(bloc.state.update, _mandatory);
@@ -118,9 +117,9 @@ void main() {
   });
 
   test('a dismissal that cannot be stored still hides the banner', () async {
-    when(() => dismiss(any())).thenAnswer(
-      (_) async => const Left(NoConnectionFailure(source: 'test')),
-    );
+    when(
+      () => dismiss(any()),
+    ).thenAnswer((_) async => const Left(NoConnectionFailure(source: 'test')));
     answer(_optional);
     await add(const AppUpdateEvent.started());
 
@@ -233,9 +232,7 @@ void main() {
     await pumpEventQueue();
     answer(const AppUpdate.none());
     await add(const AppUpdateEvent.resumed());
-    slow.complete(
-      const Left(AppStoreUnavailableFailure(source: 'test')),
-    );
+    slow.complete(const Left(AppStoreUnavailableFailure(source: 'test')));
     await pumpEventQueue();
 
     expect(bloc.state, const AppUpdateState());

@@ -55,6 +55,10 @@ class LocalPendingIntentStore implements PendingIntentStore {
       'kind': 'profile',
       'user_id': userId,
     },
+    PendingRequestDestination(:final requestId) => {
+      'kind': 'request',
+      'request_id': requestId,
+    },
     PendingAction(:final type, :final eventId) => {
       'kind': 'action',
       'type': type,
@@ -75,6 +79,7 @@ class LocalPendingIntentStore implements PendingIntentStore {
           ClientMainTab.values.byName(json['tab'] as String),
         ),
         'profile' => PendingDestination.profile(json['user_id'] as String),
+        'request' => PendingDestination.request(json['request_id'] as String),
         'action' => PendingAction(
           type: json['type'] as String,
           eventId: json['event_id'] as String?,

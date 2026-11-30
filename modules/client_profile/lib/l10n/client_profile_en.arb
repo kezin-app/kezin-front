@@ -643,5 +643,207 @@
   "commercialDescription": "Turn this on if you charge participants for your events outside Kezin: trainers, clubs, venues and guides. It is mandatory then. Your profile and event cards show \"Commercial\"; the label is your own declaration.",
   "@commercialDescription": {"description": "Explains when the Commercial label is mandatory (R9); it never claims verification (R10)."},
   "commercialSetByModerator": "A moderator set the Commercial label on your profile, so you cannot turn it off.",
-  "@commercialSetByModerator": {"description": "Shown when the label was set by a moderator; also the error COMMERCIAL_SET_BY_MODERATOR."}
+  "@commercialSetByModerator": {"description": "Shown when the label was set by a moderator; also the error COMMERCIAL_SET_BY_MODERATOR."},
+  "myRequestsTitle": "My requests",
+  "@myRequestsTitle": {
+    "description": "Title of the My requests screen and row (BRQ-02 S8)."
+  },
+  "requestsChipActive": "Active",
+  "@requestsChipActive": {
+    "description": "Chip of the requests list: requests under review."
+  },
+  "requestsChipCompleted": "Completed",
+  "@requestsChipCompleted": {
+    "description": "Chip of the requests list: every other state."
+  },
+  "requestsEmptyActiveTitle": "No active requests",
+  "@requestsEmptyActiveTitle": {
+    "description": "Empty state of the Active chip (A17)."
+  },
+  "requestsEmptyCompletedTitle": "No completed requests",
+  "@requestsEmptyCompletedTitle": {
+    "description": "Empty state of the Completed chip."
+  },
+  "requestsEmptyDescription": "Appeals, join requests, data exports and reports you file will appear here.",
+  "@requestsEmptyDescription": {
+    "description": "Description of the empty state."
+  },
+  "requestsOfflineNote": "No connection. Showing the last loaded list.",
+  "@requestsOfflineNote": {
+    "description": "Note above the last loaded list when a reload fails (A17)."
+  },
+  "requestsOfflineTitle": "No connection",
+  "@requestsOfflineTitle": {
+    "description": "Title of the offline state without a loaded list."
+  },
+  "requestsErrorTitle": "Could not load your requests",
+  "@requestsErrorTitle": {
+    "description": "Title of the error state."
+  },
+  "requestsLoadingTitle": "Loading your requests",
+  "@requestsLoadingTitle": {
+    "description": "Title while the list loads."
+  },
+  "requestRowSubtitle": "{subject} · {date}",
+  "@requestRowSubtitle": {
+    "description": "Subtitle of a request row: the subject and the date.",
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "requestTypeAppeal": "Appeal",
+  "@requestTypeAppeal": {
+    "description": "Request type."
+  },
+  "requestTypeJoinRequest": "Join request",
+  "@requestTypeJoinRequest": {
+    "description": "Request type."
+  },
+  "requestTypeExport": "Data export",
+  "@requestTypeExport": {
+    "description": "Request type."
+  },
+  "requestTypeReport": "Report",
+  "@requestTypeReport": {
+    "description": "Request type."
+  },
+  "requestTypeModerationDecision": "Moderation decision",
+  "@requestTypeModerationDecision": {
+    "description": "Request type."
+  },
+  "requestTypeOther": "Request",
+  "@requestTypeOther": {
+    "description": "Request type this version does not know (S8 step 5)."
+  },
+  "requestStatusPending": "Waiting for the organizer",
+  "@requestStatusPending": {
+    "description": "Request status."
+  },
+  "requestStatusApproved": "Approved",
+  "@requestStatusApproved": {
+    "description": "Request status."
+  },
+  "requestStatusApprovedWaitlisted": "Approved, on the waitlist",
+  "@requestStatusApprovedWaitlisted": {
+    "description": "Request status."
+  },
+  "requestStatusDeclined": "Declined",
+  "@requestStatusDeclined": {
+    "description": "Request status."
+  },
+  "requestStatusExpired": "Expired",
+  "@requestStatusExpired": {
+    "description": "Request status."
+  },
+  "requestStatusCancelled": "Cancelled",
+  "@requestStatusCancelled": {
+    "description": "Request status."
+  },
+  "requestStatusUnderReview": "Under review",
+  "@requestStatusUnderReview": {
+    "description": "Request status."
+  },
+  "requestStatusUpheld": "Upheld",
+  "@requestStatusUpheld": {
+    "description": "Request status."
+  },
+  "requestStatusRejected": "Rejected",
+  "@requestStatusRejected": {
+    "description": "Request status."
+  },
+  "requestStatusResolved": "Resolved",
+  "@requestStatusResolved": {
+    "description": "Request status."
+  },
+  "requestStatusReceived": "Received",
+  "@requestStatusReceived": {
+    "description": "Request status."
+  },
+  "requestStatusInReview": "In review",
+  "@requestStatusInReview": {
+    "description": "Request status."
+  },
+  "requestStatusAnswered": "Answered",
+  "@requestStatusAnswered": {
+    "description": "Request status."
+  },
+  "requestStatusClosed": "Closed",
+  "@requestStatusClosed": {
+    "description": "Request status."
+  },
+  "requestStatusPreparing": "Preparing",
+  "@requestStatusPreparing": {
+    "description": "Request status."
+  },
+  "requestStatusReady": "Ready",
+  "@requestStatusReady": {
+    "description": "Request status."
+  },
+  "requestStatusApplied": "Applied",
+  "@requestStatusApplied": {
+    "description": "Request status."
+  },
+  "requestStatusAppealed": "Appealed",
+  "@requestStatusAppealed": {
+    "description": "Request status."
+  },
+  "requestStatusLifted": "Lifted",
+  "@requestStatusLifted": {
+    "description": "Request status."
+  },
+  "requestStatusOther": "Updated",
+  "@requestStatusOther": {
+    "description": "Request status this version does not know."
+  },
+  "requestDetailTitle": "Request",
+  "@requestDetailTitle": {
+    "description": "Title of the request screen."
+  },
+  "requestDetailTimeline": "Status",
+  "@requestDetailTimeline": {
+    "description": "Heading of the status timeline."
+  },
+  "requestDetailReason": "Reason",
+  "@requestDetailReason": {
+    "description": "Heading of the reason of a decision or rejection."
+  },
+  "requestDetailReplyActionTaken": "Action was taken.",
+  "@requestDetailReplyActionTaken": {
+    "description": "The only outcome a reporter sees about another user's sanction (BRQ-11 A8)."
+  },
+  "requestDetailReplyNoViolation": "No violation was found.",
+  "@requestDetailReplyNoViolation": {
+    "description": "Outcome of a report."
+  },
+  "requestDetailDeadline": "Reply by {date}",
+  "@requestDetailDeadline": {
+    "description": "Deadline of a request; {date} is a date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "requestDetailActionUntil": "Available until {date}",
+  "@requestDetailActionUntil": {
+    "description": "Hint under an action; {date} is a date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "requestDetailNotFound": "This request no longer exists.",
+  "@requestDetailNotFound": {
+    "description": "Shown when a request is gone and the list opens."
+  },
+  "requestDetailActionFailed": "The action did not work. Try again.",
+  "@requestDetailActionFailed": {
+    "description": "Shown when a request action fails."
+  }
 }

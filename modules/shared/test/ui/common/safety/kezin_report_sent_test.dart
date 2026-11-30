@@ -27,10 +27,7 @@ void main() {
     final glyph = tester.widget<KezinIcon>(find.byType(KezinIcon));
     expect(
       (glyph.icon, glyph.size),
-      (
-        KezinIcons.statusSuccess,
-        KezinSize.reportSentIcon,
-      ),
+      (KezinIcons.statusSuccess, KezinSize.reportSentIcon),
     );
     expect(
       tester.getSemantics(find.text('Жалоба отправлена')),

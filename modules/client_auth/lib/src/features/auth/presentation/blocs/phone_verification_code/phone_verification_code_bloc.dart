@@ -93,8 +93,6 @@ class PhoneVerificationCodeBloc
     _LinkStepClosed event,
     Emitter<PhoneVerificationCodeState> emit,
   ) {
-    emit(
-      state.copyWith(status: const StateStatus.initial(), outcome: null),
-    );
+    emit(state.copyWith(status: const StateStatus.initial(), outcome: null));
   }
 }

@@ -128,10 +128,7 @@ void main() {
       ]);
       expect(find.text('Overdue'), findsOneWidget);
       expect(find.text('80 % used'), findsOneWidget);
-      expect(
-        tester.widget<Text>(find.text('C-1')).style?.color,
-        scheme.error,
-      );
+      expect(tester.widget<Text>(find.text('C-1')).style?.color, scheme.error);
       expect(
         tester.widget<Text>(find.text('C-2')).style?.color,
         scheme.onSurface,

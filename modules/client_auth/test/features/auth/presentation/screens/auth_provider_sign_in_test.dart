@@ -70,9 +70,8 @@ void main() {
 
   testWidgets('a linked Apple identity signs in', (tester) async {
     offer();
-    when(
-      harness.apple.requestCredential,
-    ).thenAnswer((_) async => const Right(credential));
+    when(harness.apple.requestCredential)
+        .thenAnswer((_) async => const Right(credential));
     when(() => harness.repository.signInWithApple(any())).thenAnswer(
       (_) async =>
           const Right(SignedIn(userId: 'user-1', consentRequired: false)),
@@ -93,9 +92,8 @@ void main() {
     tester,
   ) async {
     offer();
-    when(
-      harness.apple.requestCredential,
-    ).thenAnswer((_) async => const Right(credential));
+    when(harness.apple.requestCredential)
+        .thenAnswer((_) async => const Right(credential));
     when(() => harness.repository.signInWithApple(any())).thenAnswer(
       (_) async => Left(
         AccountDeletionPendingFailure(
@@ -122,12 +120,10 @@ void main() {
       value: 'r' * 40,
       expiresAt: clock.now().add(const Duration(minutes: 30)),
     );
-    when(
-      harness.google.requestIdToken,
-    ).thenAnswer((_) async => const Right('google-token'));
-    when(
-      () => harness.repository.signInWithGoogle('google-token'),
-    ).thenAnswer((_) async => Right(RegistrationRequired(token: token)));
+    when(harness.google.requestIdToken)
+        .thenAnswer((_) async => const Right('google-token'));
+    when(() => harness.repository.signInWithGoogle('google-token'))
+        .thenAnswer((_) async => Right(RegistrationRequired(token: token)));
     await harness.pump(tester);
 
     await tap(tester, KezinGoogleButton);
@@ -154,9 +150,8 @@ void main() {
         ),
       ),
     );
-    when(
-      () => harness.repository.requestSmsCode(any()),
-    ).thenAnswer((_) async => Right(smsCodeRequest(clock.now())));
+    when(() => harness.repository.requestSmsCode(any()))
+        .thenAnswer((_) async => Right(smsCodeRequest(clock.now())));
     await harness.pump(tester);
 
     await tap(tester, KezinAppleButton);
@@ -208,9 +203,8 @@ void main() {
     tester,
   ) async {
     offer();
-    when(
-      harness.google.requestIdToken,
-    ).thenAnswer((_) async => const Right('google-token'));
+    when(harness.google.requestIdToken)
+        .thenAnswer((_) async => const Right('google-token'));
     when(() => harness.repository.signInWithGoogle(any())).thenAnswer(
       (_) async => const Left(
         ProviderUnavailableFailure(
@@ -238,9 +232,8 @@ void main() {
 
   testWidgets('PROVIDER_TOKEN_INVALID shows a Snackbar', (tester) async {
     offer();
-    when(
-      harness.apple.requestCredential,
-    ).thenAnswer((_) async => const Right(credential));
+    when(harness.apple.requestCredential)
+        .thenAnswer((_) async => const Right(credential));
     when(() => harness.repository.signInWithApple(any())).thenAnswer(
       (_) async => const Left(
         ProviderTokenInvalidFailure(

@@ -35,10 +35,7 @@ void main() {
         ..register<_UserProfileContract>((_) {});
 
       expect(registry.canOpen(const _OtherContract()), isFalse);
-      expect(
-        () => registry.open(const _OtherContract()),
-        throwsStateError,
-      );
+      expect(() => registry.open(const _OtherContract()), throwsStateError);
     });
 
     test('a later registration replaces the earlier one', () {

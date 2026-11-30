@@ -1135,6 +1135,282 @@ abstract class ClientProfileLocalizations {
   /// In en, this message translates to:
   /// **'A moderator set the Commercial label on your profile, so you cannot turn it off.'**
   String get commercialSetByModerator;
+
+  /// Title of the My requests screen and row (BRQ-02 S8).
+  ///
+  /// In en, this message translates to:
+  /// **'My requests'**
+  String get myRequestsTitle;
+
+  /// Chip of the requests list: requests under review.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get requestsChipActive;
+
+  /// Chip of the requests list: every other state.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get requestsChipCompleted;
+
+  /// Empty state of the Active chip (A17).
+  ///
+  /// In en, this message translates to:
+  /// **'No active requests'**
+  String get requestsEmptyActiveTitle;
+
+  /// Empty state of the Completed chip.
+  ///
+  /// In en, this message translates to:
+  /// **'No completed requests'**
+  String get requestsEmptyCompletedTitle;
+
+  /// Description of the empty state.
+  ///
+  /// In en, this message translates to:
+  /// **'Appeals, join requests, data exports and reports you file will appear here.'**
+  String get requestsEmptyDescription;
+
+  /// Note above the last loaded list when a reload fails (A17).
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Showing the last loaded list.'**
+  String get requestsOfflineNote;
+
+  /// Title of the offline state without a loaded list.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection'**
+  String get requestsOfflineTitle;
+
+  /// Title of the error state.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your requests'**
+  String get requestsErrorTitle;
+
+  /// Title while the list loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your requests'**
+  String get requestsLoadingTitle;
+
+  /// Subtitle of a request row: the subject and the date.
+  ///
+  /// In en, this message translates to:
+  /// **'{subject} · {date}'**
+  String requestRowSubtitle(String subject, String date);
+
+  /// Request type.
+  ///
+  /// In en, this message translates to:
+  /// **'Appeal'**
+  String get requestTypeAppeal;
+
+  /// Request type.
+  ///
+  /// In en, this message translates to:
+  /// **'Join request'**
+  String get requestTypeJoinRequest;
+
+  /// Request type.
+  ///
+  /// In en, this message translates to:
+  /// **'Data export'**
+  String get requestTypeExport;
+
+  /// Request type.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get requestTypeReport;
+
+  /// Request type.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderation decision'**
+  String get requestTypeModerationDecision;
+
+  /// Request type this version does not know (S8 step 5).
+  ///
+  /// In en, this message translates to:
+  /// **'Request'**
+  String get requestTypeOther;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the organizer'**
+  String get requestStatusPending;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get requestStatusApproved;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved, on the waitlist'**
+  String get requestStatusApprovedWaitlisted;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get requestStatusDeclined;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get requestStatusExpired;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get requestStatusCancelled;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Under review'**
+  String get requestStatusUnderReview;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Upheld'**
+  String get requestStatusUpheld;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get requestStatusRejected;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolved'**
+  String get requestStatusResolved;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get requestStatusReceived;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'In review'**
+  String get requestStatusInReview;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Answered'**
+  String get requestStatusAnswered;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get requestStatusClosed;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing'**
+  String get requestStatusPreparing;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get requestStatusReady;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied'**
+  String get requestStatusApplied;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Appealed'**
+  String get requestStatusAppealed;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifted'**
+  String get requestStatusLifted;
+
+  /// Request status this version does not know.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated'**
+  String get requestStatusOther;
+
+  /// Title of the request screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Request'**
+  String get requestDetailTitle;
+
+  /// Heading of the status timeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get requestDetailTimeline;
+
+  /// Heading of the reason of a decision or rejection.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get requestDetailReason;
+
+  /// The only outcome a reporter sees about another user's sanction (BRQ-11 A8).
+  ///
+  /// In en, this message translates to:
+  /// **'Action was taken.'**
+  String get requestDetailReplyActionTaken;
+
+  /// Outcome of a report.
+  ///
+  /// In en, this message translates to:
+  /// **'No violation was found.'**
+  String get requestDetailReplyNoViolation;
+
+  /// Deadline of a request; {date} is a date.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply by {date}'**
+  String requestDetailDeadline(String date);
+
+  /// Hint under an action; {date} is a date.
+  ///
+  /// In en, this message translates to:
+  /// **'Available until {date}'**
+  String requestDetailActionUntil(String date);
+
+  /// Shown when a request is gone and the list opens.
+  ///
+  /// In en, this message translates to:
+  /// **'This request no longer exists.'**
+  String get requestDetailNotFound;
+
+  /// Shown when a request action fails.
+  ///
+  /// In en, this message translates to:
+  /// **'The action did not work. Try again.'**
+  String get requestDetailActionFailed;
 }
 
 class _ClientProfileLocalizationsDelegate

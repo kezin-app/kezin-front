@@ -26,6 +26,11 @@ import 'package:shared/shared.dart';
 /// (BRQ-01 S11, A26, AC20; BRQ-02 A13, AC13; Story 102.2, D2). Without both
 /// arguments its contract has no opener.
 ///
+/// A [RequestRouteContract] opens the request through [openRequest] for a
+/// signed-in user ([isSignedIn]) and the registration wall through
+/// [openRequestWall] for a guest; a [MyRequestsRouteContract] opens the list
+/// through [openMyRequests] (Story 102.10).
+///
 /// A [DataExportRouteContract] opens "Download my data" through
 /// [openDataExport] (Story 102.8).
 ///
@@ -48,6 +53,9 @@ ClientRouteRegistry buildClientRouteRegistry(
   void Function(String userId)? openProfileWall,
   void Function(DeleteAccountRouteContract contract)? openAccountDeletion,
   void Function(DataExportRouteContract contract)? openDataExport,
+  void Function(String requestId)? openRequest,
+  void Function(String requestId)? openRequestWall,
+  void Function(MyRequestsRouteContract contract)? openMyRequests,
   Future<void> Function(PendingIntent intent)? savePendingIntent,
   void Function(Object error, StackTrace stackTrace)? onSaveError,
   Duration saveTimeout = const Duration(seconds: 2),
@@ -115,6 +123,18 @@ ClientRouteRegistry buildClientRouteRegistry(
   }
   if (openAppeal != null) {
     registry.register<AppealRouteContract>(openAppeal);
+  }
+  if (openMyRequests != null) {
+    registry.register<MyRequestsRouteContract>(openMyRequests);
+  }
+  if (isSignedIn != null && openRequest != null && openRequestWall != null) {
+    registry.register<RequestRouteContract>((contract) {
+      if (isSignedIn()) {
+        openRequest(contract.requestId);
+      } else {
+        openRequestWall(contract.requestId);
+      }
+    });
   }
   if (openDataExport != null) {
     registry.register<DataExportRouteContract>(openDataExport);

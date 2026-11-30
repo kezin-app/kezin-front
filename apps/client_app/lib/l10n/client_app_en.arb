@@ -181,5 +181,11 @@
   "otherProfileWallDescription": "Profiles are visible only to Kezin members. Registration takes a couple of minutes.",
   "otherProfileWallBenefitProfiles": "Organizer profiles and stats",
   "otherProfileWallBenefitJoin": "Joining meetups and the waitlist",
-  "otherProfileWallBenefitChats": "Meetup chats and reminders"
+  "otherProfileWallBenefitChats": "Meetup chats and reminders",
+  "requestWallTitle": "Register to open your request",
+  "@requestWallTitle": {"description": "Title of the registration wall a guest meets when a link opens a request (BRQ-02 S8, A18)."},
+  "requestWallDescription": "Your requests are visible only to you after you sign in. Registration takes a couple of minutes.",
+  "@requestWallDescription": {"description": "Description of the registration wall for a request."},
+  "requestActionDownload": "Download",
+  "@requestActionDownload": {"description": "Button of a ready data export in My requests (BRQ-02 S8 step 4)."}
 }
