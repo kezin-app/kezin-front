@@ -7,6 +7,7 @@ import 'package:admin_app/src/common/presentation/extensions/staff_role_x.dart';
 import 'package:admin_app/src/common/presentation/widgets/admin_section_gate.dart';
 import 'package:admin_app/src/common/presentation/widgets/sidebar.dart';
 import 'package:admin_auth/admin_auth.dart';
+import 'package:admin_moderation/admin_moderation.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
@@ -89,26 +90,31 @@ class _AdminShellState extends State<_AdminShell> {
       builder: (context, content) {
         final tabs = AutoTabsRouter.of(context, watch: true);
         final current = AdminAppRouter.sectionOfTab(tabs.current);
-        return Scaffold(
-          body: KezinPageLayout(
-            container: KezinPageContainer.wide,
-            scrollable: false,
-            navigation: Sidebar(
-              sections: sections,
-              selected: current,
-              badges: context.read<AdminSectionBadges>(),
-              staff: staff,
-              collapsed: _collapsed,
-              onCollapsedChanged: _setCollapsed,
-              onSectionSelected: (section) => _selectSection(tabs, section),
-              onSignOut: () => _confirmSignOut(context),
-            ),
-            // The router stays mounted, so the sidebar can leave a section
-            // the role cannot use; the gate only withholds its content.
-            body: AdminSectionGate(
-              section: current,
-              role: role,
-              child: content,
+        // The unread alert count of the sidebar badge: asked for on every
+        // navigation and at an interval while the tab is visible (BRQ-13 A2).
+        return StaffAlertsBadgeSync(
+          refreshKey: tabs.currentUrl,
+          child: Scaffold(
+            body: KezinPageLayout(
+              container: KezinPageContainer.wide,
+              scrollable: false,
+              navigation: Sidebar(
+                sections: sections,
+                selected: current,
+                badges: context.read<AdminSectionBadges>(),
+                staff: staff,
+                collapsed: _collapsed,
+                onCollapsedChanged: _setCollapsed,
+                onSectionSelected: (section) => _selectSection(tabs, section),
+                onSignOut: () => _confirmSignOut(context),
+              ),
+              // The router stays mounted, so the sidebar can leave a section
+              // the role cannot use; the gate only withholds its content.
+              body: AdminSectionGate(
+                section: current,
+                role: role,
+                child: content,
+              ),
             ),
           ),
         );

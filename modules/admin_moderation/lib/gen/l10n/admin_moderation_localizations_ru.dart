@@ -2440,4 +2440,143 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
 
   @override
   String get casePoliceRecorded => 'Заявление в полицию записано.';
+
+  @override
+  String get staffAlertsTitle => 'Оповещения';
+
+  @override
+  String get staffAlertsTableLabel =>
+      'Оповещения персонала: сроки, предупреждение о числе пользователей, инциденты и действия экстренного администратора';
+
+  @override
+  String get staffAlertsDescription =>
+      'Оповещения о 80 % срока, раннее предупреждение о числе пользователей, отсчёт по инцидентам и действия экстренного администратора; новые сверху.';
+
+  @override
+  String get staffAlertsFilterAll => 'Все';
+
+  @override
+  String staffAlertsFilterUnread(int count) {
+    return 'Непрочитанные ($count)';
+  }
+
+  @override
+  String get staffAlertsColumnType => 'Тип';
+
+  @override
+  String get staffAlertsColumnAlert => 'Оповещение';
+
+  @override
+  String get staffAlertsColumnReceived => 'Получено';
+
+  @override
+  String get staffAlertsColumnStatus => 'Статус';
+
+  @override
+  String get staffAlertsColumnActions => 'Действия';
+
+  @override
+  String get staffAlertUnread => 'Не прочитано';
+
+  @override
+  String get staffAlertRead => 'Прочитано';
+
+  @override
+  String get staffAlertsEmptyTitle => 'Оповещений нет';
+
+  @override
+  String get staffAlertsEmptyUnreadTitle => 'Непрочитанных оповещений нет';
+
+  @override
+  String get staffAlertsEmptyDescription =>
+      'Здесь появятся оповещения о сроках и инцидентах.';
+
+  @override
+  String get staffAlertsErrorTitle => 'Не удалось загрузить оповещения';
+
+  @override
+  String get staffAlertsErrorDescription => 'Повторите через минуту.';
+
+  @override
+  String get staffAlertTypeCaseDeadline80 => 'Обращение на 80 % срока';
+
+  @override
+  String get staffAlertTypeCaseOverdue => 'Срок обращения истёк';
+
+  @override
+  String get staffAlertTypeEmergencyAdminActivity =>
+      'Действия экстренного администратора';
+
+  @override
+  String get staffAlertTypeDailyUsersThreshold =>
+      'Предупреждение о числе пользователей';
+
+  @override
+  String get staffAlertTypeIncidentRegistered => 'Инцидент зарегистрирован';
+
+  @override
+  String get staffAlertTypeIncidentDeadline75 => 'Инцидент на 75 % срока';
+
+  @override
+  String get staffAlertTypeIncidentOverdue => 'Срок по инциденту истёк';
+
+  @override
+  String get staffAlertTypeDeletionDueSoon => 'Скоро срок удаления';
+
+  @override
+  String get staffAlertTypeStaffAccountLocked => 'Учётная запись заблокирована';
+
+  @override
+  String get staffAlertTypeAgeReviewQueued => 'Ожидает проверка возраста';
+
+  @override
+  String get staffAlertTypeAuditChainMismatch => 'Сбой проверки журнала';
+
+  @override
+  String get staffAlertTypeUnknown => 'Оповещение';
+
+  @override
+  String get staffAlertOpenCase => 'Открыть обращение';
+
+  @override
+  String get staffAlertOpenCaseGroup => 'Открыть группу обращений';
+
+  @override
+  String get staffAlertOpenIncident => 'Открыть инцидент';
+
+  @override
+  String get staffAlertOpenUser => 'Открыть пользователя';
+
+  @override
+  String get staffAlertOpenUserCount => 'Открыть счётчик пользователей';
+
+  @override
+  String get staffAlertOpenAgeReviews => 'Открыть проверки возраста';
+
+  @override
+  String staffAlertOpenSemantics(String title) {
+    return 'Открыть оповещение: $title';
+  }
+
+  @override
+  String get staffAlertMarkRead => 'Отметить прочитанным';
+
+  @override
+  String staffAlertMarkReadSemantics(String title) {
+    return 'Отметить прочитанным: $title';
+  }
+
+  @override
+  String get staffAlertErrorForbidden =>
+      'Ваша роль не позволяет открывать оповещения.';
+
+  @override
+  String get staffAlertErrorNotFound => 'Оповещение не найдено.';
+
+  @override
+  String get staffAlertError =>
+      'Не удалось отметить оповещение прочитанным. Повторите попытку.';
+
+  @override
+  String get queueStaffAlerts => 'Оповещения';
 }

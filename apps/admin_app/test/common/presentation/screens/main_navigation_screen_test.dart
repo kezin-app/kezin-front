@@ -156,15 +156,17 @@ void main() {
   group('badge slot', () {
     testWidgets('shows a count only while one is provided', (tester) async {
       await open(tester, StaffRole.moderator);
-      expect(find.byType(KezinBadge), findsNothing);
-
-      harness.badges.setCount(AdminSection.moderation, 3);
-      await tester.pump();
+      // Only the moderation item has a count: the unread staff alerts
+      // (Story 202.11).
       expect(find.byType(KezinBadge), findsOneWidget);
 
-      harness.badges.setCount(AdminSection.moderation, null);
+      harness.badges.setCount(AdminSection.users, 3);
       await tester.pump();
-      expect(find.byType(KezinBadge), findsNothing);
+      expect(find.byType(KezinBadge), findsNWidgets(2));
+
+      harness.badges.setCount(AdminSection.users, null);
+      await tester.pump();
+      expect(find.byType(KezinBadge), findsOneWidget);
     });
   });
 
@@ -239,7 +241,12 @@ void main() {
       await open(tester, StaffRole.support);
 
       for (final label in sidebarLabels(tester)) {
-        expect(find.bySemanticsLabel(label), findsWidgets, reason: label);
+        // An item with a count adds it to its label ("Moderation, New: 2").
+        expect(
+          find.bySemanticsLabel(RegExp('^$label')),
+          findsWidgets,
+          reason: label,
+        );
       }
       handle.dispose();
     });
