@@ -10,6 +10,20 @@ import 'package:client_profile/src/common/domain/own_profile_changes.dart'
     as _i122;
 import 'package:client_profile/src/features/account_status/data/storage/in_memory_account_restriction_holder.dart'
     as _i82;
+import 'package:client_profile/src/features/commercial/data/api/kezin_commercial_api.dart'
+    as _i486;
+import 'package:client_profile/src/features/commercial/data/datasources/commercial_remote_data_source.dart'
+    as _i794;
+import 'package:client_profile/src/features/commercial/data/di/commercial_api_module.dart'
+    as _i539;
+import 'package:client_profile/src/features/commercial/data/repositories/commercial_repository_impl.dart'
+    as _i819;
+import 'package:client_profile/src/features/commercial/domain/repositories/commercial_repository.dart'
+    as _i899;
+import 'package:client_profile/src/features/commercial/domain/usecases/set_commercial_status_use_case.dart'
+    as _i725;
+import 'package:client_profile/src/features/commercial/presentation/blocs/commercial/commercial_bloc.dart'
+    as _i627;
 import 'package:client_profile/src/features/data_export/data/api/kezin_data_export_api.dart'
     as _i148;
 import 'package:client_profile/src/features/data_export/data/datasources/data_export_remote_data_source.dart'
@@ -176,6 +190,7 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
   // initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
+    final commercialApiModule = _$CommercialApiModule();
     final dataExportApiModule = _$DataExportApiModule();
     final accountDeletionApiModule = _$AccountDeletionApiModule();
     final ownProfileApiModule = _$OwnProfileApiModule();
@@ -197,6 +212,11 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
     );
     gh.singleton<_i210.DataExportLauncher>(
       () => const _i199.UrlLauncherDataExportLauncher(),
+    );
+    gh.lazySingleton<_i486.KezinCommercialApi>(
+      () => commercialApiModule.commercialApi(
+        gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
+      ),
     );
     gh.lazySingleton<_i148.KezinDataExportApi>(
       () => dataExportApiModule.dataExportApi(
@@ -301,6 +321,10 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
       () => _i418.AccountDeletionRemoteDataSourceImpl(
         gh<_i174.KezinAccountDeletionApi>(),
       ),
+    );
+    gh.singleton<_i794.CommercialRemoteDataSource>(
+      () =>
+          _i794.CommercialRemoteDataSourceImpl(gh<_i486.KezinCommercialApi>()),
     );
     gh.singleton<_i525.OwnProfileRepository>(
       () => _i1056.OwnProfileRepositoryImpl(
@@ -414,6 +438,11 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i343.RequestDataExportUseCase>(
       () => _i343.RequestDataExportUseCase(gh<_i210.DataExportRepository>()),
     );
+    gh.singleton<_i899.CommercialRepository>(
+      () => _i819.CommercialRepositoryImpl(
+        gh<_i794.CommercialRemoteDataSource>(),
+      ),
+    );
     gh.factory<_i100.UserBloc>(
       () => _i100.UserBloc(
         gh<_i225.GetCurrentUserUseCase>(),
@@ -481,6 +510,12 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
     gh.factory<_i773.CreateUserProfileBloc>(
       () => _i773.CreateUserProfileBloc(gh<_i243.CreateUserProfileUseCase>()),
     );
+    gh.lazySingleton<_i725.SetCommercialStatusUseCase>(
+      () => _i725.SetCommercialStatusUseCase(
+        gh<_i899.CommercialRepository>(),
+        gh<_i122.OwnProfileChanges>(),
+      ),
+    );
     gh.factoryParam<_i690.DeleteAccountBloc, _i450.DeletionReason, dynamic>(
       (
         reason,
@@ -491,6 +526,9 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
         gh<_i981.SubmitAccountDeletionUseCase>(),
       ),
     );
+    gh.factory<_i627.CommercialBloc>(
+      () => _i627.CommercialBloc(gh<_i725.SetCommercialStatusUseCase>()),
+    );
     gh.factory<_i707.OwnProfileBloc>(
       () => _i707.OwnProfileBloc(
         gh<_i897.GetOwnProfileUseCase>(),
@@ -499,6 +537,8 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
     );
   }
 }
+
+class _$CommercialApiModule extends _i539.CommercialApiModule {}
 
 class _$DataExportApiModule extends _i789.DataExportApiModule {}
 

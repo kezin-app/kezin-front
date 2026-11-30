@@ -632,4 +632,15 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
 
   @override
   String get dataExportErrorTitle => 'Could not load the status';
+
+  @override
+  String get commercialTitle => 'I organize commercially';
+
+  @override
+  String get commercialDescription =>
+      'Turn this on if you charge participants for your events outside Kezin: trainers, clubs, venues and guides. It is mandatory then. Your profile and event cards show \"Commercial\"; the label is your own declaration.';
+
+  @override
+  String get commercialSetByModerator =>
+      'A moderator set the Commercial label on your profile, so you cannot turn it off.';
 }

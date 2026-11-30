@@ -630,4 +630,15 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
 
   @override
   String get dataExportErrorTitle => 'Күйді жүктеу мүмкін болмады';
+
+  @override
+  String get commercialTitle => 'Мен коммерциялық негізде ұйымдастырамын';
+
+  @override
+  String get commercialDescription =>
+      'Іс-шараларыңыз үшін қатысушылардан Kezin-нен тыс ақы алсаңыз қосыңыз: жаттықтырушылар, клубтар, алаңдар және гидтер. Онда бұл міндетті. Профильде және іс-шара карточкаларында «Коммерциялық» көрінеді; белгі — өзіңіздің мәлімдемеңіз.';
+
+  @override
+  String get commercialSetByModerator =>
+      'Профиліңіздегі «Коммерциялық» белгісін модератор қойды, сондықтан оны өшіру мүмкін емес.';
 }

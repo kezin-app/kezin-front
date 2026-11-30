@@ -1117,6 +1117,24 @@ abstract class ClientProfileLocalizations {
   /// In en, this message translates to:
   /// **'Could not load the status'**
   String get dataExportErrorTitle;
+
+  /// Switch that shows the Commercial label (BRQ-02 S7).
+  ///
+  /// In en, this message translates to:
+  /// **'I organize commercially'**
+  String get commercialTitle;
+
+  /// Explains when the Commercial label is mandatory (R9); it never claims verification (R10).
+  ///
+  /// In en, this message translates to:
+  /// **'Turn this on if you charge participants for your events outside Kezin: trainers, clubs, venues and guides. It is mandatory then. Your profile and event cards show \"Commercial\"; the label is your own declaration.'**
+  String get commercialDescription;
+
+  /// Shown when the label was set by a moderator; also the error COMMERCIAL_SET_BY_MODERATOR.
+  ///
+  /// In en, this message translates to:
+  /// **'A moderator set the Commercial label on your profile, so you cannot turn it off.'**
+  String get commercialSetByModerator;
 }
 
 class _ClientProfileLocalizationsDelegate
