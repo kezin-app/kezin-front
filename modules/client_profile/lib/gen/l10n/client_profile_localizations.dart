@@ -967,6 +967,84 @@ abstract class ClientProfileLocalizations {
   /// In en, this message translates to:
   /// **'Could not load your devices'**
   String get sessionsErrorTitle;
+
+  /// Title of the account deletion screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccountTitle;
+
+  /// Headline of the account deletion screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get deleteAccountHeadline;
+
+  /// Introduction to the consequences list.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you continue, here is what will happen:'**
+  String get deleteAccountIntro;
+
+  /// Consequence: future organized events (BRQ-02 S5 step 1).
+  ///
+  /// In en, this message translates to:
+  /// **'{events, plural, =0{You have no upcoming events to cancel.} one{Your {events} upcoming event will be cancelled and its participants ({participants}) notified.} other{Your {events} upcoming events will be cancelled and their participants ({participants}) notified.}}'**
+  String deleteAccountEvents(int events, int participants);
+
+  /// Consequence: joins and waitlist entries.
+  ///
+  /// In en, this message translates to:
+  /// **'{joins, plural, =0{You have no joined events.} one{{joins} event you joined will be removed from your plans.} other{{joins} events you joined will be removed from your plans.}} {waitlist, plural, =0{} one{You will also leave {waitlist} waitlist.} other{You will also leave {waitlist} waitlists.}}'**
+  String deleteAccountJoins(int joins, int waitlist);
+
+  /// Consequence: erasure within 15 working days (R7); {days} is the number of working days.
+  ///
+  /// In en, this message translates to:
+  /// **'Your personal data is erased within {days} working days at the latest. You are signed out at once and cannot sign in again.'**
+  String deleteAccountErasure(int days);
+
+  /// Consequence: the profile shows as Deleted user.
+  ///
+  /// In en, this message translates to:
+  /// **'Other people will see your profile as \"Deleted user\".'**
+  String get deleteAccountDeletedUser;
+
+  /// Destructive button that opens the confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccountAction;
+
+  /// Title of the confirmation Dialog (irreversible).
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get deleteAccountDialogTitle;
+
+  /// Message of the confirmation Dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be undone.'**
+  String get deleteAccountDialogMessage;
+
+  /// Confirm action of the Dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccountConfirm;
+
+  /// Title while the consequences load.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your account'**
+  String get deleteAccountLoadingTitle;
+
+  /// Title of the error state.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the details'**
+  String get deleteAccountErrorTitle;
 }
 
 class _ClientProfileLocalizationsDelegate

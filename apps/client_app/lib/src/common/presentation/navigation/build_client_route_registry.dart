@@ -26,6 +26,10 @@ import 'package:shared/shared.dart';
 /// (BRQ-01 S11, A26, AC20; BRQ-02 A13, AC13; Story 102.2, D2). Without both
 /// arguments its contract has no opener.
 ///
+/// A [DeleteAccountRouteContract] opens the deletion flow through
+/// [openAccountDeletion] (Story 102.7); without it the contract has no
+/// opener.
+///
 /// A [SignInRouteContract] with a pending intent stores it through
 /// [savePendingIntent] before the flow opens, whether or not the save
 /// succeeds; a save that takes longer than [saveTimeout] does not hold the
@@ -39,6 +43,7 @@ ClientRouteRegistry buildClientRouteRegistry(
   bool Function()? isSignedIn,
   void Function(String userId)? openPublicProfile,
   void Function(String userId)? openProfileWall,
+  void Function(DeleteAccountRouteContract contract)? openAccountDeletion,
   Future<void> Function(PendingIntent intent)? savePendingIntent,
   void Function(Object error, StackTrace stackTrace)? onSaveError,
   Duration saveTimeout = const Duration(seconds: 2),
@@ -106,6 +111,9 @@ ClientRouteRegistry buildClientRouteRegistry(
   }
   if (openAppeal != null) {
     registry.register<AppealRouteContract>(openAppeal);
+  }
+  if (openAccountDeletion != null) {
+    registry.register<DeleteAccountRouteContract>(openAccountDeletion);
   }
   if (isSignedIn != null &&
       openPublicProfile != null &&

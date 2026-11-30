@@ -10,6 +10,24 @@ import 'package:client_profile/src/common/domain/own_profile_changes.dart'
     as _i122;
 import 'package:client_profile/src/features/account_status/data/storage/in_memory_account_restriction_holder.dart'
     as _i82;
+import 'package:client_profile/src/features/delete_account/data/api/kezin_account_deletion_api.dart'
+    as _i174;
+import 'package:client_profile/src/features/delete_account/data/datasources/account_deletion_remote_data_source.dart'
+    as _i418;
+import 'package:client_profile/src/features/delete_account/data/di/account_deletion_api_module.dart'
+    as _i426;
+import 'package:client_profile/src/features/delete_account/data/repositories/account_deletion_repository_impl.dart'
+    as _i759;
+import 'package:client_profile/src/features/delete_account/domain/entities/deletion_reason.dart'
+    as _i450;
+import 'package:client_profile/src/features/delete_account/domain/repositories/account_deletion_repository.dart'
+    as _i555;
+import 'package:client_profile/src/features/delete_account/domain/usecases/load_deletion_preview_use_case.dart'
+    as _i705;
+import 'package:client_profile/src/features/delete_account/domain/usecases/submit_account_deletion_use_case.dart'
+    as _i981;
+import 'package:client_profile/src/features/delete_account/presentation/blocs/delete_account/delete_account_bloc.dart'
+    as _i690;
 import 'package:client_profile/src/features/own_profile/data/api/kezin_own_profile_api.dart'
     as _i466;
 import 'package:client_profile/src/features/own_profile/data/datasources/own_profile_remote_data_source.dart'
@@ -136,6 +154,7 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
   // initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
+    final accountDeletionApiModule = _$AccountDeletionApiModule();
     final ownProfileApiModule = _$OwnProfileApiModule();
     final profileEditorApiModule = _$ProfileEditorApiModule();
     final profilePhotosApiModule = _$ProfilePhotosApiModule();
@@ -150,6 +169,11 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
     );
     gh.singleton<_i694.UserProfileRemoteDataSource>(
       () => _i694.UserProfileRemoteDataSourceImpl(
+        gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
+      ),
+    );
+    gh.lazySingleton<_i174.KezinAccountDeletionApi>(
+      () => accountDeletionApiModule.accountDeletionApi(
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
       ),
     );
@@ -225,6 +249,11 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
       () => _i455.SaveProfileUseCase(
         gh<_i363.ProfileEditorRepository>(),
         gh<_i122.OwnProfileChanges>(),
+      ),
+    );
+    gh.singleton<_i418.AccountDeletionRemoteDataSource>(
+      () => _i418.AccountDeletionRemoteDataSourceImpl(
+        gh<_i174.KezinAccountDeletionApi>(),
       ),
     );
     gh.singleton<_i525.OwnProfileRepository>(
@@ -322,10 +351,25 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
         gh<_i685.RevokeOtherSessionsUseCase>(),
       ),
     );
+    gh.singleton<_i555.AccountDeletionRepository>(
+      () => _i759.AccountDeletionRepositoryImpl(
+        gh<_i418.AccountDeletionRemoteDataSource>(),
+      ),
+    );
     gh.factory<_i100.UserBloc>(
       () => _i100.UserBloc(
         gh<_i225.GetCurrentUserUseCase>(),
         gh<_i527.LogOutUseCase>(),
+      ),
+    );
+    gh.lazySingleton<_i705.LoadDeletionPreviewUseCase>(
+      () => _i705.LoadDeletionPreviewUseCase(
+        gh<_i555.AccountDeletionRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i981.SubmitAccountDeletionUseCase>(
+      () => _i981.SubmitAccountDeletionUseCase(
+        gh<_i555.AccountDeletionRepository>(),
       ),
     );
     gh.lazySingleton<_i897.GetOwnProfileUseCase>(
@@ -372,6 +416,16 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
     gh.factory<_i773.CreateUserProfileBloc>(
       () => _i773.CreateUserProfileBloc(gh<_i243.CreateUserProfileUseCase>()),
     );
+    gh.factoryParam<_i690.DeleteAccountBloc, _i450.DeletionReason, dynamic>(
+      (
+        reason,
+        _,
+      ) => _i690.DeleteAccountBloc(
+        reason,
+        gh<_i705.LoadDeletionPreviewUseCase>(),
+        gh<_i981.SubmitAccountDeletionUseCase>(),
+      ),
+    );
     gh.factory<_i707.OwnProfileBloc>(
       () => _i707.OwnProfileBloc(
         gh<_i897.GetOwnProfileUseCase>(),
@@ -380,6 +434,8 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
     );
   }
 }
+
+class _$AccountDeletionApiModule extends _i426.AccountDeletionApiModule {}
 
 class _$OwnProfileApiModule extends _i215.OwnProfileApiModule {}
 

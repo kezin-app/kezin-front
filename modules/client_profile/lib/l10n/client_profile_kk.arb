@@ -226,5 +226,18 @@
   "revokeCurrentDialogTitle": "Осы құрылғыдан шығасыз ба?",
   "revokeCurrentDialogMessage": "Осы құрылғыда қайта кіру керек болады.",
   "sessionsOfflineTitle": "Байланыс жоқ",
-  "sessionsErrorTitle": "Құрылғыларды жүктеу мүмкін болмады"
+  "sessionsErrorTitle": "Құрылғыларды жүктеу мүмкін болмады",
+  "deleteAccountTitle": "Аккаунтты жою",
+  "deleteAccountHeadline": "Аккаунтты жою керек пе?",
+  "deleteAccountIntro": "Жалғастырмас бұрын не болатынын біліп алыңыз:",
+  "deleteAccountEvents": "{events, plural, =0{Бас тартатын алдағы іс-шараларыңыз жоқ.} other{Алдағы {events} іс-шараңыз бас тартылады, қатысушылар ({participants}) хабардар етіледі.}}",
+  "deleteAccountJoins": "{joins, plural, =0{Сіз ешбір іс-шараға қатыспайсыз.} other{Сіз қатысатын {joins} іс-шара жоспарларыңыздан алынады.}} {waitlist, plural, =0{} other{Сіз сондай-ақ {waitlist} күту тізімінен шығасыз.}}",
+  "deleteAccountErasure": "Жеке деректеріңіз ең кеш дегенде {days} жұмыс күні ішінде жойылады. Сіз бірден шығасыз және қайта кіре алмайсыз.",
+  "deleteAccountDeletedUser": "Басқа адамдар профиліңізді «Жойылған пайдаланушы» ретінде көреді.",
+  "deleteAccountAction": "Аккаунтты жою",
+  "deleteAccountDialogTitle": "Аккаунтты жою керек пе?",
+  "deleteAccountDialogMessage": "Мұны болдырмау мүмкін емес.",
+  "deleteAccountConfirm": "Аккаунтты жою",
+  "deleteAccountLoadingTitle": "Аккаунт тексерілуде",
+  "deleteAccountErrorTitle": "Мәліметтерді жүктеу мүмкін болмады"
 }

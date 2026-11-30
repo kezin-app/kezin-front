@@ -74,5 +74,19 @@
     "description": "Retry action of the Settings load state."
   },
   "settingsLoadingDescription": "Just a moment.",
-  "@settingsLoadingDescription": {"description": "Description while the settings load."}
+  "@settingsLoadingDescription": {"description": "Description while the settings load."},
+  "settingsConsentPersonalDataLabel": "Personal data processing",
+  "@settingsConsentPersonalDataLabel": {"description": "Consent C1 checkbox label (given at registration)."},
+  "settingsConsentPersonalDataDescription": "Needed to have an account. Withdrawing it deletes your account.",
+  "@settingsConsentPersonalDataDescription": {"description": "Consent C1 checkbox description (BRQ-02 A7)."},
+  "settingsWithdrawTitle": "Withdraw this consent?",
+  "@settingsWithdrawTitle": {"description": "Title of the Dialog shown when C1 is unticked."},
+  "settingsWithdrawMessage": "Without it Kezin cannot keep your account. Continuing starts the deletion of your account; you will see what happens and confirm before anything is deleted.",
+  "@settingsWithdrawMessage": {"description": "Message of the Dialog shown when C1 is unticked."},
+  "settingsWithdrawContinue": "Continue",
+  "@settingsWithdrawContinue": {"description": "Continues into the account deletion flow."},
+  "settingsDeleteAccount": "Delete account",
+  "@settingsDeleteAccount": {"description": "Destructive row that opens the account deletion flow."},
+  "dismiss": "Cancel",
+  "@dismiss": {"description": "Closes a Dialog without doing anything."}
 }

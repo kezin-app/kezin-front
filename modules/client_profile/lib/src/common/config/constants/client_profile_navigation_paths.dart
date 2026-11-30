@@ -6,6 +6,7 @@ abstract final class ClientProfileNavigationPaths {
 
   /// A root path: the route sits over the whole app (Story 102.2, D2).
   static const String publicProfile = '/user-profile';
+  static const String deleteAccount = '/delete-account';
   static const String profileEdit = 'edit';
   static const String profileEditor = 'editor';
   static const String sessions = 'devices';

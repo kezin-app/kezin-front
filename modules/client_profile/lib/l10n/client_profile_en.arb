@@ -493,5 +493,83 @@
   "sessionsOfflineTitle": "No connection",
   "@sessionsOfflineTitle": {"description": "Title of the offline state of the devices list."},
   "sessionsErrorTitle": "Could not load your devices",
-  "@sessionsErrorTitle": {"description": "Title of the error state of the devices list."}
+  "@sessionsErrorTitle": {"description": "Title of the error state of the devices list."},
+  "deleteAccountTitle": "Delete account",
+  "@deleteAccountTitle": {
+    "description": "Title of the account deletion screen."
+  },
+  "deleteAccountHeadline": "Delete your account?",
+  "@deleteAccountHeadline": {
+    "description": "Headline of the account deletion screen."
+  },
+  "deleteAccountIntro": "Before you continue, here is what will happen:",
+  "@deleteAccountIntro": {
+    "description": "Introduction to the consequences list."
+  },
+  "deleteAccountEvents": "{events, plural, =0{You have no upcoming events to cancel.} one{Your {events} upcoming event will be cancelled and its participants ({participants}) notified.} other{Your {events} upcoming events will be cancelled and their participants ({participants}) notified.}}",
+  "@deleteAccountEvents": {
+    "description": "Consequence: future organized events (BRQ-02 S5 step 1).",
+    "placeholders": {
+      "events": {
+        "type": "int",
+        "example": "2"
+      },
+      "participants": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "deleteAccountJoins": "{joins, plural, =0{You have no joined events.} one{{joins} event you joined will be removed from your plans.} other{{joins} events you joined will be removed from your plans.}} {waitlist, plural, =0{} one{You will also leave {waitlist} waitlist.} other{You will also leave {waitlist} waitlists.}}",
+  "@deleteAccountJoins": {
+    "description": "Consequence: joins and waitlist entries.",
+    "placeholders": {
+      "joins": {
+        "type": "int",
+        "example": "2"
+      },
+      "waitlist": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "deleteAccountErasure": "Your personal data is erased within {days} working days at the latest. You are signed out at once and cannot sign in again.",
+  "@deleteAccountErasure": {
+    "description": "Consequence: erasure within 15 working days (R7); {days} is the number of working days.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "deleteAccountDeletedUser": "Other people will see your profile as \"Deleted user\".",
+  "@deleteAccountDeletedUser": {
+    "description": "Consequence: the profile shows as Deleted user."
+  },
+  "deleteAccountAction": "Delete account",
+  "@deleteAccountAction": {
+    "description": "Destructive button that opens the confirmation."
+  },
+  "deleteAccountDialogTitle": "Delete your account?",
+  "@deleteAccountDialogTitle": {
+    "description": "Title of the confirmation Dialog (irreversible)."
+  },
+  "deleteAccountDialogMessage": "This cannot be undone.",
+  "@deleteAccountDialogMessage": {
+    "description": "Message of the confirmation Dialog."
+  },
+  "deleteAccountConfirm": "Delete account",
+  "@deleteAccountConfirm": {
+    "description": "Confirm action of the Dialog."
+  },
+  "deleteAccountLoadingTitle": "Checking your account",
+  "@deleteAccountLoadingTitle": {
+    "description": "Title while the consequences load."
+  },
+  "deleteAccountErrorTitle": "Could not load the details",
+  "@deleteAccountErrorTitle": {
+    "description": "Title of the error state."
+  }
 }

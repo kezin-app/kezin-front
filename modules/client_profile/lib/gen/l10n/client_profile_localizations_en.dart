@@ -518,4 +518,74 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
 
   @override
   String get sessionsErrorTitle => 'Could not load your devices';
+
+  @override
+  String get deleteAccountTitle => 'Delete account';
+
+  @override
+  String get deleteAccountHeadline => 'Delete your account?';
+
+  @override
+  String get deleteAccountIntro =>
+      'Before you continue, here is what will happen:';
+
+  @override
+  String deleteAccountEvents(int events, int participants) {
+    String _temp0 = intl.Intl.pluralLogic(
+      events,
+      locale: localeName,
+      other:
+          'Your $events upcoming events will be cancelled and their participants ($participants) notified.',
+      one:
+          'Your $events upcoming event will be cancelled and its participants ($participants) notified.',
+      zero: 'You have no upcoming events to cancel.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deleteAccountJoins(int joins, int waitlist) {
+    String _temp0 = intl.Intl.pluralLogic(
+      joins,
+      locale: localeName,
+      other: '$joins events you joined will be removed from your plans.',
+      one: '$joins event you joined will be removed from your plans.',
+      zero: 'You have no joined events.',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      waitlist,
+      locale: localeName,
+      other: 'You will also leave $waitlist waitlists.',
+      one: 'You will also leave $waitlist waitlist.',
+      zero: '',
+    );
+    return '$_temp0 $_temp1';
+  }
+
+  @override
+  String deleteAccountErasure(int days) {
+    return 'Your personal data is erased within $days working days at the latest. You are signed out at once and cannot sign in again.';
+  }
+
+  @override
+  String get deleteAccountDeletedUser =>
+      'Other people will see your profile as \"Deleted user\".';
+
+  @override
+  String get deleteAccountAction => 'Delete account';
+
+  @override
+  String get deleteAccountDialogTitle => 'Delete your account?';
+
+  @override
+  String get deleteAccountDialogMessage => 'This cannot be undone.';
+
+  @override
+  String get deleteAccountConfirm => 'Delete account';
+
+  @override
+  String get deleteAccountLoadingTitle => 'Checking your account';
+
+  @override
+  String get deleteAccountErrorTitle => 'Could not load the details';
 }

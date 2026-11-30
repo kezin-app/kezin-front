@@ -525,4 +525,81 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
 
   @override
   String get sessionsErrorTitle => 'Не удалось загрузить устройства';
+
+  @override
+  String get deleteAccountTitle => 'Удаление аккаунта';
+
+  @override
+  String get deleteAccountHeadline => 'Удалить аккаунт?';
+
+  @override
+  String get deleteAccountIntro => 'Прежде чем продолжить, вот что произойдёт:';
+
+  @override
+  String deleteAccountEvents(int events, int participants) {
+    String _temp0 = intl.Intl.pluralLogic(
+      events,
+      locale: localeName,
+      other:
+          'Ваши $events предстоящих событий будут отменены, участников ($participants) уведомят.',
+      many:
+          'Ваши $events предстоящих событий будут отменены, участников ($participants) уведомят.',
+      few:
+          'Ваши $events предстоящих события будут отменены, участников ($participants) уведомят.',
+      one:
+          'Ваше предстоящее событие будет отменено, участников ($participants) уведомят.',
+      zero: 'У вас нет предстоящих событий для отмены.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deleteAccountJoins(int joins, int waitlist) {
+    String _temp0 = intl.Intl.pluralLogic(
+      joins,
+      locale: localeName,
+      other: '$joins событий, в которых вы участвуете, уберут из ваших планов.',
+      many: '$joins событий, в которых вы участвуете, уберут из ваших планов.',
+      few: '$joins события, в которых вы участвуете, уберут из ваших планов.',
+      one: '$joins событие, в котором вы участвуете, уберут из ваших планов.',
+      zero: 'Вы ни в одном событии не участвуете.',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      waitlist,
+      locale: localeName,
+      other: 'Вы также покинете $waitlist листов ожидания.',
+      many: 'Вы также покинете $waitlist листов ожидания.',
+      few: 'Вы также покинете $waitlist листа ожидания.',
+      one: 'Вы также покинете $waitlist лист ожидания.',
+      zero: '',
+    );
+    return '$_temp0 $_temp1';
+  }
+
+  @override
+  String deleteAccountErasure(int days) {
+    return 'Ваши персональные данные будут удалены не позднее чем через $days рабочих дней. Вы выйдете сразу и больше не сможете войти.';
+  }
+
+  @override
+  String get deleteAccountDeletedUser =>
+      'Другие люди увидят ваш профиль как «Удалённый пользователь».';
+
+  @override
+  String get deleteAccountAction => 'Удалить аккаунт';
+
+  @override
+  String get deleteAccountDialogTitle => 'Удалить аккаунт?';
+
+  @override
+  String get deleteAccountDialogMessage => 'Это нельзя отменить.';
+
+  @override
+  String get deleteAccountConfirm => 'Удалить аккаунт';
+
+  @override
+  String get deleteAccountLoadingTitle => 'Проверяем аккаунт';
+
+  @override
+  String get deleteAccountErrorTitle => 'Не удалось загрузить сведения';
 }
