@@ -44,7 +44,7 @@ class KezinRefreshIndicator extends StatelessWidget {
       edgeOffset: edgeOffset,
       displacement: displacement,
       color: scheme.primary,
-      backgroundColor: Colors.transparent,
+      backgroundColor: scheme.surface.withValues(alpha: 0),
       elevation: 0,
       child: child,
     );
