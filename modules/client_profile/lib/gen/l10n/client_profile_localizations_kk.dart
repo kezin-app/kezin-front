@@ -144,7 +144,7 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
   }
 
   @override
-  String get sessionsTitle => 'Сеанстар';
+  String get sessionsTitle => 'Құрылғылар';
 
   @override
   String get accountRestrictedSuspendedTitle => 'Аккаунтыңыз тоқтатылды';
@@ -477,4 +477,47 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
 
   @override
   String get photoAccessOpenSettings => 'Параметрлерді ашу';
+
+  @override
+  String get sessionsThisDevice => 'Осы құрылғы';
+
+  @override
+  String get sessionsPlatformIos => 'iOS';
+
+  @override
+  String get sessionsPlatformAndroid => 'Android';
+
+  @override
+  String get sessionsPlatformWeb => 'Веб';
+
+  @override
+  String get sessionsOthersEmptyTitle => 'Басқа құрылғылар жоқ';
+
+  @override
+  String get sessionsOthersEmptyDescription =>
+      'Сіз тек осы құрылғыда кірдіңіз.';
+
+  @override
+  String get revokeOthers => 'Барлық басқа құрылғылардан шығу';
+
+  @override
+  String get revokeOthersDialogTitle =>
+      'Барлық басқа құрылғылардан шығасыз ба?';
+
+  @override
+  String get revokeOthersDialogMessage =>
+      'Басқа құрылғыларда қайта кіру керек болады. Мұнда аккаунтта қаласыз.';
+
+  @override
+  String get revokeCurrentDialogTitle => 'Осы құрылғыдан шығасыз ба?';
+
+  @override
+  String get revokeCurrentDialogMessage =>
+      'Осы құрылғыда қайта кіру керек болады.';
+
+  @override
+  String get sessionsOfflineTitle => 'Байланыс жоқ';
+
+  @override
+  String get sessionsErrorTitle => 'Құрылғыларды жүктеу мүмкін болмады';
 }

@@ -142,7 +142,7 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
   }
 
   @override
-  String get sessionsTitle => 'Sessions';
+  String get sessionsTitle => 'Devices';
 
   @override
   String get accountRestrictedSuspendedTitle => 'Your account is suspended';
@@ -476,4 +476,46 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
 
   @override
   String get photoAccessOpenSettings => 'Open settings';
+
+  @override
+  String get sessionsThisDevice => 'This device';
+
+  @override
+  String get sessionsPlatformIos => 'iOS';
+
+  @override
+  String get sessionsPlatformAndroid => 'Android';
+
+  @override
+  String get sessionsPlatformWeb => 'Web';
+
+  @override
+  String get sessionsOthersEmptyTitle => 'No other devices';
+
+  @override
+  String get sessionsOthersEmptyDescription =>
+      'You are signed in only on this device.';
+
+  @override
+  String get revokeOthers => 'Sign out all other devices';
+
+  @override
+  String get revokeOthersDialogTitle => 'Sign out all other devices?';
+
+  @override
+  String get revokeOthersDialogMessage =>
+      'Every other device will need to sign in again. You stay signed in here.';
+
+  @override
+  String get revokeCurrentDialogTitle => 'Sign out of this device?';
+
+  @override
+  String get revokeCurrentDialogMessage =>
+      'You will need to sign in again on this device.';
+
+  @override
+  String get sessionsOfflineTitle => 'No connection';
+
+  @override
+  String get sessionsErrorTitle => 'Could not load your devices';
 }

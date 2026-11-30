@@ -341,7 +341,7 @@ abstract class ClientProfileLocalizations {
   /// No description provided for @sessionsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Sessions'**
+  /// **'Devices'**
   String get sessionsTitle;
 
   /// No description provided for @accountRestrictedSuspendedTitle.
@@ -889,6 +889,84 @@ abstract class ClientProfileLocalizations {
   /// In en, this message translates to:
   /// **'Open settings'**
   String get photoAccessOpenSettings;
+
+  /// Marks the current device in the devices list (BRQ-01 A19).
+  ///
+  /// In en, this message translates to:
+  /// **'This device'**
+  String get sessionsThisDevice;
+
+  /// Platform name in the devices list.
+  ///
+  /// In en, this message translates to:
+  /// **'iOS'**
+  String get sessionsPlatformIos;
+
+  /// Platform name in the devices list.
+  ///
+  /// In en, this message translates to:
+  /// **'Android'**
+  String get sessionsPlatformAndroid;
+
+  /// Platform name in the devices list.
+  ///
+  /// In en, this message translates to:
+  /// **'Web'**
+  String get sessionsPlatformWeb;
+
+  /// Empty state when the user is signed in on this device only.
+  ///
+  /// In en, this message translates to:
+  /// **'No other devices'**
+  String get sessionsOthersEmptyTitle;
+
+  /// Description of the empty state.
+  ///
+  /// In en, this message translates to:
+  /// **'You are signed in only on this device.'**
+  String get sessionsOthersEmptyDescription;
+
+  /// Action that revokes every session but this one.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out all other devices'**
+  String get revokeOthers;
+
+  /// Title of the confirmation Dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out all other devices?'**
+  String get revokeOthersDialogTitle;
+
+  /// Message of the confirmation Dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Every other device will need to sign in again. You stay signed in here.'**
+  String get revokeOthersDialogMessage;
+
+  /// Title of the Dialog when the user revokes this device.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out of this device?'**
+  String get revokeCurrentDialogTitle;
+
+  /// Message of the Dialog when the user revokes this device.
+  ///
+  /// In en, this message translates to:
+  /// **'You will need to sign in again on this device.'**
+  String get revokeCurrentDialogMessage;
+
+  /// Title of the offline state of the devices list.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection'**
+  String get sessionsOfflineTitle;
+
+  /// Title of the error state of the devices list.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your devices'**
+  String get sessionsErrorTitle;
 }
 
 class _ClientProfileLocalizationsDelegate

@@ -60,7 +60,7 @@
       }
     }
   },
-  "sessionsTitle": "Сеансы",
+  "sessionsTitle": "Устройства",
   "accountRestrictedSuspendedTitle": "Ваш аккаунт приостановлен",
   "accountRestrictedBannedTitle": "Ваш аккаунт заблокирован",
   "accountRestrictedGenericReason": "Модератор ограничил ваш аккаунт.",
@@ -213,5 +213,18 @@
   "photoErrorFormat": "Используйте фото в формате JPEG, PNG или HEIC.",
   "photoAccessTitle": "Разрешите доступ к фото",
   "photoAccessDescription": "Kezin нужен доступ к фотографиям на устройстве, чтобы поставить фото. Профиль не изменился.",
-  "photoAccessOpenSettings": "Открыть настройки"
+  "photoAccessOpenSettings": "Открыть настройки",
+  "sessionsThisDevice": "Это устройство",
+  "sessionsPlatformIos": "iOS",
+  "sessionsPlatformAndroid": "Android",
+  "sessionsPlatformWeb": "Веб",
+  "sessionsOthersEmptyTitle": "Других устройств нет",
+  "sessionsOthersEmptyDescription": "Вы вошли только на этом устройстве.",
+  "revokeOthers": "Выйти на всех остальных устройствах",
+  "revokeOthersDialogTitle": "Выйти на всех остальных устройствах?",
+  "revokeOthersDialogMessage": "На остальных устройствах нужно будет войти снова. Здесь вы останетесь в аккаунте.",
+  "revokeCurrentDialogTitle": "Выйти на этом устройстве?",
+  "revokeCurrentDialogMessage": "На этом устройстве нужно будет войти снова.",
+  "sessionsOfflineTitle": "Нет подключения",
+  "sessionsErrorTitle": "Не удалось загрузить устройства"
 }
