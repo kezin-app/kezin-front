@@ -34,6 +34,11 @@ import 'package:shared/shared.dart';
 /// An [EventRouteContract] opens the event page through [openEvent], for
 /// guests and users alike (Story 103.2, D5).
 ///
+/// A [CreateEventRouteContract] opens the event form through
+/// [openCreateEvent] for a signed-in user ([isSignedIn]); a guest is sent
+/// to sign-in with the pending action `create_event` (BRQ-01 A27, BRQ-04
+/// A1; Story 105.1, D2). Without both arguments its contract has no opener.
+///
 /// A [DataExportRouteContract] opens "Download my data" through
 /// [openDataExport] (Story 102.8).
 ///
@@ -60,6 +65,7 @@ ClientRouteRegistry buildClientRouteRegistry(
   void Function(String requestId)? openRequestWall,
   void Function(MyRequestsRouteContract contract)? openMyRequests,
   void Function(String eventId)? openEvent,
+  void Function(CreateEventRouteContract contract)? openCreateEvent,
   Future<void> Function(PendingIntent intent)? savePendingIntent,
   void Function(Object error, StackTrace stackTrace)? onSaveError,
   Duration saveTimeout = const Duration(seconds: 2),
@@ -144,6 +150,19 @@ ClientRouteRegistry buildClientRouteRegistry(
     registry.register<EventRouteContract>(
       (contract) => openEvent(contract.eventId),
     );
+  }
+  if (isSignedIn != null && openCreateEvent != null) {
+    registry.register<CreateEventRouteContract>((contract) {
+      if (isSignedIn()) {
+        openCreateEvent(contract);
+      } else {
+        registry.open(
+          const SignInRouteContract(
+            pending: PendingAction(type: PendingAction.createEventType),
+          ),
+        );
+      }
+    });
   }
   if (openDataExport != null) {
     registry.register<DataExportRouteContract>(openDataExport);

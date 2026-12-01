@@ -433,6 +433,408 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'Hours not specified'**
   String get eventPagePlaceHoursUnknown;
+
+  /// Title of the event form app bar.
+  ///
+  /// In en, this message translates to:
+  /// **'New event'**
+  String get eventEditorTitle;
+
+  /// Close button of the event form; the Draft is kept.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get eventEditorClose;
+
+  /// Title of the loading state of the event form.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening the form'**
+  String get eventEditorLoadingTitle;
+
+  /// Title when a device Draft exists (BRQ-04 S1.1, AC22).
+  ///
+  /// In en, this message translates to:
+  /// **'You have an unfinished event'**
+  String get eventEditorChoiceTitle;
+
+  /// Description of the Draft choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue where you stopped or start a new one.'**
+  String get eventEditorChoiceDescription;
+
+  /// Continue the kept Draft.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue draft'**
+  String get eventEditorContinueDraft;
+
+  /// Start a new event and drop the kept Draft.
+  ///
+  /// In en, this message translates to:
+  /// **'New event'**
+  String get eventEditorNewEvent;
+
+  /// Label of the Public / Private choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can see the event'**
+  String get eventEditorVisibilityLabel;
+
+  /// Public event option.
+  ///
+  /// In en, this message translates to:
+  /// **'Public'**
+  String get eventEditorVisibilityPublic;
+
+  /// Private event option.
+  ///
+  /// In en, this message translates to:
+  /// **'Private'**
+  String get eventEditorVisibilityPrivate;
+
+  /// Label of the title field.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get eventEditorTitleLabel;
+
+  /// Label of the description field.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get eventEditorDescriptionLabel;
+
+  /// Label of the category field.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get eventEditorCategoryLabel;
+
+  /// Placeholder of the category field.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category'**
+  String get eventEditorCategoryPlaceholder;
+
+  /// Shown when the category list is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No categories yet'**
+  String get eventEditorCategoriesEmpty;
+
+  /// Helper when the category catalog failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories did not load. Your input is kept.'**
+  String get eventEditorCategoriesFailed;
+
+  /// Label of the start date field.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get eventEditorStartDate;
+
+  /// Label of the start time field.
+  ///
+  /// In en, this message translates to:
+  /// **'Start time'**
+  String get eventEditorStartTime;
+
+  /// Label of the end date field.
+  ///
+  /// In en, this message translates to:
+  /// **'End date'**
+  String get eventEditorEndDate;
+
+  /// Label of the end time field.
+  ///
+  /// In en, this message translates to:
+  /// **'End time'**
+  String get eventEditorEndTime;
+
+  /// Time zone note of the time pickers.
+  ///
+  /// In en, this message translates to:
+  /// **'Almaty time'**
+  String get eventEditorTimezone;
+
+  /// Confirm button of the date picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get eventEditorPickerConfirm;
+
+  /// Done button of the time and multi-select pickers.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get eventEditorPickerDone;
+
+  /// Label of the capacity field.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of people'**
+  String get eventEditorCapacityLabel;
+
+  /// Helper of the capacity field.
+  ///
+  /// In en, this message translates to:
+  /// **'Including you, at least 2'**
+  String get eventEditorCapacityHelper;
+
+  /// Label of the Join Policy choice.
+  ///
+  /// In en, this message translates to:
+  /// **'How people join'**
+  String get eventEditorJoinPolicyLabel;
+
+  /// Open Join Policy.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get eventEditorJoinOpen;
+
+  /// Approval Join Policy.
+  ///
+  /// In en, this message translates to:
+  /// **'By approval'**
+  String get eventEditorJoinApproval;
+
+  /// Explains rule A5 (BRQ-04 A5, AC3).
+  ///
+  /// In en, this message translates to:
+  /// **'A public event for 2 people needs your approval for each request, so it was switched to By approval.'**
+  String get eventEditorJoinAdjusted;
+
+  /// Label of the event languages field.
+  ///
+  /// In en, this message translates to:
+  /// **'Event languages'**
+  String get eventEditorLanguagesLabel;
+
+  /// Add chip of the languages field.
+  ///
+  /// In en, this message translates to:
+  /// **'Add language'**
+  String get eventEditorLanguagesAdd;
+
+  /// Placeholder of the languages field.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose languages'**
+  String get eventEditorLanguagesPlaceholder;
+
+  /// Russian language option.
+  ///
+  /// In en, this message translates to:
+  /// **'Russian'**
+  String get eventEditorLanguageRu;
+
+  /// Kazakh language option.
+  ///
+  /// In en, this message translates to:
+  /// **'Kazakh'**
+  String get eventEditorLanguageKk;
+
+  /// English language option.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get eventEditorLanguageEn;
+
+  /// Other language option.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get eventEditorLanguageOther;
+
+  /// Checkbox that reveals the restriction fields.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a restriction'**
+  String get eventEditorRestrictionCheckbox;
+
+  /// Description of the restriction checkbox.
+  ///
+  /// In en, this message translates to:
+  /// **'By age or gender, always with a reason.'**
+  String get eventEditorRestrictionDescription;
+
+  /// Label of the minimum age field.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum age'**
+  String get eventEditorAgeMinLabel;
+
+  /// Label of the maximum age field.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum age (optional)'**
+  String get eventEditorAgeMaxLabel;
+
+  /// Label of the gender field.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get eventEditorGenderLabel;
+
+  /// Placeholder of the gender field.
+  ///
+  /// In en, this message translates to:
+  /// **'Any'**
+  String get eventEditorGenderPlaceholder;
+
+  /// Female gender option.
+  ///
+  /// In en, this message translates to:
+  /// **'Women'**
+  String get eventEditorGenderFemale;
+
+  /// Male gender option.
+  ///
+  /// In en, this message translates to:
+  /// **'Men'**
+  String get eventEditorGenderMale;
+
+  /// Label of the justification field.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason for the restriction'**
+  String get eventEditorJustificationLabel;
+
+  /// Placeholder of the justification field.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a reason'**
+  String get eventEditorJustificationPlaceholder;
+
+  /// Justification: comfort and trust (BRQ-04 R5).
+  ///
+  /// In en, this message translates to:
+  /// **'Comfort and trust in the group'**
+  String get eventEditorJustificationComfort;
+
+  /// Justification: age-appropriate activity.
+  ///
+  /// In en, this message translates to:
+  /// **'Age-appropriate activity'**
+  String get eventEditorJustificationAge;
+
+  /// Justification: venue or legal requirement.
+  ///
+  /// In en, this message translates to:
+  /// **'Venue or legal requirement'**
+  String get eventEditorJustificationVenue;
+
+  /// Label of the skill level field.
+  ///
+  /// In en, this message translates to:
+  /// **'Skill level'**
+  String get eventEditorSkillLabel;
+
+  /// Placeholder of the skill level field.
+  ///
+  /// In en, this message translates to:
+  /// **'Not specified'**
+  String get eventEditorSkillPlaceholder;
+
+  /// Any skill level.
+  ///
+  /// In en, this message translates to:
+  /// **'Any level'**
+  String get eventEditorSkillAny;
+
+  /// Beginner skill level.
+  ///
+  /// In en, this message translates to:
+  /// **'Beginner'**
+  String get eventEditorSkillBeginner;
+
+  /// Intermediate skill level.
+  ///
+  /// In en, this message translates to:
+  /// **'Intermediate'**
+  String get eventEditorSkillIntermediate;
+
+  /// Advanced skill level.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get eventEditorSkillAdvanced;
+
+  /// Label of the equipment field.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment'**
+  String get eventEditorEquipmentLabel;
+
+  /// Placeholder of the equipment field.
+  ///
+  /// In en, this message translates to:
+  /// **'For example, sneakers and water'**
+  String get eventEditorEquipmentPlaceholder;
+
+  /// Error of an empty required field.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in this field'**
+  String get eventEditorErrorRequired;
+
+  /// Error of the missing visibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Public or Private'**
+  String get eventEditorErrorVisibility;
+
+  /// Error of a text that is too short or too long.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {min} to {max} characters'**
+  String eventEditorErrorLength(int min, int max);
+
+  /// Error of a start in the past (BRQ-04 R2).
+  ///
+  /// In en, this message translates to:
+  /// **'The start must be in the future'**
+  String get eventEditorErrorStartInPast;
+
+  /// Error on the end time (BRQ-04 AC2).
+  ///
+  /// In en, this message translates to:
+  /// **'The end must be after the start'**
+  String get eventEditorErrorEndBeforeStart;
+
+  /// Error of a capacity below 2 (BRQ-04 R4).
+  ///
+  /// In en, this message translates to:
+  /// **'At least 2 people: you and one more'**
+  String get eventEditorErrorCapacity;
+
+  /// Error of an age below 18 (BRQ-04 R5).
+  ///
+  /// In en, this message translates to:
+  /// **'The minimum is 18'**
+  String get eventEditorErrorAgeBelowAdult;
+
+  /// Error of an inverted age range.
+  ///
+  /// In en, this message translates to:
+  /// **'The maximum must not be below the minimum'**
+  String get eventEditorErrorAgeRange;
+
+  /// Error of a restriction without justification (BRQ-04 AC4).
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a reason for the restriction'**
+  String get eventEditorErrorJustification;
+
+  /// Error of a restriction without any criterion.
+  ///
+  /// In en, this message translates to:
+  /// **'Set an age or a gender, or remove the restriction'**
+  String get eventEditorErrorRestrictionEmpty;
 }
 
 class _ClientEventsLocalizationsDelegate

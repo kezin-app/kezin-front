@@ -92,8 +92,9 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
       context.openSignInFor(
         const PendingAction(type: PendingAction.createEventType),
       );
+      return;
     }
-    // A user's ⊕ opens event creation once it exists (Epic 105).
+    context.openClientRoute(const CreateEventRouteContract());
   }
 
   void _setBottomNavVisible(bool visible) {

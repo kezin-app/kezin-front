@@ -265,4 +265,7 @@ class ClientAppLocalizationsRu extends ClientAppLocalizations {
 
   @override
   String get requestActionDownload => 'Скачать';
+
+  @override
+  String get pendingActionCreateEvent => 'создание встречи';
 }

@@ -271,4 +271,7 @@ class ClientAppLocalizationsKk extends ClientAppLocalizations {
 
   @override
   String get requestActionDownload => 'Жүктеу';
+
+  @override
+  String get pendingActionCreateEvent => 'кездесу құру';
 }

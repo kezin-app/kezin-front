@@ -1,0 +1,26 @@
+part of 'event_editor_bloc.dart';
+
+/// What the form shows.
+enum EventEditorPhase {
+  /// Reading the kept Draft.
+  loading,
+
+  /// A Draft exists: "Continue draft" or "New event" (AC22).
+  choice,
+
+  /// The form.
+  editing,
+}
+
+@freezed
+sealed class EventEditorState with _$EventEditorState {
+  const factory EventEditorState({
+    @Default(EventEditorPhase.loading) EventEditorPhase phase,
+    @Default(EventDraft()) EventDraft draft,
+    @Default(<CatalogCategory>[]) List<CatalogCategory> categories,
+    @Default(false) bool categoriesFailed,
+
+    /// Empty required fields show their errors too (after Publish).
+    @Default(false) bool showAllIssues,
+  }) = _EventEditorState;
+}
