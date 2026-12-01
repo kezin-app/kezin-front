@@ -1223,5 +1223,68 @@
   "casePoliceErrorForbidden": "Your role cannot record police reports.",
   "casePoliceErrorNotFound": "This case was not found.",
   "casePoliceErrorInvalid": "Review the reference, the time reported and the note.",
-  "casePoliceRecorded": "Police report recorded."
+  "casePoliceRecorded": "Police report recorded.",
+  "staffAlertsTitle": "Alerts",
+  "staffAlertsTableLabel": "Staff alerts: deadlines, user-count warning, incidents and emergency admin activity",
+  "staffAlertsDescription": "Deadline alerts at 80 %, the user-count early warning, incident countdowns and emergency admin activity, newest first.",
+  "staffAlertsFilterAll": "All",
+  "staffAlertsFilterUnread": "Unread ({count})",
+  "@staffAlertsFilterUnread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "staffAlertsColumnType": "Type",
+  "staffAlertsColumnAlert": "Alert",
+  "staffAlertsColumnReceived": "Received",
+  "staffAlertsColumnStatus": "Status",
+  "staffAlertsColumnActions": "Actions",
+  "staffAlertUnread": "Unread",
+  "staffAlertRead": "Read",
+  "staffAlertsEmptyTitle": "No alerts",
+  "staffAlertsEmptyUnreadTitle": "No unread alerts",
+  "staffAlertsEmptyDescription": "Alerts about deadlines and incidents appear here.",
+  "staffAlertsErrorTitle": "Alerts did not load",
+  "staffAlertsErrorDescription": "Try again in a moment.",
+  "staffAlertTypeCaseDeadline80": "Case at 80 % of its deadline",
+  "staffAlertTypeCaseOverdue": "Case overdue",
+  "staffAlertTypeEmergencyAdminActivity": "Emergency admin activity",
+  "staffAlertTypeDailyUsersThreshold": "User-count warning",
+  "staffAlertTypeIncidentRegistered": "Incident registered",
+  "staffAlertTypeIncidentDeadline75": "Incident at 75 % of its deadline",
+  "staffAlertTypeIncidentOverdue": "Incident overdue",
+  "staffAlertTypeDeletionDueSoon": "Deletion due soon",
+  "staffAlertTypeStaffAccountLocked": "Staff account locked",
+  "staffAlertTypeAgeReviewQueued": "Age review waiting",
+  "staffAlertTypeAuditChainMismatch": "Audit log check failed",
+  "staffAlertTypeUnknown": "Alert",
+  "staffAlertOpenCase": "Open case",
+  "staffAlertOpenCaseGroup": "Open case group",
+  "staffAlertOpenIncident": "Open incident",
+  "staffAlertOpenUser": "Open user",
+  "staffAlertOpenUserCount": "Open user count",
+  "staffAlertOpenAgeReviews": "Open age reviews",
+  "staffAlertOpenSemantics": "Open the alert: {title}",
+  "@staffAlertOpenSemantics": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "staffAlertMarkRead": "Mark as read",
+  "staffAlertMarkReadSemantics": "Mark as read: {title}",
+  "@staffAlertMarkReadSemantics": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "staffAlertErrorForbidden": "Your role cannot open alerts.",
+  "staffAlertErrorNotFound": "This alert was not found.",
+  "staffAlertError": "The alert could not be marked as read. Try again.",
+  "queueStaffAlerts": "Alerts"
 }

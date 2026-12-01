@@ -205,3 +205,19 @@ class AdminQueueRoute extends PageRouteInfo<void> {
     },
   );
 }
+
+/// generated route for
+/// [AdminStaffAlertsScreen]
+class AdminStaffAlertsRoute extends PageRouteInfo<void> {
+  const AdminStaffAlertsRoute({List<PageRouteInfo>? children})
+    : super(AdminStaffAlertsRoute.name, initialChildren: children);
+
+  static const String name = 'AdminStaffAlertsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return WrappedRoute(child: const AdminStaffAlertsScreen());
+    },
+  );
+}

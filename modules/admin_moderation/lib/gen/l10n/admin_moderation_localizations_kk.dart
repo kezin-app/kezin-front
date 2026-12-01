@@ -2410,4 +2410,143 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
 
   @override
   String get casePoliceRecorded => 'Полицияға арыз жазылды.';
+
+  @override
+  String get staffAlertsTitle => 'Хабарландырулар';
+
+  @override
+  String get staffAlertsTableLabel =>
+      'Қызметкер хабарландырулары: мерзімдер, пайдаланушылар санының ескертуі, оқиғалар және төтенше әкімші әрекеттері';
+
+  @override
+  String get staffAlertsDescription =>
+      'Мерзімнің 80 %-ы туралы, пайдаланушылар санының ерте ескертуі, оқиға бойынша кері санақ және төтенше әкімші әрекеттері туралы хабарландырулар; жаңалары жоғарыда.';
+
+  @override
+  String get staffAlertsFilterAll => 'Барлығы';
+
+  @override
+  String staffAlertsFilterUnread(int count) {
+    return 'Оқылмаған ($count)';
+  }
+
+  @override
+  String get staffAlertsColumnType => 'Түрі';
+
+  @override
+  String get staffAlertsColumnAlert => 'Хабарландыру';
+
+  @override
+  String get staffAlertsColumnReceived => 'Алынды';
+
+  @override
+  String get staffAlertsColumnStatus => 'Күйі';
+
+  @override
+  String get staffAlertsColumnActions => 'Әрекеттер';
+
+  @override
+  String get staffAlertUnread => 'Оқылмаған';
+
+  @override
+  String get staffAlertRead => 'Оқылған';
+
+  @override
+  String get staffAlertsEmptyTitle => 'Хабарландыру жоқ';
+
+  @override
+  String get staffAlertsEmptyUnreadTitle => 'Оқылмаған хабарландыру жоқ';
+
+  @override
+  String get staffAlertsEmptyDescription =>
+      'Мерзімдер мен оқиғалар туралы хабарландырулар осында шығады.';
+
+  @override
+  String get staffAlertsErrorTitle => 'Хабарландырулар жүктелмеді';
+
+  @override
+  String get staffAlertsErrorDescription => 'Бір минуттан кейін қайталаңыз.';
+
+  @override
+  String get staffAlertTypeCaseDeadline80 => 'Өтініш мерзімінің 80 %-ы';
+
+  @override
+  String get staffAlertTypeCaseOverdue => 'Өтініш мерзімі өтті';
+
+  @override
+  String get staffAlertTypeEmergencyAdminActivity =>
+      'Төтенше әкімші әрекеттері';
+
+  @override
+  String get staffAlertTypeDailyUsersThreshold =>
+      'Пайдаланушылар саны ескертуі';
+
+  @override
+  String get staffAlertTypeIncidentRegistered => 'Оқиға тіркелді';
+
+  @override
+  String get staffAlertTypeIncidentDeadline75 => 'Оқиға мерзімінің 75 %-ы';
+
+  @override
+  String get staffAlertTypeIncidentOverdue => 'Оқиға мерзімі өтті';
+
+  @override
+  String get staffAlertTypeDeletionDueSoon => 'Жою мерзімі жақын';
+
+  @override
+  String get staffAlertTypeStaffAccountLocked => 'Тіркелгі бұғатталды';
+
+  @override
+  String get staffAlertTypeAgeReviewQueued => 'Жасты тексеру күтуде';
+
+  @override
+  String get staffAlertTypeAuditChainMismatch => 'Журналды тексеру сәтсіз';
+
+  @override
+  String get staffAlertTypeUnknown => 'Хабарландыру';
+
+  @override
+  String get staffAlertOpenCase => 'Өтінішті ашу';
+
+  @override
+  String get staffAlertOpenCaseGroup => 'Өтініштер тобын ашу';
+
+  @override
+  String get staffAlertOpenIncident => 'Оқиғаны ашу';
+
+  @override
+  String get staffAlertOpenUser => 'Пайдаланушыны ашу';
+
+  @override
+  String get staffAlertOpenUserCount => 'Пайдаланушылар санын ашу';
+
+  @override
+  String get staffAlertOpenAgeReviews => 'Жасты тексерулерді ашу';
+
+  @override
+  String staffAlertOpenSemantics(String title) {
+    return 'Хабарландыруды ашу: $title';
+  }
+
+  @override
+  String get staffAlertMarkRead => 'Оқылды деп белгілеу';
+
+  @override
+  String staffAlertMarkReadSemantics(String title) {
+    return 'Оқылды деп белгілеу: $title';
+  }
+
+  @override
+  String get staffAlertErrorForbidden =>
+      'Рөліңіз хабарландыруларды ашуға рұқсат бермейді.';
+
+  @override
+  String get staffAlertErrorNotFound => 'Хабарландыру табылмады.';
+
+  @override
+  String get staffAlertError =>
+      'Хабарландыруды оқылды деп белгілеу мүмкін болмады. Қайталап көріңіз.';
+
+  @override
+  String get queueStaffAlerts => 'Хабарландырулар';
 }

@@ -27,7 +27,7 @@ import 'package:admin_moderation/src/common/data/fakes/fake_registered_cases.dar
 import 'package:admin_moderation/src/features/age_reviews/data/datasources/age_review_remote_data_source.dart'
     as _i566;
 import 'package:admin_moderation/src/features/age_reviews/data/datasources/fake_age_review_remote_data_source.dart'
-    as _i977;
+    as _i978;
 import 'package:admin_moderation/src/features/age_reviews/data/repositories/age_review_repository_impl.dart'
     as _i106;
 import 'package:admin_moderation/src/features/age_reviews/domain/repositories/age_review_repository.dart'
@@ -202,6 +202,26 @@ import 'package:admin_moderation/src/features/queue/presentation/blocs/case_regi
     as _i634;
 import 'package:admin_moderation/src/features/queue/presentation/blocs/queue/queue_bloc.dart'
     as _i214;
+import 'package:admin_moderation/src/features/staff_alerts/data/datasources/fake_staff_alert_remote_data_source.dart'
+    as _i977;
+import 'package:admin_moderation/src/features/staff_alerts/data/datasources/staff_alert_remote_data_source.dart'
+    as _i742;
+import 'package:admin_moderation/src/features/staff_alerts/data/repositories/staff_alert_repository_impl.dart'
+    as _i593;
+import 'package:admin_moderation/src/features/staff_alerts/domain/repositories/staff_alert_repository.dart'
+    as _i502;
+import 'package:admin_moderation/src/features/staff_alerts/domain/usecases/get_unread_staff_alert_count_use_case.dart'
+    as _i334;
+import 'package:admin_moderation/src/features/staff_alerts/domain/usecases/list_staff_alerts_use_case.dart'
+    as _i561;
+import 'package:admin_moderation/src/features/staff_alerts/domain/usecases/mark_staff_alert_read_use_case.dart'
+    as _i1047;
+import 'package:admin_moderation/src/features/staff_alerts/presentation/blocs/staff_alert_read/staff_alert_read_bloc.dart'
+    as _i665;
+import 'package:admin_moderation/src/features/staff_alerts/presentation/blocs/staff_alerts/staff_alerts_bloc.dart'
+    as _i183;
+import 'package:admin_moderation/src/features/staff_alerts/presentation/blocs/staff_alerts_badge/staff_alerts_badge_bloc.dart'
+    as _i523;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared/admin_navigation.dart' as _i191;
 
@@ -337,11 +357,16 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
         gh<_i494.FakeRegisteredCases>(),
       ),
     );
+    gh.lazySingleton<_i742.StaffAlertRemoteDataSource>(
+      () => _i977.FakeStaffAlertRemoteDataSource(
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.factory<_i639.EventReviewBloc>(
       () => _i639.EventReviewBloc(gh<_i16.GetEventReviewUseCase>()),
     );
     gh.singleton<_i566.AgeReviewRemoteDataSource>(
-      () => _i977.FakeAgeReviewRemoteDataSource(
+      () => _i978.FakeAgeReviewRemoteDataSource(
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
@@ -436,6 +461,11 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i1009.ListReplyTemplatesUseCase>(
       () => _i1009.ListReplyTemplatesUseCase(gh<_i933.ReplyRepository>()),
     );
+    gh.lazySingleton<_i502.StaffAlertRepository>(
+      () => _i593.StaffAlertRepositoryImpl(
+        gh<_i742.StaffAlertRemoteDataSource>(),
+      ),
+    );
     gh.factory<_i1068.PoliceReportBloc>(
       () => _i1068.PoliceReportBloc(gh<_i603.RecordPoliceReportUseCase>()),
     );
@@ -473,6 +503,24 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
     gh.factory<_i316.AppealTemplatesBloc>(
       () => _i316.AppealTemplatesBloc(gh<_i620.ListAppealTemplatesUseCase>()),
     );
+    gh.lazySingleton<_i334.GetUnreadStaffAlertCountUseCase>(
+      () => _i334.GetUnreadStaffAlertCountUseCase(
+        gh<_i502.StaffAlertRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i561.ListStaffAlertsUseCase>(
+      () => _i561.ListStaffAlertsUseCase(
+        gh<_i502.StaffAlertRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i1047.MarkStaffAlertReadUseCase>(
+      () => _i1047.MarkStaffAlertReadUseCase(
+        gh<_i502.StaffAlertRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.lazySingleton<_i556.DecideAgeReviewUseCase>(
       () => _i556.DecideAgeReviewUseCase(
         gh<_i706.AgeReviewRepository>(),
@@ -506,6 +554,11 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
+    gh.factory<_i523.StaffAlertsBadgeBloc>(
+      () => _i523.StaffAlertsBadgeBloc(
+        gh<_i334.GetUnreadStaffAlertCountUseCase>(),
+      ),
+    );
     gh.lazySingleton<_i541.ResolveAgeCheckUseCase>(
       () => _i541.ResolveAgeCheckUseCase(
         gh<_i586.AgeCheckRepository>(),
@@ -518,6 +571,12 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
     );
     gh.factory<_i56.AgeReviewDecisionBloc>(
       () => _i56.AgeReviewDecisionBloc(gh<_i556.DecideAgeReviewUseCase>()),
+    );
+    gh.factory<_i183.StaffAlertsBloc>(
+      () => _i183.StaffAlertsBloc(gh<_i561.ListStaffAlertsUseCase>()),
+    );
+    gh.factory<_i665.StaffAlertReadBloc>(
+      () => _i665.StaffAlertReadBloc(gh<_i1047.MarkStaffAlertReadUseCase>()),
     );
     gh.factory<_i196.AgeReviewsBloc>(
       () => _i196.AgeReviewsBloc(gh<_i35.ListAgeReviewsUseCase>()),
