@@ -2737,4 +2737,49 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
   @override
   String get stopWordErrorArchived =>
       'This term was already removed. The list is reloaded.';
+
+  @override
+  String get webPushPromptTitle => 'Get deadline alerts in your browser';
+
+  @override
+  String get webPushPromptDescription =>
+      'When a case reaches 80 % of its legal deadline, Kezin sends you an e-mail and a browser notification, even when this tab is not in front of you. Your browser will ask for permission next.';
+
+  @override
+  String get webPushAllow => 'Allow notifications';
+
+  @override
+  String get webPushNotNow => 'Not now';
+
+  @override
+  String get webPushOffTitle => 'Browser notifications are off';
+
+  @override
+  String get webPushOffUnsupported =>
+      'This browser cannot show push notifications. The alerts below and the badge in the sidebar still work, and the 80 % alert is also sent by e-mail.';
+
+  @override
+  String get webPushOffDenied =>
+      'Notifications are blocked for this site. To turn them on, open the site settings of your browser (the icon next to the address), allow notifications for this site and reload the page.';
+
+  @override
+  String get webPushOffDismissed =>
+      'Turn them on to get an alert when a case reaches 80 % of its deadline while this tab is in the background.';
+
+  @override
+  String get webPushOffFailed =>
+      'Notifications are allowed, but this browser could not be registered for them. The alerts below and the badge still work.';
+
+  @override
+  String get webPushTryAgain => 'Try again';
+
+  @override
+  String get userActionLoading => 'Opening a case on this user';
+
+  @override
+  String get userActionCaseDescription =>
+      'Opened by staff from the user profile to apply a moderation action.';
+
+  @override
+  String get userActionBack => 'Back';
 }
