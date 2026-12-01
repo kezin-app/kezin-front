@@ -339,5 +339,281 @@
   "eventPagePlaceHoursUnknown": "Hours not specified",
   "@eventPagePlaceHoursUnknown": {
     "description": "The place has no hours for the date."
+  },
+  "eventEditorTitle": "New event",
+  "@eventEditorTitle": {
+    "description": "Title of the event form app bar."
+  },
+  "eventEditorClose": "Close",
+  "@eventEditorClose": {
+    "description": "Close button of the event form; the Draft is kept."
+  },
+  "eventEditorLoadingTitle": "Opening the form",
+  "@eventEditorLoadingTitle": {
+    "description": "Title of the loading state of the event form."
+  },
+  "eventEditorChoiceTitle": "You have an unfinished event",
+  "@eventEditorChoiceTitle": {
+    "description": "Title when a device Draft exists (BRQ-04 S1.1, AC22)."
+  },
+  "eventEditorChoiceDescription": "Continue where you stopped or start a new one.",
+  "@eventEditorChoiceDescription": {
+    "description": "Description of the Draft choice."
+  },
+  "eventEditorContinueDraft": "Continue draft",
+  "@eventEditorContinueDraft": {
+    "description": "Continue the kept Draft."
+  },
+  "eventEditorNewEvent": "New event",
+  "@eventEditorNewEvent": {
+    "description": "Start a new event and drop the kept Draft."
+  },
+  "eventEditorVisibilityLabel": "Who can see the event",
+  "@eventEditorVisibilityLabel": {
+    "description": "Label of the Public / Private choice."
+  },
+  "eventEditorVisibilityPublic": "Public",
+  "@eventEditorVisibilityPublic": {
+    "description": "Public event option."
+  },
+  "eventEditorVisibilityPrivate": "Private",
+  "@eventEditorVisibilityPrivate": {
+    "description": "Private event option."
+  },
+  "eventEditorTitleLabel": "Title",
+  "@eventEditorTitleLabel": {
+    "description": "Label of the title field."
+  },
+  "eventEditorDescriptionLabel": "Description",
+  "@eventEditorDescriptionLabel": {
+    "description": "Label of the description field."
+  },
+  "eventEditorCategoryLabel": "Category",
+  "@eventEditorCategoryLabel": {
+    "description": "Label of the category field."
+  },
+  "eventEditorCategoryPlaceholder": "Choose a category",
+  "@eventEditorCategoryPlaceholder": {
+    "description": "Placeholder of the category field."
+  },
+  "eventEditorCategoriesEmpty": "No categories yet",
+  "@eventEditorCategoriesEmpty": {
+    "description": "Shown when the category list is empty."
+  },
+  "eventEditorCategoriesFailed": "Categories did not load. Your input is kept.",
+  "@eventEditorCategoriesFailed": {
+    "description": "Helper when the category catalog failed."
+  },
+  "eventEditorStartDate": "Start date",
+  "@eventEditorStartDate": {
+    "description": "Label of the start date field."
+  },
+  "eventEditorStartTime": "Start time",
+  "@eventEditorStartTime": {
+    "description": "Label of the start time field."
+  },
+  "eventEditorEndDate": "End date",
+  "@eventEditorEndDate": {
+    "description": "Label of the end date field."
+  },
+  "eventEditorEndTime": "End time",
+  "@eventEditorEndTime": {
+    "description": "Label of the end time field."
+  },
+  "eventEditorTimezone": "Almaty time",
+  "@eventEditorTimezone": {
+    "description": "Time zone note of the time pickers."
+  },
+  "eventEditorPickerConfirm": "Confirm",
+  "@eventEditorPickerConfirm": {
+    "description": "Confirm button of the date picker."
+  },
+  "eventEditorPickerDone": "Done",
+  "@eventEditorPickerDone": {
+    "description": "Done button of the time and multi-select pickers."
+  },
+  "eventEditorCapacityLabel": "Number of people",
+  "@eventEditorCapacityLabel": {
+    "description": "Label of the capacity field."
+  },
+  "eventEditorCapacityHelper": "Including you, at least 2",
+  "@eventEditorCapacityHelper": {
+    "description": "Helper of the capacity field."
+  },
+  "eventEditorJoinPolicyLabel": "How people join",
+  "@eventEditorJoinPolicyLabel": {
+    "description": "Label of the Join Policy choice."
+  },
+  "eventEditorJoinOpen": "Open",
+  "@eventEditorJoinOpen": {
+    "description": "Open Join Policy."
+  },
+  "eventEditorJoinApproval": "By approval",
+  "@eventEditorJoinApproval": {
+    "description": "Approval Join Policy."
+  },
+  "eventEditorJoinAdjusted": "A public event for 2 people needs your approval for each request, so it was switched to By approval.",
+  "@eventEditorJoinAdjusted": {
+    "description": "Explains rule A5 (BRQ-04 A5, AC3)."
+  },
+  "eventEditorLanguagesLabel": "Event languages",
+  "@eventEditorLanguagesLabel": {
+    "description": "Label of the event languages field."
+  },
+  "eventEditorLanguagesAdd": "Add language",
+  "@eventEditorLanguagesAdd": {
+    "description": "Add chip of the languages field."
+  },
+  "eventEditorLanguagesPlaceholder": "Choose languages",
+  "@eventEditorLanguagesPlaceholder": {
+    "description": "Placeholder of the languages field."
+  },
+  "eventEditorLanguageRu": "Russian",
+  "@eventEditorLanguageRu": {
+    "description": "Russian language option."
+  },
+  "eventEditorLanguageKk": "Kazakh",
+  "@eventEditorLanguageKk": {
+    "description": "Kazakh language option."
+  },
+  "eventEditorLanguageEn": "English",
+  "@eventEditorLanguageEn": {
+    "description": "English language option."
+  },
+  "eventEditorLanguageOther": "Other",
+  "@eventEditorLanguageOther": {
+    "description": "Other language option."
+  },
+  "eventEditorRestrictionCheckbox": "Add a restriction",
+  "@eventEditorRestrictionCheckbox": {
+    "description": "Checkbox that reveals the restriction fields."
+  },
+  "eventEditorRestrictionDescription": "By age or gender, always with a reason.",
+  "@eventEditorRestrictionDescription": {
+    "description": "Description of the restriction checkbox."
+  },
+  "eventEditorAgeMinLabel": "Minimum age",
+  "@eventEditorAgeMinLabel": {
+    "description": "Label of the minimum age field."
+  },
+  "eventEditorAgeMaxLabel": "Maximum age (optional)",
+  "@eventEditorAgeMaxLabel": {
+    "description": "Label of the maximum age field."
+  },
+  "eventEditorGenderLabel": "Gender",
+  "@eventEditorGenderLabel": {
+    "description": "Label of the gender field."
+  },
+  "eventEditorGenderPlaceholder": "Any",
+  "@eventEditorGenderPlaceholder": {
+    "description": "Placeholder of the gender field."
+  },
+  "eventEditorGenderFemale": "Women",
+  "@eventEditorGenderFemale": {
+    "description": "Female gender option."
+  },
+  "eventEditorGenderMale": "Men",
+  "@eventEditorGenderMale": {
+    "description": "Male gender option."
+  },
+  "eventEditorJustificationLabel": "Reason for the restriction",
+  "@eventEditorJustificationLabel": {
+    "description": "Label of the justification field."
+  },
+  "eventEditorJustificationPlaceholder": "Choose a reason",
+  "@eventEditorJustificationPlaceholder": {
+    "description": "Placeholder of the justification field."
+  },
+  "eventEditorJustificationComfort": "Comfort and trust in the group",
+  "@eventEditorJustificationComfort": {
+    "description": "Justification: comfort and trust (BRQ-04 R5)."
+  },
+  "eventEditorJustificationAge": "Age-appropriate activity",
+  "@eventEditorJustificationAge": {
+    "description": "Justification: age-appropriate activity."
+  },
+  "eventEditorJustificationVenue": "Venue or legal requirement",
+  "@eventEditorJustificationVenue": {
+    "description": "Justification: venue or legal requirement."
+  },
+  "eventEditorSkillLabel": "Skill level",
+  "@eventEditorSkillLabel": {
+    "description": "Label of the skill level field."
+  },
+  "eventEditorSkillPlaceholder": "Not specified",
+  "@eventEditorSkillPlaceholder": {
+    "description": "Placeholder of the skill level field."
+  },
+  "eventEditorSkillAny": "Any level",
+  "@eventEditorSkillAny": {
+    "description": "Any skill level."
+  },
+  "eventEditorSkillBeginner": "Beginner",
+  "@eventEditorSkillBeginner": {
+    "description": "Beginner skill level."
+  },
+  "eventEditorSkillIntermediate": "Intermediate",
+  "@eventEditorSkillIntermediate": {
+    "description": "Intermediate skill level."
+  },
+  "eventEditorSkillAdvanced": "Advanced",
+  "@eventEditorSkillAdvanced": {
+    "description": "Advanced skill level."
+  },
+  "eventEditorEquipmentLabel": "Equipment",
+  "@eventEditorEquipmentLabel": {
+    "description": "Label of the equipment field."
+  },
+  "eventEditorEquipmentPlaceholder": "For example, sneakers and water",
+  "@eventEditorEquipmentPlaceholder": {
+    "description": "Placeholder of the equipment field."
+  },
+  "eventEditorErrorRequired": "Fill in this field",
+  "@eventEditorErrorRequired": {
+    "description": "Error of an empty required field."
+  },
+  "eventEditorErrorVisibility": "Choose Public or Private",
+  "@eventEditorErrorVisibility": {
+    "description": "Error of the missing visibility."
+  },
+  "eventEditorErrorLength": "Use {min} to {max} characters",
+  "@eventEditorErrorLength": {
+    "description": "Error of a text that is too short or too long.",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "eventEditorErrorStartInPast": "The start must be in the future",
+  "@eventEditorErrorStartInPast": {
+    "description": "Error of a start in the past (BRQ-04 R2)."
+  },
+  "eventEditorErrorEndBeforeStart": "The end must be after the start",
+  "@eventEditorErrorEndBeforeStart": {
+    "description": "Error on the end time (BRQ-04 AC2)."
+  },
+  "eventEditorErrorCapacity": "At least 2 people: you and one more",
+  "@eventEditorErrorCapacity": {
+    "description": "Error of a capacity below 2 (BRQ-04 R4)."
+  },
+  "eventEditorErrorAgeBelowAdult": "The minimum is 18",
+  "@eventEditorErrorAgeBelowAdult": {
+    "description": "Error of an age below 18 (BRQ-04 R5)."
+  },
+  "eventEditorErrorAgeRange": "The maximum must not be below the minimum",
+  "@eventEditorErrorAgeRange": {
+    "description": "Error of an inverted age range."
+  },
+  "eventEditorErrorJustification": "Choose a reason for the restriction",
+  "@eventEditorErrorJustification": {
+    "description": "Error of a restriction without justification (BRQ-04 AC4)."
+  },
+  "eventEditorErrorRestrictionEmpty": "Set an age or a gender, or remove the restriction",
+  "@eventEditorErrorRestrictionEmpty": {
+    "description": "Error of a restriction without any criterion."
   }
 }

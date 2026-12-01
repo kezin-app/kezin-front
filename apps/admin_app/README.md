@@ -1,6 +1,6 @@
-# Client App admin app
+# Kezin admin app
 
-Client App web administration panel. This app is web-only and uses a persistent
+Kezin web administration panel. This app is web-only and uses a persistent
 sidebar with nested URL navigation.
 
 Run from this directory:
@@ -24,14 +24,16 @@ variant of the Figma component set `Brand/AppIcon` (file
 
 | File | Size |
 | --- | --- |
-| `web/favicon.png` | 16 x 16 |
+| `web/favicon.png` | 32 x 32 |
 | `web/icons/Icon-192.png`, `web/icons/Icon-maskable-192.png` | 192 x 192 |
 | `web/icons/Icon-512.png`, `web/icons/Icon-maskable-512.png` | 512 x 512 |
 
-Each size is rendered in Figma at the target size, not scaled down from a
-larger image. The maskable and the regular icon of one size are the same
-full-bleed file. Do not edit the files by hand: change the component in Figma
-and export again.
+The maskable files are the full-bleed Figma exports. `web/icons/Icon-192.png`,
+`Icon-512.png` and `web/favicon.png` are the same exports with rounded corners
+(22 % radius, transparent outside; the favicon is scaled down to 32 px),
+made by `python3 tool/round_web_icons.py web`. Do not edit the files by hand:
+change the component in Figma, export the maskable files again and re-run the
+script (or export the rounded variant at 32, 192 and 512 px from Figma).
 
 The tile color `#181818` (Figma variable `Schemes/Primary`) is also set as
 `background_color` and `theme_color` in `web/manifest.json` and as

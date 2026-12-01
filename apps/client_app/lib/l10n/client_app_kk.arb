@@ -137,5 +137,6 @@
   "otherProfileWallBenefitChats": "Кездесу чаттары мен еске салулар",
   "requestWallTitle": "Сұранысты ашу үшін тіркеліңіз",
   "requestWallDescription": "Сұраныстарыңыз кіргеннен кейін тек өзіңізге көрінеді. Тіркелу бірнеше минутты алады.",
-  "requestActionDownload": "Жүктеу"
+  "requestActionDownload": "Жүктеу",
+  "pendingActionCreateEvent": "кездесу құру"
 }

@@ -250,4 +250,214 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get eventPagePlaceHoursUnknown => 'Жұмыс уақыты көрсетілмеген';
+
+  @override
+  String get eventEditorTitle => 'Жаңа кездесу';
+
+  @override
+  String get eventEditorClose => 'Жабу';
+
+  @override
+  String get eventEditorLoadingTitle => 'Форманы ашудамыз';
+
+  @override
+  String get eventEditorChoiceTitle => 'Аяқталмаған кездесуіңіз бар';
+
+  @override
+  String get eventEditorChoiceDescription =>
+      'Тоқтаған жерден жалғастырыңыз немесе жаңасын бастаңыз.';
+
+  @override
+  String get eventEditorContinueDraft => 'Жобаны жалғастыру';
+
+  @override
+  String get eventEditorNewEvent => 'Жаңа кездесу';
+
+  @override
+  String get eventEditorVisibilityLabel => 'Кездесуді кім көреді';
+
+  @override
+  String get eventEditorVisibilityPublic => 'Ашық';
+
+  @override
+  String get eventEditorVisibilityPrivate => 'Жеке';
+
+  @override
+  String get eventEditorTitleLabel => 'Атауы';
+
+  @override
+  String get eventEditorDescriptionLabel => 'Сипаттамасы';
+
+  @override
+  String get eventEditorCategoryLabel => 'Санат';
+
+  @override
+  String get eventEditorCategoryPlaceholder => 'Санатты таңдаңыз';
+
+  @override
+  String get eventEditorCategoriesEmpty => 'Санаттар әзірге жоқ';
+
+  @override
+  String get eventEditorCategoriesFailed =>
+      'Санаттар жүктелмеді. Енгізгеніңіз сақталды.';
+
+  @override
+  String get eventEditorStartDate => 'Басталу күні';
+
+  @override
+  String get eventEditorStartTime => 'Басталу уақыты';
+
+  @override
+  String get eventEditorEndDate => 'Аяқталу күні';
+
+  @override
+  String get eventEditorEndTime => 'Аяқталу уақыты';
+
+  @override
+  String get eventEditorTimezone => 'Алматы уақыты';
+
+  @override
+  String get eventEditorPickerConfirm => 'Растау';
+
+  @override
+  String get eventEditorPickerDone => 'Дайын';
+
+  @override
+  String get eventEditorCapacityLabel => 'Адам саны';
+
+  @override
+  String get eventEditorCapacityHelper => 'Сізді қоса, кемінде 2';
+
+  @override
+  String get eventEditorJoinPolicyLabel => 'Қалай қосылады';
+
+  @override
+  String get eventEditorJoinOpen => 'Еркін';
+
+  @override
+  String get eventEditorJoinApproval => 'Мақұлдау арқылы';
+
+  @override
+  String get eventEditorJoinAdjusted =>
+      '2 адамға арналған ашық кездесу әр өтінімді мақұлдауды қажет етеді, сондықтан «Мақұлдау арқылы» таңдалды.';
+
+  @override
+  String get eventEditorLanguagesLabel => 'Кездесу тілдері';
+
+  @override
+  String get eventEditorLanguagesAdd => 'Тіл қосу';
+
+  @override
+  String get eventEditorLanguagesPlaceholder => 'Тілдерді таңдаңыз';
+
+  @override
+  String get eventEditorLanguageRu => 'Орыс тілі';
+
+  @override
+  String get eventEditorLanguageKk => 'Қазақ тілі';
+
+  @override
+  String get eventEditorLanguageEn => 'Ағылшын тілі';
+
+  @override
+  String get eventEditorLanguageOther => 'Басқа';
+
+  @override
+  String get eventEditorRestrictionCheckbox => 'Шектеу қосу';
+
+  @override
+  String get eventEditorRestrictionDescription =>
+      'Жасы немесе жынысы бойынша, әрдайым себебімен.';
+
+  @override
+  String get eventEditorAgeMinLabel => 'Ең төменгі жас';
+
+  @override
+  String get eventEditorAgeMaxLabel => 'Ең жоғарғы жас (міндетті емес)';
+
+  @override
+  String get eventEditorGenderLabel => 'Жынысы';
+
+  @override
+  String get eventEditorGenderPlaceholder => 'Кез келген';
+
+  @override
+  String get eventEditorGenderFemale => 'Әйелдер';
+
+  @override
+  String get eventEditorGenderMale => 'Ерлер';
+
+  @override
+  String get eventEditorJustificationLabel => 'Шектеу себебі';
+
+  @override
+  String get eventEditorJustificationPlaceholder => 'Себебін таңдаңыз';
+
+  @override
+  String get eventEditorJustificationComfort => 'Топтағы жайлылық пен сенім';
+
+  @override
+  String get eventEditorJustificationAge => 'Жасқа сай іс-әрекет';
+
+  @override
+  String get eventEditorJustificationVenue => 'Орын немесе заң талабы';
+
+  @override
+  String get eventEditorSkillLabel => 'Дайындық деңгейі';
+
+  @override
+  String get eventEditorSkillPlaceholder => 'Көрсетілмеген';
+
+  @override
+  String get eventEditorSkillAny => 'Кез келген деңгей';
+
+  @override
+  String get eventEditorSkillBeginner => 'Бастаушы';
+
+  @override
+  String get eventEditorSkillIntermediate => 'Орташа';
+
+  @override
+  String get eventEditorSkillAdvanced => 'Жоғары';
+
+  @override
+  String get eventEditorEquipmentLabel => 'Не алу керек';
+
+  @override
+  String get eventEditorEquipmentPlaceholder => 'Мысалы, кроссовка мен су';
+
+  @override
+  String get eventEditorErrorRequired => 'Бұл өрісті толтырыңыз';
+
+  @override
+  String get eventEditorErrorVisibility => 'Ашық немесе жеке екенін таңдаңыз';
+
+  @override
+  String eventEditorErrorLength(int min, int max) {
+    return '$min мен $max таңба аралығында';
+  }
+
+  @override
+  String get eventEditorErrorStartInPast => 'Басталуы болашақта болуы керек';
+
+  @override
+  String get eventEditorErrorEndBeforeStart =>
+      'Аяқталуы басталудан кейін болуы керек';
+
+  @override
+  String get eventEditorErrorCapacity => 'Кемінде 2 адам: сіз және тағы біреу';
+
+  @override
+  String get eventEditorErrorAgeBelowAdult => 'Ең төменгісі — 18 жас';
+
+  @override
+  String get eventEditorErrorAgeRange =>
+      'Ең жоғарғы жас ең төменгіден кем болмауы керек';
+
+  @override
+  String get eventEditorErrorJustification => 'Шектеу себебін таңдаңыз';
+
+  @override
+  String get eventEditorErrorRestrictionEmpty =>
+      'Жасын немесе жынысын көрсетіңіз не шектеуді алып тастаңыз';
 }

@@ -137,5 +137,6 @@
   "otherProfileWallBenefitChats": "Чаты встреч и напоминания",
   "requestWallTitle": "Зарегистрируйтесь, чтобы открыть запрос",
   "requestWallDescription": "Ваши запросы видны только вам после входа. Регистрация занимает пару минут.",
-  "requestActionDownload": "Скачать"
+  "requestActionDownload": "Скачать",
+  "pendingActionCreateEvent": "создание встречи"
 }

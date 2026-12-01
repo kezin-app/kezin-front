@@ -15,6 +15,10 @@ import 'package:shared/shared.dart';
 /// D5) is pushed over the whole app with [openPhoneVerification], whose
 /// result (null when closed) is reported to the contract.
 ///
+/// A [RiskAcknowledgmentRouteContract] (BRQ-01 S6, Story 104.1) is pushed
+/// over the whole app with [openRiskAcknowledgment]; the result (null when
+/// closed) is reported to the contract, like the phone verification.
+///
 /// A sign-in refused for a pending deletion opens the deletion state over
 /// the guest shell and closes the sign-in flow ([accountDeletionRequest],
 /// Story 101.6, D4). The appeal is opened by [openAppeal], which Epic 111
@@ -34,6 +38,11 @@ import 'package:shared/shared.dart';
 /// An [EventRouteContract] opens the event page through [openEvent], for
 /// guests and users alike (Story 103.2, D5).
 ///
+/// A [CreateEventRouteContract] opens the event form through
+/// [openCreateEvent] for a signed-in user ([isSignedIn]); a guest is sent
+/// to sign-in with the pending action `create_event` (BRQ-01 A27, BRQ-04
+/// A1; Story 105.1, D2). Without both arguments its contract has no opener.
+///
 /// A [DataExportRouteContract] opens "Download my data" through
 /// [openDataExport] (Story 102.8).
 ///
@@ -49,6 +58,7 @@ ClientRouteRegistry buildClientRouteRegistry(
   SignInRequest signInRequest,
   RegistrationRequest registrationRequest, {
   required Future<bool?> Function() openPhoneVerification,
+  Future<bool?> Function(AcknowledgmentKind kind)? openRiskAcknowledgment,
   AccountDeletionRequest? accountDeletionRequest,
   void Function(AppealRouteContract contract)? openAppeal,
   bool Function()? isSignedIn,
@@ -60,6 +70,7 @@ ClientRouteRegistry buildClientRouteRegistry(
   void Function(String requestId)? openRequestWall,
   void Function(MyRequestsRouteContract contract)? openMyRequests,
   void Function(String eventId)? openEvent,
+  void Function(CreateEventRouteContract contract)? openCreateEvent,
   Future<void> Function(PendingIntent intent)? savePendingIntent,
   void Function(Object error, StackTrace stackTrace)? onSaveError,
   Duration saveTimeout = const Duration(seconds: 2),
@@ -118,6 +129,23 @@ ClientRouteRegistry buildClientRouteRegistry(
         ),
       );
     });
+  if (openRiskAcknowledgment != null) {
+    registry.register<RiskAcknowledgmentRouteContract>((contract) {
+      final Future<bool?> opened;
+      try {
+        opened = openRiskAcknowledgment(contract.kind);
+      } on Object {
+        contract.onCompleted(false);
+        return;
+      }
+      unawaited(
+        opened.then(
+          (accepted) => contract.onCompleted(accepted ?? false),
+          onError: (Object _) => contract.onCompleted(false),
+        ),
+      );
+    });
+  }
   if (accountDeletionRequest != null) {
     registry.register<AccountDeletionRouteContract>((contract) {
       signInRequest.clear();
@@ -144,6 +172,19 @@ ClientRouteRegistry buildClientRouteRegistry(
     registry.register<EventRouteContract>(
       (contract) => openEvent(contract.eventId),
     );
+  }
+  if (isSignedIn != null && openCreateEvent != null) {
+    registry.register<CreateEventRouteContract>((contract) {
+      if (isSignedIn()) {
+        openCreateEvent(contract);
+      } else {
+        registry.open(
+          const SignInRouteContract(
+            pending: PendingAction(type: PendingAction.createEventType),
+          ),
+        );
+      }
+    });
   }
   if (openDataExport != null) {
     registry.register<DataExportRouteContract>(openDataExport);

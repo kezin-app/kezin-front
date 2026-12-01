@@ -49,3 +49,8 @@ swagger_parser:
       output_directory: lib/src/features/app_update/data/api
       generation:
         root_api_class_name: KezinAppConfigApi
+    risk_acknowledgment:
+      schema_path: openapi/risk_acknowledgment.yaml
+      output_directory: lib/src/features/risk_acknowledgment/data/api
+      generation:
+        root_api_class_name: KezinRiskAcknowledgmentApi

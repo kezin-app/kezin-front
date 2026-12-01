@@ -1,0 +1,68 @@
+import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
+import 'package:client_events/src/features/event_editor/domain/entities/event_draft_options.dart';
+
+/// The device JSON of a Draft (D7). Reading is forgiving: an unknown option
+/// value reads as unset, a wrong type throws and the store treats the whole
+/// value as unreadable.
+extension EventDraftJson on EventDraft {
+  Map<String, Object?> toJson() => {
+    'visibility': visibility?.wire,
+    'title': title,
+    'description': description,
+    'category_id': categoryId,
+    'start_at': startAt?.toUtc().toIso8601String(),
+    'end_at': endAt?.toUtc().toIso8601String(),
+    'capacity': capacity,
+    'join_policy': joinPolicy.wire,
+    'join_policy_adjusted': joinPolicyAdjusted,
+    'languages': [for (final language in languages) language.wire],
+    'restriction': switch (restriction) {
+      final restriction? => {
+        'age_min': restriction.ageMin,
+        'age_max': restriction.ageMax,
+        'gender': restriction.gender?.wire,
+        'justification': restriction.justification?.wire,
+      },
+      null => null,
+    },
+    'skill_level': skillLevel?.wire,
+    'equipment': equipment,
+  };
+
+  static EventDraft fromJson(Map<String, Object?> json) {
+    DateTime? time(String key) {
+      final value = json[key];
+      return value is String ? DateTime.parse(value).toUtc() : null;
+    }
+
+    final restriction = json['restriction'];
+    return EventDraft(
+      visibility: DraftVisibility.fromWire(json['visibility']),
+      title: (json['title'] as String?) ?? '',
+      description: (json['description'] as String?) ?? '',
+      categoryId: json['category_id'] as String?,
+      startAt: time('start_at'),
+      endAt: time('end_at'),
+      capacity: json['capacity'] as int?,
+      joinPolicy:
+          DraftJoinPolicy.fromWire(json['join_policy']) ?? DraftJoinPolicy.open,
+      joinPolicyAdjusted: (json['join_policy_adjusted'] as bool?) ?? false,
+      languages: {
+        for (final value in (json['languages'] as List<Object?>? ?? const []))
+          ?DraftLanguage.fromWire(value),
+      },
+      restriction: restriction is Map<String, Object?>
+          ? DraftRestriction(
+              ageMin: restriction['age_min'] as int?,
+              ageMax: restriction['age_max'] as int?,
+              gender: DraftGender.fromWire(restriction['gender']),
+              justification: DraftJustification.fromWire(
+                restriction['justification'],
+              ),
+            )
+          : null,
+      skillLevel: DraftSkillLevel.fromWire(json['skill_level']),
+      equipment: (json['equipment'] as String?) ?? '',
+    );
+  }
+}

@@ -132,6 +132,22 @@ import 'package:client_auth/src/features/registration/domain/usecases/register_u
     as _i207;
 import 'package:client_auth/src/features/registration/presentation/blocs/registration/registration_bloc.dart'
     as _i262;
+import 'package:client_auth/src/features/risk_acknowledgment/data/api/kezin_risk_acknowledgment_api.dart'
+    as _i12;
+import 'package:client_auth/src/features/risk_acknowledgment/data/datasources/risk_acknowledgment_remote_data_source.dart'
+    as _i863;
+import 'package:client_auth/src/features/risk_acknowledgment/data/di/risk_acknowledgment_api_module.dart'
+    as _i426;
+import 'package:client_auth/src/features/risk_acknowledgment/data/repositories/risk_acknowledgment_repository_impl.dart'
+    as _i14;
+import 'package:client_auth/src/features/risk_acknowledgment/domain/repositories/risk_acknowledgment_repository.dart'
+    as _i258;
+import 'package:client_auth/src/features/risk_acknowledgment/domain/usecases/accept_risk_acknowledgment_use_case.dart'
+    as _i359;
+import 'package:client_auth/src/features/risk_acknowledgment/domain/usecases/get_risk_acknowledgment_use_case.dart'
+    as _i101;
+import 'package:client_auth/src/features/risk_acknowledgment/presentation/blocs/risk_acknowledgment/risk_acknowledgment_bloc.dart'
+    as _i91;
 import 'package:core/core.dart' as _i494;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared/shared.dart' as _i811;
@@ -143,6 +159,7 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
     final appConfigApiModule = _$AppConfigApiModule();
     final authApiModule = _$AuthApiModule();
     final registrationApiModule = _$RegistrationApiModule();
+    final riskAcknowledgmentApiModule = _$RiskAcknowledgmentApiModule();
     gh.singleton<_i482.StoreOpener>(() => _i387.UrlLauncherStoreOpener());
     gh.singleton<_i509.GoogleIdentityProvider>(
       () => _i151.GoogleSignInIdentityProvider(),
@@ -166,6 +183,11 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i1057.KezinRegistrationApi>(
       () => registrationApiModule.registrationApi(
         gh<_i494.ApiClient>(instanceName: 'publicApiClient'),
+      ),
+    );
+    gh.lazySingleton<_i12.KezinRiskAcknowledgmentApi>(
+      () => riskAcknowledgmentApiModule.riskAcknowledgmentApi(
+        gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
       ),
     );
     gh.singleton<_i585.AppleIdentityProvider>(
@@ -197,6 +219,11 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
     gh.singleton<_i392.AppConfigRemoteDataSource>(
       () => _i392.AppConfigRemoteDataSourceImpl(gh<_i377.KezinAppConfigApi>()),
     );
+    gh.singleton<_i863.RiskAcknowledgmentRemoteDataSource>(
+      () => _i863.RiskAcknowledgmentRemoteDataSourceImpl(
+        gh<_i12.KezinRiskAcknowledgmentApi>(),
+      ),
+    );
     gh.singleton<_i279.AuthRemoteDataSource>(
       () => _i279.AuthRemoteDataSourceImpl(gh<_i300.KezinAuthApi>()),
     );
@@ -215,6 +242,11 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
     );
     gh.lazySingleton<_i517.SavePendingIntentUseCase>(
       () => _i517.SavePendingIntentUseCase(gh<_i811.PendingIntentStore>()),
+    );
+    gh.singleton<_i258.RiskAcknowledgmentRepository>(
+      () => _i14.RiskAcknowledgmentRepositoryImpl(
+        gh<_i863.RiskAcknowledgmentRemoteDataSource>(),
+      ),
     );
     gh.singleton<_i740.RegistrationRemoteDataSource>(
       () => _i740.RegistrationRemoteDataSourceImpl(
@@ -258,6 +290,16 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
         gh<_i296.AuthRepository>(),
         gh<_i811.RegistrationTokenHolder>(),
         gh<_i811.AccountRestrictionHolder>(),
+      ),
+    );
+    gh.lazySingleton<_i359.AcceptRiskAcknowledgmentUseCase>(
+      () => _i359.AcceptRiskAcknowledgmentUseCase(
+        gh<_i258.RiskAcknowledgmentRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i101.GetRiskAcknowledgmentUseCase>(
+      () => _i101.GetRiskAcknowledgmentUseCase(
+        gh<_i258.RiskAcknowledgmentRepository>(),
       ),
     );
     gh.lazySingleton<_i858.RequestSmsCodeUseCase>(
@@ -389,6 +431,20 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
         gh<_i773.SignInWithGoogleUseCase>(),
       ),
     );
+    gh.factoryParam<
+      _i91.RiskAcknowledgmentBloc,
+      _i811.AcknowledgmentKind,
+      dynamic
+    >(
+      (
+        kind,
+        _,
+      ) => _i91.RiskAcknowledgmentBloc(
+        kind,
+        gh<_i101.GetRiskAcknowledgmentUseCase>(),
+        gh<_i359.AcceptRiskAcknowledgmentUseCase>(),
+      ),
+    );
     gh.factory<_i986.AppUpdateBloc>(
       () => _i986.AppUpdateBloc(
         gh<_i1044.LoadAppUpdateUseCase>(),
@@ -404,3 +460,5 @@ class _$AppConfigApiModule extends _i929.AppConfigApiModule {}
 class _$AuthApiModule extends _i30.AuthApiModule {}
 
 class _$RegistrationApiModule extends _i603.RegistrationApiModule {}
+
+class _$RiskAcknowledgmentApiModule extends _i426.RiskAcknowledgmentApiModule {}

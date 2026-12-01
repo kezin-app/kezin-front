@@ -7,8 +7,8 @@ import 'package:material_ui/material_ui.dart';
 /// A link to a legal document (BRQ-01 S5.1): opens the document's [title]
 /// and [summary] in a `KezinBottomSheet` until the full text can be read
 /// from `legal_documents_get_document` (D3).
-class RegistrationDocumentLink extends StatelessWidget {
-  const RegistrationDocumentLink({
+class LegalDocumentLink extends StatelessWidget {
+  const LegalDocumentLink({
     required this.label,
     required this.title,
     required this.summary,

@@ -268,4 +268,7 @@ class ClientAppLocalizationsEn extends ClientAppLocalizations {
 
   @override
   String get requestActionDownload => 'Download';
+
+  @override
+  String get pendingActionCreateEvent => 'creating an event';
 }

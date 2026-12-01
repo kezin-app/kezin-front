@@ -11,6 +11,7 @@ import 'package:client_app/src/common/presentation/navigation/build_client_route
 import 'package:client_app/src/common/presentation/navigation/build_link_router.dart';
 import 'package:client_app/src/common/presentation/navigation/incoming_links.dart';
 import 'package:client_app/src/common/presentation/navigation/onboarding_launcher.dart';
+import 'package:client_app/src/common/presentation/navigation/pending_actions.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_intent_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_intent_wiring.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
@@ -68,6 +69,7 @@ class _AppState extends State<App> {
     _signInRequest,
     _registrationRequest,
     openPhoneVerification: _openPhoneVerification,
+    openRiskAcknowledgment: _openRiskAcknowledgment,
     accountDeletionRequest: _accountDeletionRequest,
     openAppeal: _showAppealSoon,
     isSignedIn: () => _userBloc.state.user != null,
@@ -79,6 +81,7 @@ class _AppState extends State<App> {
     openRequestWall: _openRequestWall,
     openMyRequests: _openMyRequests,
     openEvent: _openEvent,
+    openCreateEvent: _openCreateEvent,
     savePendingIntent: (intent) async {
       final result = await sl<SavePendingIntentUseCase>()(intent);
       result.fold(
@@ -102,6 +105,17 @@ class _AppState extends State<App> {
       ClientPhoneVerificationGate(
         currentUser: () => settledUser(_userBloc),
         routes: _routeRegistry,
+      );
+
+  /// The checks before the first join or publication (Story 104.1): the
+  /// phone check, then the risk acknowledgment.
+  late final BeforeFirstJoinGate _beforeFirstJoinGate =
+      ClientBeforeFirstJoinGate(
+        EnsureBeforeFirstJoinUseCase(
+          phoneGate: _phoneVerificationGate,
+          getState: sl<GetRiskAcknowledgmentUseCase>(),
+          prompt: ClientRiskAcknowledgmentPrompt(routes: _routeRegistry),
+        ),
       );
   late final UserBloc _userBloc = sl<UserBloc>()
     ..add(const UserEvent.refreshUser());
@@ -154,6 +168,10 @@ class _AppState extends State<App> {
     return verified;
   }
 
+  /// Pushes the acknowledgment; it pops with true once accepted.
+  Future<bool?> _openRiskAcknowledgment(AcknowledgmentKind kind) =>
+      _appRouter.push<bool>(RiskAcknowledgmentRoute(kind: kind));
+
   /// A signed-in viewer sees the public profile. The wall a guest met before
   /// signing in is dropped first, so Back leaves the profile for the screen
   /// the guest came from (Story 102.2, D2).
@@ -179,6 +197,18 @@ class _AppState extends State<App> {
   /// The page of an event, for guests and users alike (Story 103.2, D5).
   void _openEvent(String eventId) =>
       unawaited(_appRouter.push(EventPageRoute(eventId: eventId)));
+
+  /// The event form of the signed-in user (Story 105.1, D2); the Draft on
+  /// the device belongs to that user.
+  void _openCreateEvent(CreateEventRouteContract contract) {
+    final user = _userBloc.state.user;
+    if (user == null) return;
+    unawaited(
+      _appRouter.push(
+        EventEditorRoute(ownerId: user.id, placeId: contract.placeId),
+      ),
+    );
+  }
 
   /// "Download my data" (Story 102.8).
   void _openDataExport(DataExportRouteContract contract) =>
@@ -222,6 +252,7 @@ class _AppState extends State<App> {
   @override
   void initState() {
     super.initState();
+    registerPendingActions(_pendingActions, _routeRegistry);
     _sessionEnd.bind(_apiClientFactory);
     _accountState.bind(_apiClientFactory);
     // A link of a cold start opens once the user is known (Story 103.8).
@@ -281,6 +312,9 @@ class _AppState extends State<App> {
       RepositoryProvider.value(value: _requestActions),
       RepositoryProvider<PhoneVerificationGate>.value(
         value: _phoneVerificationGate,
+      ),
+      RepositoryProvider<BeforeFirstJoinGate>.value(
+        value: _beforeFirstJoinGate,
       ),
     ],
     child: MultiBlocProvider(

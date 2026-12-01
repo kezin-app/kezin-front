@@ -25,6 +25,8 @@ class ClientAppRouter extends RootStackRouter {
     // Over the whole app, pushed by the phone verification gate (Story
     // 101.4, D5).
     ...clientAuthPhoneVerificationRoutes,
+    // Over the whole app, pushed for the risk acknowledgment (Story 104.1).
+    ...clientAuthRiskAcknowledgmentRoutes,
     // Over the whole app, pushed by the `ProfileRouteContract` opener (Story
     // 102.2, D2): the public profile, or the wall for a guest.
     ...clientFeedRoutes,
@@ -32,6 +34,7 @@ class ClientAppRouter extends RootStackRouter {
     // Over the whole app, pushed by the `EventRouteContract` opener (Story
     // 103.2, D5): guests and users open the same event page.
     ...clientEventsPublicRoutes,
+    ...clientEventsOrganizerRoutes,
     AutoRoute(page: ProfileWallRoute.page, path: '/profile-wall'),
     AutoRoute(page: RequestWallRoute.page, path: '/request-wall'),
     AutoRoute(

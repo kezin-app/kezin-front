@@ -1000,12 +1000,21 @@ void main() {
       expect(find.text('No notifications yet'), findsOneWidget);
     });
 
-    testWidgets('⊕ does nothing until event creation exists', (tester) async {
-      await pumpApp(tester, state: _signedIn);
+    testWidgets('⊕ opens the event creation contract (Story 105.1)', (
+      tester,
+    ) async {
+      final opened = <CreateEventRouteContract>[];
+      await pumpApp(
+        tester,
+        state: _signedIn,
+        registry: ClientRouteRegistry()
+          ..register<CreateEventRouteContract>(opened.add),
+      );
 
       await tester.tap(find.byType(KezinCreateDestination));
       await tester.pump();
 
+      expect(opened, [const CreateEventRouteContract()]);
       expect(signInRequest.requested.value, isFalse);
     });
 

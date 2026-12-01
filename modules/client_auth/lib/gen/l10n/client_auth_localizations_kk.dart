@@ -412,4 +412,54 @@ class ClientAuthLocalizationsKk extends ClientAuthLocalizations {
   @override
   String get phoneVerificationLinkNotAllowed =>
       'Бұл аккаунттарды байланыстыру мүмкін емес.';
+
+  @override
+  String get riskAckTitle => 'Қатысу алдында';
+
+  @override
+  String get riskAckOrganizerTitle => 'Жариялау алдында';
+
+  @override
+  String get riskAckHeadline => 'Сіз өз тәуекеліңізбен қатысасыз';
+
+  @override
+  String get riskAckBody =>
+      'Kezin іс-шараларды ұйымдастырмайды, бағаламайды және онда болатын жағдайларға кепілдік бермейді. Сіз өз тәуекеліңізбен қатысасыз. Іс-шара үшін Ұйымдастырушы жауап береді.';
+
+  @override
+  String get riskAckOrganizerBody =>
+      'Kezin іс-шараларды жарияланғанға дейін де, кейін де бағаламайды. Ұйымдастырушы ретінде сіз өз іс-шараңыз үшін жауап бересіз және Ұйымдастырушы шарттарын қабылдайсыз.';
+
+  @override
+  String get riskAckCommunityRulesLink => 'Қауымдастық ережелері';
+
+  @override
+  String get riskAckOrganizerTermsLink => 'Ұйымдастырушы шарттары';
+
+  @override
+  String get riskAckCommunityRulesSummary =>
+      'Қауымдастық ережелері адамдардың іс-шараларда және олардың айналасында өзін қалай ұстайтынын сипаттайды: құрмет, қудалаусыз, өшпенділіксіз, заңсыз мазмұнсыз және шағымнан кейін не болатыны. Бұзған адам Kezin-ге қолжетімділігін жоғалтуы мүмкін.';
+
+  @override
+  String get riskAckOrganizerTermsSummary =>
+      'Ұйымдастырушы шарттары Ұйымдастырушының нені жауап беретінін сипаттайды: іс-шара сипаттамасының дұрыстығы, орын және келетін адамдар, Қауымдастық ережелерін сақтау. Kezin іс-шараларды ұйымдастырмайды және кепілдік бермейді.';
+
+  @override
+  String get riskAckCheckboxLabel => 'Мен мұны оқыдым және қабылдаймын';
+
+  @override
+  String get riskAckContinue => 'Жалғастыру';
+
+  @override
+  String get riskAckDecline => 'Қазір емес';
+
+  @override
+  String get riskAckLoadErrorTitle => 'Бұл қадамды ашу мүмкін болмады';
+
+  @override
+  String get riskAckLoadingTitle => 'Жүктелуде';
+
+  @override
+  String get riskAckSaveFailed =>
+      'Жауабыңызды сақтау мүмкін болмады. Қайта көріңіз.';
 }

@@ -415,4 +415,53 @@ class ClientAuthLocalizationsEn extends ClientAuthLocalizations {
   @override
   String get phoneVerificationLinkNotAllowed =>
       'These accounts cannot be linked.';
+
+  @override
+  String get riskAckTitle => 'Before you join';
+
+  @override
+  String get riskAckOrganizerTitle => 'Before you publish';
+
+  @override
+  String get riskAckHeadline => 'You take part at your own risk';
+
+  @override
+  String get riskAckBody =>
+      'Kezin does not organize or vet events and gives no guarantee about what happens at them. You take part at your own risk. The Organizer is responsible for the event.';
+
+  @override
+  String get riskAckOrganizerBody =>
+      'Kezin does not review events before or after they are published. As the Organizer you are responsible for your event and you accept the Organizer Terms.';
+
+  @override
+  String get riskAckCommunityRulesLink => 'Community Rules';
+
+  @override
+  String get riskAckOrganizerTermsLink => 'Organizer Terms';
+
+  @override
+  String get riskAckCommunityRulesSummary =>
+      'The Community Rules describe how people treat each other at and around events: respect, no harassment, no hate, no illegal content, and what happens when a report is made. Anyone who breaks them may lose access to Kezin.';
+
+  @override
+  String get riskAckOrganizerTermsSummary =>
+      'The Organizer Terms describe what an Organizer is responsible for: the accuracy of the event description, the place and the people who attend, and following the Community Rules. Kezin does not organize or guarantee events.';
+
+  @override
+  String get riskAckCheckboxLabel => 'I have read this and accept it';
+
+  @override
+  String get riskAckContinue => 'Continue';
+
+  @override
+  String get riskAckDecline => 'Not now';
+
+  @override
+  String get riskAckLoadErrorTitle => 'Could not open this step';
+
+  @override
+  String get riskAckLoadingTitle => 'Loading';
+
+  @override
+  String get riskAckSaveFailed => 'Could not save your answer. Try again.';
 }

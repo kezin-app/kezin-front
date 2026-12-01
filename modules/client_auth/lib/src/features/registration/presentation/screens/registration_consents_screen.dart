@@ -3,10 +3,10 @@ import 'dart:async';
 import 'package:auto_route/auto_route.dart';
 import 'package:client_auth/src/common/config/router/client_auth_router.dart';
 import 'package:client_auth/src/common/presentation/extensions/client_auth_context_x.dart';
+import 'package:client_auth/src/common/presentation/widgets/legal_document_link.dart';
 import 'package:client_auth/src/features/registration/domain/entities/legal_document_type.dart';
 import 'package:client_auth/src/features/registration/domain/entities/registration_data.dart';
 import 'package:client_auth/src/features/registration/presentation/blocs/registration/registration_bloc.dart';
-import 'package:client_auth/src/features/registration/presentation/widgets/registration_document_link.dart';
 import 'package:client_auth/src/features/registration/presentation/widgets/registration_step_layout.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
@@ -94,12 +94,12 @@ class _ConsentsStep extends StatelessWidget {
           spacing: KezinSpacing.spacing8,
           runSpacing: KezinSpacing.spacing8,
           children: [
-            RegistrationDocumentLink(
+            LegalDocumentLink(
               label: l10n.registrationTermsLink,
               title: terms?.title ?? l10n.registrationTermsLink,
               summary: l10n.registrationTermsSummary,
             ),
-            RegistrationDocumentLink(
+            LegalDocumentLink(
               label: l10n.registrationPrivacyLink,
               title: privacy?.title ?? l10n.registrationPrivacyLink,
               summary: l10n.registrationPrivacySummary,
@@ -116,7 +116,7 @@ class _ConsentsStep extends StatelessWidget {
               bloc.add(RegistrationEvent.c1Changed(granted: granted)),
         ),
         // C1 is also given with the personal-data consent (D4).
-        RegistrationDocumentLink(
+        LegalDocumentLink(
           label: l10n.registrationPersonalDataLink,
           title: personalData?.title ?? l10n.registrationPersonalDataLink,
           summary: l10n.registrationPersonalDataSummary,
@@ -130,7 +130,7 @@ class _ConsentsStep extends StatelessWidget {
           onChanged: (granted) =>
               bloc.add(RegistrationEvent.c5Changed(granted: granted)),
         ),
-        RegistrationDocumentLink(
+        LegalDocumentLink(
           label: l10n.registrationMarketingLink,
           title: marketing?.title ?? l10n.registrationMarketingLink,
           summary: l10n.registrationMarketingSummary,
