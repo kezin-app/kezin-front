@@ -1,6 +1,8 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:client_events/src/common/config/constants/client_events_navigation_paths.dart';
 import 'package:client_events/src/features/event_editor/presentation/screens/event_editor_screen.dart';
+import 'package:client_events/src/features/event_editor/presentation/screens/event_place_detail_screen.dart';
+import 'package:client_events/src/features/event_editor/presentation/screens/event_place_picker_screen.dart';
 import 'package:client_events/src/features/event_page/presentation/screens/event_page_screen.dart';
 import 'package:flutter/widgets.dart';
 
@@ -30,5 +32,13 @@ final List<AutoRoute> clientEventsOrganizerRoutes = [
   AutoRoute(
     page: EventEditorRoute.page,
     path: ClientEventsNavigationPaths.eventEditor,
+  ),
+  AutoRoute(
+    page: EventPlacePickerRoute.page,
+    path: ClientEventsNavigationPaths.eventPlacePicker,
+  ),
+  AutoRoute(
+    page: EventPlaceDetailRoute.page,
+    path: ClientEventsNavigationPaths.eventPlaceDetail,
   ),
 ];

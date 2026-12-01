@@ -1,8 +1,11 @@
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
+import 'package:client_events/src/common/config/router/client_events_router.dart';
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
+import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
 import 'package:client_events/src/features/event_editor/presentation/blocs/event_editor/event_editor_bloc.dart';
+import 'package:client_events/src/features/event_editor/presentation/blocs/place_hours/place_hours_bloc.dart';
 import 'package:client_events/src/features/event_editor/presentation/extensions/event_editor_issue_texts.dart';
 import 'package:client_events/src/features/event_editor/presentation/widgets/event_editor_choice_view.dart';
 import 'package:client_events/src/features/event_editor/presentation/widgets/event_editor_form.dart';
@@ -25,15 +28,53 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
   final String? placeId;
 
   @override
-  Widget wrappedRoute(BuildContext context) => BlocProvider(
-    create: (context) => context.di<EventEditorBloc>(param1: ownerId)
-      ..add(
-        EventEditorEvent.started(
-          languageCode: Localizations.localeOf(context).languageCode,
-        ),
+  Widget wrappedRoute(BuildContext context) => MultiBlocProvider(
+    providers: [
+      BlocProvider(
+        create: (context) => context.di<EventEditorBloc>(param1: ownerId)
+          ..add(
+            EventEditorEvent.started(
+              languageCode: Localizations.localeOf(context).languageCode,
+              placeId: placeId,
+            ),
+          ),
       ),
+      BlocProvider(create: (context) => context.di<PlaceHoursBloc>()),
+    ],
     child: this,
   );
+
+  /// Opens the picker for the Event Location or the Meeting Point and keeps
+  /// the answer in the Draft (BRQ-04 S7, R6). Closing the picker changes
+  /// nothing.
+  Future<void> _pick(BuildContext context, {required bool meetingPoint}) async {
+    final bloc = context.read<EventEditorBloc>();
+    final draft = bloc.state.draft;
+    final picked = await context.router.push<DraftLocation>(
+      EventPlacePickerRoute(
+        addressOnly: meetingPoint,
+        categoryId: draft.categoryId,
+        startAt: draft.startAt,
+        endAt: draft.endAt,
+      ),
+    );
+    if (picked == null) return;
+    final current = bloc.state.draft;
+    bloc.add(
+      EventEditorEvent.changed(
+        meetingPoint
+            ? current.copyWith(
+                meetingPoint: DraftMeetingPoint(
+                  address: picked.address,
+                  latitude: picked.latitude,
+                  longitude: picked.longitude,
+                  note: current.meetingPoint?.note ?? '',
+                ),
+              )
+            : current.copyWith(location: picked),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -74,6 +115,10 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
                   showAll: state.showAllIssues,
                 ),
                 onChanged: (draft) => bloc.add(EventEditorEvent.changed(draft)),
+                onPickLocation: () =>
+                    unawaited(_pick(context, meetingPoint: false)),
+                onPickMeetingPoint: () =>
+                    unawaited(_pick(context, meetingPoint: true)),
               ),
             },
           ),

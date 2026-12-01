@@ -6,18 +6,42 @@
 
 import 'dart:async' as _i687;
 
+import 'package:client_events/src/features/event_editor/data/api/event_places/kezin_event_places_api.dart'
+    as _i535;
+import 'package:client_events/src/features/event_editor/data/datasources/event_place_remote_data_source.dart'
+    as _i740;
+import 'package:client_events/src/features/event_editor/data/di/event_place_api_module.dart'
+    as _i429;
+import 'package:client_events/src/features/event_editor/data/repositories/event_place_repository_impl.dart'
+    as _i17;
 import 'package:client_events/src/features/event_editor/data/repositories/local_event_draft_repository.dart'
     as _i514;
 import 'package:client_events/src/features/event_editor/domain/repositories/event_draft_repository.dart'
     as _i309;
+import 'package:client_events/src/features/event_editor/domain/repositories/event_place_repository.dart'
+    as _i789;
 import 'package:client_events/src/features/event_editor/domain/usecases/discard_event_draft_use_case.dart'
     as _i200;
+import 'package:client_events/src/features/event_editor/domain/usecases/get_event_place_use_case.dart'
+    as _i1033;
+import 'package:client_events/src/features/event_editor/domain/usecases/list_event_places_use_case.dart'
+    as _i175;
 import 'package:client_events/src/features/event_editor/domain/usecases/open_event_editor_use_case.dart'
     as _i9;
+import 'package:client_events/src/features/event_editor/domain/usecases/search_event_addresses_use_case.dart'
+    as _i450;
 import 'package:client_events/src/features/event_editor/domain/usecases/update_event_draft_use_case.dart'
     as _i675;
+import 'package:client_events/src/features/event_editor/presentation/blocs/address_search/address_search_bloc.dart'
+    as _i1019;
 import 'package:client_events/src/features/event_editor/presentation/blocs/event_editor/event_editor_bloc.dart'
     as _i367;
+import 'package:client_events/src/features/event_editor/presentation/blocs/place_detail/place_detail_bloc.dart'
+    as _i515;
+import 'package:client_events/src/features/event_editor/presentation/blocs/place_hours/place_hours_bloc.dart'
+    as _i639;
+import 'package:client_events/src/features/event_editor/presentation/blocs/place_list/place_list_bloc.dart'
+    as _i752;
 import 'package:client_events/src/features/event_page/data/api/kezin_event_page_api.dart'
     as _i283;
 import 'package:client_events/src/features/event_page/data/datasources/event_page_remote_data_source.dart'
@@ -40,7 +64,13 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
   // initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
+    final eventPlaceApiModule = _$EventPlaceApiModule();
     final eventPageApiModule = _$EventPageApiModule();
+    gh.lazySingleton<_i535.KezinEventPlacesApi>(
+      () => eventPlaceApiModule.eventPlacesApi(
+        gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
+      ),
+    );
     gh.lazySingleton<_i283.KezinEventPageApi>(
       () => eventPageApiModule.eventPageApi(
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
@@ -52,17 +82,30 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
     gh.singleton<_i285.EventPageRemoteDataSource>(
       () => _i285.EventPageRemoteDataSourceImpl(gh<_i283.KezinEventPageApi>()),
     );
-    gh.lazySingleton<_i9.OpenEventEditorUseCase>(
-      () => _i9.OpenEventEditorUseCase(
-        gh<_i309.EventDraftRepository>(),
-        gh<_i811.CatalogRepository>(),
-      ),
-    );
     gh.lazySingleton<_i200.DiscardEventDraftUseCase>(
       () => _i200.DiscardEventDraftUseCase(gh<_i309.EventDraftRepository>()),
     );
     gh.lazySingleton<_i675.UpdateEventDraftUseCase>(
       () => _i675.UpdateEventDraftUseCase(gh<_i309.EventDraftRepository>()),
+    );
+    gh.singleton<_i740.EventPlaceRemoteDataSource>(
+      () =>
+          _i740.EventPlaceRemoteDataSourceImpl(gh<_i535.KezinEventPlacesApi>()),
+    );
+    gh.singleton<_i446.EventPageRepository>(
+      () =>
+          _i925.EventPageRepositoryImpl(gh<_i285.EventPageRemoteDataSource>()),
+    );
+    gh.singleton<_i789.EventPlaceRepository>(
+      () =>
+          _i17.EventPlaceRepositoryImpl(gh<_i740.EventPlaceRemoteDataSource>()),
+    );
+    gh.lazySingleton<_i9.OpenEventEditorUseCase>(
+      () => _i9.OpenEventEditorUseCase(
+        gh<_i309.EventDraftRepository>(),
+        gh<_i811.CatalogRepository>(),
+        gh<_i789.EventPlaceRepository>(),
+      ),
     );
     gh.factoryParam<_i367.EventEditorBloc, String, dynamic>(
       (
@@ -75,12 +118,29 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
         gh<_i200.DiscardEventDraftUseCase>(),
       ),
     );
-    gh.singleton<_i446.EventPageRepository>(
-      () =>
-          _i925.EventPageRepositoryImpl(gh<_i285.EventPageRemoteDataSource>()),
-    );
     gh.lazySingleton<_i748.GetEventPageUseCase>(
       () => _i748.GetEventPageUseCase(gh<_i446.EventPageRepository>()),
+    );
+    gh.lazySingleton<_i1033.GetEventPlaceUseCase>(
+      () => _i1033.GetEventPlaceUseCase(gh<_i789.EventPlaceRepository>()),
+    );
+    gh.lazySingleton<_i175.ListEventPlacesUseCase>(
+      () => _i175.ListEventPlacesUseCase(gh<_i789.EventPlaceRepository>()),
+    );
+    gh.lazySingleton<_i450.SearchEventAddressesUseCase>(
+      () => _i450.SearchEventAddressesUseCase(gh<_i789.EventPlaceRepository>()),
+    );
+    gh.factoryParam<_i752.PlaceListBloc, _i175.ListEventPlacesParams, dynamic>(
+      (
+        params,
+        _,
+      ) => _i752.PlaceListBloc(
+        params,
+        gh<_i175.ListEventPlacesUseCase>(),
+      ),
+    );
+    gh.factory<_i1019.AddressSearchBloc>(
+      () => _i1019.AddressSearchBloc(gh<_i450.SearchEventAddressesUseCase>()),
     );
     gh.factoryParam<_i296.EventPageBloc, String, dynamic>(
       (
@@ -91,7 +151,21 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
         gh<_i748.GetEventPageUseCase>(),
       ),
     );
+    gh.factoryParam<_i515.PlaceDetailBloc, _i1033.GetEventPlaceParams, dynamic>(
+      (
+        params,
+        _,
+      ) => _i515.PlaceDetailBloc(
+        params,
+        gh<_i1033.GetEventPlaceUseCase>(),
+      ),
+    );
+    gh.factory<_i639.PlaceHoursBloc>(
+      () => _i639.PlaceHoursBloc(gh<_i1033.GetEventPlaceUseCase>()),
+    );
   }
 }
+
+class _$EventPlaceApiModule extends _i429.EventPlaceApiModule {}
 
 class _$EventPageApiModule extends _i989.EventPageApiModule {}

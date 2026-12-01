@@ -1,6 +1,9 @@
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft_options.dart';
+import 'package:client_events/src/features/event_editor/domain/entities/place_details.dart';
+import 'package:client_events/src/features/event_editor/domain/entities/place_summary.dart';
 import 'package:client_events/src/features/event_editor/domain/repositories/event_draft_repository.dart';
+import 'package:client_events/src/features/event_editor/domain/repositories/event_place_repository.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/discard_event_draft_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/open_event_editor_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/update_event_draft_use_case.dart';
@@ -16,15 +19,19 @@ class _MockDrafts extends Mock implements EventDraftRepository {}
 
 class _MockCatalogs extends Mock implements CatalogRepository {}
 
+class _MockPlaces extends Mock implements EventPlaceRepository {}
+
 void main() {
   late _MockDrafts drafts;
   late _MockCatalogs catalogs;
+  late _MockPlaces places;
 
   setUpAll(() => registerFallbackValue(const EventDraft()));
 
   setUp(() {
     drafts = _MockDrafts();
     catalogs = _MockCatalogs();
+    places = _MockPlaces();
     when(() => drafts.write(any(), any()))
         .thenAnswer((_) async => const Right(unit));
     when(() => drafts.clear(any())).thenAnswer((_) async => const Right(unit));
@@ -46,8 +53,9 @@ void main() {
         (_) async => const Right([category]),
       );
 
-      final start = (await OpenEventEditorUseCase(drafts, catalogs)(params))
-          .getOrElse(() => const EventEditorStart());
+      final start = (await OpenEventEditorUseCase(drafts, catalogs, places)(
+        params,
+      )).getOrElse(() => const EventEditorStart());
 
       expect(start.draft, validDraft());
       expect(start.categories, [category]);
@@ -61,12 +69,73 @@ void main() {
         (_) async => const Left(UnknownFailure(source: 'test')),
       );
 
-      final start = (await OpenEventEditorUseCase(drafts, catalogs)(params))
-          .getOrElse(() => const EventEditorStart());
+      final start = (await OpenEventEditorUseCase(drafts, catalogs, places)(
+        params,
+      )).getOrElse(() => const EventEditorStart());
 
       expect(start.draft, validDraft());
       expect(start.categories, isEmpty);
       expect(start.categoriesFailed, isTrue);
+    });
+
+    test('a place of "Create an event here" becomes the location', () async {
+      when(() => drafts.read('u-1')).thenAnswer((_) async => const Right(null));
+      when(() => catalogs.categories(languageCode: 'en')).thenAnswer(
+        (_) async => const Right([]),
+      );
+      when(() => places.getPlace('p-1')).thenAnswer(
+        (_) async => const Right(
+          PlaceDetails(
+            summary: PlaceSummary(
+              id: 'p-1',
+              name: 'Kok-Zhailau',
+              isNature: true,
+              addressText: 'Almaty, Kok-Zhailau',
+              latitude: 43.1,
+              longitude: 77.1,
+            ),
+          ),
+        ),
+      );
+
+      final start = (await OpenEventEditorUseCase(drafts, catalogs, places)(
+        const OpenEventEditorParams(
+          ownerId: 'u-1',
+          languageCode: 'en',
+          placeId: 'p-1',
+        ),
+      )).getOrElse(() => const EventEditorStart());
+
+      expect(
+        start.placeLocation,
+        const DraftLocation(
+          address: 'Almaty, Kok-Zhailau',
+          placeId: 'p-1',
+          placeName: 'Kok-Zhailau',
+          latitude: 43.1,
+          longitude: 77.1,
+        ),
+      );
+    });
+
+    test('a place that cannot be read leaves the form empty', () async {
+      when(() => drafts.read('u-1')).thenAnswer((_) async => const Right(null));
+      when(() => catalogs.categories(languageCode: 'en')).thenAnswer(
+        (_) async => const Right([]),
+      );
+      when(() => places.getPlace('p-1')).thenAnswer(
+        (_) async => const Left(UnknownFailure(source: 'test')),
+      );
+
+      final start = (await OpenEventEditorUseCase(drafts, catalogs, places)(
+        const OpenEventEditorParams(
+          ownerId: 'u-1',
+          languageCode: 'en',
+          placeId: 'p-1',
+        ),
+      )).getOrElse(() => const EventEditorStart());
+
+      expect(start.placeLocation, isNull);
     });
 
     test('an unreadable Draft is none', () async {
@@ -77,8 +146,9 @@ void main() {
         (_) async => const Right([]),
       );
 
-      final start = (await OpenEventEditorUseCase(drafts, catalogs)(params))
-          .getOrElse(() => EventEditorStart(draft: validDraft()));
+      final start = (await OpenEventEditorUseCase(drafts, catalogs, places)(
+        params,
+      )).getOrElse(() => EventEditorStart(draft: validDraft()));
 
       expect(start.draft, isNull);
     });
