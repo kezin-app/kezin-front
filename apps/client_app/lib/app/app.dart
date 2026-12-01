@@ -11,6 +11,7 @@ import 'package:client_app/src/common/presentation/navigation/build_client_route
 import 'package:client_app/src/common/presentation/navigation/build_link_router.dart';
 import 'package:client_app/src/common/presentation/navigation/incoming_links.dart';
 import 'package:client_app/src/common/presentation/navigation/onboarding_launcher.dart';
+import 'package:client_app/src/common/presentation/navigation/pending_actions.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_intent_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_intent_wiring.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
@@ -79,6 +80,7 @@ class _AppState extends State<App> {
     openRequestWall: _openRequestWall,
     openMyRequests: _openMyRequests,
     openEvent: _openEvent,
+    openCreateEvent: _openCreateEvent,
     savePendingIntent: (intent) async {
       final result = await sl<SavePendingIntentUseCase>()(intent);
       result.fold(
@@ -180,6 +182,18 @@ class _AppState extends State<App> {
   void _openEvent(String eventId) =>
       unawaited(_appRouter.push(EventPageRoute(eventId: eventId)));
 
+  /// The event form of the signed-in user (Story 105.1, D2); the Draft on
+  /// the device belongs to that user.
+  void _openCreateEvent(CreateEventRouteContract contract) {
+    final user = _userBloc.state.user;
+    if (user == null) return;
+    unawaited(
+      _appRouter.push(
+        EventEditorRoute(ownerId: user.id, placeId: contract.placeId),
+      ),
+    );
+  }
+
   /// "Download my data" (Story 102.8).
   void _openDataExport(DataExportRouteContract contract) =>
       unawaited(_appRouter.push(const DataExportRoute()));
@@ -222,6 +236,7 @@ class _AppState extends State<App> {
   @override
   void initState() {
     super.initState();
+    registerPendingActions(_pendingActions, _routeRegistry);
     _sessionEnd.bind(_apiClientFactory);
     _accountState.bind(_apiClientFactory);
     // A link of a cold start opens once the user is known (Story 103.8).

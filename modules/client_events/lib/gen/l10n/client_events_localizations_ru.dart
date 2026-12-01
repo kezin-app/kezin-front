@@ -255,4 +255,214 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
 
   @override
   String get eventPagePlaceHoursUnknown => 'Часы работы не указаны';
+
+  @override
+  String get eventEditorTitle => 'Новая встреча';
+
+  @override
+  String get eventEditorClose => 'Закрыть';
+
+  @override
+  String get eventEditorLoadingTitle => 'Открываем форму';
+
+  @override
+  String get eventEditorChoiceTitle => 'У вас есть незаконченная встреча';
+
+  @override
+  String get eventEditorChoiceDescription =>
+      'Продолжите с того места, где остановились, или начните новую.';
+
+  @override
+  String get eventEditorContinueDraft => 'Продолжить черновик';
+
+  @override
+  String get eventEditorNewEvent => 'Новая встреча';
+
+  @override
+  String get eventEditorVisibilityLabel => 'Кто видит встречу';
+
+  @override
+  String get eventEditorVisibilityPublic => 'Публичная';
+
+  @override
+  String get eventEditorVisibilityPrivate => 'Приватная';
+
+  @override
+  String get eventEditorTitleLabel => 'Название';
+
+  @override
+  String get eventEditorDescriptionLabel => 'Описание';
+
+  @override
+  String get eventEditorCategoryLabel => 'Категория';
+
+  @override
+  String get eventEditorCategoryPlaceholder => 'Выберите категорию';
+
+  @override
+  String get eventEditorCategoriesEmpty => 'Категорий пока нет';
+
+  @override
+  String get eventEditorCategoriesFailed =>
+      'Категории не загрузились. Введённое сохранено.';
+
+  @override
+  String get eventEditorStartDate => 'Дата начала';
+
+  @override
+  String get eventEditorStartTime => 'Время начала';
+
+  @override
+  String get eventEditorEndDate => 'Дата окончания';
+
+  @override
+  String get eventEditorEndTime => 'Время окончания';
+
+  @override
+  String get eventEditorTimezone => 'Время Алматы';
+
+  @override
+  String get eventEditorPickerConfirm => 'Подтвердить';
+
+  @override
+  String get eventEditorPickerDone => 'Готово';
+
+  @override
+  String get eventEditorCapacityLabel => 'Количество человек';
+
+  @override
+  String get eventEditorCapacityHelper => 'Включая вас, не меньше 2';
+
+  @override
+  String get eventEditorJoinPolicyLabel => 'Как присоединяются';
+
+  @override
+  String get eventEditorJoinOpen => 'Свободно';
+
+  @override
+  String get eventEditorJoinApproval => 'По одобрению';
+
+  @override
+  String get eventEditorJoinAdjusted =>
+      'Публичная встреча на 2 человека требует вашего одобрения каждой заявки, поэтому выбрано «По одобрению».';
+
+  @override
+  String get eventEditorLanguagesLabel => 'Языки встречи';
+
+  @override
+  String get eventEditorLanguagesAdd => 'Добавить язык';
+
+  @override
+  String get eventEditorLanguagesPlaceholder => 'Выберите языки';
+
+  @override
+  String get eventEditorLanguageRu => 'Русский';
+
+  @override
+  String get eventEditorLanguageKk => 'Казахский';
+
+  @override
+  String get eventEditorLanguageEn => 'Английский';
+
+  @override
+  String get eventEditorLanguageOther => 'Другой';
+
+  @override
+  String get eventEditorRestrictionCheckbox => 'Добавить ограничение';
+
+  @override
+  String get eventEditorRestrictionDescription =>
+      'По возрасту или полу, всегда с причиной.';
+
+  @override
+  String get eventEditorAgeMinLabel => 'Минимальный возраст';
+
+  @override
+  String get eventEditorAgeMaxLabel => 'Максимальный возраст (необязательно)';
+
+  @override
+  String get eventEditorGenderLabel => 'Пол';
+
+  @override
+  String get eventEditorGenderPlaceholder => 'Любой';
+
+  @override
+  String get eventEditorGenderFemale => 'Женщины';
+
+  @override
+  String get eventEditorGenderMale => 'Мужчины';
+
+  @override
+  String get eventEditorJustificationLabel => 'Причина ограничения';
+
+  @override
+  String get eventEditorJustificationPlaceholder => 'Выберите причину';
+
+  @override
+  String get eventEditorJustificationComfort => 'Комфорт и доверие в группе';
+
+  @override
+  String get eventEditorJustificationAge => 'Занятие, подходящее по возрасту';
+
+  @override
+  String get eventEditorJustificationVenue => 'Требование места или закона';
+
+  @override
+  String get eventEditorSkillLabel => 'Уровень подготовки';
+
+  @override
+  String get eventEditorSkillPlaceholder => 'Не указан';
+
+  @override
+  String get eventEditorSkillAny => 'Любой уровень';
+
+  @override
+  String get eventEditorSkillBeginner => 'Начинающий';
+
+  @override
+  String get eventEditorSkillIntermediate => 'Средний';
+
+  @override
+  String get eventEditorSkillAdvanced => 'Продвинутый';
+
+  @override
+  String get eventEditorEquipmentLabel => 'Что взять с собой';
+
+  @override
+  String get eventEditorEquipmentPlaceholder => 'Например, кроссовки и вода';
+
+  @override
+  String get eventEditorErrorRequired => 'Заполните это поле';
+
+  @override
+  String get eventEditorErrorVisibility => 'Выберите: публичная или приватная';
+
+  @override
+  String eventEditorErrorLength(int min, int max) {
+    return 'От $min до $max символов';
+  }
+
+  @override
+  String get eventEditorErrorStartInPast => 'Начало должно быть в будущем';
+
+  @override
+  String get eventEditorErrorEndBeforeStart =>
+      'Окончание должно быть позже начала';
+
+  @override
+  String get eventEditorErrorCapacity => 'Не меньше 2 человек: вы и ещё один';
+
+  @override
+  String get eventEditorErrorAgeBelowAdult => 'Минимум — 18 лет';
+
+  @override
+  String get eventEditorErrorAgeRange =>
+      'Максимум не может быть меньше минимума';
+
+  @override
+  String get eventEditorErrorJustification => 'Выберите причину ограничения';
+
+  @override
+  String get eventEditorErrorRestrictionEmpty =>
+      'Укажите возраст или пол либо уберите ограничение';
 }

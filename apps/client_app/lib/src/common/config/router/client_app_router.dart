@@ -32,6 +32,7 @@ class ClientAppRouter extends RootStackRouter {
     // Over the whole app, pushed by the `EventRouteContract` opener (Story
     // 103.2, D5): guests and users open the same event page.
     ...clientEventsPublicRoutes,
+    ...clientEventsOrganizerRoutes,
     AutoRoute(page: ProfileWallRoute.page, path: '/profile-wall'),
     AutoRoute(page: RequestWallRoute.page, path: '/request-wall'),
     AutoRoute(

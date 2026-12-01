@@ -181,9 +181,19 @@
   "otherProfileWallBenefitJoin": "Joining meetups and the waitlist",
   "otherProfileWallBenefitChats": "Meetup chats and reminders",
   "requestWallTitle": "Register to open your request",
-  "@requestWallTitle": {"description": "Title of the registration wall a guest meets when a link opens a request (BRQ-02 S8, A18)."},
+  "@requestWallTitle": {
+    "description": "Title of the registration wall a guest meets when a link opens a request (BRQ-02 S8, A18)."
+  },
   "requestWallDescription": "Your requests are visible only to you after you sign in. Registration takes a couple of minutes.",
-  "@requestWallDescription": {"description": "Description of the registration wall for a request."},
+  "@requestWallDescription": {
+    "description": "Description of the registration wall for a request."
+  },
   "requestActionDownload": "Download",
-  "@requestActionDownload": {"description": "Button of a ready data export in My requests (BRQ-02 S8 step 4)."}
+  "@requestActionDownload": {
+    "description": "Button of a ready data export in My requests (BRQ-02 S8 step 4)."
+  },
+  "pendingActionCreateEvent": "creating an event",
+  "@pendingActionCreateEvent": {
+    "description": "Name of the create-event pending action in the sentence \"Continue with <action>?\" (BRQ-01 A27)."
+  }
 }

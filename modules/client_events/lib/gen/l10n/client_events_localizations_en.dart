@@ -249,4 +249,217 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get eventPagePlaceHoursUnknown => 'Hours not specified';
+
+  @override
+  String get eventEditorTitle => 'New event';
+
+  @override
+  String get eventEditorClose => 'Close';
+
+  @override
+  String get eventEditorLoadingTitle => 'Opening the form';
+
+  @override
+  String get eventEditorChoiceTitle => 'You have an unfinished event';
+
+  @override
+  String get eventEditorChoiceDescription =>
+      'Continue where you stopped or start a new one.';
+
+  @override
+  String get eventEditorContinueDraft => 'Continue draft';
+
+  @override
+  String get eventEditorNewEvent => 'New event';
+
+  @override
+  String get eventEditorVisibilityLabel => 'Who can see the event';
+
+  @override
+  String get eventEditorVisibilityPublic => 'Public';
+
+  @override
+  String get eventEditorVisibilityPrivate => 'Private';
+
+  @override
+  String get eventEditorTitleLabel => 'Title';
+
+  @override
+  String get eventEditorDescriptionLabel => 'Description';
+
+  @override
+  String get eventEditorCategoryLabel => 'Category';
+
+  @override
+  String get eventEditorCategoryPlaceholder => 'Choose a category';
+
+  @override
+  String get eventEditorCategoriesEmpty => 'No categories yet';
+
+  @override
+  String get eventEditorCategoriesFailed =>
+      'Categories did not load. Your input is kept.';
+
+  @override
+  String get eventEditorStartDate => 'Start date';
+
+  @override
+  String get eventEditorStartTime => 'Start time';
+
+  @override
+  String get eventEditorEndDate => 'End date';
+
+  @override
+  String get eventEditorEndTime => 'End time';
+
+  @override
+  String get eventEditorTimezone => 'Almaty time';
+
+  @override
+  String get eventEditorPickerConfirm => 'Confirm';
+
+  @override
+  String get eventEditorPickerDone => 'Done';
+
+  @override
+  String get eventEditorCapacityLabel => 'Number of people';
+
+  @override
+  String get eventEditorCapacityHelper => 'Including you, at least 2';
+
+  @override
+  String get eventEditorJoinPolicyLabel => 'How people join';
+
+  @override
+  String get eventEditorJoinOpen => 'Open';
+
+  @override
+  String get eventEditorJoinApproval => 'By approval';
+
+  @override
+  String get eventEditorJoinAdjusted =>
+      'A public event for 2 people needs your approval for each request, so it was switched to By approval.';
+
+  @override
+  String get eventEditorLanguagesLabel => 'Event languages';
+
+  @override
+  String get eventEditorLanguagesAdd => 'Add language';
+
+  @override
+  String get eventEditorLanguagesPlaceholder => 'Choose languages';
+
+  @override
+  String get eventEditorLanguageRu => 'Russian';
+
+  @override
+  String get eventEditorLanguageKk => 'Kazakh';
+
+  @override
+  String get eventEditorLanguageEn => 'English';
+
+  @override
+  String get eventEditorLanguageOther => 'Other';
+
+  @override
+  String get eventEditorRestrictionCheckbox => 'Add a restriction';
+
+  @override
+  String get eventEditorRestrictionDescription =>
+      'By age or gender, always with a reason.';
+
+  @override
+  String get eventEditorAgeMinLabel => 'Minimum age';
+
+  @override
+  String get eventEditorAgeMaxLabel => 'Maximum age (optional)';
+
+  @override
+  String get eventEditorGenderLabel => 'Gender';
+
+  @override
+  String get eventEditorGenderPlaceholder => 'Any';
+
+  @override
+  String get eventEditorGenderFemale => 'Women';
+
+  @override
+  String get eventEditorGenderMale => 'Men';
+
+  @override
+  String get eventEditorJustificationLabel => 'Reason for the restriction';
+
+  @override
+  String get eventEditorJustificationPlaceholder => 'Choose a reason';
+
+  @override
+  String get eventEditorJustificationComfort =>
+      'Comfort and trust in the group';
+
+  @override
+  String get eventEditorJustificationAge => 'Age-appropriate activity';
+
+  @override
+  String get eventEditorJustificationVenue => 'Venue or legal requirement';
+
+  @override
+  String get eventEditorSkillLabel => 'Skill level';
+
+  @override
+  String get eventEditorSkillPlaceholder => 'Not specified';
+
+  @override
+  String get eventEditorSkillAny => 'Any level';
+
+  @override
+  String get eventEditorSkillBeginner => 'Beginner';
+
+  @override
+  String get eventEditorSkillIntermediate => 'Intermediate';
+
+  @override
+  String get eventEditorSkillAdvanced => 'Advanced';
+
+  @override
+  String get eventEditorEquipmentLabel => 'Equipment';
+
+  @override
+  String get eventEditorEquipmentPlaceholder =>
+      'For example, sneakers and water';
+
+  @override
+  String get eventEditorErrorRequired => 'Fill in this field';
+
+  @override
+  String get eventEditorErrorVisibility => 'Choose Public or Private';
+
+  @override
+  String eventEditorErrorLength(int min, int max) {
+    return 'Use $min to $max characters';
+  }
+
+  @override
+  String get eventEditorErrorStartInPast => 'The start must be in the future';
+
+  @override
+  String get eventEditorErrorEndBeforeStart =>
+      'The end must be after the start';
+
+  @override
+  String get eventEditorErrorCapacity => 'At least 2 people: you and one more';
+
+  @override
+  String get eventEditorErrorAgeBelowAdult => 'The minimum is 18';
+
+  @override
+  String get eventEditorErrorAgeRange =>
+      'The maximum must not be below the minimum';
+
+  @override
+  String get eventEditorErrorJustification =>
+      'Choose a reason for the restriction';
+
+  @override
+  String get eventEditorErrorRestrictionEmpty =>
+      'Set an age or a gender, or remove the restriction';
 }

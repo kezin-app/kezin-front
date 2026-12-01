@@ -547,6 +547,12 @@ abstract class ClientAppLocalizations {
   /// In en, this message translates to:
   /// **'Download'**
   String get requestActionDownload;
+
+  /// Name of the create-event pending action in the sentence "Continue with <action>?" (BRQ-01 A27).
+  ///
+  /// In en, this message translates to:
+  /// **'creating an event'**
+  String get pendingActionCreateEvent;
 }
 
 class _ClientAppLocalizationsDelegate

@@ -11,6 +11,68 @@
 part of 'client_events_router.dart';
 
 /// generated route for
+/// [EventEditorScreen]
+class EventEditorRoute extends PageRouteInfo<EventEditorRouteArgs> {
+  EventEditorRoute({
+    required String ownerId,
+    String? placeId,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         EventEditorRoute.name,
+         args: EventEditorRouteArgs(
+           ownerId: ownerId,
+           placeId: placeId,
+           key: key,
+         ),
+         initialChildren: children,
+       );
+
+  static const String name = 'EventEditorRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<EventEditorRouteArgs>();
+      return WrappedRoute(
+        child: EventEditorScreen(
+          ownerId: args.ownerId,
+          placeId: args.placeId,
+          key: args.key,
+        ),
+      );
+    },
+  );
+}
+
+class EventEditorRouteArgs {
+  const EventEditorRouteArgs({required this.ownerId, this.placeId, this.key});
+
+  final String ownerId;
+
+  final String? placeId;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'EventEditorRouteArgs{ownerId: $ownerId, placeId: $placeId, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! EventEditorRouteArgs) return false;
+    return ownerId == other.ownerId &&
+        placeId == other.placeId &&
+        key == other.key;
+  }
+
+  @override
+  int get hashCode => ownerId.hashCode ^ placeId.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [EventPageScreen]
 class EventPageRoute extends PageRouteInfo<EventPageRouteArgs> {
   EventPageRoute({
