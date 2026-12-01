@@ -662,4 +662,113 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
 
   @override
   String get eventEditorErrorPhotoAlt => 'Опишите это фото';
+
+  @override
+  String get eventActionJoin => 'Присоединиться';
+
+  @override
+  String get eventActionJoinWaitlist => 'В лист ожидания';
+
+  @override
+  String get eventActionFullHint =>
+      'Свободных мест нет. Можно встать в лист ожидания.';
+
+  @override
+  String get eventActionGoing => 'Вы идёте';
+
+  @override
+  String get eventActionRequested => 'Запрос отправлен';
+
+  @override
+  String get eventActionWaitlisted => 'Вы в листе ожидания';
+
+  @override
+  String eventActionWaitlistedPosition(int position) {
+    return 'Вы в листе ожидания, позиция $position';
+  }
+
+  @override
+  String get eventActionRestricted =>
+      'Это событие недоступно для вашего профиля.';
+
+  @override
+  String eventActionRestrictedWith(String restriction) {
+    return 'Это событие недоступно для вашего профиля: $restriction';
+  }
+
+  @override
+  String eventActionRestrictionNotice(String reason) {
+    return 'Для участия в этом событии нужно одобрение Организатора. $reason';
+  }
+
+  @override
+  String get eventActionAppeal => 'Обжаловать';
+
+  @override
+  String get eventActionGenderTitle => 'Какой пол указать?';
+
+  @override
+  String get eventActionGenderDescription =>
+      'Это событие для одного пола. Ваш ответ остаётся приватным и никому не показывается.';
+
+  @override
+  String get eventActionGenderFemale => 'Женский';
+
+  @override
+  String get eventActionGenderMale => 'Мужской';
+
+  @override
+  String get eventActionGenderNotNow => 'Не сейчас';
+
+  @override
+  String get eventActionRetry => 'Повторить';
+
+  @override
+  String get eventActionErrorFull =>
+      'Места только что закончились. Можно встать в лист ожидания.';
+
+  @override
+  String get eventActionErrorRestriction =>
+      'Вы не подходите под ограничение этого события.';
+
+  @override
+  String get eventActionErrorNotJoinable =>
+      'Сейчас присоединиться к событию нельзя.';
+
+  @override
+  String get eventActionErrorOrganizer => 'Вы организуете это событие.';
+
+  @override
+  String get eventActionErrorJoinRight =>
+      'Это частное событие. Нужно приглашение или его ссылка.';
+
+  @override
+  String get eventActionErrorGate =>
+      'Завершите шаги с телефоном и соглашением, чтобы присоединиться.';
+
+  @override
+  String get eventActionErrorStateChanged =>
+      'Ваш статус изменился. Страница обновлена.';
+
+  @override
+  String get eventActionErrorUnavailable => 'Это событие недоступно.';
+
+  @override
+  String get eventActionErrorGeneric =>
+      'Что-то пошло не так. Попробуйте ещё раз.';
+
+  @override
+  String get eventActionErrorOffline => 'Нет соединения. Ничего не отправлено.';
+
+  @override
+  String get pendingJoinLabel => 'присоединением к событию';
+
+  @override
+  String get pendingJoinFullTitle => 'Мест больше нет. Встать в лист ожидания?';
+
+  @override
+  String get pendingJoinFullConfirm => 'В лист ожидания';
+
+  @override
+  String get pendingJoinFullCancel => 'Не сейчас';
 }

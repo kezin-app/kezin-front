@@ -658,4 +658,109 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get eventEditorErrorPhotoAlt => 'Describe this photo';
+
+  @override
+  String get eventActionJoin => 'Join';
+
+  @override
+  String get eventActionJoinWaitlist => 'Join waitlist';
+
+  @override
+  String get eventActionFullHint => 'No seats left. You can join the waitlist.';
+
+  @override
+  String get eventActionGoing => 'You are going';
+
+  @override
+  String get eventActionRequested => 'Request sent';
+
+  @override
+  String get eventActionWaitlisted => 'You are on the waitlist';
+
+  @override
+  String eventActionWaitlistedPosition(int position) {
+    return 'You are on the waitlist, position $position';
+  }
+
+  @override
+  String get eventActionRestricted => 'This event is not open to your profile.';
+
+  @override
+  String eventActionRestrictedWith(String restriction) {
+    return 'This event is not open to your profile: $restriction';
+  }
+
+  @override
+  String eventActionRestrictionNotice(String reason) {
+    return 'Joining this event needs the Organizer\'s approval. $reason';
+  }
+
+  @override
+  String get eventActionAppeal => 'Appeal';
+
+  @override
+  String get eventActionGenderTitle => 'Which gender should we note?';
+
+  @override
+  String get eventActionGenderDescription =>
+      'This event is for one gender. Your answer stays private and is never shown to anyone.';
+
+  @override
+  String get eventActionGenderFemale => 'Female';
+
+  @override
+  String get eventActionGenderMale => 'Male';
+
+  @override
+  String get eventActionGenderNotNow => 'Not now';
+
+  @override
+  String get eventActionRetry => 'Retry';
+
+  @override
+  String get eventActionErrorFull =>
+      'The event just filled up. You can join the waitlist.';
+
+  @override
+  String get eventActionErrorRestriction =>
+      'You do not meet the restriction of this event.';
+
+  @override
+  String get eventActionErrorNotJoinable => 'You cannot join this event now.';
+
+  @override
+  String get eventActionErrorOrganizer => 'You organize this event.';
+
+  @override
+  String get eventActionErrorJoinRight =>
+      'This is a private event. You need an invitation or its link.';
+
+  @override
+  String get eventActionErrorGate =>
+      'Finish the phone and agreement steps to join.';
+
+  @override
+  String get eventActionErrorStateChanged =>
+      'Your status changed. The page is updated.';
+
+  @override
+  String get eventActionErrorUnavailable => 'This event is not available.';
+
+  @override
+  String get eventActionErrorGeneric => 'Something went wrong. Try again.';
+
+  @override
+  String get eventActionErrorOffline => 'No connection. Nothing was sent.';
+
+  @override
+  String get pendingJoinLabel => 'joining this event';
+
+  @override
+  String get pendingJoinFullTitle => 'The event is full. Join the waitlist?';
+
+  @override
+  String get pendingJoinFullConfirm => 'Join waitlist';
+
+  @override
+  String get pendingJoinFullCancel => 'Not now';
 }

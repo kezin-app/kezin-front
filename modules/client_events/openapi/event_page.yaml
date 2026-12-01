@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: Kezin API
   version: 0.1.0
-  description: 'Slice of the Kezin contract (contracts/openapi.yaml) for Story 103.2: events_get_event.
+  description: 'Slice of the Kezin contract (contracts/openapi.yaml) for Story 103.2 (extended by Story 104.2 with the viewer state): events_get_event.
     The contract answers one of five audience views (guest, public, member, restricted, organizer);
     the slice is one flat object with the fields the views share, so the page reads any of them. Only
     event_id, audience, state and title are required; unknown keys and unknown enum values are tolerated
@@ -108,6 +108,29 @@ components:
           oneOf:
           - $ref: '#/components/schemas/EventCancellation'
           - type: 'null'
+        viewer:
+          oneOf:
+          - $ref: '#/components/schemas/EventViewerState'
+          - type: 'null'
+    EventViewerState:
+      type: object
+      additionalProperties: true
+      description: The signed-in viewer's own state (Story 104.2). Absent for a guest. join_availability is
+        one of join, request, join_waitlist, restriction_not_met, member, unavailable; a plain string so an
+        unknown value never fails the decoding.
+      properties:
+        is_saved:
+          type: boolean
+        participation_status:
+          type:
+          - string
+          - 'null'
+        waitlist_position:
+          type:
+          - integer
+          - 'null'
+        join_availability:
+          type: string
     CatalogItem:
       type: object
       additionalProperties: true

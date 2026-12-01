@@ -4,3 +4,4 @@ export 'gen/l10n/client_events_localizations.dart';
 export 'src/common/config/di/client_events_di.dart';
 export 'src/common/config/di/client_events_di.module.dart';
 export 'src/common/config/router/client_events_router.dart';
+export 'src/features/event_page/presentation/navigation/join_event_pending_action.dart';
