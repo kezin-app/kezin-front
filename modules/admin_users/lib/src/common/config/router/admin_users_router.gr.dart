@@ -11,67 +11,90 @@
 part of 'admin_users_router.dart';
 
 /// generated route for
-/// [UserScreen]
-class UserRoute extends PageRouteInfo<UserRouteArgs> {
-  UserRoute({required String userId, Key? key, List<PageRouteInfo>? children})
-    : super(
-        UserRoute.name,
-        args: UserRouteArgs(userId: userId, key: key),
-        rawPathParams: {'userId': userId},
-        initialChildren: children,
-      );
+/// [AdminUserProfileScreen]
+class AdminUserProfileRoute extends PageRouteInfo<AdminUserProfileRouteArgs> {
+  AdminUserProfileRoute({
+    required String userId,
+    String? caseId,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         AdminUserProfileRoute.name,
+         args: AdminUserProfileRouteArgs(
+           userId: userId,
+           caseId: caseId,
+           key: key,
+         ),
+         rawPathParams: {'userId': userId},
+         rawQueryParams: {'caseId': caseId},
+         initialChildren: children,
+       );
 
-  static const String name = 'UserRoute';
+  static const String name = 'AdminUserProfileRoute';
 
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
-      final args = data.argsAs<UserRouteArgs>(
-        orElse: () => UserRouteArgs(userId: pathParams.getString('userId')),
+      final queryParams = data.queryParams;
+      final args = data.argsAs<AdminUserProfileRouteArgs>(
+        orElse: () => AdminUserProfileRouteArgs(
+          userId: pathParams.getString('userId'),
+          caseId: queryParams.optString('caseId'),
+        ),
       );
       return WrappedRoute(
-        child: UserScreen(userId: args.userId, key: args.key),
+        child: AdminUserProfileScreen(
+          userId: args.userId,
+          caseId: args.caseId,
+          key: args.key,
+        ),
       );
     },
   );
 }
 
-class UserRouteArgs {
-  const UserRouteArgs({required this.userId, this.key});
+class AdminUserProfileRouteArgs {
+  const AdminUserProfileRouteArgs({
+    required this.userId,
+    this.caseId,
+    this.key,
+  });
 
   final String userId;
+
+  final String? caseId;
 
   final Key? key;
 
   @override
   String toString() {
-    return 'UserRouteArgs{userId: $userId, key: $key}';
+    return 'AdminUserProfileRouteArgs{userId: $userId, caseId: $caseId, key: $key}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
-    if (other is! UserRouteArgs) return false;
-    return userId == other.userId && key == other.key;
+    if (other is! AdminUserProfileRouteArgs) return false;
+    return userId == other.userId && caseId == other.caseId && key == other.key;
   }
 
   @override
-  int get hashCode => userId.hashCode ^ key.hashCode;
+  int get hashCode => userId.hashCode ^ caseId.hashCode ^ key.hashCode;
 }
 
 /// generated route for
-/// [UsersScreen]
-class UsersRoute extends PageRouteInfo<void> {
-  const UsersRoute({List<PageRouteInfo>? children})
-    : super(UsersRoute.name, initialChildren: children);
+/// [AdminUserSearchScreen]
+class AdminUserSearchRoute extends PageRouteInfo<void> {
+  const AdminUserSearchRoute({List<PageRouteInfo>? children})
+    : super(AdminUserSearchRoute.name, initialChildren: children);
 
-  static const String name = 'UsersRoute';
+  static const String name = 'AdminUserSearchRoute';
 
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      return WrappedRoute(child: const UsersScreen());
+      return WrappedRoute(child: const AdminUserSearchScreen());
     },
   );
 }

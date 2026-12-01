@@ -14,11 +14,13 @@ groups:
     - admin_api
 
   features:
+    - admin_analytics
     - admin_auth
     - admin_moderation
     - admin_compliance
     - admin_users
     - client_auth
+    - client_events
     - client_feed
     - client_preferences
     - client_profile
@@ -65,6 +67,15 @@ modules:
         - shared
         - admin_api
 
+  admin_analytics:
+    path: modules/admin_analytics
+    allow:
+      groups:
+        - core
+        - ui
+        - shared
+        - admin_api
+
   admin_moderation:
     path: modules/admin_moderation
     allow:
@@ -85,6 +96,14 @@ modules:
 
   client_auth:
     path: modules/client_auth
+    allow:
+      groups:
+        - core
+        - ui
+        - shared
+
+  client_events:
+    path: modules/client_events
     allow:
       groups:
         - core

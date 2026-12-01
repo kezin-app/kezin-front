@@ -289,6 +289,22 @@ void main() {
     expect(opened, [const AdminAgeReviewsRouteContract()]);
   });
 
+  testWidgets('"Stop words" opens the registered list when there is one', (
+    tester,
+  ) async {
+    answer(Right(queuePage([queueItem('1')])));
+    await pump(tester);
+    expect(find.text('Stop words'), findsNothing);
+
+    final opened = <AdminRouteContract>[];
+    registry.register<AdminStopWordsRouteContract>(opened.add);
+    await pump(tester);
+    await tester.tap(find.text('Stop words'));
+    await tester.pump();
+
+    expect(opened, [const AdminStopWordsRouteContract()]);
+  });
+
   testWidgets('a row opens by keyboard; without a screen it says so', (
     tester,
   ) async {

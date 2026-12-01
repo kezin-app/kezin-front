@@ -4525,6 +4525,432 @@ abstract class AdminModerationLocalizations {
   /// In en, this message translates to:
   /// **'Alerts'**
   String get queueStaffAlerts;
+
+  /// No description provided for @queueStopWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop words'**
+  String get queueStopWords;
+
+  /// No description provided for @stopWordsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop words'**
+  String get stopWordsTitle;
+
+  /// No description provided for @stopWordsTableLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop words: terms that screen events before publication'**
+  String get stopWordsTableLabel;
+
+  /// No description provided for @stopWordsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms in Kazakh, Russian and English that screen events before publication. A clear match refuses publication citing rule P19; an ambiguous match sends the event to review.'**
+  String get stopWordsDescription;
+
+  /// No description provided for @stopWordsFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get stopWordsFilterAll;
+
+  /// No description provided for @stopWordsAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a term'**
+  String get stopWordsAdd;
+
+  /// No description provided for @stopWordsColumnTerm.
+  ///
+  /// In en, this message translates to:
+  /// **'Term'**
+  String get stopWordsColumnTerm;
+
+  /// No description provided for @stopWordsColumnLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get stopWordsColumnLanguage;
+
+  /// No description provided for @stopWordsColumnSeverity.
+  ///
+  /// In en, this message translates to:
+  /// **'Severity'**
+  String get stopWordsColumnSeverity;
+
+  /// No description provided for @stopWordsColumnAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get stopWordsColumnAdded;
+
+  /// No description provided for @stopWordsColumnUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated'**
+  String get stopWordsColumnUpdated;
+
+  /// No description provided for @stopWordsColumnActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get stopWordsColumnActions;
+
+  /// No description provided for @stopWordsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No stop words'**
+  String get stopWordsEmptyTitle;
+
+  /// No description provided for @stopWordsEmptyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'No term matches these filters.'**
+  String get stopWordsEmptyDescription;
+
+  /// No description provided for @stopWordsErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop words did not load'**
+  String get stopWordsErrorTitle;
+
+  /// No description provided for @stopWordsErrorDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again in a moment.'**
+  String get stopWordsErrorDescription;
+
+  /// No description provided for @stopWordLanguageKk.
+  ///
+  /// In en, this message translates to:
+  /// **'Kazakh'**
+  String get stopWordLanguageKk;
+
+  /// No description provided for @stopWordLanguageRu.
+  ///
+  /// In en, this message translates to:
+  /// **'Russian'**
+  String get stopWordLanguageRu;
+
+  /// No description provided for @stopWordLanguageEn.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get stopWordLanguageEn;
+
+  /// No description provided for @stopWordSeverityClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get stopWordSeverityClear;
+
+  /// No description provided for @stopWordSeverityAmbiguous.
+  ///
+  /// In en, this message translates to:
+  /// **'Ambiguous'**
+  String get stopWordSeverityAmbiguous;
+
+  /// No description provided for @stopWordSeverityClearHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A match refuses publication citing rule P19.'**
+  String get stopWordSeverityClearHint;
+
+  /// No description provided for @stopWordSeverityAmbiguousHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A match sends the event to review.'**
+  String get stopWordSeverityAmbiguousHint;
+
+  /// No description provided for @stopWordDateBy.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, {name}'**
+  String stopWordDateBy(String date, String name);
+
+  /// No description provided for @stopWordTermLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Term'**
+  String get stopWordTermLabel;
+
+  /// No description provided for @stopWordTermHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'1 to 100 characters.'**
+  String get stopWordTermHelper;
+
+  /// No description provided for @stopWordTermError.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a term of 1 to 100 characters.'**
+  String get stopWordTermError;
+
+  /// No description provided for @stopWordLanguageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get stopWordLanguageLabel;
+
+  /// No description provided for @stopWordSeverityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Severity'**
+  String get stopWordSeverityLabel;
+
+  /// No description provided for @stopWordAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a stop word'**
+  String get stopWordAddTitle;
+
+  /// No description provided for @stopWordAddDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A clear match refuses publication citing rule P19. An ambiguous match sends the event to review. The change is saved with your name.'**
+  String get stopWordAddDescription;
+
+  /// No description provided for @stopWordAddSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get stopWordAddSubmit;
+
+  /// No description provided for @stopWordAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop word added.'**
+  String get stopWordAdded;
+
+  /// No description provided for @stopWordEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get stopWordEdit;
+
+  /// No description provided for @stopWordEditSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the term {term}'**
+  String stopWordEditSemantics(String term);
+
+  /// No description provided for @stopWordEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit a stop word'**
+  String get stopWordEditTitle;
+
+  /// No description provided for @stopWordEditDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the term or its severity, for example when a legitimate text matched. The language stays the same. The change is saved with your name.'**
+  String get stopWordEditDescription;
+
+  /// No description provided for @stopWordEditSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get stopWordEditSubmit;
+
+  /// No description provided for @stopWordEditUnchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the term or the severity first.'**
+  String get stopWordEditUnchanged;
+
+  /// No description provided for @stopWordSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop word saved.'**
+  String get stopWordSaved;
+
+  /// No description provided for @stopWordReasonOptionalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (optional)'**
+  String get stopWordReasonOptionalLabel;
+
+  /// No description provided for @stopWordReasonOptionalHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Why you change it. 5 to 1000 characters.'**
+  String get stopWordReasonOptionalHelper;
+
+  /// No description provided for @stopWordReasonOptionalError.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a reason of 5 to 1000 characters or leave it empty.'**
+  String get stopWordReasonOptionalError;
+
+  /// No description provided for @stopWordRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get stopWordRemove;
+
+  /// No description provided for @stopWordRemoveSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the term {term}'**
+  String stopWordRemoveSemantics(String term);
+
+  /// No description provided for @stopWordRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from screening'**
+  String get stopWordRemoveTitle;
+
+  /// No description provided for @stopWordRemoveDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Screening stops using the term \"{term}\". The removal is saved with your reason and cannot be edited or deleted.'**
+  String stopWordRemoveDescription(String term);
+
+  /// No description provided for @stopWordRemoveSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get stopWordRemoveSubmit;
+
+  /// No description provided for @stopWordReasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get stopWordReasonLabel;
+
+  /// No description provided for @stopWordReasonHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Why you remove it. 5 to 1000 characters.'**
+  String get stopWordReasonHelper;
+
+  /// No description provided for @stopWordReasonError.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a reason of 5 to 1000 characters.'**
+  String get stopWordReasonError;
+
+  /// No description provided for @stopWordRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Term removed.'**
+  String get stopWordRemoved;
+
+  /// No description provided for @stopWordErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The change was not saved'**
+  String get stopWordErrorTitle;
+
+  /// No description provided for @stopWordError.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again in a moment.'**
+  String get stopWordError;
+
+  /// No description provided for @stopWordErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role cannot change the stop words.'**
+  String get stopWordErrorForbidden;
+
+  /// No description provided for @stopWordErrorDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'This term is already on the list for this language.'**
+  String get stopWordErrorDuplicate;
+
+  /// No description provided for @stopWordErrorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This term was not found. The list is reloaded.'**
+  String get stopWordErrorNotFound;
+
+  /// No description provided for @stopWordErrorArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'This term was already removed. The list is reloaded.'**
+  String get stopWordErrorArchived;
+
+  /// No description provided for @webPushPromptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get deadline alerts in your browser'**
+  String get webPushPromptTitle;
+
+  /// No description provided for @webPushPromptDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'When a case reaches 80 % of its legal deadline, Kezin sends you an e-mail and a browser notification, even when this tab is not in front of you. Your browser will ask for permission next.'**
+  String get webPushPromptDescription;
+
+  /// No description provided for @webPushAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications'**
+  String get webPushAllow;
+
+  /// No description provided for @webPushNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get webPushNotNow;
+
+  /// No description provided for @webPushOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Browser notifications are off'**
+  String get webPushOffTitle;
+
+  /// No description provided for @webPushOffUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This browser cannot show push notifications. The alerts below and the badge in the sidebar still work, and the 80 % alert is also sent by e-mail.'**
+  String get webPushOffUnsupported;
+
+  /// No description provided for @webPushOffDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are blocked for this site. To turn them on, open the site settings of your browser (the icon next to the address), allow notifications for this site and reload the page.'**
+  String get webPushOffDenied;
+
+  /// No description provided for @webPushOffDismissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn them on to get an alert when a case reaches 80 % of its deadline while this tab is in the background.'**
+  String get webPushOffDismissed;
+
+  /// No description provided for @webPushOffFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are allowed, but this browser could not be registered for them. The alerts below and the badge still work.'**
+  String get webPushOffFailed;
+
+  /// No description provided for @webPushTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get webPushTryAgain;
+
+  /// No description provided for @userActionLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening a case on this user'**
+  String get userActionLoading;
+
+  /// No description provided for @userActionCaseDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Opened by staff from the user profile to apply a moderation action.'**
+  String get userActionCaseDescription;
+
+  /// No description provided for @userActionBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get userActionBack;
 }
 
 class _AdminModerationLocalizationsDelegate

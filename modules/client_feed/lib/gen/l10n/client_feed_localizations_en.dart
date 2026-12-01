@@ -44,4 +44,53 @@ class ClientFeedLocalizationsEn extends ClientFeedLocalizations {
 
   @override
   String get onboardingLoadingDescription => 'Just a moment.';
+
+  @override
+  String get nearYouExplanationTitle => 'Show events near you?';
+
+  @override
+  String get nearYouExplanationBody =>
+      'Kezin uses your approximate location only to put events closest to you first. It stays on your phone and is not stored.';
+
+  @override
+  String get nearYouExplanationAllow => 'Allow';
+
+  @override
+  String get nearYouExplanationNotNow => 'Not now';
+
+  @override
+  String get districtPickerTitle => 'Choose a district';
+
+  @override
+  String get districtPickerDescription =>
+      'Events in this district come first in your feed.';
+
+  @override
+  String get districtPickerLoading => 'Loading districts';
+
+  @override
+  String get districtPickerRetry => 'Try again';
+
+  @override
+  String get districtPickerOfflineTitle => 'No connection';
+
+  @override
+  String get districtPickerErrorTitle => 'Could not load districts';
+
+  @override
+  String get districtPickerEmptyTitle => 'No districts yet';
+
+  @override
+  String get districtPickerEmptyDescription =>
+      'The feed shows events of the whole city.';
+
+  @override
+  String get nearYouSettingsTitle => 'Location is off for Kezin';
+
+  @override
+  String get nearYouSettingsMessage =>
+      'Your chosen district is used. To use your location, turn it on in the settings.';
+
+  @override
+  String get nearYouSettingsOpen => 'Open settings';
 }

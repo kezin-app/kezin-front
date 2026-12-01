@@ -2579,4 +2579,242 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
 
   @override
   String get queueStaffAlerts => 'Оповещения';
+
+  @override
+  String get queueStopWords => 'Стоп-слова';
+
+  @override
+  String get stopWordsTitle => 'Стоп-слова';
+
+  @override
+  String get stopWordsTableLabel =>
+      'Стоп-слова: термины, по которым события отбираются до публикации';
+
+  @override
+  String get stopWordsDescription =>
+      'Термины на казахском, русском и английском, по которым события отбираются до публикации. Явное совпадение отклоняет публикацию со ссылкой на правило P19, неоднозначное отправляет событие на рассмотрение.';
+
+  @override
+  String get stopWordsFilterAll => 'Все';
+
+  @override
+  String get stopWordsAdd => 'Добавить термин';
+
+  @override
+  String get stopWordsColumnTerm => 'Термин';
+
+  @override
+  String get stopWordsColumnLanguage => 'Язык';
+
+  @override
+  String get stopWordsColumnSeverity => 'Строгость';
+
+  @override
+  String get stopWordsColumnAdded => 'Добавлено';
+
+  @override
+  String get stopWordsColumnUpdated => 'Изменено';
+
+  @override
+  String get stopWordsColumnActions => 'Действия';
+
+  @override
+  String get stopWordsEmptyTitle => 'Стоп-слов нет';
+
+  @override
+  String get stopWordsEmptyDescription => 'Нет терминов по этим фильтрам.';
+
+  @override
+  String get stopWordsErrorTitle => 'Стоп-слова не загрузились';
+
+  @override
+  String get stopWordsErrorDescription => 'Попробуйте ещё раз чуть позже.';
+
+  @override
+  String get stopWordLanguageKk => 'Казахский';
+
+  @override
+  String get stopWordLanguageRu => 'Русский';
+
+  @override
+  String get stopWordLanguageEn => 'Английский';
+
+  @override
+  String get stopWordSeverityClear => 'Явное';
+
+  @override
+  String get stopWordSeverityAmbiguous => 'Неоднозначное';
+
+  @override
+  String get stopWordSeverityClearHint =>
+      'Совпадение отклоняет публикацию со ссылкой на правило P19.';
+
+  @override
+  String get stopWordSeverityAmbiguousHint =>
+      'Совпадение отправляет событие на рассмотрение.';
+
+  @override
+  String stopWordDateBy(String date, String name) {
+    return '$date, $name';
+  }
+
+  @override
+  String get stopWordTermLabel => 'Термин';
+
+  @override
+  String get stopWordTermHelper => 'От 1 до 100 символов.';
+
+  @override
+  String get stopWordTermError => 'Напишите термин от 1 до 100 символов.';
+
+  @override
+  String get stopWordLanguageLabel => 'Язык';
+
+  @override
+  String get stopWordSeverityLabel => 'Строгость';
+
+  @override
+  String get stopWordAddTitle => 'Добавить стоп-слово';
+
+  @override
+  String get stopWordAddDescription =>
+      'Явное совпадение отклоняет публикацию со ссылкой на правило P19. Неоднозначное отправляет событие на рассмотрение. Изменение сохраняется с вашим именем.';
+
+  @override
+  String get stopWordAddSubmit => 'Добавить';
+
+  @override
+  String get stopWordAdded => 'Стоп-слово добавлено.';
+
+  @override
+  String get stopWordEdit => 'Изменить';
+
+  @override
+  String stopWordEditSemantics(String term) {
+    return 'Изменить термин $term';
+  }
+
+  @override
+  String get stopWordEditTitle => 'Изменить стоп-слово';
+
+  @override
+  String get stopWordEditDescription =>
+      'Измените термин или его строгость, например если сработало на допустимый текст. Язык остаётся прежним. Изменение сохраняется с вашим именем.';
+
+  @override
+  String get stopWordEditSubmit => 'Сохранить';
+
+  @override
+  String get stopWordEditUnchanged => 'Сначала измените термин или строгость.';
+
+  @override
+  String get stopWordSaved => 'Стоп-слово сохранено.';
+
+  @override
+  String get stopWordReasonOptionalLabel => 'Причина (необязательно)';
+
+  @override
+  String get stopWordReasonOptionalHelper =>
+      'Почему вы это меняете. От 5 до 1000 символов.';
+
+  @override
+  String get stopWordReasonOptionalError =>
+      'Напишите причину от 5 до 1000 символов или оставьте поле пустым.';
+
+  @override
+  String get stopWordRemove => 'Удалить';
+
+  @override
+  String stopWordRemoveSemantics(String term) {
+    return 'Удалить термин $term';
+  }
+
+  @override
+  String get stopWordRemoveTitle => 'Убрать из отбора';
+
+  @override
+  String stopWordRemoveDescription(String term) {
+    return 'Термин «$term» перестанет использоваться при отборе. Удаление сохраняется с вашей причиной, его нельзя изменить или стереть.';
+  }
+
+  @override
+  String get stopWordRemoveSubmit => 'Удалить';
+
+  @override
+  String get stopWordReasonLabel => 'Причина';
+
+  @override
+  String get stopWordReasonHelper =>
+      'Почему вы удаляете термин. От 5 до 1000 символов.';
+
+  @override
+  String get stopWordReasonError => 'Напишите причину от 5 до 1000 символов.';
+
+  @override
+  String get stopWordRemoved => 'Термин удалён.';
+
+  @override
+  String get stopWordErrorTitle => 'Изменение не сохранено';
+
+  @override
+  String get stopWordError => 'Попробуйте ещё раз чуть позже.';
+
+  @override
+  String get stopWordErrorForbidden => 'Ваша роль не может менять стоп-слова.';
+
+  @override
+  String get stopWordErrorDuplicate =>
+      'Этот термин уже есть в списке для этого языка.';
+
+  @override
+  String get stopWordErrorNotFound => 'Этот термин не найден. Список обновлён.';
+
+  @override
+  String get stopWordErrorArchived =>
+      'Этот термин уже удалён. Список обновлён.';
+
+  @override
+  String get webPushPromptTitle => 'Оповещения о сроках в браузере';
+
+  @override
+  String get webPushPromptDescription =>
+      'Когда по обращению истекает 80 % законного срока, Kezin отправит вам письмо и уведомление в браузере, даже если эта вкладка не на переднем плане. Далее браузер запросит разрешение.';
+
+  @override
+  String get webPushAllow => 'Разрешить уведомления';
+
+  @override
+  String get webPushNotNow => 'Не сейчас';
+
+  @override
+  String get webPushOffTitle => 'Уведомления в браузере выключены';
+
+  @override
+  String get webPushOffUnsupported =>
+      'Этот браузер не показывает push-уведомления. Оповещения ниже и счётчик в боковом меню работают, а оповещение о 80 % срока также приходит на почту.';
+
+  @override
+  String get webPushOffDenied =>
+      'Уведомления для этого сайта заблокированы. Чтобы включить их, откройте настройки сайта в браузере (значок рядом с адресом), разрешите уведомления для этого сайта и обновите страницу.';
+
+  @override
+  String get webPushOffDismissed =>
+      'Включите их, чтобы получать оповещение, когда по обращению истекает 80 % срока, а эта вкладка открыта в фоне.';
+
+  @override
+  String get webPushOffFailed =>
+      'Уведомления разрешены, но этот браузер не удалось зарегистрировать. Оповещения ниже и счётчик работают.';
+
+  @override
+  String get webPushTryAgain => 'Повторить';
+
+  @override
+  String get userActionLoading => 'Открываем обращение по этому пользователю';
+
+  @override
+  String get userActionCaseDescription =>
+      'Открыто сотрудником из профиля пользователя для применения меры модерации.';
+
+  @override
+  String get userActionBack => 'Назад';
 }

@@ -169,6 +169,96 @@ abstract class ClientFeedLocalizations {
   /// In en, this message translates to:
   /// **'Just a moment.'**
   String get onboardingLoadingDescription;
+
+  /// Title of the explanation shown before the location dialog (consent C2).
+  ///
+  /// In en, this message translates to:
+  /// **'Show events near you?'**
+  String get nearYouExplanationTitle;
+
+  /// Body of the explanation: approximate location, on the device, not stored.
+  ///
+  /// In en, this message translates to:
+  /// **'Kezin uses your approximate location only to put events closest to you first. It stays on your phone and is not stored.'**
+  String get nearYouExplanationBody;
+
+  /// Allow on the location explanation; the system dialog follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get nearYouExplanationAllow;
+
+  /// Not now on the location explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get nearYouExplanationNotNow;
+
+  /// Title of the district picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a district'**
+  String get districtPickerTitle;
+
+  /// Description of the district picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Events in this district come first in your feed.'**
+  String get districtPickerDescription;
+
+  /// Accessible name of the progress while districts load.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading districts'**
+  String get districtPickerLoading;
+
+  /// Retry on the district picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get districtPickerRetry;
+
+  /// Offline title of the district picker.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection'**
+  String get districtPickerOfflineTitle;
+
+  /// Error title of the district picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load districts'**
+  String get districtPickerErrorTitle;
+
+  /// Empty title of the district picker.
+  ///
+  /// In en, this message translates to:
+  /// **'No districts yet'**
+  String get districtPickerEmptyTitle;
+
+  /// Empty description of the district picker.
+  ///
+  /// In en, this message translates to:
+  /// **'The feed shows events of the whole city.'**
+  String get districtPickerEmptyDescription;
+
+  /// Title of the banner shown when location is denied permanently.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is off for Kezin'**
+  String get nearYouSettingsTitle;
+
+  /// Message of the banner shown when location is denied permanently.
+  ///
+  /// In en, this message translates to:
+  /// **'Your chosen district is used. To use your location, turn it on in the settings.'**
+  String get nearYouSettingsMessage;
+
+  /// Action of the banner that opens the settings of the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get nearYouSettingsOpen;
 }
 
 class _ClientFeedLocalizationsDelegate

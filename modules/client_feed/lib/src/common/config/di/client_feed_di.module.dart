@@ -6,6 +6,42 @@
 
 import 'dart:async' as _i687;
 
+import 'package:client_feed/src/common/location/data/api/kezin_catalog_districts_api.dart'
+    as _i835;
+import 'package:client_feed/src/common/location/data/datasources/districts_remote_data_source.dart'
+    as _i778;
+import 'package:client_feed/src/common/location/data/di/districts_api_module.dart'
+    as _i207;
+import 'package:client_feed/src/common/location/data/repositories/device_location_repository_impl.dart'
+    as _i309;
+import 'package:client_feed/src/common/location/data/repositories/districts_repository_impl.dart'
+    as _i939;
+import 'package:client_feed/src/common/location/data/repositories/near_you_preferences_repository_impl.dart'
+    as _i559;
+import 'package:client_feed/src/common/location/data/services/location_platform.dart'
+    as _i1048;
+import 'package:client_feed/src/common/location/domain/repositories/device_location_repository.dart'
+    as _i416;
+import 'package:client_feed/src/common/location/domain/repositories/districts_repository.dart'
+    as _i216;
+import 'package:client_feed/src/common/location/domain/repositories/near_you_preferences_repository.dart'
+    as _i821;
+import 'package:client_feed/src/common/location/domain/usecases/accept_near_you_explanation_use_case.dart'
+    as _i962;
+import 'package:client_feed/src/common/location/domain/usecases/list_near_you_districts_use_case.dart'
+    as _i816;
+import 'package:client_feed/src/common/location/domain/usecases/open_location_settings_use_case.dart'
+    as _i516;
+import 'package:client_feed/src/common/location/domain/usecases/read_near_you_district_use_case.dart'
+    as _i647;
+import 'package:client_feed/src/common/location/domain/usecases/resolve_near_you_use_case.dart'
+    as _i764;
+import 'package:client_feed/src/common/location/domain/usecases/save_near_you_district_use_case.dart'
+    as _i855;
+import 'package:client_feed/src/common/location/presentation/blocs/district_picker/district_picker_bloc.dart'
+    as _i310;
+import 'package:client_feed/src/common/location/presentation/blocs/near_you/near_you_bloc.dart'
+    as _i927;
 import 'package:client_feed/src/features/onboarding/domain/usecases/finish_onboarding_use_case.dart'
     as _i70;
 import 'package:client_feed/src/features/onboarding/domain/usecases/load_onboarding_use_case.dart'
@@ -14,6 +50,7 @@ import 'package:client_feed/src/features/onboarding/domain/usecases/should_show_
     as _i206;
 import 'package:client_feed/src/features/onboarding/presentation/blocs/onboarding/onboarding_bloc.dart'
     as _i346;
+import 'package:core/core.dart' as _i494;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared/shared.dart' as _i811;
 
@@ -21,6 +58,18 @@ class ClientFeedPackageModule extends _i526.MicroPackageModule {
   // initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
+    final districtsApiModule = _$DistrictsApiModule();
+    gh.lazySingleton<_i821.NearYouPreferencesRepository>(
+      () => _i559.NearYouPreferencesRepositoryImpl(gh<_i494.LocalStorage>()),
+    );
+    gh.lazySingleton<_i1048.LocationPlatform>(
+      () => const _i1048.GeolocatorLocationPlatform(),
+    );
+    gh.lazySingleton<_i835.KezinCatalogDistrictsApi>(
+      () => districtsApiModule.districtsApi(
+        gh<_i494.ApiClient>(instanceName: 'publicApiClient'),
+      ),
+    );
     gh.lazySingleton<_i317.LoadOnboardingUseCase>(
       () => _i317.LoadOnboardingUseCase(
         gh<_i811.CatalogRepository>(),
@@ -33,11 +82,67 @@ class ClientFeedPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i206.ShouldShowOnboardingUseCase>(
       () => _i206.ShouldShowOnboardingUseCase(gh<_i811.GuestChoicesStore>()),
     );
+    gh.lazySingleton<_i647.ReadNearYouDistrictUseCase>(
+      () => _i647.ReadNearYouDistrictUseCase(
+        gh<_i821.NearYouPreferencesRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i855.SaveNearYouDistrictUseCase>(
+      () => _i855.SaveNearYouDistrictUseCase(
+        gh<_i821.NearYouPreferencesRepository>(),
+      ),
+    );
     gh.factory<_i346.OnboardingBloc>(
       () => _i346.OnboardingBloc(
         gh<_i317.LoadOnboardingUseCase>(),
         gh<_i70.FinishOnboardingUseCase>(),
       ),
     );
+    gh.lazySingleton<_i416.DeviceLocationRepository>(
+      () => _i309.DeviceLocationRepositoryImpl(gh<_i1048.LocationPlatform>()),
+    );
+    gh.singleton<_i778.DistrictsRemoteDataSource>(
+      () => _i778.DistrictsRemoteDataSourceImpl(
+        gh<_i835.KezinCatalogDistrictsApi>(),
+      ),
+    );
+    gh.lazySingleton<_i962.AcceptNearYouExplanationUseCase>(
+      () => _i962.AcceptNearYouExplanationUseCase(
+        gh<_i416.DeviceLocationRepository>(),
+        gh<_i821.NearYouPreferencesRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i764.ResolveNearYouUseCase>(
+      () => _i764.ResolveNearYouUseCase(
+        gh<_i416.DeviceLocationRepository>(),
+        gh<_i821.NearYouPreferencesRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i516.OpenLocationSettingsUseCase>(
+      () => _i516.OpenLocationSettingsUseCase(
+        gh<_i416.DeviceLocationRepository>(),
+      ),
+    );
+    gh.factory<_i927.NearYouBloc>(
+      () => _i927.NearYouBloc(
+        gh<_i764.ResolveNearYouUseCase>(),
+        gh<_i962.AcceptNearYouExplanationUseCase>(),
+        gh<_i647.ReadNearYouDistrictUseCase>(),
+        gh<_i855.SaveNearYouDistrictUseCase>(),
+        gh<_i516.OpenLocationSettingsUseCase>(),
+      ),
+    );
+    gh.singleton<_i216.DistrictsRepository>(
+      () =>
+          _i939.DistrictsRepositoryImpl(gh<_i778.DistrictsRemoteDataSource>()),
+    );
+    gh.lazySingleton<_i816.ListNearYouDistrictsUseCase>(
+      () => _i816.ListNearYouDistrictsUseCase(gh<_i216.DistrictsRepository>()),
+    );
+    gh.factory<_i310.DistrictPickerBloc>(
+      () => _i310.DistrictPickerBloc(gh<_i816.ListNearYouDistrictsUseCase>()),
+    );
   }
 }
+
+class _$DistrictsApiModule extends _i207.DistrictsApiModule {}
