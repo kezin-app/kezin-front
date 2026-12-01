@@ -14,6 +14,7 @@ groups:
     - admin_api
 
   features:
+    - admin_analytics
     - admin_auth
     - admin_moderation
     - admin_places
@@ -59,6 +60,15 @@ modules:
 
   admin_users:
     path: modules/admin_users
+    allow:
+      groups:
+        - core
+        - ui
+        - shared
+        - admin_api
+
+  admin_analytics:
+    path: modules/admin_analytics
     allow:
       groups:
         - core
