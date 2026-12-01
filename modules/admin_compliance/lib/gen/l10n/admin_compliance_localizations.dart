@@ -2591,7 +2591,7 @@ abstract class AdminComplianceLocalizations {
   /// No description provided for @incidentNotifyDescription.
   ///
   /// In en, this message translates to:
-  /// **'The notice is sent in-app and by push, in each person\'s language. Add an SMS when it is needed.'**
+  /// **'The notice is sent in-app and by push, in the language of each recipient. Add an SMS when it is needed.'**
   String get incidentNotifyDescription;
 
   /// No description provided for @incidentNotifyAudienceLabel.
