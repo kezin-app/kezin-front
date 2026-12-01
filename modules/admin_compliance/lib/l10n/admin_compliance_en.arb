@@ -620,7 +620,7 @@
   "incidentAuthorityNoticeCopied": "Copied",
   "incidentNotifyButton": "Notify users",
   "incidentNotifyTitle": "Notify users",
-  "incidentNotifyDescription": "The notice is sent in-app and by push, in each person's language. Add an SMS when it is needed.",
+  "incidentNotifyDescription": "The notice is sent in-app and by push, in the language of each recipient. Add an SMS when it is needed.",
   "incidentNotifyAudienceLabel": "Who gets the notice",
   "incidentNotifyAudienceListed": "Listed users",
   "incidentNotifyAudienceAll": "All active users",

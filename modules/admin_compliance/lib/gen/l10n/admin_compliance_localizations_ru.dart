@@ -945,21 +945,21 @@ class AdminComplianceLocalizationsRu extends AdminComplianceLocalizations {
   String get calendarNoteError => 'Примечание может содержать до 200 символов.';
 
   @override
-  String get complianceEntryIncidents => 'Инциденты безопасности';
+  String get complianceEntryIncidents => 'Инциденты защиты данных';
 
   @override
   String get complianceEntryIncidentsDescription =>
       'Зарегистрируйте инцидент и следите за временем на уведомление уполномоченного органа.';
 
   @override
-  String get incidentsTitle => 'Инциденты безопасности';
+  String get incidentsTitle => 'Инциденты защиты данных';
 
   @override
   String get incidentsDescription =>
       'Инциденты с персональными данными и срок уведомления уполномоченного органа: один рабочий день с момента обнаружения.';
 
   @override
-  String get incidentsTableLabel => 'Инциденты безопасности';
+  String get incidentsTableLabel => 'Инциденты защиты данных';
 
   @override
   String get incidentsEmptyTitle => 'Инцидентов нет';

@@ -941,21 +941,21 @@ class AdminComplianceLocalizationsKk extends AdminComplianceLocalizations {
   String get calendarNoteError => 'Ескертпе 200 таңбаға дейін болуы мүмкін.';
 
   @override
-  String get complianceEntryIncidents => 'Қауіпсіздік инциденттері';
+  String get complianceEntryIncidents => 'Деректерді қорғау инциденттері';
 
   @override
   String get complianceEntryIncidentsDescription =>
       'Инцидентті тіркеп, уәкілетті органды хабардар ету уақытын қадағалаңыз.';
 
   @override
-  String get incidentsTitle => 'Қауіпсіздік инциденттері';
+  String get incidentsTitle => 'Деректерді қорғау инциденттері';
 
   @override
   String get incidentsDescription =>
       'Дербес деректер инциденттері және уәкілетті органды хабардар ету мерзімі: анықталған сәттен бастап бір жұмыс күні.';
 
   @override
-  String get incidentsTableLabel => 'Қауіпсіздік инциденттері';
+  String get incidentsTableLabel => 'Деректерді қорғау инциденттері';
 
   @override
   String get incidentsEmptyTitle => 'Инциденттер жоқ';
@@ -1512,10 +1512,10 @@ class AdminComplianceLocalizationsKk extends AdminComplianceLocalizations {
   String get incidentChannelInApp => 'қолданба';
 
   @override
-  String get incidentChannelPush => 'push';
+  String get incidentChannelPush => 'push-хабарлама';
 
   @override
-  String get incidentChannelSms => 'SMS';
+  String get incidentChannelSms => 'SMS-хабарлама';
 
   @override
   String get incidentChecklistDone => 'Орындалды';

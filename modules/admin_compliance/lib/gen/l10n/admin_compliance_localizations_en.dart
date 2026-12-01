@@ -1395,7 +1395,7 @@ class AdminComplianceLocalizationsEn extends AdminComplianceLocalizations {
 
   @override
   String get incidentNotifyDescription =>
-      'The notice is sent in-app and by push, in each person\'s language. Add an SMS when it is needed.';
+      'The notice is sent in-app and by push, in the language of each recipient. Add an SMS when it is needed.';
 
   @override
   String get incidentNotifyAudienceLabel => 'Who gets the notice';
