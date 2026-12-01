@@ -97,7 +97,7 @@ class _EventPageState extends State<EventPage> {
                   ],
                 ),
               if (showAttendance)
-                AttendanceTab(eventId: event.eventId)
+                AttendanceTab(eventId: event.eventId, caseId: widget.caseId)
               else ...[
                 EventOverviewSection(event: event, formatter: formatter),
                 EventReviewSection(event: event, formatter: formatter),

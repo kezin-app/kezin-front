@@ -33,13 +33,16 @@ EventSummary eventSummary({
   createdAt: fixtureNow.subtract(const Duration(days: 7)),
 );
 
-EventPage eventPage(List<EventSummary> items, {int page = 1, int pages = 1}) =>
-    EventPage(
-      items: items,
-      page: page,
-      totalPages: pages,
-      totalItems: items.length,
-    );
+EventSummaryPage eventPage(
+  List<EventSummary> items, {
+  int page = 1,
+  int pages = 1,
+}) => EventSummaryPage(
+  items: items,
+  page: page,
+  totalPages: pages,
+  totalItems: items.length,
+);
 
 StaffEvent staffEvent({
   String id = 'event-1',

@@ -75,14 +75,6 @@ class ShellHarness {
     final gh = GetItHelper(sl);
     await AdminApiPackageModule().init(gh);
     await AdminAuthPackageModule().init(gh);
-    await AdminEventsPackageModule().init(gh);
-    await AdminModerationPackageModule().init(gh);
-    await AdminAnalyticsPackageModule().init(gh);
-    await AdminUsersPackageModule().init(gh);
-    // No browser in tests: web push is unsupported.
-    sl.registerSingleton<StaffWebPushGateway>(
-      webPush ?? const UnsupportedStaffWebPushGateway(),
-    );
 
     final harness = ShellHarness._()
       .._states = StreamController<StaffSessionState>.broadcast()
@@ -99,6 +91,16 @@ class ShellHarness {
       await sl.unregister<AdminStaffSessionContract>();
     }
     sl.registerSingleton<AdminStaffSessionContract>(harness.session);
+    // The modules built after this read the signed-in staff of the harness
+    // (their fake servers check the role), not the one of admin_auth.
+    await AdminEventsPackageModule().init(gh);
+    await AdminModerationPackageModule().init(gh);
+    await AdminAnalyticsPackageModule().init(gh);
+    await AdminUsersPackageModule().init(gh);
+    // No browser in tests: web push is unsupported.
+    sl.registerSingleton<StaffWebPushGateway>(
+      webPush ?? const UnsupportedStaffWebPushGateway(),
+    );
     when(() => harness.navigation.state).thenReturn(
       const CoreNavigationState(),
     );

@@ -3,6 +3,7 @@ import 'package:admin_events/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_events/src/common/data/fakes/fake_event_seed.dart';
 import 'package:admin_events/src/common/data/fakes/fake_event_store.dart';
 import 'package:admin_events/src/features/events/data/datasources/attendance_remote_data_source.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared/admin_navigation.dart';
@@ -14,7 +15,10 @@ import 'package:shared/admin_navigation.dart';
 /// is read-only until end + 24 h (`inside_window`) and for Support
 /// (`role_read_only`), and answers a cancelled or unpublished event with
 /// `ATTENDANCE_NOT_AVAILABLE` and a missing one with `EVENT_NOT_FOUND`
-/// (BRQ-13 S7 step 1, A20, A22, AC16).
+/// (BRQ-13 S7 step 1, A20, A22, AC16). A correction after the window adds or
+/// removes a participant's record, keeps the correction entry (never edited
+/// or deleted, R6), recomputes the recording status from participant records
+/// only and refuses the cases of BRQ-13 A19-A22 with their error codes.
 @Singleton(as: AttendanceRemoteDataSource)
 class FakeAttendanceRemoteDataSource implements AttendanceRemoteDataSource {
   FakeAttendanceRemoteDataSource(
@@ -55,6 +59,92 @@ class FakeAttendanceRemoteDataSource implements AttendanceRemoteDataSource {
   Future<AdminAttendanceResponse> get(String eventId) async {
     if (delay > Duration.zero) await Future<void>.delayed(delay);
     return _response(_checked(eventId, 'GET'));
+  }
+
+  @override
+  Future<AdminAttendanceResponse> createCorrection({
+    required String eventId,
+    required AdminAttendanceCorrectionRequest body,
+  }) async {
+    if (delay > Duration.zero) await Future<void>.delayed(delay);
+    final path = '/v1/admin/events/$eventId/attendance/corrections';
+    DioException error(int status, String code) => fakeAdminApiError(
+      path: path,
+      method: 'POST',
+      statusCode: status,
+      errorCode: code,
+    );
+    final staff = _session?.currentStaff;
+    if (staff == null || staff.role == AdminStaffRole.support) {
+      throw error(403, 'FORBIDDEN');
+    }
+    final event = _checked(eventId, 'POST');
+    final now = _store.now().toUtc();
+    if (now.isBefore(event.endAt.add(_window))) {
+      throw error(409, 'ATTENDANCE_CORRECTION_WINDOW_OPEN');
+    }
+    final reason = body.reason.trim();
+    if (reason.length < 5 || reason.length > 500) {
+      throw error(422, 'ATTENDANCE_CORRECTION_REASON_REQUIRED');
+    }
+    final caseId = body.caseId;
+    if (caseId != null && caseId == FakeEventSeed.invalidCaseId) {
+      throw error(422, 'ADMIN_CASE_LINK_INVALID');
+    }
+    if (body.userId == event.organizer.userId) {
+      throw error(409, 'ATTENDANCE_AUTHOR_RECORD_LOCKED');
+    }
+    final rows = _rowsOf(event);
+    final index = rows.indexWhere((row) => row.person.userId == body.userId);
+    if (index < 0) throw error(422, 'ATTENDANCE_USER_NOT_PARTICIPANT');
+    final row = rows[index];
+    final moderator = PersonRef(
+      userId: staff.userId,
+      displayName: staff.displayName,
+      avatar: null,
+      isDeleted: false,
+    );
+    final isAdd = body.action == AdminAttendanceCorrectionRequestAction.add;
+    if (isAdd && row.record != null) {
+      throw error(409, 'ATTENDANCE_RECORD_ALREADY_EXISTS');
+    }
+    if (!isAdd && row.record == null) {
+      throw error(404, 'ATTENDANCE_RECORD_NOT_FOUND');
+    }
+    row
+      ..record = isAdd
+          ? AdminAttendanceRecord(
+              recordId: 'record-$eventId-${row.corrections.length + 1}-$index',
+              methods: const [AdminAttendanceMethod.moderator],
+              createdBy: moderator,
+              createdByKind: AdminAttendanceRecordCreatedByKind.moderator,
+              createdAt: now,
+            )
+          : null
+      ..corrections = [
+        ...row.corrections,
+        AdminAttendanceCorrectionEntry(
+          correctionId: 'correction-$eventId-$index-${row.corrections.length}',
+          action: isAdd
+              ? AdminAttendanceCorrectionEntryAction.add
+              : AdminAttendanceCorrectionEntryAction.remove,
+          method: AdminAttendanceMethod.moderator,
+          actor: moderator,
+          actorKind: AdminAttendanceCorrectionEntryActorKind.moderator,
+          reason: reason,
+          caseId: caseId,
+          createdAt: now,
+        ),
+      ];
+    // The server recomputes the recording status from participant records
+    // only: the Organizer's automatic record does not count (A21).
+    _store.setRecordingStatus(
+      eventId,
+      rows.any((row) => row.record != null)
+          ? RecordingStatus.recorded
+          : RecordingStatus.notRecorded,
+    );
+    return _response(_checked(eventId, 'POST'));
   }
 
   /// The event, or the error the server answers for it.

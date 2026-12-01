@@ -24,6 +24,8 @@ import 'package:admin_events/src/features/events/domain/repositories/attendance_
     as _i763;
 import 'package:admin_events/src/features/events/domain/repositories/event_repository.dart'
     as _i518;
+import 'package:admin_events/src/features/events/domain/usecases/create_attendance_correction_use_case.dart'
+    as _i80;
 import 'package:admin_events/src/features/events/domain/usecases/get_event_attendance_use_case.dart'
     as _i682;
 import 'package:admin_events/src/features/events/domain/usecases/get_event_use_case.dart'
@@ -32,6 +34,8 @@ import 'package:admin_events/src/features/events/domain/usecases/list_events_use
     as _i779;
 import 'package:admin_events/src/features/events/presentation/blocs/attendance/attendance_bloc.dart'
     as _i910;
+import 'package:admin_events/src/features/events/presentation/blocs/attendance_correction/attendance_correction_bloc.dart'
+    as _i761;
 import 'package:admin_events/src/features/events/presentation/blocs/event/event_bloc.dart'
     as _i316;
 import 'package:admin_events/src/features/events/presentation/blocs/events/events_bloc.dart'
@@ -73,6 +77,12 @@ class AdminEventsPackageModule extends _i526.MicroPackageModule {
     gh.factory<_i316.EventBloc>(
       () => _i316.EventBloc(gh<_i285.GetEventUseCase>()),
     );
+    gh.lazySingleton<_i80.CreateAttendanceCorrectionUseCase>(
+      () => _i80.CreateAttendanceCorrectionUseCase(
+        gh<_i763.AttendanceRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.lazySingleton<_i682.GetEventAttendanceUseCase>(
       () => _i682.GetEventAttendanceUseCase(
         gh<_i763.AttendanceRepository>(),
@@ -81,6 +91,11 @@ class AdminEventsPackageModule extends _i526.MicroPackageModule {
     );
     gh.factory<_i910.AttendanceBloc>(
       () => _i910.AttendanceBloc(gh<_i682.GetEventAttendanceUseCase>()),
+    );
+    gh.factory<_i761.AttendanceCorrectionBloc>(
+      () => _i761.AttendanceCorrectionBloc(
+        gh<_i80.CreateAttendanceCorrectionUseCase>(),
+      ),
     );
   }
 }
