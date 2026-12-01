@@ -1,0 +1,276 @@
+import 'package:admin_places/src/common/domain/entities/place_enums.dart';
+import 'package:admin_places/src/common/presentation/extensions/admin_places_context_x.dart';
+import 'package:admin_places/src/common/presentation/extensions/place_labels_x.dart';
+import 'package:admin_places/src/features/places/domain/entities/place.dart';
+import 'package:admin_places/src/features/places/presentation/blocs/place_state_change/place_state_change_bloc.dart';
+import 'package:admin_places/src/features/places/presentation/blocs/places/places_bloc.dart';
+import 'package:admin_places/src/features/places/presentation/extensions/place_failure_text_x.dart';
+import 'package:admin_places/src/features/places/presentation/extensions/place_formatter.dart';
+import 'package:admin_places/src/features/places/presentation/widgets/place_confirmation_cell.dart';
+import 'package:admin_places/src/features/places/presentation/widgets/place_state_change_dialog.dart';
+import 'package:core/core.dart';
+import 'package:design_system/design_system.dart';
+import 'package:design_system/ui_desktop.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/admin_navigation.dart';
+import 'package:shared/ui_desktop.dart';
+
+/// The place catalog (BRQ-13 S6 steps 1-3): every place with its kind,
+/// subtype, district, state, the date its information was last confirmed and
+/// the 90-day flag, sorted by name, confirmation date or last change and
+/// narrowed by state. A moderator archives a place or returns an archived one
+/// to the picker; Support sees the table without those buttons. A `403` shows
+/// "Not available for your role".
+class PlacesView extends StatelessWidget {
+  const PlacesView({super.key});
+
+  static const _stateFilters = <PlaceState?>[
+    null,
+    PlaceState.active,
+    PlaceState.archived,
+  ];
+
+  Future<void> _change(
+    BuildContext context,
+    Place place,
+    PlaceState target,
+  ) async {
+    final bloc = context.read<PlacesBloc>();
+    final changeBloc = context.read<PlaceStateChangeBloc>();
+    final changed = await PlaceStateChangeDialog.show(
+      context,
+      placeId: place.placeId,
+      target: target,
+    );
+    bloc.add(const PlacesRefreshedEvent());
+    if (!context.mounted) return;
+    final l10n = context.l10n;
+    if (changed) {
+      KezinSnackbar.show(
+        context,
+        message: target == PlaceState.archived
+            ? l10n.placesArchived
+            : l10n.placesRestored,
+        tone: KezinSnackbarTone.success,
+      );
+      return;
+    }
+    // Changed or removed meanwhile: the list reloaded, and says why.
+    final failure = changeBloc.state.failure;
+    if (failure != null && failure.isPlaceStale) {
+      KezinSnackbar.show(
+        context,
+        message: failure.placeMessage(l10n),
+        tone: KezinSnackbarTone.error,
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final bloc = context.read<PlacesBloc>();
+    final state = context.watch<PlacesBloc>().state;
+    final failure = state.items.isEmpty ? state.failure : null;
+    if (failure != null && failure.isForbidden) {
+      return const Center(child: AdminNotAvailableState());
+    }
+    final offline = failure is NoConnectionFailure;
+    final loading = state.status.isLoading;
+    final format = PlaceFormatter(l10n);
+    final query = state.query;
+    const nameColumn = 0;
+    const confirmedColumn = 5;
+    const updatedColumn = 6;
+    final sortColumn = switch (query.sortKey) {
+      PlaceSortKey.name => nameColumn,
+      PlaceSortKey.checkedAt => confirmedColumn,
+      PlaceSortKey.updatedAt => updatedColumn,
+    };
+    return Padding(
+      padding: const EdgeInsets.all(KezinSpacing.spacing24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: KezinSpacing.spacing16,
+        children: [
+          KezinBanner(
+            title: l10n.placesArchiveNotice,
+          ),
+          Expanded(
+            child: Semantics(
+              container: true,
+              explicitChildNodes: true,
+              label: l10n.placesTableLabel,
+              child: KezinTable<Place>(
+                rows: state.items,
+                loading: loading,
+                sortColumnIndex: sortColumn,
+                sortAscending: query.ascending,
+                empty: KezinTableMessage(
+                  title: l10n.placesEmptyTitle,
+                  description: l10n.placesEmptyDescription,
+                ),
+                error: failure == null
+                    ? null
+                    : KezinTableMessage(
+                        title: offline
+                            ? l10n.placesOfflineTitle
+                            : l10n.placesErrorTitle,
+                        description: offline
+                            ? l10n.placesOfflineDescription
+                            : l10n.placesErrorDescription,
+                        actionLabel: l10n.placesRetry,
+                        onAction: () => bloc.add(const PlacesRefreshedEvent()),
+                      ),
+                header: KezinTableHeader(
+                  title: l10n.placesTitle,
+                  description: l10n.placesDescription,
+                  recordCount: failure == null ? state.totalItems : null,
+                  actions: [
+                    KezinButton(
+                      label: l10n.placesRefresh,
+                      type: KezinButtonType.text,
+                      onPressed: loading
+                          ? null
+                          : () => bloc.add(const PlacesRefreshedEvent()),
+                    ),
+                  ],
+                  filters: [
+                    KezinSegmentedControl(
+                      segments: [
+                        KezinSegment(label: l10n.placesFilterAll),
+                        KezinSegment(label: l10n.placesFilterActive),
+                        KezinSegment(label: l10n.placesFilterArchived),
+                      ],
+                      selectedIndex: _stateFilters.indexOf(query.state),
+                      onChanged: (index) => bloc.add(
+                        PlacesStateFilterChangedEvent(_stateFilters[index]),
+                      ),
+                    ),
+                    KezinCheckbox(
+                      label: l10n.placesFilterNotConfirmed,
+                      selection: query.notChecked90DaysOnly
+                          ? KezinCheckboxSelection.checked
+                          : KezinCheckboxSelection.unchecked,
+                      onChanged: (only) => bloc.add(
+                        PlacesNotConfirmedFilterChangedEvent(only: only),
+                      ),
+                    ),
+                  ],
+                ),
+                columns: [
+                  KezinTableColumn<Place>(
+                    label: l10n.placesColumnName,
+                    width: 240,
+                    flex: 1,
+                    onSort: () => bloc.add(
+                      const PlacesSortChangedEvent(PlaceSortKey.name),
+                    ),
+                    cellBuilder: (context, row) =>
+                        KezinTableCell.text(row.name),
+                  ),
+                  KezinTableColumn<Place>(
+                    label: l10n.placesColumnKind,
+                    width: 128,
+                    cellBuilder: (context, row) =>
+                        KezinTableCell.text(row.kind.label(l10n)),
+                  ),
+                  KezinTableColumn<Place>(
+                    label: l10n.placesColumnSubtype,
+                    width: 144,
+                    cellBuilder: (context, row) =>
+                        KezinTableCell.text(row.subtype.label(l10n)),
+                  ),
+                  KezinTableColumn<Place>(
+                    label: l10n.placesColumnDistrict,
+                    width: 176,
+                    cellBuilder: (context, row) =>
+                        KezinTableCell.text(row.district ?? ''),
+                  ),
+                  KezinTableColumn<Place>(
+                    label: l10n.placesColumnState,
+                    width: 144,
+                    cellBuilder: (context, row) => KezinTableCell.status(
+                      KezinStatusLabel(
+                        label: row.state.label(l10n),
+                        tone: row.isArchived
+                            ? KezinStatusTone.neutral
+                            : KezinStatusTone.success,
+                      ),
+                    ),
+                  ),
+                  KezinTableColumn<Place>(
+                    label: l10n.placesColumnConfirmed,
+                    width: 256,
+                    onSort: () => bloc.add(
+                      const PlacesSortChangedEvent(PlaceSortKey.checkedAt),
+                    ),
+                    cellBuilder: (context, row) => KezinTableCell.custom(
+                      PlaceConfirmationCell(place: row),
+                    ),
+                  ),
+                  KezinTableColumn<Place>(
+                    label: l10n.placesColumnUpdated,
+                    width: 160,
+                    onSort: () => bloc.add(
+                      const PlacesSortChangedEvent(PlaceSortKey.updatedAt),
+                    ),
+                    cellBuilder: (context, row) =>
+                        KezinTableCell.text(format.date(row.updatedAt)),
+                  ),
+                  if (state.canManage)
+                    KezinTableColumn<Place>(
+                      label: l10n.placesColumnActions,
+                      width: 160,
+                      cellBuilder: (context, row) => KezinTableCell.actions([
+                        if (row.isArchived)
+                          KezinButton(
+                            label: l10n.placesRestore,
+                            type: KezinButtonType.outlined,
+                            size: KezinButtonSize.small,
+                            expand: false,
+                            semanticLabel: l10n.placesRestoreSemantics(
+                              row.name,
+                            ),
+                            onPressed: () =>
+                                _change(context, row, PlaceState.active),
+                          )
+                        else
+                          KezinButton(
+                            label: l10n.placesArchive,
+                            type: KezinButtonType.outlined,
+                            size: KezinButtonSize.small,
+                            expand: false,
+                            semanticLabel: l10n.placesArchiveSemantics(
+                              row.name,
+                            ),
+                            onPressed: () =>
+                                _change(context, row, PlaceState.archived),
+                          ),
+                      ]),
+                    ),
+                ],
+                pagination: state.totalPages <= 1
+                    ? null
+                    : KezinDesktopPagination(
+                        currentIndex: (query.page - 1).clamp(
+                          0,
+                          state.totalPages - 1,
+                        ),
+                        pageCount: state.totalPages,
+                        rangeLabel: l10n.placesPagination(
+                          query.page,
+                          state.totalPages,
+                        ),
+                        onChanged: (index) =>
+                            bloc.add(PlacesPageChangedEvent(index + 1)),
+                      ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

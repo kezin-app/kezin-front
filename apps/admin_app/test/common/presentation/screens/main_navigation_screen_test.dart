@@ -149,7 +149,14 @@ void main() {
       await ShellHarness.settle(tester);
 
       expect(find.byType(AdminNotAvailableState), findsNothing);
-      expect(find.text('Places is coming soon'), findsOneWidget);
+      expect(find.text('Places is coming soon'), findsNothing);
+      expect(
+        find.text(
+          'The catalog of popular places that Organizers pick for their '
+          'events.',
+        ),
+        findsOneWidget,
+      );
     });
   });
 

@@ -1,6 +1,7 @@
 import 'package:admin_app/gen/l10n/admin_app_localizations.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:admin_moderation/admin_moderation.dart';
+import 'package:admin_places/admin_places.dart';
 import 'package:admin_users/admin_users.dart';
 import 'package:design_system/gen/l10n/design_system_localizations.dart';
 import 'package:material_ui/material_ui.dart';
@@ -20,6 +21,7 @@ final class AppLocalizationConfig {
         ...GlobalMaterialLocalizations.delegates,
         AdminAuthLocalizations.delegate,
         AdminModerationLocalizations.delegate,
+        AdminPlacesLocalizations.delegate,
         AdminUsersLocalizations.delegate,
         DesignSystemLocalizations.delegate,
         SharedLocalizations.delegate,

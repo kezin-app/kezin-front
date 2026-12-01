@@ -7,6 +7,7 @@ import 'package:admin_app/src/common/presentation/screens/splash_screen.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:admin_moderation/admin_moderation.dart';
 import 'package:admin_users/admin_users.dart';
+import 'package:admin_places/admin_places.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/widgets.dart';
 import 'package:shared/admin_navigation.dart';
@@ -22,6 +23,7 @@ class AdminAppRouter extends RootStackRouter {
   static final List<PageRouteInfo> sectionTabs = [
     PageRouteInfo(adminModerationShellRoute.name),
     PageRouteInfo(adminUsersShellRoute.name),
+    PageRouteInfo(adminPlacesShellRoute.name),
   ];
 
   /// The tabs of the shell: the home, the built sections and, last, the
@@ -128,6 +130,7 @@ class AdminAppRouter extends RootStackRouter {
             // that shows "coming soon" for the sections not built yet.
             ...adminModerationRoutes,
             ...adminUsersRoutes,
+            ...adminPlacesRoutes,
             AutoRoute(
               page: AdminSectionRoute.page,
               path: AdminAppNavigationPaths.sectionSegment,
