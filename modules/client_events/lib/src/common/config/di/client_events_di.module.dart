@@ -6,18 +6,32 @@
 
 import 'dart:async' as _i687;
 
+import 'package:client_events/src/features/event_editor/data/api/event_media/kezin_event_media_api.dart'
+    as _i485;
 import 'package:client_events/src/features/event_editor/data/api/event_places/kezin_event_places_api.dart'
     as _i535;
+import 'package:client_events/src/features/event_editor/data/datasources/event_photo_remote_data_source.dart'
+    as _i932;
 import 'package:client_events/src/features/event_editor/data/datasources/event_place_remote_data_source.dart'
     as _i740;
+import 'package:client_events/src/features/event_editor/data/di/event_media_api_module.dart'
+    as _i581;
 import 'package:client_events/src/features/event_editor/data/di/event_place_api_module.dart'
     as _i429;
+import 'package:client_events/src/features/event_editor/data/repositories/event_photo_repository_impl.dart'
+    as _i226;
 import 'package:client_events/src/features/event_editor/data/repositories/event_place_repository_impl.dart'
     as _i17;
 import 'package:client_events/src/features/event_editor/data/repositories/local_event_draft_repository.dart'
     as _i514;
+import 'package:client_events/src/features/event_editor/data/services/image_picker_event_photo_picker.dart'
+    as _i733;
 import 'package:client_events/src/features/event_editor/domain/repositories/event_draft_repository.dart'
     as _i309;
+import 'package:client_events/src/features/event_editor/domain/repositories/event_photo_picker.dart'
+    as _i346;
+import 'package:client_events/src/features/event_editor/domain/repositories/event_photo_repository.dart'
+    as _i788;
 import 'package:client_events/src/features/event_editor/domain/repositories/event_place_repository.dart'
     as _i789;
 import 'package:client_events/src/features/event_editor/domain/usecases/discard_event_draft_use_case.dart'
@@ -28,10 +42,14 @@ import 'package:client_events/src/features/event_editor/domain/usecases/list_eve
     as _i175;
 import 'package:client_events/src/features/event_editor/domain/usecases/open_event_editor_use_case.dart'
     as _i9;
+import 'package:client_events/src/features/event_editor/domain/usecases/pick_event_photos_use_case.dart'
+    as _i1008;
 import 'package:client_events/src/features/event_editor/domain/usecases/search_event_addresses_use_case.dart'
     as _i450;
 import 'package:client_events/src/features/event_editor/domain/usecases/update_event_draft_use_case.dart'
     as _i675;
+import 'package:client_events/src/features/event_editor/domain/usecases/upload_event_photo_use_case.dart'
+    as _i475;
 import 'package:client_events/src/features/event_editor/presentation/blocs/address_search/address_search_bloc.dart'
     as _i1019;
 import 'package:client_events/src/features/event_editor/presentation/blocs/event_editor/event_editor_bloc.dart'
@@ -64,8 +82,17 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
   // initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
+    final eventMediaApiModule = _$EventMediaApiModule();
     final eventPlaceApiModule = _$EventPlaceApiModule();
     final eventPageApiModule = _$EventPageApiModule();
+    gh.singleton<_i346.EventPhotoPicker>(
+      () => const _i733.ImagePickerEventPhotoPicker(),
+    );
+    gh.lazySingleton<_i485.KezinEventMediaApi>(
+      () => eventMediaApiModule.eventMediaApi(
+        gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
+      ),
+    );
     gh.lazySingleton<_i535.KezinEventPlacesApi>(
       () => eventPlaceApiModule.eventPlacesApi(
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
@@ -92,6 +119,13 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
       () =>
           _i740.EventPlaceRemoteDataSourceImpl(gh<_i535.KezinEventPlacesApi>()),
     );
+    gh.lazySingleton<_i1008.PickEventPhotosUseCase>(
+      () => _i1008.PickEventPhotosUseCase(gh<_i346.EventPhotoPicker>()),
+    );
+    gh.singleton<_i932.EventPhotoRemoteDataSource>(
+      () =>
+          _i932.EventPhotoRemoteDataSourceImpl(gh<_i485.KezinEventMediaApi>()),
+    );
     gh.singleton<_i446.EventPageRepository>(
       () =>
           _i925.EventPageRepositoryImpl(gh<_i285.EventPageRemoteDataSource>()),
@@ -107,15 +141,9 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
         gh<_i789.EventPlaceRepository>(),
       ),
     );
-    gh.factoryParam<_i367.EventEditorBloc, String, dynamic>(
-      (
-        ownerId,
-        _,
-      ) => _i367.EventEditorBloc(
-        ownerId,
-        gh<_i9.OpenEventEditorUseCase>(),
-        gh<_i675.UpdateEventDraftUseCase>(),
-        gh<_i200.DiscardEventDraftUseCase>(),
+    gh.singleton<_i788.EventPhotoRepository>(
+      () => _i226.EventPhotoRepositoryImpl(
+        gh<_i932.EventPhotoRemoteDataSource>(),
       ),
     );
     gh.lazySingleton<_i748.GetEventPageUseCase>(
@@ -130,6 +158,9 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i450.SearchEventAddressesUseCase>(
       () => _i450.SearchEventAddressesUseCase(gh<_i789.EventPlaceRepository>()),
     );
+    gh.lazySingleton<_i475.UploadEventPhotoUseCase>(
+      () => _i475.UploadEventPhotoUseCase(gh<_i788.EventPhotoRepository>()),
+    );
     gh.factoryParam<_i752.PlaceListBloc, _i175.ListEventPlacesParams, dynamic>(
       (
         params,
@@ -137,6 +168,19 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
       ) => _i752.PlaceListBloc(
         params,
         gh<_i175.ListEventPlacesUseCase>(),
+      ),
+    );
+    gh.factoryParam<_i367.EventEditorBloc, String, dynamic>(
+      (
+        ownerId,
+        _,
+      ) => _i367.EventEditorBloc(
+        ownerId,
+        gh<_i9.OpenEventEditorUseCase>(),
+        gh<_i675.UpdateEventDraftUseCase>(),
+        gh<_i200.DiscardEventDraftUseCase>(),
+        gh<_i1008.PickEventPhotosUseCase>(),
+        gh<_i475.UploadEventPhotoUseCase>(),
       ),
     );
     gh.factory<_i1019.AddressSearchBloc>(
@@ -165,6 +209,8 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
     );
   }
 }
+
+class _$EventMediaApiModule extends _i581.EventMediaApiModule {}
 
 class _$EventPlaceApiModule extends _i429.EventPlaceApiModule {}
 

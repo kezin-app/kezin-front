@@ -13,6 +13,7 @@ enum EventDraftField {
   meetingPoint,
   capacity,
   languages,
+  photos,
   ageMin,
   ageMax,
   restriction,
@@ -46,6 +47,9 @@ abstract final class EventDraftRules {
   static const adultAge = 18;
   static const equipmentMax = 300;
   static const meetingNoteMax = 200;
+  static const photoMax = 5;
+  static const photoMaxBytes = 10 * 1024 * 1024;
+  static const altTextMax = 120;
 
   /// Rule A5: a Public Event for two people uses Approval. The flag
   /// [EventDraft.joinPolicyAdjusted] tells the form to explain the switch
@@ -130,6 +134,13 @@ abstract final class EventDraftRules {
 
     if (draft.languages.isEmpty) {
       issues[EventDraftField.languages] = EventDraftIssue.required;
+    }
+
+    if (draft.photos.any((photo) => photo.altText.length > altTextMax)) {
+      issues[EventDraftField.photos] = EventDraftIssue.tooLong;
+    } else if (draft.photos.any((photo) => photo.altText.trim().isEmpty)) {
+      // Publish is blocked with an error on that photo (A17, AC15).
+      issues[EventDraftField.photos] = EventDraftIssue.required;
     }
 
     if (draft.equipment.trim().length > equipmentMax) {

@@ -1,3 +1,4 @@
+import 'package:client_events/src/features/event_editor/domain/entities/draft_photo.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft_options.dart';
 import 'package:client_events/src/features/event_editor/domain/rules/almaty_time.dart';
@@ -131,6 +132,52 @@ void main() {
           ),
         ),
         {EventDraftField.meetingPoint: EventDraftIssue.tooLong},
+      );
+    });
+  });
+
+  group('photos (R7, A17, AC15)', () {
+    const described = DraftPhoto(mediaId: 'm-1', url: 'u', altText: 'Summit');
+
+    test('described photos are valid', () {
+      expect(check(validDraft().copyWith(photos: [described])), isEmpty);
+    });
+
+    test('a photo without a description blocks publication', () {
+      expect(
+        check(
+          validDraft().copyWith(
+            photos: [
+              described,
+              const DraftPhoto(mediaId: 'm-2', url: 'u'),
+            ],
+          ),
+        ),
+        {EventDraftField.photos: EventDraftIssue.required},
+      );
+    });
+
+    test('a blank description counts as none', () {
+      expect(
+        check(
+          validDraft().copyWith(
+            photos: [const DraftPhoto(mediaId: 'm-2', url: 'u', altText: '  ')],
+          ),
+        )[EventDraftField.photos],
+        EventDraftIssue.required,
+      );
+    });
+
+    test('a description over 120 characters is too long', () {
+      expect(
+        check(
+          validDraft().copyWith(
+            photos: [
+              DraftPhoto(mediaId: 'm-2', url: 'u', altText: 'a' * 121),
+            ],
+          ),
+        )[EventDraftField.photos],
+        EventDraftIssue.tooLong,
       );
     });
   });

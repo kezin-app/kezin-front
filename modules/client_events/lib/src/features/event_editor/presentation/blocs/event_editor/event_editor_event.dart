@@ -20,4 +20,14 @@ sealed class EventEditorEvent with _$EventEditorEvent {
   /// Publish asked for the whole form to be checked (Story 105.4): empty
   /// required fields show their errors too.
   const factory EventEditorEvent.validationRequested() = _ValidationRequested;
+
+  /// "Add photos": opens the device picker.
+  const factory EventEditorEvent.photosRequested() = _PhotosRequested;
+
+  /// One picked file to check and upload.
+  const factory EventEditorEvent.photoPicked(AppPickedFile file) = _PhotoPicked;
+
+  /// Removes a refused photo's reason from the list.
+  const factory EventEditorEvent.uploadDismissed(String localId) =
+      _UploadDismissed;
 }
