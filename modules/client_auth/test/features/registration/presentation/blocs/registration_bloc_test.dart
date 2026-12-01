@@ -11,6 +11,7 @@ import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shared/shared.dart';
 
 import '../../../../support/registration_harness.dart';
 
@@ -32,9 +33,8 @@ void main() {
     when(() => load(any())).thenAnswer(
       (_) async => Right(registrationData(categories: [volleyball])),
     );
-    when(
-      () => registerUser(any()),
-    ).thenAnswer((_) async => const Right('user-1'));
+    when(() => registerUser(any()))
+        .thenAnswer((_) async => const Right('user-1'));
     bloc = RegistrationBloc(load, registerUser);
     addTearDown(bloc.close);
   });
@@ -57,15 +57,47 @@ void main() {
     expect(bloc.state.cityId, almaty.id);
   });
 
+  test('the guest choices are preselected on the first load (AC11)', () async {
+    when(() => load(any())).thenAnswer(
+      (_) async => Right(
+        registrationData(
+          categories: const [volleyball],
+          guestChoices: GuestChoices(
+            cityId: almaty.id,
+            interestIds: [volleyball.id, 'gone'],
+          ),
+        ),
+      ),
+    );
+
+    await started();
+
+    expect(bloc.state.cityId, almaty.id);
+    expect(bloc.state.interestIds, {volleyball.id});
+  });
+
+  test(
+    'a guest city the catalog no longer has falls back to the default',
+    () async {
+      when(() => load(any())).thenAnswer(
+        (_) async => Right(
+          registrationData(guestChoices: const GuestChoices(cityId: 'gone')),
+        ),
+      );
+
+      await started();
+
+      expect(bloc.state.cityId, almaty.id);
+    },
+  );
+
   test('a failed load can be retried', () async {
     const failure = NoConnectionFailure(source: 'test');
     when(() => load(any())).thenAnswer((_) async => const Left(failure));
     await started();
     expect(bloc.state.loadStatus, const StateStatus.error(failure));
 
-    when(
-      () => load(any()),
-    ).thenAnswer((_) async => Right(registrationData()));
+    when(() => load(any())).thenAnswer((_) async => Right(registrationData()));
     await started();
 
     expect(bloc.state.loadStatus, const StateStatus.success());
@@ -111,9 +143,7 @@ void main() {
     bloc.add(
       RegistrationEvent.interestToggled(id: volleyball.id, selected: true),
     );
-    when(
-      () => load(any()),
-    ).thenAnswer((_) async => Right(registrationData()));
+    when(() => load(any())).thenAnswer((_) async => Right(registrationData()));
     await started();
 
     expect(bloc.state.interestIds, isEmpty);
@@ -178,9 +208,8 @@ void main() {
       minLength: 2,
       source: 'test',
     );
-    when(
-      () => registerUser(any()),
-    ).thenAnswer((_) async => const Left(nameFailure));
+    when(() => registerUser(any()))
+        .thenAnswer((_) async => const Left(nameFailure));
     bloc.add(const RegistrationEvent.submitted());
     await pumpEventQueue();
     expect(bloc.state.submitStatus, const StateStatus.error(nameFailure));
@@ -190,9 +219,8 @@ void main() {
     expect(bloc.state.submitStatus, const StateStatus.initial());
 
     const blocked = RegistrationBlockedFailure(retryAt: null, source: 'test');
-    when(
-      () => registerUser(any()),
-    ).thenAnswer((_) async => const Left(blocked));
+    when(() => registerUser(any()))
+        .thenAnswer((_) async => const Left(blocked));
     bloc.add(const RegistrationEvent.submitted());
     await pumpEventQueue();
     bloc.add(const RegistrationEvent.displayNameChanged('Aig'));

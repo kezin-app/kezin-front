@@ -38,14 +38,8 @@ void main() {
     expect(model.userId, entity.userId);
     expect(model.language, entity.language);
     expect(model.theme, entity.theme);
-    expect(
-      model.pushNotificationsEnabled,
-      entity.pushNotificationsEnabled,
-    );
-    expect(
-      model.emailNotificationsEnabled,
-      entity.emailNotificationsEnabled,
-    );
+    expect(model.pushNotificationsEnabled, entity.pushNotificationsEnabled);
+    expect(model.emailNotificationsEnabled, entity.emailNotificationsEnabled);
     expect(
       model.marketingNotificationsEnabled,
       entity.marketingNotificationsEnabled,

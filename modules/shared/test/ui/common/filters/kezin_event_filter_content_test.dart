@@ -71,10 +71,7 @@ void main() {
     expect(selected, ['Сегодня']);
     // The selected own-dates chip reopens the picker instead of clearing.
     log.clear();
-    await pumpProduct(
-      tester,
-      eventFilters(log: log, selectedDateId: 'range'),
-    );
+    await pumpProduct(tester, eventFilters(log: log, selectedDateId: 'range'));
     await tester.tap(find.text('Свои даты'));
     expect(log, ['custom dates']);
     expect(
@@ -138,9 +135,7 @@ void main() {
     );
   });
 
-  testWidgets('asserts: options, unique ids, known selections', (
-    tester,
-  ) async {
+  testWidgets('asserts: options, unique ids, known selections', (tester) async {
     Future<void> expectAssert(Widget widget) async {
       // Bounded, so the error widget does not overflow the stage.
       await pumpProduct(tester, bounded(widget, height: 100));
@@ -195,9 +190,7 @@ void main() {
     handle.dispose();
   });
 
-  testWidgets('every chip group is announced with its title', (
-    tester,
-  ) async {
+  testWidgets('every chip group is announced with its title', (tester) async {
     final handle = tester.ensureSemantics();
     await pumpProduct(tester, eventFilters());
     for (final (chip, title) in [
@@ -214,9 +207,7 @@ void main() {
     handle.dispose();
   });
 
-  testWidgets('keyboard: Tab reaches a chip, Space toggles it', (
-    tester,
-  ) async {
+  testWidgets('keyboard: Tab reaches a chip, Space toggles it', (tester) async {
     final log = <String>[];
     await pumpProduct(tester, eventFilters(log: log));
     bool focused(String label) =>

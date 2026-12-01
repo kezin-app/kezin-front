@@ -28,5 +28,13 @@
   "settingsOfflineTitle": "Байланыс жоқ",
   "settingsErrorTitle": "Баптауларды жүктеу мүмкін болмады",
   "settingsRetry": "Қайталау",
-  "settingsLoadingDescription": "Бір сәт."
+  "settingsLoadingDescription": "Бір сәт.",
+  "settingsConsentPersonalDataLabel": "Жеке деректерді өңдеу",
+  "settingsConsentPersonalDataDescription": "Аккаунт болу үшін қажет. Қайтарып алсаңыз, аккаунт жойылады.",
+  "settingsWithdrawTitle": "Бұл келісімді қайтарып аласыз ба?",
+  "settingsWithdrawMessage": "Онсыз Kezin аккаунтыңызды сақтай алмайды. Жалғастырсаңыз, аккаунтты жою басталады: не болатынын көресіз және жоюдан бұрын растайсыз.",
+  "settingsWithdrawContinue": "Жалғастыру",
+  "settingsDeleteAccount": "Аккаунтты жою",
+  "dismiss": "Бас тарту",
+  "settingsDownloadData": "Деректерімді жүктеу"
 }

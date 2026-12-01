@@ -61,10 +61,42 @@ class SettingsScreen extends StatelessWidget implements AutoRouteWrapper {
             onNotificationsTap: () => unawaited(
               context.router.push(const UserPreferencesNotificationsRoute()),
             ),
+            onDownloadData: () =>
+                context.openClientRoute(const DataExportRouteContract()),
+            onDeleteAccount: () =>
+                context.openClientRoute(const DeleteAccountRouteContract()),
+            onWithdrawPersonalData: () =>
+                unawaited(_confirmWithdrawal(context)),
           ),
         ),
       ),
     );
+  }
+
+  /// Withdrawing C1 is treated as deleting the account after a confirmation
+  /// (BRQ-02 A7, BRQ-01 R9): on "Continue" the deletion flow opens with the
+  /// consent-withdrawn reason, and the user still confirms there.
+  static Future<void> _confirmWithdrawal(BuildContext context) async {
+    final l10n = context.l10n;
+    final proceed = await KezinAlert.show<bool>(
+      context,
+      title: l10n.settingsWithdrawTitle,
+      description: l10n.settingsWithdrawMessage,
+      tone: KezinOverlayTone.error,
+      primaryAction: KezinOverlayAction(
+        label: l10n.settingsWithdrawContinue,
+        value: true,
+        destructive: true,
+      ),
+      secondaryAction: KezinOverlayAction(label: l10n.dismiss, value: false),
+    );
+    if ((proceed ?? false) && context.mounted) {
+      context.openClientRoute(
+        const DeleteAccountRouteContract(
+          reason: DeleteAccountReason.consentWithdrawn,
+        ),
+      );
+    }
   }
 
   static String _languageName(BuildContext context, String? code) {

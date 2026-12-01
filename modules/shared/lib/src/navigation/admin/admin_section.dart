@@ -8,77 +8,56 @@ import 'package:shared/src/navigation/admin/admin_staff_role.dart';
 /// `apps/admin_app` when it is built.
 enum AdminSection {
   /// The moderation queue and cases (Epic 202).
-  moderation(
-    'moderation',
-    {
-      AdminStaffRole.superAdmin,
-      AdminStaffRole.admin,
-      AdminStaffRole.moderator,
-      AdminStaffRole.support,
-    },
-  ),
+  moderation('moderation', {
+    AdminStaffRole.superAdmin,
+    AdminStaffRole.admin,
+    AdminStaffRole.moderator,
+    AdminStaffRole.support,
+  }),
 
   /// Users and data-subject requests (Epic 203).
-  users(
-    'users',
-    {
-      AdminStaffRole.superAdmin,
-      AdminStaffRole.admin,
-      AdminStaffRole.moderator,
-      AdminStaffRole.support,
-    },
-  ),
+  users('users', {
+    AdminStaffRole.superAdmin,
+    AdminStaffRole.admin,
+    AdminStaffRole.moderator,
+    AdminStaffRole.support,
+  }),
 
   /// Event lookup and attendance (Epic 204).
-  events(
-    'events',
-    {
-      AdminStaffRole.superAdmin,
-      AdminStaffRole.admin,
-      AdminStaffRole.moderator,
-      AdminStaffRole.support,
-    },
-  ),
+  events('events', {
+    AdminStaffRole.superAdmin,
+    AdminStaffRole.admin,
+    AdminStaffRole.moderator,
+    AdminStaffRole.support,
+  }),
 
   /// The place catalog (Epic 205).
-  places(
-    'places',
-    {
-      AdminStaffRole.superAdmin,
-      AdminStaffRole.admin,
-      AdminStaffRole.moderator,
-      AdminStaffRole.support,
-    },
-  ),
+  places('places', {
+    AdminStaffRole.superAdmin,
+    AdminStaffRole.admin,
+    AdminStaffRole.moderator,
+    AdminStaffRole.support,
+  }),
 
   /// Metrics and users from Kazakhstan (Epic 206); not for Support
   /// (Q-ADMIN-SUPPORT-1).
-  metrics(
-    'metrics',
-    {
-      AdminStaffRole.superAdmin,
-      AdminStaffRole.admin,
-      AdminStaffRole.moderator,
-    },
-  ),
+  metrics('metrics', {
+    AdminStaffRole.superAdmin,
+    AdminStaffRole.admin,
+    AdminStaffRole.moderator,
+  }),
 
   /// Logs, legal documents and app configuration (Epic 207). Support
   /// reads legal versions and configuration, not the logs.
-  compliance(
-    'compliance',
-    {
-      AdminStaffRole.superAdmin,
-      AdminStaffRole.admin,
-      AdminStaffRole.moderator,
-      AdminStaffRole.support,
-    },
-  ),
+  compliance('compliance', {
+    AdminStaffRole.superAdmin,
+    AdminStaffRole.admin,
+    AdminStaffRole.moderator,
+    AdminStaffRole.support,
+  }),
 
   /// Security incidents (Epic 208).
-  incidents(
-    'incidents',
-    {AdminStaffRole.superAdmin, AdminStaffRole.admin},
-  );
+  incidents('incidents', {AdminStaffRole.superAdmin, AdminStaffRole.admin});
 
   const AdminSection(this.segment, this.roles);
 

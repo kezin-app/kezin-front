@@ -265,4 +265,14 @@ class ClientAppLocalizationsEn extends ClientAppLocalizations {
 
   @override
   String get otherProfileWallBenefitChats => 'Meetup chats and reminders';
+
+  @override
+  String get requestWallTitle => 'Register to open your request';
+
+  @override
+  String get requestWallDescription =>
+      'Your requests are visible only to you after you sign in. Registration takes a couple of minutes.';
+
+  @override
+  String get requestActionDownload => 'Download';
 }

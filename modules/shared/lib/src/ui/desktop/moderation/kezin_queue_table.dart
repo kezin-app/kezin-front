@@ -89,9 +89,8 @@ class KezinQueueTable extends StatelessWidget {
         KezinTableColumn(
           label: labels.caseColumn,
           width: 168,
-          cellBuilder: (context, row) => KezinTableCell.custom(
-            _CaseCell(row: row),
-          ),
+          cellBuilder: (context, row) =>
+              KezinTableCell.custom(_CaseCell(row: row)),
         ),
         KezinTableColumn(
           label: labels.kindColumn,
@@ -102,9 +101,8 @@ class KezinQueueTable extends StatelessWidget {
           label: labels.targetColumn,
           width: 240,
           flex: 2,
-          cellBuilder: (context, row) => KezinTableCell.custom(
-            _TargetCell(row: row),
-          ),
+          cellBuilder: (context, row) =>
+              KezinTableCell.custom(_TargetCell(row: row)),
         ),
         KezinTableColumn(
           label: labels.categoryColumn,
@@ -119,9 +117,8 @@ class KezinQueueTable extends StatelessWidget {
         KezinTableColumn(
           label: labels.statusColumn,
           width: 144,
-          cellBuilder: (context, row) => KezinTableCell.status(
-            KezinStatusLabel(label: row.statusLabel),
-          ),
+          cellBuilder: (context, row) =>
+              KezinTableCell.status(KezinStatusLabel(label: row.statusLabel)),
         ),
         KezinTableColumn(
           label: labels.reportsColumn,

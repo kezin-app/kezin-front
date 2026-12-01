@@ -53,3 +53,25 @@ swagger_parser:
       output_directory: lib/src/features/sessions/data/api
       generation:
         root_api_class_name: KezinSessionsApi
+    account_deletion:
+      schema_path: openapi/account_deletion.yaml
+      output_directory: lib/src/features/delete_account/data/api
+      generation:
+        root_api_class_name: KezinAccountDeletionApi
+    # `users_request_data_export` is called through `ApiClient.post`: it answers
+    # 200 or 202 and the generated client accepts one status (Story 102.8, D1).
+    data_export:
+      schema_path: openapi/data_export.yaml
+      output_directory: lib/src/features/data_export/data/api
+      generation:
+        root_api_class_name: KezinDataExportApi
+    commercial:
+      schema_path: openapi/commercial.yaml
+      output_directory: lib/src/features/commercial/data/api
+      generation:
+        root_api_class_name: KezinCommercialApi
+    requests:
+      schema_path: openapi/requests.yaml
+      output_directory: lib/src/features/my_requests/data/api
+      generation:
+        root_api_class_name: KezinRequestsApi

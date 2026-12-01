@@ -71,9 +71,7 @@ class KezinMobileHeader extends StatelessWidget {
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: context.kezinText.headlineMedium
-                                    ?.copyWith(
-                                      color: scheme.onSurface,
-                                    ),
+                                    ?.copyWith(color: scheme.onSurface),
                               ),
                             ),
                           ),

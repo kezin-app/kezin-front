@@ -23,9 +23,8 @@ void main() {
   group('AuthPhoneBloc', () {
     test('ignores Get code while a code is being sent', () async {
       final pending = Completer<SmsCodeRequestResult>();
-      when(
-        () => repository.requestSmsCode(any()),
-      ).thenAnswer((_) => pending.future);
+      when(() => repository.requestSmsCode(any()))
+          .thenAnswer((_) => pending.future);
       final bloc = AuthPhoneBloc(RequestSmsCodeUseCase(repository));
       addTearDown(bloc.close);
 
@@ -42,9 +41,8 @@ void main() {
     test(
       'ignores Get code while the code step is open, until it closes',
       () async {
-        when(
-          () => repository.requestSmsCode(any()),
-        ).thenAnswer((_) async => Right(smsCodeRequest(DateTime.utc(2026))));
+        when(() => repository.requestSmsCode(any()))
+            .thenAnswer((_) async => Right(smsCodeRequest(DateTime.utc(2026))));
         final bloc = AuthPhoneBloc(RequestSmsCodeUseCase(repository));
         addTearDown(bloc.close);
 
@@ -97,9 +95,8 @@ void main() {
 
     test('ignores a second code while one is being verified', () async {
       final pending = Completer<Either<Failure, SignInOutcome>>();
-      when(
-        () => repository.verifySmsCode(any()),
-      ).thenAnswer((_) => pending.future);
+      when(() => repository.verifySmsCode(any()))
+          .thenAnswer((_) => pending.future);
       final bloc = codeBloc()
         ..add(const AuthCodeEvent.submitted('000000'))
         ..add(const AuthCodeEvent.submitted('111111'));

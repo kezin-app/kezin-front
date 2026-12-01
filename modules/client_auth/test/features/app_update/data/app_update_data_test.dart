@@ -91,9 +91,8 @@ void main() {
     });
 
     test('no version gate maps to null', () async {
-      when(() => remote.getConfig()).thenAnswer(
-        (_) async => const AppConfigResponse(versionGate: null),
-      );
+      when(() => remote.getConfig())
+          .thenAnswer((_) async => const AppConfigResponse(versionGate: null));
 
       final result = await repository.versionGate();
 
@@ -154,9 +153,8 @@ void main() {
         values[i.namedArguments[#key] as String] =
             i.namedArguments[#value] as String;
       });
-      when(() => storage.read(key: any(named: 'key'))).thenAnswer(
-        (i) async => values[i.namedArguments[#key] as String],
-      );
+      when(() => storage.read(key: any(named: 'key')))
+          .thenAnswer((i) async => values[i.namedArguments[#key] as String]);
       store = LocalAppUpdateDismissalStore(storage);
     });
 

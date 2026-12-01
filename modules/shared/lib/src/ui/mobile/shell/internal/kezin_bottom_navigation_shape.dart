@@ -77,14 +77,7 @@ class KezinBottomNavigationShape extends ShapeBorder {
           cx + _midX,
           top - _midY,
         )
-        ..cubicTo(
-          cx + _c2x,
-          top - _c2y,
-          cx + _c1x,
-          top,
-          cx + _halfWidth,
-          top,
-        );
+        ..cubicTo(cx + _c2x, top - _c2y, cx + _c1x, top, cx + _halfWidth, top);
     }
     path
       ..lineTo(w - r, top)

@@ -101,4 +101,30 @@ class ClientPreferencesLocalizationsEn extends ClientPreferencesLocalizations {
 
   @override
   String get settingsLoadingDescription => 'Just a moment.';
+
+  @override
+  String get settingsConsentPersonalDataLabel => 'Personal data processing';
+
+  @override
+  String get settingsConsentPersonalDataDescription =>
+      'Needed to have an account. Withdrawing it deletes your account.';
+
+  @override
+  String get settingsWithdrawTitle => 'Withdraw this consent?';
+
+  @override
+  String get settingsWithdrawMessage =>
+      'Without it Kezin cannot keep your account. Continuing starts the deletion of your account; you will see what happens and confirm before anything is deleted.';
+
+  @override
+  String get settingsWithdrawContinue => 'Continue';
+
+  @override
+  String get settingsDeleteAccount => 'Delete account';
+
+  @override
+  String get dismiss => 'Cancel';
+
+  @override
+  String get settingsDownloadData => 'Download my data';
 }

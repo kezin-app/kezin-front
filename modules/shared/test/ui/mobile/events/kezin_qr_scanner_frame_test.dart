@@ -123,10 +123,7 @@ void main() {
       tester.getSemantics(find.text(_checking)),
       isSemantics(label: _checking, isLiveRegion: true),
     );
-    expect(
-      find.bySemanticsLabel(RegExp('Loading|Загрузка')),
-      findsNothing,
-    );
+    expect(find.bySemanticsLabel(RegExp('Loading|Загрузка')), findsNothing);
     handle.dispose();
   });
 
@@ -142,10 +139,7 @@ void main() {
     await pumpProduct(tester, _scanner(), width: 440);
     expect(dimOf(), isNull);
     await pumpProduct(tester, _scanner(preview: true), width: 440);
-    expect(
-      dimOf(),
-      light.scrim.withValues(alpha: KezinState.scannerScrim),
-    );
+    expect(dimOf(), light.scrim.withValues(alpha: KezinState.scannerScrim));
   });
 
   testWidgets('the progress uses the dark theme', (tester) async {
@@ -161,12 +155,7 @@ void main() {
   testWidgets('360 high at text scale 2: the whole hint is visible', (
     tester,
   ) async {
-    await pumpProduct(
-      tester,
-      _scanner(height: 360),
-      width: 440,
-      textScale: 2,
-    );
+    await pumpProduct(tester, _scanner(height: 360), width: 440, textScale: 2);
     expect(tester.takeException(), isNull);
     final box = tester.getRect(find.byType(KezinQrScannerFrame));
     final hint = tester.getRect(find.text(_scanning));

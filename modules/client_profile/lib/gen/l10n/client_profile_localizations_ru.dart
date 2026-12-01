@@ -525,4 +525,282 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
 
   @override
   String get sessionsErrorTitle => 'Не удалось загрузить устройства';
+
+  @override
+  String get deleteAccountTitle => 'Удаление аккаунта';
+
+  @override
+  String get deleteAccountHeadline => 'Удалить аккаунт?';
+
+  @override
+  String get deleteAccountIntro => 'Прежде чем продолжить, вот что произойдёт:';
+
+  @override
+  String deleteAccountEvents(int events, int participants) {
+    String _temp0 = intl.Intl.pluralLogic(
+      events,
+      locale: localeName,
+      other:
+          'Ваши $events предстоящих событий будут отменены, участников ($participants) уведомят.',
+      many:
+          'Ваши $events предстоящих событий будут отменены, участников ($participants) уведомят.',
+      few:
+          'Ваши $events предстоящих события будут отменены, участников ($participants) уведомят.',
+      one:
+          'Ваше предстоящее событие будет отменено, участников ($participants) уведомят.',
+      zero: 'У вас нет предстоящих событий для отмены.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deleteAccountJoins(int joins, int waitlist) {
+    String _temp0 = intl.Intl.pluralLogic(
+      joins,
+      locale: localeName,
+      other: '$joins событий, в которых вы участвуете, уберут из ваших планов.',
+      many: '$joins событий, в которых вы участвуете, уберут из ваших планов.',
+      few: '$joins события, в которых вы участвуете, уберут из ваших планов.',
+      one: '$joins событие, в котором вы участвуете, уберут из ваших планов.',
+      zero: 'Вы ни в одном событии не участвуете.',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      waitlist,
+      locale: localeName,
+      other: 'Вы также покинете $waitlist листов ожидания.',
+      many: 'Вы также покинете $waitlist листов ожидания.',
+      few: 'Вы также покинете $waitlist листа ожидания.',
+      one: 'Вы также покинете $waitlist лист ожидания.',
+      zero: '',
+    );
+    return '$_temp0 $_temp1';
+  }
+
+  @override
+  String deleteAccountErasure(int days) {
+    return 'Ваши персональные данные будут удалены не позднее чем через $days рабочих дней. Вы выйдете сразу и больше не сможете войти.';
+  }
+
+  @override
+  String get deleteAccountDeletedUser =>
+      'Другие люди увидят ваш профиль как «Удалённый пользователь».';
+
+  @override
+  String get deleteAccountAction => 'Удалить аккаунт';
+
+  @override
+  String get deleteAccountDialogTitle => 'Удалить аккаунт?';
+
+  @override
+  String get deleteAccountDialogMessage => 'Это нельзя отменить.';
+
+  @override
+  String get deleteAccountConfirm => 'Удалить аккаунт';
+
+  @override
+  String get deleteAccountLoadingTitle => 'Проверяем аккаунт';
+
+  @override
+  String get deleteAccountErrorTitle => 'Не удалось загрузить сведения';
+
+  @override
+  String get dataExportTitle => 'Скачать мои данные';
+
+  @override
+  String get dataExportIntro =>
+      'Вы можете получить копию своих данных: профиль, согласия, события, которые вы организовали и в которых участвовали, посещаемость, ваши сообщения и поданные жалобы. Копия готовится файлом, обычно в течение суток и не позднее чем через 15 рабочих дней.';
+
+  @override
+  String dataExportPreparing(String requested, String due) {
+    return 'Готовится. Запрошено $requested; будет готово не позднее $due.';
+  }
+
+  @override
+  String dataExportReady(String expires) {
+    return 'Готово. Ссылка в приложении действует до $expires.';
+  }
+
+  @override
+  String get dataExportExpired =>
+      'Срок ссылки истёк. Можно запросить новую копию.';
+
+  @override
+  String dataExportNextRequest(String when) {
+    return 'Запросить снова можно после $when.';
+  }
+
+  @override
+  String get dataExportRequest => 'Запросить копию';
+
+  @override
+  String get dataExportRequestNew => 'Запросить новую копию';
+
+  @override
+  String get dataExportRefresh => 'Обновить статус';
+
+  @override
+  String get dataExportDownload => 'Скачать';
+
+  @override
+  String get dataExportLoadingTitle => 'Проверяем копию данных';
+
+  @override
+  String get dataExportErrorTitle => 'Не удалось загрузить статус';
+
+  @override
+  String get commercialTitle => 'Я организую на коммерческой основе';
+
+  @override
+  String get commercialDescription =>
+      'Включите, если берёте с участников плату за свои события вне Kezin: тренеры, клубы, площадки и гиды. Тогда это обязательно. В профиле и на карточках событий появится «Коммерческий»; метка — ваше собственное заявление.';
+
+  @override
+  String get commercialSetByModerator =>
+      'Метку «Коммерческий» в вашем профиле поставил модератор, поэтому снять её нельзя.';
+
+  @override
+  String get myRequestsTitle => 'Мои запросы';
+
+  @override
+  String get requestsChipActive => 'Активные';
+
+  @override
+  String get requestsChipCompleted => 'Завершённые';
+
+  @override
+  String get requestsEmptyActiveTitle => 'Активных запросов нет';
+
+  @override
+  String get requestsEmptyCompletedTitle => 'Завершённых запросов нет';
+
+  @override
+  String get requestsEmptyDescription =>
+      'Здесь появятся обжалования, заявки на участие, выгрузки данных и поданные вами жалобы.';
+
+  @override
+  String get requestsOfflineNote =>
+      'Нет подключения. Показан последний загруженный список.';
+
+  @override
+  String get requestsOfflineTitle => 'Нет подключения';
+
+  @override
+  String get requestsErrorTitle => 'Не удалось загрузить запросы';
+
+  @override
+  String get requestsLoadingTitle => 'Загружаем запросы';
+
+  @override
+  String requestRowSubtitle(String subject, String date) {
+    return '$subject · $date';
+  }
+
+  @override
+  String get requestTypeAppeal => 'Обжалование';
+
+  @override
+  String get requestTypeJoinRequest => 'Заявка на участие';
+
+  @override
+  String get requestTypeExport => 'Выгрузка данных';
+
+  @override
+  String get requestTypeReport => 'Жалоба';
+
+  @override
+  String get requestTypeModerationDecision => 'Решение модерации';
+
+  @override
+  String get requestTypeOther => 'Запрос';
+
+  @override
+  String get requestStatusPending => 'Ждёт организатора';
+
+  @override
+  String get requestStatusApproved => 'Одобрено';
+
+  @override
+  String get requestStatusApprovedWaitlisted => 'Одобрено, в листе ожидания';
+
+  @override
+  String get requestStatusDeclined => 'Отклонено';
+
+  @override
+  String get requestStatusExpired => 'Истекло';
+
+  @override
+  String get requestStatusCancelled => 'Отменено';
+
+  @override
+  String get requestStatusUnderReview => 'На рассмотрении';
+
+  @override
+  String get requestStatusUpheld => 'Обжалование удовлетворено';
+
+  @override
+  String get requestStatusRejected => 'Отклонено';
+
+  @override
+  String get requestStatusResolved => 'Решено';
+
+  @override
+  String get requestStatusReceived => 'Получено';
+
+  @override
+  String get requestStatusInReview => 'На рассмотрении';
+
+  @override
+  String get requestStatusAnswered => 'Получен ответ';
+
+  @override
+  String get requestStatusClosed => 'Закрыто';
+
+  @override
+  String get requestStatusPreparing => 'Готовится';
+
+  @override
+  String get requestStatusReady => 'Готово';
+
+  @override
+  String get requestStatusApplied => 'Применено';
+
+  @override
+  String get requestStatusAppealed => 'Обжаловано';
+
+  @override
+  String get requestStatusLifted => 'Снято';
+
+  @override
+  String get requestStatusOther => 'Обновлено';
+
+  @override
+  String get requestDetailTitle => 'Запрос';
+
+  @override
+  String get requestDetailTimeline => 'Статус';
+
+  @override
+  String get requestDetailReason => 'Причина';
+
+  @override
+  String get requestDetailReplyActionTaken => 'Меры приняты.';
+
+  @override
+  String get requestDetailReplyNoViolation => 'Нарушений не найдено.';
+
+  @override
+  String requestDetailDeadline(String date) {
+    return 'Ответ до $date';
+  }
+
+  @override
+  String requestDetailActionUntil(String date) {
+    return 'Доступно до $date';
+  }
+
+  @override
+  String get requestDetailNotFound => 'Этого запроса больше нет.';
+
+  @override
+  String get requestDetailActionFailed => 'Не получилось. Повторите попытку.';
 }

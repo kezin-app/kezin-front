@@ -14,9 +14,8 @@ class MaintenanceRepositoryImpl implements MaintenanceRepository {
   @override
   FutureEither<MaintenanceWindow?> window({bool force = false}) async {
     try {
-      final maintenance = (await _remoteDataSource.getConfig(
-        force: force,
-      )).maintenance;
+      final maintenance = (await _remoteDataSource.getConfig(force: force))
+          .maintenance;
       if (maintenance == null) return const Right(null);
       final startsAt = maintenance.startsAt;
       final endsAt = maintenance.endsAt;

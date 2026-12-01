@@ -11,6 +11,7 @@ class RegistrationData extends Equatable {
     required this.cities,
     required this.categories,
     required this.defaultCityId,
+    this.guestChoices = const GuestChoices(),
   });
 
   /// One per [LegalDocumentType], each required type present.
@@ -25,6 +26,10 @@ class RegistrationData extends Equatable {
   /// The city preselected for confirmation (Almaty).
   final String defaultCityId;
 
+  /// What the user chose as a guest, kept on the device: preselected here
+  /// (BRQ-01 S2 step 3, AC11). Empty when skipped or never made.
+  final GuestChoices guestChoices;
+
   /// The current version of [type].
   LegalDocument? document(LegalDocumentType type) {
     for (final document in documents) {
@@ -34,5 +39,11 @@ class RegistrationData extends Equatable {
   }
 
   @override
-  List<Object?> get props => [documents, cities, categories, defaultCityId];
+  List<Object?> get props => [
+    documents,
+    cities,
+    categories,
+    defaultCityId,
+    guestChoices,
+  ];
 }

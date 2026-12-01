@@ -215,10 +215,7 @@ void main() {
     await call();
     verify(
       () => holder.hold(
-        const AccountRestriction(
-          status: UserStatus.suspended,
-          reason: 'Spam',
-        ),
+        const AccountRestriction(status: UserStatus.suspended, reason: 'Spam'),
       ),
     ).called(1);
 

@@ -239,9 +239,8 @@ class _HeaderBarState extends State<_HeaderBar> {
         child: Scrollbar(
           controller: _scroll,
           child: ScrollConfiguration(
-            behavior: ScrollConfiguration.of(
-              context,
-            ).copyWith(scrollbars: false),
+            behavior: ScrollConfiguration.of(context)
+                .copyWith(scrollbars: false),
             child: SingleChildScrollView(
               controller: _scroll,
               scrollDirection: Axis.horizontal,

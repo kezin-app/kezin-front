@@ -65,10 +65,7 @@ void main() {
   });
 
   testWidgets('read: Surface, label/large, no dot', (tester) async {
-    await pumpProduct(
-      tester,
-      _item(KezinNotificationType.update, read: true),
-    );
+    await pumpProduct(tester, _item(KezinNotificationType.update, read: true));
     expect(fillOf(tester), theme.colorScheme.surface);
     expect(
       tester.widget<Text>(find.text('Место сбора изменилось')).style?.fontSize,
@@ -122,11 +119,7 @@ void main() {
   testWidgets('without onTap the item is static; unbounded 560', (
     tester,
   ) async {
-    await pumpProduct(
-      tester,
-      _item(KezinNotificationType.chat),
-      width: null,
-    );
+    await pumpProduct(tester, _item(KezinNotificationType.chat), width: null);
     expect(find.byType(KezinPressable), findsNothing);
     expect(tester.getSize(item).width, KezinSize.productPanelWidth);
   });

@@ -4,7 +4,7 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'user_commercial_state.g.dart';
 
-/// Slice of the contract schema; `set_by` is owner-only and not read here (Story 102.9).
+/// Slice of the contract schema; `set_by` tells whether a moderator set the badge, which the owner cannot turn off (Story 102.9).
 @JsonSerializable(
   explicitToJson: true,
   includeIfNull: true,
@@ -13,6 +13,7 @@ part 'user_commercial_state.g.dart';
 class UserCommercialState {
   const UserCommercialState({
     required this.isCommercial,
+    this.setBy,
     this.additionalProperties = const {},
   });
 
@@ -22,7 +23,10 @@ class UserCommercialState {
   @JsonKey(name: "is_commercial", required: true, disallowNullValue: true)
   final bool isCommercial;
 
-  static const _knownKeys = <String>{"is_commercial"};
+  @JsonKey(name: "set_by", includeIfNull: false)
+  final String? setBy;
+
+  static const _knownKeys = <String>{"is_commercial", "set_by"};
 
   @JsonKey(
     readValue: UserCommercialState._extras,

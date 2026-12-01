@@ -335,11 +335,7 @@ class _Body extends StatelessWidget {
           if (location != null && location.isNotEmpty)
             _MetaRow(icon: KezinIcons.mapPin, text: location),
           if (participants != null && participants.isNotEmpty)
-            _MetaRow(
-              icon: KezinIcons.person,
-              text: participants,
-              maxLines: 1,
-            ),
+            _MetaRow(icon: KezinIcons.person, text: participants, maxLines: 1),
           if (hasOrganizer)
             _Organizer(
               name: organizerName,

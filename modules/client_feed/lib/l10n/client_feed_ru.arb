@@ -1,0 +1,14 @@
+{
+  "@@locale": "ru",
+  "onboardingTitle": "Добро пожаловать в Kezin",
+  "onboardingDescription": "Выберите город и то, что вам нравится, и лента подстроится. Это можно пропустить. Выбор остаётся на этом телефоне, аккаунт не нужен.",
+  "onboardingCityLabel": "Город",
+  "onboardingInterestsTitle": "Интересы",
+  "onboardingContinue": "Продолжить",
+  "onboardingSkip": "Пропустить",
+  "onboardingRetry": "Повторить",
+  "onboardingLoadingTitle": "Загрузка",
+  "onboardingOfflineTitle": "Нет подключения",
+  "onboardingErrorTitle": "Не удалось загрузить варианты",
+  "onboardingLoadingDescription": "Минуту."
+}

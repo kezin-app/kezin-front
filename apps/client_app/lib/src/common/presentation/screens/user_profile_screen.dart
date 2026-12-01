@@ -25,6 +25,12 @@ class UserProfileScreen extends StatefulWidget implements AutoRouteWrapper {
             context.di<OwnProfileBloc>()..add(const OwnProfileEvent.started()),
       ),
       BlocProvider(create: (context) => context.di<ProfilePhotosBloc>()),
+      BlocProvider(create: (context) => context.di<CommercialBloc>()),
+      BlocProvider(
+        create: (context) =>
+            context.di<RequestsSummaryBloc>()
+              ..add(const RequestsSummaryEvent.started()),
+      ),
     ],
     child: this,
   );
@@ -90,6 +96,8 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
               SliverToBoxAdapter(
                 child: KezinListView(
                   groups: [
+                    const _CommercialGroup(),
+                    MyRequestsRow(onTap: () => push(const MyRequestsRoute())),
                     UserPreferencesItemsList(
                       onNotificationsTap: () =>
                           push(const UserPreferencesNotificationsRoute()),
@@ -139,4 +147,31 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
       ),
     );
   }
+}
+
+/// "I organize commercially" under the own profile (Story 102.9): only once
+/// the profile is loaded, because the switch shows what the profile says.
+class _CommercialGroup extends StatelessWidget implements KezinGroupedRow {
+  const _CommercialGroup();
+
+  @override
+  bool get hasLeading => false;
+
+  @override
+  Widget build(BuildContext context) =>
+      BlocBuilder<OwnProfileBloc, OwnProfileState>(
+        buildWhen: (previous, current) =>
+            previous.profile?.isCommercial != current.profile?.isCommercial ||
+            previous.profile?.isCommercialSetByModerator !=
+                current.profile?.isCommercialSetByModerator ||
+            (previous.profile == null) != (current.profile == null),
+        builder: (context, state) {
+          final profile = state.profile;
+          if (profile == null) return const SizedBox.shrink();
+          return CommercialStatusGroup(
+            isCommercial: profile.isCommercial,
+            setByModerator: profile.isCommercialSetByModerator,
+          );
+        },
+      );
 }
