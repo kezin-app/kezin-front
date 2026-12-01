@@ -790,5 +790,94 @@
   "eventEditorMeetingNoteLabel": "Note for the meeting point",
   "@eventEditorMeetingNoteLabel": {
     "description": "Label of the Meeting Point note."
+  },
+  "eventEditorPhotosLabel": "Photos",
+  "@eventEditorPhotosLabel": {
+    "description": "Heading of the photos section (BRQ-04 R7)."
+  },
+  "eventEditorPhotosHint": "Up to 5 photos, JPEG, PNG or HEIC, up to 10 MB each. The first one is the cover.",
+  "@eventEditorPhotosHint": {
+    "description": "Hint of the photos section."
+  },
+  "eventEditorPhotosAdd": "Add photos",
+  "@eventEditorPhotosAdd": {
+    "description": "Opens the device picker."
+  },
+  "eventEditorPhotoAltLabel": "Photo description",
+  "@eventEditorPhotoAltLabel": {
+    "description": "Label of the alt text field of a photo (BRQ-04 R7)."
+  },
+  "eventEditorPhotoAltHelper": "Describe what the photo shows, for people who cannot see it.",
+  "@eventEditorPhotoAltHelper": {
+    "description": "Helper of the alt text field."
+  },
+  "eventEditorPhotoCover": "Cover",
+  "@eventEditorPhotoCover": {
+    "description": "Label of the first photo."
+  },
+  "eventEditorPhotoMoveUp": "Move up",
+  "@eventEditorPhotoMoveUp": {
+    "description": "Moves a photo up; the first photo is the cover."
+  },
+  "eventEditorPhotoMoveDown": "Move down",
+  "@eventEditorPhotoMoveDown": {
+    "description": "Moves a photo down."
+  },
+  "eventEditorPhotoRemove": "Remove photo",
+  "@eventEditorPhotoRemove": {
+    "description": "Removes a photo from the event."
+  },
+  "eventEditorPhotoUploading": "Uploading {filename}",
+  "@eventEditorPhotoUploading": {
+    "description": "A photo that is being uploaded.",
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "eventEditorPhotoTooLarge": "{filename} is over 10 MB",
+  "@eventEditorPhotoTooLarge": {
+    "description": "Reason: file over the limit.",
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "eventEditorPhotoUnsupported": "{filename} is not a JPEG, PNG or HEIC photo",
+  "@eventEditorPhotoUnsupported": {
+    "description": "Reason: format not allowed.",
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "eventEditorPhotoUnreadable": "{filename} could not be used and was removed",
+  "@eventEditorPhotoUnreadable": {
+    "description": "Reason: the content check rejected the image (BRQ-04 A17).",
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "eventEditorPhotoFailed": "{filename} did not upload. Try adding it again.",
+  "@eventEditorPhotoFailed": {
+    "description": "Reason: the upload failed.",
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "eventEditorPhotoDismiss": "Got it",
+  "@eventEditorPhotoDismiss": {
+    "description": "Dismisses a refused photo."
+  },
+  "eventEditorErrorPhotoAlt": "Describe this photo",
+  "@eventEditorErrorPhotoAlt": {
+    "description": "Error on a photo without alt text (BRQ-04 A17, AC15)."
   }
 }

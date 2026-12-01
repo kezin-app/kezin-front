@@ -26,5 +26,8 @@ sealed class EventEditorState with _$EventEditorState {
     /// The place of "Create an event here", set on an empty form and on "New
     /// event".
     DraftLocation? placeLocation,
+
+    /// Photos uploading or refused, not yet part of the Draft.
+    @Default(<PhotoUpload>[]) List<PhotoUpload> uploads,
   }) = _EventEditorState;
 }

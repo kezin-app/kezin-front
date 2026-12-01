@@ -161,5 +161,21 @@
   "eventEditorMeetingPointLabel": "Кездесу нүктесі (міндетті емес)",
   "eventEditorMeetingPointAdd": "Кездесу нүктесін қосу",
   "eventEditorMeetingPointRemove": "Алып тастау",
-  "eventEditorMeetingNoteLabel": "Кездесу нүктесіне түсініктеме"
+  "eventEditorMeetingNoteLabel": "Кездесу нүктесіне түсініктеме",
+  "eventEditorPhotosLabel": "Фото",
+  "eventEditorPhotosHint": "5 фотоға дейін, JPEG, PNG немесе HEIC, әрқайсысы 10 МБ-қа дейін. Біріншісі — мұқаба.",
+  "eventEditorPhotosAdd": "Фото қосу",
+  "eventEditorPhotoAltLabel": "Фото сипаттамасы",
+  "eventEditorPhotoAltHelper": "Фотода не бар екенін, оны көре алмайтындарға сипаттаңыз.",
+  "eventEditorPhotoCover": "Мұқаба",
+  "eventEditorPhotoMoveUp": "Жоғары",
+  "eventEditorPhotoMoveDown": "Төмен",
+  "eventEditorPhotoRemove": "Фотоны алып тастау",
+  "eventEditorPhotoUploading": "{filename} жүктелуде",
+  "eventEditorPhotoTooLarge": "{filename} 10 МБ-тан үлкен",
+  "eventEditorPhotoUnsupported": "{filename} — JPEG, PNG немесе HEIC фотосы емес",
+  "eventEditorPhotoUnreadable": "{filename} жарамады және алынып тасталды",
+  "eventEditorPhotoFailed": "{filename} жүктелмеді. Қайта қосып көріңіз.",
+  "eventEditorPhotoDismiss": "Түсінікті",
+  "eventEditorErrorPhotoAlt": "Осы фотоны сипаттаңыз"
 }

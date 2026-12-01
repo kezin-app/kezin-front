@@ -1,3 +1,4 @@
+import 'package:client_events/src/features/event_editor/domain/entities/draft_photo.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft_options.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
@@ -73,6 +74,9 @@ abstract class EventDraft with _$EventDraft {
     DraftRestriction? restriction,
     DraftSkillLevel? skillLevel,
     @Default('') String equipment,
+
+    /// Up to 5 photos; the first is the cover (BRQ-04 R7).
+    @Default(<DraftPhoto>[]) List<DraftPhoto> photos,
   }) = _EventDraft;
 
   const EventDraft._();
@@ -92,5 +96,6 @@ abstract class EventDraft with _$EventDraft {
       languages.isEmpty &&
       restriction == null &&
       skillLevel == null &&
-      equipment.trim().isEmpty;
+      equipment.trim().isEmpty &&
+      photos.isEmpty;
 }

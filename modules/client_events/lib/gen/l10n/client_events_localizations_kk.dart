@@ -596,4 +596,64 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get eventEditorMeetingNoteLabel => 'Кездесу нүктесіне түсініктеме';
+
+  @override
+  String get eventEditorPhotosLabel => 'Фото';
+
+  @override
+  String get eventEditorPhotosHint =>
+      '5 фотоға дейін, JPEG, PNG немесе HEIC, әрқайсысы 10 МБ-қа дейін. Біріншісі — мұқаба.';
+
+  @override
+  String get eventEditorPhotosAdd => 'Фото қосу';
+
+  @override
+  String get eventEditorPhotoAltLabel => 'Фото сипаттамасы';
+
+  @override
+  String get eventEditorPhotoAltHelper =>
+      'Фотода не бар екенін, оны көре алмайтындарға сипаттаңыз.';
+
+  @override
+  String get eventEditorPhotoCover => 'Мұқаба';
+
+  @override
+  String get eventEditorPhotoMoveUp => 'Жоғары';
+
+  @override
+  String get eventEditorPhotoMoveDown => 'Төмен';
+
+  @override
+  String get eventEditorPhotoRemove => 'Фотоны алып тастау';
+
+  @override
+  String eventEditorPhotoUploading(String filename) {
+    return '$filename жүктелуде';
+  }
+
+  @override
+  String eventEditorPhotoTooLarge(String filename) {
+    return '$filename 10 МБ-тан үлкен';
+  }
+
+  @override
+  String eventEditorPhotoUnsupported(String filename) {
+    return '$filename — JPEG, PNG немесе HEIC фотосы емес';
+  }
+
+  @override
+  String eventEditorPhotoUnreadable(String filename) {
+    return '$filename жарамады және алынып тасталды';
+  }
+
+  @override
+  String eventEditorPhotoFailed(String filename) {
+    return '$filename жүктелмеді. Қайта қосып көріңіз.';
+  }
+
+  @override
+  String get eventEditorPhotoDismiss => 'Түсінікті';
+
+  @override
+  String get eventEditorErrorPhotoAlt => 'Осы фотоны сипаттаңыз';
 }

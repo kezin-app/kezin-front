@@ -1,3 +1,4 @@
+import 'package:client_events/src/features/event_editor/domain/entities/draft_photo.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft_options.dart';
 
@@ -46,6 +47,14 @@ extension EventDraftJson on EventDraft {
     },
     'skill_level': skillLevel?.wire,
     'equipment': equipment,
+    'photos': [
+      for (final photo in photos)
+        {
+          'media_id': photo.mediaId,
+          'url': photo.url,
+          'alt_text': photo.altText,
+        },
+    ],
   };
 
   static EventDraft fromJson(Map<String, Object?> json) {
@@ -101,6 +110,21 @@ extension EventDraftJson on EventDraft {
           : null,
       skillLevel: DraftSkillLevel.fromWire(json['skill_level']),
       equipment: (json['equipment'] as String?) ?? '',
+      photos: [
+        for (final photo in (json['photos'] as List<Object?>? ?? const []))
+          if (photo is Map<String, Object?>) ?_photo(photo),
+      ],
     );
   }
+}
+
+DraftPhoto? _photo(Map<String, Object?> json) {
+  final mediaId = json['media_id'];
+  final url = json['url'];
+  if (mediaId is! String || url is! String) return null;
+  return DraftPhoto(
+    mediaId: mediaId,
+    url: url,
+    altText: (json['alt_text'] as String?) ?? '',
+  );
 }

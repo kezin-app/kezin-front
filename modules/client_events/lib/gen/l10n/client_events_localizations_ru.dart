@@ -602,4 +602,64 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
 
   @override
   String get eventEditorMeetingNoteLabel => 'Пояснение к точке сбора';
+
+  @override
+  String get eventEditorPhotosLabel => 'Фото';
+
+  @override
+  String get eventEditorPhotosHint =>
+      'До 5 фото в формате JPEG, PNG или HEIC, до 10 МБ каждое. Первое — обложка.';
+
+  @override
+  String get eventEditorPhotosAdd => 'Добавить фото';
+
+  @override
+  String get eventEditorPhotoAltLabel => 'Описание фото';
+
+  @override
+  String get eventEditorPhotoAltHelper =>
+      'Опишите, что на фото, для тех, кто его не видит.';
+
+  @override
+  String get eventEditorPhotoCover => 'Обложка';
+
+  @override
+  String get eventEditorPhotoMoveUp => 'Выше';
+
+  @override
+  String get eventEditorPhotoMoveDown => 'Ниже';
+
+  @override
+  String get eventEditorPhotoRemove => 'Убрать фото';
+
+  @override
+  String eventEditorPhotoUploading(String filename) {
+    return 'Загружаем $filename';
+  }
+
+  @override
+  String eventEditorPhotoTooLarge(String filename) {
+    return '$filename больше 10 МБ';
+  }
+
+  @override
+  String eventEditorPhotoUnsupported(String filename) {
+    return '$filename — не фото JPEG, PNG или HEIC';
+  }
+
+  @override
+  String eventEditorPhotoUnreadable(String filename) {
+    return '$filename не подошло и было убрано';
+  }
+
+  @override
+  String eventEditorPhotoFailed(String filename) {
+    return '$filename не загрузилось. Попробуйте добавить снова.';
+  }
+
+  @override
+  String get eventEditorPhotoDismiss => 'Понятно';
+
+  @override
+  String get eventEditorErrorPhotoAlt => 'Опишите это фото';
 }

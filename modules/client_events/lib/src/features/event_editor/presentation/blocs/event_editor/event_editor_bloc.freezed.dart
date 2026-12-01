@@ -287,12 +287,181 @@ String toString() {
 
 
 /// @nodoc
+
+
+class _PhotosRequested implements EventEditorEvent {
+  const _PhotosRequested();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PhotosRequested);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'EventEditorEvent.photosRequested()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _PhotoPicked implements EventEditorEvent {
+  const _PhotoPicked(this.file);
+  
+
+ final  AppPickedFile file;
+
+/// Create a copy of EventEditorEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$PhotoPickedCopyWith<_PhotoPicked> get copyWith => __$PhotoPickedCopyWithImpl<_PhotoPicked>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PhotoPicked&&(identical(other.file, file) || other.file == file));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,file);
+}
+
+@override
+String toString() {
+    return 'EventEditorEvent.photoPicked(file: $file)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$PhotoPickedCopyWith<$Res> implements $EventEditorEventCopyWith<$Res> {
+  factory _$PhotoPickedCopyWith(_PhotoPicked value, $Res Function(_PhotoPicked) _then) = __$PhotoPickedCopyWithImpl;
+@useResult
+$Res call({
+ AppPickedFile file
+});
+
+
+
+
+}
+/// @nodoc
+class __$PhotoPickedCopyWithImpl<$Res>
+    implements _$PhotoPickedCopyWith<$Res> {
+  __$PhotoPickedCopyWithImpl(this._self, this._then);
+
+  final _PhotoPicked _self;
+  final $Res Function(_PhotoPicked) _then;
+
+/// Create a copy of EventEditorEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? file = null,}) {
+  return _then(_PhotoPicked(
+null == file ? _self.file : file // ignore: cast_nullable_to_non_nullable
+as AppPickedFile,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _UploadDismissed implements EventEditorEvent {
+  const _UploadDismissed(this.localId);
+  
+
+ final  String localId;
+
+/// Create a copy of EventEditorEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$UploadDismissedCopyWith<_UploadDismissed> get copyWith => __$UploadDismissedCopyWithImpl<_UploadDismissed>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UploadDismissed&&(identical(other.localId, localId) || other.localId == localId));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,localId);
+}
+
+@override
+String toString() {
+    return 'EventEditorEvent.uploadDismissed(localId: $localId)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$UploadDismissedCopyWith<$Res> implements $EventEditorEventCopyWith<$Res> {
+  factory _$UploadDismissedCopyWith(_UploadDismissed value, $Res Function(_UploadDismissed) _then) = __$UploadDismissedCopyWithImpl;
+@useResult
+$Res call({
+ String localId
+});
+
+
+
+
+}
+/// @nodoc
+class __$UploadDismissedCopyWithImpl<$Res>
+    implements _$UploadDismissedCopyWith<$Res> {
+  __$UploadDismissedCopyWithImpl(this._self, this._then);
+
+  final _UploadDismissed _self;
+  final $Res Function(_UploadDismissed) _then;
+
+/// Create a copy of EventEditorEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? localId = null,}) {
+  return _then(_UploadDismissed(
+null == localId ? _self.localId : localId // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
 mixin _$EventEditorState {
 
  EventEditorPhase get phase; EventDraft get draft; List<CatalogCategory> get categories; bool get categoriesFailed;/// Empty required fields show their errors too (after Publish).
  bool get showAllIssues;/// The place of "Create an event here", set on an empty form and on "New
 /// event".
- DraftLocation? get placeLocation;
+ DraftLocation? get placeLocation;/// Photos uploading or refused, not yet part of the Draft.
+ List<PhotoUpload> get uploads;
 /// Create a copy of EventEditorState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -304,20 +473,20 @@ $EventEditorStateCopyWith<EventEditorState> get copyWith => _$EventEditorStateCo
 @override
 bool operator ==(Object other) {
   final _this = this as EventEditorState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventEditorState&&(identical(other.phase, _this.phase) || other.phase == _this.phase)&&(identical(other.draft, _this.draft) || other.draft == _this.draft)&&const DeepCollectionEquality().equals(other.categories, _this.categories)&&(identical(other.categoriesFailed, _this.categoriesFailed) || other.categoriesFailed == _this.categoriesFailed)&&(identical(other.showAllIssues, _this.showAllIssues) || other.showAllIssues == _this.showAllIssues)&&(identical(other.placeLocation, _this.placeLocation) || other.placeLocation == _this.placeLocation));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventEditorState&&(identical(other.phase, _this.phase) || other.phase == _this.phase)&&(identical(other.draft, _this.draft) || other.draft == _this.draft)&&const DeepCollectionEquality().equals(other.categories, _this.categories)&&(identical(other.categoriesFailed, _this.categoriesFailed) || other.categoriesFailed == _this.categoriesFailed)&&(identical(other.showAllIssues, _this.showAllIssues) || other.showAllIssues == _this.showAllIssues)&&(identical(other.placeLocation, _this.placeLocation) || other.placeLocation == _this.placeLocation)&&const DeepCollectionEquality().equals(other.uploads, _this.uploads));
 }
 
 
 @override
 int get hashCode {
   final _this = this as EventEditorState;
-  return Object.hash(runtimeType,_this.phase,_this.draft,const DeepCollectionEquality().hash(_this.categories),_this.categoriesFailed,_this.showAllIssues,_this.placeLocation);
+  return Object.hash(runtimeType,_this.phase,_this.draft,const DeepCollectionEquality().hash(_this.categories),_this.categoriesFailed,_this.showAllIssues,_this.placeLocation,const DeepCollectionEquality().hash(_this.uploads));
 }
 
 @override
 String toString() {
   final _this = this as EventEditorState;
-  return 'EventEditorState(phase: ${_this.phase}, draft: ${_this.draft}, categories: ${_this.categories}, categoriesFailed: ${_this.categoriesFailed}, showAllIssues: ${_this.showAllIssues}, placeLocation: ${_this.placeLocation})';
+  return 'EventEditorState(phase: ${_this.phase}, draft: ${_this.draft}, categories: ${_this.categories}, categoriesFailed: ${_this.categoriesFailed}, showAllIssues: ${_this.showAllIssues}, placeLocation: ${_this.placeLocation}, uploads: ${_this.uploads})';
 }
 
 
@@ -328,7 +497,7 @@ abstract mixin class $EventEditorStateCopyWith<$Res>  {
   factory $EventEditorStateCopyWith(EventEditorState value, $Res Function(EventEditorState) _then) = _$EventEditorStateCopyWithImpl;
 @useResult
 $Res call({
- EventEditorPhase phase, EventDraft draft, List<CatalogCategory> categories, bool categoriesFailed, bool showAllIssues, DraftLocation? placeLocation
+ EventEditorPhase phase, EventDraft draft, List<CatalogCategory> categories, bool categoriesFailed, bool showAllIssues, DraftLocation? placeLocation, List<PhotoUpload> uploads
 });
 
 
@@ -345,7 +514,7 @@ class _$EventEditorStateCopyWithImpl<$Res>
 
 /// Create a copy of EventEditorState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? phase = null,Object? draft = null,Object? categories = null,Object? categoriesFailed = null,Object? showAllIssues = null,Object? placeLocation = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? phase = null,Object? draft = null,Object? categories = null,Object? categoriesFailed = null,Object? showAllIssues = null,Object? placeLocation = freezed,Object? uploads = null,}) {
   return _then(EventEditorState(
 phase: null == phase ? _self.phase : phase // ignore: cast_nullable_to_non_nullable
 as EventEditorPhase,draft: null == draft ? _self.draft : draft // ignore: cast_nullable_to_non_nullable
@@ -353,7 +522,8 @@ as EventDraft,categories: null == categories ? _self.categories : categories // 
 as List<CatalogCategory>,categoriesFailed: null == categoriesFailed ? _self.categoriesFailed : categoriesFailed // ignore: cast_nullable_to_non_nullable
 as bool,showAllIssues: null == showAllIssues ? _self.showAllIssues : showAllIssues // ignore: cast_nullable_to_non_nullable
 as bool,placeLocation: freezed == placeLocation ? _self.placeLocation : placeLocation // ignore: cast_nullable_to_non_nullable
-as DraftLocation?,
+as DraftLocation?,uploads: null == uploads ? _self.uploads : uploads // ignore: cast_nullable_to_non_nullable
+as List<PhotoUpload>,
   ));
 }
 /// Create a copy of EventEditorState
@@ -386,7 +556,7 @@ $DraftLocationCopyWith<$Res>? get placeLocation {
 
 
 class _EventEditorState implements EventEditorState {
-  const _EventEditorState({this.phase = EventEditorPhase.loading, this.draft = const EventDraft(),  List<CatalogCategory> categories = const <CatalogCategory>[], this.categoriesFailed = false, this.showAllIssues = false, this.placeLocation}): _categories = categories;
+  const _EventEditorState({this.phase = EventEditorPhase.loading, this.draft = const EventDraft(),  List<CatalogCategory> categories = const <CatalogCategory>[], this.categoriesFailed = false, this.showAllIssues = false, this.placeLocation,  List<PhotoUpload> uploads = const <PhotoUpload>[]}): _categories = categories,_uploads = uploads;
   
 
 @override@JsonKey() final  EventEditorPhase phase;
@@ -404,6 +574,15 @@ class _EventEditorState implements EventEditorState {
 /// The place of "Create an event here", set on an empty form and on "New
 /// event".
 @override final  DraftLocation? placeLocation;
+/// Photos uploading or refused, not yet part of the Draft.
+ final  List<PhotoUpload> _uploads;
+/// Photos uploading or refused, not yet part of the Draft.
+@override@JsonKey() List<PhotoUpload> get uploads {
+  if (_uploads is EqualUnmodifiableListView) return _uploads;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_uploads);
+}
+
 
 /// Create a copy of EventEditorState
 /// with the given fields replaced by the non-null parameter values.
@@ -415,18 +594,18 @@ _$EventEditorStateCopyWith<_EventEditorState> get copyWith => __$EventEditorStat
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventEditorState&&(identical(other.phase, phase) || other.phase == phase)&&(identical(other.draft, draft) || other.draft == draft)&&const DeepCollectionEquality().equals(other.categories, _categories)&&(identical(other.categoriesFailed, categoriesFailed) || other.categoriesFailed == categoriesFailed)&&(identical(other.showAllIssues, showAllIssues) || other.showAllIssues == showAllIssues)&&(identical(other.placeLocation, placeLocation) || other.placeLocation == placeLocation));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventEditorState&&(identical(other.phase, phase) || other.phase == phase)&&(identical(other.draft, draft) || other.draft == draft)&&const DeepCollectionEquality().equals(other.categories, _categories)&&(identical(other.categoriesFailed, categoriesFailed) || other.categoriesFailed == categoriesFailed)&&(identical(other.showAllIssues, showAllIssues) || other.showAllIssues == showAllIssues)&&(identical(other.placeLocation, placeLocation) || other.placeLocation == placeLocation)&&const DeepCollectionEquality().equals(other.uploads, _uploads));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,phase,draft,const DeepCollectionEquality().hash(_categories),categoriesFailed,showAllIssues,placeLocation);
+    return Object.hash(runtimeType,phase,draft,const DeepCollectionEquality().hash(_categories),categoriesFailed,showAllIssues,placeLocation,const DeepCollectionEquality().hash(_uploads));
 }
 
 @override
 String toString() {
-    return 'EventEditorState(phase: $phase, draft: $draft, categories: $categories, categoriesFailed: $categoriesFailed, showAllIssues: $showAllIssues, placeLocation: $placeLocation)';
+    return 'EventEditorState(phase: $phase, draft: $draft, categories: $categories, categoriesFailed: $categoriesFailed, showAllIssues: $showAllIssues, placeLocation: $placeLocation, uploads: $uploads)';
 }
 
 
@@ -437,7 +616,7 @@ abstract mixin class _$EventEditorStateCopyWith<$Res> implements $EventEditorSta
   factory _$EventEditorStateCopyWith(_EventEditorState value, $Res Function(_EventEditorState) _then) = __$EventEditorStateCopyWithImpl;
 @override @useResult
 $Res call({
- EventEditorPhase phase, EventDraft draft, List<CatalogCategory> categories, bool categoriesFailed, bool showAllIssues, DraftLocation? placeLocation
+ EventEditorPhase phase, EventDraft draft, List<CatalogCategory> categories, bool categoriesFailed, bool showAllIssues, DraftLocation? placeLocation, List<PhotoUpload> uploads
 });
 
 
@@ -454,7 +633,7 @@ class __$EventEditorStateCopyWithImpl<$Res>
 
 /// Create a copy of EventEditorState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? phase = null,Object? draft = null,Object? categories = null,Object? categoriesFailed = null,Object? showAllIssues = null,Object? placeLocation = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? phase = null,Object? draft = null,Object? categories = null,Object? categoriesFailed = null,Object? showAllIssues = null,Object? placeLocation = freezed,Object? uploads = null,}) {
   return _then(_EventEditorState(
 phase: null == phase ? _self.phase : phase // ignore: cast_nullable_to_non_nullable
 as EventEditorPhase,draft: null == draft ? _self.draft : draft // ignore: cast_nullable_to_non_nullable
@@ -462,7 +641,8 @@ as EventDraft,categories: null == categories ? _self._categories : categories //
 as List<CatalogCategory>,categoriesFailed: null == categoriesFailed ? _self.categoriesFailed : categoriesFailed // ignore: cast_nullable_to_non_nullable
 as bool,showAllIssues: null == showAllIssues ? _self.showAllIssues : showAllIssues // ignore: cast_nullable_to_non_nullable
 as bool,placeLocation: freezed == placeLocation ? _self.placeLocation : placeLocation // ignore: cast_nullable_to_non_nullable
-as DraftLocation?,
+as DraftLocation?,uploads: null == uploads ? _self._uploads : uploads // ignore: cast_nullable_to_non_nullable
+as List<PhotoUpload>,
   ));
 }
 

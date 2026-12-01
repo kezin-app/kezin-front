@@ -161,5 +161,21 @@
   "eventEditorMeetingPointLabel": "Точка сбора (необязательно)",
   "eventEditorMeetingPointAdd": "Добавить точку сбора",
   "eventEditorMeetingPointRemove": "Убрать",
-  "eventEditorMeetingNoteLabel": "Пояснение к точке сбора"
+  "eventEditorMeetingNoteLabel": "Пояснение к точке сбора",
+  "eventEditorPhotosLabel": "Фото",
+  "eventEditorPhotosHint": "До 5 фото в формате JPEG, PNG или HEIC, до 10 МБ каждое. Первое — обложка.",
+  "eventEditorPhotosAdd": "Добавить фото",
+  "eventEditorPhotoAltLabel": "Описание фото",
+  "eventEditorPhotoAltHelper": "Опишите, что на фото, для тех, кто его не видит.",
+  "eventEditorPhotoCover": "Обложка",
+  "eventEditorPhotoMoveUp": "Выше",
+  "eventEditorPhotoMoveDown": "Ниже",
+  "eventEditorPhotoRemove": "Убрать фото",
+  "eventEditorPhotoUploading": "Загружаем {filename}",
+  "eventEditorPhotoTooLarge": "{filename} больше 10 МБ",
+  "eventEditorPhotoUnsupported": "{filename} — не фото JPEG, PNG или HEIC",
+  "eventEditorPhotoUnreadable": "{filename} не подошло и было убрано",
+  "eventEditorPhotoFailed": "{filename} не загрузилось. Попробуйте добавить снова.",
+  "eventEditorPhotoDismiss": "Понятно",
+  "eventEditorErrorPhotoAlt": "Опишите это фото"
 }
