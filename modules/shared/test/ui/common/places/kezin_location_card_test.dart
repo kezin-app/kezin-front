@@ -47,9 +47,7 @@ void main() {
   final theme = KezinTheme.light();
   final card = find.byType(KezinLocationCard);
 
-  testWidgets('none: 1 dp Outline Variant, media 112, no Save', (
-    tester,
-  ) async {
+  testWidgets('none: 1 dp Outline Variant, media 112, no Save', (tester) async {
     await pumpProduct(tester, _card(), width: 320);
     final side = (_stroke(tester) as RoundedRectangleBorder).side;
     expect(side.color, theme.colorScheme.outlineVariant);

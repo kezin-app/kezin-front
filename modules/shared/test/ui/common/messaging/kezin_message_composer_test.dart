@@ -118,9 +118,7 @@ void main() {
     expect(tester.getSize(composer).width, KezinSize.productPanelWidth);
   });
 
-  testWidgets('desktop: Enter sends, Shift+Enter adds a line', (
-    tester,
-  ) async {
+  testWidgets('desktop: Enter sends, Shift+Enter adds a line', (tester) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
     final controller = TextEditingController();
     addTearDown(controller.dispose);
@@ -166,9 +164,7 @@ void main() {
     expect(find.byType(CallbackShortcuts), findsNothing);
   });
 
-  testWidgets('a focus node passed later replaces the own one', (
-    tester,
-  ) async {
+  testWidgets('a focus node passed later replaces the own one', (tester) async {
     final controller = TextEditingController();
     final node = FocusNode();
     addTearDown(controller.dispose);

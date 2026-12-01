@@ -8,10 +8,8 @@ import 'package:shared/shared.dart';
 
 class _MockStore extends Mock implements PendingIntentStore {}
 
-PendingActionHandler _handler() => PendingActionHandler(
-  label: (_) => 'label',
-  run: (_, _) async {},
-);
+PendingActionHandler _handler() =>
+    PendingActionHandler(label: (_) => 'label', run: (_, _) async {});
 
 void main() {
   late _MockStore store;
@@ -69,18 +67,16 @@ void main() {
   });
 
   group('ResolvePendingIntentUseCase', () {
-    User user({
-      UserStatus status = UserStatus.active,
-      bool uploaded = true,
-    }) => User(
-      id: 'user-1',
-      email: 'user@example.com',
-      role: UserRole.user,
-      status: status,
-      isVerified: true,
-      createdAt: DateTime.utc(2026),
-      isUserDataUploaded: uploaded,
-    );
+    User user({UserStatus status = UserStatus.active, bool uploaded = true}) =>
+        User(
+          id: 'user-1',
+          email: 'user@example.com',
+          role: UserRole.user,
+          status: status,
+          isVerified: true,
+          createdAt: DateTime.utc(2026),
+          isUserDataUploaded: uploaded,
+        );
 
     Future<PendingResolution?> resolve([User? forUser]) async {
       final result = await ResolvePendingIntentUseCase(store)(
@@ -137,9 +133,8 @@ void main() {
     });
 
     test('a profile destination opens without a prompt', () async {
-      when(() => store.take()).thenAnswer(
-        (_) async => const PendingDestination.profile('user-9'),
-      );
+      when(() => store.take())
+          .thenAnswer((_) async => const PendingDestination.profile('user-9'));
 
       expect(
         await resolve(),
@@ -149,9 +144,8 @@ void main() {
 
     test('an action with a handler needs a confirmation', () async {
       handlers.register('create_event', _handler());
-      when(() => store.take()).thenAnswer(
-        (_) async => const PendingAction(type: 'create_event'),
-      );
+      when(() => store.take())
+          .thenAnswer((_) async => const PendingAction(type: 'create_event'));
 
       expect(
         await resolve(),

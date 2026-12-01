@@ -40,9 +40,9 @@ void main() {
     await tester.pump(const Duration(milliseconds: 600));
   }
 
-  void answerRequest(SmsCodeRequestResult Function() answer) => when(
-    () => harness.repository.requestSmsCode(any()),
-  ).thenAnswer((_) async => answer());
+  void answerRequest(SmsCodeRequestResult Function() answer) =>
+      when(() => harness.repository.requestSmsCode(any()))
+          .thenAnswer((_) async => answer());
 
   testWidgets('shows the hero and +7 preselected (S3.1)', (tester) async {
     await harness.pump(tester);
@@ -77,9 +77,9 @@ void main() {
     await tapGetCode(tester);
 
     final phone =
-        verify(
-              () => harness.repository.requestSmsCode(captureAny()),
-            ).captured.single
+        verify(() => harness.repository.requestSmsCode(captureAny()))
+                .captured
+                .single
             as PhoneNumber;
     expect(phone.e164, '+77011234567');
     expect(find.byType(AuthCodeScreen), findsOneWidget);
@@ -111,9 +111,8 @@ void main() {
   ) async {
     final retryAt = clock.now().add(const Duration(minutes: 59, seconds: 12));
     answerRequest(
-      () => Left(
-        OtpNumberLimitReachedFailure(retryAt: retryAt, source: 'test'),
-      ),
+      () =>
+          Left(OtpNumberLimitReachedFailure(retryAt: retryAt, source: 'test')),
     );
     await harness.pump(tester);
     await enterNumber(tester, '7011234567');
@@ -145,17 +144,13 @@ void main() {
     expect(find.text('701 123 45 67'), findsOneWidget);
   });
 
-  testWidgets('Retry on the limit sheet requests a code again', (
-    tester,
-  ) async {
+  testWidgets('Retry on the limit sheet requests a code again', (tester) async {
     final retryAt = clock.now().add(const Duration(seconds: 3));
     var calls = 0;
     answerRequest(() {
       calls++;
       return calls == 1
-          ? Left(
-              OtpDeviceLimitReachedFailure(retryAt: retryAt, source: 'test'),
-            )
+          ? Left(OtpDeviceLimitReachedFailure(retryAt: retryAt, source: 'test'))
           : Right(smsCodeRequest(clock.now()));
     });
     await harness.pump(tester);

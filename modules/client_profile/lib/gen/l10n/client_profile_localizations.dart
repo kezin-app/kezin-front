@@ -967,6 +967,450 @@ abstract class ClientProfileLocalizations {
   /// In en, this message translates to:
   /// **'Could not load your devices'**
   String get sessionsErrorTitle;
+
+  /// Title of the account deletion screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccountTitle;
+
+  /// Headline of the account deletion screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get deleteAccountHeadline;
+
+  /// Introduction to the consequences list.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you continue, here is what will happen:'**
+  String get deleteAccountIntro;
+
+  /// Consequence: future organized events (BRQ-02 S5 step 1).
+  ///
+  /// In en, this message translates to:
+  /// **'{events, plural, =0{You have no upcoming events to cancel.} one{Your {events} upcoming event will be cancelled and its participants ({participants}) notified.} other{Your {events} upcoming events will be cancelled and their participants ({participants}) notified.}}'**
+  String deleteAccountEvents(int events, int participants);
+
+  /// Consequence: joins and waitlist entries.
+  ///
+  /// In en, this message translates to:
+  /// **'{joins, plural, =0{You have no joined events.} one{{joins} event you joined will be removed from your plans.} other{{joins} events you joined will be removed from your plans.}} {waitlist, plural, =0{} one{You will also leave {waitlist} waitlist.} other{You will also leave {waitlist} waitlists.}}'**
+  String deleteAccountJoins(int joins, int waitlist);
+
+  /// Consequence: erasure within 15 working days (R7); {days} is the number of working days.
+  ///
+  /// In en, this message translates to:
+  /// **'Your personal data is erased within {days} working days at the latest. You are signed out at once and cannot sign in again.'**
+  String deleteAccountErasure(int days);
+
+  /// Consequence: the profile shows as Deleted user.
+  ///
+  /// In en, this message translates to:
+  /// **'Other people will see your profile as \"Deleted user\".'**
+  String get deleteAccountDeletedUser;
+
+  /// Destructive button that opens the confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccountAction;
+
+  /// Title of the confirmation Dialog (irreversible).
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get deleteAccountDialogTitle;
+
+  /// Message of the confirmation Dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be undone.'**
+  String get deleteAccountDialogMessage;
+
+  /// Confirm action of the Dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccountConfirm;
+
+  /// Title while the consequences load.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your account'**
+  String get deleteAccountLoadingTitle;
+
+  /// Title of the error state.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the details'**
+  String get deleteAccountErrorTitle;
+
+  /// Title of the data export screen (BRQ-02 S6).
+  ///
+  /// In en, this message translates to:
+  /// **'Download my data'**
+  String get dataExportTitle;
+
+  /// Introduction of the data export screen (S6 steps 1–2).
+  ///
+  /// In en, this message translates to:
+  /// **'You can get a copy of your data: profile, consents, events you organized and joined, attendance, your messages and reports you filed. It is prepared as a file, usually within a day and at the latest in 15 working days.'**
+  String get dataExportIntro;
+
+  /// Status Preparing; {requested} is a date and time, {due} a date.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing. Requested {requested}; it will be ready by {due} at the latest.'**
+  String dataExportPreparing(String requested, String due);
+
+  /// Status Ready; {expires} is a date and time (7 days, S6 step 3).
+  ///
+  /// In en, this message translates to:
+  /// **'Ready. The link in the app works until {expires}.'**
+  String dataExportReady(String expires);
+
+  /// Status Expired (A12).
+  ///
+  /// In en, this message translates to:
+  /// **'The link has expired. You can request a new copy.'**
+  String get dataExportExpired;
+
+  /// Shown while a new request is not possible yet (24 h, R8).
+  ///
+  /// In en, this message translates to:
+  /// **'You can request again after {when}.'**
+  String dataExportNextRequest(String when);
+
+  /// Button that requests the export.
+  ///
+  /// In en, this message translates to:
+  /// **'Request a copy'**
+  String get dataExportRequest;
+
+  /// Button that requests a new export after the old one expired.
+  ///
+  /// In en, this message translates to:
+  /// **'Request a new copy'**
+  String get dataExportRequestNew;
+
+  /// Button that reads the status again.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh status'**
+  String get dataExportRefresh;
+
+  /// Button that opens the download link.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get dataExportDownload;
+
+  /// Title while the status loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your data copy'**
+  String get dataExportLoadingTitle;
+
+  /// Title of the error state.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the status'**
+  String get dataExportErrorTitle;
+
+  /// Switch that shows the Commercial label (BRQ-02 S7).
+  ///
+  /// In en, this message translates to:
+  /// **'I organize commercially'**
+  String get commercialTitle;
+
+  /// Explains when the Commercial label is mandatory (R9); it never claims verification (R10).
+  ///
+  /// In en, this message translates to:
+  /// **'Turn this on if you charge participants for your events outside Kezin: trainers, clubs, venues and guides. It is mandatory then. Your profile and event cards show \"Commercial\"; the label is your own declaration.'**
+  String get commercialDescription;
+
+  /// Shown when the label was set by a moderator; also the error COMMERCIAL_SET_BY_MODERATOR.
+  ///
+  /// In en, this message translates to:
+  /// **'A moderator set the Commercial label on your profile, so you cannot turn it off.'**
+  String get commercialSetByModerator;
+
+  /// Title of the My requests screen and row (BRQ-02 S8).
+  ///
+  /// In en, this message translates to:
+  /// **'My requests'**
+  String get myRequestsTitle;
+
+  /// Chip of the requests list: requests under review.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get requestsChipActive;
+
+  /// Chip of the requests list: every other state.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get requestsChipCompleted;
+
+  /// Empty state of the Active chip (A17).
+  ///
+  /// In en, this message translates to:
+  /// **'No active requests'**
+  String get requestsEmptyActiveTitle;
+
+  /// Empty state of the Completed chip.
+  ///
+  /// In en, this message translates to:
+  /// **'No completed requests'**
+  String get requestsEmptyCompletedTitle;
+
+  /// Description of the empty state.
+  ///
+  /// In en, this message translates to:
+  /// **'Appeals, join requests, data exports and reports you file will appear here.'**
+  String get requestsEmptyDescription;
+
+  /// Note above the last loaded list when a reload fails (A17).
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Showing the last loaded list.'**
+  String get requestsOfflineNote;
+
+  /// Title of the offline state without a loaded list.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection'**
+  String get requestsOfflineTitle;
+
+  /// Title of the error state.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your requests'**
+  String get requestsErrorTitle;
+
+  /// Title while the list loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your requests'**
+  String get requestsLoadingTitle;
+
+  /// Subtitle of a request row: the subject and the date.
+  ///
+  /// In en, this message translates to:
+  /// **'{subject} · {date}'**
+  String requestRowSubtitle(String subject, String date);
+
+  /// Request type.
+  ///
+  /// In en, this message translates to:
+  /// **'Appeal'**
+  String get requestTypeAppeal;
+
+  /// Request type.
+  ///
+  /// In en, this message translates to:
+  /// **'Join request'**
+  String get requestTypeJoinRequest;
+
+  /// Request type.
+  ///
+  /// In en, this message translates to:
+  /// **'Data export'**
+  String get requestTypeExport;
+
+  /// Request type.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get requestTypeReport;
+
+  /// Request type.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderation decision'**
+  String get requestTypeModerationDecision;
+
+  /// Request type this version does not know (S8 step 5).
+  ///
+  /// In en, this message translates to:
+  /// **'Request'**
+  String get requestTypeOther;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the organizer'**
+  String get requestStatusPending;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get requestStatusApproved;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved, on the waitlist'**
+  String get requestStatusApprovedWaitlisted;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get requestStatusDeclined;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get requestStatusExpired;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get requestStatusCancelled;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Under review'**
+  String get requestStatusUnderReview;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Upheld'**
+  String get requestStatusUpheld;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get requestStatusRejected;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolved'**
+  String get requestStatusResolved;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get requestStatusReceived;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'In review'**
+  String get requestStatusInReview;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Answered'**
+  String get requestStatusAnswered;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get requestStatusClosed;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing'**
+  String get requestStatusPreparing;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get requestStatusReady;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied'**
+  String get requestStatusApplied;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Appealed'**
+  String get requestStatusAppealed;
+
+  /// Request status.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifted'**
+  String get requestStatusLifted;
+
+  /// Request status this version does not know.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated'**
+  String get requestStatusOther;
+
+  /// Title of the request screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Request'**
+  String get requestDetailTitle;
+
+  /// Heading of the status timeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get requestDetailTimeline;
+
+  /// Heading of the reason of a decision or rejection.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get requestDetailReason;
+
+  /// The only outcome a reporter sees about another user's sanction (BRQ-11 A8).
+  ///
+  /// In en, this message translates to:
+  /// **'Action was taken.'**
+  String get requestDetailReplyActionTaken;
+
+  /// Outcome of a report.
+  ///
+  /// In en, this message translates to:
+  /// **'No violation was found.'**
+  String get requestDetailReplyNoViolation;
+
+  /// Deadline of a request; {date} is a date.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply by {date}'**
+  String requestDetailDeadline(String date);
+
+  /// Hint under an action; {date} is a date.
+  ///
+  /// In en, this message translates to:
+  /// **'Available until {date}'**
+  String requestDetailActionUntil(String date);
+
+  /// Shown when a request is gone and the list opens.
+  ///
+  /// In en, this message translates to:
+  /// **'This request no longer exists.'**
+  String get requestDetailNotFound;
+
+  /// Shown when a request action fails.
+  ///
+  /// In en, this message translates to:
+  /// **'The action did not work. Try again.'**
+  String get requestDetailActionFailed;
 }
 
 class _ClientProfileLocalizationsDelegate

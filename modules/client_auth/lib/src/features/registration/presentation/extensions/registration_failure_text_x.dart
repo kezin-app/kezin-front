@@ -31,9 +31,8 @@ extension RegistrationFailureTextX on Failure {
         retryAt == null
             ? l10n.registrationErrorBlockedNoDate
             : l10n.registrationErrorBlocked(
-                MaterialLocalizations.of(
-                  context,
-                ).formatFullDate(retryAt.toLocal()),
+                MaterialLocalizations.of(context)
+                    .formatFullDate(retryAt.toLocal()),
               ),
       RegistrationTokenInvalidFailure() => l10n.registrationErrorTokenInvalid,
       DocumentVersionNotCurrentFailure() =>

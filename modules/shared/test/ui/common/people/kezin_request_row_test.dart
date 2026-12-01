@@ -77,9 +77,7 @@ void main() {
     }
   });
 
-  testWidgets('divider unless the last row; no meta hides it', (
-    tester,
-  ) async {
+  testWidgets('divider unless the last row; no meta hides it', (tester) async {
     await pumpProduct(tester, _row(KezinRequestStatus.done));
     final divider = tester.widget<KezinDivider>(find.byType(KezinDivider));
     expect(divider.inset, KezinDividerInset.start);
@@ -137,10 +135,7 @@ void main() {
       direction: TextDirection.rtl,
     );
     final arrow = tester.getRect(find.byType(KezinIcon));
-    expect(
-      arrow.left - tester.getRect(find.byType(KezinRequestRow)).left,
-      16,
-    );
+    expect(arrow.left - tester.getRect(find.byType(KezinRequestRow)).left, 16);
     expect(arrow.right, lessThan(tester.getRect(find.text(_subject)).left));
     final flip = tester.widget<Transform>(
       find

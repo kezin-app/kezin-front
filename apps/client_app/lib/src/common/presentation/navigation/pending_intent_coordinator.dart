@@ -98,18 +98,23 @@ class PendingIntentCoordinator {
 
   void _open(PendingDestination destination) {
     switch (destination) {
+      case PendingRequestDestination(:final requestId):
+        _openContract(RequestRouteContract(requestId));
       case PendingTabDestination(:final tab):
         tabSelection.request(tab);
       case PendingProfileDestination(:final userId):
-        final contract = ProfileRouteContract(userId);
-        // Without an opener (Story 102.2) the shell stays where it is.
-        if (!routes.canOpen(contract)) return;
-        try {
-          routes.open(contract);
-        } on Object catch (error, stackTrace) {
-          // The shell stays where it is.
-          onError?.call(error, stackTrace);
-        }
+        _openContract(ProfileRouteContract(userId));
+    }
+  }
+
+  /// Without an opener the shell stays where it is; a failing opener is
+  /// reported and the shell stays too.
+  void _openContract(ClientRouteContract contract) {
+    if (!routes.canOpen(contract)) return;
+    try {
+      routes.open(contract);
+    } on Object catch (error, stackTrace) {
+      onError?.call(error, stackTrace);
     }
   }
 

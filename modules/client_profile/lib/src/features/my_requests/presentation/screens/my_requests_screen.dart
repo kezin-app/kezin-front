@@ -1,0 +1,154 @@
+import 'package:auto_route/auto_route.dart';
+import 'package:client_profile/src/common/presentation/extensions/client_profile_context_x.dart';
+import 'package:client_profile/src/features/my_requests/domain/entities/request_group_filter.dart';
+import 'package:client_profile/src/features/my_requests/presentation/blocs/my_requests/my_requests_bloc.dart';
+import 'package:client_profile/src/features/my_requests/presentation/widgets/request_row.dart';
+import 'package:core/core.dart';
+import 'package:design_system/design_system.dart';
+import 'package:design_system/ui_mobile.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/shared.dart';
+
+/// My requests (BRQ-02 S8, A17, R13): all the user's requests in one place,
+/// newest first, with the chips Active and Completed. A request opens its
+/// timeline. Empty, offline (the last loaded list with a note) and error
+/// (with Retry) states are shown.
+@RoutePage()
+class MyRequestsScreen extends StatelessWidget implements AutoRouteWrapper {
+  const MyRequestsScreen({super.key});
+
+  @override
+  Widget wrappedRoute(BuildContext context) => BlocProvider(
+    create: (context) =>
+        context.di<MyRequestsBloc>()..add(const MyRequestsEvent.started()),
+    child: this,
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Scaffold(
+      appBar: KezinAppBar(title: l10n.myRequestsTitle),
+      body: SafeArea(
+        child: BlocBuilder<MyRequestsBloc, MyRequestsState>(
+          builder: (context, state) {
+            final bloc = context.read<MyRequestsBloc>();
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(KezinSpacing.spacing16),
+                  child: Wrap(
+                    spacing: KezinSpacing.spacing8,
+                    children: [
+                      KezinFilterChip(
+                        label: l10n.requestsChipActive,
+                        selected: state.group == RequestGroupFilter.active,
+                        onSelected: (_) => bloc.add(
+                          const MyRequestsEvent.groupChanged(
+                            RequestGroupFilter.active,
+                          ),
+                        ),
+                      ),
+                      KezinFilterChip(
+                        label: l10n.requestsChipCompleted,
+                        selected: state.group == RequestGroupFilter.completed,
+                        onSelected: (_) => bloc.add(
+                          const MyRequestsEvent.groupChanged(
+                            RequestGroupFilter.completed,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Expanded(child: _Body(state: state)),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class _Body extends StatelessWidget {
+  const _Body({required this.state});
+
+  final MyRequestsState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final bloc = context.read<MyRequestsBloc>();
+    final items = state.lists[state.group];
+    final status = state.status;
+    final failure = status is ErrorStateStatus ? status.failure : null;
+    if (items == null) {
+      if (failure == null) {
+        return KezinAnswerPage(
+          status: KezinAnswerPageStatus.loading,
+          title: l10n.requestsLoadingTitle,
+          description: l10n.ownProfileLoadingDescription,
+        );
+      }
+      final offline = failure is NoConnectionFailure;
+      return KezinAnswerPage(
+        status: offline
+            ? KezinAnswerPageStatus.offline
+            : KezinAnswerPageStatus.error,
+        title: offline ? l10n.requestsOfflineTitle : l10n.requestsErrorTitle,
+        description: failure.messageTextOrDefault(context),
+        primaryActionLabel: l10n.sessionsRetry,
+        onPrimaryAction: () => bloc.add(const MyRequestsEvent.started()),
+      );
+    }
+    return KezinRefreshIndicator(
+      onRefresh: () async {
+        bloc.add(const MyRequestsEvent.started());
+        await bloc.stream.firstWhere((state) => !state.status.isLoading);
+      },
+      child: ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.symmetric(horizontal: KezinSpacing.spacing16),
+        children: [
+          if (failure != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: KezinSpacing.spacing12),
+              child: Text(
+                l10n.requestsOfflineNote,
+                style: context.kezinText.bodyMedium?.copyWith(
+                  color: context.kezinColors.onSurfaceVariant,
+                ),
+              ),
+            ),
+          if (items.isEmpty)
+            SizedBox(
+              height: 360,
+              child: KezinAnswerPage(
+                status: KezinAnswerPageStatus.empty,
+                title: state.group == RequestGroupFilter.active
+                    ? l10n.requestsEmptyActiveTitle
+                    : l10n.requestsEmptyCompletedTitle,
+                description: l10n.requestsEmptyDescription,
+              ),
+            )
+          else
+            KezinListGroup(
+              children: [
+                for (final item in items)
+                  RequestRow(
+                    key: ValueKey(item.id),
+                    item: item,
+                    onTap: () => context.openClientRoute(
+                      RequestRouteContract(item.id),
+                    ),
+                  ),
+              ],
+            ),
+        ],
+      ),
+    );
+  }
+}

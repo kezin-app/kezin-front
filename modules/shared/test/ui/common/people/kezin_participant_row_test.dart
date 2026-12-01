@@ -57,10 +57,7 @@ void main() {
   testWidgets('anatomy: avatar 40, name and caption one line, 56 high', (
     tester,
   ) async {
-    await pumpProduct(
-      tester,
-      _row(KezinParticipantRole.joined, onMore: () {}),
-    );
+    await pumpProduct(tester, _row(KezinParticipantRole.joined, onMore: () {}));
     expect(tester.getSize(row), const Size(408, 56));
     final avatar = tester.widget<KezinAvatar>(find.byType(KezinAvatar));
     expect(avatar.size, KezinAvatarSize.medium);
@@ -70,9 +67,7 @@ void main() {
     expect(name.overflow, TextOverflow.ellipsis);
     expect(name.style?.fontSize, theme.textTheme.titleMedium?.fontSize);
     expect(name.style?.color, theme.colorScheme.onSurface);
-    final caption = tester.widget<Text>(
-      find.text('В списке участников'),
-    );
+    final caption = tester.widget<Text>(find.text('В списке участников'));
     expect(caption.maxLines, 1);
     expect(caption.style?.fontSize, theme.textTheme.bodySmall?.fontSize);
     expect(caption.style?.color, theme.colorScheme.onSurfaceVariant);
@@ -272,16 +267,11 @@ void main() {
         isFocusable: true,
       ),
     );
-    expect(
-      find.bySemanticsLabel('Отклонить заявку: $_name'),
-      findsOneWidget,
-    );
+    expect(find.bySemanticsLabel('Отклонить заявку: $_name'), findsOneWidget);
     handle.dispose();
   });
 
-  testWidgets('408 × 1: short actions stay in the 56 high row', (
-    tester,
-  ) async {
+  testWidgets('408 × 1: short actions stay in the 56 high row', (tester) async {
     // The test font draws every glyph a full em wide, so the Figma labels
     // would not fit; short labels show the inline layout.
     await pumpProduct(

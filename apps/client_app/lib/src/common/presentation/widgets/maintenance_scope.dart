@@ -40,9 +40,7 @@ class _MaintenanceScopeState extends State<MaintenanceScope>
 
   @override
   void dispose() {
-    widget.apiClientFactory.unregisterServiceUnavailableHandler(
-      _onUnavailable,
-    );
+    widget.apiClientFactory.unregisterServiceUnavailableHandler(_onUnavailable);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }

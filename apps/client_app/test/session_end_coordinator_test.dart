@@ -84,15 +84,11 @@ void main() {
     // Nothing to say about the app version in these tests.
     maintenanceBloc = _MockMaintenanceBloc();
     when(() => maintenanceBloc.state).thenReturn(const MaintenanceState());
-    when(
-      () => maintenanceBloc.stream,
-    ).thenAnswer((_) => const Stream.empty());
+    when(() => maintenanceBloc.stream).thenAnswer((_) => const Stream.empty());
     when(() => maintenanceBloc.close()).thenAnswer((_) async {});
     appUpdateBloc = _MockAppUpdateBloc();
     when(() => appUpdateBloc.state).thenReturn(const AppUpdateState());
-    when(
-      () => appUpdateBloc.stream,
-    ).thenAnswer((_) => const Stream.empty());
+    when(() => appUpdateBloc.stream).thenAnswer((_) => const Stream.empty());
     when(() => appUpdateBloc.close()).thenAnswer((_) async {});
     tokenStorage = _MockTokenStorage();
     restrictionHolder = _MockRestrictionHolder();
@@ -115,9 +111,7 @@ void main() {
     when(() => authProviderBloc.state).thenReturn(
       const AuthProviderState(appleAvailable: false, googleAvailable: false),
     );
-    when(
-      () => authProviderBloc.stream,
-    ).thenAnswer((_) => const Stream.empty());
+    when(() => authProviderBloc.stream).thenAnswer((_) => const Stream.empty());
     when(authProviderBloc.close).thenAnswer((_) async {});
     GetIt.instance.registerSingleton<AuthProviderBloc>(authProviderBloc);
   });
@@ -440,10 +434,7 @@ void main() {
             jsonEncode({
               'message': 'Unauthorized',
               'code': 401,
-              'details': {
-                'status_code': 401,
-                'error_code': 'SESSION_REVOKED',
-              },
+              'details': {'status_code': 401, 'error_code': 'SESSION_REVOKED'},
             }),
           );
         await request.response.close();

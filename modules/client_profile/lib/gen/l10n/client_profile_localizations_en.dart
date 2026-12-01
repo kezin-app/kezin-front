@@ -518,4 +518,275 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
 
   @override
   String get sessionsErrorTitle => 'Could not load your devices';
+
+  @override
+  String get deleteAccountTitle => 'Delete account';
+
+  @override
+  String get deleteAccountHeadline => 'Delete your account?';
+
+  @override
+  String get deleteAccountIntro =>
+      'Before you continue, here is what will happen:';
+
+  @override
+  String deleteAccountEvents(int events, int participants) {
+    String _temp0 = intl.Intl.pluralLogic(
+      events,
+      locale: localeName,
+      other:
+          'Your $events upcoming events will be cancelled and their participants ($participants) notified.',
+      one:
+          'Your $events upcoming event will be cancelled and its participants ($participants) notified.',
+      zero: 'You have no upcoming events to cancel.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deleteAccountJoins(int joins, int waitlist) {
+    String _temp0 = intl.Intl.pluralLogic(
+      joins,
+      locale: localeName,
+      other: '$joins events you joined will be removed from your plans.',
+      one: '$joins event you joined will be removed from your plans.',
+      zero: 'You have no joined events.',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      waitlist,
+      locale: localeName,
+      other: 'You will also leave $waitlist waitlists.',
+      one: 'You will also leave $waitlist waitlist.',
+      zero: '',
+    );
+    return '$_temp0 $_temp1';
+  }
+
+  @override
+  String deleteAccountErasure(int days) {
+    return 'Your personal data is erased within $days working days at the latest. You are signed out at once and cannot sign in again.';
+  }
+
+  @override
+  String get deleteAccountDeletedUser =>
+      'Other people will see your profile as \"Deleted user\".';
+
+  @override
+  String get deleteAccountAction => 'Delete account';
+
+  @override
+  String get deleteAccountDialogTitle => 'Delete your account?';
+
+  @override
+  String get deleteAccountDialogMessage => 'This cannot be undone.';
+
+  @override
+  String get deleteAccountConfirm => 'Delete account';
+
+  @override
+  String get deleteAccountLoadingTitle => 'Checking your account';
+
+  @override
+  String get deleteAccountErrorTitle => 'Could not load the details';
+
+  @override
+  String get dataExportTitle => 'Download my data';
+
+  @override
+  String get dataExportIntro =>
+      'You can get a copy of your data: profile, consents, events you organized and joined, attendance, your messages and reports you filed. It is prepared as a file, usually within a day and at the latest in 15 working days.';
+
+  @override
+  String dataExportPreparing(String requested, String due) {
+    return 'Preparing. Requested $requested; it will be ready by $due at the latest.';
+  }
+
+  @override
+  String dataExportReady(String expires) {
+    return 'Ready. The link in the app works until $expires.';
+  }
+
+  @override
+  String get dataExportExpired =>
+      'The link has expired. You can request a new copy.';
+
+  @override
+  String dataExportNextRequest(String when) {
+    return 'You can request again after $when.';
+  }
+
+  @override
+  String get dataExportRequest => 'Request a copy';
+
+  @override
+  String get dataExportRequestNew => 'Request a new copy';
+
+  @override
+  String get dataExportRefresh => 'Refresh status';
+
+  @override
+  String get dataExportDownload => 'Download';
+
+  @override
+  String get dataExportLoadingTitle => 'Checking your data copy';
+
+  @override
+  String get dataExportErrorTitle => 'Could not load the status';
+
+  @override
+  String get commercialTitle => 'I organize commercially';
+
+  @override
+  String get commercialDescription =>
+      'Turn this on if you charge participants for your events outside Kezin: trainers, clubs, venues and guides. It is mandatory then. Your profile and event cards show \"Commercial\"; the label is your own declaration.';
+
+  @override
+  String get commercialSetByModerator =>
+      'A moderator set the Commercial label on your profile, so you cannot turn it off.';
+
+  @override
+  String get myRequestsTitle => 'My requests';
+
+  @override
+  String get requestsChipActive => 'Active';
+
+  @override
+  String get requestsChipCompleted => 'Completed';
+
+  @override
+  String get requestsEmptyActiveTitle => 'No active requests';
+
+  @override
+  String get requestsEmptyCompletedTitle => 'No completed requests';
+
+  @override
+  String get requestsEmptyDescription =>
+      'Appeals, join requests, data exports and reports you file will appear here.';
+
+  @override
+  String get requestsOfflineNote =>
+      'No connection. Showing the last loaded list.';
+
+  @override
+  String get requestsOfflineTitle => 'No connection';
+
+  @override
+  String get requestsErrorTitle => 'Could not load your requests';
+
+  @override
+  String get requestsLoadingTitle => 'Loading your requests';
+
+  @override
+  String requestRowSubtitle(String subject, String date) {
+    return '$subject · $date';
+  }
+
+  @override
+  String get requestTypeAppeal => 'Appeal';
+
+  @override
+  String get requestTypeJoinRequest => 'Join request';
+
+  @override
+  String get requestTypeExport => 'Data export';
+
+  @override
+  String get requestTypeReport => 'Report';
+
+  @override
+  String get requestTypeModerationDecision => 'Moderation decision';
+
+  @override
+  String get requestTypeOther => 'Request';
+
+  @override
+  String get requestStatusPending => 'Waiting for the organizer';
+
+  @override
+  String get requestStatusApproved => 'Approved';
+
+  @override
+  String get requestStatusApprovedWaitlisted => 'Approved, on the waitlist';
+
+  @override
+  String get requestStatusDeclined => 'Declined';
+
+  @override
+  String get requestStatusExpired => 'Expired';
+
+  @override
+  String get requestStatusCancelled => 'Cancelled';
+
+  @override
+  String get requestStatusUnderReview => 'Under review';
+
+  @override
+  String get requestStatusUpheld => 'Upheld';
+
+  @override
+  String get requestStatusRejected => 'Rejected';
+
+  @override
+  String get requestStatusResolved => 'Resolved';
+
+  @override
+  String get requestStatusReceived => 'Received';
+
+  @override
+  String get requestStatusInReview => 'In review';
+
+  @override
+  String get requestStatusAnswered => 'Answered';
+
+  @override
+  String get requestStatusClosed => 'Closed';
+
+  @override
+  String get requestStatusPreparing => 'Preparing';
+
+  @override
+  String get requestStatusReady => 'Ready';
+
+  @override
+  String get requestStatusApplied => 'Applied';
+
+  @override
+  String get requestStatusAppealed => 'Appealed';
+
+  @override
+  String get requestStatusLifted => 'Lifted';
+
+  @override
+  String get requestStatusOther => 'Updated';
+
+  @override
+  String get requestDetailTitle => 'Request';
+
+  @override
+  String get requestDetailTimeline => 'Status';
+
+  @override
+  String get requestDetailReason => 'Reason';
+
+  @override
+  String get requestDetailReplyActionTaken => 'Action was taken.';
+
+  @override
+  String get requestDetailReplyNoViolation => 'No violation was found.';
+
+  @override
+  String requestDetailDeadline(String date) {
+    return 'Reply by $date';
+  }
+
+  @override
+  String requestDetailActionUntil(String date) {
+    return 'Available until $date';
+  }
+
+  @override
+  String get requestDetailNotFound => 'This request no longer exists.';
+
+  @override
+  String get requestDetailActionFailed => 'The action did not work. Try again.';
 }

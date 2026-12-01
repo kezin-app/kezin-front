@@ -90,9 +90,7 @@ class KezinDeadlineBadge extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: (overdue ? emphasized.bodyMedium : text.bodyMedium)
-                  ?.copyWith(
-                    color: overdue ? scheme.error : scheme.onSurface,
-                  ),
+                  ?.copyWith(color: overdue ? scheme.error : scheme.onSurface),
             ),
             Text(
               absoluteLabel,

@@ -92,9 +92,7 @@ class KezinCaseTimeline extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: KezinSpacing.spacing8,
-        children: [
-          for (final entry in entries) _Entry(entry: entry),
-        ],
+        children: [for (final entry in entries) _Entry(entry: entry)],
       ),
     );
   }

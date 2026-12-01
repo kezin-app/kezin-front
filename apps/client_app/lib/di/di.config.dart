@@ -11,7 +11,9 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
 import 'package:client_app/di/catalog_module.dart' as _i583;
+import 'package:client_app/di/guest_choices_module.dart' as _i358;
 import 'package:client_auth/client_auth.dart' as _i798;
+import 'package:client_feed/client_feed.dart' as _i1010;
 import 'package:client_preferences/client_preferences.dart' as _i344;
 import 'package:client_profile/client_profile.dart' as _i559;
 import 'package:core/core.dart' as _i494;
@@ -30,12 +32,19 @@ extension GetItInjectableX on _i174.GetIt {
     await _i798.ClientAuthPackageModule().init(gh);
     await _i559.ClientProfilePackageModule().init(gh);
     await _i344.ClientPreferencesPackageModule().init(gh);
+    await _i1010.ClientFeedPackageModule().init(gh);
     final catalogModule = _$CatalogModule();
+    final guestChoicesModule = _$GuestChoicesModule();
     gh.lazySingleton<_i811.CatalogRepository>(
       () => catalogModule.catalogRepository(),
+    );
+    gh.lazySingleton<_i811.GuestChoicesStore>(
+      () => guestChoicesModule.guestChoicesStore(gh<_i494.LocalStorage>()),
     );
     return this;
   }
 }
 
 class _$CatalogModule extends _i583.CatalogModule {}
+
+class _$GuestChoicesModule extends _i358.GuestChoicesModule {}

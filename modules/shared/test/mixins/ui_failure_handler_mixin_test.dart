@@ -117,10 +117,7 @@ void main() {
           child: Material(
             child: Builder(
               builder: (context) => Center(
-                child: GestureDetector(
-                  onTap: () {},
-                  child: const Text('fail'),
-                ),
+                child: GestureDetector(onTap: () {}, child: const Text('fail')),
               ),
             ),
           ),

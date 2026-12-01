@@ -57,10 +57,7 @@ class _PerforationPainter extends CustomPainter {
           notches,
         ),
       )
-      ..drawRect(
-        Rect.fromLTWH(0, 0, size.width, middle),
-        Paint()..color = card,
-      )
+      ..drawRect(Rect.fromLTWH(0, 0, size.width, middle), Paint()..color = card)
       ..drawRect(
         Rect.fromLTWH(0, middle, size.width, size.height - middle),
         Paint()..color = stub,

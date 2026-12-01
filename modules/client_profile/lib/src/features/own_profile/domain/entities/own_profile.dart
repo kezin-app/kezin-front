@@ -18,6 +18,7 @@ class OwnProfile extends Equatable {
     required this.eventsCreated,
     required this.eventsAttended,
     required this.reliability,
+    this.isCommercialSetByModerator = false,
     this.avatar,
     this.cover,
     this.reputation,
@@ -39,6 +40,10 @@ class OwnProfile extends Equatable {
   final String city;
   final int monthsOnPlatform;
   final bool isCommercial;
+
+  /// A moderator set the Commercial label: the owner cannot turn it off
+  /// (BRQ-02 S7, Decision Q-USERS-3).
+  final bool isCommercialSetByModerator;
   final int eventsCreated;
   final int eventsAttended;
 
@@ -57,6 +62,7 @@ class OwnProfile extends Equatable {
     city,
     monthsOnPlatform,
     isCommercial,
+    isCommercialSetByModerator,
     eventsCreated,
     eventsAttended,
     reputation,

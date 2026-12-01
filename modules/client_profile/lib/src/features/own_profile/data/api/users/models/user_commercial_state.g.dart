@@ -16,6 +16,7 @@ UserCommercialState _$UserCommercialStateFromJson(Map<String, dynamic> json) {
   );
   return UserCommercialState(
     isCommercial: json['is_commercial'] as bool,
+    setBy: json['set_by'] as String?,
     additionalProperties:
         UserCommercialState._extras(json, 'additionalProperties') == null
         ? const {}
@@ -27,4 +28,7 @@ UserCommercialState _$UserCommercialStateFromJson(Map<String, dynamic> json) {
 
 Map<String, dynamic> _$UserCommercialStateToJson(
   UserCommercialState instance,
-) => <String, dynamic>{'is_commercial': instance.isCommercial};
+) => <String, dynamic>{
+  'is_commercial': instance.isCommercial,
+  'set_by': ?instance.setBy,
+};

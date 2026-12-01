@@ -28,10 +28,7 @@ void main() {
   testWidgets('decorative: nothing announced', (tester) async {
     final handle = tester.ensureSemantics();
     await pumpProduct(tester, const KezinAuthHero());
-    expect(
-      tester.getSemantics(find.byType(KezinAuthHero)).label,
-      isEmpty,
-    );
+    expect(tester.getSemantics(find.byType(KezinAuthHero)).label, isEmpty);
     handle.dispose();
   });
 

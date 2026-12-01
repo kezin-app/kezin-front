@@ -135,6 +135,102 @@ class AccountRestrictedRouteArgs {
 }
 
 /// generated route for
+/// [DataExportScreen]
+class DataExportRoute extends PageRouteInfo<void> {
+  const DataExportRoute({List<PageRouteInfo>? children})
+    : super(DataExportRoute.name, initialChildren: children);
+
+  static const String name = 'DataExportRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return WrappedRoute(child: const DataExportScreen());
+    },
+  );
+}
+
+/// generated route for
+/// [DeleteAccountScreen]
+class DeleteAccountRoute extends PageRouteInfo<DeleteAccountRouteArgs> {
+  DeleteAccountRoute({
+    required void Function(DateTime) onRequested,
+    DeleteAccountReason reason = DeleteAccountReason.userRequest,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         DeleteAccountRoute.name,
+         args: DeleteAccountRouteArgs(
+           onRequested: onRequested,
+           reason: reason,
+           key: key,
+         ),
+         initialChildren: children,
+       );
+
+  static const String name = 'DeleteAccountRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<DeleteAccountRouteArgs>();
+      return WrappedRoute(
+        child: DeleteAccountScreen(
+          onRequested: args.onRequested,
+          reason: args.reason,
+          key: args.key,
+        ),
+      );
+    },
+  );
+}
+
+class DeleteAccountRouteArgs {
+  const DeleteAccountRouteArgs({
+    required this.onRequested,
+    this.reason = DeleteAccountReason.userRequest,
+    this.key,
+  });
+
+  final void Function(DateTime) onRequested;
+
+  final DeleteAccountReason reason;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'DeleteAccountRouteArgs{onRequested: $onRequested, reason: $reason, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! DeleteAccountRouteArgs) return false;
+    return reason == other.reason && key == other.key;
+  }
+
+  @override
+  int get hashCode => reason.hashCode ^ key.hashCode;
+}
+
+/// generated route for
+/// [MyRequestsScreen]
+class MyRequestsRoute extends PageRouteInfo<void> {
+  const MyRequestsRoute({List<PageRouteInfo>? children})
+    : super(MyRequestsRoute.name, initialChildren: children);
+
+  static const String name = 'MyRequestsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return WrappedRoute(child: const MyRequestsScreen());
+    },
+  );
+}
+
+/// generated route for
 /// [ProfileEditorScreen]
 class ProfileEditorRoute extends PageRouteInfo<void> {
   const ProfileEditorRoute({List<PageRouteInfo>? children})
@@ -213,6 +309,55 @@ class PublicProfileRouteArgs {
 
   @override
   int get hashCode => userId.hashCode ^ key.hashCode;
+}
+
+/// generated route for
+/// [RequestDetailScreen]
+class RequestDetailRoute extends PageRouteInfo<RequestDetailRouteArgs> {
+  RequestDetailRoute({
+    required String requestId,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         RequestDetailRoute.name,
+         args: RequestDetailRouteArgs(requestId: requestId, key: key),
+         initialChildren: children,
+       );
+
+  static const String name = 'RequestDetailRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<RequestDetailRouteArgs>();
+      return WrappedRoute(
+        child: RequestDetailScreen(requestId: args.requestId, key: args.key),
+      );
+    },
+  );
+}
+
+class RequestDetailRouteArgs {
+  const RequestDetailRouteArgs({required this.requestId, this.key});
+
+  final String requestId;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'RequestDetailRouteArgs{requestId: $requestId, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! RequestDetailRouteArgs) return false;
+    return requestId == other.requestId && key == other.key;
+  }
+
+  @override
+  int get hashCode => requestId.hashCode ^ key.hashCode;
 }
 
 /// generated route for

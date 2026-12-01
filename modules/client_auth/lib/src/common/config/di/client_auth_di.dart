@@ -10,6 +10,7 @@ import 'package:shared/shared.dart';
     TokenStorage,
     DeviceInfoService,
     CatalogRepository,
+    GuestChoicesStore,
     AccountRestrictionHolder,
     LocalStorage,
   ],

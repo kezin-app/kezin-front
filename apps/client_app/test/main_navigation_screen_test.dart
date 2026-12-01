@@ -90,9 +90,8 @@ void main() {
     maintenanceStates = StreamController<MaintenanceState>.broadcast();
     maintenanceState = const MaintenanceState();
     when(() => maintenanceBloc.state).thenAnswer((_) => maintenanceState);
-    when(
-      () => maintenanceBloc.stream,
-    ).thenAnswer((_) => maintenanceStates.stream);
+    when(() => maintenanceBloc.stream)
+        .thenAnswer((_) => maintenanceStates.stream);
     when(() => maintenanceBloc.close()).thenAnswer((_) async {});
     when(() => maintenanceBloc.add(any())).thenReturn(null);
     appUpdateStates = StreamController<AppUpdateState>.broadcast();
@@ -107,18 +106,14 @@ void main() {
     when(() => userBloc.close()).thenAnswer((_) async {});
     final authPhoneBloc = _MockAuthPhoneBloc();
     when(() => authPhoneBloc.state).thenReturn(const AuthPhoneState());
-    when(
-      () => authPhoneBloc.stream,
-    ).thenAnswer((_) => const Stream.empty());
+    when(() => authPhoneBloc.stream).thenAnswer((_) => const Stream.empty());
     when(authPhoneBloc.close).thenAnswer((_) async {});
     GetIt.instance.registerSingleton<AuthPhoneBloc>(authPhoneBloc);
     final authProviderBloc = _MockAuthProviderBloc();
     when(() => authProviderBloc.state).thenReturn(
       const AuthProviderState(appleAvailable: false, googleAvailable: false),
     );
-    when(
-      () => authProviderBloc.stream,
-    ).thenAnswer((_) => const Stream.empty());
+    when(() => authProviderBloc.stream).thenAnswer((_) => const Stream.empty());
     when(authProviderBloc.close).thenAnswer((_) async {});
     GetIt.instance.registerSingleton<AuthProviderBloc>(authProviderBloc);
     // Loaded: the registration shows its consents step.
@@ -144,9 +139,7 @@ void main() {
         ),
       ),
     );
-    when(
-      () => registrationBloc.stream,
-    ).thenAnswer((_) => const Stream.empty());
+    when(() => registrationBloc.stream).thenAnswer((_) => const Stream.empty());
     when(registrationBloc.close).thenAnswer((_) async {});
     GetIt.instance.registerSingleton<RegistrationBloc>(registrationBloc);
   });
@@ -297,9 +290,8 @@ void main() {
 
       await tester.tap(find.byType(KezinIconButton));
 
-      verify(
-        () => maintenanceBloc.add(const MaintenanceEvent.dismissed()),
-      ).called(1);
+      verify(() => maintenanceBloc.add(const MaintenanceEvent.dismissed()))
+          .called(1);
     });
 
     testWidgets('a window across midnight shows both dates', (tester) async {
@@ -333,9 +325,8 @@ void main() {
         findsOneWidget,
       );
       await tester.tap(find.text('Try again'));
-      verify(
-        () => maintenanceBloc.add(const MaintenanceEvent.retryRequested()),
-      ).called(1);
+      verify(() => maintenanceBloc.add(const MaintenanceEvent.retryRequested()))
+          .called(1);
     });
 
     testWidgets('the screen beneath keeps its state and returns after the '
@@ -409,23 +400,18 @@ void main() {
       await pumpApp(tester, appUpdate: optional);
 
       await tester.tap(find.widgetWithText(KezinButton, 'Update'));
-      verify(
-        () => appUpdateBloc.add(const AppUpdateEvent.openStoreRequested()),
-      ).called(1);
+      verify(() => appUpdateBloc.add(const AppUpdateEvent.openStoreRequested()))
+          .called(1);
 
       await tester.tap(find.byType(KezinIconButton));
-      verify(
-        () => appUpdateBloc.add(const AppUpdateEvent.dismissed()),
-      ).called(1);
+      verify(() => appUpdateBloc.add(const AppUpdateEvent.dismissed()))
+          .called(1);
     });
 
     testWidgets('the banner reads "Try again" after the store failed (A24)', (
       tester,
     ) async {
-      await pumpApp(
-        tester,
-        appUpdate: optional.copyWith(storeFailed: true),
-      );
+      await pumpApp(tester, appUpdate: optional.copyWith(storeFailed: true));
 
       expect(find.widgetWithText(KezinButton, 'Try again'), findsOneWidget);
     });
@@ -435,9 +421,7 @@ void main() {
     ) async {
       await pumpApp(tester);
       await tapTab(tester, 'Notifications');
-      final before = tester.state<State>(
-        find.byType(GuestTabWall).first,
-      );
+      final before = tester.state<State>(find.byType(GuestTabWall).first);
 
       await emitAppUpdate(tester, optional);
       expect(find.byType(KezinBanner), findsOneWidget);
@@ -473,9 +457,8 @@ void main() {
       expect(find.byType(KezinBanner), findsNothing);
 
       await tester.tap(find.widgetWithText(KezinButton, 'Update'));
-      verify(
-        () => appUpdateBloc.add(const AppUpdateEvent.openStoreRequested()),
-      ).called(1);
+      verify(() => appUpdateBloc.add(const AppUpdateEvent.openStoreRequested()))
+          .called(1);
     });
 
     testWidgets('a mandatory update has no Back', (tester) async {
@@ -575,17 +558,11 @@ void main() {
     testWidgets('"Try again" replaces "Update" after the store failed (A24)', (
       tester,
     ) async {
-      await pumpApp(
-        tester,
-        appUpdate: mandatory.copyWith(storeFailed: true),
-      );
+      await pumpApp(tester, appUpdate: mandatory.copyWith(storeFailed: true));
 
       expect(find.widgetWithText(KezinButton, 'Try again'), findsOneWidget);
       expect(find.widgetWithText(KezinButton, 'Update'), findsNothing);
-      expect(
-        find.textContaining("couldn't open the store"),
-        findsOneWidget,
-      );
+      expect(find.textContaining("couldn't open the store"), findsOneWidget);
     });
 
     testWidgets('the blocking state clears once the app is up to date', (
@@ -683,9 +660,7 @@ void main() {
 
       await tester.ensureVisible(find.text('Register'));
       await tester.tap(find.text('Register'));
-      await tester.ensureVisible(
-        find.text('Already have an account? Sign in'),
-      );
+      await tester.ensureVisible(find.text('Already have an account? Sign in'));
       await tester.tap(find.text('Already have an account? Sign in'));
       await tester.pump();
 
@@ -1084,6 +1059,103 @@ void main() {
   });
 
   group('buildClientRouteRegistry', () {
+    test('DeleteAccountRouteContract opens the deletion flow (102.7)', () {
+      final request = SignInRequest();
+      addTearDown(request.dispose);
+      final registration = RegistrationRequest();
+      addTearDown(registration.dispose);
+      final opened = <DeleteAccountRouteContract>[];
+      final registry = buildClientRouteRegistry(
+        request,
+        registration,
+        openPhoneVerification: () async => true,
+        openAccountDeletion: opened.add,
+      );
+
+      const contract = DeleteAccountRouteContract(
+        reason: DeleteAccountReason.consentWithdrawn,
+      );
+      registry.open(contract);
+
+      expect(opened, [contract]);
+    });
+
+    test('DataExportRouteContract opens "Download my data" (102.8)', () {
+      final request = SignInRequest();
+      addTearDown(request.dispose);
+      final registration = RegistrationRequest();
+      addTearDown(registration.dispose);
+      final opened = <DataExportRouteContract>[];
+      final registry = buildClientRouteRegistry(
+        request,
+        registration,
+        openPhoneVerification: () async => true,
+        openDataExport: opened.add,
+      );
+
+      registry.open(const DataExportRouteContract());
+
+      expect(opened, [const DataExportRouteContract()]);
+    });
+
+    test('a request opens for a user, the wall for a guest (A18)', () {
+      final request = SignInRequest();
+      addTearDown(request.dispose);
+      final registration = RegistrationRequest();
+      addTearDown(registration.dispose);
+      var signedIn = true;
+      final opened = <String>[];
+      final walls = <String>[];
+      final registry = buildClientRouteRegistry(
+        request,
+        registration,
+        openPhoneVerification: () async => true,
+        isSignedIn: () => signedIn,
+        openRequest: opened.add,
+        openRequestWall: walls.add,
+      );
+
+      registry.open(const RequestRouteContract('r-1'));
+      signedIn = false;
+      registry.open(const RequestRouteContract('r-2'));
+
+      expect(opened, ['r-1']);
+      expect(walls, ['r-2']);
+    });
+
+    test('MyRequestsRouteContract opens the list (102.10)', () {
+      final request = SignInRequest();
+      addTearDown(request.dispose);
+      final registration = RegistrationRequest();
+      addTearDown(registration.dispose);
+      final opened = <MyRequestsRouteContract>[];
+      final registry = buildClientRouteRegistry(
+        request,
+        registration,
+        openPhoneVerification: () async => true,
+        openMyRequests: opened.add,
+      );
+
+      registry.open(const MyRequestsRouteContract());
+
+      expect(opened, hasLength(1));
+    });
+
+    test('without an opener the contract is not registered', () {
+      final request = SignInRequest();
+      addTearDown(request.dispose);
+      final registration = RegistrationRequest();
+      addTearDown(registration.dispose);
+
+      final registry = buildClientRouteRegistry(
+        request,
+        registration,
+        openPhoneVerification: () async => true,
+      );
+
+      expect(registry.canOpen(const DeleteAccountRouteContract()), isFalse);
+    });
+
     for (final mode in SignInMode.values) {
       test('SignInRouteContract($mode) requests sign-in', () {
         final request = SignInRequest();
@@ -1340,22 +1412,20 @@ void main() {
   });
 
   group('account states (Story 101.6)', () {
-    UserState userWith(
-      UserStatus status, {
-      AccountRestriction? restriction,
-    }) => UserState(
-      user: User(
-        id: 'user-1',
-        email: '',
-        role: UserRole.user,
-        status: status,
-        isVerified: true,
-        createdAt: DateTime.utc(2026),
-        isUserDataUploaded: true,
-        restriction: restriction,
-      ),
-      status: const StateStatus.success(),
-    );
+    UserState userWith(UserStatus status, {AccountRestriction? restriction}) =>
+        UserState(
+          user: User(
+            id: 'user-1',
+            email: '',
+            role: UserRole.user,
+            status: status,
+            isVerified: true,
+            createdAt: DateTime.utc(2026),
+            isUserDataUploaded: true,
+            restriction: restriction,
+          ),
+          status: const StateStatus.success(),
+        );
 
     testWidgets('a suspended user sees the restricted state, no shell '
         '(matrix: Suspended)', (tester) async {
@@ -1499,9 +1569,7 @@ void main() {
 
   test('a route without showBottomNav hides the bar', () {
     final visibility = <bool>[];
-    BottomNavVisibilityObserver(
-      onVisibilityChanged: visibility.add,
-    ).didPush(
+    BottomNavVisibilityObserver(onVisibilityChanged: visibility.add).didPush(
       MaterialPageRoute<void>(builder: (_) => const SizedBox.shrink()),
       null,
     );

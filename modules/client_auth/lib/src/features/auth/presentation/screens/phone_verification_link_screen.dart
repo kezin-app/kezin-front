@@ -138,9 +138,8 @@ class PhoneVerificationLinkScreen extends StatelessWidget
                     type: KezinButtonType.text,
                     onPressed: linking
                         ? null
-                        : () => context.finishPhoneVerification(
-                            verified: false,
-                          ),
+                        : () =>
+                              context.finishPhoneVerification(verified: false),
                   ),
                 ],
               ),

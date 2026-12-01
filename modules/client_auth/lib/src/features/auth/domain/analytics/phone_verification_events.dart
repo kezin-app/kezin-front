@@ -16,11 +16,9 @@ final class PhoneVerificationUseCaseEvent extends AnalyticsEvent {
     properties: {'outcome': ?outcome},
   );
 
-  factory PhoneVerificationUseCaseEvent.failure(
-    String step,
-    Failure failure,
-  ) => PhoneVerificationUseCaseEvent(
-    name: 'auth_phone_verification_${step}_usecase_failure',
-    properties: authFailureProperties(failure),
-  );
+  factory PhoneVerificationUseCaseEvent.failure(String step, Failure failure) =>
+      PhoneVerificationUseCaseEvent(
+        name: 'auth_phone_verification_${step}_usecase_failure',
+        properties: authFailureProperties(failure),
+      );
 }

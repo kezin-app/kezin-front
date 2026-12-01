@@ -262,4 +262,14 @@ class ClientAppLocalizationsRu extends ClientAppLocalizations {
 
   @override
   String get otherProfileWallBenefitChats => 'Чаты встреч и напоминания';
+
+  @override
+  String get requestWallTitle => 'Зарегистрируйтесь, чтобы открыть запрос';
+
+  @override
+  String get requestWallDescription =>
+      'Ваши запросы видны только вам после входа. Регистрация занимает пару минут.';
+
+  @override
+  String get requestActionDownload => 'Скачать';
 }

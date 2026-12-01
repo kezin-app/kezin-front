@@ -35,7 +35,7 @@ UserConsentsResponse _consents({bool c2 = false, bool c5 = true}) =>
     UserConsentsResponse.fromJson({
       'c1': _state(
         granted: true,
-        documentType: 'terms_of_service',
+        documentType: 'personal_data_consent',
         version: '1.0',
       ),
       'c2': _state(

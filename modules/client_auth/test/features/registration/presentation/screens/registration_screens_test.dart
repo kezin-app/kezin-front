@@ -128,9 +128,7 @@ void main() {
       );
     });
 
-    testWidgets('the consent documents open their sheets (D4)', (
-      tester,
-    ) async {
+    testWidgets('the consent documents open their sheets (D4)', (tester) async {
       await harness.pump(tester);
 
       await tester.tap(
@@ -275,9 +273,8 @@ void main() {
     testWidgets('a refused name is shown under the field', (tester) async {
       harness.answerRegister(
         Left(
-          registrationBackendFailure(
-            'DISPLAY_NAME_NOT_ALLOWED',
-          ).toRegistrationFailure(),
+          registrationBackendFailure('DISPLAY_NAME_NOT_ALLOWED')
+              .toRegistrationFailure(),
         ),
       );
       await harness.pump(tester);
@@ -458,9 +455,8 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      verify(
-        () => harness.legalDocuments.currentDocuments(languageCode: 'en'),
-      ).called(2);
+      verify(() => harness.legalDocuments.currentDocuments(languageCode: 'en'))
+          .called(2);
       expect(find.byType(RegistrationConsentsScreen), findsOneWidget);
       expect(find.byType(RegistrationProfileScreen), findsNothing);
       expect(
@@ -475,14 +471,10 @@ void main() {
     ) async {
       await submitWith(
         tester,
-        registrationBackendFailure(
-          'CATALOG_ITEM_INVALID',
-        ).toRegistrationFailure(),
+        registrationBackendFailure('CATALOG_ITEM_INVALID')
+            .toRegistrationFailure(),
       );
-      expect(
-        find.textContaining('no longer available'),
-        findsOneWidget,
-      );
+      expect(find.textContaining('no longer available'), findsOneWidget);
       await tester.pumpAndSettle();
 
       verify(() => harness.catalogs.cities(languageCode: 'en')).called(2);

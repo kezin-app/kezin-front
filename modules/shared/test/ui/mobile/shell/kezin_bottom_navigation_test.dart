@@ -197,10 +197,7 @@ void main() {
         tester,
         create: false,
         selected: null,
-        destinations: [
-          mainDestinations().first,
-          mainDestinations().last,
-        ],
+        destinations: [mainDestinations().first, mainDestinations().last],
       );
       expect(create, findsNothing);
       expect(background(tester).height, 80);
@@ -291,9 +288,7 @@ void main() {
       tester,
     ) async {
       const shape = KezinBottomNavigationShape(bump: true);
-      final path = shape.getOuterPath(
-        const Rect.fromLTWH(0, 0, 408, 108),
-      );
+      final path = shape.getOuterPath(const Rect.fromLTWH(0, 0, 408, 108));
       expect(path.contains(const Offset(204, 2)), isTrue);
       expect(path.contains(const Offset(40, 20)), isFalse);
       expect(path.contains(const Offset(40, 40)), isTrue);
@@ -346,9 +341,7 @@ void main() {
       expect(background(tester).bottom, 900 - 34 - 16);
     });
 
-    testWidgets('keyboard open: nothing drawn, no space taken', (
-      tester,
-    ) async {
+    testWidgets('keyboard open: nothing drawn, no space taken', (tester) async {
       await pumpBar(tester, viewInsets: const EdgeInsets.only(bottom: 300));
       expect(items, findsNothing);
       expect(tester.getSize(bar).height, 0);
