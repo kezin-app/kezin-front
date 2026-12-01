@@ -81,6 +81,7 @@ jobs:
         run: |
           dart format --output=none --set-exit-if-changed \
             apps/admin_app \
+            modules/admin_analytics \
             modules/admin_api \
             modules/admin_auth \
             modules/admin_events \
@@ -114,6 +115,7 @@ jobs:
           set -euo pipefail
           packages=(
             apps/admin_app
+            modules/admin_analytics
             modules/admin_api
             modules/admin_auth
             modules/admin_events
@@ -151,6 +153,7 @@ jobs:
         run: |
           dart run tool/validation/check_hardcoded_ui_strings.dart \
             --root apps/admin_app \
+            --root modules/admin_analytics \
             --root modules/admin_api \
             --root modules/admin_auth \
             --root modules/admin_events \
@@ -186,6 +189,7 @@ jobs:
           set -euo pipefail
           packages=(
             apps/admin_app
+            modules/admin_analytics
             modules/admin_api
             modules/admin_auth
             modules/admin_events
