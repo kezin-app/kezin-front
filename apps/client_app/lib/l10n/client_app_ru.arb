@@ -5,8 +5,6 @@
   "mainNavigationCreate": "Создать",
   "mainNavigationNotifications": "Уведомления",
   "mainNavigationProfile": "Профиль",
-  "feedPlaceholderTitle": "Встреч пока нет",
-  "feedPlaceholderDescription": "Скоро здесь появятся встречи в Алматы.",
   "myEventsPlaceholderTitle": "Здесь будут ваши встречи",
   "myEventsPlaceholderDescription": "Встречи, на которые вы записались, и ваши встречи появятся здесь.",
   "notificationsPlaceholderTitle": "Уведомлений пока нет",

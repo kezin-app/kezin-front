@@ -93,4 +93,124 @@ class ClientFeedLocalizationsRu extends ClientFeedLocalizations {
 
   @override
   String get nearYouSettingsOpen => 'Открыть настройки';
+
+  @override
+  String get feedTimeGroupToday => 'Сегодня';
+
+  @override
+  String get feedTimeGroupTomorrow => 'Завтра';
+
+  @override
+  String get feedTimeGroupThisWeekend => 'На выходных';
+
+  @override
+  String get feedTimeGroupLater => 'Позже';
+
+  @override
+  String get feedEnd => 'Пока всё';
+
+  @override
+  String get feedRetry => 'Повторить';
+
+  @override
+  String get feedLoadingTitle => 'Загружаем встречи';
+
+  @override
+  String get feedLoadingDescription => 'Одну секунду.';
+
+  @override
+  String get feedErrorTitle => 'Не удалось загрузить ленту';
+
+  @override
+  String get feedOfflineTitle => 'Нет подключения';
+
+  @override
+  String get feedOfflineDescription =>
+      'Подключитесь к интернету и повторите попытку.';
+
+  @override
+  String get feedRateLimitedTitle => 'Слишком много запросов';
+
+  @override
+  String get feedRateLimitedDescription => 'Повторите через минуту.';
+
+  @override
+  String get feedEmptyTitle => 'Встреч пока нет';
+
+  @override
+  String get feedEmptyDescription => 'Новые встречи появятся здесь.';
+
+  @override
+  String get feedOfflineBanner =>
+      'Нет подключения. Показаны последние загруженные встречи.';
+
+  @override
+  String get feedRefreshFailed => 'Не удалось обновить ленту';
+
+  @override
+  String get feedLoadMoreFailed => 'Не удалось загрузить ещё встречи';
+
+  @override
+  String feedCardSeatsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Осталось $count места',
+      many: 'Осталось $count мест',
+      few: 'Осталось $count места',
+      one: 'Остался $count место',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get feedCardWaitlist => 'Лист ожидания';
+
+  @override
+  String get feedCardGoing => 'Вы идёте';
+
+  @override
+  String get feedCardRequested => 'Заявка отправлена';
+
+  @override
+  String feedCardWaitlistPosition(int position) {
+    return 'Лист ожидания: №$position';
+  }
+
+  @override
+  String get feedCardCancelled => 'Отменена';
+
+  @override
+  String feedCardParticipants(int participants, int capacity) {
+    return 'Идёт $participants из $capacity';
+  }
+
+  @override
+  String feedCardOrganizerStats(int count, String rate) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count встречи',
+      many: '$count встреч',
+      few: '$count встречи',
+      one: '$count встреча',
+    );
+    return '$_temp0 · явка $rate';
+  }
+
+  @override
+  String feedCardAttendanceValue(int percent) {
+    return '$percent %';
+  }
+
+  @override
+  String get feedCardAttendanceNone => '—';
+
+  @override
+  String get feedCardCommercial => 'Коммерческий';
+
+  @override
+  String feedCardOrganizerHint(String name) {
+    return 'Организатор: $name';
+  }
 }

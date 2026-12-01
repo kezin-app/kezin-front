@@ -27,13 +27,6 @@ class ClientAppLocalizationsRu extends ClientAppLocalizations {
   String get mainNavigationProfile => 'Профиль';
 
   @override
-  String get feedPlaceholderTitle => 'Встреч пока нет';
-
-  @override
-  String get feedPlaceholderDescription =>
-      'Скоро здесь появятся встречи в Алматы.';
-
-  @override
   String get myEventsPlaceholderTitle => 'Здесь будут ваши встречи';
 
   @override

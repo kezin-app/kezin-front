@@ -18,6 +18,7 @@ import 'package:client_app/src/common/presentation/widgets/mandatory_update_over
 // The phone step's and the registration's blocs are internal to
 // client_auth; the test provides mocks of them the way the app's DI does.
 import 'package:client_auth/client_auth.dart';
+import 'package:client_feed/client_feed.dart';
 import 'package:client_auth/src/features/auth/presentation/blocs/auth_phone/auth_phone_bloc.dart';
 import 'package:client_auth/src/features/auth/presentation/blocs/auth_provider/auth_provider_bloc.dart';
 import 'package:client_auth/src/features/registration/domain/entities/legal_document.dart';
@@ -43,6 +44,8 @@ class _MockAppUpdateBloc extends Mock implements AppUpdateBloc {}
 
 class _MockMaintenanceBloc extends Mock implements MaintenanceBloc {}
 
+class _MockFeedBloc extends Mock implements FeedBloc {}
+
 class _MockAuthPhoneBloc extends Mock implements AuthPhoneBloc {}
 
 class _MockAuthProviderBloc extends Mock implements AuthProviderBloc {}
@@ -65,6 +68,8 @@ final _signedIn = UserState(
 );
 
 void main() {
+  setUpAll(() => registerFallbackValue(const FeedEvent.started()));
+
   usePackageAssets();
 
   late _MockUserBloc userBloc;
@@ -104,6 +109,13 @@ void main() {
     when(() => userBloc.state).thenAnswer((_) => userState);
     when(() => userBloc.stream).thenAnswer((_) => userStates.stream);
     when(() => userBloc.close()).thenAnswer((_) async {});
+    // The Feed tab (Story 103.3) owns a bloc from DI; here it stays loading.
+    final feedBloc = _MockFeedBloc();
+    when(() => feedBloc.state).thenReturn(const FeedState());
+    when(() => feedBloc.stream).thenAnswer((_) => const Stream.empty());
+    when(feedBloc.close).thenAnswer((_) async {});
+    when(() => feedBloc.add(any())).thenReturn(null);
+    GetIt.instance.registerSingleton<FeedBloc>(feedBloc);
     final authPhoneBloc = _MockAuthPhoneBloc();
     when(() => authPhoneBloc.state).thenReturn(const AuthPhoneState());
     when(() => authPhoneBloc.stream).thenAnswer((_) => const Stream.empty());
@@ -589,7 +601,7 @@ void main() {
       final create = tester.getCenter(find.byType(KezinCreateDestination)).dx;
       expect(xs[0] < xs[1] && xs[1] < create, isTrue);
       expect(create < xs[2] && xs[2] < xs[3], isTrue);
-      expect(find.text('No meetups yet'), findsOneWidget);
+      expect(find.text('Loading events'), findsOneWidget);
       expect(find.byType(KezinRegistrationWall), findsNothing);
       expect(signInRequest.requested.value, isFalse);
     });
@@ -867,7 +879,7 @@ void main() {
       // Signing out later lands on the guest Feed without the flow.
       await emitUser(tester, _guest);
       expect(authScreen, findsNothing);
-      expect(find.text('No meetups yet'), findsOneWidget);
+      expect(find.text('Loading events'), findsOneWidget);
     });
   });
 
@@ -938,7 +950,7 @@ void main() {
       // Signing out later lands on the guest Feed without the flow.
       await emitUser(tester, _guest);
       expect(registration, findsNothing);
-      expect(find.text('No meetups yet'), findsOneWidget);
+      expect(find.text('Loading events'), findsOneWidget);
     });
   });
 
@@ -972,7 +984,7 @@ void main() {
 
       await emitUser(tester, _guest);
 
-      expect(find.text('No meetups yet'), findsOneWidget);
+      expect(find.text('Loading events'), findsOneWidget);
       final feed = tester.widget<KezinNavigationItem>(item('Feed'));
       expect(feed.selected, isTrue);
     });

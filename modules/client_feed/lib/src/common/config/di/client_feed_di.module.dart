@@ -42,6 +42,20 @@ import 'package:client_feed/src/common/location/presentation/blocs/district_pick
     as _i310;
 import 'package:client_feed/src/common/location/presentation/blocs/near_you/near_you_bloc.dart'
     as _i927;
+import 'package:client_feed/src/features/feed/data/api/kezin_feed_api.dart'
+    as _i575;
+import 'package:client_feed/src/features/feed/data/datasources/feed_remote_data_source.dart'
+    as _i680;
+import 'package:client_feed/src/features/feed/data/di/feed_api_module.dart'
+    as _i269;
+import 'package:client_feed/src/features/feed/data/repositories/feed_repository_impl.dart'
+    as _i587;
+import 'package:client_feed/src/features/feed/domain/repositories/feed_repository.dart'
+    as _i73;
+import 'package:client_feed/src/features/feed/domain/usecases/load_feed_use_case.dart'
+    as _i774;
+import 'package:client_feed/src/features/feed/presentation/blocs/feed/feed_bloc.dart'
+    as _i656;
 import 'package:client_feed/src/features/onboarding/domain/usecases/finish_onboarding_use_case.dart'
     as _i70;
 import 'package:client_feed/src/features/onboarding/domain/usecases/load_onboarding_use_case.dart'
@@ -59,6 +73,7 @@ class ClientFeedPackageModule extends _i526.MicroPackageModule {
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
     final districtsApiModule = _$DistrictsApiModule();
+    final feedApiModule = _$FeedApiModule();
     gh.lazySingleton<_i821.NearYouPreferencesRepository>(
       () => _i559.NearYouPreferencesRepositoryImpl(gh<_i494.LocalStorage>()),
     );
@@ -68,6 +83,11 @@ class ClientFeedPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i835.KezinCatalogDistrictsApi>(
       () => districtsApiModule.districtsApi(
         gh<_i494.ApiClient>(instanceName: 'publicApiClient'),
+      ),
+    );
+    gh.lazySingleton<_i575.KezinFeedApi>(
+      () => feedApiModule.feedApi(
+        gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
       ),
     );
     gh.lazySingleton<_i317.LoadOnboardingUseCase>(
@@ -98,6 +118,9 @@ class ClientFeedPackageModule extends _i526.MicroPackageModule {
         gh<_i70.FinishOnboardingUseCase>(),
       ),
     );
+    gh.singleton<_i680.FeedRemoteDataSource>(
+      () => _i680.FeedRemoteDataSourceImpl(gh<_i575.KezinFeedApi>()),
+    );
     gh.lazySingleton<_i416.DeviceLocationRepository>(
       () => _i309.DeviceLocationRepositoryImpl(gh<_i1048.LocationPlatform>()),
     );
@@ -123,6 +146,12 @@ class ClientFeedPackageModule extends _i526.MicroPackageModule {
         gh<_i416.DeviceLocationRepository>(),
       ),
     );
+    gh.singleton<_i73.FeedRepository>(
+      () => _i587.FeedRepositoryImpl(
+        gh<_i680.FeedRemoteDataSource>(),
+        gh<_i494.LocalStorage>(),
+      ),
+    );
     gh.factory<_i927.NearYouBloc>(
       () => _i927.NearYouBloc(
         gh<_i764.ResolveNearYouUseCase>(),
@@ -132,12 +161,22 @@ class ClientFeedPackageModule extends _i526.MicroPackageModule {
         gh<_i516.OpenLocationSettingsUseCase>(),
       ),
     );
+    gh.lazySingleton<_i774.LoadFeedUseCase>(
+      () => _i774.LoadFeedUseCase(
+        gh<_i73.FeedRepository>(),
+        gh<_i494.TokenStorage>(),
+        gh<_i811.GuestChoicesStore>(),
+      ),
+    );
     gh.singleton<_i216.DistrictsRepository>(
       () =>
           _i939.DistrictsRepositoryImpl(gh<_i778.DistrictsRemoteDataSource>()),
     );
     gh.lazySingleton<_i816.ListNearYouDistrictsUseCase>(
       () => _i816.ListNearYouDistrictsUseCase(gh<_i216.DistrictsRepository>()),
+    );
+    gh.factory<_i656.FeedBloc>(
+      () => _i656.FeedBloc(gh<_i774.LoadFeedUseCase>()),
     );
     gh.factory<_i310.DistrictPickerBloc>(
       () => _i310.DistrictPickerBloc(gh<_i816.ListNearYouDistrictsUseCase>()),
@@ -146,3 +185,5 @@ class ClientFeedPackageModule extends _i526.MicroPackageModule {
 }
 
 class _$DistrictsApiModule extends _i207.DistrictsApiModule {}
+
+class _$FeedApiModule extends _i269.FeedApiModule {}

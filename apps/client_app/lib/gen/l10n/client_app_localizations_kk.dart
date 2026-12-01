@@ -27,13 +27,6 @@ class ClientAppLocalizationsKk extends ClientAppLocalizations {
   String get mainNavigationProfile => 'Профиль';
 
   @override
-  String get feedPlaceholderTitle => 'Әзірге кездесулер жоқ';
-
-  @override
-  String get feedPlaceholderDescription =>
-      'Жақында мұнда Алматыдағы кездесулер пайда болады.';
-
-  @override
   String get myEventsPlaceholderTitle => 'Мұнда сіздің кездесулеріңіз болады';
 
   @override

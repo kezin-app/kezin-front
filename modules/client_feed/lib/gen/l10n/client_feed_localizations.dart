@@ -259,6 +259,186 @@ abstract class ClientFeedLocalizations {
   /// In en, this message translates to:
   /// **'Open settings'**
   String get nearYouSettingsOpen;
+
+  /// Feed group header (BRQ-03 S1).
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get feedTimeGroupToday;
+
+  /// Feed group header.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get feedTimeGroupTomorrow;
+
+  /// Feed group header.
+  ///
+  /// In en, this message translates to:
+  /// **'This weekend'**
+  String get feedTimeGroupThisWeekend;
+
+  /// Feed group header.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get feedTimeGroupLater;
+
+  /// End of the feed (BRQ-03 A11).
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s all for now'**
+  String get feedEnd;
+
+  /// Retry action of the feed states.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get feedRetry;
+
+  /// Title of the feed loading state.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading events'**
+  String get feedLoadingTitle;
+
+  /// Description of the feed loading state.
+  ///
+  /// In en, this message translates to:
+  /// **'Just a moment.'**
+  String get feedLoadingDescription;
+
+  /// Title of the feed error state.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the feed'**
+  String get feedErrorTitle;
+
+  /// Title of the feed offline state without a cache (BRQ-03 A3).
+  ///
+  /// In en, this message translates to:
+  /// **'No connection'**
+  String get feedOfflineTitle;
+
+  /// Description of the feed offline state.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to the internet and try again.'**
+  String get feedOfflineDescription;
+
+  /// Title of the guest rate limit state (BRQ-03 A7).
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests'**
+  String get feedRateLimitedTitle;
+
+  /// Description of the rate limit state.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again in a minute.'**
+  String get feedRateLimitedDescription;
+
+  /// Title of the empty feed.
+  ///
+  /// In en, this message translates to:
+  /// **'No events yet'**
+  String get feedEmptyTitle;
+
+  /// Description of the empty feed.
+  ///
+  /// In en, this message translates to:
+  /// **'New events will appear here.'**
+  String get feedEmptyDescription;
+
+  /// Banner over the cached feed (BRQ-03 A3).
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Showing the events loaded last.'**
+  String get feedOfflineBanner;
+
+  /// Banner when pull to refresh failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t refresh the feed'**
+  String get feedRefreshFailed;
+
+  /// Row when the next page failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load more events'**
+  String get feedLoadMoreFailed;
+
+  /// Status label of a card with free seats.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} seat left} other{{count} seats left}}'**
+  String feedCardSeatsLeft(int count);
+
+  /// Status label of a full event (BRQ-03 A1).
+  ///
+  /// In en, this message translates to:
+  /// **'Waitlist'**
+  String get feedCardWaitlist;
+
+  /// Status label of an event the viewer joined.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re going'**
+  String get feedCardGoing;
+
+  /// Status label of an event the viewer asked to join.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested'**
+  String get feedCardRequested;
+
+  /// Status label with the viewer waitlist position.
+  ///
+  /// In en, this message translates to:
+  /// **'Waitlist: #{position}'**
+  String feedCardWaitlistPosition(int position);
+
+  /// Status label of a cancelled event.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get feedCardCancelled;
+
+  /// Participants including the organizer (D-4).
+  ///
+  /// In en, this message translates to:
+  /// **'{participants} of {capacity} going'**
+  String feedCardParticipants(int participants, int capacity);
+
+  /// Organizer stats on a card (BRQ-02 R3).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} event} other{{count} events}} · attendance {rate}'**
+  String feedCardOrganizerStats(int count, String rate);
+
+  /// Attendance percent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} %'**
+  String feedCardAttendanceValue(int percent);
+
+  /// Attendance before 3 recorded events.
+  ///
+  /// In en, this message translates to:
+  /// **'—'**
+  String get feedCardAttendanceNone;
+
+  /// Commercial badge of the organizer (BRQ-02 R9).
+  ///
+  /// In en, this message translates to:
+  /// **'Commercial'**
+  String get feedCardCommercial;
+
+  /// Screen reader hint of the organizer on a card.
+  ///
+  /// In en, this message translates to:
+  /// **'Organizer: {name}'**
+  String feedCardOrganizerHint(String name);
 }
 
 class _ClientFeedLocalizationsDelegate

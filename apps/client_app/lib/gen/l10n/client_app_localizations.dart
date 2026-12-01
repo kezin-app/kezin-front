@@ -134,18 +134,6 @@ abstract class ClientAppLocalizations {
   /// **'Profile'**
   String get mainNavigationProfile;
 
-  /// No description provided for @feedPlaceholderTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No meetups yet'**
-  String get feedPlaceholderTitle;
-
-  /// No description provided for @feedPlaceholderDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Meetups in Almaty will appear here soon.'**
-  String get feedPlaceholderDescription;
-
   /// No description provided for @myEventsPlaceholderTitle.
   ///
   /// In en, this message translates to:

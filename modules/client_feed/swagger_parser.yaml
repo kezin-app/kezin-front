@@ -2,6 +2,9 @@
 # architecture contract (`contracts/openapi.yaml`).
 # The districts slice (Story 103.9, D3) is `openapi/catalog_districts.yaml`,
 # the operation `catalogs_list_districts`, extracted from the contract.
+# The feed slice (Story 103.3) is `openapi/feed.yaml`, the operation
+# `events_list_feed`, flattened over the guest and user card pages (see the
+# slice description). Keep all of it when a slice is refreshed.
 # To update, replace the slice file and run, from this package:
 #   dart run swagger_parser
 #   dart run build_runner build --delete-conflicting-outputs
@@ -23,3 +26,8 @@ swagger_parser:
       output_directory: lib/src/common/location/data/api
       generation:
         root_api_class_name: KezinCatalogDistrictsApi
+    feed:
+      schema_path: openapi/feed.yaml
+      output_directory: lib/src/features/feed/data/api
+      generation:
+        root_api_class_name: KezinFeedApi
