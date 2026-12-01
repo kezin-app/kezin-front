@@ -287,5 +287,75 @@
   "dsrExecuteDeletionTitle": "Жоюды орындау керек пе?",
   "dsrExecuteDeletionDescription": "Кіру бірден бұғатталады, жою 15 жұмыс күні ішінде аяқталады. Ашық шағымға немесе заңды ұстауға байланысты деректер шектеулі қолжетімділікпен сақталады. Мұны қайтару мүмкін емес.",
   "dsrExportStarted": "Экспорт басталды",
-  "dsrDeletionStarted": "Жою басталды: кіру бұғатталды"
+  "dsrDeletionStarted": "Жою басталды: кіру бұғатталды",
+  "failLegalHoldNotFound": "Заңды ұстау табылмады.",
+  "failLegalHoldAlreadyReleased": "Бұл заңды ұстау әлдеқашан алынды.",
+  "profileHoldPlace": "Заңды ұстауды орнату",
+  "profileHoldRelease": "Алу",
+  "profileHoldReleaseSemantics": "Заңды ұстауды алу: {reason}",
+  "@profileHoldReleaseSemantics": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "profileHoldPlaceTitle": "Заңды ұстауды орнату",
+  "profileHoldPlaceDescription": "Шағым немесе орган сұрауы ашық кезде деректер жойылмайды. Жүріп жатқан жою ішінара ұсталған болып көрінеді.",
+  "profileHoldPlaceSubmit": "Орнату",
+  "profileHoldPlaced": "Заңды ұстау орнатылды",
+  "profileHoldReleaseTitle": "Заңды ұстауды алу",
+  "profileHoldReleaseDescription": "«{reason}» ұстауы аяқталады. Ішінара ұсталған жою келесі іске қосуда осы аймақты өшіруді жалғастырады.",
+  "@profileHoldReleaseDescription": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "profileHoldReleaseSubmit": "Ұстауды алу",
+  "profileHoldReleasedSnack": "Заңды ұстау алынды",
+  "usersLinkDeletions": "Жоюлар",
+  "deletionTitle": "Аккаунттарды жою",
+  "deletionSubtitle": "Әр жою 15 жұмыс күні мерзіміне қатысты",
+  "deletionEmptyTitle": "Жоюлар жоқ",
+  "deletionEmptyDescription": "Жою тапсырмалары жоқ.",
+  "deletionColumnUser": "Аккаунт",
+  "deletionColumnStarted": "Кім бастады",
+  "deletionColumnStatus": "Күйі",
+  "deletionColumnDue": "Мерзімі",
+  "deletionColumnHeld": "Ұсталған аймақтар",
+  "deletionUserRef": "…{id}",
+  "@deletionUserRef": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "deletionDueSoon": "Мерзімі жақын",
+  "deletionNothingHeld": "Ештеңе ұсталмаған",
+  "deletionStatusRequested": "Сұралды",
+  "deletionStatusSignInBlocked": "Кіру бұғатталды",
+  "deletionStatusCompleted": "Аяқталды",
+  "deletionStatusPartiallyHeld": "Ішінара ұсталған",
+  "deletionSourceUser": "Пайдаланушы",
+  "deletionSourceStaff": "Қызметкер",
+  "deletionReasonUserRequest": "Пайдаланушы сұрауы",
+  "deletionReasonConsentWithdrawn": "Келісім қайтарылды",
+  "deletionReasonDataSubjectRequest": "Деректер субъектісінің сұрауы",
+  "deletionReasonUnderAge": "Кәмелетке толмаған",
+  "profileSectionCommercial": "«Коммерциялық» белгісі",
+  "profileCommercialNotSet": "Белгі орнатылмаған.",
+  "profileCommercialSetByUser": "Белгіні пайдаланушының өзі орнатқан.",
+  "profileCommercialSetByModerator": "Белгіні модератор орнатқан.",
+  "profileCommercialHelp": "Пайдаланушы модератор орнатқан белгіні өшіре алмайды. Ескерту үшін өтініш арқылы әрекет қолданыңыз.",
+  "profileCommercialSet": "Белгіні орнату",
+  "profileCommercialClear": "Белгіні алу",
+  "profileCommercialSetTitle": "«Коммерциялық» белгісін орнату",
+  "profileCommercialSetDescription": "Kezin-нен тыс ақы алатын пайдаланушы үшін. Өзгеріс сіздің себебіңізбен жазылады.",
+  "profileCommercialClearTitle": "«Коммерциялық» белгісін алу",
+  "profileCommercialClearDescription": "Белгі профильден алынады. Өзгеріс сіздің себебіңізбен жазылады.",
+  "profileCommercialWasSet": "Белгі орнатылды",
+  "profileCommercialWasCleared": "Белгі алынды"
 }

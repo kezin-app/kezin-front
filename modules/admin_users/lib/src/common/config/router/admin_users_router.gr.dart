@@ -11,6 +11,22 @@
 part of 'admin_users_router.dart';
 
 /// generated route for
+/// [AdminAccountDeletionsScreen]
+class AdminAccountDeletionsRoute extends PageRouteInfo<void> {
+  const AdminAccountDeletionsRoute({List<PageRouteInfo>? children})
+    : super(AdminAccountDeletionsRoute.name, initialChildren: children);
+
+  static const String name = 'AdminAccountDeletionsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return WrappedRoute(child: const AdminAccountDeletionsScreen());
+    },
+  );
+}
+
+/// generated route for
 /// [AdminDataRequestsScreen]
 class AdminDataRequestsRoute extends PageRouteInfo<AdminDataRequestsRouteArgs> {
   AdminDataRequestsRoute({

@@ -1086,6 +1086,168 @@ abstract class AdminEventsLocalizations {
   /// In en, this message translates to:
   /// **'From a dispute case'**
   String get attendanceCorrectionFromCase;
+
+  /// No description provided for @attendanceColumnActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get attendanceColumnActions;
+
+  /// No description provided for @attendanceAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add record'**
+  String get attendanceAdd;
+
+  /// No description provided for @attendanceRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove record'**
+  String get attendanceRemove;
+
+  /// No description provided for @attendanceAddSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an attendance record for {name}'**
+  String attendanceAddSemantics(String name);
+
+  /// No description provided for @attendanceRemoveSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the attendance record of {name}'**
+  String attendanceRemoveSemantics(String name);
+
+  /// No description provided for @attendanceCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get attendanceCancel;
+
+  /// No description provided for @attendanceAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a record for {name}'**
+  String attendanceAddTitle(String name);
+
+  /// No description provided for @attendanceRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the record of {name}'**
+  String attendanceRemoveTitle(String name);
+
+  /// No description provided for @attendanceAddDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The record is added with the method moderator. Reliability, the attendance rate and the metrics are recalculated by the server. The correction is logged and cannot be edited or deleted.'**
+  String get attendanceAddDescription;
+
+  /// No description provided for @attendanceRemoveDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The record is removed. Reliability, the attendance rate and the metrics are recalculated by the server. The correction is logged and cannot be edited or deleted.'**
+  String get attendanceRemoveDescription;
+
+  /// No description provided for @attendanceReasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get attendanceReasonLabel;
+
+  /// No description provided for @attendanceReasonHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Say why the record changes, 5 to 500 characters.'**
+  String get attendanceReasonHelper;
+
+  /// No description provided for @attendanceCorrectionReasonError.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a reason of 5 to 500 characters.'**
+  String get attendanceCorrectionReasonError;
+
+  /// No description provided for @attendanceLinkedToCase.
+  ///
+  /// In en, this message translates to:
+  /// **'The correction is linked to the dispute case.'**
+  String get attendanceLinkedToCase;
+
+  /// No description provided for @attendanceCorrectionErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The record was not changed'**
+  String get attendanceCorrectionErrorTitle;
+
+  /// No description provided for @attendanceCorrectionError.
+  ///
+  /// In en, this message translates to:
+  /// **'The correction could not be saved. Try again in a moment.'**
+  String get attendanceCorrectionError;
+
+  /// No description provided for @attendanceErrorNotParticipant.
+  ///
+  /// In en, this message translates to:
+  /// **'This person was not a participant of the event, so they cannot get a record.'**
+  String get attendanceErrorNotParticipant;
+
+  /// No description provided for @attendanceErrorAuthorLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The Organizer\'s automatic record cannot be changed.'**
+  String get attendanceErrorAuthorLocked;
+
+  /// No description provided for @attendanceErrorAlreadyExists.
+  ///
+  /// In en, this message translates to:
+  /// **'This person already has a record. The tab is reloaded.'**
+  String get attendanceErrorAlreadyExists;
+
+  /// No description provided for @attendanceErrorRecordNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This person has no record to remove. The tab is reloaded.'**
+  String get attendanceErrorRecordNotFound;
+
+  /// No description provided for @attendanceErrorWindowOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'The Organizer can still correct the records in the app. The tab is reloaded.'**
+  String get attendanceErrorWindowOpen;
+
+  /// No description provided for @attendanceErrorCaseLinkInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The dispute case does not match this event.'**
+  String get attendanceErrorCaseLinkInvalid;
+
+  /// No description provided for @attendanceAddedSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Record added.'**
+  String get attendanceAddedSnackbar;
+
+  /// No description provided for @attendanceRemovedSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Record removed.'**
+  String get attendanceRemovedSnackbar;
+
+  /// No description provided for @attendanceFromCaseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Opened from a dispute case'**
+  String get attendanceFromCaseTitle;
+
+  /// No description provided for @attendanceFromCaseMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Corrections are linked to the case. Return to it to reply to the reporter within its deadline.'**
+  String get attendanceFromCaseMessage;
+
+  /// No description provided for @attendanceReturnToCase.
+  ///
+  /// In en, this message translates to:
+  /// **'Return to the case'**
+  String get attendanceReturnToCase;
 }
 
 class _AdminEventsLocalizationsDelegate

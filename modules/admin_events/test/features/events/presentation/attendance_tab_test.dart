@@ -133,6 +133,14 @@ void main() {
   testWidgets("the Organizer's automatic record has no control", (
     tester,
   ) async {
+    when(() => attendance(any())).thenAnswer(
+      (_) async => Right(
+        eventAttendance(
+          editable: false,
+          readOnlyReason: AttendanceReadOnlyReason.roleReadOnly,
+        ),
+      ),
+    );
     await pump(tester);
     await openTab(tester);
 

@@ -15,6 +15,14 @@ class AttendanceBloc extends Bloc<AttendanceEvent, AttendanceState> {
     : super(const AttendanceState()) {
     on<AttendanceStartedEvent>(_start);
     on<AttendanceRefreshedEvent>((event, emit) => _load(emit));
+    on<AttendanceReplacedEvent>(
+      (event, emit) => emit(
+        state.copyWith(
+          status: const StateStatus.success(),
+          attendance: event.attendance,
+        ),
+      ),
+    );
   }
 
   final GetEventAttendanceUseCase _getEventAttendanceUseCase;

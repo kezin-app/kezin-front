@@ -26,7 +26,7 @@ class ListEventsParams extends Equatable {
 /// Organizer that is not an id and a range that ends before it starts are
 /// refused before any request as `VALIDATION_ERROR`.
 @lazySingleton
-class ListEventsUseCase extends UseCase<EventPage, ListEventsParams> {
+class ListEventsUseCase extends UseCase<EventSummaryPage, ListEventsParams> {
   ListEventsUseCase(this._repository);
 
   static final _uuid = RegExp(
@@ -37,7 +37,7 @@ class ListEventsUseCase extends UseCase<EventPage, ListEventsParams> {
   final EventRepository _repository;
 
   @override
-  FutureEither<EventPage> call(ListEventsParams params) async {
+  FutureEither<EventSummaryPage> call(ListEventsParams params) async {
     final source = '$runtimeType.call';
     final filter = params.filter.copyWith(
       query: params.filter.query.trim(),

@@ -4,7 +4,7 @@ import 'package:core/core.dart';
 
 abstract interface class EventRepository {
   /// `admin_events_list_events`.
-  FutureEither<EventPage> list({
+  FutureEither<EventSummaryPage> list({
     required int page,
     required EventFilter filter,
   });

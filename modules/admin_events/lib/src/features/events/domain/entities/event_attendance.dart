@@ -26,6 +26,28 @@ abstract final class AttendanceRules {
   static const reasonMaxLength = 500;
 }
 
+/// What a moderator asks for: add a record for a participant without one,
+/// or remove a participant's record, with a reason (BRQ-13 S7 steps 2-3,
+/// R13, A19). [caseId] is the dispute case the tab was opened from.
+class AttendanceCorrectionRequest extends Equatable {
+  const AttendanceCorrectionRequest({
+    required this.eventId,
+    required this.userId,
+    required this.action,
+    required this.reason,
+    this.caseId,
+  });
+
+  final String eventId;
+  final String userId;
+  final AttendanceCorrectionAction action;
+  final String reason;
+  final String? caseId;
+
+  @override
+  List<Object?> get props => [eventId, userId, action, reason, caseId];
+}
+
 class AttendancePerson extends Equatable {
   const AttendancePerson({
     required this.userId,
