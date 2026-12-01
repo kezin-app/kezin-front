@@ -12,6 +12,25 @@ extension EventDraftJson on EventDraft {
     'category_id': categoryId,
     'start_at': startAt?.toUtc().toIso8601String(),
     'end_at': endAt?.toUtc().toIso8601String(),
+    'location': switch (location) {
+      final location? => {
+        'address': location.address,
+        'place_id': location.placeId,
+        'place_name': location.placeName,
+        'lat': location.latitude,
+        'lng': location.longitude,
+      },
+      null => null,
+    },
+    'meeting_point': switch (meetingPoint) {
+      final point? => {
+        'address': point.address,
+        'lat': point.latitude,
+        'lng': point.longitude,
+        'note': point.note,
+      },
+      null => null,
+    },
     'capacity': capacity,
     'join_policy': joinPolicy.wire,
     'join_policy_adjusted': joinPolicyAdjusted,
@@ -36,6 +55,8 @@ extension EventDraftJson on EventDraft {
     }
 
     final restriction = json['restriction'];
+    final location = json['location'];
+    final meetingPoint = json['meeting_point'];
     return EventDraft(
       visibility: DraftVisibility.fromWire(json['visibility']),
       title: (json['title'] as String?) ?? '',
@@ -43,6 +64,23 @@ extension EventDraftJson on EventDraft {
       categoryId: json['category_id'] as String?,
       startAt: time('start_at'),
       endAt: time('end_at'),
+      location: location is Map<String, Object?>
+          ? DraftLocation(
+              address: (location['address'] as String?) ?? '',
+              placeId: location['place_id'] as String?,
+              placeName: location['place_name'] as String?,
+              latitude: (location['lat'] as num?)?.toDouble(),
+              longitude: (location['lng'] as num?)?.toDouble(),
+            )
+          : null,
+      meetingPoint: meetingPoint is Map<String, Object?>
+          ? DraftMeetingPoint(
+              address: (meetingPoint['address'] as String?) ?? '',
+              latitude: (meetingPoint['lat'] as num?)?.toDouble(),
+              longitude: (meetingPoint['lng'] as num?)?.toDouble(),
+              note: (meetingPoint['note'] as String?) ?? '',
+            )
+          : null,
       capacity: json['capacity'] as int?,
       joinPolicy:
           DraftJoinPolicy.fromWire(json['join_policy']) ?? DraftJoinPolicy.open,

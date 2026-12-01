@@ -44,6 +44,12 @@ void main() {
 
   test('a Draft survives a round trip with every field', () async {
     final draft = validDraft().copyWith(
+      meetingPoint: const DraftMeetingPoint(
+        address: 'Main gate',
+        latitude: 43.3,
+        longitude: 76.9,
+        note: 'By the sign',
+      ),
       joinPolicy: DraftJoinPolicy.approval,
       joinPolicyAdjusted: true,
       languages: {DraftLanguage.ru, DraftLanguage.en},

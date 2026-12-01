@@ -4,6 +4,7 @@ import 'package:client_events/src/features/event_editor/domain/entities/event_dr
 import 'package:client_events/src/features/event_editor/domain/rules/event_draft_rules.dart';
 import 'package:client_events/src/features/event_editor/presentation/extensions/event_editor_issue_texts.dart';
 import 'package:client_events/src/features/event_editor/presentation/widgets/event_editor_date_time.dart';
+import 'package:client_events/src/features/event_editor/presentation/widgets/event_editor_location_section.dart';
 import 'package:client_events/src/features/event_editor/presentation/widgets/event_editor_restriction_section.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
@@ -18,6 +19,8 @@ class EventEditorForm extends StatefulWidget {
     required this.categoriesFailed,
     required this.issues,
     required this.onChanged,
+    required this.onPickLocation,
+    required this.onPickMeetingPoint,
     super.key,
   });
 
@@ -26,6 +29,10 @@ class EventEditorForm extends StatefulWidget {
   final bool categoriesFailed;
   final EventEditorIssueTexts issues;
   final ValueChanged<EventDraft> onChanged;
+
+  /// Opens the Event Location picker (Story 105.2).
+  final VoidCallback onPickLocation;
+  final VoidCallback onPickMeetingPoint;
 
   @override
   State<EventEditorForm> createState() => _EventEditorFormState();
@@ -124,6 +131,13 @@ class _EventEditorFormState extends State<EventEditorForm> {
               ],
               onChanged: (value) =>
                   widget.onChanged(draft.copyWith(categoryId: value)),
+            ),
+            EventEditorLocationSection(
+              draft: draft,
+              issues: issues,
+              onChanged: widget.onChanged,
+              onPickLocation: widget.onPickLocation,
+              onPickMeetingPoint: widget.onPickMeetingPoint,
             ),
             EventEditorDateTime(
               dateLabel: l10n.eventEditorStartDate,

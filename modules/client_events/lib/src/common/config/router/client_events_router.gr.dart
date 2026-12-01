@@ -120,3 +120,162 @@ class EventPageRouteArgs {
   @override
   int get hashCode => eventId.hashCode ^ key.hashCode;
 }
+
+/// generated route for
+/// [EventPlaceDetailScreen]
+class EventPlaceDetailRoute extends PageRouteInfo<EventPlaceDetailRouteArgs> {
+  EventPlaceDetailRoute({
+    required String placeId,
+    DateTime? startAt,
+    DateTime? endAt,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         EventPlaceDetailRoute.name,
+         args: EventPlaceDetailRouteArgs(
+           placeId: placeId,
+           startAt: startAt,
+           endAt: endAt,
+           key: key,
+         ),
+         initialChildren: children,
+       );
+
+  static const String name = 'EventPlaceDetailRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<EventPlaceDetailRouteArgs>();
+      return WrappedRoute(
+        child: EventPlaceDetailScreen(
+          placeId: args.placeId,
+          startAt: args.startAt,
+          endAt: args.endAt,
+          key: args.key,
+        ),
+      );
+    },
+  );
+}
+
+class EventPlaceDetailRouteArgs {
+  const EventPlaceDetailRouteArgs({
+    required this.placeId,
+    this.startAt,
+    this.endAt,
+    this.key,
+  });
+
+  final String placeId;
+
+  final DateTime? startAt;
+
+  final DateTime? endAt;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'EventPlaceDetailRouteArgs{placeId: $placeId, startAt: $startAt, endAt: $endAt, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! EventPlaceDetailRouteArgs) return false;
+    return placeId == other.placeId &&
+        startAt == other.startAt &&
+        endAt == other.endAt &&
+        key == other.key;
+  }
+
+  @override
+  int get hashCode =>
+      placeId.hashCode ^ startAt.hashCode ^ endAt.hashCode ^ key.hashCode;
+}
+
+/// generated route for
+/// [EventPlacePickerScreen]
+class EventPlacePickerRoute extends PageRouteInfo<EventPlacePickerRouteArgs> {
+  EventPlacePickerRoute({
+    bool addressOnly = false,
+    String? categoryId,
+    DateTime? startAt,
+    DateTime? endAt,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         EventPlacePickerRoute.name,
+         args: EventPlacePickerRouteArgs(
+           addressOnly: addressOnly,
+           categoryId: categoryId,
+           startAt: startAt,
+           endAt: endAt,
+           key: key,
+         ),
+         initialChildren: children,
+       );
+
+  static const String name = 'EventPlacePickerRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<EventPlacePickerRouteArgs>(
+        orElse: () => const EventPlacePickerRouteArgs(),
+      );
+      return EventPlacePickerScreen(
+        addressOnly: args.addressOnly,
+        categoryId: args.categoryId,
+        startAt: args.startAt,
+        endAt: args.endAt,
+        key: args.key,
+      );
+    },
+  );
+}
+
+class EventPlacePickerRouteArgs {
+  const EventPlacePickerRouteArgs({
+    this.addressOnly = false,
+    this.categoryId,
+    this.startAt,
+    this.endAt,
+    this.key,
+  });
+
+  final bool addressOnly;
+
+  final String? categoryId;
+
+  final DateTime? startAt;
+
+  final DateTime? endAt;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'EventPlacePickerRouteArgs{addressOnly: $addressOnly, categoryId: $categoryId, startAt: $startAt, endAt: $endAt, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! EventPlacePickerRouteArgs) return false;
+    return addressOnly == other.addressOnly &&
+        categoryId == other.categoryId &&
+        startAt == other.startAt &&
+        endAt == other.endAt &&
+        key == other.key;
+  }
+
+  @override
+  int get hashCode =>
+      addressOnly.hashCode ^
+      categoryId.hashCode ^
+      startAt.hashCode ^
+      endAt.hashCode ^
+      key.hashCode;
+}

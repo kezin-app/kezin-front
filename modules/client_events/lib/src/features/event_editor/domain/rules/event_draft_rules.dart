@@ -9,6 +9,8 @@ enum EventDraftField {
   category,
   startAt,
   endAt,
+  location,
+  meetingPoint,
   capacity,
   languages,
   ageMin,
@@ -43,6 +45,7 @@ abstract final class EventDraftRules {
   static const capacityMin = 2;
   static const adultAge = 18;
   static const equipmentMax = 300;
+  static const meetingNoteMax = 200;
 
   /// Rule A5: a Public Event for two people uses Approval. The flag
   /// [EventDraft.joinPolicyAdjusted] tells the form to explain the switch
@@ -107,6 +110,15 @@ abstract final class EventDraftRules {
       issues[EventDraftField.endAt] = EventDraftIssue.required;
     } else if (start != null && !end.isAfter(start)) {
       issues[EventDraftField.endAt] = EventDraftIssue.endNotAfterStart;
+    }
+
+    final location = draft.location;
+    if (location == null || location.address.trim().isEmpty) {
+      issues[EventDraftField.location] = EventDraftIssue.required;
+    }
+    final meetingNote = draft.meetingPoint?.note.trim().length ?? 0;
+    if (meetingNote > meetingNoteMax) {
+      issues[EventDraftField.meetingPoint] = EventDraftIssue.tooLong;
     }
 
     final capacity = draft.capacity;

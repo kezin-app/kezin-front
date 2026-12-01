@@ -46,6 +46,7 @@ class EventEditorBloc extends Bloc<EventEditorEvent, EventEditorState> {
       OpenEventEditorParams(
         ownerId: ownerId,
         languageCode: event.languageCode,
+        placeId: event.placeId,
       ),
     );
     result.fold(
@@ -59,7 +60,8 @@ class EventEditorBloc extends Bloc<EventEditorEvent, EventEditorState> {
             phase: draft == null
                 ? EventEditorPhase.editing
                 : EventEditorPhase.choice,
-            draft: draft ?? const EventDraft(),
+            draft: draft ?? EventDraft(location: start.placeLocation),
+            placeLocation: start.placeLocation,
             categories: start.categories,
             categoriesFailed: start.categoriesFailed,
           ),
@@ -79,7 +81,7 @@ class EventEditorBloc extends Bloc<EventEditorEvent, EventEditorState> {
     emit(
       state.copyWith(
         phase: EventEditorPhase.editing,
-        draft: const EventDraft(),
+        draft: EventDraft(location: state.placeLocation),
         showAllIssues: false,
       ),
     );
