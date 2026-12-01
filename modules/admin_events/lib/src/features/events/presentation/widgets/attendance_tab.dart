@@ -8,6 +8,7 @@ import 'package:admin_events/src/features/events/presentation/extensions/event_f
 import 'package:admin_events/src/features/events/presentation/extensions/event_formatter.dart';
 import 'package:admin_events/src/features/events/presentation/extensions/event_labels_x.dart';
 import 'package:admin_events/src/features/events/presentation/widgets/attendance_correction_dialog.dart';
+import 'package:admin_events/src/features/events/presentation/widgets/attendance_row_action.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
@@ -175,32 +176,6 @@ class _AttendanceContentState extends State<AttendanceContent> {
     }
   }
 
-  /// The controls of a participant's row: "Add record" without a record,
-  /// "Remove record" with one. Only an editable tab has them; the
-  /// Organizer's automatic record never does (A22).
-  List<Widget> _actionsOf(AttendanceParticipant participant) {
-    final l10n = context.l10n;
-    final name = participant.person.isDeleted
-        ? l10n.eventsDeletedUser
-        : participant.person.displayName;
-    final adding = participant.record == null;
-    final action = adding
-        ? AttendanceCorrectionAction.add
-        : AttendanceCorrectionAction.remove;
-    return [
-      KezinButton(
-        label: adding ? l10n.attendanceAdd : l10n.attendanceRemove,
-        type: KezinButtonType.outlined,
-        size: KezinButtonSize.small,
-        expand: false,
-        semanticLabel: adding
-            ? l10n.attendanceAddSemantics(name)
-            : l10n.attendanceRemoveSemantics(name),
-        onPressed: () => unawaited(_correct(participant, action)),
-      ),
-    ];
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -217,7 +192,15 @@ class _AttendanceContentState extends State<AttendanceContent> {
       _builtLocale = locale;
       _rows = AttendanceRowMapper(l10n: l10n).rows(
         attendance,
-        actions: attendance.editable ? _actionsOf : null,
+        actions: attendance.editable
+            ? (participant) => [
+                AttendanceRowAction(
+                  participant: participant,
+                  onCorrect: (action) =>
+                      unawaited(_correct(participant, action)),
+                ),
+              ]
+            : null,
       );
     }
     final rows = _rows;
