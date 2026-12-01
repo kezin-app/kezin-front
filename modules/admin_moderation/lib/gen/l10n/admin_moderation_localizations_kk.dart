@@ -2746,4 +2746,39 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
   @override
   String get stopWordErrorArchived =>
       'Бұл термин бұрын жойылған. Тізім жаңартылды.';
+
+  @override
+  String get webPushPromptTitle => 'Мерзім туралы хабарландырулар браузерде';
+
+  @override
+  String get webPushPromptDescription =>
+      'Өтініштің заңды мерзімінің 80 %-ы өткенде Kezin сізге хат және браузер хабарландыруын жібереді, бұл бет алдыңғы қатарда болмаса да. Одан кейін браузер рұқсат сұрайды.';
+
+  @override
+  String get webPushAllow => 'Хабарландыруға рұқсат беру';
+
+  @override
+  String get webPushNotNow => 'Қазір емес';
+
+  @override
+  String get webPushOffTitle => 'Браузер хабарландырулары өшірулі';
+
+  @override
+  String get webPushOffUnsupported =>
+      'Бұл браузер push-хабарландыруларды көрсете алмайды. Төмендегі хабарландырулар мен бүйір мәзірдегі санауыш жұмыс істейді, ал мерзімнің 80 %-ы туралы хабар поштаға да жіберіледі.';
+
+  @override
+  String get webPushOffDenied =>
+      'Бұл сайт үшін хабарландырулар бұғатталған. Қосу үшін браузердегі сайт параметрлерін (мекенжай жанындағы белгіше) ашып, осы сайтқа хабарландыруға рұқсат беріңіз де, бетті жаңартыңыз.';
+
+  @override
+  String get webPushOffDismissed =>
+      'Бұл бет фонда тұрғанда өтініштің мерзімі 80 %-ға жеткені туралы хабар алу үшін оларды қосыңыз.';
+
+  @override
+  String get webPushOffFailed =>
+      'Хабарландыруға рұқсат берілген, бірақ бұл браузерді тіркеу мүмкін болмады. Төмендегі хабарландырулар мен санауыш жұмыс істейді.';
+
+  @override
+  String get webPushTryAgain => 'Қайталау';
 }

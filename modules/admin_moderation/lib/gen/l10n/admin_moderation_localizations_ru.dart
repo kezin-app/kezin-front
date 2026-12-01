@@ -2772,4 +2772,39 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
   @override
   String get stopWordErrorArchived =>
       'Этот термин уже удалён. Список обновлён.';
+
+  @override
+  String get webPushPromptTitle => 'Оповещения о сроках в браузере';
+
+  @override
+  String get webPushPromptDescription =>
+      'Когда по обращению истекает 80 % законного срока, Kezin отправит вам письмо и уведомление в браузере, даже если эта вкладка не на переднем плане. Далее браузер запросит разрешение.';
+
+  @override
+  String get webPushAllow => 'Разрешить уведомления';
+
+  @override
+  String get webPushNotNow => 'Не сейчас';
+
+  @override
+  String get webPushOffTitle => 'Уведомления в браузере выключены';
+
+  @override
+  String get webPushOffUnsupported =>
+      'Этот браузер не показывает push-уведомления. Оповещения ниже и счётчик в боковом меню работают, а оповещение о 80 % срока также приходит на почту.';
+
+  @override
+  String get webPushOffDenied =>
+      'Уведомления для этого сайта заблокированы. Чтобы включить их, откройте настройки сайта в браузере (значок рядом с адресом), разрешите уведомления для этого сайта и обновите страницу.';
+
+  @override
+  String get webPushOffDismissed =>
+      'Включите их, чтобы получать оповещение, когда по обращению истекает 80 % срока, а эта вкладка открыта в фоне.';
+
+  @override
+  String get webPushOffFailed =>
+      'Уведомления разрешены, но этот браузер не удалось зарегистрировать. Оповещения ниже и счётчик работают.';
+
+  @override
+  String get webPushTryAgain => 'Повторить';
 }

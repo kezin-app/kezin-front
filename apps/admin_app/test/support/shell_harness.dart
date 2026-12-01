@@ -64,7 +64,7 @@ class ShellHarness {
   final HarnessStaffSession session = HarnessStaffSession();
   late final AdminAppRouter router;
 
-  static Future<ShellHarness> create() async {
+  static Future<ShellHarness> create({StaffWebPushGateway? webPush}) async {
     registerFallbackValue(const StaffSessionEvent.checkRequested());
     registerFallbackValue(const CoreNavigationEvent.loggedOut());
     await sl.reset();
@@ -73,6 +73,10 @@ class ShellHarness {
     await AdminApiPackageModule().init(gh);
     await AdminAuthPackageModule().init(gh);
     await AdminModerationPackageModule().init(gh);
+    // No browser in tests: web push is unsupported.
+    sl.registerSingleton<StaffWebPushGateway>(
+      webPush ?? const UnsupportedStaffWebPushGateway(),
+    );
 
     final harness = ShellHarness._()
       .._states = StreamController<StaffSessionState>.broadcast()

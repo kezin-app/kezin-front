@@ -38,6 +38,9 @@ void main() {
     await AdminAuthPackageModule().init(gh);
     // The shell keeps the unread alert count of the sidebar badge.
     await AdminModerationPackageModule().init(gh);
+    sl.registerSingleton<StaffWebPushGateway>(
+      const UnsupportedStaffWebPushGateway(),
+    );
 
     sessionStates = StreamController<StaffSessionState>.broadcast();
     sessionBloc = _MockSessionBloc();

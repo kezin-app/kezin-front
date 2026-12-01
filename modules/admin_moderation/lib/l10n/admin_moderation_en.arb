@@ -1375,5 +1375,15 @@
   "stopWordErrorForbidden": "Your role cannot change the stop words.",
   "stopWordErrorDuplicate": "This term is already on the list for this language.",
   "stopWordErrorNotFound": "This term was not found. The list is reloaded.",
-  "stopWordErrorArchived": "This term was already removed. The list is reloaded."
+  "stopWordErrorArchived": "This term was already removed. The list is reloaded.",
+  "webPushPromptTitle": "Get deadline alerts in your browser",
+  "webPushPromptDescription": "When a case reaches 80 % of its legal deadline, Kezin sends you an e-mail and a browser notification, even when this tab is not in front of you. Your browser will ask for permission next.",
+  "webPushAllow": "Allow notifications",
+  "webPushNotNow": "Not now",
+  "webPushOffTitle": "Browser notifications are off",
+  "webPushOffUnsupported": "This browser cannot show push notifications. The alerts below and the badge in the sidebar still work, and the 80 % alert is also sent by e-mail.",
+  "webPushOffDenied": "Notifications are blocked for this site. To turn them on, open the site settings of your browser (the icon next to the address), allow notifications for this site and reload the page.",
+  "webPushOffDismissed": "Turn them on to get an alert when a case reaches 80 % of its deadline while this tab is in the background.",
+  "webPushOffFailed": "Notifications are allowed, but this browser could not be registered for them. The alerts below and the badge still work.",
+  "webPushTryAgain": "Try again"
 }
