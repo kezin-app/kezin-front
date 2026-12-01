@@ -532,4 +532,245 @@ class AdminUsersLocalizationsEn extends AdminUsersLocalizations {
 
   @override
   String get profileValueLiftAutomatedDecision => 'Automated decision lifted';
+
+  @override
+  String get dialogCancel => 'Cancel';
+
+  @override
+  String get reasonLabel => 'Reason';
+
+  @override
+  String reasonHelper(int max) {
+    return '$max characters at most, at least 5. It is recorded with the action.';
+  }
+
+  @override
+  String reasonError(int max) {
+    return 'Enter a reason of 5 to $max characters.';
+  }
+
+  @override
+  String get failTitle => 'The request did not go through';
+
+  @override
+  String get failForbidden => 'This is not available for your role.';
+
+  @override
+  String get failOffline => 'No connection. Check the network and try again.';
+
+  @override
+  String get failValidation => 'Check the entered values and try again.';
+
+  @override
+  String get failUserNotFound => 'This user was not found.';
+
+  @override
+  String get failGeneric => 'Something went wrong. Try again.';
+
+  @override
+  String get failDsrPhoneMissing =>
+      'This account has no registered phone, so a code cannot be sent. The person uses the export or deletion in the app instead.';
+
+  @override
+  String get failDsrAlreadyOpen =>
+      'A request for this person is already open. Finish or wait for it first.';
+
+  @override
+  String get failOtpDeliveryFailed =>
+      'The code could not be sent. Try again in a moment.';
+
+  @override
+  String get failOtpCodeInvalid =>
+      'The code is wrong. After five wrong codes the request is rejected.';
+
+  @override
+  String get failDsrVerificationExpired =>
+      'The code expired or the request was rejected. It can never be executed; register a new one.';
+
+  @override
+  String get failDsrInvalidState =>
+      'The request is in another state now. The list was reloaded.';
+
+  @override
+  String get failDsrNotFound => 'The request was not found.';
+
+  @override
+  String get failDsrNotVerified =>
+      'The request is not verified yet. Enter the code first.';
+
+  @override
+  String get failDeletionAlreadyRequested =>
+      'A deletion of this account is already running.';
+
+  @override
+  String get profileDataRequests => 'Data requests';
+
+  @override
+  String get dsrTitle => 'Data-subject requests';
+
+  @override
+  String get dsrSubtitle =>
+      'Export and deletion requests received outside the app';
+
+  @override
+  String get dsrCreate => 'New request';
+
+  @override
+  String get dsrCreateSemantics => 'Register a data-subject request';
+
+  @override
+  String get dsrColumnType => 'Type';
+
+  @override
+  String get dsrColumnState => 'Verification';
+
+  @override
+  String get dsrColumnReceived => 'Received';
+
+  @override
+  String get dsrColumnDue => 'Due';
+
+  @override
+  String get dsrColumnJob => 'Job';
+
+  @override
+  String get dsrColumnActions => 'Actions';
+
+  @override
+  String get dsrNoDueDate => 'Not started';
+
+  @override
+  String get dsrEmptyTitle => 'No requests';
+
+  @override
+  String get dsrEmptyDescription =>
+      'No data-subject request was registered for this person.';
+
+  @override
+  String get dsrKeptNote =>
+      'Data tied to an open complaint or a legal hold is kept with restricted access when a deletion runs; see the deletions list.';
+
+  @override
+  String get dsrKindExport => 'Data export';
+
+  @override
+  String get dsrKindDeletion => 'Account deletion';
+
+  @override
+  String get dsrKindLabel => 'Request type';
+
+  @override
+  String get dsrChannelLabel => 'Received by';
+
+  @override
+  String get dsrChannelEmail => 'E-mail';
+
+  @override
+  String get dsrChannelLetter => 'Letter';
+
+  @override
+  String get dsrChannelPhoneCall => 'Phone call';
+
+  @override
+  String get dsrChannelOther => 'Other';
+
+  @override
+  String get dsrNoteLabel => 'Note (optional)';
+
+  @override
+  String get dsrStatusAwaiting => 'Waiting for code';
+
+  @override
+  String get dsrStatusVerified => 'Verified';
+
+  @override
+  String get dsrStatusExecuted => 'Executed';
+
+  @override
+  String get dsrStatusRejected => 'Rejected';
+
+  @override
+  String get dsrJobAwaiting =>
+      'A code was sent to the registered phone; it works for 30 minutes.';
+
+  @override
+  String get dsrJobVerified => 'Ready to run';
+
+  @override
+  String get dsrJobRejected => 'Rejected: it can never be executed.';
+
+  @override
+  String dsrJobExportStarted(String date) {
+    return 'Export started, due $date. The JSON file is delivered in the app.';
+  }
+
+  @override
+  String dsrJobDeletionStarted(String date) {
+    return 'Sign-in blocked, erasure due $date. Data tied to a complaint or legal hold is kept.';
+  }
+
+  @override
+  String get dsrCreateTitle => 'Register a data-subject request';
+
+  @override
+  String get dsrCreateDescription =>
+      'A code is sent to the phone registered on the account. The person reads it back to you.';
+
+  @override
+  String get dsrCreateSubmit => 'Register and send code';
+
+  @override
+  String get dsrCodeSent => 'Code sent to the registered phone';
+
+  @override
+  String get dsrEnterCode => 'Enter code';
+
+  @override
+  String get dsrVerifyTitle => 'Enter the code';
+
+  @override
+  String get dsrVerifyDescription =>
+      'Ask the person for the six-digit code. After five wrong codes or 30 minutes the request is rejected for good.';
+
+  @override
+  String get dsrVerifySubmit => 'Verify';
+
+  @override
+  String get dsrCodeLabel => 'Code';
+
+  @override
+  String get dsrCodeHelper => 'Six digits';
+
+  @override
+  String get dsrCodeSemantics =>
+      'Six-digit verification code the person read back';
+
+  @override
+  String get dsrVerified => 'The request is verified';
+
+  @override
+  String get dsrExecuteExport => 'Export data';
+
+  @override
+  String get dsrExecuteDeletion => 'Execute deletion';
+
+  @override
+  String get dsrExecuteExportTitle => 'Export the data?';
+
+  @override
+  String get dsrExecuteExportDescription =>
+      'A machine-readable JSON file is prepared and delivered to the person in the app within 10 working days.';
+
+  @override
+  String get dsrExecuteDeletionTitle => 'Execute the deletion?';
+
+  @override
+  String get dsrExecuteDeletionDescription =>
+      'Sign-in is blocked at once and the erasure completes within 15 working days. Data tied to an open complaint or a legal hold is kept with restricted access. This cannot be undone.';
+
+  @override
+  String get dsrExportStarted => 'Export started';
+
+  @override
+  String get dsrDeletionStarted => 'Deletion started: sign-in is blocked';
 }
