@@ -74,6 +74,7 @@ class GetUserProfileUseCase
       (profile) => OpenedUserProfile(
         profile: profile,
         canApplyAction: staff.role != AdminStaffRole.support,
+        canOpenDataRequests: staff.role != AdminStaffRole.moderator,
       ),
     );
   }
