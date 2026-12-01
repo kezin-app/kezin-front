@@ -19,6 +19,7 @@ groups:
     - admin_events
     - admin_moderation
     - admin_compliance
+    - admin_places
     - admin_users
     - client_auth
     - client_events
@@ -97,6 +98,15 @@ modules:
 
   admin_compliance:
     path: modules/admin_compliance
+    allow:
+      groups:
+        - core
+        - ui
+        - shared
+        - admin_api
+
+  admin_places:
+    path: modules/admin_places
     allow:
       groups:
         - core

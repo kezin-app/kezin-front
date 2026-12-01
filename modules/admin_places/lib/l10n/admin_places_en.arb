@@ -1,0 +1,97 @@
+{
+  "@@locale": "en",
+  "placesTitle": "Places",
+  "placesDescription": "The catalog of popular places that Organizers pick for their events.",
+  "placesTableLabel": "Places table",
+  "placesArchiveNotice": "An archived place disappears from the picker. Events that already use it keep their address.",
+  "placesRefresh": "Refresh",
+  "placesRetry": "Retry",
+  "placesFilterAll": "All",
+  "placesFilterActive": "Active",
+  "placesFilterArchived": "Archived",
+  "placesFilterNotConfirmed": "Not confirmed for 90 days only",
+  "placesColumnName": "Name",
+  "placesColumnKind": "Kind",
+  "placesColumnSubtype": "Subtype",
+  "placesColumnDistrict": "District",
+  "placesColumnState": "State",
+  "placesColumnConfirmed": "Information",
+  "placesColumnUpdated": "Last change",
+  "placesColumnActions": "Actions",
+  "placeKindNature": "Nature",
+  "placeKindVenue": "Venue",
+  "placeSubtypeMountain": "Mountain",
+  "placeSubtypeTrail": "Trail",
+  "placeSubtypePark": "Park",
+  "placeSubtypeLake": "Lake",
+  "placeSubtypeCafe": "Cafe",
+  "placeSubtypeAnticafe": "Anticafe",
+  "placeSubtypeSportsHall": "Sports hall",
+  "placeSubtypeStudio": "Studio",
+  "placeSubtypeOther": "Other",
+  "placeStateActive": "Active",
+  "placeStateArchived": "Archived",
+  "placeConfirmedOn": "Info confirmed on {date}",
+  "@placeConfirmedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "placeNeverConfirmed": "Info never confirmed",
+  "placeNotConfirmed90Days": "Not confirmed for 90 days",
+  "placesEmptyTitle": "No places",
+  "placesEmptyDescription": "No place matches these filters.",
+  "placesErrorTitle": "Places did not load",
+  "placesErrorDescription": "Try again in a moment.",
+  "placesOfflineTitle": "No connection",
+  "placesOfflineDescription": "Connect to the internet and try again.",
+  "placesPagination": "Page {page} of {pages}",
+  "@placesPagination": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "pages": {
+        "type": "int"
+      }
+    }
+  },
+  "placesArchive": "Archive",
+  "placesRestore": "Restore",
+  "placesArchiveSemantics": "Archive {name}",
+  "@placesArchiveSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "placesRestoreSemantics": "Restore {name}",
+  "@placesRestoreSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "placesArchiveTitle": "Archive this place?",
+  "placesArchiveDescription": "The place disappears from the picker. Events that already use it keep their address and place card.",
+  "placesRestoreTitle": "Restore this place?",
+  "placesRestoreDescription": "The place returns to the picker.",
+  "placesReasonLabel": "Reason",
+  "placesReasonHelper": "5 to 1000 characters. The server logs it with your name and the time.",
+  "placesReasonError": "Enter 5 to 1000 characters.",
+  "placesCancel": "Cancel",
+  "placesArchived": "Place archived",
+  "placesRestored": "Place restored",
+  "placesActionErrorTitle": "The change was not saved",
+  "placesError": "Something went wrong. Try again.",
+  "placesErrorForbidden": "Your role cannot change places.",
+  "placesErrorNotFound": "This place no longer exists.",
+  "placesErrorArchived": "This place is already archived.",
+  "placesErrorNotArchived": "This place is not in the archive.",
+  "placesErrorReason": "Review the reason: it needs 5 to 1000 characters.",
+  "placesErrorSort": "This sort order is not available."
+}
