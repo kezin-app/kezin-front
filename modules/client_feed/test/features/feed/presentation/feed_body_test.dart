@@ -17,9 +17,16 @@ import 'package:client_feed/src/features/feed/domain/entities/feed_page.dart';
 import 'package:client_feed/src/features/feed/domain/entities/feed_time_group.dart';
 import 'package:client_feed/src/features/feed/domain/entities/feed_viewer_status.dart';
 import 'package:client_feed/src/features/feed/domain/failures/feed_rate_limited_failure.dart';
+import 'package:client_feed/src/features/feed/domain/usecases/clear_recent_searches_use_case.dart';
 import 'package:client_feed/src/features/feed/domain/usecases/load_feed_use_case.dart';
+import 'package:client_feed/src/features/feed/domain/usecases/load_recent_searches_use_case.dart';
+import 'package:client_feed/src/features/feed/domain/usecases/remember_search_use_case.dart';
+import 'package:client_feed/src/features/feed/domain/usecases/remove_recent_search_use_case.dart';
+import 'package:client_feed/src/features/feed/domain/usecases/search_events_use_case.dart';
 import 'package:client_feed/src/features/feed/presentation/blocs/feed/feed_bloc.dart';
+import 'package:client_feed/src/features/feed/presentation/blocs/search/search_bloc.dart';
 import 'package:client_feed/src/features/feed/presentation/widgets/feed_body.dart';
+import 'package:client_feed/src/features/feed/presentation/widgets/feed_search_screen.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:design_system/design_system.dart';
@@ -41,6 +48,16 @@ class _MockSetMode extends Mock implements SetFeedModeUseCase {}
 class _MockLoadFilters extends Mock implements LoadFeedFiltersUseCase {}
 
 class _MockSaveFilters extends Mock implements SaveFeedFiltersUseCase {}
+
+class _MockSearch extends Mock implements SearchEventsUseCase {}
+
+class _MockLoadRecents extends Mock implements LoadRecentSearchesUseCase {}
+
+class _MockRemoveRecent extends Mock implements RemoveRecentSearchUseCase {}
+
+class _MockClearRecents extends Mock implements ClearRecentSearchesUseCase {}
+
+class _MockRemember extends Mock implements RememberSearchUseCase {}
 
 class _MockCount extends Mock implements CountFeedMatchesUseCase {}
 
@@ -131,6 +148,19 @@ void main() {
           home: Scaffold(
             body: FeedBody(
               createFilterPanel: () => FilterPanelBloc(_MockCount()),
+              createSearch: () {
+                final loadRecents = _MockLoadRecents();
+                when(
+                  () => loadRecents(any()),
+                ).thenAnswer((_) async => const Right(<String>[]));
+                return SearchBloc(
+                  _MockSearch(),
+                  loadRecents,
+                  _MockRemoveRecent(),
+                  _MockClearRecents(),
+                  _MockRemember(),
+                );
+              },
               onOpenEvent: events.add,
               onOpenOrganizer: organizers.add,
             ),
@@ -269,6 +299,20 @@ void main() {
       for (final value in shownTexts(tester)) {
         expect(value, isNot(contains(RegExp('reliab|gender|надёжн'))));
       }
+    });
+  });
+
+  group('search', () {
+    testWidgets('the search bar opens the search screen', (tester) async {
+      answer(1, Right(feedPage([feedCard()])));
+      await pump(tester);
+
+      expect(find.text('Search events'), findsOneWidget);
+      await tester.tap(find.text('Search events'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+
+      expect(find.byType(FeedSearchScreen), findsOneWidget);
     });
   });
 

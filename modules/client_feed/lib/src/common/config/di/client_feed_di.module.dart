@@ -94,12 +94,28 @@ import 'package:client_feed/src/features/feed/data/di/feed_api_module.dart'
     as _i269;
 import 'package:client_feed/src/features/feed/data/repositories/feed_repository_impl.dart'
     as _i587;
+import 'package:client_feed/src/features/feed/data/repositories/recent_searches_repository_impl.dart'
+    as _i1041;
 import 'package:client_feed/src/features/feed/domain/repositories/feed_repository.dart'
     as _i73;
+import 'package:client_feed/src/features/feed/domain/repositories/recent_searches_repository.dart'
+    as _i615;
+import 'package:client_feed/src/features/feed/domain/usecases/clear_recent_searches_use_case.dart'
+    as _i511;
 import 'package:client_feed/src/features/feed/domain/usecases/load_feed_use_case.dart'
     as _i774;
+import 'package:client_feed/src/features/feed/domain/usecases/load_recent_searches_use_case.dart'
+    as _i589;
+import 'package:client_feed/src/features/feed/domain/usecases/remember_search_use_case.dart'
+    as _i779;
+import 'package:client_feed/src/features/feed/domain/usecases/remove_recent_search_use_case.dart'
+    as _i311;
+import 'package:client_feed/src/features/feed/domain/usecases/search_events_use_case.dart'
+    as _i42;
 import 'package:client_feed/src/features/feed/presentation/blocs/feed/feed_bloc.dart'
     as _i656;
+import 'package:client_feed/src/features/feed/presentation/blocs/search/search_bloc.dart'
+    as _i1029;
 import 'package:client_feed/src/features/onboarding/domain/usecases/finish_onboarding_use_case.dart'
     as _i70;
 import 'package:client_feed/src/features/onboarding/domain/usecases/load_onboarding_use_case.dart'
@@ -135,6 +151,9 @@ class ClientFeedPackageModule extends _i526.MicroPackageModule {
     );
     gh.singleton<_i346.FeedFiltersRepository>(
       () => _i1068.FeedFiltersRepositoryImpl(gh<_i494.LocalStorage>()),
+    );
+    gh.singleton<_i615.RecentSearchesRepository>(
+      () => _i1041.RecentSearchesRepositoryImpl(gh<_i494.LocalStorage>()),
     );
     gh.lazySingleton<_i835.KezinCatalogDistrictsApi>(
       () => districtsApiModule.districtsApi(
@@ -219,6 +238,22 @@ class ClientFeedPackageModule extends _i526.MicroPackageModule {
     gh.singleton<_i439.FeedCountRepository>(
       () => _i74.FeedCountRepositoryImpl(gh<_i366.FeedCountRemoteDataSource>()),
     );
+    gh.lazySingleton<_i511.ClearRecentSearchesUseCase>(
+      () => _i511.ClearRecentSearchesUseCase(
+        gh<_i615.RecentSearchesRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i589.LoadRecentSearchesUseCase>(
+      () =>
+          _i589.LoadRecentSearchesUseCase(gh<_i615.RecentSearchesRepository>()),
+    );
+    gh.lazySingleton<_i779.RememberSearchUseCase>(
+      () => _i779.RememberSearchUseCase(gh<_i615.RecentSearchesRepository>()),
+    );
+    gh.lazySingleton<_i311.RemoveRecentSearchUseCase>(
+      () =>
+          _i311.RemoveRecentSearchUseCase(gh<_i615.RecentSearchesRepository>()),
+    );
     gh.lazySingleton<_i962.AcceptNearYouExplanationUseCase>(
       () => _i962.AcceptNearYouExplanationUseCase(
         gh<_i416.DeviceLocationRepository>(),
@@ -264,6 +299,15 @@ class ClientFeedPackageModule extends _i526.MicroPackageModule {
         gh<_i516.OpenLocationSettingsUseCase>(),
       ),
     );
+    gh.lazySingleton<_i42.SearchEventsUseCase>(
+      () => _i42.SearchEventsUseCase(
+        gh<_i73.FeedRepository>(),
+        gh<_i494.TokenStorage>(),
+        gh<_i811.GuestChoicesStore>(),
+        gh<_i346.FeedFiltersRepository>(),
+        gh<_i615.RecentSearchesRepository>(),
+      ),
+    );
     gh.lazySingleton<_i928.SetFeedModeUseCase>(
       () => _i928.SetFeedModeUseCase(
         gh<_i51.FeedModeRepository>(),
@@ -285,6 +329,15 @@ class ClientFeedPackageModule extends _i526.MicroPackageModule {
     );
     gh.factory<_i725.FilterPanelBloc>(
       () => _i725.FilterPanelBloc(gh<_i820.CountFeedMatchesUseCase>()),
+    );
+    gh.factory<_i1029.SearchBloc>(
+      () => _i1029.SearchBloc(
+        gh<_i42.SearchEventsUseCase>(),
+        gh<_i589.LoadRecentSearchesUseCase>(),
+        gh<_i311.RemoveRecentSearchUseCase>(),
+        gh<_i511.ClearRecentSearchesUseCase>(),
+        gh<_i779.RememberSearchUseCase>(),
+      ),
     );
     gh.lazySingleton<_i816.ListNearYouDistrictsUseCase>(
       () => _i816.ListNearYouDistrictsUseCase(gh<_i216.DistrictsRepository>()),

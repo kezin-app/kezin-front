@@ -324,4 +324,36 @@ class ClientFeedLocalizationsEn extends ClientFeedLocalizations {
 
   @override
   String get feedFiltersReset => 'Reset filters';
+
+  @override
+  String get searchPlaceholder => 'Search events';
+
+  @override
+  String get searchBack => 'Back';
+
+  @override
+  String get searchRecentTitle => 'Recent searches';
+
+  @override
+  String get searchClearHistory => 'Clear history';
+
+  @override
+  String get searchPopularTitle => 'Popular categories';
+
+  @override
+  String get searchHint =>
+      'Type at least 2 characters to search events by title or description.';
+
+  @override
+  String get searchEmptyTitle => 'Nothing found';
+
+  @override
+  String get searchEmptyDescription => 'Try other words.';
+
+  @override
+  String get searchEmptyFilteredDescription =>
+      'Try other words or reset the filters.';
+
+  @override
+  String get searchClear => 'Clear search';
 }

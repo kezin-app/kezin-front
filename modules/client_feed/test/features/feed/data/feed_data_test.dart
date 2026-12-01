@@ -276,6 +276,98 @@ void main() {
       ).called(1);
     });
 
+    group('search', () {
+      void answerSearch(Map<String, Object?> json) => when(
+        () => remote.searchEvents(
+          text: any(named: 'text'),
+          page: any(named: 'page'),
+          limit: any(named: 'limit'),
+          cityId: any(named: 'cityId'),
+          categoryIds: any(named: 'categoryIds'),
+          dateFrom: any(named: 'dateFrom'),
+          dateTo: any(named: 'dateTo'),
+          languages: any(named: 'languages'),
+          hasFreeSeats: any(named: 'hasFreeSeats'),
+        ),
+      ).thenAnswer((_) async => _decode(json));
+
+      test(
+        'sends the text, the city and the filters, caches nothing',
+        () async {
+          answerSearch(pageJson([cardJson()], hasNext: true));
+
+          final result = await repository.searchEvents(
+            text: 'volley',
+            page: 2,
+            cityId: 'city-1',
+            query: const FeedQuery(hasFreeSeats: true, languages: ['ru']),
+          );
+
+          expect(
+            result.getOrElse(() => throw StateError('left')).hasNext,
+            isTrue,
+          );
+          verify(
+            () => remote.searchEvents(
+              text: 'volley',
+              page: 2,
+              limit: 20,
+              cityId: 'city-1',
+              languages: ['ru'],
+              hasFreeSeats: true,
+            ),
+          ).called(1);
+          expect(stored, isEmpty);
+        },
+      );
+
+      test('RATE_LIMITED (429) is a rate limit failure', () async {
+        when(
+          () => remote.searchEvents(
+            text: any(named: 'text'),
+            page: any(named: 'page'),
+            limit: any(named: 'limit'),
+            cityId: any(named: 'cityId'),
+            categoryIds: any(named: 'categoryIds'),
+            dateFrom: any(named: 'dateFrom'),
+            dateTo: any(named: 'dateTo'),
+            languages: any(named: 'languages'),
+            hasFreeSeats: any(named: 'hasFreeSeats'),
+          ),
+        ).thenThrow(_status(429, 'RATE_LIMITED'));
+
+        final result = await repository.searchEvents(text: 'ab', page: 1);
+
+        expect(
+          result.fold((failure) => failure, (_) => null),
+          isA<FeedRateLimitedFailure>(),
+        );
+      });
+
+      test('a response off the contract is a failure', () async {
+        when(
+          () => remote.searchEvents(
+            text: any(named: 'text'),
+            page: any(named: 'page'),
+            limit: any(named: 'limit'),
+            cityId: any(named: 'cityId'),
+            categoryIds: any(named: 'categoryIds'),
+            dateFrom: any(named: 'dateFrom'),
+            dateTo: any(named: 'dateTo'),
+            languages: any(named: 'languages'),
+            hasFreeSeats: any(named: 'hasFreeSeats'),
+          ),
+        ).thenThrow(StateError('bad'));
+
+        final result = await repository.searchEvents(text: 'ab', page: 1);
+
+        expect(
+          result.fold((failure) => failure, (_) => null),
+          isA<InvalidResponseFailure>(),
+        );
+      });
+    });
+
     test('does not cache later pages', () async {
       answer(pageJson([cardJson()], page: 2));
 

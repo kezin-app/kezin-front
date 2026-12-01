@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:client_feed/src/common/feed_mode/presentation/widgets/feed_mode_switch.dart';
 import 'package:client_feed/src/common/filters/domain/entities/feed_filters.dart';
 import 'package:client_feed/src/common/filters/presentation/blocs/feed_filters/feed_filters_bloc.dart';
@@ -5,8 +7,11 @@ import 'package:client_feed/src/common/filters/presentation/blocs/filter_panel/f
 import 'package:client_feed/src/common/filters/presentation/widgets/feed_filter_bar.dart';
 import 'package:client_feed/src/common/presentation/extensions/client_feed_context_x.dart';
 import 'package:client_feed/src/features/feed/presentation/blocs/feed/feed_bloc.dart';
+import 'package:client_feed/src/features/feed/presentation/blocs/search/search_bloc.dart';
 import 'package:client_feed/src/features/feed/presentation/widgets/feed_list.dart';
 import 'package:client_feed/src/features/feed/presentation/widgets/feed_load_state.dart';
+import 'package:client_feed/src/features/feed/presentation/widgets/feed_search_entry.dart';
+import 'package:client_feed/src/features/feed/presentation/widgets/feed_search_route.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -15,15 +20,16 @@ import 'package:material_ui/material_ui.dart';
 /// The feed of the Feed tab (BRQ-03 S1): the list, or its loading, offline,
 /// error, rate limit and empty states. Needs a [FeedBloc] above it. A card
 /// opens the event page, the organizer the profile route; both are asked of
-/// the app through the callbacks. The non-personalized switch (BRQ-03 S2) and
-/// the filters (S3) sit above all states and reload the feed when a change is
-/// saved; they need a `FeedModeBloc`, a `FeedFiltersBloc` and a
-/// `FilterOptionsBloc` above it too.
+/// the app through the callbacks. The search bar (BRQ-03 S4), the
+/// non-personalized switch (S2) and the filters (S3) sit above all states and
+/// reload the feed when a change is saved; they need a `FeedModeBloc`, a
+/// `FeedFiltersBloc` and a `FilterOptionsBloc` above it too.
 class FeedBody extends StatelessWidget {
   const FeedBody({
     required this.onOpenEvent,
     required this.onOpenOrganizer,
     required this.createFilterPanel,
+    required this.createSearch,
     super.key,
   });
 
@@ -32,6 +38,9 @@ class FeedBody extends StatelessWidget {
 
   /// Builds the bloc of the filter sheet.
   final FilterPanelBloc Function() createFilterPanel;
+
+  /// Builds the bloc of the search screen.
+  final SearchBloc Function() createSearch;
 
   @override
   Widget build(BuildContext context) {
@@ -53,6 +62,17 @@ class FeedBody extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: KezinSpacing.spacing12,
               children: [
+                FeedSearchEntry(
+                  onOpen: () => unawaited(
+                    FeedSearchRoute.open(
+                      context,
+                      createSearch: createSearch,
+                      createFilterPanel: createFilterPanel,
+                      onOpenEvent: onOpenEvent,
+                      onOpenOrganizer: onOpenOrganizer,
+                    ),
+                  ),
+                ),
                 FeedModeSwitch(onApplied: reload),
                 FeedFilterBar(createPanel: createFilterPanel),
               ],

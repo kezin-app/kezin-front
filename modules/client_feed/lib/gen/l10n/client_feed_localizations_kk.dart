@@ -325,4 +325,36 @@ class ClientFeedLocalizationsKk extends ClientFeedLocalizations {
 
   @override
   String get feedFiltersReset => 'Сүзгілерді қалпына келтіру';
+
+  @override
+  String get searchPlaceholder => 'Кездесулерді іздеу';
+
+  @override
+  String get searchBack => 'Артқа';
+
+  @override
+  String get searchRecentTitle => 'Соңғы сұраныстар';
+
+  @override
+  String get searchClearHistory => 'Тарихты тазалау';
+
+  @override
+  String get searchPopularTitle => 'Танымал санаттар';
+
+  @override
+  String get searchHint =>
+      'Кездесулерді атауы мен сипаттамасы бойынша іздеу үшін кемінде 2 таңба енгізіңіз.';
+
+  @override
+  String get searchEmptyTitle => 'Ештеңе табылмады';
+
+  @override
+  String get searchEmptyDescription => 'Басқа сөздерді қолданып көріңіз.';
+
+  @override
+  String get searchEmptyFilteredDescription =>
+      'Басқа сөздерді қолданып көріңіз немесе сүзгілерді қалпына келтіріңіз.';
+
+  @override
+  String get searchClear => 'Іздеуді тазалау';
 }

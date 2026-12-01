@@ -64,6 +64,38 @@ class FeedRepositoryImpl implements FeedRepository {
   }
 
   @override
+  FutureEither<FeedPage> searchEvents({
+    required String text,
+    required int page,
+    String? cityId,
+    FeedQuery query = const FeedQuery(),
+  }) async {
+    try {
+      final response = await _remoteDataSource.searchEvents(
+        text: text,
+        page: page,
+        limit: pageSize,
+        cityId: cityId,
+        categoryIds: query.categoryIds.isEmpty ? null : query.categoryIds,
+        dateFrom: query.dateFrom,
+        dateTo: query.dateTo,
+        languages: query.languages.isEmpty ? null : query.languages,
+        hasFreeSeats: query.hasFreeSeats ? true : null,
+      );
+      return Right(response.toEntity());
+    } on Object catch (error) {
+      if (error is Exception) {
+        final failure = await error.toFailure(
+          source: '$runtimeType.searchEvents',
+        );
+        return Left(failure.toFeedFailure());
+      }
+      // A response that does not match the contract.
+      return Left(InvalidResponseFailure(source: '$runtimeType.searchEvents'));
+    }
+  }
+
+  @override
   Future<FeedPage?> readCachedFeed({String? cityId, FeedMode? mode}) async {
     try {
       final raw = await _storage.read(
