@@ -56,7 +56,7 @@ void main() {
     await open(tester, StaffRole.support);
     expect(find.text('Action log'), findsNothing);
     expect(find.text('Access log'), findsNothing);
-    expect(find.text('Nothing to open yet'), findsOneWidget);
+    expect(find.text('Legal documents'), findsOneWidget);
   });
 
   testWidgets('the emergency filter lists the emergency admin only', (

@@ -138,5 +138,124 @@
   "accessKindUnknown": "Other access",
   "complianceHomeEmptyTitle": "Nothing to open yet",
   "complianceHomeEmptyDescription": "The screens of this section that your role may use will appear here.",
-  "actionLogSessionEmergency": "Emergency"
+  "actionLogSessionEmergency": "Emergency",
+  "complianceEntryLegal": "Legal documents",
+  "complianceEntryLegalDescription": "Versions of the terms, policies and consents in Kazakh, Russian and English.",
+  "legalTitle": "Legal documents",
+  "legalDescription": "Every version of every document. Open a version to write its texts, announce it or publish it.",
+  "legalDescriptionReadOnly": "Every version of every document. Your role reads them and cannot change them.",
+  "legalTableLabel": "Versions of legal documents",
+  "legalEmptyTitle": "No versions yet",
+  "legalEmptyDescription": "Create a draft to start a document.",
+  "legalEmptyFilteredTitle": "Nothing matches the filters",
+  "legalNewVersion": "New version",
+  "legalFilterType": "Document",
+  "legalFilterStatus": "State",
+  "legalColumnType": "Document",
+  "legalColumnVersion": "Version",
+  "legalColumnState": "State",
+  "legalColumnEffective": "Effective",
+  "legalColumnConsent": "New consent",
+  "legalColumnLanguages": "Texts",
+  "legalConsentAsked": "Users are asked",
+  "legalConsentNotAsked": "Not asked",
+  "legalTypeTermsOfService": "Terms of service",
+  "legalTypePrivacyPolicy": "Privacy policy",
+  "legalTypePersonalDataConsent": "Consent to personal data processing",
+  "legalTypeConsentC2Location": "Location consent",
+  "legalTypeConsentC5Marketing": "Marketing consent",
+  "legalTypeCommunityRules": "Community rules",
+  "legalTypeOrganizerTerms": "Organizer terms",
+  "legalTypeModerationPolicy": "Moderation policy",
+  "legalStatusDraft": "Draft",
+  "legalStatusAnnounced": "Announced",
+  "legalStatusEffective": "Effective",
+  "legalStatusSuperseded": "Superseded",
+  "legalLanguageKk": "Kazakh (KK)",
+  "legalLanguageRu": "Russian (RU)",
+  "legalLanguageEn": "English (EN)",
+  "legalLanguageSwitch": "Language of the text",
+  "legalErrorTitle": "Could not save",
+  "legalErrorVersionExists": "This version already exists for the document.",
+  "legalErrorVersionNotIncreasing": "The version must be greater than every existing version of the document.",
+  "legalErrorTextsMissing": "Write the Kazakh and Russian texts first.",
+  "legalErrorNoticeTooShort": "The version must take effect at least 10 calendar days from now.",
+  "legalErrorAlreadyAnnounced": "Another version of this document is already announced.",
+  "legalErrorNotDraft": "Only a draft can be changed. The page shows the current state.",
+  "legalErrorNotFirstVersion": "Only the first version of a document can be published at once. Announce this one instead.",
+  "legalErrorNotFound": "This version no longer exists.",
+  "legalErrorValidation": "Some fields are not valid. Correct them and try again.",
+  "legalCreateTitle": "New version",
+  "legalCreateDescription": "Creates a draft. Write its texts next.",
+  "legalCreateAction": "Create draft",
+  "legalCancel": "Cancel",
+  "legalCreateTypeError": "Choose a document.",
+  "legalCreateVersionLabel": "Version",
+  "legalCreateVersionHelper": "Major and minor, for example 1.1. It must be greater than every existing version.",
+  "legalCreateVersionError": "Enter the version as two numbers, for example 1.1.",
+  "legalReconsentLabel": "Ask users for new consent",
+  "legalReconsentDescription": "Choose it for a material change: users are asked at the next launch or sign-in.",
+  "legalVersionHeading": "{type} {version}",
+  "@legalVersionHeading": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "legalFactAnnounced": "Announced",
+  "legalFactEffective": "Takes effect",
+  "legalFactSuperseded": "Superseded",
+  "legalAuthoritativeTitle": "Kazakh and Russian are authoritative",
+  "legalAuthoritativeMessage": "The English text is a courtesy translation.",
+  "legalTextsMissingTitle": "Texts are missing",
+  "legalTextsMissingMessage": "Write the Kazakh and Russian texts before you announce or publish this version.",
+  "legalTextTitle": "Title",
+  "legalTextSummary": "Short summary of the key terms",
+  "legalTextSummaryHelper": "What users see before they open the full text.",
+  "legalTextBody": "Full text",
+  "legalTextBodyHelper": "Markdown.",
+  "legalTextRequired": "This field is required.",
+  "legalTextSave": "Save text ({language})",
+  "@legalTextSave": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "legalTextSaved": "Text saved.",
+  "legalTextMissing": "There is no text in this language yet.",
+  "legalAnnounceTitle": "Announce {type} {version}",
+  "@legalAnnounceTitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "legalAnnounceDescription": "Users get a notice. The version takes effect on the day you choose, at least 10 calendar days from now.",
+  "legalAnnounceAction": "Announce",
+  "legalAnnounceDateLabel": "Effective date",
+  "legalAnnounceDateHelper": "At least 10 calendar days from now.",
+  "legalAnnounceDateError": "Choose a date at least 10 calendar days from now.",
+  "legalPublishTitle": "Publish {type} {version} now",
+  "@legalPublishTitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "legalPublishDescription": "This is the first version of the document, so it takes effect at once. This cannot be undone.",
+  "legalPublishAction": "Publish now"
 }

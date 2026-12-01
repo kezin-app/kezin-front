@@ -365,4 +365,282 @@ class AdminComplianceLocalizationsRu extends AdminComplianceLocalizations {
 
   @override
   String get actionLogSessionEmergency => 'Аварийная';
+
+  @override
+  String get complianceEntryLegal => 'Юридические документы';
+
+  @override
+  String get complianceEntryLegalDescription =>
+      'Версии условий, политик и согласий на казахском, русском и английском языках.';
+
+  @override
+  String get legalTitle => 'Юридические документы';
+
+  @override
+  String get legalDescription =>
+      'Все версии всех документов. Откройте версию, чтобы написать тексты, объявить её или опубликовать.';
+
+  @override
+  String get legalDescriptionReadOnly =>
+      'Все версии всех документов. Ваша роль может их читать, но не менять.';
+
+  @override
+  String get legalTableLabel => 'Версии юридических документов';
+
+  @override
+  String get legalEmptyTitle => 'Версий пока нет';
+
+  @override
+  String get legalEmptyDescription =>
+      'Создайте черновик, чтобы начать документ.';
+
+  @override
+  String get legalEmptyFilteredTitle => 'По фильтрам ничего не найдено';
+
+  @override
+  String get legalNewVersion => 'Новая версия';
+
+  @override
+  String get legalFilterType => 'Документ';
+
+  @override
+  String get legalFilterStatus => 'Состояние';
+
+  @override
+  String get legalColumnType => 'Документ';
+
+  @override
+  String get legalColumnVersion => 'Версия';
+
+  @override
+  String get legalColumnState => 'Состояние';
+
+  @override
+  String get legalColumnEffective => 'Вступает в силу';
+
+  @override
+  String get legalColumnConsent => 'Новое согласие';
+
+  @override
+  String get legalColumnLanguages => 'Тексты';
+
+  @override
+  String get legalConsentAsked => 'Пользователей спросят';
+
+  @override
+  String get legalConsentNotAsked => 'Не спрашивается';
+
+  @override
+  String get legalTypeTermsOfService => 'Пользовательское соглашение';
+
+  @override
+  String get legalTypePrivacyPolicy => 'Политика конфиденциальности';
+
+  @override
+  String get legalTypePersonalDataConsent =>
+      'Согласие на обработку персональных данных';
+
+  @override
+  String get legalTypeConsentC2Location => 'Согласие на геолокацию';
+
+  @override
+  String get legalTypeConsentC5Marketing => 'Согласие на рассылки';
+
+  @override
+  String get legalTypeCommunityRules => 'Правила сообщества';
+
+  @override
+  String get legalTypeOrganizerTerms => 'Условия для организаторов';
+
+  @override
+  String get legalTypeModerationPolicy => 'Политика модерации';
+
+  @override
+  String get legalStatusDraft => 'Черновик';
+
+  @override
+  String get legalStatusAnnounced => 'Объявлена';
+
+  @override
+  String get legalStatusEffective => 'Действует';
+
+  @override
+  String get legalStatusSuperseded => 'Заменена';
+
+  @override
+  String get legalLanguageKk => 'Казахский (KK)';
+
+  @override
+  String get legalLanguageRu => 'Русский (RU)';
+
+  @override
+  String get legalLanguageEn => 'Английский (EN)';
+
+  @override
+  String get legalLanguageSwitch => 'Язык текста';
+
+  @override
+  String get legalErrorTitle => 'Не удалось сохранить';
+
+  @override
+  String get legalErrorVersionExists =>
+      'Такая версия документа уже существует.';
+
+  @override
+  String get legalErrorVersionNotIncreasing =>
+      'Версия должна быть больше всех существующих версий документа.';
+
+  @override
+  String get legalErrorTextsMissing =>
+      'Сначала напишите тексты на казахском и русском языках.';
+
+  @override
+  String get legalErrorNoticeTooShort =>
+      'Версия должна вступать в силу не раньше чем через 10 календарных дней.';
+
+  @override
+  String get legalErrorAlreadyAnnounced =>
+      'Другая версия этого документа уже объявлена.';
+
+  @override
+  String get legalErrorNotDraft =>
+      'Изменять можно только черновик. Страница показывает текущее состояние.';
+
+  @override
+  String get legalErrorNotFirstVersion =>
+      'Сразу опубликовать можно только первую версию документа. Объявите эту версию.';
+
+  @override
+  String get legalErrorNotFound => 'Эта версия больше не существует.';
+
+  @override
+  String get legalErrorValidation =>
+      'Некоторые поля заполнены неверно. Исправьте их и повторите попытку.';
+
+  @override
+  String get legalCreateTitle => 'Новая версия';
+
+  @override
+  String get legalCreateDescription =>
+      'Создаёт черновик. Затем напишите его тексты.';
+
+  @override
+  String get legalCreateAction => 'Создать черновик';
+
+  @override
+  String get legalCancel => 'Отмена';
+
+  @override
+  String get legalCreateTypeError => 'Выберите документ.';
+
+  @override
+  String get legalCreateVersionLabel => 'Версия';
+
+  @override
+  String get legalCreateVersionHelper =>
+      'Мажорная и минорная части, например 1.1. Версия должна быть больше всех существующих.';
+
+  @override
+  String get legalCreateVersionError =>
+      'Введите версию в виде двух чисел, например 1.1.';
+
+  @override
+  String get legalReconsentLabel => 'Запросить у пользователей новое согласие';
+
+  @override
+  String get legalReconsentDescription =>
+      'Выбирайте при существенном изменении: пользователей спросят при следующем запуске или входе.';
+
+  @override
+  String legalVersionHeading(String type, String version) {
+    return '$type $version';
+  }
+
+  @override
+  String get legalFactAnnounced => 'Объявлена';
+
+  @override
+  String get legalFactEffective => 'Вступает в силу';
+
+  @override
+  String get legalFactSuperseded => 'Заменена';
+
+  @override
+  String get legalAuthoritativeTitle => 'Казахский и русский тексты — основные';
+
+  @override
+  String get legalAuthoritativeMessage =>
+      'Английский текст — вспомогательный перевод.';
+
+  @override
+  String get legalTextsMissingTitle => 'Не хватает текстов';
+
+  @override
+  String get legalTextsMissingMessage =>
+      'Напишите тексты на казахском и русском языках, прежде чем объявлять или публиковать эту версию.';
+
+  @override
+  String get legalTextTitle => 'Заголовок';
+
+  @override
+  String get legalTextSummary => 'Краткое изложение основных условий';
+
+  @override
+  String get legalTextSummaryHelper =>
+      'Что пользователи видят до открытия полного текста.';
+
+  @override
+  String get legalTextBody => 'Полный текст';
+
+  @override
+  String get legalTextBodyHelper => 'Markdown.';
+
+  @override
+  String get legalTextRequired => 'Это поле обязательно.';
+
+  @override
+  String legalTextSave(String language) {
+    return 'Сохранить текст ($language)';
+  }
+
+  @override
+  String get legalTextSaved => 'Текст сохранён.';
+
+  @override
+  String get legalTextMissing => 'Текста на этом языке пока нет.';
+
+  @override
+  String legalAnnounceTitle(String type, String version) {
+    return 'Объявить: $type $version';
+  }
+
+  @override
+  String get legalAnnounceDescription =>
+      'Пользователи получат уведомление. Версия вступит в силу в выбранный день, не раньше чем через 10 календарных дней.';
+
+  @override
+  String get legalAnnounceAction => 'Объявить';
+
+  @override
+  String get legalAnnounceDateLabel => 'Дата вступления в силу';
+
+  @override
+  String get legalAnnounceDateHelper =>
+      'Не раньше чем через 10 календарных дней.';
+
+  @override
+  String get legalAnnounceDateError =>
+      'Выберите дату не раньше чем через 10 календарных дней.';
+
+  @override
+  String legalPublishTitle(String type, String version) {
+    return 'Опубликовать сейчас: $type $version';
+  }
+
+  @override
+  String get legalPublishDescription =>
+      'Это первая версия документа, поэтому она вступит в силу сразу. Отменить это нельзя.';
+
+  @override
+  String get legalPublishAction => 'Опубликовать сейчас';
 }

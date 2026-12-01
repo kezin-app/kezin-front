@@ -12,6 +12,10 @@ class ComplianceFormatter {
   String dateTime(DateTime value) =>
       DateFormat.yMMMd(l10n.localeName).add_Hm().format(value.toLocal());
 
+  /// [dateTime] of [value], or [none] when there is none.
+  String dateTimeOr(DateTime? value, String none) =>
+      value == null ? none : dateTime(value);
+
   /// A date, for example "Dec 1, 2026".
   String date(DateTime value) =>
       DateFormat.yMMMd(l10n.localeName).format(value.toLocal());

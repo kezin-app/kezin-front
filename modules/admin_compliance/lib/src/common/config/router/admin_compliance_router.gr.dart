@@ -57,3 +57,78 @@ class AdminComplianceHomeRoute extends PageRouteInfo<void> {
     },
   );
 }
+
+/// generated route for
+/// [AdminLegalDocumentScreen]
+class AdminLegalDocumentRoute
+    extends PageRouteInfo<AdminLegalDocumentRouteArgs> {
+  AdminLegalDocumentRoute({
+    required String versionId,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         AdminLegalDocumentRoute.name,
+         args: AdminLegalDocumentRouteArgs(versionId: versionId, key: key),
+         rawPathParams: {'versionId': versionId},
+         initialChildren: children,
+       );
+
+  static const String name = 'AdminLegalDocumentRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<AdminLegalDocumentRouteArgs>(
+        orElse: () => AdminLegalDocumentRouteArgs(
+          versionId: pathParams.getString('versionId'),
+        ),
+      );
+      return WrappedRoute(
+        child: AdminLegalDocumentScreen(
+          versionId: args.versionId,
+          key: args.key,
+        ),
+      );
+    },
+  );
+}
+
+class AdminLegalDocumentRouteArgs {
+  const AdminLegalDocumentRouteArgs({required this.versionId, this.key});
+
+  final String versionId;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'AdminLegalDocumentRouteArgs{versionId: $versionId, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AdminLegalDocumentRouteArgs) return false;
+    return versionId == other.versionId && key == other.key;
+  }
+
+  @override
+  int get hashCode => versionId.hashCode ^ key.hashCode;
+}
+
+/// generated route for
+/// [AdminLegalDocumentsScreen]
+class AdminLegalDocumentsRoute extends PageRouteInfo<void> {
+  const AdminLegalDocumentsRoute({List<PageRouteInfo>? children})
+    : super(AdminLegalDocumentsRoute.name, initialChildren: children);
+
+  static const String name = 'AdminLegalDocumentsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return WrappedRoute(child: const AdminLegalDocumentsScreen());
+    },
+  );
+}
