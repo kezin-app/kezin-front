@@ -1,123 +1,338 @@
 {
   "@@locale": "en",
   "usersTitle": "Users",
-  "usersColumnEmail": "Email",
-  "usersColumnRole": "Role",
-  "usersColumnStatus": "Status",
-  "usersColumnVerified": "Verified",
-  "usersColumnProfileCompleted": "Profile completed",
-  "usersColumnCreatedAt": "Created at",
-  "usersEmpty": "No users found",
-  "usersLoadFailed": "Could not load users",
-  "usersRefresh": "Refresh users",
-  "usersSearchHint": "Search users",
+  "usersRefresh": "Refresh",
+  "usersSearchHint": "Phone, display name, user ID or event ID",
   "usersSearch": "Search",
-  "usersFiltersLabel": "Filters",
-  "usersFiltersClearAll": "Clear all",
-  "usersStatusFilterLabel": "Status",
-  "usersStatusFilterAll": "All statuses",
-  "usersRoleFilterLabel": "Role",
-  "usersRoleFilterAll": "All roles",
-  "usersVerifiedFilterLabel": "Verified",
-  "usersVerifiedFilterAll": "All verification",
-  "usersProfileCompletedFilterLabel": "Profile",
-  "usersProfileCompletedFilterAll": "All profiles",
-  "usersCreatedAtFilterAll": "All dates",
-  "usersActiveFilter": "{label}: {value}",
-  "@usersActiveFilter": {
+  "usersSearchHelp": "A search by phone is recorded in the access log with the masked number.",
+  "usersSearchByLabel": "Search by",
+  "usersSearchByAuto": "Automatic",
+  "usersSearchByPhone": "Phone",
+  "usersSearchByDisplayName": "Display name",
+  "usersSearchByUserId": "User ID",
+  "usersSearchByEventId": "Event ID",
+  "usersFilters": "Filters",
+  "usersFiltersWithCount": "Filters ({count})",
+  "@usersFiltersWithCount": {
     "placeholders": {
-      "label": {
-        "type": "String"
-      },
-      "value": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "usersFiltersSubtitle": "Narrow the list of users",
+  "usersFiltersReset": "Reset",
+  "usersFiltersApply": "Apply",
+  "usersFilterStatus": "User status",
+  "usersFilterStatusAll": "All statuses",
+  "usersFilterStatusActive": "Active",
+  "usersFilterStatusBlocked": "Blocked",
+  "usersColumnName": "Display name",
+  "usersColumnPhone": "Phone",
+  "usersColumnStatus": "Status",
+  "usersColumnRegistered": "Registered",
+  "usersErasedName": "Erased account",
+  "usersNoPhone": "No phone",
+  "usersPhoneMasked": "•••• {last4}",
+  "@usersPhoneMasked": {
+    "placeholders": {
+      "last4": {
         "type": "String"
       }
     }
   },
-  "usersSearchResults": "Results for \"{search}\"",
-  "@usersSearchResults": {
-    "placeholders": {
-      "search": {
-        "type": "String"
-      }
-    }
-  },
-  "usersRetry": "Retry",
-  "usersBack": "Back",
-  "userTitle": "User",
-  "userLoadFailed": "Could not load user",
-  "userCardTitle": "User data",
-  "userProfileCardTitle": "Profile data",
-  "userId": "User ID",
-  "userProfileFullName": "Full name",
-  "userProfilePhone": "Phone",
-  "userProfileAvatar": "Avatar",
-  "userProfileCreatedAt": "Profile created at",
-  "userProfileUpdatedAt": "Profile updated at",
-  "userProfileCompletedAt": "Profile completed at",
-  "userActionApproveDeletionRequest": "Approve deletion request",
-  "userActionBlock": "Block user",
-  "userActionUnblock": "Unblock user",
-  "usersPagination": "Page {page} of {totalPages}",
+  "usersStatusActive": "Active",
+  "usersStatusSuspended": "Suspended",
+  "usersStatusBanned": "Banned",
+  "usersStatusDeletionRequested": "Deletion requested",
+  "usersStatusDeleted": "Deleted",
+  "usersEmptyTitle": "No users found",
+  "usersEmptyDescription": "There are no accounts yet.",
+  "usersEmptyFilteredDescription": "Nothing matches this search or filter. Check the text and the search type.",
+  "usersErrorTitle": "The users could not be loaded",
+  "usersErrorDescription": "Try again in a moment.",
+  "usersOfflineTitle": "No connection",
+  "usersOfflineDescription": "Check your connection and try again.",
+  "usersSearchRefusedTitle": "This search cannot be run",
+  "usersErrorSearchInvalid": "The search text does not fit the search type: a phone is written with the country code (+7…), an ID is a UUID, and the text is up to 100 characters.",
+  "usersRetry": "Try again",
+  "usersOpenUnavailable": "The profile is not available yet.",
+  "usersPagination": "Page {page} of {total}",
   "@usersPagination": {
     "placeholders": {
       "page": {
         "type": "int"
       },
-      "totalPages": {
+      "total": {
         "type": "int"
       }
     }
   },
-  "usersYes": "Yes",
-  "usersNo": "No",
-  "usersRoleSuperAdmin": "Super admin",
-  "usersRoleAdmin": "Admin",
-  "usersRoleUser": "User",
-  "usersStatusActive": "Active",
-  "usersStatusBlocked": "Blocked",
-  "usersStatusDeletionRequested": "Deletion requested",
-  "usersStatusDeleted": "Deleted",
-  "userValueCopied": "Copied",
-  "@userValueCopied": {
-    "description": "Announced after a user detail value is copied to the clipboard."
-  },
-  "usersFiltersApply": "Apply",
-  "@usersFiltersApply": {
-    "description": "Button that applies the period chosen in the created-at filter picker."
-  },
-  "usersFiltersCancel": "Cancel",
-  "@usersFiltersCancel": {
-    "description": "Button that closes the created-at filter picker without a change."
-  },
-  "usersCreatedAtFrom": "from {date}",
-  "@usersCreatedAtFrom": {
-    "description": "Created-at filter with only a start date.",
+  "profileTitle": "User profile",
+  "profileBack": "Back",
+  "profileRefresh": "Refresh",
+  "profileApplyAction": "Apply action",
+  "profileApplyActionSemantics": "Apply a moderation action to this user",
+  "profileActionUnavailable": "Applying an action is not available yet.",
+  "profileReasonTitle": "Why do you open this profile?",
+  "profileReasonDescription": "The reason is written to the access log with your name and the time.",
+  "profileReasonCaseReview": "Case review",
+  "profileReasonDataSubjectRequest": "Data-subject request",
+  "profileReasonAuthorityRequest": "Authority request",
+  "profileReasonUserSupport": "User support",
+  "profileReasonLegalHoldReview": "Legal hold review",
+  "profileReasonOpen": "Open profile",
+  "profileLoading": "Loading the profile",
+  "profileNotFoundTitle": "User not found",
+  "profileNotFoundDescription": "The account does not exist.",
+  "profileCaseLinkInvalidTitle": "This case does not involve the user",
+  "profileCaseLinkInvalidDescription": "Open the profile from a case of the reporter or the reported user.",
+  "profileErrorTitle": "The profile could not be loaded",
+  "profileErrorDescription": "Try again in a moment.",
+  "profileOfflineTitle": "No connection",
+  "profileOfflineDescription": "Check your connection and try again.",
+  "profileRetry": "Try again",
+  "profileLevelFull": "Your role sees the full phone and the consents.",
+  "profileLevelCaseLinked": "Your role sees the masked phone and the consents of a user in your case.",
+  "profileLevelBasic": "Your role sees the masked phone and no consents.",
+  "profileSectionDetails": "Details",
+  "profileFactStatus": "Status",
+  "profileFactStatusUntil": "Status until",
+  "profileFactStatusReason": "Reason",
+  "profileFactPhone": "Phone",
+  "profileFactPhoneState": "Phone confirmation",
+  "profilePhoneConfirmed": "Confirmed",
+  "profilePhoneNotConfirmed": "Not confirmed",
+  "profileFactSignIn": "Sign-in methods",
+  "profileSignInSms": "SMS",
+  "profileSignInApple": "Apple",
+  "profileSignInGoogle": "Google",
+  "profileFactRegistered": "Registered",
+  "profileFactCommercial": "Commercial badge",
+  "profileFactDeletionDue": "Erased on",
+  "profileYes": "Yes",
+  "profileNo": "No",
+  "profileSectionConsents": "Consents",
+  "profileConsentC1": "C1 · Personal data",
+  "profileConsentC2": "C2 · Location",
+  "profileConsentC5": "C5 · Marketing",
+  "profileConsentGiven": "Given",
+  "profileConsentWithdrawn": "Withdrawn",
+  "profileConsentLine": "{state} · {time} · version {versions}",
+  "@profileConsentLine": {
     "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "usersCreatedAtUntil": "until {date}",
-  "@usersCreatedAtUntil": {
-    "description": "Created-at filter with only an end date.",
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "usersCreatedAtRange": "{from} – {to}",
-  "@usersCreatedAtRange": {
-    "description": "Created-at filter whose start and end dates are stored in reverse order; shown as stored.",
-    "placeholders": {
-      "from": {
+      "state": {
         "type": "String"
       },
-      "to": {
+      "time": {
+        "type": "String"
+      },
+      "versions": {
         "type": "String"
       }
     }
-  }
+  },
+  "profileSectionHolds": "Legal holds",
+  "profileNoHolds": "No legal holds.",
+  "profileHoldLine": "{reason} · placed {time} by {by}",
+  "@profileHoldLine": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "by": {
+        "type": "String"
+      }
+    }
+  },
+  "profileHoldReleased": "Released {time}",
+  "@profileHoldReleased": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "profileHoldActive": "Active",
+  "profileSectionStats": "Reputation and reliability",
+  "profileStatCreated": "Events created",
+  "profileStatHeld": "Events held",
+  "profileStatAttended": "Events attended",
+  "profileStatCancellations": "Cancellations in 90 days",
+  "profileStatAttendance": "Attendance",
+  "profileStatReliability": "Reliability",
+  "profileStatNoData": "Not enough data",
+  "profileStatPercent": "{value} %",
+  "@profileStatPercent": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "profileStatReliabilityRestricted": "{value} %, restricted by reliability",
+  "@profileStatReliabilityRestricted": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "profileTabBlocks": "Blocks",
+  "profileTabReports": "Reports",
+  "profileTabHistory": "Moderation history",
+  "profileTabOrganized": "Events organized",
+  "profileTabJoined": "Events joined",
+  "profileTabsLabel": "Lists of the profile",
+  "profileDirectionBy": "By this user",
+  "profileDirectionAgainst": "Against this user",
+  "profileColumnItem": "Item",
+  "profileColumnDetails": "Details",
+  "profileColumnStatus": "Status",
+  "profileColumnDate": "Date",
+  "profileTabEmptyTitle": "Nothing here",
+  "profileTabEmptyDescription": "This list has no rows for the user.",
+  "profileTabErrorTitle": "This list could not be loaded",
+  "profileTabErrorDescription": "Try again in a moment.",
+  "profileTabForbiddenTitle": "Not available for your role",
+  "profileTabForbiddenDescription": "Ask a colleague with a wider role.",
+  "profileValueReceived": "Received",
+  "profileValueTriaged": "Triaged",
+  "profileValueDecided": "Decided",
+  "profileValueAnswered": "Answered",
+  "profileValueAppealed": "Appealed",
+  "profileValueClosed": "Closed",
+  "profileValueActive": "Active",
+  "profileValueScheduled": "Scheduled",
+  "profileValueEnded": "Ended",
+  "profileValueReverted": "Reverted",
+  "profileValueDraft": "Draft",
+  "profileValueUnderReview": "Under review",
+  "profileValuePublished": "Published",
+  "profileValueHidden": "Hidden",
+  "profileValueCancelled": "Cancelled",
+  "profileValueCompleted": "Completed",
+  "profileValueGoing": "Going",
+  "profileValuePending": "Pending",
+  "profileValueDeclined": "Declined",
+  "profileValueExpired": "Expired",
+  "profileValueLeft": "Left",
+  "profileValueWaiting": "Waiting list",
+  "profileValuePromoted": "Promoted",
+  "profileValueWarn": "Warning",
+  "profileValueRestrict": "Restriction",
+  "profileValueSuspend": "Suspension",
+  "profileValueBan": "Ban",
+  "profileValueRestore": "Restore",
+  "profileValueHideContent": "Content hidden",
+  "profileValueRemoveContent": "Content removed",
+  "profileValueHideProfilePhoto": "Profile photo hidden",
+  "profileValueUnpublishEvent": "Event unpublished",
+  "profileValueCancelEvent": "Event cancelled",
+  "profileValueApproveEvent": "Event approved",
+  "profileValueDeclineEvent": "Event declined",
+  "profileValueLiftAutomatedDecision": "Automated decision lifted",
+  "dialogCancel": "Cancel",
+  "reasonLabel": "Reason",
+  "reasonHelper": "{max} characters at most, at least 5. It is recorded with the action.",
+  "@reasonHelper": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "reasonError": "Enter a reason of 5 to {max} characters.",
+  "@reasonError": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "failTitle": "The request did not go through",
+  "failForbidden": "This is not available for your role.",
+  "failOffline": "No connection. Check the network and try again.",
+  "failValidation": "Check the entered values and try again.",
+  "failUserNotFound": "This user was not found.",
+  "failGeneric": "Something went wrong. Try again.",
+  "failDsrPhoneMissing": "This account has no registered phone, so a code cannot be sent. The person uses the export or deletion in the app instead.",
+  "failDsrAlreadyOpen": "A request for this person is already open. Finish or wait for it first.",
+  "failOtpDeliveryFailed": "The code could not be sent. Try again in a moment.",
+  "failOtpCodeInvalid": "The code is wrong. After five wrong codes the request is rejected.",
+  "failDsrVerificationExpired": "The code expired or the request was rejected. It can never be executed; register a new one.",
+  "failDsrInvalidState": "The request is in another state now. The list was reloaded.",
+  "failDsrNotFound": "The request was not found.",
+  "failDsrNotVerified": "The request is not verified yet. Enter the code first.",
+  "failDeletionAlreadyRequested": "A deletion of this account is already running.",
+  "profileDataRequests": "Data requests",
+  "dsrTitle": "Data-subject requests",
+  "dsrSubtitle": "Export and deletion requests received outside the app",
+  "dsrCreate": "New request",
+  "dsrCreateSemantics": "Register a data-subject request",
+  "dsrColumnType": "Type",
+  "dsrColumnState": "Verification",
+  "dsrColumnReceived": "Received",
+  "dsrColumnDue": "Due",
+  "dsrColumnJob": "Job",
+  "dsrColumnActions": "Actions",
+  "dsrNoDueDate": "Not started",
+  "dsrEmptyTitle": "No requests",
+  "dsrEmptyDescription": "No data-subject request was registered for this person.",
+  "dsrKeptNote": "Data tied to an open complaint or a legal hold is kept with restricted access when a deletion runs; see the deletions list.",
+  "dsrKindExport": "Data export",
+  "dsrKindDeletion": "Account deletion",
+  "dsrKindLabel": "Request type",
+  "dsrChannelLabel": "Received by",
+  "dsrChannelEmail": "E-mail",
+  "dsrChannelLetter": "Letter",
+  "dsrChannelPhoneCall": "Phone call",
+  "dsrChannelOther": "Other",
+  "dsrNoteLabel": "Note (optional)",
+  "dsrStatusAwaiting": "Waiting for code",
+  "dsrStatusVerified": "Verified",
+  "dsrStatusExecuted": "Executed",
+  "dsrStatusRejected": "Rejected",
+  "dsrJobAwaiting": "A code was sent to the registered phone; it works for 30 minutes.",
+  "dsrJobVerified": "Ready to run",
+  "dsrJobRejected": "Rejected: it can never be executed.",
+  "dsrJobExportStarted": "Export started, due {date}. The JSON file is delivered in the app.",
+  "@dsrJobExportStarted": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dsrJobDeletionStarted": "Sign-in blocked, erasure due {date}. Data tied to a complaint or legal hold is kept.",
+  "@dsrJobDeletionStarted": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dsrCreateTitle": "Register a data-subject request",
+  "dsrCreateDescription": "A code is sent to the phone registered on the account. The person reads it back to you.",
+  "dsrCreateSubmit": "Register and send code",
+  "dsrCodeSent": "Code sent to the registered phone",
+  "dsrEnterCode": "Enter code",
+  "dsrVerifyTitle": "Enter the code",
+  "dsrVerifyDescription": "Ask the person for the six-digit code. After five wrong codes or 30 minutes the request is rejected for good.",
+  "dsrVerifySubmit": "Verify",
+  "dsrCodeLabel": "Code",
+  "dsrCodeHelper": "Six digits",
+  "dsrCodeSemantics": "Six-digit verification code the person read back",
+  "dsrVerified": "The request is verified",
+  "dsrExecuteExport": "Export data",
+  "dsrExecuteDeletion": "Execute deletion",
+  "dsrExecuteExportTitle": "Export the data?",
+  "dsrExecuteExportDescription": "A machine-readable JSON file is prepared and delivered to the person in the app within 10 working days.",
+  "dsrExecuteDeletionTitle": "Execute the deletion?",
+  "dsrExecuteDeletionDescription": "Sign-in is blocked at once and the erasure completes within 15 working days. Data tied to an open complaint or a legal hold is kept with restricted access. This cannot be undone.",
+  "dsrExportStarted": "Export started",
+  "dsrDeletionStarted": "Deletion started: sign-in is blocked"
 }
