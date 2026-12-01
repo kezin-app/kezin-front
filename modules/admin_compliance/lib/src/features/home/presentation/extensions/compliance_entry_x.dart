@@ -9,6 +9,7 @@ extension ComplianceEntryX on ComplianceEntry {
     ComplianceEntry.accessLog => l10n.complianceEntryAccessLog,
     ComplianceEntry.legalDocuments => l10n.complianceEntryLegal,
     ComplianceEntry.appConfig => l10n.complianceEntryAppConfig,
+    ComplianceEntry.serverConfig => l10n.complianceEntryServerConfig,
   };
 
   String description(AdminComplianceLocalizations l10n) => switch (this) {
@@ -16,6 +17,7 @@ extension ComplianceEntryX on ComplianceEntry {
     ComplianceEntry.accessLog => l10n.complianceEntryAccessLogDescription,
     ComplianceEntry.legalDocuments => l10n.complianceEntryLegalDescription,
     ComplianceEntry.appConfig => l10n.complianceEntryAppConfigDescription,
+    ComplianceEntry.serverConfig => l10n.complianceEntryServerConfigDescription,
   };
 
   /// The screen the entry opens, on the section's own stack.
@@ -24,5 +26,6 @@ extension ComplianceEntryX on ComplianceEntry {
     ComplianceEntry.accessLog => const AdminAccessLogRoute(),
     ComplianceEntry.legalDocuments => const AdminLegalDocumentsRoute(),
     ComplianceEntry.appConfig => const AdminAppConfigRoute(),
+    ComplianceEntry.serverConfig => const AdminServerConfigRoute(),
   };
 }

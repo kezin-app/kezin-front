@@ -1501,6 +1501,276 @@ abstract class AdminComplianceLocalizations {
   /// In en, this message translates to:
   /// **'Map configuration saved.'**
   String get mapConfigSaved;
+
+  /// No description provided for @complianceEntryServerConfig.
+  ///
+  /// In en, this message translates to:
+  /// **'Parameters and working days'**
+  String get complianceEntryServerConfig;
+
+  /// No description provided for @complianceEntryServerConfigDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Tunable server parameters and the working-day calendar behind the deadlines.'**
+  String get complianceEntryServerConfigDescription;
+
+  /// No description provided for @serverConfigTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Parameters and working days'**
+  String get serverConfigTitle;
+
+  /// No description provided for @serverConfigTabParameters.
+  ///
+  /// In en, this message translates to:
+  /// **'Parameters'**
+  String get serverConfigTabParameters;
+
+  /// No description provided for @serverConfigTabCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Working days'**
+  String get serverConfigTabCalendar;
+
+  /// No description provided for @parametersReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Some events always stay in review'**
+  String get parametersReviewTitle;
+
+  /// No description provided for @parametersReviewMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Whatever the pilot review is set to, two-person events, gender-restricted events and events with an ambiguous match stay in review.'**
+  String get parametersReviewMessage;
+
+  /// No description provided for @parametersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Server parameters'**
+  String get parametersTitle;
+
+  /// No description provided for @parametersDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Change a value to tune the server. Every change is logged with its reason.'**
+  String get parametersDescription;
+
+  /// No description provided for @parametersDescriptionReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role reads the parameters and cannot change them.'**
+  String get parametersDescriptionReadOnly;
+
+  /// No description provided for @parametersTableLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Server parameters'**
+  String get parametersTableLabel;
+
+  /// No description provided for @parametersEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No parameters'**
+  String get parametersEmptyTitle;
+
+  /// No description provided for @parametersEmptyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Parameters appear here once a module adds them.'**
+  String get parametersEmptyDescription;
+
+  /// No description provided for @parametersColumnKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Parameter'**
+  String get parametersColumnKey;
+
+  /// No description provided for @parametersColumnDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'What it does'**
+  String get parametersColumnDescription;
+
+  /// No description provided for @parametersColumnValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get parametersColumnValue;
+
+  /// No description provided for @parameterOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get parameterOn;
+
+  /// No description provided for @parameterOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get parameterOff;
+
+  /// No description provided for @parameterEditSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Change {key}'**
+  String parameterEditSemantics(String key);
+
+  /// No description provided for @parameterDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change {key}'**
+  String parameterDialogTitle(String key);
+
+  /// No description provided for @parameterSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save value'**
+  String get parameterSave;
+
+  /// No description provided for @parameterEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Enabled'**
+  String get parameterEnabled;
+
+  /// No description provided for @parameterValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get parameterValue;
+
+  /// No description provided for @parameterNumberError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number.'**
+  String get parameterNumberError;
+
+  /// No description provided for @parameterReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get parameterReason;
+
+  /// No description provided for @parameterReasonHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'5 to 1000 characters. It is kept in the action log.'**
+  String get parameterReasonHelper;
+
+  /// No description provided for @parameterReasonError.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a reason of 5 to 1000 characters.'**
+  String get parameterReasonError;
+
+  /// No description provided for @calendarAppliesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A change applies from now on'**
+  String get calendarAppliesTitle;
+
+  /// No description provided for @calendarAppliesMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'It applies to deadlines computed after the change. Deadlines already stored are not recomputed.'**
+  String get calendarAppliesMessage;
+
+  /// No description provided for @calendarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Working-day calendar'**
+  String get calendarTitle;
+
+  /// No description provided for @calendarDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Days that differ from Monday to Friday: holidays and transferred working days.'**
+  String get calendarDescription;
+
+  /// No description provided for @calendarTableLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Working-day calendar'**
+  String get calendarTableLabel;
+
+  /// No description provided for @calendarEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No days marked'**
+  String get calendarEmptyTitle;
+
+  /// No description provided for @calendarEmptyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day follows Monday to Friday.'**
+  String get calendarEmptyDescription;
+
+  /// No description provided for @calendarColumnDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get calendarColumnDay;
+
+  /// No description provided for @calendarColumnState.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind of day'**
+  String get calendarColumnState;
+
+  /// No description provided for @calendarColumnNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get calendarColumnNote;
+
+  /// No description provided for @calendarWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Working day'**
+  String get calendarWorking;
+
+  /// No description provided for @calendarNonWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Non-working day'**
+  String get calendarNonWorking;
+
+  /// No description provided for @calendarMarkDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark a day'**
+  String get calendarMarkDay;
+
+  /// No description provided for @calendarEditSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Change {day}'**
+  String calendarEditSemantics(String day);
+
+  /// No description provided for @calendarDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark a day'**
+  String get calendarDialogTitle;
+
+  /// No description provided for @calendarSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save day'**
+  String get calendarSave;
+
+  /// No description provided for @calendarDayError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a date.'**
+  String get calendarDayError;
+
+  /// No description provided for @calendarNoteError.
+  ///
+  /// In en, this message translates to:
+  /// **'The note can have up to 200 characters.'**
+  String get calendarNoteError;
 }
 
 class _AdminComplianceLocalizationsDelegate

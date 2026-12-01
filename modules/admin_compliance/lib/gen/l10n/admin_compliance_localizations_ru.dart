@@ -792,4 +792,155 @@ class AdminComplianceLocalizationsRu extends AdminComplianceLocalizations {
 
   @override
   String get mapConfigSaved => 'Настройки карты сохранены.';
+
+  @override
+  String get complianceEntryServerConfig => 'Параметры и рабочие дни';
+
+  @override
+  String get complianceEntryServerConfigDescription =>
+      'Настраиваемые параметры сервера и календарь рабочих дней, по которому считаются сроки.';
+
+  @override
+  String get serverConfigTitle => 'Параметры и рабочие дни';
+
+  @override
+  String get serverConfigTabParameters => 'Параметры';
+
+  @override
+  String get serverConfigTabCalendar => 'Рабочие дни';
+
+  @override
+  String get parametersReviewTitle =>
+      'Часть мероприятий всегда остаётся на проверке';
+
+  @override
+  String get parametersReviewMessage =>
+      'Как бы ни был настроен пилотный режим, мероприятия на двоих, с ограничением по полу и с неоднозначным совпадением остаются на рассмотрении.';
+
+  @override
+  String get parametersTitle => 'Параметры сервера';
+
+  @override
+  String get parametersDescription =>
+      'Измените значение, чтобы настроить сервер. Каждое изменение записывается вместе с причиной.';
+
+  @override
+  String get parametersDescriptionReadOnly =>
+      'Ваша роль может читать параметры, но не менять их.';
+
+  @override
+  String get parametersTableLabel => 'Параметры сервера';
+
+  @override
+  String get parametersEmptyTitle => 'Параметров нет';
+
+  @override
+  String get parametersEmptyDescription =>
+      'Параметры появятся здесь, когда модуль их добавит.';
+
+  @override
+  String get parametersColumnKey => 'Параметр';
+
+  @override
+  String get parametersColumnDescription => 'Для чего';
+
+  @override
+  String get parametersColumnValue => 'Значение';
+
+  @override
+  String get parameterOn => 'Включён';
+
+  @override
+  String get parameterOff => 'Выключен';
+
+  @override
+  String parameterEditSemantics(String key) {
+    return 'Изменить $key';
+  }
+
+  @override
+  String parameterDialogTitle(String key) {
+    return 'Изменить $key';
+  }
+
+  @override
+  String get parameterSave => 'Сохранить значение';
+
+  @override
+  String get parameterEnabled => 'Включён';
+
+  @override
+  String get parameterValue => 'Значение';
+
+  @override
+  String get parameterNumberError => 'Введите целое число.';
+
+  @override
+  String get parameterReason => 'Причина';
+
+  @override
+  String get parameterReasonHelper =>
+      'От 5 до 1000 символов. Она сохраняется в журнале действий.';
+
+  @override
+  String get parameterReasonError => 'Напишите причину от 5 до 1000 символов.';
+
+  @override
+  String get calendarAppliesTitle => 'Изменение действует с этого момента';
+
+  @override
+  String get calendarAppliesMessage =>
+      'Оно действует для сроков, рассчитанных после изменения. Уже сохранённые сроки не пересчитываются.';
+
+  @override
+  String get calendarTitle => 'Календарь рабочих дней';
+
+  @override
+  String get calendarDescription =>
+      'Дни, отличающиеся от режима с понедельника по пятницу: праздники и перенесённые рабочие дни.';
+
+  @override
+  String get calendarTableLabel => 'Календарь рабочих дней';
+
+  @override
+  String get calendarEmptyTitle => 'Отмеченных дней нет';
+
+  @override
+  String get calendarEmptyDescription =>
+      'Все дни идут по режиму с понедельника по пятницу.';
+
+  @override
+  String get calendarColumnDay => 'День';
+
+  @override
+  String get calendarColumnState => 'Вид дня';
+
+  @override
+  String get calendarColumnNote => 'Примечание';
+
+  @override
+  String get calendarWorking => 'Рабочий день';
+
+  @override
+  String get calendarNonWorking => 'Нерабочий день';
+
+  @override
+  String get calendarMarkDay => 'Отметить день';
+
+  @override
+  String calendarEditSemantics(String day) {
+    return 'Изменить $day';
+  }
+
+  @override
+  String get calendarDialogTitle => 'Отметить день';
+
+  @override
+  String get calendarSave => 'Сохранить день';
+
+  @override
+  String get calendarDayError => 'Введите дату.';
+
+  @override
+  String get calendarNoteError => 'Примечание может содержать до 200 символов.';
 }

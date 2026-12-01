@@ -29,6 +29,15 @@ enum ComplianceEntry {
     AdminStaffRole.admin,
     AdminStaffRole.moderator,
     AdminStaffRole.support,
+  }),
+
+  /// The server parameters and the working-day calendar (Story 207.4); read
+  /// by every role.
+  serverConfig({
+    AdminStaffRole.superAdmin,
+    AdminStaffRole.admin,
+    AdminStaffRole.moderator,
+    AdminStaffRole.support,
   });
 
   const ComplianceEntry(this.roles);

@@ -45,7 +45,7 @@ import 'package:admin_compliance/src/features/app_config/domain/repositories/app
 import 'package:admin_compliance/src/features/app_config/domain/usecases/get_map_config_use_case.dart'
     as _i728;
 import 'package:admin_compliance/src/features/app_config/domain/usecases/list_app_versions_use_case.dart'
-    as _i285;
+    as _i286;
 import 'package:admin_compliance/src/features/app_config/domain/usecases/update_app_version_use_case.dart'
     as _i851;
 import 'package:admin_compliance/src/features/app_config/domain/usecases/update_map_config_use_case.dart'
@@ -94,6 +94,30 @@ import 'package:admin_compliance/src/features/legal_documents/presentation/blocs
     as _i247;
 import 'package:admin_compliance/src/features/legal_documents/presentation/blocs/legal_versions/legal_versions_bloc.dart'
     as _i465;
+import 'package:admin_compliance/src/features/server_config/data/datasources/fake_server_config_remote_data_source.dart'
+    as _i285;
+import 'package:admin_compliance/src/features/server_config/data/datasources/server_config_remote_data_source.dart'
+    as _i786;
+import 'package:admin_compliance/src/features/server_config/data/repositories/server_config_repository_impl.dart'
+    as _i133;
+import 'package:admin_compliance/src/features/server_config/domain/repositories/server_config_repository.dart'
+    as _i1042;
+import 'package:admin_compliance/src/features/server_config/domain/usecases/list_calendar_days_use_case.dart'
+    as _i756;
+import 'package:admin_compliance/src/features/server_config/domain/usecases/list_parameters_use_case.dart'
+    as _i276;
+import 'package:admin_compliance/src/features/server_config/domain/usecases/update_calendar_day_use_case.dart'
+    as _i101;
+import 'package:admin_compliance/src/features/server_config/domain/usecases/update_parameter_use_case.dart'
+    as _i1013;
+import 'package:admin_compliance/src/features/server_config/presentation/blocs/calendar/calendar_bloc.dart'
+    as _i832;
+import 'package:admin_compliance/src/features/server_config/presentation/blocs/parameters/parameters_bloc.dart'
+    as _i473;
+import 'package:admin_compliance/src/features/server_config/presentation/blocs/server_config_actions/calendar_day_save_bloc.dart'
+    as _i868;
+import 'package:admin_compliance/src/features/server_config/presentation/blocs/server_config_actions/parameter_save_bloc.dart'
+    as _i1024;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared/admin_navigation.dart' as _i191;
 
@@ -112,6 +136,16 @@ class AdminCompliancePackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i932.AccessLogRemoteDataSource>(
       () => _i743.FakeAccessLogRemoteDataSource(
         gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i786.ServerConfigRemoteDataSource>(
+      () => _i285.FakeServerConfigRemoteDataSource(
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i1042.ServerConfigRepository>(
+      () => _i133.ServerConfigRepositoryImpl(
+        gh<_i786.ServerConfigRemoteDataSource>(),
       ),
     );
     gh.lazySingleton<_i67.LegalDocumentRemoteDataSource>(
@@ -183,6 +217,33 @@ class AdminCompliancePackageModule extends _i526.MicroPackageModule {
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
+    gh.lazySingleton<_i756.ListCalendarDaysUseCase>(
+      () => _i756.ListCalendarDaysUseCase(
+        gh<_i1042.ServerConfigRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i276.ListParametersUseCase>(
+      () => _i276.ListParametersUseCase(
+        gh<_i1042.ServerConfigRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i101.UpdateCalendarDayUseCase>(
+      () => _i101.UpdateCalendarDayUseCase(
+        gh<_i1042.ServerConfigRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i1013.UpdateParameterUseCase>(
+      () => _i1013.UpdateParameterUseCase(
+        gh<_i1042.ServerConfigRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.factory<_i868.CalendarDaySaveBloc>(
+      () => _i868.CalendarDaySaveBloc(gh<_i101.UpdateCalendarDayUseCase>()),
+    );
     gh.lazySingleton<_i432.ActionLogRepository>(
       () =>
           _i463.ActionLogRepositoryImpl(gh<_i1023.ActionLogRemoteDataSource>()),
@@ -193,8 +254,14 @@ class AdminCompliancePackageModule extends _i526.MicroPackageModule {
     gh.factory<_i247.LegalVersionCreateBloc>(
       () => _i247.LegalVersionCreateBloc(gh<_i821.CreateLegalVersionUseCase>()),
     );
+    gh.factory<_i832.CalendarBloc>(
+      () => _i832.CalendarBloc(gh<_i756.ListCalendarDaysUseCase>()),
+    );
     gh.factory<_i465.LegalVersionsBloc>(
       () => _i465.LegalVersionsBloc(gh<_i245.ListLegalVersionsUseCase>()),
+    );
+    gh.factory<_i473.ParametersBloc>(
+      () => _i473.ParametersBloc(gh<_i276.ListParametersUseCase>()),
     );
     gh.factory<_i1026.LegalTextSaveBloc>(
       () => _i1026.LegalTextSaveBloc(gh<_i305.UpdateLegalTextUseCase>()),
@@ -224,8 +291,8 @@ class AdminCompliancePackageModule extends _i526.MicroPackageModule {
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
-    gh.lazySingleton<_i285.ListAppVersionsUseCase>(
-      () => _i285.ListAppVersionsUseCase(
+    gh.lazySingleton<_i286.ListAppVersionsUseCase>(
+      () => _i286.ListAppVersionsUseCase(
         gh<_i246.AppConfigRepository>(),
         gh<_i191.AdminStaffSessionContract>(),
       ),
@@ -243,10 +310,13 @@ class AdminCompliancePackageModule extends _i526.MicroPackageModule {
       ),
     );
     gh.factory<_i577.AppVersionsBloc>(
-      () => _i577.AppVersionsBloc(gh<_i285.ListAppVersionsUseCase>()),
+      () => _i577.AppVersionsBloc(gh<_i286.ListAppVersionsUseCase>()),
     );
     gh.factory<_i395.LegalVersionBloc>(
       () => _i395.LegalVersionBloc(gh<_i903.GetLegalVersionUseCase>()),
+    );
+    gh.factory<_i1024.ParameterSaveBloc>(
+      () => _i1024.ParameterSaveBloc(gh<_i1013.UpdateParameterUseCase>()),
     );
     gh.factory<_i752.ActionLogBloc>(
       () => _i752.ActionLogBloc(gh<_i873.ListActionLogUseCase>()),

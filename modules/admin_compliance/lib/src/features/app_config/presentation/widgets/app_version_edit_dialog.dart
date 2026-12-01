@@ -1,5 +1,6 @@
 import 'package:admin_compliance/src/common/presentation/blocs/submit/submit_bloc.dart';
 import 'package:admin_compliance/src/common/presentation/extensions/admin_compliance_context_x.dart';
+import 'package:admin_compliance/src/common/presentation/extensions/app_config_failure_x.dart';
 import 'package:admin_compliance/src/features/app_config/domain/entities/app_config.dart';
 import 'package:admin_compliance/src/features/app_config/presentation/blocs/app_config_actions/app_version_save_bloc.dart';
 import 'package:admin_compliance/src/features/app_config/presentation/extensions/app_config_labels_x.dart';
