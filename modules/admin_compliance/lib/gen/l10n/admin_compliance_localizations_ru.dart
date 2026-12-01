@@ -1225,4 +1225,293 @@ class AdminComplianceLocalizationsRu extends AdminComplianceLocalizations {
 
   @override
   String get incidentLoading => 'Загрузка инцидента';
+
+  @override
+  String get incidentStepKindContain => 'Локализовать инцидент';
+
+  @override
+  String get incidentStepKindAssess => 'Оценить затронутые данные';
+
+  @override
+  String get incidentStepKindNotifyAuthority =>
+      'Уведомить уполномоченный орган';
+
+  @override
+  String get incidentStepKindNotifyUsers =>
+      'Уведомить затронутых пользователей';
+
+  @override
+  String get incidentStepKindRemediate => 'Устранить последствия';
+
+  @override
+  String get incidentStepKindDocument => 'Задокументировать';
+
+  @override
+  String get incidentStepKindNote => 'Заметка';
+
+  @override
+  String get incidentChecklistTitle => 'Чек-лист';
+
+  @override
+  String get incidentChecklistNotDone => 'Ещё не выполнено';
+
+  @override
+  String incidentChecklistDoneAt(String time) {
+    return 'Выполнено $time';
+  }
+
+  @override
+  String get incidentStepRecord => 'Записать шаг';
+
+  @override
+  String incidentStepRecordSemantics(String step) {
+    return 'Записать шаг: $step';
+  }
+
+  @override
+  String get incidentLogTitle => 'Журнал шагов';
+
+  @override
+  String get incidentLogDescription =>
+      'Каждая запись хранится как была внесена. Добавьте заметку, чтобы дополнить или исправить прежнюю запись.';
+
+  @override
+  String get incidentLogEmpty => 'Ни один шаг ещё не записан.';
+
+  @override
+  String get incidentLogAddNote => 'Добавить заметку';
+
+  @override
+  String incidentLogEntry(String step, String time, String who) {
+    return '$step, $time, $who';
+  }
+
+  @override
+  String incidentLogEvidence(String reference) {
+    return 'Подтверждение: $reference';
+  }
+
+  @override
+  String incidentLogClassification(String value) {
+    return 'Оценка: $value';
+  }
+
+  @override
+  String incidentStepDialogTitle(String step) {
+    return 'Запись шага: $step';
+  }
+
+  @override
+  String get incidentStepDialogDescription =>
+      'Запись попадёт в журнал со временем и подтверждением. Потом её нельзя изменить.';
+
+  @override
+  String get incidentNoteDialogTitle => 'Добавить заметку';
+
+  @override
+  String get incidentNoteDialogDescription =>
+      'Заметка дополняет или исправляет прежнюю запись. Сама запись остаётся как была.';
+
+  @override
+  String get incidentStepDoneDate => 'Дата выполнения';
+
+  @override
+  String get incidentStepDoneTime => 'Время выполнения';
+
+  @override
+  String get incidentStepEvidence => 'Ссылка на подтверждение';
+
+  @override
+  String get incidentStepEvidenceHelper =>
+      'Ссылка, номер заявки или имя файла, до 500 символов.';
+
+  @override
+  String get incidentStepNote => 'Заметка';
+
+  @override
+  String get incidentStepClassification => 'Оценка';
+
+  @override
+  String get incidentStepErrorClassification => 'Выберите оценку.';
+
+  @override
+  String get incidentStepErrorNote => 'Введите заметку, до 4000 символов.';
+
+  @override
+  String get incidentStepErrorEvidence => 'Введите не более 500 символов.';
+
+  @override
+  String get incidentStepSubmit => 'Сохранить запись';
+
+  @override
+  String get incidentStepCancel => 'Отмена';
+
+  @override
+  String get incidentStepConfirm => 'Подтвердить';
+
+  @override
+  String get incidentStepErrorTitle => 'Не удалось сохранить';
+
+  @override
+  String get incidentErrorStepOrder =>
+      'Предыдущие шаги ещё не выполнены или этот шаг уже записан.';
+
+  @override
+  String get incidentErrorClassificationRequired =>
+      'Выберите, затронуты ли персональные данные.';
+
+  @override
+  String get incidentErrorClosed => 'Инцидент закрыт, его нельзя изменить.';
+
+  @override
+  String get incidentErrorNoticeText =>
+      'Введите текст уведомления на всех трёх языках.';
+
+  @override
+  String get incidentAuthorityNoticeButton => 'Уведомление для органа';
+
+  @override
+  String get incidentAuthorityNoticeTitle =>
+      'Уведомление для уполномоченного органа';
+
+  @override
+  String get incidentAuthorityNoticeDescription =>
+      'Заполнено по инциденту на русском и казахском. Отправьте его вне Kezin, затем запишите шаг «Уведомить уполномоченный орган».';
+
+  @override
+  String incidentAuthorityNoticeOperator(String name, String contact) {
+    return 'Оператор: $name, $contact';
+  }
+
+  @override
+  String get incidentAuthorityNoticeRu => 'Русский';
+
+  @override
+  String get incidentAuthorityNoticeKk => 'Казахский';
+
+  @override
+  String get incidentAuthorityNoticeCopy => 'Копировать';
+
+  @override
+  String incidentAuthorityNoticeCopySemantics(String language) {
+    return 'Копировать уведомление: $language';
+  }
+
+  @override
+  String get incidentAuthorityNoticeCopied => 'Скопировано';
+
+  @override
+  String get incidentNotifyButton => 'Уведомить пользователей';
+
+  @override
+  String get incidentNotifyTitle => 'Уведомление пользователей';
+
+  @override
+  String get incidentNotifyDescription =>
+      'Уведомление уходит в приложении и пушем, на языке каждого человека. Добавьте SMS, если нужно.';
+
+  @override
+  String get incidentNotifyAudienceLabel => 'Кто получит уведомление';
+
+  @override
+  String get incidentNotifyAudienceListed => 'Указанные пользователи';
+
+  @override
+  String get incidentNotifyAudienceAll => 'Все активные пользователи';
+
+  @override
+  String get incidentNotifyUserIds => 'Идентификаторы пользователей';
+
+  @override
+  String get incidentNotifyUserIdsHelper =>
+      'По одному в строке или через запятую.';
+
+  @override
+  String get incidentNotifyUserIdsError =>
+      'Введите хотя бы один корректный идентификатор (UUID).';
+
+  @override
+  String get incidentNotifySms => 'Также отправить по SMS';
+
+  @override
+  String get incidentNotifySmsHelper =>
+      'Уведомление в приложении и пуш отправляются всегда.';
+
+  @override
+  String get incidentNotifyTextRu => 'Текст уведомления, русский';
+
+  @override
+  String get incidentNotifyTextKk => 'Текст уведомления, казахский';
+
+  @override
+  String get incidentNotifyTextEn => 'Текст уведомления, английский';
+
+  @override
+  String get incidentNotifyTextError => 'Введите от 1 до 1000 символов.';
+
+  @override
+  String get incidentNotifyReview => 'Проверить и отправить';
+
+  @override
+  String get incidentNotifyConfirmTitle => 'Отправить уведомление?';
+
+  @override
+  String incidentNotifyConfirmMessage(String audience, String channels) {
+    return 'Уведомление сейчас уйдёт: $audience, каналы: $channels. Его нельзя отозвать.';
+  }
+
+  @override
+  String incidentNotifyConfirmAudienceListed(int count) {
+    return 'указанным пользователям: $count';
+  }
+
+  @override
+  String get incidentNotifyConfirmAudienceAll => 'всем активным пользователям';
+
+  @override
+  String get incidentNotifyChannelsInAppPush => 'приложение и пуш';
+
+  @override
+  String get incidentNotifyChannelsWithSms => 'приложение, пуш и SMS';
+
+  @override
+  String get incidentNotifySend => 'Отправить';
+
+  @override
+  String get incidentNotifyBack => 'Назад';
+
+  @override
+  String get incidentNoticesTitle => 'Уведомления пользователям';
+
+  @override
+  String get incidentNoticesEmpty => 'Пользователям ещё ничего не отправлено.';
+
+  @override
+  String incidentNoticeLine(
+    String time,
+    String audience,
+    int count,
+    String channels,
+    String who,
+  ) {
+    return '$time: $audience, получателей: $count, $channels, $who';
+  }
+
+  @override
+  String get incidentNoticeAudienceListed => 'указанные пользователи';
+
+  @override
+  String get incidentNoticeAudienceAll => 'все активные пользователи';
+
+  @override
+  String get incidentChannelInApp => 'приложение';
+
+  @override
+  String get incidentChannelPush => 'пуш';
+
+  @override
+  String get incidentChannelSms => 'SMS';
+
+  @override
+  String get incidentChecklistDone => 'Выполнено';
 }

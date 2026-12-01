@@ -67,4 +67,75 @@ class IncidentRepositoryImpl implements IncidentRepository {
       return Left(error.toAdminApiFailure(source: source));
     }
   }
+
+  @override
+  FutureEither<Incident> recordStep(
+    String incidentId,
+    RecordStepRequest request,
+  ) async {
+    final source = '$runtimeType.recordStep';
+    try {
+      final response = await _remoteDataSource.recordStep(
+        incidentId,
+        AdminIncidentStepCreateRequest(
+          kind: AdminIncidentStepCreateRequestKind.fromJson(
+            request.kind.value,
+          ),
+          doneAt: request.doneAt.toUtc(),
+          note: request.note,
+          evidenceRef: request.evidenceRef,
+          classification: switch (request.classification) {
+            final value? => AdminIncidentClassification.fromJson(value.value),
+            null => null,
+          },
+        ),
+      );
+      return Right(response.toEntity());
+    } on Object catch (error) {
+      return Left(error.toAdminApiFailure(source: source));
+    }
+  }
+
+  @override
+  FutureEither<AuthorityNotice> authorityNotice(String incidentId) async {
+    final source = '$runtimeType.authorityNotice';
+    try {
+      final response = await _remoteDataSource.authorityNotice(incidentId);
+      return Right(response.toEntity());
+    } on Object catch (error) {
+      return Left(error.toAdminApiFailure(source: source));
+    }
+  }
+
+  @override
+  FutureEither<Incident> notifyUsers(
+    String incidentId,
+    NotifyUsersRequest request,
+  ) async {
+    final source = '$runtimeType.notifyUsers';
+    try {
+      final response = await _remoteDataSource.notifyUsers(
+        incidentId,
+        AdminIncidentUserNoticeRequest(
+          audience: AdminIncidentUserNoticeRequestAudience.fromJson(
+            request.audience.value,
+          ),
+          userIds: request.userIds,
+          channels: [
+            AdminIncidentUserNoticeRequestChannelsItem.inApp,
+            AdminIncidentUserNoticeRequestChannelsItem.push,
+            if (request.sms) AdminIncidentUserNoticeRequestChannelsItem.sms,
+          ],
+          texts: AdminIncidentNoticeTexts(
+            ru: request.textRu,
+            kk: request.textKk,
+            en: request.textEn,
+          ),
+        ),
+      );
+      return Right(response.toEntity());
+    } on Object catch (error) {
+      return Left(error.toAdminApiFailure(source: source));
+    }
+  }
 }

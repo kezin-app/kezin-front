@@ -1225,4 +1225,298 @@ class AdminComplianceLocalizationsKk extends AdminComplianceLocalizations {
 
   @override
   String get incidentLoading => 'Инцидент жүктелуде';
+
+  @override
+  String get incidentStepKindContain => 'Инцидентті оқшаулау';
+
+  @override
+  String get incidentStepKindAssess => 'Әсер еткен деректерді бағалау';
+
+  @override
+  String get incidentStepKindNotifyAuthority =>
+      'Уәкілетті органды хабардар ету';
+
+  @override
+  String get incidentStepKindNotifyUsers =>
+      'Зардап шеккен пайдаланушыларды хабардар ету';
+
+  @override
+  String get incidentStepKindRemediate => 'Салдарын жою';
+
+  @override
+  String get incidentStepKindDocument => 'Құжаттау';
+
+  @override
+  String get incidentStepKindNote => 'Ескертпе';
+
+  @override
+  String get incidentChecklistTitle => 'Чек-парақ';
+
+  @override
+  String get incidentChecklistNotDone => 'Әлі орындалмаған';
+
+  @override
+  String incidentChecklistDoneAt(String time) {
+    return 'Орындалды $time';
+  }
+
+  @override
+  String get incidentStepRecord => 'Қадамды жазу';
+
+  @override
+  String incidentStepRecordSemantics(String step) {
+    return 'Қадамды жазу: $step';
+  }
+
+  @override
+  String get incidentLogTitle => 'Қадамдар журналы';
+
+  @override
+  String get incidentLogDescription =>
+      'Әр жазба енгізілгендей сақталады. Бұрынғы жазбаны толықтыру немесе түзету үшін ескертпе қосыңыз.';
+
+  @override
+  String get incidentLogEmpty => 'Әзірге ешқандай қадам жазылмаған.';
+
+  @override
+  String get incidentLogAddNote => 'Ескертпе қосу';
+
+  @override
+  String incidentLogEntry(String step, String time, String who) {
+    return '$step, $time, $who';
+  }
+
+  @override
+  String incidentLogEvidence(String reference) {
+    return 'Растау: $reference';
+  }
+
+  @override
+  String incidentLogClassification(String value) {
+    return 'Баға: $value';
+  }
+
+  @override
+  String incidentStepDialogTitle(String step) {
+    return 'Қадамды жазу: $step';
+  }
+
+  @override
+  String get incidentStepDialogDescription =>
+      'Жазба уақытымен және растауымен журналға қосылады. Кейін оны өзгертуге болмайды.';
+
+  @override
+  String get incidentNoteDialogTitle => 'Ескертпе қосу';
+
+  @override
+  String get incidentNoteDialogDescription =>
+      'Ескертпе бұрынғы жазбаны толықтырады немесе түзетеді. Жазбаның өзі бұрынғыша қалады.';
+
+  @override
+  String get incidentStepDoneDate => 'Орындалған күні';
+
+  @override
+  String get incidentStepDoneTime => 'Орындалған уақыты';
+
+  @override
+  String get incidentStepEvidence => 'Растауға сілтеме';
+
+  @override
+  String get incidentStepEvidenceHelper =>
+      'Сілтеме, өтініс нөмірі немесе файл атауы, 500 таңбаға дейін.';
+
+  @override
+  String get incidentStepNote => 'Ескертпе';
+
+  @override
+  String get incidentStepClassification => 'Баға';
+
+  @override
+  String get incidentStepErrorClassification => 'Бағаны таңдаңыз.';
+
+  @override
+  String get incidentStepErrorNote =>
+      'Ескертпені енгізіңіз, 4000 таңбаға дейін.';
+
+  @override
+  String get incidentStepErrorEvidence =>
+      '500 таңбадан аспайтын мәтін енгізіңіз.';
+
+  @override
+  String get incidentStepSubmit => 'Жазбаны сақтау';
+
+  @override
+  String get incidentStepCancel => 'Бас тарту';
+
+  @override
+  String get incidentStepConfirm => 'Растау';
+
+  @override
+  String get incidentStepErrorTitle => 'Сақтау мүмкін болмады';
+
+  @override
+  String get incidentErrorStepOrder =>
+      'Алдыңғы қадамдар әлі орындалмаған немесе бұл қадам бұрын жазылған.';
+
+  @override
+  String get incidentErrorClassificationRequired =>
+      'Дербес деректерге әсер еткенін таңдаңыз.';
+
+  @override
+  String get incidentErrorClosed =>
+      'Инцидент жабылған, оны өзгертуге болмайды.';
+
+  @override
+  String get incidentErrorNoticeText =>
+      'Хабарландыру мәтінін үш тілде енгізіңіз.';
+
+  @override
+  String get incidentAuthorityNoticeButton => 'Органға хабарландыру';
+
+  @override
+  String get incidentAuthorityNoticeTitle => 'Уәкілетті органға хабарландыру';
+
+  @override
+  String get incidentAuthorityNoticeDescription =>
+      'Инцидент бойынша орысша және қазақша толтырылған. Оны Kezin сыртында жіберіп, «Уәкілетті органды хабардар ету» қадамын жазыңыз.';
+
+  @override
+  String incidentAuthorityNoticeOperator(String name, String contact) {
+    return 'Оператор: $name, $contact';
+  }
+
+  @override
+  String get incidentAuthorityNoticeRu => 'Орысша';
+
+  @override
+  String get incidentAuthorityNoticeKk => 'Қазақша';
+
+  @override
+  String get incidentAuthorityNoticeCopy => 'Көшіру';
+
+  @override
+  String incidentAuthorityNoticeCopySemantics(String language) {
+    return 'Хабарландыруды көшіру: $language';
+  }
+
+  @override
+  String get incidentAuthorityNoticeCopied => 'Көшірілді';
+
+  @override
+  String get incidentNotifyButton => 'Пайдаланушыларды хабардар ету';
+
+  @override
+  String get incidentNotifyTitle => 'Пайдаланушыларды хабардар ету';
+
+  @override
+  String get incidentNotifyDescription =>
+      'Хабарландыру қолданбада және push арқылы, әр адамның тілінде жіберіледі. Қажет болса, SMS қосыңыз.';
+
+  @override
+  String get incidentNotifyAudienceLabel => 'Хабарландыруды кім алады';
+
+  @override
+  String get incidentNotifyAudienceListed => 'Көрсетілген пайдаланушылар';
+
+  @override
+  String get incidentNotifyAudienceAll => 'Барлық белсенді пайдаланушылар';
+
+  @override
+  String get incidentNotifyUserIds => 'Пайдаланушы идентификаторлары';
+
+  @override
+  String get incidentNotifyUserIdsHelper =>
+      'Әр жолға біреуден немесе үтірмен бөліңіз.';
+
+  @override
+  String get incidentNotifyUserIdsError =>
+      'Кемінде бір дұрыс идентификатор (UUID) енгізіңіз.';
+
+  @override
+  String get incidentNotifySms => 'SMS арқылы да жіберу';
+
+  @override
+  String get incidentNotifySmsHelper =>
+      'Қолданбадағы хабарландыру мен push әрқашан жіберіледі.';
+
+  @override
+  String get incidentNotifyTextRu => 'Хабарландыру мәтіні, орысша';
+
+  @override
+  String get incidentNotifyTextKk => 'Хабарландыру мәтіні, қазақша';
+
+  @override
+  String get incidentNotifyTextEn => 'Хабарландыру мәтіні, ағылшынша';
+
+  @override
+  String get incidentNotifyTextError => '1-ден 1000 таңбаға дейін енгізіңіз.';
+
+  @override
+  String get incidentNotifyReview => 'Қарап шығып жіберу';
+
+  @override
+  String get incidentNotifyConfirmTitle => 'Хабарландыруды жіберу керек пе?';
+
+  @override
+  String incidentNotifyConfirmMessage(String audience, String channels) {
+    return 'Хабарландыру қазір жіберіледі: $audience, арналар: $channels. Оны кері қайтаруға болмайды.';
+  }
+
+  @override
+  String incidentNotifyConfirmAudienceListed(int count) {
+    return 'көрсетілген пайдаланушылар: $count';
+  }
+
+  @override
+  String get incidentNotifyConfirmAudienceAll =>
+      'барлық белсенді пайдаланушыларға';
+
+  @override
+  String get incidentNotifyChannelsInAppPush => 'қолданба және push';
+
+  @override
+  String get incidentNotifyChannelsWithSms => 'қолданба, push және SMS';
+
+  @override
+  String get incidentNotifySend => 'Жіберу';
+
+  @override
+  String get incidentNotifyBack => 'Артқа';
+
+  @override
+  String get incidentNoticesTitle =>
+      'Пайдаланушыларға жіберілген хабарландырулар';
+
+  @override
+  String get incidentNoticesEmpty =>
+      'Пайдаланушыларға әлі ештеңе жіберілмеген.';
+
+  @override
+  String incidentNoticeLine(
+    String time,
+    String audience,
+    int count,
+    String channels,
+    String who,
+  ) {
+    return '$time: $audience, алушылар: $count, $channels, $who';
+  }
+
+  @override
+  String get incidentNoticeAudienceListed => 'көрсетілген пайдаланушылар';
+
+  @override
+  String get incidentNoticeAudienceAll => 'барлық белсенді пайдаланушылар';
+
+  @override
+  String get incidentChannelInApp => 'қолданба';
+
+  @override
+  String get incidentChannelPush => 'push';
+
+  @override
+  String get incidentChannelSms => 'SMS';
+
+  @override
+  String get incidentChecklistDone => 'Орындалды';
 }

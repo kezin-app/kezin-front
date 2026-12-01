@@ -26,11 +26,43 @@ IncidentSummary incidentSummary({
   title: title,
 );
 
+/// A checklist with the first [done] steps done.
+List<IncidentChecklistItem> checklist({int done = 0}) => [
+  for (final (index, kind) in IncidentStepKind.checklist.indexed)
+    IncidentChecklistItem(
+      kind: kind,
+      done: index < done,
+      doneAt: index < done
+          ? fixtureNow.subtract(Duration(hours: 10 - index))
+          : null,
+    ),
+];
+
+IncidentStep step({
+  String id = 'step-1',
+  IncidentStepKind kind = IncidentStepKind.contain,
+  String? note,
+  String? evidence,
+  IncidentClassification? classification,
+}) => IncidentStep(
+  stepId: id,
+  kind: kind,
+  doneAt: fixtureNow.subtract(const Duration(hours: 8)),
+  note: note,
+  evidenceRef: evidence,
+  classification: classification,
+  recordedBy: registrar,
+  recordedAt: fixtureNow.subtract(const Duration(hours: 7)),
+);
+
 Incident incident({
   IncidentSummary? summary,
   DateTime? alerted75At,
   DateTime? authorityNotifiedAt,
   String? consequences = 'Customer e-mails could be read.',
+  List<IncidentChecklistItem>? checklist,
+  List<IncidentStep> steps = const [],
+  List<IncidentUserNotice> userNotices = const [],
 }) => Incident(
   summary: summary ?? incidentSummary(),
   description: 'A backup file was reachable without sign-in.',
@@ -44,6 +76,9 @@ Incident incident({
   alerted75At: alerted75At,
   authorityNotifiedAt: authorityNotifiedAt,
   usersNotifiedAt: null,
+  checklist: checklist ?? const [],
+  steps: steps,
+  userNotices: userNotices,
 );
 
 RegisterIncidentRequest registerRequest({

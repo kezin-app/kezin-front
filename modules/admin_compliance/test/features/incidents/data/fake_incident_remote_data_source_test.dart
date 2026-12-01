@@ -28,6 +28,7 @@ AdminIncidentCreateRequest _body({DateTime? discoveredAt}) =>
     );
 
 void main() {
+  stepTests();
   late MockSession session;
   late FakeIncidentRemoteDataSource source;
 
@@ -143,5 +144,271 @@ void main() {
         reason: role.name,
       );
     }
+  });
+}
+
+AdminIncidentStepCreateRequest _step(
+  AdminIncidentStepCreateRequestKind kind, {
+  String? note,
+  AdminIncidentClassification? classification,
+}) => AdminIncidentStepCreateRequest(
+  kind: kind,
+  doneAt: DateTime.utc(2026, 12, 1, 9),
+  note: note,
+  evidenceRef: 'TICKET-1',
+  classification: classification,
+);
+
+AdminIncidentUserNoticeRequest _userNotice({
+  AdminIncidentUserNoticeRequestAudience audience =
+      AdminIncidentUserNoticeRequestAudience.allActiveUsers,
+  List<String> ids = const [],
+  List<AdminIncidentUserNoticeRequestChannelsItem> channels = const [
+    AdminIncidentUserNoticeRequestChannelsItem.inApp,
+    AdminIncidentUserNoticeRequestChannelsItem.push,
+  ],
+  String ru = 'ru',
+}) => AdminIncidentUserNoticeRequest(
+  audience: audience,
+  userIds: ids,
+  channels: channels,
+  texts: AdminIncidentNoticeTexts(ru: ru, kk: 'kk', en: 'en'),
+);
+
+void stepTests() {
+  late MockSession session;
+  late FakeIncidentRemoteDataSource source;
+
+  setUp(() {
+    session = MockSession();
+    when(() => session.currentStaff).thenReturn(staffOf(AdminStaffRole.admin));
+    source = FakeIncidentRemoteDataSource.withClock(() => fixtureNow, session);
+  });
+
+  Future<String> fresh() async => (await source.create(_body())).incidentId;
+
+  group('steps', () {
+    test('a step moves the status forward and checks the item', () async {
+      final id = await fresh();
+      final contained = await source.recordStep(
+        id,
+        _step(AdminIncidentStepCreateRequestKind.contain),
+      );
+      expect(contained.status, AdminIncidentStatus.contained);
+      expect(contained.steps.single.kind, AdminIncidentStepKind.contain);
+      expect(contained.steps.single.evidenceRef, 'TICKET-1');
+      expect(
+        contained.checklist
+            .where((item) => item.done)
+            .map((item) => item.kind.toJson()),
+        ['contain'],
+      );
+    });
+
+    test(
+      'a step out of order or twice is INCIDENT_STEP_ORDER_INVALID',
+      () async {
+        final id = await fresh();
+        await expectLater(
+          source.recordStep(
+            id,
+            _step(
+              AdminIncidentStepCreateRequestKind.assess,
+              classification: AdminIncidentClassification.personalDataBreach,
+            ),
+          ),
+          throwsA(
+            predicate<Object>((e) => _code(e) == 'INCIDENT_STEP_ORDER_INVALID'),
+          ),
+        );
+        await source.recordStep(
+          id,
+          _step(AdminIncidentStepCreateRequestKind.contain),
+        );
+        await expectLater(
+          source.recordStep(
+            id,
+            _step(AdminIncidentStepCreateRequestKind.contain),
+          ),
+          throwsA(
+            predicate<Object>((e) => _code(e) == 'INCIDENT_STEP_ORDER_INVALID'),
+          ),
+        );
+      },
+    );
+
+    test('assess needs a classification', () async {
+      final id = await fresh();
+      await source.recordStep(
+        id,
+        _step(AdminIncidentStepCreateRequestKind.contain),
+      );
+      await expectLater(
+        source.recordStep(
+          id,
+          _step(AdminIncidentStepCreateRequestKind.assess),
+        ),
+        throwsA(
+          predicate<Object>(
+            (e) => _code(e) == 'INCIDENT_CLASSIFICATION_REQUIRED',
+          ),
+        ),
+      );
+      final assessed = await source.recordStep(
+        id,
+        _step(
+          AdminIncidentStepCreateRequestKind.assess,
+          classification: AdminIncidentClassification.personalDataBreach,
+        ),
+      );
+      expect(
+        assessed.classification,
+        AdminIncidentClassification.personalDataBreach,
+      );
+    });
+
+    test('a note is appended and earlier entries stay as they were', () async {
+      final id = await fresh();
+      final first = await source.recordStep(
+        id,
+        _step(AdminIncidentStepCreateRequestKind.contain, note: 'First'),
+      );
+      final noted = await source.recordStep(
+        id,
+        _step(AdminIncidentStepCreateRequestKind.note, note: 'Correction'),
+      );
+      expect(noted.steps.length, 2);
+      expect(noted.steps.first.stepId, first.steps.first.stepId);
+      expect(noted.steps.first.note, 'First');
+      expect(noted.steps.last.kind, AdminIncidentStepKind.note);
+      expect(noted.status, first.status);
+      expect(noted.checklist.where((item) => item.done).length, 1);
+    });
+
+    test('the authority notice is prefilled in Russian and Kazakh', () async {
+      final id = await fresh();
+      final notice = await source.authorityNotice(id);
+      expect(notice.texts.ru, contains('INC-2026-005'));
+      expect(notice.texts.kk, contains('INC-2026-005'));
+      expect(notice.operatorName, '[FOUNDER FULL NAME]');
+    });
+
+    test(
+      'users are notified after the earlier steps and the step is recorded',
+      () async {
+        final id = await fresh();
+        await expectLater(
+          source.notifyUsers(id, _userNotice()),
+          throwsA(
+            predicate<Object>((e) => _code(e) == 'INCIDENT_STEP_ORDER_INVALID'),
+          ),
+        );
+        await source.recordStep(
+          id,
+          _step(AdminIncidentStepCreateRequestKind.contain),
+        );
+        await source.recordStep(
+          id,
+          _step(
+            AdminIncidentStepCreateRequestKind.assess,
+            classification: AdminIncidentClassification.personalDataBreach,
+          ),
+        );
+        await source.recordStep(
+          id,
+          _step(AdminIncidentStepCreateRequestKind.notifyAuthority),
+        );
+        final notified = await source.notifyUsers(
+          id,
+          _userNotice(
+            channels: const [
+              AdminIncidentUserNoticeRequestChannelsItem.inApp,
+              AdminIncidentUserNoticeRequestChannelsItem.push,
+              AdminIncidentUserNoticeRequestChannelsItem.sms,
+            ],
+          ),
+        );
+        expect(notified.status, AdminIncidentStatus.usersNotified);
+        expect(notified.usersNotifiedAt, isNotNull);
+        expect(notified.steps.last.kind, AdminIncidentStepKind.notifyUsers);
+        final sent = notified.userNotices.single;
+        expect(
+          sent.recipientsCount,
+          FakeIncidentRemoteDataSource.allActiveUsers,
+        );
+        expect(sent.channels.length, 3);
+      },
+    );
+
+    test(
+      'a missing text and a listed notice without users are refused',
+      () async {
+        final id = await fresh();
+        await expectLater(
+          source.notifyUsers(id, _userNotice(ru: ' ')),
+          throwsA(
+            predicate<Object>(
+              (e) => _code(e) == 'INCIDENT_NOTICE_TEXT_MISSING',
+            ),
+          ),
+        );
+        await expectLater(
+          source.notifyUsers(
+            id,
+            _userNotice(
+              audience: AdminIncidentUserNoticeRequestAudience.listedUsers,
+            ),
+          ),
+          throwsA(predicate<Object>((e) => _code(e) == 'VALIDATION_ERROR')),
+        );
+      },
+    );
+
+    test(
+      'an incident assessed as not a breach needs no notifications',
+      () async {
+        final id = await fresh();
+        await source.recordStep(
+          id,
+          _step(AdminIncidentStepCreateRequestKind.contain),
+        );
+        await source.recordStep(
+          id,
+          _step(
+            AdminIncidentStepCreateRequestKind.assess,
+            classification: AdminIncidentClassification.notPersonalDataBreach,
+          ),
+        );
+        final remediated = await source.recordStep(
+          id,
+          _step(AdminIncidentStepCreateRequestKind.remediate),
+        );
+        expect(remediated.status, AdminIncidentStatus.remediated);
+      },
+    );
+
+    test('a closed incident refuses steps and notices', () async {
+      await expectLater(
+        source.recordStep(
+          FakeIncidentRemoteDataSource.closedId,
+          _step(AdminIncidentStepCreateRequestKind.note, note: 'x'),
+        ),
+        throwsA(predicate<Object>((e) => _code(e) == 'INCIDENT_CLOSED')),
+      );
+      await expectLater(
+        source.notifyUsers(
+          FakeIncidentRemoteDataSource.closedId,
+          _userNotice(),
+        ),
+        throwsA(predicate<Object>((e) => _code(e) == 'INCIDENT_CLOSED')),
+      );
+    });
+
+    test('an unknown incident is INCIDENT_NOT_FOUND', () async {
+      await expectLater(
+        source.authorityNotice('00000000-0000-4000-8000-000000000000'),
+        throwsA(predicate<Object>((e) => _code(e) == 'INCIDENT_NOT_FOUND')),
+      );
+    });
   });
 }
