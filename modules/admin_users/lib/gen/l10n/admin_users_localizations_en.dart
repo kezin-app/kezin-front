@@ -933,4 +933,237 @@ class AdminUsersLocalizationsEn extends AdminUsersLocalizations {
 
   @override
   String get profileCommercialWasCleared => 'The badge was cleared';
+
+  @override
+  String get failStaffEmailTaken =>
+      'An account with this e-mail already exists.';
+
+  @override
+  String get failStaffEmergencyRole =>
+      'The emergency admin account must have the super admin role.';
+
+  @override
+  String get failStaffSelfChange =>
+      'You cannot change your own role or disable your own account.';
+
+  @override
+  String get failStaffLastSuperAdmin =>
+      'The last active super admin cannot be demoted or disabled.';
+
+  @override
+  String get failStaffNotFound => 'This staff account was not found.';
+
+  @override
+  String get usersLinkStaff => 'Staff accounts';
+
+  @override
+  String get staffTitle => 'Staff accounts';
+
+  @override
+  String get staffSubtitle => 'Who has access to the admin, with which role';
+
+  @override
+  String get staffEmptyTitle => 'No staff accounts';
+
+  @override
+  String get staffEmptyDescription => 'Create the first staff account.';
+
+  @override
+  String get staffCreate => 'Create account';
+
+  @override
+  String get staffColumnName => 'Name';
+
+  @override
+  String get staffColumnEmail => 'E-mail';
+
+  @override
+  String get staffColumnRole => 'Role';
+
+  @override
+  String get staffColumnState => 'State';
+
+  @override
+  String get staffColumnLastSignIn => 'Last sign-in';
+
+  @override
+  String get staffColumnActions => 'Actions';
+
+  @override
+  String get staffNeverSignedIn => 'Never';
+
+  @override
+  String get staffEmergencyMarker => 'Emergency';
+
+  @override
+  String get staffRoleSuperAdmin => 'Super admin';
+
+  @override
+  String get staffRoleAdmin => 'Admin';
+
+  @override
+  String get staffRoleModerator => 'Moderator';
+
+  @override
+  String get staffRoleSupport => 'Support';
+
+  @override
+  String get staffStateInvited => 'Invited';
+
+  @override
+  String get staffStateActive => 'Active';
+
+  @override
+  String get staffStateLocked => 'Locked';
+
+  @override
+  String get staffStateDisabled => 'Disabled';
+
+  @override
+  String staffActionSemantics(String action, String name) {
+    return '$action: $name';
+  }
+
+  @override
+  String get staffRoleChangeAction => 'Role';
+
+  @override
+  String get staffDisableAction => 'Disable';
+
+  @override
+  String get staffEnableAction => 'Enable';
+
+  @override
+  String get staffRevokeAction => 'Sign out';
+
+  @override
+  String get staffReissueAction => 'New link';
+
+  @override
+  String get staffCreateTitle => 'Create a staff account';
+
+  @override
+  String get staffCreateDescription =>
+      'The new member gets a one-time link to set a password. It is shown once, after you create the account.';
+
+  @override
+  String get staffCreateSubmit => 'Create account';
+
+  @override
+  String get staffEmailLabel => 'E-mail';
+
+  @override
+  String get staffNameLabel => 'Display name';
+
+  @override
+  String get staffNameHelper => '2 to 40 characters';
+
+  @override
+  String get staffRoleLabel => 'Role';
+
+  @override
+  String get staffEmergencyLabel => 'Emergency admin account';
+
+  @override
+  String get staffEmergencyDescription => 'Only with the super admin role.';
+
+  @override
+  String get staffNewRoleLabel => 'New role';
+
+  @override
+  String get staffRoleChangeTitle => 'Change the role';
+
+  @override
+  String staffRoleChangeDescription(String name) {
+    return 'Choose the new role of $name. The change is recorded with your reason.';
+  }
+
+  @override
+  String get staffRoleChangeSubmit => 'Change role';
+
+  @override
+  String get staffRoleChanged => 'The role was changed';
+
+  @override
+  String get staffDisableTitle => 'Disable the account';
+
+  @override
+  String staffDisableDescription(String name) {
+    return '$name can no longer sign in and every session is ended.';
+  }
+
+  @override
+  String get staffDisableSubmit => 'Disable';
+
+  @override
+  String get staffDisabled => 'The account was disabled';
+
+  @override
+  String get staffEnableTitle => 'Enable the account';
+
+  @override
+  String staffEnableDescription(String name) {
+    return '$name can sign in again with the current password.';
+  }
+
+  @override
+  String get staffEnableSubmit => 'Enable';
+
+  @override
+  String get staffEnabled => 'The account was enabled';
+
+  @override
+  String get staffRevokeTitle => 'Sign out everywhere';
+
+  @override
+  String staffRevokeDescription(String name) {
+    return 'Every session of $name ends at once.';
+  }
+
+  @override
+  String get staffRevokeSubmit => 'Sign out';
+
+  @override
+  String get staffRevoked => 'The member was signed out everywhere';
+
+  @override
+  String get staffReissueTitle => 'Issue a new setup link';
+
+  @override
+  String staffReissueDescription(String name) {
+    return 'For a forgotten password. The password of $name stops working at once, earlier links are voided and every session ends. The new link is shown once.';
+  }
+
+  @override
+  String get staffReissueSubmit => 'Issue link';
+
+  @override
+  String get staffReissued => 'A new setup link was issued';
+
+  @override
+  String get staffLinkTitle => 'Setup link';
+
+  @override
+  String staffLinkDescription(String name, String expires) {
+    return 'Hand this link to $name privately. It works once and expires on $expires.';
+  }
+
+  @override
+  String get staffLinkSemantics => 'One-time setup link';
+
+  @override
+  String get staffLinkCopy => 'Copy link';
+
+  @override
+  String get staffLinkCopied => 'Link copied';
+
+  @override
+  String get staffLinkDone => 'Done';
+
+  @override
+  String get staffLinkOnceTitle => 'Shown once';
+
+  @override
+  String get staffLinkOnceMessage =>
+      'Once you close this window the link cannot be shown again. A new one can be issued.';
 }

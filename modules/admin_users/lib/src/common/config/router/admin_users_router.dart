@@ -1,5 +1,6 @@
 import 'package:admin_users/src/features/account_deletions/presentation/screens/admin_account_deletions_screen.dart';
 import 'package:admin_users/src/features/data_requests/presentation/screens/admin_data_requests_screen.dart';
+import 'package:admin_users/src/features/staff_accounts/presentation/screens/admin_staff_accounts_screen.dart';
 import 'package:admin_users/src/features/user_profile/presentation/screens/admin_user_profile_screen.dart';
 import 'package:admin_users/src/features/user_search/presentation/screens/admin_user_search_screen.dart';
 import 'package:auto_route/auto_route.dart';
@@ -39,6 +40,10 @@ final List<AutoRoute> adminUsersRoutes = [
         path: '${AdminUsersPaths.profileSegment}/:userId',
       ),
       AutoRoute(
+        page: AdminStaffAccountsRoute.page,
+        path: AdminUsersPaths.staffSegment,
+      ),
+      AutoRoute(
         page: AdminAccountDeletionsRoute.page,
         path: AdminUsersPaths.deletionsSegment,
       ),
@@ -60,9 +65,13 @@ abstract final class AdminUsersPaths {
   static const profileSegment = 'profile';
   static const dataRequestsSegment = 'data-requests';
   static const deletionsSegment = 'deletions';
+  static const staffSegment = 'staff';
 
   static const search = 'users';
   static const profile = 'users/profile';
+
+  /// The absolute path of the staff accounts.
+  static const staff = '/home/users/$staffSegment';
 
   /// The absolute path of the deletion monitor.
   static const deletions = '/home/users/$deletionsSegment';

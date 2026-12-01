@@ -404,5 +404,131 @@
   "profileCommercialClearTitle": "Clear the Commercial badge",
   "profileCommercialClearDescription": "The badge is removed from the profile. The change is recorded with your reason.",
   "profileCommercialWasSet": "The badge was set",
-  "profileCommercialWasCleared": "The badge was cleared"
+  "profileCommercialWasCleared": "The badge was cleared",
+  "failStaffEmailTaken": "An account with this e-mail already exists.",
+  "failStaffEmergencyRole": "The emergency admin account must have the super admin role.",
+  "failStaffSelfChange": "You cannot change your own role or disable your own account.",
+  "failStaffLastSuperAdmin": "The last active super admin cannot be demoted or disabled.",
+  "failStaffNotFound": "This staff account was not found.",
+  "usersLinkStaff": "Staff accounts",
+  "staffTitle": "Staff accounts",
+  "staffSubtitle": "Who has access to the admin, with which role",
+  "staffEmptyTitle": "No staff accounts",
+  "staffEmptyDescription": "Create the first staff account.",
+  "staffCreate": "Create account",
+  "staffColumnName": "Name",
+  "staffColumnEmail": "E-mail",
+  "staffColumnRole": "Role",
+  "staffColumnState": "State",
+  "staffColumnLastSignIn": "Last sign-in",
+  "staffColumnActions": "Actions",
+  "staffNeverSignedIn": "Never",
+  "staffEmergencyMarker": "Emergency",
+  "staffRoleSuperAdmin": "Super admin",
+  "staffRoleAdmin": "Admin",
+  "staffRoleModerator": "Moderator",
+  "staffRoleSupport": "Support",
+  "staffStateInvited": "Invited",
+  "staffStateActive": "Active",
+  "staffStateLocked": "Locked",
+  "staffStateDisabled": "Disabled",
+  "staffActionSemantics": "{action}: {name}",
+  "@staffActionSemantics": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "staffRoleChangeAction": "Role",
+  "staffDisableAction": "Disable",
+  "staffEnableAction": "Enable",
+  "staffRevokeAction": "Sign out",
+  "staffReissueAction": "New link",
+  "staffCreateTitle": "Create a staff account",
+  "staffCreateDescription": "The new member gets a one-time link to set a password. It is shown once, after you create the account.",
+  "staffCreateSubmit": "Create account",
+  "staffEmailLabel": "E-mail",
+  "staffNameLabel": "Display name",
+  "staffNameHelper": "2 to 40 characters",
+  "staffRoleLabel": "Role",
+  "staffEmergencyLabel": "Emergency admin account",
+  "staffEmergencyDescription": "Only with the super admin role.",
+  "staffNewRoleLabel": "New role",
+  "staffRoleChangeTitle": "Change the role",
+  "staffRoleChangeDescription": "Choose the new role of {name}. The change is recorded with your reason.",
+  "@staffRoleChangeDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "staffRoleChangeSubmit": "Change role",
+  "staffRoleChanged": "The role was changed",
+  "staffDisableTitle": "Disable the account",
+  "staffDisableDescription": "{name} can no longer sign in and every session is ended.",
+  "@staffDisableDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "staffDisableSubmit": "Disable",
+  "staffDisabled": "The account was disabled",
+  "staffEnableTitle": "Enable the account",
+  "staffEnableDescription": "{name} can sign in again with the current password.",
+  "@staffEnableDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "staffEnableSubmit": "Enable",
+  "staffEnabled": "The account was enabled",
+  "staffRevokeTitle": "Sign out everywhere",
+  "staffRevokeDescription": "Every session of {name} ends at once.",
+  "@staffRevokeDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "staffRevokeSubmit": "Sign out",
+  "staffRevoked": "The member was signed out everywhere",
+  "staffReissueTitle": "Issue a new setup link",
+  "staffReissueDescription": "For a forgotten password. The password of {name} stops working at once, earlier links are voided and every session ends. The new link is shown once.",
+  "@staffReissueDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "staffReissueSubmit": "Issue link",
+  "staffReissued": "A new setup link was issued",
+  "staffLinkTitle": "Setup link",
+  "staffLinkDescription": "Hand this link to {name} privately. It works once and expires on {expires}.",
+  "@staffLinkDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "expires": {
+        "type": "String"
+      }
+    }
+  },
+  "staffLinkSemantics": "One-time setup link",
+  "staffLinkCopy": "Copy link",
+  "staffLinkCopied": "Link copied",
+  "staffLinkDone": "Done",
+  "staffLinkOnceTitle": "Shown once",
+  "staffLinkOnceMessage": "Once you close this window the link cannot be shown again. A new one can be issued."
 }

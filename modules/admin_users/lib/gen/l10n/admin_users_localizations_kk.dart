@@ -929,4 +929,236 @@ class AdminUsersLocalizationsKk extends AdminUsersLocalizations {
 
   @override
   String get profileCommercialWasCleared => 'Белгі алынды';
+
+  @override
+  String get failStaffEmailTaken => 'Мұндай поштасы бар аккаунт бұрыннан бар.';
+
+  @override
+  String get failStaffEmergencyRole =>
+      'Апаттық аккаунт суперәкімші рөлінде болуы керек.';
+
+  @override
+  String get failStaffSelfChange =>
+      'Өз рөліңізді өзгертуге немесе аккаунтты өшіруге болмайды.';
+
+  @override
+  String get failStaffLastSuperAdmin =>
+      'Соңғы белсенді суперәкімшіні төмендетуге немесе өшіруге болмайды.';
+
+  @override
+  String get failStaffNotFound => 'Қызметкер аккаунты табылмады.';
+
+  @override
+  String get usersLinkStaff => 'Қызметкер аккаунттары';
+
+  @override
+  String get staffTitle => 'Қызметкер аккаунттары';
+
+  @override
+  String get staffSubtitle => 'Әкімшілікке кімнің қандай рөлмен қолжетімі бар';
+
+  @override
+  String get staffEmptyTitle => 'Қызметкер аккаунттары жоқ';
+
+  @override
+  String get staffEmptyDescription => 'Алғашқы қызметкер аккаунтын жасаңыз.';
+
+  @override
+  String get staffCreate => 'Аккаунт жасау';
+
+  @override
+  String get staffColumnName => 'Аты';
+
+  @override
+  String get staffColumnEmail => 'Эл. пошта';
+
+  @override
+  String get staffColumnRole => 'Рөлі';
+
+  @override
+  String get staffColumnState => 'Күйі';
+
+  @override
+  String get staffColumnLastSignIn => 'Соңғы кіру';
+
+  @override
+  String get staffColumnActions => 'Әрекеттер';
+
+  @override
+  String get staffNeverSignedIn => 'Кірмеген';
+
+  @override
+  String get staffEmergencyMarker => 'Апаттық';
+
+  @override
+  String get staffRoleSuperAdmin => 'Суперәкімші';
+
+  @override
+  String get staffRoleAdmin => 'Әкімші';
+
+  @override
+  String get staffRoleModerator => 'Модератор';
+
+  @override
+  String get staffRoleSupport => 'Қолдау';
+
+  @override
+  String get staffStateInvited => 'Шақырылған';
+
+  @override
+  String get staffStateActive => 'Белсенді';
+
+  @override
+  String get staffStateLocked => 'Бұғатталған';
+
+  @override
+  String get staffStateDisabled => 'Өшірілген';
+
+  @override
+  String staffActionSemantics(String action, String name) {
+    return '$action: $name';
+  }
+
+  @override
+  String get staffRoleChangeAction => 'Рөл';
+
+  @override
+  String get staffDisableAction => 'Өшіру';
+
+  @override
+  String get staffEnableAction => 'Қосу';
+
+  @override
+  String get staffRevokeAction => 'Шығару';
+
+  @override
+  String get staffReissueAction => 'Жаңа сілтеме';
+
+  @override
+  String get staffCreateTitle => 'Қызметкер аккаунтын жасау';
+
+  @override
+  String get staffCreateDescription =>
+      'Жаңа қызметкер құпиясөзді орнату үшін бір реттік сілтеме алады. Ол аккаунт жасалған соң бір рет көрсетіледі.';
+
+  @override
+  String get staffCreateSubmit => 'Аккаунт жасау';
+
+  @override
+  String get staffEmailLabel => 'Эл. пошта';
+
+  @override
+  String get staffNameLabel => 'Көрсетілетін аты';
+
+  @override
+  String get staffNameHelper => '2-ден 40 таңбаға дейін';
+
+  @override
+  String get staffRoleLabel => 'Рөлі';
+
+  @override
+  String get staffEmergencyLabel => 'Апаттық әкімші аккаунты';
+
+  @override
+  String get staffEmergencyDescription => 'Тек суперәкімші рөлімен.';
+
+  @override
+  String get staffNewRoleLabel => 'Жаңа рөл';
+
+  @override
+  String get staffRoleChangeTitle => 'Рөлді өзгерту';
+
+  @override
+  String staffRoleChangeDescription(String name) {
+    return '$name үшін жаңа рөлді таңдаңыз. Өзгеріс себебіңізбен жазылады.';
+  }
+
+  @override
+  String get staffRoleChangeSubmit => 'Рөлді өзгерту';
+
+  @override
+  String get staffRoleChanged => 'Рөл өзгертілді';
+
+  @override
+  String get staffDisableTitle => 'Аккаунтты өшіру';
+
+  @override
+  String staffDisableDescription(String name) {
+    return '$name енді кіре алмайды, барлық сессиялар аяқталады.';
+  }
+
+  @override
+  String get staffDisableSubmit => 'Өшіру';
+
+  @override
+  String get staffDisabled => 'Аккаунт өшірілді';
+
+  @override
+  String get staffEnableTitle => 'Аккаунтты қосу';
+
+  @override
+  String staffEnableDescription(String name) {
+    return '$name қазіргі құпиясөзбен қайта кіре алады.';
+  }
+
+  @override
+  String get staffEnableSubmit => 'Қосу';
+
+  @override
+  String get staffEnabled => 'Аккаунт қосылды';
+
+  @override
+  String get staffRevokeTitle => 'Барлық жерден шығару';
+
+  @override
+  String staffRevokeDescription(String name) {
+    return '$name барлық сессиясы бірден аяқталады.';
+  }
+
+  @override
+  String get staffRevokeSubmit => 'Сессияларды аяқтау';
+
+  @override
+  String get staffRevoked => 'Қызметкер барлық жерден шығарылды';
+
+  @override
+  String get staffReissueTitle => 'Жаңа сілтеме беру';
+
+  @override
+  String staffReissueDescription(String name) {
+    return 'Ұмытылған құпиясөз үшін. $name құпиясөзі бірден жұмыс істемейді, бұрынғы сілтемелер жарамсыз, барлық сессия аяқталады. Жаңа сілтеме бір рет көрсетіледі.';
+  }
+
+  @override
+  String get staffReissueSubmit => 'Сілтеме беру';
+
+  @override
+  String get staffReissued => 'Жаңа сілтеме берілді';
+
+  @override
+  String get staffLinkTitle => 'Құпиясөзді орнату сілтемесі';
+
+  @override
+  String staffLinkDescription(String name, String expires) {
+    return 'Бұл сілтемені $name адамына жеке беріңіз. Ол бір рет жұмыс істейді және $expires мерзімі аяқталады.';
+  }
+
+  @override
+  String get staffLinkSemantics => 'Бір реттік орнату сілтемесі';
+
+  @override
+  String get staffLinkCopy => 'Сілтемені көшіру';
+
+  @override
+  String get staffLinkCopied => 'Сілтеме көшірілді';
+
+  @override
+  String get staffLinkDone => 'Дайын';
+
+  @override
+  String get staffLinkOnceTitle => 'Бір рет көрсетіледі';
+
+  @override
+  String get staffLinkOnceMessage =>
+      'Терезе жабылған соң сілтемені қайта көрсету мүмкін емес. Жаңасын беруге болады.';
 }

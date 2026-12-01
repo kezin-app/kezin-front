@@ -41,6 +41,15 @@ class UsersSectionLinks extends StatelessWidget {
                     onPressed: () =>
                         context.router.pushPath(AdminUsersPaths.deletions),
                   ),
+                if (access.canSeeStaffAccounts)
+                  KezinButton(
+                    label: l10n.usersLinkStaff,
+                    type: KezinButtonType.outlined,
+                    size: KezinButtonSize.small,
+                    expand: false,
+                    onPressed: () =>
+                        context.router.pushPath(AdminUsersPaths.staff),
+                  ),
               ],
             ),
           );

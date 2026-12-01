@@ -931,4 +931,236 @@ class AdminUsersLocalizationsRu extends AdminUsersLocalizations {
 
   @override
   String get profileCommercialWasCleared => 'Значок снят';
+
+  @override
+  String get failStaffEmailTaken => 'Аккаунт с такой почтой уже существует.';
+
+  @override
+  String get failStaffEmergencyRole =>
+      'Аварийный аккаунт должен иметь роль суперадминистратора.';
+
+  @override
+  String get failStaffSelfChange =>
+      'Нельзя менять свою роль или отключать свой аккаунт.';
+
+  @override
+  String get failStaffLastSuperAdmin =>
+      'Последнего активного суперадминистратора нельзя понизить или отключить.';
+
+  @override
+  String get failStaffNotFound => 'Аккаунт сотрудника не найден.';
+
+  @override
+  String get usersLinkStaff => 'Аккаунты сотрудников';
+
+  @override
+  String get staffTitle => 'Аккаунты сотрудников';
+
+  @override
+  String get staffSubtitle => 'У кого есть доступ к админке и с какой ролью';
+
+  @override
+  String get staffEmptyTitle => 'Аккаунтов сотрудников нет';
+
+  @override
+  String get staffEmptyDescription => 'Создайте первый аккаунт сотрудника.';
+
+  @override
+  String get staffCreate => 'Создать аккаунт';
+
+  @override
+  String get staffColumnName => 'Имя';
+
+  @override
+  String get staffColumnEmail => 'Эл. почта';
+
+  @override
+  String get staffColumnRole => 'Роль';
+
+  @override
+  String get staffColumnState => 'Состояние';
+
+  @override
+  String get staffColumnLastSignIn => 'Последний вход';
+
+  @override
+  String get staffColumnActions => 'Действия';
+
+  @override
+  String get staffNeverSignedIn => 'Не входил';
+
+  @override
+  String get staffEmergencyMarker => 'Аварийный';
+
+  @override
+  String get staffRoleSuperAdmin => 'Суперадминистратор';
+
+  @override
+  String get staffRoleAdmin => 'Администратор';
+
+  @override
+  String get staffRoleModerator => 'Модератор';
+
+  @override
+  String get staffRoleSupport => 'Поддержка';
+
+  @override
+  String get staffStateInvited => 'Приглашён';
+
+  @override
+  String get staffStateActive => 'Активен';
+
+  @override
+  String get staffStateLocked => 'Заблокирован';
+
+  @override
+  String get staffStateDisabled => 'Отключён';
+
+  @override
+  String staffActionSemantics(String action, String name) {
+    return '$action: $name';
+  }
+
+  @override
+  String get staffRoleChangeAction => 'Роль';
+
+  @override
+  String get staffDisableAction => 'Отключить';
+
+  @override
+  String get staffEnableAction => 'Включить';
+
+  @override
+  String get staffRevokeAction => 'Выйти';
+
+  @override
+  String get staffReissueAction => 'Новая ссылка';
+
+  @override
+  String get staffCreateTitle => 'Создать аккаунт сотрудника';
+
+  @override
+  String get staffCreateDescription =>
+      'Новый сотрудник получит одноразовую ссылку для установки пароля. Она показывается один раз после создания аккаунта.';
+
+  @override
+  String get staffCreateSubmit => 'Создать аккаунт';
+
+  @override
+  String get staffEmailLabel => 'Эл. почта';
+
+  @override
+  String get staffNameLabel => 'Отображаемое имя';
+
+  @override
+  String get staffNameHelper => 'От 2 до 40 символов';
+
+  @override
+  String get staffRoleLabel => 'Роль';
+
+  @override
+  String get staffEmergencyLabel => 'Аварийный аккаунт администратора';
+
+  @override
+  String get staffEmergencyDescription => 'Только с ролью суперадминистратора.';
+
+  @override
+  String get staffNewRoleLabel => 'Новая роль';
+
+  @override
+  String get staffRoleChangeTitle => 'Сменить роль';
+
+  @override
+  String staffRoleChangeDescription(String name) {
+    return 'Выберите новую роль для $name. Изменение записывается с вашей причиной.';
+  }
+
+  @override
+  String get staffRoleChangeSubmit => 'Сменить роль';
+
+  @override
+  String get staffRoleChanged => 'Роль изменена';
+
+  @override
+  String get staffDisableTitle => 'Отключить аккаунт';
+
+  @override
+  String staffDisableDescription(String name) {
+    return '$name больше не сможет войти, все сессии завершаются.';
+  }
+
+  @override
+  String get staffDisableSubmit => 'Отключить';
+
+  @override
+  String get staffDisabled => 'Аккаунт отключён';
+
+  @override
+  String get staffEnableTitle => 'Включить аккаунт';
+
+  @override
+  String staffEnableDescription(String name) {
+    return '$name снова сможет войти с текущим паролем.';
+  }
+
+  @override
+  String get staffEnableSubmit => 'Включить';
+
+  @override
+  String get staffEnabled => 'Аккаунт включён';
+
+  @override
+  String get staffRevokeTitle => 'Выйти везде';
+
+  @override
+  String staffRevokeDescription(String name) {
+    return 'Все сессии $name завершаются сразу.';
+  }
+
+  @override
+  String get staffRevokeSubmit => 'Завершить сессии';
+
+  @override
+  String get staffRevoked => 'Сотрудник вышел на всех устройствах';
+
+  @override
+  String get staffReissueTitle => 'Выдать новую ссылку';
+
+  @override
+  String staffReissueDescription(String name) {
+    return 'Для забытого пароля. Пароль $name перестаёт работать сразу, прежние ссылки аннулируются, все сессии завершаются. Новая ссылка показывается один раз.';
+  }
+
+  @override
+  String get staffReissueSubmit => 'Выдать ссылку';
+
+  @override
+  String get staffReissued => 'Новая ссылка выдана';
+
+  @override
+  String get staffLinkTitle => 'Ссылка для установки пароля';
+
+  @override
+  String staffLinkDescription(String name, String expires) {
+    return 'Передайте эту ссылку $name лично. Она работает один раз и истекает $expires.';
+  }
+
+  @override
+  String get staffLinkSemantics => 'Одноразовая ссылка для установки пароля';
+
+  @override
+  String get staffLinkCopy => 'Скопировать ссылку';
+
+  @override
+  String get staffLinkCopied => 'Ссылка скопирована';
+
+  @override
+  String get staffLinkDone => 'Готово';
+
+  @override
+  String get staffLinkOnceTitle => 'Показывается один раз';
+
+  @override
+  String get staffLinkOnceMessage =>
+      'После закрытия окна ссылку показать снова нельзя. Можно выдать новую.';
 }

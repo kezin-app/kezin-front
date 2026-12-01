@@ -44,6 +44,26 @@ import 'package:admin_users/src/features/data_requests/presentation/blocs/data_r
     as _i34;
 import 'package:admin_users/src/features/data_requests/presentation/blocs/data_requests_bloc.dart'
     as _i189;
+import 'package:admin_users/src/features/staff_accounts/data/datasources/fake_staff_account_remote_data_source.dart'
+    as _i156;
+import 'package:admin_users/src/features/staff_accounts/data/datasources/staff_account_remote_data_source.dart'
+    as _i688;
+import 'package:admin_users/src/features/staff_accounts/data/repositories/staff_account_repository_impl.dart'
+    as _i1053;
+import 'package:admin_users/src/features/staff_accounts/domain/repositories/staff_account_repository.dart'
+    as _i1063;
+import 'package:admin_users/src/features/staff_accounts/domain/usecases/apply_staff_account_action_use_case.dart'
+    as _i898;
+import 'package:admin_users/src/features/staff_accounts/domain/usecases/create_staff_account_use_case.dart'
+    as _i772;
+import 'package:admin_users/src/features/staff_accounts/domain/usecases/list_staff_accounts_use_case.dart'
+    as _i885;
+import 'package:admin_users/src/features/staff_accounts/presentation/blocs/staff_account_action_bloc.dart'
+    as _i797;
+import 'package:admin_users/src/features/staff_accounts/presentation/blocs/staff_account_create_bloc.dart'
+    as _i794;
+import 'package:admin_users/src/features/staff_accounts/presentation/blocs/staff_accounts_bloc.dart'
+    as _i861;
 import 'package:admin_users/src/features/user_profile/data/datasources/commercial_badge_remote_data_source.dart'
     as _i359;
 import 'package:admin_users/src/features/user_profile/data/datasources/fake_commercial_badge_remote_data_source.dart'
@@ -169,6 +189,16 @@ class AdminUsersPackageModule extends _i526.MicroPackageModule {
         gh<_i185.UserSearchRemoteDataSource>(),
       ),
     );
+    gh.singleton<_i688.StaffAccountRemoteDataSource>(
+      () => _i156.FakeStaffAccountRemoteDataSource(
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i1063.StaffAccountRepository>(
+      () => _i1053.StaffAccountRepositoryImpl(
+        gh<_i688.StaffAccountRemoteDataSource>(),
+      ),
+    );
     gh.lazySingleton<_i166.CreateDataRequestUseCase>(
       () => _i166.CreateDataRequestUseCase(
         gh<_i596.DataRequestRepository>(),
@@ -210,6 +240,24 @@ class AdminUsersPackageModule extends _i526.MicroPackageModule {
     );
     gh.factory<_i308.DataRequestExecuteBloc>(
       () => _i308.DataRequestExecuteBloc(gh<_i954.ExecuteDataRequestUseCase>()),
+    );
+    gh.lazySingleton<_i898.ApplyStaffAccountActionUseCase>(
+      () => _i898.ApplyStaffAccountActionUseCase(
+        gh<_i1063.StaffAccountRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i772.CreateStaffAccountUseCase>(
+      () => _i772.CreateStaffAccountUseCase(
+        gh<_i1063.StaffAccountRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i885.ListStaffAccountsUseCase>(
+      () => _i885.ListStaffAccountsUseCase(
+        gh<_i1063.StaffAccountRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
     );
     gh.lazySingleton<_i481.GetUserProfileUseCase>(
       () => _i481.GetUserProfileUseCase(
@@ -261,14 +309,25 @@ class AdminUsersPackageModule extends _i526.MicroPackageModule {
     gh.factory<_i34.DataRequestVerifyBloc>(
       () => _i34.DataRequestVerifyBloc(gh<_i242.VerifyDataRequestUseCase>()),
     );
+    gh.factory<_i861.StaffAccountsBloc>(
+      () => _i861.StaffAccountsBloc(gh<_i885.ListStaffAccountsUseCase>()),
+    );
     gh.lazySingleton<_i1039.ListAccountDeletionsUseCase>(
       () => _i1039.ListAccountDeletionsUseCase(
         gh<_i342.AccountDeletionRepository>(),
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
+    gh.factory<_i794.StaffAccountCreateBloc>(
+      () => _i794.StaffAccountCreateBloc(gh<_i772.CreateStaffAccountUseCase>()),
+    );
     gh.factory<_i141.CommercialBadgeBloc>(
       () => _i141.CommercialBadgeBloc(gh<_i825.SetCommercialBadgeUseCase>()),
+    );
+    gh.factory<_i797.StaffAccountActionBloc>(
+      () => _i797.StaffAccountActionBloc(
+        gh<_i898.ApplyStaffAccountActionUseCase>(),
+      ),
     );
     gh.factory<_i606.AccountDeletionsBloc>(
       () =>
