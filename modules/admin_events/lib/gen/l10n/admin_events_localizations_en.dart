@@ -409,4 +409,124 @@ class AdminEventsLocalizationsEn extends AdminEventsLocalizations {
 
   @override
   String get eventOpenCase => 'Open the case';
+
+  @override
+  String get eventTabsLabel => 'Event sections';
+
+  @override
+  String get eventTabDetails => 'Details';
+
+  @override
+  String get eventTabAttendance => 'Attendance';
+
+  @override
+  String get attendanceLoading => 'Loading the attendance';
+
+  @override
+  String get attendanceErrorTitle => 'Attendance did not load';
+
+  @override
+  String get attendanceUnavailableTitle => 'Attendance is not available';
+
+  @override
+  String get attendanceUnavailableDescription =>
+      'A cancelled or unpublished event has no attendance.';
+
+  @override
+  String attendanceInsideWindowTitle(String time) {
+    return 'Read-only until $time';
+  }
+
+  @override
+  String get attendanceInsideWindowMessage =>
+      'The Organizer corrects the records in the app until the event ends plus 24 hours. Staff can correct them after that.';
+
+  @override
+  String get attendanceRoleReadOnlyTitle => 'Your role reads attendance only';
+
+  @override
+  String get attendanceRoleReadOnlyMessage =>
+      'Moderators and administrators correct the records.';
+
+  @override
+  String get attendanceFactWindow => 'The Organizer\'s window closes';
+
+  @override
+  String get attendanceFactRecords => 'Participant records';
+
+  @override
+  String get attendanceFactConfirmations => 'Confirmations';
+
+  @override
+  String get attendanceTableLabel => 'Attendance of the event';
+
+  @override
+  String get attendanceColumnPerson => 'Person';
+
+  @override
+  String get attendanceColumnRecord => 'Record';
+
+  @override
+  String get attendanceColumnMethods => 'Methods';
+
+  @override
+  String get attendanceColumnCreatedBy => 'Created by';
+
+  @override
+  String get attendanceColumnCreatedAt => 'Created';
+
+  @override
+  String get attendanceColumnCorrections => 'Corrections';
+
+  @override
+  String get attendanceNoCorrections => 'No corrections';
+
+  @override
+  String get attendanceEmptyTitle => 'No participants';
+
+  @override
+  String get attendanceEmptyDescription => 'Nobody has joined this event.';
+
+  @override
+  String get attendanceRecorded => 'Recorded';
+
+  @override
+  String get attendanceNoRecord => 'No record';
+
+  @override
+  String get attendanceMethodQr => 'QR code';
+
+  @override
+  String get attendanceMethodCheckoff => 'Check-off by the Organizer';
+
+  @override
+  String get attendanceMethodModerator => 'Moderator';
+
+  @override
+  String get attendanceMethodAuthor => 'Author';
+
+  @override
+  String get attendanceActorParticipant => 'Participant';
+
+  @override
+  String attendanceActor(String name, String role) {
+    return '$name ($role)';
+  }
+
+  @override
+  String attendanceOrganizerRow(String name) {
+    return '$name (Organizer)';
+  }
+
+  @override
+  String get attendanceAuthorLocked => 'Automatic record, read-only';
+
+  @override
+  String get attendanceCorrectionAdded => 'Added';
+
+  @override
+  String get attendanceCorrectionRemoved => 'Removed';
+
+  @override
+  String get attendanceCorrectionFromCase => 'From a dispute case';
 }

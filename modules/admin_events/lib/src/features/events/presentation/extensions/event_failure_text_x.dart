@@ -13,11 +13,16 @@ extension EventFailureTextX on Failure {
 
   bool get isEventNotFound => eventErrorCode == 'EVENT_NOT_FOUND';
 
+  /// A cancelled event, or one that has no attendance (BRQ-13 A20).
+  bool get isAttendanceUnavailable =>
+      eventErrorCode == 'ATTENDANCE_NOT_AVAILABLE';
+
   String eventMessage(AdminEventsLocalizations l10n) {
     if (isForbidden) return l10n.eventsErrorForbidden;
     if (this is NoConnectionFailure) return l10n.eventsOfflineTitle;
     return switch (eventErrorCode) {
       'EVENT_NOT_FOUND' => l10n.eventNotFoundTitle,
+      'ATTENDANCE_NOT_AVAILABLE' => l10n.attendanceUnavailableTitle,
       'INVALID_SORT_KEY' || 'VALIDATION_ERROR' => l10n.eventsErrorInvalid,
       _ => l10n.eventsError,
     };

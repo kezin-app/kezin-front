@@ -194,5 +194,66 @@
   "eventChangeEdited": "Edited",
   "eventChangeWithinTwoHours": "Within two hours of the start",
   "eventChangeCountedAsCancellation": "Counted as a cancellation",
-  "eventOpenCase": "Open the case"
+  "eventOpenCase": "Open the case",
+  "eventTabsLabel": "Event sections",
+  "eventTabDetails": "Details",
+  "eventTabAttendance": "Attendance",
+  "attendanceLoading": "Loading the attendance",
+  "attendanceErrorTitle": "Attendance did not load",
+  "attendanceUnavailableTitle": "Attendance is not available",
+  "attendanceUnavailableDescription": "A cancelled or unpublished event has no attendance.",
+  "attendanceInsideWindowTitle": "Read-only until {time}",
+  "@attendanceInsideWindowTitle": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "attendanceInsideWindowMessage": "The Organizer corrects the records in the app until the event ends plus 24 hours. Staff can correct them after that.",
+  "attendanceRoleReadOnlyTitle": "Your role reads attendance only",
+  "attendanceRoleReadOnlyMessage": "Moderators and administrators correct the records.",
+  "attendanceFactWindow": "The Organizer's window closes",
+  "attendanceFactRecords": "Participant records",
+  "attendanceFactConfirmations": "Confirmations",
+  "attendanceTableLabel": "Attendance of the event",
+  "attendanceColumnPerson": "Person",
+  "attendanceColumnRecord": "Record",
+  "attendanceColumnMethods": "Methods",
+  "attendanceColumnCreatedBy": "Created by",
+  "attendanceColumnCreatedAt": "Created",
+  "attendanceColumnCorrections": "Corrections",
+  "attendanceNoCorrections": "No corrections",
+  "attendanceEmptyTitle": "No participants",
+  "attendanceEmptyDescription": "Nobody has joined this event.",
+  "attendanceRecorded": "Recorded",
+  "attendanceNoRecord": "No record",
+  "attendanceMethodQr": "QR code",
+  "attendanceMethodCheckoff": "Check-off by the Organizer",
+  "attendanceMethodModerator": "Moderator",
+  "attendanceMethodAuthor": "Author",
+  "attendanceActorParticipant": "Participant",
+  "attendanceActor": "{name} ({role})",
+  "@attendanceActor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "attendanceOrganizerRow": "{name} (Organizer)",
+  "@attendanceOrganizerRow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "attendanceAuthorLocked": "Automatic record, read-only",
+  "attendanceCorrectionAdded": "Added",
+  "attendanceCorrectionRemoved": "Removed",
+  "attendanceCorrectionFromCase": "From a dispute case"
 }
