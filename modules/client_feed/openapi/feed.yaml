@@ -43,6 +43,13 @@ paths:
         schema:
           type: string
           format: uuid
+      - name: mode
+        in: query
+        required: false
+        description: 'Guests only (device setting, BRQ-03 R7): personalized or non_personalized. Ignored
+          for users, whose mode is stored on the server.'
+        schema:
+          type: string
       - name: ranking_interest_ids
         in: query
         required: false

@@ -439,6 +439,18 @@ abstract class ClientFeedLocalizations {
   /// In en, this message translates to:
   /// **'Organizer: {name}'**
   String feedCardOrganizerHint(String name);
+
+  /// Title of the feed switch that orders events by start time only (BRQ-03 S2).
+  ///
+  /// In en, this message translates to:
+  /// **'Non-personalized feed'**
+  String get feedModeTitle;
+
+  /// Description of the non-personalized feed switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Order events by start time, without your interests.'**
+  String get feedModeDescription;
 }
 
 class _ClientFeedLocalizationsDelegate

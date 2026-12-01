@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:client_feed/src/common/feed_mode/domain/entities/feed_mode.dart';
 import 'package:client_feed/src/features/feed/data/api/kezin_feed_api.dart';
 import 'package:client_feed/src/features/feed/data/datasources/feed_remote_data_source.dart';
 import 'package:client_feed/src/features/feed/data/mappers/feed_mapper.dart';
@@ -151,6 +152,7 @@ void main() {
         page: any(named: 'page'),
         limit: any(named: 'limit'),
         cityId: any(named: 'cityId'),
+        mode: any(named: 'mode'),
         rankingInterestIds: any(named: 'rankingInterestIds'),
       ),
     ).thenAnswer((_) async => _decode(json));
@@ -160,6 +162,7 @@ void main() {
         page: any(named: 'page'),
         limit: any(named: 'limit'),
         cityId: any(named: 'cityId'),
+        mode: any(named: 'mode'),
         rankingInterestIds: any(named: 'rankingInterestIds'),
       ),
     ).thenThrow(error);
@@ -202,10 +205,36 @@ void main() {
       await repository.loadFeed(page: 1, cityId: 'city-1');
       final cached = await repository.readCachedFeed(cityId: 'city-1');
 
-      expect(stored.keys, ['feed_first_page_city-1']);
+      expect(stored.keys, ['feed_first_page_city-1_server']);
       expect(cached?.events.single, feedCard());
       expect(cached?.hasNext, isTrue);
       expect(await repository.readCachedFeed(cityId: 'other'), isNull);
+    });
+
+    test('caches a guest page per feed mode and sends the mode', () async {
+      answer(pageJson([cardJson()]));
+
+      await repository.loadFeed(
+        page: 1,
+        mode: FeedMode.nonPersonalized,
+      );
+
+      expect(stored.keys, ['feed_first_page_default_non_personalized']);
+      verify(
+        () => remote.listFeed(
+          page: 1,
+          limit: 20,
+          mode: 'non_personalized',
+        ),
+      ).called(1);
+      expect(
+        await repository.readCachedFeed(mode: FeedMode.nonPersonalized),
+        isNotNull,
+      );
+      expect(
+        await repository.readCachedFeed(mode: FeedMode.personalized),
+        isNull,
+      );
     });
 
     test('does not cache later pages', () async {
@@ -217,11 +246,11 @@ void main() {
     });
 
     test('an unreadable cache reads as empty', () async {
-      stored['feed_first_page_default'] = 'not json';
+      stored['feed_first_page_default_server'] = 'not json';
 
       expect(await repository.readCachedFeed(), isNull);
 
-      stored['feed_first_page_default'] = jsonEncode({'items': 1});
+      stored['feed_first_page_default_server'] = jsonEncode({'items': 1});
       expect(await repository.readCachedFeed(), isNull);
     });
 

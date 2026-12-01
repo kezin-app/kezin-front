@@ -1,3 +1,5 @@
+import 'package:client_feed/src/common/feed_mode/domain/entities/feed_mode.dart';
+import 'package:client_feed/src/common/feed_mode/domain/repositories/feed_mode_repository.dart';
 import 'package:client_feed/src/features/feed/domain/entities/feed_page.dart';
 import 'package:client_feed/src/features/feed/domain/failures/feed_rate_limited_failure.dart';
 import 'package:client_feed/src/features/feed/domain/repositories/feed_repository.dart';
@@ -16,12 +18,15 @@ class _MockTokens extends Mock implements TokenStorage {}
 
 class _MockChoices extends Mock implements GuestChoicesStore {}
 
+class _MockModes extends Mock implements FeedModeRepository {}
+
 class _MockAnalyticsProvider extends Mock implements AnalyticsProvider {}
 
 void main() {
   late _MockRepository repository;
   late _MockTokens tokens;
   late _MockChoices choices;
+  late _MockModes modes;
   late _MockAnalyticsProvider analytics;
   late LoadFeedUseCase useCase;
 
@@ -31,6 +36,10 @@ void main() {
     repository = _MockRepository();
     tokens = _MockTokens();
     choices = _MockChoices();
+    modes = _MockModes();
+    when(
+      () => modes.readGuestMode(),
+    ).thenAnswer((_) async => FeedMode.personalized);
     analytics = _MockAnalyticsProvider();
     when(() => analytics.track(any())).thenAnswer((_) async {});
     Analytics.initialize([analytics]);
@@ -38,13 +47,14 @@ void main() {
     when(() => choices.read()).thenAnswer(
       (_) async => const GuestChoices(cityId: 'city-1', interestIds: ['i-1']),
     );
-    useCase = LoadFeedUseCase(repository, tokens, choices);
+    useCase = LoadFeedUseCase(repository, tokens, choices, modes);
   });
 
   void answer(Either<Failure, FeedPage> result) => when(
     () => repository.loadFeed(
       page: any(named: 'page'),
       cityId: any(named: 'cityId'),
+      mode: any(named: 'mode'),
       rankingInterestIds: any(named: 'rankingInterestIds'),
     ),
   ).thenAnswer((_) async => result);
@@ -59,6 +69,7 @@ void main() {
       () => repository.loadFeed(
         page: 2,
         cityId: 'city-1',
+        mode: FeedMode.personalized,
         rankingInterestIds: const ['i-1'],
       ),
     ).called(1);
@@ -73,12 +84,53 @@ void main() {
 
     verify(() => repository.loadFeed(page: 1)).called(1);
     verifyNever(() => choices.read());
+    verifyNever(() => modes.readGuestMode());
+  });
+
+  test(
+    'a guest in the non-personalized mode sends it and no interests',
+    () async {
+      when(
+        () => modes.readGuestMode(),
+      ).thenAnswer((_) async => FeedMode.nonPersonalized);
+      answer(Right(feedPage([feedCard()])));
+
+      await useCase(const LoadFeedParams());
+
+      verify(
+        () => repository.loadFeed(
+          page: 1,
+          cityId: 'city-1',
+          mode: FeedMode.nonPersonalized,
+        ),
+      ).called(1);
+    },
+  );
+
+  test('offline reads the cache of the same mode', () async {
+    when(
+      () => modes.readGuestMode(),
+    ).thenAnswer((_) async => FeedMode.nonPersonalized);
+    answer(const Left(NoConnectionFailure(source: 'test')));
+    when(
+      () => repository.readCachedFeed(
+        cityId: 'city-1',
+        mode: FeedMode.nonPersonalized,
+      ),
+    ).thenAnswer((_) async => feedPage([feedCard()]));
+
+    final result = await useCase(const LoadFeedParams());
+
+    expect(result.getOrElse(() => throw StateError('left')).fromCache, isTrue);
   });
 
   test('offline on the first page returns the cached page, marked', () async {
     answer(const Left(NoConnectionFailure(source: 'test')));
     when(
-      () => repository.readCachedFeed(cityId: 'city-1'),
+      () => repository.readCachedFeed(
+        cityId: 'city-1',
+        mode: FeedMode.personalized,
+      ),
     ).thenAnswer((_) async => feedPage([feedCard()], hasNext: true));
 
     final result = await useCase(const LoadFeedParams());
@@ -93,7 +145,10 @@ void main() {
   test('offline without a cache is the failure, tracked once', () async {
     answer(const Left(NoConnectionFailure(source: 'test')));
     when(
-      () => repository.readCachedFeed(cityId: any(named: 'cityId')),
+      () => repository.readCachedFeed(
+        cityId: any(named: 'cityId'),
+        mode: any(named: 'mode'),
+      ),
     ).thenAnswer((_) async => null);
 
     final result = await useCase(const LoadFeedParams());
@@ -115,7 +170,10 @@ void main() {
     await useCase(const LoadFeedParams(page: 2));
 
     verifyNever(
-      () => repository.readCachedFeed(cityId: any(named: 'cityId')),
+      () => repository.readCachedFeed(
+        cityId: any(named: 'cityId'),
+        mode: any(named: 'mode'),
+      ),
     );
   });
 

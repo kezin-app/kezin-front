@@ -42,6 +42,8 @@ class _MockRestrictionHolder extends Mock implements AccountRestrictionHolder {}
 
 class _MockFeedBloc extends Mock implements FeedBloc {}
 
+class _MockFeedModeBloc extends Mock implements FeedModeBloc {}
+
 class _MockAuthPhoneBloc extends Mock implements AuthPhoneBloc {}
 
 class _MockAuthProviderBloc extends Mock implements AuthProviderBloc {}
@@ -63,7 +65,10 @@ final _signedIn = _signedInAs('user-1');
 final _otherUser = _signedInAs('user-2');
 
 void main() {
-  setUpAll(() => registerFallbackValue(const FeedEvent.started()));
+  setUpAll(() {
+    registerFallbackValue(const FeedEvent.started());
+    registerFallbackValue(const FeedModeEvent.started());
+  });
 
   usePackageAssets();
 
@@ -114,6 +119,12 @@ void main() {
     when(feedBloc.close).thenAnswer((_) async {});
     when(() => feedBloc.add(any())).thenReturn(null);
     GetIt.instance.registerSingleton<FeedBloc>(feedBloc);
+    final feedModeBloc = _MockFeedModeBloc();
+    when(() => feedModeBloc.state).thenReturn(const FeedModeState());
+    when(() => feedModeBloc.stream).thenAnswer((_) => const Stream.empty());
+    when(feedModeBloc.close).thenAnswer((_) async {});
+    when(() => feedModeBloc.add(any())).thenReturn(null);
+    GetIt.instance.registerSingleton<FeedModeBloc>(feedModeBloc);
     final authPhoneBloc = _MockAuthPhoneBloc();
     when(() => authPhoneBloc.state).thenReturn(const AuthPhoneState());
     when(() => authPhoneBloc.stream).thenAnswer((_) => const Stream.empty());
