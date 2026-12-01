@@ -208,4 +208,11 @@ class ClientFeedLocalizationsKk extends ClientFeedLocalizations {
   String feedCardOrganizerHint(String name) {
     return 'Ұйымдастырушы: $name';
   }
+
+  @override
+  String get feedModeTitle => 'Жекелендірілмеген лента';
+
+  @override
+  String get feedModeDescription =>
+      'Іс-шараларды басталу уақыты бойынша, қызығушылықтарыңызды ескермей көрсету.';
 }

@@ -213,4 +213,11 @@ class ClientFeedLocalizationsRu extends ClientFeedLocalizations {
   String feedCardOrganizerHint(String name) {
     return 'Организатор: $name';
   }
+
+  @override
+  String get feedModeTitle => 'Лента без персонализации';
+
+  @override
+  String get feedModeDescription =>
+      'Показывать события по времени начала, не учитывая ваши интересы.';
 }

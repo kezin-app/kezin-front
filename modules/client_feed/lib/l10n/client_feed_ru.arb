@@ -55,5 +55,7 @@
   "feedCardAttendanceValue": "{percent} %",
   "feedCardAttendanceNone": "—",
   "feedCardCommercial": "Коммерческий",
-  "feedCardOrganizerHint": "Организатор: {name}"
+  "feedCardOrganizerHint": "Организатор: {name}",
+  "feedModeTitle": "Лента без персонализации",
+  "feedModeDescription": "Показывать события по времени начала, не учитывая ваши интересы."
 }

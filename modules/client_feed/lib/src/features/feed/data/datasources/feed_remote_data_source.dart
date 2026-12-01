@@ -7,6 +7,7 @@ abstract interface class FeedRemoteDataSource {
     required int page,
     required int limit,
     String? cityId,
+    String? mode,
     List<String>? rankingInterestIds,
   });
 }
@@ -22,11 +23,13 @@ class FeedRemoteDataSourceImpl implements FeedRemoteDataSource {
     required int page,
     required int limit,
     String? cityId,
+    String? mode,
     List<String>? rankingInterestIds,
   }) => _api.events.eventsListFeed(
     pageNumber: page,
     limit: limit,
     cityId: cityId,
+    mode: mode,
     rankingInterestIds: rankingInterestIds,
   );
 }

@@ -1,3 +1,4 @@
+import 'package:client_feed/src/common/feed_mode/presentation/blocs/feed_mode/feed_mode_bloc.dart';
 import 'package:client_feed/src/features/feed/presentation/blocs/feed/feed_bloc.dart';
 import 'package:client_feed/src/features/feed/presentation/widgets/feed_body.dart';
 import 'package:flutter/widgets.dart';
@@ -13,8 +14,17 @@ class FeedView extends StatelessWidget {
   const FeedView({super.key});
 
   @override
-  Widget build(BuildContext context) => BlocProvider(
-    create: (context) => context.di<FeedBloc>()..add(const FeedEvent.started()),
+  Widget build(BuildContext context) => MultiBlocProvider(
+    providers: [
+      BlocProvider(
+        create: (context) =>
+            context.di<FeedBloc>()..add(const FeedEvent.started()),
+      ),
+      BlocProvider(
+        create: (context) =>
+            context.di<FeedModeBloc>()..add(const FeedModeEvent.started()),
+      ),
+    ],
     child: FeedBody(
       onOpenEvent: (eventId) =>
           context.openClientRoute(EventRouteContract(eventId)),
