@@ -19,6 +19,7 @@ workspace:
   - modules/client_profile
   - modules/client_preferences
   - modules/admin_moderation
+  - modules/client_events
   - modules/client_feed
 
 dev_dependencies:
