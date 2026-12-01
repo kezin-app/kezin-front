@@ -89,5 +89,15 @@
   "filtersChipInterest": "Интерес",
   "feedFilteredEmptyTitle": "Нет встреч по вашим фильтрам",
   "feedFilteredEmptyDescription": "Измените фильтры или сбросьте их.",
-  "feedFiltersReset": "Сбросить фильтры"
+  "feedFiltersReset": "Сбросить фильтры",
+  "searchPlaceholder": "Поиск встреч",
+  "searchBack": "Назад",
+  "searchRecentTitle": "Недавние запросы",
+  "searchClearHistory": "Очистить историю",
+  "searchPopularTitle": "Популярные категории",
+  "searchHint": "Введите не меньше 2 символов, чтобы искать встречи по названию и описанию.",
+  "searchEmptyTitle": "Ничего не найдено",
+  "searchEmptyDescription": "Попробуйте другие слова.",
+  "searchEmptyFilteredDescription": "Попробуйте другие слова или сбросьте фильтры.",
+  "searchClear": "Очистить поиск"
 }

@@ -89,5 +89,15 @@
   "filtersChipInterest": "Қызығушылық",
   "feedFilteredEmptyTitle": "Сүзгілеріңізге сай кездесу жоқ",
   "feedFilteredEmptyDescription": "Сүзгілерді өзгертіңіз немесе қалпына келтіріңіз.",
-  "feedFiltersReset": "Сүзгілерді қалпына келтіру"
+  "feedFiltersReset": "Сүзгілерді қалпына келтіру",
+  "searchPlaceholder": "Кездесулерді іздеу",
+  "searchBack": "Артқа",
+  "searchRecentTitle": "Соңғы сұраныстар",
+  "searchClearHistory": "Тарихты тазалау",
+  "searchPopularTitle": "Танымал санаттар",
+  "searchHint": "Кездесулерді атауы мен сипаттамасы бойынша іздеу үшін кемінде 2 таңба енгізіңіз.",
+  "searchEmptyTitle": "Ештеңе табылмады",
+  "searchEmptyDescription": "Басқа сөздерді қолданып көріңіз.",
+  "searchEmptyFilteredDescription": "Басқа сөздерді қолданып көріңіз немесе сүзгілерді қалпына келтіріңіз.",
+  "searchClear": "Іздеуді тазалау"
 }

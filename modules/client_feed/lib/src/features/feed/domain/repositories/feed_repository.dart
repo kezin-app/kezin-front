@@ -21,4 +21,14 @@ abstract interface class FeedRepository {
 
   /// The cached first page for [cityId] and [mode], or null.
   Future<FeedPage?> readCachedFeed({String? cityId, FeedMode? mode});
+
+  /// Page [page] (1-based) of 20 events whose title or description matches
+  /// [text] (`events_search_events`, BRQ-03 S4). [cityId] and [query] are
+  /// the same as for the feed; the results are never cached.
+  FutureEither<FeedPage> searchEvents({
+    required String text,
+    required int page,
+    String? cityId,
+    FeedQuery query = const FeedQuery(),
+  });
 }

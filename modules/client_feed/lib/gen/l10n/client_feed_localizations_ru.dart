@@ -332,4 +332,36 @@ class ClientFeedLocalizationsRu extends ClientFeedLocalizations {
 
   @override
   String get feedFiltersReset => 'Сбросить фильтры';
+
+  @override
+  String get searchPlaceholder => 'Поиск встреч';
+
+  @override
+  String get searchBack => 'Назад';
+
+  @override
+  String get searchRecentTitle => 'Недавние запросы';
+
+  @override
+  String get searchClearHistory => 'Очистить историю';
+
+  @override
+  String get searchPopularTitle => 'Популярные категории';
+
+  @override
+  String get searchHint =>
+      'Введите не меньше 2 символов, чтобы искать встречи по названию и описанию.';
+
+  @override
+  String get searchEmptyTitle => 'Ничего не найдено';
+
+  @override
+  String get searchEmptyDescription => 'Попробуйте другие слова.';
+
+  @override
+  String get searchEmptyFilteredDescription =>
+      'Попробуйте другие слова или сбросьте фильтры.';
+
+  @override
+  String get searchClear => 'Очистить поиск';
 }

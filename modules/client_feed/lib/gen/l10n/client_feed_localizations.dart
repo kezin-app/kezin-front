@@ -643,6 +643,66 @@ abstract class ClientFeedLocalizations {
   /// In en, this message translates to:
   /// **'Reset filters'**
   String get feedFiltersReset;
+
+  /// Placeholder of the search bar (BRQ-03 S4).
+  ///
+  /// In en, this message translates to:
+  /// **'Search events'**
+  String get searchPlaceholder;
+
+  /// Accessible name of the Back button of the search screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get searchBack;
+
+  /// Header of the recent queries (S4 step 1).
+  ///
+  /// In en, this message translates to:
+  /// **'Recent searches'**
+  String get searchRecentTitle;
+
+  /// Action that forgets all recent queries.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear history'**
+  String get searchClearHistory;
+
+  /// Title of the popular categories (S4 step 1).
+  ///
+  /// In en, this message translates to:
+  /// **'Popular categories'**
+  String get searchPopularTitle;
+
+  /// Hint of the search screen with no history.
+  ///
+  /// In en, this message translates to:
+  /// **'Type at least 2 characters to search events by title or description.'**
+  String get searchHint;
+
+  /// Title when no event matches the query (BRQ-03 A4).
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found'**
+  String get searchEmptyTitle;
+
+  /// Description when no event matches the query.
+  ///
+  /// In en, this message translates to:
+  /// **'Try other words.'**
+  String get searchEmptyDescription;
+
+  /// Description when no event matches the query and filters are active.
+  ///
+  /// In en, this message translates to:
+  /// **'Try other words or reset the filters.'**
+  String get searchEmptyFilteredDescription;
+
+  /// Action that empties the search field (A4).
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get searchClear;
 }
 
 class _ClientFeedLocalizationsDelegate

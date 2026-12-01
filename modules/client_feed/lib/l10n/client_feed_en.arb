@@ -413,5 +413,45 @@
   "feedFiltersReset": "Reset filters",
   "@feedFiltersReset": {
     "description": "Action of the filtered empty feed."
+  },
+  "searchPlaceholder": "Search events",
+  "@searchPlaceholder": {
+    "description": "Placeholder of the search bar (BRQ-03 S4)."
+  },
+  "searchBack": "Back",
+  "@searchBack": {
+    "description": "Accessible name of the Back button of the search screen."
+  },
+  "searchRecentTitle": "Recent searches",
+  "@searchRecentTitle": {
+    "description": "Header of the recent queries (S4 step 1)."
+  },
+  "searchClearHistory": "Clear history",
+  "@searchClearHistory": {
+    "description": "Action that forgets all recent queries."
+  },
+  "searchPopularTitle": "Popular categories",
+  "@searchPopularTitle": {
+    "description": "Title of the popular categories (S4 step 1)."
+  },
+  "searchHint": "Type at least 2 characters to search events by title or description.",
+  "@searchHint": {
+    "description": "Hint of the search screen with no history."
+  },
+  "searchEmptyTitle": "Nothing found",
+  "@searchEmptyTitle": {
+    "description": "Title when no event matches the query (BRQ-03 A4)."
+  },
+  "searchEmptyDescription": "Try other words.",
+  "@searchEmptyDescription": {
+    "description": "Description when no event matches the query."
+  },
+  "searchEmptyFilteredDescription": "Try other words or reset the filters.",
+  "@searchEmptyFilteredDescription": {
+    "description": "Description when no event matches the query and filters are active."
+  },
+  "searchClear": "Clear search",
+  "@searchClear": {
+    "description": "Action that empties the search field (A4)."
   }
 }
