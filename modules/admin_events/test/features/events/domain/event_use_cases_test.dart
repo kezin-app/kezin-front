@@ -128,7 +128,7 @@ void main() {
 
       final result = await ListEventsUseCase(events)(const ListEventsParams());
 
-      expect(result, const Left<Failure, EventPage>(failure));
+      expect(result, const Left<Failure, EventSummaryPage>(failure));
     });
   });
 

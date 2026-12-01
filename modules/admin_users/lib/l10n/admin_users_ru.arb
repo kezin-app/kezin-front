@@ -287,5 +287,62 @@
   "dsrExecuteDeletionTitle": "Выполнить удаление?",
   "dsrExecuteDeletionDescription": "Вход блокируется сразу, удаление завершается в течение 15 рабочих дней. Данные по открытой жалобе или юридическому удержанию сохраняются с ограниченным доступом. Это нельзя отменить.",
   "dsrExportStarted": "Выгрузка запущена",
-  "dsrDeletionStarted": "Удаление запущено: вход заблокирован"
+  "dsrDeletionStarted": "Удаление запущено: вход заблокирован",
+  "failLegalHoldNotFound": "Юридическое удержание не найдено.",
+  "failLegalHoldAlreadyReleased": "Это юридическое удержание уже снято.",
+  "profileHoldPlace": "Установить юридическое удержание",
+  "profileHoldRelease": "Снять",
+  "profileHoldReleaseSemantics": "Снять юридическое удержание: {reason}",
+  "@profileHoldReleaseSemantics": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "profileHoldPlaceTitle": "Установить юридическое удержание",
+  "profileHoldPlaceDescription": "Данные не удаляются, пока открыта жалоба или запрос органа. Выполняемое удаление отображается как частично удержанное.",
+  "profileHoldPlaceSubmit": "Установить",
+  "profileHoldPlaced": "Юридическое удержание установлено",
+  "profileHoldReleaseTitle": "Снять юридическое удержание",
+  "profileHoldReleaseDescription": "Удержание «{reason}» завершается. Частично удержанное удаление продолжит стирание этой области при следующем запуске.",
+  "@profileHoldReleaseDescription": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "profileHoldReleaseSubmit": "Снять удержание",
+  "profileHoldReleasedSnack": "Юридическое удержание снято",
+  "usersLinkDeletions": "Удаления",
+  "deletionTitle": "Удаления аккаунтов",
+  "deletionSubtitle": "Каждое удаление относительно срока в 15 рабочих дней",
+  "deletionEmptyTitle": "Удалений нет",
+  "deletionEmptyDescription": "Задач на удаление нет.",
+  "deletionColumnUser": "Аккаунт",
+  "deletionColumnStarted": "Кем запущено",
+  "deletionColumnStatus": "Статус",
+  "deletionColumnDue": "Срок",
+  "deletionColumnHeld": "Удержанные области",
+  "deletionUserRef": "…{id}",
+  "@deletionUserRef": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "deletionDueSoon": "Скоро срок",
+  "deletionNothingHeld": "Ничего не удержано",
+  "deletionStatusRequested": "Запрошено",
+  "deletionStatusSignInBlocked": "Вход заблокирован",
+  "deletionStatusCompleted": "Завершено",
+  "deletionStatusPartiallyHeld": "Частично удержано",
+  "deletionSourceUser": "Пользователь",
+  "deletionSourceStaff": "Сотрудник",
+  "deletionReasonUserRequest": "Запрос пользователя",
+  "deletionReasonConsentWithdrawn": "Согласие отозвано",
+  "deletionReasonDataSubjectRequest": "Запрос субъекта данных",
+  "deletionReasonUnderAge": "Несовершеннолетний"
 }

@@ -1,6 +1,7 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_users/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_users/src/common/data/fakes/fake_user_seed.dart';
+import 'package:admin_users/src/common/data/fakes/fake_users_store.dart';
 import 'package:admin_users/src/features/user_profile/data/datasources/user_profile_remote_data_source.dart';
 import 'package:admin_users/src/features/user_profile/domain/entities/user_profile_tab.dart';
 import 'package:admin_users/src/features/user_profile/domain/entities/user_tab_page.dart';
@@ -21,11 +22,14 @@ import 'package:shared/admin_navigation.dart';
 /// events, two pages), user 2 has none, the others a few.
 @Singleton(as: UserProfileRemoteDataSource)
 class FakeUserProfileRemoteDataSource implements UserProfileRemoteDataSource {
-  FakeUserProfileRemoteDataSource(AdminStaffSessionContract session)
-    : this.withClock(
+  FakeUserProfileRemoteDataSource(
+    AdminStaffSessionContract session,
+    FakeUsersStore store,
+  ) : this.withClock(
         session,
         DateTime.now,
         delay: const Duration(milliseconds: 300),
+        store: store,
       );
 
   @visibleForTesting
@@ -33,7 +37,10 @@ class FakeUserProfileRemoteDataSource implements UserProfileRemoteDataSource {
     this._session,
     this._now, {
     this.delay = Duration.zero,
-  });
+    FakeUsersStore? store,
+  }) : _store = store ?? FakeUsersStore.withClock(_now);
+
+  final FakeUsersStore _store;
 
   final AdminStaffSessionContract _session;
   final DateTime Function() _now;
@@ -62,24 +69,15 @@ class FakeUserProfileRemoteDataSource implements UserProfileRemoteDataSource {
     final now = _now().toUtc();
     final user = FakeUserSeed.seed(now)[number - 1];
     final phone = user.phone;
-    final holds = number == 7
-        ? [
-            AdminLegalHoldResponse(
-              holdId: 'hold-1',
-              userId: userId,
-              reason: 'Authority request',
-              caseId: null,
-              placedBy: const AdminStaffRef(
-                userId: 'staff-1',
-                displayName: 'Admin A.',
-                role: AdminUserRole.admin,
-              ),
-              placedAt: now.subtract(const Duration(days: 9)),
-              releasedAt: null,
-              releasedBy: null,
-            ),
-          ]
-        : <AdminLegalHoldResponse>[];
+    final holds = _store.holdsOf(userId);
+    final badge = _store.badgeOf(userId);
+    final setBy = switch (badge.commercialSetBy) {
+      AdminUserCommercialBadgeResponseCommercialSetBy.user =>
+        AdminUserProfileBasicViewCommercialSetBy.user,
+      AdminUserCommercialBadgeResponseCommercialSetBy.moderator =>
+        AdminUserProfileBasicViewCommercialSetBy.moderator,
+      null => null,
+    };
     final stats = AdminUserStats(
       eventsCreated: number % 4,
       eventsHeld: number % 3,
@@ -136,8 +134,8 @@ class FakeUserProfileRemoteDataSource implements UserProfileRemoteDataSource {
         statusCaseId: null,
         city: null,
         interfaceLanguage: AdminUserProfileBasicViewInterfaceLanguage.system,
-        isCommercial: number == 3,
-        commercialSetBy: null,
+        isCommercial: badge.isCommercial,
+        commercialSetBy: setBy,
         signInMethods: signIn,
         phoneVerified: phone != null,
         deletionDueOn: user.status == AccountStatus.deletionRequested
@@ -161,8 +159,8 @@ class FakeUserProfileRemoteDataSource implements UserProfileRemoteDataSource {
         statusCaseId: null,
         city: null,
         interfaceLanguage: AdminUserProfileBasicViewInterfaceLanguage.system,
-        isCommercial: number == 3,
-        commercialSetBy: null,
+        isCommercial: badge.isCommercial,
+        commercialSetBy: setBy,
         signInMethods: signIn,
         phoneVerified: phone != null,
         deletionDueOn: null,
@@ -185,8 +183,8 @@ class FakeUserProfileRemoteDataSource implements UserProfileRemoteDataSource {
         statusCaseId: null,
         city: null,
         interfaceLanguage: AdminUserProfileBasicViewInterfaceLanguage.system,
-        isCommercial: number == 3,
-        commercialSetBy: null,
+        isCommercial: badge.isCommercial,
+        commercialSetBy: setBy,
         signInMethods: signIn,
         phoneVerified: phone != null,
         deletionDueOn: null,

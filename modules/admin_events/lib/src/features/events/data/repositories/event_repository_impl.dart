@@ -15,7 +15,7 @@ class EventRepositoryImpl implements EventRepository {
   final EventRemoteDataSource _remoteDataSource;
 
   @override
-  FutureEither<EventPage> list({
+  FutureEither<EventSummaryPage> list({
     required int page,
     required EventFilter filter,
   }) async {

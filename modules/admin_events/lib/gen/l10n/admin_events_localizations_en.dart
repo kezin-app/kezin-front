@@ -529,4 +529,106 @@ class AdminEventsLocalizationsEn extends AdminEventsLocalizations {
 
   @override
   String get attendanceCorrectionFromCase => 'From a dispute case';
+
+  @override
+  String get attendanceColumnActions => 'Actions';
+
+  @override
+  String get attendanceAdd => 'Add record';
+
+  @override
+  String get attendanceRemove => 'Remove record';
+
+  @override
+  String attendanceAddSemantics(String name) {
+    return 'Add an attendance record for $name';
+  }
+
+  @override
+  String attendanceRemoveSemantics(String name) {
+    return 'Remove the attendance record of $name';
+  }
+
+  @override
+  String get attendanceCancel => 'Cancel';
+
+  @override
+  String attendanceAddTitle(String name) {
+    return 'Add a record for $name';
+  }
+
+  @override
+  String attendanceRemoveTitle(String name) {
+    return 'Remove the record of $name';
+  }
+
+  @override
+  String get attendanceAddDescription =>
+      'The record is added with the method moderator. Reliability, the attendance rate and the metrics are recalculated by the server. The correction is logged and cannot be edited or deleted.';
+
+  @override
+  String get attendanceRemoveDescription =>
+      'The record is removed. Reliability, the attendance rate and the metrics are recalculated by the server. The correction is logged and cannot be edited or deleted.';
+
+  @override
+  String get attendanceReasonLabel => 'Reason';
+
+  @override
+  String get attendanceReasonHelper =>
+      'Say why the record changes, 5 to 500 characters.';
+
+  @override
+  String get attendanceCorrectionReasonError =>
+      'Write a reason of 5 to 500 characters.';
+
+  @override
+  String get attendanceLinkedToCase =>
+      'The correction is linked to the dispute case.';
+
+  @override
+  String get attendanceCorrectionErrorTitle => 'The record was not changed';
+
+  @override
+  String get attendanceCorrectionError =>
+      'The correction could not be saved. Try again in a moment.';
+
+  @override
+  String get attendanceErrorNotParticipant =>
+      'This person was not a participant of the event, so they cannot get a record.';
+
+  @override
+  String get attendanceErrorAuthorLocked =>
+      'The Organizer\'s automatic record cannot be changed.';
+
+  @override
+  String get attendanceErrorAlreadyExists =>
+      'This person already has a record. The tab is reloaded.';
+
+  @override
+  String get attendanceErrorRecordNotFound =>
+      'This person has no record to remove. The tab is reloaded.';
+
+  @override
+  String get attendanceErrorWindowOpen =>
+      'The Organizer can still correct the records in the app. The tab is reloaded.';
+
+  @override
+  String get attendanceErrorCaseLinkInvalid =>
+      'The dispute case does not match this event.';
+
+  @override
+  String get attendanceAddedSnackbar => 'Record added.';
+
+  @override
+  String get attendanceRemovedSnackbar => 'Record removed.';
+
+  @override
+  String get attendanceFromCaseTitle => 'Opened from a dispute case';
+
+  @override
+  String get attendanceFromCaseMessage =>
+      'Corrections are linked to the case. Return to it to reply to the reporter within its deadline.';
+
+  @override
+  String get attendanceReturnToCase => 'Return to the case';
 }

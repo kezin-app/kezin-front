@@ -773,4 +773,121 @@ class AdminUsersLocalizationsEn extends AdminUsersLocalizations {
 
   @override
   String get dsrDeletionStarted => 'Deletion started: sign-in is blocked';
+
+  @override
+  String get failLegalHoldNotFound => 'This legal hold was not found.';
+
+  @override
+  String get failLegalHoldAlreadyReleased =>
+      'This legal hold was already released.';
+
+  @override
+  String get profileHoldPlace => 'Place legal hold';
+
+  @override
+  String get profileHoldRelease => 'Release';
+
+  @override
+  String profileHoldReleaseSemantics(String reason) {
+    return 'Release the legal hold: $reason';
+  }
+
+  @override
+  String get profileHoldPlaceTitle => 'Place a legal hold';
+
+  @override
+  String get profileHoldPlaceDescription =>
+      'The data stays out of erasure while a complaint or an authority matter is open. A running deletion shows as partially held.';
+
+  @override
+  String get profileHoldPlaceSubmit => 'Place hold';
+
+  @override
+  String get profileHoldPlaced => 'The legal hold was placed';
+
+  @override
+  String get profileHoldReleaseTitle => 'Release the legal hold';
+
+  @override
+  String profileHoldReleaseDescription(String reason) {
+    return 'The hold \"$reason\" ends. A deletion that was partially held resumes erasure of this scope on its next run.';
+  }
+
+  @override
+  String get profileHoldReleaseSubmit => 'Release hold';
+
+  @override
+  String get profileHoldReleasedSnack => 'The legal hold was released';
+
+  @override
+  String get usersLinkDeletions => 'Deletions';
+
+  @override
+  String get deletionTitle => 'Deletions';
+
+  @override
+  String get deletionSubtitle =>
+      'Every deletion job against its 15-working-day deadline';
+
+  @override
+  String get deletionEmptyTitle => 'No deletions';
+
+  @override
+  String get deletionEmptyDescription => 'No deletion job exists.';
+
+  @override
+  String get deletionColumnUser => 'Account';
+
+  @override
+  String get deletionColumnStarted => 'Started by';
+
+  @override
+  String get deletionColumnStatus => 'Status';
+
+  @override
+  String get deletionColumnDue => 'Due';
+
+  @override
+  String get deletionColumnHeld => 'Held scopes';
+
+  @override
+  String deletionUserRef(String id) {
+    return '…$id';
+  }
+
+  @override
+  String get deletionDueSoon => 'Due soon';
+
+  @override
+  String get deletionNothingHeld => 'Nothing held';
+
+  @override
+  String get deletionStatusRequested => 'Requested';
+
+  @override
+  String get deletionStatusSignInBlocked => 'Sign-in blocked';
+
+  @override
+  String get deletionStatusCompleted => 'Completed';
+
+  @override
+  String get deletionStatusPartiallyHeld => 'Partially held';
+
+  @override
+  String get deletionSourceUser => 'User';
+
+  @override
+  String get deletionSourceStaff => 'Staff';
+
+  @override
+  String get deletionReasonUserRequest => 'User request';
+
+  @override
+  String get deletionReasonConsentWithdrawn => 'Consent withdrawn';
+
+  @override
+  String get deletionReasonDataSubjectRequest => 'Data-subject request';
+
+  @override
+  String get deletionReasonUnderAge => 'Under age';
 }
