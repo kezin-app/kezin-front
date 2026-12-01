@@ -107,5 +107,128 @@
   "accessKindUnknown": "Другой доступ",
   "complianceHomeEmptyTitle": "Пока нечего открывать",
   "complianceHomeEmptyDescription": "Здесь появятся страницы этого раздела, доступные вашей роли.",
-  "actionLogSessionEmergency": "Аварийная"
+  "actionLogSessionEmergency": "Аварийная",
+  "complianceEntryIncidents": "Инциденты безопасности",
+  "complianceEntryIncidentsDescription": "Зарегистрируйте инцидент и следите за временем на уведомление уполномоченного органа.",
+  "incidentsTitle": "Инциденты безопасности",
+  "incidentsDescription": "Инциденты с персональными данными и срок уведомления уполномоченного органа: один рабочий день с момента обнаружения.",
+  "incidentsTableLabel": "Инциденты безопасности",
+  "incidentsEmptyTitle": "Инцидентов нет",
+  "incidentsEmptyDescription": "Ни один инцидент ещё не зарегистрирован.",
+  "incidentsEmptyFilteredTitle": "Нет инцидентов с таким статусом",
+  "incidentsEmptyFilteredDescription": "Выберите другой статус.",
+  "incidentsRegister": "Зарегистрировать инцидент",
+  "incidentsFilterAll": "Все",
+  "incidentsColumnNumber": "Номер",
+  "incidentsColumnTitle": "Название",
+  "incidentsColumnStatus": "Статус",
+  "incidentsColumnDiscovered": "Обнаружен",
+  "incidentsColumnDeadline": "Срок для органа",
+  "incidentsColumnActions": "Действия",
+  "incidentsOpen": "Открыть",
+  "incidentsOpenSemantics": "Открыть инцидент {number}",
+  "@incidentsOpenSemantics": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentsOverdue": "Просрочен",
+  "incidentsImmutableTitle": "Записи инцидентов нельзя изменить",
+  "incidentsImmutableMessage": "Каждое изменение — новая запись в журнале шагов. Инцидент нельзя ни редактировать, ни удалить.",
+  "incidentStatusOpen": "Открыт",
+  "incidentStatusContained": "Локализован",
+  "incidentStatusAuthorityNotified": "Орган уведомлён",
+  "incidentStatusUsersNotified": "Пользователи уведомлены",
+  "incidentStatusRemediated": "Устранён",
+  "incidentStatusClosed": "Закрыт",
+  "incidentClassificationUndetermined": "Ещё не оценён",
+  "incidentClassificationPersonalDataBreach": "Нарушение защиты персональных данных",
+  "incidentClassificationNotBreach": "Не нарушение защиты персональных данных",
+  "incidentRegisteredMessage": "Инцидент {number} зарегистрирован. Срок для органа: {deadline}.",
+  "@incidentRegisteredMessage": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "deadline": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentErrorFutureDiscovery": "Время обнаружения не может быть в будущем.",
+  "incidentErrorNotFound": "Этого инцидента больше нет.",
+  "incidentErrorValidation": "Проверьте форму: часть значений не заполнена или слишком длинная.",
+  "incidentErrorTitle": "Не удалось зарегистрировать",
+  "incidentRegisterTitle": "Регистрация инцидента",
+  "incidentRegisterDescription": "Запишите то, что известно сейчас. Время на уведомление уполномоченного органа считается с момента обнаружения.",
+  "incidentRegisterSubmit": "Зарегистрировать",
+  "incidentRegisterCancel": "Отмена",
+  "incidentRegisterConfirm": "Подтвердить",
+  "incidentFieldTitle": "Название",
+  "incidentFieldTitleHelper": "Короткое название, от 3 до 200 символов.",
+  "incidentFieldDescription": "Описание",
+  "incidentFieldDescriptionHelper": "Что произошло, от 10 до 4000 символов.",
+  "incidentFieldDiscoveredDate": "Дата обнаружения",
+  "incidentFieldDiscoveredTime": "Время обнаружения",
+  "incidentFieldResponsible": "Ответственное лицо",
+  "incidentFieldSystems": "Системы",
+  "incidentFieldSystemsHelper": "Затронутые системы через запятую.",
+  "incidentFieldCategories": "Категории данных",
+  "incidentFieldCategoriesHelper": "Например, e-mail, номер телефона. Через запятую.",
+  "incidentFieldSubjects": "Примерное число людей",
+  "incidentFieldSubjectsHelper": "Оставьте пустым, если пока неизвестно.",
+  "incidentFieldConsequences": "Возможные последствия",
+  "incidentFieldErrorTitle": "Введите от 3 до 200 символов.",
+  "incidentFieldErrorDescription": "Введите от 10 до 4000 символов.",
+  "incidentFieldErrorResponsible": "Введите от 2 до 200 символов.",
+  "incidentFieldErrorSystems": "Укажите хотя бы одну систему, до 100 символов каждая.",
+  "incidentFieldErrorCategories": "Каждая категория — до 100 символов.",
+  "incidentFieldErrorSubjects": "Введите целое число, 0 или больше.",
+  "incidentFieldErrorConsequences": "Введите не более 4000 символов.",
+  "incidentFieldErrorDiscovered": "Время обнаружения не может быть в будущем.",
+  "incidentScreenTitle": "Инцидент {number}",
+  "@incidentScreenTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentFactStatus": "Статус",
+  "incidentFactClassification": "Оценка",
+  "incidentFactDiscovered": "Обнаружен",
+  "incidentFactRegistered": "Зарегистрирован",
+  "incidentFactRegisteredBy": "Зарегистрировал",
+  "incidentFactResponsible": "Ответственное лицо",
+  "incidentFactSystems": "Системы",
+  "incidentFactCategories": "Категории данных",
+  "incidentFactSubjects": "Примерное число людей",
+  "incidentFactConsequences": "Возможные последствия",
+  "incidentFactDescription": "Описание",
+  "incidentFactAuthorityDeadline": "Срок для органа",
+  "incidentFactAuthorityNotified": "Орган уведомлён",
+  "incidentFactUsersNotified": "Пользователи уведомлены",
+  "incidentFactAlert": "Оповещение о 75 % времени",
+  "incidentFactNotYet": "Ещё нет",
+  "incidentDeadlineOverdueTitle": "Срок уведомления органа истёк",
+  "incidentDeadlineOverdueMessage": "Уведомите уполномоченный орган сейчас и запишите шаг. Срок был {deadline}.",
+  "@incidentDeadlineOverdueMessage": {
+    "placeholders": {
+      "deadline": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentDeadlineAlertTitle": "Прошло более 75 % времени",
+  "incidentDeadlineAlertMessage": "Уполномоченный орган ещё не уведомлён. Срок: {deadline}.",
+  "@incidentDeadlineAlertMessage": {
+    "placeholders": {
+      "deadline": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentLoading": "Загрузка инцидента"
 }

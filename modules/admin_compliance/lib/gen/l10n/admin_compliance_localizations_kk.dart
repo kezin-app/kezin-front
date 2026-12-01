@@ -365,4 +365,290 @@ class AdminComplianceLocalizationsKk extends AdminComplianceLocalizations {
 
   @override
   String get actionLogSessionEmergency => 'Апаттық';
+
+  @override
+  String get complianceEntryIncidents => 'Қауіпсіздік инциденттері';
+
+  @override
+  String get complianceEntryIncidentsDescription =>
+      'Инцидентті тіркеп, уәкілетті органды хабардар ету уақытын қадағалаңыз.';
+
+  @override
+  String get incidentsTitle => 'Қауіпсіздік инциденттері';
+
+  @override
+  String get incidentsDescription =>
+      'Дербес деректер инциденттері және уәкілетті органды хабардар ету мерзімі: анықталған сәттен бастап бір жұмыс күні.';
+
+  @override
+  String get incidentsTableLabel => 'Қауіпсіздік инциденттері';
+
+  @override
+  String get incidentsEmptyTitle => 'Инциденттер жоқ';
+
+  @override
+  String get incidentsEmptyDescription =>
+      'Әзірге ешқандай инцидент тіркелмеген.';
+
+  @override
+  String get incidentsEmptyFilteredTitle => 'Бұл мәртебедегі инциденттер жоқ';
+
+  @override
+  String get incidentsEmptyFilteredDescription => 'Басқа мәртебені таңдаңыз.';
+
+  @override
+  String get incidentsRegister => 'Инцидентті тіркеу';
+
+  @override
+  String get incidentsFilterAll => 'Барлығы';
+
+  @override
+  String get incidentsColumnNumber => 'Нөмірі';
+
+  @override
+  String get incidentsColumnTitle => 'Атауы';
+
+  @override
+  String get incidentsColumnStatus => 'Мәртебесі';
+
+  @override
+  String get incidentsColumnDiscovered => 'Анықталған';
+
+  @override
+  String get incidentsColumnDeadline => 'Орган үшін мерзім';
+
+  @override
+  String get incidentsColumnActions => 'Әрекеттер';
+
+  @override
+  String get incidentsOpen => 'Ашу';
+
+  @override
+  String incidentsOpenSemantics(String number) {
+    return '$number инцидентін ашу';
+  }
+
+  @override
+  String get incidentsOverdue => 'Мерзімі өтті';
+
+  @override
+  String get incidentsImmutableTitle =>
+      'Инцидент жазбаларын өзгертуге болмайды';
+
+  @override
+  String get incidentsImmutableMessage =>
+      'Әрбір өзгеріс — қадамдар журналындағы жаңа жазба. Инцидентті өңдеуге де, жоюға да болмайды.';
+
+  @override
+  String get incidentStatusOpen => 'Ашық';
+
+  @override
+  String get incidentStatusContained => 'Оқшауланған';
+
+  @override
+  String get incidentStatusAuthorityNotified => 'Орган хабардар етілді';
+
+  @override
+  String get incidentStatusUsersNotified => 'Пайдаланушылар хабардар етілді';
+
+  @override
+  String get incidentStatusRemediated => 'Жойылды';
+
+  @override
+  String get incidentStatusClosed => 'Жабылған';
+
+  @override
+  String get incidentClassificationUndetermined => 'Әлі бағаланбаған';
+
+  @override
+  String get incidentClassificationPersonalDataBreach =>
+      'Дербес деректерді қорғаудың бұзылуы';
+
+  @override
+  String get incidentClassificationNotBreach =>
+      'Дербес деректерді қорғаудың бұзылуы емес';
+
+  @override
+  String incidentRegisteredMessage(String number, String deadline) {
+    return '$number инциденті тіркелді. Орган үшін мерзім: $deadline.';
+  }
+
+  @override
+  String get incidentErrorFutureDiscovery =>
+      'Анықталған уақыт болашақта болмауы керек.';
+
+  @override
+  String get incidentErrorNotFound => 'Бұл инцидент енді жоқ.';
+
+  @override
+  String get incidentErrorValidation =>
+      'Форманы тексеріңіз: кейбір мәндер толтырылмаған немесе тым ұзын.';
+
+  @override
+  String get incidentErrorTitle => 'Тіркеу мүмкін болмады';
+
+  @override
+  String get incidentRegisterTitle => 'Инцидентті тіркеу';
+
+  @override
+  String get incidentRegisterDescription =>
+      'Қазір белгілі нәрсені жазыңыз. Уәкілетті органды хабардар ету уақыты анықталған сәттен бастап есептеледі.';
+
+  @override
+  String get incidentRegisterSubmit => 'Тіркеу';
+
+  @override
+  String get incidentRegisterCancel => 'Бас тарту';
+
+  @override
+  String get incidentRegisterConfirm => 'Растау';
+
+  @override
+  String get incidentFieldTitle => 'Атауы';
+
+  @override
+  String get incidentFieldTitleHelper => 'Қысқа атау, 3-тен 200 таңбаға дейін.';
+
+  @override
+  String get incidentFieldDescription => 'Сипаттама';
+
+  @override
+  String get incidentFieldDescriptionHelper =>
+      'Не болды, 10-нан 4000 таңбаға дейін.';
+
+  @override
+  String get incidentFieldDiscoveredDate => 'Анықталған күні';
+
+  @override
+  String get incidentFieldDiscoveredTime => 'Анықталған уақыты';
+
+  @override
+  String get incidentFieldResponsible => 'Жауапты тұлға';
+
+  @override
+  String get incidentFieldSystems => 'Жүйелер';
+
+  @override
+  String get incidentFieldSystemsHelper =>
+      'Әсер еткен жүйелер, үтірмен бөлінген.';
+
+  @override
+  String get incidentFieldCategories => 'Деректер санаттары';
+
+  @override
+  String get incidentFieldCategoriesHelper =>
+      'Мысалы, e-mail, телефон нөмірі. Үтірмен бөлінген.';
+
+  @override
+  String get incidentFieldSubjects => 'Адамдардың шамамен саны';
+
+  @override
+  String get incidentFieldSubjectsHelper =>
+      'Әзірге белгісіз болса, бос қалдырыңыз.';
+
+  @override
+  String get incidentFieldConsequences => 'Ықтимал салдары';
+
+  @override
+  String get incidentFieldErrorTitle => '3-тен 200 таңбаға дейін енгізіңіз.';
+
+  @override
+  String get incidentFieldErrorDescription =>
+      '10-нан 4000 таңбаға дейін енгізіңіз.';
+
+  @override
+  String get incidentFieldErrorResponsible =>
+      '2-ден 200 таңбаға дейін енгізіңіз.';
+
+  @override
+  String get incidentFieldErrorSystems =>
+      'Кемінде бір жүйені көрсетіңіз, әрқайсысы 100 таңбаға дейін.';
+
+  @override
+  String get incidentFieldErrorCategories => 'Әр санат 100 таңбаға дейін.';
+
+  @override
+  String get incidentFieldErrorSubjects =>
+      'Бүтін сан енгізіңіз, 0 немесе одан көп.';
+
+  @override
+  String get incidentFieldErrorConsequences =>
+      '4000 таңбадан аспайтын мәтін енгізіңіз.';
+
+  @override
+  String get incidentFieldErrorDiscovered =>
+      'Анықталған уақыт болашақта болмауы керек.';
+
+  @override
+  String incidentScreenTitle(String number) {
+    return '$number инциденті';
+  }
+
+  @override
+  String get incidentFactStatus => 'Мәртебесі';
+
+  @override
+  String get incidentFactClassification => 'Баға';
+
+  @override
+  String get incidentFactDiscovered => 'Анықталған';
+
+  @override
+  String get incidentFactRegistered => 'Тіркелген';
+
+  @override
+  String get incidentFactRegisteredBy => 'Тіркеген';
+
+  @override
+  String get incidentFactResponsible => 'Жауапты тұлға';
+
+  @override
+  String get incidentFactSystems => 'Жүйелер';
+
+  @override
+  String get incidentFactCategories => 'Деректер санаттары';
+
+  @override
+  String get incidentFactSubjects => 'Адамдардың шамамен саны';
+
+  @override
+  String get incidentFactConsequences => 'Ықтимал салдары';
+
+  @override
+  String get incidentFactDescription => 'Сипаттама';
+
+  @override
+  String get incidentFactAuthorityDeadline => 'Орган үшін мерзім';
+
+  @override
+  String get incidentFactAuthorityNotified => 'Орган хабардар етілді';
+
+  @override
+  String get incidentFactUsersNotified => 'Пайдаланушылар хабардар етілді';
+
+  @override
+  String get incidentFactAlert => '75 % уақыт туралы ескерту';
+
+  @override
+  String get incidentFactNotYet => 'Әлі жоқ';
+
+  @override
+  String get incidentDeadlineOverdueTitle =>
+      'Органды хабардар ету мерзімі өтті';
+
+  @override
+  String incidentDeadlineOverdueMessage(String deadline) {
+    return 'Уәкілетті органды қазір хабардар етіп, қадамды жазыңыз. Мерзім: $deadline.';
+  }
+
+  @override
+  String get incidentDeadlineAlertTitle => 'Уақыттың 75 %-нан астамы өтті';
+
+  @override
+  String incidentDeadlineAlertMessage(String deadline) {
+    return 'Уәкілетті орган әлі хабардар етілмеген. Мерзім: $deadline.';
+  }
+
+  @override
+  String get incidentLoading => 'Инцидент жүктелуде';
 }

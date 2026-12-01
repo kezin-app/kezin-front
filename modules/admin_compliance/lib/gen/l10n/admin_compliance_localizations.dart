@@ -751,6 +751,516 @@ abstract class AdminComplianceLocalizations {
   /// In en, this message translates to:
   /// **'Emergency'**
   String get actionLogSessionEmergency;
+
+  /// No description provided for @complianceEntryIncidents.
+  ///
+  /// In en, this message translates to:
+  /// **'Security incidents'**
+  String get complianceEntryIncidents;
+
+  /// No description provided for @complianceEntryIncidentsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Register an incident and follow the countdown to notify the authorized body.'**
+  String get complianceEntryIncidentsDescription;
+
+  /// No description provided for @incidentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Security incidents'**
+  String get incidentsTitle;
+
+  /// No description provided for @incidentsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal-data incidents with the deadline to notify the authorized body: one working day after discovery.'**
+  String get incidentsDescription;
+
+  /// No description provided for @incidentsTableLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Security incidents'**
+  String get incidentsTableLabel;
+
+  /// No description provided for @incidentsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No incidents'**
+  String get incidentsEmptyTitle;
+
+  /// No description provided for @incidentsEmptyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'No incident has been registered yet.'**
+  String get incidentsEmptyDescription;
+
+  /// No description provided for @incidentsEmptyFilteredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No incident with this status'**
+  String get incidentsEmptyFilteredTitle;
+
+  /// No description provided for @incidentsEmptyFilteredDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another status.'**
+  String get incidentsEmptyFilteredDescription;
+
+  /// No description provided for @incidentsRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'Register incident'**
+  String get incidentsRegister;
+
+  /// No description provided for @incidentsFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get incidentsFilterAll;
+
+  /// No description provided for @incidentsColumnNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Number'**
+  String get incidentsColumnNumber;
+
+  /// No description provided for @incidentsColumnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get incidentsColumnTitle;
+
+  /// No description provided for @incidentsColumnStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get incidentsColumnStatus;
+
+  /// No description provided for @incidentsColumnDiscovered.
+  ///
+  /// In en, this message translates to:
+  /// **'Discovered'**
+  String get incidentsColumnDiscovered;
+
+  /// No description provided for @incidentsColumnDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Authority deadline'**
+  String get incidentsColumnDeadline;
+
+  /// No description provided for @incidentsColumnActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get incidentsColumnActions;
+
+  /// No description provided for @incidentsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get incidentsOpen;
+
+  /// No description provided for @incidentsOpenSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Open incident {number}'**
+  String incidentsOpenSemantics(String number);
+
+  /// No description provided for @incidentsOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get incidentsOverdue;
+
+  /// No description provided for @incidentsImmutableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Incident entries cannot be changed'**
+  String get incidentsImmutableTitle;
+
+  /// No description provided for @incidentsImmutableMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Every change is a new entry in the step log. An incident can be neither edited nor deleted.'**
+  String get incidentsImmutableMessage;
+
+  /// No description provided for @incidentStatusOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get incidentStatusOpen;
+
+  /// No description provided for @incidentStatusContained.
+  ///
+  /// In en, this message translates to:
+  /// **'Contained'**
+  String get incidentStatusContained;
+
+  /// No description provided for @incidentStatusAuthorityNotified.
+  ///
+  /// In en, this message translates to:
+  /// **'Authority notified'**
+  String get incidentStatusAuthorityNotified;
+
+  /// No description provided for @incidentStatusUsersNotified.
+  ///
+  /// In en, this message translates to:
+  /// **'Users notified'**
+  String get incidentStatusUsersNotified;
+
+  /// No description provided for @incidentStatusRemediated.
+  ///
+  /// In en, this message translates to:
+  /// **'Remediated'**
+  String get incidentStatusRemediated;
+
+  /// No description provided for @incidentStatusClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get incidentStatusClosed;
+
+  /// No description provided for @incidentClassificationUndetermined.
+  ///
+  /// In en, this message translates to:
+  /// **'Not assessed yet'**
+  String get incidentClassificationUndetermined;
+
+  /// No description provided for @incidentClassificationPersonalDataBreach.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal-data breach'**
+  String get incidentClassificationPersonalDataBreach;
+
+  /// No description provided for @incidentClassificationNotBreach.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a personal-data breach'**
+  String get incidentClassificationNotBreach;
+
+  /// No description provided for @incidentRegisteredMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Incident {number} registered. Authority deadline: {deadline}.'**
+  String incidentRegisteredMessage(String number, String deadline);
+
+  /// No description provided for @incidentErrorFutureDiscovery.
+  ///
+  /// In en, this message translates to:
+  /// **'The discovery time cannot be in the future.'**
+  String get incidentErrorFutureDiscovery;
+
+  /// No description provided for @incidentErrorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This incident no longer exists.'**
+  String get incidentErrorNotFound;
+
+  /// No description provided for @incidentErrorValidation.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the form: some values are missing or too long.'**
+  String get incidentErrorValidation;
+
+  /// No description provided for @incidentErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not register'**
+  String get incidentErrorTitle;
+
+  /// No description provided for @incidentRegisterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Register an incident'**
+  String get incidentRegisterTitle;
+
+  /// No description provided for @incidentRegisterDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Record what is known now. The time to notify the authorized body counts from the discovery time.'**
+  String get incidentRegisterDescription;
+
+  /// No description provided for @incidentRegisterSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Register'**
+  String get incidentRegisterSubmit;
+
+  /// No description provided for @incidentRegisterCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get incidentRegisterCancel;
+
+  /// No description provided for @incidentRegisterConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get incidentRegisterConfirm;
+
+  /// No description provided for @incidentFieldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get incidentFieldTitle;
+
+  /// No description provided for @incidentFieldTitleHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'A short name, 3 to 200 characters.'**
+  String get incidentFieldTitleHelper;
+
+  /// No description provided for @incidentFieldDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get incidentFieldDescription;
+
+  /// No description provided for @incidentFieldDescriptionHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened, 10 to 4000 characters.'**
+  String get incidentFieldDescriptionHelper;
+
+  /// No description provided for @incidentFieldDiscoveredDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Discovery date'**
+  String get incidentFieldDiscoveredDate;
+
+  /// No description provided for @incidentFieldDiscoveredTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Discovery time'**
+  String get incidentFieldDiscoveredTime;
+
+  /// No description provided for @incidentFieldResponsible.
+  ///
+  /// In en, this message translates to:
+  /// **'Responsible person'**
+  String get incidentFieldResponsible;
+
+  /// No description provided for @incidentFieldSystems.
+  ///
+  /// In en, this message translates to:
+  /// **'Systems'**
+  String get incidentFieldSystems;
+
+  /// No description provided for @incidentFieldSystemsHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'The affected systems, separated by commas.'**
+  String get incidentFieldSystemsHelper;
+
+  /// No description provided for @incidentFieldCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Data categories'**
+  String get incidentFieldCategories;
+
+  /// No description provided for @incidentFieldCategoriesHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'For example e-mail, phone number. Separated by commas.'**
+  String get incidentFieldCategoriesHelper;
+
+  /// No description provided for @incidentFieldSubjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate number of people'**
+  String get incidentFieldSubjects;
+
+  /// No description provided for @incidentFieldSubjectsHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty when it is not known yet.'**
+  String get incidentFieldSubjectsHelper;
+
+  /// No description provided for @incidentFieldConsequences.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible consequences'**
+  String get incidentFieldConsequences;
+
+  /// No description provided for @incidentFieldErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 3 to 200 characters.'**
+  String get incidentFieldErrorTitle;
+
+  /// No description provided for @incidentFieldErrorDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 10 to 4000 characters.'**
+  String get incidentFieldErrorDescription;
+
+  /// No description provided for @incidentFieldErrorResponsible.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 2 to 200 characters.'**
+  String get incidentFieldErrorResponsible;
+
+  /// No description provided for @incidentFieldErrorSystems.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter at least one system, up to 100 characters each.'**
+  String get incidentFieldErrorSystems;
+
+  /// No description provided for @incidentFieldErrorCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Each category can have up to 100 characters.'**
+  String get incidentFieldErrorCategories;
+
+  /// No description provided for @incidentFieldErrorSubjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number, 0 or more.'**
+  String get incidentFieldErrorSubjects;
+
+  /// No description provided for @incidentFieldErrorConsequences.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter up to 4000 characters.'**
+  String get incidentFieldErrorConsequences;
+
+  /// No description provided for @incidentFieldErrorDiscovered.
+  ///
+  /// In en, this message translates to:
+  /// **'The discovery time cannot be in the future.'**
+  String get incidentFieldErrorDiscovered;
+
+  /// No description provided for @incidentScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Incident {number}'**
+  String incidentScreenTitle(String number);
+
+  /// No description provided for @incidentFactStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get incidentFactStatus;
+
+  /// No description provided for @incidentFactClassification.
+  ///
+  /// In en, this message translates to:
+  /// **'Assessment'**
+  String get incidentFactClassification;
+
+  /// No description provided for @incidentFactDiscovered.
+  ///
+  /// In en, this message translates to:
+  /// **'Discovered'**
+  String get incidentFactDiscovered;
+
+  /// No description provided for @incidentFactRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered'**
+  String get incidentFactRegistered;
+
+  /// No description provided for @incidentFactRegisteredBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered by'**
+  String get incidentFactRegisteredBy;
+
+  /// No description provided for @incidentFactResponsible.
+  ///
+  /// In en, this message translates to:
+  /// **'Responsible person'**
+  String get incidentFactResponsible;
+
+  /// No description provided for @incidentFactSystems.
+  ///
+  /// In en, this message translates to:
+  /// **'Systems'**
+  String get incidentFactSystems;
+
+  /// No description provided for @incidentFactCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Data categories'**
+  String get incidentFactCategories;
+
+  /// No description provided for @incidentFactSubjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate number of people'**
+  String get incidentFactSubjects;
+
+  /// No description provided for @incidentFactConsequences.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible consequences'**
+  String get incidentFactConsequences;
+
+  /// No description provided for @incidentFactDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get incidentFactDescription;
+
+  /// No description provided for @incidentFactAuthorityDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Authority deadline'**
+  String get incidentFactAuthorityDeadline;
+
+  /// No description provided for @incidentFactAuthorityNotified.
+  ///
+  /// In en, this message translates to:
+  /// **'Authority notified'**
+  String get incidentFactAuthorityNotified;
+
+  /// No description provided for @incidentFactUsersNotified.
+  ///
+  /// In en, this message translates to:
+  /// **'Users notified'**
+  String get incidentFactUsersNotified;
+
+  /// No description provided for @incidentFactAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'75 % alert raised'**
+  String get incidentFactAlert;
+
+  /// No description provided for @incidentFactNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get incidentFactNotYet;
+
+  /// No description provided for @incidentDeadlineOverdueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The authority deadline has passed'**
+  String get incidentDeadlineOverdueTitle;
+
+  /// No description provided for @incidentDeadlineOverdueMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell the authorized body now and record the step. The deadline was {deadline}.'**
+  String incidentDeadlineOverdueMessage(String deadline);
+
+  /// No description provided for @incidentDeadlineAlertTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Over 75 % of the time has passed'**
+  String get incidentDeadlineAlertTitle;
+
+  /// No description provided for @incidentDeadlineAlertMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The authorized body has not been notified yet. The deadline is {deadline}.'**
+  String incidentDeadlineAlertMessage(String deadline);
+
+  /// No description provided for @incidentLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the incident'**
+  String get incidentLoading;
 }
 
 class _AdminComplianceLocalizationsDelegate

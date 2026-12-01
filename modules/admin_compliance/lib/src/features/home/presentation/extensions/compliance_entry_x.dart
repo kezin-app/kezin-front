@@ -7,16 +7,19 @@ extension ComplianceEntryX on ComplianceEntry {
   String title(AdminComplianceLocalizations l10n) => switch (this) {
     ComplianceEntry.actionLog => l10n.complianceEntryActionLog,
     ComplianceEntry.accessLog => l10n.complianceEntryAccessLog,
+    ComplianceEntry.incidents => l10n.complianceEntryIncidents,
   };
 
   String description(AdminComplianceLocalizations l10n) => switch (this) {
     ComplianceEntry.actionLog => l10n.complianceEntryActionLogDescription,
     ComplianceEntry.accessLog => l10n.complianceEntryAccessLogDescription,
+    ComplianceEntry.incidents => l10n.complianceEntryIncidentsDescription,
   };
 
   /// The screen the entry opens, on the section's own stack.
   PageRouteInfo get route => switch (this) {
     ComplianceEntry.actionLog => const AdminActionLogRoute(),
     ComplianceEntry.accessLog => const AdminAccessLogRoute(),
+    ComplianceEntry.incidents => const AdminIncidentsRoute(),
   };
 }

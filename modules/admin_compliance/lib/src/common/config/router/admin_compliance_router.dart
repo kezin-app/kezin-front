@@ -1,7 +1,10 @@
 import 'package:admin_compliance/src/features/access_log/presentation/screens/admin_access_log_screen.dart';
 import 'package:admin_compliance/src/features/action_log/presentation/screens/admin_action_log_screen.dart';
 import 'package:admin_compliance/src/features/home/presentation/screens/admin_compliance_home_screen.dart';
+import 'package:admin_compliance/src/features/incidents/presentation/screens/admin_incident_screen.dart';
+import 'package:admin_compliance/src/features/incidents/presentation/screens/admin_incidents_screen.dart';
 import 'package:auto_route/auto_route.dart';
+import 'package:flutter/widgets.dart' show Key;
 import 'package:shared/admin_navigation.dart';
 
 part 'admin_compliance_router.gr.dart';
@@ -40,6 +43,14 @@ final List<AutoRoute> adminComplianceRoutes = [
         page: AdminAccessLogRoute.page,
         path: AdminCompliancePaths.accessLogSegment,
       ),
+      AutoRoute(
+        page: AdminIncidentsRoute.page,
+        path: AdminCompliancePaths.incidentsSegment,
+      ),
+      AutoRoute(
+        page: AdminIncidentRoute.page,
+        path: AdminCompliancePaths.incidentSegment,
+      ),
     ],
   ),
 ];
@@ -51,12 +62,34 @@ abstract final class AdminCompliancePaths {
   static const homeSegment = '';
   static const actionLogSegment = 'action-log';
   static const accessLogSegment = 'access-log';
+  static const incidentsSegment = 'incidents';
+  static const incidentSegment = 'incidents/:incidentId';
 
   static const home = 'compliance';
   static const actionLog = 'compliance/action-log';
   static const accessLog = 'compliance/access-log';
+  static const incidents = 'compliance/incidents';
 
   /// The absolute paths of the logs.
   static const actionLogPath = '/home/$actionLog';
   static const accessLogPath = '/home/$accessLog';
+
+  /// The absolute path of the incident list.
+  static const incidentsPath = '/home/$incidents';
+
+  /// The absolute path of one incident.
+  static String incidentOf(String incidentId) =>
+      '$incidentsPath/${Uri.encodeComponent(incidentId)}';
+}
+
+/// Registers what opens an incident in [registry], so a staff alert opens it
+/// (ADMIN-MODULES.md §4). [open] opens an absolute path of the admin router;
+/// `apps/admin_app` passes its own router's.
+void registerAdminComplianceRoutes(
+  AdminRouteRegistry registry,
+  void Function(String path) open,
+) {
+  registry.register<AdminIncidentRouteContract>(
+    (contract) => open(AdminCompliancePaths.incidentOf(contract.incidentId)),
+  );
 }

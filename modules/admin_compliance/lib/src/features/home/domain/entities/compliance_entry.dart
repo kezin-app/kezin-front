@@ -12,7 +12,10 @@ enum ComplianceEntry {
   }),
 
   /// The access log (Story 207.1).
-  accessLog({AdminStaffRole.superAdmin, AdminStaffRole.admin});
+  accessLog({AdminStaffRole.superAdmin, AdminStaffRole.admin}),
+
+  /// The security incidents (Story 208.1).
+  incidents({AdminStaffRole.superAdmin, AdminStaffRole.admin});
 
   const ComplianceEntry(this.roles);
 
