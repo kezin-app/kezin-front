@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:client_feed/src/common/feed_mode/domain/entities/feed_mode.dart';
+import 'package:client_feed/src/common/feed_mode/domain/repositories/feed_mode_repository.dart';
 import 'package:client_feed/src/features/feed/domain/analytics/load_feed_events.dart';
 import 'package:client_feed/src/features/feed/domain/entities/feed_page.dart';
 import 'package:client_feed/src/features/feed/domain/repositories/feed_repository.dart';
@@ -20,17 +22,24 @@ class LoadFeedParams extends Equatable {
 }
 
 /// Loads a page of the feed (BRQ-03 S1, A3, A7, R7). A guest sends the
-/// city and interests kept on the device; a signed-in user sends neither
+/// city, interests and feed mode kept on the device (no interests when the
+/// feed is non-personalized, BRQ-03 S2); a signed-in user sends none of them
 /// (the server reads the profile). When the first page fails for lack of a
 /// network the last cached first page is returned, marked as cached. A
 /// failure is tracked once, without any value of the feed.
 @lazySingleton
 class LoadFeedUseCase extends UseCase<FeedPage, LoadFeedParams> {
-  LoadFeedUseCase(this._repository, this._tokenStorage, this._guestChoices);
+  LoadFeedUseCase(
+    this._repository,
+    this._tokenStorage,
+    this._guestChoices,
+    this._modes,
+  );
 
   final FeedRepository _repository;
   final TokenStorage _tokenStorage;
   final GuestChoicesStore _guestChoices;
+  final FeedModeRepository _modes;
 
   @override
   FutureEither<FeedPage> call(LoadFeedParams params) async {
@@ -38,15 +47,24 @@ class LoadFeedUseCase extends UseCase<FeedPage, LoadFeedParams> {
       final signedIn = await _tokenStorage.containsRefreshToken();
       final choices = signedIn ? null : await _guestChoices.read();
       final cityId = choices?.cityId;
+      final mode = signedIn ? null : await _modes.readGuestMode();
+      // Interests are not used by the non-personalized feed (BRQ-03 4.7).
+      final interestIds = mode == FeedMode.nonPersonalized
+          ? const <String>[]
+          : choices?.interestIds ?? const <String>[];
       final result = await _repository.loadFeed(
         page: params.page,
         cityId: cityId,
-        rankingInterestIds: choices?.interestIds ?? const [],
+        mode: mode,
+        rankingInterestIds: interestIds,
       );
       final failure = result.fold<Failure?>((failure) => failure, (_) => null);
       if (failure == null) return result;
       if (failure is NoConnectionFailure && params.page == 1) {
-        final cached = await _repository.readCachedFeed(cityId: cityId);
+        final cached = await _repository.readCachedFeed(
+          cityId: cityId,
+          mode: mode,
+        );
         if (cached != null) {
           return Right(
             FeedPage(

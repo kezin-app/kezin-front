@@ -259,5 +259,13 @@
         "type": "String"
       }
     }
+  },
+  "feedModeTitle": "Non-personalized feed",
+  "@feedModeTitle": {
+    "description": "Title of the feed switch that orders events by start time only (BRQ-03 S2)."
+  },
+  "feedModeDescription": "Order events by start time, without your interests.",
+  "@feedModeDescription": {
+    "description": "Description of the non-personalized feed switch."
   }
 }
