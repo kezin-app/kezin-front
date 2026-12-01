@@ -15,6 +15,7 @@ IncidentSummary incidentSummary({
   IncidentClassification classification = IncidentClassification.undetermined,
   bool overdue = false,
   Duration due = const Duration(hours: 5),
+  DateTime? closedAt,
 }) => IncidentSummary(
   incidentId: id,
   number: number,
@@ -24,6 +25,7 @@ IncidentSummary incidentSummary({
   authorityDueAt: fixtureNow.add(due),
   isAuthorityOverdue: overdue,
   title: title,
+  closedAt: closedAt,
 );
 
 /// A checklist with the first [done] steps done.
@@ -63,6 +65,10 @@ Incident incident({
   List<IncidentChecklistItem>? checklist,
   List<IncidentStep> steps = const [],
   List<IncidentUserNotice> userNotices = const [],
+  String? rootCause,
+  String? fix,
+  String? notBreachJustification,
+  IncidentStaff? closedBy,
 }) => Incident(
   summary: summary ?? incidentSummary(),
   description: 'A backup file was reachable without sign-in.',
@@ -79,6 +85,10 @@ Incident incident({
   checklist: checklist ?? const [],
   steps: steps,
   userNotices: userNotices,
+  rootCause: rootCause,
+  fix: fix,
+  notBreachJustification: notBreachJustification,
+  closedBy: closedBy,
 );
 
 RegisterIncidentRequest registerRequest({

@@ -138,4 +138,25 @@ class IncidentRepositoryImpl implements IncidentRepository {
       return Left(error.toAdminApiFailure(source: source));
     }
   }
+
+  @override
+  FutureEither<Incident> close(
+    String incidentId,
+    CloseIncidentRequest request,
+  ) async {
+    final source = '$runtimeType.close';
+    try {
+      final response = await _remoteDataSource.close(
+        incidentId,
+        AdminIncidentCloseRequest(
+          rootCause: request.rootCause,
+          fix: request.fix,
+          notBreachJustification: request.notBreachJustification,
+        ),
+      );
+      return Right(response.toEntity());
+    } on Object catch (error) {
+      return Left(error.toAdminApiFailure(source: source));
+    }
+  }
 }

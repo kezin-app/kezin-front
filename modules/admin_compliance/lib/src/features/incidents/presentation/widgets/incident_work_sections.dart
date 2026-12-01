@@ -4,6 +4,8 @@ import 'package:admin_compliance/src/features/incidents/domain/entities/incident
 import 'package:admin_compliance/src/features/incidents/presentation/blocs/incident/incident_bloc.dart';
 import 'package:admin_compliance/src/features/incidents/presentation/widgets/incident_authority_notice_dialog.dart';
 import 'package:admin_compliance/src/features/incidents/presentation/widgets/incident_checklist_section.dart';
+import 'package:admin_compliance/src/features/incidents/presentation/widgets/incident_close_dialog.dart';
+import 'package:admin_compliance/src/features/incidents/presentation/widgets/incident_closing_section.dart';
 import 'package:admin_compliance/src/features/incidents/presentation/widgets/incident_notices_section.dart';
 import 'package:admin_compliance/src/features/incidents/presentation/widgets/incident_notify_users_dialog.dart';
 import 'package:admin_compliance/src/features/incidents/presentation/widgets/incident_step_dialog.dart';
@@ -39,6 +41,16 @@ class IncidentWorkSections extends StatelessWidget {
     if (updated != null) bloc.add(IncidentReplacedEvent(updated));
   }
 
+  Future<void> _close(BuildContext context) async {
+    final bloc = context.read<IncidentBloc>();
+    final closed = await IncidentCloseDialog.show(
+      context,
+      incident: incident,
+      onAlreadyClosed: () => bloc.add(const IncidentRefreshedEvent()),
+    );
+    if (closed != null) bloc.add(IncidentReplacedEvent(closed));
+  }
+
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -60,6 +72,10 @@ class IncidentWorkSections extends StatelessWidget {
         onAddNote: () => unawaited(_record(context, IncidentStepKind.note)),
       ),
       IncidentNoticesSection(incident: incident),
+      IncidentClosingSection(
+        incident: incident,
+        onClose: () => unawaited(_close(context)),
+      ),
     ],
   );
 }

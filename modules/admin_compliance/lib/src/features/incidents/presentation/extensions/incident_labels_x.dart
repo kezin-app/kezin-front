@@ -75,6 +75,7 @@ extension IncidentFailureX on Failure {
       'INCIDENT_STEP_ORDER_INVALID' => l10n.incidentErrorStepOrder,
       'INCIDENT_CLASSIFICATION_REQUIRED' =>
         l10n.incidentErrorClassificationRequired,
+      'INCIDENT_STEPS_INCOMPLETE' => l10n.incidentErrorStepsIncompleteGeneric,
       'INCIDENT_CLOSED' => l10n.incidentErrorClosed,
       'INCIDENT_NOTICE_TEXT_MISSING' => l10n.incidentErrorNoticeText,
       'VALIDATION_ERROR' => l10n.incidentErrorValidation,
