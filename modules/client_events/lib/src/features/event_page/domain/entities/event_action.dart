@@ -1,0 +1,93 @@
+import 'package:client_events/src/features/event_page/domain/entities/reliability_restriction_notice.dart';
+import 'package:equatable/equatable.dart';
+
+/// What the action area of an event page offers the viewer right now
+/// (BRQ-05 S1-S5, BRQ-01 A1).
+sealed class EventAction extends Equatable {
+  const EventAction();
+
+  @override
+  List<Object?> get props => const [];
+}
+
+/// Nothing: the viewer is the organizer, the event started or ended, the
+/// event is not joinable for them, or the state is not known yet.
+final class EventActionNone extends EventAction {
+  const EventActionNone();
+}
+
+/// "Join": instant for an Open event, a request for an Approval event or a
+/// restricted viewer. A guest taps it too and meets the auth wall.
+final class EventActionJoin extends EventAction {
+  const EventActionJoin({required this.isGuest, this.restriction});
+
+  final bool isGuest;
+
+  /// Set when the viewer's reliability restriction turns the join into a
+  /// request (BRQ-05 A3, R10): the reason is shown with "Appeal".
+  final ReliabilityRestrictionNotice? restriction;
+
+  @override
+  List<Object?> get props => [isGuest, restriction];
+}
+
+/// "Join waitlist" of a full Open event (BRQ-05 S3).
+final class EventActionJoinWaitlist extends EventAction {
+  const EventActionJoinWaitlist({required this.isGuest});
+
+  final bool isGuest;
+
+  @override
+  List<Object?> get props => [isGuest];
+}
+
+/// The viewer's age or gender does not meet the restriction (A2, AC3): shown
+/// with the restriction, no join.
+final class EventActionRestricted extends EventAction {
+  const EventActionRestricted();
+}
+
+/// A pending join request: "Request sent" with "Cancel request" (S2).
+final class EventActionRequested extends EventAction {
+  const EventActionRequested();
+}
+
+/// On the waitlist: the position and "Leave waitlist" (S3).
+final class EventActionWaitlisted extends EventAction {
+  const EventActionWaitlisted({this.position});
+
+  final int? position;
+
+  @override
+  List<Object?> get props => [position];
+}
+
+/// "You are going", with "I'm coming" inside the 24 h window (S4) and
+/// "Leave" before the start (S5).
+final class EventActionGoing extends EventAction {
+  const EventActionGoing({
+    required this.canConfirm,
+    required this.isConfirmed,
+    required this.needsReconfirm,
+    required this.canLeave,
+  });
+
+  /// "I'm coming" can be tapped now.
+  final bool canConfirm;
+
+  /// The viewer's confirmation is current.
+  final bool isConfirmed;
+
+  /// The Organizer changed date, time or place and the confirmation was reset
+  /// (A8).
+  final bool needsReconfirm;
+  final bool canLeave;
+
+  @override
+  List<Object?> get props => [
+    canConfirm,
+    isConfirmed,
+    needsReconfirm,
+    canLeave,
+  ];
+}

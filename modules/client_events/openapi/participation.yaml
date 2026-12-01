@@ -1,0 +1,461 @@
+openapi: 3.1.0
+info:
+  title: Kezin API
+  version: 0.1.0
+  description: 'Slice of the Kezin contract (contracts/modules/participations.yaml) for Epic 104: the caller''s own
+    participation (participations_get_my_participation), join, cancel a join request, join and leave the waitlist,
+    leave, confirm attendance and the members list. Enums (relation, status, join_mode, confirmation status) are
+    plain strings so an unknown value never fails the decoding; unknown keys are accepted. The contract declares no
+    Idempotency-Key on join; the slice adds it as an optional header (the join is idempotent by its nature, the
+    server may ignore it). To update, replace the slice and run `dart run swagger_parser`.'
+servers:
+- url: https://api.kezin.kz
+tags:
+- name: participations
+  description: Operations of the participations module.
+- name: users
+  description: Operations of the users module.
+paths:
+  /v1/events/{event_id}/participation:
+    get:
+      operationId: participations_get_my_participation
+      tags:
+      - participations
+      summary: Get my participation state for an event
+      description: 'Errors: EVENT_NOT_FOUND (404). Trace: BRQ-05 S1, S2, S3, S4, A3, A4, A9, R7, R9, R15.'
+      security:
+      - UserBearer: []
+      parameters:
+      - $ref: '#/components/parameters/EventIdPath'
+      responses:
+        '200':
+          description: The caller's participation state.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParticipationMeResponse'
+  /v1/events/{event_id}/participation/join:
+    post:
+      operationId: participations_join_event
+      tags:
+      - participations
+      summary: Join an event (Open) or send a join request (Approval)
+      description: 'Errors: EVENT_NOT_FOUND (404), ORGANIZER_CANNOT_JOIN (409), EVENT_NOT_JOINABLE (409),
+        EVENT_ALREADY_STARTED (409), PHONE_VERIFICATION_REQUIRED (403), RISK_ACKNOWLEDGMENT_REQUIRED (403),
+        EVENT_RESTRICTION_NOT_MET (403), GENDER_NOT_DECLARED (409), PRIVATE_EVENT_JOIN_RIGHT_REQUIRED (403),
+        EVENT_FULL (409), ALREADY_WAITLISTED (409), PRIVATE_LINK_INVALID (410), ACCOUNT_SUSPENDED (403).
+        Trace: BRQ-05 S1, S2 step 1, A1-A4, A9, R1-R3, R10, R14, R15.'
+      security:
+      - UserBearer: []
+      parameters:
+      - $ref: '#/components/parameters/EventIdPath'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      responses:
+        '200':
+          description: Joined (going) or request created (pending).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParticipationMeResponse'
+  /v1/events/{event_id}/participation/cancel-request:
+    post:
+      operationId: participations_cancel_join_request
+      tags:
+      - participations
+      summary: Cancel my pending join request
+      description: 'Errors: EVENT_NOT_FOUND (404), JOIN_REQUEST_NOT_FOUND (404), JOIN_REQUEST_NOT_PENDING (409).
+        Trace: BRQ-05 S2 step 3, R15, AC15.'
+      security:
+      - UserBearer: []
+      parameters:
+      - $ref: '#/components/parameters/EventIdPath'
+      responses:
+        '200':
+          description: Request cancelled.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParticipationMeResponse'
+  /v1/events/{event_id}/participation/waitlist:
+    post:
+      operationId: participations_join_waitlist
+      tags:
+      - participations
+      summary: Join the Waitlist of a full Open event
+      description: 'Errors: EVENT_NOT_FOUND (404), ORGANIZER_CANNOT_JOIN (409), EVENT_NOT_JOINABLE (409),
+        EVENT_ALREADY_STARTED (409), PHONE_VERIFICATION_REQUIRED (403), RISK_ACKNOWLEDGMENT_REQUIRED (403),
+        EVENT_RESTRICTION_NOT_MET (403), GENDER_NOT_DECLARED (409), PRIVATE_EVENT_JOIN_RIGHT_REQUIRED (403),
+        EVENT_NOT_FULL (409), ALREADY_PARTICIPATING (409), ALREADY_WAITLISTED (409), WAITLIST_REQUIRES_REQUEST (409),
+        PRIVATE_LINK_INVALID (410). Trace: BRQ-05 S3 step 1, R4.'
+      security:
+      - UserBearer: []
+      parameters:
+      - $ref: '#/components/parameters/EventIdPath'
+      responses:
+        '200':
+          description: Waitlisted, with position.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParticipationMeResponse'
+  /v1/events/{event_id}/participation/waitlist/leave:
+    post:
+      operationId: participations_leave_waitlist
+      tags:
+      - participations
+      summary: Leave the Waitlist
+      description: 'Errors: EVENT_NOT_FOUND (404), NOT_WAITLISTED (409).'
+      security:
+      - UserBearer: []
+      parameters:
+      - $ref: '#/components/parameters/EventIdPath'
+      responses:
+        '200':
+          description: Waitlist left.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParticipationMeResponse'
+  /v1/events/{event_id}/participation/leave:
+    post:
+      operationId: participations_leave_event
+      tags:
+      - participations
+      summary: Leave an event
+      description: 'Errors: EVENT_NOT_FOUND (404), NOT_PARTICIPATING (409), EVENT_ALREADY_STARTED (409).
+        Trace: BRQ-05 S5, A8, A11, R9, AC12.'
+      security:
+      - UserBearer: []
+      parameters:
+      - $ref: '#/components/parameters/EventIdPath'
+      responses:
+        '200':
+          description: Left.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParticipationMeResponse'
+  /v1/events/{event_id}/participation/confirm:
+    post:
+      operationId: participations_confirm_attendance
+      tags:
+      - participations
+      summary: Confirm attendance ("I'm coming")
+      description: 'Errors: EVENT_NOT_FOUND (404), NOT_PARTICIPATING (409), CONFIRMATION_WINDOW_NOT_OPEN (409),
+        CONFIRMATION_WINDOW_CLOSED (409). Trace: BRQ-05 S4 steps 1-2, A8, A9, R7, AC9, AC10.'
+      security:
+      - UserBearer: []
+      parameters:
+      - $ref: '#/components/parameters/EventIdPath'
+      responses:
+        '200':
+          description: Confirmed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParticipationMeResponse'
+  /v1/events/{event_id}/participation/members:
+    get:
+      operationId: participations_list_members
+      tags:
+      - participations
+      summary: List participants (members only)
+      description: 'Errors: EVENT_NOT_FOUND (404), PARTICIPANT_LIST_MEMBERS_ONLY (403), INVALID_SORT_KEY (422).
+        Trace: BRQ-05 S6, A11, R11, R12, AC13.'
+      security:
+      - UserBearer: []
+      parameters:
+      - $ref: '#/components/parameters/EventIdPath'
+      - name: page_number
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      responses:
+        '200':
+          description: Members page; the Organizer is always the first item.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ParticipationMemberPageResponse'
+  /v1/users/me:
+    patch:
+      operationId: users_update_own_profile
+      tags:
+      - users
+      summary: Edit the profile (the private gender only in this slice)
+      description: 'The slice sends only `gender`, asked privately when joining a gender-restricted event without
+        a declared gender (Decision Q-GENDER). The answer is not read. Trace: BRQ-02 S4.1; BRQ-05 A2.'
+      security:
+      - UserBearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserGenderUpdateRequest'
+      responses:
+        '200':
+          description: Updated own profile.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+components:
+  parameters:
+    EventIdPath:
+      name: event_id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: false
+      schema:
+        type: string
+        format: uuid
+  schemas:
+    UserGenderUpdateRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - gender
+      properties:
+        gender:
+          type: string
+          enum:
+          - female
+          - male
+    ParticipationTimeWindow:
+      type: object
+      additionalProperties: true
+      required:
+      - opens_at
+      - closes_at
+      properties:
+        opens_at:
+          type: string
+          format: date-time
+        closes_at:
+          type: string
+          format: date-time
+    ParticipationJoinRequestInfo:
+      type: object
+      additionalProperties: true
+      required:
+      - requested_at
+      properties:
+        requested_at:
+          type: string
+          format: date-time
+        decision:
+          type:
+          - string
+          - 'null'
+        decided_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        expiry_reason:
+          type:
+          - string
+          - 'null'
+    ParticipationWaitlistInfo:
+      type: object
+      additionalProperties: true
+      required:
+      - waitlist_entry_id
+      - position
+      properties:
+        waitlist_entry_id:
+          type: string
+          format: uuid
+        position:
+          type: integer
+        joined_at:
+          type: string
+          format: date-time
+    ParticipationConfirmationInfo:
+      type: object
+      additionalProperties: true
+      required:
+      - status
+      properties:
+        status:
+          type: string
+        confirmed_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        source:
+          type:
+          - string
+          - 'null'
+        reset_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+    ParticipationRestrictionNotice:
+      type: object
+      additionalProperties: true
+      required:
+      - restriction_id
+      - decision_id
+      - reason
+      - appealable
+      properties:
+        restriction_id:
+          type: string
+          format: uuid
+        decision_id:
+          type: string
+          format: uuid
+        reason:
+          type: string
+        applied_at:
+          type: string
+          format: date-time
+        ends_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        appealable:
+          type: boolean
+    ParticipationMeResponse:
+      type: object
+      additionalProperties: true
+      required:
+      - event_id
+      - relation
+      - join_mode
+      properties:
+        event_id:
+          type: string
+          format: uuid
+        relation:
+          type: string
+        participation_id:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        status:
+          type:
+          - string
+          - 'null'
+        join_mode:
+          type: string
+        join_request:
+          oneOf:
+          - $ref: '#/components/schemas/ParticipationJoinRequestInfo'
+          - type: 'null'
+        waitlist:
+          oneOf:
+          - $ref: '#/components/schemas/ParticipationWaitlistInfo'
+          - type: 'null'
+        confirmation:
+          oneOf:
+          - $ref: '#/components/schemas/ParticipationConfirmationInfo'
+          - type: 'null'
+        confirmation_window:
+          oneOf:
+          - $ref: '#/components/schemas/ParticipationTimeWindow'
+          - type: 'null'
+        leave_is_late_withdrawal:
+          type: boolean
+        reliability_restriction:
+          oneOf:
+          - $ref: '#/components/schemas/ParticipationRestrictionNotice'
+          - type: 'null'
+    MediaImage:
+      type: object
+      additionalProperties: true
+      required:
+      - media_id
+      - url
+      properties:
+        media_id:
+          type: string
+          format: uuid
+        url:
+          type: string
+        alt_text:
+          type:
+          - string
+          - 'null'
+    PersonRef:
+      type: object
+      additionalProperties: true
+      required:
+      - user_id
+      - display_name
+      properties:
+        user_id:
+          type: string
+          format: uuid
+        display_name:
+          type: string
+        avatar:
+          oneOf:
+          - $ref: '#/components/schemas/MediaImage'
+          - type: 'null'
+        is_deleted:
+          type: boolean
+    ParticipationMemberItem:
+      type: object
+      additionalProperties: true
+      required:
+      - person
+      properties:
+        person:
+          $ref: '#/components/schemas/PersonRef'
+        is_organizer:
+          type: boolean
+    PaginationMeta:
+      type: object
+      additionalProperties: true
+      required:
+      - page
+      - has_next
+      properties:
+        page:
+          type: integer
+        limit:
+          type: integer
+        total_items:
+          type: integer
+        total_pages:
+          type: integer
+        has_next:
+          type: boolean
+        has_previous:
+          type: boolean
+    ParticipationMemberPageResponse:
+      type: object
+      additionalProperties: true
+      required:
+      - items
+      - pagination
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ParticipationMemberItem'
+        pagination:
+          $ref: '#/components/schemas/PaginationMeta'

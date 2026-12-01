@@ -5,6 +5,10 @@ import 'package:client_events/src/features/event_page/domain/entities/event_orga
 import 'package:client_events/src/features/event_page/domain/entities/event_page_detail.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_place_hours.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_skill_level.dart';
+import 'package:client_events/src/features/event_page/domain/entities/event_viewer.dart';
+import 'package:client_events/src/features/event_page/domain/entities/my_participation.dart';
+import 'package:client_events/src/features/event_page/domain/entities/participation_relation.dart';
+import 'package:client_events/src/features/event_page/domain/entities/reliability_restriction_notice.dart';
 
 /// What the backend returns for a guest: a Public Event with an Event
 /// Location and a Meeting Point.
@@ -93,6 +97,8 @@ EventPageDetail eventDetail({
     attendanceRatePercent: 80,
   ),
   String? cancelReasonLabel,
+  EventViewer? viewer,
+  DateTime? startAt,
 }) => EventPageDetail(
   eventId: 'e-1',
   title: 'Sunday hike to Kok-Zhailau',
@@ -102,7 +108,7 @@ EventPageDetail eventDetail({
   languages: const ['ru', 'kk'],
   photos: const [],
   // 2026-12-06 08:00 and 13:00 in Almaty (UTC+5).
-  startAt: DateTime.utc(2026, 12, 6, 3),
+  startAt: startAt ?? DateTime.utc(2026, 12, 6, 3),
   endAt: DateTime.utc(2026, 12, 6, 8),
   cityName: 'Almaty',
   districtName: 'Medeu',
@@ -122,6 +128,9 @@ EventPageDetail eventDetail({
   equipment: 'Trekking shoes',
   organizer: organizer,
   cancelReasonLabel: cancelReasonLabel,
+  viewer: viewer,
+  categoryId: 'c-1',
+  eventType: 'public',
 );
 
 const catalogPlace = EventCatalogPlace(
@@ -160,3 +169,42 @@ extension CatalogPlaceHours on EventCatalogPlace {
     ),
   );
 }
+
+/// The signed-in viewer's state on the page.
+EventViewer viewerState({
+  JoinAvailability joinAvailability = JoinAvailability.join,
+  bool isSaved = false,
+  String? participationStatus,
+  int? waitlistPosition,
+}) => EventViewer(
+  isSaved: isSaved,
+  joinAvailability: joinAvailability,
+  participationStatus: participationStatus,
+  waitlistPosition: waitlistPosition,
+);
+
+/// The start of the fixture event: 2026-12-06 08:00 in Almaty.
+final fixtureStart = DateTime.utc(2026, 12, 6, 3);
+
+/// The viewer's own participation in the fixture event.
+MyParticipation myParticipation({
+  ParticipationRelation relation = ParticipationRelation.none,
+  ParticipationJoinMode joinMode = ParticipationJoinMode.instant,
+  int? waitlistPosition,
+  ConfirmationStatus confirmation = ConfirmationStatus.none,
+  bool withWindow = true,
+  bool lateWithdrawal = false,
+  ReliabilityRestrictionNotice? restriction,
+}) => MyParticipation(
+  eventId: 'e-1',
+  relation: relation,
+  joinMode: joinMode,
+  waitlistPosition: waitlistPosition,
+  confirmation: confirmation,
+  confirmationOpensAt: withWindow
+      ? fixtureStart.subtract(const Duration(hours: 24))
+      : null,
+  confirmationClosesAt: withWindow ? fixtureStart : null,
+  leaveIsLateWithdrawal: lateWithdrawal,
+  restriction: restriction,
+);

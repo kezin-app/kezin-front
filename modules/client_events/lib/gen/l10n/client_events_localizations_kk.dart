@@ -460,4 +460,114 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   @override
   String get eventEditorErrorRestrictionEmpty =>
       'Жасын немесе жынысын көрсетіңіз не шектеуді алып тастаңыз';
+
+  @override
+  String get eventActionJoin => 'Қосылу';
+
+  @override
+  String get eventActionJoinWaitlist => 'Күту тізіміне қосылу';
+
+  @override
+  String get eventActionFullHint =>
+      'Бос орын жоқ. Күту тізіміне қосылуға болады.';
+
+  @override
+  String get eventActionGoing => 'Сіз барасыз';
+
+  @override
+  String get eventActionRequested => 'Сұраныс жіберілді';
+
+  @override
+  String get eventActionWaitlisted => 'Сіз күту тізіміндесіз';
+
+  @override
+  String eventActionWaitlistedPosition(int position) {
+    return 'Сіз күту тізіміндесіз, орыныңыз $position';
+  }
+
+  @override
+  String get eventActionRestricted =>
+      'Бұл іс-шара сіздің профиліңізге қолжетімсіз.';
+
+  @override
+  String eventActionRestrictedWith(String restriction) {
+    return 'Бұл іс-шара сіздің профиліңізге қолжетімсіз: $restriction';
+  }
+
+  @override
+  String eventActionRestrictionNotice(String reason) {
+    return 'Бұл іс-шараға қатысу үшін Ұйымдастырушының келісімі қажет. $reason';
+  }
+
+  @override
+  String get eventActionAppeal => 'Шағымдану';
+
+  @override
+  String get eventActionGenderTitle => 'Қай жынысты көрсету керек?';
+
+  @override
+  String get eventActionGenderDescription =>
+      'Бұл іс-шара бір жынысқа арналған. Жауабыңыз жеке болып қалады және ешкімге көрсетілмейді.';
+
+  @override
+  String get eventActionGenderFemale => 'Әйел';
+
+  @override
+  String get eventActionGenderMale => 'Ер';
+
+  @override
+  String get eventActionGenderNotNow => 'Қазір емес';
+
+  @override
+  String get eventActionRetry => 'Қайталау';
+
+  @override
+  String get eventActionErrorFull =>
+      'Орындар жаңа ғана таусылды. Күту тізіміне қосылуға болады.';
+
+  @override
+  String get eventActionErrorRestriction =>
+      'Сіз бұл іс-шараның шектеуіне сәйкес келмейсіз.';
+
+  @override
+  String get eventActionErrorNotJoinable =>
+      'Қазір іс-шараға қосылу мүмкін емес.';
+
+  @override
+  String get eventActionErrorOrganizer => 'Бұл іс-шараны сіз ұйымдастырасыз.';
+
+  @override
+  String get eventActionErrorJoinRight =>
+      'Бұл жеке іс-шара. Шақыру немесе оның сілтемесі қажет.';
+
+  @override
+  String get eventActionErrorGate =>
+      'Қосылу үшін телефон мен келісім қадамдарын аяқтаңыз.';
+
+  @override
+  String get eventActionErrorStateChanged =>
+      'Мәртебеңіз өзгерді. Бет жаңартылды.';
+
+  @override
+  String get eventActionErrorUnavailable => 'Бұл іс-шара қолжетімсіз.';
+
+  @override
+  String get eventActionErrorGeneric =>
+      'Бірдеңе дұрыс болмады. Қайталап көріңіз.';
+
+  @override
+  String get eventActionErrorOffline => 'Байланыс жоқ. Ештеңе жіберілмеді.';
+
+  @override
+  String get pendingJoinLabel => 'іс-шараға қосылу';
+
+  @override
+  String get pendingJoinFullTitle =>
+      'Орындар қалмады. Күту тізіміне қосылу керек пе?';
+
+  @override
+  String get pendingJoinFullConfirm => 'Күту тізіміне қосылу';
+
+  @override
+  String get pendingJoinFullCancel => 'Қазір емес';
 }
