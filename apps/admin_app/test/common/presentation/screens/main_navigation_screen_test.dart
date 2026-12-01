@@ -94,13 +94,13 @@ void main() {
     testWidgets('a section whose module is not built says coming soon', (
       tester,
     ) async {
-      await open(tester, StaffRole.moderator);
+      await open(tester, StaffRole.admin);
 
-      await tester.tap(find.text('Metrics'));
+      await tester.tap(find.text('Incidents'));
       await ShellHarness.settle(tester);
 
-      expect(find.text('Metrics is coming soon'), findsOneWidget);
-      expect(selectedIndex(tester), 4);
+      expect(find.text('Incidents is coming soon'), findsOneWidget);
+      expect(selectedIndex(tester), 6);
     });
 
     testWidgets('a deep link to a section the role can use opens it', (
