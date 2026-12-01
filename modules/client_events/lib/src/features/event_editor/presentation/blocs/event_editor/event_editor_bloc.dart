@@ -1,8 +1,15 @@
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
+import 'package:client_events/src/features/event_editor/domain/entities/photo_refusal.dart';
+import 'package:client_events/src/features/event_editor/domain/entities/photo_upload.dart';
+import 'package:client_events/src/features/event_editor/domain/failures/event_photo_refused_failure.dart';
+import 'package:client_events/src/features/event_editor/domain/rules/event_draft_rules.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/discard_event_draft_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/open_event_editor_use_case.dart';
+import 'package:client_events/src/features/event_editor/domain/usecases/pick_event_photos_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/update_event_draft_use_case.dart';
+import 'package:client_events/src/features/event_editor/domain/usecases/upload_event_photo_use_case.dart';
+import 'package:core/core.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
@@ -22,12 +29,17 @@ class EventEditorBloc extends Bloc<EventEditorEvent, EventEditorState> {
     this._open,
     this._update,
     this._discard,
+    this._pickPhotos,
+    this._uploadPhoto,
   ) : super(const EventEditorState()) {
     on<_Started>(_onStarted, transformer: droppable());
     on<_Continued>(_onContinued);
     on<_Restarted>(_onRestarted, transformer: droppable());
     on<_Changed>(_onChanged, transformer: restartable());
     on<_ValidationRequested>(_onValidationRequested);
+    on<_PhotosRequested>(_onPhotosRequested, transformer: droppable());
+    on<_PhotoPicked>(_onPhotoPicked, transformer: concurrent());
+    on<_UploadDismissed>(_onUploadDismissed);
   }
 
   /// The signed-in user the Draft belongs to (BRQ-04 R12).
@@ -36,6 +48,9 @@ class EventEditorBloc extends Bloc<EventEditorEvent, EventEditorState> {
   final OpenEventEditorUseCase _open;
   final UpdateEventDraftUseCase _update;
   final DiscardEventDraftUseCase _discard;
+  final PickEventPhotosUseCase _pickPhotos;
+  final UploadEventPhotoUseCase _uploadPhoto;
+  int _uploadCounter = 0;
 
   Future<void> _onStarted(
     _Started event,
@@ -46,6 +61,7 @@ class EventEditorBloc extends Bloc<EventEditorEvent, EventEditorState> {
       OpenEventEditorParams(
         ownerId: ownerId,
         languageCode: event.languageCode,
+        placeId: event.placeId,
       ),
     );
     result.fold(
@@ -59,7 +75,8 @@ class EventEditorBloc extends Bloc<EventEditorEvent, EventEditorState> {
             phase: draft == null
                 ? EventEditorPhase.editing
                 : EventEditorPhase.choice,
-            draft: draft ?? const EventDraft(),
+            draft: draft ?? EventDraft(location: start.placeLocation),
+            placeLocation: start.placeLocation,
             categories: start.categories,
             categoriesFailed: start.categoriesFailed,
           ),
@@ -79,7 +96,7 @@ class EventEditorBloc extends Bloc<EventEditorEvent, EventEditorState> {
     emit(
       state.copyWith(
         phase: EventEditorPhase.editing,
-        draft: const EventDraft(),
+        draft: EventDraft(location: state.placeLocation),
         showAllIssues: false,
       ),
     );
@@ -100,4 +117,81 @@ class EventEditorBloc extends Bloc<EventEditorEvent, EventEditorState> {
     _ValidationRequested event,
     Emitter<EventEditorState> emit,
   ) => emit(state.copyWith(showAllIssues: true));
+
+  /// Opens the device picker for the places still free (BRQ-04 R7).
+  Future<void> _onPhotosRequested(
+    _PhotosRequested event,
+    Emitter<EventEditorState> emit,
+  ) async {
+    final free =
+        EventDraftRules.photoMax -
+        state.draft.photos.length -
+        state.uploads.length;
+    final result = await _pickPhotos(free);
+    result.fold((_) {}, (files) {
+      for (final file in files.take(free)) {
+        add(EventEditorEvent.photoPicked(file));
+      }
+    });
+  }
+
+  /// Uploads one photo; it joins the Draft when accepted, or stays in the
+  /// list with its reason (A17).
+  Future<void> _onPhotoPicked(
+    _PhotoPicked event,
+    Emitter<EventEditorState> emit,
+  ) async {
+    final upload = PhotoUpload(
+      localId: '${_uploadCounter++}',
+      filename: event.file.filename,
+    );
+    emit(state.copyWith(uploads: [...state.uploads, upload]));
+    final result = await _uploadPhoto(event.file);
+    result.fold(
+      (failure) => emit(
+        state.copyWith(
+          uploads: [
+            for (final item in state.uploads)
+              if (item.localId == upload.localId)
+                PhotoUpload(
+                  localId: item.localId,
+                  filename: item.filename,
+                  refusal: failure is EventPhotoRefusedFailure
+                      ? failure.reason
+                      : PhotoRefusal.failed,
+                )
+              else
+                item,
+          ],
+        ),
+      ),
+      (photo) {
+        emit(
+          state.copyWith(
+            uploads: [
+              for (final item in state.uploads)
+                if (item.localId != upload.localId) item,
+            ],
+          ),
+        );
+        add(
+          EventEditorEvent.changed(
+            state.draft.copyWith(photos: [...state.draft.photos, photo]),
+          ),
+        );
+      },
+    );
+  }
+
+  void _onUploadDismissed(
+    _UploadDismissed event,
+    Emitter<EventEditorState> emit,
+  ) => emit(
+    state.copyWith(
+      uploads: [
+        for (final item in state.uploads)
+          if (item.localId != event.localId) item,
+      ],
+    ),
+  );
 }

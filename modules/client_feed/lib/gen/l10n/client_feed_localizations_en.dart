@@ -215,4 +215,179 @@ class ClientFeedLocalizationsEn extends ClientFeedLocalizations {
   @override
   String get feedModeDescription =>
       'Order events by start time, without your interests.';
+
+  @override
+  String get filtersButton => 'Filters';
+
+  @override
+  String filtersButtonCount(int count) {
+    return 'Filters ($count)';
+  }
+
+  @override
+  String get filtersSheetTitle => 'Filters';
+
+  @override
+  String get filtersCityTitle => 'City';
+
+  @override
+  String get filtersInterestsTitle => 'Interests';
+
+  @override
+  String get filtersDateTitle => 'Date';
+
+  @override
+  String get filtersDateToday => 'Today';
+
+  @override
+  String get filtersDateTomorrow => 'Tomorrow';
+
+  @override
+  String get filtersDateWeekend => 'Weekend';
+
+  @override
+  String get filtersDateCustom => 'Own dates';
+
+  @override
+  String filtersDateRange(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get filtersDateRangeTitle => 'Choose dates';
+
+  @override
+  String get filtersDateRangeApply => 'Apply';
+
+  @override
+  String get filtersDateRangeCancel => 'Cancel';
+
+  @override
+  String get filtersLanguageTitle => 'Event language';
+
+  @override
+  String get filtersLanguageHelper => 'You can choose several';
+
+  @override
+  String get filtersLanguageKk => 'Kazakh';
+
+  @override
+  String get filtersLanguageRu => 'Russian';
+
+  @override
+  String get filtersLanguageEn => 'English';
+
+  @override
+  String get filtersFreeSeatsTitle => 'Seats';
+
+  @override
+  String get filtersFreeSeatsLabel => 'Has free seats';
+
+  @override
+  String get filtersFreeSeatsDescription => 'Full events are hidden.';
+
+  @override
+  String get filtersReset => 'Reset';
+
+  @override
+  String get filtersApply => 'Show events';
+
+  @override
+  String filtersApplyCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show $count events',
+      one: 'Show $count event',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get filtersErrorTitle => 'Couldn\'t load the filters';
+
+  @override
+  String get filtersChipFreeSeats => 'Has free seats';
+
+  @override
+  String get filtersChipCity => 'City';
+
+  @override
+  String get filtersChipInterest => 'Interest';
+
+  @override
+  String get feedFilteredEmptyTitle => 'No events match your filters';
+
+  @override
+  String get feedFilteredEmptyDescription =>
+      'Change the filters or reset them.';
+
+  @override
+  String get feedFiltersReset => 'Reset filters';
+
+  @override
+  String get searchPlaceholder => 'Search events';
+
+  @override
+  String get searchBack => 'Back';
+
+  @override
+  String get searchRecentTitle => 'Recent searches';
+
+  @override
+  String get searchClearHistory => 'Clear history';
+
+  @override
+  String get searchPopularTitle => 'Popular categories';
+
+  @override
+  String get searchHint =>
+      'Type at least 2 characters to search events by title or description.';
+
+  @override
+  String get searchEmptyTitle => 'Nothing found';
+
+  @override
+  String get searchEmptyDescription => 'Try other words.';
+
+  @override
+  String get searchEmptyFilteredDescription =>
+      'Try other words or reset the filters.';
+
+  @override
+  String get searchClear => 'Clear search';
+
+  @override
+  String get feedCreateEvent => 'Create an event';
+
+  @override
+  String get feedWidenFilters => 'Widen filters';
+
+  @override
+  String get feedFewTitle => 'Not many events yet';
+
+  @override
+  String get feedFewDescription =>
+      'Start your own, or widen the filters to see more.';
+
+  @override
+  String get feedBeFirstTitle => 'Be the first';
+
+  @override
+  String get feedBeFirstDescription =>
+      'There are no upcoming events in your city yet. Start one and others can join.';
+
+  @override
+  String get popularPlacesTitle => 'Popular places';
+
+  @override
+  String get popularPlacesNoEvents => 'No events yet';
+
+  @override
+  String get popularPlacesCreateHere => 'Create an event here';
+
+  @override
+  String popularPlacesCreateHereFor(String place) {
+    return 'Create an event at $place';
+  }
 }

@@ -1,9 +1,12 @@
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft_options.dart';
+import 'package:client_events/src/features/event_editor/domain/entities/photo_upload.dart';
 import 'package:client_events/src/features/event_editor/domain/rules/event_draft_rules.dart';
 import 'package:client_events/src/features/event_editor/presentation/extensions/event_editor_issue_texts.dart';
 import 'package:client_events/src/features/event_editor/presentation/widgets/event_editor_date_time.dart';
+import 'package:client_events/src/features/event_editor/presentation/widgets/event_editor_location_section.dart';
+import 'package:client_events/src/features/event_editor/presentation/widgets/event_editor_photos_section.dart';
 import 'package:client_events/src/features/event_editor/presentation/widgets/event_editor_restriction_section.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
@@ -18,6 +21,12 @@ class EventEditorForm extends StatefulWidget {
     required this.categoriesFailed,
     required this.issues,
     required this.onChanged,
+    required this.onPickLocation,
+    required this.onPickMeetingPoint,
+    required this.onAddPhotos,
+    required this.onDismissUpload,
+    this.uploads = const [],
+    this.showAllIssues = false,
     super.key,
   });
 
@@ -26,6 +35,16 @@ class EventEditorForm extends StatefulWidget {
   final bool categoriesFailed;
   final EventEditorIssueTexts issues;
   final ValueChanged<EventDraft> onChanged;
+
+  /// Opens the Event Location picker (Story 105.2).
+  final VoidCallback onPickLocation;
+  final VoidCallback onPickMeetingPoint;
+
+  /// Opens the device photo picker (Story 105.3).
+  final VoidCallback onAddPhotos;
+  final ValueChanged<String> onDismissUpload;
+  final List<PhotoUpload> uploads;
+  final bool showAllIssues;
 
   @override
   State<EventEditorForm> createState() => _EventEditorFormState();
@@ -125,6 +144,13 @@ class _EventEditorFormState extends State<EventEditorForm> {
               onChanged: (value) =>
                   widget.onChanged(draft.copyWith(categoryId: value)),
             ),
+            EventEditorLocationSection(
+              draft: draft,
+              issues: issues,
+              onChanged: widget.onChanged,
+              onPickLocation: widget.onPickLocation,
+              onPickMeetingPoint: widget.onPickMeetingPoint,
+            ),
             EventEditorDateTime(
               dateLabel: l10n.eventEditorStartDate,
               timeLabel: l10n.eventEditorStartTime,
@@ -203,6 +229,15 @@ class _EventEditorFormState extends State<EventEditorForm> {
               values: draft.languages.toList(),
               onChanged: (values) =>
                   widget.onChanged(draft.copyWith(languages: values.toSet())),
+            ),
+            EventEditorPhotosSection(
+              photos: draft.photos,
+              uploads: widget.uploads,
+              showAllIssues: widget.showAllIssues,
+              onChanged: (photos) =>
+                  widget.onChanged(draft.copyWith(photos: photos)),
+              onAdd: widget.onAddPhotos,
+              onDismissUpload: widget.onDismissUpload,
             ),
             EventEditorRestrictionSection(
               restriction: draft.restriction,

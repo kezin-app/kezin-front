@@ -836,6 +836,342 @@ abstract class ClientEventsLocalizations {
   /// **'Set an age or a gender, or remove the restriction'**
   String get eventEditorErrorRestrictionEmpty;
 
+  /// Title of the place picker (BRQ-04 S7).
+  ///
+  /// In en, this message translates to:
+  /// **'Event location'**
+  String get eventPlaceTitle;
+
+  /// Tab with the catalog of places.
+  ///
+  /// In en, this message translates to:
+  /// **'Popular places'**
+  String get eventPlaceTabPlaces;
+
+  /// Tab and action to enter an address (BRQ-04 S7.5).
+  ///
+  /// In en, this message translates to:
+  /// **'Enter address'**
+  String get eventPlaceTabAddress;
+
+  /// Label of the place search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name'**
+  String get eventPlaceSearchLabel;
+
+  /// Filter chip: places that fit the event category.
+  ///
+  /// In en, this message translates to:
+  /// **'Fits my category'**
+  String get eventPlaceFitsCategory;
+
+  /// Group of mountains, trails, parks and lakes.
+  ///
+  /// In en, this message translates to:
+  /// **'Nature'**
+  String get eventPlaceGroupNature;
+
+  /// Group of cafes, anticafes, halls and studios.
+  ///
+  /// In en, this message translates to:
+  /// **'Venues'**
+  String get eventPlaceGroupVenues;
+
+  /// Title when no place matches.
+  ///
+  /// In en, this message translates to:
+  /// **'No places found'**
+  String get eventPlaceEmptyTitle;
+
+  /// Description when no place matches.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another name or enter an address.'**
+  String get eventPlaceEmptyDescription;
+
+  /// Title when the catalog failed (BRQ-04 A21).
+  ///
+  /// In en, this message translates to:
+  /// **'Places did not load'**
+  String get eventPlaceErrorTitle;
+
+  /// Description when the catalog failed.
+  ///
+  /// In en, this message translates to:
+  /// **'You can still enter an address.'**
+  String get eventPlaceErrorDescription;
+
+  /// Retry action.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get eventPlaceRetry;
+
+  /// Number of upcoming meetups at the place.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No meetups yet} =1{1 meetup} other{{count} meetups}}'**
+  String eventPlaceUpcoming(int count);
+
+  /// Opening hours of the event date, for example "Open 10:00–22:00".
+  ///
+  /// In en, this message translates to:
+  /// **'Open {hours}'**
+  String eventPlaceHoursOpen(String hours);
+
+  /// The place is closed on the event date.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed on this date'**
+  String get eventPlaceClosedOnDate;
+
+  /// The place has no hours for the date.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours not specified'**
+  String get eventPlaceHoursUnknown;
+
+  /// Date of the last check of the hours (never "verified").
+  ///
+  /// In en, this message translates to:
+  /// **'As of {date}'**
+  String eventPlaceAsOf(String date);
+
+  /// Nature place that needs a pass.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass required'**
+  String get eventPlacePassRequired;
+
+  /// Title of the place details.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get eventPlaceDetailTitle;
+
+  /// Chooses the place as the Event Location (BRQ-04 S7.4).
+  ///
+  /// In en, this message translates to:
+  /// **'Choose this place'**
+  String get eventPlaceChoose;
+
+  /// Heading of the description.
+  ///
+  /// In en, this message translates to:
+  /// **'About the place'**
+  String get eventPlaceAbout;
+
+  /// Heading of the directions.
+  ///
+  /// In en, this message translates to:
+  /// **'How to get there'**
+  String get eventPlaceHowToGet;
+
+  /// Heading of the tips.
+  ///
+  /// In en, this message translates to:
+  /// **'Tips'**
+  String get eventPlaceTips;
+
+  /// Heading of the weekly hours.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening hours'**
+  String get eventPlaceWeeklyHours;
+
+  /// A weekday without opening hours.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get eventPlaceDayClosed;
+
+  /// Warning of BRQ-04 A19; saving is still allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'The place is closed at this time'**
+  String get eventPlaceClosedAtTime;
+
+  /// Label of the address search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get eventPlaceAddressLabel;
+
+  /// Placeholder of the address search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Street, building or landmark'**
+  String get eventPlaceAddressHint;
+
+  /// Title when the address search finds nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No addresses found'**
+  String get eventPlaceAddressNoResults;
+
+  /// Title when the geocoder failed (BRQ-14 AC9).
+  ///
+  /// In en, this message translates to:
+  /// **'Address search is unavailable'**
+  String get eventPlaceAddressUnavailableTitle;
+
+  /// Description when the geocoder failed.
+  ///
+  /// In en, this message translates to:
+  /// **'You can save the address as you typed it.'**
+  String get eventPlaceAddressUnavailableDescription;
+
+  /// Saves the typed address without a map point.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this address'**
+  String get eventPlaceUseTyped;
+
+  /// Label of the Event Location field.
+  ///
+  /// In en, this message translates to:
+  /// **'Event location'**
+  String get eventEditorLocationLabel;
+
+  /// Action of the empty Event Location.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a place or enter an address'**
+  String get eventEditorLocationChoose;
+
+  /// Changes the Event Location or the Meeting Point.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get eventEditorLocationChange;
+
+  /// Shown for an address typed without a map point.
+  ///
+  /// In en, this message translates to:
+  /// **'The map point is not set yet'**
+  String get eventEditorLocationNoPoint;
+
+  /// Label of the Meeting Point field (BRQ-04 R6).
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting point (optional)'**
+  String get eventEditorMeetingPointLabel;
+
+  /// Action of the empty Meeting Point.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a meeting point'**
+  String get eventEditorMeetingPointAdd;
+
+  /// Removes the Meeting Point.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get eventEditorMeetingPointRemove;
+
+  /// Label of the Meeting Point note.
+  ///
+  /// In en, this message translates to:
+  /// **'Note for the meeting point'**
+  String get eventEditorMeetingNoteLabel;
+
+  /// Heading of the photos section (BRQ-04 R7).
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get eventEditorPhotosLabel;
+
+  /// Hint of the photos section.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 5 photos, JPEG, PNG or HEIC, up to 10 MB each. The first one is the cover.'**
+  String get eventEditorPhotosHint;
+
+  /// Opens the device picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photos'**
+  String get eventEditorPhotosAdd;
+
+  /// Label of the alt text field of a photo (BRQ-04 R7).
+  ///
+  /// In en, this message translates to:
+  /// **'Photo description'**
+  String get eventEditorPhotoAltLabel;
+
+  /// Helper of the alt text field.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe what the photo shows, for people who cannot see it.'**
+  String get eventEditorPhotoAltHelper;
+
+  /// Label of the first photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover'**
+  String get eventEditorPhotoCover;
+
+  /// Moves a photo up; the first photo is the cover.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get eventEditorPhotoMoveUp;
+
+  /// Moves a photo down.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get eventEditorPhotoMoveDown;
+
+  /// Removes a photo from the event.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get eventEditorPhotoRemove;
+
+  /// A photo that is being uploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading {filename}'**
+  String eventEditorPhotoUploading(String filename);
+
+  /// Reason: file over the limit.
+  ///
+  /// In en, this message translates to:
+  /// **'{filename} is over 10 MB'**
+  String eventEditorPhotoTooLarge(String filename);
+
+  /// Reason: format not allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'{filename} is not a JPEG, PNG or HEIC photo'**
+  String eventEditorPhotoUnsupported(String filename);
+
+  /// Reason: the content check rejected the image (BRQ-04 A17).
+  ///
+  /// In en, this message translates to:
+  /// **'{filename} could not be used and was removed'**
+  String eventEditorPhotoUnreadable(String filename);
+
+  /// Reason: the upload failed.
+  ///
+  /// In en, this message translates to:
+  /// **'{filename} did not upload. Try adding it again.'**
+  String eventEditorPhotoFailed(String filename);
+
+  /// Dismisses a refused photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get eventEditorPhotoDismiss;
+
+  /// Error on a photo without alt text (BRQ-04 A17, AC15).
+  ///
+  /// In en, this message translates to:
+  /// **'Describe this photo'**
+  String get eventEditorErrorPhotoAlt;
+
   /// Join button of the event page (BRQ-05 S1, S2).
   ///
   /// In en, this message translates to:

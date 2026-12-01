@@ -616,6 +616,270 @@
   "@eventEditorErrorRestrictionEmpty": {
     "description": "Error of a restriction without any criterion."
   },
+  "eventPlaceTitle": "Event location",
+  "@eventPlaceTitle": {
+    "description": "Title of the place picker (BRQ-04 S7)."
+  },
+  "eventPlaceTabPlaces": "Popular places",
+  "@eventPlaceTabPlaces": {
+    "description": "Tab with the catalog of places."
+  },
+  "eventPlaceTabAddress": "Enter address",
+  "@eventPlaceTabAddress": {
+    "description": "Tab and action to enter an address (BRQ-04 S7.5)."
+  },
+  "eventPlaceSearchLabel": "Search by name",
+  "@eventPlaceSearchLabel": {
+    "description": "Label of the place search field."
+  },
+  "eventPlaceFitsCategory": "Fits my category",
+  "@eventPlaceFitsCategory": {
+    "description": "Filter chip: places that fit the event category."
+  },
+  "eventPlaceGroupNature": "Nature",
+  "@eventPlaceGroupNature": {
+    "description": "Group of mountains, trails, parks and lakes."
+  },
+  "eventPlaceGroupVenues": "Venues",
+  "@eventPlaceGroupVenues": {
+    "description": "Group of cafes, anticafes, halls and studios."
+  },
+  "eventPlaceEmptyTitle": "No places found",
+  "@eventPlaceEmptyTitle": {
+    "description": "Title when no place matches."
+  },
+  "eventPlaceEmptyDescription": "Try another name or enter an address.",
+  "@eventPlaceEmptyDescription": {
+    "description": "Description when no place matches."
+  },
+  "eventPlaceErrorTitle": "Places did not load",
+  "@eventPlaceErrorTitle": {
+    "description": "Title when the catalog failed (BRQ-04 A21)."
+  },
+  "eventPlaceErrorDescription": "You can still enter an address.",
+  "@eventPlaceErrorDescription": {
+    "description": "Description when the catalog failed."
+  },
+  "eventPlaceRetry": "Try again",
+  "@eventPlaceRetry": {
+    "description": "Retry action."
+  },
+  "eventPlaceUpcoming": "{count, plural, =0{No meetups yet} =1{1 meetup} other{{count} meetups}}",
+  "@eventPlaceUpcoming": {
+    "description": "Number of upcoming meetups at the place.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventPlaceHoursOpen": "Open {hours}",
+  "@eventPlaceHoursOpen": {
+    "description": "Opening hours of the event date, for example \"Open 10:00–22:00\".",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "eventPlaceClosedOnDate": "Closed on this date",
+  "@eventPlaceClosedOnDate": {
+    "description": "The place is closed on the event date."
+  },
+  "eventPlaceHoursUnknown": "Hours not specified",
+  "@eventPlaceHoursUnknown": {
+    "description": "The place has no hours for the date."
+  },
+  "eventPlaceAsOf": "As of {date}",
+  "@eventPlaceAsOf": {
+    "description": "Date of the last check of the hours (never \"verified\").",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "eventPlacePassRequired": "Pass required",
+  "@eventPlacePassRequired": {
+    "description": "Nature place that needs a pass."
+  },
+  "eventPlaceDetailTitle": "Place",
+  "@eventPlaceDetailTitle": {
+    "description": "Title of the place details."
+  },
+  "eventPlaceChoose": "Choose this place",
+  "@eventPlaceChoose": {
+    "description": "Chooses the place as the Event Location (BRQ-04 S7.4)."
+  },
+  "eventPlaceAbout": "About the place",
+  "@eventPlaceAbout": {
+    "description": "Heading of the description."
+  },
+  "eventPlaceHowToGet": "How to get there",
+  "@eventPlaceHowToGet": {
+    "description": "Heading of the directions."
+  },
+  "eventPlaceTips": "Tips",
+  "@eventPlaceTips": {
+    "description": "Heading of the tips."
+  },
+  "eventPlaceWeeklyHours": "Opening hours",
+  "@eventPlaceWeeklyHours": {
+    "description": "Heading of the weekly hours."
+  },
+  "eventPlaceDayClosed": "Closed",
+  "@eventPlaceDayClosed": {
+    "description": "A weekday without opening hours."
+  },
+  "eventPlaceClosedAtTime": "The place is closed at this time",
+  "@eventPlaceClosedAtTime": {
+    "description": "Warning of BRQ-04 A19; saving is still allowed."
+  },
+  "eventPlaceAddressLabel": "Address",
+  "@eventPlaceAddressLabel": {
+    "description": "Label of the address search field."
+  },
+  "eventPlaceAddressHint": "Street, building or landmark",
+  "@eventPlaceAddressHint": {
+    "description": "Placeholder of the address search field."
+  },
+  "eventPlaceAddressNoResults": "No addresses found",
+  "@eventPlaceAddressNoResults": {
+    "description": "Title when the address search finds nothing."
+  },
+  "eventPlaceAddressUnavailableTitle": "Address search is unavailable",
+  "@eventPlaceAddressUnavailableTitle": {
+    "description": "Title when the geocoder failed (BRQ-14 AC9)."
+  },
+  "eventPlaceAddressUnavailableDescription": "You can save the address as you typed it.",
+  "@eventPlaceAddressUnavailableDescription": {
+    "description": "Description when the geocoder failed."
+  },
+  "eventPlaceUseTyped": "Use this address",
+  "@eventPlaceUseTyped": {
+    "description": "Saves the typed address without a map point."
+  },
+  "eventEditorLocationLabel": "Event location",
+  "@eventEditorLocationLabel": {
+    "description": "Label of the Event Location field."
+  },
+  "eventEditorLocationChoose": "Choose a place or enter an address",
+  "@eventEditorLocationChoose": {
+    "description": "Action of the empty Event Location."
+  },
+  "eventEditorLocationChange": "Change",
+  "@eventEditorLocationChange": {
+    "description": "Changes the Event Location or the Meeting Point."
+  },
+  "eventEditorLocationNoPoint": "The map point is not set yet",
+  "@eventEditorLocationNoPoint": {
+    "description": "Shown for an address typed without a map point."
+  },
+  "eventEditorMeetingPointLabel": "Meeting point (optional)",
+  "@eventEditorMeetingPointLabel": {
+    "description": "Label of the Meeting Point field (BRQ-04 R6)."
+  },
+  "eventEditorMeetingPointAdd": "Add a meeting point",
+  "@eventEditorMeetingPointAdd": {
+    "description": "Action of the empty Meeting Point."
+  },
+  "eventEditorMeetingPointRemove": "Remove",
+  "@eventEditorMeetingPointRemove": {
+    "description": "Removes the Meeting Point."
+  },
+  "eventEditorMeetingNoteLabel": "Note for the meeting point",
+  "@eventEditorMeetingNoteLabel": {
+    "description": "Label of the Meeting Point note."
+  },
+  "eventEditorPhotosLabel": "Photos",
+  "@eventEditorPhotosLabel": {
+    "description": "Heading of the photos section (BRQ-04 R7)."
+  },
+  "eventEditorPhotosHint": "Up to 5 photos, JPEG, PNG or HEIC, up to 10 MB each. The first one is the cover.",
+  "@eventEditorPhotosHint": {
+    "description": "Hint of the photos section."
+  },
+  "eventEditorPhotosAdd": "Add photos",
+  "@eventEditorPhotosAdd": {
+    "description": "Opens the device picker."
+  },
+  "eventEditorPhotoAltLabel": "Photo description",
+  "@eventEditorPhotoAltLabel": {
+    "description": "Label of the alt text field of a photo (BRQ-04 R7)."
+  },
+  "eventEditorPhotoAltHelper": "Describe what the photo shows, for people who cannot see it.",
+  "@eventEditorPhotoAltHelper": {
+    "description": "Helper of the alt text field."
+  },
+  "eventEditorPhotoCover": "Cover",
+  "@eventEditorPhotoCover": {
+    "description": "Label of the first photo."
+  },
+  "eventEditorPhotoMoveUp": "Move up",
+  "@eventEditorPhotoMoveUp": {
+    "description": "Moves a photo up; the first photo is the cover."
+  },
+  "eventEditorPhotoMoveDown": "Move down",
+  "@eventEditorPhotoMoveDown": {
+    "description": "Moves a photo down."
+  },
+  "eventEditorPhotoRemove": "Remove photo",
+  "@eventEditorPhotoRemove": {
+    "description": "Removes a photo from the event."
+  },
+  "eventEditorPhotoUploading": "Uploading {filename}",
+  "@eventEditorPhotoUploading": {
+    "description": "A photo that is being uploaded.",
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "eventEditorPhotoTooLarge": "{filename} is over 10 MB",
+  "@eventEditorPhotoTooLarge": {
+    "description": "Reason: file over the limit.",
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "eventEditorPhotoUnsupported": "{filename} is not a JPEG, PNG or HEIC photo",
+  "@eventEditorPhotoUnsupported": {
+    "description": "Reason: format not allowed.",
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "eventEditorPhotoUnreadable": "{filename} could not be used and was removed",
+  "@eventEditorPhotoUnreadable": {
+    "description": "Reason: the content check rejected the image (BRQ-04 A17).",
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "eventEditorPhotoFailed": "{filename} did not upload. Try adding it again.",
+  "@eventEditorPhotoFailed": {
+    "description": "Reason: the upload failed.",
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "eventEditorPhotoDismiss": "Got it",
+  "@eventEditorPhotoDismiss": {
+    "description": "Dismisses a refused photo."
+  },
+  "eventEditorErrorPhotoAlt": "Describe this photo",
+  "@eventEditorErrorPhotoAlt": {
+    "description": "Error on a photo without alt text (BRQ-04 A17, AC15)."
+  },
   "eventActionJoin": "Join",
   "@eventActionJoin": {
     "description": "Join button of the event page (BRQ-05 S1, S2)."

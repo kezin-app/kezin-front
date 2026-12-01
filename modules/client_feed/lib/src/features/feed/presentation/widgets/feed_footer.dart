@@ -11,6 +11,7 @@ class FeedFooter extends StatelessWidget {
     required this.isLoadingMore,
     required this.loadMoreFailed,
     required this.onLoadMore,
+    this.onCreateEvent,
     super.key,
   });
 
@@ -21,17 +22,32 @@ class FeedFooter extends StatelessWidget {
   /// Asks for the next page; also the Retry.
   final VoidCallback onLoadMore;
 
+  /// "Create an event" at the end of the feed (BRQ-03 A11); null hides it.
+  final VoidCallback? onCreateEvent;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     if (!hasNext) {
-      return Center(
-        child: Text(
-          l10n.feedEnd,
-          style: context.kezinText.bodyMedium?.copyWith(
-            color: context.kezinColors.onSurfaceVariant,
+      final onCreateEvent = this.onCreateEvent;
+      return Column(
+        spacing: KezinSpacing.spacing12,
+        children: [
+          Text(
+            l10n.feedEnd,
+            style: context.kezinText.bodyMedium?.copyWith(
+              color: context.kezinColors.onSurfaceVariant,
+            ),
           ),
-        ),
+          if (onCreateEvent != null)
+            KezinButton(
+              label: l10n.feedCreateEvent,
+              type: KezinButtonType.outlined,
+              size: KezinButtonSize.small,
+              expand: false,
+              onPressed: onCreateEvent,
+            ),
+        ],
       );
     }
     if (loadMoreFailed) {

@@ -12,6 +12,13 @@ EventDraft validDraft() => EventDraft(
   categoryId: 'category-1',
   startAt: DateTime.utc(2026, 12, 5, 8),
   endAt: DateTime.utc(2026, 12, 5, 11),
+  location: const DraftLocation(
+    address: 'Kok-Zhailau, Almaty',
+    placeId: 'place-1',
+    placeName: 'Kok-Zhailau',
+    latitude: 43.2,
+    longitude: 77,
+  ),
   capacity: 8,
   languages: const {DraftLanguage.ru},
 );

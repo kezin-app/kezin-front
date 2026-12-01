@@ -22,5 +22,12 @@ sealed class EventEditorState with _$EventEditorState {
 
     /// Empty required fields show their errors too (after Publish).
     @Default(false) bool showAllIssues,
+
+    /// The place of "Create an event here", set on an empty form and on "New
+    /// event".
+    DraftLocation? placeLocation,
+
+    /// Photos uploading or refused, not yet part of the Draft.
+    @Default(<PhotoUpload>[]) List<PhotoUpload> uploads,
   }) = _EventEditorState;
 }

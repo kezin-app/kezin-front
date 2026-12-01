@@ -1,3 +1,4 @@
+import 'package:client_events/src/features/event_editor/domain/entities/draft_photo.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft_options.dart';
 
@@ -12,6 +13,25 @@ extension EventDraftJson on EventDraft {
     'category_id': categoryId,
     'start_at': startAt?.toUtc().toIso8601String(),
     'end_at': endAt?.toUtc().toIso8601String(),
+    'location': switch (location) {
+      final location? => {
+        'address': location.address,
+        'place_id': location.placeId,
+        'place_name': location.placeName,
+        'lat': location.latitude,
+        'lng': location.longitude,
+      },
+      null => null,
+    },
+    'meeting_point': switch (meetingPoint) {
+      final point? => {
+        'address': point.address,
+        'lat': point.latitude,
+        'lng': point.longitude,
+        'note': point.note,
+      },
+      null => null,
+    },
     'capacity': capacity,
     'join_policy': joinPolicy.wire,
     'join_policy_adjusted': joinPolicyAdjusted,
@@ -27,6 +47,14 @@ extension EventDraftJson on EventDraft {
     },
     'skill_level': skillLevel?.wire,
     'equipment': equipment,
+    'photos': [
+      for (final photo in photos)
+        {
+          'media_id': photo.mediaId,
+          'url': photo.url,
+          'alt_text': photo.altText,
+        },
+    ],
   };
 
   static EventDraft fromJson(Map<String, Object?> json) {
@@ -36,6 +64,8 @@ extension EventDraftJson on EventDraft {
     }
 
     final restriction = json['restriction'];
+    final location = json['location'];
+    final meetingPoint = json['meeting_point'];
     return EventDraft(
       visibility: DraftVisibility.fromWire(json['visibility']),
       title: (json['title'] as String?) ?? '',
@@ -43,6 +73,23 @@ extension EventDraftJson on EventDraft {
       categoryId: json['category_id'] as String?,
       startAt: time('start_at'),
       endAt: time('end_at'),
+      location: location is Map<String, Object?>
+          ? DraftLocation(
+              address: (location['address'] as String?) ?? '',
+              placeId: location['place_id'] as String?,
+              placeName: location['place_name'] as String?,
+              latitude: (location['lat'] as num?)?.toDouble(),
+              longitude: (location['lng'] as num?)?.toDouble(),
+            )
+          : null,
+      meetingPoint: meetingPoint is Map<String, Object?>
+          ? DraftMeetingPoint(
+              address: (meetingPoint['address'] as String?) ?? '',
+              latitude: (meetingPoint['lat'] as num?)?.toDouble(),
+              longitude: (meetingPoint['lng'] as num?)?.toDouble(),
+              note: (meetingPoint['note'] as String?) ?? '',
+            )
+          : null,
       capacity: json['capacity'] as int?,
       joinPolicy:
           DraftJoinPolicy.fromWire(json['join_policy']) ?? DraftJoinPolicy.open,
@@ -63,6 +110,21 @@ extension EventDraftJson on EventDraft {
           : null,
       skillLevel: DraftSkillLevel.fromWire(json['skill_level']),
       equipment: (json['equipment'] as String?) ?? '',
+      photos: [
+        for (final photo in (json['photos'] as List<Object?>? ?? const []))
+          if (photo is Map<String, Object?>) ?_photo(photo),
+      ],
     );
   }
+}
+
+DraftPhoto? _photo(Map<String, Object?> json) {
+  final mediaId = json['media_id'];
+  final url = json['url'];
+  if (mediaId is! String || url is! String) return null;
+  return DraftPhoto(
+    mediaId: mediaId,
+    url: url,
+    altText: (json['alt_text'] as String?) ?? '',
+  );
 }

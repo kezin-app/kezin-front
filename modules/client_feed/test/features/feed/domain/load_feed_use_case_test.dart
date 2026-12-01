@@ -1,5 +1,7 @@
 import 'package:client_feed/src/common/feed_mode/domain/entities/feed_mode.dart';
 import 'package:client_feed/src/common/feed_mode/domain/repositories/feed_mode_repository.dart';
+import 'package:client_feed/src/common/filters/domain/entities/feed_filters.dart';
+import 'package:client_feed/src/common/filters/domain/repositories/feed_filters_repository.dart';
 import 'package:client_feed/src/features/feed/domain/entities/feed_page.dart';
 import 'package:client_feed/src/features/feed/domain/failures/feed_rate_limited_failure.dart';
 import 'package:client_feed/src/features/feed/domain/repositories/feed_repository.dart';
@@ -20,6 +22,8 @@ class _MockChoices extends Mock implements GuestChoicesStore {}
 
 class _MockModes extends Mock implements FeedModeRepository {}
 
+class _MockFilters extends Mock implements FeedFiltersRepository {}
+
 class _MockAnalyticsProvider extends Mock implements AnalyticsProvider {}
 
 void main() {
@@ -27,16 +31,22 @@ void main() {
   late _MockTokens tokens;
   late _MockChoices choices;
   late _MockModes modes;
+  late _MockFilters filters;
   late _MockAnalyticsProvider analytics;
   late LoadFeedUseCase useCase;
 
-  setUpAll(() => registerFallbackValue(const AnalyticsEvent(name: 'fallback')));
+  setUpAll(() {
+    registerFallbackValue(const AnalyticsEvent(name: 'fallback'));
+    registerFallbackValue(const FeedQuery());
+  });
 
   setUp(() {
     repository = _MockRepository();
     tokens = _MockTokens();
     choices = _MockChoices();
     modes = _MockModes();
+    filters = _MockFilters();
+    when(() => filters.read()).thenAnswer((_) async => FeedFilters.empty);
     when(
       () => modes.readGuestMode(),
     ).thenAnswer((_) async => FeedMode.personalized);
@@ -47,7 +57,7 @@ void main() {
     when(() => choices.read()).thenAnswer(
       (_) async => const GuestChoices(cityId: 'city-1', interestIds: ['i-1']),
     );
-    useCase = LoadFeedUseCase(repository, tokens, choices, modes);
+    useCase = LoadFeedUseCase(repository, tokens, choices, modes, filters);
   });
 
   void answer(Either<Failure, FeedPage> result) => when(
@@ -56,6 +66,7 @@ void main() {
       cityId: any(named: 'cityId'),
       mode: any(named: 'mode'),
       rankingInterestIds: any(named: 'rankingInterestIds'),
+      query: any(named: 'query'),
     ),
   ).thenAnswer((_) async => result);
 
@@ -71,6 +82,7 @@ void main() {
         cityId: 'city-1',
         mode: FeedMode.personalized,
         rankingInterestIds: const ['i-1'],
+        query: const FeedQuery(),
       ),
     ).called(1);
     verifyNever(() => analytics.track(any()));
@@ -82,7 +94,8 @@ void main() {
 
     await useCase(const LoadFeedParams());
 
-    verify(() => repository.loadFeed(page: 1)).called(1);
+    verify(() => repository.loadFeed(page: 1, query: const FeedQuery()))
+        .called(1);
     verifyNever(() => choices.read());
     verifyNever(() => modes.readGuestMode());
   });
@@ -106,6 +119,72 @@ void main() {
       ).called(1);
     },
   );
+
+  test('the filters of the device go with the page and win the city', () async {
+    when(() => filters.read()).thenAnswer(
+      (_) async => const FeedFilters(
+        cityId: 'city-2',
+        categoryIds: ['c-1'],
+        languages: ['ru'],
+        hasFreeSeats: true,
+      ),
+    );
+    answer(Right(feedPage([feedCard()])));
+
+    await useCase(const LoadFeedParams());
+
+    verify(
+      () => repository.loadFeed(
+        page: 1,
+        cityId: 'city-2',
+        mode: FeedMode.personalized,
+        rankingInterestIds: const ['i-1'],
+        query: const FeedQuery(
+          categoryIds: ['c-1'],
+          languages: ['ru'],
+          hasFreeSeats: true,
+        ),
+      ),
+    ).called(1);
+  });
+
+  test('a signed-in user sends the filter city only when chosen', () async {
+    when(() => tokens.containsRefreshToken()).thenAnswer((_) async => true);
+    when(
+      () => filters.read(),
+    ).thenAnswer((_) async => const FeedFilters(cityId: 'city-2'));
+    answer(Right(feedPage([feedCard()])));
+
+    await useCase(const LoadFeedParams());
+
+    verify(
+      () => repository.loadFeed(
+        page: 1,
+        cityId: 'city-2',
+        query: const FeedQuery(),
+      ),
+    ).called(1);
+  });
+
+  test('offline with filters never shows the unfiltered cache', () async {
+    when(
+      () => filters.read(),
+    ).thenAnswer((_) async => const FeedFilters(hasFreeSeats: true));
+    answer(const Left(NoConnectionFailure(source: 'test')));
+
+    final result = await useCase(const LoadFeedParams());
+
+    expect(
+      result.fold((failure) => failure, (_) => null),
+      isA<NoConnectionFailure>(),
+    );
+    verifyNever(
+      () => repository.readCachedFeed(
+        cityId: any(named: 'cityId'),
+        mode: any(named: 'mode'),
+      ),
+    );
+  });
 
   test('offline reads the cache of the same mode', () async {
     when(

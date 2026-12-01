@@ -215,4 +215,180 @@ class ClientFeedLocalizationsKk extends ClientFeedLocalizations {
   @override
   String get feedModeDescription =>
       'Іс-шараларды басталу уақыты бойынша, қызығушылықтарыңызды ескермей көрсету.';
+
+  @override
+  String get filtersButton => 'Сүзгілер';
+
+  @override
+  String filtersButtonCount(int count) {
+    return 'Сүзгілер ($count)';
+  }
+
+  @override
+  String get filtersSheetTitle => 'Сүзгілер';
+
+  @override
+  String get filtersCityTitle => 'Қала';
+
+  @override
+  String get filtersInterestsTitle => 'Қызығушылықтар';
+
+  @override
+  String get filtersDateTitle => 'Қашан';
+
+  @override
+  String get filtersDateToday => 'Бүгін';
+
+  @override
+  String get filtersDateTomorrow => 'Ертең';
+
+  @override
+  String get filtersDateWeekend => 'Демалыс күндері';
+
+  @override
+  String get filtersDateCustom => 'Өз күндерім';
+
+  @override
+  String filtersDateRange(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get filtersDateRangeTitle => 'Күндерді таңдаңыз';
+
+  @override
+  String get filtersDateRangeApply => 'Қолдану';
+
+  @override
+  String get filtersDateRangeCancel => 'Бас тарту';
+
+  @override
+  String get filtersLanguageTitle => 'Кездесу тілі';
+
+  @override
+  String get filtersLanguageHelper => 'Бірнешеуін таңдауға болады';
+
+  @override
+  String get filtersLanguageKk => 'Қазақша';
+
+  @override
+  String get filtersLanguageRu => 'Орысша';
+
+  @override
+  String get filtersLanguageEn => 'Ағылшынша';
+
+  @override
+  String get filtersFreeSeatsTitle => 'Орындар';
+
+  @override
+  String get filtersFreeSeatsLabel => 'Бос орындар бар';
+
+  @override
+  String get filtersFreeSeatsDescription =>
+      'Бос орны жоқ кездесулер жасырылады.';
+
+  @override
+  String get filtersReset => 'Қалпына келтіру';
+
+  @override
+  String get filtersApply => 'Кездесулерді көрсету';
+
+  @override
+  String filtersApplyCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count кездесуді көрсету',
+      one: '$count кездесуді көрсету',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get filtersErrorTitle => 'Сүзгілерді жүктеу мүмкін болмады';
+
+  @override
+  String get filtersChipFreeSeats => 'Бос орындар бар';
+
+  @override
+  String get filtersChipCity => 'Қала';
+
+  @override
+  String get filtersChipInterest => 'Қызығушылық';
+
+  @override
+  String get feedFilteredEmptyTitle => 'Сүзгілеріңізге сай кездесу жоқ';
+
+  @override
+  String get feedFilteredEmptyDescription =>
+      'Сүзгілерді өзгертіңіз немесе қалпына келтіріңіз.';
+
+  @override
+  String get feedFiltersReset => 'Сүзгілерді қалпына келтіру';
+
+  @override
+  String get searchPlaceholder => 'Кездесулерді іздеу';
+
+  @override
+  String get searchBack => 'Артқа';
+
+  @override
+  String get searchRecentTitle => 'Соңғы сұраныстар';
+
+  @override
+  String get searchClearHistory => 'Тарихты тазалау';
+
+  @override
+  String get searchPopularTitle => 'Танымал санаттар';
+
+  @override
+  String get searchHint =>
+      'Кездесулерді атауы мен сипаттамасы бойынша іздеу үшін кемінде 2 таңба енгізіңіз.';
+
+  @override
+  String get searchEmptyTitle => 'Ештеңе табылмады';
+
+  @override
+  String get searchEmptyDescription => 'Басқа сөздерді қолданып көріңіз.';
+
+  @override
+  String get searchEmptyFilteredDescription =>
+      'Басқа сөздерді қолданып көріңіз немесе сүзгілерді қалпына келтіріңіз.';
+
+  @override
+  String get searchClear => 'Іздеуді тазалау';
+
+  @override
+  String get feedCreateEvent => 'Кездесу құру';
+
+  @override
+  String get feedWidenFilters => 'Сүзгілерді кеңейту';
+
+  @override
+  String get feedFewTitle => 'Кездесулер әлі аз';
+
+  @override
+  String get feedFewDescription =>
+      'Өзіңіздікін құрыңыз немесе көбірек көру үшін сүзгілерді кеңейтіңіз.';
+
+  @override
+  String get feedBeFirstTitle => 'Бірінші болыңыз';
+
+  @override
+  String get feedBeFirstDescription =>
+      'Қалаңызда жақын арада кездесулер әлі жоқ. Біріншісін құрыңыз, басқалар қосыла алады.';
+
+  @override
+  String get popularPlacesTitle => 'Танымал орындар';
+
+  @override
+  String get popularPlacesNoEvents => 'Кездесулер әлі жоқ';
+
+  @override
+  String get popularPlacesCreateHere => 'Осы жерде кездесу құру';
+
+  @override
+  String popularPlacesCreateHereFor(String place) {
+    return 'Кездесу құру: $place';
+  }
 }

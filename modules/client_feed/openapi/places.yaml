@@ -1,0 +1,120 @@
+openapi: 3.1.0
+info:
+  title: Kezin API
+  version: 0.1.0
+  description: 'Slice of the Kezin contract (contracts/openapi.yaml) for Story 103.7: places_list_places, the
+    "Popular places" of a city with no upcoming events. Only the fields the tile reads are kept; unknown
+    keys are accepted. To update, replace the slice and run `dart run swagger_parser`.'
+servers:
+- url: https://api.kezin.kz
+tags:
+- name: places
+  description: Operations of the places module.
+paths:
+  /v1/places:
+    get:
+      operationId: places_list_places
+      tags:
+      - places
+      summary: List or search popular places
+      description: 'Active catalog places of a city, ordered by popularity among meetups (no paid placement).
+        Guests may call it. Errors: CITY_INVALID (422), INVALID_SORT_KEY (422), RATE_LIMITED (429). Trace:
+        BRQ-04 S7, R13; BRQ-03 A12, AC13.'
+      security:
+      - {}
+      - UserBearer: []
+      parameters:
+      - name: page_number
+        in: query
+        required: false
+        schema:
+          type: integer
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+      - name: sort_key
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: city_id
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: OK.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlaceCardPageResponse'
+components:
+  schemas:
+    PlaceCardPageResponse:
+      type: object
+      additionalProperties: true
+      required:
+      - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/PlaceCard'
+    PlaceCard:
+      type: object
+      additionalProperties: true
+      required:
+      - place_id
+      - name
+      properties:
+        place_id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        kind_label:
+          type:
+          - string
+          - 'null'
+        cover:
+          oneOf:
+          - $ref: '#/components/schemas/MediaImage'
+          - type: 'null'
+        address:
+          oneOf:
+          - $ref: '#/components/schemas/Address'
+          - type: 'null'
+        short_description:
+          type:
+          - string
+          - 'null'
+        upcoming_events_count:
+          type: integer
+    MediaImage:
+      type: object
+      additionalProperties: true
+      required:
+      - media_id
+      - url
+      properties:
+        media_id:
+          type: string
+          format: uuid
+        url:
+          type: string
+        alt_text:
+          type:
+          - string
+          - 'null'
+    Address:
+      type: object
+      additionalProperties: true
+      required:
+      - text
+      properties:
+        text:
+          type: string

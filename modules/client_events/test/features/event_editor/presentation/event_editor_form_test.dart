@@ -1,12 +1,22 @@
 import 'package:client_events/gen/l10n/client_events_localizations.dart';
+import 'package:client_events/src/features/event_editor/domain/entities/draft_photo.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft_options.dart';
+import 'package:client_events/src/features/event_editor/domain/entities/photo_refusal.dart';
+import 'package:client_events/src/features/event_editor/domain/entities/photo_upload.dart';
+import 'package:client_events/src/features/event_editor/domain/entities/place_details.dart';
+import 'package:client_events/src/features/event_editor/domain/entities/place_summary.dart';
+import 'package:client_events/src/features/event_editor/domain/usecases/get_event_place_use_case.dart';
+import 'package:client_events/src/features/event_editor/presentation/blocs/place_hours/place_hours_bloc.dart';
 import 'package:client_events/src/features/event_editor/presentation/extensions/event_editor_issue_texts.dart';
 import 'package:client_events/src/features/event_editor/presentation/widgets/event_editor_choice_view.dart';
 import 'package:client_events/src/features/event_editor/presentation/widgets/event_editor_form.dart';
+import 'package:dartz/dartz.dart';
 import 'package:design_system/design_system.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mocktail/mocktail.dart';
 import 'package:shared/shared.dart';
 
 import '../../../../../design_system/test/support/package_assets.dart';
@@ -19,8 +29,41 @@ final _forbidden = {
   'kk': RegExp('тексерілген|қауіпсіз', caseSensitive: false),
 };
 
+class _MockGetPlace extends Mock implements GetEventPlaceUseCase {}
+
 void main() {
   usePackageAssets();
+
+  late _MockGetPlace getPlace;
+  late int pickedLocation;
+  late int pickedMeeting;
+  late int addedPhotos;
+  late List<String> dismissed;
+  var uploads = <PhotoUpload>[];
+
+  setUpAll(() => registerFallbackValue(const GetEventPlaceParams('x')));
+
+  setUp(() {
+    getPlace = _MockGetPlace();
+    pickedLocation = 0;
+    pickedMeeting = 0;
+    addedPhotos = 0;
+    dismissed = [];
+    uploads = [];
+    when(() => getPlace(any())).thenAnswer(
+      (_) async => const Right(
+        PlaceDetails(
+          summary: PlaceSummary(
+            id: 'place-1',
+            name: 'Kok-Zhailau',
+            isNature: true,
+            addressText: 'Almaty',
+            availability: 'open',
+          ),
+        ),
+      ),
+    );
+  });
 
   Widget app(Widget home, {String locale = 'en'}) => MaterialApp(
     locale: Locale(locale),
@@ -51,27 +94,36 @@ void main() {
     await tester.pumpWidget(
       app(
         StatefulBuilder(
-          builder: (context, setState) => EventEditorForm(
-            draft: current,
-            categories: const [
-              CatalogCategory(
-                id: 'category-1',
-                slug: 'hiking',
-                name: 'Hiking',
-                position: 0,
+          builder: (context, setState) => BlocProvider(
+            create: (_) => PlaceHoursBloc(getPlace),
+            child: EventEditorForm(
+              draft: current,
+              categories: const [
+                CatalogCategory(
+                  id: 'category-1',
+                  slug: 'hiking',
+                  name: 'Hiking',
+                  position: 0,
+                ),
+              ],
+              categoriesFailed: false,
+              issues: EventEditorIssueTexts.of(
+                context,
+                current,
+                showAll: showAll,
+                now: testNow,
               ),
-            ],
-            categoriesFailed: false,
-            issues: EventEditorIssueTexts.of(
-              context,
-              current,
-              showAll: showAll,
-              now: testNow,
+              onChanged: (value) => setState(() {
+                current = value;
+                changes.add(value);
+              }),
+              onPickLocation: () => pickedLocation++,
+              onPickMeetingPoint: () => pickedMeeting++,
+              onAddPhotos: () => addedPhotos++,
+              onDismissUpload: dismissed.add,
+              uploads: uploads,
+              showAllIssues: showAll,
             ),
-            onChanged: (value) => setState(() {
-              current = value;
-              changes.add(value);
-            }),
           ),
         ),
         locale: locale,
@@ -201,6 +253,193 @@ void main() {
     );
 
     expect(find.text('The minimum is 18'), findsOneWidget);
+  });
+
+  group('location (Story 105.2)', () {
+    testWidgets('an empty location offers the picker', (tester) async {
+      await pumpForm(tester, const EventDraft());
+
+      await tester.tap(find.text('Choose a place or enter an address'));
+
+      expect(pickedLocation, 1);
+    });
+
+    testWidgets('a chosen place shows its name and address', (tester) async {
+      await pumpForm(tester, validDraft());
+
+      expect(find.text('Kok-Zhailau'), findsOneWidget);
+      expect(find.text('Kok-Zhailau, Almaty'), findsOneWidget);
+      expect(find.text('The map point is not set yet'), findsNothing);
+    });
+
+    testWidgets('a typed address says the map point is not set', (
+      tester,
+    ) async {
+      await pumpForm(
+        tester,
+        validDraft().copyWith(
+          location: const DraftLocation(address: 'Abay 10'),
+        ),
+      );
+
+      expect(find.text('Abay 10'), findsOneWidget);
+      expect(find.text('The map point is not set yet'), findsOneWidget);
+    });
+
+    testWidgets('a place closed at the event time shows the warning (AC17)', (
+      tester,
+    ) async {
+      when(() => getPlace(any())).thenAnswer(
+        (_) async => const Right(
+          PlaceDetails(
+            summary: PlaceSummary(
+              id: 'place-1',
+              name: 'Cafe',
+              isNature: false,
+              addressText: 'Almaty',
+              availability: 'closed',
+              hours: PlaceDayHours(
+                isClosed: false,
+                intervals: [PlaceInterval(opens: '10:00', closes: '22:00')],
+              ),
+            ),
+          ),
+        ),
+      );
+      await pumpForm(tester, validDraft());
+      await tester.pump();
+
+      expect(find.text('The place is closed at this time'), findsOneWidget);
+      expect(find.text('Open 10:00–22:00'), findsOneWidget);
+    });
+
+    testWidgets('an open place shows no warning', (tester) async {
+      await pumpForm(tester, validDraft());
+      await tester.pump();
+
+      expect(find.text('The place is closed at this time'), findsNothing);
+    });
+
+    testWidgets('the meeting point is optional and separate', (tester) async {
+      final changes = await pumpForm(
+        tester,
+        validDraft().copyWith(
+          meetingPoint: const DraftMeetingPoint(address: 'Main gate'),
+        ),
+      );
+
+      expect(find.text('Main gate'), findsOneWidget);
+      await tester.tap(find.text('Remove'));
+      await tester.pump();
+
+      expect(changes.last.meetingPoint, isNull);
+      expect(find.text('Add a meeting point'), findsOneWidget);
+      await tester.tap(find.text('Add a meeting point'));
+      expect(pickedMeeting, 1);
+    });
+  });
+
+  group('photos (Story 105.3)', () {
+    const first = DraftPhoto(mediaId: 'm-1', url: '', altText: 'Summit');
+    const second = DraftPhoto(mediaId: 'm-2', url: '');
+
+    testWidgets('the first photo is the cover and can be described', (
+      tester,
+    ) async {
+      final changes = await pumpForm(
+        tester,
+        validDraft().copyWith(photos: [first, second]),
+      );
+
+      expect(find.text('Cover'), findsOneWidget);
+      expect(find.text('Summit'), findsOneWidget);
+
+      await tester.enterText(find.byType(EditableText).at(4), 'A lake');
+
+      expect(changes.last.photos.last.altText, 'A lake');
+    });
+
+    testWidgets('a photo without a description shows the error after Publish', (
+      tester,
+    ) async {
+      await pumpForm(
+        tester,
+        validDraft().copyWith(photos: [first, second]),
+        showAll: true,
+      );
+
+      expect(find.text('Describe this photo'), findsOneWidget);
+    });
+
+    testWidgets('photos move and are removed', (tester) async {
+      final changes = await pumpForm(
+        tester,
+        validDraft().copyWith(photos: [first, second]),
+      );
+
+      await tester.tap(find.bySemanticsLabel('Move up').last);
+      await tester.pump();
+      expect(changes.last.photos, [second, first]);
+
+      await tester.tap(find.bySemanticsLabel('Remove photo').first);
+      await tester.pump();
+      expect(changes.last.photos, [first]);
+    });
+
+    testWidgets('Add photos opens the picker until 5 are there', (
+      tester,
+    ) async {
+      await pumpForm(tester, validDraft());
+      await tester.tap(find.text('Add photos'));
+      expect(addedPhotos, 1);
+
+      await pumpForm(
+        tester,
+        validDraft().copyWith(
+          photos: [
+            for (var i = 0; i < 5; i++)
+              DraftPhoto(mediaId: 'm-$i', url: '', altText: 'a'),
+          ],
+        ),
+      );
+      expect(find.text('Add photos'), findsNothing);
+    });
+
+    testWidgets('an upload and a refusal show their text', (tester) async {
+      uploads = const [
+        PhotoUpload(localId: '0', filename: 'a.jpg'),
+        PhotoUpload(
+          localId: '1',
+          filename: 'big.png',
+          refusal: PhotoRefusal.tooLarge,
+        ),
+        PhotoUpload(
+          localId: '2',
+          filename: 'x.gif',
+          refusal: PhotoRefusal.unsupportedFormat,
+        ),
+        PhotoUpload(
+          localId: '3',
+          filename: 'bad.jpg',
+          refusal: PhotoRefusal.unreadable,
+        ),
+      ];
+      await pumpForm(tester, validDraft());
+
+      expect(find.text('Uploading a.jpg'), findsOneWidget);
+      expect(find.text('big.png is over 10 MB'), findsOneWidget);
+      expect(
+        find.text('x.gif is not a JPEG, PNG or HEIC photo'),
+        findsOneWidget,
+      );
+      expect(
+        find.text('bad.jpg could not be used and was removed'),
+        findsOneWidget,
+      );
+
+      await tester.tap(find.text('Got it').first);
+      expect(dismissed, ['1']);
+    });
   });
 
   testWidgets('the choice offers Continue draft and New event (AC22)', (

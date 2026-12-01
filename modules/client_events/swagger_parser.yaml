@@ -1,3 +1,7 @@
+# The places slice (Story 105.2) is `openapi/event_places.yaml`: the operations
+# `places_list_places`, `places_get_place` and `geo_search_addresses`.
+# The media slice (Story 105.3) is `openapi/event_media.yaml`: the operations
+# `media_create_upload` and `media_complete_upload` for event photos.
 # Generates the slice of the Kezin `/v1` client for the event page (Story
 # 103.2) from the architecture contract (`contracts/openapi.yaml`):
 # `openapi/event_page.yaml`, the operation `events_get_event`, flattened
@@ -24,6 +28,16 @@ swagger_parser:
       output_directory: lib/src/features/event_page/data/api
       generation:
         root_api_class_name: KezinEventPageApi
+    event_media:
+      schema_path: openapi/event_media.yaml
+      output_directory: lib/src/features/event_editor/data/api/event_media
+      generation:
+        root_api_class_name: KezinEventMediaApi
+    event_places:
+      schema_path: openapi/event_places.yaml
+      output_directory: lib/src/features/event_editor/data/api/event_places
+      generation:
+        root_api_class_name: KezinEventPlacesApi
     participation:
       schema_path: openapi/participation.yaml
       output_directory: lib/src/common/participation/data/api

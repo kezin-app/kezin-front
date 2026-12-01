@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:client_feed/src/common/feed_mode/domain/entities/feed_cache_key.dart';
 import 'package:client_feed/src/common/feed_mode/domain/entities/feed_mode.dart';
+import 'package:client_feed/src/common/filters/domain/entities/feed_filters.dart';
 import 'package:client_feed/src/features/feed/data/api/kezin_feed_api.dart';
 import 'package:client_feed/src/features/feed/data/datasources/feed_remote_data_source.dart';
 import 'package:client_feed/src/features/feed/data/mappers/feed_failure_mapper.dart';
@@ -28,6 +29,7 @@ class FeedRepositoryImpl implements FeedRepository {
     String? cityId,
     FeedMode? mode,
     List<String> rankingInterestIds = const [],
+    FeedQuery query = const FeedQuery(),
   }) async {
     try {
       final response = await _remoteDataSource.listFeed(
@@ -38,9 +40,17 @@ class FeedRepositoryImpl implements FeedRepository {
         rankingInterestIds: rankingInterestIds.isEmpty
             ? null
             : rankingInterestIds,
+        categoryIds: query.categoryIds.isEmpty ? null : query.categoryIds,
+        dateFrom: query.dateFrom,
+        dateTo: query.dateTo,
+        languages: query.languages.isEmpty ? null : query.languages,
+        hasFreeSeats: query.hasFreeSeats ? true : null,
       );
       final result = response.toEntity();
-      if (page == 1) await _writeCache(cityId, mode, response);
+      // Only the page without filters but the city is kept for offline.
+      if (page == 1 && query == const FeedQuery()) {
+        await _writeCache(cityId, mode, response);
+      }
       return Right(result);
     } on Object catch (error) {
       if (error is Exception) {
@@ -50,6 +60,38 @@ class FeedRepositoryImpl implements FeedRepository {
       // A response that does not match the contract (generated decoders
       // throw errors, not exceptions).
       return Left(InvalidResponseFailure(source: '$runtimeType.loadFeed'));
+    }
+  }
+
+  @override
+  FutureEither<FeedPage> searchEvents({
+    required String text,
+    required int page,
+    String? cityId,
+    FeedQuery query = const FeedQuery(),
+  }) async {
+    try {
+      final response = await _remoteDataSource.searchEvents(
+        text: text,
+        page: page,
+        limit: pageSize,
+        cityId: cityId,
+        categoryIds: query.categoryIds.isEmpty ? null : query.categoryIds,
+        dateFrom: query.dateFrom,
+        dateTo: query.dateTo,
+        languages: query.languages.isEmpty ? null : query.languages,
+        hasFreeSeats: query.hasFreeSeats ? true : null,
+      );
+      return Right(response.toEntity());
+    } on Object catch (error) {
+      if (error is Exception) {
+        final failure = await error.toFailure(
+          source: '$runtimeType.searchEvents',
+        );
+        return Left(failure.toFeedFailure());
+      }
+      // A response that does not match the contract.
+      return Left(InvalidResponseFailure(source: '$runtimeType.searchEvents'));
     }
   }
 

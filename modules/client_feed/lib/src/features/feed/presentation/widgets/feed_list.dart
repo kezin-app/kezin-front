@@ -5,6 +5,7 @@ import 'package:client_feed/src/features/feed/domain/failures/feed_rate_limited_
 import 'package:client_feed/src/features/feed/presentation/blocs/feed/feed_bloc.dart';
 import 'package:client_feed/src/features/feed/presentation/helpers/feed_row.dart';
 import 'package:client_feed/src/features/feed/presentation/widgets/feed_card_tile.dart';
+import 'package:client_feed/src/features/feed/presentation/widgets/feed_few_events_block.dart';
 import 'package:client_feed/src/features/feed/presentation/widgets/feed_footer.dart';
 import 'package:client_feed/src/features/feed/presentation/widgets/feed_group_header.dart';
 import 'package:design_system/design_system.dart';
@@ -12,6 +13,9 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
+
+/// The feed has "few events" below this number (BRQ-03 S5).
+const fewEventsLimit = 3;
 
 /// The loaded feed (BRQ-03 S1): the cards grouped by time, an offline
 /// banner over the cached first page (A3), pull to refresh, the next page
@@ -22,12 +26,20 @@ class FeedList extends StatefulWidget {
     required this.state,
     required this.onOpenEvent,
     required this.onOpenOrganizer,
+    this.onCreateEvent,
+    this.onWidenFilters,
     super.key,
   });
 
   final FeedState state;
   final ValueChanged<String> onOpenEvent;
   final ValueChanged<String> onOpenOrganizer;
+
+  /// "Create an event"; null while the create-event route is not registered.
+  final VoidCallback? onCreateEvent;
+
+  /// "Widen filters"; null while no filter is active.
+  final VoidCallback? onWidenFilters;
 
   @override
   State<FeedList> createState() => _FeedListState();
@@ -95,7 +107,22 @@ class _FeedListState extends State<FeedList> {
                   if (index < banners.length) return banners[index];
                   final rowIndex = index - banners.length;
                   if (rowIndex == rows.length) {
+                    // Fewer than 3 events on the last page: the block with
+                    // the ways on replaces the plain end (BRQ-03 S5, AC8).
+                    final fewEvents =
+                        !state.hasNext &&
+                        !state.fromCache &&
+                        state.events.length < fewEventsLimit &&
+                        (widget.onCreateEvent != null ||
+                            widget.onWidenFilters != null);
+                    if (fewEvents) {
+                      return FeedFewEventsBlock(
+                        onCreateEvent: widget.onCreateEvent,
+                        onWidenFilters: widget.onWidenFilters,
+                      );
+                    }
                     return FeedFooter(
+                      onCreateEvent: widget.onCreateEvent,
                       hasNext: state.hasNext,
                       isLoadingMore: state.isLoadingMore,
                       loadMoreFailed: state.loadMoreFailure != null,

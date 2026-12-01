@@ -267,5 +267,236 @@
   "feedModeDescription": "Order events by start time, without your interests.",
   "@feedModeDescription": {
     "description": "Description of the non-personalized feed switch."
+  },
+  "filtersButton": "Filters",
+  "@filtersButton": {
+    "description": "Label of the button that opens the filter sheet (BRQ-03 S3)."
+  },
+  "filtersButtonCount": "Filters ({count})",
+  "@filtersButtonCount": {
+    "description": "Label of the filter button when {count} filters are active (S3 step 3).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filtersSheetTitle": "Filters",
+  "@filtersSheetTitle": {
+    "description": "Title of the filter sheet."
+  },
+  "filtersCityTitle": "City",
+  "@filtersCityTitle": {
+    "description": "Title of the city group of the filter sheet."
+  },
+  "filtersInterestsTitle": "Interests",
+  "@filtersInterestsTitle": {
+    "description": "Title of the interests group of the filter sheet."
+  },
+  "filtersDateTitle": "Date",
+  "@filtersDateTitle": {
+    "description": "Title of the date group of the filter sheet."
+  },
+  "filtersDateToday": "Today",
+  "@filtersDateToday": {
+    "description": "Date filter: today."
+  },
+  "filtersDateTomorrow": "Tomorrow",
+  "@filtersDateTomorrow": {
+    "description": "Date filter: tomorrow."
+  },
+  "filtersDateWeekend": "Weekend",
+  "@filtersDateWeekend": {
+    "description": "Date filter: this weekend."
+  },
+  "filtersDateCustom": "Own dates",
+  "@filtersDateCustom": {
+    "description": "Date filter: the person picks the dates."
+  },
+  "filtersDateRange": "{from} – {to}",
+  "@filtersDateRange": {
+    "description": "A range of own dates, for example 5 Dec – 8 Dec.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "filtersDateRangeTitle": "Choose dates",
+  "@filtersDateRangeTitle": {
+    "description": "Title of the date range picker."
+  },
+  "filtersDateRangeApply": "Apply",
+  "@filtersDateRangeApply": {
+    "description": "Apply button of the date range picker."
+  },
+  "filtersDateRangeCancel": "Cancel",
+  "@filtersDateRangeCancel": {
+    "description": "Cancel button of the date range picker."
+  },
+  "filtersLanguageTitle": "Event language",
+  "@filtersLanguageTitle": {
+    "description": "Title of the event language group."
+  },
+  "filtersLanguageHelper": "You can choose several",
+  "@filtersLanguageHelper": {
+    "description": "Helper of the event language group."
+  },
+  "filtersLanguageKk": "Kazakh",
+  "@filtersLanguageKk": {
+    "description": "Event language: Kazakh."
+  },
+  "filtersLanguageRu": "Russian",
+  "@filtersLanguageRu": {
+    "description": "Event language: Russian."
+  },
+  "filtersLanguageEn": "English",
+  "@filtersLanguageEn": {
+    "description": "Event language: English."
+  },
+  "filtersFreeSeatsTitle": "Seats",
+  "@filtersFreeSeatsTitle": {
+    "description": "Title of the free seats group."
+  },
+  "filtersFreeSeatsLabel": "Has free seats",
+  "@filtersFreeSeatsLabel": {
+    "description": "Switch that hides full events (BRQ-03 AC5)."
+  },
+  "filtersFreeSeatsDescription": "Full events are hidden.",
+  "@filtersFreeSeatsDescription": {
+    "description": "Description of the free seats switch."
+  },
+  "filtersReset": "Reset",
+  "@filtersReset": {
+    "description": "Button that clears all filters of the sheet."
+  },
+  "filtersApply": "Show events",
+  "@filtersApply": {
+    "description": "Apply button while the number of matches is not known."
+  },
+  "filtersApplyCount": "{count, plural, one{Show {count} event} other{Show {count} events}}",
+  "@filtersApplyCount": {
+    "description": "Apply button with the live number of matches (S3 step 2).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filtersErrorTitle": "Couldn't load the filters",
+  "@filtersErrorTitle": {
+    "description": "Title when the cities and interests could not be loaded."
+  },
+  "filtersChipFreeSeats": "Has free seats",
+  "@filtersChipFreeSeats": {
+    "description": "Chip of the active free seats filter."
+  },
+  "filtersChipCity": "City",
+  "@filtersChipCity": {
+    "description": "Chip of the city filter when its name is not known."
+  },
+  "filtersChipInterest": "Interest",
+  "@filtersChipInterest": {
+    "description": "Chip of an interest filter when its name is not known."
+  },
+  "feedFilteredEmptyTitle": "No events match your filters",
+  "@feedFilteredEmptyTitle": {
+    "description": "Title of the feed when the filters match nothing (BRQ-03 A9)."
+  },
+  "feedFilteredEmptyDescription": "Change the filters or reset them.",
+  "@feedFilteredEmptyDescription": {
+    "description": "Description of the filtered empty feed."
+  },
+  "feedFiltersReset": "Reset filters",
+  "@feedFiltersReset": {
+    "description": "Action of the filtered empty feed."
+  },
+  "searchPlaceholder": "Search events",
+  "@searchPlaceholder": {
+    "description": "Placeholder of the search bar (BRQ-03 S4)."
+  },
+  "searchBack": "Back",
+  "@searchBack": {
+    "description": "Accessible name of the Back button of the search screen."
+  },
+  "searchRecentTitle": "Recent searches",
+  "@searchRecentTitle": {
+    "description": "Header of the recent queries (S4 step 1)."
+  },
+  "searchClearHistory": "Clear history",
+  "@searchClearHistory": {
+    "description": "Action that forgets all recent queries."
+  },
+  "searchPopularTitle": "Popular categories",
+  "@searchPopularTitle": {
+    "description": "Title of the popular categories (S4 step 1)."
+  },
+  "searchHint": "Type at least 2 characters to search events by title or description.",
+  "@searchHint": {
+    "description": "Hint of the search screen with no history."
+  },
+  "searchEmptyTitle": "Nothing found",
+  "@searchEmptyTitle": {
+    "description": "Title when no event matches the query (BRQ-03 A4)."
+  },
+  "searchEmptyDescription": "Try other words.",
+  "@searchEmptyDescription": {
+    "description": "Description when no event matches the query."
+  },
+  "searchEmptyFilteredDescription": "Try other words or reset the filters.",
+  "@searchEmptyFilteredDescription": {
+    "description": "Description when no event matches the query and filters are active."
+  },
+  "searchClear": "Clear search",
+  "@searchClear": {
+    "description": "Action that empties the search field (A4)."
+  },
+  "feedCreateEvent": "Create an event",
+  "@feedCreateEvent": {
+    "description": "Action that opens the event form (BRQ-03 S5, A11, A12)."
+  },
+  "feedWidenFilters": "Widen filters",
+  "@feedWidenFilters": {
+    "description": "Action under a short feed that opens the filters (BRQ-03 S5)."
+  },
+  "feedFewTitle": "Not many events yet",
+  "@feedFewTitle": {
+    "description": "Title of the block under a feed of fewer than 3 events (S5)."
+  },
+  "feedFewDescription": "Start your own, or widen the filters to see more.",
+  "@feedFewDescription": {
+    "description": "Description of the block under a short feed."
+  },
+  "feedBeFirstTitle": "Be the first",
+  "@feedBeFirstTitle": {
+    "description": "Title of the block of a city with no upcoming events (A12)."
+  },
+  "feedBeFirstDescription": "There are no upcoming events in your city yet. Start one and others can join.",
+  "@feedBeFirstDescription": {
+    "description": "Description of the \"Be the first\" block."
+  },
+  "popularPlacesTitle": "Popular places",
+  "@popularPlacesTitle": {
+    "description": "Title of the popular places of an empty city (A12)."
+  },
+  "popularPlacesNoEvents": "No events yet",
+  "@popularPlacesNoEvents": {
+    "description": "Activity label of a popular place without events (A12, AC13)."
+  },
+  "popularPlacesCreateHere": "Create an event here",
+  "@popularPlacesCreateHere": {
+    "description": "Action of a popular place that starts an event there."
+  },
+  "popularPlacesCreateHereFor": "Create an event at {place}",
+  "@popularPlacesCreateHereFor": {
+    "description": "Accessible name of the create here action of a place.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
   }
 }

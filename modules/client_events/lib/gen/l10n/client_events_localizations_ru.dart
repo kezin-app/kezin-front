@@ -467,6 +467,203 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
       'Укажите возраст или пол либо уберите ограничение';
 
   @override
+  String get eventPlaceTitle => 'Место встречи';
+
+  @override
+  String get eventPlaceTabPlaces => 'Популярные места';
+
+  @override
+  String get eventPlaceTabAddress => 'Ввести адрес';
+
+  @override
+  String get eventPlaceSearchLabel => 'Поиск по названию';
+
+  @override
+  String get eventPlaceFitsCategory => 'Подходит к моей категории';
+
+  @override
+  String get eventPlaceGroupNature => 'Природа';
+
+  @override
+  String get eventPlaceGroupVenues => 'Заведения';
+
+  @override
+  String get eventPlaceEmptyTitle => 'Места не найдены';
+
+  @override
+  String get eventPlaceEmptyDescription =>
+      'Попробуйте другое название или введите адрес.';
+
+  @override
+  String get eventPlaceErrorTitle => 'Места не загрузились';
+
+  @override
+  String get eventPlaceErrorDescription => 'Адрес можно ввести вручную.';
+
+  @override
+  String get eventPlaceRetry => 'Повторить';
+
+  @override
+  String eventPlaceUpcoming(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count встречи',
+      many: '$count встреч',
+      few: '$count встречи',
+      one: '1 встреча',
+      zero: 'Встреч пока нет',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventPlaceHoursOpen(String hours) {
+    return 'Открыто $hours';
+  }
+
+  @override
+  String get eventPlaceClosedOnDate => 'В эту дату закрыто';
+
+  @override
+  String get eventPlaceHoursUnknown => 'Часы работы не указаны';
+
+  @override
+  String eventPlaceAsOf(String date) {
+    return 'По состоянию на $date';
+  }
+
+  @override
+  String get eventPlacePassRequired => 'Нужен пропуск';
+
+  @override
+  String get eventPlaceDetailTitle => 'Место';
+
+  @override
+  String get eventPlaceChoose => 'Выбрать это место';
+
+  @override
+  String get eventPlaceAbout => 'О месте';
+
+  @override
+  String get eventPlaceHowToGet => 'Как добраться';
+
+  @override
+  String get eventPlaceTips => 'Советы';
+
+  @override
+  String get eventPlaceWeeklyHours => 'Часы работы';
+
+  @override
+  String get eventPlaceDayClosed => 'Закрыто';
+
+  @override
+  String get eventPlaceClosedAtTime => 'Место закрыто в это время';
+
+  @override
+  String get eventPlaceAddressLabel => 'Адрес';
+
+  @override
+  String get eventPlaceAddressHint => 'Улица, дом или ориентир';
+
+  @override
+  String get eventPlaceAddressNoResults => 'Адреса не найдены';
+
+  @override
+  String get eventPlaceAddressUnavailableTitle => 'Поиск адреса недоступен';
+
+  @override
+  String get eventPlaceAddressUnavailableDescription =>
+      'Можно сохранить адрес в том виде, как вы его ввели.';
+
+  @override
+  String get eventPlaceUseTyped => 'Использовать этот адрес';
+
+  @override
+  String get eventEditorLocationLabel => 'Место события';
+
+  @override
+  String get eventEditorLocationChoose => 'Выберите место или введите адрес';
+
+  @override
+  String get eventEditorLocationChange => 'Изменить';
+
+  @override
+  String get eventEditorLocationNoPoint => 'Точка на карте пока не задана';
+
+  @override
+  String get eventEditorMeetingPointLabel => 'Точка сбора (необязательно)';
+
+  @override
+  String get eventEditorMeetingPointAdd => 'Добавить точку сбора';
+
+  @override
+  String get eventEditorMeetingPointRemove => 'Убрать';
+
+  @override
+  String get eventEditorMeetingNoteLabel => 'Пояснение к точке сбора';
+
+  @override
+  String get eventEditorPhotosLabel => 'Фото';
+
+  @override
+  String get eventEditorPhotosHint =>
+      'До 5 фото в формате JPEG, PNG или HEIC, до 10 МБ каждое. Первое — обложка.';
+
+  @override
+  String get eventEditorPhotosAdd => 'Добавить фото';
+
+  @override
+  String get eventEditorPhotoAltLabel => 'Описание фото';
+
+  @override
+  String get eventEditorPhotoAltHelper =>
+      'Опишите, что на фото, для тех, кто его не видит.';
+
+  @override
+  String get eventEditorPhotoCover => 'Обложка';
+
+  @override
+  String get eventEditorPhotoMoveUp => 'Выше';
+
+  @override
+  String get eventEditorPhotoMoveDown => 'Ниже';
+
+  @override
+  String get eventEditorPhotoRemove => 'Убрать фото';
+
+  @override
+  String eventEditorPhotoUploading(String filename) {
+    return 'Загружаем $filename';
+  }
+
+  @override
+  String eventEditorPhotoTooLarge(String filename) {
+    return '$filename больше 10 МБ';
+  }
+
+  @override
+  String eventEditorPhotoUnsupported(String filename) {
+    return '$filename — не фото JPEG, PNG или HEIC';
+  }
+
+  @override
+  String eventEditorPhotoUnreadable(String filename) {
+    return '$filename не подошло и было убрано';
+  }
+
+  @override
+  String eventEditorPhotoFailed(String filename) {
+    return '$filename не загрузилось. Попробуйте добавить снова.';
+  }
+
+  @override
+  String get eventEditorPhotoDismiss => 'Понятно';
+
+  @override
+  String get eventEditorErrorPhotoAlt => 'Опишите это фото';
+
+  @override
   String get eventActionJoin => 'Присоединиться';
 
   @override

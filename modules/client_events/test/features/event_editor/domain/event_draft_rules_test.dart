@@ -1,3 +1,4 @@
+import 'package:client_events/src/features/event_editor/domain/entities/draft_photo.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft_options.dart';
 import 'package:client_events/src/features/event_editor/domain/rules/almaty_time.dart';
@@ -22,6 +23,7 @@ void main() {
       EventDraftField.category,
       EventDraftField.startAt,
       EventDraftField.endAt,
+      EventDraftField.location,
       EventDraftField.capacity,
       EventDraftField.languages,
     });
@@ -97,6 +99,85 @@ void main() {
           ),
         ).keys,
         {EventDraftField.endAt},
+      );
+    });
+  });
+
+  group('location (R6, S7)', () {
+    test('a blank address is required', () {
+      expect(
+        check(
+          validDraft().copyWith(location: const DraftLocation(address: ' ')),
+        )[EventDraftField.location],
+        EventDraftIssue.required,
+      );
+    });
+
+    test('an address typed without a point is allowed in the Draft', () {
+      expect(
+        check(
+          validDraft().copyWith(
+            location: const DraftLocation(address: 'Abay 10'),
+          ),
+        ),
+        isEmpty,
+      );
+    });
+
+    test('a meeting point note over 200 characters is refused', () {
+      expect(
+        check(
+          validDraft().copyWith(
+            meetingPoint: DraftMeetingPoint(address: 'Gate', note: 'a' * 201),
+          ),
+        ),
+        {EventDraftField.meetingPoint: EventDraftIssue.tooLong},
+      );
+    });
+  });
+
+  group('photos (R7, A17, AC15)', () {
+    const described = DraftPhoto(mediaId: 'm-1', url: 'u', altText: 'Summit');
+
+    test('described photos are valid', () {
+      expect(check(validDraft().copyWith(photos: [described])), isEmpty);
+    });
+
+    test('a photo without a description blocks publication', () {
+      expect(
+        check(
+          validDraft().copyWith(
+            photos: [
+              described,
+              const DraftPhoto(mediaId: 'm-2', url: 'u'),
+            ],
+          ),
+        ),
+        {EventDraftField.photos: EventDraftIssue.required},
+      );
+    });
+
+    test('a blank description counts as none', () {
+      expect(
+        check(
+          validDraft().copyWith(
+            photos: [const DraftPhoto(mediaId: 'm-2', url: 'u', altText: '  ')],
+          ),
+        )[EventDraftField.photos],
+        EventDraftIssue.required,
+      );
+    });
+
+    test('a description over 120 characters is too long', () {
+      expect(
+        check(
+          validDraft().copyWith(
+            photos: [
+              DraftPhoto(mediaId: 'm-2', url: 'u', altText: 'a' * 121),
+            ],
+          ),
+        )[EventDraftField.photos],
+        EventDraftIssue.tooLong,
       );
     });
   });

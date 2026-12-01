@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:client_feed/src/common/feed_mode/domain/entities/feed_mode.dart';
+import 'package:client_feed/src/common/filters/domain/entities/feed_filters.dart';
 import 'package:client_feed/src/features/feed/data/api/kezin_feed_api.dart';
 import 'package:client_feed/src/features/feed/data/datasources/feed_remote_data_source.dart';
 import 'package:client_feed/src/features/feed/data/mappers/feed_mapper.dart';
@@ -154,6 +155,11 @@ void main() {
         cityId: any(named: 'cityId'),
         mode: any(named: 'mode'),
         rankingInterestIds: any(named: 'rankingInterestIds'),
+        categoryIds: any(named: 'categoryIds'),
+        dateFrom: any(named: 'dateFrom'),
+        dateTo: any(named: 'dateTo'),
+        languages: any(named: 'languages'),
+        hasFreeSeats: any(named: 'hasFreeSeats'),
       ),
     ).thenAnswer((_) async => _decode(json));
 
@@ -164,6 +170,11 @@ void main() {
         cityId: any(named: 'cityId'),
         mode: any(named: 'mode'),
         rankingInterestIds: any(named: 'rankingInterestIds'),
+        categoryIds: any(named: 'categoryIds'),
+        dateFrom: any(named: 'dateFrom'),
+        dateTo: any(named: 'dateTo'),
+        languages: any(named: 'languages'),
+        hasFreeSeats: any(named: 'hasFreeSeats'),
       ),
     ).thenThrow(error);
 
@@ -235,6 +246,126 @@ void main() {
         await repository.readCachedFeed(mode: FeedMode.personalized),
         isNull,
       );
+    });
+
+    test('sends the filters and caches no filtered page', () async {
+      answer(pageJson([cardJson()]));
+
+      await repository.loadFeed(
+        page: 1,
+        query: const FeedQuery(
+          categoryIds: ['c-1'],
+          dateFrom: '2026-12-05',
+          dateTo: '2026-12-06',
+          languages: ['kk'],
+          hasFreeSeats: true,
+        ),
+      );
+
+      expect(stored, isEmpty);
+      verify(
+        () => remote.listFeed(
+          page: 1,
+          limit: 20,
+          categoryIds: ['c-1'],
+          dateFrom: '2026-12-05',
+          dateTo: '2026-12-06',
+          languages: ['kk'],
+          hasFreeSeats: true,
+        ),
+      ).called(1);
+    });
+
+    group('search', () {
+      void answerSearch(Map<String, Object?> json) => when(
+        () => remote.searchEvents(
+          text: any(named: 'text'),
+          page: any(named: 'page'),
+          limit: any(named: 'limit'),
+          cityId: any(named: 'cityId'),
+          categoryIds: any(named: 'categoryIds'),
+          dateFrom: any(named: 'dateFrom'),
+          dateTo: any(named: 'dateTo'),
+          languages: any(named: 'languages'),
+          hasFreeSeats: any(named: 'hasFreeSeats'),
+        ),
+      ).thenAnswer((_) async => _decode(json));
+
+      test(
+        'sends the text, the city and the filters, caches nothing',
+        () async {
+          answerSearch(pageJson([cardJson()], hasNext: true));
+
+          final result = await repository.searchEvents(
+            text: 'volley',
+            page: 2,
+            cityId: 'city-1',
+            query: const FeedQuery(hasFreeSeats: true, languages: ['ru']),
+          );
+
+          expect(
+            result.getOrElse(() => throw StateError('left')).hasNext,
+            isTrue,
+          );
+          verify(
+            () => remote.searchEvents(
+              text: 'volley',
+              page: 2,
+              limit: 20,
+              cityId: 'city-1',
+              languages: ['ru'],
+              hasFreeSeats: true,
+            ),
+          ).called(1);
+          expect(stored, isEmpty);
+        },
+      );
+
+      test('RATE_LIMITED (429) is a rate limit failure', () async {
+        when(
+          () => remote.searchEvents(
+            text: any(named: 'text'),
+            page: any(named: 'page'),
+            limit: any(named: 'limit'),
+            cityId: any(named: 'cityId'),
+            categoryIds: any(named: 'categoryIds'),
+            dateFrom: any(named: 'dateFrom'),
+            dateTo: any(named: 'dateTo'),
+            languages: any(named: 'languages'),
+            hasFreeSeats: any(named: 'hasFreeSeats'),
+          ),
+        ).thenThrow(_status(429, 'RATE_LIMITED'));
+
+        final result = await repository.searchEvents(text: 'ab', page: 1);
+
+        expect(
+          result.fold((failure) => failure, (_) => null),
+          isA<FeedRateLimitedFailure>(),
+        );
+      });
+
+      test('a response off the contract is a failure', () async {
+        when(
+          () => remote.searchEvents(
+            text: any(named: 'text'),
+            page: any(named: 'page'),
+            limit: any(named: 'limit'),
+            cityId: any(named: 'cityId'),
+            categoryIds: any(named: 'categoryIds'),
+            dateFrom: any(named: 'dateFrom'),
+            dateTo: any(named: 'dateTo'),
+            languages: any(named: 'languages'),
+            hasFreeSeats: any(named: 'hasFreeSeats'),
+          ),
+        ).thenThrow(StateError('bad'));
+
+        final result = await repository.searchEvents(text: 'ab', page: 1);
+
+        expect(
+          result.fold((failure) => failure, (_) => null),
+          isA<InvalidResponseFailure>(),
+        );
+      });
     });
 
     test('does not cache later pages', () async {

@@ -451,6 +451,318 @@ abstract class ClientFeedLocalizations {
   /// In en, this message translates to:
   /// **'Order events by start time, without your interests.'**
   String get feedModeDescription;
+
+  /// Label of the button that opens the filter sheet (BRQ-03 S3).
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get filtersButton;
+
+  /// Label of the filter button when {count} filters are active (S3 step 3).
+  ///
+  /// In en, this message translates to:
+  /// **'Filters ({count})'**
+  String filtersButtonCount(int count);
+
+  /// Title of the filter sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get filtersSheetTitle;
+
+  /// Title of the city group of the filter sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get filtersCityTitle;
+
+  /// Title of the interests group of the filter sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Interests'**
+  String get filtersInterestsTitle;
+
+  /// Title of the date group of the filter sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get filtersDateTitle;
+
+  /// Date filter: today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get filtersDateToday;
+
+  /// Date filter: tomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get filtersDateTomorrow;
+
+  /// Date filter: this weekend.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekend'**
+  String get filtersDateWeekend;
+
+  /// Date filter: the person picks the dates.
+  ///
+  /// In en, this message translates to:
+  /// **'Own dates'**
+  String get filtersDateCustom;
+
+  /// A range of own dates, for example 5 Dec – 8 Dec.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} – {to}'**
+  String filtersDateRange(String from, String to);
+
+  /// Title of the date range picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose dates'**
+  String get filtersDateRangeTitle;
+
+  /// Apply button of the date range picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get filtersDateRangeApply;
+
+  /// Cancel button of the date range picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get filtersDateRangeCancel;
+
+  /// Title of the event language group.
+  ///
+  /// In en, this message translates to:
+  /// **'Event language'**
+  String get filtersLanguageTitle;
+
+  /// Helper of the event language group.
+  ///
+  /// In en, this message translates to:
+  /// **'You can choose several'**
+  String get filtersLanguageHelper;
+
+  /// Event language: Kazakh.
+  ///
+  /// In en, this message translates to:
+  /// **'Kazakh'**
+  String get filtersLanguageKk;
+
+  /// Event language: Russian.
+  ///
+  /// In en, this message translates to:
+  /// **'Russian'**
+  String get filtersLanguageRu;
+
+  /// Event language: English.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get filtersLanguageEn;
+
+  /// Title of the free seats group.
+  ///
+  /// In en, this message translates to:
+  /// **'Seats'**
+  String get filtersFreeSeatsTitle;
+
+  /// Switch that hides full events (BRQ-03 AC5).
+  ///
+  /// In en, this message translates to:
+  /// **'Has free seats'**
+  String get filtersFreeSeatsLabel;
+
+  /// Description of the free seats switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Full events are hidden.'**
+  String get filtersFreeSeatsDescription;
+
+  /// Button that clears all filters of the sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get filtersReset;
+
+  /// Apply button while the number of matches is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'Show events'**
+  String get filtersApply;
+
+  /// Apply button with the live number of matches (S3 step 2).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Show {count} event} other{Show {count} events}}'**
+  String filtersApplyCount(int count);
+
+  /// Title when the cities and interests could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the filters'**
+  String get filtersErrorTitle;
+
+  /// Chip of the active free seats filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Has free seats'**
+  String get filtersChipFreeSeats;
+
+  /// Chip of the city filter when its name is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get filtersChipCity;
+
+  /// Chip of an interest filter when its name is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest'**
+  String get filtersChipInterest;
+
+  /// Title of the feed when the filters match nothing (BRQ-03 A9).
+  ///
+  /// In en, this message translates to:
+  /// **'No events match your filters'**
+  String get feedFilteredEmptyTitle;
+
+  /// Description of the filtered empty feed.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the filters or reset them.'**
+  String get feedFilteredEmptyDescription;
+
+  /// Action of the filtered empty feed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset filters'**
+  String get feedFiltersReset;
+
+  /// Placeholder of the search bar (BRQ-03 S4).
+  ///
+  /// In en, this message translates to:
+  /// **'Search events'**
+  String get searchPlaceholder;
+
+  /// Accessible name of the Back button of the search screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get searchBack;
+
+  /// Header of the recent queries (S4 step 1).
+  ///
+  /// In en, this message translates to:
+  /// **'Recent searches'**
+  String get searchRecentTitle;
+
+  /// Action that forgets all recent queries.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear history'**
+  String get searchClearHistory;
+
+  /// Title of the popular categories (S4 step 1).
+  ///
+  /// In en, this message translates to:
+  /// **'Popular categories'**
+  String get searchPopularTitle;
+
+  /// Hint of the search screen with no history.
+  ///
+  /// In en, this message translates to:
+  /// **'Type at least 2 characters to search events by title or description.'**
+  String get searchHint;
+
+  /// Title when no event matches the query (BRQ-03 A4).
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found'**
+  String get searchEmptyTitle;
+
+  /// Description when no event matches the query.
+  ///
+  /// In en, this message translates to:
+  /// **'Try other words.'**
+  String get searchEmptyDescription;
+
+  /// Description when no event matches the query and filters are active.
+  ///
+  /// In en, this message translates to:
+  /// **'Try other words or reset the filters.'**
+  String get searchEmptyFilteredDescription;
+
+  /// Action that empties the search field (A4).
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get searchClear;
+
+  /// Action that opens the event form (BRQ-03 S5, A11, A12).
+  ///
+  /// In en, this message translates to:
+  /// **'Create an event'**
+  String get feedCreateEvent;
+
+  /// Action under a short feed that opens the filters (BRQ-03 S5).
+  ///
+  /// In en, this message translates to:
+  /// **'Widen filters'**
+  String get feedWidenFilters;
+
+  /// Title of the block under a feed of fewer than 3 events (S5).
+  ///
+  /// In en, this message translates to:
+  /// **'Not many events yet'**
+  String get feedFewTitle;
+
+  /// Description of the block under a short feed.
+  ///
+  /// In en, this message translates to:
+  /// **'Start your own, or widen the filters to see more.'**
+  String get feedFewDescription;
+
+  /// Title of the block of a city with no upcoming events (A12).
+  ///
+  /// In en, this message translates to:
+  /// **'Be the first'**
+  String get feedBeFirstTitle;
+
+  /// Description of the "Be the first" block.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no upcoming events in your city yet. Start one and others can join.'**
+  String get feedBeFirstDescription;
+
+  /// Title of the popular places of an empty city (A12).
+  ///
+  /// In en, this message translates to:
+  /// **'Popular places'**
+  String get popularPlacesTitle;
+
+  /// Activity label of a popular place without events (A12, AC13).
+  ///
+  /// In en, this message translates to:
+  /// **'No events yet'**
+  String get popularPlacesNoEvents;
+
+  /// Action of a popular place that starts an event there.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an event here'**
+  String get popularPlacesCreateHere;
+
+  /// Accessible name of the create here action of a place.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an event at {place}'**
+  String popularPlacesCreateHereFor(String place);
 }
 
 class _ClientFeedLocalizationsDelegate

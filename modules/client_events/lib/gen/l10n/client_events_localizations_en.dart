@@ -464,6 +464,202 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
       'Set an age or a gender, or remove the restriction';
 
   @override
+  String get eventPlaceTitle => 'Event location';
+
+  @override
+  String get eventPlaceTabPlaces => 'Popular places';
+
+  @override
+  String get eventPlaceTabAddress => 'Enter address';
+
+  @override
+  String get eventPlaceSearchLabel => 'Search by name';
+
+  @override
+  String get eventPlaceFitsCategory => 'Fits my category';
+
+  @override
+  String get eventPlaceGroupNature => 'Nature';
+
+  @override
+  String get eventPlaceGroupVenues => 'Venues';
+
+  @override
+  String get eventPlaceEmptyTitle => 'No places found';
+
+  @override
+  String get eventPlaceEmptyDescription =>
+      'Try another name or enter an address.';
+
+  @override
+  String get eventPlaceErrorTitle => 'Places did not load';
+
+  @override
+  String get eventPlaceErrorDescription => 'You can still enter an address.';
+
+  @override
+  String get eventPlaceRetry => 'Try again';
+
+  @override
+  String eventPlaceUpcoming(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count meetups',
+      one: '1 meetup',
+      zero: 'No meetups yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventPlaceHoursOpen(String hours) {
+    return 'Open $hours';
+  }
+
+  @override
+  String get eventPlaceClosedOnDate => 'Closed on this date';
+
+  @override
+  String get eventPlaceHoursUnknown => 'Hours not specified';
+
+  @override
+  String eventPlaceAsOf(String date) {
+    return 'As of $date';
+  }
+
+  @override
+  String get eventPlacePassRequired => 'Pass required';
+
+  @override
+  String get eventPlaceDetailTitle => 'Place';
+
+  @override
+  String get eventPlaceChoose => 'Choose this place';
+
+  @override
+  String get eventPlaceAbout => 'About the place';
+
+  @override
+  String get eventPlaceHowToGet => 'How to get there';
+
+  @override
+  String get eventPlaceTips => 'Tips';
+
+  @override
+  String get eventPlaceWeeklyHours => 'Opening hours';
+
+  @override
+  String get eventPlaceDayClosed => 'Closed';
+
+  @override
+  String get eventPlaceClosedAtTime => 'The place is closed at this time';
+
+  @override
+  String get eventPlaceAddressLabel => 'Address';
+
+  @override
+  String get eventPlaceAddressHint => 'Street, building or landmark';
+
+  @override
+  String get eventPlaceAddressNoResults => 'No addresses found';
+
+  @override
+  String get eventPlaceAddressUnavailableTitle =>
+      'Address search is unavailable';
+
+  @override
+  String get eventPlaceAddressUnavailableDescription =>
+      'You can save the address as you typed it.';
+
+  @override
+  String get eventPlaceUseTyped => 'Use this address';
+
+  @override
+  String get eventEditorLocationLabel => 'Event location';
+
+  @override
+  String get eventEditorLocationChoose => 'Choose a place or enter an address';
+
+  @override
+  String get eventEditorLocationChange => 'Change';
+
+  @override
+  String get eventEditorLocationNoPoint => 'The map point is not set yet';
+
+  @override
+  String get eventEditorMeetingPointLabel => 'Meeting point (optional)';
+
+  @override
+  String get eventEditorMeetingPointAdd => 'Add a meeting point';
+
+  @override
+  String get eventEditorMeetingPointRemove => 'Remove';
+
+  @override
+  String get eventEditorMeetingNoteLabel => 'Note for the meeting point';
+
+  @override
+  String get eventEditorPhotosLabel => 'Photos';
+
+  @override
+  String get eventEditorPhotosHint =>
+      'Up to 5 photos, JPEG, PNG or HEIC, up to 10 MB each. The first one is the cover.';
+
+  @override
+  String get eventEditorPhotosAdd => 'Add photos';
+
+  @override
+  String get eventEditorPhotoAltLabel => 'Photo description';
+
+  @override
+  String get eventEditorPhotoAltHelper =>
+      'Describe what the photo shows, for people who cannot see it.';
+
+  @override
+  String get eventEditorPhotoCover => 'Cover';
+
+  @override
+  String get eventEditorPhotoMoveUp => 'Move up';
+
+  @override
+  String get eventEditorPhotoMoveDown => 'Move down';
+
+  @override
+  String get eventEditorPhotoRemove => 'Remove photo';
+
+  @override
+  String eventEditorPhotoUploading(String filename) {
+    return 'Uploading $filename';
+  }
+
+  @override
+  String eventEditorPhotoTooLarge(String filename) {
+    return '$filename is over 10 MB';
+  }
+
+  @override
+  String eventEditorPhotoUnsupported(String filename) {
+    return '$filename is not a JPEG, PNG or HEIC photo';
+  }
+
+  @override
+  String eventEditorPhotoUnreadable(String filename) {
+    return '$filename could not be used and was removed';
+  }
+
+  @override
+  String eventEditorPhotoFailed(String filename) {
+    return '$filename did not upload. Try adding it again.';
+  }
+
+  @override
+  String get eventEditorPhotoDismiss => 'Got it';
+
+  @override
+  String get eventEditorErrorPhotoAlt => 'Describe this photo';
+
+  @override
   String get eventActionJoin => 'Join';
 
   @override

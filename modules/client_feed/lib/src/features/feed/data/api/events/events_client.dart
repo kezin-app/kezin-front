@@ -33,6 +33,21 @@ class EventsClient {
     /// Guests only (device setting, BRQ-03 R7): personalized or non_personalized. Ignored for users, whose mode is stored on the server.
     String? mode,
     List<String>? rankingInterestIds,
+
+    /// Filter "Interests": only these categories.
+    List<String>? categoryIds,
+
+    /// Filter: start date from, YYYY-MM-DD (Asia/Almaty, inclusive).
+    String? dateFrom,
+
+    /// Filter: start date to, YYYY-MM-DD (Asia/Almaty, inclusive).
+    String? dateTo,
+
+    /// Filter: event language (ru, kk, en).
+    List<String>? languages,
+
+    /// Filter: hide full events (BRQ-03 AC5).
+    bool? hasFreeSeats,
   }) async {
     final _options = (options ?? Options()).copyWith(
       method: "GET",
@@ -54,6 +69,81 @@ class EventsClient {
             rankingInterestIds,
             ListFormat.multi,
           ),
+        if (categoryIds != null)
+          "category_ids": ListParam(categoryIds, ListFormat.multi),
+        if (dateFrom != null) "date_from": dateFrom,
+        if (dateTo != null) "date_to": dateTo,
+        if (languages != null)
+          "languages": ListParam(languages, ListFormat.multi),
+        if (hasFreeSeats != null) "has_free_seats": hasFreeSeats,
+      },
+      cancelToken: cancelToken,
+    );
+    return models.EventFeedResponse.fromJson(
+      response.data as Map<String, Object?>,
+    );
+  }
+
+  /// Search events
+  ///
+  /// Case-insensitive search of title and description of Public Events in the city, in any language (no translation); active filters apply. Errors: SEARCH_QUERY_TOO_SHORT (422), CITY_INVALID (422), RATE_LIMITED (429). Trace: BRQ-03 S4, A4, A7, AC6.
+  Future<models.EventFeedResponse> eventsSearchEvents({
+    Map<String, Object?> extra = const {
+      "openapi.servers": [
+        {"url": "https://api.kezin.kz"},
+      ],
+      "openapi.security": [
+        {},
+        {"UserBearer": []},
+      ],
+      "openapi.securitySchemes": {},
+    },
+    CancelToken? cancelToken,
+    Options? options,
+
+    /// At least 2 characters.
+    required String q,
+    int? pageNumber,
+    int? limit,
+    String? cityId,
+
+    /// Filter "Interests": only these categories.
+    List<String>? categoryIds,
+
+    /// Filter: start date from, YYYY-MM-DD (Asia/Almaty, inclusive).
+    String? dateFrom,
+
+    /// Filter: start date to, YYYY-MM-DD (Asia/Almaty, inclusive).
+    String? dateTo,
+
+    /// Filter: event language (ru, kk, en).
+    List<String>? languages,
+
+    /// Filter: hide full events (BRQ-03 AC5).
+    bool? hasFreeSeats,
+  }) async {
+    final _options = (options ?? Options()).copyWith(
+      method: "GET",
+      responseType: ResponseType.json,
+      extra: {...?options?.extra, ...extra},
+      headers: {...?options?.headers, 'Accept': "application/json"},
+      validateStatus: (status) => status != null && (status == 200),
+    );
+    final response = await _transport.request<dynamic>(
+      "/v1/feed/search",
+      options: _options,
+      queryParameters: <String, Object?>{
+        "q": q,
+        if (pageNumber != null) "page_number": pageNumber,
+        if (limit != null) "limit": limit,
+        if (cityId != null) "city_id": cityId,
+        if (categoryIds != null)
+          "category_ids": ListParam(categoryIds, ListFormat.multi),
+        if (dateFrom != null) "date_from": dateFrom,
+        if (dateTo != null) "date_to": dateTo,
+        if (languages != null)
+          "languages": ListParam(languages, ListFormat.multi),
+        if (hasFreeSeats != null) "has_free_seats": hasFreeSeats,
       },
       cancelToken: cancelToken,
     );

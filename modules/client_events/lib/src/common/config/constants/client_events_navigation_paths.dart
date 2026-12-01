@@ -5,4 +5,9 @@ abstract final class ClientEventsNavigationPaths {
 
   /// A root path: the event form sits over the whole app (Story 105.1).
   static const String eventEditor = '/create-event';
+
+  /// Root paths over the whole app (Story 105.2): the Event Location picker
+  /// and the details of a catalog place.
+  static const String eventPlacePicker = '/create-event/place';
+  static const String eventPlaceDetail = '/create-event/place/detail';
 }

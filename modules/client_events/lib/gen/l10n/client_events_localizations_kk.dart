@@ -462,6 +462,202 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
       'Жасын немесе жынысын көрсетіңіз не шектеуді алып тастаңыз';
 
   @override
+  String get eventPlaceTitle => 'Кездесу орны';
+
+  @override
+  String get eventPlaceTabPlaces => 'Танымал орындар';
+
+  @override
+  String get eventPlaceTabAddress => 'Мекенжайды енгізу';
+
+  @override
+  String get eventPlaceSearchLabel => 'Атауы бойынша іздеу';
+
+  @override
+  String get eventPlaceFitsCategory => 'Санатыма сәйкес';
+
+  @override
+  String get eventPlaceGroupNature => 'Табиғат';
+
+  @override
+  String get eventPlaceGroupVenues => 'Орындар';
+
+  @override
+  String get eventPlaceEmptyTitle => 'Орындар табылмады';
+
+  @override
+  String get eventPlaceEmptyDescription =>
+      'Басқа атауды көріңіз немесе мекенжайды енгізіңіз.';
+
+  @override
+  String get eventPlaceErrorTitle => 'Орындар жүктелмеді';
+
+  @override
+  String get eventPlaceErrorDescription => 'Мекенжайды қолмен енгізуге болады.';
+
+  @override
+  String get eventPlaceRetry => 'Қайталау';
+
+  @override
+  String eventPlaceUpcoming(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count кездесу',
+      one: '1 кездесу',
+      zero: 'Кездесулер әзірге жоқ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventPlaceHoursOpen(String hours) {
+    return 'Ашық $hours';
+  }
+
+  @override
+  String get eventPlaceClosedOnDate => 'Бұл күні жабық';
+
+  @override
+  String get eventPlaceHoursUnknown => 'Жұмыс уақыты көрсетілмеген';
+
+  @override
+  String eventPlaceAsOf(String date) {
+    return '$date жағдайы бойынша';
+  }
+
+  @override
+  String get eventPlacePassRequired => 'Рұқсатнама қажет';
+
+  @override
+  String get eventPlaceDetailTitle => 'Орын';
+
+  @override
+  String get eventPlaceChoose => 'Осы орынды таңдау';
+
+  @override
+  String get eventPlaceAbout => 'Орын туралы';
+
+  @override
+  String get eventPlaceHowToGet => 'Қалай жетуге болады';
+
+  @override
+  String get eventPlaceTips => 'Кеңестер';
+
+  @override
+  String get eventPlaceWeeklyHours => 'Жұмыс уақыты';
+
+  @override
+  String get eventPlaceDayClosed => 'Жабық';
+
+  @override
+  String get eventPlaceClosedAtTime => 'Орын осы уақытта жабық';
+
+  @override
+  String get eventPlaceAddressLabel => 'Мекенжай';
+
+  @override
+  String get eventPlaceAddressHint => 'Көше, үй немесе бағдар';
+
+  @override
+  String get eventPlaceAddressNoResults => 'Мекенжайлар табылмады';
+
+  @override
+  String get eventPlaceAddressUnavailableTitle => 'Мекенжай іздеу қолжетімсіз';
+
+  @override
+  String get eventPlaceAddressUnavailableDescription =>
+      'Мекенжайды өзіңіз енгізгендей сақтауға болады.';
+
+  @override
+  String get eventPlaceUseTyped => 'Осы мекенжайды қолдану';
+
+  @override
+  String get eventEditorLocationLabel => 'Іс-шара орны';
+
+  @override
+  String get eventEditorLocationChoose =>
+      'Орынды таңдаңыз немесе мекенжайды енгізіңіз';
+
+  @override
+  String get eventEditorLocationChange => 'Өзгерту';
+
+  @override
+  String get eventEditorLocationNoPoint => 'Картадағы нүкте әзірге қойылмаған';
+
+  @override
+  String get eventEditorMeetingPointLabel => 'Кездесу нүктесі (міндетті емес)';
+
+  @override
+  String get eventEditorMeetingPointAdd => 'Кездесу нүктесін қосу';
+
+  @override
+  String get eventEditorMeetingPointRemove => 'Алып тастау';
+
+  @override
+  String get eventEditorMeetingNoteLabel => 'Кездесу нүктесіне түсініктеме';
+
+  @override
+  String get eventEditorPhotosLabel => 'Фото';
+
+  @override
+  String get eventEditorPhotosHint =>
+      '5 фотоға дейін, JPEG, PNG немесе HEIC, әрқайсысы 10 МБ-қа дейін. Біріншісі — мұқаба.';
+
+  @override
+  String get eventEditorPhotosAdd => 'Фото қосу';
+
+  @override
+  String get eventEditorPhotoAltLabel => 'Фото сипаттамасы';
+
+  @override
+  String get eventEditorPhotoAltHelper =>
+      'Фотода не бар екенін, оны көре алмайтындарға сипаттаңыз.';
+
+  @override
+  String get eventEditorPhotoCover => 'Мұқаба';
+
+  @override
+  String get eventEditorPhotoMoveUp => 'Жоғары';
+
+  @override
+  String get eventEditorPhotoMoveDown => 'Төмен';
+
+  @override
+  String get eventEditorPhotoRemove => 'Фотоны алып тастау';
+
+  @override
+  String eventEditorPhotoUploading(String filename) {
+    return '$filename жүктелуде';
+  }
+
+  @override
+  String eventEditorPhotoTooLarge(String filename) {
+    return '$filename 10 МБ-тан үлкен';
+  }
+
+  @override
+  String eventEditorPhotoUnsupported(String filename) {
+    return '$filename — JPEG, PNG немесе HEIC фотосы емес';
+  }
+
+  @override
+  String eventEditorPhotoUnreadable(String filename) {
+    return '$filename жарамады және алынып тасталды';
+  }
+
+  @override
+  String eventEditorPhotoFailed(String filename) {
+    return '$filename жүктелмеді. Қайта қосып көріңіз.';
+  }
+
+  @override
+  String get eventEditorPhotoDismiss => 'Түсінікті';
+
+  @override
+  String get eventEditorErrorPhotoAlt => 'Осы фотоны сипаттаңыз';
+
+  @override
   String get eventActionJoin => 'Қосылу';
 
   @override
