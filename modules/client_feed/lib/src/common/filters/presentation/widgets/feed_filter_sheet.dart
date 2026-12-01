@@ -1,4 +1,5 @@
 import 'package:client_feed/src/common/filters/domain/entities/feed_filters.dart';
+import 'package:client_feed/src/common/filters/presentation/blocs/feed_filters/feed_filters_bloc.dart';
 import 'package:client_feed/src/common/filters/presentation/blocs/filter_options/filter_options_bloc.dart';
 import 'package:client_feed/src/common/filters/presentation/blocs/filter_panel/filter_panel_bloc.dart';
 import 'package:client_feed/src/common/filters/presentation/helpers/filter_labels.dart';
@@ -16,6 +17,20 @@ import 'package:shared/ui_mobile.dart';
 /// applied, or null when the sheet was closed. Needs a [FilterOptionsBloc]
 /// above the opener; `create` builds the bloc of the draft.
 abstract final class FeedFilterSheet {
+  /// Opens the sheet for the filters applied now and applies what the person
+  /// chose, if it differs (the feed reloads on the `FeedFiltersBloc`).
+  static Future<void> openAndApply(
+    BuildContext context, {
+    required FilterPanelBloc Function() create,
+  }) async {
+    final bloc = context.read<FeedFiltersBloc>();
+    final current = bloc.state.filters;
+    final applied = await show(context, initial: current, create: create);
+    if (applied != null && applied != current) {
+      bloc.add(FeedFiltersEvent.applied(applied));
+    }
+  }
+
   static Future<FeedFilters?> show(
     BuildContext context, {
     required FeedFilters initial,

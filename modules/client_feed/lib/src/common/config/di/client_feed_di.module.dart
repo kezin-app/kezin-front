@@ -86,6 +86,20 @@ import 'package:client_feed/src/common/location/presentation/blocs/district_pick
     as _i310;
 import 'package:client_feed/src/common/location/presentation/blocs/near_you/near_you_bloc.dart'
     as _i927;
+import 'package:client_feed/src/common/popular_places/data/api/kezin_popular_places_api.dart'
+    as _i1;
+import 'package:client_feed/src/common/popular_places/data/datasources/popular_places_remote_data_source.dart'
+    as _i937;
+import 'package:client_feed/src/common/popular_places/data/di/popular_places_api_module.dart'
+    as _i741;
+import 'package:client_feed/src/common/popular_places/data/repositories/popular_places_repository_impl.dart'
+    as _i481;
+import 'package:client_feed/src/common/popular_places/domain/repositories/popular_places_repository.dart'
+    as _i536;
+import 'package:client_feed/src/common/popular_places/domain/usecases/load_popular_places_use_case.dart'
+    as _i905;
+import 'package:client_feed/src/common/popular_places/presentation/blocs/popular_places/popular_places_bloc.dart'
+    as _i178;
 import 'package:client_feed/src/features/feed/data/api/kezin_feed_api.dart'
     as _i575;
 import 'package:client_feed/src/features/feed/data/datasources/feed_remote_data_source.dart'
@@ -133,6 +147,7 @@ class ClientFeedPackageModule extends _i526.MicroPackageModule {
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
     final districtsApiModule = _$DistrictsApiModule();
+    final popularPlacesApiModule = _$PopularPlacesApiModule();
     final feedModeApiModule = _$FeedModeApiModule();
     final feedCountApiModule = _$FeedCountApiModule();
     final feedApiModule = _$FeedApiModule();
@@ -157,6 +172,11 @@ class ClientFeedPackageModule extends _i526.MicroPackageModule {
     );
     gh.lazySingleton<_i835.KezinCatalogDistrictsApi>(
       () => districtsApiModule.districtsApi(
+        gh<_i494.ApiClient>(instanceName: 'publicApiClient'),
+      ),
+    );
+    gh.lazySingleton<_i1.KezinPopularPlacesApi>(
+      () => popularPlacesApiModule.popularPlacesApi(
         gh<_i494.ApiClient>(instanceName: 'publicApiClient'),
       ),
     );
@@ -254,6 +274,11 @@ class ClientFeedPackageModule extends _i526.MicroPackageModule {
       () =>
           _i311.RemoveRecentSearchUseCase(gh<_i615.RecentSearchesRepository>()),
     );
+    gh.singleton<_i937.PopularPlacesRemoteDataSource>(
+      () => _i937.PopularPlacesRemoteDataSourceImpl(
+        gh<_i1.KezinPopularPlacesApi>(),
+      ),
+    );
     gh.lazySingleton<_i962.AcceptNearYouExplanationUseCase>(
       () => _i962.AcceptNearYouExplanationUseCase(
         gh<_i416.DeviceLocationRepository>(),
@@ -314,6 +339,11 @@ class ClientFeedPackageModule extends _i526.MicroPackageModule {
         gh<_i494.TokenStorage>(),
       ),
     );
+    gh.singleton<_i536.PopularPlacesRepository>(
+      () => _i481.PopularPlacesRepositoryImpl(
+        gh<_i937.PopularPlacesRemoteDataSource>(),
+      ),
+    );
     gh.singleton<_i216.DistrictsRepository>(
       () =>
           _i939.DistrictsRepositoryImpl(gh<_i778.DistrictsRemoteDataSource>()),
@@ -338,6 +368,16 @@ class ClientFeedPackageModule extends _i526.MicroPackageModule {
         gh<_i511.ClearRecentSearchesUseCase>(),
         gh<_i779.RememberSearchUseCase>(),
       ),
+    );
+    gh.lazySingleton<_i905.LoadPopularPlacesUseCase>(
+      () => _i905.LoadPopularPlacesUseCase(
+        gh<_i536.PopularPlacesRepository>(),
+        gh<_i494.TokenStorage>(),
+        gh<_i811.GuestChoicesStore>(),
+      ),
+    );
+    gh.factory<_i178.PopularPlacesBloc>(
+      () => _i178.PopularPlacesBloc(gh<_i905.LoadPopularPlacesUseCase>()),
     );
     gh.lazySingleton<_i816.ListNearYouDistrictsUseCase>(
       () => _i816.ListNearYouDistrictsUseCase(gh<_i216.DistrictsRepository>()),
@@ -364,6 +404,8 @@ class ClientFeedPackageModule extends _i526.MicroPackageModule {
 }
 
 class _$DistrictsApiModule extends _i207.DistrictsApiModule {}
+
+class _$PopularPlacesApiModule extends _i741.PopularPlacesApiModule {}
 
 class _$FeedModeApiModule extends _i456.FeedModeApiModule {}
 

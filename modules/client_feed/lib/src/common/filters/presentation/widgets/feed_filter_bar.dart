@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:client_feed/src/common/filters/domain/entities/feed_filters.dart';
 import 'package:client_feed/src/common/filters/presentation/blocs/feed_filters/feed_filters_bloc.dart';
 import 'package:client_feed/src/common/filters/presentation/blocs/filter_options/filter_options_bloc.dart';
@@ -59,14 +61,9 @@ class FeedFilterBar extends StatelessWidget {
               size: KezinButtonSize.small,
               leadingIcon: KezinIcons.filter,
               expand: false,
-              onPressed: () async {
-                final applied = await FeedFilterSheet.show(
-                  context,
-                  initial: filters,
-                  create: createPanel,
-                );
-                if (applied != null && applied != filters) apply(applied);
-              },
+              onPressed: () => unawaited(
+                FeedFilterSheet.openAndApply(context, create: createPanel),
+              ),
             ),
             if (chips.isNotEmpty)
               SingleChildScrollView(

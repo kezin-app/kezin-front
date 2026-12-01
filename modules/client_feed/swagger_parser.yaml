@@ -8,6 +8,7 @@
 # The feed mode slice (Story 103.4) is `openapi/feed_mode.yaml`, the operations
 # `users_get_settings` and `users_update_settings` reduced to `feed_mode`.
 # The count slice (Story 103.5) is `openapi/feed_count.yaml`, `events_count_feed`.
+# The places slice (Story 103.7) is `openapi/places.yaml`, `places_list_places`.
 # To update, replace the slice file and run, from this package:
 #   dart run swagger_parser
 #   dart run build_runner build --delete-conflicting-outputs
@@ -34,6 +35,11 @@ swagger_parser:
       output_directory: lib/src/common/feed_mode/data/api
       generation:
         root_api_class_name: KezinFeedModeApi
+    places:
+      schema_path: openapi/places.yaml
+      output_directory: lib/src/common/popular_places/data/api
+      generation:
+        root_api_class_name: KezinPopularPlacesApi
     feed_count:
       schema_path: openapi/feed_count.yaml
       output_directory: lib/src/common/filters/data/api

@@ -99,5 +99,15 @@
   "searchEmptyTitle": "Ештеңе табылмады",
   "searchEmptyDescription": "Басқа сөздерді қолданып көріңіз.",
   "searchEmptyFilteredDescription": "Басқа сөздерді қолданып көріңіз немесе сүзгілерді қалпына келтіріңіз.",
-  "searchClear": "Іздеуді тазалау"
+  "searchClear": "Іздеуді тазалау",
+  "feedCreateEvent": "Кездесу құру",
+  "feedWidenFilters": "Сүзгілерді кеңейту",
+  "feedFewTitle": "Кездесулер әлі аз",
+  "feedFewDescription": "Өзіңіздікін құрыңыз немесе көбірек көру үшін сүзгілерді кеңейтіңіз.",
+  "feedBeFirstTitle": "Бірінші болыңыз",
+  "feedBeFirstDescription": "Қалаңызда жақын арада кездесулер әлі жоқ. Біріншісін құрыңыз, басқалар қосыла алады.",
+  "popularPlacesTitle": "Танымал орындар",
+  "popularPlacesNoEvents": "Кездесулер әлі жоқ",
+  "popularPlacesCreateHere": "Осы жерде кездесу құру",
+  "popularPlacesCreateHereFor": "Кездесу құру: {place}"
 }

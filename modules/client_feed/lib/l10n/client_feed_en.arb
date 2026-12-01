@@ -453,5 +453,50 @@
   "searchClear": "Clear search",
   "@searchClear": {
     "description": "Action that empties the search field (A4)."
+  },
+  "feedCreateEvent": "Create an event",
+  "@feedCreateEvent": {
+    "description": "Action that opens the event form (BRQ-03 S5, A11, A12)."
+  },
+  "feedWidenFilters": "Widen filters",
+  "@feedWidenFilters": {
+    "description": "Action under a short feed that opens the filters (BRQ-03 S5)."
+  },
+  "feedFewTitle": "Not many events yet",
+  "@feedFewTitle": {
+    "description": "Title of the block under a feed of fewer than 3 events (S5)."
+  },
+  "feedFewDescription": "Start your own, or widen the filters to see more.",
+  "@feedFewDescription": {
+    "description": "Description of the block under a short feed."
+  },
+  "feedBeFirstTitle": "Be the first",
+  "@feedBeFirstTitle": {
+    "description": "Title of the block of a city with no upcoming events (A12)."
+  },
+  "feedBeFirstDescription": "There are no upcoming events in your city yet. Start one and others can join.",
+  "@feedBeFirstDescription": {
+    "description": "Description of the \"Be the first\" block."
+  },
+  "popularPlacesTitle": "Popular places",
+  "@popularPlacesTitle": {
+    "description": "Title of the popular places of an empty city (A12)."
+  },
+  "popularPlacesNoEvents": "No events yet",
+  "@popularPlacesNoEvents": {
+    "description": "Activity label of a popular place without events (A12, AC13)."
+  },
+  "popularPlacesCreateHere": "Create an event here",
+  "@popularPlacesCreateHere": {
+    "description": "Action of a popular place that starts an event there."
+  },
+  "popularPlacesCreateHereFor": "Create an event at {place}",
+  "@popularPlacesCreateHereFor": {
+    "description": "Accessible name of the create here action of a place.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
   }
 }
