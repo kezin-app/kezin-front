@@ -278,11 +278,11 @@
   "calendarSave": "Сохранить день",
   "calendarDayError": "Введите дату.",
   "calendarNoteError": "Примечание может содержать до 200 символов.",
-  "complianceEntryIncidents": "Инциденты безопасности",
+  "complianceEntryIncidents": "Инциденты защиты данных",
   "complianceEntryIncidentsDescription": "Зарегистрируйте инцидент и следите за временем на уведомление уполномоченного органа.",
-  "incidentsTitle": "Инциденты безопасности",
+  "incidentsTitle": "Инциденты защиты данных",
   "incidentsDescription": "Инциденты с персональными данными и срок уведомления уполномоченного органа: один рабочий день с момента обнаружения.",
-  "incidentsTableLabel": "Инциденты безопасности",
+  "incidentsTableLabel": "Инциденты защиты данных",
   "incidentsEmptyTitle": "Инцидентов нет",
   "incidentsEmptyDescription": "Ни один инцидент ещё не зарегистрирован.",
   "incidentsEmptyFilteredTitle": "Нет инцидентов с таким статусом",
@@ -400,5 +400,188 @@
       }
     }
   },
-  "incidentLoading": "Загрузка инцидента"
+  "incidentLoading": "Загрузка инцидента",
+  "incidentStepKindContain": "Локализовать инцидент",
+  "incidentStepKindAssess": "Оценить затронутые данные",
+  "incidentStepKindNotifyAuthority": "Уведомить уполномоченный орган",
+  "incidentStepKindNotifyUsers": "Уведомить затронутых пользователей",
+  "incidentStepKindRemediate": "Устранить последствия",
+  "incidentStepKindDocument": "Задокументировать",
+  "incidentStepKindNote": "Заметка",
+  "incidentChecklistTitle": "Чек-лист",
+  "incidentChecklistNotDone": "Ещё не выполнено",
+  "incidentChecklistDoneAt": "Выполнено {time}",
+  "@incidentChecklistDoneAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentStepRecord": "Записать шаг",
+  "incidentStepRecordSemantics": "Записать шаг: {step}",
+  "@incidentStepRecordSemantics": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentLogTitle": "Журнал шагов",
+  "incidentLogDescription": "Каждая запись хранится как была внесена. Добавьте заметку, чтобы дополнить или исправить прежнюю запись.",
+  "incidentLogEmpty": "Ни один шаг ещё не записан.",
+  "incidentLogAddNote": "Добавить заметку",
+  "incidentLogEntry": "{step}, {time}, {who}",
+  "@incidentLogEntry": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentLogEvidence": "Подтверждение: {reference}",
+  "@incidentLogEvidence": {
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentLogClassification": "Оценка: {value}",
+  "@incidentLogClassification": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentStepDialogTitle": "Запись шага: {step}",
+  "@incidentStepDialogTitle": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentStepDialogDescription": "Запись попадёт в журнал со временем и подтверждением. Потом её нельзя изменить.",
+  "incidentNoteDialogTitle": "Добавить заметку",
+  "incidentNoteDialogDescription": "Заметка дополняет или исправляет прежнюю запись. Сама запись остаётся как была.",
+  "incidentStepDoneDate": "Дата выполнения",
+  "incidentStepDoneTime": "Время выполнения",
+  "incidentStepEvidence": "Ссылка на подтверждение",
+  "incidentStepEvidenceHelper": "Ссылка, номер заявки или имя файла, до 500 символов.",
+  "incidentStepNote": "Заметка",
+  "incidentStepClassification": "Оценка",
+  "incidentStepErrorClassification": "Выберите оценку.",
+  "incidentStepErrorNote": "Введите заметку, до 4000 символов.",
+  "incidentStepErrorEvidence": "Введите не более 500 символов.",
+  "incidentStepSubmit": "Сохранить запись",
+  "incidentStepCancel": "Отмена",
+  "incidentStepConfirm": "Подтвердить",
+  "incidentStepErrorTitle": "Не удалось сохранить",
+  "incidentErrorStepOrder": "Предыдущие шаги ещё не выполнены или этот шаг уже записан.",
+  "incidentErrorClassificationRequired": "Выберите, затронуты ли персональные данные.",
+  "incidentErrorClosed": "Инцидент закрыт, его нельзя изменить.",
+  "incidentErrorNoticeText": "Введите текст уведомления на всех трёх языках.",
+  "incidentAuthorityNoticeButton": "Уведомление для органа",
+  "incidentAuthorityNoticeTitle": "Уведомление для уполномоченного органа",
+  "incidentAuthorityNoticeDescription": "Заполнено по инциденту на русском и казахском. Отправьте его вне Kezin, затем запишите шаг «Уведомить уполномоченный орган».",
+  "incidentAuthorityNoticeOperator": "Оператор: {name}, {contact}",
+  "@incidentAuthorityNoticeOperator": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "contact": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentAuthorityNoticeRu": "Русский",
+  "incidentAuthorityNoticeKk": "Казахский",
+  "incidentAuthorityNoticeCopy": "Копировать",
+  "incidentAuthorityNoticeCopySemantics": "Копировать уведомление: {language}",
+  "@incidentAuthorityNoticeCopySemantics": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentAuthorityNoticeCopied": "Скопировано",
+  "incidentNotifyButton": "Уведомить пользователей",
+  "incidentNotifyTitle": "Уведомление пользователей",
+  "incidentNotifyDescription": "Уведомление уходит в приложении и пушем, на языке каждого человека. Добавьте SMS, если нужно.",
+  "incidentNotifyAudienceLabel": "Кто получит уведомление",
+  "incidentNotifyAudienceListed": "Указанные пользователи",
+  "incidentNotifyAudienceAll": "Все активные пользователи",
+  "incidentNotifyUserIds": "Идентификаторы пользователей",
+  "incidentNotifyUserIdsHelper": "По одному в строке или через запятую.",
+  "incidentNotifyUserIdsError": "Введите хотя бы один корректный идентификатор (UUID).",
+  "incidentNotifySms": "Также отправить по SMS",
+  "incidentNotifySmsHelper": "Уведомление в приложении и пуш отправляются всегда.",
+  "incidentNotifyTextRu": "Текст уведомления, русский",
+  "incidentNotifyTextKk": "Текст уведомления, казахский",
+  "incidentNotifyTextEn": "Текст уведомления, английский",
+  "incidentNotifyTextError": "Введите от 1 до 1000 символов.",
+  "incidentNotifyReview": "Проверить и отправить",
+  "incidentNotifyConfirmTitle": "Отправить уведомление?",
+  "incidentNotifyConfirmMessage": "Уведомление сейчас уйдёт: {audience}, каналы: {channels}. Его нельзя отозвать.",
+  "@incidentNotifyConfirmMessage": {
+    "placeholders": {
+      "audience": {
+        "type": "String"
+      },
+      "channels": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentNotifyConfirmAudienceListed": "указанным пользователям: {count}",
+  "@incidentNotifyConfirmAudienceListed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "incidentNotifyConfirmAudienceAll": "всем активным пользователям",
+  "incidentNotifyChannelsInAppPush": "приложение и пуш",
+  "incidentNotifyChannelsWithSms": "приложение, пуш и SMS",
+  "incidentNotifySend": "Отправить",
+  "incidentNotifyBack": "Назад",
+  "incidentNoticesTitle": "Уведомления пользователям",
+  "incidentNoticesEmpty": "Пользователям ещё ничего не отправлено.",
+  "incidentNoticeLine": "{time}: {audience}, получателей: {count}, {channels}, {who}",
+  "@incidentNoticeLine": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "audience": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "channels": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentNoticeAudienceListed": "указанные пользователи",
+  "incidentNoticeAudienceAll": "все активные пользователи",
+  "incidentChannelInApp": "приложение",
+  "incidentChannelPush": "пуш",
+  "incidentChannelSms": "SMS",
+  "incidentChecklistDone": "Выполнено"
 }

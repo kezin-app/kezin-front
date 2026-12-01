@@ -129,3 +129,14 @@ extension IncidentMapper on api.AdminIncidentResponse {
     closedBy: closedBy?.toEntity(),
   );
 }
+
+extension AuthorityNoticeMapper on api.AdminIncidentAuthorityNoticeResponse {
+  AuthorityNotice toEntity() => AuthorityNotice(
+    incidentId: incidentId,
+    operatorName: operatorName,
+    operatorContact: operatorContact,
+    ru: texts.ru,
+    kk: texts.kk,
+    generatedAt: generatedAt,
+  );
+}

@@ -37,6 +37,33 @@ extension IncidentClassificationLabelX on IncidentClassification {
   };
 }
 
+extension IncidentStepKindLabelX on IncidentStepKind {
+  String label(AdminComplianceLocalizations l10n) => switch (this) {
+    IncidentStepKind.contain => l10n.incidentStepKindContain,
+    IncidentStepKind.assess => l10n.incidentStepKindAssess,
+    IncidentStepKind.notifyAuthority => l10n.incidentStepKindNotifyAuthority,
+    IncidentStepKind.notifyUsers => l10n.incidentStepKindNotifyUsers,
+    IncidentStepKind.remediate => l10n.incidentStepKindRemediate,
+    IncidentStepKind.document => l10n.incidentStepKindDocument,
+    IncidentStepKind.note => l10n.incidentStepKindNote,
+  };
+}
+
+extension IncidentNoticeAudienceLabelX on IncidentNoticeAudience {
+  String label(AdminComplianceLocalizations l10n) => switch (this) {
+    IncidentNoticeAudience.listedUsers => l10n.incidentNoticeAudienceListed,
+    IncidentNoticeAudience.allActiveUsers => l10n.incidentNoticeAudienceAll,
+  };
+}
+
+extension IncidentNoticeChannelLabelX on IncidentNoticeChannel {
+  String label(AdminComplianceLocalizations l10n) => switch (this) {
+    IncidentNoticeChannel.inApp => l10n.incidentChannelInApp,
+    IncidentNoticeChannel.push => l10n.incidentChannelPush,
+    IncidentNoticeChannel.sms => l10n.incidentChannelSms,
+  };
+}
+
 /// What the server's stable codes of the incident operations say to staff.
 extension IncidentFailureX on Failure {
   String incidentMessage(AdminComplianceLocalizations l10n) {
@@ -45,6 +72,11 @@ extension IncidentFailureX on Failure {
     return switch (complianceErrorCode) {
       'INCIDENT_DISCOVERED_IN_FUTURE' => l10n.incidentErrorFutureDiscovery,
       'INCIDENT_NOT_FOUND' => l10n.incidentErrorNotFound,
+      'INCIDENT_STEP_ORDER_INVALID' => l10n.incidentErrorStepOrder,
+      'INCIDENT_CLASSIFICATION_REQUIRED' =>
+        l10n.incidentErrorClassificationRequired,
+      'INCIDENT_CLOSED' => l10n.incidentErrorClosed,
+      'INCIDENT_NOTICE_TEXT_MISSING' => l10n.incidentErrorNoticeText,
       'VALIDATION_ERROR' => l10n.incidentErrorValidation,
       _ => l10n.complianceErrorDescription,
     };

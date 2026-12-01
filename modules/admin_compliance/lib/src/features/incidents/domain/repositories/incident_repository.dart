@@ -11,4 +11,19 @@ abstract interface class IncidentRepository {
 
   /// `admin_incidents_get_incident`.
   FutureEither<Incident> get(String incidentId);
+
+  /// `admin_incidents_record_step`: the updated incident.
+  FutureEither<Incident> recordStep(
+    String incidentId,
+    RecordStepRequest request,
+  );
+
+  /// `admin_incidents_get_authority_notice`.
+  FutureEither<AuthorityNotice> authorityNotice(String incidentId);
+
+  /// `admin_incidents_notify_users`: the updated incident.
+  FutureEither<Incident> notifyUsers(
+    String incidentId,
+    NotifyUsersRequest request,
+  );
 }

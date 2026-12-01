@@ -1,3 +1,4 @@
+import 'package:admin_api/admin_api.dart' show AdminApiFailure;
 import 'package:admin_compliance/src/common/domain/entities/log_filter_rules.dart';
 import 'package:core/core.dart';
 import 'package:shared/admin_navigation.dart';
@@ -14,4 +15,14 @@ abstract final class IncidentAccess {
     if (!roles.contains(staff.role)) return LogFilterRules.forbidden(source);
     return null;
   }
+
+  /// A failure with the status and stable code the server would give, for a
+  /// request the client refuses before sending it.
+  static Failure refused(String source, int statusCode, String errorCode) =>
+      AdminApiFailure(
+        source: source,
+        statusCode: statusCode,
+        errorCode: errorCode,
+        details: FailureDetails(statusCode: statusCode),
+      );
 }

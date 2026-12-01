@@ -364,3 +364,96 @@ abstract final class IncidentRules {
   static const consequencesMax = 4000;
   static const pageSize = 25;
 }
+
+/// What staff type to record a step or a note (BRQ-13 S5 step 3).
+/// [IncidentStepKind.notifyUsers] is never recorded this way: sending the
+/// notice records it.
+final class RecordStepRequest extends Equatable {
+  const RecordStepRequest({
+    required this.kind,
+    required this.doneAt,
+    this.note,
+    this.evidenceRef,
+    this.classification,
+  });
+
+  final IncidentStepKind kind;
+  final DateTime doneAt;
+  final String? note;
+  final String? evidenceRef;
+
+  /// Required with [IncidentStepKind.assess].
+  final IncidentClassification? classification;
+
+  @override
+  List<Object?> get props => [
+    kind,
+    doneAt,
+    note,
+    evidenceRef,
+    classification,
+  ];
+}
+
+/// The notice to the authorized body, prefilled by the server in Russian and
+/// Kazakh (BRQ-13 R10, doc 10). Staff send it outside Kezin.
+final class AuthorityNotice extends Equatable {
+  const AuthorityNotice({
+    required this.incidentId,
+    required this.operatorName,
+    required this.operatorContact,
+    required this.ru,
+    required this.kk,
+    required this.generatedAt,
+  });
+
+  final String incidentId;
+  final String operatorName;
+  final String operatorContact;
+  final String ru;
+  final String kk;
+  final DateTime generatedAt;
+
+  @override
+  List<Object?> get props => [
+    incidentId,
+    operatorName,
+    operatorContact,
+    ru,
+    kk,
+    generatedAt,
+  ];
+}
+
+/// The notice to affected users (BRQ-13 S5 step 3, R10, AC11). It always
+/// goes in-app and by push; [sms] adds an SMS.
+final class NotifyUsersRequest extends Equatable {
+  const NotifyUsersRequest({
+    required this.audience,
+    required this.textRu,
+    required this.textKk,
+    required this.textEn,
+    this.userIds = const [],
+    this.sms = false,
+  });
+
+  final IncidentNoticeAudience audience;
+
+  /// The listed users; empty for all active users.
+  final List<String> userIds;
+  final bool sms;
+  final String textRu;
+  final String textKk;
+  final String textEn;
+
+  @override
+  List<Object?> get props => [audience, userIds, sms, textRu, textKk, textEn];
+}
+
+/// The limits of the step and notice requests.
+abstract final class IncidentStepRules {
+  static const noteMax = 4000;
+  static const evidenceMax = 500;
+  static const noticeTextMax = 1000;
+  static const userIdsMax = 100000;
+}

@@ -1214,4 +1214,290 @@ class AdminComplianceLocalizationsEn extends AdminComplianceLocalizations {
 
   @override
   String get incidentLoading => 'Loading the incident';
+
+  @override
+  String get incidentStepKindContain => 'Contain the incident';
+
+  @override
+  String get incidentStepKindAssess => 'Assess the data affected';
+
+  @override
+  String get incidentStepKindNotifyAuthority => 'Notify the authorized body';
+
+  @override
+  String get incidentStepKindNotifyUsers => 'Notify affected users';
+
+  @override
+  String get incidentStepKindRemediate => 'Remediate';
+
+  @override
+  String get incidentStepKindDocument => 'Document';
+
+  @override
+  String get incidentStepKindNote => 'Note';
+
+  @override
+  String get incidentChecklistTitle => 'Checklist';
+
+  @override
+  String get incidentChecklistNotDone => 'Not done yet';
+
+  @override
+  String incidentChecklistDoneAt(String time) {
+    return 'Done $time';
+  }
+
+  @override
+  String get incidentStepRecord => 'Record step';
+
+  @override
+  String incidentStepRecordSemantics(String step) {
+    return 'Record the step: $step';
+  }
+
+  @override
+  String get incidentLogTitle => 'Step log';
+
+  @override
+  String get incidentLogDescription =>
+      'Every entry is kept as recorded. Add a note to remark on or correct an earlier entry.';
+
+  @override
+  String get incidentLogEmpty => 'No step has been recorded yet.';
+
+  @override
+  String get incidentLogAddNote => 'Add note';
+
+  @override
+  String incidentLogEntry(String step, String time, String who) {
+    return '$step, $time, by $who';
+  }
+
+  @override
+  String incidentLogEvidence(String reference) {
+    return 'Evidence: $reference';
+  }
+
+  @override
+  String incidentLogClassification(String value) {
+    return 'Assessment: $value';
+  }
+
+  @override
+  String incidentStepDialogTitle(String step) {
+    return 'Record: $step';
+  }
+
+  @override
+  String get incidentStepDialogDescription =>
+      'The entry is added to the log with the time and evidence. It cannot be changed afterwards.';
+
+  @override
+  String get incidentNoteDialogTitle => 'Add a note';
+
+  @override
+  String get incidentNoteDialogDescription =>
+      'A note remarks on or corrects an earlier entry. The earlier entry stays as it was.';
+
+  @override
+  String get incidentStepDoneDate => 'Date done';
+
+  @override
+  String get incidentStepDoneTime => 'Time done';
+
+  @override
+  String get incidentStepEvidence => 'Evidence reference';
+
+  @override
+  String get incidentStepEvidenceHelper =>
+      'A link, a ticket or a file name, up to 500 characters.';
+
+  @override
+  String get incidentStepNote => 'Note';
+
+  @override
+  String get incidentStepClassification => 'Assessment';
+
+  @override
+  String get incidentStepErrorClassification => 'Choose the assessment.';
+
+  @override
+  String get incidentStepErrorNote => 'Enter a note, up to 4000 characters.';
+
+  @override
+  String get incidentStepErrorEvidence => 'Enter up to 500 characters.';
+
+  @override
+  String get incidentStepSubmit => 'Save entry';
+
+  @override
+  String get incidentStepCancel => 'Cancel';
+
+  @override
+  String get incidentStepConfirm => 'Confirm';
+
+  @override
+  String get incidentStepErrorTitle => 'Could not save';
+
+  @override
+  String get incidentErrorStepOrder =>
+      'Earlier steps are not done yet, or this step is already recorded.';
+
+  @override
+  String get incidentErrorClassificationRequired =>
+      'Choose whether personal data was affected.';
+
+  @override
+  String get incidentErrorClosed =>
+      'This incident is closed and cannot be changed.';
+
+  @override
+  String get incidentErrorNoticeText =>
+      'Enter the notice text in all three languages.';
+
+  @override
+  String get incidentAuthorityNoticeButton => 'Authority notice';
+
+  @override
+  String get incidentAuthorityNoticeTitle => 'Notice to the authorized body';
+
+  @override
+  String get incidentAuthorityNoticeDescription =>
+      'Prefilled from the incident in Russian and Kazakh. Send it outside Kezin, then record the step \"Notify the authorized body\".';
+
+  @override
+  String incidentAuthorityNoticeOperator(String name, String contact) {
+    return 'Operator: $name, $contact';
+  }
+
+  @override
+  String get incidentAuthorityNoticeRu => 'Russian';
+
+  @override
+  String get incidentAuthorityNoticeKk => 'Kazakh';
+
+  @override
+  String get incidentAuthorityNoticeCopy => 'Copy';
+
+  @override
+  String incidentAuthorityNoticeCopySemantics(String language) {
+    return 'Copy the notice in $language';
+  }
+
+  @override
+  String get incidentAuthorityNoticeCopied => 'Copied';
+
+  @override
+  String get incidentNotifyButton => 'Notify users';
+
+  @override
+  String get incidentNotifyTitle => 'Notify users';
+
+  @override
+  String get incidentNotifyDescription =>
+      'The notice is sent in-app and by push, in each person\'s language. Add an SMS when it is needed.';
+
+  @override
+  String get incidentNotifyAudienceLabel => 'Who gets the notice';
+
+  @override
+  String get incidentNotifyAudienceListed => 'Listed users';
+
+  @override
+  String get incidentNotifyAudienceAll => 'All active users';
+
+  @override
+  String get incidentNotifyUserIds => 'User IDs';
+
+  @override
+  String get incidentNotifyUserIdsHelper =>
+      'One per line or separated by commas.';
+
+  @override
+  String get incidentNotifyUserIdsError =>
+      'Enter at least one valid user ID (UUID).';
+
+  @override
+  String get incidentNotifySms => 'Also send by SMS';
+
+  @override
+  String get incidentNotifySmsHelper => 'In-app and push are always used.';
+
+  @override
+  String get incidentNotifyTextRu => 'Notice text, Russian';
+
+  @override
+  String get incidentNotifyTextKk => 'Notice text, Kazakh';
+
+  @override
+  String get incidentNotifyTextEn => 'Notice text, English';
+
+  @override
+  String get incidentNotifyTextError => 'Enter 1 to 1000 characters.';
+
+  @override
+  String get incidentNotifyReview => 'Review and send';
+
+  @override
+  String get incidentNotifyConfirmTitle => 'Send the notice?';
+
+  @override
+  String incidentNotifyConfirmMessage(String audience, String channels) {
+    return 'The notice goes to $audience through $channels now. It cannot be recalled.';
+  }
+
+  @override
+  String incidentNotifyConfirmAudienceListed(int count) {
+    return '$count listed users';
+  }
+
+  @override
+  String get incidentNotifyConfirmAudienceAll => 'all active users';
+
+  @override
+  String get incidentNotifyChannelsInAppPush => 'in-app and push';
+
+  @override
+  String get incidentNotifyChannelsWithSms => 'in-app, push and SMS';
+
+  @override
+  String get incidentNotifySend => 'Send';
+
+  @override
+  String get incidentNotifyBack => 'Back';
+
+  @override
+  String get incidentNoticesTitle => 'Notices sent to users';
+
+  @override
+  String get incidentNoticesEmpty => 'No notice has been sent to users yet.';
+
+  @override
+  String incidentNoticeLine(
+    String time,
+    String audience,
+    int count,
+    String channels,
+    String who,
+  ) {
+    return '$time: $audience, $count recipients, $channels, by $who';
+  }
+
+  @override
+  String get incidentNoticeAudienceListed => 'listed users';
+
+  @override
+  String get incidentNoticeAudienceAll => 'all active users';
+
+  @override
+  String get incidentChannelInApp => 'in-app';
+
+  @override
+  String get incidentChannelPush => 'push';
+
+  @override
+  String get incidentChannelSms => 'SMS';
+
+  @override
+  String get incidentChecklistDone => 'Done';
 }

@@ -1,6 +1,7 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_compliance/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_compliance/src/features/incidents/data/datasources/incident_remote_data_source.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared/admin_navigation.dart';
@@ -175,6 +176,267 @@ class FakeIncidentRemoteDataSource implements IncidentRemoteDataSource {
     await _check('GET', '$_path/$incidentId');
     return _find(incidentId, 'GET');
   }
+
+  @override
+  Future<AdminIncidentResponse> recordStep(
+    String incidentId,
+    AdminIncidentStepCreateRequest body,
+  ) async {
+    final path = '$_path/$incidentId/steps';
+    await _check('POST', path);
+    final incident = _find(incidentId, 'POST');
+    _requireOpen(incident, path);
+    final kind = AdminIncidentStepKind.fromJson(body.kind.toJson());
+    final note = body.note?.trim();
+    if (body.kind == AdminIncidentStepCreateRequestKind.note &&
+        (note == null || note.isEmpty)) {
+      throw _error(path, 422, 'VALIDATION_ERROR');
+    }
+    final classification = body.classification;
+    if (body.kind == AdminIncidentStepCreateRequestKind.assess &&
+        (classification == null ||
+            classification == AdminIncidentClassification.undetermined)) {
+      throw _error(path, 422, 'INCIDENT_CLASSIFICATION_REQUIRED');
+    }
+    if (kind != AdminIncidentStepKind.note) _requireOrder(incident, kind, path);
+    final updated = _append(
+      incident,
+      kind: kind,
+      doneAt: body.doneAt.toUtc(),
+      note: note,
+      evidenceRef: body.evidenceRef,
+      classification: body.classification,
+    );
+    _store[incidentId] = updated;
+    return updated;
+  }
+
+  @override
+  Future<AdminIncidentAuthorityNoticeResponse> authorityNotice(
+    String incidentId,
+  ) async {
+    await _check('GET', '$_path/$incidentId/authority-notice');
+    final incident = _find(incidentId, 'GET');
+    return AdminIncidentAuthorityNoticeResponse(
+      incidentId: incidentId,
+      operatorName: '[FOUNDER FULL NAME]',
+      operatorContact: 'privacy@kezin.kz',
+      texts: AdminIncidentAuthorityNoticeResponseTexts(
+        ru:
+            'Уведомление об инциденте ${incident.incidentNumber}. '
+            'Оператор: [FOUNDER FULL NAME]. Ответственное лицо: '
+            '${incident.responsiblePerson}. Обнаружен: '
+            '${incident.discoveredAt.toIso8601String()}. '
+            'Системы: ${incident.systems.join(', ')}. '
+            'Категории данных: ${incident.dataCategories.join(', ')}.',
+        kk:
+            '${incident.incidentNumber} инциденті туралы хабарландыру. '
+            'Оператор: [FOUNDER FULL NAME]. Жауапты тұлға: '
+            '${incident.responsiblePerson}. Анықталған уақыты: '
+            '${incident.discoveredAt.toIso8601String()}. '
+            'Жүйелер: ${incident.systems.join(', ')}. '
+            'Деректер санаттары: ${incident.dataCategories.join(', ')}.',
+      ),
+      generatedAt: _now().toUtc(),
+    );
+  }
+
+  @override
+  Future<AdminIncidentResponse> notifyUsers(
+    String incidentId,
+    AdminIncidentUserNoticeRequest body,
+  ) async {
+    final path = '$_path/$incidentId/user-notices';
+    await _check('POST', path);
+    final incident = _find(incidentId, 'POST');
+    _requireOpen(incident, path);
+    final texts = [body.texts.ru, body.texts.kk, body.texts.en];
+    if (texts.any((text) => text.trim().isEmpty)) {
+      throw _error(path, 422, 'INCIDENT_NOTICE_TEXT_MISSING');
+    }
+    final listed =
+        body.audience == AdminIncidentUserNoticeRequestAudience.listedUsers;
+    if (listed && body.userIds.isEmpty) {
+      throw _error(path, 422, 'VALIDATION_ERROR');
+    }
+    _requireOrder(incident, AdminIncidentStepKind.notifyUsers, path);
+    final now = _now().toUtc();
+    final withStep = _append(
+      incident,
+      kind: AdminIncidentStepKind.notifyUsers,
+      doneAt: now,
+      note: null,
+      evidenceRef: null,
+      classification: null,
+    );
+    final notice = AdminIncidentUserNotice(
+      noticeId: 'notice-${incident.userNotices.length + 1}',
+      audience: listed
+          ? AdminIncidentUserNoticeAudience.listedUsers
+          : AdminIncidentUserNoticeAudience.allActiveUsers,
+      recipientsCount: listed ? body.userIds.length : allActiveUsers,
+      channels: [
+        for (final channel in body.channels)
+          AdminIncidentUserNoticeChannelsItem.fromJson(channel.toJson()),
+      ],
+      sentAt: now,
+      sentBy: _staff(),
+    );
+    final updated = _rebuild(
+      withStep,
+      userNotices: [...withStep.userNotices, notice],
+    );
+    _store[incidentId] = updated;
+    return updated;
+  }
+
+  /// How many users "all active users" reaches in the fake.
+  static const allActiveUsers = 1240;
+
+  /// The order of the checklist (BRQ-13 S5 step 2). A step needs the ones
+  /// before it, except that an incident assessed as "not a personal-data
+  /// breach" needs neither notification. A step is recorded once.
+  void _requireOrder(
+    AdminIncidentResponse incident,
+    AdminIncidentStepKind kind,
+    String path,
+  ) {
+    const order = [
+      AdminIncidentStepKind.contain,
+      AdminIncidentStepKind.assess,
+      AdminIncidentStepKind.notifyAuthority,
+      AdminIncidentStepKind.notifyUsers,
+      AdminIncidentStepKind.remediate,
+      AdminIncidentStepKind.document,
+    ];
+    bool done(AdminIncidentStepKind step) => incident.checklist.any(
+      (item) => item.kind.toJson() == step.toJson() && item.done,
+    );
+    final notBreach =
+        incident.classification ==
+        AdminIncidentClassification.notPersonalDataBreach;
+    if (done(kind)) throw _error(path, 409, 'INCIDENT_STEP_ORDER_INVALID');
+    for (final earlier in order.takeWhile((step) => step != kind)) {
+      final skippable =
+          notBreach &&
+          (earlier == AdminIncidentStepKind.notifyAuthority ||
+              earlier == AdminIncidentStepKind.notifyUsers);
+      if (!done(earlier) && !skippable) {
+        throw _error(path, 409, 'INCIDENT_STEP_ORDER_INVALID');
+      }
+    }
+  }
+
+  void _requireOpen(AdminIncidentResponse incident, String path) {
+    if (incident.status == AdminIncidentStatus.closed) {
+      throw _error(path, 409, 'INCIDENT_CLOSED');
+    }
+  }
+
+  /// [incident] with one more step: the checklist item is done, the status
+  /// moves forward and the dates the server keeps are set.
+  AdminIncidentResponse _append(
+    AdminIncidentResponse incident, {
+    required AdminIncidentStepKind kind,
+    required DateTime doneAt,
+    required String? note,
+    required String? evidenceRef,
+    required AdminIncidentClassification? classification,
+  }) {
+    final now = _now().toUtc();
+    final step = AdminIncidentStep(
+      stepId: 'step-${incident.steps.length + 1}',
+      kind: kind,
+      doneAt: doneAt,
+      note: note,
+      evidenceRef: evidenceRef,
+      classification: classification,
+      recordedBy: _staff(),
+      recordedAt: now,
+    );
+    final status = switch (kind) {
+      AdminIncidentStepKind.contain => AdminIncidentStatus.contained,
+      AdminIncidentStepKind.notifyAuthority =>
+        AdminIncidentStatus.authorityNotified,
+      AdminIncidentStepKind.notifyUsers => AdminIncidentStatus.usersNotified,
+      AdminIncidentStepKind.remediate => AdminIncidentStatus.remediated,
+      _ => incident.status,
+    };
+    return _rebuild(
+      incident,
+      status: status,
+      classification: kind == AdminIncidentStepKind.assess
+          ? classification
+          : null,
+      authorityNotifiedAt: kind == AdminIncidentStepKind.notifyAuthority
+          ? doneAt
+          : null,
+      usersNotifiedAt: kind == AdminIncidentStepKind.notifyUsers
+          ? doneAt
+          : null,
+      steps: [...incident.steps, step],
+      checklist: kind == AdminIncidentStepKind.note
+          ? incident.checklist
+          : [
+              for (final item in incident.checklist)
+                if (item.kind.toJson() == kind.toJson())
+                  AdminIncidentChecklistItem(
+                    kind: item.kind,
+                    done: true,
+                    doneAt: doneAt,
+                  )
+                else
+                  item,
+            ],
+    );
+  }
+
+  static AdminIncidentResponse _rebuild(
+    AdminIncidentResponse incident, {
+    AdminIncidentStatus? status,
+    AdminIncidentClassification? classification,
+    DateTime? authorityNotifiedAt,
+    DateTime? usersNotifiedAt,
+    List<AdminIncidentStep>? steps,
+    List<AdminIncidentChecklistItem>? checklist,
+    List<AdminIncidentUserNotice>? userNotices,
+  }) => AdminIncidentResponse(
+    incidentId: incident.incidentId,
+    incidentNumber: incident.incidentNumber,
+    status: status ?? incident.status,
+    classification: classification ?? incident.classification,
+    title: incident.title,
+    description: incident.description,
+    discoveredAt: incident.discoveredAt,
+    registeredAt: incident.registeredAt,
+    registeredBy: incident.registeredBy,
+    responsiblePerson: incident.responsiblePerson,
+    systems: incident.systems,
+    dataCategories: incident.dataCategories,
+    subjectsCountEstimate: incident.subjectsCountEstimate,
+    consequences: incident.consequences,
+    authorityDueAt: incident.authorityDueAt,
+    alerted75At: incident.alerted75At,
+    isAuthorityOverdue: incident.isAuthorityOverdue,
+    authorityNotifiedAt: authorityNotifiedAt ?? incident.authorityNotifiedAt,
+    usersNotifiedAt: usersNotifiedAt ?? incident.usersNotifiedAt,
+    rootCause: incident.rootCause,
+    fix: incident.fix,
+    notBreachJustification: incident.notBreachJustification,
+    closedAt: incident.closedAt,
+    closedBy: incident.closedBy,
+    checklist: checklist ?? incident.checklist,
+    steps: steps ?? incident.steps,
+    userNotices: userNotices ?? incident.userNotices,
+  );
+
+  static DioException _error(String path, int statusCode, String errorCode) =>
+      fakeAdminApiError(
+        path: path,
+        method: 'POST',
+        statusCode: statusCode,
+        errorCode: errorCode,
+      );
 
   /// The stored incident, or `INCIDENT_NOT_FOUND`.
   AdminIncidentResponse _find(String incidentId, String method) {

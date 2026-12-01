@@ -2281,6 +2281,504 @@ abstract class AdminComplianceLocalizations {
   /// In en, this message translates to:
   /// **'Loading the incident'**
   String get incidentLoading;
+
+  /// No description provided for @incidentStepKindContain.
+  ///
+  /// In en, this message translates to:
+  /// **'Contain the incident'**
+  String get incidentStepKindContain;
+
+  /// No description provided for @incidentStepKindAssess.
+  ///
+  /// In en, this message translates to:
+  /// **'Assess the data affected'**
+  String get incidentStepKindAssess;
+
+  /// No description provided for @incidentStepKindNotifyAuthority.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify the authorized body'**
+  String get incidentStepKindNotifyAuthority;
+
+  /// No description provided for @incidentStepKindNotifyUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify affected users'**
+  String get incidentStepKindNotifyUsers;
+
+  /// No description provided for @incidentStepKindRemediate.
+  ///
+  /// In en, this message translates to:
+  /// **'Remediate'**
+  String get incidentStepKindRemediate;
+
+  /// No description provided for @incidentStepKindDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Document'**
+  String get incidentStepKindDocument;
+
+  /// No description provided for @incidentStepKindNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get incidentStepKindNote;
+
+  /// No description provided for @incidentChecklistTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Checklist'**
+  String get incidentChecklistTitle;
+
+  /// No description provided for @incidentChecklistNotDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not done yet'**
+  String get incidentChecklistNotDone;
+
+  /// No description provided for @incidentChecklistDoneAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Done {time}'**
+  String incidentChecklistDoneAt(String time);
+
+  /// No description provided for @incidentStepRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record step'**
+  String get incidentStepRecord;
+
+  /// No description provided for @incidentStepRecordSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Record the step: {step}'**
+  String incidentStepRecordSemantics(String step);
+
+  /// No description provided for @incidentLogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Step log'**
+  String get incidentLogTitle;
+
+  /// No description provided for @incidentLogDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Every entry is kept as recorded. Add a note to remark on or correct an earlier entry.'**
+  String get incidentLogDescription;
+
+  /// No description provided for @incidentLogEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No step has been recorded yet.'**
+  String get incidentLogEmpty;
+
+  /// No description provided for @incidentLogAddNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Add note'**
+  String get incidentLogAddNote;
+
+  /// No description provided for @incidentLogEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'{step}, {time}, by {who}'**
+  String incidentLogEntry(String step, String time, String who);
+
+  /// No description provided for @incidentLogEvidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Evidence: {reference}'**
+  String incidentLogEvidence(String reference);
+
+  /// No description provided for @incidentLogClassification.
+  ///
+  /// In en, this message translates to:
+  /// **'Assessment: {value}'**
+  String incidentLogClassification(String value);
+
+  /// No description provided for @incidentStepDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record: {step}'**
+  String incidentStepDialogTitle(String step);
+
+  /// No description provided for @incidentStepDialogDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The entry is added to the log with the time and evidence. It cannot be changed afterwards.'**
+  String get incidentStepDialogDescription;
+
+  /// No description provided for @incidentNoteDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note'**
+  String get incidentNoteDialogTitle;
+
+  /// No description provided for @incidentNoteDialogDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A note remarks on or corrects an earlier entry. The earlier entry stays as it was.'**
+  String get incidentNoteDialogDescription;
+
+  /// No description provided for @incidentStepDoneDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date done'**
+  String get incidentStepDoneDate;
+
+  /// No description provided for @incidentStepDoneTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time done'**
+  String get incidentStepDoneTime;
+
+  /// No description provided for @incidentStepEvidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Evidence reference'**
+  String get incidentStepEvidence;
+
+  /// No description provided for @incidentStepEvidenceHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'A link, a ticket or a file name, up to 500 characters.'**
+  String get incidentStepEvidenceHelper;
+
+  /// No description provided for @incidentStepNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get incidentStepNote;
+
+  /// No description provided for @incidentStepClassification.
+  ///
+  /// In en, this message translates to:
+  /// **'Assessment'**
+  String get incidentStepClassification;
+
+  /// No description provided for @incidentStepErrorClassification.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the assessment.'**
+  String get incidentStepErrorClassification;
+
+  /// No description provided for @incidentStepErrorNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a note, up to 4000 characters.'**
+  String get incidentStepErrorNote;
+
+  /// No description provided for @incidentStepErrorEvidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter up to 500 characters.'**
+  String get incidentStepErrorEvidence;
+
+  /// No description provided for @incidentStepSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Save entry'**
+  String get incidentStepSubmit;
+
+  /// No description provided for @incidentStepCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get incidentStepCancel;
+
+  /// No description provided for @incidentStepConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get incidentStepConfirm;
+
+  /// No description provided for @incidentStepErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save'**
+  String get incidentStepErrorTitle;
+
+  /// No description provided for @incidentErrorStepOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier steps are not done yet, or this step is already recorded.'**
+  String get incidentErrorStepOrder;
+
+  /// No description provided for @incidentErrorClassificationRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose whether personal data was affected.'**
+  String get incidentErrorClassificationRequired;
+
+  /// No description provided for @incidentErrorClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'This incident is closed and cannot be changed.'**
+  String get incidentErrorClosed;
+
+  /// No description provided for @incidentErrorNoticeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the notice text in all three languages.'**
+  String get incidentErrorNoticeText;
+
+  /// No description provided for @incidentAuthorityNoticeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Authority notice'**
+  String get incidentAuthorityNoticeButton;
+
+  /// No description provided for @incidentAuthorityNoticeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notice to the authorized body'**
+  String get incidentAuthorityNoticeTitle;
+
+  /// No description provided for @incidentAuthorityNoticeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Prefilled from the incident in Russian and Kazakh. Send it outside Kezin, then record the step \"Notify the authorized body\".'**
+  String get incidentAuthorityNoticeDescription;
+
+  /// No description provided for @incidentAuthorityNoticeOperator.
+  ///
+  /// In en, this message translates to:
+  /// **'Operator: {name}, {contact}'**
+  String incidentAuthorityNoticeOperator(String name, String contact);
+
+  /// No description provided for @incidentAuthorityNoticeRu.
+  ///
+  /// In en, this message translates to:
+  /// **'Russian'**
+  String get incidentAuthorityNoticeRu;
+
+  /// No description provided for @incidentAuthorityNoticeKk.
+  ///
+  /// In en, this message translates to:
+  /// **'Kazakh'**
+  String get incidentAuthorityNoticeKk;
+
+  /// No description provided for @incidentAuthorityNoticeCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get incidentAuthorityNoticeCopy;
+
+  /// No description provided for @incidentAuthorityNoticeCopySemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the notice in {language}'**
+  String incidentAuthorityNoticeCopySemantics(String language);
+
+  /// No description provided for @incidentAuthorityNoticeCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get incidentAuthorityNoticeCopied;
+
+  /// No description provided for @incidentNotifyButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify users'**
+  String get incidentNotifyButton;
+
+  /// No description provided for @incidentNotifyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify users'**
+  String get incidentNotifyTitle;
+
+  /// No description provided for @incidentNotifyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The notice is sent in-app and by push, in each person\'s language. Add an SMS when it is needed.'**
+  String get incidentNotifyDescription;
+
+  /// No description provided for @incidentNotifyAudienceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Who gets the notice'**
+  String get incidentNotifyAudienceLabel;
+
+  /// No description provided for @incidentNotifyAudienceListed.
+  ///
+  /// In en, this message translates to:
+  /// **'Listed users'**
+  String get incidentNotifyAudienceListed;
+
+  /// No description provided for @incidentNotifyAudienceAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All active users'**
+  String get incidentNotifyAudienceAll;
+
+  /// No description provided for @incidentNotifyUserIds.
+  ///
+  /// In en, this message translates to:
+  /// **'User IDs'**
+  String get incidentNotifyUserIds;
+
+  /// No description provided for @incidentNotifyUserIdsHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'One per line or separated by commas.'**
+  String get incidentNotifyUserIdsHelper;
+
+  /// No description provided for @incidentNotifyUserIdsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter at least one valid user ID (UUID).'**
+  String get incidentNotifyUserIdsError;
+
+  /// No description provided for @incidentNotifySms.
+  ///
+  /// In en, this message translates to:
+  /// **'Also send by SMS'**
+  String get incidentNotifySms;
+
+  /// No description provided for @incidentNotifySmsHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'In-app and push are always used.'**
+  String get incidentNotifySmsHelper;
+
+  /// No description provided for @incidentNotifyTextRu.
+  ///
+  /// In en, this message translates to:
+  /// **'Notice text, Russian'**
+  String get incidentNotifyTextRu;
+
+  /// No description provided for @incidentNotifyTextKk.
+  ///
+  /// In en, this message translates to:
+  /// **'Notice text, Kazakh'**
+  String get incidentNotifyTextKk;
+
+  /// No description provided for @incidentNotifyTextEn.
+  ///
+  /// In en, this message translates to:
+  /// **'Notice text, English'**
+  String get incidentNotifyTextEn;
+
+  /// No description provided for @incidentNotifyTextError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 1 to 1000 characters.'**
+  String get incidentNotifyTextError;
+
+  /// No description provided for @incidentNotifyReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review and send'**
+  String get incidentNotifyReview;
+
+  /// No description provided for @incidentNotifyConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the notice?'**
+  String get incidentNotifyConfirmTitle;
+
+  /// No description provided for @incidentNotifyConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The notice goes to {audience} through {channels} now. It cannot be recalled.'**
+  String incidentNotifyConfirmMessage(String audience, String channels);
+
+  /// No description provided for @incidentNotifyConfirmAudienceListed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} listed users'**
+  String incidentNotifyConfirmAudienceListed(int count);
+
+  /// No description provided for @incidentNotifyConfirmAudienceAll.
+  ///
+  /// In en, this message translates to:
+  /// **'all active users'**
+  String get incidentNotifyConfirmAudienceAll;
+
+  /// No description provided for @incidentNotifyChannelsInAppPush.
+  ///
+  /// In en, this message translates to:
+  /// **'in-app and push'**
+  String get incidentNotifyChannelsInAppPush;
+
+  /// No description provided for @incidentNotifyChannelsWithSms.
+  ///
+  /// In en, this message translates to:
+  /// **'in-app, push and SMS'**
+  String get incidentNotifyChannelsWithSms;
+
+  /// No description provided for @incidentNotifySend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get incidentNotifySend;
+
+  /// No description provided for @incidentNotifyBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get incidentNotifyBack;
+
+  /// No description provided for @incidentNoticesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notices sent to users'**
+  String get incidentNoticesTitle;
+
+  /// No description provided for @incidentNoticesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No notice has been sent to users yet.'**
+  String get incidentNoticesEmpty;
+
+  /// No description provided for @incidentNoticeLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{time}: {audience}, {count} recipients, {channels}, by {who}'**
+  String incidentNoticeLine(
+    String time,
+    String audience,
+    int count,
+    String channels,
+    String who,
+  );
+
+  /// No description provided for @incidentNoticeAudienceListed.
+  ///
+  /// In en, this message translates to:
+  /// **'listed users'**
+  String get incidentNoticeAudienceListed;
+
+  /// No description provided for @incidentNoticeAudienceAll.
+  ///
+  /// In en, this message translates to:
+  /// **'all active users'**
+  String get incidentNoticeAudienceAll;
+
+  /// No description provided for @incidentChannelInApp.
+  ///
+  /// In en, this message translates to:
+  /// **'in-app'**
+  String get incidentChannelInApp;
+
+  /// No description provided for @incidentChannelPush.
+  ///
+  /// In en, this message translates to:
+  /// **'push'**
+  String get incidentChannelPush;
+
+  /// No description provided for @incidentChannelSms.
+  ///
+  /// In en, this message translates to:
+  /// **'SMS'**
+  String get incidentChannelSms;
+
+  /// No description provided for @incidentChecklistDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get incidentChecklistDone;
 }
 
 class _AdminComplianceLocalizationsDelegate

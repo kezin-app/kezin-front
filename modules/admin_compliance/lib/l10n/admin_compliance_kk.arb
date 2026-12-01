@@ -278,11 +278,11 @@
   "calendarSave": "Күнді сақтау",
   "calendarDayError": "Күнді енгізіңіз.",
   "calendarNoteError": "Ескертпе 200 таңбаға дейін болуы мүмкін.",
-  "complianceEntryIncidents": "Қауіпсіздік инциденттері",
+  "complianceEntryIncidents": "Деректерді қорғау инциденттері",
   "complianceEntryIncidentsDescription": "Инцидентті тіркеп, уәкілетті органды хабардар ету уақытын қадағалаңыз.",
-  "incidentsTitle": "Қауіпсіздік инциденттері",
+  "incidentsTitle": "Деректерді қорғау инциденттері",
   "incidentsDescription": "Дербес деректер инциденттері және уәкілетті органды хабардар ету мерзімі: анықталған сәттен бастап бір жұмыс күні.",
-  "incidentsTableLabel": "Қауіпсіздік инциденттері",
+  "incidentsTableLabel": "Деректерді қорғау инциденттері",
   "incidentsEmptyTitle": "Инциденттер жоқ",
   "incidentsEmptyDescription": "Әзірге ешқандай инцидент тіркелмеген.",
   "incidentsEmptyFilteredTitle": "Бұл мәртебедегі инциденттер жоқ",
@@ -400,5 +400,188 @@
       }
     }
   },
-  "incidentLoading": "Инцидент жүктелуде"
+  "incidentLoading": "Инцидент жүктелуде",
+  "incidentStepKindContain": "Инцидентті оқшаулау",
+  "incidentStepKindAssess": "Әсер еткен деректерді бағалау",
+  "incidentStepKindNotifyAuthority": "Уәкілетті органды хабардар ету",
+  "incidentStepKindNotifyUsers": "Зардап шеккен пайдаланушыларды хабардар ету",
+  "incidentStepKindRemediate": "Салдарын жою",
+  "incidentStepKindDocument": "Құжаттау",
+  "incidentStepKindNote": "Ескертпе",
+  "incidentChecklistTitle": "Чек-парақ",
+  "incidentChecklistNotDone": "Әлі орындалмаған",
+  "incidentChecklistDoneAt": "Орындалды {time}",
+  "@incidentChecklistDoneAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentStepRecord": "Қадамды жазу",
+  "incidentStepRecordSemantics": "Қадамды жазу: {step}",
+  "@incidentStepRecordSemantics": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentLogTitle": "Қадамдар журналы",
+  "incidentLogDescription": "Әр жазба енгізілгендей сақталады. Бұрынғы жазбаны толықтыру немесе түзету үшін ескертпе қосыңыз.",
+  "incidentLogEmpty": "Әзірге ешқандай қадам жазылмаған.",
+  "incidentLogAddNote": "Ескертпе қосу",
+  "incidentLogEntry": "{step}, {time}, {who}",
+  "@incidentLogEntry": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentLogEvidence": "Растау: {reference}",
+  "@incidentLogEvidence": {
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentLogClassification": "Баға: {value}",
+  "@incidentLogClassification": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentStepDialogTitle": "Қадамды жазу: {step}",
+  "@incidentStepDialogTitle": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentStepDialogDescription": "Жазба уақытымен және растауымен журналға қосылады. Кейін оны өзгертуге болмайды.",
+  "incidentNoteDialogTitle": "Ескертпе қосу",
+  "incidentNoteDialogDescription": "Ескертпе бұрынғы жазбаны толықтырады немесе түзетеді. Жазбаның өзі бұрынғыша қалады.",
+  "incidentStepDoneDate": "Орындалған күні",
+  "incidentStepDoneTime": "Орындалған уақыты",
+  "incidentStepEvidence": "Растауға сілтеме",
+  "incidentStepEvidenceHelper": "Сілтеме, өтініс нөмірі немесе файл атауы, 500 таңбаға дейін.",
+  "incidentStepNote": "Ескертпе",
+  "incidentStepClassification": "Баға",
+  "incidentStepErrorClassification": "Бағаны таңдаңыз.",
+  "incidentStepErrorNote": "Ескертпені енгізіңіз, 4000 таңбаға дейін.",
+  "incidentStepErrorEvidence": "500 таңбадан аспайтын мәтін енгізіңіз.",
+  "incidentStepSubmit": "Жазбаны сақтау",
+  "incidentStepCancel": "Бас тарту",
+  "incidentStepConfirm": "Растау",
+  "incidentStepErrorTitle": "Сақтау мүмкін болмады",
+  "incidentErrorStepOrder": "Алдыңғы қадамдар әлі орындалмаған немесе бұл қадам бұрын жазылған.",
+  "incidentErrorClassificationRequired": "Дербес деректерге әсер еткенін таңдаңыз.",
+  "incidentErrorClosed": "Инцидент жабылған, оны өзгертуге болмайды.",
+  "incidentErrorNoticeText": "Хабарландыру мәтінін үш тілде енгізіңіз.",
+  "incidentAuthorityNoticeButton": "Органға хабарландыру",
+  "incidentAuthorityNoticeTitle": "Уәкілетті органға хабарландыру",
+  "incidentAuthorityNoticeDescription": "Инцидент бойынша орысша және қазақша толтырылған. Оны Kezin сыртында жіберіп, «Уәкілетті органды хабардар ету» қадамын жазыңыз.",
+  "incidentAuthorityNoticeOperator": "Оператор: {name}, {contact}",
+  "@incidentAuthorityNoticeOperator": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "contact": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentAuthorityNoticeRu": "Орысша",
+  "incidentAuthorityNoticeKk": "Қазақша",
+  "incidentAuthorityNoticeCopy": "Көшіру",
+  "incidentAuthorityNoticeCopySemantics": "Хабарландыруды көшіру: {language}",
+  "@incidentAuthorityNoticeCopySemantics": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentAuthorityNoticeCopied": "Көшірілді",
+  "incidentNotifyButton": "Пайдаланушыларды хабардар ету",
+  "incidentNotifyTitle": "Пайдаланушыларды хабардар ету",
+  "incidentNotifyDescription": "Хабарландыру қолданбада және push арқылы, әр адамның тілінде жіберіледі. Қажет болса, SMS қосыңыз.",
+  "incidentNotifyAudienceLabel": "Хабарландыруды кім алады",
+  "incidentNotifyAudienceListed": "Көрсетілген пайдаланушылар",
+  "incidentNotifyAudienceAll": "Барлық белсенді пайдаланушылар",
+  "incidentNotifyUserIds": "Пайдаланушы идентификаторлары",
+  "incidentNotifyUserIdsHelper": "Әр жолға біреуден немесе үтірмен бөліңіз.",
+  "incidentNotifyUserIdsError": "Кемінде бір дұрыс идентификатор (UUID) енгізіңіз.",
+  "incidentNotifySms": "SMS арқылы да жіберу",
+  "incidentNotifySmsHelper": "Қолданбадағы хабарландыру мен push әрқашан жіберіледі.",
+  "incidentNotifyTextRu": "Хабарландыру мәтіні, орысша",
+  "incidentNotifyTextKk": "Хабарландыру мәтіні, қазақша",
+  "incidentNotifyTextEn": "Хабарландыру мәтіні, ағылшынша",
+  "incidentNotifyTextError": "1-ден 1000 таңбаға дейін енгізіңіз.",
+  "incidentNotifyReview": "Қарап шығып жіберу",
+  "incidentNotifyConfirmTitle": "Хабарландыруды жіберу керек пе?",
+  "incidentNotifyConfirmMessage": "Хабарландыру қазір жіберіледі: {audience}, арналар: {channels}. Оны кері қайтаруға болмайды.",
+  "@incidentNotifyConfirmMessage": {
+    "placeholders": {
+      "audience": {
+        "type": "String"
+      },
+      "channels": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentNotifyConfirmAudienceListed": "көрсетілген пайдаланушылар: {count}",
+  "@incidentNotifyConfirmAudienceListed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "incidentNotifyConfirmAudienceAll": "барлық белсенді пайдаланушыларға",
+  "incidentNotifyChannelsInAppPush": "қолданба және push",
+  "incidentNotifyChannelsWithSms": "қолданба, push және SMS",
+  "incidentNotifySend": "Жіберу",
+  "incidentNotifyBack": "Артқа",
+  "incidentNoticesTitle": "Пайдаланушыларға жіберілген хабарландырулар",
+  "incidentNoticesEmpty": "Пайдаланушыларға әлі ештеңе жіберілмеген.",
+  "incidentNoticeLine": "{time}: {audience}, алушылар: {count}, {channels}, {who}",
+  "@incidentNoticeLine": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "audience": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "channels": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentNoticeAudienceListed": "көрсетілген пайдаланушылар",
+  "incidentNoticeAudienceAll": "барлық белсенді пайдаланушылар",
+  "incidentChannelInApp": "қолданба",
+  "incidentChannelPush": "push-хабарлама",
+  "incidentChannelSms": "SMS-хабарлама",
+  "incidentChecklistDone": "Орындалды"
 }

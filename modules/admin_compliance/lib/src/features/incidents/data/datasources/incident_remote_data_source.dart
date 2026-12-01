@@ -17,6 +17,23 @@ abstract class IncidentRemoteDataSource {
 
   /// `admin_incidents_get_incident`.
   Future<AdminIncidentResponse> get(String incidentId);
+
+  /// `admin_incidents_record_step`.
+  Future<AdminIncidentResponse> recordStep(
+    String incidentId,
+    AdminIncidentStepCreateRequest body,
+  );
+
+  /// `admin_incidents_get_authority_notice`.
+  Future<AdminIncidentAuthorityNoticeResponse> authorityNotice(
+    String incidentId,
+  );
+
+  /// `admin_incidents_notify_users`.
+  Future<AdminIncidentResponse> notifyUsers(
+    String incidentId,
+    AdminIncidentUserNoticeRequest body,
+  );
 }
 
 /// The data source on the generated `/v1/admin` client. Not registered yet:
@@ -50,4 +67,29 @@ class IncidentRemoteDataSourceImpl implements IncidentRemoteDataSource {
   @override
   Future<AdminIncidentResponse> get(String incidentId) =>
       _api.adminIncidents.adminIncidentsGetIncident(incidentId: incidentId);
+
+  @override
+  Future<AdminIncidentResponse> recordStep(
+    String incidentId,
+    AdminIncidentStepCreateRequest body,
+  ) => _api.adminIncidents.adminIncidentsRecordStep(
+    incidentId: incidentId,
+    body: body,
+  );
+
+  @override
+  Future<AdminIncidentAuthorityNoticeResponse> authorityNotice(
+    String incidentId,
+  ) => _api.adminIncidents.adminIncidentsGetAuthorityNotice(
+    incidentId: incidentId,
+  );
+
+  @override
+  Future<AdminIncidentResponse> notifyUsers(
+    String incidentId,
+    AdminIncidentUserNoticeRequest body,
+  ) => _api.adminIncidents.adminIncidentsNotifyUsers(
+    incidentId: incidentId,
+    body: body,
+  );
 }

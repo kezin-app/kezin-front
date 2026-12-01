@@ -4,6 +4,7 @@ import 'package:admin_compliance/src/common/presentation/widgets/compliance_back
 import 'package:admin_compliance/src/features/incidents/domain/entities/incident.dart';
 import 'package:admin_compliance/src/features/incidents/presentation/blocs/incident/incident_bloc.dart';
 import 'package:admin_compliance/src/features/incidents/presentation/extensions/incident_labels_x.dart';
+import 'package:admin_compliance/src/features/incidents/presentation/widgets/incident_work_sections.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -76,6 +77,7 @@ class IncidentView extends StatelessWidget {
               ),
               IncidentDeadlineBanner(incident: incident),
               IncidentFacts(incident: incident),
+              IncidentWorkSections(incident: incident),
             ],
           ),
         );

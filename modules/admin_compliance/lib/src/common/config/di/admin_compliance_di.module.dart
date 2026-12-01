@@ -70,16 +70,28 @@ import 'package:admin_compliance/src/features/incidents/data/repositories/incide
     as _i182;
 import 'package:admin_compliance/src/features/incidents/domain/repositories/incident_repository.dart'
     as _i470;
+import 'package:admin_compliance/src/features/incidents/domain/usecases/get_authority_notice_use_case.dart'
+    as _i820;
 import 'package:admin_compliance/src/features/incidents/domain/usecases/get_incident_use_case.dart'
     as _i369;
 import 'package:admin_compliance/src/features/incidents/domain/usecases/list_incidents_use_case.dart'
     as _i514;
+import 'package:admin_compliance/src/features/incidents/domain/usecases/notify_incident_users_use_case.dart'
+    as _i783;
+import 'package:admin_compliance/src/features/incidents/domain/usecases/record_incident_step_use_case.dart'
+    as _i660;
 import 'package:admin_compliance/src/features/incidents/domain/usecases/register_incident_use_case.dart'
     as _i845;
+import 'package:admin_compliance/src/features/incidents/presentation/blocs/authority_notice/authority_notice_bloc.dart'
+    as _i759;
 import 'package:admin_compliance/src/features/incidents/presentation/blocs/incident/incident_bloc.dart'
     as _i1041;
 import 'package:admin_compliance/src/features/incidents/presentation/blocs/incident_list/incident_list_bloc.dart'
     as _i159;
+import 'package:admin_compliance/src/features/incidents/presentation/blocs/notify_users/notify_users_bloc.dart'
+    as _i165;
+import 'package:admin_compliance/src/features/incidents/presentation/blocs/record_step/record_step_bloc.dart'
+    as _i986;
 import 'package:admin_compliance/src/features/incidents/presentation/blocs/register_incident/register_incident_bloc.dart'
     as _i234;
 import 'package:admin_compliance/src/features/legal_documents/data/datasources/fake_legal_document_remote_data_source.dart'
@@ -349,6 +361,12 @@ class AdminCompliancePackageModule extends _i526.MicroPackageModule {
     gh.factory<_i752.ActionLogBloc>(
       () => _i752.ActionLogBloc(gh<_i874.ListActionLogUseCase>()),
     );
+    gh.lazySingleton<_i820.GetAuthorityNoticeUseCase>(
+      () => _i820.GetAuthorityNoticeUseCase(
+        gh<_i470.IncidentRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.lazySingleton<_i369.GetIncidentUseCase>(
       () => _i369.GetIncidentUseCase(
         gh<_i470.IncidentRepository>(),
@@ -357,6 +375,18 @@ class AdminCompliancePackageModule extends _i526.MicroPackageModule {
     );
     gh.lazySingleton<_i514.ListIncidentsUseCase>(
       () => _i514.ListIncidentsUseCase(
+        gh<_i470.IncidentRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i783.NotifyIncidentUsersUseCase>(
+      () => _i783.NotifyIncidentUsersUseCase(
+        gh<_i470.IncidentRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i660.RecordIncidentStepUseCase>(
+      () => _i660.RecordIncidentStepUseCase(
         gh<_i470.IncidentRepository>(),
         gh<_i191.AdminStaffSessionContract>(),
       ),
@@ -379,11 +409,20 @@ class AdminCompliancePackageModule extends _i526.MicroPackageModule {
     gh.factory<_i81.MapConfigSaveBloc>(
       () => _i81.MapConfigSaveBloc(gh<_i816.UpdateMapConfigUseCase>()),
     );
+    gh.factory<_i759.AuthorityNoticeBloc>(
+      () => _i759.AuthorityNoticeBloc(gh<_i820.GetAuthorityNoticeUseCase>()),
+    );
+    gh.factory<_i986.RecordStepBloc>(
+      () => _i986.RecordStepBloc(gh<_i660.RecordIncidentStepUseCase>()),
+    );
     gh.factory<_i942.AppVersionSaveBloc>(
       () => _i942.AppVersionSaveBloc(gh<_i851.UpdateAppVersionUseCase>()),
     );
     gh.factory<_i396.MapConfigBloc>(
       () => _i396.MapConfigBloc(gh<_i728.GetMapConfigUseCase>()),
+    );
+    gh.factory<_i165.NotifyUsersBloc>(
+      () => _i165.NotifyUsersBloc(gh<_i783.NotifyIncidentUsersUseCase>()),
     );
     gh.factory<_i159.IncidentListBloc>(
       () => _i159.IncidentListBloc(gh<_i514.ListIncidentsUseCase>()),

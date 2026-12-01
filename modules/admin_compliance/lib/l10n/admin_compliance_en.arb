@@ -503,5 +503,188 @@
       }
     }
   },
-  "incidentLoading": "Loading the incident"
+  "incidentLoading": "Loading the incident",
+  "incidentStepKindContain": "Contain the incident",
+  "incidentStepKindAssess": "Assess the data affected",
+  "incidentStepKindNotifyAuthority": "Notify the authorized body",
+  "incidentStepKindNotifyUsers": "Notify affected users",
+  "incidentStepKindRemediate": "Remediate",
+  "incidentStepKindDocument": "Document",
+  "incidentStepKindNote": "Note",
+  "incidentChecklistTitle": "Checklist",
+  "incidentChecklistNotDone": "Not done yet",
+  "incidentChecklistDoneAt": "Done {time}",
+  "@incidentChecklistDoneAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentStepRecord": "Record step",
+  "incidentStepRecordSemantics": "Record the step: {step}",
+  "@incidentStepRecordSemantics": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentLogTitle": "Step log",
+  "incidentLogDescription": "Every entry is kept as recorded. Add a note to remark on or correct an earlier entry.",
+  "incidentLogEmpty": "No step has been recorded yet.",
+  "incidentLogAddNote": "Add note",
+  "incidentLogEntry": "{step}, {time}, by {who}",
+  "@incidentLogEntry": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentLogEvidence": "Evidence: {reference}",
+  "@incidentLogEvidence": {
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentLogClassification": "Assessment: {value}",
+  "@incidentLogClassification": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentStepDialogTitle": "Record: {step}",
+  "@incidentStepDialogTitle": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentStepDialogDescription": "The entry is added to the log with the time and evidence. It cannot be changed afterwards.",
+  "incidentNoteDialogTitle": "Add a note",
+  "incidentNoteDialogDescription": "A note remarks on or corrects an earlier entry. The earlier entry stays as it was.",
+  "incidentStepDoneDate": "Date done",
+  "incidentStepDoneTime": "Time done",
+  "incidentStepEvidence": "Evidence reference",
+  "incidentStepEvidenceHelper": "A link, a ticket or a file name, up to 500 characters.",
+  "incidentStepNote": "Note",
+  "incidentStepClassification": "Assessment",
+  "incidentStepErrorClassification": "Choose the assessment.",
+  "incidentStepErrorNote": "Enter a note, up to 4000 characters.",
+  "incidentStepErrorEvidence": "Enter up to 500 characters.",
+  "incidentStepSubmit": "Save entry",
+  "incidentStepCancel": "Cancel",
+  "incidentStepConfirm": "Confirm",
+  "incidentStepErrorTitle": "Could not save",
+  "incidentErrorStepOrder": "Earlier steps are not done yet, or this step is already recorded.",
+  "incidentErrorClassificationRequired": "Choose whether personal data was affected.",
+  "incidentErrorClosed": "This incident is closed and cannot be changed.",
+  "incidentErrorNoticeText": "Enter the notice text in all three languages.",
+  "incidentAuthorityNoticeButton": "Authority notice",
+  "incidentAuthorityNoticeTitle": "Notice to the authorized body",
+  "incidentAuthorityNoticeDescription": "Prefilled from the incident in Russian and Kazakh. Send it outside Kezin, then record the step \"Notify the authorized body\".",
+  "incidentAuthorityNoticeOperator": "Operator: {name}, {contact}",
+  "@incidentAuthorityNoticeOperator": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "contact": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentAuthorityNoticeRu": "Russian",
+  "incidentAuthorityNoticeKk": "Kazakh",
+  "incidentAuthorityNoticeCopy": "Copy",
+  "incidentAuthorityNoticeCopySemantics": "Copy the notice in {language}",
+  "@incidentAuthorityNoticeCopySemantics": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentAuthorityNoticeCopied": "Copied",
+  "incidentNotifyButton": "Notify users",
+  "incidentNotifyTitle": "Notify users",
+  "incidentNotifyDescription": "The notice is sent in-app and by push, in each person's language. Add an SMS when it is needed.",
+  "incidentNotifyAudienceLabel": "Who gets the notice",
+  "incidentNotifyAudienceListed": "Listed users",
+  "incidentNotifyAudienceAll": "All active users",
+  "incidentNotifyUserIds": "User IDs",
+  "incidentNotifyUserIdsHelper": "One per line or separated by commas.",
+  "incidentNotifyUserIdsError": "Enter at least one valid user ID (UUID).",
+  "incidentNotifySms": "Also send by SMS",
+  "incidentNotifySmsHelper": "In-app and push are always used.",
+  "incidentNotifyTextRu": "Notice text, Russian",
+  "incidentNotifyTextKk": "Notice text, Kazakh",
+  "incidentNotifyTextEn": "Notice text, English",
+  "incidentNotifyTextError": "Enter 1 to 1000 characters.",
+  "incidentNotifyReview": "Review and send",
+  "incidentNotifyConfirmTitle": "Send the notice?",
+  "incidentNotifyConfirmMessage": "The notice goes to {audience} through {channels} now. It cannot be recalled.",
+  "@incidentNotifyConfirmMessage": {
+    "placeholders": {
+      "audience": {
+        "type": "String"
+      },
+      "channels": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentNotifyConfirmAudienceListed": "{count} listed users",
+  "@incidentNotifyConfirmAudienceListed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "incidentNotifyConfirmAudienceAll": "all active users",
+  "incidentNotifyChannelsInAppPush": "in-app and push",
+  "incidentNotifyChannelsWithSms": "in-app, push and SMS",
+  "incidentNotifySend": "Send",
+  "incidentNotifyBack": "Back",
+  "incidentNoticesTitle": "Notices sent to users",
+  "incidentNoticesEmpty": "No notice has been sent to users yet.",
+  "incidentNoticeLine": "{time}: {audience}, {count} recipients, {channels}, by {who}",
+  "@incidentNoticeLine": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "audience": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "channels": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentNoticeAudienceListed": "listed users",
+  "incidentNoticeAudienceAll": "all active users",
+  "incidentChannelInApp": "in-app",
+  "incidentChannelPush": "push",
+  "incidentChannelSms": "SMS",
+  "incidentChecklistDone": "Done"
 }
