@@ -12,6 +12,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../../helpers/accessibility.dart';
 import '../../../helpers/legal_fixtures.dart';
 import '../../../helpers/log_fixtures.dart';
 import '../../../helpers/pump_compliance.dart';
@@ -80,6 +81,12 @@ void main() {
     versions.add(const LegalVersionsStartedEvent());
     await settle(tester);
   }
+
+  testWidgets('meets the WCAG 2.2 AA guidelines', (tester) async {
+    await pump(tester);
+
+    await expectMeetsWcagAa(tester);
+  });
 
   testWidgets('lists type, version, state, effective date and consent', (
     tester,

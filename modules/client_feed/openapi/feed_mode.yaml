@@ -1,0 +1,69 @@
+openapi: 3.1.0
+info:
+  title: Kezin API
+  version: 0.1.0
+  description: 'Slice of the Kezin contract (contracts/openapi.yaml) for Story 103.4: users_get_settings and
+    users_update_settings, reduced to the feed mode (`feed_mode`) the feed switch reads and writes. The
+    mode is a plain string so an unknown value never fails the decoding. Unknown keys are accepted. To
+    update, replace the slice and run `dart run swagger_parser`.'
+servers:
+- url: https://api.kezin.kz
+tags:
+- name: users
+  description: Operations of the users module.
+paths:
+  /v1/users/me/settings:
+    get:
+      operationId: users_get_settings
+      tags:
+      - users
+      summary: Interface language and feed mode.
+      description: 'Trace BRQ-02 S4.1–S4.2; BRQ-03 S2.'
+      security:
+      - UserBearer: []
+      responses:
+        '200':
+          description: Settings.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserSettingsResponse'
+    patch:
+      operationId: users_update_settings
+      tags:
+      - users
+      summary: Change the feed mode.
+      description: 'Applies at once; `feed_mode` is the non-personalized feed switch read by the events
+        feed. Trace BRQ-02 S4.2; BRQ-03 S2.'
+      security:
+      - UserBearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserSettingsUpdateRequest'
+      responses:
+        '200':
+          description: Updated settings.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserSettingsResponse'
+components:
+  schemas:
+    UserSettingsResponse:
+      type: object
+      additionalProperties: true
+      required:
+      - feed_mode
+      properties:
+        feed_mode:
+          type: string
+    UserSettingsUpdateRequest:
+      type: object
+      additionalProperties: true
+      required: []
+      properties:
+        feed_mode:
+          type: string

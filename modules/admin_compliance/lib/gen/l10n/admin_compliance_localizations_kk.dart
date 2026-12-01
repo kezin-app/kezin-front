@@ -1519,4 +1519,80 @@ class AdminComplianceLocalizationsKk extends AdminComplianceLocalizations {
 
   @override
   String get incidentChecklistDone => 'Орындалды';
+
+  @override
+  String get incidentCloseSection => 'Инцидентті жабу';
+
+  @override
+  String get incidentCloseSectionHint =>
+      'Оны себебімен және түзетуімен жабыңыз. Жабылған инцидентті қайта ашуға, өзгертуге немесе жоюға болмайды.';
+
+  @override
+  String get incidentCloseButton => 'Инцидентті жабу';
+
+  @override
+  String get incidentCloseTitle => 'Инцидентті жабу';
+
+  @override
+  String get incidentCloseDescription =>
+      'Себебі мен түзетуін жазыңыз. Жабылғаннан кейін инцидентті қайта ашуға, өзгертуге немесе жоюға болмайды.';
+
+  @override
+  String get incidentCloseNotBreachNote =>
+      'Бағалау дербес деректерге әсер етпегенін көрсетті. Инцидент дербес деректерді қорғаудың бұзылуы емес ретінде, уәкілетті органды хабардар етусіз жабылады.';
+
+  @override
+  String get incidentCloseRootCause => 'Негізгі себебі';
+
+  @override
+  String get incidentCloseFix => 'Түзету';
+
+  @override
+  String get incidentCloseJustification =>
+      'Неге бұл дербес деректерді қорғаудың бұзылуы емес';
+
+  @override
+  String get incidentCloseTextHelper => '5-тен 4000 таңбаға дейін.';
+
+  @override
+  String get incidentCloseTextError => '5-тен 4000 таңбаға дейін енгізіңіз.';
+
+  @override
+  String get incidentCloseSubmit => 'Инцидентті жабу';
+
+  @override
+  String get incidentCloseCancel => 'Бас тарту';
+
+  @override
+  String get incidentCloseErrorTitle => 'Жабу мүмкін болмады';
+
+  @override
+  String incidentErrorStepsIncomplete(String steps) {
+    return 'Инцидентті әзірге жабуға болмайды. Жетіспейді: $steps.';
+  }
+
+  @override
+  String get incidentErrorStepsIncompleteGeneric =>
+      'Инцидентті әзірге жабуға болмайды: қадамдар жетіспейді.';
+
+  @override
+  String get incidentClosedTitle => 'Инцидент жабылды';
+
+  @override
+  String incidentClosedMessage(String time, String who) {
+    return '$time жабылды, жапқан: $who. Оны қайта ашуға, өзгертуге немесе жоюға болмайды.';
+  }
+
+  @override
+  String get incidentClosedSection => 'Жабу туралы жазба';
+
+  @override
+  String get incidentFactRootCause => 'Негізгі себебі';
+
+  @override
+  String get incidentFactFix => 'Түзету';
+
+  @override
+  String get incidentFactJustification =>
+      'Неге бұл дербес деректерді қорғаудың бұзылуы емес';
 }

@@ -208,4 +208,11 @@ class ClientFeedLocalizationsEn extends ClientFeedLocalizations {
   String feedCardOrganizerHint(String name) {
     return 'Organizer: $name';
   }
+
+  @override
+  String get feedModeTitle => 'Non-personalized feed';
+
+  @override
+  String get feedModeDescription =>
+      'Order events by start time, without your interests.';
 }

@@ -10,6 +10,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../../helpers/accessibility.dart';
 import '../../../helpers/log_fixtures.dart';
 import '../../../helpers/pump_compliance.dart';
 
@@ -47,6 +48,12 @@ void main() {
     bloc.add(const AccessLogStartedEvent());
     await settle(tester);
   }
+
+  testWidgets('meets the WCAG 2.2 AA guidelines', (tester) async {
+    await pump(tester);
+
+    await expectMeetsWcagAa(tester);
+  });
 
   testWidgets('lists actor, time, object and reason of every access', (
     tester,

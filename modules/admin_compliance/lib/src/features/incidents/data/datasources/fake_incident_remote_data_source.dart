@@ -290,6 +290,52 @@ class FakeIncidentRemoteDataSource implements IncidentRemoteDataSource {
     return updated;
   }
 
+  @override
+  Future<AdminIncidentResponse> close(
+    String incidentId,
+    AdminIncidentCloseRequest body,
+  ) async {
+    final path = '$_path/$incidentId/close';
+    await _check('POST', path);
+    final incident = _find(incidentId, 'POST');
+    _requireOpen(incident, path);
+    final notBreach =
+        incident.classification ==
+        AdminIncidentClassification.notPersonalDataBreach;
+    final justification = body.notBreachJustification?.trim();
+    if (body.rootCause.trim().length < 5 ||
+        body.fix.trim().length < 5 ||
+        (notBreach && (justification == null || justification.length < 5))) {
+      throw _error(path, 422, 'VALIDATION_ERROR');
+    }
+    bool done(String kind) => incident.checklist.any(
+      (item) => item.kind.toJson() == kind && item.done,
+    );
+    final required = switch (incident.classification) {
+      AdminIncidentClassification.undetermined => const ['assess'],
+      AdminIncidentClassification.personalDataBreach => const [
+        'notify_authority',
+        'notify_users',
+        'remediate',
+      ],
+      AdminIncidentClassification.notPersonalDataBreach => const <String>[],
+    };
+    if (!required.every(done)) {
+      throw _error(path, 409, 'INCIDENT_STEPS_INCOMPLETE');
+    }
+    final closed = _rebuild(
+      incident,
+      status: AdminIncidentStatus.closed,
+      rootCause: body.rootCause.trim(),
+      fix: body.fix.trim(),
+      notBreachJustification: notBreach ? justification : null,
+      closedAt: _now().toUtc(),
+      closedBy: _staff(),
+    );
+    _store[incidentId] = closed;
+    return closed;
+  }
+
   /// How many users "all active users" reaches in the fake.
   static const allActiveUsers = 1240;
 
@@ -400,6 +446,11 @@ class FakeIncidentRemoteDataSource implements IncidentRemoteDataSource {
     List<AdminIncidentStep>? steps,
     List<AdminIncidentChecklistItem>? checklist,
     List<AdminIncidentUserNotice>? userNotices,
+    String? rootCause,
+    String? fix,
+    String? notBreachJustification,
+    DateTime? closedAt,
+    AdminIncidentStaffRef? closedBy,
   }) => AdminIncidentResponse(
     incidentId: incident.incidentId,
     incidentNumber: incident.incidentNumber,
@@ -420,11 +471,12 @@ class FakeIncidentRemoteDataSource implements IncidentRemoteDataSource {
     isAuthorityOverdue: incident.isAuthorityOverdue,
     authorityNotifiedAt: authorityNotifiedAt ?? incident.authorityNotifiedAt,
     usersNotifiedAt: usersNotifiedAt ?? incident.usersNotifiedAt,
-    rootCause: incident.rootCause,
-    fix: incident.fix,
-    notBreachJustification: incident.notBreachJustification,
-    closedAt: incident.closedAt,
-    closedBy: incident.closedBy,
+    rootCause: rootCause ?? incident.rootCause,
+    fix: fix ?? incident.fix,
+    notBreachJustification:
+        notBreachJustification ?? incident.notBreachJustification,
+    closedAt: closedAt ?? incident.closedAt,
+    closedBy: closedBy ?? incident.closedBy,
     checklist: checklist ?? incident.checklist,
     steps: steps ?? incident.steps,
     userNotices: userNotices ?? incident.userNotices,

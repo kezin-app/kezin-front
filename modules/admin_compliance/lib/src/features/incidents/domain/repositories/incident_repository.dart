@@ -26,4 +26,7 @@ abstract interface class IncidentRepository {
     String incidentId,
     NotifyUsersRequest request,
   );
+
+  /// `admin_incidents_close_incident`: the closed incident.
+  FutureEither<Incident> close(String incidentId, CloseIncidentRequest request);
 }

@@ -1500,4 +1500,80 @@ class AdminComplianceLocalizationsEn extends AdminComplianceLocalizations {
 
   @override
   String get incidentChecklistDone => 'Done';
+
+  @override
+  String get incidentCloseSection => 'Close the incident';
+
+  @override
+  String get incidentCloseSectionHint =>
+      'Close it with the root cause and the fix. A closed incident cannot be reopened, edited or deleted.';
+
+  @override
+  String get incidentCloseButton => 'Close incident';
+
+  @override
+  String get incidentCloseTitle => 'Close the incident';
+
+  @override
+  String get incidentCloseDescription =>
+      'Write the root cause and the fix. After closing, the incident cannot be reopened, edited or deleted.';
+
+  @override
+  String get incidentCloseNotBreachNote =>
+      'The assessment found no personal data affected. The incident closes as not a personal-data breach, without notifying the authorized body.';
+
+  @override
+  String get incidentCloseRootCause => 'Root cause';
+
+  @override
+  String get incidentCloseFix => 'Fix';
+
+  @override
+  String get incidentCloseJustification =>
+      'Why it is not a personal-data breach';
+
+  @override
+  String get incidentCloseTextHelper => '5 to 4000 characters.';
+
+  @override
+  String get incidentCloseTextError => 'Enter 5 to 4000 characters.';
+
+  @override
+  String get incidentCloseSubmit => 'Close incident';
+
+  @override
+  String get incidentCloseCancel => 'Cancel';
+
+  @override
+  String get incidentCloseErrorTitle => 'Could not close';
+
+  @override
+  String incidentErrorStepsIncomplete(String steps) {
+    return 'The incident cannot be closed yet. Missing: $steps.';
+  }
+
+  @override
+  String get incidentErrorStepsIncompleteGeneric =>
+      'The incident cannot be closed yet: some steps are missing.';
+
+  @override
+  String get incidentClosedTitle => 'Incident closed';
+
+  @override
+  String incidentClosedMessage(String time, String who) {
+    return 'Closed $time by $who. It cannot be reopened, edited or deleted.';
+  }
+
+  @override
+  String get incidentClosedSection => 'Closing record';
+
+  @override
+  String get incidentFactRootCause => 'Root cause';
+
+  @override
+  String get incidentFactFix => 'Fix';
+
+  @override
+  String get incidentFactJustification =>
+      'Why it is not a personal-data breach';
 }

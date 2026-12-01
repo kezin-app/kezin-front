@@ -29,6 +29,9 @@ class EventsClient {
     int? pageNumber,
     int? limit,
     String? cityId,
+
+    /// Guests only (device setting, BRQ-03 R7): personalized or non_personalized. Ignored for users, whose mode is stored on the server.
+    String? mode,
     List<String>? rankingInterestIds,
   }) async {
     final _options = (options ?? Options()).copyWith(
@@ -45,6 +48,7 @@ class EventsClient {
         if (pageNumber != null) "page_number": pageNumber,
         if (limit != null) "limit": limit,
         if (cityId != null) "city_id": cityId,
+        if (mode != null) "mode": mode,
         if (rankingInterestIds != null)
           "ranking_interest_ids": ListParam(
             rankingInterestIds,

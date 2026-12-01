@@ -1,6 +1,10 @@
 import 'dart:async';
 
 import 'package:client_feed/gen/l10n/client_feed_localizations.dart';
+import 'package:client_feed/src/common/feed_mode/domain/entities/feed_mode.dart';
+import 'package:client_feed/src/common/feed_mode/domain/usecases/load_feed_mode_use_case.dart';
+import 'package:client_feed/src/common/feed_mode/domain/usecases/set_feed_mode_use_case.dart';
+import 'package:client_feed/src/common/feed_mode/presentation/blocs/feed_mode/feed_mode_bloc.dart';
 import 'package:client_feed/src/features/feed/domain/entities/feed_page.dart';
 import 'package:client_feed/src/features/feed/domain/entities/feed_time_group.dart';
 import 'package:client_feed/src/features/feed/domain/entities/feed_viewer_status.dart';
@@ -22,6 +26,10 @@ import '../support/feed_fixtures.dart';
 
 class _MockUseCase extends Mock implements LoadFeedUseCase {}
 
+class _MockLoadMode extends Mock implements LoadFeedModeUseCase {}
+
+class _MockSetMode extends Mock implements SetFeedModeUseCase {}
+
 /// Words the product never uses (CLAUDE.md rule 4).
 final _forbidden = <String, RegExp>{
   'en': RegExp('verified|safe|checked', caseSensitive: false),
@@ -36,7 +44,10 @@ void main() {
   late List<String> events;
   late List<String> organizers;
 
-  setUpAll(() => registerFallbackValue(const LoadFeedParams()));
+  setUpAll(() {
+    registerFallbackValue(const LoadFeedParams());
+    registerFallbackValue(const NoParams());
+  });
 
   setUp(() {
     useCase = _MockUseCase();
@@ -55,9 +66,19 @@ void main() {
     addTearDown(tester.view.reset);
     final bloc = FeedBloc(useCase)..add(const FeedEvent.started());
     addTearDown(() => unawaited(bloc.close()));
+    final loadMode = _MockLoadMode();
+    when(
+      () => loadMode(any()),
+    ).thenAnswer((_) async => const Right(FeedMode.personalized));
+    final modeBloc = FeedModeBloc(loadMode, _MockSetMode())
+      ..add(const FeedModeEvent.started());
+    addTearDown(() => unawaited(modeBloc.close()));
     await tester.pumpWidget(
-      BlocProvider.value(
-        value: bloc,
+      MultiBlocProvider(
+        providers: [
+          BlocProvider.value(value: bloc),
+          BlocProvider.value(value: modeBloc),
+        ],
         child: MaterialApp(
           locale: Locale(locale),
           theme: KezinTheme.light(),
@@ -355,7 +376,11 @@ void main() {
         await pump(tester, locale: locale);
 
         for (final value in shownTexts(tester)) {
-          expect(value, isNot(contains(_forbidden[locale] ?? RegExp('.^'))), reason: value);
+          expect(
+            value,
+            isNot(contains(_forbidden[locale] ?? RegExp('.^'))),
+            reason: value,
+          );
         }
       });
     }
