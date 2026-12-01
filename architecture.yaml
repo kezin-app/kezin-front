@@ -16,6 +16,7 @@ groups:
   features:
     - admin_auth
     - admin_moderation
+    - admin_places
     - admin_users
     - client_auth
     - client_events
@@ -67,6 +68,15 @@ modules:
 
   admin_moderation:
     path: modules/admin_moderation
+    allow:
+      groups:
+        - core
+        - ui
+        - shared
+        - admin_api
+
+  admin_places:
+    path: modules/admin_places
     allow:
       groups:
         - core
