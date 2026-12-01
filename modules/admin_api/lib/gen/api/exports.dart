@@ -28,6 +28,8 @@ export 'admin_app_configs/admin_app_configs_client.dart';
 export 'admin_app_configs/models/admin_app_calendar_day.dart';
 export 'admin_app_configs/models/admin_app_calendar_day_page_response.dart';
 export 'admin_app_configs/models/admin_app_calendar_day_update_request.dart';
+export 'admin_app_configs/models/admin_app_maintenance.dart';
+export 'admin_app_configs/models/admin_app_maintenance_update_request.dart';
 export 'admin_app_configs/models/admin_app_map_config.dart';
 export 'admin_app_configs/models/admin_app_map_config_update_request.dart';
 export 'admin_app_configs/models/admin_app_parameter.dart';
