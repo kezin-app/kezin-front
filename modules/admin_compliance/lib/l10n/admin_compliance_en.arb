@@ -257,5 +257,62 @@
     }
   },
   "legalPublishDescription": "This is the first version of the document, so it takes effect at once. This cannot be undone.",
-  "legalPublishAction": "Publish now"
+  "legalPublishAction": "Publish now",
+  "complianceEntryAppConfig": "App versions and map",
+  "complianceEntryAppConfigDescription": "The latest and minimum app version per platform and the OpenStreetMap tile configuration.",
+  "appConfigTitle": "App versions and map",
+  "appConfigUpdated": "Updated",
+  "appConfigUrlError": "Enter a web address that starts with https:// or http://.",
+  "appConfigErrorVersionOrder": "The minimum version cannot be above the latest version.",
+  "appConfigErrorTileUrl": "The tile address must contain '{z}', '{x}' and '{y}' and no other placeholder.",
+  "appConfigErrorAttribution": "The attribution must contain «© OpenStreetMap contributors».",
+  "appConfigErrorKeyUnknown": "This parameter does not exist.",
+  "appConfigErrorValueType": "The value does not fit the type of this parameter.",
+  "appConfigErrorValidation": "Some fields are not valid. Correct them and try again.",
+  "appPlatformIos": "iOS",
+  "appPlatformAndroid": "Android",
+  "appPlatformWeb": "Web",
+  "appVersionsTitle": "App versions",
+  "appVersionsMandatoryTitle": "Raising the minimum makes the update mandatory",
+  "appVersionsMandatoryMessage": "Installs older than the minimum version must update before they do anything else. An update to the latest version stays optional.",
+  "appVersionEdit": "Change",
+  "appVersionEditSemantics": "Change the versions of {platform}",
+  "@appVersionEditSemantics": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "appVersionLatest": "Latest version",
+  "appVersionMinimum": "Minimum version",
+  "appVersionStoreUrl": "Store address",
+  "appVersionDialogTitle": "Versions of {platform}",
+  "@appVersionDialogTitle": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "appVersionDialogDescription": "Raising the minimum version makes the update mandatory for older installs.",
+  "appVersionSave": "Save versions",
+  "appVersionFormatHelper": "Three numbers, for example 1.4.0.",
+  "appVersionMinimumHelper": "Three numbers, for example 1.2.0. Not above the latest version.",
+  "appVersionFormatError": "Enter the version as three numbers, for example 1.4.0.",
+  "mapConfigTitle": "Map",
+  "mapConfigRulesTitle": "OpenStreetMap only",
+  "mapConfigRulesMessage": "The tile address needs '{z}', '{x}' and '{y}', and the attribution must say «© OpenStreetMap contributors». Map requests never carry a user identifier.",
+  "mapConfigTileUrl": "Tile address template",
+  "mapConfigTileUrlHelper": "For example https://tile.openstreetmap.org/'{z}'/'{x}'/'{y}'.png",
+  "mapConfigAttribution": "Attribution",
+  "mapConfigAttributionHelper": "Must contain «© OpenStreetMap contributors».",
+  "mapConfigAttributionUrl": "Attribution link",
+  "mapConfigMinZoom": "Minimum zoom",
+  "mapConfigMaxZoom": "Maximum zoom",
+  "mapConfigCenterLat": "Default centre, latitude",
+  "mapConfigCenterLng": "Default centre, longitude",
+  "mapConfigNumberError": "Enter a valid number: zoom from 0 to 22, latitude from -90 to 90, longitude from -180 to 180.",
+  "mapConfigSave": "Save map",
+  "mapConfigSaved": "Map configuration saved."
 }

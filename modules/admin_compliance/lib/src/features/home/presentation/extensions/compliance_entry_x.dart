@@ -8,12 +8,14 @@ extension ComplianceEntryX on ComplianceEntry {
     ComplianceEntry.actionLog => l10n.complianceEntryActionLog,
     ComplianceEntry.accessLog => l10n.complianceEntryAccessLog,
     ComplianceEntry.legalDocuments => l10n.complianceEntryLegal,
+    ComplianceEntry.appConfig => l10n.complianceEntryAppConfig,
   };
 
   String description(AdminComplianceLocalizations l10n) => switch (this) {
     ComplianceEntry.actionLog => l10n.complianceEntryActionLogDescription,
     ComplianceEntry.accessLog => l10n.complianceEntryAccessLogDescription,
     ComplianceEntry.legalDocuments => l10n.complianceEntryLegalDescription,
+    ComplianceEntry.appConfig => l10n.complianceEntryAppConfigDescription,
   };
 
   /// The screen the entry opens, on the section's own stack.
@@ -21,5 +23,6 @@ extension ComplianceEntryX on ComplianceEntry {
     ComplianceEntry.actionLog => const AdminActionLogRoute(),
     ComplianceEntry.accessLog => const AdminAccessLogRoute(),
     ComplianceEntry.legalDocuments => const AdminLegalDocumentsRoute(),
+    ComplianceEntry.appConfig => const AdminAppConfigRoute(),
   };
 }

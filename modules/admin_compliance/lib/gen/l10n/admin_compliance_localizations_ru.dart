@@ -643,4 +643,153 @@ class AdminComplianceLocalizationsRu extends AdminComplianceLocalizations {
 
   @override
   String get legalPublishAction => 'Опубликовать сейчас';
+
+  @override
+  String get complianceEntryAppConfig => 'Версии приложения и карта';
+
+  @override
+  String get complianceEntryAppConfigDescription =>
+      'Последняя и минимальная версия приложения по платформам и настройки тайлов OpenStreetMap.';
+
+  @override
+  String get appConfigTitle => 'Версии приложения и карта';
+
+  @override
+  String get appConfigUpdated => 'Обновлено';
+
+  @override
+  String get appConfigUrlError =>
+      'Введите веб-адрес, который начинается с https:// или http://.';
+
+  @override
+  String get appConfigErrorVersionOrder =>
+      'Минимальная версия не может быть выше последней.';
+
+  @override
+  String get appConfigErrorTileUrl =>
+      'Адрес тайлов должен содержать {z}, {x} и {y} и не содержать других шаблонов.';
+
+  @override
+  String get appConfigErrorAttribution =>
+      'Указание авторства должно содержать «© OpenStreetMap contributors».';
+
+  @override
+  String get appConfigErrorKeyUnknown => 'Такого параметра нет.';
+
+  @override
+  String get appConfigErrorValueType =>
+      'Значение не подходит по типу этому параметру.';
+
+  @override
+  String get appConfigErrorValidation =>
+      'Некоторые поля заполнены неверно. Исправьте их и повторите попытку.';
+
+  @override
+  String get appPlatformIos => 'iOS';
+
+  @override
+  String get appPlatformAndroid => 'Android';
+
+  @override
+  String get appPlatformWeb => 'Веб';
+
+  @override
+  String get appVersionsTitle => 'Версии приложения';
+
+  @override
+  String get appVersionsMandatoryTitle =>
+      'Повышение минимальной версии делает обновление обязательным';
+
+  @override
+  String get appVersionsMandatoryMessage =>
+      'Установки старше минимальной версии должны обновиться, прежде чем что-либо делать. Обновление до последней версии остаётся необязательным.';
+
+  @override
+  String get appVersionEdit => 'Изменить';
+
+  @override
+  String appVersionEditSemantics(String platform) {
+    return 'Изменить версии: $platform';
+  }
+
+  @override
+  String get appVersionLatest => 'Последняя версия';
+
+  @override
+  String get appVersionMinimum => 'Минимальная версия';
+
+  @override
+  String get appVersionStoreUrl => 'Адрес в магазине';
+
+  @override
+  String appVersionDialogTitle(String platform) {
+    return 'Версии: $platform';
+  }
+
+  @override
+  String get appVersionDialogDescription =>
+      'Повышение минимальной версии делает обновление обязательным для более старых установок.';
+
+  @override
+  String get appVersionSave => 'Сохранить версии';
+
+  @override
+  String get appVersionFormatHelper => 'Три числа, например 1.4.0.';
+
+  @override
+  String get appVersionMinimumHelper =>
+      'Три числа, например 1.2.0. Не выше последней версии.';
+
+  @override
+  String get appVersionFormatError =>
+      'Введите версию в виде трёх чисел, например 1.4.0.';
+
+  @override
+  String get mapConfigTitle => 'Карта';
+
+  @override
+  String get mapConfigRulesTitle => 'Только OpenStreetMap';
+
+  @override
+  String get mapConfigRulesMessage =>
+      'В адресе тайлов должны быть {z}, {x} и {y}, а в указании авторства — «© OpenStreetMap contributors». Запросы карты никогда не содержат идентификатор пользователя.';
+
+  @override
+  String get mapConfigTileUrl => 'Шаблон адреса тайлов';
+
+  @override
+  String get mapConfigTileUrlHelper =>
+      'Например, https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+
+  @override
+  String get mapConfigAttribution => 'Указание авторства';
+
+  @override
+  String get mapConfigAttributionHelper =>
+      'Должно содержать «© OpenStreetMap contributors».';
+
+  @override
+  String get mapConfigAttributionUrl => 'Ссылка авторства';
+
+  @override
+  String get mapConfigMinZoom => 'Минимальный масштаб';
+
+  @override
+  String get mapConfigMaxZoom => 'Максимальный масштаб';
+
+  @override
+  String get mapConfigCenterLat => 'Центр по умолчанию, широта';
+
+  @override
+  String get mapConfigCenterLng => 'Центр по умолчанию, долгота';
+
+  @override
+  String get mapConfigNumberError =>
+      'Введите корректное число: масштаб от 0 до 22, широта от -90 до 90, долгота от -180 до 180.';
+
+  @override
+  String get mapConfigSave => 'Сохранить карту';
+
+  @override
+  String get mapConfigSaved => 'Настройки карты сохранены.';
 }

@@ -34,6 +34,30 @@ import 'package:admin_compliance/src/features/action_log/presentation/blocs/acti
     as _i752;
 import 'package:admin_compliance/src/features/action_log/presentation/blocs/action_log_entry/action_log_entry_bloc.dart'
     as _i742;
+import 'package:admin_compliance/src/features/app_config/data/datasources/app_config_remote_data_source.dart'
+    as _i938;
+import 'package:admin_compliance/src/features/app_config/data/datasources/fake_app_config_remote_data_source.dart'
+    as _i720;
+import 'package:admin_compliance/src/features/app_config/data/repositories/app_config_repository_impl.dart'
+    as _i680;
+import 'package:admin_compliance/src/features/app_config/domain/repositories/app_config_repository.dart'
+    as _i246;
+import 'package:admin_compliance/src/features/app_config/domain/usecases/get_map_config_use_case.dart'
+    as _i728;
+import 'package:admin_compliance/src/features/app_config/domain/usecases/list_app_versions_use_case.dart'
+    as _i285;
+import 'package:admin_compliance/src/features/app_config/domain/usecases/update_app_version_use_case.dart'
+    as _i851;
+import 'package:admin_compliance/src/features/app_config/domain/usecases/update_map_config_use_case.dart'
+    as _i816;
+import 'package:admin_compliance/src/features/app_config/presentation/blocs/app_config_actions/app_version_save_bloc.dart'
+    as _i942;
+import 'package:admin_compliance/src/features/app_config/presentation/blocs/app_config_actions/map_config_save_bloc.dart'
+    as _i81;
+import 'package:admin_compliance/src/features/app_config/presentation/blocs/app_versions/app_versions_bloc.dart'
+    as _i577;
+import 'package:admin_compliance/src/features/app_config/presentation/blocs/map_config/map_config_bloc.dart'
+    as _i396;
 import 'package:admin_compliance/src/features/home/domain/usecases/get_compliance_entries_use_case.dart'
     as _i451;
 import 'package:admin_compliance/src/features/home/presentation/blocs/compliance_home/compliance_home_bloc.dart'
@@ -97,6 +121,11 @@ class AdminCompliancePackageModule extends _i526.MicroPackageModule {
     );
     gh.lazySingleton<_i1023.ActionLogRemoteDataSource>(
       () => _i360.FakeActionLogRemoteDataSource(
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i938.AppConfigRemoteDataSource>(
+      () => _i720.FakeAppConfigRemoteDataSource(
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
@@ -185,6 +214,37 @@ class AdminCompliancePackageModule extends _i526.MicroPackageModule {
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
+    gh.lazySingleton<_i246.AppConfigRepository>(
+      () =>
+          _i680.AppConfigRepositoryImpl(gh<_i938.AppConfigRemoteDataSource>()),
+    );
+    gh.lazySingleton<_i728.GetMapConfigUseCase>(
+      () => _i728.GetMapConfigUseCase(
+        gh<_i246.AppConfigRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i285.ListAppVersionsUseCase>(
+      () => _i285.ListAppVersionsUseCase(
+        gh<_i246.AppConfigRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i851.UpdateAppVersionUseCase>(
+      () => _i851.UpdateAppVersionUseCase(
+        gh<_i246.AppConfigRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i816.UpdateMapConfigUseCase>(
+      () => _i816.UpdateMapConfigUseCase(
+        gh<_i246.AppConfigRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.factory<_i577.AppVersionsBloc>(
+      () => _i577.AppVersionsBloc(gh<_i285.ListAppVersionsUseCase>()),
+    );
     gh.factory<_i395.LegalVersionBloc>(
       () => _i395.LegalVersionBloc(gh<_i903.GetLegalVersionUseCase>()),
     );
@@ -193,6 +253,15 @@ class AdminCompliancePackageModule extends _i526.MicroPackageModule {
     );
     gh.factory<_i742.ActionLogEntryBloc>(
       () => _i742.ActionLogEntryBloc(gh<_i109.GetActionLogEntryUseCase>()),
+    );
+    gh.factory<_i81.MapConfigSaveBloc>(
+      () => _i81.MapConfigSaveBloc(gh<_i816.UpdateMapConfigUseCase>()),
+    );
+    gh.factory<_i942.AppVersionSaveBloc>(
+      () => _i942.AppVersionSaveBloc(gh<_i851.UpdateAppVersionUseCase>()),
+    );
+    gh.factory<_i396.MapConfigBloc>(
+      () => _i396.MapConfigBloc(gh<_i728.GetMapConfigUseCase>()),
     );
   }
 }

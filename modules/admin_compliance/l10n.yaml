@@ -5,3 +5,4 @@ output-localization-file: admin_compliance_localizations.dart
 output-class: AdminComplianceLocalizations
 nullable-getter: false
 header: "// ignore_for_file: deprecated_member_use"
+use-escaping: true
