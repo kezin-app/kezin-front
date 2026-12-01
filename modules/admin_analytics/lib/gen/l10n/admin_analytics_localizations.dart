@@ -242,6 +242,24 @@ abstract class AdminAnalyticsLocalizations {
   /// **'Check the connection and try again.'**
   String get analyticsOfflineDescription;
 
+  /// No description provided for @analyticsExported.
+  ///
+  /// In en, this message translates to:
+  /// **'The CSV file is downloading.'**
+  String get analyticsExported;
+
+  /// No description provided for @analyticsExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be exported. Try again in a moment.'**
+  String get analyticsExportFailed;
+
+  /// No description provided for @analyticsExportForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Exporting is not available for your role.'**
+  String get analyticsExportForbidden;
+
   /// No description provided for @metricsTitle.
   ///
   /// In en, this message translates to:

@@ -17,6 +17,7 @@ import 'package:admin_app/src/common/config/network/admin_accept_language_header
 import 'package:admin_app/src/common/data/web_push/browser_staff_web_push_gateway.dart'
     as _i804;
 import 'package:admin_auth/admin_auth.dart' as _i243;
+import 'package:admin_events/admin_events.dart' as _i196;
 import 'package:admin_moderation/admin_moderation.dart' as _i1066;
 import 'package:admin_places/admin_places.dart' as _i685;
 import 'package:admin_users/admin_users.dart' as _i736;
@@ -35,6 +36,7 @@ extension GetItInjectableX on _i174.GetIt {
     await _i35.AdminApiPackageModule().init(gh);
     await _i243.AdminAuthPackageModule().init(gh);
     await _i592.AdminAnalyticsPackageModule().init(gh);
+    await _i196.AdminEventsPackageModule().init(gh);
     await _i1066.AdminModerationPackageModule().init(gh);
     await _i685.AdminPlacesPackageModule().init(gh);
     await _i736.AdminUsersPackageModule().init(gh);

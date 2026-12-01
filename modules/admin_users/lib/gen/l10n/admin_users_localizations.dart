@@ -1087,6 +1087,438 @@ abstract class AdminUsersLocalizations {
   /// In en, this message translates to:
   /// **'Automated decision lifted'**
   String get profileValueLiftAutomatedDecision;
+
+  /// No description provided for @dialogCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get dialogCancel;
+
+  /// No description provided for @reasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get reasonLabel;
+
+  /// No description provided for @reasonHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'{max} characters at most, at least 5. It is recorded with the action.'**
+  String reasonHelper(int max);
+
+  /// No description provided for @reasonError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a reason of 5 to {max} characters.'**
+  String reasonError(int max);
+
+  /// No description provided for @failTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The request did not go through'**
+  String get failTitle;
+
+  /// No description provided for @failForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not available for your role.'**
+  String get failForbidden;
+
+  /// No description provided for @failOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Check the network and try again.'**
+  String get failOffline;
+
+  /// No description provided for @failValidation.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the entered values and try again.'**
+  String get failValidation;
+
+  /// No description provided for @failUserNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This user was not found.'**
+  String get failUserNotFound;
+
+  /// No description provided for @failGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get failGeneric;
+
+  /// No description provided for @failDsrPhoneMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'This account has no registered phone, so a code cannot be sent. The person uses the export or deletion in the app instead.'**
+  String get failDsrPhoneMissing;
+
+  /// No description provided for @failDsrAlreadyOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'A request for this person is already open. Finish or wait for it first.'**
+  String get failDsrAlreadyOpen;
+
+  /// No description provided for @failOtpDeliveryFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The code could not be sent. Try again in a moment.'**
+  String get failOtpDeliveryFailed;
+
+  /// No description provided for @failOtpCodeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The code is wrong. After five wrong codes the request is rejected.'**
+  String get failOtpCodeInvalid;
+
+  /// No description provided for @failDsrVerificationExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'The code expired or the request was rejected. It can never be executed; register a new one.'**
+  String get failDsrVerificationExpired;
+
+  /// No description provided for @failDsrInvalidState.
+  ///
+  /// In en, this message translates to:
+  /// **'The request is in another state now. The list was reloaded.'**
+  String get failDsrInvalidState;
+
+  /// No description provided for @failDsrNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'The request was not found.'**
+  String get failDsrNotFound;
+
+  /// No description provided for @failDsrNotVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'The request is not verified yet. Enter the code first.'**
+  String get failDsrNotVerified;
+
+  /// No description provided for @failDeletionAlreadyRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'A deletion of this account is already running.'**
+  String get failDeletionAlreadyRequested;
+
+  /// No description provided for @profileDataRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Data requests'**
+  String get profileDataRequests;
+
+  /// No description provided for @dsrTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Data-subject requests'**
+  String get dsrTitle;
+
+  /// No description provided for @dsrSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export and deletion requests received outside the app'**
+  String get dsrSubtitle;
+
+  /// No description provided for @dsrCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'New request'**
+  String get dsrCreate;
+
+  /// No description provided for @dsrCreateSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Register a data-subject request'**
+  String get dsrCreateSemantics;
+
+  /// No description provided for @dsrColumnType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get dsrColumnType;
+
+  /// No description provided for @dsrColumnState.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification'**
+  String get dsrColumnState;
+
+  /// No description provided for @dsrColumnReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get dsrColumnReceived;
+
+  /// No description provided for @dsrColumnDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get dsrColumnDue;
+
+  /// No description provided for @dsrColumnJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Job'**
+  String get dsrColumnJob;
+
+  /// No description provided for @dsrColumnActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get dsrColumnActions;
+
+  /// No description provided for @dsrNoDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Not started'**
+  String get dsrNoDueDate;
+
+  /// No description provided for @dsrEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No requests'**
+  String get dsrEmptyTitle;
+
+  /// No description provided for @dsrEmptyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'No data-subject request was registered for this person.'**
+  String get dsrEmptyDescription;
+
+  /// No description provided for @dsrKeptNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Data tied to an open complaint or a legal hold is kept with restricted access when a deletion runs; see the deletions list.'**
+  String get dsrKeptNote;
+
+  /// No description provided for @dsrKindExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Data export'**
+  String get dsrKindExport;
+
+  /// No description provided for @dsrKindDeletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Account deletion'**
+  String get dsrKindDeletion;
+
+  /// No description provided for @dsrKindLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Request type'**
+  String get dsrKindLabel;
+
+  /// No description provided for @dsrChannelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Received by'**
+  String get dsrChannelLabel;
+
+  /// No description provided for @dsrChannelEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'E-mail'**
+  String get dsrChannelEmail;
+
+  /// No description provided for @dsrChannelLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Letter'**
+  String get dsrChannelLetter;
+
+  /// No description provided for @dsrChannelPhoneCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone call'**
+  String get dsrChannelPhoneCall;
+
+  /// No description provided for @dsrChannelOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get dsrChannelOther;
+
+  /// No description provided for @dsrNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get dsrNoteLabel;
+
+  /// No description provided for @dsrStatusAwaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for code'**
+  String get dsrStatusAwaiting;
+
+  /// No description provided for @dsrStatusVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get dsrStatusVerified;
+
+  /// No description provided for @dsrStatusExecuted.
+  ///
+  /// In en, this message translates to:
+  /// **'Executed'**
+  String get dsrStatusExecuted;
+
+  /// No description provided for @dsrStatusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get dsrStatusRejected;
+
+  /// No description provided for @dsrJobAwaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'A code was sent to the registered phone; it works for 30 minutes.'**
+  String get dsrJobAwaiting;
+
+  /// No description provided for @dsrJobVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to run'**
+  String get dsrJobVerified;
+
+  /// No description provided for @dsrJobRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected: it can never be executed.'**
+  String get dsrJobRejected;
+
+  /// No description provided for @dsrJobExportStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Export started, due {date}. The JSON file is delivered in the app.'**
+  String dsrJobExportStarted(String date);
+
+  /// No description provided for @dsrJobDeletionStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in blocked, erasure due {date}. Data tied to a complaint or legal hold is kept.'**
+  String dsrJobDeletionStarted(String date);
+
+  /// No description provided for @dsrCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Register a data-subject request'**
+  String get dsrCreateTitle;
+
+  /// No description provided for @dsrCreateDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A code is sent to the phone registered on the account. The person reads it back to you.'**
+  String get dsrCreateDescription;
+
+  /// No description provided for @dsrCreateSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Register and send code'**
+  String get dsrCreateSubmit;
+
+  /// No description provided for @dsrCodeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Code sent to the registered phone'**
+  String get dsrCodeSent;
+
+  /// No description provided for @dsrEnterCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter code'**
+  String get dsrEnterCode;
+
+  /// No description provided for @dsrVerifyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code'**
+  String get dsrVerifyTitle;
+
+  /// No description provided for @dsrVerifyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the person for the six-digit code. After five wrong codes or 30 minutes the request is rejected for good.'**
+  String get dsrVerifyDescription;
+
+  /// No description provided for @dsrVerifySubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get dsrVerifySubmit;
+
+  /// No description provided for @dsrCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get dsrCodeLabel;
+
+  /// No description provided for @dsrCodeHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Six digits'**
+  String get dsrCodeHelper;
+
+  /// No description provided for @dsrCodeSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Six-digit verification code the person read back'**
+  String get dsrCodeSemantics;
+
+  /// No description provided for @dsrVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'The request is verified'**
+  String get dsrVerified;
+
+  /// No description provided for @dsrExecuteExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export data'**
+  String get dsrExecuteExport;
+
+  /// No description provided for @dsrExecuteDeletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Execute deletion'**
+  String get dsrExecuteDeletion;
+
+  /// No description provided for @dsrExecuteExportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export the data?'**
+  String get dsrExecuteExportTitle;
+
+  /// No description provided for @dsrExecuteExportDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A machine-readable JSON file is prepared and delivered to the person in the app within 10 working days.'**
+  String get dsrExecuteExportDescription;
+
+  /// No description provided for @dsrExecuteDeletionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Execute the deletion?'**
+  String get dsrExecuteDeletionTitle;
+
+  /// No description provided for @dsrExecuteDeletionDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in is blocked at once and the erasure completes within 15 working days. Data tied to an open complaint or a legal hold is kept with restricted access. This cannot be undone.'**
+  String get dsrExecuteDeletionDescription;
+
+  /// No description provided for @dsrExportStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Export started'**
+  String get dsrExportStarted;
+
+  /// No description provided for @dsrDeletionStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletion started: sign-in is blocked'**
+  String get dsrDeletionStarted;
 }
 
 class _AdminUsersLocalizationsDelegate

@@ -11,6 +11,60 @@
 part of 'admin_users_router.dart';
 
 /// generated route for
+/// [AdminDataRequestsScreen]
+class AdminDataRequestsRoute extends PageRouteInfo<AdminDataRequestsRouteArgs> {
+  AdminDataRequestsRoute({
+    required String userId,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         AdminDataRequestsRoute.name,
+         args: AdminDataRequestsRouteArgs(userId: userId, key: key),
+         rawPathParams: {'userId': userId},
+         initialChildren: children,
+       );
+
+  static const String name = 'AdminDataRequestsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<AdminDataRequestsRouteArgs>(
+        orElse: () =>
+            AdminDataRequestsRouteArgs(userId: pathParams.getString('userId')),
+      );
+      return WrappedRoute(
+        child: AdminDataRequestsScreen(userId: args.userId, key: args.key),
+      );
+    },
+  );
+}
+
+class AdminDataRequestsRouteArgs {
+  const AdminDataRequestsRouteArgs({required this.userId, this.key});
+
+  final String userId;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'AdminDataRequestsRouteArgs{userId: $userId, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AdminDataRequestsRouteArgs) return false;
+    return userId == other.userId && key == other.key;
+  }
+
+  @override
+  int get hashCode => userId.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [AdminUserProfileScreen]
 class AdminUserProfileRoute extends PageRouteInfo<AdminUserProfileRouteArgs> {
   AdminUserProfileRoute({
