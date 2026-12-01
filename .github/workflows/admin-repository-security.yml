@@ -45,6 +45,7 @@ jobs:
             --exclude-standard \
             apps/admin_app \
             modules/admin_auth \
+            modules/admin_events \
             modules/admin_moderation \
             modules/admin_users \
             .github/workflows/admin-\*.yml \
@@ -74,7 +75,7 @@ jobs:
       - name: Scan Admin history for secrets
         run: |
           "${RUNNER_TEMP}/gitleaks" git \
-            --log-opts="--all -- apps/admin_app modules/admin_auth modules/admin_moderation modules/admin_preferences modules/admin_profile modules/admin_users .github/actions/setup-admin-flutter" \
+            --log-opts="--all -- apps/admin_app modules/admin_auth modules/admin_events modules/admin_moderation modules/admin_preferences modules/admin_profile modules/admin_users .github/actions/setup-admin-flutter" \
             --redact \
             --no-banner \
             --verbose \
