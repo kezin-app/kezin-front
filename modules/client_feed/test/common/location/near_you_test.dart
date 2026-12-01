@@ -12,7 +12,6 @@ import 'package:client_feed/src/common/location/domain/entities/near_you_selecti
 import 'package:client_feed/src/common/location/domain/repositories/device_location_repository.dart';
 import 'package:client_feed/src/common/location/domain/repositories/near_you_preferences_repository.dart';
 import 'package:client_feed/src/common/location/domain/usecases/accept_near_you_explanation_use_case.dart';
-import 'package:client_feed/src/common/location/domain/usecases/list_near_you_districts_use_case.dart';
 import 'package:client_feed/src/common/location/domain/usecases/open_location_settings_use_case.dart';
 import 'package:client_feed/src/common/location/domain/usecases/read_near_you_district_use_case.dart';
 import 'package:client_feed/src/common/location/domain/usecases/resolve_near_you_use_case.dart';
