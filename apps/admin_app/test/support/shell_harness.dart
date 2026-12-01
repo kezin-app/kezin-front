@@ -5,6 +5,7 @@ import 'package:admin_api/admin_api.dart' show AdminApiPackageModule;
 import 'package:admin_app/src/common/config/localization/app_localization_config.dart';
 import 'package:admin_app/src/common/config/router/admin_app_router.dart';
 import 'package:admin_auth/admin_auth.dart';
+import 'package:admin_compliance/admin_compliance.dart';
 import 'package:admin_events/admin_events.dart';
 import 'package:admin_moderation/admin_moderation.dart';
 import 'package:admin_places/admin_places.dart';
@@ -78,6 +79,7 @@ class ShellHarness {
     await AdminAuthPackageModule().init(gh);
     await AdminEventsPackageModule().init(gh);
     await AdminModerationPackageModule().init(gh);
+    await AdminCompliancePackageModule().init(gh);
     await AdminAnalyticsPackageModule().init(gh);
     await AdminUsersPackageModule().init(gh);
     // No browser in tests: web push is unsupported.
@@ -128,6 +130,10 @@ class ShellHarness {
       (path) => unawaited(router.openInShell(path)),
     );
     registerAdminEventsRoutes(
+      registry,
+      (path) => unawaited(router.openInShell(path)),
+    );
+    registerAdminAnalyticsRoutes(
       registry,
       (path) => unawaited(router.openInShell(path)),
     );

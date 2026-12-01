@@ -2,6 +2,8 @@
   "@@locale": "kk",
   "analyticsTabsLabel": "Метрика бөлімдері",
   "analyticsTabMetrics": "Метрикалар",
+  "analyticsTabFunnel": "Воронка",
+  "analyticsTabUserCounts": "Қазақстандағы пайдаланушылар",
   "analyticsRefresh": "Жаңарту",
   "analyticsRetry": "Қайталау",
   "analyticsPeriodLabel": "Кезең",
@@ -9,6 +11,8 @@
   "analyticsPeriodCancel": "Болдырмау",
   "analyticsFilterAll": "Барлығы",
   "analyticsFilterCategory": "Санат",
+  "analyticsFilterPlatform": "Платформа",
+  "analyticsFilterEventType": "Іс-шара түрі",
   "analyticsEventTypePublic": "Ашық",
   "analyticsEventTypePrivate": "Жабық",
   "analyticsPlatformIos": "iOS",
@@ -18,6 +22,8 @@
   "analyticsNotAvailable": "жоқ",
   "analyticsPercent": "{value} %",
   "analyticsPagination": "{page}-бет, барлығы {total}",
+  "analyticsColumnDay": "Күн",
+  "analyticsEmptyDescription": "Басқа кезеңді немесе басқа сүзгілерді таңдаңыз.",
   "analyticsErrorTitle": "Көрсеткіштер жүктелмеді",
   "analyticsErrorDescription": "Сәлден кейін қайталап көріңіз.",
   "analyticsErrorRange": "Кезең дұрыс емес. Басталу күнін аяқталу күнінен кеш емес етіп таңдаңыз, арасы 400 күннен аспасын.",
@@ -62,6 +68,58 @@
   "metricsColumnAtStart": "Басталуындағы қатысушылар",
   "metricsColumnCapacity": "Сыйымдылық",
   "metricsColumnFillRate": "Fill Rate",
+  "funnelTitle": "Воронка",
+  "funnelDescription": "Кезең бойынша қосылған тәуліктік есептегіштер: іс-шара көру, қосылу, растау және қатысу.",
+  "funnelNoteTitle": "Есептегіштер, адамдар емес",
+  "funnelNote": "Әр көрсеткіш әрекеттерді санайды, адамдарды емес: бір адам бірнеше рет есептелуі мүмкін. «Қатысу» тек қатысушылардың қатысу жазбаларын санайды; ұйымдастырушының автоматты жазбасы есепке алынбайды.",
+  "funnelTotalsTitle": "Кезең бойынша жиыны",
+  "funnelStepView": "Іс-шара көру",
+  "funnelStepJoin": "Қосылу",
+  "funnelStepConfirm": "Растау",
+  "funnelStepAttend": "Қатысу",
+  "funnelDaysTitle": "Күн бойынша",
+  "funnelDaysDescription": "Кезеңнің әр күніне арналған төрт есептегіш.",
+  "funnelTableLabel": "Күн бойынша воронка",
+  "funnelEmptyTitle": "Бұл кезеңде есептегіштер жоқ",
+  "countersTitle": "Тәуліктік есептегіштер",
+  "countersDescription": "Воронканы құрайтын анонимді есептегіштер. Жолда аты-жөні, телефон нөмірі, пайдаланушы ID және құрылғы ID жоқ.",
+  "countersTableLabel": "Тәуліктік есептегіштер",
+  "countersEmptyTitle": "Бұл кезеңде есептегіштер жоқ",
+  "countersFilterName": "Есептегіш",
+  "countersColumnName": "Оқиға атауы",
+  "countersColumnPlatform": "Платформа",
+  "countersColumnAppVersion": "Қолданба нұсқасы",
+  "countersColumnScreen": "Экран",
+  "countersColumnCategory": "Санат",
+  "countersColumnEventType": "Іс-шара түрі",
+  "countersColumnCount": "Саны",
+  "counterScreenView": "Экранды көру",
+  "counterEventView": "Іс-шараны көру",
+  "counterJoin": "Қосылу",
+  "counterConfirm": "Растау",
+  "counterAttend": "Қатысу",
+  "counterCreate": "Іс-шара жасалды",
+  "counterPublish": "Іс-шара жарияланды",
+  "counterReport": "Шағым жіберілді",
+  "counterShareOpened": "Бөлісу сілтемесі ашылды",
+  "userCountsTitle": "Қазақстандағы пайдаланушылар",
+  "userCountsDescription": "Күн ішінде белсенді болған, телефон нөмірі +7 7 деп басталатын немесе қолданба аймағы Қазақстан болатын бірегей кірген пайдаланушылар; тәулігіне бір рет Алматы уақытымен 00:15-те есептеледі.",
+  "userCountsWarningTitle": "Заңды өкіл міндетіне жақын",
+  "userCountsWarningMessage": "Күніне орташа пайдаланушы саны {threshold} мәнінен жоғары. Заңды өкіл міндетіне дайындалыңыз.",
+  "userCountsSummaryTitle": "Қорытынды",
+  "userCountsAverageDaily": "Күніне орташа пайдаланушы саны, {month}",
+  "userCountsAverageMonthly": "Айына орташа пайдаланушы саны, соңғы айлар: {months}",
+  "userCountsLatest": "Соңғы күндік көрсеткіш, {day}",
+  "userCountsLatestNone": "Соңғы күндік көрсеткіш",
+  "userCountsGuests": "Өткен айдағы қонақтар (күніне)",
+  "userCountsGuestsValue": "{value} (құрылғы бойынша бағалау)",
+  "userCountsMethod": "Әдіс нұсқасы",
+  "userCountsDailyTitle": "Күн бойынша көрсеткіштер",
+  "userCountsDailyDescription": "00:15 тапсырмасынан күніне бір көрсеткіш. CSV файлында тек күндер мен сандар бар.",
+  "userCountsTableLabel": "Қазақстандағы пайдаланушылардың күн бойынша көрсеткіштері",
+  "userCountsEmptyTitle": "Бұл кезеңде көрсеткіштер жоқ",
+  "userCountsColumnCount": "Пайдаланушылар",
+  "userCountsExportSemantics": "Қазақстандағы пайдаланушылардың күн бойынша көрсеткіштерін CSV ретінде шығару",
   "@analyticsPercent": {
     "placeholders": {
       "value": {
@@ -82,6 +140,41 @@
   "@metricsLastRecalculated": {
     "placeholders": {
       "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@userCountsWarningMessage": {
+    "placeholders": {
+      "threshold": {
+        "type": "String"
+      }
+    }
+  },
+  "@userCountsAverageDaily": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "@userCountsAverageMonthly": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "@userCountsLatest": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "@userCountsGuestsValue": {
+    "placeholders": {
+      "value": {
         "type": "String"
       }
     }

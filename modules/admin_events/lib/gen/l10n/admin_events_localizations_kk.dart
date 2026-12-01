@@ -414,4 +414,124 @@ class AdminEventsLocalizationsKk extends AdminEventsLocalizations {
 
   @override
   String get eventOpenCase => 'Өтінішті ашу';
+
+  @override
+  String get eventTabsLabel => 'Іс-шара бөлімдері';
+
+  @override
+  String get eventTabDetails => 'Мәліметтер';
+
+  @override
+  String get eventTabAttendance => 'Қатысу';
+
+  @override
+  String get attendanceLoading => 'Қатысу жүктелуде';
+
+  @override
+  String get attendanceErrorTitle => 'Қатысу жүктелмеді';
+
+  @override
+  String get attendanceUnavailableTitle => 'Қатысу қолжетімсіз';
+
+  @override
+  String get attendanceUnavailableDescription =>
+      'Бас тартылған немесе жарияланбаған кездесуде қатысу жоқ.';
+
+  @override
+  String attendanceInsideWindowTitle(String time) {
+    return '$time дейін тек оқуға';
+  }
+
+  @override
+  String get attendanceInsideWindowMessage =>
+      'Ұйымдастырушы кездесу аяқталғаннан кейін 24 сағатқа дейін белгілерді қосымшада түзетеді. Содан кейін оларды қызметкерлер түзете алады.';
+
+  @override
+  String get attendanceRoleReadOnlyTitle => 'Рөліңіз қатысуды тек оқи алады';
+
+  @override
+  String get attendanceRoleReadOnlyMessage =>
+      'Белгілерді модераторлар мен әкімшілер түзетеді.';
+
+  @override
+  String get attendanceFactWindow => 'Ұйымдастырушы терезесі жабылады';
+
+  @override
+  String get attendanceFactRecords => 'Қатысушылар белгілері';
+
+  @override
+  String get attendanceFactConfirmations => 'Растаулар';
+
+  @override
+  String get attendanceTableLabel => 'Кездесудің қатысуы';
+
+  @override
+  String get attendanceColumnPerson => 'Адам';
+
+  @override
+  String get attendanceColumnRecord => 'Белгі';
+
+  @override
+  String get attendanceColumnMethods => 'Тәсілдер';
+
+  @override
+  String get attendanceColumnCreatedBy => 'Кім белгіледі';
+
+  @override
+  String get attendanceColumnCreatedAt => 'Қашан';
+
+  @override
+  String get attendanceColumnCorrections => 'Түзетулер';
+
+  @override
+  String get attendanceNoCorrections => 'Түзетулер жоқ';
+
+  @override
+  String get attendanceEmptyTitle => 'Қатысушылар жоқ';
+
+  @override
+  String get attendanceEmptyDescription => 'Бұл кездесуге ешкім қосылмаған.';
+
+  @override
+  String get attendanceRecorded => 'Белгіленген';
+
+  @override
+  String get attendanceNoRecord => 'Белгі жоқ';
+
+  @override
+  String get attendanceMethodQr => 'QR-код';
+
+  @override
+  String get attendanceMethodCheckoff => 'Ұйымдастырушы белгісі';
+
+  @override
+  String get attendanceMethodModerator => 'Модератор';
+
+  @override
+  String get attendanceMethodAuthor => 'Автор';
+
+  @override
+  String get attendanceActorParticipant => 'Қатысушы';
+
+  @override
+  String attendanceActor(String name, String role) {
+    return '$name ($role)';
+  }
+
+  @override
+  String attendanceOrganizerRow(String name) {
+    return '$name (ұйымдастырушы)';
+  }
+
+  @override
+  String get attendanceAuthorLocked => 'Автоматты белгі, тек оқуға';
+
+  @override
+  String get attendanceCorrectionAdded => 'Қосылды';
+
+  @override
+  String get attendanceCorrectionRemoved => 'Жойылды';
+
+  @override
+  String get attendanceCorrectionFromCase => 'Дау өтініші бойынша';
 }

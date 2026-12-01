@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:admin_analytics/admin_analytics.dart';
 import 'package:admin_app/src/common/admin_app_localization_x.dart';
 import 'package:admin_app/src/common/config/localization/app_localization_config.dart';
 import 'package:admin_app/src/common/config/router/admin_app_router.dart';
@@ -57,6 +58,11 @@ class _AppState extends State<App> {
     // The events module opens the staff card of an event, for a case or a
     // profile that links to it.
     registerAdminEventsRoutes(
+      _routeRegistry,
+      (path) => unawaited(_appRouter.openInShell(path)),
+    );
+    // The metrics module opens the users from Kazakhstan the same way.
+    registerAdminAnalyticsRoutes(
       _routeRegistry,
       (path) => unawaited(_appRouter.openInShell(path)),
     );

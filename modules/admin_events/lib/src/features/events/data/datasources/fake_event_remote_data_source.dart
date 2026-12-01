@@ -1,6 +1,6 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_events/src/common/data/fakes/fake_admin_api_error.dart';
-import 'package:admin_events/src/common/data/fakes/fake_event_seed.dart';
+import 'package:admin_events/src/common/data/fakes/fake_event_store.dart';
 import 'package:admin_events/src/features/events/data/datasources/event_remote_data_source.dart';
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
@@ -13,20 +13,17 @@ import 'package:injectable/injectable.dart';
 /// `EVENT_NOT_FOUND` (BRQ-13 S3 steps 1-2, R3, A1).
 @Singleton(as: EventRemoteDataSource)
 class FakeEventRemoteDataSource implements EventRemoteDataSource {
-  FakeEventRemoteDataSource()
-    : this.withClock(
-        DateTime.now,
-        delay: const Duration(milliseconds: 300),
-      );
+  FakeEventRemoteDataSource(FakeEventStore store)
+    : this.withStore(store, delay: const Duration(milliseconds: 300));
 
   @visibleForTesting
-  FakeEventRemoteDataSource.withClock(
-    DateTime Function() now, {
+  FakeEventRemoteDataSource.withStore(
+    this._store, {
     this.delay = Duration.zero,
-  }) : _events = FakeEventSeed.build(now().toUtc());
+  });
 
+  final FakeEventStore _store;
   final Duration delay;
-  final List<AdminEventResponse> _events;
 
   static const _path = '/v1/admin/events';
 
@@ -55,7 +52,7 @@ class FakeEventRemoteDataSource implements EventRemoteDataSource {
     }
     final text = query?.trim().toLowerCase();
     final matches = [
-      for (final event in _events)
+      for (final event in _store.events)
         if ((text == null ||
                 text.isEmpty ||
                 event.eventId == text ||
@@ -106,8 +103,8 @@ class FakeEventRemoteDataSource implements EventRemoteDataSource {
   @override
   Future<AdminEventResponse> get(String eventId) async {
     if (delay > Duration.zero) await Future<void>.delayed(delay);
-    final index = _events.indexWhere((event) => event.eventId == eventId);
-    if (index < 0) {
+    final event = _store.find(eventId);
+    if (event == null) {
       throw fakeAdminApiError(
         path: '$_path/$eventId',
         method: 'GET',
@@ -115,7 +112,7 @@ class FakeEventRemoteDataSource implements EventRemoteDataSource {
         errorCode: 'EVENT_NOT_FOUND',
       );
     }
-    return _events[index];
+    return event;
   }
 
   AdminEventListItem _item(AdminEventResponse event) => AdminEventListItem(

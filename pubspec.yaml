@@ -21,6 +21,7 @@ workspace:
   - modules/admin_moderation
   - modules/client_events
   - modules/client_feed
+  - modules/admin_compliance
   - modules/admin_analytics
   - modules/admin_events
   - modules/admin_places

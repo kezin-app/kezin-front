@@ -84,6 +84,7 @@ jobs:
             modules/admin_analytics \
             modules/admin_api \
             modules/admin_auth \
+            modules/admin_compliance \
             modules/admin_events \
             modules/admin_moderation \
             modules/admin_places \
@@ -119,6 +120,7 @@ jobs:
             modules/admin_analytics
             modules/admin_api
             modules/admin_auth
+            modules/admin_compliance
             modules/admin_events
             modules/admin_moderation
             modules/admin_places
@@ -158,6 +160,7 @@ jobs:
             --root modules/admin_analytics \
             --root modules/admin_api \
             --root modules/admin_auth \
+            --root modules/admin_compliance \
             --root modules/admin_events \
             --root modules/admin_moderation \
             --root modules/admin_places \
@@ -195,6 +198,7 @@ jobs:
             modules/admin_analytics
             modules/admin_api
             modules/admin_auth
+            modules/admin_compliance
             modules/admin_events
             modules/admin_moderation
             modules/admin_places

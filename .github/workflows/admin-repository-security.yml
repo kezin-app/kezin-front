@@ -46,6 +46,7 @@ jobs:
             apps/admin_app \
             modules/admin_analytics \
             modules/admin_auth \
+            modules/admin_compliance \
             modules/admin_events \
             modules/admin_moderation \
             modules/admin_places \
