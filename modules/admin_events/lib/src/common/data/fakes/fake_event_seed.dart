@@ -58,6 +58,9 @@ abstract final class FakeEventSeed {
   /// In review with a gender restriction.
   static String get genderRestricted => id(12);
 
+  /// A dispute case id the fake refuses as `ADMIN_CASE_LINK_INVALID`.
+  static const invalidCaseId = '00000000-0000-4000-8000-000000000000';
+
   /// How many events there are in all.
   static const total = 26;
 

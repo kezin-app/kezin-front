@@ -769,4 +769,164 @@ class AdminUsersLocalizationsKk extends AdminUsersLocalizations {
 
   @override
   String get dsrDeletionStarted => 'Жою басталды: кіру бұғатталды';
+
+  @override
+  String get failLegalHoldNotFound => 'Заңды ұстау табылмады.';
+
+  @override
+  String get failLegalHoldAlreadyReleased =>
+      'Бұл заңды ұстау әлдеқашан алынды.';
+
+  @override
+  String get profileHoldPlace => 'Заңды ұстауды орнату';
+
+  @override
+  String get profileHoldRelease => 'Алу';
+
+  @override
+  String profileHoldReleaseSemantics(String reason) {
+    return 'Заңды ұстауды алу: $reason';
+  }
+
+  @override
+  String get profileHoldPlaceTitle => 'Заңды ұстауды орнату';
+
+  @override
+  String get profileHoldPlaceDescription =>
+      'Шағым немесе орган сұрауы ашық кезде деректер жойылмайды. Жүріп жатқан жою ішінара ұсталған болып көрінеді.';
+
+  @override
+  String get profileHoldPlaceSubmit => 'Орнату';
+
+  @override
+  String get profileHoldPlaced => 'Заңды ұстау орнатылды';
+
+  @override
+  String get profileHoldReleaseTitle => 'Заңды ұстауды алу';
+
+  @override
+  String profileHoldReleaseDescription(String reason) {
+    return '«$reason» ұстауы аяқталады. Ішінара ұсталған жою келесі іске қосуда осы аймақты өшіруді жалғастырады.';
+  }
+
+  @override
+  String get profileHoldReleaseSubmit => 'Ұстауды алу';
+
+  @override
+  String get profileHoldReleasedSnack => 'Заңды ұстау алынды';
+
+  @override
+  String get usersLinkDeletions => 'Жоюлар';
+
+  @override
+  String get deletionTitle => 'Аккаунттарды жою';
+
+  @override
+  String get deletionSubtitle => 'Әр жою 15 жұмыс күні мерзіміне қатысты';
+
+  @override
+  String get deletionEmptyTitle => 'Жоюлар жоқ';
+
+  @override
+  String get deletionEmptyDescription => 'Жою тапсырмалары жоқ.';
+
+  @override
+  String get deletionColumnUser => 'Аккаунт';
+
+  @override
+  String get deletionColumnStarted => 'Кім бастады';
+
+  @override
+  String get deletionColumnStatus => 'Күйі';
+
+  @override
+  String get deletionColumnDue => 'Мерзімі';
+
+  @override
+  String get deletionColumnHeld => 'Ұсталған аймақтар';
+
+  @override
+  String deletionUserRef(String id) {
+    return '…$id';
+  }
+
+  @override
+  String get deletionDueSoon => 'Мерзімі жақын';
+
+  @override
+  String get deletionNothingHeld => 'Ештеңе ұсталмаған';
+
+  @override
+  String get deletionStatusRequested => 'Сұралды';
+
+  @override
+  String get deletionStatusSignInBlocked => 'Кіру бұғатталды';
+
+  @override
+  String get deletionStatusCompleted => 'Аяқталды';
+
+  @override
+  String get deletionStatusPartiallyHeld => 'Ішінара ұсталған';
+
+  @override
+  String get deletionSourceUser => 'Пайдаланушы';
+
+  @override
+  String get deletionSourceStaff => 'Қызметкер';
+
+  @override
+  String get deletionReasonUserRequest => 'Пайдаланушы сұрауы';
+
+  @override
+  String get deletionReasonConsentWithdrawn => 'Келісім қайтарылды';
+
+  @override
+  String get deletionReasonDataSubjectRequest =>
+      'Деректер субъектісінің сұрауы';
+
+  @override
+  String get deletionReasonUnderAge => 'Кәмелетке толмаған';
+
+  @override
+  String get profileSectionCommercial => '«Коммерциялық» белгісі';
+
+  @override
+  String get profileCommercialNotSet => 'Белгі орнатылмаған.';
+
+  @override
+  String get profileCommercialSetByUser =>
+      'Белгіні пайдаланушының өзі орнатқан.';
+
+  @override
+  String get profileCommercialSetByModerator => 'Белгіні модератор орнатқан.';
+
+  @override
+  String get profileCommercialHelp =>
+      'Пайдаланушы модератор орнатқан белгіні өшіре алмайды. Ескерту үшін өтініш арқылы әрекет қолданыңыз.';
+
+  @override
+  String get profileCommercialSet => 'Белгіні орнату';
+
+  @override
+  String get profileCommercialClear => 'Белгіні алу';
+
+  @override
+  String get profileCommercialSetTitle => '«Коммерциялық» белгісін орнату';
+
+  @override
+  String get profileCommercialSetDescription =>
+      'Kezin-нен тыс ақы алатын пайдаланушы үшін. Өзгеріс сіздің себебіңізбен жазылады.';
+
+  @override
+  String get profileCommercialClearTitle => '«Коммерциялық» белгісін алу';
+
+  @override
+  String get profileCommercialClearDescription =>
+      'Белгі профильден алынады. Өзгеріс сіздің себебіңізбен жазылады.';
+
+  @override
+  String get profileCommercialWasSet => 'Белгі орнатылды';
+
+  @override
+  String get profileCommercialWasCleared => 'Белгі алынды';
 }

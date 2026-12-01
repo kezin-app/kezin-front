@@ -21,3 +21,14 @@ final class AttendanceStartedEvent extends AttendanceEvent {
 final class AttendanceRefreshedEvent extends AttendanceEvent {
   const AttendanceRefreshedEvent();
 }
+
+/// A saved correction answered with the updated tab: show it at once; the
+/// screen then reads the server again.
+final class AttendanceReplacedEvent extends AttendanceEvent {
+  const AttendanceReplacedEvent(this.attendance);
+
+  final EventAttendance attendance;
+
+  @override
+  List<Object?> get props => [attendance];
+}

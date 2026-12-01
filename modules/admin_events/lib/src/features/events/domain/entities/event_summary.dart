@@ -97,8 +97,8 @@ class EventSummary extends Equatable {
   ];
 }
 
-class EventPage extends Equatable {
-  const EventPage({
+class EventSummaryPage extends Equatable {
+  const EventSummaryPage({
     required this.items,
     required this.page,
     required this.totalPages,

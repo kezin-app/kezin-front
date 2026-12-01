@@ -75,6 +75,8 @@ class GetUserProfileUseCase
         profile: profile,
         canApplyAction: staff.role != AdminStaffRole.support,
         canOpenDataRequests: staff.role != AdminStaffRole.moderator,
+        canManageHolds: staff.role != AdminStaffRole.support,
+        canSetCommercial: staff.role != AdminStaffRole.support,
       ),
     );
   }

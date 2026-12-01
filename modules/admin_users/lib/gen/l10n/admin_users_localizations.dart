@@ -1519,6 +1519,300 @@ abstract class AdminUsersLocalizations {
   /// In en, this message translates to:
   /// **'Deletion started: sign-in is blocked'**
   String get dsrDeletionStarted;
+
+  /// No description provided for @failLegalHoldNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This legal hold was not found.'**
+  String get failLegalHoldNotFound;
+
+  /// No description provided for @failLegalHoldAlreadyReleased.
+  ///
+  /// In en, this message translates to:
+  /// **'This legal hold was already released.'**
+  String get failLegalHoldAlreadyReleased;
+
+  /// No description provided for @profileHoldPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place legal hold'**
+  String get profileHoldPlace;
+
+  /// No description provided for @profileHoldRelease.
+  ///
+  /// In en, this message translates to:
+  /// **'Release'**
+  String get profileHoldRelease;
+
+  /// No description provided for @profileHoldReleaseSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Release the legal hold: {reason}'**
+  String profileHoldReleaseSemantics(String reason);
+
+  /// No description provided for @profileHoldPlaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Place a legal hold'**
+  String get profileHoldPlaceTitle;
+
+  /// No description provided for @profileHoldPlaceDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The data stays out of erasure while a complaint or an authority matter is open. A running deletion shows as partially held.'**
+  String get profileHoldPlaceDescription;
+
+  /// No description provided for @profileHoldPlaceSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Place hold'**
+  String get profileHoldPlaceSubmit;
+
+  /// No description provided for @profileHoldPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'The legal hold was placed'**
+  String get profileHoldPlaced;
+
+  /// No description provided for @profileHoldReleaseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Release the legal hold'**
+  String get profileHoldReleaseTitle;
+
+  /// No description provided for @profileHoldReleaseDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The hold \"{reason}\" ends. A deletion that was partially held resumes erasure of this scope on its next run.'**
+  String profileHoldReleaseDescription(String reason);
+
+  /// No description provided for @profileHoldReleaseSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Release hold'**
+  String get profileHoldReleaseSubmit;
+
+  /// No description provided for @profileHoldReleasedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'The legal hold was released'**
+  String get profileHoldReleasedSnack;
+
+  /// No description provided for @usersLinkDeletions.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletions'**
+  String get usersLinkDeletions;
+
+  /// No description provided for @deletionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletions'**
+  String get deletionTitle;
+
+  /// No description provided for @deletionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Every deletion job against its 15-working-day deadline'**
+  String get deletionSubtitle;
+
+  /// No description provided for @deletionEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No deletions'**
+  String get deletionEmptyTitle;
+
+  /// No description provided for @deletionEmptyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'No deletion job exists.'**
+  String get deletionEmptyDescription;
+
+  /// No description provided for @deletionColumnUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get deletionColumnUser;
+
+  /// No description provided for @deletionColumnStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Started by'**
+  String get deletionColumnStarted;
+
+  /// No description provided for @deletionColumnStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get deletionColumnStatus;
+
+  /// No description provided for @deletionColumnDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get deletionColumnDue;
+
+  /// No description provided for @deletionColumnHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'Held scopes'**
+  String get deletionColumnHeld;
+
+  /// No description provided for @deletionUserRef.
+  ///
+  /// In en, this message translates to:
+  /// **'…{id}'**
+  String deletionUserRef(String id);
+
+  /// No description provided for @deletionDueSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Due soon'**
+  String get deletionDueSoon;
+
+  /// No description provided for @deletionNothingHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing held'**
+  String get deletionNothingHeld;
+
+  /// No description provided for @deletionStatusRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested'**
+  String get deletionStatusRequested;
+
+  /// No description provided for @deletionStatusSignInBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in blocked'**
+  String get deletionStatusSignInBlocked;
+
+  /// No description provided for @deletionStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get deletionStatusCompleted;
+
+  /// No description provided for @deletionStatusPartiallyHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'Partially held'**
+  String get deletionStatusPartiallyHeld;
+
+  /// No description provided for @deletionSourceUser.
+  ///
+  /// In en, this message translates to:
+  /// **'User'**
+  String get deletionSourceUser;
+
+  /// No description provided for @deletionSourceStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get deletionSourceStaff;
+
+  /// No description provided for @deletionReasonUserRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'User request'**
+  String get deletionReasonUserRequest;
+
+  /// No description provided for @deletionReasonConsentWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Consent withdrawn'**
+  String get deletionReasonConsentWithdrawn;
+
+  /// No description provided for @deletionReasonDataSubjectRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Data-subject request'**
+  String get deletionReasonDataSubjectRequest;
+
+  /// No description provided for @deletionReasonUnderAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Under age'**
+  String get deletionReasonUnderAge;
+
+  /// No description provided for @profileSectionCommercial.
+  ///
+  /// In en, this message translates to:
+  /// **'Commercial badge'**
+  String get profileSectionCommercial;
+
+  /// No description provided for @profileCommercialNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'The badge is not set.'**
+  String get profileCommercialNotSet;
+
+  /// No description provided for @profileCommercialSetByUser.
+  ///
+  /// In en, this message translates to:
+  /// **'The badge is set by the user.'**
+  String get profileCommercialSetByUser;
+
+  /// No description provided for @profileCommercialSetByModerator.
+  ///
+  /// In en, this message translates to:
+  /// **'The badge is set by a moderator.'**
+  String get profileCommercialSetByModerator;
+
+  /// No description provided for @profileCommercialHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The user cannot turn off a badge set by a moderator. To warn the user instead, apply an action through a case.'**
+  String get profileCommercialHelp;
+
+  /// No description provided for @profileCommercialSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set badge'**
+  String get profileCommercialSet;
+
+  /// No description provided for @profileCommercialClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear badge'**
+  String get profileCommercialClear;
+
+  /// No description provided for @profileCommercialSetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the Commercial badge'**
+  String get profileCommercialSetTitle;
+
+  /// No description provided for @profileCommercialSetDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Use it for a user who charges outside Kezin. The change is recorded with your reason.'**
+  String get profileCommercialSetDescription;
+
+  /// No description provided for @profileCommercialClearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the Commercial badge'**
+  String get profileCommercialClearTitle;
+
+  /// No description provided for @profileCommercialClearDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The badge is removed from the profile. The change is recorded with your reason.'**
+  String get profileCommercialClearDescription;
+
+  /// No description provided for @profileCommercialWasSet.
+  ///
+  /// In en, this message translates to:
+  /// **'The badge was set'**
+  String get profileCommercialWasSet;
+
+  /// No description provided for @profileCommercialWasCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'The badge was cleared'**
+  String get profileCommercialWasCleared;
 }
 
 class _AdminUsersLocalizationsDelegate

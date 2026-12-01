@@ -39,6 +39,8 @@ extension AdminUsersFailureX on Failure {
       'ADMIN_DSR_NOT_FOUND' => l10n.failDsrNotFound,
       'ADMIN_DSR_NOT_VERIFIED' => l10n.failDsrNotVerified,
       'DELETION_ALREADY_REQUESTED' => l10n.failDeletionAlreadyRequested,
+      'ADMIN_LEGAL_HOLD_NOT_FOUND' => l10n.failLegalHoldNotFound,
+      'ADMIN_LEGAL_HOLD_ALREADY_RELEASED' => l10n.failLegalHoldAlreadyReleased,
       _ => l10n.failGeneric,
     };
   }

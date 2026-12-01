@@ -5,26 +5,42 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/ui_desktop.dart';
 
-/// The legal holds of the account, read-only (BRQ-13 S3 step 2).
+/// The legal holds of the account (BRQ-13 S3 step 2, A11). With [onPlace]
+/// and [onRelease] (Super admin, Admin and moderators) a hold can be placed
+/// and an active one released, each with a reason; without them the section
+/// is read-only. Released holds stay listed: nothing is edited or deleted
+/// (R6).
 class UserProfileHoldsSection extends StatelessWidget {
-  const UserProfileHoldsSection({required this.holds, super.key});
+  const UserProfileHoldsSection({
+    required this.holds,
+    this.onPlace,
+    this.onRelease,
+    super.key,
+  });
 
   final List<UserLegalHold> holds;
+  final VoidCallback? onPlace;
+  final ValueChanged<UserLegalHold>? onRelease;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final format = DateFormat.yMd(l10n.localeName).add_Hm();
+    final onRelease = this.onRelease;
     return KezinCaseSection(
       title: l10n.profileSectionHolds,
-      child: holds.isEmpty
-          ? Text(l10n.profileNoHolds, style: context.kezinText.bodyMedium)
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: KezinSpacing.spacing8,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: KezinSpacing.spacing8,
+        children: [
+          if (holds.isEmpty)
+            Text(l10n.profileNoHolds, style: context.kezinText.bodyMedium),
+          for (final hold in holds)
+            Row(
+              spacing: KezinSpacing.spacing12,
               children: [
-                for (final hold in holds)
-                  Text(
+                Expanded(
+                  child: Text(
                     [
                       l10n.profileHoldLine(
                         hold.reason,
@@ -40,8 +56,30 @@ class UserProfileHoldsSection extends StatelessWidget {
                     ].join(' · '),
                     style: context.kezinText.bodyMedium,
                   ),
+                ),
+                if (onRelease != null && hold.isActive)
+                  KezinButton(
+                    label: l10n.profileHoldRelease,
+                    type: KezinButtonType.outlined,
+                    size: KezinButtonSize.small,
+                    expand: false,
+                    semanticLabel: l10n.profileHoldReleaseSemantics(
+                      hold.reason,
+                    ),
+                    onPressed: () => onRelease(hold),
+                  ),
               ],
             ),
+          if (onPlace != null)
+            KezinButton(
+              label: l10n.profileHoldPlace,
+              type: KezinButtonType.outlined,
+              size: KezinButtonSize.small,
+              expand: false,
+              onPressed: onPlace,
+            ),
+        ],
+      ),
     );
   }
 }
