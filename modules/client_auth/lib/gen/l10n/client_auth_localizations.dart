@@ -691,6 +691,96 @@ abstract class ClientAuthLocalizations {
   /// In en, this message translates to:
   /// **'These accounts cannot be linked.'**
   String get phoneVerificationLinkNotAllowed;
+
+  /// App bar title of the risk acknowledgment (Story 104.1).
+  ///
+  /// In en, this message translates to:
+  /// **'Before you join'**
+  String get riskAckTitle;
+
+  /// App bar title of the organizer acknowledgment (Story 104.1).
+  ///
+  /// In en, this message translates to:
+  /// **'Before you publish'**
+  String get riskAckOrganizerTitle;
+
+  /// Headline of the risk acknowledgment (BRQ-01 S6.1).
+  ///
+  /// In en, this message translates to:
+  /// **'You take part at your own risk'**
+  String get riskAckHeadline;
+
+  /// The risk acknowledgment text (BRQ-01 S6.1, R14). It must not use the words safe, verified or checked.
+  ///
+  /// In en, this message translates to:
+  /// **'Kezin does not organize or vet events and gives no guarantee about what happens at them. You take part at your own risk. The Organizer is responsible for the event.'**
+  String get riskAckBody;
+
+  /// The organizer acknowledgment text (BRQ-01 S6.2).
+  ///
+  /// In en, this message translates to:
+  /// **'Kezin does not review events before or after they are published. As the Organizer you are responsible for your event and you accept the Organizer Terms.'**
+  String get riskAckOrganizerBody;
+
+  /// Opens the Community Rules (BRQ-01 S6.1).
+  ///
+  /// In en, this message translates to:
+  /// **'Community Rules'**
+  String get riskAckCommunityRulesLink;
+
+  /// Opens the Organizer Terms (BRQ-01 S6.2).
+  ///
+  /// In en, this message translates to:
+  /// **'Organizer Terms'**
+  String get riskAckOrganizerTermsLink;
+
+  /// Summary of the Community Rules shown in the document sheet until the full text is available (Story 104.1).
+  ///
+  /// In en, this message translates to:
+  /// **'The Community Rules describe how people treat each other at and around events: respect, no harassment, no hate, no illegal content, and what happens when a report is made. Anyone who breaks them may lose access to Kezin.'**
+  String get riskAckCommunityRulesSummary;
+
+  /// Summary of the Organizer Terms (Story 104.1).
+  ///
+  /// In en, this message translates to:
+  /// **'The Organizer Terms describe what an Organizer is responsible for: the accuracy of the event description, the place and the people who attend, and following the Community Rules. Kezin does not organize or guarantee events.'**
+  String get riskAckOrganizerTermsSummary;
+
+  /// The required checkbox of the risk acknowledgment (BRQ-01 S6.2, A21).
+  ///
+  /// In en, this message translates to:
+  /// **'I have read this and accept it'**
+  String get riskAckCheckboxLabel;
+
+  /// Accepts the acknowledgment.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get riskAckContinue;
+
+  /// Declines the acknowledgment; the join is not completed (BRQ-01 A21).
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get riskAckDecline;
+
+  /// Error state title of the acknowledgment.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open this step'**
+  String get riskAckLoadErrorTitle;
+
+  /// Loading state title of the acknowledgment.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get riskAckLoadingTitle;
+
+  /// Snackbar when the acknowledgment could not be stored.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save your answer. Try again.'**
+  String get riskAckSaveFailed;
 }
 
 class _ClientAuthLocalizationsDelegate

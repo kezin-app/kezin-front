@@ -25,6 +25,8 @@ class ClientAppRouter extends RootStackRouter {
     // Over the whole app, pushed by the phone verification gate (Story
     // 101.4, D5).
     ...clientAuthPhoneVerificationRoutes,
+    // Over the whole app, pushed for the risk acknowledgment (Story 104.1).
+    ...clientAuthRiskAcknowledgmentRoutes,
     // Over the whole app, pushed by the `ProfileRouteContract` opener (Story
     // 102.2, D2): the public profile, or the wall for a guest.
     ...clientFeedRoutes,

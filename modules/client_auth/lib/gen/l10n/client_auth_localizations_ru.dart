@@ -429,4 +429,54 @@ class ClientAuthLocalizationsRu extends ClientAuthLocalizations {
 
   @override
   String get phoneVerificationLinkNotAllowed => 'Эти аккаунты нельзя связать.';
+
+  @override
+  String get riskAckTitle => 'Перед участием';
+
+  @override
+  String get riskAckOrganizerTitle => 'Перед публикацией';
+
+  @override
+  String get riskAckHeadline => 'Вы участвуете на свой страх и риск';
+
+  @override
+  String get riskAckBody =>
+      'Kezin не организует события, не оценивает их и не даёт гарантий относительно того, что на них происходит. Вы участвуете на свой страх и риск. За событие отвечает Организатор.';
+
+  @override
+  String get riskAckOrganizerBody =>
+      'Kezin не оценивает события ни до, ни после публикации. Как Организатор вы отвечаете за своё событие и принимаете Условия для организаторов.';
+
+  @override
+  String get riskAckCommunityRulesLink => 'Правила сообщества';
+
+  @override
+  String get riskAckOrganizerTermsLink => 'Условия для организаторов';
+
+  @override
+  String get riskAckCommunityRulesSummary =>
+      'Правила сообщества описывают, как люди ведут себя на событиях и вокруг них: уважение, никаких домогательств, ненависти и незаконного контента, и что происходит после жалобы. Нарушитель может потерять доступ к Kezin.';
+
+  @override
+  String get riskAckOrganizerTermsSummary =>
+      'Условия для организаторов описывают, за что отвечает Организатор: достоверность описания события, место и людей, которые приходят, и соблюдение Правил сообщества. Kezin не организует события и не даёт гарантий.';
+
+  @override
+  String get riskAckCheckboxLabel => 'Я прочитал(а) это и принимаю';
+
+  @override
+  String get riskAckContinue => 'Продолжить';
+
+  @override
+  String get riskAckDecline => 'Не сейчас';
+
+  @override
+  String get riskAckLoadErrorTitle => 'Не удалось открыть этот шаг';
+
+  @override
+  String get riskAckLoadingTitle => 'Загрузка';
+
+  @override
+  String get riskAckSaveFailed =>
+      'Не удалось сохранить ответ. Попробуйте ещё раз.';
 }

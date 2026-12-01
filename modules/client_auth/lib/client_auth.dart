@@ -14,3 +14,7 @@ export 'src/features/pending_intent/domain/entities/pending_resolution.dart';
 export 'src/features/pending_intent/domain/usecases/clear_pending_intent_use_case.dart';
 export 'src/features/pending_intent/domain/usecases/resolve_pending_intent_use_case.dart';
 export 'src/features/pending_intent/domain/usecases/save_pending_intent_use_case.dart';
+export 'src/features/risk_acknowledgment/domain/usecases/ensure_before_first_join_use_case.dart';
+export 'src/features/risk_acknowledgment/domain/usecases/get_risk_acknowledgment_use_case.dart';
+export 'src/features/risk_acknowledgment/presentation/navigation/client_before_first_join_gate.dart';
+export 'src/features/risk_acknowledgment/presentation/navigation/client_risk_acknowledgment_prompt.dart';

@@ -15,6 +15,10 @@ import 'package:shared/shared.dart';
 /// D5) is pushed over the whole app with [openPhoneVerification], whose
 /// result (null when closed) is reported to the contract.
 ///
+/// A [RiskAcknowledgmentRouteContract] (BRQ-01 S6, Story 104.1) is pushed
+/// over the whole app with [openRiskAcknowledgment]; the result (null when
+/// closed) is reported to the contract, like the phone verification.
+///
 /// A sign-in refused for a pending deletion opens the deletion state over
 /// the guest shell and closes the sign-in flow ([accountDeletionRequest],
 /// Story 101.6, D4). The appeal is opened by [openAppeal], which Epic 111
@@ -54,6 +58,7 @@ ClientRouteRegistry buildClientRouteRegistry(
   SignInRequest signInRequest,
   RegistrationRequest registrationRequest, {
   required Future<bool?> Function() openPhoneVerification,
+  Future<bool?> Function(AcknowledgmentKind kind)? openRiskAcknowledgment,
   AccountDeletionRequest? accountDeletionRequest,
   void Function(AppealRouteContract contract)? openAppeal,
   bool Function()? isSignedIn,
@@ -124,6 +129,23 @@ ClientRouteRegistry buildClientRouteRegistry(
         ),
       );
     });
+  if (openRiskAcknowledgment != null) {
+    registry.register<RiskAcknowledgmentRouteContract>((contract) {
+      final Future<bool?> opened;
+      try {
+        opened = openRiskAcknowledgment(contract.kind);
+      } on Object {
+        contract.onCompleted(false);
+        return;
+      }
+      unawaited(
+        opened.then(
+          (accepted) => contract.onCompleted(accepted ?? false),
+          onError: (Object _) => contract.onCompleted(false),
+        ),
+      );
+    });
+  }
   if (accountDeletionRequest != null) {
     registry.register<AccountDeletionRouteContract>((contract) {
       signInRequest.clear();

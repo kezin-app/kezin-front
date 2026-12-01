@@ -16,7 +16,9 @@ import 'package:client_auth/src/features/registration/presentation/screens/regis
 import 'package:client_auth/src/features/registration/presentation/screens/registration_profile_screen.dart';
 import 'package:client_auth/src/features/registration/presentation/screens/registration_screen.dart';
 import 'package:client_auth/src/features/registration/presentation/screens/registration_stop_screen.dart';
+import 'package:client_auth/src/features/risk_acknowledgment/presentation/screens/risk_acknowledgment_screen.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/shared.dart';
 
 part 'client_auth_router.gr.dart';
 
@@ -26,8 +28,19 @@ class ClientAuthRouter extends RootStackRouter {
   List<AutoRoute> get routes => [
     ...clientAuthRoutes,
     ...clientAuthPhoneVerificationRoutes,
+    ...clientAuthRiskAcknowledgmentRoutes,
   ];
 }
+
+/// The risk acknowledgment (BRQ-01 S6, Story 104.1): the client app places it
+/// on its root router, above the whole shell, and pushes it for the
+/// `RiskAcknowledgmentRouteContract`; it pops with true once accepted.
+final List<AutoRoute> clientAuthRiskAcknowledgmentRoutes = [
+  AutoRoute(
+    page: RiskAcknowledgmentRoute.page,
+    path: ClientAuthNavigationPaths.riskAcknowledgment,
+  ),
+];
 
 /// The registration steps (BRQ-01 S5) under `RegistrationRoute`.
 final List<AutoRoute> registrationRoutes = [

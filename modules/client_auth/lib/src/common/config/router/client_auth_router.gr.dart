@@ -359,3 +359,53 @@ class RegistrationStopRouteArgs {
   @override
   int get hashCode => failure.hashCode ^ key.hashCode;
 }
+
+/// generated route for
+/// [RiskAcknowledgmentScreen]
+class RiskAcknowledgmentRoute
+    extends PageRouteInfo<RiskAcknowledgmentRouteArgs> {
+  RiskAcknowledgmentRoute({
+    required AcknowledgmentKind kind,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         RiskAcknowledgmentRoute.name,
+         args: RiskAcknowledgmentRouteArgs(kind: kind, key: key),
+         initialChildren: children,
+       );
+
+  static const String name = 'RiskAcknowledgmentRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<RiskAcknowledgmentRouteArgs>();
+      return WrappedRoute(
+        child: RiskAcknowledgmentScreen(kind: args.kind, key: args.key),
+      );
+    },
+  );
+}
+
+class RiskAcknowledgmentRouteArgs {
+  const RiskAcknowledgmentRouteArgs({required this.kind, this.key});
+
+  final AcknowledgmentKind kind;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'RiskAcknowledgmentRouteArgs{kind: $kind, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! RiskAcknowledgmentRouteArgs) return false;
+    return kind == other.kind && key == other.key;
+  }
+
+  @override
+  int get hashCode => kind.hashCode ^ key.hashCode;
+}
