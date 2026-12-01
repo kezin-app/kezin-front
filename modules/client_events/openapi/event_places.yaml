@@ -1,0 +1,431 @@
+openapi: 3.1.0
+info:
+  title: Kezin API
+  version: 0.1.0
+  description: 'Slice of the Kezin contract (backend docs/api/openapi.yaml) for Story 105.2: places_list_places,
+    places_get_place and geo_search_addresses. Enums (kind, availability, geo kind) are plain strings so
+    an unknown value never fails the decoding; unknown keys are accepted. To update, replace the slice
+    and run `dart run swagger_parser`.'
+servers:
+- url: https://api.kezin.kz
+tags:
+- name: places
+  description: Popular places catalog.
+- name: geo
+  description: Address search.
+paths:
+  /v1/places:
+    get:
+      operationId: places_list_places
+      tags:
+      - places
+      summary: List or search popular places
+      description: 'Active catalog places of a city for the Event Location picker. Errors: CITY_INVALID
+        (422), RATE_LIMITED (429). Trace: BRQ-04 S7.'
+      security:
+      - {}
+      - UserBearer: []
+      parameters:
+      - name: city_id
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: kind
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: category_id
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: q
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: on_date
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: start_at
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: end_at
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: page_number
+        in: query
+        required: false
+        schema:
+          type: integer
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: OK.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlaceCardPage'
+  /v1/places/{place_id}:
+    get:
+      operationId: places_get_place
+      tags:
+      - places
+      summary: Get place details
+      description: 'Errors: PLACE_NOT_FOUND (404), RATE_LIMITED (429). Trace: BRQ-04 S7.3, A19, AC17.'
+      security:
+      - {}
+      - UserBearer: []
+      parameters:
+      - name: place_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: on_date
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: start_at
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: end_at
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlaceDetail'
+  /v1/geo/search:
+    get:
+      operationId: geo_search_addresses
+      tags:
+      - geo
+      summary: Search addresses
+      description: 'Errors: DEPENDENCY_UNAVAILABLE (503), RATE_LIMITED (429). Trace: BRQ-04 S7.5, BRQ-14
+        S3.2, A5, AC9.'
+      security:
+      - UserBearer: []
+      parameters:
+      - name: q
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: city_id
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: OK.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GeoAddressPage'
+components:
+  schemas:
+    GeoPoint:
+      type: object
+      additionalProperties: true
+      required:
+      - lat
+      - lng
+      properties:
+        lat:
+          type: number
+        lng:
+          type: number
+    Address:
+      type: object
+      additionalProperties: true
+      required:
+      - text
+      - point
+      properties:
+        text:
+          type: string
+        point:
+          $ref: '#/components/schemas/GeoPoint'
+    CatalogItem:
+      type: object
+      additionalProperties: true
+      required:
+      - id
+      - name
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+    MediaImage:
+      type: object
+      additionalProperties: true
+      required:
+      - url
+      properties:
+        media_id:
+          type: string
+        url:
+          type: string
+        alt_text:
+          type:
+          - string
+          - 'null'
+    TimeInterval:
+      type: object
+      additionalProperties: true
+      required:
+      - opens
+      - closes
+      properties:
+        opens:
+          type: string
+        closes:
+          type: string
+    DayHours:
+      type: object
+      additionalProperties: true
+      required:
+      - is_closed
+      - intervals
+      properties:
+        date:
+          type: string
+        is_closed:
+          type: boolean
+        intervals:
+          type: array
+          items:
+            $ref: '#/components/schemas/TimeInterval'
+        note:
+          type:
+          - string
+          - 'null'
+    AccessRule:
+      type: object
+      additionalProperties: true
+      properties:
+        season_text:
+          type:
+          - string
+          - 'null'
+        entry_text:
+          type:
+          - string
+          - 'null'
+        pass_required:
+          type: boolean
+    WeeklyHours:
+      type: object
+      additionalProperties: true
+      properties:
+        monday:
+          type: array
+          items:
+            $ref: '#/components/schemas/TimeInterval'
+        tuesday:
+          type: array
+          items:
+            $ref: '#/components/schemas/TimeInterval'
+        wednesday:
+          type: array
+          items:
+            $ref: '#/components/schemas/TimeInterval'
+        thursday:
+          type: array
+          items:
+            $ref: '#/components/schemas/TimeInterval'
+        friday:
+          type: array
+          items:
+            $ref: '#/components/schemas/TimeInterval'
+        saturday:
+          type: array
+          items:
+            $ref: '#/components/schemas/TimeInterval'
+        sunday:
+          type: array
+          items:
+            $ref: '#/components/schemas/TimeInterval'
+    PlaceCard:
+      type: object
+      additionalProperties: true
+      required:
+      - place_id
+      - name
+      - kind
+      - address
+      properties:
+        place_id:
+          type: string
+        name:
+          type: string
+        kind:
+          type: string
+        kind_label:
+          type:
+          - string
+          - 'null'
+        cover:
+          oneOf:
+          - $ref: '#/components/schemas/MediaImage'
+          - type: 'null'
+        district:
+          oneOf:
+          - $ref: '#/components/schemas/CatalogItem'
+          - type: 'null'
+        address:
+          $ref: '#/components/schemas/Address'
+        short_description:
+          type:
+          - string
+          - 'null'
+        hours_on_date:
+          oneOf:
+          - $ref: '#/components/schemas/DayHours'
+          - type: 'null'
+        access:
+          oneOf:
+          - $ref: '#/components/schemas/AccessRule'
+          - type: 'null'
+        availability:
+          type:
+          - string
+          - 'null'
+        checked_at:
+          type:
+          - string
+          - 'null'
+        upcoming_events_count:
+          type: integer
+    PlaceCardPage:
+      type: object
+      additionalProperties: true
+      required:
+      - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/PlaceCard'
+    PlaceDetail:
+      type: object
+      additionalProperties: true
+      required:
+      - place_id
+      - name
+      - kind
+      - address
+      properties:
+        place_id:
+          type: string
+        name:
+          type: string
+        kind:
+          type: string
+        kind_label:
+          type:
+          - string
+          - 'null'
+        cover:
+          oneOf:
+          - $ref: '#/components/schemas/MediaImage'
+          - type: 'null'
+        district:
+          oneOf:
+          - $ref: '#/components/schemas/CatalogItem'
+          - type: 'null'
+        address:
+          $ref: '#/components/schemas/Address'
+        short_description:
+          type:
+          - string
+          - 'null'
+        hours_on_date:
+          oneOf:
+          - $ref: '#/components/schemas/DayHours'
+          - type: 'null'
+        access:
+          oneOf:
+          - $ref: '#/components/schemas/AccessRule'
+          - type: 'null'
+        availability:
+          type:
+          - string
+          - 'null'
+        checked_at:
+          type:
+          - string
+          - 'null'
+        upcoming_events_count:
+          type: integer
+        photos:
+          type: array
+          items:
+            $ref: '#/components/schemas/MediaImage'
+        description:
+          type:
+          - string
+          - 'null'
+        weekly_hours:
+          oneOf:
+          - $ref: '#/components/schemas/WeeklyHours'
+          - type: 'null'
+        how_to_get:
+          type:
+          - string
+          - 'null'
+        tips:
+          type:
+          - string
+          - 'null'
+    GeoAddressResult:
+      type: object
+      additionalProperties: true
+      required:
+      - label
+      - address
+      properties:
+        label:
+          type: string
+        kind:
+          type: string
+        address:
+          $ref: '#/components/schemas/Address'
+    GeoAddressPage:
+      type: object
+      additionalProperties: true
+      required:
+      - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/GeoAddressResult'

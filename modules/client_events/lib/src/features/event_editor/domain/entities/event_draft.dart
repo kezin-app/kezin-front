@@ -21,6 +21,35 @@ abstract class DraftRestriction with _$DraftRestriction {
   bool get isEmpty => ageMin == null && ageMax == null && gender == null;
 }
 
+/// Where the event takes place (BRQ-04 R6, S7): a catalog place or an
+/// address. An address typed while the map provider was down has no point
+/// (BRQ-14 AC9); the point is needed before it can be published.
+@freezed
+abstract class DraftLocation with _$DraftLocation {
+  const factory DraftLocation({
+    required String address,
+    String? placeId,
+    String? placeName,
+    double? latitude,
+    double? longitude,
+  }) = _DraftLocation;
+
+  const DraftLocation._();
+
+  bool get hasPoint => latitude != null && longitude != null;
+}
+
+/// The optional meeting point, a separate field from the location (R6).
+@freezed
+abstract class DraftMeetingPoint with _$DraftMeetingPoint {
+  const factory DraftMeetingPoint({
+    required String address,
+    double? latitude,
+    double? longitude,
+    @Default('') String note,
+  }) = _DraftMeetingPoint;
+}
+
 /// An event being prepared, kept on the device (BRQ-04 S1, R12, A18). Times
 /// are UTC; the form shows them in Asia/Almaty (R2).
 @freezed
@@ -32,6 +61,8 @@ abstract class EventDraft with _$EventDraft {
     String? categoryId,
     DateTime? startAt,
     DateTime? endAt,
+    DraftLocation? location,
+    DraftMeetingPoint? meetingPoint,
     int? capacity,
     @Default(DraftJoinPolicy.open) DraftJoinPolicy joinPolicy,
 
@@ -54,6 +85,8 @@ abstract class EventDraft with _$EventDraft {
       categoryId == null &&
       startAt == null &&
       endAt == null &&
+      location == null &&
+      meetingPoint == null &&
       capacity == null &&
       joinPolicy == DraftJoinPolicy.open &&
       languages.isEmpty &&

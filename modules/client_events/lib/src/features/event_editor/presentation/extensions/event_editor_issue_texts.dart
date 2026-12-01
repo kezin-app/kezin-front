@@ -51,6 +51,10 @@ class EventEditorIssueTexts {
           EventDraftRules.descriptionMin,
           EventDraftRules.descriptionMax,
         ),
+        EventDraftField.meetingPoint => l10n.eventEditorErrorLength(
+          1,
+          EventDraftRules.meetingNoteMax,
+        ),
         _ => l10n.eventEditorErrorLength(1, EventDraftRules.equipmentMax),
       },
       EventDraftIssue.startInPast => l10n.eventEditorErrorStartInPast,

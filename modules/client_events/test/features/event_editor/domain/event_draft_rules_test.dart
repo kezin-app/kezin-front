@@ -22,6 +22,7 @@ void main() {
       EventDraftField.category,
       EventDraftField.startAt,
       EventDraftField.endAt,
+      EventDraftField.location,
       EventDraftField.capacity,
       EventDraftField.languages,
     });
@@ -97,6 +98,39 @@ void main() {
           ),
         ).keys,
         {EventDraftField.endAt},
+      );
+    });
+  });
+
+  group('location (R6, S7)', () {
+    test('a blank address is required', () {
+      expect(
+        check(
+          validDraft().copyWith(location: const DraftLocation(address: ' ')),
+        )[EventDraftField.location],
+        EventDraftIssue.required,
+      );
+    });
+
+    test('an address typed without a point is allowed in the Draft', () {
+      expect(
+        check(
+          validDraft().copyWith(
+            location: const DraftLocation(address: 'Abay 10'),
+          ),
+        ),
+        isEmpty,
+      );
+    });
+
+    test('a meeting point note over 200 characters is refused', () {
+      expect(
+        check(
+          validDraft().copyWith(
+            meetingPoint: DraftMeetingPoint(address: 'Gate', note: 'a' * 201),
+          ),
+        ),
+        {EventDraftField.meetingPoint: EventDraftIssue.tooLong},
       );
     });
   });
