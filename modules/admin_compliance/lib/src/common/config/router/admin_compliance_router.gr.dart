@@ -43,6 +43,22 @@ class AdminActionLogRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [AdminAppConfigScreen]
+class AdminAppConfigRoute extends PageRouteInfo<void> {
+  const AdminAppConfigRoute({List<PageRouteInfo>? children})
+    : super(AdminAppConfigRoute.name, initialChildren: children);
+
+  static const String name = 'AdminAppConfigRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return WrappedRoute(child: const AdminAppConfigScreen());
+    },
+  );
+}
+
+/// generated route for
 /// [AdminComplianceHomeScreen]
 class AdminComplianceHomeRoute extends PageRouteInfo<void> {
   const AdminComplianceHomeRoute({List<PageRouteInfo>? children})

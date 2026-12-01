@@ -638,4 +638,153 @@ class AdminComplianceLocalizationsKk extends AdminComplianceLocalizations {
 
   @override
   String get legalPublishAction => 'Қазір күшіне енгізу';
+
+  @override
+  String get complianceEntryAppConfig => 'Қолданба нұсқалары және карта';
+
+  @override
+  String get complianceEntryAppConfigDescription =>
+      'Платформалар бойынша қолданбаның соңғы және ең төменгі нұсқасы және OpenStreetMap тайл баптаулары.';
+
+  @override
+  String get appConfigTitle => 'Қолданба нұсқалары және карта';
+
+  @override
+  String get appConfigUpdated => 'Жаңартылған';
+
+  @override
+  String get appConfigUrlError =>
+      'https:// немесе http:// деп басталатын веб-мекенжайды енгізіңіз.';
+
+  @override
+  String get appConfigErrorVersionOrder =>
+      'Ең төменгі нұсқа соңғы нұсқадан жоғары болмауы керек.';
+
+  @override
+  String get appConfigErrorTileUrl =>
+      'Тайл мекенжайында {z}, {x} және {y} болуы керек, басқа үлгілер болмауы керек.';
+
+  @override
+  String get appConfigErrorAttribution =>
+      'Авторлықты көрсетуде «© OpenStreetMap contributors» болуы керек.';
+
+  @override
+  String get appConfigErrorKeyUnknown => 'Мұндай параметр жоқ.';
+
+  @override
+  String get appConfigErrorValueType =>
+      'Мән бұл параметрдің түріне сәйкес келмейді.';
+
+  @override
+  String get appConfigErrorValidation =>
+      'Кейбір өрістер дұрыс емес. Түзетіп, қайталап көріңіз.';
+
+  @override
+  String get appPlatformIos => 'iOS';
+
+  @override
+  String get appPlatformAndroid => 'Android';
+
+  @override
+  String get appPlatformWeb => 'Веб';
+
+  @override
+  String get appVersionsTitle => 'Қолданба нұсқалары';
+
+  @override
+  String get appVersionsMandatoryTitle =>
+      'Ең төменгі нұсқаны көтеру жаңартуды міндетті етеді';
+
+  @override
+  String get appVersionsMandatoryMessage =>
+      'Ең төменгі нұсқадан ескі қолданбалар кез келген әрекеттен бұрын жаңартылуы керек. Соңғы нұсқаға жаңарту міндетті емес болып қалады.';
+
+  @override
+  String get appVersionEdit => 'Өзгерту';
+
+  @override
+  String appVersionEditSemantics(String platform) {
+    return 'Нұсқаларды өзгерту: $platform';
+  }
+
+  @override
+  String get appVersionLatest => 'Соңғы нұсқа';
+
+  @override
+  String get appVersionMinimum => 'Ең төменгі нұсқа';
+
+  @override
+  String get appVersionStoreUrl => 'Дүкендегі мекенжай';
+
+  @override
+  String appVersionDialogTitle(String platform) {
+    return 'Нұсқалар: $platform';
+  }
+
+  @override
+  String get appVersionDialogDescription =>
+      'Ең төменгі нұсқаны көтеру ескі қолданбалар үшін жаңартуды міндетті етеді.';
+
+  @override
+  String get appVersionSave => 'Нұсқаларды сақтау';
+
+  @override
+  String get appVersionFormatHelper => 'Үш сан, мысалы 1.4.0.';
+
+  @override
+  String get appVersionMinimumHelper =>
+      'Үш сан, мысалы 1.2.0. Соңғы нұсқадан жоғары емес.';
+
+  @override
+  String get appVersionFormatError =>
+      'Нұсқаны үш сан түрінде енгізіңіз, мысалы 1.4.0.';
+
+  @override
+  String get mapConfigTitle => 'Карта';
+
+  @override
+  String get mapConfigRulesTitle => 'Тек OpenStreetMap';
+
+  @override
+  String get mapConfigRulesMessage =>
+      'Тайл мекенжайында {z}, {x} және {y} болуы керек, ал авторлықты көрсетуде «© OpenStreetMap contributors» болуы керек. Карта сұраулары пайдаланушы идентификаторын ешқашан қамтымайды.';
+
+  @override
+  String get mapConfigTileUrl => 'Тайл мекенжайының үлгісі';
+
+  @override
+  String get mapConfigTileUrlHelper =>
+      'Мысалы, https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+
+  @override
+  String get mapConfigAttribution => 'Авторлықты көрсету';
+
+  @override
+  String get mapConfigAttributionHelper =>
+      '«© OpenStreetMap contributors» болуы керек.';
+
+  @override
+  String get mapConfigAttributionUrl => 'Авторлық сілтемесі';
+
+  @override
+  String get mapConfigMinZoom => 'Ең төменгі масштаб';
+
+  @override
+  String get mapConfigMaxZoom => 'Ең жоғары масштаб';
+
+  @override
+  String get mapConfigCenterLat => 'Әдепкі орталық, ендік';
+
+  @override
+  String get mapConfigCenterLng => 'Әдепкі орталық, бойлық';
+
+  @override
+  String get mapConfigNumberError =>
+      'Дұрыс санды енгізіңіз: масштаб 0-ден 22-ге дейін, ендік -90-нан 90-ға дейін, бойлық -180-ден 180-ге дейін.';
+
+  @override
+  String get mapConfigSave => 'Картаны сақтау';
+
+  @override
+  String get mapConfigSaved => 'Карта баптаулары сақталды.';
 }

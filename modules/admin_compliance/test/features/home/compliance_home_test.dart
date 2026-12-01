@@ -33,6 +33,7 @@ void main() {
           ComplianceEntry.actionLog,
           ComplianceEntry.accessLog,
           ComplianceEntry.legalDocuments,
+          ComplianceEntry.appConfig,
         ]);
       }
     });
@@ -41,12 +42,14 @@ void main() {
       expect(await entriesOf(AdminStaffRole.moderator), [
         ComplianceEntry.actionLog,
         ComplianceEntry.legalDocuments,
+        ComplianceEntry.appConfig,
       ]);
     });
 
     test('support sees no log, only what it may read', () async {
       expect(await entriesOf(AdminStaffRole.support), [
         ComplianceEntry.legalDocuments,
+        ComplianceEntry.appConfig,
       ]);
     });
 

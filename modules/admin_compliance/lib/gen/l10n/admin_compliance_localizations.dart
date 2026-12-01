@@ -1243,6 +1243,264 @@ abstract class AdminComplianceLocalizations {
   /// In en, this message translates to:
   /// **'Publish now'**
   String get legalPublishAction;
+
+  /// No description provided for @complianceEntryAppConfig.
+  ///
+  /// In en, this message translates to:
+  /// **'App versions and map'**
+  String get complianceEntryAppConfig;
+
+  /// No description provided for @complianceEntryAppConfigDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The latest and minimum app version per platform and the OpenStreetMap tile configuration.'**
+  String get complianceEntryAppConfigDescription;
+
+  /// No description provided for @appConfigTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App versions and map'**
+  String get appConfigTitle;
+
+  /// No description provided for @appConfigUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated'**
+  String get appConfigUpdated;
+
+  /// No description provided for @appConfigUrlError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a web address that starts with https:// or http://.'**
+  String get appConfigUrlError;
+
+  /// No description provided for @appConfigErrorVersionOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'The minimum version cannot be above the latest version.'**
+  String get appConfigErrorVersionOrder;
+
+  /// No description provided for @appConfigErrorTileUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'The tile address must contain \'{z}\', \'{x}\' and \'{y}\' and no other placeholder.'**
+  String get appConfigErrorTileUrl;
+
+  /// No description provided for @appConfigErrorAttribution.
+  ///
+  /// In en, this message translates to:
+  /// **'The attribution must contain «© OpenStreetMap contributors».'**
+  String get appConfigErrorAttribution;
+
+  /// No description provided for @appConfigErrorKeyUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'This parameter does not exist.'**
+  String get appConfigErrorKeyUnknown;
+
+  /// No description provided for @appConfigErrorValueType.
+  ///
+  /// In en, this message translates to:
+  /// **'The value does not fit the type of this parameter.'**
+  String get appConfigErrorValueType;
+
+  /// No description provided for @appConfigErrorValidation.
+  ///
+  /// In en, this message translates to:
+  /// **'Some fields are not valid. Correct them and try again.'**
+  String get appConfigErrorValidation;
+
+  /// No description provided for @appPlatformIos.
+  ///
+  /// In en, this message translates to:
+  /// **'iOS'**
+  String get appPlatformIos;
+
+  /// No description provided for @appPlatformAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Android'**
+  String get appPlatformAndroid;
+
+  /// No description provided for @appPlatformWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Web'**
+  String get appPlatformWeb;
+
+  /// No description provided for @appVersionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App versions'**
+  String get appVersionsTitle;
+
+  /// No description provided for @appVersionsMandatoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Raising the minimum makes the update mandatory'**
+  String get appVersionsMandatoryTitle;
+
+  /// No description provided for @appVersionsMandatoryMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Installs older than the minimum version must update before they do anything else. An update to the latest version stays optional.'**
+  String get appVersionsMandatoryMessage;
+
+  /// No description provided for @appVersionEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get appVersionEdit;
+
+  /// No description provided for @appVersionEditSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the versions of {platform}'**
+  String appVersionEditSemantics(String platform);
+
+  /// No description provided for @appVersionLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest version'**
+  String get appVersionLatest;
+
+  /// No description provided for @appVersionMinimum.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum version'**
+  String get appVersionMinimum;
+
+  /// No description provided for @appVersionStoreUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Store address'**
+  String get appVersionStoreUrl;
+
+  /// No description provided for @appVersionDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Versions of {platform}'**
+  String appVersionDialogTitle(String platform);
+
+  /// No description provided for @appVersionDialogDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Raising the minimum version makes the update mandatory for older installs.'**
+  String get appVersionDialogDescription;
+
+  /// No description provided for @appVersionSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save versions'**
+  String get appVersionSave;
+
+  /// No description provided for @appVersionFormatHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Three numbers, for example 1.4.0.'**
+  String get appVersionFormatHelper;
+
+  /// No description provided for @appVersionMinimumHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Three numbers, for example 1.2.0. Not above the latest version.'**
+  String get appVersionMinimumHelper;
+
+  /// No description provided for @appVersionFormatError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the version as three numbers, for example 1.4.0.'**
+  String get appVersionFormatError;
+
+  /// No description provided for @mapConfigTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get mapConfigTitle;
+
+  /// No description provided for @mapConfigRulesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'OpenStreetMap only'**
+  String get mapConfigRulesTitle;
+
+  /// No description provided for @mapConfigRulesMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The tile address needs \'{z}\', \'{x}\' and \'{y}\', and the attribution must say «© OpenStreetMap contributors». Map requests never carry a user identifier.'**
+  String get mapConfigRulesMessage;
+
+  /// No description provided for @mapConfigTileUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Tile address template'**
+  String get mapConfigTileUrl;
+
+  /// No description provided for @mapConfigTileUrlHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'For example https://tile.openstreetmap.org/\'{z}\'/\'{x}\'/\'{y}\'.png'**
+  String get mapConfigTileUrlHelper;
+
+  /// No description provided for @mapConfigAttribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Attribution'**
+  String get mapConfigAttribution;
+
+  /// No description provided for @mapConfigAttributionHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Must contain «© OpenStreetMap contributors».'**
+  String get mapConfigAttributionHelper;
+
+  /// No description provided for @mapConfigAttributionUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Attribution link'**
+  String get mapConfigAttributionUrl;
+
+  /// No description provided for @mapConfigMinZoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum zoom'**
+  String get mapConfigMinZoom;
+
+  /// No description provided for @mapConfigMaxZoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum zoom'**
+  String get mapConfigMaxZoom;
+
+  /// No description provided for @mapConfigCenterLat.
+  ///
+  /// In en, this message translates to:
+  /// **'Default centre, latitude'**
+  String get mapConfigCenterLat;
+
+  /// No description provided for @mapConfigCenterLng.
+  ///
+  /// In en, this message translates to:
+  /// **'Default centre, longitude'**
+  String get mapConfigCenterLng;
+
+  /// No description provided for @mapConfigNumberError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid number: zoom from 0 to 22, latitude from -90 to 90, longitude from -180 to 180.'**
+  String get mapConfigNumberError;
+
+  /// No description provided for @mapConfigSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save map'**
+  String get mapConfigSave;
+
+  /// No description provided for @mapConfigSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Map configuration saved.'**
+  String get mapConfigSaved;
 }
 
 class _AdminComplianceLocalizationsDelegate
