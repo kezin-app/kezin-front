@@ -68,6 +68,7 @@ class _AppState extends State<App> {
     _signInRequest,
     _registrationRequest,
     openPhoneVerification: _openPhoneVerification,
+    openRiskAcknowledgment: _openRiskAcknowledgment,
     accountDeletionRequest: _accountDeletionRequest,
     openAppeal: _showAppealSoon,
     isSignedIn: () => _userBloc.state.user != null,
@@ -102,6 +103,17 @@ class _AppState extends State<App> {
       ClientPhoneVerificationGate(
         currentUser: () => settledUser(_userBloc),
         routes: _routeRegistry,
+      );
+
+  /// The checks before the first join or publication (Story 104.1): the
+  /// phone check, then the risk acknowledgment.
+  late final BeforeFirstJoinGate _beforeFirstJoinGate =
+      ClientBeforeFirstJoinGate(
+        EnsureBeforeFirstJoinUseCase(
+          phoneGate: _phoneVerificationGate,
+          getState: sl<GetRiskAcknowledgmentUseCase>(),
+          prompt: ClientRiskAcknowledgmentPrompt(routes: _routeRegistry),
+        ),
       );
   late final UserBloc _userBloc = sl<UserBloc>()
     ..add(const UserEvent.refreshUser());
@@ -153,6 +165,10 @@ class _AppState extends State<App> {
     if (verified ?? false) await settledUser(_userBloc, refresh: true);
     return verified;
   }
+
+  /// Pushes the acknowledgment; it pops with true once accepted.
+  Future<bool?> _openRiskAcknowledgment(AcknowledgmentKind kind) =>
+      _appRouter.push<bool>(RiskAcknowledgmentRoute(kind: kind));
 
   /// A signed-in viewer sees the public profile. The wall a guest met before
   /// signing in is dropped first, so Back leaves the profile for the screen
@@ -281,6 +297,9 @@ class _AppState extends State<App> {
       RepositoryProvider.value(value: _requestActions),
       RepositoryProvider<PhoneVerificationGate>.value(
         value: _phoneVerificationGate,
+      ),
+      RepositoryProvider<BeforeFirstJoinGate>.value(
+        value: _beforeFirstJoinGate,
       ),
     ],
     child: MultiBlocProvider(

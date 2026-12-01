@@ -67,6 +67,12 @@ class PendingAction extends PendingIntent {
   /// The ⊕ action of the main navigation.
   static const createEventType = 'create_event';
 
+  /// Join the event [eventId] (Story 104.2).
+  static const joinEventType = 'join';
+
+  /// Save the event [eventId] (Story 104.8).
+  static const saveEventType = 'save';
+
   final String type;
   final String? eventId;
 

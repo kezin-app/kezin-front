@@ -1,0 +1,99 @@
+import 'dart:async';
+
+import 'package:auto_route/auto_route.dart';
+import 'package:client_auth/src/common/presentation/extensions/client_auth_context_x.dart';
+import 'package:client_auth/src/features/risk_acknowledgment/presentation/blocs/risk_acknowledgment/risk_acknowledgment_bloc.dart';
+import 'package:client_auth/src/features/risk_acknowledgment/presentation/widgets/risk_acknowledgment_content.dart';
+import 'package:core/core.dart';
+import 'package:design_system/design_system.dart';
+import 'package:design_system/ui_mobile.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/shared.dart';
+
+/// The risk acknowledgment before the first join or publication (BRQ-01 S6,
+/// A21, A22, AC15). Pops with true once accepted and with false when the
+/// person declines or closes it.
+@RoutePage()
+class RiskAcknowledgmentScreen extends StatelessWidget
+    implements AutoRouteWrapper {
+  const RiskAcknowledgmentScreen({required this.kind, super.key});
+
+  final AcknowledgmentKind kind;
+
+  @override
+  Widget wrappedRoute(BuildContext context) => BlocProvider(
+    create: (context) =>
+        context.di<RiskAcknowledgmentBloc>(param1: kind)
+          ..add(const RiskAcknowledgmentEvent.started()),
+    child: this,
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    void decline() => unawaited(context.router.maybePop(false));
+    return PopScope<bool>(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) decline();
+      },
+      child: BlocConsumer<RiskAcknowledgmentBloc, RiskAcknowledgmentState>(
+        listenWhen: (previous, current) =>
+            (!previous.accepted && current.accepted) ||
+            (previous.submitStatus != current.submitStatus &&
+                current.submitStatus is ErrorStateStatus),
+        listener: (context, state) {
+          if (state.accepted) {
+            unawaited(context.router.maybePop(true));
+          } else {
+            KezinSnackbar.show(context, message: l10n.riskAckSaveFailed);
+          }
+        },
+        builder: (context, state) => Scaffold(
+          appBar: KezinAppBar(
+            title: switch (kind) {
+              AcknowledgmentKind.participant => l10n.riskAckTitle,
+              AcknowledgmentKind.organizer => l10n.riskAckOrganizerTitle,
+            },
+            onBack: decline,
+          ),
+          body: SafeArea(
+            child: switch (state.loadStatus) {
+              SuccessStateStatus() => RiskAcknowledgmentContent(
+                kind: kind,
+                documents: state.documents,
+                checked: state.checked,
+                submitting: state.submitStatus is LoadingStateStatus,
+                onCheckChanged: (checked) =>
+                    context.read<RiskAcknowledgmentBloc>().add(
+                      RiskAcknowledgmentEvent.checkChanged(checked: checked),
+                    ),
+                onContinue: () => context.read<RiskAcknowledgmentBloc>().add(
+                  const RiskAcknowledgmentEvent.submitted(),
+                ),
+                onDecline: decline,
+              ),
+              ErrorStateStatus(:final failure) => KezinAnswerPage(
+                status: failure is NoConnectionFailure
+                    ? KezinAnswerPageStatus.offline
+                    : KezinAnswerPageStatus.error,
+                title: l10n.riskAckLoadErrorTitle,
+                description: failure.messageTextOrDefault(context),
+                primaryActionLabel: l10n.registrationRetry,
+                onPrimaryAction: () => context
+                    .read<RiskAcknowledgmentBloc>()
+                    .add(const RiskAcknowledgmentEvent.retried()),
+              ),
+              _ => KezinAnswerPage(
+                status: KezinAnswerPageStatus.loading,
+                title: l10n.riskAckLoadingTitle,
+                description: '',
+              ),
+            },
+          ),
+        ),
+      ),
+    );
+  }
+}
