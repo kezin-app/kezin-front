@@ -38,6 +38,38 @@ import 'package:admin_compliance/src/features/home/domain/usecases/get_complianc
     as _i451;
 import 'package:admin_compliance/src/features/home/presentation/blocs/compliance_home/compliance_home_bloc.dart'
     as _i589;
+import 'package:admin_compliance/src/features/legal_documents/data/datasources/fake_legal_document_remote_data_source.dart'
+    as _i136;
+import 'package:admin_compliance/src/features/legal_documents/data/datasources/legal_document_remote_data_source.dart'
+    as _i67;
+import 'package:admin_compliance/src/features/legal_documents/data/repositories/legal_document_repository_impl.dart'
+    as _i35;
+import 'package:admin_compliance/src/features/legal_documents/domain/repositories/legal_document_repository.dart'
+    as _i626;
+import 'package:admin_compliance/src/features/legal_documents/domain/usecases/announce_legal_version_use_case.dart'
+    as _i281;
+import 'package:admin_compliance/src/features/legal_documents/domain/usecases/create_legal_version_use_case.dart'
+    as _i821;
+import 'package:admin_compliance/src/features/legal_documents/domain/usecases/get_legal_version_use_case.dart'
+    as _i903;
+import 'package:admin_compliance/src/features/legal_documents/domain/usecases/list_legal_versions_use_case.dart'
+    as _i245;
+import 'package:admin_compliance/src/features/legal_documents/domain/usecases/publish_legal_version_use_case.dart'
+    as _i306;
+import 'package:admin_compliance/src/features/legal_documents/domain/usecases/update_legal_text_use_case.dart'
+    as _i305;
+import 'package:admin_compliance/src/features/legal_documents/presentation/blocs/legal_version/legal_version_bloc.dart'
+    as _i395;
+import 'package:admin_compliance/src/features/legal_documents/presentation/blocs/legal_version_actions/legal_announce_bloc.dart'
+    as _i999;
+import 'package:admin_compliance/src/features/legal_documents/presentation/blocs/legal_version_actions/legal_publish_bloc.dart'
+    as _i255;
+import 'package:admin_compliance/src/features/legal_documents/presentation/blocs/legal_version_actions/legal_text_save_bloc.dart'
+    as _i1026;
+import 'package:admin_compliance/src/features/legal_documents/presentation/blocs/legal_version_actions/legal_version_create_bloc.dart'
+    as _i247;
+import 'package:admin_compliance/src/features/legal_documents/presentation/blocs/legal_versions/legal_versions_bloc.dart'
+    as _i465;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared/admin_navigation.dart' as _i191;
 
@@ -55,6 +87,11 @@ class AdminCompliancePackageModule extends _i526.MicroPackageModule {
     );
     gh.lazySingleton<_i932.AccessLogRemoteDataSource>(
       () => _i743.FakeAccessLogRemoteDataSource(
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i67.LegalDocumentRemoteDataSource>(
+      () => _i136.FakeLegalDocumentRemoteDataSource(
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
@@ -76,9 +113,65 @@ class AdminCompliancePackageModule extends _i526.MicroPackageModule {
     gh.factory<_i652.AccessLogBloc>(
       () => _i652.AccessLogBloc(gh<_i343.ListAccessLogUseCase>()),
     );
+    gh.lazySingleton<_i626.LegalDocumentRepository>(
+      () => _i35.LegalDocumentRepositoryImpl(
+        gh<_i67.LegalDocumentRemoteDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i281.AnnounceLegalVersionUseCase>(
+      () => _i281.AnnounceLegalVersionUseCase(
+        gh<_i626.LegalDocumentRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i821.CreateLegalVersionUseCase>(
+      () => _i821.CreateLegalVersionUseCase(
+        gh<_i626.LegalDocumentRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i903.GetLegalVersionUseCase>(
+      () => _i903.GetLegalVersionUseCase(
+        gh<_i626.LegalDocumentRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i245.ListLegalVersionsUseCase>(
+      () => _i245.ListLegalVersionsUseCase(
+        gh<_i626.LegalDocumentRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i306.PublishLegalVersionUseCase>(
+      () => _i306.PublishLegalVersionUseCase(
+        gh<_i626.LegalDocumentRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i305.UpdateLegalTextUseCase>(
+      () => _i305.UpdateLegalTextUseCase(
+        gh<_i626.LegalDocumentRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.lazySingleton<_i432.ActionLogRepository>(
       () =>
           _i463.ActionLogRepositoryImpl(gh<_i1023.ActionLogRemoteDataSource>()),
+    );
+    gh.factory<_i255.LegalPublishBloc>(
+      () => _i255.LegalPublishBloc(gh<_i306.PublishLegalVersionUseCase>()),
+    );
+    gh.factory<_i247.LegalVersionCreateBloc>(
+      () => _i247.LegalVersionCreateBloc(gh<_i821.CreateLegalVersionUseCase>()),
+    );
+    gh.factory<_i465.LegalVersionsBloc>(
+      () => _i465.LegalVersionsBloc(gh<_i245.ListLegalVersionsUseCase>()),
+    );
+    gh.factory<_i1026.LegalTextSaveBloc>(
+      () => _i1026.LegalTextSaveBloc(gh<_i305.UpdateLegalTextUseCase>()),
+    );
+    gh.factory<_i999.LegalAnnounceBloc>(
+      () => _i999.LegalAnnounceBloc(gh<_i281.AnnounceLegalVersionUseCase>()),
     );
     gh.lazySingleton<_i109.GetActionLogEntryUseCase>(
       () => _i109.GetActionLogEntryUseCase(
@@ -91,6 +184,9 @@ class AdminCompliancePackageModule extends _i526.MicroPackageModule {
         gh<_i432.ActionLogRepository>(),
         gh<_i191.AdminStaffSessionContract>(),
       ),
+    );
+    gh.factory<_i395.LegalVersionBloc>(
+      () => _i395.LegalVersionBloc(gh<_i903.GetLegalVersionUseCase>()),
     );
     gh.factory<_i752.ActionLogBloc>(
       () => _i752.ActionLogBloc(gh<_i873.ListActionLogUseCase>()),

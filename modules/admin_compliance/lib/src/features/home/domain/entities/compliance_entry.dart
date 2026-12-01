@@ -12,7 +12,15 @@ enum ComplianceEntry {
   }),
 
   /// The access log (Story 207.1).
-  accessLog({AdminStaffRole.superAdmin, AdminStaffRole.admin});
+  accessLog({AdminStaffRole.superAdmin, AdminStaffRole.admin}),
+
+  /// The legal document versions (Story 207.2); read by every role.
+  legalDocuments({
+    AdminStaffRole.superAdmin,
+    AdminStaffRole.admin,
+    AdminStaffRole.moderator,
+    AdminStaffRole.support,
+  });
 
   const ComplianceEntry(this.roles);
 

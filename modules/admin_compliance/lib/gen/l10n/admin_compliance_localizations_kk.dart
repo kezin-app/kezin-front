@@ -365,4 +365,277 @@ class AdminComplianceLocalizationsKk extends AdminComplianceLocalizations {
 
   @override
   String get actionLogSessionEmergency => 'Апаттық';
+
+  @override
+  String get complianceEntryLegal => 'Құқықтық құжаттар';
+
+  @override
+  String get complianceEntryLegalDescription =>
+      'Шарттар, саясаттар және келісімдердің қазақ, орыс және ағылшын тілдеріндегі нұсқалары.';
+
+  @override
+  String get legalTitle => 'Құқықтық құжаттар';
+
+  @override
+  String get legalDescription =>
+      'Барлық құжаттың барлық нұсқасы. Мәтіндерді жазу, жариялау немесе күшіне енгізу үшін нұсқаны ашыңыз.';
+
+  @override
+  String get legalDescriptionReadOnly =>
+      'Барлық құжаттың барлық нұсқасы. Рөліңіз оларды оқи алады, бірақ өзгерте алмайды.';
+
+  @override
+  String get legalTableLabel => 'Құқықтық құжаттардың нұсқалары';
+
+  @override
+  String get legalEmptyTitle => 'Нұсқалар әлі жоқ';
+
+  @override
+  String get legalEmptyDescription => 'Құжатты бастау үшін жоба жасаңыз.';
+
+  @override
+  String get legalEmptyFilteredTitle => 'Сүзгілер бойынша ештеңе табылмады';
+
+  @override
+  String get legalNewVersion => 'Жаңа нұсқа';
+
+  @override
+  String get legalFilterType => 'Құжат';
+
+  @override
+  String get legalFilterStatus => 'Күйі';
+
+  @override
+  String get legalColumnType => 'Құжат';
+
+  @override
+  String get legalColumnVersion => 'Нұсқа';
+
+  @override
+  String get legalColumnState => 'Күйі';
+
+  @override
+  String get legalColumnEffective => 'Күшіне енеді';
+
+  @override
+  String get legalColumnConsent => 'Жаңа келісім';
+
+  @override
+  String get legalColumnLanguages => 'Мәтіндер';
+
+  @override
+  String get legalConsentAsked => 'Пайдаланушылардан сұралады';
+
+  @override
+  String get legalConsentNotAsked => 'Сұралмайды';
+
+  @override
+  String get legalTypeTermsOfService => 'Пайдаланушы келісімі';
+
+  @override
+  String get legalTypePrivacyPolicy => 'Құпиялылық саясаты';
+
+  @override
+  String get legalTypePersonalDataConsent => 'Жеке деректерді өңдеуге келісім';
+
+  @override
+  String get legalTypeConsentC2Location => 'Геолокацияға келісім';
+
+  @override
+  String get legalTypeConsentC5Marketing => 'Жарнамалық хабарламаларға келісім';
+
+  @override
+  String get legalTypeCommunityRules => 'Қауымдастық ережелері';
+
+  @override
+  String get legalTypeOrganizerTerms => 'Ұйымдастырушылар шарттары';
+
+  @override
+  String get legalTypeModerationPolicy => 'Модерация саясаты';
+
+  @override
+  String get legalStatusDraft => 'Жоба';
+
+  @override
+  String get legalStatusAnnounced => 'Жарияланды';
+
+  @override
+  String get legalStatusEffective => 'Күшінде';
+
+  @override
+  String get legalStatusSuperseded => 'Ауыстырылды';
+
+  @override
+  String get legalLanguageKk => 'Қазақша (KK)';
+
+  @override
+  String get legalLanguageRu => 'Орысша (RU)';
+
+  @override
+  String get legalLanguageEn => 'Ағылшынша (EN)';
+
+  @override
+  String get legalLanguageSwitch => 'Мәтін тілі';
+
+  @override
+  String get legalErrorTitle => 'Сақтау мүмкін болмады';
+
+  @override
+  String get legalErrorVersionExists => 'Құжаттың мұндай нұсқасы бұрыннан бар.';
+
+  @override
+  String get legalErrorVersionNotIncreasing =>
+      'Нұсқа құжаттың барлық бар нұсқасынан үлкен болуы керек.';
+
+  @override
+  String get legalErrorTextsMissing =>
+      'Алдымен қазақ және орыс тілдеріндегі мәтіндерді жазыңыз.';
+
+  @override
+  String get legalErrorNoticeTooShort =>
+      'Нұсқа кемінде 10 күнтізбелік күннен кейін күшіне енуі керек.';
+
+  @override
+  String get legalErrorAlreadyAnnounced =>
+      'Бұл құжаттың басқа нұсқасы бұрыннан жарияланған.';
+
+  @override
+  String get legalErrorNotDraft =>
+      'Тек жобаны өзгертуге болады. Бет ағымдағы күйді көрсетеді.';
+
+  @override
+  String get legalErrorNotFirstVersion =>
+      'Құжаттың тек бірінші нұсқасын бірден күшіне енгізуге болады. Бұл нұсқаны жариялаңыз.';
+
+  @override
+  String get legalErrorNotFound => 'Бұл нұсқа енді жоқ.';
+
+  @override
+  String get legalErrorValidation =>
+      'Кейбір өрістер дұрыс емес. Түзетіп, қайталап көріңіз.';
+
+  @override
+  String get legalCreateTitle => 'Жаңа нұсқа';
+
+  @override
+  String get legalCreateDescription =>
+      'Жоба жасайды. Одан кейін оның мәтіндерін жазыңыз.';
+
+  @override
+  String get legalCreateAction => 'Жоба жасау';
+
+  @override
+  String get legalCancel => 'Бас тарту';
+
+  @override
+  String get legalCreateTypeError => 'Құжатты таңдаңыз.';
+
+  @override
+  String get legalCreateVersionLabel => 'Нұсқа';
+
+  @override
+  String get legalCreateVersionHelper =>
+      'Негізгі және қосымша бөлік, мысалы 1.1. Нұсқа барлық бар нұсқадан үлкен болуы керек.';
+
+  @override
+  String get legalCreateVersionError =>
+      'Нұсқаны екі сан түрінде енгізіңіз, мысалы 1.1.';
+
+  @override
+  String get legalReconsentLabel => 'Пайдаланушылардан жаңа келісім сұрау';
+
+  @override
+  String get legalReconsentDescription =>
+      'Елеулі өзгеріс кезінде таңдаңыз: пайдаланушылардан келесі іске қосуда немесе кіруде сұралады.';
+
+  @override
+  String legalVersionHeading(String type, String version) {
+    return '$type $version';
+  }
+
+  @override
+  String get legalFactAnnounced => 'Жарияланған';
+
+  @override
+  String get legalFactEffective => 'Күшіне енеді';
+
+  @override
+  String get legalFactSuperseded => 'Ауыстырылған';
+
+  @override
+  String get legalAuthoritativeTitle => 'Қазақша және орысша мәтіндер негізгі';
+
+  @override
+  String get legalAuthoritativeMessage => 'Ағылшынша мәтін — көмекші аударма.';
+
+  @override
+  String get legalTextsMissingTitle => 'Мәтіндер жеткіліксіз';
+
+  @override
+  String get legalTextsMissingMessage =>
+      'Бұл нұсқаны жариялау немесе күшіне енгізу алдында қазақша және орысша мәтіндерді жазыңыз.';
+
+  @override
+  String get legalTextTitle => 'Тақырып';
+
+  @override
+  String get legalTextSummary => 'Негізгі шарттардың қысқаша мазмұны';
+
+  @override
+  String get legalTextSummaryHelper =>
+      'Пайдаланушылар толық мәтінді ашпас бұрын көретін мазмұн.';
+
+  @override
+  String get legalTextBody => 'Толық мәтін';
+
+  @override
+  String get legalTextBodyHelper => 'Markdown.';
+
+  @override
+  String get legalTextRequired => 'Бұл өріс міндетті.';
+
+  @override
+  String legalTextSave(String language) {
+    return 'Мәтінді сақтау ($language)';
+  }
+
+  @override
+  String get legalTextSaved => 'Мәтін сақталды.';
+
+  @override
+  String get legalTextMissing => 'Бұл тілде мәтін әлі жоқ.';
+
+  @override
+  String legalAnnounceTitle(String type, String version) {
+    return 'Жариялау: $type $version';
+  }
+
+  @override
+  String get legalAnnounceDescription =>
+      'Пайдаланушыларға хабарландыру жіберіледі. Нұсқа таңдалған күні, кемінде 10 күнтізбелік күннен кейін күшіне енеді.';
+
+  @override
+  String get legalAnnounceAction => 'Жариялау';
+
+  @override
+  String get legalAnnounceDateLabel => 'Күшіне енетін күн';
+
+  @override
+  String get legalAnnounceDateHelper => 'Кемінде 10 күнтізбелік күннен кейін.';
+
+  @override
+  String get legalAnnounceDateError =>
+      'Кемінде 10 күнтізбелік күннен кейінгі күнді таңдаңыз.';
+
+  @override
+  String legalPublishTitle(String type, String version) {
+    return 'Қазір күшіне енгізу: $type $version';
+  }
+
+  @override
+  String get legalPublishDescription =>
+      'Бұл құжаттың бірінші нұсқасы, сондықтан ол бірден күшіне енеді. Мұны болдырмау мүмкін емес.';
+
+  @override
+  String get legalPublishAction => 'Қазір күшіне енгізу';
 }

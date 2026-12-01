@@ -1,7 +1,10 @@
 import 'package:admin_compliance/src/features/access_log/presentation/screens/admin_access_log_screen.dart';
 import 'package:admin_compliance/src/features/action_log/presentation/screens/admin_action_log_screen.dart';
 import 'package:admin_compliance/src/features/home/presentation/screens/admin_compliance_home_screen.dart';
+import 'package:admin_compliance/src/features/legal_documents/presentation/screens/admin_legal_document_screen.dart';
+import 'package:admin_compliance/src/features/legal_documents/presentation/screens/admin_legal_documents_screen.dart';
 import 'package:auto_route/auto_route.dart';
+import 'package:flutter/widgets.dart';
 import 'package:shared/admin_navigation.dart';
 
 part 'admin_compliance_router.gr.dart';
@@ -40,6 +43,14 @@ final List<AutoRoute> adminComplianceRoutes = [
         page: AdminAccessLogRoute.page,
         path: AdminCompliancePaths.accessLogSegment,
       ),
+      AutoRoute(
+        page: AdminLegalDocumentsRoute.page,
+        path: AdminCompliancePaths.legalDocumentsSegment,
+      ),
+      AutoRoute(
+        page: AdminLegalDocumentRoute.page,
+        path: '${AdminCompliancePaths.legalDocumentsSegment}/:versionId',
+      ),
     ],
   ),
 ];
@@ -51,12 +62,15 @@ abstract final class AdminCompliancePaths {
   static const homeSegment = '';
   static const actionLogSegment = 'action-log';
   static const accessLogSegment = 'access-log';
+  static const legalDocumentsSegment = 'legal-documents';
 
   static const home = 'compliance';
   static const actionLog = 'compliance/action-log';
   static const accessLog = 'compliance/access-log';
+  static const legalDocuments = 'compliance/legal-documents';
 
   /// The absolute paths of the logs.
   static const actionLogPath = '/home/$actionLog';
   static const accessLogPath = '/home/$accessLog';
+  static const legalDocumentsPath = '/home/$legalDocuments';
 }
