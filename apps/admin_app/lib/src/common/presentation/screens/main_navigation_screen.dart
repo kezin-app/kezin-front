@@ -92,28 +92,32 @@ class _AdminShellState extends State<_AdminShell> {
         final current = AdminAppRouter.sectionOfTab(tabs.current);
         // The unread alert count of the sidebar badge: asked for on every
         // navigation and at an interval while the tab is visible (BRQ-13 A2).
-        return StaffAlertsBadgeSync(
-          refreshKey: tabs.currentUrl,
-          child: Scaffold(
-            body: KezinPageLayout(
-              container: KezinPageContainer.wide,
-              scrollable: false,
-              navigation: Sidebar(
-                sections: sections,
-                selected: current,
-                badges: context.read<AdminSectionBadges>(),
-                staff: staff,
-                collapsed: _collapsed,
-                onCollapsedChanged: _setCollapsed,
-                onSectionSelected: (section) => _selectSection(tabs, section),
-                onSignOut: () => _confirmSignOut(context),
-              ),
-              // The router stays mounted, so the sidebar can leave a section
-              // the role cannot use; the gate only withholds its content.
-              body: AdminSectionGate(
-                section: current,
-                role: role,
-                child: content,
+        // Browser notifications: the explanation after sign-in and the
+        // registration of this browser (BRQ-13 A2).
+        return StaffWebPushSync(
+          child: StaffAlertsBadgeSync(
+            refreshKey: tabs.currentUrl,
+            child: Scaffold(
+              body: KezinPageLayout(
+                container: KezinPageContainer.wide,
+                scrollable: false,
+                navigation: Sidebar(
+                  sections: sections,
+                  selected: current,
+                  badges: context.read<AdminSectionBadges>(),
+                  staff: staff,
+                  collapsed: _collapsed,
+                  onCollapsedChanged: _setCollapsed,
+                  onSectionSelected: (section) => _selectSection(tabs, section),
+                  onSignOut: () => _confirmSignOut(context),
+                ),
+                // The router stays mounted, so the sidebar can leave a section
+                // the role cannot use; the gate only withholds its content.
+                body: AdminSectionGate(
+                  section: current,
+                  role: role,
+                  child: content,
+                ),
               ),
             ),
           ),
@@ -154,6 +158,9 @@ class _AdminShellState extends State<_AdminShell> {
       ),
     );
     if ((accepted ?? false) && context.mounted) {
+      // This browser stops getting pushes for the member signing out.
+      await sl<StaffWebPushBloc>().unregisterBeforeSignOut();
+      if (!context.mounted) return;
       context.router.markUrlStateForReplace();
       context.read<CoreNavigationBloc>().add(
         const CoreNavigationEvent.loggedOut(),

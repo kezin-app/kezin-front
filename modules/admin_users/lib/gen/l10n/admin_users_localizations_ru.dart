@@ -15,182 +15,761 @@ class AdminUsersLocalizationsRu extends AdminUsersLocalizations {
   String get usersTitle => 'Пользователи';
 
   @override
-  String get usersColumnEmail => 'Электронная почта';
+  String get usersRefresh => 'Обновить';
 
   @override
-  String get usersColumnRole => 'Роль';
-
-  @override
-  String get usersColumnStatus => 'Статус';
-
-  @override
-  String get usersColumnVerified => 'Подтвержден';
-
-  @override
-  String get usersColumnProfileCompleted => 'Профиль заполнен';
-
-  @override
-  String get usersColumnCreatedAt => 'Дата создания';
-
-  @override
-  String get usersEmpty => 'Пользователи не найдены';
-
-  @override
-  String get usersLoadFailed => 'Не удалось загрузить пользователей';
-
-  @override
-  String get usersRefresh => 'Обновить пользователей';
-
-  @override
-  String get usersSearchHint => 'Поиск пользователей';
+  String get usersSearchHint => 'Телефон, имя, ID пользователя или ID события';
 
   @override
   String get usersSearch => 'Найти';
 
   @override
-  String get usersFiltersLabel => 'Фильтры';
+  String get usersSearchHelp =>
+      'Поиск по телефону записывается в журнал доступа с замаскированным номером.';
 
   @override
-  String get usersFiltersClearAll => 'Сбросить все';
+  String get usersSearchByLabel => 'Искать по';
 
   @override
-  String get usersStatusFilterLabel => 'Статус';
+  String get usersSearchByAuto => 'Автоматически';
 
   @override
-  String get usersStatusFilterAll => 'Все статусы';
+  String get usersSearchByPhone => 'Телефон';
 
   @override
-  String get usersRoleFilterLabel => 'Роль';
+  String get usersSearchByDisplayName => 'Имя';
 
   @override
-  String get usersRoleFilterAll => 'Все роли';
+  String get usersSearchByUserId => 'ID пользователя';
 
   @override
-  String get usersVerifiedFilterLabel => 'Подтвержден';
+  String get usersSearchByEventId => 'ID события';
 
   @override
-  String get usersVerifiedFilterAll => 'Все подтверждения';
+  String get usersFilters => 'Фильтры';
 
   @override
-  String get usersProfileCompletedFilterLabel => 'Профиль';
-
-  @override
-  String get usersProfileCompletedFilterAll => 'Все профили';
-
-  @override
-  String get usersCreatedAtFilterAll => 'Все даты';
-
-  @override
-  String usersActiveFilter(String label, String value) {
-    return '$label: $value';
+  String usersFiltersWithCount(int count) {
+    return 'Фильтры ($count)';
   }
 
   @override
-  String usersSearchResults(String search) {
-    return 'Результаты для \"$search\"';
-  }
+  String get usersFiltersSubtitle => 'Сузить список пользователей';
 
   @override
-  String get usersRetry => 'Повторить';
-
-  @override
-  String get usersBack => 'Назад';
-
-  @override
-  String get userTitle => 'Пользователь';
-
-  @override
-  String get userLoadFailed => 'Не удалось загрузить пользователя';
-
-  @override
-  String get userCardTitle => 'Данные пользователя';
-
-  @override
-  String get userProfileCardTitle => 'Данные профиля';
-
-  @override
-  String get userId => 'ID пользователя';
-
-  @override
-  String get userProfileFullName => 'Полное имя';
-
-  @override
-  String get userProfilePhone => 'Телефон';
-
-  @override
-  String get userProfileAvatar => 'Аватар';
-
-  @override
-  String get userProfileCreatedAt => 'Профиль создан';
-
-  @override
-  String get userProfileUpdatedAt => 'Профиль обновлен';
-
-  @override
-  String get userProfileCompletedAt => 'Профиль заполнен';
-
-  @override
-  String get userActionApproveDeletionRequest => 'Одобрить запрос на удаление';
-
-  @override
-  String get userActionBlock => 'Заблокировать пользователя';
-
-  @override
-  String get userActionUnblock => 'Разблокировать пользователя';
-
-  @override
-  String usersPagination(int page, int totalPages) {
-    return 'Страница $page из $totalPages';
-  }
-
-  @override
-  String get usersYes => 'Да';
-
-  @override
-  String get usersNo => 'Нет';
-
-  @override
-  String get usersRoleSuperAdmin => 'Суперадминистратор';
-
-  @override
-  String get usersRoleAdmin => 'Администратор';
-
-  @override
-  String get usersRoleUser => 'Пользователь';
-
-  @override
-  String get usersStatusActive => 'Активен';
-
-  @override
-  String get usersStatusBlocked => 'Заблокирован';
-
-  @override
-  String get usersStatusDeletionRequested => 'Запрошено удаление';
-
-  @override
-  String get usersStatusDeleted => 'Удален';
-
-  @override
-  String get userValueCopied => 'Скопировано';
+  String get usersFiltersReset => 'Сбросить';
 
   @override
   String get usersFiltersApply => 'Применить';
 
   @override
-  String get usersFiltersCancel => 'Отмена';
+  String get usersFilterStatus => 'Статус пользователя';
 
   @override
-  String usersCreatedAtFrom(String date) {
-    return 'с $date';
+  String get usersFilterStatusAll => 'Все статусы';
+
+  @override
+  String get usersFilterStatusActive => 'Активные';
+
+  @override
+  String get usersFilterStatusBlocked => 'Заблокированные';
+
+  @override
+  String get usersColumnName => 'Имя';
+
+  @override
+  String get usersColumnPhone => 'Телефон';
+
+  @override
+  String get usersColumnStatus => 'Статус';
+
+  @override
+  String get usersColumnRegistered => 'Регистрация';
+
+  @override
+  String get usersErasedName => 'Удалённый аккаунт';
+
+  @override
+  String get usersNoPhone => 'Нет телефона';
+
+  @override
+  String usersPhoneMasked(String last4) {
+    return '•••• $last4';
   }
 
   @override
-  String usersCreatedAtUntil(String date) {
-    return 'по $date';
+  String get usersStatusActive => 'Активен';
+
+  @override
+  String get usersStatusSuspended => 'Приостановлен';
+
+  @override
+  String get usersStatusBanned => 'Заблокирован';
+
+  @override
+  String get usersStatusDeletionRequested => 'Запрошено удаление';
+
+  @override
+  String get usersStatusDeleted => 'Удалён';
+
+  @override
+  String get usersEmptyTitle => 'Пользователи не найдены';
+
+  @override
+  String get usersEmptyDescription => 'Аккаунтов пока нет.';
+
+  @override
+  String get usersEmptyFilteredDescription =>
+      'Ничего не подходит под этот поиск или фильтр. Проверьте текст и тип поиска.';
+
+  @override
+  String get usersErrorTitle => 'Не удалось загрузить пользователей';
+
+  @override
+  String get usersErrorDescription => 'Попробуйте ещё раз чуть позже.';
+
+  @override
+  String get usersOfflineTitle => 'Нет соединения';
+
+  @override
+  String get usersOfflineDescription =>
+      'Проверьте соединение и попробуйте снова.';
+
+  @override
+  String get usersSearchRefusedTitle => 'Этот поиск выполнить нельзя';
+
+  @override
+  String get usersErrorSearchInvalid =>
+      'Текст не подходит к типу поиска: телефон пишется с кодом страны (+7…), ID — это UUID, длина текста — до 100 символов.';
+
+  @override
+  String get usersRetry => 'Повторить';
+
+  @override
+  String get usersOpenUnavailable => 'Профиль пока недоступен.';
+
+  @override
+  String usersPagination(int page, int total) {
+    return 'Страница $page из $total';
   }
 
   @override
-  String usersCreatedAtRange(String from, String to) {
-    return '$from – $to';
+  String get profileTitle => 'Профиль пользователя';
+
+  @override
+  String get profileBack => 'Назад';
+
+  @override
+  String get profileRefresh => 'Обновить';
+
+  @override
+  String get profileApplyAction => 'Применить меру';
+
+  @override
+  String get profileApplyActionSemantics =>
+      'Применить меру модерации к этому пользователю';
+
+  @override
+  String get profileActionUnavailable => 'Применение меры пока недоступно.';
+
+  @override
+  String get profileReasonTitle => 'Зачем вы открываете этот профиль?';
+
+  @override
+  String get profileReasonDescription =>
+      'Причина записывается в журнал доступа с вашим именем и временем.';
+
+  @override
+  String get profileReasonCaseReview => 'Разбор обращения';
+
+  @override
+  String get profileReasonDataSubjectRequest => 'Запрос субъекта данных';
+
+  @override
+  String get profileReasonAuthorityRequest => 'Запрос органа власти';
+
+  @override
+  String get profileReasonUserSupport => 'Поддержка пользователя';
+
+  @override
+  String get profileReasonLegalHoldReview => 'Проверка правового удержания';
+
+  @override
+  String get profileReasonOpen => 'Открыть профиль';
+
+  @override
+  String get profileLoading => 'Загрузка профиля';
+
+  @override
+  String get profileNotFoundTitle => 'Пользователь не найден';
+
+  @override
+  String get profileNotFoundDescription => 'Такого аккаунта нет.';
+
+  @override
+  String get profileCaseLinkInvalidTitle =>
+      'Это обращение не связано с пользователем';
+
+  @override
+  String get profileCaseLinkInvalidDescription =>
+      'Откройте профиль из обращения заявителя или пользователя, на которого жалуются.';
+
+  @override
+  String get profileErrorTitle => 'Не удалось загрузить профиль';
+
+  @override
+  String get profileErrorDescription => 'Повторите через минуту.';
+
+  @override
+  String get profileOfflineTitle => 'Нет соединения';
+
+  @override
+  String get profileOfflineDescription => 'Проверьте соединение и повторите.';
+
+  @override
+  String get profileRetry => 'Повторить';
+
+  @override
+  String get profileLevelFull => 'Ваша роль видит полный телефон и согласия.';
+
+  @override
+  String get profileLevelCaseLinked =>
+      'Ваша роль видит скрытый телефон и согласия пользователя из вашего обращения.';
+
+  @override
+  String get profileLevelBasic =>
+      'Ваша роль видит скрытый телефон и не видит согласия.';
+
+  @override
+  String get profileSectionDetails => 'Сведения';
+
+  @override
+  String get profileFactStatus => 'Статус';
+
+  @override
+  String get profileFactStatusUntil => 'Статус до';
+
+  @override
+  String get profileFactStatusReason => 'Причина';
+
+  @override
+  String get profileFactPhone => 'Телефон';
+
+  @override
+  String get profileFactPhoneState => 'Подтверждение телефона';
+
+  @override
+  String get profilePhoneConfirmed => 'Подтверждён';
+
+  @override
+  String get profilePhoneNotConfirmed => 'Не подтверждён';
+
+  @override
+  String get profileFactSignIn => 'Способы входа';
+
+  @override
+  String get profileSignInSms => 'SMS';
+
+  @override
+  String get profileSignInApple => 'Apple';
+
+  @override
+  String get profileSignInGoogle => 'Google';
+
+  @override
+  String get profileFactRegistered => 'Регистрация';
+
+  @override
+  String get profileFactCommercial => 'Метка «Коммерческий»';
+
+  @override
+  String get profileFactDeletionDue => 'Удаление';
+
+  @override
+  String get profileYes => 'Да';
+
+  @override
+  String get profileNo => 'Нет';
+
+  @override
+  String get profileSectionConsents => 'Согласия';
+
+  @override
+  String get profileConsentC1 => 'C1 · Персональные данные';
+
+  @override
+  String get profileConsentC2 => 'C2 · Геолокация';
+
+  @override
+  String get profileConsentC5 => 'C5 · Маркетинг';
+
+  @override
+  String get profileConsentGiven => 'Дано';
+
+  @override
+  String get profileConsentWithdrawn => 'Отозвано';
+
+  @override
+  String profileConsentLine(String state, String time, String versions) {
+    return '$state · $time · версия $versions';
   }
+
+  @override
+  String get profileSectionHolds => 'Правовые удержания';
+
+  @override
+  String get profileNoHolds => 'Правовых удержаний нет.';
+
+  @override
+  String profileHoldLine(String reason, String time, String by) {
+    return '$reason · наложено $time, $by';
+  }
+
+  @override
+  String profileHoldReleased(String time) {
+    return 'Снято $time';
+  }
+
+  @override
+  String get profileHoldActive => 'Действует';
+
+  @override
+  String get profileSectionStats => 'Репутация и надёжность';
+
+  @override
+  String get profileStatCreated => 'Создано событий';
+
+  @override
+  String get profileStatHeld => 'Проведено событий';
+
+  @override
+  String get profileStatAttended => 'Посещено событий';
+
+  @override
+  String get profileStatCancellations => 'Отмены за 90 дней';
+
+  @override
+  String get profileStatAttendance => 'Посещаемость';
+
+  @override
+  String get profileStatReliability => 'Надёжность';
+
+  @override
+  String get profileStatNoData => 'Недостаточно данных';
+
+  @override
+  String profileStatPercent(int value) {
+    return '$value %';
+  }
+
+  @override
+  String profileStatReliabilityRestricted(int value) {
+    return '$value %, ограничение по надёжности';
+  }
+
+  @override
+  String get profileTabBlocks => 'Блокировки';
+
+  @override
+  String get profileTabReports => 'Жалобы';
+
+  @override
+  String get profileTabHistory => 'История модерации';
+
+  @override
+  String get profileTabOrganized => 'Организованные события';
+
+  @override
+  String get profileTabJoined => 'Посещаемые события';
+
+  @override
+  String get profileTabsLabel => 'Списки профиля';
+
+  @override
+  String get profileDirectionBy => 'От этого пользователя';
+
+  @override
+  String get profileDirectionAgainst => 'На этого пользователя';
+
+  @override
+  String get profileColumnItem => 'Объект';
+
+  @override
+  String get profileColumnDetails => 'Подробности';
+
+  @override
+  String get profileColumnStatus => 'Статус';
+
+  @override
+  String get profileColumnDate => 'Дата';
+
+  @override
+  String get profileTabEmptyTitle => 'Здесь пусто';
+
+  @override
+  String get profileTabEmptyDescription =>
+      'В этом списке нет записей о пользователе.';
+
+  @override
+  String get profileTabErrorTitle => 'Не удалось загрузить список';
+
+  @override
+  String get profileTabErrorDescription => 'Повторите через минуту.';
+
+  @override
+  String get profileTabForbiddenTitle => 'Недоступно для вашей роли';
+
+  @override
+  String get profileTabForbiddenDescription =>
+      'Обратитесь к коллеге с более широкой ролью.';
+
+  @override
+  String get profileValueReceived => 'Получено';
+
+  @override
+  String get profileValueTriaged => 'Оценено';
+
+  @override
+  String get profileValueDecided => 'Решение принято';
+
+  @override
+  String get profileValueAnswered => 'Отвечено';
+
+  @override
+  String get profileValueAppealed => 'Оспорено';
+
+  @override
+  String get profileValueClosed => 'Закрыто';
+
+  @override
+  String get profileValueActive => 'Действует';
+
+  @override
+  String get profileValueScheduled => 'Запланировано';
+
+  @override
+  String get profileValueEnded => 'Завершено';
+
+  @override
+  String get profileValueReverted => 'Отменено';
+
+  @override
+  String get profileValueDraft => 'Черновик';
+
+  @override
+  String get profileValueUnderReview => 'На рассмотрении';
+
+  @override
+  String get profileValuePublished => 'Опубликовано';
+
+  @override
+  String get profileValueHidden => 'Скрыто';
+
+  @override
+  String get profileValueCancelled => 'Отменено';
+
+  @override
+  String get profileValueCompleted => 'Завершено';
+
+  @override
+  String get profileValueGoing => 'Идёт';
+
+  @override
+  String get profileValuePending => 'Ожидает';
+
+  @override
+  String get profileValueDeclined => 'Отклонено';
+
+  @override
+  String get profileValueExpired => 'Истекло';
+
+  @override
+  String get profileValueLeft => 'Вышел';
+
+  @override
+  String get profileValueWaiting => 'Лист ожидания';
+
+  @override
+  String get profileValuePromoted => 'Переведён в участники';
+
+  @override
+  String get profileValueWarn => 'Предупреждение';
+
+  @override
+  String get profileValueRestrict => 'Ограничение';
+
+  @override
+  String get profileValueSuspend => 'Приостановка';
+
+  @override
+  String get profileValueBan => 'Блокировка';
+
+  @override
+  String get profileValueRestore => 'Восстановление';
+
+  @override
+  String get profileValueHideContent => 'Контент скрыт';
+
+  @override
+  String get profileValueRemoveContent => 'Контент удалён';
+
+  @override
+  String get profileValueHideProfilePhoto => 'Фото профиля скрыто';
+
+  @override
+  String get profileValueUnpublishEvent => 'Событие снято с публикации';
+
+  @override
+  String get profileValueCancelEvent => 'Событие отменено';
+
+  @override
+  String get profileValueApproveEvent => 'Событие одобрено';
+
+  @override
+  String get profileValueDeclineEvent => 'Событие отклонено';
+
+  @override
+  String get profileValueLiftAutomatedDecision =>
+      'Автоматическое решение снято';
+
+  @override
+  String get dialogCancel => 'Отмена';
+
+  @override
+  String get reasonLabel => 'Причина';
+
+  @override
+  String reasonHelper(int max) {
+    return 'От 5 до $max символов. Записывается вместе с действием.';
+  }
+
+  @override
+  String reasonError(int max) {
+    return 'Укажите причину от 5 до $max символов.';
+  }
+
+  @override
+  String get failTitle => 'Запрос не выполнен';
+
+  @override
+  String get failForbidden => 'Недоступно для вашей роли.';
+
+  @override
+  String get failOffline => 'Нет соединения. Проверьте сеть и повторите.';
+
+  @override
+  String get failValidation => 'Проверьте введённые значения и повторите.';
+
+  @override
+  String get failUserNotFound => 'Пользователь не найден.';
+
+  @override
+  String get failGeneric => 'Что-то пошло не так. Повторите попытку.';
+
+  @override
+  String get failDsrPhoneMissing =>
+      'У аккаунта нет номера телефона, код отправить нельзя. Человек использует выгрузку или удаление в приложении.';
+
+  @override
+  String get failDsrAlreadyOpen =>
+      'Запрос для этого человека уже открыт. Сначала завершите его.';
+
+  @override
+  String get failOtpDeliveryFailed =>
+      'Не удалось отправить код. Повторите чуть позже.';
+
+  @override
+  String get failOtpCodeInvalid =>
+      'Код неверный. После пяти неверных кодов запрос отклоняется.';
+
+  @override
+  String get failDsrVerificationExpired =>
+      'Код истёк или запрос отклонён. Его нельзя выполнить; зарегистрируйте новый.';
+
+  @override
+  String get failDsrInvalidState =>
+      'Состояние запроса изменилось. Список обновлён.';
+
+  @override
+  String get failDsrNotFound => 'Запрос не найден.';
+
+  @override
+  String get failDsrNotVerified =>
+      'Запрос ещё не подтверждён. Сначала введите код.';
+
+  @override
+  String get failDeletionAlreadyRequested =>
+      'Удаление этого аккаунта уже выполняется.';
+
+  @override
+  String get profileDataRequests => 'Запросы на данные';
+
+  @override
+  String get dsrTitle => 'Запросы субъекта данных';
+
+  @override
+  String get dsrSubtitle =>
+      'Запросы на выгрузку и удаление, полученные вне приложения';
+
+  @override
+  String get dsrCreate => 'Новый запрос';
+
+  @override
+  String get dsrCreateSemantics => 'Зарегистрировать запрос субъекта данных';
+
+  @override
+  String get dsrColumnType => 'Тип';
+
+  @override
+  String get dsrColumnState => 'Подтверждение';
+
+  @override
+  String get dsrColumnReceived => 'Получен';
+
+  @override
+  String get dsrColumnDue => 'Срок';
+
+  @override
+  String get dsrColumnJob => 'Задача';
+
+  @override
+  String get dsrColumnActions => 'Действия';
+
+  @override
+  String get dsrNoDueDate => 'Не запущено';
+
+  @override
+  String get dsrEmptyTitle => 'Запросов нет';
+
+  @override
+  String get dsrEmptyDescription =>
+      'Для этого человека запросы не регистрировались.';
+
+  @override
+  String get dsrKeptNote =>
+      'Данные, связанные с открытой жалобой или юридическим удержанием, при удалении сохраняются с ограниченным доступом; см. список удалений.';
+
+  @override
+  String get dsrKindExport => 'Выгрузка данных';
+
+  @override
+  String get dsrKindDeletion => 'Удаление аккаунта';
+
+  @override
+  String get dsrKindLabel => 'Тип запроса';
+
+  @override
+  String get dsrChannelLabel => 'Как получен';
+
+  @override
+  String get dsrChannelEmail => 'Эл. почта';
+
+  @override
+  String get dsrChannelLetter => 'Письмо';
+
+  @override
+  String get dsrChannelPhoneCall => 'Звонок';
+
+  @override
+  String get dsrChannelOther => 'Другое';
+
+  @override
+  String get dsrNoteLabel => 'Заметка (необязательно)';
+
+  @override
+  String get dsrStatusAwaiting => 'Ждёт код';
+
+  @override
+  String get dsrStatusVerified => 'Подтверждён';
+
+  @override
+  String get dsrStatusExecuted => 'Выполнен';
+
+  @override
+  String get dsrStatusRejected => 'Отклонён';
+
+  @override
+  String get dsrJobAwaiting =>
+      'Код отправлен на номер аккаунта; он действует 30 минут.';
+
+  @override
+  String get dsrJobVerified => 'Готов к выполнению';
+
+  @override
+  String get dsrJobRejected => 'Отклонён: выполнить его нельзя.';
+
+  @override
+  String dsrJobExportStarted(String date) {
+    return 'Выгрузка запущена, срок $date. Файл JSON доставляется в приложении.';
+  }
+
+  @override
+  String dsrJobDeletionStarted(String date) {
+    return 'Вход заблокирован, удаление до $date. Данные по жалобе или удержанию сохраняются.';
+  }
+
+  @override
+  String get dsrCreateTitle => 'Зарегистрировать запрос субъекта данных';
+
+  @override
+  String get dsrCreateDescription =>
+      'Код отправляется на номер аккаунта. Человек сообщит его вам.';
+
+  @override
+  String get dsrCreateSubmit => 'Зарегистрировать и отправить код';
+
+  @override
+  String get dsrCodeSent => 'Код отправлен на номер аккаунта';
+
+  @override
+  String get dsrEnterCode => 'Ввести код';
+
+  @override
+  String get dsrVerifyTitle => 'Введите код';
+
+  @override
+  String get dsrVerifyDescription =>
+      'Попросите у человека шестизначный код. После пяти неверных кодов или 30 минут запрос отклоняется навсегда.';
+
+  @override
+  String get dsrVerifySubmit => 'Подтвердить';
+
+  @override
+  String get dsrCodeLabel => 'Код';
+
+  @override
+  String get dsrCodeHelper => 'Шесть цифр';
+
+  @override
+  String get dsrCodeSemantics =>
+      'Шестизначный код подтверждения, который назвал человек';
+
+  @override
+  String get dsrVerified => 'Запрос подтверждён';
+
+  @override
+  String get dsrExecuteExport => 'Выгрузить данные';
+
+  @override
+  String get dsrExecuteDeletion => 'Выполнить удаление';
+
+  @override
+  String get dsrExecuteExportTitle => 'Выгрузить данные?';
+
+  @override
+  String get dsrExecuteExportDescription =>
+      'Файл JSON готовится и доставляется человеку в приложении в течение 10 рабочих дней.';
+
+  @override
+  String get dsrExecuteDeletionTitle => 'Выполнить удаление?';
+
+  @override
+  String get dsrExecuteDeletionDescription =>
+      'Вход блокируется сразу, удаление завершается в течение 15 рабочих дней. Данные по открытой жалобе или юридическому удержанию сохраняются с ограниченным доступом. Это нельзя отменить.';
+
+  @override
+  String get dsrExportStarted => 'Выгрузка запущена';
+
+  @override
+  String get dsrDeletionStarted => 'Удаление запущено: вход заблокирован';
 }

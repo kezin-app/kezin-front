@@ -18,7 +18,7 @@ runs:
         path: |
           .dart_tool
           packages/project_lints/.dart_tool
-        key: admin-workspace-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.fvmrc', 'pubspec.yaml', 'pubspec.lock', 'apps/admin_app/pubspec.yaml', 'modules/admin_api/pubspec.yaml', 'modules/admin_auth/pubspec.yaml', 'modules/admin_moderation/pubspec.yaml', 'modules/admin_users/pubspec.yaml', 'modules/core/pubspec.yaml', 'modules/design_system/pubspec.yaml', 'modules/shared/pubspec.yaml', 'packages/project_lints/pubspec.yaml', 'packages/project_lints/pubspec.lock') }}
+        key: admin-workspace-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.fvmrc', 'pubspec.yaml', 'pubspec.lock', 'apps/admin_app/pubspec.yaml', 'modules/admin_analytics/pubspec.yaml', 'modules/admin_api/pubspec.yaml', 'modules/admin_auth/pubspec.yaml', 'modules/admin_events/pubspec.yaml', 'modules/admin_moderation/pubspec.yaml', 'modules/admin_users/pubspec.yaml', 'modules/core/pubspec.yaml', 'modules/design_system/pubspec.yaml', 'modules/shared/pubspec.yaml', 'packages/project_lints/pubspec.yaml', 'packages/project_lints/pubspec.lock') }}
 
     - name: Resolve Admin workspace dependencies
       if: steps.admin-workspace-cache.outputs.cache-hit != 'true'

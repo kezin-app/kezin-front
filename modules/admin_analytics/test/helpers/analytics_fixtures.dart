@@ -1,0 +1,111 @@
+import 'package:admin_analytics/admin_analytics.dart';
+import 'package:admin_analytics/src/common/domain/entities/analytics_access.dart';
+import 'package:admin_analytics/src/common/domain/entities/analytics_category.dart';
+import 'package:admin_analytics/src/features/metrics/domain/entities/metrics_overview.dart';
+import 'package:admin_api/admin_api.dart' show AdminApiFailure;
+import 'package:core/core.dart';
+import 'package:design_system/design_system.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/admin_navigation.dart';
+import 'package:shared/shared.dart';
+
+final DateTime fixtureNow = DateTime.utc(2026, 11, 27, 10);
+
+const sportCategory = AnalyticsCategory(id: 'cat-sport', name: 'Sport');
+const gamesCategory = AnalyticsCategory(id: 'cat-games', name: 'Games');
+
+AdminCurrentStaff staffOf(AdminStaffRole role) => AdminCurrentStaff(
+  userId: 'staff-1',
+  email: 'staff@kezin.test',
+  displayName: 'Staff',
+  role: role,
+);
+
+AdminApiFailure apiFailure(int status, String code) => AdminApiFailure(
+  source: 'test',
+  statusCode: status,
+  errorCode: code,
+  details: FailureDetails(statusCode: status),
+);
+
+EventMetric eventMetric({
+  String id = 'event-1',
+  AnalyticsEventType type = AnalyticsEventType.public,
+  AnalyticsCategory category = sportCategory,
+  MetricsRecordingStatus status = MetricsRecordingStatus.recorded,
+  int records = 7,
+  int? confirmations = 10,
+  int? attendanceRate = 70,
+  int? atStart = 8,
+  int capacity = 10,
+  int? fillRate = 80,
+}) => EventMetric(
+  eventId: id,
+  type: type,
+  category: category,
+  startAt: DateTime.utc(2026, 11, 20, 14),
+  recordingStatus: status,
+  participantRecords: records,
+  confirmations: confirmations,
+  attendanceRatePercent: attendanceRate,
+  participantsAtStart: atStart,
+  capacity: capacity,
+  fillRatePercent: fillRate,
+);
+
+MetricsOverview metricsOverview({
+  List<WeeklyMetric>? weeks,
+  List<EventMetric>? events,
+  AnalyticsAccess access = const AnalyticsAccess.full(),
+  int totalPages = 1,
+  DateTime? recalculatedAt,
+}) {
+  final at = recalculatedAt ?? DateTime.utc(2026, 11, 27, 8);
+  final eventItems = events ?? [eventMetric()];
+  return MetricsOverview(
+    weekly: WeeklyMetricsPage(
+      items:
+          weeks ??
+          [WeeklyMetric(weekStart: DateTime(2026, 11, 16), attended: 15)],
+      lastRecalculatedAt: at,
+    ),
+    events: EventMetricsPage(
+      items: eventItems,
+      lastRecalculatedAt: at,
+      page: 1,
+      totalPages: totalPages,
+      totalItems: eventItems.length,
+    ),
+    access: access,
+  );
+}
+
+/// A page of the app under test: the localizations of the module, the design
+/// system and `shared`, in English.
+Widget analyticsApp(Widget child) => MaterialApp(
+  theme: KezinTheme.light(),
+  locale: const Locale('en'),
+  localizationsDelegates: const [
+    ...GlobalMaterialLocalizations.delegates,
+    AdminAnalyticsLocalizations.delegate,
+    DesignSystemLocalizations.delegate,
+    SharedLocalizations.delegate,
+  ],
+  supportedLocales: AdminAnalyticsLocalizations.supportedLocales,
+  home: Scaffold(body: child),
+);
+
+/// Pumps frames until the loading states settle.
+Future<void> settle(WidgetTester tester) async {
+  for (var i = 0; i < 8; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
+/// A wide window, so the tables show every column.
+void useDesktopWindow(WidgetTester tester) {
+  tester.view.physicalSize = const Size(2400, 1600);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+}

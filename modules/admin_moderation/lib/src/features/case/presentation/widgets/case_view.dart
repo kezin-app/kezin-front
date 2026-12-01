@@ -10,6 +10,7 @@ import 'package:admin_moderation/src/features/case/presentation/blocs/case_reply
 import 'package:admin_moderation/src/features/case/presentation/blocs/case_triage/case_triage_bloc.dart';
 import 'package:admin_moderation/src/features/case/presentation/extensions/case_failure_text_x.dart';
 import 'package:admin_moderation/src/features/case/presentation/extensions/case_labels_x.dart';
+import 'package:admin_moderation/src/features/case/presentation/widgets/case_action_dialog.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_content.dart';
 import 'package:admin_moderation/src/features/case/presentation/widgets/case_interim_dialog.dart';
 import 'package:auto_route/auto_route.dart';
@@ -27,11 +28,28 @@ import 'package:shared/ui_desktop.dart';
 /// An assignment's or a triage's result is a snackbar and replaces the case
 /// on screen; an S1 triage then opens the interim measure dialog.
 class CaseView extends StatelessWidget {
-  const CaseView({super.key});
+  const CaseView({this.applyActionOnOpen = false, super.key});
+
+  /// Open the action dialog once the case has loaded and the staff member
+  /// may act on it.
+  final bool applyActionOnOpen;
 
   @override
   Widget build(BuildContext context) => MultiBlocListener(
     listeners: [
+      if (applyActionOnOpen)
+        BlocListener<CaseBloc, CaseState>(
+          listenWhen: (previous, current) =>
+              previous.opened == null && current.opened != null,
+          listener: (context, state) {
+            final opened = state.opened;
+            if (opened != null && opened.canAct) {
+              unawaited(
+                CaseActionDialog.show(context, detail: opened.detail),
+              );
+            }
+          },
+        ),
       BlocListener<CaseTriageBloc, CaseTriageState>(
         listenWhen: (previous, current) => previous.status != current.status,
         listener: (context, state) {

@@ -15,6 +15,8 @@ targets:
         generate_for:
           - lib/src/features/**/domain/entities/**.dart
           - lib/src/features/**/presentation/blocs/**.dart
+          - lib/src/common/**/domain/entities/**.dart
+          - lib/src/common/**/presentation/blocs/**.dart
         options:
           to_json: false
           from_json: false

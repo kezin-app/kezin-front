@@ -240,6 +240,13 @@ class _QueueTableState extends State<_QueueTable> {
               onPressed: () =>
                   context.openAdminRoute(const AdminStaffAlertsRouteContract()),
             ),
+          if (context.canOpenAdminRoute(const AdminStopWordsRouteContract()))
+            KezinButton(
+              label: l10n.queueStopWords,
+              type: KezinButtonType.text,
+              onPressed: () =>
+                  context.openAdminRoute(const AdminStopWordsRouteContract()),
+            ),
           KezinButton(
             label: active == 0
                 ? l10n.queueFilters
