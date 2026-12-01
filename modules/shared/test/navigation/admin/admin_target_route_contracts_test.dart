@@ -21,6 +21,17 @@ void main() {
       );
     });
 
+    test('a user action contract is told apart by the user', () {
+      expect(
+        const AdminUserActionRouteContract(userId: 'u'),
+        const AdminUserActionRouteContract(userId: 'u'),
+      );
+      expect(
+        const AdminUserActionRouteContract(userId: 'u'),
+        isNot(const AdminUserActionRouteContract(userId: 'v')),
+      );
+    });
+
     test('the registry hides a link until an opener is registered', () {
       final registry = AdminRouteRegistry();
       const profile = AdminUserProfileRouteContract(userId: 'u');
