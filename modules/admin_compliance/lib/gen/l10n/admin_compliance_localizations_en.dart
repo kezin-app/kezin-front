@@ -785,4 +785,153 @@ class AdminComplianceLocalizationsEn extends AdminComplianceLocalizations {
 
   @override
   String get mapConfigSaved => 'Map configuration saved.';
+
+  @override
+  String get complianceEntryServerConfig => 'Parameters and working days';
+
+  @override
+  String get complianceEntryServerConfigDescription =>
+      'Tunable server parameters and the working-day calendar behind the deadlines.';
+
+  @override
+  String get serverConfigTitle => 'Parameters and working days';
+
+  @override
+  String get serverConfigTabParameters => 'Parameters';
+
+  @override
+  String get serverConfigTabCalendar => 'Working days';
+
+  @override
+  String get parametersReviewTitle => 'Some events always stay in review';
+
+  @override
+  String get parametersReviewMessage =>
+      'Whatever the pilot review is set to, two-person events, gender-restricted events and events with an ambiguous match stay in review.';
+
+  @override
+  String get parametersTitle => 'Server parameters';
+
+  @override
+  String get parametersDescription =>
+      'Change a value to tune the server. Every change is logged with its reason.';
+
+  @override
+  String get parametersDescriptionReadOnly =>
+      'Your role reads the parameters and cannot change them.';
+
+  @override
+  String get parametersTableLabel => 'Server parameters';
+
+  @override
+  String get parametersEmptyTitle => 'No parameters';
+
+  @override
+  String get parametersEmptyDescription =>
+      'Parameters appear here once a module adds them.';
+
+  @override
+  String get parametersColumnKey => 'Parameter';
+
+  @override
+  String get parametersColumnDescription => 'What it does';
+
+  @override
+  String get parametersColumnValue => 'Value';
+
+  @override
+  String get parameterOn => 'On';
+
+  @override
+  String get parameterOff => 'Off';
+
+  @override
+  String parameterEditSemantics(String key) {
+    return 'Change $key';
+  }
+
+  @override
+  String parameterDialogTitle(String key) {
+    return 'Change $key';
+  }
+
+  @override
+  String get parameterSave => 'Save value';
+
+  @override
+  String get parameterEnabled => 'Enabled';
+
+  @override
+  String get parameterValue => 'Value';
+
+  @override
+  String get parameterNumberError => 'Enter a whole number.';
+
+  @override
+  String get parameterReason => 'Reason';
+
+  @override
+  String get parameterReasonHelper =>
+      '5 to 1000 characters. It is kept in the action log.';
+
+  @override
+  String get parameterReasonError => 'Write a reason of 5 to 1000 characters.';
+
+  @override
+  String get calendarAppliesTitle => 'A change applies from now on';
+
+  @override
+  String get calendarAppliesMessage =>
+      'It applies to deadlines computed after the change. Deadlines already stored are not recomputed.';
+
+  @override
+  String get calendarTitle => 'Working-day calendar';
+
+  @override
+  String get calendarDescription =>
+      'Days that differ from Monday to Friday: holidays and transferred working days.';
+
+  @override
+  String get calendarTableLabel => 'Working-day calendar';
+
+  @override
+  String get calendarEmptyTitle => 'No days marked';
+
+  @override
+  String get calendarEmptyDescription => 'Every day follows Monday to Friday.';
+
+  @override
+  String get calendarColumnDay => 'Day';
+
+  @override
+  String get calendarColumnState => 'Kind of day';
+
+  @override
+  String get calendarColumnNote => 'Note';
+
+  @override
+  String get calendarWorking => 'Working day';
+
+  @override
+  String get calendarNonWorking => 'Non-working day';
+
+  @override
+  String get calendarMarkDay => 'Mark a day';
+
+  @override
+  String calendarEditSemantics(String day) {
+    return 'Change $day';
+  }
+
+  @override
+  String get calendarDialogTitle => 'Mark a day';
+
+  @override
+  String get calendarSave => 'Save day';
+
+  @override
+  String get calendarDayError => 'Enter a date.';
+
+  @override
+  String get calendarNoteError => 'The note can have up to 200 characters.';
 }

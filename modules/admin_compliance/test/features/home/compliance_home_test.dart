@@ -34,6 +34,7 @@ void main() {
           ComplianceEntry.accessLog,
           ComplianceEntry.legalDocuments,
           ComplianceEntry.appConfig,
+          ComplianceEntry.serverConfig,
         ]);
       }
     });
@@ -43,6 +44,7 @@ void main() {
         ComplianceEntry.actionLog,
         ComplianceEntry.legalDocuments,
         ComplianceEntry.appConfig,
+        ComplianceEntry.serverConfig,
       ]);
     });
 
@@ -50,6 +52,7 @@ void main() {
       expect(await entriesOf(AdminStaffRole.support), [
         ComplianceEntry.legalDocuments,
         ComplianceEntry.appConfig,
+        ComplianceEntry.serverConfig,
       ]);
     });
 

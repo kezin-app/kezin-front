@@ -1,9 +1,9 @@
 import 'package:admin_compliance/src/common/presentation/blocs/submit/submit_bloc.dart';
 import 'package:admin_compliance/src/common/presentation/extensions/admin_compliance_context_x.dart';
+import 'package:admin_compliance/src/common/presentation/extensions/app_config_failure_x.dart';
 import 'package:admin_compliance/src/features/app_config/domain/entities/app_config.dart';
 import 'package:admin_compliance/src/features/app_config/presentation/blocs/app_config_actions/map_config_save_bloc.dart';
 import 'package:admin_compliance/src/features/app_config/presentation/blocs/map_config/map_config_bloc.dart';
-import 'package:admin_compliance/src/features/app_config/presentation/extensions/app_config_labels_x.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

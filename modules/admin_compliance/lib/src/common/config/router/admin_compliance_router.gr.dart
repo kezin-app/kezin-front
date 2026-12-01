@@ -148,3 +148,19 @@ class AdminLegalDocumentsRoute extends PageRouteInfo<void> {
     },
   );
 }
+
+/// generated route for
+/// [AdminServerConfigScreen]
+class AdminServerConfigRoute extends PageRouteInfo<void> {
+  const AdminServerConfigRoute({List<PageRouteInfo>? children})
+    : super(AdminServerConfigRoute.name, initialChildren: children);
+
+  static const String name = 'AdminServerConfigRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return WrappedRoute(child: const AdminServerConfigScreen());
+    },
+  );
+}

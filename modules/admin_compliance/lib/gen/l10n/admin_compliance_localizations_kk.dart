@@ -787,4 +787,156 @@ class AdminComplianceLocalizationsKk extends AdminComplianceLocalizations {
 
   @override
   String get mapConfigSaved => 'Карта баптаулары сақталды.';
+
+  @override
+  String get complianceEntryServerConfig => 'Параметрлер және жұмыс күндері';
+
+  @override
+  String get complianceEntryServerConfigDescription =>
+      'Бапталатын сервер параметрлері және мерзімдер есептелетін жұмыс күндері күнтізбесі.';
+
+  @override
+  String get serverConfigTitle => 'Параметрлер және жұмыс күндері';
+
+  @override
+  String get serverConfigTabParameters => 'Параметрлер';
+
+  @override
+  String get serverConfigTabCalendar => 'Жұмыс күндері';
+
+  @override
+  String get parametersReviewTitle =>
+      'Кейбір іс-шаралар әрдайым қаралуда қалады';
+
+  @override
+  String get parametersReviewMessage =>
+      'Пилоттық режим қалай бапталса да, екі адамға арналған, жынысы бойынша шектелген және сәйкестігі екіұшты іс-шаралар қаралуда қалады.';
+
+  @override
+  String get parametersTitle => 'Сервер параметрлері';
+
+  @override
+  String get parametersDescription =>
+      'Серверді баптау үшін мәнді өзгертіңіз. Әр өзгеріс себебімен бірге жазылады.';
+
+  @override
+  String get parametersDescriptionReadOnly =>
+      'Рөліңіз параметрлерді оқи алады, бірақ өзгерте алмайды.';
+
+  @override
+  String get parametersTableLabel => 'Сервер параметрлері';
+
+  @override
+  String get parametersEmptyTitle => 'Параметрлер жоқ';
+
+  @override
+  String get parametersEmptyDescription =>
+      'Параметрлер модуль қосқан соң осы жерде пайда болады.';
+
+  @override
+  String get parametersColumnKey => 'Параметр';
+
+  @override
+  String get parametersColumnDescription => 'Не үшін';
+
+  @override
+  String get parametersColumnValue => 'Мәні';
+
+  @override
+  String get parameterOn => 'Қосулы';
+
+  @override
+  String get parameterOff => 'Өшірулі';
+
+  @override
+  String parameterEditSemantics(String key) {
+    return 'Өзгерту: $key';
+  }
+
+  @override
+  String parameterDialogTitle(String key) {
+    return 'Өзгерту: $key';
+  }
+
+  @override
+  String get parameterSave => 'Мәнді сақтау';
+
+  @override
+  String get parameterEnabled => 'Қосулы';
+
+  @override
+  String get parameterValue => 'Мәні';
+
+  @override
+  String get parameterNumberError => 'Бүтін сан енгізіңіз.';
+
+  @override
+  String get parameterReason => 'Себебі';
+
+  @override
+  String get parameterReasonHelper =>
+      '5-тен 1000 таңбаға дейін. Ол әрекеттер журналында сақталады.';
+
+  @override
+  String get parameterReasonError =>
+      '5-тен 1000 таңбаға дейінгі себепті жазыңыз.';
+
+  @override
+  String get calendarAppliesTitle => 'Өзгеріс осы сәттен бастап қолданылады';
+
+  @override
+  String get calendarAppliesMessage =>
+      'Ол өзгерістен кейін есептелген мерзімдерге қолданылады. Сақталған мерзімдер қайта есептелмейді.';
+
+  @override
+  String get calendarTitle => 'Жұмыс күндері күнтізбесі';
+
+  @override
+  String get calendarDescription =>
+      'Дүйсенбіден жұмаға дейінгі тәртіптен өзгеше күндер: мерекелер және ауыстырылған жұмыс күндері.';
+
+  @override
+  String get calendarTableLabel => 'Жұмыс күндері күнтізбесі';
+
+  @override
+  String get calendarEmptyTitle => 'Белгіленген күндер жоқ';
+
+  @override
+  String get calendarEmptyDescription =>
+      'Барлық күн дүйсенбіден жұмаға дейінгі тәртіппен жүреді.';
+
+  @override
+  String get calendarColumnDay => 'Күн';
+
+  @override
+  String get calendarColumnState => 'Күн түрі';
+
+  @override
+  String get calendarColumnNote => 'Ескертпе';
+
+  @override
+  String get calendarWorking => 'Жұмыс күні';
+
+  @override
+  String get calendarNonWorking => 'Демалыс күні';
+
+  @override
+  String get calendarMarkDay => 'Күнді белгілеу';
+
+  @override
+  String calendarEditSemantics(String day) {
+    return 'Өзгерту: $day';
+  }
+
+  @override
+  String get calendarDialogTitle => 'Күнді белгілеу';
+
+  @override
+  String get calendarSave => 'Күнді сақтау';
+
+  @override
+  String get calendarDayError => 'Күнді енгізіңіз.';
+
+  @override
+  String get calendarNoteError => 'Ескертпе 200 таңбаға дейін болуы мүмкін.';
 }
