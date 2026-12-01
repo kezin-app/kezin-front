@@ -28,10 +28,9 @@ void main() {
     const failure = UnknownFailure(source: 'test');
 
     expect(_names(const UserState()), [SplashRoute.name]);
-    expect(
-      _names(const UserState(status: StateStatus.loading())),
-      [SplashRoute.name],
-    );
+    expect(_names(const UserState(status: StateStatus.loading())), [
+      SplashRoute.name,
+    ]);
     expect(
       _names(
         const UserState(status: StateStatus.error(failure)),
@@ -42,10 +41,9 @@ void main() {
   });
 
   test('opens the shell for a guest (BRQ-01 R18, AC21)', () {
-    expect(
-      _names(const UserState(status: StateStatus.success())),
-      [MainNavigationRoute.name],
-    );
+    expect(_names(const UserState(status: StateStatus.success())), [
+      MainNavigationRoute.name,
+    ]);
   });
 
   test('stacks the auth flow over the shell on request (AC22)', () {

@@ -99,10 +99,7 @@ class KezinMapPreview extends StatelessWidget {
               if (meetLabel != null)
                 _PlaceLabel(kind: KezinMapMarkerKind.meet, label: meetLabel),
               if (visitLabel != null)
-                _PlaceLabel(
-                  kind: KezinMapMarkerKind.visit,
-                  label: visitLabel,
-                ),
+                _PlaceLabel(kind: KezinMapMarkerKind.visit, label: visitLabel),
             ],
           ),
           if (routeLabel != null && routeLabel.isNotEmpty && onRoute != null)

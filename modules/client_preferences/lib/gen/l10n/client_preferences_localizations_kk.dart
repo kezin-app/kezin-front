@@ -101,4 +101,30 @@ class ClientPreferencesLocalizationsKk extends ClientPreferencesLocalizations {
 
   @override
   String get settingsLoadingDescription => 'Бір сәт.';
+
+  @override
+  String get settingsConsentPersonalDataLabel => 'Жеке деректерді өңдеу';
+
+  @override
+  String get settingsConsentPersonalDataDescription =>
+      'Аккаунт болу үшін қажет. Қайтарып алсаңыз, аккаунт жойылады.';
+
+  @override
+  String get settingsWithdrawTitle => 'Бұл келісімді қайтарып аласыз ба?';
+
+  @override
+  String get settingsWithdrawMessage =>
+      'Онсыз Kezin аккаунтыңызды сақтай алмайды. Жалғастырсаңыз, аккаунтты жою басталады: не болатынын көресіз және жоюдан бұрын растайсыз.';
+
+  @override
+  String get settingsWithdrawContinue => 'Жалғастыру';
+
+  @override
+  String get settingsDeleteAccount => 'Аккаунтты жою';
+
+  @override
+  String get dismiss => 'Бас тарту';
+
+  @override
+  String get settingsDownloadData => 'Деректерімді жүктеу';
 }

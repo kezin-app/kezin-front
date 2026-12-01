@@ -56,12 +56,19 @@ class RegistrationBloc extends Bloc<RegistrationEvent, RegistrationState> {
           loadStatus: const StateStatus.success(),
           data: data,
           // A city chosen before a reload stays when it is still offered.
+          // A first load takes the city and the interests the user chose as
+          // a guest (BRQ-01 S2 step 3, AC11), when the catalog still has them.
           cityId: data.cities.any((city) => city.id == state.cityId)
               ? state.cityId
+              : data.cities.any((city) => city.id == data.guestChoices.cityId)
+              ? data.guestChoices.cityId
               : data.defaultCityId,
           // Interests no longer offered are dropped.
           interestIds: {
-            for (final id in state.interestIds)
+            for (final id
+                in state.interestIds.isEmpty
+                    ? data.guestChoices.interestIds
+                    : state.interestIds)
               if (data.categories.any((category) => category.id == id)) id,
           },
         ),

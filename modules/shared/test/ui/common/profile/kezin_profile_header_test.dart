@@ -348,12 +348,7 @@ void main() {
   testWidgets('RTL: avatar at the start (right) edge, Edit at the end', (
     tester,
   ) async {
-    await pumpProduct(
-      tester,
-      _own(),
-      width: 440,
-      direction: TextDirection.rtl,
-    );
+    await pumpProduct(tester, _own(), width: 440, direction: TextDirection.rtl);
     final box = tester.getRect(header);
     expect(tester.getRect(find.byType(KezinAvatar)).right, box.right - 20);
     expect(

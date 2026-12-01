@@ -209,9 +209,7 @@ void main() {
     expect(left(tester, 'Создать'), greaterThan(left(tester, 'Лента')));
   });
 
-  testWidgets('taps: destinations (also the selected one), ⊕', (
-    tester,
-  ) async {
+  testWidgets('taps: destinations (also the selected one), ⊕', (tester) async {
     final selected = <int>[];
     var creates = 0;
     await pumpHeader(
@@ -397,9 +395,7 @@ void main() {
       )
       .position;
 
-  testWidgets('vertical mouse wheel scrolls the bar sideways', (
-    tester,
-  ) async {
+  testWidgets('vertical mouse wheel scrolls the bar sideways', (tester) async {
     await pumpHeader(tester, guest(), size: const Size(720, 900));
     final position = barPosition(tester);
     expect(position.maxScrollExtent, greaterThan(0));
@@ -434,14 +430,8 @@ void main() {
       await pressKey(tester, LogicalKeyboardKey.tab);
     }
     await tester.pumpAndSettle();
-    expect(
-      Focus.of(tester.element(find.text('Войти'))).hasFocus,
-      isTrue,
-    );
-    expect(
-      tester.getTopRight(find.text('Войти')).dx,
-      lessThanOrEqualTo(720),
-    );
+    expect(Focus.of(tester.element(find.text('Войти'))).hasFocus, isTrue);
+    expect(tester.getTopRight(find.text('Войти')).dx, lessThanOrEqualTo(720));
   });
 
   testWidgets('exactly one selected language is asserted', (tester) async {

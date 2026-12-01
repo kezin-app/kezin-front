@@ -1,0 +1,183 @@
+import 'dart:async';
+
+import 'package:client_profile/gen/l10n/client_profile_localizations.dart';
+import 'package:client_profile/src/features/delete_account/presentation/blocs/delete_account/delete_account_bloc.dart';
+import 'package:client_profile/src/features/delete_account/presentation/screens/delete_account_screen.dart';
+import 'package:core/core.dart';
+import 'package:design_system/design_system.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:shared/shared.dart';
+
+import '../../../../../design_system/test/support/package_assets.dart';
+import '../support/deletion_fixtures.dart';
+
+class _MockBloc extends Mock implements DeleteAccountBloc {}
+
+void main() {
+  usePackageAssets();
+
+  late _MockBloc bloc;
+  late StreamController<DeleteAccountState> states;
+  late List<DateTime> requestedDates;
+
+  setUpAll(() {
+    registerFallbackValue(const DeleteAccountEvent.started());
+  });
+
+  setUp(() {
+    bloc = _MockBloc();
+    states = StreamController<DeleteAccountState>.broadcast();
+    requestedDates = [];
+    when(() => bloc.stream).thenAnswer((_) => states.stream);
+    when(() => bloc.add(any())).thenReturn(null);
+    when(bloc.close).thenAnswer((_) async {});
+  });
+
+  tearDown(() => states.close());
+
+  Future<void> pump(
+    WidgetTester tester,
+    DeleteAccountState state, {
+    String locale = 'en',
+  }) async {
+    when(() => bloc.state).thenReturn(state);
+    tester.view.physicalSize = const Size(600, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: Locale(locale),
+        theme: KezinTheme.light(),
+        localizationsDelegates: const [
+          ...GlobalMaterialLocalizations.delegates,
+          ClientProfileLocalizations.delegate,
+          DesignSystemLocalizations.delegate,
+          SharedLocalizations.delegate,
+        ],
+        supportedLocales: ClientProfileLocalizations.supportedLocales,
+        home: BlocProvider<DeleteAccountBloc>.value(
+          value: bloc,
+          child: DeleteAccountScreen(onRequested: requestedDates.add),
+        ),
+      ),
+    );
+    await tester.pump();
+  }
+
+  const loaded = DeleteAccountState(
+    previewStatus: StateStatus.success(),
+    preview: preview,
+  );
+
+  testWidgets('shows what will happen before anything is deleted', (
+    tester,
+  ) async {
+    await pump(tester, loaded);
+
+    expect(
+      find.text(
+        'Your 2 upcoming events will be cancelled and their participants (9) notified.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.textContaining('15 working days'), findsOneWidget);
+    expect(find.textContaining('Deleted user'), findsOneWidget);
+    expect(find.text('Delete account'), findsWidgets);
+    verifyNever(() => bloc.add(any()));
+  });
+
+  testWidgets('with nothing to cancel the lines say so', (tester) async {
+    await pump(
+      tester,
+      const DeleteAccountState(
+        previewStatus: StateStatus.success(),
+        preview: emptyPreview,
+      ),
+    );
+
+    expect(find.text('You have no upcoming events to cancel.'), findsOneWidget);
+  });
+
+  testWidgets('the Dialog asks first; nothing is sent until it is confirmed', (
+    tester,
+  ) async {
+    await pump(tester, loaded);
+
+    await tester.tap(find.widgetWithText(KezinButton, 'Delete account'));
+    await tester.pumpAndSettle();
+    expect(find.text('This cannot be undone.'), findsOneWidget);
+    verifyNever(() => bloc.add(any()));
+
+    await tester.tap(find.text('Dismiss'));
+    await tester.pumpAndSettle();
+    verifyNever(() => bloc.add(any()));
+
+    await tester.tap(find.widgetWithText(KezinButton, 'Delete account'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(KezinButton, 'Delete account').last);
+    await tester.pumpAndSettle();
+
+    expect(
+      verify(() => bloc.add(captureAny())).captured.single,
+      const DeleteAccountEvent.confirmed(),
+    );
+  });
+
+  testWidgets('a requested deletion tells the app once, with the date', (
+    tester,
+  ) async {
+    await pump(tester, loaded);
+
+    final done = loaded.copyWith(requested: requested);
+    when(() => bloc.state).thenReturn(done);
+    states.add(done);
+    await tester.pump();
+
+    expect(requestedDates, [DateTime(2026, 12, 21)]);
+  });
+
+  testWidgets('a failed request says why and the screen stays', (tester) async {
+    await pump(tester, loaded);
+
+    final failed = loaded.copyWith(
+      requestStatus: StateStatus.error(NoConnectionFailure(source: 't')),
+    );
+    when(() => bloc.state).thenReturn(failed);
+    states.add(failed);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(requestedDates, isEmpty);
+    expect(find.text('Delete your account?'), findsOneWidget);
+  });
+
+  testWidgets('offline preview offers Retry', (tester) async {
+    await pump(
+      tester,
+      DeleteAccountState(
+        previewStatus: StateStatus.error(NoConnectionFailure(source: 't')),
+      ),
+    );
+
+    await tester.tap(find.text('Try again'));
+    await tester.pump();
+
+    expect(
+      verify(() => bloc.add(captureAny())).captured.single,
+      const DeleteAccountEvent.started(),
+    );
+  });
+
+  testWidgets('ru and kk are complete', (tester) async {
+    for (final (locale, title) in [
+      ('ru', 'Удаление аккаунта'),
+      ('kk', 'Аккаунтты жою'),
+    ]) {
+      await pump(tester, loaded, locale: locale);
+      expect(find.text(title), findsWidgets);
+    }
+  });
+}

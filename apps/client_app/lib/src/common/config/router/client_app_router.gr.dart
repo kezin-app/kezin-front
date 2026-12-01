@@ -138,6 +138,53 @@ class ProfileWallRouteArgs {
 }
 
 /// generated route for
+/// [RequestWallScreen]
+class RequestWallRoute extends PageRouteInfo<RequestWallRouteArgs> {
+  RequestWallRoute({
+    required String requestId,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         RequestWallRoute.name,
+         args: RequestWallRouteArgs(requestId: requestId, key: key),
+         initialChildren: children,
+       );
+
+  static const String name = 'RequestWallRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<RequestWallRouteArgs>();
+      return RequestWallScreen(requestId: args.requestId, key: args.key);
+    },
+  );
+}
+
+class RequestWallRouteArgs {
+  const RequestWallRouteArgs({required this.requestId, this.key});
+
+  final String requestId;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'RequestWallRouteArgs{requestId: $requestId, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! RequestWallRouteArgs) return false;
+    return requestId == other.requestId && key == other.key;
+  }
+
+  @override
+  int get hashCode => requestId.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [RootNavigationScreen]
 class RootNavigationRoute extends PageRouteInfo<void> {
   const RootNavigationRoute({List<PageRouteInfo>? children})

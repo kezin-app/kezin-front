@@ -44,6 +44,7 @@ void main() {
   const intents = <PendingIntent>[
     PendingDestination.tab(ClientMainTab.notifications),
     PendingDestination.profile('user-9'),
+    PendingDestination.request('request-5'),
     PendingAction(type: 'join_event', eventId: 'event-1'),
     PendingAction(type: 'create_event'),
   ];

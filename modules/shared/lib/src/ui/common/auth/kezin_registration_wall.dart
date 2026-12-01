@@ -79,9 +79,7 @@ class KezinRegistrationWall extends StatelessWidget {
                 child: Text(
                   title,
                   textAlign: TextAlign.center,
-                  style: text.headlineSmall?.copyWith(
-                    color: scheme.onSurface,
-                  ),
+                  style: text.headlineSmall?.copyWith(color: scheme.onSurface),
                 ),
               ),
               if (description != null && description.isNotEmpty)

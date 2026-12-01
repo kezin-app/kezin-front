@@ -147,10 +147,7 @@ void main() {
     );
     await pumpProduct(
       tester,
-      const KezinEventQrCode(
-        data: _token,
-        state: KezinQrCodeState.inactive,
-      ),
+      const KezinEventQrCode(data: _token, state: KezinQrCodeState.inactive),
     );
     expect(
       tester.getSemantics(find.bySemanticsLabel('QR-код неактивен')),

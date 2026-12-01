@@ -101,4 +101,31 @@ class ClientPreferencesLocalizationsRu extends ClientPreferencesLocalizations {
 
   @override
   String get settingsLoadingDescription => 'Минуту.';
+
+  @override
+  String get settingsConsentPersonalDataLabel =>
+      'Обработка персональных данных';
+
+  @override
+  String get settingsConsentPersonalDataDescription =>
+      'Нужна, чтобы иметь аккаунт. Если отозвать, аккаунт будет удалён.';
+
+  @override
+  String get settingsWithdrawTitle => 'Отозвать это согласие?';
+
+  @override
+  String get settingsWithdrawMessage =>
+      'Без него Kezin не может хранить ваш аккаунт. Если продолжить, начнётся удаление аккаунта: вы увидите, что произойдёт, и подтвердите до удаления.';
+
+  @override
+  String get settingsWithdrawContinue => 'Продолжить';
+
+  @override
+  String get settingsDeleteAccount => 'Удалить аккаунт';
+
+  @override
+  String get dismiss => 'Отмена';
+
+  @override
+  String get settingsDownloadData => 'Скачать мои данные';
 }

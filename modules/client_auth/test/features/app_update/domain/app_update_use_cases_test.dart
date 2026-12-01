@@ -59,14 +59,11 @@ void main() {
       useCase = LoadAppUpdateUseCase(config, dismissal);
     });
 
-    void answer(AppVersionGate? gate) => when(
-      () => config.versionGate(),
-    ).thenAnswer((_) async => Right(gate));
+    void answer(AppVersionGate? gate) =>
+        when(() => config.versionGate()).thenAnswer((_) async => Right(gate));
 
-    Future<Either<Failure, AppUpdate>> at(DateTime time) => withClock(
-      Clock.fixed(time),
-      () => useCase(const NoParams()),
-    );
+    Future<Either<Failure, AppUpdate>> at(DateTime time) =>
+        withClock(Clock.fixed(time), () => useCase(const NoParams()));
 
     test('up to date shows nothing', () async {
       answer(_gate(AppUpdateKind.none));
@@ -174,9 +171,8 @@ void main() {
 
     test('a failure is not cached beyond the 1 minute back-off', () async {
       const failure = NoConnectionFailure(source: 'test');
-      when(
-        () => config.versionGate(),
-      ).thenAnswer((_) async => const Left(failure));
+      when(() => config.versionGate())
+          .thenAnswer((_) async => const Left(failure));
       expect(await at(start), const Left<Failure, AppUpdate>(failure));
 
       answer(_gate(AppUpdateKind.none));
@@ -191,9 +187,8 @@ void main() {
       'a failing endpoint is not called or tracked again within 1 minute',
       () async {
         const failure = NoConnectionFailure(source: 'test');
-        when(
-          () => config.versionGate(),
-        ).thenAnswer((_) async => const Left(failure));
+        when(() => config.versionGate())
+            .thenAnswer((_) async => const Left(failure));
 
         await at(start);
         final again = await at(start.add(const Duration(seconds: 59)));
@@ -207,9 +202,8 @@ void main() {
 
     test('a success after the back-off caches for 5 minutes', () async {
       const failure = NoConnectionFailure(source: 'test');
-      when(
-        () => config.versionGate(),
-      ).thenAnswer((_) async => const Left(failure));
+      when(() => config.versionGate())
+          .thenAnswer((_) async => const Left(failure));
       await at(start);
 
       answer(_gate(AppUpdateKind.none));
@@ -383,9 +377,8 @@ void main() {
 
     test('none, optional, mandatory and dismissal track nothing', () async {
       for (final kind in AppUpdateKind.values) {
-        when(
-          () => config.versionGate(),
-        ).thenAnswer((_) async => Right(_gate(kind)));
+        when(() => config.versionGate())
+            .thenAnswer((_) async => Right(_gate(kind)));
         await LoadAppUpdateUseCase(config, dismissal)(const NoParams());
       }
       await DismissAppUpdateUseCase(dismissal)('1.4.0');

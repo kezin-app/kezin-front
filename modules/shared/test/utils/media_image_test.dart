@@ -51,10 +51,7 @@ void main() {
       ),
     );
     expect(updated, isNot(old));
-    expect(
-      resolveMediaImage('/media/a.png', baseUrl: base, version: 1),
-      old,
-    );
+    expect(resolveMediaImage('/media/a.png', baseUrl: base, version: 1), old);
   });
 
   test('the decode size hint reaches the provider', () {

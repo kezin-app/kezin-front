@@ -24,6 +24,7 @@ extension ConsentStateMapper on UserConsentState {
 extension SettingsDataMapper on (UserSettingsResponse, UserConsentsResponse) {
   SettingsData toEntity() => SettingsData(
     feedPersonalized: $1.personalized,
+    personalData: $2.c1.toEntity(),
     location: $2.c2.toEntity(),
     marketing: $2.c5.toEntity(),
     marketingMaxPerWeek: $2.marketingMaxSendsPer7Days.value,

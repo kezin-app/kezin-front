@@ -52,9 +52,7 @@ void main() {
     });
   });
 
-  testWidgets('a few anti-aliased pixels and faint tints pass', (
-    tester,
-  ) async {
+  testWidgets('a few anti-aliased pixels and faint tints pass', (tester) async {
     await tester.runAsync(() async {
       File('${dir.path}/master.png').writeAsBytesSync(await _png());
       // 200 × 100 × 0.05 % = 10 pixels may differ.

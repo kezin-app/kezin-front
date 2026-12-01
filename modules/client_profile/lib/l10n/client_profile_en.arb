@@ -493,5 +493,357 @@
   "sessionsOfflineTitle": "No connection",
   "@sessionsOfflineTitle": {"description": "Title of the offline state of the devices list."},
   "sessionsErrorTitle": "Could not load your devices",
-  "@sessionsErrorTitle": {"description": "Title of the error state of the devices list."}
+  "@sessionsErrorTitle": {"description": "Title of the error state of the devices list."},
+  "deleteAccountTitle": "Delete account",
+  "@deleteAccountTitle": {
+    "description": "Title of the account deletion screen."
+  },
+  "deleteAccountHeadline": "Delete your account?",
+  "@deleteAccountHeadline": {
+    "description": "Headline of the account deletion screen."
+  },
+  "deleteAccountIntro": "Before you continue, here is what will happen:",
+  "@deleteAccountIntro": {
+    "description": "Introduction to the consequences list."
+  },
+  "deleteAccountEvents": "{events, plural, =0{You have no upcoming events to cancel.} one{Your {events} upcoming event will be cancelled and its participants ({participants}) notified.} other{Your {events} upcoming events will be cancelled and their participants ({participants}) notified.}}",
+  "@deleteAccountEvents": {
+    "description": "Consequence: future organized events (BRQ-02 S5 step 1).",
+    "placeholders": {
+      "events": {
+        "type": "int",
+        "example": "2"
+      },
+      "participants": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "deleteAccountJoins": "{joins, plural, =0{You have no joined events.} one{{joins} event you joined will be removed from your plans.} other{{joins} events you joined will be removed from your plans.}} {waitlist, plural, =0{} one{You will also leave {waitlist} waitlist.} other{You will also leave {waitlist} waitlists.}}",
+  "@deleteAccountJoins": {
+    "description": "Consequence: joins and waitlist entries.",
+    "placeholders": {
+      "joins": {
+        "type": "int",
+        "example": "2"
+      },
+      "waitlist": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "deleteAccountErasure": "Your personal data is erased within {days} working days at the latest. You are signed out at once and cannot sign in again.",
+  "@deleteAccountErasure": {
+    "description": "Consequence: erasure within 15 working days (R7); {days} is the number of working days.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "deleteAccountDeletedUser": "Other people will see your profile as \"Deleted user\".",
+  "@deleteAccountDeletedUser": {
+    "description": "Consequence: the profile shows as Deleted user."
+  },
+  "deleteAccountAction": "Delete account",
+  "@deleteAccountAction": {
+    "description": "Destructive button that opens the confirmation."
+  },
+  "deleteAccountDialogTitle": "Delete your account?",
+  "@deleteAccountDialogTitle": {
+    "description": "Title of the confirmation Dialog (irreversible)."
+  },
+  "deleteAccountDialogMessage": "This cannot be undone.",
+  "@deleteAccountDialogMessage": {
+    "description": "Message of the confirmation Dialog."
+  },
+  "deleteAccountConfirm": "Delete account",
+  "@deleteAccountConfirm": {
+    "description": "Confirm action of the Dialog."
+  },
+  "deleteAccountLoadingTitle": "Checking your account",
+  "@deleteAccountLoadingTitle": {
+    "description": "Title while the consequences load."
+  },
+  "deleteAccountErrorTitle": "Could not load the details",
+  "@deleteAccountErrorTitle": {
+    "description": "Title of the error state."
+  },
+  "dataExportTitle": "Download my data",
+  "@dataExportTitle": {
+    "description": "Title of the data export screen (BRQ-02 S6)."
+  },
+  "dataExportIntro": "You can get a copy of your data: profile, consents, events you organized and joined, attendance, your messages and reports you filed. It is prepared as a file, usually within a day and at the latest in 15 working days.",
+  "@dataExportIntro": {
+    "description": "Introduction of the data export screen (S6 steps 1–2)."
+  },
+  "dataExportPreparing": "Preparing. Requested {requested}; it will be ready by {due} at the latest.",
+  "@dataExportPreparing": {
+    "description": "Status Preparing; {requested} is a date and time, {due} a date.",
+    "placeholders": {
+      "requested": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "dataExportReady": "Ready. The link in the app works until {expires}.",
+  "@dataExportReady": {
+    "description": "Status Ready; {expires} is a date and time (7 days, S6 step 3).",
+    "placeholders": {
+      "expires": {
+        "type": "String"
+      }
+    }
+  },
+  "dataExportExpired": "The link has expired. You can request a new copy.",
+  "@dataExportExpired": {
+    "description": "Status Expired (A12)."
+  },
+  "dataExportNextRequest": "You can request again after {when}.",
+  "@dataExportNextRequest": {
+    "description": "Shown while a new request is not possible yet (24 h, R8).",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "dataExportRequest": "Request a copy",
+  "@dataExportRequest": {
+    "description": "Button that requests the export."
+  },
+  "dataExportRequestNew": "Request a new copy",
+  "@dataExportRequestNew": {
+    "description": "Button that requests a new export after the old one expired."
+  },
+  "dataExportRefresh": "Refresh status",
+  "@dataExportRefresh": {
+    "description": "Button that reads the status again."
+  },
+  "dataExportDownload": "Download",
+  "@dataExportDownload": {
+    "description": "Button that opens the download link."
+  },
+  "dataExportLoadingTitle": "Checking your data copy",
+  "@dataExportLoadingTitle": {
+    "description": "Title while the status loads."
+  },
+  "dataExportErrorTitle": "Could not load the status",
+  "@dataExportErrorTitle": {
+    "description": "Title of the error state."
+  },
+  "commercialTitle": "I organize commercially",
+  "@commercialTitle": {"description": "Switch that shows the Commercial label (BRQ-02 S7)."},
+  "commercialDescription": "Turn this on if you charge participants for your events outside Kezin: trainers, clubs, venues and guides. It is mandatory then. Your profile and event cards show \"Commercial\"; the label is your own declaration.",
+  "@commercialDescription": {"description": "Explains when the Commercial label is mandatory (R9); it never claims verification (R10)."},
+  "commercialSetByModerator": "A moderator set the Commercial label on your profile, so you cannot turn it off.",
+  "@commercialSetByModerator": {"description": "Shown when the label was set by a moderator; also the error COMMERCIAL_SET_BY_MODERATOR."},
+  "myRequestsTitle": "My requests",
+  "@myRequestsTitle": {
+    "description": "Title of the My requests screen and row (BRQ-02 S8)."
+  },
+  "requestsChipActive": "Active",
+  "@requestsChipActive": {
+    "description": "Chip of the requests list: requests under review."
+  },
+  "requestsChipCompleted": "Completed",
+  "@requestsChipCompleted": {
+    "description": "Chip of the requests list: every other state."
+  },
+  "requestsEmptyActiveTitle": "No active requests",
+  "@requestsEmptyActiveTitle": {
+    "description": "Empty state of the Active chip (A17)."
+  },
+  "requestsEmptyCompletedTitle": "No completed requests",
+  "@requestsEmptyCompletedTitle": {
+    "description": "Empty state of the Completed chip."
+  },
+  "requestsEmptyDescription": "Appeals, join requests, data exports and reports you file will appear here.",
+  "@requestsEmptyDescription": {
+    "description": "Description of the empty state."
+  },
+  "requestsOfflineNote": "No connection. Showing the last loaded list.",
+  "@requestsOfflineNote": {
+    "description": "Note above the last loaded list when a reload fails (A17)."
+  },
+  "requestsOfflineTitle": "No connection",
+  "@requestsOfflineTitle": {
+    "description": "Title of the offline state without a loaded list."
+  },
+  "requestsErrorTitle": "Could not load your requests",
+  "@requestsErrorTitle": {
+    "description": "Title of the error state."
+  },
+  "requestsLoadingTitle": "Loading your requests",
+  "@requestsLoadingTitle": {
+    "description": "Title while the list loads."
+  },
+  "requestRowSubtitle": "{subject} · {date}",
+  "@requestRowSubtitle": {
+    "description": "Subtitle of a request row: the subject and the date.",
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "requestTypeAppeal": "Appeal",
+  "@requestTypeAppeal": {
+    "description": "Request type."
+  },
+  "requestTypeJoinRequest": "Join request",
+  "@requestTypeJoinRequest": {
+    "description": "Request type."
+  },
+  "requestTypeExport": "Data export",
+  "@requestTypeExport": {
+    "description": "Request type."
+  },
+  "requestTypeReport": "Report",
+  "@requestTypeReport": {
+    "description": "Request type."
+  },
+  "requestTypeModerationDecision": "Moderation decision",
+  "@requestTypeModerationDecision": {
+    "description": "Request type."
+  },
+  "requestTypeOther": "Request",
+  "@requestTypeOther": {
+    "description": "Request type this version does not know (S8 step 5)."
+  },
+  "requestStatusPending": "Waiting for the organizer",
+  "@requestStatusPending": {
+    "description": "Request status."
+  },
+  "requestStatusApproved": "Approved",
+  "@requestStatusApproved": {
+    "description": "Request status."
+  },
+  "requestStatusApprovedWaitlisted": "Approved, on the waitlist",
+  "@requestStatusApprovedWaitlisted": {
+    "description": "Request status."
+  },
+  "requestStatusDeclined": "Declined",
+  "@requestStatusDeclined": {
+    "description": "Request status."
+  },
+  "requestStatusExpired": "Expired",
+  "@requestStatusExpired": {
+    "description": "Request status."
+  },
+  "requestStatusCancelled": "Cancelled",
+  "@requestStatusCancelled": {
+    "description": "Request status."
+  },
+  "requestStatusUnderReview": "Under review",
+  "@requestStatusUnderReview": {
+    "description": "Request status."
+  },
+  "requestStatusUpheld": "Upheld",
+  "@requestStatusUpheld": {
+    "description": "Request status."
+  },
+  "requestStatusRejected": "Rejected",
+  "@requestStatusRejected": {
+    "description": "Request status."
+  },
+  "requestStatusResolved": "Resolved",
+  "@requestStatusResolved": {
+    "description": "Request status."
+  },
+  "requestStatusReceived": "Received",
+  "@requestStatusReceived": {
+    "description": "Request status."
+  },
+  "requestStatusInReview": "In review",
+  "@requestStatusInReview": {
+    "description": "Request status."
+  },
+  "requestStatusAnswered": "Answered",
+  "@requestStatusAnswered": {
+    "description": "Request status."
+  },
+  "requestStatusClosed": "Closed",
+  "@requestStatusClosed": {
+    "description": "Request status."
+  },
+  "requestStatusPreparing": "Preparing",
+  "@requestStatusPreparing": {
+    "description": "Request status."
+  },
+  "requestStatusReady": "Ready",
+  "@requestStatusReady": {
+    "description": "Request status."
+  },
+  "requestStatusApplied": "Applied",
+  "@requestStatusApplied": {
+    "description": "Request status."
+  },
+  "requestStatusAppealed": "Appealed",
+  "@requestStatusAppealed": {
+    "description": "Request status."
+  },
+  "requestStatusLifted": "Lifted",
+  "@requestStatusLifted": {
+    "description": "Request status."
+  },
+  "requestStatusOther": "Updated",
+  "@requestStatusOther": {
+    "description": "Request status this version does not know."
+  },
+  "requestDetailTitle": "Request",
+  "@requestDetailTitle": {
+    "description": "Title of the request screen."
+  },
+  "requestDetailTimeline": "Status",
+  "@requestDetailTimeline": {
+    "description": "Heading of the status timeline."
+  },
+  "requestDetailReason": "Reason",
+  "@requestDetailReason": {
+    "description": "Heading of the reason of a decision or rejection."
+  },
+  "requestDetailReplyActionTaken": "Action was taken.",
+  "@requestDetailReplyActionTaken": {
+    "description": "The only outcome a reporter sees about another user's sanction (BRQ-11 A8)."
+  },
+  "requestDetailReplyNoViolation": "No violation was found.",
+  "@requestDetailReplyNoViolation": {
+    "description": "Outcome of a report."
+  },
+  "requestDetailDeadline": "Reply by {date}",
+  "@requestDetailDeadline": {
+    "description": "Deadline of a request; {date} is a date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "requestDetailActionUntil": "Available until {date}",
+  "@requestDetailActionUntil": {
+    "description": "Hint under an action; {date} is a date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "requestDetailNotFound": "This request no longer exists.",
+  "@requestDetailNotFound": {
+    "description": "Shown when a request is gone and the list opens."
+  },
+  "requestDetailActionFailed": "The action did not work. Try again.",
+  "@requestDetailActionFailed": {
+    "description": "Shown when a request action fails."
+  }
 }

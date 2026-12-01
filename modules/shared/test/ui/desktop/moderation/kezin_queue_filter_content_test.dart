@@ -43,11 +43,7 @@ void main() {
     testWidgets('shows the groups with one selected option each', (
       tester,
     ) async {
-      await pumpProduct(
-        tester,
-        content(log: []),
-        locale: const Locale('en'),
-      );
+      await pumpProduct(tester, content(log: []), locale: const Locale('en'));
       expect(find.text('Severity'), findsOneWidget);
       expect(find.text('Status'), findsOneWidget);
       expect(find.byType(KezinChoiceChip), findsNWidgets(4));
