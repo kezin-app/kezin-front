@@ -42,6 +42,9 @@ class KezinAttendanceTableLabels {
 /// every participant, each with the record's methods, who created it and
 /// when, and the earlier corrections (BRQ-13 S7 step 1, A20, A22, R13).
 ///
+/// The actions column, when there is one, sits right after the record so the
+/// controls stay in view when the table scrolls sideways.
+///
 /// The Organizer's row ([KezinAttendanceRow.lockedLabel]) is read-only, says
 /// so under its status and has no control. The table is one semantics
 /// container named by [KezinAttendanceTableLabels.tableLabel]; the
@@ -93,6 +96,13 @@ class KezinAttendanceTable extends StatelessWidget {
               _Record(row: row),
             ),
           ),
+          if (actionsColumn != null)
+            KezinTableColumn(
+              label: actionsColumn,
+              width: 320,
+              cellBuilder: (context, row) =>
+                  KezinTableCell.actions(row.actions),
+            ),
           KezinTableColumn(
             label: labels.methodsColumn,
             width: 160,
@@ -122,13 +132,6 @@ class KezinAttendanceTable extends StatelessWidget {
               ),
             ),
           ),
-          if (actionsColumn != null)
-            KezinTableColumn(
-              label: actionsColumn,
-              width: 320,
-              cellBuilder: (context, row) =>
-                  KezinTableCell.actions(row.actions),
-            ),
         ],
       ),
     );
