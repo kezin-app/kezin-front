@@ -412,4 +412,126 @@ class AdminEventsLocalizationsRu extends AdminEventsLocalizations {
 
   @override
   String get eventOpenCase => 'Открыть обращение';
+
+  @override
+  String get eventTabsLabel => 'Разделы события';
+
+  @override
+  String get eventTabDetails => 'Сведения';
+
+  @override
+  String get eventTabAttendance => 'Посещаемость';
+
+  @override
+  String get attendanceLoading => 'Загрузка посещаемости';
+
+  @override
+  String get attendanceErrorTitle => 'Посещаемость не загрузилась';
+
+  @override
+  String get attendanceUnavailableTitle => 'Посещаемость недоступна';
+
+  @override
+  String get attendanceUnavailableDescription =>
+      'У отменённой или неопубликованной встречи нет посещаемости.';
+
+  @override
+  String attendanceInsideWindowTitle(String time) {
+    return 'Только чтение до $time';
+  }
+
+  @override
+  String get attendanceInsideWindowMessage =>
+      'Организатор исправляет отметки в приложении, пока не пройдёт 24 часа после окончания встречи. После этого их может исправить персонал.';
+
+  @override
+  String get attendanceRoleReadOnlyTitle =>
+      'Ваша роль только читает посещаемость';
+
+  @override
+  String get attendanceRoleReadOnlyMessage =>
+      'Отметки исправляют модераторы и администраторы.';
+
+  @override
+  String get attendanceFactWindow => 'Окно организатора закрывается';
+
+  @override
+  String get attendanceFactRecords => 'Отметок участников';
+
+  @override
+  String get attendanceFactConfirmations => 'Подтверждений';
+
+  @override
+  String get attendanceTableLabel => 'Посещаемость встречи';
+
+  @override
+  String get attendanceColumnPerson => 'Человек';
+
+  @override
+  String get attendanceColumnRecord => 'Отметка';
+
+  @override
+  String get attendanceColumnMethods => 'Способы';
+
+  @override
+  String get attendanceColumnCreatedBy => 'Кто отметил';
+
+  @override
+  String get attendanceColumnCreatedAt => 'Когда';
+
+  @override
+  String get attendanceColumnCorrections => 'Исправления';
+
+  @override
+  String get attendanceNoCorrections => 'Исправлений нет';
+
+  @override
+  String get attendanceEmptyTitle => 'Участников нет';
+
+  @override
+  String get attendanceEmptyDescription =>
+      'Никто не присоединился к этой встрече.';
+
+  @override
+  String get attendanceRecorded => 'Отмечено';
+
+  @override
+  String get attendanceNoRecord => 'Нет отметки';
+
+  @override
+  String get attendanceMethodQr => 'QR-код';
+
+  @override
+  String get attendanceMethodCheckoff => 'Отметка организатора';
+
+  @override
+  String get attendanceMethodModerator => 'Модератор';
+
+  @override
+  String get attendanceMethodAuthor => 'Автор';
+
+  @override
+  String get attendanceActorParticipant => 'Участник';
+
+  @override
+  String attendanceActor(String name, String role) {
+    return '$name ($role)';
+  }
+
+  @override
+  String attendanceOrganizerRow(String name) {
+    return '$name (организатор)';
+  }
+
+  @override
+  String get attendanceAuthorLocked => 'Автоматическая отметка, только чтение';
+
+  @override
+  String get attendanceCorrectionAdded => 'Добавлена';
+
+  @override
+  String get attendanceCorrectionRemoved => 'Удалена';
+
+  @override
+  String get attendanceCorrectionFromCase => 'По спорному обращению';
 }
