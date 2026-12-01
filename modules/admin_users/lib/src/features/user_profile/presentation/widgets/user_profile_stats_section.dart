@@ -22,19 +22,19 @@ class UserProfileStatsSection extends StatelessWidget {
         facts: [
           KezinCaseFact(
             label: l10n.profileStatCreated,
-            value: '${stats.eventsCreated}',
+            value: context.formatCount(stats.eventsCreated),
           ),
           KezinCaseFact(
             label: l10n.profileStatHeld,
-            value: '${stats.eventsHeld}',
+            value: context.formatCount(stats.eventsHeld),
           ),
           KezinCaseFact(
             label: l10n.profileStatAttended,
-            value: '${stats.eventsAttended}',
+            value: context.formatCount(stats.eventsAttended),
           ),
           KezinCaseFact(
             label: l10n.profileStatCancellations,
-            value: '${stats.cancellations90d}',
+            value: context.formatCount(stats.cancellations90d),
           ),
           KezinCaseFact(
             label: l10n.profileStatAttendance,

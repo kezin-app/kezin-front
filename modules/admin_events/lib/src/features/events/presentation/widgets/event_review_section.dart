@@ -66,7 +66,7 @@ class EventReviewSection extends StatelessWidget {
               ),
               KezinCaseFact(
                 label: l10n.eventReviewRound,
-                value: '${event.reviewRound}',
+                value: formatter.count(event.reviewRound),
               ),
             ],
           ),

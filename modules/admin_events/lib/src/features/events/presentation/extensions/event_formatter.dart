@@ -8,6 +8,10 @@ class EventFormatter {
 
   final AdminEventsLocalizations l10n;
 
+  /// A whole number grouped as the interface language writes it.
+  String count(int value) =>
+      NumberFormat.decimalPattern(l10n.localeName).format(value);
+
   String date(DateTime value) =>
       DateFormat.yMMMd(l10n.localeName).format(value.toLocal());
 

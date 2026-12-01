@@ -32,15 +32,15 @@ class InvitationFileHistorySection extends StatelessWidget {
             facts: [
               KezinCaseFact(
                 label: l10n.inviteFileFactSentTotal,
-                value: '${history.sentTotal}',
+                value: context.formatCount(history.sentTotal),
               ),
               KezinCaseFact(
                 label: l10n.inviteFileFactSentMonth,
-                value: '${history.sentLast30Days}',
+                value: context.formatCount(history.sentLast30Days),
               ),
               KezinCaseFact(
                 label: l10n.inviteFileFactReportedMonth,
-                value: '${history.reportedLast30Days}',
+                value: context.formatCount(history.reportedLast30Days),
               ),
             ],
           ),

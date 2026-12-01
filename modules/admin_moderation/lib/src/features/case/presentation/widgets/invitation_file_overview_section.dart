@@ -48,7 +48,7 @@ class InvitationFileOverviewSection extends StatelessWidget {
               ),
               KezinCaseFact(
                 label: l10n.inviteFileFactReports,
-                value: '${file.reports.length}',
+                value: context.formatCount(file.reports.length),
               ),
               KezinCaseFact(
                 label: l10n.inviteFileFactNearestDue,
