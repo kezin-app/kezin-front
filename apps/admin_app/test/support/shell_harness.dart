@@ -6,9 +6,9 @@ import 'package:admin_app/src/common/config/localization/app_localization_config
 import 'package:admin_app/src/common/config/router/admin_app_router.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:admin_compliance/admin_compliance.dart';
-import 'package:admin_places/admin_places.dart';
 import 'package:admin_events/admin_events.dart';
 import 'package:admin_moderation/admin_moderation.dart';
+import 'package:admin_places/admin_places.dart';
 import 'package:admin_users/admin_users.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
