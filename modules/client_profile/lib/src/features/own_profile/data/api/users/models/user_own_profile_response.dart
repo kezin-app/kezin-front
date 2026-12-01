@@ -30,7 +30,7 @@ class UserOwnProfileResponse {
     required this.city,
     required this.monthsOnPlatform,
 
-    /// Slice of the contract schema; `set_by` is owner-only and not read here (Story 102.9).
+    /// Slice of the contract schema; `set_by` tells whether a moderator set the badge, which the owner cannot turn off (Story 102.9).
     required this.commercial,
     required this.stats,
 
@@ -71,7 +71,7 @@ class UserOwnProfileResponse {
   )
   final int monthsOnPlatform;
 
-  /// Slice of the contract schema; `set_by` is owner-only and not read here (Story 102.9).
+  /// Slice of the contract schema; `set_by` tells whether a moderator set the badge, which the owner cannot turn off (Story 102.9).
   @JsonKey(required: true, disallowNullValue: true)
   final UserCommercialState commercial;
 

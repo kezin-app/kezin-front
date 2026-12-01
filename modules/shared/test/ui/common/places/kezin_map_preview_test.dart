@@ -118,9 +118,7 @@ void main() {
     expect(find.text(_visit), findsNothing);
   });
 
-  testWidgets('no map: «Карта недоступна», attribution stays', (
-    tester,
-  ) async {
+  testWidgets('no map: «Карта недоступна», attribution stays', (tester) async {
     await pumpProduct(tester, _preview(map: false));
     expect(find.text('Карта недоступна'), findsOneWidget);
     expect(find.text('© OpenStreetMap contributors'), findsOneWidget);
@@ -142,9 +140,7 @@ void main() {
     expect(find.text('Схема маршрута'), findsNothing);
   });
 
-  testWidgets('unbounded width 560; 320 × 2 does not overflow', (
-    tester,
-  ) async {
+  testWidgets('unbounded width 560; 320 × 2 does not overflow', (tester) async {
     await pumpProduct(tester, _preview(), width: null);
     expect(tester.getSize(find.byType(KezinMapPreview)).width, 560);
     await pumpProduct(
@@ -160,10 +156,7 @@ void main() {
     final handle = tester.ensureSemantics();
     await pumpProduct(
       tester,
-      const KezinMapMarker(
-        kind: KezinMapMarkerKind.meet,
-        semanticLabel: _meet,
-      ),
+      const KezinMapMarker(kind: KezinMapMarkerKind.meet, semanticLabel: _meet),
     );
     expect(find.bySemanticsLabel(_meet), findsOneWidget);
     handle.dispose();

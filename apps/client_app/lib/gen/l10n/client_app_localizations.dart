@@ -541,6 +541,24 @@ abstract class ClientAppLocalizations {
   /// In en, this message translates to:
   /// **'Meetup chats and reminders'**
   String get otherProfileWallBenefitChats;
+
+  /// Title of the registration wall a guest meets when a link opens a request (BRQ-02 S8, A18).
+  ///
+  /// In en, this message translates to:
+  /// **'Register to open your request'**
+  String get requestWallTitle;
+
+  /// Description of the registration wall for a request.
+  ///
+  /// In en, this message translates to:
+  /// **'Your requests are visible only to you after you sign in. Registration takes a couple of minutes.'**
+  String get requestWallDescription;
+
+  /// Button of a ready data export in My requests (BRQ-02 S8 step 4).
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get requestActionDownload;
 }
 
 class _ClientAppLocalizationsDelegate

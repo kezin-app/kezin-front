@@ -1,0 +1,458 @@
+import 'dart:async';
+
+import 'package:client_profile/gen/l10n/client_profile_localizations.dart';
+import 'package:client_profile/src/features/my_requests/domain/entities/request_detail.dart';
+import 'package:client_profile/src/features/my_requests/domain/entities/request_group_filter.dart';
+import 'package:client_profile/src/features/my_requests/presentation/blocs/my_requests/my_requests_bloc.dart';
+import 'package:client_profile/src/features/my_requests/presentation/blocs/request_detail/request_detail_bloc.dart';
+import 'package:client_profile/src/features/my_requests/presentation/blocs/requests_summary/requests_summary_bloc.dart';
+import 'package:client_profile/src/features/my_requests/presentation/screens/my_requests_screen.dart';
+import 'package:client_profile/src/features/my_requests/presentation/screens/request_detail_screen.dart';
+import 'package:client_profile/src/features/my_requests/presentation/widgets/my_requests_row.dart';
+import 'package:core/core.dart';
+import 'package:design_system/design_system.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:shared/shared.dart';
+
+import '../../../../../design_system/test/support/package_assets.dart';
+import '../support/request_fixtures.dart';
+
+class _MockListBloc extends Mock implements MyRequestsBloc {}
+
+class _MockDetailBloc extends Mock implements RequestDetailBloc {}
+
+class _MockSummaryBloc extends Mock implements RequestsSummaryBloc {}
+
+Widget _app({
+  required Widget child,
+  String locale = 'en',
+  List<RepositoryProvider<dynamic>> providers = const [],
+}) => MaterialApp(
+  locale: Locale(locale),
+  theme: KezinTheme.light(),
+  localizationsDelegates: const [
+    ...GlobalMaterialLocalizations.delegates,
+    ClientProfileLocalizations.delegate,
+    DesignSystemLocalizations.delegate,
+    SharedLocalizations.delegate,
+  ],
+  supportedLocales: ClientProfileLocalizations.supportedLocales,
+  home: providers.isEmpty
+      ? child
+      : MultiRepositoryProvider(providers: providers, child: child),
+);
+
+void main() {
+  usePackageAssets();
+
+  setUpAll(() {
+    registerFallbackValue(const MyRequestsEvent.started());
+    registerFallbackValue(const RequestDetailEvent.started());
+  });
+
+  group('MyRequestsScreen', () {
+    late _MockListBloc bloc;
+    late List<RequestRouteContract> opened;
+
+    setUp(() {
+      bloc = _MockListBloc();
+      opened = [];
+      when(() => bloc.stream).thenAnswer((_) => const Stream.empty());
+      when(() => bloc.add(any())).thenReturn(null);
+      when(bloc.close).thenAnswer((_) async {});
+    });
+
+    Future<void> pump(
+      WidgetTester tester,
+      MyRequestsState state, {
+      String locale = 'en',
+    }) async {
+      when(() => bloc.state).thenReturn(state);
+      tester.view.physicalSize = const Size(600, 1600);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        _app(
+          locale: locale,
+          providers: [
+            RepositoryProvider<ClientRouteRegistry>.value(
+              value: ClientRouteRegistry()
+                ..register<RequestRouteContract>(opened.add),
+            ),
+          ],
+          child: BlocProvider<MyRequestsBloc>.value(
+            value: bloc,
+            child: const MyRequestsScreen(),
+          ),
+        ),
+      );
+      await tester.pump();
+    }
+
+    testWidgets('lists the requests with type, subject, date and status', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        MyRequestsState(
+          status: const StateStatus.success(),
+          lists: {
+            RequestGroupFilter.active: [
+              item('a'),
+              item(
+                'b',
+                type: 'export',
+                statusDetail: 'preparing',
+                subject: 'Account',
+              ),
+            ],
+          },
+        ),
+      );
+
+      expect(find.text('Join request'), findsOneWidget);
+      expect(find.text('Data export'), findsOneWidget);
+      expect(find.textContaining('Hike to Kok Zhailau'), findsOneWidget);
+      expect(find.text('Waiting for the organizer'), findsOneWidget);
+      expect(find.text('Preparing'), findsOneWidget);
+    });
+
+    testWidgets('a type or state the client does not know reads generically', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        MyRequestsState(
+          status: const StateStatus.success(),
+          lists: {
+            RequestGroupFilter.active: [
+              item('x', type: 'deletion_progress', statusDetail: 'in_progress'),
+            ],
+          },
+        ),
+      );
+
+      expect(find.text('Request'), findsOneWidget);
+      expect(find.text('Updated'), findsOneWidget);
+    });
+
+    testWidgets('the chips switch the list', (tester) async {
+      await pump(
+        tester,
+        MyRequestsState(
+          status: const StateStatus.success(),
+          lists: {
+            RequestGroupFilter.active: [item('a')],
+          },
+        ),
+      );
+
+      await tester.tap(find.text('Completed'));
+      await tester.pump();
+
+      expect(
+        verify(() => bloc.add(captureAny())).captured.single,
+        const MyRequestsEvent.groupChanged(RequestGroupFilter.completed),
+      );
+    });
+
+    testWidgets('a tap opens that request through its contract', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        MyRequestsState(
+          status: const StateStatus.success(),
+          lists: {
+            RequestGroupFilter.active: [item('req-7')],
+          },
+        ),
+      );
+
+      await tester.tap(find.text('Join request'));
+      await tester.pump();
+
+      expect(opened, [const RequestRouteContract('req-7')]);
+    });
+
+    testWidgets('no requests: the empty state explains what appears (A17)', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        const MyRequestsState(
+          status: StateStatus.success(),
+          lists: {RequestGroupFilter.active: []},
+        ),
+      );
+
+      expect(find.text('No active requests'), findsOneWidget);
+      expect(find.textContaining('data exports'), findsOneWidget);
+    });
+
+    testWidgets('a failed reload keeps the list and notes the connection', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        MyRequestsState(
+          status: StateStatus.error(NoConnectionFailure(source: 't')),
+          lists: {
+            RequestGroupFilter.active: [item('a')],
+          },
+        ),
+      );
+
+      expect(find.text('Join request'), findsOneWidget);
+      expect(
+        find.text('No connection. Showing the last loaded list.'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('a first load that fails offers Retry', (tester) async {
+      await pump(
+        tester,
+        MyRequestsState(
+          status: StateStatus.error(NoConnectionFailure(source: 't')),
+        ),
+      );
+
+      expect(find.text('No connection'), findsOneWidget);
+      await tester.tap(find.text('Try again'));
+      await tester.pump();
+
+      expect(
+        verify(() => bloc.add(captureAny())).captured.single,
+        const MyRequestsEvent.started(),
+      );
+    });
+
+    testWidgets('ru and kk are complete', (tester) async {
+      for (final (locale, title) in [
+        ('ru', 'Мои запросы'),
+        ('kk', 'Менің сұраныстарым'),
+      ]) {
+        await pump(
+          tester,
+          const MyRequestsState(
+            status: StateStatus.success(),
+            lists: {RequestGroupFilter.active: []},
+          ),
+          locale: locale,
+        );
+        expect(find.text(title), findsOneWidget);
+      }
+    });
+  });
+
+  group('MyRequestsRow', () {
+    testWidgets('shows the number of active requests, none for zero', (
+      tester,
+    ) async {
+      final bloc = _MockSummaryBloc();
+      when(() => bloc.stream).thenAnswer((_) => const Stream.empty());
+      when(bloc.close).thenAnswer((_) async {});
+      var taps = 0;
+      Future<void> pump(RequestsSummaryState state) async {
+        when(() => bloc.state).thenReturn(state);
+        // A fresh tree: the mocked bloc does not emit.
+        await tester.pumpWidget(const SizedBox());
+        await tester.pumpWidget(
+          _app(
+            child: Scaffold(
+              body: BlocProvider<RequestsSummaryBloc>.value(
+                value: bloc,
+                child: MyRequestsRow(onTap: () => taps++),
+              ),
+            ),
+          ),
+        );
+        await tester.pump();
+      }
+
+      await pump(const RequestsSummaryState(activeCount: 3));
+      expect(find.text('My requests'), findsOneWidget);
+      expect(find.text('3'), findsOneWidget);
+      await tester.tap(find.text('My requests'));
+      expect(taps, 1);
+
+      await pump(const RequestsSummaryState(activeCount: 0));
+      expect(find.text('0'), findsNothing);
+      await pump(const RequestsSummaryState());
+      expect(find.text('3'), findsNothing);
+    });
+  });
+
+  group('RequestDetailScreen', () {
+    late _MockDetailBloc bloc;
+
+    setUp(() {
+      bloc = _MockDetailBloc();
+      when(() => bloc.stream).thenAnswer((_) => const Stream.empty());
+      when(() => bloc.add(any())).thenReturn(null);
+      when(bloc.close).thenAnswer((_) async {});
+    });
+
+    Future<void> pump(
+      WidgetTester tester,
+      RequestDetailState state, {
+      RequestActionRegistry? registry,
+    }) async {
+      when(() => bloc.state).thenReturn(state);
+      tester.view.physicalSize = const Size(600, 1800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        _app(
+          providers: [
+            RepositoryProvider<RequestActionRegistry>.value(
+              value: registry ?? RequestActionRegistry(),
+            ),
+            RepositoryProvider<ClientRouteRegistry>.value(
+              value: ClientRouteRegistry(),
+            ),
+          ],
+          child: BlocProvider<RequestDetailBloc>.value(
+            value: bloc,
+            child: const RequestDetailScreen(requestId: 'r-1'),
+          ),
+        ),
+      );
+      await tester.pump();
+    }
+
+    RequestDetailState loaded(RequestDetail detail) => RequestDetailState(
+      status: const StateStatus.success(),
+      detail: detail,
+    );
+
+    testWidgets('shows the timeline with dates, notes and the reason', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        loaded(detail(reason: 'It broke the rule.')),
+      );
+
+      expect(find.text('Data export'), findsOneWidget);
+      expect(find.text('Status'), findsOneWidget);
+      expect(find.text('Preparing'), findsOneWidget);
+      expect(find.text('The file is ready'), findsOneWidget);
+      expect(find.text('Reason'), findsOneWidget);
+      expect(find.text('It broke the rule.'), findsOneWidget);
+    });
+
+    testWidgets('a reporter sees only the outcome about another sanction', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        loaded(detail(type: 'report', replyOutcome: 'no_violation_found')),
+      );
+
+      expect(find.text('No violation was found.'), findsOneWidget);
+    });
+
+    testWidgets('an action with no handler is not shown', (tester) async {
+      await pump(
+        tester,
+        loaded(
+          detail(
+            actions: [const RequestActionOffer(kind: 'appeal')],
+          ),
+        ),
+      );
+
+      expect(find.byType(KezinButton), findsNothing);
+    });
+
+    testWidgets('a registered Download runs its handler and reloads when '
+        'it says the request changed', (tester) async {
+      final ran = <RequestActionRefs>[];
+      final registry = RequestActionRegistry()
+        ..register(
+          RequestActionKind.downloadExport,
+          RequestActionHandler(
+            label: (_) => 'Download',
+            run: (context, refs) async {
+              ran.add(refs);
+              return true;
+            },
+          ),
+        );
+      await pump(
+        tester,
+        loaded(
+          detail(
+            actions: [
+              RequestActionOffer(
+                kind: 'download_export',
+                availableUntil: DateTime.utc(2026, 11, 28),
+              ),
+            ],
+          ),
+        ),
+        registry: registry,
+      );
+
+      expect(find.textContaining('Available until'), findsOneWidget);
+      await tester.tap(find.widgetWithText(KezinButton, 'Download'));
+      await tester.pump();
+      await tester.pump();
+
+      expect(ran.single.exportId, 'e-1');
+      expect(
+        verify(() => bloc.add(captureAny())).captured.single,
+        const RequestDetailEvent.started(),
+      );
+    });
+
+    testWidgets('a handler that throws shows the reason, no reload', (
+      tester,
+    ) async {
+      final registry = RequestActionRegistry()
+        ..register(
+          RequestActionKind.downloadExport,
+          RequestActionHandler(
+            label: (_) => 'Download',
+            run: (context, refs) async => throw Exception('no'),
+          ),
+        );
+      await pump(
+        tester,
+        loaded(
+          detail(actions: [const RequestActionOffer(kind: 'download_export')]),
+        ),
+        registry: registry,
+      );
+
+      await tester.tap(find.widgetWithText(KezinButton, 'Download'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+
+      expect(find.text('The action did not work. Try again.'), findsOneWidget);
+      verifyNever(() => bloc.add(any()));
+    });
+
+    testWidgets('offline shows the state with Retry', (tester) async {
+      await pump(
+        tester,
+        RequestDetailState(
+          status: StateStatus.error(NoConnectionFailure(source: 't')),
+        ),
+      );
+
+      await tester.tap(find.text('Try again'));
+      await tester.pump();
+
+      expect(
+        verify(() => bloc.add(captureAny())).captured.single,
+        const RequestDetailEvent.started(),
+      );
+    });
+  });
+}

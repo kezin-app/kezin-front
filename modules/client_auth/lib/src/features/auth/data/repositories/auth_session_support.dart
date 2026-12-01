@@ -58,9 +58,8 @@ class AuthSessionSupport {
     IdentityProvider? provider,
   }) async {
     if (error is Exception) {
-      return (await error.toFailure(
-        source: source,
-      )).toAuthFailure(provider: provider);
+      return (await error.toFailure(source: source))
+          .toAuthFailure(provider: provider);
     }
     // A response that does not match the contract (generated decoders
     // throw errors, not exceptions).

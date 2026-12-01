@@ -21,18 +21,16 @@ class _MockResolve extends Mock implements ResolvePendingIntentUseCase {}
 
 class _MockClear extends Mock implements ClearPendingIntentUseCase {}
 
-User _user({
-  UserStatus status = UserStatus.active,
-  bool uploaded = true,
-}) => User(
-  id: 'user-1',
-  email: 'user@example.com',
-  role: UserRole.user,
-  status: status,
-  isVerified: true,
-  createdAt: DateTime.utc(2026),
-  isUserDataUploaded: uploaded,
-);
+User _user({UserStatus status = UserStatus.active, bool uploaded = true}) =>
+    User(
+      id: 'user-1',
+      email: 'user@example.com',
+      role: UserRole.user,
+      status: status,
+      isVerified: true,
+      createdAt: DateTime.utc(2026),
+      isUserDataUploaded: uploaded,
+    );
 
 UserState _stateOf(User? user) =>
     UserState(user: user, status: const StateStatus.success());
@@ -87,9 +85,8 @@ void main() {
     );
   });
 
-  void resolveTo(PendingResolution resolution) => when(
-    () => resolve(any()),
-  ).thenAnswer((_) async => Right(resolution));
+  void resolveTo(PendingResolution resolution) =>
+      when(() => resolve(any())).thenAnswer((_) async => Right(resolution));
 
   Future<void> pumpHost(WidgetTester tester) => tester.pumpWidget(
     MaterialApp(
@@ -126,6 +123,29 @@ void main() {
       await coordinator.onAuthenticated();
 
       expect(opened, [const ProfileRouteContract('user-9')]);
+      expect(tabs.requested.value, isNull);
+    });
+
+    test('a request opens through its contract (A18)', () async {
+      final opened = <RequestRouteContract>[];
+      routes.register<RequestRouteContract>(opened.add);
+      resolveTo(
+        const OpenPendingDestination(PendingDestination.request('request-5')),
+      );
+
+      await coordinator.onAuthenticated();
+
+      expect(opened, [const RequestRouteContract('request-5')]);
+      expect(tabs.requested.value, isNull);
+    });
+
+    test('a request without an opener leaves the Feed alone', () async {
+      resolveTo(
+        const OpenPendingDestination(PendingDestination.request('request-5')),
+      );
+
+      await coordinator.onAuthenticated();
+
       expect(tabs.requested.value, isNull);
     });
 

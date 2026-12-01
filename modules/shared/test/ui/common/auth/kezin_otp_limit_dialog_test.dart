@@ -54,11 +54,7 @@ void main() {
     final glyph = tester.widget<KezinIcon>(find.byType(KezinIcon));
     expect(
       (glyph.icon, glyph.size, glyph.color),
-      (
-        KezinIcons.error,
-        KezinSize.overlayStatusIcon,
-        scheme.error,
-      ),
+      (KezinIcons.error, KezinSize.overlayStatusIcon, scheme.error),
     );
     expect(
       tester.getSemantics(find.text('Слишком много попыток')),

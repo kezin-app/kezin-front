@@ -17,9 +17,7 @@ abstract interface class PhoneVerificationRemoteDataSource {
 @Singleton(as: PhoneVerificationRemoteDataSource)
 class PhoneVerificationRemoteDataSourceImpl
     implements PhoneVerificationRemoteDataSource {
-  PhoneVerificationRemoteDataSourceImpl(
-    @Named('protectedAuthApi') this._api,
-  );
+  PhoneVerificationRemoteDataSourceImpl(@Named('protectedAuthApi') this._api);
 
   final KezinAuthApi _api;
 

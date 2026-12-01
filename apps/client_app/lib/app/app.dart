@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:auto_route/auto_route.dart' show DeepLink;
 import 'package:client_app/app/theme/app_theme_scope.dart';
 import 'package:client_app/src/common/client_app_localization_x.dart';
 import 'package:client_app/src/common/config/localization/app_localization_config.dart';
@@ -7,10 +8,14 @@ import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
 import 'package:client_app/src/common/presentation/navigation/account_state_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/build_client_route_registry.dart';
+import 'package:client_app/src/common/presentation/navigation/build_link_router.dart';
+import 'package:client_app/src/common/presentation/navigation/incoming_links.dart';
+import 'package:client_app/src/common/presentation/navigation/onboarding_launcher.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_intent_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_intent_wiring.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
+import 'package:client_app/src/common/presentation/navigation/request_actions.dart';
 import 'package:client_app/src/common/presentation/navigation/session_end_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/settled_user.dart';
 import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
@@ -19,6 +24,7 @@ import 'package:client_app/src/common/presentation/widgets/maintenance_overlay.d
 import 'package:client_app/src/common/presentation/widgets/maintenance_scope.dart';
 import 'package:client_app/src/common/presentation/widgets/mandatory_update_overlay.dart';
 import 'package:client_auth/client_auth.dart';
+import 'package:client_feed/client_feed.dart';
 import 'package:client_preferences/client_preferences.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart';
@@ -51,6 +57,12 @@ class _AppState extends State<App> {
   /// (Story 101.7, D5).
   final PendingActionRegistry _pendingActions = PendingActionRegistry();
 
+  /// The actions a request offers; Epics 104 and 111 register theirs
+  /// (Story 102.10).
+  late final RequestActionRegistry _requestActions = buildRequestActionRegistry(
+    downloadExport: sl<OpenDataExportUseCase>().call,
+  );
+
   late final ClientRouteRegistry _routeRegistry = buildClientRouteRegistry(
     _signInRequest,
     _registrationRequest,
@@ -60,6 +72,11 @@ class _AppState extends State<App> {
     isSignedIn: () => _userBloc.state.user != null,
     openPublicProfile: _openPublicProfile,
     openProfileWall: _openProfileWall,
+    openAccountDeletion: _openAccountDeletion,
+    openDataExport: _openDataExport,
+    openRequest: _openRequest,
+    openRequestWall: _openRequestWall,
+    openMyRequests: _openMyRequests,
     savePendingIntent: (intent) async {
       final result = await sl<SavePendingIntentUseCase>()(intent);
       result.fold(
@@ -69,6 +86,15 @@ class _AppState extends State<App> {
     },
     onSaveError: (error, stackTrace) =>
         sl<Talker>().error('Pending intent save failed', error, stackTrace),
+  );
+
+  /// Kezin links opened by the platform (Story 103.8); held until the user
+  /// is settled.
+  late final IncomingLinks _incomingLinks = IncomingLinks(
+    router: buildLinkRouter(),
+    open: _routeRegistry.open,
+    onError: (error, stackTrace) =>
+        sl<Talker>().error('Link not opened', error, stackTrace),
   );
   late final PhoneVerificationGate _phoneVerificationGate =
       ClientPhoneVerificationGate(
@@ -134,6 +160,47 @@ class _AppState extends State<App> {
     unawaited(_appRouter.push(PublicProfileRoute(userId: userId)));
   }
 
+  /// A signed-in user sees the request; the wall a guest met before signing
+  /// in is dropped first, so Back leaves the request (Story 102.10, A18).
+  void _openRequest(String requestId) {
+    _appRouter.removeWhere((route) => route.name == RequestWallRoute.name);
+    unawaited(_appRouter.push(RequestDetailRoute(requestId: requestId)));
+  }
+
+  /// A guest meets the registration wall; no request is loaded.
+  void _openRequestWall(String requestId) =>
+      unawaited(_appRouter.push(RequestWallRoute(requestId: requestId)));
+
+  void _openMyRequests(MyRequestsRouteContract contract) =>
+      unawaited(_appRouter.push(const MyRequestsRoute()));
+
+  /// "Download my data" (Story 102.8).
+  void _openDataExport(DataExportRouteContract contract) =>
+      unawaited(_appRouter.push(const DataExportRoute()));
+
+  /// The deletion flow (Story 102.7): the consequences, then the
+  /// confirmation. A requested deletion ends the session on the server, so
+  /// the tokens go, the flow closes and the deletion-pending state shows
+  /// (BRQ-01 A19).
+  void _openAccountDeletion(DeleteAccountRouteContract contract) => unawaited(
+    _appRouter.push(
+      DeleteAccountRoute(
+        reason: contract.reason,
+        onRequested: (dueOn) => unawaited(_onDeletionRequested(dueOn)),
+      ),
+    ),
+  );
+
+  Future<void> _onDeletionRequested(DateTime dueOn) async {
+    try {
+      await sl<TokenStorage>().clearTokens();
+    } on Object catch (error, stackTrace) {
+      sl<Talker>().error('Tokens not cleared', error, stackTrace);
+    }
+    _appRouter.removeWhere((route) => route.name == DeleteAccountRoute.name);
+    _accountState.handle(AccountDeletionPendingReport(dueOn: dueOn));
+  }
+
   /// A guest meets the registration wall; no profile request is made.
   void _openProfileWall(String userId) =>
       unawaited(_appRouter.push(ProfileWallRoute(userId: userId)));
@@ -151,6 +218,31 @@ class _AppState extends State<App> {
     super.initState();
     _sessionEnd.bind(_apiClientFactory);
     _accountState.bind(_apiClientFactory);
+    // A link of a cold start opens once the user is known (Story 103.8).
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => unawaited(_markLinksReady()),
+    );
+    // The optional guest onboarding at the first launch (Story 103.1).
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => unawaited(
+        OnboardingLauncher(
+          isDue: () async => (await sl<ShouldShowOnboardingUseCase>()(
+            const NoParams(),
+          )).getOrElse(() => false),
+          isGuest: () async => await settledUser(_userBloc) == null,
+          open: () => unawaited(_appRouter.push(const OnboardingRoute())),
+        ).run(),
+      ),
+    );
+  }
+
+  Future<void> _markLinksReady() async {
+    try {
+      await settledUser(_userBloc);
+    } on Object catch (error, stackTrace) {
+      sl<Talker>().error('User not settled for links', error, stackTrace);
+    }
+    _incomingLinks.markReady();
   }
 
   @override
@@ -180,6 +272,7 @@ class _AppState extends State<App> {
       RepositoryProvider.value(value: _routeRegistry),
       RepositoryProvider.value(value: _pendingTabSelection),
       RepositoryProvider.value(value: _pendingActions),
+      RepositoryProvider.value(value: _requestActions),
       RepositoryProvider<PhoneVerificationGate>.value(
         value: _phoneVerificationGate,
       ),
@@ -224,6 +317,12 @@ class _AppState extends State<App> {
                       ),
                       debugShowCheckedModeBanner: false,
                       routerConfig: _appRouter.config(
+                        deepLinkTransformer: (uri) async =>
+                            _incomingLinks.observe(uri),
+                        // A link the router cannot match (every Kezin link:
+                        // `IncomingLinks` opens it) starts the app normally.
+                        deepLinkBuilder: (link) =>
+                            link.isValid ? link : DeepLink.defaultPath,
                         navigatorObservers: () => [
                           TalkerRouteObserver(context.di<Talker>()),
                         ],

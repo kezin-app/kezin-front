@@ -197,14 +197,15 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
     gh.singleton<_i392.AppConfigRemoteDataSource>(
       () => _i392.AppConfigRemoteDataSourceImpl(gh<_i377.KezinAppConfigApi>()),
     );
+    gh.singleton<_i279.AuthRemoteDataSource>(
+      () => _i279.AuthRemoteDataSourceImpl(gh<_i300.KezinAuthApi>()),
+    );
     gh.lazySingleton<_i165.LoadRegistrationDataUseCase>(
       () => _i165.LoadRegistrationDataUseCase(
         gh<_i413.LegalDocumentsRepository>(),
         gh<_i811.CatalogRepository>(),
+        gh<_i811.GuestChoicesStore>(),
       ),
-    );
-    gh.singleton<_i279.AuthRemoteDataSource>(
-      () => _i279.AuthRemoteDataSourceImpl(gh<_i300.KezinAuthApi>()),
     );
     gh.lazySingleton<_i162.ClearPendingIntentUseCase>(
       () => _i162.ClearPendingIntentUseCase(gh<_i811.PendingIntentStore>()),

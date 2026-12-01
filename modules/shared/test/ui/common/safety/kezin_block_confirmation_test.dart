@@ -75,10 +75,7 @@ void main() {
   });
 
   testWidgets('blocking: confirm loading, cancel disabled', (tester) async {
-    await pumpProduct(
-      tester,
-      _block(KezinBlockStatus.confirm, blocking: true),
-    );
+    await pumpProduct(tester, _block(KezinBlockStatus.confirm, blocking: true));
     final buttons = tester
         .widgetList<KezinButton>(find.byType(KezinButton))
         .toList();

@@ -520,4 +520,271 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
 
   @override
   String get sessionsErrorTitle => 'Құрылғыларды жүктеу мүмкін болмады';
+
+  @override
+  String get deleteAccountTitle => 'Аккаунтты жою';
+
+  @override
+  String get deleteAccountHeadline => 'Аккаунтты жою керек пе?';
+
+  @override
+  String get deleteAccountIntro =>
+      'Жалғастырмас бұрын не болатынын біліп алыңыз:';
+
+  @override
+  String deleteAccountEvents(int events, int participants) {
+    String _temp0 = intl.Intl.pluralLogic(
+      events,
+      locale: localeName,
+      other:
+          'Алдағы $events іс-шараңыз бас тартылады, қатысушылар ($participants) хабардар етіледі.',
+      zero: 'Бас тартатын алдағы іс-шараларыңыз жоқ.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deleteAccountJoins(int joins, int waitlist) {
+    String _temp0 = intl.Intl.pluralLogic(
+      joins,
+      locale: localeName,
+      other: 'Сіз қатысатын $joins іс-шара жоспарларыңыздан алынады.',
+      zero: 'Сіз ешбір іс-шараға қатыспайсыз.',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      waitlist,
+      locale: localeName,
+      other: 'Сіз сондай-ақ $waitlist күту тізімінен шығасыз.',
+      zero: '',
+    );
+    return '$_temp0 $_temp1';
+  }
+
+  @override
+  String deleteAccountErasure(int days) {
+    return 'Жеке деректеріңіз ең кеш дегенде $days жұмыс күні ішінде жойылады. Сіз бірден шығасыз және қайта кіре алмайсыз.';
+  }
+
+  @override
+  String get deleteAccountDeletedUser =>
+      'Басқа адамдар профиліңізді «Жойылған пайдаланушы» ретінде көреді.';
+
+  @override
+  String get deleteAccountAction => 'Аккаунтты жою';
+
+  @override
+  String get deleteAccountDialogTitle => 'Аккаунтты жою керек пе?';
+
+  @override
+  String get deleteAccountDialogMessage => 'Мұны болдырмау мүмкін емес.';
+
+  @override
+  String get deleteAccountConfirm => 'Аккаунтты жою';
+
+  @override
+  String get deleteAccountLoadingTitle => 'Аккаунт тексерілуде';
+
+  @override
+  String get deleteAccountErrorTitle => 'Мәліметтерді жүктеу мүмкін болмады';
+
+  @override
+  String get dataExportTitle => 'Деректерімді жүктеу';
+
+  @override
+  String get dataExportIntro =>
+      'Деректеріңіздің көшірмесін алуға болады: профиль, келісімдер, ұйымдастырған және қатысқан іс-шаралар, қатысу, хабарламаларыңыз және берген шағымдар. Көшірме файл болып дайындалады, әдетте бір тәулік ішінде, ең кеш дегенде 15 жұмыс күнінде.';
+
+  @override
+  String dataExportPreparing(String requested, String due) {
+    return 'Дайындалуда. Сұратылды: $requested; ең кеш $due дейін дайын болады.';
+  }
+
+  @override
+  String dataExportReady(String expires) {
+    return 'Дайын. Қолданбадағы сілтеме $expires дейін жарамды.';
+  }
+
+  @override
+  String get dataExportExpired =>
+      'Сілтеменің мерзімі аяқталды. Жаңа көшірме сұратуға болады.';
+
+  @override
+  String dataExportNextRequest(String when) {
+    return '$when кейін қайта сұратуға болады.';
+  }
+
+  @override
+  String get dataExportRequest => 'Көшірме сұрату';
+
+  @override
+  String get dataExportRequestNew => 'Жаңа көшірме сұрату';
+
+  @override
+  String get dataExportRefresh => 'Күйді жаңарту';
+
+  @override
+  String get dataExportDownload => 'Жүктеу';
+
+  @override
+  String get dataExportLoadingTitle => 'Деректер көшірмесі тексерілуде';
+
+  @override
+  String get dataExportErrorTitle => 'Күйді жүктеу мүмкін болмады';
+
+  @override
+  String get commercialTitle => 'Мен коммерциялық негізде ұйымдастырамын';
+
+  @override
+  String get commercialDescription =>
+      'Іс-шараларыңыз үшін қатысушылардан Kezin-нен тыс ақы алсаңыз қосыңыз: жаттықтырушылар, клубтар, алаңдар және гидтер. Онда бұл міндетті. Профильде және іс-шара карточкаларында «Коммерциялық» көрінеді; белгі — өзіңіздің мәлімдемеңіз.';
+
+  @override
+  String get commercialSetByModerator =>
+      'Профиліңіздегі «Коммерциялық» белгісін модератор қойды, сондықтан оны өшіру мүмкін емес.';
+
+  @override
+  String get myRequestsTitle => 'Менің сұраныстарым';
+
+  @override
+  String get requestsChipActive => 'Белсенді';
+
+  @override
+  String get requestsChipCompleted => 'Аяқталған';
+
+  @override
+  String get requestsEmptyActiveTitle => 'Белсенді сұраныстар жоқ';
+
+  @override
+  String get requestsEmptyCompletedTitle => 'Аяқталған сұраныстар жоқ';
+
+  @override
+  String get requestsEmptyDescription =>
+      'Мұнда шағымданулар, қатысуға өтінімдер, деректерді жүктеу және сіз берген шағымдар көрінеді.';
+
+  @override
+  String get requestsOfflineNote =>
+      'Байланыс жоқ. Соңғы жүктелген тізім көрсетілді.';
+
+  @override
+  String get requestsOfflineTitle => 'Байланыс жоқ';
+
+  @override
+  String get requestsErrorTitle => 'Сұраныстарды жүктеу мүмкін болмады';
+
+  @override
+  String get requestsLoadingTitle => 'Сұраныстар жүктелуде';
+
+  @override
+  String requestRowSubtitle(String subject, String date) {
+    return '$subject · $date';
+  }
+
+  @override
+  String get requestTypeAppeal => 'Шағымдану';
+
+  @override
+  String get requestTypeJoinRequest => 'Қатысуға өтінім';
+
+  @override
+  String get requestTypeExport => 'Деректерді жүктеу';
+
+  @override
+  String get requestTypeReport => 'Шағым';
+
+  @override
+  String get requestTypeModerationDecision => 'Модерация шешімі';
+
+  @override
+  String get requestTypeOther => 'Сұраныс';
+
+  @override
+  String get requestStatusPending => 'Ұйымдастырушыны күтуде';
+
+  @override
+  String get requestStatusApproved => 'Мақұлданды';
+
+  @override
+  String get requestStatusApprovedWaitlisted => 'Мақұлданды, күту тізімінде';
+
+  @override
+  String get requestStatusDeclined => 'Қабылданбады';
+
+  @override
+  String get requestStatusExpired => 'Мерзімі өтті';
+
+  @override
+  String get requestStatusCancelled => 'Бас тартылды';
+
+  @override
+  String get requestStatusUnderReview => 'Қарастырылуда';
+
+  @override
+  String get requestStatusUpheld => 'Шағым қанағаттандырылды';
+
+  @override
+  String get requestStatusRejected => 'Қабылданбады';
+
+  @override
+  String get requestStatusResolved => 'Шешілді';
+
+  @override
+  String get requestStatusReceived => 'Алынды';
+
+  @override
+  String get requestStatusInReview => 'Қарастырылуда';
+
+  @override
+  String get requestStatusAnswered => 'Жауап алынды';
+
+  @override
+  String get requestStatusClosed => 'Жабылды';
+
+  @override
+  String get requestStatusPreparing => 'Дайындалуда';
+
+  @override
+  String get requestStatusReady => 'Дайын';
+
+  @override
+  String get requestStatusApplied => 'Қолданылды';
+
+  @override
+  String get requestStatusAppealed => 'Шағымданылды';
+
+  @override
+  String get requestStatusLifted => 'Алынып тасталды';
+
+  @override
+  String get requestStatusOther => 'Жаңартылды';
+
+  @override
+  String get requestDetailTitle => 'Сұраныс';
+
+  @override
+  String get requestDetailTimeline => 'Күйі';
+
+  @override
+  String get requestDetailReason => 'Себебі';
+
+  @override
+  String get requestDetailReplyActionTaken => 'Шаралар қабылданды.';
+
+  @override
+  String get requestDetailReplyNoViolation => 'Бұзушылық табылмады.';
+
+  @override
+  String requestDetailDeadline(String date) {
+    return 'Жауап беру мерзімі: $date';
+  }
+
+  @override
+  String requestDetailActionUntil(String date) {
+    return '$date дейін қолжетімді';
+  }
+
+  @override
+  String get requestDetailNotFound => 'Бұл сұраныс енді жоқ.';
+
+  @override
+  String get requestDetailActionFailed => 'Болмады. Қайталап көріңіз.';
 }

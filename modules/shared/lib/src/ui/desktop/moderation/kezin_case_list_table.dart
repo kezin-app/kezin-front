@@ -120,10 +120,8 @@ class KezinCaseListTable extends StatelessWidget {
           label: labels.reporterColumn,
           width: 200,
           flex: 1,
-          cellBuilder: (context, row) => KezinTableCell.user(
-            row.reporterLabel,
-            image: row.reporterImage,
-          ),
+          cellBuilder: (context, row) =>
+              KezinTableCell.user(row.reporterLabel, image: row.reporterImage),
         ),
         KezinTableColumn(
           label: labels.kindColumn,
@@ -144,9 +142,8 @@ class KezinCaseListTable extends StatelessWidget {
         KezinTableColumn(
           label: labels.statusColumn,
           width: 144,
-          cellBuilder: (context, row) => KezinTableCell.status(
-            KezinStatusLabel(label: row.statusLabel),
-          ),
+          cellBuilder: (context, row) =>
+              KezinTableCell.status(KezinStatusLabel(label: row.statusLabel)),
         ),
         KezinTableColumn(
           label: labels.deadlineColumn,

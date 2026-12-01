@@ -53,9 +53,7 @@ extension AuthFailureTextX on Failure {
   /// The inline error under the code field, or null when the failure is
   /// shown elsewhere.
   String? codeFieldMessage(BuildContext context) => switch (this) {
-    OtpCodeInvalidFailure() || OtpCodeUnusableFailure() => authMessage(
-      context,
-    ),
+    OtpCodeInvalidFailure() || OtpCodeUnusableFailure() => authMessage(context),
     _ => null,
   };
 }

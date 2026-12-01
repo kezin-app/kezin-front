@@ -266,9 +266,7 @@ void main() {
 
   test('a failed token write clears the tokens and fails', () async {
     stubSignedIn();
-    when(
-      () => tokens.saveAccessToken(any()),
-    ).thenThrow(Exception('keychain'));
+    when(() => tokens.saveAccessToken(any())).thenThrow(Exception('keychain'));
 
     final result = await repository.verifySmsCode(params);
 

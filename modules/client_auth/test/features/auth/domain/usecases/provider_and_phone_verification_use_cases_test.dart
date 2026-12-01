@@ -67,12 +67,10 @@ void main() {
         value: 'r' * 40,
         expiresAt: clock.now().add(const Duration(minutes: 30)),
       );
-      when(
-        apple.requestCredential,
-      ).thenAnswer((_) async => const Right(credential));
-      when(
-        () => repository.signInWithApple(credential),
-      ).thenAnswer((_) async => Right(RegistrationRequired(token: token)));
+      when(apple.requestCredential)
+          .thenAnswer((_) async => const Right(credential));
+      when(() => repository.signInWithApple(credential))
+          .thenAnswer((_) async => Right(RegistrationRequired(token: token)));
 
       await SignInWithAppleUseCase(
         apple,
@@ -132,12 +130,10 @@ void main() {
     );
 
     Future<void> signInViaApple(SignedIn outcome) async {
-      when(
-        apple.requestCredential,
-      ).thenAnswer((_) async => const Right(credential));
-      when(
-        () => repository.signInWithApple(credential),
-      ).thenAnswer((_) async => Right(outcome));
+      when(apple.requestCredential)
+          .thenAnswer((_) async => const Right(credential));
+      when(() => repository.signInWithApple(credential))
+          .thenAnswer((_) async => Right(outcome));
       await SignInWithAppleUseCase(
         apple,
         repository,
@@ -148,9 +144,8 @@ void main() {
 
     Future<void> signInViaGoogle(SignedIn outcome) async {
       when(google.requestIdToken).thenAnswer((_) async => const Right('id'));
-      when(
-        () => repository.signInWithGoogle('id'),
-      ).thenAnswer((_) async => Right(outcome));
+      when(() => repository.signInWithGoogle('id'))
+          .thenAnswer((_) async => Right(outcome));
       await SignInWithGoogleUseCase(
         google,
         repository,
@@ -187,16 +182,13 @@ void main() {
     test('an incomplete number sends nothing (A7)', () async {
       final phoneRepository = MockPhoneVerificationRepository();
 
-      final result =
-          await RequestPhoneVerificationCodeUseCase(
-            phoneRepository,
-          )(
-            const PhoneNumber(
-              dialCode: '+7',
-              nationalNumber: '701',
-              nationalLength: 10,
-            ),
-          );
+      final result = await RequestPhoneVerificationCodeUseCase(phoneRepository)(
+        const PhoneNumber(
+          dialCode: '+7',
+          nationalNumber: '701',
+          nationalLength: 10,
+        ),
+      );
 
       expect(
         result.fold((failure) => failure, (_) => null),
@@ -207,13 +199,12 @@ void main() {
 
     test('a full number is sent', () async {
       final phoneRepository = MockPhoneVerificationRepository();
-      when(
-        () => phoneRepository.requestCode(kzPhone),
-      ).thenAnswer((_) async => Right(smsCodeRequest(DateTime.utc(2026))));
+      when(() => phoneRepository.requestCode(kzPhone))
+          .thenAnswer((_) async => Right(smsCodeRequest(DateTime.utc(2026))));
 
-      final result = await RequestPhoneVerificationCodeUseCase(
-        phoneRepository,
-      )(kzPhone);
+      final result = await RequestPhoneVerificationCodeUseCase(phoneRepository)(
+        kzPhone,
+      );
 
       expect(result.isRight(), isTrue);
     });
@@ -224,9 +215,9 @@ void main() {
         (_) async => const Left(PhoneAlreadyVerifiedFailure(source: 'test')),
       );
 
-      final result = await RequestPhoneVerificationCodeUseCase(
-        phoneRepository,
-      )(kzPhone);
+      final result = await RequestPhoneVerificationCodeUseCase(phoneRepository)(
+        kzPhone,
+      );
 
       expect(
         result,

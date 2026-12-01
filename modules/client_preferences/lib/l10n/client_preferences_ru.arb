@@ -28,5 +28,13 @@
   "settingsOfflineTitle": "Нет подключения",
   "settingsErrorTitle": "Не удалось загрузить настройки",
   "settingsRetry": "Повторить",
-  "settingsLoadingDescription": "Минуту."
+  "settingsLoadingDescription": "Минуту.",
+  "settingsConsentPersonalDataLabel": "Обработка персональных данных",
+  "settingsConsentPersonalDataDescription": "Нужна, чтобы иметь аккаунт. Если отозвать, аккаунт будет удалён.",
+  "settingsWithdrawTitle": "Отозвать это согласие?",
+  "settingsWithdrawMessage": "Без него Kezin не может хранить ваш аккаунт. Если продолжить, начнётся удаление аккаунта: вы увидите, что произойдёт, и подтвердите до удаления.",
+  "settingsWithdrawContinue": "Продолжить",
+  "settingsDeleteAccount": "Удалить аккаунт",
+  "dismiss": "Отмена",
+  "settingsDownloadData": "Скачать мои данные"
 }

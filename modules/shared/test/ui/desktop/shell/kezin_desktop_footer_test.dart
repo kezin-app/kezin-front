@@ -174,10 +174,7 @@ void main() {
       ),
       size: const Size(1280, 900),
     );
-    expect(
-      tester.widget<KezinLink>(find.byType(KezinLink)).onPressed,
-      isNull,
-    );
+    expect(tester.widget<KezinLink>(find.byType(KezinLink)).onPressed, isNull);
     expect(
       tester.getSemantics(find.text('Поддержка')),
       isSemantics(

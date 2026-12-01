@@ -57,9 +57,8 @@ void main() {
 
     test('requests a code for a full number', () async {
       final request = smsCodeRequest(DateTime.utc(2026, 11, 27, 10));
-      when(
-        () => repository.requestSmsCode(kzPhone),
-      ).thenAnswer((_) async => Right(request));
+      when(() => repository.requestSmsCode(kzPhone))
+          .thenAnswer((_) async => Right(request));
 
       final result = await RequestSmsCodeUseCase(repository)(kzPhone);
 
@@ -76,9 +75,8 @@ void main() {
         value: 'r' * 40,
         expiresAt: clock.now().add(const Duration(minutes: 30)),
       );
-      when(() => repository.verifySmsCode(params)).thenAnswer(
-        (_) async => Right(RegistrationRequired(token: token)),
-      );
+      when(() => repository.verifySmsCode(params))
+          .thenAnswer((_) async => Right(RegistrationRequired(token: token)));
 
       await VerifySmsCodeUseCase(repository, holder, restrictionHolder)(params);
 

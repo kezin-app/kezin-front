@@ -29,6 +29,8 @@ class MockLegalDocumentsRepository extends Mock
 
 class MockCatalogRepository extends Mock implements CatalogRepository {}
 
+class MockGuestChoicesStore extends Mock implements GuestChoicesStore {}
+
 /// The current documents of the backend's static reader.
 final List<LegalDocument> currentDocuments = [
   for (final type in LegalDocumentType.values)
@@ -51,11 +53,13 @@ const volleyball = CatalogCategory(
 
 RegistrationData registrationData({
   List<CatalogCategory> categories = const [],
+  GuestChoices guestChoices = const GuestChoices(),
 }) => RegistrationData(
   documents: currentDocuments,
   cities: const [almaty],
   categories: categories,
   defaultCityId: almaty.id,
+  guestChoices: guestChoices,
 );
 
 /// A held token, valid for 30 minutes from [now].
@@ -85,10 +89,13 @@ BackendFailure registrationBackendFailure(
 /// The registration in English with the real bloc and use cases on mocked
 /// repositories.
 class RegistrationHarness {
+  final guestChoices = MockGuestChoicesStore();
+
   RegistrationHarness() {
+    when(guestChoices.read).thenAnswer((_) async => const GuestChoices());
     GetIt.instance.registerFactory<RegistrationBloc>(
       () => RegistrationBloc(
-        LoadRegistrationDataUseCase(legalDocuments, catalogs),
+        LoadRegistrationDataUseCase(legalDocuments, catalogs, guestChoices),
         RegisterUserUseCase(repository, tokenHolder),
       ),
     );
@@ -140,17 +147,14 @@ class RegistrationHarness {
         languageCode: any(named: 'languageCode'),
       ),
     ).thenAnswer((_) async => Right(currentDocuments));
-    when(
-      () => catalogs.cities(languageCode: any(named: 'languageCode')),
-    ).thenAnswer((_) async => const Right([almaty]));
-    when(
-      () => catalogs.categories(languageCode: any(named: 'languageCode')),
-    ).thenAnswer((_) async => Right(categories));
+    when(() => catalogs.cities(languageCode: any(named: 'languageCode')))
+        .thenAnswer((_) async => const Right([almaty]));
+    when(() => catalogs.categories(languageCode: any(named: 'languageCode')))
+        .thenAnswer((_) async => Right(categories));
   }
 
-  void answerRegister(RegisterResult result) => when(
-    () => repository.register(any()),
-  ).thenAnswer((_) async => result);
+  void answerRegister(RegisterResult result) =>
+      when(() => repository.register(any())).thenAnswer((_) async => result);
 
   Future<void> dispose() async {
     await navigation.close();

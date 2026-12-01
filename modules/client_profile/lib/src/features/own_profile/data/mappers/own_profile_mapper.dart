@@ -16,6 +16,7 @@ extension UserOwnProfileResponseMapper on UserOwnProfileResponse {
     city: city.name,
     monthsOnPlatform: monthsOnPlatform,
     isCommercial: commercial.isCommercial,
+    isCommercialSetByModerator: commercial.setBy == 'moderator',
     eventsCreated: stats.eventsCreated,
     eventsAttended: stats.eventsAttended,
     reputation: stats.reputation?.toEntity(),

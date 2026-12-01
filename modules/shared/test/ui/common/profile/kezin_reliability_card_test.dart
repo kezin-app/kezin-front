@@ -81,10 +81,7 @@ void main() {
     final colors = _segments(tester);
     expect(colors, hasLength(10));
     expect(colors.where((color) => color == brand), hasLength(4));
-    expect(
-      colors.skip(4),
-      everyElement(theme.colorScheme.outlineVariant),
-    );
+    expect(colors.skip(4), everyElement(theme.colorScheme.outlineVariant));
     expect(find.bySemanticsLabel('4 из 10'), findsOneWidget);
     handle.dispose();
     await pumpProduct(tester, _card(meter: 14), width: 358);

@@ -93,15 +93,10 @@ void main() {
     ]);
     expect(
       buttons.map((button) => button.size),
-      everyElement(
-        KezinButtonSize.small,
-      ),
+      everyElement(KezinButtonSize.small),
     );
     // Full width.
-    expect(
-      tester.getSize(find.byType(KezinButton).first).width,
-      358 - 48,
-    );
+    expect(tester.getSize(find.byType(KezinButton).first).width, 358 - 48);
     await tester.tap(find.text('Да, я иду'));
     await tester.tap(find.text('Не смогу прийти'));
     expect((confirm, leave), (1, 1));
@@ -186,10 +181,7 @@ void main() {
     final glyph = tester.getRect(find.byType(KezinIcon).first);
     final box = tester.getRect(prompt);
     expect(box.right - glyph.right, 24);
-    expect(
-      tester.getSize(find.byType(KezinButton).first).width,
-      358 - 48,
-    );
+    expect(tester.getSize(find.byType(KezinButton).first).width, 358 - 48);
   });
 
   test('Declined is not a status (BRQ-05 4.6)', () {
