@@ -6,6 +6,7 @@ import 'package:admin_app/src/common/config/localization/app_localization_config
 import 'package:admin_app/src/common/config/router/admin_app_router.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:admin_moderation/admin_moderation.dart';
+import 'package:admin_users/admin_users.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
@@ -65,7 +66,7 @@ class ShellHarness {
   final HarnessStaffSession session = HarnessStaffSession();
   late final AdminAppRouter router;
 
-  static Future<ShellHarness> create() async {
+  static Future<ShellHarness> create({StaffWebPushGateway? webPush}) async {
     registerFallbackValue(const StaffSessionEvent.checkRequested());
     registerFallbackValue(const CoreNavigationEvent.loggedOut());
     await sl.reset();
@@ -75,6 +76,11 @@ class ShellHarness {
     await AdminAuthPackageModule().init(gh);
     await AdminModerationPackageModule().init(gh);
     await AdminAnalyticsPackageModule().init(gh);
+    await AdminUsersPackageModule().init(gh);
+    // No browser in tests: web push is unsupported.
+    sl.registerSingleton<StaffWebPushGateway>(
+      webPush ?? const UnsupportedStaffWebPushGateway(),
+    );
 
     final harness = ShellHarness._()
       .._states = StreamController<StaffSessionState>.broadcast()

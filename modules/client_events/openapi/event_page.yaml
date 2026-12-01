@@ -1,0 +1,342 @@
+openapi: 3.1.0
+info:
+  title: Kezin API
+  version: 0.1.0
+  description: 'Slice of the Kezin contract (contracts/openapi.yaml) for Story 103.2: events_get_event.
+    The contract answers one of five audience views (guest, public, member, restricted, organizer);
+    the slice is one flat object with the fields the views share, so the page reads any of them. Only
+    event_id, audience, state and title are required; unknown keys and unknown enum values are tolerated
+    (audience, type, state, join_policy, skill_level, place kind, hours availability and cancellation
+    reason are plain strings). To update, replace the slice and run `dart run swagger_parser`.'
+servers:
+- url: https://api.kezin.kz
+tags:
+- name: events
+  description: Operations of the events module.
+paths:
+  /v1/events/{event_id}:
+    get:
+      operationId: events_get_event
+      tags:
+      - events
+      summary: Get an event page
+      description: 'One audience-specific view of the event. Guests and signed-in users call it with or
+        without a bearer token. Errors: EVENT_NOT_FOUND (404), RATE_LIMITED (429).
+        Trace: BRQ-01 AC2, AC14, A20; BRQ-03 A8; BRQ-04 S7.6, AC18; BRQ-14 S3.1, AC7.'
+      security:
+      - {}
+      - UserBearer: []
+      parameters:
+      - name: event_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: OK.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventDetailResponse'
+components:
+  schemas:
+    EventDetailResponse:
+      type: object
+      additionalProperties: true
+      required:
+      - event_id
+      - audience
+      - state
+      - title
+      properties:
+        event_id:
+          type: string
+          format: uuid
+        audience:
+          type: string
+        type:
+          type: string
+        state:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        category:
+          $ref: '#/components/schemas/CatalogItem'
+        languages:
+          type: array
+          items:
+            type: string
+        start_at:
+          type: string
+          format: date-time
+        end_at:
+          type: string
+          format: date-time
+        location:
+          $ref: '#/components/schemas/EventLocation'
+        meeting_point:
+          oneOf:
+          - $ref: '#/components/schemas/EventMeetingPoint'
+          - type: 'null'
+        capacity:
+          type: integer
+        joined_count:
+          type: integer
+        seats_left:
+          type: integer
+        is_full:
+          type: boolean
+        join_policy:
+          type: string
+        restriction:
+          oneOf:
+          - $ref: '#/components/schemas/EventRestriction'
+          - type: 'null'
+        attributes:
+          $ref: '#/components/schemas/EventAttributes'
+        photos:
+          type: array
+          items:
+            $ref: '#/components/schemas/MediaImage'
+        organizer:
+          $ref: '#/components/schemas/EventOrganizer'
+        cancellation:
+          oneOf:
+          - $ref: '#/components/schemas/EventCancellation'
+          - type: 'null'
+    CatalogItem:
+      type: object
+      additionalProperties: true
+      required:
+      - id
+      - name
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+    MediaImage:
+      type: object
+      additionalProperties: true
+      required:
+      - media_id
+      - url
+      properties:
+        media_id:
+          type: string
+          format: uuid
+        url:
+          type: string
+        alt_text:
+          type:
+          - string
+          - 'null'
+        width:
+          type: integer
+        height:
+          type: integer
+    GeoPoint:
+      type: object
+      additionalProperties: true
+      required:
+      - lat
+      - lng
+      properties:
+        lat:
+          type: number
+        lng:
+          type: number
+    Address:
+      type: object
+      additionalProperties: true
+      required:
+      - text
+      - point
+      properties:
+        text:
+          type: string
+        point:
+          $ref: '#/components/schemas/GeoPoint'
+    EventLocation:
+      type: object
+      additionalProperties: true
+      required:
+      - address
+      properties:
+        address:
+          $ref: '#/components/schemas/Address'
+        city:
+          $ref: '#/components/schemas/CatalogItem'
+        district:
+          oneOf:
+          - $ref: '#/components/schemas/CatalogItem'
+          - type: 'null'
+        place:
+          oneOf:
+          - $ref: '#/components/schemas/EventPlaceCard'
+          - type: 'null'
+    EventMeetingPoint:
+      type: object
+      additionalProperties: true
+      required:
+      - address
+      properties:
+        address:
+          $ref: '#/components/schemas/Address'
+        note:
+          type:
+          - string
+          - 'null'
+    EventPlaceCard:
+      type: object
+      additionalProperties: true
+      required:
+      - place_id
+      - name
+      properties:
+        place_id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        kind:
+          type: string
+        kind_label:
+          type: string
+        cover:
+          oneOf:
+          - $ref: '#/components/schemas/MediaImage'
+          - type: 'null'
+        hours:
+          $ref: '#/components/schemas/EventPlaceHours'
+    EventPlaceHours:
+      type: object
+      additionalProperties: true
+      required:
+      - date
+      - is_closed
+      properties:
+        date:
+          type: string
+        is_closed:
+          type: boolean
+        intervals:
+          type: array
+          items:
+            $ref: '#/components/schemas/EventTimeInterval'
+        access_note:
+          type:
+          - string
+          - 'null'
+        availability:
+          type: string
+        checked_at:
+          type:
+          - string
+          - 'null'
+    EventTimeInterval:
+      type: object
+      additionalProperties: true
+      required:
+      - opens
+      - closes
+      properties:
+        opens:
+          type: string
+        closes:
+          type: string
+    EventRestriction:
+      type: object
+      additionalProperties: true
+      required:
+      - label
+      properties:
+        label:
+          type: string
+        justification_text:
+          type: string
+    EventAttributes:
+      type: object
+      additionalProperties: true
+      properties:
+        skill_level:
+          type:
+          - string
+          - 'null'
+        equipment:
+          type:
+          - string
+          - 'null'
+        cost_outside:
+          oneOf:
+          - $ref: '#/components/schemas/EventCostOutside'
+          - type: 'null'
+    EventCostOutside:
+      type: object
+      additionalProperties: true
+      required:
+      - amount_kzt
+      - covers
+      properties:
+        amount_kzt:
+          type: integer
+        covers:
+          type: string
+        how_paid:
+          type:
+          - string
+          - 'null'
+    EventCancellation:
+      type: object
+      additionalProperties: true
+      required:
+      - cancelled_at
+      properties:
+        cancelled_at:
+          type: string
+          format: date-time
+        reason_code:
+          type: string
+        reason_label:
+          type: string
+    EventOrganizer:
+      type: object
+      additionalProperties: true
+      required:
+      - person
+      properties:
+        person:
+          $ref: '#/components/schemas/PersonRef'
+        is_commercial:
+          type: boolean
+        events_created:
+          type: integer
+        events_attended:
+          type: integer
+        attendance_rate_percent:
+          type:
+          - integer
+          - 'null'
+    PersonRef:
+      type: object
+      additionalProperties: true
+      required:
+      - user_id
+      - display_name
+      properties:
+        user_id:
+          type: string
+          format: uuid
+        display_name:
+          type: string
+        avatar:
+          oneOf:
+          - $ref: '#/components/schemas/MediaImage'
+          - type: 'null'
+        is_deleted:
+          type: boolean

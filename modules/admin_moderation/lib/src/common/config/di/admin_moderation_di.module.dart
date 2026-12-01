@@ -222,6 +222,26 @@ import 'package:admin_moderation/src/features/staff_alerts/presentation/blocs/st
     as _i183;
 import 'package:admin_moderation/src/features/staff_alerts/presentation/blocs/staff_alerts_badge/staff_alerts_badge_bloc.dart'
     as _i523;
+import 'package:admin_moderation/src/features/staff_alerts/web_push/data/datasources/fake_staff_push_token_remote_data_source.dart'
+    as _i491;
+import 'package:admin_moderation/src/features/staff_alerts/web_push/data/datasources/staff_push_token_remote_data_source.dart'
+    as _i625;
+import 'package:admin_moderation/src/features/staff_alerts/web_push/data/repositories/staff_push_token_repository_impl.dart'
+    as _i896;
+import 'package:admin_moderation/src/features/staff_alerts/web_push/domain/gateways/staff_web_push_gateway.dart'
+    as _i953;
+import 'package:admin_moderation/src/features/staff_alerts/web_push/domain/repositories/staff_push_token_repository.dart'
+    as _i616;
+import 'package:admin_moderation/src/features/staff_alerts/web_push/domain/usecases/disable_staff_web_push_use_case.dart'
+    as _i902;
+import 'package:admin_moderation/src/features/staff_alerts/web_push/domain/usecases/dismiss_staff_web_push_prompt_use_case.dart'
+    as _i727;
+import 'package:admin_moderation/src/features/staff_alerts/web_push/domain/usecases/enable_staff_web_push_use_case.dart'
+    as _i988;
+import 'package:admin_moderation/src/features/staff_alerts/web_push/domain/usecases/set_up_staff_web_push_use_case.dart'
+    as _i388;
+import 'package:admin_moderation/src/features/staff_alerts/web_push/presentation/blocs/staff_web_push/staff_web_push_bloc.dart'
+    as _i697;
 import 'package:admin_moderation/src/features/stop_words/data/datasources/fake_stop_word_remote_data_source.dart'
     as _i128;
 import 'package:admin_moderation/src/features/stop_words/data/datasources/stop_word_remote_data_source.dart'
@@ -290,6 +310,16 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
         gh<_i140.FakeAppeals>(),
         gh<_i494.FakeRegisteredCases>(),
         gh<_i266.FakePoliceReports>(),
+      ),
+    );
+    gh.lazySingleton<_i727.DismissStaffWebPushPromptUseCase>(
+      () => _i727.DismissStaffWebPushPromptUseCase(
+        gh<_i953.StaffWebPushGateway>(),
+      ),
+    );
+    gh.lazySingleton<_i625.StaffPushTokenRemoteDataSource>(
+      () => _i491.FakeStaffPushTokenRemoteDataSource(
+        gh<_i191.AdminStaffSessionContract>(),
       ),
     );
     gh.lazySingleton<_i545.CaseRegistrationRepository>(
@@ -465,6 +495,11 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i586.AgeCheckRepository>(
       () => _i886.AgeCheckRepositoryImpl(gh<_i213.AgeCheckRemoteDataSource>()),
     );
+    gh.lazySingleton<_i616.StaffPushTokenRepository>(
+      () => _i896.StaffPushTokenRepositoryImpl(
+        gh<_i625.StaffPushTokenRemoteDataSource>(),
+      ),
+    );
     gh.lazySingleton<_i60.InvitationFileRepository>(
       () => _i784.InvitationFileRepositoryImpl(
         gh<_i410.InvitationFileRemoteDataSource>(),
@@ -479,6 +514,26 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
     );
     gh.factory<_i1039.CaseListBloc>(
       () => _i1039.CaseListBloc(gh<_i470.ListCasesUseCase>()),
+    );
+    gh.lazySingleton<_i902.DisableStaffWebPushUseCase>(
+      () => _i902.DisableStaffWebPushUseCase(
+        gh<_i953.StaffWebPushGateway>(),
+        gh<_i616.StaffPushTokenRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i988.EnableStaffWebPushUseCase>(
+      () => _i988.EnableStaffWebPushUseCase(
+        gh<_i953.StaffWebPushGateway>(),
+        gh<_i616.StaffPushTokenRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i388.SetUpStaffWebPushUseCase>(
+      () => _i388.SetUpStaffWebPushUseCase(
+        gh<_i953.StaffWebPushGateway>(),
+        gh<_i616.StaffPushTokenRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
     );
     gh.factory<_i422.CaseTriageBloc>(
       () => _i422.CaseTriageBloc(gh<_i245.TriageCaseUseCase>()),
@@ -505,6 +560,14 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
       () => _i134.GetQueueUseCase(
         gh<_i798.QueueRepository>(),
         gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i697.StaffWebPushBloc>(
+      () => _i697.StaffWebPushBloc(
+        gh<_i388.SetUpStaffWebPushUseCase>(),
+        gh<_i988.EnableStaffWebPushUseCase>(),
+        gh<_i727.DismissStaffWebPushPromptUseCase>(),
+        gh<_i902.DisableStaffWebPushUseCase>(),
       ),
     );
     gh.factory<_i490.AutomatedDecisionsBloc>(
