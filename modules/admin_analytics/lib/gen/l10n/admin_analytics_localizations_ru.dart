@@ -87,6 +87,16 @@ class AdminAnalyticsLocalizationsRu extends AdminAnalyticsLocalizations {
       'Проверьте соединение и повторите попытку.';
 
   @override
+  String get analyticsExported => 'Файл CSV скачивается.';
+
+  @override
+  String get analyticsExportFailed =>
+      'Не удалось выгрузить файл. Повторите попытку чуть позже.';
+
+  @override
+  String get analyticsExportForbidden => 'Выгрузка недоступна для вашей роли.';
+
+  @override
   String get metricsTitle => 'Метрики';
 
   @override

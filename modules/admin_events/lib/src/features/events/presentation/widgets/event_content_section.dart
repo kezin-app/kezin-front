@@ -1,0 +1,49 @@
+import 'package:admin_events/src/common/presentation/extensions/admin_events_context_x.dart';
+import 'package:admin_events/src/features/events/domain/entities/staff_event.dart';
+import 'package:design_system/design_system.dart';
+import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/ui_desktop.dart';
+
+/// The description and the photos of the event as the Organizer wrote them:
+/// never translated (BRQ-13 S3). The photos open in the image viewer.
+class EventContentSection extends StatelessWidget {
+  const EventContentSection({required this.event, super.key});
+
+  final StaffEvent event;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final scheme = context.kezinColors;
+    final photos = [
+      for (final photo in event.photos)
+        KezinGalleryImage(image: NetworkImage(photo.url), alt: photo.altText),
+    ];
+    return KezinCaseSection(
+      title: l10n.eventSectionContent,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: KezinSpacing.spacing12,
+        children: [
+          Text(
+            event.description,
+            style: context.kezinText.bodyMedium?.copyWith(
+              color: scheme.onSurface,
+            ),
+          ),
+          if (photos.isNotEmpty)
+            KezinGallery(
+              images: photos,
+              onImageTap: (index) => KezinImageViewer.show(
+                context,
+                images: photos,
+                title: l10n.eventSectionContent,
+                initialIndex: index,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}

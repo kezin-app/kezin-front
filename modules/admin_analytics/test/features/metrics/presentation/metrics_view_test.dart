@@ -1,11 +1,15 @@
+import 'package:admin_analytics/src/common/domain/entities/analytics_access.dart';
 import 'package:admin_analytics/src/common/domain/entities/analytics_category.dart';
+import 'package:admin_analytics/src/common/domain/entities/analytics_csv.dart';
 import 'package:admin_analytics/src/common/domain/entities/analytics_period.dart';
 import 'package:admin_analytics/src/common/domain/usecases/list_analytics_categories_use_case.dart';
 import 'package:admin_analytics/src/common/presentation/blocs/categories/analytics_categories_bloc.dart';
 import 'package:admin_analytics/src/features/metrics/domain/entities/metrics_overview.dart';
+import 'package:admin_analytics/src/features/metrics/domain/usecases/export_metrics_use_case.dart';
 import 'package:admin_analytics/src/features/metrics/domain/usecases/get_metrics_use_case.dart';
 import 'package:admin_analytics/src/features/metrics/domain/usecases/list_event_metrics_use_case.dart';
 import 'package:admin_analytics/src/features/metrics/presentation/blocs/metrics/metrics_bloc.dart';
+import 'package:admin_analytics/src/features/metrics/presentation/blocs/metrics_export/metrics_export_bloc.dart';
 import 'package:admin_analytics/src/features/metrics/presentation/widgets/metrics_view.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
@@ -21,6 +25,8 @@ class _MockGet extends Mock implements GetMetricsUseCase {}
 
 class _MockList extends Mock implements ListEventMetricsUseCase {}
 
+class _MockExport extends Mock implements ExportMetricsUseCase {}
+
 class _MockCategories extends Mock implements ListAnalyticsCategoriesUseCase {}
 
 final _period = AnalyticsPeriod.lastDays(DateTime(2026, 11, 27), 28);
@@ -28,6 +34,7 @@ final _period = AnalyticsPeriod.lastDays(DateTime(2026, 11, 27), 28);
 void main() {
   late _MockGet get;
   late _MockList list;
+  late _MockExport export;
   late _MockCategories categories;
 
   setUpAll(() {
@@ -37,12 +44,20 @@ void main() {
     registerFallbackValue(
       ListEventMetricsParams(period: _period, page: 1),
     );
+    registerFallbackValue(
+      const MetricsExportRequest(
+        block: MetricsExportBlock.weekly,
+        from: 'a',
+        to: 'b',
+      ),
+    );
     registerFallbackValue(const NoParams());
   });
 
   setUp(() {
     get = _MockGet();
     list = _MockList();
+    export = _MockExport();
     categories = _MockCategories();
     when(() => get(any())).thenAnswer((_) async => Right(metricsOverview()));
     when(() => categories(any())).thenAnswer(
@@ -55,6 +70,8 @@ void main() {
     final metrics = MetricsBloc(get, list, now: () => fixtureNow)
       ..add(const MetricsStartedEvent());
     addTearDown(metrics.close);
+    final exports = MetricsExportBloc(export);
+    addTearDown(exports.close);
     final cats = AnalyticsCategoriesBloc(categories)
       ..add(const AnalyticsCategoriesStartedEvent());
     addTearDown(cats.close);
@@ -63,12 +80,20 @@ void main() {
         MultiBlocProvider(
           providers: [
             BlocProvider.value(value: metrics),
+            BlocProvider.value(value: exports),
             BlocProvider.value(value: cats),
           ],
           child: const MetricsView(),
         ),
       ),
     );
+    await settle(tester);
+  }
+
+  Future<void> tapExport(WidgetTester tester, String semantics) async {
+    final button = find.bySemanticsLabel(semantics);
+    await tester.ensureVisible(button.first);
+    await tester.tap(button.first);
     await settle(tester);
   }
 
@@ -207,5 +232,53 @@ void main() {
 
     expect(find.text('Not available for your role'), findsOneWidget);
     expect(find.text('Weekly Attended Participations'), findsNothing);
+  });
+
+  group('export', () {
+    testWidgets('an admin exports a block with the period and the filters '
+        'on screen', (tester) async {
+      when(() => export(any())).thenAnswer(
+        (_) async => const Right(AnalyticsCsv(fileName: 'f.csv', content: 'c')),
+      );
+      await pump(tester);
+
+      await tapExport(tester, 'Export Weekly Attended Participations as CSV');
+      await tapExport(tester, 'Export the figures of each event as CSV');
+
+      final requests = verify(
+        () => export(captureAny()),
+      ).captured.cast<MetricsExportRequest>();
+      expect(requests.map((r) => r.block), [
+        MetricsExportBlock.weekly,
+        MetricsExportBlock.events,
+      ]);
+      expect(requests.first.from, '2026-10-31');
+      expect(requests.first.to, '2026-11-27');
+      expect(find.text('The CSV file is downloading.'), findsOneWidget);
+    });
+
+    testWidgets('a failed export says so', (tester) async {
+      when(() => export(any())).thenAnswer(
+        (_) async => Left(apiFailure(422, 'ANALYTICS_RANGE_INVALID')),
+      );
+      await pump(tester);
+
+      await tapExport(tester, 'Export Weekly Attended Participations as CSV');
+
+      expect(find.textContaining('The period is not valid'), findsOneWidget);
+    });
+
+    testWidgets('a moderator sees no export action', (tester) async {
+      when(() => get(any())).thenAnswer(
+        (_) async => Right(
+          metricsOverview(access: const AnalyticsAccess.readOnly()),
+        ),
+      );
+
+      await pump(tester);
+
+      expect(find.text('Export CSV'), findsNothing);
+      expect(find.text('Weekly Attended Participations'), findsOneWidget);
+    });
   });
 }

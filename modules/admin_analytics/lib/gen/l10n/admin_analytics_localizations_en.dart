@@ -87,6 +87,17 @@ class AdminAnalyticsLocalizationsEn extends AdminAnalyticsLocalizations {
       'Check the connection and try again.';
 
   @override
+  String get analyticsExported => 'The CSV file is downloading.';
+
+  @override
+  String get analyticsExportFailed =>
+      'The file could not be exported. Try again in a moment.';
+
+  @override
+  String get analyticsExportForbidden =>
+      'Exporting is not available for your role.';
+
+  @override
   String get metricsTitle => 'Metrics';
 
   @override

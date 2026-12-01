@@ -234,5 +234,105 @@
   "profileValueCancelEvent": "Event cancelled",
   "profileValueApproveEvent": "Event approved",
   "profileValueDeclineEvent": "Event declined",
-  "profileValueLiftAutomatedDecision": "Automated decision lifted"
+  "profileValueLiftAutomatedDecision": "Automated decision lifted",
+  "dialogCancel": "Cancel",
+  "reasonLabel": "Reason",
+  "reasonHelper": "{max} characters at most, at least 5. It is recorded with the action.",
+  "@reasonHelper": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "reasonError": "Enter a reason of 5 to {max} characters.",
+  "@reasonError": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "failTitle": "The request did not go through",
+  "failForbidden": "This is not available for your role.",
+  "failOffline": "No connection. Check the network and try again.",
+  "failValidation": "Check the entered values and try again.",
+  "failUserNotFound": "This user was not found.",
+  "failGeneric": "Something went wrong. Try again.",
+  "failDsrPhoneMissing": "This account has no registered phone, so a code cannot be sent. The person uses the export or deletion in the app instead.",
+  "failDsrAlreadyOpen": "A request for this person is already open. Finish or wait for it first.",
+  "failOtpDeliveryFailed": "The code could not be sent. Try again in a moment.",
+  "failOtpCodeInvalid": "The code is wrong. After five wrong codes the request is rejected.",
+  "failDsrVerificationExpired": "The code expired or the request was rejected. It can never be executed; register a new one.",
+  "failDsrInvalidState": "The request is in another state now. The list was reloaded.",
+  "failDsrNotFound": "The request was not found.",
+  "failDsrNotVerified": "The request is not verified yet. Enter the code first.",
+  "failDeletionAlreadyRequested": "A deletion of this account is already running.",
+  "profileDataRequests": "Data requests",
+  "dsrTitle": "Data-subject requests",
+  "dsrSubtitle": "Export and deletion requests received outside the app",
+  "dsrCreate": "New request",
+  "dsrCreateSemantics": "Register a data-subject request",
+  "dsrColumnType": "Type",
+  "dsrColumnState": "Verification",
+  "dsrColumnReceived": "Received",
+  "dsrColumnDue": "Due",
+  "dsrColumnJob": "Job",
+  "dsrColumnActions": "Actions",
+  "dsrNoDueDate": "Not started",
+  "dsrEmptyTitle": "No requests",
+  "dsrEmptyDescription": "No data-subject request was registered for this person.",
+  "dsrKeptNote": "Data tied to an open complaint or a legal hold is kept with restricted access when a deletion runs; see the deletions list.",
+  "dsrKindExport": "Data export",
+  "dsrKindDeletion": "Account deletion",
+  "dsrKindLabel": "Request type",
+  "dsrChannelLabel": "Received by",
+  "dsrChannelEmail": "E-mail",
+  "dsrChannelLetter": "Letter",
+  "dsrChannelPhoneCall": "Phone call",
+  "dsrChannelOther": "Other",
+  "dsrNoteLabel": "Note (optional)",
+  "dsrStatusAwaiting": "Waiting for code",
+  "dsrStatusVerified": "Verified",
+  "dsrStatusExecuted": "Executed",
+  "dsrStatusRejected": "Rejected",
+  "dsrJobAwaiting": "A code was sent to the registered phone; it works for 30 minutes.",
+  "dsrJobVerified": "Ready to run",
+  "dsrJobRejected": "Rejected: it can never be executed.",
+  "dsrJobExportStarted": "Export started, due {date}. The JSON file is delivered in the app.",
+  "@dsrJobExportStarted": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dsrJobDeletionStarted": "Sign-in blocked, erasure due {date}. Data tied to a complaint or legal hold is kept.",
+  "@dsrJobDeletionStarted": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dsrCreateTitle": "Register a data-subject request",
+  "dsrCreateDescription": "A code is sent to the phone registered on the account. The person reads it back to you.",
+  "dsrCreateSubmit": "Register and send code",
+  "dsrCodeSent": "Code sent to the registered phone",
+  "dsrEnterCode": "Enter code",
+  "dsrVerifyTitle": "Enter the code",
+  "dsrVerifyDescription": "Ask the person for the six-digit code. After five wrong codes or 30 minutes the request is rejected for good.",
+  "dsrVerifySubmit": "Verify",
+  "dsrCodeLabel": "Code",
+  "dsrCodeHelper": "Six digits",
+  "dsrCodeSemantics": "Six-digit verification code the person read back",
+  "dsrVerified": "The request is verified",
+  "dsrExecuteExport": "Export data",
+  "dsrExecuteDeletion": "Execute deletion",
+  "dsrExecuteExportTitle": "Export the data?",
+  "dsrExecuteExportDescription": "A machine-readable JSON file is prepared and delivered to the person in the app within 10 working days.",
+  "dsrExecuteDeletionTitle": "Execute the deletion?",
+  "dsrExecuteDeletionDescription": "Sign-in is blocked at once and the erasure completes within 15 working days. Data tied to an open complaint or a legal hold is kept with restricted access. This cannot be undone.",
+  "dsrExportStarted": "Export started",
+  "dsrDeletionStarted": "Deletion started: sign-in is blocked"
 }
