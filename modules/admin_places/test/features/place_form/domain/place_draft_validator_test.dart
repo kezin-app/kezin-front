@@ -1,3 +1,4 @@
+import 'package:admin_places/src/features/place_form/domain/entities/place_draft.dart';
 import 'package:admin_places/src/features/place_form/domain/entities/place_form_issue.dart';
 import 'package:admin_places/src/features/place_form/domain/entities/place_hours.dart';
 import 'package:admin_places/src/features/place_form/domain/entities/place_text.dart';
@@ -208,6 +209,77 @@ void main() {
         PlaceFormField.season,
         PlaceFormField.entryText,
       });
+    });
+  });
+
+  group('photos', () {
+    PlacePhoto photo(
+      int i, {
+      String ru = 'a',
+      String kk = 'b',
+      String en = 'c',
+    }) => PlacePhoto(
+      mediaId: 'media-$i',
+      altText: PlaceText(ru: ru, kk: kk, en: en),
+    );
+
+    test('with alt text in the three languages they pass', () {
+      expect(
+        PlaceDraftValidator.validate(
+          natureDraft(photos: [photo(1), photo(2)]),
+        ),
+        isEmpty,
+      );
+    });
+
+    test('alt text missing in any language is refused for that photo', () {
+      final issues = PlaceDraftValidator.validate(
+        natureDraft(
+          photos: [
+            photo(1),
+            photo(2, kk: ' '),
+            photo(3, en: ''),
+          ],
+        ),
+      );
+      expect(
+        issues,
+        const [
+          PlaceFormIssue(
+            PlaceFormField.photoAltText,
+            PlaceFormIssueKind.required,
+            photoIndex: 1,
+          ),
+          PlaceFormIssue(
+            PlaceFormField.photoAltText,
+            PlaceFormIssueKind.required,
+            photoIndex: 2,
+          ),
+        ],
+      );
+    });
+
+    test('alt text over 120 characters is too long', () {
+      final issues = PlaceDraftValidator.validate(
+        natureDraft(photos: [photo(1, ru: 'x' * 121)]),
+      );
+      expect(
+        _kind(issues, PlaceFormField.photoAltText),
+        PlaceFormIssueKind.tooLong,
+      );
+    });
+
+    test('an 11th photo is refused', () {
+      final issues = PlaceDraftValidator.validate(
+        natureDraft(photos: [for (var i = 0; i < 11; i++) photo(i)]),
+      );
+      expect(_kind(issues, PlaceFormField.photos), PlaceFormIssueKind.invalid);
+      expect(
+        PlaceDraftValidator.validate(
+          natureDraft(photos: [for (var i = 0; i < 10; i++) photo(i)]),
+        ),
+        isEmpty,
+      );
     });
   });
 }

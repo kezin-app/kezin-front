@@ -189,6 +189,7 @@ void main() {
   });
 
   test('a photo needs alt text in the three languages', () {
+    catalog.registerMedia('media-1');
     expect(
       source.create(
         _request(

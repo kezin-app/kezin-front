@@ -533,4 +533,94 @@ class AdminPlacesLocalizationsRu extends AdminPlacesLocalizations {
   @override
   String get placeFormErrorValidation =>
       'Некоторые значения не подходят. Просмотрите форму и повторите.';
+
+  @override
+  String get placeFormSectionPhotos => 'Фотографии';
+
+  @override
+  String get placeFormPhotosHelper =>
+      'До 10 фотографий в форматах JPEG, PNG или HEIC, каждая до 10 МБ. Первая фотография — обложка. Для каждой нужен альтернативный текст на русском, казахском и английском.';
+
+  @override
+  String get placeFormPhotosFull =>
+      'У места 10 фотографий. Удалите одну, чтобы добавить другую.';
+
+  @override
+  String get placeFormPhotoUploadLabel => 'Добавить фотографию';
+
+  @override
+  String get placeFormPhotoUploadHint =>
+      'Перетащите файл сюда или выберите его';
+
+  @override
+  String get placeFormPhotoChoose => 'Выбрать файл';
+
+  @override
+  String get placeFormPhotoRequirements => 'JPEG, PNG или HEIC, до 10 МБ';
+
+  @override
+  String get placeFormPhotoUploading => 'Загрузка фотографии';
+
+  @override
+  String get placeFormPhotoRetry => 'Повторить';
+
+  @override
+  String get placeFormPhotoDismiss => 'Закрыть';
+
+  @override
+  String get placeFormPhotoCover => 'Обложка';
+
+  @override
+  String placeFormPhotoPosition(int position, int count) {
+    return 'Фотография $position из $count';
+  }
+
+  @override
+  String get placeFormPhotoAlt => 'Альтернативный текст';
+
+  @override
+  String get placeFormPhotoAltHelper =>
+      'Опишите фотографию для тех, кто пользуется программой чтения с экрана.';
+
+  @override
+  String get placeFormPhotoAltMissing =>
+      'Напишите альтернативный текст на русском, казахском и английском.';
+
+  @override
+  String placeFormPhotoMoveUp(int position) {
+    return 'Поднять фотографию $position';
+  }
+
+  @override
+  String placeFormPhotoMoveDown(int position) {
+    return 'Опустить фотографию $position';
+  }
+
+  @override
+  String placeFormPhotoRemove(int position) {
+    return 'Удалить фотографию $position';
+  }
+
+  @override
+  String placeFormPhotoDrag(int position) {
+    return 'Перетащите фотографию $position, чтобы изменить порядок';
+  }
+
+  @override
+  String get placeFormPhotoErrorTooLarge => 'Файл больше 10 МБ.';
+
+  @override
+  String get placeFormPhotoErrorFormat => 'Выберите файл JPEG, PNG или HEIC.';
+
+  @override
+  String get placeFormPhotoErrorUnreadable =>
+      'Файл не удалось прочитать как изображение.';
+
+  @override
+  String get placeFormPhotoErrorMissing =>
+      'Файл не дошёл до сервера. Повторите.';
+
+  @override
+  String get placeFormPhotoErrorUnavailable =>
+      'Хранилище фотографий недоступно. Повторите чуть позже.';
 }

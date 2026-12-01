@@ -19,10 +19,8 @@ abstract final class PlaceLocationPickerDialog {
     final bloc = context.read<PlaceLocationSearchBloc>();
     return showDialog<PlaceLocation>(
       context: context,
-      builder: (_) => BlocProvider.value(
-        value: bloc,
-        child: const _PlaceLocationPicker(),
-      ),
+      builder: (_) =>
+          BlocProvider.value(value: bloc, child: const _PlaceLocationPicker()),
     );
   }
 }
@@ -61,10 +59,9 @@ class _PlaceLocationPickerState extends State<_PlaceLocationPicker> {
                 label: l10n.placeFormPickerSearch,
                 placeholder: l10n.placeFormPickerSearchHint,
                 leadingIcon: KezinIcons.search,
-                onChanged: (query) =>
-                    context.read<PlaceLocationSearchBloc>().add(
-                      PlaceLocationSearchSubmittedEvent(query),
-                    ),
+                onChanged: (query) => context
+                    .read<PlaceLocationSearchBloc>()
+                    .add(PlaceLocationSearchSubmittedEvent(query)),
               ),
               results: state.results.isEmpty
                   ? (state.query.trim().length >= 2 &&

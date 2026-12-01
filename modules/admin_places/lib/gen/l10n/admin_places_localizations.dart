@@ -1057,6 +1057,150 @@ abstract class AdminPlacesLocalizations {
   /// In en, this message translates to:
   /// **'Some values are not accepted. Review the form and try again.'**
   String get placeFormErrorValidation;
+
+  /// No description provided for @placeFormSectionPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get placeFormSectionPhotos;
+
+  /// No description provided for @placeFormPhotosHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 10 photos, JPEG, PNG or HEIC, up to 10 MB each. The first photo is the cover. Every photo needs alt text in Russian, Kazakh and English.'**
+  String get placeFormPhotosHelper;
+
+  /// No description provided for @placeFormPhotosFull.
+  ///
+  /// In en, this message translates to:
+  /// **'The place has 10 photos. Remove one to add another.'**
+  String get placeFormPhotosFull;
+
+  /// No description provided for @placeFormPhotoUploadLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo'**
+  String get placeFormPhotoUploadLabel;
+
+  /// No description provided for @placeFormPhotoUploadHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop a file here or choose one'**
+  String get placeFormPhotoUploadHint;
+
+  /// No description provided for @placeFormPhotoChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file'**
+  String get placeFormPhotoChoose;
+
+  /// No description provided for @placeFormPhotoRequirements.
+  ///
+  /// In en, this message translates to:
+  /// **'JPEG, PNG or HEIC, up to 10 MB'**
+  String get placeFormPhotoRequirements;
+
+  /// No description provided for @placeFormPhotoUploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading the photo'**
+  String get placeFormPhotoUploading;
+
+  /// No description provided for @placeFormPhotoRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get placeFormPhotoRetry;
+
+  /// No description provided for @placeFormPhotoDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get placeFormPhotoDismiss;
+
+  /// No description provided for @placeFormPhotoCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover'**
+  String get placeFormPhotoCover;
+
+  /// No description provided for @placeFormPhotoPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {position} of {count}'**
+  String placeFormPhotoPosition(int position, int count);
+
+  /// No description provided for @placeFormPhotoAlt.
+  ///
+  /// In en, this message translates to:
+  /// **'Alt text'**
+  String get placeFormPhotoAlt;
+
+  /// No description provided for @placeFormPhotoAltHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the photo for people who use a screen reader.'**
+  String get placeFormPhotoAltHelper;
+
+  /// No description provided for @placeFormPhotoAltMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the alt text in Russian, Kazakh and English.'**
+  String get placeFormPhotoAltMissing;
+
+  /// No description provided for @placeFormPhotoMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move photo {position} up'**
+  String placeFormPhotoMoveUp(int position);
+
+  /// No description provided for @placeFormPhotoMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move photo {position} down'**
+  String placeFormPhotoMoveDown(int position);
+
+  /// No description provided for @placeFormPhotoRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo {position}'**
+  String placeFormPhotoRemove(int position);
+
+  /// No description provided for @placeFormPhotoDrag.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag photo {position} to change the order'**
+  String placeFormPhotoDrag(int position);
+
+  /// No description provided for @placeFormPhotoErrorTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is larger than 10 MB.'**
+  String get placeFormPhotoErrorTooLarge;
+
+  /// No description provided for @placeFormPhotoErrorFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a JPEG, PNG or HEIC file.'**
+  String get placeFormPhotoErrorFormat;
+
+  /// No description provided for @placeFormPhotoErrorUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be read as an image.'**
+  String get placeFormPhotoErrorUnreadable;
+
+  /// No description provided for @placeFormPhotoErrorMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The file did not reach the server. Try again.'**
+  String get placeFormPhotoErrorMissing;
+
+  /// No description provided for @placeFormPhotoErrorUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo storage is unavailable. Try again in a moment.'**
+  String get placeFormPhotoErrorUnavailable;
 }
 
 class _AdminPlacesLocalizationsDelegate

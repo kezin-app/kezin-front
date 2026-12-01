@@ -215,8 +215,16 @@ class FakePlaceFormRemoteDataSource implements PlaceFormRemoteDataSource {
         body.categoryIds.any((id) => !categoryIds.contains(id))) {
       throw _error('POST', 422, 'CATALOG_ITEM_INVALID', placeId);
     }
+    final ownMedia = {
+      for (final photo in _catalog.byId(placeId)?.photos ?? <AdminPlacePhoto>[])
+        photo.image.mediaId,
+    };
     if (body.photos.length > 10 ||
-        body.photos.any((photo) => photo.mediaId.isEmpty)) {
+        body.photos.any(
+          (photo) =>
+              !_catalog.knowsMedia(photo.mediaId) &&
+              !ownMedia.contains(photo.mediaId),
+        )) {
       throw _error('POST', 422, 'PLACE_PHOTO_INVALID', placeId);
     }
     final missingAlt = body.photos.any(

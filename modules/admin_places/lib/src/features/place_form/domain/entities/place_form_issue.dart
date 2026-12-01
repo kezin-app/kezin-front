@@ -15,6 +15,12 @@ enum PlaceFormField {
   entryText,
   howToGet,
   tips,
+
+  /// The alt text of a photo (see [PlaceFormIssue.photoIndex]).
+  photoAltText,
+
+  /// The photos as a whole: more than 10.
+  photos,
 }
 
 /// Why a field is refused.
@@ -34,13 +40,16 @@ enum PlaceFormIssueKind {
 
 /// What the form shows under a field.
 class PlaceFormIssue extends Equatable {
-  const PlaceFormIssue(this.field, this.kind);
+  const PlaceFormIssue(this.field, this.kind, {this.photoIndex});
 
   final PlaceFormField field;
   final PlaceFormIssueKind kind;
 
+  /// The photo (0-based) an alt text issue is about.
+  final int? photoIndex;
+
   @override
-  List<Object?> get props => [field, kind];
+  List<Object?> get props => [field, kind, photoIndex];
 }
 
 /// The limits the form and the use case share (`AdminPlaceUpsertRequest`).

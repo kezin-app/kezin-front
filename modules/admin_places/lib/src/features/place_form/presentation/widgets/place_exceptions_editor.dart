@@ -50,10 +50,7 @@ class PlaceExceptionsEditor extends StatelessWidget {
               onRemove: () => controller.removeException(exception),
             ),
           if (error != null)
-            Text(
-              error,
-              style: text.bodySmall?.copyWith(color: scheme.error),
-            ),
+            Text(error, style: text.bodySmall?.copyWith(color: scheme.error)),
           if (availability == KezinFieldAvailability.enabled)
             KezinButton(
               label: l10n.placeFormAddException,

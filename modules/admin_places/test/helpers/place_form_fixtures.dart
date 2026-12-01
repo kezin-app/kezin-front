@@ -37,6 +37,7 @@ PlaceDraft natureDraft({
   double? latitude = 43.05,
   double? longitude = 76.98,
   String address = 'Big Almaty Lake, Almaty',
+  List<PlacePhoto> photos = const [],
 }) => PlaceDraft(
   cityId: cityAlmaty.id,
   kind: PlaceKind.nature,
@@ -49,6 +50,7 @@ PlaceDraft natureDraft({
   longitude: longitude,
   access: access,
   howToGet: howToGet,
+  photos: photos,
   categoryIds: const ['category-hiking'],
 );
 
@@ -89,3 +91,13 @@ PlaceFormData formData({
   PlaceDetails? place,
   bool canEdit = true,
 }) => PlaceFormData(catalog: placeCatalog, place: place, canEdit: canEdit);
+
+/// Three photos, each with alt text in the three languages.
+List<PlacePhoto> threePhotos() => [
+  for (var i = 1; i <= 3; i++)
+    PlacePhoto(
+      mediaId: 'media-$i',
+      imageUrl: 'https://media.kezin.test/media-$i.jpg',
+      altText: PlaceText(ru: 'Фото $i', kk: 'Сурет $i', en: 'Photo $i'),
+    ),
+];

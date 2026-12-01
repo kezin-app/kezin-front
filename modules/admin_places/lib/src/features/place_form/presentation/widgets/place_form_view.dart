@@ -14,6 +14,7 @@ import 'package:admin_places/src/features/place_form/presentation/widgets/place_
 import 'package:admin_places/src/features/place_form/presentation/widgets/place_form_header.dart';
 import 'package:admin_places/src/features/place_form/presentation/widgets/place_hours_editor.dart';
 import 'package:admin_places/src/features/place_form/presentation/widgets/place_location_field.dart';
+import 'package:admin_places/src/features/place_form/presentation/widgets/place_photos_editor.dart';
 import 'package:admin_places/src/features/place_form/presentation/widgets/place_text_trio.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
@@ -386,6 +387,16 @@ class _PlaceFormViewState extends State<PlaceFormView> {
                                       ),
                                   ],
                                   onChanged: _controller.setCategories,
+                                ),
+                              ],
+                            ),
+                            _FormSection(
+                              title: l10n.placeFormSectionPhotos,
+                              children: [
+                                PlacePhotosEditor(
+                                  controller: _controller,
+                                  availability: availability,
+                                  issues: issues,
                                 ),
                               ],
                             ),

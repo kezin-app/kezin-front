@@ -6,13 +6,18 @@ import 'package:admin_places/src/features/place_form/domain/entities/place_draft
 import 'package:admin_places/src/features/place_form/domain/entities/place_hours.dart';
 import 'package:admin_places/src/features/place_form/domain/entities/place_text.dart';
 import 'package:admin_places/src/features/place_form/domain/repositories/place_form_repository.dart';
+import 'package:admin_places/src/features/place_form/domain/repositories/place_photo_repository.dart';
+import 'package:admin_places/src/features/place_form/domain/services/place_photo_drop_source.dart';
+import 'package:admin_places/src/features/place_form/domain/services/place_photo_picker.dart';
 import 'package:admin_places/src/features/place_form/domain/usecases/confirm_place_information_use_case.dart';
 import 'package:admin_places/src/features/place_form/domain/usecases/load_place_form_use_case.dart';
 import 'package:admin_places/src/features/place_form/domain/usecases/save_place_use_case.dart';
 import 'package:admin_places/src/features/place_form/domain/usecases/search_place_locations_use_case.dart';
+import 'package:admin_places/src/features/place_form/domain/usecases/upload_place_photo_use_case.dart';
 import 'package:admin_places/src/features/place_form/presentation/blocs/place_confirm/place_confirm_bloc.dart';
 import 'package:admin_places/src/features/place_form/presentation/blocs/place_form/place_form_bloc.dart';
 import 'package:admin_places/src/features/place_form/presentation/blocs/place_location_search/place_location_search_bloc.dart';
+import 'package:admin_places/src/features/place_form/presentation/blocs/place_photo_upload/place_photo_upload_bloc.dart';
 import 'package:admin_places/src/features/place_form/presentation/blocs/place_save/place_save_bloc.dart';
 import 'package:admin_places/src/features/place_form/presentation/screens/admin_place_form_screen.dart';
 import 'package:core/core.dart';
@@ -32,6 +37,15 @@ class _MockRepository extends Mock implements PlaceFormRepository {}
 
 class _MockSession extends Mock implements AdminStaffSessionContract {}
 
+class _NoDrops implements PlacePhotoDropSource {
+  @override
+  Stream<PlacePhotoDropEvent> get events => const Stream.empty();
+}
+
+class _MockPicker extends Mock implements PlacePhotoPicker {}
+
+class _MockPhotos extends Mock implements PlacePhotoRepository {}
+
 Future<void> _settle(WidgetTester tester) async {
   for (var i = 0; i < 8; i++) {
     await tester.pump(const Duration(milliseconds: 100));
@@ -49,6 +63,9 @@ void main() {
   late _MockRepository repository;
   late _MockSession session;
   late int closed;
+  late _MockPhotos photos;
+  late _MockPicker picker;
+  late PlacePhotoDropSource drops;
 
   setUpAll(() {
     registerFallbackValue(natureDraft());
@@ -58,6 +75,9 @@ void main() {
     repository = _MockRepository();
     session = _MockSession();
     closed = 0;
+    photos = _MockPhotos();
+    picker = _MockPicker();
+    drops = _NoDrops();
     when(() => session.currentStaff).thenReturn(
       const AdminCurrentStaff(
         userId: 'staff-1',
@@ -107,6 +127,10 @@ void main() {
     final search = PlaceLocationSearchBloc(
       SearchPlaceLocationsUseCase(repository),
     );
+    final upload = PlacePhotoUploadBloc(
+      UploadPlacePhotoUseCase(photos, picker, session),
+    );
+    addTearDown(upload.close);
     addTearDown(form.close);
     addTearDown(save.close);
     addTearDown(confirm.close);
@@ -123,14 +147,18 @@ void main() {
         ],
         supportedLocales: AdminPlacesLocalizations.supportedLocales,
         home: Scaffold(
-          body: MultiBlocProvider(
-            providers: [
-              BlocProvider.value(value: form),
-              BlocProvider.value(value: save),
-              BlocProvider.value(value: confirm),
-              BlocProvider.value(value: search),
-            ],
-            child: PlaceFormBody(onClose: () => closed++),
+          body: RepositoryProvider<PlacePhotoDropSource>.value(
+            value: drops,
+            child: MultiBlocProvider(
+              providers: [
+                BlocProvider.value(value: form),
+                BlocProvider.value(value: save),
+                BlocProvider.value(value: confirm),
+                BlocProvider.value(value: search),
+                BlocProvider.value(value: upload),
+              ],
+              child: PlaceFormBody(onClose: () => closed++),
+            ),
           ),
         ),
       ),

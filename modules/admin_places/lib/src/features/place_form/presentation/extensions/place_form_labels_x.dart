@@ -35,6 +35,12 @@ extension PlaceFormIssuesX on List<PlaceFormIssue> {
     }
     return null;
   }
+
+  /// Whether the alt text of the photo at [index] is refused.
+  bool refusesAltText(int index) => any(
+    (issue) =>
+        issue.field == PlaceFormField.photoAltText && issue.photoIndex == index,
+  );
 }
 
 /// What the server's stable error codes of the place form say to staff
@@ -54,6 +60,12 @@ extension PlaceFormFailureTextX on Failure {
       'PLACE_KIND_FIELDS_INVALID' => l10n.placeFormErrorKindFields,
       'PLACE_HOURS_INVALID' => l10n.placeFormErrorHours,
       'PLACE_PHOTO_INVALID' => l10n.placeFormErrorPhoto,
+      'MEDIA_TOO_LARGE' => l10n.placeFormPhotoErrorTooLarge,
+      'MEDIA_UNSUPPORTED_FORMAT' => l10n.placeFormPhotoErrorFormat,
+      'MEDIA_UNREADABLE' => l10n.placeFormPhotoErrorUnreadable,
+      'MEDIA_UPLOAD_MISSING' => l10n.placeFormPhotoErrorMissing,
+      'MEDIA_NOT_FOUND' => l10n.placeFormPhotoErrorMissing,
+      'DEPENDENCY_UNAVAILABLE' => l10n.placeFormPhotoErrorUnavailable,
       'PLACE_PHOTO_ALT_TEXT_REQUIRED' => l10n.placeFormErrorPhotoAlt,
       'CATALOG_ITEM_INVALID' => l10n.placeFormErrorCatalog,
       'VALIDATION_ERROR' => l10n.placeFormErrorValidation,

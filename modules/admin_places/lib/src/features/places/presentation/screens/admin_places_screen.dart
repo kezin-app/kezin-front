@@ -27,9 +27,7 @@ class AdminPlacesScreen extends StatelessWidget implements AutoRouteWrapper {
   @override
   Widget build(BuildContext context) => PlacesView(
     onOpenForm: (placeId) => context.router.push(
-      AdminPlaceFormRoute(
-        placeId: placeId ?? AdminPlacesPaths.newSegment,
-      ),
+      AdminPlaceFormRoute(placeId: placeId ?? AdminPlacesPaths.newSegment),
     ),
   );
 }

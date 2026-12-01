@@ -50,10 +50,7 @@ class PlaceHoursEditor extends StatelessWidget {
               onChanged: (intervals) => controller.setDay(day, intervals),
             ),
           if (error != null)
-            Text(
-              error,
-              style: text.bodySmall?.copyWith(color: scheme.error),
-            ),
+            Text(error, style: text.bodySmall?.copyWith(color: scheme.error)),
         ],
       ),
     );
