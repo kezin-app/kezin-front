@@ -4,7 +4,7 @@
 
 - Source: `kezin-app/kezin-project`,
   `_bmad-output/planning-artifacts/architecture/architecture-Kezin-2026-11-23/contracts/openapi.yaml`
-- Commit: `c9b3944a5335c80d99e245377ce8cdd1be53fdf6` (merge of PR #26, "docs/admin-contract")
+- Commit: `356d3519a94e2918b05dac86bcb1dd8c6c703aad` (last change of the contract file; adds `incident_registered` and `audit_chain_mismatch` to `AdminStaffAlertType`)
 
 Never edit the copy by hand; replace it with a newer version of the source
 file and regenerate.

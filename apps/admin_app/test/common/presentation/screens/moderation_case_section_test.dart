@@ -79,14 +79,14 @@ void main() {
   testWidgets('a case stays open while another section is shown', (
     tester,
   ) async {
-    await openQueue(tester, StaffRole.moderator);
+    await openQueue(tester, StaffRole.admin);
     await tester.tap(find.text('C-2026-0412'));
     await _wait(tester);
     expect(find.text('Case C-2026-0412'), findsOneWidget);
 
-    await tester.tap(find.text('Metrics'));
+    await tester.tap(find.text('Incidents'));
     await _wait(tester);
-    expect(find.text('Metrics is coming soon'), findsOneWidget);
+    expect(find.text('Incidents is coming soon'), findsOneWidget);
     expect(find.text('Case C-2026-0412'), findsNothing);
 
     // Back in the section, the case is still the screen on its stack, not

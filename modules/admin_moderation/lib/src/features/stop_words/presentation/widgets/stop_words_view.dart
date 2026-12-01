@@ -1,0 +1,285 @@
+import 'package:admin_moderation/src/common/presentation/extensions/admin_moderation_context_x.dart';
+import 'package:admin_moderation/src/features/stop_words/domain/entities/stop_word.dart';
+import 'package:admin_moderation/src/features/stop_words/presentation/blocs/stop_word_archive/stop_word_archive_bloc.dart';
+import 'package:admin_moderation/src/features/stop_words/presentation/blocs/stop_word_update/stop_word_update_bloc.dart';
+import 'package:admin_moderation/src/features/stop_words/presentation/blocs/stop_words/stop_words_bloc.dart';
+import 'package:admin_moderation/src/features/stop_words/presentation/extensions/stop_word_formatter.dart';
+import 'package:admin_moderation/src/features/stop_words/presentation/extensions/stop_word_labels_x.dart';
+import 'package:admin_moderation/src/features/stop_words/presentation/widgets/stop_word_add_dialog.dart';
+import 'package:admin_moderation/src/features/stop_words/presentation/widgets/stop_word_archive_dialog.dart';
+import 'package:admin_moderation/src/features/stop_words/presentation/widgets/stop_word_edit_dialog.dart';
+import 'package:core/core.dart';
+import 'package:design_system/design_system.dart';
+import 'package:design_system/ui_desktop.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/admin_navigation.dart';
+import 'package:shared/ui_desktop.dart';
+
+/// The stop-word list (BRQ-04 S5, R11): the KZ, RU and EN terms that screen
+/// events before publication, with their language, severity and dates,
+/// sortable by term and date and narrowed by language and severity. The
+/// header explains that a clear match refuses publication citing P19 and an
+/// ambiguous match sends the event to review. A moderator adds, edits and
+/// removes terms; Support sees the table without those buttons. A `403`
+/// shows "Not available for your role".
+class StopWordsView extends StatelessWidget {
+  const StopWordsView({super.key});
+
+  static const _languages = <StopWordLanguage?>[
+    null,
+    StopWordLanguage.kk,
+    StopWordLanguage.ru,
+    StopWordLanguage.en,
+  ];
+  static const _severities = <StopWordSeverity?>[
+    null,
+    StopWordSeverity.clear,
+    StopWordSeverity.ambiguous,
+  ];
+
+  Future<void> _add(BuildContext context) async {
+    final bloc = context.read<StopWordsBloc>();
+    final added = await StopWordAddDialog.show(context);
+    if (!added) return;
+    bloc.add(const StopWordsRefreshedEvent());
+    if (context.mounted) {
+      KezinSnackbar.show(
+        context,
+        message: context.l10n.stopWordAdded,
+        tone: KezinSnackbarTone.success,
+      );
+    }
+  }
+
+  Future<void> _edit(BuildContext context, StopWord word) async {
+    final bloc = context.read<StopWordsBloc>();
+    final updateBloc = context.read<StopWordUpdateBloc>();
+    final edited = await StopWordEditDialog.show(context, word: word);
+    bloc.add(const StopWordsRefreshedEvent());
+    if (!context.mounted) return;
+    if (edited) {
+      KezinSnackbar.show(
+        context,
+        message: context.l10n.stopWordSaved,
+        tone: KezinSnackbarTone.success,
+      );
+      return;
+    }
+    // Removed meanwhile: the list reloaded, and says why.
+    final failure = updateBloc.state.failure;
+    if (failure != null && failure.isStopWordStale) {
+      KezinSnackbar.show(
+        context,
+        message: failure.stopWordMessage(context.l10n),
+        tone: KezinSnackbarTone.error,
+      );
+    }
+  }
+
+  Future<void> _remove(BuildContext context, StopWord word) async {
+    final bloc = context.read<StopWordsBloc>();
+    final archiveBloc = context.read<StopWordArchiveBloc>();
+    final removed = await StopWordArchiveDialog.show(context, word: word);
+    bloc.add(const StopWordsRefreshedEvent());
+    if (!context.mounted) return;
+    if (removed) {
+      KezinSnackbar.show(
+        context,
+        message: context.l10n.stopWordRemoved,
+        tone: KezinSnackbarTone.success,
+      );
+      return;
+    }
+    final failure = archiveBloc.state.failure;
+    if (failure != null && failure.isStopWordStale) {
+      KezinSnackbar.show(
+        context,
+        message: failure.stopWordMessage(context.l10n),
+        tone: KezinSnackbarTone.error,
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final bloc = context.read<StopWordsBloc>();
+    final state = context.watch<StopWordsBloc>().state;
+    final failure = state.items.isEmpty ? state.failure : null;
+    if (failure != null && failure.isForbidden) {
+      return const Center(child: AdminNotAvailableState());
+    }
+    final offline = failure is NoConnectionFailure;
+    final loading = state.status.isLoading;
+    final format = StopWordFormatter(l10n);
+    final sorted = switch (state.sortKey) {
+      StopWordSortKey.term => 0,
+      StopWordSortKey.addedAt => 3,
+      StopWordSortKey.updatedAt => 4,
+    };
+    return Padding(
+      padding: const EdgeInsets.all(KezinSpacing.spacing24),
+      child: Semantics(
+        container: true,
+        explicitChildNodes: true,
+        label: l10n.stopWordsTableLabel,
+        child: KezinTable<StopWord>(
+          rows: state.items,
+          loading: loading,
+          sortColumnIndex: sorted,
+          sortAscending: state.ascending,
+          empty: KezinTableMessage(
+            title: l10n.stopWordsEmptyTitle,
+            description: l10n.stopWordsEmptyDescription,
+          ),
+          error: failure == null
+              ? null
+              : KezinTableMessage(
+                  title: offline
+                      ? l10n.caseOfflineTitle
+                      : l10n.stopWordsErrorTitle,
+                  description: offline
+                      ? l10n.caseOfflineDescription
+                      : l10n.stopWordsErrorDescription,
+                  actionLabel: l10n.caseRetry,
+                  onAction: () => bloc.add(const StopWordsRefreshedEvent()),
+                ),
+          header: KezinTableHeader(
+            title: l10n.stopWordsTitle,
+            description: l10n.stopWordsDescription,
+            recordCount: failure == null ? state.totalItems : null,
+            actions: [
+              KezinButton(
+                label: l10n.queueRefresh,
+                type: KezinButtonType.text,
+                onPressed: loading
+                    ? null
+                    : () => bloc.add(const StopWordsRefreshedEvent()),
+              ),
+              if (state.canEdit)
+                KezinButton(
+                  label: l10n.stopWordsAdd,
+                  expand: false,
+                  onPressed: () => _add(context),
+                ),
+            ],
+            filters: [
+              KezinSegmentedControl(
+                segments: [
+                  KezinSegment(label: l10n.stopWordsFilterAll),
+                  for (final language in StopWordLanguage.values)
+                    KezinSegment(label: language.label(l10n)),
+                ],
+                selectedIndex: _languages.indexOf(state.language),
+                onChanged: (index) => bloc.add(
+                  StopWordsFilterChangedEvent(
+                    language: _languages[index],
+                    severity: state.severity,
+                  ),
+                ),
+              ),
+              KezinSegmentedControl(
+                segments: [
+                  KezinSegment(label: l10n.stopWordsFilterAll),
+                  for (final severity in StopWordSeverity.values)
+                    KezinSegment(label: severity.label(l10n)),
+                ],
+                selectedIndex: _severities.indexOf(state.severity),
+                onChanged: (index) => bloc.add(
+                  StopWordsFilterChangedEvent(
+                    language: state.language,
+                    severity: _severities[index],
+                  ),
+                ),
+              ),
+            ],
+          ),
+          columns: [
+            KezinTableColumn<StopWord>(
+              label: l10n.stopWordsColumnTerm,
+              width: 256,
+              flex: 1,
+              onSort: () => bloc.add(
+                const StopWordsSortChangedEvent(StopWordSortKey.term),
+              ),
+              cellBuilder: (context, row) => KezinTableCell.text(row.term),
+            ),
+            KezinTableColumn<StopWord>(
+              label: l10n.stopWordsColumnLanguage,
+              width: 144,
+              cellBuilder: (context, row) =>
+                  KezinTableCell.text(row.language.label(l10n)),
+            ),
+            KezinTableColumn<StopWord>(
+              label: l10n.stopWordsColumnSeverity,
+              width: 160,
+              cellBuilder: (context, row) => KezinTableCell.status(
+                KezinStatusLabel(
+                  label: row.severity.label(l10n),
+                  tone: row.severity.tone,
+                ),
+              ),
+            ),
+            KezinTableColumn<StopWord>(
+              label: l10n.stopWordsColumnAdded,
+              width: 288,
+              onSort: () => bloc.add(
+                const StopWordsSortChangedEvent(StopWordSortKey.addedAt),
+              ),
+              cellBuilder: (context, row) =>
+                  KezinTableCell.text(format.added(row)),
+            ),
+            KezinTableColumn<StopWord>(
+              label: l10n.stopWordsColumnUpdated,
+              width: 288,
+              onSort: () => bloc.add(
+                const StopWordsSortChangedEvent(StopWordSortKey.updatedAt),
+              ),
+              cellBuilder: (context, row) =>
+                  KezinTableCell.text(format.updated(row)),
+            ),
+            if (state.canEdit)
+              KezinTableColumn<StopWord>(
+                label: l10n.stopWordsColumnActions,
+                width: 288,
+                cellBuilder: (context, row) => KezinTableCell.actions([
+                  KezinButton(
+                    label: l10n.stopWordEdit,
+                    type: KezinButtonType.outlined,
+                    size: KezinButtonSize.small,
+                    expand: false,
+                    semanticLabel: l10n.stopWordEditSemantics(row.term),
+                    onPressed: () => _edit(context, row),
+                  ),
+                  KezinButton(
+                    label: l10n.stopWordRemove,
+                    type: KezinButtonType.outlined,
+                    size: KezinButtonSize.small,
+                    expand: false,
+                    semanticLabel: l10n.stopWordRemoveSemantics(row.term),
+                    onPressed: () => _remove(context, row),
+                  ),
+                ]),
+              ),
+          ],
+          pagination: state.totalPages <= 1
+              ? null
+              : KezinDesktopPagination(
+                  currentIndex: (state.page - 1).clamp(
+                    0,
+                    state.totalPages - 1,
+                  ),
+                  pageCount: state.totalPages,
+                  rangeLabel: l10n.caseGroupPagination(
+                    state.page,
+                    state.totalPages,
+                  ),
+                  onChanged: (index) =>
+                      bloc.add(StopWordsPageChangedEvent(index + 1)),
+                ),
+        ),
+      ),
+    );
+  }
+}

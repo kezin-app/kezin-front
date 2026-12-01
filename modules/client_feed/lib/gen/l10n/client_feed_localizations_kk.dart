@@ -44,4 +44,53 @@ class ClientFeedLocalizationsKk extends ClientFeedLocalizations {
 
   @override
   String get onboardingLoadingDescription => 'Бір сәт.';
+
+  @override
+  String get nearYouExplanationTitle => 'Жақын іс-шараларды көрсету керек пе?';
+
+  @override
+  String get nearYouExplanationBody =>
+      'Kezin шамамен орналасқан жеріңізді тек жақын іс-шараларды жоғары көрсету үшін қолданады. Ол телефонда қалады және сақталмайды.';
+
+  @override
+  String get nearYouExplanationAllow => 'Рұқсат ету';
+
+  @override
+  String get nearYouExplanationNotNow => 'Қазір емес';
+
+  @override
+  String get districtPickerTitle => 'Ауданды таңдаңыз';
+
+  @override
+  String get districtPickerDescription =>
+      'Осы аудандағы іс-шаралар таспада жоғары тұрады.';
+
+  @override
+  String get districtPickerLoading => 'Аудандар жүктелуде';
+
+  @override
+  String get districtPickerRetry => 'Қайталау';
+
+  @override
+  String get districtPickerOfflineTitle => 'Байланыс жоқ';
+
+  @override
+  String get districtPickerErrorTitle => 'Аудандарды жүктеу мүмкін болмады';
+
+  @override
+  String get districtPickerEmptyTitle => 'Әзірге аудандар жоқ';
+
+  @override
+  String get districtPickerEmptyDescription =>
+      'Таспада бүкіл қаланың іс-шаралары көрсетіледі.';
+
+  @override
+  String get nearYouSettingsTitle => 'Kezin үшін геолокация өшірулі';
+
+  @override
+  String get nearYouSettingsMessage =>
+      'Таңдалған аудан қолданылады. Орналасқан жеріңізді қолдану үшін оны баптауда қосыңыз.';
+
+  @override
+  String get nearYouSettingsOpen => 'Баптауды ашу';
 }

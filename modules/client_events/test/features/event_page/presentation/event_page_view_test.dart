@@ -1,0 +1,468 @@
+import 'dart:async';
+
+import 'package:client_events/gen/l10n/client_events_localizations.dart';
+import 'package:client_events/src/features/event_page/domain/entities/event_lifecycle.dart';
+import 'package:client_events/src/features/event_page/domain/entities/event_map_point.dart';
+import 'package:client_events/src/features/event_page/domain/entities/event_page_detail.dart';
+import 'package:client_events/src/features/event_page/domain/failures/event_not_found_failure.dart';
+import 'package:client_events/src/features/event_page/domain/failures/event_page_rate_limited_failure.dart';
+import 'package:client_events/src/features/event_page/domain/usecases/get_event_page_use_case.dart';
+import 'package:client_events/src/features/event_page/presentation/blocs/event_page/event_page_bloc.dart';
+import 'package:client_events/src/features/event_page/presentation/helpers/event_page_links.dart';
+import 'package:client_events/src/features/event_page/presentation/widgets/event_page_map_layer.dart';
+import 'package:client_events/src/features/event_page/presentation/widgets/event_page_view.dart';
+import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
+import 'package:design_system/design_system.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:shared/shared.dart';
+
+import '../../../../../design_system/test/support/package_assets.dart';
+import '../support/event_page_fixtures.dart';
+
+class _MockUseCase extends Mock implements GetEventPageUseCase {}
+
+/// Words the product never uses (CLAUDE.md rule 4).
+final _forbidden = {
+  'en': RegExp('verified|safe|checked', caseSensitive: false),
+  'ru': RegExp('проверен|безопасн', caseSensitive: false),
+  'kk': RegExp('тексерілген|қауіпсіз', caseSensitive: false),
+};
+
+void main() {
+  usePackageAssets();
+
+  late _MockUseCase useCase;
+  late int backs;
+  late List<EventMapPoint> routes;
+  late int attributions;
+  late List<EventMapMarkerSpec> mapMarkers;
+
+  setUpAll(() => registerFallbackValue(const GetEventPageParams('x')));
+
+  setUp(() {
+    useCase = _MockUseCase();
+    backs = 0;
+    routes = [];
+    attributions = 0;
+    mapMarkers = [];
+  });
+
+  void answer(Either<Failure, EventPageDetail> result) =>
+      when(() => useCase(any())).thenAnswer((_) async => result);
+
+  /// A map layer without network: the real markers on a plain box.
+  Widget fakeMap(
+    BuildContext context,
+    List<EventMapMarkerSpec> markers,
+    VoidCallback onUnavailable,
+  ) {
+    mapMarkers = markers;
+    return Row(
+      children: [
+        for (final marker in markers)
+          KezinMapMarker(
+            kind: marker.kind,
+            semanticLabel: marker.semanticLabel,
+          ),
+        TextButton(
+          onPressed: onUnavailable,
+          child: const Text('tiles failed'),
+        ),
+      ],
+    );
+  }
+
+  Future<EventPageBloc> pump(
+    WidgetTester tester, {
+    String locale = 'en',
+    bool withMap = true,
+  }) async {
+    tester.view.physicalSize = const Size(600, 4000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final bloc = EventPageBloc('e-1', useCase)
+      ..add(const EventPageEvent.started());
+    addTearDown(() => unawaited(bloc.close()));
+    await tester.pumpWidget(
+      BlocProvider.value(
+        value: bloc,
+        child: MaterialApp(
+          locale: Locale(locale),
+          theme: KezinTheme.light(),
+          localizationsDelegates: const [
+            ...GlobalMaterialLocalizations.delegates,
+            ClientEventsLocalizations.delegate,
+            DesignSystemLocalizations.delegate,
+            SharedLocalizations.delegate,
+          ],
+          supportedLocales: ClientEventsLocalizations.supportedLocales,
+          home: Scaffold(
+            body: EventPageView(
+              onBack: () => backs++,
+              mapLayerBuilder: fakeMap,
+              onRoute: routes.add,
+              onAttributionTap: () => attributions++,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+    return bloc;
+  }
+
+  Finder text(String value) => find.text(value);
+
+  List<String> shownTexts(WidgetTester tester) => tester
+      .widgetList<Text>(find.byType(Text))
+      .map((widget) => widget.data ?? widget.textSpan?.toPlainText() ?? '')
+      .where((value) => value.isNotEmpty)
+      .toList();
+
+  group('content', () {
+    testWidgets('shows the public details of a published event', (
+      tester,
+    ) async {
+      answer(Right(eventDetail()));
+      await pump(tester);
+
+      expect(text('Sunday hike to Kok-Zhailau'), findsOneWidget);
+      expect(text('Hiking'), findsOneWidget);
+      expect(text('18–35'), findsOneWidget);
+      expect(
+        text('An easy hike with a picnic on top. Bring water.'),
+        findsOneWidget,
+      );
+      // 2026-12-06 08:00 – 13:00 in Almaty (UTC+5).
+      expect(
+        find.textContaining('Sun, Dec 6, 2026 · 08:00 – 13:00'),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining('Medeu, Almaty'),
+        findsOneWidget,
+      );
+      // joined_count + 1 of capacity (D-4): 4 joined, the organizer counts.
+      expect(
+        find.textContaining('5 of 12 going · 7 seats left'),
+        findsOneWidget,
+      );
+      expect(text('Languages: Russian, Kazakh'), findsOneWidget);
+      expect(text('Level: beginner'), findsOneWidget);
+      expect(text('Bring: Trekking shoes'), findsOneWidget);
+    });
+
+    testWidgets('the organizer block has stats and the Commercial badge', (
+      tester,
+    ) async {
+      answer(Right(eventDetail()));
+      await pump(tester);
+
+      expect(text('Aida Nur'), findsOneWidget);
+      expect(
+        text('6 events posted · 11 attended · Attendance 80 %'),
+        findsOneWidget,
+      );
+      expect(text('Commercial'), findsOneWidget);
+    });
+
+    testWidgets('the organizer shows a dash before 3 recorded events', (
+      tester,
+    ) async {
+      answer(
+        Right(
+          eventDetail(
+            organizer: const EventOrganizerInfoFixture().withoutRate,
+          ),
+        ),
+      );
+      await pump(tester);
+
+      expect(find.textContaining('Attendance —'), findsOneWidget);
+      expect(text('Commercial'), findsNothing);
+    });
+
+    testWidgets('no participant names or avatars, no organizer profile link', (
+      tester,
+    ) async {
+      answer(Right(eventDetail()));
+      await pump(tester);
+
+      expect(find.byType(KezinParticipantRow), findsNothing);
+      expect(find.byType(KezinAvatarStack), findsNothing);
+      // One avatar only: the organizer's, and it is not tappable.
+      expect(find.byType(KezinAvatar), findsOneWidget);
+      expect(
+        find.ancestor(
+          of: find.byType(KezinAvatar),
+          matching: find.byType(InkWell),
+        ),
+        findsNothing,
+      );
+    });
+
+    testWidgets('has no Join, Share or author actions yet', (tester) async {
+      answer(Right(eventDetail()));
+      await pump(tester);
+
+      expect(find.byType(KezinButton), findsOneWidget); // only "Route"
+      expect(text('Route'), findsOneWidget);
+    });
+
+    testWidgets('a full open event says Full and Waitlist', (tester) async {
+      answer(Right(eventDetail(joinedCount: 11, isFull: true)));
+      await pump(tester);
+
+      expect(
+        find.textContaining('12 of 12 going · Full · Waitlist'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('a full approval event shows Full without a waitlist', (
+      tester,
+    ) async {
+      answer(
+        Right(eventDetail(joinedCount: 11, isFull: true, waitlistOpen: false)),
+      );
+      await pump(tester);
+
+      expect(find.textContaining('12 of 12 going · Full'), findsOneWidget);
+      expect(find.textContaining('Waitlist'), findsNothing);
+    });
+
+    testWidgets('a completed event is marked ended and has no seats', (
+      tester,
+    ) async {
+      answer(Right(eventDetail(state: EventLifecycle.completed)));
+      await pump(tester);
+
+      expect(text('Event ended'), findsOneWidget);
+      expect(find.textContaining('going'), findsNothing);
+    });
+
+    testWidgets('a cancelled event shows its reason', (tester) async {
+      answer(
+        Right(
+          eventDetail(
+            state: EventLifecycle.cancelled,
+            cancelReasonLabel: 'Bad weather',
+          ),
+        ),
+      );
+      await pump(tester);
+
+      expect(text('Event cancelled'), findsOneWidget);
+      expect(text('Reason: Bad weather'), findsOneWidget);
+    });
+  });
+
+  group('map', () {
+    testWidgets(
+      'two distinct labelled markers, attribution and the route button',
+      (tester) async {
+        answer(Right(eventDetail()));
+        await pump(tester);
+
+        expect(
+          mapMarkers.map((marker) => marker.kind),
+          [KezinMapMarkerKind.meet, KezinMapMarkerKind.visit],
+        );
+        expect(
+          mapMarkers.map((marker) => marker.semanticLabel).toSet(),
+          hasLength(2),
+        );
+        expect(
+          text('Meeting point: Medeu parking (at the main gate)'),
+          findsOneWidget,
+        );
+        expect(text('Event: Kok-Zhailau, Almaty'), findsOneWidget);
+        expect(text('© OpenStreetMap contributors'), findsOneWidget);
+      },
+    );
+
+    testWidgets('an event without a Meeting Point has one marker', (
+      tester,
+    ) async {
+      answer(Right(eventDetail(meetingPoint: null)));
+      await pump(tester);
+
+      expect(mapMarkers.map((marker) => marker.kind), [
+        KezinMapMarkerKind.visit,
+      ]);
+      expect(find.textContaining('Meeting point'), findsNothing);
+    });
+
+    testWidgets('Route opens the Meeting Point, attribution its page', (
+      tester,
+    ) async {
+      answer(Right(eventDetail()));
+      await pump(tester);
+
+      await tester.tap(text('Route'));
+      await tester.tap(text('© OpenStreetMap contributors'));
+
+      expect(routes.single.address, 'Medeu parking');
+      expect(attributions, 1);
+    });
+
+    testWidgets('Route opens the Event Location without a Meeting Point', (
+      tester,
+    ) async {
+      answer(Right(eventDetail(meetingPoint: null)));
+      await pump(tester);
+
+      await tester.tap(text('Route'));
+
+      expect(routes.single.address, 'Kok-Zhailau, Almaty');
+    });
+
+    testWidgets('when the map fails the address text stays', (tester) async {
+      answer(Right(eventDetail()));
+      await pump(tester);
+
+      await tester.tap(text('tiles failed'));
+      await tester.pump();
+
+      expect(text('Map unavailable'), findsOneWidget);
+      expect(text('Event: Kok-Zhailau, Almaty'), findsOneWidget);
+      expect(
+        text('Meeting point: Medeu parking (at the main gate)'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('a catalog place shows the hours of the event date', (
+      tester,
+    ) async {
+      answer(Right(eventDetail(place: catalogPlace)));
+      await pump(tester);
+
+      expect(text('Medeu rink'), findsOneWidget);
+      expect(text('Venue · sports'), findsOneWidget);
+      // 24:00 reads as 00:00.
+      expect(text('Open 10:00–00:00'), findsOneWidget);
+    });
+
+    testWidgets('a closed place says so, with the date of the check', (
+      tester,
+    ) async {
+      answer(
+        Right(
+          eventDetail(
+            place: catalogPlace.copyWithHours(
+              closed: true,
+              checkedAt: DateTime(2026, 11, 12),
+            ),
+          ),
+        ),
+      );
+      await pump(tester);
+
+      expect(text('Closed on this date · as of Nov 12'), findsOneWidget);
+    });
+  });
+
+  group('states', () {
+    testWidgets('EVENT_NOT_FOUND shows "Event not found" and Back', (
+      tester,
+    ) async {
+      answer(const Left(EventNotFoundFailure(source: 'test')));
+      await pump(tester);
+
+      expect(text('Event not found'), findsOneWidget);
+      expect(text('Try again'), findsNothing);
+      await tester.tap(text('Back'));
+      expect(backs, 1);
+    });
+
+    testWidgets('offline shows the no connection state with Retry', (
+      tester,
+    ) async {
+      answer(const Left(NoConnectionFailure(source: 'test')));
+      final bloc = await pump(tester);
+
+      expect(text('No connection'), findsOneWidget);
+      answer(Right(eventDetail()));
+      await tester.tap(text('Try again'));
+      await tester.pump();
+      await tester.pump();
+
+      expect(bloc.state.event, isNotNull);
+      expect(text('Sunday hike to Kok-Zhailau'), findsOneWidget);
+    });
+
+    testWidgets('a rate limit says to try again in a minute', (tester) async {
+      answer(const Left(EventPageRateLimitedFailure(source: 'test')));
+      await pump(tester);
+
+      expect(text('Too many requests'), findsOneWidget);
+      expect(text('Try again in a minute.'), findsOneWidget);
+      expect(text('Try again'), findsOneWidget);
+    });
+
+    testWidgets('another failure shows the error with Retry', (tester) async {
+      answer(const Left(UnknownFailure(source: 'test')));
+      await pump(tester);
+
+      expect(text("Couldn't load the event"), findsOneWidget);
+      expect(text('Try again'), findsOneWidget);
+    });
+
+    testWidgets('while loading it shows the loading state', (tester) async {
+      final completer = Completer<Either<Failure, EventPageDetail>>();
+      when(() => useCase(any())).thenAnswer((_) => completer.future);
+      await pump(tester);
+
+      expect(text('Loading the event'), findsOneWidget);
+      completer.complete(Right(eventDetail()));
+      await tester.pump();
+      await tester.pump();
+      expect(text('Loading the event'), findsNothing);
+    });
+  });
+
+  group('localization', () {
+    for (final locale in ['en', 'ru', 'kk']) {
+      testWidgets('$locale uses no forbidden word', (tester) async {
+        answer(Right(eventDetail(place: catalogPlace)));
+        await pump(tester, locale: locale);
+
+        for (final value in shownTexts(tester)) {
+          expect(value, isNot(contains(_forbidden[locale])), reason: value);
+        }
+        expect(
+          find.textContaining('going'),
+          locale == 'en' ? findsOneWidget : findsNothing,
+        );
+      });
+    }
+  });
+
+  group('route links', () {
+    const point = EventMapPoint(
+      address: 'x',
+      latitude: 43.15,
+      longitude: 77.06,
+    );
+
+    test('Android and others use a geo URI with only the destination', () {
+      expect(
+        routeUri(point, platform: TargetPlatform.android).toString(),
+        'geo:43.15,77.06?q=43.15,77.06',
+      );
+    });
+
+    test('iOS uses Apple Maps with only the destination', () {
+      expect(
+        routeUri(point, platform: TargetPlatform.iOS).toString(),
+        'https://maps.apple.com/?daddr=43.15%2C77.06',
+      );
+    });
+  });
+}

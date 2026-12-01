@@ -31,6 +31,9 @@ import 'package:shared/shared.dart';
 /// [openRequestWall] for a guest; a [MyRequestsRouteContract] opens the list
 /// through [openMyRequests] (Story 102.10).
 ///
+/// An [EventRouteContract] opens the event page through [openEvent], for
+/// guests and users alike (Story 103.2, D5).
+///
 /// A [DataExportRouteContract] opens "Download my data" through
 /// [openDataExport] (Story 102.8).
 ///
@@ -56,6 +59,7 @@ ClientRouteRegistry buildClientRouteRegistry(
   void Function(String requestId)? openRequest,
   void Function(String requestId)? openRequestWall,
   void Function(MyRequestsRouteContract contract)? openMyRequests,
+  void Function(String eventId)? openEvent,
   Future<void> Function(PendingIntent intent)? savePendingIntent,
   void Function(Object error, StackTrace stackTrace)? onSaveError,
   Duration saveTimeout = const Duration(seconds: 2),
@@ -135,6 +139,11 @@ ClientRouteRegistry buildClientRouteRegistry(
         openRequestWall(contract.requestId);
       }
     });
+  }
+  if (openEvent != null) {
+    registry.register<EventRouteContract>(
+      (contract) => openEvent(contract.eventId),
+    );
   }
   if (openDataExport != null) {
     registry.register<DataExportRouteContract>(openDataExport);

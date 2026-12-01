@@ -10,6 +10,7 @@ import 'package:client_app/src/common/presentation/screens/root_navigation_scree
 import 'package:client_app/src/common/presentation/screens/splash_screen.dart';
 import 'package:client_app/src/common/presentation/screens/user_profile_screen.dart';
 import 'package:client_auth/client_auth.dart';
+import 'package:client_events/client_events.dart';
 import 'package:client_feed/client_feed.dart';
 import 'package:client_preferences/client_preferences.dart';
 import 'package:client_profile/client_profile.dart';
@@ -28,6 +29,9 @@ class ClientAppRouter extends RootStackRouter {
     // 102.2, D2): the public profile, or the wall for a guest.
     ...clientFeedRoutes,
     ...clientProfilePublicRoutes,
+    // Over the whole app, pushed by the `EventRouteContract` opener (Story
+    // 103.2, D5): guests and users open the same event page.
+    ...clientEventsPublicRoutes,
     AutoRoute(page: ProfileWallRoute.page, path: '/profile-wall'),
     AutoRoute(page: RequestWallRoute.page, path: '/request-wall'),
     AutoRoute(

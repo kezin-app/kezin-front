@@ -1,5 +1,6 @@
 import 'package:client_app/di/di.config.dart';
 import 'package:client_auth/client_auth.dart';
+import 'package:client_events/client_events.dart';
 import 'package:client_feed/client_feed.dart';
 import 'package:client_preferences/client_preferences.dart';
 import 'package:client_profile/client_profile.dart';
@@ -12,6 +13,7 @@ import 'package:injectable/injectable.dart';
   externalPackageModulesBefore: [
     ExternalModule(CorePackageModule),
     ExternalModule(ClientAuthPackageModule),
+    ExternalModule(ClientEventsPackageModule),
     ExternalModule(ClientProfilePackageModule),
     ExternalModule(ClientPreferencesPackageModule),
     ExternalModule(ClientFeedPackageModule),

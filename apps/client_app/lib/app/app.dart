@@ -24,6 +24,7 @@ import 'package:client_app/src/common/presentation/widgets/maintenance_overlay.d
 import 'package:client_app/src/common/presentation/widgets/maintenance_scope.dart';
 import 'package:client_app/src/common/presentation/widgets/mandatory_update_overlay.dart';
 import 'package:client_auth/client_auth.dart';
+import 'package:client_events/client_events.dart';
 import 'package:client_feed/client_feed.dart';
 import 'package:client_preferences/client_preferences.dart';
 import 'package:client_profile/client_profile.dart';
@@ -77,6 +78,7 @@ class _AppState extends State<App> {
     openRequest: _openRequest,
     openRequestWall: _openRequestWall,
     openMyRequests: _openMyRequests,
+    openEvent: _openEvent,
     savePendingIntent: (intent) async {
       final result = await sl<SavePendingIntentUseCase>()(intent);
       result.fold(
@@ -173,6 +175,10 @@ class _AppState extends State<App> {
 
   void _openMyRequests(MyRequestsRouteContract contract) =>
       unawaited(_appRouter.push(const MyRequestsRoute()));
+
+  /// The page of an event, for guests and users alike (Story 103.2, D5).
+  void _openEvent(String eventId) =>
+      unawaited(_appRouter.push(EventPageRoute(eventId: eventId)));
 
   /// "Download my data" (Story 102.8).
   void _openDataExport(DataExportRouteContract contract) =>

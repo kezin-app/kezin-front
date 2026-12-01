@@ -1,0 +1,89 @@
+{
+  "@@locale": "kk",
+  "analyticsTabsLabel": "Метрика бөлімдері",
+  "analyticsTabMetrics": "Метрикалар",
+  "analyticsRefresh": "Жаңарту",
+  "analyticsRetry": "Қайталау",
+  "analyticsPeriodLabel": "Кезең",
+  "analyticsPeriodApply": "Қолдану",
+  "analyticsPeriodCancel": "Болдырмау",
+  "analyticsFilterAll": "Барлығы",
+  "analyticsFilterCategory": "Санат",
+  "analyticsEventTypePublic": "Ашық",
+  "analyticsEventTypePrivate": "Жабық",
+  "analyticsPlatformIos": "iOS",
+  "analyticsPlatformAndroid": "Android",
+  "analyticsPlatformWeb": "Веб",
+  "analyticsNone": "—",
+  "analyticsNotAvailable": "жоқ",
+  "analyticsPercent": "{value} %",
+  "analyticsPagination": "{page}-бет, барлығы {total}",
+  "analyticsErrorTitle": "Көрсеткіштер жүктелмеді",
+  "analyticsErrorDescription": "Сәлден кейін қайталап көріңіз.",
+  "analyticsErrorRange": "Кезең дұрыс емес. Басталу күнін аяқталу күнінен кеш емес етіп таңдаңыз, арасы 400 күннен аспасын.",
+  "analyticsOfflineTitle": "Байланыс жоқ",
+  "analyticsOfflineDescription": "Байланысты тексеріп, қайталап көріңіз.",
+  "analyticsExported": "CSV файлы жүктелуде.",
+  "analyticsExportFailed": "Файлды шығару мүмкін болмады. Сәлден кейін қайталап көріңіз.",
+  "analyticsExportForbidden": "Шығару сіздің рөліңізге қолжетімді емес.",
+  "metricsTitle": "Метрикалар",
+  "metricsDescription": "Кезеңдегі іс-шаралардың қатысу көрсеткіштері. Бұл жиынтық деректер: аты-жөні, телефон нөмірлері және профиль сілтемелері жоқ.",
+  "metricsLastRecalculated": "Қайта есептелді: {time}",
+  "metricsEmptyDescription": "Басқа кезеңді немесе басқа сүзгілерді таңдаңыз.",
+  "metricsFilterType": "Іс-шара түрі",
+  "metricsFilterRecording": "Белгілеу күйі",
+  "metricsRecordingPending": "Әлі белгіленбеген",
+  "metricsRecordingRecorded": "Белгіленген",
+  "metricsRecordingNotRecorded": "Белгіленбеген",
+  "metricsExportCsv": "CSV шығару",
+  "metricsExportWeeklySemantics": "Weekly Attended Participations көрсеткішін CSV ретінде шығару",
+  "metricsExportEventsSemantics": "Әр іс-шара көрсеткіштерін CSV ретінде шығару",
+  "metricsWeeklyTitle": "Weekly Attended Participations",
+  "metricsWeeklyDescription": "Әр аптадағы іс-шаралардың қатысушы жазбалары (дүйсенбіден жексенбіге дейін, Алматы уақыты) және белгіленген әр іс-шара ұйымдастырушысының автоматты жазбасы.",
+  "metricsWeeklyTableLabel": "Апта бойынша Weekly Attended Participations",
+  "metricsWeeklyEmptyTitle": "Бұл кезеңде апталар жоқ",
+  "metricsColumnWeek": "Апта басталуы",
+  "metricsColumnAttended": "Қатысулар саны",
+  "metricsAttendanceTitle": "Іс-шара бойынша Attendance Rate",
+  "metricsAttendanceDescription": "Қатысушы жазбаларының келу растауларына қатынасы. Ұйымдастырушының автоматты жазбасы есепке алынбайды; растау болмаса көрсеткіш — жоқ.",
+  "metricsAttendanceTableLabel": "Іс-шара бойынша Attendance Rate",
+  "metricsFillTitle": "Іс-шара бойынша Fill Rate",
+  "metricsFillDescription": "Басталу кезіндегі қатысушылардың сыйымдылыққа қатынасы; сыйымдылыққа ұйымдастырушы кіреді.",
+  "metricsFillTableLabel": "Іс-шара бойынша Fill Rate",
+  "metricsEventsEmptyTitle": "Бұл кезеңде іс-шаралар жоқ",
+  "metricsColumnEventId": "Іс-шара ID",
+  "metricsColumnType": "Түрі",
+  "metricsColumnCategory": "Санат",
+  "metricsColumnStart": "Басталу күні",
+  "metricsColumnRecording": "Белгілеу күйі",
+  "metricsColumnRecords": "Қатысушы жазбалары",
+  "metricsColumnConfirmations": "Растаулар",
+  "metricsColumnAttendanceRate": "Attendance Rate",
+  "metricsColumnAtStart": "Басталуындағы қатысушылар",
+  "metricsColumnCapacity": "Сыйымдылық",
+  "metricsColumnFillRate": "Fill Rate",
+  "@analyticsPercent": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "@analyticsPagination": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@metricsLastRecalculated": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  }
+}
