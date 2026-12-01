@@ -583,5 +583,44 @@
   "incidentChannelInApp": "приложение",
   "incidentChannelPush": "пуш",
   "incidentChannelSms": "SMS",
-  "incidentChecklistDone": "Выполнено"
+  "incidentChecklistDone": "Выполнено",
+  "incidentCloseSection": "Закрытие инцидента",
+  "incidentCloseSectionHint": "Закройте его с причиной и исправлением. Закрытый инцидент нельзя открыть заново, изменить или удалить.",
+  "incidentCloseButton": "Закрыть инцидент",
+  "incidentCloseTitle": "Закрытие инцидента",
+  "incidentCloseDescription": "Опишите причину и исправление. После закрытия инцидент нельзя открыть заново, изменить или удалить.",
+  "incidentCloseNotBreachNote": "Оценка показала, что персональные данные не затронуты. Инцидент закроется как не нарушение защиты персональных данных, без уведомления уполномоченного органа.",
+  "incidentCloseRootCause": "Первопричина",
+  "incidentCloseFix": "Исправление",
+  "incidentCloseJustification": "Почему это не нарушение защиты персональных данных",
+  "incidentCloseTextHelper": "От 5 до 4000 символов.",
+  "incidentCloseTextError": "Введите от 5 до 4000 символов.",
+  "incidentCloseSubmit": "Закрыть инцидент",
+  "incidentCloseCancel": "Отмена",
+  "incidentCloseErrorTitle": "Не удалось закрыть",
+  "incidentErrorStepsIncomplete": "Инцидент пока нельзя закрыть. Не хватает: {steps}.",
+  "@incidentErrorStepsIncomplete": {
+    "placeholders": {
+      "steps": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentErrorStepsIncompleteGeneric": "Инцидент пока нельзя закрыть: не хватает шагов.",
+  "incidentClosedTitle": "Инцидент закрыт",
+  "incidentClosedMessage": "Закрыт {time}, закрыл: {who}. Его нельзя открыть заново, изменить или удалить.",
+  "@incidentClosedMessage": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentClosedSection": "Запись о закрытии",
+  "incidentFactRootCause": "Первопричина",
+  "incidentFactFix": "Исправление",
+  "incidentFactJustification": "Почему это не нарушение защиты персональных данных"
 }

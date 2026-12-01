@@ -2779,6 +2779,138 @@ abstract class AdminComplianceLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get incidentChecklistDone;
+
+  /// No description provided for @incidentCloseSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the incident'**
+  String get incidentCloseSection;
+
+  /// No description provided for @incidentCloseSectionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Close it with the root cause and the fix. A closed incident cannot be reopened, edited or deleted.'**
+  String get incidentCloseSectionHint;
+
+  /// No description provided for @incidentCloseButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Close incident'**
+  String get incidentCloseButton;
+
+  /// No description provided for @incidentCloseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the incident'**
+  String get incidentCloseTitle;
+
+  /// No description provided for @incidentCloseDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the root cause and the fix. After closing, the incident cannot be reopened, edited or deleted.'**
+  String get incidentCloseDescription;
+
+  /// No description provided for @incidentCloseNotBreachNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The assessment found no personal data affected. The incident closes as not a personal-data breach, without notifying the authorized body.'**
+  String get incidentCloseNotBreachNote;
+
+  /// No description provided for @incidentCloseRootCause.
+  ///
+  /// In en, this message translates to:
+  /// **'Root cause'**
+  String get incidentCloseRootCause;
+
+  /// No description provided for @incidentCloseFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix'**
+  String get incidentCloseFix;
+
+  /// No description provided for @incidentCloseJustification.
+  ///
+  /// In en, this message translates to:
+  /// **'Why it is not a personal-data breach'**
+  String get incidentCloseJustification;
+
+  /// No description provided for @incidentCloseTextHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'5 to 4000 characters.'**
+  String get incidentCloseTextHelper;
+
+  /// No description provided for @incidentCloseTextError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 5 to 4000 characters.'**
+  String get incidentCloseTextError;
+
+  /// No description provided for @incidentCloseSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Close incident'**
+  String get incidentCloseSubmit;
+
+  /// No description provided for @incidentCloseCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get incidentCloseCancel;
+
+  /// No description provided for @incidentCloseErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not close'**
+  String get incidentCloseErrorTitle;
+
+  /// No description provided for @incidentErrorStepsIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'The incident cannot be closed yet. Missing: {steps}.'**
+  String incidentErrorStepsIncomplete(String steps);
+
+  /// No description provided for @incidentErrorStepsIncompleteGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'The incident cannot be closed yet: some steps are missing.'**
+  String get incidentErrorStepsIncompleteGeneric;
+
+  /// No description provided for @incidentClosedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Incident closed'**
+  String get incidentClosedTitle;
+
+  /// No description provided for @incidentClosedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed {time} by {who}. It cannot be reopened, edited or deleted.'**
+  String incidentClosedMessage(String time, String who);
+
+  /// No description provided for @incidentClosedSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing record'**
+  String get incidentClosedSection;
+
+  /// No description provided for @incidentFactRootCause.
+  ///
+  /// In en, this message translates to:
+  /// **'Root cause'**
+  String get incidentFactRootCause;
+
+  /// No description provided for @incidentFactFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix'**
+  String get incidentFactFix;
+
+  /// No description provided for @incidentFactJustification.
+  ///
+  /// In en, this message translates to:
+  /// **'Why it is not a personal-data breach'**
+  String get incidentFactJustification;
 }
 
 class _AdminComplianceLocalizationsDelegate

@@ -293,6 +293,31 @@ final class Incident extends Equatable {
 
   String get incidentId => summary.incidentId;
 
+  /// Whether the incident is closed: nothing can change it any more (R6).
+  bool get isClosed => summary.status == IncidentStatus.closed;
+
+  /// The checklist steps still open that the closing needs (BRQ-13 S5 step 4,
+  /// A14): an unassessed incident needs its assessment; a personal-data
+  /// breach needs both notifications and the remediation; an incident that
+  /// is not a breach needs no notification. Used to explain a refusal of the
+  /// server (`INCIDENT_STEPS_INCOMPLETE`); the server decides.
+  List<IncidentStepKind> get stepsMissingToClose {
+    final required = switch (summary.classification) {
+      IncidentClassification.undetermined => const [IncidentStepKind.assess],
+      IncidentClassification.personalDataBreach => const [
+        IncidentStepKind.notifyAuthority,
+        IncidentStepKind.notifyUsers,
+        IncidentStepKind.remediate,
+      ],
+      IncidentClassification.notPersonalDataBreach =>
+        const <IncidentStepKind>[],
+    };
+    return [
+      for (final kind in required)
+        if (!checklist.any((item) => item.kind == kind && item.done)) kind,
+    ];
+  }
+
   @override
   List<Object?> get props => [
     summary,
@@ -456,4 +481,28 @@ abstract final class IncidentStepRules {
   static const evidenceMax = 500;
   static const noticeTextMax = 1000;
   static const userIdsMax = 100000;
+}
+
+/// What staff type to close an incident (BRQ-13 S5 step 4, A14).
+final class CloseIncidentRequest extends Equatable {
+  const CloseIncidentRequest({
+    required this.rootCause,
+    required this.fix,
+    this.notBreachJustification,
+  });
+
+  final String rootCause;
+  final String fix;
+
+  /// Required for an incident assessed as not a personal-data breach.
+  final String? notBreachJustification;
+
+  @override
+  List<Object?> get props => [rootCause, fix, notBreachJustification];
+}
+
+/// The limits of `AdminIncidentCloseRequest`.
+abstract final class IncidentCloseRules {
+  static const textMin = 5;
+  static const textMax = 4000;
 }

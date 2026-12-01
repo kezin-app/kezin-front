@@ -583,5 +583,44 @@
   "incidentChannelInApp": "қолданба",
   "incidentChannelPush": "push-хабарлама",
   "incidentChannelSms": "SMS-хабарлама",
-  "incidentChecklistDone": "Орындалды"
+  "incidentChecklistDone": "Орындалды",
+  "incidentCloseSection": "Инцидентті жабу",
+  "incidentCloseSectionHint": "Оны себебімен және түзетуімен жабыңыз. Жабылған инцидентті қайта ашуға, өзгертуге немесе жоюға болмайды.",
+  "incidentCloseButton": "Инцидентті жабу",
+  "incidentCloseTitle": "Инцидентті жабу",
+  "incidentCloseDescription": "Себебі мен түзетуін жазыңыз. Жабылғаннан кейін инцидентті қайта ашуға, өзгертуге немесе жоюға болмайды.",
+  "incidentCloseNotBreachNote": "Бағалау дербес деректерге әсер етпегенін көрсетті. Инцидент дербес деректерді қорғаудың бұзылуы емес ретінде, уәкілетті органды хабардар етусіз жабылады.",
+  "incidentCloseRootCause": "Негізгі себебі",
+  "incidentCloseFix": "Түзету",
+  "incidentCloseJustification": "Неге бұл дербес деректерді қорғаудың бұзылуы емес",
+  "incidentCloseTextHelper": "5-тен 4000 таңбаға дейін.",
+  "incidentCloseTextError": "5-тен 4000 таңбаға дейін енгізіңіз.",
+  "incidentCloseSubmit": "Инцидентті жабу",
+  "incidentCloseCancel": "Бас тарту",
+  "incidentCloseErrorTitle": "Жабу мүмкін болмады",
+  "incidentErrorStepsIncomplete": "Инцидентті әзірге жабуға болмайды. Жетіспейді: {steps}.",
+  "@incidentErrorStepsIncomplete": {
+    "placeholders": {
+      "steps": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentErrorStepsIncompleteGeneric": "Инцидентті әзірге жабуға болмайды: қадамдар жетіспейді.",
+  "incidentClosedTitle": "Инцидент жабылды",
+  "incidentClosedMessage": "{time} жабылды, жапқан: {who}. Оны қайта ашуға, өзгертуге немесе жоюға болмайды.",
+  "@incidentClosedMessage": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentClosedSection": "Жабу туралы жазба",
+  "incidentFactRootCause": "Негізгі себебі",
+  "incidentFactFix": "Түзету",
+  "incidentFactJustification": "Неге бұл дербес деректерді қорғаудың бұзылуы емес"
 }
