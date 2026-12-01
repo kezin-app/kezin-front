@@ -1,6 +1,7 @@
 import 'package:admin_moderation/src/features/staff_alerts/presentation/blocs/staff_alert_read/staff_alert_read_bloc.dart';
 import 'package:admin_moderation/src/features/staff_alerts/presentation/blocs/staff_alerts/staff_alerts_bloc.dart';
 import 'package:admin_moderation/src/features/staff_alerts/presentation/widgets/staff_alerts_view.dart';
+import 'package:admin_moderation/src/features/staff_alerts/web_push/presentation/widgets/staff_web_push_notice.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -27,5 +28,10 @@ class AdminStaffAlertsScreen extends StatelessWidget
   );
 
   @override
-  Widget build(BuildContext context) => const StaffAlertsView();
+  Widget build(BuildContext context) => const Column(
+    children: [
+      StaffWebPushNotice(),
+      Expanded(child: StaffAlertsView()),
+    ],
+  );
 }

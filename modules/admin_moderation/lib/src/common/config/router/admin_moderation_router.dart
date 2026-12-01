@@ -3,6 +3,7 @@ import 'package:admin_moderation/src/features/case/presentation/screens/admin_ca
 import 'package:admin_moderation/src/features/case/presentation/screens/admin_case_screen.dart';
 import 'package:admin_moderation/src/features/case/presentation/screens/admin_invitation_file_screen.dart';
 import 'package:admin_moderation/src/features/queue/presentation/screens/admin_queue_screen.dart';
+import 'package:admin_moderation/src/features/queue/presentation/screens/admin_user_action_screen.dart';
 import 'package:admin_moderation/src/features/staff_alerts/presentation/screens/admin_staff_alerts_screen.dart';
 import 'package:admin_moderation/src/features/stop_words/presentation/screens/admin_stop_words_screen.dart';
 import 'package:auto_route/auto_route.dart';
@@ -42,6 +43,10 @@ final List<AutoRoute> adminModerationRoutes = [
         path: '${AdminModerationPaths.casesSegment}/:caseId',
       ),
       AutoRoute(
+        page: AdminUserActionRoute.page,
+        path: '${AdminModerationPaths.userActionSegment}/:userId',
+      ),
+      AutoRoute(
         page: AdminCaseGroupRoute.page,
         path: '${AdminModerationPaths.groupsSegment}/:groupId',
       ),
@@ -76,6 +81,7 @@ abstract final class AdminModerationPaths {
   static const ageReviewsSegment = 'age-reviews';
   static const alertsSegment = 'alerts';
   static const stopWordsSegment = 'stop-words';
+  static const userActionSegment = 'user-action';
 
   static const queue = 'moderation';
   static const cases = 'moderation/cases';
@@ -84,10 +90,20 @@ abstract final class AdminModerationPaths {
   static const ageReviews = 'moderation/age-reviews';
   static const alerts = 'moderation/alerts';
   static const stopWords = 'moderation/stop-words';
+  static const userAction = 'moderation/user-action';
 
   /// The absolute path of a case, a group or an invitation file.
-  static String caseOf(String caseId) =>
-      '/home/$cases/${Uri.encodeComponent(caseId)}';
+  ///
+  /// With [applyAction] the case opens the action dialog once it is loaded
+  /// (the one-step action from a user's profile).
+  static String caseOf(String caseId, {bool applyAction = false}) =>
+      '/home/$cases/${Uri.encodeComponent(caseId)}'
+      '${applyAction ? '?applyAction=true' : ''}';
+
+  /// The absolute path of the step that opens a case on a user and then the
+  /// action dialog.
+  static String userActionOf(String userId) =>
+      '/home/$userAction/${Uri.encodeComponent(userId)}';
   static String groupOf(String groupId) =>
       '/home/$groups/${Uri.encodeComponent(groupId)}';
   static String fileOf(String groupId) =>
@@ -127,6 +143,9 @@ void registerAdminModerationRoutes(
     )
     ..register<AdminStaffAlertsRouteContract>(
       (contract) => open(AdminModerationPaths.alertsPath),
+    )
+    ..register<AdminUserActionRouteContract>(
+      (contract) => open(AdminModerationPaths.userActionOf(contract.userId)),
     )
     ..register<AdminStopWordsRouteContract>(
       (contract) => open(AdminModerationPaths.stopWordsPath),
