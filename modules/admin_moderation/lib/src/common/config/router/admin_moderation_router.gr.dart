@@ -85,12 +85,18 @@ class AdminCaseGroupRouteArgs {
 class AdminCaseRoute extends PageRouteInfo<AdminCaseRouteArgs> {
   AdminCaseRoute({
     required String caseId,
+    bool applyAction = false,
     Key? key,
     List<PageRouteInfo>? children,
   }) : super(
          AdminCaseRoute.name,
-         args: AdminCaseRouteArgs(caseId: caseId, key: key),
+         args: AdminCaseRouteArgs(
+           caseId: caseId,
+           applyAction: applyAction,
+           key: key,
+         ),
          rawPathParams: {'caseId': caseId},
+         rawQueryParams: {'applyAction': applyAction},
          initialChildren: children,
        );
 
@@ -100,38 +106,53 @@ class AdminCaseRoute extends PageRouteInfo<AdminCaseRouteArgs> {
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
+      final queryParams = data.queryParams;
       final args = data.argsAs<AdminCaseRouteArgs>(
-        orElse: () =>
-            AdminCaseRouteArgs(caseId: pathParams.getString('caseId')),
+        orElse: () => AdminCaseRouteArgs(
+          caseId: pathParams.getString('caseId'),
+          applyAction: queryParams.getBool('applyAction', false),
+        ),
       );
       return WrappedRoute(
-        child: AdminCaseScreen(caseId: args.caseId, key: args.key),
+        child: AdminCaseScreen(
+          caseId: args.caseId,
+          applyAction: args.applyAction,
+          key: args.key,
+        ),
       );
     },
   );
 }
 
 class AdminCaseRouteArgs {
-  const AdminCaseRouteArgs({required this.caseId, this.key});
+  const AdminCaseRouteArgs({
+    required this.caseId,
+    this.applyAction = false,
+    this.key,
+  });
 
   final String caseId;
+
+  final bool applyAction;
 
   final Key? key;
 
   @override
   String toString() {
-    return 'AdminCaseRouteArgs{caseId: $caseId, key: $key}';
+    return 'AdminCaseRouteArgs{caseId: $caseId, applyAction: $applyAction, key: $key}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! AdminCaseRouteArgs) return false;
-    return caseId == other.caseId && key == other.key;
+    return caseId == other.caseId &&
+        applyAction == other.applyAction &&
+        key == other.key;
   }
 
   @override
-  int get hashCode => caseId.hashCode ^ key.hashCode;
+  int get hashCode => caseId.hashCode ^ applyAction.hashCode ^ key.hashCode;
 }
 
 /// generated route for
@@ -220,4 +241,74 @@ class AdminStaffAlertsRoute extends PageRouteInfo<void> {
       return WrappedRoute(child: const AdminStaffAlertsScreen());
     },
   );
+}
+
+/// generated route for
+/// [AdminStopWordsScreen]
+class AdminStopWordsRoute extends PageRouteInfo<void> {
+  const AdminStopWordsRoute({List<PageRouteInfo>? children})
+    : super(AdminStopWordsRoute.name, initialChildren: children);
+
+  static const String name = 'AdminStopWordsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return WrappedRoute(child: const AdminStopWordsScreen());
+    },
+  );
+}
+
+/// generated route for
+/// [AdminUserActionScreen]
+class AdminUserActionRoute extends PageRouteInfo<AdminUserActionRouteArgs> {
+  AdminUserActionRoute({
+    required String userId,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         AdminUserActionRoute.name,
+         args: AdminUserActionRouteArgs(userId: userId, key: key),
+         rawPathParams: {'userId': userId},
+         initialChildren: children,
+       );
+
+  static const String name = 'AdminUserActionRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<AdminUserActionRouteArgs>(
+        orElse: () =>
+            AdminUserActionRouteArgs(userId: pathParams.getString('userId')),
+      );
+      return WrappedRoute(
+        child: AdminUserActionScreen(userId: args.userId, key: args.key),
+      );
+    },
+  );
+}
+
+class AdminUserActionRouteArgs {
+  const AdminUserActionRouteArgs({required this.userId, this.key});
+
+  final String userId;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'AdminUserActionRouteArgs{userId: $userId, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AdminUserActionRouteArgs) return false;
+    return userId == other.userId && key == other.key;
+  }
+
+  @override
+  int get hashCode => userId.hashCode ^ key.hashCode;
 }

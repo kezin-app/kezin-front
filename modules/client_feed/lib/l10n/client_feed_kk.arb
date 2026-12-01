@@ -10,5 +10,20 @@
   "onboardingLoadingTitle": "Жүктелуде",
   "onboardingOfflineTitle": "Байланыс жоқ",
   "onboardingErrorTitle": "Нұсқаларды жүктеу мүмкін болмады",
-  "onboardingLoadingDescription": "Бір сәт."
+  "onboardingLoadingDescription": "Бір сәт.",
+  "nearYouExplanationTitle": "Жақын іс-шараларды көрсету керек пе?",
+  "nearYouExplanationBody": "Kezin шамамен орналасқан жеріңізді тек жақын іс-шараларды жоғары көрсету үшін қолданады. Ол телефонда қалады және сақталмайды.",
+  "nearYouExplanationAllow": "Рұқсат ету",
+  "nearYouExplanationNotNow": "Қазір емес",
+  "districtPickerTitle": "Ауданды таңдаңыз",
+  "districtPickerDescription": "Осы аудандағы іс-шаралар таспада жоғары тұрады.",
+  "districtPickerLoading": "Аудандар жүктелуде",
+  "districtPickerRetry": "Қайталау",
+  "districtPickerOfflineTitle": "Байланыс жоқ",
+  "districtPickerErrorTitle": "Аудандарды жүктеу мүмкін болмады",
+  "districtPickerEmptyTitle": "Әзірге аудандар жоқ",
+  "districtPickerEmptyDescription": "Таспада бүкіл қаланың іс-шаралары көрсетіледі.",
+  "nearYouSettingsTitle": "Kezin үшін геолокация өшірулі",
+  "nearYouSettingsMessage": "Таңдалған аудан қолданылады. Орналасқан жеріңізді қолдану үшін оны баптауда қосыңыз.",
+  "nearYouSettingsOpen": "Баптауды ашу"
 }

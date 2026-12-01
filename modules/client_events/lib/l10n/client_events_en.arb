@@ -1,0 +1,343 @@
+{
+  "@@locale": "en",
+  "eventPageTitle": "Event",
+  "@eventPageTitle": {
+    "description": "Title of the event page app bar."
+  },
+  "eventPageLoadingTitle": "Loading the event",
+  "@eventPageLoadingTitle": {
+    "description": "Title of the loading state."
+  },
+  "eventPageLoadingDescription": "Just a moment.",
+  "@eventPageLoadingDescription": {
+    "description": "Description of the loading state."
+  },
+  "eventPageNotFoundTitle": "Event not found",
+  "@eventPageNotFoundTitle": {
+    "description": "Title when the event is unknown, hidden or unavailable (BRQ-03 A8, BRQ-01 AC14)."
+  },
+  "eventPageNotFoundDescription": "It may have been removed or is no longer available.",
+  "@eventPageNotFoundDescription": {
+    "description": "Description of the not found state."
+  },
+  "eventPageBack": "Back",
+  "@eventPageBack": {
+    "description": "Back action of the not found and error states."
+  },
+  "eventPageRetry": "Try again",
+  "@eventPageRetry": {
+    "description": "Retry action of the error states."
+  },
+  "eventPageErrorTitle": "Couldn't load the event",
+  "@eventPageErrorTitle": {
+    "description": "Title of the error state."
+  },
+  "eventPageOfflineTitle": "No connection",
+  "@eventPageOfflineTitle": {
+    "description": "Title of the offline state."
+  },
+  "eventPageOfflineDescription": "Connect to the internet and try again.",
+  "@eventPageOfflineDescription": {
+    "description": "Description of the offline state."
+  },
+  "eventPageRateLimitedTitle": "Too many requests",
+  "@eventPageRateLimitedTitle": {
+    "description": "Title of the rate limit state (BRQ-01 A2)."
+  },
+  "eventPageRateLimitedDescription": "Try again in a minute.",
+  "@eventPageRateLimitedDescription": {
+    "description": "Description of the rate limit state."
+  },
+  "eventPageEnded": "Event ended",
+  "@eventPageEnded": {
+    "description": "Label of a completed event (BRQ-01 A20)."
+  },
+  "eventPageCancelled": "Event cancelled",
+  "@eventPageCancelled": {
+    "description": "Label of a cancelled event."
+  },
+  "eventPageCancelledReason": "Reason: {reason}",
+  "@eventPageCancelledReason": {
+    "description": "Reason of the cancellation.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "eventPageAboutTitle": "About the event",
+  "@eventPageAboutTitle": {
+    "description": "Section title of the description."
+  },
+  "eventPageDetailsTitle": "Details",
+  "@eventPageDetailsTitle": {
+    "description": "Section title of the facts."
+  },
+  "eventPageDate": "{date}",
+  "@eventPageDate": {
+    "description": "Date line, for example \"Sat, Nov 7\".",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMEd"
+      }
+    }
+  },
+  "eventPageTimeRange": "{start} – {end}",
+  "@eventPageTimeRange": {
+    "description": "Time line, for example \"08:00 – 11:00\".",
+    "placeholders": {
+      "start": {
+        "type": "DateTime",
+        "format": "Hm"
+      },
+      "end": {
+        "type": "DateTime",
+        "format": "Hm"
+      }
+    }
+  },
+  "eventPageTimeStart": "{start}",
+  "@eventPageTimeStart": {
+    "description": "Time line without an end.",
+    "placeholders": {
+      "start": {
+        "type": "DateTime",
+        "format": "Hm"
+      }
+    }
+  },
+  "eventPageParticipants": "{participants} of {capacity} going",
+  "@eventPageParticipants": {
+    "description": "Participants including the organizer (D-4).",
+    "placeholders": {
+      "participants": {
+        "type": "int"
+      },
+      "capacity": {
+        "type": "int"
+      }
+    }
+  },
+  "eventPageSeatsLeft": "{count, plural, one{{count} seat left} other{{count} seats left}}",
+  "@eventPageSeatsLeft": {
+    "description": "Seats left.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventPageFull": "Full",
+  "@eventPageFull": {
+    "description": "Label of a full event."
+  },
+  "eventPageFullWaitlist": "Full · Waitlist",
+  "@eventPageFullWaitlist": {
+    "description": "Label of a full event with an open waitlist (BRQ-03 A1)."
+  },
+  "eventPageLanguages": "Languages: {languages}",
+  "@eventPageLanguages": {
+    "description": "Event languages.",
+    "placeholders": {
+      "languages": {
+        "type": "String"
+      }
+    }
+  },
+  "eventPageLanguageRu": "Russian",
+  "@eventPageLanguageRu": {
+    "description": "Language name."
+  },
+  "eventPageLanguageKk": "Kazakh",
+  "@eventPageLanguageKk": {
+    "description": "Language name."
+  },
+  "eventPageLanguageEn": "English",
+  "@eventPageLanguageEn": {
+    "description": "Language name."
+  },
+  "eventPageLanguageOther": "other",
+  "@eventPageLanguageOther": {
+    "description": "Language name."
+  },
+  "eventPageSkillLevel": "Level: {level}",
+  "@eventPageSkillLevel": {
+    "description": "Skill level line.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "eventPageSkillAny": "any",
+  "@eventPageSkillAny": {
+    "description": "Skill level."
+  },
+  "eventPageSkillBeginner": "beginner",
+  "@eventPageSkillBeginner": {
+    "description": "Skill level."
+  },
+  "eventPageSkillIntermediate": "intermediate",
+  "@eventPageSkillIntermediate": {
+    "description": "Skill level."
+  },
+  "eventPageSkillAdvanced": "advanced",
+  "@eventPageSkillAdvanced": {
+    "description": "Skill level."
+  },
+  "eventPageEquipment": "Bring: {equipment}",
+  "@eventPageEquipment": {
+    "description": "Equipment line.",
+    "placeholders": {
+      "equipment": {
+        "type": "String"
+      }
+    }
+  },
+  "eventPageCostOutside": "Paid outside Kezin: {amount} ₸ — {covers}",
+  "@eventPageCostOutside": {
+    "description": "Cost outside the app (BRQ-04 A4).",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      },
+      "covers": {
+        "type": "String"
+      }
+    }
+  },
+  "eventPageCostHowPaid": "How to pay: {howPaid}",
+  "@eventPageCostHowPaid": {
+    "description": "How the cost outside is paid.",
+    "placeholders": {
+      "howPaid": {
+        "type": "String"
+      }
+    }
+  },
+  "eventPageOrganizerTitle": "Organizer",
+  "@eventPageOrganizerTitle": {
+    "description": "Section title of the organizer block."
+  },
+  "eventPageOrganizerCreated": "{count, plural, one{{count} event posted} other{{count} events posted}}",
+  "@eventPageOrganizerCreated": {
+    "description": "Events the organizer posted.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventPageOrganizerAttended": "{count, plural, one{{count} attended} other{{count} attended}}",
+  "@eventPageOrganizerAttended": {
+    "description": "Events the organizer attended.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventPageOrganizerAttendance": "Attendance {rate}",
+  "@eventPageOrganizerAttendance": {
+    "description": "Attendance rate of the organizer.",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "eventPageOrganizerAttendanceValue": "{percent} %",
+  "@eventPageOrganizerAttendanceValue": {
+    "description": "Attendance percent.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "eventPageOrganizerAttendanceNone": "—",
+  "@eventPageOrganizerAttendanceNone": {
+    "description": "Attendance before 3 recorded events (BRQ-02 R3)."
+  },
+  "eventPageCommercial": "Commercial",
+  "@eventPageCommercial": {
+    "description": "Commercial badge of the organizer (BRQ-02 R9)."
+  },
+  "eventPageWhereTitle": "Where",
+  "@eventPageWhereTitle": {
+    "description": "Section title of the map."
+  },
+  "eventPageMeetLabel": "Meeting point: {address}",
+  "@eventPageMeetLabel": {
+    "description": "Meeting Point label of the map.",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "eventPageMeetLabelNote": "Meeting point: {address} ({note})",
+  "@eventPageMeetLabelNote": {
+    "description": "Meeting Point label with its note.",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      },
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "eventPageVisitLabel": "Event: {address}",
+  "@eventPageVisitLabel": {
+    "description": "Event Location label of the map.",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "eventPageRoute": "Route",
+  "@eventPageRoute": {
+    "description": "Button that opens the device map app."
+  },
+  "eventPageMeetMarker": "Meeting point",
+  "@eventPageMeetMarker": {
+    "description": "Screen reader name of the meeting marker."
+  },
+  "eventPageVisitMarker": "Event location",
+  "@eventPageVisitMarker": {
+    "description": "Screen reader name of the event marker."
+  },
+  "eventPagePlaceHoursOpen": "Open {intervals}",
+  "@eventPagePlaceHoursOpen": {
+    "description": "Hours of a place on the event date.",
+    "placeholders": {
+      "intervals": {
+        "type": "String"
+      }
+    }
+  },
+  "eventPagePlaceHoursClosed": "Closed on this date",
+  "@eventPagePlaceHoursClosed": {
+    "description": "The place is closed on the event date."
+  },
+  "eventPagePlaceHoursAsOf": "{hours} · as of {date}",
+  "@eventPagePlaceHoursAsOf": {
+    "description": "Hours with the date of the last check (BRQ-04 R14).",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "date": {
+        "type": "DateTime",
+        "format": "MMMd"
+      }
+    }
+  },
+  "eventPagePlaceHoursUnknown": "Hours not specified",
+  "@eventPagePlaceHoursUnknown": {
+    "description": "The place has no hours for the date."
+  }
+}

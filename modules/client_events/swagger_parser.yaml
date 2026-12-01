@@ -1,0 +1,26 @@
+# Generates the slice of the Kezin `/v1` client for the event page (Story
+# 103.2) from the architecture contract (`contracts/openapi.yaml`):
+# `openapi/event_page.yaml`, the operation `events_get_event`, flattened
+# over the five audience views (see the slice description). Keep all of it
+# when the slice is refreshed. To update, replace the slice file and run,
+# from this package:
+#   dart run swagger_parser
+#   dart run build_runner build --delete-conflicting-outputs
+swagger_parser:
+  generation:
+    http_client: dio
+    serializer: json_serializable
+    prune_unused_models: true
+    exclude_parameters:
+      - name: Accept-Language
+        in: header
+      - name: X-Client-Platform
+        in: header
+      - name: X-App-Version
+        in: header
+  inputs:
+    event_page:
+      schema_path: openapi/event_page.yaml
+      output_directory: lib/src/features/event_page/data/api
+      generation:
+        root_api_class_name: KezinEventPageApi

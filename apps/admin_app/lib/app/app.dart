@@ -6,7 +6,9 @@ import 'package:admin_app/src/common/config/router/admin_app_router.dart';
 import 'package:admin_app/src/common/presentation/widgets/admin_debug_overlay.dart';
 import 'package:admin_app/src/common/presentation/widgets/admin_desktop_gate.dart';
 import 'package:admin_auth/admin_auth.dart';
+import 'package:admin_events/admin_events.dart';
 import 'package:admin_moderation/admin_moderation.dart';
+import 'package:admin_users/admin_users.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -43,6 +45,18 @@ class _AppState extends State<App> {
     // its content changes, the sidebar stays) and Back returns to the queue
     // or to the case the user came from.
     registerAdminModerationRoutes(
+      _routeRegistry,
+      (path) => unawaited(_appRouter.openInShell(path)),
+    );
+    // The users module opens a user's profile from a search row, a case or
+    // an event the same way.
+    registerAdminUsersRoutes(
+      _routeRegistry,
+      (path) => unawaited(_appRouter.openInShell(path)),
+    );
+    // The events module opens the staff card of an event, for a case or a
+    // profile that links to it.
+    registerAdminEventsRoutes(
       _routeRegistry,
       (path) => unawaited(_appRouter.openInShell(path)),
     );
