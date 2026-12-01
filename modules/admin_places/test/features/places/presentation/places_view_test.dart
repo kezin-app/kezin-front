@@ -40,6 +40,7 @@ AdminApiFailure _failure(int status, String code) => AdminApiFailure(
 void main() {
   late _MockList list;
   late _MockChange change;
+  late List<String?> opened;
 
   setUpAll(() {
     registerFallbackValue(const PlaceListQuery());
@@ -55,6 +56,7 @@ void main() {
   setUp(() {
     list = _MockList();
     change = _MockChange();
+    opened = [];
     when(() => list(any())).thenAnswer(
       (_) async => Right(
         placePage([
@@ -114,7 +116,7 @@ void main() {
               BlocProvider.value(value: places),
               BlocProvider.value(value: changes),
             ],
-            child: const PlacesView(),
+            child: PlacesView(onOpenForm: (id) async => opened.add(id)),
           ),
         ),
       ),
@@ -372,7 +374,27 @@ void main() {
     expect(find.text('Big Almaty Lake'), findsWidgets);
     expect(find.text('Archive'), findsNothing);
     expect(find.text('Restore'), findsNothing);
-    expect(find.text('Actions'), findsNothing);
+    expect(find.text('Add place'), findsNothing);
+    // Support can still open a place to read it.
+    expect(find.text('Open'), findsNWidgets(2));
+    await tester.tap(find.widgetWithText(KezinButton, 'Open').first);
+    await _settle(tester);
+    expect(opened, ['place-1']);
+  });
+
+  testWidgets('Add place and Edit open the form, then the list reloads', (
+    tester,
+  ) async {
+    await pump(tester);
+
+    await tester.tap(find.widgetWithText(KezinButton, 'Add place'));
+    await _settle(tester);
+    expect(opened, [null]);
+    await tester.tap(find.widgetWithText(KezinButton, 'Edit').first);
+    await _settle(tester);
+    expect(opened, [null, 'place-1']);
+    // The list is read again each time the form is left.
+    verify(() => list(any())).called(3);
   });
 
   testWidgets('a 403 shows "Not available for your role"', (tester) async {

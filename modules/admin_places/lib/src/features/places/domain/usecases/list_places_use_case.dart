@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:admin_places/src/features/places/domain/analytics/place_events.dart';
+import 'package:admin_places/src/common/domain/analytics/place_events.dart';
 import 'package:admin_places/src/features/places/domain/entities/place.dart';
 import 'package:admin_places/src/features/places/domain/repositories/place_repository.dart';
 import 'package:core/core.dart';

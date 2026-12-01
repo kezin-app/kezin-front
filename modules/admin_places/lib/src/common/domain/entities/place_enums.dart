@@ -19,3 +19,24 @@ enum PlaceSubtype {
 /// (archived). Events that already use an archived place keep its address
 /// (BRQ-04 A20; D-13).
 enum PlaceState { active, archived }
+
+/// The subtypes a place of this kind can have (BRQ-04 4.7): the nature ones for
+/// a nature place, the venue ones for a venue.
+extension PlaceKindSubtypesX on PlaceKind {
+  List<PlaceSubtype> get subtypes => switch (this) {
+    PlaceKind.nature => const [
+      PlaceSubtype.mountain,
+      PlaceSubtype.trail,
+      PlaceSubtype.park,
+      PlaceSubtype.lake,
+      PlaceSubtype.other,
+    ],
+    PlaceKind.venue => const [
+      PlaceSubtype.cafe,
+      PlaceSubtype.anticafe,
+      PlaceSubtype.sportsHall,
+      PlaceSubtype.studio,
+      PlaceSubtype.other,
+    ],
+  };
+}
