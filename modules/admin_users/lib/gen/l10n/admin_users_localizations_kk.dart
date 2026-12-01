@@ -886,4 +886,47 @@ class AdminUsersLocalizationsKk extends AdminUsersLocalizations {
 
   @override
   String get deletionReasonUnderAge => 'Кәмелетке толмаған';
+
+  @override
+  String get profileSectionCommercial => '«Коммерциялық» белгісі';
+
+  @override
+  String get profileCommercialNotSet => 'Белгі орнатылмаған.';
+
+  @override
+  String get profileCommercialSetByUser =>
+      'Белгіні пайдаланушының өзі орнатқан.';
+
+  @override
+  String get profileCommercialSetByModerator => 'Белгіні модератор орнатқан.';
+
+  @override
+  String get profileCommercialHelp =>
+      'Пайдаланушы модератор орнатқан белгіні өшіре алмайды. Ескерту үшін өтініш арқылы әрекет қолданыңыз.';
+
+  @override
+  String get profileCommercialSet => 'Белгіні орнату';
+
+  @override
+  String get profileCommercialClear => 'Белгіні алу';
+
+  @override
+  String get profileCommercialSetTitle => '«Коммерциялық» белгісін орнату';
+
+  @override
+  String get profileCommercialSetDescription =>
+      'Kezin-нен тыс ақы алатын пайдаланушы үшін. Өзгеріс сіздің себебіңізбен жазылады.';
+
+  @override
+  String get profileCommercialClearTitle => '«Коммерциялық» белгісін алу';
+
+  @override
+  String get profileCommercialClearDescription =>
+      'Белгі профильден алынады. Өзгеріс сіздің себебіңізбен жазылады.';
+
+  @override
+  String get profileCommercialWasSet => 'Белгі орнатылды';
+
+  @override
+  String get profileCommercialWasCleared => 'Белгі алынды';
 }

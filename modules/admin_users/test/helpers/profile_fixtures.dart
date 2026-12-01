@@ -33,6 +33,8 @@ UserProfile profileOf(
   UserPrivacyLevel level, {
   String? caseId,
   AdminUserStatus status = AdminUserStatus.active,
+  bool isCommercial = false,
+  UserCommercialSetBy? commercialSetBy,
 }) => UserProfile(
   userId: 'user-1',
   level: level,
@@ -42,7 +44,8 @@ UserProfile profileOf(
   phoneLast4: level.showsFullPhone ? null : '0001',
   signInMethods: const [UserSignInMethod.sms, UserSignInMethod.google],
   phoneVerified: true,
-  isCommercial: false,
+  isCommercial: isCommercial,
+  commercialSetBy: commercialSetBy,
   createdAt: fixtureNow,
   stats: fixtureStats,
   legalHolds: [

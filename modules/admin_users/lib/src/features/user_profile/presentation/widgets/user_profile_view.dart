@@ -2,15 +2,19 @@ import 'package:admin_users/src/common/config/router/admin_users_router.dart';
 import 'package:admin_users/src/common/domain/rules/admin_users_rules.dart';
 import 'package:admin_users/src/common/presentation/extensions/admin_users_context_x.dart';
 import 'package:admin_users/src/common/presentation/widgets/user_reason_dialog.dart';
+import 'package:admin_users/src/features/user_profile/domain/entities/commercial_badge.dart';
+import 'package:admin_users/src/features/user_profile/domain/entities/commercial_badge_params.dart';
 import 'package:admin_users/src/features/user_profile/domain/entities/place_legal_hold_params.dart';
 import 'package:admin_users/src/features/user_profile/domain/entities/release_legal_hold_params.dart';
 import 'package:admin_users/src/features/user_profile/domain/entities/user_access_reason.dart';
 import 'package:admin_users/src/features/user_profile/domain/entities/user_profile.dart';
+import 'package:admin_users/src/features/user_profile/presentation/blocs/commercial_badge_bloc.dart';
 import 'package:admin_users/src/features/user_profile/presentation/blocs/legal_hold_place_bloc.dart';
 import 'package:admin_users/src/features/user_profile/presentation/blocs/legal_hold_release_bloc.dart';
 import 'package:admin_users/src/features/user_profile/presentation/blocs/user_profile/user_profile_bloc.dart';
 import 'package:admin_users/src/features/user_profile/presentation/extensions/user_profile_labels_x.dart';
 import 'package:admin_users/src/features/user_profile/presentation/widgets/user_access_reason_step.dart';
+import 'package:admin_users/src/features/user_profile/presentation/widgets/user_profile_commercial_section.dart';
 import 'package:admin_users/src/features/user_profile/presentation/widgets/user_profile_consents_section.dart';
 import 'package:admin_users/src/features/user_profile/presentation/widgets/user_profile_details_section.dart';
 import 'package:admin_users/src/features/user_profile/presentation/widgets/user_profile_header.dart';
@@ -171,6 +175,45 @@ class _Profile extends StatelessWidget {
     bloc.add(const UserProfileRefreshedEvent());
   }
 
+  Future<void> _setCommercial(
+    BuildContext context,
+    String userId,
+    bool isCommercial,
+  ) async {
+    final l10n = context.l10n;
+    final bloc = context.read<UserProfileBloc>();
+    final done =
+        await UserReasonDialog.show<
+          CommercialBadgeBloc,
+          CommercialBadgeParams,
+          CommercialBadge
+        >(
+          context,
+          title: isCommercial
+              ? l10n.profileCommercialSetTitle
+              : l10n.profileCommercialClearTitle,
+          description: isCommercial
+              ? l10n.profileCommercialSetDescription
+              : l10n.profileCommercialClearDescription,
+          submitLabel: isCommercial
+              ? l10n.profileCommercialSet
+              : l10n.profileCommercialClear,
+          params: (reason) => CommercialBadgeParams(
+            userId: userId,
+            isCommercial: isCommercial,
+            reason: reason,
+          ),
+        );
+    if (done == null || !context.mounted) return;
+    KezinSnackbar.show(
+      context,
+      message: isCommercial
+          ? l10n.profileCommercialWasSet
+          : l10n.profileCommercialWasCleared,
+    );
+    bloc.add(const UserProfileRefreshedEvent());
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -224,6 +267,12 @@ class _Profile extends StatelessWidget {
                     : null,
                 onRelease: opened.canManageHolds
                     ? (hold) => _releaseHold(context, profile.userId, hold)
+                    : null,
+              ),
+              UserProfileCommercialSection(
+                profile: profile,
+                onChange: opened.canSetCommercial
+                    ? (set) => _setCommercial(context, profile.userId, set)
                     : null,
               ),
               UserProfileStatsSection(stats: profile.stats),

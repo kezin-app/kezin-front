@@ -889,4 +889,46 @@ class AdminUsersLocalizationsRu extends AdminUsersLocalizations {
 
   @override
   String get deletionReasonUnderAge => 'Несовершеннолетний';
+
+  @override
+  String get profileSectionCommercial => 'Значок «Коммерческий»';
+
+  @override
+  String get profileCommercialNotSet => 'Значок не установлен.';
+
+  @override
+  String get profileCommercialSetByUser => 'Значок установил сам пользователь.';
+
+  @override
+  String get profileCommercialSetByModerator => 'Значок установил модератор.';
+
+  @override
+  String get profileCommercialHelp =>
+      'Пользователь не может снять значок, установленный модератором. Чтобы предупредить пользователя, примените действие через обращение.';
+
+  @override
+  String get profileCommercialSet => 'Установить значок';
+
+  @override
+  String get profileCommercialClear => 'Снять значок';
+
+  @override
+  String get profileCommercialSetTitle => 'Установить значок «Коммерческий»';
+
+  @override
+  String get profileCommercialSetDescription =>
+      'Для пользователя, который берёт плату вне Kezin. Изменение записывается с вашей причиной.';
+
+  @override
+  String get profileCommercialClearTitle => 'Снять значок «Коммерческий»';
+
+  @override
+  String get profileCommercialClearDescription =>
+      'Значок снимается с профиля. Изменение записывается с вашей причиной.';
+
+  @override
+  String get profileCommercialWasSet => 'Значок установлен';
+
+  @override
+  String get profileCommercialWasCleared => 'Значок снят';
 }

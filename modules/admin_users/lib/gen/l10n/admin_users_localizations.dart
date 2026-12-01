@@ -1735,6 +1735,84 @@ abstract class AdminUsersLocalizations {
   /// In en, this message translates to:
   /// **'Under age'**
   String get deletionReasonUnderAge;
+
+  /// No description provided for @profileSectionCommercial.
+  ///
+  /// In en, this message translates to:
+  /// **'Commercial badge'**
+  String get profileSectionCommercial;
+
+  /// No description provided for @profileCommercialNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'The badge is not set.'**
+  String get profileCommercialNotSet;
+
+  /// No description provided for @profileCommercialSetByUser.
+  ///
+  /// In en, this message translates to:
+  /// **'The badge is set by the user.'**
+  String get profileCommercialSetByUser;
+
+  /// No description provided for @profileCommercialSetByModerator.
+  ///
+  /// In en, this message translates to:
+  /// **'The badge is set by a moderator.'**
+  String get profileCommercialSetByModerator;
+
+  /// No description provided for @profileCommercialHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The user cannot turn off a badge set by a moderator. To warn the user instead, apply an action through a case.'**
+  String get profileCommercialHelp;
+
+  /// No description provided for @profileCommercialSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set badge'**
+  String get profileCommercialSet;
+
+  /// No description provided for @profileCommercialClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear badge'**
+  String get profileCommercialClear;
+
+  /// No description provided for @profileCommercialSetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the Commercial badge'**
+  String get profileCommercialSetTitle;
+
+  /// No description provided for @profileCommercialSetDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Use it for a user who charges outside Kezin. The change is recorded with your reason.'**
+  String get profileCommercialSetDescription;
+
+  /// No description provided for @profileCommercialClearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the Commercial badge'**
+  String get profileCommercialClearTitle;
+
+  /// No description provided for @profileCommercialClearDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The badge is removed from the profile. The change is recorded with your reason.'**
+  String get profileCommercialClearDescription;
+
+  /// No description provided for @profileCommercialWasSet.
+  ///
+  /// In en, this message translates to:
+  /// **'The badge was set'**
+  String get profileCommercialWasSet;
+
+  /// No description provided for @profileCommercialWasCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'The badge was cleared'**
+  String get profileCommercialWasCleared;
 }
 
 class _AdminUsersLocalizationsDelegate

@@ -344,5 +344,18 @@
   "deletionReasonUserRequest": "Пайдаланушы сұрауы",
   "deletionReasonConsentWithdrawn": "Келісім қайтарылды",
   "deletionReasonDataSubjectRequest": "Деректер субъектісінің сұрауы",
-  "deletionReasonUnderAge": "Кәмелетке толмаған"
+  "deletionReasonUnderAge": "Кәмелетке толмаған",
+  "profileSectionCommercial": "«Коммерциялық» белгісі",
+  "profileCommercialNotSet": "Белгі орнатылмаған.",
+  "profileCommercialSetByUser": "Белгіні пайдаланушының өзі орнатқан.",
+  "profileCommercialSetByModerator": "Белгіні модератор орнатқан.",
+  "profileCommercialHelp": "Пайдаланушы модератор орнатқан белгіні өшіре алмайды. Ескерту үшін өтініш арқылы әрекет қолданыңыз.",
+  "profileCommercialSet": "Белгіні орнату",
+  "profileCommercialClear": "Белгіні алу",
+  "profileCommercialSetTitle": "«Коммерциялық» белгісін орнату",
+  "profileCommercialSetDescription": "Kezin-нен тыс ақы алатын пайдаланушы үшін. Өзгеріс сіздің себебіңізбен жазылады.",
+  "profileCommercialClearTitle": "«Коммерциялық» белгісін алу",
+  "profileCommercialClearDescription": "Белгі профильден алынады. Өзгеріс сіздің себебіңізбен жазылады.",
+  "profileCommercialWasSet": "Белгі орнатылды",
+  "profileCommercialWasCleared": "Белгі алынды"
 }
