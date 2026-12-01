@@ -19,6 +19,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../../helpers/accessibility.dart';
 import '../../../helpers/analytics_fixtures.dart';
 
 class _MockGet extends Mock implements GetMetricsUseCase {}
@@ -96,6 +97,12 @@ void main() {
     await tester.tap(button.first);
     await settle(tester);
   }
+
+  testWidgets('meets the WCAG 2.2 AA guidelines', (tester) async {
+    await pump(tester);
+
+    await expectMeetsWcagAa(tester);
+  });
 
   testWidgets('shows the three blocks and when it was recalculated', (
     tester,

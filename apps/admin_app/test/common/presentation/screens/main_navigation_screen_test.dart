@@ -2,6 +2,8 @@ import 'package:admin_app/src/common/presentation/widgets/sidebar_account_menu.d
 import 'package:admin_auth/admin_auth.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared/admin_navigation.dart';
@@ -9,6 +11,7 @@ import 'package:shared/shared.dart';
 import 'package:shared/ui_desktop.dart';
 
 import '../../../../../../modules/design_system/test/support/package_assets.dart';
+import '../../../support/accessibility.dart';
 import '../../../support/shell_harness.dart';
 
 void main() {
@@ -174,6 +177,58 @@ void main() {
       harness.badges.setCount(AdminSection.users, null);
       await tester.pump();
       expect(find.byType(KezinBadge), findsOneWidget);
+    });
+  });
+
+  group('accessibility', () {
+    testWidgets('the shell meets the WCAG 2.2 AA guidelines', (tester) async {
+      await open(tester, StaffRole.superAdmin);
+
+      await expectMeetsWcagAa(tester);
+    });
+
+    testWidgets('Tab goes skip link, navigation, then the page', (
+      tester,
+    ) async {
+      await open(tester, StaffRole.superAdmin);
+
+      Future<void> tab() async {
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pump();
+      }
+
+      bool focusInside(Finder finder) {
+        final widget = FocusManager.instance.primaryFocus?.context?.widget;
+        if (widget == null) return false;
+        return find
+                .descendant(of: finder, matching: find.byWidget(widget))
+                .evaluate()
+                .isNotEmpty ||
+            find
+                .ancestor(of: find.byWidget(widget), matching: finder)
+                .evaluate()
+                .isNotEmpty;
+      }
+
+      await tab();
+      expect(find.text('Skip to main content'), findsOneWidget);
+      expect(focusInside(find.byType(KezinSidebar)), isFalse);
+
+      await tab();
+      expect(focusInside(find.byType(KezinSidebar)), isTrue);
+
+      for (var i = 0; i < 40 && focusInside(find.byType(KezinSidebar)); i++) {
+        await tab();
+      }
+      expect(focusInside(find.byType(KezinSidebar)), isFalse);
+    });
+
+    testWidgets('the open account popover meets them too', (tester) async {
+      await open(tester, StaffRole.superAdmin);
+      await tester.tap(find.byType(SidebarAccountMenu));
+      await ShellHarness.settle(tester);
+
+      await expectMeetsWcagAa(tester);
     });
   });
 

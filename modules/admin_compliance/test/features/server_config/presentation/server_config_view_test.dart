@@ -19,6 +19,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared/admin_navigation.dart';
 
+import '../../../helpers/accessibility.dart';
 import '../../../helpers/log_fixtures.dart';
 import '../../../helpers/pump_compliance.dart';
 
@@ -141,6 +142,12 @@ void main() {
     calendar.add(const CalendarStartedEvent());
     await settle(tester);
   }
+
+  testWidgets('meets the WCAG 2.2 AA guidelines', (tester) async {
+    await pump(tester);
+
+    await expectMeetsWcagAa(tester);
+  });
 
   testWidgets('lists the parameters with their values and the review note', (
     tester,

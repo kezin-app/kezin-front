@@ -36,6 +36,7 @@ import 'package:shared/admin_navigation.dart';
 import 'package:shared/shared.dart';
 import 'package:shared/ui_desktop.dart';
 
+import '../../../../helpers/accessibility.dart';
 import '../../../../helpers/age_check_fixtures.dart';
 import '../../../../helpers/case_fixtures.dart';
 import '../../../../helpers/queue_fixtures.dart';
@@ -187,6 +188,19 @@ void main() {
       // The fact "S1" and the radio of the triage choice.
       expect(find.text('S1'), findsNWidgets(2));
       verify(() => getCase(const GetCaseParams('case-1'))).called(1);
+    });
+
+    testWidgets('an overdue case meets the WCAG 2.2 AA guidelines', (
+      tester,
+    ) async {
+      answer(
+        Right(
+          openedCase(caseDetail(overdue: true, evidence: [caseImage('1')])),
+        ),
+      );
+      await pump(tester);
+
+      await expectMeetsWcagAa(tester);
     });
 
     testWidgets('an overdue case is red with the Overdue label in words', (
