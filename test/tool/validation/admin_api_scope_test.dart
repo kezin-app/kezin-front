@@ -25,10 +25,12 @@ void main() {
   });
 
   test(
-    'admin_auth, admin_moderation, admin_users and admin_app may use admin_api',
+    'admin_analytics, admin_auth, admin_moderation, admin_users and admin_app '
+    'may use admin_api',
     () {
       final architecture = _architecture(workspace);
       expect(_modulesAllowing(architecture, 'admin_api'), {
+        'admin_analytics',
         'admin_auth',
         'admin_moderation',
         'admin_users',

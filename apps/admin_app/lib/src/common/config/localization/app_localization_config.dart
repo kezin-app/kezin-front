@@ -1,3 +1,4 @@
+import 'package:admin_analytics/admin_analytics.dart';
 import 'package:admin_app/gen/l10n/admin_app_localizations.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:admin_moderation/admin_moderation.dart';
@@ -18,6 +19,7 @@ final class AppLocalizationConfig {
   static const List<LocalizationsDelegate<dynamic>> appLocalizationsDelegates =
       [
         ...GlobalMaterialLocalizations.delegates,
+        AdminAnalyticsLocalizations.delegate,
         AdminAuthLocalizations.delegate,
         AdminModerationLocalizations.delegate,
         AdminUsersLocalizations.delegate,

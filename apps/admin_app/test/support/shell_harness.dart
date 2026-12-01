@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:admin_analytics/admin_analytics.dart';
 import 'package:admin_api/admin_api.dart' show AdminApiPackageModule;
 import 'package:admin_app/src/common/config/localization/app_localization_config.dart';
 import 'package:admin_app/src/common/config/router/admin_app_router.dart';
@@ -74,6 +75,7 @@ class ShellHarness {
     await AdminApiPackageModule().init(gh);
     await AdminAuthPackageModule().init(gh);
     await AdminModerationPackageModule().init(gh);
+    await AdminAnalyticsPackageModule().init(gh);
     await AdminUsersPackageModule().init(gh);
     // No browser in tests: web push is unsupported.
     sl.registerSingleton<StaffWebPushGateway>(
