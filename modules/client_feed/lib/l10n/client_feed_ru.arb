@@ -10,5 +10,20 @@
   "onboardingLoadingTitle": "Загрузка",
   "onboardingOfflineTitle": "Нет подключения",
   "onboardingErrorTitle": "Не удалось загрузить варианты",
-  "onboardingLoadingDescription": "Минуту."
+  "onboardingLoadingDescription": "Минуту.",
+  "nearYouExplanationTitle": "Показать события рядом?",
+  "nearYouExplanationBody": "Kezin использует ваше примерное местоположение только для того, чтобы показывать ближайшие события выше. Оно остаётся на телефоне и не сохраняется.",
+  "nearYouExplanationAllow": "Разрешить",
+  "nearYouExplanationNotNow": "Не сейчас",
+  "districtPickerTitle": "Выберите район",
+  "districtPickerDescription": "События этого района будут выше в ленте.",
+  "districtPickerLoading": "Загружаем районы",
+  "districtPickerRetry": "Повторить",
+  "districtPickerOfflineTitle": "Нет соединения",
+  "districtPickerErrorTitle": "Не удалось загрузить районы",
+  "districtPickerEmptyTitle": "Районов пока нет",
+  "districtPickerEmptyDescription": "В ленте показаны события всего города.",
+  "nearYouSettingsTitle": "Геолокация для Kezin выключена",
+  "nearYouSettingsMessage": "Используется выбранный район. Чтобы использовать ваше местоположение, включите его в настройках.",
+  "nearYouSettingsOpen": "Открыть настройки"
 }
