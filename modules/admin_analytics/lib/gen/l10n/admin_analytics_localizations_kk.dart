@@ -87,6 +87,17 @@ class AdminAnalyticsLocalizationsKk extends AdminAnalyticsLocalizations {
       'Байланысты тексеріп, қайталап көріңіз.';
 
   @override
+  String get analyticsExported => 'CSV файлы жүктелуде.';
+
+  @override
+  String get analyticsExportFailed =>
+      'Файлды шығару мүмкін болмады. Сәлден кейін қайталап көріңіз.';
+
+  @override
+  String get analyticsExportForbidden =>
+      'Шығару сіздің рөліңізге қолжетімді емес.';
+
+  @override
   String get metricsTitle => 'Метрикалар';
 
   @override

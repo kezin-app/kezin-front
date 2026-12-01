@@ -7,6 +7,7 @@ import 'package:admin_app/src/common/presentation/screens/root_navigation_screen
 import 'package:admin_app/src/common/presentation/screens/splash_screen.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:admin_compliance/admin_compliance.dart';
+import 'package:admin_events/admin_events.dart';
 import 'package:admin_moderation/admin_moderation.dart';
 import 'package:admin_users/admin_users.dart';
 import 'package:auto_route/auto_route.dart';
@@ -26,6 +27,7 @@ class AdminAppRouter extends RootStackRouter {
     PageRouteInfo(adminComplianceShellRoute.name),
     PageRouteInfo(adminAnalyticsShellRoute.name),
     PageRouteInfo(adminUsersShellRoute.name),
+    PageRouteInfo(adminEventsShellRoute.name),
   ];
 
   /// The tabs of the shell: the home, the built sections and, last, the
@@ -134,6 +136,7 @@ class AdminAppRouter extends RootStackRouter {
             ...adminComplianceRoutes,
             ...adminAnalyticsRoutes,
             ...adminUsersRoutes,
+            ...adminEventsRoutes,
             AutoRoute(
               page: AdminSectionRoute.page,
               path: AdminAppNavigationPaths.sectionSegment,

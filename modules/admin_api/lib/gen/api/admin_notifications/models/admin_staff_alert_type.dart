@@ -5,11 +5,13 @@ enum AdminStaffAlertType {
   caseOverdue("case_overdue"),
   emergencyAdminActivity("emergency_admin_activity"),
   dailyUsersThreshold("daily_users_threshold"),
+  incidentRegistered("incident_registered"),
   incidentDeadline75("incident_deadline_75"),
   incidentOverdue("incident_overdue"),
   deletionDueSoon("deletion_due_soon"),
   staffAccountLocked("staff_account_locked"),
-  ageReviewQueued("age_review_queued");
+  ageReviewQueued("age_review_queued"),
+  auditChainMismatch("audit_chain_mismatch");
 
   const AdminStaffAlertType(this.value);
 

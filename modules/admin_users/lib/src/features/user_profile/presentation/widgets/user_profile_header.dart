@@ -14,6 +14,7 @@ class UserProfileHeader extends StatelessWidget {
     required this.onRefresh,
     required this.onBack,
     this.onApplyAction,
+    this.onOpenDataRequests,
     super.key,
   });
 
@@ -22,6 +23,10 @@ class UserProfileHeader extends StatelessWidget {
   final VoidCallback onRefresh;
   final VoidCallback onBack;
   final VoidCallback? onApplyAction;
+
+  /// Null unless the profile was opened with the data-subject-request
+  /// reason and the role may see the requests.
+  final VoidCallback? onOpenDataRequests;
 
   @override
   Widget build(BuildContext context) {
@@ -53,6 +58,14 @@ class UserProfileHeader extends StatelessWidget {
           expand: false,
           onPressed: onBack,
         ),
+        if (onOpenDataRequests != null)
+          KezinButton(
+            label: l10n.profileDataRequests,
+            type: KezinButtonType.outlined,
+            size: KezinButtonSize.small,
+            expand: false,
+            onPressed: onOpenDataRequests,
+          ),
         if (onApplyAction != null)
           KezinButton(
             label: l10n.profileApplyAction,

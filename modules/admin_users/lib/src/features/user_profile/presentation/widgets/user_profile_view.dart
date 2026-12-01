@@ -1,4 +1,6 @@
+import 'package:admin_users/src/common/config/router/admin_users_router.dart';
 import 'package:admin_users/src/common/presentation/extensions/admin_users_context_x.dart';
+import 'package:admin_users/src/features/user_profile/domain/entities/user_access_reason.dart';
 import 'package:admin_users/src/features/user_profile/domain/entities/user_profile.dart';
 import 'package:admin_users/src/features/user_profile/presentation/blocs/user_profile/user_profile_bloc.dart';
 import 'package:admin_users/src/features/user_profile/presentation/extensions/user_profile_labels_x.dart';
@@ -9,6 +11,7 @@ import 'package:admin_users/src/features/user_profile/presentation/widgets/user_
 import 'package:admin_users/src/features/user_profile/presentation/widgets/user_profile_holds_section.dart';
 import 'package:admin_users/src/features/user_profile/presentation/widgets/user_profile_stats_section.dart';
 import 'package:admin_users/src/features/user_profile/presentation/widgets/user_profile_tabs.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -43,6 +46,7 @@ class UserProfileView extends StatelessWidget {
             return _Profile(
               opened: opened,
               caseId: state.caseId,
+              reason: state.reason,
               refreshing: state.status.isLoading,
               onRefresh: () => bloc.add(const UserProfileRefreshedEvent()),
               onBack: onBack,
@@ -98,6 +102,7 @@ class _Profile extends StatelessWidget {
   const _Profile({
     required this.opened,
     required this.caseId,
+    required this.reason,
     required this.refreshing,
     required this.onRefresh,
     required this.onBack,
@@ -105,6 +110,7 @@ class _Profile extends StatelessWidget {
 
   final OpenedUserProfile opened;
   final String? caseId;
+  final UserAccessReason? reason;
   final bool refreshing;
   final VoidCallback onRefresh;
   final VoidCallback onBack;
@@ -135,6 +141,13 @@ class _Profile extends StatelessWidget {
                 refreshing: refreshing,
                 onRefresh: onRefresh,
                 onBack: onBack,
+                onOpenDataRequests:
+                    reason == UserAccessReason.dataSubjectRequest &&
+                        opened.canOpenDataRequests
+                    ? () => context.router.pushPath(
+                        AdminUsersPaths.dataRequestsOf(profile.userId),
+                      )
+                    : null,
                 onApplyAction: canAct
                     ? () => context.openAdminRoute(action)
                     : null,

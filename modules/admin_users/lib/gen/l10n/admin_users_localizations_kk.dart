@@ -531,4 +531,242 @@ class AdminUsersLocalizationsKk extends AdminUsersLocalizations {
 
   @override
   String get profileValueLiftAutomatedDecision => 'Автоматты шешім алынды';
+
+  @override
+  String get dialogCancel => 'Бас тарту';
+
+  @override
+  String get reasonLabel => 'Себеп';
+
+  @override
+  String reasonHelper(int max) {
+    return '5-тен $max таңбаға дейін. Әрекетпен бірге жазылады.';
+  }
+
+  @override
+  String reasonError(int max) {
+    return '5-тен $max таңбаға дейін себеп көрсетіңіз.';
+  }
+
+  @override
+  String get failTitle => 'Сұрау орындалмады';
+
+  @override
+  String get failForbidden => 'Бұл сіздің рөліңізге қолжетімсіз.';
+
+  @override
+  String get failOffline => 'Байланыс жоқ. Желіні тексеріп, қайталаңыз.';
+
+  @override
+  String get failValidation => 'Енгізілген мәндерді тексеріп, қайталаңыз.';
+
+  @override
+  String get failUserNotFound => 'Пайдаланушы табылмады.';
+
+  @override
+  String get failGeneric => 'Бірдеңе қате кетті. Қайталап көріңіз.';
+
+  @override
+  String get failDsrPhoneMissing =>
+      'Аккаунтта телефон нөмірі жоқ, код жіберілмейді. Адам қолданбадағы экспортты немесе жоюды пайдаланады.';
+
+  @override
+  String get failDsrAlreadyOpen =>
+      'Бұл адамға сұрау әлдеқашан ашық. Алдымен оны аяқтаңыз.';
+
+  @override
+  String get failOtpDeliveryFailed =>
+      'Кодты жіберу мүмкін болмады. Сәл кейін қайталаңыз.';
+
+  @override
+  String get failOtpCodeInvalid =>
+      'Код қате. Бес қате кодтан кейін сұрау қабылданбайды.';
+
+  @override
+  String get failDsrVerificationExpired =>
+      'Кодтың мерзімі өтті немесе сұрау қабылданбады. Оны орындау мүмкін емес; жаңасын тіркеңіз.';
+
+  @override
+  String get failDsrInvalidState => 'Сұраудың күйі өзгерді. Тізім жаңартылды.';
+
+  @override
+  String get failDsrNotFound => 'Сұрау табылмады.';
+
+  @override
+  String get failDsrNotVerified =>
+      'Сұрау әлі расталмады. Алдымен кодты енгізіңіз.';
+
+  @override
+  String get failDeletionAlreadyRequested =>
+      'Бұл аккаунтты жою әлдеқашан жүріп жатыр.';
+
+  @override
+  String get profileDataRequests => 'Деректер сұраулары';
+
+  @override
+  String get dsrTitle => 'Деректер субъектісінің сұраулары';
+
+  @override
+  String get dsrSubtitle =>
+      'Қолданбадан тыс алынған экспорт және жою сұраулары';
+
+  @override
+  String get dsrCreate => 'Жаңа сұрау';
+
+  @override
+  String get dsrCreateSemantics => 'Деректер субъектісінің сұрауын тіркеу';
+
+  @override
+  String get dsrColumnType => 'Түрі';
+
+  @override
+  String get dsrColumnState => 'Растау';
+
+  @override
+  String get dsrColumnReceived => 'Алынды';
+
+  @override
+  String get dsrColumnDue => 'Мерзімі';
+
+  @override
+  String get dsrColumnJob => 'Тапсырма';
+
+  @override
+  String get dsrColumnActions => 'Әрекеттер';
+
+  @override
+  String get dsrNoDueDate => 'Басталмаған';
+
+  @override
+  String get dsrEmptyTitle => 'Сұраулар жоқ';
+
+  @override
+  String get dsrEmptyDescription => 'Бұл адам үшін сұрау тіркелмеген.';
+
+  @override
+  String get dsrKeptNote =>
+      'Ашық шағымға немесе заңды ұстауға байланысты деректер жою кезінде шектеулі қолжетімділікпен сақталады; жоюлар тізімін қараңыз.';
+
+  @override
+  String get dsrKindExport => 'Деректер экспорты';
+
+  @override
+  String get dsrKindDeletion => 'Аккаунтты жою';
+
+  @override
+  String get dsrKindLabel => 'Сұрау түрі';
+
+  @override
+  String get dsrChannelLabel => 'Қалай алынды';
+
+  @override
+  String get dsrChannelEmail => 'Эл. пошта';
+
+  @override
+  String get dsrChannelLetter => 'Хат';
+
+  @override
+  String get dsrChannelPhoneCall => 'Қоңырау';
+
+  @override
+  String get dsrChannelOther => 'Басқа';
+
+  @override
+  String get dsrNoteLabel => 'Ескертпе (міндетті емес)';
+
+  @override
+  String get dsrStatusAwaiting => 'Кодты күтуде';
+
+  @override
+  String get dsrStatusVerified => 'Расталды';
+
+  @override
+  String get dsrStatusExecuted => 'Орындалды';
+
+  @override
+  String get dsrStatusRejected => 'Қабылданбады';
+
+  @override
+  String get dsrJobAwaiting =>
+      'Код тіркелген нөмірге жіберілді; 30 минут жарамды.';
+
+  @override
+  String get dsrJobVerified => 'Орындауға дайын';
+
+  @override
+  String get dsrJobRejected => 'Қабылданбады: оны орындау мүмкін емес.';
+
+  @override
+  String dsrJobExportStarted(String date) {
+    return 'Экспорт басталды, мерзімі $date. JSON файлы қолданбада жеткізіледі.';
+  }
+
+  @override
+  String dsrJobDeletionStarted(String date) {
+    return 'Кіру бұғатталды, жою мерзімі $date. Шағымға немесе ұстауға байланысты деректер сақталады.';
+  }
+
+  @override
+  String get dsrCreateTitle => 'Деректер субъектісінің сұрауын тіркеу';
+
+  @override
+  String get dsrCreateDescription =>
+      'Код аккаунттағы нөмірге жіберіледі. Адам оны сізге айтады.';
+
+  @override
+  String get dsrCreateSubmit => 'Тіркеу және код жіберу';
+
+  @override
+  String get dsrCodeSent => 'Код тіркелген нөмірге жіберілді';
+
+  @override
+  String get dsrEnterCode => 'Кодты енгізу';
+
+  @override
+  String get dsrVerifyTitle => 'Кодты енгізіңіз';
+
+  @override
+  String get dsrVerifyDescription =>
+      'Адамнан алты таңбалы кодты сұраңыз. Бес қате кодтан немесе 30 минуттан кейін сұрау біржола қабылданбайды.';
+
+  @override
+  String get dsrVerifySubmit => 'Растау';
+
+  @override
+  String get dsrCodeLabel => 'Код';
+
+  @override
+  String get dsrCodeHelper => 'Алты сан';
+
+  @override
+  String get dsrCodeSemantics => 'Адам айтқан алты таңбалы растау коды';
+
+  @override
+  String get dsrVerified => 'Сұрау расталды';
+
+  @override
+  String get dsrExecuteExport => 'Деректерді экспорттау';
+
+  @override
+  String get dsrExecuteDeletion => 'Жоюды орындау';
+
+  @override
+  String get dsrExecuteExportTitle => 'Деректерді экспорттау керек пе?';
+
+  @override
+  String get dsrExecuteExportDescription =>
+      'JSON файлы дайындалып, адамға қолданбада 10 жұмыс күні ішінде жеткізіледі.';
+
+  @override
+  String get dsrExecuteDeletionTitle => 'Жоюды орындау керек пе?';
+
+  @override
+  String get dsrExecuteDeletionDescription =>
+      'Кіру бірден бұғатталады, жою 15 жұмыс күні ішінде аяқталады. Ашық шағымға немесе заңды ұстауға байланысты деректер шектеулі қолжетімділікпен сақталады. Мұны қайтару мүмкін емес.';
+
+  @override
+  String get dsrExportStarted => 'Экспорт басталды';
+
+  @override
+  String get dsrDeletionStarted => 'Жою басталды: кіру бұғатталды';
 }

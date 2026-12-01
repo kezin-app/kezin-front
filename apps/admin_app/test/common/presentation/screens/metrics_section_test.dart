@@ -49,6 +49,23 @@ void main() {
     });
   }
 
+  testWidgets('an admin sees the export of the weekly and event blocks', (
+    tester,
+  ) async {
+    await open(tester, StaffRole.admin);
+
+    expect(find.text('Export CSV'), findsNWidgets(2));
+  });
+
+  testWidgets('a moderator reads the metrics and has no export', (
+    tester,
+  ) async {
+    await open(tester, StaffRole.moderator);
+
+    expect(find.text('Weekly Attended Participations'), findsOneWidget);
+    expect(find.text('Export CSV'), findsNothing);
+  });
+
   testWidgets('Support does not see the section', (tester) async {
     await open(tester, StaffRole.support);
 

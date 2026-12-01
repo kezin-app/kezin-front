@@ -18,6 +18,7 @@ import 'package:admin_app/src/common/data/web_push/browser_staff_web_push_gatewa
     as _i804;
 import 'package:admin_auth/admin_auth.dart' as _i243;
 import 'package:admin_compliance/admin_compliance.dart' as _i948;
+import 'package:admin_events/admin_events.dart' as _i196;
 import 'package:admin_moderation/admin_moderation.dart' as _i1066;
 import 'package:admin_users/admin_users.dart' as _i736;
 import 'package:core/core.dart' as _i494;
@@ -36,6 +37,7 @@ extension GetItInjectableX on _i174.GetIt {
     await _i243.AdminAuthPackageModule().init(gh);
     await _i948.AdminCompliancePackageModule().init(gh);
     await _i592.AdminAnalyticsPackageModule().init(gh);
+    await _i196.AdminEventsPackageModule().init(gh);
     await _i1066.AdminModerationPackageModule().init(gh);
     await _i736.AdminUsersPackageModule().init(gh);
     gh.lazySingleton<_i1066.StaffWebPushGateway>(

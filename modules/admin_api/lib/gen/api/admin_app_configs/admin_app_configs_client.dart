@@ -17,6 +17,10 @@ import 'models/admin_app_calendar_day_page_response.dart'
 import 'models/admin_app_calendar_day_update_request.dart'
     as models
     show AdminAppCalendarDayUpdateRequest;
+import 'models/admin_app_maintenance.dart' as models show AdminAppMaintenance;
+import 'models/admin_app_maintenance_update_request.dart'
+    as models
+    show AdminAppMaintenanceUpdateRequest;
 import 'models/admin_app_map_config.dart' as models show AdminAppMapConfig;
 import 'models/admin_app_map_config_update_request.dart'
     as models
@@ -40,6 +44,120 @@ class AdminAppConfigsClient {
   AdminAppConfigsClient(this._transport);
 
   final Dio _transport;
+
+  /// The planned maintenance window.
+  ///
+  /// Both times are null when no window is set (CA-1).
+  /// Roles: super_admin, admin, moderator, support (read-only).
+  /// Errors: FORBIDDEN (403).
+  /// Trace: BRQ-01 S9 step 5, R19; PRD NFR-05.
+  Future<models.AdminAppMaintenance> adminAppConfigsGetMaintenance({
+    Map<String, Object?> extra = const {
+      "openapi.servers": [
+        {
+          "url": "https://api.kezin.kz",
+          "description":
+              "production host (Decision Q-INVITATIONS-2, DECISIONS.md)",
+        },
+      ],
+      "openapi.security": [
+        {"StaffBearer": []},
+      ],
+      "openapi.securitySchemes": {
+        "StaffBearer": {
+          "type": "http",
+          "scheme": "bearer",
+          "bearerFormat": "JWT",
+          "description": "Access token of a staff account (role super_admin, admin, moderator or support), issued after e-mail + password sign-in (no MFA, Decision D-32). Trace BRQ-13 R11, A16.",
+        },
+      },
+    },
+    CancelToken? cancelToken,
+    Options? options,
+
+    /// Response language for system strings (en, kk, ru). Unsupported or missing → ru. Trace BRQ-14 S1.1, R1.
+    String? acceptLanguage,
+  }) async {
+    final _options = (options ?? Options()).copyWith(
+      method: "GET",
+      responseType: ResponseType.json,
+      extra: {...?options?.extra, ...extra},
+      headers: {
+        ...?options?.headers,
+        'Accept': "application/json",
+        if (acceptLanguage != null) "Accept-Language": acceptLanguage,
+      },
+      validateStatus: (status) => status != null && (status == 200),
+    );
+    final response = await _transport.request<dynamic>(
+      "/v1/admin/app-config/maintenance",
+      options: _options,
+      cancelToken: cancelToken,
+    );
+    return models.AdminAppMaintenance.fromJson(
+      response.data as Map<String, Object?>,
+    );
+  }
+
+  /// Set or clear the planned maintenance window.
+  ///
+  /// `starts_at` < `ends_at`, `ends_at` in the future and a window of at most 7 days; both
+  /// null clears the window. Clients see the change within the 5-minute cache (CA-1).
+  /// Roles: super_admin, admin.
+  /// Errors: APP_CONFIG_MAINTENANCE_WINDOW_INVALID (422), FORBIDDEN (403).
+  /// Trace: BRQ-01 S9 step 5, R19; BRQ-13 R6; PRD NFR-05.
+  Future<models.AdminAppMaintenance> adminAppConfigsUpdateMaintenance({
+    Map<String, Object?> extra = const {
+      "openapi.servers": [
+        {
+          "url": "https://api.kezin.kz",
+          "description":
+              "production host (Decision Q-INVITATIONS-2, DECISIONS.md)",
+        },
+      ],
+      "openapi.security": [
+        {"StaffBearer": []},
+      ],
+      "openapi.securitySchemes": {
+        "StaffBearer": {
+          "type": "http",
+          "scheme": "bearer",
+          "bearerFormat": "JWT",
+          "description": "Access token of a staff account (role super_admin, admin, moderator or support), issued after e-mail + password sign-in (no MFA, Decision D-32). Trace BRQ-13 R11, A16.",
+        },
+      },
+    },
+    CancelToken? cancelToken,
+    Options? options,
+
+    /// Response language for system strings (en, kk, ru). Unsupported or missing → ru. Trace BRQ-14 S1.1, R1.
+    String? acceptLanguage,
+    required models.AdminAppMaintenanceUpdateRequest body,
+  }) async {
+    final _options = (options ?? Options()).copyWith(
+      method: "PUT",
+      responseType: ResponseType.json,
+      extra: {...?options?.extra, ...extra},
+      contentType: "application/json",
+      headers: {
+        for (final entry
+            in (options?.headers ?? const <String, Object?>{}).entries)
+          if (entry.key.toLowerCase() != 'content-type') entry.key: entry.value,
+        'Accept': "application/json",
+        if (acceptLanguage != null) "Accept-Language": acceptLanguage,
+      },
+      validateStatus: (status) => status != null && (status == 200),
+    );
+    final response = await _transport.request<dynamic>(
+      "/v1/admin/app-config/maintenance",
+      options: _options,
+      data: convert.jsonEncode(body),
+      cancelToken: cancelToken,
+    );
+    return models.AdminAppMaintenance.fromJson(
+      response.data as Map<String, Object?>,
+    );
+  }
 
   /// The OSM map configuration.
   ///

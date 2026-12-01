@@ -1,0 +1,417 @@
+// ignore_for_file: deprecated_member_use
+
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'admin_events_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Kazakh (`kk`).
+class AdminEventsLocalizationsKk extends AdminEventsLocalizations {
+  AdminEventsLocalizationsKk([String locale = 'kk']) : super(locale);
+
+  @override
+  String get eventsTitle => 'Іс-шаралар';
+
+  @override
+  String get eventsDescription =>
+      'Кез келген жария немесе жеке іс-шараны табыңыз.';
+
+  @override
+  String get eventsTableLabel => 'Іс-шаралар';
+
+  @override
+  String get eventsSearchLabel =>
+      'Іс-шараларды идентификатор немесе атау бойынша іздеу';
+
+  @override
+  String get eventsSearchPlaceholder => 'Идентификатор немесе атау';
+
+  @override
+  String get eventsRefresh => 'Жаңарту';
+
+  @override
+  String get eventsRetry => 'Қайталау';
+
+  @override
+  String get eventsFilters => 'Сүзгілер';
+
+  @override
+  String eventsFiltersWithCount(int count) {
+    return 'Сүзгілер ($count)';
+  }
+
+  @override
+  String get eventsFiltersSubtitle => 'Тізімді тарылту';
+
+  @override
+  String get eventsFiltersReset => 'Тастау';
+
+  @override
+  String get eventsFiltersApply => 'Қолдану';
+
+  @override
+  String get eventsFilterCancel => 'Бас тарту';
+
+  @override
+  String get eventsFilterAll => 'Барлығы';
+
+  @override
+  String get eventsFilterState => 'Күйі';
+
+  @override
+  String get eventsFilterKind => 'Түрі';
+
+  @override
+  String get eventsFilterPostReviewFlagged =>
+      'Жарияланғаннан кейін белгіленген';
+
+  @override
+  String get eventsFilterOrganizer => 'Ұйымдастырушы идентификаторы';
+
+  @override
+  String get eventsFilterOrganizerHelper =>
+      'Профильдегі пайдаланушы идентификаторы.';
+
+  @override
+  String get eventsFilterStartRange => 'Басталуы аралығы';
+
+  @override
+  String get eventsColumnTitle => 'Атауы';
+
+  @override
+  String get eventsColumnKind => 'Түрі';
+
+  @override
+  String get eventsColumnOrganizer => 'Ұйымдастырушы';
+
+  @override
+  String get eventsColumnStart => 'Басталуы';
+
+  @override
+  String get eventsColumnCreated => 'Құрылған';
+
+  @override
+  String get eventsColumnReviewDue => 'Тексеру мерзімі';
+
+  @override
+  String get eventsColumnState => 'Күйі';
+
+  @override
+  String get eventsColumnFlags => 'Тексеру белгілері';
+
+  @override
+  String get eventsFlagAlwaysReview => 'Әрдайым тексеріледі';
+
+  @override
+  String get eventsFlagPostReview => 'Жарияланғаннан кейін белгіленген';
+
+  @override
+  String get eventsEmptyValue => '-';
+
+  @override
+  String get eventsDeletedUser => 'Жойылған пайдаланушы';
+
+  @override
+  String get eventsEmptyTitle => 'Іс-шаралар жоқ';
+
+  @override
+  String get eventsEmptyDescription => 'Әзірге іс-шаралар жоқ.';
+
+  @override
+  String get eventsEmptyFilteredDescription =>
+      'Іздеу мен сүзгілерге сәйкес іс-шара жоқ.';
+
+  @override
+  String get eventsErrorTitle => 'Іс-шаралар жүктелмеді';
+
+  @override
+  String get eventsErrorDescription => 'Сәлден кейін қайталап көріңіз.';
+
+  @override
+  String get eventsOfflineTitle => 'Байланыс жоқ';
+
+  @override
+  String get eventsOfflineDescription => 'Байланысты тексеріп, қайталаңыз.';
+
+  @override
+  String get eventsError => 'Іс-шараларды жүктеу мүмкін болмады.';
+
+  @override
+  String get eventsErrorInvalid => 'Іздеу немесе сүзгілер дұрыс емес.';
+
+  @override
+  String get eventsErrorForbidden => 'Рөліңіз үшін қолжетімді емес.';
+
+  @override
+  String eventsPagination(int page, int pages) {
+    return '$page-бет, барлығы $pages';
+  }
+
+  @override
+  String get eventKindPublic => 'Жария';
+
+  @override
+  String get eventKindPrivate => 'Жеке';
+
+  @override
+  String get eventStateDraft => 'Жоба';
+
+  @override
+  String get eventStateUnderReview => 'Тексеруде';
+
+  @override
+  String get eventStatePublished => 'Жарияланған';
+
+  @override
+  String get eventStateHidden => 'Жасырылған';
+
+  @override
+  String get eventStateCancelled => 'Бас тартылған';
+
+  @override
+  String get eventStateCompleted => 'Аяқталған';
+
+  @override
+  String get eventReviewReasonPilot => 'Пилоттық кезең';
+
+  @override
+  String get eventReviewReasonTwoPerson => 'Екі адамдық іс-шара';
+
+  @override
+  String get eventReviewReasonGenderRestricted => 'Жынысы бойынша шектеу';
+
+  @override
+  String get eventReviewReasonStopWordAmbiguous => 'Тыйым сөз, анық емес';
+
+  @override
+  String get eventReviewReasonStopWordAutoHidden =>
+      'Тыйым сөз, автоматты түрде жасырылды';
+
+  @override
+  String get eventJoinOpen => 'Еркін қосылу';
+
+  @override
+  String get eventJoinApproval => 'Растаумен';
+
+  @override
+  String get eventLanguageRu => 'Орыс тілі';
+
+  @override
+  String get eventLanguageKk => 'Қазақ тілі';
+
+  @override
+  String get eventLanguageEn => 'Ағылшын тілі';
+
+  @override
+  String get eventLanguageOther => 'Басқа';
+
+  @override
+  String get eventGenderFemale => 'Әйелдер';
+
+  @override
+  String get eventGenderMale => 'Ер адамдар';
+
+  @override
+  String get eventActorOrganizer => 'Ұйымдастырушы';
+
+  @override
+  String get eventActorModerator => 'Модератор';
+
+  @override
+  String get eventActorSystem => 'Жүйе';
+
+  @override
+  String get eventRecordingPending => 'Әлі белгіленбеген';
+
+  @override
+  String get eventRecordingRecorded => 'Белгіленген';
+
+  @override
+  String get eventRecordingNotRecorded => 'Белгіленбеген';
+
+  @override
+  String get eventYes => 'Иә';
+
+  @override
+  String get eventNo => 'Жоқ';
+
+  @override
+  String get eventLoading => 'Іс-шара жүктелуде';
+
+  @override
+  String get eventRefresh => 'Жаңарту';
+
+  @override
+  String get eventBack => 'Артқа';
+
+  @override
+  String get eventNotFoundTitle => 'Іс-шара табылмады';
+
+  @override
+  String get eventNotFoundDescription =>
+      'Ол жойылған болуы мүмкін немесе идентификатор қате.';
+
+  @override
+  String get eventSectionOverview => 'Іс-шара';
+
+  @override
+  String get eventSectionReview => 'Тексеру бағыты';
+
+  @override
+  String get eventSectionStatus => 'Қайтару, жасыру және бас тарту';
+
+  @override
+  String get eventSectionContent => 'Сипаттама мен фотолар';
+
+  @override
+  String get eventSectionHistory => 'Күйлер тарихы';
+
+  @override
+  String get eventSectionChanges => 'Өзгерістер';
+
+  @override
+  String get eventFactId => 'Іс-шара идентификаторы';
+
+  @override
+  String get eventFactOrganizer => 'Ұйымдастырушы';
+
+  @override
+  String get eventFactCategory => 'Санат';
+
+  @override
+  String get eventFactLanguages => 'Тілдер';
+
+  @override
+  String get eventFactWhen => 'Қашан';
+
+  @override
+  String get eventFactCity => 'Қала және аудан';
+
+  @override
+  String get eventFactAddress => 'Мекенжай';
+
+  @override
+  String get eventFactPrivateAddress =>
+      'Мекенжай (тек қызметкерлерге көрінеді)';
+
+  @override
+  String get eventFactMeetingPoint => 'Кездесу орны';
+
+  @override
+  String get eventFactCapacity => 'Орын саны';
+
+  @override
+  String get eventFactJoinPolicy => 'Қосылу';
+
+  @override
+  String get eventFactCounts => 'Қатысушылар';
+
+  @override
+  String eventCountsValue(int going, int confirmed, int waitlist, int pending) {
+    return 'Барады: $going, расталған: $confirmed, күту тізімінде: $waitlist, күтуде: $pending';
+  }
+
+  @override
+  String get eventFactRecording => 'Қатысуды белгілеу';
+
+  @override
+  String get eventFactCreated => 'Құрылған';
+
+  @override
+  String get eventFactFirstPublished => 'Алғаш жарияланған';
+
+  @override
+  String get eventFactRestriction => 'Жас пен жыныс бойынша шектеу';
+
+  @override
+  String eventRestrictionValue(
+    String ageMin,
+    String ageMax,
+    String gender,
+    String justification,
+  ) {
+    return 'Жасы $ageMin-ден $ageMax-ге дейін; жынысы: $gender; негіздеме: $justification';
+  }
+
+  @override
+  String eventRangeSameDay(String date, String from, String to) {
+    return '$date, $from - $to';
+  }
+
+  @override
+  String get eventOpenOrganizer => 'Ұйымдастырушы профилін ашу';
+
+  @override
+  String get eventReviewReasons => 'Тексеру себептері';
+
+  @override
+  String get eventReviewAlways => 'Әрдайым тексеріледі';
+
+  @override
+  String get eventReviewRequested => 'Тексеру сұралды';
+
+  @override
+  String get eventReviewTarget => 'Мақсатты мерзім';
+
+  @override
+  String get eventReviewMaximum => 'Шекті мерзім';
+
+  @override
+  String get eventReviewPostFlag => 'Жарияланғаннан кейін белгіленген';
+
+  @override
+  String get eventReviewRound => 'Тексеру кезеңі';
+
+  @override
+  String get eventOpenReviewCase => 'Тексеру өтінішін ашу';
+
+  @override
+  String get eventReturnReason => 'Қайтару себебі';
+
+  @override
+  String get eventHiddenReason => 'Жасыру себебі';
+
+  @override
+  String get eventRemovedAt => 'Жойылған';
+
+  @override
+  String get eventUnpublishedByAccount =>
+      'Аккаунт мәртебесіне байланысты жарияланымнан алынған';
+
+  @override
+  String get eventCancelledBy => 'Бас тартқан';
+
+  @override
+  String get eventCancelledAt => 'Бас тартылған';
+
+  @override
+  String get eventCancelReason => 'Бас тарту себебі';
+
+  @override
+  String get eventCancelCounted => 'Беделде ескерілген';
+
+  @override
+  String get eventHistoryEmpty => 'Әзірге қадамдар жоқ.';
+
+  @override
+  String eventHistoryFrom(String state) {
+    return 'Күйден: $state';
+  }
+
+  @override
+  String get eventChangesEmpty => 'Іс-шара жарияланғаннан кейін өңделмеген.';
+
+  @override
+  String get eventChangeEdited => 'Өзгертілді';
+
+  @override
+  String get eventChangeWithinTwoHours => 'Басталуына екі сағаттан аз қалғанда';
+
+  @override
+  String get eventChangeCountedAsCancellation => 'Бас тарту ретінде ескерілген';
+
+  @override
+  String get eventOpenCase => 'Өтінішті ашу';
+}
