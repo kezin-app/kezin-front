@@ -1,8 +1,10 @@
 import 'package:admin_places/src/common/config/router/admin_places_router.dart';
 import 'package:admin_places/src/common/presentation/extensions/admin_places_context_x.dart';
+import 'package:admin_places/src/features/place_form/domain/services/place_photo_drop_source.dart';
 import 'package:admin_places/src/features/place_form/presentation/blocs/place_confirm/place_confirm_bloc.dart';
 import 'package:admin_places/src/features/place_form/presentation/blocs/place_form/place_form_bloc.dart';
 import 'package:admin_places/src/features/place_form/presentation/blocs/place_location_search/place_location_search_bloc.dart';
+import 'package:admin_places/src/features/place_form/presentation/blocs/place_photo_upload/place_photo_upload_bloc.dart';
 import 'package:admin_places/src/features/place_form/presentation/blocs/place_save/place_save_bloc.dart';
 import 'package:admin_places/src/features/place_form/presentation/extensions/place_form_labels_x.dart';
 import 'package:admin_places/src/features/place_form/presentation/widgets/place_form_view.dart';
@@ -29,24 +31,28 @@ class AdminPlaceFormScreen extends StatelessWidget implements AutoRouteWrapper {
       placeId == AdminPlacesPaths.newSegment ? null : placeId;
 
   @override
-  Widget wrappedRoute(BuildContext context) => MultiBlocProvider(
-    providers: [
-      BlocProvider(
-        create: (context) =>
-            sl<PlaceFormBloc>()
-              ..add(PlaceFormStartedEvent(placeId: _editedPlaceId)),
-      ),
-      BlocProvider(create: (context) => sl<PlaceSaveBloc>()),
-      BlocProvider(create: (context) => sl<PlaceConfirmBloc>()),
-      BlocProvider(create: (context) => sl<PlaceLocationSearchBloc>()),
-    ],
-    child: this,
-  );
+  Widget wrappedRoute(BuildContext context) =>
+      RepositoryProvider<PlacePhotoDropSource>(
+        create: (context) => sl<PlacePhotoDropSource>(),
+        child: MultiBlocProvider(
+          providers: [
+            BlocProvider(
+              create: (context) =>
+                  sl<PlaceFormBloc>()
+                    ..add(PlaceFormStartedEvent(placeId: _editedPlaceId)),
+            ),
+            BlocProvider(create: (context) => sl<PlaceSaveBloc>()),
+            BlocProvider(create: (context) => sl<PlaceConfirmBloc>()),
+            BlocProvider(create: (context) => sl<PlaceLocationSearchBloc>()),
+            BlocProvider(create: (context) => sl<PlacePhotoUploadBloc>()),
+          ],
+          child: this,
+        ),
+      );
 
   @override
-  Widget build(BuildContext context) => PlaceFormBody(
-    onClose: () => context.router.maybePop(),
-  );
+  Widget build(BuildContext context) =>
+      PlaceFormBody(onClose: () => context.router.maybePop());
 }
 
 /// What the screen shows for the state of [PlaceFormBloc]: loading, the form,

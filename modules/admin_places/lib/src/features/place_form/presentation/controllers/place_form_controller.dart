@@ -92,6 +92,24 @@ class PlaceExceptionEdit {
             '${value.day.toString().padLeft(2, '0')}';
 }
 
+/// One photo of the place being edited: the uploaded media and the alt text
+/// in three languages.
+class PlacePhotoEdit {
+  PlacePhotoEdit(PlacePhoto photo)
+    : mediaId = photo.mediaId,
+      imageUrl = photo.imageUrl,
+      altText = PlaceTextControllers(photo.altText);
+
+  final String mediaId;
+  final String? imageUrl;
+  final PlaceTextControllers altText;
+
+  PlacePhoto toPhoto() =>
+      PlacePhoto(mediaId: mediaId, imageUrl: imageUrl, altText: altText.value);
+
+  void dispose() => altText.dispose();
+}
+
 /// What the place form edits: the text controllers and the other values, kept
 /// in one object so the form keeps what was typed while the screen rebuilds,
 /// for example when the session ends and the staff member signs in again
@@ -131,7 +149,10 @@ class PlaceFormController extends ChangeNotifier {
       seasonEnd = initial?.access?.seasonEnd,
       passRequired = initial?.access?.passRequired ?? false,
       categoryIds = [...?initial?.categoryIds],
-      photos = [...?initial?.photos],
+      photos = [
+        for (final photo in initial?.photos ?? const <PlacePhoto>[])
+          PlacePhotoEdit(photo),
+      ],
       days = {
         for (final day in PlaceWeekday.values)
           day: [
@@ -183,8 +204,27 @@ class PlaceFormController extends ChangeNotifier {
   bool passRequired;
   final List<String> categoryIds;
 
-  /// The photos in order (edited in Story 205.3).
-  final List<PlacePhoto> photos;
+  /// The photos in order; the first is the cover (D-13).
+  final List<PlacePhotoEdit> photos;
+
+  void addPhoto(PlacePhoto photo) {
+    photos.add(PlacePhotoEdit(photo));
+    notifyListeners();
+  }
+
+  void removePhoto(int index) {
+    photos.removeAt(index).dispose();
+    notifyListeners();
+  }
+
+  /// Moves the photo at [from] to [to] (a position in the list as it is after
+  /// the move); the photo at 0 is the cover.
+  void movePhoto(int from, int to) {
+    if (from == to || from < 0 || from >= photos.length) return;
+    final target = to.clamp(0, photos.length - 1);
+    photos.insert(target, photos.removeAt(from));
+    notifyListeners();
+  }
 
   /// A change of the kind keeps the subtype when it fits and picks the first
   /// one of the new kind otherwise.
@@ -285,7 +325,7 @@ class PlaceFormController extends ChangeNotifier {
         : null,
     howToGet: howToGet.value,
     tips: tips.value,
-    photos: List.unmodifiable(photos),
+    photos: [for (final photo in photos) photo.toPhoto()],
     categoryIds: List.unmodifiable(categoryIds),
   );
 
@@ -305,6 +345,9 @@ class PlaceFormController extends ChangeNotifier {
     }
     for (final exception in exceptions) {
       exception.dispose();
+    }
+    for (final photo in photos) {
+      photo.dispose();
     }
     super.dispose();
   }

@@ -125,6 +125,31 @@ abstract final class PlaceDraftValidator {
         }
       }
     }
+
+    if (draft.photos.length > PlaceFormRules.maxPhotos) {
+      issues.add(
+        const PlaceFormIssue(PlaceFormField.photos, PlaceFormIssueKind.invalid),
+      );
+    }
+    for (var i = 0; i < draft.photos.length; i++) {
+      final alt = draft.photos[i].altText.trimmed;
+      final texts = [alt.ru, alt.kk, alt.en];
+      final PlaceFormIssueKind? kind;
+      if (texts.any((text) => text.isEmpty)) {
+        kind = PlaceFormIssueKind.required;
+      } else if (texts.any(
+        (text) => text.length > PlaceFormRules.altTextMaxLength,
+      )) {
+        kind = PlaceFormIssueKind.tooLong;
+      } else {
+        kind = null;
+      }
+      if (kind != null) {
+        issues.add(
+          PlaceFormIssue(PlaceFormField.photoAltText, kind, photoIndex: i),
+        );
+      }
+    }
     return issues;
   }
 

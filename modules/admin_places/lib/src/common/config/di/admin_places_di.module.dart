@@ -10,16 +10,32 @@ import 'package:admin_places/src/common/data/fakes/fake_place_catalog.dart'
     as _i545;
 import 'package:admin_places/src/features/place_form/data/datasources/fake_place_form_remote_data_source.dart'
     as _i745;
+import 'package:admin_places/src/features/place_form/data/datasources/fake_place_media_remote_data_source.dart'
+    as _i142;
 import 'package:admin_places/src/features/place_form/data/datasources/fake_place_reference_remote_data_source.dart'
     as _i301;
 import 'package:admin_places/src/features/place_form/data/datasources/place_form_remote_data_source.dart'
     as _i919;
+import 'package:admin_places/src/features/place_form/data/datasources/place_media_remote_data_source.dart'
+    as _i845;
 import 'package:admin_places/src/features/place_form/data/datasources/place_reference_remote_data_source.dart'
     as _i329;
 import 'package:admin_places/src/features/place_form/data/repositories/place_form_repository_impl.dart'
     as _i765;
+import 'package:admin_places/src/features/place_form/data/repositories/place_photo_repository_impl.dart'
+    as _i424;
+import 'package:admin_places/src/features/place_form/data/services/app_file_place_photo_picker.dart'
+    as _i648;
+import 'package:admin_places/src/features/place_form/data/services/unsupported_place_photo_drop_source.dart'
+    as _i394;
 import 'package:admin_places/src/features/place_form/domain/repositories/place_form_repository.dart'
     as _i899;
+import 'package:admin_places/src/features/place_form/domain/repositories/place_photo_repository.dart'
+    as _i607;
+import 'package:admin_places/src/features/place_form/domain/services/place_photo_drop_source.dart'
+    as _i1065;
+import 'package:admin_places/src/features/place_form/domain/services/place_photo_picker.dart'
+    as _i959;
 import 'package:admin_places/src/features/place_form/domain/usecases/confirm_place_information_use_case.dart'
     as _i337;
 import 'package:admin_places/src/features/place_form/domain/usecases/load_place_form_use_case.dart'
@@ -28,12 +44,16 @@ import 'package:admin_places/src/features/place_form/domain/usecases/save_place_
     as _i708;
 import 'package:admin_places/src/features/place_form/domain/usecases/search_place_locations_use_case.dart'
     as _i298;
+import 'package:admin_places/src/features/place_form/domain/usecases/upload_place_photo_use_case.dart'
+    as _i164;
 import 'package:admin_places/src/features/place_form/presentation/blocs/place_confirm/place_confirm_bloc.dart'
     as _i655;
 import 'package:admin_places/src/features/place_form/presentation/blocs/place_form/place_form_bloc.dart'
     as _i813;
 import 'package:admin_places/src/features/place_form/presentation/blocs/place_location_search/place_location_search_bloc.dart'
     as _i168;
+import 'package:admin_places/src/features/place_form/presentation/blocs/place_photo_upload/place_photo_upload_bloc.dart'
+    as _i629;
 import 'package:admin_places/src/features/place_form/presentation/blocs/place_save/place_save_bloc.dart'
     as _i844;
 import 'package:admin_places/src/features/places/data/datasources/fake_place_remote_data_source.dart'
@@ -60,8 +80,17 @@ class AdminPlacesPackageModule extends _i526.MicroPackageModule {
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
     gh.singleton<_i545.FakePlaceCatalog>(() => _i545.FakePlaceCatalog());
+    gh.lazySingleton<_i959.PlacePhotoPicker>(
+      () => const _i648.AppFilePlacePhotoPicker(),
+    );
+    gh.lazySingleton<_i1065.PlacePhotoDropSource>(
+      () => const _i394.UnsupportedPlacePhotoDropSource(),
+    );
     gh.singleton<_i329.PlaceReferenceRemoteDataSource>(
       () => _i301.FakePlaceReferenceRemoteDataSource(),
+    );
+    gh.singleton<_i845.PlaceMediaRemoteDataSource>(
+      () => _i142.FakePlaceMediaRemoteDataSource(gh<_i545.FakePlaceCatalog>()),
     );
     gh.singleton<_i919.PlaceFormRemoteDataSource>(
       () => _i745.FakePlaceFormRemoteDataSource(
@@ -99,11 +128,23 @@ class AdminPlacesPackageModule extends _i526.MicroPackageModule {
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
+    gh.lazySingleton<_i607.PlacePhotoRepository>(
+      () => _i424.PlacePhotoRepositoryImpl(
+        gh<_i845.PlaceMediaRemoteDataSource>(),
+      ),
+    );
     gh.lazySingleton<_i298.SearchPlaceLocationsUseCase>(
       () => _i298.SearchPlaceLocationsUseCase(gh<_i899.PlaceFormRepository>()),
     );
     gh.factory<_i844.PlaceSaveBloc>(
       () => _i844.PlaceSaveBloc(gh<_i708.SavePlaceUseCase>()),
+    );
+    gh.lazySingleton<_i164.UploadPlacePhotoUseCase>(
+      () => _i164.UploadPlacePhotoUseCase(
+        gh<_i607.PlacePhotoRepository>(),
+        gh<_i959.PlacePhotoPicker>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
     );
     gh.lazySingleton<_i477.ChangePlaceStateUseCase>(
       () => _i477.ChangePlaceStateUseCase(
@@ -130,6 +171,9 @@ class AdminPlacesPackageModule extends _i526.MicroPackageModule {
       () => _i168.PlaceLocationSearchBloc(
         gh<_i298.SearchPlaceLocationsUseCase>(),
       ),
+    );
+    gh.factory<_i629.PlacePhotoUploadBloc>(
+      () => _i629.PlacePhotoUploadBloc(gh<_i164.UploadPlacePhotoUseCase>()),
     );
     gh.factory<_i417.PlacesBloc>(
       () => _i417.PlacesBloc(gh<_i237.ListPlacesUseCase>()),

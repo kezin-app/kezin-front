@@ -18,6 +18,7 @@ class FakePlaceCatalog {
 
   final DateTime Function() _now;
   List<AdminPlaceResponse> _places;
+  final Set<String> _media = {};
 
   /// The catalog city the seeded places belong to.
   static const cityId = '00000000-0000-4000-8000-0000000000c1';
@@ -46,6 +47,12 @@ class FakePlaceCatalog {
       _places[index] = place;
     }
   }
+
+  /// Registers an uploaded photo so a place may use it.
+  void registerMedia(String mediaId) => _media.add(mediaId);
+
+  /// Whether [mediaId] is an uploaded photo.
+  bool knowsMedia(String mediaId) => _media.contains(mediaId);
 
   /// Today in Asia/Almaty (UTC+5) as `YYYY-MM-DD`.
   String get today => _date(now.add(const Duration(hours: 5)));

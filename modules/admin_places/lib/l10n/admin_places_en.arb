@@ -251,5 +251,67 @@
   "placeFormErrorPhoto": "A photo of this place is not accepted.",
   "placeFormErrorPhotoAlt": "Every photo needs alt text in Russian, Kazakh and English.",
   "placeFormErrorCatalog": "A city, district or category is not in the catalog.",
-  "placeFormErrorValidation": "Some values are not accepted. Review the form and try again."
+  "placeFormErrorValidation": "Some values are not accepted. Review the form and try again.",
+  "placeFormSectionPhotos": "Photos",
+  "placeFormPhotosHelper": "Up to 10 photos, JPEG, PNG or HEIC, up to 10 MB each. The first photo is the cover. Every photo needs alt text in Russian, Kazakh and English.",
+  "placeFormPhotosFull": "The place has 10 photos. Remove one to add another.",
+  "placeFormPhotoUploadLabel": "Add a photo",
+  "placeFormPhotoUploadHint": "Drop a file here or choose one",
+  "placeFormPhotoChoose": "Choose a file",
+  "placeFormPhotoRequirements": "JPEG, PNG or HEIC, up to 10 MB",
+  "placeFormPhotoUploading": "Uploading the photo",
+  "placeFormPhotoRetry": "Try again",
+  "placeFormPhotoDismiss": "Dismiss",
+  "placeFormPhotoCover": "Cover",
+  "placeFormPhotoPosition": "Photo {position} of {count}",
+  "@placeFormPhotoPosition": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "placeFormPhotoAlt": "Alt text",
+  "placeFormPhotoAltHelper": "Describe the photo for people who use a screen reader.",
+  "placeFormPhotoAltMissing": "Write the alt text in Russian, Kazakh and English.",
+  "placeFormPhotoMoveUp": "Move photo {position} up",
+  "@placeFormPhotoMoveUp": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "placeFormPhotoMoveDown": "Move photo {position} down",
+  "@placeFormPhotoMoveDown": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "placeFormPhotoRemove": "Remove photo {position}",
+  "@placeFormPhotoRemove": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "placeFormPhotoDrag": "Drag photo {position} to change the order",
+  "@placeFormPhotoDrag": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "placeFormPhotoErrorTooLarge": "The file is larger than 10 MB.",
+  "placeFormPhotoErrorFormat": "Use a JPEG, PNG or HEIC file.",
+  "placeFormPhotoErrorUnreadable": "The file could not be read as an image.",
+  "placeFormPhotoErrorMissing": "The file did not reach the server. Try again.",
+  "placeFormPhotoErrorUnavailable": "The photo storage is unavailable. Try again in a moment."
 }

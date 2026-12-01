@@ -532,4 +532,96 @@ class AdminPlacesLocalizationsKk extends AdminPlacesLocalizations {
   @override
   String get placeFormErrorValidation =>
       'Кейбір мәндер қабылданбайды. Форманы қарап шығып, қайталап көріңіз.';
+
+  @override
+  String get placeFormSectionPhotos => 'Суреттер';
+
+  @override
+  String get placeFormPhotosHelper =>
+      '10 суретке дейін, JPEG, PNG немесе HEIC, әрқайсысы 10 МБ-қа дейін. Бірінші сурет — мұқаба. Әр суретке орысша, қазақша және ағылшынша балама мәтін қажет.';
+
+  @override
+  String get placeFormPhotosFull =>
+      'Орында 10 сурет бар. Басқасын қосу үшін біреуін жойыңыз.';
+
+  @override
+  String get placeFormPhotoUploadLabel => 'Сурет қосу';
+
+  @override
+  String get placeFormPhotoUploadHint =>
+      'Файлды осында сүйреңіз немесе таңдаңыз';
+
+  @override
+  String get placeFormPhotoChoose => 'Файл таңдау';
+
+  @override
+  String get placeFormPhotoRequirements =>
+      'JPEG, PNG немесе HEIC, 10 МБ-қа дейін';
+
+  @override
+  String get placeFormPhotoUploading => 'Сурет жүктелуде';
+
+  @override
+  String get placeFormPhotoRetry => 'Қайталау';
+
+  @override
+  String get placeFormPhotoDismiss => 'Жабу';
+
+  @override
+  String get placeFormPhotoCover => 'Мұқаба';
+
+  @override
+  String placeFormPhotoPosition(int position, int count) {
+    return '$position-сурет, барлығы $count';
+  }
+
+  @override
+  String get placeFormPhotoAlt => 'Балама мәтін';
+
+  @override
+  String get placeFormPhotoAltHelper =>
+      'Суретті экран оқу бағдарламасын қолданатындарға сипаттаңыз.';
+
+  @override
+  String get placeFormPhotoAltMissing =>
+      'Балама мәтінді орысша, қазақша және ағылшынша жазыңыз.';
+
+  @override
+  String placeFormPhotoMoveUp(int position) {
+    return '$position-суретті жоғары жылжыту';
+  }
+
+  @override
+  String placeFormPhotoMoveDown(int position) {
+    return '$position-суретті төмен жылжыту';
+  }
+
+  @override
+  String placeFormPhotoRemove(int position) {
+    return '$position-суретті жою';
+  }
+
+  @override
+  String placeFormPhotoDrag(int position) {
+    return 'Ретті өзгерту үшін $position-суретті сүйреңіз';
+  }
+
+  @override
+  String get placeFormPhotoErrorTooLarge => 'Файл 10 МБ-тан үлкен.';
+
+  @override
+  String get placeFormPhotoErrorFormat =>
+      'JPEG, PNG немесе HEIC файлын таңдаңыз.';
+
+  @override
+  String get placeFormPhotoErrorUnreadable =>
+      'Файлды сурет ретінде оқу мүмкін болмады.';
+
+  @override
+  String get placeFormPhotoErrorMissing =>
+      'Файл серверге жетпеді. Қайталап көріңіз.';
+
+  @override
+  String get placeFormPhotoErrorUnavailable =>
+      'Сурет қоймасы қолжетімсіз. Біраздан кейін қайталаңыз.';
 }

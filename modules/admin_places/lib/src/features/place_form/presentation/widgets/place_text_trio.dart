@@ -87,10 +87,7 @@ class PlaceTextTrio extends StatelessWidget {
             ],
           ),
           if (error != null)
-            Text(
-              error,
-              style: text.bodySmall?.copyWith(color: scheme.error),
-            ),
+            Text(error, style: text.bodySmall?.copyWith(color: scheme.error)),
         ],
       ),
     );

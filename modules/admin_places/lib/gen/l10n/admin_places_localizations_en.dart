@@ -533,4 +533,93 @@ class AdminPlacesLocalizationsEn extends AdminPlacesLocalizations {
   @override
   String get placeFormErrorValidation =>
       'Some values are not accepted. Review the form and try again.';
+
+  @override
+  String get placeFormSectionPhotos => 'Photos';
+
+  @override
+  String get placeFormPhotosHelper =>
+      'Up to 10 photos, JPEG, PNG or HEIC, up to 10 MB each. The first photo is the cover. Every photo needs alt text in Russian, Kazakh and English.';
+
+  @override
+  String get placeFormPhotosFull =>
+      'The place has 10 photos. Remove one to add another.';
+
+  @override
+  String get placeFormPhotoUploadLabel => 'Add a photo';
+
+  @override
+  String get placeFormPhotoUploadHint => 'Drop a file here or choose one';
+
+  @override
+  String get placeFormPhotoChoose => 'Choose a file';
+
+  @override
+  String get placeFormPhotoRequirements => 'JPEG, PNG or HEIC, up to 10 MB';
+
+  @override
+  String get placeFormPhotoUploading => 'Uploading the photo';
+
+  @override
+  String get placeFormPhotoRetry => 'Try again';
+
+  @override
+  String get placeFormPhotoDismiss => 'Dismiss';
+
+  @override
+  String get placeFormPhotoCover => 'Cover';
+
+  @override
+  String placeFormPhotoPosition(int position, int count) {
+    return 'Photo $position of $count';
+  }
+
+  @override
+  String get placeFormPhotoAlt => 'Alt text';
+
+  @override
+  String get placeFormPhotoAltHelper =>
+      'Describe the photo for people who use a screen reader.';
+
+  @override
+  String get placeFormPhotoAltMissing =>
+      'Write the alt text in Russian, Kazakh and English.';
+
+  @override
+  String placeFormPhotoMoveUp(int position) {
+    return 'Move photo $position up';
+  }
+
+  @override
+  String placeFormPhotoMoveDown(int position) {
+    return 'Move photo $position down';
+  }
+
+  @override
+  String placeFormPhotoRemove(int position) {
+    return 'Remove photo $position';
+  }
+
+  @override
+  String placeFormPhotoDrag(int position) {
+    return 'Drag photo $position to change the order';
+  }
+
+  @override
+  String get placeFormPhotoErrorTooLarge => 'The file is larger than 10 MB.';
+
+  @override
+  String get placeFormPhotoErrorFormat => 'Use a JPEG, PNG or HEIC file.';
+
+  @override
+  String get placeFormPhotoErrorUnreadable =>
+      'The file could not be read as an image.';
+
+  @override
+  String get placeFormPhotoErrorMissing =>
+      'The file did not reach the server. Try again.';
+
+  @override
+  String get placeFormPhotoErrorUnavailable =>
+      'The photo storage is unavailable. Try again in a moment.';
 }

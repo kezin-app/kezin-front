@@ -15,10 +15,8 @@ class PlaceFormBloc extends Bloc<PlaceFormEvent, PlaceFormState> {
   PlaceFormBloc(this._loadPlaceFormUseCase) : super(const PlaceFormState()) {
     on<PlaceFormStartedEvent>(_load);
     on<PlaceFormRetriedEvent>(
-      (event, emit) => _load(
-        PlaceFormStartedEvent(placeId: state.placeId),
-        emit,
-      ),
+      (event, emit) =>
+          _load(PlaceFormStartedEvent(placeId: state.placeId), emit),
     );
   }
 
