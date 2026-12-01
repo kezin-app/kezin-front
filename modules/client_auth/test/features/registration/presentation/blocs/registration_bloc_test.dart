@@ -11,6 +11,7 @@ import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shared/shared.dart';
 
 import '../../../../support/registration_harness.dart';
 
@@ -55,6 +56,40 @@ void main() {
     expect(bloc.state.loadStatus, const StateStatus.success());
     expect(bloc.state.cityId, almaty.id);
   });
+
+  test('the guest choices are preselected on the first load (AC11)', () async {
+    when(() => load(any())).thenAnswer(
+      (_) async => Right(
+        registrationData(
+          categories: const [volleyball],
+          guestChoices: GuestChoices(
+            cityId: almaty.id,
+            interestIds: [volleyball.id, 'gone'],
+          ),
+        ),
+      ),
+    );
+
+    await started();
+
+    expect(bloc.state.cityId, almaty.id);
+    expect(bloc.state.interestIds, {volleyball.id});
+  });
+
+  test(
+    'a guest city the catalog no longer has falls back to the default',
+    () async {
+      when(() => load(any())).thenAnswer(
+        (_) async => Right(
+          registrationData(guestChoices: const GuestChoices(cityId: 'gone')),
+        ),
+      );
+
+      await started();
+
+      expect(bloc.state.cityId, almaty.id);
+    },
+  );
 
   test('a failed load can be retried', () async {
     const failure = NoConnectionFailure(source: 'test');

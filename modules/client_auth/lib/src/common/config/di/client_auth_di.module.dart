@@ -197,14 +197,15 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
     gh.singleton<_i392.AppConfigRemoteDataSource>(
       () => _i392.AppConfigRemoteDataSourceImpl(gh<_i377.KezinAppConfigApi>()),
     );
+    gh.singleton<_i279.AuthRemoteDataSource>(
+      () => _i279.AuthRemoteDataSourceImpl(gh<_i300.KezinAuthApi>()),
+    );
     gh.lazySingleton<_i165.LoadRegistrationDataUseCase>(
       () => _i165.LoadRegistrationDataUseCase(
         gh<_i413.LegalDocumentsRepository>(),
         gh<_i811.CatalogRepository>(),
+        gh<_i811.GuestChoicesStore>(),
       ),
-    );
-    gh.singleton<_i279.AuthRemoteDataSource>(
-      () => _i279.AuthRemoteDataSourceImpl(gh<_i300.KezinAuthApi>()),
     );
     gh.lazySingleton<_i162.ClearPendingIntentUseCase>(
       () => _i162.ClearPendingIntentUseCase(gh<_i811.PendingIntentStore>()),
@@ -322,7 +323,10 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
       _i637.PhoneNumber,
       _i369.SmsCodeRequest
     >(
-      (phone, request) => _i216.AuthCodeBloc(
+      (
+        phone,
+        request,
+      ) => _i216.AuthCodeBloc(
         gh<_i1036.VerifySmsCodeUseCase>(),
         gh<_i858.RequestSmsCodeUseCase>(),
         phone,
@@ -340,7 +344,10 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
       _i869.PhoneLinkRequired,
       dynamic
     >(
-      (link, _) => _i474.PhoneVerificationLinkBloc(
+      (
+        link,
+        _,
+      ) => _i474.PhoneVerificationLinkBloc(
         gh<_i261.ConfirmAccountLinkUseCase>(),
         link,
       ),
@@ -366,7 +373,10 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
       _i637.PhoneNumber,
       _i369.SmsCodeRequest
     >(
-      (phone, request) => _i412.PhoneVerificationCodeBloc(
+      (
+        phone,
+        request,
+      ) => _i412.PhoneVerificationCodeBloc(
         gh<_i971.VerifyPhoneUseCase>(),
         gh<_i309.RequestPhoneVerificationCodeUseCase>(),
         phone,

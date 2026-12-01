@@ -1,0 +1,14 @@
+{
+  "@@locale": "kk",
+  "onboardingTitle": "Kezin-ге қош келдіңіз",
+  "onboardingDescription": "Қаланы және ұнайтын нәрселерді таңдаңыз, лента сізге бейімделеді. Мұны өткізіп жіберуге болады. Таңдау осы телефонда қалады, аккаунт қажет емес.",
+  "onboardingCityLabel": "Қала",
+  "onboardingInterestsTitle": "Қызығушылықтар",
+  "onboardingContinue": "Жалғастыру",
+  "onboardingSkip": "Өткізіп жіберу",
+  "onboardingRetry": "Қайталау",
+  "onboardingLoadingTitle": "Жүктелуде",
+  "onboardingOfflineTitle": "Байланыс жоқ",
+  "onboardingErrorTitle": "Нұсқаларды жүктеу мүмкін болмады",
+  "onboardingLoadingDescription": "Бір сәт."
+}

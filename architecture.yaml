@@ -18,6 +18,7 @@ groups:
     - admin_moderation
     - admin_users
     - client_auth
+    - client_feed
     - client_preferences
     - client_profile
 
@@ -74,6 +75,14 @@ modules:
 
   client_auth:
     path: modules/client_auth
+    allow:
+      groups:
+        - core
+        - ui
+        - shared
+
+  client_feed:
+    path: modules/client_feed
     allow:
       groups:
         - core
