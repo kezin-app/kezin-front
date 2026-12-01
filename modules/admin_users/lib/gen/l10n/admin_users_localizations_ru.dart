@@ -772,4 +772,121 @@ class AdminUsersLocalizationsRu extends AdminUsersLocalizations {
 
   @override
   String get dsrDeletionStarted => 'Удаление запущено: вход заблокирован';
+
+  @override
+  String get failLegalHoldNotFound => 'Юридическое удержание не найдено.';
+
+  @override
+  String get failLegalHoldAlreadyReleased =>
+      'Это юридическое удержание уже снято.';
+
+  @override
+  String get profileHoldPlace => 'Установить юридическое удержание';
+
+  @override
+  String get profileHoldRelease => 'Снять';
+
+  @override
+  String profileHoldReleaseSemantics(String reason) {
+    return 'Снять юридическое удержание: $reason';
+  }
+
+  @override
+  String get profileHoldPlaceTitle => 'Установить юридическое удержание';
+
+  @override
+  String get profileHoldPlaceDescription =>
+      'Данные не удаляются, пока открыта жалоба или запрос органа. Выполняемое удаление отображается как частично удержанное.';
+
+  @override
+  String get profileHoldPlaceSubmit => 'Установить';
+
+  @override
+  String get profileHoldPlaced => 'Юридическое удержание установлено';
+
+  @override
+  String get profileHoldReleaseTitle => 'Снять юридическое удержание';
+
+  @override
+  String profileHoldReleaseDescription(String reason) {
+    return 'Удержание «$reason» завершается. Частично удержанное удаление продолжит стирание этой области при следующем запуске.';
+  }
+
+  @override
+  String get profileHoldReleaseSubmit => 'Снять удержание';
+
+  @override
+  String get profileHoldReleasedSnack => 'Юридическое удержание снято';
+
+  @override
+  String get usersLinkDeletions => 'Удаления';
+
+  @override
+  String get deletionTitle => 'Удаления аккаунтов';
+
+  @override
+  String get deletionSubtitle =>
+      'Каждое удаление относительно срока в 15 рабочих дней';
+
+  @override
+  String get deletionEmptyTitle => 'Удалений нет';
+
+  @override
+  String get deletionEmptyDescription => 'Задач на удаление нет.';
+
+  @override
+  String get deletionColumnUser => 'Аккаунт';
+
+  @override
+  String get deletionColumnStarted => 'Кем запущено';
+
+  @override
+  String get deletionColumnStatus => 'Статус';
+
+  @override
+  String get deletionColumnDue => 'Срок';
+
+  @override
+  String get deletionColumnHeld => 'Удержанные области';
+
+  @override
+  String deletionUserRef(String id) {
+    return '…$id';
+  }
+
+  @override
+  String get deletionDueSoon => 'Скоро срок';
+
+  @override
+  String get deletionNothingHeld => 'Ничего не удержано';
+
+  @override
+  String get deletionStatusRequested => 'Запрошено';
+
+  @override
+  String get deletionStatusSignInBlocked => 'Вход заблокирован';
+
+  @override
+  String get deletionStatusCompleted => 'Завершено';
+
+  @override
+  String get deletionStatusPartiallyHeld => 'Частично удержано';
+
+  @override
+  String get deletionSourceUser => 'Пользователь';
+
+  @override
+  String get deletionSourceStaff => 'Сотрудник';
+
+  @override
+  String get deletionReasonUserRequest => 'Запрос пользователя';
+
+  @override
+  String get deletionReasonConsentWithdrawn => 'Согласие отозвано';
+
+  @override
+  String get deletionReasonDataSubjectRequest => 'Запрос субъекта данных';
+
+  @override
+  String get deletionReasonUnderAge => 'Несовершеннолетний';
 }

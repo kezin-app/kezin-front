@@ -1,3 +1,4 @@
+import 'package:admin_users/src/features/account_deletions/presentation/screens/admin_account_deletions_screen.dart';
 import 'package:admin_users/src/features/data_requests/presentation/screens/admin_data_requests_screen.dart';
 import 'package:admin_users/src/features/user_profile/presentation/screens/admin_user_profile_screen.dart';
 import 'package:admin_users/src/features/user_search/presentation/screens/admin_user_search_screen.dart';
@@ -38,6 +39,10 @@ final List<AutoRoute> adminUsersRoutes = [
         path: '${AdminUsersPaths.profileSegment}/:userId',
       ),
       AutoRoute(
+        page: AdminAccountDeletionsRoute.page,
+        path: AdminUsersPaths.deletionsSegment,
+      ),
+      AutoRoute(
         page: AdminDataRequestsRoute.page,
         path:
             '${AdminUsersPaths.profileSegment}/:userId/'
@@ -54,9 +59,13 @@ abstract final class AdminUsersPaths {
 
   static const profileSegment = 'profile';
   static const dataRequestsSegment = 'data-requests';
+  static const deletionsSegment = 'deletions';
 
   static const search = 'users';
   static const profile = 'users/profile';
+
+  /// The absolute path of the deletion monitor.
+  static const deletions = '/home/users/$deletionsSegment';
 
   /// The absolute path of the data-subject requests of a user.
   static String dataRequestsOf(String userId) =>

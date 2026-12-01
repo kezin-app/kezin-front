@@ -334,5 +334,62 @@
   "dsrExecuteDeletionTitle": "Execute the deletion?",
   "dsrExecuteDeletionDescription": "Sign-in is blocked at once and the erasure completes within 15 working days. Data tied to an open complaint or a legal hold is kept with restricted access. This cannot be undone.",
   "dsrExportStarted": "Export started",
-  "dsrDeletionStarted": "Deletion started: sign-in is blocked"
+  "dsrDeletionStarted": "Deletion started: sign-in is blocked",
+  "failLegalHoldNotFound": "This legal hold was not found.",
+  "failLegalHoldAlreadyReleased": "This legal hold was already released.",
+  "profileHoldPlace": "Place legal hold",
+  "profileHoldRelease": "Release",
+  "profileHoldReleaseSemantics": "Release the legal hold: {reason}",
+  "@profileHoldReleaseSemantics": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "profileHoldPlaceTitle": "Place a legal hold",
+  "profileHoldPlaceDescription": "The data stays out of erasure while a complaint or an authority matter is open. A running deletion shows as partially held.",
+  "profileHoldPlaceSubmit": "Place hold",
+  "profileHoldPlaced": "The legal hold was placed",
+  "profileHoldReleaseTitle": "Release the legal hold",
+  "profileHoldReleaseDescription": "The hold \"{reason}\" ends. A deletion that was partially held resumes erasure of this scope on its next run.",
+  "@profileHoldReleaseDescription": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "profileHoldReleaseSubmit": "Release hold",
+  "profileHoldReleasedSnack": "The legal hold was released",
+  "usersLinkDeletions": "Deletions",
+  "deletionTitle": "Deletions",
+  "deletionSubtitle": "Every deletion job against its 15-working-day deadline",
+  "deletionEmptyTitle": "No deletions",
+  "deletionEmptyDescription": "No deletion job exists.",
+  "deletionColumnUser": "Account",
+  "deletionColumnStarted": "Started by",
+  "deletionColumnStatus": "Status",
+  "deletionColumnDue": "Due",
+  "deletionColumnHeld": "Held scopes",
+  "deletionUserRef": "…{id}",
+  "@deletionUserRef": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "deletionDueSoon": "Due soon",
+  "deletionNothingHeld": "Nothing held",
+  "deletionStatusRequested": "Requested",
+  "deletionStatusSignInBlocked": "Sign-in blocked",
+  "deletionStatusCompleted": "Completed",
+  "deletionStatusPartiallyHeld": "Partially held",
+  "deletionSourceUser": "User",
+  "deletionSourceStaff": "Staff",
+  "deletionReasonUserRequest": "User request",
+  "deletionReasonConsentWithdrawn": "Consent withdrawn",
+  "deletionReasonDataSubjectRequest": "Data-subject request",
+  "deletionReasonUnderAge": "Under age"
 }

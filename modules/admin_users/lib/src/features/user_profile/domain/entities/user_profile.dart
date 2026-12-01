@@ -180,6 +180,7 @@ final class OpenedUserProfile extends Equatable {
     required this.profile,
     required this.canApplyAction,
     this.canOpenDataRequests = false,
+    this.canManageHolds = false,
   });
 
   final UserProfile profile;
@@ -192,6 +193,15 @@ final class OpenedUserProfile extends Equatable {
   /// user; moderators do not (BRQ-13 4.2).
   final bool canOpenDataRequests;
 
+  /// Super admins, admins and moderators place and release legal holds;
+  /// support is read-only (BRQ-13 A11, 4.2).
+  final bool canManageHolds;
+
   @override
-  List<Object?> get props => [profile, canApplyAction, canOpenDataRequests];
+  List<Object?> get props => [
+    profile,
+    canApplyAction,
+    canOpenDataRequests,
+    canManageHolds,
+  ];
 }
