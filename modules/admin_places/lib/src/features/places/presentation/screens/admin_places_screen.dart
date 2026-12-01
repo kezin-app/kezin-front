@@ -1,3 +1,4 @@
+import 'package:admin_places/src/common/config/router/admin_places_router.dart';
 import 'package:admin_places/src/features/places/presentation/blocs/place_state_change/place_state_change_bloc.dart';
 import 'package:admin_places/src/features/places/presentation/blocs/places/places_bloc.dart';
 import 'package:admin_places/src/features/places/presentation/widgets/places_view.dart';
@@ -24,5 +25,11 @@ class AdminPlacesScreen extends StatelessWidget implements AutoRouteWrapper {
   );
 
   @override
-  Widget build(BuildContext context) => const PlacesView();
+  Widget build(BuildContext context) => PlacesView(
+    onOpenForm: (placeId) => context.router.push(
+      AdminPlaceFormRoute(
+        placeId: placeId ?? AdminPlacesPaths.newSegment,
+      ),
+    ),
+  );
 }

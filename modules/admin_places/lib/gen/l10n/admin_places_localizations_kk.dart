@@ -213,4 +213,323 @@ class AdminPlacesLocalizationsKk extends AdminPlacesLocalizations {
 
   @override
   String get placesErrorSort => 'Мұндай сұрыптау қолжетімсіз.';
+
+  @override
+  String get placesAdd => 'Орын қосу';
+
+  @override
+  String get placesEdit => 'Өзгерту';
+
+  @override
+  String get placesView => 'Ашу';
+
+  @override
+  String placesEditSemantics(String name) {
+    return 'Өзгерту: $name';
+  }
+
+  @override
+  String placesViewSemantics(String name) {
+    return 'Ашу: $name';
+  }
+
+  @override
+  String get placeFormBack => 'Орындарға оралу';
+
+  @override
+  String get placeFormAddTitle => 'Жаңа орын';
+
+  @override
+  String get placeFormEditTitle => 'Орынды өзгерту';
+
+  @override
+  String get placeFormLoading => 'Орын жүктелуде';
+
+  @override
+  String get placeFormLoadErrorTitle => 'Орын жүктелмеді';
+
+  @override
+  String get placeFormMissingDescription =>
+      'Тізімге оралып, басқа орынды таңдаңыз.';
+
+  @override
+  String get placeFormReadOnlyRole =>
+      'Рөліңіз каталогты оқуға рұқсат береді, бірақ өзгертуге болмайды.';
+
+  @override
+  String get placeFormArchivedNotice =>
+      'Орын мұрағатта. Өзгерту үшін оны тізімнен қайтарыңыз.';
+
+  @override
+  String get placeFormConfirmationNotice =>
+      'Сағаттарды, ерекшеліктерді немесе кіру ережелерін өзгертсеңіз, растау күні бүгінгі болады.';
+
+  @override
+  String get placeFormOrganizersNotice =>
+      'Сервер жаңа сағаттан тыс жақын кездесулердің ұйымдастырушыларына хабарлайды және әр өзгерісті атыңыз бен уақытыңызбен жазады.';
+
+  @override
+  String get placeFormSectionBasics => 'Түрі мен орналасуы';
+
+  @override
+  String get placeFormSectionTexts => 'Мәтіндер';
+
+  @override
+  String get placeFormSectionLocation => 'Мекенжай және картадағы нүкте';
+
+  @override
+  String get placeFormSectionHours => 'Жұмыс уақыты';
+
+  @override
+  String get placeFormSectionAccess => 'Кіру ережелері';
+
+  @override
+  String get placeFormSectionCategories => 'Кездесу санаттары';
+
+  @override
+  String get placeFormSubtype => 'Түршесі';
+
+  @override
+  String get placeFormCity => 'Қала';
+
+  @override
+  String get placeFormDistrict => 'Аудан';
+
+  @override
+  String get placeFormDistrictHelper =>
+      'Бос қалдырыңыз: аудан картадағы нүктеден анықталады.';
+
+  @override
+  String get placeFormLanguageRu => 'RU';
+
+  @override
+  String get placeFormLanguageKk => 'KK';
+
+  @override
+  String get placeFormLanguageEn => 'EN';
+
+  @override
+  String get placeFormName => 'Атауы';
+
+  @override
+  String get placeFormShortDescription => 'Қысқаша сипаттама';
+
+  @override
+  String get placeFormDescription => 'Сипаттама';
+
+  @override
+  String get placeFormHowToGet => 'Қалай жетуге болады';
+
+  @override
+  String get placeFormTips => 'Кеңестер';
+
+  @override
+  String get placeFormTextHelper =>
+      'Алдымен орысша мәтінді жазыңыз; қазақша және ағылшынша міндетті емес, автоматты түрде аударылмайды.';
+
+  @override
+  String get placeFormAddress => 'Мекенжай';
+
+  @override
+  String get placeFormChooseOnMap => 'Картадан таңдау';
+
+  @override
+  String placeFormPoint(String lat, String lng) {
+    return 'Картадағы нүкте: $lat, $lng';
+  }
+
+  @override
+  String get placeFormPointMissing => 'Картадағы нүкте әлі таңдалмаған.';
+
+  @override
+  String get placeFormPickerTitle => 'Орынды таңдау';
+
+  @override
+  String get placeFormPickerSearch => 'Атауы немесе мекенжайы';
+
+  @override
+  String get placeFormPickerSearchHint => 'Кемінде екі әріп енгізіңіз';
+
+  @override
+  String get placeFormPickerEmpty => 'Ештеңе табылмады.';
+
+  @override
+  String placeFormPickerCoordinates(String lat, String lng) {
+    return '$lat, $lng';
+  }
+
+  @override
+  String get placeFormPickerSelected => 'Таңдалған орын';
+
+  @override
+  String get placeFormPickerChoose => 'Осы орынды таңдау';
+
+  @override
+  String get placeFormPickerErrorTitle => 'Іздеу сәтсіз болды';
+
+  @override
+  String get placeFormPickerErrorMessage => 'Біраздан кейін қайталап көріңіз.';
+
+  @override
+  String get placeFormPickerConfirm => 'Дайын';
+
+  @override
+  String get placeFormHoursTitle => 'Апта бойынша сағаттар';
+
+  @override
+  String get placeFormHoursHelper =>
+      'Орын ашық болатын аралықтарды қосыңыз. Аралықсыз күн демалыс күні болып саналады. Жабылу уақыты ашылудан ерте болса, түн ортасынан кейін деген сөз.';
+
+  @override
+  String get placeFormDayClosed => 'Жабық';
+
+  @override
+  String get placeFormAddInterval => 'Аралық қосу';
+
+  @override
+  String placeFormAddIntervalSemantics(String day) {
+    return 'Аралық қосу: $day';
+  }
+
+  @override
+  String placeFormOpens(String day) {
+    return 'Ашылады, $day';
+  }
+
+  @override
+  String placeFormCloses(String day) {
+    return 'Жабылады, $day';
+  }
+
+  @override
+  String placeFormRemoveInterval(String day) {
+    return 'Аралықты жою: $day';
+  }
+
+  @override
+  String get placeWeekdayMonday => 'Дүйсенбі';
+
+  @override
+  String get placeWeekdayTuesday => 'Сейсенбі';
+
+  @override
+  String get placeWeekdayWednesday => 'Сәрсенбі';
+
+  @override
+  String get placeWeekdayThursday => 'Бейсенбі';
+
+  @override
+  String get placeWeekdayFriday => 'Жұма';
+
+  @override
+  String get placeWeekdaySaturday => 'Сенбі';
+
+  @override
+  String get placeWeekdaySunday => 'Жексенбі';
+
+  @override
+  String get placeFormExceptionsTitle => 'Ерекшеліктер';
+
+  @override
+  String get placeFormExceptionsHelper =>
+      'Сағаттар әдеттегі аптадан өзгеше күндер: мереке, демалыс, басқа сағаттар.';
+
+  @override
+  String get placeFormAddException => 'Ерекшелік қосу';
+
+  @override
+  String get placeFormExceptionDate => 'Ерекшелік күні';
+
+  @override
+  String get placeFormExceptionClosed => 'Сол күні жабық';
+
+  @override
+  String get placeFormExceptionNote => 'Ескертпе';
+
+  @override
+  String get placeFormRemoveException => 'Ерекшелікті жою';
+
+  @override
+  String get placeFormAccessTitle => 'Кіру';
+
+  @override
+  String get placeFormSeasonText => 'Маусым';
+
+  @override
+  String get placeFormSeasonStart => 'Маусым басталуы';
+
+  @override
+  String get placeFormSeasonEnd => 'Маусым аяқталуы';
+
+  @override
+  String get placeFormEntryText => 'Кіру тәртібі';
+
+  @override
+  String get placeFormPassRequired => 'Рұқсатнама қажет';
+
+  @override
+  String get placeFormCategories => 'Кездесу санаттары';
+
+  @override
+  String get placeFormCategoriesAdd => 'Санат қосу';
+
+  @override
+  String get placeFormSave => 'Сақтау';
+
+  @override
+  String get placeFormConfirm => 'Деректер әлі де дұрыс';
+
+  @override
+  String get placeFormSaved => 'Орын сақталды';
+
+  @override
+  String get placeFormConfirmed => 'Растау күні енді бүгін';
+
+  @override
+  String get placeFormSaveErrorTitle => 'Орын сақталмады';
+
+  @override
+  String get placeFormConfirmErrorTitle => 'Күн расталмады';
+
+  @override
+  String get placeFormIssuesSummary =>
+      'Кейбір өрістерді түзету керек. Олар төменде белгіленген.';
+
+  @override
+  String get placeFormIssueRequired => 'Бұл өріс міндетті.';
+
+  @override
+  String get placeFormIssueTooLong => 'Мәтін тым ұзын.';
+
+  @override
+  String get placeFormIssueRussianMissing => 'Алдымен орысша мәтінді жазыңыз.';
+
+  @override
+  String get placeFormIssueInvalid => 'Бұл мән қабылданбайды.';
+
+  @override
+  String get placeFormErrorArchived =>
+      'Орын мұрағатта. Өзгерту үшін оны қайтарыңыз.';
+
+  @override
+  String get placeFormErrorKindFields =>
+      'Орынға жұмыс уақыты, табиғат орнына кіру ережелері қажет.';
+
+  @override
+  String get placeFormErrorHours =>
+      'Жұмыс уақыты немесе ерекшеліктер дұрыс емес.';
+
+  @override
+  String get placeFormErrorPhoto => 'Орынның суреті қабылданбады.';
+
+  @override
+  String get placeFormErrorPhotoAlt =>
+      'Әр суретке орысша, қазақша және ағылшынша балама мәтін қажет.';
+
+  @override
+  String get placeFormErrorCatalog => 'Қала, аудан немесе санат каталогта жоқ.';
+
+  @override
+  String get placeFormErrorValidation =>
+      'Кейбір мәндер қабылданбайды. Форманы қарап шығып, қайталап көріңіз.';
 }

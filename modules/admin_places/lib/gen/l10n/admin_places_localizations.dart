@@ -481,6 +481,582 @@ abstract class AdminPlacesLocalizations {
   /// In en, this message translates to:
   /// **'This sort order is not available.'**
   String get placesErrorSort;
+
+  /// No description provided for @placesAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add place'**
+  String get placesAdd;
+
+  /// No description provided for @placesEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get placesEdit;
+
+  /// No description provided for @placesView.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get placesView;
+
+  /// No description provided for @placesEditSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {name}'**
+  String placesEditSemantics(String name);
+
+  /// No description provided for @placesViewSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {name}'**
+  String placesViewSemantics(String name);
+
+  /// No description provided for @placeFormBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to places'**
+  String get placeFormBack;
+
+  /// No description provided for @placeFormAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a place'**
+  String get placeFormAddTitle;
+
+  /// No description provided for @placeFormEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit place'**
+  String get placeFormEditTitle;
+
+  /// No description provided for @placeFormLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the place'**
+  String get placeFormLoading;
+
+  /// No description provided for @placeFormLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The place did not load'**
+  String get placeFormLoadErrorTitle;
+
+  /// No description provided for @placeFormMissingDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back to the list and pick another place.'**
+  String get placeFormMissingDescription;
+
+  /// No description provided for @placeFormReadOnlyRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role can read the catalog but not change it.'**
+  String get placeFormReadOnlyRole;
+
+  /// No description provided for @placeFormArchivedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'This place is archived. Restore it from the list to change it.'**
+  String get placeFormArchivedNotice;
+
+  /// No description provided for @placeFormConfirmationNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Changing the hours, the exceptions or the access rules sets the confirmation date to today.'**
+  String get placeFormConfirmationNotice;
+
+  /// No description provided for @placeFormOrganizersNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'The server notifies the Organizers of upcoming events that fall outside the new hours, and logs every change with your name and the time.'**
+  String get placeFormOrganizersNotice;
+
+  /// No description provided for @placeFormSectionBasics.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind and place'**
+  String get placeFormSectionBasics;
+
+  /// No description provided for @placeFormSectionTexts.
+  ///
+  /// In en, this message translates to:
+  /// **'Texts'**
+  String get placeFormSectionTexts;
+
+  /// No description provided for @placeFormSectionLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Address and map point'**
+  String get placeFormSectionLocation;
+
+  /// No description provided for @placeFormSectionHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening hours'**
+  String get placeFormSectionHours;
+
+  /// No description provided for @placeFormSectionAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Access rules'**
+  String get placeFormSectionAccess;
+
+  /// No description provided for @placeFormSectionCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Event categories'**
+  String get placeFormSectionCategories;
+
+  /// No description provided for @placeFormSubtype.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtype'**
+  String get placeFormSubtype;
+
+  /// No description provided for @placeFormCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get placeFormCity;
+
+  /// No description provided for @placeFormDistrict.
+  ///
+  /// In en, this message translates to:
+  /// **'District'**
+  String get placeFormDistrict;
+
+  /// No description provided for @placeFormDistrictHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty: the district is taken from the map point.'**
+  String get placeFormDistrictHelper;
+
+  /// No description provided for @placeFormLanguageRu.
+  ///
+  /// In en, this message translates to:
+  /// **'RU'**
+  String get placeFormLanguageRu;
+
+  /// No description provided for @placeFormLanguageKk.
+  ///
+  /// In en, this message translates to:
+  /// **'KK'**
+  String get placeFormLanguageKk;
+
+  /// No description provided for @placeFormLanguageEn.
+  ///
+  /// In en, this message translates to:
+  /// **'EN'**
+  String get placeFormLanguageEn;
+
+  /// No description provided for @placeFormName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get placeFormName;
+
+  /// No description provided for @placeFormShortDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Short description'**
+  String get placeFormShortDescription;
+
+  /// No description provided for @placeFormDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get placeFormDescription;
+
+  /// No description provided for @placeFormHowToGet.
+  ///
+  /// In en, this message translates to:
+  /// **'How to get there'**
+  String get placeFormHowToGet;
+
+  /// No description provided for @placeFormTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Tips'**
+  String get placeFormTips;
+
+  /// No description provided for @placeFormTextHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the Russian text first; Kazakh and English are optional and are never translated automatically.'**
+  String get placeFormTextHelper;
+
+  /// No description provided for @placeFormAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get placeFormAddress;
+
+  /// No description provided for @placeFormChooseOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose on the map'**
+  String get placeFormChooseOnMap;
+
+  /// No description provided for @placeFormPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Map point: {lat}, {lng}'**
+  String placeFormPoint(String lat, String lng);
+
+  /// No description provided for @placeFormPointMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'No map point chosen yet.'**
+  String get placeFormPointMissing;
+
+  /// No description provided for @placeFormPickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the place'**
+  String get placeFormPickerTitle;
+
+  /// No description provided for @placeFormPickerSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Name or address'**
+  String get placeFormPickerSearch;
+
+  /// No description provided for @placeFormPickerSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type at least two letters'**
+  String get placeFormPickerSearchHint;
+
+  /// No description provided for @placeFormPickerEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found.'**
+  String get placeFormPickerEmpty;
+
+  /// No description provided for @placeFormPickerCoordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'{lat}, {lng}'**
+  String placeFormPickerCoordinates(String lat, String lng);
+
+  /// No description provided for @placeFormPickerSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen place'**
+  String get placeFormPickerSelected;
+
+  /// No description provided for @placeFormPickerChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose this place'**
+  String get placeFormPickerChoose;
+
+  /// No description provided for @placeFormPickerErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The search failed'**
+  String get placeFormPickerErrorTitle;
+
+  /// No description provided for @placeFormPickerErrorMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again in a moment.'**
+  String get placeFormPickerErrorMessage;
+
+  /// No description provided for @placeFormPickerConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get placeFormPickerConfirm;
+
+  /// No description provided for @placeFormHoursTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly hours'**
+  String get placeFormHoursTitle;
+
+  /// No description provided for @placeFormHoursHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the intervals a day is open. A day with no interval is closed. A closing time before the opening time means after midnight.'**
+  String get placeFormHoursHelper;
+
+  /// No description provided for @placeFormDayClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get placeFormDayClosed;
+
+  /// No description provided for @placeFormAddInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Add interval'**
+  String get placeFormAddInterval;
+
+  /// No description provided for @placeFormAddIntervalSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an interval on {day}'**
+  String placeFormAddIntervalSemantics(String day);
+
+  /// No description provided for @placeFormOpens.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens, {day}'**
+  String placeFormOpens(String day);
+
+  /// No description provided for @placeFormCloses.
+  ///
+  /// In en, this message translates to:
+  /// **'Closes, {day}'**
+  String placeFormCloses(String day);
+
+  /// No description provided for @placeFormRemoveInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the interval on {day}'**
+  String placeFormRemoveInterval(String day);
+
+  /// No description provided for @placeWeekdayMonday.
+  ///
+  /// In en, this message translates to:
+  /// **'Monday'**
+  String get placeWeekdayMonday;
+
+  /// No description provided for @placeWeekdayTuesday.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuesday'**
+  String get placeWeekdayTuesday;
+
+  /// No description provided for @placeWeekdayWednesday.
+  ///
+  /// In en, this message translates to:
+  /// **'Wednesday'**
+  String get placeWeekdayWednesday;
+
+  /// No description provided for @placeWeekdayThursday.
+  ///
+  /// In en, this message translates to:
+  /// **'Thursday'**
+  String get placeWeekdayThursday;
+
+  /// No description provided for @placeWeekdayFriday.
+  ///
+  /// In en, this message translates to:
+  /// **'Friday'**
+  String get placeWeekdayFriday;
+
+  /// No description provided for @placeWeekdaySaturday.
+  ///
+  /// In en, this message translates to:
+  /// **'Saturday'**
+  String get placeWeekdaySaturday;
+
+  /// No description provided for @placeWeekdaySunday.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunday'**
+  String get placeWeekdaySunday;
+
+  /// No description provided for @placeFormExceptionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Exceptions'**
+  String get placeFormExceptionsTitle;
+
+  /// No description provided for @placeFormExceptionsHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates on which the hours differ from the week: a holiday, a day off, other hours.'**
+  String get placeFormExceptionsHelper;
+
+  /// No description provided for @placeFormAddException.
+  ///
+  /// In en, this message translates to:
+  /// **'Add exception'**
+  String get placeFormAddException;
+
+  /// No description provided for @placeFormExceptionDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Exception date'**
+  String get placeFormExceptionDate;
+
+  /// No description provided for @placeFormExceptionClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed that day'**
+  String get placeFormExceptionClosed;
+
+  /// No description provided for @placeFormExceptionNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get placeFormExceptionNote;
+
+  /// No description provided for @placeFormRemoveException.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the exception'**
+  String get placeFormRemoveException;
+
+  /// No description provided for @placeFormAccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Access'**
+  String get placeFormAccessTitle;
+
+  /// No description provided for @placeFormSeasonText.
+  ///
+  /// In en, this message translates to:
+  /// **'Season'**
+  String get placeFormSeasonText;
+
+  /// No description provided for @placeFormSeasonStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Season starts'**
+  String get placeFormSeasonStart;
+
+  /// No description provided for @placeFormSeasonEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Season ends'**
+  String get placeFormSeasonEnd;
+
+  /// No description provided for @placeFormEntryText.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry'**
+  String get placeFormEntryText;
+
+  /// No description provided for @placeFormPassRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'A pass is required'**
+  String get placeFormPassRequired;
+
+  /// No description provided for @placeFormCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Event categories'**
+  String get placeFormCategories;
+
+  /// No description provided for @placeFormCategoriesAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add category'**
+  String get placeFormCategoriesAdd;
+
+  /// No description provided for @placeFormSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get placeFormSave;
+
+  /// No description provided for @placeFormConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Information is still correct'**
+  String get placeFormConfirm;
+
+  /// No description provided for @placeFormSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Place saved'**
+  String get placeFormSaved;
+
+  /// No description provided for @placeFormConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'The confirmation date is now today'**
+  String get placeFormConfirmed;
+
+  /// No description provided for @placeFormSaveErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The place was not saved'**
+  String get placeFormSaveErrorTitle;
+
+  /// No description provided for @placeFormConfirmErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The date was not confirmed'**
+  String get placeFormConfirmErrorTitle;
+
+  /// No description provided for @placeFormIssuesSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Some fields need your attention. They are marked below.'**
+  String get placeFormIssuesSummary;
+
+  /// No description provided for @placeFormIssueRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required.'**
+  String get placeFormIssueRequired;
+
+  /// No description provided for @placeFormIssueTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'The text is too long.'**
+  String get placeFormIssueTooLong;
+
+  /// No description provided for @placeFormIssueRussianMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the Russian text first.'**
+  String get placeFormIssueRussianMissing;
+
+  /// No description provided for @placeFormIssueInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This value is not accepted.'**
+  String get placeFormIssueInvalid;
+
+  /// No description provided for @placeFormErrorArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'This place is archived. Restore it to change it.'**
+  String get placeFormErrorArchived;
+
+  /// No description provided for @placeFormErrorKindFields.
+  ///
+  /// In en, this message translates to:
+  /// **'A venue needs opening hours and a nature place needs access rules.'**
+  String get placeFormErrorKindFields;
+
+  /// No description provided for @placeFormErrorHours.
+  ///
+  /// In en, this message translates to:
+  /// **'The opening hours or the exceptions do not add up.'**
+  String get placeFormErrorHours;
+
+  /// No description provided for @placeFormErrorPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'A photo of this place is not accepted.'**
+  String get placeFormErrorPhoto;
+
+  /// No description provided for @placeFormErrorPhotoAlt.
+  ///
+  /// In en, this message translates to:
+  /// **'Every photo needs alt text in Russian, Kazakh and English.'**
+  String get placeFormErrorPhotoAlt;
+
+  /// No description provided for @placeFormErrorCatalog.
+  ///
+  /// In en, this message translates to:
+  /// **'A city, district or category is not in the catalog.'**
+  String get placeFormErrorCatalog;
+
+  /// No description provided for @placeFormErrorValidation.
+  ///
+  /// In en, this message translates to:
+  /// **'Some values are not accepted. Review the form and try again.'**
+  String get placeFormErrorValidation;
 }
 
 class _AdminPlacesLocalizationsDelegate

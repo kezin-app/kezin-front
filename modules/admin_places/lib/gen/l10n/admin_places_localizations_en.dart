@@ -213,4 +213,324 @@ class AdminPlacesLocalizationsEn extends AdminPlacesLocalizations {
 
   @override
   String get placesErrorSort => 'This sort order is not available.';
+
+  @override
+  String get placesAdd => 'Add place';
+
+  @override
+  String get placesEdit => 'Edit';
+
+  @override
+  String get placesView => 'Open';
+
+  @override
+  String placesEditSemantics(String name) {
+    return 'Edit $name';
+  }
+
+  @override
+  String placesViewSemantics(String name) {
+    return 'Open $name';
+  }
+
+  @override
+  String get placeFormBack => 'Back to places';
+
+  @override
+  String get placeFormAddTitle => 'Add a place';
+
+  @override
+  String get placeFormEditTitle => 'Edit place';
+
+  @override
+  String get placeFormLoading => 'Loading the place';
+
+  @override
+  String get placeFormLoadErrorTitle => 'The place did not load';
+
+  @override
+  String get placeFormMissingDescription =>
+      'Go back to the list and pick another place.';
+
+  @override
+  String get placeFormReadOnlyRole =>
+      'Your role can read the catalog but not change it.';
+
+  @override
+  String get placeFormArchivedNotice =>
+      'This place is archived. Restore it from the list to change it.';
+
+  @override
+  String get placeFormConfirmationNotice =>
+      'Changing the hours, the exceptions or the access rules sets the confirmation date to today.';
+
+  @override
+  String get placeFormOrganizersNotice =>
+      'The server notifies the Organizers of upcoming events that fall outside the new hours, and logs every change with your name and the time.';
+
+  @override
+  String get placeFormSectionBasics => 'Kind and place';
+
+  @override
+  String get placeFormSectionTexts => 'Texts';
+
+  @override
+  String get placeFormSectionLocation => 'Address and map point';
+
+  @override
+  String get placeFormSectionHours => 'Opening hours';
+
+  @override
+  String get placeFormSectionAccess => 'Access rules';
+
+  @override
+  String get placeFormSectionCategories => 'Event categories';
+
+  @override
+  String get placeFormSubtype => 'Subtype';
+
+  @override
+  String get placeFormCity => 'City';
+
+  @override
+  String get placeFormDistrict => 'District';
+
+  @override
+  String get placeFormDistrictHelper =>
+      'Leave empty: the district is taken from the map point.';
+
+  @override
+  String get placeFormLanguageRu => 'RU';
+
+  @override
+  String get placeFormLanguageKk => 'KK';
+
+  @override
+  String get placeFormLanguageEn => 'EN';
+
+  @override
+  String get placeFormName => 'Name';
+
+  @override
+  String get placeFormShortDescription => 'Short description';
+
+  @override
+  String get placeFormDescription => 'Description';
+
+  @override
+  String get placeFormHowToGet => 'How to get there';
+
+  @override
+  String get placeFormTips => 'Tips';
+
+  @override
+  String get placeFormTextHelper =>
+      'Write the Russian text first; Kazakh and English are optional and are never translated automatically.';
+
+  @override
+  String get placeFormAddress => 'Address';
+
+  @override
+  String get placeFormChooseOnMap => 'Choose on the map';
+
+  @override
+  String placeFormPoint(String lat, String lng) {
+    return 'Map point: $lat, $lng';
+  }
+
+  @override
+  String get placeFormPointMissing => 'No map point chosen yet.';
+
+  @override
+  String get placeFormPickerTitle => 'Choose the place';
+
+  @override
+  String get placeFormPickerSearch => 'Name or address';
+
+  @override
+  String get placeFormPickerSearchHint => 'Type at least two letters';
+
+  @override
+  String get placeFormPickerEmpty => 'Nothing found.';
+
+  @override
+  String placeFormPickerCoordinates(String lat, String lng) {
+    return '$lat, $lng';
+  }
+
+  @override
+  String get placeFormPickerSelected => 'Chosen place';
+
+  @override
+  String get placeFormPickerChoose => 'Choose this place';
+
+  @override
+  String get placeFormPickerErrorTitle => 'The search failed';
+
+  @override
+  String get placeFormPickerErrorMessage => 'Try again in a moment.';
+
+  @override
+  String get placeFormPickerConfirm => 'Done';
+
+  @override
+  String get placeFormHoursTitle => 'Weekly hours';
+
+  @override
+  String get placeFormHoursHelper =>
+      'Add the intervals a day is open. A day with no interval is closed. A closing time before the opening time means after midnight.';
+
+  @override
+  String get placeFormDayClosed => 'Closed';
+
+  @override
+  String get placeFormAddInterval => 'Add interval';
+
+  @override
+  String placeFormAddIntervalSemantics(String day) {
+    return 'Add an interval on $day';
+  }
+
+  @override
+  String placeFormOpens(String day) {
+    return 'Opens, $day';
+  }
+
+  @override
+  String placeFormCloses(String day) {
+    return 'Closes, $day';
+  }
+
+  @override
+  String placeFormRemoveInterval(String day) {
+    return 'Remove the interval on $day';
+  }
+
+  @override
+  String get placeWeekdayMonday => 'Monday';
+
+  @override
+  String get placeWeekdayTuesday => 'Tuesday';
+
+  @override
+  String get placeWeekdayWednesday => 'Wednesday';
+
+  @override
+  String get placeWeekdayThursday => 'Thursday';
+
+  @override
+  String get placeWeekdayFriday => 'Friday';
+
+  @override
+  String get placeWeekdaySaturday => 'Saturday';
+
+  @override
+  String get placeWeekdaySunday => 'Sunday';
+
+  @override
+  String get placeFormExceptionsTitle => 'Exceptions';
+
+  @override
+  String get placeFormExceptionsHelper =>
+      'Dates on which the hours differ from the week: a holiday, a day off, other hours.';
+
+  @override
+  String get placeFormAddException => 'Add exception';
+
+  @override
+  String get placeFormExceptionDate => 'Exception date';
+
+  @override
+  String get placeFormExceptionClosed => 'Closed that day';
+
+  @override
+  String get placeFormExceptionNote => 'Note';
+
+  @override
+  String get placeFormRemoveException => 'Remove the exception';
+
+  @override
+  String get placeFormAccessTitle => 'Access';
+
+  @override
+  String get placeFormSeasonText => 'Season';
+
+  @override
+  String get placeFormSeasonStart => 'Season starts';
+
+  @override
+  String get placeFormSeasonEnd => 'Season ends';
+
+  @override
+  String get placeFormEntryText => 'Entry';
+
+  @override
+  String get placeFormPassRequired => 'A pass is required';
+
+  @override
+  String get placeFormCategories => 'Event categories';
+
+  @override
+  String get placeFormCategoriesAdd => 'Add category';
+
+  @override
+  String get placeFormSave => 'Save';
+
+  @override
+  String get placeFormConfirm => 'Information is still correct';
+
+  @override
+  String get placeFormSaved => 'Place saved';
+
+  @override
+  String get placeFormConfirmed => 'The confirmation date is now today';
+
+  @override
+  String get placeFormSaveErrorTitle => 'The place was not saved';
+
+  @override
+  String get placeFormConfirmErrorTitle => 'The date was not confirmed';
+
+  @override
+  String get placeFormIssuesSummary =>
+      'Some fields need your attention. They are marked below.';
+
+  @override
+  String get placeFormIssueRequired => 'This field is required.';
+
+  @override
+  String get placeFormIssueTooLong => 'The text is too long.';
+
+  @override
+  String get placeFormIssueRussianMissing => 'Write the Russian text first.';
+
+  @override
+  String get placeFormIssueInvalid => 'This value is not accepted.';
+
+  @override
+  String get placeFormErrorArchived =>
+      'This place is archived. Restore it to change it.';
+
+  @override
+  String get placeFormErrorKindFields =>
+      'A venue needs opening hours and a nature place needs access rules.';
+
+  @override
+  String get placeFormErrorHours =>
+      'The opening hours or the exceptions do not add up.';
+
+  @override
+  String get placeFormErrorPhoto => 'A photo of this place is not accepted.';
+
+  @override
+  String get placeFormErrorPhotoAlt =>
+      'Every photo needs alt text in Russian, Kazakh and English.';
+
+  @override
+  String get placeFormErrorCatalog =>
+      'A city, district or category is not in the catalog.';
+
+  @override
+  String get placeFormErrorValidation =>
+      'Some values are not accepted. Review the form and try again.';
 }

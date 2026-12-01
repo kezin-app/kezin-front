@@ -93,5 +93,163 @@
   "placesErrorArchived": "This place is already archived.",
   "placesErrorNotArchived": "This place is not in the archive.",
   "placesErrorReason": "Review the reason: it needs 5 to 1000 characters.",
-  "placesErrorSort": "This sort order is not available."
+  "placesErrorSort": "This sort order is not available.",
+  "placesAdd": "Add place",
+  "placesEdit": "Edit",
+  "placesView": "Open",
+  "placesEditSemantics": "Edit {name}",
+  "@placesEditSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "placesViewSemantics": "Open {name}",
+  "@placesViewSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "placeFormBack": "Back to places",
+  "placeFormAddTitle": "Add a place",
+  "placeFormEditTitle": "Edit place",
+  "placeFormLoading": "Loading the place",
+  "placeFormLoadErrorTitle": "The place did not load",
+  "placeFormMissingDescription": "Go back to the list and pick another place.",
+  "placeFormReadOnlyRole": "Your role can read the catalog but not change it.",
+  "placeFormArchivedNotice": "This place is archived. Restore it from the list to change it.",
+  "placeFormConfirmationNotice": "Changing the hours, the exceptions or the access rules sets the confirmation date to today.",
+  "placeFormOrganizersNotice": "The server notifies the Organizers of upcoming events that fall outside the new hours, and logs every change with your name and the time.",
+  "placeFormSectionBasics": "Kind and place",
+  "placeFormSectionTexts": "Texts",
+  "placeFormSectionLocation": "Address and map point",
+  "placeFormSectionHours": "Opening hours",
+  "placeFormSectionAccess": "Access rules",
+  "placeFormSectionCategories": "Event categories",
+  "placeFormSubtype": "Subtype",
+  "placeFormCity": "City",
+  "placeFormDistrict": "District",
+  "placeFormDistrictHelper": "Leave empty: the district is taken from the map point.",
+  "placeFormLanguageRu": "RU",
+  "placeFormLanguageKk": "KK",
+  "placeFormLanguageEn": "EN",
+  "placeFormName": "Name",
+  "placeFormShortDescription": "Short description",
+  "placeFormDescription": "Description",
+  "placeFormHowToGet": "How to get there",
+  "placeFormTips": "Tips",
+  "placeFormTextHelper": "Write the Russian text first; Kazakh and English are optional and are never translated automatically.",
+  "placeFormAddress": "Address",
+  "placeFormChooseOnMap": "Choose on the map",
+  "placeFormPoint": "Map point: {lat}, {lng}",
+  "@placeFormPoint": {
+    "placeholders": {
+      "lat": {
+        "type": "String"
+      },
+      "lng": {
+        "type": "String"
+      }
+    }
+  },
+  "placeFormPointMissing": "No map point chosen yet.",
+  "placeFormPickerTitle": "Choose the place",
+  "placeFormPickerSearch": "Name or address",
+  "placeFormPickerSearchHint": "Type at least two letters",
+  "placeFormPickerEmpty": "Nothing found.",
+  "placeFormPickerCoordinates": "{lat}, {lng}",
+  "@placeFormPickerCoordinates": {
+    "placeholders": {
+      "lat": {
+        "type": "String"
+      },
+      "lng": {
+        "type": "String"
+      }
+    }
+  },
+  "placeFormPickerSelected": "Chosen place",
+  "placeFormPickerChoose": "Choose this place",
+  "placeFormPickerErrorTitle": "The search failed",
+  "placeFormPickerErrorMessage": "Try again in a moment.",
+  "placeFormPickerConfirm": "Done",
+  "placeFormHoursTitle": "Weekly hours",
+  "placeFormHoursHelper": "Add the intervals a day is open. A day with no interval is closed. A closing time before the opening time means after midnight.",
+  "placeFormDayClosed": "Closed",
+  "placeFormAddInterval": "Add interval",
+  "placeFormAddIntervalSemantics": "Add an interval on {day}",
+  "@placeFormAddIntervalSemantics": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "placeFormOpens": "Opens, {day}",
+  "@placeFormOpens": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "placeFormCloses": "Closes, {day}",
+  "@placeFormCloses": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "placeFormRemoveInterval": "Remove the interval on {day}",
+  "@placeFormRemoveInterval": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "placeWeekdayMonday": "Monday",
+  "placeWeekdayTuesday": "Tuesday",
+  "placeWeekdayWednesday": "Wednesday",
+  "placeWeekdayThursday": "Thursday",
+  "placeWeekdayFriday": "Friday",
+  "placeWeekdaySaturday": "Saturday",
+  "placeWeekdaySunday": "Sunday",
+  "placeFormExceptionsTitle": "Exceptions",
+  "placeFormExceptionsHelper": "Dates on which the hours differ from the week: a holiday, a day off, other hours.",
+  "placeFormAddException": "Add exception",
+  "placeFormExceptionDate": "Exception date",
+  "placeFormExceptionClosed": "Closed that day",
+  "placeFormExceptionNote": "Note",
+  "placeFormRemoveException": "Remove the exception",
+  "placeFormAccessTitle": "Access",
+  "placeFormSeasonText": "Season",
+  "placeFormSeasonStart": "Season starts",
+  "placeFormSeasonEnd": "Season ends",
+  "placeFormEntryText": "Entry",
+  "placeFormPassRequired": "A pass is required",
+  "placeFormCategories": "Event categories",
+  "placeFormCategoriesAdd": "Add category",
+  "placeFormSave": "Save",
+  "placeFormConfirm": "Information is still correct",
+  "placeFormSaved": "Place saved",
+  "placeFormConfirmed": "The confirmation date is now today",
+  "placeFormSaveErrorTitle": "The place was not saved",
+  "placeFormConfirmErrorTitle": "The date was not confirmed",
+  "placeFormIssuesSummary": "Some fields need your attention. They are marked below.",
+  "placeFormIssueRequired": "This field is required.",
+  "placeFormIssueTooLong": "The text is too long.",
+  "placeFormIssueRussianMissing": "Write the Russian text first.",
+  "placeFormIssueInvalid": "This value is not accepted.",
+  "placeFormErrorArchived": "This place is archived. Restore it to change it.",
+  "placeFormErrorKindFields": "A venue needs opening hours and a nature place needs access rules.",
+  "placeFormErrorHours": "The opening hours or the exceptions do not add up.",
+  "placeFormErrorPhoto": "A photo of this place is not accepted.",
+  "placeFormErrorPhotoAlt": "Every photo needs alt text in Russian, Kazakh and English.",
+  "placeFormErrorCatalog": "A city, district or category is not in the catalog.",
+  "placeFormErrorValidation": "Some values are not accepted. Review the form and try again."
 }

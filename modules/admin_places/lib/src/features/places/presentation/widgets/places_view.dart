@@ -23,13 +23,23 @@ import 'package:shared/ui_desktop.dart';
 /// to the picker; Support sees the table without those buttons. A `403` shows
 /// "Not available for your role".
 class PlacesView extends StatelessWidget {
-  const PlacesView({super.key});
+  const PlacesView({required this.onOpenForm, super.key});
+
+  /// Opens the place form: a new place for null, otherwise that place. The
+  /// future completes when the form is left, and the list reloads then.
+  final Future<void> Function(String? placeId) onOpenForm;
 
   static const _stateFilters = <PlaceState?>[
     null,
     PlaceState.active,
     PlaceState.archived,
   ];
+
+  Future<void> _open(BuildContext context, String? placeId) async {
+    final bloc = context.read<PlacesBloc>();
+    await onOpenForm(placeId);
+    bloc.add(const PlacesRefreshedEvent());
+  }
 
   Future<void> _change(
     BuildContext context,
@@ -94,9 +104,7 @@ class PlacesView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: KezinSpacing.spacing16,
         children: [
-          KezinBanner(
-            title: l10n.placesArchiveNotice,
-          ),
+          KezinBanner(title: l10n.placesArchiveNotice),
           Expanded(
             child: Semantics(
               container: true,
@@ -128,6 +136,13 @@ class PlacesView extends StatelessWidget {
                   description: l10n.placesDescription,
                   recordCount: failure == null ? state.totalItems : null,
                   actions: [
+                    if (state.canManage)
+                      KezinButton(
+                        label: l10n.placesAdd,
+                        size: KezinButtonSize.small,
+                        expand: false,
+                        onPressed: () => _open(context, null),
+                      ),
                     KezinButton(
                       label: l10n.placesRefresh,
                       type: KezinButtonType.text,
@@ -219,37 +234,44 @@ class PlacesView extends StatelessWidget {
                     cellBuilder: (context, row) =>
                         KezinTableCell.text(format.date(row.updatedAt)),
                   ),
-                  if (state.canManage)
-                    KezinTableColumn<Place>(
-                      label: l10n.placesColumnActions,
-                      width: 160,
-                      cellBuilder: (context, row) => KezinTableCell.actions([
-                        if (row.isArchived)
-                          KezinButton(
-                            label: l10n.placesRestore,
-                            type: KezinButtonType.outlined,
-                            size: KezinButtonSize.small,
-                            expand: false,
-                            semanticLabel: l10n.placesRestoreSemantics(
-                              row.name,
-                            ),
-                            onPressed: () =>
-                                _change(context, row, PlaceState.active),
-                          )
-                        else
-                          KezinButton(
-                            label: l10n.placesArchive,
-                            type: KezinButtonType.outlined,
-                            size: KezinButtonSize.small,
-                            expand: false,
-                            semanticLabel: l10n.placesArchiveSemantics(
-                              row.name,
-                            ),
-                            onPressed: () =>
-                                _change(context, row, PlaceState.archived),
-                          ),
-                      ]),
-                    ),
+                  KezinTableColumn<Place>(
+                    label: l10n.placesColumnActions,
+                    width: 368,
+                    cellBuilder: (context, row) => KezinTableCell.actions([
+                      KezinButton(
+                        label: state.canManage
+                            ? l10n.placesEdit
+                            : l10n.placesView,
+                        type: KezinButtonType.outlined,
+                        size: KezinButtonSize.small,
+                        expand: false,
+                        semanticLabel: state.canManage
+                            ? l10n.placesEditSemantics(row.name)
+                            : l10n.placesViewSemantics(row.name),
+                        onPressed: () => _open(context, row.placeId),
+                      ),
+                      if (state.canManage && row.isArchived)
+                        KezinButton(
+                          label: l10n.placesRestore,
+                          type: KezinButtonType.outlined,
+                          size: KezinButtonSize.small,
+                          expand: false,
+                          semanticLabel: l10n.placesRestoreSemantics(row.name),
+                          onPressed: () =>
+                              _change(context, row, PlaceState.active),
+                        )
+                      else if (state.canManage)
+                        KezinButton(
+                          label: l10n.placesArchive,
+                          type: KezinButtonType.outlined,
+                          size: KezinButtonSize.small,
+                          expand: false,
+                          semanticLabel: l10n.placesArchiveSemantics(row.name),
+                          onPressed: () =>
+                              _change(context, row, PlaceState.archived),
+                        ),
+                    ]),
+                  ),
                 ],
                 pagination: state.totalPages <= 1
                     ? null
