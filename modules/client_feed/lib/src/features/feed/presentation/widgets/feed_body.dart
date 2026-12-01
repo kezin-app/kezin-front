@@ -1,4 +1,8 @@
 import 'package:client_feed/src/common/feed_mode/presentation/widgets/feed_mode_switch.dart';
+import 'package:client_feed/src/common/filters/domain/entities/feed_filters.dart';
+import 'package:client_feed/src/common/filters/presentation/blocs/feed_filters/feed_filters_bloc.dart';
+import 'package:client_feed/src/common/filters/presentation/blocs/filter_panel/filter_panel_bloc.dart';
+import 'package:client_feed/src/common/filters/presentation/widgets/feed_filter_bar.dart';
 import 'package:client_feed/src/common/presentation/extensions/client_feed_context_x.dart';
 import 'package:client_feed/src/features/feed/presentation/blocs/feed/feed_bloc.dart';
 import 'package:client_feed/src/features/feed/presentation/widgets/feed_list.dart';
@@ -11,42 +15,57 @@ import 'package:material_ui/material_ui.dart';
 /// The feed of the Feed tab (BRQ-03 S1): the list, or its loading, offline,
 /// error, rate limit and empty states. Needs a [FeedBloc] above it. A card
 /// opens the event page, the organizer the profile route; both are asked of
-/// the app through the callbacks. The non-personalized switch sits above all
-/// states (BRQ-03 S2) and reloads the feed when a change is saved; it needs a
-/// `FeedModeBloc` above it too.
+/// the app through the callbacks. The non-personalized switch (BRQ-03 S2) and
+/// the filters (S3) sit above all states and reload the feed when a change is
+/// saved; they need a `FeedModeBloc`, a `FeedFiltersBloc` and a
+/// `FilterOptionsBloc` above it too.
 class FeedBody extends StatelessWidget {
   const FeedBody({
     required this.onOpenEvent,
     required this.onOpenOrganizer,
+    required this.createFilterPanel,
     super.key,
   });
 
   final ValueChanged<String> onOpenEvent;
   final ValueChanged<String> onOpenOrganizer;
 
+  /// Builds the bloc of the filter sheet.
+  final FilterPanelBloc Function() createFilterPanel;
+
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
-            KezinSpacing.spacing16,
-            KezinSpacing.spacing16,
-            KezinSpacing.spacing16,
-            0,
+    void reload() => context.read<FeedBloc>().add(const FeedEvent.retried());
+    return BlocListener<FeedFiltersBloc, FeedFiltersState>(
+      listenWhen: (previous, current) =>
+          previous.appliedSerial != current.appliedSerial,
+      listener: (context, state) => reload(),
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              KezinSpacing.spacing16,
+              KezinSpacing.spacing16,
+              KezinSpacing.spacing16,
+              0,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: KezinSpacing.spacing12,
+              children: [
+                FeedModeSwitch(onApplied: reload),
+                FeedFilterBar(createPanel: createFilterPanel),
+              ],
+            ),
           ),
-          child: FeedModeSwitch(
-            onApplied: () =>
-                context.read<FeedBloc>().add(const FeedEvent.retried()),
+          Expanded(
+            child: FeedContent(
+              onOpenEvent: onOpenEvent,
+              onOpenOrganizer: onOpenOrganizer,
+            ),
           ),
-        ),
-        Expanded(
-          child: FeedContent(
-            onOpenEvent: onOpenEvent,
-            onOpenOrganizer: onOpenOrganizer,
-          ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -75,6 +94,18 @@ class FeedContent extends StatelessWidget {
           );
         }
         if (state.status.isSuccess) {
+          // Filters that match nothing offer to reset them (BRQ-03 A9).
+          final filters = context.watch<FeedFiltersBloc>().state.filters;
+          if (!filters.isEmpty) {
+            return KezinStateView(
+              title: context.l10n.feedFilteredEmptyTitle,
+              description: context.l10n.feedFilteredEmptyDescription,
+              actionLabel: context.l10n.feedFiltersReset,
+              onAction: () => context.read<FeedFiltersBloc>().add(
+                const FeedFiltersEvent.applied(FeedFilters.empty),
+              ),
+            );
+          }
           return KezinStateView(
             title: context.l10n.feedEmptyTitle,
             description: context.l10n.feedEmptyDescription,

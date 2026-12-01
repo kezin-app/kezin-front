@@ -33,6 +33,21 @@ class EventsClient {
     /// Guests only (device setting, BRQ-03 R7): personalized or non_personalized. Ignored for users, whose mode is stored on the server.
     String? mode,
     List<String>? rankingInterestIds,
+
+    /// Filter "Interests": only these categories.
+    List<String>? categoryIds,
+
+    /// Filter: start date from, YYYY-MM-DD (Asia/Almaty, inclusive).
+    String? dateFrom,
+
+    /// Filter: start date to, YYYY-MM-DD (Asia/Almaty, inclusive).
+    String? dateTo,
+
+    /// Filter: event language (ru, kk, en).
+    List<String>? languages,
+
+    /// Filter: hide full events (BRQ-03 AC5).
+    bool? hasFreeSeats,
   }) async {
     final _options = (options ?? Options()).copyWith(
       method: "GET",
@@ -54,6 +69,13 @@ class EventsClient {
             rankingInterestIds,
             ListFormat.multi,
           ),
+        if (categoryIds != null)
+          "category_ids": ListParam(categoryIds, ListFormat.multi),
+        if (dateFrom != null) "date_from": dateFrom,
+        if (dateTo != null) "date_to": dateTo,
+        if (languages != null)
+          "languages": ListParam(languages, ListFormat.multi),
+        if (hasFreeSeats != null) "has_free_seats": hasFreeSeats,
       },
       cancelToken: cancelToken,
     );

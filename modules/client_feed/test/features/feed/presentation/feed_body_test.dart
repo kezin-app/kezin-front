@@ -5,6 +5,14 @@ import 'package:client_feed/src/common/feed_mode/domain/entities/feed_mode.dart'
 import 'package:client_feed/src/common/feed_mode/domain/usecases/load_feed_mode_use_case.dart';
 import 'package:client_feed/src/common/feed_mode/domain/usecases/set_feed_mode_use_case.dart';
 import 'package:client_feed/src/common/feed_mode/presentation/blocs/feed_mode/feed_mode_bloc.dart';
+import 'package:client_feed/src/common/filters/domain/entities/feed_filters.dart';
+import 'package:client_feed/src/common/filters/domain/usecases/count_feed_matches_use_case.dart';
+import 'package:client_feed/src/common/filters/domain/usecases/load_feed_filter_options_use_case.dart';
+import 'package:client_feed/src/common/filters/domain/usecases/load_feed_filters_use_case.dart';
+import 'package:client_feed/src/common/filters/domain/usecases/save_feed_filters_use_case.dart';
+import 'package:client_feed/src/common/filters/presentation/blocs/feed_filters/feed_filters_bloc.dart';
+import 'package:client_feed/src/common/filters/presentation/blocs/filter_options/filter_options_bloc.dart';
+import 'package:client_feed/src/common/filters/presentation/blocs/filter_panel/filter_panel_bloc.dart';
 import 'package:client_feed/src/features/feed/domain/entities/feed_page.dart';
 import 'package:client_feed/src/features/feed/domain/entities/feed_time_group.dart';
 import 'package:client_feed/src/features/feed/domain/entities/feed_viewer_status.dart';
@@ -30,6 +38,14 @@ class _MockLoadMode extends Mock implements LoadFeedModeUseCase {}
 
 class _MockSetMode extends Mock implements SetFeedModeUseCase {}
 
+class _MockLoadFilters extends Mock implements LoadFeedFiltersUseCase {}
+
+class _MockSaveFilters extends Mock implements SaveFeedFiltersUseCase {}
+
+class _MockCount extends Mock implements CountFeedMatchesUseCase {}
+
+class _MockLoadOptions extends Mock implements LoadFeedFilterOptionsUseCase {}
+
 /// Words the product never uses (CLAUDE.md rule 4).
 final _forbidden = <String, RegExp>{
   'en': RegExp('verified|safe|checked', caseSensitive: false),
@@ -43,14 +59,18 @@ void main() {
   late _MockUseCase useCase;
   late List<String> events;
   late List<String> organizers;
+  late _MockSaveFilters saveFilters;
+  var storedFilters = FeedFilters.empty;
 
   setUpAll(() {
     registerFallbackValue(const LoadFeedParams());
     registerFallbackValue(const NoParams());
+    registerFallbackValue(FeedFilters.empty);
   });
 
   setUp(() {
     useCase = _MockUseCase();
+    storedFilters = FeedFilters.empty;
     events = [];
     organizers = [];
   });
@@ -73,11 +93,30 @@ void main() {
     final modeBloc = FeedModeBloc(loadMode, _MockSetMode())
       ..add(const FeedModeEvent.started());
     addTearDown(() => unawaited(modeBloc.close()));
+    final loadFilters = _MockLoadFilters();
+    when(
+      () => loadFilters(any()),
+    ).thenAnswer((_) async => Right(storedFilters));
+    saveFilters = _MockSaveFilters();
+    when(() => saveFilters(any())).thenAnswer((invocation) async {
+      return Right(invocation.positionalArguments.single as FeedFilters);
+    });
+    final filtersBloc = FeedFiltersBloc(loadFilters, saveFilters)
+      ..add(const FeedFiltersEvent.started());
+    addTearDown(() => unawaited(filtersBloc.close()));
+    final loadOptions = _MockLoadOptions();
+    when(() => loadOptions(any())).thenAnswer(
+      (_) async => const Left(NoConnectionFailure(source: 'test')),
+    );
+    final optionsBloc = FilterOptionsBloc(loadOptions);
+    addTearDown(() => unawaited(optionsBloc.close()));
     await tester.pumpWidget(
       MultiBlocProvider(
         providers: [
           BlocProvider.value(value: bloc),
           BlocProvider.value(value: modeBloc),
+          BlocProvider.value(value: filtersBloc),
+          BlocProvider.value(value: optionsBloc),
         ],
         child: MaterialApp(
           locale: Locale(locale),
@@ -91,6 +130,7 @@ void main() {
           supportedLocales: ClientFeedLocalizations.supportedLocales,
           home: Scaffold(
             body: FeedBody(
+              createFilterPanel: () => FilterPanelBloc(_MockCount()),
               onOpenEvent: events.add,
               onOpenOrganizer: organizers.add,
             ),
