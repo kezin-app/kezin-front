@@ -1,6 +1,7 @@
 import 'package:admin_app/src/common/admin_app_localization_x.dart';
 import 'package:admin_app/src/common/presentation/widgets/talker_dock_button.dart';
 import 'package:admin_app/src/common/presentation/widgets/talker_dock_swap_button.dart';
+import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
 class TalkerDockControl extends StatelessWidget {
@@ -19,7 +20,11 @@ class TalkerDockControl extends StatelessWidget {
   Widget build(BuildContext context) => Align(
     alignment: dockRight ? Alignment.bottomRight : Alignment.bottomLeft,
     child: SafeArea(
-      minimum: const EdgeInsets.only(bottom: 20, left: 20, right: 20),
+      minimum: const EdgeInsets.only(
+        bottom: KezinSpacing.spacing20,
+        left: KezinSpacing.spacing20,
+        right: KezinSpacing.spacing20,
+      ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [

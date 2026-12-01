@@ -1,11 +1,11 @@
 {
-    "name": "Client App Admin",
-    "short_name": "Client App Admin",
+    "name": "Kezin Admin",
+    "short_name": "Kezin Admin",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#181818",
     "theme_color": "#181818",
-    "description": "Client App administration panel.",
+    "description": "Kezin staff administration.",
     "prefer_related_applications": false,
     "icons": [
         {

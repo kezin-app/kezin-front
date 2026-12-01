@@ -1,6 +1,8 @@
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Moves the Talker dock to the other side of the screen: an arrow that
+/// points where the dock goes.
 class TalkerDockSwapButton extends StatelessWidget {
   const TalkerDockSwapButton({
     required this.dockedRight,
@@ -15,27 +17,13 @@ class TalkerDockSwapButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 8),
-    child: Semantics(
-      label: label,
-      button: true,
-      child: SizedBox(
-        width: 30,
-        height: 30,
-        child: Material(
-          color: context.kezinColors.surfaceBright,
-          shape: const CircleBorder(),
-          child: IconButton(
-            onPressed: onPressed,
-            icon: Icon(
-              dockedRight ? Icons.chevron_left : Icons.chevron_right,
-              size: 30,
-            ),
-            color: context.kezinColors.primary,
-            padding: EdgeInsets.zero,
-          ),
-        ),
-      ),
+    padding: const EdgeInsets.symmetric(horizontal: KezinSpacing.spacing8),
+    child: KezinIconButton(
+      icon: dockedRight ? KezinIcons.arrowBack : KezinIcons.arrowForward,
+      semanticLabel: label,
+      type: KezinButtonType.secondary,
+      size: KezinButtonSize.small,
+      onPressed: onPressed,
     ),
   );
 }
