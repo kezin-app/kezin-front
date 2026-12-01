@@ -1,7 +1,10 @@
+import 'package:admin_analytics/src/common/domain/entities/analytics_csv.dart';
 import 'package:admin_analytics/src/common/domain/entities/analytics_period.dart';
 import 'package:admin_analytics/src/common/domain/services/analytics_access_guard.dart';
+import 'package:admin_analytics/src/common/domain/services/csv_file_saver.dart';
 import 'package:admin_analytics/src/features/metrics/domain/entities/metrics_overview.dart';
 import 'package:admin_analytics/src/features/metrics/domain/repositories/metrics_repository.dart';
+import 'package:admin_analytics/src/features/metrics/domain/usecases/export_metrics_use_case.dart';
 import 'package:admin_analytics/src/features/metrics/domain/usecases/get_metrics_use_case.dart';
 import 'package:admin_analytics/src/features/metrics/domain/usecases/list_event_metrics_use_case.dart';
 import 'package:admin_api/admin_api.dart' show AdminApiFailure;
@@ -15,6 +18,8 @@ import '../../../helpers/analytics_fixtures.dart';
 
 class _MockRepository extends Mock implements MetricsRepository {}
 
+class _MockSaver extends Mock implements CsvFileSaver {}
+
 class _MockSession extends Mock implements AdminStaffSessionContract {}
 
 String? _code(Either<Failure, Object?> result) => result.fold(
@@ -24,6 +29,7 @@ String? _code(Either<Failure, Object?> result) => result.fold(
 
 void main() {
   late _MockRepository repository;
+  late _MockSaver saver;
   late _MockSession session;
   late AnalyticsAccessGuard guard;
   final period = AnalyticsPeriod.lastDays(DateTime(2026, 11, 27), 28);
@@ -32,6 +38,9 @@ void main() {
   setUpAll(() {
     registerFallbackValue(period);
     registerFallbackValue(const MetricsFilters());
+    registerFallbackValue(
+      const AnalyticsCsv(fileName: 'f.csv', content: 'c'),
+    );
     registerFallbackValue(
       const MetricsExportRequest(
         block: MetricsExportBlock.weekly,
@@ -43,6 +52,7 @@ void main() {
 
   setUp(() {
     repository = _MockRepository();
+    saver = _MockSaver();
     session = _MockSession();
     guard = AnalyticsAccessGuard(session);
     when(
@@ -61,6 +71,7 @@ void main() {
     when(() => repository.exportCsv(any())).thenAnswer(
       (_) async => const Right('week_start,weekly_attended_participations'),
     );
+    when(() => saver.save(any())).thenAnswer((_) async {});
   });
 
   group('GetMetricsUseCase', () {
@@ -156,6 +167,66 @@ void main() {
           page: 3,
         ),
       ).called(1);
+    });
+  });
+
+  group('ExportMetricsUseCase', () {
+    const request = MetricsExportRequest(
+      block: MetricsExportBlock.events,
+      from: '2026-11-01',
+      to: '2026-11-27',
+      filters: MetricsFilters(categoryId: 'cat-sport'),
+    );
+
+    test('exports with the filters on screen and saves the file', () async {
+      final result = await ExportMetricsUseCase(repository, saver, guard)(
+        request,
+      );
+
+      expect(result.isRight(), isTrue);
+      verify(() => repository.exportCsv(request)).called(1);
+      final saved =
+          verify(() => saver.save(captureAny())).captured.single
+              as AnalyticsCsv;
+      expect(saved.fileName, 'kezin-metrics-events-2026-11-01_2026-11-27.csv');
+      expect(saved.content, startsWith('week_start'));
+    });
+
+    test('a moderator is forbidden without a request', () async {
+      when(
+        () => session.currentStaff,
+      ).thenReturn(staffOf(AdminStaffRole.moderator));
+
+      final result = await ExportMetricsUseCase(repository, saver, guard)(
+        request,
+      );
+
+      expect(_code(result), 'FORBIDDEN');
+      verifyNever(() => repository.exportCsv(any()));
+      verifyNever(() => saver.save(any()));
+    });
+
+    test('a failure saves nothing', () async {
+      when(() => repository.exportCsv(any())).thenAnswer(
+        (_) async => Left(apiFailure(422, 'ANALYTICS_RANGE_INVALID')),
+      );
+
+      final result = await ExportMetricsUseCase(repository, saver, guard)(
+        request,
+      );
+
+      expect(_code(result), 'ANALYTICS_RANGE_INVALID');
+      verifyNever(() => saver.save(any()));
+    });
+
+    test('a browser that cannot save is a failure', () async {
+      when(() => saver.save(any())).thenThrow(UnsupportedError('no browser'));
+
+      final result = await ExportMetricsUseCase(repository, saver, guard)(
+        request,
+      );
+
+      expect(result.isLeft(), isTrue);
     });
   });
 }
