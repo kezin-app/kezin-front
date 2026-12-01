@@ -18,6 +18,9 @@ class AdminAnalyticsLocalizationsEn extends AdminAnalyticsLocalizations {
   String get analyticsTabMetrics => 'Metrics';
 
   @override
+  String get analyticsTabFunnel => 'Funnel';
+
+  @override
   String get analyticsTabUserCounts => 'Users from Kazakhstan';
 
   @override
@@ -40,6 +43,12 @@ class AdminAnalyticsLocalizationsEn extends AdminAnalyticsLocalizations {
 
   @override
   String get analyticsFilterCategory => 'Category';
+
+  @override
+  String get analyticsFilterPlatform => 'Platform';
+
+  @override
+  String get analyticsFilterEventType => 'Event type';
 
   @override
   String get analyticsEventTypePublic => 'Public';
@@ -224,6 +233,112 @@ class AdminAnalyticsLocalizationsEn extends AdminAnalyticsLocalizations {
 
   @override
   String get metricsColumnFillRate => 'Fill Rate';
+
+  @override
+  String get funnelTitle => 'Funnel';
+
+  @override
+  String get funnelDescription =>
+      'Daily counters added up for the period: event views, joins, confirmations and attendances.';
+
+  @override
+  String get funnelNoteTitle => 'Counters, not people';
+
+  @override
+  String get funnelNote =>
+      'Every figure is a count of events, not of people: the same person can be counted more than once. Attended counts participant Attendance Records only; the Organizer\'s automatic record is not counted.';
+
+  @override
+  String get funnelTotalsTitle => 'Total for the period';
+
+  @override
+  String get funnelStepView => 'Event views';
+
+  @override
+  String get funnelStepJoin => 'Joins';
+
+  @override
+  String get funnelStepConfirm => 'Confirmations';
+
+  @override
+  String get funnelStepAttend => 'Attendances';
+
+  @override
+  String get funnelDaysTitle => 'By day';
+
+  @override
+  String get funnelDaysDescription =>
+      'The four counters for each day of the period.';
+
+  @override
+  String get funnelTableLabel => 'Funnel by day';
+
+  @override
+  String get funnelEmptyTitle => 'No counters in this period';
+
+  @override
+  String get countersTitle => 'Daily counters';
+
+  @override
+  String get countersDescription =>
+      'The anonymous counters behind the funnel. A row holds no name, phone number, user ID or device ID.';
+
+  @override
+  String get countersTableLabel => 'Daily counters';
+
+  @override
+  String get countersEmptyTitle => 'No counters in this period';
+
+  @override
+  String get countersFilterName => 'Counter';
+
+  @override
+  String get countersColumnName => 'Event name';
+
+  @override
+  String get countersColumnPlatform => 'Platform';
+
+  @override
+  String get countersColumnAppVersion => 'App version';
+
+  @override
+  String get countersColumnScreen => 'Screen';
+
+  @override
+  String get countersColumnCategory => 'Category';
+
+  @override
+  String get countersColumnEventType => 'Event type';
+
+  @override
+  String get countersColumnCount => 'Count';
+
+  @override
+  String get counterScreenView => 'Screen view';
+
+  @override
+  String get counterEventView => 'Event view';
+
+  @override
+  String get counterJoin => 'Join';
+
+  @override
+  String get counterConfirm => 'Confirmation';
+
+  @override
+  String get counterAttend => 'Attendance';
+
+  @override
+  String get counterCreate => 'Event created';
+
+  @override
+  String get counterPublish => 'Event published';
+
+  @override
+  String get counterReport => 'Report sent';
+
+  @override
+  String get counterShareOpened => 'Share link opened';
 
   @override
   String get userCountsTitle => 'Users from Kazakhstan';

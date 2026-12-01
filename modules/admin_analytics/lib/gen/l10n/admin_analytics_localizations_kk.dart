@@ -18,6 +18,9 @@ class AdminAnalyticsLocalizationsKk extends AdminAnalyticsLocalizations {
   String get analyticsTabMetrics => 'Метрикалар';
 
   @override
+  String get analyticsTabFunnel => 'Воронка';
+
+  @override
   String get analyticsTabUserCounts => 'Қазақстандағы пайдаланушылар';
 
   @override
@@ -40,6 +43,12 @@ class AdminAnalyticsLocalizationsKk extends AdminAnalyticsLocalizations {
 
   @override
   String get analyticsFilterCategory => 'Санат';
+
+  @override
+  String get analyticsFilterPlatform => 'Платформа';
+
+  @override
+  String get analyticsFilterEventType => 'Іс-шара түрі';
 
   @override
   String get analyticsEventTypePublic => 'Ашық';
@@ -224,6 +233,112 @@ class AdminAnalyticsLocalizationsKk extends AdminAnalyticsLocalizations {
 
   @override
   String get metricsColumnFillRate => 'Fill Rate';
+
+  @override
+  String get funnelTitle => 'Воронка';
+
+  @override
+  String get funnelDescription =>
+      'Кезең бойынша қосылған тәуліктік есептегіштер: іс-шара көру, қосылу, растау және қатысу.';
+
+  @override
+  String get funnelNoteTitle => 'Есептегіштер, адамдар емес';
+
+  @override
+  String get funnelNote =>
+      'Әр көрсеткіш әрекеттерді санайды, адамдарды емес: бір адам бірнеше рет есептелуі мүмкін. «Қатысу» тек қатысушылардың қатысу жазбаларын санайды; ұйымдастырушының автоматты жазбасы есепке алынбайды.';
+
+  @override
+  String get funnelTotalsTitle => 'Кезең бойынша жиыны';
+
+  @override
+  String get funnelStepView => 'Іс-шара көру';
+
+  @override
+  String get funnelStepJoin => 'Қосылу';
+
+  @override
+  String get funnelStepConfirm => 'Растау';
+
+  @override
+  String get funnelStepAttend => 'Қатысу';
+
+  @override
+  String get funnelDaysTitle => 'Күн бойынша';
+
+  @override
+  String get funnelDaysDescription =>
+      'Кезеңнің әр күніне арналған төрт есептегіш.';
+
+  @override
+  String get funnelTableLabel => 'Күн бойынша воронка';
+
+  @override
+  String get funnelEmptyTitle => 'Бұл кезеңде есептегіштер жоқ';
+
+  @override
+  String get countersTitle => 'Тәуліктік есептегіштер';
+
+  @override
+  String get countersDescription =>
+      'Воронканы құрайтын анонимді есептегіштер. Жолда аты-жөні, телефон нөмірі, пайдаланушы ID және құрылғы ID жоқ.';
+
+  @override
+  String get countersTableLabel => 'Тәуліктік есептегіштер';
+
+  @override
+  String get countersEmptyTitle => 'Бұл кезеңде есептегіштер жоқ';
+
+  @override
+  String get countersFilterName => 'Есептегіш';
+
+  @override
+  String get countersColumnName => 'Оқиға атауы';
+
+  @override
+  String get countersColumnPlatform => 'Платформа';
+
+  @override
+  String get countersColumnAppVersion => 'Қолданба нұсқасы';
+
+  @override
+  String get countersColumnScreen => 'Экран';
+
+  @override
+  String get countersColumnCategory => 'Санат';
+
+  @override
+  String get countersColumnEventType => 'Іс-шара түрі';
+
+  @override
+  String get countersColumnCount => 'Саны';
+
+  @override
+  String get counterScreenView => 'Экранды көру';
+
+  @override
+  String get counterEventView => 'Іс-шараны көру';
+
+  @override
+  String get counterJoin => 'Қосылу';
+
+  @override
+  String get counterConfirm => 'Растау';
+
+  @override
+  String get counterAttend => 'Қатысу';
+
+  @override
+  String get counterCreate => 'Іс-шара жасалды';
+
+  @override
+  String get counterPublish => 'Іс-шара жарияланды';
+
+  @override
+  String get counterReport => 'Шағым жіберілді';
+
+  @override
+  String get counterShareOpened => 'Бөлісу сілтемесі ашылды';
 
   @override
   String get userCountsTitle => 'Қазақстандағы пайдаланушылар';

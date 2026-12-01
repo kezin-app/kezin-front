@@ -1,3 +1,4 @@
+import 'package:admin_analytics/src/features/funnel/presentation/screens/admin_funnel_screen.dart';
 import 'package:admin_analytics/src/features/metrics/presentation/screens/admin_metrics_screen.dart';
 import 'package:admin_analytics/src/features/user_counts/presentation/screens/admin_user_counts_screen.dart';
 import 'package:auto_route/auto_route.dart';
@@ -32,6 +33,10 @@ final List<AutoRoute> adminAnalyticsRoutes = [
         initial: true,
       ),
       AutoRoute(
+        page: AdminFunnelRoute.page,
+        path: AdminAnalyticsPaths.funnelSegment,
+      ),
+      AutoRoute(
         page: AdminUserCountsRoute.page,
         path: AdminAnalyticsPaths.userCountsSegment,
       ),
@@ -44,10 +49,12 @@ final List<AutoRoute> adminAnalyticsRoutes = [
 abstract final class AdminAnalyticsPaths {
   /// The segments below the section's own, in its router.
   static const metricsSegment = '';
+  static const funnelSegment = 'funnel';
   static const userCountsSegment = 'users';
 
   /// The absolute paths of the screens.
   static const metrics = '/home/metrics';
+  static const funnel = '/home/metrics/funnel';
   static const userCounts = '/home/metrics/users';
 }
 

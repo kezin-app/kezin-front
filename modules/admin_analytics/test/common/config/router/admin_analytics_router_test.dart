@@ -19,6 +19,7 @@ void main() {
       AdminAnalyticsPaths.metrics,
       '/home/${AdminSection.metrics.segment}',
     );
+    expect(AdminAnalyticsPaths.funnel, '${AdminAnalyticsPaths.metrics}/funnel');
     expect(
       AdminAnalyticsPaths.userCounts,
       '${AdminAnalyticsPaths.metrics}/users',

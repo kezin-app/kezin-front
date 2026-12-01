@@ -20,6 +20,22 @@ import 'package:admin_analytics/src/common/domain/usecases/list_analytics_catego
     as _i327;
 import 'package:admin_analytics/src/common/presentation/blocs/categories/analytics_categories_bloc.dart'
     as _i264;
+import 'package:admin_analytics/src/features/funnel/data/datasources/fake_funnel_remote_data_source.dart'
+    as _i1039;
+import 'package:admin_analytics/src/features/funnel/data/datasources/funnel_remote_data_source.dart'
+    as _i552;
+import 'package:admin_analytics/src/features/funnel/data/repositories/funnel_repository_impl.dart'
+    as _i319;
+import 'package:admin_analytics/src/features/funnel/domain/repositories/funnel_repository.dart'
+    as _i936;
+import 'package:admin_analytics/src/features/funnel/domain/usecases/get_funnel_use_case.dart'
+    as _i1037;
+import 'package:admin_analytics/src/features/funnel/domain/usecases/list_counters_use_case.dart'
+    as _i73;
+import 'package:admin_analytics/src/features/funnel/presentation/blocs/counters/counters_bloc.dart'
+    as _i368;
+import 'package:admin_analytics/src/features/funnel/presentation/blocs/funnel/funnel_bloc.dart'
+    as _i749;
 import 'package:admin_analytics/src/features/metrics/data/datasources/fake_metrics_remote_data_source.dart'
     as _i49;
 import 'package:admin_analytics/src/features/metrics/data/datasources/metrics_remote_data_source.dart'
@@ -95,6 +111,11 @@ class AdminAnalyticsPackageModule extends _i526.MicroPackageModule {
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
+    gh.lazySingleton<_i552.FunnelRemoteDataSource>(
+      () => _i1039.FakeFunnelRemoteDataSource(
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.lazySingleton<_i826.MetricsRepository>(
       () => _i452.MetricsRepositoryImpl(gh<_i1068.MetricsRemoteDataSource>()),
     );
@@ -102,6 +123,9 @@ class AdminAnalyticsPackageModule extends _i526.MicroPackageModule {
       () => _i918.UserCountsRepositoryImpl(
         gh<_i586.UserCountsRemoteDataSource>(),
       ),
+    );
+    gh.lazySingleton<_i936.FunnelRepository>(
+      () => _i319.FunnelRepositoryImpl(gh<_i552.FunnelRemoteDataSource>()),
     );
     gh.lazySingleton<_i144.ExportMetricsUseCase>(
       () => _i144.ExportMetricsUseCase(
@@ -121,6 +145,24 @@ class AdminAnalyticsPackageModule extends _i526.MicroPackageModule {
         gh<_i826.MetricsRepository>(),
         gh<_i559.AnalyticsAccessGuard>(),
       ),
+    );
+    gh.lazySingleton<_i1037.GetFunnelUseCase>(
+      () => _i1037.GetFunnelUseCase(
+        gh<_i936.FunnelRepository>(),
+        gh<_i559.AnalyticsAccessGuard>(),
+      ),
+    );
+    gh.lazySingleton<_i73.ListCountersUseCase>(
+      () => _i73.ListCountersUseCase(
+        gh<_i936.FunnelRepository>(),
+        gh<_i559.AnalyticsAccessGuard>(),
+      ),
+    );
+    gh.factory<_i749.FunnelBloc>(
+      () => _i749.FunnelBloc(gh<_i1037.GetFunnelUseCase>()),
+    );
+    gh.factory<_i368.CountersBloc>(
+      () => _i368.CountersBloc(gh<_i73.ListCountersUseCase>()),
     );
     gh.lazySingleton<_i468.ExportKzUserCountsUseCase>(
       () => _i468.ExportKzUserCountsUseCase(
