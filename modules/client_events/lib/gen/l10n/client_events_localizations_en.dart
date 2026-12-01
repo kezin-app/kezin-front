@@ -598,4 +598,64 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get eventEditorMeetingNoteLabel => 'Note for the meeting point';
+
+  @override
+  String get eventEditorPhotosLabel => 'Photos';
+
+  @override
+  String get eventEditorPhotosHint =>
+      'Up to 5 photos, JPEG, PNG or HEIC, up to 10 MB each. The first one is the cover.';
+
+  @override
+  String get eventEditorPhotosAdd => 'Add photos';
+
+  @override
+  String get eventEditorPhotoAltLabel => 'Photo description';
+
+  @override
+  String get eventEditorPhotoAltHelper =>
+      'Describe what the photo shows, for people who cannot see it.';
+
+  @override
+  String get eventEditorPhotoCover => 'Cover';
+
+  @override
+  String get eventEditorPhotoMoveUp => 'Move up';
+
+  @override
+  String get eventEditorPhotoMoveDown => 'Move down';
+
+  @override
+  String get eventEditorPhotoRemove => 'Remove photo';
+
+  @override
+  String eventEditorPhotoUploading(String filename) {
+    return 'Uploading $filename';
+  }
+
+  @override
+  String eventEditorPhotoTooLarge(String filename) {
+    return '$filename is over 10 MB';
+  }
+
+  @override
+  String eventEditorPhotoUnsupported(String filename) {
+    return '$filename is not a JPEG, PNG or HEIC photo';
+  }
+
+  @override
+  String eventEditorPhotoUnreadable(String filename) {
+    return '$filename could not be used and was removed';
+  }
+
+  @override
+  String eventEditorPhotoFailed(String filename) {
+    return '$filename did not upload. Try adding it again.';
+  }
+
+  @override
+  String get eventEditorPhotoDismiss => 'Got it';
+
+  @override
+  String get eventEditorErrorPhotoAlt => 'Describe this photo';
 }

@@ -1,6 +1,9 @@
 import 'package:client_events/gen/l10n/client_events_localizations.dart';
+import 'package:client_events/src/features/event_editor/domain/entities/draft_photo.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft_options.dart';
+import 'package:client_events/src/features/event_editor/domain/entities/photo_refusal.dart';
+import 'package:client_events/src/features/event_editor/domain/entities/photo_upload.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/place_details.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/place_summary.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/get_event_place_use_case.dart';
@@ -34,6 +37,9 @@ void main() {
   late _MockGetPlace getPlace;
   late int pickedLocation;
   late int pickedMeeting;
+  late int addedPhotos;
+  late List<String> dismissed;
+  var uploads = <PhotoUpload>[];
 
   setUpAll(() => registerFallbackValue(const GetEventPlaceParams('x')));
 
@@ -41,6 +47,9 @@ void main() {
     getPlace = _MockGetPlace();
     pickedLocation = 0;
     pickedMeeting = 0;
+    addedPhotos = 0;
+    dismissed = [];
+    uploads = [];
     when(() => getPlace(any())).thenAnswer(
       (_) async => const Right(
         PlaceDetails(
@@ -110,6 +119,10 @@ void main() {
               }),
               onPickLocation: () => pickedLocation++,
               onPickMeetingPoint: () => pickedMeeting++,
+              onAddPhotos: () => addedPhotos++,
+              onDismissUpload: dismissed.add,
+              uploads: uploads,
+              showAllIssues: showAll,
             ),
           ),
         ),
@@ -323,6 +336,109 @@ void main() {
       expect(find.text('Add a meeting point'), findsOneWidget);
       await tester.tap(find.text('Add a meeting point'));
       expect(pickedMeeting, 1);
+    });
+  });
+
+  group('photos (Story 105.3)', () {
+    const first = DraftPhoto(mediaId: 'm-1', url: '', altText: 'Summit');
+    const second = DraftPhoto(mediaId: 'm-2', url: '');
+
+    testWidgets('the first photo is the cover and can be described', (
+      tester,
+    ) async {
+      final changes = await pumpForm(
+        tester,
+        validDraft().copyWith(photos: [first, second]),
+      );
+
+      expect(find.text('Cover'), findsOneWidget);
+      expect(find.text('Summit'), findsOneWidget);
+
+      await tester.enterText(find.byType(EditableText).at(4), 'A lake');
+
+      expect(changes.last.photos.last.altText, 'A lake');
+    });
+
+    testWidgets('a photo without a description shows the error after Publish', (
+      tester,
+    ) async {
+      await pumpForm(
+        tester,
+        validDraft().copyWith(photos: [first, second]),
+        showAll: true,
+      );
+
+      expect(find.text('Describe this photo'), findsOneWidget);
+    });
+
+    testWidgets('photos move and are removed', (tester) async {
+      final changes = await pumpForm(
+        tester,
+        validDraft().copyWith(photos: [first, second]),
+      );
+
+      await tester.tap(find.bySemanticsLabel('Move up').last);
+      await tester.pump();
+      expect(changes.last.photos, [second, first]);
+
+      await tester.tap(find.bySemanticsLabel('Remove photo').first);
+      await tester.pump();
+      expect(changes.last.photos, [first]);
+    });
+
+    testWidgets('Add photos opens the picker until 5 are there', (
+      tester,
+    ) async {
+      await pumpForm(tester, validDraft());
+      await tester.tap(find.text('Add photos'));
+      expect(addedPhotos, 1);
+
+      await pumpForm(
+        tester,
+        validDraft().copyWith(
+          photos: [
+            for (var i = 0; i < 5; i++)
+              DraftPhoto(mediaId: 'm-$i', url: '', altText: 'a'),
+          ],
+        ),
+      );
+      expect(find.text('Add photos'), findsNothing);
+    });
+
+    testWidgets('an upload and a refusal show their text', (tester) async {
+      uploads = const [
+        PhotoUpload(localId: '0', filename: 'a.jpg'),
+        PhotoUpload(
+          localId: '1',
+          filename: 'big.png',
+          refusal: PhotoRefusal.tooLarge,
+        ),
+        PhotoUpload(
+          localId: '2',
+          filename: 'x.gif',
+          refusal: PhotoRefusal.unsupportedFormat,
+        ),
+        PhotoUpload(
+          localId: '3',
+          filename: 'bad.jpg',
+          refusal: PhotoRefusal.unreadable,
+        ),
+      ];
+      await pumpForm(tester, validDraft());
+
+      expect(find.text('Uploading a.jpg'), findsOneWidget);
+      expect(find.text('big.png is over 10 MB'), findsOneWidget);
+      expect(
+        find.text('x.gif is not a JPEG, PNG or HEIC photo'),
+        findsOneWidget,
+      );
+      expect(
+        find.text('bad.jpg could not be used and was removed'),
+        findsOneWidget,
+      );
+
+      await tester.tap(find.text('Got it').first);
+      expect(dismissed, ['1']);
     });
   });
 

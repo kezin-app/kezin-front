@@ -51,6 +51,10 @@ class EventEditorIssueTexts {
           EventDraftRules.descriptionMin,
           EventDraftRules.descriptionMax,
         ),
+        EventDraftField.photos => l10n.eventEditorErrorLength(
+          1,
+          EventDraftRules.altTextMax,
+        ),
         EventDraftField.meetingPoint => l10n.eventEditorErrorLength(
           1,
           EventDraftRules.meetingNoteMax,

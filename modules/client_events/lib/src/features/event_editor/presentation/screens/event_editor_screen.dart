@@ -117,6 +117,12 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
                 onChanged: (draft) => bloc.add(EventEditorEvent.changed(draft)),
                 onPickLocation: () =>
                     unawaited(_pick(context, meetingPoint: false)),
+                uploads: state.uploads,
+                showAllIssues: state.showAllIssues,
+                onAddPhotos: () =>
+                    bloc.add(const EventEditorEvent.photosRequested()),
+                onDismissUpload: (id) =>
+                    bloc.add(EventEditorEvent.uploadDismissed(id)),
                 onPickMeetingPoint: () =>
                     unawaited(_pick(context, meetingPoint: true)),
               ),

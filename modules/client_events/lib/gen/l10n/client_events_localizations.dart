@@ -1075,6 +1075,102 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'Note for the meeting point'**
   String get eventEditorMeetingNoteLabel;
+
+  /// Heading of the photos section (BRQ-04 R7).
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get eventEditorPhotosLabel;
+
+  /// Hint of the photos section.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 5 photos, JPEG, PNG or HEIC, up to 10 MB each. The first one is the cover.'**
+  String get eventEditorPhotosHint;
+
+  /// Opens the device picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photos'**
+  String get eventEditorPhotosAdd;
+
+  /// Label of the alt text field of a photo (BRQ-04 R7).
+  ///
+  /// In en, this message translates to:
+  /// **'Photo description'**
+  String get eventEditorPhotoAltLabel;
+
+  /// Helper of the alt text field.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe what the photo shows, for people who cannot see it.'**
+  String get eventEditorPhotoAltHelper;
+
+  /// Label of the first photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover'**
+  String get eventEditorPhotoCover;
+
+  /// Moves a photo up; the first photo is the cover.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get eventEditorPhotoMoveUp;
+
+  /// Moves a photo down.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get eventEditorPhotoMoveDown;
+
+  /// Removes a photo from the event.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get eventEditorPhotoRemove;
+
+  /// A photo that is being uploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading {filename}'**
+  String eventEditorPhotoUploading(String filename);
+
+  /// Reason: file over the limit.
+  ///
+  /// In en, this message translates to:
+  /// **'{filename} is over 10 MB'**
+  String eventEditorPhotoTooLarge(String filename);
+
+  /// Reason: format not allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'{filename} is not a JPEG, PNG or HEIC photo'**
+  String eventEditorPhotoUnsupported(String filename);
+
+  /// Reason: the content check rejected the image (BRQ-04 A17).
+  ///
+  /// In en, this message translates to:
+  /// **'{filename} could not be used and was removed'**
+  String eventEditorPhotoUnreadable(String filename);
+
+  /// Reason: the upload failed.
+  ///
+  /// In en, this message translates to:
+  /// **'{filename} did not upload. Try adding it again.'**
+  String eventEditorPhotoFailed(String filename);
+
+  /// Dismisses a refused photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get eventEditorPhotoDismiss;
+
+  /// Error on a photo without alt text (BRQ-04 A17, AC15).
+  ///
+  /// In en, this message translates to:
+  /// **'Describe this photo'**
+  String get eventEditorErrorPhotoAlt;
 }
 
 class _ClientEventsLocalizationsDelegate
