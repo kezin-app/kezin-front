@@ -1,0 +1,215 @@
+import 'package:admin_compliance/src/common/presentation/extensions/admin_compliance_context_x.dart';
+import 'package:admin_compliance/src/common/presentation/extensions/compliance_formatter.dart';
+import 'package:admin_compliance/src/common/presentation/widgets/compliance_back_button.dart';
+import 'package:admin_compliance/src/features/incidents/domain/entities/incident.dart';
+import 'package:admin_compliance/src/features/incidents/presentation/blocs/incident/incident_bloc.dart';
+import 'package:admin_compliance/src/features/incidents/presentation/extensions/incident_labels_x.dart';
+import 'package:core/core.dart';
+import 'package:design_system/design_system.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/admin_navigation.dart';
+import 'package:shared/ui_desktop.dart';
+
+/// One incident: its facts and the countdown to the authority deadline
+/// (BRQ-13 S5 steps 1-2, R10, A14, AC11). The deadline, the overdue flag and
+/// the 75 % alert time are the server's; the screen never computes them. It
+/// has no edit, reopen or delete control (R6).
+class IncidentView extends StatelessWidget {
+  const IncidentView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return BlocBuilder<IncidentBloc, IncidentState>(
+      builder: (context, state) {
+        final incident = state.incident;
+        final failure = state.failure;
+        if (incident == null) {
+          if (failure != null && failure.isForbidden) {
+            return const Center(child: AdminNotAvailableState());
+          }
+          return Padding(
+            padding: const EdgeInsets.all(KezinSpacing.spacing24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: KezinSpacing.spacing16,
+              children: [
+                const ComplianceBackButton(),
+                Expanded(
+                  child: failure == null
+                      ? Center(
+                          child: KezinProgress(
+                            semanticLabel: l10n.incidentLoading,
+                          ),
+                        )
+                      : KezinStateView(
+                          title: failure is NoConnectionFailure
+                              ? l10n.complianceOfflineTitle
+                              : l10n.complianceErrorTitle,
+                          description: failure.incidentMessage(l10n),
+                          actionLabel: l10n.complianceRetry,
+                          onAction: () => context.read<IncidentBloc>().add(
+                            const IncidentRefreshedEvent(),
+                          ),
+                        ),
+                ),
+              ],
+            ),
+          );
+        }
+        return SingleChildScrollView(
+          padding: const EdgeInsets.all(KezinSpacing.spacing24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: KezinSpacing.spacing16,
+            children: [
+              const ComplianceBackButton(),
+              Semantics(
+                header: true,
+                child: Text(
+                  '${incident.summary.number}: ${incident.summary.title}',
+                  style: context.kezinText.headlineSmall?.copyWith(
+                    color: context.kezinColors.onSurface,
+                  ),
+                ),
+              ),
+              IncidentDeadlineBanner(incident: incident),
+              IncidentFacts(incident: incident),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// The countdown state of an incident from the server's fields: overdue, or
+/// 75 % reached without the authority notified. Nothing when neither.
+class IncidentDeadlineBanner extends StatelessWidget {
+  const IncidentDeadlineBanner({required this.incident, super.key});
+
+  final Incident incident;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final deadline = ComplianceFormatter(
+      l10n,
+    ).dateTime(incident.summary.authorityDueAt);
+    final notified = incident.authorityNotifiedAt != null;
+    if (incident.summary.isAuthorityOverdue && !notified) {
+      return KezinBanner(
+        tone: KezinBannerTone.error,
+        title: l10n.incidentDeadlineOverdueTitle,
+        message: l10n.incidentDeadlineOverdueMessage(deadline),
+      );
+    }
+    if (incident.alerted75At != null && !notified) {
+      return KezinBanner(
+        tone: KezinBannerTone.warning,
+        title: l10n.incidentDeadlineAlertTitle,
+        message: l10n.incidentDeadlineAlertMessage(deadline),
+      );
+    }
+    return const SizedBox.shrink();
+  }
+}
+
+/// The facts of an incident.
+class IncidentFacts extends StatelessWidget {
+  const IncidentFacts({required this.incident, super.key});
+
+  final Incident incident;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final format = ComplianceFormatter(l10n);
+    final dash = l10n.complianceNone;
+    final summary = incident.summary;
+    final consequences = incident.consequences;
+    String time(DateTime? value) =>
+        value == null ? l10n.incidentFactNotYet : format.dateTime(value);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: KezinSpacing.spacing16,
+      children: [
+        KezinCaseFacts(
+          facts: [
+            KezinCaseFact(
+              label: l10n.incidentFactStatus,
+              value: summary.status.label(l10n),
+            ),
+            KezinCaseFact(
+              label: l10n.incidentFactClassification,
+              value: summary.classification.label(l10n),
+            ),
+            KezinCaseFact(
+              label: l10n.incidentFactDiscovered,
+              value: format.dateTime(summary.discoveredAt),
+            ),
+            KezinCaseFact(
+              label: l10n.incidentFactAuthorityDeadline,
+              value: format.dateTime(summary.authorityDueAt),
+              isAlert: summary.isAuthorityOverdue,
+            ),
+            KezinCaseFact(
+              label: l10n.incidentFactAuthorityNotified,
+              value: time(incident.authorityNotifiedAt),
+            ),
+            KezinCaseFact(
+              label: l10n.incidentFactUsersNotified,
+              value: time(incident.usersNotifiedAt),
+            ),
+            KezinCaseFact(
+              label: l10n.incidentFactAlert,
+              value: time(incident.alerted75At),
+            ),
+            KezinCaseFact(
+              label: l10n.incidentFactRegistered,
+              value: format.dateTime(incident.registeredAt),
+            ),
+            KezinCaseFact(
+              label: l10n.incidentFactRegisteredBy,
+              value: incident.registeredBy.displayName,
+            ),
+            KezinCaseFact(
+              label: l10n.incidentFactResponsible,
+              value: incident.responsiblePerson,
+            ),
+            KezinCaseFact(
+              label: l10n.incidentFactSystems,
+              value: incident.systems.join(', '),
+            ),
+            KezinCaseFact(
+              label: l10n.incidentFactCategories,
+              value: incident.dataCategories.isEmpty
+                  ? dash
+                  : incident.dataCategories.join(', '),
+            ),
+            KezinCaseFact(
+              label: l10n.incidentFactSubjects,
+              value: incident.subjectsCountEstimate?.toString() ?? dash,
+            ),
+          ],
+        ),
+        KezinCaseSection(
+          title: l10n.incidentFactDescription,
+          child: SelectableText(
+            incident.description,
+            style: context.kezinText.bodyMedium,
+          ),
+        ),
+        if (consequences != null)
+          KezinCaseSection(
+            title: l10n.incidentFactConsequences,
+            child: SelectableText(
+              consequences,
+              style: context.kezinText.bodyMedium,
+            ),
+          ),
+      ],
+    );
+  }
+}

@@ -380,5 +380,128 @@
   "calendarDialogTitle": "Mark a day",
   "calendarSave": "Save day",
   "calendarDayError": "Enter a date.",
-  "calendarNoteError": "The note can have up to 200 characters."
+  "calendarNoteError": "The note can have up to 200 characters.",
+  "complianceEntryIncidents": "Security incidents",
+  "complianceEntryIncidentsDescription": "Register an incident and follow the countdown to notify the authorized body.",
+  "incidentsTitle": "Security incidents",
+  "incidentsDescription": "Personal-data incidents with the deadline to notify the authorized body: one working day after discovery.",
+  "incidentsTableLabel": "Security incidents",
+  "incidentsEmptyTitle": "No incidents",
+  "incidentsEmptyDescription": "No incident has been registered yet.",
+  "incidentsEmptyFilteredTitle": "No incident with this status",
+  "incidentsEmptyFilteredDescription": "Choose another status.",
+  "incidentsRegister": "Register incident",
+  "incidentsFilterAll": "All",
+  "incidentsColumnNumber": "Number",
+  "incidentsColumnTitle": "Title",
+  "incidentsColumnStatus": "Status",
+  "incidentsColumnDiscovered": "Discovered",
+  "incidentsColumnDeadline": "Authority deadline",
+  "incidentsColumnActions": "Actions",
+  "incidentsOpen": "Open",
+  "incidentsOpenSemantics": "Open incident {number}",
+  "@incidentsOpenSemantics": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentsOverdue": "Overdue",
+  "incidentsImmutableTitle": "Incident entries cannot be changed",
+  "incidentsImmutableMessage": "Every change is a new entry in the step log. An incident can be neither edited nor deleted.",
+  "incidentStatusOpen": "Open",
+  "incidentStatusContained": "Contained",
+  "incidentStatusAuthorityNotified": "Authority notified",
+  "incidentStatusUsersNotified": "Users notified",
+  "incidentStatusRemediated": "Remediated",
+  "incidentStatusClosed": "Closed",
+  "incidentClassificationUndetermined": "Not assessed yet",
+  "incidentClassificationPersonalDataBreach": "Personal-data breach",
+  "incidentClassificationNotBreach": "Not a personal-data breach",
+  "incidentRegisteredMessage": "Incident {number} registered. Authority deadline: {deadline}.",
+  "@incidentRegisteredMessage": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "deadline": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentErrorFutureDiscovery": "The discovery time cannot be in the future.",
+  "incidentErrorNotFound": "This incident no longer exists.",
+  "incidentErrorValidation": "Check the form: some values are missing or too long.",
+  "incidentErrorTitle": "Could not register",
+  "incidentRegisterTitle": "Register an incident",
+  "incidentRegisterDescription": "Record what is known now. The time to notify the authorized body counts from the discovery time.",
+  "incidentRegisterSubmit": "Register",
+  "incidentRegisterCancel": "Cancel",
+  "incidentRegisterConfirm": "Confirm",
+  "incidentFieldTitle": "Title",
+  "incidentFieldTitleHelper": "A short name, 3 to 200 characters.",
+  "incidentFieldDescription": "Description",
+  "incidentFieldDescriptionHelper": "What happened, 10 to 4000 characters.",
+  "incidentFieldDiscoveredDate": "Discovery date",
+  "incidentFieldDiscoveredTime": "Discovery time",
+  "incidentFieldResponsible": "Responsible person",
+  "incidentFieldSystems": "Systems",
+  "incidentFieldSystemsHelper": "The affected systems, separated by commas.",
+  "incidentFieldCategories": "Data categories",
+  "incidentFieldCategoriesHelper": "For example e-mail, phone number. Separated by commas.",
+  "incidentFieldSubjects": "Approximate number of people",
+  "incidentFieldSubjectsHelper": "Leave empty when it is not known yet.",
+  "incidentFieldConsequences": "Possible consequences",
+  "incidentFieldErrorTitle": "Enter 3 to 200 characters.",
+  "incidentFieldErrorDescription": "Enter 10 to 4000 characters.",
+  "incidentFieldErrorResponsible": "Enter 2 to 200 characters.",
+  "incidentFieldErrorSystems": "Enter at least one system, up to 100 characters each.",
+  "incidentFieldErrorCategories": "Each category can have up to 100 characters.",
+  "incidentFieldErrorSubjects": "Enter a whole number, 0 or more.",
+  "incidentFieldErrorConsequences": "Enter up to 4000 characters.",
+  "incidentFieldErrorDiscovered": "The discovery time cannot be in the future.",
+  "incidentScreenTitle": "Incident {number}",
+  "@incidentScreenTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentFactStatus": "Status",
+  "incidentFactClassification": "Assessment",
+  "incidentFactDiscovered": "Discovered",
+  "incidentFactRegistered": "Registered",
+  "incidentFactRegisteredBy": "Registered by",
+  "incidentFactResponsible": "Responsible person",
+  "incidentFactSystems": "Systems",
+  "incidentFactCategories": "Data categories",
+  "incidentFactSubjects": "Approximate number of people",
+  "incidentFactConsequences": "Possible consequences",
+  "incidentFactDescription": "Description",
+  "incidentFactAuthorityDeadline": "Authority deadline",
+  "incidentFactAuthorityNotified": "Authority notified",
+  "incidentFactUsersNotified": "Users notified",
+  "incidentFactAlert": "75 % alert raised",
+  "incidentFactNotYet": "Not yet",
+  "incidentDeadlineOverdueTitle": "The authority deadline has passed",
+  "incidentDeadlineOverdueMessage": "Tell the authorized body now and record the step. The deadline was {deadline}.",
+  "@incidentDeadlineOverdueMessage": {
+    "placeholders": {
+      "deadline": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentDeadlineAlertTitle": "Over 75 % of the time has passed",
+  "incidentDeadlineAlertMessage": "The authorized body has not been notified yet. The deadline is {deadline}.",
+  "@incidentDeadlineAlertMessage": {
+    "placeholders": {
+      "deadline": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentLoading": "Loading the incident"
 }

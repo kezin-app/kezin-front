@@ -2,6 +2,8 @@ import 'package:admin_compliance/src/features/access_log/presentation/screens/ad
 import 'package:admin_compliance/src/features/action_log/presentation/screens/admin_action_log_screen.dart';
 import 'package:admin_compliance/src/features/app_config/presentation/screens/admin_app_config_screen.dart';
 import 'package:admin_compliance/src/features/home/presentation/screens/admin_compliance_home_screen.dart';
+import 'package:admin_compliance/src/features/incidents/presentation/screens/admin_incident_screen.dart';
+import 'package:admin_compliance/src/features/incidents/presentation/screens/admin_incidents_screen.dart';
 import 'package:admin_compliance/src/features/legal_documents/presentation/screens/admin_legal_document_screen.dart';
 import 'package:admin_compliance/src/features/legal_documents/presentation/screens/admin_legal_documents_screen.dart';
 import 'package:admin_compliance/src/features/server_config/presentation/screens/admin_server_config_screen.dart';
@@ -46,6 +48,14 @@ final List<AutoRoute> adminComplianceRoutes = [
         path: AdminCompliancePaths.accessLogSegment,
       ),
       AutoRoute(
+        page: AdminIncidentsRoute.page,
+        path: AdminCompliancePaths.incidentsSegment,
+      ),
+      AutoRoute(
+        page: AdminIncidentRoute.page,
+        path: AdminCompliancePaths.incidentSegment,
+      ),
+      AutoRoute(
         page: AdminAppConfigRoute.page,
         path: AdminCompliancePaths.appConfigSegment,
       ),
@@ -75,6 +85,8 @@ abstract final class AdminCompliancePaths {
   static const legalDocumentsSegment = 'legal-documents';
   static const appConfigSegment = 'app-config';
   static const serverConfigSegment = 'server-config';
+  static const incidentsSegment = 'incidents';
+  static const incidentSegment = 'incidents/:incidentId';
 
   static const home = 'compliance';
   static const actionLog = 'compliance/action-log';
@@ -82,6 +94,7 @@ abstract final class AdminCompliancePaths {
   static const legalDocuments = 'compliance/legal-documents';
   static const appConfig = 'compliance/app-config';
   static const serverConfig = 'compliance/server-config';
+  static const incidents = 'compliance/incidents';
 
   /// The absolute paths of the logs.
   static const actionLogPath = '/home/$actionLog';
@@ -89,4 +102,23 @@ abstract final class AdminCompliancePaths {
   static const legalDocumentsPath = '/home/$legalDocuments';
   static const appConfigPath = '/home/$appConfig';
   static const serverConfigPath = '/home/$serverConfig';
+
+  /// The absolute path of the incident list.
+  static const incidentsPath = '/home/$incidents';
+
+  /// The absolute path of one incident.
+  static String incidentOf(String incidentId) =>
+      '$incidentsPath/${Uri.encodeComponent(incidentId)}';
+}
+
+/// Registers what opens an incident in [registry], so a staff alert opens it
+/// (ADMIN-MODULES.md §4). [open] opens an absolute path of the admin router;
+/// `apps/admin_app` passes its own router's.
+void registerAdminComplianceRoutes(
+  AdminRouteRegistry registry,
+  void Function(String path) open,
+) {
+  registry.register<AdminIncidentRouteContract>(
+    (contract) => open(AdminCompliancePaths.incidentOf(contract.incidentId)),
+  );
 }

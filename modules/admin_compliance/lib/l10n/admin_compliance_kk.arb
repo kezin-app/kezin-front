@@ -277,5 +277,128 @@
   "calendarDialogTitle": "Күнді белгілеу",
   "calendarSave": "Күнді сақтау",
   "calendarDayError": "Күнді енгізіңіз.",
-  "calendarNoteError": "Ескертпе 200 таңбаға дейін болуы мүмкін."
+  "calendarNoteError": "Ескертпе 200 таңбаға дейін болуы мүмкін.",
+  "complianceEntryIncidents": "Қауіпсіздік инциденттері",
+  "complianceEntryIncidentsDescription": "Инцидентті тіркеп, уәкілетті органды хабардар ету уақытын қадағалаңыз.",
+  "incidentsTitle": "Қауіпсіздік инциденттері",
+  "incidentsDescription": "Дербес деректер инциденттері және уәкілетті органды хабардар ету мерзімі: анықталған сәттен бастап бір жұмыс күні.",
+  "incidentsTableLabel": "Қауіпсіздік инциденттері",
+  "incidentsEmptyTitle": "Инциденттер жоқ",
+  "incidentsEmptyDescription": "Әзірге ешқандай инцидент тіркелмеген.",
+  "incidentsEmptyFilteredTitle": "Бұл мәртебедегі инциденттер жоқ",
+  "incidentsEmptyFilteredDescription": "Басқа мәртебені таңдаңыз.",
+  "incidentsRegister": "Инцидентті тіркеу",
+  "incidentsFilterAll": "Барлығы",
+  "incidentsColumnNumber": "Нөмірі",
+  "incidentsColumnTitle": "Атауы",
+  "incidentsColumnStatus": "Мәртебесі",
+  "incidentsColumnDiscovered": "Анықталған",
+  "incidentsColumnDeadline": "Орган үшін мерзім",
+  "incidentsColumnActions": "Әрекеттер",
+  "incidentsOpen": "Ашу",
+  "incidentsOpenSemantics": "{number} инцидентін ашу",
+  "@incidentsOpenSemantics": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentsOverdue": "Мерзімі өтті",
+  "incidentsImmutableTitle": "Инцидент жазбаларын өзгертуге болмайды",
+  "incidentsImmutableMessage": "Әрбір өзгеріс — қадамдар журналындағы жаңа жазба. Инцидентті өңдеуге де, жоюға да болмайды.",
+  "incidentStatusOpen": "Ашық",
+  "incidentStatusContained": "Оқшауланған",
+  "incidentStatusAuthorityNotified": "Орган хабардар етілді",
+  "incidentStatusUsersNotified": "Пайдаланушылар хабардар етілді",
+  "incidentStatusRemediated": "Жойылды",
+  "incidentStatusClosed": "Жабылған",
+  "incidentClassificationUndetermined": "Әлі бағаланбаған",
+  "incidentClassificationPersonalDataBreach": "Дербес деректерді қорғаудың бұзылуы",
+  "incidentClassificationNotBreach": "Дербес деректерді қорғаудың бұзылуы емес",
+  "incidentRegisteredMessage": "{number} инциденті тіркелді. Орган үшін мерзім: {deadline}.",
+  "@incidentRegisteredMessage": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "deadline": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentErrorFutureDiscovery": "Анықталған уақыт болашақта болмауы керек.",
+  "incidentErrorNotFound": "Бұл инцидент енді жоқ.",
+  "incidentErrorValidation": "Форманы тексеріңіз: кейбір мәндер толтырылмаған немесе тым ұзын.",
+  "incidentErrorTitle": "Тіркеу мүмкін болмады",
+  "incidentRegisterTitle": "Инцидентті тіркеу",
+  "incidentRegisterDescription": "Қазір белгілі нәрсені жазыңыз. Уәкілетті органды хабардар ету уақыты анықталған сәттен бастап есептеледі.",
+  "incidentRegisterSubmit": "Тіркеу",
+  "incidentRegisterCancel": "Бас тарту",
+  "incidentRegisterConfirm": "Растау",
+  "incidentFieldTitle": "Атауы",
+  "incidentFieldTitleHelper": "Қысқа атау, 3-тен 200 таңбаға дейін.",
+  "incidentFieldDescription": "Сипаттама",
+  "incidentFieldDescriptionHelper": "Не болды, 10-нан 4000 таңбаға дейін.",
+  "incidentFieldDiscoveredDate": "Анықталған күні",
+  "incidentFieldDiscoveredTime": "Анықталған уақыты",
+  "incidentFieldResponsible": "Жауапты тұлға",
+  "incidentFieldSystems": "Жүйелер",
+  "incidentFieldSystemsHelper": "Әсер еткен жүйелер, үтірмен бөлінген.",
+  "incidentFieldCategories": "Деректер санаттары",
+  "incidentFieldCategoriesHelper": "Мысалы, e-mail, телефон нөмірі. Үтірмен бөлінген.",
+  "incidentFieldSubjects": "Адамдардың шамамен саны",
+  "incidentFieldSubjectsHelper": "Әзірге белгісіз болса, бос қалдырыңыз.",
+  "incidentFieldConsequences": "Ықтимал салдары",
+  "incidentFieldErrorTitle": "3-тен 200 таңбаға дейін енгізіңіз.",
+  "incidentFieldErrorDescription": "10-нан 4000 таңбаға дейін енгізіңіз.",
+  "incidentFieldErrorResponsible": "2-ден 200 таңбаға дейін енгізіңіз.",
+  "incidentFieldErrorSystems": "Кемінде бір жүйені көрсетіңіз, әрқайсысы 100 таңбаға дейін.",
+  "incidentFieldErrorCategories": "Әр санат 100 таңбаға дейін.",
+  "incidentFieldErrorSubjects": "Бүтін сан енгізіңіз, 0 немесе одан көп.",
+  "incidentFieldErrorConsequences": "4000 таңбадан аспайтын мәтін енгізіңіз.",
+  "incidentFieldErrorDiscovered": "Анықталған уақыт болашақта болмауы керек.",
+  "incidentScreenTitle": "{number} инциденті",
+  "@incidentScreenTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentFactStatus": "Мәртебесі",
+  "incidentFactClassification": "Баға",
+  "incidentFactDiscovered": "Анықталған",
+  "incidentFactRegistered": "Тіркелген",
+  "incidentFactRegisteredBy": "Тіркеген",
+  "incidentFactResponsible": "Жауапты тұлға",
+  "incidentFactSystems": "Жүйелер",
+  "incidentFactCategories": "Деректер санаттары",
+  "incidentFactSubjects": "Адамдардың шамамен саны",
+  "incidentFactConsequences": "Ықтимал салдары",
+  "incidentFactDescription": "Сипаттама",
+  "incidentFactAuthorityDeadline": "Орган үшін мерзім",
+  "incidentFactAuthorityNotified": "Орган хабардар етілді",
+  "incidentFactUsersNotified": "Пайдаланушылар хабардар етілді",
+  "incidentFactAlert": "75 % уақыт туралы ескерту",
+  "incidentFactNotYet": "Әлі жоқ",
+  "incidentDeadlineOverdueTitle": "Органды хабардар ету мерзімі өтті",
+  "incidentDeadlineOverdueMessage": "Уәкілетті органды қазір хабардар етіп, қадамды жазыңыз. Мерзім: {deadline}.",
+  "@incidentDeadlineOverdueMessage": {
+    "placeholders": {
+      "deadline": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentDeadlineAlertTitle": "Уақыттың 75 %-нан астамы өтті",
+  "incidentDeadlineAlertMessage": "Уәкілетті орган әлі хабардар етілмеген. Мерзім: {deadline}.",
+  "@incidentDeadlineAlertMessage": {
+    "placeholders": {
+      "deadline": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentLoading": "Инцидент жүктелуде"
 }

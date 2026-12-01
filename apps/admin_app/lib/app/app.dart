@@ -7,6 +7,7 @@ import 'package:admin_app/src/common/config/router/admin_app_router.dart';
 import 'package:admin_app/src/common/presentation/widgets/admin_debug_overlay.dart';
 import 'package:admin_app/src/common/presentation/widgets/admin_desktop_gate.dart';
 import 'package:admin_auth/admin_auth.dart';
+import 'package:admin_compliance/admin_compliance.dart';
 import 'package:admin_events/admin_events.dart';
 import 'package:admin_moderation/admin_moderation.dart';
 import 'package:admin_users/admin_users.dart';
@@ -58,6 +59,11 @@ class _AppState extends State<App> {
     // The events module opens the staff card of an event, for a case or a
     // profile that links to it.
     registerAdminEventsRoutes(
+      _routeRegistry,
+      (path) => unawaited(_appRouter.openInShell(path)),
+    );
+    // The compliance module opens an incident from a staff alert.
+    registerAdminComplianceRoutes(
       _routeRegistry,
       (path) => unawaited(_appRouter.openInShell(path)),
     );

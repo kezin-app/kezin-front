@@ -27,11 +27,12 @@ void main() {
   }
 
   group('GetComplianceEntriesUseCase', () {
-    test('the founder and an admin see both logs', () async {
+    test('the founder and an admin see both logs and the incidents', () async {
       for (final role in [AdminStaffRole.superAdmin, AdminStaffRole.admin]) {
         expect(await entriesOf(role), [
           ComplianceEntry.actionLog,
           ComplianceEntry.accessLog,
+          ComplianceEntry.incidents,
           ComplianceEntry.legalDocuments,
           ComplianceEntry.appConfig,
           ComplianceEntry.serverConfig,
@@ -76,16 +77,20 @@ void main() {
       await settle(tester);
     }
 
-    testWidgets('an admin sees a card per log', (tester) async {
+    testWidgets('an admin sees a card per log and the incidents', (
+      tester,
+    ) async {
       await pump(tester, AdminStaffRole.admin);
       expect(find.text('Action log'), findsOneWidget);
       expect(find.text('Access log'), findsOneWidget);
+      expect(find.text('Security incidents'), findsOneWidget);
     });
 
     testWidgets('a moderator does not see the access log', (tester) async {
       await pump(tester, AdminStaffRole.moderator);
       expect(find.text('Action log'), findsOneWidget);
       expect(find.text('Access log'), findsNothing);
+      expect(find.text('Security incidents'), findsNothing);
     });
 
     testWidgets('support sees the legal documents only', (tester) async {

@@ -29,7 +29,7 @@ import 'package:admin_compliance/src/features/action_log/domain/repositories/act
 import 'package:admin_compliance/src/features/action_log/domain/usecases/get_action_log_entry_use_case.dart'
     as _i109;
 import 'package:admin_compliance/src/features/action_log/domain/usecases/list_action_log_use_case.dart'
-    as _i873;
+    as _i874;
 import 'package:admin_compliance/src/features/action_log/presentation/blocs/action_log/action_log_bloc.dart'
     as _i752;
 import 'package:admin_compliance/src/features/action_log/presentation/blocs/action_log_entry/action_log_entry_bloc.dart'
@@ -62,6 +62,26 @@ import 'package:admin_compliance/src/features/home/domain/usecases/get_complianc
     as _i451;
 import 'package:admin_compliance/src/features/home/presentation/blocs/compliance_home/compliance_home_bloc.dart'
     as _i589;
+import 'package:admin_compliance/src/features/incidents/data/datasources/fake_incident_remote_data_source.dart'
+    as _i183;
+import 'package:admin_compliance/src/features/incidents/data/datasources/incident_remote_data_source.dart'
+    as _i873;
+import 'package:admin_compliance/src/features/incidents/data/repositories/incident_repository_impl.dart'
+    as _i182;
+import 'package:admin_compliance/src/features/incidents/domain/repositories/incident_repository.dart'
+    as _i470;
+import 'package:admin_compliance/src/features/incidents/domain/usecases/get_incident_use_case.dart'
+    as _i369;
+import 'package:admin_compliance/src/features/incidents/domain/usecases/list_incidents_use_case.dart'
+    as _i514;
+import 'package:admin_compliance/src/features/incidents/domain/usecases/register_incident_use_case.dart'
+    as _i845;
+import 'package:admin_compliance/src/features/incidents/presentation/blocs/incident/incident_bloc.dart'
+    as _i1041;
+import 'package:admin_compliance/src/features/incidents/presentation/blocs/incident_list/incident_list_bloc.dart'
+    as _i159;
+import 'package:admin_compliance/src/features/incidents/presentation/blocs/register_incident/register_incident_bloc.dart'
+    as _i234;
 import 'package:admin_compliance/src/features/legal_documents/data/datasources/fake_legal_document_remote_data_source.dart'
     as _i136;
 import 'package:admin_compliance/src/features/legal_documents/data/datasources/legal_document_remote_data_source.dart'
@@ -135,6 +155,11 @@ class AdminCompliancePackageModule extends _i526.MicroPackageModule {
     );
     gh.lazySingleton<_i932.AccessLogRemoteDataSource>(
       () => _i743.FakeAccessLogRemoteDataSource(
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i873.IncidentRemoteDataSource>(
+      () => _i183.FakeIncidentRemoteDataSource(
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
@@ -269,14 +294,17 @@ class AdminCompliancePackageModule extends _i526.MicroPackageModule {
     gh.factory<_i999.LegalAnnounceBloc>(
       () => _i999.LegalAnnounceBloc(gh<_i281.AnnounceLegalVersionUseCase>()),
     );
+    gh.lazySingleton<_i470.IncidentRepository>(
+      () => _i182.IncidentRepositoryImpl(gh<_i873.IncidentRemoteDataSource>()),
+    );
     gh.lazySingleton<_i109.GetActionLogEntryUseCase>(
       () => _i109.GetActionLogEntryUseCase(
         gh<_i432.ActionLogRepository>(),
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
-    gh.lazySingleton<_i873.ListActionLogUseCase>(
-      () => _i873.ListActionLogUseCase(
+    gh.lazySingleton<_i874.ListActionLogUseCase>(
+      () => _i874.ListActionLogUseCase(
         gh<_i432.ActionLogRepository>(),
         gh<_i191.AdminStaffSessionContract>(),
       ),
@@ -319,10 +347,34 @@ class AdminCompliancePackageModule extends _i526.MicroPackageModule {
       () => _i1024.ParameterSaveBloc(gh<_i1013.UpdateParameterUseCase>()),
     );
     gh.factory<_i752.ActionLogBloc>(
-      () => _i752.ActionLogBloc(gh<_i873.ListActionLogUseCase>()),
+      () => _i752.ActionLogBloc(gh<_i874.ListActionLogUseCase>()),
+    );
+    gh.lazySingleton<_i369.GetIncidentUseCase>(
+      () => _i369.GetIncidentUseCase(
+        gh<_i470.IncidentRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i514.ListIncidentsUseCase>(
+      () => _i514.ListIncidentsUseCase(
+        gh<_i470.IncidentRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i845.RegisterIncidentUseCase>(
+      () => _i845.RegisterIncidentUseCase(
+        gh<_i470.IncidentRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.factory<_i234.RegisterIncidentBloc>(
+      () => _i234.RegisterIncidentBloc(gh<_i845.RegisterIncidentUseCase>()),
     );
     gh.factory<_i742.ActionLogEntryBloc>(
       () => _i742.ActionLogEntryBloc(gh<_i109.GetActionLogEntryUseCase>()),
+    );
+    gh.factory<_i1041.IncidentBloc>(
+      () => _i1041.IncidentBloc(gh<_i369.GetIncidentUseCase>()),
     );
     gh.factory<_i81.MapConfigSaveBloc>(
       () => _i81.MapConfigSaveBloc(gh<_i816.UpdateMapConfigUseCase>()),
@@ -332,6 +384,9 @@ class AdminCompliancePackageModule extends _i526.MicroPackageModule {
     );
     gh.factory<_i396.MapConfigBloc>(
       () => _i396.MapConfigBloc(gh<_i728.GetMapConfigUseCase>()),
+    );
+    gh.factory<_i159.IncidentListBloc>(
+      () => _i159.IncidentListBloc(gh<_i514.ListIncidentsUseCase>()),
     );
   }
 }
