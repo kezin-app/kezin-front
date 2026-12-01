@@ -1,0 +1,102 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint
+// coverage:ignore-file
+
+// ignore_for_file: no_leading_underscores_for_library_prefixes
+
+import 'dart:async' as _i687;
+
+import 'package:admin_compliance/src/features/access_log/data/datasources/access_log_remote_data_source.dart'
+    as _i932;
+import 'package:admin_compliance/src/features/access_log/data/datasources/fake_access_log_remote_data_source.dart'
+    as _i743;
+import 'package:admin_compliance/src/features/access_log/data/repositories/access_log_repository_impl.dart'
+    as _i855;
+import 'package:admin_compliance/src/features/access_log/domain/repositories/access_log_repository.dart'
+    as _i905;
+import 'package:admin_compliance/src/features/access_log/domain/usecases/list_access_log_use_case.dart'
+    as _i343;
+import 'package:admin_compliance/src/features/access_log/presentation/blocs/access_log/access_log_bloc.dart'
+    as _i652;
+import 'package:admin_compliance/src/features/action_log/data/datasources/action_log_remote_data_source.dart'
+    as _i1023;
+import 'package:admin_compliance/src/features/action_log/data/datasources/fake_action_log_remote_data_source.dart'
+    as _i360;
+import 'package:admin_compliance/src/features/action_log/data/repositories/action_log_repository_impl.dart'
+    as _i463;
+import 'package:admin_compliance/src/features/action_log/domain/repositories/action_log_repository.dart'
+    as _i432;
+import 'package:admin_compliance/src/features/action_log/domain/usecases/get_action_log_entry_use_case.dart'
+    as _i109;
+import 'package:admin_compliance/src/features/action_log/domain/usecases/list_action_log_use_case.dart'
+    as _i873;
+import 'package:admin_compliance/src/features/action_log/presentation/blocs/action_log/action_log_bloc.dart'
+    as _i752;
+import 'package:admin_compliance/src/features/action_log/presentation/blocs/action_log_entry/action_log_entry_bloc.dart'
+    as _i742;
+import 'package:admin_compliance/src/features/home/domain/usecases/get_compliance_entries_use_case.dart'
+    as _i451;
+import 'package:admin_compliance/src/features/home/presentation/blocs/compliance_home/compliance_home_bloc.dart'
+    as _i589;
+import 'package:injectable/injectable.dart' as _i526;
+import 'package:shared/admin_navigation.dart' as _i191;
+
+class AdminCompliancePackageModule extends _i526.MicroPackageModule {
+  // initializes the registration of main-scope dependencies inside of GetIt
+  @override
+  _i687.FutureOr<void> init(_i526.GetItHelper gh) {
+    gh.lazySingleton<_i451.GetComplianceEntriesUseCase>(
+      () => _i451.GetComplianceEntriesUseCase(
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.factory<_i589.ComplianceHomeBloc>(
+      () => _i589.ComplianceHomeBloc(gh<_i451.GetComplianceEntriesUseCase>()),
+    );
+    gh.lazySingleton<_i932.AccessLogRemoteDataSource>(
+      () => _i743.FakeAccessLogRemoteDataSource(
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i1023.ActionLogRemoteDataSource>(
+      () => _i360.FakeActionLogRemoteDataSource(
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i905.AccessLogRepository>(
+      () =>
+          _i855.AccessLogRepositoryImpl(gh<_i932.AccessLogRemoteDataSource>()),
+    );
+    gh.lazySingleton<_i343.ListAccessLogUseCase>(
+      () => _i343.ListAccessLogUseCase(
+        gh<_i905.AccessLogRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.factory<_i652.AccessLogBloc>(
+      () => _i652.AccessLogBloc(gh<_i343.ListAccessLogUseCase>()),
+    );
+    gh.lazySingleton<_i432.ActionLogRepository>(
+      () =>
+          _i463.ActionLogRepositoryImpl(gh<_i1023.ActionLogRemoteDataSource>()),
+    );
+    gh.lazySingleton<_i109.GetActionLogEntryUseCase>(
+      () => _i109.GetActionLogEntryUseCase(
+        gh<_i432.ActionLogRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i873.ListActionLogUseCase>(
+      () => _i873.ListActionLogUseCase(
+        gh<_i432.ActionLogRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.factory<_i752.ActionLogBloc>(
+      () => _i752.ActionLogBloc(gh<_i873.ListActionLogUseCase>()),
+    );
+    gh.factory<_i742.ActionLogEntryBloc>(
+      () => _i742.ActionLogEntryBloc(gh<_i109.GetActionLogEntryUseCase>()),
+    );
+  }
+}

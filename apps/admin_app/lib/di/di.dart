@@ -1,6 +1,7 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_app/di/di.config.dart';
 import 'package:admin_auth/admin_auth.dart';
+import 'package:admin_compliance/admin_compliance.dart';
 import 'package:admin_moderation/admin_moderation.dart';
 import 'package:admin_users/admin_users.dart';
 import 'package:core/core.dart'
@@ -13,6 +14,7 @@ import 'package:injectable/injectable.dart';
     ExternalModule(CorePackageModule),
     ExternalModule(AdminApiPackageModule),
     ExternalModule(AdminAuthPackageModule),
+    ExternalModule(AdminCompliancePackageModule),
     ExternalModule(AdminModerationPackageModule),
     ExternalModule(AdminUsersPackageModule),
   ],

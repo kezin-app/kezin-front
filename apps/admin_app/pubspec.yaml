@@ -26,6 +26,7 @@ dependencies:
   shared: ^0.1.0
   admin_api: ^0.1.0
   admin_auth: ^0.1.0
+  admin_compliance: ^0.1.0
   admin_moderation: ^0.1.0
   admin_users: ^0.1.0
   get_it: ^9.2.0

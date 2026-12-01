@@ -16,6 +16,7 @@ groups:
   features:
     - admin_auth
     - admin_moderation
+    - admin_compliance
     - admin_users
     - client_auth
     - client_feed
@@ -66,6 +67,15 @@ modules:
 
   admin_moderation:
     path: modules/admin_moderation
+    allow:
+      groups:
+        - core
+        - ui
+        - shared
+        - admin_api
+
+  admin_compliance:
+    path: modules/admin_compliance
     allow:
       groups:
         - core

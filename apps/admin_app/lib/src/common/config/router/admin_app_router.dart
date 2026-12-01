@@ -5,6 +5,7 @@ import 'package:admin_app/src/common/presentation/screens/main_navigation_screen
 import 'package:admin_app/src/common/presentation/screens/root_navigation_screen.dart';
 import 'package:admin_app/src/common/presentation/screens/splash_screen.dart';
 import 'package:admin_auth/admin_auth.dart';
+import 'package:admin_compliance/admin_compliance.dart';
 import 'package:admin_moderation/admin_moderation.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/widgets.dart';
@@ -20,6 +21,7 @@ class AdminAppRouter extends RootStackRouter {
   /// route here and its routes to [routes].
   static final List<PageRouteInfo> sectionTabs = [
     PageRouteInfo(adminModerationShellRoute.name),
+    PageRouteInfo(adminComplianceShellRoute.name),
   ];
 
   /// The tabs of the shell: the home, the built sections and, last, the
@@ -125,6 +127,7 @@ class AdminAppRouter extends RootStackRouter {
             // the path segment of its AdminSection, before this catch-all
             // that shows "coming soon" for the sections not built yet.
             ...adminModerationRoutes,
+            ...adminComplianceRoutes,
             AutoRoute(
               page: AdminSectionRoute.page,
               path: AdminAppNavigationPaths.sectionSegment,
