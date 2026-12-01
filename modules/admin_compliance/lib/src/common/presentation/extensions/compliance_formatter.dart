@@ -8,6 +8,10 @@ class ComplianceFormatter {
 
   final AdminComplianceLocalizations l10n;
 
+  /// A whole number grouped as the interface language writes it.
+  String count(int value) =>
+      NumberFormat.decimalPattern(l10n.localeName).format(value);
+
   /// A local date and time, for example "Dec 1, 2026, 10:00".
   String dateTime(DateTime value) =>
       DateFormat.yMMMd(l10n.localeName).add_Hm().format(value.toLocal());

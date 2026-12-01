@@ -86,7 +86,7 @@ class EventOverviewSection extends StatelessWidget {
               ),
               KezinCaseFact(
                 label: l10n.eventFactCapacity,
-                value: '${event.capacity}',
+                value: formatter.count(event.capacity),
               ),
               KezinCaseFact(
                 label: l10n.eventFactJoinPolicy,

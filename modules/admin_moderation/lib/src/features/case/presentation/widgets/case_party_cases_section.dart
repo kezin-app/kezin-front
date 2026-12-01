@@ -45,19 +45,19 @@ class CasePartyCasesSection extends StatelessWidget {
               facts: [
                 KezinCaseFact(
                   label: l10n.caseHistoryFiled,
-                  value: '${counts.reportsFiled}',
+                  value: context.formatCount(counts.reportsFiled),
                 ),
                 KezinCaseFact(
                   label: l10n.caseHistoryBadFaith,
-                  value: '${counts.reportsFiledBadFaith}',
+                  value: context.formatCount(counts.reportsFiledBadFaith),
                 ),
                 KezinCaseFact(
                   label: l10n.caseHistoryAgainst,
-                  value: '${counts.casesAgainst}',
+                  value: context.formatCount(counts.casesAgainst),
                 ),
                 KezinCaseFact(
                   label: l10n.caseHistoryActions,
-                  value: '${counts.actionsLast12Months}',
+                  value: context.formatCount(counts.actionsLast12Months),
                 ),
               ],
             ),

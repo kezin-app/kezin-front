@@ -99,7 +99,7 @@ class ParametersSection extends StatelessWidget {
                         ? ((row.boolValue ?? false)
                               ? l10n.parameterOn
                               : l10n.parameterOff)
-                        : '${row.intValue ?? 0}',
+                        : format.count(row.intValue ?? 0),
                   ),
                 ),
                 KezinTableColumn<ServerParameter>(

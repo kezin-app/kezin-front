@@ -251,7 +251,7 @@ class _AttendanceContentState extends State<AttendanceContent> {
             ),
             KezinCaseFact(
               label: l10n.attendanceFactRecords,
-              value: '${attendance.participantRecordsCount}',
+              value: format.count(attendance.participantRecordsCount),
             ),
             KezinCaseFact(
               label: l10n.attendanceFactConfirmations,
