@@ -44,4 +44,53 @@ class ClientFeedLocalizationsRu extends ClientFeedLocalizations {
 
   @override
   String get onboardingLoadingDescription => 'Минуту.';
+
+  @override
+  String get nearYouExplanationTitle => 'Показать события рядом?';
+
+  @override
+  String get nearYouExplanationBody =>
+      'Kezin использует ваше примерное местоположение только для того, чтобы показывать ближайшие события выше. Оно остаётся на телефоне и не сохраняется.';
+
+  @override
+  String get nearYouExplanationAllow => 'Разрешить';
+
+  @override
+  String get nearYouExplanationNotNow => 'Не сейчас';
+
+  @override
+  String get districtPickerTitle => 'Выберите район';
+
+  @override
+  String get districtPickerDescription =>
+      'События этого района будут выше в ленте.';
+
+  @override
+  String get districtPickerLoading => 'Загружаем районы';
+
+  @override
+  String get districtPickerRetry => 'Повторить';
+
+  @override
+  String get districtPickerOfflineTitle => 'Нет соединения';
+
+  @override
+  String get districtPickerErrorTitle => 'Не удалось загрузить районы';
+
+  @override
+  String get districtPickerEmptyTitle => 'Районов пока нет';
+
+  @override
+  String get districtPickerEmptyDescription =>
+      'В ленте показаны события всего города.';
+
+  @override
+  String get nearYouSettingsTitle => 'Геолокация для Kezin выключена';
+
+  @override
+  String get nearYouSettingsMessage =>
+      'Используется выбранный район. Чтобы использовать ваше местоположение, включите его в настройках.';
+
+  @override
+  String get nearYouSettingsOpen => 'Открыть настройки';
 }

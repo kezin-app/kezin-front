@@ -1,4 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Approximate location only, asked at the first use of "near you"
+         (Story 103.9); the precise permission is deliberately not declared. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <application
         android:label="${appName}"
         android:name="${applicationName}"
