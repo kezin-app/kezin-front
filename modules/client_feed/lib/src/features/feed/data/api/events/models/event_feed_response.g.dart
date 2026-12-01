@@ -1,0 +1,37 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+// ignore_for_file: unnecessary_null_checks, document_ignores
+
+part of 'event_feed_response.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+EventFeedResponse _$EventFeedResponseFromJson(Map<String, dynamic> json) {
+  $checkKeys(
+    json,
+    requiredKeys: const ['items', 'pagination'],
+    disallowNullValues: const ['items', 'pagination'],
+  );
+  return EventFeedResponse(
+    items: (json['items'] as List<dynamic>)
+        .map((e) => EventCard.fromJson(e as Map<String, dynamic>))
+        .toList(),
+    pagination: PaginationMeta.fromJson(
+      json['pagination'] as Map<String, dynamic>,
+    ),
+    additionalProperties:
+        EventFeedResponse._extras(json, 'additional_properties') == null
+        ? const {}
+        : EventFeedResponse._readExtras(
+            EventFeedResponse._extras(json, 'additional_properties'),
+          ),
+  );
+}
+
+Map<String, dynamic> _$EventFeedResponseToJson(EventFeedResponse instance) =>
+    <String, dynamic>{
+      'items': instance.items.map((e) => e.toJson()).toList(),
+      'pagination': instance.pagination.toJson(),
+    };

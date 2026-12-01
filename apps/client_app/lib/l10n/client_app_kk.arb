@@ -5,8 +5,6 @@
   "mainNavigationCreate": "Құру",
   "mainNavigationNotifications": "Хабарландырулар",
   "mainNavigationProfile": "Профиль",
-  "feedPlaceholderTitle": "Әзірге кездесулер жоқ",
-  "feedPlaceholderDescription": "Жақында мұнда Алматыдағы кездесулер пайда болады.",
   "myEventsPlaceholderTitle": "Мұнда сіздің кездесулеріңіз болады",
   "myEventsPlaceholderDescription": "Сіз жазылған және өзіңіз өткізетін кездесулер осында пайда болады.",
   "notificationsPlaceholderTitle": "Әзірге хабарландыру жоқ",

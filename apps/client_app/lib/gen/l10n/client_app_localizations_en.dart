@@ -27,13 +27,6 @@ class ClientAppLocalizationsEn extends ClientAppLocalizations {
   String get mainNavigationProfile => 'Profile';
 
   @override
-  String get feedPlaceholderTitle => 'No meetups yet';
-
-  @override
-  String get feedPlaceholderDescription =>
-      'Meetups in Almaty will appear here soon.';
-
-  @override
   String get myEventsPlaceholderTitle => 'Your meetups will be here';
 
   @override

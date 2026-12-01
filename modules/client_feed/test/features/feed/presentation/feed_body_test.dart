@@ -1,0 +1,363 @@
+import 'dart:async';
+
+import 'package:client_feed/gen/l10n/client_feed_localizations.dart';
+import 'package:client_feed/src/features/feed/domain/entities/feed_page.dart';
+import 'package:client_feed/src/features/feed/domain/entities/feed_time_group.dart';
+import 'package:client_feed/src/features/feed/domain/entities/feed_viewer_status.dart';
+import 'package:client_feed/src/features/feed/domain/failures/feed_rate_limited_failure.dart';
+import 'package:client_feed/src/features/feed/domain/usecases/load_feed_use_case.dart';
+import 'package:client_feed/src/features/feed/presentation/blocs/feed/feed_bloc.dart';
+import 'package:client_feed/src/features/feed/presentation/widgets/feed_body.dart';
+import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
+import 'package:design_system/design_system.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:shared/shared.dart';
+
+import '../../../../../design_system/test/support/package_assets.dart';
+import '../support/feed_fixtures.dart';
+
+class _MockUseCase extends Mock implements LoadFeedUseCase {}
+
+/// Words the product never uses (CLAUDE.md rule 4).
+final _forbidden = <String, RegExp>{
+  'en': RegExp('verified|safe|checked', caseSensitive: false),
+  'ru': RegExp('проверен|безопасн', caseSensitive: false),
+  'kk': RegExp('тексерілген|қауіпсіз', caseSensitive: false),
+};
+
+void main() {
+  usePackageAssets();
+
+  late _MockUseCase useCase;
+  late List<String> events;
+  late List<String> organizers;
+
+  setUpAll(() => registerFallbackValue(const LoadFeedParams()));
+
+  setUp(() {
+    useCase = _MockUseCase();
+    events = [];
+    organizers = [];
+  });
+
+  void answer(int page, Either<Failure, FeedPage> result) =>
+      when(() => useCase(LoadFeedParams(page: page))).thenAnswer(
+        (_) async => result,
+      );
+
+  Future<FeedBloc> pump(WidgetTester tester, {String locale = 'en'}) async {
+    tester.view.physicalSize = const Size(600, 4000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final bloc = FeedBloc(useCase)..add(const FeedEvent.started());
+    addTearDown(() => unawaited(bloc.close()));
+    await tester.pumpWidget(
+      BlocProvider.value(
+        value: bloc,
+        child: MaterialApp(
+          locale: Locale(locale),
+          theme: KezinTheme.light(),
+          localizationsDelegates: const [
+            ...GlobalMaterialLocalizations.delegates,
+            ClientFeedLocalizations.delegate,
+            DesignSystemLocalizations.delegate,
+            SharedLocalizations.delegate,
+          ],
+          supportedLocales: ClientFeedLocalizations.supportedLocales,
+          home: Scaffold(
+            body: FeedBody(
+              onOpenEvent: events.add,
+              onOpenOrganizer: organizers.add,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+    return bloc;
+  }
+
+  Finder text(String value) => find.text(value);
+
+  List<String> shownTexts(WidgetTester tester) => tester
+      .widgetList<Text>(find.byType(Text))
+      .map((widget) => widget.data ?? widget.textSpan?.toPlainText() ?? '')
+      .where((value) => value.isNotEmpty)
+      .toList();
+
+  group('cards', () {
+    testWidgets('groups cards under their time headers, in order', (
+      tester,
+    ) async {
+      answer(
+        1,
+        Right(
+          feedPage([
+            feedCard(),
+            feedCard(id: 'e-2'),
+            feedCard(id: 'e-3', group: FeedTimeGroup.tomorrow),
+            feedCard(id: 'e-4', group: FeedTimeGroup.thisWeekend),
+            feedCard(id: 'e-5', group: FeedTimeGroup.later),
+          ]),
+        ),
+      );
+      await pump(tester);
+
+      expect(text('Today'), findsOneWidget);
+      expect(text('Tomorrow'), findsOneWidget);
+      expect(text('This weekend'), findsOneWidget);
+      expect(text('Later'), findsOneWidget);
+      expect(find.byType(KezinEventCard), findsNWidgets(5));
+      expect(
+        tester.getTopLeft(text('Today')).dy,
+        lessThan(tester.getTopLeft(text('Later')).dy),
+      );
+    });
+
+    testWidgets('a card shows its values, seats as (joined + 1) of capacity', (
+      tester,
+    ) async {
+      answer(1, Right(feedPage([feedCard()])));
+      await pump(tester);
+
+      expect(text('Sunday hike e-1'), findsOneWidget);
+      expect(text('Dec 6 · 08:00'), findsOneWidget);
+      expect(text('Hiking'), findsOneWidget);
+      expect(text('18–35'), findsOneWidget);
+      expect(text('Almaty · Medeu · Kok-Zhailau'), findsOneWidget);
+      expect(text('5 of 12 going'), findsOneWidget);
+      expect(text('7 seats left'), findsOneWidget);
+      expect(text('Aida Nur'), findsOneWidget);
+      expect(text('6 events · attendance 80 %'), findsOneWidget);
+      expect(text('Commercial'), findsOneWidget);
+    });
+
+    testWidgets('an organizer with fewer than 3 recorded events shows a dash', (
+      tester,
+    ) async {
+      answer(
+        1,
+        Right(
+          feedPage([
+            feedCard(
+              organizer: const FeedOrganizerFixture().withoutRate,
+            ),
+          ]),
+        ),
+      );
+      await pump(tester);
+
+      expect(text('1 event · attendance —'), findsOneWidget);
+      expect(text('Commercial'), findsNothing);
+    });
+
+    testWidgets('a full event shows Waitlist', (tester) async {
+      answer(1, Right(feedPage([feedCard(isFull: true, joined: 11)])));
+      await pump(tester);
+
+      expect(text('Waitlist'), findsOneWidget);
+      expect(find.textContaining('seats left'), findsNothing);
+    });
+
+    testWidgets('shows what a signed-in viewer is on a card', (tester) async {
+      answer(
+        1,
+        Right(
+          feedPage([
+            feedCard(viewerStatus: FeedViewerStatus.going),
+            feedCard(id: 'e-2', viewerStatus: FeedViewerStatus.pending),
+            feedCard(
+              id: 'e-3',
+              viewerStatus: FeedViewerStatus.waitlisted,
+              waitlistPosition: 2,
+            ),
+            feedCard(id: 'e-4', isCancelled: true),
+          ]),
+        ),
+      );
+      await pump(tester);
+
+      expect(text("You're going"), findsOneWidget);
+      expect(text('Requested'), findsOneWidget);
+      expect(text('Waitlist: #2'), findsOneWidget);
+      expect(text('Cancelled'), findsOneWidget);
+    });
+
+    testWidgets('tapping a card opens its event, the organizer its profile', (
+      tester,
+    ) async {
+      answer(1, Right(feedPage([feedCard(id: 'e-7')])));
+      await pump(tester);
+
+      await tester.tap(text('Sunday hike e-7'));
+      await tester.tap(text('Aida Nur'));
+
+      expect(events, ['e-7']);
+      expect(organizers, ['u-9']);
+    });
+
+    testWidgets('shows no gender, age or reliability value', (tester) async {
+      answer(1, Right(feedPage([feedCard()])));
+      await pump(tester);
+
+      for (final value in shownTexts(tester)) {
+        expect(value, isNot(contains(RegExp('reliab|gender|надёжн'))));
+      }
+    });
+  });
+
+  group('paging', () {
+    testWidgets('the end of the feed says "That\'s all for now"', (
+      tester,
+    ) async {
+      answer(1, Right(feedPage([feedCard()])));
+      await pump(tester);
+
+      expect(text("That's all for now"), findsOneWidget);
+    });
+
+    testWidgets('reaching the end loads the next page', (tester) async {
+      answer(1, Right(feedPage([feedCard()], hasNext: true)));
+      answer(2, Right(feedPage([feedCard(id: 'e-2')], page: 2)));
+      await pump(tester);
+      await tester.pump();
+      await tester.pump();
+
+      verify(() => useCase(const LoadFeedParams(page: 2))).called(1);
+      expect(find.byType(KezinEventCard), findsNWidgets(2));
+      expect(text("That's all for now"), findsOneWidget);
+    });
+
+    testWidgets('a failed next page shows Retry and keeps the cards', (
+      tester,
+    ) async {
+      answer(1, Right(feedPage([feedCard()], hasNext: true)));
+      answer(2, const Left(NoConnectionFailure(source: 'test')));
+      await pump(tester);
+      await tester.pump();
+      await tester.pump();
+
+      expect(text("Couldn't load more events"), findsOneWidget);
+      expect(find.byType(KezinEventCard), findsOneWidget);
+      answer(2, Right(feedPage([feedCard(id: 'e-2')], page: 2)));
+      await tester.tap(text('Try again'));
+      await tester.pump();
+      await tester.pump();
+
+      expect(find.byType(KezinEventCard), findsNWidgets(2));
+    });
+
+    testWidgets('pull to refresh reloads page 1', (tester) async {
+      answer(1, Right(feedPage([feedCard()])));
+      await pump(tester);
+      answer(1, Right(feedPage([feedCard(id: 'e-9')])));
+
+      // The pull gesture itself belongs to the platform's RefreshIndicator;
+      // here the feed's refresh callback is run, as the gesture would.
+      final refreshed = tester
+          .widget<RefreshIndicator>(find.byType(RefreshIndicator))
+          .onRefresh();
+      await tester.pump();
+      await tester.pump();
+      await refreshed;
+      await tester.pump();
+
+      verify(() => useCase(const LoadFeedParams())).called(2);
+      expect(text('Sunday hike e-9'), findsOneWidget);
+    });
+  });
+
+  group('states', () {
+    testWidgets('offline with a cache shows the banner over the cards', (
+      tester,
+    ) async {
+      answer(1, Right(feedPage([feedCard()], fromCache: true)));
+      await pump(tester);
+
+      expect(
+        text('No connection. Showing the events loaded last.'),
+        findsOneWidget,
+      );
+      expect(find.byType(KezinEventCard), findsOneWidget);
+    });
+
+    testWidgets('offline without a cache shows the error with Retry', (
+      tester,
+    ) async {
+      answer(1, const Left(NoConnectionFailure(source: 'test')));
+      await pump(tester);
+
+      expect(text('No connection'), findsOneWidget);
+      answer(1, Right(feedPage([feedCard()])));
+      await tester.tap(text('Try again'));
+      await tester.pump();
+      await tester.pump();
+
+      expect(find.byType(KezinEventCard), findsOneWidget);
+    });
+
+    testWidgets('a guest over the rate limit sees the one-minute message', (
+      tester,
+    ) async {
+      answer(1, const Left(FeedRateLimitedFailure(source: 'test')));
+      await pump(tester);
+
+      expect(text('Too many requests'), findsOneWidget);
+      expect(text('Try again in a minute.'), findsOneWidget);
+    });
+
+    testWidgets('another failure shows the error with Retry', (tester) async {
+      answer(1, const Left(UnknownFailure(source: 'test')));
+      await pump(tester);
+
+      expect(text("Couldn't load the feed"), findsOneWidget);
+      expect(text('Try again'), findsOneWidget);
+    });
+
+    testWidgets('an empty feed shows the empty state', (tester) async {
+      answer(1, Right(feedPage([])));
+      await pump(tester);
+
+      expect(text('No events yet'), findsOneWidget);
+    });
+
+    testWidgets('while loading it shows the loading state', (tester) async {
+      final completer = Completer<Either<Failure, FeedPage>>();
+      when(() => useCase(any())).thenAnswer((_) => completer.future);
+      await pump(tester);
+
+      expect(text('Loading events'), findsOneWidget);
+      completer.complete(Right(feedPage([feedCard()])));
+      await tester.pump();
+      await tester.pump();
+      expect(text('Loading events'), findsNothing);
+    });
+  });
+
+  group('localization', () {
+    for (final locale in ['en', 'ru', 'kk']) {
+      testWidgets('$locale uses no forbidden word', (tester) async {
+        answer(
+          1,
+          Right(
+            feedPage([
+              feedCard(),
+              feedCard(id: 'e-2', isFull: true),
+              feedCard(id: 'e-3', group: FeedTimeGroup.later),
+            ]),
+          ),
+        );
+        await pump(tester, locale: locale);
+
+        for (final value in shownTexts(tester)) {
+          expect(value, isNot(contains(_forbidden[locale] ?? RegExp('.^'))), reason: value);
+        }
+      });
+    }
+  });
+}

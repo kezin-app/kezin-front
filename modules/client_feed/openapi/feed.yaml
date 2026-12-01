@@ -1,0 +1,219 @@
+openapi: 3.1.0
+info:
+  title: Kezin API
+  version: 0.1.0
+  description: 'Slice of the Kezin contract (contracts/openapi.yaml) for Story 103.3: events_list_feed.
+    The contract answers EventCardPageResponse for guests and EventViewerCardPageResponse for users; the
+    slice is one flat page whose items have an optional `viewer`. Only the fields the card reads are
+    kept; time_group, state, type and participation_status are plain strings so an unknown value never
+    fails the decoding of a whole page. Unknown keys are accepted. To update, replace the slice and run
+    `dart run swagger_parser`.'
+servers:
+- url: https://api.kezin.kz
+tags:
+- name: events
+  description: Operations of the events module.
+paths:
+  /v1/feed:
+    get:
+      operationId: events_list_feed
+      tags:
+      - events
+      summary: Get the feed
+      description: 'Relevance feed, 20 Public Events per page, grouped by time_group. Guests send
+        city_id and ranking_interest_ids from the device; users send neither. Errors: CITY_INVALID
+        (422), RATE_LIMITED (429). Trace: BRQ-03 S1, A1, A3, A7, A11, R9, AC9, AC10.'
+      security:
+      - {}
+      - UserBearer: []
+      parameters:
+      - name: page_number
+        in: query
+        required: false
+        schema:
+          type: integer
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+      - name: city_id
+        in: query
+        required: false
+        schema:
+          type: string
+          format: uuid
+      - name: ranking_interest_ids
+        in: query
+        required: false
+        schema:
+          type: array
+          items:
+            type: string
+            format: uuid
+        style: form
+        explode: true
+      responses:
+        '200':
+          description: OK.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventFeedResponse'
+components:
+  schemas:
+    EventFeedResponse:
+      type: object
+      additionalProperties: true
+      required:
+      - items
+      - pagination
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/EventCard'
+        pagination:
+          $ref: '#/components/schemas/PaginationMeta'
+    PaginationMeta:
+      type: object
+      additionalProperties: true
+      required:
+      - page
+      - has_next
+      properties:
+        page:
+          type: integer
+        has_next:
+          type: boolean
+    EventCard:
+      type: object
+      additionalProperties: true
+      required:
+      - event_id
+      - state
+      - title
+      - start_at
+      - time_group
+      properties:
+        event_id:
+          type: string
+          format: uuid
+        state:
+          type: string
+        title:
+          type: string
+        start_at:
+          type: string
+          format: date-time
+        end_at:
+          type: string
+          format: date-time
+        time_group:
+          type: string
+        cover:
+          oneOf:
+          - $ref: '#/components/schemas/MediaImage'
+          - type: 'null'
+        category:
+          $ref: '#/components/schemas/CatalogItem'
+        city:
+          $ref: '#/components/schemas/CatalogItem'
+        district:
+          oneOf:
+          - $ref: '#/components/schemas/CatalogItem'
+          - type: 'null'
+        location_label:
+          type: string
+        capacity:
+          type: integer
+        joined_count:
+          type: integer
+        seats_left:
+          type: integer
+        is_full:
+          type: boolean
+        restriction_label:
+          type:
+          - string
+          - 'null'
+        organizer:
+          $ref: '#/components/schemas/EventOrganizer'
+        viewer:
+          $ref: '#/components/schemas/EventCardViewer'
+    EventCardViewer:
+      type: object
+      additionalProperties: true
+      properties:
+        participation_status:
+          type:
+          - string
+          - 'null'
+        waitlist_position:
+          type:
+          - integer
+          - 'null'
+    CatalogItem:
+      type: object
+      additionalProperties: true
+      required:
+      - id
+      - name
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+    MediaImage:
+      type: object
+      additionalProperties: true
+      required:
+      - media_id
+      - url
+      properties:
+        media_id:
+          type: string
+          format: uuid
+        url:
+          type: string
+        alt_text:
+          type:
+          - string
+          - 'null'
+    EventOrganizer:
+      type: object
+      additionalProperties: true
+      required:
+      - person
+      properties:
+        person:
+          $ref: '#/components/schemas/PersonRef'
+        is_commercial:
+          type: boolean
+        events_created:
+          type: integer
+        events_attended:
+          type: integer
+        attendance_rate_percent:
+          type:
+          - integer
+          - 'null'
+    PersonRef:
+      type: object
+      additionalProperties: true
+      required:
+      - user_id
+      - display_name
+      properties:
+        user_id:
+          type: string
+          format: uuid
+        display_name:
+          type: string
+        avatar:
+          oneOf:
+          - $ref: '#/components/schemas/MediaImage'
+          - type: 'null'
+        is_deleted:
+          type: boolean

@@ -93,4 +93,119 @@ class ClientFeedLocalizationsKk extends ClientFeedLocalizations {
 
   @override
   String get nearYouSettingsOpen => 'Баптауды ашу';
+
+  @override
+  String get feedTimeGroupToday => 'Бүгін';
+
+  @override
+  String get feedTimeGroupTomorrow => 'Ертең';
+
+  @override
+  String get feedTimeGroupThisWeekend => 'Демалыс күндері';
+
+  @override
+  String get feedTimeGroupLater => 'Кейінірек';
+
+  @override
+  String get feedEnd => 'Әзірге осымен болды';
+
+  @override
+  String get feedRetry => 'Қайталау';
+
+  @override
+  String get feedLoadingTitle => 'Кездесулер жүктелуде';
+
+  @override
+  String get feedLoadingDescription => 'Бір сәт.';
+
+  @override
+  String get feedErrorTitle => 'Лентаны жүктеу мүмкін болмады';
+
+  @override
+  String get feedOfflineTitle => 'Байланыс жоқ';
+
+  @override
+  String get feedOfflineDescription => 'Интернетке қосылып, қайталап көріңіз.';
+
+  @override
+  String get feedRateLimitedTitle => 'Сұраныс тым көп';
+
+  @override
+  String get feedRateLimitedDescription => 'Бір минуттан кейін қайталаңыз.';
+
+  @override
+  String get feedEmptyTitle => 'Әзірге кездесулер жоқ';
+
+  @override
+  String get feedEmptyDescription => 'Жаңа кездесулер осында пайда болады.';
+
+  @override
+  String get feedOfflineBanner =>
+      'Байланыс жоқ. Соңғы жүктелген кездесулер көрсетілді.';
+
+  @override
+  String get feedRefreshFailed => 'Лентаны жаңарту мүмкін болмады';
+
+  @override
+  String get feedLoadMoreFailed => 'Қосымша кездесулерді жүктеу мүмкін болмады';
+
+  @override
+  String feedCardSeatsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count орын қалды',
+      one: '$count орын қалды',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get feedCardWaitlist => 'Күту тізімі';
+
+  @override
+  String get feedCardGoing => 'Сіз барасыз';
+
+  @override
+  String get feedCardRequested => 'Өтінім жіберілді';
+
+  @override
+  String feedCardWaitlistPosition(int position) {
+    return 'Күту тізімі: №$position';
+  }
+
+  @override
+  String get feedCardCancelled => 'Күші жойылды';
+
+  @override
+  String feedCardParticipants(int participants, int capacity) {
+    return '$capacity адамның $participants барады';
+  }
+
+  @override
+  String feedCardOrganizerStats(int count, String rate) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count кездесу',
+      one: '$count кездесу',
+    );
+    return '$_temp0 · келу $rate';
+  }
+
+  @override
+  String feedCardAttendanceValue(int percent) {
+    return '$percent %';
+  }
+
+  @override
+  String get feedCardAttendanceNone => '—';
+
+  @override
+  String get feedCardCommercial => 'Коммерциялық';
+
+  @override
+  String feedCardOrganizerHint(String name) {
+    return 'Ұйымдастырушы: $name';
+  }
 }

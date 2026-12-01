@@ -93,4 +93,119 @@ class ClientFeedLocalizationsEn extends ClientFeedLocalizations {
 
   @override
   String get nearYouSettingsOpen => 'Open settings';
+
+  @override
+  String get feedTimeGroupToday => 'Today';
+
+  @override
+  String get feedTimeGroupTomorrow => 'Tomorrow';
+
+  @override
+  String get feedTimeGroupThisWeekend => 'This weekend';
+
+  @override
+  String get feedTimeGroupLater => 'Later';
+
+  @override
+  String get feedEnd => 'That\'s all for now';
+
+  @override
+  String get feedRetry => 'Try again';
+
+  @override
+  String get feedLoadingTitle => 'Loading events';
+
+  @override
+  String get feedLoadingDescription => 'Just a moment.';
+
+  @override
+  String get feedErrorTitle => 'Couldn\'t load the feed';
+
+  @override
+  String get feedOfflineTitle => 'No connection';
+
+  @override
+  String get feedOfflineDescription => 'Connect to the internet and try again.';
+
+  @override
+  String get feedRateLimitedTitle => 'Too many requests';
+
+  @override
+  String get feedRateLimitedDescription => 'Try again in a minute.';
+
+  @override
+  String get feedEmptyTitle => 'No events yet';
+
+  @override
+  String get feedEmptyDescription => 'New events will appear here.';
+
+  @override
+  String get feedOfflineBanner =>
+      'No connection. Showing the events loaded last.';
+
+  @override
+  String get feedRefreshFailed => 'Couldn\'t refresh the feed';
+
+  @override
+  String get feedLoadMoreFailed => 'Couldn\'t load more events';
+
+  @override
+  String feedCardSeatsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count seats left',
+      one: '$count seat left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get feedCardWaitlist => 'Waitlist';
+
+  @override
+  String get feedCardGoing => 'You\'re going';
+
+  @override
+  String get feedCardRequested => 'Requested';
+
+  @override
+  String feedCardWaitlistPosition(int position) {
+    return 'Waitlist: #$position';
+  }
+
+  @override
+  String get feedCardCancelled => 'Cancelled';
+
+  @override
+  String feedCardParticipants(int participants, int capacity) {
+    return '$participants of $capacity going';
+  }
+
+  @override
+  String feedCardOrganizerStats(int count, String rate) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count events',
+      one: '$count event',
+    );
+    return '$_temp0 · attendance $rate';
+  }
+
+  @override
+  String feedCardAttendanceValue(int percent) {
+    return '$percent %';
+  }
+
+  @override
+  String get feedCardAttendanceNone => '—';
+
+  @override
+  String get feedCardCommercial => 'Commercial';
+
+  @override
+  String feedCardOrganizerHint(String name) {
+    return 'Organizer: $name';
+  }
 }

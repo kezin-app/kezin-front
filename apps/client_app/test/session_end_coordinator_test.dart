@@ -14,6 +14,7 @@ import 'package:client_app/src/common/presentation/screens/main_navigation_scree
 // The phone step's bloc is internal to client_auth; the test provides a mock
 // of it the way the app's DI does.
 import 'package:client_auth/client_auth.dart';
+import 'package:client_feed/client_feed.dart';
 import 'package:client_auth/src/features/auth/presentation/blocs/auth_phone/auth_phone_bloc.dart';
 import 'package:client_auth/src/features/auth/presentation/blocs/auth_provider/auth_provider_bloc.dart';
 import 'package:client_profile/client_profile.dart';
@@ -39,6 +40,8 @@ class _MockTokenStorage extends Mock implements TokenStorage {}
 
 class _MockRestrictionHolder extends Mock implements AccountRestrictionHolder {}
 
+class _MockFeedBloc extends Mock implements FeedBloc {}
+
 class _MockAuthPhoneBloc extends Mock implements AuthPhoneBloc {}
 
 class _MockAuthProviderBloc extends Mock implements AuthProviderBloc {}
@@ -60,6 +63,8 @@ final _signedIn = _signedInAs('user-1');
 final _otherUser = _signedInAs('user-2');
 
 void main() {
+  setUpAll(() => registerFallbackValue(const FeedEvent.started()));
+
   usePackageAssets();
 
   late _MockUserBloc userBloc;
@@ -102,6 +107,13 @@ void main() {
     when(() => userBloc.state).thenAnswer((_) => userState);
     when(() => userBloc.stream).thenAnswer((_) => userStates.stream);
     when(() => userBloc.close()).thenAnswer((_) async {});
+    // The Feed tab (Story 103.3) owns a bloc from DI; here it stays loading.
+    final feedBloc = _MockFeedBloc();
+    when(() => feedBloc.state).thenReturn(const FeedState());
+    when(() => feedBloc.stream).thenAnswer((_) => const Stream.empty());
+    when(feedBloc.close).thenAnswer((_) async {});
+    when(() => feedBloc.add(any())).thenReturn(null);
+    GetIt.instance.registerSingleton<FeedBloc>(feedBloc);
     final authPhoneBloc = _MockAuthPhoneBloc();
     when(() => authPhoneBloc.state).thenReturn(const AuthPhoneState());
     when(() => authPhoneBloc.stream).thenAnswer((_) => const Stream.empty());
@@ -186,7 +198,7 @@ void main() {
 
   /// A form pushed over the Feed tab, the way a feature screen is.
   Future<void> openForm(WidgetTester tester) async {
-    Navigator.of(tester.element(find.text('No meetups yet'))).push(
+    Navigator.of(tester.element(find.text('Loading events'))).push(
       MaterialPageRoute<void>(
         builder: (_) => const Scaffold(body: TextField(key: Key('form'))),
       ),
@@ -341,7 +353,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('My meetup'), findsNothing);
-    expect(find.text('No meetups yet'), findsOneWidget);
+    expect(find.text('Loading events'), findsOneWidget);
     // The pending intent of the previous account is forgotten (D6).
     expect(otherAccountSignIns, 1);
   });

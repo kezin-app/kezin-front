@@ -5,8 +5,6 @@
   "mainNavigationCreate": "Create",
   "mainNavigationNotifications": "Notifications",
   "mainNavigationProfile": "Profile",
-  "feedPlaceholderTitle": "No meetups yet",
-  "feedPlaceholderDescription": "Meetups in Almaty will appear here soon.",
   "myEventsPlaceholderTitle": "Your meetups will be here",
   "myEventsPlaceholderDescription": "Meetups you join or host will appear here.",
   "notificationsPlaceholderTitle": "No notifications yet",

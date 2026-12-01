@@ -1,55 +1,263 @@
 {
   "@@locale": "en",
   "onboardingTitle": "Welcome to Kezin",
-  "@onboardingTitle": {"description": "Title of the guest onboarding (BRQ-01 S1)."},
+  "@onboardingTitle": {
+    "description": "Title of the guest onboarding (BRQ-01 S1)."
+  },
   "onboardingDescription": "Pick your city and what you like, and the feed will fit you. You can skip this. Your choices stay on this phone and no account is needed.",
-  "@onboardingDescription": {"description": "Description of the guest onboarding; the choices stay on the device (R2)."},
+  "@onboardingDescription": {
+    "description": "Description of the guest onboarding; the choices stay on the device (R2)."
+  },
   "onboardingCityLabel": "City",
-  "@onboardingCityLabel": {"description": "Label of the city field of the onboarding."},
+  "@onboardingCityLabel": {
+    "description": "Label of the city field of the onboarding."
+  },
   "onboardingInterestsTitle": "Interests",
-  "@onboardingInterestsTitle": {"description": "Title of the interest chips of the onboarding."},
+  "@onboardingInterestsTitle": {
+    "description": "Title of the interest chips of the onboarding."
+  },
   "onboardingContinue": "Continue",
-  "@onboardingContinue": {"description": "Finishes the onboarding with the choices."},
+  "@onboardingContinue": {
+    "description": "Finishes the onboarding with the choices."
+  },
   "onboardingSkip": "Skip",
-  "@onboardingSkip": {"description": "Finishes the onboarding with no choices."},
+  "@onboardingSkip": {
+    "description": "Finishes the onboarding with no choices."
+  },
   "onboardingRetry": "Try again",
-  "@onboardingRetry": {"description": "Retry action of the onboarding load state."},
+  "@onboardingRetry": {
+    "description": "Retry action of the onboarding load state."
+  },
   "onboardingLoadingTitle": "Loading",
-  "@onboardingLoadingTitle": {"description": "Title while the onboarding loads."},
+  "@onboardingLoadingTitle": {
+    "description": "Title while the onboarding loads."
+  },
   "onboardingOfflineTitle": "No connection",
-  "@onboardingOfflineTitle": {"description": "Title of the offline state of the onboarding."},
+  "@onboardingOfflineTitle": {
+    "description": "Title of the offline state of the onboarding."
+  },
   "onboardingErrorTitle": "Could not load the options",
-  "@onboardingErrorTitle": {"description": "Title of the error state of the onboarding."},
+  "@onboardingErrorTitle": {
+    "description": "Title of the error state of the onboarding."
+  },
   "onboardingLoadingDescription": "Just a moment.",
-  "@onboardingLoadingDescription": {"description": "Description while the onboarding loads."},
+  "@onboardingLoadingDescription": {
+    "description": "Description while the onboarding loads."
+  },
   "nearYouExplanationTitle": "Show events near you?",
-  "@nearYouExplanationTitle": {"description": "Title of the explanation shown before the location dialog (consent C2)."},
+  "@nearYouExplanationTitle": {
+    "description": "Title of the explanation shown before the location dialog (consent C2)."
+  },
   "nearYouExplanationBody": "Kezin uses your approximate location only to put events closest to you first. It stays on your phone and is not stored.",
-  "@nearYouExplanationBody": {"description": "Body of the explanation: approximate location, on the device, not stored."},
+  "@nearYouExplanationBody": {
+    "description": "Body of the explanation: approximate location, on the device, not stored."
+  },
   "nearYouExplanationAllow": "Allow",
-  "@nearYouExplanationAllow": {"description": "Allow on the location explanation; the system dialog follows."},
+  "@nearYouExplanationAllow": {
+    "description": "Allow on the location explanation; the system dialog follows."
+  },
   "nearYouExplanationNotNow": "Not now",
-  "@nearYouExplanationNotNow": {"description": "Not now on the location explanation."},
+  "@nearYouExplanationNotNow": {
+    "description": "Not now on the location explanation."
+  },
   "districtPickerTitle": "Choose a district",
-  "@districtPickerTitle": {"description": "Title of the district picker."},
+  "@districtPickerTitle": {
+    "description": "Title of the district picker."
+  },
   "districtPickerDescription": "Events in this district come first in your feed.",
-  "@districtPickerDescription": {"description": "Description of the district picker."},
+  "@districtPickerDescription": {
+    "description": "Description of the district picker."
+  },
   "districtPickerLoading": "Loading districts",
-  "@districtPickerLoading": {"description": "Accessible name of the progress while districts load."},
+  "@districtPickerLoading": {
+    "description": "Accessible name of the progress while districts load."
+  },
   "districtPickerRetry": "Try again",
-  "@districtPickerRetry": {"description": "Retry on the district picker."},
+  "@districtPickerRetry": {
+    "description": "Retry on the district picker."
+  },
   "districtPickerOfflineTitle": "No connection",
-  "@districtPickerOfflineTitle": {"description": "Offline title of the district picker."},
+  "@districtPickerOfflineTitle": {
+    "description": "Offline title of the district picker."
+  },
   "districtPickerErrorTitle": "Could not load districts",
-  "@districtPickerErrorTitle": {"description": "Error title of the district picker."},
+  "@districtPickerErrorTitle": {
+    "description": "Error title of the district picker."
+  },
   "districtPickerEmptyTitle": "No districts yet",
-  "@districtPickerEmptyTitle": {"description": "Empty title of the district picker."},
+  "@districtPickerEmptyTitle": {
+    "description": "Empty title of the district picker."
+  },
   "districtPickerEmptyDescription": "The feed shows events of the whole city.",
-  "@districtPickerEmptyDescription": {"description": "Empty description of the district picker."},
+  "@districtPickerEmptyDescription": {
+    "description": "Empty description of the district picker."
+  },
   "nearYouSettingsTitle": "Location is off for Kezin",
-  "@nearYouSettingsTitle": {"description": "Title of the banner shown when location is denied permanently."},
+  "@nearYouSettingsTitle": {
+    "description": "Title of the banner shown when location is denied permanently."
+  },
   "nearYouSettingsMessage": "Your chosen district is used. To use your location, turn it on in the settings.",
-  "@nearYouSettingsMessage": {"description": "Message of the banner shown when location is denied permanently."},
+  "@nearYouSettingsMessage": {
+    "description": "Message of the banner shown when location is denied permanently."
+  },
   "nearYouSettingsOpen": "Open settings",
-  "@nearYouSettingsOpen": {"description": "Action of the banner that opens the settings of the app."}
+  "@nearYouSettingsOpen": {
+    "description": "Action of the banner that opens the settings of the app."
+  },
+  "feedTimeGroupToday": "Today",
+  "@feedTimeGroupToday": {
+    "description": "Feed group header (BRQ-03 S1)."
+  },
+  "feedTimeGroupTomorrow": "Tomorrow",
+  "@feedTimeGroupTomorrow": {
+    "description": "Feed group header."
+  },
+  "feedTimeGroupThisWeekend": "This weekend",
+  "@feedTimeGroupThisWeekend": {
+    "description": "Feed group header."
+  },
+  "feedTimeGroupLater": "Later",
+  "@feedTimeGroupLater": {
+    "description": "Feed group header."
+  },
+  "feedEnd": "That's all for now",
+  "@feedEnd": {
+    "description": "End of the feed (BRQ-03 A11)."
+  },
+  "feedRetry": "Try again",
+  "@feedRetry": {
+    "description": "Retry action of the feed states."
+  },
+  "feedLoadingTitle": "Loading events",
+  "@feedLoadingTitle": {
+    "description": "Title of the feed loading state."
+  },
+  "feedLoadingDescription": "Just a moment.",
+  "@feedLoadingDescription": {
+    "description": "Description of the feed loading state."
+  },
+  "feedErrorTitle": "Couldn't load the feed",
+  "@feedErrorTitle": {
+    "description": "Title of the feed error state."
+  },
+  "feedOfflineTitle": "No connection",
+  "@feedOfflineTitle": {
+    "description": "Title of the feed offline state without a cache (BRQ-03 A3)."
+  },
+  "feedOfflineDescription": "Connect to the internet and try again.",
+  "@feedOfflineDescription": {
+    "description": "Description of the feed offline state."
+  },
+  "feedRateLimitedTitle": "Too many requests",
+  "@feedRateLimitedTitle": {
+    "description": "Title of the guest rate limit state (BRQ-03 A7)."
+  },
+  "feedRateLimitedDescription": "Try again in a minute.",
+  "@feedRateLimitedDescription": {
+    "description": "Description of the rate limit state."
+  },
+  "feedEmptyTitle": "No events yet",
+  "@feedEmptyTitle": {
+    "description": "Title of the empty feed."
+  },
+  "feedEmptyDescription": "New events will appear here.",
+  "@feedEmptyDescription": {
+    "description": "Description of the empty feed."
+  },
+  "feedOfflineBanner": "No connection. Showing the events loaded last.",
+  "@feedOfflineBanner": {
+    "description": "Banner over the cached feed (BRQ-03 A3)."
+  },
+  "feedRefreshFailed": "Couldn't refresh the feed",
+  "@feedRefreshFailed": {
+    "description": "Banner when pull to refresh failed."
+  },
+  "feedLoadMoreFailed": "Couldn't load more events",
+  "@feedLoadMoreFailed": {
+    "description": "Row when the next page failed."
+  },
+  "feedCardSeatsLeft": "{count, plural, one{{count} seat left} other{{count} seats left}}",
+  "@feedCardSeatsLeft": {
+    "description": "Status label of a card with free seats.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "feedCardWaitlist": "Waitlist",
+  "@feedCardWaitlist": {
+    "description": "Status label of a full event (BRQ-03 A1)."
+  },
+  "feedCardGoing": "You're going",
+  "@feedCardGoing": {
+    "description": "Status label of an event the viewer joined."
+  },
+  "feedCardRequested": "Requested",
+  "@feedCardRequested": {
+    "description": "Status label of an event the viewer asked to join."
+  },
+  "feedCardWaitlistPosition": "Waitlist: #{position}",
+  "@feedCardWaitlistPosition": {
+    "description": "Status label with the viewer waitlist position.",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "feedCardCancelled": "Cancelled",
+  "@feedCardCancelled": {
+    "description": "Status label of a cancelled event."
+  },
+  "feedCardParticipants": "{participants} of {capacity} going",
+  "@feedCardParticipants": {
+    "description": "Participants including the organizer (D-4).",
+    "placeholders": {
+      "participants": {
+        "type": "int"
+      },
+      "capacity": {
+        "type": "int"
+      }
+    }
+  },
+  "feedCardOrganizerStats": "{count, plural, one{{count} event} other{{count} events}} · attendance {rate}",
+  "@feedCardOrganizerStats": {
+    "description": "Organizer stats on a card (BRQ-02 R3).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "feedCardAttendanceValue": "{percent} %",
+  "@feedCardAttendanceValue": {
+    "description": "Attendance percent.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "feedCardAttendanceNone": "—",
+  "@feedCardAttendanceNone": {
+    "description": "Attendance before 3 recorded events."
+  },
+  "feedCardCommercial": "Commercial",
+  "@feedCardCommercial": {
+    "description": "Commercial badge of the organizer (BRQ-02 R9)."
+  },
+  "feedCardOrganizerHint": "Organizer: {name}",
+  "@feedCardOrganizerHint": {
+    "description": "Screen reader hint of the organizer on a card.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }
