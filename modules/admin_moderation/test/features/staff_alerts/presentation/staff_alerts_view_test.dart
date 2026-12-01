@@ -19,6 +19,7 @@ import 'package:shared/admin_navigation.dart';
 import 'package:shared/shared.dart';
 import 'package:shared/ui_desktop.dart';
 
+import '../../../helpers/accessibility.dart';
 import '../../../helpers/staff_alert_fixtures.dart';
 
 class _MockList extends Mock implements ListStaffAlertsUseCase {}
@@ -136,6 +137,12 @@ void main() {
     alerts.add(const StaffAlertsStartedEvent());
     await _settle(tester);
   }
+
+  testWidgets('meets the WCAG 2.2 AA guidelines', (tester) async {
+    await pump(tester);
+
+    await expectMeetsWcagAa(tester);
+  });
 
   testWidgets('lists the alerts with type, time and status; sets the badge', (
     tester,

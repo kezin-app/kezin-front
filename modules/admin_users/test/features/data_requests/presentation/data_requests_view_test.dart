@@ -21,6 +21,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../../helpers/accessibility.dart';
 import '../../../helpers/data_request_fixtures.dart';
 import '../../../helpers/pump_users.dart';
 
@@ -103,6 +104,13 @@ void main() {
       ),
     );
   }
+
+  testWidgets('meets the WCAG 2.2 AA guidelines', (tester) async {
+    answer([requestOf()]);
+    await pump(tester);
+
+    await expectMeetsWcagAa(tester);
+  });
 
   testWidgets('registers a request and shows it waiting for the code', (
     tester,

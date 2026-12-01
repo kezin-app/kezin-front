@@ -15,6 +15,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:shared/admin_navigation.dart';
 import 'package:shared/ui_desktop.dart';
 
+import '../../../helpers/accessibility.dart';
 import '../../../helpers/event_fixtures.dart';
 import '../../../helpers/events_harness.dart';
 
@@ -55,6 +56,12 @@ void main() {
   }
 
   setUpAll(() => registerFallbackValue(''));
+
+  testWidgets('meets the WCAG 2.2 AA guidelines', (tester) async {
+    await pump(tester);
+
+    await expectMeetsWcagAa(tester);
+  });
 
   testWidgets('shows every staff section of an event', (tester) async {
     await pump(tester);
