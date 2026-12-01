@@ -1,0 +1,142 @@
+{
+  "@@locale": "en",
+  "complianceBack": "Back",
+  "complianceRetry": "Try again",
+  "complianceRefresh": "Refresh",
+  "complianceClose": "Close",
+  "complianceLoading": "Loading",
+  "complianceNone": "None",
+  "complianceOfflineTitle": "No connection",
+  "complianceOfflineDescription": "Check your connection and try again.",
+  "complianceErrorTitle": "Could not load",
+  "complianceErrorDescription": "Something went wrong. Try again in a moment.",
+  "complianceErrorForbidden": "Your role cannot use this screen.",
+  "complianceErrorValidation": "The filters are not valid. Correct them and apply again.",
+  "complianceErrorEntryNotFound": "This entry no longer exists.",
+  "complianceActorSystem": "System",
+  "complianceActorEmergency": "Emergency admin",
+  "complianceActorUnknown": "Unknown actor",
+  "complianceRoleSuperAdmin": "Super admin",
+  "complianceRoleAdmin": "Admin",
+  "complianceRoleModerator": "Moderator",
+  "complianceRoleSupport": "Support",
+  "complianceFiltersTitle": "Filters",
+  "complianceFiltersActive": "Filters (on)",
+  "complianceFilterApply": "Apply",
+  "complianceFilterReset": "Reset",
+  "complianceFilterFrom": "From",
+  "complianceFilterTo": "To",
+  "complianceFilterSelect": "Select",
+  "complianceFilterRangeError": "The end date must not be before the start date.",
+  "complianceFilterIdError": "Enter a valid identifier (UUID).",
+  "complianceFilterIdHelper": "An identifier (UUID).",
+  "compliancePagination": "Page {page} of {total}",
+  "@compliancePagination": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "complianceHomeTitle": "Logs, legal documents and configuration",
+  "complianceHomeDescription": "Read the logs and keep the legal documents and the app configuration up to date. What your role cannot change is read-only.",
+  "complianceHomeOpenSemantics": "Open {title}",
+  "@complianceHomeOpenSemantics": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "complianceEntryActionLog": "Action log",
+  "complianceEntryActionLogDescription": "Every action of staff and of the system, newest first.",
+  "complianceEntryAccessLog": "Access log",
+  "complianceEntryAccessLogDescription": "Every view of a full profile or a case, export and deletion.",
+  "actionLogTitle": "Action log",
+  "actionLogDescription": "Newest first. Open a row to see its details.",
+  "actionLogImmutableTitle": "Entries cannot be edited or deleted",
+  "actionLogImmutableMessage": "Each entry is chained to the one before it, so the log can only grow.",
+  "actionLogTableLabel": "Action log entries",
+  "actionLogEmptyTitle": "No entries yet",
+  "actionLogEmptyDescription": "Staff actions will appear here.",
+  "actionLogEmptyFilteredTitle": "Nothing matches the filters",
+  "actionLogEmptyFilteredDescription": "Change or reset the filters.",
+  "actionLogColumnTime": "Time",
+  "actionLogColumnActor": "Actor",
+  "actionLogColumnSession": "Session",
+  "actionLogColumnAction": "Action",
+  "actionLogColumnModule": "Module",
+  "actionLogColumnObject": "Object",
+  "actionLogColumnActions": "Actions",
+  "actionLogOpen": "Details",
+  "actionLogOpenSemantics": "Details of {action}",
+  "@actionLogOpenSemantics": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "actionLogFiltersSubtitle": "Narrow the log by actor, object, case or time.",
+  "actionLogFilterActor": "Actor",
+  "actionLogFilterAction": "Action",
+  "actionLogFilterActionHelper": "Part of the code, for example reports.case.",
+  "actionLogFilterModule": "Module",
+  "actionLogFilterObjectType": "Object type",
+  "actionLogFilterObjectId": "Object",
+  "actionLogFilterCase": "Case",
+  "actionLogFilterEmergency": "Emergency admin only",
+  "actionLogFilterEmergencyDescription": "Lists every action of the emergency admin account.",
+  "actionLogEntryTitle": "Action entry",
+  "actionLogEntryDescription": "The entry as the server recorded it. It cannot be changed.",
+  "actionLogFactObjectId": "Object identifier",
+  "actionLogFactCase": "Case",
+  "actionLogFactRule": "Rule",
+  "actionLogFactReason": "Reason",
+  "actionLogFactEvidence": "Evidence",
+  "actionLogFactAuthorityOrder": "Authority order",
+  "actionLogFactRequest": "Request",
+  "actionLogDetailsTitle": "Recorded details",
+  "actionLogChainHashTitle": "Chain hash",
+  "actionLogChainHashSemantics": "Chain hash {hash}",
+  "@actionLogChainHashSemantics": {
+    "placeholders": {
+      "hash": {
+        "type": "String"
+      }
+    }
+  },
+  "accessLogTitle": "Access log",
+  "accessLogDescription": "Who looked at or took out personal data, when and why.",
+  "accessLogNoticeTitle": "Entries are removed after 12 months",
+  "accessLogNoticeMessage": "Reading this log is itself logged. Entries cannot be edited or deleted.",
+  "accessLogTableLabel": "Access log entries",
+  "accessLogEmptyTitle": "No entries yet",
+  "accessLogEmptyDescription": "Views and exports of personal data will appear here.",
+  "accessLogEmptyFilteredTitle": "Nothing matches the filters",
+  "accessLogColumnTime": "Time",
+  "accessLogColumnActor": "Actor",
+  "accessLogColumnKind": "Access",
+  "accessLogColumnObject": "Object",
+  "accessLogColumnReason": "Reason",
+  "accessLogColumnRemoved": "Removed on",
+  "accessLogFiltersSubtitle": "Narrow the log by actor, kind, object or time.",
+  "accessLogFilterKind": "Kind of access",
+  "accessKindProfileView": "Full profile view",
+  "accessKindCaseView": "Case view",
+  "accessKindEventView": "Event view",
+  "accessKindBlocksView": "Blocks view",
+  "accessKindInvitationFileView": "Invitation file view",
+  "accessKindPhoneSearch": "Phone search",
+  "accessKindDataExport": "Data export",
+  "accessKindDeletion": "Deletion",
+  "accessKindCsvExport": "CSV export",
+  "accessKindAccessLogView": "Access log view",
+  "accessKindUnknown": "Other access",
+  "complianceHomeEmptyTitle": "Nothing to open yet",
+  "complianceHomeEmptyDescription": "The screens of this section that your role may use will appear here.",
+  "actionLogSessionEmergency": "Emergency"
+}

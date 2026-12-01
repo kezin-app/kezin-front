@@ -6,6 +6,7 @@ import 'package:admin_app/src/common/presentation/screens/main_navigation_screen
 import 'package:admin_app/src/common/presentation/screens/root_navigation_screen.dart';
 import 'package:admin_app/src/common/presentation/screens/splash_screen.dart';
 import 'package:admin_auth/admin_auth.dart';
+import 'package:admin_compliance/admin_compliance.dart';
 import 'package:admin_events/admin_events.dart';
 import 'package:admin_moderation/admin_moderation.dart';
 import 'package:admin_users/admin_users.dart';
@@ -23,6 +24,7 @@ class AdminAppRouter extends RootStackRouter {
   /// route here and its routes to [routes].
   static final List<PageRouteInfo> sectionTabs = [
     PageRouteInfo(adminModerationShellRoute.name),
+    PageRouteInfo(adminComplianceShellRoute.name),
     PageRouteInfo(adminAnalyticsShellRoute.name),
     PageRouteInfo(adminUsersShellRoute.name),
     PageRouteInfo(adminEventsShellRoute.name),
@@ -131,6 +133,7 @@ class AdminAppRouter extends RootStackRouter {
             // the path segment of its AdminSection, before this catch-all
             // that shows "coming soon" for the sections not built yet.
             ...adminModerationRoutes,
+            ...adminComplianceRoutes,
             ...adminAnalyticsRoutes,
             ...adminUsersRoutes,
             ...adminEventsRoutes,
