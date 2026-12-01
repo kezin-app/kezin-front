@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:auto_route/auto_route.dart' show DeepLink;
 import 'package:client_app/app/theme/app_theme_scope.dart';
 import 'package:client_app/src/common/client_app_localization_x.dart';
 import 'package:client_app/src/common/config/localization/app_localization_config.dart';
@@ -7,6 +8,8 @@ import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
 import 'package:client_app/src/common/presentation/navigation/account_state_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/build_client_route_registry.dart';
+import 'package:client_app/src/common/presentation/navigation/build_link_router.dart';
+import 'package:client_app/src/common/presentation/navigation/incoming_links.dart';
 import 'package:client_app/src/common/presentation/navigation/onboarding_launcher.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_intent_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_intent_wiring.dart';
@@ -83,6 +86,15 @@ class _AppState extends State<App> {
     },
     onSaveError: (error, stackTrace) =>
         sl<Talker>().error('Pending intent save failed', error, stackTrace),
+  );
+
+  /// Kezin links opened by the platform (Story 103.8); held until the user
+  /// is settled.
+  late final IncomingLinks _incomingLinks = IncomingLinks(
+    router: buildLinkRouter(),
+    open: _routeRegistry.open,
+    onError: (error, stackTrace) =>
+        sl<Talker>().error('Link not opened', error, stackTrace),
   );
   late final PhoneVerificationGate _phoneVerificationGate =
       ClientPhoneVerificationGate(
@@ -206,6 +218,10 @@ class _AppState extends State<App> {
     super.initState();
     _sessionEnd.bind(_apiClientFactory);
     _accountState.bind(_apiClientFactory);
+    // A link of a cold start opens once the user is known (Story 103.8).
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => unawaited(_markLinksReady()),
+    );
     // The optional guest onboarding at the first launch (Story 103.1).
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => unawaited(
@@ -218,6 +234,15 @@ class _AppState extends State<App> {
         ).run(),
       ),
     );
+  }
+
+  Future<void> _markLinksReady() async {
+    try {
+      await settledUser(_userBloc);
+    } on Object catch (error, stackTrace) {
+      sl<Talker>().error('User not settled for links', error, stackTrace);
+    }
+    _incomingLinks.markReady();
   }
 
   @override
@@ -292,6 +317,12 @@ class _AppState extends State<App> {
                       ),
                       debugShowCheckedModeBanner: false,
                       routerConfig: _appRouter.config(
+                        deepLinkTransformer: (uri) async =>
+                            _incomingLinks.observe(uri),
+                        // A link the router cannot match (every Kezin link:
+                        // `IncomingLinks` opens it) starts the app normally.
+                        deepLinkBuilder: (link) =>
+                            link.isValid ? link : DeepLink.defaultPath,
                         navigatorObservers: () => [
                           TalkerRouteObserver(context.di<Talker>()),
                         ],
