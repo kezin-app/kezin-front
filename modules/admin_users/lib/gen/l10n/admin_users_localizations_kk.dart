@@ -15,182 +15,141 @@ class AdminUsersLocalizationsKk extends AdminUsersLocalizations {
   String get usersTitle => 'Пайдаланушылар';
 
   @override
-  String get usersColumnEmail => 'Электрондық пошта';
+  String get usersRefresh => 'Жаңарту';
 
   @override
-  String get usersColumnRole => 'Рөл';
-
-  @override
-  String get usersColumnStatus => 'Күй';
-
-  @override
-  String get usersColumnVerified => 'Расталған';
-
-  @override
-  String get usersColumnProfileCompleted => 'Профиль толтырылған';
-
-  @override
-  String get usersColumnCreatedAt => 'Құрылған күні';
-
-  @override
-  String get usersEmpty => 'Пайдаланушылар табылмады';
-
-  @override
-  String get usersLoadFailed => 'Пайдаланушыларды жүктеу мүмкін болмады';
-
-  @override
-  String get usersRefresh => 'Пайдаланушыларды жаңарту';
-
-  @override
-  String get usersSearchHint => 'Пайдаланушыларды іздеу';
+  String get usersSearchHint =>
+      'Телефон, атау, пайдаланушы ID немесе іс-шара ID';
 
   @override
   String get usersSearch => 'Іздеу';
 
   @override
-  String get usersFiltersLabel => 'Сүзгілер';
+  String get usersSearchHelp =>
+      'Телефон бойынша іздеу қолжетімділік журналында жасырылған нөмірмен жазылады.';
 
   @override
-  String get usersFiltersClearAll => 'Барлығын тазарту';
+  String get usersSearchByLabel => 'Іздеу тәсілі';
 
   @override
-  String get usersStatusFilterLabel => 'Күй';
+  String get usersSearchByAuto => 'Автоматты';
 
   @override
-  String get usersStatusFilterAll => 'Барлық күйлер';
+  String get usersSearchByPhone => 'Телефон';
 
   @override
-  String get usersRoleFilterLabel => 'Рөл';
+  String get usersSearchByDisplayName => 'Атауы';
 
   @override
-  String get usersRoleFilterAll => 'Барлық рөлдер';
+  String get usersSearchByUserId => 'Пайдаланушы ID';
 
   @override
-  String get usersVerifiedFilterLabel => 'Расталған';
+  String get usersSearchByEventId => 'Іс-шара ID';
 
   @override
-  String get usersVerifiedFilterAll => 'Барлық растау';
+  String get usersFilters => 'Сүзгілер';
 
   @override
-  String get usersProfileCompletedFilterLabel => 'Профиль';
-
-  @override
-  String get usersProfileCompletedFilterAll => 'Барлық профильдер';
-
-  @override
-  String get usersCreatedAtFilterAll => 'Барлық күндер';
-
-  @override
-  String usersActiveFilter(String label, String value) {
-    return '$label: $value';
+  String usersFiltersWithCount(int count) {
+    return 'Сүзгілер ($count)';
   }
 
   @override
-  String usersSearchResults(String search) {
-    return '\"$search\" бойынша нәтижелер';
-  }
+  String get usersFiltersSubtitle => 'Пайдаланушылар тізімін тарылту';
 
   @override
-  String get usersRetry => 'Қайталау';
-
-  @override
-  String get usersBack => 'Артқа';
-
-  @override
-  String get userTitle => 'Пайдаланушы';
-
-  @override
-  String get userLoadFailed => 'Пайдаланушыны жүктеу мүмкін болмады';
-
-  @override
-  String get userCardTitle => 'Пайдаланушы деректері';
-
-  @override
-  String get userProfileCardTitle => 'Профиль деректері';
-
-  @override
-  String get userId => 'Пайдаланушы ID';
-
-  @override
-  String get userProfileFullName => 'Толық аты';
-
-  @override
-  String get userProfilePhone => 'Телефон';
-
-  @override
-  String get userProfileAvatar => 'Аватар';
-
-  @override
-  String get userProfileCreatedAt => 'Профиль құрылған күні';
-
-  @override
-  String get userProfileUpdatedAt => 'Профиль жаңартылған күні';
-
-  @override
-  String get userProfileCompletedAt => 'Профиль толтырылған күні';
-
-  @override
-  String get userActionApproveDeletionRequest => 'Жою сұрауын мақұлдау';
-
-  @override
-  String get userActionBlock => 'Пайдаланушыны бұғаттау';
-
-  @override
-  String get userActionUnblock => 'Пайдаланушыны бұғаттан шығару';
-
-  @override
-  String usersPagination(int page, int totalPages) {
-    return '$totalPages беттің $page-беті';
-  }
-
-  @override
-  String get usersYes => 'Иә';
-
-  @override
-  String get usersNo => 'Жоқ';
-
-  @override
-  String get usersRoleSuperAdmin => 'Супер әкімші';
-
-  @override
-  String get usersRoleAdmin => 'Әкімші';
-
-  @override
-  String get usersRoleUser => 'Пайдаланушы';
-
-  @override
-  String get usersStatusActive => 'Белсенді';
-
-  @override
-  String get usersStatusBlocked => 'Бұғатталған';
-
-  @override
-  String get usersStatusDeletionRequested => 'Жою сұралды';
-
-  @override
-  String get usersStatusDeleted => 'Жойылған';
-
-  @override
-  String get userValueCopied => 'Көшірілді';
+  String get usersFiltersReset => 'Тазарту';
 
   @override
   String get usersFiltersApply => 'Қолдану';
 
   @override
-  String get usersFiltersCancel => 'Болдырмау';
+  String get usersFilterStatus => 'Пайдаланушы мәртебесі';
 
   @override
-  String usersCreatedAtFrom(String date) {
-    return '$date бастап';
+  String get usersFilterStatusAll => 'Барлық мәртебе';
+
+  @override
+  String get usersFilterStatusActive => 'Белсенді';
+
+  @override
+  String get usersFilterStatusBlocked => 'Бұғатталған';
+
+  @override
+  String get usersColumnName => 'Атауы';
+
+  @override
+  String get usersColumnPhone => 'Телефон';
+
+  @override
+  String get usersColumnStatus => 'Мәртебе';
+
+  @override
+  String get usersColumnRegistered => 'Тіркелген уақыты';
+
+  @override
+  String get usersErasedName => 'Жойылған аккаунт';
+
+  @override
+  String get usersNoPhone => 'Телефон жоқ';
+
+  @override
+  String usersPhoneMasked(String last4) {
+    return '•••• $last4';
   }
 
   @override
-  String usersCreatedAtUntil(String date) {
-    return '$date дейін';
-  }
+  String get usersStatusActive => 'Белсенді';
 
   @override
-  String usersCreatedAtRange(String from, String to) {
-    return '$from – $to';
+  String get usersStatusSuspended => 'Тоқтатылған';
+
+  @override
+  String get usersStatusBanned => 'Бұғатталған';
+
+  @override
+  String get usersStatusDeletionRequested => 'Жою сұралған';
+
+  @override
+  String get usersStatusDeleted => 'Жойылған';
+
+  @override
+  String get usersEmptyTitle => 'Пайдаланушы табылмады';
+
+  @override
+  String get usersEmptyDescription => 'Әзірге аккаунттар жоқ.';
+
+  @override
+  String get usersEmptyFilteredDescription =>
+      'Бұл іздеу немесе сүзгі бойынша ештеңе табылмады. Мәтін мен іздеу түрін қараңыз.';
+
+  @override
+  String get usersErrorTitle => 'Пайдаланушыларды жүктеу мүмкін болмады';
+
+  @override
+  String get usersErrorDescription => 'Біраздан кейін қайталап көріңіз.';
+
+  @override
+  String get usersOfflineTitle => 'Байланыс жоқ';
+
+  @override
+  String get usersOfflineDescription => 'Байланысты тексеріп, қайта көріңіз.';
+
+  @override
+  String get usersSearchRefusedTitle => 'Бұл іздеуді орындау мүмкін емес';
+
+  @override
+  String get usersErrorSearchInvalid =>
+      'Мәтін іздеу түріне сәйкес келмейді: телефон ел кодымен жазылады (+7…), ID — UUID, мәтін ұзындығы 100 таңбаға дейін.';
+
+  @override
+  String get usersRetry => 'Қайталау';
+
+  @override
+  String get usersOpenUnavailable => 'Профиль әзірге қолжетімсіз.';
+
+  @override
+  String usersPagination(int page, int total) {
+    return '$page / $total бет';
   }
 }

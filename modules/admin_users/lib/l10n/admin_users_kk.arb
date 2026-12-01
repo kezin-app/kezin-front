@@ -1,77 +1,71 @@
 {
   "@@locale": "kk",
   "usersTitle": "Пайдаланушылар",
-  "usersColumnEmail": "Электрондық пошта",
-  "usersColumnRole": "Рөл",
-  "usersColumnStatus": "Күй",
-  "usersColumnVerified": "Расталған",
-  "usersColumnProfileCompleted": "Профиль толтырылған",
-  "usersColumnCreatedAt": "Құрылған күні",
-  "usersEmpty": "Пайдаланушылар табылмады",
-  "usersLoadFailed": "Пайдаланушыларды жүктеу мүмкін болмады",
-  "usersRefresh": "Пайдаланушыларды жаңарту",
-  "usersSearchHint": "Пайдаланушыларды іздеу",
+  "usersRefresh": "Жаңарту",
+  "usersSearchHint": "Телефон, атау, пайдаланушы ID немесе іс-шара ID",
   "usersSearch": "Іздеу",
-  "usersFiltersLabel": "Сүзгілер",
-  "usersFiltersClearAll": "Барлығын тазарту",
-  "usersStatusFilterLabel": "Күй",
-  "usersStatusFilterAll": "Барлық күйлер",
-  "usersRoleFilterLabel": "Рөл",
-  "usersRoleFilterAll": "Барлық рөлдер",
-  "usersVerifiedFilterLabel": "Расталған",
-  "usersVerifiedFilterAll": "Барлық растау",
-  "usersProfileCompletedFilterLabel": "Профиль",
-  "usersProfileCompletedFilterAll": "Барлық профильдер",
-  "usersCreatedAtFilterAll": "Барлық күндер",
-  "usersActiveFilter": "{label}: {value}",
-  "usersSearchResults": "\"{search}\" бойынша нәтижелер",
-  "@usersSearchResults": {
+  "usersSearchHelp": "Телефон бойынша іздеу қолжетімділік журналында жасырылған нөмірмен жазылады.",
+  "usersSearchByLabel": "Іздеу тәсілі",
+  "usersSearchByAuto": "Автоматты",
+  "usersSearchByPhone": "Телефон",
+  "usersSearchByDisplayName": "Атауы",
+  "usersSearchByUserId": "Пайдаланушы ID",
+  "usersSearchByEventId": "Іс-шара ID",
+  "usersFilters": "Сүзгілер",
+  "usersFiltersWithCount": "Сүзгілер ({count})",
+  "@usersFiltersWithCount": {
     "placeholders": {
-      "search": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "usersFiltersSubtitle": "Пайдаланушылар тізімін тарылту",
+  "usersFiltersReset": "Тазарту",
+  "usersFiltersApply": "Қолдану",
+  "usersFilterStatus": "Пайдаланушы мәртебесі",
+  "usersFilterStatusAll": "Барлық мәртебе",
+  "usersFilterStatusActive": "Белсенді",
+  "usersFilterStatusBlocked": "Бұғатталған",
+  "usersColumnName": "Атауы",
+  "usersColumnPhone": "Телефон",
+  "usersColumnStatus": "Мәртебе",
+  "usersColumnRegistered": "Тіркелген уақыты",
+  "usersErasedName": "Жойылған аккаунт",
+  "usersNoPhone": "Телефон жоқ",
+  "usersPhoneMasked": "•••• {last4}",
+  "@usersPhoneMasked": {
+    "placeholders": {
+      "last4": {
         "type": "String"
       }
     }
   },
+  "usersStatusActive": "Белсенді",
+  "usersStatusSuspended": "Тоқтатылған",
+  "usersStatusBanned": "Бұғатталған",
+  "usersStatusDeletionRequested": "Жою сұралған",
+  "usersStatusDeleted": "Жойылған",
+  "usersEmptyTitle": "Пайдаланушы табылмады",
+  "usersEmptyDescription": "Әзірге аккаунттар жоқ.",
+  "usersEmptyFilteredDescription": "Бұл іздеу немесе сүзгі бойынша ештеңе табылмады. Мәтін мен іздеу түрін қараңыз.",
+  "usersErrorTitle": "Пайдаланушыларды жүктеу мүмкін болмады",
+  "usersErrorDescription": "Біраздан кейін қайталап көріңіз.",
+  "usersOfflineTitle": "Байланыс жоқ",
+  "usersOfflineDescription": "Байланысты тексеріп, қайта көріңіз.",
+  "usersSearchRefusedTitle": "Бұл іздеуді орындау мүмкін емес",
+  "usersErrorSearchInvalid": "Мәтін іздеу түріне сәйкес келмейді: телефон ел кодымен жазылады (+7…), ID — UUID, мәтін ұзындығы 100 таңбаға дейін.",
   "usersRetry": "Қайталау",
-  "usersBack": "Артқа",
-  "userTitle": "Пайдаланушы",
-  "userLoadFailed": "Пайдаланушыны жүктеу мүмкін болмады",
-  "userCardTitle": "Пайдаланушы деректері",
-  "userProfileCardTitle": "Профиль деректері",
-  "userId": "Пайдаланушы ID",
-  "userProfileFullName": "Толық аты",
-  "userProfilePhone": "Телефон",
-  "userProfileAvatar": "Аватар",
-  "userProfileCreatedAt": "Профиль құрылған күні",
-  "userProfileUpdatedAt": "Профиль жаңартылған күні",
-  "userProfileCompletedAt": "Профиль толтырылған күні",
-  "userActionApproveDeletionRequest": "Жою сұрауын мақұлдау",
-  "userActionBlock": "Пайдаланушыны бұғаттау",
-  "userActionUnblock": "Пайдаланушыны бұғаттан шығару",
-  "usersPagination": "{totalPages} беттің {page}-беті",
+  "usersOpenUnavailable": "Профиль әзірге қолжетімсіз.",
+  "usersPagination": "{page} / {total} бет",
   "@usersPagination": {
     "placeholders": {
       "page": {
         "type": "int"
       },
-      "totalPages": {
+      "total": {
         "type": "int"
       }
     }
-  },
-  "usersYes": "Иә",
-  "usersNo": "Жоқ",
-  "usersRoleSuperAdmin": "Супер әкімші",
-  "usersRoleAdmin": "Әкімші",
-  "usersRoleUser": "Пайдаланушы",
-  "usersStatusActive": "Белсенді",
-  "usersStatusBlocked": "Бұғатталған",
-  "usersStatusDeletionRequested": "Жою сұралды",
-  "usersStatusDeleted": "Жойылған",
-  "userValueCopied": "Көшірілді",
-  "usersFiltersApply": "Қолдану",
-  "usersFiltersCancel": "Болдырмау",
-  "usersCreatedAtFrom": "{date} бастап",
-  "usersCreatedAtUntil": "{date} дейін",
-  "usersCreatedAtRange": "{from} – {to}"
+  }
 }

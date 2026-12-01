@@ -1,5 +1,5 @@
 name: admin_users
-description: Admin user management module.
+description: Web Admin users module with the user search, profile and data requests.
 publish_to: none
 version: 0.1.0
 resolution: workspace
@@ -12,16 +12,18 @@ dependencies:
   flutter:
     sdk: flutter
 
+  admin_api:
+    path: ../admin_api
   auto_route: ^11.1.0
   bloc_concurrency: ^0.3.0
   core: ^0.1.0
   dartz: ^0.10.1
   design_system: ^0.1.0
+  dio: ^5.9.0
   shared:
     path: ../shared
   equatable: ^3.0.0
   flutter_bloc: ^9.1.1
-  freezed_annotation: ^3.1.0
   get_it: ^9.2.0
   injectable: ^3.0.0
   intl: ^0.20.2
@@ -37,7 +39,6 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
-  freezed: ^4.0.1
   injectable_generator: ^3.0.2
   mocktail: ^1.0.5
 

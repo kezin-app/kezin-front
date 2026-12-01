@@ -1,77 +1,71 @@
 {
   "@@locale": "ru",
   "usersTitle": "Пользователи",
-  "usersColumnEmail": "Электронная почта",
-  "usersColumnRole": "Роль",
-  "usersColumnStatus": "Статус",
-  "usersColumnVerified": "Подтвержден",
-  "usersColumnProfileCompleted": "Профиль заполнен",
-  "usersColumnCreatedAt": "Дата создания",
-  "usersEmpty": "Пользователи не найдены",
-  "usersLoadFailed": "Не удалось загрузить пользователей",
-  "usersRefresh": "Обновить пользователей",
-  "usersSearchHint": "Поиск пользователей",
+  "usersRefresh": "Обновить",
+  "usersSearchHint": "Телефон, имя, ID пользователя или ID события",
   "usersSearch": "Найти",
-  "usersFiltersLabel": "Фильтры",
-  "usersFiltersClearAll": "Сбросить все",
-  "usersStatusFilterLabel": "Статус",
-  "usersStatusFilterAll": "Все статусы",
-  "usersRoleFilterLabel": "Роль",
-  "usersRoleFilterAll": "Все роли",
-  "usersVerifiedFilterLabel": "Подтвержден",
-  "usersVerifiedFilterAll": "Все подтверждения",
-  "usersProfileCompletedFilterLabel": "Профиль",
-  "usersProfileCompletedFilterAll": "Все профили",
-  "usersCreatedAtFilterAll": "Все даты",
-  "usersActiveFilter": "{label}: {value}",
-  "usersSearchResults": "Результаты для \"{search}\"",
-  "@usersSearchResults": {
+  "usersSearchHelp": "Поиск по телефону записывается в журнал доступа с замаскированным номером.",
+  "usersSearchByLabel": "Искать по",
+  "usersSearchByAuto": "Автоматически",
+  "usersSearchByPhone": "Телефон",
+  "usersSearchByDisplayName": "Имя",
+  "usersSearchByUserId": "ID пользователя",
+  "usersSearchByEventId": "ID события",
+  "usersFilters": "Фильтры",
+  "usersFiltersWithCount": "Фильтры ({count})",
+  "@usersFiltersWithCount": {
     "placeholders": {
-      "search": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "usersFiltersSubtitle": "Сузить список пользователей",
+  "usersFiltersReset": "Сбросить",
+  "usersFiltersApply": "Применить",
+  "usersFilterStatus": "Статус пользователя",
+  "usersFilterStatusAll": "Все статусы",
+  "usersFilterStatusActive": "Активные",
+  "usersFilterStatusBlocked": "Заблокированные",
+  "usersColumnName": "Имя",
+  "usersColumnPhone": "Телефон",
+  "usersColumnStatus": "Статус",
+  "usersColumnRegistered": "Регистрация",
+  "usersErasedName": "Удалённый аккаунт",
+  "usersNoPhone": "Нет телефона",
+  "usersPhoneMasked": "•••• {last4}",
+  "@usersPhoneMasked": {
+    "placeholders": {
+      "last4": {
         "type": "String"
       }
     }
   },
+  "usersStatusActive": "Активен",
+  "usersStatusSuspended": "Приостановлен",
+  "usersStatusBanned": "Заблокирован",
+  "usersStatusDeletionRequested": "Запрошено удаление",
+  "usersStatusDeleted": "Удалён",
+  "usersEmptyTitle": "Пользователи не найдены",
+  "usersEmptyDescription": "Аккаунтов пока нет.",
+  "usersEmptyFilteredDescription": "Ничего не подходит под этот поиск или фильтр. Проверьте текст и тип поиска.",
+  "usersErrorTitle": "Не удалось загрузить пользователей",
+  "usersErrorDescription": "Попробуйте ещё раз чуть позже.",
+  "usersOfflineTitle": "Нет соединения",
+  "usersOfflineDescription": "Проверьте соединение и попробуйте снова.",
+  "usersSearchRefusedTitle": "Этот поиск выполнить нельзя",
+  "usersErrorSearchInvalid": "Текст не подходит к типу поиска: телефон пишется с кодом страны (+7…), ID — это UUID, длина текста — до 100 символов.",
   "usersRetry": "Повторить",
-  "usersBack": "Назад",
-  "userTitle": "Пользователь",
-  "userLoadFailed": "Не удалось загрузить пользователя",
-  "userCardTitle": "Данные пользователя",
-  "userProfileCardTitle": "Данные профиля",
-  "userId": "ID пользователя",
-  "userProfileFullName": "Полное имя",
-  "userProfilePhone": "Телефон",
-  "userProfileAvatar": "Аватар",
-  "userProfileCreatedAt": "Профиль создан",
-  "userProfileUpdatedAt": "Профиль обновлен",
-  "userProfileCompletedAt": "Профиль заполнен",
-  "userActionApproveDeletionRequest": "Одобрить запрос на удаление",
-  "userActionBlock": "Заблокировать пользователя",
-  "userActionUnblock": "Разблокировать пользователя",
-  "usersPagination": "Страница {page} из {totalPages}",
+  "usersOpenUnavailable": "Профиль пока недоступен.",
+  "usersPagination": "Страница {page} из {total}",
   "@usersPagination": {
     "placeholders": {
       "page": {
         "type": "int"
       },
-      "totalPages": {
+      "total": {
         "type": "int"
       }
     }
-  },
-  "usersYes": "Да",
-  "usersNo": "Нет",
-  "usersRoleSuperAdmin": "Суперадминистратор",
-  "usersRoleAdmin": "Администратор",
-  "usersRoleUser": "Пользователь",
-  "usersStatusActive": "Активен",
-  "usersStatusBlocked": "Заблокирован",
-  "usersStatusDeletionRequested": "Запрошено удаление",
-  "usersStatusDeleted": "Удален",
-  "userValueCopied": "Скопировано",
-  "usersFiltersApply": "Применить",
-  "usersFiltersCancel": "Отмена",
-  "usersCreatedAtFrom": "с {date}",
-  "usersCreatedAtUntil": "по {date}",
-  "usersCreatedAtRange": "{from} – {to}"
+  }
 }
