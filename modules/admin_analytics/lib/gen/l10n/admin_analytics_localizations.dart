@@ -116,6 +116,12 @@ abstract class AdminAnalyticsLocalizations {
   /// **'Metrics'**
   String get analyticsTabMetrics;
 
+  /// No description provided for @analyticsTabUserCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Users from Kazakhstan'**
+  String get analyticsTabUserCounts;
+
   /// No description provided for @analyticsRefresh.
   ///
   /// In en, this message translates to:
@@ -211,6 +217,18 @@ abstract class AdminAnalyticsLocalizations {
   /// In en, this message translates to:
   /// **'Page {page} of {total}'**
   String analyticsPagination(int page, int total);
+
+  /// No description provided for @analyticsColumnDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get analyticsColumnDay;
+
+  /// No description provided for @analyticsEmptyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another period or other filters.'**
+  String get analyticsEmptyDescription;
 
   /// No description provided for @analyticsErrorTitle.
   ///
@@ -475,6 +493,114 @@ abstract class AdminAnalyticsLocalizations {
   /// In en, this message translates to:
   /// **'Fill Rate'**
   String get metricsColumnFillRate;
+
+  /// No description provided for @userCountsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Users from Kazakhstan'**
+  String get userCountsTitle;
+
+  /// No description provided for @userCountsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Unique signed-in users active each day whose phone number starts with +7 7 or whose app region is Kazakhstan, counted once a day at 00:15 Almaty time.'**
+  String get userCountsDescription;
+
+  /// No description provided for @userCountsWarningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Close to the legal-representative duty'**
+  String get userCountsWarningTitle;
+
+  /// No description provided for @userCountsWarningMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The average of daily users is above {threshold}. Prepare for the legal-representative duty.'**
+  String userCountsWarningMessage(String threshold);
+
+  /// No description provided for @userCountsSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get userCountsSummaryTitle;
+
+  /// No description provided for @userCountsAverageDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Average daily users, {month}'**
+  String userCountsAverageDaily(String month);
+
+  /// No description provided for @userCountsAverageMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Average monthly users, last {months} months'**
+  String userCountsAverageMonthly(int months);
+
+  /// No description provided for @userCountsLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest daily count, {day}'**
+  String userCountsLatest(String day);
+
+  /// No description provided for @userCountsLatestNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest daily count'**
+  String get userCountsLatestNone;
+
+  /// No description provided for @userCountsGuests.
+  ///
+  /// In en, this message translates to:
+  /// **'Guests per day, last month'**
+  String get userCountsGuests;
+
+  /// No description provided for @userCountsGuestsValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} (estimate by device)'**
+  String userCountsGuestsValue(String value);
+
+  /// No description provided for @userCountsMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Method version'**
+  String get userCountsMethod;
+
+  /// No description provided for @userCountsDailyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily counts'**
+  String get userCountsDailyTitle;
+
+  /// No description provided for @userCountsDailyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'One count per day from the 00:15 job. The CSV holds dates and counts only.'**
+  String get userCountsDailyDescription;
+
+  /// No description provided for @userCountsTableLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily counts of users from Kazakhstan'**
+  String get userCountsTableLabel;
+
+  /// No description provided for @userCountsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No counts in this period'**
+  String get userCountsEmptyTitle;
+
+  /// No description provided for @userCountsColumnCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Users'**
+  String get userCountsColumnCount;
+
+  /// No description provided for @userCountsExportSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Export the daily counts of users from Kazakhstan as CSV'**
+  String get userCountsExportSemantics;
 }
 
 class _AdminAnalyticsLocalizationsDelegate

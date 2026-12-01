@@ -18,6 +18,9 @@ class AdminAnalyticsLocalizationsRu extends AdminAnalyticsLocalizations {
   String get analyticsTabMetrics => 'Метрики';
 
   @override
+  String get analyticsTabUserCounts => 'Пользователи из Казахстана';
+
+  @override
   String get analyticsRefresh => 'Обновить';
 
   @override
@@ -68,6 +71,13 @@ class AdminAnalyticsLocalizationsRu extends AdminAnalyticsLocalizations {
   String analyticsPagination(int page, int total) {
     return 'Страница $page из $total';
   }
+
+  @override
+  String get analyticsColumnDay => 'День';
+
+  @override
+  String get analyticsEmptyDescription =>
+      'Выберите другой период или другие фильтры.';
 
   @override
   String get analyticsErrorTitle => 'Не удалось загрузить показатели';
@@ -213,4 +223,73 @@ class AdminAnalyticsLocalizationsRu extends AdminAnalyticsLocalizations {
 
   @override
   String get metricsColumnFillRate => 'Fill Rate';
+
+  @override
+  String get userCountsTitle => 'Пользователи из Казахстана';
+
+  @override
+  String get userCountsDescription =>
+      'Уникальные авторизованные пользователи, активные в течение дня, чей номер телефона начинается с +7 7 или регион приложения — Казахстан; подсчёт раз в сутки в 00:15 по Алматы.';
+
+  @override
+  String get userCountsWarningTitle =>
+      'Близко к обязанности иметь законного представителя';
+
+  @override
+  String userCountsWarningMessage(String threshold) {
+    return 'Среднее число пользователей в день выше $threshold. Подготовьтесь к обязанности иметь законного представителя.';
+  }
+
+  @override
+  String get userCountsSummaryTitle => 'Сводка';
+
+  @override
+  String userCountsAverageDaily(String month) {
+    return 'Среднее число пользователей в день, $month';
+  }
+
+  @override
+  String userCountsAverageMonthly(int months) {
+    return 'Среднее число пользователей в месяц, последние месяцев: $months';
+  }
+
+  @override
+  String userCountsLatest(String day) {
+    return 'Последний дневной показатель, $day';
+  }
+
+  @override
+  String get userCountsLatestNone => 'Последний дневной показатель';
+
+  @override
+  String get userCountsGuests => 'Гости в день за прошлый месяц';
+
+  @override
+  String userCountsGuestsValue(String value) {
+    return '$value (оценка по устройствам)';
+  }
+
+  @override
+  String get userCountsMethod => 'Версия метода';
+
+  @override
+  String get userCountsDailyTitle => 'Показатели по дням';
+
+  @override
+  String get userCountsDailyDescription =>
+      'Один показатель в день из задачи в 00:15. В CSV только даты и числа.';
+
+  @override
+  String get userCountsTableLabel =>
+      'Показатели пользователей из Казахстана по дням';
+
+  @override
+  String get userCountsEmptyTitle => 'В этом периоде нет показателей';
+
+  @override
+  String get userCountsColumnCount => 'Пользователи';
+
+  @override
+  String get userCountsExportSemantics =>
+      'Выгрузить показатели пользователей из Казахстана по дням в CSV';
 }

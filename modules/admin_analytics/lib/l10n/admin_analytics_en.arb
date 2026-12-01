@@ -2,6 +2,7 @@
   "@@locale": "en",
   "analyticsTabsLabel": "Sections of the metrics",
   "analyticsTabMetrics": "Metrics",
+  "analyticsTabUserCounts": "Users from Kazakhstan",
   "analyticsRefresh": "Refresh",
   "analyticsRetry": "Try again",
   "analyticsPeriodLabel": "Period",
@@ -35,6 +36,8 @@
       }
     }
   },
+  "analyticsColumnDay": "Day",
+  "analyticsEmptyDescription": "Choose another period or other filters.",
   "analyticsErrorTitle": "The figures did not load",
   "analyticsErrorDescription": "Try again in a moment.",
   "analyticsErrorRange": "The period is not valid. Choose a start date that is not after the end date, with at most 400 days between them.",
@@ -85,5 +88,58 @@
   "metricsColumnAttendanceRate": "Attendance Rate",
   "metricsColumnAtStart": "Participants at start",
   "metricsColumnCapacity": "Capacity",
-  "metricsColumnFillRate": "Fill Rate"
+  "metricsColumnFillRate": "Fill Rate",
+  "userCountsTitle": "Users from Kazakhstan",
+  "userCountsDescription": "Unique signed-in users active each day whose phone number starts with +7 7 or whose app region is Kazakhstan, counted once a day at 00:15 Almaty time.",
+  "userCountsWarningTitle": "Close to the legal-representative duty",
+  "userCountsWarningMessage": "The average of daily users is above {threshold}. Prepare for the legal-representative duty.",
+  "@userCountsWarningMessage": {
+    "placeholders": {
+      "threshold": {
+        "type": "String"
+      }
+    }
+  },
+  "userCountsSummaryTitle": "Summary",
+  "userCountsAverageDaily": "Average daily users, {month}",
+  "@userCountsAverageDaily": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "userCountsAverageMonthly": "Average monthly users, last {months} months",
+  "@userCountsAverageMonthly": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "userCountsLatest": "Latest daily count, {day}",
+  "@userCountsLatest": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "userCountsLatestNone": "Latest daily count",
+  "userCountsGuests": "Guests per day, last month",
+  "userCountsGuestsValue": "{value} (estimate by device)",
+  "@userCountsGuestsValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "userCountsMethod": "Method version",
+  "userCountsDailyTitle": "Daily counts",
+  "userCountsDailyDescription": "One count per day from the 00:15 job. The CSV holds dates and counts only.",
+  "userCountsTableLabel": "Daily counts of users from Kazakhstan",
+  "userCountsEmptyTitle": "No counts in this period",
+  "userCountsColumnCount": "Users",
+  "userCountsExportSemantics": "Export the daily counts of users from Kazakhstan as CSV"
 }

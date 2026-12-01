@@ -25,3 +25,19 @@ class AdminMetricsRoute extends PageRouteInfo<void> {
     },
   );
 }
+
+/// generated route for
+/// [AdminUserCountsScreen]
+class AdminUserCountsRoute extends PageRouteInfo<void> {
+  const AdminUserCountsRoute({List<PageRouteInfo>? children})
+    : super(AdminUserCountsRoute.name, initialChildren: children);
+
+  static const String name = 'AdminUserCountsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return WrappedRoute(child: const AdminUserCountsScreen());
+    },
+  );
+}

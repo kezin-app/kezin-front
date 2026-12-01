@@ -18,6 +18,9 @@ class AdminAnalyticsLocalizationsKk extends AdminAnalyticsLocalizations {
   String get analyticsTabMetrics => 'Метрикалар';
 
   @override
+  String get analyticsTabUserCounts => 'Қазақстандағы пайдаланушылар';
+
+  @override
   String get analyticsRefresh => 'Жаңарту';
 
   @override
@@ -68,6 +71,13 @@ class AdminAnalyticsLocalizationsKk extends AdminAnalyticsLocalizations {
   String analyticsPagination(int page, int total) {
     return '$page-бет, барлығы $total';
   }
+
+  @override
+  String get analyticsColumnDay => 'Күн';
+
+  @override
+  String get analyticsEmptyDescription =>
+      'Басқа кезеңді немесе басқа сүзгілерді таңдаңыз.';
 
   @override
   String get analyticsErrorTitle => 'Көрсеткіштер жүктелмеді';
@@ -214,4 +224,72 @@ class AdminAnalyticsLocalizationsKk extends AdminAnalyticsLocalizations {
 
   @override
   String get metricsColumnFillRate => 'Fill Rate';
+
+  @override
+  String get userCountsTitle => 'Қазақстандағы пайдаланушылар';
+
+  @override
+  String get userCountsDescription =>
+      'Күн ішінде белсенді болған, телефон нөмірі +7 7 деп басталатын немесе қолданба аймағы Қазақстан болатын бірегей кірген пайдаланушылар; тәулігіне бір рет Алматы уақытымен 00:15-те есептеледі.';
+
+  @override
+  String get userCountsWarningTitle => 'Заңды өкіл міндетіне жақын';
+
+  @override
+  String userCountsWarningMessage(String threshold) {
+    return 'Күніне орташа пайдаланушы саны $threshold мәнінен жоғары. Заңды өкіл міндетіне дайындалыңыз.';
+  }
+
+  @override
+  String get userCountsSummaryTitle => 'Қорытынды';
+
+  @override
+  String userCountsAverageDaily(String month) {
+    return 'Күніне орташа пайдаланушы саны, $month';
+  }
+
+  @override
+  String userCountsAverageMonthly(int months) {
+    return 'Айына орташа пайдаланушы саны, соңғы айлар: $months';
+  }
+
+  @override
+  String userCountsLatest(String day) {
+    return 'Соңғы күндік көрсеткіш, $day';
+  }
+
+  @override
+  String get userCountsLatestNone => 'Соңғы күндік көрсеткіш';
+
+  @override
+  String get userCountsGuests => 'Өткен айдағы қонақтар (күніне)';
+
+  @override
+  String userCountsGuestsValue(String value) {
+    return '$value (құрылғы бойынша бағалау)';
+  }
+
+  @override
+  String get userCountsMethod => 'Әдіс нұсқасы';
+
+  @override
+  String get userCountsDailyTitle => 'Күн бойынша көрсеткіштер';
+
+  @override
+  String get userCountsDailyDescription =>
+      '00:15 тапсырмасынан күніне бір көрсеткіш. CSV файлында тек күндер мен сандар бар.';
+
+  @override
+  String get userCountsTableLabel =>
+      'Қазақстандағы пайдаланушылардың күн бойынша көрсеткіштері';
+
+  @override
+  String get userCountsEmptyTitle => 'Бұл кезеңде көрсеткіштер жоқ';
+
+  @override
+  String get userCountsColumnCount => 'Пайдаланушылар';
+
+  @override
+  String get userCountsExportSemantics =>
+      'Қазақстандағы пайдаланушылардың күн бойынша көрсеткіштерін CSV ретінде шығару';
 }

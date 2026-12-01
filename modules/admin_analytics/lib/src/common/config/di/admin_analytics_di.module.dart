@@ -38,6 +38,26 @@ import 'package:admin_analytics/src/features/metrics/presentation/blocs/metrics/
     as _i285;
 import 'package:admin_analytics/src/features/metrics/presentation/blocs/metrics_export/metrics_export_bloc.dart'
     as _i189;
+import 'package:admin_analytics/src/features/user_counts/data/datasources/fake_user_counts_remote_data_source.dart'
+    as _i752;
+import 'package:admin_analytics/src/features/user_counts/data/datasources/user_counts_remote_data_source.dart'
+    as _i586;
+import 'package:admin_analytics/src/features/user_counts/data/repositories/user_counts_repository_impl.dart'
+    as _i918;
+import 'package:admin_analytics/src/features/user_counts/domain/repositories/user_counts_repository.dart'
+    as _i663;
+import 'package:admin_analytics/src/features/user_counts/domain/usecases/export_kz_user_counts_use_case.dart'
+    as _i468;
+import 'package:admin_analytics/src/features/user_counts/domain/usecases/get_kz_user_count_summary_use_case.dart'
+    as _i414;
+import 'package:admin_analytics/src/features/user_counts/domain/usecases/list_kz_user_counts_use_case.dart'
+    as _i1026;
+import 'package:admin_analytics/src/features/user_counts/presentation/blocs/daily_counts/kz_daily_counts_bloc.dart'
+    as _i933;
+import 'package:admin_analytics/src/features/user_counts/presentation/blocs/summary/kz_user_count_summary_bloc.dart'
+    as _i1012;
+import 'package:admin_analytics/src/features/user_counts/presentation/blocs/user_counts_export/kz_user_counts_export_bloc.dart'
+    as _i945;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared/admin_navigation.dart' as _i191;
 
@@ -70,8 +90,18 @@ class AdminAnalyticsPackageModule extends _i526.MicroPackageModule {
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
+    gh.lazySingleton<_i586.UserCountsRemoteDataSource>(
+      () => _i752.FakeUserCountsRemoteDataSource(
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.lazySingleton<_i826.MetricsRepository>(
       () => _i452.MetricsRepositoryImpl(gh<_i1068.MetricsRemoteDataSource>()),
+    );
+    gh.lazySingleton<_i663.UserCountsRepository>(
+      () => _i918.UserCountsRepositoryImpl(
+        gh<_i586.UserCountsRemoteDataSource>(),
+      ),
     );
     gh.lazySingleton<_i144.ExportMetricsUseCase>(
       () => _i144.ExportMetricsUseCase(
@@ -92,14 +122,44 @@ class AdminAnalyticsPackageModule extends _i526.MicroPackageModule {
         gh<_i559.AnalyticsAccessGuard>(),
       ),
     );
+    gh.lazySingleton<_i468.ExportKzUserCountsUseCase>(
+      () => _i468.ExportKzUserCountsUseCase(
+        gh<_i663.UserCountsRepository>(),
+        gh<_i835.CsvFileSaver>(),
+        gh<_i559.AnalyticsAccessGuard>(),
+      ),
+    );
+    gh.lazySingleton<_i414.GetKzUserCountSummaryUseCase>(
+      () => _i414.GetKzUserCountSummaryUseCase(
+        gh<_i663.UserCountsRepository>(),
+        gh<_i559.AnalyticsAccessGuard>(),
+      ),
+    );
+    gh.lazySingleton<_i1026.ListKzUserCountsUseCase>(
+      () => _i1026.ListKzUserCountsUseCase(
+        gh<_i663.UserCountsRepository>(),
+        gh<_i559.AnalyticsAccessGuard>(),
+      ),
+    );
+    gh.factory<_i1012.KzUserCountSummaryBloc>(
+      () => _i1012.KzUserCountSummaryBloc(
+        gh<_i414.GetKzUserCountSummaryUseCase>(),
+      ),
+    );
     gh.factory<_i285.MetricsBloc>(
       () => _i285.MetricsBloc(
         gh<_i68.GetMetricsUseCase>(),
         gh<_i225.ListEventMetricsUseCase>(),
       ),
     );
+    gh.factory<_i945.KzUserCountsExportBloc>(
+      () => _i945.KzUserCountsExportBloc(gh<_i468.ExportKzUserCountsUseCase>()),
+    );
     gh.factory<_i189.MetricsExportBloc>(
       () => _i189.MetricsExportBloc(gh<_i144.ExportMetricsUseCase>()),
+    );
+    gh.factory<_i933.KzDailyCountsBloc>(
+      () => _i933.KzDailyCountsBloc(gh<_i1026.ListKzUserCountsUseCase>()),
     );
   }
 }
