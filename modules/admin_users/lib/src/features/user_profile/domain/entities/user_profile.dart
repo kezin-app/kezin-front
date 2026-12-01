@@ -179,6 +179,7 @@ final class OpenedUserProfile extends Equatable {
   const OpenedUserProfile({
     required this.profile,
     required this.canApplyAction,
+    this.canOpenDataRequests = false,
   });
 
   final UserProfile profile;
@@ -187,6 +188,10 @@ final class OpenedUserProfile extends Equatable {
   /// support is read-only (BRQ-13 4.2).
   final bool canApplyAction;
 
+  /// Super admins, admins and support see the data-subject requests of the
+  /// user; moderators do not (BRQ-13 4.2).
+  final bool canOpenDataRequests;
+
   @override
-  List<Object?> get props => [profile, canApplyAction];
+  List<Object?> get props => [profile, canApplyAction, canOpenDataRequests];
 }

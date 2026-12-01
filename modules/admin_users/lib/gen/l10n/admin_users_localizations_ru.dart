@@ -531,4 +531,245 @@ class AdminUsersLocalizationsRu extends AdminUsersLocalizations {
   @override
   String get profileValueLiftAutomatedDecision =>
       'Автоматическое решение снято';
+
+  @override
+  String get dialogCancel => 'Отмена';
+
+  @override
+  String get reasonLabel => 'Причина';
+
+  @override
+  String reasonHelper(int max) {
+    return 'От 5 до $max символов. Записывается вместе с действием.';
+  }
+
+  @override
+  String reasonError(int max) {
+    return 'Укажите причину от 5 до $max символов.';
+  }
+
+  @override
+  String get failTitle => 'Запрос не выполнен';
+
+  @override
+  String get failForbidden => 'Недоступно для вашей роли.';
+
+  @override
+  String get failOffline => 'Нет соединения. Проверьте сеть и повторите.';
+
+  @override
+  String get failValidation => 'Проверьте введённые значения и повторите.';
+
+  @override
+  String get failUserNotFound => 'Пользователь не найден.';
+
+  @override
+  String get failGeneric => 'Что-то пошло не так. Повторите попытку.';
+
+  @override
+  String get failDsrPhoneMissing =>
+      'У аккаунта нет номера телефона, код отправить нельзя. Человек использует выгрузку или удаление в приложении.';
+
+  @override
+  String get failDsrAlreadyOpen =>
+      'Запрос для этого человека уже открыт. Сначала завершите его.';
+
+  @override
+  String get failOtpDeliveryFailed =>
+      'Не удалось отправить код. Повторите чуть позже.';
+
+  @override
+  String get failOtpCodeInvalid =>
+      'Код неверный. После пяти неверных кодов запрос отклоняется.';
+
+  @override
+  String get failDsrVerificationExpired =>
+      'Код истёк или запрос отклонён. Его нельзя выполнить; зарегистрируйте новый.';
+
+  @override
+  String get failDsrInvalidState =>
+      'Состояние запроса изменилось. Список обновлён.';
+
+  @override
+  String get failDsrNotFound => 'Запрос не найден.';
+
+  @override
+  String get failDsrNotVerified =>
+      'Запрос ещё не подтверждён. Сначала введите код.';
+
+  @override
+  String get failDeletionAlreadyRequested =>
+      'Удаление этого аккаунта уже выполняется.';
+
+  @override
+  String get profileDataRequests => 'Запросы на данные';
+
+  @override
+  String get dsrTitle => 'Запросы субъекта данных';
+
+  @override
+  String get dsrSubtitle =>
+      'Запросы на выгрузку и удаление, полученные вне приложения';
+
+  @override
+  String get dsrCreate => 'Новый запрос';
+
+  @override
+  String get dsrCreateSemantics => 'Зарегистрировать запрос субъекта данных';
+
+  @override
+  String get dsrColumnType => 'Тип';
+
+  @override
+  String get dsrColumnState => 'Подтверждение';
+
+  @override
+  String get dsrColumnReceived => 'Получен';
+
+  @override
+  String get dsrColumnDue => 'Срок';
+
+  @override
+  String get dsrColumnJob => 'Задача';
+
+  @override
+  String get dsrColumnActions => 'Действия';
+
+  @override
+  String get dsrNoDueDate => 'Не запущено';
+
+  @override
+  String get dsrEmptyTitle => 'Запросов нет';
+
+  @override
+  String get dsrEmptyDescription =>
+      'Для этого человека запросы не регистрировались.';
+
+  @override
+  String get dsrKeptNote =>
+      'Данные, связанные с открытой жалобой или юридическим удержанием, при удалении сохраняются с ограниченным доступом; см. список удалений.';
+
+  @override
+  String get dsrKindExport => 'Выгрузка данных';
+
+  @override
+  String get dsrKindDeletion => 'Удаление аккаунта';
+
+  @override
+  String get dsrKindLabel => 'Тип запроса';
+
+  @override
+  String get dsrChannelLabel => 'Как получен';
+
+  @override
+  String get dsrChannelEmail => 'Эл. почта';
+
+  @override
+  String get dsrChannelLetter => 'Письмо';
+
+  @override
+  String get dsrChannelPhoneCall => 'Звонок';
+
+  @override
+  String get dsrChannelOther => 'Другое';
+
+  @override
+  String get dsrNoteLabel => 'Заметка (необязательно)';
+
+  @override
+  String get dsrStatusAwaiting => 'Ждёт код';
+
+  @override
+  String get dsrStatusVerified => 'Подтверждён';
+
+  @override
+  String get dsrStatusExecuted => 'Выполнен';
+
+  @override
+  String get dsrStatusRejected => 'Отклонён';
+
+  @override
+  String get dsrJobAwaiting =>
+      'Код отправлен на номер аккаунта; он действует 30 минут.';
+
+  @override
+  String get dsrJobVerified => 'Готов к выполнению';
+
+  @override
+  String get dsrJobRejected => 'Отклонён: выполнить его нельзя.';
+
+  @override
+  String dsrJobExportStarted(String date) {
+    return 'Выгрузка запущена, срок $date. Файл JSON доставляется в приложении.';
+  }
+
+  @override
+  String dsrJobDeletionStarted(String date) {
+    return 'Вход заблокирован, удаление до $date. Данные по жалобе или удержанию сохраняются.';
+  }
+
+  @override
+  String get dsrCreateTitle => 'Зарегистрировать запрос субъекта данных';
+
+  @override
+  String get dsrCreateDescription =>
+      'Код отправляется на номер аккаунта. Человек сообщит его вам.';
+
+  @override
+  String get dsrCreateSubmit => 'Зарегистрировать и отправить код';
+
+  @override
+  String get dsrCodeSent => 'Код отправлен на номер аккаунта';
+
+  @override
+  String get dsrEnterCode => 'Ввести код';
+
+  @override
+  String get dsrVerifyTitle => 'Введите код';
+
+  @override
+  String get dsrVerifyDescription =>
+      'Попросите у человека шестизначный код. После пяти неверных кодов или 30 минут запрос отклоняется навсегда.';
+
+  @override
+  String get dsrVerifySubmit => 'Подтвердить';
+
+  @override
+  String get dsrCodeLabel => 'Код';
+
+  @override
+  String get dsrCodeHelper => 'Шесть цифр';
+
+  @override
+  String get dsrCodeSemantics =>
+      'Шестизначный код подтверждения, который назвал человек';
+
+  @override
+  String get dsrVerified => 'Запрос подтверждён';
+
+  @override
+  String get dsrExecuteExport => 'Выгрузить данные';
+
+  @override
+  String get dsrExecuteDeletion => 'Выполнить удаление';
+
+  @override
+  String get dsrExecuteExportTitle => 'Выгрузить данные?';
+
+  @override
+  String get dsrExecuteExportDescription =>
+      'Файл JSON готовится и доставляется человеку в приложении в течение 10 рабочих дней.';
+
+  @override
+  String get dsrExecuteDeletionTitle => 'Выполнить удаление?';
+
+  @override
+  String get dsrExecuteDeletionDescription =>
+      'Вход блокируется сразу, удаление завершается в течение 15 рабочих дней. Данные по открытой жалобе или юридическому удержанию сохраняются с ограниченным доступом. Это нельзя отменить.';
+
+  @override
+  String get dsrExportStarted => 'Выгрузка запущена';
+
+  @override
+  String get dsrDeletionStarted => 'Удаление запущено: вход заблокирован';
 }
