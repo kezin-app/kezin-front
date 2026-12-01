@@ -769,4 +769,396 @@ class AdminUsersLocalizationsKk extends AdminUsersLocalizations {
 
   @override
   String get dsrDeletionStarted => 'Жою басталды: кіру бұғатталды';
+
+  @override
+  String get failLegalHoldNotFound => 'Заңды ұстау табылмады.';
+
+  @override
+  String get failLegalHoldAlreadyReleased =>
+      'Бұл заңды ұстау әлдеқашан алынды.';
+
+  @override
+  String get profileHoldPlace => 'Заңды ұстауды орнату';
+
+  @override
+  String get profileHoldRelease => 'Алу';
+
+  @override
+  String profileHoldReleaseSemantics(String reason) {
+    return 'Заңды ұстауды алу: $reason';
+  }
+
+  @override
+  String get profileHoldPlaceTitle => 'Заңды ұстауды орнату';
+
+  @override
+  String get profileHoldPlaceDescription =>
+      'Шағым немесе орган сұрауы ашық кезде деректер жойылмайды. Жүріп жатқан жою ішінара ұсталған болып көрінеді.';
+
+  @override
+  String get profileHoldPlaceSubmit => 'Орнату';
+
+  @override
+  String get profileHoldPlaced => 'Заңды ұстау орнатылды';
+
+  @override
+  String get profileHoldReleaseTitle => 'Заңды ұстауды алу';
+
+  @override
+  String profileHoldReleaseDescription(String reason) {
+    return '«$reason» ұстауы аяқталады. Ішінара ұсталған жою келесі іске қосуда осы аймақты өшіруді жалғастырады.';
+  }
+
+  @override
+  String get profileHoldReleaseSubmit => 'Ұстауды алу';
+
+  @override
+  String get profileHoldReleasedSnack => 'Заңды ұстау алынды';
+
+  @override
+  String get usersLinkDeletions => 'Жоюлар';
+
+  @override
+  String get deletionTitle => 'Аккаунттарды жою';
+
+  @override
+  String get deletionSubtitle => 'Әр жою 15 жұмыс күні мерзіміне қатысты';
+
+  @override
+  String get deletionEmptyTitle => 'Жоюлар жоқ';
+
+  @override
+  String get deletionEmptyDescription => 'Жою тапсырмалары жоқ.';
+
+  @override
+  String get deletionColumnUser => 'Аккаунт';
+
+  @override
+  String get deletionColumnStarted => 'Кім бастады';
+
+  @override
+  String get deletionColumnStatus => 'Күйі';
+
+  @override
+  String get deletionColumnDue => 'Мерзімі';
+
+  @override
+  String get deletionColumnHeld => 'Ұсталған аймақтар';
+
+  @override
+  String deletionUserRef(String id) {
+    return '…$id';
+  }
+
+  @override
+  String get deletionDueSoon => 'Мерзімі жақын';
+
+  @override
+  String get deletionNothingHeld => 'Ештеңе ұсталмаған';
+
+  @override
+  String get deletionStatusRequested => 'Сұралды';
+
+  @override
+  String get deletionStatusSignInBlocked => 'Кіру бұғатталды';
+
+  @override
+  String get deletionStatusCompleted => 'Аяқталды';
+
+  @override
+  String get deletionStatusPartiallyHeld => 'Ішінара ұсталған';
+
+  @override
+  String get deletionSourceUser => 'Пайдаланушы';
+
+  @override
+  String get deletionSourceStaff => 'Қызметкер';
+
+  @override
+  String get deletionReasonUserRequest => 'Пайдаланушы сұрауы';
+
+  @override
+  String get deletionReasonConsentWithdrawn => 'Келісім қайтарылды';
+
+  @override
+  String get deletionReasonDataSubjectRequest =>
+      'Деректер субъектісінің сұрауы';
+
+  @override
+  String get deletionReasonUnderAge => 'Кәмелетке толмаған';
+
+  @override
+  String get profileSectionCommercial => '«Коммерциялық» белгісі';
+
+  @override
+  String get profileCommercialNotSet => 'Белгі орнатылмаған.';
+
+  @override
+  String get profileCommercialSetByUser =>
+      'Белгіні пайдаланушының өзі орнатқан.';
+
+  @override
+  String get profileCommercialSetByModerator => 'Белгіні модератор орнатқан.';
+
+  @override
+  String get profileCommercialHelp =>
+      'Пайдаланушы модератор орнатқан белгіні өшіре алмайды. Ескерту үшін өтініш арқылы әрекет қолданыңыз.';
+
+  @override
+  String get profileCommercialSet => 'Белгіні орнату';
+
+  @override
+  String get profileCommercialClear => 'Белгіні алу';
+
+  @override
+  String get profileCommercialSetTitle => '«Коммерциялық» белгісін орнату';
+
+  @override
+  String get profileCommercialSetDescription =>
+      'Kezin-нен тыс ақы алатын пайдаланушы үшін. Өзгеріс сіздің себебіңізбен жазылады.';
+
+  @override
+  String get profileCommercialClearTitle => '«Коммерциялық» белгісін алу';
+
+  @override
+  String get profileCommercialClearDescription =>
+      'Белгі профильден алынады. Өзгеріс сіздің себебіңізбен жазылады.';
+
+  @override
+  String get profileCommercialWasSet => 'Белгі орнатылды';
+
+  @override
+  String get profileCommercialWasCleared => 'Белгі алынды';
+
+  @override
+  String get failStaffEmailTaken => 'Мұндай поштасы бар аккаунт бұрыннан бар.';
+
+  @override
+  String get failStaffEmergencyRole =>
+      'Апаттық аккаунт суперәкімші рөлінде болуы керек.';
+
+  @override
+  String get failStaffSelfChange =>
+      'Өз рөліңізді өзгертуге немесе аккаунтты өшіруге болмайды.';
+
+  @override
+  String get failStaffLastSuperAdmin =>
+      'Соңғы белсенді суперәкімшіні төмендетуге немесе өшіруге болмайды.';
+
+  @override
+  String get failStaffNotFound => 'Қызметкер аккаунты табылмады.';
+
+  @override
+  String get usersLinkStaff => 'Қызметкер аккаунттары';
+
+  @override
+  String get staffTitle => 'Қызметкер аккаунттары';
+
+  @override
+  String get staffSubtitle => 'Әкімшілікке кімнің қандай рөлмен қолжетімі бар';
+
+  @override
+  String get staffEmptyTitle => 'Қызметкер аккаунттары жоқ';
+
+  @override
+  String get staffEmptyDescription => 'Алғашқы қызметкер аккаунтын жасаңыз.';
+
+  @override
+  String get staffCreate => 'Аккаунт жасау';
+
+  @override
+  String get staffColumnName => 'Аты';
+
+  @override
+  String get staffColumnEmail => 'Эл. пошта';
+
+  @override
+  String get staffColumnRole => 'Рөлі';
+
+  @override
+  String get staffColumnState => 'Күйі';
+
+  @override
+  String get staffColumnLastSignIn => 'Соңғы кіру';
+
+  @override
+  String get staffColumnActions => 'Әрекеттер';
+
+  @override
+  String get staffNeverSignedIn => 'Кірмеген';
+
+  @override
+  String get staffEmergencyMarker => 'Апаттық';
+
+  @override
+  String get staffRoleSuperAdmin => 'Суперәкімші';
+
+  @override
+  String get staffRoleAdmin => 'Әкімші';
+
+  @override
+  String get staffRoleModerator => 'Модератор';
+
+  @override
+  String get staffRoleSupport => 'Қолдау';
+
+  @override
+  String get staffStateInvited => 'Шақырылған';
+
+  @override
+  String get staffStateActive => 'Белсенді';
+
+  @override
+  String get staffStateLocked => 'Бұғатталған';
+
+  @override
+  String get staffStateDisabled => 'Өшірілген';
+
+  @override
+  String staffActionSemantics(String action, String name) {
+    return '$action: $name';
+  }
+
+  @override
+  String get staffRoleChangeAction => 'Рөл';
+
+  @override
+  String get staffDisableAction => 'Өшіру';
+
+  @override
+  String get staffEnableAction => 'Қосу';
+
+  @override
+  String get staffRevokeAction => 'Шығару';
+
+  @override
+  String get staffReissueAction => 'Жаңа сілтеме';
+
+  @override
+  String get staffCreateTitle => 'Қызметкер аккаунтын жасау';
+
+  @override
+  String get staffCreateDescription =>
+      'Жаңа қызметкер құпиясөзді орнату үшін бір реттік сілтеме алады. Ол аккаунт жасалған соң бір рет көрсетіледі.';
+
+  @override
+  String get staffCreateSubmit => 'Аккаунт жасау';
+
+  @override
+  String get staffEmailLabel => 'Эл. пошта';
+
+  @override
+  String get staffNameLabel => 'Көрсетілетін аты';
+
+  @override
+  String get staffNameHelper => '2-ден 40 таңбаға дейін';
+
+  @override
+  String get staffRoleLabel => 'Рөлі';
+
+  @override
+  String get staffEmergencyLabel => 'Апаттық әкімші аккаунты';
+
+  @override
+  String get staffEmergencyDescription => 'Тек суперәкімші рөлімен.';
+
+  @override
+  String get staffNewRoleLabel => 'Жаңа рөл';
+
+  @override
+  String get staffRoleChangeTitle => 'Рөлді өзгерту';
+
+  @override
+  String staffRoleChangeDescription(String name) {
+    return '$name үшін жаңа рөлді таңдаңыз. Өзгеріс себебіңізбен жазылады.';
+  }
+
+  @override
+  String get staffRoleChangeSubmit => 'Рөлді өзгерту';
+
+  @override
+  String get staffRoleChanged => 'Рөл өзгертілді';
+
+  @override
+  String get staffDisableTitle => 'Аккаунтты өшіру';
+
+  @override
+  String staffDisableDescription(String name) {
+    return '$name енді кіре алмайды, барлық сессиялар аяқталады.';
+  }
+
+  @override
+  String get staffDisableSubmit => 'Өшіру';
+
+  @override
+  String get staffDisabled => 'Аккаунт өшірілді';
+
+  @override
+  String get staffEnableTitle => 'Аккаунтты қосу';
+
+  @override
+  String staffEnableDescription(String name) {
+    return '$name қазіргі құпиясөзбен қайта кіре алады.';
+  }
+
+  @override
+  String get staffEnableSubmit => 'Қосу';
+
+  @override
+  String get staffEnabled => 'Аккаунт қосылды';
+
+  @override
+  String get staffRevokeTitle => 'Барлық жерден шығару';
+
+  @override
+  String staffRevokeDescription(String name) {
+    return '$name барлық сессиясы бірден аяқталады.';
+  }
+
+  @override
+  String get staffRevokeSubmit => 'Сессияларды аяқтау';
+
+  @override
+  String get staffRevoked => 'Қызметкер барлық жерден шығарылды';
+
+  @override
+  String get staffReissueTitle => 'Жаңа сілтеме беру';
+
+  @override
+  String staffReissueDescription(String name) {
+    return 'Ұмытылған құпиясөз үшін. $name құпиясөзі бірден жұмыс істемейді, бұрынғы сілтемелер жарамсыз, барлық сессия аяқталады. Жаңа сілтеме бір рет көрсетіледі.';
+  }
+
+  @override
+  String get staffReissueSubmit => 'Сілтеме беру';
+
+  @override
+  String get staffReissued => 'Жаңа сілтеме берілді';
+
+  @override
+  String get staffLinkTitle => 'Құпиясөзді орнату сілтемесі';
+
+  @override
+  String staffLinkDescription(String name, String expires) {
+    return 'Бұл сілтемені $name адамына жеке беріңіз. Ол бір рет жұмыс істейді және $expires мерзімі аяқталады.';
+  }
+
+  @override
+  String get staffLinkSemantics => 'Бір реттік орнату сілтемесі';
+
+  @override
+  String get staffLinkCopy => 'Сілтемені көшіру';
+
+  @override
+  String get staffLinkCopied => 'Сілтеме көшірілді';
+
+  @override
+  String get staffLinkDone => 'Дайын';
+
+  @override
+  String get staffLinkOnceTitle => 'Бір рет көрсетіледі';
+
+  @override
+  String get staffLinkOnceMessage =>
+      'Терезе жабылған соң сілтемені қайта көрсету мүмкін емес. Жаңасын беруге болады.';
 }

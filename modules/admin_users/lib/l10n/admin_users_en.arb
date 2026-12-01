@@ -334,5 +334,201 @@
   "dsrExecuteDeletionTitle": "Execute the deletion?",
   "dsrExecuteDeletionDescription": "Sign-in is blocked at once and the erasure completes within 15 working days. Data tied to an open complaint or a legal hold is kept with restricted access. This cannot be undone.",
   "dsrExportStarted": "Export started",
-  "dsrDeletionStarted": "Deletion started: sign-in is blocked"
+  "dsrDeletionStarted": "Deletion started: sign-in is blocked",
+  "failLegalHoldNotFound": "This legal hold was not found.",
+  "failLegalHoldAlreadyReleased": "This legal hold was already released.",
+  "profileHoldPlace": "Place legal hold",
+  "profileHoldRelease": "Release",
+  "profileHoldReleaseSemantics": "Release the legal hold: {reason}",
+  "@profileHoldReleaseSemantics": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "profileHoldPlaceTitle": "Place a legal hold",
+  "profileHoldPlaceDescription": "The data stays out of erasure while a complaint or an authority matter is open. A running deletion shows as partially held.",
+  "profileHoldPlaceSubmit": "Place hold",
+  "profileHoldPlaced": "The legal hold was placed",
+  "profileHoldReleaseTitle": "Release the legal hold",
+  "profileHoldReleaseDescription": "The hold \"{reason}\" ends. A deletion that was partially held resumes erasure of this scope on its next run.",
+  "@profileHoldReleaseDescription": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "profileHoldReleaseSubmit": "Release hold",
+  "profileHoldReleasedSnack": "The legal hold was released",
+  "usersLinkDeletions": "Deletions",
+  "deletionTitle": "Deletions",
+  "deletionSubtitle": "Every deletion job against its 15-working-day deadline",
+  "deletionEmptyTitle": "No deletions",
+  "deletionEmptyDescription": "No deletion job exists.",
+  "deletionColumnUser": "Account",
+  "deletionColumnStarted": "Started by",
+  "deletionColumnStatus": "Status",
+  "deletionColumnDue": "Due",
+  "deletionColumnHeld": "Held scopes",
+  "deletionUserRef": "…{id}",
+  "@deletionUserRef": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "deletionDueSoon": "Due soon",
+  "deletionNothingHeld": "Nothing held",
+  "deletionStatusRequested": "Requested",
+  "deletionStatusSignInBlocked": "Sign-in blocked",
+  "deletionStatusCompleted": "Completed",
+  "deletionStatusPartiallyHeld": "Partially held",
+  "deletionSourceUser": "User",
+  "deletionSourceStaff": "Staff",
+  "deletionReasonUserRequest": "User request",
+  "deletionReasonConsentWithdrawn": "Consent withdrawn",
+  "deletionReasonDataSubjectRequest": "Data-subject request",
+  "deletionReasonUnderAge": "Under age",
+  "profileSectionCommercial": "Commercial badge",
+  "profileCommercialNotSet": "The badge is not set.",
+  "profileCommercialSetByUser": "The badge is set by the user.",
+  "profileCommercialSetByModerator": "The badge is set by a moderator.",
+  "profileCommercialHelp": "The user cannot turn off a badge set by a moderator. To warn the user instead, apply an action through a case.",
+  "profileCommercialSet": "Set badge",
+  "profileCommercialClear": "Clear badge",
+  "profileCommercialSetTitle": "Set the Commercial badge",
+  "profileCommercialSetDescription": "Use it for a user who charges outside Kezin. The change is recorded with your reason.",
+  "profileCommercialClearTitle": "Clear the Commercial badge",
+  "profileCommercialClearDescription": "The badge is removed from the profile. The change is recorded with your reason.",
+  "profileCommercialWasSet": "The badge was set",
+  "profileCommercialWasCleared": "The badge was cleared",
+  "failStaffEmailTaken": "An account with this e-mail already exists.",
+  "failStaffEmergencyRole": "The emergency admin account must have the super admin role.",
+  "failStaffSelfChange": "You cannot change your own role or disable your own account.",
+  "failStaffLastSuperAdmin": "The last active super admin cannot be demoted or disabled.",
+  "failStaffNotFound": "This staff account was not found.",
+  "usersLinkStaff": "Staff accounts",
+  "staffTitle": "Staff accounts",
+  "staffSubtitle": "Who has access to the admin, with which role",
+  "staffEmptyTitle": "No staff accounts",
+  "staffEmptyDescription": "Create the first staff account.",
+  "staffCreate": "Create account",
+  "staffColumnName": "Name",
+  "staffColumnEmail": "E-mail",
+  "staffColumnRole": "Role",
+  "staffColumnState": "State",
+  "staffColumnLastSignIn": "Last sign-in",
+  "staffColumnActions": "Actions",
+  "staffNeverSignedIn": "Never",
+  "staffEmergencyMarker": "Emergency",
+  "staffRoleSuperAdmin": "Super admin",
+  "staffRoleAdmin": "Admin",
+  "staffRoleModerator": "Moderator",
+  "staffRoleSupport": "Support",
+  "staffStateInvited": "Invited",
+  "staffStateActive": "Active",
+  "staffStateLocked": "Locked",
+  "staffStateDisabled": "Disabled",
+  "staffActionSemantics": "{action}: {name}",
+  "@staffActionSemantics": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "staffRoleChangeAction": "Role",
+  "staffDisableAction": "Disable",
+  "staffEnableAction": "Enable",
+  "staffRevokeAction": "Sign out",
+  "staffReissueAction": "New link",
+  "staffCreateTitle": "Create a staff account",
+  "staffCreateDescription": "The new member gets a one-time link to set a password. It is shown once, after you create the account.",
+  "staffCreateSubmit": "Create account",
+  "staffEmailLabel": "E-mail",
+  "staffNameLabel": "Display name",
+  "staffNameHelper": "2 to 40 characters",
+  "staffRoleLabel": "Role",
+  "staffEmergencyLabel": "Emergency admin account",
+  "staffEmergencyDescription": "Only with the super admin role.",
+  "staffNewRoleLabel": "New role",
+  "staffRoleChangeTitle": "Change the role",
+  "staffRoleChangeDescription": "Choose the new role of {name}. The change is recorded with your reason.",
+  "@staffRoleChangeDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "staffRoleChangeSubmit": "Change role",
+  "staffRoleChanged": "The role was changed",
+  "staffDisableTitle": "Disable the account",
+  "staffDisableDescription": "{name} can no longer sign in and every session is ended.",
+  "@staffDisableDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "staffDisableSubmit": "Disable",
+  "staffDisabled": "The account was disabled",
+  "staffEnableTitle": "Enable the account",
+  "staffEnableDescription": "{name} can sign in again with the current password.",
+  "@staffEnableDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "staffEnableSubmit": "Enable",
+  "staffEnabled": "The account was enabled",
+  "staffRevokeTitle": "Sign out everywhere",
+  "staffRevokeDescription": "Every session of {name} ends at once.",
+  "@staffRevokeDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "staffRevokeSubmit": "Sign out",
+  "staffRevoked": "The member was signed out everywhere",
+  "staffReissueTitle": "Issue a new setup link",
+  "staffReissueDescription": "For a forgotten password. The password of {name} stops working at once, earlier links are voided and every session ends. The new link is shown once.",
+  "@staffReissueDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "staffReissueSubmit": "Issue link",
+  "staffReissued": "A new setup link was issued",
+  "staffLinkTitle": "Setup link",
+  "staffLinkDescription": "Hand this link to {name} privately. It works once and expires on {expires}.",
+  "@staffLinkDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "expires": {
+        "type": "String"
+      }
+    }
+  },
+  "staffLinkSemantics": "One-time setup link",
+  "staffLinkCopy": "Copy link",
+  "staffLinkCopied": "Link copied",
+  "staffLinkDone": "Done",
+  "staffLinkOnceTitle": "Shown once",
+  "staffLinkOnceMessage": "Once you close this window the link cannot be shown again. A new one can be issued."
 }

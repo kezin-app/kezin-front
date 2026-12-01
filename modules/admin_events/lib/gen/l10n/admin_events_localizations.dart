@@ -864,6 +864,390 @@ abstract class AdminEventsLocalizations {
   /// In en, this message translates to:
   /// **'Open the case'**
   String get eventOpenCase;
+
+  /// No description provided for @eventTabsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Event sections'**
+  String get eventTabsLabel;
+
+  /// No description provided for @eventTabDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get eventTabDetails;
+
+  /// No description provided for @eventTabAttendance.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance'**
+  String get eventTabAttendance;
+
+  /// No description provided for @attendanceLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the attendance'**
+  String get attendanceLoading;
+
+  /// No description provided for @attendanceErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance did not load'**
+  String get attendanceErrorTitle;
+
+  /// No description provided for @attendanceUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance is not available'**
+  String get attendanceUnavailableTitle;
+
+  /// No description provided for @attendanceUnavailableDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A cancelled or unpublished event has no attendance.'**
+  String get attendanceUnavailableDescription;
+
+  /// No description provided for @attendanceInsideWindowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Read-only until {time}'**
+  String attendanceInsideWindowTitle(String time);
+
+  /// No description provided for @attendanceInsideWindowMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The Organizer corrects the records in the app until the event ends plus 24 hours. Staff can correct them after that.'**
+  String get attendanceInsideWindowMessage;
+
+  /// No description provided for @attendanceRoleReadOnlyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role reads attendance only'**
+  String get attendanceRoleReadOnlyTitle;
+
+  /// No description provided for @attendanceRoleReadOnlyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderators and administrators correct the records.'**
+  String get attendanceRoleReadOnlyMessage;
+
+  /// No description provided for @attendanceFactWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'The Organizer\'s window closes'**
+  String get attendanceFactWindow;
+
+  /// No description provided for @attendanceFactRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Participant records'**
+  String get attendanceFactRecords;
+
+  /// No description provided for @attendanceFactConfirmations.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmations'**
+  String get attendanceFactConfirmations;
+
+  /// No description provided for @attendanceTableLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance of the event'**
+  String get attendanceTableLabel;
+
+  /// No description provided for @attendanceColumnPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Person'**
+  String get attendanceColumnPerson;
+
+  /// No description provided for @attendanceColumnRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record'**
+  String get attendanceColumnRecord;
+
+  /// No description provided for @attendanceColumnMethods.
+  ///
+  /// In en, this message translates to:
+  /// **'Methods'**
+  String get attendanceColumnMethods;
+
+  /// No description provided for @attendanceColumnCreatedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Created by'**
+  String get attendanceColumnCreatedBy;
+
+  /// No description provided for @attendanceColumnCreatedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Created'**
+  String get attendanceColumnCreatedAt;
+
+  /// No description provided for @attendanceColumnCorrections.
+  ///
+  /// In en, this message translates to:
+  /// **'Corrections'**
+  String get attendanceColumnCorrections;
+
+  /// No description provided for @attendanceNoCorrections.
+  ///
+  /// In en, this message translates to:
+  /// **'No corrections'**
+  String get attendanceNoCorrections;
+
+  /// No description provided for @attendanceEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No participants'**
+  String get attendanceEmptyTitle;
+
+  /// No description provided for @attendanceEmptyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has joined this event.'**
+  String get attendanceEmptyDescription;
+
+  /// No description provided for @attendanceRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded'**
+  String get attendanceRecorded;
+
+  /// No description provided for @attendanceNoRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'No record'**
+  String get attendanceNoRecord;
+
+  /// No description provided for @attendanceMethodQr.
+  ///
+  /// In en, this message translates to:
+  /// **'QR code'**
+  String get attendanceMethodQr;
+
+  /// No description provided for @attendanceMethodCheckoff.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-off by the Organizer'**
+  String get attendanceMethodCheckoff;
+
+  /// No description provided for @attendanceMethodModerator.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderator'**
+  String get attendanceMethodModerator;
+
+  /// No description provided for @attendanceMethodAuthor.
+  ///
+  /// In en, this message translates to:
+  /// **'Author'**
+  String get attendanceMethodAuthor;
+
+  /// No description provided for @attendanceActorParticipant.
+  ///
+  /// In en, this message translates to:
+  /// **'Participant'**
+  String get attendanceActorParticipant;
+
+  /// No description provided for @attendanceActor.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} ({role})'**
+  String attendanceActor(String name, String role);
+
+  /// No description provided for @attendanceOrganizerRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (Organizer)'**
+  String attendanceOrganizerRow(String name);
+
+  /// No description provided for @attendanceAuthorLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic record, read-only'**
+  String get attendanceAuthorLocked;
+
+  /// No description provided for @attendanceCorrectionAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get attendanceCorrectionAdded;
+
+  /// No description provided for @attendanceCorrectionRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed'**
+  String get attendanceCorrectionRemoved;
+
+  /// No description provided for @attendanceCorrectionFromCase.
+  ///
+  /// In en, this message translates to:
+  /// **'From a dispute case'**
+  String get attendanceCorrectionFromCase;
+
+  /// No description provided for @attendanceColumnActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get attendanceColumnActions;
+
+  /// No description provided for @attendanceAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add record'**
+  String get attendanceAdd;
+
+  /// No description provided for @attendanceRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove record'**
+  String get attendanceRemove;
+
+  /// No description provided for @attendanceAddSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an attendance record for {name}'**
+  String attendanceAddSemantics(String name);
+
+  /// No description provided for @attendanceRemoveSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the attendance record of {name}'**
+  String attendanceRemoveSemantics(String name);
+
+  /// No description provided for @attendanceCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get attendanceCancel;
+
+  /// No description provided for @attendanceAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a record for {name}'**
+  String attendanceAddTitle(String name);
+
+  /// No description provided for @attendanceRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the record of {name}'**
+  String attendanceRemoveTitle(String name);
+
+  /// No description provided for @attendanceAddDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The record is added with the method moderator. Reliability, the attendance rate and the metrics are recalculated by the server. The correction is logged and cannot be edited or deleted.'**
+  String get attendanceAddDescription;
+
+  /// No description provided for @attendanceRemoveDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The record is removed. Reliability, the attendance rate and the metrics are recalculated by the server. The correction is logged and cannot be edited or deleted.'**
+  String get attendanceRemoveDescription;
+
+  /// No description provided for @attendanceReasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get attendanceReasonLabel;
+
+  /// No description provided for @attendanceReasonHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Say why the record changes, 5 to 500 characters.'**
+  String get attendanceReasonHelper;
+
+  /// No description provided for @attendanceCorrectionReasonError.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a reason of 5 to 500 characters.'**
+  String get attendanceCorrectionReasonError;
+
+  /// No description provided for @attendanceLinkedToCase.
+  ///
+  /// In en, this message translates to:
+  /// **'The correction is linked to the dispute case.'**
+  String get attendanceLinkedToCase;
+
+  /// No description provided for @attendanceCorrectionErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The record was not changed'**
+  String get attendanceCorrectionErrorTitle;
+
+  /// No description provided for @attendanceCorrectionError.
+  ///
+  /// In en, this message translates to:
+  /// **'The correction could not be saved. Try again in a moment.'**
+  String get attendanceCorrectionError;
+
+  /// No description provided for @attendanceErrorNotParticipant.
+  ///
+  /// In en, this message translates to:
+  /// **'This person was not a participant of the event, so they cannot get a record.'**
+  String get attendanceErrorNotParticipant;
+
+  /// No description provided for @attendanceErrorAuthorLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The Organizer\'s automatic record cannot be changed.'**
+  String get attendanceErrorAuthorLocked;
+
+  /// No description provided for @attendanceErrorAlreadyExists.
+  ///
+  /// In en, this message translates to:
+  /// **'This person already has a record. The tab is reloaded.'**
+  String get attendanceErrorAlreadyExists;
+
+  /// No description provided for @attendanceErrorRecordNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This person has no record to remove. The tab is reloaded.'**
+  String get attendanceErrorRecordNotFound;
+
+  /// No description provided for @attendanceErrorWindowOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'The Organizer can still correct the records in the app. The tab is reloaded.'**
+  String get attendanceErrorWindowOpen;
+
+  /// No description provided for @attendanceErrorCaseLinkInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The dispute case does not match this event.'**
+  String get attendanceErrorCaseLinkInvalid;
+
+  /// No description provided for @attendanceAddedSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Record added.'**
+  String get attendanceAddedSnackbar;
+
+  /// No description provided for @attendanceRemovedSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Record removed.'**
+  String get attendanceRemovedSnackbar;
+
+  /// No description provided for @attendanceFromCaseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Opened from a dispute case'**
+  String get attendanceFromCaseTitle;
+
+  /// No description provided for @attendanceFromCaseMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Corrections are linked to the case. Return to it to reply to the reporter within its deadline.'**
+  String get attendanceFromCaseMessage;
+
+  /// No description provided for @attendanceReturnToCase.
+  ///
+  /// In en, this message translates to:
+  /// **'Return to the case'**
+  String get attendanceReturnToCase;
 }
 
 class _AdminEventsLocalizationsDelegate

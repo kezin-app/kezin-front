@@ -363,6 +363,579 @@ class AdminComplianceLocalizationsEn extends AdminComplianceLocalizations {
   String get actionLogSessionEmergency => 'Emergency';
 
   @override
+  String get complianceEntryLegal => 'Legal documents';
+
+  @override
+  String get complianceEntryLegalDescription =>
+      'Versions of the terms, policies and consents in Kazakh, Russian and English.';
+
+  @override
+  String get legalTitle => 'Legal documents';
+
+  @override
+  String get legalDescription =>
+      'Every version of every document. Open a version to write its texts, announce it or publish it.';
+
+  @override
+  String get legalDescriptionReadOnly =>
+      'Every version of every document. Your role reads them and cannot change them.';
+
+  @override
+  String get legalTableLabel => 'Versions of legal documents';
+
+  @override
+  String get legalEmptyTitle => 'No versions yet';
+
+  @override
+  String get legalEmptyDescription => 'Create a draft to start a document.';
+
+  @override
+  String get legalEmptyFilteredTitle => 'Nothing matches the filters';
+
+  @override
+  String get legalNewVersion => 'New version';
+
+  @override
+  String get legalFilterType => 'Document';
+
+  @override
+  String get legalFilterStatus => 'State';
+
+  @override
+  String get legalColumnType => 'Document';
+
+  @override
+  String get legalColumnVersion => 'Version';
+
+  @override
+  String get legalColumnState => 'State';
+
+  @override
+  String get legalColumnEffective => 'Effective';
+
+  @override
+  String get legalColumnConsent => 'New consent';
+
+  @override
+  String get legalColumnLanguages => 'Texts';
+
+  @override
+  String get legalConsentAsked => 'Users are asked';
+
+  @override
+  String get legalConsentNotAsked => 'Not asked';
+
+  @override
+  String get legalTypeTermsOfService => 'Terms of service';
+
+  @override
+  String get legalTypePrivacyPolicy => 'Privacy policy';
+
+  @override
+  String get legalTypePersonalDataConsent =>
+      'Consent to personal data processing';
+
+  @override
+  String get legalTypeConsentC2Location => 'Location consent';
+
+  @override
+  String get legalTypeConsentC5Marketing => 'Marketing consent';
+
+  @override
+  String get legalTypeCommunityRules => 'Community rules';
+
+  @override
+  String get legalTypeOrganizerTerms => 'Organizer terms';
+
+  @override
+  String get legalTypeModerationPolicy => 'Moderation policy';
+
+  @override
+  String get legalStatusDraft => 'Draft';
+
+  @override
+  String get legalStatusAnnounced => 'Announced';
+
+  @override
+  String get legalStatusEffective => 'Effective';
+
+  @override
+  String get legalStatusSuperseded => 'Superseded';
+
+  @override
+  String get legalLanguageKk => 'Kazakh (KK)';
+
+  @override
+  String get legalLanguageRu => 'Russian (RU)';
+
+  @override
+  String get legalLanguageEn => 'English (EN)';
+
+  @override
+  String get legalLanguageSwitch => 'Language of the text';
+
+  @override
+  String get legalErrorTitle => 'Could not save';
+
+  @override
+  String get legalErrorVersionExists =>
+      'This version already exists for the document.';
+
+  @override
+  String get legalErrorVersionNotIncreasing =>
+      'The version must be greater than every existing version of the document.';
+
+  @override
+  String get legalErrorTextsMissing =>
+      'Write the Kazakh and Russian texts first.';
+
+  @override
+  String get legalErrorNoticeTooShort =>
+      'The version must take effect at least 10 calendar days from now.';
+
+  @override
+  String get legalErrorAlreadyAnnounced =>
+      'Another version of this document is already announced.';
+
+  @override
+  String get legalErrorNotDraft =>
+      'Only a draft can be changed. The page shows the current state.';
+
+  @override
+  String get legalErrorNotFirstVersion =>
+      'Only the first version of a document can be published at once. Announce this one instead.';
+
+  @override
+  String get legalErrorNotFound => 'This version no longer exists.';
+
+  @override
+  String get legalErrorValidation =>
+      'Some fields are not valid. Correct them and try again.';
+
+  @override
+  String get legalCreateTitle => 'New version';
+
+  @override
+  String get legalCreateDescription => 'Creates a draft. Write its texts next.';
+
+  @override
+  String get legalCreateAction => 'Create draft';
+
+  @override
+  String get legalCancel => 'Cancel';
+
+  @override
+  String get legalCreateTypeError => 'Choose a document.';
+
+  @override
+  String get legalCreateVersionLabel => 'Version';
+
+  @override
+  String get legalCreateVersionHelper =>
+      'Major and minor, for example 1.1. It must be greater than every existing version.';
+
+  @override
+  String get legalCreateVersionError =>
+      'Enter the version as two numbers, for example 1.1.';
+
+  @override
+  String get legalReconsentLabel => 'Ask users for new consent';
+
+  @override
+  String get legalReconsentDescription =>
+      'Choose it for a material change: users are asked at the next launch or sign-in.';
+
+  @override
+  String legalVersionHeading(String type, String version) {
+    return '$type $version';
+  }
+
+  @override
+  String get legalFactAnnounced => 'Announced';
+
+  @override
+  String get legalFactEffective => 'Takes effect';
+
+  @override
+  String get legalFactSuperseded => 'Superseded';
+
+  @override
+  String get legalAuthoritativeTitle => 'Kazakh and Russian are authoritative';
+
+  @override
+  String get legalAuthoritativeMessage =>
+      'The English text is a courtesy translation.';
+
+  @override
+  String get legalTextsMissingTitle => 'Texts are missing';
+
+  @override
+  String get legalTextsMissingMessage =>
+      'Write the Kazakh and Russian texts before you announce or publish this version.';
+
+  @override
+  String get legalTextTitle => 'Title';
+
+  @override
+  String get legalTextSummary => 'Short summary of the key terms';
+
+  @override
+  String get legalTextSummaryHelper =>
+      'What users see before they open the full text.';
+
+  @override
+  String get legalTextBody => 'Full text';
+
+  @override
+  String get legalTextBodyHelper => 'Markdown.';
+
+  @override
+  String get legalTextRequired => 'This field is required.';
+
+  @override
+  String legalTextSave(String language) {
+    return 'Save text ($language)';
+  }
+
+  @override
+  String get legalTextSaved => 'Text saved.';
+
+  @override
+  String get legalTextMissing => 'There is no text in this language yet.';
+
+  @override
+  String legalAnnounceTitle(String type, String version) {
+    return 'Announce $type $version';
+  }
+
+  @override
+  String get legalAnnounceDescription =>
+      'Users get a notice. The version takes effect on the day you choose, at least 10 calendar days from now.';
+
+  @override
+  String get legalAnnounceAction => 'Announce';
+
+  @override
+  String get legalAnnounceDateLabel => 'Effective date';
+
+  @override
+  String get legalAnnounceDateHelper => 'At least 10 calendar days from now.';
+
+  @override
+  String get legalAnnounceDateError =>
+      'Choose a date at least 10 calendar days from now.';
+
+  @override
+  String legalPublishTitle(String type, String version) {
+    return 'Publish $type $version now';
+  }
+
+  @override
+  String get legalPublishDescription =>
+      'This is the first version of the document, so it takes effect at once. This cannot be undone.';
+
+  @override
+  String get legalPublishAction => 'Publish now';
+
+  @override
+  String get complianceEntryAppConfig => 'App versions and map';
+
+  @override
+  String get complianceEntryAppConfigDescription =>
+      'The latest and minimum app version per platform and the OpenStreetMap tile configuration.';
+
+  @override
+  String get appConfigTitle => 'App versions and map';
+
+  @override
+  String get appConfigUpdated => 'Updated';
+
+  @override
+  String get appConfigUrlError =>
+      'Enter a web address that starts with https:// or http://.';
+
+  @override
+  String get appConfigErrorVersionOrder =>
+      'The minimum version cannot be above the latest version.';
+
+  @override
+  String get appConfigErrorTileUrl =>
+      'The tile address must contain {z}, {x} and {y} and no other placeholder.';
+
+  @override
+  String get appConfigErrorAttribution =>
+      'The attribution must contain «© OpenStreetMap contributors».';
+
+  @override
+  String get appConfigErrorKeyUnknown => 'This parameter does not exist.';
+
+  @override
+  String get appConfigErrorValueType =>
+      'The value does not fit the type of this parameter.';
+
+  @override
+  String get appConfigErrorValidation =>
+      'Some fields are not valid. Correct them and try again.';
+
+  @override
+  String get appPlatformIos => 'iOS';
+
+  @override
+  String get appPlatformAndroid => 'Android';
+
+  @override
+  String get appPlatformWeb => 'Web';
+
+  @override
+  String get appVersionsTitle => 'App versions';
+
+  @override
+  String get appVersionsMandatoryTitle =>
+      'Raising the minimum makes the update mandatory';
+
+  @override
+  String get appVersionsMandatoryMessage =>
+      'Installs older than the minimum version must update before they do anything else. An update to the latest version stays optional.';
+
+  @override
+  String get appVersionEdit => 'Change';
+
+  @override
+  String appVersionEditSemantics(String platform) {
+    return 'Change the versions of $platform';
+  }
+
+  @override
+  String get appVersionLatest => 'Latest version';
+
+  @override
+  String get appVersionMinimum => 'Minimum version';
+
+  @override
+  String get appVersionStoreUrl => 'Store address';
+
+  @override
+  String appVersionDialogTitle(String platform) {
+    return 'Versions of $platform';
+  }
+
+  @override
+  String get appVersionDialogDescription =>
+      'Raising the minimum version makes the update mandatory for older installs.';
+
+  @override
+  String get appVersionSave => 'Save versions';
+
+  @override
+  String get appVersionFormatHelper => 'Three numbers, for example 1.4.0.';
+
+  @override
+  String get appVersionMinimumHelper =>
+      'Three numbers, for example 1.2.0. Not above the latest version.';
+
+  @override
+  String get appVersionFormatError =>
+      'Enter the version as three numbers, for example 1.4.0.';
+
+  @override
+  String get mapConfigTitle => 'Map';
+
+  @override
+  String get mapConfigRulesTitle => 'OpenStreetMap only';
+
+  @override
+  String get mapConfigRulesMessage =>
+      'The tile address needs {z}, {x} and {y}, and the attribution must say «© OpenStreetMap contributors». Map requests never carry a user identifier.';
+
+  @override
+  String get mapConfigTileUrl => 'Tile address template';
+
+  @override
+  String get mapConfigTileUrlHelper =>
+      'For example https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+
+  @override
+  String get mapConfigAttribution => 'Attribution';
+
+  @override
+  String get mapConfigAttributionHelper =>
+      'Must contain «© OpenStreetMap contributors».';
+
+  @override
+  String get mapConfigAttributionUrl => 'Attribution link';
+
+  @override
+  String get mapConfigMinZoom => 'Minimum zoom';
+
+  @override
+  String get mapConfigMaxZoom => 'Maximum zoom';
+
+  @override
+  String get mapConfigCenterLat => 'Default centre, latitude';
+
+  @override
+  String get mapConfigCenterLng => 'Default centre, longitude';
+
+  @override
+  String get mapConfigNumberError =>
+      'Enter a valid number: zoom from 0 to 22, latitude from -90 to 90, longitude from -180 to 180.';
+
+  @override
+  String get mapConfigSave => 'Save map';
+
+  @override
+  String get mapConfigSaved => 'Map configuration saved.';
+
+  @override
+  String get complianceEntryServerConfig => 'Parameters and working days';
+
+  @override
+  String get complianceEntryServerConfigDescription =>
+      'Tunable server parameters and the working-day calendar behind the deadlines.';
+
+  @override
+  String get serverConfigTitle => 'Parameters and working days';
+
+  @override
+  String get serverConfigTabParameters => 'Parameters';
+
+  @override
+  String get serverConfigTabCalendar => 'Working days';
+
+  @override
+  String get parametersReviewTitle => 'Some events always stay in review';
+
+  @override
+  String get parametersReviewMessage =>
+      'Whatever the pilot review is set to, two-person events, gender-restricted events and events with an ambiguous match stay in review.';
+
+  @override
+  String get parametersTitle => 'Server parameters';
+
+  @override
+  String get parametersDescription =>
+      'Change a value to tune the server. Every change is logged with its reason.';
+
+  @override
+  String get parametersDescriptionReadOnly =>
+      'Your role reads the parameters and cannot change them.';
+
+  @override
+  String get parametersTableLabel => 'Server parameters';
+
+  @override
+  String get parametersEmptyTitle => 'No parameters';
+
+  @override
+  String get parametersEmptyDescription =>
+      'Parameters appear here once a module adds them.';
+
+  @override
+  String get parametersColumnKey => 'Parameter';
+
+  @override
+  String get parametersColumnDescription => 'What it does';
+
+  @override
+  String get parametersColumnValue => 'Value';
+
+  @override
+  String get parameterOn => 'On';
+
+  @override
+  String get parameterOff => 'Off';
+
+  @override
+  String parameterEditSemantics(String key) {
+    return 'Change $key';
+  }
+
+  @override
+  String parameterDialogTitle(String key) {
+    return 'Change $key';
+  }
+
+  @override
+  String get parameterSave => 'Save value';
+
+  @override
+  String get parameterEnabled => 'Enabled';
+
+  @override
+  String get parameterValue => 'Value';
+
+  @override
+  String get parameterNumberError => 'Enter a whole number.';
+
+  @override
+  String get parameterReason => 'Reason';
+
+  @override
+  String get parameterReasonHelper =>
+      '5 to 1000 characters. It is kept in the action log.';
+
+  @override
+  String get parameterReasonError => 'Write a reason of 5 to 1000 characters.';
+
+  @override
+  String get calendarAppliesTitle => 'A change applies from now on';
+
+  @override
+  String get calendarAppliesMessage =>
+      'It applies to deadlines computed after the change. Deadlines already stored are not recomputed.';
+
+  @override
+  String get calendarTitle => 'Working-day calendar';
+
+  @override
+  String get calendarDescription =>
+      'Days that differ from Monday to Friday: holidays and transferred working days.';
+
+  @override
+  String get calendarTableLabel => 'Working-day calendar';
+
+  @override
+  String get calendarEmptyTitle => 'No days marked';
+
+  @override
+  String get calendarEmptyDescription => 'Every day follows Monday to Friday.';
+
+  @override
+  String get calendarColumnDay => 'Day';
+
+  @override
+  String get calendarColumnState => 'Kind of day';
+
+  @override
+  String get calendarColumnNote => 'Note';
+
+  @override
+  String get calendarWorking => 'Working day';
+
+  @override
+  String get calendarNonWorking => 'Non-working day';
+
+  @override
+  String get calendarMarkDay => 'Mark a day';
+
+  @override
+  String calendarEditSemantics(String day) {
+    return 'Change $day';
+  }
+
+  @override
+  String get calendarDialogTitle => 'Mark a day';
+
+  @override
+  String get calendarSave => 'Save day';
+
+  @override
+  String get calendarDayError => 'Enter a date.';
+
+  @override
+  String get calendarNoteError => 'The note can have up to 200 characters.';
+
+  @override
   String get complianceEntryIncidents => 'Security incidents';
 
   @override

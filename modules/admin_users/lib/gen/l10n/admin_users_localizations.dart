@@ -1519,6 +1519,726 @@ abstract class AdminUsersLocalizations {
   /// In en, this message translates to:
   /// **'Deletion started: sign-in is blocked'**
   String get dsrDeletionStarted;
+
+  /// No description provided for @failLegalHoldNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This legal hold was not found.'**
+  String get failLegalHoldNotFound;
+
+  /// No description provided for @failLegalHoldAlreadyReleased.
+  ///
+  /// In en, this message translates to:
+  /// **'This legal hold was already released.'**
+  String get failLegalHoldAlreadyReleased;
+
+  /// No description provided for @profileHoldPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place legal hold'**
+  String get profileHoldPlace;
+
+  /// No description provided for @profileHoldRelease.
+  ///
+  /// In en, this message translates to:
+  /// **'Release'**
+  String get profileHoldRelease;
+
+  /// No description provided for @profileHoldReleaseSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Release the legal hold: {reason}'**
+  String profileHoldReleaseSemantics(String reason);
+
+  /// No description provided for @profileHoldPlaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Place a legal hold'**
+  String get profileHoldPlaceTitle;
+
+  /// No description provided for @profileHoldPlaceDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The data stays out of erasure while a complaint or an authority matter is open. A running deletion shows as partially held.'**
+  String get profileHoldPlaceDescription;
+
+  /// No description provided for @profileHoldPlaceSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Place hold'**
+  String get profileHoldPlaceSubmit;
+
+  /// No description provided for @profileHoldPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'The legal hold was placed'**
+  String get profileHoldPlaced;
+
+  /// No description provided for @profileHoldReleaseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Release the legal hold'**
+  String get profileHoldReleaseTitle;
+
+  /// No description provided for @profileHoldReleaseDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The hold \"{reason}\" ends. A deletion that was partially held resumes erasure of this scope on its next run.'**
+  String profileHoldReleaseDescription(String reason);
+
+  /// No description provided for @profileHoldReleaseSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Release hold'**
+  String get profileHoldReleaseSubmit;
+
+  /// No description provided for @profileHoldReleasedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'The legal hold was released'**
+  String get profileHoldReleasedSnack;
+
+  /// No description provided for @usersLinkDeletions.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletions'**
+  String get usersLinkDeletions;
+
+  /// No description provided for @deletionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletions'**
+  String get deletionTitle;
+
+  /// No description provided for @deletionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Every deletion job against its 15-working-day deadline'**
+  String get deletionSubtitle;
+
+  /// No description provided for @deletionEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No deletions'**
+  String get deletionEmptyTitle;
+
+  /// No description provided for @deletionEmptyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'No deletion job exists.'**
+  String get deletionEmptyDescription;
+
+  /// No description provided for @deletionColumnUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get deletionColumnUser;
+
+  /// No description provided for @deletionColumnStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Started by'**
+  String get deletionColumnStarted;
+
+  /// No description provided for @deletionColumnStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get deletionColumnStatus;
+
+  /// No description provided for @deletionColumnDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get deletionColumnDue;
+
+  /// No description provided for @deletionColumnHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'Held scopes'**
+  String get deletionColumnHeld;
+
+  /// No description provided for @deletionUserRef.
+  ///
+  /// In en, this message translates to:
+  /// **'…{id}'**
+  String deletionUserRef(String id);
+
+  /// No description provided for @deletionDueSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Due soon'**
+  String get deletionDueSoon;
+
+  /// No description provided for @deletionNothingHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing held'**
+  String get deletionNothingHeld;
+
+  /// No description provided for @deletionStatusRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested'**
+  String get deletionStatusRequested;
+
+  /// No description provided for @deletionStatusSignInBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in blocked'**
+  String get deletionStatusSignInBlocked;
+
+  /// No description provided for @deletionStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get deletionStatusCompleted;
+
+  /// No description provided for @deletionStatusPartiallyHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'Partially held'**
+  String get deletionStatusPartiallyHeld;
+
+  /// No description provided for @deletionSourceUser.
+  ///
+  /// In en, this message translates to:
+  /// **'User'**
+  String get deletionSourceUser;
+
+  /// No description provided for @deletionSourceStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get deletionSourceStaff;
+
+  /// No description provided for @deletionReasonUserRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'User request'**
+  String get deletionReasonUserRequest;
+
+  /// No description provided for @deletionReasonConsentWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Consent withdrawn'**
+  String get deletionReasonConsentWithdrawn;
+
+  /// No description provided for @deletionReasonDataSubjectRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Data-subject request'**
+  String get deletionReasonDataSubjectRequest;
+
+  /// No description provided for @deletionReasonUnderAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Under age'**
+  String get deletionReasonUnderAge;
+
+  /// No description provided for @profileSectionCommercial.
+  ///
+  /// In en, this message translates to:
+  /// **'Commercial badge'**
+  String get profileSectionCommercial;
+
+  /// No description provided for @profileCommercialNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'The badge is not set.'**
+  String get profileCommercialNotSet;
+
+  /// No description provided for @profileCommercialSetByUser.
+  ///
+  /// In en, this message translates to:
+  /// **'The badge is set by the user.'**
+  String get profileCommercialSetByUser;
+
+  /// No description provided for @profileCommercialSetByModerator.
+  ///
+  /// In en, this message translates to:
+  /// **'The badge is set by a moderator.'**
+  String get profileCommercialSetByModerator;
+
+  /// No description provided for @profileCommercialHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The user cannot turn off a badge set by a moderator. To warn the user instead, apply an action through a case.'**
+  String get profileCommercialHelp;
+
+  /// No description provided for @profileCommercialSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set badge'**
+  String get profileCommercialSet;
+
+  /// No description provided for @profileCommercialClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear badge'**
+  String get profileCommercialClear;
+
+  /// No description provided for @profileCommercialSetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the Commercial badge'**
+  String get profileCommercialSetTitle;
+
+  /// No description provided for @profileCommercialSetDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Use it for a user who charges outside Kezin. The change is recorded with your reason.'**
+  String get profileCommercialSetDescription;
+
+  /// No description provided for @profileCommercialClearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the Commercial badge'**
+  String get profileCommercialClearTitle;
+
+  /// No description provided for @profileCommercialClearDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The badge is removed from the profile. The change is recorded with your reason.'**
+  String get profileCommercialClearDescription;
+
+  /// No description provided for @profileCommercialWasSet.
+  ///
+  /// In en, this message translates to:
+  /// **'The badge was set'**
+  String get profileCommercialWasSet;
+
+  /// No description provided for @profileCommercialWasCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'The badge was cleared'**
+  String get profileCommercialWasCleared;
+
+  /// No description provided for @failStaffEmailTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'An account with this e-mail already exists.'**
+  String get failStaffEmailTaken;
+
+  /// No description provided for @failStaffEmergencyRole.
+  ///
+  /// In en, this message translates to:
+  /// **'The emergency admin account must have the super admin role.'**
+  String get failStaffEmergencyRole;
+
+  /// No description provided for @failStaffSelfChange.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot change your own role or disable your own account.'**
+  String get failStaffSelfChange;
+
+  /// No description provided for @failStaffLastSuperAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'The last active super admin cannot be demoted or disabled.'**
+  String get failStaffLastSuperAdmin;
+
+  /// No description provided for @failStaffNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This staff account was not found.'**
+  String get failStaffNotFound;
+
+  /// No description provided for @usersLinkStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff accounts'**
+  String get usersLinkStaff;
+
+  /// No description provided for @staffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff accounts'**
+  String get staffTitle;
+
+  /// No description provided for @staffSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who has access to the admin, with which role'**
+  String get staffSubtitle;
+
+  /// No description provided for @staffEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No staff accounts'**
+  String get staffEmptyTitle;
+
+  /// No description provided for @staffEmptyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Create the first staff account.'**
+  String get staffEmptyDescription;
+
+  /// No description provided for @staffCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get staffCreate;
+
+  /// No description provided for @staffColumnName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get staffColumnName;
+
+  /// No description provided for @staffColumnEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'E-mail'**
+  String get staffColumnEmail;
+
+  /// No description provided for @staffColumnRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get staffColumnRole;
+
+  /// No description provided for @staffColumnState.
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get staffColumnState;
+
+  /// No description provided for @staffColumnLastSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Last sign-in'**
+  String get staffColumnLastSignIn;
+
+  /// No description provided for @staffColumnActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get staffColumnActions;
+
+  /// No description provided for @staffNeverSignedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get staffNeverSignedIn;
+
+  /// No description provided for @staffEmergencyMarker.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency'**
+  String get staffEmergencyMarker;
+
+  /// No description provided for @staffRoleSuperAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Super admin'**
+  String get staffRoleSuperAdmin;
+
+  /// No description provided for @staffRoleAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get staffRoleAdmin;
+
+  /// No description provided for @staffRoleModerator.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderator'**
+  String get staffRoleModerator;
+
+  /// No description provided for @staffRoleSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get staffRoleSupport;
+
+  /// No description provided for @staffStateInvited.
+  ///
+  /// In en, this message translates to:
+  /// **'Invited'**
+  String get staffStateInvited;
+
+  /// No description provided for @staffStateActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get staffStateActive;
+
+  /// No description provided for @staffStateLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked'**
+  String get staffStateLocked;
+
+  /// No description provided for @staffStateDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Disabled'**
+  String get staffStateDisabled;
+
+  /// No description provided for @staffActionSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{action}: {name}'**
+  String staffActionSemantics(String action, String name);
+
+  /// No description provided for @staffRoleChangeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get staffRoleChangeAction;
+
+  /// No description provided for @staffDisableAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Disable'**
+  String get staffDisableAction;
+
+  /// No description provided for @staffEnableAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable'**
+  String get staffEnableAction;
+
+  /// No description provided for @staffRevokeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get staffRevokeAction;
+
+  /// No description provided for @staffReissueAction.
+  ///
+  /// In en, this message translates to:
+  /// **'New link'**
+  String get staffReissueAction;
+
+  /// No description provided for @staffCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a staff account'**
+  String get staffCreateTitle;
+
+  /// No description provided for @staffCreateDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The new member gets a one-time link to set a password. It is shown once, after you create the account.'**
+  String get staffCreateDescription;
+
+  /// No description provided for @staffCreateSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get staffCreateSubmit;
+
+  /// No description provided for @staffEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'E-mail'**
+  String get staffEmailLabel;
+
+  /// No description provided for @staffNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Display name'**
+  String get staffNameLabel;
+
+  /// No description provided for @staffNameHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'2 to 40 characters'**
+  String get staffNameHelper;
+
+  /// No description provided for @staffRoleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get staffRoleLabel;
+
+  /// No description provided for @staffEmergencyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency admin account'**
+  String get staffEmergencyLabel;
+
+  /// No description provided for @staffEmergencyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Only with the super admin role.'**
+  String get staffEmergencyDescription;
+
+  /// No description provided for @staffNewRoleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'New role'**
+  String get staffNewRoleLabel;
+
+  /// No description provided for @staffRoleChangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the role'**
+  String get staffRoleChangeTitle;
+
+  /// No description provided for @staffRoleChangeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the new role of {name}. The change is recorded with your reason.'**
+  String staffRoleChangeDescription(String name);
+
+  /// No description provided for @staffRoleChangeSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Change role'**
+  String get staffRoleChangeSubmit;
+
+  /// No description provided for @staffRoleChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The role was changed'**
+  String get staffRoleChanged;
+
+  /// No description provided for @staffDisableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Disable the account'**
+  String get staffDisableTitle;
+
+  /// No description provided for @staffDisableDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can no longer sign in and every session is ended.'**
+  String staffDisableDescription(String name);
+
+  /// No description provided for @staffDisableSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Disable'**
+  String get staffDisableSubmit;
+
+  /// No description provided for @staffDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'The account was disabled'**
+  String get staffDisabled;
+
+  /// No description provided for @staffEnableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable the account'**
+  String get staffEnableTitle;
+
+  /// No description provided for @staffEnableDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can sign in again with the current password.'**
+  String staffEnableDescription(String name);
+
+  /// No description provided for @staffEnableSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable'**
+  String get staffEnableSubmit;
+
+  /// No description provided for @staffEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'The account was enabled'**
+  String get staffEnabled;
+
+  /// No description provided for @staffRevokeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out everywhere'**
+  String get staffRevokeTitle;
+
+  /// No description provided for @staffRevokeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Every session of {name} ends at once.'**
+  String staffRevokeDescription(String name);
+
+  /// No description provided for @staffRevokeSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get staffRevokeSubmit;
+
+  /// No description provided for @staffRevoked.
+  ///
+  /// In en, this message translates to:
+  /// **'The member was signed out everywhere'**
+  String get staffRevoked;
+
+  /// No description provided for @staffReissueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue a new setup link'**
+  String get staffReissueTitle;
+
+  /// No description provided for @staffReissueDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'For a forgotten password. The password of {name} stops working at once, earlier links are voided and every session ends. The new link is shown once.'**
+  String staffReissueDescription(String name);
+
+  /// No description provided for @staffReissueSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue link'**
+  String get staffReissueSubmit;
+
+  /// No description provided for @staffReissued.
+  ///
+  /// In en, this message translates to:
+  /// **'A new setup link was issued'**
+  String get staffReissued;
+
+  /// No description provided for @staffLinkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Setup link'**
+  String get staffLinkTitle;
+
+  /// No description provided for @staffLinkDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Hand this link to {name} privately. It works once and expires on {expires}.'**
+  String staffLinkDescription(String name, String expires);
+
+  /// No description provided for @staffLinkSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'One-time setup link'**
+  String get staffLinkSemantics;
+
+  /// No description provided for @staffLinkCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy link'**
+  String get staffLinkCopy;
+
+  /// No description provided for @staffLinkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied'**
+  String get staffLinkCopied;
+
+  /// No description provided for @staffLinkDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get staffLinkDone;
+
+  /// No description provided for @staffLinkOnceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown once'**
+  String get staffLinkOnceTitle;
+
+  /// No description provided for @staffLinkOnceMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Once you close this window the link cannot be shown again. A new one can be issued.'**
+  String get staffLinkOnceMessage;
 }
 
 class _AdminUsersLocalizationsDelegate

@@ -367,6 +367,580 @@ class AdminComplianceLocalizationsKk extends AdminComplianceLocalizations {
   String get actionLogSessionEmergency => 'Апаттық';
 
   @override
+  String get complianceEntryLegal => 'Құқықтық құжаттар';
+
+  @override
+  String get complianceEntryLegalDescription =>
+      'Шарттар, саясаттар және келісімдердің қазақ, орыс және ағылшын тілдеріндегі нұсқалары.';
+
+  @override
+  String get legalTitle => 'Құқықтық құжаттар';
+
+  @override
+  String get legalDescription =>
+      'Барлық құжаттың барлық нұсқасы. Мәтіндерді жазу, жариялау немесе күшіне енгізу үшін нұсқаны ашыңыз.';
+
+  @override
+  String get legalDescriptionReadOnly =>
+      'Барлық құжаттың барлық нұсқасы. Рөліңіз оларды оқи алады, бірақ өзгерте алмайды.';
+
+  @override
+  String get legalTableLabel => 'Құқықтық құжаттардың нұсқалары';
+
+  @override
+  String get legalEmptyTitle => 'Нұсқалар әлі жоқ';
+
+  @override
+  String get legalEmptyDescription => 'Құжатты бастау үшін жоба жасаңыз.';
+
+  @override
+  String get legalEmptyFilteredTitle => 'Сүзгілер бойынша ештеңе табылмады';
+
+  @override
+  String get legalNewVersion => 'Жаңа нұсқа';
+
+  @override
+  String get legalFilterType => 'Құжат';
+
+  @override
+  String get legalFilterStatus => 'Күйі';
+
+  @override
+  String get legalColumnType => 'Құжат';
+
+  @override
+  String get legalColumnVersion => 'Нұсқа';
+
+  @override
+  String get legalColumnState => 'Күйі';
+
+  @override
+  String get legalColumnEffective => 'Күшіне енеді';
+
+  @override
+  String get legalColumnConsent => 'Жаңа келісім';
+
+  @override
+  String get legalColumnLanguages => 'Мәтіндер';
+
+  @override
+  String get legalConsentAsked => 'Пайдаланушылардан сұралады';
+
+  @override
+  String get legalConsentNotAsked => 'Сұралмайды';
+
+  @override
+  String get legalTypeTermsOfService => 'Пайдаланушы келісімі';
+
+  @override
+  String get legalTypePrivacyPolicy => 'Құпиялылық саясаты';
+
+  @override
+  String get legalTypePersonalDataConsent => 'Жеке деректерді өңдеуге келісім';
+
+  @override
+  String get legalTypeConsentC2Location => 'Геолокацияға келісім';
+
+  @override
+  String get legalTypeConsentC5Marketing => 'Жарнамалық хабарламаларға келісім';
+
+  @override
+  String get legalTypeCommunityRules => 'Қауымдастық ережелері';
+
+  @override
+  String get legalTypeOrganizerTerms => 'Ұйымдастырушылар шарттары';
+
+  @override
+  String get legalTypeModerationPolicy => 'Модерация саясаты';
+
+  @override
+  String get legalStatusDraft => 'Жоба';
+
+  @override
+  String get legalStatusAnnounced => 'Жарияланды';
+
+  @override
+  String get legalStatusEffective => 'Күшінде';
+
+  @override
+  String get legalStatusSuperseded => 'Ауыстырылды';
+
+  @override
+  String get legalLanguageKk => 'Қазақша (KK)';
+
+  @override
+  String get legalLanguageRu => 'Орысша (RU)';
+
+  @override
+  String get legalLanguageEn => 'Ағылшынша (EN)';
+
+  @override
+  String get legalLanguageSwitch => 'Мәтін тілі';
+
+  @override
+  String get legalErrorTitle => 'Сақтау мүмкін болмады';
+
+  @override
+  String get legalErrorVersionExists => 'Құжаттың мұндай нұсқасы бұрыннан бар.';
+
+  @override
+  String get legalErrorVersionNotIncreasing =>
+      'Нұсқа құжаттың барлық бар нұсқасынан үлкен болуы керек.';
+
+  @override
+  String get legalErrorTextsMissing =>
+      'Алдымен қазақ және орыс тілдеріндегі мәтіндерді жазыңыз.';
+
+  @override
+  String get legalErrorNoticeTooShort =>
+      'Нұсқа кемінде 10 күнтізбелік күннен кейін күшіне енуі керек.';
+
+  @override
+  String get legalErrorAlreadyAnnounced =>
+      'Бұл құжаттың басқа нұсқасы бұрыннан жарияланған.';
+
+  @override
+  String get legalErrorNotDraft =>
+      'Тек жобаны өзгертуге болады. Бет ағымдағы күйді көрсетеді.';
+
+  @override
+  String get legalErrorNotFirstVersion =>
+      'Құжаттың тек бірінші нұсқасын бірден күшіне енгізуге болады. Бұл нұсқаны жариялаңыз.';
+
+  @override
+  String get legalErrorNotFound => 'Бұл нұсқа енді жоқ.';
+
+  @override
+  String get legalErrorValidation =>
+      'Кейбір өрістер дұрыс емес. Түзетіп, қайталап көріңіз.';
+
+  @override
+  String get legalCreateTitle => 'Жаңа нұсқа';
+
+  @override
+  String get legalCreateDescription =>
+      'Жоба жасайды. Одан кейін оның мәтіндерін жазыңыз.';
+
+  @override
+  String get legalCreateAction => 'Жоба жасау';
+
+  @override
+  String get legalCancel => 'Бас тарту';
+
+  @override
+  String get legalCreateTypeError => 'Құжатты таңдаңыз.';
+
+  @override
+  String get legalCreateVersionLabel => 'Нұсқа';
+
+  @override
+  String get legalCreateVersionHelper =>
+      'Негізгі және қосымша бөлік, мысалы 1.1. Нұсқа барлық бар нұсқадан үлкен болуы керек.';
+
+  @override
+  String get legalCreateVersionError =>
+      'Нұсқаны екі сан түрінде енгізіңіз, мысалы 1.1.';
+
+  @override
+  String get legalReconsentLabel => 'Пайдаланушылардан жаңа келісім сұрау';
+
+  @override
+  String get legalReconsentDescription =>
+      'Елеулі өзгеріс кезінде таңдаңыз: пайдаланушылардан келесі іске қосуда немесе кіруде сұралады.';
+
+  @override
+  String legalVersionHeading(String type, String version) {
+    return '$type $version';
+  }
+
+  @override
+  String get legalFactAnnounced => 'Жарияланған';
+
+  @override
+  String get legalFactEffective => 'Күшіне енеді';
+
+  @override
+  String get legalFactSuperseded => 'Ауыстырылған';
+
+  @override
+  String get legalAuthoritativeTitle => 'Қазақша және орысша мәтіндер негізгі';
+
+  @override
+  String get legalAuthoritativeMessage => 'Ағылшынша мәтін — көмекші аударма.';
+
+  @override
+  String get legalTextsMissingTitle => 'Мәтіндер жеткіліксіз';
+
+  @override
+  String get legalTextsMissingMessage =>
+      'Бұл нұсқаны жариялау немесе күшіне енгізу алдында қазақша және орысша мәтіндерді жазыңыз.';
+
+  @override
+  String get legalTextTitle => 'Тақырып';
+
+  @override
+  String get legalTextSummary => 'Негізгі шарттардың қысқаша мазмұны';
+
+  @override
+  String get legalTextSummaryHelper =>
+      'Пайдаланушылар толық мәтінді ашпас бұрын көретін мазмұн.';
+
+  @override
+  String get legalTextBody => 'Толық мәтін';
+
+  @override
+  String get legalTextBodyHelper => 'Markdown.';
+
+  @override
+  String get legalTextRequired => 'Бұл өріс міндетті.';
+
+  @override
+  String legalTextSave(String language) {
+    return 'Мәтінді сақтау ($language)';
+  }
+
+  @override
+  String get legalTextSaved => 'Мәтін сақталды.';
+
+  @override
+  String get legalTextMissing => 'Бұл тілде мәтін әлі жоқ.';
+
+  @override
+  String legalAnnounceTitle(String type, String version) {
+    return 'Жариялау: $type $version';
+  }
+
+  @override
+  String get legalAnnounceDescription =>
+      'Пайдаланушыларға хабарландыру жіберіледі. Нұсқа таңдалған күні, кемінде 10 күнтізбелік күннен кейін күшіне енеді.';
+
+  @override
+  String get legalAnnounceAction => 'Жариялау';
+
+  @override
+  String get legalAnnounceDateLabel => 'Күшіне енетін күн';
+
+  @override
+  String get legalAnnounceDateHelper => 'Кемінде 10 күнтізбелік күннен кейін.';
+
+  @override
+  String get legalAnnounceDateError =>
+      'Кемінде 10 күнтізбелік күннен кейінгі күнді таңдаңыз.';
+
+  @override
+  String legalPublishTitle(String type, String version) {
+    return 'Қазір күшіне енгізу: $type $version';
+  }
+
+  @override
+  String get legalPublishDescription =>
+      'Бұл құжаттың бірінші нұсқасы, сондықтан ол бірден күшіне енеді. Мұны болдырмау мүмкін емес.';
+
+  @override
+  String get legalPublishAction => 'Қазір күшіне енгізу';
+
+  @override
+  String get complianceEntryAppConfig => 'Қолданба нұсқалары және карта';
+
+  @override
+  String get complianceEntryAppConfigDescription =>
+      'Платформалар бойынша қолданбаның соңғы және ең төменгі нұсқасы және OpenStreetMap тайл баптаулары.';
+
+  @override
+  String get appConfigTitle => 'Қолданба нұсқалары және карта';
+
+  @override
+  String get appConfigUpdated => 'Жаңартылған';
+
+  @override
+  String get appConfigUrlError =>
+      'https:// немесе http:// деп басталатын веб-мекенжайды енгізіңіз.';
+
+  @override
+  String get appConfigErrorVersionOrder =>
+      'Ең төменгі нұсқа соңғы нұсқадан жоғары болмауы керек.';
+
+  @override
+  String get appConfigErrorTileUrl =>
+      'Тайл мекенжайында {z}, {x} және {y} болуы керек, басқа үлгілер болмауы керек.';
+
+  @override
+  String get appConfigErrorAttribution =>
+      'Авторлықты көрсетуде «© OpenStreetMap contributors» болуы керек.';
+
+  @override
+  String get appConfigErrorKeyUnknown => 'Мұндай параметр жоқ.';
+
+  @override
+  String get appConfigErrorValueType =>
+      'Мән бұл параметрдің түріне сәйкес келмейді.';
+
+  @override
+  String get appConfigErrorValidation =>
+      'Кейбір өрістер дұрыс емес. Түзетіп, қайталап көріңіз.';
+
+  @override
+  String get appPlatformIos => 'iOS';
+
+  @override
+  String get appPlatformAndroid => 'Android';
+
+  @override
+  String get appPlatformWeb => 'Веб';
+
+  @override
+  String get appVersionsTitle => 'Қолданба нұсқалары';
+
+  @override
+  String get appVersionsMandatoryTitle =>
+      'Ең төменгі нұсқаны көтеру жаңартуды міндетті етеді';
+
+  @override
+  String get appVersionsMandatoryMessage =>
+      'Ең төменгі нұсқадан ескі қолданбалар кез келген әрекеттен бұрын жаңартылуы керек. Соңғы нұсқаға жаңарту міндетті емес болып қалады.';
+
+  @override
+  String get appVersionEdit => 'Өзгерту';
+
+  @override
+  String appVersionEditSemantics(String platform) {
+    return 'Нұсқаларды өзгерту: $platform';
+  }
+
+  @override
+  String get appVersionLatest => 'Соңғы нұсқа';
+
+  @override
+  String get appVersionMinimum => 'Ең төменгі нұсқа';
+
+  @override
+  String get appVersionStoreUrl => 'Дүкендегі мекенжай';
+
+  @override
+  String appVersionDialogTitle(String platform) {
+    return 'Нұсқалар: $platform';
+  }
+
+  @override
+  String get appVersionDialogDescription =>
+      'Ең төменгі нұсқаны көтеру ескі қолданбалар үшін жаңартуды міндетті етеді.';
+
+  @override
+  String get appVersionSave => 'Нұсқаларды сақтау';
+
+  @override
+  String get appVersionFormatHelper => 'Үш сан, мысалы 1.4.0.';
+
+  @override
+  String get appVersionMinimumHelper =>
+      'Үш сан, мысалы 1.2.0. Соңғы нұсқадан жоғары емес.';
+
+  @override
+  String get appVersionFormatError =>
+      'Нұсқаны үш сан түрінде енгізіңіз, мысалы 1.4.0.';
+
+  @override
+  String get mapConfigTitle => 'Карта';
+
+  @override
+  String get mapConfigRulesTitle => 'Тек OpenStreetMap';
+
+  @override
+  String get mapConfigRulesMessage =>
+      'Тайл мекенжайында {z}, {x} және {y} болуы керек, ал авторлықты көрсетуде «© OpenStreetMap contributors» болуы керек. Карта сұраулары пайдаланушы идентификаторын ешқашан қамтымайды.';
+
+  @override
+  String get mapConfigTileUrl => 'Тайл мекенжайының үлгісі';
+
+  @override
+  String get mapConfigTileUrlHelper =>
+      'Мысалы, https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+
+  @override
+  String get mapConfigAttribution => 'Авторлықты көрсету';
+
+  @override
+  String get mapConfigAttributionHelper =>
+      '«© OpenStreetMap contributors» болуы керек.';
+
+  @override
+  String get mapConfigAttributionUrl => 'Авторлық сілтемесі';
+
+  @override
+  String get mapConfigMinZoom => 'Ең төменгі масштаб';
+
+  @override
+  String get mapConfigMaxZoom => 'Ең жоғары масштаб';
+
+  @override
+  String get mapConfigCenterLat => 'Әдепкі орталық, ендік';
+
+  @override
+  String get mapConfigCenterLng => 'Әдепкі орталық, бойлық';
+
+  @override
+  String get mapConfigNumberError =>
+      'Дұрыс санды енгізіңіз: масштаб 0-ден 22-ге дейін, ендік -90-нан 90-ға дейін, бойлық -180-ден 180-ге дейін.';
+
+  @override
+  String get mapConfigSave => 'Картаны сақтау';
+
+  @override
+  String get mapConfigSaved => 'Карта баптаулары сақталды.';
+
+  @override
+  String get complianceEntryServerConfig => 'Параметрлер және жұмыс күндері';
+
+  @override
+  String get complianceEntryServerConfigDescription =>
+      'Бапталатын сервер параметрлері және мерзімдер есептелетін жұмыс күндері күнтізбесі.';
+
+  @override
+  String get serverConfigTitle => 'Параметрлер және жұмыс күндері';
+
+  @override
+  String get serverConfigTabParameters => 'Параметрлер';
+
+  @override
+  String get serverConfigTabCalendar => 'Жұмыс күндері';
+
+  @override
+  String get parametersReviewTitle =>
+      'Кейбір іс-шаралар әрдайым қаралуда қалады';
+
+  @override
+  String get parametersReviewMessage =>
+      'Пилоттық режим қалай бапталса да, екі адамға арналған, жынысы бойынша шектелген және сәйкестігі екіұшты іс-шаралар қаралуда қалады.';
+
+  @override
+  String get parametersTitle => 'Сервер параметрлері';
+
+  @override
+  String get parametersDescription =>
+      'Серверді баптау үшін мәнді өзгертіңіз. Әр өзгеріс себебімен бірге жазылады.';
+
+  @override
+  String get parametersDescriptionReadOnly =>
+      'Рөліңіз параметрлерді оқи алады, бірақ өзгерте алмайды.';
+
+  @override
+  String get parametersTableLabel => 'Сервер параметрлері';
+
+  @override
+  String get parametersEmptyTitle => 'Параметрлер жоқ';
+
+  @override
+  String get parametersEmptyDescription =>
+      'Параметрлер модуль қосқан соң осы жерде пайда болады.';
+
+  @override
+  String get parametersColumnKey => 'Параметр';
+
+  @override
+  String get parametersColumnDescription => 'Не үшін';
+
+  @override
+  String get parametersColumnValue => 'Мәні';
+
+  @override
+  String get parameterOn => 'Қосулы';
+
+  @override
+  String get parameterOff => 'Өшірулі';
+
+  @override
+  String parameterEditSemantics(String key) {
+    return 'Өзгерту: $key';
+  }
+
+  @override
+  String parameterDialogTitle(String key) {
+    return 'Өзгерту: $key';
+  }
+
+  @override
+  String get parameterSave => 'Мәнді сақтау';
+
+  @override
+  String get parameterEnabled => 'Қосулы';
+
+  @override
+  String get parameterValue => 'Мәні';
+
+  @override
+  String get parameterNumberError => 'Бүтін сан енгізіңіз.';
+
+  @override
+  String get parameterReason => 'Себебі';
+
+  @override
+  String get parameterReasonHelper =>
+      '5-тен 1000 таңбаға дейін. Ол әрекеттер журналында сақталады.';
+
+  @override
+  String get parameterReasonError =>
+      '5-тен 1000 таңбаға дейінгі себепті жазыңыз.';
+
+  @override
+  String get calendarAppliesTitle => 'Өзгеріс осы сәттен бастап қолданылады';
+
+  @override
+  String get calendarAppliesMessage =>
+      'Ол өзгерістен кейін есептелген мерзімдерге қолданылады. Сақталған мерзімдер қайта есептелмейді.';
+
+  @override
+  String get calendarTitle => 'Жұмыс күндері күнтізбесі';
+
+  @override
+  String get calendarDescription =>
+      'Дүйсенбіден жұмаға дейінгі тәртіптен өзгеше күндер: мерекелер және ауыстырылған жұмыс күндері.';
+
+  @override
+  String get calendarTableLabel => 'Жұмыс күндері күнтізбесі';
+
+  @override
+  String get calendarEmptyTitle => 'Белгіленген күндер жоқ';
+
+  @override
+  String get calendarEmptyDescription =>
+      'Барлық күн дүйсенбіден жұмаға дейінгі тәртіппен жүреді.';
+
+  @override
+  String get calendarColumnDay => 'Күн';
+
+  @override
+  String get calendarColumnState => 'Күн түрі';
+
+  @override
+  String get calendarColumnNote => 'Ескертпе';
+
+  @override
+  String get calendarWorking => 'Жұмыс күні';
+
+  @override
+  String get calendarNonWorking => 'Демалыс күні';
+
+  @override
+  String get calendarMarkDay => 'Күнді белгілеу';
+
+  @override
+  String calendarEditSemantics(String day) {
+    return 'Өзгерту: $day';
+  }
+
+  @override
+  String get calendarDialogTitle => 'Күнді белгілеу';
+
+  @override
+  String get calendarSave => 'Күнді сақтау';
+
+  @override
+  String get calendarDayError => 'Күнді енгізіңіз.';
+
+  @override
+  String get calendarNoteError => 'Ескертпе 200 таңбаға дейін болуы мүмкін.';
+
+  @override
   String get complianceEntryIncidents => 'Қауіпсіздік инциденттері';
 
   @override

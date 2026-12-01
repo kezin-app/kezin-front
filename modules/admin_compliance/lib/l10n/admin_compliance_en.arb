@@ -139,6 +139,248 @@
   "complianceHomeEmptyTitle": "Nothing to open yet",
   "complianceHomeEmptyDescription": "The screens of this section that your role may use will appear here.",
   "actionLogSessionEmergency": "Emergency",
+  "complianceEntryLegal": "Legal documents",
+  "complianceEntryLegalDescription": "Versions of the terms, policies and consents in Kazakh, Russian and English.",
+  "legalTitle": "Legal documents",
+  "legalDescription": "Every version of every document. Open a version to write its texts, announce it or publish it.",
+  "legalDescriptionReadOnly": "Every version of every document. Your role reads them and cannot change them.",
+  "legalTableLabel": "Versions of legal documents",
+  "legalEmptyTitle": "No versions yet",
+  "legalEmptyDescription": "Create a draft to start a document.",
+  "legalEmptyFilteredTitle": "Nothing matches the filters",
+  "legalNewVersion": "New version",
+  "legalFilterType": "Document",
+  "legalFilterStatus": "State",
+  "legalColumnType": "Document",
+  "legalColumnVersion": "Version",
+  "legalColumnState": "State",
+  "legalColumnEffective": "Effective",
+  "legalColumnConsent": "New consent",
+  "legalColumnLanguages": "Texts",
+  "legalConsentAsked": "Users are asked",
+  "legalConsentNotAsked": "Not asked",
+  "legalTypeTermsOfService": "Terms of service",
+  "legalTypePrivacyPolicy": "Privacy policy",
+  "legalTypePersonalDataConsent": "Consent to personal data processing",
+  "legalTypeConsentC2Location": "Location consent",
+  "legalTypeConsentC5Marketing": "Marketing consent",
+  "legalTypeCommunityRules": "Community rules",
+  "legalTypeOrganizerTerms": "Organizer terms",
+  "legalTypeModerationPolicy": "Moderation policy",
+  "legalStatusDraft": "Draft",
+  "legalStatusAnnounced": "Announced",
+  "legalStatusEffective": "Effective",
+  "legalStatusSuperseded": "Superseded",
+  "legalLanguageKk": "Kazakh (KK)",
+  "legalLanguageRu": "Russian (RU)",
+  "legalLanguageEn": "English (EN)",
+  "legalLanguageSwitch": "Language of the text",
+  "legalErrorTitle": "Could not save",
+  "legalErrorVersionExists": "This version already exists for the document.",
+  "legalErrorVersionNotIncreasing": "The version must be greater than every existing version of the document.",
+  "legalErrorTextsMissing": "Write the Kazakh and Russian texts first.",
+  "legalErrorNoticeTooShort": "The version must take effect at least 10 calendar days from now.",
+  "legalErrorAlreadyAnnounced": "Another version of this document is already announced.",
+  "legalErrorNotDraft": "Only a draft can be changed. The page shows the current state.",
+  "legalErrorNotFirstVersion": "Only the first version of a document can be published at once. Announce this one instead.",
+  "legalErrorNotFound": "This version no longer exists.",
+  "legalErrorValidation": "Some fields are not valid. Correct them and try again.",
+  "legalCreateTitle": "New version",
+  "legalCreateDescription": "Creates a draft. Write its texts next.",
+  "legalCreateAction": "Create draft",
+  "legalCancel": "Cancel",
+  "legalCreateTypeError": "Choose a document.",
+  "legalCreateVersionLabel": "Version",
+  "legalCreateVersionHelper": "Major and minor, for example 1.1. It must be greater than every existing version.",
+  "legalCreateVersionError": "Enter the version as two numbers, for example 1.1.",
+  "legalReconsentLabel": "Ask users for new consent",
+  "legalReconsentDescription": "Choose it for a material change: users are asked at the next launch or sign-in.",
+  "legalVersionHeading": "{type} {version}",
+  "@legalVersionHeading": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "legalFactAnnounced": "Announced",
+  "legalFactEffective": "Takes effect",
+  "legalFactSuperseded": "Superseded",
+  "legalAuthoritativeTitle": "Kazakh and Russian are authoritative",
+  "legalAuthoritativeMessage": "The English text is a courtesy translation.",
+  "legalTextsMissingTitle": "Texts are missing",
+  "legalTextsMissingMessage": "Write the Kazakh and Russian texts before you announce or publish this version.",
+  "legalTextTitle": "Title",
+  "legalTextSummary": "Short summary of the key terms",
+  "legalTextSummaryHelper": "What users see before they open the full text.",
+  "legalTextBody": "Full text",
+  "legalTextBodyHelper": "Markdown.",
+  "legalTextRequired": "This field is required.",
+  "legalTextSave": "Save text ({language})",
+  "@legalTextSave": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "legalTextSaved": "Text saved.",
+  "legalTextMissing": "There is no text in this language yet.",
+  "legalAnnounceTitle": "Announce {type} {version}",
+  "@legalAnnounceTitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "legalAnnounceDescription": "Users get a notice. The version takes effect on the day you choose, at least 10 calendar days from now.",
+  "legalAnnounceAction": "Announce",
+  "legalAnnounceDateLabel": "Effective date",
+  "legalAnnounceDateHelper": "At least 10 calendar days from now.",
+  "legalAnnounceDateError": "Choose a date at least 10 calendar days from now.",
+  "legalPublishTitle": "Publish {type} {version} now",
+  "@legalPublishTitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "legalPublishDescription": "This is the first version of the document, so it takes effect at once. This cannot be undone.",
+  "legalPublishAction": "Publish now",
+  "complianceEntryAppConfig": "App versions and map",
+  "complianceEntryAppConfigDescription": "The latest and minimum app version per platform and the OpenStreetMap tile configuration.",
+  "appConfigTitle": "App versions and map",
+  "appConfigUpdated": "Updated",
+  "appConfigUrlError": "Enter a web address that starts with https:// or http://.",
+  "appConfigErrorVersionOrder": "The minimum version cannot be above the latest version.",
+  "appConfigErrorTileUrl": "The tile address must contain '{z}', '{x}' and '{y}' and no other placeholder.",
+  "appConfigErrorAttribution": "The attribution must contain «© OpenStreetMap contributors».",
+  "appConfigErrorKeyUnknown": "This parameter does not exist.",
+  "appConfigErrorValueType": "The value does not fit the type of this parameter.",
+  "appConfigErrorValidation": "Some fields are not valid. Correct them and try again.",
+  "appPlatformIos": "iOS",
+  "appPlatformAndroid": "Android",
+  "appPlatformWeb": "Web",
+  "appVersionsTitle": "App versions",
+  "appVersionsMandatoryTitle": "Raising the minimum makes the update mandatory",
+  "appVersionsMandatoryMessage": "Installs older than the minimum version must update before they do anything else. An update to the latest version stays optional.",
+  "appVersionEdit": "Change",
+  "appVersionEditSemantics": "Change the versions of {platform}",
+  "@appVersionEditSemantics": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "appVersionLatest": "Latest version",
+  "appVersionMinimum": "Minimum version",
+  "appVersionStoreUrl": "Store address",
+  "appVersionDialogTitle": "Versions of {platform}",
+  "@appVersionDialogTitle": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "appVersionDialogDescription": "Raising the minimum version makes the update mandatory for older installs.",
+  "appVersionSave": "Save versions",
+  "appVersionFormatHelper": "Three numbers, for example 1.4.0.",
+  "appVersionMinimumHelper": "Three numbers, for example 1.2.0. Not above the latest version.",
+  "appVersionFormatError": "Enter the version as three numbers, for example 1.4.0.",
+  "mapConfigTitle": "Map",
+  "mapConfigRulesTitle": "OpenStreetMap only",
+  "mapConfigRulesMessage": "The tile address needs '{z}', '{x}' and '{y}', and the attribution must say «© OpenStreetMap contributors». Map requests never carry a user identifier.",
+  "mapConfigTileUrl": "Tile address template",
+  "mapConfigTileUrlHelper": "For example https://tile.openstreetmap.org/'{z}'/'{x}'/'{y}'.png",
+  "mapConfigAttribution": "Attribution",
+  "mapConfigAttributionHelper": "Must contain «© OpenStreetMap contributors».",
+  "mapConfigAttributionUrl": "Attribution link",
+  "mapConfigMinZoom": "Minimum zoom",
+  "mapConfigMaxZoom": "Maximum zoom",
+  "mapConfigCenterLat": "Default centre, latitude",
+  "mapConfigCenterLng": "Default centre, longitude",
+  "mapConfigNumberError": "Enter a valid number: zoom from 0 to 22, latitude from -90 to 90, longitude from -180 to 180.",
+  "mapConfigSave": "Save map",
+  "mapConfigSaved": "Map configuration saved.",
+  "complianceEntryServerConfig": "Parameters and working days",
+  "complianceEntryServerConfigDescription": "Tunable server parameters and the working-day calendar behind the deadlines.",
+  "serverConfigTitle": "Parameters and working days",
+  "serverConfigTabParameters": "Parameters",
+  "serverConfigTabCalendar": "Working days",
+  "parametersReviewTitle": "Some events always stay in review",
+  "parametersReviewMessage": "Whatever the pilot review is set to, two-person events, gender-restricted events and events with an ambiguous match stay in review.",
+  "parametersTitle": "Server parameters",
+  "parametersDescription": "Change a value to tune the server. Every change is logged with its reason.",
+  "parametersDescriptionReadOnly": "Your role reads the parameters and cannot change them.",
+  "parametersTableLabel": "Server parameters",
+  "parametersEmptyTitle": "No parameters",
+  "parametersEmptyDescription": "Parameters appear here once a module adds them.",
+  "parametersColumnKey": "Parameter",
+  "parametersColumnDescription": "What it does",
+  "parametersColumnValue": "Value",
+  "parameterOn": "On",
+  "parameterOff": "Off",
+  "parameterEditSemantics": "Change {key}",
+  "@parameterEditSemantics": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "parameterDialogTitle": "Change {key}",
+  "@parameterDialogTitle": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "parameterSave": "Save value",
+  "parameterEnabled": "Enabled",
+  "parameterValue": "Value",
+  "parameterNumberError": "Enter a whole number.",
+  "parameterReason": "Reason",
+  "parameterReasonHelper": "5 to 1000 characters. It is kept in the action log.",
+  "parameterReasonError": "Write a reason of 5 to 1000 characters.",
+  "calendarAppliesTitle": "A change applies from now on",
+  "calendarAppliesMessage": "It applies to deadlines computed after the change. Deadlines already stored are not recomputed.",
+  "calendarTitle": "Working-day calendar",
+  "calendarDescription": "Days that differ from Monday to Friday: holidays and transferred working days.",
+  "calendarTableLabel": "Working-day calendar",
+  "calendarEmptyTitle": "No days marked",
+  "calendarEmptyDescription": "Every day follows Monday to Friday.",
+  "calendarColumnDay": "Day",
+  "calendarColumnState": "Kind of day",
+  "calendarColumnNote": "Note",
+  "calendarWorking": "Working day",
+  "calendarNonWorking": "Non-working day",
+  "calendarMarkDay": "Mark a day",
+  "calendarEditSemantics": "Change {day}",
+  "@calendarEditSemantics": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarDialogTitle": "Mark a day",
+  "calendarSave": "Save day",
+  "calendarDayError": "Enter a date.",
+  "calendarNoteError": "The note can have up to 200 characters.",
   "complianceEntryIncidents": "Security incidents",
   "complianceEntryIncidentsDescription": "Register an incident and follow the countdown to notify the authorized body.",
   "incidentsTitle": "Security incidents",

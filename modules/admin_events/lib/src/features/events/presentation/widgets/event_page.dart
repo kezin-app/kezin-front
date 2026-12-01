@@ -2,6 +2,7 @@ import 'package:admin_events/src/common/presentation/extensions/admin_events_con
 import 'package:admin_events/src/features/events/domain/entities/staff_event.dart';
 import 'package:admin_events/src/features/events/presentation/blocs/event/event_bloc.dart';
 import 'package:admin_events/src/features/events/presentation/extensions/event_formatter.dart';
+import 'package:admin_events/src/features/events/presentation/widgets/attendance_tab.dart';
 import 'package:admin_events/src/features/events/presentation/widgets/event_content_section.dart';
 import 'package:admin_events/src/features/events/presentation/widgets/event_header.dart';
 import 'package:admin_events/src/features/events/presentation/widgets/event_history_section.dart';
@@ -18,11 +19,12 @@ import 'package:material_ui/material_ui.dart';
 /// description and photos as written, and the state history. Every role
 /// reads it. While a refresh runs the page stays and a progress line shows
 /// above it.
-class EventPage extends StatelessWidget {
+class EventPage extends StatefulWidget {
   const EventPage({
     required this.event,
     required this.loadedAt,
     required this.refreshing,
+    this.caseId,
     super.key,
   });
 
@@ -30,10 +32,27 @@ class EventPage extends StatelessWidget {
   final DateTime loadedAt;
   final bool refreshing;
 
+  /// The dispute case the card is opened from, when there is one.
+  final String? caseId;
+
+  @override
+  State<EventPage> createState() => _EventPageState();
+}
+
+class _EventPageState extends State<EventPage> {
+  static const _details = 0;
+  static const _attendance = 1;
+
+  int _tab = _details;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final formatter = EventFormatter(l10n);
+    final event = widget.event;
+    final refreshing = widget.refreshing;
+    // A cancelled event has no Attendance tab (BRQ-13 A20).
+    final showAttendance = event.hasAttendanceTab && _tab == _attendance;
     return SingleChildScrollView(
       padding: const EdgeInsets.all(KezinSpacing.spacing24),
       child: Center(
@@ -67,12 +86,26 @@ class EventPage extends StatelessWidget {
                   ),
                 ],
               ),
-              EventOverviewSection(event: event, formatter: formatter),
-              EventReviewSection(event: event, formatter: formatter),
-              if (EventStatusSection.hasContent(event))
-                EventStatusSection(event: event, formatter: formatter),
-              EventContentSection(event: event),
-              EventHistorySection(event: event, formatter: formatter),
+              if (event.hasAttendanceTab)
+                KezinTabs(
+                  semanticLabel: l10n.eventTabsLabel,
+                  selectedIndex: showAttendance ? _attendance : _details,
+                  onChanged: (index) => setState(() => _tab = index),
+                  tabs: [
+                    KezinTab(label: l10n.eventTabDetails),
+                    KezinTab(label: l10n.eventTabAttendance),
+                  ],
+                ),
+              if (showAttendance)
+                AttendanceTab(eventId: event.eventId, caseId: widget.caseId)
+              else ...[
+                EventOverviewSection(event: event, formatter: formatter),
+                EventReviewSection(event: event, formatter: formatter),
+                if (EventStatusSection.hasContent(event))
+                  EventStatusSection(event: event, formatter: formatter),
+                EventContentSection(event: event),
+                EventHistorySection(event: event, formatter: formatter),
+              ],
             ],
           ),
         ),

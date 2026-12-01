@@ -1,6 +1,7 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_users/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_users/src/common/data/fakes/fake_user_seed.dart';
+import 'package:admin_users/src/common/data/fakes/fake_users_store.dart';
 import 'package:admin_users/src/features/data_requests/data/datasources/data_request_remote_data_source.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
@@ -19,11 +20,14 @@ import 'package:shared/admin_navigation.dart';
 /// Super admin register, verify and execute; Support and others read.
 @Singleton(as: DataRequestRemoteDataSource)
 class FakeDataRequestRemoteDataSource implements DataRequestRemoteDataSource {
-  FakeDataRequestRemoteDataSource(AdminStaffSessionContract session)
-    : this.withClock(
+  FakeDataRequestRemoteDataSource(
+    AdminStaffSessionContract session,
+    FakeUsersStore store,
+  ) : this.withClock(
         session,
         DateTime.now,
         delay: const Duration(milliseconds: 300),
+        store: store,
       );
 
   @visibleForTesting
@@ -31,7 +35,10 @@ class FakeDataRequestRemoteDataSource implements DataRequestRemoteDataSource {
     this._session,
     this._now, {
     this.delay = Duration.zero,
-  });
+    FakeUsersStore? store,
+  }) : _store = store ?? FakeUsersStore.withClock(_now);
+
+  final FakeUsersStore _store;
 
   final AdminStaffSessionContract _session;
   final DateTime Function() _now;
@@ -165,7 +172,7 @@ class FakeDataRequestRemoteDataSource implements DataRequestRemoteDataSource {
     required String requestId,
   }) async {
     await _wait();
-    _requireStaff(userId, write: true);
+    final staff = _requireStaff(userId, write: true);
     final request = _find(userId, requestId);
     if (request.status == AdminDataSubjectRequestStatus.awaitingVerification) {
       throw _error(userId, 'POST', 409, 'ADMIN_DSR_NOT_VERIFIED');
@@ -175,18 +182,16 @@ class FakeDataRequestRemoteDataSource implements DataRequestRemoteDataSource {
     }
     final now = _now().toUtc();
     final deletion = request.kind == AdminDataSubjectRequestKind.deletion;
+    final dueOn = _dateOf(
+      _addWorkingDays(now, deletion ? deletionWorkingDays : exportWorkingDays),
+    );
     final done = _copy(
       request,
       status: AdminDataSubjectRequestStatus.executed,
       executedAt: now,
-      dueOn: _dateOf(
-        _addWorkingDays(
-          now,
-          deletion ? deletionWorkingDays : exportWorkingDays,
-        ),
-      ),
+      dueOn: dueOn,
       exportId: deletion ? null : _nextId(),
-      deletionId: deletion ? _nextId() : null,
+      deletionId: deletion ? _store.startDeletion(userId, dueOn, staff) : null,
     );
     _replace(userId, done);
     return done;

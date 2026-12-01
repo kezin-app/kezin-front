@@ -33,6 +33,9 @@ void main() {
           ComplianceEntry.actionLog,
           ComplianceEntry.accessLog,
           ComplianceEntry.incidents,
+          ComplianceEntry.legalDocuments,
+          ComplianceEntry.appConfig,
+          ComplianceEntry.serverConfig,
         ]);
       }
     });
@@ -40,11 +43,18 @@ void main() {
     test('a moderator sees the action log, not the access log', () async {
       expect(await entriesOf(AdminStaffRole.moderator), [
         ComplianceEntry.actionLog,
+        ComplianceEntry.legalDocuments,
+        ComplianceEntry.appConfig,
+        ComplianceEntry.serverConfig,
       ]);
     });
 
-    test('support sees no log', () async {
-      expect(await entriesOf(AdminStaffRole.support), isEmpty);
+    test('support sees no log, only what it may read', () async {
+      expect(await entriesOf(AdminStaffRole.support), [
+        ComplianceEntry.legalDocuments,
+        ComplianceEntry.appConfig,
+        ComplianceEntry.serverConfig,
+      ]);
     });
 
     test('nobody signed in is unauthorized', () async {
@@ -83,9 +93,11 @@ void main() {
       expect(find.text('Security incidents'), findsNothing);
     });
 
-    testWidgets('support sees the empty state', (tester) async {
+    testWidgets('support sees the legal documents only', (tester) async {
       await pump(tester, AdminStaffRole.support);
-      expect(find.text('Nothing to open yet'), findsOneWidget);
+      expect(find.text('Legal documents'), findsOneWidget);
+      expect(find.text('Action log'), findsNothing);
+      expect(find.text('Access log'), findsNothing);
     });
   });
 }

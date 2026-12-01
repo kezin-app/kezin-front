@@ -9,6 +9,9 @@ import '../../../support/shell_harness.dart';
 
 /// What the shell keeps while the server has ended the session: the
 /// section and the sidebar layout the staff member chose.
+const _placesDescription =
+    'The catalog of popular places that Organizers pick for their events.';
+
 void main() {
   usePackageAssets();
 
@@ -31,7 +34,7 @@ void main() {
     await ShellHarness.settle(tester);
     await tester.tap(find.bySemanticsLabel('Collapse menu'));
     await ShellHarness.settle(tester);
-    expect(find.text('Places is coming soon'), findsOneWidget);
+    expect(find.text(_placesDescription), findsOneWidget);
     expect(collapsed(tester), isTrue);
   }
 
@@ -72,7 +75,7 @@ void main() {
 
     await endSessionAndSignIn(tester, admin);
 
-    expect(find.text('Places is coming soon'), findsOneWidget);
+    expect(find.text(_placesDescription), findsOneWidget);
     expect(collapsed(tester), isTrue);
   });
 

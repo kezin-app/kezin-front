@@ -1,0 +1,317 @@
+{
+  "@@locale": "en",
+  "placesTitle": "Places",
+  "placesDescription": "The catalog of popular places that Organizers pick for their events.",
+  "placesTableLabel": "Places table",
+  "placesArchiveNotice": "An archived place disappears from the picker. Events that already use it keep their address.",
+  "placesRefresh": "Refresh",
+  "placesRetry": "Retry",
+  "placesFilterAll": "All",
+  "placesFilterActive": "Active",
+  "placesFilterArchived": "Archived",
+  "placesFilterNotConfirmed": "Not confirmed for 90 days only",
+  "placesColumnName": "Name",
+  "placesColumnKind": "Kind",
+  "placesColumnSubtype": "Subtype",
+  "placesColumnDistrict": "District",
+  "placesColumnState": "State",
+  "placesColumnConfirmed": "Information",
+  "placesColumnUpdated": "Last change",
+  "placesColumnActions": "Actions",
+  "placeKindNature": "Nature",
+  "placeKindVenue": "Venue",
+  "placeSubtypeMountain": "Mountain",
+  "placeSubtypeTrail": "Trail",
+  "placeSubtypePark": "Park",
+  "placeSubtypeLake": "Lake",
+  "placeSubtypeCafe": "Cafe",
+  "placeSubtypeAnticafe": "Anticafe",
+  "placeSubtypeSportsHall": "Sports hall",
+  "placeSubtypeStudio": "Studio",
+  "placeSubtypeOther": "Other",
+  "placeStateActive": "Active",
+  "placeStateArchived": "Archived",
+  "placeConfirmedOn": "Info confirmed on {date}",
+  "@placeConfirmedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "placeNeverConfirmed": "Info never confirmed",
+  "placeNotConfirmed90Days": "Not confirmed for 90 days",
+  "placesEmptyTitle": "No places",
+  "placesEmptyDescription": "No place matches these filters.",
+  "placesErrorTitle": "Places did not load",
+  "placesErrorDescription": "Try again in a moment.",
+  "placesOfflineTitle": "No connection",
+  "placesOfflineDescription": "Connect to the internet and try again.",
+  "placesPagination": "Page {page} of {pages}",
+  "@placesPagination": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "pages": {
+        "type": "int"
+      }
+    }
+  },
+  "placesArchive": "Archive",
+  "placesRestore": "Restore",
+  "placesArchiveSemantics": "Archive {name}",
+  "@placesArchiveSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "placesRestoreSemantics": "Restore {name}",
+  "@placesRestoreSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "placesArchiveTitle": "Archive this place?",
+  "placesArchiveDescription": "The place disappears from the picker. Events that already use it keep their address and place card.",
+  "placesRestoreTitle": "Restore this place?",
+  "placesRestoreDescription": "The place returns to the picker.",
+  "placesReasonLabel": "Reason",
+  "placesReasonHelper": "5 to 1000 characters. The server logs it with your name and the time.",
+  "placesReasonError": "Enter 5 to 1000 characters.",
+  "placesCancel": "Cancel",
+  "placesArchived": "Place archived",
+  "placesRestored": "Place restored",
+  "placesActionErrorTitle": "The change was not saved",
+  "placesError": "Something went wrong. Try again.",
+  "placesErrorForbidden": "Your role cannot change places.",
+  "placesErrorNotFound": "This place no longer exists.",
+  "placesErrorArchived": "This place is already archived.",
+  "placesErrorNotArchived": "This place is not in the archive.",
+  "placesErrorReason": "Review the reason: it needs 5 to 1000 characters.",
+  "placesErrorSort": "This sort order is not available.",
+  "placesAdd": "Add place",
+  "placesEdit": "Edit",
+  "placesView": "Open",
+  "placesEditSemantics": "Edit {name}",
+  "@placesEditSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "placesViewSemantics": "Open {name}",
+  "@placesViewSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "placeFormBack": "Back to places",
+  "placeFormAddTitle": "Add a place",
+  "placeFormEditTitle": "Edit place",
+  "placeFormLoading": "Loading the place",
+  "placeFormLoadErrorTitle": "The place did not load",
+  "placeFormMissingDescription": "Go back to the list and pick another place.",
+  "placeFormReadOnlyRole": "Your role can read the catalog but not change it.",
+  "placeFormArchivedNotice": "This place is archived. Restore it from the list to change it.",
+  "placeFormConfirmationNotice": "Changing the hours, the exceptions or the access rules sets the confirmation date to today.",
+  "placeFormOrganizersNotice": "The server notifies the Organizers of upcoming events that fall outside the new hours, and logs every change with your name and the time.",
+  "placeFormSectionBasics": "Kind and place",
+  "placeFormSectionTexts": "Texts",
+  "placeFormSectionLocation": "Address and map point",
+  "placeFormSectionHours": "Opening hours",
+  "placeFormSectionAccess": "Access rules",
+  "placeFormSectionCategories": "Event categories",
+  "placeFormSubtype": "Subtype",
+  "placeFormCity": "City",
+  "placeFormDistrict": "District",
+  "placeFormDistrictHelper": "Leave empty: the district is taken from the map point.",
+  "placeFormLanguageRu": "RU",
+  "placeFormLanguageKk": "KK",
+  "placeFormLanguageEn": "EN",
+  "placeFormName": "Name",
+  "placeFormShortDescription": "Short description",
+  "placeFormDescription": "Description",
+  "placeFormHowToGet": "How to get there",
+  "placeFormTips": "Tips",
+  "placeFormTextHelper": "Write the Russian text first; Kazakh and English are optional and are never translated automatically.",
+  "placeFormAddress": "Address",
+  "placeFormChooseOnMap": "Choose on the map",
+  "placeFormPoint": "Map point: {lat}, {lng}",
+  "@placeFormPoint": {
+    "placeholders": {
+      "lat": {
+        "type": "String"
+      },
+      "lng": {
+        "type": "String"
+      }
+    }
+  },
+  "placeFormPointMissing": "No map point chosen yet.",
+  "placeFormPickerTitle": "Choose the place",
+  "placeFormPickerSearch": "Name or address",
+  "placeFormPickerSearchHint": "Type at least two letters",
+  "placeFormPickerEmpty": "Nothing found.",
+  "placeFormPickerCoordinates": "{lat}, {lng}",
+  "@placeFormPickerCoordinates": {
+    "placeholders": {
+      "lat": {
+        "type": "String"
+      },
+      "lng": {
+        "type": "String"
+      }
+    }
+  },
+  "placeFormPickerSelected": "Chosen place",
+  "placeFormPickerChoose": "Choose this place",
+  "placeFormPickerErrorTitle": "The search failed",
+  "placeFormPickerErrorMessage": "Try again in a moment.",
+  "placeFormPickerConfirm": "Done",
+  "placeFormHoursTitle": "Weekly hours",
+  "placeFormHoursHelper": "Add the intervals a day is open. A day with no interval is closed. A closing time before the opening time means after midnight.",
+  "placeFormDayClosed": "Closed",
+  "placeFormAddInterval": "Add interval",
+  "placeFormAddIntervalSemantics": "Add an interval on {day}",
+  "@placeFormAddIntervalSemantics": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "placeFormOpens": "Opens, {day}",
+  "@placeFormOpens": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "placeFormCloses": "Closes, {day}",
+  "@placeFormCloses": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "placeFormRemoveInterval": "Remove the interval on {day}",
+  "@placeFormRemoveInterval": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "placeWeekdayMonday": "Monday",
+  "placeWeekdayTuesday": "Tuesday",
+  "placeWeekdayWednesday": "Wednesday",
+  "placeWeekdayThursday": "Thursday",
+  "placeWeekdayFriday": "Friday",
+  "placeWeekdaySaturday": "Saturday",
+  "placeWeekdaySunday": "Sunday",
+  "placeFormExceptionsTitle": "Exceptions",
+  "placeFormExceptionsHelper": "Dates on which the hours differ from the week: a holiday, a day off, other hours.",
+  "placeFormAddException": "Add exception",
+  "placeFormExceptionDate": "Exception date",
+  "placeFormExceptionClosed": "Closed that day",
+  "placeFormExceptionNote": "Note",
+  "placeFormRemoveException": "Remove the exception",
+  "placeFormAccessTitle": "Access",
+  "placeFormSeasonText": "Season",
+  "placeFormSeasonStart": "Season starts",
+  "placeFormSeasonEnd": "Season ends",
+  "placeFormEntryText": "Entry",
+  "placeFormPassRequired": "A pass is required",
+  "placeFormCategories": "Event categories",
+  "placeFormCategoriesAdd": "Add category",
+  "placeFormSave": "Save",
+  "placeFormConfirm": "Information is still correct",
+  "placeFormSaved": "Place saved",
+  "placeFormConfirmed": "The confirmation date is now today",
+  "placeFormSaveErrorTitle": "The place was not saved",
+  "placeFormConfirmErrorTitle": "The date was not confirmed",
+  "placeFormIssuesSummary": "Some fields need your attention. They are marked below.",
+  "placeFormIssueRequired": "This field is required.",
+  "placeFormIssueTooLong": "The text is too long.",
+  "placeFormIssueRussianMissing": "Write the Russian text first.",
+  "placeFormIssueInvalid": "This value is not accepted.",
+  "placeFormErrorArchived": "This place is archived. Restore it to change it.",
+  "placeFormErrorKindFields": "A venue needs opening hours and a nature place needs access rules.",
+  "placeFormErrorHours": "The opening hours or the exceptions do not add up.",
+  "placeFormErrorPhoto": "A photo of this place is not accepted.",
+  "placeFormErrorPhotoAlt": "Every photo needs alt text in Russian, Kazakh and English.",
+  "placeFormErrorCatalog": "A city, district or category is not in the catalog.",
+  "placeFormErrorValidation": "Some values are not accepted. Review the form and try again.",
+  "placeFormSectionPhotos": "Photos",
+  "placeFormPhotosHelper": "Up to 10 photos, JPEG, PNG or HEIC, up to 10 MB each. The first photo is the cover. Every photo needs alt text in Russian, Kazakh and English.",
+  "placeFormPhotosFull": "The place has 10 photos. Remove one to add another.",
+  "placeFormPhotoUploadLabel": "Add a photo",
+  "placeFormPhotoUploadHint": "Drop a file here or choose one",
+  "placeFormPhotoChoose": "Choose a file",
+  "placeFormPhotoRequirements": "JPEG, PNG or HEIC, up to 10 MB",
+  "placeFormPhotoUploading": "Uploading the photo",
+  "placeFormPhotoRetry": "Try again",
+  "placeFormPhotoDismiss": "Dismiss",
+  "placeFormPhotoCover": "Cover",
+  "placeFormPhotoPosition": "Photo {position} of {count}",
+  "@placeFormPhotoPosition": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "placeFormPhotoAlt": "Alt text",
+  "placeFormPhotoAltHelper": "Describe the photo for people who use a screen reader.",
+  "placeFormPhotoAltMissing": "Write the alt text in Russian, Kazakh and English.",
+  "placeFormPhotoMoveUp": "Move photo {position} up",
+  "@placeFormPhotoMoveUp": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "placeFormPhotoMoveDown": "Move photo {position} down",
+  "@placeFormPhotoMoveDown": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "placeFormPhotoRemove": "Remove photo {position}",
+  "@placeFormPhotoRemove": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "placeFormPhotoDrag": "Drag photo {position} to change the order",
+  "@placeFormPhotoDrag": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "placeFormPhotoErrorTooLarge": "The file is larger than 10 MB.",
+  "placeFormPhotoErrorFormat": "Use a JPEG, PNG or HEIC file.",
+  "placeFormPhotoErrorUnreadable": "The file could not be read as an image.",
+  "placeFormPhotoErrorMissing": "The file did not reach the server. Try again.",
+  "placeFormPhotoErrorUnavailable": "The photo storage is unavailable. Try again in a moment."
+}

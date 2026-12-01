@@ -1,3 +1,5 @@
+import 'package:admin_events/src/features/events/presentation/blocs/attendance/attendance_bloc.dart';
+import 'package:admin_events/src/features/events/presentation/blocs/attendance_correction/attendance_correction_bloc.dart';
 import 'package:admin_events/src/features/events/presentation/blocs/event/event_bloc.dart';
 import 'package:admin_events/src/features/events/presentation/widgets/event_view.dart';
 import 'package:auto_route/auto_route.dart';
@@ -20,11 +22,17 @@ class AdminEventScreen extends StatelessWidget implements AutoRouteWrapper {
   final String? caseId;
 
   @override
-  Widget wrappedRoute(BuildContext context) => BlocProvider(
-    create: (context) => sl<EventBloc>()..add(EventStartedEvent(eventId)),
+  Widget wrappedRoute(BuildContext context) => MultiBlocProvider(
+    providers: [
+      BlocProvider(
+        create: (context) => sl<EventBloc>()..add(EventStartedEvent(eventId)),
+      ),
+      BlocProvider(create: (context) => sl<AttendanceBloc>()),
+      BlocProvider(create: (context) => sl<AttendanceCorrectionBloc>()),
+    ],
     child: this,
   );
 
   @override
-  Widget build(BuildContext context) => const EventView();
+  Widget build(BuildContext context) => EventView(caseId: caseId);
 }

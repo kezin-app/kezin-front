@@ -61,7 +61,7 @@ extension EventListItemMapper on api.AdminEventListItem {
 }
 
 extension EventPageMapper on api.AdminEventPageResponse {
-  EventPage toEntity() => EventPage(
+  EventSummaryPage toEntity() => EventSummaryPage(
     items: [for (final item in items) item.toEntity()],
     page: pagination.page,
     totalPages: pagination.totalPages < 1 ? 1 : pagination.totalPages,

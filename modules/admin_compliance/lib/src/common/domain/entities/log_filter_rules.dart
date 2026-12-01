@@ -21,6 +21,15 @@ abstract final class LogFilterRules {
     details: const FailureDetails(statusCode: 422),
   );
 
+  /// A `422` failure of [source] with the server's [errorCode].
+  static Failure unprocessable(String source, String errorCode) =>
+      AdminApiFailure(
+        source: source,
+        statusCode: 422,
+        errorCode: errorCode,
+        details: const FailureDetails(statusCode: 422),
+      );
+
   /// A `403 FORBIDDEN` failure of [source]: the role may not use the
   /// operation, so no request is made.
   static Failure forbidden(String source) => AdminApiFailure(

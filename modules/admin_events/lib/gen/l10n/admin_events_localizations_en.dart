@@ -409,4 +409,226 @@ class AdminEventsLocalizationsEn extends AdminEventsLocalizations {
 
   @override
   String get eventOpenCase => 'Open the case';
+
+  @override
+  String get eventTabsLabel => 'Event sections';
+
+  @override
+  String get eventTabDetails => 'Details';
+
+  @override
+  String get eventTabAttendance => 'Attendance';
+
+  @override
+  String get attendanceLoading => 'Loading the attendance';
+
+  @override
+  String get attendanceErrorTitle => 'Attendance did not load';
+
+  @override
+  String get attendanceUnavailableTitle => 'Attendance is not available';
+
+  @override
+  String get attendanceUnavailableDescription =>
+      'A cancelled or unpublished event has no attendance.';
+
+  @override
+  String attendanceInsideWindowTitle(String time) {
+    return 'Read-only until $time';
+  }
+
+  @override
+  String get attendanceInsideWindowMessage =>
+      'The Organizer corrects the records in the app until the event ends plus 24 hours. Staff can correct them after that.';
+
+  @override
+  String get attendanceRoleReadOnlyTitle => 'Your role reads attendance only';
+
+  @override
+  String get attendanceRoleReadOnlyMessage =>
+      'Moderators and administrators correct the records.';
+
+  @override
+  String get attendanceFactWindow => 'The Organizer\'s window closes';
+
+  @override
+  String get attendanceFactRecords => 'Participant records';
+
+  @override
+  String get attendanceFactConfirmations => 'Confirmations';
+
+  @override
+  String get attendanceTableLabel => 'Attendance of the event';
+
+  @override
+  String get attendanceColumnPerson => 'Person';
+
+  @override
+  String get attendanceColumnRecord => 'Record';
+
+  @override
+  String get attendanceColumnMethods => 'Methods';
+
+  @override
+  String get attendanceColumnCreatedBy => 'Created by';
+
+  @override
+  String get attendanceColumnCreatedAt => 'Created';
+
+  @override
+  String get attendanceColumnCorrections => 'Corrections';
+
+  @override
+  String get attendanceNoCorrections => 'No corrections';
+
+  @override
+  String get attendanceEmptyTitle => 'No participants';
+
+  @override
+  String get attendanceEmptyDescription => 'Nobody has joined this event.';
+
+  @override
+  String get attendanceRecorded => 'Recorded';
+
+  @override
+  String get attendanceNoRecord => 'No record';
+
+  @override
+  String get attendanceMethodQr => 'QR code';
+
+  @override
+  String get attendanceMethodCheckoff => 'Check-off by the Organizer';
+
+  @override
+  String get attendanceMethodModerator => 'Moderator';
+
+  @override
+  String get attendanceMethodAuthor => 'Author';
+
+  @override
+  String get attendanceActorParticipant => 'Participant';
+
+  @override
+  String attendanceActor(String name, String role) {
+    return '$name ($role)';
+  }
+
+  @override
+  String attendanceOrganizerRow(String name) {
+    return '$name (Organizer)';
+  }
+
+  @override
+  String get attendanceAuthorLocked => 'Automatic record, read-only';
+
+  @override
+  String get attendanceCorrectionAdded => 'Added';
+
+  @override
+  String get attendanceCorrectionRemoved => 'Removed';
+
+  @override
+  String get attendanceCorrectionFromCase => 'From a dispute case';
+
+  @override
+  String get attendanceColumnActions => 'Actions';
+
+  @override
+  String get attendanceAdd => 'Add record';
+
+  @override
+  String get attendanceRemove => 'Remove record';
+
+  @override
+  String attendanceAddSemantics(String name) {
+    return 'Add an attendance record for $name';
+  }
+
+  @override
+  String attendanceRemoveSemantics(String name) {
+    return 'Remove the attendance record of $name';
+  }
+
+  @override
+  String get attendanceCancel => 'Cancel';
+
+  @override
+  String attendanceAddTitle(String name) {
+    return 'Add a record for $name';
+  }
+
+  @override
+  String attendanceRemoveTitle(String name) {
+    return 'Remove the record of $name';
+  }
+
+  @override
+  String get attendanceAddDescription =>
+      'The record is added with the method moderator. Reliability, the attendance rate and the metrics are recalculated by the server. The correction is logged and cannot be edited or deleted.';
+
+  @override
+  String get attendanceRemoveDescription =>
+      'The record is removed. Reliability, the attendance rate and the metrics are recalculated by the server. The correction is logged and cannot be edited or deleted.';
+
+  @override
+  String get attendanceReasonLabel => 'Reason';
+
+  @override
+  String get attendanceReasonHelper =>
+      'Say why the record changes, 5 to 500 characters.';
+
+  @override
+  String get attendanceCorrectionReasonError =>
+      'Write a reason of 5 to 500 characters.';
+
+  @override
+  String get attendanceLinkedToCase =>
+      'The correction is linked to the dispute case.';
+
+  @override
+  String get attendanceCorrectionErrorTitle => 'The record was not changed';
+
+  @override
+  String get attendanceCorrectionError =>
+      'The correction could not be saved. Try again in a moment.';
+
+  @override
+  String get attendanceErrorNotParticipant =>
+      'This person was not a participant of the event, so they cannot get a record.';
+
+  @override
+  String get attendanceErrorAuthorLocked =>
+      'The Organizer\'s automatic record cannot be changed.';
+
+  @override
+  String get attendanceErrorAlreadyExists =>
+      'This person already has a record. The tab is reloaded.';
+
+  @override
+  String get attendanceErrorRecordNotFound =>
+      'This person has no record to remove. The tab is reloaded.';
+
+  @override
+  String get attendanceErrorWindowOpen =>
+      'The Organizer can still correct the records in the app. The tab is reloaded.';
+
+  @override
+  String get attendanceErrorCaseLinkInvalid =>
+      'The dispute case does not match this event.';
+
+  @override
+  String get attendanceAddedSnackbar => 'Record added.';
+
+  @override
+  String get attendanceRemovedSnackbar => 'Record removed.';
+
+  @override
+  String get attendanceFromCaseTitle => 'Opened from a dispute case';
+
+  @override
+  String get attendanceFromCaseMessage =>
+      'Corrections are linked to the case. Return to it to reply to the reporter within its deadline.';
+
+  @override
+  String get attendanceReturnToCase => 'Return to the case';
 }

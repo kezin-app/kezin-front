@@ -26,7 +26,7 @@ void main() {
 
   test(
     'admin_analytics, admin_auth, admin_compliance, admin_events, '
-    'admin_moderation, admin_users and admin_app may use admin_api',
+    'admin_moderation, admin_places, admin_users and admin_app may use admin_api',
     () {
       final architecture = _architecture(workspace);
       expect(_modulesAllowing(architecture, 'admin_api'), {
@@ -35,6 +35,7 @@ void main() {
         'admin_compliance',
         'admin_events',
         'admin_moderation',
+        'admin_places',
         'admin_users',
       });
       expect(

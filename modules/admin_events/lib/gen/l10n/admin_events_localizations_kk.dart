@@ -414,4 +414,225 @@ class AdminEventsLocalizationsKk extends AdminEventsLocalizations {
 
   @override
   String get eventOpenCase => 'Өтінішті ашу';
+
+  @override
+  String get eventTabsLabel => 'Іс-шара бөлімдері';
+
+  @override
+  String get eventTabDetails => 'Мәліметтер';
+
+  @override
+  String get eventTabAttendance => 'Қатысу';
+
+  @override
+  String get attendanceLoading => 'Қатысу жүктелуде';
+
+  @override
+  String get attendanceErrorTitle => 'Қатысу жүктелмеді';
+
+  @override
+  String get attendanceUnavailableTitle => 'Қатысу қолжетімсіз';
+
+  @override
+  String get attendanceUnavailableDescription =>
+      'Бас тартылған немесе жарияланбаған кездесуде қатысу жоқ.';
+
+  @override
+  String attendanceInsideWindowTitle(String time) {
+    return '$time дейін тек оқуға';
+  }
+
+  @override
+  String get attendanceInsideWindowMessage =>
+      'Ұйымдастырушы кездесу аяқталғаннан кейін 24 сағатқа дейін белгілерді қосымшада түзетеді. Содан кейін оларды қызметкерлер түзете алады.';
+
+  @override
+  String get attendanceRoleReadOnlyTitle => 'Рөліңіз қатысуды тек оқи алады';
+
+  @override
+  String get attendanceRoleReadOnlyMessage =>
+      'Белгілерді модераторлар мен әкімшілер түзетеді.';
+
+  @override
+  String get attendanceFactWindow => 'Ұйымдастырушы терезесі жабылады';
+
+  @override
+  String get attendanceFactRecords => 'Қатысушылар белгілері';
+
+  @override
+  String get attendanceFactConfirmations => 'Растаулар';
+
+  @override
+  String get attendanceTableLabel => 'Кездесудің қатысуы';
+
+  @override
+  String get attendanceColumnPerson => 'Адам';
+
+  @override
+  String get attendanceColumnRecord => 'Белгі';
+
+  @override
+  String get attendanceColumnMethods => 'Тәсілдер';
+
+  @override
+  String get attendanceColumnCreatedBy => 'Кім белгіледі';
+
+  @override
+  String get attendanceColumnCreatedAt => 'Қашан';
+
+  @override
+  String get attendanceColumnCorrections => 'Түзетулер';
+
+  @override
+  String get attendanceNoCorrections => 'Түзетулер жоқ';
+
+  @override
+  String get attendanceEmptyTitle => 'Қатысушылар жоқ';
+
+  @override
+  String get attendanceEmptyDescription => 'Бұл кездесуге ешкім қосылмаған.';
+
+  @override
+  String get attendanceRecorded => 'Белгіленген';
+
+  @override
+  String get attendanceNoRecord => 'Белгі жоқ';
+
+  @override
+  String get attendanceMethodQr => 'QR-код';
+
+  @override
+  String get attendanceMethodCheckoff => 'Ұйымдастырушы белгісі';
+
+  @override
+  String get attendanceMethodModerator => 'Модератор';
+
+  @override
+  String get attendanceMethodAuthor => 'Автор';
+
+  @override
+  String get attendanceActorParticipant => 'Қатысушы';
+
+  @override
+  String attendanceActor(String name, String role) {
+    return '$name ($role)';
+  }
+
+  @override
+  String attendanceOrganizerRow(String name) {
+    return '$name (ұйымдастырушы)';
+  }
+
+  @override
+  String get attendanceAuthorLocked => 'Автоматты белгі, тек оқуға';
+
+  @override
+  String get attendanceCorrectionAdded => 'Қосылды';
+
+  @override
+  String get attendanceCorrectionRemoved => 'Жойылды';
+
+  @override
+  String get attendanceCorrectionFromCase => 'Дау өтініші бойынша';
+
+  @override
+  String get attendanceColumnActions => 'Әрекеттер';
+
+  @override
+  String get attendanceAdd => 'Белгі қосу';
+
+  @override
+  String get attendanceRemove => 'Белгіні жою';
+
+  @override
+  String attendanceAddSemantics(String name) {
+    return '$name үшін қатысу белгісін қосу';
+  }
+
+  @override
+  String attendanceRemoveSemantics(String name) {
+    return '$name қатысу белгісін жою';
+  }
+
+  @override
+  String get attendanceCancel => 'Бас тарту';
+
+  @override
+  String attendanceAddTitle(String name) {
+    return '$name үшін белгі қосу';
+  }
+
+  @override
+  String attendanceRemoveTitle(String name) {
+    return '$name белгісін жою';
+  }
+
+  @override
+  String get attendanceAddDescription =>
+      'Белгі «модератор» тәсілімен қосылады. Сенімділікті, қатысу пайызын және метрикаларды сервер қайта есептейді. Түзету журналға жазылады, оны өзгертуге немесе жоюға болмайды.';
+
+  @override
+  String get attendanceRemoveDescription =>
+      'Белгі жойылады. Сенімділікті, қатысу пайызын және метрикаларды сервер қайта есептейді. Түзету журналға жазылады, оны өзгертуге немесе жоюға болмайды.';
+
+  @override
+  String get attendanceReasonLabel => 'Себебі';
+
+  @override
+  String get attendanceReasonHelper =>
+      'Белгі неге өзгеретінін жазыңыз, 5-тен 500 таңбаға дейін.';
+
+  @override
+  String get attendanceCorrectionReasonError =>
+      'Себепті 5-тен 500 таңбаға дейін жазыңыз.';
+
+  @override
+  String get attendanceLinkedToCase => 'Түзету дау өтінішіне байланады.';
+
+  @override
+  String get attendanceCorrectionErrorTitle => 'Белгі өзгертілмеді';
+
+  @override
+  String get attendanceCorrectionError =>
+      'Түзетуді сақтау мүмкін болмады. Сәлден кейін қайталап көріңіз.';
+
+  @override
+  String get attendanceErrorNotParticipant =>
+      'Бұл адам кездесу қатысушысы болмаған, сондықтан оған белгі қою мүмкін емес.';
+
+  @override
+  String get attendanceErrorAuthorLocked =>
+      'Ұйымдастырушының автоматты белгісін өзгертуге болмайды.';
+
+  @override
+  String get attendanceErrorAlreadyExists =>
+      'Бұл адамда белгі бар. Қойынды жаңартылды.';
+
+  @override
+  String get attendanceErrorRecordNotFound =>
+      'Бұл адамда жоятын белгі жоқ. Қойынды жаңартылды.';
+
+  @override
+  String get attendanceErrorWindowOpen =>
+      'Ұйымдастырушы белгілерді әлі қосымшада түзете алады. Қойынды жаңартылды.';
+
+  @override
+  String get attendanceErrorCaseLinkInvalid =>
+      'Дау өтініші бұл кездесуге қатысты емес.';
+
+  @override
+  String get attendanceAddedSnackbar => 'Белгі қосылды.';
+
+  @override
+  String get attendanceRemovedSnackbar => 'Белгі жойылды.';
+
+  @override
+  String get attendanceFromCaseTitle => 'Дау өтінішінен ашылды';
+
+  @override
+  String get attendanceFromCaseMessage =>
+      'Түзетулер өтінішке байланады. Шағым авторына мерзімінде жауап беру үшін оған оралыңыз.';
+
+  @override
+  String get attendanceReturnToCase => 'Өтінішке оралу';
 }

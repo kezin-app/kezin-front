@@ -87,6 +87,7 @@ jobs:
             modules/admin_compliance \
             modules/admin_events \
             modules/admin_moderation \
+            modules/admin_places \
             modules/admin_users \
             modules/core \
             modules/design_system \
@@ -122,6 +123,7 @@ jobs:
             modules/admin_compliance
             modules/admin_events
             modules/admin_moderation
+            modules/admin_places
             modules/admin_users
             modules/core
             modules/design_system
@@ -161,6 +163,7 @@ jobs:
             --root modules/admin_compliance \
             --root modules/admin_events \
             --root modules/admin_moderation \
+            --root modules/admin_places \
             --root modules/admin_users \
             --root modules/core \
             --root modules/design_system \
@@ -198,6 +201,7 @@ jobs:
             modules/admin_compliance
             modules/admin_events
             modules/admin_moderation
+            modules/admin_places
             modules/admin_users
             modules/core
             modules/design_system

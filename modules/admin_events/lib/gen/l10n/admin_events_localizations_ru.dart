@@ -412,4 +412,228 @@ class AdminEventsLocalizationsRu extends AdminEventsLocalizations {
 
   @override
   String get eventOpenCase => 'Открыть обращение';
+
+  @override
+  String get eventTabsLabel => 'Разделы события';
+
+  @override
+  String get eventTabDetails => 'Сведения';
+
+  @override
+  String get eventTabAttendance => 'Посещаемость';
+
+  @override
+  String get attendanceLoading => 'Загрузка посещаемости';
+
+  @override
+  String get attendanceErrorTitle => 'Посещаемость не загрузилась';
+
+  @override
+  String get attendanceUnavailableTitle => 'Посещаемость недоступна';
+
+  @override
+  String get attendanceUnavailableDescription =>
+      'У отменённой или неопубликованной встречи нет посещаемости.';
+
+  @override
+  String attendanceInsideWindowTitle(String time) {
+    return 'Только чтение до $time';
+  }
+
+  @override
+  String get attendanceInsideWindowMessage =>
+      'Организатор исправляет отметки в приложении, пока не пройдёт 24 часа после окончания встречи. После этого их может исправить персонал.';
+
+  @override
+  String get attendanceRoleReadOnlyTitle =>
+      'Ваша роль только читает посещаемость';
+
+  @override
+  String get attendanceRoleReadOnlyMessage =>
+      'Отметки исправляют модераторы и администраторы.';
+
+  @override
+  String get attendanceFactWindow => 'Окно организатора закрывается';
+
+  @override
+  String get attendanceFactRecords => 'Отметок участников';
+
+  @override
+  String get attendanceFactConfirmations => 'Подтверждений';
+
+  @override
+  String get attendanceTableLabel => 'Посещаемость встречи';
+
+  @override
+  String get attendanceColumnPerson => 'Человек';
+
+  @override
+  String get attendanceColumnRecord => 'Отметка';
+
+  @override
+  String get attendanceColumnMethods => 'Способы';
+
+  @override
+  String get attendanceColumnCreatedBy => 'Кто отметил';
+
+  @override
+  String get attendanceColumnCreatedAt => 'Когда';
+
+  @override
+  String get attendanceColumnCorrections => 'Исправления';
+
+  @override
+  String get attendanceNoCorrections => 'Исправлений нет';
+
+  @override
+  String get attendanceEmptyTitle => 'Участников нет';
+
+  @override
+  String get attendanceEmptyDescription =>
+      'Никто не присоединился к этой встрече.';
+
+  @override
+  String get attendanceRecorded => 'Отмечено';
+
+  @override
+  String get attendanceNoRecord => 'Нет отметки';
+
+  @override
+  String get attendanceMethodQr => 'QR-код';
+
+  @override
+  String get attendanceMethodCheckoff => 'Отметка организатора';
+
+  @override
+  String get attendanceMethodModerator => 'Модератор';
+
+  @override
+  String get attendanceMethodAuthor => 'Автор';
+
+  @override
+  String get attendanceActorParticipant => 'Участник';
+
+  @override
+  String attendanceActor(String name, String role) {
+    return '$name ($role)';
+  }
+
+  @override
+  String attendanceOrganizerRow(String name) {
+    return '$name (организатор)';
+  }
+
+  @override
+  String get attendanceAuthorLocked => 'Автоматическая отметка, только чтение';
+
+  @override
+  String get attendanceCorrectionAdded => 'Добавлена';
+
+  @override
+  String get attendanceCorrectionRemoved => 'Удалена';
+
+  @override
+  String get attendanceCorrectionFromCase => 'По спорному обращению';
+
+  @override
+  String get attendanceColumnActions => 'Действия';
+
+  @override
+  String get attendanceAdd => 'Добавить отметку';
+
+  @override
+  String get attendanceRemove => 'Удалить отметку';
+
+  @override
+  String attendanceAddSemantics(String name) {
+    return 'Добавить отметку о посещении для $name';
+  }
+
+  @override
+  String attendanceRemoveSemantics(String name) {
+    return 'Удалить отметку о посещении у $name';
+  }
+
+  @override
+  String get attendanceCancel => 'Отмена';
+
+  @override
+  String attendanceAddTitle(String name) {
+    return 'Добавить отметку для $name';
+  }
+
+  @override
+  String attendanceRemoveTitle(String name) {
+    return 'Удалить отметку у $name';
+  }
+
+  @override
+  String get attendanceAddDescription =>
+      'Отметка добавится со способом «модератор». Надёжность, процент посещаемости и метрики пересчитает сервер. Исправление попадёт в журнал, его нельзя изменить или удалить.';
+
+  @override
+  String get attendanceRemoveDescription =>
+      'Отметка будет удалена. Надёжность, процент посещаемости и метрики пересчитает сервер. Исправление попадёт в журнал, его нельзя изменить или удалить.';
+
+  @override
+  String get attendanceReasonLabel => 'Причина';
+
+  @override
+  String get attendanceReasonHelper =>
+      'Напишите, почему меняется отметка, от 5 до 500 символов.';
+
+  @override
+  String get attendanceCorrectionReasonError =>
+      'Напишите причину от 5 до 500 символов.';
+
+  @override
+  String get attendanceLinkedToCase =>
+      'Исправление будет привязано к спорному обращению.';
+
+  @override
+  String get attendanceCorrectionErrorTitle => 'Отметка не изменена';
+
+  @override
+  String get attendanceCorrectionError =>
+      'Не удалось сохранить исправление. Попробуйте ещё раз чуть позже.';
+
+  @override
+  String get attendanceErrorNotParticipant =>
+      'Этот человек не был участником встречи, поэтому отметку ему поставить нельзя.';
+
+  @override
+  String get attendanceErrorAuthorLocked =>
+      'Автоматическую отметку организатора изменить нельзя.';
+
+  @override
+  String get attendanceErrorAlreadyExists =>
+      'У этого человека уже есть отметка. Вкладка обновлена.';
+
+  @override
+  String get attendanceErrorRecordNotFound =>
+      'У этого человека нет отметки для удаления. Вкладка обновлена.';
+
+  @override
+  String get attendanceErrorWindowOpen =>
+      'Организатор ещё может исправлять отметки в приложении. Вкладка обновлена.';
+
+  @override
+  String get attendanceErrorCaseLinkInvalid =>
+      'Спорное обращение не относится к этой встрече.';
+
+  @override
+  String get attendanceAddedSnackbar => 'Отметка добавлена.';
+
+  @override
+  String get attendanceRemovedSnackbar => 'Отметка удалена.';
+
+  @override
+  String get attendanceFromCaseTitle => 'Открыто из спорного обращения';
+
+  @override
+  String get attendanceFromCaseMessage =>
+      'Исправления привязываются к обращению. Вернитесь к нему, чтобы ответить автору жалобы в срок.';
+
+  @override
+  String get attendanceReturnToCase => 'Вернуться к обращению';
 }

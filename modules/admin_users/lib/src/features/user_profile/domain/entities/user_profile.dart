@@ -4,6 +4,10 @@ import 'package:equatable/equatable.dart';
 
 enum UserSignInMethod { sms, apple, google }
 
+/// Who set the Commercial badge: the user, or a moderator (a badge a
+/// moderator set cannot be turned off by the user; BRQ-02 S7, A11).
+enum UserCommercialSetBy { user, moderator }
+
 /// The consents the profile shows (BRQ-13 S3 step 2): C1 (personal data),
 /// C2 (location), C5 (marketing).
 enum UserConsentType { c1, c2, c5 }
@@ -122,6 +126,7 @@ final class UserProfile extends Equatable {
     this.statusReason,
     this.deletionDueOn,
     this.linkedCaseId,
+    this.commercialSetBy,
   });
 
   final String userId;
@@ -141,6 +146,9 @@ final class UserProfile extends Equatable {
   final List<UserSignInMethod> signInMethods;
   final bool phoneVerified;
   final bool isCommercial;
+
+  /// Who set the badge; null when it is not set.
+  final UserCommercialSetBy? commercialSetBy;
   final DateTime createdAt;
 
   /// The day an account in deletion is erased, as the server sent it.
@@ -165,6 +173,7 @@ final class UserProfile extends Equatable {
     signInMethods,
     phoneVerified,
     isCommercial,
+    commercialSetBy,
     createdAt,
     deletionDueOn,
     stats,
@@ -180,6 +189,8 @@ final class OpenedUserProfile extends Equatable {
     required this.profile,
     required this.canApplyAction,
     this.canOpenDataRequests = false,
+    this.canManageHolds = false,
+    this.canSetCommercial = false,
   });
 
   final UserProfile profile;
@@ -192,6 +203,20 @@ final class OpenedUserProfile extends Equatable {
   /// user; moderators do not (BRQ-13 4.2).
   final bool canOpenDataRequests;
 
+  /// Super admins, admins and moderators place and release legal holds;
+  /// support is read-only (BRQ-13 A11, 4.2).
+  final bool canManageHolds;
+
+  /// Super admins, admins and moderators set or clear the Commercial badge;
+  /// support does not see the control (BRQ-02 S7, A11).
+  final bool canSetCommercial;
+
   @override
-  List<Object?> get props => [profile, canApplyAction, canOpenDataRequests];
+  List<Object?> get props => [
+    profile,
+    canApplyAction,
+    canOpenDataRequests,
+    canManageHolds,
+    canSetCommercial,
+  ];
 }

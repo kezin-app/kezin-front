@@ -772,4 +772,395 @@ class AdminUsersLocalizationsRu extends AdminUsersLocalizations {
 
   @override
   String get dsrDeletionStarted => 'Удаление запущено: вход заблокирован';
+
+  @override
+  String get failLegalHoldNotFound => 'Юридическое удержание не найдено.';
+
+  @override
+  String get failLegalHoldAlreadyReleased =>
+      'Это юридическое удержание уже снято.';
+
+  @override
+  String get profileHoldPlace => 'Установить юридическое удержание';
+
+  @override
+  String get profileHoldRelease => 'Снять';
+
+  @override
+  String profileHoldReleaseSemantics(String reason) {
+    return 'Снять юридическое удержание: $reason';
+  }
+
+  @override
+  String get profileHoldPlaceTitle => 'Установить юридическое удержание';
+
+  @override
+  String get profileHoldPlaceDescription =>
+      'Данные не удаляются, пока открыта жалоба или запрос органа. Выполняемое удаление отображается как частично удержанное.';
+
+  @override
+  String get profileHoldPlaceSubmit => 'Установить';
+
+  @override
+  String get profileHoldPlaced => 'Юридическое удержание установлено';
+
+  @override
+  String get profileHoldReleaseTitle => 'Снять юридическое удержание';
+
+  @override
+  String profileHoldReleaseDescription(String reason) {
+    return 'Удержание «$reason» завершается. Частично удержанное удаление продолжит стирание этой области при следующем запуске.';
+  }
+
+  @override
+  String get profileHoldReleaseSubmit => 'Снять удержание';
+
+  @override
+  String get profileHoldReleasedSnack => 'Юридическое удержание снято';
+
+  @override
+  String get usersLinkDeletions => 'Удаления';
+
+  @override
+  String get deletionTitle => 'Удаления аккаунтов';
+
+  @override
+  String get deletionSubtitle =>
+      'Каждое удаление относительно срока в 15 рабочих дней';
+
+  @override
+  String get deletionEmptyTitle => 'Удалений нет';
+
+  @override
+  String get deletionEmptyDescription => 'Задач на удаление нет.';
+
+  @override
+  String get deletionColumnUser => 'Аккаунт';
+
+  @override
+  String get deletionColumnStarted => 'Кем запущено';
+
+  @override
+  String get deletionColumnStatus => 'Статус';
+
+  @override
+  String get deletionColumnDue => 'Срок';
+
+  @override
+  String get deletionColumnHeld => 'Удержанные области';
+
+  @override
+  String deletionUserRef(String id) {
+    return '…$id';
+  }
+
+  @override
+  String get deletionDueSoon => 'Скоро срок';
+
+  @override
+  String get deletionNothingHeld => 'Ничего не удержано';
+
+  @override
+  String get deletionStatusRequested => 'Запрошено';
+
+  @override
+  String get deletionStatusSignInBlocked => 'Вход заблокирован';
+
+  @override
+  String get deletionStatusCompleted => 'Завершено';
+
+  @override
+  String get deletionStatusPartiallyHeld => 'Частично удержано';
+
+  @override
+  String get deletionSourceUser => 'Пользователь';
+
+  @override
+  String get deletionSourceStaff => 'Сотрудник';
+
+  @override
+  String get deletionReasonUserRequest => 'Запрос пользователя';
+
+  @override
+  String get deletionReasonConsentWithdrawn => 'Согласие отозвано';
+
+  @override
+  String get deletionReasonDataSubjectRequest => 'Запрос субъекта данных';
+
+  @override
+  String get deletionReasonUnderAge => 'Несовершеннолетний';
+
+  @override
+  String get profileSectionCommercial => 'Значок «Коммерческий»';
+
+  @override
+  String get profileCommercialNotSet => 'Значок не установлен.';
+
+  @override
+  String get profileCommercialSetByUser => 'Значок установил сам пользователь.';
+
+  @override
+  String get profileCommercialSetByModerator => 'Значок установил модератор.';
+
+  @override
+  String get profileCommercialHelp =>
+      'Пользователь не может снять значок, установленный модератором. Чтобы предупредить пользователя, примените действие через обращение.';
+
+  @override
+  String get profileCommercialSet => 'Установить значок';
+
+  @override
+  String get profileCommercialClear => 'Снять значок';
+
+  @override
+  String get profileCommercialSetTitle => 'Установить значок «Коммерческий»';
+
+  @override
+  String get profileCommercialSetDescription =>
+      'Для пользователя, который берёт плату вне Kezin. Изменение записывается с вашей причиной.';
+
+  @override
+  String get profileCommercialClearTitle => 'Снять значок «Коммерческий»';
+
+  @override
+  String get profileCommercialClearDescription =>
+      'Значок снимается с профиля. Изменение записывается с вашей причиной.';
+
+  @override
+  String get profileCommercialWasSet => 'Значок установлен';
+
+  @override
+  String get profileCommercialWasCleared => 'Значок снят';
+
+  @override
+  String get failStaffEmailTaken => 'Аккаунт с такой почтой уже существует.';
+
+  @override
+  String get failStaffEmergencyRole =>
+      'Аварийный аккаунт должен иметь роль суперадминистратора.';
+
+  @override
+  String get failStaffSelfChange =>
+      'Нельзя менять свою роль или отключать свой аккаунт.';
+
+  @override
+  String get failStaffLastSuperAdmin =>
+      'Последнего активного суперадминистратора нельзя понизить или отключить.';
+
+  @override
+  String get failStaffNotFound => 'Аккаунт сотрудника не найден.';
+
+  @override
+  String get usersLinkStaff => 'Аккаунты сотрудников';
+
+  @override
+  String get staffTitle => 'Аккаунты сотрудников';
+
+  @override
+  String get staffSubtitle => 'У кого есть доступ к админке и с какой ролью';
+
+  @override
+  String get staffEmptyTitle => 'Аккаунтов сотрудников нет';
+
+  @override
+  String get staffEmptyDescription => 'Создайте первый аккаунт сотрудника.';
+
+  @override
+  String get staffCreate => 'Создать аккаунт';
+
+  @override
+  String get staffColumnName => 'Имя';
+
+  @override
+  String get staffColumnEmail => 'Эл. почта';
+
+  @override
+  String get staffColumnRole => 'Роль';
+
+  @override
+  String get staffColumnState => 'Состояние';
+
+  @override
+  String get staffColumnLastSignIn => 'Последний вход';
+
+  @override
+  String get staffColumnActions => 'Действия';
+
+  @override
+  String get staffNeverSignedIn => 'Не входил';
+
+  @override
+  String get staffEmergencyMarker => 'Аварийный';
+
+  @override
+  String get staffRoleSuperAdmin => 'Суперадминистратор';
+
+  @override
+  String get staffRoleAdmin => 'Администратор';
+
+  @override
+  String get staffRoleModerator => 'Модератор';
+
+  @override
+  String get staffRoleSupport => 'Поддержка';
+
+  @override
+  String get staffStateInvited => 'Приглашён';
+
+  @override
+  String get staffStateActive => 'Активен';
+
+  @override
+  String get staffStateLocked => 'Заблокирован';
+
+  @override
+  String get staffStateDisabled => 'Отключён';
+
+  @override
+  String staffActionSemantics(String action, String name) {
+    return '$action: $name';
+  }
+
+  @override
+  String get staffRoleChangeAction => 'Роль';
+
+  @override
+  String get staffDisableAction => 'Отключить';
+
+  @override
+  String get staffEnableAction => 'Включить';
+
+  @override
+  String get staffRevokeAction => 'Выйти';
+
+  @override
+  String get staffReissueAction => 'Новая ссылка';
+
+  @override
+  String get staffCreateTitle => 'Создать аккаунт сотрудника';
+
+  @override
+  String get staffCreateDescription =>
+      'Новый сотрудник получит одноразовую ссылку для установки пароля. Она показывается один раз после создания аккаунта.';
+
+  @override
+  String get staffCreateSubmit => 'Создать аккаунт';
+
+  @override
+  String get staffEmailLabel => 'Эл. почта';
+
+  @override
+  String get staffNameLabel => 'Отображаемое имя';
+
+  @override
+  String get staffNameHelper => 'От 2 до 40 символов';
+
+  @override
+  String get staffRoleLabel => 'Роль';
+
+  @override
+  String get staffEmergencyLabel => 'Аварийный аккаунт администратора';
+
+  @override
+  String get staffEmergencyDescription => 'Только с ролью суперадминистратора.';
+
+  @override
+  String get staffNewRoleLabel => 'Новая роль';
+
+  @override
+  String get staffRoleChangeTitle => 'Сменить роль';
+
+  @override
+  String staffRoleChangeDescription(String name) {
+    return 'Выберите новую роль для $name. Изменение записывается с вашей причиной.';
+  }
+
+  @override
+  String get staffRoleChangeSubmit => 'Сменить роль';
+
+  @override
+  String get staffRoleChanged => 'Роль изменена';
+
+  @override
+  String get staffDisableTitle => 'Отключить аккаунт';
+
+  @override
+  String staffDisableDescription(String name) {
+    return '$name больше не сможет войти, все сессии завершаются.';
+  }
+
+  @override
+  String get staffDisableSubmit => 'Отключить';
+
+  @override
+  String get staffDisabled => 'Аккаунт отключён';
+
+  @override
+  String get staffEnableTitle => 'Включить аккаунт';
+
+  @override
+  String staffEnableDescription(String name) {
+    return '$name снова сможет войти с текущим паролем.';
+  }
+
+  @override
+  String get staffEnableSubmit => 'Включить';
+
+  @override
+  String get staffEnabled => 'Аккаунт включён';
+
+  @override
+  String get staffRevokeTitle => 'Выйти везде';
+
+  @override
+  String staffRevokeDescription(String name) {
+    return 'Все сессии $name завершаются сразу.';
+  }
+
+  @override
+  String get staffRevokeSubmit => 'Завершить сессии';
+
+  @override
+  String get staffRevoked => 'Сотрудник вышел на всех устройствах';
+
+  @override
+  String get staffReissueTitle => 'Выдать новую ссылку';
+
+  @override
+  String staffReissueDescription(String name) {
+    return 'Для забытого пароля. Пароль $name перестаёт работать сразу, прежние ссылки аннулируются, все сессии завершаются. Новая ссылка показывается один раз.';
+  }
+
+  @override
+  String get staffReissueSubmit => 'Выдать ссылку';
+
+  @override
+  String get staffReissued => 'Новая ссылка выдана';
+
+  @override
+  String get staffLinkTitle => 'Ссылка для установки пароля';
+
+  @override
+  String staffLinkDescription(String name, String expires) {
+    return 'Передайте эту ссылку $name лично. Она работает один раз и истекает $expires.';
+  }
+
+  @override
+  String get staffLinkSemantics => 'Одноразовая ссылка для установки пароля';
+
+  @override
+  String get staffLinkCopy => 'Скопировать ссылку';
+
+  @override
+  String get staffLinkCopied => 'Ссылка скопирована';
+
+  @override
+  String get staffLinkDone => 'Готово';
+
+  @override
+  String get staffLinkOnceTitle => 'Показывается один раз';
+
+  @override
+  String get staffLinkOnceMessage =>
+      'После закрытия окна ссылку показать снова нельзя. Можно выдать новую.';
 }

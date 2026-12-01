@@ -194,5 +194,121 @@
   "eventChangeEdited": "Edited",
   "eventChangeWithinTwoHours": "Within two hours of the start",
   "eventChangeCountedAsCancellation": "Counted as a cancellation",
-  "eventOpenCase": "Open the case"
+  "eventOpenCase": "Open the case",
+  "eventTabsLabel": "Event sections",
+  "eventTabDetails": "Details",
+  "eventTabAttendance": "Attendance",
+  "attendanceLoading": "Loading the attendance",
+  "attendanceErrorTitle": "Attendance did not load",
+  "attendanceUnavailableTitle": "Attendance is not available",
+  "attendanceUnavailableDescription": "A cancelled or unpublished event has no attendance.",
+  "attendanceInsideWindowTitle": "Read-only until {time}",
+  "@attendanceInsideWindowTitle": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "attendanceInsideWindowMessage": "The Organizer corrects the records in the app until the event ends plus 24 hours. Staff can correct them after that.",
+  "attendanceRoleReadOnlyTitle": "Your role reads attendance only",
+  "attendanceRoleReadOnlyMessage": "Moderators and administrators correct the records.",
+  "attendanceFactWindow": "The Organizer's window closes",
+  "attendanceFactRecords": "Participant records",
+  "attendanceFactConfirmations": "Confirmations",
+  "attendanceTableLabel": "Attendance of the event",
+  "attendanceColumnPerson": "Person",
+  "attendanceColumnRecord": "Record",
+  "attendanceColumnMethods": "Methods",
+  "attendanceColumnCreatedBy": "Created by",
+  "attendanceColumnCreatedAt": "Created",
+  "attendanceColumnCorrections": "Corrections",
+  "attendanceNoCorrections": "No corrections",
+  "attendanceEmptyTitle": "No participants",
+  "attendanceEmptyDescription": "Nobody has joined this event.",
+  "attendanceRecorded": "Recorded",
+  "attendanceNoRecord": "No record",
+  "attendanceMethodQr": "QR code",
+  "attendanceMethodCheckoff": "Check-off by the Organizer",
+  "attendanceMethodModerator": "Moderator",
+  "attendanceMethodAuthor": "Author",
+  "attendanceActorParticipant": "Participant",
+  "attendanceActor": "{name} ({role})",
+  "@attendanceActor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "attendanceOrganizerRow": "{name} (Organizer)",
+  "@attendanceOrganizerRow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "attendanceAuthorLocked": "Automatic record, read-only",
+  "attendanceCorrectionAdded": "Added",
+  "attendanceCorrectionRemoved": "Removed",
+  "attendanceCorrectionFromCase": "From a dispute case",
+  "attendanceColumnActions": "Actions",
+  "attendanceAdd": "Add record",
+  "attendanceRemove": "Remove record",
+  "attendanceAddSemantics": "Add an attendance record for {name}",
+  "@attendanceAddSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "attendanceRemoveSemantics": "Remove the attendance record of {name}",
+  "@attendanceRemoveSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "attendanceCancel": "Cancel",
+  "attendanceAddTitle": "Add a record for {name}",
+  "@attendanceAddTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "attendanceRemoveTitle": "Remove the record of {name}",
+  "@attendanceRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "attendanceAddDescription": "The record is added with the method moderator. Reliability, the attendance rate and the metrics are recalculated by the server. The correction is logged and cannot be edited or deleted.",
+  "attendanceRemoveDescription": "The record is removed. Reliability, the attendance rate and the metrics are recalculated by the server. The correction is logged and cannot be edited or deleted.",
+  "attendanceReasonLabel": "Reason",
+  "attendanceReasonHelper": "Say why the record changes, 5 to 500 characters.",
+  "attendanceCorrectionReasonError": "Write a reason of 5 to 500 characters.",
+  "attendanceLinkedToCase": "The correction is linked to the dispute case.",
+  "attendanceCorrectionErrorTitle": "The record was not changed",
+  "attendanceCorrectionError": "The correction could not be saved. Try again in a moment.",
+  "attendanceErrorNotParticipant": "This person was not a participant of the event, so they cannot get a record.",
+  "attendanceErrorAuthorLocked": "The Organizer's automatic record cannot be changed.",
+  "attendanceErrorAlreadyExists": "This person already has a record. The tab is reloaded.",
+  "attendanceErrorRecordNotFound": "This person has no record to remove. The tab is reloaded.",
+  "attendanceErrorWindowOpen": "The Organizer can still correct the records in the app. The tab is reloaded.",
+  "attendanceErrorCaseLinkInvalid": "The dispute case does not match this event.",
+  "attendanceAddedSnackbar": "Record added.",
+  "attendanceRemovedSnackbar": "Record removed.",
+  "attendanceFromCaseTitle": "Opened from a dispute case",
+  "attendanceFromCaseMessage": "Corrections are linked to the case. Return to it to reply to the reporter within its deadline.",
+  "attendanceReturnToCase": "Return to the case"
 }

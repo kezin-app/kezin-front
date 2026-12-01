@@ -11,6 +11,22 @@
 part of 'admin_users_router.dart';
 
 /// generated route for
+/// [AdminAccountDeletionsScreen]
+class AdminAccountDeletionsRoute extends PageRouteInfo<void> {
+  const AdminAccountDeletionsRoute({List<PageRouteInfo>? children})
+    : super(AdminAccountDeletionsRoute.name, initialChildren: children);
+
+  static const String name = 'AdminAccountDeletionsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return WrappedRoute(child: const AdminAccountDeletionsScreen());
+    },
+  );
+}
+
+/// generated route for
 /// [AdminDataRequestsScreen]
 class AdminDataRequestsRoute extends PageRouteInfo<AdminDataRequestsRouteArgs> {
   AdminDataRequestsRoute({
@@ -62,6 +78,22 @@ class AdminDataRequestsRouteArgs {
 
   @override
   int get hashCode => userId.hashCode ^ key.hashCode;
+}
+
+/// generated route for
+/// [AdminStaffAccountsScreen]
+class AdminStaffAccountsRoute extends PageRouteInfo<void> {
+  const AdminStaffAccountsRoute({List<PageRouteInfo>? children})
+    : super(AdminStaffAccountsRoute.name, initialChildren: children);
+
+  static const String name = 'AdminStaffAccountsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return WrappedRoute(child: const AdminStaffAccountsScreen());
+    },
+  );
 }
 
 /// generated route for

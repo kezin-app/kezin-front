@@ -39,6 +39,13 @@ extension AdminUsersFailureX on Failure {
       'ADMIN_DSR_NOT_FOUND' => l10n.failDsrNotFound,
       'ADMIN_DSR_NOT_VERIFIED' => l10n.failDsrNotVerified,
       'DELETION_ALREADY_REQUESTED' => l10n.failDeletionAlreadyRequested,
+      'ADMIN_STAFF_EMAIL_TAKEN' => l10n.failStaffEmailTaken,
+      'ADMIN_STAFF_EMERGENCY_ROLE_INVALID' => l10n.failStaffEmergencyRole,
+      'ADMIN_STAFF_SELF_CHANGE_FORBIDDEN' => l10n.failStaffSelfChange,
+      'ADMIN_STAFF_LAST_SUPER_ADMIN' => l10n.failStaffLastSuperAdmin,
+      'ADMIN_STAFF_NOT_FOUND' => l10n.failStaffNotFound,
+      'ADMIN_LEGAL_HOLD_NOT_FOUND' => l10n.failLegalHoldNotFound,
+      'ADMIN_LEGAL_HOLD_ALREADY_RELEASED' => l10n.failLegalHoldAlreadyReleased,
       _ => l10n.failGeneric,
     };
   }

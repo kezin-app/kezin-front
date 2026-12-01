@@ -15,7 +15,33 @@ enum ComplianceEntry {
   accessLog({AdminStaffRole.superAdmin, AdminStaffRole.admin}),
 
   /// The security incidents (Story 208.1).
-  incidents({AdminStaffRole.superAdmin, AdminStaffRole.admin});
+  incidents({AdminStaffRole.superAdmin, AdminStaffRole.admin}),
+
+  /// The legal document versions (Story 207.2); read by every role.
+  legalDocuments({
+    AdminStaffRole.superAdmin,
+    AdminStaffRole.admin,
+    AdminStaffRole.moderator,
+    AdminStaffRole.support,
+  }),
+
+  /// The app versions and the map configuration (Story 207.3); read by
+  /// every role.
+  appConfig({
+    AdminStaffRole.superAdmin,
+    AdminStaffRole.admin,
+    AdminStaffRole.moderator,
+    AdminStaffRole.support,
+  }),
+
+  /// The server parameters and the working-day calendar (Story 207.4); read
+  /// by every role.
+  serverConfig({
+    AdminStaffRole.superAdmin,
+    AdminStaffRole.admin,
+    AdminStaffRole.moderator,
+    AdminStaffRole.support,
+  });
 
   const ComplianceEntry(this.roles);
 
