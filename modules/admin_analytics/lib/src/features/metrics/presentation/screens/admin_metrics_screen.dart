@@ -1,5 +1,6 @@
 import 'package:admin_analytics/src/common/presentation/blocs/categories/analytics_categories_bloc.dart';
 import 'package:admin_analytics/src/features/metrics/presentation/blocs/metrics/metrics_bloc.dart';
+import 'package:admin_analytics/src/features/metrics/presentation/blocs/metrics_export/metrics_export_bloc.dart';
 import 'package:admin_analytics/src/features/metrics/presentation/widgets/metrics_view.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
@@ -19,6 +20,7 @@ class AdminMetricsScreen extends StatelessWidget implements AutoRouteWrapper {
         create: (context) =>
             sl<MetricsBloc>()..add(const MetricsStartedEvent()),
       ),
+      BlocProvider(create: (context) => sl<MetricsExportBloc>()),
       BlocProvider(
         create: (context) =>
             sl<AnalyticsCategoriesBloc>()

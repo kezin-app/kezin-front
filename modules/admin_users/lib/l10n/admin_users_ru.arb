@@ -187,5 +187,105 @@
   "profileValueCancelEvent": "Событие отменено",
   "profileValueApproveEvent": "Событие одобрено",
   "profileValueDeclineEvent": "Событие отклонено",
-  "profileValueLiftAutomatedDecision": "Автоматическое решение снято"
+  "profileValueLiftAutomatedDecision": "Автоматическое решение снято",
+  "dialogCancel": "Отмена",
+  "reasonLabel": "Причина",
+  "reasonHelper": "От 5 до {max} символов. Записывается вместе с действием.",
+  "@reasonHelper": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "reasonError": "Укажите причину от 5 до {max} символов.",
+  "@reasonError": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "failTitle": "Запрос не выполнен",
+  "failForbidden": "Недоступно для вашей роли.",
+  "failOffline": "Нет соединения. Проверьте сеть и повторите.",
+  "failValidation": "Проверьте введённые значения и повторите.",
+  "failUserNotFound": "Пользователь не найден.",
+  "failGeneric": "Что-то пошло не так. Повторите попытку.",
+  "failDsrPhoneMissing": "У аккаунта нет номера телефона, код отправить нельзя. Человек использует выгрузку или удаление в приложении.",
+  "failDsrAlreadyOpen": "Запрос для этого человека уже открыт. Сначала завершите его.",
+  "failOtpDeliveryFailed": "Не удалось отправить код. Повторите чуть позже.",
+  "failOtpCodeInvalid": "Код неверный. После пяти неверных кодов запрос отклоняется.",
+  "failDsrVerificationExpired": "Код истёк или запрос отклонён. Его нельзя выполнить; зарегистрируйте новый.",
+  "failDsrInvalidState": "Состояние запроса изменилось. Список обновлён.",
+  "failDsrNotFound": "Запрос не найден.",
+  "failDsrNotVerified": "Запрос ещё не подтверждён. Сначала введите код.",
+  "failDeletionAlreadyRequested": "Удаление этого аккаунта уже выполняется.",
+  "profileDataRequests": "Запросы на данные",
+  "dsrTitle": "Запросы субъекта данных",
+  "dsrSubtitle": "Запросы на выгрузку и удаление, полученные вне приложения",
+  "dsrCreate": "Новый запрос",
+  "dsrCreateSemantics": "Зарегистрировать запрос субъекта данных",
+  "dsrColumnType": "Тип",
+  "dsrColumnState": "Подтверждение",
+  "dsrColumnReceived": "Получен",
+  "dsrColumnDue": "Срок",
+  "dsrColumnJob": "Задача",
+  "dsrColumnActions": "Действия",
+  "dsrNoDueDate": "Не запущено",
+  "dsrEmptyTitle": "Запросов нет",
+  "dsrEmptyDescription": "Для этого человека запросы не регистрировались.",
+  "dsrKeptNote": "Данные, связанные с открытой жалобой или юридическим удержанием, при удалении сохраняются с ограниченным доступом; см. список удалений.",
+  "dsrKindExport": "Выгрузка данных",
+  "dsrKindDeletion": "Удаление аккаунта",
+  "dsrKindLabel": "Тип запроса",
+  "dsrChannelLabel": "Как получен",
+  "dsrChannelEmail": "Эл. почта",
+  "dsrChannelLetter": "Письмо",
+  "dsrChannelPhoneCall": "Звонок",
+  "dsrChannelOther": "Другое",
+  "dsrNoteLabel": "Заметка (необязательно)",
+  "dsrStatusAwaiting": "Ждёт код",
+  "dsrStatusVerified": "Подтверждён",
+  "dsrStatusExecuted": "Выполнен",
+  "dsrStatusRejected": "Отклонён",
+  "dsrJobAwaiting": "Код отправлен на номер аккаунта; он действует 30 минут.",
+  "dsrJobVerified": "Готов к выполнению",
+  "dsrJobRejected": "Отклонён: выполнить его нельзя.",
+  "dsrJobExportStarted": "Выгрузка запущена, срок {date}. Файл JSON доставляется в приложении.",
+  "@dsrJobExportStarted": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dsrJobDeletionStarted": "Вход заблокирован, удаление до {date}. Данные по жалобе или удержанию сохраняются.",
+  "@dsrJobDeletionStarted": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dsrCreateTitle": "Зарегистрировать запрос субъекта данных",
+  "dsrCreateDescription": "Код отправляется на номер аккаунта. Человек сообщит его вам.",
+  "dsrCreateSubmit": "Зарегистрировать и отправить код",
+  "dsrCodeSent": "Код отправлен на номер аккаунта",
+  "dsrEnterCode": "Ввести код",
+  "dsrVerifyTitle": "Введите код",
+  "dsrVerifyDescription": "Попросите у человека шестизначный код. После пяти неверных кодов или 30 минут запрос отклоняется навсегда.",
+  "dsrVerifySubmit": "Подтвердить",
+  "dsrCodeLabel": "Код",
+  "dsrCodeHelper": "Шесть цифр",
+  "dsrCodeSemantics": "Шестизначный код подтверждения, который назвал человек",
+  "dsrVerified": "Запрос подтверждён",
+  "dsrExecuteExport": "Выгрузить данные",
+  "dsrExecuteDeletion": "Выполнить удаление",
+  "dsrExecuteExportTitle": "Выгрузить данные?",
+  "dsrExecuteExportDescription": "Файл JSON готовится и доставляется человеку в приложении в течение 10 рабочих дней.",
+  "dsrExecuteDeletionTitle": "Выполнить удаление?",
+  "dsrExecuteDeletionDescription": "Вход блокируется сразу, удаление завершается в течение 15 рабочих дней. Данные по открытой жалобе или юридическому удержанию сохраняются с ограниченным доступом. Это нельзя отменить.",
+  "dsrExportStarted": "Выгрузка запущена",
+  "dsrDeletionStarted": "Удаление запущено: вход заблокирован"
 }

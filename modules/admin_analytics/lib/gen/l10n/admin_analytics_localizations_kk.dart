@@ -18,6 +18,12 @@ class AdminAnalyticsLocalizationsKk extends AdminAnalyticsLocalizations {
   String get analyticsTabMetrics => 'Метрикалар';
 
   @override
+  String get analyticsTabFunnel => 'Воронка';
+
+  @override
+  String get analyticsTabUserCounts => 'Қазақстандағы пайдаланушылар';
+
+  @override
   String get analyticsRefresh => 'Жаңарту';
 
   @override
@@ -37,6 +43,12 @@ class AdminAnalyticsLocalizationsKk extends AdminAnalyticsLocalizations {
 
   @override
   String get analyticsFilterCategory => 'Санат';
+
+  @override
+  String get analyticsFilterPlatform => 'Платформа';
+
+  @override
+  String get analyticsFilterEventType => 'Іс-шара түрі';
 
   @override
   String get analyticsEventTypePublic => 'Ашық';
@@ -70,6 +82,13 @@ class AdminAnalyticsLocalizationsKk extends AdminAnalyticsLocalizations {
   }
 
   @override
+  String get analyticsColumnDay => 'Күн';
+
+  @override
+  String get analyticsEmptyDescription =>
+      'Басқа кезеңді немесе басқа сүзгілерді таңдаңыз.';
+
+  @override
   String get analyticsErrorTitle => 'Көрсеткіштер жүктелмеді';
 
   @override
@@ -85,6 +104,17 @@ class AdminAnalyticsLocalizationsKk extends AdminAnalyticsLocalizations {
   @override
   String get analyticsOfflineDescription =>
       'Байланысты тексеріп, қайталап көріңіз.';
+
+  @override
+  String get analyticsExported => 'CSV файлы жүктелуде.';
+
+  @override
+  String get analyticsExportFailed =>
+      'Файлды шығару мүмкін болмады. Сәлден кейін қайталап көріңіз.';
+
+  @override
+  String get analyticsExportForbidden =>
+      'Шығару сіздің рөліңізге қолжетімді емес.';
 
   @override
   String get metricsTitle => 'Метрикалар';
@@ -203,4 +233,178 @@ class AdminAnalyticsLocalizationsKk extends AdminAnalyticsLocalizations {
 
   @override
   String get metricsColumnFillRate => 'Fill Rate';
+
+  @override
+  String get funnelTitle => 'Воронка';
+
+  @override
+  String get funnelDescription =>
+      'Кезең бойынша қосылған тәуліктік есептегіштер: іс-шара көру, қосылу, растау және қатысу.';
+
+  @override
+  String get funnelNoteTitle => 'Есептегіштер, адамдар емес';
+
+  @override
+  String get funnelNote =>
+      'Әр көрсеткіш әрекеттерді санайды, адамдарды емес: бір адам бірнеше рет есептелуі мүмкін. «Қатысу» тек қатысушылардың қатысу жазбаларын санайды; ұйымдастырушының автоматты жазбасы есепке алынбайды.';
+
+  @override
+  String get funnelTotalsTitle => 'Кезең бойынша жиыны';
+
+  @override
+  String get funnelStepView => 'Іс-шара көру';
+
+  @override
+  String get funnelStepJoin => 'Қосылу';
+
+  @override
+  String get funnelStepConfirm => 'Растау';
+
+  @override
+  String get funnelStepAttend => 'Қатысу';
+
+  @override
+  String get funnelDaysTitle => 'Күн бойынша';
+
+  @override
+  String get funnelDaysDescription =>
+      'Кезеңнің әр күніне арналған төрт есептегіш.';
+
+  @override
+  String get funnelTableLabel => 'Күн бойынша воронка';
+
+  @override
+  String get funnelEmptyTitle => 'Бұл кезеңде есептегіштер жоқ';
+
+  @override
+  String get countersTitle => 'Тәуліктік есептегіштер';
+
+  @override
+  String get countersDescription =>
+      'Воронканы құрайтын анонимді есептегіштер. Жолда аты-жөні, телефон нөмірі, пайдаланушы ID және құрылғы ID жоқ.';
+
+  @override
+  String get countersTableLabel => 'Тәуліктік есептегіштер';
+
+  @override
+  String get countersEmptyTitle => 'Бұл кезеңде есептегіштер жоқ';
+
+  @override
+  String get countersFilterName => 'Есептегіш';
+
+  @override
+  String get countersColumnName => 'Оқиға атауы';
+
+  @override
+  String get countersColumnPlatform => 'Платформа';
+
+  @override
+  String get countersColumnAppVersion => 'Қолданба нұсқасы';
+
+  @override
+  String get countersColumnScreen => 'Экран';
+
+  @override
+  String get countersColumnCategory => 'Санат';
+
+  @override
+  String get countersColumnEventType => 'Іс-шара түрі';
+
+  @override
+  String get countersColumnCount => 'Саны';
+
+  @override
+  String get counterScreenView => 'Экранды көру';
+
+  @override
+  String get counterEventView => 'Іс-шараны көру';
+
+  @override
+  String get counterJoin => 'Қосылу';
+
+  @override
+  String get counterConfirm => 'Растау';
+
+  @override
+  String get counterAttend => 'Қатысу';
+
+  @override
+  String get counterCreate => 'Іс-шара жасалды';
+
+  @override
+  String get counterPublish => 'Іс-шара жарияланды';
+
+  @override
+  String get counterReport => 'Шағым жіберілді';
+
+  @override
+  String get counterShareOpened => 'Бөлісу сілтемесі ашылды';
+
+  @override
+  String get userCountsTitle => 'Қазақстандағы пайдаланушылар';
+
+  @override
+  String get userCountsDescription =>
+      'Күн ішінде белсенді болған, телефон нөмірі +7 7 деп басталатын немесе қолданба аймағы Қазақстан болатын бірегей кірген пайдаланушылар; тәулігіне бір рет Алматы уақытымен 00:15-те есептеледі.';
+
+  @override
+  String get userCountsWarningTitle => 'Заңды өкіл міндетіне жақын';
+
+  @override
+  String userCountsWarningMessage(String threshold) {
+    return 'Күніне орташа пайдаланушы саны $threshold мәнінен жоғары. Заңды өкіл міндетіне дайындалыңыз.';
+  }
+
+  @override
+  String get userCountsSummaryTitle => 'Қорытынды';
+
+  @override
+  String userCountsAverageDaily(String month) {
+    return 'Күніне орташа пайдаланушы саны, $month';
+  }
+
+  @override
+  String userCountsAverageMonthly(int months) {
+    return 'Айына орташа пайдаланушы саны, соңғы айлар: $months';
+  }
+
+  @override
+  String userCountsLatest(String day) {
+    return 'Соңғы күндік көрсеткіш, $day';
+  }
+
+  @override
+  String get userCountsLatestNone => 'Соңғы күндік көрсеткіш';
+
+  @override
+  String get userCountsGuests => 'Өткен айдағы қонақтар (күніне)';
+
+  @override
+  String userCountsGuestsValue(String value) {
+    return '$value (құрылғы бойынша бағалау)';
+  }
+
+  @override
+  String get userCountsMethod => 'Әдіс нұсқасы';
+
+  @override
+  String get userCountsDailyTitle => 'Күн бойынша көрсеткіштер';
+
+  @override
+  String get userCountsDailyDescription =>
+      '00:15 тапсырмасынан күніне бір көрсеткіш. CSV файлында тек күндер мен сандар бар.';
+
+  @override
+  String get userCountsTableLabel =>
+      'Қазақстандағы пайдаланушылардың күн бойынша көрсеткіштері';
+
+  @override
+  String get userCountsEmptyTitle => 'Бұл кезеңде көрсеткіштер жоқ';
+
+  @override
+  String get userCountsColumnCount => 'Пайдаланушылар';
+
+  @override
+  String get userCountsExportSemantics =>
+      'Қазақстандағы пайдаланушылардың күн бойынша көрсеткіштерін CSV ретінде шығару';
 }

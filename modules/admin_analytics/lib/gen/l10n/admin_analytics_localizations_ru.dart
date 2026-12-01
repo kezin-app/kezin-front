@@ -18,6 +18,12 @@ class AdminAnalyticsLocalizationsRu extends AdminAnalyticsLocalizations {
   String get analyticsTabMetrics => 'Метрики';
 
   @override
+  String get analyticsTabFunnel => 'Воронка';
+
+  @override
+  String get analyticsTabUserCounts => 'Пользователи из Казахстана';
+
+  @override
   String get analyticsRefresh => 'Обновить';
 
   @override
@@ -37,6 +43,12 @@ class AdminAnalyticsLocalizationsRu extends AdminAnalyticsLocalizations {
 
   @override
   String get analyticsFilterCategory => 'Категория';
+
+  @override
+  String get analyticsFilterPlatform => 'Платформа';
+
+  @override
+  String get analyticsFilterEventType => 'Тип события';
 
   @override
   String get analyticsEventTypePublic => 'Публичное';
@@ -70,6 +82,13 @@ class AdminAnalyticsLocalizationsRu extends AdminAnalyticsLocalizations {
   }
 
   @override
+  String get analyticsColumnDay => 'День';
+
+  @override
+  String get analyticsEmptyDescription =>
+      'Выберите другой период или другие фильтры.';
+
+  @override
   String get analyticsErrorTitle => 'Не удалось загрузить показатели';
 
   @override
@@ -85,6 +104,16 @@ class AdminAnalyticsLocalizationsRu extends AdminAnalyticsLocalizations {
   @override
   String get analyticsOfflineDescription =>
       'Проверьте соединение и повторите попытку.';
+
+  @override
+  String get analyticsExported => 'Файл CSV скачивается.';
+
+  @override
+  String get analyticsExportFailed =>
+      'Не удалось выгрузить файл. Повторите попытку чуть позже.';
+
+  @override
+  String get analyticsExportForbidden => 'Выгрузка недоступна для вашей роли.';
 
   @override
   String get metricsTitle => 'Метрики';
@@ -203,4 +232,178 @@ class AdminAnalyticsLocalizationsRu extends AdminAnalyticsLocalizations {
 
   @override
   String get metricsColumnFillRate => 'Fill Rate';
+
+  @override
+  String get funnelTitle => 'Воронка';
+
+  @override
+  String get funnelDescription =>
+      'Суточные счётчики, сложенные за период: просмотры событий, присоединения, подтверждения и посещения.';
+
+  @override
+  String get funnelNoteTitle => 'Счётчики, а не люди';
+
+  @override
+  String get funnelNote =>
+      'Каждый показатель считает действия, а не людей: один человек может быть учтён несколько раз. «Посещения» считают только записи посещения участников; автоматическая запись организатора не учитывается.';
+
+  @override
+  String get funnelTotalsTitle => 'Итого за период';
+
+  @override
+  String get funnelStepView => 'Просмотры событий';
+
+  @override
+  String get funnelStepJoin => 'Присоединения';
+
+  @override
+  String get funnelStepConfirm => 'Подтверждения';
+
+  @override
+  String get funnelStepAttend => 'Посещения';
+
+  @override
+  String get funnelDaysTitle => 'По дням';
+
+  @override
+  String get funnelDaysDescription => 'Четыре счётчика за каждый день периода.';
+
+  @override
+  String get funnelTableLabel => 'Воронка по дням';
+
+  @override
+  String get funnelEmptyTitle => 'В этом периоде нет счётчиков';
+
+  @override
+  String get countersTitle => 'Суточные счётчики';
+
+  @override
+  String get countersDescription =>
+      'Анонимные счётчики, из которых сложена воронка. В строке нет имени, номера телефона, ID пользователя и ID устройства.';
+
+  @override
+  String get countersTableLabel => 'Суточные счётчики';
+
+  @override
+  String get countersEmptyTitle => 'В этом периоде нет счётчиков';
+
+  @override
+  String get countersFilterName => 'Счётчик';
+
+  @override
+  String get countersColumnName => 'Название события';
+
+  @override
+  String get countersColumnPlatform => 'Платформа';
+
+  @override
+  String get countersColumnAppVersion => 'Версия приложения';
+
+  @override
+  String get countersColumnScreen => 'Экран';
+
+  @override
+  String get countersColumnCategory => 'Категория';
+
+  @override
+  String get countersColumnEventType => 'Тип события';
+
+  @override
+  String get countersColumnCount => 'Количество';
+
+  @override
+  String get counterScreenView => 'Просмотр экрана';
+
+  @override
+  String get counterEventView => 'Просмотр события';
+
+  @override
+  String get counterJoin => 'Присоединение';
+
+  @override
+  String get counterConfirm => 'Подтверждение';
+
+  @override
+  String get counterAttend => 'Посещение';
+
+  @override
+  String get counterCreate => 'Событие создано';
+
+  @override
+  String get counterPublish => 'Событие опубликовано';
+
+  @override
+  String get counterReport => 'Жалоба отправлена';
+
+  @override
+  String get counterShareOpened => 'Открыта ссылка события';
+
+  @override
+  String get userCountsTitle => 'Пользователи из Казахстана';
+
+  @override
+  String get userCountsDescription =>
+      'Уникальные авторизованные пользователи, активные в течение дня, чей номер телефона начинается с +7 7 или регион приложения — Казахстан; подсчёт раз в сутки в 00:15 по Алматы.';
+
+  @override
+  String get userCountsWarningTitle =>
+      'Близко к обязанности иметь законного представителя';
+
+  @override
+  String userCountsWarningMessage(String threshold) {
+    return 'Среднее число пользователей в день выше $threshold. Подготовьтесь к обязанности иметь законного представителя.';
+  }
+
+  @override
+  String get userCountsSummaryTitle => 'Сводка';
+
+  @override
+  String userCountsAverageDaily(String month) {
+    return 'Среднее число пользователей в день, $month';
+  }
+
+  @override
+  String userCountsAverageMonthly(int months) {
+    return 'Среднее число пользователей в месяц, последние месяцев: $months';
+  }
+
+  @override
+  String userCountsLatest(String day) {
+    return 'Последний дневной показатель, $day';
+  }
+
+  @override
+  String get userCountsLatestNone => 'Последний дневной показатель';
+
+  @override
+  String get userCountsGuests => 'Гости в день за прошлый месяц';
+
+  @override
+  String userCountsGuestsValue(String value) {
+    return '$value (оценка по устройствам)';
+  }
+
+  @override
+  String get userCountsMethod => 'Версия метода';
+
+  @override
+  String get userCountsDailyTitle => 'Показатели по дням';
+
+  @override
+  String get userCountsDailyDescription =>
+      'Один показатель в день из задачи в 00:15. В CSV только даты и числа.';
+
+  @override
+  String get userCountsTableLabel =>
+      'Показатели пользователей из Казахстана по дням';
+
+  @override
+  String get userCountsEmptyTitle => 'В этом периоде нет показателей';
+
+  @override
+  String get userCountsColumnCount => 'Пользователи';
+
+  @override
+  String get userCountsExportSemantics =>
+      'Выгрузить показатели пользователей из Казахстана по дням в CSV';
 }

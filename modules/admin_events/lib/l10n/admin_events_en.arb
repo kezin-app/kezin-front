@@ -1,0 +1,259 @@
+{
+  "@@locale": "en",
+  "eventsTitle": "Events",
+  "eventsDescription": "Find any Public or Private Event.",
+  "eventsTableLabel": "Events",
+  "eventsSearchLabel": "Search events by id or title",
+  "eventsSearchPlaceholder": "Event id or title",
+  "eventsRefresh": "Refresh",
+  "eventsRetry": "Try again",
+  "eventsFilters": "Filters",
+  "eventsFiltersWithCount": "Filters ({count})",
+  "@eventsFiltersWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsFiltersSubtitle": "Narrow the list",
+  "eventsFiltersReset": "Reset",
+  "eventsFiltersApply": "Apply",
+  "eventsFilterCancel": "Cancel",
+  "eventsFilterAll": "All",
+  "eventsFilterState": "State",
+  "eventsFilterKind": "Kind",
+  "eventsFilterPostReviewFlagged": "Flagged after publication",
+  "eventsFilterOrganizer": "Organizer id",
+  "eventsFilterOrganizerHelper": "The user id from a profile.",
+  "eventsFilterStartRange": "Start between",
+  "eventsColumnTitle": "Title",
+  "eventsColumnKind": "Kind",
+  "eventsColumnOrganizer": "Organizer",
+  "eventsColumnStart": "Start",
+  "eventsColumnCreated": "Created",
+  "eventsColumnReviewDue": "Review due",
+  "eventsColumnState": "State",
+  "eventsColumnFlags": "Review flags",
+  "eventsFlagAlwaysReview": "Always reviewed",
+  "eventsFlagPostReview": "Flagged after publication",
+  "eventsEmptyValue": "-",
+  "eventsDeletedUser": "Deleted user",
+  "eventsEmptyTitle": "No events",
+  "eventsEmptyDescription": "There are no events yet.",
+  "eventsEmptyFilteredDescription": "No event matches the search and filters.",
+  "eventsErrorTitle": "Events did not load",
+  "eventsErrorDescription": "Try again in a moment.",
+  "eventsOfflineTitle": "No connection",
+  "eventsOfflineDescription": "Check the connection and try again.",
+  "eventsError": "The events could not be loaded.",
+  "eventsErrorInvalid": "The search or the filters are not valid.",
+  "eventsErrorForbidden": "Not available for your role.",
+  "eventsPagination": "Page {page} of {pages}",
+  "@eventsPagination": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "pages": {
+        "type": "int"
+      }
+    }
+  },
+  "eventKindPublic": "Public",
+  "eventKindPrivate": "Private",
+  "eventStateDraft": "Draft",
+  "eventStateUnderReview": "In review",
+  "eventStatePublished": "Published",
+  "eventStateHidden": "Hidden",
+  "eventStateCancelled": "Cancelled",
+  "eventStateCompleted": "Completed",
+  "eventReviewReasonPilot": "Pilot period",
+  "eventReviewReasonTwoPerson": "Two-person event",
+  "eventReviewReasonGenderRestricted": "Gender restriction",
+  "eventReviewReasonStopWordAmbiguous": "Stop word, unclear",
+  "eventReviewReasonStopWordAutoHidden": "Stop word, hidden automatically",
+  "eventJoinOpen": "Open joining",
+  "eventJoinApproval": "Approval needed",
+  "eventLanguageRu": "Russian",
+  "eventLanguageKk": "Kazakh",
+  "eventLanguageEn": "English",
+  "eventLanguageOther": "Other",
+  "eventGenderFemale": "Women",
+  "eventGenderMale": "Men",
+  "eventActorOrganizer": "Organizer",
+  "eventActorModerator": "Moderator",
+  "eventActorSystem": "System",
+  "eventRecordingPending": "Not recorded yet",
+  "eventRecordingRecorded": "Recorded",
+  "eventRecordingNotRecorded": "Not recorded",
+  "eventYes": "Yes",
+  "eventNo": "No",
+  "eventLoading": "Loading the event",
+  "eventRefresh": "Refresh",
+  "eventBack": "Back",
+  "eventNotFoundTitle": "Event not found",
+  "eventNotFoundDescription": "It may have been removed or the id is wrong.",
+  "eventSectionOverview": "Event",
+  "eventSectionReview": "Review routing",
+  "eventSectionStatus": "Return, hiding and cancellation",
+  "eventSectionContent": "Description and photos",
+  "eventSectionHistory": "State history",
+  "eventSectionChanges": "Edits",
+  "eventFactId": "Event id",
+  "eventFactOrganizer": "Organizer",
+  "eventFactCategory": "Category",
+  "eventFactLanguages": "Languages",
+  "eventFactWhen": "When",
+  "eventFactCity": "City and district",
+  "eventFactAddress": "Address",
+  "eventFactPrivateAddress": "Address (shown to staff only)",
+  "eventFactMeetingPoint": "Meeting point",
+  "eventFactCapacity": "Places",
+  "eventFactJoinPolicy": "Joining",
+  "eventFactCounts": "Participants",
+  "eventCountsValue": "{going} going, {confirmed} confirmed, {waitlist} waitlisted, {pending} pending",
+  "@eventCountsValue": {
+    "placeholders": {
+      "going": {
+        "type": "int"
+      },
+      "confirmed": {
+        "type": "int"
+      },
+      "waitlist": {
+        "type": "int"
+      },
+      "pending": {
+        "type": "int"
+      }
+    }
+  },
+  "eventFactRecording": "Attendance recording",
+  "eventFactCreated": "Created",
+  "eventFactFirstPublished": "First published",
+  "eventFactRestriction": "Age and gender restriction",
+  "eventRestrictionValue": "Age from {ageMin} to {ageMax}; gender: {gender}; reason: {justification}",
+  "@eventRestrictionValue": {
+    "placeholders": {
+      "ageMin": {
+        "type": "String"
+      },
+      "ageMax": {
+        "type": "String"
+      },
+      "gender": {
+        "type": "String"
+      },
+      "justification": {
+        "type": "String"
+      }
+    }
+  },
+  "eventRangeSameDay": "{date}, {from} - {to}",
+  "@eventRangeSameDay": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "eventOpenOrganizer": "Open the Organizer's profile",
+  "eventReviewReasons": "Review reasons",
+  "eventReviewAlways": "Always reviewed",
+  "eventReviewRequested": "Review requested",
+  "eventReviewTarget": "Target deadline",
+  "eventReviewMaximum": "Maximum deadline",
+  "eventReviewPostFlag": "Flagged after publication",
+  "eventReviewRound": "Review round",
+  "eventOpenReviewCase": "Open the review case",
+  "eventReturnReason": "Return reason",
+  "eventHiddenReason": "Hiding reason",
+  "eventRemovedAt": "Removed",
+  "eventUnpublishedByAccount": "Unpublished because of the account status",
+  "eventCancelledBy": "Cancelled by",
+  "eventCancelledAt": "Cancelled",
+  "eventCancelReason": "Cancellation reason",
+  "eventCancelCounted": "Counted in reputation",
+  "eventHistoryEmpty": "No steps yet.",
+  "eventHistoryFrom": "From: {state}",
+  "@eventHistoryFrom": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "eventChangesEmpty": "The event was not edited after publication.",
+  "eventChangeEdited": "Edited",
+  "eventChangeWithinTwoHours": "Within two hours of the start",
+  "eventChangeCountedAsCancellation": "Counted as a cancellation",
+  "eventOpenCase": "Open the case",
+  "eventTabsLabel": "Event sections",
+  "eventTabDetails": "Details",
+  "eventTabAttendance": "Attendance",
+  "attendanceLoading": "Loading the attendance",
+  "attendanceErrorTitle": "Attendance did not load",
+  "attendanceUnavailableTitle": "Attendance is not available",
+  "attendanceUnavailableDescription": "A cancelled or unpublished event has no attendance.",
+  "attendanceInsideWindowTitle": "Read-only until {time}",
+  "@attendanceInsideWindowTitle": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "attendanceInsideWindowMessage": "The Organizer corrects the records in the app until the event ends plus 24 hours. Staff can correct them after that.",
+  "attendanceRoleReadOnlyTitle": "Your role reads attendance only",
+  "attendanceRoleReadOnlyMessage": "Moderators and administrators correct the records.",
+  "attendanceFactWindow": "The Organizer's window closes",
+  "attendanceFactRecords": "Participant records",
+  "attendanceFactConfirmations": "Confirmations",
+  "attendanceTableLabel": "Attendance of the event",
+  "attendanceColumnPerson": "Person",
+  "attendanceColumnRecord": "Record",
+  "attendanceColumnMethods": "Methods",
+  "attendanceColumnCreatedBy": "Created by",
+  "attendanceColumnCreatedAt": "Created",
+  "attendanceColumnCorrections": "Corrections",
+  "attendanceNoCorrections": "No corrections",
+  "attendanceEmptyTitle": "No participants",
+  "attendanceEmptyDescription": "Nobody has joined this event.",
+  "attendanceRecorded": "Recorded",
+  "attendanceNoRecord": "No record",
+  "attendanceMethodQr": "QR code",
+  "attendanceMethodCheckoff": "Check-off by the Organizer",
+  "attendanceMethodModerator": "Moderator",
+  "attendanceMethodAuthor": "Author",
+  "attendanceActorParticipant": "Participant",
+  "attendanceActor": "{name} ({role})",
+  "@attendanceActor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "attendanceOrganizerRow": "{name} (Organizer)",
+  "@attendanceOrganizerRow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "attendanceAuthorLocked": "Automatic record, read-only",
+  "attendanceCorrectionAdded": "Added",
+  "attendanceCorrectionRemoved": "Removed",
+  "attendanceCorrectionFromCase": "From a dispute case"
+}

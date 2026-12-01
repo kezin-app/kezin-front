@@ -21,6 +21,7 @@ import 'package:kezin_widgetbook/src/product/common/product_events_places.dart';
 import 'package:kezin_widgetbook/src/product/common/product_filters_pickers.dart';
 import 'package:kezin_widgetbook/src/product/common/product_folder.dart';
 import 'package:kezin_widgetbook/src/product/common/product_messaging_account.dart';
+import 'package:kezin_widgetbook/src/product/desktop/attendance/desktop_attendance_folder.dart';
 import 'package:kezin_widgetbook/src/product/desktop/filters/desktop_filters_folder.dart';
 import 'package:kezin_widgetbook/src/product/desktop/moderation/desktop_moderation_folder.dart';
 import 'package:kezin_widgetbook/src/product/desktop/places/desktop_places_folder.dart';
@@ -310,6 +311,13 @@ abstract final class CatalogueTree {
     MobileShellFolder.families,
   );
 
+  static const CatalogueSection desktopAttendance = CatalogueSection(
+    product,
+    desktop,
+    DesktopAttendanceFolder.name,
+    DesktopAttendanceFolder.families,
+  );
+
   static const CatalogueSection desktopFilters = CatalogueSection(
     product,
     desktop,
@@ -373,6 +381,7 @@ abstract final class CatalogueTree {
     mobileFilters,
     mobilePlaces,
     mobileShell,
+    desktopAttendance,
     desktopFilters,
     desktopModeration,
     desktopPlaces,
@@ -415,6 +424,7 @@ abstract final class CatalogueTree {
         ...MobileShellFolder.components(),
       ],
       (product, desktop): [
+        ...DesktopAttendanceFolder.components(),
         ...DesktopFiltersFolder.components(),
         ...DesktopModerationFolder.components(),
         ...DesktopPlacesFolder.components(),

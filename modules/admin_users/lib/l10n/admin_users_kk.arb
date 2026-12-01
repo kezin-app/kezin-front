@@ -187,5 +187,105 @@
   "profileValueCancelEvent": "Іс-шара тоқтатылды",
   "profileValueApproveEvent": "Іс-шара мақұлданды",
   "profileValueDeclineEvent": "Іс-шара қабылданбады",
-  "profileValueLiftAutomatedDecision": "Автоматты шешім алынды"
+  "profileValueLiftAutomatedDecision": "Автоматты шешім алынды",
+  "dialogCancel": "Бас тарту",
+  "reasonLabel": "Себеп",
+  "reasonHelper": "5-тен {max} таңбаға дейін. Әрекетпен бірге жазылады.",
+  "@reasonHelper": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "reasonError": "5-тен {max} таңбаға дейін себеп көрсетіңіз.",
+  "@reasonError": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "failTitle": "Сұрау орындалмады",
+  "failForbidden": "Бұл сіздің рөліңізге қолжетімсіз.",
+  "failOffline": "Байланыс жоқ. Желіні тексеріп, қайталаңыз.",
+  "failValidation": "Енгізілген мәндерді тексеріп, қайталаңыз.",
+  "failUserNotFound": "Пайдаланушы табылмады.",
+  "failGeneric": "Бірдеңе қате кетті. Қайталап көріңіз.",
+  "failDsrPhoneMissing": "Аккаунтта телефон нөмірі жоқ, код жіберілмейді. Адам қолданбадағы экспортты немесе жоюды пайдаланады.",
+  "failDsrAlreadyOpen": "Бұл адамға сұрау әлдеқашан ашық. Алдымен оны аяқтаңыз.",
+  "failOtpDeliveryFailed": "Кодты жіберу мүмкін болмады. Сәл кейін қайталаңыз.",
+  "failOtpCodeInvalid": "Код қате. Бес қате кодтан кейін сұрау қабылданбайды.",
+  "failDsrVerificationExpired": "Кодтың мерзімі өтті немесе сұрау қабылданбады. Оны орындау мүмкін емес; жаңасын тіркеңіз.",
+  "failDsrInvalidState": "Сұраудың күйі өзгерді. Тізім жаңартылды.",
+  "failDsrNotFound": "Сұрау табылмады.",
+  "failDsrNotVerified": "Сұрау әлі расталмады. Алдымен кодты енгізіңіз.",
+  "failDeletionAlreadyRequested": "Бұл аккаунтты жою әлдеқашан жүріп жатыр.",
+  "profileDataRequests": "Деректер сұраулары",
+  "dsrTitle": "Деректер субъектісінің сұраулары",
+  "dsrSubtitle": "Қолданбадан тыс алынған экспорт және жою сұраулары",
+  "dsrCreate": "Жаңа сұрау",
+  "dsrCreateSemantics": "Деректер субъектісінің сұрауын тіркеу",
+  "dsrColumnType": "Түрі",
+  "dsrColumnState": "Растау",
+  "dsrColumnReceived": "Алынды",
+  "dsrColumnDue": "Мерзімі",
+  "dsrColumnJob": "Тапсырма",
+  "dsrColumnActions": "Әрекеттер",
+  "dsrNoDueDate": "Басталмаған",
+  "dsrEmptyTitle": "Сұраулар жоқ",
+  "dsrEmptyDescription": "Бұл адам үшін сұрау тіркелмеген.",
+  "dsrKeptNote": "Ашық шағымға немесе заңды ұстауға байланысты деректер жою кезінде шектеулі қолжетімділікпен сақталады; жоюлар тізімін қараңыз.",
+  "dsrKindExport": "Деректер экспорты",
+  "dsrKindDeletion": "Аккаунтты жою",
+  "dsrKindLabel": "Сұрау түрі",
+  "dsrChannelLabel": "Қалай алынды",
+  "dsrChannelEmail": "Эл. пошта",
+  "dsrChannelLetter": "Хат",
+  "dsrChannelPhoneCall": "Қоңырау",
+  "dsrChannelOther": "Басқа",
+  "dsrNoteLabel": "Ескертпе (міндетті емес)",
+  "dsrStatusAwaiting": "Кодты күтуде",
+  "dsrStatusVerified": "Расталды",
+  "dsrStatusExecuted": "Орындалды",
+  "dsrStatusRejected": "Қабылданбады",
+  "dsrJobAwaiting": "Код тіркелген нөмірге жіберілді; 30 минут жарамды.",
+  "dsrJobVerified": "Орындауға дайын",
+  "dsrJobRejected": "Қабылданбады: оны орындау мүмкін емес.",
+  "dsrJobExportStarted": "Экспорт басталды, мерзімі {date}. JSON файлы қолданбада жеткізіледі.",
+  "@dsrJobExportStarted": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dsrJobDeletionStarted": "Кіру бұғатталды, жою мерзімі {date}. Шағымға немесе ұстауға байланысты деректер сақталады.",
+  "@dsrJobDeletionStarted": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dsrCreateTitle": "Деректер субъектісінің сұрауын тіркеу",
+  "dsrCreateDescription": "Код аккаунттағы нөмірге жіберіледі. Адам оны сізге айтады.",
+  "dsrCreateSubmit": "Тіркеу және код жіберу",
+  "dsrCodeSent": "Код тіркелген нөмірге жіберілді",
+  "dsrEnterCode": "Кодты енгізу",
+  "dsrVerifyTitle": "Кодты енгізіңіз",
+  "dsrVerifyDescription": "Адамнан алты таңбалы кодты сұраңыз. Бес қате кодтан немесе 30 минуттан кейін сұрау біржола қабылданбайды.",
+  "dsrVerifySubmit": "Растау",
+  "dsrCodeLabel": "Код",
+  "dsrCodeHelper": "Алты сан",
+  "dsrCodeSemantics": "Адам айтқан алты таңбалы растау коды",
+  "dsrVerified": "Сұрау расталды",
+  "dsrExecuteExport": "Деректерді экспорттау",
+  "dsrExecuteDeletion": "Жоюды орындау",
+  "dsrExecuteExportTitle": "Деректерді экспорттау керек пе?",
+  "dsrExecuteExportDescription": "JSON файлы дайындалып, адамға қолданбада 10 жұмыс күні ішінде жеткізіледі.",
+  "dsrExecuteDeletionTitle": "Жоюды орындау керек пе?",
+  "dsrExecuteDeletionDescription": "Кіру бірден бұғатталады, жою 15 жұмыс күні ішінде аяқталады. Ашық шағымға немесе заңды ұстауға байланысты деректер шектеулі қолжетімділікпен сақталады. Мұны қайтару мүмкін емес.",
+  "dsrExportStarted": "Экспорт басталды",
+  "dsrDeletionStarted": "Жою басталды: кіру бұғатталды"
 }

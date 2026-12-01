@@ -2,6 +2,8 @@
   "@@locale": "ru",
   "analyticsTabsLabel": "Разделы метрик",
   "analyticsTabMetrics": "Метрики",
+  "analyticsTabFunnel": "Воронка",
+  "analyticsTabUserCounts": "Пользователи из Казахстана",
   "analyticsRefresh": "Обновить",
   "analyticsRetry": "Повторить",
   "analyticsPeriodLabel": "Период",
@@ -9,6 +11,8 @@
   "analyticsPeriodCancel": "Отмена",
   "analyticsFilterAll": "Все",
   "analyticsFilterCategory": "Категория",
+  "analyticsFilterPlatform": "Платформа",
+  "analyticsFilterEventType": "Тип события",
   "analyticsEventTypePublic": "Публичное",
   "analyticsEventTypePrivate": "Приватное",
   "analyticsPlatformIos": "iOS",
@@ -18,11 +22,16 @@
   "analyticsNotAvailable": "н/д",
   "analyticsPercent": "{value} %",
   "analyticsPagination": "Страница {page} из {total}",
+  "analyticsColumnDay": "День",
+  "analyticsEmptyDescription": "Выберите другой период или другие фильтры.",
   "analyticsErrorTitle": "Не удалось загрузить показатели",
   "analyticsErrorDescription": "Повторите попытку чуть позже.",
   "analyticsErrorRange": "Период указан неверно. Выберите дату начала не позже даты окончания, между ними не более 400 дней.",
   "analyticsOfflineTitle": "Нет соединения",
   "analyticsOfflineDescription": "Проверьте соединение и повторите попытку.",
+  "analyticsExported": "Файл CSV скачивается.",
+  "analyticsExportFailed": "Не удалось выгрузить файл. Повторите попытку чуть позже.",
+  "analyticsExportForbidden": "Выгрузка недоступна для вашей роли.",
   "metricsTitle": "Метрики",
   "metricsDescription": "Показатели посещаемости событий за период. Это агрегаты: без имён, номеров телефонов и ссылок на профили.",
   "metricsLastRecalculated": "Пересчитано {time}",
@@ -59,6 +68,58 @@
   "metricsColumnAtStart": "Участников на старте",
   "metricsColumnCapacity": "Вместимость",
   "metricsColumnFillRate": "Fill Rate",
+  "funnelTitle": "Воронка",
+  "funnelDescription": "Суточные счётчики, сложенные за период: просмотры событий, присоединения, подтверждения и посещения.",
+  "funnelNoteTitle": "Счётчики, а не люди",
+  "funnelNote": "Каждый показатель считает действия, а не людей: один человек может быть учтён несколько раз. «Посещения» считают только записи посещения участников; автоматическая запись организатора не учитывается.",
+  "funnelTotalsTitle": "Итого за период",
+  "funnelStepView": "Просмотры событий",
+  "funnelStepJoin": "Присоединения",
+  "funnelStepConfirm": "Подтверждения",
+  "funnelStepAttend": "Посещения",
+  "funnelDaysTitle": "По дням",
+  "funnelDaysDescription": "Четыре счётчика за каждый день периода.",
+  "funnelTableLabel": "Воронка по дням",
+  "funnelEmptyTitle": "В этом периоде нет счётчиков",
+  "countersTitle": "Суточные счётчики",
+  "countersDescription": "Анонимные счётчики, из которых сложена воронка. В строке нет имени, номера телефона, ID пользователя и ID устройства.",
+  "countersTableLabel": "Суточные счётчики",
+  "countersEmptyTitle": "В этом периоде нет счётчиков",
+  "countersFilterName": "Счётчик",
+  "countersColumnName": "Название события",
+  "countersColumnPlatform": "Платформа",
+  "countersColumnAppVersion": "Версия приложения",
+  "countersColumnScreen": "Экран",
+  "countersColumnCategory": "Категория",
+  "countersColumnEventType": "Тип события",
+  "countersColumnCount": "Количество",
+  "counterScreenView": "Просмотр экрана",
+  "counterEventView": "Просмотр события",
+  "counterJoin": "Присоединение",
+  "counterConfirm": "Подтверждение",
+  "counterAttend": "Посещение",
+  "counterCreate": "Событие создано",
+  "counterPublish": "Событие опубликовано",
+  "counterReport": "Жалоба отправлена",
+  "counterShareOpened": "Открыта ссылка события",
+  "userCountsTitle": "Пользователи из Казахстана",
+  "userCountsDescription": "Уникальные авторизованные пользователи, активные в течение дня, чей номер телефона начинается с +7 7 или регион приложения — Казахстан; подсчёт раз в сутки в 00:15 по Алматы.",
+  "userCountsWarningTitle": "Близко к обязанности иметь законного представителя",
+  "userCountsWarningMessage": "Среднее число пользователей в день выше {threshold}. Подготовьтесь к обязанности иметь законного представителя.",
+  "userCountsSummaryTitle": "Сводка",
+  "userCountsAverageDaily": "Среднее число пользователей в день, {month}",
+  "userCountsAverageMonthly": "Среднее число пользователей в месяц, последние месяцев: {months}",
+  "userCountsLatest": "Последний дневной показатель, {day}",
+  "userCountsLatestNone": "Последний дневной показатель",
+  "userCountsGuests": "Гости в день за прошлый месяц",
+  "userCountsGuestsValue": "{value} (оценка по устройствам)",
+  "userCountsMethod": "Версия метода",
+  "userCountsDailyTitle": "Показатели по дням",
+  "userCountsDailyDescription": "Один показатель в день из задачи в 00:15. В CSV только даты и числа.",
+  "userCountsTableLabel": "Показатели пользователей из Казахстана по дням",
+  "userCountsEmptyTitle": "В этом периоде нет показателей",
+  "userCountsColumnCount": "Пользователи",
+  "userCountsExportSemantics": "Выгрузить показатели пользователей из Казахстана по дням в CSV",
   "@analyticsPercent": {
     "placeholders": {
       "value": {
@@ -79,6 +140,41 @@
   "@metricsLastRecalculated": {
     "placeholders": {
       "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@userCountsWarningMessage": {
+    "placeholders": {
+      "threshold": {
+        "type": "String"
+      }
+    }
+  },
+  "@userCountsAverageDaily": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "@userCountsAverageMonthly": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "@userCountsLatest": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "@userCountsGuestsValue": {
+    "placeholders": {
+      "value": {
         "type": "String"
       }
     }

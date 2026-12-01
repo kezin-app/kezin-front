@@ -1,5 +1,7 @@
 library;
 
+export 'src/ui/desktop/attendance/kezin_attendance_row.dart';
+export 'src/ui/desktop/attendance/kezin_attendance_table.dart';
 export 'src/ui/desktop/filters/kezin_admin_user_filter_content.dart';
 export 'src/ui/desktop/filters/kezin_desktop_filter_panel.dart';
 export 'src/ui/desktop/moderation/kezin_case_facts.dart';

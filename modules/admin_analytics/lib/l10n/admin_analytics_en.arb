@@ -2,6 +2,8 @@
   "@@locale": "en",
   "analyticsTabsLabel": "Sections of the metrics",
   "analyticsTabMetrics": "Metrics",
+  "analyticsTabFunnel": "Funnel",
+  "analyticsTabUserCounts": "Users from Kazakhstan",
   "analyticsRefresh": "Refresh",
   "analyticsRetry": "Try again",
   "analyticsPeriodLabel": "Period",
@@ -9,6 +11,8 @@
   "analyticsPeriodCancel": "Cancel",
   "analyticsFilterAll": "All",
   "analyticsFilterCategory": "Category",
+  "analyticsFilterPlatform": "Platform",
+  "analyticsFilterEventType": "Event type",
   "analyticsEventTypePublic": "Public",
   "analyticsEventTypePrivate": "Private",
   "analyticsPlatformIos": "iOS",
@@ -35,11 +39,16 @@
       }
     }
   },
+  "analyticsColumnDay": "Day",
+  "analyticsEmptyDescription": "Choose another period or other filters.",
   "analyticsErrorTitle": "The figures did not load",
   "analyticsErrorDescription": "Try again in a moment.",
   "analyticsErrorRange": "The period is not valid. Choose a start date that is not after the end date, with at most 400 days between them.",
   "analyticsOfflineTitle": "No connection",
   "analyticsOfflineDescription": "Check the connection and try again.",
+  "analyticsExported": "The CSV file is downloading.",
+  "analyticsExportFailed": "The file could not be exported. Try again in a moment.",
+  "analyticsExportForbidden": "Exporting is not available for your role.",
   "metricsTitle": "Metrics",
   "metricsDescription": "Attendance figures of the events of a period. They are aggregates: no names, phone numbers or profile links.",
   "metricsLastRecalculated": "Recalculated {time}",
@@ -82,5 +91,92 @@
   "metricsColumnAttendanceRate": "Attendance Rate",
   "metricsColumnAtStart": "Participants at start",
   "metricsColumnCapacity": "Capacity",
-  "metricsColumnFillRate": "Fill Rate"
+  "metricsColumnFillRate": "Fill Rate",
+  "funnelTitle": "Funnel",
+  "funnelDescription": "Daily counters added up for the period: event views, joins, confirmations and attendances.",
+  "funnelNoteTitle": "Counters, not people",
+  "funnelNote": "Every figure is a count of events, not of people: the same person can be counted more than once. Attended counts participant Attendance Records only; the Organizer's automatic record is not counted.",
+  "funnelTotalsTitle": "Total for the period",
+  "funnelStepView": "Event views",
+  "funnelStepJoin": "Joins",
+  "funnelStepConfirm": "Confirmations",
+  "funnelStepAttend": "Attendances",
+  "funnelDaysTitle": "By day",
+  "funnelDaysDescription": "The four counters for each day of the period.",
+  "funnelTableLabel": "Funnel by day",
+  "funnelEmptyTitle": "No counters in this period",
+  "countersTitle": "Daily counters",
+  "countersDescription": "The anonymous counters behind the funnel. A row holds no name, phone number, user ID or device ID.",
+  "countersTableLabel": "Daily counters",
+  "countersEmptyTitle": "No counters in this period",
+  "countersFilterName": "Counter",
+  "countersColumnName": "Event name",
+  "countersColumnPlatform": "Platform",
+  "countersColumnAppVersion": "App version",
+  "countersColumnScreen": "Screen",
+  "countersColumnCategory": "Category",
+  "countersColumnEventType": "Event type",
+  "countersColumnCount": "Count",
+  "counterScreenView": "Screen view",
+  "counterEventView": "Event view",
+  "counterJoin": "Join",
+  "counterConfirm": "Confirmation",
+  "counterAttend": "Attendance",
+  "counterCreate": "Event created",
+  "counterPublish": "Event published",
+  "counterReport": "Report sent",
+  "counterShareOpened": "Share link opened",
+  "userCountsTitle": "Users from Kazakhstan",
+  "userCountsDescription": "Unique signed-in users active each day whose phone number starts with +7 7 or whose app region is Kazakhstan, counted once a day at 00:15 Almaty time.",
+  "userCountsWarningTitle": "Close to the legal-representative duty",
+  "userCountsWarningMessage": "The average of daily users is above {threshold}. Prepare for the legal-representative duty.",
+  "@userCountsWarningMessage": {
+    "placeholders": {
+      "threshold": {
+        "type": "String"
+      }
+    }
+  },
+  "userCountsSummaryTitle": "Summary",
+  "userCountsAverageDaily": "Average daily users, {month}",
+  "@userCountsAverageDaily": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "userCountsAverageMonthly": "Average monthly users, last {months} months",
+  "@userCountsAverageMonthly": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "userCountsLatest": "Latest daily count, {day}",
+  "@userCountsLatest": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "userCountsLatestNone": "Latest daily count",
+  "userCountsGuests": "Guests per day, last month",
+  "userCountsGuestsValue": "{value} (estimate by device)",
+  "@userCountsGuestsValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "userCountsMethod": "Method version",
+  "userCountsDailyTitle": "Daily counts",
+  "userCountsDailyDescription": "One count per day from the 00:15 job. The CSV holds dates and counts only.",
+  "userCountsTableLabel": "Daily counts of users from Kazakhstan",
+  "userCountsEmptyTitle": "No counts in this period",
+  "userCountsColumnCount": "Users",
+  "userCountsExportSemantics": "Export the daily counts of users from Kazakhstan as CSV"
 }
