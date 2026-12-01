@@ -48,6 +48,10 @@ class _MockFeedBloc extends Mock implements FeedBloc {}
 
 class _MockFeedModeBloc extends Mock implements FeedModeBloc {}
 
+class _MockFeedFiltersBloc extends Mock implements FeedFiltersBloc {}
+
+class _MockFilterOptionsBloc extends Mock implements FilterOptionsBloc {}
+
 class _MockAuthPhoneBloc extends Mock implements AuthPhoneBloc {}
 
 class _MockAuthProviderBloc extends Mock implements AuthProviderBloc {}
@@ -73,6 +77,8 @@ void main() {
   setUpAll(() {
     registerFallbackValue(const FeedEvent.started());
     registerFallbackValue(const FeedModeEvent.started());
+    registerFallbackValue(const FeedFiltersEvent.started());
+    registerFallbackValue(const FilterOptionsEvent.started(languageCode: 'en'));
   });
 
   usePackageAssets();
@@ -127,6 +133,20 @@ void main() {
     when(feedModeBloc.close).thenAnswer((_) async {});
     when(() => feedModeBloc.add(any())).thenReturn(null);
     GetIt.instance.registerSingleton<FeedModeBloc>(feedModeBloc);
+    final feedFiltersBloc = _MockFeedFiltersBloc();
+    when(() => feedFiltersBloc.state).thenReturn(const FeedFiltersState());
+    when(() => feedFiltersBloc.stream).thenAnswer((_) => const Stream.empty());
+    when(feedFiltersBloc.close).thenAnswer((_) async {});
+    when(() => feedFiltersBloc.add(any())).thenReturn(null);
+    GetIt.instance.registerSingleton<FeedFiltersBloc>(feedFiltersBloc);
+    final filterOptionsBloc = _MockFilterOptionsBloc();
+    when(() => filterOptionsBloc.state).thenReturn(const FilterOptionsState());
+    when(
+      () => filterOptionsBloc.stream,
+    ).thenAnswer((_) => const Stream.empty());
+    when(filterOptionsBloc.close).thenAnswer((_) async {});
+    when(() => filterOptionsBloc.add(any())).thenReturn(null);
+    GetIt.instance.registerSingleton<FilterOptionsBloc>(filterOptionsBloc);
     final authPhoneBloc = _MockAuthPhoneBloc();
     when(() => authPhoneBloc.state).thenReturn(const AuthPhoneState());
     when(() => authPhoneBloc.stream).thenAnswer((_) => const Stream.empty());

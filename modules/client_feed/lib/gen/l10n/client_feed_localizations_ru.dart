@@ -220,4 +220,116 @@ class ClientFeedLocalizationsRu extends ClientFeedLocalizations {
   @override
   String get feedModeDescription =>
       'Показывать события по времени начала, не учитывая ваши интересы.';
+
+  @override
+  String get filtersButton => 'Фильтры';
+
+  @override
+  String filtersButtonCount(int count) {
+    return 'Фильтры ($count)';
+  }
+
+  @override
+  String get filtersSheetTitle => 'Фильтры';
+
+  @override
+  String get filtersCityTitle => 'Город';
+
+  @override
+  String get filtersInterestsTitle => 'Интересы';
+
+  @override
+  String get filtersDateTitle => 'Когда';
+
+  @override
+  String get filtersDateToday => 'Сегодня';
+
+  @override
+  String get filtersDateTomorrow => 'Завтра';
+
+  @override
+  String get filtersDateWeekend => 'Выходные';
+
+  @override
+  String get filtersDateCustom => 'Свои даты';
+
+  @override
+  String filtersDateRange(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get filtersDateRangeTitle => 'Выберите даты';
+
+  @override
+  String get filtersDateRangeApply => 'Применить';
+
+  @override
+  String get filtersDateRangeCancel => 'Отмена';
+
+  @override
+  String get filtersLanguageTitle => 'Язык встречи';
+
+  @override
+  String get filtersLanguageHelper => 'Можно выбрать несколько';
+
+  @override
+  String get filtersLanguageKk => 'Казахский';
+
+  @override
+  String get filtersLanguageRu => 'Русский';
+
+  @override
+  String get filtersLanguageEn => 'Английский';
+
+  @override
+  String get filtersFreeSeatsTitle => 'Места';
+
+  @override
+  String get filtersFreeSeatsLabel => 'Есть свободные места';
+
+  @override
+  String get filtersFreeSeatsDescription =>
+      'Скроем встречи без свободных мест.';
+
+  @override
+  String get filtersReset => 'Сбросить';
+
+  @override
+  String get filtersApply => 'Показать встречи';
+
+  @override
+  String filtersApplyCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Показать $count встречи',
+      many: 'Показать $count встреч',
+      few: 'Показать $count встречи',
+      one: 'Показать $count встречу',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get filtersErrorTitle => 'Не удалось загрузить фильтры';
+
+  @override
+  String get filtersChipFreeSeats => 'Есть свободные места';
+
+  @override
+  String get filtersChipCity => 'Город';
+
+  @override
+  String get filtersChipInterest => 'Интерес';
+
+  @override
+  String get feedFilteredEmptyTitle => 'Нет встреч по вашим фильтрам';
+
+  @override
+  String get feedFilteredEmptyDescription =>
+      'Измените фильтры или сбросьте их.';
+
+  @override
+  String get feedFiltersReset => 'Сбросить фильтры';
 }

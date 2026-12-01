@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:client_feed/src/common/feed_mode/domain/entities/feed_mode.dart';
+import 'package:client_feed/src/common/filters/domain/entities/feed_filters.dart';
 import 'package:client_feed/src/features/feed/data/api/kezin_feed_api.dart';
 import 'package:client_feed/src/features/feed/data/datasources/feed_remote_data_source.dart';
 import 'package:client_feed/src/features/feed/data/mappers/feed_mapper.dart';
@@ -154,6 +155,11 @@ void main() {
         cityId: any(named: 'cityId'),
         mode: any(named: 'mode'),
         rankingInterestIds: any(named: 'rankingInterestIds'),
+        categoryIds: any(named: 'categoryIds'),
+        dateFrom: any(named: 'dateFrom'),
+        dateTo: any(named: 'dateTo'),
+        languages: any(named: 'languages'),
+        hasFreeSeats: any(named: 'hasFreeSeats'),
       ),
     ).thenAnswer((_) async => _decode(json));
 
@@ -164,6 +170,11 @@ void main() {
         cityId: any(named: 'cityId'),
         mode: any(named: 'mode'),
         rankingInterestIds: any(named: 'rankingInterestIds'),
+        categoryIds: any(named: 'categoryIds'),
+        dateFrom: any(named: 'dateFrom'),
+        dateTo: any(named: 'dateTo'),
+        languages: any(named: 'languages'),
+        hasFreeSeats: any(named: 'hasFreeSeats'),
       ),
     ).thenThrow(error);
 
@@ -235,6 +246,34 @@ void main() {
         await repository.readCachedFeed(mode: FeedMode.personalized),
         isNull,
       );
+    });
+
+    test('sends the filters and caches no filtered page', () async {
+      answer(pageJson([cardJson()]));
+
+      await repository.loadFeed(
+        page: 1,
+        query: const FeedQuery(
+          categoryIds: ['c-1'],
+          dateFrom: '2026-12-05',
+          dateTo: '2026-12-06',
+          languages: ['kk'],
+          hasFreeSeats: true,
+        ),
+      );
+
+      expect(stored, isEmpty);
+      verify(
+        () => remote.listFeed(
+          page: 1,
+          limit: 20,
+          categoryIds: ['c-1'],
+          dateFrom: '2026-12-05',
+          dateTo: '2026-12-06',
+          languages: ['kk'],
+          hasFreeSeats: true,
+        ),
+      ).called(1);
     });
 
     test('does not cache later pages', () async {

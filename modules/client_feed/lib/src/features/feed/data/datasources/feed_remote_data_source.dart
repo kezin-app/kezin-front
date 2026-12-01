@@ -9,6 +9,11 @@ abstract interface class FeedRemoteDataSource {
     String? cityId,
     String? mode,
     List<String>? rankingInterestIds,
+    List<String>? categoryIds,
+    String? dateFrom,
+    String? dateTo,
+    List<String>? languages,
+    bool? hasFreeSeats,
   });
 }
 
@@ -25,11 +30,21 @@ class FeedRemoteDataSourceImpl implements FeedRemoteDataSource {
     String? cityId,
     String? mode,
     List<String>? rankingInterestIds,
+    List<String>? categoryIds,
+    String? dateFrom,
+    String? dateTo,
+    List<String>? languages,
+    bool? hasFreeSeats,
   }) => _api.events.eventsListFeed(
     pageNumber: page,
     limit: limit,
     cityId: cityId,
     mode: mode,
     rankingInterestIds: rankingInterestIds,
+    categoryIds: categoryIds,
+    dateFrom: dateFrom,
+    dateTo: dateTo,
+    languages: languages,
+    hasFreeSeats: hasFreeSeats,
   );
 }

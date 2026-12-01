@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: Kezin API
   version: 0.1.0
-  description: 'Slice of the Kezin contract (contracts/openapi.yaml) for Story 103.3: events_list_feed.
+  description: 'Slice of the Kezin contract (contracts/openapi.yaml) for Stories 103.3 to 103.5: events_list_feed.
     The contract answers EventCardPageResponse for guests and EventViewerCardPageResponse for users; the
     slice is one flat page whose items have an optional `viewer`. Only the fields the card reads are
     kept; time_group, state, type and participation_status are plain strings so an unknown value never
@@ -60,6 +60,45 @@ paths:
             format: uuid
         style: form
         explode: true
+      - name: category_ids
+        in: query
+        required: false
+        description: 'Filter "Interests": only these categories.'
+        schema:
+          type: array
+          items:
+            type: string
+            format: uuid
+        style: form
+        explode: true
+      - name: date_from
+        in: query
+        required: false
+        description: 'Filter: start date from, YYYY-MM-DD (Asia/Almaty, inclusive).'
+        schema:
+          type: string
+      - name: date_to
+        in: query
+        required: false
+        description: 'Filter: start date to, YYYY-MM-DD (Asia/Almaty, inclusive).'
+        schema:
+          type: string
+      - name: languages
+        in: query
+        required: false
+        description: 'Filter: event language (ru, kk, en).'
+        schema:
+          type: array
+          items:
+            type: string
+        style: form
+        explode: true
+      - name: has_free_seats
+        in: query
+        required: false
+        description: 'Filter: hide full events (BRQ-03 AC5).'
+        schema:
+          type: boolean
       responses:
         '200':
           description: OK.

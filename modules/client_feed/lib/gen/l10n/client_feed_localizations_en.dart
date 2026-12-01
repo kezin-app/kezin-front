@@ -215,4 +215,113 @@ class ClientFeedLocalizationsEn extends ClientFeedLocalizations {
   @override
   String get feedModeDescription =>
       'Order events by start time, without your interests.';
+
+  @override
+  String get filtersButton => 'Filters';
+
+  @override
+  String filtersButtonCount(int count) {
+    return 'Filters ($count)';
+  }
+
+  @override
+  String get filtersSheetTitle => 'Filters';
+
+  @override
+  String get filtersCityTitle => 'City';
+
+  @override
+  String get filtersInterestsTitle => 'Interests';
+
+  @override
+  String get filtersDateTitle => 'Date';
+
+  @override
+  String get filtersDateToday => 'Today';
+
+  @override
+  String get filtersDateTomorrow => 'Tomorrow';
+
+  @override
+  String get filtersDateWeekend => 'Weekend';
+
+  @override
+  String get filtersDateCustom => 'Own dates';
+
+  @override
+  String filtersDateRange(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get filtersDateRangeTitle => 'Choose dates';
+
+  @override
+  String get filtersDateRangeApply => 'Apply';
+
+  @override
+  String get filtersDateRangeCancel => 'Cancel';
+
+  @override
+  String get filtersLanguageTitle => 'Event language';
+
+  @override
+  String get filtersLanguageHelper => 'You can choose several';
+
+  @override
+  String get filtersLanguageKk => 'Kazakh';
+
+  @override
+  String get filtersLanguageRu => 'Russian';
+
+  @override
+  String get filtersLanguageEn => 'English';
+
+  @override
+  String get filtersFreeSeatsTitle => 'Seats';
+
+  @override
+  String get filtersFreeSeatsLabel => 'Has free seats';
+
+  @override
+  String get filtersFreeSeatsDescription => 'Full events are hidden.';
+
+  @override
+  String get filtersReset => 'Reset';
+
+  @override
+  String get filtersApply => 'Show events';
+
+  @override
+  String filtersApplyCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show $count events',
+      one: 'Show $count event',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get filtersErrorTitle => 'Couldn\'t load the filters';
+
+  @override
+  String get filtersChipFreeSeats => 'Has free seats';
+
+  @override
+  String get filtersChipCity => 'City';
+
+  @override
+  String get filtersChipInterest => 'Interest';
+
+  @override
+  String get feedFilteredEmptyTitle => 'No events match your filters';
+
+  @override
+  String get feedFilteredEmptyDescription =>
+      'Change the filters or reset them.';
+
+  @override
+  String get feedFiltersReset => 'Reset filters';
 }
