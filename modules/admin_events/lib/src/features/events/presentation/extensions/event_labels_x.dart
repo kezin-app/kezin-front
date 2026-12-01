@@ -1,4 +1,5 @@
 import 'package:admin_events/gen/l10n/admin_events_localizations.dart';
+import 'package:admin_events/src/features/events/domain/entities/event_attendance.dart';
 import 'package:admin_events/src/features/events/domain/entities/event_summary.dart';
 import 'package:admin_events/src/features/events/domain/entities/staff_event.dart';
 import 'package:design_system/design_system.dart';
@@ -95,5 +96,23 @@ extension EventRecordingStatusLabelX on EventRecordingStatus {
     EventRecordingStatus.pending => l10n.eventRecordingPending,
     EventRecordingStatus.recorded => l10n.eventRecordingRecorded,
     EventRecordingStatus.notRecorded => l10n.eventRecordingNotRecorded,
+  };
+}
+
+extension AttendanceMethodLabelX on AttendanceMethod {
+  String label(AdminEventsLocalizations l10n) => switch (this) {
+    AttendanceMethod.qr => l10n.attendanceMethodQr,
+    AttendanceMethod.checkoff => l10n.attendanceMethodCheckoff,
+    AttendanceMethod.moderator => l10n.attendanceMethodModerator,
+    AttendanceMethod.author => l10n.attendanceMethodAuthor,
+  };
+}
+
+extension AttendanceActorKindLabelX on AttendanceActorKind {
+  String label(AdminEventsLocalizations l10n) => switch (this) {
+    AttendanceActorKind.participant => l10n.attendanceActorParticipant,
+    AttendanceActorKind.organizer => l10n.eventActorOrganizer,
+    AttendanceActorKind.moderator => l10n.eventActorModerator,
+    AttendanceActorKind.system => l10n.eventActorSystem,
   };
 }

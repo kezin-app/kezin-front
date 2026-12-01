@@ -1,5 +1,6 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_events/src/common/data/fakes/fake_event_seed.dart';
+import 'package:admin_events/src/common/data/fakes/fake_event_store.dart';
 import 'package:admin_events/src/features/events/data/datasources/fake_event_remote_data_source.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -14,7 +15,11 @@ String? _code(DioException error) {
 void main() {
   late FakeEventRemoteDataSource source;
 
-  setUp(() => source = FakeEventRemoteDataSource.withClock(() => fixtureNow));
+  setUp(
+    () => source = FakeEventRemoteDataSource.withStore(
+      FakeEventStore.withClock(() => fixtureNow),
+    ),
+  );
 
   Future<AdminEventPageResponse> list({
     int page = 1,

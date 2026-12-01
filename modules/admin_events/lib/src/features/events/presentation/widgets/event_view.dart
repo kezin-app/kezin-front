@@ -16,7 +16,10 @@ import 'package:shared/ui_desktop.dart';
 /// retry. A failed reload of a shown card keeps the card and tells in a
 /// snackbar.
 class EventView extends StatelessWidget {
-  const EventView({super.key});
+  const EventView({this.caseId, super.key});
+
+  /// The dispute case the card is opened from, when there is one.
+  final String? caseId;
 
   @override
   Widget build(BuildContext context) => BlocConsumer<EventBloc, EventState>(
@@ -38,6 +41,7 @@ class EventView extends StatelessWidget {
           event: event,
           loadedAt: state.loadedAt ?? DateTime.now(),
           refreshing: state.status.isLoading,
+          caseId: caseId,
         );
       }
       if (failure == null) {
