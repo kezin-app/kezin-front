@@ -1,12 +1,12 @@
 import 'dart:convert';
 
+import 'package:client_feed/src/common/filters/data/datasources/feed_count_remote_data_source.dart';
 import 'package:client_feed/src/common/filters/data/repositories/feed_count_repository_impl.dart';
 import 'package:client_feed/src/common/filters/data/repositories/feed_filters_repository_impl.dart';
 import 'package:client_feed/src/common/filters/domain/entities/feed_filter_options.dart';
 import 'package:client_feed/src/common/filters/domain/entities/feed_filters.dart';
 import 'package:client_feed/src/common/filters/domain/repositories/feed_count_repository.dart';
 import 'package:client_feed/src/common/filters/domain/repositories/feed_filters_repository.dart';
-import 'package:client_feed/src/common/filters/data/datasources/feed_count_remote_data_source.dart';
 import 'package:client_feed/src/common/filters/domain/usecases/count_feed_matches_use_case.dart';
 import 'package:client_feed/src/common/filters/domain/usecases/load_feed_filter_options_use_case.dart';
 import 'package:client_feed/src/common/filters/domain/usecases/load_feed_filters_use_case.dart';

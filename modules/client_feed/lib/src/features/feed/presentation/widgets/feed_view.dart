@@ -3,6 +3,7 @@ import 'package:client_feed/src/common/filters/presentation/blocs/feed_filters/f
 import 'package:client_feed/src/common/filters/presentation/blocs/filter_options/filter_options_bloc.dart';
 import 'package:client_feed/src/common/filters/presentation/blocs/filter_panel/filter_panel_bloc.dart';
 import 'package:client_feed/src/features/feed/presentation/blocs/feed/feed_bloc.dart';
+import 'package:client_feed/src/features/feed/presentation/blocs/search/search_bloc.dart';
 import 'package:client_feed/src/features/feed/presentation/widgets/feed_body.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -46,6 +47,7 @@ class FeedView extends StatelessWidget {
       ],
       child: FeedBody(
         createFilterPanel: () => context.di<FilterPanelBloc>(),
+        createSearch: () => context.di<SearchBloc>(),
         onOpenEvent: (eventId) =>
             context.openClientRoute(EventRouteContract(eventId)),
         onOpenOrganizer: (userId) =>
