@@ -81,6 +81,22 @@ class AdminDataRequestsRouteArgs {
 }
 
 /// generated route for
+/// [AdminStaffAccountsScreen]
+class AdminStaffAccountsRoute extends PageRouteInfo<void> {
+  const AdminStaffAccountsRoute({List<PageRouteInfo>? children})
+    : super(AdminStaffAccountsRoute.name, initialChildren: children);
+
+  static const String name = 'AdminStaffAccountsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return WrappedRoute(child: const AdminStaffAccountsScreen());
+    },
+  );
+}
+
+/// generated route for
 /// [AdminUserProfileScreen]
 class AdminUserProfileRoute extends PageRouteInfo<AdminUserProfileRouteArgs> {
   AdminUserProfileRoute({

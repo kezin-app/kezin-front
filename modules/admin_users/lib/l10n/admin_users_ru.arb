@@ -357,5 +357,131 @@
   "profileCommercialClearTitle": "Снять значок «Коммерческий»",
   "profileCommercialClearDescription": "Значок снимается с профиля. Изменение записывается с вашей причиной.",
   "profileCommercialWasSet": "Значок установлен",
-  "profileCommercialWasCleared": "Значок снят"
+  "profileCommercialWasCleared": "Значок снят",
+  "failStaffEmailTaken": "Аккаунт с такой почтой уже существует.",
+  "failStaffEmergencyRole": "Аварийный аккаунт должен иметь роль суперадминистратора.",
+  "failStaffSelfChange": "Нельзя менять свою роль или отключать свой аккаунт.",
+  "failStaffLastSuperAdmin": "Последнего активного суперадминистратора нельзя понизить или отключить.",
+  "failStaffNotFound": "Аккаунт сотрудника не найден.",
+  "usersLinkStaff": "Аккаунты сотрудников",
+  "staffTitle": "Аккаунты сотрудников",
+  "staffSubtitle": "У кого есть доступ к админке и с какой ролью",
+  "staffEmptyTitle": "Аккаунтов сотрудников нет",
+  "staffEmptyDescription": "Создайте первый аккаунт сотрудника.",
+  "staffCreate": "Создать аккаунт",
+  "staffColumnName": "Имя",
+  "staffColumnEmail": "Эл. почта",
+  "staffColumnRole": "Роль",
+  "staffColumnState": "Состояние",
+  "staffColumnLastSignIn": "Последний вход",
+  "staffColumnActions": "Действия",
+  "staffNeverSignedIn": "Не входил",
+  "staffEmergencyMarker": "Аварийный",
+  "staffRoleSuperAdmin": "Суперадминистратор",
+  "staffRoleAdmin": "Администратор",
+  "staffRoleModerator": "Модератор",
+  "staffRoleSupport": "Поддержка",
+  "staffStateInvited": "Приглашён",
+  "staffStateActive": "Активен",
+  "staffStateLocked": "Заблокирован",
+  "staffStateDisabled": "Отключён",
+  "staffActionSemantics": "{action}: {name}",
+  "@staffActionSemantics": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "staffRoleChangeAction": "Роль",
+  "staffDisableAction": "Отключить",
+  "staffEnableAction": "Включить",
+  "staffRevokeAction": "Выйти",
+  "staffReissueAction": "Новая ссылка",
+  "staffCreateTitle": "Создать аккаунт сотрудника",
+  "staffCreateDescription": "Новый сотрудник получит одноразовую ссылку для установки пароля. Она показывается один раз после создания аккаунта.",
+  "staffCreateSubmit": "Создать аккаунт",
+  "staffEmailLabel": "Эл. почта",
+  "staffNameLabel": "Отображаемое имя",
+  "staffNameHelper": "От 2 до 40 символов",
+  "staffRoleLabel": "Роль",
+  "staffEmergencyLabel": "Аварийный аккаунт администратора",
+  "staffEmergencyDescription": "Только с ролью суперадминистратора.",
+  "staffNewRoleLabel": "Новая роль",
+  "staffRoleChangeTitle": "Сменить роль",
+  "staffRoleChangeDescription": "Выберите новую роль для {name}. Изменение записывается с вашей причиной.",
+  "@staffRoleChangeDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "staffRoleChangeSubmit": "Сменить роль",
+  "staffRoleChanged": "Роль изменена",
+  "staffDisableTitle": "Отключить аккаунт",
+  "staffDisableDescription": "{name} больше не сможет войти, все сессии завершаются.",
+  "@staffDisableDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "staffDisableSubmit": "Отключить",
+  "staffDisabled": "Аккаунт отключён",
+  "staffEnableTitle": "Включить аккаунт",
+  "staffEnableDescription": "{name} снова сможет войти с текущим паролем.",
+  "@staffEnableDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "staffEnableSubmit": "Включить",
+  "staffEnabled": "Аккаунт включён",
+  "staffRevokeTitle": "Выйти везде",
+  "staffRevokeDescription": "Все сессии {name} завершаются сразу.",
+  "@staffRevokeDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "staffRevokeSubmit": "Завершить сессии",
+  "staffRevoked": "Сотрудник вышел на всех устройствах",
+  "staffReissueTitle": "Выдать новую ссылку",
+  "staffReissueDescription": "Для забытого пароля. Пароль {name} перестаёт работать сразу, прежние ссылки аннулируются, все сессии завершаются. Новая ссылка показывается один раз.",
+  "@staffReissueDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "staffReissueSubmit": "Выдать ссылку",
+  "staffReissued": "Новая ссылка выдана",
+  "staffLinkTitle": "Ссылка для установки пароля",
+  "staffLinkDescription": "Передайте эту ссылку {name} лично. Она работает один раз и истекает {expires}.",
+  "@staffLinkDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "expires": {
+        "type": "String"
+      }
+    }
+  },
+  "staffLinkSemantics": "Одноразовая ссылка для установки пароля",
+  "staffLinkCopy": "Скопировать ссылку",
+  "staffLinkCopied": "Ссылка скопирована",
+  "staffLinkDone": "Готово",
+  "staffLinkOnceTitle": "Показывается один раз",
+  "staffLinkOnceMessage": "После закрытия окна ссылку показать снова нельзя. Можно выдать новую."
 }

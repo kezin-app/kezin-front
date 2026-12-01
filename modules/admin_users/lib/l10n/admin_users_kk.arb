@@ -357,5 +357,131 @@
   "profileCommercialClearTitle": "«Коммерциялық» белгісін алу",
   "profileCommercialClearDescription": "Белгі профильден алынады. Өзгеріс сіздің себебіңізбен жазылады.",
   "profileCommercialWasSet": "Белгі орнатылды",
-  "profileCommercialWasCleared": "Белгі алынды"
+  "profileCommercialWasCleared": "Белгі алынды",
+  "failStaffEmailTaken": "Мұндай поштасы бар аккаунт бұрыннан бар.",
+  "failStaffEmergencyRole": "Апаттық аккаунт суперәкімші рөлінде болуы керек.",
+  "failStaffSelfChange": "Өз рөліңізді өзгертуге немесе аккаунтты өшіруге болмайды.",
+  "failStaffLastSuperAdmin": "Соңғы белсенді суперәкімшіні төмендетуге немесе өшіруге болмайды.",
+  "failStaffNotFound": "Қызметкер аккаунты табылмады.",
+  "usersLinkStaff": "Қызметкер аккаунттары",
+  "staffTitle": "Қызметкер аккаунттары",
+  "staffSubtitle": "Әкімшілікке кімнің қандай рөлмен қолжетімі бар",
+  "staffEmptyTitle": "Қызметкер аккаунттары жоқ",
+  "staffEmptyDescription": "Алғашқы қызметкер аккаунтын жасаңыз.",
+  "staffCreate": "Аккаунт жасау",
+  "staffColumnName": "Аты",
+  "staffColumnEmail": "Эл. пошта",
+  "staffColumnRole": "Рөлі",
+  "staffColumnState": "Күйі",
+  "staffColumnLastSignIn": "Соңғы кіру",
+  "staffColumnActions": "Әрекеттер",
+  "staffNeverSignedIn": "Кірмеген",
+  "staffEmergencyMarker": "Апаттық",
+  "staffRoleSuperAdmin": "Суперәкімші",
+  "staffRoleAdmin": "Әкімші",
+  "staffRoleModerator": "Модератор",
+  "staffRoleSupport": "Қолдау",
+  "staffStateInvited": "Шақырылған",
+  "staffStateActive": "Белсенді",
+  "staffStateLocked": "Бұғатталған",
+  "staffStateDisabled": "Өшірілген",
+  "staffActionSemantics": "{action}: {name}",
+  "@staffActionSemantics": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "staffRoleChangeAction": "Рөл",
+  "staffDisableAction": "Өшіру",
+  "staffEnableAction": "Қосу",
+  "staffRevokeAction": "Шығару",
+  "staffReissueAction": "Жаңа сілтеме",
+  "staffCreateTitle": "Қызметкер аккаунтын жасау",
+  "staffCreateDescription": "Жаңа қызметкер құпиясөзді орнату үшін бір реттік сілтеме алады. Ол аккаунт жасалған соң бір рет көрсетіледі.",
+  "staffCreateSubmit": "Аккаунт жасау",
+  "staffEmailLabel": "Эл. пошта",
+  "staffNameLabel": "Көрсетілетін аты",
+  "staffNameHelper": "2-ден 40 таңбаға дейін",
+  "staffRoleLabel": "Рөлі",
+  "staffEmergencyLabel": "Апаттық әкімші аккаунты",
+  "staffEmergencyDescription": "Тек суперәкімші рөлімен.",
+  "staffNewRoleLabel": "Жаңа рөл",
+  "staffRoleChangeTitle": "Рөлді өзгерту",
+  "staffRoleChangeDescription": "{name} үшін жаңа рөлді таңдаңыз. Өзгеріс себебіңізбен жазылады.",
+  "@staffRoleChangeDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "staffRoleChangeSubmit": "Рөлді өзгерту",
+  "staffRoleChanged": "Рөл өзгертілді",
+  "staffDisableTitle": "Аккаунтты өшіру",
+  "staffDisableDescription": "{name} енді кіре алмайды, барлық сессиялар аяқталады.",
+  "@staffDisableDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "staffDisableSubmit": "Өшіру",
+  "staffDisabled": "Аккаунт өшірілді",
+  "staffEnableTitle": "Аккаунтты қосу",
+  "staffEnableDescription": "{name} қазіргі құпиясөзбен қайта кіре алады.",
+  "@staffEnableDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "staffEnableSubmit": "Қосу",
+  "staffEnabled": "Аккаунт қосылды",
+  "staffRevokeTitle": "Барлық жерден шығару",
+  "staffRevokeDescription": "{name} барлық сессиясы бірден аяқталады.",
+  "@staffRevokeDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "staffRevokeSubmit": "Сессияларды аяқтау",
+  "staffRevoked": "Қызметкер барлық жерден шығарылды",
+  "staffReissueTitle": "Жаңа сілтеме беру",
+  "staffReissueDescription": "Ұмытылған құпиясөз үшін. {name} құпиясөзі бірден жұмыс істемейді, бұрынғы сілтемелер жарамсыз, барлық сессия аяқталады. Жаңа сілтеме бір рет көрсетіледі.",
+  "@staffReissueDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "staffReissueSubmit": "Сілтеме беру",
+  "staffReissued": "Жаңа сілтеме берілді",
+  "staffLinkTitle": "Құпиясөзді орнату сілтемесі",
+  "staffLinkDescription": "Бұл сілтемені {name} адамына жеке беріңіз. Ол бір рет жұмыс істейді және {expires} мерзімі аяқталады.",
+  "@staffLinkDescription": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "expires": {
+        "type": "String"
+      }
+    }
+  },
+  "staffLinkSemantics": "Бір реттік орнату сілтемесі",
+  "staffLinkCopy": "Сілтемені көшіру",
+  "staffLinkCopied": "Сілтеме көшірілді",
+  "staffLinkDone": "Дайын",
+  "staffLinkOnceTitle": "Бір рет көрсетіледі",
+  "staffLinkOnceMessage": "Терезе жабылған соң сілтемені қайта көрсету мүмкін емес. Жаңасын беруге болады."
 }
