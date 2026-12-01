@@ -1,3 +1,4 @@
+import 'package:admin_analytics/admin_analytics.dart';
 import 'package:admin_app/src/common/config/router/admin_app_navigation_paths.dart';
 import 'package:admin_app/src/common/presentation/screens/admin_home_screen.dart';
 import 'package:admin_app/src/common/presentation/screens/admin_section_screen.dart';
@@ -20,6 +21,7 @@ class AdminAppRouter extends RootStackRouter {
   /// route here and its routes to [routes].
   static final List<PageRouteInfo> sectionTabs = [
     PageRouteInfo(adminModerationShellRoute.name),
+    PageRouteInfo(adminAnalyticsShellRoute.name),
   ];
 
   /// The tabs of the shell: the home, the built sections and, last, the
@@ -125,6 +127,7 @@ class AdminAppRouter extends RootStackRouter {
             // the path segment of its AdminSection, before this catch-all
             // that shows "coming soon" for the sections not built yet.
             ...adminModerationRoutes,
+            ...adminAnalyticsRoutes,
             AutoRoute(
               page: AdminSectionRoute.page,
               path: AdminAppNavigationPaths.sectionSegment,

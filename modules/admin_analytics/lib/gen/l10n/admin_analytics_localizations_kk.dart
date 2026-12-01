@@ -10,4 +10,197 @@ import 'admin_analytics_localizations.dart';
 /// The translations for Kazakh (`kk`).
 class AdminAnalyticsLocalizationsKk extends AdminAnalyticsLocalizations {
   AdminAnalyticsLocalizationsKk([String locale = 'kk']) : super(locale);
+
+  @override
+  String get analyticsTabsLabel => 'Метрика бөлімдері';
+
+  @override
+  String get analyticsTabMetrics => 'Метрикалар';
+
+  @override
+  String get analyticsRefresh => 'Жаңарту';
+
+  @override
+  String get analyticsRetry => 'Қайталау';
+
+  @override
+  String get analyticsPeriodLabel => 'Кезең';
+
+  @override
+  String get analyticsPeriodApply => 'Қолдану';
+
+  @override
+  String get analyticsPeriodCancel => 'Болдырмау';
+
+  @override
+  String get analyticsFilterAll => 'Барлығы';
+
+  @override
+  String get analyticsFilterCategory => 'Санат';
+
+  @override
+  String get analyticsEventTypePublic => 'Ашық';
+
+  @override
+  String get analyticsEventTypePrivate => 'Жабық';
+
+  @override
+  String get analyticsPlatformIos => 'iOS';
+
+  @override
+  String get analyticsPlatformAndroid => 'Android';
+
+  @override
+  String get analyticsPlatformWeb => 'Веб';
+
+  @override
+  String get analyticsNone => '—';
+
+  @override
+  String get analyticsNotAvailable => 'жоқ';
+
+  @override
+  String analyticsPercent(int value) {
+    return '$value %';
+  }
+
+  @override
+  String analyticsPagination(int page, int total) {
+    return '$page-бет, барлығы $total';
+  }
+
+  @override
+  String get analyticsErrorTitle => 'Көрсеткіштер жүктелмеді';
+
+  @override
+  String get analyticsErrorDescription => 'Сәлден кейін қайталап көріңіз.';
+
+  @override
+  String get analyticsErrorRange =>
+      'Кезең дұрыс емес. Басталу күнін аяқталу күнінен кеш емес етіп таңдаңыз, арасы 400 күннен аспасын.';
+
+  @override
+  String get analyticsOfflineTitle => 'Байланыс жоқ';
+
+  @override
+  String get analyticsOfflineDescription =>
+      'Байланысты тексеріп, қайталап көріңіз.';
+
+  @override
+  String get metricsTitle => 'Метрикалар';
+
+  @override
+  String get metricsDescription =>
+      'Кезеңдегі іс-шаралардың қатысу көрсеткіштері. Бұл жиынтық деректер: аты-жөні, телефон нөмірлері және профиль сілтемелері жоқ.';
+
+  @override
+  String metricsLastRecalculated(String time) {
+    return 'Қайта есептелді: $time';
+  }
+
+  @override
+  String get metricsEmptyDescription =>
+      'Басқа кезеңді немесе басқа сүзгілерді таңдаңыз.';
+
+  @override
+  String get metricsFilterType => 'Іс-шара түрі';
+
+  @override
+  String get metricsFilterRecording => 'Белгілеу күйі';
+
+  @override
+  String get metricsRecordingPending => 'Әлі белгіленбеген';
+
+  @override
+  String get metricsRecordingRecorded => 'Белгіленген';
+
+  @override
+  String get metricsRecordingNotRecorded => 'Белгіленбеген';
+
+  @override
+  String get metricsExportCsv => 'CSV шығару';
+
+  @override
+  String get metricsExportWeeklySemantics =>
+      'Weekly Attended Participations көрсеткішін CSV ретінде шығару';
+
+  @override
+  String get metricsExportEventsSemantics =>
+      'Әр іс-шара көрсеткіштерін CSV ретінде шығару';
+
+  @override
+  String get metricsWeeklyTitle => 'Weekly Attended Participations';
+
+  @override
+  String get metricsWeeklyDescription =>
+      'Әр аптадағы іс-шаралардың қатысушы жазбалары (дүйсенбіден жексенбіге дейін, Алматы уақыты) және белгіленген әр іс-шара ұйымдастырушысының автоматты жазбасы.';
+
+  @override
+  String get metricsWeeklyTableLabel =>
+      'Апта бойынша Weekly Attended Participations';
+
+  @override
+  String get metricsWeeklyEmptyTitle => 'Бұл кезеңде апталар жоқ';
+
+  @override
+  String get metricsColumnWeek => 'Апта басталуы';
+
+  @override
+  String get metricsColumnAttended => 'Қатысулар саны';
+
+  @override
+  String get metricsAttendanceTitle => 'Іс-шара бойынша Attendance Rate';
+
+  @override
+  String get metricsAttendanceDescription =>
+      'Қатысушы жазбаларының келу растауларына қатынасы. Ұйымдастырушының автоматты жазбасы есепке алынбайды; растау болмаса көрсеткіш — жоқ.';
+
+  @override
+  String get metricsAttendanceTableLabel => 'Іс-шара бойынша Attendance Rate';
+
+  @override
+  String get metricsFillTitle => 'Іс-шара бойынша Fill Rate';
+
+  @override
+  String get metricsFillDescription =>
+      'Басталу кезіндегі қатысушылардың сыйымдылыққа қатынасы; сыйымдылыққа ұйымдастырушы кіреді.';
+
+  @override
+  String get metricsFillTableLabel => 'Іс-шара бойынша Fill Rate';
+
+  @override
+  String get metricsEventsEmptyTitle => 'Бұл кезеңде іс-шаралар жоқ';
+
+  @override
+  String get metricsColumnEventId => 'Іс-шара ID';
+
+  @override
+  String get metricsColumnType => 'Түрі';
+
+  @override
+  String get metricsColumnCategory => 'Санат';
+
+  @override
+  String get metricsColumnStart => 'Басталу күні';
+
+  @override
+  String get metricsColumnRecording => 'Белгілеу күйі';
+
+  @override
+  String get metricsColumnRecords => 'Қатысушы жазбалары';
+
+  @override
+  String get metricsColumnConfirmations => 'Растаулар';
+
+  @override
+  String get metricsColumnAttendanceRate => 'Attendance Rate';
+
+  @override
+  String get metricsColumnAtStart => 'Басталуындағы қатысушылар';
+
+  @override
+  String get metricsColumnCapacity => 'Сыйымдылық';
+
+  @override
+  String get metricsColumnFillRate => 'Fill Rate';
 }

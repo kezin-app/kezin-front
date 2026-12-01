@@ -103,6 +103,360 @@ abstract class AdminAnalyticsLocalizations {
     Locale('kk'),
     Locale('ru'),
   ];
+
+  /// No description provided for @analyticsTabsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sections of the metrics'**
+  String get analyticsTabsLabel;
+
+  /// No description provided for @analyticsTabMetrics.
+  ///
+  /// In en, this message translates to:
+  /// **'Metrics'**
+  String get analyticsTabMetrics;
+
+  /// No description provided for @analyticsRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get analyticsRefresh;
+
+  /// No description provided for @analyticsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get analyticsRetry;
+
+  /// No description provided for @analyticsPeriodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get analyticsPeriodLabel;
+
+  /// No description provided for @analyticsPeriodApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get analyticsPeriodApply;
+
+  /// No description provided for @analyticsPeriodCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get analyticsPeriodCancel;
+
+  /// No description provided for @analyticsFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get analyticsFilterAll;
+
+  /// No description provided for @analyticsFilterCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get analyticsFilterCategory;
+
+  /// No description provided for @analyticsEventTypePublic.
+  ///
+  /// In en, this message translates to:
+  /// **'Public'**
+  String get analyticsEventTypePublic;
+
+  /// No description provided for @analyticsEventTypePrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Private'**
+  String get analyticsEventTypePrivate;
+
+  /// No description provided for @analyticsPlatformIos.
+  ///
+  /// In en, this message translates to:
+  /// **'iOS'**
+  String get analyticsPlatformIos;
+
+  /// No description provided for @analyticsPlatformAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Android'**
+  String get analyticsPlatformAndroid;
+
+  /// No description provided for @analyticsPlatformWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Web'**
+  String get analyticsPlatformWeb;
+
+  /// No description provided for @analyticsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'—'**
+  String get analyticsNone;
+
+  /// No description provided for @analyticsNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'n/a'**
+  String get analyticsNotAvailable;
+
+  /// No description provided for @analyticsPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} %'**
+  String analyticsPercent(int value);
+
+  /// No description provided for @analyticsPagination.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {total}'**
+  String analyticsPagination(int page, int total);
+
+  /// No description provided for @analyticsErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The figures did not load'**
+  String get analyticsErrorTitle;
+
+  /// No description provided for @analyticsErrorDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again in a moment.'**
+  String get analyticsErrorDescription;
+
+  /// No description provided for @analyticsErrorRange.
+  ///
+  /// In en, this message translates to:
+  /// **'The period is not valid. Choose a start date that is not after the end date, with at most 400 days between them.'**
+  String get analyticsErrorRange;
+
+  /// No description provided for @analyticsOfflineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection'**
+  String get analyticsOfflineTitle;
+
+  /// No description provided for @analyticsOfflineDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the connection and try again.'**
+  String get analyticsOfflineDescription;
+
+  /// No description provided for @metricsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Metrics'**
+  String get metricsTitle;
+
+  /// No description provided for @metricsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance figures of the events of a period. They are aggregates: no names, phone numbers or profile links.'**
+  String get metricsDescription;
+
+  /// No description provided for @metricsLastRecalculated.
+  ///
+  /// In en, this message translates to:
+  /// **'Recalculated {time}'**
+  String metricsLastRecalculated(String time);
+
+  /// No description provided for @metricsEmptyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another period or other filters.'**
+  String get metricsEmptyDescription;
+
+  /// No description provided for @metricsFilterType.
+  ///
+  /// In en, this message translates to:
+  /// **'Event type'**
+  String get metricsFilterType;
+
+  /// No description provided for @metricsFilterRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording status'**
+  String get metricsFilterRecording;
+
+  /// No description provided for @metricsRecordingPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet recorded'**
+  String get metricsRecordingPending;
+
+  /// No description provided for @metricsRecordingRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded'**
+  String get metricsRecordingRecorded;
+
+  /// No description provided for @metricsRecordingNotRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not recorded'**
+  String get metricsRecordingNotRecorded;
+
+  /// No description provided for @metricsExportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Export CSV'**
+  String get metricsExportCsv;
+
+  /// No description provided for @metricsExportWeeklySemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Export Weekly Attended Participations as CSV'**
+  String get metricsExportWeeklySemantics;
+
+  /// No description provided for @metricsExportEventsSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Export the figures of each event as CSV'**
+  String get metricsExportEventsSemantics;
+
+  /// No description provided for @metricsWeeklyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly Attended Participations'**
+  String get metricsWeeklyTitle;
+
+  /// No description provided for @metricsWeeklyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Participant records of the events of each week (Monday to Sunday, Almaty time) plus the Organizer\'s automatic record of each recorded event.'**
+  String get metricsWeeklyDescription;
+
+  /// No description provided for @metricsWeeklyTableLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly Attended Participations by week'**
+  String get metricsWeeklyTableLabel;
+
+  /// No description provided for @metricsWeeklyEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No weeks in this period'**
+  String get metricsWeeklyEmptyTitle;
+
+  /// No description provided for @metricsColumnWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week starting'**
+  String get metricsColumnWeek;
+
+  /// No description provided for @metricsColumnAttended.
+  ///
+  /// In en, this message translates to:
+  /// **'Attended participations'**
+  String get metricsColumnAttended;
+
+  /// No description provided for @metricsAttendanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance Rate per event'**
+  String get metricsAttendanceTitle;
+
+  /// No description provided for @metricsAttendanceDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Participant records divided by attendance confirmations. The Organizer\'s automatic record is not counted; with no confirmations the rate is n/a.'**
+  String get metricsAttendanceDescription;
+
+  /// No description provided for @metricsAttendanceTableLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance Rate per event'**
+  String get metricsAttendanceTableLabel;
+
+  /// No description provided for @metricsFillTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill Rate per event'**
+  String get metricsFillTitle;
+
+  /// No description provided for @metricsFillDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Participants at the start divided by the capacity, in which the Organizer counts.'**
+  String get metricsFillDescription;
+
+  /// No description provided for @metricsFillTableLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill Rate per event'**
+  String get metricsFillTableLabel;
+
+  /// No description provided for @metricsEventsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No events in this period'**
+  String get metricsEventsEmptyTitle;
+
+  /// No description provided for @metricsColumnEventId.
+  ///
+  /// In en, this message translates to:
+  /// **'Event ID'**
+  String get metricsColumnEventId;
+
+  /// No description provided for @metricsColumnType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get metricsColumnType;
+
+  /// No description provided for @metricsColumnCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get metricsColumnCategory;
+
+  /// No description provided for @metricsColumnStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get metricsColumnStart;
+
+  /// No description provided for @metricsColumnRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording status'**
+  String get metricsColumnRecording;
+
+  /// No description provided for @metricsColumnRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Participant records'**
+  String get metricsColumnRecords;
+
+  /// No description provided for @metricsColumnConfirmations.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmations'**
+  String get metricsColumnConfirmations;
+
+  /// No description provided for @metricsColumnAttendanceRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance Rate'**
+  String get metricsColumnAttendanceRate;
+
+  /// No description provided for @metricsColumnAtStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Participants at start'**
+  String get metricsColumnAtStart;
+
+  /// No description provided for @metricsColumnCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Capacity'**
+  String get metricsColumnCapacity;
+
+  /// No description provided for @metricsColumnFillRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill Rate'**
+  String get metricsColumnFillRate;
 }
 
 class _AdminAnalyticsLocalizationsDelegate

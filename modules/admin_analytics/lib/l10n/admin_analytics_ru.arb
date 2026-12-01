@@ -1,3 +1,86 @@
 {
-  "@@locale": "ru"
+  "@@locale": "ru",
+  "analyticsTabsLabel": "Разделы метрик",
+  "analyticsTabMetrics": "Метрики",
+  "analyticsRefresh": "Обновить",
+  "analyticsRetry": "Повторить",
+  "analyticsPeriodLabel": "Период",
+  "analyticsPeriodApply": "Применить",
+  "analyticsPeriodCancel": "Отмена",
+  "analyticsFilterAll": "Все",
+  "analyticsFilterCategory": "Категория",
+  "analyticsEventTypePublic": "Публичное",
+  "analyticsEventTypePrivate": "Приватное",
+  "analyticsPlatformIos": "iOS",
+  "analyticsPlatformAndroid": "Android",
+  "analyticsPlatformWeb": "Веб",
+  "analyticsNone": "—",
+  "analyticsNotAvailable": "н/д",
+  "analyticsPercent": "{value} %",
+  "analyticsPagination": "Страница {page} из {total}",
+  "analyticsErrorTitle": "Не удалось загрузить показатели",
+  "analyticsErrorDescription": "Повторите попытку чуть позже.",
+  "analyticsErrorRange": "Период указан неверно. Выберите дату начала не позже даты окончания, между ними не более 400 дней.",
+  "analyticsOfflineTitle": "Нет соединения",
+  "analyticsOfflineDescription": "Проверьте соединение и повторите попытку.",
+  "metricsTitle": "Метрики",
+  "metricsDescription": "Показатели посещаемости событий за период. Это агрегаты: без имён, номеров телефонов и ссылок на профили.",
+  "metricsLastRecalculated": "Пересчитано {time}",
+  "metricsEmptyDescription": "Выберите другой период или другие фильтры.",
+  "metricsFilterType": "Тип события",
+  "metricsFilterRecording": "Статус отметки",
+  "metricsRecordingPending": "Ещё не отмечено",
+  "metricsRecordingRecorded": "Отмечено",
+  "metricsRecordingNotRecorded": "Не отмечено",
+  "metricsExportCsv": "Выгрузить CSV",
+  "metricsExportWeeklySemantics": "Выгрузить Weekly Attended Participations в CSV",
+  "metricsExportEventsSemantics": "Выгрузить показатели каждого события в CSV",
+  "metricsWeeklyTitle": "Weekly Attended Participations",
+  "metricsWeeklyDescription": "Записи участников событий каждой недели (с понедельника по воскресенье, время Алматы) плюс автоматическая запись организатора каждого отмеченного события.",
+  "metricsWeeklyTableLabel": "Weekly Attended Participations по неделям",
+  "metricsWeeklyEmptyTitle": "В этом периоде нет недель",
+  "metricsColumnWeek": "Неделя с",
+  "metricsColumnAttended": "Посещённые участия",
+  "metricsAttendanceTitle": "Attendance Rate по событиям",
+  "metricsAttendanceDescription": "Записи участников, делённые на подтверждения посещения. Автоматическая запись организатора не учитывается; без подтверждений показатель — н/д.",
+  "metricsAttendanceTableLabel": "Attendance Rate по событиям",
+  "metricsFillTitle": "Fill Rate по событиям",
+  "metricsFillDescription": "Участники на старте, делённые на вместимость, в которую входит организатор.",
+  "metricsFillTableLabel": "Fill Rate по событиям",
+  "metricsEventsEmptyTitle": "В этом периоде нет событий",
+  "metricsColumnEventId": "ID события",
+  "metricsColumnType": "Тип",
+  "metricsColumnCategory": "Категория",
+  "metricsColumnStart": "Дата начала",
+  "metricsColumnRecording": "Статус отметки",
+  "metricsColumnRecords": "Записи участников",
+  "metricsColumnConfirmations": "Подтверждения",
+  "metricsColumnAttendanceRate": "Attendance Rate",
+  "metricsColumnAtStart": "Участников на старте",
+  "metricsColumnCapacity": "Вместимость",
+  "metricsColumnFillRate": "Fill Rate",
+  "@analyticsPercent": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "@analyticsPagination": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@metricsLastRecalculated": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }
