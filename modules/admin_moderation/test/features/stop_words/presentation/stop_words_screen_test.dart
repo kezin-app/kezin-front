@@ -21,6 +21,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:shared/shared.dart';
 import 'package:shared/ui_desktop.dart';
 
+import '../../../helpers/accessibility.dart';
 import '../../../helpers/queue_fixtures.dart';
 import '../../../helpers/stop_word_fixtures.dart';
 
@@ -141,6 +142,12 @@ void main() {
     await tester.tap(find.widgetWithText(KezinButton, label).first);
     await _settle(tester);
   }
+
+  testWidgets('meets the WCAG 2.2 AA guidelines', (tester) async {
+    await pump(tester);
+
+    await expectMeetsWcagAa(tester);
+  });
 
   testWidgets('lists the terms with language, severity and dates', (
     tester,

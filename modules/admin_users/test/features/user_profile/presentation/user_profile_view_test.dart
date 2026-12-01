@@ -16,6 +16,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared/admin_navigation.dart';
 
+import '../../../helpers/accessibility.dart';
 import '../../../helpers/profile_fixtures.dart';
 import '../../../helpers/pump_users.dart';
 
@@ -85,6 +86,24 @@ void main() {
     profile: profileOf(level, caseId: caseId),
     canApplyAction: canApply,
   );
+
+  group('accessibility', () {
+    testWidgets('the access reason step meets the WCAG 2.2 AA guidelines', (
+      tester,
+    ) async {
+      answer(Right(opened(UserPrivacyLevel.basic)));
+      await pump(tester);
+
+      await expectMeetsWcagAa(tester);
+    });
+
+    testWidgets('an opened full profile meets them too', (tester) async {
+      answer(Right(opened(UserPrivacyLevel.full)));
+      await pump(tester, caseId: 'c');
+
+      await expectMeetsWcagAa(tester);
+    });
+  });
 
   group('the access reason', () {
     testWidgets('is asked before anything is requested', (tester) async {

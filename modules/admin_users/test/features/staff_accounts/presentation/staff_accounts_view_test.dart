@@ -19,6 +19,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared/admin_navigation.dart';
 
+import '../../../helpers/accessibility.dart';
 import '../../../helpers/pump_users.dart';
 import '../../../helpers/staff_fixtures.dart';
 
@@ -107,6 +108,12 @@ void main() {
     await tester.tap(find.text(submit).last);
     await settle(tester);
   }
+
+  testWidgets('meets the WCAG 2.2 AA guidelines', (tester) async {
+    await pump(tester);
+
+    await expectMeetsWcagAa(tester);
+  });
 
   testWidgets('lists staff with role, state, emergency marker and no MFA', (
     tester,

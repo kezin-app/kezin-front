@@ -10,6 +10,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../../helpers/accessibility.dart';
 import '../../../helpers/pump_users.dart';
 import '../../../helpers/user_fixtures.dart';
 
@@ -49,6 +50,25 @@ void main() {
       ),
     );
   }
+
+  testWidgets('meets the WCAG 2.2 AA guidelines', (tester) async {
+    when(() => list(any())).thenAnswer(
+      (_) async => Right(
+        AccountDeletionPage(
+          items: [
+            _job('11', dueSoon: true),
+            _job('12', status: AccountDeletionStatus.partiallyHeld),
+          ],
+          page: 1,
+          totalPages: 1,
+          totalItems: 2,
+        ),
+      ),
+    );
+    await pump(tester);
+
+    await expectMeetsWcagAa(tester);
+  });
 
   testWidgets('shows status, due date, held scopes and the due-soon marker', (
     tester,

@@ -31,6 +31,7 @@ import 'package:shared/admin_navigation.dart';
 import 'package:shared/shared.dart';
 import 'package:shared/ui_desktop.dart';
 
+import '../../../helpers/accessibility.dart';
 import '../../../helpers/place_form_fixtures.dart';
 
 class _MockRepository extends Mock implements PlaceFormRepository {}
@@ -187,6 +188,12 @@ void main() {
   PlaceDraft sentCreate() =>
       verify(() => repository.create(captureAny())).captured.single
           as PlaceDraft;
+
+  testWidgets('meets the WCAG 2.2 AA guidelines', (tester) async {
+    await pump(tester);
+
+    await expectMeetsWcagAa(tester);
+  });
 
   testWidgets('a new place opens empty with the choices and the notices', (
     tester,
