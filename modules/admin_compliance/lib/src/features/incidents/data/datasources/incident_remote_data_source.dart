@@ -34,6 +34,12 @@ abstract class IncidentRemoteDataSource {
     String incidentId,
     AdminIncidentUserNoticeRequest body,
   );
+
+  /// `admin_incidents_close_incident`.
+  Future<AdminIncidentResponse> close(
+    String incidentId,
+    AdminIncidentCloseRequest body,
+  );
 }
 
 /// The data source on the generated `/v1/admin` client. Not registered yet:
@@ -89,6 +95,15 @@ class IncidentRemoteDataSourceImpl implements IncidentRemoteDataSource {
     String incidentId,
     AdminIncidentUserNoticeRequest body,
   ) => _api.adminIncidents.adminIncidentsNotifyUsers(
+    incidentId: incidentId,
+    body: body,
+  );
+
+  @override
+  Future<AdminIncidentResponse> close(
+    String incidentId,
+    AdminIncidentCloseRequest body,
+  ) => _api.adminIncidents.adminIncidentsCloseIncident(
     incidentId: incidentId,
     body: body,
   );

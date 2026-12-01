@@ -14,6 +14,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared/shared.dart';
 
+import '../../../../helpers/accessibility.dart';
 import '../../../../helpers/session_end_reason.dart';
 import '../../../../helpers/staff_fixtures.dart';
 
@@ -84,6 +85,22 @@ void main() {
     await tester.tap(find.byType(KezinButton));
     await tester.pumpAndSettle();
   }
+
+  testWidgets('the sign-in form meets the WCAG 2.2 AA guidelines', (
+    tester,
+  ) async {
+    await pump(tester);
+    await expectMeetsWcagAa(tester);
+  });
+
+  testWidgets('each field announces its label once', (tester) async {
+    final handle = tester.ensureSemantics();
+    await pump(tester);
+
+    expect(find.bySemanticsLabel('Email'), findsOneWidget);
+    expect(find.bySemanticsLabel('Password'), findsOneWidget);
+    handle.dispose();
+  });
 
   testWidgets('after an idle end the inactivity message shows', (
     tester,

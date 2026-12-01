@@ -29,6 +29,7 @@ AdminIncidentCreateRequest _body({DateTime? discoveredAt}) =>
 
 void main() {
   stepTests();
+  closeTests();
   late MockSession session;
   late FakeIncidentRemoteDataSource source;
 
@@ -409,6 +410,139 @@ void stepTests() {
         source.authorityNotice('00000000-0000-4000-8000-000000000000'),
         throwsA(predicate<Object>((e) => _code(e) == 'INCIDENT_NOT_FOUND')),
       );
+    });
+  });
+}
+
+void closeTests() {
+  late MockSession session;
+  late FakeIncidentRemoteDataSource source;
+
+  setUp(() {
+    session = MockSession();
+    when(() => session.currentStaff).thenReturn(staffOf(AdminStaffRole.admin));
+    source = FakeIncidentRemoteDataSource.withClock(() => fixtureNow, session);
+  });
+
+  const closeBody = AdminIncidentCloseRequest(
+    rootCause: 'A leaked access key',
+    fix: 'Rotated the key',
+    notBreachJustification: null,
+  );
+
+  Future<String> through(
+    AdminIncidentClassification classification, {
+    required List<AdminIncidentStepCreateRequestKind> then,
+  }) async {
+    final id = (await source.create(_body())).incidentId;
+    await source.recordStep(
+      id,
+      _step(AdminIncidentStepCreateRequestKind.contain),
+    );
+    await source.recordStep(
+      id,
+      _step(
+        AdminIncidentStepCreateRequestKind.assess,
+        classification: classification,
+      ),
+    );
+    for (final kind in then) {
+      await source.recordStep(id, _step(kind));
+    }
+    return id;
+  }
+
+  group('close', () {
+    test('a breach closes after both notices and the remediation', () async {
+      final id = await through(
+        AdminIncidentClassification.personalDataBreach,
+        then: const [AdminIncidentStepCreateRequestKind.notifyAuthority],
+      );
+      await source.notifyUsers(id, _userNotice());
+      await source.recordStep(
+        id,
+        _step(AdminIncidentStepCreateRequestKind.remediate),
+      );
+      final closed = await source.close(id, closeBody);
+      expect(closed.status, AdminIncidentStatus.closed);
+      expect(closed.closedAt, isNotNull);
+      expect(closed.closedBy, isNotNull);
+      expect(closed.rootCause, 'A leaked access key');
+      expect(closed.fix, 'Rotated the key');
+      expect(closed.notBreachJustification, isNull);
+    });
+
+    test('steps missing is INCIDENT_STEPS_INCOMPLETE', () async {
+      final id = await through(
+        AdminIncidentClassification.personalDataBreach,
+        then: const [AdminIncidentStepCreateRequestKind.notifyAuthority],
+      );
+      await expectLater(
+        source.close(id, closeBody),
+        throwsA(
+          predicate<Object>((e) => _code(e) == 'INCIDENT_STEPS_INCOMPLETE'),
+        ),
+      );
+      final unassessed = (await source.create(_body())).incidentId;
+      await expectLater(
+        source.close(unassessed, closeBody),
+        throwsA(
+          predicate<Object>((e) => _code(e) == 'INCIDENT_STEPS_INCOMPLETE'),
+        ),
+      );
+    });
+
+    test(
+      'not a breach closes with its justification and no notification',
+      () async {
+        final id = await through(
+          AdminIncidentClassification.notPersonalDataBreach,
+          then: const [],
+        );
+        await expectLater(
+          source.close(id, closeBody),
+          throwsA(predicate<Object>((e) => _code(e) == 'VALIDATION_ERROR')),
+        );
+        final closed = await source.close(
+          id,
+          const AdminIncidentCloseRequest(
+            rootCause: 'A test export',
+            fix: 'Deleted the export',
+            notBreachJustification: 'Only synthetic data was in it',
+          ),
+        );
+        expect(closed.status, AdminIncidentStatus.closed);
+        expect(closed.authorityNotifiedAt, isNull);
+        expect(closed.notBreachJustification, 'Only synthetic data was in it');
+      },
+    );
+
+    test('a closed incident cannot be closed or changed again', () async {
+      final id = await through(
+        AdminIncidentClassification.notPersonalDataBreach,
+        then: const [],
+      );
+      await source.close(
+        id,
+        const AdminIncidentCloseRequest(
+          rootCause: 'A test export',
+          fix: 'Deleted the export',
+          notBreachJustification: 'Only synthetic data was in it',
+        ),
+      );
+      await expectLater(
+        source.close(id, closeBody),
+        throwsA(predicate<Object>((e) => _code(e) == 'INCIDENT_CLOSED')),
+      );
+      await expectLater(
+        source.recordStep(
+          id,
+          _step(AdminIncidentStepCreateRequestKind.note, note: 'late'),
+        ),
+        throwsA(predicate<Object>((e) => _code(e) == 'INCIDENT_CLOSED')),
+      );
+      final read = await source.get(id);
+      expect(read.status, AdminIncidentStatus.closed);
     });
   });
 }

@@ -17,6 +17,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:shared/shared.dart';
 import 'package:shared/ui_desktop.dart';
 
+import '../../../helpers/accessibility.dart';
 import '../../../helpers/age_review_fixtures.dart';
 import '../../../helpers/queue_fixtures.dart';
 
@@ -124,6 +125,12 @@ void main() {
   AgeReviewDecisionRequest sent() =>
       verify(() => decide(captureAny())).captured.single
           as AgeReviewDecisionRequest;
+
+  testWidgets('meets the WCAG 2.2 AA guidelines', (tester) async {
+    await pump(tester);
+
+    await expectMeetsWcagAa(tester);
+  });
 
   testWidgets('shows the dates, the status and the decision of a decided one', (
     tester,

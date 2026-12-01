@@ -19,6 +19,7 @@ import 'package:shared/admin_navigation.dart';
 import 'package:shared/shared.dart';
 import 'package:shared/ui_desktop.dart';
 
+import '../../../../helpers/accessibility.dart';
 import '../../../../helpers/queue_fixtures.dart';
 
 class _MockUseCase extends Mock implements GetQueueUseCase {}
@@ -67,6 +68,21 @@ void main() {
     );
     await _settle(tester);
   }
+
+  testWidgets('meets the WCAG 2.2 AA guidelines', (tester) async {
+    answer(
+      Right(
+        queuePage([
+          queueItem('1', legalIn: const Duration(days: -2), overdue: true),
+          queueItem('2', alerted: true, legalIn: const Duration(days: 1)),
+          queueItem('3'),
+        ]),
+      ),
+    );
+    await pump(tester);
+
+    await expectMeetsWcagAa(tester);
+  });
 
   testWidgets('shows the server order with the overdue item on top', (
     tester,

@@ -18,6 +18,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:shared/admin_navigation.dart';
 import 'package:shared/ui_desktop.dart';
 
+import '../../../../helpers/accessibility.dart';
 import '../../../../helpers/pump_users.dart';
 import '../../../../helpers/user_fixtures.dart';
 
@@ -58,6 +59,25 @@ void main() {
     errorCode: 'SEARCH_QUERY_INVALID',
     details: FailureDetails(statusCode: 422),
   );
+
+  testWidgets('meets the WCAG 2.2 AA guidelines', (tester) async {
+    answer(
+      Right(
+        searchPage([
+          summary('1', name: 'Aigerim S.', last4: '0001'),
+          summary(
+            '2',
+            name: 'Marat K.',
+            last4: '0002',
+            status: AdminUserStatus.banned,
+          ),
+        ]),
+      ),
+    );
+    await pump(tester);
+
+    await expectMeetsWcagAa(tester);
+  });
 
   testWidgets('lists name, masked phone and status; never a full phone', (
     tester,

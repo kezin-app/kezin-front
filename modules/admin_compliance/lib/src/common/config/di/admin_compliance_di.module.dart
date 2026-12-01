@@ -70,6 +70,8 @@ import 'package:admin_compliance/src/features/incidents/data/repositories/incide
     as _i182;
 import 'package:admin_compliance/src/features/incidents/domain/repositories/incident_repository.dart'
     as _i470;
+import 'package:admin_compliance/src/features/incidents/domain/usecases/close_incident_use_case.dart'
+    as _i132;
 import 'package:admin_compliance/src/features/incidents/domain/usecases/get_authority_notice_use_case.dart'
     as _i820;
 import 'package:admin_compliance/src/features/incidents/domain/usecases/get_incident_use_case.dart'
@@ -84,6 +86,8 @@ import 'package:admin_compliance/src/features/incidents/domain/usecases/register
     as _i845;
 import 'package:admin_compliance/src/features/incidents/presentation/blocs/authority_notice/authority_notice_bloc.dart'
     as _i759;
+import 'package:admin_compliance/src/features/incidents/presentation/blocs/close_incident/close_incident_bloc.dart'
+    as _i508;
 import 'package:admin_compliance/src/features/incidents/presentation/blocs/incident/incident_bloc.dart'
     as _i1041;
 import 'package:admin_compliance/src/features/incidents/presentation/blocs/incident_list/incident_list_bloc.dart'
@@ -361,6 +365,12 @@ class AdminCompliancePackageModule extends _i526.MicroPackageModule {
     gh.factory<_i752.ActionLogBloc>(
       () => _i752.ActionLogBloc(gh<_i874.ListActionLogUseCase>()),
     );
+    gh.lazySingleton<_i132.CloseIncidentUseCase>(
+      () => _i132.CloseIncidentUseCase(
+        gh<_i470.IncidentRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.lazySingleton<_i820.GetAuthorityNoticeUseCase>(
       () => _i820.GetAuthorityNoticeUseCase(
         gh<_i470.IncidentRepository>(),
@@ -426,6 +436,9 @@ class AdminCompliancePackageModule extends _i526.MicroPackageModule {
     );
     gh.factory<_i159.IncidentListBloc>(
       () => _i159.IncidentListBloc(gh<_i514.ListIncidentsUseCase>()),
+    );
+    gh.factory<_i508.CloseIncidentBloc>(
+      () => _i508.CloseIncidentBloc(gh<_i132.CloseIncidentUseCase>()),
     );
   }
 }

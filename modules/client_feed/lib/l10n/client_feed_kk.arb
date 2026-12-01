@@ -55,5 +55,7 @@
   "feedCardAttendanceValue": "{percent} %",
   "feedCardAttendanceNone": "—",
   "feedCardCommercial": "Коммерциялық",
-  "feedCardOrganizerHint": "Ұйымдастырушы: {name}"
+  "feedCardOrganizerHint": "Ұйымдастырушы: {name}",
+  "feedModeTitle": "Жекелендірілмеген лента",
+  "feedModeDescription": "Іс-шараларды басталу уақыты бойынша, қызығушылықтарыңызды ескермей көрсету."
 }

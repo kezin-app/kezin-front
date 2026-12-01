@@ -14,6 +14,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:shared/admin_navigation.dart';
 import 'package:shared/ui_desktop.dart';
 
+import '../../../helpers/accessibility.dart';
 import '../../../helpers/event_fixtures.dart';
 import '../../../helpers/events_harness.dart';
 
@@ -88,6 +89,12 @@ void main() {
     expect(find.text('Private'), findsOneWidget);
     // A review deadline is the server's date; none shows a dash.
     expect(find.textContaining('Dec 2, 2026'), findsWidgets);
+  });
+
+  testWidgets('meets the WCAG 2.2 AA guidelines', (tester) async {
+    await pump(tester);
+
+    await expectMeetsWcagAa(tester);
   });
 
   testWidgets('a row opens the staff card of its event', (tester) async {

@@ -1514,4 +1514,80 @@ class AdminComplianceLocalizationsRu extends AdminComplianceLocalizations {
 
   @override
   String get incidentChecklistDone => 'Выполнено';
+
+  @override
+  String get incidentCloseSection => 'Закрытие инцидента';
+
+  @override
+  String get incidentCloseSectionHint =>
+      'Закройте его с причиной и исправлением. Закрытый инцидент нельзя открыть заново, изменить или удалить.';
+
+  @override
+  String get incidentCloseButton => 'Закрыть инцидент';
+
+  @override
+  String get incidentCloseTitle => 'Закрытие инцидента';
+
+  @override
+  String get incidentCloseDescription =>
+      'Опишите причину и исправление. После закрытия инцидент нельзя открыть заново, изменить или удалить.';
+
+  @override
+  String get incidentCloseNotBreachNote =>
+      'Оценка показала, что персональные данные не затронуты. Инцидент закроется как не нарушение защиты персональных данных, без уведомления уполномоченного органа.';
+
+  @override
+  String get incidentCloseRootCause => 'Первопричина';
+
+  @override
+  String get incidentCloseFix => 'Исправление';
+
+  @override
+  String get incidentCloseJustification =>
+      'Почему это не нарушение защиты персональных данных';
+
+  @override
+  String get incidentCloseTextHelper => 'От 5 до 4000 символов.';
+
+  @override
+  String get incidentCloseTextError => 'Введите от 5 до 4000 символов.';
+
+  @override
+  String get incidentCloseSubmit => 'Закрыть инцидент';
+
+  @override
+  String get incidentCloseCancel => 'Отмена';
+
+  @override
+  String get incidentCloseErrorTitle => 'Не удалось закрыть';
+
+  @override
+  String incidentErrorStepsIncomplete(String steps) {
+    return 'Инцидент пока нельзя закрыть. Не хватает: $steps.';
+  }
+
+  @override
+  String get incidentErrorStepsIncompleteGeneric =>
+      'Инцидент пока нельзя закрыть: не хватает шагов.';
+
+  @override
+  String get incidentClosedTitle => 'Инцидент закрыт';
+
+  @override
+  String incidentClosedMessage(String time, String who) {
+    return 'Закрыт $time, закрыл: $who. Его нельзя открыть заново, изменить или удалить.';
+  }
+
+  @override
+  String get incidentClosedSection => 'Запись о закрытии';
+
+  @override
+  String get incidentFactRootCause => 'Первопричина';
+
+  @override
+  String get incidentFactFix => 'Исправление';
+
+  @override
+  String get incidentFactJustification =>
+      'Почему это не нарушение защиты персональных данных';
 }

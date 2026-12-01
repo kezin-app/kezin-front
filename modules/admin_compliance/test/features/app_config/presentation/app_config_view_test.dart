@@ -18,6 +18,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared/admin_navigation.dart';
 
+import '../../../helpers/accessibility.dart';
 import '../../../helpers/app_config_fixtures.dart';
 import '../../../helpers/log_fixtures.dart';
 import '../../../helpers/pump_compliance.dart';
@@ -91,6 +92,12 @@ void main() {
     await tester.pump();
     await tester.tap(button);
   }
+
+  testWidgets('meets the WCAG 2.2 AA guidelines', (tester) async {
+    await pump(tester);
+
+    await expectMeetsWcagAa(tester);
+  });
 
   testWidgets('shows the versions of each platform and the mandatory note', (
     tester,

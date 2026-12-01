@@ -686,5 +686,44 @@
   "incidentChannelInApp": "in-app",
   "incidentChannelPush": "push",
   "incidentChannelSms": "SMS",
-  "incidentChecklistDone": "Done"
+  "incidentChecklistDone": "Done",
+  "incidentCloseSection": "Close the incident",
+  "incidentCloseSectionHint": "Close it with the root cause and the fix. A closed incident cannot be reopened, edited or deleted.",
+  "incidentCloseButton": "Close incident",
+  "incidentCloseTitle": "Close the incident",
+  "incidentCloseDescription": "Write the root cause and the fix. After closing, the incident cannot be reopened, edited or deleted.",
+  "incidentCloseNotBreachNote": "The assessment found no personal data affected. The incident closes as not a personal-data breach, without notifying the authorized body.",
+  "incidentCloseRootCause": "Root cause",
+  "incidentCloseFix": "Fix",
+  "incidentCloseJustification": "Why it is not a personal-data breach",
+  "incidentCloseTextHelper": "5 to 4000 characters.",
+  "incidentCloseTextError": "Enter 5 to 4000 characters.",
+  "incidentCloseSubmit": "Close incident",
+  "incidentCloseCancel": "Cancel",
+  "incidentCloseErrorTitle": "Could not close",
+  "incidentErrorStepsIncomplete": "The incident cannot be closed yet. Missing: {steps}.",
+  "@incidentErrorStepsIncomplete": {
+    "placeholders": {
+      "steps": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentErrorStepsIncompleteGeneric": "The incident cannot be closed yet: some steps are missing.",
+  "incidentClosedTitle": "Incident closed",
+  "incidentClosedMessage": "Closed {time} by {who}. It cannot be reopened, edited or deleted.",
+  "@incidentClosedMessage": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "incidentClosedSection": "Closing record",
+  "incidentFactRootCause": "Root cause",
+  "incidentFactFix": "Fix",
+  "incidentFactJustification": "Why it is not a personal-data breach"
 }

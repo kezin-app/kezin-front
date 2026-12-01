@@ -1,10 +1,12 @@
 import 'package:admin_api/admin_api.dart' show AdminApiFailure;
 import 'package:admin_compliance/src/features/incidents/domain/entities/incident.dart';
+import 'package:admin_compliance/src/features/incidents/domain/usecases/close_incident_use_case.dart';
 import 'package:admin_compliance/src/features/incidents/domain/usecases/get_authority_notice_use_case.dart';
 import 'package:admin_compliance/src/features/incidents/domain/usecases/get_incident_use_case.dart';
 import 'package:admin_compliance/src/features/incidents/domain/usecases/notify_incident_users_use_case.dart';
 import 'package:admin_compliance/src/features/incidents/domain/usecases/record_incident_step_use_case.dart';
 import 'package:admin_compliance/src/features/incidents/presentation/blocs/authority_notice/authority_notice_bloc.dart';
+import 'package:admin_compliance/src/features/incidents/presentation/blocs/close_incident/close_incident_bloc.dart';
 import 'package:admin_compliance/src/features/incidents/presentation/blocs/incident/incident_bloc.dart';
 import 'package:admin_compliance/src/features/incidents/presentation/blocs/notify_users/notify_users_bloc.dart';
 import 'package:admin_compliance/src/features/incidents/presentation/blocs/record_step/record_step_bloc.dart';
@@ -29,6 +31,8 @@ class _MockNotice extends Mock implements GetAuthorityNoticeUseCase {}
 
 class _MockNotify extends Mock implements NotifyIncidentUsersUseCase {}
 
+class _MockClose extends Mock implements CloseIncidentUseCase {}
+
 AdminApiFailure _failure(String code, [int status = 409]) => AdminApiFailure(
   source: 'test',
   statusCode: status,
@@ -41,8 +45,16 @@ void main() {
   late _MockRecord record;
   late _MockNotice notice;
   late _MockNotify notify;
+  late _MockClose close;
 
   setUpAll(() {
+    registerFallbackValue(
+      const CloseIncidentParams(
+        incidentId: 'id',
+        classification: IncidentClassification.personalDataBreach,
+        request: CloseIncidentRequest(rootCause: 'abcde', fix: 'abcde'),
+      ),
+    );
     registerFallbackValue(
       RecordIncidentStepParams(
         incidentId: 'id',
@@ -70,6 +82,7 @@ void main() {
     record = _MockRecord();
     notice = _MockNotice();
     notify = _MockNotify();
+    close = _MockClose();
     when(() => notice(any())).thenAnswer(
       (_) async => Right(
         AuthorityNotice(
@@ -85,6 +98,7 @@ void main() {
     sl
       ..registerFactory<RecordStepBloc>(() => RecordStepBloc(record))
       ..registerFactory<NotifyUsersBloc>(() => NotifyUsersBloc(notify))
+      ..registerFactory<CloseIncidentBloc>(() => CloseIncidentBloc(close))
       ..registerFactory<AuthorityNoticeBloc>(() => AuthorityNoticeBloc(notice));
   });
 
@@ -459,6 +473,206 @@ void main() {
         find.text('Enter the notice text in all three languages.'),
         findsOneWidget,
       );
+    });
+  });
+
+  group('close', () {
+    final breach = incidentSummary(
+      status: IncidentStatus.remediated,
+      classification: IncidentClassification.personalDataBreach,
+    );
+    final notBreach = incidentSummary(
+      status: IncidentStatus.contained,
+      classification: IncidentClassification.notPersonalDataBreach,
+    );
+
+    CloseIncidentParams closeParams() =>
+        verify(() => close(captureAny())).captured.single
+            as CloseIncidentParams;
+
+    testWidgets('closes a breach with its root cause and fix', (tester) async {
+      final closed = incident(
+        summary: incidentSummary(
+          status: IncidentStatus.closed,
+          classification: IncidentClassification.personalDataBreach,
+          closedAt: fixtureNow,
+        ),
+        checklist: checklist(done: 6),
+        rootCause: 'A leaked access key',
+        fix: 'Rotated the key',
+        closedBy: registrar,
+      );
+      when(() => close(any())).thenAnswer((_) async => Right(closed));
+      await pump(
+        tester,
+        incident(summary: breach, checklist: checklist(done: 5)),
+      );
+      await tester.tap(button('Close incident'));
+      await settle(tester);
+      expect(find.text('Why it is not a personal-data breach'), findsNothing);
+      await tester.tap(button('Close incident').last);
+      await settle(tester);
+      expect(find.text('Enter 5 to 4000 characters.'), findsNWidgets(2));
+      verifyNever(() => close(any()));
+      await tester.enterText(
+        field(KezinTextArea, 'Root cause'),
+        'A leaked access key',
+      );
+      await tester.enterText(field(KezinTextArea, 'Fix'), 'Rotated the key');
+      await tester.tap(button('Close incident').last);
+      await settle(tester);
+      final params = closeParams();
+      expect(params.request.rootCause, 'A leaked access key');
+      expect(params.request.notBreachJustification, isNull);
+      // The screen now shows the closed state and no control to change it.
+      expect(find.text('Incident closed'), findsOneWidget);
+      expect(find.text('Rotated the key'), findsOneWidget);
+      for (final label in [
+        'Close incident',
+        'Record step',
+        'Add note',
+        'Notify users',
+        'Edit',
+        'Reopen',
+        'Delete',
+      ]) {
+        expect(button(label), findsNothing, reason: label);
+      }
+    });
+
+    testWidgets('closes as not a breach with the justification', (
+      tester,
+    ) async {
+      when(() => close(any())).thenAnswer(
+        (_) async => Right(
+          incident(
+            summary: incidentSummary(
+              status: IncidentStatus.closed,
+              classification: IncidentClassification.notPersonalDataBreach,
+              closedAt: fixtureNow,
+            ),
+            checklist: checklist(done: 2),
+            rootCause: 'A test export',
+            fix: 'Deleted the export',
+            notBreachJustification: 'Only synthetic data was in it',
+            closedBy: registrar,
+          ),
+        ),
+      );
+      await pump(
+        tester,
+        incident(summary: notBreach, checklist: checklist(done: 2)),
+      );
+      await tester.tap(button('Close incident'));
+      await settle(tester);
+      expect(
+        find.textContaining('without notifying the authorized body'),
+        findsOneWidget,
+      );
+      await tester.enterText(
+        field(KezinTextArea, 'Root cause'),
+        'A test export',
+      );
+      await tester.enterText(
+        field(KezinTextArea, 'Fix'),
+        'Deleted the export',
+      );
+      // The justification is asked as well.
+      await tester.tap(button('Close incident').last);
+      await settle(tester);
+      expect(find.text('Enter 5 to 4000 characters.'), findsOneWidget);
+      verifyNever(() => close(any()));
+      await tester.enterText(
+        field(KezinTextArea, 'Why it is not a personal-data breach'),
+        'Only synthetic data was in it',
+      );
+      await tester.tap(button('Close incident').last);
+      await settle(tester);
+      expect(
+        closeParams().request.notBreachJustification,
+        'Only synthetic data was in it',
+      );
+      expect(find.text('Only synthetic data was in it'), findsOneWidget);
+    });
+
+    testWidgets('missing steps are listed from the incident', (tester) async {
+      when(() => close(any())).thenAnswer(
+        (_) async => Left(_failure('INCIDENT_STEPS_INCOMPLETE')),
+      );
+      await pump(
+        tester,
+        incident(summary: breach, checklist: checklist(done: 3)),
+      );
+      await tester.tap(button('Close incident'));
+      await settle(tester);
+      await tester.enterText(
+        field(KezinTextArea, 'Root cause'),
+        'A leaked access key',
+      );
+      await tester.enterText(field(KezinTextArea, 'Fix'), 'Rotated the key');
+      await tester.tap(button('Close incident').last);
+      await settle(tester);
+      expect(
+        find.text(
+          'The incident cannot be closed yet. Missing: '
+          'Notify affected users, Remediate.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Close the incident'), findsWidgets);
+    });
+
+    testWidgets('an incident closed meanwhile shows its message and reloads', (
+      tester,
+    ) async {
+      when(
+        () => close(any()),
+      ).thenAnswer((_) async => Left(_failure('INCIDENT_CLOSED')));
+      await pump(
+        tester,
+        incident(summary: breach, checklist: checklist(done: 5)),
+      );
+      await tester.tap(button('Close incident'));
+      await settle(tester);
+      await tester.enterText(
+        field(KezinTextArea, 'Root cause'),
+        'A leaked access key',
+      );
+      await tester.enterText(field(KezinTextArea, 'Fix'), 'Rotated the key');
+      await tester.tap(button('Close incident').last);
+      await settle(tester);
+      expect(
+        find.text('This incident is closed and cannot be changed.'),
+        findsOneWidget,
+      );
+      clearInteractions(get);
+      await tester.tap(button('Cancel'));
+      await settle(tester);
+      verify(() => get(any())).called(1);
+    });
+
+    testWidgets('a closed incident shows its record and no control', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        incident(
+          summary: incidentSummary(
+            status: IncidentStatus.closed,
+            classification: IncidentClassification.personalDataBreach,
+            closedAt: fixtureNow,
+          ),
+          checklist: checklist(done: 6),
+          rootCause: 'A leaked access key',
+          fix: 'Rotated the key',
+          closedBy: registrar,
+        ),
+      );
+      expect(find.text('Closing record'), findsOneWidget);
+      expect(find.text('A leaked access key'), findsOneWidget);
+      expect(find.textContaining('cannot be reopened'), findsWidgets);
+      expect(button('Close incident'), findsNothing);
+      expect(button('Reopen'), findsNothing);
     });
   });
 }

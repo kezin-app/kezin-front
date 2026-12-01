@@ -1,3 +1,4 @@
+import 'package:client_feed/src/common/feed_mode/domain/entities/feed_mode.dart';
 import 'package:client_feed/src/features/feed/domain/entities/feed_page.dart';
 import 'package:core/core.dart';
 
@@ -5,14 +6,16 @@ import 'package:core/core.dart';
 /// device for the offline state (BRQ-03 A3).
 abstract interface class FeedRepository {
   /// Page [page] (1-based) of 20 events. [cityId] and [rankingInterestIds]
-  /// are a guest's device choices; a user sends neither. A successful first
-  /// page is cached under [cityId].
+  /// are a guest's device choices, [mode] the guest's feed mode (BRQ-03 S2);
+  /// a user sends none of them. A successful first page is cached under
+  /// [cityId] and [mode].
   FutureEither<FeedPage> loadFeed({
     required int page,
     String? cityId,
+    FeedMode? mode,
     List<String> rankingInterestIds = const [],
   });
 
-  /// The cached first page for [cityId], or null.
-  Future<FeedPage?> readCachedFeed({String? cityId});
+  /// The cached first page for [cityId] and [mode], or null.
+  Future<FeedPage?> readCachedFeed({String? cityId, FeedMode? mode});
 }
