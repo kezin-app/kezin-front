@@ -1,4 +1,4 @@
-import 'package:admin_users/src/features/user_search/domain/entities/admin_user_status.dart';
+import 'package:admin_users/src/common/domain/entities/admin_user_status.dart';
 import 'package:admin_users/src/features/user_search/domain/entities/user_search_by.dart';
 import 'package:admin_users/src/features/user_search/domain/entities/user_search_page.dart';
 import 'package:core/core.dart';

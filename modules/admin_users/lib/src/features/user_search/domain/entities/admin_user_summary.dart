@@ -1,4 +1,4 @@
-import 'package:admin_users/src/features/user_search/domain/entities/admin_user_status.dart';
+import 'package:admin_users/src/common/domain/entities/admin_user_status.dart';
 import 'package:equatable/equatable.dart';
 
 /// One row of the staff user list (BRQ-13 S3 step 1): the display name, the

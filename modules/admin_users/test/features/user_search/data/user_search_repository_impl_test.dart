@@ -1,9 +1,9 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_users/src/common/data/fakes/fake_admin_api_error.dart';
+import 'package:admin_users/src/common/domain/entities/admin_user_status.dart';
 import 'package:admin_users/src/features/user_search/data/datasources/user_search_remote_data_source.dart';
 import 'package:admin_users/src/features/user_search/data/models/user_search_remote_request.dart';
 import 'package:admin_users/src/features/user_search/data/repositories/user_search_repository_impl.dart';
-import 'package:admin_users/src/features/user_search/domain/entities/admin_user_status.dart';
 import 'package:admin_users/src/features/user_search/domain/entities/user_search_by.dart';
 import 'package:core/core.dart' hide PaginationMeta;
 import 'package:dio/dio.dart';

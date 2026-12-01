@@ -11,6 +11,79 @@
 part of 'admin_users_router.dart';
 
 /// generated route for
+/// [AdminUserProfileScreen]
+class AdminUserProfileRoute extends PageRouteInfo<AdminUserProfileRouteArgs> {
+  AdminUserProfileRoute({
+    required String userId,
+    String? caseId,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         AdminUserProfileRoute.name,
+         args: AdminUserProfileRouteArgs(
+           userId: userId,
+           caseId: caseId,
+           key: key,
+         ),
+         rawPathParams: {'userId': userId},
+         rawQueryParams: {'caseId': caseId},
+         initialChildren: children,
+       );
+
+  static const String name = 'AdminUserProfileRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final pathParams = data.inheritedPathParams;
+      final queryParams = data.queryParams;
+      final args = data.argsAs<AdminUserProfileRouteArgs>(
+        orElse: () => AdminUserProfileRouteArgs(
+          userId: pathParams.getString('userId'),
+          caseId: queryParams.optString('caseId'),
+        ),
+      );
+      return WrappedRoute(
+        child: AdminUserProfileScreen(
+          userId: args.userId,
+          caseId: args.caseId,
+          key: args.key,
+        ),
+      );
+    },
+  );
+}
+
+class AdminUserProfileRouteArgs {
+  const AdminUserProfileRouteArgs({
+    required this.userId,
+    this.caseId,
+    this.key,
+  });
+
+  final String userId;
+
+  final String? caseId;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'AdminUserProfileRouteArgs{userId: $userId, caseId: $caseId, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AdminUserProfileRouteArgs) return false;
+    return userId == other.userId && caseId == other.caseId && key == other.key;
+  }
+
+  @override
+  int get hashCode => userId.hashCode ^ caseId.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [AdminUserSearchScreen]
 class AdminUserSearchRoute extends PageRouteInfo<void> {
   const AdminUserSearchRoute({List<PageRouteInfo>? children})

@@ -2807,4 +2807,14 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
 
   @override
   String get webPushTryAgain => 'Повторить';
+
+  @override
+  String get userActionLoading => 'Открываем обращение по этому пользователю';
+
+  @override
+  String get userActionCaseDescription =>
+      'Открыто сотрудником из профиля пользователя для применения меры модерации.';
+
+  @override
+  String get userActionBack => 'Назад';
 }
