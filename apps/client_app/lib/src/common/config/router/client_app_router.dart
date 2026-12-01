@@ -10,6 +10,7 @@ import 'package:client_app/src/common/presentation/screens/root_navigation_scree
 import 'package:client_app/src/common/presentation/screens/splash_screen.dart';
 import 'package:client_app/src/common/presentation/screens/user_profile_screen.dart';
 import 'package:client_auth/client_auth.dart';
+import 'package:client_feed/client_feed.dart';
 import 'package:client_preferences/client_preferences.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:flutter/widgets.dart';
@@ -25,6 +26,7 @@ class ClientAppRouter extends RootStackRouter {
     ...clientAuthPhoneVerificationRoutes,
     // Over the whole app, pushed by the `ProfileRouteContract` opener (Story
     // 102.2, D2): the public profile, or the wall for a guest.
+    ...clientFeedRoutes,
     ...clientProfilePublicRoutes,
     AutoRoute(page: ProfileWallRoute.page, path: '/profile-wall'),
     AutoRoute(page: RequestWallRoute.page, path: '/request-wall'),

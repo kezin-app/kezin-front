@@ -7,6 +7,7 @@ import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
 import 'package:client_app/src/common/presentation/navigation/account_state_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/build_client_route_registry.dart';
+import 'package:client_app/src/common/presentation/navigation/onboarding_launcher.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_intent_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_intent_wiring.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
@@ -20,6 +21,7 @@ import 'package:client_app/src/common/presentation/widgets/maintenance_overlay.d
 import 'package:client_app/src/common/presentation/widgets/maintenance_scope.dart';
 import 'package:client_app/src/common/presentation/widgets/mandatory_update_overlay.dart';
 import 'package:client_auth/client_auth.dart';
+import 'package:client_feed/client_feed.dart';
 import 'package:client_preferences/client_preferences.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart';
@@ -204,6 +206,18 @@ class _AppState extends State<App> {
     super.initState();
     _sessionEnd.bind(_apiClientFactory);
     _accountState.bind(_apiClientFactory);
+    // The optional guest onboarding at the first launch (Story 103.1).
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => unawaited(
+        OnboardingLauncher(
+          isDue: () async => (await sl<ShouldShowOnboardingUseCase>()(
+            const NoParams(),
+          )).getOrElse(() => false),
+          isGuest: () async => await settledUser(_userBloc) == null,
+          open: () => unawaited(_appRouter.push(const OnboardingRoute())),
+        ).run(),
+      ),
+    );
   }
 
   @override

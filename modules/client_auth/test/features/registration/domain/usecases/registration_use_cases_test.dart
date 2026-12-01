@@ -73,10 +73,13 @@ void main() {
   group('LoadRegistrationDataUseCase', () {
     late MockLegalDocumentsRepository legalDocuments;
     late MockCatalogRepository catalogs;
+    late MockGuestChoicesStore guestChoices;
 
     setUp(() {
       legalDocuments = MockLegalDocumentsRepository();
       catalogs = MockCatalogRepository();
+      guestChoices = MockGuestChoicesStore();
+      when(guestChoices.read).thenAnswer((_) async => const GuestChoices());
       when(() => legalDocuments.currentDocuments(languageCode: 'kk'))
           .thenAnswer((_) async => Right(currentDocuments));
       when(() => catalogs.cities(languageCode: 'kk'))
@@ -89,9 +92,44 @@ void main() {
       final result = await LoadRegistrationDataUseCase(
         legalDocuments,
         catalogs,
+        guestChoices,
       )('kk');
 
       expect(result, Right<Failure, Object>(registrationData()));
+    });
+
+    test('brings the choices the user made as a guest (AC11)', () async {
+      const chosen = GuestChoices(
+        cityId: '2a28dc09-fb56-53ec-ad97-5bca5d84256a',
+        interestIds: ['11111111-1111-5111-8111-111111111111'],
+      );
+      when(guestChoices.read).thenAnswer((_) async => chosen);
+
+      final result = await LoadRegistrationDataUseCase(
+        legalDocuments,
+        catalogs,
+        guestChoices,
+      )('kk');
+
+      expect(
+        result.getOrElse(() => throw StateError('failed')).guestChoices,
+        chosen,
+      );
+    });
+
+    test('unreadable guest choices read as none', () async {
+      when(guestChoices.read).thenThrow(StateError('storage'));
+
+      final result = await LoadRegistrationDataUseCase(
+        legalDocuments,
+        catalogs,
+        guestChoices,
+      )('kk');
+
+      expect(
+        result.getOrElse(() => throw StateError('failed')).guestChoices.isEmpty,
+        isTrue,
+      );
     });
 
     test('orders the interests by their position', () async {
@@ -107,6 +145,7 @@ void main() {
       final result = await LoadRegistrationDataUseCase(
         legalDocuments,
         catalogs,
+        guestChoices,
       )('kk');
 
       expect(result.getOrElse(() => throw StateError('failed')).categories, [
@@ -123,6 +162,7 @@ void main() {
       final result = await LoadRegistrationDataUseCase(
         legalDocuments,
         catalogs,
+        guestChoices,
       )('kk');
 
       expect(_failure(result), failure);
@@ -139,6 +179,7 @@ void main() {
       final result = await LoadRegistrationDataUseCase(
         legalDocuments,
         catalogs,
+        guestChoices,
       )('kk');
 
       expect(_failure(result), isA<InvalidResponseFailure>());
@@ -151,6 +192,7 @@ void main() {
       final result = await LoadRegistrationDataUseCase(
         legalDocuments,
         catalogs,
+        guestChoices,
       )('kk');
 
       expect(_failure(result), isA<UnknownFailure>());
@@ -163,6 +205,7 @@ void main() {
       final result = await LoadRegistrationDataUseCase(
         legalDocuments,
         catalogs,
+        guestChoices,
       )('kk');
 
       expect(_failure(result), isA<InvalidResponseFailure>());
