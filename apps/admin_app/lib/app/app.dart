@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:admin_analytics/admin_analytics.dart';
 import 'package:admin_app/src/common/admin_app_localization_x.dart';
 import 'package:admin_app/src/common/config/localization/app_localization_config.dart';
 import 'package:admin_app/src/common/config/router/admin_app_router.dart';
@@ -43,6 +44,11 @@ class _AppState extends State<App> {
     // its content changes, the sidebar stays) and Back returns to the queue
     // or to the case the user came from.
     registerAdminModerationRoutes(
+      _routeRegistry,
+      (path) => unawaited(_appRouter.openInShell(path)),
+    );
+    // The metrics module opens the users from Kazakhstan the same way.
+    registerAdminAnalyticsRoutes(
       _routeRegistry,
       (path) => unawaited(_appRouter.openInShell(path)),
     );

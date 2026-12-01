@@ -18,6 +18,9 @@ class AdminAnalyticsLocalizationsEn extends AdminAnalyticsLocalizations {
   String get analyticsTabMetrics => 'Metrics';
 
   @override
+  String get analyticsTabUserCounts => 'Users from Kazakhstan';
+
+  @override
   String get analyticsRefresh => 'Refresh';
 
   @override
@@ -68,6 +71,13 @@ class AdminAnalyticsLocalizationsEn extends AdminAnalyticsLocalizations {
   String analyticsPagination(int page, int total) {
     return 'Page $page of $total';
   }
+
+  @override
+  String get analyticsColumnDay => 'Day';
+
+  @override
+  String get analyticsEmptyDescription =>
+      'Choose another period or other filters.';
 
   @override
   String get analyticsErrorTitle => 'The figures did not load';
@@ -214,4 +224,71 @@ class AdminAnalyticsLocalizationsEn extends AdminAnalyticsLocalizations {
 
   @override
   String get metricsColumnFillRate => 'Fill Rate';
+
+  @override
+  String get userCountsTitle => 'Users from Kazakhstan';
+
+  @override
+  String get userCountsDescription =>
+      'Unique signed-in users active each day whose phone number starts with +7 7 or whose app region is Kazakhstan, counted once a day at 00:15 Almaty time.';
+
+  @override
+  String get userCountsWarningTitle => 'Close to the legal-representative duty';
+
+  @override
+  String userCountsWarningMessage(String threshold) {
+    return 'The average of daily users is above $threshold. Prepare for the legal-representative duty.';
+  }
+
+  @override
+  String get userCountsSummaryTitle => 'Summary';
+
+  @override
+  String userCountsAverageDaily(String month) {
+    return 'Average daily users, $month';
+  }
+
+  @override
+  String userCountsAverageMonthly(int months) {
+    return 'Average monthly users, last $months months';
+  }
+
+  @override
+  String userCountsLatest(String day) {
+    return 'Latest daily count, $day';
+  }
+
+  @override
+  String get userCountsLatestNone => 'Latest daily count';
+
+  @override
+  String get userCountsGuests => 'Guests per day, last month';
+
+  @override
+  String userCountsGuestsValue(String value) {
+    return '$value (estimate by device)';
+  }
+
+  @override
+  String get userCountsMethod => 'Method version';
+
+  @override
+  String get userCountsDailyTitle => 'Daily counts';
+
+  @override
+  String get userCountsDailyDescription =>
+      'One count per day from the 00:15 job. The CSV holds dates and counts only.';
+
+  @override
+  String get userCountsTableLabel => 'Daily counts of users from Kazakhstan';
+
+  @override
+  String get userCountsEmptyTitle => 'No counts in this period';
+
+  @override
+  String get userCountsColumnCount => 'Users';
+
+  @override
+  String get userCountsExportSemantics =>
+      'Export the daily counts of users from Kazakhstan as CSV';
 }

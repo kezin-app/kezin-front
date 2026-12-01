@@ -117,6 +117,10 @@ class ShellHarness {
       registry,
       (path) => unawaited(router.openInShell(path)),
     );
+    registerAdminAnalyticsRoutes(
+      registry,
+      (path) => unawaited(router.openInShell(path)),
+    );
     await tester.pumpWidget(
       MultiBlocProvider(
         providers: [
