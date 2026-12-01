@@ -1,6 +1,7 @@
 import 'package:admin_analytics/admin_analytics.dart';
 import 'package:admin_analytics/src/common/domain/entities/analytics_access.dart';
 import 'package:admin_analytics/src/common/domain/entities/analytics_category.dart';
+import 'package:admin_analytics/src/features/funnel/domain/entities/funnel.dart';
 import 'package:admin_analytics/src/features/metrics/domain/entities/metrics_overview.dart';
 import 'package:admin_analytics/src/features/user_counts/domain/entities/kz_user_count_summary.dart';
 import 'package:admin_api/admin_api.dart' show AdminApiFailure;
@@ -81,6 +82,25 @@ MetricsOverview metricsOverview({
     access: access,
   );
 }
+
+FunnelSteps steps(int view, int join, int confirm, int attend) =>
+    FunnelSteps(view: view, join: join, confirm: confirm, attend: attend);
+
+Counter counter({
+  String day = '2026-11-26',
+  CounterName name = CounterName.eventView,
+  int count = 120,
+  AnalyticsPlatform? platform = AnalyticsPlatform.ios,
+}) => Counter(
+  day: day,
+  name: name,
+  platform: platform,
+  appVersion: '1.2.0',
+  screen: 'event_page',
+  categoryId: sportCategory.id,
+  eventType: AnalyticsEventType.public,
+  count: count,
+);
 
 KzUserCountSummary kzSummary({bool exceeded = false}) => KzUserCountSummary(
   lastMonth: '2026-10',

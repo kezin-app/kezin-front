@@ -116,6 +116,12 @@ abstract class AdminAnalyticsLocalizations {
   /// **'Metrics'**
   String get analyticsTabMetrics;
 
+  /// No description provided for @analyticsTabFunnel.
+  ///
+  /// In en, this message translates to:
+  /// **'Funnel'**
+  String get analyticsTabFunnel;
+
   /// No description provided for @analyticsTabUserCounts.
   ///
   /// In en, this message translates to:
@@ -163,6 +169,18 @@ abstract class AdminAnalyticsLocalizations {
   /// In en, this message translates to:
   /// **'Category'**
   String get analyticsFilterCategory;
+
+  /// No description provided for @analyticsFilterPlatform.
+  ///
+  /// In en, this message translates to:
+  /// **'Platform'**
+  String get analyticsFilterPlatform;
+
+  /// No description provided for @analyticsFilterEventType.
+  ///
+  /// In en, this message translates to:
+  /// **'Event type'**
+  String get analyticsFilterEventType;
 
   /// No description provided for @analyticsEventTypePublic.
   ///
@@ -493,6 +511,210 @@ abstract class AdminAnalyticsLocalizations {
   /// In en, this message translates to:
   /// **'Fill Rate'**
   String get metricsColumnFillRate;
+
+  /// No description provided for @funnelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Funnel'**
+  String get funnelTitle;
+
+  /// No description provided for @funnelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily counters added up for the period: event views, joins, confirmations and attendances.'**
+  String get funnelDescription;
+
+  /// No description provided for @funnelNoteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Counters, not people'**
+  String get funnelNoteTitle;
+
+  /// No description provided for @funnelNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Every figure is a count of events, not of people: the same person can be counted more than once. Attended counts participant Attendance Records only; the Organizer\'s automatic record is not counted.'**
+  String get funnelNote;
+
+  /// No description provided for @funnelTotalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Total for the period'**
+  String get funnelTotalsTitle;
+
+  /// No description provided for @funnelStepView.
+  ///
+  /// In en, this message translates to:
+  /// **'Event views'**
+  String get funnelStepView;
+
+  /// No description provided for @funnelStepJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Joins'**
+  String get funnelStepJoin;
+
+  /// No description provided for @funnelStepConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmations'**
+  String get funnelStepConfirm;
+
+  /// No description provided for @funnelStepAttend.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendances'**
+  String get funnelStepAttend;
+
+  /// No description provided for @funnelDaysTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'By day'**
+  String get funnelDaysTitle;
+
+  /// No description provided for @funnelDaysDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The four counters for each day of the period.'**
+  String get funnelDaysDescription;
+
+  /// No description provided for @funnelTableLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Funnel by day'**
+  String get funnelTableLabel;
+
+  /// No description provided for @funnelEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No counters in this period'**
+  String get funnelEmptyTitle;
+
+  /// No description provided for @countersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily counters'**
+  String get countersTitle;
+
+  /// No description provided for @countersDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The anonymous counters behind the funnel. A row holds no name, phone number, user ID or device ID.'**
+  String get countersDescription;
+
+  /// No description provided for @countersTableLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily counters'**
+  String get countersTableLabel;
+
+  /// No description provided for @countersEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No counters in this period'**
+  String get countersEmptyTitle;
+
+  /// No description provided for @countersFilterName.
+  ///
+  /// In en, this message translates to:
+  /// **'Counter'**
+  String get countersFilterName;
+
+  /// No description provided for @countersColumnName.
+  ///
+  /// In en, this message translates to:
+  /// **'Event name'**
+  String get countersColumnName;
+
+  /// No description provided for @countersColumnPlatform.
+  ///
+  /// In en, this message translates to:
+  /// **'Platform'**
+  String get countersColumnPlatform;
+
+  /// No description provided for @countersColumnAppVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'App version'**
+  String get countersColumnAppVersion;
+
+  /// No description provided for @countersColumnScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen'**
+  String get countersColumnScreen;
+
+  /// No description provided for @countersColumnCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get countersColumnCategory;
+
+  /// No description provided for @countersColumnEventType.
+  ///
+  /// In en, this message translates to:
+  /// **'Event type'**
+  String get countersColumnEventType;
+
+  /// No description provided for @countersColumnCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Count'**
+  String get countersColumnCount;
+
+  /// No description provided for @counterScreenView.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen view'**
+  String get counterScreenView;
+
+  /// No description provided for @counterEventView.
+  ///
+  /// In en, this message translates to:
+  /// **'Event view'**
+  String get counterEventView;
+
+  /// No description provided for @counterJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get counterJoin;
+
+  /// No description provided for @counterConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmation'**
+  String get counterConfirm;
+
+  /// No description provided for @counterAttend.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance'**
+  String get counterAttend;
+
+  /// No description provided for @counterCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Event created'**
+  String get counterCreate;
+
+  /// No description provided for @counterPublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Event published'**
+  String get counterPublish;
+
+  /// No description provided for @counterReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report sent'**
+  String get counterReport;
+
+  /// No description provided for @counterShareOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'Share link opened'**
+  String get counterShareOpened;
 
   /// No description provided for @userCountsTitle.
   ///
