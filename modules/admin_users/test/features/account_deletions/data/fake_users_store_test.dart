@@ -39,8 +39,8 @@ void main() {
   );
 
   test('a completed job never shows as held', () {
-    final store = FakeUsersStore.withClock(() => now);
-    store.placeHold(FakeUserSeed.idOf(25), 'Authority request', staff);
+    final store = FakeUsersStore.withClock(() => now)
+      ..placeHold(FakeUserSeed.idOf(25), 'Authority request', staff);
     expect(
       job(store, 'deletion-done').status,
       AdminAccountDeletionStatus.completed,

@@ -890,4 +890,47 @@ class AdminUsersLocalizationsEn extends AdminUsersLocalizations {
 
   @override
   String get deletionReasonUnderAge => 'Under age';
+
+  @override
+  String get profileSectionCommercial => 'Commercial badge';
+
+  @override
+  String get profileCommercialNotSet => 'The badge is not set.';
+
+  @override
+  String get profileCommercialSetByUser => 'The badge is set by the user.';
+
+  @override
+  String get profileCommercialSetByModerator =>
+      'The badge is set by a moderator.';
+
+  @override
+  String get profileCommercialHelp =>
+      'The user cannot turn off a badge set by a moderator. To warn the user instead, apply an action through a case.';
+
+  @override
+  String get profileCommercialSet => 'Set badge';
+
+  @override
+  String get profileCommercialClear => 'Clear badge';
+
+  @override
+  String get profileCommercialSetTitle => 'Set the Commercial badge';
+
+  @override
+  String get profileCommercialSetDescription =>
+      'Use it for a user who charges outside Kezin. The change is recorded with your reason.';
+
+  @override
+  String get profileCommercialClearTitle => 'Clear the Commercial badge';
+
+  @override
+  String get profileCommercialClearDescription =>
+      'The badge is removed from the profile. The change is recorded with your reason.';
+
+  @override
+  String get profileCommercialWasSet => 'The badge was set';
+
+  @override
+  String get profileCommercialWasCleared => 'The badge was cleared';
 }

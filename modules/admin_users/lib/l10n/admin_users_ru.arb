@@ -344,5 +344,18 @@
   "deletionReasonUserRequest": "Запрос пользователя",
   "deletionReasonConsentWithdrawn": "Согласие отозвано",
   "deletionReasonDataSubjectRequest": "Запрос субъекта данных",
-  "deletionReasonUnderAge": "Несовершеннолетний"
+  "deletionReasonUnderAge": "Несовершеннолетний",
+  "profileSectionCommercial": "Значок «Коммерческий»",
+  "profileCommercialNotSet": "Значок не установлен.",
+  "profileCommercialSetByUser": "Значок установил сам пользователь.",
+  "profileCommercialSetByModerator": "Значок установил модератор.",
+  "profileCommercialHelp": "Пользователь не может снять значок, установленный модератором. Чтобы предупредить пользователя, примените действие через обращение.",
+  "profileCommercialSet": "Установить значок",
+  "profileCommercialClear": "Снять значок",
+  "profileCommercialSetTitle": "Установить значок «Коммерческий»",
+  "profileCommercialSetDescription": "Для пользователя, который берёт плату вне Kezin. Изменение записывается с вашей причиной.",
+  "profileCommercialClearTitle": "Снять значок «Коммерческий»",
+  "profileCommercialClearDescription": "Значок снимается с профиля. Изменение записывается с вашей причиной.",
+  "profileCommercialWasSet": "Значок установлен",
+  "profileCommercialWasCleared": "Значок снят"
 }

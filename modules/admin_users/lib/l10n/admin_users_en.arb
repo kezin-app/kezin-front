@@ -391,5 +391,18 @@
   "deletionReasonUserRequest": "User request",
   "deletionReasonConsentWithdrawn": "Consent withdrawn",
   "deletionReasonDataSubjectRequest": "Data-subject request",
-  "deletionReasonUnderAge": "Under age"
+  "deletionReasonUnderAge": "Under age",
+  "profileSectionCommercial": "Commercial badge",
+  "profileCommercialNotSet": "The badge is not set.",
+  "profileCommercialSetByUser": "The badge is set by the user.",
+  "profileCommercialSetByModerator": "The badge is set by a moderator.",
+  "profileCommercialHelp": "The user cannot turn off a badge set by a moderator. To warn the user instead, apply an action through a case.",
+  "profileCommercialSet": "Set badge",
+  "profileCommercialClear": "Clear badge",
+  "profileCommercialSetTitle": "Set the Commercial badge",
+  "profileCommercialSetDescription": "Use it for a user who charges outside Kezin. The change is recorded with your reason.",
+  "profileCommercialClearTitle": "Clear the Commercial badge",
+  "profileCommercialClearDescription": "The badge is removed from the profile. The change is recorded with your reason.",
+  "profileCommercialWasSet": "The badge was set",
+  "profileCommercialWasCleared": "The badge was cleared"
 }

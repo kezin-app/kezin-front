@@ -44,6 +44,10 @@ import 'package:admin_users/src/features/data_requests/presentation/blocs/data_r
     as _i34;
 import 'package:admin_users/src/features/data_requests/presentation/blocs/data_requests_bloc.dart'
     as _i189;
+import 'package:admin_users/src/features/user_profile/data/datasources/commercial_badge_remote_data_source.dart'
+    as _i359;
+import 'package:admin_users/src/features/user_profile/data/datasources/fake_commercial_badge_remote_data_source.dart'
+    as _i658;
 import 'package:admin_users/src/features/user_profile/data/datasources/fake_legal_hold_remote_data_source.dart'
     as _i972;
 import 'package:admin_users/src/features/user_profile/data/datasources/fake_user_profile_remote_data_source.dart'
@@ -52,10 +56,14 @@ import 'package:admin_users/src/features/user_profile/data/datasources/legal_hol
     as _i225;
 import 'package:admin_users/src/features/user_profile/data/datasources/user_profile_remote_data_source.dart'
     as _i911;
+import 'package:admin_users/src/features/user_profile/data/repositories/commercial_badge_repository_impl.dart'
+    as _i223;
 import 'package:admin_users/src/features/user_profile/data/repositories/legal_hold_repository_impl.dart'
     as _i531;
 import 'package:admin_users/src/features/user_profile/data/repositories/user_profile_repository_impl.dart'
     as _i564;
+import 'package:admin_users/src/features/user_profile/domain/repositories/commercial_badge_repository.dart'
+    as _i376;
 import 'package:admin_users/src/features/user_profile/domain/repositories/legal_hold_repository.dart'
     as _i967;
 import 'package:admin_users/src/features/user_profile/domain/repositories/user_profile_repository.dart'
@@ -68,6 +76,10 @@ import 'package:admin_users/src/features/user_profile/domain/usecases/place_lega
     as _i136;
 import 'package:admin_users/src/features/user_profile/domain/usecases/release_legal_hold_use_case.dart'
     as _i497;
+import 'package:admin_users/src/features/user_profile/domain/usecases/set_commercial_badge_use_case.dart'
+    as _i825;
+import 'package:admin_users/src/features/user_profile/presentation/blocs/commercial_badge_bloc.dart'
+    as _i141;
 import 'package:admin_users/src/features/user_profile/presentation/blocs/legal_hold_place_bloc.dart'
     as _i433;
 import 'package:admin_users/src/features/user_profile/presentation/blocs/legal_hold_release_bloc.dart'
@@ -141,6 +153,12 @@ class AdminUsersPackageModule extends _i526.MicroPackageModule {
         gh<_i353.FakeUsersStore>(),
       ),
     );
+    gh.singleton<_i359.CommercialBadgeRemoteDataSource>(
+      () => _i658.FakeCommercialBadgeRemoteDataSource(
+        gh<_i191.AdminStaffSessionContract>(),
+        gh<_i353.FakeUsersStore>(),
+      ),
+    );
     gh.lazySingleton<_i596.DataRequestRepository>(
       () => _i938.DataRequestRepositoryImpl(
         gh<_i55.DataRequestRemoteDataSource>(),
@@ -208,6 +226,17 @@ class AdminUsersPackageModule extends _i526.MicroPackageModule {
     gh.factory<_i719.UserProfileBloc>(
       () => _i719.UserProfileBloc(gh<_i481.GetUserProfileUseCase>()),
     );
+    gh.lazySingleton<_i376.CommercialBadgeRepository>(
+      () => _i223.CommercialBadgeRepositoryImpl(
+        gh<_i359.CommercialBadgeRemoteDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i825.SetCommercialBadgeUseCase>(
+      () => _i825.SetCommercialBadgeUseCase(
+        gh<_i376.CommercialBadgeRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.lazySingleton<_i53.SearchUsersUseCase>(
       () => _i53.SearchUsersUseCase(
         gh<_i302.UserSearchRepository>(),
@@ -237,6 +266,9 @@ class AdminUsersPackageModule extends _i526.MicroPackageModule {
         gh<_i342.AccountDeletionRepository>(),
         gh<_i191.AdminStaffSessionContract>(),
       ),
+    );
+    gh.factory<_i141.CommercialBadgeBloc>(
+      () => _i141.CommercialBadgeBloc(gh<_i825.SetCommercialBadgeUseCase>()),
     );
     gh.factory<_i606.AccountDeletionsBloc>(
       () =>

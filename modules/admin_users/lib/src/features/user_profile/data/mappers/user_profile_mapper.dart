@@ -29,6 +29,7 @@ extension UserProfileResponseMapper on AdminUserProfileResponse {
       signInMethods: v.signInMethods,
       phoneVerified: v.phoneVerified,
       isCommercial: v.isCommercial,
+      commercialSetBy: v.commercialSetBy,
       createdAt: v.createdAt,
       deletionDueOn: v.deletionDueOn,
       stats: v.stats,
@@ -46,6 +47,7 @@ extension UserProfileResponseMapper on AdminUserProfileResponse {
       signInMethods: v.signInMethods,
       phoneVerified: v.phoneVerified,
       isCommercial: v.isCommercial,
+      commercialSetBy: v.commercialSetBy,
       createdAt: v.createdAt,
       deletionDueOn: v.deletionDueOn,
       stats: v.stats,
@@ -64,6 +66,7 @@ extension UserProfileResponseMapper on AdminUserProfileResponse {
       signInMethods: v.signInMethods,
       phoneVerified: v.phoneVerified,
       isCommercial: v.isCommercial,
+      commercialSetBy: v.commercialSetBy,
       createdAt: v.createdAt,
       deletionDueOn: v.deletionDueOn,
       stats: v.stats,
@@ -82,6 +85,7 @@ extension UserProfileResponseMapper on AdminUserProfileResponse {
     required List<AdminUserSignInMethod> signInMethods,
     required bool phoneVerified,
     required bool isCommercial,
+    required AdminUserProfileBasicViewCommercialSetBy? commercialSetBy,
     required DateTime createdAt,
     required String? deletionDueOn,
     required AdminUserStats stats,
@@ -117,6 +121,13 @@ extension UserProfileResponseMapper on AdminUserProfileResponse {
       ],
       phoneVerified: phoneVerified,
       isCommercial: isCommercial,
+      commercialSetBy: switch (commercialSetBy) {
+        AdminUserProfileBasicViewCommercialSetBy.user =>
+          UserCommercialSetBy.user,
+        AdminUserProfileBasicViewCommercialSetBy.moderator =>
+          UserCommercialSetBy.moderator,
+        null => null,
+      },
       createdAt: createdAt,
       deletionDueOn: deletionDueOn,
       stats: UserStats(
