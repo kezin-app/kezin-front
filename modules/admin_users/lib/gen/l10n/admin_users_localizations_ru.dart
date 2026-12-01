@@ -152,4 +152,383 @@ class AdminUsersLocalizationsRu extends AdminUsersLocalizations {
   String usersPagination(int page, int total) {
     return 'Страница $page из $total';
   }
+
+  @override
+  String get profileTitle => 'Профиль пользователя';
+
+  @override
+  String get profileBack => 'Назад';
+
+  @override
+  String get profileRefresh => 'Обновить';
+
+  @override
+  String get profileApplyAction => 'Применить меру';
+
+  @override
+  String get profileApplyActionSemantics =>
+      'Применить меру модерации к этому пользователю';
+
+  @override
+  String get profileActionUnavailable => 'Применение меры пока недоступно.';
+
+  @override
+  String get profileReasonTitle => 'Зачем вы открываете этот профиль?';
+
+  @override
+  String get profileReasonDescription =>
+      'Причина записывается в журнал доступа с вашим именем и временем.';
+
+  @override
+  String get profileReasonCaseReview => 'Разбор обращения';
+
+  @override
+  String get profileReasonDataSubjectRequest => 'Запрос субъекта данных';
+
+  @override
+  String get profileReasonAuthorityRequest => 'Запрос органа власти';
+
+  @override
+  String get profileReasonUserSupport => 'Поддержка пользователя';
+
+  @override
+  String get profileReasonLegalHoldReview => 'Проверка правового удержания';
+
+  @override
+  String get profileReasonOpen => 'Открыть профиль';
+
+  @override
+  String get profileLoading => 'Загрузка профиля';
+
+  @override
+  String get profileNotFoundTitle => 'Пользователь не найден';
+
+  @override
+  String get profileNotFoundDescription => 'Такого аккаунта нет.';
+
+  @override
+  String get profileCaseLinkInvalidTitle =>
+      'Это обращение не связано с пользователем';
+
+  @override
+  String get profileCaseLinkInvalidDescription =>
+      'Откройте профиль из обращения заявителя или пользователя, на которого жалуются.';
+
+  @override
+  String get profileErrorTitle => 'Не удалось загрузить профиль';
+
+  @override
+  String get profileErrorDescription => 'Повторите через минуту.';
+
+  @override
+  String get profileOfflineTitle => 'Нет соединения';
+
+  @override
+  String get profileOfflineDescription => 'Проверьте соединение и повторите.';
+
+  @override
+  String get profileRetry => 'Повторить';
+
+  @override
+  String get profileLevelFull => 'Ваша роль видит полный телефон и согласия.';
+
+  @override
+  String get profileLevelCaseLinked =>
+      'Ваша роль видит скрытый телефон и согласия пользователя из вашего обращения.';
+
+  @override
+  String get profileLevelBasic =>
+      'Ваша роль видит скрытый телефон и не видит согласия.';
+
+  @override
+  String get profileSectionDetails => 'Сведения';
+
+  @override
+  String get profileFactStatus => 'Статус';
+
+  @override
+  String get profileFactStatusUntil => 'Статус до';
+
+  @override
+  String get profileFactStatusReason => 'Причина';
+
+  @override
+  String get profileFactPhone => 'Телефон';
+
+  @override
+  String get profileFactPhoneState => 'Подтверждение телефона';
+
+  @override
+  String get profilePhoneConfirmed => 'Подтверждён';
+
+  @override
+  String get profilePhoneNotConfirmed => 'Не подтверждён';
+
+  @override
+  String get profileFactSignIn => 'Способы входа';
+
+  @override
+  String get profileSignInSms => 'SMS';
+
+  @override
+  String get profileSignInApple => 'Apple';
+
+  @override
+  String get profileSignInGoogle => 'Google';
+
+  @override
+  String get profileFactRegistered => 'Регистрация';
+
+  @override
+  String get profileFactCommercial => 'Метка «Коммерческий»';
+
+  @override
+  String get profileFactDeletionDue => 'Удаление';
+
+  @override
+  String get profileYes => 'Да';
+
+  @override
+  String get profileNo => 'Нет';
+
+  @override
+  String get profileSectionConsents => 'Согласия';
+
+  @override
+  String get profileConsentC1 => 'C1 · Персональные данные';
+
+  @override
+  String get profileConsentC2 => 'C2 · Геолокация';
+
+  @override
+  String get profileConsentC5 => 'C5 · Маркетинг';
+
+  @override
+  String get profileConsentGiven => 'Дано';
+
+  @override
+  String get profileConsentWithdrawn => 'Отозвано';
+
+  @override
+  String profileConsentLine(String state, String time, String versions) {
+    return '$state · $time · версия $versions';
+  }
+
+  @override
+  String get profileSectionHolds => 'Правовые удержания';
+
+  @override
+  String get profileNoHolds => 'Правовых удержаний нет.';
+
+  @override
+  String profileHoldLine(String reason, String time, String by) {
+    return '$reason · наложено $time, $by';
+  }
+
+  @override
+  String profileHoldReleased(String time) {
+    return 'Снято $time';
+  }
+
+  @override
+  String get profileHoldActive => 'Действует';
+
+  @override
+  String get profileSectionStats => 'Репутация и надёжность';
+
+  @override
+  String get profileStatCreated => 'Создано событий';
+
+  @override
+  String get profileStatHeld => 'Проведено событий';
+
+  @override
+  String get profileStatAttended => 'Посещено событий';
+
+  @override
+  String get profileStatCancellations => 'Отмены за 90 дней';
+
+  @override
+  String get profileStatAttendance => 'Посещаемость';
+
+  @override
+  String get profileStatReliability => 'Надёжность';
+
+  @override
+  String get profileStatNoData => 'Недостаточно данных';
+
+  @override
+  String profileStatPercent(int value) {
+    return '$value %';
+  }
+
+  @override
+  String profileStatReliabilityRestricted(int value) {
+    return '$value %, ограничение по надёжности';
+  }
+
+  @override
+  String get profileTabBlocks => 'Блокировки';
+
+  @override
+  String get profileTabReports => 'Жалобы';
+
+  @override
+  String get profileTabHistory => 'История модерации';
+
+  @override
+  String get profileTabOrganized => 'Организованные события';
+
+  @override
+  String get profileTabJoined => 'Посещаемые события';
+
+  @override
+  String get profileTabsLabel => 'Списки профиля';
+
+  @override
+  String get profileDirectionBy => 'От этого пользователя';
+
+  @override
+  String get profileDirectionAgainst => 'На этого пользователя';
+
+  @override
+  String get profileColumnItem => 'Объект';
+
+  @override
+  String get profileColumnDetails => 'Подробности';
+
+  @override
+  String get profileColumnStatus => 'Статус';
+
+  @override
+  String get profileColumnDate => 'Дата';
+
+  @override
+  String get profileTabEmptyTitle => 'Здесь пусто';
+
+  @override
+  String get profileTabEmptyDescription =>
+      'В этом списке нет записей о пользователе.';
+
+  @override
+  String get profileTabErrorTitle => 'Не удалось загрузить список';
+
+  @override
+  String get profileTabErrorDescription => 'Повторите через минуту.';
+
+  @override
+  String get profileTabForbiddenTitle => 'Недоступно для вашей роли';
+
+  @override
+  String get profileTabForbiddenDescription =>
+      'Обратитесь к коллеге с более широкой ролью.';
+
+  @override
+  String get profileValueReceived => 'Получено';
+
+  @override
+  String get profileValueTriaged => 'Оценено';
+
+  @override
+  String get profileValueDecided => 'Решение принято';
+
+  @override
+  String get profileValueAnswered => 'Отвечено';
+
+  @override
+  String get profileValueAppealed => 'Оспорено';
+
+  @override
+  String get profileValueClosed => 'Закрыто';
+
+  @override
+  String get profileValueActive => 'Действует';
+
+  @override
+  String get profileValueScheduled => 'Запланировано';
+
+  @override
+  String get profileValueEnded => 'Завершено';
+
+  @override
+  String get profileValueReverted => 'Отменено';
+
+  @override
+  String get profileValueDraft => 'Черновик';
+
+  @override
+  String get profileValueUnderReview => 'На рассмотрении';
+
+  @override
+  String get profileValuePublished => 'Опубликовано';
+
+  @override
+  String get profileValueHidden => 'Скрыто';
+
+  @override
+  String get profileValueCancelled => 'Отменено';
+
+  @override
+  String get profileValueCompleted => 'Завершено';
+
+  @override
+  String get profileValueGoing => 'Идёт';
+
+  @override
+  String get profileValuePending => 'Ожидает';
+
+  @override
+  String get profileValueDeclined => 'Отклонено';
+
+  @override
+  String get profileValueExpired => 'Истекло';
+
+  @override
+  String get profileValueLeft => 'Вышел';
+
+  @override
+  String get profileValueWaiting => 'Лист ожидания';
+
+  @override
+  String get profileValuePromoted => 'Переведён в участники';
+
+  @override
+  String get profileValueWarn => 'Предупреждение';
+
+  @override
+  String get profileValueRestrict => 'Ограничение';
+
+  @override
+  String get profileValueSuspend => 'Приостановка';
+
+  @override
+  String get profileValueBan => 'Блокировка';
+
+  @override
+  String get profileValueRestore => 'Восстановление';
+
+  @override
+  String get profileValueHideContent => 'Контент скрыт';
+
+  @override
+  String get profileValueRemoveContent => 'Контент удалён';
+
+  @override
+  String get profileValueHideProfilePhoto => 'Фото профиля скрыто';
+
+  @override
+  String get profileValueUnpublishEvent => 'Событие снято с публикации';
+
+  @override
+  String get profileValueCancelEvent => 'Событие отменено';
+
+  @override
+  String get profileValueApproveEvent => 'Событие одобрено';
+
+  @override
+  String get profileValueDeclineEvent => 'Событие отклонено';
+
+  @override
+  String get profileValueLiftAutomatedDecision =>
+      'Автоматическое решение снято';
 }

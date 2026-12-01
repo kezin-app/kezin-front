@@ -1,7 +1,7 @@
 import 'package:admin_users/src/common/presentation/extensions/admin_users_context_x.dart';
+import 'package:admin_users/src/common/presentation/widgets/user_status_chip.dart';
 import 'package:admin_users/src/features/user_search/domain/entities/admin_user_summary.dart';
 import 'package:admin_users/src/features/user_search/presentation/extensions/user_search_labels_x.dart';
-import 'package:admin_users/src/features/user_search/presentation/widgets/user_status_chip.dart';
 import 'package:core/core.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:intl/intl.dart';

@@ -2772,4 +2772,14 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
 
   @override
   String get webPushTryAgain => 'Try again';
+
+  @override
+  String get userActionLoading => 'Opening a case on this user';
+
+  @override
+  String get userActionCaseDescription =>
+      'Opened by staff from the user profile to apply a moderation action.';
+
+  @override
+  String get userActionBack => 'Back';
 }

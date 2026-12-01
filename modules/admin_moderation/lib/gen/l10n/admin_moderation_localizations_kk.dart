@@ -2781,4 +2781,14 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
 
   @override
   String get webPushTryAgain => 'Қайталау';
+
+  @override
+  String get userActionLoading => 'Осы пайдаланушы бойынша өтініш ашылуда';
+
+  @override
+  String get userActionCaseDescription =>
+      'Модерация шарасын қолдану үшін қызметкер пайдаланушы профилінен ашты.';
+
+  @override
+  String get userActionBack => 'Артқа';
 }

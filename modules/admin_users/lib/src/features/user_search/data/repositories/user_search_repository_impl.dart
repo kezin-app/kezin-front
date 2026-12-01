@@ -1,8 +1,9 @@
 import 'package:admin_api/admin_api.dart' as api;
+import 'package:admin_users/src/common/data/mappers/admin_user_status_mapper.dart';
+import 'package:admin_users/src/common/domain/entities/admin_user_status.dart';
 import 'package:admin_users/src/features/user_search/data/datasources/user_search_remote_data_source.dart';
 import 'package:admin_users/src/features/user_search/data/mappers/user_search_mapper.dart';
 import 'package:admin_users/src/features/user_search/data/models/user_search_remote_request.dart';
-import 'package:admin_users/src/features/user_search/domain/entities/admin_user_status.dart';
 import 'package:admin_users/src/features/user_search/domain/entities/user_search_by.dart';
 import 'package:admin_users/src/features/user_search/domain/entities/user_search_page.dart';
 import 'package:admin_users/src/features/user_search/domain/repositories/user_search_repository.dart';

@@ -1,5 +1,7 @@
+import 'package:admin_users/src/features/user_profile/presentation/screens/admin_user_profile_screen.dart';
 import 'package:admin_users/src/features/user_search/presentation/screens/admin_user_search_screen.dart';
 import 'package:auto_route/auto_route.dart';
+import 'package:flutter/widgets.dart';
 import 'package:shared/admin_navigation.dart';
 
 part 'admin_users_router.gr.dart';
@@ -30,6 +32,10 @@ final List<AutoRoute> adminUsersRoutes = [
         path: AdminUsersPaths.searchSegment,
         initial: true,
       ),
+      AutoRoute(
+        page: AdminUserProfileRoute.page,
+        path: '${AdminUsersPaths.profileSegment}/:userId',
+      ),
     ],
   ),
 ];
@@ -39,5 +45,31 @@ abstract final class AdminUsersPaths {
   /// The segments below the section's own, in its router.
   static const searchSegment = '';
 
+  static const profileSegment = 'profile';
+
   static const search = 'users';
+  static const profile = 'users/profile';
+
+  /// The absolute path of a profile; [caseId] is set when it is opened from
+  /// a case.
+  static String profileOf(String userId, {String? caseId}) {
+    final path = '/home/$profile/${Uri.encodeComponent(userId)}';
+    return caseId == null
+        ? path
+        : '$path?caseId=${Uri.encodeQueryComponent(caseId)}';
+  }
+}
+
+/// Registers what opens a profile in [registry], so a search row, a case or
+/// an event opens it (ADMIN-MODULES.md §4). [open] opens an absolute path of
+/// the admin router; `apps/admin_app` passes its own router's.
+void registerAdminUsersRoutes(
+  AdminRouteRegistry registry,
+  void Function(String path) open,
+) {
+  registry.register<AdminUserProfileRouteContract>(
+    (contract) => open(
+      AdminUsersPaths.profileOf(contract.userId, caseId: contract.caseId),
+    ),
+  );
 }

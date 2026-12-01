@@ -1,6 +1,6 @@
-import 'package:admin_users/src/features/user_search/domain/entities/admin_user_status.dart';
-import 'package:admin_users/src/features/user_search/presentation/extensions/user_search_labels_x.dart';
-import 'package:admin_users/src/features/user_search/presentation/widgets/user_status_chip.dart';
+import 'package:admin_users/src/common/domain/entities/admin_user_status.dart';
+import 'package:admin_users/src/common/presentation/extensions/admin_user_status_labels_x.dart';
+import 'package:admin_users/src/common/presentation/widgets/user_status_chip.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 

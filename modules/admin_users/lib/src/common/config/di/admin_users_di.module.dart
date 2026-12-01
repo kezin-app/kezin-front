@@ -6,6 +6,22 @@
 
 import 'dart:async' as _i687;
 
+import 'package:admin_users/src/features/user_profile/data/datasources/fake_user_profile_remote_data_source.dart'
+    as _i577;
+import 'package:admin_users/src/features/user_profile/data/datasources/user_profile_remote_data_source.dart'
+    as _i911;
+import 'package:admin_users/src/features/user_profile/data/repositories/user_profile_repository_impl.dart'
+    as _i564;
+import 'package:admin_users/src/features/user_profile/domain/repositories/user_profile_repository.dart'
+    as _i610;
+import 'package:admin_users/src/features/user_profile/domain/usecases/get_user_profile_use_case.dart'
+    as _i481;
+import 'package:admin_users/src/features/user_profile/domain/usecases/load_user_tab_use_case.dart'
+    as _i348;
+import 'package:admin_users/src/features/user_profile/presentation/blocs/user_profile/user_profile_bloc.dart'
+    as _i719;
+import 'package:admin_users/src/features/user_profile/presentation/blocs/user_tab/user_tab_bloc.dart'
+    as _i933;
 import 'package:admin_users/src/features/user_search/data/datasources/fake_user_search_remote_data_source.dart'
     as _i108;
 import 'package:admin_users/src/features/user_search/data/datasources/user_search_remote_data_source.dart'
@@ -33,6 +49,16 @@ class AdminUsersPackageModule extends _i526.MicroPackageModule {
         gh<_i185.UserSearchRemoteDataSource>(),
       ),
     );
+    gh.singleton<_i911.UserProfileRemoteDataSource>(
+      () => _i577.FakeUserProfileRemoteDataSource(
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i610.UserProfileRepository>(
+      () => _i564.UserProfileRepositoryImpl(
+        gh<_i911.UserProfileRemoteDataSource>(),
+      ),
+    );
     gh.lazySingleton<_i53.SearchUsersUseCase>(
       () => _i53.SearchUsersUseCase(
         gh<_i302.UserSearchRepository>(),
@@ -41,6 +67,24 @@ class AdminUsersPackageModule extends _i526.MicroPackageModule {
     );
     gh.factory<_i1037.UserSearchBloc>(
       () => _i1037.UserSearchBloc(gh<_i53.SearchUsersUseCase>()),
+    );
+    gh.lazySingleton<_i481.GetUserProfileUseCase>(
+      () => _i481.GetUserProfileUseCase(
+        gh<_i610.UserProfileRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i348.LoadUserTabUseCase>(
+      () => _i348.LoadUserTabUseCase(
+        gh<_i610.UserProfileRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.factory<_i719.UserProfileBloc>(
+      () => _i719.UserProfileBloc(gh<_i481.GetUserProfileUseCase>()),
+    );
+    gh.factory<_i933.UserTabBloc>(
+      () => _i933.UserTabBloc(gh<_i348.LoadUserTabUseCase>()),
     );
   }
 }

@@ -4933,6 +4933,24 @@ abstract class AdminModerationLocalizations {
   /// In en, this message translates to:
   /// **'Try again'**
   String get webPushTryAgain;
+
+  /// No description provided for @userActionLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening a case on this user'**
+  String get userActionLoading;
+
+  /// No description provided for @userActionCaseDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Opened by staff from the user profile to apply a moderation action.'**
+  String get userActionCaseDescription;
+
+  /// No description provided for @userActionBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get userActionBack;
 }
 
 class _AdminModerationLocalizationsDelegate
