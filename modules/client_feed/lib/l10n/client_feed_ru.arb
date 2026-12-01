@@ -99,5 +99,15 @@
   "searchEmptyTitle": "Ничего не найдено",
   "searchEmptyDescription": "Попробуйте другие слова.",
   "searchEmptyFilteredDescription": "Попробуйте другие слова или сбросьте фильтры.",
-  "searchClear": "Очистить поиск"
+  "searchClear": "Очистить поиск",
+  "feedCreateEvent": "Создать встречу",
+  "feedWidenFilters": "Расширить фильтры",
+  "feedFewTitle": "Пока мало встреч",
+  "feedFewDescription": "Создайте свою или расширьте фильтры, чтобы увидеть больше.",
+  "feedBeFirstTitle": "Будьте первым",
+  "feedBeFirstDescription": "В вашем городе пока нет ближайших встреч. Создайте первую, и другие смогут присоединиться.",
+  "popularPlacesTitle": "Популярные места",
+  "popularPlacesNoEvents": "Пока нет встреч",
+  "popularPlacesCreateHere": "Создать встречу здесь",
+  "popularPlacesCreateHereFor": "Создать встречу: {place}"
 }

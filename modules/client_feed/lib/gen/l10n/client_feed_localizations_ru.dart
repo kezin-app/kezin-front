@@ -364,4 +364,38 @@ class ClientFeedLocalizationsRu extends ClientFeedLocalizations {
 
   @override
   String get searchClear => 'Очистить поиск';
+
+  @override
+  String get feedCreateEvent => 'Создать встречу';
+
+  @override
+  String get feedWidenFilters => 'Расширить фильтры';
+
+  @override
+  String get feedFewTitle => 'Пока мало встреч';
+
+  @override
+  String get feedFewDescription =>
+      'Создайте свою или расширьте фильтры, чтобы увидеть больше.';
+
+  @override
+  String get feedBeFirstTitle => 'Будьте первым';
+
+  @override
+  String get feedBeFirstDescription =>
+      'В вашем городе пока нет ближайших встреч. Создайте первую, и другие смогут присоединиться.';
+
+  @override
+  String get popularPlacesTitle => 'Популярные места';
+
+  @override
+  String get popularPlacesNoEvents => 'Пока нет встреч';
+
+  @override
+  String get popularPlacesCreateHere => 'Создать встречу здесь';
+
+  @override
+  String popularPlacesCreateHereFor(String place) {
+    return 'Создать встречу: $place';
+  }
 }

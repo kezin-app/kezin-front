@@ -703,6 +703,66 @@ abstract class ClientFeedLocalizations {
   /// In en, this message translates to:
   /// **'Clear search'**
   String get searchClear;
+
+  /// Action that opens the event form (BRQ-03 S5, A11, A12).
+  ///
+  /// In en, this message translates to:
+  /// **'Create an event'**
+  String get feedCreateEvent;
+
+  /// Action under a short feed that opens the filters (BRQ-03 S5).
+  ///
+  /// In en, this message translates to:
+  /// **'Widen filters'**
+  String get feedWidenFilters;
+
+  /// Title of the block under a feed of fewer than 3 events (S5).
+  ///
+  /// In en, this message translates to:
+  /// **'Not many events yet'**
+  String get feedFewTitle;
+
+  /// Description of the block under a short feed.
+  ///
+  /// In en, this message translates to:
+  /// **'Start your own, or widen the filters to see more.'**
+  String get feedFewDescription;
+
+  /// Title of the block of a city with no upcoming events (A12).
+  ///
+  /// In en, this message translates to:
+  /// **'Be the first'**
+  String get feedBeFirstTitle;
+
+  /// Description of the "Be the first" block.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no upcoming events in your city yet. Start one and others can join.'**
+  String get feedBeFirstDescription;
+
+  /// Title of the popular places of an empty city (A12).
+  ///
+  /// In en, this message translates to:
+  /// **'Popular places'**
+  String get popularPlacesTitle;
+
+  /// Activity label of a popular place without events (A12, AC13).
+  ///
+  /// In en, this message translates to:
+  /// **'No events yet'**
+  String get popularPlacesNoEvents;
+
+  /// Action of a popular place that starts an event there.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an event here'**
+  String get popularPlacesCreateHere;
+
+  /// Accessible name of the create here action of a place.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an event at {place}'**
+  String popularPlacesCreateHereFor(String place);
 }
 
 class _ClientFeedLocalizationsDelegate
