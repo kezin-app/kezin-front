@@ -25,6 +25,7 @@ import 'package:client_app/src/common/presentation/widgets/app_update_scope.dart
 import 'package:client_app/src/common/presentation/widgets/maintenance_overlay.dart';
 import 'package:client_app/src/common/presentation/widgets/maintenance_scope.dart';
 import 'package:client_app/src/common/presentation/widgets/mandatory_update_overlay.dart';
+import 'package:client_attendance/client_attendance.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_events/client_events.dart';
 import 'package:client_feed/client_feed.dart';
@@ -89,6 +90,7 @@ class _AppState extends State<App> {
     openEvent: _openEvent,
     openCreateEvent: _openCreateEvent,
     openReport: _openReport,
+    openEventQr: _openEventQr,
     openPrivateLink: _openPrivateLink,
     savePendingIntent: (intent) async {
       final result = await sl<SavePendingIntentUseCase>()(intent);
@@ -229,6 +231,10 @@ class _AppState extends State<App> {
   /// The page of an event, for guests and users alike (Story 103.2, D5).
   void _openEvent(String eventId) =>
       unawaited(_appRouter.push(EventPageRoute(eventId: eventId)));
+
+  /// The Organizer's QR code of an event (Story 108.1).
+  void _openEventQr(String eventId) =>
+      unawaited(_appRouter.push(EventQrRoute(eventId: eventId)));
 
   /// The event form of the signed-in user (Story 105.1, D2); the Draft on
   /// the device belongs to that user.

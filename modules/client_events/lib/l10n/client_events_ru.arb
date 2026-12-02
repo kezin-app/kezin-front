@@ -299,6 +299,8 @@
   "eventShareNoLinkTitle": "Ссылки-приглашения пока нет",
   "eventShareNoLinkDescription": "Создайте ссылку, чтобы поделиться этой закрытой встречей.",
   "eventShareCreateLink": "Создать ссылку",
+  "eventActionShowQr": "Показать QR",
+  "eventActionQrWindow": "QR-код действует с 1 часа до начала и до 2 часов после окончания встречи.",
   "eventPageMenu": "Ещё",
   "eventPageReport": "Пожаловаться"
 }

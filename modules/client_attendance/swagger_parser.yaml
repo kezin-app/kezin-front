@@ -1,0 +1,26 @@
+# The attendance slice (Epic 108) is `openapi/attendance.yaml`: the operations
+# `attendances_get_qr_code`, `attendances_get_summary`,
+# `attendances_submit_scan`, `attendances_get_my_attendance`,
+# `attendances_list_roster` and `attendances_submit_check_off`, cut from the
+# architecture contract. To update, replace the slice and run, from this
+# package:
+#   dart run swagger_parser
+#   dart run build_runner build --delete-conflicting-outputs
+swagger_parser:
+  generation:
+    http_client: dio
+    serializer: json_serializable
+    prune_unused_models: true
+    exclude_parameters:
+      - name: Accept-Language
+        in: header
+      - name: X-Client-Platform
+        in: header
+      - name: X-App-Version
+        in: header
+  inputs:
+    attendance:
+      schema_path: openapi/attendance.yaml
+      output_directory: lib/src/common/attendance/data/api
+      generation:
+        root_api_class_name: KezinAttendanceApi
