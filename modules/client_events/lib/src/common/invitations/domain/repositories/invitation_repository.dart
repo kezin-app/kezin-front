@@ -2,6 +2,7 @@ import 'package:client_events/src/common/invitations/domain/entities/invitation_
 import 'package:client_events/src/common/invitations/domain/entities/invitation_quota.dart';
 import 'package:client_events/src/common/invitations/domain/entities/private_link.dart';
 import 'package:client_events/src/common/invitations/domain/entities/private_link_preview.dart';
+import 'package:client_events/src/common/invitations/domain/entities/received_invitation.dart';
 import 'package:client_events/src/common/invitations/domain/entities/share_payload.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
@@ -50,4 +51,18 @@ abstract interface class InvitationRepository {
   );
 
   FutureEither<InvitationQuota> getQuota();
+
+  /// The caller's active invitations to [eventId].
+  FutureEither<List<ReceivedInvitation>> listReceived(String eventId);
+
+  /// Silent: the sender gets no notice (R9).
+  FutureEither<Unit> declineInvitation(String invitationId);
+
+  /// One-tap spam report of category R11 without the ReportForm; returns the
+  /// case number (BRQ-07 S4 step 4, R10, AC12). [idempotencyKey] is one per
+  /// user action.
+  FutureEither<String> reportInvitationSpam(
+    String invitationId, {
+    required String idempotencyKey,
+  });
 }

@@ -35,6 +35,10 @@ enum InvitationFailureReason {
   /// invitations (A5, AC7); `details.retry_at` is the next day.
   dailyLimitReached,
 
+  /// `INVITATION_NOT_FOUND` or `INVITATION_NOT_ACTIVE`: the invitation is
+  /// gone already (declined, reported, accepted or the event started).
+  invitationGone,
+
   /// `PRIVATE_LINK_EXPIRY_INVALID`.
   expiryInvalid,
 

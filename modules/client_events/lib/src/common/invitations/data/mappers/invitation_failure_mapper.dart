@@ -22,6 +22,8 @@ extension InvitationFailureMapper on Failure {
       'INVITATION_COOLDOWN_ACTIVE' => InvitationFailureReason.cooldownActive,
       'INVITATION_DAILY_LIMIT_REACHED' =>
         InvitationFailureReason.dailyLimitReached,
+      'INVITATION_NOT_FOUND' ||
+      'INVITATION_NOT_ACTIVE' => InvitationFailureReason.invitationGone,
       'PRIVATE_LINK_EXPIRY_INVALID' => InvitationFailureReason.expiryInvalid,
       'PRIVATE_LINK_MAX_USES_BELOW_USES' =>
         InvitationFailureReason.maxUsesBelowUses,

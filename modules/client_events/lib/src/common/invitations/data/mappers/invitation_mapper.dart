@@ -4,6 +4,7 @@ import 'package:client_events/src/common/invitations/domain/entities/invitation_
 import 'package:client_events/src/common/invitations/domain/entities/invitation_quota.dart';
 import 'package:client_events/src/common/invitations/domain/entities/private_link.dart';
 import 'package:client_events/src/common/invitations/domain/entities/private_link_preview.dart';
+import 'package:client_events/src/common/invitations/domain/entities/received_invitation.dart';
 import 'package:client_events/src/common/invitations/domain/entities/share_payload.dart';
 
 extension PrivateLinkResponseMapper on api.InvitationPrivateLinkResponse {
@@ -82,4 +83,12 @@ extension InvitationQuotaMapper on api.InvitationQuotaResponse {
 extension InvitationSendMapper on api.InvitationSendResponse {
   InvitationSendResult toEntity() =>
       InvitationSendResult(remainingToday: remainingToday, resetsAt: resetsAt);
+}
+
+extension ReceivedInvitationMapper on api.InvitationReceivedItem {
+  ReceivedInvitation toEntity() => ReceivedInvitation(
+    invitationId: invitationId,
+    eventId: event.eventId,
+    senderName: sender.displayName,
+  );
 }

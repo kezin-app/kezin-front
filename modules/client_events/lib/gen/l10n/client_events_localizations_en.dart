@@ -1321,4 +1321,23 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get inviteErrorLimit => 'The daily limit of invitations is reached.';
+
+  @override
+  String invitationFrom(String name) {
+    return '$name invited you';
+  }
+
+  @override
+  String get invitationDecline => 'Decline';
+
+  @override
+  String get invitationReport => 'Report';
+
+  @override
+  String invitationReported(String number) {
+    return 'Report sent. Case $number';
+  }
+
+  @override
+  String get invitationGone => 'This invitation is no longer active.';
 }

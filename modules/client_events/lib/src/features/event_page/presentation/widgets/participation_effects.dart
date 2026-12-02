@@ -4,6 +4,7 @@ import 'package:client_events/src/common/presentation/extensions/client_events_c
 import 'package:client_events/src/features/event_page/domain/entities/user_gender.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/event_page/event_page_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/participation/participation_bloc.dart';
+import 'package:client_events/src/features/event_page/presentation/blocs/received_invitation/received_invitation_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/extensions/participation_failure_text_x.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
@@ -26,9 +27,15 @@ class ParticipationEffects extends StatelessWidget {
       BlocListener<EventPageBloc, EventPageState>(
         listenWhen: (previous, current) =>
             previous.event == null && current.event?.viewer != null,
-        listener: (context, state) => context.read<ParticipationBloc>().add(
-          const ParticipationEvent.loaded(),
-        ),
+        listener: (context, state) {
+          context.read<ParticipationBloc>().add(
+            const ParticipationEvent.loaded(),
+          );
+          // An invitation to this event, if the viewer has one (Story 106.5).
+          context.read<ReceivedInvitationBloc>().add(
+            const ReceivedInvitationEvent.loaded(),
+          );
+        },
       ),
       BlocListener<ParticipationBloc, ParticipationState>(
         listenWhen: (previous, current) =>
