@@ -940,6 +940,9 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get eventLeaveCancel => 'Остаться';
 
   @override
+  String get eventPageChatEntry => 'Чат';
+
+  @override
   String get privateLinkTitle => 'Ссылка-приглашение';
 
   @override

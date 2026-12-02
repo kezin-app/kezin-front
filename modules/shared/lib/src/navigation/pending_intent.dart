@@ -77,6 +77,9 @@ class PendingAction extends PendingIntent {
   /// Save the event [eventId] (Story 104.8).
   static const saveEventType = 'save';
 
+  /// Open the chat of the event [eventId] (Story 109.1, BRQ-09 AC3).
+  static const openChatType = 'open_chat';
+
   final String type;
   final String? eventId;
 

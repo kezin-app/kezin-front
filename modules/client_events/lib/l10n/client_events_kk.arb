@@ -259,6 +259,7 @@
   "eventLeavePrivateNote": "Мекенжай, қатысушылар тізімі және чат сізге бірден қолжетімсіз болады.",
   "eventLeaveConfirm": "Шығу",
   "eventLeaveCancel": "Қалу",
+  "eventPageChatEntry": "Чат",
   "privateLinkTitle": "Шақыру сілтемесі",
   "privateLinkLoadErrorTitle": "Сілтемені жүктеу мүмкін болмады",
   "privateLinkLoadErrorDescription": "Байланысты тексеріп, қайталап көріңіз.",

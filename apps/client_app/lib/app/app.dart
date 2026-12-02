@@ -27,6 +27,7 @@ import 'package:client_app/src/common/presentation/widgets/maintenance_scope.dar
 import 'package:client_app/src/common/presentation/widgets/mandatory_update_overlay.dart';
 import 'package:client_attendance/client_attendance.dart';
 import 'package:client_auth/client_auth.dart';
+import 'package:client_chats/client_chats.dart';
 import 'package:client_events/client_events.dart';
 import 'package:client_feed/client_feed.dart';
 import 'package:client_preferences/client_preferences.dart';
@@ -88,6 +89,7 @@ class _AppState extends State<App> {
     openRequestWall: _openRequestWall,
     openMyRequests: _openMyRequests,
     openEvent: _openEvent,
+    openChat: _openChat,
     openCreateEvent: _openCreateEvent,
     openReport: _openReport,
     openEventQr: _openEventQr,
@@ -232,6 +234,10 @@ class _AppState extends State<App> {
   /// The page of an event, for guests and users alike (Story 103.2, D5).
   void _openEvent(String eventId) =>
       unawaited(_appRouter.push(EventPageRoute(eventId: eventId)));
+
+  /// The chat of an event, for a signed-in user (Story 109.1).
+  void _openChat(String eventId) =>
+      unawaited(_appRouter.push(ChatRoute(eventId: eventId)));
 
   /// The Organizer's QR code of an event (Story 108.1).
   void _openEventQr(String eventId) =>

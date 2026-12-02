@@ -259,6 +259,7 @@
   "eventLeavePrivateNote": "Адрес, список участников и чат сразу станут недоступны вам.",
   "eventLeaveConfirm": "Выйти",
   "eventLeaveCancel": "Остаться",
+  "eventPageChatEntry": "Чат",
   "privateLinkTitle": "Ссылка-приглашение",
   "privateLinkLoadErrorTitle": "Не удалось загрузить ссылку",
   "privateLinkLoadErrorDescription": "Проверьте соединение и попробуйте снова.",
