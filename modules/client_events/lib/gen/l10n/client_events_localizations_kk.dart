@@ -1088,4 +1088,7 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   @override
   String get eventActionQrWindow =>
       'QR-код бастаудан 1 сағат бұрын басталып, аяқталғаннан кейін 2 сағатқа дейін жарамды.';
+
+  @override
+  String get eventActionScanQr => 'QR-кодты сканерлеу';
 }

@@ -1084,4 +1084,7 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   @override
   String get eventActionQrWindow =>
       'The QR code works from 1 hour before the start until 2 hours after the end.';
+
+  @override
+  String get eventActionScanQr => 'Scan QR code';
 }

@@ -1909,6 +1909,12 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'The QR code works from 1 hour before the start until 2 hours after the end.'**
   String get eventActionQrWindow;
+
+  /// Opens the in-app QR scanner to record attendance (BRQ-06 S1 step 2).
+  ///
+  /// In en, this message translates to:
+  /// **'Scan QR code'**
+  String get eventActionScanQr;
 }
 
 class _ClientEventsLocalizationsDelegate

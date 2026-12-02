@@ -300,5 +300,6 @@
   "eventShareNoLinkDescription": "Осы жабық кездесумен бөлісу үшін сілтеме жасаңыз.",
   "eventShareCreateLink": "Сілтеме жасау",
   "eventActionShowQr": "QR көрсету",
-  "eventActionQrWindow": "QR-код бастаудан 1 сағат бұрын басталып, аяқталғаннан кейін 2 сағатқа дейін жарамды."
+  "eventActionQrWindow": "QR-код бастаудан 1 сағат бұрын басталып, аяқталғаннан кейін 2 сағатқа дейін жарамды.",
+  "eventActionScanQr": "QR-кодты сканерлеу"
 }

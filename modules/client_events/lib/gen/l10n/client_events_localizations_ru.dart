@@ -1096,4 +1096,7 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   @override
   String get eventActionQrWindow =>
       'QR-код действует с 1 часа до начала и до 2 часов после окончания встречи.';
+
+  @override
+  String get eventActionScanQr => 'Сканировать QR-код';
 }
