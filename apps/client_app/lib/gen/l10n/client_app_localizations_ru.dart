@@ -268,4 +268,7 @@ class ClientAppLocalizationsRu extends ClientAppLocalizations {
 
   @override
   String get pendingActionCreateEvent => 'создание встречи';
+
+  @override
+  String get pendingActionOpenChat => 'открытие чата';
 }

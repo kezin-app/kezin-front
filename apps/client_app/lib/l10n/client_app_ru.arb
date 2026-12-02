@@ -138,5 +138,6 @@
   "requestWallTitle": "Зарегистрируйтесь, чтобы открыть запрос",
   "requestWallDescription": "Ваши запросы видны только вам после входа. Регистрация занимает пару минут.",
   "requestActionDownload": "Скачать",
-  "pendingActionCreateEvent": "создание встречи"
+  "pendingActionCreateEvent": "создание встречи",
+  "pendingActionOpenChat": "открытие чата"
 }

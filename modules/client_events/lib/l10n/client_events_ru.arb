@@ -208,5 +208,6 @@
   "pendingJoinLabel": "присоединением к событию",
   "pendingJoinFullTitle": "Мест больше нет. Встать в лист ожидания?",
   "pendingJoinFullConfirm": "В лист ожидания",
-  "pendingJoinFullCancel": "Не сейчас"
+  "pendingJoinFullCancel": "Не сейчас",
+  "eventPageChatEntry": "Чат"
 }

@@ -1018,5 +1018,9 @@
   "pendingJoinFullCancel": "Not now",
   "@pendingJoinFullCancel": {
     "description": "Declines the waitlist join of the resume prompt."
+  },
+  "eventPageChatEntry": "Chat",
+  "@eventPageChatEntry": {
+    "description": "The Chat entry of the event page for the Organizer and joined participants (BRQ-09 S1)."
   }
 }

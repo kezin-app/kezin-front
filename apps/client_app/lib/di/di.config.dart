@@ -13,6 +13,7 @@
 import 'package:client_app/di/catalog_module.dart' as _i583;
 import 'package:client_app/di/guest_choices_module.dart' as _i358;
 import 'package:client_auth/client_auth.dart' as _i798;
+import 'package:client_chats/client_chats.dart' as _i977;
 import 'package:client_events/client_events.dart' as _i160;
 import 'package:client_feed/client_feed.dart' as _i1010;
 import 'package:client_preferences/client_preferences.dart' as _i344;
@@ -31,6 +32,7 @@ extension GetItInjectableX on _i174.GetIt {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     await _i494.CorePackageModule().init(gh);
     await _i798.ClientAuthPackageModule().init(gh);
+    await _i977.ClientChatsPackageModule().init(gh);
     await _i160.ClientEventsPackageModule().init(gh);
     await _i559.ClientProfilePackageModule().init(gh);
     await _i344.ClientPreferencesPackageModule().init(gh);

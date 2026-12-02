@@ -1,0 +1,84 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint
+// coverage:ignore-file
+
+// ignore_for_file: no_leading_underscores_for_library_prefixes
+
+import 'dart:async' as _i687;
+
+import 'package:client_chats/src/features/event_chat/data/datasources/chat_remote_data_source.dart'
+    as _i700;
+import 'package:client_chats/src/features/event_chat/data/repositories/chat_repository_impl.dart'
+    as _i760;
+import 'package:client_chats/src/features/event_chat/data/repositories/local_pending_message_repository.dart'
+    as _i555;
+import 'package:client_chats/src/features/event_chat/domain/repositories/chat_repository.dart'
+    as _i608;
+import 'package:client_chats/src/features/event_chat/domain/repositories/pending_message_repository.dart'
+    as _i259;
+import 'package:client_chats/src/features/event_chat/domain/usecases/discard_pending_message_use_case.dart'
+    as _i852;
+import 'package:client_chats/src/features/event_chat/domain/usecases/load_older_messages_use_case.dart'
+    as _i110;
+import 'package:client_chats/src/features/event_chat/domain/usecases/mark_chat_read_use_case.dart'
+    as _i317;
+import 'package:client_chats/src/features/event_chat/domain/usecases/open_chat_use_case.dart'
+    as _i18;
+import 'package:client_chats/src/features/event_chat/domain/usecases/send_chat_message_use_case.dart'
+    as _i662;
+import 'package:client_chats/src/features/event_chat/presentation/blocs/chat/chat_bloc.dart'
+    as _i884;
+import 'package:core/core.dart' as _i494;
+import 'package:injectable/injectable.dart' as _i526;
+
+class ClientChatsPackageModule extends _i526.MicroPackageModule {
+  // initializes the registration of main-scope dependencies inside of GetIt
+  @override
+  _i687.FutureOr<void> init(_i526.GetItHelper gh) {
+    gh.singleton<_i700.ChatRemoteDataSource>(
+      () => _i700.ChatRemoteDataSourceImpl(
+        gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
+      ),
+    );
+    gh.singleton<_i259.PendingMessageRepository>(
+      () => _i555.LocalPendingMessageRepository(gh<_i494.LocalStorage>()),
+    );
+    gh.singleton<_i608.ChatRepository>(
+      () => _i760.ChatRepositoryImpl(gh<_i700.ChatRemoteDataSource>()),
+    );
+    gh.lazySingleton<_i852.DiscardPendingMessageUseCase>(
+      () => _i852.DiscardPendingMessageUseCase(
+        gh<_i259.PendingMessageRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i18.OpenChatUseCase>(
+      () => _i18.OpenChatUseCase(
+        gh<_i608.ChatRepository>(),
+        gh<_i259.PendingMessageRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i662.SendChatMessageUseCase>(
+      () => _i662.SendChatMessageUseCase(
+        gh<_i608.ChatRepository>(),
+        gh<_i259.PendingMessageRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i110.LoadOlderMessagesUseCase>(
+      () => _i110.LoadOlderMessagesUseCase(gh<_i608.ChatRepository>()),
+    );
+    gh.lazySingleton<_i317.MarkChatReadUseCase>(
+      () => _i317.MarkChatReadUseCase(gh<_i608.ChatRepository>()),
+    );
+    gh.factoryParam<_i884.ChatBloc, String, dynamic>(
+      (
+        eventId,
+        _,
+      ) => _i884.ChatBloc(
+        eventId,
+        gh<_i18.OpenChatUseCase>(),
+        gh<_i110.LoadOlderMessagesUseCase>(),
+        gh<_i662.SendChatMessageUseCase>(),
+      ),
+    );
+  }
+}

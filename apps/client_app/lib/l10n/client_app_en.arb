@@ -195,5 +195,9 @@
   "pendingActionCreateEvent": "creating an event",
   "@pendingActionCreateEvent": {
     "description": "Name of the create-event pending action in the sentence \"Continue with <action>?\" (BRQ-01 A27)."
+  },
+  "pendingActionOpenChat": "opening the chat",
+  "@pendingActionOpenChat": {
+    "description": "Name of the open-chat pending action in the sentence \"Continue with <action>?\" (BRQ-09 AC3)."
   }
 }

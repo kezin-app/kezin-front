@@ -1357,6 +1357,12 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'Not now'**
   String get pendingJoinFullCancel;
+
+  /// The Chat entry of the event page for the Organizer and joined participants (BRQ-09 S1).
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get eventPageChatEntry;
 }
 
 class _ClientEventsLocalizationsDelegate

@@ -138,5 +138,6 @@
   "requestWallTitle": "Сұранысты ашу үшін тіркеліңіз",
   "requestWallDescription": "Сұраныстарыңыз кіргеннен кейін тек өзіңізге көрінеді. Тіркелу бірнеше минутты алады.",
   "requestActionDownload": "Жүктеу",
-  "pendingActionCreateEvent": "кездесу құру"
+  "pendingActionCreateEvent": "кездесу құру",
+  "pendingActionOpenChat": "чатты ашу"
 }

@@ -6,6 +6,7 @@ import 'package:client_events/src/features/event_page/presentation/blocs/event_p
 import 'package:client_events/src/features/event_page/presentation/blocs/participation/participation_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/helpers/event_page_links.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_action_bar.dart';
+import 'package:client_events/src/features/event_page/presentation/widgets/event_chat_entry.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_page_view.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/participation_effects.dart';
 import 'package:design_system/ui_mobile.dart';
@@ -52,12 +53,18 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
         onBack: () => unawaited(context.router.maybePop()),
         onRoute: (point) => unawaited(openRoute(point)),
         onAttributionTap: () => unawaited(openMapAttribution()),
-        actionBuilder: (context, event) => EventActionBar(
-          event: event,
-          onGuestAction: () => _signInFor(context),
-          onAppeal: (decisionId) => context.openClientRoute(
-            AppealRouteContract(appealCaseId: decisionId),
-          ),
+        actionBuilder: (context, event) => Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            EventChatEntry(event: event),
+            EventActionBar(
+              event: event,
+              onGuestAction: () => _signInFor(context),
+              onAppeal: (decisionId) => context.openClientRoute(
+                AppealRouteContract(appealCaseId: decisionId),
+              ),
+            ),
+          ],
         ),
       ),
     ),
