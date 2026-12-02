@@ -1335,4 +1335,92 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
 
   @override
   String get inviteErrorLimit => 'Дневной лимит приглашений исчерпан.';
+
+  @override
+  String get eventRosterTitle => 'Кто идёт';
+
+  @override
+  String eventRosterCounts(int confirmed, int unconfirmed) {
+    return '$confirmed подтвердили · $unconfirmed не подтвердили';
+  }
+
+  @override
+  String get eventRosterEmpty => 'Пока никто не записался';
+
+  @override
+  String get eventRosterConfirmedCaption => 'Подтвердил';
+
+  @override
+  String get eventRosterUnconfirmedCaption => 'Не подтвердил';
+
+  @override
+  String get eventRosterLoadError => 'Список не загрузился';
+
+  @override
+  String get eventRosterRetry => 'Повторить';
+
+  @override
+  String get eventReleaseAction => 'Освободить неподтверждённые места';
+
+  @override
+  String get eventReleaseTitle => 'Освободить неподтверждённые места?';
+
+  @override
+  String get eventReleaseDescription =>
+      'Те, кто не подтвердил участие, выйдут из встречи, а места перейдут людям из списка ожидания по очереди. Они получат уведомление об освобождении места.';
+
+  @override
+  String get eventReleaseConfirm => 'Освободить';
+
+  @override
+  String get eventReleaseCancel => 'Оставить';
+
+  @override
+  String eventReleaseDone(int released) {
+    String _temp0 = intl.Intl.pluralLogic(
+      released,
+      locale: localeName,
+      other: 'Освобождено $released места',
+      many: 'Освобождено $released мест',
+      few: 'Освобождено $released места',
+      one: 'Освобождено 1 место',
+      zero: 'Никто не освобождён',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventReleaseNotYet =>
+      'Освобождение откроется за 2 часа до начала.';
+
+  @override
+  String get eventWaitlistTitle => 'Список ожидания';
+
+  @override
+  String get eventWaitlistEmpty => 'Список ожидания пуст';
+
+  @override
+  String get eventWaitlistPromote => 'Перевести в участники';
+
+  @override
+  String eventWaitlistPromoteTitle(String name) {
+    return 'Перевести $name в участники?';
+  }
+
+  @override
+  String get eventWaitlistPromoteDescription =>
+      'Человек получит место вне очереди и узнает об этом.';
+
+  @override
+  String eventWaitlistPromoted(String name) {
+    return '$name теперь участвует';
+  }
+
+  @override
+  String get eventWaitlistFull =>
+      'Нет свободного места, чтобы перевести человека.';
+
+  @override
+  String get eventWaitlistClosed =>
+      'Встреча началась, перевод больше недоступен.';
 }
