@@ -293,5 +293,10 @@
   "eventMembersTitle": "Қатысушылар",
   "eventMembersOrganizer": "Ұйымдастырушы",
   "eventMembersLoading": "Қатысушылар жүктелуде",
-  "eventMembersShowMore": "Тағы көрсету"
+  "eventMembersShowMore": "Тағы көрсету",
+  "eventShare": "Бөлісу",
+  "eventShareAskOrganizer": "Ұйымдастырушыдан шақыру сұраңыз",
+  "eventShareNoLinkTitle": "Шақыру сілтемесі әлі жоқ",
+  "eventShareNoLinkDescription": "Осы жабық кездесумен бөлісу үшін сілтеме жасаңыз.",
+  "eventShareCreateLink": "Сілтеме жасау"
 }

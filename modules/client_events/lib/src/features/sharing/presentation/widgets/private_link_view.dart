@@ -1,8 +1,8 @@
 import 'dart:async';
 
+import 'package:client_events/src/common/invitations/domain/entities/private_link.dart';
+import 'package:client_events/src/common/invitations/domain/repositories/system_share.dart';
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
-import 'package:client_events/src/features/sharing/domain/entities/private_link.dart';
-import 'package:client_events/src/features/sharing/domain/repositories/system_share.dart';
 import 'package:client_events/src/features/sharing/presentation/blocs/private_link/private_link_bloc.dart';
 import 'package:client_events/src/features/sharing/presentation/widgets/private_link_card.dart';
 import 'package:client_events/src/features/sharing/presentation/widgets/private_link_limits_form.dart';
