@@ -27,6 +27,7 @@ dependencies:
   client_chats: ^0.1.0
   client_events: ^0.1.0
   client_feed: ^0.1.0
+  client_plans: ^0.1.0
   client_profile: ^0.1.0
   client_preferences: ^0.1.0
   client_safety: ^0.1.0

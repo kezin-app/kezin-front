@@ -1,0 +1,24 @@
+# The plans slice (Story 107.1) is `openapi/plans.yaml`: the operations
+# `plans_list_my_events` (My events), `events_list_saved_events`,
+# `events_save_event` and `events_unsave_event` (the Saved tab, Story 107.3).
+# To update, replace the slice file and run, from this package:
+#   dart run swagger_parser
+#   dart run build_runner build --delete-conflicting-outputs
+swagger_parser:
+  generation:
+    http_client: dio
+    serializer: json_serializable
+    prune_unused_models: true
+    exclude_parameters:
+      - name: Accept-Language
+        in: header
+      - name: X-Client-Platform
+        in: header
+      - name: X-App-Version
+        in: header
+  inputs:
+    plans:
+      schema_path: openapi/plans.yaml
+      output_directory: lib/src/common/plans/data/api
+      generation:
+        root_api_class_name: KezinPlansApi

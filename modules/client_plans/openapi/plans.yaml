@@ -1,0 +1,616 @@
+openapi: 3.1.0
+info:
+  title: Kezin API
+  version: 0.1.0
+  description: 'Slice of the Kezin contract (plans module and the saved events of events) for Epic 107:
+    My events, the saved events list, save and unsave. Enums are plain strings so an unknown value never
+    fails the decoding. To update, replace the slice and run dart run swagger_parser.'
+servers:
+- url: https://api.kezin.kz
+tags:
+- name: events
+  description: Operations of the events module.
+- name: plans
+  description: Operations of the plans module.
+paths:
+  /v1/events/{event_id}/saved:
+    put:
+      operationId: events_save_event
+      tags:
+      - events
+      summary: Save an event
+      description: 'Decision Q-SAVE (DECISIONS.md). Idempotent. The event must be visible to the user
+        (as `GET /v1/events/{event_id}`).
+
+
+        Errors: EVENT_NOT_FOUND (404).
+
+
+        Trace: BRQ-03 S1.4, A5; Decision Q-SAVE (DECISIONS.md).'
+      security:
+      - UserBearer: []
+      parameters:
+      - name: event_id
+        in: path
+        required: true
+        description: Event id (also the public link id, `/{lang}/e/{eventId}`).
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: OK.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventSaveResponse'
+    delete:
+      operationId: events_unsave_event
+      tags:
+      - events
+      summary: Remove an event from saved
+      description: 'Decision Q-SAVE (DECISIONS.md). Idempotent; works for cancelled or no longer visible
+        events too.
+
+
+        Trace: BRQ-03 S1.4; Decision Q-SAVE (DECISIONS.md).'
+      security:
+      - UserBearer: []
+      parameters:
+      - name: event_id
+        in: path
+        required: true
+        description: Event id (also the public link id, `/{lang}/e/{eventId}`).
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: OK.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventSaveResponse'
+  /v1/feed/saved:
+    get:
+      operationId: events_list_saved_events
+      tags:
+      - events
+      summary: List saved events
+      description: 'Decision Q-SAVE (DECISIONS.md). The user''s saved events that are still visible to
+        them (Private Events only while a member; never draft, under_review or hidden). Cancelled events
+        stay listed (dimmed card). The app shows this list as the "Saved" tab of My events (D-5).
+
+
+        Sort keys: `start_at` (default), `created_at` (save time).
+
+
+        Errors: INVALID_SORT_KEY (422).
+
+
+        Trace: BRQ-03 S1.4; Decision Q-SAVE (DECISIONS.md).'
+      security:
+      - UserBearer: []
+      parameters:
+      - $ref: '#/components/parameters/PageNumber'
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/SortingMethod'
+      - $ref: '#/components/parameters/SortKey'
+      responses:
+        '200':
+          description: OK.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventViewerCardPageResponse'
+  /v1/plans:
+    get:
+      tags:
+      - plans
+      operationId: plans_list_my_events
+      summary: List My events (upcoming or past)
+      description: 'My events of the caller («Мои встречи»), one section per call.
+
+
+        - upcoming: events the caller joined (going), is waitlisted on (with position) or has a pending
+        request on, and events they organize that the server knows (Under review, Published, and drafts
+        returned by a moderator); device-only Drafts are merged in by the client (BRQ-04 S1.3, A18; memlog
+        Coordinator decision); an event stays upcoming until its end (Decision Q-PLANS-1, DECISIONS.md);
+        a cancelled event stays with "Cancelled" and its reason until start, then moves to past (A3).
+        Each item carries the next action: confirm, show QR, scan QR, check off.
+
+        - past: attended, missed (visible only to the caller), unrecorded, and own events as organized
+        with the check-off status (recorded «Явка отмечена», not recorded «Явка не отмечена», or the action
+        «Отметить, кто был» until end + 24 h). An own event is never listed as attended (R1, R2, AC10).
+
+
+        Every item whose chat the caller can open (Organizer or joined participant; event Published, Completed
+        or Cancelled) carries a chat entry with the unread count from the chats module, or no count for
+        a read-only chat; waitlisted and pending items have no chat entry (S1 step 3, A10, AC13). A Private
+        Event place is present only for members (R5). An empty page drives the empty state (A2). Left
+        events are not listed (A4). Sorted by start time.
+
+
+        Errors: INVALID_SORT_KEY (422).
+
+
+        Trace: BRQ-08 S1 steps 1–4, A2, A3, A4, A9, A10, R1, R2, R5, R7, 4.7, AC1, AC2, AC3, AC10, AC12,
+        AC13; BRQ-12 S6.'
+      security:
+      - UserBearer: []
+      parameters:
+      - $ref: '#/components/parameters/PlanSectionQuery'
+      - $ref: '#/components/parameters/PageNumber'
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/SortingMethod'
+      - $ref: '#/components/parameters/SortKey'
+        description: 'Allowed values: start_at. Default start_at.'
+      responses:
+        '200':
+          description: My events page.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlanItemPageResponse'
+components:
+  parameters:
+    Limit:
+      name: limit
+      in: query
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+    PageNumber:
+      name: page_number
+      in: query
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    PlanSectionQuery:
+      name: section
+      in: query
+      required: true
+      schema:
+        $ref: '#/components/schemas/PlanSection'
+    SortKey:
+      name: sort_key
+      in: query
+      required: false
+      description: Column to sort by; each operation lists its allowed values. Invalid → INVALID_SORT_KEY
+        (422).
+      schema:
+        type: string
+        minLength: 1
+        default: created_at
+    SortingMethod:
+      name: sorting_method
+      in: query
+      required: false
+      schema:
+        type: string
+        enum:
+        - asc
+        - desc
+        default: desc
+  schemas:
+    CatalogItem:
+      type: object
+      required:
+      - id
+      - name
+      description: Localized reference-data item (category, interest, city, district).
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          description: Localized for Accept-Language.
+    EventCardViewer:
+      type: object
+      description: Card status of the signed-in viewer (joined / requested / waitlisted). Trace BRQ-03
+        S1.4; BRQ-05 S2, S3; Decision Q-SAVE (DECISIONS.md).
+      required:
+      - is_saved
+      - participation_status
+      - waitlist_position
+      properties:
+        is_saved:
+          type: boolean
+        participation_status:
+          oneOf:
+          - $ref: '#/components/schemas/ParticipationStatus'
+          - type: 'null'
+        waitlist_position:
+          type:
+          - integer
+          - 'null'
+          minimum: 1
+    EventOrganizer:
+      type: object
+      description: Organizer block on cards and event pages. Guests get it too but the client never links
+        it to a profile (BRQ-03 AC10, BRQ-12 S1). Wording never «verified». Trace BRQ-03 S1.4, R9; BRQ-12
+        S1, 4.7; BRQ-02 R3, R15.
+      required:
+      - person
+      - is_commercial
+      - events_created
+      - events_attended
+      - attendance_rate_percent
+      - cancellations_90d
+      - force_majeure_cancellations_90d
+      properties:
+        person:
+          $ref: '#/components/schemas/PersonRef'
+        is_commercial:
+          type: boolean
+          description: Commercial badge (users port). Trace BRQ-02 S7, AC11.
+        events_created:
+          type: integer
+          minimum: 0
+        events_attended:
+          type: integer
+          minimum: 0
+          description: «Посещено» from Attendance Records (attendances port). Trace BRQ-02 R15.
+        attendance_rate_percent:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+          maximum: 100
+          description: Null until 3 recorded events (shown as «—»). Trace BRQ-02 R3.
+        cancellations_90d:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+          description: Counted cancellations in the last 90 days; null when the person has no recorded
+            held event. Trace BRQ-02 S1.2, BRQ-04 S3.3.
+        force_majeure_cancellations_90d:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+          description: Shown separately (BRQ-04 S3.3).
+    EventRef:
+      type: object
+      required:
+      - event_id
+      - title
+      - type
+      - state
+      - start_at
+      - end_at
+      description: Minimal reference to an event, embedded by other modules. Trace BRQ-04 §4.7.
+      properties:
+        event_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+          minLength: 5
+          maxLength: 80
+        type:
+          $ref: '#/components/schemas/EventType'
+        state:
+          $ref: '#/components/schemas/EventState'
+        start_at:
+          type: string
+          format: date-time
+        end_at:
+          type: string
+          format: date-time
+    EventSaveResponse:
+      type: object
+      description: Trace BRQ-03 S1.4; Decision Q-SAVE (DECISIONS.md).
+      required:
+      - event_id
+      - is_saved
+      properties:
+        event_id:
+          type: string
+          format: uuid
+        is_saved:
+          type: boolean
+    EventState:
+      type: string
+      description: Trace BRQ-04 §4.6.
+    EventTimeGroup:
+      type: string
+      description: Feed time group computed in Asia/Almaty. Trace BRQ-03 S1.2.
+    EventType:
+      type: string
+      description: Trace BRQ-04 §4.6.
+    EventViewerCard:
+      type: object
+      description: 'Feed / search / saved card for a signed-in user: the guest card plus the viewer''s
+        own state. Trace BRQ-03 S1.4; Decision Q-SAVE (DECISIONS.md).'
+      required:
+      - event_id
+      - type
+      - state
+      - title
+      - start_at
+      - end_at
+      - time_group
+      - cover
+      - category
+      - city
+      - district
+      - location_label
+      - capacity
+      - joined_count
+      - seats_left
+      - is_full
+      - restriction_label
+      - organizer
+      - viewer
+      properties:
+        event_id:
+          type: string
+          format: uuid
+        type:
+          $ref: '#/components/schemas/EventType'
+        state:
+          $ref: '#/components/schemas/EventState'
+        title:
+          type: string
+          minLength: 5
+          maxLength: 80
+        start_at:
+          type: string
+          format: date-time
+        end_at:
+          type: string
+          format: date-time
+        time_group:
+          $ref: '#/components/schemas/EventTimeGroup'
+        cover:
+          oneOf:
+          - $ref: '#/components/schemas/MediaImage'
+          - type: 'null'
+        category:
+          $ref: '#/components/schemas/CatalogItem'
+        city:
+          $ref: '#/components/schemas/CatalogItem'
+        district:
+          oneOf:
+          - $ref: '#/components/schemas/CatalogItem'
+          - type: 'null'
+        location_label:
+          type: string
+          minLength: 1
+          maxLength: 120
+          description: Place name or the start of the address.
+        capacity:
+          type: integer
+          minimum: 2
+          description: Total people including the Organizer (BRQ-04 R4); participant seats = capacity
+            − 1 (CONVENTIONS "Capacity semantics"; Decision Q-PARTICIPATIONS-1 (DECISIONS.md)).
+        joined_count:
+          type: integer
+          minimum: 0
+          description: Participants with status going, the Organizer excluded; the card line shows joined_count
+            + 1 of capacity (CONVENTIONS "Capacity semantics"; Decision Q-PARTICIPATIONS-1 (DECISIONS.md)).
+        seats_left:
+          type: integer
+          minimum: 0
+          description: capacity − 1 − joined_count, never below 0 (CONVENTIONS "Capacity semantics"; Decision
+            Q-PARTICIPATIONS-1 (DECISIONS.md)).
+        is_full:
+          type: boolean
+          description: seats_left = 0. The waitlist action («Лист ожидания») is offered only when join_policy
+            is open; a full Approval event shows full without a waitlist action (BRQ-03 A1, BRQ-05 S3;
+            Decision Q-PARTICIPATIONS-9 (DECISIONS.md)).
+        restriction_label:
+          type:
+          - string
+          - 'null'
+          minLength: 1
+          maxLength: 60
+          description: Localized, e.g. «Только для женщин», «18–35».
+        organizer:
+          $ref: '#/components/schemas/EventOrganizer'
+        viewer:
+          $ref: '#/components/schemas/EventCardViewer'
+    EventViewerCardPageResponse:
+      type: object
+      description: Signed-in page of cards.
+      required:
+      - items
+      - pagination
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/EventViewerCard'
+        pagination:
+          $ref: '#/components/schemas/PaginationMeta'
+    MediaImage:
+      type: object
+      required:
+      - media_id
+      - url
+      - alt_text
+      - width
+      - height
+      description: An uploaded image ready to display. Trace BRQ-02 R12, BRQ-04 R7.
+      properties:
+        media_id:
+          type: string
+          format: uuid
+        url:
+          type: string
+          format: uri
+        alt_text:
+          type:
+          - string
+          - 'null'
+          maxLength: 120
+        width:
+          type: integer
+        height:
+          type: integer
+    PaginationMeta:
+      type: object
+      required:
+      - page
+      - limit
+      - total_items
+      - total_pages
+      - has_next
+      - has_previous
+      properties:
+        page:
+          type: integer
+        limit:
+          type: integer
+        total_items:
+          type: integer
+        total_pages:
+          type: integer
+        has_next:
+          type: boolean
+        has_previous:
+          type: boolean
+    ParticipationStatus:
+      type: string
+      description: Trace BRQ-05 §4.6.
+    PersonRef:
+      type: object
+      required:
+      - user_id
+      - display_name
+      - avatar
+      - is_deleted
+      description: Minimal public identity of a person, embedded by any module. A deleted account shows
+        the localized "Deleted user" name and no avatar. Trace BRQ-02 R1, S5.
+      properties:
+        user_id:
+          type: string
+          format: uuid
+        display_name:
+          type: string
+          minLength: 1
+          maxLength: 40
+        avatar:
+          oneOf:
+          - $ref: '#/components/schemas/MediaImage'
+          - type: 'null'
+        is_deleted:
+          type: boolean
+    PlanChatEntry:
+      type: object
+      description: The event chat entry. Trace BRQ-08 S1 step 3, R7.
+      required:
+      - chat_id
+      - unread_count
+      - read_only
+      properties:
+        chat_id:
+          type: string
+          format: uuid
+        unread_count:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+          description: Null for a read-only chat (BRQ-09 R3).
+        read_only:
+          type: boolean
+    PlanItem:
+      type: object
+      description: One My events item, a reduced card (status, next action, chat entry) rather than the
+        full feed EventCard; the design system decides how EventCard renders it (Decision D-18, DECISIONS.md).
+        Times and state are read live through EventReader, so a frozen event shows its current state.
+        Trace BRQ-08 S1, 4.7.
+      required:
+      - event
+      - cover
+      - place_name
+      - role
+      - participation_status
+      - waitlist_position
+      - organizer_check_off
+      - next_action
+      - cancellation_reason
+      - chat
+      properties:
+        event:
+          $ref: '#/components/schemas/EventRef'
+        cover:
+          oneOf:
+          - $ref: '#/components/schemas/MediaImage'
+          - type: 'null'
+        place_name:
+          type:
+          - string
+          - 'null'
+          maxLength: 300
+          description: 'Place text allowed for the caller: Public Event address or place name; Private
+            Event only for members (BRQ-08 R5); null otherwise.'
+        role:
+          $ref: '#/components/schemas/PlanRole'
+        participation_status:
+          oneOf:
+          - $ref: '#/components/schemas/PlanParticipationStatus'
+          - type: 'null'
+          description: Null for organizer items.
+        waitlist_position:
+          type:
+          - integer
+          - 'null'
+          minimum: 1
+          description: Set when waitlisted.
+        organizer_check_off:
+          oneOf:
+          - $ref: '#/components/schemas/PlanOrganizerCheckOff'
+          - type: 'null'
+          description: Set only for organizer items in past.
+        next_action:
+          $ref: '#/components/schemas/PlanNextAction'
+        cancellation_reason:
+          type:
+          - string
+          - 'null'
+          description: Localized cancellation reason category when the event is cancelled (A3).
+        chat:
+          oneOf:
+          - $ref: '#/components/schemas/PlanChatEntry'
+          - type: 'null'
+    PlanItemPageResponse:
+      type: object
+      description: My events page.
+      required:
+      - items
+      - pagination
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/PlanItem'
+        pagination:
+          $ref: '#/components/schemas/PaginationMeta'
+    PlanNextAction:
+      type: string
+      description: The next action shown on the item. Trace BRQ-08 S1 step 1.
+    PlanOrganizerCheckOff:
+      type: string
+      description: 'Organizer item status in past: «Отметить, кто был» until end + 24 h, then «Явка отмечена»
+        / «Явка не отмечена»; decided by participant records only. Trace BRQ-08 R2, BRQ-06 R6.'
+    PlanParticipationStatus:
+      type: string
+      description: Participant item status. attended = own Attendance Record; missed = going participant
+        without a record on a recorded event, visible only to the caller; unrecorded = past event not
+        (yet) recorded (Decision Q-PLANS-2, DECISIONS.md). Trace BRQ-08 S1, R1.
+    PlanRole:
+      type: string
+      description: The caller's role on the event. Trace BRQ-08 S1.
+    PlanSection:
+      type: string
+      description: Trace BRQ-08 S1 steps 1–2.
