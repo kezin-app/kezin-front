@@ -1,3 +1,5 @@
+import 'package:client_events/src/common/invitations/domain/entities/invitation_candidate.dart';
+import 'package:client_events/src/common/invitations/domain/entities/invitation_quota.dart';
 import 'package:client_events/src/common/invitations/domain/entities/private_link.dart';
 import 'package:client_events/src/common/invitations/domain/entities/private_link_preview.dart';
 import 'package:client_events/src/common/invitations/domain/entities/share_payload.dart';
@@ -34,4 +36,18 @@ abstract interface class InvitationRepository {
   /// Opens the link as a signed-in user: grants the right to join. A use is
   /// counted only when the person then joins (D-3).
   FutureEither<PrivateLinkRedemption> redeemPrivateLink(String token);
+
+  /// People whose display name matches [query] (display name only).
+  FutureEither<List<InvitationCandidate>> searchCandidates(
+    String eventId,
+    String query,
+  );
+
+  /// Sends the invitations; the answer is the quota that remains.
+  FutureEither<InvitationSendResult> sendInvitations(
+    String eventId,
+    List<String> recipientUserIds,
+  );
+
+  FutureEither<InvitationQuota> getQuota();
 }

@@ -5,6 +5,7 @@ import 'package:client_chats/src/common/presentation/extensions/client_chats_con
 import 'package:client_chats/src/features/event_chat/domain/failures/chat_failure.dart';
 import 'package:client_chats/src/features/event_chat/presentation/blocs/chat/chat_bloc.dart';
 import 'package:client_chats/src/features/event_chat/presentation/widgets/chat_composer_bar.dart';
+import 'package:client_chats/src/features/event_chat/presentation/widgets/chat_lifecycle_observer.dart';
 import 'package:client_chats/src/features/event_chat/presentation/widgets/chat_message_list.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
@@ -27,6 +28,22 @@ class ChatScreen extends StatelessWidget implements AutoRouteWrapper {
         context.di<ChatBloc>(param1: eventId)..add(const ChatStarted()),
     child: this,
   );
+
+  @override
+  Widget build(BuildContext context) => ChatLifecycleObserver(
+    child: BlocListener<ChatBloc, ChatBlocState>(
+      listenWhen: (previous, current) =>
+          previous.status != ChatLoadStatus.ready &&
+          current.status == ChatLoadStatus.ready,
+      listener: (context, state) =>
+          context.read<ChatBloc>().add(const ChatLiveStarted()),
+      child: const _ChatBody(),
+    ),
+  );
+}
+
+class _ChatBody extends StatelessWidget {
+  const _ChatBody();
 
   @override
   Widget build(BuildContext context) => BlocConsumer<ChatBloc, ChatBlocState>(

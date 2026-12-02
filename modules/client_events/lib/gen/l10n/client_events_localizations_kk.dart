@@ -1210,4 +1210,76 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get eventActionScanQr => 'QR-кодты сканерлеу';
+
+  @override
+  String get eventInvite => 'Шақыру';
+
+  @override
+  String get inviteTitle => 'Адамдарды шақыру';
+
+  @override
+  String get inviteSearchLabel => 'Аты';
+
+  @override
+  String get inviteSearchPlaceholder => 'Көрсетілетін аты бойынша іздеу';
+
+  @override
+  String get inviteSearchHelper => 'Тек көрсетілетін ат бойынша ізделеді.';
+
+  @override
+  String get inviteNobodyFound => 'Ешкім табылмады';
+
+  @override
+  String get inviteAlreadyGoing => 'Қатысып жүр';
+
+  @override
+  String get inviteAlreadyInvited => 'Шақырылды';
+
+  @override
+  String get inviteSend => 'Шақыруларды жіберу';
+
+  @override
+  String inviteSendCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count шақыру жіберу',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inviteSent => 'Шақырулар жіберілді';
+
+  @override
+  String inviteRemaining(int count, int limit) {
+    return 'Бүгін тағы $count жіберуге болады (күніне $limit дейін).';
+  }
+
+  @override
+  String inviteNoneLeft(int limit) {
+    return 'Бүгінгі $limit шақыруды түгел жібердіңіз. Ертең қайталап көріңіз.';
+  }
+
+  @override
+  String inviteLimitReached(int limit) {
+    return 'Күніне $limit шақыруға дейін.';
+  }
+
+  @override
+  String get inviteRestricted => 'Шақыру уақытша тоқтатылды';
+
+  @override
+  String inviteRestrictedUntil(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString дейін';
+  }
+
+  @override
+  String get inviteErrorCooldown => 'Шақыру әзірге тоқтатылған.';
+
+  @override
+  String get inviteErrorLimit => 'Күндік шақыру лимиті таусылды.';
 }

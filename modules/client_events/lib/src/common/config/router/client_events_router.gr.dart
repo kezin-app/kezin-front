@@ -353,6 +353,55 @@ class EventPlacePickerRouteArgs {
 }
 
 /// generated route for
+/// [InviteUsersScreen]
+class InviteUsersRoute extends PageRouteInfo<InviteUsersRouteArgs> {
+  InviteUsersRoute({
+    required String eventId,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         InviteUsersRoute.name,
+         args: InviteUsersRouteArgs(eventId: eventId, key: key),
+         initialChildren: children,
+       );
+
+  static const String name = 'InviteUsersRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<InviteUsersRouteArgs>();
+      return WrappedRoute(
+        child: InviteUsersScreen(eventId: args.eventId, key: args.key),
+      );
+    },
+  );
+}
+
+class InviteUsersRouteArgs {
+  const InviteUsersRouteArgs({required this.eventId, this.key});
+
+  final String eventId;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'InviteUsersRouteArgs{eventId: $eventId, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! InviteUsersRouteArgs) return false;
+    return eventId == other.eventId && key == other.key;
+  }
+
+  @override
+  int get hashCode => eventId.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [PrivateInviteScreen]
 class PrivateInviteRoute extends PageRouteInfo<PrivateInviteRouteArgs> {
   PrivateInviteRoute({

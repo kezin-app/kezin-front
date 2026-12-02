@@ -2119,6 +2119,114 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'Scan QR code'**
   String get eventActionScanQr;
+
+  /// Invite action in the app bar of the event page (BRQ-07 S4).
+  ///
+  /// In en, this message translates to:
+  /// **'Invite'**
+  String get eventInvite;
+
+  /// Title of the invite screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite people'**
+  String get inviteTitle;
+
+  /// Search field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get inviteSearchLabel;
+
+  /// Search placeholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by display name'**
+  String get inviteSearchPlaceholder;
+
+  /// Helper: no other identifier finds anyone (BRQ-07 R8).
+  ///
+  /// In en, this message translates to:
+  /// **'Only the display name is searched.'**
+  String get inviteSearchHelper;
+
+  /// Empty search result.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody found'**
+  String get inviteNobodyFound;
+
+  /// A candidate who is a member.
+  ///
+  /// In en, this message translates to:
+  /// **'Already going'**
+  String get inviteAlreadyGoing;
+
+  /// A candidate already invited by the caller.
+  ///
+  /// In en, this message translates to:
+  /// **'Invited'**
+  String get inviteAlreadyInvited;
+
+  /// Send button without a selection.
+  ///
+  /// In en, this message translates to:
+  /// **'Send invitations'**
+  String get inviteSend;
+
+  /// Send button with a selection.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Send 1 invitation} other{Send {count} invitations}}'**
+  String inviteSendCount(int count);
+
+  /// Snackbar after sending.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitations sent'**
+  String get inviteSent;
+
+  /// Remaining daily invitations.
+  ///
+  /// In en, this message translates to:
+  /// **'You can send {count} more today (up to {limit} a day).'**
+  String inviteRemaining(int count, int limit);
+
+  /// No invitations left.
+  ///
+  /// In en, this message translates to:
+  /// **'You have sent all {limit} invitations for today. Try again tomorrow.'**
+  String inviteNoneLeft(int limit);
+
+  /// Shown when the selection would pass the daily limit (BRQ-07 A5).
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {limit} invitations a day.'**
+  String inviteLimitReached(int limit);
+
+  /// Title of the inviting restriction (BRQ-07 A6).
+  ///
+  /// In en, this message translates to:
+  /// **'Inviting is paused'**
+  String get inviteRestricted;
+
+  /// End date of the restriction.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {date}'**
+  String inviteRestrictedUntil(DateTime date);
+
+  /// Refusal INVITATION_COOLDOWN_ACTIVE.
+  ///
+  /// In en, this message translates to:
+  /// **'Inviting is paused for now.'**
+  String get inviteErrorCooldown;
+
+  /// Refusal INVITATION_DAILY_LIMIT_REACHED.
+  ///
+  /// In en, this message translates to:
+  /// **'The daily limit of invitations is reached.'**
+  String get inviteErrorLimit;
 }
 
 class _ClientEventsLocalizationsDelegate

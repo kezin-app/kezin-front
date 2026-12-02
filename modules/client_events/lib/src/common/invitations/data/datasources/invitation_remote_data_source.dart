@@ -24,6 +24,18 @@ abstract interface class InvitationRemoteDataSource {
   Future<InvitationPrivateLinkPreviewResponse> previewPrivateLink(String token);
 
   Future<InvitationPrivateLinkRedeemResponse> redeemPrivateLink(String token);
+
+  Future<InvitationCandidatePageResponse> searchCandidates(
+    String eventId,
+    String query,
+  );
+
+  Future<InvitationSendResponse> sendInvitations(
+    String eventId,
+    List<String> recipientUserIds,
+  );
+
+  Future<InvitationQuotaResponse> getQuota();
 }
 
 @Singleton(as: InvitationRemoteDataSource)
@@ -80,4 +92,29 @@ class InvitationRemoteDataSourceImpl implements InvitationRemoteDataSource {
       _api.invitations.invitationsRedeemPrivateLink(
         body: InvitationPrivateLinkRedeemRequest(token: token),
       );
+
+  @override
+  Future<InvitationCandidatePageResponse> searchCandidates(
+    String eventId,
+    String query,
+  ) => _api.invitations.invitationsSearchCandidates(
+    eventId: eventId,
+    query2: query,
+    limit: 30,
+  );
+
+  @override
+  Future<InvitationSendResponse> sendInvitations(
+    String eventId,
+    List<String> recipientUserIds,
+  ) => _api.invitations.invitationsSendInvitations(
+    body: InvitationSendRequest(
+      eventId: eventId,
+      recipientUserIds: recipientUserIds,
+    ),
+  );
+
+  @override
+  Future<InvitationQuotaResponse> getQuota() =>
+      _api.invitations.invitationsGetQuota();
 }
