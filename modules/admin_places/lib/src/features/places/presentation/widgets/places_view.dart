@@ -102,9 +102,7 @@ class PlacesView extends StatelessWidget {
       padding: const EdgeInsets.all(KezinSpacing.spacing24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing16,
         children: [
-          KezinBanner(title: l10n.placesArchiveNotice),
           Expanded(
             child: Semantics(
               container: true,
@@ -136,13 +134,6 @@ class PlacesView extends StatelessWidget {
                   description: l10n.placesDescription,
                   recordCount: failure == null ? state.totalItems : null,
                   actions: [
-                    if (state.canManage)
-                      KezinButton(
-                        label: l10n.placesAdd,
-                        size: KezinButtonSize.small,
-                        expand: false,
-                        onPressed: () => _open(context, null),
-                      ),
                     KezinButton(
                       label: l10n.placesRefresh,
                       type: KezinButtonType.text,
@@ -150,7 +141,13 @@ class PlacesView extends StatelessWidget {
                           ? null
                           : () => bloc.add(const PlacesRefreshedEvent()),
                     ),
+                    if (state.canManage)
+                      KezinButton(
+                        label: l10n.placesAdd,
+                        onPressed: () => _open(context, null),
+                      ),
                   ],
+                  notice: KezinBanner(title: l10n.placesArchiveNotice),
                   filters: [
                     KezinSegmentedControl(
                       segments: [

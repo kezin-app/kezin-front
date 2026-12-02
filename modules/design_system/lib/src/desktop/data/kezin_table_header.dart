@@ -34,6 +34,7 @@ class KezinTableHeader extends StatelessWidget {
     this.recordCount,
     this.recordCountLabel,
     this.actions = const [],
+    this.notice,
     this.search,
     this.searchLabel,
     this.filters = const [],
@@ -59,6 +60,10 @@ class KezinTableHeader extends StatelessWidget {
 
   /// Figma Reset, Export and Primary action buttons.
   final List<Widget> actions;
+
+  /// A banner or note under the title row and above the filters, for
+  /// example a `KezinBanner`; none when null.
+  final Widget? notice;
 
   /// Figma `Search` field, for example a `KezinTextField` or
   /// `KezinSearchBar`.
@@ -118,6 +123,7 @@ class KezinTableHeader extends StatelessWidget {
                   actions: actions,
                   compact: compact,
                 ),
+              ?notice,
               if (hasFilters)
                 _FiltersRow(
                   search: search == null
@@ -207,7 +213,12 @@ class _TitleRow extends StatelessWidget {
               alignment: WrapAlignment.end,
               spacing: KezinSpacing.spacing8,
               runSpacing: KezinSpacing.spacing8,
-              children: actions,
+              children: [
+                // A Row gives its children an unbounded width, so a button
+                // that fills its parent hugs its label here.
+                for (final action in actions)
+                  Row(mainAxisSize: MainAxisSize.min, children: [action]),
+              ],
             ),
           ),
       ],

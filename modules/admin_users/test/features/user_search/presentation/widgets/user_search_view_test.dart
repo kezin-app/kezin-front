@@ -5,7 +5,9 @@ import 'package:admin_users/src/features/user_search/domain/entities/user_search
 import 'package:admin_users/src/features/user_search/domain/entities/user_search_query.dart';
 import 'package:admin_users/src/features/user_search/domain/entities/user_status_filter.dart';
 import 'package:admin_users/src/features/user_search/domain/usecases/search_users_use_case.dart';
+import 'package:admin_users/src/features/user_search/domain/usecases/get_users_section_access_use_case.dart';
 import 'package:admin_users/src/features/user_search/presentation/blocs/user_search/user_search_bloc.dart';
+import 'package:admin_users/src/features/user_search/presentation/blocs/users_section_access/users_section_access_bloc.dart';
 import 'package:admin_users/src/features/user_search/presentation/widgets/user_search_view.dart';
 import 'package:admin_users/src/features/user_search/presentation/widgets/users_list_view.dart';
 import 'package:core/core.dart';
@@ -23,6 +25,8 @@ import '../../../../helpers/pump_users.dart';
 import '../../../../helpers/user_fixtures.dart';
 
 class _MockUseCase extends Mock implements SearchUsersUseCase {}
+
+class _MockAccessUseCase extends Mock implements GetUsersSectionAccessUseCase {}
 
 void main() {
   late _MockUseCase useCase;
@@ -47,7 +51,15 @@ void main() {
     addTearDown(bloc.close);
     await pumpUsers(
       tester,
-      BlocProvider.value(value: bloc, child: const UserSearchView()),
+      MultiBlocProvider(
+        providers: [
+          BlocProvider.value(value: bloc),
+          BlocProvider(
+            create: (_) => UsersSectionAccessBloc(_MockAccessUseCase()),
+          ),
+        ],
+        child: const UserSearchView(),
+      ),
       wrap: (app) => RepositoryProvider.value(value: registry, child: app),
     );
     return bloc;
