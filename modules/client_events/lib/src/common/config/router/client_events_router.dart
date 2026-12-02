@@ -1,11 +1,12 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:client_events/src/common/config/constants/client_events_navigation_paths.dart';
+import 'package:client_events/src/features/event_editor/presentation/screens/event_cancel_screen.dart';
 import 'package:client_events/src/features/event_editor/presentation/screens/event_editor_screen.dart';
 import 'package:client_events/src/features/event_editor/presentation/screens/event_place_detail_screen.dart';
 import 'package:client_events/src/features/event_editor/presentation/screens/event_place_picker_screen.dart';
 import 'package:client_events/src/features/event_page/presentation/screens/event_page_screen.dart';
 import 'package:client_events/src/features/sharing/presentation/screens/private_link_screen.dart';
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 
 part 'client_events_router.gr.dart';
 
@@ -34,6 +35,15 @@ final List<AutoRoute> clientEventsOrganizerRoutes = [
   AutoRoute(
     page: EventEditorRoute.page,
     path: ClientEventsNavigationPaths.eventEditor,
+  ),
+  CustomRoute<bool>(
+    page: EventCancelRoute.page,
+    path: ClientEventsNavigationPaths.eventCancel,
+    customRouteBuilder: <T>(context, child, page) => DialogRoute<T>(
+      context: context,
+      settings: page,
+      builder: (_) => child,
+    ),
   ),
   AutoRoute(
     page: EventPlacePickerRoute.page,

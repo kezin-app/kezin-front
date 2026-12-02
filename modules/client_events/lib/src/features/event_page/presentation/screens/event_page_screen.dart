@@ -17,6 +17,7 @@ import 'package:client_events/src/features/event_page/presentation/widgets/event
 import 'package:client_events/src/features/event_page/presentation/widgets/event_save_button.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_share_button.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/participation_effects.dart';
+import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_mobile.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -116,6 +117,7 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
               EventAuthorActionsBar(
                 event: event,
                 onEdit: () => unawaited(_edit(context)),
+                onCancel: () => unawaited(_cancel(context)),
               ),
             ],
           );
@@ -139,6 +141,24 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
       EventEditorRoute(ownerId: '', eventId: eventId),
     );
     if (saved ?? false) bloc.add(const EventPageEvent.retried());
+  }
+
+  /// Asks for a reason and cancels; the page reloads and shows the cancelled
+  /// state (BRQ-04 S3, A10).
+  Future<void> _cancel(BuildContext context) async {
+    final bloc = context.read<EventPageBloc>();
+    final counted = await context.router.push<bool>(
+      EventCancelRoute(eventId: eventId),
+    );
+    if (counted == null || !context.mounted) return;
+    KezinSnackbar.show(
+      context,
+      message: counted
+          ? context.l10n.eventCancelDone
+          : context.l10n.eventCancelNotCounted,
+      tone: KezinSnackbarTone.success,
+    );
+    bloc.add(const EventPageEvent.retried());
   }
 
   /// A guest taps Join or Save: the sign-in flow opens with the pending

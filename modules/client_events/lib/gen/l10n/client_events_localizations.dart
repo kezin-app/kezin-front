@@ -1844,6 +1844,90 @@ abstract class ClientEventsLocalizations {
   /// **'Something went wrong. Try again.'**
   String get privateLinkErrorGeneric;
 
+  /// Last, destructive row of the author's menu (BRQ-04 S8, R15).
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the event'**
+  String get eventCancelAction;
+
+  /// Title of the cancellation dialog (BRQ-04 S3.1).
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the event?'**
+  String get eventCancelTitle;
+
+  /// Description of the cancellation dialog (BRQ-04 A6, A10).
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a reason. People who joined or wait are notified. If nobody joined, or nobody besides you confirmed, it is not counted in your reputation.'**
+  String get eventCancelDescription;
+
+  /// Cancel reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather or force majeure'**
+  String get eventCancelReasonWeather;
+
+  /// Cancel reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough participants'**
+  String get eventCancelReasonNotEnough;
+
+  /// Cancel reason.
+  ///
+  /// In en, this message translates to:
+  /// **'I cannot attend'**
+  String get eventCancelReasonCannotAttend;
+
+  /// Cancel reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Venue unavailable'**
+  String get eventCancelReasonVenue;
+
+  /// Cancel reason that needs text.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get eventCancelReasonOther;
+
+  /// Label of the text of the reason Other.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us more'**
+  String get eventCancelTextLabel;
+
+  /// Submit of the cancellation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the event'**
+  String get eventCancelSubmit;
+
+  /// Closes the cancellation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the event'**
+  String get eventCancelKeep;
+
+  /// Snackbar after a cancellation.
+  ///
+  /// In en, this message translates to:
+  /// **'Event cancelled'**
+  String get eventCancelDone;
+
+  /// Snackbar when the cancellation is not counted (BRQ-04 AC8).
+  ///
+  /// In en, this message translates to:
+  /// **'Event cancelled. It is not counted in your reputation.'**
+  String get eventCancelNotCounted;
+
+  /// Refusal when the event is already cancelled or over.
+  ///
+  /// In en, this message translates to:
+  /// **'This event can no longer be cancelled.'**
+  String get eventCancelNotCancellable;
+
   /// Section title of the members list for the Organizer and participants (BRQ-05 S6).
   ///
   /// In en, this message translates to:
