@@ -53,7 +53,7 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
   Widget wrappedRoute(BuildContext context) => MultiBlocProvider(
     providers: [
       BlocProvider(
-        create: (context) =>
+        create: (_) =>
             context.di<EventEditorBloc>(param1: ownerId, param2: eventId)..add(
               EventEditorEvent.started(
                 languageCode: Localizations.localeOf(context).languageCode,
