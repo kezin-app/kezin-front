@@ -79,7 +79,9 @@ void main() {
 
     expect(
       find.text(
-        'Your 2 upcoming events will be cancelled and their participants (9) notified.',
+        '''
+Your 2 upcoming events will be 
+cancelled and their participants (9) notified.''',
       ),
       findsOneWidget,
     );
@@ -143,7 +145,7 @@ void main() {
     await pump(tester, loaded);
 
     final failed = loaded.copyWith(
-      requestStatus: StateStatus.error(NoConnectionFailure(source: 't')),
+      requestStatus: const StateStatus.error(NoConnectionFailure(source: 't')),
     );
     when(() => bloc.state).thenReturn(failed);
     states.add(failed);
@@ -157,7 +159,7 @@ void main() {
   testWidgets('offline preview offers Retry', (tester) async {
     await pump(
       tester,
-      DeleteAccountState(
+      const DeleteAccountState(
         previewStatus: StateStatus.error(NoConnectionFailure(source: 't')),
       ),
     );

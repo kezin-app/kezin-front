@@ -38,7 +38,7 @@ void main() {
       expect(bloc.state.activeCount, 2);
 
       when(() => summary(any())).thenAnswer(
-        (_) async => Left(NoConnectionFailure(source: 't')),
+        (_) async => const Left(NoConnectionFailure(source: 't')),
       );
       bloc.add(const RequestsSummaryEvent.started());
       await settle();
@@ -89,7 +89,7 @@ void main() {
       bloc.add(const MyRequestsEvent.started());
       await settle();
       when(() => list(RequestGroupFilter.active)).thenAnswer(
-        (_) async => Left(NoConnectionFailure(source: 't')),
+        (_) async => const Left(NoConnectionFailure(source: 't')),
       );
 
       bloc.add(const MyRequestsEvent.started());
@@ -101,7 +101,7 @@ void main() {
 
     test('a first load that fails has no list', () async {
       when(() => list(RequestGroupFilter.active)).thenAnswer(
-        (_) async => Left(NoConnectionFailure(source: 't')),
+        (_) async => const Left(NoConnectionFailure(source: 't')),
       );
 
       bloc.add(const MyRequestsEvent.started());
@@ -116,7 +116,7 @@ void main() {
     test('loads the request by its id; failures can be retried', () async {
       final get = _MockDetail();
       when(() => get(any())).thenAnswer(
-        (_) async => Left(NoConnectionFailure(source: 't')),
+        (_) async => const Left(NoConnectionFailure(source: 't')),
       );
       final bloc = RequestDetailBloc('r-1', get);
       addTearDown(bloc.close);

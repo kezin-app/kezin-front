@@ -8,12 +8,10 @@ import 'package:shared/shared.dart';
 /// the router.
 class IncomingLinks {
   IncomingLinks({
-    required LinkRouter router,
-    required void Function(ClientRouteContract contract) open,
-    void Function(Object error, StackTrace stackTrace)? onError,
-  }) : _router = router,
-       _open = open,
-       _onError = onError;
+    required this._router,
+    required this._open,
+    this._onError,
+  });
 
   final LinkRouter _router;
   final void Function(ClientRouteContract contract) _open;

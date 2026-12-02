@@ -48,7 +48,8 @@ class KezinAttendanceTableLabels {
 /// The Organizer's row ([KezinAttendanceRow.lockedLabel]) is read-only, says
 /// so under its status and has no control. The table is one semantics
 /// container named by [KezinAttendanceTableLabels.tableLabel]; the
-/// corrections of a row are one semantics node reading each line. Loading, empty and error states are
+/// corrections of a row are one semantics node reading each line. Loading,
+/// empty and error states are
 /// `KezinTable`'s own.
 class KezinAttendanceTable extends StatelessWidget {
   const KezinAttendanceTable({
