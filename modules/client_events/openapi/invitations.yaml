@@ -1,0 +1,1131 @@
+openapi: 3.1.0
+info:
+  title: Kezin API
+  version: 0.1.0
+  description: 'Slice of the Kezin contract (invitations module and the invitation spam report) for Epic
+    106: the private link of an event, the share payload, the preview and redemption of a private link,
+    the search of users to invite, sending invitations, the quota, and the received invitations. Enums
+    are plain strings so an unknown value never fails the decoding. To update, replace the slice and run
+    dart run swagger_parser.'
+servers:
+- url: https://api.kezin.kz
+tags:
+- name: invitations
+  description: Operations of the invitations module.
+- name: reports
+  description: Operations of the reports module.
+paths:
+  /v1/events/{event_id}/private-link:
+    get:
+      tags:
+      - invitations
+      operationId: invitations_get_private_link
+      summary: Get the active private link («Ссылка-приглашение», organizer)
+      description: 'Organizer of a Private Event only; the only place the link is shown and managed (R11,
+        AC14). Returns the active link with its URL, limits and uses, or PRIVATE_LINK_NOT_FOUND when none
+        is active. The token is derived from the link id with an HMAC and is not stored (Decision D-17,
+        DECISIONS.md).
+
+
+        Errors: EVENT_NOT_FOUND (404), NOT_EVENT_ORGANIZER (403), PRIVATE_LINK_PUBLIC_EVENT (409), PRIVATE_LINK_NOT_FOUND
+        (404).
+
+
+        Trace: BRQ-07 S3 step 1, R3, R11, AC14.'
+      security:
+      - UserBearer: []
+      parameters:
+      - $ref: '#/components/parameters/InvitationEventIdPath'
+      responses:
+        '200':
+          description: Active link.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvitationPrivateLinkResponse'
+    post:
+      tags:
+      - invitations
+      operationId: invitations_create_private_link
+      summary: Create the private link (organizer)
+      description: 'Creates the one active link of a Private Event (R3). Defaults: no expiry date and
+        no use limit; never valid after start (R11, AC15). Optional expires_at (must be before start and
+        in the future) and max_uses. Not possible after start.
+
+
+        Errors: EVENT_NOT_FOUND (404), NOT_EVENT_ORGANIZER (403), PRIVATE_LINK_PUBLIC_EVENT (409), PRIVATE_LINK_ALREADY_ACTIVE
+        (409), EVENT_ALREADY_STARTED (409), EVENT_NOT_INVITABLE (409), PRIVATE_LINK_EXPIRY_INVALID (422).
+
+
+        Trace: BRQ-07 S3 step 2, R3, R11, AC14, AC15.'
+      security:
+      - UserBearer: []
+      parameters:
+      - $ref: '#/components/parameters/InvitationEventIdPath'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InvitationPrivateLinkCreateRequest'
+      responses:
+        '201':
+          description: Created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvitationPrivateLinkResponse'
+    patch:
+      tags:
+      - invitations
+      operationId: invitations_update_private_link
+      summary: Change the limits of the private link (organizer)
+      description: 'Sets or clears expires_at and max_uses of the active link (null clears). max_uses
+        cannot go below uses_count.
+
+
+        Errors: EVENT_NOT_FOUND (404), NOT_EVENT_ORGANIZER (403), PRIVATE_LINK_PUBLIC_EVENT (409), PRIVATE_LINK_NOT_FOUND
+        (404), PRIVATE_LINK_EXPIRY_INVALID (422), PRIVATE_LINK_MAX_USES_BELOW_USES (422).
+
+
+        Trace: BRQ-07 S3 step 2, R11, AC5, AC6.'
+      security:
+      - UserBearer: []
+      parameters:
+      - $ref: '#/components/parameters/InvitationEventIdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InvitationPrivateLinkUpdateRequest'
+      responses:
+        '200':
+          description: Updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvitationPrivateLinkResponse'
+  /v1/events/{event_id}/private-link/regenerate:
+    post:
+      tags:
+      - invitations
+      operationId: invitations_regenerate_private_link
+      summary: Replace the private link with a new one (organizer)
+      description: 'The active link becomes `replaced` and stops working immediately; a new active link
+        is created with the limits in the body (none given → defaults) and zero uses (S3 step 4, AC6).
+
+
+        Errors: EVENT_NOT_FOUND (404), NOT_EVENT_ORGANIZER (403), PRIVATE_LINK_PUBLIC_EVENT (409), PRIVATE_LINK_NOT_FOUND
+        (404), EVENT_ALREADY_STARTED (409), PRIVATE_LINK_EXPIRY_INVALID (422).
+
+
+        Trace: BRQ-07 S3 step 4, R3, AC6, 4.6 (active → replaced).'
+      security:
+      - UserBearer: []
+      parameters:
+      - $ref: '#/components/parameters/InvitationEventIdPath'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InvitationPrivateLinkCreateRequest'
+      responses:
+        '201':
+          description: New active link.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvitationPrivateLinkResponse'
+  /v1/events/{event_id}/private-link/revoke:
+    post:
+      tags:
+      - invitations
+      operationId: invitations_revoke_private_link
+      summary: Revoke the private link (organizer)
+      description: 'The active link becomes `revoked` and stops working immediately (S3 step 4).
+
+
+        Errors: EVENT_NOT_FOUND (404), NOT_EVENT_ORGANIZER (403), PRIVATE_LINK_PUBLIC_EVENT (409), PRIVATE_LINK_NOT_FOUND
+        (404).
+
+
+        Trace: BRQ-07 S3 step 4, A3, 4.6 (active → revoked).'
+      security:
+      - UserBearer: []
+      parameters:
+      - $ref: '#/components/parameters/InvitationEventIdPath'
+      responses:
+        '200':
+          description: Revoked.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+  /v1/invitations:
+    post:
+      tags:
+      - invitations
+      operationId: invitations_send_invitations
+      summary: Invite Kezin users to an event
+      description: 'Creates one in-app invitation per recipient and an N12 push via the outbox. Limit
+        30 per sender per day (Asia/Almaty calendar day (Decision Q-INVITATIONS-3, DECISIONS.md)); a batch
+        that would exceed the remainder is refused whole with details.retry_at = next day start (A5, AC7).
+        Inviting is refused while an invitation cooldown is active, with details.blocked_until (A6, AC8).
+        Invitations to recipients who blocked the sender (`BlockReader.has_blocked(recipient, sender)`,
+        blocks.md §1) are stored undelivered and counted like any other, so neither the response nor the
+        quota reveals the block (A7, AC9). The sender themself, existing members and people already invited
+        by this sender are skipped and not counted. The response never carries per-recipient outcomes
+        (R9).
+
+
+        Errors: EVENT_NOT_FOUND (404), EVENT_NOT_INVITABLE (409), EVENT_ALREADY_STARTED (409), INVITATION_COOLDOWN_ACTIVE
+        (403), INVITATION_DAILY_LIMIT_REACHED (429).
+
+
+        Trace: BRQ-07 S4 step 1, R1, R5, R8, A5, A6, A7, AC7, AC8, AC9; BRQ-10 N12.'
+      security:
+      - UserBearer: []
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InvitationSendRequest'
+      responses:
+        '200':
+          description: Accepted; remaining quota.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvitationSendResponse'
+  /v1/invitations/candidates:
+    get:
+      tags:
+      - invitations
+      operationId: invitations_search_candidates
+      summary: Search Kezin users to invite
+      description: 'Search by display name only (R8, AC16); any other identifier (phone, email, id) finds
+        nothing. Returns public identity only. Users who blocked the caller are still listed so that the
+        block is not revealed; invitations to them are silently not delivered (A7). The caller must be
+        able to see the event (Public: anyone signed in; Private: Organizer or member).
+
+
+        Errors: EVENT_NOT_FOUND (404), INVALID_SORT_KEY (422).
+
+
+        Trace: BRQ-07 S4 step 1, R8, A7, AC16.'
+      security:
+      - UserBearer: []
+      parameters:
+      - $ref: '#/components/parameters/InvitationEventIdQueryRequired'
+      - $ref: '#/components/parameters/InvitationDisplayNameQuery'
+      - $ref: '#/components/parameters/PageNumber'
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/SortingMethod'
+      - $ref: '#/components/parameters/SortKey'
+        description: 'Allowed values: display_name. Default display_name.'
+      responses:
+        '200':
+          description: Matching people.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvitationCandidatePageResponse'
+  /v1/invitations/quota:
+    get:
+      tags:
+      - invitations
+      operationId: invitations_get_quota
+      summary: Get my invitation quota and cooldown
+      description: 'Daily limit, sent today, remaining and reset time; and the caller''s own invitation
+        cooldown with its reason and the Appeal handle, if any (A6, AC8). Private to the caller.
+
+
+        Trace: BRQ-07 R5, A5, A6, AC7, AC8; BRQ-11 R7, S4.'
+      security:
+      - UserBearer: []
+      parameters: []
+      responses:
+        '200':
+          description: Quota.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvitationQuotaResponse'
+  /v1/invitations/received:
+    get:
+      tags:
+      - invitations
+      operationId: invitations_list_received
+      summary: List my received invitations
+      description: 'Invitations to the caller with status sent, for events that have not started; declined,
+        reported and accepted ones disappear (R9, R10). Optional event_id filter for the event page (Join,
+        Decline, Report, S4 step 2).
+
+
+        Errors: INVALID_SORT_KEY (422).
+
+
+        Trace: BRQ-07 S4 step 2, R9, R10.'
+      security:
+      - UserBearer: []
+      parameters:
+      - $ref: '#/components/parameters/InvitationEventIdQuery'
+      - $ref: '#/components/parameters/PageNumber'
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/SortingMethod'
+      - $ref: '#/components/parameters/SortKey'
+        description: 'Allowed values: created_at. Default created_at.'
+      responses:
+        '200':
+          description: Received invitations.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvitationReceivedPageResponse'
+  /v1/invitations/share-payload:
+    get:
+      tags:
+      - invitations
+      operationId: invitations_get_share_payload
+      summary: Get the share text and link for the OS share sheet
+      description: 'Composes the share text in the Accept-Language language: title, date, time, the place
+        information allowed for the access level and the link (S1). Public Event → the permanent public
+        link (event id based, survives edits, R2, AC4) and the address. Private Event → the current private
+        link and never Event Location or Meeting Point (R4, AC2); with no active link, has_link = false
+        and the client offers the Organizer to create one or tells members to ask the Organizer (A1).
+        Kezin sends nothing itself (R1, AC3). Callers: anyone who can see the event; Private Event → Organizer
+        or members. Guests share on the client without this call (Decision Q-INVITATIONS-4, DECISIONS.md).
+
+
+        Errors: EVENT_NOT_FOUND (404).
+
+
+        Trace: BRQ-07 S1, S2, A1, A2, R1, R2, R4, AC1, AC2, AC3, AC4.'
+      security:
+      - UserBearer: []
+      parameters:
+      - $ref: '#/components/parameters/InvitationEventIdQueryRequired'
+      responses:
+        '200':
+          description: Share payload.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvitationSharePayloadResponse'
+  /v1/invitations/{invitation_id}/decline:
+    post:
+      tags:
+      - invitations
+      operationId: invitations_decline_invitation
+      summary: Decline an invitation (silent)
+      description: 'The invitation becomes `declined` and disappears for the invitee. The sender gets
+        no notice and sees no status (R9, AC13).
+
+
+        Errors: INVITATION_NOT_FOUND (404), INVITATION_NOT_ACTIVE (409).
+
+
+        Trace: BRQ-07 S4 step 3, R9, AC13, 4.6 (sent → declined).'
+      security:
+      - UserBearer: []
+      parameters:
+      - $ref: '#/components/parameters/InvitationIdPath'
+      responses:
+        '200':
+          description: Declined.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+  /v1/private-links/preview:
+    post:
+      tags:
+      - invitations
+      operationId: invitations_preview_private_link
+      summary: Restricted view of a private link (guest)
+      description: 'Guest-callable. Validates the token from a private link and returns only title, date
+        and start time, the Organizer''s display name and the "Private" label (`state: active`): no event
+        id, address, coordinates, Meeting Point, participant list or chat (BRQ-07 R6, AC10; BRQ-12 S3
+        step 2, AC8: date and time (Decision Q-INVITATIONS-7, DECISIONS.md)). The token is sent in the
+        body so it does not land in access logs. A link that was active when its event was cancelled returns
+        200 with the cancelled variant (`state: cancelled`, title only, no date or organizer), shown as
+        "Event cancelled" (BRQ-12 A11). Revoked, replaced, expired, uses exhausted, event started, or
+        event currently unpublished, hidden or back in review (frozen, AD-16; the link works again after
+        a resume) → PRIVATE_LINK_INVALID (A3, AC5, AC6, AC15; BRQ-12 A9). A preview never counts as a
+        use; a use is counted only when the person joins (Decision Q-INVITATIONS-1 = D-3, DECISIONS.md).
+
+
+        Errors: PRIVATE_LINK_INVALID (410).
+
+
+        Trace: BRQ-07 S5 step 1, R3, R6, R11, A3, AC5, AC6, AC10, AC15; BRQ-05 R12; BRQ-12 S3 step 2,
+        A9, A11, AC8.'
+      security: []
+      parameters:
+      - $ref: '#/components/parameters/ClientInstance'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InvitationPrivateLinkPreviewRequest'
+      responses:
+        '200':
+          description: Restricted view (`state` active), or the cancelled variant (`state` cancelled).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvitationPrivateLinkPreviewResponse'
+  /v1/private-links/redeem:
+    post:
+      tags:
+      - invitations
+      operationId: invitations_redeem_private_link
+      summary: Open a private link as a signed-in user
+      description: 'Validates the token and records a redemption for the caller (once per user and link).
+        Opening the link does not count as a use: the use is counted when the caller joins, by participations
+        through `PrivateLinkUseService.record_join_use` (Decision Q-INVITATIONS-1 = D-3, DECISIONS.md;
+        BRQ-12 4.7). A link whose `max_uses` joins are reached is invalid (AC5). The redemption grants
+        join rights while the link stays valid (BRQ-07 R3); it never grants the address before joining
+        (BRQ-05 R12). Returns `state: accepted` with the event reference so the client opens the event
+        page (audience restricted for a valid join-right holder) and offers the one-tap join (S5 step
+        2, AC11; the pending action is kept on the device only, R7). A link that was active when its event
+        was cancelled returns 200 with `state: cancelled` and the title only; no use is counted and no
+        right is granted (BRQ-12 A11). A frozen event (unpublished, hidden, back in review) → PRIVATE_LINK_INVALID
+        while frozen (AD-16). An Organizer who blocked the caller (`BlockReader.has_blocked(organizer,
+        caller)`, blocks.md §1) → EVENT_NOT_FOUND (BRQ-05 A4; BRQ-11 R6).
+
+
+        Errors: PRIVATE_LINK_INVALID (410), EVENT_NOT_FOUND (404).
+
+
+        Trace: BRQ-07 S3 step 3, S5 step 2, R3, R7, R11, A3, A8, AC5, AC6, AC11, AC15; BRQ-12 A11.'
+      security:
+      - UserBearer: []
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InvitationPrivateLinkRedeemRequest'
+      responses:
+        '200':
+          description: Link accepted (`state` accepted), or the cancelled variant (`state` cancelled).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvitationPrivateLinkRedeemResponse'
+  /v1/reports/invitation-spam:
+    post:
+      operationId: reports_create_invitation_spam_report
+      tags:
+      - reports
+      summary: One-tap spam report on an in-app invitation
+      description: 'Called by the invitee on "Report" of an in-app invitation. No ReportForm: the server
+        creates a case with target type `invitation`, category R11 and no description, adds it to the
+        sender''s open invitation-report file (BRQ-13 S9), and returns the case number and the deadline
+        (created_at + 20 calendar days). The invitations module marks the invitation `reported` (it disappears
+        for the invitee and is never shown as reported to the sender) by consuming `reports.case.created`.
+        The sender gets no N10 at any stage (BRQ-10 R7). The third such report on the sender''s invitations
+        within 30 days applies the 30-day invitation cooldown as an automated decision (`reports.automated_decision.applied`).
+        The client then offers to block the sender (S3) with `POST /v1/blocks`. Repeating the report on
+        the same invitation returns the existing case (`is_existing: true`). Offline queueing works as
+        for `reports_create_report`.
+
+        Errors: REPORT_TARGET_NOT_FOUND (404), IDEMPOTENCY_KEY_REUSED (409), IDEMPOTENCY_KEY_IN_PROGRESS
+        (409).
+
+        Trace: BRQ-11 A13, R2, R7, AC13; BRQ-07 S4 step 4, A6, R5, R10, AC8, AC12; BRQ-10 R7, AC14; BRQ-13
+        S9, A24, A25.'
+      security:
+      - UserBearer: []
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportInvitationSpamRequest'
+      responses:
+        '201':
+          description: Case created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportCaseCreatedResponse'
+        '200':
+          description: Existing case returned.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportCaseCreatedResponse'
+components:
+  parameters:
+    ClientInstance:
+      name: X-Client-Instance
+      in: header
+      required: false
+      description: Random value generated per app install, used only as a rate-limit key for guests and
+        the OTP per-device limit; never stored with any user data or analytics. Trace BRQ-01 R3, R8.
+      schema:
+        type: string
+        minLength: 16
+        maxLength: 64
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: 'Client-generated UUID for writes that may be queued offline and retried (chat send,
+        report and appeal submit, QR scan). Handled once by the common idempotency dependency (table idempotency_keys,
+        scope = operationId, principal = user id): a repeat with the same key and the same body returns
+        the stored first response; the same key with another body returns IDEMPOTENCY_KEY_REUSED (409);
+        a repeat while the first request is still running returns IDEMPOTENCY_KEY_IN_PROGRESS (409, retry_at
+        set). Keys are kept 7 days (Decision D-31, DECISIONS.md). Trace BRQ-09 A4, BRQ-11 A4, BRQ-06 A5.'
+      schema:
+        type: string
+        format: uuid
+    InvitationDisplayNameQuery:
+      name: query
+      in: query
+      required: true
+      description: Display name fragment (BRQ-07 R8).
+      schema:
+        type: string
+        minLength: 2
+        maxLength: 40
+    InvitationEventIdPath:
+      name: event_id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    InvitationEventIdQuery:
+      name: event_id
+      in: query
+      required: false
+      schema:
+        type: string
+        format: uuid
+    InvitationEventIdQueryRequired:
+      name: event_id
+      in: query
+      required: true
+      description: The event to invite to.
+      schema:
+        type: string
+        format: uuid
+    InvitationIdPath:
+      name: invitation_id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    Limit:
+      name: limit
+      in: query
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+    PageNumber:
+      name: page_number
+      in: query
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    SortKey:
+      name: sort_key
+      in: query
+      required: false
+      description: Column to sort by; each operation lists its allowed values. Invalid → INVALID_SORT_KEY
+        (422).
+      schema:
+        type: string
+        minLength: 1
+        default: created_at
+    SortingMethod:
+      name: sorting_method
+      in: query
+      required: false
+      schema:
+        type: string
+        enum:
+        - asc
+        - desc
+        default: desc
+  schemas:
+    EventRef:
+      type: object
+      required:
+      - event_id
+      - title
+      - type
+      - state
+      - start_at
+      - end_at
+      description: Minimal reference to an event, embedded by other modules. Trace BRQ-04 §4.7.
+      properties:
+        event_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+          minLength: 5
+          maxLength: 80
+        type:
+          $ref: '#/components/schemas/EventType'
+        state:
+          $ref: '#/components/schemas/EventState'
+        start_at:
+          type: string
+          format: date-time
+        end_at:
+          type: string
+          format: date-time
+    EventState:
+      type: string
+      description: Trace BRQ-04 §4.6.
+    EventType:
+      type: string
+      description: Trace BRQ-04 §4.6.
+    InvitationCandidateItem:
+      type: object
+      description: A person found by display name. Trace BRQ-07 S4 step 1, R8.
+      required:
+      - person
+      - already_member
+      - already_invited
+      properties:
+        person:
+          $ref: '#/components/schemas/PersonRef'
+        already_member:
+          type: boolean
+        already_invited:
+          type: boolean
+          description: Already invited to this event by the caller (no status beyond that, R9).
+    InvitationCandidatePageResponse:
+      type: object
+      description: People found by display name.
+      required:
+      - items
+      - pagination
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/InvitationCandidateItem'
+        pagination:
+          $ref: '#/components/schemas/PaginationMeta'
+    InvitationCooldown:
+      type: object
+      description: The caller's own invitation cooldown, a projection of the reports decision (reports
+        alone decides start, end and lift, AD-17); with several active rows the one with the latest `until`
+        is shown. Trace BRQ-07 R5, A6, AC8.
+      required:
+      - cooldown_id
+      - decision_id
+      - source
+      - reason
+      - applied_at
+      - until
+      - appealable
+      properties:
+        cooldown_id:
+          type: string
+          format: uuid
+        decision_id:
+          type: string
+          format: uuid
+          description: Decision id recorded in the reports module; the Appeal action files an appeal on
+            it (BRQ-11 S4).
+        source:
+          $ref: '#/components/schemas/InvitationCooldownSource'
+        reason:
+          type: string
+          description: Localized reason; never names reporters (BRQ-10 R7).
+        applied_at:
+          type: string
+          format: date-time
+        until:
+          type: string
+          format: date-time
+        appealable:
+          type: boolean
+    InvitationCooldownSource:
+      type: string
+      description: Trace BRQ-07 A6; BRQ-13 S2.
+    InvitationLinkKind:
+      type: string
+      description: Which link a share payload carries. Trace BRQ-07 S1, S2, S3.
+    InvitationPrivateLinkAccepted:
+      type: object
+      description: Accepted private link. Trace BRQ-07 S5 step 2.
+      required:
+      - state
+      - event
+      - already_member
+      properties:
+        state:
+          type: string
+          const: accepted
+        event:
+          $ref: '#/components/schemas/EventRef'
+        already_member:
+          type: boolean
+          description: The caller already participates or organizes; no use was counted.
+    InvitationPrivateLinkActivePreview:
+      type: object
+      description: 'Guest view of a valid private link. Absent by design: event id, address, coordinates,
+        Meeting Point, participants, chat. Trace BRQ-07 R6, AC10; BRQ-12 S3 step 2, AC8.'
+      required:
+      - state
+      - title
+      - start_date
+      - start_at
+      - organizer_display_name
+      - is_private
+      properties:
+        state:
+          type: string
+          const: active
+        title:
+          type: string
+          minLength: 5
+          maxLength: 80
+        start_date:
+          type: string
+          format: date
+          description: Event date in Asia/Almaty (BRQ-07 R6).
+        start_at:
+          type: string
+          format: date-time
+          description: Event start (UTC); the client shows date and time in Asia/Almaty (BRQ-12 S3 step
+            2, AC8) (Decision Q-INVITATIONS-7, DECISIONS.md). Not location data, so BRQ-07 R6 / BR-021
+            still hold.
+        organizer_display_name:
+          type: string
+          minLength: 1
+          maxLength: 40
+        is_private:
+          type: boolean
+          const: true
+          description: Drives the "Private" label.
+    InvitationPrivateLinkCancelledPreview:
+      type: object
+      description: '"Event cancelled" view of a link that was active when its Private Event was cancelled:
+        the title only, no date, organizer, address or participants. Trace BRQ-12 A11.'
+      required:
+      - state
+      - title
+      - is_private
+      properties:
+        state:
+          type: string
+          const: cancelled
+        title:
+          type: string
+          minLength: 5
+          maxLength: 80
+        is_private:
+          type: boolean
+          const: true
+    InvitationPrivateLinkCreateRequest:
+      type: object
+      description: 'Limits of a new link; both optional (defaults: none).'
+      required: []
+      properties:
+        expires_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Optional expiry; must be in the future and before event start.
+        max_uses:
+          type:
+          - integer
+          - 'null'
+          minimum: 1
+          maximum: 10000
+    InvitationPrivateLinkPreviewRequest:
+      type: object
+      description: Token taken from the private link URL.
+      required:
+      - token
+      properties:
+        token:
+          type: string
+          minLength: 16
+          maxLength: 128
+          pattern: ^[A-Za-z0-9_-]+$
+    InvitationPrivateLinkPreviewResponse:
+      description: Preview of a private link, by `state`. Trace BRQ-07 R6, AC10; BRQ-12 S3 step 2, A11,
+        AC8.
+      oneOf:
+      - $ref: '#/components/schemas/InvitationPrivateLinkActivePreview'
+      - $ref: '#/components/schemas/InvitationPrivateLinkCancelledPreview'
+      discriminator:
+        propertyName: state
+        mapping:
+          active: '#/components/schemas/InvitationPrivateLinkActivePreview'
+          cancelled: '#/components/schemas/InvitationPrivateLinkCancelledPreview'
+    InvitationPrivateLinkRedeemRequest:
+      type: object
+      description: Token taken from the private link URL.
+      required:
+      - token
+      properties:
+        token:
+          type: string
+          minLength: 16
+          maxLength: 128
+          pattern: ^[A-Za-z0-9_-]+$
+    InvitationPrivateLinkRedeemResponse:
+      description: Result of opening a private link, by `state`. Trace BRQ-07 S5 step 2; BRQ-12 A11.
+      oneOf:
+      - $ref: '#/components/schemas/InvitationPrivateLinkAccepted'
+      - $ref: '#/components/schemas/InvitationPrivateLinkCancelledPreview'
+      discriminator:
+        propertyName: state
+        mapping:
+          accepted: '#/components/schemas/InvitationPrivateLinkAccepted'
+          cancelled: '#/components/schemas/InvitationPrivateLinkCancelledPreview'
+    InvitationPrivateLinkResponse:
+      type: object
+      description: Organizer view of the private link. Trace BRQ-07 S3, R11, 4.7.
+      required:
+      - private_link_id
+      - url
+      - status
+      - expires_at
+      - max_uses
+      - uses_count
+      - valid_until
+      - created_at
+      properties:
+        private_link_id:
+          type: string
+          format: uuid
+        url:
+          type: string
+          format: uri
+          description: Full link to copy and share; contains the token.
+        status:
+          $ref: '#/components/schemas/InvitationPrivateLinkStatus'
+        expires_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Null = no expiry date; the link still ends at event start.
+        max_uses:
+          type:
+          - integer
+          - 'null'
+          minimum: 1
+          maximum: 10000
+        uses_count:
+          type: integer
+          minimum: 0
+          description: People who joined through this link (a use is counted on a successful join only,
+            Decision Q-INVITATIONS-1 = D-3, DECISIONS.md; BRQ-12 4.7).
+        valid_until:
+          type: string
+          format: date-time
+          description: 'Effective end: the earlier of expires_at and event start.'
+        created_at:
+          type: string
+          format: date-time
+    InvitationPrivateLinkStatus:
+      type: string
+      description: Trace BRQ-07 4.6 private link.
+    InvitationPrivateLinkUpdateRequest:
+      type: object
+      description: Fields present are changed; at least one is required.
+      required: []
+      properties:
+        expires_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Null clears the expiry date.
+        max_uses:
+          type:
+          - integer
+          - 'null'
+          minimum: 1
+          maximum: 10000
+          description: Null clears the use limit.
+    InvitationQuotaResponse:
+      type: object
+      description: Invitation quota of the caller. Trace BRQ-07 R5.
+      required:
+      - daily_limit
+      - sent_today
+      - remaining_today
+      - resets_at
+      - cooldown
+      properties:
+        daily_limit:
+          type: integer
+          minimum: 1
+        sent_today:
+          type: integer
+          minimum: 0
+        remaining_today:
+          type: integer
+          minimum: 0
+        resets_at:
+          type: string
+          format: date-time
+        cooldown:
+          oneOf:
+          - $ref: '#/components/schemas/InvitationCooldown'
+          - type: 'null'
+    InvitationReceivedItem:
+      type: object
+      description: An active invitation to the caller. Trace BRQ-07 S4 step 2.
+      required:
+      - invitation_id
+      - event
+      - sender
+      - created_at
+      properties:
+        invitation_id:
+          type: string
+          format: uuid
+        event:
+          $ref: '#/components/schemas/EventRef'
+        sender:
+          $ref: '#/components/schemas/PersonRef'
+        created_at:
+          type: string
+          format: date-time
+    InvitationReceivedPageResponse:
+      type: object
+      description: Received invitations.
+      required:
+      - items
+      - pagination
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/InvitationReceivedItem'
+        pagination:
+          $ref: '#/components/schemas/PaginationMeta'
+    InvitationSendRequest:
+      type: object
+      description: Invitation batch. Trace BRQ-07 S4 step 1.
+      required:
+      - event_id
+      - recipient_user_ids
+      properties:
+        event_id:
+          type: string
+          format: uuid
+        recipient_user_ids:
+          type: array
+          minItems: 1
+          maxItems: 30
+          uniqueItems: true
+          items:
+            type: string
+            format: uuid
+    InvitationSendResponse:
+      type: object
+      description: Result of sending. Deliberately carries no per-recipient outcome (A7, R9). Trace BRQ-07
+        R5.
+      required:
+      - remaining_today
+      - resets_at
+      properties:
+        remaining_today:
+          type: integer
+          minimum: 0
+        resets_at:
+          type: string
+          format: date-time
+    InvitationSharePayloadResponse:
+      type: object
+      description: Share sheet payload. Trace BRQ-07 S1, R1, R4, A1.
+      required:
+      - event_id
+      - link_kind
+      - has_link
+      - url
+      - subject
+      - text
+      - can_manage_link
+      properties:
+        event_id:
+          type: string
+          format: uuid
+        link_kind:
+          $ref: '#/components/schemas/InvitationLinkKind'
+        has_link:
+          type: boolean
+          description: False for a Private Event without an active private link (A1).
+        url:
+          type:
+          - string
+          - 'null'
+          format: uri
+        subject:
+          type: string
+          maxLength: 80
+          description: Event title, for share targets that use a subject.
+        text:
+          type: string
+          maxLength: 1000
+          description: Localized share text; Private Event text never contains Event Location or Meeting
+            Point (R4). Empty when has_link is false.
+        can_manage_link:
+          type: boolean
+          description: True for the Organizer of a Private Event (offer to create a link, A1).
+    MediaImage:
+      type: object
+      required:
+      - media_id
+      - url
+      - alt_text
+      - width
+      - height
+      description: An uploaded image ready to display. Trace BRQ-02 R12, BRQ-04 R7.
+      properties:
+        media_id:
+          type: string
+          format: uuid
+        url:
+          type: string
+          format: uri
+        alt_text:
+          type:
+          - string
+          - 'null'
+          maxLength: 120
+        width:
+          type: integer
+        height:
+          type: integer
+    PaginationMeta:
+      type: object
+      required:
+      - page
+      - limit
+      - total_items
+      - total_pages
+      - has_next
+      - has_previous
+      properties:
+        page:
+          type: integer
+        limit:
+          type: integer
+        total_items:
+          type: integer
+        total_pages:
+          type: integer
+        has_next:
+          type: boolean
+        has_previous:
+          type: boolean
+    PersonRef:
+      type: object
+      required:
+      - user_id
+      - display_name
+      - avatar
+      - is_deleted
+      description: Minimal public identity of a person, embedded by any module. A deleted account shows
+        the localized "Deleted user" name and no avatar. Trace BRQ-02 R1, S5.
+      properties:
+        user_id:
+          type: string
+          format: uuid
+        display_name:
+          type: string
+          minLength: 1
+          maxLength: 40
+        avatar:
+          oneOf:
+          - $ref: '#/components/schemas/MediaImage'
+          - type: 'null'
+        is_deleted:
+          type: boolean
+    ReportCaseCreatedResponse:
+      type: object
+      required:
+      - case_id
+      - case_number
+      - kind
+      - status
+      - created_at
+      - due_at
+      - review_due_at
+      - is_existing
+      description: Automatic acknowledgment (R2). Trace BRQ-11 S1 step 3, AC1, AC4, AC13.
+      properties:
+        case_id:
+          type: string
+          format: uuid
+        case_number:
+          type: string
+          pattern: ^KZ-\d{4}-\d{6}$
+          description: Human-readable case number, e.g. KZ-2026-000123.
+        kind:
+          $ref: '#/components/schemas/ReportCaseKind'
+        status:
+          $ref: '#/components/schemas/ReportCaseStatus'
+        created_at:
+          type: string
+          format: date-time
+        due_at:
+          type: string
+          format: date-time
+          description: Reply deadline = created_at + 20 calendar days; never moves (R3).
+        review_due_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: For an objection to an automated decision only, created_at + 3 working days (R7,
+            AC9).
+        is_existing:
+          type: boolean
+          description: True when an existing open case was returned instead of a new one (A3).
+    ReportCaseKind:
+      type: string
+    ReportCaseStatus:
+      type: string
+      description: 'Status shown to the reporter or appellant: Received → In review → Answered → Closed
+        (14 days after the reply without appeal); Answered → Appealed while an appeal of the reply is
+        open. Trace: BRQ-11 4.6, S2, AC5.'
+    ReportInvitationSpamRequest:
+      type: object
+      required:
+      - invitation_id
+      properties:
+        invitation_id:
+          type: string
+          format: uuid
+    SuccessResponse:
+      type: object
+      required:
+      - message
+      properties:
+        message:
+          type: string
+          description: Localized confirmation text.

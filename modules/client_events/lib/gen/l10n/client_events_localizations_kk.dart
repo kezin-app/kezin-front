@@ -878,4 +878,123 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get eventLeaveCancel => 'Қалу';
+
+  @override
+  String get privateLinkTitle => 'Шақыру сілтемесі';
+
+  @override
+  String get privateLinkLoadErrorTitle => 'Сілтемені жүктеу мүмкін болмады';
+
+  @override
+  String get privateLinkLoadErrorDescription =>
+      'Байланысты тексеріп, қайталап көріңіз.';
+
+  @override
+  String get privateLinkRetry => 'Қайталау';
+
+  @override
+  String get privateLinkEmptyTitle => 'Шақыру сілтемесі әлі жоқ';
+
+  @override
+  String get privateLinkEmptyDescription =>
+      'Сілтеме жасап, шақырғыңыз келетін адамдарға жіберіңіз. Ол кездесу басталғанға дейін жұмыс істейді.';
+
+  @override
+  String get privateLinkCreate => 'Сілтеме жасау';
+
+  @override
+  String privateLinkValidUntil(DateTime date, DateTime time) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.Hm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString, $timeString дейін жарамды';
+  }
+
+  @override
+  String privateLinkUses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ол арқылы $count адам қосылды',
+      zero: 'Ол арқылы әлі ешкім қосылмады',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String privateLinkUsesOf(int count, int max) {
+    return '$max орыннан $count қолданылды';
+  }
+
+  @override
+  String get privateLinkShare => 'Сілтемемен бөлісу';
+
+  @override
+  String get privateLinkCopy => 'Сілтемені көшіру';
+
+  @override
+  String get privateLinkCopied => 'Көшірілді';
+
+  @override
+  String get privateLinkExpiryLabel => 'Аяқталу күні';
+
+  @override
+  String get privateLinkExpiryHelper =>
+      'Міндетті емес. Кездесу басталған соң сілтеме қалай болса да жұмыс істемейді.';
+
+  @override
+  String get privateLinkPickerConfirm => 'Дайын';
+
+  @override
+  String get privateLinkMaxUsesLabel => 'Қосылу саны';
+
+  @override
+  String get privateLinkMaxUsesHelper => '0 шектеусіз дегенді білдіреді.';
+
+  @override
+  String get privateLinkSaveLimits => 'Шектеулерді сақтау';
+
+  @override
+  String get privateLinkRegenerate => 'Жаңа сілтеме жасау';
+
+  @override
+  String get privateLinkRegenerateTitle => 'Жаңа сілтеме жасау керек пе?';
+
+  @override
+  String get privateLinkRegenerateDescription =>
+      'Ескі сілтеме дереу жұмыс істемей қалады.';
+
+  @override
+  String get privateLinkRevoke => 'Сілтемені қайтарып алу';
+
+  @override
+  String get privateLinkRevokeTitle => 'Сілтемені қайтарып алу керек пе?';
+
+  @override
+  String get privateLinkRevokeDescription =>
+      'Сілтеме дереу жұмыс істемей қалады. Кейін жаңасын жасауға болады.';
+
+  @override
+  String get privateLinkCancel => 'Бас тарту';
+
+  @override
+  String get privateLinkErrorExpiry =>
+      'Аяқталу күні болашақта және кездесу басталғанға дейін болуы керек.';
+
+  @override
+  String get privateLinkErrorMaxUses =>
+      'Шектеу қосылып қойған адамдар санынан аз болмауы керек.';
+
+  @override
+  String get privateLinkErrorStarted =>
+      'Кездесу басталды, сілтемені енді өзгертуге болмайды.';
+
+  @override
+  String get privateLinkErrorOffline => 'Байланыс жоқ. Қайталап көріңіз.';
+
+  @override
+  String get privateLinkErrorGeneric =>
+      'Бірдеңе дұрыс болмады. Қайталап көріңіз.';
 }
