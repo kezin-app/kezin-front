@@ -12,6 +12,7 @@ import 'package:client_events/src/features/event_page/presentation/helpers/event
 import 'package:client_events/src/features/event_page/presentation/widgets/event_action_bar.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_author_actions_bar.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_chat_entry.dart';
+import 'package:client_events/src/features/event_page/presentation/widgets/event_invite_button.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_page_members.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_page_menu.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_page_view.dart';
@@ -74,6 +75,15 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
               ),
             ),
           ),
+          BlocBuilder<EventPageBloc, EventPageState>(
+            buildWhen: (previous, current) => previous.event != current.event,
+            builder: (context, state) {
+              final event = state.event;
+              return event == null
+                  ? const SizedBox.shrink()
+                  : EventInviteButton(event: event);
+            },
+          ),
           const EventShareButton(),
           EventPageMenu(eventId: eventId),
         ],
@@ -103,6 +113,7 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
               AppealRouteContract(appealCaseId: decisionId),
             ),
             onShowQr: _opener(context, EventQrRouteContract(eventId)),
+            onScanQr: _opener(context, EventScannerRouteContract(eventId)),
           );
           // The author's menu sits under the Organizer's attendance actions;
           // only the lower bar keeps the bottom safe area.

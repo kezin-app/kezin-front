@@ -91,3 +91,28 @@ ParticipationRelation _relationOf(EventViewer viewer) =>
             ? ParticipationRelation.waitlisted
             : ParticipationRelation.none,
     };
+
+/// Whether the viewer is offered the in-app QR scanner (BRQ-06 S1 step 2, A2):
+/// a signed-in participant from start - 1 h to end + 2 h, and before the
+/// start a user who may still join (the scanner joins and checks in, Story
+/// 108.3). Never the Organizer, a guest or a cancelled or ended event.
+bool isQrScanOffered({
+  required EventPageDetail event,
+  required DateTime now,
+  MyParticipation? mine,
+}) {
+  final viewer = event.viewer;
+  final start = event.startAt;
+  final end = event.endAt;
+  if (viewer == null || start == null || end == null) return false;
+  if (event.state != EventLifecycle.published) return false;
+  if (now.isBefore(start.subtract(qrOpensBeforeStart))) return false;
+  if (now.isAfter(end.add(qrClosesAfterEnd))) return false;
+  final relation = mine?.relation ?? _relationOf(viewer);
+  return switch (relation) {
+    ParticipationRelation.going => true,
+    ParticipationRelation.none =>
+      now.isBefore(start) && viewer.joinAvailability == JoinAvailability.join,
+    _ => false,
+  };
+}

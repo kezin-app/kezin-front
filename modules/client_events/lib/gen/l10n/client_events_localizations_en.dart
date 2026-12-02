@@ -1245,4 +1245,80 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get eventRequestsRetry => 'Try again';
+
+  @override
+  String get eventActionScanQr => 'Scan QR code';
+
+  @override
+  String get eventInvite => 'Invite';
+
+  @override
+  String get inviteTitle => 'Invite people';
+
+  @override
+  String get inviteSearchLabel => 'Name';
+
+  @override
+  String get inviteSearchPlaceholder => 'Search by display name';
+
+  @override
+  String get inviteSearchHelper => 'Only the display name is searched.';
+
+  @override
+  String get inviteNobodyFound => 'Nobody found';
+
+  @override
+  String get inviteAlreadyGoing => 'Already going';
+
+  @override
+  String get inviteAlreadyInvited => 'Invited';
+
+  @override
+  String get inviteSend => 'Send invitations';
+
+  @override
+  String inviteSendCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Send $count invitations',
+      one: 'Send 1 invitation',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inviteSent => 'Invitations sent';
+
+  @override
+  String inviteRemaining(int count, int limit) {
+    return 'You can send $count more today (up to $limit a day).';
+  }
+
+  @override
+  String inviteNoneLeft(int limit) {
+    return 'You have sent all $limit invitations for today. Try again tomorrow.';
+  }
+
+  @override
+  String inviteLimitReached(int limit) {
+    return 'Up to $limit invitations a day.';
+  }
+
+  @override
+  String get inviteRestricted => 'Inviting is paused';
+
+  @override
+  String inviteRestrictedUntil(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Until $dateString';
+  }
+
+  @override
+  String get inviteErrorCooldown => 'Inviting is paused for now.';
+
+  @override
+  String get inviteErrorLimit => 'The daily limit of invitations is reached.';
 }

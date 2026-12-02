@@ -3,6 +3,8 @@ import 'package:client_events/src/common/invitations/data/api/kezin_invitations_
 import 'package:client_events/src/common/invitations/data/datasources/invitation_remote_data_source.dart';
 import 'package:client_events/src/common/invitations/data/mappers/invitation_failure_mapper.dart';
 import 'package:client_events/src/common/invitations/data/mappers/invitation_mapper.dart';
+import 'package:client_events/src/common/invitations/domain/entities/invitation_candidate.dart';
+import 'package:client_events/src/common/invitations/domain/entities/invitation_quota.dart';
 import 'package:client_events/src/common/invitations/domain/entities/private_link.dart';
 import 'package:client_events/src/common/invitations/domain/entities/private_link_preview.dart';
 import 'package:client_events/src/common/invitations/domain/entities/share_payload.dart';
@@ -77,6 +79,31 @@ class InvitationRepositoryImpl implements InvitationRepository {
       _call('redeemPrivateLink', () async {
         return (await _remote.redeemPrivateLink(token)).toEntity();
       });
+
+  @override
+  FutureEither<List<InvitationCandidate>> searchCandidates(
+    String eventId,
+    String query,
+  ) => _call('searchCandidates', () async {
+    final page = await _remote.searchCandidates(eventId, query);
+    return [for (final item in page.items) item.toEntity()];
+  });
+
+  @override
+  FutureEither<InvitationSendResult> sendInvitations(
+    String eventId,
+    List<String> recipientUserIds,
+  ) => _call('sendInvitations', () async {
+    return (await _remote.sendInvitations(
+      eventId,
+      recipientUserIds,
+    )).toEntity();
+  });
+
+  @override
+  FutureEither<InvitationQuota> getQuota() => _call('getQuota', () async {
+    return (await _remote.getQuota()).toEntity();
+  });
 
   Future<Either<Failure, T>> _call<T>(
     String operation,

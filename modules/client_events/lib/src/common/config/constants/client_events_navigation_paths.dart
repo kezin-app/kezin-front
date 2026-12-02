@@ -23,4 +23,7 @@ abstract final class ClientEventsNavigationPaths {
 
   /// A root path: the organizer's participants screen (Story 105.8).
   static const String eventOrganizer = '/event/participants';
+
+  /// A root path: "Invite" sits over the whole app (Story 106.4).
+  static const String inviteUsers = '/event/invite';
 }

@@ -24,6 +24,7 @@ class EventActionBar extends StatelessWidget {
     required this.onGuestAction,
     required this.onAppeal,
     this.onShowQr,
+    this.onScanQr,
     this.clock = DateTime.now,
     super.key,
   });
@@ -35,6 +36,10 @@ class EventActionBar extends StatelessWidget {
   /// Opens the Organizer's QR code (Story 108.1); null while no screen is
   /// registered for it, and the button is not shown.
   final VoidCallback? onShowQr;
+
+  /// Opens the in-app QR scanner (Story 108.2); null while no screen is
+  /// registered for it, and the button is not shown.
+  final VoidCallback? onScanQr;
 
   /// The current time; replaced in tests.
   final DateTime Function() clock;
@@ -49,7 +54,13 @@ class EventActionBar extends StatelessWidget {
         mine: state.mine,
         now: clock(),
       );
-      if (action is EventActionNone) return const SizedBox.shrink();
+      final onScanQr = this.onScanQr;
+      final scanOffered =
+          onScanQr != null &&
+          isQrScanOffered(event: event, mine: state.mine, now: clock());
+      if (action is EventActionNone && !scanOffered) {
+        return const SizedBox.shrink();
+      }
       return DecoratedBox(
         decoration: BoxDecoration(color: context.kezinColors.surface),
         child: SafeArea(
@@ -133,6 +144,12 @@ class EventActionBar extends StatelessWidget {
                   ),
                   EventActionNone() => const SizedBox.shrink(),
                 },
+                if (scanOffered)
+                  KezinButton(
+                    label: context.l10n.eventActionScanQr,
+                    type: KezinButtonType.secondary,
+                    onPressed: onScanQr,
+                  ),
               ],
             ),
           ),

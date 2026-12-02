@@ -16,6 +16,8 @@ class EventAuthorActionsBar extends StatelessWidget {
     required this.onEdit,
     required this.onCancel,
     required this.onParticipants,
+    this.onInviteLink,
+
     this.onDuplicate,
     super.key,
   });
@@ -26,6 +28,9 @@ class EventAuthorActionsBar extends StatelessWidget {
 
   /// Opens the organizer's participants screen (BRQ-05 S2, S4).
   final VoidCallback onParticipants;
+
+  /// Opens «Ссылка-приглашение» (Story 106.1); null hides the row.
+  final VoidCallback? onInviteLink;
 
   /// Null while the app registers no opener (the row is then not shown).
   final VoidCallback? onDuplicate;
@@ -40,12 +45,15 @@ class EventAuthorActionsBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final inviteLink = onInviteLink;
     final rows = <(EventAuthorAction, String, VoidCallback)>[
       for (final action in event.authorActions)
         if (action == EventAuthorAction.edit)
           (action, l10n.eventActionEdit, onEdit)
         else if (action == EventAuthorAction.duplicate && onDuplicate != null)
-          (action, l10n.eventActionDuplicate, onDuplicate ?? onEdit),
+          (action, l10n.eventActionDuplicate, onDuplicate ?? onEdit)
+        else if (action == EventAuthorAction.inviteLink && inviteLink != null)
+          (action, l10n.privateLinkTitle, inviteLink),
     ];
     if (rows.isEmpty) return const SizedBox.shrink();
     return DecoratedBox(
