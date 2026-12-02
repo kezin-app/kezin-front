@@ -98,6 +98,7 @@ class _AppState extends State<App> {
     openEventScanner: _openEventScanner,
     openPrivateLink: _openPrivateLink,
     openPrivateInvite: _openPrivateInvite,
+    openInviteUsers: _openInviteUsers,
     savePendingIntent: (intent) async {
       final result = await sl<SavePendingIntentUseCase>()(intent);
       result.fold(
@@ -267,6 +268,10 @@ class _AppState extends State<App> {
       ),
     );
   }
+
+  /// "Invite" of an event (Story 106.4).
+  void _openInviteUsers(String eventId) =>
+      unawaited(_appRouter.push(InviteUsersRoute(eventId: eventId)));
 
   /// The complaint channel of a guest (Story 111.2); only an event and Kezin
   /// itself can be reported without an account.

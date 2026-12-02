@@ -15,6 +15,8 @@ extension InvitationFailureTextX on Failure {
           l10n.privateLinkErrorMaxUses,
         InvitationFailureReason.eventStarted ||
         InvitationFailureReason.notInvitable => l10n.privateLinkErrorStarted,
+        InvitationFailureReason.cooldownActive => l10n.inviteErrorCooldown,
+        InvitationFailureReason.dailyLimitReached => l10n.inviteErrorLimit,
         InvitationFailureReason.linkInvalid ||
         InvitationFailureReason.eventUnavailable ||
         InvitationFailureReason.notOrganizer ||
