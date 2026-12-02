@@ -1049,4 +1049,49 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get privateLinkErrorGeneric => 'Something went wrong. Try again.';
+
+  @override
+  String get eventCancelAction => 'Cancel the event';
+
+  @override
+  String get eventCancelTitle => 'Cancel the event?';
+
+  @override
+  String get eventCancelDescription =>
+      'Choose a reason. People who joined or wait are notified. If nobody joined, or nobody besides you confirmed, it is not counted in your reputation.';
+
+  @override
+  String get eventCancelReasonWeather => 'Weather or force majeure';
+
+  @override
+  String get eventCancelReasonNotEnough => 'Not enough participants';
+
+  @override
+  String get eventCancelReasonCannotAttend => 'I cannot attend';
+
+  @override
+  String get eventCancelReasonVenue => 'Venue unavailable';
+
+  @override
+  String get eventCancelReasonOther => 'Other';
+
+  @override
+  String get eventCancelTextLabel => 'Tell us more';
+
+  @override
+  String get eventCancelSubmit => 'Cancel the event';
+
+  @override
+  String get eventCancelKeep => 'Keep the event';
+
+  @override
+  String get eventCancelDone => 'Event cancelled';
+
+  @override
+  String get eventCancelNotCounted =>
+      'Event cancelled. It is not counted in your reputation.';
+
+  @override
+  String get eventCancelNotCancellable =>
+      'This event can no longer be cancelled.';
 }

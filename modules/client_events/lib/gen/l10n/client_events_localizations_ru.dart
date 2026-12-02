@@ -1060,4 +1060,48 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   @override
   String get privateLinkErrorGeneric =>
       'Что-то пошло не так. Попробуйте снова.';
+
+  @override
+  String get eventCancelAction => 'Отменить встречу';
+
+  @override
+  String get eventCancelTitle => 'Отменить встречу?';
+
+  @override
+  String get eventCancelDescription =>
+      'Выберите причину. Записавшиеся и ожидающие получат уведомление. Если никто не записался или никто, кроме вас, не подтвердил участие, отмена не учитывается в вашей репутации.';
+
+  @override
+  String get eventCancelReasonWeather => 'Погода или форс-мажор';
+
+  @override
+  String get eventCancelReasonNotEnough => 'Недостаточно участников';
+
+  @override
+  String get eventCancelReasonCannotAttend => 'Я не смогу прийти';
+
+  @override
+  String get eventCancelReasonVenue => 'Место недоступно';
+
+  @override
+  String get eventCancelReasonOther => 'Другое';
+
+  @override
+  String get eventCancelTextLabel => 'Расскажите подробнее';
+
+  @override
+  String get eventCancelSubmit => 'Отменить встречу';
+
+  @override
+  String get eventCancelKeep => 'Оставить встречу';
+
+  @override
+  String get eventCancelDone => 'Встреча отменена';
+
+  @override
+  String get eventCancelNotCounted =>
+      'Встреча отменена. Это не учитывается в вашей репутации.';
+
+  @override
+  String get eventCancelNotCancellable => 'Эту встречу больше нельзя отменить.';
 }

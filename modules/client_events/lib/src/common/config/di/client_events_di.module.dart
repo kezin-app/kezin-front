@@ -10,6 +10,8 @@ import 'package:client_events/src/common/invitations/data/api/kezin_invitations_
     as _i769;
 import 'package:client_events/src/common/participation/data/api/kezin_participation_api.dart'
     as _i540;
+import 'package:client_events/src/features/event_editor/data/api/event_cancel/kezin_event_cancel_api.dart'
+    as _i507;
 import 'package:client_events/src/features/event_editor/data/api/event_edit/kezin_event_edit_api.dart'
     as _i159;
 import 'package:client_events/src/features/event_editor/data/api/event_media/kezin_event_media_api.dart'
@@ -18,6 +20,8 @@ import 'package:client_events/src/features/event_editor/data/api/event_places/ke
     as _i535;
 import 'package:client_events/src/features/event_editor/data/api/event_publish/kezin_event_publish_api.dart'
     as _i209;
+import 'package:client_events/src/features/event_editor/data/datasources/event_cancel_remote_data_source.dart'
+    as _i1072;
 import 'package:client_events/src/features/event_editor/data/datasources/event_edit_remote_data_source.dart'
     as _i310;
 import 'package:client_events/src/features/event_editor/data/datasources/event_photo_remote_data_source.dart'
@@ -26,6 +30,8 @@ import 'package:client_events/src/features/event_editor/data/datasources/event_p
     as _i740;
 import 'package:client_events/src/features/event_editor/data/datasources/event_publish_remote_data_source.dart'
     as _i905;
+import 'package:client_events/src/features/event_editor/data/di/event_cancel_api_module.dart'
+    as _i39;
 import 'package:client_events/src/features/event_editor/data/di/event_edit_api_module.dart'
     as _i327;
 import 'package:client_events/src/features/event_editor/data/di/event_media_api_module.dart'
@@ -34,6 +40,8 @@ import 'package:client_events/src/features/event_editor/data/di/event_place_api_
     as _i429;
 import 'package:client_events/src/features/event_editor/data/di/event_publish_api_module.dart'
     as _i936;
+import 'package:client_events/src/features/event_editor/data/repositories/event_cancel_repository_impl.dart'
+    as _i781;
 import 'package:client_events/src/features/event_editor/data/repositories/event_edit_repository_impl.dart'
     as _i902;
 import 'package:client_events/src/features/event_editor/data/repositories/event_photo_repository_impl.dart'
@@ -46,6 +54,8 @@ import 'package:client_events/src/features/event_editor/data/repositories/local_
     as _i514;
 import 'package:client_events/src/features/event_editor/data/services/image_picker_event_photo_picker.dart'
     as _i733;
+import 'package:client_events/src/features/event_editor/domain/repositories/event_cancel_repository.dart'
+    as _i96;
 import 'package:client_events/src/features/event_editor/domain/repositories/event_draft_repository.dart'
     as _i309;
 import 'package:client_events/src/features/event_editor/domain/repositories/event_edit_repository.dart'
@@ -58,6 +68,8 @@ import 'package:client_events/src/features/event_editor/domain/repositories/even
     as _i789;
 import 'package:client_events/src/features/event_editor/domain/repositories/event_publish_repository.dart'
     as _i404;
+import 'package:client_events/src/features/event_editor/domain/usecases/cancel_event_use_case.dart'
+    as _i950;
 import 'package:client_events/src/features/event_editor/domain/usecases/discard_event_draft_use_case.dart'
     as _i200;
 import 'package:client_events/src/features/event_editor/domain/usecases/get_event_place_use_case.dart'
@@ -82,6 +94,8 @@ import 'package:client_events/src/features/event_editor/domain/usecases/upload_e
     as _i475;
 import 'package:client_events/src/features/event_editor/presentation/blocs/address_search/address_search_bloc.dart'
     as _i1019;
+import 'package:client_events/src/features/event_editor/presentation/blocs/event_cancel/event_cancel_bloc.dart'
+    as _i584;
 import 'package:client_events/src/features/event_editor/presentation/blocs/event_editor/event_editor_bloc.dart'
     as _i367;
 import 'package:client_events/src/features/event_editor/presentation/blocs/place_detail/place_detail_bloc.dart'
@@ -160,6 +174,7 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
   // initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
+    final eventCancelApiModule = _$EventCancelApiModule();
     final eventEditApiModule = _$EventEditApiModule();
     final eventMediaApiModule = _$EventMediaApiModule();
     final eventPlaceApiModule = _$EventPlaceApiModule();
@@ -169,6 +184,11 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
     final invitationApiModule = _$InvitationApiModule();
     gh.singleton<_i346.EventPhotoPicker>(
       () => const _i733.ImagePickerEventPhotoPicker(),
+    );
+    gh.lazySingleton<_i507.KezinEventCancelApi>(
+      () => eventCancelApiModule.eventCancelApi(
+        gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
+      ),
     );
     gh.lazySingleton<_i159.KezinEventEditApi>(
       () => eventEditApiModule.eventEditApi(
@@ -234,12 +254,22 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
       () =>
           _i902.EventEditRepositoryImpl(gh<_i310.EventEditRemoteDataSource>()),
     );
+    gh.singleton<_i1072.EventCancelRemoteDataSource>(
+      () => _i1072.EventCancelRemoteDataSourceImpl(
+        gh<_i507.KezinEventCancelApi>(),
+      ),
+    );
     gh.singleton<_i866.InvitationRemoteDataSource>(
       () =>
           _i866.InvitationRemoteDataSourceImpl(gh<_i769.KezinInvitationsApi>()),
     );
     gh.lazySingleton<_i1008.PickEventPhotosUseCase>(
       () => _i1008.PickEventPhotosUseCase(gh<_i346.EventPhotoPicker>()),
+    );
+    gh.singleton<_i96.EventCancelRepository>(
+      () => _i781.EventCancelRepositoryImpl(
+        gh<_i1072.EventCancelRemoteDataSource>(),
+      ),
     );
     gh.singleton<_i932.EventPhotoRemoteDataSource>(
       () =>
@@ -284,6 +314,9 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
     );
     gh.lazySingleton<_i230.LeaveWaitlistUseCase>(
       () => _i230.LeaveWaitlistUseCase(gh<_i882.ParticipationRepository>()),
+    );
+    gh.lazySingleton<_i950.CancelEventUseCase>(
+      () => _i950.CancelEventUseCase(gh<_i96.EventCancelRepository>()),
     );
     gh.singleton<_i446.EventPageRepository>(
       () =>
@@ -353,6 +386,15 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
     gh.singleton<_i788.EventPhotoRepository>(
       () => _i226.EventPhotoRepositoryImpl(
         gh<_i932.EventPhotoRemoteDataSource>(),
+      ),
+    );
+    gh.factoryParam<_i584.EventCancelBloc, String, dynamic>(
+      (
+        eventId,
+        _,
+      ) => _i584.EventCancelBloc(
+        eventId,
+        gh<_i950.CancelEventUseCase>(),
       ),
     );
     gh.lazySingleton<_i748.GetEventPageUseCase>(
@@ -435,6 +477,8 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
     );
   }
 }
+
+class _$EventCancelApiModule extends _i39.EventCancelApiModule {}
 
 class _$EventEditApiModule extends _i327.EventEditApiModule {}
 
