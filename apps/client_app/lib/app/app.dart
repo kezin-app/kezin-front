@@ -31,6 +31,7 @@ import 'package:client_feed/client_feed.dart';
 import 'package:client_preferences/client_preferences.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart';
+import 'package:dartz/dartz.dart' show unit;
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -64,6 +65,9 @@ class _AppState extends State<App> {
   /// (Story 102.10).
   late final RequestActionRegistry _requestActions = buildRequestActionRegistry(
     downloadExport: sl<OpenDataExportUseCase>().call,
+    cancelJoinRequest: (eventId) async => (await sl<CancelJoinRequestUseCase>()(
+      EventIdParams(eventId),
+    )).map((_) => unit),
   );
 
   late final ClientRouteRegistry _routeRegistry = buildClientRouteRegistry(
@@ -84,6 +88,7 @@ class _AppState extends State<App> {
     openEvent: _openEvent,
     openCreateEvent: _openCreateEvent,
     openEventQr: _openEventQr,
+    openPrivateLink: _openPrivateLink,
     savePendingIntent: (intent) async {
       final result = await sl<SavePendingIntentUseCase>()(intent);
       result.fold(
@@ -216,6 +221,10 @@ class _AppState extends State<App> {
     );
   }
 
+  /// «Ссылка-приглашение» of a Private Event (Story 106.1).
+  void _openPrivateLink(String eventId) =>
+      unawaited(_appRouter.push(PrivateLinkRoute(eventId: eventId)));
+
   /// "Download my data" (Story 102.8).
   void _openDataExport(DataExportRouteContract contract) =>
       unawaited(_appRouter.push(const DataExportRoute()));
@@ -259,6 +268,11 @@ class _AppState extends State<App> {
   void initState() {
     super.initState();
     registerPendingActions(_pendingActions, _routeRegistry);
+    // The publication of an event runs the checks before a first
+    // publication through the same gate as the join (Story 105.4).
+    if (!sl.isRegistered<BeforeFirstJoinGate>()) {
+      sl.registerSingleton<BeforeFirstJoinGate>(_beforeFirstJoinGate);
+    }
     _sessionEnd.bind(_apiClientFactory);
     _accountState.bind(_apiClientFactory);
     // A link of a cold start opens once the user is known (Story 103.8).

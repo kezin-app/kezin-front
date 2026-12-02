@@ -1,6 +1,7 @@
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:client_events/src/features/event_page/domain/entities/join_outcome.dart';
 import 'package:client_events/src/features/event_page/domain/entities/my_participation.dart';
+import 'package:client_events/src/features/event_page/domain/entities/participation_relation.dart';
 import 'package:client_events/src/features/event_page/domain/entities/user_gender.dart';
 import 'package:client_events/src/features/event_page/domain/failures/participation_failure.dart';
 import 'package:client_events/src/features/event_page/domain/usecases/cancel_join_request_use_case.dart';
@@ -182,7 +183,18 @@ class ParticipationBloc extends Bloc<ParticipationEvent, ParticipationState> {
         emit(_failed(failure, action));
       },
       (outcome) => switch (outcome) {
-        JoinSucceeded(:final participation) => emit(_succeeded(participation)),
+        JoinSucceeded(:final participation) => emit(
+          _succeeded(participation).copyWith(
+            // A join less than 24 h before the start asks for the
+            // confirmation right away (BRQ-05 A9).
+            confirmPrompts:
+                !waitlist &&
+                    participation.relation == ParticipationRelation.going &&
+                    participation.canConfirmAt(DateTime.now())
+                ? state.confirmPrompts + 1
+                : state.confirmPrompts,
+          ),
+        ),
         JoinDeclined() => emit(state.copyWith(running: null)),
       },
     );

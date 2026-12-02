@@ -113,14 +113,14 @@ void main() {
       );
     });
 
-    test('an address typed without a point is allowed in the Draft', () {
+    test('an address typed without a point is kept but needs a point', () {
       expect(
         check(
           validDraft().copyWith(
             location: const DraftLocation(address: 'Abay 10'),
           ),
-        ),
-        isEmpty,
+        ).keys,
+        {EventDraftField.location},
       );
     });
 
@@ -180,6 +180,44 @@ void main() {
         EventDraftIssue.tooLong,
       );
     });
+  });
+
+  test('an address without a map point needs one to publish', () {
+    expect(
+      check(
+        validDraft().copyWith(
+          location: const DraftLocation(address: 'Abay 10'),
+        ),
+      ),
+      {EventDraftField.location: EventDraftIssue.pointMissing},
+    );
+    expect(
+      check(
+        validDraft().copyWith(
+          location: const DraftLocation(
+            address: 'Abay 10',
+            latitude: 43.2,
+            longitude: 76.9,
+          ),
+        ),
+      ),
+      isEmpty,
+    );
+  });
+
+  test('a new client draft id is a version-4 uuid, each different', () {
+    final id = newClientDraftId();
+    expect(
+      id,
+      matches(
+        RegExp(
+          // A uuid pattern cannot be split.
+          // ignore: lines_longer_than_80_chars
+          r'^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$',
+        ),
+      ),
+    );
+    expect(newClientDraftId(), isNot(id));
   });
 
   test('capacity below 2 is refused (R4)', () {

@@ -30,7 +30,10 @@ class UpdateEventDraftUseCase
 
   @override
   FutureEither<EventDraft> call(UpdateEventDraftParams params) async {
-    final draft = EventDraftRules.normalize(params.draft);
+    final normalized = EventDraftRules.normalize(params.draft);
+    final draft = normalized.isBlank || normalized.clientDraftId != null
+        ? normalized
+        : normalized.copyWith(clientDraftId: newClientDraftId());
     try {
       if (draft.isBlank) {
         await _repository.clear(params.ownerId);

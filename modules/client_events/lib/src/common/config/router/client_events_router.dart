@@ -4,6 +4,7 @@ import 'package:client_events/src/features/event_editor/presentation/screens/eve
 import 'package:client_events/src/features/event_editor/presentation/screens/event_place_detail_screen.dart';
 import 'package:client_events/src/features/event_editor/presentation/screens/event_place_picker_screen.dart';
 import 'package:client_events/src/features/event_page/presentation/screens/event_page_screen.dart';
+import 'package:client_events/src/features/sharing/presentation/screens/private_link_screen.dart';
 import 'package:flutter/widgets.dart';
 
 part 'client_events_router.gr.dart';
@@ -14,6 +15,7 @@ class ClientEventsRouter extends RootStackRouter {
   List<AutoRoute> get routes => [
     ...clientEventsPublicRoutes,
     ...clientEventsOrganizerRoutes,
+    ...clientEventsSharingRoutes,
   ];
 }
 
@@ -40,5 +42,14 @@ final List<AutoRoute> clientEventsOrganizerRoutes = [
   AutoRoute(
     page: EventPlaceDetailRoute.page,
     path: ClientEventsNavigationPaths.eventPlaceDetail,
+  ),
+];
+
+/// Over the whole app, pushed by the `PrivateLinkRouteContract` opener of the
+/// client app (Story 106.1): the private link of an Organizer's event.
+final List<AutoRoute> clientEventsSharingRoutes = [
+  AutoRoute(
+    page: PrivateLinkRoute.page,
+    path: ClientEventsNavigationPaths.privateLink,
   ),
 ];

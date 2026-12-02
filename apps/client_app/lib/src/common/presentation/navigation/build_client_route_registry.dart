@@ -46,6 +46,9 @@ import 'package:shared/shared.dart';
 /// An [EventQrRouteContract] opens the Organizer's QR code through
 /// [openEventQr] (Story 108.1); without it the contract has no opener.
 ///
+/// A [PrivateLinkRouteContract] opens the private link screen through
+/// [openPrivateLink] for a signed-in user (Story 106.1).
+///
 /// A [DataExportRouteContract] opens "Download my data" through
 /// [openDataExport] (Story 102.8).
 ///
@@ -75,6 +78,7 @@ ClientRouteRegistry buildClientRouteRegistry(
   void Function(String eventId)? openEvent,
   void Function(CreateEventRouteContract contract)? openCreateEvent,
   void Function(String eventId)? openEventQr,
+  void Function(String eventId)? openPrivateLink,
   Future<void> Function(PendingIntent intent)? savePendingIntent,
   void Function(Object error, StackTrace stackTrace)? onSaveError,
   Duration saveTimeout = const Duration(seconds: 2),
@@ -193,6 +197,11 @@ ClientRouteRegistry buildClientRouteRegistry(
   if (openEventQr != null) {
     registry.register<EventQrRouteContract>(
       (contract) => openEventQr(contract.eventId),
+    );
+  }
+  if (openPrivateLink != null) {
+    registry.register<PrivateLinkRouteContract>(
+      (contract) => openPrivateLink(contract.eventId),
     );
   }
   if (openDataExport != null) {

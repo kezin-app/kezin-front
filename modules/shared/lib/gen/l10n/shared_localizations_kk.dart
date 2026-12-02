@@ -29,7 +29,7 @@ class SharedLocalizationsKk extends SharedLocalizations {
 
   @override
   String get errorSecureConnection =>
-      'Қауіпсіз байланыс орнату мүмкін болмады.';
+      'Сервермен байланыс орнату мүмкін болмады.';
 
   @override
   String get errorInvalidResponse => 'Сервер жауабын өңдеу мүмкін болмады.';

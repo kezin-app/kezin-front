@@ -279,3 +279,52 @@ class EventPlacePickerRouteArgs {
       endAt.hashCode ^
       key.hashCode;
 }
+
+/// generated route for
+/// [PrivateLinkScreen]
+class PrivateLinkRoute extends PageRouteInfo<PrivateLinkRouteArgs> {
+  PrivateLinkRoute({
+    required String eventId,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         PrivateLinkRoute.name,
+         args: PrivateLinkRouteArgs(eventId: eventId, key: key),
+         initialChildren: children,
+       );
+
+  static const String name = 'PrivateLinkRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<PrivateLinkRouteArgs>();
+      return WrappedRoute(
+        child: PrivateLinkScreen(eventId: args.eventId, key: args.key),
+      );
+    },
+  );
+}
+
+class PrivateLinkRouteArgs {
+  const PrivateLinkRouteArgs({required this.eventId, this.key});
+
+  final String eventId;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'PrivateLinkRouteArgs{eventId: $eventId, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! PrivateLinkRouteArgs) return false;
+    return eventId == other.eventId && key == other.key;
+  }
+
+  @override
+  int get hashCode => eventId.hashCode ^ key.hashCode;
+}

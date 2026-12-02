@@ -39,6 +39,7 @@ class ClientAppRouter extends RootStackRouter {
     // Over the whole app, pushed by the `EventQrRouteContract` opener (Story
     // 108.1): the Organizer's QR code.
     ...clientAttendanceRoutes,
+    ...clientEventsSharingRoutes,
     AutoRoute(page: ProfileWallRoute.page, path: '/profile-wall'),
     AutoRoute(page: RequestWallRoute.page, path: '/request-wall'),
     AutoRoute(

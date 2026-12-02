@@ -660,6 +660,62 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get eventEditorErrorPhotoAlt => 'Describe this photo';
 
   @override
+  String get eventEditorPublish => 'Publish';
+
+  @override
+  String get eventEditorPublishFixFields =>
+      'Fix the highlighted fields. Your draft is kept.';
+
+  @override
+  String get eventEditorPublished => 'Event published';
+
+  @override
+  String get eventEditorUnderReview =>
+      'Sent for review. We will notify you when it is decided.';
+
+  @override
+  String get eventEditorRestrictedTitle => 'You cannot publish events now';
+
+  @override
+  String get eventEditorRestrictedDescription =>
+      'Organizing is restricted on your account. Your draft is kept.';
+
+  @override
+  String get eventEditorRestrictedAppeal => 'Appeal';
+
+  @override
+  String get eventEditorRestrictedClose => 'Close';
+
+  @override
+  String get eventEditorProhibitedTitle => 'Publication refused';
+
+  @override
+  String get eventEditorProhibitedDescription =>
+      'The title or description breaks rule P19 of the Community Rules: events for sexual purposes or dating are not allowed. Change the text and try again.';
+
+  @override
+  String get eventEditorProhibitedEdit => 'Edit the text';
+
+  @override
+  String get eventEditorPhotoInvalid =>
+      'A photo cannot be used. Remove it and add it again.';
+
+  @override
+  String get eventEditorErrorPointMissing =>
+      'Choose the address from the search so the map point is set';
+
+  @override
+  String get eventPageUnderReview => 'Under review';
+
+  @override
+  String get eventPageReturnedToDraft => 'Returned to draft';
+
+  @override
+  String eventPageReturnReason(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
   String get eventActionJoin => 'Join';
 
   @override
@@ -763,6 +819,181 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get pendingJoinFullCancel => 'Not now';
+
+  @override
+  String get eventActionCancelRequest => 'Cancel request';
+
+  @override
+  String get eventActionLeaveWaitlist => 'Leave waitlist';
+
+  @override
+  String get eventActionConfirm => 'I\'m coming';
+
+  @override
+  String get eventActionReconfirm => 'Confirm again: I\'m coming';
+
+  @override
+  String get eventActionReconfirmHint =>
+      'The Organizer changed the date, time or place. Please confirm again.';
+
+  @override
+  String get eventActionGoingConfirmed => 'You are going, confirmed';
+
+  @override
+  String get eventActionConfirmPromptTitle => 'Are you coming?';
+
+  @override
+  String get eventActionConfirmPromptDescription =>
+      'The event starts within 24 hours. Let the Organizer know you are coming.';
+
+  @override
+  String get eventActionConfirmLater => 'Later';
+
+  @override
+  String get eventActionLeave => 'Leave';
+
+  @override
+  String get eventLeaveTitle => 'Leave this event?';
+
+  @override
+  String get eventLeaveSeatFreed => 'Your seat goes to someone else.';
+
+  @override
+  String get eventLeaveLateWithdrawal =>
+      'The event starts in less than 2 hours. Leaving now is recorded privately as a late withdrawal.';
+
+  @override
+  String get eventLeaveNoImpact =>
+      'The Organizer changed the event recently, so leaving has no impact on your record.';
+
+  @override
+  String get eventLeavePrivateNote =>
+      'The address, the participant list and the chat disappear for you at once.';
+
+  @override
+  String get eventLeaveConfirm => 'Leave';
+
+  @override
+  String get eventLeaveCancel => 'Stay';
+
+  @override
+  String get privateLinkTitle => 'Invite link';
+
+  @override
+  String get privateLinkLoadErrorTitle => 'Could not load the link';
+
+  @override
+  String get privateLinkLoadErrorDescription =>
+      'Check your connection and try again.';
+
+  @override
+  String get privateLinkRetry => 'Try again';
+
+  @override
+  String get privateLinkEmptyTitle => 'No invite link yet';
+
+  @override
+  String get privateLinkEmptyDescription =>
+      'Create a link and send it to the people you want to invite. It works until the event starts.';
+
+  @override
+  String get privateLinkCreate => 'Create link';
+
+  @override
+  String privateLinkValidUntil(DateTime date, DateTime time) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.Hm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'Valid until $dateString, $timeString';
+  }
+
+  @override
+  String privateLinkUses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people joined with it',
+      one: '1 person joined with it',
+      zero: 'No one has joined with it yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String privateLinkUsesOf(int count, int max) {
+    return '$count of $max joins used';
+  }
+
+  @override
+  String get privateLinkShare => 'Share link';
+
+  @override
+  String get privateLinkCopy => 'Copy link';
+
+  @override
+  String get privateLinkCopied => 'Copied';
+
+  @override
+  String get privateLinkExpiryLabel => 'Expiry date';
+
+  @override
+  String get privateLinkExpiryHelper =>
+      'Optional. The link never works after the event starts.';
+
+  @override
+  String get privateLinkPickerConfirm => 'Done';
+
+  @override
+  String get privateLinkMaxUsesLabel => 'Number of joins';
+
+  @override
+  String get privateLinkMaxUsesHelper => '0 means no limit.';
+
+  @override
+  String get privateLinkSaveLimits => 'Save limits';
+
+  @override
+  String get privateLinkRegenerate => 'Create a new link';
+
+  @override
+  String get privateLinkRegenerateTitle => 'Create a new link?';
+
+  @override
+  String get privateLinkRegenerateDescription =>
+      'The old link stops working at once.';
+
+  @override
+  String get privateLinkRevoke => 'Revoke link';
+
+  @override
+  String get privateLinkRevokeTitle => 'Revoke the link?';
+
+  @override
+  String get privateLinkRevokeDescription =>
+      'The link stops working at once. You can create a new one later.';
+
+  @override
+  String get privateLinkCancel => 'Cancel';
+
+  @override
+  String get privateLinkErrorExpiry =>
+      'The expiry date must be in the future and before the event starts.';
+
+  @override
+  String get privateLinkErrorMaxUses =>
+      'The limit cannot be lower than the number of people who already joined.';
+
+  @override
+  String get privateLinkErrorStarted =>
+      'The event has started, so its link can no longer be changed.';
+
+  @override
+  String get privateLinkErrorOffline => 'No connection. Try again.';
+
+  @override
+  String get privateLinkErrorGeneric => 'Something went wrong. Try again.';
 
   @override
   String get eventActionShowQr => 'Show QR';

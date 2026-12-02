@@ -33,6 +33,9 @@ sealed class ParticipationState with _$ParticipationState {
     /// moved on): the page reloads when it changes.
     @Default(0) int changes,
 
+    /// Counts the joins that ask for the confirmation right away (A9).
+    @Default(0) int confirmPrompts,
+
     /// Counts the times the server asked for the private gender.
     @Default(0) int genderRequests,
 

@@ -21,7 +21,9 @@ class EventEditorIssueTexts {
     );
     return EventEditorIssueTexts._({
       for (final entry in issues.entries)
-        if (showAll || entry.value != EventDraftIssue.required)
+        if (showAll ||
+            (entry.value != EventDraftIssue.required &&
+                entry.value != EventDraftIssue.pointMissing))
           entry.key: _text(context, entry.key, entry.value),
     });
   }
@@ -69,6 +71,7 @@ class EventEditorIssueTexts {
       EventDraftIssue.justificationRequired =>
         l10n.eventEditorErrorJustification,
       EventDraftIssue.restrictionEmpty => l10n.eventEditorErrorRestrictionEmpty,
+      EventDraftIssue.pointMissing => l10n.eventEditorErrorPointMissing,
     };
   }
 }

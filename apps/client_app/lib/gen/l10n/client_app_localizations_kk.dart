@@ -274,4 +274,7 @@ class ClientAppLocalizationsKk extends ClientAppLocalizations {
 
   @override
   String get pendingActionCreateEvent => 'кездесу құру';
+
+  @override
+  String get requestActionCancelRequest => 'Сұранысты болдырмау';
 }
