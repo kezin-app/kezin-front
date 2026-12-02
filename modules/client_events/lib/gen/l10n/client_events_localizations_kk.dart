@@ -1429,4 +1429,9 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get invitationGone => 'Бұл шақыру енді жарамсыз.';
+
+  @override
+  String eventPageChatEntryUnread(String count) {
+    return 'Чат · $count';
+  }
 }

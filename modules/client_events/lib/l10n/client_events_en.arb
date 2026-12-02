@@ -1862,5 +1862,14 @@
   "invitationGone": "This invitation is no longer active.",
   "@invitationGone": {
     "description": "Refusal INVITATION_NOT_ACTIVE or INVITATION_NOT_FOUND."
+  },
+  "eventPageChatEntryUnread": "Chat · {count}",
+  "@eventPageChatEntryUnread": {
+    "description": "The Chat entry with the unread count, capped at 99+ (BRQ-09 AC11).",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
   }
 }

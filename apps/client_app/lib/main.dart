@@ -8,9 +8,8 @@ import 'package:material_ui/material_ui.dart';
 Future<void> main() => AppErrorHandler.run(() async {
   WidgetsFlutterBinding.ensureInitialized();
   await configureDependencies();
-  final appVersion = await sl<GetAppInfoUseCase>()(const NoParams()).then(
-    (result) => result.fold((_) => null, (info) => info.version),
-  );
+  final appVersion = await sl<GetAppInfoUseCase>()(const NoParams())
+      .then((result) => result.fold((_) => null, (info) => info.version));
   final productAnalytics = ProductAnalyticsProvider(
     DioProductAnalyticsSender(
       baseUrl: Env.api.url,

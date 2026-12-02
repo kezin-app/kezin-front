@@ -6,6 +6,7 @@ import 'package:client_chats/src/features/event_chat/domain/repositories/chat_re
 import 'package:client_chats/src/features/event_chat/domain/repositories/chat_socket_gateway.dart';
 import 'package:equatable/equatable.dart';
 import 'package:injectable/injectable.dart';
+import 'package:shared/shared.dart';
 
 class WatchChatParams extends Equatable {
   const WatchChatParams({
@@ -36,10 +37,11 @@ class WatchChatParams extends Equatable {
 /// bloc's to drop: it compares message ids.
 @lazySingleton
 class WatchChatUseCase {
-  WatchChatUseCase(this._chats, this._socket);
+  WatchChatUseCase(this._chats, this._socket, this._unread);
 
   final ChatRepository _chats;
   final ChatSocketGateway _socket;
+  final ChatUnreadTracker _unread;
 
   Stream<ChatLiveEvent> call(WatchChatParams params) async* {
     var backoff = params.firstBackoff;
@@ -53,6 +55,9 @@ class WatchChatUseCase {
             final missed = await _catchUp(params);
             if (missed.isNotEmpty) yield ChatLiveCaughtUp(missed);
             continue;
+          }
+          if (event is ChatLiveUnreadChanged) {
+            _unread.setCount(event.eventId, event.unreadCount);
           }
           yield event;
           if (event is ChatLiveMembershipRevoked) {

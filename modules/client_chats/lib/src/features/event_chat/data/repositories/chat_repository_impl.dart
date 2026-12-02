@@ -81,6 +81,12 @@ class ChatRepositoryImpl implements ChatRepository {
             0,
       );
 
+  @override
+  FutureEither<int> getUnreadTotal() => _call(
+    'getUnreadTotal',
+    () async => (await _remote.getBadge())['unread_chat_messages'] as int? ?? 0,
+  );
+
   Future<Either<Failure, T>> _call<T>(
     String operation,
     Future<T> Function() request,
