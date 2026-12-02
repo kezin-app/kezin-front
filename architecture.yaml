@@ -23,6 +23,7 @@ groups:
     - admin_users
     - client_attendance
     - client_auth
+    - client_chats
     - client_events
     - client_feed
     - client_preferences
@@ -118,6 +119,14 @@ modules:
 
   client_auth:
     path: modules/client_auth
+    allow:
+      groups:
+        - core
+        - ui
+        - shared
+
+  client_chats:
+    path: modules/client_chats
     allow:
       groups:
         - core

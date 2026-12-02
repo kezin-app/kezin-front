@@ -11,6 +11,7 @@ import 'package:client_app/src/common/presentation/screens/splash_screen.dart';
 import 'package:client_app/src/common/presentation/screens/user_profile_screen.dart';
 import 'package:client_attendance/client_attendance.dart';
 import 'package:client_auth/client_auth.dart';
+import 'package:client_chats/client_chats.dart';
 import 'package:client_events/client_events.dart';
 import 'package:client_feed/client_feed.dart';
 import 'package:client_preferences/client_preferences.dart';
@@ -35,6 +36,7 @@ class ClientAppRouter extends RootStackRouter {
     ...clientProfilePublicRoutes,
     // Over the whole app, pushed by the `EventRouteContract` opener (Story
     // 103.2, D5): guests and users open the same event page.
+    ...clientChatsRoutes,
     ...clientEventsPublicRoutes,
     ...clientEventsOrganizerRoutes,
     // Over the whole app, pushed by the openers of the report, block and

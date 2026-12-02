@@ -932,6 +932,9 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get eventLeaveCancel => 'Stay';
 
   @override
+  String get eventPageChatEntry => 'Chat';
+
+  @override
   String get privateLinkTitle => 'Invite link';
 
   @override
@@ -1151,4 +1154,49 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get eventPageReport => 'Report';
+
+  @override
+  String get privateInviteTitle => 'Private event';
+
+  @override
+  String get privateInvitePrivate => 'Private';
+
+  @override
+  String privateInviteWhen(DateTime date, DateTime time) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.Hm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString, $timeString';
+  }
+
+  @override
+  String privateInviteOrganizer(String name) {
+    return 'Organizer: $name';
+  }
+
+  @override
+  String get privateInviteHidden =>
+      'The place and the participants are shown after you join.';
+
+  @override
+  String get privateInviteJoin => 'Join';
+
+  @override
+  String get privateInviteInvalidTitle => 'Invitation no longer valid';
+
+  @override
+  String get privateInviteInvalidDescription =>
+      'Ask the organizer for a new link.';
+
+  @override
+  String get privateInviteCancelledTitle => 'Event cancelled';
+
+  @override
+  String get privateInviteCancelledDescription =>
+      'The organizer cancelled this event.';
+
+  @override
+  String get pendingJoinPrivateLabel => 'joining this private event';
 }

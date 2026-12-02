@@ -259,6 +259,7 @@
   "eventLeavePrivateNote": "Адрес, список участников и чат сразу станут недоступны вам.",
   "eventLeaveConfirm": "Выйти",
   "eventLeaveCancel": "Остаться",
+  "eventPageChatEntry": "Чат",
   "privateLinkTitle": "Ссылка-приглашение",
   "privateLinkLoadErrorTitle": "Не удалось загрузить ссылку",
   "privateLinkLoadErrorDescription": "Проверьте соединение и попробуйте снова.",
@@ -321,5 +322,16 @@
   "eventSaveFailedRemove": "Не удалось убрать событие из сохранённых. Попробуйте ещё раз.",
   "pendingSaveLabel": "сохранением события",
   "eventPageMenu": "Ещё",
-  "eventPageReport": "Пожаловаться"
+  "eventPageReport": "Пожаловаться",
+  "privateInviteTitle": "Закрытая встреча",
+  "privateInvitePrivate": "Закрытая",
+  "privateInviteWhen": "{date}, {time}",
+  "privateInviteOrganizer": "Организатор: {name}",
+  "privateInviteHidden": "Место и участники станут видны после присоединения.",
+  "privateInviteJoin": "Присоединиться",
+  "privateInviteInvalidTitle": "Приглашение больше не действует",
+  "privateInviteInvalidDescription": "Попросите организатора прислать новую ссылку.",
+  "privateInviteCancelledTitle": "Встреча отменена",
+  "privateInviteCancelledDescription": "Организатор отменил эту встречу.",
+  "pendingJoinPrivateLabel": "присоединением к закрытой встрече"
 }

@@ -1,0 +1,43 @@
+{
+  "@@locale": "en",
+  "chatTitle": "Chat",
+  "chatClosed": "Chat is closed",
+  "chatMembersOnlyTitle": "Chat available to participants only",
+  "chatMembersOnlyDescription": "Join the event to take part in its chat.",
+  "chatNotFoundTitle": "Chat not found",
+  "chatNotFoundDescription": "This event has no chat.",
+  "chatLoadFailedTitle": "Could not load the chat",
+  "chatLoadFailedDescription": "Check your connection and try again.",
+  "chatRetryLoad": "Try again",
+  "chatEmptyTitle": "No messages yet",
+  "chatEmptyDescription": "Write the first message.",
+  "chatComposerPlaceholder": "Write a message",
+  "chatRateLimited": "You're sending too fast",
+  "chatRestrictedUntil": "You can't write in chats until {date}",
+  "@chatRestrictedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "chatRestricted": "You can't write in chats right now",
+  "chatLinkWarning": "Check links before opening",
+  "chatRetry": "Not sent — retry",
+  "chatRemovedMessage": "Message removed by moderator",
+  "chatOrganizerLabel": "Organizer",
+  "chatOrganizerBlockedBanner": "You've blocked the organizer — you may miss updates",
+  "chatCounter": "{count} / {max}",
+  "@chatCounter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "chatNotSent": "The message was not sent",
+  "chatReadOnlyNotice": "The chat has just closed"
+}

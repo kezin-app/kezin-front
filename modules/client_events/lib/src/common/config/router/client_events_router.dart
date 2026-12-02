@@ -5,6 +5,7 @@ import 'package:client_events/src/features/event_editor/presentation/screens/eve
 import 'package:client_events/src/features/event_editor/presentation/screens/event_place_detail_screen.dart';
 import 'package:client_events/src/features/event_editor/presentation/screens/event_place_picker_screen.dart';
 import 'package:client_events/src/features/event_page/presentation/screens/event_page_screen.dart';
+import 'package:client_events/src/features/sharing/presentation/screens/private_invite_screen.dart';
 import 'package:client_events/src/features/sharing/presentation/screens/private_link_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -61,5 +62,9 @@ final List<AutoRoute> clientEventsSharingRoutes = [
   AutoRoute(
     page: PrivateLinkRoute.page,
     path: ClientEventsNavigationPaths.privateLink,
+  ),
+  AutoRoute(
+    page: PrivateInviteRoute.page,
+    path: ClientEventsNavigationPaths.privateInvite,
   ),
 ];

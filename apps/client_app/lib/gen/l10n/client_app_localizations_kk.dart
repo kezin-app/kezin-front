@@ -277,4 +277,7 @@ class ClientAppLocalizationsKk extends ClientAppLocalizations {
 
   @override
   String get requestActionCancelRequest => 'Сұранысты болдырмау';
+
+  @override
+  String get pendingActionOpenChat => 'чатты ашу';
 }

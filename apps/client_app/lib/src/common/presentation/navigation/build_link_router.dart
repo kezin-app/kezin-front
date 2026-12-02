@@ -3,7 +3,7 @@ import 'package:shared/shared.dart';
 
 /// The links the client app opens (Story 103.8): `/e/{event_id}` and
 /// `/u/{user_id}` (Q-INVITATIONS-2; the profile path is Story 103.8 D1).
-/// Story 106.3 registers `/i/{token}` here.
+/// `/i/{token}` is the private link of Story 106.3.
 LinkRouter buildLinkRouter() => LinkRouter(
   patterns: [
     // The event page (Story 103.2): guests and users alike, no sign-in.
@@ -11,6 +11,12 @@ LinkRouter buildLinkRouter() => LinkRouter(
       name: 'event',
       prefix: 'e',
       contract: EventRouteContract.new,
+    ),
+    // A private link (Story 106.3): guests and users alike.
+    LinkPattern.withId(
+      name: 'private_invite',
+      prefix: 'i',
+      contract: PrivateInviteRouteContract.new,
     ),
     LinkPattern.withId(
       name: 'profile',

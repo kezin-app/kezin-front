@@ -936,6 +936,9 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String get eventLeaveCancel => 'Қалу';
 
   @override
+  String get eventPageChatEntry => 'Чат';
+
+  @override
   String get privateLinkTitle => 'Шақыру сілтемесі';
 
   @override
@@ -1156,4 +1159,49 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get eventPageReport => 'Шағымдану';
+
+  @override
+  String get privateInviteTitle => 'Жабық кездесу';
+
+  @override
+  String get privateInvitePrivate => 'Жабық';
+
+  @override
+  String privateInviteWhen(DateTime date, DateTime time) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.Hm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString, $timeString';
+  }
+
+  @override
+  String privateInviteOrganizer(String name) {
+    return 'Ұйымдастырушы: $name';
+  }
+
+  @override
+  String get privateInviteHidden =>
+      'Орын мен қатысушылар қосылғаннан кейін көрінеді.';
+
+  @override
+  String get privateInviteJoin => 'Қосылу';
+
+  @override
+  String get privateInviteInvalidTitle => 'Шақыру енді жарамсыз';
+
+  @override
+  String get privateInviteInvalidDescription =>
+      'Ұйымдастырушыдан жаңа сілтеме сұраңыз.';
+
+  @override
+  String get privateInviteCancelledTitle => 'Кездесу бас тартылды';
+
+  @override
+  String get privateInviteCancelledDescription =>
+      'Ұйымдастырушы бұл кездесуді өшірді.';
+
+  @override
+  String get pendingJoinPrivateLabel => 'жабық кездесуге қосылу';
 }

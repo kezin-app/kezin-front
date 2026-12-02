@@ -27,6 +27,7 @@ import 'package:client_app/src/common/presentation/widgets/maintenance_scope.dar
 import 'package:client_app/src/common/presentation/widgets/mandatory_update_overlay.dart';
 import 'package:client_attendance/client_attendance.dart';
 import 'package:client_auth/client_auth.dart';
+import 'package:client_chats/client_chats.dart';
 import 'package:client_events/client_events.dart';
 import 'package:client_feed/client_feed.dart';
 import 'package:client_preferences/client_preferences.dart';
@@ -88,11 +89,13 @@ class _AppState extends State<App> {
     openRequestWall: _openRequestWall,
     openMyRequests: _openMyRequests,
     openEvent: _openEvent,
+    openChat: _openChat,
     openCreateEvent: _openCreateEvent,
     openReport: _openReport,
     openGuestComplaint: _openGuestComplaint,
     openEventQr: _openEventQr,
     openPrivateLink: _openPrivateLink,
+    openPrivateInvite: _openPrivateInvite,
     savePendingIntent: (intent) async {
       final result = await sl<SavePendingIntentUseCase>()(intent);
       result.fold(
@@ -233,6 +236,10 @@ class _AppState extends State<App> {
   void _openEvent(String eventId) =>
       unawaited(_appRouter.push(EventPageRoute(eventId: eventId)));
 
+  /// The chat of an event, for a signed-in user (Story 109.1).
+  void _openChat(String eventId) =>
+      unawaited(_appRouter.push(ChatRoute(eventId: eventId)));
+
   /// The Organizer's QR code of an event (Story 108.1).
   void _openEventQr(String eventId) =>
       unawaited(_appRouter.push(EventQrRoute(eventId: eventId)));
@@ -253,6 +260,16 @@ class _AppState extends State<App> {
   /// itself can be reported without an account.
   void _openGuestComplaint(ReportRouteContract contract) =>
       unawaited(_appRouter.push(GuestComplaintRoute(contract: contract)));
+
+  /// A private link (Story 106.3); a guest joins through sign-in.
+  void _openPrivateInvite(String token) => unawaited(
+    _appRouter.push(
+      PrivateInviteRoute(
+        token: token,
+        isGuest: _userBloc.state.user == null,
+      ),
+    ),
+  );
 
   /// The report form (Story 111.1).
   void _openReport(ReportRouteContract contract) =>

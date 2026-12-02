@@ -1,0 +1,43 @@
+{
+  "@@locale": "ru",
+  "chatTitle": "Чат",
+  "chatClosed": "Чат закрыт",
+  "chatMembersOnlyTitle": "Чат доступен только участникам",
+  "chatMembersOnlyDescription": "Присоединитесь к встрече, чтобы участвовать в её чате.",
+  "chatNotFoundTitle": "Чат не найден",
+  "chatNotFoundDescription": "У этой встречи нет чата.",
+  "chatLoadFailedTitle": "Не удалось загрузить чат",
+  "chatLoadFailedDescription": "Проверьте соединение и повторите попытку.",
+  "chatRetryLoad": "Повторить",
+  "chatEmptyTitle": "Сообщений пока нет",
+  "chatEmptyDescription": "Напишите первое сообщение.",
+  "chatComposerPlaceholder": "Написать сообщение",
+  "chatRateLimited": "Вы отправляете слишком быстро",
+  "chatRestrictedUntil": "Вы не можете писать в чатах до {date}",
+  "@chatRestrictedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "chatRestricted": "Сейчас вы не можете писать в чатах",
+  "chatLinkWarning": "Проверяйте ссылки перед открытием",
+  "chatRetry": "Не отправлено — повторить",
+  "chatRemovedMessage": "Сообщение удалено модератором",
+  "chatOrganizerLabel": "Организатор",
+  "chatOrganizerBlockedBanner": "Вы заблокировали организатора — можете пропустить обновления",
+  "chatCounter": "{count} / {max}",
+  "@chatCounter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "chatNotSent": "Сообщение не отправлено",
+  "chatReadOnlyNotice": "Чат только что закрылся"
+}
