@@ -29,7 +29,7 @@ class SharedLocalizationsEn extends SharedLocalizations {
 
   @override
   String get errorSecureConnection =>
-      'A secure connection could not be established.';
+      'A connection to the server could not be established.';
 
   @override
   String get errorInvalidResponse =>
