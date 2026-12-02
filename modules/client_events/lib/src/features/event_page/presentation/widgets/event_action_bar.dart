@@ -86,12 +86,12 @@ class EventActionBar extends StatelessWidget {
                     ),
                     onAppeal: onAppeal,
                   ),
-                  EventActionWaitlisted(:final position) => _StatusText(
-                    text: position == null
-                        ? context.l10n.eventActionWaitlisted
-                        : context.l10n.eventActionWaitlistedPosition(
-                            position,
-                          ),
+                  EventActionWaitlisted(:final position) => _WaitlistedArea(
+                    position: position,
+                    loading: state.running == ParticipationAction.leaveWaitlist,
+                    onLeave: () => context.read<ParticipationBloc>().add(
+                      const ParticipationEvent.waitlistLeft(),
+                    ),
                   ),
                   EventActionGoing() => _StatusText(
                     text: context.l10n.eventActionGoing,
@@ -225,6 +225,42 @@ class _JoinArea extends StatelessWidget {
           label: l10n.eventActionJoin,
           loading: loading,
           onPressed: onPressed,
+        ),
+      ],
+    );
+  }
+}
+
+/// The waitlist place with its position and "Leave waitlist" (BRQ-05 S3).
+class _WaitlistedArea extends StatelessWidget {
+  const _WaitlistedArea({
+    required this.position,
+    required this.loading,
+    required this.onLeave,
+  });
+
+  final int? position;
+  final bool loading;
+  final VoidCallback onLeave;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final position = this.position;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: KezinSpacing.spacing12,
+      children: [
+        _StatusText(
+          text: position == null
+              ? l10n.eventActionWaitlisted
+              : l10n.eventActionWaitlistedPosition(position),
+        ),
+        KezinButton(
+          label: l10n.eventActionLeaveWaitlist,
+          type: KezinButtonType.outlined,
+          loading: loading,
+          onPressed: onLeave,
         ),
       ],
     );

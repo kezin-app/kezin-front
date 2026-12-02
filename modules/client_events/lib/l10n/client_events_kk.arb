@@ -209,5 +209,6 @@
   "pendingJoinFullTitle": "Орындар қалмады. Күту тізіміне қосылу керек пе?",
   "pendingJoinFullConfirm": "Күту тізіміне қосылу",
   "pendingJoinFullCancel": "Қазір емес",
-  "eventActionCancelRequest": "Сұранысты болдырмау"
+  "eventActionCancelRequest": "Сұранысты болдырмау",
+  "eventActionLeaveWaitlist": "Күту тізімінен шығу"
 }

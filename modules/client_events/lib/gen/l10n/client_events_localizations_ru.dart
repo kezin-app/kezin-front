@@ -774,4 +774,7 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
 
   @override
   String get eventActionCancelRequest => 'Отменить запрос';
+
+  @override
+  String get eventActionLeaveWaitlist => 'Выйти из листа ожидания';
 }

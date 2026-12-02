@@ -766,4 +766,7 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get eventActionCancelRequest => 'Cancel request';
+
+  @override
+  String get eventActionLeaveWaitlist => 'Leave waitlist';
 }
