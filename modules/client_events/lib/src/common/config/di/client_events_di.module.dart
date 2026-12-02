@@ -93,7 +93,7 @@ import 'package:client_events/src/features/event_editor/domain/usecases/update_e
 import 'package:client_events/src/features/event_editor/domain/usecases/upload_event_photo_use_case.dart'
     as _i475;
 import 'package:client_events/src/features/event_editor/presentation/blocs/address_search/address_search_bloc.dart'
-    as _i1019;
+    as _i1020;
 import 'package:client_events/src/features/event_editor/presentation/blocs/event_editor/event_editor_bloc.dart'
     as _i367;
 import 'package:client_events/src/features/event_editor/presentation/blocs/place_detail/place_detail_bloc.dart'
@@ -116,12 +116,16 @@ import 'package:client_events/src/features/event_page/data/repositories/event_me
     as _i31;
 import 'package:client_events/src/features/event_page/data/repositories/event_page_repository_impl.dart'
     as _i925;
+import 'package:client_events/src/features/event_page/data/repositories/event_save_repository_impl.dart'
+    as _i833;
 import 'package:client_events/src/features/event_page/data/repositories/participation_repository_impl.dart'
     as _i89;
 import 'package:client_events/src/features/event_page/domain/repositories/event_members_repository.dart'
     as _i71;
 import 'package:client_events/src/features/event_page/domain/repositories/event_page_repository.dart'
     as _i446;
+import 'package:client_events/src/features/event_page/domain/repositories/event_save_repository.dart'
+    as _i954;
 import 'package:client_events/src/features/event_page/domain/repositories/participation_repository.dart'
     as _i882;
 import 'package:client_events/src/features/event_page/domain/usecases/cancel_join_request_use_case.dart'
@@ -142,12 +146,16 @@ import 'package:client_events/src/features/event_page/domain/usecases/leave_wait
     as _i230;
 import 'package:client_events/src/features/event_page/domain/usecases/list_event_members_use_case.dart'
     as _i11;
+import 'package:client_events/src/features/event_page/domain/usecases/set_event_saved_use_case.dart'
+    as _i1005;
 import 'package:client_events/src/features/event_page/domain/usecases/share_event_use_case.dart'
     as _i591;
 import 'package:client_events/src/features/event_page/presentation/blocs/event_members/event_members_bloc.dart'
     as _i644;
 import 'package:client_events/src/features/event_page/presentation/blocs/event_page/event_page_bloc.dart'
     as _i296;
+import 'package:client_events/src/features/event_page/presentation/blocs/event_save/event_save_bloc.dart'
+    as _i1019;
 import 'package:client_events/src/features/event_page/presentation/blocs/event_share/event_share_bloc.dart'
     as _i692;
 import 'package:client_events/src/features/event_page/presentation/blocs/participation/participation_bloc.dart'
@@ -226,6 +234,9 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
         gh<_i540.KezinParticipationApi>(),
       ),
     );
+    gh.singleton<_i954.EventSaveRepository>(
+      () => _i833.EventSaveRepositoryImpl(gh<_i283.KezinEventPageApi>()),
+    );
     gh.singleton<_i285.EventPageRemoteDataSource>(
       () => _i285.EventPageRemoteDataSourceImpl(gh<_i283.KezinEventPageApi>()),
     );
@@ -234,6 +245,9 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
     );
     gh.lazySingleton<_i675.UpdateEventDraftUseCase>(
       () => _i675.UpdateEventDraftUseCase(gh<_i309.EventDraftRepository>()),
+    );
+    gh.lazySingleton<_i1005.SetEventSavedUseCase>(
+      () => _i1005.SetEventSavedUseCase(gh<_i954.EventSaveRepository>()),
     );
     gh.singleton<_i740.EventPlaceRemoteDataSource>(
       () =>
@@ -299,6 +313,15 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
     );
     gh.lazySingleton<_i230.LeaveWaitlistUseCase>(
       () => _i230.LeaveWaitlistUseCase(gh<_i882.ParticipationRepository>()),
+    );
+    gh.factoryParam<_i1019.EventSaveBloc, String, dynamic>(
+      (
+        eventId,
+        _,
+      ) => _i1019.EventSaveBloc(
+        eventId,
+        gh<_i1005.SetEventSavedUseCase>(),
+      ),
     );
     gh.singleton<_i446.EventPageRepository>(
       () =>
@@ -434,8 +457,8 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
         gh<_i176.ListEventPlacesUseCase>(),
       ),
     );
-    gh.factory<_i1019.AddressSearchBloc>(
-      () => _i1019.AddressSearchBloc(gh<_i450.SearchEventAddressesUseCase>()),
+    gh.factory<_i1020.AddressSearchBloc>(
+      () => _i1020.AddressSearchBloc(gh<_i450.SearchEventAddressesUseCase>()),
     );
     gh.factoryParam<_i296.EventPageBloc, String, dynamic>(
       (

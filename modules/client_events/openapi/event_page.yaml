@@ -40,8 +40,65 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/EventDetailResponse'
+  /v1/events/{event_id}/saved:
+    put:
+      operationId: events_save_event
+      tags:
+      - events
+      summary: Save an event
+      description: 'Idempotent. Errors: EVENT_NOT_FOUND (404). Trace: BRQ-03 S1.4, A5; Decision Q-SAVE.'
+      security:
+      - UserBearer: []
+      parameters:
+      - name: event_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: OK.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventSaveResponse'
+    delete:
+      operationId: events_unsave_event
+      tags:
+      - events
+      summary: Remove an event from saved
+      description: 'Idempotent; works for cancelled or no longer visible events too. Trace: BRQ-03 S1.4; Decision Q-SAVE.'
+      security:
+      - UserBearer: []
+      parameters:
+      - name: event_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: OK.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventSaveResponse'
 components:
   schemas:
+    EventSaveResponse:
+      type: object
+      additionalProperties: true
+      required:
+      - event_id
+      - is_saved
+      properties:
+        event_id:
+          type: string
+          format: uuid
+        is_saved:
+          type: boolean
     EventDetailResponse:
       type: object
       additionalProperties: true

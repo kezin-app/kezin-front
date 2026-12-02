@@ -1909,6 +1909,36 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'The QR code works from 1 hour before the start until 2 hours after the end.'**
   String get eventActionQrWindow;
+
+  /// Semantic label of the Save icon (BRQ-03 S1.4).
+  ///
+  /// In en, this message translates to:
+  /// **'Save event'**
+  String get eventSaveAdd;
+
+  /// Semantic label of the Save icon of a saved event.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from saved'**
+  String get eventSaveRemove;
+
+  /// Snackbar when saving failed and the icon went back.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the event. Try again.'**
+  String get eventSaveFailedAdd;
+
+  /// Snackbar when removing failed and the icon went back.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not remove the event from saved. Try again.'**
+  String get eventSaveFailedRemove;
+
+  /// The pending save action in the sentence "Continue with <label>?" after sign-in (BRQ-03 A5, BRQ-01 AC4).
+  ///
+  /// In en, this message translates to:
+  /// **'saving this event'**
+  String get pendingSaveLabel;
 }
 
 class _ClientEventsLocalizationsDelegate
