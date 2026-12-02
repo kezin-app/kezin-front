@@ -833,4 +833,27 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
 
   @override
   String get eventActionLeaveWaitlist => 'Выйти из листа ожидания';
+
+  @override
+  String get eventActionConfirm => 'Я приду';
+
+  @override
+  String get eventActionReconfirm => 'Подтвердить снова: я приду';
+
+  @override
+  String get eventActionReconfirmHint =>
+      'Организатор изменил дату, время или место. Подтвердите ещё раз.';
+
+  @override
+  String get eventActionGoingConfirmed => 'Вы идёте, подтверждено участие';
+
+  @override
+  String get eventActionConfirmPromptTitle => 'Вы придёте?';
+
+  @override
+  String get eventActionConfirmPromptDescription =>
+      'Событие начнётся в ближайшие 24 часа. Сообщите Организатору, что придёте.';
+
+  @override
+  String get eventActionConfirmLater => 'Позже';
 }

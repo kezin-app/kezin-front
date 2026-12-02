@@ -226,5 +226,12 @@
   "pendingJoinFullConfirm": "Күту тізіміне қосылу",
   "pendingJoinFullCancel": "Қазір емес",
   "eventActionCancelRequest": "Сұранысты болдырмау",
-  "eventActionLeaveWaitlist": "Күту тізімінен шығу"
+  "eventActionLeaveWaitlist": "Күту тізімінен шығу",
+  "eventActionConfirm": "Мен барамын",
+  "eventActionReconfirm": "Қайта растау: мен барамын",
+  "eventActionReconfirmHint": "Ұйымдастырушы күнді, уақытты немесе орынды өзгертті. Қайта растаңыз.",
+  "eventActionGoingConfirmed": "Сіз барасыз, қатысу расталды",
+  "eventActionConfirmPromptTitle": "Сіз келесіз бе?",
+  "eventActionConfirmPromptDescription": "Іс-шара 24 сағат ішінде басталады. Ұйымдастырушыға барарыңызды хабарлаңыз.",
+  "eventActionConfirmLater": "Кейінірек"
 }

@@ -828,4 +828,27 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get eventActionLeaveWaitlist => 'Күту тізімінен шығу';
+
+  @override
+  String get eventActionConfirm => 'Мен барамын';
+
+  @override
+  String get eventActionReconfirm => 'Қайта растау: мен барамын';
+
+  @override
+  String get eventActionReconfirmHint =>
+      'Ұйымдастырушы күнді, уақытты немесе орынды өзгертті. Қайта растаңыз.';
+
+  @override
+  String get eventActionGoingConfirmed => 'Сіз барасыз, қатысу расталды';
+
+  @override
+  String get eventActionConfirmPromptTitle => 'Сіз келесіз бе?';
+
+  @override
+  String get eventActionConfirmPromptDescription =>
+      'Іс-шара 24 сағат ішінде басталады. Ұйымдастырушыға барарыңызды хабарлаңыз.';
+
+  @override
+  String get eventActionConfirmLater => 'Кейінірек';
 }

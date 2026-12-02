@@ -1095,5 +1095,33 @@
   "eventActionLeaveWaitlist": "Leave waitlist",
   "@eventActionLeaveWaitlist": {
     "description": "Leaves the waitlist of the event (BRQ-05 S3, 4.6)."
+  },
+  "eventActionConfirm": "I'm coming",
+  "@eventActionConfirm": {
+    "description": "Confirms attendance inside the 24 h window (BRQ-05 S4, R7)."
+  },
+  "eventActionReconfirm": "Confirm again: I'm coming",
+  "@eventActionReconfirm": {
+    "description": "Confirms again after the Organizer changed the details (BRQ-05 A8)."
+  },
+  "eventActionReconfirmHint": "The Organizer changed the date, time or place. Please confirm again.",
+  "@eventActionReconfirmHint": {
+    "description": "Hint above the re-confirm button (BRQ-05 A8)."
+  },
+  "eventActionGoingConfirmed": "You are going, confirmed",
+  "@eventActionGoingConfirmed": {
+    "description": "Status of a participant who confirmed attendance (BRQ-05 S4 step 2)."
+  },
+  "eventActionConfirmPromptTitle": "Are you coming?",
+  "@eventActionConfirmPromptTitle": {
+    "description": "Title of the confirmation asked right after a join less than 24 h before the start (BRQ-05 A9)."
+  },
+  "eventActionConfirmPromptDescription": "The event starts within 24 hours. Let the Organizer know you are coming.",
+  "@eventActionConfirmPromptDescription": {
+    "description": "Description of the confirmation prompt."
+  },
+  "eventActionConfirmLater": "Later",
+  "@eventActionConfirmLater": {
+    "description": "Postpones the confirmation; it stays available on the page."
   }
 }
