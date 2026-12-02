@@ -7,6 +7,7 @@ import 'package:client_events/src/features/event_editor/domain/entities/event_dr
 /// value as unreadable.
 extension EventDraftJson on EventDraft {
   Map<String, Object?> toJson() => {
+    'client_draft_id': clientDraftId,
     'visibility': visibility?.wire,
     'title': title,
     'description': description,
@@ -67,6 +68,7 @@ extension EventDraftJson on EventDraft {
     final location = json['location'];
     final meetingPoint = json['meeting_point'];
     return EventDraft(
+      clientDraftId: json['client_draft_id'] as String?,
       visibility: DraftVisibility.fromWire(json['visibility']),
       title: (json['title'] as String?) ?? '',
       description: (json['description'] as String?) ?? '',

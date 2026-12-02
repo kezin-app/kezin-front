@@ -30,4 +30,9 @@ sealed class EventEditorEvent with _$EventEditorEvent {
   /// Removes a refused photo's reason from the list.
   const factory EventEditorEvent.uploadDismissed(String localId) =
       _UploadDismissed;
+
+  /// Publish: checks every field, the acknowledgments, then publishes.
+  const factory EventEditorEvent.publishRequested({
+    required String languageCode,
+  }) = _PublishRequested;
 }

@@ -246,6 +246,33 @@ void main() {
       expect(find.textContaining('going'), findsNothing);
     });
 
+    testWidgets('an event under review is marked and has no seats (AC9)', (
+      tester,
+    ) async {
+      answer(Right(eventDetail(state: EventLifecycle.underReview)));
+      await pump(tester);
+
+      expect(text('Under review'), findsOneWidget);
+      expect(find.textContaining('going'), findsNothing);
+    });
+
+    testWidgets('a declined event is back in Draft with the reason (S4.2)', (
+      tester,
+    ) async {
+      answer(
+        Right(
+          eventDetail(
+            state: EventLifecycle.draft,
+            returnReason: 'The description is too short',
+          ),
+        ),
+      );
+      await pump(tester);
+
+      expect(text('Returned to draft'), findsOneWidget);
+      expect(text('Reason: The description is too short'), findsOneWidget);
+    });
+
     testWidgets('a cancelled event shows its reason', (tester) async {
       answer(
         Right(

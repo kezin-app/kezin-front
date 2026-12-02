@@ -450,7 +450,8 @@ as String,
 /// @nodoc
 mixin _$EventDraft {
 
- DraftVisibility? get visibility; String get title; String get description; String? get categoryId; DateTime? get startAt; DateTime? get endAt; DraftLocation? get location; DraftMeetingPoint? get meetingPoint; int? get capacity; DraftJoinPolicy get joinPolicy;/// True while the policy was switched to Approval by rule A5, so the
+/// Idempotency key of the publication, assigned with the first save.
+ String? get clientDraftId; DraftVisibility? get visibility; String get title; String get description; String? get categoryId; DateTime? get startAt; DateTime? get endAt; DraftLocation? get location; DraftMeetingPoint? get meetingPoint; int? get capacity; DraftJoinPolicy get joinPolicy;/// True while the policy was switched to Approval by rule A5, so the
 /// form explains why.
  bool get joinPolicyAdjusted; Set<DraftLanguage> get languages; DraftRestriction? get restriction; DraftSkillLevel? get skillLevel; String get equipment;/// Up to 5 photos; the first is the cover (BRQ-04 R7).
  List<DraftPhoto> get photos;
@@ -465,20 +466,20 @@ $EventDraftCopyWith<EventDraft> get copyWith => _$EventDraftCopyWithImpl<EventDr
 @override
 bool operator ==(Object other) {
   final _this = this as EventDraft;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventDraft&&(identical(other.visibility, _this.visibility) || other.visibility == _this.visibility)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId)&&(identical(other.startAt, _this.startAt) || other.startAt == _this.startAt)&&(identical(other.endAt, _this.endAt) || other.endAt == _this.endAt)&&(identical(other.location, _this.location) || other.location == _this.location)&&(identical(other.meetingPoint, _this.meetingPoint) || other.meetingPoint == _this.meetingPoint)&&(identical(other.capacity, _this.capacity) || other.capacity == _this.capacity)&&(identical(other.joinPolicy, _this.joinPolicy) || other.joinPolicy == _this.joinPolicy)&&(identical(other.joinPolicyAdjusted, _this.joinPolicyAdjusted) || other.joinPolicyAdjusted == _this.joinPolicyAdjusted)&&const DeepCollectionEquality().equals(other.languages, _this.languages)&&(identical(other.restriction, _this.restriction) || other.restriction == _this.restriction)&&(identical(other.skillLevel, _this.skillLevel) || other.skillLevel == _this.skillLevel)&&(identical(other.equipment, _this.equipment) || other.equipment == _this.equipment)&&const DeepCollectionEquality().equals(other.photos, _this.photos));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventDraft&&(identical(other.clientDraftId, _this.clientDraftId) || other.clientDraftId == _this.clientDraftId)&&(identical(other.visibility, _this.visibility) || other.visibility == _this.visibility)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId)&&(identical(other.startAt, _this.startAt) || other.startAt == _this.startAt)&&(identical(other.endAt, _this.endAt) || other.endAt == _this.endAt)&&(identical(other.location, _this.location) || other.location == _this.location)&&(identical(other.meetingPoint, _this.meetingPoint) || other.meetingPoint == _this.meetingPoint)&&(identical(other.capacity, _this.capacity) || other.capacity == _this.capacity)&&(identical(other.joinPolicy, _this.joinPolicy) || other.joinPolicy == _this.joinPolicy)&&(identical(other.joinPolicyAdjusted, _this.joinPolicyAdjusted) || other.joinPolicyAdjusted == _this.joinPolicyAdjusted)&&const DeepCollectionEquality().equals(other.languages, _this.languages)&&(identical(other.restriction, _this.restriction) || other.restriction == _this.restriction)&&(identical(other.skillLevel, _this.skillLevel) || other.skillLevel == _this.skillLevel)&&(identical(other.equipment, _this.equipment) || other.equipment == _this.equipment)&&const DeepCollectionEquality().equals(other.photos, _this.photos));
 }
 
 
 @override
 int get hashCode {
   final _this = this as EventDraft;
-  return Object.hash(runtimeType,_this.visibility,_this.title,_this.description,_this.categoryId,_this.startAt,_this.endAt,_this.location,_this.meetingPoint,_this.capacity,_this.joinPolicy,_this.joinPolicyAdjusted,const DeepCollectionEquality().hash(_this.languages),_this.restriction,_this.skillLevel,_this.equipment,const DeepCollectionEquality().hash(_this.photos));
+  return Object.hash(runtimeType,_this.clientDraftId,_this.visibility,_this.title,_this.description,_this.categoryId,_this.startAt,_this.endAt,_this.location,_this.meetingPoint,_this.capacity,_this.joinPolicy,_this.joinPolicyAdjusted,const DeepCollectionEquality().hash(_this.languages),_this.restriction,_this.skillLevel,_this.equipment,const DeepCollectionEquality().hash(_this.photos));
 }
 
 @override
 String toString() {
   final _this = this as EventDraft;
-  return 'EventDraft(visibility: ${_this.visibility}, title: ${_this.title}, description: ${_this.description}, categoryId: ${_this.categoryId}, startAt: ${_this.startAt}, endAt: ${_this.endAt}, location: ${_this.location}, meetingPoint: ${_this.meetingPoint}, capacity: ${_this.capacity}, joinPolicy: ${_this.joinPolicy}, joinPolicyAdjusted: ${_this.joinPolicyAdjusted}, languages: ${_this.languages}, restriction: ${_this.restriction}, skillLevel: ${_this.skillLevel}, equipment: ${_this.equipment}, photos: ${_this.photos})';
+  return 'EventDraft(clientDraftId: ${_this.clientDraftId}, visibility: ${_this.visibility}, title: ${_this.title}, description: ${_this.description}, categoryId: ${_this.categoryId}, startAt: ${_this.startAt}, endAt: ${_this.endAt}, location: ${_this.location}, meetingPoint: ${_this.meetingPoint}, capacity: ${_this.capacity}, joinPolicy: ${_this.joinPolicy}, joinPolicyAdjusted: ${_this.joinPolicyAdjusted}, languages: ${_this.languages}, restriction: ${_this.restriction}, skillLevel: ${_this.skillLevel}, equipment: ${_this.equipment}, photos: ${_this.photos})';
 }
 
 
@@ -489,7 +490,7 @@ abstract mixin class $EventDraftCopyWith<$Res>  {
   factory $EventDraftCopyWith(EventDraft value, $Res Function(EventDraft) _then) = _$EventDraftCopyWithImpl;
 @useResult
 $Res call({
- DraftVisibility? visibility, String title, String description, String? categoryId, DateTime? startAt, DateTime? endAt, DraftLocation? location, DraftMeetingPoint? meetingPoint, int? capacity, DraftJoinPolicy joinPolicy, bool joinPolicyAdjusted, Set<DraftLanguage> languages, DraftRestriction? restriction, DraftSkillLevel? skillLevel, String equipment, List<DraftPhoto> photos
+ String? clientDraftId, DraftVisibility? visibility, String title, String description, String? categoryId, DateTime? startAt, DateTime? endAt, DraftLocation? location, DraftMeetingPoint? meetingPoint, int? capacity, DraftJoinPolicy joinPolicy, bool joinPolicyAdjusted, Set<DraftLanguage> languages, DraftRestriction? restriction, DraftSkillLevel? skillLevel, String equipment, List<DraftPhoto> photos
 });
 
 
@@ -506,9 +507,10 @@ class _$EventDraftCopyWithImpl<$Res>
 
 /// Create a copy of EventDraft
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? visibility = freezed,Object? title = null,Object? description = null,Object? categoryId = freezed,Object? startAt = freezed,Object? endAt = freezed,Object? location = freezed,Object? meetingPoint = freezed,Object? capacity = freezed,Object? joinPolicy = null,Object? joinPolicyAdjusted = null,Object? languages = null,Object? restriction = freezed,Object? skillLevel = freezed,Object? equipment = null,Object? photos = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? clientDraftId = freezed,Object? visibility = freezed,Object? title = null,Object? description = null,Object? categoryId = freezed,Object? startAt = freezed,Object? endAt = freezed,Object? location = freezed,Object? meetingPoint = freezed,Object? capacity = freezed,Object? joinPolicy = null,Object? joinPolicyAdjusted = null,Object? languages = null,Object? restriction = freezed,Object? skillLevel = freezed,Object? equipment = null,Object? photos = null,}) {
   return _then(EventDraft(
-visibility: freezed == visibility ? _self.visibility : visibility // ignore: cast_nullable_to_non_nullable
+clientDraftId: freezed == clientDraftId ? _self.clientDraftId : clientDraftId // ignore: cast_nullable_to_non_nullable
+as String?,visibility: freezed == visibility ? _self.visibility : visibility // ignore: cast_nullable_to_non_nullable
 as DraftVisibility?,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String,categoryId: freezed == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
@@ -572,9 +574,11 @@ $DraftRestrictionCopyWith<$Res>? get restriction {
 
 
 class _EventDraft extends EventDraft {
-  const _EventDraft({this.visibility, this.title = '', this.description = '', this.categoryId, this.startAt, this.endAt, this.location, this.meetingPoint, this.capacity, this.joinPolicy = DraftJoinPolicy.open, this.joinPolicyAdjusted = false,  Set<DraftLanguage> languages = const <DraftLanguage>{}, this.restriction, this.skillLevel, this.equipment = '',  List<DraftPhoto> photos = const <DraftPhoto>[]}): _languages = languages,_photos = photos,super._();
+  const _EventDraft({this.clientDraftId, this.visibility, this.title = '', this.description = '', this.categoryId, this.startAt, this.endAt, this.location, this.meetingPoint, this.capacity, this.joinPolicy = DraftJoinPolicy.open, this.joinPolicyAdjusted = false,  Set<DraftLanguage> languages = const <DraftLanguage>{}, this.restriction, this.skillLevel, this.equipment = '',  List<DraftPhoto> photos = const <DraftPhoto>[]}): _languages = languages,_photos = photos,super._();
   
 
+/// Idempotency key of the publication, assigned with the first save.
+@override final  String? clientDraftId;
 @override final  DraftVisibility? visibility;
 @override@JsonKey() final  String title;
 @override@JsonKey() final  String description;
@@ -618,18 +622,18 @@ _$EventDraftCopyWith<_EventDraft> get copyWith => __$EventDraftCopyWithImpl<_Eve
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventDraft&&(identical(other.visibility, visibility) || other.visibility == visibility)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.startAt, startAt) || other.startAt == startAt)&&(identical(other.endAt, endAt) || other.endAt == endAt)&&(identical(other.location, location) || other.location == location)&&(identical(other.meetingPoint, meetingPoint) || other.meetingPoint == meetingPoint)&&(identical(other.capacity, capacity) || other.capacity == capacity)&&(identical(other.joinPolicy, joinPolicy) || other.joinPolicy == joinPolicy)&&(identical(other.joinPolicyAdjusted, joinPolicyAdjusted) || other.joinPolicyAdjusted == joinPolicyAdjusted)&&const DeepCollectionEquality().equals(other.languages, _languages)&&(identical(other.restriction, restriction) || other.restriction == restriction)&&(identical(other.skillLevel, skillLevel) || other.skillLevel == skillLevel)&&(identical(other.equipment, equipment) || other.equipment == equipment)&&const DeepCollectionEquality().equals(other.photos, _photos));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventDraft&&(identical(other.clientDraftId, clientDraftId) || other.clientDraftId == clientDraftId)&&(identical(other.visibility, visibility) || other.visibility == visibility)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.startAt, startAt) || other.startAt == startAt)&&(identical(other.endAt, endAt) || other.endAt == endAt)&&(identical(other.location, location) || other.location == location)&&(identical(other.meetingPoint, meetingPoint) || other.meetingPoint == meetingPoint)&&(identical(other.capacity, capacity) || other.capacity == capacity)&&(identical(other.joinPolicy, joinPolicy) || other.joinPolicy == joinPolicy)&&(identical(other.joinPolicyAdjusted, joinPolicyAdjusted) || other.joinPolicyAdjusted == joinPolicyAdjusted)&&const DeepCollectionEquality().equals(other.languages, _languages)&&(identical(other.restriction, restriction) || other.restriction == restriction)&&(identical(other.skillLevel, skillLevel) || other.skillLevel == skillLevel)&&(identical(other.equipment, equipment) || other.equipment == equipment)&&const DeepCollectionEquality().equals(other.photos, _photos));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,visibility,title,description,categoryId,startAt,endAt,location,meetingPoint,capacity,joinPolicy,joinPolicyAdjusted,const DeepCollectionEquality().hash(_languages),restriction,skillLevel,equipment,const DeepCollectionEquality().hash(_photos));
+    return Object.hash(runtimeType,clientDraftId,visibility,title,description,categoryId,startAt,endAt,location,meetingPoint,capacity,joinPolicy,joinPolicyAdjusted,const DeepCollectionEquality().hash(_languages),restriction,skillLevel,equipment,const DeepCollectionEquality().hash(_photos));
 }
 
 @override
 String toString() {
-    return 'EventDraft(visibility: $visibility, title: $title, description: $description, categoryId: $categoryId, startAt: $startAt, endAt: $endAt, location: $location, meetingPoint: $meetingPoint, capacity: $capacity, joinPolicy: $joinPolicy, joinPolicyAdjusted: $joinPolicyAdjusted, languages: $languages, restriction: $restriction, skillLevel: $skillLevel, equipment: $equipment, photos: $photos)';
+    return 'EventDraft(clientDraftId: $clientDraftId, visibility: $visibility, title: $title, description: $description, categoryId: $categoryId, startAt: $startAt, endAt: $endAt, location: $location, meetingPoint: $meetingPoint, capacity: $capacity, joinPolicy: $joinPolicy, joinPolicyAdjusted: $joinPolicyAdjusted, languages: $languages, restriction: $restriction, skillLevel: $skillLevel, equipment: $equipment, photos: $photos)';
 }
 
 
@@ -640,7 +644,7 @@ abstract mixin class _$EventDraftCopyWith<$Res> implements $EventDraftCopyWith<$
   factory _$EventDraftCopyWith(_EventDraft value, $Res Function(_EventDraft) _then) = __$EventDraftCopyWithImpl;
 @override @useResult
 $Res call({
- DraftVisibility? visibility, String title, String description, String? categoryId, DateTime? startAt, DateTime? endAt, DraftLocation? location, DraftMeetingPoint? meetingPoint, int? capacity, DraftJoinPolicy joinPolicy, bool joinPolicyAdjusted, Set<DraftLanguage> languages, DraftRestriction? restriction, DraftSkillLevel? skillLevel, String equipment, List<DraftPhoto> photos
+ String? clientDraftId, DraftVisibility? visibility, String title, String description, String? categoryId, DateTime? startAt, DateTime? endAt, DraftLocation? location, DraftMeetingPoint? meetingPoint, int? capacity, DraftJoinPolicy joinPolicy, bool joinPolicyAdjusted, Set<DraftLanguage> languages, DraftRestriction? restriction, DraftSkillLevel? skillLevel, String equipment, List<DraftPhoto> photos
 });
 
 
@@ -657,9 +661,10 @@ class __$EventDraftCopyWithImpl<$Res>
 
 /// Create a copy of EventDraft
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? visibility = freezed,Object? title = null,Object? description = null,Object? categoryId = freezed,Object? startAt = freezed,Object? endAt = freezed,Object? location = freezed,Object? meetingPoint = freezed,Object? capacity = freezed,Object? joinPolicy = null,Object? joinPolicyAdjusted = null,Object? languages = null,Object? restriction = freezed,Object? skillLevel = freezed,Object? equipment = null,Object? photos = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? clientDraftId = freezed,Object? visibility = freezed,Object? title = null,Object? description = null,Object? categoryId = freezed,Object? startAt = freezed,Object? endAt = freezed,Object? location = freezed,Object? meetingPoint = freezed,Object? capacity = freezed,Object? joinPolicy = null,Object? joinPolicyAdjusted = null,Object? languages = null,Object? restriction = freezed,Object? skillLevel = freezed,Object? equipment = null,Object? photos = null,}) {
   return _then(_EventDraft(
-visibility: freezed == visibility ? _self.visibility : visibility // ignore: cast_nullable_to_non_nullable
+clientDraftId: freezed == clientDraftId ? _self.clientDraftId : clientDraftId // ignore: cast_nullable_to_non_nullable
+as String?,visibility: freezed == visibility ? _self.visibility : visibility // ignore: cast_nullable_to_non_nullable
 as DraftVisibility?,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String,categoryId: freezed == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable

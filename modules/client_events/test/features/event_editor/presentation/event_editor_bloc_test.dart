@@ -1,10 +1,13 @@
 import 'package:client_events/src/features/event_editor/domain/entities/draft_photo.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/photo_refusal.dart';
+import 'package:client_events/src/features/event_editor/domain/entities/publish_result.dart';
 import 'package:client_events/src/features/event_editor/domain/failures/event_photo_refused_failure.dart';
+import 'package:client_events/src/features/event_editor/domain/failures/organizing_restricted_failure.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/discard_event_draft_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/open_event_editor_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/pick_event_photos_use_case.dart';
+import 'package:client_events/src/features/event_editor/domain/usecases/publish_event_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/update_event_draft_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/upload_event_photo_use_case.dart';
 import 'package:client_events/src/features/event_editor/presentation/blocs/event_editor/event_editor_bloc.dart';
@@ -25,6 +28,8 @@ class _MockPick extends Mock implements PickEventPhotosUseCase {}
 
 class _MockUpload extends Mock implements UploadEventPhotoUseCase {}
 
+class _MockPublish extends Mock implements PublishEventUseCase {}
+
 const _file = AppPickedFile(
   bytes: [1, 2, 3],
   filename: 'a.jpg',
@@ -38,12 +43,20 @@ void main() {
   late _MockDiscard discard;
   late _MockPick pick;
   late _MockUpload upload;
+  late _MockPublish publish;
 
   setUpAll(() {
     registerFallbackValue(
       const OpenEventEditorParams(ownerId: 'x', languageCode: 'en'),
     );
     registerFallbackValue(_file);
+    registerFallbackValue(
+      const PublishEventParams(
+        ownerId: 'x',
+        draft: EventDraft(),
+        languageCode: 'en',
+      ),
+    );
     registerFallbackValue(
       const UpdateEventDraftParams(ownerId: 'x', draft: EventDraft()),
     );
@@ -55,6 +68,7 @@ void main() {
     discard = _MockDiscard();
     pick = _MockPick();
     upload = _MockUpload();
+    publish = _MockPublish();
     when(() => update(any())).thenAnswer(
       (invocation) async => Right(
         (invocation.positionalArguments.first as UpdateEventDraftParams).draft,
@@ -64,7 +78,15 @@ void main() {
   });
 
   EventEditorBloc build() {
-    final bloc = EventEditorBloc('u-1', open, update, discard, pick, upload);
+    final bloc = EventEditorBloc(
+      'u-1',
+      open,
+      update,
+      discard,
+      pick,
+      upload,
+      publish,
+    );
     addTearDown(bloc.close);
     return bloc;
   }
@@ -252,6 +274,75 @@ void main() {
       await settle();
 
       expect(bloc.state.uploads.single.refusal, PhotoRefusal.failed);
+    });
+  });
+
+  group('publish (Story 105.4)', () {
+    Future<EventEditorBloc> opened() async {
+      when(() => open(any())).thenAnswer(
+        (_) async => Right(EventEditorStart(draft: validDraft())),
+      );
+      final bloc = build()
+        ..add(const EventEditorEvent.started(languageCode: 'kk'))
+        ..add(const EventEditorEvent.continued());
+      await settle();
+      return bloc;
+    }
+
+    test('publishes the Draft of the user and keeps the result', () async {
+      when(() => publish(any())).thenAnswer(
+        (_) async => const Right(
+          PublishResult(eventId: 'e-1', underReview: true),
+        ),
+      );
+      final bloc = await opened();
+
+      bloc.add(const EventEditorEvent.publishRequested(languageCode: 'kk'));
+      await settle();
+
+      expect(bloc.state.publishStatus.isSuccess, isTrue);
+      expect(bloc.state.published?.eventId, 'e-1');
+      expect(bloc.state.showAllIssues, isTrue);
+      verify(
+        () => publish(
+          PublishEventParams(
+            ownerId: 'u-1',
+            draft: validDraft(),
+            languageCode: 'kk',
+          ),
+        ),
+      ).called(1);
+    });
+
+    test('a failure is kept and the Draft stays', () async {
+      when(() => publish(any())).thenAnswer(
+        (_) async => const Left(
+          OrganizingRestrictedFailure(source: 'test', reason: 'Spam'),
+        ),
+      );
+      final bloc = await opened();
+
+      bloc.add(const EventEditorEvent.publishRequested(languageCode: 'en'));
+      await settle();
+
+      expect(bloc.state.publishStatus.isError, isTrue);
+      expect(bloc.state.published, isNull);
+      expect(bloc.state.draft, validDraft());
+    });
+
+    test('a second tap while one runs is dropped', () async {
+      when(() => publish(any())).thenAnswer((_) async {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        return const Right(PublishResult(eventId: 'e-1', underReview: false));
+      });
+      final bloc = await opened();
+
+      bloc
+        ..add(const EventEditorEvent.publishRequested(languageCode: 'en'))
+        ..add(const EventEditorEvent.publishRequested(languageCode: 'en'));
+      await Future<void>.delayed(const Duration(milliseconds: 80));
+
+      verify(() => publish(any())).called(1);
     });
   });
 }

@@ -1172,6 +1172,102 @@ abstract class ClientEventsLocalizations {
   /// **'Describe this photo'**
   String get eventEditorErrorPhotoAlt;
 
+  /// Publish button of the event form (BRQ-04 S1.4).
+  ///
+  /// In en, this message translates to:
+  /// **'Publish'**
+  String get eventEditorPublish;
+
+  /// Shown when Publish finds invalid fields (BRQ-04 A2).
+  ///
+  /// In en, this message translates to:
+  /// **'Fix the highlighted fields. Your draft is kept.'**
+  String get eventEditorPublishFixFields;
+
+  /// Snackbar after a Private Event was published (BRQ-04 AC1).
+  ///
+  /// In en, this message translates to:
+  /// **'Event published'**
+  String get eventEditorPublished;
+
+  /// Snackbar after a Public Event went to review (BRQ-04 S4, AC9).
+  ///
+  /// In en, this message translates to:
+  /// **'Sent for review. We will notify you when it is decided.'**
+  String get eventEditorUnderReview;
+
+  /// Title of the organizing restriction dialog (BRQ-04 A24).
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot publish events now'**
+  String get eventEditorRestrictedTitle;
+
+  /// Description of the organizing restriction dialog when the server gives no reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Organizing is restricted on your account. Your draft is kept.'**
+  String get eventEditorRestrictedDescription;
+
+  /// Opens the appeal of the restriction.
+  ///
+  /// In en, this message translates to:
+  /// **'Appeal'**
+  String get eventEditorRestrictedAppeal;
+
+  /// Closes the restriction dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get eventEditorRestrictedClose;
+
+  /// Title of the stop-word refusal (BRQ-04 S5.2, AC11).
+  ///
+  /// In en, this message translates to:
+  /// **'Publication refused'**
+  String get eventEditorProhibitedTitle;
+
+  /// Description of the stop-word refusal, citing rule P19.
+  ///
+  /// In en, this message translates to:
+  /// **'The title or description breaks rule P19 of the Community Rules: events for sexual purposes or dating are not allowed. Change the text and try again.'**
+  String get eventEditorProhibitedDescription;
+
+  /// Closes the stop-word refusal.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the text'**
+  String get eventEditorProhibitedEdit;
+
+  /// Shown when the server refuses an attached photo.
+  ///
+  /// In en, this message translates to:
+  /// **'A photo cannot be used. Remove it and add it again.'**
+  String get eventEditorPhotoInvalid;
+
+  /// Error of an address typed without a map point.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the address from the search so the map point is set'**
+  String get eventEditorErrorPointMissing;
+
+  /// Label of an event waiting for the moderator (BRQ-04 S4, AC9).
+  ///
+  /// In en, this message translates to:
+  /// **'Under review'**
+  String get eventPageUnderReview;
+
+  /// Label of an event the moderator declined (BRQ-04 S4.2).
+  ///
+  /// In en, this message translates to:
+  /// **'Returned to draft'**
+  String get eventPageReturnedToDraft;
+
+  /// The moderator's reason of a returned event.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String eventPageReturnReason(String reason);
+
   /// Join button of the event page (BRQ-05 S1, S2).
   ///
   /// In en, this message translates to:

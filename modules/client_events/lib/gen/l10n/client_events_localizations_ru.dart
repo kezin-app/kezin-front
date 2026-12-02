@@ -664,6 +664,62 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get eventEditorErrorPhotoAlt => 'Опишите это фото';
 
   @override
+  String get eventEditorPublish => 'Опубликовать';
+
+  @override
+  String get eventEditorPublishFixFields =>
+      'Исправьте отмеченные поля. Черновик сохранён.';
+
+  @override
+  String get eventEditorPublished => 'Встреча опубликована';
+
+  @override
+  String get eventEditorUnderReview =>
+      'Отправлено на проверку. Мы сообщим, когда будет решение.';
+
+  @override
+  String get eventEditorRestrictedTitle => 'Сейчас нельзя публиковать встречи';
+
+  @override
+  String get eventEditorRestrictedDescription =>
+      'Организация встреч ограничена на вашем аккаунте. Черновик сохранён.';
+
+  @override
+  String get eventEditorRestrictedAppeal => 'Обжаловать';
+
+  @override
+  String get eventEditorRestrictedClose => 'Закрыть';
+
+  @override
+  String get eventEditorProhibitedTitle => 'В публикации отказано';
+
+  @override
+  String get eventEditorProhibitedDescription =>
+      'Название или описание нарушает правило P19 Правил сообщества: встречи с сексуальной целью или для знакомств запрещены. Измените текст и попробуйте снова.';
+
+  @override
+  String get eventEditorProhibitedEdit => 'Изменить текст';
+
+  @override
+  String get eventEditorPhotoInvalid =>
+      'Фото не подошло. Уберите его и добавьте снова.';
+
+  @override
+  String get eventEditorErrorPointMissing =>
+      'Выберите адрес из поиска, чтобы задать точку на карте';
+
+  @override
+  String get eventPageUnderReview => 'На проверке';
+
+  @override
+  String get eventPageReturnedToDraft => 'Возвращена в черновик';
+
+  @override
+  String eventPageReturnReason(String reason) {
+    return 'Причина: $reason';
+  }
+
+  @override
   String get eventActionJoin => 'Присоединиться';
 
   @override
