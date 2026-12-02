@@ -4,6 +4,7 @@ import 'package:client_events/src/features/event_page/domain/entities/event_page
 import 'package:client_events/src/features/event_page/domain/entities/event_viewer.dart';
 import 'package:client_events/src/features/event_page/domain/entities/my_participation.dart';
 import 'package:client_events/src/features/event_page/domain/entities/participation_relation.dart';
+import 'package:client_events/src/features/event_page/domain/rules/resolve_organizer_attendance.dart';
 
 /// Decides the action area of an event page from the page ([event]), the
 /// viewer's own participation ([mine], null for a guest or while it loads)
@@ -17,6 +18,16 @@ EventAction resolveEventAction({
   required DateTime now,
   MyParticipation? mine,
 }) {
+  final viewer = event.viewer;
+  final relation = viewer == null
+      ? ParticipationRelation.none
+      : mine?.relation ?? _relationOf(viewer);
+  if (relation == ParticipationRelation.organizer) {
+    final attendance = resolveOrganizerAttendance(event: event, now: now);
+    return attendance == null
+        ? const EventActionNone()
+        : EventActionOrganizer(attendance);
+  }
   final lifecycle = event.state;
   if (lifecycle == EventLifecycle.completed ||
       lifecycle == EventLifecycle.cancelled) {
@@ -24,14 +35,12 @@ EventAction resolveEventAction({
   }
   final startAt = event.startAt;
   final started = startAt != null && !now.isBefore(startAt);
-  final viewer = event.viewer;
   if (viewer == null) {
     if (started) return const EventActionNone();
     return event.isFull && event.waitlistOpen
         ? const EventActionJoinWaitlist(isGuest: true)
         : const EventActionJoin(isGuest: true);
   }
-  final relation = mine?.relation ?? _relationOf(viewer);
   switch (relation) {
     case ParticipationRelation.organizer:
       return const EventActionNone();

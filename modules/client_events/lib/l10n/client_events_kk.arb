@@ -208,5 +208,7 @@
   "pendingJoinLabel": "іс-шараға қосылу",
   "pendingJoinFullTitle": "Орындар қалмады. Күту тізіміне қосылу керек пе?",
   "pendingJoinFullConfirm": "Күту тізіміне қосылу",
-  "pendingJoinFullCancel": "Қазір емес"
+  "pendingJoinFullCancel": "Қазір емес",
+  "eventActionShowQr": "QR көрсету",
+  "eventActionQrWindow": "QR-код бастаудан 1 сағат бұрын басталып, аяқталғаннан кейін 2 сағатқа дейін жарамды."
 }

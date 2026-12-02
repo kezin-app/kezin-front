@@ -766,4 +766,11 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get pendingJoinFullCancel => 'Қазір емес';
+
+  @override
+  String get eventActionShowQr => 'QR көрсету';
+
+  @override
+  String get eventActionQrWindow =>
+      'QR-код бастаудан 1 сағат бұрын басталып, аяқталғаннан кейін 2 сағатқа дейін жарамды.';
 }

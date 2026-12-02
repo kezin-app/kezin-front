@@ -208,5 +208,7 @@
   "pendingJoinLabel": "присоединением к событию",
   "pendingJoinFullTitle": "Мест больше нет. Встать в лист ожидания?",
   "pendingJoinFullConfirm": "В лист ожидания",
-  "pendingJoinFullCancel": "Не сейчас"
+  "pendingJoinFullCancel": "Не сейчас",
+  "eventActionShowQr": "Показать QR",
+  "eventActionQrWindow": "QR-код действует с 1 часа до начала и до 2 часов после окончания встречи."
 }

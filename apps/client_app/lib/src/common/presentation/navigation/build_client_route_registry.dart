@@ -43,6 +43,9 @@ import 'package:shared/shared.dart';
 /// to sign-in with the pending action `create_event` (BRQ-01 A27, BRQ-04
 /// A1; Story 105.1, D2). Without both arguments its contract has no opener.
 ///
+/// An [EventQrRouteContract] opens the Organizer's QR code through
+/// [openEventQr] (Story 108.1); without it the contract has no opener.
+///
 /// A [DataExportRouteContract] opens "Download my data" through
 /// [openDataExport] (Story 102.8).
 ///
@@ -71,6 +74,7 @@ ClientRouteRegistry buildClientRouteRegistry(
   void Function(MyRequestsRouteContract contract)? openMyRequests,
   void Function(String eventId)? openEvent,
   void Function(CreateEventRouteContract contract)? openCreateEvent,
+  void Function(String eventId)? openEventQr,
   Future<void> Function(PendingIntent intent)? savePendingIntent,
   void Function(Object error, StackTrace stackTrace)? onSaveError,
   Duration saveTimeout = const Duration(seconds: 2),
@@ -185,6 +189,11 @@ ClientRouteRegistry buildClientRouteRegistry(
         );
       }
     });
+  }
+  if (openEventQr != null) {
+    registry.register<EventQrRouteContract>(
+      (contract) => openEventQr(contract.eventId),
+    );
   }
   if (openDataExport != null) {
     registry.register<DataExportRouteContract>(openDataExport);

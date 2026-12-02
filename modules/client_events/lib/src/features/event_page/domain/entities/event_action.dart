@@ -91,3 +91,49 @@ final class EventActionGoing extends EventAction {
     canLeave,
   ];
 }
+
+/// The QR code of an event for its Organizer (BRQ-06 R2).
+enum QrAvailability {
+  /// Before start - 1 h: "Show QR" is not offered and the window is explained.
+  notYet,
+
+  /// Inside [start - 1 h, end + 2 h]: "Show QR".
+  offered,
+
+  /// After end + 2 h: not offered, the window is explained.
+  closed,
+}
+
+/// "Who was there" of an event for its Organizer (BRQ-06 R3, A7).
+enum CheckOffAvailability {
+  /// Before the start.
+  notYet,
+
+  /// From the start to end + 24 h.
+  open,
+
+  /// After end + 24 h: read-only.
+  readOnly,
+}
+
+/// What the Organizer can do about attendance now (BRQ-06 S1, S2).
+class OrganizerAttendance extends Equatable {
+  const OrganizerAttendance({required this.qr, required this.checkOff});
+
+  final QrAvailability qr;
+  final CheckOffAvailability checkOff;
+
+  @override
+  List<Object?> get props => [qr, checkOff];
+}
+
+/// The viewer is the Organizer: attendance actions only; the participant
+/// actions do not apply to them.
+final class EventActionOrganizer extends EventAction {
+  const EventActionOrganizer(this.attendance);
+
+  final OrganizerAttendance attendance;
+
+  @override
+  List<Object?> get props => [attendance];
+}

@@ -20,6 +20,7 @@ class EventActionBar extends StatelessWidget {
     required this.event,
     required this.onGuestAction,
     required this.onAppeal,
+    this.onShowQr,
     this.clock = DateTime.now,
     super.key,
   });
@@ -27,6 +28,10 @@ class EventActionBar extends StatelessWidget {
   final EventPageDetail event;
   final VoidCallback onGuestAction;
   final ValueChanged<String> onAppeal;
+
+  /// Opens the Organizer's QR code (Story 108.1); null while no screen is
+  /// registered for it, and the button is not shown.
+  final VoidCallback? onShowQr;
 
   /// The current time; replaced in tests.
   final DateTime Function() clock;
@@ -90,6 +95,10 @@ class EventActionBar extends StatelessWidget {
                       ),
                       EventActionGoing() => _StatusText(
                         text: context.l10n.eventActionGoing,
+                      ),
+                      EventActionOrganizer(:final attendance) => _OrganizerArea(
+                        attendance: attendance,
+                        onShowQr: onShowQr,
                       ),
                       EventActionNone() => const SizedBox.shrink(),
                     },
@@ -193,6 +202,40 @@ class _WaitlistArea extends StatelessWidget {
           loading: loading,
           onPressed: onPressed,
         ),
+      ],
+    );
+  }
+}
+
+/// The Organizer's attendance actions (BRQ-06 S1, R2): "Show QR" inside the
+/// window of the code; outside it the window is explained instead.
+class _OrganizerArea extends StatelessWidget {
+  const _OrganizerArea({required this.attendance, required this.onShowQr});
+
+  final OrganizerAttendance attendance;
+  final VoidCallback? onShowQr;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final onShowQr = this.onShowQr;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: KezinSpacing.spacing12,
+      children: [
+        if (attendance.qr == QrAvailability.offered)
+          if (onShowQr != null)
+            KezinButton(label: l10n.eventActionShowQr, onPressed: onShowQr)
+          else
+            const SizedBox.shrink()
+        else
+          Text(
+            l10n.eventActionQrWindow,
+            textAlign: TextAlign.center,
+            style: context.kezinText.bodyMedium?.copyWith(
+              color: context.kezinColors.onSurfaceVariant,
+            ),
+          ),
       ],
     );
   }

@@ -58,10 +58,18 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
           onAppeal: (decisionId) => context.openClientRoute(
             AppealRouteContract(appealCaseId: decisionId),
           ),
+          onShowQr: _opener(context, EventQrRouteContract(eventId)),
         ),
       ),
     ),
   );
+
+  /// The opener of [contract], or null while the client app registers none
+  /// (the Organizer's actions of Epic 108 appear with their screens).
+  VoidCallback? _opener(BuildContext context, ClientRouteContract contract) =>
+      context.read<ClientRouteRegistry>().canOpen(contract)
+      ? () => context.openClientRoute(contract)
+      : null;
 
   /// A guest taps Join: the sign-in flow opens with the pending `join` action
   /// (BRQ-01 S2, AC4). The flow stacks under the pages above the shell, so

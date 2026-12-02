@@ -763,4 +763,11 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get pendingJoinFullCancel => 'Not now';
+
+  @override
+  String get eventActionShowQr => 'Show QR';
+
+  @override
+  String get eventActionQrWindow =>
+      'The QR code works from 1 hour before the start until 2 hours after the end.';
 }
