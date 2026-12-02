@@ -137,4 +137,37 @@ class ClientSafetyLocalizationsEn extends ClientSafetyLocalizations {
   String reportQueuedSentSnackbar(String number) {
     return 'Your report was received. Case $number.';
   }
+
+  @override
+  String get guestComplaintTitle => 'Report';
+
+  @override
+  String get guestComplaintIntro =>
+      'You can report without signing in. Write the details here, or send an e-mail.';
+
+  @override
+  String guestComplaintWrite(String email) {
+    return 'Write to $email';
+  }
+
+  @override
+  String get guestComplaintEmailLabel => 'Your e-mail for the reply';
+
+  @override
+  String get guestComplaintEmailInvalid => 'Enter a valid e-mail address.';
+
+  @override
+  String get guestComplaintSubmit => 'Send complaint';
+
+  @override
+  String get guestComplaintOffline =>
+      'No connection. The complaint was not sent. Try again when you are online.';
+
+  @override
+  String get guestComplaintSentTitle => 'Complaint registered';
+
+  @override
+  String guestComplaintSentBody(String email) {
+    return 'The reply with the case number will come to $email.';
+  }
 }

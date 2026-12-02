@@ -92,6 +92,7 @@ class _AppState extends State<App> {
     openChat: _openChat,
     openCreateEvent: _openCreateEvent,
     openReport: _openReport,
+    openGuestComplaint: _openGuestComplaint,
     openEventQr: _openEventQr,
     openPrivateLink: _openPrivateLink,
     openPrivateInvite: _openPrivateInvite,
@@ -254,6 +255,11 @@ class _AppState extends State<App> {
       ),
     );
   }
+
+  /// The complaint channel of a guest (Story 111.2); only an event and Kezin
+  /// itself can be reported without an account.
+  void _openGuestComplaint(ReportRouteContract contract) =>
+      unawaited(_appRouter.push(GuestComplaintRoute(contract: contract)));
 
   /// A private link (Story 106.3); a guest joins through sign-in.
   void _openPrivateInvite(String token) => unawaited(
