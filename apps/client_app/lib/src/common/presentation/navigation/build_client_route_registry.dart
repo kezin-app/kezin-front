@@ -83,6 +83,8 @@ ClientRouteRegistry buildClientRouteRegistry(
   Future<bool?> Function(AcknowledgmentKind kind)? openRiskAcknowledgment,
   AccountDeletionRequest? accountDeletionRequest,
   void Function(AppealRouteContract contract)? openAppeal,
+  void Function(String caseId)? openReportCase,
+  void Function(String decisionId)? openModerationDecision,
   bool Function()? isSignedIn,
   void Function(String userId)? openPublicProfile,
   void Function(String userId)? openProfileWall,
@@ -184,6 +186,16 @@ ClientRouteRegistry buildClientRouteRegistry(
   }
   if (openAppeal != null) {
     registry.register<AppealRouteContract>(openAppeal);
+  }
+  if (openReportCase != null) {
+    registry.register<ReportCaseRouteContract>(
+      (contract) => openReportCase(contract.caseId),
+    );
+  }
+  if (openModerationDecision != null) {
+    registry.register<ModerationDecisionRouteContract>(
+      (contract) => openModerationDecision(contract.decisionId),
+    );
   }
   if (openMyRequests != null) {
     registry.register<MyRequestsRouteContract>(openMyRequests);

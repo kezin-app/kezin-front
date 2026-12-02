@@ -174,4 +174,128 @@ class ClientSafetyLocalizationsRu extends ClientSafetyLocalizations {
   String guestComplaintSentBody(String email) {
     return 'Ответ с номером обращения придёт на $email.';
   }
+
+  @override
+  String get safetyLoadingTitle => 'Загружаем';
+
+  @override
+  String get safetyErrorTitle => 'Не удалось загрузить';
+
+  @override
+  String get caseTitle => 'Ваша жалоба';
+
+  @override
+  String caseNumber(String number) {
+    return 'Обращение $number';
+  }
+
+  @override
+  String caseDeadline(String date) {
+    return 'Ответ до $date';
+  }
+
+  @override
+  String get caseTimeline => 'Ход рассмотрения';
+
+  @override
+  String get caseReply => 'Ответ';
+
+  @override
+  String get caseAppeal => 'Обжаловать';
+
+  @override
+  String get caseStatusReceived => 'Получено';
+
+  @override
+  String get caseStatusInReview => 'На рассмотрении';
+
+  @override
+  String get caseStatusAnswered => 'Есть ответ';
+
+  @override
+  String get caseStatusAppealed => 'Обжаловано';
+
+  @override
+  String get caseStatusClosed => 'Закрыто';
+
+  @override
+  String get caseStatusOther => 'Обновлено';
+
+  @override
+  String get caseOutcomeActionTaken => 'Меры приняты';
+
+  @override
+  String get caseOutcomeNoViolation => 'Нарушение не найдено';
+
+  @override
+  String get appealOutcomeUpheld => 'Обжалование удовлетворено';
+
+  @override
+  String get appealOutcomeRejected => 'В обжаловании отказано';
+
+  @override
+  String get appealOutcomeResolved => 'Обжалование рассмотрено';
+
+  @override
+  String get decisionTitle => 'Решение о вас';
+
+  @override
+  String get decisionRule => 'Правило';
+
+  @override
+  String get decisionFacts => 'На чём оно основано';
+
+  @override
+  String decisionDecidedOn(String date) {
+    return 'Решено $date';
+  }
+
+  @override
+  String decisionEndsOn(String date) {
+    return 'Действует до $date';
+  }
+
+  @override
+  String decisionAppealUntil(String date) {
+    return 'Обжаловать можно до $date.';
+  }
+
+  @override
+  String get appealTitle => 'Обжалование';
+
+  @override
+  String get appealIntro =>
+      'Решение ещё раз рассмотрит человек. Можно добавить пояснение.';
+
+  @override
+  String get appealTextLabel => 'Пояснение (необязательно)';
+
+  @override
+  String get appealTextHelper =>
+      'Если добавляете текст, напишите от 20 до 1000 символов.';
+
+  @override
+  String get appealSubmit => 'Отправить обжалование';
+
+  @override
+  String get appealSentTitle => 'Обжалование отправлено';
+
+  @override
+  String get appealSentBody =>
+      'Его рассмотрит человек, а результат с причинами вы увидите в «Моих обращениях».';
+
+  @override
+  String get appealErrorWindowClosed => 'Срок обжалования прошёл.';
+
+  @override
+  String get appealErrorAlreadyFiled => 'Вы уже обжаловали это.';
+
+  @override
+  String get appealErrorNotAllowed => 'Это нельзя обжаловать.';
+
+  @override
+  String get appealErrorOffline => 'Нет соединения. Обжалование не отправлено.';
+
+  @override
+  String get caseOpenReply => 'Открыть ответ';
 }

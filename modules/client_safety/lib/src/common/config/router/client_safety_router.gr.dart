@@ -11,6 +11,55 @@
 part of 'client_safety_router.dart';
 
 /// generated route for
+/// [AppealFormScreen]
+class AppealFormRoute extends PageRouteInfo<AppealFormRouteArgs> {
+  AppealFormRoute({
+    required AppealRouteContract contract,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         AppealFormRoute.name,
+         args: AppealFormRouteArgs(contract: contract, key: key),
+         initialChildren: children,
+       );
+
+  static const String name = 'AppealFormRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<AppealFormRouteArgs>();
+      return WrappedRoute(
+        child: AppealFormScreen(contract: args.contract, key: args.key),
+      );
+    },
+  );
+}
+
+class AppealFormRouteArgs {
+  const AppealFormRouteArgs({required this.contract, this.key});
+
+  final AppealRouteContract contract;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'AppealFormRouteArgs{contract: $contract, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AppealFormRouteArgs) return false;
+    return contract == other.contract && key == other.key;
+  }
+
+  @override
+  int get hashCode => contract.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [GuestComplaintScreen]
 class GuestComplaintRoute extends PageRouteInfo<GuestComplaintRouteArgs> {
   GuestComplaintRoute({
@@ -57,6 +106,108 @@ class GuestComplaintRouteArgs {
 
   @override
   int get hashCode => contract.hashCode ^ key.hashCode;
+}
+
+/// generated route for
+/// [ModerationDecisionScreen]
+class ModerationDecisionRoute
+    extends PageRouteInfo<ModerationDecisionRouteArgs> {
+  ModerationDecisionRoute({
+    required String decisionId,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         ModerationDecisionRoute.name,
+         args: ModerationDecisionRouteArgs(decisionId: decisionId, key: key),
+         initialChildren: children,
+       );
+
+  static const String name = 'ModerationDecisionRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<ModerationDecisionRouteArgs>();
+      return WrappedRoute(
+        child: ModerationDecisionScreen(
+          decisionId: args.decisionId,
+          key: args.key,
+        ),
+      );
+    },
+  );
+}
+
+class ModerationDecisionRouteArgs {
+  const ModerationDecisionRouteArgs({required this.decisionId, this.key});
+
+  final String decisionId;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'ModerationDecisionRouteArgs{decisionId: $decisionId, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! ModerationDecisionRouteArgs) return false;
+    return decisionId == other.decisionId && key == other.key;
+  }
+
+  @override
+  int get hashCode => decisionId.hashCode ^ key.hashCode;
+}
+
+/// generated route for
+/// [ReportCaseScreen]
+class ReportCaseRoute extends PageRouteInfo<ReportCaseRouteArgs> {
+  ReportCaseRoute({
+    required String caseId,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         ReportCaseRoute.name,
+         args: ReportCaseRouteArgs(caseId: caseId, key: key),
+         initialChildren: children,
+       );
+
+  static const String name = 'ReportCaseRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<ReportCaseRouteArgs>();
+      return WrappedRoute(
+        child: ReportCaseScreen(caseId: args.caseId, key: args.key),
+      );
+    },
+  );
+}
+
+class ReportCaseRouteArgs {
+  const ReportCaseRouteArgs({required this.caseId, this.key});
+
+  final String caseId;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'ReportCaseRouteArgs{caseId: $caseId, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! ReportCaseRouteArgs) return false;
+    return caseId == other.caseId && key == other.key;
+  }
+
+  @override
+  int get hashCode => caseId.hashCode ^ key.hashCode;
 }
 
 /// generated route for

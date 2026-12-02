@@ -1,3 +1,6 @@
+import 'package:client_safety/src/features/reports/domain/entities/appeal_draft.dart';
+import 'package:client_safety/src/features/reports/domain/entities/moderation_decision.dart';
+import 'package:client_safety/src/features/reports/domain/entities/report_case.dart';
 import 'package:client_safety/src/features/reports/domain/entities/report_category.dart';
 import 'package:client_safety/src/features/reports/domain/entities/report_draft.dart';
 import 'package:client_safety/src/features/reports/domain/entities/report_receipt.dart';
@@ -14,4 +17,13 @@ abstract interface class ReportsRepository {
     ReportDraft draft,
     List<String> evidenceMediaIds,
   );
+
+  /// `reports_get_case`: one of the caller's own cases.
+  FutureEither<ReportCase> getCase(String caseId);
+
+  /// `reports_get_decision`: a moderation action about the caller.
+  FutureEither<ModerationDecision> getDecision(String decisionId);
+
+  /// `reports_create_appeal`: a linked appeal case with its own deadline.
+  FutureEither<ReportReceipt> createAppeal(AppealDraft draft);
 }

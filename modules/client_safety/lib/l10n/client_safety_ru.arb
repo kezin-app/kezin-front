@@ -83,5 +83,77 @@
   "guestComplaintSubmit": "Отправить обращение",
   "guestComplaintOffline": "Нет соединения. Обращение не отправлено. Попробуйте, когда появится сеть.",
   "guestComplaintSentTitle": "Обращение зарегистрировано",
-  "guestComplaintSentBody": "Ответ с номером обращения придёт на {email}."
+  "guestComplaintSentBody": "Ответ с номером обращения придёт на {email}.",
+  "safetyLoadingTitle": "Загружаем",
+  "safetyErrorTitle": "Не удалось загрузить",
+  "caseTitle": "Ваша жалоба",
+  "caseNumber": "Обращение {number}",
+  "@caseNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "caseDeadline": "Ответ до {date}",
+  "@caseDeadline": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "caseTimeline": "Ход рассмотрения",
+  "caseReply": "Ответ",
+  "caseAppeal": "Обжаловать",
+  "caseStatusReceived": "Получено",
+  "caseStatusInReview": "На рассмотрении",
+  "caseStatusAnswered": "Есть ответ",
+  "caseStatusAppealed": "Обжаловано",
+  "caseStatusClosed": "Закрыто",
+  "caseStatusOther": "Обновлено",
+  "caseOutcomeActionTaken": "Меры приняты",
+  "caseOutcomeNoViolation": "Нарушение не найдено",
+  "appealOutcomeUpheld": "Обжалование удовлетворено",
+  "appealOutcomeRejected": "В обжаловании отказано",
+  "appealOutcomeResolved": "Обжалование рассмотрено",
+  "decisionTitle": "Решение о вас",
+  "decisionRule": "Правило",
+  "decisionFacts": "На чём оно основано",
+  "decisionDecidedOn": "Решено {date}",
+  "@decisionDecidedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "decisionEndsOn": "Действует до {date}",
+  "@decisionEndsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "decisionAppealUntil": "Обжаловать можно до {date}.",
+  "@decisionAppealUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "appealTitle": "Обжалование",
+  "appealIntro": "Решение ещё раз рассмотрит человек. Можно добавить пояснение.",
+  "appealTextLabel": "Пояснение (необязательно)",
+  "appealTextHelper": "Если добавляете текст, напишите от 20 до 1000 символов.",
+  "appealSubmit": "Отправить обжалование",
+  "appealSentTitle": "Обжалование отправлено",
+  "appealSentBody": "Его рассмотрит человек, а результат с причинами вы увидите в «Моих обращениях».",
+  "appealErrorWindowClosed": "Срок обжалования прошёл.",
+  "appealErrorAlreadyFiled": "Вы уже обжаловали это.",
+  "appealErrorNotAllowed": "Это нельзя обжаловать.",
+  "appealErrorOffline": "Нет соединения. Обжалование не отправлено.",
+  "caseOpenReply": "Открыть ответ"
 }

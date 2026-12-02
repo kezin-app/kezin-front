@@ -4,13 +4,23 @@ import 'dart:convert' as convert;
 
 import 'package:dio/dio.dart' show Dio, Options, ResponseType, CancelToken;
 
+import 'models/report_appeal_create_request.dart'
+    as models
+    show ReportAppealCreateRequest;
+import 'models/report_automated_decision_response.dart'
+    as models
+    show ReportAutomatedDecisionResponse;
 import 'models/report_case_created_response.dart'
     as models
     show ReportCaseCreatedResponse;
+import 'models/report_case_response.dart' as models show ReportCaseResponse;
 import 'models/report_category_page_response.dart'
     as models
     show ReportCategoryPageResponse;
 import 'models/report_create_request.dart' as models show ReportCreateRequest;
+import 'models/report_decision_response.dart'
+    as models
+    show ReportDecisionResponse;
 import 'models/report_guest_complaint_request.dart'
     as models
     show ReportGuestComplaintRequest;
@@ -26,6 +36,64 @@ class ReportsClient {
   ReportsClient(this._transport);
 
   final Dio _transport;
+
+  /// Appeal a reply, a moderation decision or an automated decision
+  ///
+  /// Creates an appeal: a new case of category R15 linked to what is appealed, with its own case number and its own 20-calendar-day `due_at` (R3). Subjects: `case_reply` — the reporter appeals the reply to their case within 14 days of the reply (S2 step 3; the original case becomes Appealed); `moderation_decision` — the affected user appeals a moderation action within 14 days of the notice (A12, BRQ-02 A16; a permanent ban for S1 can be appealed once); `automated_decision` — the affected user objects to an active automated decision; the case also gets `review_due_at` = filing time + 3 working days on the official Kazakhstan calendar (S4, AC9: filed Friday → due the following Wednesday). The description is optional context (20–1 000 characters when given); up to 3 evidence images. One appeal per subject. The appeal appears in My requests (via outbox). Callable by a suspended or banned account for its own decisions (Decision Q-REPORTS-6, DECISIONS.md). A11: a question about how a recommendation was formed is filed as an ordinary R15 report on target `platform` (`reports_create_report`), not here.
+  /// Errors: REPORT_APPEAL_SUBJECT_NOT_FOUND (404), REPORT_APPEAL_WINDOW_CLOSED (409), REPORT_APPEAL_ALREADY_FILED (409), REPORT_APPEAL_NOT_ALLOWED (409), REPORT_EVIDENCE_INVALID (422), IDEMPOTENCY_KEY_REUSED (409), IDEMPOTENCY_KEY_IN_PROGRESS (409).
+  /// Allowed in a restricted session (scope account_restricted). Trace: BRQ-11 S2 step 3, S4 steps 2–4, S5 step 3, R3, R7, R10, A10, A12, AC5, AC9, AC11; BRQ-02 S3 step 4, R5, A16, S8 step 4; BRQ-13 S2 step 3, A4.
+  Future<models.ReportCaseCreatedResponse> reportsCreateAppeal({
+    Map<String, Object?> extra = const {
+      "openapi.servers": [
+        {
+          "url": "https://api.kezin.kz",
+          "description":
+              "production host (Decision Q-INVITATIONS-2, DECISIONS.md)",
+        },
+      ],
+      "openapi.security": [
+        {"UserBearer": []},
+      ],
+      "openapi.securitySchemes": {
+        "UserBearer": {
+          "type": "http",
+          "scheme": "bearer",
+          "bearerFormat": "JWT",
+          "description": "Access token of an app user (role user). Trace BRQ-01 S3, S4, S8.",
+        },
+      },
+    },
+    CancelToken? cancelToken,
+    Options? options,
+
+    /// Client-generated UUID for writes that may be queued offline and retried (chat send, report and appeal submit, QR scan). Handled once by the common idempotency dependency (table idempotency_keys, scope = operationId, principal = user id): a repeat with the same key and the same body returns the stored first response; the same key with another body returns IDEMPOTENCY_KEY_REUSED (409); a repeat while the first request is still running returns IDEMPOTENCY_KEY_IN_PROGRESS (409, retry_at set). Keys are kept 7 days (Decision D-31, DECISIONS.md). Trace BRQ-09 A4, BRQ-11 A4, BRQ-06 A5.
+    required String idempotencyKey,
+    required models.ReportAppealCreateRequest body,
+  }) async {
+    final _options = (options ?? Options()).copyWith(
+      method: "POST",
+      responseType: ResponseType.json,
+      extra: {...?options?.extra, ...extra},
+      contentType: "application/json",
+      headers: {
+        for (final entry
+            in (options?.headers ?? const <String, Object?>{}).entries)
+          if (entry.key.toLowerCase() != 'content-type') entry.key: entry.value,
+        'Accept': "application/json",
+        "Idempotency-Key": idempotencyKey,
+      },
+      validateStatus: (status) => status != null && (status == 201),
+    );
+    final response = await _transport.request<dynamic>(
+      "/v1/appeals",
+      options: _options,
+      data: convert.jsonEncode(body),
+      cancelToken: cancelToken,
+    );
+    return models.ReportCaseCreatedResponse.fromJson(
+      response.data as Map<String, Object?>,
+    );
+  }
 
   /// File a report (ReportForm)
   ///
@@ -85,6 +153,111 @@ class ReportsClient {
     );
   }
 
+  /// Get an automated decision addressed to the caller
+  ///
+  /// The in-app notice of an automated measure (Approval-only joining, invitation cooldown, event auto-hide), opened from N11 or My requests: what changed, the metric and the threshold (for example "40 % < 50 %"), the duration or how to lift it, and "Appeal". Includes the appeal case and its status when one was filed. Protected attributes are never inputs (R7) and are never shown. Only the affected user can read it.
+  /// Errors: REPORT_AUTOMATED_DECISION_NOT_FOUND (404).
+  /// Allowed in a restricted session (scope account_restricted). Trace: BRQ-11 S4 step 1, R7, A10, AC8; BRQ-02 S3 steps 2–5, R5, AC5; BRQ-07 A6, AC8.
+  Future<models.ReportAutomatedDecisionResponse> reportsGetAutomatedDecision({
+    Map<String, Object?> extra = const {
+      "openapi.servers": [
+        {
+          "url": "https://api.kezin.kz",
+          "description":
+              "production host (Decision Q-INVITATIONS-2, DECISIONS.md)",
+        },
+      ],
+      "openapi.security": [
+        {"UserBearer": []},
+      ],
+      "openapi.securitySchemes": {
+        "UserBearer": {
+          "type": "http",
+          "scheme": "bearer",
+          "bearerFormat": "JWT",
+          "description": "Access token of an app user (role user). Trace BRQ-01 S3, S4, S8.",
+        },
+      },
+    },
+    CancelToken? cancelToken,
+    Options? options,
+    required String automatedDecisionId,
+  }) async {
+    if (const {
+      '',
+      '.',
+      '..',
+    }.contains(Uri.encodeComponent(automatedDecisionId))) {
+      throw ArgumentError('Invalid path segment.');
+    }
+    final _options = (options ?? Options()).copyWith(
+      method: "GET",
+      responseType: ResponseType.json,
+      extra: {...?options?.extra, ...extra},
+      headers: {...?options?.headers, 'Accept': "application/json"},
+      validateStatus: (status) => status != null && (status == 200),
+    );
+    final response = await _transport.request<dynamic>(
+      "/v1/reports/automated-decisions/" +
+          Uri.encodeComponent(automatedDecisionId),
+      options: _options,
+      cancelToken: cancelToken,
+    );
+    return models.ReportAutomatedDecisionResponse.fromJson(
+      response.data as Map<String, Object?>,
+    );
+  }
+
+  /// Get one of the caller's own cases (report or appeal)
+  ///
+  /// The reporter's (or appellant's) view of a case, opened from My requests or from push N10. Shows the case number, target summary, category, status (Received → In review → Answered → Closed, or Appealed), the status timeline, the fixed deadline, the reasoned reply and, while the 14-day appeal window after the reply is open, `can_appeal`. A reporter sees only "Action taken" or "No violation found" about another user's sanction (A8), never the sanction itself. For an appeal case, `appeal_of` names the decision appealed and the reply carries the appeal outcome (under review → upheld / rejected / resolved). Only the caller's own cases are visible; any other id returns REPORT_CASE_NOT_FOUND. The reported user never sees this resource; they see `reports_get_decision`.
+  /// Errors: REPORT_CASE_NOT_FOUND (404).
+  /// Allowed in a restricted session (scope account_restricted). Trace: BRQ-11 S2, S4 step 2, step 4, R3, R4, A8, AC5, AC12; BRQ-02 S8 step 4, R5, AC14; BRQ-10 A10, AC11.
+  Future<models.ReportCaseResponse> reportsGetCase({
+    Map<String, Object?> extra = const {
+      "openapi.servers": [
+        {
+          "url": "https://api.kezin.kz",
+          "description":
+              "production host (Decision Q-INVITATIONS-2, DECISIONS.md)",
+        },
+      ],
+      "openapi.security": [
+        {"UserBearer": []},
+      ],
+      "openapi.securitySchemes": {
+        "UserBearer": {
+          "type": "http",
+          "scheme": "bearer",
+          "bearerFormat": "JWT",
+          "description": "Access token of an app user (role user). Trace BRQ-01 S3, S4, S8.",
+        },
+      },
+    },
+    CancelToken? cancelToken,
+    Options? options,
+    required String caseId,
+  }) async {
+    if (const {'', '.', '..'}.contains(Uri.encodeComponent(caseId))) {
+      throw ArgumentError('Invalid path segment.');
+    }
+    final _options = (options ?? Options()).copyWith(
+      method: "GET",
+      responseType: ResponseType.json,
+      extra: {...?options?.extra, ...extra},
+      headers: {...?options?.headers, 'Accept': "application/json"},
+      validateStatus: (status) => status != null && (status == 200),
+    );
+    final response = await _transport.request<dynamic>(
+      "/v1/reports/cases/" + Uri.encodeComponent(caseId),
+      options: _options,
+      cancelToken: cancelToken,
+    );
+    return models.ReportCaseResponse.fromJson(
+      response.data as Map<String, Object?>,
+    );
+  }
+
   /// List the report categories allowed for a target type
   ///
   /// Returns the selectable categories R1–R17 for the given target type, localized for Accept-Language, in display order. R10 (participant no-show pattern) is system-generated and never returned. `shows_emergency_hint` tells the ReportForm to show the 112 Warning banner before submission (R1). `allows_image_rights_claim` marks R13, which may carry the "I am the person in the photo" statement on image targets. Guest-callable so the public web complaint form can offer the same categories (target types `event` and `platform` only for guests). Which categories apply to which target type is a server table (Decision Q-REPORTS-2, DECISIONS.md).
@@ -133,6 +306,60 @@ class ReportsClient {
       cancelToken: cancelToken,
     );
     return models.ReportCategoryPageResponse.fromJson(
+      response.data as Map<String, Object?>,
+    );
+  }
+
+  /// Get a moderation decision addressed to the caller
+  ///
+  /// The affected user's notice of a moderation action on their account or content (hidden avatar or cover photo, hidden or removed event, message or photo, warning, restriction, suspension, ban), opened from N11, My requests or the suspended/banned full-screen state. States the rule and the facts relied on, the duration, and the appeal path (14 days from the notice); never the reporter or the reporter's text (R4, AC6), never the invitations reported (BRQ-10 R7). Callable by an account that is suspended or banned so it can read the decision and appeal (Decision Q-REPORTS-6, DECISIONS.md). Only the subject user of the action can read it.
+  /// Errors: REPORT_DECISION_NOT_FOUND (404).
+  /// Allowed in a restricted session (scope account_restricted). Trace: BRQ-11 4.2 (Reported user), R3, R4, R10, A12, AC6, AC11; BRQ-02 A16; BRQ-01 A19; BRQ-13 S2 step 3, A18, AC14.
+  Future<models.ReportDecisionResponse> reportsGetDecision({
+    Map<String, Object?> extra = const {
+      "openapi.servers": [
+        {
+          "url": "https://api.kezin.kz",
+          "description":
+              "production host (Decision Q-INVITATIONS-2, DECISIONS.md)",
+        },
+      ],
+      "openapi.security": [
+        {"UserBearer": []},
+      ],
+      "openapi.securitySchemes": {
+        "UserBearer": {
+          "type": "http",
+          "scheme": "bearer",
+          "bearerFormat": "JWT",
+          "description": "Access token of an app user (role user). Trace BRQ-01 S3, S4, S8.",
+        },
+      },
+    },
+    CancelToken? cancelToken,
+    Options? options,
+    required String moderationActionId,
+  }) async {
+    if (const {
+      '',
+      '.',
+      '..',
+    }.contains(Uri.encodeComponent(moderationActionId))) {
+      throw ArgumentError('Invalid path segment.');
+    }
+    final _options = (options ?? Options()).copyWith(
+      method: "GET",
+      responseType: ResponseType.json,
+      extra: {...?options?.extra, ...extra},
+      headers: {...?options?.headers, 'Accept': "application/json"},
+      validateStatus: (status) => status != null && (status == 200),
+    );
+    final response = await _transport.request<dynamic>(
+      "/v1/reports/decisions/" + Uri.encodeComponent(moderationActionId),
+      options: _options,
+      cancelToken: cancelToken,
+    );
+    return models.ReportDecisionResponse.fromJson(
       response.data as Map<String, Object?>,
     );
   }
