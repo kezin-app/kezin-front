@@ -106,13 +106,6 @@ class ClientAttendanceLocalizationsRu extends ClientAttendanceLocalizations {
       'Отметка сохранена на телефоне и отправится, когда появится связь, пока код действует.';
 
   @override
-  String get scannerNotParticipantTitle => 'Вы не участник встречи';
-
-  @override
-  String get scannerNotParticipantDescription =>
-      'Сначала запишитесь на встречу, затем отсканируйте код.';
-
-  @override
   String get scannerOtherEventTitle => 'Этот код относится к другой встрече';
 
   @override
@@ -190,4 +183,24 @@ class ClientAttendanceLocalizationsRu extends ClientAttendanceLocalizations {
 
   @override
   String get scannerOpenSettings => 'Открыть настройки';
+
+  @override
+  String get scannerJoinOfferTitle => 'Вы пока не участник';
+
+  @override
+  String get scannerJoinOfferDescription =>
+      'Запишитесь на встречу и отметьтесь одним действием.';
+
+  @override
+  String get scannerJoinAndCheckIn => 'Записаться и отметиться';
+
+  @override
+  String get scannerCancel => 'Отмена';
+
+  @override
+  String get scannerJoinedTitle => 'Вы записаны и отмечены';
+
+  @override
+  String get scannerJoinedDescription =>
+      'Теперь вы участник встречи, ваше присутствие записано.';
 }
