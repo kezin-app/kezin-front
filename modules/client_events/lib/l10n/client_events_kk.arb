@@ -353,5 +353,10 @@
   "inviteRestricted": "Шақыру уақытша тоқтатылды",
   "inviteRestrictedUntil": "{date} дейін",
   "inviteErrorCooldown": "Шақыру әзірге тоқтатылған.",
-  "inviteErrorLimit": "Күндік шақыру лимиті таусылды."
+  "inviteErrorLimit": "Күндік шақыру лимиті таусылды.",
+  "invitationFrom": "{name} сізді шақырады",
+  "invitationDecline": "Бас тарту",
+  "invitationReport": "Шағымдану",
+  "invitationReported": "Шағым жіберілді. Өтініш {number}",
+  "invitationGone": "Бұл шақыру енді жарамсыз."
 }

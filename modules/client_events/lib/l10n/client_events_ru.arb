@@ -353,5 +353,10 @@
   "inviteRestricted": "Приглашения приостановлены",
   "inviteRestrictedUntil": "До {date}",
   "inviteErrorCooldown": "Приглашения пока приостановлены.",
-  "inviteErrorLimit": "Дневной лимит приглашений исчерпан."
+  "inviteErrorLimit": "Дневной лимит приглашений исчерпан.",
+  "invitationFrom": "{name} приглашает вас",
+  "invitationDecline": "Отклонить",
+  "invitationReport": "Пожаловаться",
+  "invitationReported": "Жалоба отправлена. Обращение {number}",
+  "invitationGone": "Это приглашение больше не действует."
 }
