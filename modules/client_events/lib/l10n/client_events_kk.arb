@@ -334,5 +334,17 @@
   "privateInviteInvalidDescription": "Ұйымдастырушыдан жаңа сілтеме сұраңыз.",
   "privateInviteCancelledTitle": "Кездесу бас тартылды",
   "privateInviteCancelledDescription": "Ұйымдастырушы бұл кездесуді өшірді.",
-  "pendingJoinPrivateLabel": "жабық кездесуге қосылу"
+  "pendingJoinPrivateLabel": "жабық кездесуге қосылу",
+  "eventOrganizerTitle": "Қатысушылар",
+  "eventOrganizerButton": "Қатысушылар",
+  "eventRequestsTitle": "Қатысу өтініштері",
+  "eventRequestsEmpty": "Шешуге өтініштер жоқ",
+  "eventRequestsApprove": "Мақұлдау",
+  "eventRequestsDecline": "Қабылдамау",
+  "eventRequestsApproved": "{name}: өтініш мақұлданды",
+  "eventRequestsApprovedWaitlist": "{name}: өтініш мақұлданды, күту тізімінің басында",
+  "eventRequestsDeclined": "{name}: өтініш қабылданбады",
+  "eventRequestsClosed": "Кездесу басталды немесе бас тартылды, өтініштер бойынша шешім енді қабылданбайды.",
+  "eventRequestsLoadError": "Өтініштер жүктелмеді",
+  "eventRequestsRetry": "Қайталау"
 }

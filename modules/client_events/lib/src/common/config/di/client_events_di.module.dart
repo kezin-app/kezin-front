@@ -118,6 +118,22 @@ import 'package:client_events/src/features/event_editor/presentation/blocs/place
     as _i639;
 import 'package:client_events/src/features/event_editor/presentation/blocs/place_list/place_list_bloc.dart'
     as _i752;
+import 'package:client_events/src/features/event_organizer/data/api/event_requests/kezin_event_requests_api.dart'
+    as _i427;
+import 'package:client_events/src/features/event_organizer/data/datasources/join_request_remote_data_source.dart'
+    as _i940;
+import 'package:client_events/src/features/event_organizer/data/di/event_requests_api_module.dart'
+    as _i279;
+import 'package:client_events/src/features/event_organizer/data/repositories/join_request_repository_impl.dart'
+    as _i19;
+import 'package:client_events/src/features/event_organizer/domain/repositories/join_request_repository.dart'
+    as _i380;
+import 'package:client_events/src/features/event_organizer/domain/usecases/decide_join_request_use_case.dart'
+    as _i674;
+import 'package:client_events/src/features/event_organizer/domain/usecases/list_join_requests_use_case.dart'
+    as _i517;
+import 'package:client_events/src/features/event_organizer/presentation/blocs/join_requests/join_requests_bloc.dart'
+    as _i568;
 import 'package:client_events/src/features/event_page/data/api/kezin_event_page_api.dart'
     as _i283;
 import 'package:client_events/src/features/event_page/data/datasources/event_page_remote_data_source.dart'
@@ -208,6 +224,7 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
     final eventMediaApiModule = _$EventMediaApiModule();
     final eventPlaceApiModule = _$EventPlaceApiModule();
     final eventPublishApiModule = _$EventPublishApiModule();
+    final eventRequestsApiModule = _$EventRequestsApiModule();
     final eventPageApiModule = _$EventPageApiModule();
     final participationApiModule = _$ParticipationApiModule();
     gh.singleton<_i221.SystemShare>(() => const _i307.SharePlusSystemShare());
@@ -244,6 +261,11 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
       ),
     );
+    gh.lazySingleton<_i427.KezinEventRequestsApi>(
+      () => eventRequestsApiModule.eventRequestsApi(
+        gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
+      ),
+    );
     gh.lazySingleton<_i283.KezinEventPageApi>(
       () => eventPageApiModule.eventPageApi(
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
@@ -268,6 +290,11 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
     gh.singleton<_i285.EventPageRemoteDataSource>(
       () => _i285.EventPageRemoteDataSourceImpl(gh<_i283.KezinEventPageApi>()),
     );
+    gh.singleton<_i940.JoinRequestRemoteDataSource>(
+      () => _i940.JoinRequestRemoteDataSourceImpl(
+        gh<_i427.KezinEventRequestsApi>(),
+      ),
+    );
     gh.lazySingleton<_i200.DiscardEventDraftUseCase>(
       () => _i200.DiscardEventDraftUseCase(gh<_i309.EventDraftRepository>()),
     );
@@ -291,6 +318,11 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
     gh.singleton<_i1072.EventCancelRemoteDataSource>(
       () => _i1072.EventCancelRemoteDataSourceImpl(
         gh<_i507.KezinEventCancelApi>(),
+      ),
+    );
+    gh.singleton<_i380.JoinRequestRepository>(
+      () => _i19.JoinRequestRepositoryImpl(
+        gh<_i940.JoinRequestRemoteDataSource>(),
       ),
     );
     gh.lazySingleton<_i1008.PickEventPhotosUseCase>(
@@ -358,6 +390,12 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
     );
     gh.lazySingleton<_i230.LeaveWaitlistUseCase>(
       () => _i230.LeaveWaitlistUseCase(gh<_i882.ParticipationRepository>()),
+    );
+    gh.lazySingleton<_i674.DecideJoinRequestUseCase>(
+      () => _i674.DecideJoinRequestUseCase(gh<_i380.JoinRequestRepository>()),
+    );
+    gh.lazySingleton<_i517.ListJoinRequestsUseCase>(
+      () => _i517.ListJoinRequestsUseCase(gh<_i380.JoinRequestRepository>()),
     );
     gh.lazySingleton<_i950.CancelEventUseCase>(
       () => _i950.CancelEventUseCase(gh<_i96.EventCancelRepository>()),
@@ -486,6 +524,16 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
         gh<_i11.ListEventMembersUseCase>(),
       ),
     );
+    gh.factoryParam<_i568.JoinRequestsBloc, String, dynamic>(
+      (
+        eventId,
+        _,
+      ) => _i568.JoinRequestsBloc(
+        eventId,
+        gh<_i517.ListJoinRequestsUseCase>(),
+        gh<_i674.DecideJoinRequestUseCase>(),
+      ),
+    );
     gh.lazySingleton<_i1033.GetEventPlaceUseCase>(
       () => _i1033.GetEventPlaceUseCase(gh<_i789.EventPlaceRepository>()),
     );
@@ -586,6 +634,8 @@ class _$EventMediaApiModule extends _i581.EventMediaApiModule {}
 class _$EventPlaceApiModule extends _i429.EventPlaceApiModule {}
 
 class _$EventPublishApiModule extends _i936.EventPublishApiModule {}
+
+class _$EventRequestsApiModule extends _i279.EventRequestsApiModule {}
 
 class _$EventPageApiModule extends _i989.EventPageApiModule {}
 

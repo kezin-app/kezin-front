@@ -1202,4 +1202,47 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get pendingJoinPrivateLabel => 'joining this private event';
+
+  @override
+  String get eventOrganizerTitle => 'Participants';
+
+  @override
+  String get eventOrganizerButton => 'Participants';
+
+  @override
+  String get eventRequestsTitle => 'Join requests';
+
+  @override
+  String get eventRequestsEmpty => 'No requests to decide';
+
+  @override
+  String get eventRequestsApprove => 'Approve';
+
+  @override
+  String get eventRequestsDecline => 'Decline';
+
+  @override
+  String eventRequestsApproved(String name) {
+    return '$name approved';
+  }
+
+  @override
+  String eventRequestsApprovedWaitlist(String name) {
+    return '$name approved and put at the top of the waitlist';
+  }
+
+  @override
+  String eventRequestsDeclined(String name) {
+    return '$name declined';
+  }
+
+  @override
+  String get eventRequestsClosed =>
+      'This event started or was cancelled, so requests can no longer be decided.';
+
+  @override
+  String get eventRequestsLoadError => 'Requests did not load';
+
+  @override
+  String get eventRequestsRetry => 'Try again';
 }

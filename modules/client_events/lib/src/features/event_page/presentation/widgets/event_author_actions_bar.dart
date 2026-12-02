@@ -15,6 +15,7 @@ class EventAuthorActionsBar extends StatelessWidget {
     required this.event,
     required this.onEdit,
     required this.onCancel,
+    required this.onParticipants,
     this.onDuplicate,
     super.key,
   });
@@ -22,6 +23,9 @@ class EventAuthorActionsBar extends StatelessWidget {
   final EventPageDetail event;
   final VoidCallback onEdit;
   final VoidCallback onCancel;
+
+  /// Opens the organizer's participants screen (BRQ-05 S2, S4).
+  final VoidCallback onParticipants;
 
   /// Null while the app registers no opener (the row is then not shown).
   final VoidCallback? onDuplicate;
@@ -50,43 +54,57 @@ class EventAuthorActionsBar extends StatelessWidget {
         top: false,
         child: Padding(
           padding: const EdgeInsets.all(KezinSpacing.spacing16),
-          child: KezinButton(
-            label: l10n.eventActionsButton,
-            type: KezinButtonType.secondary,
-            onPressed: () => KezinBottomSheet.show<void>(
-              context,
-              useRootNavigator: true,
-              builder: (sheetContext) => KezinBottomSheet<void>(
-                title: l10n.eventActionsTitle,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    for (final (action, label, callback) in rows)
-                      KezinListItem(
-                        key: ValueKey(action),
-                        label: label,
-                        onTap: () {
-                          Navigator.of(sheetContext).pop();
-                          callback();
-                        },
-                      ),
-                    if (event.authorActions.contains(
-                      EventAuthorAction.cancel,
-                    )) ...[
-                      const KezinDivider(),
-                      KezinListAction(
-                        title: l10n.eventCancelAction,
-                        tone: KezinActionTone.destructive,
-                        onPressed: () {
-                          Navigator.of(sheetContext).pop();
-                          onCancel();
-                        },
-                      ),
-                    ],
-                  ],
+          child: Row(
+            spacing: KezinSpacing.spacing12,
+            children: [
+              Expanded(
+                child: KezinButton(
+                  label: l10n.eventOrganizerButton,
+                  type: KezinButtonType.secondary,
+                  onPressed: onParticipants,
                 ),
               ),
-            ),
+              Expanded(
+                child: KezinButton(
+                  label: l10n.eventActionsButton,
+                  type: KezinButtonType.secondary,
+                  onPressed: () => KezinBottomSheet.show<void>(
+                    context,
+                    useRootNavigator: true,
+                    builder: (sheetContext) => KezinBottomSheet<void>(
+                      title: l10n.eventActionsTitle,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          for (final (action, label, callback) in rows)
+                            KezinListItem(
+                              key: ValueKey(action),
+                              label: label,
+                              onTap: () {
+                                Navigator.of(sheetContext).pop();
+                                callback();
+                              },
+                            ),
+                          if (event.authorActions.contains(
+                            EventAuthorAction.cancel,
+                          )) ...[
+                            const KezinDivider(),
+                            KezinListAction(
+                              title: l10n.eventCancelAction,
+                              tone: KezinActionTone.destructive,
+                              onPressed: () {
+                                Navigator.of(sheetContext).pop();
+                                onCancel();
+                              },
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),

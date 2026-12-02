@@ -1207,4 +1207,47 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get pendingJoinPrivateLabel => 'жабық кездесуге қосылу';
+
+  @override
+  String get eventOrganizerTitle => 'Қатысушылар';
+
+  @override
+  String get eventOrganizerButton => 'Қатысушылар';
+
+  @override
+  String get eventRequestsTitle => 'Қатысу өтініштері';
+
+  @override
+  String get eventRequestsEmpty => 'Шешуге өтініштер жоқ';
+
+  @override
+  String get eventRequestsApprove => 'Мақұлдау';
+
+  @override
+  String get eventRequestsDecline => 'Қабылдамау';
+
+  @override
+  String eventRequestsApproved(String name) {
+    return '$name: өтініш мақұлданды';
+  }
+
+  @override
+  String eventRequestsApprovedWaitlist(String name) {
+    return '$name: өтініш мақұлданды, күту тізімінің басында';
+  }
+
+  @override
+  String eventRequestsDeclined(String name) {
+    return '$name: өтініш қабылданбады';
+  }
+
+  @override
+  String get eventRequestsClosed =>
+      'Кездесу басталды немесе бас тартылды, өтініштер бойынша шешім енді қабылданбайды.';
+
+  @override
+  String get eventRequestsLoadError => 'Өтініштер жүктелмеді';
+
+  @override
+  String get eventRequestsRetry => 'Қайталау';
 }
