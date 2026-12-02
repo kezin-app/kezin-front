@@ -1,5 +1,9 @@
 # The places slice (Story 105.2) is `openapi/event_places.yaml`: the operations
 # `places_list_places`, `places_get_place` and `geo_search_addresses`.
+# The edit slice (Story 105.5) is `openapi/event_edit.yaml`: the operations
+# `events_get_event` (organizer view) and `events_update_event`.
+# The invitations slice (Story 106.1) is `openapi/invitations.yaml`: the
+# `invitations_*` operations and the invitation spam report of Epic 106.
 # The publish slice (Story 105.4) is `openapi/event_publish.yaml`: the operation
 # `events_create_event`.
 # The media slice (Story 105.3) is `openapi/event_media.yaml`: the operations
@@ -30,6 +34,11 @@ swagger_parser:
       output_directory: lib/src/features/event_page/data/api
       generation:
         root_api_class_name: KezinEventPageApi
+    event_edit:
+      schema_path: openapi/event_edit.yaml
+      output_directory: lib/src/features/event_editor/data/api/event_edit
+      generation:
+        root_api_class_name: KezinEventEditApi
     event_publish:
       schema_path: openapi/event_publish.yaml
       output_directory: lib/src/features/event_editor/data/api/event_publish
@@ -50,3 +59,8 @@ swagger_parser:
       output_directory: lib/src/common/participation/data/api
       generation:
         root_api_class_name: KezinParticipationApi
+    invitations:
+      schema_path: openapi/invitations.yaml
+      output_directory: lib/src/common/invitations/data/api
+      generation:
+        root_api_class_name: KezinInvitationsApi

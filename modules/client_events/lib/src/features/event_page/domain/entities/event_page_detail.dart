@@ -1,3 +1,4 @@
+import 'package:client_events/src/features/event_page/domain/entities/event_author_action.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_catalog_place.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_cost_outside.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_image.dart';
@@ -37,6 +38,7 @@ class EventPageDetail extends Equatable {
     this.organizer,
     this.cancelReasonLabel,
     this.returnReason,
+    this.authorActions = const [],
     this.viewer,
     this.categoryId,
     this.eventType,
@@ -80,6 +82,10 @@ class EventPageDetail extends Equatable {
 
   /// Why a moderator returned the event to Draft (BRQ-04 S4.2).
   final String? returnReason;
+
+  /// The rows of the author's «Действия» menu in display order; empty for
+  /// anyone but the author (BRQ-04 R15, AC20).
+  final List<EventAuthorAction> authorActions;
 
   /// The signed-in viewer's own state; null for a guest (Story 104.2).
   final EventViewer? viewer;

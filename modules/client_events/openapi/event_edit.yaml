@@ -1,0 +1,355 @@
+openapi: 3.1.0
+info:
+  title: Kezin API
+  version: 0.1.0
+  description: 'Slice of the Kezin contract (backend docs/api/openapi.yaml) for Story 105.5: events_get_event
+    (the organizer view, reduced to what the form edits) and events_update_event. Enums are plain strings;
+    unknown keys are accepted. To update, replace the slice and run `dart run swagger_parser`.'
+servers:
+- url: https://api.kezin.kz
+tags:
+- name: events
+  description: Operations of the events module.
+paths:
+  /v1/events/{event_id}:
+    get:
+      operationId: events_get_event
+      tags:
+      - events
+      summary: Get the organizer view of an event
+      description: 'Errors: EVENT_NOT_FOUND (404). Trace: BRQ-04 S2.'
+      security:
+      - UserBearer: []
+      parameters:
+      - name: event_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventEditView'
+    patch:
+      operationId: events_update_event
+      tags:
+      - events
+      summary: Edit an event
+      description: 'Errors: EVENT_NOT_FOUND (404), EVENT_ACTION_FORBIDDEN (403), EVENT_NOT_EDITABLE,
+        EVENT_ALREADY_STARTED, EVENT_CAPACITY_BELOW_PARTICIPANTS, EVENT_RESTRICTION_AFTER_JOIN (409),
+        EVENT_* validation and EVENT_CONTENT_PROHIBITED (422). Trace: BRQ-04 S2, A9, A16.'
+      security:
+      - UserBearer: []
+      parameters:
+      - name: event_id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EventUpdateRequest'
+      responses:
+        '200':
+          description: OK.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventUpdateResponse'
+components:
+  schemas:
+    GeoPoint:
+      type: object
+      additionalProperties: true
+      required:
+      - lat
+      - lng
+      properties:
+        lat:
+          type: number
+        lng:
+          type: number
+    Address:
+      type: object
+      additionalProperties: true
+      required:
+      - text
+      - point
+      properties:
+        text:
+          type: string
+        point:
+          $ref: '#/components/schemas/GeoPoint'
+    CatalogItem:
+      type: object
+      additionalProperties: true
+      required:
+      - id
+      - name
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+    PlaceRef:
+      type: object
+      additionalProperties: true
+      required:
+      - place_id
+      - name
+      properties:
+        place_id:
+          type: string
+        name:
+          type: string
+    EventLocation:
+      type: object
+      additionalProperties: true
+      required:
+      - address
+      properties:
+        address:
+          $ref: '#/components/schemas/Address'
+        city:
+          $ref: '#/components/schemas/CatalogItem'
+        place:
+          oneOf:
+          - $ref: '#/components/schemas/PlaceRef'
+          - type: 'null'
+    MeetingPoint:
+      type: object
+      additionalProperties: true
+      required:
+      - address
+      properties:
+        address:
+          $ref: '#/components/schemas/Address'
+        note:
+          type:
+          - string
+          - 'null'
+    Restriction:
+      type: object
+      additionalProperties: true
+      properties:
+        age_min:
+          type:
+          - integer
+          - 'null'
+        age_max:
+          type:
+          - integer
+          - 'null'
+        gender:
+          type:
+          - string
+          - 'null'
+        justification:
+          type:
+          - string
+          - 'null'
+    Attributes:
+      type: object
+      additionalProperties: true
+      properties:
+        skill_level:
+          type:
+          - string
+          - 'null'
+        equipment:
+          type:
+          - string
+          - 'null'
+    Photo:
+      type: object
+      additionalProperties: true
+      required:
+      - url
+      properties:
+        media_id:
+          type:
+          - string
+          - 'null'
+        url:
+          type: string
+        alt_text:
+          type:
+          - string
+          - 'null'
+    EventEditView:
+      type: object
+      additionalProperties: true
+      required:
+      - event_id
+      - state
+      properties:
+        event_id:
+          type: string
+        type:
+          type: string
+        state:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        category:
+          $ref: '#/components/schemas/CatalogItem'
+        languages:
+          type: array
+          items:
+            type: string
+        start_at:
+          type: string
+        end_at:
+          type: string
+        location:
+          $ref: '#/components/schemas/EventLocation'
+        meeting_point:
+          oneOf:
+          - $ref: '#/components/schemas/MeetingPoint'
+          - type: 'null'
+        capacity:
+          type: integer
+        joined_count:
+          type: integer
+        join_policy:
+          type: string
+        restriction:
+          oneOf:
+          - $ref: '#/components/schemas/Restriction'
+          - type: 'null'
+        attributes:
+          $ref: '#/components/schemas/Attributes'
+        photos:
+          type: array
+          items:
+            $ref: '#/components/schemas/Photo'
+    EventLocationInput:
+      type: object
+      additionalProperties: true
+      required:
+      - place_id
+      - address
+      properties:
+        place_id:
+          type:
+          - string
+          - 'null'
+        address:
+          oneOf:
+          - $ref: '#/components/schemas/Address'
+          - type: 'null'
+    MeetingPointInput:
+      type: object
+      additionalProperties: true
+      required:
+      - address
+      - note
+      properties:
+        address:
+          $ref: '#/components/schemas/Address'
+        note:
+          type:
+          - string
+          - 'null'
+    RestrictionInput:
+      type: object
+      additionalProperties: true
+      required:
+      - age_min
+      - age_max
+      - gender
+      - justification
+      properties:
+        age_min:
+          type:
+          - integer
+          - 'null'
+        age_max:
+          type:
+          - integer
+          - 'null'
+        gender:
+          type:
+          - string
+          - 'null'
+        justification:
+          type: string
+    AttributesInput:
+      type: object
+      additionalProperties: true
+      properties:
+        skill_level:
+          type:
+          - string
+          - 'null'
+        equipment:
+          type:
+          - string
+          - 'null'
+    PhotoInput:
+      type: object
+      additionalProperties: true
+      required:
+      - media_id
+      - alt_text
+      properties:
+        media_id:
+          type: string
+        alt_text:
+          type: string
+    EventUpdateRequest:
+      type: object
+      additionalProperties: true
+      properties:
+        category_id:
+          type: string
+        languages:
+          type: array
+          items:
+            type: string
+        start_at:
+          type: string
+        end_at:
+          type: string
+        city_id:
+          type: string
+        location:
+          $ref: '#/components/schemas/EventLocationInput'
+        meeting_point:
+          oneOf:
+          - $ref: '#/components/schemas/MeetingPointInput'
+          - type: 'null'
+        capacity:
+          type: integer
+        join_policy:
+          type: string
+        restriction:
+          oneOf:
+          - $ref: '#/components/schemas/RestrictionInput'
+          - type: 'null'
+        attributes:
+          oneOf:
+          - $ref: '#/components/schemas/AttributesInput'
+          - type: 'null'
+        photos:
+          type: array
+          items:
+            $ref: '#/components/schemas/PhotoInput'
+    EventUpdateResponse:
+      type: object
+      additionalProperties: true
+      required:
+      - outcome
+      properties:
+        outcome:
+          type: string
+        participants_notified:
+          type: boolean

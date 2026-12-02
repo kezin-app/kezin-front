@@ -10,4 +10,8 @@ abstract final class ClientEventsNavigationPaths {
   /// and the details of a catalog place.
   static const String eventPlacePicker = '/create-event/place';
   static const String eventPlaceDetail = '/create-event/place/detail';
+
+  /// A root path: the private link screen sits over the whole app (Story
+  /// 106.1).
+  static const String privateLink = '/event/private-link';
 }

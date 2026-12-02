@@ -1,0 +1,24 @@
+import 'package:client_events/src/features/sharing/domain/entities/private_link.dart';
+import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
+
+/// The invitations module (`invitations_*`) as the client uses it.
+abstract interface class InvitationRepository {
+  /// The active link; a failure with `linkNotFound` when there is none.
+  FutureEither<PrivateLink> getPrivateLink(String eventId);
+
+  FutureEither<PrivateLink> createPrivateLink(
+    String eventId,
+    PrivateLinkLimits limits,
+  );
+
+  FutureEither<PrivateLink> updatePrivateLink(
+    String eventId,
+    PrivateLinkLimits limits,
+  );
+
+  /// Replaces the active link at once; the old one stops working.
+  FutureEither<PrivateLink> regeneratePrivateLink(String eventId);
+
+  FutureEither<Unit> revokePrivateLink(String eventId);
+}
