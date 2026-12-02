@@ -2,9 +2,11 @@ openapi: 3.1.0
 info:
   title: Kezin API
   version: 0.1.0
-  description: 'Slice of the Kezin contract (backend docs/api/openapi.yaml) for Story 105.8: the organizer side
-    of join requests (participations_list_join_requests, participations_approve_join_request,
-    participations_decline_join_request). Enums are plain strings; unknown keys are accepted. To update,
+  description: 'Slice of the Kezin contract (backend docs/api/openapi.yaml) for Stories 105.8 and 105.9: the organizer
+    side of join requests (participations_list_join_requests, participations_approve_join_request,
+    participations_decline_join_request), the roster, the release of unconfirmed participants and the waitlist
+    (participations_list_roster, participations_release_unconfirmed, participations_list_waitlist,
+    participations_promote_waitlist_entry). Enums are plain strings; unknown keys are accepted. To update,
     replace the slice and run `dart run swagger_parser`.'
 servers:
 - url: https://api.kezin.kz
@@ -102,6 +104,123 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RequestDecision'
+  /v1/events/{event_id}/participation/roster:
+    get:
+      operationId: participations_list_roster
+      tags:
+      - participations
+      summary: List going participants with their confirmation
+      description: 'Organizer only. Errors: EVENT_NOT_FOUND (404), NOT_EVENT_ORGANIZER (403). Trace: BRQ-05
+        S4 step 2, R11.'
+      security:
+      - UserBearer: []
+      parameters:
+      - name: event_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: page_number
+        in: query
+        required: false
+        schema:
+          type: integer
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: OK.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RosterPage'
+  /v1/events/{event_id}/participation/release-unconfirmed:
+    post:
+      operationId: participations_release_unconfirmed
+      tags:
+      - participations
+      summary: Release unconfirmed participants
+      description: 'Organizer only, from start minus 2 h until start. Errors: RELEASE_NOT_YET_ALLOWED,
+        EVENT_ALREADY_STARTED (409). Trace: BRQ-05 S4 step 3, R8, AC11.'
+      security:
+      - UserBearer: []
+      parameters:
+      - name: event_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReleaseResult'
+  /v1/events/{event_id}/participation/waitlist:
+    get:
+      operationId: participations_list_waitlist
+      tags:
+      - participations
+      summary: List the waitlist
+      description: 'Organizer only. Errors: EVENT_NOT_FOUND (404), NOT_EVENT_ORGANIZER (403). Trace: BRQ-05
+        S3, A5, R4, R11.'
+      security:
+      - UserBearer: []
+      parameters:
+      - name: event_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: page_number
+        in: query
+        required: false
+        schema:
+          type: integer
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: OK.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WaitlistPage'
+  /v1/events/{event_id}/participation/waitlist/{waitlist_entry_id}/promote:
+    post:
+      operationId: participations_promote_waitlist_entry
+      tags:
+      - participations
+      summary: Promote a waitlist entry
+      description: 'Organizer only, before start. Errors: WAITLIST_ENTRY_NOT_FOUND (404), EVENT_FULL,
+        EVENT_ALREADY_STARTED (409). Trace: BRQ-05 R2, R5.'
+      security:
+      - UserBearer: []
+      parameters:
+      - name: event_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: waitlist_entry_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Promotion'
 components:
   schemas:
     MediaImage:
@@ -171,3 +290,77 @@ components:
           type:
           - integer
           - 'null'
+    RosterItem:
+      type: object
+      additionalProperties: true
+      required:
+      - participation_id
+      - person
+      - confirmation_status
+      properties:
+        participation_id:
+          type: string
+        person:
+          $ref: '#/components/schemas/PersonRef'
+        confirmation_status:
+          type: string
+    RosterPage:
+      type: object
+      additionalProperties: true
+      required:
+      - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/RosterItem'
+    ReleaseResult:
+      type: object
+      additionalProperties: true
+      required:
+      - released_count
+      - promoted_count
+      properties:
+        released_count:
+          type: integer
+        promoted_count:
+          type: integer
+    WaitlistItem:
+      type: object
+      additionalProperties: true
+      required:
+      - waitlist_entry_id
+      - position
+      - person
+      properties:
+        waitlist_entry_id:
+          type: string
+        position:
+          type: integer
+        person:
+          $ref: '#/components/schemas/PersonRef'
+        is_priority:
+          type:
+          - boolean
+          - 'null'
+    WaitlistPage:
+      type: object
+      additionalProperties: true
+      required:
+      - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/WaitlistItem'
+    Promotion:
+      type: object
+      additionalProperties: true
+      required:
+      - participation_id
+      - person
+      properties:
+        participation_id:
+          type: string
+        person:
+          $ref: '#/components/schemas/PersonRef'

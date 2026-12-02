@@ -81,7 +81,7 @@ import 'package:client_events/src/features/event_editor/domain/repositories/even
 import 'package:client_events/src/features/event_editor/domain/repositories/event_publish_repository.dart'
     as _i404;
 import 'package:client_events/src/features/event_editor/domain/usecases/cancel_event_use_case.dart'
-    as _i950;
+    as _i951;
 import 'package:client_events/src/features/event_editor/domain/usecases/discard_event_draft_use_case.dart'
     as _i200;
 import 'package:client_events/src/features/event_editor/domain/usecases/duplicate_event_use_case.dart'
@@ -120,20 +120,38 @@ import 'package:client_events/src/features/event_editor/presentation/blocs/place
     as _i752;
 import 'package:client_events/src/features/event_organizer/data/api/event_requests/kezin_event_requests_api.dart'
     as _i427;
+import 'package:client_events/src/features/event_organizer/data/datasources/event_roster_remote_data_source.dart'
+    as _i863;
 import 'package:client_events/src/features/event_organizer/data/datasources/join_request_remote_data_source.dart'
     as _i940;
 import 'package:client_events/src/features/event_organizer/data/di/event_requests_api_module.dart'
     as _i279;
+import 'package:client_events/src/features/event_organizer/data/repositories/event_roster_repository_impl.dart'
+    as _i950;
 import 'package:client_events/src/features/event_organizer/data/repositories/join_request_repository_impl.dart'
     as _i19;
+import 'package:client_events/src/features/event_organizer/domain/repositories/event_roster_repository.dart'
+    as _i117;
 import 'package:client_events/src/features/event_organizer/domain/repositories/join_request_repository.dart'
     as _i380;
 import 'package:client_events/src/features/event_organizer/domain/usecases/decide_join_request_use_case.dart'
     as _i674;
 import 'package:client_events/src/features/event_organizer/domain/usecases/list_join_requests_use_case.dart'
     as _i517;
+import 'package:client_events/src/features/event_organizer/domain/usecases/load_roster_use_case.dart'
+    as _i988;
+import 'package:client_events/src/features/event_organizer/domain/usecases/load_waitlist_use_case.dart'
+    as _i736;
+import 'package:client_events/src/features/event_organizer/domain/usecases/promote_waitlist_entry_use_case.dart'
+    as _i1030;
+import 'package:client_events/src/features/event_organizer/domain/usecases/release_unconfirmed_use_case.dart'
+    as _i502;
 import 'package:client_events/src/features/event_organizer/presentation/blocs/join_requests/join_requests_bloc.dart'
     as _i568;
+import 'package:client_events/src/features/event_organizer/presentation/blocs/roster/roster_bloc.dart'
+    as _i415;
+import 'package:client_events/src/features/event_organizer/presentation/blocs/waitlist/waitlist_bloc.dart'
+    as _i734;
 import 'package:client_events/src/features/event_page/data/api/kezin_event_page_api.dart'
     as _i283;
 import 'package:client_events/src/features/event_page/data/datasources/event_page_remote_data_source.dart'
@@ -300,11 +318,21 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
         gh<_i540.KezinParticipationApi>(),
       ),
     );
+    gh.singleton<_i863.EventRosterRemoteDataSource>(
+      () => _i863.EventRosterRemoteDataSourceImpl(
+        gh<_i427.KezinEventRequestsApi>(),
+      ),
+    );
     gh.singleton<_i954.EventSaveRepository>(
       () => _i833.EventSaveRepositoryImpl(gh<_i283.KezinEventPageApi>()),
     );
     gh.singleton<_i285.EventPageRemoteDataSource>(
       () => _i285.EventPageRemoteDataSourceImpl(gh<_i283.KezinEventPageApi>()),
+    );
+    gh.singleton<_i117.EventRosterRepository>(
+      () => _i950.EventRosterRepositoryImpl(
+        gh<_i863.EventRosterRemoteDataSource>(),
+      ),
     );
     gh.singleton<_i940.JoinRequestRemoteDataSource>(
       () => _i940.JoinRequestRemoteDataSourceImpl(
@@ -371,6 +399,19 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
         gh<_i435.ParticipationRemoteDataSource>(),
       ),
     );
+    gh.lazySingleton<_i988.LoadRosterUseCase>(
+      () => _i988.LoadRosterUseCase(gh<_i117.EventRosterRepository>()),
+    );
+    gh.lazySingleton<_i736.LoadWaitlistUseCase>(
+      () => _i736.LoadWaitlistUseCase(gh<_i117.EventRosterRepository>()),
+    );
+    gh.lazySingleton<_i1030.PromoteWaitlistEntryUseCase>(
+      () =>
+          _i1030.PromoteWaitlistEntryUseCase(gh<_i117.EventRosterRepository>()),
+    );
+    gh.lazySingleton<_i502.ReleaseUnconfirmedUseCase>(
+      () => _i502.ReleaseUnconfirmedUseCase(gh<_i117.EventRosterRepository>()),
+    );
     gh.singleton<_i905.EventPublishRemoteDataSource>(
       () => _i905.EventPublishRemoteDataSourceImpl(
         gh<_i209.KezinEventPublishApi>(),
@@ -384,6 +425,16 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
       () => _i288.LoadEventForEditUseCase(
         gh<_i120.EventEditRepository>(),
         gh<_i811.CatalogRepository>(),
+      ),
+    );
+    gh.factoryParam<_i734.WaitlistBloc, String, dynamic>(
+      (
+        eventId,
+        _,
+      ) => _i734.WaitlistBloc(
+        eventId,
+        gh<_i736.LoadWaitlistUseCase>(),
+        gh<_i1030.PromoteWaitlistEntryUseCase>(),
       ),
     );
     gh.lazySingleton<_i653.CancelJoinRequestUseCase>(
@@ -413,8 +464,8 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i517.ListJoinRequestsUseCase>(
       () => _i517.ListJoinRequestsUseCase(gh<_i380.JoinRequestRepository>()),
     );
-    gh.lazySingleton<_i950.CancelEventUseCase>(
-      () => _i950.CancelEventUseCase(gh<_i96.EventCancelRepository>()),
+    gh.lazySingleton<_i951.CancelEventUseCase>(
+      () => _i951.CancelEventUseCase(gh<_i96.EventCancelRepository>()),
     );
     gh.factoryParam<_i1019.EventSaveBloc, String, dynamic>(
       (
@@ -540,13 +591,24 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
         gh<_i932.EventPhotoRemoteDataSource>(),
       ),
     );
+    gh.factoryParam<_i415.RosterBloc, String, DateTime?>(
+      (
+        eventId,
+        startAt,
+      ) => _i415.RosterBloc(
+        eventId,
+        startAt,
+        gh<_i988.LoadRosterUseCase>(),
+        gh<_i502.ReleaseUnconfirmedUseCase>(),
+      ),
+    );
     gh.factoryParam<_i584.EventCancelBloc, String, dynamic>(
       (
         eventId,
         _,
       ) => _i584.EventCancelBloc(
         eventId,
-        gh<_i950.CancelEventUseCase>(),
+        gh<_i951.CancelEventUseCase>(),
       ),
     );
     gh.lazySingleton<_i748.GetEventPageUseCase>(

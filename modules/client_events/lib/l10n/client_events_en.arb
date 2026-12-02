@@ -1722,6 +1722,117 @@
   "@inviteErrorLimit": {
     "description": "Refusal INVITATION_DAILY_LIMIT_REACHED."
   },
+  "eventRosterTitle": "Who is coming",
+  "@eventRosterTitle": {
+    "description": "Heading of the roster (BRQ-05 S4 step 2)."
+  },
+  "eventRosterCounts": "{confirmed} confirmed · {unconfirmed} unconfirmed",
+  "@eventRosterCounts": {
+    "description": "Counts of confirmed and unconfirmed participants.",
+    "placeholders": {
+      "confirmed": {
+        "type": "int"
+      },
+      "unconfirmed": {
+        "type": "int"
+      }
+    }
+  },
+  "eventRosterEmpty": "Nobody has joined yet",
+  "@eventRosterEmpty": {
+    "description": "Empty roster."
+  },
+  "eventRosterConfirmedCaption": "Confirmed",
+  "@eventRosterConfirmedCaption": {
+    "description": "Caption of a confirmed participant."
+  },
+  "eventRosterUnconfirmedCaption": "Not confirmed",
+  "@eventRosterUnconfirmedCaption": {
+    "description": "Caption of an unconfirmed participant."
+  },
+  "eventRosterLoadError": "The list did not load",
+  "@eventRosterLoadError": {
+    "description": "Title when the roster failed."
+  },
+  "eventRosterRetry": "Try again",
+  "@eventRosterRetry": {
+    "description": "Retry of a failed list."
+  },
+  "eventReleaseAction": "Release unconfirmed seats",
+  "@eventReleaseAction": {
+    "description": "Releases unconfirmed participants (BRQ-05 S4 step 3)."
+  },
+  "eventReleaseTitle": "Release unconfirmed seats?",
+  "@eventReleaseTitle": {
+    "description": "Title of the release dialog."
+  },
+  "eventReleaseDescription": "People who have not confirmed leave the event and the seats go to the waitlist in order. They are told that their seat was released.",
+  "@eventReleaseDescription": {
+    "description": "Description of the release dialog."
+  },
+  "eventReleaseConfirm": "Release",
+  "@eventReleaseConfirm": {
+    "description": "Confirms the release."
+  },
+  "eventReleaseCancel": "Keep them",
+  "@eventReleaseCancel": {
+    "description": "Closes the release dialog."
+  },
+  "eventReleaseDone": "{released, plural, =0{Nobody was released} =1{1 seat released} other{{released} seats released}}",
+  "@eventReleaseDone": {
+    "description": "Snackbar after a release.",
+    "placeholders": {
+      "released": {
+        "type": "int"
+      }
+    }
+  },
+  "eventReleaseNotYet": "Releasing opens 2 hours before the start.",
+  "@eventReleaseNotYet": {
+    "description": "Refusal before start minus 2 h (BRQ-05 R8)."
+  },
+  "eventWaitlistTitle": "Waitlist",
+  "@eventWaitlistTitle": {
+    "description": "Heading of the waitlist (BRQ-05 S3)."
+  },
+  "eventWaitlistEmpty": "The waitlist is empty",
+  "@eventWaitlistEmpty": {
+    "description": "Empty waitlist."
+  },
+  "eventWaitlistPromote": "Move to participants",
+  "@eventWaitlistPromote": {
+    "description": "Promotes a waiting person into a free seat."
+  },
+  "eventWaitlistPromoteTitle": "Move {name} to participants?",
+  "@eventWaitlistPromoteTitle": {
+    "description": "Title of the promotion dialog.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "eventWaitlistPromoteDescription": "They get a seat out of turn and are told about it.",
+  "@eventWaitlistPromoteDescription": {
+    "description": "Description of the promotion dialog."
+  },
+  "eventWaitlistPromoted": "{name} is now going",
+  "@eventWaitlistPromoted": {
+    "description": "Snackbar after a promotion.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "eventWaitlistFull": "There is no free seat to promote anyone.",
+  "@eventWaitlistFull": {
+    "description": "Refusal when the event is full (BRQ-05 R2)."
+  },
+  "eventWaitlistClosed": "The event started, so nobody can be promoted.",
+  "@eventWaitlistClosed": {
+    "description": "Refusal after the start."
+  },
   "invitationFrom": "{name} invited you",
   "@invitationFrom": {
     "description": "The sender of an invitation on the event page (BRQ-07 S4 step 2).",
