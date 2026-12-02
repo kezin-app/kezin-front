@@ -38,6 +38,7 @@ export 'src/navigation/account_restriction_holder.dart';
 export 'src/navigation/appeal_route_contract.dart';
 export 'src/navigation/chat_route_contract.dart';
 export 'src/navigation/before_first_join_gate.dart';
+export 'src/navigation/block_route_contract.dart';
 export 'src/navigation/client_route_contract.dart';
 export 'src/navigation/client_route_registry.dart';
 export 'src/navigation/core_navigation_listener.dart';

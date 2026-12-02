@@ -806,4 +806,9 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
 
   @override
   String get publicProfileReport => 'Пожаловаться';
+
+  @override
+  String publicProfileBlock(String name) {
+    return 'Заблокировать: $name';
+  }
 }

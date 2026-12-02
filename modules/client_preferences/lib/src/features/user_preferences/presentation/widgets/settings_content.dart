@@ -19,6 +19,7 @@ class SettingsContent extends StatelessWidget {
     required this.onDeleteAccount,
     required this.onWithdrawPersonalData,
     this.onReportProblem,
+    this.onBlockedUsers,
     super.key,
   });
 
@@ -40,6 +41,9 @@ class SettingsContent extends StatelessWidget {
   /// "Report a problem" (BRQ-11 S1, a report about Kezin itself); the row
   /// shows only when the app can open the report.
   final VoidCallback? onReportProblem;
+
+  /// "Blocked users" (BRQ-11 S3 step 2); shown when the app can open it.
+  final VoidCallback? onBlockedUsers;
 
   @override
   Widget build(BuildContext context) {
@@ -170,6 +174,11 @@ class SettingsContent extends StatelessWidget {
                           title: l10n.settingsDownloadData,
                           onTap: onDownloadData,
                         ),
+                        if (onBlockedUsers case final onBlocked?)
+                          KezinSettingsRow(
+                            title: l10n.settingsBlockedUsers,
+                            onTap: onBlocked,
+                          ),
                         if (onReportProblem case final onReport?)
                           KezinSettingsRow(
                             title: l10n.settingsReportProblem,

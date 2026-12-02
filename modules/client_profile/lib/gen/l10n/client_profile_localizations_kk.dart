@@ -790,4 +790,9 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
 
   @override
   String get publicProfileReport => 'Шағымдану';
+
+  @override
+  String publicProfileBlock(String name) {
+    return 'Бұғаттау: $name';
+  }
 }

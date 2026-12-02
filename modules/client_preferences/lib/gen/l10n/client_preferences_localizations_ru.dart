@@ -131,4 +131,7 @@ class ClientPreferencesLocalizationsRu extends ClientPreferencesLocalizations {
 
   @override
   String get settingsReportProblem => 'Сообщить о проблеме';
+
+  @override
+  String get settingsBlockedUsers => 'Заблокированные';
 }

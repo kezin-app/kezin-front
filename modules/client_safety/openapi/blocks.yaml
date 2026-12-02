@@ -1,0 +1,484 @@
+openapi: 3.1.0
+info:
+  title: Kezin API
+  version: 0.1.0
+  description: 'Slice of the Kezin contract (backend docs/api/openapi.yaml) for Story 111.4: blocks_list_blocks,
+    blocks_create_block, blocks_delete_block.'
+servers:
+- url: https://api.kezin.kz
+  description: production host (Decision Q-INVITATIONS-2, DECISIONS.md)
+tags:
+- name: blocks
+  description: Operations of the blocks module.
+paths:
+  /v1/blocks:
+    get:
+      operationId: blocks_list_blocks
+      tags:
+      - blocks
+      summary: List the users the caller has blocked
+      description: 'Settings → Blocked users: the people the caller blocked, newest first, each with "Unblock".
+        Only the caller''s own blocks; blocks of the caller by others are never listed or revealed.
+
+        Sort keys: `created_at` (default).
+
+        Errors: INVALID_SORT_KEY (422).
+
+        Trace: BRQ-11 S3 step 2; BRQ-09 R4.'
+      security:
+      - UserBearer: []
+      parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+      - $ref: '#/components/parameters/ClientPlatform'
+      - $ref: '#/components/parameters/AppVersion'
+      - $ref: '#/components/parameters/PageNumber'
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/SortingMethod'
+      - $ref: '#/components/parameters/SortKey'
+      responses:
+        '200':
+          description: A page of blocked users.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BlockEntryPageResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+    post:
+      operationId: blocks_create_block
+      tags:
+      - blocks
+      summary: Block a user
+      description: 'Confirm in BlockConfirmation (from a profile, a participant list, a chat message,
+        or after a one-tap invitation report) → the block applies immediately: the blocked user no longer
+        sees the blocker''s events in feed or search, gets "Event not found" on their event links, cannot
+        join them, invite or message the blocker; the blocked user''s messages are hidden for the blocker
+        and not counted as unread. A blocked user joined to the blocker''s upcoming events is removed
+        from them, except an event already in progress (A9), through `blocks.block.created`. Nobody is
+        notified. Needs the network; never queued offline (A4). Blocking is not a report: "Also report"
+        is a separate `POST /v1/reports` (R6). Blocking an already blocked user returns the existing block
+        (200). Staff accounts cannot be blocked.
+
+        Errors: BLOCK_TARGET_NOT_FOUND (404), CANNOT_BLOCK_SELF (422), BLOCK_TARGET_NOT_ALLOWED (403).
+
+        The block is one-directional; every effect and the owner module applying it are listed in the
+        canonical direction table, data-model/blocks.md §1.1. Trace: BRQ-11 S3, R6, A4, A9, AC7; BRQ-09
+        S3, R4, A10, AC7, AC8, AC12; BRQ-07 S4 step 4, A7, AC9; BRQ-05 A4; BRQ-11 A13.'
+      security:
+      - UserBearer: []
+      parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+      - $ref: '#/components/parameters/ClientPlatform'
+      - $ref: '#/components/parameters/AppVersion'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BlockCreateRequest'
+      responses:
+        '201':
+          description: Block applied.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BlockResponse'
+        '200':
+          description: The user was already blocked; the existing block is returned.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BlockResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+  /v1/blocks/{blocked_user_id}:
+    delete:
+      operationId: blocks_delete_block
+      tags:
+      - blocks
+      summary: Unblock a user
+      description: '"Unblock" in Settings → Blocked users, and the 5-second "Undo" after blocking. The
+        block row is deleted; effects end at once. The other user is not notified. Removals from events
+        made by the block (A9) are not undone. Needs the network.
+
+        Errors: BLOCK_NOT_FOUND (404).
+
+        Trace: BRQ-11 S3 step 2, R6; BRQ-09 S3 step 2, R4.'
+      security:
+      - UserBearer: []
+      parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+      - $ref: '#/components/parameters/ClientPlatform'
+      - $ref: '#/components/parameters/AppVersion'
+      - name: blocked_user_id
+        in: path
+        required: true
+        description: User id of the blocked person.
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '204':
+          description: Unblocked.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+components:
+  schemas:
+    ErrorResponse:
+      type: object
+      additionalProperties: false
+      required:
+      - message
+      - code
+      - details
+      description: Unified error envelope of kezin-back (app/common/responses/error_response.py).
+      properties:
+        message:
+          type: string
+          description: Localized display message.
+        code:
+          type: integer
+          description: HTTP status code.
+        details:
+          $ref: '#/components/schemas/ErrorDetails'
+    ErrorDetails:
+      type: object
+      additionalProperties: false
+      required:
+      - type
+      - status_code
+      - error_code
+      properties:
+        type:
+          $ref: '#/components/schemas/ErrorPresentation'
+        status_code:
+          type: integer
+        error_code:
+          type: string
+          pattern: ^[A-Z][A-Z0-9_]*$
+          description: Stable domain error code (UPPER_SNAKE_CASE). Clients branch on this, never on message.
+        field_errors:
+          type:
+          - array
+          - 'null'
+          items:
+            $ref: '#/components/schemas/FieldError'
+        retry_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: When the action may be retried (OTP limits, rate limits, cooldowns). Trace BRQ-01
+            A11.
+        blocked_until:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: End of a suspension or block shown in a full-screen state. Trace BRQ-01 §4.6.
+        offer:
+          type:
+          - string
+          - 'null'
+          enum:
+          - join_waitlist
+          - sign_in_with_provider
+          - open_settings
+          - update_app
+          - null
+          description: Alternative the client should offer (event full → waitlist, SMS failure → Apple/Google).
+            Trace BRQ-01 A3, A10.
+        attempts_left:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+          description: Attempts left after a wrong code. Trace BRQ-01 R8, A8.
+        deletion_due_on:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the account will be deleted, when sign-in is refused during pending deletion.
+            Trace BRQ-01 A19, BRQ-02 S5.
+        status_reason:
+          type:
+          - string
+          - 'null'
+          description: Localized reason of a suspension or ban. Trace BRQ-01 §4.6.
+        appeal_case_id:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Case or decision the user can appeal from this error. Trace BRQ-02 R5, BRQ-11 S2.
+        rule_reference:
+          type:
+          - string
+          - 'null'
+          description: Rule cited by a content refusal (e.g. P19). Trace BRQ-04 S5.
+        joined_count:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+          description: Current joined count, e.g. when capacity would drop below it. Trace BRQ-04 R4.
+    FieldError:
+      type: object
+      additionalProperties: false
+      required:
+      - field_name
+      - message
+      properties:
+        field_name:
+          type: string
+        message:
+          type: string
+          description: Localized display message.
+    ErrorPresentation:
+      type: string
+      enum:
+      - snackbar
+      - banner
+      - inline
+      - alert
+      - full_screen
+      - silent
+    ClientPlatform:
+      type: string
+      enum:
+      - ios
+      - android
+      - web
+    BlockResponse:
+      type: object
+      additionalProperties: false
+      required:
+      - blocked_user
+      - created_at
+      description: The block just applied; BlockConfirmation `Status=Blocked` shows the avatar and name.
+      properties:
+        blocked_user:
+          $ref: '#/components/schemas/PersonRef'
+        created_at:
+          type: string
+          format: date-time
+    PersonRef:
+      type: object
+      additionalProperties: false
+      required:
+      - user_id
+      - display_name
+      - avatar
+      - is_deleted
+      description: Minimal public identity of a person, embedded by any module. A deleted account shows
+        the localized "Deleted user" name and no avatar. Trace BRQ-02 R1, S5.
+      properties:
+        user_id:
+          type: string
+          format: uuid
+        display_name:
+          type: string
+          minLength: 1
+          maxLength: 40
+        avatar:
+          oneOf:
+          - $ref: '#/components/schemas/MediaImage'
+          - type: 'null'
+        is_deleted:
+          type: boolean
+    MediaImage:
+      type: object
+      additionalProperties: false
+      required:
+      - media_id
+      - url
+      - alt_text
+      - width
+      - height
+      description: An uploaded image ready to display. Trace BRQ-02 R12, BRQ-04 R7.
+      properties:
+        media_id:
+          type: string
+          format: uuid
+        url:
+          type: string
+          format: uri
+        alt_text:
+          type:
+          - string
+          - 'null'
+          maxLength: 120
+        width:
+          type: integer
+        height:
+          type: integer
+    BlockCreateRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - user_id
+      properties:
+        user_id:
+          type: string
+          format: uuid
+          description: The user to block.
+    BlockEntryPageResponse:
+      type: object
+      additionalProperties: false
+      required:
+      - items
+      - pagination
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/BlockEntry'
+        pagination:
+          $ref: '#/components/schemas/PaginationMeta'
+    PaginationMeta:
+      type: object
+      additionalProperties: false
+      required:
+      - page
+      - limit
+      - total_items
+      - total_pages
+      - has_next
+      - has_previous
+      properties:
+        page:
+          type: integer
+        limit:
+          type: integer
+        total_items:
+          type: integer
+        total_pages:
+          type: integer
+        has_next:
+          type: boolean
+        has_previous:
+          type: boolean
+    BlockEntry:
+      type: object
+      additionalProperties: false
+      required:
+      - blocked_user
+      - created_at
+      properties:
+        blocked_user:
+          $ref: '#/components/schemas/PersonRef'
+        created_at:
+          type: string
+          format: date-time
+  parameters:
+    AppVersion:
+      name: X-App-Version
+      in: header
+      required: false
+      description: Installed app version (semver). Trace BRQ-01 S9, R15.
+      schema:
+        type: string
+        pattern: ^\d+\.\d+\.\d+$
+    ClientPlatform:
+      name: X-Client-Platform
+      in: header
+      required: false
+      description: Client platform, used for the version gate and per-platform config. Trace BRQ-01 S9.
+      schema:
+        $ref: '#/components/schemas/ClientPlatform'
+    AcceptLanguage:
+      name: Accept-Language
+      in: header
+      required: false
+      description: Response language for system strings (en, kk, ru). Unsupported or missing → ru. Trace
+        BRQ-14 S1.1, R1.
+      schema:
+        type: string
+        example: kk
+    SortKey:
+      name: sort_key
+      in: query
+      required: false
+      description: Column to sort by; each operation lists its allowed values. Invalid → INVALID_SORT_KEY
+        (422).
+      schema:
+        type: string
+        minLength: 1
+        default: created_at
+    SortingMethod:
+      name: sorting_method
+      in: query
+      required: false
+      schema:
+        type: string
+        enum:
+        - asc
+        - desc
+        default: desc
+    Limit:
+      name: limit
+      in: query
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+    PageNumber:
+      name: page_number
+      in: query
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+  responses:
+    Unprocessable:
+      description: Validation failed (field_errors filled).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    NotFound:
+      description: Not found, or hidden from this audience (never reveals existence).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Unauthorized:
+      description: Missing, invalid or expired token (TOKEN_EXPIRED, INVALID_TOKEN, SESSION_REVOKED).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Forbidden:
+      description: Authenticated but not allowed (FORBIDDEN, ACCOUNT_SUSPENDED, ACCOUNT_BANNED, ...).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+  securitySchemes:
+    StaffBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Access token of a staff account (role super_admin, admin, moderator or support), issued
+        after e-mail + password sign-in (no MFA, Decision D-32). Trace BRQ-13 R11, A16.
+    UserBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Access token of an app user (role user). Trace BRQ-01 S3, S4, S8.

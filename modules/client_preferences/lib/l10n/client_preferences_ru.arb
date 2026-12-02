@@ -37,5 +37,6 @@
   "settingsDeleteAccount": "Удалить аккаунт",
   "dismiss": "Отмена",
   "settingsDownloadData": "Скачать мои данные",
-  "settingsReportProblem": "Сообщить о проблеме"
+  "settingsReportProblem": "Сообщить о проблеме",
+  "settingsBlockedUsers": "Заблокированные"
 }
