@@ -1,0 +1,78 @@
+{
+  "@@locale": "ru",
+  "reportFormTitle": "Пожаловаться",
+  "reportFormReasonsTitle": "Что произошло?",
+  "reportFormSubjectEvent": "Встреча: {name}",
+  "@reportFormSubjectEvent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reportFormSubjectUser": "Человек: {name}",
+  "@reportFormSubjectUser": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reportFormSubjectPlatform": "Kezin",
+  "reportFormCommentLabel": "Комментарий",
+  "reportFormCommentHelper": "Опишите, что произошло: от 20 до 1000 символов.",
+  "reportFormCommentTooShort": "Напишите не меньше 20 символов.",
+  "reportFormScreenshots": "Добавить скриншоты, до 3",
+  "reportFormScreenshotRemove": "Удалить скриншот {index}",
+  "@reportFormScreenshotRemove": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "reportFormOffline": "Это случилось на встрече офлайн",
+  "reportFormOfflineDate": "Дата встречи",
+  "reportFormOfflineDateConfirm": "Выбрать",
+  "reportFormContact": "Kezin может связаться со мной",
+  "reportFormNoteDefault": "Не добавляйте лишние персональные данные.",
+  "reportFormNoteOffline": "Если это случилось на встрече офлайн, другой человек может догадаться, кто пожаловался.",
+  "reportFormEmergencyTitle": "Если вам угрожает опасность сейчас, звоните 112.",
+  "reportFormEmergencyAction": "Позвонить 112",
+  "reportFormSubmit": "Отправить жалобу",
+  "reportFormCancel": "Отмена",
+  "reportFormLoadingTitle": "Загружаем форму",
+  "reportFormLoadingDescription": "Одну минуту.",
+  "reportFormErrorTitle": "Форма не открылась",
+  "reportFormOfflineTitle": "Нет соединения",
+  "reportFormRetry": "Повторить",
+  "reportFormErrorOwnContent": "Нельзя пожаловаться на собственное содержимое.",
+  "reportFormErrorTargetNotFound": "Это больше недоступно, поэтому пожаловаться нельзя.",
+  "reportFormErrorCategory": "Эта причина не подходит к тому, на что вы жалуетесь. Выберите другую.",
+  "reportFormErrorGeneric": "Жалоба не отправлена. Попробуйте ещё раз.",
+  "reportFormQueued": "Нет соединения. Жалоба сохранена и будет отправлена, когда появится сеть.",
+  "reportSentTitle": "Жалоба отправлена",
+  "reportSentBody": "Модератор рассмотрит её и ответит вам.",
+  "reportSentDetails": "Обращение {number} · ответ до {date}",
+  "@reportSentDetails": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reportSentExistingTitle": "Вы уже жаловались на это",
+  "reportSentExistingBody": "У нас есть ваша прежняя жалоба, новое обращение не создано.",
+  "reportSentDone": "Готово",
+  "reportQueuedSentSnackbar": "Ваша жалоба получена. Обращение {number}.",
+  "@reportQueuedSentSnackbar": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  }
+}

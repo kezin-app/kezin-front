@@ -320,5 +320,18 @@
   "eventSaveFailedAdd": "Іс-шараны сақтау мүмкін болмады. Қайталап көріңіз.",
   "eventSaveFailedRemove": "Іс-шараны сақталғандардан алып тастау мүмкін болмады. Қайталап көріңіз.",
   "pendingSaveLabel": "іс-шараны сақтау",
-  "eventActionDuplicate": "Көшірме жасау"
+  "eventActionDuplicate": "Көшірме жасау",
+  "eventPageMenu": "Тағы",
+  "eventPageReport": "Шағымдану",
+  "privateInviteTitle": "Жабық кездесу",
+  "privateInvitePrivate": "Жабық",
+  "privateInviteWhen": "{date}, {time}",
+  "privateInviteOrganizer": "Ұйымдастырушы: {name}",
+  "privateInviteHidden": "Орын мен қатысушылар қосылғаннан кейін көрінеді.",
+  "privateInviteJoin": "Қосылу",
+  "privateInviteInvalidTitle": "Шақыру енді жарамсыз",
+  "privateInviteInvalidDescription": "Ұйымдастырушыдан жаңа сілтеме сұраңыз.",
+  "privateInviteCancelledTitle": "Кездесу бас тартылды",
+  "privateInviteCancelledDescription": "Ұйымдастырушы бұл кездесуді өшірді.",
+  "pendingJoinPrivateLabel": "жабық кездесуге қосылу"
 }

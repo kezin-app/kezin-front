@@ -127,4 +127,7 @@ class ClientPreferencesLocalizationsKk extends ClientPreferencesLocalizations {
 
   @override
   String get settingsDownloadData => 'Деректерімді жүктеу';
+
+  @override
+  String get settingsReportProblem => 'Мәселе туралы хабарлау';
 }

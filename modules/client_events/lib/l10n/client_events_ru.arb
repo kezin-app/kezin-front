@@ -320,5 +320,18 @@
   "eventSaveFailedAdd": "Не удалось сохранить событие. Попробуйте ещё раз.",
   "eventSaveFailedRemove": "Не удалось убрать событие из сохранённых. Попробуйте ещё раз.",
   "pendingSaveLabel": "сохранением события",
-  "eventActionDuplicate": "Дублировать"
+  "eventActionDuplicate": "Дублировать",
+  "eventPageMenu": "Ещё",
+  "eventPageReport": "Пожаловаться",
+  "privateInviteTitle": "Закрытая встреча",
+  "privateInvitePrivate": "Закрытая",
+  "privateInviteWhen": "{date}, {time}",
+  "privateInviteOrganizer": "Организатор: {name}",
+  "privateInviteHidden": "Место и участники станут видны после присоединения.",
+  "privateInviteJoin": "Присоединиться",
+  "privateInviteInvalidTitle": "Приглашение больше не действует",
+  "privateInviteInvalidDescription": "Попросите организатора прислать новую ссылку.",
+  "privateInviteCancelledTitle": "Встреча отменена",
+  "privateInviteCancelledDescription": "Организатор отменил эту встречу.",
+  "pendingJoinPrivateLabel": "присоединением к закрытой встрече"
 }

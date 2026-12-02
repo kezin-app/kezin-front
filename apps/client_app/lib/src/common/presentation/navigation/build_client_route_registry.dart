@@ -43,6 +43,9 @@ import 'package:shared/shared.dart';
 /// to sign-in with the pending action `create_event` (BRQ-01 A27, BRQ-04
 /// A1; Story 105.1, D2). Without both arguments its contract has no opener.
 ///
+/// A [PrivateInviteRouteContract] opens the page of a private link through
+/// [openPrivateInvite] (Story 106.3).
+///
 /// An [EventQrRouteContract] opens the Organizer's QR code through
 /// [openEventQr] (Story 108.1); without it the contract has no opener.
 ///
@@ -58,6 +61,11 @@ import 'package:shared/shared.dart';
 /// A [DeleteAccountRouteContract] opens the deletion flow through
 /// [openAccountDeletion] (Story 102.7); without it the contract has no
 /// opener.
+///
+/// A [ReportRouteContract] opens the report form through [openReport] for a
+/// signed-in user ([isSignedIn]); a guest is sent to sign-in until the
+/// complaint channel of Story 111.2 (BRQ-11 S1; Story 111.1). Without both
+/// arguments its contract has no opener.
 ///
 /// A [SignInRouteContract] with a pending intent stores it through
 /// [savePendingIntent] before the flow opens, whether or not the save
@@ -81,8 +89,10 @@ ClientRouteRegistry buildClientRouteRegistry(
   void Function(String eventId)? openEvent,
   void Function(CreateEventRouteContract contract)? openCreateEvent,
   void Function(DuplicateEventRouteContract contract)? openDuplicateEvent,
+  void Function(ReportRouteContract contract)? openReport,
   void Function(String eventId)? openEventQr,
   void Function(String eventId)? openPrivateLink,
+  void Function(String token)? openPrivateInvite,
   Future<void> Function(PendingIntent intent)? savePendingIntent,
   void Function(Object error, StackTrace stackTrace)? onSaveError,
   Duration saveTimeout = const Duration(seconds: 2),
@@ -195,6 +205,20 @@ ClientRouteRegistry buildClientRouteRegistry(
             pending: PendingAction(type: PendingAction.createEventType),
           ),
         );
+      }
+    });
+  }
+  if (openPrivateInvite != null) {
+    registry.register<PrivateInviteRouteContract>(
+      (contract) => openPrivateInvite(contract.token),
+    );
+  }
+  if (isSignedIn != null && openReport != null) {
+    registry.register<ReportRouteContract>((contract) {
+      if (isSignedIn()) {
+        openReport(contract);
+      } else {
+        registry.open(const SignInRouteContract());
       }
     });
   }

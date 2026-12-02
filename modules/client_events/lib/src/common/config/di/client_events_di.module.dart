@@ -180,12 +180,18 @@ import 'package:client_events/src/features/sharing/domain/usecases/create_privat
     as _i471;
 import 'package:client_events/src/features/sharing/domain/usecases/get_private_link_use_case.dart'
     as _i688;
+import 'package:client_events/src/features/sharing/domain/usecases/preview_private_link_use_case.dart'
+    as _i1046;
+import 'package:client_events/src/features/sharing/domain/usecases/redeem_private_link_use_case.dart'
+    as _i579;
 import 'package:client_events/src/features/sharing/domain/usecases/regenerate_private_link_use_case.dart'
     as _i638;
 import 'package:client_events/src/features/sharing/domain/usecases/revoke_private_link_use_case.dart'
     as _i635;
 import 'package:client_events/src/features/sharing/domain/usecases/update_private_link_use_case.dart'
     as _i864;
+import 'package:client_events/src/features/sharing/presentation/blocs/private_invite/private_invite_bloc.dart'
+    as _i806;
 import 'package:client_events/src/features/sharing/presentation/blocs/private_link/private_link_bloc.dart'
     as _i684;
 import 'package:core/core.dart' as _i494;
@@ -429,6 +435,12 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i688.GetPrivateLinkUseCase>(
       () => _i688.GetPrivateLinkUseCase(gh<_i683.InvitationRepository>()),
     );
+    gh.lazySingleton<_i1046.PreviewPrivateLinkUseCase>(
+      () => _i1046.PreviewPrivateLinkUseCase(gh<_i683.InvitationRepository>()),
+    );
+    gh.lazySingleton<_i579.RedeemPrivateLinkUseCase>(
+      () => _i579.RedeemPrivateLinkUseCase(gh<_i683.InvitationRepository>()),
+    );
     gh.lazySingleton<_i638.RegeneratePrivateLinkUseCase>(
       () =>
           _i638.RegeneratePrivateLinkUseCase(gh<_i683.InvitationRepository>()),
@@ -494,6 +506,16 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
         gh<_i864.UpdatePrivateLinkUseCase>(),
         gh<_i638.RegeneratePrivateLinkUseCase>(),
         gh<_i635.RevokePrivateLinkUseCase>(),
+      ),
+    );
+    gh.factoryParam<_i806.PrivateInviteBloc, String, dynamic>(
+      (
+        token,
+        _,
+      ) => _i806.PrivateInviteBloc(
+        token,
+        gh<_i1046.PreviewPrivateLinkUseCase>(),
+        gh<_i579.RedeemPrivateLinkUseCase>(),
       ),
     );
     gh.lazySingleton<_i475.UploadEventPhotoUseCase>(
