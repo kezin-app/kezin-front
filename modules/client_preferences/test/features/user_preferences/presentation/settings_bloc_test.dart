@@ -102,18 +102,19 @@ void main() {
     });
     await opened();
 
-    bloc.add(
-      const SettingsEvent.consentChanged(
-        kind: ConsentKind.location,
-        granted: true,
-      ),
-    );
-    bloc.add(
-      const SettingsEvent.consentChanged(
-        kind: ConsentKind.marketing,
-        granted: false,
-      ),
-    );
+    bloc
+      ..add(
+        const SettingsEvent.consentChanged(
+          kind: ConsentKind.location,
+          granted: true,
+        ),
+      )
+      ..add(
+        const SettingsEvent.consentChanged(
+          kind: ConsentKind.marketing,
+          granted: false,
+        ),
+      );
     await settle();
     await settle();
 

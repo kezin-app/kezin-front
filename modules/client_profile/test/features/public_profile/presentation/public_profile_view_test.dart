@@ -206,7 +206,9 @@ void main() {
       expect(text('Commercial'), findsOneWidget);
     });
 
-    testWidgets('has Back and More (report) but no Edit or Settings', (tester) async {
+    testWidgets('has Back and More (report) but no Edit or Settings', (
+      tester,
+    ) async {
       answer(Right(publicProfile()));
       await pump(tester);
 

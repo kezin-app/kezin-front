@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart' show DeepLink;
 import 'package:client_app/app/theme/app_theme_scope.dart';
-import 'package:client_app/src/common/client_app_localization_x.dart';
 import 'package:client_app/src/common/config/localization/app_localization_config.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
@@ -71,7 +70,7 @@ class _AppState extends State<App> {
     cancelJoinRequest: (eventId) async => (await sl<CancelJoinRequestUseCase>()(
       EventIdParams(eventId),
     )).map((_) => unit),
-    openCase: (caseId) => _openReportCase(caseId),
+    openCase: _openReportCase,
     openAppeal: (contract) async =>
         (await _appRouter.push<bool>(AppealFormRoute(contract: contract))) ??
         false,

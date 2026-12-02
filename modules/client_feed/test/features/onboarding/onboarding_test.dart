@@ -135,7 +135,7 @@ void main() {
     test('a catalog failure is a failure; no city is invalid', () async {
       when(
         () => catalogs.cities(languageCode: any(named: 'languageCode')),
-      ).thenAnswer((_) async => Left(NoConnectionFailure(source: 't')));
+      ).thenAnswer((_) async => const Left(NoConnectionFailure(source: 't')));
       expect(
         (await LoadOnboardingUseCase(catalogs, store)('en')).isLeft(),
         isTrue,
@@ -273,7 +273,7 @@ void main() {
 
     test('a failed load can be retried', () async {
       when(() => load(any())).thenAnswer(
-        (_) async => Left(NoConnectionFailure(source: 't')),
+        (_) async => const Left(NoConnectionFailure(source: 't')),
       );
       await opened();
       expect(bloc.state.status, isA<ErrorStateStatus>());
@@ -369,7 +369,7 @@ void main() {
       tester,
     ) async {
       when(() => load(any())).thenAnswer(
-        (_) async => Left(NoConnectionFailure(source: 't')),
+        (_) async => const Left(NoConnectionFailure(source: 't')),
       );
       await pump(tester);
 

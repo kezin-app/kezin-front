@@ -220,9 +220,7 @@ void main() {
       when(
         () => clearRecents(any()),
       ).thenAnswer((_) async => const Right(<String>[]));
-      final bloc = build();
-
-      bloc.add(const SearchEvent.recentRemoved('chess'));
+      final bloc = build()..add(const SearchEvent.recentRemoved('chess'));
       await bloc.stream.firstWhere((s) => s.recents.length == 1);
       verify(() => removeRecent('chess')).called(1);
 

@@ -40,7 +40,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared/admin_navigation.dart';
-import 'package:shared/shared.dart';
+import 'package:shared/shared.dart' hide AppealSubject;
 
 import '../../../../helpers/age_check_fixtures.dart';
 import '../../../../helpers/case_fixtures.dart';

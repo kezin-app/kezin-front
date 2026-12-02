@@ -61,31 +61,36 @@ void main() {
   test('edits make the draft dirty; undoing them makes it clean', () async {
     await opened();
 
-    bloc.add(const ProfileEditorEvent.nameChanged('Aida'));
-    bloc.add(const ProfileEditorEvent.cityChanged('city-astana'));
-    bloc.add(
-      const ProfileEditorEvent.interestToggled(id: 'cat-board', selected: true),
-    );
-    bloc.add(
-      const ProfileEditorEvent.languageToggled(code: 'kk', selected: true),
-    );
+    bloc
+      ..add(const ProfileEditorEvent.nameChanged('Aida'))
+      ..add(const ProfileEditorEvent.cityChanged('city-astana'))
+      ..add(
+        const ProfileEditorEvent.interestToggled(
+          id: 'cat-board',
+          selected: true,
+        ),
+      )
+      ..add(
+        const ProfileEditorEvent.languageToggled(code: 'kk', selected: true),
+      );
     await settle();
 
     expect(bloc.state.dirty, isTrue);
     expect(bloc.state.draft?.interestIds, ['cat-hiking', 'cat-board']);
     expect(bloc.state.draft?.languages, ['ru', 'kk']);
 
-    bloc.add(const ProfileEditorEvent.nameChanged('Aida Nur'));
-    bloc.add(const ProfileEditorEvent.cityChanged('city-almaty'));
-    bloc.add(
-      const ProfileEditorEvent.interestToggled(
-        id: 'cat-board',
-        selected: false,
-      ),
-    );
-    bloc.add(
-      const ProfileEditorEvent.languageToggled(code: 'kk', selected: false),
-    );
+    bloc
+      ..add(const ProfileEditorEvent.nameChanged('Aida Nur'))
+      ..add(const ProfileEditorEvent.cityChanged('city-almaty'))
+      ..add(
+        const ProfileEditorEvent.interestToggled(
+          id: 'cat-board',
+          selected: false,
+        ),
+      )
+      ..add(
+        const ProfileEditorEvent.languageToggled(code: 'kk', selected: false),
+      );
     await settle();
 
     expect(bloc.state.dirty, isFalse);
