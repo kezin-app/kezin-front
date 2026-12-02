@@ -28,6 +28,7 @@ groups:
     - client_feed
     - client_preferences
     - client_profile
+    - client_safety
 
 modules:
   core:
@@ -142,6 +143,14 @@ modules:
 
   client_events:
     path: modules/client_events
+    allow:
+      groups:
+        - core
+        - ui
+        - shared
+
+  client_safety:
+    path: modules/client_safety
     allow:
       groups:
         - core

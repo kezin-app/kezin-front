@@ -320,5 +320,7 @@
   "eventSaveRemove": "Убрать из сохранённых",
   "eventSaveFailedAdd": "Не удалось сохранить событие. Попробуйте ещё раз.",
   "eventSaveFailedRemove": "Не удалось убрать событие из сохранённых. Попробуйте ещё раз.",
-  "pendingSaveLabel": "сохранением события"
+  "pendingSaveLabel": "сохранением события",
+  "eventPageMenu": "Ещё",
+  "eventPageReport": "Пожаловаться"
 }

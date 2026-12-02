@@ -1153,4 +1153,10 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get pendingSaveLabel => 'іс-шараны сақтау';
+
+  @override
+  String get eventPageMenu => 'Тағы';
+
+  @override
+  String get eventPageReport => 'Шағымдану';
 }

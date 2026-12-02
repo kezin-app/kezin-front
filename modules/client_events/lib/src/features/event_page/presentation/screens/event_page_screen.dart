@@ -10,6 +10,7 @@ import 'package:client_events/src/features/event_page/presentation/blocs/event_s
 import 'package:client_events/src/features/event_page/presentation/blocs/participation/participation_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/helpers/event_page_links.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_action_bar.dart';
+import 'package:client_events/src/features/event_page/presentation/widgets/event_page_menu.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_author_actions_bar.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_chat_entry.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_page_members.dart';
@@ -74,6 +75,7 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
             ),
           ),
           const EventShareButton(),
+          EventPageMenu(eventId: eventId),
         ],
       ),
       body: EventPageView(

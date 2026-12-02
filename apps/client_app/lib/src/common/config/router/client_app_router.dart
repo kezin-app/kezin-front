@@ -16,6 +16,7 @@ import 'package:client_events/client_events.dart';
 import 'package:client_feed/client_feed.dart';
 import 'package:client_preferences/client_preferences.dart';
 import 'package:client_profile/client_profile.dart';
+import 'package:client_safety/client_safety.dart';
 import 'package:flutter/widgets.dart';
 
 part 'client_app_router.gr.dart';
@@ -38,6 +39,9 @@ class ClientAppRouter extends RootStackRouter {
     ...clientChatsRoutes,
     ...clientEventsPublicRoutes,
     ...clientEventsOrganizerRoutes,
+    // Over the whole app, pushed by the openers of the report, block and
+    // appeal contracts (Epic 111).
+    ...clientSafetyRoutes,
     // Over the whole app, pushed by the `EventQrRouteContract` opener (Story
     // 108.1): the Organizer's QR code.
     ...clientAttendanceRoutes,

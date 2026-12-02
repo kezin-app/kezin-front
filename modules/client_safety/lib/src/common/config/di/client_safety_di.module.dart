@@ -1,0 +1,124 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint
+// coverage:ignore-file
+
+// ignore_for_file: no_leading_underscores_for_library_prefixes
+
+import 'dart:async' as _i687;
+
+import 'package:client_safety/src/common/evidence/data/api/kezin_evidence_media_api.dart'
+    as _i924;
+import 'package:client_safety/src/common/evidence/data/datasources/evidence_remote_data_source.dart'
+    as _i796;
+import 'package:client_safety/src/common/evidence/data/di/evidence_api_module.dart'
+    as _i267;
+import 'package:client_safety/src/common/evidence/data/repositories/evidence_repository_impl.dart'
+    as _i808;
+import 'package:client_safety/src/common/evidence/domain/repositories/evidence_repository.dart'
+    as _i268;
+import 'package:client_safety/src/features/reports/data/api/kezin_reports_api.dart'
+    as _i894;
+import 'package:client_safety/src/features/reports/data/datasources/reports_remote_data_source.dart'
+    as _i1070;
+import 'package:client_safety/src/features/reports/data/di/reports_api_module.dart'
+    as _i656;
+import 'package:client_safety/src/features/reports/data/repositories/local_pending_reports_store.dart'
+    as _i1038;
+import 'package:client_safety/src/features/reports/data/repositories/reports_repository_impl.dart'
+    as _i600;
+import 'package:client_safety/src/features/reports/data/services/image_picker_evidence_picker.dart'
+    as _i544;
+import 'package:client_safety/src/features/reports/domain/repositories/evidence_picker.dart'
+    as _i163;
+import 'package:client_safety/src/features/reports/domain/repositories/pending_reports_store.dart'
+    as _i892;
+import 'package:client_safety/src/features/reports/domain/repositories/reports_repository.dart'
+    as _i26;
+import 'package:client_safety/src/features/reports/domain/usecases/flush_pending_reports_use_case.dart'
+    as _i595;
+import 'package:client_safety/src/features/reports/domain/usecases/list_report_categories_use_case.dart'
+    as _i716;
+import 'package:client_safety/src/features/reports/domain/usecases/pick_evidence_use_case.dart'
+    as _i965;
+import 'package:client_safety/src/features/reports/domain/usecases/submit_report_use_case.dart'
+    as _i58;
+import 'package:client_safety/src/features/reports/presentation/blocs/report_form/report_form_bloc.dart'
+    as _i828;
+import 'package:core/core.dart' as _i494;
+import 'package:injectable/injectable.dart' as _i526;
+import 'package:shared/shared.dart' as _i811;
+
+class ClientSafetyPackageModule extends _i526.MicroPackageModule {
+  // initializes the registration of main-scope dependencies inside of GetIt
+  @override
+  _i687.FutureOr<void> init(_i526.GetItHelper gh) {
+    final evidenceApiModule = _$EvidenceApiModule();
+    final reportsApiModule = _$ReportsApiModule();
+    gh.singleton<_i892.PendingReportsStore>(
+      () => _i1038.LocalPendingReportsStore(gh<_i494.LocalStorage>()),
+    );
+    gh.singleton<_i163.EvidencePicker>(
+      () => const _i544.ImagePickerEvidencePicker(),
+    );
+    gh.lazySingleton<_i924.KezinEvidenceMediaApi>(
+      () => evidenceApiModule.evidenceMediaApi(
+        gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
+      ),
+    );
+    gh.lazySingleton<_i894.KezinReportsApi>(
+      () => reportsApiModule.reportsApi(
+        gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
+      ),
+    );
+    gh.singleton<_i1070.ReportsRemoteDataSource>(
+      () => _i1070.ReportsRemoteDataSourceImpl(
+        gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
+        gh<_i894.KezinReportsApi>(),
+      ),
+    );
+    gh.lazySingleton<_i965.PickEvidenceUseCase>(
+      () => _i965.PickEvidenceUseCase(gh<_i163.EvidencePicker>()),
+    );
+    gh.singleton<_i26.ReportsRepository>(
+      () => _i600.ReportsRepositoryImpl(gh<_i1070.ReportsRemoteDataSource>()),
+    );
+    gh.singleton<_i796.EvidenceRemoteDataSource>(
+      () =>
+          _i796.EvidenceRemoteDataSourceImpl(gh<_i924.KezinEvidenceMediaApi>()),
+    );
+    gh.lazySingleton<_i716.ListReportCategoriesUseCase>(
+      () => _i716.ListReportCategoriesUseCase(gh<_i26.ReportsRepository>()),
+    );
+    gh.singleton<_i268.EvidenceRepository>(
+      () => _i808.EvidenceRepositoryImpl(gh<_i796.EvidenceRemoteDataSource>()),
+    );
+    gh.lazySingleton<_i58.SubmitReportUseCase>(
+      () => _i58.SubmitReportUseCase(
+        gh<_i26.ReportsRepository>(),
+        gh<_i268.EvidenceRepository>(),
+        gh<_i892.PendingReportsStore>(),
+      ),
+    );
+    gh.lazySingleton<_i595.FlushPendingReportsUseCase>(
+      () => _i595.FlushPendingReportsUseCase(
+        gh<_i892.PendingReportsStore>(),
+        gh<_i58.SubmitReportUseCase>(),
+      ),
+    );
+    gh.factoryParam<_i828.ReportFormBloc, _i811.ReportRouteContract, dynamic>(
+      (
+        contract,
+        _,
+      ) => _i828.ReportFormBloc(
+        contract,
+        gh<_i716.ListReportCategoriesUseCase>(),
+        gh<_i965.PickEvidenceUseCase>(),
+        gh<_i58.SubmitReportUseCase>(),
+      ),
+    );
+  }
+}
+
+class _$EvidenceApiModule extends _i267.EvidenceApiModule {}
+
+class _$ReportsApiModule extends _i656.ReportsApiModule {}
