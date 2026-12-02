@@ -92,6 +92,7 @@ class _AppState extends State<App> {
     openReport: _openReport,
     openEventQr: _openEventQr,
     openPrivateLink: _openPrivateLink,
+    openPrivateInvite: _openPrivateInvite,
     savePendingIntent: (intent) async {
       final result = await sl<SavePendingIntentUseCase>()(intent);
       result.fold(
@@ -247,6 +248,16 @@ class _AppState extends State<App> {
       ),
     );
   }
+
+  /// A private link (Story 106.3); a guest joins through sign-in.
+  void _openPrivateInvite(String token) => unawaited(
+    _appRouter.push(
+      PrivateInviteRoute(
+        token: token,
+        isGuest: _userBloc.state.user == null,
+      ),
+    ),
+  );
 
   /// The report form (Story 111.1).
   void _openReport(ReportRouteContract contract) =>

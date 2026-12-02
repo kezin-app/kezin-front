@@ -62,7 +62,7 @@ class PendingRequestDestination extends PendingDestination {
 /// [type] is a string key each epic owns (`join_event`, `create_event`,
 /// ...); the handler registered for it (`PendingActionRegistry`) runs it.
 class PendingAction extends PendingIntent {
-  const PendingAction({required this.type, this.eventId});
+  const PendingAction({required this.type, this.eventId, this.token});
 
   /// The ⊕ action of the main navigation.
   static const createEventType = 'create_event';
@@ -70,12 +70,19 @@ class PendingAction extends PendingIntent {
   /// Join the event [eventId] (Story 104.2).
   static const joinEventType = 'join';
 
+  /// Join the Private Event behind the private link [token] (Story 106.3).
+  /// The token is kept on the device only (BRQ-07 R7).
+  static const joinPrivateLinkType = 'join_private_link';
+
   /// Save the event [eventId] (Story 104.8).
   static const saveEventType = 'save';
 
   final String type;
   final String? eventId;
 
+  /// The token of a private link, for [joinPrivateLinkType].
+  final String? token;
+
   @override
-  List<Object?> get props => [type, eventId];
+  List<Object?> get props => [type, eventId, token];
 }

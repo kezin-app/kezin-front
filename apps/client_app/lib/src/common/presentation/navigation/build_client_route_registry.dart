@@ -43,6 +43,9 @@ import 'package:shared/shared.dart';
 /// to sign-in with the pending action `create_event` (BRQ-01 A27, BRQ-04
 /// A1; Story 105.1, D2). Without both arguments its contract has no opener.
 ///
+/// A [PrivateInviteRouteContract] opens the page of a private link through
+/// [openPrivateInvite] (Story 106.3).
+///
 /// An [EventQrRouteContract] opens the Organizer's QR code through
 /// [openEventQr] (Story 108.1); without it the contract has no opener.
 ///
@@ -85,6 +88,7 @@ ClientRouteRegistry buildClientRouteRegistry(
   void Function(ReportRouteContract contract)? openReport,
   void Function(String eventId)? openEventQr,
   void Function(String eventId)? openPrivateLink,
+  void Function(String token)? openPrivateInvite,
   Future<void> Function(PendingIntent intent)? savePendingIntent,
   void Function(Object error, StackTrace stackTrace)? onSaveError,
   Duration saveTimeout = const Duration(seconds: 2),
@@ -199,6 +203,11 @@ ClientRouteRegistry buildClientRouteRegistry(
         );
       }
     });
+  }
+  if (openPrivateInvite != null) {
+    registry.register<PrivateInviteRouteContract>(
+      (contract) => openPrivateInvite(contract.token),
+    );
   }
   if (isSignedIn != null && openReport != null) {
     registry.register<ReportRouteContract>((contract) {

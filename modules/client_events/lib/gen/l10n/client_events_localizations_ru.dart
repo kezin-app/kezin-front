@@ -1163,4 +1163,49 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
 
   @override
   String get eventPageReport => 'Пожаловаться';
+
+  @override
+  String get privateInviteTitle => 'Закрытая встреча';
+
+  @override
+  String get privateInvitePrivate => 'Закрытая';
+
+  @override
+  String privateInviteWhen(DateTime date, DateTime time) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.Hm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString, $timeString';
+  }
+
+  @override
+  String privateInviteOrganizer(String name) {
+    return 'Организатор: $name';
+  }
+
+  @override
+  String get privateInviteHidden =>
+      'Место и участники станут видны после присоединения.';
+
+  @override
+  String get privateInviteJoin => 'Присоединиться';
+
+  @override
+  String get privateInviteInvalidTitle => 'Приглашение больше не действует';
+
+  @override
+  String get privateInviteInvalidDescription =>
+      'Попросите организатора прислать новую ссылку.';
+
+  @override
+  String get privateInviteCancelledTitle => 'Встреча отменена';
+
+  @override
+  String get privateInviteCancelledDescription =>
+      'Организатор отменил эту встречу.';
+
+  @override
+  String get pendingJoinPrivateLabel => 'присоединением к закрытой встрече';
 }
