@@ -225,5 +225,22 @@
   "pendingJoinFullTitle": "Мест больше нет. Встать в лист ожидания?",
   "pendingJoinFullConfirm": "В лист ожидания",
   "pendingJoinFullCancel": "Не сейчас",
-  "eventActionCancelRequest": "Отменить запрос"
+  "eventActionCancelRequest": "Отменить запрос",
+  "eventEditTitle": "Изменить встречу",
+  "eventEditorSave": "Сохранить",
+  "eventEditorSaved": "Сохранено",
+  "eventEditorSavedHidden": "Сохранено. Встреча скрыта, пока модератор не проверит новый текст.",
+  "eventEditNoticeTitle": "Участников предупредим",
+  "eventEditNoticeDescription": "Вы изменили дату, время или место. Записавшиеся и ожидающие получат уведомление, их подтверждения сбросятся, а выйти можно будет без штрафа в течение 24 часов.",
+  "eventEditNoticeConfirm": "Сохранить изменения",
+  "eventEditNoticeKeep": "Продолжить правку",
+  "eventEditErrorCapacity": "Количество мест не может быть меньше числа записавшихся.",
+  "eventEditErrorRestriction": "Ограничение нельзя добавить, когда уже есть участники. Отмените встречу и создайте заново.",
+  "eventEditErrorNotEditable": "Эту встречу больше нельзя изменить.",
+  "eventEditLoadErrorTitle": "Встреча не загрузилась",
+  "eventEditLoadRetry": "Повторить",
+  "eventActionsButton": "Действия",
+  "eventActionsTitle": "Действия",
+  "eventActionEdit": "Изменить",
+  "eventPageHidden": "Скрыта до проверки"
 }

@@ -35,4 +35,7 @@ sealed class EventEditorEvent with _$EventEditorEvent {
   const factory EventEditorEvent.publishRequested({
     required String languageCode,
   }) = _PublishRequested;
+
+  /// Save an edited event.
+  const factory EventEditorEvent.saveRequested() = _SaveRequested;
 }

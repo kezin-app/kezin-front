@@ -225,5 +225,22 @@
   "pendingJoinFullTitle": "Орындар қалмады. Күту тізіміне қосылу керек пе?",
   "pendingJoinFullConfirm": "Күту тізіміне қосылу",
   "pendingJoinFullCancel": "Қазір емес",
-  "eventActionCancelRequest": "Сұранысты болдырмау"
+  "eventActionCancelRequest": "Сұранысты болдырмау",
+  "eventEditTitle": "Кездесуді өзгерту",
+  "eventEditorSave": "Сақтау",
+  "eventEditorSaved": "Сақталды",
+  "eventEditorSavedHidden": "Сақталды. Модератор жаңа мәтінді қарағанша кездесу жасырылған.",
+  "eventEditNoticeTitle": "Қатысушыларға хабарлаймыз",
+  "eventEditNoticeDescription": "Сіз күнді, уақытты немесе орынды өзгерттіңіз. Қосылғандар мен күтушілерге хабарланады, растаулары қайта сұралады, 24 сағат ішінде айыпсыз шыға алады.",
+  "eventEditNoticeConfirm": "Өзгерістерді сақтау",
+  "eventEditNoticeKeep": "Түзетуді жалғастыру",
+  "eventEditErrorCapacity": "Орын саны қосылғандар санынан кем болмауы керек.",
+  "eventEditErrorRestriction": "Қатысушылар қосылғаннан кейін шектеу қосуға болмайды. Кездесуді бас тартып, қайта жасаңыз.",
+  "eventEditErrorNotEditable": "Бұл кездесуді енді өзгертуге болмайды.",
+  "eventEditLoadErrorTitle": "Кездесу жүктелмеді",
+  "eventEditLoadRetry": "Қайталау",
+  "eventActionsButton": "Әрекеттер",
+  "eventActionsTitle": "Әрекеттер",
+  "eventActionEdit": "Өзгерту",
+  "eventPageHidden": "Қарауға дейін жасырылған"
 }

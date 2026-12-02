@@ -1,14 +1,18 @@
 import 'package:client_events/src/features/event_editor/domain/entities/draft_photo.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
+import 'package:client_events/src/features/event_editor/domain/entities/event_edit_snapshot.dart';
+import 'package:client_events/src/features/event_editor/domain/entities/event_update_result.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/photo_refusal.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/publish_result.dart';
 import 'package:client_events/src/features/event_editor/domain/failures/event_photo_refused_failure.dart';
 import 'package:client_events/src/features/event_editor/domain/failures/organizing_restricted_failure.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/discard_event_draft_use_case.dart';
+import 'package:client_events/src/features/event_editor/domain/usecases/load_event_for_edit_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/open_event_editor_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/pick_event_photos_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/publish_event_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/update_event_draft_use_case.dart';
+import 'package:client_events/src/features/event_editor/domain/usecases/update_event_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/upload_event_photo_use_case.dart';
 import 'package:client_events/src/features/event_editor/presentation/blocs/event_editor/event_editor_bloc.dart';
 import 'package:core/core.dart';
@@ -30,6 +34,10 @@ class _MockUpload extends Mock implements UploadEventPhotoUseCase {}
 
 class _MockPublish extends Mock implements PublishEventUseCase {}
 
+class _MockLoadForEdit extends Mock implements LoadEventForEditUseCase {}
+
+class _MockUpdateEvent extends Mock implements UpdateEventUseCase {}
+
 const _file = AppPickedFile(
   bytes: [1, 2, 3],
   filename: 'a.jpg',
@@ -44,6 +52,9 @@ void main() {
   late _MockPick pick;
   late _MockUpload upload;
   late _MockPublish publish;
+  late _MockLoadForEdit loadForEdit;
+  late _MockUpdateEvent updateEvent;
+  String? editEventId;
 
   setUpAll(() {
     registerFallbackValue(
@@ -69,6 +80,9 @@ void main() {
     pick = _MockPick();
     upload = _MockUpload();
     publish = _MockPublish();
+    loadForEdit = _MockLoadForEdit();
+    updateEvent = _MockUpdateEvent();
+    editEventId = null;
     when(() => update(any())).thenAnswer(
       (invocation) async => Right(
         (invocation.positionalArguments.first as UpdateEventDraftParams).draft,
@@ -80,12 +94,15 @@ void main() {
   EventEditorBloc build() {
     final bloc = EventEditorBloc(
       'u-1',
+      editEventId,
       open,
       update,
       discard,
       pick,
       upload,
       publish,
+      loadForEdit,
+      updateEvent,
     );
     addTearDown(bloc.close);
     return bloc;
@@ -343,6 +360,95 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 80));
 
       verify(() => publish(any())).called(1);
+    });
+  });
+
+  group('editing a published event (Story 105.5)', () {
+    final snapshot = EventEditSnapshot(draft: validDraft(), cityId: 'city-1');
+
+    setUpAll(() {
+      registerFallbackValue(
+        const LoadEventForEditParams(eventId: 'x', languageCode: 'en'),
+      );
+      registerFallbackValue(
+        const UpdateEventParams(
+          eventId: 'x',
+          draft: EventDraft(),
+          cityId: null,
+        ),
+      );
+    });
+
+    Future<EventEditorBloc> opened() async {
+      editEventId = 'e-1';
+      when(() => loadForEdit(any())).thenAnswer(
+        (_) async => Right(EventEditStart(snapshot: snapshot)),
+      );
+      final bloc = build()
+        ..add(const EventEditorEvent.started(languageCode: 'en'));
+      await settle();
+      return bloc;
+    }
+
+    test(
+      'opens with the event values and never reads the device Draft',
+      () async {
+        final bloc = await opened();
+
+        expect(bloc.state.phase, EventEditorPhase.editing);
+        expect(bloc.state.draft, validDraft());
+        expect(bloc.state.original, validDraft());
+        verifyNever(() => open(any()));
+      },
+    );
+
+    test('a change is not kept on the device', () async {
+      final bloc = await opened();
+
+      bloc.add(EventEditorEvent.changed(validDraft().copyWith(capacity: 3)));
+      await settle();
+
+      expect(bloc.state.draft.capacity, 3);
+      verifyNever(() => update(any()));
+    });
+
+    test('a failed load is a failed phase', () async {
+      editEventId = 'e-1';
+      when(() => loadForEdit(any())).thenAnswer(
+        (_) async => const Left(UnknownFailure(source: 'test')),
+      );
+      final bloc = build()
+        ..add(const EventEditorEvent.started(languageCode: 'en'));
+      await settle();
+
+      expect(bloc.state.phase, EventEditorPhase.failed);
+      expect(bloc.state.loadFailure, isNotNull);
+    });
+
+    test('save sends the edited values with the event city', () async {
+      when(() => updateEvent(any())).thenAnswer(
+        (_) async => const Right(
+          EventUpdateResult(
+            hiddenPendingReview: false,
+            participantsNotified: true,
+          ),
+        ),
+      );
+      final bloc = await opened();
+
+      bloc.add(const EventEditorEvent.saveRequested());
+      await settle();
+
+      expect(bloc.state.saveStatus.isSuccess, isTrue);
+      verify(
+        () => updateEvent(
+          UpdateEventParams(
+            eventId: 'e-1',
+            draft: validDraft(),
+            cityId: 'city-1',
+          ),
+        ),
+      ).called(1);
     });
   });
 }

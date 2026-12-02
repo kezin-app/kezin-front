@@ -27,6 +27,7 @@ class EventEditorForm extends StatefulWidget {
     required this.onDismissUpload,
     this.uploads = const [],
     this.showAllIssues = false,
+    this.visibilityLocked = false,
     super.key,
   });
 
@@ -45,6 +46,9 @@ class EventEditorForm extends StatefulWidget {
   final ValueChanged<String> onDismissUpload;
   final List<PhotoUpload> uploads;
   final bool showAllIssues;
+
+  /// The type cannot change after publication (BRQ-04 §4.7).
+  final bool visibilityLocked;
 
   @override
   State<EventEditorForm> createState() => _EventEditorFormState();
@@ -91,6 +95,9 @@ class _EventEditorFormState extends State<EventEditorForm> {
               label: l10n.eventEditorVisibilityLabel,
               value: draft.visibility,
               required: true,
+              availability: widget.visibilityLocked
+                  ? KezinFieldAvailability.readOnly
+                  : KezinFieldAvailability.enabled,
               useRootNavigator: true,
               errorText: issues[EventDraftField.visibility],
               options: [

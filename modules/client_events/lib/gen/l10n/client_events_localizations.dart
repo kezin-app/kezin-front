@@ -1459,6 +1459,108 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'Cancel request'**
   String get eventActionCancelRequest;
+
+  /// Title of the form when an own event is edited (BRQ-04 S2).
+  ///
+  /// In en, this message translates to:
+  /// **'Edit event'**
+  String get eventEditTitle;
+
+  /// Save button when an own event is edited.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get eventEditorSave;
+
+  /// Snackbar after an edit was saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get eventEditorSaved;
+
+  /// Snackbar when the edited text matched a stop word (BRQ-04 A16).
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. The event is hidden until a moderator reviews the new text.'**
+  String get eventEditorSavedHidden;
+
+  /// Title of the notice before a schedule or place change (BRQ-04 S2.2, AC5).
+  ///
+  /// In en, this message translates to:
+  /// **'Participants will be told'**
+  String get eventEditNoticeTitle;
+
+  /// Description of the notice before a schedule or place change.
+  ///
+  /// In en, this message translates to:
+  /// **'You changed the date, time or place. People who joined or wait are notified, their confirmations reset, and they can leave without a penalty for 24 hours.'**
+  String get eventEditNoticeDescription;
+
+  /// Confirms the edit after the notice.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get eventEditNoticeConfirm;
+
+  /// Closes the notice without saving.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get eventEditNoticeKeep;
+
+  /// Refusal of BRQ-04 A9, AC6.
+  ///
+  /// In en, this message translates to:
+  /// **'The number of people cannot be below the number who joined.'**
+  String get eventEditErrorCapacity;
+
+  /// Refusal of BRQ-04 A9.
+  ///
+  /// In en, this message translates to:
+  /// **'A restriction cannot be added after people joined. Cancel the event and create it again.'**
+  String get eventEditErrorRestriction;
+
+  /// Refusal when the event started or is not editable.
+  ///
+  /// In en, this message translates to:
+  /// **'This event can no longer be edited.'**
+  String get eventEditErrorNotEditable;
+
+  /// Title when the event to edit could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'The event did not load'**
+  String get eventEditLoadErrorTitle;
+
+  /// Retry of the failed load.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get eventEditLoadRetry;
+
+  /// Button of the author's menu on the event page (BRQ-04 S8).
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get eventActionsButton;
+
+  /// Title of the author's menu sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get eventActionsTitle;
+
+  /// Row of the author's menu: edit the event.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get eventActionEdit;
+
+  /// Label of a hidden event the author sees (BRQ-04 A16).
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden until reviewed'**
+  String get eventPageHidden;
 }
 
 class _ClientEventsLocalizationsDelegate

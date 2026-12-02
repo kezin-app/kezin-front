@@ -195,7 +195,7 @@ void main() {
       verify(() => harness.getEventPage(any())).called(1);
     });
 
-    testWidgets('a restricted viewer\'s pending request shows the appeal', (
+    testWidgets("a restricted viewer's pending request shows the appeal", (
       tester,
     ) async {
       when(() => harness.getMine(any())).thenAnswer(
