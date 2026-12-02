@@ -354,4 +354,10 @@ class ClientSafetyLocalizationsKk extends ClientSafetyLocalizations {
 
   @override
   String get blockedUsersUnblock => 'Бұғаттан шығару';
+
+  @override
+  String get reportFormAlsoBlock => 'Пайдаланушыны да бұғаттау';
+
+  @override
+  String get reportSentBlocked => 'Адам да бұғатталды.';
 }

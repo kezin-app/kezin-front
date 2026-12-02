@@ -39,5 +39,8 @@
     }
   },
   "chatNotSent": "The message was not sent",
-  "chatReadOnlyNotice": "The chat has just closed"
+  "chatReadOnlyNotice": "The chat has just closed",
+  "chatMessageReport": "Report",
+  "chatMessageBlock": "Block {name}",
+  "@chatMessageBlock": {"placeholders": {"name": {"type": "String"}}}
 }

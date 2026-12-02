@@ -59,8 +59,9 @@ class ReportFormScreen extends StatelessWidget implements AutoRouteWrapper {
           appBar: KezinAppBar(title: l10n.reportFormTitle),
           body: SafeArea(
             child: switch (outcome) {
-              ReportSent(:final receipt) => ReportSentView(
+              ReportSent(:final receipt, :final blocked) => ReportSentView(
                 receipt: receipt,
+                blocked: blocked,
                 onDone: () => unawaited(context.router.maybePop()),
               ),
               _ when state.loadStatus.isSuccess => ReportFormBody(

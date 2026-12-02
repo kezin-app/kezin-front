@@ -39,5 +39,8 @@
     }
   },
   "chatNotSent": "Хабарлама жіберілмеді",
-  "chatReadOnlyNotice": "Чат жаңа ғана жабылды"
+  "chatReadOnlyNotice": "Чат жаңа ғана жабылды",
+  "chatMessageReport": "Шағымдану",
+  "chatMessageBlock": "Бұғаттау: {name}",
+  "@chatMessageBlock": {"placeholders": {"name": {"type": "String"}}}
 }

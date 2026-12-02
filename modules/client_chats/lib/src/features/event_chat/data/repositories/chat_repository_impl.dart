@@ -59,6 +59,7 @@ class ChatRepositoryImpl implements ChatRepository {
       messageId: stored.messageId,
       createdAt: stored.createdAt,
       authorName: stored.authorName,
+      authorId: stored.authorId,
       authorIsOrganizer: stored.authorIsOrganizer,
       isOwn: true,
       text: stored.text,

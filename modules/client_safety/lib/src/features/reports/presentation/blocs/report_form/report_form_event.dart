@@ -29,4 +29,8 @@ sealed class ReportFormEvent with _$ReportFormEvent {
 
   /// Submit was tapped.
   const factory ReportFormEvent.submitted() = ReportFormSubmitted;
+
+  /// "Also block this user" (a message report).
+  const factory ReportFormEvent.blockChanged({required bool value}) =
+      ReportFormBlockChanged;
 }

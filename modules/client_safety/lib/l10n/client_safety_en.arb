@@ -194,5 +194,7 @@
   "blockedUsersTitle": "Blocked users",
   "blockedUsersEmptyTitle": "No blocked users",
   "blockedUsersEmptyDescription": "People you block will appear here.",
-  "blockedUsersUnblock": "Unblock"
+  "blockedUsersUnblock": "Unblock",
+  "reportFormAlsoBlock": "Also block this user",
+  "reportSentBlocked": "The person is blocked too."
 }
