@@ -2461,6 +2461,12 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'This invitation is no longer active.'**
   String get invitationGone;
+
+  /// The Chat entry with the unread count, capped at 99+ (BRQ-09 AC11).
+  ///
+  /// In en, this message translates to:
+  /// **'Chat · {count}'**
+  String eventPageChatEntryUnread(String count);
 }
 
 class _ClientEventsLocalizationsDelegate

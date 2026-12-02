@@ -392,5 +392,6 @@
   "invitationDecline": "Отклонить",
   "invitationReport": "Пожаловаться",
   "invitationReported": "Жалоба отправлена. Обращение {number}",
-  "invitationGone": "Это приглашение больше не действует."
+  "invitationGone": "Это приглашение больше не действует.",
+  "eventPageChatEntryUnread": "Чат · {count}"
 }
