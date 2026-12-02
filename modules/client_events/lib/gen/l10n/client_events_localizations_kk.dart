@@ -1133,4 +1133,21 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   @override
   String get eventActionQrWindow =>
       'QR-код бастаудан 1 сағат бұрын басталып, аяқталғаннан кейін 2 сағатқа дейін жарамды.';
+
+  @override
+  String get eventSaveAdd => 'Іс-шараны сақтау';
+
+  @override
+  String get eventSaveRemove => 'Сақталғандардан алып тастау';
+
+  @override
+  String get eventSaveFailedAdd =>
+      'Іс-шараны сақтау мүмкін болмады. Қайталап көріңіз.';
+
+  @override
+  String get eventSaveFailedRemove =>
+      'Іс-шараны сақталғандардан алып тастау мүмкін болмады. Қайталап көріңіз.';
+
+  @override
+  String get pendingSaveLabel => 'іс-шараны сақтау';
 }
