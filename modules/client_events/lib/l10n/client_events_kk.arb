@@ -233,5 +233,13 @@
   "eventActionGoingConfirmed": "Сіз барасыз, қатысу расталды",
   "eventActionConfirmPromptTitle": "Сіз келесіз бе?",
   "eventActionConfirmPromptDescription": "Іс-шара 24 сағат ішінде басталады. Ұйымдастырушыға барарыңызды хабарлаңыз.",
-  "eventActionConfirmLater": "Кейінірек"
+  "eventActionConfirmLater": "Кейінірек",
+  "eventActionLeave": "Шығу",
+  "eventLeaveTitle": "Іс-шарадан шығу керек пе?",
+  "eventLeaveSeatFreed": "Орныңыз басқа адамға беріледі.",
+  "eventLeaveLateWithdrawal": "Іс-шараға 2 сағаттан аз қалды. Қазір шығу жеке түрде кеш бас тарту ретінде жазылады.",
+  "eventLeaveNoImpact": "Ұйымдастырушы іс-шараны жақында өзгертті, сондықтан шығу тарихыңызға әсер етпейді.",
+  "eventLeavePrivateNote": "Мекенжай, қатысушылар тізімі және чат сізге бірден қолжетімсіз болады.",
+  "eventLeaveConfirm": "Шығу",
+  "eventLeaveCancel": "Қалу"
 }
