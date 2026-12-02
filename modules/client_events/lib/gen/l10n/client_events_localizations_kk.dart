@@ -1053,4 +1053,16 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   @override
   String get privateLinkErrorGeneric =>
       'Бірдеңе дұрыс болмады. Қайталап көріңіз.';
+
+  @override
+  String get eventMembersTitle => 'Қатысушылар';
+
+  @override
+  String get eventMembersOrganizer => 'Ұйымдастырушы';
+
+  @override
+  String get eventMembersLoading => 'Қатысушылар жүктелуде';
+
+  @override
+  String get eventMembersShowMore => 'Тағы көрсету';
 }

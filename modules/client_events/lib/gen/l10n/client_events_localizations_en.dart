@@ -1049,4 +1049,16 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get privateLinkErrorGeneric => 'Something went wrong. Try again.';
+
+  @override
+  String get eventMembersTitle => 'Participants';
+
+  @override
+  String get eventMembersOrganizer => 'Organizer';
+
+  @override
+  String get eventMembersLoading => 'Loading participants';
+
+  @override
+  String get eventMembersShowMore => 'Show more';
 }

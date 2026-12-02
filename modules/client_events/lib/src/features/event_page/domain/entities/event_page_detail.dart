@@ -42,6 +42,7 @@ class EventPageDetail extends Equatable {
     this.viewer,
     this.categoryId,
     this.eventType,
+    this.audience = '',
   });
 
   final String eventId;
@@ -94,6 +95,14 @@ class EventPageDetail extends Equatable {
   final String? categoryId;
   final String? eventType;
 
+  /// The view the server answered (`guest`, `public`, `member`, `restricted`,
+  /// `organizer`).
+  final String audience;
+
+  /// The viewer is the Organizer or a joined participant: the members list and
+  /// the private address are theirs (BRQ-05 S6).
+  bool get isMemberView => audience == 'member' || audience == 'organizer';
+
   /// People going, the organizer included (D-4): `joined_count + 1`.
   int? get participants {
     final joined = joinedCount;
@@ -139,5 +148,6 @@ class EventPageDetail extends Equatable {
     viewer,
     categoryId,
     eventType,
+    audience,
   ];
 }

@@ -289,5 +289,9 @@
   "privateLinkErrorMaxUses": "Шектеу қосылып қойған адамдар санынан аз болмауы керек.",
   "privateLinkErrorStarted": "Кездесу басталды, сілтемені енді өзгертуге болмайды.",
   "privateLinkErrorOffline": "Байланыс жоқ. Қайталап көріңіз.",
-  "privateLinkErrorGeneric": "Бірдеңе дұрыс болмады. Қайталап көріңіз."
+  "privateLinkErrorGeneric": "Бірдеңе дұрыс болмады. Қайталап көріңіз.",
+  "eventMembersTitle": "Қатысушылар",
+  "eventMembersOrganizer": "Ұйымдастырушы",
+  "eventMembersLoading": "Қатысушылар жүктелуде",
+  "eventMembersShowMore": "Тағы көрсету"
 }

@@ -1370,5 +1370,21 @@
   "privateLinkErrorGeneric": "Something went wrong. Try again.",
   "@privateLinkErrorGeneric": {
     "description": "Any other failure."
+  },
+  "eventMembersTitle": "Participants",
+  "@eventMembersTitle": {
+    "description": "Section title of the members list for the Organizer and participants (BRQ-05 S6)."
+  },
+  "eventMembersOrganizer": "Organizer",
+  "@eventMembersOrganizer": {
+    "description": "Caption of the Organizer's row in the members list."
+  },
+  "eventMembersLoading": "Loading participants",
+  "@eventMembersLoading": {
+    "description": "Loading text of the members list."
+  },
+  "eventMembersShowMore": "Show more",
+  "@eventMembersShowMore": {
+    "description": "Loads the next page of the members list."
   }
 }
