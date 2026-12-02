@@ -15,12 +15,16 @@ class EventAuthorActionsBar extends StatelessWidget {
     required this.event,
     required this.onEdit,
     required this.onCancel,
+    this.onDuplicate,
     super.key,
   });
 
   final EventPageDetail event;
   final VoidCallback onEdit;
   final VoidCallback onCancel;
+
+  /// Null while the app registers no opener (the row is then not shown).
+  final VoidCallback? onDuplicate;
 
   /// Whether the author's menu is offered on [event].
   static bool isShownFor(EventPageDetail event) =>
@@ -35,7 +39,9 @@ class EventAuthorActionsBar extends StatelessWidget {
     final rows = <(EventAuthorAction, String, VoidCallback)>[
       for (final action in event.authorActions)
         if (action == EventAuthorAction.edit)
-          (action, l10n.eventActionEdit, onEdit),
+          (action, l10n.eventActionEdit, onEdit)
+        else if (action == EventAuthorAction.duplicate && onDuplicate != null)
+          (action, l10n.eventActionDuplicate, onDuplicate ?? onEdit),
     ];
     if (rows.isEmpty) return const SizedBox.shrink();
     return DecoratedBox(

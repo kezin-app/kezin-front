@@ -57,6 +57,9 @@ import 'package:shared/shared.dart';
 /// A [PrivateLinkRouteContract] opens the private link screen through
 /// [openPrivateLink] for a signed-in user (Story 106.1).
 ///
+/// A [DuplicateEventRouteContract] opens the creation form with a copy of
+/// an own event through [openDuplicateEvent] (Story 105.7).
+///
 /// A [DataExportRouteContract] opens "Download my data" through
 /// [openDataExport] (Story 102.8).
 ///
@@ -91,6 +94,7 @@ ClientRouteRegistry buildClientRouteRegistry(
   void Function(String eventId)? openEvent,
   void Function(String eventId)? openChat,
   void Function(CreateEventRouteContract contract)? openCreateEvent,
+  void Function(DuplicateEventRouteContract contract)? openDuplicateEvent,
   void Function(ReportRouteContract contract)? openReport,
   void Function(ReportRouteContract contract)? openGuestComplaint,
   void Function(String eventId)? openEventQr,
@@ -250,6 +254,9 @@ ClientRouteRegistry buildClientRouteRegistry(
     registry.register<PrivateLinkRouteContract>(
       (contract) => openPrivateLink(contract.eventId),
     );
+  }
+  if (openDuplicateEvent != null) {
+    registry.register<DuplicateEventRouteContract>(openDuplicateEvent);
   }
   if (openDataExport != null) {
     registry.register<DataExportRouteContract>(openDataExport);

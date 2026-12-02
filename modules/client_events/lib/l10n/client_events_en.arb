@@ -1492,6 +1492,10 @@
   "@pendingSaveLabel": {
     "description": "The pending save action in the sentence \"Continue with <label>?\" after sign-in (BRQ-03 A5, BRQ-01 AC4)."
   },
+  "eventActionDuplicate": "Duplicate",
+  "@eventActionDuplicate": {
+    "description": "Row of the author's menu: copy the event into a new Draft (BRQ-04 S6)."
+  },
   "eventPageMenu": "More",
   "eventPageReport": "Report",
   "privateInviteTitle": "Private event",

@@ -15,6 +15,12 @@ class EventEditSnapshot extends Equatable {
   final String? cityId;
   final int joinedCount;
 
+  EventEditSnapshot copyWith({EventDraft? draft}) => EventEditSnapshot(
+    draft: draft ?? this.draft,
+    cityId: cityId,
+    joinedCount: joinedCount,
+  );
+
   @override
   List<Object?> get props => [draft, cityId, joinedCount];
 }

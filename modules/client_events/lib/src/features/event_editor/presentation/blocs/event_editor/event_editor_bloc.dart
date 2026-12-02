@@ -7,6 +7,7 @@ import 'package:client_events/src/features/event_editor/domain/entities/publish_
 import 'package:client_events/src/features/event_editor/domain/failures/event_photo_refused_failure.dart';
 import 'package:client_events/src/features/event_editor/domain/rules/event_draft_rules.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/discard_event_draft_use_case.dart';
+import 'package:client_events/src/features/event_editor/domain/usecases/duplicate_event_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/load_event_for_edit_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/open_event_editor_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/pick_event_photos_use_case.dart';
@@ -40,6 +41,7 @@ class EventEditorBloc extends Bloc<EventEditorEvent, EventEditorState> {
     this._publish,
     this._loadForEdit,
     this._updateEvent,
+    this._duplicate,
   ) : super(const EventEditorState()) {
     on<_Started>(_onStarted, transformer: droppable());
     on<_Continued>(_onContinued);
@@ -68,6 +70,7 @@ class EventEditorBloc extends Bloc<EventEditorEvent, EventEditorState> {
   final PublishEventUseCase _publish;
   final LoadEventForEditUseCase _loadForEdit;
   final UpdateEventUseCase _updateEvent;
+  final DuplicateEventUseCase _duplicate;
   int _uploadCounter = 0;
 
   Future<void> _onStarted(
@@ -75,6 +78,11 @@ class EventEditorBloc extends Bloc<EventEditorEvent, EventEditorState> {
     Emitter<EventEditorState> emit,
   ) async {
     emit(const EventEditorState());
+    final copyOf = event.duplicateOf;
+    if (copyOf != null) {
+      await _startDuplicate(copyOf, event.languageCode, emit);
+      return;
+    }
     final editId = editEventId;
     if (editId != null) {
       await _startEdit(editId, event.languageCode, emit);
@@ -307,6 +315,35 @@ class EventEditorBloc extends Bloc<EventEditorEvent, EventEditorState> {
           saveStatus: const StateStatus.success(),
           saved: saved,
           original: state.draft,
+        ),
+      ),
+    );
+  }
+
+  /// A copy of an own event opens as the new Draft (BRQ-04 S6): no values
+  /// are kept apart from the Draft on the device, the dates are empty.
+  Future<void> _startDuplicate(
+    String eventId,
+    String languageCode,
+    Emitter<EventEditorState> emit,
+  ) async {
+    final result = await _duplicate(
+      DuplicateEventParams(
+        ownerId: ownerId,
+        eventId: eventId,
+        languageCode: languageCode,
+      ),
+    );
+    result.fold(
+      (failure) => emit(
+        EventEditorState(phase: EventEditorPhase.failed, loadFailure: failure),
+      ),
+      (start) => emit(
+        EventEditorState(
+          phase: EventEditorPhase.editing,
+          draft: start.snapshot.draft,
+          categories: start.categories,
+          categoriesFailed: start.categoriesFailed,
         ),
       ),
     );
