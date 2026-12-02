@@ -1,4 +1,5 @@
 import 'package:client_events/src/features/event_page/domain/entities/event_map_point.dart';
+import 'package:client_events/src/features/event_page/domain/entities/event_page_detail.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/event_page/event_page_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_page_content.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_page_load_state.dart';
@@ -16,6 +17,7 @@ class EventPageView extends StatelessWidget {
     this.mapLayerBuilder = openStreetMapLayer,
     this.onRoute,
     this.onAttributionTap,
+    this.actionBuilder,
     super.key,
   });
 
@@ -25,17 +27,30 @@ class EventPageView extends StatelessWidget {
   final ValueChanged<EventMapPoint>? onRoute;
   final VoidCallback? onAttributionTap;
 
+  /// The action area under the content (Epic 104); the screen supplies it.
+  final Widget Function(BuildContext context, EventPageDetail event)?
+  actionBuilder;
+
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<EventPageBloc, EventPageState>(
       builder: (context, state) {
         final event = state.event;
         if (event != null) {
-          return EventPageContent(
+          final content = EventPageContent(
             event: event,
             mapLayerBuilder: mapLayerBuilder,
             onRoute: onRoute,
             onAttributionTap: onAttributionTap,
+          );
+          final builder = actionBuilder;
+          if (builder == null) return content;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(child: content),
+              builder(context, event),
+            ],
           );
         }
         return EventPageLoadState(

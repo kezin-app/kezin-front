@@ -1267,6 +1267,192 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'Reason: {reason}'**
   String eventPageReturnReason(String reason);
+
+  /// Join button of the event page (BRQ-05 S1, S2).
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get eventActionJoin;
+
+  /// Waitlist button of a full event (BRQ-05 S3).
+  ///
+  /// In en, this message translates to:
+  /// **'Join waitlist'**
+  String get eventActionJoinWaitlist;
+
+  /// Hint above the waitlist button of a full Open event.
+  ///
+  /// In en, this message translates to:
+  /// **'No seats left. You can join the waitlist.'**
+  String get eventActionFullHint;
+
+  /// Status of a participant (BRQ-05 S1).
+  ///
+  /// In en, this message translates to:
+  /// **'You are going'**
+  String get eventActionGoing;
+
+  /// Status of a pending join request (BRQ-05 S2).
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent'**
+  String get eventActionRequested;
+
+  /// Status of a waitlisted person (BRQ-05 S3).
+  ///
+  /// In en, this message translates to:
+  /// **'You are on the waitlist'**
+  String get eventActionWaitlisted;
+
+  /// Status of a waitlisted person with the position (BRQ-05 S3 step 1).
+  ///
+  /// In en, this message translates to:
+  /// **'You are on the waitlist, position {position}'**
+  String eventActionWaitlistedPosition(int position);
+
+  /// Shown instead of Join when the viewer does not meet the age or gender restriction (BRQ-05 A2, AC3).
+  ///
+  /// In en, this message translates to:
+  /// **'This event is not open to your profile.'**
+  String get eventActionRestricted;
+
+  /// The same with the restriction label.
+  ///
+  /// In en, this message translates to:
+  /// **'This event is not open to your profile: {restriction}'**
+  String eventActionRestrictedWith(String restriction);
+
+  /// Notice for a viewer under the reliability restriction (BRQ-05 A3, R10).
+  ///
+  /// In en, this message translates to:
+  /// **'Joining this event needs the Organizer\'s approval. {reason}'**
+  String eventActionRestrictionNotice(String reason);
+
+  /// Opens the appeal of the restriction (BRQ-05 R10).
+  ///
+  /// In en, this message translates to:
+  /// **'Appeal'**
+  String get eventActionAppeal;
+
+  /// Dialog title when a gender-restricted event needs a declared gender (Q-GENDER).
+  ///
+  /// In en, this message translates to:
+  /// **'Which gender should we note?'**
+  String get eventActionGenderTitle;
+
+  /// Dialog text of the gender question.
+  ///
+  /// In en, this message translates to:
+  /// **'This event is for one gender. Your answer stays private and is never shown to anyone.'**
+  String get eventActionGenderDescription;
+
+  /// Gender option.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get eventActionGenderFemale;
+
+  /// Gender option.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get eventActionGenderMale;
+
+  /// Dismisses the gender question; the join is not completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get eventActionGenderNotNow;
+
+  /// Retry action of the snackbar after a join that did not reach the server (BRQ-05 A12).
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get eventActionRetry;
+
+  /// Snackbar when Join found no free seat (BRQ-05 A9).
+  ///
+  /// In en, this message translates to:
+  /// **'The event just filled up. You can join the waitlist.'**
+  String get eventActionErrorFull;
+
+  /// Snackbar when Join was refused for the age or gender restriction (BRQ-05 A2).
+  ///
+  /// In en, this message translates to:
+  /// **'You do not meet the restriction of this event.'**
+  String get eventActionErrorRestriction;
+
+  /// Snackbar when the event is not joinable (started, cancelled or frozen).
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot join this event now.'**
+  String get eventActionErrorNotJoinable;
+
+  /// Snackbar when the organizer tried to join.
+  ///
+  /// In en, this message translates to:
+  /// **'You organize this event.'**
+  String get eventActionErrorOrganizer;
+
+  /// Snackbar when a Private Event needs a join right.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a private event. You need an invitation or its link.'**
+  String get eventActionErrorJoinRight;
+
+  /// Snackbar when the server still wants the phone or the acknowledgment.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish the phone and agreement steps to join.'**
+  String get eventActionErrorGate;
+
+  /// Snackbar when the state moved on.
+  ///
+  /// In en, this message translates to:
+  /// **'Your status changed. The page is updated.'**
+  String get eventActionErrorStateChanged;
+
+  /// Snackbar when the event is unavailable; it never says why (BRQ-05 A4).
+  ///
+  /// In en, this message translates to:
+  /// **'This event is not available.'**
+  String get eventActionErrorUnavailable;
+
+  /// Snackbar for any other failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get eventActionErrorGeneric;
+
+  /// Snackbar when the action did not reach the server (BRQ-05 A12).
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Nothing was sent.'**
+  String get eventActionErrorOffline;
+
+  /// The pending join action in the sentence "Continue with <label>?" after sign-in (BRQ-01 S2, AC4).
+  ///
+  /// In en, this message translates to:
+  /// **'joining this event'**
+  String get pendingJoinLabel;
+
+  /// Prompt after sign-in when the event filled up meanwhile (BRQ-01 A3, AC5).
+  ///
+  /// In en, this message translates to:
+  /// **'The event is full. Join the waitlist?'**
+  String get pendingJoinFullTitle;
+
+  /// Confirms the waitlist join of the resume prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Join waitlist'**
+  String get pendingJoinFullConfirm;
+
+  /// Declines the waitlist join of the resume prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get pendingJoinFullCancel;
 }
 
 class _ClientEventsLocalizationsDelegate

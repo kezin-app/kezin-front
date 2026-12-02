@@ -357,4 +357,38 @@ class ClientFeedLocalizationsKk extends ClientFeedLocalizations {
 
   @override
   String get searchClear => 'Іздеуді тазалау';
+
+  @override
+  String get feedCreateEvent => 'Кездесу құру';
+
+  @override
+  String get feedWidenFilters => 'Сүзгілерді кеңейту';
+
+  @override
+  String get feedFewTitle => 'Кездесулер әлі аз';
+
+  @override
+  String get feedFewDescription =>
+      'Өзіңіздікін құрыңыз немесе көбірек көру үшін сүзгілерді кеңейтіңіз.';
+
+  @override
+  String get feedBeFirstTitle => 'Бірінші болыңыз';
+
+  @override
+  String get feedBeFirstDescription =>
+      'Қалаңызда жақын арада кездесулер әлі жоқ. Біріншісін құрыңыз, басқалар қосыла алады.';
+
+  @override
+  String get popularPlacesTitle => 'Танымал орындар';
+
+  @override
+  String get popularPlacesNoEvents => 'Кездесулер әлі жоқ';
+
+  @override
+  String get popularPlacesCreateHere => 'Осы жерде кездесу құру';
+
+  @override
+  String popularPlacesCreateHereFor(String place) {
+    return 'Кездесу құру: $place';
+  }
 }

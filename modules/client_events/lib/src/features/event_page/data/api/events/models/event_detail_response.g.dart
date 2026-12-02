@@ -82,6 +82,9 @@ EventDetailResponse _$EventDetailResponseFromJson(Map<String, dynamic> json) {
         : EventCancellation.fromJson(
             json['cancellation'] as Map<String, dynamic>,
           ),
+    viewer: json['viewer'] == null
+        ? null
+        : EventViewerState.fromJson(json['viewer'] as Map<String, dynamic>),
     additionalProperties:
         EventDetailResponse._extras(json, 'additional_properties') == null
         ? const {}
@@ -117,4 +120,5 @@ Map<String, dynamic> _$EventDetailResponseToJson(
   'organizer': ?instance.organizer?.toJson(),
   'return_reason': ?instance.returnReason,
   'cancellation': ?instance.cancellation?.toJson(),
+  'viewer': ?instance.viewer?.toJson(),
 };

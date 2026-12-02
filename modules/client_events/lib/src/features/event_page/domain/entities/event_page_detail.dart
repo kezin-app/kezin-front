@@ -5,6 +5,7 @@ import 'package:client_events/src/features/event_page/domain/entities/event_life
 import 'package:client_events/src/features/event_page/domain/entities/event_map_point.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_organizer_info.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_skill_level.dart';
+import 'package:client_events/src/features/event_page/domain/entities/event_viewer.dart';
 import 'package:equatable/equatable.dart';
 
 /// An event as its page shows it (BRQ-01 AC2, FR-012, FR-054). It has no
@@ -36,6 +37,9 @@ class EventPageDetail extends Equatable {
     this.organizer,
     this.cancelReasonLabel,
     this.returnReason,
+    this.viewer,
+    this.categoryId,
+    this.eventType,
   });
 
   final String eventId;
@@ -75,6 +79,14 @@ class EventPageDetail extends Equatable {
 
   /// Why a moderator returned the event to Draft (BRQ-04 S4.2).
   final String? returnReason;
+
+  /// The signed-in viewer's own state; null for a guest (Story 104.2).
+  final EventViewer? viewer;
+
+  /// Anonymous analytics parameters (BRQ-14 R10): the category catalog id and
+  /// the event type.
+  final String? categoryId;
+  final String? eventType;
 
   /// People going, the organizer included (D-4): `joined_count + 1`.
   int? get participants {
@@ -118,5 +130,8 @@ class EventPageDetail extends Equatable {
     organizer,
     cancelReasonLabel,
     returnReason,
+    viewer,
+    categoryId,
+    eventType,
   ];
 }

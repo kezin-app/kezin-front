@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:client_app/src/common/client_app_localization_x.dart';
+import 'package:client_events/client_events.dart';
 import 'package:shared/shared.dart';
 
 /// Registers what each pending action of a guest runs once they signed in
@@ -9,6 +10,9 @@ import 'package:shared/shared.dart';
 /// `create_event` (BRQ-01 A27, BRQ-04 A1) opens the event form through the
 /// [CreateEventRouteContract]: the guest is signed in by then, so the form
 /// opens empty or with the Draft of the device (Story 105.1).
+///
+/// `join` (BRQ-01 S2, A3, AC4, AC5) joins the event the guest chose and opens
+/// its page (Story 104.2).
 void registerPendingActions(
   PendingActionRegistry registry,
   ClientRouteRegistry routes,
@@ -21,4 +25,5 @@ void registerPendingActions(
           routes.open(const CreateEventRouteContract()),
     ),
   );
+  registry.register(PendingAction.joinEventType, joinEventPendingAction());
 }

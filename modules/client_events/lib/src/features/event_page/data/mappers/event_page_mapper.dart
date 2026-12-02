@@ -9,6 +9,7 @@ import 'package:client_events/src/features/event_page/domain/entities/event_orga
 import 'package:client_events/src/features/event_page/domain/entities/event_page_detail.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_place_hours.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_skill_level.dart';
+import 'package:client_events/src/features/event_page/domain/entities/event_viewer.dart';
 
 extension EventDetailResponseMapper on api.EventDetailResponse {
   EventPageDetail toEntity() {
@@ -45,8 +46,20 @@ extension EventDetailResponseMapper on api.EventDetailResponse {
           : organizer.toEntity(),
       cancelReasonLabel: cancellation?.reasonLabel,
       returnReason: returnReason,
+      viewer: viewer?.toEntity(),
+      categoryId: category?.id,
+      eventType: type,
     );
   }
+}
+
+extension on api.EventViewerState {
+  EventViewer toEntity() => EventViewer(
+    isSaved: isSaved ?? false,
+    joinAvailability: JoinAvailability.fromKey(joinAvailability),
+    participationStatus: participationStatus,
+    waitlistPosition: waitlistPosition,
+  );
 }
 
 extension on api.Address {

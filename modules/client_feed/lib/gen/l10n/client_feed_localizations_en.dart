@@ -356,4 +356,38 @@ class ClientFeedLocalizationsEn extends ClientFeedLocalizations {
 
   @override
   String get searchClear => 'Clear search';
+
+  @override
+  String get feedCreateEvent => 'Create an event';
+
+  @override
+  String get feedWidenFilters => 'Widen filters';
+
+  @override
+  String get feedFewTitle => 'Not many events yet';
+
+  @override
+  String get feedFewDescription =>
+      'Start your own, or widen the filters to see more.';
+
+  @override
+  String get feedBeFirstTitle => 'Be the first';
+
+  @override
+  String get feedBeFirstDescription =>
+      'There are no upcoming events in your city yet. Start one and others can join.';
+
+  @override
+  String get popularPlacesTitle => 'Popular places';
+
+  @override
+  String get popularPlacesNoEvents => 'No events yet';
+
+  @override
+  String get popularPlacesCreateHere => 'Create an event here';
+
+  @override
+  String popularPlacesCreateHereFor(String place) {
+    return 'Create an event at $place';
+  }
 }

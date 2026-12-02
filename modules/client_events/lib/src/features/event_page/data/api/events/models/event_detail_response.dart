@@ -9,6 +9,7 @@ import 'event_location.dart';
 import 'event_meeting_point.dart';
 import 'event_organizer.dart';
 import 'event_restriction.dart';
+import 'event_viewer_state.dart';
 import 'media_image.dart';
 
 part 'event_detail_response.g.dart';
@@ -43,6 +44,7 @@ class EventDetailResponse {
     this.organizer,
     this.returnReason,
     this.cancellation,
+    this.viewer,
     this.additionalProperties = const {},
   });
 
@@ -147,6 +149,9 @@ class EventDetailResponse {
   @JsonKey(includeIfNull: false)
   final EventCancellation? cancellation;
 
+  @JsonKey(includeIfNull: false)
+  final EventViewerState? viewer;
+
   static const _knownKeys = <String>{
     "event_id",
     "audience",
@@ -171,6 +176,7 @@ class EventDetailResponse {
     "organizer",
     "return_reason",
     "cancellation",
+    "viewer",
   };
 
   @JsonKey(

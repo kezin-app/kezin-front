@@ -108,6 +108,38 @@ String toString() {
 
 
 /// @nodoc
+
+
+class EventPageRefreshed implements EventPageEvent {
+  const EventPageRefreshed();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is EventPageRefreshed);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'EventPageEvent.refreshed()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
 mixin _$EventPageState {
 
  StateStatus get status;/// Set only with a successful load.

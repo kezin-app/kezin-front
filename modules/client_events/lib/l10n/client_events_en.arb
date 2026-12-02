@@ -948,5 +948,144 @@
         "type": "String"
       }
     }
+  },
+  "eventActionJoin": "Join",
+  "@eventActionJoin": {
+    "description": "Join button of the event page (BRQ-05 S1, S2)."
+  },
+  "eventActionJoinWaitlist": "Join waitlist",
+  "@eventActionJoinWaitlist": {
+    "description": "Waitlist button of a full event (BRQ-05 S3)."
+  },
+  "eventActionFullHint": "No seats left. You can join the waitlist.",
+  "@eventActionFullHint": {
+    "description": "Hint above the waitlist button of a full Open event."
+  },
+  "eventActionGoing": "You are going",
+  "@eventActionGoing": {
+    "description": "Status of a participant (BRQ-05 S1)."
+  },
+  "eventActionRequested": "Request sent",
+  "@eventActionRequested": {
+    "description": "Status of a pending join request (BRQ-05 S2)."
+  },
+  "eventActionWaitlisted": "You are on the waitlist",
+  "@eventActionWaitlisted": {
+    "description": "Status of a waitlisted person (BRQ-05 S3)."
+  },
+  "eventActionWaitlistedPosition": "You are on the waitlist, position {position}",
+  "@eventActionWaitlistedPosition": {
+    "description": "Status of a waitlisted person with the position (BRQ-05 S3 step 1).",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "eventActionRestricted": "This event is not open to your profile.",
+  "@eventActionRestricted": {
+    "description": "Shown instead of Join when the viewer does not meet the age or gender restriction (BRQ-05 A2, AC3)."
+  },
+  "eventActionRestrictedWith": "This event is not open to your profile: {restriction}",
+  "@eventActionRestrictedWith": {
+    "description": "The same with the restriction label.",
+    "placeholders": {
+      "restriction": {
+        "type": "String"
+      }
+    }
+  },
+  "eventActionRestrictionNotice": "Joining this event needs the Organizer's approval. {reason}",
+  "@eventActionRestrictionNotice": {
+    "description": "Notice for a viewer under the reliability restriction (BRQ-05 A3, R10).",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "eventActionAppeal": "Appeal",
+  "@eventActionAppeal": {
+    "description": "Opens the appeal of the restriction (BRQ-05 R10)."
+  },
+  "eventActionGenderTitle": "Which gender should we note?",
+  "@eventActionGenderTitle": {
+    "description": "Dialog title when a gender-restricted event needs a declared gender (Q-GENDER)."
+  },
+  "eventActionGenderDescription": "This event is for one gender. Your answer stays private and is never shown to anyone.",
+  "@eventActionGenderDescription": {
+    "description": "Dialog text of the gender question."
+  },
+  "eventActionGenderFemale": "Female",
+  "@eventActionGenderFemale": {
+    "description": "Gender option."
+  },
+  "eventActionGenderMale": "Male",
+  "@eventActionGenderMale": {
+    "description": "Gender option."
+  },
+  "eventActionGenderNotNow": "Not now",
+  "@eventActionGenderNotNow": {
+    "description": "Dismisses the gender question; the join is not completed."
+  },
+  "eventActionRetry": "Retry",
+  "@eventActionRetry": {
+    "description": "Retry action of the snackbar after a join that did not reach the server (BRQ-05 A12)."
+  },
+  "eventActionErrorFull": "The event just filled up. You can join the waitlist.",
+  "@eventActionErrorFull": {
+    "description": "Snackbar when Join found no free seat (BRQ-05 A9)."
+  },
+  "eventActionErrorRestriction": "You do not meet the restriction of this event.",
+  "@eventActionErrorRestriction": {
+    "description": "Snackbar when Join was refused for the age or gender restriction (BRQ-05 A2)."
+  },
+  "eventActionErrorNotJoinable": "You cannot join this event now.",
+  "@eventActionErrorNotJoinable": {
+    "description": "Snackbar when the event is not joinable (started, cancelled or frozen)."
+  },
+  "eventActionErrorOrganizer": "You organize this event.",
+  "@eventActionErrorOrganizer": {
+    "description": "Snackbar when the organizer tried to join."
+  },
+  "eventActionErrorJoinRight": "This is a private event. You need an invitation or its link.",
+  "@eventActionErrorJoinRight": {
+    "description": "Snackbar when a Private Event needs a join right."
+  },
+  "eventActionErrorGate": "Finish the phone and agreement steps to join.",
+  "@eventActionErrorGate": {
+    "description": "Snackbar when the server still wants the phone or the acknowledgment."
+  },
+  "eventActionErrorStateChanged": "Your status changed. The page is updated.",
+  "@eventActionErrorStateChanged": {
+    "description": "Snackbar when the state moved on."
+  },
+  "eventActionErrorUnavailable": "This event is not available.",
+  "@eventActionErrorUnavailable": {
+    "description": "Snackbar when the event is unavailable; it never says why (BRQ-05 A4)."
+  },
+  "eventActionErrorGeneric": "Something went wrong. Try again.",
+  "@eventActionErrorGeneric": {
+    "description": "Snackbar for any other failure."
+  },
+  "eventActionErrorOffline": "No connection. Nothing was sent.",
+  "@eventActionErrorOffline": {
+    "description": "Snackbar when the action did not reach the server (BRQ-05 A12)."
+  },
+  "pendingJoinLabel": "joining this event",
+  "@pendingJoinLabel": {
+    "description": "The pending join action in the sentence \"Continue with <label>?\" after sign-in (BRQ-01 S2, AC4)."
+  },
+  "pendingJoinFullTitle": "The event is full. Join the waitlist?",
+  "@pendingJoinFullTitle": {
+    "description": "Prompt after sign-in when the event filled up meanwhile (BRQ-01 A3, AC5)."
+  },
+  "pendingJoinFullConfirm": "Join waitlist",
+  "@pendingJoinFullConfirm": {
+    "description": "Confirms the waitlist join of the resume prompt."
+  },
+  "pendingJoinFullCancel": "Not now",
+  "@pendingJoinFullCancel": {
+    "description": "Declines the waitlist join of the resume prompt."
   }
 }

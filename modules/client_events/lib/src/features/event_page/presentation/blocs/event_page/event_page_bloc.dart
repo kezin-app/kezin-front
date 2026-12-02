@@ -1,5 +1,6 @@
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_page_detail.dart';
+import 'package:client_events/src/features/event_page/domain/failures/event_not_found_failure.dart';
 import 'package:client_events/src/features/event_page/domain/usecases/get_event_page_use_case.dart';
 import 'package:core/core.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -17,8 +18,11 @@ part 'event_page_state.dart';
 class EventPageBloc extends Bloc<EventPageEvent, EventPageState> {
   EventPageBloc(@factoryParam this.eventId, this._getEventPage)
     : super(const EventPageState()) {
-    // `started` and `retried` load the same way and share one queue.
-    on<EventPageEvent>(_onLoad, transformer: droppable());
+    // `started` and `retried` load the same way; a second one while a load
+    // runs is dropped.
+    on<EventPageStarted>(_onLoad);
+    on<EventPageRetried>(_onLoad);
+    on<EventPageRefreshed>(_onRefresh, transformer: restartable());
   }
 
   /// The event this bloc loads.
@@ -26,12 +30,36 @@ class EventPageBloc extends Bloc<EventPageEvent, EventPageState> {
 
   final GetEventPageUseCase _getEventPage;
 
+  Future<void> _onRefresh(
+    EventPageRefreshed event,
+    Emitter<EventPageState> emit,
+  ) async {
+    final result = await _getEventPage(GetEventPageParams(eventId));
+    result.fold(
+      (failure) {
+        // A refresh that fails keeps the page; an event that is gone shows
+        // its own state.
+        if (failure is EventNotFoundFailure) {
+          emit(EventPageState(status: StateStatus.error(failure)));
+        }
+      },
+      (detail) => emit(
+        EventPageState(status: const StateStatus.success(), event: detail),
+      ),
+    );
+  }
+
+  bool _loading = false;
+
   Future<void> _onLoad(
     EventPageEvent event,
     Emitter<EventPageState> emit,
   ) async {
+    if (_loading) return;
+    _loading = true;
     emit(const EventPageState(status: StateStatus.loading()));
     final result = await _getEventPage(GetEventPageParams(eventId));
+    _loading = false;
     result.fold(
       (failure) => emit(EventPageState(status: StateStatus.error(failure))),
       (detail) => emit(

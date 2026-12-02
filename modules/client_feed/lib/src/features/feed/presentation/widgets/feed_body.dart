@@ -5,9 +5,12 @@ import 'package:client_feed/src/common/filters/domain/entities/feed_filters.dart
 import 'package:client_feed/src/common/filters/presentation/blocs/feed_filters/feed_filters_bloc.dart';
 import 'package:client_feed/src/common/filters/presentation/blocs/filter_panel/filter_panel_bloc.dart';
 import 'package:client_feed/src/common/filters/presentation/widgets/feed_filter_bar.dart';
+import 'package:client_feed/src/common/filters/presentation/widgets/feed_filter_sheet.dart';
+import 'package:client_feed/src/common/popular_places/presentation/blocs/popular_places/popular_places_bloc.dart';
 import 'package:client_feed/src/common/presentation/extensions/client_feed_context_x.dart';
 import 'package:client_feed/src/features/feed/presentation/blocs/feed/feed_bloc.dart';
 import 'package:client_feed/src/features/feed/presentation/blocs/search/search_bloc.dart';
+import 'package:client_feed/src/features/feed/presentation/widgets/feed_empty_city.dart';
 import 'package:client_feed/src/features/feed/presentation/widgets/feed_list.dart';
 import 'package:client_feed/src/features/feed/presentation/widgets/feed_load_state.dart';
 import 'package:client_feed/src/features/feed/presentation/widgets/feed_search_entry.dart';
@@ -30,6 +33,9 @@ class FeedBody extends StatelessWidget {
     required this.onOpenOrganizer,
     required this.createFilterPanel,
     required this.createSearch,
+    required this.createPlaces,
+    this.onCreateEvent,
+    this.onCreateEventHere,
     super.key,
   });
 
@@ -41,6 +47,16 @@ class FeedBody extends StatelessWidget {
 
   /// Builds the bloc of the search screen.
   final SearchBloc Function() createSearch;
+
+  /// Builds the bloc of the popular places of an empty city.
+  final PopularPlacesBloc Function() createPlaces;
+
+  /// "Create an event" (BRQ-04 S1): null while the create-event route is not
+  /// registered, which hides the entry points (Story 103.7).
+  final VoidCallback? onCreateEvent;
+
+  /// "Create an event here" at a popular place; null like [onCreateEvent].
+  final ValueChanged<String>? onCreateEventHere;
 
   @override
   Widget build(BuildContext context) {
@@ -82,6 +98,15 @@ class FeedBody extends StatelessWidget {
             child: FeedContent(
               onOpenEvent: onOpenEvent,
               onOpenOrganizer: onOpenOrganizer,
+              createPlaces: createPlaces,
+              onCreateEvent: onCreateEvent,
+              onCreateEventHere: onCreateEventHere,
+              onWidenFilters: () => unawaited(
+                FeedFilterSheet.openAndApply(
+                  context,
+                  create: createFilterPanel,
+                ),
+              ),
             ),
           ),
         ],
@@ -95,27 +120,37 @@ class FeedContent extends StatelessWidget {
   const FeedContent({
     required this.onOpenEvent,
     required this.onOpenOrganizer,
+    required this.createPlaces,
+    required this.onWidenFilters,
+    this.onCreateEvent,
+    this.onCreateEventHere,
     super.key,
   });
 
   final ValueChanged<String> onOpenEvent;
   final ValueChanged<String> onOpenOrganizer;
+  final PopularPlacesBloc Function() createPlaces;
+  final VoidCallback? onCreateEvent;
+  final ValueChanged<String>? onCreateEventHere;
+  final VoidCallback onWidenFilters;
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<FeedBloc, FeedState>(
       builder: (context, state) {
         void retry() => context.read<FeedBloc>().add(const FeedEvent.retried());
+        final filters = context.watch<FeedFiltersBloc>().state.filters;
         if (state.events.isNotEmpty) {
           return FeedList(
             state: state,
             onOpenEvent: onOpenEvent,
             onOpenOrganizer: onOpenOrganizer,
+            onCreateEvent: onCreateEvent,
+            onWidenFilters: filters.isEmpty ? null : onWidenFilters,
           );
         }
         if (state.status.isSuccess) {
           // Filters that match nothing offer to reset them (BRQ-03 A9).
-          final filters = context.watch<FeedFiltersBloc>().state.filters;
           if (!filters.isEmpty) {
             return KezinStateView(
               title: context.l10n.feedFilteredEmptyTitle,
@@ -126,11 +161,12 @@ class FeedContent extends StatelessWidget {
               ),
             );
           }
-          return KezinStateView(
-            title: context.l10n.feedEmptyTitle,
-            description: context.l10n.feedEmptyDescription,
-            actionLabel: context.l10n.feedRetry,
-            onAction: retry,
+          // No upcoming events in the city (BRQ-03 A12, AC13).
+          return FeedEmptyCity(
+            createPlaces: createPlaces,
+            onRetry: retry,
+            onCreateEvent: onCreateEvent,
+            onCreateEventHere: onCreateEventHere,
           );
         }
         return FeedLoadState(

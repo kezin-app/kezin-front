@@ -45,3 +45,8 @@ swagger_parser:
       output_directory: lib/src/features/event_editor/data/api/event_places
       generation:
         root_api_class_name: KezinEventPlacesApi
+    participation:
+      schema_path: openapi/participation.yaml
+      output_directory: lib/src/common/participation/data/api
+      generation:
+        root_api_class_name: KezinParticipationApi

@@ -13,6 +13,9 @@ import 'package:client_feed/src/common/filters/domain/usecases/save_feed_filters
 import 'package:client_feed/src/common/filters/presentation/blocs/feed_filters/feed_filters_bloc.dart';
 import 'package:client_feed/src/common/filters/presentation/blocs/filter_options/filter_options_bloc.dart';
 import 'package:client_feed/src/common/filters/presentation/blocs/filter_panel/filter_panel_bloc.dart';
+import 'package:client_feed/src/common/popular_places/domain/entities/popular_place.dart';
+import 'package:client_feed/src/common/popular_places/domain/usecases/load_popular_places_use_case.dart';
+import 'package:client_feed/src/common/popular_places/presentation/blocs/popular_places/popular_places_bloc.dart';
 import 'package:client_feed/src/features/feed/domain/entities/feed_page.dart';
 import 'package:client_feed/src/features/feed/domain/entities/feed_time_group.dart';
 import 'package:client_feed/src/features/feed/domain/entities/feed_viewer_status.dart';
@@ -26,10 +29,12 @@ import 'package:client_feed/src/features/feed/domain/usecases/search_events_use_
 import 'package:client_feed/src/features/feed/presentation/blocs/feed/feed_bloc.dart';
 import 'package:client_feed/src/features/feed/presentation/blocs/search/search_bloc.dart';
 import 'package:client_feed/src/features/feed/presentation/widgets/feed_body.dart';
+import 'package:client_feed/src/features/feed/presentation/widgets/feed_search_entry.dart';
 import 'package:client_feed/src/features/feed/presentation/widgets/feed_search_screen.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:design_system/design_system.dart';
+import 'package:design_system/ui_mobile.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -59,6 +64,8 @@ class _MockClearRecents extends Mock implements ClearRecentSearchesUseCase {}
 
 class _MockRemember extends Mock implements RememberSearchUseCase {}
 
+class _MockLoadPlaces extends Mock implements LoadPopularPlacesUseCase {}
+
 class _MockCount extends Mock implements CountFeedMatchesUseCase {}
 
 class _MockLoadOptions extends Mock implements LoadFeedFilterOptionsUseCase {}
@@ -76,6 +83,7 @@ void main() {
   late _MockUseCase useCase;
   late List<String> events;
   late List<String> organizers;
+  late List<String?> created;
   late _MockSaveFilters saveFilters;
   var storedFilters = FeedFilters.empty;
 
@@ -90,6 +98,7 @@ void main() {
     storedFilters = FeedFilters.empty;
     events = [];
     organizers = [];
+    created = [];
   });
 
   void answer(int page, Either<Failure, FeedPage> result) =>
@@ -97,7 +106,12 @@ void main() {
         (_) async => result,
       );
 
-  Future<FeedBloc> pump(WidgetTester tester, {String locale = 'en'}) async {
+  Future<FeedBloc> pump(
+    WidgetTester tester, {
+    String locale = 'en',
+    bool canCreate = false,
+    List<PopularPlace> places = const [],
+  }) async {
     tester.view.physicalSize = const Size(600, 4000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -148,6 +162,13 @@ void main() {
           home: Scaffold(
             body: FeedBody(
               createFilterPanel: () => FilterPanelBloc(_MockCount()),
+              createPlaces: () {
+                final load = _MockLoadPlaces();
+                when(() => load(any())).thenAnswer((_) async => Right(places));
+                return PopularPlacesBloc(load);
+              },
+              onCreateEvent: canCreate ? () => created.add(null) : null,
+              onCreateEventHere: canCreate ? created.add : null,
               createSearch: () {
                 final loadRecents = _MockLoadRecents();
                 when(
@@ -308,7 +329,7 @@ void main() {
       await pump(tester);
 
       expect(find.text('Search events'), findsOneWidget);
-      await tester.tap(find.text('Search events'));
+      await tester.tap(find.byType(FeedSearchEntry));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
 
@@ -374,6 +395,153 @@ void main() {
 
       verify(() => useCase(const LoadFeedParams())).called(2);
       expect(text('Sunday hike e-9'), findsOneWidget);
+    });
+  });
+
+  group('few events and an empty city (Story 103.7)', () {
+    const places = [
+      PopularPlace(
+        id: 'p-1',
+        name: 'Central Park',
+        kindLabel: 'Nature · park',
+        address: 'Gogol St 1',
+      ),
+      PopularPlace(id: 'p-2', name: 'Chess Cafe'),
+    ];
+
+    testWidgets('two events show the block with both actions', (tester) async {
+      storedFilters = const FeedFilters(hasFreeSeats: true);
+      answer(1, Right(feedPage([feedCard(), feedCard(id: 'e-2')])));
+      await pump(tester, canCreate: true);
+
+      expect(find.byType(KezinEventCard), findsNWidgets(2));
+      expect(text('Not many events yet'), findsOneWidget);
+      expect(text('Widen filters'), findsOneWidget);
+      expect(text("That's all for now"), findsNothing);
+
+      await tester.tap(text('Create an event'));
+      expect(created, [null]);
+    });
+
+    testWidgets('Widen filters opens the filter sheet', (tester) async {
+      storedFilters = const FeedFilters(hasFreeSeats: true);
+      answer(1, Right(feedPage([feedCard()])));
+      await pump(tester, canCreate: true);
+
+      await tester.tap(text('Widen filters'));
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump(const Duration(milliseconds: 400));
+
+      // The options could not load in this harness: the sheet is shown.
+      expect(find.byType(KezinBottomSheet<FeedFilters>), findsOneWidget);
+    });
+
+    testWidgets('without filters only Create an event is offered', (
+      tester,
+    ) async {
+      answer(1, Right(feedPage([feedCard()])));
+      await pump(tester, canCreate: true);
+
+      expect(text('Not many events yet'), findsOneWidget);
+      expect(text('Widen filters'), findsNothing);
+    });
+
+    testWidgets('no route and no filter: the plain end of the feed', (
+      tester,
+    ) async {
+      answer(1, Right(feedPage([feedCard()])));
+      await pump(tester);
+
+      expect(text('Not many events yet'), findsNothing);
+      expect(text("That's all for now"), findsOneWidget);
+      expect(text('Create an event'), findsNothing);
+    });
+
+    testWidgets('three events and the end offer Create an event only', (
+      tester,
+    ) async {
+      answer(
+        1,
+        Right(feedPage([feedCard(), feedCard(id: 'e-2'), feedCard(id: 'e-3')])),
+      );
+      await pump(tester, canCreate: true);
+
+      expect(text('Not many events yet'), findsNothing);
+      expect(text("That's all for now"), findsOneWidget);
+      expect(text('Create an event'), findsOneWidget);
+    });
+
+    testWidgets('an empty city shows the popular places and Be the first', (
+      tester,
+    ) async {
+      answer(1, Right(feedPage(const [])));
+      await pump(tester, canCreate: true, places: places);
+
+      expect(text('Popular places'), findsOneWidget);
+      expect(text('Central Park'), findsOneWidget);
+      expect(text('No events yet'), findsNWidgets(2));
+      expect(text('Be the first'), findsOneWidget);
+      expect(find.byType(KezinLocationCard), findsNWidgets(2));
+      // Search and filters stay above.
+      expect(find.byType(FeedSearchEntry), findsOneWidget);
+      expect(text('Filters'), findsOneWidget);
+
+      await tester.tap(text('Create an event here').first);
+      expect(created, ['p-1']);
+    });
+
+    testWidgets('Be the first creates an event', (tester) async {
+      answer(1, Right(feedPage(const [])));
+      await pump(tester, canCreate: true, places: places);
+
+      await tester.tap(text('Create an event'));
+
+      expect(created, [null]);
+    });
+
+    testWidgets('without the create route the places show without actions', (
+      tester,
+    ) async {
+      answer(1, Right(feedPage(const [])));
+      await pump(tester, places: places);
+
+      expect(text('Central Park'), findsOneWidget);
+      expect(text('Create an event here'), findsNothing);
+      expect(text('Be the first'), findsNothing);
+    });
+
+    testWidgets('no places and no route: the plain empty state', (
+      tester,
+    ) async {
+      answer(1, Right(feedPage(const [])));
+      await pump(tester);
+
+      expect(text('Popular places'), findsNothing);
+      expect(text('Try again'), findsOneWidget);
+    });
+
+    testWidgets('filters with no match offer Reset filters, not places', (
+      tester,
+    ) async {
+      storedFilters = const FeedFilters(hasFreeSeats: true);
+      answer(1, Right(feedPage(const [])));
+      await pump(tester, canCreate: true, places: places);
+
+      expect(text('Reset filters'), findsOneWidget);
+      expect(text('Popular places'), findsNothing);
+    });
+
+    testWidgets('ru and kk are complete', (tester) async {
+      answer(1, Right(feedPage(const [])));
+      await pump(tester, locale: 'ru', canCreate: true, places: places);
+      expect(text('Популярные места'), findsOneWidget);
+      expect(text('Будьте первым'), findsOneWidget);
+      expect(text('Пока нет встреч'), findsNWidgets(2));
+
+      answer(1, Right(feedPage(const [])));
+      await pump(tester, locale: 'kk', canCreate: true, places: places);
+      expect(text('Танымал орындар'), findsOneWidget);
+      expect(text('Бірінші болыңыз'), findsOneWidget);
     });
   });
 
