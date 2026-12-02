@@ -1065,6 +1065,50 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
       'Что-то пошло не так. Попробуйте снова.';
 
   @override
+  String get eventCancelAction => 'Отменить встречу';
+
+  @override
+  String get eventCancelTitle => 'Отменить встречу?';
+
+  @override
+  String get eventCancelDescription =>
+      'Выберите причину. Записавшиеся и ожидающие получат уведомление. Если никто не записался или никто, кроме вас, не подтвердил участие, отмена не учитывается в вашей репутации.';
+
+  @override
+  String get eventCancelReasonWeather => 'Погода или форс-мажор';
+
+  @override
+  String get eventCancelReasonNotEnough => 'Недостаточно участников';
+
+  @override
+  String get eventCancelReasonCannotAttend => 'Я не смогу прийти';
+
+  @override
+  String get eventCancelReasonVenue => 'Место недоступно';
+
+  @override
+  String get eventCancelReasonOther => 'Другое';
+
+  @override
+  String get eventCancelTextLabel => 'Расскажите подробнее';
+
+  @override
+  String get eventCancelSubmit => 'Отменить встречу';
+
+  @override
+  String get eventCancelKeep => 'Оставить встречу';
+
+  @override
+  String get eventCancelDone => 'Встреча отменена';
+
+  @override
+  String get eventCancelNotCounted =>
+      'Встреча отменена. Это не учитывается в вашей репутации.';
+
+  @override
+  String get eventCancelNotCancellable => 'Эту встречу больше нельзя отменить.';
+
+  @override
   String get eventMembersTitle => 'Участники';
 
   @override
@@ -1099,4 +1143,21 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   @override
   String get eventActionQrWindow =>
       'QR-код действует с 1 часа до начала и до 2 часов после окончания встречи.';
+
+  @override
+  String get eventSaveAdd => 'Сохранить событие';
+
+  @override
+  String get eventSaveRemove => 'Убрать из сохранённых';
+
+  @override
+  String get eventSaveFailedAdd =>
+      'Не удалось сохранить событие. Попробуйте ещё раз.';
+
+  @override
+  String get eventSaveFailedRemove =>
+      'Не удалось убрать событие из сохранённых. Попробуйте ещё раз.';
+
+  @override
+  String get pendingSaveLabel => 'сохранением события';
 }
