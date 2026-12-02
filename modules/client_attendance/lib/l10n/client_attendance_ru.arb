@@ -25,8 +25,6 @@
   "scannerAlreadyDescription": "Ваше присутствие уже записано. Повторно ничего не добавлено.",
   "scannerQueuedTitle": "Отправится, когда появится сеть",
   "scannerQueuedDescription": "Отметка сохранена на телефоне и отправится, когда появится связь, пока код действует.",
-  "scannerNotParticipantTitle": "Вы не участник встречи",
-  "scannerNotParticipantDescription": "Сначала запишитесь на встречу, затем отсканируйте код.",
   "scannerOtherEventTitle": "Этот код относится к другой встрече",
   "scannerOtherEventDescription": "Откройте страницу встречи, на которую пришли, и отсканируйте её код.",
   "scannerNotYetValidTitle": "Код пока не действует",
@@ -49,5 +47,11 @@
   "scannerBack": "Назад",
   "scannerPermissionTitle": "Доступ к камере выключен",
   "scannerPermissionDescription": "Разрешите доступ к камере в настройках телефона, чтобы сканировать код. Или попросите автора отметить вас.",
-  "scannerOpenSettings": "Открыть настройки"
+  "scannerOpenSettings": "Открыть настройки",
+  "scannerJoinOfferTitle": "Вы пока не участник",
+  "scannerJoinOfferDescription": "Запишитесь на встречу и отметьтесь одним действием.",
+  "scannerJoinAndCheckIn": "Записаться и отметиться",
+  "scannerCancel": "Отмена",
+  "scannerJoinedTitle": "Вы записаны и отмечены",
+  "scannerJoinedDescription": "Теперь вы участник встречи, ваше присутствие записано."
 }

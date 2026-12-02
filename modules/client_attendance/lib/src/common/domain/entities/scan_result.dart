@@ -19,7 +19,11 @@ enum ScanOutcome {
   joinedAndCheckedIn,
 
   /// The device is offline: the scan is queued and sent with retry (A5, AC4).
-  queued;
+  queued,
+
+  /// The user backed out of the checks before the first join (BRQ-01 A21):
+  /// nothing was sent. Never sent by the server.
+  joinDeclined;
 
   static ScanOutcome fromKey(String key) => switch (key) {
     'already_recorded' => alreadyRecorded,

@@ -8,6 +8,9 @@ enum ScannerPhase {
   /// A code was read and is being sent.
   checking,
 
+  /// A non-participant may join and check in with one action (BRQ-05 A13).
+  joinOffer,
+
   /// The scan has an [ScannerState.outcome].
   done,
 
@@ -21,5 +24,8 @@ sealed class ScannerState with _$ScannerState {
     @Default(ScannerPhase.scanning) ScannerPhase phase,
     ScanOutcome? outcome,
     Failure? failure,
+
+    /// The code read while [ScannerPhase.joinOffer] waits for the answer.
+    String? token,
   }) = _ScannerState;
 }

@@ -254,18 +254,6 @@ abstract class ClientAttendanceLocalizations {
   /// **'The scan is saved on this phone and will be sent when the connection is back, while the code is still valid.'**
   String get scannerQueuedDescription;
 
-  /// No description provided for @scannerNotParticipantTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'You are not a participant'**
-  String get scannerNotParticipantTitle;
-
-  /// No description provided for @scannerNotParticipantDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Join the event first, then scan the code.'**
-  String get scannerNotParticipantDescription;
-
   /// No description provided for @scannerOtherEventTitle.
   ///
   /// In en, this message translates to:
@@ -403,6 +391,42 @@ abstract class ClientAttendanceLocalizations {
   /// In en, this message translates to:
   /// **'Open settings'**
   String get scannerOpenSettings;
+
+  /// No description provided for @scannerJoinOfferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not a participant yet'**
+  String get scannerJoinOfferTitle;
+
+  /// No description provided for @scannerJoinOfferDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Join this event and mark your attendance in one step.'**
+  String get scannerJoinOfferDescription;
+
+  /// No description provided for @scannerJoinAndCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Join and check in'**
+  String get scannerJoinAndCheckIn;
+
+  /// No description provided for @scannerCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get scannerCancel;
+
+  /// No description provided for @scannerJoinedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You joined and are marked as present'**
+  String get scannerJoinedTitle;
+
+  /// No description provided for @scannerJoinedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'You are a participant now and your attendance is recorded.'**
+  String get scannerJoinedDescription;
 }
 
 class _ClientAttendanceLocalizationsDelegate
