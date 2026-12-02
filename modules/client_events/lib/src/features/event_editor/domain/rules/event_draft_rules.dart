@@ -75,6 +75,33 @@ abstract final class EventDraftRules {
     return draft;
   }
 
+  /// Whether an edit changes the date, time, Event Location or Meeting Point:
+  /// then participants are notified, confirmations reset and leaving is
+  /// penalty-free for 24 h (BRQ-04 S2.2, R8, AC5).
+  static bool changesScheduleOrPlace(EventDraft before, EventDraft after) {
+    final a = before.location;
+    final b = after.location;
+    final locationChanged =
+        a?.placeId != b?.placeId ||
+        (a?.placeId == null &&
+            (a?.address != b?.address ||
+                a?.latitude != b?.latitude ||
+                a?.longitude != b?.longitude));
+    final c = before.meetingPoint;
+    final d = after.meetingPoint;
+    final meetingChanged =
+        (c == null) != (d == null) ||
+        (c != null &&
+            d != null &&
+            (c.address != d.address ||
+                c.latitude != d.latitude ||
+                c.longitude != d.longitude));
+    return before.startAt != after.startAt ||
+        before.endAt != after.endAt ||
+        locationChanged ||
+        meetingChanged;
+  }
+
   /// One issue per invalid field; a valid Draft returns an empty map.
   /// [now] is the instant "in the future" is measured against (R2).
   static Map<EventDraftField, EventDraftIssue> validate(

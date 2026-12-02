@@ -1,0 +1,10 @@
+import 'package:core/core.dart';
+
+/// `EVENT_CAPACITY_BELOW_PARTICIPANTS` (409): the capacity is below the
+/// number of people who joined (BRQ-04 A9, AC6).
+final class EventCapacityBelowParticipantsFailure extends Failure {
+  const EventCapacityBelowParticipantsFailure({
+    required super.source,
+    super.details,
+  });
+}

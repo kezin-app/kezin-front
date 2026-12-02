@@ -832,6 +832,61 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get eventActionCancelRequest => 'Отменить запрос';
 
   @override
+  String get eventEditTitle => 'Изменить встречу';
+
+  @override
+  String get eventEditorSave => 'Сохранить';
+
+  @override
+  String get eventEditorSaved => 'Сохранено';
+
+  @override
+  String get eventEditorSavedHidden =>
+      'Сохранено. Встреча скрыта, пока модератор не проверит новый текст.';
+
+  @override
+  String get eventEditNoticeTitle => 'Участников предупредим';
+
+  @override
+  String get eventEditNoticeDescription =>
+      'Вы изменили дату, время или место. Записавшиеся и ожидающие получат уведомление, их подтверждения сбросятся, а выйти можно будет без штрафа в течение 24 часов.';
+
+  @override
+  String get eventEditNoticeConfirm => 'Сохранить изменения';
+
+  @override
+  String get eventEditNoticeKeep => 'Продолжить правку';
+
+  @override
+  String get eventEditErrorCapacity =>
+      'Количество мест не может быть меньше числа записавшихся.';
+
+  @override
+  String get eventEditErrorRestriction =>
+      'Ограничение нельзя добавить, когда уже есть участники. Отмените встречу и создайте заново.';
+
+  @override
+  String get eventEditErrorNotEditable => 'Эту встречу больше нельзя изменить.';
+
+  @override
+  String get eventEditLoadErrorTitle => 'Встреча не загрузилась';
+
+  @override
+  String get eventEditLoadRetry => 'Повторить';
+
+  @override
+  String get eventActionsButton => 'Действия';
+
+  @override
+  String get eventActionsTitle => 'Действия';
+
+  @override
+  String get eventActionEdit => 'Изменить';
+
+  @override
+  String get eventPageHidden => 'Скрыта до проверки';
+
+  @override
   String get eventActionLeaveWaitlist => 'Выйти из листа ожидания';
 
   @override
@@ -1005,6 +1060,18 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   @override
   String get privateLinkErrorGeneric =>
       'Что-то пошло не так. Попробуйте снова.';
+
+  @override
+  String get eventMembersTitle => 'Участники';
+
+  @override
+  String get eventMembersOrganizer => 'Организатор';
+
+  @override
+  String get eventMembersLoading => 'Загружаем участников';
+
+  @override
+  String get eventMembersShowMore => 'Показать ещё';
 
   @override
   String get eventShare => 'Поделиться';

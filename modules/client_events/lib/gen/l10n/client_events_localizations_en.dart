@@ -824,6 +824,61 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get eventActionCancelRequest => 'Cancel request';
 
   @override
+  String get eventEditTitle => 'Edit event';
+
+  @override
+  String get eventEditorSave => 'Save';
+
+  @override
+  String get eventEditorSaved => 'Saved';
+
+  @override
+  String get eventEditorSavedHidden =>
+      'Saved. The event is hidden until a moderator reviews the new text.';
+
+  @override
+  String get eventEditNoticeTitle => 'Participants will be told';
+
+  @override
+  String get eventEditNoticeDescription =>
+      'You changed the date, time or place. People who joined or wait are notified, their confirmations reset, and they can leave without a penalty for 24 hours.';
+
+  @override
+  String get eventEditNoticeConfirm => 'Save changes';
+
+  @override
+  String get eventEditNoticeKeep => 'Keep editing';
+
+  @override
+  String get eventEditErrorCapacity =>
+      'The number of people cannot be below the number who joined.';
+
+  @override
+  String get eventEditErrorRestriction =>
+      'A restriction cannot be added after people joined. Cancel the event and create it again.';
+
+  @override
+  String get eventEditErrorNotEditable => 'This event can no longer be edited.';
+
+  @override
+  String get eventEditLoadErrorTitle => 'The event did not load';
+
+  @override
+  String get eventEditLoadRetry => 'Try again';
+
+  @override
+  String get eventActionsButton => 'Actions';
+
+  @override
+  String get eventActionsTitle => 'Actions';
+
+  @override
+  String get eventActionEdit => 'Edit';
+
+  @override
+  String get eventPageHidden => 'Hidden until reviewed';
+
+  @override
   String get eventActionLeaveWaitlist => 'Leave waitlist';
 
   @override
@@ -994,6 +1049,18 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get privateLinkErrorGeneric => 'Something went wrong. Try again.';
+
+  @override
+  String get eventMembersTitle => 'Participants';
+
+  @override
+  String get eventMembersOrganizer => 'Organizer';
+
+  @override
+  String get eventMembersLoading => 'Loading participants';
+
+  @override
+  String get eventMembersShowMore => 'Show more';
 
   @override
   String get eventShare => 'Share';
