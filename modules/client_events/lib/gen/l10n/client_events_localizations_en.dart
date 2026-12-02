@@ -850,6 +850,33 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get eventActionConfirmLater => 'Later';
 
   @override
+  String get eventActionLeave => 'Leave';
+
+  @override
+  String get eventLeaveTitle => 'Leave this event?';
+
+  @override
+  String get eventLeaveSeatFreed => 'Your seat goes to someone else.';
+
+  @override
+  String get eventLeaveLateWithdrawal =>
+      'The event starts in less than 2 hours. Leaving now is recorded privately as a late withdrawal.';
+
+  @override
+  String get eventLeaveNoImpact =>
+      'The Organizer changed the event recently, so leaving has no impact on your record.';
+
+  @override
+  String get eventLeavePrivateNote =>
+      'The address, the participant list and the chat disappear for you at once.';
+
+  @override
+  String get eventLeaveConfirm => 'Leave';
+
+  @override
+  String get eventLeaveCancel => 'Stay';
+
+  @override
   String get privateLinkTitle => 'Invite link';
 
   @override

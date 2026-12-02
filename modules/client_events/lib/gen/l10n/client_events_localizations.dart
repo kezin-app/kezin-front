@@ -1508,6 +1508,54 @@ abstract class ClientEventsLocalizations {
   /// **'Later'**
   String get eventActionConfirmLater;
 
+  /// Leaves the event the viewer is going to (BRQ-05 S5).
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get eventActionLeave;
+
+  /// Title of the leave dialog (BRQ-05 S5 step 1).
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this event?'**
+  String get eventLeaveTitle;
+
+  /// Consequence of leaving in the leave dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Your seat goes to someone else.'**
+  String get eventLeaveSeatFreed;
+
+  /// Late withdrawal warning of the leave dialog (BRQ-05 S5 step 2, R9).
+  ///
+  /// In en, this message translates to:
+  /// **'The event starts in less than 2 hours. Leaving now is recorded privately as a late withdrawal.'**
+  String get eventLeaveLateWithdrawal;
+
+  /// Leaving after an organizer change has no impact (BRQ-05 A8, AC12).
+  ///
+  /// In en, this message translates to:
+  /// **'The Organizer changed the event recently, so leaving has no impact on your record.'**
+  String get eventLeaveNoImpact;
+
+  /// Extra line for a Private Event (BRQ-05 A11).
+  ///
+  /// In en, this message translates to:
+  /// **'The address, the participant list and the chat disappear for you at once.'**
+  String get eventLeavePrivateNote;
+
+  /// Confirms leaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get eventLeaveConfirm;
+
+  /// Keeps the seat.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get eventLeaveCancel;
+
   /// Title of the private link screen (BRQ-07 S3).
   ///
   /// In en, this message translates to:

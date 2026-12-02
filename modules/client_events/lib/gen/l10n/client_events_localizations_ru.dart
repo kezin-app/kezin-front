@@ -858,6 +858,33 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get eventActionConfirmLater => 'Позже';
 
   @override
+  String get eventActionLeave => 'Выйти';
+
+  @override
+  String get eventLeaveTitle => 'Выйти из события?';
+
+  @override
+  String get eventLeaveSeatFreed => 'Ваше место достанется другому человеку.';
+
+  @override
+  String get eventLeaveLateWithdrawal =>
+      'До события меньше 2 часов. Выход сейчас будет записан приватно как поздний отказ.';
+
+  @override
+  String get eventLeaveNoImpact =>
+      'Организатор недавно изменил событие, поэтому выход не повлияет на вашу историю.';
+
+  @override
+  String get eventLeavePrivateNote =>
+      'Адрес, список участников и чат сразу станут недоступны вам.';
+
+  @override
+  String get eventLeaveConfirm => 'Выйти';
+
+  @override
+  String get eventLeaveCancel => 'Остаться';
+
+  @override
   String get privateLinkTitle => 'Ссылка-приглашение';
 
   @override

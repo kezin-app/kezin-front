@@ -853,6 +853,33 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String get eventActionConfirmLater => 'Кейінірек';
 
   @override
+  String get eventActionLeave => 'Шығу';
+
+  @override
+  String get eventLeaveTitle => 'Іс-шарадан шығу керек пе?';
+
+  @override
+  String get eventLeaveSeatFreed => 'Орныңыз басқа адамға беріледі.';
+
+  @override
+  String get eventLeaveLateWithdrawal =>
+      'Іс-шараға 2 сағаттан аз қалды. Қазір шығу жеке түрде кеш бас тарту ретінде жазылады.';
+
+  @override
+  String get eventLeaveNoImpact =>
+      'Ұйымдастырушы іс-шараны жақында өзгертті, сондықтан шығу тарихыңызға әсер етпейді.';
+
+  @override
+  String get eventLeavePrivateNote =>
+      'Мекенжай, қатысушылар тізімі және чат сізге бірден қолжетімсіз болады.';
+
+  @override
+  String get eventLeaveConfirm => 'Шығу';
+
+  @override
+  String get eventLeaveCancel => 'Қалу';
+
+  @override
   String get privateLinkTitle => 'Шақыру сілтемесі';
 
   @override
