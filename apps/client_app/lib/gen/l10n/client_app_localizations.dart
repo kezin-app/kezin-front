@@ -554,6 +554,12 @@ abstract class ClientAppLocalizations {
   /// **'creating an event'**
   String get pendingActionCreateEvent;
 
+  /// Button of a pending join request in My requests (BRQ-05 S2 step 3, AC15).
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel request'**
+  String get requestActionCancelRequest;
+
   /// Name of the open-chat pending action in the sentence "Continue with <action>?" (BRQ-09 AC3).
   ///
   /// In en, this message translates to:

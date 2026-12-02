@@ -273,5 +273,8 @@ class ClientAppLocalizationsEn extends ClientAppLocalizations {
   String get pendingActionCreateEvent => 'creating an event';
 
   @override
+  String get requestActionCancelRequest => 'Cancel request';
+
+  @override
   String get pendingActionOpenChat => 'opening the chat';
 }

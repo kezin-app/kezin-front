@@ -33,7 +33,7 @@ class EventChatEntry extends StatelessWidget {
             EventLifecycle.published ||
             EventLifecycle.completed ||
             EventLifecycle.cancelled => true,
-            EventLifecycle.other => false,
+            _ => false,
           };
           if (!isMember || !hasChat) return const SizedBox.shrink();
           return Padding(

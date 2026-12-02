@@ -139,5 +139,6 @@
   "requestWallDescription": "Ваши запросы видны только вам после входа. Регистрация занимает пару минут.",
   "requestActionDownload": "Скачать",
   "pendingActionCreateEvent": "создание встречи",
+  "requestActionCancelRequest": "Отменить запрос",
   "pendingActionOpenChat": "открытие чата"
 }

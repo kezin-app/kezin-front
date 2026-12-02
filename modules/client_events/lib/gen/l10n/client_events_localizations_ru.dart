@@ -664,6 +664,62 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get eventEditorErrorPhotoAlt => 'Опишите это фото';
 
   @override
+  String get eventEditorPublish => 'Опубликовать';
+
+  @override
+  String get eventEditorPublishFixFields =>
+      'Исправьте отмеченные поля. Черновик сохранён.';
+
+  @override
+  String get eventEditorPublished => 'Встреча опубликована';
+
+  @override
+  String get eventEditorUnderReview =>
+      'Отправлено на проверку. Мы сообщим, когда будет решение.';
+
+  @override
+  String get eventEditorRestrictedTitle => 'Сейчас нельзя публиковать встречи';
+
+  @override
+  String get eventEditorRestrictedDescription =>
+      'Организация встреч ограничена на вашем аккаунте. Черновик сохранён.';
+
+  @override
+  String get eventEditorRestrictedAppeal => 'Обжаловать';
+
+  @override
+  String get eventEditorRestrictedClose => 'Закрыть';
+
+  @override
+  String get eventEditorProhibitedTitle => 'В публикации отказано';
+
+  @override
+  String get eventEditorProhibitedDescription =>
+      'Название или описание нарушает правило P19 Правил сообщества: встречи с сексуальной целью или для знакомств запрещены. Измените текст и попробуйте снова.';
+
+  @override
+  String get eventEditorProhibitedEdit => 'Изменить текст';
+
+  @override
+  String get eventEditorPhotoInvalid =>
+      'Фото не подошло. Уберите его и добавьте снова.';
+
+  @override
+  String get eventEditorErrorPointMissing =>
+      'Выберите адрес из поиска, чтобы задать точку на карте';
+
+  @override
+  String get eventPageUnderReview => 'На проверке';
+
+  @override
+  String get eventPageReturnedToDraft => 'Возвращена в черновик';
+
+  @override
+  String eventPageReturnReason(String reason) {
+    return 'Причина: $reason';
+  }
+
+  @override
   String get eventActionJoin => 'Присоединиться';
 
   @override
@@ -771,6 +827,62 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
 
   @override
   String get pendingJoinFullCancel => 'Не сейчас';
+
+  @override
+  String get eventActionCancelRequest => 'Отменить запрос';
+
+  @override
+  String get eventActionLeaveWaitlist => 'Выйти из листа ожидания';
+
+  @override
+  String get eventActionConfirm => 'Я приду';
+
+  @override
+  String get eventActionReconfirm => 'Подтвердить снова: я приду';
+
+  @override
+  String get eventActionReconfirmHint =>
+      'Организатор изменил дату, время или место. Подтвердите ещё раз.';
+
+  @override
+  String get eventActionGoingConfirmed => 'Вы идёте, подтверждено участие';
+
+  @override
+  String get eventActionConfirmPromptTitle => 'Вы придёте?';
+
+  @override
+  String get eventActionConfirmPromptDescription =>
+      'Событие начнётся в ближайшие 24 часа. Сообщите Организатору, что придёте.';
+
+  @override
+  String get eventActionConfirmLater => 'Позже';
+
+  @override
+  String get eventActionLeave => 'Выйти';
+
+  @override
+  String get eventLeaveTitle => 'Выйти из события?';
+
+  @override
+  String get eventLeaveSeatFreed => 'Ваше место достанется другому человеку.';
+
+  @override
+  String get eventLeaveLateWithdrawal =>
+      'До события меньше 2 часов. Выход сейчас будет записан приватно как поздний отказ.';
+
+  @override
+  String get eventLeaveNoImpact =>
+      'Организатор недавно изменил событие, поэтому выход не повлияет на вашу историю.';
+
+  @override
+  String get eventLeavePrivateNote =>
+      'Адрес, список участников и чат сразу станут недоступны вам.';
+
+  @override
+  String get eventLeaveConfirm => 'Выйти';
+
+  @override
+  String get eventLeaveCancel => 'Остаться';
 
   @override
   String get eventPageChatEntry => 'Чат';

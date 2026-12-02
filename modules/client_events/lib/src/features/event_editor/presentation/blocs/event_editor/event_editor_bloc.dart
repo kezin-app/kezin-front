@@ -2,11 +2,13 @@ import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/photo_refusal.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/photo_upload.dart';
+import 'package:client_events/src/features/event_editor/domain/entities/publish_result.dart';
 import 'package:client_events/src/features/event_editor/domain/failures/event_photo_refused_failure.dart';
 import 'package:client_events/src/features/event_editor/domain/rules/event_draft_rules.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/discard_event_draft_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/open_event_editor_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/pick_event_photos_use_case.dart';
+import 'package:client_events/src/features/event_editor/domain/usecases/publish_event_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/update_event_draft_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/upload_event_photo_use_case.dart';
 import 'package:core/core.dart';
@@ -31,6 +33,7 @@ class EventEditorBloc extends Bloc<EventEditorEvent, EventEditorState> {
     this._discard,
     this._pickPhotos,
     this._uploadPhoto,
+    this._publish,
   ) : super(const EventEditorState()) {
     on<_Started>(_onStarted, transformer: droppable());
     on<_Continued>(_onContinued);
@@ -40,6 +43,7 @@ class EventEditorBloc extends Bloc<EventEditorEvent, EventEditorState> {
     on<_PhotosRequested>(_onPhotosRequested, transformer: droppable());
     on<_PhotoPicked>(_onPhotoPicked, transformer: concurrent());
     on<_UploadDismissed>(_onUploadDismissed);
+    on<_PublishRequested>(_onPublishRequested, transformer: droppable());
   }
 
   /// The signed-in user the Draft belongs to (BRQ-04 R12).
@@ -50,6 +54,7 @@ class EventEditorBloc extends Bloc<EventEditorEvent, EventEditorState> {
   final DiscardEventDraftUseCase _discard;
   final PickEventPhotosUseCase _pickPhotos;
   final UploadEventPhotoUseCase _uploadPhoto;
+  final PublishEventUseCase _publish;
   int _uploadCounter = 0;
 
   Future<void> _onStarted(
@@ -194,4 +199,36 @@ class EventEditorBloc extends Bloc<EventEditorEvent, EventEditorState> {
       ],
     ),
   );
+
+  /// Publish (BRQ-04 S1.4): every field is checked and shows its error, then
+  /// the use case runs the checks and the publication. A second tap while
+  /// one runs is dropped.
+  Future<void> _onPublishRequested(
+    _PublishRequested event,
+    Emitter<EventEditorState> emit,
+  ) async {
+    emit(
+      state.copyWith(
+        showAllIssues: true,
+        publishStatus: const StateStatus.loading(),
+      ),
+    );
+    final result = await _publish(
+      PublishEventParams(
+        ownerId: ownerId,
+        draft: state.draft,
+        languageCode: event.languageCode,
+      ),
+    );
+    result.fold(
+      (failure) =>
+          emit(state.copyWith(publishStatus: StateStatus.error(failure))),
+      (published) => emit(
+        state.copyWith(
+          publishStatus: const StateStatus.success(),
+          published: published,
+        ),
+      ),
+    );
+  }
 }

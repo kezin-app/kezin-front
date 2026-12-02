@@ -880,6 +880,75 @@
   "@eventEditorErrorPhotoAlt": {
     "description": "Error on a photo without alt text (BRQ-04 A17, AC15)."
   },
+  "eventEditorPublish": "Publish",
+  "@eventEditorPublish": {
+    "description": "Publish button of the event form (BRQ-04 S1.4)."
+  },
+  "eventEditorPublishFixFields": "Fix the highlighted fields. Your draft is kept.",
+  "@eventEditorPublishFixFields": {
+    "description": "Shown when Publish finds invalid fields (BRQ-04 A2)."
+  },
+  "eventEditorPublished": "Event published",
+  "@eventEditorPublished": {
+    "description": "Snackbar after a Private Event was published (BRQ-04 AC1)."
+  },
+  "eventEditorUnderReview": "Sent for review. We will notify you when it is decided.",
+  "@eventEditorUnderReview": {
+    "description": "Snackbar after a Public Event went to review (BRQ-04 S4, AC9)."
+  },
+  "eventEditorRestrictedTitle": "You cannot publish events now",
+  "@eventEditorRestrictedTitle": {
+    "description": "Title of the organizing restriction dialog (BRQ-04 A24)."
+  },
+  "eventEditorRestrictedDescription": "Organizing is restricted on your account. Your draft is kept.",
+  "@eventEditorRestrictedDescription": {
+    "description": "Description of the organizing restriction dialog when the server gives no reason."
+  },
+  "eventEditorRestrictedAppeal": "Appeal",
+  "@eventEditorRestrictedAppeal": {
+    "description": "Opens the appeal of the restriction."
+  },
+  "eventEditorRestrictedClose": "Close",
+  "@eventEditorRestrictedClose": {
+    "description": "Closes the restriction dialog."
+  },
+  "eventEditorProhibitedTitle": "Publication refused",
+  "@eventEditorProhibitedTitle": {
+    "description": "Title of the stop-word refusal (BRQ-04 S5.2, AC11)."
+  },
+  "eventEditorProhibitedDescription": "The title or description breaks rule P19 of the Community Rules: events for sexual purposes or dating are not allowed. Change the text and try again.",
+  "@eventEditorProhibitedDescription": {
+    "description": "Description of the stop-word refusal, citing rule P19."
+  },
+  "eventEditorProhibitedEdit": "Edit the text",
+  "@eventEditorProhibitedEdit": {
+    "description": "Closes the stop-word refusal."
+  },
+  "eventEditorPhotoInvalid": "A photo cannot be used. Remove it and add it again.",
+  "@eventEditorPhotoInvalid": {
+    "description": "Shown when the server refuses an attached photo."
+  },
+  "eventEditorErrorPointMissing": "Choose the address from the search so the map point is set",
+  "@eventEditorErrorPointMissing": {
+    "description": "Error of an address typed without a map point."
+  },
+  "eventPageUnderReview": "Under review",
+  "@eventPageUnderReview": {
+    "description": "Label of an event waiting for the moderator (BRQ-04 S4, AC9)."
+  },
+  "eventPageReturnedToDraft": "Returned to draft",
+  "@eventPageReturnedToDraft": {
+    "description": "Label of an event the moderator declined (BRQ-04 S4.2)."
+  },
+  "eventPageReturnReason": "Reason: {reason}",
+  "@eventPageReturnReason": {
+    "description": "The moderator's reason of a returned event.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "eventActionJoin": "Join",
   "@eventActionJoin": {
     "description": "Join button of the event page (BRQ-05 S1, S2)."
@@ -1018,6 +1087,74 @@
   "pendingJoinFullCancel": "Not now",
   "@pendingJoinFullCancel": {
     "description": "Declines the waitlist join of the resume prompt."
+  },
+  "eventActionCancelRequest": "Cancel request",
+  "@eventActionCancelRequest": {
+    "description": "Cancels the viewer's pending join request on the event page (BRQ-05 S2 step 3, AC15)."
+  },
+  "eventActionLeaveWaitlist": "Leave waitlist",
+  "@eventActionLeaveWaitlist": {
+    "description": "Leaves the waitlist of the event (BRQ-05 S3, 4.6)."
+  },
+  "eventActionConfirm": "I'm coming",
+  "@eventActionConfirm": {
+    "description": "Confirms attendance inside the 24 h window (BRQ-05 S4, R7)."
+  },
+  "eventActionReconfirm": "Confirm again: I'm coming",
+  "@eventActionReconfirm": {
+    "description": "Confirms again after the Organizer changed the details (BRQ-05 A8)."
+  },
+  "eventActionReconfirmHint": "The Organizer changed the date, time or place. Please confirm again.",
+  "@eventActionReconfirmHint": {
+    "description": "Hint above the re-confirm button (BRQ-05 A8)."
+  },
+  "eventActionGoingConfirmed": "You are going, confirmed",
+  "@eventActionGoingConfirmed": {
+    "description": "Status of a participant who confirmed attendance (BRQ-05 S4 step 2)."
+  },
+  "eventActionConfirmPromptTitle": "Are you coming?",
+  "@eventActionConfirmPromptTitle": {
+    "description": "Title of the confirmation asked right after a join less than 24 h before the start (BRQ-05 A9)."
+  },
+  "eventActionConfirmPromptDescription": "The event starts within 24 hours. Let the Organizer know you are coming.",
+  "@eventActionConfirmPromptDescription": {
+    "description": "Description of the confirmation prompt."
+  },
+  "eventActionConfirmLater": "Later",
+  "@eventActionConfirmLater": {
+    "description": "Postpones the confirmation; it stays available on the page."
+  },
+  "eventActionLeave": "Leave",
+  "@eventActionLeave": {
+    "description": "Leaves the event the viewer is going to (BRQ-05 S5)."
+  },
+  "eventLeaveTitle": "Leave this event?",
+  "@eventLeaveTitle": {
+    "description": "Title of the leave dialog (BRQ-05 S5 step 1)."
+  },
+  "eventLeaveSeatFreed": "Your seat goes to someone else.",
+  "@eventLeaveSeatFreed": {
+    "description": "Consequence of leaving in the leave dialog."
+  },
+  "eventLeaveLateWithdrawal": "The event starts in less than 2 hours. Leaving now is recorded privately as a late withdrawal.",
+  "@eventLeaveLateWithdrawal": {
+    "description": "Late withdrawal warning of the leave dialog (BRQ-05 S5 step 2, R9)."
+  },
+  "eventLeaveNoImpact": "The Organizer changed the event recently, so leaving has no impact on your record.",
+  "@eventLeaveNoImpact": {
+    "description": "Leaving after an organizer change has no impact (BRQ-05 A8, AC12)."
+  },
+  "eventLeavePrivateNote": "The address, the participant list and the chat disappear for you at once.",
+  "@eventLeavePrivateNote": {
+    "description": "Extra line for a Private Event (BRQ-05 A11)."
+  },
+  "eventLeaveConfirm": "Leave",
+  "@eventLeaveConfirm": {
+    "description": "Confirms leaving."
+  },
+  "eventLeaveCancel": "Stay",
+  "@eventLeaveCancel": {
+    "description": "Keeps the seat."
   },
   "eventPageChatEntry": "Chat",
   "@eventPageChatEntry": {

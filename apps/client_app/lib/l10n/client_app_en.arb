@@ -196,6 +196,10 @@
   "@pendingActionCreateEvent": {
     "description": "Name of the create-event pending action in the sentence \"Continue with <action>?\" (BRQ-01 A27)."
   },
+  "requestActionCancelRequest": "Cancel request",
+  "@requestActionCancelRequest": {
+    "description": "Button of a pending join request in My requests (BRQ-05 S2 step 3, AC15)."
+  },
   "pendingActionOpenChat": "opening the chat",
   "@pendingActionOpenChat": {
     "description": "Name of the open-chat pending action in the sentence \"Continue with <action>?\" (BRQ-09 AC3)."

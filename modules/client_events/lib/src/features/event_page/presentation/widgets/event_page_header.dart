@@ -28,6 +28,10 @@ class EventPageHeader extends StatelessWidget {
           children: [
             if (event.state == EventLifecycle.completed)
               KezinStatusLabel(label: l10n.eventPageEnded),
+            if (event.state == EventLifecycle.underReview)
+              KezinStatusLabel(label: l10n.eventPageUnderReview),
+            if (event.state == EventLifecycle.draft)
+              KezinStatusLabel(label: l10n.eventPageReturnedToDraft),
             if (event.state == EventLifecycle.cancelled)
               KezinStatusLabel(
                 label: l10n.eventPageCancelled,
@@ -48,6 +52,15 @@ class EventPageHeader extends StatelessWidget {
             ),
           ),
         ),
+        if (event.state == EventLifecycle.draft &&
+            event.returnReason != null &&
+            (event.returnReason ?? '').isNotEmpty)
+          Text(
+            l10n.eventPageReturnReason(event.returnReason ?? ''),
+            style: context.kezinText.bodyMedium?.copyWith(
+              color: context.kezinColors.onSurfaceVariant,
+            ),
+          ),
         if (event.state == EventLifecycle.cancelled &&
             reason != null &&
             reason.isNotEmpty)
