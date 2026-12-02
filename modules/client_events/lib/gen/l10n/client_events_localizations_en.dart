@@ -1063,6 +1063,22 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get eventMembersShowMore => 'Show more';
 
   @override
+  String get eventShare => 'Share';
+
+  @override
+  String get eventShareAskOrganizer => 'Ask the organizer for an invite';
+
+  @override
+  String get eventShareNoLinkTitle => 'No invite link yet';
+
+  @override
+  String get eventShareNoLinkDescription =>
+      'Create a link to share this private event.';
+
+  @override
+  String get eventShareCreateLink => 'Create link';
+
+  @override
   String get eventActionShowQr => 'Show QR';
 
   @override

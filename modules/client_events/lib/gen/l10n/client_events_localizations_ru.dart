@@ -1074,6 +1074,23 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get eventMembersShowMore => 'Показать ещё';
 
   @override
+  String get eventShare => 'Поделиться';
+
+  @override
+  String get eventShareAskOrganizer =>
+      'Попросите организатора прислать приглашение';
+
+  @override
+  String get eventShareNoLinkTitle => 'Ссылки-приглашения пока нет';
+
+  @override
+  String get eventShareNoLinkDescription =>
+      'Создайте ссылку, чтобы поделиться этой закрытой встречей.';
+
+  @override
+  String get eventShareCreateLink => 'Создать ссылку';
+
+  @override
   String get eventActionShowQr => 'Показать QR';
 
   @override

@@ -1,6 +1,6 @@
 import 'package:bloc_concurrency/bloc_concurrency.dart';
-import 'package:client_events/src/features/sharing/domain/entities/private_link.dart';
-import 'package:client_events/src/features/sharing/domain/failures/invitation_failure.dart';
+import 'package:client_events/src/common/invitations/domain/entities/private_link.dart';
+import 'package:client_events/src/common/invitations/domain/failures/invitation_failure.dart';
 import 'package:client_events/src/features/sharing/domain/usecases/create_private_link_use_case.dart';
 import 'package:client_events/src/features/sharing/domain/usecases/get_private_link_use_case.dart';
 import 'package:client_events/src/features/sharing/domain/usecases/private_link_params.dart';

@@ -1868,6 +1868,36 @@ abstract class ClientEventsLocalizations {
   /// **'Show more'**
   String get eventMembersShowMore;
 
+  /// Share action in the app bar of the event page (BRQ-07 S1).
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get eventShare;
+
+  /// A member of a Private Event without a link (BRQ-07 A1).
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the organizer for an invite'**
+  String get eventShareAskOrganizer;
+
+  /// Dialog title for the organizer of a Private Event without a link.
+  ///
+  /// In en, this message translates to:
+  /// **'No invite link yet'**
+  String get eventShareNoLinkTitle;
+
+  /// Dialog description.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a link to share this private event.'**
+  String get eventShareNoLinkDescription;
+
+  /// Opens the private link screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Create link'**
+  String get eventShareCreateLink;
+
   /// Organizer button that opens the QR code of the event (BRQ-06 S1).
   ///
   /// In en, this message translates to:
