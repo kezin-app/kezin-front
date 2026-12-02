@@ -658,6 +658,62 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String get eventEditorErrorPhotoAlt => 'Осы фотоны сипаттаңыз';
 
   @override
+  String get eventEditorPublish => 'Жариялау';
+
+  @override
+  String get eventEditorPublishFixFields =>
+      'Белгіленген өрістерді түзетіңіз. Жоба сақталды.';
+
+  @override
+  String get eventEditorPublished => 'Кездесу жарияланды';
+
+  @override
+  String get eventEditorUnderReview =>
+      'Қарауға жіберілді. Шешім шыққанда хабарлаймыз.';
+
+  @override
+  String get eventEditorRestrictedTitle => 'Қазір кездесу жариялауға болмайды';
+
+  @override
+  String get eventEditorRestrictedDescription =>
+      'Аккаунтыңызда кездесу ұйымдастыру шектелген. Жоба сақталды.';
+
+  @override
+  String get eventEditorRestrictedAppeal => 'Шағымдану';
+
+  @override
+  String get eventEditorRestrictedClose => 'Жабу';
+
+  @override
+  String get eventEditorProhibitedTitle => 'Жариялаудан бас тартылды';
+
+  @override
+  String get eventEditorProhibitedDescription =>
+      'Атауы немесе сипаттамасы Қауымдастық ережелерінің P19 ережесін бұзады: жыныстық мақсаттағы немесе танысуға арналған кездесулерге тыйым салынған. Мәтінді өзгертіп, қайта көріңіз.';
+
+  @override
+  String get eventEditorProhibitedEdit => 'Мәтінді өзгерту';
+
+  @override
+  String get eventEditorPhotoInvalid =>
+      'Фото жарамады. Оны алып тастап, қайта қосыңыз.';
+
+  @override
+  String get eventEditorErrorPointMissing =>
+      'Картадағы нүктені қою үшін мекенжайды іздеуден таңдаңыз';
+
+  @override
+  String get eventPageUnderReview => 'Қарауда';
+
+  @override
+  String get eventPageReturnedToDraft => 'Жобаға қайтарылды';
+
+  @override
+  String eventPageReturnReason(String reason) {
+    return 'Себебі: $reason';
+  }
+
+  @override
   String get eventActionJoin => 'Қосылу';
 
   @override

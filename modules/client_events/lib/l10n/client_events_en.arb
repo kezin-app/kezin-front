@@ -880,6 +880,75 @@
   "@eventEditorErrorPhotoAlt": {
     "description": "Error on a photo without alt text (BRQ-04 A17, AC15)."
   },
+  "eventEditorPublish": "Publish",
+  "@eventEditorPublish": {
+    "description": "Publish button of the event form (BRQ-04 S1.4)."
+  },
+  "eventEditorPublishFixFields": "Fix the highlighted fields. Your draft is kept.",
+  "@eventEditorPublishFixFields": {
+    "description": "Shown when Publish finds invalid fields (BRQ-04 A2)."
+  },
+  "eventEditorPublished": "Event published",
+  "@eventEditorPublished": {
+    "description": "Snackbar after a Private Event was published (BRQ-04 AC1)."
+  },
+  "eventEditorUnderReview": "Sent for review. We will notify you when it is decided.",
+  "@eventEditorUnderReview": {
+    "description": "Snackbar after a Public Event went to review (BRQ-04 S4, AC9)."
+  },
+  "eventEditorRestrictedTitle": "You cannot publish events now",
+  "@eventEditorRestrictedTitle": {
+    "description": "Title of the organizing restriction dialog (BRQ-04 A24)."
+  },
+  "eventEditorRestrictedDescription": "Organizing is restricted on your account. Your draft is kept.",
+  "@eventEditorRestrictedDescription": {
+    "description": "Description of the organizing restriction dialog when the server gives no reason."
+  },
+  "eventEditorRestrictedAppeal": "Appeal",
+  "@eventEditorRestrictedAppeal": {
+    "description": "Opens the appeal of the restriction."
+  },
+  "eventEditorRestrictedClose": "Close",
+  "@eventEditorRestrictedClose": {
+    "description": "Closes the restriction dialog."
+  },
+  "eventEditorProhibitedTitle": "Publication refused",
+  "@eventEditorProhibitedTitle": {
+    "description": "Title of the stop-word refusal (BRQ-04 S5.2, AC11)."
+  },
+  "eventEditorProhibitedDescription": "The title or description breaks rule P19 of the Community Rules: events for sexual purposes or dating are not allowed. Change the text and try again.",
+  "@eventEditorProhibitedDescription": {
+    "description": "Description of the stop-word refusal, citing rule P19."
+  },
+  "eventEditorProhibitedEdit": "Edit the text",
+  "@eventEditorProhibitedEdit": {
+    "description": "Closes the stop-word refusal."
+  },
+  "eventEditorPhotoInvalid": "A photo cannot be used. Remove it and add it again.",
+  "@eventEditorPhotoInvalid": {
+    "description": "Shown when the server refuses an attached photo."
+  },
+  "eventEditorErrorPointMissing": "Choose the address from the search so the map point is set",
+  "@eventEditorErrorPointMissing": {
+    "description": "Error of an address typed without a map point."
+  },
+  "eventPageUnderReview": "Under review",
+  "@eventPageUnderReview": {
+    "description": "Label of an event waiting for the moderator (BRQ-04 S4, AC9)."
+  },
+  "eventPageReturnedToDraft": "Returned to draft",
+  "@eventPageReturnedToDraft": {
+    "description": "Label of an event the moderator declined (BRQ-04 S4.2)."
+  },
+  "eventPageReturnReason": "Reason: {reason}",
+  "@eventPageReturnReason": {
+    "description": "The moderator's reason of a returned event.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "eventActionJoin": "Join",
   "@eventActionJoin": {
     "description": "Join button of the event page (BRQ-05 S1, S2)."

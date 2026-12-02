@@ -660,6 +660,62 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get eventEditorErrorPhotoAlt => 'Describe this photo';
 
   @override
+  String get eventEditorPublish => 'Publish';
+
+  @override
+  String get eventEditorPublishFixFields =>
+      'Fix the highlighted fields. Your draft is kept.';
+
+  @override
+  String get eventEditorPublished => 'Event published';
+
+  @override
+  String get eventEditorUnderReview =>
+      'Sent for review. We will notify you when it is decided.';
+
+  @override
+  String get eventEditorRestrictedTitle => 'You cannot publish events now';
+
+  @override
+  String get eventEditorRestrictedDescription =>
+      'Organizing is restricted on your account. Your draft is kept.';
+
+  @override
+  String get eventEditorRestrictedAppeal => 'Appeal';
+
+  @override
+  String get eventEditorRestrictedClose => 'Close';
+
+  @override
+  String get eventEditorProhibitedTitle => 'Publication refused';
+
+  @override
+  String get eventEditorProhibitedDescription =>
+      'The title or description breaks rule P19 of the Community Rules: events for sexual purposes or dating are not allowed. Change the text and try again.';
+
+  @override
+  String get eventEditorProhibitedEdit => 'Edit the text';
+
+  @override
+  String get eventEditorPhotoInvalid =>
+      'A photo cannot be used. Remove it and add it again.';
+
+  @override
+  String get eventEditorErrorPointMissing =>
+      'Choose the address from the search so the map point is set';
+
+  @override
+  String get eventPageUnderReview => 'Under review';
+
+  @override
+  String get eventPageReturnedToDraft => 'Returned to draft';
+
+  @override
+  String eventPageReturnReason(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
   String get eventActionJoin => 'Join';
 
   @override
