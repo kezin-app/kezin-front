@@ -825,4 +825,27 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get eventActionLeaveWaitlist => 'Leave waitlist';
+
+  @override
+  String get eventActionConfirm => 'I\'m coming';
+
+  @override
+  String get eventActionReconfirm => 'Confirm again: I\'m coming';
+
+  @override
+  String get eventActionReconfirmHint =>
+      'The Organizer changed the date, time or place. Please confirm again.';
+
+  @override
+  String get eventActionGoingConfirmed => 'You are going, confirmed';
+
+  @override
+  String get eventActionConfirmPromptTitle => 'Are you coming?';
+
+  @override
+  String get eventActionConfirmPromptDescription =>
+      'The event starts within 24 hours. Let the Organizer know you are coming.';
+
+  @override
+  String get eventActionConfirmLater => 'Later';
 }

@@ -226,5 +226,12 @@
   "pendingJoinFullConfirm": "В лист ожидания",
   "pendingJoinFullCancel": "Не сейчас",
   "eventActionCancelRequest": "Отменить запрос",
-  "eventActionLeaveWaitlist": "Выйти из листа ожидания"
+  "eventActionLeaveWaitlist": "Выйти из листа ожидания",
+  "eventActionConfirm": "Я приду",
+  "eventActionReconfirm": "Подтвердить снова: я приду",
+  "eventActionReconfirmHint": "Организатор изменил дату, время или место. Подтвердите ещё раз.",
+  "eventActionGoingConfirmed": "Вы идёте, подтверждено участие",
+  "eventActionConfirmPromptTitle": "Вы придёте?",
+  "eventActionConfirmPromptDescription": "Событие начнётся в ближайшие 24 часа. Сообщите Организатору, что придёте.",
+  "eventActionConfirmLater": "Позже"
 }

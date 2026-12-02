@@ -93,9 +93,20 @@ class EventActionBar extends StatelessWidget {
                       const ParticipationEvent.waitlistLeft(),
                     ),
                   ),
-                  EventActionGoing() => _StatusText(
-                    text: context.l10n.eventActionGoing,
-                  ),
+                  EventActionGoing(
+                    :final canConfirm,
+                    :final isConfirmed,
+                    :final needsReconfirm,
+                  ) =>
+                    _GoingArea(
+                      canConfirm: canConfirm,
+                      isConfirmed: isConfirmed,
+                      needsReconfirm: needsReconfirm,
+                      loading: state.running == ParticipationAction.confirm,
+                      onConfirm: () => context.read<ParticipationBloc>().add(
+                        const ParticipationEvent.confirmed(),
+                      ),
+                    ),
                   EventActionNone() => const SizedBox.shrink(),
                 },
               ],
@@ -232,6 +243,57 @@ class _JoinArea extends StatelessWidget {
 }
 
 /// The waitlist place with its position and "Leave waitlist" (BRQ-05 S3).
+/// "You are going" with "I'm coming" inside the 24 h window (BRQ-05 S4,
+/// R7), "Confirmed" once given, and a request to confirm again after the
+/// Organizer changed date, time or place (A8).
+class _GoingArea extends StatelessWidget {
+  const _GoingArea({
+    required this.canConfirm,
+    required this.isConfirmed,
+    required this.needsReconfirm,
+    required this.loading,
+    required this.onConfirm,
+  });
+
+  final bool canConfirm;
+  final bool isConfirmed;
+  final bool needsReconfirm;
+  final bool loading;
+  final VoidCallback onConfirm;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: KezinSpacing.spacing12,
+      children: [
+        _StatusText(
+          text: isConfirmed
+              ? l10n.eventActionGoingConfirmed
+              : l10n.eventActionGoing,
+        ),
+        if (needsReconfirm)
+          Text(
+            l10n.eventActionReconfirmHint,
+            textAlign: TextAlign.center,
+            style: context.kezinText.bodyMedium?.copyWith(
+              color: context.kezinColors.onSurfaceVariant,
+            ),
+          ),
+        if (canConfirm)
+          KezinButton(
+            label: needsReconfirm
+                ? l10n.eventActionReconfirm
+                : l10n.eventActionConfirm,
+            loading: loading,
+            onPressed: onConfirm,
+          ),
+      ],
+    );
+  }
+}
+
 class _WaitlistedArea extends StatelessWidget {
   const _WaitlistedArea({
     required this.position,

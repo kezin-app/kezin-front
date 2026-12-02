@@ -1465,6 +1465,48 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'Leave waitlist'**
   String get eventActionLeaveWaitlist;
+
+  /// Confirms attendance inside the 24 h window (BRQ-05 S4, R7).
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m coming'**
+  String get eventActionConfirm;
+
+  /// Confirms again after the Organizer changed the details (BRQ-05 A8).
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm again: I\'m coming'**
+  String get eventActionReconfirm;
+
+  /// Hint above the re-confirm button (BRQ-05 A8).
+  ///
+  /// In en, this message translates to:
+  /// **'The Organizer changed the date, time or place. Please confirm again.'**
+  String get eventActionReconfirmHint;
+
+  /// Status of a participant who confirmed attendance (BRQ-05 S4 step 2).
+  ///
+  /// In en, this message translates to:
+  /// **'You are going, confirmed'**
+  String get eventActionGoingConfirmed;
+
+  /// Title of the confirmation asked right after a join less than 24 h before the start (BRQ-05 A9).
+  ///
+  /// In en, this message translates to:
+  /// **'Are you coming?'**
+  String get eventActionConfirmPromptTitle;
+
+  /// Description of the confirmation prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'The event starts within 24 hours. Let the Organizer know you are coming.'**
+  String get eventActionConfirmPromptDescription;
+
+  /// Postpones the confirmation; it stays available on the page.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get eventActionConfirmLater;
 }
 
 class _ClientEventsLocalizationsDelegate
