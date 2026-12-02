@@ -300,5 +300,6 @@
   "requestDetailDeadline": "Ответ до {date}",
   "requestDetailActionUntil": "Доступно до {date}",
   "requestDetailNotFound": "Этого запроса больше нет.",
-  "requestDetailActionFailed": "Не получилось. Повторите попытку."
+  "requestDetailActionFailed": "Не получилось. Повторите попытку.",
+  "publicProfileReport": "Пожаловаться"
 }

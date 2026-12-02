@@ -766,4 +766,10 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get pendingJoinFullCancel => 'Қазір емес';
+
+  @override
+  String get eventPageMenu => 'Тағы';
+
+  @override
+  String get eventPageReport => 'Шағымдану';
 }

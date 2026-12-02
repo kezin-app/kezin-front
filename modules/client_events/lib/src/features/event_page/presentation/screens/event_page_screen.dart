@@ -6,6 +6,7 @@ import 'package:client_events/src/features/event_page/presentation/blocs/event_p
 import 'package:client_events/src/features/event_page/presentation/blocs/participation/participation_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/helpers/event_page_links.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_action_bar.dart';
+import 'package:client_events/src/features/event_page/presentation/widgets/event_page_menu.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_page_view.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/participation_effects.dart';
 import 'package:design_system/ui_mobile.dart';
@@ -47,6 +48,7 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
       appBar: KezinAppBar(
         title: context.l10n.eventPageTitle,
         onBack: () => unawaited(context.router.maybePop()),
+        actions: [EventPageMenu(eventId: eventId)],
       ),
       body: EventPageView(
         onBack: () => unawaited(context.router.maybePop()),

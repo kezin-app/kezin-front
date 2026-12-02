@@ -1018,5 +1018,7 @@
   "pendingJoinFullCancel": "Not now",
   "@pendingJoinFullCancel": {
     "description": "Declines the waitlist join of the resume prompt."
-  }
+  },
+  "eventPageMenu": "More",
+  "eventPageReport": "Report"
 }

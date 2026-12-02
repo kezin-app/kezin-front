@@ -36,5 +36,6 @@
   "settingsWithdrawContinue": "Продолжить",
   "settingsDeleteAccount": "Удалить аккаунт",
   "dismiss": "Отмена",
-  "settingsDownloadData": "Скачать мои данные"
+  "settingsDownloadData": "Скачать мои данные",
+  "settingsReportProblem": "Сообщить о проблеме"
 }

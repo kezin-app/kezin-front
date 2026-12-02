@@ -67,6 +67,14 @@ class SettingsScreen extends StatelessWidget implements AutoRouteWrapper {
                 context.openClientRoute(const DeleteAccountRouteContract()),
             onWithdrawPersonalData: () =>
                 unawaited(_confirmWithdrawal(context)),
+            onReportProblem:
+                RepositoryProvider.of<ClientRouteRegistry>(
+                  context,
+                ).canOpen(const ReportRouteContract.platform())
+                ? () => context.openClientRoute(
+                    const ReportRouteContract.platform(),
+                  )
+                : null,
           ),
         ),
       ),

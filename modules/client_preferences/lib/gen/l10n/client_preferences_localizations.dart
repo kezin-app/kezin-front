@@ -325,6 +325,12 @@ abstract class ClientPreferencesLocalizations {
   /// In en, this message translates to:
   /// **'Download my data'**
   String get settingsDownloadData;
+
+  /// No description provided for @settingsReportProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem'**
+  String get settingsReportProblem;
 }
 
 class _ClientPreferencesLocalizationsDelegate

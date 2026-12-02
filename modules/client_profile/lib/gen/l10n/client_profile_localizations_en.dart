@@ -789,4 +789,7 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
 
   @override
   String get requestDetailActionFailed => 'The action did not work. Try again.';
+
+  @override
+  String get publicProfileReport => 'Report';
 }

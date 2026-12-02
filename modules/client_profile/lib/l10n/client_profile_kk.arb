@@ -300,5 +300,6 @@
   "requestDetailDeadline": "Жауап беру мерзімі: {date}",
   "requestDetailActionUntil": "{date} дейін қолжетімді",
   "requestDetailNotFound": "Бұл сұраныс енді жоқ.",
-  "requestDetailActionFailed": "Болмады. Қайталап көріңіз."
+  "requestDetailActionFailed": "Болмады. Қайталап көріңіз.",
+  "publicProfileReport": "Шағымдану"
 }

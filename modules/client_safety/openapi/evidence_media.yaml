@@ -1,0 +1,459 @@
+openapi: 3.1.0
+info:
+  title: Kezin API
+  version: 0.1.0
+  description: 'Slice of the Kezin contract (backend docs/api/openapi.yaml) for Story 111.1: media_create_upload,
+    media_complete_upload.'
+servers:
+- url: https://api.kezin.kz
+  description: production host (Decision Q-INVITATIONS-2, DECISIONS.md)
+tags:
+- name: media
+  description: Operations of the media module.
+paths:
+  /v1/media/uploads:
+    post:
+      operationId: media_create_upload
+      tags:
+      - media
+      summary: Reserve a media object and get a presigned upload URL.
+      description: 'Checks purpose, format and declared size before any byte is sent: JPEG / PNG / HEIC
+        up
+
+        to 10 MB for avatar, cover and event photos (BRQ-02 R12, BRQ-04 R7); report screenshots
+
+        up to 5 MB (BRQ-11 4.7). The presigned PUT is valid 15 minutes (Decision D-24, DECISIONS.md) and
+        bound to
+
+        the declared content type and length. Purpose `place_photo` is staff-only and refused
+
+        here. Crop (circle / 3:1) happens on the device; there is no upload form (R14).
+
+        Errors: MEDIA_PURPOSE_NOT_ALLOWED (403), MEDIA_TOO_LARGE (422),
+
+        MEDIA_UNSUPPORTED_FORMAT (422), DEPENDENCY_UNAVAILABLE (503).
+
+        Trace: BRQ-02 S9.2–S9.3, R12, R14, A14, A19, AC16; BRQ-04 R7; BRQ-11 S1.2, 4.7.'
+      security:
+      - UserBearer: []
+      parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+      - $ref: '#/components/parameters/ClientPlatform'
+      - $ref: '#/components/parameters/AppVersion'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MediaUploadRequest'
+      responses:
+        '201':
+          description: Upload reserved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MediaUploadResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /v1/media/{media_id}/complete:
+    post:
+      operationId: media_complete_upload
+      tags:
+      - media
+      summary: Finish an upload; the server checks and processes the file.
+      description: 'Called after the PUT succeeds. The server checks the stored object (real size, magic
+
+        bytes, decodable image), strips metadata (including GPS, BRQ-14 R8), converts HEIC to
+
+        JPEG (Decision D-24, DECISIONS.md), records width / height and marks the object `ready`. A file
+        that fails
+
+        the checks is `rejected` and deleted; nothing is attached, so the previous photo stays
+
+        (BRQ-02 A14, A19). Idempotent for an already ready object.
+
+        Errors: MEDIA_NOT_FOUND (404), MEDIA_UPLOAD_MISSING (409), MEDIA_TOO_LARGE (422),
+
+        MEDIA_UNSUPPORTED_FORMAT (422), MEDIA_UNREADABLE (422), DEPENDENCY_UNAVAILABLE (503).
+
+        Trace: BRQ-02 S9.3, A14, A19, R12, AC16; BRQ-04 R7; BRQ-11 4.7.'
+      security:
+      - UserBearer: []
+      parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+      - $ref: '#/components/parameters/ClientPlatform'
+      - $ref: '#/components/parameters/AppVersion'
+      - name: media_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Processed media object.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MediaObjectResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+components:
+  schemas:
+    ErrorResponse:
+      type: object
+      additionalProperties: false
+      required:
+      - message
+      - code
+      - details
+      description: Unified error envelope of kezin-back (app/common/responses/error_response.py).
+      properties:
+        message:
+          type: string
+          description: Localized display message.
+        code:
+          type: integer
+          description: HTTP status code.
+        details:
+          $ref: '#/components/schemas/ErrorDetails'
+    ErrorDetails:
+      type: object
+      additionalProperties: false
+      required:
+      - type
+      - status_code
+      - error_code
+      properties:
+        type:
+          $ref: '#/components/schemas/ErrorPresentation'
+        status_code:
+          type: integer
+        error_code:
+          type: string
+          pattern: ^[A-Z][A-Z0-9_]*$
+          description: Stable domain error code (UPPER_SNAKE_CASE). Clients branch on this, never on message.
+        field_errors:
+          type:
+          - array
+          - 'null'
+          items:
+            $ref: '#/components/schemas/FieldError'
+        retry_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: When the action may be retried (OTP limits, rate limits, cooldowns). Trace BRQ-01
+            A11.
+        blocked_until:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: End of a suspension or block shown in a full-screen state. Trace BRQ-01 §4.6.
+        offer:
+          type:
+          - string
+          - 'null'
+          enum:
+          - join_waitlist
+          - sign_in_with_provider
+          - open_settings
+          - update_app
+          - null
+          description: Alternative the client should offer (event full → waitlist, SMS failure → Apple/Google).
+            Trace BRQ-01 A3, A10.
+        attempts_left:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+          description: Attempts left after a wrong code. Trace BRQ-01 R8, A8.
+        deletion_due_on:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the account will be deleted, when sign-in is refused during pending deletion.
+            Trace BRQ-01 A19, BRQ-02 S5.
+        status_reason:
+          type:
+          - string
+          - 'null'
+          description: Localized reason of a suspension or ban. Trace BRQ-01 §4.6.
+        appeal_case_id:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Case or decision the user can appeal from this error. Trace BRQ-02 R5, BRQ-11 S2.
+        rule_reference:
+          type:
+          - string
+          - 'null'
+          description: Rule cited by a content refusal (e.g. P19). Trace BRQ-04 S5.
+        joined_count:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+          description: Current joined count, e.g. when capacity would drop below it. Trace BRQ-04 R4.
+    FieldError:
+      type: object
+      additionalProperties: false
+      required:
+      - field_name
+      - message
+      properties:
+        field_name:
+          type: string
+        message:
+          type: string
+          description: Localized display message.
+    ErrorPresentation:
+      type: string
+      enum:
+      - snackbar
+      - banner
+      - inline
+      - alert
+      - full_screen
+      - silent
+    MediaObjectResponse:
+      type: object
+      additionalProperties: false
+      required:
+      - media_id
+      - purpose
+      - status
+      - rejection_reason
+      - visibility
+      - image
+      - created_at
+      properties:
+        media_id:
+          type: string
+          format: uuid
+        purpose:
+          $ref: '#/components/schemas/MediaPurpose'
+        status:
+          $ref: '#/components/schemas/MediaStatus'
+        rejection_reason:
+          type:
+          - string
+          - 'null'
+          enum:
+          - too_large
+          - unsupported_format
+          - unreadable
+          - null
+          description: Shown as the reason in the snackbar. Trace BRQ-02 A14, A19.
+        visibility:
+          $ref: '#/components/schemas/MediaVisibility'
+        image:
+          description: Display values once ready; null while uploading or when rejected.
+          oneOf:
+          - $ref: '#/components/schemas/MediaImage'
+          - type: 'null'
+        created_at:
+          type: string
+          format: date-time
+    MediaImage:
+      type: object
+      additionalProperties: false
+      required:
+      - media_id
+      - url
+      - alt_text
+      - width
+      - height
+      description: An uploaded image ready to display. Trace BRQ-02 R12, BRQ-04 R7.
+      properties:
+        media_id:
+          type: string
+          format: uuid
+        url:
+          type: string
+          format: uri
+        alt_text:
+          type:
+          - string
+          - 'null'
+          maxLength: 120
+        width:
+          type: integer
+        height:
+          type: integer
+    MediaVisibility:
+      type: string
+      enum:
+      - visible
+      - hidden
+      - removed
+      description: Moderator hide / remove. media is the single owner of this state; owner modules never
+        delete their reference on moderation (adversary F11). Trace BRQ-11 4.6, BRQ-13 4.6 Profile photo,
+        A18.
+    MediaStatus:
+      type: string
+      enum:
+      - uploading
+      - ready
+      - rejected
+      description: Content-check state of the file (size, format, decodability); no automated image moderation
+        in MVP (Decision D-24, DECISIONS.md).
+    MediaPurpose:
+      type: string
+      enum:
+      - avatar
+      - cover
+      - event_photo
+      - report_evidence
+      - place_photo
+      description: place_photo is uploaded by staff only (BRQ-13 S6). Trace BRQ-02 R12, BRQ-04 R7, BRQ-11
+        4.7.
+    ClientPlatform:
+      type: string
+      enum:
+      - ios
+      - android
+      - web
+    MediaUploadResponse:
+      type: object
+      additionalProperties: false
+      required:
+      - media_id
+      - upload_url
+      - upload_method
+      - upload_headers
+      - upload_expires_at
+      properties:
+        media_id:
+          type: string
+          format: uuid
+        upload_url:
+          type: string
+          format: uri
+        upload_method:
+          type: string
+          const: PUT
+        upload_headers:
+          type: object
+          additionalProperties:
+            type: string
+          description: Headers the client must send with the PUT (Content-Type, Content-Length).
+        upload_expires_at:
+          type: string
+          format: date-time
+    MediaUploadRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - purpose
+      - content_type
+      - size_bytes
+      properties:
+        purpose:
+          $ref: '#/components/schemas/MediaPurpose'
+        content_type:
+          $ref: '#/components/schemas/MediaContentType'
+        size_bytes:
+          type: integer
+          minimum: 1
+          maximum: 10485760
+          description: ≤ 10 MB; ≤ 5 MB (5242880) for report_evidence. Trace BRQ-02 R12, BRQ-11 4.7.
+    MediaContentType:
+      type: string
+      enum:
+      - image/jpeg
+      - image/png
+      - image/heic
+      description: Trace BRQ-02 R12, BRQ-04 R7.
+  parameters:
+    AppVersion:
+      name: X-App-Version
+      in: header
+      required: false
+      description: Installed app version (semver). Trace BRQ-01 S9, R15.
+      schema:
+        type: string
+        pattern: ^\d+\.\d+\.\d+$
+    ClientPlatform:
+      name: X-Client-Platform
+      in: header
+      required: false
+      description: Client platform, used for the version gate and per-platform config. Trace BRQ-01 S9.
+      schema:
+        $ref: '#/components/schemas/ClientPlatform'
+    AcceptLanguage:
+      name: Accept-Language
+      in: header
+      required: false
+      description: Response language for system strings (en, kk, ru). Unsupported or missing → ru. Trace
+        BRQ-14 S1.1, R1.
+      schema:
+        type: string
+        example: kk
+  responses:
+    ServiceUnavailable:
+      description: A dependency is unavailable (DEPENDENCY_UNAVAILABLE, OTP_DELIVERY_FAILED).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Unprocessable:
+      description: Validation failed (field_errors filled).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Conflict:
+      description: State conflict.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    NotFound:
+      description: Not found, or hidden from this audience (never reveals existence).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Unauthorized:
+      description: Missing, invalid or expired token (TOKEN_EXPIRED, INVALID_TOKEN, SESSION_REVOKED).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Forbidden:
+      description: Authenticated but not allowed (FORBIDDEN, ACCOUNT_SUSPENDED, ACCOUNT_BANNED, ...).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+  securitySchemes:
+    StaffBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Access token of a staff account (role super_admin, admin, moderator or support), issued
+        after e-mail + password sign-in (no MFA, Decision D-32). Trace BRQ-13 R11, A16.
+    UserBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Access token of an app user (role user). Trace BRQ-01 S3, S4, S8.

@@ -763,4 +763,10 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get pendingJoinFullCancel => 'Not now';
+
+  @override
+  String get eventPageMenu => 'More';
+
+  @override
+  String get eventPageReport => 'Report';
 }

@@ -14,6 +14,7 @@ import 'package:client_events/client_events.dart';
 import 'package:client_feed/client_feed.dart';
 import 'package:client_preferences/client_preferences.dart';
 import 'package:client_profile/client_profile.dart';
+import 'package:client_safety/client_safety.dart';
 import 'package:flutter/widgets.dart';
 
 part 'client_app_router.gr.dart';
@@ -35,6 +36,9 @@ class ClientAppRouter extends RootStackRouter {
     // 103.2, D5): guests and users open the same event page.
     ...clientEventsPublicRoutes,
     ...clientEventsOrganizerRoutes,
+    // Over the whole app, pushed by the openers of the report, block and
+    // appeal contracts (Epic 111).
+    ...clientSafetyRoutes,
     AutoRoute(page: ProfileWallRoute.page, path: '/profile-wall'),
     AutoRoute(page: RequestWallRoute.page, path: '/request-wall'),
     AutoRoute(

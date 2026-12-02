@@ -17,6 +17,7 @@ import 'package:client_events/client_events.dart' as _i160;
 import 'package:client_feed/client_feed.dart' as _i1010;
 import 'package:client_preferences/client_preferences.dart' as _i344;
 import 'package:client_profile/client_profile.dart' as _i559;
+import 'package:client_safety/client_safety.dart' as _i646;
 import 'package:core/core.dart' as _i494;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
@@ -35,6 +36,7 @@ extension GetItInjectableX on _i174.GetIt {
     await _i559.ClientProfilePackageModule().init(gh);
     await _i344.ClientPreferencesPackageModule().init(gh);
     await _i1010.ClientFeedPackageModule().init(gh);
+    await _i646.ClientSafetyPackageModule().init(gh);
     final catalogModule = _$CatalogModule();
     final guestChoicesModule = _$GuestChoicesModule();
     gh.lazySingleton<_i811.CatalogRepository>(

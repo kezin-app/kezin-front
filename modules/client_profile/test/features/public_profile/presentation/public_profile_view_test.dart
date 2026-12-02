@@ -206,7 +206,7 @@ void main() {
       expect(text('Commercial'), findsOneWidget);
     });
 
-    testWidgets('has Back but no More, Edit or Settings', (tester) async {
+    testWidgets('has Back and More (report) but no Edit or Settings', (tester) async {
       answer(Right(publicProfile()));
       await pump(tester);
 
@@ -214,7 +214,7 @@ void main() {
         find.byType(KezinProfileHeader),
       );
       expect(header.view, KezinProfileView.other);
-      expect(header.onMore, isNull);
+      expect(header.onMore, isNotNull);
       expect(header.onEdit, isNull);
       expect(header.onSettings, isNull);
       expect(header.onBack, isNotNull);
