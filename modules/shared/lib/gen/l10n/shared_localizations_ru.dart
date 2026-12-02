@@ -29,7 +29,7 @@ class SharedLocalizationsRu extends SharedLocalizations {
 
   @override
   String get errorSecureConnection =>
-      'Не удалось установить безопасное соединение.';
+      'Не удалось установить соединение с сервером.';
 
   @override
   String get errorInvalidResponse => 'Не удалось обработать ответ сервера.';
