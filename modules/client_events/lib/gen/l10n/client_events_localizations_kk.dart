@@ -1282,4 +1282,9 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get inviteErrorLimit => 'Күндік шақыру лимиті таусылды.';
+
+  @override
+  String eventPageChatEntryUnread(String count) {
+    return 'Чат · $count';
+  }
 }

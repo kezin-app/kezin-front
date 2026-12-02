@@ -2227,6 +2227,12 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'The daily limit of invitations is reached.'**
   String get inviteErrorLimit;
+
+  /// The Chat entry with the unread count, capped at 99+ (BRQ-09 AC11).
+  ///
+  /// In en, this message translates to:
+  /// **'Chat · {count}'**
+  String eventPageChatEntryUnread(String count);
 }
 
 class _ClientEventsLocalizationsDelegate

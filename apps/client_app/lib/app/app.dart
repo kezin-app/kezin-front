@@ -68,9 +68,9 @@ class _AppState extends State<App> {
   /// (Story 102.10).
   late final RequestActionRegistry _requestActions = buildRequestActionRegistry(
     downloadExport: sl<OpenDataExportUseCase>().call,
-    cancelJoinRequest: (eventId) async => (await sl<CancelJoinRequestUseCase>()(
-      EventIdParams(eventId),
-    )).map((_) => unit),
+    cancelJoinRequest: (eventId) async =>
+        (await sl<CancelJoinRequestUseCase>()(EventIdParams(eventId)))
+            .map((_) => unit),
   );
 
   late final ClientRouteRegistry _routeRegistry = buildClientRouteRegistry(
@@ -141,9 +141,7 @@ class _AppState extends State<App> {
   late final ReportOutbox _reportOutbox = ReportOutbox(
     isSignedIn: () => _userBloc.state.user != null,
     flush: () async =>
-        (await sl<FlushPendingReportsUseCase>()(
-          const NoParams(),
-        )).fold(
+        (await sl<FlushPendingReportsUseCase>()(const NoParams())).fold(
           (_) => const [],
           (receipts) => [for (final r in receipts) r.caseNumber],
         ),
@@ -153,9 +151,8 @@ class _AppState extends State<App> {
       for (final number in numbers) {
         KezinSnackbar.show(
           context,
-          message: ClientSafetyLocalizations.of(
-            context,
-          ).reportQueuedSentSnackbar(number),
+          message: ClientSafetyLocalizations.of(context)
+              .reportQueuedSentSnackbar(number),
         );
       }
     },
@@ -252,9 +249,7 @@ class _AppState extends State<App> {
   void _openEventScanner(String eventId) {
     final user = _userBloc.state.user;
     if (user == null) return;
-    unawaited(
-      _appRouter.push(ScannerRoute(eventId: eventId, userId: user.id)),
-    );
+    unawaited(_appRouter.push(ScannerRoute(eventId: eventId, userId: user.id)));
   }
 
   /// The event form of the signed-in user (Story 105.1, D2); the Draft on
@@ -281,10 +276,7 @@ class _AppState extends State<App> {
   /// A private link (Story 106.3); a guest joins through sign-in.
   void _openPrivateInvite(String token) => unawaited(
     _appRouter.push(
-      PrivateInviteRoute(
-        token: token,
-        isGuest: _userBloc.state.user == null,
-      ),
+      PrivateInviteRoute(token: token, isGuest: _userBloc.state.user == null),
     ),
   );
 
@@ -367,9 +359,9 @@ class _AppState extends State<App> {
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => unawaited(
         OnboardingLauncher(
-          isDue: () async => (await sl<ShouldShowOnboardingUseCase>()(
-            const NoParams(),
-          )).getOrElse(() => false),
+          isDue: () async =>
+              (await sl<ShouldShowOnboardingUseCase>()(const NoParams()))
+                  .getOrElse(() => false),
           isGuest: () async => await settledUser(_userBloc) == null,
           open: () => unawaited(_appRouter.push(const OnboardingRoute())),
         ).run(),

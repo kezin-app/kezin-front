@@ -353,5 +353,6 @@
   "inviteRestricted": "Шақыру уақытша тоқтатылды",
   "inviteRestrictedUntil": "{date} дейін",
   "inviteErrorCooldown": "Шақыру әзірге тоқтатылған.",
-  "inviteErrorLimit": "Күндік шақыру лимиті таусылды."
+  "inviteErrorLimit": "Күндік шақыру лимиті таусылды.",
+  "eventPageChatEntryUnread": "Чат · {count}"
 }

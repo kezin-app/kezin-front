@@ -1292,4 +1292,9 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
 
   @override
   String get inviteErrorLimit => 'Дневной лимит приглашений исчерпан.';
+
+  @override
+  String eventPageChatEntryUnread(String count) {
+    return 'Чат · $count';
+  }
 }

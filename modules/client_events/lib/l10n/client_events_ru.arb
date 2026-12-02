@@ -353,5 +353,6 @@
   "inviteRestricted": "Приглашения приостановлены",
   "inviteRestrictedUntil": "До {date}",
   "inviteErrorCooldown": "Приглашения пока приостановлены.",
-  "inviteErrorLimit": "Дневной лимит приглашений исчерпан."
+  "inviteErrorLimit": "Дневной лимит приглашений исчерпан.",
+  "eventPageChatEntryUnread": "Чат · {count}"
 }

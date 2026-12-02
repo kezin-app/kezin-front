@@ -6,6 +6,8 @@
 
 import 'dart:async' as _i687;
 
+import 'package:client_chats/src/common/config/di/chat_unread_module.dart'
+    as _i460;
 import 'package:client_chats/src/features/event_chat/data/datasources/chat_remote_data_source.dart'
     as _i700;
 import 'package:client_chats/src/features/event_chat/data/repositories/chat_repository_impl.dart'
@@ -28,6 +30,8 @@ import 'package:client_chats/src/features/event_chat/domain/usecases/mark_chat_r
     as _i317;
 import 'package:client_chats/src/features/event_chat/domain/usecases/open_chat_use_case.dart'
     as _i18;
+import 'package:client_chats/src/features/event_chat/domain/usecases/refresh_chat_badge_use_case.dart'
+    as _i787;
 import 'package:client_chats/src/features/event_chat/domain/usecases/send_chat_message_use_case.dart'
     as _i662;
 import 'package:client_chats/src/features/event_chat/domain/usecases/watch_chat_use_case.dart'
@@ -36,11 +40,16 @@ import 'package:client_chats/src/features/event_chat/presentation/blocs/chat/cha
     as _i884;
 import 'package:core/core.dart' as _i494;
 import 'package:injectable/injectable.dart' as _i526;
+import 'package:shared/shared.dart' as _i811;
 
 class ClientChatsPackageModule extends _i526.MicroPackageModule {
   // initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
+    final chatUnreadModule = _$ChatUnreadModule();
+    gh.lazySingleton<_i811.ChatUnreadTracker>(
+      () => chatUnreadModule.chatUnreadTracker(),
+    );
     gh.singleton<_i700.ChatRemoteDataSource>(
       () => _i700.ChatRemoteDataSourceImpl(
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
@@ -55,20 +64,8 @@ class ClientChatsPackageModule extends _i526.MicroPackageModule {
     gh.singleton<_i608.ChatRepository>(
       () => _i760.ChatRepositoryImpl(gh<_i700.ChatRemoteDataSource>()),
     );
-    gh.lazySingleton<_i400.WatchChatUseCase>(
-      () => _i400.WatchChatUseCase(
-        gh<_i608.ChatRepository>(),
-        gh<_i306.ChatSocketGateway>(),
-      ),
-    );
     gh.lazySingleton<_i852.DiscardPendingMessageUseCase>(
       () => _i852.DiscardPendingMessageUseCase(
-        gh<_i259.PendingMessageRepository>(),
-      ),
-    );
-    gh.lazySingleton<_i18.OpenChatUseCase>(
-      () => _i18.OpenChatUseCase(
-        gh<_i608.ChatRepository>(),
         gh<_i259.PendingMessageRepository>(),
       ),
     );
@@ -83,6 +80,26 @@ class ClientChatsPackageModule extends _i526.MicroPackageModule {
     );
     gh.lazySingleton<_i317.MarkChatReadUseCase>(
       () => _i317.MarkChatReadUseCase(gh<_i608.ChatRepository>()),
+    );
+    gh.lazySingleton<_i787.RefreshChatBadgeUseCase>(
+      () => _i787.RefreshChatBadgeUseCase(
+        gh<_i608.ChatRepository>(),
+        gh<_i811.ChatUnreadTracker>(),
+      ),
+    );
+    gh.lazySingleton<_i400.WatchChatUseCase>(
+      () => _i400.WatchChatUseCase(
+        gh<_i608.ChatRepository>(),
+        gh<_i306.ChatSocketGateway>(),
+        gh<_i811.ChatUnreadTracker>(),
+      ),
+    );
+    gh.lazySingleton<_i18.OpenChatUseCase>(
+      () => _i18.OpenChatUseCase(
+        gh<_i608.ChatRepository>(),
+        gh<_i259.PendingMessageRepository>(),
+        gh<_i811.ChatUnreadTracker>(),
+      ),
     );
     gh.factoryParam<_i884.ChatBloc, String, dynamic>(
       (
@@ -99,3 +116,5 @@ class ClientChatsPackageModule extends _i526.MicroPackageModule {
     );
   }
 }
+
+class _$ChatUnreadModule extends _i460.ChatUnreadModule {}
