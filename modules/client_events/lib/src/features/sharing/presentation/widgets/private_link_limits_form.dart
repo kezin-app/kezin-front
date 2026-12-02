@@ -1,6 +1,6 @@
+import 'package:client_events/src/common/invitations/domain/entities/private_link.dart';
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
 import 'package:client_events/src/common/time/almaty_wall_time.dart';
-import 'package:client_events/src/features/sharing/domain/entities/private_link.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
 

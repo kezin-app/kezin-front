@@ -1,5 +1,5 @@
-import 'package:client_events/src/features/sharing/domain/entities/private_link.dart';
-import 'package:client_events/src/features/sharing/domain/repositories/invitation_repository.dart';
+import 'package:client_events/src/common/invitations/domain/entities/private_link.dart';
+import 'package:client_events/src/common/invitations/domain/repositories/invitation_repository.dart';
 import 'package:client_events/src/features/sharing/domain/usecases/private_link_params.dart';
 import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';

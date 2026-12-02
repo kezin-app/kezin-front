@@ -1302,5 +1302,25 @@
   "privateLinkErrorGeneric": "Something went wrong. Try again.",
   "@privateLinkErrorGeneric": {
     "description": "Any other failure."
+  },
+  "eventShare": "Share",
+  "@eventShare": {
+    "description": "Share action in the app bar of the event page (BRQ-07 S1)."
+  },
+  "eventShareAskOrganizer": "Ask the organizer for an invite",
+  "@eventShareAskOrganizer": {
+    "description": "A member of a Private Event without a link (BRQ-07 A1)."
+  },
+  "eventShareNoLinkTitle": "No invite link yet",
+  "@eventShareNoLinkTitle": {
+    "description": "Dialog title for the organizer of a Private Event without a link."
+  },
+  "eventShareNoLinkDescription": "Create a link to share this private event.",
+  "@eventShareNoLinkDescription": {
+    "description": "Dialog description."
+  },
+  "eventShareCreateLink": "Create link",
+  "@eventShareCreateLink": {
+    "description": "Opens the private link screen."
   }
 }

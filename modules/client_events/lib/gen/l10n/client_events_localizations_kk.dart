@@ -997,4 +997,20 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   @override
   String get privateLinkErrorGeneric =>
       'Бірдеңе дұрыс болмады. Қайталап көріңіз.';
+
+  @override
+  String get eventShare => 'Бөлісу';
+
+  @override
+  String get eventShareAskOrganizer => 'Ұйымдастырушыдан шақыру сұраңыз';
+
+  @override
+  String get eventShareNoLinkTitle => 'Шақыру сілтемесі әлі жоқ';
+
+  @override
+  String get eventShareNoLinkDescription =>
+      'Осы жабық кездесумен бөлісу үшін сілтеме жасаңыз.';
+
+  @override
+  String get eventShareCreateLink => 'Сілтеме жасау';
 }

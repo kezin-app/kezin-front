@@ -1,4 +1,5 @@
-import 'package:client_events/src/features/sharing/domain/entities/private_link.dart';
+import 'package:client_events/src/common/invitations/domain/entities/private_link.dart';
+import 'package:client_events/src/common/invitations/domain/entities/share_payload.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 
@@ -21,4 +22,7 @@ abstract interface class InvitationRepository {
   FutureEither<PrivateLink> regeneratePrivateLink(String eventId);
 
   FutureEither<Unit> revokePrivateLink(String eventId);
+
+  /// The share text and link in the interface language.
+  FutureEither<SharePayload> getSharePayload(String eventId);
 }

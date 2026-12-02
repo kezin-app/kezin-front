@@ -1,4 +1,4 @@
-import 'package:client_events/src/features/sharing/domain/failures/invitation_failure.dart';
+import 'package:client_events/src/common/invitations/domain/failures/invitation_failure.dart';
 import 'package:core/core.dart';
 
 /// Maps the backend refusals of the invitations actions to

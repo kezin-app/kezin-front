@@ -1005,4 +1005,21 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   @override
   String get privateLinkErrorGeneric =>
       'Что-то пошло не так. Попробуйте снова.';
+
+  @override
+  String get eventShare => 'Поделиться';
+
+  @override
+  String get eventShareAskOrganizer =>
+      'Попросите организатора прислать приглашение';
+
+  @override
+  String get eventShareNoLinkTitle => 'Ссылки-приглашения пока нет';
+
+  @override
+  String get eventShareNoLinkDescription =>
+      'Создайте ссылку, чтобы поделиться этой закрытой встречей.';
+
+  @override
+  String get eventShareCreateLink => 'Создать ссылку';
 }

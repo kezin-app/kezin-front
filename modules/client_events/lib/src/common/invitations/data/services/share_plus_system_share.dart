@@ -1,4 +1,4 @@
-import 'package:client_events/src/features/sharing/domain/repositories/system_share.dart';
+import 'package:client_events/src/common/invitations/domain/repositories/system_share.dart';
 import 'package:injectable/injectable.dart';
 import 'package:share_plus/share_plus.dart';
 
