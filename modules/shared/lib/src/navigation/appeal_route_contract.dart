@@ -1,16 +1,35 @@
 import 'package:shared/src/navigation/client_route_contract.dart';
 
-/// Opens the appeal of a moderation decision (BRQ-01 A19, BRQ-11).
-///
-/// The restricted-account state asks for it; the appeal flow (Epic 111,
-/// Story 111.6) registers the opener. Until then the client app shows a
-/// "coming soon" message.
-class AppealRouteContract extends ClientRouteContract {
-  const AppealRouteContract({required this.appealCaseId});
+/// What an appeal is filed against (`ReportAppealSubjectType`, BRQ-11 S2
+/// step 3, S4).
+enum AppealSubject {
+  /// The reasoned reply to the user's own report (within 14 days).
+  caseReply,
 
-  /// The moderation decision to appeal.
+  /// A moderation action against the user (warning, restriction, ban ...).
+  moderationDecision,
+
+  /// An automated measure (Approval-only joining, invitation cooldown,
+  /// event auto-hide).
+  automatedDecision,
+}
+
+/// Opens the appeal of a decision (BRQ-01 A19, BRQ-11 S2, S4).
+///
+/// The restricted-account state, the event page, the event editor and My
+/// requests ask for it; Story 111.3 registers the opener (the appeal form).
+class AppealRouteContract extends ClientRouteContract {
+  const AppealRouteContract({
+    required this.appealCaseId,
+    this.subject = AppealSubject.moderationDecision,
+  });
+
+  /// The id of what is appealed: the case (reply), the moderation action or
+  /// the automated decision, as [subject] says.
   final String appealCaseId;
 
+  final AppealSubject subject;
+
   @override
-  List<Object?> get props => [appealCaseId];
+  List<Object?> get props => [appealCaseId, subject];
 }

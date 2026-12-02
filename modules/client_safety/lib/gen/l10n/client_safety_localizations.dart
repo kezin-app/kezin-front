@@ -379,6 +379,228 @@ abstract class ClientSafetyLocalizations {
   /// In en, this message translates to:
   /// **'The reply with the case number will come to {email}.'**
   String guestComplaintSentBody(String email);
+
+  /// No description provided for @safetyLoadingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get safetyLoadingTitle;
+
+  /// No description provided for @safetyErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This did not load'**
+  String get safetyErrorTitle;
+
+  /// No description provided for @caseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your report'**
+  String get caseTitle;
+
+  /// No description provided for @caseNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Case {number}'**
+  String caseNumber(String number);
+
+  /// No description provided for @caseDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply by {date}'**
+  String caseDeadline(String date);
+
+  /// No description provided for @caseTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get caseTimeline;
+
+  /// No description provided for @caseReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get caseReply;
+
+  /// No description provided for @caseAppeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Appeal'**
+  String get caseAppeal;
+
+  /// No description provided for @caseStatusReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get caseStatusReceived;
+
+  /// No description provided for @caseStatusInReview.
+  ///
+  /// In en, this message translates to:
+  /// **'In review'**
+  String get caseStatusInReview;
+
+  /// No description provided for @caseStatusAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'Answered'**
+  String get caseStatusAnswered;
+
+  /// No description provided for @caseStatusAppealed.
+  ///
+  /// In en, this message translates to:
+  /// **'Appealed'**
+  String get caseStatusAppealed;
+
+  /// No description provided for @caseStatusClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get caseStatusClosed;
+
+  /// No description provided for @caseStatusOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated'**
+  String get caseStatusOther;
+
+  /// No description provided for @caseOutcomeActionTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Action taken'**
+  String get caseOutcomeActionTaken;
+
+  /// No description provided for @caseOutcomeNoViolation.
+  ///
+  /// In en, this message translates to:
+  /// **'No violation found'**
+  String get caseOutcomeNoViolation;
+
+  /// No description provided for @appealOutcomeUpheld.
+  ///
+  /// In en, this message translates to:
+  /// **'Appeal upheld'**
+  String get appealOutcomeUpheld;
+
+  /// No description provided for @appealOutcomeRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Appeal rejected'**
+  String get appealOutcomeRejected;
+
+  /// No description provided for @appealOutcomeResolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Appeal resolved'**
+  String get appealOutcomeResolved;
+
+  /// No description provided for @decisionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Decision about you'**
+  String get decisionTitle;
+
+  /// No description provided for @decisionRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule'**
+  String get decisionRule;
+
+  /// No description provided for @decisionFacts.
+  ///
+  /// In en, this message translates to:
+  /// **'What it relies on'**
+  String get decisionFacts;
+
+  /// No description provided for @decisionDecidedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Decided on {date}'**
+  String decisionDecidedOn(String date);
+
+  /// No description provided for @decisionEndsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Lasts until {date}'**
+  String decisionEndsOn(String date);
+
+  /// No description provided for @decisionAppealUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'You can appeal until {date}.'**
+  String decisionAppealUntil(String date);
+
+  /// No description provided for @appealTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Appeal'**
+  String get appealTitle;
+
+  /// No description provided for @appealIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'A person will review this decision again. You may add context.'**
+  String get appealIntro;
+
+  /// No description provided for @appealTextLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Context (optional)'**
+  String get appealTextLabel;
+
+  /// No description provided for @appealTextHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'If you add text, write 20 to 1000 characters.'**
+  String get appealTextHelper;
+
+  /// No description provided for @appealSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Send appeal'**
+  String get appealSubmit;
+
+  /// No description provided for @appealSentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Appeal sent'**
+  String get appealSentTitle;
+
+  /// No description provided for @appealSentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A person will review it and you will see the outcome with reasons in My requests.'**
+  String get appealSentBody;
+
+  /// No description provided for @appealErrorWindowClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'The time to appeal has passed.'**
+  String get appealErrorWindowClosed;
+
+  /// No description provided for @appealErrorAlreadyFiled.
+  ///
+  /// In en, this message translates to:
+  /// **'You already appealed this.'**
+  String get appealErrorAlreadyFiled;
+
+  /// No description provided for @appealErrorNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be appealed.'**
+  String get appealErrorNotAllowed;
+
+  /// No description provided for @appealErrorOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. The appeal was not sent.'**
+  String get appealErrorOffline;
+
+  /// No description provided for @caseOpenReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Open reply'**
+  String get caseOpenReply;
 }
 
 class _ClientSafetyLocalizationsDelegate

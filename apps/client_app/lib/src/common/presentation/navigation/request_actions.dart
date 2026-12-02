@@ -1,4 +1,5 @@
 import 'package:client_app/src/common/client_app_localization_x.dart';
+import 'package:client_safety/client_safety.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:shared/shared.dart';
@@ -13,6 +14,10 @@ import 'package:shared/shared.dart';
 /// server's code: the request is then read again (true), any other failure is
 /// reported.
 ///
+/// [openCase] opens the case with its reasoned reply (`openReply`);
+/// [openAppeal] opens the appeal form and completes with true once an appeal
+/// was filed, so the request reloads. Each is registered only when given.
+///
 /// [downloadExport] asks for a fresh signed link of the export and opens it.
 /// An export that is not ready or expired comes back as the server's code:
 /// the request is then read again (true), any other failure is reported.
@@ -21,6 +26,8 @@ RequestActionRegistry buildRequestActionRegistry({
   downloadExport,
   required Future<Either<Failure, Unit>> Function(String eventId)
   cancelJoinRequest,
+  void Function(String caseId)? openCase,
+  Future<bool> Function(AppealRouteContract contract)? openAppeal,
 }) => RequestActionRegistry()
   ..register(
     RequestActionKind.cancelJoinRequest,
@@ -64,4 +71,47 @@ RequestActionRegistry buildRequestActionRegistry({
         throw Exception('Request action failed: ${failure.runtimeType}');
       },
     ),
-  );
+  )
+  ..registerReportActions(openCase: openCase, openAppeal: openAppeal);
+
+extension on RequestActionRegistry {
+  /// "Open reply" and "Appeal" of a report (Story 111.3).
+  void registerReportActions({
+    required void Function(String caseId)? openCase,
+    required Future<bool> Function(AppealRouteContract contract)? openAppeal,
+  }) {
+    if (openCase != null) {
+      register(
+        RequestActionKind.openReply,
+        RequestActionHandler(
+          label: (context) =>
+              ClientSafetyLocalizations.of(context).caseOpenReply,
+          run: (context, refs) async {
+            final caseId = refs.caseId;
+            if (caseId == null) return false;
+            openCase(caseId);
+            return false;
+          },
+        ),
+      );
+    }
+    if (openAppeal != null) {
+      register(
+        RequestActionKind.appeal,
+        RequestActionHandler(
+          label: (context) => ClientSafetyLocalizations.of(context).caseAppeal,
+          run: (context, refs) async {
+            final caseId = refs.caseId;
+            if (caseId == null) return false;
+            return openAppeal(
+              AppealRouteContract(
+                appealCaseId: caseId,
+                subject: AppealSubject.caseReply,
+              ),
+            );
+          },
+        ),
+      );
+    }
+  }
+}

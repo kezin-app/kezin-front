@@ -42,8 +42,14 @@ import 'package:client_safety/src/features/reports/domain/repositories/pending_r
     as _i892;
 import 'package:client_safety/src/features/reports/domain/repositories/reports_repository.dart'
     as _i26;
+import 'package:client_safety/src/features/reports/domain/usecases/create_appeal_use_case.dart'
+    as _i226;
 import 'package:client_safety/src/features/reports/domain/usecases/flush_pending_reports_use_case.dart'
     as _i595;
+import 'package:client_safety/src/features/reports/domain/usecases/get_moderation_decision_use_case.dart'
+    as _i891;
+import 'package:client_safety/src/features/reports/domain/usecases/get_report_case_use_case.dart'
+    as _i347;
 import 'package:client_safety/src/features/reports/domain/usecases/list_guest_complaint_categories_use_case.dart'
     as _i438;
 import 'package:client_safety/src/features/reports/domain/usecases/list_report_categories_use_case.dart'
@@ -54,8 +60,14 @@ import 'package:client_safety/src/features/reports/domain/usecases/submit_guest_
     as _i312;
 import 'package:client_safety/src/features/reports/domain/usecases/submit_report_use_case.dart'
     as _i58;
+import 'package:client_safety/src/features/reports/presentation/blocs/appeal_form/appeal_form_bloc.dart'
+    as _i126;
 import 'package:client_safety/src/features/reports/presentation/blocs/guest_complaint/guest_complaint_bloc.dart'
     as _i499;
+import 'package:client_safety/src/features/reports/presentation/blocs/moderation_decision/moderation_decision_bloc.dart'
+    as _i304;
+import 'package:client_safety/src/features/reports/presentation/blocs/report_case/report_case_bloc.dart'
+    as _i745;
 import 'package:client_safety/src/features/reports/presentation/blocs/report_form/report_form_bloc.dart'
     as _i828;
 import 'package:core/core.dart' as _i494;
@@ -118,8 +130,44 @@ class ClientSafetyPackageModule extends _i526.MicroPackageModule {
         gh<_i923.GuestComplaintsRemoteDataSource>(),
       ),
     );
+    gh.lazySingleton<_i226.CreateAppealUseCase>(
+      () => _i226.CreateAppealUseCase(gh<_i26.ReportsRepository>()),
+    );
+    gh.lazySingleton<_i891.GetModerationDecisionUseCase>(
+      () => _i891.GetModerationDecisionUseCase(gh<_i26.ReportsRepository>()),
+    );
+    gh.lazySingleton<_i347.GetReportCaseUseCase>(
+      () => _i347.GetReportCaseUseCase(gh<_i26.ReportsRepository>()),
+    );
     gh.lazySingleton<_i716.ListReportCategoriesUseCase>(
       () => _i716.ListReportCategoriesUseCase(gh<_i26.ReportsRepository>()),
+    );
+    gh.factoryParam<_i304.ModerationDecisionBloc, String, dynamic>(
+      (
+        decisionId,
+        _,
+      ) => _i304.ModerationDecisionBloc(
+        decisionId,
+        gh<_i891.GetModerationDecisionUseCase>(),
+      ),
+    );
+    gh.factoryParam<_i745.ReportCaseBloc, String, dynamic>(
+      (
+        caseId,
+        _,
+      ) => _i745.ReportCaseBloc(
+        caseId,
+        gh<_i347.GetReportCaseUseCase>(),
+      ),
+    );
+    gh.factoryParam<_i126.AppealFormBloc, _i811.AppealRouteContract, dynamic>(
+      (
+        contract,
+        _,
+      ) => _i126.AppealFormBloc(
+        contract,
+        gh<_i226.CreateAppealUseCase>(),
+      ),
     );
     gh.singleton<_i268.EvidenceRepository>(
       () => _i808.EvidenceRepositoryImpl(gh<_i796.EvidenceRemoteDataSource>()),
