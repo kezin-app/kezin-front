@@ -74,5 +74,14 @@
         "type": "String"
       }
     }
-  }
+  },
+  "guestComplaintTitle": "Пожаловаться",
+  "guestComplaintIntro": "Пожаловаться можно без входа. Напишите подробности здесь или отправьте письмо.",
+  "guestComplaintWrite": "Написать на {email}",
+  "guestComplaintEmailLabel": "Ваш e-mail для ответа",
+  "guestComplaintEmailInvalid": "Введите корректный e-mail.",
+  "guestComplaintSubmit": "Отправить обращение",
+  "guestComplaintOffline": "Нет соединения. Обращение не отправлено. Попробуйте, когда появится сеть.",
+  "guestComplaintSentTitle": "Обращение зарегистрировано",
+  "guestComplaintSentBody": "Ответ с номером обращения придёт на {email}."
 }

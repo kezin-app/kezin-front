@@ -1224,6 +1224,10 @@
   "@eventLeaveCancel": {
     "description": "Keeps the seat."
   },
+  "eventPageChatEntry": "Chat",
+  "@eventPageChatEntry": {
+    "description": "The Chat entry of the event page for the Organizer and joined participants (BRQ-09 S1)."
+  },
   "privateLinkTitle": "Invite link",
   "@privateLinkTitle": {
     "description": "Title of the private link screen (BRQ-07 S3)."
@@ -1487,6 +1491,10 @@
   "pendingSaveLabel": "saving this event",
   "@pendingSaveLabel": {
     "description": "The pending save action in the sentence \"Continue with <label>?\" after sign-in (BRQ-03 A5, BRQ-01 AC4)."
+  },
+  "eventActionDuplicate": "Duplicate",
+  "@eventActionDuplicate": {
+    "description": "Row of the author's menu: copy the event into a new Draft (BRQ-04 S6)."
   },
   "eventPageMenu": "More",
   "eventPageReport": "Report",

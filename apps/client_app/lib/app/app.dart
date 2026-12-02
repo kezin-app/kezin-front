@@ -27,6 +27,7 @@ import 'package:client_app/src/common/presentation/widgets/maintenance_scope.dar
 import 'package:client_app/src/common/presentation/widgets/mandatory_update_overlay.dart';
 import 'package:client_attendance/client_attendance.dart';
 import 'package:client_auth/client_auth.dart';
+import 'package:client_chats/client_chats.dart';
 import 'package:client_events/client_events.dart';
 import 'package:client_feed/client_feed.dart';
 import 'package:client_preferences/client_preferences.dart';
@@ -88,8 +89,11 @@ class _AppState extends State<App> {
     openRequestWall: _openRequestWall,
     openMyRequests: _openMyRequests,
     openEvent: _openEvent,
+    openChat: _openChat,
     openCreateEvent: _openCreateEvent,
+    openDuplicateEvent: _openDuplicateEvent,
     openReport: _openReport,
+    openGuestComplaint: _openGuestComplaint,
     openEventQr: _openEventQr,
     openPrivateLink: _openPrivateLink,
     openPrivateInvite: _openPrivateInvite,
@@ -234,6 +238,10 @@ class _AppState extends State<App> {
   void _openEvent(String eventId) =>
       unawaited(_appRouter.push(EventPageRoute(eventId: eventId)));
 
+  /// The chat of an event, for a signed-in user (Story 109.1).
+  void _openChat(String eventId) =>
+      unawaited(_appRouter.push(ChatRoute(eventId: eventId)));
+
   /// The Organizer's QR code of an event (Story 108.1).
   void _openEventQr(String eventId) =>
       unawaited(_appRouter.push(EventQrRoute(eventId: eventId)));
@@ -254,6 +262,11 @@ class _AppState extends State<App> {
   void _openInviteUsers(String eventId) =>
       unawaited(_appRouter.push(InviteUsersRoute(eventId: eventId)));
 
+  /// The complaint channel of a guest (Story 111.2); only an event and Kezin
+  /// itself can be reported without an account.
+  void _openGuestComplaint(ReportRouteContract contract) =>
+      unawaited(_appRouter.push(GuestComplaintRoute(contract: contract)));
+
   /// A private link (Story 106.3); a guest joins through sign-in.
   void _openPrivateInvite(String token) => unawaited(
     _appRouter.push(
@@ -271,6 +284,18 @@ class _AppState extends State<App> {
   /// «Ссылка-приглашение» of a Private Event (Story 106.1).
   void _openPrivateLink(String eventId) =>
       unawaited(_appRouter.push(PrivateLinkRoute(eventId: eventId)));
+
+  /// The creation form with a copy of an own event (Story 105.7): it replaces
+  /// the Draft of the signed-in user.
+  void _openDuplicateEvent(DuplicateEventRouteContract contract) {
+    final user = _userBloc.state.user;
+    if (user == null) return;
+    unawaited(
+      _appRouter.push(
+        EventEditorRoute(ownerId: user.id, duplicateOf: contract.eventId),
+      ),
+    );
+  }
 
   /// "Download my data" (Story 102.8).
   void _openDataExport(DataExportRouteContract contract) =>

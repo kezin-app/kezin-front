@@ -11,6 +11,12 @@ import 'models/report_category_page_response.dart'
     as models
     show ReportCategoryPageResponse;
 import 'models/report_create_request.dart' as models show ReportCreateRequest;
+import 'models/report_guest_complaint_request.dart'
+    as models
+    show ReportGuestComplaintRequest;
+import 'models/report_guest_complaint_response.dart'
+    as models
+    show ReportGuestComplaintResponse;
 import 'models/report_target_type.dart' as models show ReportTargetType;
 import 'models/reports_list_categories_sorting_method.dart'
     as models
@@ -127,6 +133,49 @@ class ReportsClient {
       cancelToken: cancelToken,
     );
     return models.ReportCategoryPageResponse.fromJson(
+      response.data as Map<String, Object?>,
+    );
+  }
+
+  /// Submit a guest complaint from the web form
+  ///
+  /// Guest complaint channel (CONFIRMED 2026-11-18): the web form shown when a guest taps "Report" (the app shows the contact email from app config and links to this form). No sign-in. Creates a case of kind `guest_complaint` with the guest's email as the reply address and returns the case number and deadline (automatic acknowledgment, R2). The reasoned reply is sent by email by the moderator and carries the case number (handled manually). A guest can complain only about a Published Public Event (the pages guests see) or about Kezin itself. Complaints received by plain email are registered by staff through the admin API. Rate-limited per IP and X-Client-Instance (BRQ-01 R3). The web form is served by this endpoint (Decision Q-REPORTS-5, DECISIONS.md).
+  /// Errors: REPORT_TARGET_NOT_FOUND (404), REPORT_CATEGORY_NOT_ALLOWED (422), REPORT_TARGET_ID_REQUIRED (422), REPORT_OFFLINE_DATE_REQUIRED (422), RATE_LIMITED (429).
+  /// Trace: BRQ-11 4.2 (Guest), A1, R2, R3, AC3; BRQ-01 A6, R3; BRQ-13 4.3.
+  Future<models.ReportGuestComplaintResponse> reportsCreateGuestComplaint({
+    Map<String, Object?> extra = const {
+      "openapi.servers": [
+        {
+          "url": "https://api.kezin.kz",
+          "description":
+              "production host (Decision Q-INVITATIONS-2, DECISIONS.md)",
+        },
+      ],
+    },
+    CancelToken? cancelToken,
+    Options? options,
+    required models.ReportGuestComplaintRequest body,
+  }) async {
+    final _options = (options ?? Options()).copyWith(
+      method: "POST",
+      responseType: ResponseType.json,
+      extra: {...?options?.extra, ...extra},
+      contentType: "application/json",
+      headers: {
+        for (final entry
+            in (options?.headers ?? const <String, Object?>{}).entries)
+          if (entry.key.toLowerCase() != 'content-type') entry.key: entry.value,
+        'Accept': "application/json",
+      },
+      validateStatus: (status) => status != null && (status == 201),
+    );
+    final response = await _transport.request<dynamic>(
+      "/v1/reports/guest-complaints",
+      options: _options,
+      data: convert.jsonEncode(body),
+      cancelToken: cancelToken,
+    );
+    return models.ReportGuestComplaintResponse.fromJson(
       response.data as Map<String, Object?>,
     );
   }

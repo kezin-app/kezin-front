@@ -940,6 +940,9 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get eventLeaveCancel => 'Остаться';
 
   @override
+  String get eventPageChatEntry => 'Чат';
+
+  @override
   String get privateLinkTitle => 'Ссылка-приглашение';
 
   @override
@@ -1157,6 +1160,9 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
 
   @override
   String get pendingSaveLabel => 'сохранением события';
+
+  @override
+  String get eventActionDuplicate => 'Дублировать';
 
   @override
   String get eventPageMenu => 'Ещё';

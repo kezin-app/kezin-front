@@ -932,6 +932,9 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get eventLeaveCancel => 'Stay';
 
   @override
+  String get eventPageChatEntry => 'Chat';
+
+  @override
   String get privateLinkTitle => 'Invite link';
 
   @override
@@ -1145,6 +1148,9 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get pendingSaveLabel => 'saving this event';
+
+  @override
+  String get eventActionDuplicate => 'Duplicate';
 
   @override
   String get eventPageMenu => 'More';

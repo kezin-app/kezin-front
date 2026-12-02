@@ -936,6 +936,9 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String get eventLeaveCancel => 'Қалу';
 
   @override
+  String get eventPageChatEntry => 'Чат';
+
+  @override
   String get privateLinkTitle => 'Шақыру сілтемесі';
 
   @override
@@ -1150,6 +1153,9 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get pendingSaveLabel => 'іс-шараны сақтау';
+
+  @override
+  String get eventActionDuplicate => 'Көшірме жасау';
 
   @override
   String get eventPageMenu => 'Тағы';

@@ -11,6 +11,7 @@ import 'package:client_events/src/features/event_page/presentation/blocs/partici
 import 'package:client_events/src/features/event_page/presentation/helpers/event_page_links.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_action_bar.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_author_actions_bar.dart';
+import 'package:client_events/src/features/event_page/presentation/widgets/event_chat_entry.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_invite_button.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_page_members.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_page_menu.dart';
@@ -113,25 +114,29 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
             ),
             onShowQr: _opener(context, EventQrRouteContract(eventId)),
           );
-          if (!EventAuthorActionsBar.isShownFor(event)) return bar;
           // The author's menu sits under the Organizer's attendance actions;
           // only the lower bar keeps the bottom safe area.
           return Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              MediaQuery.removePadding(
-                context: context,
-                removeBottom: true,
-                child: bar,
-              ),
-              EventAuthorActionsBar(
-                event: event,
-                onEdit: () => unawaited(_edit(context)),
-                onCancel: () => unawaited(_cancel(context)),
-                onInviteLink: () => context.openClientRoute(
-                  PrivateLinkRouteContract(event.eventId),
+              EventChatEntry(event: event),
+              if (EventAuthorActionsBar.isShownFor(event)) ...[
+                MediaQuery.removePadding(
+                  context: context,
+                  removeBottom: true,
+                  child: bar,
                 ),
-              ),
+                EventAuthorActionsBar(
+                  event: event,
+                  onEdit: () => unawaited(_edit(context)),
+                  onCancel: () => unawaited(_cancel(context)),
+                  onDuplicate: _opener(
+                    context,
+                    DuplicateEventRouteContract(eventId),
+                  ),
+                ),
+              ] else
+                bar,
             ],
           );
         },

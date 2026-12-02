@@ -559,6 +559,12 @@ abstract class ClientAppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel request'**
   String get requestActionCancelRequest;
+
+  /// Name of the open-chat pending action in the sentence "Continue with <action>?" (BRQ-09 AC3).
+  ///
+  /// In en, this message translates to:
+  /// **'opening the chat'**
+  String get pendingActionOpenChat;
 }
 
 class _ClientAppLocalizationsDelegate

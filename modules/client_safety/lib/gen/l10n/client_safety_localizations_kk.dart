@@ -138,4 +138,37 @@ class ClientSafetyLocalizationsKk extends ClientSafetyLocalizations {
   String reportQueuedSentSnackbar(String number) {
     return 'Шағымыңыз қабылданды. Өтініш $number.';
   }
+
+  @override
+  String get guestComplaintTitle => 'Шағымдану';
+
+  @override
+  String get guestComplaintIntro =>
+      'Кірмей-ақ шағымдана аласыз. Мәліметтерді осында жазыңыз немесе хат жіберіңіз.';
+
+  @override
+  String guestComplaintWrite(String email) {
+    return '$email мекенжайына жазу';
+  }
+
+  @override
+  String get guestComplaintEmailLabel => 'Жауап алатын e-mail';
+
+  @override
+  String get guestComplaintEmailInvalid => 'Дұрыс e-mail енгізіңіз.';
+
+  @override
+  String get guestComplaintSubmit => 'Өтінішті жіберу';
+
+  @override
+  String get guestComplaintOffline =>
+      'Байланыс жоқ. Өтініш жіберілмеді. Желі пайда болғанда қайта көріңіз.';
+
+  @override
+  String get guestComplaintSentTitle => 'Өтініш тіркелді';
+
+  @override
+  String guestComplaintSentBody(String email) {
+    return 'Өтініш нөмірі бар жауап $email мекенжайына келеді.';
+  }
 }
