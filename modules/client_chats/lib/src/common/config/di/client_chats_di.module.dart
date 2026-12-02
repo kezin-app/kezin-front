@@ -12,8 +12,12 @@ import 'package:client_chats/src/features/event_chat/data/repositories/chat_repo
     as _i760;
 import 'package:client_chats/src/features/event_chat/data/repositories/local_pending_message_repository.dart'
     as _i555;
+import 'package:client_chats/src/features/event_chat/data/repositories/web_socket_chat_gateway.dart'
+    as _i122;
 import 'package:client_chats/src/features/event_chat/domain/repositories/chat_repository.dart'
     as _i608;
+import 'package:client_chats/src/features/event_chat/domain/repositories/chat_socket_gateway.dart'
+    as _i306;
 import 'package:client_chats/src/features/event_chat/domain/repositories/pending_message_repository.dart'
     as _i259;
 import 'package:client_chats/src/features/event_chat/domain/usecases/discard_pending_message_use_case.dart'
@@ -26,6 +30,8 @@ import 'package:client_chats/src/features/event_chat/domain/usecases/open_chat_u
     as _i18;
 import 'package:client_chats/src/features/event_chat/domain/usecases/send_chat_message_use_case.dart'
     as _i662;
+import 'package:client_chats/src/features/event_chat/domain/usecases/watch_chat_use_case.dart'
+    as _i400;
 import 'package:client_chats/src/features/event_chat/presentation/blocs/chat/chat_bloc.dart'
     as _i884;
 import 'package:core/core.dart' as _i494;
@@ -40,11 +46,20 @@ class ClientChatsPackageModule extends _i526.MicroPackageModule {
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
       ),
     );
+    gh.singleton<_i306.ChatSocketGateway>(
+      () => _i122.WebSocketChatGateway(gh<_i494.TokenStorage>()),
+    );
     gh.singleton<_i259.PendingMessageRepository>(
       () => _i555.LocalPendingMessageRepository(gh<_i494.LocalStorage>()),
     );
     gh.singleton<_i608.ChatRepository>(
       () => _i760.ChatRepositoryImpl(gh<_i700.ChatRemoteDataSource>()),
+    );
+    gh.lazySingleton<_i400.WatchChatUseCase>(
+      () => _i400.WatchChatUseCase(
+        gh<_i608.ChatRepository>(),
+        gh<_i306.ChatSocketGateway>(),
+      ),
     );
     gh.lazySingleton<_i852.DiscardPendingMessageUseCase>(
       () => _i852.DiscardPendingMessageUseCase(
@@ -78,6 +93,8 @@ class ClientChatsPackageModule extends _i526.MicroPackageModule {
         gh<_i18.OpenChatUseCase>(),
         gh<_i110.LoadOlderMessagesUseCase>(),
         gh<_i662.SendChatMessageUseCase>(),
+        gh<_i400.WatchChatUseCase>(),
+        gh<_i317.MarkChatReadUseCase>(),
       ),
     );
   }

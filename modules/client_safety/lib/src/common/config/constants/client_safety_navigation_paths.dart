@@ -3,4 +3,7 @@ abstract final class ClientSafetyNavigationPaths {
   /// contract openers of the client app.
   static const String reportForm = '/report';
   static const String guestComplaint = '/complaint';
+  static const String reportCase = '/report-case';
+  static const String decision = '/decision';
+  static const String appeal = '/appeal';
 }

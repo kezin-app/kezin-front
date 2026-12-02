@@ -97,5 +97,77 @@
         "type": "String"
       }
     }
-  }
+  },
+  "safetyLoadingTitle": "Loading",
+  "safetyErrorTitle": "This did not load",
+  "caseTitle": "Your report",
+  "caseNumber": "Case {number}",
+  "@caseNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "caseDeadline": "Reply by {date}",
+  "@caseDeadline": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "caseTimeline": "Progress",
+  "caseReply": "Reply",
+  "caseAppeal": "Appeal",
+  "caseStatusReceived": "Received",
+  "caseStatusInReview": "In review",
+  "caseStatusAnswered": "Answered",
+  "caseStatusAppealed": "Appealed",
+  "caseStatusClosed": "Closed",
+  "caseStatusOther": "Updated",
+  "caseOutcomeActionTaken": "Action taken",
+  "caseOutcomeNoViolation": "No violation found",
+  "appealOutcomeUpheld": "Appeal upheld",
+  "appealOutcomeRejected": "Appeal rejected",
+  "appealOutcomeResolved": "Appeal resolved",
+  "decisionTitle": "Decision about you",
+  "decisionRule": "Rule",
+  "decisionFacts": "What it relies on",
+  "decisionDecidedOn": "Decided on {date}",
+  "@decisionDecidedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "decisionEndsOn": "Lasts until {date}",
+  "@decisionEndsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "decisionAppealUntil": "You can appeal until {date}.",
+  "@decisionAppealUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "appealTitle": "Appeal",
+  "appealIntro": "A person will review this decision again. You may add context.",
+  "appealTextLabel": "Context (optional)",
+  "appealTextHelper": "If you add text, write 20 to 1000 characters.",
+  "appealSubmit": "Send appeal",
+  "appealSentTitle": "Appeal sent",
+  "appealSentBody": "A person will review it and you will see the outcome with reasons in My requests.",
+  "appealErrorWindowClosed": "The time to appeal has passed.",
+  "appealErrorAlreadyFiled": "You already appealed this.",
+  "appealErrorNotAllowed": "This cannot be appealed.",
+  "appealErrorOffline": "No connection. The appeal was not sent.",
+  "caseOpenReply": "Open reply"
 }

@@ -4,6 +4,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:client_attendance/src/common/presentation/extensions/client_attendance_context_x.dart';
 import 'package:client_attendance/src/features/scanner/presentation/blocs/scanner/scanner_bloc.dart';
 import 'package:client_attendance/src/features/scanner/presentation/widgets/scanner_camera.dart';
+import 'package:client_attendance/src/features/scanner/presentation/widgets/scanner_join_offer.dart';
 import 'package:client_attendance/src/features/scanner/presentation/widgets/scanner_permission_denied.dart';
 import 'package:client_attendance/src/features/scanner/presentation/widgets/scanner_result.dart';
 import 'package:design_system/ui_mobile.dart';
@@ -42,6 +43,13 @@ class ScannerScreen extends StatelessWidget implements AutoRouteWrapper {
                 context.read<ScannerBloc>().add(ScannerEvent.codeRead(token)),
             permissionDeniedBuilder: (context) =>
                 ScannerPermissionDenied(onBack: back),
+          ),
+          ScannerPhase.joinOffer => ScannerJoinOffer(
+            onJoin: () => context.read<ScannerBloc>().add(
+              ScannerEvent.joinConfirmed(context.read<BeforeFirstJoinGate>()),
+            ),
+            onCancel: () =>
+                context.read<ScannerBloc>().add(const ScannerEvent.restarted()),
           ),
           ScannerPhase.done || ScannerPhase.refused => ScannerResult(
             outcome: state.outcome,

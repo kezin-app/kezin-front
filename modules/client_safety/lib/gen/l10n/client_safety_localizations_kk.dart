@@ -171,4 +171,128 @@ class ClientSafetyLocalizationsKk extends ClientSafetyLocalizations {
   String guestComplaintSentBody(String email) {
     return 'Өтініш нөмірі бар жауап $email мекенжайына келеді.';
   }
+
+  @override
+  String get safetyLoadingTitle => 'Жүктелуде';
+
+  @override
+  String get safetyErrorTitle => 'Жүктеу мүмкін болмады';
+
+  @override
+  String get caseTitle => 'Сіздің шағымыңыз';
+
+  @override
+  String caseNumber(String number) {
+    return 'Өтініш $number';
+  }
+
+  @override
+  String caseDeadline(String date) {
+    return 'Жауап $date дейін';
+  }
+
+  @override
+  String get caseTimeline => 'Қарау барысы';
+
+  @override
+  String get caseReply => 'Жауап';
+
+  @override
+  String get caseAppeal => 'Шағымдану';
+
+  @override
+  String get caseStatusReceived => 'Қабылданды';
+
+  @override
+  String get caseStatusInReview => 'Қаралуда';
+
+  @override
+  String get caseStatusAnswered => 'Жауап берілді';
+
+  @override
+  String get caseStatusAppealed => 'Апелляция берілді';
+
+  @override
+  String get caseStatusClosed => 'Жабылды';
+
+  @override
+  String get caseStatusOther => 'Жаңартылды';
+
+  @override
+  String get caseOutcomeActionTaken => 'Шара қабылданды';
+
+  @override
+  String get caseOutcomeNoViolation => 'Бұзушылық табылмады';
+
+  @override
+  String get appealOutcomeUpheld => 'Апелляция қанағаттандырылды';
+
+  @override
+  String get appealOutcomeRejected => 'Апелляция қабылданбады';
+
+  @override
+  String get appealOutcomeResolved => 'Апелляция қаралды';
+
+  @override
+  String get decisionTitle => 'Сіз туралы шешім';
+
+  @override
+  String get decisionRule => 'Ереже';
+
+  @override
+  String get decisionFacts => 'Неге сүйенеді';
+
+  @override
+  String decisionDecidedOn(String date) {
+    return 'Шешім $date қабылданды';
+  }
+
+  @override
+  String decisionEndsOn(String date) {
+    return '$date дейін қолданылады';
+  }
+
+  @override
+  String decisionAppealUntil(String date) {
+    return '$date дейін апелляция беруге болады.';
+  }
+
+  @override
+  String get appealTitle => 'Апелляция';
+
+  @override
+  String get appealIntro =>
+      'Шешімді адам қайта қарайды. Түсініктеме қосуға болады.';
+
+  @override
+  String get appealTextLabel => 'Түсініктеме (міндетті емес)';
+
+  @override
+  String get appealTextHelper =>
+      'Мәтін қоссаңыз, 20-дан 1000 таңбаға дейін жазыңыз.';
+
+  @override
+  String get appealSubmit => 'Апелляцияны жіберу';
+
+  @override
+  String get appealSentTitle => 'Апелляция жіберілді';
+
+  @override
+  String get appealSentBody =>
+      'Оны адам қарайды, нәтижені себептерімен «Менің өтініштерімнен» көресіз.';
+
+  @override
+  String get appealErrorWindowClosed => 'Апелляция беру мерзімі өтті.';
+
+  @override
+  String get appealErrorAlreadyFiled => 'Сіз бұған апелляция бердіңіз.';
+
+  @override
+  String get appealErrorNotAllowed => 'Бұған апелляция беруге болмайды.';
+
+  @override
+  String get appealErrorOffline => 'Байланыс жоқ. Апелляция жіберілмеді.';
+
+  @override
+  String get caseOpenReply => 'Жауапты ашу';
 }

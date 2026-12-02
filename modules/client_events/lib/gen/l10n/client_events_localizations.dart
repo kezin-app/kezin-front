@@ -2114,6 +2114,78 @@ abstract class ClientEventsLocalizations {
   /// **'joining this private event'**
   String get pendingJoinPrivateLabel;
 
+  /// Title of the organizer's participants screen (BRQ-05 S2, S4).
+  ///
+  /// In en, this message translates to:
+  /// **'Participants'**
+  String get eventOrganizerTitle;
+
+  /// Button of the event page that opens the organizer's participants screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Participants'**
+  String get eventOrganizerButton;
+
+  /// Heading of the join request list (BRQ-05 S2).
+  ///
+  /// In en, this message translates to:
+  /// **'Join requests'**
+  String get eventRequestsTitle;
+
+  /// Empty state of the join request list (BRQ-05 A7).
+  ///
+  /// In en, this message translates to:
+  /// **'No requests to decide'**
+  String get eventRequestsEmpty;
+
+  /// Approves a request.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get eventRequestsApprove;
+
+  /// Declines a request.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get eventRequestsDecline;
+
+  /// Snackbar after an approval.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} approved'**
+  String eventRequestsApproved(String name);
+
+  /// Snackbar after an approval of a full event (BRQ-05 A5).
+  ///
+  /// In en, this message translates to:
+  /// **'{name} approved and put at the top of the waitlist'**
+  String eventRequestsApprovedWaitlist(String name);
+
+  /// Snackbar after a decline.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} declined'**
+  String eventRequestsDeclined(String name);
+
+  /// Refusal when the event started or was cancelled (BRQ-05 A7).
+  ///
+  /// In en, this message translates to:
+  /// **'This event started or was cancelled, so requests can no longer be decided.'**
+  String get eventRequestsClosed;
+
+  /// Title when the list failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests did not load'**
+  String get eventRequestsLoadError;
+
+  /// Retry of the failed list.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get eventRequestsRetry;
+
   /// No description provided for @eventActionScanQr.
   ///
   /// In en, this message translates to:

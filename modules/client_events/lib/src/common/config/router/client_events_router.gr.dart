@@ -145,6 +145,55 @@ class EventEditorRouteArgs {
 }
 
 /// generated route for
+/// [EventOrganizerScreen]
+class EventOrganizerRoute extends PageRouteInfo<EventOrganizerRouteArgs> {
+  EventOrganizerRoute({
+    required String eventId,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         EventOrganizerRoute.name,
+         args: EventOrganizerRouteArgs(eventId: eventId, key: key),
+         initialChildren: children,
+       );
+
+  static const String name = 'EventOrganizerRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<EventOrganizerRouteArgs>();
+      return WrappedRoute(
+        child: EventOrganizerScreen(eventId: args.eventId, key: args.key),
+      );
+    },
+  );
+}
+
+class EventOrganizerRouteArgs {
+  const EventOrganizerRouteArgs({required this.eventId, this.key});
+
+  final String eventId;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'EventOrganizerRouteArgs{eventId: $eventId, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! EventOrganizerRouteArgs) return false;
+    return eventId == other.eventId && key == other.key;
+  }
+
+  @override
+  int get hashCode => eventId.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [EventPageScreen]
 class EventPageRoute extends PageRouteInfo<EventPageRouteArgs> {
   EventPageRoute({

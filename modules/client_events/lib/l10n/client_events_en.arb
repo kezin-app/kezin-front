@@ -1557,6 +1557,69 @@
   "@pendingJoinPrivateLabel": {
     "description": "Name of the pending action in the prompt \"Continue with ...?\"."
   },
+  "eventOrganizerTitle": "Participants",
+  "@eventOrganizerTitle": {
+    "description": "Title of the organizer's participants screen (BRQ-05 S2, S4)."
+  },
+  "eventOrganizerButton": "Participants",
+  "@eventOrganizerButton": {
+    "description": "Button of the event page that opens the organizer's participants screen."
+  },
+  "eventRequestsTitle": "Join requests",
+  "@eventRequestsTitle": {
+    "description": "Heading of the join request list (BRQ-05 S2)."
+  },
+  "eventRequestsEmpty": "No requests to decide",
+  "@eventRequestsEmpty": {
+    "description": "Empty state of the join request list (BRQ-05 A7)."
+  },
+  "eventRequestsApprove": "Approve",
+  "@eventRequestsApprove": {
+    "description": "Approves a request."
+  },
+  "eventRequestsDecline": "Decline",
+  "@eventRequestsDecline": {
+    "description": "Declines a request."
+  },
+  "eventRequestsApproved": "{name} approved",
+  "@eventRequestsApproved": {
+    "description": "Snackbar after an approval.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "eventRequestsApprovedWaitlist": "{name} approved and put at the top of the waitlist",
+  "@eventRequestsApprovedWaitlist": {
+    "description": "Snackbar after an approval of a full event (BRQ-05 A5).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "eventRequestsDeclined": "{name} declined",
+  "@eventRequestsDeclined": {
+    "description": "Snackbar after a decline.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "eventRequestsClosed": "This event started or was cancelled, so requests can no longer be decided.",
+  "@eventRequestsClosed": {
+    "description": "Refusal when the event started or was cancelled (BRQ-05 A7)."
+  },
+  "eventRequestsLoadError": "Requests did not load",
+  "@eventRequestsLoadError": {
+    "description": "Title when the list failed."
+  },
+  "eventRequestsRetry": "Try again",
+  "@eventRequestsRetry": {
+    "description": "Retry of the failed list."
+  },
   "eventActionScanQr": "Scan QR code",
   "eventInvite": "Invite",
   "@eventInvite": {

@@ -30,6 +30,8 @@ import 'package:client_attendance/src/features/event_qr/presentation/blocs/event
     as _i601;
 import 'package:client_attendance/src/features/scanner/domain/usecases/flush_pending_scans_use_case.dart'
     as _i249;
+import 'package:client_attendance/src/features/scanner/domain/usecases/join_and_check_in_use_case.dart'
+    as _i808;
 import 'package:client_attendance/src/features/scanner/domain/usecases/submit_scan_use_case.dart'
     as _i451;
 import 'package:client_attendance/src/features/scanner/presentation/blocs/scanner/scanner_bloc.dart'
@@ -76,6 +78,21 @@ class ClientAttendancePackageModule extends _i526.MicroPackageModule {
         gh<_i885.IdGenerator>(),
       ),
     );
+    gh.factoryParam<_i601.EventQrBloc, String, dynamic>(
+      (
+        eventId,
+        _,
+      ) => _i601.EventQrBloc(
+        eventId,
+        gh<_i730.GetEventQrUseCase>(),
+      ),
+    );
+    gh.lazySingleton<_i808.JoinAndCheckInUseCase>(
+      () => _i808.JoinAndCheckInUseCase(
+        gh<_i998.AttendanceRepository>(),
+        gh<_i885.IdGenerator>(),
+      ),
+    );
     gh.factoryParam<_i565.ScannerBloc, String, String>(
       (
         eventId,
@@ -84,15 +101,7 @@ class ClientAttendancePackageModule extends _i526.MicroPackageModule {
         eventId,
         userId,
         gh<_i451.SubmitScanUseCase>(),
-      ),
-    );
-    gh.factoryParam<_i601.EventQrBloc, String, dynamic>(
-      (
-        eventId,
-        _,
-      ) => _i601.EventQrBloc(
-        eventId,
-        gh<_i730.GetEventQrUseCase>(),
+        gh<_i808.JoinAndCheckInUseCase>(),
       ),
     );
   }

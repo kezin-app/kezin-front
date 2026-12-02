@@ -1216,6 +1216,49 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get pendingJoinPrivateLabel => 'присоединением к закрытой встрече';
 
   @override
+  String get eventOrganizerTitle => 'Участники';
+
+  @override
+  String get eventOrganizerButton => 'Участники';
+
+  @override
+  String get eventRequestsTitle => 'Заявки на участие';
+
+  @override
+  String get eventRequestsEmpty => 'Заявок для решения нет';
+
+  @override
+  String get eventRequestsApprove => 'Одобрить';
+
+  @override
+  String get eventRequestsDecline => 'Отклонить';
+
+  @override
+  String eventRequestsApproved(String name) {
+    return '$name: заявка одобрена';
+  }
+
+  @override
+  String eventRequestsApprovedWaitlist(String name) {
+    return '$name: заявка одобрена, человек первым в списке ожидания';
+  }
+
+  @override
+  String eventRequestsDeclined(String name) {
+    return '$name: заявка отклонена';
+  }
+
+  @override
+  String get eventRequestsClosed =>
+      'Встреча началась или отменена, решения по заявкам больше недоступны.';
+
+  @override
+  String get eventRequestsLoadError => 'Заявки не загрузились';
+
+  @override
+  String get eventRequestsRetry => 'Повторить';
+
+  @override
   String get eventActionScanQr => 'Сканировать QR-код';
 
   @override

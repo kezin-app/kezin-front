@@ -1,0 +1,173 @@
+openapi: 3.1.0
+info:
+  title: Kezin API
+  version: 0.1.0
+  description: 'Slice of the Kezin contract (backend docs/api/openapi.yaml) for Story 105.8: the organizer side
+    of join requests (participations_list_join_requests, participations_approve_join_request,
+    participations_decline_join_request). Enums are plain strings; unknown keys are accepted. To update,
+    replace the slice and run `dart run swagger_parser`.'
+servers:
+- url: https://api.kezin.kz
+tags:
+- name: participations
+  description: Operations of the participations module.
+paths:
+  /v1/events/{event_id}/participation/requests:
+    get:
+      operationId: participations_list_join_requests
+      tags:
+      - participations
+      summary: List pending join requests
+      description: 'Organizer only. Errors: EVENT_NOT_FOUND (404), NOT_EVENT_ORGANIZER (403). Trace: BRQ-05
+        S2 step 2, R11, AC2.'
+      security:
+      - UserBearer: []
+      parameters:
+      - name: event_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: page_number
+        in: query
+        required: false
+        schema:
+          type: integer
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: OK.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JoinRequestPage'
+  /v1/events/{event_id}/participation/requests/{participation_id}/approve:
+    post:
+      operationId: participations_approve_join_request
+      tags:
+      - participations
+      summary: Approve a join request
+      description: 'Organizer only, before start. A free seat gives going, otherwise the person goes to the
+        top of the waitlist (BRQ-05 A5). Errors: JOIN_REQUEST_NOT_FOUND (404), JOIN_REQUEST_NOT_PENDING,
+        EVENT_ALREADY_STARTED, EVENT_NOT_JOINABLE (409). Trace: BRQ-05 S2, A5, R5.'
+      security:
+      - UserBearer: []
+      parameters:
+      - name: event_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: participation_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RequestDecision'
+  /v1/events/{event_id}/participation/requests/{participation_id}/decline:
+    post:
+      operationId: participations_decline_join_request
+      tags:
+      - participations
+      summary: Decline a join request
+      description: 'Organizer only. Errors: JOIN_REQUEST_NOT_FOUND (404), JOIN_REQUEST_NOT_PENDING (409).
+        Trace: BRQ-05 S2, R15.'
+      security:
+      - UserBearer: []
+      parameters:
+      - name: event_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: participation_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RequestDecision'
+components:
+  schemas:
+    MediaImage:
+      type: object
+      additionalProperties: true
+      required:
+      - url
+      properties:
+        url:
+          type: string
+    PersonRef:
+      type: object
+      additionalProperties: true
+      required:
+      - user_id
+      - display_name
+      properties:
+        user_id:
+          type: string
+        display_name:
+          type: string
+        avatar:
+          oneOf:
+          - $ref: '#/components/schemas/MediaImage'
+          - type: 'null'
+        is_deleted:
+          type:
+          - boolean
+          - 'null'
+    JoinRequestItem:
+      type: object
+      additionalProperties: true
+      required:
+      - participation_id
+      - person
+      properties:
+        participation_id:
+          type: string
+        person:
+          $ref: '#/components/schemas/PersonRef'
+        requested_at:
+          type:
+          - string
+          - 'null'
+    JoinRequestPage:
+      type: object
+      additionalProperties: true
+      required:
+      - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/JoinRequestItem'
+    RequestDecision:
+      type: object
+      additionalProperties: true
+      required:
+      - participation_id
+      - outcome
+      properties:
+        participation_id:
+          type: string
+        outcome:
+          type: string
+        waitlist_position:
+          type:
+          - integer
+          - 'null'
