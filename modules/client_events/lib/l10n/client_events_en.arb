@@ -1091,5 +1091,9 @@
   "eventActionCancelRequest": "Cancel request",
   "@eventActionCancelRequest": {
     "description": "Cancels the viewer's pending join request on the event page (BRQ-05 S2 step 3, AC15)."
+  },
+  "eventActionLeaveWaitlist": "Leave waitlist",
+  "@eventActionLeaveWaitlist": {
+    "description": "Leaves the waitlist of the event (BRQ-05 S3, 4.6)."
   }
 }

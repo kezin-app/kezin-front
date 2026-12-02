@@ -225,5 +225,6 @@
   "pendingJoinFullTitle": "Мест больше нет. Встать в лист ожидания?",
   "pendingJoinFullConfirm": "В лист ожидания",
   "pendingJoinFullCancel": "Не сейчас",
-  "eventActionCancelRequest": "Отменить запрос"
+  "eventActionCancelRequest": "Отменить запрос",
+  "eventActionLeaveWaitlist": "Выйти из листа ожидания"
 }

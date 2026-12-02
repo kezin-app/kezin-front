@@ -1459,6 +1459,12 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'Cancel request'**
   String get eventActionCancelRequest;
+
+  /// Leaves the waitlist of the event (BRQ-05 S3, 4.6).
+  ///
+  /// In en, this message translates to:
+  /// **'Leave waitlist'**
+  String get eventActionLeaveWaitlist;
 }
 
 class _ClientEventsLocalizationsDelegate

@@ -825,4 +825,7 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get eventActionCancelRequest => 'Сұранысты болдырмау';
+
+  @override
+  String get eventActionLeaveWaitlist => 'Күту тізімінен шығу';
 }
