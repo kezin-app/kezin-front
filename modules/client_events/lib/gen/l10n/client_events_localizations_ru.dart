@@ -1162,6 +1162,9 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get pendingSaveLabel => 'сохранением события';
 
   @override
+  String get eventActionDuplicate => 'Дублировать';
+
+  @override
   String get eventPageMenu => 'Ещё';
 
   @override
@@ -1211,4 +1214,7 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
 
   @override
   String get pendingJoinPrivateLabel => 'присоединением к закрытой встрече';
+
+  @override
+  String get eventActionScanQr => 'Сканировать QR-код';
 }

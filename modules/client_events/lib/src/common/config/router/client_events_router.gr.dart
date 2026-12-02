@@ -66,6 +66,7 @@ class EventEditorRoute extends PageRouteInfo<EventEditorRouteArgs> {
     required String ownerId,
     String? placeId,
     String? eventId,
+    String? duplicateOf,
     Key? key,
     List<PageRouteInfo>? children,
   }) : super(
@@ -74,6 +75,7 @@ class EventEditorRoute extends PageRouteInfo<EventEditorRouteArgs> {
            ownerId: ownerId,
            placeId: placeId,
            eventId: eventId,
+           duplicateOf: duplicateOf,
            key: key,
          ),
          initialChildren: children,
@@ -90,6 +92,7 @@ class EventEditorRoute extends PageRouteInfo<EventEditorRouteArgs> {
           ownerId: args.ownerId,
           placeId: args.placeId,
           eventId: args.eventId,
+          duplicateOf: args.duplicateOf,
           key: args.key,
         ),
       );
@@ -102,6 +105,7 @@ class EventEditorRouteArgs {
     required this.ownerId,
     this.placeId,
     this.eventId,
+    this.duplicateOf,
     this.key,
   });
 
@@ -111,11 +115,13 @@ class EventEditorRouteArgs {
 
   final String? eventId;
 
+  final String? duplicateOf;
+
   final Key? key;
 
   @override
   String toString() {
-    return 'EventEditorRouteArgs{ownerId: $ownerId, placeId: $placeId, eventId: $eventId, key: $key}';
+    return 'EventEditorRouteArgs{ownerId: $ownerId, placeId: $placeId, eventId: $eventId, duplicateOf: $duplicateOf, key: $key}';
   }
 
   @override
@@ -125,12 +131,17 @@ class EventEditorRouteArgs {
     return ownerId == other.ownerId &&
         placeId == other.placeId &&
         eventId == other.eventId &&
+        duplicateOf == other.duplicateOf &&
         key == other.key;
   }
 
   @override
   int get hashCode =>
-      ownerId.hashCode ^ placeId.hashCode ^ eventId.hashCode ^ key.hashCode;
+      ownerId.hashCode ^
+      placeId.hashCode ^
+      eventId.hashCode ^
+      duplicateOf.hashCode ^
+      key.hashCode;
 }
 
 /// generated route for

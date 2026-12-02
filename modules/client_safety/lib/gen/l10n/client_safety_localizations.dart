@@ -325,6 +325,60 @@ abstract class ClientSafetyLocalizations {
   /// In en, this message translates to:
   /// **'Your report was received. Case {number}.'**
   String reportQueuedSentSnackbar(String number);
+
+  /// No description provided for @guestComplaintTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get guestComplaintTitle;
+
+  /// No description provided for @guestComplaintIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'You can report without signing in. Write the details here, or send an e-mail.'**
+  String get guestComplaintIntro;
+
+  /// No description provided for @guestComplaintWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Write to {email}'**
+  String guestComplaintWrite(String email);
+
+  /// No description provided for @guestComplaintEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your e-mail for the reply'**
+  String get guestComplaintEmailLabel;
+
+  /// No description provided for @guestComplaintEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid e-mail address.'**
+  String get guestComplaintEmailInvalid;
+
+  /// No description provided for @guestComplaintSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Send complaint'**
+  String get guestComplaintSubmit;
+
+  /// No description provided for @guestComplaintOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. The complaint was not sent. Try again when you are online.'**
+  String get guestComplaintOffline;
+
+  /// No description provided for @guestComplaintSentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Complaint registered'**
+  String get guestComplaintSentTitle;
+
+  /// No description provided for @guestComplaintSentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The reply with the case number will come to {email}.'**
+  String guestComplaintSentBody(String email);
 }
 
 class _ClientSafetyLocalizationsDelegate

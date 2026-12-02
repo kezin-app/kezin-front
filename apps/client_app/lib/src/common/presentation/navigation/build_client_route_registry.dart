@@ -54,8 +54,14 @@ import 'package:shared/shared.dart';
 /// An [EventQrRouteContract] opens the Organizer's QR code through
 /// [openEventQr] (Story 108.1); without it the contract has no opener.
 ///
+/// An [EventScannerRouteContract] opens the in-app scanner through
+/// [openEventScanner] (Story 108.2); without it the contract has no opener.
+///
 /// A [PrivateLinkRouteContract] opens the private link screen through
 /// [openPrivateLink] for a signed-in user (Story 106.1).
+///
+/// A [DuplicateEventRouteContract] opens the creation form with a copy of
+/// an own event through [openDuplicateEvent] (Story 105.7).
 ///
 /// A [DataExportRouteContract] opens "Download my data" through
 /// [openDataExport] (Story 102.8).
@@ -65,9 +71,9 @@ import 'package:shared/shared.dart';
 /// opener.
 ///
 /// A [ReportRouteContract] opens the report form through [openReport] for a
-/// signed-in user ([isSignedIn]); a guest is sent to sign-in until the
-/// complaint channel of Story 111.2 (BRQ-11 S1; Story 111.1). Without both
-/// arguments its contract has no opener.
+/// signed-in user ([isSignedIn]) and the complaint channel through
+/// [openGuestComplaint] for a guest (BRQ-11 S1, A1; Stories 111.1, 111.2).
+/// Without the three its contract has no opener.
 ///
 /// A [SignInRouteContract] with a pending intent stores it through
 /// [savePendingIntent] before the flow opens, whether or not the save
@@ -91,8 +97,11 @@ ClientRouteRegistry buildClientRouteRegistry(
   void Function(String eventId)? openEvent,
   void Function(String eventId)? openChat,
   void Function(CreateEventRouteContract contract)? openCreateEvent,
+  void Function(DuplicateEventRouteContract contract)? openDuplicateEvent,
   void Function(ReportRouteContract contract)? openReport,
+  void Function(ReportRouteContract contract)? openGuestComplaint,
   void Function(String eventId)? openEventQr,
+  void Function(String eventId)? openEventScanner,
   void Function(String eventId)? openPrivateLink,
   void Function(String token)? openPrivateInvite,
   Future<void> Function(PendingIntent intent)? savePendingIntent,
@@ -231,12 +240,12 @@ ClientRouteRegistry buildClientRouteRegistry(
       (contract) => openPrivateInvite(contract.token),
     );
   }
-  if (isSignedIn != null && openReport != null) {
+  if (isSignedIn != null && openReport != null && openGuestComplaint != null) {
     registry.register<ReportRouteContract>((contract) {
       if (isSignedIn()) {
         openReport(contract);
       } else {
-        registry.open(const SignInRouteContract());
+        openGuestComplaint(contract);
       }
     });
   }
@@ -245,10 +254,18 @@ ClientRouteRegistry buildClientRouteRegistry(
       (contract) => openEventQr(contract.eventId),
     );
   }
+  if (openEventScanner != null) {
+    registry.register<EventScannerRouteContract>(
+      (contract) => openEventScanner(contract.eventId),
+    );
+  }
   if (openPrivateLink != null) {
     registry.register<PrivateLinkRouteContract>(
       (contract) => openPrivateLink(contract.eventId),
     );
+  }
+  if (openDuplicateEvent != null) {
+    registry.register<DuplicateEventRouteContract>(openDuplicateEvent);
   }
   if (openDataExport != null) {
     registry.register<DataExportRouteContract>(openDataExport);

@@ -2030,6 +2030,12 @@ abstract class ClientEventsLocalizations {
   /// **'saving this event'**
   String get pendingSaveLabel;
 
+  /// Row of the author's menu: copy the event into a new Draft (BRQ-04 S6).
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get eventActionDuplicate;
+
   /// No description provided for @eventPageMenu.
   ///
   /// In en, this message translates to:
@@ -2107,6 +2113,12 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'joining this private event'**
   String get pendingJoinPrivateLabel;
+
+  /// No description provided for @eventActionScanQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan QR code'**
+  String get eventActionScanQr;
 }
 
 class _ClientEventsLocalizationsDelegate

@@ -72,4 +72,122 @@ class ClientAttendanceLocalizationsRu extends ClientAttendanceLocalizations {
 
   @override
   String get eventQrBack => 'Назад';
+
+  @override
+  String get scannerTitle => 'Сканировать QR-код';
+
+  @override
+  String get scannerHint => 'Наведите камеру на QR-код автора встречи';
+
+  @override
+  String get scannerChecking => 'Отмечаем участие…';
+
+  @override
+  String get scannerDoneTitle => 'Вы отмечены';
+
+  @override
+  String get scannerDoneDescription => 'Ваше присутствие на встрече записано.';
+
+  @override
+  String get scannerDone => 'Готово';
+
+  @override
+  String get scannerAlreadyTitle => 'Уже отмечено';
+
+  @override
+  String get scannerAlreadyDescription =>
+      'Ваше присутствие уже записано. Повторно ничего не добавлено.';
+
+  @override
+  String get scannerQueuedTitle => 'Отправится, когда появится сеть';
+
+  @override
+  String get scannerQueuedDescription =>
+      'Отметка сохранена на телефоне и отправится, когда появится связь, пока код действует.';
+
+  @override
+  String get scannerNotParticipantTitle => 'Вы не участник встречи';
+
+  @override
+  String get scannerNotParticipantDescription =>
+      'Сначала запишитесь на встречу, затем отсканируйте код.';
+
+  @override
+  String get scannerOtherEventTitle => 'Этот код относится к другой встрече';
+
+  @override
+  String get scannerOtherEventDescription =>
+      'Откройте страницу встречи, на которую пришли, и отсканируйте её код.';
+
+  @override
+  String get scannerNotYetValidTitle => 'Код пока не действует';
+
+  @override
+  String get scannerExpiredTitle => 'Код больше не действует';
+
+  @override
+  String get scannerWindowDescription =>
+      'Код действует с 1 часа до начала и до 2 часов после окончания встречи. Автор может отметить вас сам.';
+
+  @override
+  String get scannerInvalidTitle => 'Это не код Kezin';
+
+  @override
+  String get scannerInvalidDescription =>
+      'Отсканируйте QR-код, который автор показывает в приложении Kezin.';
+
+  @override
+  String get scannerOrganizerTitle => 'Вы автор встречи';
+
+  @override
+  String get scannerOrganizerDescription =>
+      'Ваше присутствие записывается автоматически в начале встречи.';
+
+  @override
+  String get scannerNotJoinableTitle => 'С этим кодом нельзя записаться';
+
+  @override
+  String get scannerJoinStartedDescription =>
+      'Встреча уже началась, запись через сканер закрыта. Автор может отметить вас сам.';
+
+  @override
+  String get scannerJoinApprovalDescription =>
+      'Для этой встречи нужно подтверждение автора. Отправьте запрос на странице встречи.';
+
+  @override
+  String get scannerJoinRestrictionDescription =>
+      'Эта встреча недоступна для вашего профиля.';
+
+  @override
+  String get scannerJoinFullDescription => 'Мест на встрече не осталось.';
+
+  @override
+  String get scannerJoinGenderDescription =>
+      'Укажите пол в форме записи на странице встречи и отсканируйте код снова.';
+
+  @override
+  String get scannerUnavailableTitle => 'Отметка недоступна';
+
+  @override
+  String get scannerUnavailableDescription =>
+      'Сейчас этим кодом нельзя воспользоваться для этой встречи. Автор может отметить вас сам.';
+
+  @override
+  String get scannerErrorTitle => 'Не удалось отметить участие';
+
+  @override
+  String get scannerScanAgain => 'Сканировать снова';
+
+  @override
+  String get scannerBack => 'Назад';
+
+  @override
+  String get scannerPermissionTitle => 'Доступ к камере выключен';
+
+  @override
+  String get scannerPermissionDescription =>
+      'Разрешите доступ к камере в настройках телефона, чтобы сканировать код. Или попросите автора отметить вас.';
+
+  @override
+  String get scannerOpenSettings => 'Открыть настройки';
 }

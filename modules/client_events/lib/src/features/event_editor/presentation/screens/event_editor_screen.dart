@@ -34,6 +34,7 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
     required this.ownerId,
     this.placeId,
     this.eventId,
+    this.duplicateOf,
     super.key,
   });
 
@@ -45,6 +46,9 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
   /// The published event to edit (BRQ-04 S2); null creates a new one.
   final String? eventId;
 
+  /// The own event whose copy opens as the new Draft (BRQ-04 S6).
+  final String? duplicateOf;
+
   @override
   Widget wrappedRoute(BuildContext context) => MultiBlocProvider(
     providers: [
@@ -54,6 +58,7 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
               EventEditorEvent.started(
                 languageCode: Localizations.localeOf(context).languageCode,
                 placeId: placeId,
+                duplicateOf: duplicateOf,
               ),
             ),
       ),

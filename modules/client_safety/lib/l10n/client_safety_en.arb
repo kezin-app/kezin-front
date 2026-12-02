@@ -74,5 +74,28 @@
         "type": "String"
       }
     }
+  },
+  "guestComplaintTitle": "Report",
+  "guestComplaintIntro": "You can report without signing in. Write the details here, or send an e-mail.",
+  "guestComplaintWrite": "Write to {email}",
+  "@guestComplaintWrite": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "guestComplaintEmailLabel": "Your e-mail for the reply",
+  "guestComplaintEmailInvalid": "Enter a valid e-mail address.",
+  "guestComplaintSubmit": "Send complaint",
+  "guestComplaintOffline": "No connection. The complaint was not sent. Try again when you are online.",
+  "guestComplaintSentTitle": "Complaint registered",
+  "guestComplaintSentBody": "The reply with the case number will come to {email}.",
+  "@guestComplaintSentBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
   }
 }

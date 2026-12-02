@@ -1155,6 +1155,9 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String get pendingSaveLabel => 'іс-шараны сақтау';
 
   @override
+  String get eventActionDuplicate => 'Көшірме жасау';
+
+  @override
   String get eventPageMenu => 'Тағы';
 
   @override
@@ -1204,4 +1207,7 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get pendingJoinPrivateLabel => 'жабық кездесуге қосылу';
+
+  @override
+  String get eventActionScanQr => 'QR-кодты сканерлеу';
 }
