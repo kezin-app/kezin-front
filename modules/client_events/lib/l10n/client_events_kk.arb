@@ -293,5 +293,10 @@
   "eventMembersTitle": "Қатысушылар",
   "eventMembersOrganizer": "Ұйымдастырушы",
   "eventMembersLoading": "Қатысушылар жүктелуде",
-  "eventMembersShowMore": "Тағы көрсету"
+  "eventMembersShowMore": "Тағы көрсету",
+  "eventSaveAdd": "Іс-шараны сақтау",
+  "eventSaveRemove": "Сақталғандардан алып тастау",
+  "eventSaveFailedAdd": "Іс-шараны сақтау мүмкін болмады. Қайталап көріңіз.",
+  "eventSaveFailedRemove": "Іс-шараны сақталғандардан алып тастау мүмкін болмады. Қайталап көріңіз.",
+  "pendingSaveLabel": "іс-шараны сақтау"
 }

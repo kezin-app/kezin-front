@@ -13,6 +13,7 @@ export 'events/models/event_organizer.dart';
 export 'events/models/event_place_card.dart';
 export 'events/models/event_place_hours.dart';
 export 'events/models/event_restriction.dart';
+export 'events/models/event_save_response.dart';
 export 'events/models/event_time_interval.dart';
 export 'events/models/event_viewer_state.dart';
 export 'events/models/geo_point.dart';

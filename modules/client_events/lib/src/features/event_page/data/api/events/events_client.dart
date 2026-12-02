@@ -3,6 +3,7 @@
 import 'package:dio/dio.dart' show Dio, Options, ResponseType, CancelToken;
 
 import 'models/event_detail_response.dart' as models show EventDetailResponse;
+import 'models/event_save_response.dart' as models show EventSaveResponse;
 
 class EventsClient {
   EventsClient(this._transport);
@@ -43,6 +44,80 @@ class EventsClient {
       cancelToken: cancelToken,
     );
     return models.EventDetailResponse.fromJson(
+      response.data as Map<String, Object?>,
+    );
+  }
+
+  /// Save an event
+  ///
+  /// Idempotent. Errors: EVENT_NOT_FOUND (404). Trace: BRQ-03 S1.4, A5; Decision Q-SAVE.
+  Future<models.EventSaveResponse> eventsSaveEvent({
+    Map<String, Object?> extra = const {
+      "openapi.servers": [
+        {"url": "https://api.kezin.kz"},
+      ],
+      "openapi.security": [
+        {"UserBearer": []},
+      ],
+      "openapi.securitySchemes": {},
+    },
+    CancelToken? cancelToken,
+    Options? options,
+    required String eventId,
+  }) async {
+    if (const {'', '.', '..'}.contains(Uri.encodeComponent(eventId))) {
+      throw ArgumentError('Invalid path segment.');
+    }
+    final _options = (options ?? Options()).copyWith(
+      method: "PUT",
+      responseType: ResponseType.json,
+      extra: {...?options?.extra, ...extra},
+      headers: {...?options?.headers, 'Accept': "application/json"},
+      validateStatus: (status) => status != null && (status == 200),
+    );
+    final response = await _transport.request<dynamic>(
+      "/v1/events/" + Uri.encodeComponent(eventId) + "/saved",
+      options: _options,
+      cancelToken: cancelToken,
+    );
+    return models.EventSaveResponse.fromJson(
+      response.data as Map<String, Object?>,
+    );
+  }
+
+  /// Remove an event from saved
+  ///
+  /// Idempotent; works for cancelled or no longer visible events too. Trace: BRQ-03 S1.4; Decision Q-SAVE.
+  Future<models.EventSaveResponse> eventsUnsaveEvent({
+    Map<String, Object?> extra = const {
+      "openapi.servers": [
+        {"url": "https://api.kezin.kz"},
+      ],
+      "openapi.security": [
+        {"UserBearer": []},
+      ],
+      "openapi.securitySchemes": {},
+    },
+    CancelToken? cancelToken,
+    Options? options,
+    required String eventId,
+  }) async {
+    if (const {'', '.', '..'}.contains(Uri.encodeComponent(eventId))) {
+      throw ArgumentError('Invalid path segment.');
+    }
+    final _options = (options ?? Options()).copyWith(
+      method: "DELETE",
+      responseType: ResponseType.json,
+      extra: {...?options?.extra, ...extra},
+      headers: {...?options?.headers, 'Accept': "application/json"},
+      validateStatus: (status) => status != null && (status == 200),
+    );
+    final response = await _transport.request<dynamic>(
+      "/v1/events/" + Uri.encodeComponent(eventId) + "/saved",
+      options: _options,
+      cancelToken: cancelToken,
+    );
+    return models.EventSaveResponse.fromJson(
       response.data as Map<String, Object?>,
     );
   }

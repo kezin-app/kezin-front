@@ -1061,4 +1061,20 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get eventMembersShowMore => 'Show more';
+
+  @override
+  String get eventSaveAdd => 'Save event';
+
+  @override
+  String get eventSaveRemove => 'Remove from saved';
+
+  @override
+  String get eventSaveFailedAdd => 'Could not save the event. Try again.';
+
+  @override
+  String get eventSaveFailedRemove =>
+      'Could not remove the event from saved. Try again.';
+
+  @override
+  String get pendingSaveLabel => 'saving this event';
 }

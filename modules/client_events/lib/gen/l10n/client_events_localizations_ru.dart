@@ -1072,4 +1072,21 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
 
   @override
   String get eventMembersShowMore => 'Показать ещё';
+
+  @override
+  String get eventSaveAdd => 'Сохранить событие';
+
+  @override
+  String get eventSaveRemove => 'Убрать из сохранённых';
+
+  @override
+  String get eventSaveFailedAdd =>
+      'Не удалось сохранить событие. Попробуйте ещё раз.';
+
+  @override
+  String get eventSaveFailedRemove =>
+      'Не удалось убрать событие из сохранённых. Попробуйте ещё раз.';
+
+  @override
+  String get pendingSaveLabel => 'сохранением события';
 }

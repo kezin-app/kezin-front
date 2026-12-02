@@ -12,7 +12,8 @@ import 'package:shared/shared.dart';
 /// opens empty or with the Draft of the device (Story 105.1).
 ///
 /// `join` (BRQ-01 S2, A3, AC4, AC5) joins the event the guest chose and opens
-/// its page (Story 104.2).
+/// its page (Story 104.2). `save` (BRQ-03 A5) saves the event and opens its
+/// page (Story 104.8).
 void registerPendingActions(
   PendingActionRegistry registry,
   ClientRouteRegistry routes,
@@ -25,5 +26,7 @@ void registerPendingActions(
           routes.open(const CreateEventRouteContract()),
     ),
   );
-  registry.register(PendingAction.joinEventType, joinEventPendingAction());
+  registry
+    ..register(PendingAction.joinEventType, joinEventPendingAction())
+    ..register(PendingAction.saveEventType, saveEventPendingAction());
 }
