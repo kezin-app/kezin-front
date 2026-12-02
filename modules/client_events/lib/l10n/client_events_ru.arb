@@ -177,5 +177,21 @@
   "eventEditorPhotoUnreadable": "{filename} не подошло и было убрано",
   "eventEditorPhotoFailed": "{filename} не загрузилось. Попробуйте добавить снова.",
   "eventEditorPhotoDismiss": "Понятно",
-  "eventEditorErrorPhotoAlt": "Опишите это фото"
+  "eventEditorErrorPhotoAlt": "Опишите это фото",
+  "eventEditorPublish": "Опубликовать",
+  "eventEditorPublishFixFields": "Исправьте отмеченные поля. Черновик сохранён.",
+  "eventEditorPublished": "Встреча опубликована",
+  "eventEditorUnderReview": "Отправлено на проверку. Мы сообщим, когда будет решение.",
+  "eventEditorRestrictedTitle": "Сейчас нельзя публиковать встречи",
+  "eventEditorRestrictedDescription": "Организация встреч ограничена на вашем аккаунте. Черновик сохранён.",
+  "eventEditorRestrictedAppeal": "Обжаловать",
+  "eventEditorRestrictedClose": "Закрыть",
+  "eventEditorProhibitedTitle": "В публикации отказано",
+  "eventEditorProhibitedDescription": "Название или описание нарушает правило P19 Правил сообщества: встречи с сексуальной целью или для знакомств запрещены. Измените текст и попробуйте снова.",
+  "eventEditorProhibitedEdit": "Изменить текст",
+  "eventEditorPhotoInvalid": "Фото не подошло. Уберите его и добавьте снова.",
+  "eventEditorErrorPointMissing": "Выберите адрес из поиска, чтобы задать точку на карте",
+  "eventPageUnderReview": "На проверке",
+  "eventPageReturnedToDraft": "Возвращена в черновик",
+  "eventPageReturnReason": "Причина: {reason}"
 }

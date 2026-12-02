@@ -253,6 +253,11 @@ class _AppState extends State<App> {
   void initState() {
     super.initState();
     registerPendingActions(_pendingActions, _routeRegistry);
+    // The publication of an event runs the checks before a first
+    // publication through the same gate as the join (Story 105.4).
+    if (!sl.isRegistered<BeforeFirstJoinGate>()) {
+      sl.registerSingleton<BeforeFirstJoinGate>(_beforeFirstJoinGate);
+    }
     _sessionEnd.bind(_apiClientFactory);
     _accountState.bind(_apiClientFactory);
     // A link of a cold start opens once the user is known (Story 103.8).

@@ -162,8 +162,10 @@ void main() {
         const UpdateEventDraftParams(ownerId: 'u-1', draft: draft),
       );
 
-      expect(result, const Right<Failure, EventDraft>(draft));
-      verify(() => drafts.write('u-1', draft)).called(1);
+      final saved = result.getOrElse(() => const EventDraft());
+      expect(saved.copyWith(clientDraftId: null), draft);
+      expect(saved.clientDraftId, isNotNull);
+      verify(() => drafts.write('u-1', saved)).called(1);
     });
 
     test('applies rule A5 before keeping', () async {
@@ -188,6 +190,23 @@ void main() {
       verifyNever(() => drafts.write(any(), any()));
     });
 
+    test('assigns the idempotency key once and keeps it', () async {
+      final first = (await UpdateEventDraftUseCase(drafts)(
+        UpdateEventDraftParams(ownerId: 'u-1', draft: validDraft()),
+      )).getOrElse(() => const EventDraft());
+
+      expect(first.clientDraftId, isNotNull);
+
+      final second = (await UpdateEventDraftUseCase(drafts)(
+        UpdateEventDraftParams(
+          ownerId: 'u-1',
+          draft: first.copyWith(title: 'Another title'),
+        ),
+      )).getOrElse(() => const EventDraft());
+
+      expect(second.clientDraftId, first.clientDraftId);
+    });
+
     test('a failing store does not fail the edit', () async {
       when(() => drafts.write(any(), any())).thenThrow(StateError('boom'));
 
@@ -195,7 +214,12 @@ void main() {
         UpdateEventDraftParams(ownerId: 'u-1', draft: validDraft()),
       );
 
-      expect(result, Right<Failure, EventDraft>(validDraft()));
+      expect(
+        result
+            .getOrElse(() => const EventDraft())
+            .copyWith(clientDraftId: null),
+        validDraft(),
+      );
     });
   });
 

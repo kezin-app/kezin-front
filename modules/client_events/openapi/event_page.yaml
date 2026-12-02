@@ -104,6 +104,10 @@ components:
             $ref: '#/components/schemas/MediaImage'
         organizer:
           $ref: '#/components/schemas/EventOrganizer'
+        return_reason:
+          type:
+          - string
+          - 'null'
         cancellation:
           oneOf:
           - $ref: '#/components/schemas/EventCancellation'

@@ -177,5 +177,21 @@
   "eventEditorPhotoUnreadable": "{filename} жарамады және алынып тасталды",
   "eventEditorPhotoFailed": "{filename} жүктелмеді. Қайта қосып көріңіз.",
   "eventEditorPhotoDismiss": "Түсінікті",
-  "eventEditorErrorPhotoAlt": "Осы фотоны сипаттаңыз"
+  "eventEditorErrorPhotoAlt": "Осы фотоны сипаттаңыз",
+  "eventEditorPublish": "Жариялау",
+  "eventEditorPublishFixFields": "Белгіленген өрістерді түзетіңіз. Жоба сақталды.",
+  "eventEditorPublished": "Кездесу жарияланды",
+  "eventEditorUnderReview": "Қарауға жіберілді. Шешім шыққанда хабарлаймыз.",
+  "eventEditorRestrictedTitle": "Қазір кездесу жариялауға болмайды",
+  "eventEditorRestrictedDescription": "Аккаунтыңызда кездесу ұйымдастыру шектелген. Жоба сақталды.",
+  "eventEditorRestrictedAppeal": "Шағымдану",
+  "eventEditorRestrictedClose": "Жабу",
+  "eventEditorProhibitedTitle": "Жариялаудан бас тартылды",
+  "eventEditorProhibitedDescription": "Атауы немесе сипаттамасы Қауымдастық ережелерінің P19 ережесін бұзады: жыныстық мақсаттағы немесе танысуға арналған кездесулерге тыйым салынған. Мәтінді өзгертіп, қайта көріңіз.",
+  "eventEditorProhibitedEdit": "Мәтінді өзгерту",
+  "eventEditorPhotoInvalid": "Фото жарамады. Оны алып тастап, қайта қосыңыз.",
+  "eventEditorErrorPointMissing": "Картадағы нүктені қою үшін мекенжайды іздеуден таңдаңыз",
+  "eventPageUnderReview": "Қарауда",
+  "eventPageReturnedToDraft": "Жобаға қайтарылды",
+  "eventPageReturnReason": "Себебі: {reason}"
 }

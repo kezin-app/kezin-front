@@ -44,6 +44,7 @@ extension EventDetailResponseMapper on api.EventDetailResponse {
           ? null
           : organizer.toEntity(),
       cancelReasonLabel: cancellation?.reasonLabel,
+      returnReason: returnReason,
     );
   }
 }

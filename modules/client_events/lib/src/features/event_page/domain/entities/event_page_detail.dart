@@ -35,6 +35,7 @@ class EventPageDetail extends Equatable {
     this.costOutside,
     this.organizer,
     this.cancelReasonLabel,
+    this.returnReason,
   });
 
   final String eventId;
@@ -71,6 +72,9 @@ class EventPageDetail extends Equatable {
   final EventCostOutside? costOutside;
   final EventOrganizerInfo? organizer;
   final String? cancelReasonLabel;
+
+  /// Why a moderator returned the event to Draft (BRQ-04 S4.2).
+  final String? returnReason;
 
   /// People going, the organizer included (D-4): `joined_count + 1`.
   int? get participants {
@@ -113,5 +117,6 @@ class EventPageDetail extends Equatable {
     costOutside,
     organizer,
     cancelReasonLabel,
+    returnReason,
   ];
 }

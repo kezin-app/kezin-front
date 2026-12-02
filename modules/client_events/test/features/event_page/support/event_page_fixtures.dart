@@ -93,6 +93,7 @@ EventPageDetail eventDetail({
     attendanceRatePercent: 80,
   ),
   String? cancelReasonLabel,
+  String? returnReason,
 }) => EventPageDetail(
   eventId: 'e-1',
   title: 'Sunday hike to Kok-Zhailau',
@@ -122,6 +123,7 @@ EventPageDetail eventDetail({
   equipment: 'Trekking shoes',
   organizer: organizer,
   cancelReasonLabel: cancelReasonLabel,
+  returnReason: returnReason,
 );
 
 const catalogPlace = EventCatalogPlace(
