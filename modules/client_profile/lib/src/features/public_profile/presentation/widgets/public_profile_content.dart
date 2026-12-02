@@ -24,7 +24,7 @@ class PublicProfileContent extends StatelessWidget {
   final PublicProfile profile;
   final VoidCallback onBack;
 
-  /// "More": report the person (BRQ-11 S1; never offered for the own
+  /// "More": report or block the person (BRQ-11 S1; never offered for the own
   /// profile, which has its own screen). The entry shows only while the
   /// client app registers the report route.
   void _openMenu(BuildContext context) {
@@ -35,11 +35,22 @@ class PublicProfileContent extends StatelessWidget {
       subject: profile.displayName,
     );
     final l10n = context.l10n;
+    final block = BlockRouteContract(
+      userId: profile.userId,
+      name: profile.displayName,
+      avatarUrl: profile.avatar?.url,
+    );
     final items = [
       if (registry.canOpen(report))
         KezinMenuItem(
           label: l10n.publicProfileReport,
           onSelected: () => registry.open(report),
+        ),
+      if (registry.canOpen(block))
+        KezinMenuItem(
+          label: l10n.publicProfileBlock(profile.displayName),
+          destructive: true,
+          onSelected: () => registry.open(block),
         ),
     ];
     if (items.isEmpty) return;

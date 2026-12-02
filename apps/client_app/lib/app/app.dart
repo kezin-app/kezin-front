@@ -85,6 +85,8 @@ class _AppState extends State<App> {
     openAppeal: _openAppeal,
     openReportCase: _openReportCase,
     openModerationDecision: _openModerationDecision,
+    openBlock: _openBlock,
+    openBlockedUsers: _openBlockedUsers,
     isSignedIn: () => _userBloc.state.user != null,
     openPublicProfile: _openPublicProfile,
     openProfileWall: _openProfileWall,
@@ -347,6 +349,13 @@ class _AppState extends State<App> {
   /// The appeal form of a decision (Story 111.3).
   void _openAppeal(AppealRouteContract contract) =>
       unawaited(_appRouter.push(AppealFormRoute(contract: contract)));
+
+  /// The block confirmation (Story 111.4).
+  void _openBlock(BlockRouteContract contract) =>
+      unawaited(_appRouter.push(BlockConfirmationRoute(contract: contract)));
+
+  void _openBlockedUsers() =>
+      unawaited(_appRouter.push(const BlockedUsersRoute()));
 
   void _openReportCase(String caseId) =>
       unawaited(_appRouter.push(ReportCaseRoute(caseId: caseId)));

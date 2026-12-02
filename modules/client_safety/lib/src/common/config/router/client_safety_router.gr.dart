@@ -60,6 +60,71 @@ class AppealFormRouteArgs {
 }
 
 /// generated route for
+/// [BlockConfirmationScreen]
+class BlockConfirmationRoute extends PageRouteInfo<BlockConfirmationRouteArgs> {
+  BlockConfirmationRoute({
+    required BlockRouteContract contract,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         BlockConfirmationRoute.name,
+         args: BlockConfirmationRouteArgs(contract: contract, key: key),
+         initialChildren: children,
+       );
+
+  static const String name = 'BlockConfirmationRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<BlockConfirmationRouteArgs>();
+      return WrappedRoute(
+        child: BlockConfirmationScreen(contract: args.contract, key: args.key),
+      );
+    },
+  );
+}
+
+class BlockConfirmationRouteArgs {
+  const BlockConfirmationRouteArgs({required this.contract, this.key});
+
+  final BlockRouteContract contract;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'BlockConfirmationRouteArgs{contract: $contract, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! BlockConfirmationRouteArgs) return false;
+    return contract == other.contract && key == other.key;
+  }
+
+  @override
+  int get hashCode => contract.hashCode ^ key.hashCode;
+}
+
+/// generated route for
+/// [BlockedUsersScreen]
+class BlockedUsersRoute extends PageRouteInfo<void> {
+  const BlockedUsersRoute({List<PageRouteInfo>? children})
+    : super(BlockedUsersRoute.name, initialChildren: children);
+
+  static const String name = 'BlockedUsersRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return WrappedRoute(child: const BlockedUsersScreen());
+    },
+  );
+}
+
+/// generated route for
 /// [GuestComplaintScreen]
 class GuestComplaintRoute extends PageRouteInfo<GuestComplaintRouteArgs> {
   GuestComplaintRoute({

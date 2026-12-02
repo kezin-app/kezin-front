@@ -6,4 +6,6 @@ abstract final class ClientSafetyNavigationPaths {
   static const String reportCase = '/report-case';
   static const String decision = '/decision';
   static const String appeal = '/appeal';
+  static const String block = '/block';
+  static const String blockedUsers = '/blocked-users';
 }

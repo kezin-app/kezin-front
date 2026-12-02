@@ -846,5 +846,7 @@
   "@requestDetailActionFailed": {
     "description": "Shown when a request action fails."
   },
-  "publicProfileReport": "Report"
+  "publicProfileReport": "Report",
+  "publicProfileBlock": "Block {name}",
+  "@publicProfileBlock": {"placeholders": {"name": {"type": "String"}}}
 }
