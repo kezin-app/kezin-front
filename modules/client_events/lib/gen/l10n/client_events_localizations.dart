@@ -1357,6 +1357,192 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'Not now'**
   String get pendingJoinFullCancel;
+
+  /// Title of the private link screen (BRQ-07 S3).
+  ///
+  /// In en, this message translates to:
+  /// **'Invite link'**
+  String get privateLinkTitle;
+
+  /// Error state title.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the link'**
+  String get privateLinkLoadErrorTitle;
+
+  /// Error state description.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get privateLinkLoadErrorDescription;
+
+  /// Retry of the error state.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get privateLinkRetry;
+
+  /// Empty state title.
+  ///
+  /// In en, this message translates to:
+  /// **'No invite link yet'**
+  String get privateLinkEmptyTitle;
+
+  /// Empty state description.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a link and send it to the people you want to invite. It works until the event starts.'**
+  String get privateLinkEmptyDescription;
+
+  /// Creates the link.
+  ///
+  /// In en, this message translates to:
+  /// **'Create link'**
+  String get privateLinkCreate;
+
+  /// Effective end of the link.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until {date}, {time}'**
+  String privateLinkValidUntil(DateTime date, DateTime time);
+
+  /// Joins through the link, no limit.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No one has joined with it yet} =1{1 person joined with it} other{{count} people joined with it}}'**
+  String privateLinkUses(int count);
+
+  /// Joins through the link with a limit.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max} joins used'**
+  String privateLinkUsesOf(int count, int max);
+
+  /// Opens the system share sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Share link'**
+  String get privateLinkShare;
+
+  /// Copies the link.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy link'**
+  String get privateLinkCopy;
+
+  /// Snackbar after copying.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get privateLinkCopied;
+
+  /// Optional expiry date field.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry date'**
+  String get privateLinkExpiryLabel;
+
+  /// Helper of the expiry date.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. The link never works after the event starts.'**
+  String get privateLinkExpiryHelper;
+
+  /// Confirm of the date picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get privateLinkPickerConfirm;
+
+  /// Use limit field.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of joins'**
+  String get privateLinkMaxUsesLabel;
+
+  /// Helper of the use limit.
+  ///
+  /// In en, this message translates to:
+  /// **'0 means no limit.'**
+  String get privateLinkMaxUsesHelper;
+
+  /// Saves the expiry date and use limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Save limits'**
+  String get privateLinkSaveLimits;
+
+  /// Regenerates the link.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new link'**
+  String get privateLinkRegenerate;
+
+  /// Dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new link?'**
+  String get privateLinkRegenerateTitle;
+
+  /// Dialog description.
+  ///
+  /// In en, this message translates to:
+  /// **'The old link stops working at once.'**
+  String get privateLinkRegenerateDescription;
+
+  /// Revokes the link.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke link'**
+  String get privateLinkRevoke;
+
+  /// Dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke the link?'**
+  String get privateLinkRevokeTitle;
+
+  /// Dialog description.
+  ///
+  /// In en, this message translates to:
+  /// **'The link stops working at once. You can create a new one later.'**
+  String get privateLinkRevokeDescription;
+
+  /// Dismisses the dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get privateLinkCancel;
+
+  /// Refusal PRIVATE_LINK_EXPIRY_INVALID.
+  ///
+  /// In en, this message translates to:
+  /// **'The expiry date must be in the future and before the event starts.'**
+  String get privateLinkErrorExpiry;
+
+  /// Refusal PRIVATE_LINK_MAX_USES_BELOW_USES.
+  ///
+  /// In en, this message translates to:
+  /// **'The limit cannot be lower than the number of people who already joined.'**
+  String get privateLinkErrorMaxUses;
+
+  /// Refusal after the event started.
+  ///
+  /// In en, this message translates to:
+  /// **'The event has started, so its link can no longer be changed.'**
+  String get privateLinkErrorStarted;
+
+  /// No network.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Try again.'**
+  String get privateLinkErrorOffline;
+
+  /// Any other failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get privateLinkErrorGeneric;
 }
 
 class _ClientEventsLocalizationsDelegate

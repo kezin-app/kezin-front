@@ -771,4 +771,126 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
 
   @override
   String get pendingJoinFullCancel => 'Не сейчас';
+
+  @override
+  String get privateLinkTitle => 'Ссылка-приглашение';
+
+  @override
+  String get privateLinkLoadErrorTitle => 'Не удалось загрузить ссылку';
+
+  @override
+  String get privateLinkLoadErrorDescription =>
+      'Проверьте соединение и попробуйте снова.';
+
+  @override
+  String get privateLinkRetry => 'Повторить';
+
+  @override
+  String get privateLinkEmptyTitle => 'Ссылки-приглашения пока нет';
+
+  @override
+  String get privateLinkEmptyDescription =>
+      'Создайте ссылку и отправьте её тем, кого хотите пригласить. Она работает до начала встречи.';
+
+  @override
+  String get privateLinkCreate => 'Создать ссылку';
+
+  @override
+  String privateLinkValidUntil(DateTime date, DateTime time) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.Hm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'Действует до $dateString, $timeString';
+  }
+
+  @override
+  String privateLinkUses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'По ней присоединились $count человека',
+      many: 'По ней присоединились $count человек',
+      few: 'По ней присоединились $count человека',
+      one: 'По ней присоединился 1 человек',
+      zero: 'По ней ещё никто не присоединился',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String privateLinkUsesOf(int count, int max) {
+    return 'Присоединились $count из $max';
+  }
+
+  @override
+  String get privateLinkShare => 'Поделиться ссылкой';
+
+  @override
+  String get privateLinkCopy => 'Скопировать ссылку';
+
+  @override
+  String get privateLinkCopied => 'Скопировано';
+
+  @override
+  String get privateLinkExpiryLabel => 'Дата окончания';
+
+  @override
+  String get privateLinkExpiryHelper =>
+      'Необязательно. После начала встречи ссылка не работает в любом случае.';
+
+  @override
+  String get privateLinkPickerConfirm => 'Готово';
+
+  @override
+  String get privateLinkMaxUsesLabel => 'Число присоединений';
+
+  @override
+  String get privateLinkMaxUsesHelper => '0 означает без ограничения.';
+
+  @override
+  String get privateLinkSaveLimits => 'Сохранить ограничения';
+
+  @override
+  String get privateLinkRegenerate => 'Создать новую ссылку';
+
+  @override
+  String get privateLinkRegenerateTitle => 'Создать новую ссылку?';
+
+  @override
+  String get privateLinkRegenerateDescription =>
+      'Старая ссылка сразу перестанет работать.';
+
+  @override
+  String get privateLinkRevoke => 'Отозвать ссылку';
+
+  @override
+  String get privateLinkRevokeTitle => 'Отозвать ссылку?';
+
+  @override
+  String get privateLinkRevokeDescription =>
+      'Ссылка сразу перестанет работать. Позже можно создать новую.';
+
+  @override
+  String get privateLinkCancel => 'Отмена';
+
+  @override
+  String get privateLinkErrorExpiry =>
+      'Дата окончания должна быть в будущем и до начала встречи.';
+
+  @override
+  String get privateLinkErrorMaxUses =>
+      'Лимит не может быть меньше числа уже присоединившихся.';
+
+  @override
+  String get privateLinkErrorStarted =>
+      'Встреча уже началась, ссылку больше нельзя изменить.';
+
+  @override
+  String get privateLinkErrorOffline => 'Нет соединения. Попробуйте снова.';
+
+  @override
+  String get privateLinkErrorGeneric =>
+      'Что-то пошло не так. Попробуйте снова.';
 }

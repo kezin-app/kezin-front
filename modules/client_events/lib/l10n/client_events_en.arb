@@ -1018,5 +1018,152 @@
   "pendingJoinFullCancel": "Not now",
   "@pendingJoinFullCancel": {
     "description": "Declines the waitlist join of the resume prompt."
+  },
+  "privateLinkTitle": "Invite link",
+  "@privateLinkTitle": {
+    "description": "Title of the private link screen (BRQ-07 S3)."
+  },
+  "privateLinkLoadErrorTitle": "Could not load the link",
+  "@privateLinkLoadErrorTitle": {
+    "description": "Error state title."
+  },
+  "privateLinkLoadErrorDescription": "Check your connection and try again.",
+  "@privateLinkLoadErrorDescription": {
+    "description": "Error state description."
+  },
+  "privateLinkRetry": "Try again",
+  "@privateLinkRetry": {
+    "description": "Retry of the error state."
+  },
+  "privateLinkEmptyTitle": "No invite link yet",
+  "@privateLinkEmptyTitle": {
+    "description": "Empty state title."
+  },
+  "privateLinkEmptyDescription": "Create a link and send it to the people you want to invite. It works until the event starts.",
+  "@privateLinkEmptyDescription": {
+    "description": "Empty state description."
+  },
+  "privateLinkCreate": "Create link",
+  "@privateLinkCreate": {
+    "description": "Creates the link."
+  },
+  "privateLinkValidUntil": "Valid until {date}, {time}",
+  "@privateLinkValidUntil": {
+    "description": "Effective end of the link.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMd"
+      },
+      "time": {
+        "type": "DateTime",
+        "format": "Hm"
+      }
+    }
+  },
+  "privateLinkUses": "{count, plural, =0{No one has joined with it yet} =1{1 person joined with it} other{{count} people joined with it}}",
+  "@privateLinkUses": {
+    "description": "Joins through the link, no limit.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "privateLinkUsesOf": "{count} of {max} joins used",
+  "@privateLinkUsesOf": {
+    "description": "Joins through the link with a limit.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "privateLinkShare": "Share link",
+  "@privateLinkShare": {
+    "description": "Opens the system share sheet."
+  },
+  "privateLinkCopy": "Copy link",
+  "@privateLinkCopy": {
+    "description": "Copies the link."
+  },
+  "privateLinkCopied": "Copied",
+  "@privateLinkCopied": {
+    "description": "Snackbar after copying."
+  },
+  "privateLinkExpiryLabel": "Expiry date",
+  "@privateLinkExpiryLabel": {
+    "description": "Optional expiry date field."
+  },
+  "privateLinkExpiryHelper": "Optional. The link never works after the event starts.",
+  "@privateLinkExpiryHelper": {
+    "description": "Helper of the expiry date."
+  },
+  "privateLinkPickerConfirm": "Done",
+  "@privateLinkPickerConfirm": {
+    "description": "Confirm of the date picker."
+  },
+  "privateLinkMaxUsesLabel": "Number of joins",
+  "@privateLinkMaxUsesLabel": {
+    "description": "Use limit field."
+  },
+  "privateLinkMaxUsesHelper": "0 means no limit.",
+  "@privateLinkMaxUsesHelper": {
+    "description": "Helper of the use limit."
+  },
+  "privateLinkSaveLimits": "Save limits",
+  "@privateLinkSaveLimits": {
+    "description": "Saves the expiry date and use limit."
+  },
+  "privateLinkRegenerate": "Create a new link",
+  "@privateLinkRegenerate": {
+    "description": "Regenerates the link."
+  },
+  "privateLinkRegenerateTitle": "Create a new link?",
+  "@privateLinkRegenerateTitle": {
+    "description": "Dialog title."
+  },
+  "privateLinkRegenerateDescription": "The old link stops working at once.",
+  "@privateLinkRegenerateDescription": {
+    "description": "Dialog description."
+  },
+  "privateLinkRevoke": "Revoke link",
+  "@privateLinkRevoke": {
+    "description": "Revokes the link."
+  },
+  "privateLinkRevokeTitle": "Revoke the link?",
+  "@privateLinkRevokeTitle": {
+    "description": "Dialog title."
+  },
+  "privateLinkRevokeDescription": "The link stops working at once. You can create a new one later.",
+  "@privateLinkRevokeDescription": {
+    "description": "Dialog description."
+  },
+  "privateLinkCancel": "Cancel",
+  "@privateLinkCancel": {
+    "description": "Dismisses the dialog."
+  },
+  "privateLinkErrorExpiry": "The expiry date must be in the future and before the event starts.",
+  "@privateLinkErrorExpiry": {
+    "description": "Refusal PRIVATE_LINK_EXPIRY_INVALID."
+  },
+  "privateLinkErrorMaxUses": "The limit cannot be lower than the number of people who already joined.",
+  "@privateLinkErrorMaxUses": {
+    "description": "Refusal PRIVATE_LINK_MAX_USES_BELOW_USES."
+  },
+  "privateLinkErrorStarted": "The event has started, so its link can no longer be changed.",
+  "@privateLinkErrorStarted": {
+    "description": "Refusal after the event started."
+  },
+  "privateLinkErrorOffline": "No connection. Try again.",
+  "@privateLinkErrorOffline": {
+    "description": "No network."
+  },
+  "privateLinkErrorGeneric": "Something went wrong. Try again.",
+  "@privateLinkErrorGeneric": {
+    "description": "Any other failure."
   }
 }
