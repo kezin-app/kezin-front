@@ -39,5 +39,8 @@
     }
   },
   "chatNotSent": "Сообщение не отправлено",
-  "chatReadOnlyNotice": "Чат только что закрылся"
+  "chatReadOnlyNotice": "Чат только что закрылся",
+  "chatMessageReport": "Пожаловаться",
+  "chatMessageBlock": "Заблокировать: {name}",
+  "@chatMessageBlock": {"placeholders": {"name": {"type": "String"}}}
 }

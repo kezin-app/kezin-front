@@ -17,6 +17,7 @@ class ReportDraft extends Equatable {
     this.offlineDate,
     this.contactAllowed = false,
     this.isDepictedPerson = false,
+    this.alsoBlockUserId,
   });
 
   final ReportTargetKind kind;
@@ -34,6 +35,11 @@ class ReportDraft extends Equatable {
   /// Category R13 on an image: the reporter is the identifiable person.
   final bool isDepictedPerson;
 
+  /// "Also block this user" of a message report: the author to block once
+  /// the report is received (BRQ-09 S2 step 1, A8). Blocking needs the
+  /// network and is not queued with the report.
+  final String? alsoBlockUserId;
+
   @override
   List<Object?> get props => [
     kind,
@@ -46,5 +52,6 @@ class ReportDraft extends Equatable {
     offlineDate,
     contactAllowed,
     isDepictedPerson,
+    alsoBlockUserId,
   ];
 }

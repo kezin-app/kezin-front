@@ -68,6 +68,7 @@ abstract final class ChatMapper {
       messageId: id,
       createdAt: createdAt,
       authorName: (author?['display_name'] ?? '') as String,
+      authorId: author?['user_id'] as String?,
       authorIsOrganizer: json['author_is_organizer'] as bool? ?? false,
       isOwn: json['is_own'] as bool? ?? false,
       text: json['text'] as String? ?? '',
