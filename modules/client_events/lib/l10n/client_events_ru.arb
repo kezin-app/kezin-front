@@ -290,5 +290,14 @@
   "privateLinkErrorMaxUses": "Лимит не может быть меньше числа уже присоединившихся.",
   "privateLinkErrorStarted": "Встреча уже началась, ссылку больше нельзя изменить.",
   "privateLinkErrorOffline": "Нет соединения. Попробуйте снова.",
-  "privateLinkErrorGeneric": "Что-то пошло не так. Попробуйте снова."
+  "privateLinkErrorGeneric": "Что-то пошло не так. Попробуйте снова.",
+  "eventMembersTitle": "Участники",
+  "eventMembersOrganizer": "Организатор",
+  "eventMembersLoading": "Загружаем участников",
+  "eventMembersShowMore": "Показать ещё",
+  "eventShare": "Поделиться",
+  "eventShareAskOrganizer": "Попросите организатора прислать приглашение",
+  "eventShareNoLinkTitle": "Ссылки-приглашения пока нет",
+  "eventShareNoLinkDescription": "Создайте ссылку, чтобы поделиться этой закрытой встречей.",
+  "eventShareCreateLink": "Создать ссылку"
 }

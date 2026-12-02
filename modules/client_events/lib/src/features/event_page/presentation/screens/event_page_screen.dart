@@ -3,13 +3,17 @@ import 'dart:async';
 import 'package:auto_route/auto_route.dart';
 import 'package:client_events/src/common/config/router/client_events_router.dart';
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
+import 'package:client_events/src/features/event_page/presentation/blocs/event_members/event_members_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/event_page/event_page_bloc.dart';
+import 'package:client_events/src/features/event_page/presentation/blocs/event_share/event_share_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/participation/participation_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/helpers/event_page_links.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_action_bar.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_author_actions_bar.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_chat_entry.dart';
+import 'package:client_events/src/features/event_page/presentation/widgets/event_page_members.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_page_view.dart';
+import 'package:client_events/src/features/event_page/presentation/widgets/event_share_button.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/participation_effects.dart';
 import 'package:design_system/ui_mobile.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -40,6 +44,9 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
           param2: context.read<BeforeFirstJoinGate>(),
         ),
       ),
+      BlocProvider(
+        create: (context) => context.di<EventShareBloc>(param1: eventId),
+      ),
     ],
     child: this,
   );
@@ -50,11 +57,19 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
       appBar: KezinAppBar(
         title: context.l10n.eventPageTitle,
         onBack: () => unawaited(context.router.maybePop()),
+        actions: const [EventShareButton()],
       ),
       body: EventPageView(
         onBack: () => unawaited(context.router.maybePop()),
         onRoute: (point) => unawaited(openRoute(point)),
         onAttributionTap: () => unawaited(openMapAttribution()),
+        membersBuilder: (context, event) => BlocProvider(
+          key: ValueKey('members-${event.eventId}'),
+          create: (context) =>
+              context.di<EventMembersBloc>(param1: event.eventId)
+                ..add(const EventMembersEvent.started()),
+          child: const EventPageMembers(),
+        ),
         actionBuilder: (context, event) => Column(
           mainAxisSize: MainAxisSize.min,
           children: [

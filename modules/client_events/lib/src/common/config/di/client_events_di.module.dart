@@ -8,6 +8,18 @@ import 'dart:async' as _i687;
 
 import 'package:client_events/src/common/invitations/data/api/kezin_invitations_api.dart'
     as _i769;
+import 'package:client_events/src/common/invitations/data/datasources/invitation_remote_data_source.dart'
+    as _i689;
+import 'package:client_events/src/common/invitations/data/di/invitation_api_module.dart'
+    as _i990;
+import 'package:client_events/src/common/invitations/data/repositories/invitation_repository_impl.dart'
+    as _i467;
+import 'package:client_events/src/common/invitations/data/services/share_plus_system_share.dart'
+    as _i307;
+import 'package:client_events/src/common/invitations/domain/repositories/invitation_repository.dart'
+    as _i683;
+import 'package:client_events/src/common/invitations/domain/repositories/system_share.dart'
+    as _i221;
 import 'package:client_events/src/common/participation/data/api/kezin_participation_api.dart'
     as _i540;
 import 'package:client_events/src/features/event_editor/data/api/event_edit/kezin_event_edit_api.dart'
@@ -99,11 +111,15 @@ import 'package:client_events/src/features/event_page/data/datasources/participa
 import 'package:client_events/src/features/event_page/data/di/event_page_api_module.dart'
     as _i989;
 import 'package:client_events/src/features/event_page/data/di/participation_api_module.dart'
-    as _i990;
+    as _i991;
+import 'package:client_events/src/features/event_page/data/repositories/event_members_repository_impl.dart'
+    as _i31;
 import 'package:client_events/src/features/event_page/data/repositories/event_page_repository_impl.dart'
     as _i925;
 import 'package:client_events/src/features/event_page/data/repositories/participation_repository_impl.dart'
     as _i89;
+import 'package:client_events/src/features/event_page/domain/repositories/event_members_repository.dart'
+    as _i71;
 import 'package:client_events/src/features/event_page/domain/repositories/event_page_repository.dart'
     as _i446;
 import 'package:client_events/src/features/event_page/domain/repositories/participation_repository.dart'
@@ -124,22 +140,18 @@ import 'package:client_events/src/features/event_page/domain/usecases/leave_even
     as _i997;
 import 'package:client_events/src/features/event_page/domain/usecases/leave_waitlist_use_case.dart'
     as _i230;
+import 'package:client_events/src/features/event_page/domain/usecases/list_event_members_use_case.dart'
+    as _i11;
+import 'package:client_events/src/features/event_page/domain/usecases/share_event_use_case.dart'
+    as _i591;
+import 'package:client_events/src/features/event_page/presentation/blocs/event_members/event_members_bloc.dart'
+    as _i644;
 import 'package:client_events/src/features/event_page/presentation/blocs/event_page/event_page_bloc.dart'
     as _i296;
+import 'package:client_events/src/features/event_page/presentation/blocs/event_share/event_share_bloc.dart'
+    as _i692;
 import 'package:client_events/src/features/event_page/presentation/blocs/participation/participation_bloc.dart'
     as _i46;
-import 'package:client_events/src/features/sharing/data/datasources/invitation_remote_data_source.dart'
-    as _i866;
-import 'package:client_events/src/features/sharing/data/di/invitation_api_module.dart'
-    as _i14;
-import 'package:client_events/src/features/sharing/data/repositories/invitation_repository_impl.dart'
-    as _i667;
-import 'package:client_events/src/features/sharing/data/services/share_plus_system_share.dart'
-    as _i194;
-import 'package:client_events/src/features/sharing/domain/repositories/invitation_repository.dart'
-    as _i172;
-import 'package:client_events/src/features/sharing/domain/repositories/system_share.dart'
-    as _i948;
 import 'package:client_events/src/features/sharing/domain/usecases/create_private_link_use_case.dart'
     as _i471;
 import 'package:client_events/src/features/sharing/domain/usecases/get_private_link_use_case.dart'
@@ -160,15 +172,21 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
   // initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
+    final invitationApiModule = _$InvitationApiModule();
     final eventEditApiModule = _$EventEditApiModule();
     final eventMediaApiModule = _$EventMediaApiModule();
     final eventPlaceApiModule = _$EventPlaceApiModule();
     final eventPublishApiModule = _$EventPublishApiModule();
     final eventPageApiModule = _$EventPageApiModule();
     final participationApiModule = _$ParticipationApiModule();
-    final invitationApiModule = _$InvitationApiModule();
+    gh.singleton<_i221.SystemShare>(() => const _i307.SharePlusSystemShare());
     gh.singleton<_i346.EventPhotoPicker>(
       () => const _i733.ImagePickerEventPhotoPicker(),
+    );
+    gh.lazySingleton<_i769.KezinInvitationsApi>(
+      () => invitationApiModule.invitationsApi(
+        gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
+      ),
     );
     gh.lazySingleton<_i159.KezinEventEditApi>(
       () => eventEditApiModule.eventEditApi(
@@ -200,11 +218,6 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
       ),
     );
-    gh.lazySingleton<_i769.KezinInvitationsApi>(
-      () => invitationApiModule.invitationsApi(
-        gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
-      ),
-    );
     gh.singleton<_i309.EventDraftRepository>(
       () => _i514.LocalEventDraftRepository(gh<_i494.LocalStorage>()),
     );
@@ -213,7 +226,6 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
         gh<_i540.KezinParticipationApi>(),
       ),
     );
-    gh.singleton<_i948.SystemShare>(() => const _i194.SharePlusSystemShare());
     gh.singleton<_i285.EventPageRemoteDataSource>(
       () => _i285.EventPageRemoteDataSourceImpl(gh<_i283.KezinEventPageApi>()),
     );
@@ -234,12 +246,11 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
       () =>
           _i902.EventEditRepositoryImpl(gh<_i310.EventEditRemoteDataSource>()),
     );
-    gh.singleton<_i866.InvitationRemoteDataSource>(
-      () =>
-          _i866.InvitationRemoteDataSourceImpl(gh<_i769.KezinInvitationsApi>()),
-    );
     gh.lazySingleton<_i1008.PickEventPhotosUseCase>(
       () => _i1008.PickEventPhotosUseCase(gh<_i346.EventPhotoPicker>()),
+    );
+    gh.singleton<_i71.EventMembersRepository>(
+      () => _i31.EventMembersRepositoryImpl(gh<_i540.KezinParticipationApi>()),
     );
     gh.singleton<_i932.EventPhotoRemoteDataSource>(
       () =>
@@ -257,6 +268,10 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
       () => _i905.EventPublishRemoteDataSourceImpl(
         gh<_i209.KezinEventPublishApi>(),
       ),
+    );
+    gh.singleton<_i689.InvitationRemoteDataSource>(
+      () =>
+          _i689.InvitationRemoteDataSourceImpl(gh<_i769.KezinInvitationsApi>()),
     );
     gh.lazySingleton<_i288.LoadEventForEditUseCase>(
       () => _i288.LoadEventForEditUseCase(
@@ -321,6 +336,14 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
         gh<_i789.EventPlaceRepository>(),
       ),
     );
+    gh.lazySingleton<_i11.ListEventMembersUseCase>(
+      () => _i11.ListEventMembersUseCase(gh<_i71.EventMembersRepository>()),
+    );
+    gh.singleton<_i683.InvitationRepository>(
+      () => _i467.InvitationRepositoryImpl(
+        gh<_i689.InvitationRemoteDataSource>(),
+      ),
+    );
     gh.lazySingleton<_i175.PublishEventUseCase>(
       () => _i175.PublishEventUseCase(
         gh<_i811.BeforeFirstJoinGate>(),
@@ -329,26 +352,36 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
         gh<_i309.EventDraftRepository>(),
       ),
     );
-    gh.singleton<_i172.InvitationRepository>(
-      () => _i667.InvitationRepositoryImpl(
-        gh<_i866.InvitationRemoteDataSource>(),
+    gh.lazySingleton<_i591.ShareEventUseCase>(
+      () => _i591.ShareEventUseCase(
+        gh<_i683.InvitationRepository>(),
+        gh<_i221.SystemShare>(),
       ),
     );
     gh.lazySingleton<_i471.CreatePrivateLinkUseCase>(
-      () => _i471.CreatePrivateLinkUseCase(gh<_i172.InvitationRepository>()),
+      () => _i471.CreatePrivateLinkUseCase(gh<_i683.InvitationRepository>()),
     );
     gh.lazySingleton<_i688.GetPrivateLinkUseCase>(
-      () => _i688.GetPrivateLinkUseCase(gh<_i172.InvitationRepository>()),
+      () => _i688.GetPrivateLinkUseCase(gh<_i683.InvitationRepository>()),
     );
     gh.lazySingleton<_i638.RegeneratePrivateLinkUseCase>(
       () =>
-          _i638.RegeneratePrivateLinkUseCase(gh<_i172.InvitationRepository>()),
+          _i638.RegeneratePrivateLinkUseCase(gh<_i683.InvitationRepository>()),
     );
     gh.lazySingleton<_i635.RevokePrivateLinkUseCase>(
-      () => _i635.RevokePrivateLinkUseCase(gh<_i172.InvitationRepository>()),
+      () => _i635.RevokePrivateLinkUseCase(gh<_i683.InvitationRepository>()),
     );
     gh.lazySingleton<_i864.UpdatePrivateLinkUseCase>(
-      () => _i864.UpdatePrivateLinkUseCase(gh<_i172.InvitationRepository>()),
+      () => _i864.UpdatePrivateLinkUseCase(gh<_i683.InvitationRepository>()),
+    );
+    gh.factoryParam<_i692.EventShareBloc, String, dynamic>(
+      (
+        eventId,
+        _,
+      ) => _i692.EventShareBloc(
+        eventId,
+        gh<_i591.ShareEventUseCase>(),
+      ),
     );
     gh.singleton<_i788.EventPhotoRepository>(
       () => _i226.EventPhotoRepositoryImpl(
@@ -357,6 +390,15 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
     );
     gh.lazySingleton<_i748.GetEventPageUseCase>(
       () => _i748.GetEventPageUseCase(gh<_i446.EventPageRepository>()),
+    );
+    gh.factoryParam<_i644.EventMembersBloc, String, dynamic>(
+      (
+        eventId,
+        _,
+      ) => _i644.EventMembersBloc(
+        eventId,
+        gh<_i11.ListEventMembersUseCase>(),
+      ),
     );
     gh.lazySingleton<_i1033.GetEventPlaceUseCase>(
       () => _i1033.GetEventPlaceUseCase(gh<_i789.EventPlaceRepository>()),
@@ -436,6 +478,8 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
   }
 }
 
+class _$InvitationApiModule extends _i990.InvitationApiModule {}
+
 class _$EventEditApiModule extends _i327.EventEditApiModule {}
 
 class _$EventMediaApiModule extends _i581.EventMediaApiModule {}
@@ -446,6 +490,4 @@ class _$EventPublishApiModule extends _i936.EventPublishApiModule {}
 
 class _$EventPageApiModule extends _i989.EventPageApiModule {}
 
-class _$ParticipationApiModule extends _i990.ParticipationApiModule {}
-
-class _$InvitationApiModule extends _i14.InvitationApiModule {}
+class _$ParticipationApiModule extends _i991.ParticipationApiModule {}
