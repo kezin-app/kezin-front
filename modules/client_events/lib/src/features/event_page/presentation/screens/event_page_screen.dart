@@ -70,23 +70,44 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
                 ..add(const EventMembersEvent.started()),
           child: const EventPageMembers(),
         ),
-        actionBuilder: (context, event) =>
-            EventAuthorActionsBar.isShownFor(event)
-            ? EventAuthorActionsBar(
+        actionBuilder: (context, event) {
+          final bar = EventActionBar(
+            event: event,
+            onGuestAction: () => _signInFor(context),
+            onAppeal: (decisionId) => context.openClientRoute(
+              AppealRouteContract(appealCaseId: decisionId),
+            ),
+            onShowQr: _opener(context, EventQrRouteContract(eventId)),
+          );
+          if (!EventAuthorActionsBar.isShownFor(event)) return bar;
+          // The author's menu sits under the Organizer's attendance actions;
+          // only the lower bar keeps the bottom safe area.
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              MediaQuery.removePadding(
+                context: context,
+                removeBottom: true,
+                child: bar,
+              ),
+              EventAuthorActionsBar(
                 event: event,
                 onEdit: () => unawaited(_edit(context)),
                 onCancel: () => unawaited(_cancel(context)),
-              )
-            : EventActionBar(
-                event: event,
-                onGuestAction: () => _signInFor(context),
-                onAppeal: (decisionId) => context.openClientRoute(
-                  AppealRouteContract(appealCaseId: decisionId),
-                ),
               ),
+            ],
+          );
+        },
       ),
     ),
   );
+
+  /// The opener of [contract], or null while the client app registers none
+  /// (the Organizer's actions of Epic 108 appear with their screens).
+  VoidCallback? _opener(BuildContext context, ClientRouteContract contract) =>
+      context.read<ClientRouteRegistry>().canOpen(contract)
+      ? () => context.openClientRoute(contract)
+      : null;
 
   /// Opens the form with the event's values; a saved edit reloads the page
   /// (BRQ-04 S2, A16).

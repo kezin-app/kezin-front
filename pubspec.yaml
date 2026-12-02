@@ -25,6 +25,7 @@ workspace:
   - modules/admin_analytics
   - modules/admin_events
   - modules/admin_places
+  - modules/client_attendance
 
 dev_dependencies:
   flutter_lints: ^6.0.0

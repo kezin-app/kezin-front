@@ -1,0 +1,18 @@
+{
+  "@@locale": "ru",
+  "eventQrTitle": "QR-код встречи",
+  "eventQrHint": "Покажите этот код участникам на месте встречи.",
+  "eventQrMarked": "Отмечено {marked} из {total}",
+  "eventQrWindow": "Код действует с {from} до {to}.",
+  "eventQrNotYetValid": "Код пока не действует.",
+  "eventQrExpired": "Код больше не действует.",
+  "eventQrLoadingTitle": "Загружаем код",
+  "eventQrLoadingDescription": "Это займёт мгновение.",
+  "eventQrUnavailableTitle": "Код недоступен",
+  "eventQrUnavailableDescription": "QR-код показывается только автору опубликованной встречи, которая не отменена.",
+  "eventQrOfflineTitle": "Нет соединения",
+  "eventQrOfflineDescription": "Подключитесь к интернету, чтобы показать код.",
+  "eventQrErrorTitle": "Не удалось загрузить код",
+  "eventQrRetry": "Повторить",
+  "eventQrBack": "Назад"
+}

@@ -1126,4 +1126,11 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get eventShareCreateLink => 'Сілтеме жасау';
+
+  @override
+  String get eventActionShowQr => 'QR көрсету';
+
+  @override
+  String get eventActionQrWindow =>
+      'QR-код бастаудан 1 сағат бұрын басталып, аяқталғаннан кейін 2 сағатқа дейін жарамды.';
 }

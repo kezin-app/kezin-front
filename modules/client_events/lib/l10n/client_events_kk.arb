@@ -312,5 +312,7 @@
   "eventShareAskOrganizer": "Ұйымдастырушыдан шақыру сұраңыз",
   "eventShareNoLinkTitle": "Шақыру сілтемесі әлі жоқ",
   "eventShareNoLinkDescription": "Осы жабық кездесумен бөлісу үшін сілтеме жасаңыз.",
-  "eventShareCreateLink": "Сілтеме жасау"
+  "eventShareCreateLink": "Сілтеме жасау",
+  "eventActionShowQr": "QR көрсету",
+  "eventActionQrWindow": "QR-код бастаудан 1 сағат бұрын басталып, аяқталғаннан кейін 2 сағатқа дейін жарамды."
 }
