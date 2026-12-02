@@ -64,7 +64,7 @@ void main() {
   test('a failed request keeps the screen and reports the failure', () async {
     when(
       () => request(any()),
-    ).thenAnswer((_) async => Left(NoConnectionFailure(source: 't')));
+    ).thenAnswer((_) async => const Left(NoConnectionFailure(source: 't')));
     await opened();
 
     bloc.add(const DataExportEvent.requested());
@@ -125,7 +125,7 @@ void main() {
   test('a failed load shows the error; started again retries', () async {
     when(
       () => load(any()),
-    ).thenAnswer((_) async => Left(NoConnectionFailure(source: 't')));
+    ).thenAnswer((_) async => const Left(NoConnectionFailure(source: 't')));
     await opened();
     expect(bloc.state.loadStatus, isA<ErrorStateStatus>());
 

@@ -42,7 +42,7 @@ void main() {
   test('a failed preview is tracked once', () async {
     when(
       () => repo.preview(),
-    ).thenAnswer((_) async => Left(NoConnectionFailure(source: 't')));
+    ).thenAnswer((_) async => const Left(NoConnectionFailure(source: 't')));
 
     final result = await LoadDeletionPreviewUseCase(repo)(const NoParams());
 
@@ -66,7 +66,7 @@ void main() {
   test('a failed request is tracked once and returned', () async {
     when(
       () => repo.request(any()),
-    ).thenAnswer((_) async => Left(NoConnectionFailure(source: 't')));
+    ).thenAnswer((_) async => const Left(NoConnectionFailure(source: 't')));
 
     final result = await SubmitAccountDeletionUseCase(repo)(
       DeletionReason.userRequest,

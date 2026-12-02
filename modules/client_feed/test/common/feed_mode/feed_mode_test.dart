@@ -345,9 +345,8 @@ void main() {
       when(() => set(any())).thenAnswer(
         (_) async => const Left(NoConnectionFailure(source: 'test')),
       );
-      final bloc = build();
-
-      bloc.add(const FeedModeEvent.toggled(nonPersonalized: true));
+      final bloc = build()
+        ..add(const FeedModeEvent.toggled(nonPersonalized: true));
       await bloc.stream.firstWhere((s) => s.failureSerial == 1);
 
       expect(bloc.state.mode, FeedMode.personalized);

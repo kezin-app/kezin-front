@@ -2299,6 +2299,168 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'The daily limit of invitations is reached.'**
   String get inviteErrorLimit;
+
+  /// Heading of the roster (BRQ-05 S4 step 2).
+  ///
+  /// In en, this message translates to:
+  /// **'Who is coming'**
+  String get eventRosterTitle;
+
+  /// Counts of confirmed and unconfirmed participants.
+  ///
+  /// In en, this message translates to:
+  /// **'{confirmed} confirmed · {unconfirmed} unconfirmed'**
+  String eventRosterCounts(int confirmed, int unconfirmed);
+
+  /// Empty roster.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has joined yet'**
+  String get eventRosterEmpty;
+
+  /// Caption of a confirmed participant.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get eventRosterConfirmedCaption;
+
+  /// Caption of an unconfirmed participant.
+  ///
+  /// In en, this message translates to:
+  /// **'Not confirmed'**
+  String get eventRosterUnconfirmedCaption;
+
+  /// Title when the roster failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The list did not load'**
+  String get eventRosterLoadError;
+
+  /// Retry of a failed list.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get eventRosterRetry;
+
+  /// Releases unconfirmed participants (BRQ-05 S4 step 3).
+  ///
+  /// In en, this message translates to:
+  /// **'Release unconfirmed seats'**
+  String get eventReleaseAction;
+
+  /// Title of the release dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Release unconfirmed seats?'**
+  String get eventReleaseTitle;
+
+  /// Description of the release dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'People who have not confirmed leave the event and the seats go to the waitlist in order. They are told that their seat was released.'**
+  String get eventReleaseDescription;
+
+  /// Confirms the release.
+  ///
+  /// In en, this message translates to:
+  /// **'Release'**
+  String get eventReleaseConfirm;
+
+  /// Closes the release dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep them'**
+  String get eventReleaseCancel;
+
+  /// Snackbar after a release.
+  ///
+  /// In en, this message translates to:
+  /// **'{released, plural, =0{Nobody was released} =1{1 seat released} other{{released} seats released}}'**
+  String eventReleaseDone(int released);
+
+  /// Refusal before start minus 2 h (BRQ-05 R8).
+  ///
+  /// In en, this message translates to:
+  /// **'Releasing opens 2 hours before the start.'**
+  String get eventReleaseNotYet;
+
+  /// Heading of the waitlist (BRQ-05 S3).
+  ///
+  /// In en, this message translates to:
+  /// **'Waitlist'**
+  String get eventWaitlistTitle;
+
+  /// Empty waitlist.
+  ///
+  /// In en, this message translates to:
+  /// **'The waitlist is empty'**
+  String get eventWaitlistEmpty;
+
+  /// Promotes a waiting person into a free seat.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to participants'**
+  String get eventWaitlistPromote;
+
+  /// Title of the promotion dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {name} to participants?'**
+  String eventWaitlistPromoteTitle(String name);
+
+  /// Description of the promotion dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'They get a seat out of turn and are told about it.'**
+  String get eventWaitlistPromoteDescription;
+
+  /// Snackbar after a promotion.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is now going'**
+  String eventWaitlistPromoted(String name);
+
+  /// Refusal when the event is full (BRQ-05 R2).
+  ///
+  /// In en, this message translates to:
+  /// **'There is no free seat to promote anyone.'**
+  String get eventWaitlistFull;
+
+  /// Refusal after the start.
+  ///
+  /// In en, this message translates to:
+  /// **'The event started, so nobody can be promoted.'**
+  String get eventWaitlistClosed;
+
+  /// The sender of an invitation on the event page (BRQ-07 S4 step 2).
+  ///
+  /// In en, this message translates to:
+  /// **'{name} invited you'**
+  String invitationFrom(String name);
+
+  /// Declines the invitation silently (R9).
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get invitationDecline;
+
+  /// One-tap spam report (R10).
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get invitationReport;
+
+  /// Snackbar with the case number (AC12).
+  ///
+  /// In en, this message translates to:
+  /// **'Report sent. Case {number}'**
+  String invitationReported(String number);
+
+  /// Refusal INVITATION_NOT_ACTIVE or INVITATION_NOT_FOUND.
+  ///
+  /// In en, this message translates to:
+  /// **'This invitation is no longer active.'**
+  String get invitationGone;
 }
 
 class _ClientEventsLocalizationsDelegate

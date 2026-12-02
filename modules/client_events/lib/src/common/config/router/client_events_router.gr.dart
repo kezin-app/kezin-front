@@ -149,11 +149,16 @@ class EventEditorRouteArgs {
 class EventOrganizerRoute extends PageRouteInfo<EventOrganizerRouteArgs> {
   EventOrganizerRoute({
     required String eventId,
+    DateTime? startAt,
     Key? key,
     List<PageRouteInfo>? children,
   }) : super(
          EventOrganizerRoute.name,
-         args: EventOrganizerRouteArgs(eventId: eventId, key: key),
+         args: EventOrganizerRouteArgs(
+           eventId: eventId,
+           startAt: startAt,
+           key: key,
+         ),
          initialChildren: children,
        );
 
@@ -164,33 +169,45 @@ class EventOrganizerRoute extends PageRouteInfo<EventOrganizerRouteArgs> {
     builder: (data) {
       final args = data.argsAs<EventOrganizerRouteArgs>();
       return WrappedRoute(
-        child: EventOrganizerScreen(eventId: args.eventId, key: args.key),
+        child: EventOrganizerScreen(
+          eventId: args.eventId,
+          startAt: args.startAt,
+          key: args.key,
+        ),
       );
     },
   );
 }
 
 class EventOrganizerRouteArgs {
-  const EventOrganizerRouteArgs({required this.eventId, this.key});
+  const EventOrganizerRouteArgs({
+    required this.eventId,
+    this.startAt,
+    this.key,
+  });
 
   final String eventId;
+
+  final DateTime? startAt;
 
   final Key? key;
 
   @override
   String toString() {
-    return 'EventOrganizerRouteArgs{eventId: $eventId, key: $key}';
+    return 'EventOrganizerRouteArgs{eventId: $eventId, startAt: $startAt, key: $key}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! EventOrganizerRouteArgs) return false;
-    return eventId == other.eventId && key == other.key;
+    return eventId == other.eventId &&
+        startAt == other.startAt &&
+        key == other.key;
   }
 
   @override
-  int get hashCode => eventId.hashCode ^ key.hashCode;
+  int get hashCode => eventId.hashCode ^ startAt.hashCode ^ key.hashCode;
 }
 
 /// generated route for

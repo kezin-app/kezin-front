@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
-
 import 'package:client_app/src/common/config/localization/app_localization_config.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
@@ -18,13 +17,13 @@ import 'package:client_app/src/common/presentation/widgets/mandatory_update_over
 // The phone step's and the registration's blocs are internal to
 // client_auth; the test provides mocks of them the way the app's DI does.
 import 'package:client_auth/client_auth.dart';
-import 'package:client_feed/client_feed.dart';
 import 'package:client_auth/src/features/auth/presentation/blocs/auth_phone/auth_phone_bloc.dart';
 import 'package:client_auth/src/features/auth/presentation/blocs/auth_provider/auth_provider_bloc.dart';
 import 'package:client_auth/src/features/registration/domain/entities/legal_document.dart';
 import 'package:client_auth/src/features/registration/domain/entities/legal_document_type.dart';
 import 'package:client_auth/src/features/registration/domain/entities/registration_data.dart';
 import 'package:client_auth/src/features/registration/presentation/blocs/registration/registration_bloc.dart';
+import 'package:client_feed/client_feed.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
@@ -1138,14 +1137,12 @@ void main() {
       final registration = RegistrationRequest();
       addTearDown(registration.dispose);
       final opened = <DataExportRouteContract>[];
-      final registry = buildClientRouteRegistry(
+      buildClientRouteRegistry(
         request,
         registration,
         openPhoneVerification: () async => true,
         openDataExport: opened.add,
-      );
-
-      registry.open(const DataExportRouteContract());
+      ).open(const DataExportRouteContract());
 
       expect(opened, [const DataExportRouteContract()]);
     });
@@ -1165,9 +1162,7 @@ void main() {
         isSignedIn: () => signedIn,
         openRequest: opened.add,
         openRequestWall: walls.add,
-      );
-
-      registry.open(const RequestRouteContract('r-1'));
+      )..open(const RequestRouteContract('r-1'));
       signedIn = false;
       registry.open(const RequestRouteContract('r-2'));
 
@@ -1181,14 +1176,12 @@ void main() {
       final registration = RegistrationRequest();
       addTearDown(registration.dispose);
       final opened = <MyRequestsRouteContract>[];
-      final registry = buildClientRouteRegistry(
+      buildClientRouteRegistry(
         request,
         registration,
         openPhoneVerification: () async => true,
         openMyRequests: opened.add,
-      );
-
-      registry.open(const MyRequestsRouteContract());
+      ).open(const MyRequestsRouteContract());
 
       expect(opened, hasLength(1));
     });

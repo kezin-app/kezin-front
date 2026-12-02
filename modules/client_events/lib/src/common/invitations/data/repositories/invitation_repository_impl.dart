@@ -7,6 +7,7 @@ import 'package:client_events/src/common/invitations/domain/entities/invitation_
 import 'package:client_events/src/common/invitations/domain/entities/invitation_quota.dart';
 import 'package:client_events/src/common/invitations/domain/entities/private_link.dart';
 import 'package:client_events/src/common/invitations/domain/entities/private_link_preview.dart';
+import 'package:client_events/src/common/invitations/domain/entities/received_invitation.dart';
 import 'package:client_events/src/common/invitations/domain/entities/share_payload.dart';
 import 'package:client_events/src/common/invitations/domain/repositories/invitation_repository.dart';
 import 'package:core/core.dart';
@@ -103,6 +104,32 @@ class InvitationRepositoryImpl implements InvitationRepository {
   @override
   FutureEither<InvitationQuota> getQuota() => _call('getQuota', () async {
     return (await _remote.getQuota()).toEntity();
+  });
+
+  @override
+  FutureEither<List<ReceivedInvitation>> listReceived(String eventId) =>
+      _call('listReceived', () async {
+        final page = await _remote.listReceived(eventId);
+        return [for (final item in page.items) item.toEntity()];
+      });
+
+  @override
+  FutureEither<Unit> declineInvitation(String invitationId) =>
+      _call('declineInvitation', () async {
+        await _remote.declineInvitation(invitationId);
+        return unit;
+      });
+
+  @override
+  FutureEither<String> reportInvitationSpam(
+    String invitationId, {
+    required String idempotencyKey,
+  }) => _call('reportInvitationSpam', () async {
+    final created = await _remote.reportInvitationSpam(
+      invitationId,
+      idempotencyKey: idempotencyKey,
+    );
+    return created.caseNumber;
   });
 
   Future<Either<Failure, T>> _call<T>(

@@ -155,7 +155,7 @@ class _UserDataRegistrationScreenState extends State<UserDataRegistrationScreen>
   }
 
   CountryDialCode _countryDialCodeFrom(KezinCountry value) {
-    final codes = ClientProfileConstants.countryDialCodes;
+    const codes = ClientProfileConstants.countryDialCodes;
     for (final code in codes) {
       if (code.countryCode == value.isoCode) return code;
     }

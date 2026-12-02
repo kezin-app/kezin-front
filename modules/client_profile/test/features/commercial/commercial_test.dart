@@ -290,7 +290,9 @@ void main() {
 
       expect(
         find.text(
-          'A moderator set the Commercial label on your profile, so you cannot turn it off.',
+          '''
+A moderator set the Commercial label on your profile, 
+so you cannot turn it off.''',
         ),
         findsOneWidget,
       );

@@ -3,7 +3,11 @@
 import 'package:dio/dio.dart' show Dio, Options, ResponseType, CancelToken;
 
 import 'models/join_request_page.dart' as models show JoinRequestPage;
+import 'models/promotion.dart' as models show Promotion;
+import 'models/release_result.dart' as models show ReleaseResult;
 import 'models/request_decision.dart' as models show RequestDecision;
+import 'models/roster_page.dart' as models show RosterPage;
+import 'models/waitlist_page.dart' as models show WaitlistPage;
 
 class ParticipationsClient {
   ParticipationsClient(this._transport);
@@ -141,5 +145,167 @@ class ParticipationsClient {
     return models.RequestDecision.fromJson(
       response.data as Map<String, Object?>,
     );
+  }
+
+  /// List going participants with their confirmation
+  ///
+  /// Organizer only. Errors: EVENT_NOT_FOUND (404), NOT_EVENT_ORGANIZER (403). Trace: BRQ-05 S4 step 2, R11.
+  Future<models.RosterPage> participationsListRoster({
+    Map<String, Object?> extra = const {
+      "openapi.servers": [
+        {"url": "https://api.kezin.kz"},
+      ],
+      "openapi.security": [
+        {"UserBearer": []},
+      ],
+      "openapi.securitySchemes": {},
+    },
+    CancelToken? cancelToken,
+    Options? options,
+    required String eventId,
+    int? pageNumber,
+    int? limit,
+  }) async {
+    if (const {'', '.', '..'}.contains(Uri.encodeComponent(eventId))) {
+      throw ArgumentError('Invalid path segment.');
+    }
+    final _options = (options ?? Options()).copyWith(
+      method: "GET",
+      responseType: ResponseType.json,
+      extra: {...?options?.extra, ...extra},
+      headers: {...?options?.headers, 'Accept': "application/json"},
+      validateStatus: (status) => status != null && (status == 200),
+    );
+    final response = await _transport.request<dynamic>(
+      "/v1/events/" + Uri.encodeComponent(eventId) + "/participation/roster",
+      options: _options,
+      queryParameters: <String, Object?>{
+        if (pageNumber != null) "page_number": pageNumber,
+        if (limit != null) "limit": limit,
+      },
+      cancelToken: cancelToken,
+    );
+    return models.RosterPage.fromJson(response.data as Map<String, Object?>);
+  }
+
+  /// Release unconfirmed participants
+  ///
+  /// Organizer only, from start minus 2 h until start. Errors: RELEASE_NOT_YET_ALLOWED, EVENT_ALREADY_STARTED (409). Trace: BRQ-05 S4 step 3, R8, AC11.
+  Future<models.ReleaseResult> participationsReleaseUnconfirmed({
+    Map<String, Object?> extra = const {
+      "openapi.servers": [
+        {"url": "https://api.kezin.kz"},
+      ],
+      "openapi.security": [
+        {"UserBearer": []},
+      ],
+      "openapi.securitySchemes": {},
+    },
+    CancelToken? cancelToken,
+    Options? options,
+    required String eventId,
+  }) async {
+    if (const {'', '.', '..'}.contains(Uri.encodeComponent(eventId))) {
+      throw ArgumentError('Invalid path segment.');
+    }
+    final _options = (options ?? Options()).copyWith(
+      method: "POST",
+      responseType: ResponseType.json,
+      extra: {...?options?.extra, ...extra},
+      headers: {...?options?.headers, 'Accept': "application/json"},
+      validateStatus: (status) => status != null && (status == 200),
+    );
+    final response = await _transport.request<dynamic>(
+      "/v1/events/" +
+          Uri.encodeComponent(eventId) +
+          "/participation/release-unconfirmed",
+      options: _options,
+      cancelToken: cancelToken,
+    );
+    return models.ReleaseResult.fromJson(response.data as Map<String, Object?>);
+  }
+
+  /// List the waitlist
+  ///
+  /// Organizer only. Errors: EVENT_NOT_FOUND (404), NOT_EVENT_ORGANIZER (403). Trace: BRQ-05 S3, A5, R4, R11.
+  Future<models.WaitlistPage> participationsListWaitlist({
+    Map<String, Object?> extra = const {
+      "openapi.servers": [
+        {"url": "https://api.kezin.kz"},
+      ],
+      "openapi.security": [
+        {"UserBearer": []},
+      ],
+      "openapi.securitySchemes": {},
+    },
+    CancelToken? cancelToken,
+    Options? options,
+    required String eventId,
+    int? pageNumber,
+    int? limit,
+  }) async {
+    if (const {'', '.', '..'}.contains(Uri.encodeComponent(eventId))) {
+      throw ArgumentError('Invalid path segment.');
+    }
+    final _options = (options ?? Options()).copyWith(
+      method: "GET",
+      responseType: ResponseType.json,
+      extra: {...?options?.extra, ...extra},
+      headers: {...?options?.headers, 'Accept': "application/json"},
+      validateStatus: (status) => status != null && (status == 200),
+    );
+    final response = await _transport.request<dynamic>(
+      "/v1/events/" + Uri.encodeComponent(eventId) + "/participation/waitlist",
+      options: _options,
+      queryParameters: <String, Object?>{
+        if (pageNumber != null) "page_number": pageNumber,
+        if (limit != null) "limit": limit,
+      },
+      cancelToken: cancelToken,
+    );
+    return models.WaitlistPage.fromJson(response.data as Map<String, Object?>);
+  }
+
+  /// Promote a waitlist entry
+  ///
+  /// Organizer only, before start. Errors: WAITLIST_ENTRY_NOT_FOUND (404), EVENT_FULL, EVENT_ALREADY_STARTED (409). Trace: BRQ-05 R2, R5.
+  Future<models.Promotion> participationsPromoteWaitlistEntry({
+    Map<String, Object?> extra = const {
+      "openapi.servers": [
+        {"url": "https://api.kezin.kz"},
+      ],
+      "openapi.security": [
+        {"UserBearer": []},
+      ],
+      "openapi.securitySchemes": {},
+    },
+    CancelToken? cancelToken,
+    Options? options,
+    required String eventId,
+    required String waitlistEntryId,
+  }) async {
+    if (const {'', '.', '..'}.contains(Uri.encodeComponent(eventId))) {
+      throw ArgumentError('Invalid path segment.');
+    }
+    if (const {'', '.', '..'}.contains(Uri.encodeComponent(waitlistEntryId))) {
+      throw ArgumentError('Invalid path segment.');
+    }
+    final _options = (options ?? Options()).copyWith(
+      method: "POST",
+      responseType: ResponseType.json,
+      extra: {...?options?.extra, ...extra},
+      headers: {...?options?.headers, 'Accept': "application/json"},
+      validateStatus: (status) => status != null && (status == 200),
+    );
+    final response = await _transport.request<dynamic>(
+      "/v1/events/" +
+          Uri.encodeComponent(eventId) +
+          "/participation/waitlist/" +
+          Uri.encodeComponent(waitlistEntryId) +
+          "/promote",
+      options: _options,
+      cancelToken: cancelToken,
+    );
+    return models.Promotion.fromJson(response.data as Map<String, Object?>);
   }
 }
