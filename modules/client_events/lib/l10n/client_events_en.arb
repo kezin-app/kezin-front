@@ -1487,5 +1487,7 @@
   "pendingSaveLabel": "saving this event",
   "@pendingSaveLabel": {
     "description": "The pending save action in the sentence \"Continue with <label>?\" after sign-in (BRQ-03 A5, BRQ-01 AC4)."
-  }
+  },
+  "eventPageMenu": "More",
+  "eventPageReport": "Report"
 }

@@ -803,4 +803,7 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
 
   @override
   String get requestDetailActionFailed => 'Не получилось. Повторите попытку.';
+
+  @override
+  String get publicProfileReport => 'Пожаловаться';
 }

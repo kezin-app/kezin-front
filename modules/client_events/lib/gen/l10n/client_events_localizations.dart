@@ -2023,6 +2023,18 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'saving this event'**
   String get pendingSaveLabel;
+
+  /// No description provided for @eventPageMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get eventPageMenu;
+
+  /// No description provided for @eventPageReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get eventPageReport;
 }
 
 class _ClientEventsLocalizationsDelegate

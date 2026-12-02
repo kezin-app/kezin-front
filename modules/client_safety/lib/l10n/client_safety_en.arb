@@ -1,0 +1,78 @@
+{
+  "@@locale": "en",
+  "reportFormTitle": "Report",
+  "reportFormReasonsTitle": "What happened?",
+  "reportFormSubjectEvent": "Event: {name}",
+  "@reportFormSubjectEvent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reportFormSubjectUser": "Person: {name}",
+  "@reportFormSubjectUser": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reportFormSubjectPlatform": "Kezin",
+  "reportFormCommentLabel": "Comment",
+  "reportFormCommentHelper": "Describe what happened: 20 to 1000 characters.",
+  "reportFormCommentTooShort": "Write at least 20 characters.",
+  "reportFormScreenshots": "Add screenshots, up to 3",
+  "reportFormScreenshotRemove": "Remove screenshot {index}",
+  "@reportFormScreenshotRemove": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "reportFormOffline": "This happened at an offline meetup",
+  "reportFormOfflineDate": "Date of the meetup",
+  "reportFormOfflineDateConfirm": "Choose",
+  "reportFormContact": "Kezin may contact me",
+  "reportFormNoteDefault": "Do not add extra personal data.",
+  "reportFormNoteOffline": "If this happened at an offline meetup, the other person may guess who reported it.",
+  "reportFormEmergencyTitle": "If you are in danger now, call 112.",
+  "reportFormEmergencyAction": "Call 112",
+  "reportFormSubmit": "Send report",
+  "reportFormCancel": "Cancel",
+  "reportFormLoadingTitle": "Loading the form",
+  "reportFormLoadingDescription": "One moment.",
+  "reportFormErrorTitle": "The form did not open",
+  "reportFormOfflineTitle": "No connection",
+  "reportFormRetry": "Retry",
+  "reportFormErrorOwnContent": "You cannot report your own content.",
+  "reportFormErrorTargetNotFound": "This is no longer available, so it cannot be reported.",
+  "reportFormErrorCategory": "This reason does not fit what you are reporting. Choose another.",
+  "reportFormErrorGeneric": "The report was not sent. Try again.",
+  "reportFormQueued": "No connection. The report is saved and will be sent when you are back online.",
+  "reportSentTitle": "Report sent",
+  "reportSentBody": "A moderator will look at it and answer you.",
+  "reportSentDetails": "Case {number} - reply by {date}",
+  "@reportSentDetails": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reportSentExistingTitle": "You already reported this",
+  "reportSentExistingBody": "We have your earlier report, so no new case was created.",
+  "reportSentDone": "Done",
+  "reportQueuedSentSnackbar": "Your report was received. Case {number}.",
+  "@reportQueuedSentSnackbar": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  }
+}

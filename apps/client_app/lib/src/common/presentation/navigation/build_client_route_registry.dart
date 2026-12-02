@@ -56,6 +56,11 @@ import 'package:shared/shared.dart';
 /// [openAccountDeletion] (Story 102.7); without it the contract has no
 /// opener.
 ///
+/// A [ReportRouteContract] opens the report form through [openReport] for a
+/// signed-in user ([isSignedIn]); a guest is sent to sign-in until the
+/// complaint channel of Story 111.2 (BRQ-11 S1; Story 111.1). Without both
+/// arguments its contract has no opener.
+///
 /// A [SignInRouteContract] with a pending intent stores it through
 /// [savePendingIntent] before the flow opens, whether or not the save
 /// succeeds; a save that takes longer than [saveTimeout] does not hold the
@@ -77,6 +82,7 @@ ClientRouteRegistry buildClientRouteRegistry(
   void Function(MyRequestsRouteContract contract)? openMyRequests,
   void Function(String eventId)? openEvent,
   void Function(CreateEventRouteContract contract)? openCreateEvent,
+  void Function(ReportRouteContract contract)? openReport,
   void Function(String eventId)? openEventQr,
   void Function(String eventId)? openPrivateLink,
   Future<void> Function(PendingIntent intent)? savePendingIntent,
@@ -191,6 +197,15 @@ ClientRouteRegistry buildClientRouteRegistry(
             pending: PendingAction(type: PendingAction.createEventType),
           ),
         );
+      }
+    });
+  }
+  if (isSignedIn != null && openReport != null) {
+    registry.register<ReportRouteContract>((contract) {
+      if (isSignedIn()) {
+        openReport(contract);
+      } else {
+        registry.open(const SignInRouteContract());
       }
     });
   }

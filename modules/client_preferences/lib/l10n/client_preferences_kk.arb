@@ -36,5 +36,6 @@
   "settingsWithdrawContinue": "Жалғастыру",
   "settingsDeleteAccount": "Аккаунтты жою",
   "dismiss": "Бас тарту",
-  "settingsDownloadData": "Деректерімді жүктеу"
+  "settingsDownloadData": "Деректерімді жүктеу",
+  "settingsReportProblem": "Мәселе туралы хабарлау"
 }

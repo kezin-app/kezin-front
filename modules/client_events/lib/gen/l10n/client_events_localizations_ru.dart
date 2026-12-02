@@ -1157,4 +1157,10 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
 
   @override
   String get pendingSaveLabel => 'сохранением события';
+
+  @override
+  String get eventPageMenu => 'Ещё';
+
+  @override
+  String get eventPageReport => 'Пожаловаться';
 }

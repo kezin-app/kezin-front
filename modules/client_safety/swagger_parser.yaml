@@ -1,0 +1,32 @@
+# Slices of the Kezin `/v1` client for Epic 111 (reports, blocks, appeals),
+# extracted from the backend contract (`docs/api/openapi.yaml`):
+# `openapi/reports.yaml` (reports_*), `openapi/blocks.yaml` (blocks_*) and
+# `openapi/evidence_media.yaml` (media_create_upload, media_complete_upload for
+# `report_evidence`). To update, replace the slice file and run, from this package:
+#   dart run swagger_parser
+#   dart run build_runner build --delete-conflicting-outputs
+swagger_parser:
+  generation:
+    http_client: dio
+    serializer: json_serializable
+    prune_unused_models: true
+    exclude_parameters:
+      - name: Accept-Language
+        in: header
+      - name: X-Client-Platform
+        in: header
+      - name: X-App-Version
+        in: header
+      - name: X-Client-Instance
+        in: header
+  inputs:
+    reports:
+      schema_path: openapi/reports.yaml
+      output_directory: lib/src/features/reports/data/api
+      generation:
+        root_api_class_name: KezinReportsApi
+    evidence_media:
+      schema_path: openapi/evidence_media.yaml
+      output_directory: lib/src/common/evidence/data/api
+      generation:
+        root_api_class_name: KezinEvidenceMediaApi
