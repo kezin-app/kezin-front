@@ -845,5 +845,6 @@
   "requestDetailActionFailed": "The action did not work. Try again.",
   "@requestDetailActionFailed": {
     "description": "Shown when a request action fails."
-  }
+  },
+  "publicProfileReport": "Report"
 }

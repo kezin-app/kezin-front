@@ -932,6 +932,9 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get eventLeaveCancel => 'Stay';
 
   @override
+  String get eventPageChatEntry => 'Chat';
+
+  @override
   String get privateLinkTitle => 'Invite link';
 
   @override
@@ -1051,6 +1054,51 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get privateLinkErrorGeneric => 'Something went wrong. Try again.';
 
   @override
+  String get eventCancelAction => 'Cancel the event';
+
+  @override
+  String get eventCancelTitle => 'Cancel the event?';
+
+  @override
+  String get eventCancelDescription =>
+      'Choose a reason. People who joined or wait are notified. If nobody joined, or nobody besides you confirmed, it is not counted in your reputation.';
+
+  @override
+  String get eventCancelReasonWeather => 'Weather or force majeure';
+
+  @override
+  String get eventCancelReasonNotEnough => 'Not enough participants';
+
+  @override
+  String get eventCancelReasonCannotAttend => 'I cannot attend';
+
+  @override
+  String get eventCancelReasonVenue => 'Venue unavailable';
+
+  @override
+  String get eventCancelReasonOther => 'Other';
+
+  @override
+  String get eventCancelTextLabel => 'Tell us more';
+
+  @override
+  String get eventCancelSubmit => 'Cancel the event';
+
+  @override
+  String get eventCancelKeep => 'Keep the event';
+
+  @override
+  String get eventCancelDone => 'Event cancelled';
+
+  @override
+  String get eventCancelNotCounted =>
+      'Event cancelled. It is not counted in your reputation.';
+
+  @override
+  String get eventCancelNotCancellable =>
+      'This event can no longer be cancelled.';
+
+  @override
   String get eventMembersTitle => 'Participants';
 
   @override
@@ -1084,6 +1132,73 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   @override
   String get eventActionQrWindow =>
       'The QR code works from 1 hour before the start until 2 hours after the end.';
+
+  @override
+  String get eventSaveAdd => 'Save event';
+
+  @override
+  String get eventSaveRemove => 'Remove from saved';
+
+  @override
+  String get eventSaveFailedAdd => 'Could not save the event. Try again.';
+
+  @override
+  String get eventSaveFailedRemove =>
+      'Could not remove the event from saved. Try again.';
+
+  @override
+  String get pendingSaveLabel => 'saving this event';
+
+  @override
+  String get eventPageMenu => 'More';
+
+  @override
+  String get eventPageReport => 'Report';
+
+  @override
+  String get privateInviteTitle => 'Private event';
+
+  @override
+  String get privateInvitePrivate => 'Private';
+
+  @override
+  String privateInviteWhen(DateTime date, DateTime time) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.Hm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString, $timeString';
+  }
+
+  @override
+  String privateInviteOrganizer(String name) {
+    return 'Organizer: $name';
+  }
+
+  @override
+  String get privateInviteHidden =>
+      'The place and the participants are shown after you join.';
+
+  @override
+  String get privateInviteJoin => 'Join';
+
+  @override
+  String get privateInviteInvalidTitle => 'Invitation no longer valid';
+
+  @override
+  String get privateInviteInvalidDescription =>
+      'Ask the organizer for a new link.';
+
+  @override
+  String get privateInviteCancelledTitle => 'Event cancelled';
+
+  @override
+  String get privateInviteCancelledDescription =>
+      'The organizer cancelled this event.';
+
+  @override
+  String get pendingJoinPrivateLabel => 'joining this private event';
 
   @override
   String get eventActionScanQr => 'Scan QR code';

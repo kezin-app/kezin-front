@@ -1,0 +1,36 @@
+import 'package:client_safety/src/common/presentation/extensions/client_safety_context_x.dart';
+import 'package:core/core.dart';
+import 'package:design_system/design_system.dart';
+import 'package:flutter/widgets.dart';
+import 'package:shared/shared.dart';
+
+/// The answer page while the categories load or when they did not.
+class ReportFormLoadState extends StatelessWidget {
+  const ReportFormLoadState({required this.onRetry, this.failure, super.key});
+
+  final Failure? failure;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final failure = this.failure;
+    if (failure == null) {
+      return KezinAnswerPage(
+        status: KezinAnswerPageStatus.loading,
+        title: l10n.reportFormLoadingTitle,
+        description: l10n.reportFormLoadingDescription,
+      );
+    }
+    final offline = failure is NoConnectionFailure;
+    return KezinAnswerPage(
+      status: offline
+          ? KezinAnswerPageStatus.offline
+          : KezinAnswerPageStatus.error,
+      title: offline ? l10n.reportFormOfflineTitle : l10n.reportFormErrorTitle,
+      description: failure.messageTextOrDefault(context),
+      primaryActionLabel: l10n.reportFormRetry,
+      onPrimaryAction: onRetry,
+    );
+  }
+}

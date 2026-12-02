@@ -38,10 +38,18 @@ import 'package:shared/shared.dart';
 /// An [EventRouteContract] opens the event page through [openEvent], for
 /// guests and users alike (Story 103.2, D5).
 ///
+/// A [ChatRouteContract] opens the event chat through [openChat] for a
+/// signed-in user ([isSignedIn]); a guest is sent to sign-in with the pending
+/// action `open_chat` (BRQ-09 AC3; Story 109.1). Without both arguments its
+/// contract has no opener.
+///
 /// A [CreateEventRouteContract] opens the event form through
 /// [openCreateEvent] for a signed-in user ([isSignedIn]); a guest is sent
 /// to sign-in with the pending action `create_event` (BRQ-01 A27, BRQ-04
 /// A1; Story 105.1, D2). Without both arguments its contract has no opener.
+///
+/// A [PrivateInviteRouteContract] opens the page of a private link through
+/// [openPrivateInvite] (Story 106.3).
 ///
 /// An [EventQrRouteContract] opens the Organizer's QR code through
 /// [openEventQr] (Story 108.1); without it the contract has no opener.
@@ -58,6 +66,11 @@ import 'package:shared/shared.dart';
 /// A [DeleteAccountRouteContract] opens the deletion flow through
 /// [openAccountDeletion] (Story 102.7); without it the contract has no
 /// opener.
+///
+/// A [ReportRouteContract] opens the report form through [openReport] for a
+/// signed-in user ([isSignedIn]); a guest is sent to sign-in until the
+/// complaint channel of Story 111.2 (BRQ-11 S1; Story 111.1). Without both
+/// arguments its contract has no opener.
 ///
 /// A [SignInRouteContract] with a pending intent stores it through
 /// [savePendingIntent] before the flow opens, whether or not the save
@@ -79,10 +92,13 @@ ClientRouteRegistry buildClientRouteRegistry(
   void Function(String requestId)? openRequestWall,
   void Function(MyRequestsRouteContract contract)? openMyRequests,
   void Function(String eventId)? openEvent,
+  void Function(String eventId)? openChat,
   void Function(CreateEventRouteContract contract)? openCreateEvent,
+  void Function(ReportRouteContract contract)? openReport,
   void Function(String eventId)? openEventQr,
   void Function(String eventId)? openEventScanner,
   void Function(String eventId)? openPrivateLink,
+  void Function(String token)? openPrivateInvite,
   Future<void> Function(PendingIntent intent)? savePendingIntent,
   void Function(Object error, StackTrace stackTrace)? onSaveError,
   Duration saveTimeout = const Duration(seconds: 2),
@@ -185,6 +201,22 @@ ClientRouteRegistry buildClientRouteRegistry(
       (contract) => openEvent(contract.eventId),
     );
   }
+  if (isSignedIn != null && openChat != null) {
+    registry.register<ChatRouteContract>((contract) {
+      if (isSignedIn()) {
+        openChat(contract.eventId);
+      } else {
+        registry.open(
+          SignInRouteContract(
+            pending: PendingAction(
+              type: PendingAction.openChatType,
+              eventId: contract.eventId,
+            ),
+          ),
+        );
+      }
+    });
+  }
   if (isSignedIn != null && openCreateEvent != null) {
     registry.register<CreateEventRouteContract>((contract) {
       if (isSignedIn()) {
@@ -195,6 +227,20 @@ ClientRouteRegistry buildClientRouteRegistry(
             pending: PendingAction(type: PendingAction.createEventType),
           ),
         );
+      }
+    });
+  }
+  if (openPrivateInvite != null) {
+    registry.register<PrivateInviteRouteContract>(
+      (contract) => openPrivateInvite(contract.token),
+    );
+  }
+  if (isSignedIn != null && openReport != null) {
+    registry.register<ReportRouteContract>((contract) {
+      if (isSignedIn()) {
+        openReport(contract);
+      } else {
+        registry.open(const SignInRouteContract());
       }
     });
   }

@@ -127,4 +127,7 @@ class ClientPreferencesLocalizationsEn extends ClientPreferencesLocalizations {
 
   @override
   String get settingsDownloadData => 'Download my data';
+
+  @override
+  String get settingsReportProblem => 'Report a problem';
 }

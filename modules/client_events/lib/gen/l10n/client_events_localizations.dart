@@ -1658,6 +1658,12 @@ abstract class ClientEventsLocalizations {
   /// **'Stay'**
   String get eventLeaveCancel;
 
+  /// The Chat entry of the event page for the Organizer and joined participants (BRQ-09 S1).
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get eventPageChatEntry;
+
   /// Title of the private link screen (BRQ-07 S3).
   ///
   /// In en, this message translates to:
@@ -1844,6 +1850,90 @@ abstract class ClientEventsLocalizations {
   /// **'Something went wrong. Try again.'**
   String get privateLinkErrorGeneric;
 
+  /// Last, destructive row of the author's menu (BRQ-04 S8, R15).
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the event'**
+  String get eventCancelAction;
+
+  /// Title of the cancellation dialog (BRQ-04 S3.1).
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the event?'**
+  String get eventCancelTitle;
+
+  /// Description of the cancellation dialog (BRQ-04 A6, A10).
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a reason. People who joined or wait are notified. If nobody joined, or nobody besides you confirmed, it is not counted in your reputation.'**
+  String get eventCancelDescription;
+
+  /// Cancel reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather or force majeure'**
+  String get eventCancelReasonWeather;
+
+  /// Cancel reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough participants'**
+  String get eventCancelReasonNotEnough;
+
+  /// Cancel reason.
+  ///
+  /// In en, this message translates to:
+  /// **'I cannot attend'**
+  String get eventCancelReasonCannotAttend;
+
+  /// Cancel reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Venue unavailable'**
+  String get eventCancelReasonVenue;
+
+  /// Cancel reason that needs text.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get eventCancelReasonOther;
+
+  /// Label of the text of the reason Other.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us more'**
+  String get eventCancelTextLabel;
+
+  /// Submit of the cancellation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the event'**
+  String get eventCancelSubmit;
+
+  /// Closes the cancellation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the event'**
+  String get eventCancelKeep;
+
+  /// Snackbar after a cancellation.
+  ///
+  /// In en, this message translates to:
+  /// **'Event cancelled'**
+  String get eventCancelDone;
+
+  /// Snackbar when the cancellation is not counted (BRQ-04 AC8).
+  ///
+  /// In en, this message translates to:
+  /// **'Event cancelled. It is not counted in your reputation.'**
+  String get eventCancelNotCounted;
+
+  /// Refusal when the event is already cancelled or over.
+  ///
+  /// In en, this message translates to:
+  /// **'This event can no longer be cancelled.'**
+  String get eventCancelNotCancellable;
+
   /// Section title of the members list for the Organizer and participants (BRQ-05 S6).
   ///
   /// In en, this message translates to:
@@ -1910,7 +2000,115 @@ abstract class ClientEventsLocalizations {
   /// **'The QR code works from 1 hour before the start until 2 hours after the end.'**
   String get eventActionQrWindow;
 
-  /// Opens the in-app QR scanner to record attendance (BRQ-06 S1 step 2).
+  /// Semantic label of the Save icon (BRQ-03 S1.4).
+  ///
+  /// In en, this message translates to:
+  /// **'Save event'**
+  String get eventSaveAdd;
+
+  /// Semantic label of the Save icon of a saved event.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from saved'**
+  String get eventSaveRemove;
+
+  /// Snackbar when saving failed and the icon went back.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the event. Try again.'**
+  String get eventSaveFailedAdd;
+
+  /// Snackbar when removing failed and the icon went back.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not remove the event from saved. Try again.'**
+  String get eventSaveFailedRemove;
+
+  /// The pending save action in the sentence "Continue with <label>?" after sign-in (BRQ-03 A5, BRQ-01 AC4).
+  ///
+  /// In en, this message translates to:
+  /// **'saving this event'**
+  String get pendingSaveLabel;
+
+  /// No description provided for @eventPageMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get eventPageMenu;
+
+  /// No description provided for @eventPageReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get eventPageReport;
+
+  /// App bar of a private link page (BRQ-07 S5).
+  ///
+  /// In en, this message translates to:
+  /// **'Private event'**
+  String get privateInviteTitle;
+
+  /// Label of a Private Event.
+  ///
+  /// In en, this message translates to:
+  /// **'Private'**
+  String get privateInvitePrivate;
+
+  /// Date and time of the event.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, {time}'**
+  String privateInviteWhen(DateTime date, DateTime time);
+
+  /// The Organizer name.
+  ///
+  /// In en, this message translates to:
+  /// **'Organizer: {name}'**
+  String privateInviteOrganizer(String name);
+
+  /// Explains what the restricted view leaves out (BRQ-07 R6).
+  ///
+  /// In en, this message translates to:
+  /// **'The place and the participants are shown after you join.'**
+  String get privateInviteHidden;
+
+  /// Opens the link and then the event page.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get privateInviteJoin;
+
+  /// Link revoked, expired or used up (BRQ-07 A3).
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation no longer valid'**
+  String get privateInviteInvalidTitle;
+
+  /// Description of the invalid state.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the organizer for a new link.'**
+  String get privateInviteInvalidDescription;
+
+  /// The event of the link was cancelled (BRQ-12 A11).
+  ///
+  /// In en, this message translates to:
+  /// **'Event cancelled'**
+  String get privateInviteCancelledTitle;
+
+  /// Description of the cancelled state.
+  ///
+  /// In en, this message translates to:
+  /// **'The organizer cancelled this event.'**
+  String get privateInviteCancelledDescription;
+
+  /// Name of the pending action in the prompt "Continue with ...?".
+  ///
+  /// In en, this message translates to:
+  /// **'joining this private event'**
+  String get pendingJoinPrivateLabel;
+
+  /// No description provided for @eventActionScanQr.
   ///
   /// In en, this message translates to:
   /// **'Scan QR code'**

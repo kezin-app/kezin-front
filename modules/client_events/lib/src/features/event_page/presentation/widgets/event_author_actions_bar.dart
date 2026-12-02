@@ -14,11 +14,13 @@ class EventAuthorActionsBar extends StatelessWidget {
   const EventAuthorActionsBar({
     required this.event,
     required this.onEdit,
+    required this.onCancel,
     super.key,
   });
 
   final EventPageDetail event;
   final VoidCallback onEdit;
+  final VoidCallback onCancel;
 
   /// Whether the author's menu is offered on [event].
   static bool isShownFor(EventPageDetail event) =>
@@ -62,6 +64,19 @@ class EventAuthorActionsBar extends StatelessWidget {
                           callback();
                         },
                       ),
+                    if (event.authorActions.contains(
+                      EventAuthorAction.cancel,
+                    )) ...[
+                      const KezinDivider(),
+                      KezinListAction(
+                        title: l10n.eventCancelAction,
+                        tone: KezinActionTone.destructive,
+                        onPressed: () {
+                          Navigator.of(sheetContext).pop();
+                          onCancel();
+                        },
+                      ),
+                    ],
                   ],
                 ),
               ),

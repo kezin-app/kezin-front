@@ -1,0 +1,78 @@
+{
+  "@@locale": "kk",
+  "reportFormTitle": "Шағымдану",
+  "reportFormReasonsTitle": "Не болды?",
+  "reportFormSubjectEvent": "Кездесу: {name}",
+  "@reportFormSubjectEvent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reportFormSubjectUser": "Адам: {name}",
+  "@reportFormSubjectUser": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reportFormSubjectPlatform": "Kezin",
+  "reportFormCommentLabel": "Пікір",
+  "reportFormCommentHelper": "Не болғанын сипаттаңыз: 20-дан 1000 таңбаға дейін.",
+  "reportFormCommentTooShort": "Кемінде 20 таңба жазыңыз.",
+  "reportFormScreenshots": "Скриншот қосу, 3-ке дейін",
+  "reportFormScreenshotRemove": "{index}-скриншотты жою",
+  "@reportFormScreenshotRemove": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "reportFormOffline": "Бұл офлайн кездесуде болды",
+  "reportFormOfflineDate": "Кездесу күні",
+  "reportFormOfflineDateConfirm": "Таңдау",
+  "reportFormContact": "Kezin менімен байланыса алады",
+  "reportFormNoteDefault": "Артық жеке деректерді қоспаңыз.",
+  "reportFormNoteOffline": "Егер бұл офлайн кездесуде болса, екінші адам кімнің шағымданғанын болжауы мүмкін.",
+  "reportFormEmergencyTitle": "Қазір қауіп төніп тұрса, 112-ге қоңырау шалыңыз.",
+  "reportFormEmergencyAction": "112-ге қоңырау шалу",
+  "reportFormSubmit": "Шағымды жіберу",
+  "reportFormCancel": "Бас тарту",
+  "reportFormLoadingTitle": "Форма жүктелуде",
+  "reportFormLoadingDescription": "Бір минут.",
+  "reportFormErrorTitle": "Форма ашылмады",
+  "reportFormOfflineTitle": "Байланыс жоқ",
+  "reportFormRetry": "Қайталау",
+  "reportFormErrorOwnContent": "Өз мазмұныңызға шағымдана алмайсыз.",
+  "reportFormErrorTargetNotFound": "Бұл енді қолжетімді емес, сондықтан шағымдану мүмкін емес.",
+  "reportFormErrorCategory": "Бұл себеп шағымданып отырған нәрсеге сәйкес келмейді. Басқасын таңдаңыз.",
+  "reportFormErrorGeneric": "Шағым жіберілмеді. Қайта көріңіз.",
+  "reportFormQueued": "Байланыс жоқ. Шағым сақталды және желі пайда болғанда жіберіледі.",
+  "reportSentTitle": "Шағым жіберілді",
+  "reportSentBody": "Модератор қарап, сізге жауап береді.",
+  "reportSentDetails": "Өтініш {number} · жауап {date} дейін",
+  "@reportSentDetails": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reportSentExistingTitle": "Сіз бұған бұрын шағымдандыңыз",
+  "reportSentExistingBody": "Бұрынғы шағымыңыз бізде бар, жаңа өтініш ашылмады.",
+  "reportSentDone": "Дайын",
+  "reportQueuedSentSnackbar": "Шағымыңыз қабылданды. Өтініш {number}.",
+  "@reportQueuedSentSnackbar": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  }
+}

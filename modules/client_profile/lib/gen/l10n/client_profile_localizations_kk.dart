@@ -787,4 +787,7 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
 
   @override
   String get requestDetailActionFailed => 'Болмады. Қайталап көріңіз.';
+
+  @override
+  String get publicProfileReport => 'Шағымдану';
 }

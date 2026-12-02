@@ -11,6 +11,55 @@
 part of 'client_events_router.dart';
 
 /// generated route for
+/// [EventCancelScreen]
+class EventCancelRoute extends PageRouteInfo<EventCancelRouteArgs> {
+  EventCancelRoute({
+    required String eventId,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         EventCancelRoute.name,
+         args: EventCancelRouteArgs(eventId: eventId, key: key),
+         initialChildren: children,
+       );
+
+  static const String name = 'EventCancelRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<EventCancelRouteArgs>();
+      return WrappedRoute(
+        child: EventCancelScreen(eventId: args.eventId, key: args.key),
+      );
+    },
+  );
+}
+
+class EventCancelRouteArgs {
+  const EventCancelRouteArgs({required this.eventId, this.key});
+
+  final String eventId;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'EventCancelRouteArgs{eventId: $eventId, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! EventCancelRouteArgs) return false;
+    return eventId == other.eventId && key == other.key;
+  }
+
+  @override
+  int get hashCode => eventId.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [EventEditorScreen]
 class EventEditorRoute extends PageRouteInfo<EventEditorRouteArgs> {
   EventEditorRoute({
@@ -290,6 +339,66 @@ class EventPlacePickerRouteArgs {
       startAt.hashCode ^
       endAt.hashCode ^
       key.hashCode;
+}
+
+/// generated route for
+/// [PrivateInviteScreen]
+class PrivateInviteRoute extends PageRouteInfo<PrivateInviteRouteArgs> {
+  PrivateInviteRoute({
+    required String token,
+    required bool isGuest,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         PrivateInviteRoute.name,
+         args: PrivateInviteRouteArgs(token: token, isGuest: isGuest, key: key),
+         initialChildren: children,
+       );
+
+  static const String name = 'PrivateInviteRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<PrivateInviteRouteArgs>();
+      return WrappedRoute(
+        child: PrivateInviteScreen(
+          token: args.token,
+          isGuest: args.isGuest,
+          key: args.key,
+        ),
+      );
+    },
+  );
+}
+
+class PrivateInviteRouteArgs {
+  const PrivateInviteRouteArgs({
+    required this.token,
+    required this.isGuest,
+    this.key,
+  });
+
+  final String token;
+
+  final bool isGuest;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'PrivateInviteRouteArgs{token: $token, isGuest: $isGuest, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! PrivateInviteRouteArgs) return false;
+    return token == other.token && isGuest == other.isGuest && key == other.key;
+  }
+
+  @override
+  int get hashCode => token.hashCode ^ isGuest.hashCode ^ key.hashCode;
 }
 
 /// generated route for

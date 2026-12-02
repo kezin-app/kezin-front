@@ -1,0 +1,43 @@
+{
+  "@@locale": "kk",
+  "chatTitle": "Чат",
+  "chatClosed": "Чат жабық",
+  "chatMembersOnlyTitle": "Чат тек қатысушыларға қолжетімді",
+  "chatMembersOnlyDescription": "Чатқа қатысу үшін кездесуге қосылыңыз.",
+  "chatNotFoundTitle": "Чат табылмады",
+  "chatNotFoundDescription": "Бұл кездесуде чат жоқ.",
+  "chatLoadFailedTitle": "Чатты жүктеу мүмкін болмады",
+  "chatLoadFailedDescription": "Байланысты тексеріп, қайталап көріңіз.",
+  "chatRetryLoad": "Қайталау",
+  "chatEmptyTitle": "Әзірге хабарлама жоқ",
+  "chatEmptyDescription": "Алғашқы хабарламаны жазыңыз.",
+  "chatComposerPlaceholder": "Хабарлама жазу",
+  "chatRateLimited": "Сіз тым жылдам жіберіп жатырсыз",
+  "chatRestrictedUntil": "{date} дейін чаттарға жаза алмайсыз",
+  "@chatRestrictedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "chatRestricted": "Қазір чаттарға жаза алмайсыз",
+  "chatLinkWarning": "Ашар алдында сілтемелерді тексеріңіз",
+  "chatRetry": "Жіберілмеді — қайталау",
+  "chatRemovedMessage": "Хабарламаны модератор жойды",
+  "chatOrganizerLabel": "Ұйымдастырушы",
+  "chatOrganizerBlockedBanner": "Сіз ұйымдастырушыны бұғаттадыңыз — жаңартуларды жіберіп алуыңыз мүмкін",
+  "chatCounter": "{count} / {max}",
+  "@chatCounter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "chatNotSent": "Хабарлама жіберілмеді",
+  "chatReadOnlyNotice": "Чат жаңа ғана жабылды"
+}

@@ -59,10 +59,11 @@ class LocalPendingIntentStore implements PendingIntentStore {
       'kind': 'request',
       'request_id': requestId,
     },
-    PendingAction(:final type, :final eventId) => {
+    PendingAction(:final type, :final eventId, :final token) => {
       'kind': 'action',
       'type': type,
       'event_id': eventId,
+      'token': token,
     },
   };
 
@@ -83,6 +84,7 @@ class LocalPendingIntentStore implements PendingIntentStore {
         'action' => PendingAction(
           type: json['type'] as String,
           eventId: json['event_id'] as String?,
+          token: json['token'] as String?,
         ),
         _ => null,
       };

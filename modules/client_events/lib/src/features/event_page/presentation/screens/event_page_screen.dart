@@ -5,15 +5,20 @@ import 'package:client_events/src/common/config/router/client_events_router.dart
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/event_members/event_members_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/event_page/event_page_bloc.dart';
+import 'package:client_events/src/features/event_page/presentation/blocs/event_save/event_save_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/event_share/event_share_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/participation/participation_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/helpers/event_page_links.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_action_bar.dart';
+import 'package:client_events/src/features/event_page/presentation/widgets/event_page_menu.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_author_actions_bar.dart';
+import 'package:client_events/src/features/event_page/presentation/widgets/event_chat_entry.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_page_members.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_page_view.dart';
+import 'package:client_events/src/features/event_page/presentation/widgets/event_save_button.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_share_button.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/participation_effects.dart';
+import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_mobile.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -38,6 +43,9 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
               ..add(const EventPageEvent.started()),
       ),
       BlocProvider(
+        create: (context) => context.di<EventSaveBloc>(param1: eventId),
+      ),
+      BlocProvider(
         create: (context) => context.di<ParticipationBloc>(
           param1: eventId,
           param2: context.read<BeforeFirstJoinGate>(),
@@ -56,7 +64,19 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
       appBar: KezinAppBar(
         title: context.l10n.eventPageTitle,
         onBack: () => unawaited(context.router.maybePop()),
-        actions: const [EventShareButton()],
+        actions: [
+          EventSaveButton(
+            onGuestTap: () => _signInFor(
+              context,
+              PendingAction(
+                type: PendingAction.saveEventType,
+                eventId: eventId,
+              ),
+            ),
+          ),
+          const EventShareButton(),
+          EventPageMenu(eventId: eventId),
+        ],
       ),
       body: EventPageView(
         onBack: () => unawaited(context.router.maybePop()),
@@ -72,28 +92,38 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
         actionBuilder: (context, event) {
           final bar = EventActionBar(
             event: event,
-            onGuestAction: () => _signInFor(context),
+            onGuestAction: () => _signInFor(
+              context,
+              PendingAction(
+                type: PendingAction.joinEventType,
+                eventId: eventId,
+              ),
+            ),
             onAppeal: (decisionId) => context.openClientRoute(
               AppealRouteContract(appealCaseId: decisionId),
             ),
             onShowQr: _opener(context, EventQrRouteContract(eventId)),
             onScanQr: _opener(context, EventScannerRouteContract(eventId)),
           );
-          if (!EventAuthorActionsBar.isShownFor(event)) return bar;
           // The author's menu sits under the Organizer's attendance actions;
           // only the lower bar keeps the bottom safe area.
           return Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              MediaQuery.removePadding(
-                context: context,
-                removeBottom: true,
-                child: bar,
-              ),
-              EventAuthorActionsBar(
-                event: event,
-                onEdit: () => unawaited(_edit(context)),
-              ),
+              EventChatEntry(event: event),
+              if (EventAuthorActionsBar.isShownFor(event)) ...[
+                MediaQuery.removePadding(
+                  context: context,
+                  removeBottom: true,
+                  child: bar,
+                ),
+                EventAuthorActionsBar(
+                  event: event,
+                  onEdit: () => unawaited(_edit(context)),
+                  onCancel: () => unawaited(_cancel(context)),
+                ),
+              ] else
+                bar,
             ],
           );
         },
@@ -118,14 +148,30 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
     if (saved ?? false) bloc.add(const EventPageEvent.retried());
   }
 
-  /// A guest taps Join: the sign-in flow opens with the pending `join` action
-  /// (BRQ-01 S2, AC4). The flow stacks under the pages above the shell, so
-  /// the page closes; after sign-in the same event opens again.
-  void _signInFor(BuildContext context) {
-    final router = context.router;
-    context.openSignInFor(
-      PendingAction(type: PendingAction.joinEventType, eventId: eventId),
+  /// Asks for a reason and cancels; the page reloads and shows the cancelled
+  /// state (BRQ-04 S3, A10).
+  Future<void> _cancel(BuildContext context) async {
+    final bloc = context.read<EventPageBloc>();
+    final counted = await context.router.push<bool>(
+      EventCancelRoute(eventId: eventId),
     );
+    if (counted == null || !context.mounted) return;
+    KezinSnackbar.show(
+      context,
+      message: counted
+          ? context.l10n.eventCancelDone
+          : context.l10n.eventCancelNotCounted,
+      tone: KezinSnackbarTone.success,
+    );
+    bloc.add(const EventPageEvent.retried());
+  }
+
+  /// A guest taps Join or Save: the sign-in flow opens with the pending
+  /// [action] (BRQ-01 S2, AC4). The flow stacks under the pages above the
+  /// shell, so the page closes; after sign-in the same event opens again.
+  void _signInFor(BuildContext context, PendingAction action) {
+    final router = context.router;
+    context.openSignInFor(action);
     unawaited(router.maybePop());
   }
 }

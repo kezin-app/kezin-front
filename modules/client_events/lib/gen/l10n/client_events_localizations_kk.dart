@@ -936,6 +936,9 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String get eventLeaveCancel => 'Қалу';
 
   @override
+  String get eventPageChatEntry => 'Чат';
+
+  @override
   String get privateLinkTitle => 'Шақыру сілтемесі';
 
   @override
@@ -1055,6 +1058,51 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
       'Бірдеңе дұрыс болмады. Қайталап көріңіз.';
 
   @override
+  String get eventCancelAction => 'Кездесуді бас тарту';
+
+  @override
+  String get eventCancelTitle => 'Кездесуді бас тартасыз ба?';
+
+  @override
+  String get eventCancelDescription =>
+      'Себебін таңдаңыз. Қосылғандар мен күтушілерге хабарланады. Ешкім қосылмаса немесе сізден басқа ешкім растамаса, бас тарту беделіңізге есептелмейді.';
+
+  @override
+  String get eventCancelReasonWeather => 'Ауа райы немесе форс-мажор';
+
+  @override
+  String get eventCancelReasonNotEnough => 'Қатысушылар жеткіліксіз';
+
+  @override
+  String get eventCancelReasonCannotAttend => 'Мен келе алмаймын';
+
+  @override
+  String get eventCancelReasonVenue => 'Орын қолжетімсіз';
+
+  @override
+  String get eventCancelReasonOther => 'Басқа';
+
+  @override
+  String get eventCancelTextLabel => 'Толығырақ жазыңыз';
+
+  @override
+  String get eventCancelSubmit => 'Кездесуді бас тарту';
+
+  @override
+  String get eventCancelKeep => 'Кездесуді қалдыру';
+
+  @override
+  String get eventCancelDone => 'Кездесу бас тартылды';
+
+  @override
+  String get eventCancelNotCounted =>
+      'Кездесу бас тартылды. Бұл беделіңізге есептелмейді.';
+
+  @override
+  String get eventCancelNotCancellable =>
+      'Бұл кездесуден енді бас тартуға болмайды.';
+
+  @override
   String get eventMembersTitle => 'Қатысушылар';
 
   @override
@@ -1088,6 +1136,74 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   @override
   String get eventActionQrWindow =>
       'QR-код бастаудан 1 сағат бұрын басталып, аяқталғаннан кейін 2 сағатқа дейін жарамды.';
+
+  @override
+  String get eventSaveAdd => 'Іс-шараны сақтау';
+
+  @override
+  String get eventSaveRemove => 'Сақталғандардан алып тастау';
+
+  @override
+  String get eventSaveFailedAdd =>
+      'Іс-шараны сақтау мүмкін болмады. Қайталап көріңіз.';
+
+  @override
+  String get eventSaveFailedRemove =>
+      'Іс-шараны сақталғандардан алып тастау мүмкін болмады. Қайталап көріңіз.';
+
+  @override
+  String get pendingSaveLabel => 'іс-шараны сақтау';
+
+  @override
+  String get eventPageMenu => 'Тағы';
+
+  @override
+  String get eventPageReport => 'Шағымдану';
+
+  @override
+  String get privateInviteTitle => 'Жабық кездесу';
+
+  @override
+  String get privateInvitePrivate => 'Жабық';
+
+  @override
+  String privateInviteWhen(DateTime date, DateTime time) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.Hm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString, $timeString';
+  }
+
+  @override
+  String privateInviteOrganizer(String name) {
+    return 'Ұйымдастырушы: $name';
+  }
+
+  @override
+  String get privateInviteHidden =>
+      'Орын мен қатысушылар қосылғаннан кейін көрінеді.';
+
+  @override
+  String get privateInviteJoin => 'Қосылу';
+
+  @override
+  String get privateInviteInvalidTitle => 'Шақыру енді жарамсыз';
+
+  @override
+  String get privateInviteInvalidDescription =>
+      'Ұйымдастырушыдан жаңа сілтеме сұраңыз.';
+
+  @override
+  String get privateInviteCancelledTitle => 'Кездесу бас тартылды';
+
+  @override
+  String get privateInviteCancelledDescription =>
+      'Ұйымдастырушы бұл кездесуді өшірді.';
+
+  @override
+  String get pendingJoinPrivateLabel => 'жабық кездесуге қосылу';
 
   @override
   String get eventActionScanQr => 'QR-кодты сканерлеу';
