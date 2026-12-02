@@ -1216,6 +1216,9 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get pendingJoinPrivateLabel => 'присоединением к закрытой встрече';
 
   @override
+  String get eventActionScanQr => 'Сканировать QR-код';
+
+  @override
   String get eventInvite => 'Пригласить';
 
   @override

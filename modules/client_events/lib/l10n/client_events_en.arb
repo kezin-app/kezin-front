@@ -1557,6 +1557,7 @@
   "@pendingJoinPrivateLabel": {
     "description": "Name of the pending action in the prompt \"Continue with ...?\"."
   },
+  "eventActionScanQr": "Scan QR code",
   "eventInvite": "Invite",
   "@eventInvite": {
     "description": "Invite action in the app bar of the event page (BRQ-07 S4)."

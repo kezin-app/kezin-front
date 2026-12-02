@@ -95,6 +95,7 @@ class _AppState extends State<App> {
     openReport: _openReport,
     openGuestComplaint: _openGuestComplaint,
     openEventQr: _openEventQr,
+    openEventScanner: _openEventScanner,
     openPrivateLink: _openPrivateLink,
     openPrivateInvite: _openPrivateInvite,
     openInviteUsers: _openInviteUsers,
@@ -245,6 +246,16 @@ class _AppState extends State<App> {
   /// The Organizer's QR code of an event (Story 108.1).
   void _openEventQr(String eventId) =>
       unawaited(_appRouter.push(EventQrRoute(eventId: eventId)));
+
+  /// The in-app scanner of an event for the signed-in user (Story 108.2); a
+  /// scan made offline is queued under that user's id.
+  void _openEventScanner(String eventId) {
+    final user = _userBloc.state.user;
+    if (user == null) return;
+    unawaited(
+      _appRouter.push(ScannerRoute(eventId: eventId, userId: user.id)),
+    );
+  }
 
   /// The event form of the signed-in user (Story 105.1, D2); the Draft on
   /// the device belongs to that user.
@@ -445,7 +456,15 @@ class _AppState extends State<App> {
                         // update wins (Story 101.9).
                         child: MandatoryUpdateOverlay(
                           child: MaintenanceOverlay(
-                            child: child ?? const SizedBox.shrink(),
+                            // Sends the scans queued offline (Story 108.2).
+                            child: BlocBuilder<UserBloc, UserState>(
+                              buildWhen: (previous, next) =>
+                                  previous.user?.id != next.user?.id,
+                              builder: (context, userState) => PendingScanSync(
+                                userId: userState.user?.id,
+                                child: child ?? const SizedBox.shrink(),
+                              ),
+                            ),
                           ),
                         ),
                       ),

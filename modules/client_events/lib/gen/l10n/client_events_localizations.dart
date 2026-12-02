@@ -2114,6 +2114,12 @@ abstract class ClientEventsLocalizations {
   /// **'joining this private event'**
   String get pendingJoinPrivateLabel;
 
+  /// No description provided for @eventActionScanQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan QR code'**
+  String get eventActionScanQr;
+
   /// Invite action in the app bar of the event page (BRQ-07 S4).
   ///
   /// In en, this message translates to:

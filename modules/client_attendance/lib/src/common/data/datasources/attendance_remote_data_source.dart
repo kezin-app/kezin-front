@@ -6,6 +6,13 @@ abstract interface class AttendanceRemoteDataSource {
   Future<AttendanceQrCodeResponse> getQrCode(String eventId);
 
   Future<AttendanceSummaryResponse> getSummary(String eventId);
+
+  Future<AttendanceScanResponse> submitScan(
+    String eventId, {
+    required String token,
+    required bool joinAndCheckIn,
+    required String idempotencyKey,
+  });
 }
 
 @Singleton(as: AttendanceRemoteDataSource)
@@ -21,4 +28,16 @@ class AttendanceRemoteDataSourceImpl implements AttendanceRemoteDataSource {
   @override
   Future<AttendanceSummaryResponse> getSummary(String eventId) =>
       _api.attendances.attendancesGetSummary(eventId: eventId);
+
+  @override
+  Future<AttendanceScanResponse> submitScan(
+    String eventId, {
+    required String token,
+    required bool joinAndCheckIn,
+    required String idempotencyKey,
+  }) => _api.attendances.attendancesSubmitScan(
+    eventId: eventId,
+    idempotencyKey: idempotencyKey,
+    body: AttendanceScanRequest(token: token, joinAndCheckIn: joinAndCheckIn),
+  );
 }

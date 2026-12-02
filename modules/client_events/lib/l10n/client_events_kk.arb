@@ -335,6 +335,7 @@
   "privateInviteCancelledTitle": "Кездесу бас тартылды",
   "privateInviteCancelledDescription": "Ұйымдастырушы бұл кездесуді өшірді.",
   "pendingJoinPrivateLabel": "жабық кездесуге қосылу",
+  "eventActionScanQr": "QR-кодты сканерлеу",
   "eventInvite": "Шақыру",
   "inviteTitle": "Адамдарды шақыру",
   "inviteSearchLabel": "Аты",

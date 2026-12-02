@@ -58,3 +58,65 @@ class EventQrRouteArgs {
   @override
   int get hashCode => eventId.hashCode ^ key.hashCode;
 }
+
+/// generated route for
+/// [ScannerScreen]
+class ScannerRoute extends PageRouteInfo<ScannerRouteArgs> {
+  ScannerRoute({
+    required String eventId,
+    required String userId,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         ScannerRoute.name,
+         args: ScannerRouteArgs(eventId: eventId, userId: userId, key: key),
+         initialChildren: children,
+       );
+
+  static const String name = 'ScannerRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<ScannerRouteArgs>();
+      return WrappedRoute(
+        child: ScannerScreen(
+          eventId: args.eventId,
+          userId: args.userId,
+          key: args.key,
+        ),
+      );
+    },
+  );
+}
+
+class ScannerRouteArgs {
+  const ScannerRouteArgs({
+    required this.eventId,
+    required this.userId,
+    this.key,
+  });
+
+  final String eventId;
+
+  final String userId;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'ScannerRouteArgs{eventId: $eventId, userId: $userId, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! ScannerRouteArgs) return false;
+    return eventId == other.eventId &&
+        userId == other.userId &&
+        key == other.key;
+  }
+
+  @override
+  int get hashCode => eventId.hashCode ^ userId.hashCode ^ key.hashCode;
+}
