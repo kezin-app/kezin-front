@@ -47,11 +47,13 @@ $EventEditorEventCopyWith(EventEditorEvent _, $Res Function(EventEditorEvent) __
 
 
 class _Started implements EventEditorEvent {
-  const _Started({required this.languageCode, this.placeId});
+  const _Started({required this.languageCode, this.placeId, this.duplicateOf});
   
 
  final  String languageCode;
  final  String? placeId;
+/// Opens a copy of this own event as the new Draft (Story 105.7).
+ final  String? duplicateOf;
 
 /// Create a copy of EventEditorEvent
 /// with the given fields replaced by the non-null parameter values.
@@ -63,18 +65,18 @@ _$StartedCopyWith<_Started> get copyWith => __$StartedCopyWithImpl<_Started>(thi
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Started&&(identical(other.languageCode, languageCode) || other.languageCode == languageCode)&&(identical(other.placeId, placeId) || other.placeId == placeId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Started&&(identical(other.languageCode, languageCode) || other.languageCode == languageCode)&&(identical(other.placeId, placeId) || other.placeId == placeId)&&(identical(other.duplicateOf, duplicateOf) || other.duplicateOf == duplicateOf));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,languageCode,placeId);
+    return Object.hash(runtimeType,languageCode,placeId,duplicateOf);
 }
 
 @override
 String toString() {
-    return 'EventEditorEvent.started(languageCode: $languageCode, placeId: $placeId)';
+    return 'EventEditorEvent.started(languageCode: $languageCode, placeId: $placeId, duplicateOf: $duplicateOf)';
 }
 
 
@@ -85,7 +87,7 @@ abstract mixin class _$StartedCopyWith<$Res> implements $EventEditorEventCopyWit
   factory _$StartedCopyWith(_Started value, $Res Function(_Started) _then) = __$StartedCopyWithImpl;
 @useResult
 $Res call({
- String languageCode, String? placeId
+ String languageCode, String? placeId, String? duplicateOf
 });
 
 
@@ -102,10 +104,11 @@ class __$StartedCopyWithImpl<$Res>
 
 /// Create a copy of EventEditorEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? languageCode = null,Object? placeId = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? languageCode = null,Object? placeId = freezed,Object? duplicateOf = freezed,}) {
   return _then(_Started(
 languageCode: null == languageCode ? _self.languageCode : languageCode // ignore: cast_nullable_to_non_nullable
 as String,placeId: freezed == placeId ? _self.placeId : placeId // ignore: cast_nullable_to_non_nullable
+as String?,duplicateOf: freezed == duplicateOf ? _self.duplicateOf : duplicateOf // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

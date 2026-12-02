@@ -6,6 +6,9 @@ sealed class EventEditorEvent with _$EventEditorEvent {
   const factory EventEditorEvent.started({
     required String languageCode,
     String? placeId,
+
+    /// Opens a copy of this own event as the new Draft (Story 105.7).
+    String? duplicateOf,
   }) = _Started;
 
   /// "Continue draft".

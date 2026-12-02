@@ -116,6 +116,10 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
                 event: event,
                 onEdit: () => unawaited(_edit(context)),
                 onCancel: () => unawaited(_cancel(context)),
+                onDuplicate: _opener(
+                  context,
+                  DuplicateEventRouteContract(eventId),
+                ),
               ),
             ],
           );

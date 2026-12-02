@@ -87,6 +87,7 @@ class _AppState extends State<App> {
     openMyRequests: _openMyRequests,
     openEvent: _openEvent,
     openCreateEvent: _openCreateEvent,
+    openDuplicateEvent: _openDuplicateEvent,
     openEventQr: _openEventQr,
     openPrivateLink: _openPrivateLink,
     savePendingIntent: (intent) async {
@@ -224,6 +225,18 @@ class _AppState extends State<App> {
   /// «Ссылка-приглашение» of a Private Event (Story 106.1).
   void _openPrivateLink(String eventId) =>
       unawaited(_appRouter.push(PrivateLinkRoute(eventId: eventId)));
+
+  /// The creation form with a copy of an own event (Story 105.7): it replaces
+  /// the Draft of the signed-in user.
+  void _openDuplicateEvent(DuplicateEventRouteContract contract) {
+    final user = _userBloc.state.user;
+    if (user == null) return;
+    unawaited(
+      _appRouter.push(
+        EventEditorRoute(ownerId: user.id, duplicateOf: contract.eventId),
+      ),
+    );
+  }
 
   /// "Download my data" (Story 102.8).
   void _openDataExport(DataExportRouteContract contract) =>
