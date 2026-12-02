@@ -20,6 +20,10 @@ abstract interface class InvitationRemoteDataSource {
   Future<void> revokePrivateLink(String eventId);
 
   Future<InvitationSharePayloadResponse> getSharePayload(String eventId);
+
+  Future<InvitationPrivateLinkPreviewResponse> previewPrivateLink(String token);
+
+  Future<InvitationPrivateLinkRedeemResponse> redeemPrivateLink(String token);
 }
 
 @Singleton(as: InvitationRemoteDataSource)
@@ -63,4 +67,17 @@ class InvitationRemoteDataSourceImpl implements InvitationRemoteDataSource {
   @override
   Future<InvitationSharePayloadResponse> getSharePayload(String eventId) =>
       _api.invitations.invitationsGetSharePayload(eventId: eventId);
+
+  @override
+  Future<InvitationPrivateLinkPreviewResponse> previewPrivateLink(
+    String token,
+  ) => _api.invitations.invitationsPreviewPrivateLink(
+    body: InvitationPrivateLinkPreviewRequest(token: token),
+  );
+
+  @override
+  Future<InvitationPrivateLinkRedeemResponse> redeemPrivateLink(String token) =>
+      _api.invitations.invitationsRedeemPrivateLink(
+        body: InvitationPrivateLinkRedeemRequest(token: token),
+      );
 }

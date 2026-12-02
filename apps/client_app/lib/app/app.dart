@@ -87,6 +87,7 @@ class _AppState extends State<App> {
     openEvent: _openEvent,
     openCreateEvent: _openCreateEvent,
     openPrivateLink: _openPrivateLink,
+    openPrivateInvite: _openPrivateInvite,
     savePendingIntent: (intent) async {
       final result = await sl<SavePendingIntentUseCase>()(intent);
       result.fold(
@@ -214,6 +215,16 @@ class _AppState extends State<App> {
       ),
     );
   }
+
+  /// A private link (Story 106.3); a guest joins through sign-in.
+  void _openPrivateInvite(String token) => unawaited(
+    _appRouter.push(
+      PrivateInviteRoute(
+        token: token,
+        isGuest: _userBloc.state.user == null,
+      ),
+    ),
+  );
 
   /// «Ссылка-приглашение» of a Private Event (Story 106.1).
   void _openPrivateLink(String eventId) =>

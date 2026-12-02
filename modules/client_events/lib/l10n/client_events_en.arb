@@ -1406,5 +1406,64 @@
   "eventShareCreateLink": "Create link",
   "@eventShareCreateLink": {
     "description": "Opens the private link screen."
+  },
+  "privateInviteTitle": "Private event",
+  "@privateInviteTitle": {
+    "description": "App bar of a private link page (BRQ-07 S5)."
+  },
+  "privateInvitePrivate": "Private",
+  "@privateInvitePrivate": {
+    "description": "Label of a Private Event."
+  },
+  "privateInviteWhen": "{date}, {time}",
+  "@privateInviteWhen": {
+    "description": "Date and time of the event.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMEd"
+      },
+      "time": {
+        "type": "DateTime",
+        "format": "Hm"
+      }
+    }
+  },
+  "privateInviteOrganizer": "Organizer: {name}",
+  "@privateInviteOrganizer": {
+    "description": "The Organizer name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "privateInviteHidden": "The place and the participants are shown after you join.",
+  "@privateInviteHidden": {
+    "description": "Explains what the restricted view leaves out (BRQ-07 R6)."
+  },
+  "privateInviteJoin": "Join",
+  "@privateInviteJoin": {
+    "description": "Opens the link and then the event page."
+  },
+  "privateInviteInvalidTitle": "Invitation no longer valid",
+  "@privateInviteInvalidTitle": {
+    "description": "Link revoked, expired or used up (BRQ-07 A3)."
+  },
+  "privateInviteInvalidDescription": "Ask the organizer for a new link.",
+  "@privateInviteInvalidDescription": {
+    "description": "Description of the invalid state."
+  },
+  "privateInviteCancelledTitle": "Event cancelled",
+  "@privateInviteCancelledTitle": {
+    "description": "The event of the link was cancelled (BRQ-12 A11)."
+  },
+  "privateInviteCancelledDescription": "The organizer cancelled this event.",
+  "@privateInviteCancelledDescription": {
+    "description": "Description of the cancelled state."
+  },
+  "pendingJoinPrivateLabel": "joining this private event",
+  "@pendingJoinPrivateLabel": {
+    "description": "Name of the pending action in the prompt \"Continue with ...?\"."
   }
 }

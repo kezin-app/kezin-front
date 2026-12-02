@@ -4,6 +4,7 @@ import 'package:client_events/src/common/invitations/data/datasources/invitation
 import 'package:client_events/src/common/invitations/data/mappers/invitation_failure_mapper.dart';
 import 'package:client_events/src/common/invitations/data/mappers/invitation_mapper.dart';
 import 'package:client_events/src/common/invitations/domain/entities/private_link.dart';
+import 'package:client_events/src/common/invitations/domain/entities/private_link_preview.dart';
 import 'package:client_events/src/common/invitations/domain/entities/share_payload.dart';
 import 'package:client_events/src/common/invitations/domain/repositories/invitation_repository.dart';
 import 'package:core/core.dart';
@@ -63,6 +64,18 @@ class InvitationRepositoryImpl implements InvitationRepository {
   FutureEither<SharePayload> getSharePayload(String eventId) =>
       _call('getSharePayload', () async {
         return (await _remote.getSharePayload(eventId)).toEntity();
+      });
+
+  @override
+  FutureEither<PrivateLinkPreview> previewPrivateLink(String token) =>
+      _call('previewPrivateLink', () async {
+        return (await _remote.previewPrivateLink(token)).toEntity();
+      });
+
+  @override
+  FutureEither<PrivateLinkRedemption> redeemPrivateLink(String token) =>
+      _call('redeemPrivateLink', () async {
+        return (await _remote.redeemPrivateLink(token)).toEntity();
       });
 
   Future<Either<Failure, T>> _call<T>(

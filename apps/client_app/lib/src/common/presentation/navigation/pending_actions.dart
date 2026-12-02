@@ -13,6 +13,9 @@ import 'package:shared/shared.dart';
 ///
 /// `join` (BRQ-01 S2, A3, AC4, AC5) joins the event the guest chose and opens
 /// its page (Story 104.2).
+///
+/// `join_private_link` (BRQ-07 S5, AC11) opens the private link the guest
+/// came with and then the event page (Story 106.3).
 void registerPendingActions(
   PendingActionRegistry registry,
   ClientRouteRegistry routes,
@@ -25,5 +28,10 @@ void registerPendingActions(
           routes.open(const CreateEventRouteContract()),
     ),
   );
-  registry.register(PendingAction.joinEventType, joinEventPendingAction());
+  registry
+    ..register(PendingAction.joinEventType, joinEventPendingAction())
+    ..register(
+      PendingAction.joinPrivateLinkType,
+      joinPrivateLinkPendingAction(),
+    );
 }

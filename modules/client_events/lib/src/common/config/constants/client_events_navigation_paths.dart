@@ -14,4 +14,7 @@ abstract final class ClientEventsNavigationPaths {
   /// A root path: the private link screen sits over the whole app (Story
   /// 106.1).
   static const String privateLink = '/event/private-link';
+
+  /// A root path: a private link page over the whole app (Story 106.3).
+  static const String privateInvite = '/private-invite';
 }

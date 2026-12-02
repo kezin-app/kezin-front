@@ -1897,6 +1897,72 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'Create link'**
   String get eventShareCreateLink;
+
+  /// App bar of a private link page (BRQ-07 S5).
+  ///
+  /// In en, this message translates to:
+  /// **'Private event'**
+  String get privateInviteTitle;
+
+  /// Label of a Private Event.
+  ///
+  /// In en, this message translates to:
+  /// **'Private'**
+  String get privateInvitePrivate;
+
+  /// Date and time of the event.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, {time}'**
+  String privateInviteWhen(DateTime date, DateTime time);
+
+  /// The Organizer name.
+  ///
+  /// In en, this message translates to:
+  /// **'Organizer: {name}'**
+  String privateInviteOrganizer(String name);
+
+  /// Explains what the restricted view leaves out (BRQ-07 R6).
+  ///
+  /// In en, this message translates to:
+  /// **'The place and the participants are shown after you join.'**
+  String get privateInviteHidden;
+
+  /// Opens the link and then the event page.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get privateInviteJoin;
+
+  /// Link revoked, expired or used up (BRQ-07 A3).
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation no longer valid'**
+  String get privateInviteInvalidTitle;
+
+  /// Description of the invalid state.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the organizer for a new link.'**
+  String get privateInviteInvalidDescription;
+
+  /// The event of the link was cancelled (BRQ-12 A11).
+  ///
+  /// In en, this message translates to:
+  /// **'Event cancelled'**
+  String get privateInviteCancelledTitle;
+
+  /// Description of the cancelled state.
+  ///
+  /// In en, this message translates to:
+  /// **'The organizer cancelled this event.'**
+  String get privateInviteCancelledDescription;
+
+  /// Name of the pending action in the prompt "Continue with ...?".
+  ///
+  /// In en, this message translates to:
+  /// **'joining this private event'**
+  String get pendingJoinPrivateLabel;
 }
 
 class _ClientEventsLocalizationsDelegate

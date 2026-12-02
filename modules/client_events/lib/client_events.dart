@@ -8,3 +8,4 @@ export 'src/features/event_page/domain/usecases/cancel_join_request_use_case.dar
 export 'src/features/event_page/domain/usecases/get_my_participation_use_case.dart'
     show EventIdParams;
 export 'src/features/event_page/presentation/navigation/join_event_pending_action.dart';
+export 'src/features/sharing/presentation/navigation/join_private_link_pending_action.dart';
