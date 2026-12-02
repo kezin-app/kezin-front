@@ -16,6 +16,7 @@ class EventEditorRoute extends PageRouteInfo<EventEditorRouteArgs> {
   EventEditorRoute({
     required String ownerId,
     String? placeId,
+    String? eventId,
     Key? key,
     List<PageRouteInfo>? children,
   }) : super(
@@ -23,6 +24,7 @@ class EventEditorRoute extends PageRouteInfo<EventEditorRouteArgs> {
          args: EventEditorRouteArgs(
            ownerId: ownerId,
            placeId: placeId,
+           eventId: eventId,
            key: key,
          ),
          initialChildren: children,
@@ -38,6 +40,7 @@ class EventEditorRoute extends PageRouteInfo<EventEditorRouteArgs> {
         child: EventEditorScreen(
           ownerId: args.ownerId,
           placeId: args.placeId,
+          eventId: args.eventId,
           key: args.key,
         ),
       );
@@ -46,17 +49,24 @@ class EventEditorRoute extends PageRouteInfo<EventEditorRouteArgs> {
 }
 
 class EventEditorRouteArgs {
-  const EventEditorRouteArgs({required this.ownerId, this.placeId, this.key});
+  const EventEditorRouteArgs({
+    required this.ownerId,
+    this.placeId,
+    this.eventId,
+    this.key,
+  });
 
   final String ownerId;
 
   final String? placeId;
 
+  final String? eventId;
+
   final Key? key;
 
   @override
   String toString() {
-    return 'EventEditorRouteArgs{ownerId: $ownerId, placeId: $placeId, key: $key}';
+    return 'EventEditorRouteArgs{ownerId: $ownerId, placeId: $placeId, eventId: $eventId, key: $key}';
   }
 
   @override
@@ -65,11 +75,13 @@ class EventEditorRouteArgs {
     if (other is! EventEditorRouteArgs) return false;
     return ownerId == other.ownerId &&
         placeId == other.placeId &&
+        eventId == other.eventId &&
         key == other.key;
   }
 
   @override
-  int get hashCode => ownerId.hashCode ^ placeId.hashCode ^ key.hashCode;
+  int get hashCode =>
+      ownerId.hashCode ^ placeId.hashCode ^ eventId.hashCode ^ key.hashCode;
 }
 
 /// generated route for
@@ -278,4 +290,53 @@ class EventPlacePickerRouteArgs {
       startAt.hashCode ^
       endAt.hashCode ^
       key.hashCode;
+}
+
+/// generated route for
+/// [PrivateLinkScreen]
+class PrivateLinkRoute extends PageRouteInfo<PrivateLinkRouteArgs> {
+  PrivateLinkRoute({
+    required String eventId,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         PrivateLinkRoute.name,
+         args: PrivateLinkRouteArgs(eventId: eventId, key: key),
+         initialChildren: children,
+       );
+
+  static const String name = 'PrivateLinkRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<PrivateLinkRouteArgs>();
+      return WrappedRoute(
+        child: PrivateLinkScreen(eventId: args.eventId, key: args.key),
+      );
+    },
+  );
+}
+
+class PrivateLinkRouteArgs {
+  const PrivateLinkRouteArgs({required this.eventId, this.key});
+
+  final String eventId;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'PrivateLinkRouteArgs{eventId: $eventId, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! PrivateLinkRouteArgs) return false;
+    return eventId == other.eventId && key == other.key;
+  }
+
+  @override
+  int get hashCode => eventId.hashCode ^ key.hashCode;
 }

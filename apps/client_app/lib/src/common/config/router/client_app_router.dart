@@ -37,6 +37,7 @@ class ClientAppRouter extends RootStackRouter {
     ...clientChatsRoutes,
     ...clientEventsPublicRoutes,
     ...clientEventsOrganizerRoutes,
+    ...clientEventsSharingRoutes,
     AutoRoute(page: ProfileWallRoute.page, path: '/profile-wall'),
     AutoRoute(page: RequestWallRoute.page, path: '/request-wall'),
     AutoRoute(

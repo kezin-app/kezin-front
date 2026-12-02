@@ -30,6 +30,8 @@ class EventPageHeader extends StatelessWidget {
               KezinStatusLabel(label: l10n.eventPageEnded),
             if (event.state == EventLifecycle.underReview)
               KezinStatusLabel(label: l10n.eventPageUnderReview),
+            if (event.state == EventLifecycle.hidden)
+              KezinStatusLabel(label: l10n.eventPageHidden),
             if (event.state == EventLifecycle.draft)
               KezinStatusLabel(label: l10n.eventPageReturnedToDraft),
             if (event.state == EventLifecycle.cancelled)

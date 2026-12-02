@@ -88,6 +88,7 @@ class _AppState extends State<App> {
     openEvent: _openEvent,
     openChat: _openChat,
     openCreateEvent: _openCreateEvent,
+    openPrivateLink: _openPrivateLink,
     savePendingIntent: (intent) async {
       final result = await sl<SavePendingIntentUseCase>()(intent);
       result.fold(
@@ -219,6 +220,10 @@ class _AppState extends State<App> {
       ),
     );
   }
+
+  /// «Ссылка-приглашение» of a Private Event (Story 106.1).
+  void _openPrivateLink(String eventId) =>
+      unawaited(_appRouter.push(PrivateLinkRoute(eventId: eventId)));
 
   /// "Download my data" (Story 102.8).
   void _openDataExport(DataExportRouteContract contract) =>

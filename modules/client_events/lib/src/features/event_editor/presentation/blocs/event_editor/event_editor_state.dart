@@ -10,6 +10,9 @@ enum EventEditorPhase {
 
   /// The form.
   editing,
+
+  /// The event to edit could not be read.
+  failed,
 }
 
 @freezed
@@ -35,5 +38,14 @@ sealed class EventEditorState with _$EventEditorState {
 
     /// Set once the server accepted the event.
     PublishResult? published,
+
+    /// Editing a published event: the values when it opened (to tell what
+    /// changed), its city, the save in flight and its answer, or the load
+    /// failure.
+    EventDraft? original,
+    String? editCityId,
+    @Default(StateStatus.initial()) StateStatus saveStatus,
+    EventUpdateResult? saved,
+    Failure? loadFailure,
   }) = _EventEditorState;
 }
