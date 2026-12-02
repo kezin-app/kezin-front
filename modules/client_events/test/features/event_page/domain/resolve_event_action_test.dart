@@ -256,14 +256,19 @@ void main() {
       );
     });
 
-    test('the organizer has no participant action', () {
+    test('the organizer has no participant action, only attendance', () {
       expect(
         resolve(
           now: early,
           event: eventDetail(viewer: viewerState()),
           mine: myParticipation(relation: ParticipationRelation.organizer),
         ),
-        const EventActionNone(),
+        const EventActionOrganizer(
+          OrganizerAttendance(
+            qr: QrAvailability.notYet,
+            checkOff: CheckOffAvailability.notYet,
+          ),
+        ),
       );
     });
   });

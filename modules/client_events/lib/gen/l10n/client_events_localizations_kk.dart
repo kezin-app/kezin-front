@@ -1067,6 +1067,29 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String get eventMembersShowMore => 'Тағы көрсету';
 
   @override
+  String get eventShare => 'Бөлісу';
+
+  @override
+  String get eventShareAskOrganizer => 'Ұйымдастырушыдан шақыру сұраңыз';
+
+  @override
+  String get eventShareNoLinkTitle => 'Шақыру сілтемесі әлі жоқ';
+
+  @override
+  String get eventShareNoLinkDescription =>
+      'Осы жабық кездесумен бөлісу үшін сілтеме жасаңыз.';
+
+  @override
+  String get eventShareCreateLink => 'Сілтеме жасау';
+
+  @override
+  String get eventActionShowQr => 'QR көрсету';
+
+  @override
+  String get eventActionQrWindow =>
+      'QR-код бастаудан 1 сағат бұрын басталып, аяқталғаннан кейін 2 сағатқа дейін жарамды.';
+
+  @override
   String get eventSaveAdd => 'Іс-шараны сақтау';
 
   @override

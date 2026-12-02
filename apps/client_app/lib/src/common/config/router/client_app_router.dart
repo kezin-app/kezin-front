@@ -9,6 +9,7 @@ import 'package:client_app/src/common/presentation/screens/request_wall_screen.d
 import 'package:client_app/src/common/presentation/screens/root_navigation_screen.dart';
 import 'package:client_app/src/common/presentation/screens/splash_screen.dart';
 import 'package:client_app/src/common/presentation/screens/user_profile_screen.dart';
+import 'package:client_attendance/client_attendance.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_events/client_events.dart';
 import 'package:client_feed/client_feed.dart';
@@ -35,6 +36,9 @@ class ClientAppRouter extends RootStackRouter {
     // 103.2, D5): guests and users open the same event page.
     ...clientEventsPublicRoutes,
     ...clientEventsOrganizerRoutes,
+    // Over the whole app, pushed by the `EventQrRouteContract` opener (Story
+    // 108.1): the Organizer's QR code.
+    ...clientAttendanceRoutes,
     ...clientEventsSharingRoutes,
     AutoRoute(page: ProfileWallRoute.page, path: '/profile-wall'),
     AutoRoute(page: RequestWallRoute.page, path: '/request-wall'),

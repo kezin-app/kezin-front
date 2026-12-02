@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
+import 'package:client_events/src/common/invitations/presentation/extensions/invitation_failure_text_x.dart';
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
 import 'package:client_events/src/features/sharing/presentation/blocs/private_link/private_link_bloc.dart';
-import 'package:client_events/src/features/sharing/presentation/extensions/invitation_failure_text_x.dart';
 import 'package:client_events/src/features/sharing/presentation/widgets/private_link_view.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_mobile.dart';

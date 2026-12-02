@@ -6,6 +6,7 @@ import 'package:client_events/src/common/presentation/extensions/client_events_c
 import 'package:client_events/src/features/event_page/presentation/blocs/event_members/event_members_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/event_page/event_page_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/event_save/event_save_bloc.dart';
+import 'package:client_events/src/features/event_page/presentation/blocs/event_share/event_share_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/participation/participation_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/helpers/event_page_links.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_action_bar.dart';
@@ -13,6 +14,7 @@ import 'package:client_events/src/features/event_page/presentation/widgets/event
 import 'package:client_events/src/features/event_page/presentation/widgets/event_page_members.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_page_view.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_save_button.dart';
+import 'package:client_events/src/features/event_page/presentation/widgets/event_share_button.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/participation_effects.dart';
 import 'package:design_system/ui_mobile.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -46,6 +48,9 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
           param2: context.read<BeforeFirstJoinGate>(),
         ),
       ),
+      BlocProvider(
+        create: (context) => context.di<EventShareBloc>(param1: eventId),
+      ),
     ],
     child: this,
   );
@@ -66,6 +71,7 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
               ),
             ),
           ),
+          const EventShareButton(),
         ],
       ),
       body: EventPageView(
@@ -79,28 +85,49 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
                 ..add(const EventMembersEvent.started()),
           child: const EventPageMembers(),
         ),
-        actionBuilder: (context, event) =>
-            EventAuthorActionsBar.isShownFor(event)
-            ? EventAuthorActionsBar(
+        actionBuilder: (context, event) {
+          final bar = EventActionBar(
+            event: event,
+            onGuestAction: () => _signInFor(
+              context,
+              PendingAction(
+                type: PendingAction.joinEventType,
+                eventId: eventId,
+              ),
+            ),
+            onAppeal: (decisionId) => context.openClientRoute(
+              AppealRouteContract(appealCaseId: decisionId),
+            ),
+            onShowQr: _opener(context, EventQrRouteContract(eventId)),
+          );
+          if (!EventAuthorActionsBar.isShownFor(event)) return bar;
+          // The author's menu sits under the Organizer's attendance actions;
+          // only the lower bar keeps the bottom safe area.
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              MediaQuery.removePadding(
+                context: context,
+                removeBottom: true,
+                child: bar,
+              ),
+              EventAuthorActionsBar(
                 event: event,
                 onEdit: () => unawaited(_edit(context)),
-              )
-            : EventActionBar(
-                event: event,
-                onGuestAction: () => _signInFor(
-                  context,
-                  PendingAction(
-                    type: PendingAction.joinEventType,
-                    eventId: eventId,
-                  ),
-                ),
-                onAppeal: (decisionId) => context.openClientRoute(
-                  AppealRouteContract(appealCaseId: decisionId),
-                ),
               ),
+            ],
+          );
+        },
       ),
     ),
   );
+
+  /// The opener of [contract], or null while the client app registers none
+  /// (the Organizer's actions of Epic 108 appear with their screens).
+  VoidCallback? _opener(BuildContext context, ClientRouteContract contract) =>
+      context.read<ClientRouteRegistry>().canOpen(contract)
+      ? () => context.openClientRoute(contract)
+      : null;
 
   /// Opens the form with the event's values; a saved edit reloads the page
   /// (BRQ-04 S2, A16).
