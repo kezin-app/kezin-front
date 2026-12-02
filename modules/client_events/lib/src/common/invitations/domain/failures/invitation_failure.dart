@@ -27,6 +27,14 @@ enum InvitationFailureReason {
   /// started or is frozen (BRQ-07 A3, AC5).
   linkInvalid,
 
+  /// `INVITATION_COOLDOWN_ACTIVE`: inviting is restricted after spam reports
+  /// (BRQ-07 A6, AC8); `details.blocked_until` is the end.
+  cooldownActive,
+
+  /// `INVITATION_DAILY_LIMIT_REACHED`: the batch exceeds the remaining daily
+  /// invitations (A5, AC7); `details.retry_at` is the next day.
+  dailyLimitReached,
+
   /// `PRIVATE_LINK_EXPIRY_INVALID`.
   expiryInvalid,
 

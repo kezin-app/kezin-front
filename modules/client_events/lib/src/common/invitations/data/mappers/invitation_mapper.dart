@@ -1,5 +1,7 @@
 import 'package:client_events/src/common/invitations/data/api/kezin_invitations_api.dart'
     as api;
+import 'package:client_events/src/common/invitations/domain/entities/invitation_candidate.dart';
+import 'package:client_events/src/common/invitations/domain/entities/invitation_quota.dart';
 import 'package:client_events/src/common/invitations/domain/entities/private_link.dart';
 import 'package:client_events/src/common/invitations/domain/entities/private_link_preview.dart';
 import 'package:client_events/src/common/invitations/domain/entities/share_payload.dart';
@@ -48,4 +50,36 @@ extension PrivateLinkRedeemMapper on api.InvitationPrivateLinkRedeemResponse {
     api.InvitationPrivateLinkCancelledPreview(:final title) =>
       PrivateLinkRedemptionCancelled(title: title),
   };
+}
+
+extension InvitationCandidateMapper on api.InvitationCandidateItem {
+  InvitationCandidate toEntity() => InvitationCandidate(
+    userId: person.userId,
+    displayName: person.displayName,
+    avatarUrl: person.avatar?.url,
+    alreadyMember: alreadyMember,
+    alreadyInvited: alreadyInvited,
+  );
+}
+
+extension InvitationQuotaMapper on api.InvitationQuotaResponse {
+  InvitationQuota toEntity() => InvitationQuota(
+    dailyLimit: dailyLimit,
+    remainingToday: remainingToday,
+    resetsAt: resetsAt,
+    cooldown: switch (cooldown) {
+      final c? => InvitationCooldown(
+        reason: c.reason,
+        until: c.until,
+        appealable: c.appealable,
+        decisionId: c.decisionId,
+      ),
+      null => null,
+    },
+  );
+}
+
+extension InvitationSendMapper on api.InvitationSendResponse {
+  InvitationSendResult toEntity() =>
+      InvitationSendResult(remainingToday: remainingToday, resetsAt: resetsAt);
 }

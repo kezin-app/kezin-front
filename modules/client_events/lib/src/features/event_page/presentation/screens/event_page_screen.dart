@@ -10,9 +10,10 @@ import 'package:client_events/src/features/event_page/presentation/blocs/event_s
 import 'package:client_events/src/features/event_page/presentation/blocs/participation/participation_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/helpers/event_page_links.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_action_bar.dart';
-import 'package:client_events/src/features/event_page/presentation/widgets/event_page_menu.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_author_actions_bar.dart';
+import 'package:client_events/src/features/event_page/presentation/widgets/event_invite_button.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_page_members.dart';
+import 'package:client_events/src/features/event_page/presentation/widgets/event_page_menu.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_page_view.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_save_button.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_share_button.dart';
@@ -73,6 +74,15 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
               ),
             ),
           ),
+          BlocBuilder<EventPageBloc, EventPageState>(
+            buildWhen: (previous, current) => previous.event != current.event,
+            builder: (context, state) {
+              final event = state.event;
+              return event == null
+                  ? const SizedBox.shrink()
+                  : EventInviteButton(event: event);
+            },
+          ),
           const EventShareButton(),
           EventPageMenu(eventId: eventId),
         ],
@@ -118,6 +128,9 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
                 event: event,
                 onEdit: () => unawaited(_edit(context)),
                 onCancel: () => unawaited(_cancel(context)),
+                onInviteLink: () => context.openClientRoute(
+                  PrivateLinkRouteContract(event.eventId),
+                ),
               ),
             ],
           );

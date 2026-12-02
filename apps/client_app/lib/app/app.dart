@@ -93,6 +93,7 @@ class _AppState extends State<App> {
     openEventQr: _openEventQr,
     openPrivateLink: _openPrivateLink,
     openPrivateInvite: _openPrivateInvite,
+    openInviteUsers: _openInviteUsers,
     savePendingIntent: (intent) async {
       final result = await sl<SavePendingIntentUseCase>()(intent);
       result.fold(
@@ -248,6 +249,10 @@ class _AppState extends State<App> {
       ),
     );
   }
+
+  /// "Invite" of an event (Story 106.4).
+  void _openInviteUsers(String eventId) =>
+      unawaited(_appRouter.push(InviteUsersRoute(eventId: eventId)));
 
   /// A private link (Story 106.3); a guest joins through sign-in.
   void _openPrivateInvite(String token) => unawaited(
