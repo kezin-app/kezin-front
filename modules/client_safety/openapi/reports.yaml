@@ -2,8 +2,8 @@ openapi: 3.1.0
 info:
   title: Kezin API
   version: 0.1.0
-  description: 'Slice of the Kezin contract (backend docs/api/openapi.yaml) for Story 111.1: reports_list_categories,
-    reports_create_report.'
+  description: 'Slice of the Kezin contract (backend docs/api/openapi.yaml) for Stories 111.1-111.2: reports_list_categories,
+    reports_create_report, reports_create_guest_complaint.'
 servers:
 - url: https://api.kezin.kz
   description: production host (Decision Q-INVITATIONS-2, DECISIONS.md)
@@ -121,6 +121,50 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ReportCategoryPageResponse'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /v1/reports/guest-complaints:
+    post:
+      operationId: reports_create_guest_complaint
+      tags:
+      - reports
+      summary: Submit a guest complaint from the web form
+      description: 'Guest complaint channel (CONFIRMED 2026-11-18): the web form shown when a guest taps
+        "Report" (the app shows the contact email from app config and links to this form). No sign-in.
+        Creates a case of kind `guest_complaint` with the guest''s email as the reply address and returns
+        the case number and deadline (automatic acknowledgment, R2). The reasoned reply is sent by email
+        by the moderator and carries the case number (handled manually). A guest can complain only about
+        a Published Public Event (the pages guests see) or about Kezin itself. Complaints received by
+        plain email are registered by staff through the admin API. Rate-limited per IP and X-Client-Instance
+        (BRQ-01 R3). The web form is served by this endpoint (Decision Q-REPORTS-5, DECISIONS.md).
+
+        Errors: REPORT_TARGET_NOT_FOUND (404), REPORT_CATEGORY_NOT_ALLOWED (422), REPORT_TARGET_ID_REQUIRED
+        (422), REPORT_OFFLINE_DATE_REQUIRED (422), RATE_LIMITED (429).
+
+        Trace: BRQ-11 4.2 (Guest), A1, R2, R3, AC3; BRQ-01 A6, R3; BRQ-13 4.3.'
+      security: []
+      parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+      - $ref: '#/components/parameters/ClientPlatform'
+      - $ref: '#/components/parameters/AppVersion'
+      - $ref: '#/components/parameters/ClientInstance'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportGuestComplaintRequest'
+      responses:
+        '201':
+          description: Complaint registered.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportGuestComplaintResponse'
+        '404':
+          $ref: '#/components/responses/NotFound'
         '422':
           $ref: '#/components/responses/Unprocessable'
         '429':
@@ -247,6 +291,95 @@ components:
       - alert
       - full_screen
       - silent
+    ReportGuestComplaintResponse:
+      type: object
+      additionalProperties: false
+      required:
+      - case_number
+      - created_at
+      - due_at
+      description: Acknowledgment shown on the web form (R2). The case id is not returned to guests.
+      properties:
+        case_number:
+          type: string
+          pattern: ^KZ-\d{4}-\d{6}$
+        created_at:
+          type: string
+          format: date-time
+        due_at:
+          type: string
+          format: date-time
+    ReportGuestComplaintRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - email
+      - target_type
+      - event_id
+      - category
+      - description
+      - happened_offline
+      - offline_date
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+          description: Reply address; never shown to anyone except staff.
+        target_type:
+          $ref: '#/components/schemas/ReportGuestTargetType'
+        event_id:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Required when target_type is event; must be a Published Public Event.
+        category:
+          $ref: '#/components/schemas/ReportCategoryCode'
+        description:
+          type: string
+          minLength: 20
+          maxLength: 1000
+        happened_offline:
+          type: boolean
+        offline_date:
+          type:
+          - string
+          - 'null'
+          format: date
+    ReportCategoryCode:
+      type: string
+      enum:
+      - r1
+      - r2
+      - r3
+      - r4
+      - r5
+      - r6
+      - r7
+      - r8
+      - r9
+      - r10
+      - r11
+      - r12
+      - r13
+      - r14
+      - r15
+      - r16
+      - r17
+      description: Report category (BRQ-11 R1). r10 is system-generated and never accepted from clients.
+    ReportGuestTargetType:
+      type: string
+      enum:
+      - event
+      - platform
+      description: What a guest may complain about (guests see only Public Events). Trace BRQ-01 R1.
+    ClientPlatform:
+      type: string
+      enum:
+      - ios
+      - android
+      - web
     ReportCategoryPageResponse:
       type: object
       additionalProperties: false
@@ -305,27 +438,6 @@ components:
           type: boolean
           description: True for R13; the client asks "Is this you in the photo?" on image targets. Trace
             BRQ-11 S5.
-    ReportCategoryCode:
-      type: string
-      enum:
-      - r1
-      - r2
-      - r3
-      - r4
-      - r5
-      - r6
-      - r7
-      - r8
-      - r9
-      - r10
-      - r11
-      - r12
-      - r13
-      - r14
-      - r15
-      - r16
-      - r17
-      description: Report category (BRQ-11 R1). r10 is system-generated and never accepted from clients.
     ReportTargetType:
       type: string
       enum:
@@ -340,12 +452,6 @@ components:
       description: 'What a case is about. `avatar`, `cover_photo` and `photo` (an event photo) are identified
         by the media id of the image; `user` by user id; `event`, `message`, `invitation` by their own
         ids; `platform` has no id. Trace: BRQ-11 4.7, A12, A13.'
-    ClientPlatform:
-      type: string
-      enum:
-      - ios
-      - android
-      - web
     ReportCaseCreatedResponse:
       type: object
       additionalProperties: false
@@ -462,6 +568,40 @@ components:
             are the identifiable person and objects; the image is hidden at once. Trace BRQ-11 S5 step
             2, R8.'
   parameters:
+    ClientInstance:
+      name: X-Client-Instance
+      in: header
+      required: false
+      description: Random value generated per app install, used only as a rate-limit key for guests and
+        the OTP per-device limit; never stored with any user data or analytics. Trace BRQ-01 R3, R8.
+      schema:
+        type: string
+        minLength: 16
+        maxLength: 64
+    AppVersion:
+      name: X-App-Version
+      in: header
+      required: false
+      description: Installed app version (semver). Trace BRQ-01 S9, R15.
+      schema:
+        type: string
+        pattern: ^\d+\.\d+\.\d+$
+    ClientPlatform:
+      name: X-Client-Platform
+      in: header
+      required: false
+      description: Client platform, used for the version gate and per-platform config. Trace BRQ-01 S9.
+      schema:
+        $ref: '#/components/schemas/ClientPlatform'
+    AcceptLanguage:
+      name: Accept-Language
+      in: header
+      required: false
+      description: Response language for system strings (en, kk, ru). Unsupported or missing → ru. Trace
+        BRQ-14 S1.1, R1.
+      schema:
+        type: string
+        example: kk
     SortKey:
       name: sort_key
       in: query
@@ -499,40 +639,6 @@ components:
         type: integer
         minimum: 1
         default: 1
-    ClientInstance:
-      name: X-Client-Instance
-      in: header
-      required: false
-      description: Random value generated per app install, used only as a rate-limit key for guests and
-        the OTP per-device limit; never stored with any user data or analytics. Trace BRQ-01 R3, R8.
-      schema:
-        type: string
-        minLength: 16
-        maxLength: 64
-    AppVersion:
-      name: X-App-Version
-      in: header
-      required: false
-      description: Installed app version (semver). Trace BRQ-01 S9, R15.
-      schema:
-        type: string
-        pattern: ^\d+\.\d+\.\d+$
-    ClientPlatform:
-      name: X-Client-Platform
-      in: header
-      required: false
-      description: Client platform, used for the version gate and per-platform config. Trace BRQ-01 S9.
-      schema:
-        $ref: '#/components/schemas/ClientPlatform'
-    AcceptLanguage:
-      name: Accept-Language
-      in: header
-      required: false
-      description: Response language for system strings (en, kk, ru). Unsupported or missing → ru. Trace
-        BRQ-14 S1.1, R1.
-      schema:
-        type: string
-        example: kk
     IdempotencyKey:
       name: Idempotency-Key
       in: header
@@ -559,14 +665,14 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/ErrorResponse'
-    Conflict:
-      description: State conflict.
+    NotFound:
+      description: Not found, or hidden from this audience (never reveals existence).
       content:
         application/json:
           schema:
             $ref: '#/components/schemas/ErrorResponse'
-    NotFound:
-      description: Not found, or hidden from this audience (never reveals existence).
+    Conflict:
+      description: State conflict.
       content:
         application/json:
           schema:

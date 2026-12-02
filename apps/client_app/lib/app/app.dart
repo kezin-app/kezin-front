@@ -90,6 +90,7 @@ class _AppState extends State<App> {
     openEvent: _openEvent,
     openCreateEvent: _openCreateEvent,
     openReport: _openReport,
+    openGuestComplaint: _openGuestComplaint,
     openEventQr: _openEventQr,
     openPrivateLink: _openPrivateLink,
     savePendingIntent: (intent) async {
@@ -247,6 +248,11 @@ class _AppState extends State<App> {
       ),
     );
   }
+
+  /// The complaint channel of a guest (Story 111.2); only an event and Kezin
+  /// itself can be reported without an account.
+  void _openGuestComplaint(ReportRouteContract contract) =>
+      unawaited(_appRouter.push(GuestComplaintRoute(contract: contract)));
 
   /// The report form (Story 111.1).
   void _openReport(ReportRouteContract contract) =>

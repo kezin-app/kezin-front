@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:client_safety/src/common/config/constants/client_safety_navigation_paths.dart';
+import 'package:client_safety/src/features/reports/presentation/screens/guest_complaint_screen.dart';
 import 'package:client_safety/src/features/reports/presentation/screens/report_form_screen.dart';
 import 'package:flutter/widgets.dart';
 import 'package:shared/shared.dart';
@@ -15,6 +16,10 @@ class ClientSafetyRouter extends RootStackRouter {
 /// Over the whole app, pushed by the openers of the route contracts of
 /// Epic 111 (reports, blocks, appeals).
 final List<AutoRoute> clientSafetyRoutes = [
+  AutoRoute(
+    page: GuestComplaintRoute.page,
+    path: ClientSafetyNavigationPaths.guestComplaint,
+  ),
   AutoRoute(
     page: ReportFormRoute.page,
     path: ClientSafetyNavigationPaths.reportForm,
