@@ -241,5 +241,9 @@
   "eventLeaveNoImpact": "Ұйымдастырушы іс-шараны жақында өзгертті, сондықтан шығу тарихыңызға әсер етпейді.",
   "eventLeavePrivateNote": "Мекенжай, қатысушылар тізімі және чат сізге бірден қолжетімсіз болады.",
   "eventLeaveConfirm": "Шығу",
-  "eventLeaveCancel": "Қалу"
+  "eventLeaveCancel": "Қалу",
+  "eventMembersTitle": "Қатысушылар",
+  "eventMembersOrganizer": "Ұйымдастырушы",
+  "eventMembersLoading": "Қатысушылар жүктелуде",
+  "eventMembersShowMore": "Тағы көрсету"
 }

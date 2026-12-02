@@ -875,4 +875,16 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get eventLeaveCancel => 'Stay';
+
+  @override
+  String get eventMembersTitle => 'Participants';
+
+  @override
+  String get eventMembersOrganizer => 'Organizer';
+
+  @override
+  String get eventMembersLoading => 'Loading participants';
+
+  @override
+  String get eventMembersShowMore => 'Show more';
 }

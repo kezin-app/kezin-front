@@ -19,6 +19,7 @@ class EventPageContent extends StatelessWidget {
     this.mapLayerBuilder = openStreetMapLayer,
     this.onRoute,
     this.onAttributionTap,
+    this.membersSection,
     super.key,
   });
 
@@ -26,6 +27,9 @@ class EventPageContent extends StatelessWidget {
   final EventMapLayerBuilder mapLayerBuilder;
   final ValueChanged<EventMapPoint>? onRoute;
   final VoidCallback? onAttributionTap;
+
+  /// The members of the event, for its Organizer and participants only.
+  final Widget? membersSection;
 
   @override
   Widget build(BuildContext context) {
@@ -90,6 +94,7 @@ class EventPageContent extends StatelessWidget {
                       EventPageOrganizer(organizer: organizer),
                     ],
                   ),
+                ?membersSection,
                 EventPageWhere(
                   event: event,
                   mapLayerBuilder: mapLayerBuilder,

@@ -1555,6 +1555,30 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'Stay'**
   String get eventLeaveCancel;
+
+  /// Section title of the members list for the Organizer and participants (BRQ-05 S6).
+  ///
+  /// In en, this message translates to:
+  /// **'Participants'**
+  String get eventMembersTitle;
+
+  /// Caption of the Organizer's row in the members list.
+  ///
+  /// In en, this message translates to:
+  /// **'Organizer'**
+  String get eventMembersOrganizer;
+
+  /// Loading text of the members list.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading participants'**
+  String get eventMembersLoading;
+
+  /// Loads the next page of the members list.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get eventMembersShowMore;
 }
 
 class _ClientEventsLocalizationsDelegate

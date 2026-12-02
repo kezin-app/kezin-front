@@ -84,10 +84,14 @@ import 'package:client_events/src/features/event_page/data/di/event_page_api_mod
     as _i989;
 import 'package:client_events/src/features/event_page/data/di/participation_api_module.dart'
     as _i990;
+import 'package:client_events/src/features/event_page/data/repositories/event_members_repository_impl.dart'
+    as _i31;
 import 'package:client_events/src/features/event_page/data/repositories/event_page_repository_impl.dart'
     as _i925;
 import 'package:client_events/src/features/event_page/data/repositories/participation_repository_impl.dart'
     as _i89;
+import 'package:client_events/src/features/event_page/domain/repositories/event_members_repository.dart'
+    as _i71;
 import 'package:client_events/src/features/event_page/domain/repositories/event_page_repository.dart'
     as _i446;
 import 'package:client_events/src/features/event_page/domain/repositories/participation_repository.dart'
@@ -108,6 +112,10 @@ import 'package:client_events/src/features/event_page/domain/usecases/leave_even
     as _i997;
 import 'package:client_events/src/features/event_page/domain/usecases/leave_waitlist_use_case.dart'
     as _i230;
+import 'package:client_events/src/features/event_page/domain/usecases/list_event_members_use_case.dart'
+    as _i11;
+import 'package:client_events/src/features/event_page/presentation/blocs/event_members/event_members_bloc.dart'
+    as _i644;
 import 'package:client_events/src/features/event_page/presentation/blocs/event_page/event_page_bloc.dart'
     as _i296;
 import 'package:client_events/src/features/event_page/presentation/blocs/participation/participation_bloc.dart'
@@ -176,6 +184,9 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
     );
     gh.lazySingleton<_i1008.PickEventPhotosUseCase>(
       () => _i1008.PickEventPhotosUseCase(gh<_i346.EventPhotoPicker>()),
+    );
+    gh.singleton<_i71.EventMembersRepository>(
+      () => _i31.EventMembersRepositoryImpl(gh<_i540.KezinParticipationApi>()),
     );
     gh.singleton<_i932.EventPhotoRemoteDataSource>(
       () =>
@@ -248,6 +259,9 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
         gh<_i789.EventPlaceRepository>(),
       ),
     );
+    gh.lazySingleton<_i11.ListEventMembersUseCase>(
+      () => _i11.ListEventMembersUseCase(gh<_i71.EventMembersRepository>()),
+    );
     gh.lazySingleton<_i175.PublishEventUseCase>(
       () => _i175.PublishEventUseCase(
         gh<_i811.BeforeFirstJoinGate>(),
@@ -263,6 +277,15 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
     );
     gh.lazySingleton<_i748.GetEventPageUseCase>(
       () => _i748.GetEventPageUseCase(gh<_i446.EventPageRepository>()),
+    );
+    gh.factoryParam<_i644.EventMembersBloc, String, dynamic>(
+      (
+        eventId,
+        _,
+      ) => _i644.EventMembersBloc(
+        eventId,
+        gh<_i11.ListEventMembersUseCase>(),
+      ),
     );
     gh.lazySingleton<_i1033.GetEventPlaceUseCase>(
       () => _i1033.GetEventPlaceUseCase(gh<_i789.EventPlaceRepository>()),

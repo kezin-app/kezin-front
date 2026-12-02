@@ -241,5 +241,9 @@
   "eventLeaveNoImpact": "Организатор недавно изменил событие, поэтому выход не повлияет на вашу историю.",
   "eventLeavePrivateNote": "Адрес, список участников и чат сразу станут недоступны вам.",
   "eventLeaveConfirm": "Выйти",
-  "eventLeaveCancel": "Остаться"
+  "eventLeaveCancel": "Остаться",
+  "eventMembersTitle": "Участники",
+  "eventMembersOrganizer": "Организатор",
+  "eventMembersLoading": "Загружаем участников",
+  "eventMembersShowMore": "Показать ещё"
 }

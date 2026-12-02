@@ -18,6 +18,7 @@ class EventPageView extends StatelessWidget {
     this.onRoute,
     this.onAttributionTap,
     this.actionBuilder,
+    this.membersBuilder,
     super.key,
   });
 
@@ -31,6 +32,10 @@ class EventPageView extends StatelessWidget {
   final Widget Function(BuildContext context, EventPageDetail event)?
   actionBuilder;
 
+  /// The members section of a member's page (Story 104.7).
+  final Widget Function(BuildContext context, EventPageDetail event)?
+  membersBuilder;
+
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<EventPageBloc, EventPageState>(
@@ -42,6 +47,9 @@ class EventPageView extends StatelessWidget {
             mapLayerBuilder: mapLayerBuilder,
             onRoute: onRoute,
             onAttributionTap: onAttributionTap,
+            membersSection: event.isMemberView
+                ? membersBuilder?.call(context, event)
+                : null,
           );
           final builder = actionBuilder;
           if (builder == null) return content;

@@ -883,4 +883,16 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
 
   @override
   String get eventLeaveCancel => 'Остаться';
+
+  @override
+  String get eventMembersTitle => 'Участники';
+
+  @override
+  String get eventMembersOrganizer => 'Организатор';
+
+  @override
+  String get eventMembersLoading => 'Загружаем участников';
+
+  @override
+  String get eventMembersShowMore => 'Показать ещё';
 }
