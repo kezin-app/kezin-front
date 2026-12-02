@@ -1,5 +1,5 @@
+import 'package:client_events/src/common/invitations/domain/failures/invitation_failure.dart';
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
-import 'package:client_events/src/features/sharing/domain/failures/invitation_failure.dart';
 import 'package:core/core.dart';
 import 'package:flutter/widgets.dart';
 

@@ -54,6 +54,7 @@ extension EventDetailResponseMapper on api.EventDetailResponse {
       viewer: viewer?.toEntity(),
       categoryId: category?.id,
       eventType: type,
+      audience: audience,
     );
   }
 }

@@ -1094,4 +1094,32 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   @override
   String get eventCancelNotCancellable =>
       'This event can no longer be cancelled.';
+
+  @override
+  String get eventMembersTitle => 'Participants';
+
+  @override
+  String get eventMembersOrganizer => 'Organizer';
+
+  @override
+  String get eventMembersLoading => 'Loading participants';
+
+  @override
+  String get eventMembersShowMore => 'Show more';
+
+  @override
+  String get eventShare => 'Share';
+
+  @override
+  String get eventShareAskOrganizer => 'Ask the organizer for an invite';
+
+  @override
+  String get eventShareNoLinkTitle => 'No invite link yet';
+
+  @override
+  String get eventShareNoLinkDescription =>
+      'Create a link to share this private event.';
+
+  @override
+  String get eventShareCreateLink => 'Create link';
 }

@@ -1104,4 +1104,33 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
 
   @override
   String get eventCancelNotCancellable => 'Эту встречу больше нельзя отменить.';
+
+  @override
+  String get eventMembersTitle => 'Участники';
+
+  @override
+  String get eventMembersOrganizer => 'Организатор';
+
+  @override
+  String get eventMembersLoading => 'Загружаем участников';
+
+  @override
+  String get eventMembersShowMore => 'Показать ещё';
+
+  @override
+  String get eventShare => 'Поделиться';
+
+  @override
+  String get eventShareAskOrganizer =>
+      'Попросите организатора прислать приглашение';
+
+  @override
+  String get eventShareNoLinkTitle => 'Ссылки-приглашения пока нет';
+
+  @override
+  String get eventShareNoLinkDescription =>
+      'Создайте ссылку, чтобы поделиться этой закрытой встречей.';
+
+  @override
+  String get eventShareCreateLink => 'Создать ссылку';
 }

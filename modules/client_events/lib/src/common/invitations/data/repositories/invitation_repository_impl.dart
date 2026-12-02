@@ -1,10 +1,11 @@
 import 'package:client_events/src/common/invitations/data/api/kezin_invitations_api.dart'
     as api;
-import 'package:client_events/src/features/sharing/data/datasources/invitation_remote_data_source.dart';
-import 'package:client_events/src/features/sharing/data/mappers/invitation_failure_mapper.dart';
-import 'package:client_events/src/features/sharing/data/mappers/invitation_mapper.dart';
-import 'package:client_events/src/features/sharing/domain/entities/private_link.dart';
-import 'package:client_events/src/features/sharing/domain/repositories/invitation_repository.dart';
+import 'package:client_events/src/common/invitations/data/datasources/invitation_remote_data_source.dart';
+import 'package:client_events/src/common/invitations/data/mappers/invitation_failure_mapper.dart';
+import 'package:client_events/src/common/invitations/data/mappers/invitation_mapper.dart';
+import 'package:client_events/src/common/invitations/domain/entities/private_link.dart';
+import 'package:client_events/src/common/invitations/domain/entities/share_payload.dart';
+import 'package:client_events/src/common/invitations/domain/repositories/invitation_repository.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
@@ -56,6 +57,12 @@ class InvitationRepositoryImpl implements InvitationRepository {
       _call('revokePrivateLink', () async {
         await _remote.revokePrivateLink(eventId);
         return unit;
+      });
+
+  @override
+  FutureEither<SharePayload> getSharePayload(String eventId) =>
+      _call('getSharePayload', () async {
+        return (await _remote.getSharePayload(eventId)).toEntity();
       });
 
   Future<Either<Failure, T>> _call<T>(

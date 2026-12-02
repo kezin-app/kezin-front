@@ -1098,4 +1098,32 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   @override
   String get eventCancelNotCancellable =>
       'Бұл кездесуден енді бас тартуға болмайды.';
+
+  @override
+  String get eventMembersTitle => 'Қатысушылар';
+
+  @override
+  String get eventMembersOrganizer => 'Ұйымдастырушы';
+
+  @override
+  String get eventMembersLoading => 'Қатысушылар жүктелуде';
+
+  @override
+  String get eventMembersShowMore => 'Тағы көрсету';
+
+  @override
+  String get eventShare => 'Бөлісу';
+
+  @override
+  String get eventShareAskOrganizer => 'Ұйымдастырушыдан шақыру сұраңыз';
+
+  @override
+  String get eventShareNoLinkTitle => 'Шақыру сілтемесі әлі жоқ';
+
+  @override
+  String get eventShareNoLinkDescription =>
+      'Осы жабық кездесумен бөлісу үшін сілтеме жасаңыз.';
+
+  @override
+  String get eventShareCreateLink => 'Сілтеме жасау';
 }

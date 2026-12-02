@@ -1,4 +1,4 @@
-import 'package:client_events/src/features/sharing/domain/entities/private_link.dart';
+import 'package:client_events/src/common/invitations/domain/entities/private_link.dart';
 import 'package:equatable/equatable.dart';
 
 class PrivateLinkParams extends Equatable {
