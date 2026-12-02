@@ -1,0 +1,396 @@
+openapi: 3.1.0
+info:
+  title: Kezin API
+  version: 0.1.0
+  description: 'Slice of the Kezin contract (attendances module) for Epic 108: the organizer QR code and summary,
+    the in-app scan, the caller''s own record, the "Who was there" roster and the check-off. Enums (QR state,
+    phase, recording status, scan result, method) are plain strings so an unknown value never fails the decoding;
+    unknown keys are accepted. To update, replace the slice and run `dart run swagger_parser`.'
+servers:
+- url: https://api.kezin.kz
+tags:
+- name: attendances
+  description: Operations of the attendances module.
+paths:
+  /v1/events/{event_id}/attendance/qr-code:
+    get:
+      operationId: attendances_get_qr_code
+      tags:
+      - attendances
+      summary: Get the event QR check-in code (organizer)
+      description: 'Errors: EVENT_NOT_FOUND (404), NOT_EVENT_ORGANIZER (403), ATTENDANCE_NOT_AVAILABLE (409).
+        Trace: BRQ-06 S1 step 1, R1, R2.'
+      security:
+      - UserBearer: []
+      parameters:
+      - $ref: '#/components/parameters/EventIdPath'
+      responses:
+        '200':
+          description: Token and validity.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AttendanceQrCodeResponse'
+  /v1/events/{event_id}/attendance/summary:
+    get:
+      operationId: attendances_get_summary
+      tags:
+      - attendances
+      summary: Get the attendance summary (organizer)
+      description: 'Errors: EVENT_NOT_FOUND (404), NOT_EVENT_ORGANIZER (403), ATTENDANCE_NOT_AVAILABLE (409).
+        Trace: BRQ-06 S2 step 2, S4 step 1, R3, R6, R8, R11, AC14, AC15.'
+      security:
+      - UserBearer: []
+      parameters:
+      - $ref: '#/components/parameters/EventIdPath'
+      responses:
+        '200':
+          description: Summary.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AttendanceSummaryResponse'
+  /v1/events/{event_id}/attendance/me:
+    get:
+      operationId: attendances_get_my_attendance
+      tags:
+      - attendances
+      summary: Get my Attendance Record for an event
+      description: 'Errors: EVENT_NOT_FOUND (404). Trace: BRQ-06 S1 step 3, R2, R4.'
+      security:
+      - UserBearer: []
+      parameters:
+      - $ref: '#/components/parameters/EventIdPath'
+      responses:
+        '200':
+          description: Own record state.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AttendanceMeResponse'
+  /v1/events/{event_id}/attendance/scans:
+    post:
+      operationId: attendances_submit_scan
+      tags:
+      - attendances
+      summary: Submit an in-app QR scan
+      description: 'The same Idempotency-Key is resent on every retry of a queued scan (A5). Errors:
+        EVENT_NOT_FOUND (404), QR_CODE_INVALID (422), QR_CODE_OTHER_EVENT (409), QR_CODE_NOT_YET_VALID (409),
+        QR_CODE_EXPIRED (409), ORGANIZER_CANNOT_SCAN (409), ATTENDANCE_NOT_AVAILABLE (409), SCAN_JOIN_EVENT_STARTED
+        (409), SCAN_JOIN_APPROVAL_ONLY (409), EVENT_RESTRICTION_NOT_MET (403), GENDER_NOT_DECLARED (409),
+        EVENT_FULL (409), PHONE_VERIFICATION_REQUIRED (403), RISK_ACKNOWLEDGMENT_REQUIRED (403),
+        IDEMPOTENCY_KEY_REUSED (409), IDEMPOTENCY_KEY_IN_PROGRESS (409). Trace: BRQ-06 S1, A1-A3, A5, A6,
+        AC1-AC4, AC12; BRQ-05 A13, AC16.'
+      security:
+      - UserBearer: []
+      parameters:
+      - $ref: '#/components/parameters/EventIdPath'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AttendanceScanRequest'
+      responses:
+        '200':
+          description: Scan result.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AttendanceScanResponse'
+  /v1/events/{event_id}/attendance/roster:
+    get:
+      operationId: attendances_list_roster
+      tags:
+      - attendances
+      summary: List "Who was there" rows (organizer)
+      description: 'Errors: EVENT_NOT_FOUND (404), NOT_EVENT_ORGANIZER (403), ATTENDANCE_NOT_AVAILABLE (409),
+        CHECK_OFF_NOT_OPEN (409). Trace: BRQ-06 S2 step 1, A7, R3, R11, AC6, AC7, AC14.'
+      security:
+      - UserBearer: []
+      parameters:
+      - $ref: '#/components/parameters/EventIdPath'
+      - name: page_number
+        in: query
+        required: false
+        schema:
+          type: integer
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: Rows; the Organizer's row is the first item of page 1.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AttendanceRosterPageResponse'
+  /v1/events/{event_id}/attendance/check-off:
+    post:
+      operationId: attendances_submit_check_off
+      tags:
+      - attendances
+      summary: Tick / untick participants in "Who was there" (organizer)
+      description: 'Errors: EVENT_NOT_FOUND (404), NOT_EVENT_ORGANIZER (403), ATTENDANCE_NOT_AVAILABLE (409),
+        CHECK_OFF_NOT_OPEN (409), CHECK_OFF_WINDOW_CLOSED (409), ATTENDANCE_USER_NOT_PARTICIPANT (422),
+        ATTENDANCE_AUTHOR_RECORD_LOCKED (409), ATTENDANCE_QR_REMOVAL_CONFIRMATION_REQUIRED (409). Trace:
+        BRQ-06 S2 step 2, S3 step 1, A3, A7, R1, R3-R5, R11, AC3, AC5-AC7, AC13.'
+      security:
+      - UserBearer: []
+      parameters:
+      - $ref: '#/components/parameters/EventIdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AttendanceCheckOffRequest'
+      responses:
+        '200':
+          description: Updated summary.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AttendanceSummaryResponse'
+components:
+  parameters:
+    EventIdPath:
+      name: event_id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: false
+      schema:
+        type: string
+        format: uuid
+  schemas:
+    MediaImage:
+      type: object
+      additionalProperties: true
+      required:
+      - url
+      properties:
+        url:
+          type: string
+    PersonRef:
+      type: object
+      additionalProperties: true
+      required:
+      - user_id
+      - display_name
+      properties:
+        user_id:
+          type: string
+          format: uuid
+        display_name:
+          type: string
+        avatar:
+          oneOf:
+          - $ref: '#/components/schemas/MediaImage'
+          - type: 'null'
+        is_deleted:
+          type: boolean
+    PaginationMeta:
+      type: object
+      additionalProperties: true
+      required:
+      - page
+      - has_next
+      properties:
+        page:
+          type: integer
+        limit:
+          type: integer
+        total_items:
+          type: integer
+        total_pages:
+          type: integer
+        has_next:
+          type: boolean
+        has_previous:
+          type: boolean
+    AttendanceQrCodeResponse:
+      type: object
+      additionalProperties: true
+      required:
+      - token
+      - valid_from
+      - valid_to
+      - state
+      - participant_records_count
+      - participants_count
+      properties:
+        token:
+          type: string
+        valid_from:
+          type: string
+          format: date-time
+        valid_to:
+          type: string
+          format: date-time
+        state:
+          type: string
+          description: not_yet_valid, active or expired.
+        participant_records_count:
+          type: integer
+        participants_count:
+          type: integer
+    AttendanceSummaryResponse:
+      type: object
+      additionalProperties: true
+      required:
+      - marked_count
+      - total_count
+      - phase
+      - check_off_opens_at
+      - check_off_closes_at
+      - recording_status
+      properties:
+        marked_count:
+          type: integer
+        total_count:
+          type: integer
+        phase:
+          type: string
+          description: before_start, marking or closed.
+        check_off_opens_at:
+          type: string
+          format: date-time
+        check_off_closes_at:
+          type: string
+          format: date-time
+        recording_status:
+          type: string
+          description: pending, recorded or not_recorded.
+    AttendanceRecordInfo:
+      type: object
+      additionalProperties: true
+      required:
+      - methods
+      - recorded_at
+      properties:
+        methods:
+          type: array
+          items:
+            type: string
+        recorded_at:
+          type: string
+          format: date-time
+    AttendanceMeWindow:
+      type: object
+      additionalProperties: true
+      required:
+      - valid_from
+      - valid_to
+      properties:
+        valid_from:
+          type: string
+          format: date-time
+        valid_to:
+          type: string
+          format: date-time
+    AttendanceMeResponse:
+      type: object
+      additionalProperties: true
+      required:
+      - event_id
+      - qr_window
+      properties:
+        event_id:
+          type: string
+          format: uuid
+        record:
+          oneOf:
+          - $ref: '#/components/schemas/AttendanceRecordInfo'
+          - type: 'null'
+        qr_window:
+          $ref: '#/components/schemas/AttendanceMeWindow'
+    AttendanceScanRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - token
+      - join_and_check_in
+      properties:
+        token:
+          type: string
+        join_and_check_in:
+          type: boolean
+    AttendanceScanResponse:
+      type: object
+      additionalProperties: true
+      required:
+      - result
+      properties:
+        result:
+          type: string
+          description: checked_in, already_recorded, join_available or joined_and_checked_in.
+        record:
+          oneOf:
+          - $ref: '#/components/schemas/AttendanceRecordInfo'
+          - type: 'null'
+    AttendanceRosterItem:
+      type: object
+      additionalProperties: true
+      required:
+      - person
+      - is_organizer
+      - attended
+      - locked
+      - methods
+      - editable
+      properties:
+        person:
+          $ref: '#/components/schemas/PersonRef'
+        is_organizer:
+          type: boolean
+        attended:
+          type: boolean
+        locked:
+          type: boolean
+        methods:
+          type: array
+          items:
+            type: string
+        editable:
+          type: boolean
+    AttendanceRosterPageResponse:
+      type: object
+      additionalProperties: true
+      required:
+      - items
+      - pagination
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AttendanceRosterItem'
+        pagination:
+          $ref: '#/components/schemas/PaginationMeta'
+    AttendanceCheckOffRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - mark_user_ids
+      - unmark_user_ids
+      properties:
+        mark_user_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+        unmark_user_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+        confirm_qr_removal:
+          type: boolean

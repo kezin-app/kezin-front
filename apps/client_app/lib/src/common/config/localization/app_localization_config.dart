@@ -1,4 +1,5 @@
 import 'package:client_app/gen/l10n/client_app_localizations.dart';
+import 'package:client_attendance/gen/l10n/client_attendance_localizations.dart';
 import 'package:client_auth/gen/l10n/client_auth_localizations.dart';
 import 'package:client_events/gen/l10n/client_events_localizations.dart';
 import 'package:client_feed/gen/l10n/client_feed_localizations.dart';
@@ -17,6 +18,7 @@ final class AppLocalizationConfig {
   static const List<LocalizationsDelegate<dynamic>> appLocalizationsDelegates =
       [
         ...GlobalMaterialLocalizations.delegates,
+        ClientAttendanceLocalizations.delegate,
         ClientAuthLocalizations.delegate,
         ClientEventsLocalizations.delegate,
         ClientFeedLocalizations.delegate,

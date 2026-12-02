@@ -1,0 +1,18 @@
+{
+  "@@locale": "kk",
+  "eventQrTitle": "Кездесудің QR-коды",
+  "eventQrHint": "Бұл кодты кездесу орнында қатысушыларға көрсетіңіз.",
+  "eventQrMarked": "Белгіленді: {marked} / {total}",
+  "eventQrWindow": "Код {from} бастап {to} дейін жарамды.",
+  "eventQrNotYetValid": "Код әлі жарамды емес.",
+  "eventQrExpired": "Кодтың мерзімі аяқталды.",
+  "eventQrLoadingTitle": "Код жүктелуде",
+  "eventQrLoadingDescription": "Бір сәт күтіңіз.",
+  "eventQrUnavailableTitle": "Код қолжетімсіз",
+  "eventQrUnavailableDescription": "QR-код тек жарияланған және бас тартылмаған кездесудің авторына көрсетіледі.",
+  "eventQrOfflineTitle": "Байланыс жоқ",
+  "eventQrOfflineDescription": "Кодты көрсету үшін интернетке қосылыңыз.",
+  "eventQrErrorTitle": "Кодты жүктеу мүмкін болмады",
+  "eventQrRetry": "Қайталау",
+  "eventQrBack": "Артқа"
+}
