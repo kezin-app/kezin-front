@@ -48,6 +48,7 @@ export 'src/navigation/event_qr_route_contract.dart';
 export 'src/navigation/event_route_contract.dart';
 export 'src/navigation/main_tab_reselection.dart';
 export 'src/navigation/pending_action_registry.dart';
+export 'src/navigation/private_invite_route_contract.dart';
 export 'src/navigation/private_link_route_contract.dart';
 export 'src/navigation/pending_intent.dart';
 export 'src/navigation/pending_intent_store.dart';

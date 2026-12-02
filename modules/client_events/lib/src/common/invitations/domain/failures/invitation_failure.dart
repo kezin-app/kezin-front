@@ -23,6 +23,10 @@ enum InvitationFailureReason {
   /// `PRIVATE_LINK_NOT_FOUND`.
   linkNotFound,
 
+  /// `PRIVATE_LINK_INVALID`: revoked, replaced, expired, used up, the event
+  /// started or is frozen (BRQ-07 A3, AC5).
+  linkInvalid,
+
   /// `PRIVATE_LINK_EXPIRY_INVALID`.
   expiryInvalid,
 
