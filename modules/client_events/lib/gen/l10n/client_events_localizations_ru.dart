@@ -1062,6 +1062,18 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
       'Что-то пошло не так. Попробуйте снова.';
 
   @override
+  String get eventMembersTitle => 'Участники';
+
+  @override
+  String get eventMembersOrganizer => 'Организатор';
+
+  @override
+  String get eventMembersLoading => 'Загружаем участников';
+
+  @override
+  String get eventMembersShowMore => 'Показать ещё';
+
+  @override
   String get eventActionShowQr => 'Показать QR';
 
   @override

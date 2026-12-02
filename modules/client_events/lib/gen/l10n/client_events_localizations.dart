@@ -1844,6 +1844,30 @@ abstract class ClientEventsLocalizations {
   /// **'Something went wrong. Try again.'**
   String get privateLinkErrorGeneric;
 
+  /// Section title of the members list for the Organizer and participants (BRQ-05 S6).
+  ///
+  /// In en, this message translates to:
+  /// **'Participants'**
+  String get eventMembersTitle;
+
+  /// Caption of the Organizer's row in the members list.
+  ///
+  /// In en, this message translates to:
+  /// **'Organizer'**
+  String get eventMembersOrganizer;
+
+  /// Loading text of the members list.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading participants'**
+  String get eventMembersLoading;
+
+  /// Loads the next page of the members list.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get eventMembersShowMore;
+
   /// Organizer button that opens the QR code of the event (BRQ-06 S1).
   ///
   /// In en, this message translates to:

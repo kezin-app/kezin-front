@@ -290,6 +290,10 @@
   "privateLinkErrorStarted": "Кездесу басталды, сілтемені енді өзгертуге болмайды.",
   "privateLinkErrorOffline": "Байланыс жоқ. Қайталап көріңіз.",
   "privateLinkErrorGeneric": "Бірдеңе дұрыс болмады. Қайталап көріңіз.",
+  "eventMembersTitle": "Қатысушылар",
+  "eventMembersOrganizer": "Ұйымдастырушы",
+  "eventMembersLoading": "Қатысушылар жүктелуде",
+  "eventMembersShowMore": "Тағы көрсету",
   "eventActionShowQr": "QR көрсету",
   "eventActionQrWindow": "QR-код бастаудан 1 сағат бұрын басталып, аяқталғаннан кейін 2 сағатқа дейін жарамды."
 }
