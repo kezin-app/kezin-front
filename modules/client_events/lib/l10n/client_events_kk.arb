@@ -301,6 +301,11 @@
   "eventShareCreateLink": "Сілтеме жасау",
   "eventActionShowQr": "QR көрсету",
   "eventActionQrWindow": "QR-код бастаудан 1 сағат бұрын басталып, аяқталғаннан кейін 2 сағатқа дейін жарамды.",
+  "eventSaveAdd": "Іс-шараны сақтау",
+  "eventSaveRemove": "Сақталғандардан алып тастау",
+  "eventSaveFailedAdd": "Іс-шараны сақтау мүмкін болмады. Қайталап көріңіз.",
+  "eventSaveFailedRemove": "Іс-шараны сақталғандардан алып тастау мүмкін болмады. Қайталап көріңіз.",
+  "pendingSaveLabel": "іс-шараны сақтау",
   "eventPageMenu": "Тағы",
   "eventPageReport": "Шағымдану"
 }

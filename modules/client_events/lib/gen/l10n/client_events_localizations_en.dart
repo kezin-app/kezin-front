@@ -1086,6 +1086,22 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
       'The QR code works from 1 hour before the start until 2 hours after the end.';
 
   @override
+  String get eventSaveAdd => 'Save event';
+
+  @override
+  String get eventSaveRemove => 'Remove from saved';
+
+  @override
+  String get eventSaveFailedAdd => 'Could not save the event. Try again.';
+
+  @override
+  String get eventSaveFailedRemove =>
+      'Could not remove the event from saved. Try again.';
+
+  @override
+  String get pendingSaveLabel => 'saving this event';
+
+  @override
   String get eventPageMenu => 'More';
 
   @override
