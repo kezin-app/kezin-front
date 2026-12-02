@@ -11,6 +11,55 @@
 part of 'client_events_router.dart';
 
 /// generated route for
+/// [EventCancelScreen]
+class EventCancelRoute extends PageRouteInfo<EventCancelRouteArgs> {
+  EventCancelRoute({
+    required String eventId,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         EventCancelRoute.name,
+         args: EventCancelRouteArgs(eventId: eventId, key: key),
+         initialChildren: children,
+       );
+
+  static const String name = 'EventCancelRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<EventCancelRouteArgs>();
+      return WrappedRoute(
+        child: EventCancelScreen(eventId: args.eventId, key: args.key),
+      );
+    },
+  );
+}
+
+class EventCancelRouteArgs {
+  const EventCancelRouteArgs({required this.eventId, this.key});
+
+  final String eventId;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'EventCancelRouteArgs{eventId: $eventId, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! EventCancelRouteArgs) return false;
+    return eventId == other.eventId && key == other.key;
+  }
+
+  @override
+  int get hashCode => eventId.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [EventEditorScreen]
 class EventEditorRoute extends PageRouteInfo<EventEditorRouteArgs> {
   EventEditorRoute({
