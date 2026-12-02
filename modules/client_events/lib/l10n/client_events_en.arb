@@ -1123,5 +1123,37 @@
   "eventActionConfirmLater": "Later",
   "@eventActionConfirmLater": {
     "description": "Postpones the confirmation; it stays available on the page."
+  },
+  "eventActionLeave": "Leave",
+  "@eventActionLeave": {
+    "description": "Leaves the event the viewer is going to (BRQ-05 S5)."
+  },
+  "eventLeaveTitle": "Leave this event?",
+  "@eventLeaveTitle": {
+    "description": "Title of the leave dialog (BRQ-05 S5 step 1)."
+  },
+  "eventLeaveSeatFreed": "Your seat goes to someone else.",
+  "@eventLeaveSeatFreed": {
+    "description": "Consequence of leaving in the leave dialog."
+  },
+  "eventLeaveLateWithdrawal": "The event starts in less than 2 hours. Leaving now is recorded privately as a late withdrawal.",
+  "@eventLeaveLateWithdrawal": {
+    "description": "Late withdrawal warning of the leave dialog (BRQ-05 S5 step 2, R9)."
+  },
+  "eventLeaveNoImpact": "The Organizer changed the event recently, so leaving has no impact on your record.",
+  "@eventLeaveNoImpact": {
+    "description": "Leaving after an organizer change has no impact (BRQ-05 A8, AC12)."
+  },
+  "eventLeavePrivateNote": "The address, the participant list and the chat disappear for you at once.",
+  "@eventLeavePrivateNote": {
+    "description": "Extra line for a Private Event (BRQ-05 A11)."
+  },
+  "eventLeaveConfirm": "Leave",
+  "@eventLeaveConfirm": {
+    "description": "Confirms leaving."
+  },
+  "eventLeaveCancel": "Stay",
+  "@eventLeaveCancel": {
+    "description": "Keeps the seat."
   }
 }

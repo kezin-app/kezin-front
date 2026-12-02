@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_action.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_page_detail.dart';
 import 'package:client_events/src/features/event_page/domain/entities/reliability_restriction_notice.dart';
 import 'package:client_events/src/features/event_page/domain/rules/resolve_event_action.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/participation/participation_bloc.dart';
+import 'package:client_events/src/features/event_page/presentation/widgets/confirm_leave.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -97,14 +100,26 @@ class EventActionBar extends StatelessWidget {
                     :final canConfirm,
                     :final isConfirmed,
                     :final needsReconfirm,
+                    :final canLeave,
                   ) =>
                     _GoingArea(
                       canConfirm: canConfirm,
                       isConfirmed: isConfirmed,
                       needsReconfirm: needsReconfirm,
+                      canLeave: canLeave,
                       loading: state.running == ParticipationAction.confirm,
+                      leaving: state.running == ParticipationAction.leave,
                       onConfirm: () => context.read<ParticipationBloc>().add(
                         const ParticipationEvent.confirmed(),
+                      ),
+                      onLeave: () => unawaited(
+                        confirmLeave(
+                          context,
+                          lateWithdrawal:
+                              state.mine?.leaveIsLateWithdrawal ?? false,
+                          eventMoved: needsReconfirm,
+                          isPrivate: event.eventType == 'private',
+                        ),
                       ),
                     ),
                   EventActionNone() => const SizedBox.shrink(),
@@ -251,10 +266,16 @@ class _GoingArea extends StatelessWidget {
     required this.canConfirm,
     required this.isConfirmed,
     required this.needsReconfirm,
+    required this.canLeave,
     required this.loading,
+    required this.leaving,
     required this.onConfirm,
+    required this.onLeave,
   });
 
+  final bool canLeave;
+  final bool leaving;
+  final VoidCallback onLeave;
   final bool canConfirm;
   final bool isConfirmed;
   final bool needsReconfirm;
@@ -288,6 +309,13 @@ class _GoingArea extends StatelessWidget {
                 : l10n.eventActionConfirm,
             loading: loading,
             onPressed: onConfirm,
+          ),
+        if (canLeave)
+          KezinButton(
+            label: l10n.eventActionLeave,
+            type: KezinButtonType.text,
+            loading: leaving,
+            onPressed: onLeave,
           ),
       ],
     );
