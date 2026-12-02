@@ -827,6 +827,62 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String get eventActionCancelRequest => 'Сұранысты болдырмау';
 
   @override
+  String get eventEditTitle => 'Кездесуді өзгерту';
+
+  @override
+  String get eventEditorSave => 'Сақтау';
+
+  @override
+  String get eventEditorSaved => 'Сақталды';
+
+  @override
+  String get eventEditorSavedHidden =>
+      'Сақталды. Модератор жаңа мәтінді қарағанша кездесу жасырылған.';
+
+  @override
+  String get eventEditNoticeTitle => 'Қатысушыларға хабарлаймыз';
+
+  @override
+  String get eventEditNoticeDescription =>
+      'Сіз күнді, уақытты немесе орынды өзгерттіңіз. Қосылғандар мен күтушілерге хабарланады, растаулары қайта сұралады, 24 сағат ішінде айыпсыз шыға алады.';
+
+  @override
+  String get eventEditNoticeConfirm => 'Өзгерістерді сақтау';
+
+  @override
+  String get eventEditNoticeKeep => 'Түзетуді жалғастыру';
+
+  @override
+  String get eventEditErrorCapacity =>
+      'Орын саны қосылғандар санынан кем болмауы керек.';
+
+  @override
+  String get eventEditErrorRestriction =>
+      'Қатысушылар қосылғаннан кейін шектеу қосуға болмайды. Кездесуді бас тартып, қайта жасаңыз.';
+
+  @override
+  String get eventEditErrorNotEditable =>
+      'Бұл кездесуді енді өзгертуге болмайды.';
+
+  @override
+  String get eventEditLoadErrorTitle => 'Кездесу жүктелмеді';
+
+  @override
+  String get eventEditLoadRetry => 'Қайталау';
+
+  @override
+  String get eventActionsButton => 'Әрекеттер';
+
+  @override
+  String get eventActionsTitle => 'Әрекеттер';
+
+  @override
+  String get eventActionEdit => 'Өзгерту';
+
+  @override
+  String get eventPageHidden => 'Қарауға дейін жасырылған';
+
+  @override
   String get eventActionLeaveWaitlist => 'Күту тізімінен шығу';
 
   @override
