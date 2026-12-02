@@ -11,6 +11,55 @@
 part of 'client_attendance_router.dart';
 
 /// generated route for
+/// [CheckOffScreen]
+class CheckOffRoute extends PageRouteInfo<CheckOffRouteArgs> {
+  CheckOffRoute({
+    required String eventId,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         CheckOffRoute.name,
+         args: CheckOffRouteArgs(eventId: eventId, key: key),
+         initialChildren: children,
+       );
+
+  static const String name = 'CheckOffRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<CheckOffRouteArgs>();
+      return WrappedRoute(
+        child: CheckOffScreen(eventId: args.eventId, key: args.key),
+      );
+    },
+  );
+}
+
+class CheckOffRouteArgs {
+  const CheckOffRouteArgs({required this.eventId, this.key});
+
+  final String eventId;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'CheckOffRouteArgs{eventId: $eventId, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! CheckOffRouteArgs) return false;
+    return eventId == other.eventId && key == other.key;
+  }
+
+  @override
+  int get hashCode => eventId.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [EventQrScreen]
 class EventQrRoute extends PageRouteInfo<EventQrRouteArgs> {
   EventQrRoute({

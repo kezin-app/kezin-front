@@ -370,5 +370,9 @@
   "invitationDecline": "Отклонить",
   "invitationReport": "Пожаловаться",
   "invitationReported": "Жалоба отправлена. Обращение {number}",
-  "invitationGone": "Это приглашение больше не действует."
+  "invitationGone": "Это приглашение больше не действует.",
+  "eventActionCheckOff": "Кто был",
+  "eventAttendanceMarked": "Отмечено {marked} из {total}",
+  "eventAttendanceCame": "Пришли {came} из {total}",
+  "eventAttendanceNotRecorded": "Явка не отмечена"
 }

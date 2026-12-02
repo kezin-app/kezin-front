@@ -205,4 +205,79 @@ class ClientAttendanceLocalizationsEn extends ClientAttendanceLocalizations {
   @override
   String get scannerJoinedDescription =>
       'You are a participant now and your attendance is recorded.';
+
+  @override
+  String get checkOffTitle => 'Who was there';
+
+  @override
+  String get checkOffOrganizer => 'Organizer';
+
+  @override
+  String checkOffMarked(int marked, int total) {
+    return 'Marked $marked of $total';
+  }
+
+  @override
+  String checkOffCame(int came, int total) {
+    return '$came of $total came';
+  }
+
+  @override
+  String get checkOffNotRecorded => 'Attendance not recorded';
+
+  @override
+  String get checkOffReadOnlyHint =>
+      'Changes are closed. To correct attendance, contact moderation.';
+
+  @override
+  String get checkOffDone => 'Done';
+
+  @override
+  String get checkOffRemoveQrTitle => 'Remove the QR mark?';
+
+  @override
+  String get checkOffRemoveQrDescription =>
+      'This person marked themselves present by scanning the code. Removing the mark deletes their attendance record.';
+
+  @override
+  String get checkOffRemoveQrConfirm => 'Remove mark';
+
+  @override
+  String get checkOffRemoveQrCancel => 'Keep';
+
+  @override
+  String get checkOffLoadingTitle => 'Loading the list';
+
+  @override
+  String get checkOffLoadingDescription => 'Just a moment.';
+
+  @override
+  String get checkOffNotOpenTitle => 'Not open yet';
+
+  @override
+  String get checkOffNotOpenDescription =>
+      'You can mark who came once the event starts.';
+
+  @override
+  String get checkOffUnavailableTitle => 'The list is not available';
+
+  @override
+  String get checkOffUnavailableDescription =>
+      'Attendance is shown only to the Organizer of an event that has not been cancelled.';
+
+  @override
+  String get checkOffOfflineTitle => 'No connection';
+
+  @override
+  String get checkOffOfflineDescription =>
+      'Connect to the internet to see who came.';
+
+  @override
+  String get checkOffErrorTitle => 'Could not load the list';
+
+  @override
+  String get checkOffRetry => 'Try again';
+
+  @override
+  String get checkOffBack => 'Back';
 }

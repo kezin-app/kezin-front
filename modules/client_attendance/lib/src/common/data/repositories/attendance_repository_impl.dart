@@ -3,6 +3,7 @@ import 'package:client_attendance/src/common/data/mappers/attendance_failure_map
 import 'package:client_attendance/src/common/data/mappers/attendance_mapper.dart';
 import 'package:client_attendance/src/common/domain/entities/attendance_summary.dart';
 import 'package:client_attendance/src/common/domain/entities/event_qr_code.dart';
+import 'package:client_attendance/src/common/domain/entities/roster_item.dart';
 import 'package:client_attendance/src/common/domain/entities/scan_result.dart';
 import 'package:client_attendance/src/common/domain/repositories/attendance_repository.dart';
 import 'package:core/core.dart';
@@ -40,6 +41,36 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
       token: token,
       joinAndCheckIn: joinAndCheckIn,
       idempotencyKey: idempotencyKey,
+    )).toEntity(),
+  );
+
+  @override
+  FutureEither<RosterPage> listRoster(
+    String eventId, {
+    required int page,
+    required int limit,
+  }) => _call(
+    'listRoster',
+    () async => (await _remote.listRoster(
+      eventId,
+      page: page,
+      limit: limit,
+    )).toEntity(),
+  );
+
+  @override
+  FutureEither<AttendanceSummary> submitCheckOff(
+    String eventId, {
+    required List<String> markUserIds,
+    required List<String> unmarkUserIds,
+    required bool confirmQrRemoval,
+  }) => _call(
+    'submitCheckOff',
+    () async => (await _remote.submitCheckOff(
+      eventId,
+      markUserIds: markUserIds,
+      unmarkUserIds: unmarkUserIds,
+      confirmQrRemoval: confirmQrRemoval,
     )).toEntity(),
   );
 

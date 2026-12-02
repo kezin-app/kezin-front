@@ -102,6 +102,7 @@ class _AppState extends State<App> {
     openGuestComplaint: _openGuestComplaint,
     openEventQr: _openEventQr,
     openEventScanner: _openEventScanner,
+    openEventCheckOff: _openEventCheckOff,
     openPrivateLink: _openPrivateLink,
     openPrivateInvite: _openPrivateInvite,
     openInviteUsers: _openInviteUsers,
@@ -252,6 +253,10 @@ class _AppState extends State<App> {
   /// The Organizer's QR code of an event (Story 108.1).
   void _openEventQr(String eventId) =>
       unawaited(_appRouter.push(EventQrRoute(eventId: eventId)));
+
+  /// «Кто был» of the Organizer's event (Story 108.4).
+  void _openEventCheckOff(String eventId) =>
+      unawaited(_appRouter.push(CheckOffRoute(eventId: eventId)));
 
   /// The in-app scanner of an event for the signed-in user (Story 108.2); a
   /// scan made offline is queued under that user's id.

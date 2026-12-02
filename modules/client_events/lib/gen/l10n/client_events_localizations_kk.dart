@@ -1344,4 +1344,20 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get invitationGone => 'Бұл шақыру енді жарамсыз.';
+
+  @override
+  String get eventActionCheckOff => 'Кім болды';
+
+  @override
+  String eventAttendanceMarked(int marked, int total) {
+    return 'Белгіленді: $marked / $total';
+  }
+
+  @override
+  String eventAttendanceCame(int came, int total) {
+    return 'Келгендер: $came / $total';
+  }
+
+  @override
+  String get eventAttendanceNotRecorded => 'Қатысу белгіленбеген';
 }

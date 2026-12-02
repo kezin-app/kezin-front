@@ -370,5 +370,9 @@
   "invitationDecline": "Бас тарту",
   "invitationReport": "Шағымдану",
   "invitationReported": "Шағым жіберілді. Өтініш {number}",
-  "invitationGone": "Бұл шақыру енді жарамсыз."
+  "invitationGone": "Бұл шақыру енді жарамсыз.",
+  "eventActionCheckOff": "Кім болды",
+  "eventAttendanceMarked": "Белгіленді: {marked} / {total}",
+  "eventAttendanceCame": "Келгендер: {came} / {total}",
+  "eventAttendanceNotRecorded": "Қатысу белгіленбеген"
 }

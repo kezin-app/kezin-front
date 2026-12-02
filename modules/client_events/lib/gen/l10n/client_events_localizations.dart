@@ -2329,6 +2329,30 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'This invitation is no longer active.'**
   String get invitationGone;
+
+  /// Opens «Who was there» for the Organizer (BRQ-06 S2).
+  ///
+  /// In en, this message translates to:
+  /// **'Who was there'**
+  String get eventActionCheckOff;
+
+  /// Organizer counter, the Organizer included, never a percent (BRQ-06 S2).
+  ///
+  /// In en, this message translates to:
+  /// **'Marked {marked} of {total}'**
+  String eventAttendanceMarked(int marked, int total);
+
+  /// Organizer counter after end + 24 h, never a percent (BRQ-06 R8, AC15).
+  ///
+  /// In en, this message translates to:
+  /// **'{came} of {total} came'**
+  String eventAttendanceCame(int came, int total);
+
+  /// No description provided for @eventAttendanceNotRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance not recorded'**
+  String get eventAttendanceNotRecorded;
 }
 
 class _ClientEventsLocalizationsDelegate

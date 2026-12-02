@@ -1354,4 +1354,20 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
 
   @override
   String get invitationGone => 'Это приглашение больше не действует.';
+
+  @override
+  String get eventActionCheckOff => 'Кто был';
+
+  @override
+  String eventAttendanceMarked(int marked, int total) {
+    return 'Отмечено $marked из $total';
+  }
+
+  @override
+  String eventAttendanceCame(int came, int total) {
+    return 'Пришли $came из $total';
+  }
+
+  @override
+  String get eventAttendanceNotRecorded => 'Явка не отмечена';
 }

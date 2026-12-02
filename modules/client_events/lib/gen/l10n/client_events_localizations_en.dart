@@ -1340,4 +1340,20 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get invitationGone => 'This invitation is no longer active.';
+
+  @override
+  String get eventActionCheckOff => 'Who was there';
+
+  @override
+  String eventAttendanceMarked(int marked, int total) {
+    return 'Marked $marked of $total';
+  }
+
+  @override
+  String eventAttendanceCame(int came, int total) {
+    return '$came of $total came';
+  }
+
+  @override
+  String get eventAttendanceNotRecorded => 'Attendance not recorded';
 }

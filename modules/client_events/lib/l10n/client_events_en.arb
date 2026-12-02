@@ -1751,5 +1751,20 @@
   "invitationGone": "This invitation is no longer active.",
   "@invitationGone": {
     "description": "Refusal INVITATION_NOT_ACTIVE or INVITATION_NOT_FOUND."
-  }
+  },
+  "eventActionCheckOff": "Who was there",
+  "@eventActionCheckOff": {
+    "description": "Opens «Who was there» for the Organizer (BRQ-06 S2)."
+  },
+  "eventAttendanceMarked": "Marked {marked} of {total}",
+  "@eventAttendanceMarked": {
+    "description": "Organizer counter, the Organizer included, never a percent (BRQ-06 S2).",
+    "placeholders": {"marked": {"type": "int"}, "total": {"type": "int"}}
+  },
+  "eventAttendanceCame": "{came} of {total} came",
+  "@eventAttendanceCame": {
+    "description": "Organizer counter after end + 24 h, never a percent (BRQ-06 R8, AC15).",
+    "placeholders": {"came": {"type": "int"}, "total": {"type": "int"}}
+  },
+  "eventAttendanceNotRecorded": "Attendance not recorded"
 }
