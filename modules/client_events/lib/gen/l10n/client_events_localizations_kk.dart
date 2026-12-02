@@ -1207,4 +1207,7 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get pendingJoinPrivateLabel => 'жабық кездесуге қосылу';
+
+  @override
+  String get eventActionScanQr => 'QR-кодты сканерлеу';
 }

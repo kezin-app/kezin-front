@@ -1202,4 +1202,7 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get pendingJoinPrivateLabel => 'joining this private event';
+
+  @override
+  String get eventActionScanQr => 'Scan QR code';
 }

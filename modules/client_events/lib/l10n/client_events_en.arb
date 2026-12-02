@@ -1556,5 +1556,6 @@
   "pendingJoinPrivateLabel": "joining this private event",
   "@pendingJoinPrivateLabel": {
     "description": "Name of the pending action in the prompt \"Continue with ...?\"."
-  }
+  },
+  "eventActionScanQr": "Scan QR code"
 }

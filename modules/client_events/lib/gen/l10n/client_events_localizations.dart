@@ -2113,6 +2113,12 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'joining this private event'**
   String get pendingJoinPrivateLabel;
+
+  /// No description provided for @eventActionScanQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan QR code'**
+  String get eventActionScanQr;
 }
 
 class _ClientEventsLocalizationsDelegate

@@ -2,6 +2,7 @@ import 'package:client_attendance/src/common/attendance/data/api/kezin_attendanc
     as api;
 import 'package:client_attendance/src/common/domain/entities/attendance_summary.dart';
 import 'package:client_attendance/src/common/domain/entities/event_qr_code.dart';
+import 'package:client_attendance/src/common/domain/entities/scan_result.dart';
 
 extension AttendanceQrCodeResponseX on api.AttendanceQrCodeResponse {
   EventQrCode toEntity() => EventQrCode(
@@ -21,4 +22,8 @@ extension AttendanceSummaryResponseX on api.AttendanceSummaryResponse {
     checkOffOpensAt: checkOffOpensAt,
     checkOffClosesAt: checkOffClosesAt,
   );
+}
+
+extension AttendanceScanResponseX on api.AttendanceScanResponse {
+  ScanResult toEntity() => ScanResult(ScanOutcome.fromKey(result));
 }

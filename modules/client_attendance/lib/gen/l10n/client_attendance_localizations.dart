@@ -193,6 +193,216 @@ abstract class ClientAttendanceLocalizations {
   /// In en, this message translates to:
   /// **'Back'**
   String get eventQrBack;
+
+  /// No description provided for @scannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan QR code'**
+  String get scannerTitle;
+
+  /// No description provided for @scannerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Point the camera at the Organizer\'s QR code'**
+  String get scannerHint;
+
+  /// No description provided for @scannerChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording your attendance…'**
+  String get scannerChecking;
+
+  /// No description provided for @scannerDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re marked as present'**
+  String get scannerDoneTitle;
+
+  /// No description provided for @scannerDoneDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Your attendance at this meeting is recorded.'**
+  String get scannerDoneDescription;
+
+  /// No description provided for @scannerDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get scannerDone;
+
+  /// No description provided for @scannerAlreadyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Already recorded'**
+  String get scannerAlreadyTitle;
+
+  /// No description provided for @scannerAlreadyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Your attendance is already recorded. Nothing was added twice.'**
+  String get scannerAlreadyDescription;
+
+  /// No description provided for @scannerQueuedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Will be sent when online'**
+  String get scannerQueuedTitle;
+
+  /// No description provided for @scannerQueuedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The scan is saved on this phone and will be sent when the connection is back, while the code is still valid.'**
+  String get scannerQueuedDescription;
+
+  /// No description provided for @scannerNotParticipantTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not a participant'**
+  String get scannerNotParticipantTitle;
+
+  /// No description provided for @scannerNotParticipantDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the event first, then scan the code.'**
+  String get scannerNotParticipantDescription;
+
+  /// No description provided for @scannerOtherEventTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This code belongs to another event'**
+  String get scannerOtherEventTitle;
+
+  /// No description provided for @scannerOtherEventDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the page of the event you came to and scan its code.'**
+  String get scannerOtherEventDescription;
+
+  /// No description provided for @scannerNotYetValidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The code is not active yet'**
+  String get scannerNotYetValidTitle;
+
+  /// No description provided for @scannerExpiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The code is no longer active'**
+  String get scannerExpiredTitle;
+
+  /// No description provided for @scannerWindowDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The code works from 1 hour before the start until 2 hours after the end. The Organizer can mark you present instead.'**
+  String get scannerWindowDescription;
+
+  /// No description provided for @scannerInvalidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a Kezin code'**
+  String get scannerInvalidTitle;
+
+  /// No description provided for @scannerInvalidDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the QR code the Organizer shows in the Kezin app.'**
+  String get scannerInvalidDescription;
+
+  /// No description provided for @scannerOrganizerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You are the Organizer'**
+  String get scannerOrganizerTitle;
+
+  /// No description provided for @scannerOrganizerDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Your attendance is recorded automatically when the event starts.'**
+  String get scannerOrganizerDescription;
+
+  /// No description provided for @scannerNotJoinableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot join with this code'**
+  String get scannerNotJoinableTitle;
+
+  /// No description provided for @scannerJoinStartedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The event has already started, so joining from the scanner is closed. The Organizer can mark you present.'**
+  String get scannerJoinStartedDescription;
+
+  /// No description provided for @scannerJoinApprovalDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'This event needs the Organizer\'s approval. Send a join request from the event page.'**
+  String get scannerJoinApprovalDescription;
+
+  /// No description provided for @scannerJoinRestrictionDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'This event is not open to your profile.'**
+  String get scannerJoinRestrictionDescription;
+
+  /// No description provided for @scannerJoinFullDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The event is full.'**
+  String get scannerJoinFullDescription;
+
+  /// No description provided for @scannerJoinGenderDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your gender in the join form on the event page, then scan again.'**
+  String get scannerJoinGenderDescription;
+
+  /// No description provided for @scannerUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in is not available'**
+  String get scannerUnavailableTitle;
+
+  /// No description provided for @scannerUnavailableDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The code cannot be used for this event now. The Organizer can mark you present.'**
+  String get scannerUnavailableDescription;
+
+  /// No description provided for @scannerErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not record your attendance'**
+  String get scannerErrorTitle;
+
+  /// No description provided for @scannerScanAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan again'**
+  String get scannerScanAgain;
+
+  /// No description provided for @scannerBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get scannerBack;
+
+  /// No description provided for @scannerPermissionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera access is off'**
+  String get scannerPermissionTitle;
+
+  /// No description provided for @scannerPermissionDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow the camera in the phone settings to scan the code. Or ask the Organizer to mark you present.'**
+  String get scannerPermissionDescription;
+
+  /// No description provided for @scannerOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get scannerOpenSettings;
 }
 
 class _ClientAttendanceLocalizationsDelegate

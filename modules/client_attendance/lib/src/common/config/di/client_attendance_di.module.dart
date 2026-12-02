@@ -14,12 +14,26 @@ import 'package:client_attendance/src/common/data/di/attendance_api_module.dart'
     as _i420;
 import 'package:client_attendance/src/common/data/repositories/attendance_repository_impl.dart'
     as _i715;
+import 'package:client_attendance/src/common/data/repositories/local_pending_scan_repository.dart'
+    as _i874;
+import 'package:client_attendance/src/common/data/services/uuid_id_generator.dart'
+    as _i895;
 import 'package:client_attendance/src/common/domain/repositories/attendance_repository.dart'
     as _i998;
+import 'package:client_attendance/src/common/domain/repositories/pending_scan_repository.dart'
+    as _i622;
+import 'package:client_attendance/src/common/domain/services/id_generator.dart'
+    as _i885;
 import 'package:client_attendance/src/features/event_qr/domain/usecases/get_event_qr_use_case.dart'
     as _i730;
 import 'package:client_attendance/src/features/event_qr/presentation/blocs/event_qr/event_qr_bloc.dart'
     as _i601;
+import 'package:client_attendance/src/features/scanner/domain/usecases/flush_pending_scans_use_case.dart'
+    as _i249;
+import 'package:client_attendance/src/features/scanner/domain/usecases/submit_scan_use_case.dart'
+    as _i451;
+import 'package:client_attendance/src/features/scanner/presentation/blocs/scanner/scanner_bloc.dart'
+    as _i565;
 import 'package:core/core.dart' as _i494;
 import 'package:injectable/injectable.dart' as _i526;
 
@@ -28,10 +42,14 @@ class ClientAttendancePackageModule extends _i526.MicroPackageModule {
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
     final attendanceApiModule = _$AttendanceApiModule();
+    gh.singleton<_i885.IdGenerator>(() => const _i895.UuidIdGenerator());
     gh.lazySingleton<_i626.KezinAttendanceApi>(
       () => attendanceApiModule.attendanceApi(
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
       ),
+    );
+    gh.singleton<_i622.PendingScanRepository>(
+      () => _i874.LocalPendingScanRepository(gh<_i494.LocalStorage>()),
     );
     gh.singleton<_i813.AttendanceRemoteDataSource>(
       () =>
@@ -42,8 +60,31 @@ class ClientAttendancePackageModule extends _i526.MicroPackageModule {
         gh<_i813.AttendanceRemoteDataSource>(),
       ),
     );
+    gh.lazySingleton<_i249.FlushPendingScansUseCase>(
+      () => _i249.FlushPendingScansUseCase(
+        gh<_i998.AttendanceRepository>(),
+        gh<_i622.PendingScanRepository>(),
+      ),
+    );
     gh.lazySingleton<_i730.GetEventQrUseCase>(
       () => _i730.GetEventQrUseCase(gh<_i998.AttendanceRepository>()),
+    );
+    gh.lazySingleton<_i451.SubmitScanUseCase>(
+      () => _i451.SubmitScanUseCase(
+        gh<_i998.AttendanceRepository>(),
+        gh<_i622.PendingScanRepository>(),
+        gh<_i885.IdGenerator>(),
+      ),
+    );
+    gh.factoryParam<_i565.ScannerBloc, String, String>(
+      (
+        eventId,
+        userId,
+      ) => _i565.ScannerBloc(
+        eventId,
+        userId,
+        gh<_i451.SubmitScanUseCase>(),
+      ),
     );
     gh.factoryParam<_i601.EventQrBloc, String, dynamic>(
       (

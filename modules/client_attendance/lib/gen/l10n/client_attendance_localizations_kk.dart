@@ -73,4 +73,122 @@ class ClientAttendanceLocalizationsKk extends ClientAttendanceLocalizations {
 
   @override
   String get eventQrBack => 'Артқа';
+
+  @override
+  String get scannerTitle => 'QR-кодты сканерлеу';
+
+  @override
+  String get scannerHint => 'Камераны кездесу авторының QR-кодына бағыттаңыз';
+
+  @override
+  String get scannerChecking => 'Қатысуыңыз белгіленуде…';
+
+  @override
+  String get scannerDoneTitle => 'Сіз белгілендіңіз';
+
+  @override
+  String get scannerDoneDescription => 'Кездесуге қатысуыңыз жазылды.';
+
+  @override
+  String get scannerDone => 'Дайын';
+
+  @override
+  String get scannerAlreadyTitle => 'Бұрын белгіленген';
+
+  @override
+  String get scannerAlreadyDescription =>
+      'Қатысуыңыз бұрын жазылған. Қайта ештеңе қосылмады.';
+
+  @override
+  String get scannerQueuedTitle => 'Желі пайда болғанда жіберіледі';
+
+  @override
+  String get scannerQueuedDescription =>
+      'Белгі телефонда сақталды және код жарамды кезде байланыс пайда болысымен жіберіледі.';
+
+  @override
+  String get scannerNotParticipantTitle => 'Сіз қатысушы емессіз';
+
+  @override
+  String get scannerNotParticipantDescription =>
+      'Алдымен кездесуге жазылыңыз, содан кейін кодты сканерлеңіз.';
+
+  @override
+  String get scannerOtherEventTitle => 'Бұл код басқа кездесуге тиесілі';
+
+  @override
+  String get scannerOtherEventDescription =>
+      'Өзіңіз келген кездесу бетін ашып, оның кодын сканерлеңіз.';
+
+  @override
+  String get scannerNotYetValidTitle => 'Код әлі жарамды емес';
+
+  @override
+  String get scannerExpiredTitle => 'Кодтың мерзімі аяқталды';
+
+  @override
+  String get scannerWindowDescription =>
+      'Код бастаудан 1 сағат бұрын басталып, аяқталғаннан кейін 2 сағатқа дейін жарамды. Автор сізді өзі белгілей алады.';
+
+  @override
+  String get scannerInvalidTitle => 'Бұл Kezin коды емес';
+
+  @override
+  String get scannerInvalidDescription =>
+      'Автор Kezin қолданбасында көрсететін QR-кодты сканерлеңіз.';
+
+  @override
+  String get scannerOrganizerTitle => 'Сіз кездесу авторысыз';
+
+  @override
+  String get scannerOrganizerDescription =>
+      'Қатысуыңыз кездесу басталғанда автоматты түрде жазылады.';
+
+  @override
+  String get scannerNotJoinableTitle => 'Бұл кодпен жазылу мүмкін емес';
+
+  @override
+  String get scannerJoinStartedDescription =>
+      'Кездесу басталып кетті, сканер арқылы жазылу жабылды. Автор сізді өзі белгілей алады.';
+
+  @override
+  String get scannerJoinApprovalDescription =>
+      'Бұл кездесуге автордың растауы қажет. Кездесу бетінде сұраныс жіберіңіз.';
+
+  @override
+  String get scannerJoinRestrictionDescription =>
+      'Бұл кездесу сіздің профильіңізге қолжетімді емес.';
+
+  @override
+  String get scannerJoinFullDescription => 'Кездесуде орын қалмады.';
+
+  @override
+  String get scannerJoinGenderDescription =>
+      'Кездесу бетіндегі жазылу формасында жынысыңызды көрсетіп, қайта сканерлеңіз.';
+
+  @override
+  String get scannerUnavailableTitle => 'Белгілеу қолжетімсіз';
+
+  @override
+  String get scannerUnavailableDescription =>
+      'Қазір бұл кодты осы кездесуге қолдануға болмайды. Автор сізді өзі белгілей алады.';
+
+  @override
+  String get scannerErrorTitle => 'Қатысуды белгілеу мүмкін болмады';
+
+  @override
+  String get scannerScanAgain => 'Қайта сканерлеу';
+
+  @override
+  String get scannerBack => 'Артқа';
+
+  @override
+  String get scannerPermissionTitle => 'Камераға рұқсат өшірулі';
+
+  @override
+  String get scannerPermissionDescription =>
+      'Кодты сканерлеу үшін телефон баптауларында камераға рұқсат беріңіз. Немесе автордан сізді белгілеуін сұраңыз.';
+
+  @override
+  String get scannerOpenSettings => 'Баптауларды ашу';
 }

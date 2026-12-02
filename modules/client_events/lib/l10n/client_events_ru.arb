@@ -334,5 +334,6 @@
   "privateInviteInvalidDescription": "Попросите организатора прислать новую ссылку.",
   "privateInviteCancelledTitle": "Встреча отменена",
   "privateInviteCancelledDescription": "Организатор отменил эту встречу.",
-  "pendingJoinPrivateLabel": "присоединением к закрытой встрече"
+  "pendingJoinPrivateLabel": "присоединением к закрытой встрече",
+  "eventActionScanQr": "Сканировать QR-код"
 }
