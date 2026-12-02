@@ -141,4 +141,37 @@ class ClientSafetyLocalizationsRu extends ClientSafetyLocalizations {
   String reportQueuedSentSnackbar(String number) {
     return 'Ваша жалоба получена. Обращение $number.';
   }
+
+  @override
+  String get guestComplaintTitle => 'Пожаловаться';
+
+  @override
+  String get guestComplaintIntro =>
+      'Пожаловаться можно без входа. Напишите подробности здесь или отправьте письмо.';
+
+  @override
+  String guestComplaintWrite(String email) {
+    return 'Написать на $email';
+  }
+
+  @override
+  String get guestComplaintEmailLabel => 'Ваш e-mail для ответа';
+
+  @override
+  String get guestComplaintEmailInvalid => 'Введите корректный e-mail.';
+
+  @override
+  String get guestComplaintSubmit => 'Отправить обращение';
+
+  @override
+  String get guestComplaintOffline =>
+      'Нет соединения. Обращение не отправлено. Попробуйте, когда появится сеть.';
+
+  @override
+  String get guestComplaintSentTitle => 'Обращение зарегистрировано';
+
+  @override
+  String guestComplaintSentBody(String email) {
+    return 'Ответ с номером обращения придёт на $email.';
+  }
 }

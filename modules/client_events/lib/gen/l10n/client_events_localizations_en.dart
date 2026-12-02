@@ -1150,6 +1150,9 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get pendingSaveLabel => 'saving this event';
 
   @override
+  String get eventActionDuplicate => 'Duplicate';
+
+  @override
   String get eventPageMenu => 'More';
 
   @override

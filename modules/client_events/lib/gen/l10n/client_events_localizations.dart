@@ -2030,6 +2030,12 @@ abstract class ClientEventsLocalizations {
   /// **'saving this event'**
   String get pendingSaveLabel;
 
+  /// Row of the author's menu: copy the event into a new Draft (BRQ-04 S6).
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get eventActionDuplicate;
+
   /// No description provided for @eventPageMenu.
   ///
   /// In en, this message translates to:

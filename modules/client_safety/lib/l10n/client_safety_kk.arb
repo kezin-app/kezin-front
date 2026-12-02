@@ -74,5 +74,14 @@
         "type": "String"
       }
     }
-  }
+  },
+  "guestComplaintTitle": "Шағымдану",
+  "guestComplaintIntro": "Кірмей-ақ шағымдана аласыз. Мәліметтерді осында жазыңыз немесе хат жіберіңіз.",
+  "guestComplaintWrite": "{email} мекенжайына жазу",
+  "guestComplaintEmailLabel": "Жауап алатын e-mail",
+  "guestComplaintEmailInvalid": "Дұрыс e-mail енгізіңіз.",
+  "guestComplaintSubmit": "Өтінішті жіберу",
+  "guestComplaintOffline": "Байланыс жоқ. Өтініш жіберілмеді. Желі пайда болғанда қайта көріңіз.",
+  "guestComplaintSentTitle": "Өтініш тіркелді",
+  "guestComplaintSentBody": "Өтініш нөмірі бар жауап {email} мекенжайына келеді."
 }

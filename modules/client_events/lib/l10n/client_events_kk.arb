@@ -321,6 +321,7 @@
   "eventSaveFailedAdd": "Іс-шараны сақтау мүмкін болмады. Қайталап көріңіз.",
   "eventSaveFailedRemove": "Іс-шараны сақталғандардан алып тастау мүмкін болмады. Қайталап көріңіз.",
   "pendingSaveLabel": "іс-шараны сақтау",
+  "eventActionDuplicate": "Көшірме жасау",
   "eventPageMenu": "Тағы",
   "eventPageReport": "Шағымдану",
   "privateInviteTitle": "Жабық кездесу",

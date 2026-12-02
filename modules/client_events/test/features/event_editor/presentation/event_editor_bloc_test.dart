@@ -7,6 +7,7 @@ import 'package:client_events/src/features/event_editor/domain/entities/publish_
 import 'package:client_events/src/features/event_editor/domain/failures/event_photo_refused_failure.dart';
 import 'package:client_events/src/features/event_editor/domain/failures/organizing_restricted_failure.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/discard_event_draft_use_case.dart';
+import 'package:client_events/src/features/event_editor/domain/usecases/duplicate_event_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/load_event_for_edit_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/open_event_editor_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/pick_event_photos_use_case.dart';
@@ -38,6 +39,8 @@ class _MockLoadForEdit extends Mock implements LoadEventForEditUseCase {}
 
 class _MockUpdateEvent extends Mock implements UpdateEventUseCase {}
 
+class _MockDuplicate extends Mock implements DuplicateEventUseCase {}
+
 const _file = AppPickedFile(
   bytes: [1, 2, 3],
   filename: 'a.jpg',
@@ -54,6 +57,7 @@ void main() {
   late _MockPublish publish;
   late _MockLoadForEdit loadForEdit;
   late _MockUpdateEvent updateEvent;
+  late _MockDuplicate duplicate;
   String? editEventId;
 
   setUpAll(() {
@@ -82,6 +86,7 @@ void main() {
     publish = _MockPublish();
     loadForEdit = _MockLoadForEdit();
     updateEvent = _MockUpdateEvent();
+    duplicate = _MockDuplicate();
     editEventId = null;
     when(() => update(any())).thenAnswer(
       (invocation) async => Right(
@@ -103,6 +108,7 @@ void main() {
       publish,
       loadForEdit,
       updateEvent,
+      duplicate,
     );
     addTearDown(bloc.close);
     return bloc;
