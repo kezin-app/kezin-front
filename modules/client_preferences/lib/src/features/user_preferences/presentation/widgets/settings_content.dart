@@ -18,6 +18,7 @@ class SettingsContent extends StatelessWidget {
     required this.onDownloadData,
     required this.onDeleteAccount,
     required this.onWithdrawPersonalData,
+    this.onReportProblem,
     super.key,
   });
 
@@ -35,6 +36,10 @@ class SettingsContent extends StatelessWidget {
   /// The C1 checkbox was unticked: withdrawing it means deleting the
   /// account, which the screen confirms first (BRQ-02 A7).
   final VoidCallback onWithdrawPersonalData;
+
+  /// "Report a problem" (BRQ-11 S1, a report about Kezin itself); the row
+  /// shows only when the app can open the report.
+  final VoidCallback? onReportProblem;
 
   @override
   Widget build(BuildContext context) {
@@ -165,6 +170,11 @@ class SettingsContent extends StatelessWidget {
                           title: l10n.settingsDownloadData,
                           onTap: onDownloadData,
                         ),
+                        if (onReportProblem case final onReport?)
+                          KezinSettingsRow(
+                            title: l10n.settingsReportProblem,
+                            onTap: onReport,
+                          ),
                         KezinListAction(
                           title: l10n.settingsDeleteAccount,
                           tone: KezinActionTone.destructive,

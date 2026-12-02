@@ -1,0 +1,22 @@
+import 'package:auto_route/auto_route.dart';
+import 'package:client_safety/src/common/config/constants/client_safety_navigation_paths.dart';
+import 'package:client_safety/src/features/reports/presentation/screens/report_form_screen.dart';
+import 'package:flutter/widgets.dart';
+import 'package:shared/shared.dart';
+
+part 'client_safety_router.gr.dart';
+
+@AutoRouterConfig(replaceInRouteName: 'Screen,Route')
+class ClientSafetyRouter extends RootStackRouter {
+  @override
+  List<AutoRoute> get routes => [...clientSafetyRoutes];
+}
+
+/// Over the whole app, pushed by the openers of the route contracts of
+/// Epic 111 (reports, blocks, appeals).
+final List<AutoRoute> clientSafetyRoutes = [
+  AutoRoute(
+    page: ReportFormRoute.page,
+    path: ClientSafetyNavigationPaths.reportForm,
+  ),
+];

@@ -1055,6 +1055,51 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
       'Бірдеңе дұрыс болмады. Қайталап көріңіз.';
 
   @override
+  String get eventCancelAction => 'Кездесуді бас тарту';
+
+  @override
+  String get eventCancelTitle => 'Кездесуді бас тартасыз ба?';
+
+  @override
+  String get eventCancelDescription =>
+      'Себебін таңдаңыз. Қосылғандар мен күтушілерге хабарланады. Ешкім қосылмаса немесе сізден басқа ешкім растамаса, бас тарту беделіңізге есептелмейді.';
+
+  @override
+  String get eventCancelReasonWeather => 'Ауа райы немесе форс-мажор';
+
+  @override
+  String get eventCancelReasonNotEnough => 'Қатысушылар жеткіліксіз';
+
+  @override
+  String get eventCancelReasonCannotAttend => 'Мен келе алмаймын';
+
+  @override
+  String get eventCancelReasonVenue => 'Орын қолжетімсіз';
+
+  @override
+  String get eventCancelReasonOther => 'Басқа';
+
+  @override
+  String get eventCancelTextLabel => 'Толығырақ жазыңыз';
+
+  @override
+  String get eventCancelSubmit => 'Кездесуді бас тарту';
+
+  @override
+  String get eventCancelKeep => 'Кездесуді қалдыру';
+
+  @override
+  String get eventCancelDone => 'Кездесу бас тартылды';
+
+  @override
+  String get eventCancelNotCounted =>
+      'Кездесу бас тартылды. Бұл беделіңізге есептелмейді.';
+
+  @override
+  String get eventCancelNotCancellable =>
+      'Бұл кездесуден енді бас тартуға болмайды.';
+
+  @override
   String get eventMembersTitle => 'Қатысушылар';
 
   @override
@@ -1105,6 +1150,12 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get pendingSaveLabel => 'іс-шараны сақтау';
+
+  @override
+  String get eventPageMenu => 'Тағы';
+
+  @override
+  String get eventPageReport => 'Шағымдану';
 
   @override
   String get privateInviteTitle => 'Жабық кездесу';

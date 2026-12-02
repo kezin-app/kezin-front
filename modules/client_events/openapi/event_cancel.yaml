@@ -1,0 +1,66 @@
+openapi: 3.1.0
+info:
+  title: Kezin API
+  version: 0.1.0
+  description: 'Slice of the Kezin contract (backend docs/api/openapi.yaml) for Story 105.6: events_cancel_event.
+    The reason code is a plain string; unknown keys are accepted. To update, replace the slice and run
+    `dart run swagger_parser`.'
+servers:
+- url: https://api.kezin.kz
+tags:
+- name: events
+  description: Operations of the events module.
+paths:
+  /v1/events/{event_id}/cancel:
+    post:
+      operationId: events_cancel_event
+      tags:
+      - events
+      summary: Cancel an event
+      description: 'Author only; a reason is mandatory (other needs text). Errors: EVENT_NOT_FOUND (404),
+        EVENT_ACTION_FORBIDDEN (403), EVENT_NOT_CANCELLABLE (409), EVENT_CANCEL_REASON_REQUIRED (422).
+        Trace: BRQ-04 S3, R9, A6, A10, AC7, AC8.'
+      security:
+      - UserBearer: []
+      parameters:
+      - name: event_id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EventCancelRequest'
+      responses:
+        '200':
+          description: OK.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventCancelResponse'
+components:
+  schemas:
+    EventCancelRequest:
+      type: object
+      additionalProperties: true
+      required:
+      - reason_code
+      - reason_text
+      properties:
+        reason_code:
+          type: string
+        reason_text:
+          type:
+          - string
+          - 'null'
+    EventCancelResponse:
+      type: object
+      additionalProperties: true
+      required:
+      - counted_in_reputation
+      properties:
+        counted_in_reputation:
+          type: boolean

@@ -1371,6 +1371,62 @@
   "@privateLinkErrorGeneric": {
     "description": "Any other failure."
   },
+  "eventCancelAction": "Cancel the event",
+  "@eventCancelAction": {
+    "description": "Last, destructive row of the author's menu (BRQ-04 S8, R15)."
+  },
+  "eventCancelTitle": "Cancel the event?",
+  "@eventCancelTitle": {
+    "description": "Title of the cancellation dialog (BRQ-04 S3.1)."
+  },
+  "eventCancelDescription": "Choose a reason. People who joined or wait are notified. If nobody joined, or nobody besides you confirmed, it is not counted in your reputation.",
+  "@eventCancelDescription": {
+    "description": "Description of the cancellation dialog (BRQ-04 A6, A10)."
+  },
+  "eventCancelReasonWeather": "Weather or force majeure",
+  "@eventCancelReasonWeather": {
+    "description": "Cancel reason."
+  },
+  "eventCancelReasonNotEnough": "Not enough participants",
+  "@eventCancelReasonNotEnough": {
+    "description": "Cancel reason."
+  },
+  "eventCancelReasonCannotAttend": "I cannot attend",
+  "@eventCancelReasonCannotAttend": {
+    "description": "Cancel reason."
+  },
+  "eventCancelReasonVenue": "Venue unavailable",
+  "@eventCancelReasonVenue": {
+    "description": "Cancel reason."
+  },
+  "eventCancelReasonOther": "Other",
+  "@eventCancelReasonOther": {
+    "description": "Cancel reason that needs text."
+  },
+  "eventCancelTextLabel": "Tell us more",
+  "@eventCancelTextLabel": {
+    "description": "Label of the text of the reason Other."
+  },
+  "eventCancelSubmit": "Cancel the event",
+  "@eventCancelSubmit": {
+    "description": "Submit of the cancellation dialog."
+  },
+  "eventCancelKeep": "Keep the event",
+  "@eventCancelKeep": {
+    "description": "Closes the cancellation dialog."
+  },
+  "eventCancelDone": "Event cancelled",
+  "@eventCancelDone": {
+    "description": "Snackbar after a cancellation."
+  },
+  "eventCancelNotCounted": "Event cancelled. It is not counted in your reputation.",
+  "@eventCancelNotCounted": {
+    "description": "Snackbar when the cancellation is not counted (BRQ-04 AC8)."
+  },
+  "eventCancelNotCancellable": "This event can no longer be cancelled.",
+  "@eventCancelNotCancellable": {
+    "description": "Refusal when the event is already cancelled or over."
+  },
   "eventMembersTitle": "Participants",
   "@eventMembersTitle": {
     "description": "Section title of the members list for the Organizer and participants (BRQ-05 S6)."
@@ -1432,6 +1488,8 @@
   "@pendingSaveLabel": {
     "description": "The pending save action in the sentence \"Continue with <label>?\" after sign-in (BRQ-03 A5, BRQ-01 AC4)."
   },
+  "eventPageMenu": "More",
+  "eventPageReport": "Report",
   "privateInviteTitle": "Private event",
   "@privateInviteTitle": {
     "description": "App bar of a private link page (BRQ-07 S5)."

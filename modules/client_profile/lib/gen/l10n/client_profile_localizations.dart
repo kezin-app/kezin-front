@@ -1411,6 +1411,12 @@ abstract class ClientProfileLocalizations {
   /// In en, this message translates to:
   /// **'The action did not work. Try again.'**
   String get requestDetailActionFailed;
+
+  /// No description provided for @publicProfileReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get publicProfileReport;
 }
 
 class _ClientProfileLocalizationsDelegate

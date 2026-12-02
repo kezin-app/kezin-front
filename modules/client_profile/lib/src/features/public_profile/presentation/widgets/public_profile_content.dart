@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:client_profile/src/common/presentation/extensions/client_profile_context_x.dart';
 import 'package:client_profile/src/common/presentation/helpers/profile_media.dart';
 import 'package:client_profile/src/common/presentation/helpers/profile_presentation.dart';
 import 'package:client_profile/src/common/presentation/widgets/profile_tags.dart';
 import 'package:client_profile/src/features/public_profile/domain/entities/public_profile.dart';
 import 'package:design_system/design_system.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
@@ -20,6 +23,28 @@ class PublicProfileContent extends StatelessWidget {
 
   final PublicProfile profile;
   final VoidCallback onBack;
+
+  /// "More": report the person (BRQ-11 S1; never offered for the own
+  /// profile, which has its own screen). The entry shows only while the
+  /// client app registers the report route.
+  void _openMenu(BuildContext context) {
+    final registry = RepositoryProvider.of<ClientRouteRegistry>(context);
+    final report = ReportRouteContract(
+      kind: ReportTargetKind.user,
+      targetId: profile.userId,
+      subject: profile.displayName,
+    );
+    final l10n = context.l10n;
+    final items = [
+      if (registry.canOpen(report))
+        KezinMenuItem(
+          label: l10n.publicProfileReport,
+          onSelected: () => registry.open(report),
+        ),
+    ];
+    if (items.isEmpty) return;
+    unawaited(KezinMenu.show(context, items: items));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -54,6 +79,7 @@ class PublicProfileContent extends StatelessWidget {
           cover: cover,
           coverAlt: profile.cover?.altText,
           onBack: onBack,
+          onMore: () => _openMenu(context),
           onAvatarTap: avatarImage == null
               ? null
               : () => viewProfileAvatar(

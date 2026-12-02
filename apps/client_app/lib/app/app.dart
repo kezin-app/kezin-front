@@ -16,6 +16,7 @@ import 'package:client_app/src/common/presentation/navigation/pending_intent_coo
 import 'package:client_app/src/common/presentation/navigation/pending_intent_wiring.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
+import 'package:client_app/src/common/presentation/navigation/report_outbox.dart';
 import 'package:client_app/src/common/presentation/navigation/request_actions.dart';
 import 'package:client_app/src/common/presentation/navigation/session_end_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/settled_user.dart';
@@ -30,6 +31,7 @@ import 'package:client_events/client_events.dart';
 import 'package:client_feed/client_feed.dart';
 import 'package:client_preferences/client_preferences.dart';
 import 'package:client_profile/client_profile.dart';
+import 'package:client_safety/client_safety.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart' show unit;
 import 'package:design_system/design_system.dart';
@@ -87,6 +89,7 @@ class _AppState extends State<App> {
     openMyRequests: _openMyRequests,
     openEvent: _openEvent,
     openCreateEvent: _openCreateEvent,
+    openReport: _openReport,
     openEventQr: _openEventQr,
     openPrivateLink: _openPrivateLink,
     openPrivateInvite: _openPrivateInvite,
@@ -127,6 +130,30 @@ class _AppState extends State<App> {
       );
   late final UserBloc _userBloc = sl<UserBloc>()
     ..add(const UserEvent.refreshUser());
+
+  /// Reports made without a network, sent when it is back (Story 111.1).
+  late final ReportOutbox _reportOutbox = ReportOutbox(
+    isSignedIn: () => _userBloc.state.user != null,
+    flush: () async =>
+        (await sl<FlushPendingReportsUseCase>()(
+          const NoParams(),
+        )).fold(
+          (_) => const [],
+          (receipts) => [for (final r in receipts) r.caseNumber],
+        ),
+    onSent: (numbers) {
+      final context = _appRouter.navigatorKey.currentContext;
+      if (context == null || !context.mounted) return;
+      for (final number in numbers) {
+        KezinSnackbar.show(
+          context,
+          message: ClientSafetyLocalizations.of(
+            context,
+          ).reportQueuedSentSnackbar(number),
+        );
+      }
+    },
+  );
   late final PendingIntentCoordinator _pendingIntent = PendingIntentCoordinator(
     userBloc: _userBloc,
     resolveUseCase: sl<ResolvePendingIntentUseCase>(),
@@ -232,6 +259,10 @@ class _AppState extends State<App> {
     ),
   );
 
+  /// The report form (Story 111.1).
+  void _openReport(ReportRouteContract contract) =>
+      unawaited(_appRouter.push(ReportFormRoute(contract: contract)));
+
   /// «Ссылка-приглашение» of a Private Event (Story 106.1).
   void _openPrivateLink(String eventId) =>
       unawaited(_appRouter.push(PrivateLinkRoute(eventId: eventId)));
@@ -279,6 +310,7 @@ class _AppState extends State<App> {
   void initState() {
     super.initState();
     registerPendingActions(_pendingActions, _routeRegistry);
+    _reportOutbox.start();
     // The publication of an event runs the checks before a first
     // publication through the same gate as the join (Story 105.4).
     if (!sl.isRegistered<BeforeFirstJoinGate>()) {
@@ -315,6 +347,7 @@ class _AppState extends State<App> {
 
   @override
   void dispose() {
+    _reportOutbox.dispose();
     _accountState.dispose();
     _sessionEnd.dispose();
     _showTalkerDock.dispose();
