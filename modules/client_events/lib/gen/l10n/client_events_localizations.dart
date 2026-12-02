@@ -1903,6 +1903,18 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'Create link'**
   String get eventShareCreateLink;
+
+  /// Organizer button that opens the QR code of the event (BRQ-06 S1).
+  ///
+  /// In en, this message translates to:
+  /// **'Show QR'**
+  String get eventActionShowQr;
+
+  /// No description provided for @eventActionQrWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'The QR code works from 1 hour before the start until 2 hours after the end.'**
+  String get eventActionQrWindow;
 }
 
 class _ClientEventsLocalizationsDelegate

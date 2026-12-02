@@ -1092,4 +1092,11 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
 
   @override
   String get eventShareCreateLink => 'Создать ссылку';
+
+  @override
+  String get eventActionShowQr => 'Показать QR';
+
+  @override
+  String get eventActionQrWindow =>
+      'QR-код действует с 1 часа до начала и до 2 часов после окончания встречи.';
 }

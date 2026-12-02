@@ -1,4 +1,5 @@
 import 'package:client_app/di/di.config.dart';
+import 'package:client_attendance/client_attendance.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_chats/client_chats.dart';
 import 'package:client_events/client_events.dart';
@@ -15,6 +16,7 @@ import 'package:injectable/injectable.dart';
     ExternalModule(CorePackageModule),
     ExternalModule(ClientAuthPackageModule),
     ExternalModule(ClientChatsPackageModule),
+    ExternalModule(ClientAttendancePackageModule),
     ExternalModule(ClientEventsPackageModule),
     ExternalModule(ClientProfilePackageModule),
     ExternalModule(ClientPreferencesPackageModule),

@@ -21,6 +21,7 @@ groups:
     - admin_compliance
     - admin_places
     - admin_users
+    - client_attendance
     - client_auth
     - client_chats
     - client_events
@@ -125,6 +126,14 @@ modules:
 
   client_chats:
     path: modules/client_chats
+    allow:
+      groups:
+        - core
+        - ui
+        - shared
+
+  client_attendance:
+    path: modules/client_attendance
     allow:
       groups:
         - core

@@ -1,0 +1,47 @@
+import 'package:client_attendance/src/common/data/datasources/attendance_remote_data_source.dart';
+import 'package:client_attendance/src/common/data/mappers/attendance_failure_mapper.dart';
+import 'package:client_attendance/src/common/data/mappers/attendance_mapper.dart';
+import 'package:client_attendance/src/common/domain/entities/attendance_summary.dart';
+import 'package:client_attendance/src/common/domain/entities/event_qr_code.dart';
+import 'package:client_attendance/src/common/domain/repositories/attendance_repository.dart';
+import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
+import 'package:injectable/injectable.dart';
+
+@Singleton(as: AttendanceRepository)
+class AttendanceRepositoryImpl implements AttendanceRepository {
+  AttendanceRepositoryImpl(this._remote);
+
+  final AttendanceRemoteDataSource _remote;
+
+  @override
+  FutureEither<EventQrCode> getQrCode(String eventId) => _call(
+    'getQrCode',
+    () async => (await _remote.getQrCode(eventId)).toEntity(),
+  );
+
+  @override
+  FutureEither<AttendanceSummary> getSummary(String eventId) => _call(
+    'getSummary',
+    () async => (await _remote.getSummary(eventId)).toEntity(),
+  );
+
+  Future<Either<Failure, T>> _call<T>(
+    String operation,
+    Future<T> Function() request,
+  ) async {
+    try {
+      return Right(await request());
+    } on Object catch (error) {
+      if (error is Exception) {
+        final failure = await error.toFailure(
+          source: '$runtimeType.$operation',
+        );
+        return Left(failure.toAttendanceFailure());
+      }
+      // A response that does not match the contract (generated decoders throw
+      // errors, not exceptions).
+      return Left(InvalidResponseFailure(source: '$runtimeType.$operation'));
+    }
+  }
+}
