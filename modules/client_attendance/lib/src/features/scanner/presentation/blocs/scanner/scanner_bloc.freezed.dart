@@ -114,6 +114,74 @@ as String,
 /// @nodoc
 
 
+class ScannerJoinConfirmed implements ScannerEvent {
+  const ScannerJoinConfirmed(this.gate);
+  
+
+ final  BeforeFirstJoinGate gate;
+
+/// Create a copy of ScannerEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ScannerJoinConfirmedCopyWith<ScannerJoinConfirmed> get copyWith => _$ScannerJoinConfirmedCopyWithImpl<ScannerJoinConfirmed>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ScannerJoinConfirmed&&(identical(other.gate, gate) || other.gate == gate));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,gate);
+}
+
+@override
+String toString() {
+    return 'ScannerEvent.joinConfirmed(gate: $gate)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ScannerJoinConfirmedCopyWith<$Res> implements $ScannerEventCopyWith<$Res> {
+  factory $ScannerJoinConfirmedCopyWith(ScannerJoinConfirmed value, $Res Function(ScannerJoinConfirmed) _then) = _$ScannerJoinConfirmedCopyWithImpl;
+@useResult
+$Res call({
+ BeforeFirstJoinGate gate
+});
+
+
+
+
+}
+/// @nodoc
+class _$ScannerJoinConfirmedCopyWithImpl<$Res>
+    implements $ScannerJoinConfirmedCopyWith<$Res> {
+  _$ScannerJoinConfirmedCopyWithImpl(this._self, this._then);
+
+  final ScannerJoinConfirmed _self;
+  final $Res Function(ScannerJoinConfirmed) _then;
+
+/// Create a copy of ScannerEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? gate = null,}) {
+  return _then(ScannerJoinConfirmed(
+null == gate ? _self.gate : gate // ignore: cast_nullable_to_non_nullable
+as BeforeFirstJoinGate,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
 class ScannerRestarted implements ScannerEvent {
   const ScannerRestarted();
   
@@ -146,7 +214,8 @@ String toString() {
 /// @nodoc
 mixin _$ScannerState {
 
- ScannerPhase get phase; ScanOutcome? get outcome; Failure? get failure;
+ ScannerPhase get phase; ScanOutcome? get outcome; Failure? get failure;/// The code read while [ScannerPhase.joinOffer] waits for the answer.
+ String? get token;
 /// Create a copy of ScannerState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -158,20 +227,20 @@ $ScannerStateCopyWith<ScannerState> get copyWith => _$ScannerStateCopyWithImpl<S
 @override
 bool operator ==(Object other) {
   final _this = this as ScannerState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ScannerState&&(identical(other.phase, _this.phase) || other.phase == _this.phase)&&(identical(other.outcome, _this.outcome) || other.outcome == _this.outcome)&&(identical(other.failure, _this.failure) || other.failure == _this.failure));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ScannerState&&(identical(other.phase, _this.phase) || other.phase == _this.phase)&&(identical(other.outcome, _this.outcome) || other.outcome == _this.outcome)&&(identical(other.failure, _this.failure) || other.failure == _this.failure)&&(identical(other.token, _this.token) || other.token == _this.token));
 }
 
 
 @override
 int get hashCode {
   final _this = this as ScannerState;
-  return Object.hash(runtimeType,_this.phase,_this.outcome,_this.failure);
+  return Object.hash(runtimeType,_this.phase,_this.outcome,_this.failure,_this.token);
 }
 
 @override
 String toString() {
   final _this = this as ScannerState;
-  return 'ScannerState(phase: ${_this.phase}, outcome: ${_this.outcome}, failure: ${_this.failure})';
+  return 'ScannerState(phase: ${_this.phase}, outcome: ${_this.outcome}, failure: ${_this.failure}, token: ${_this.token})';
 }
 
 
@@ -182,7 +251,7 @@ abstract mixin class $ScannerStateCopyWith<$Res>  {
   factory $ScannerStateCopyWith(ScannerState value, $Res Function(ScannerState) _then) = _$ScannerStateCopyWithImpl;
 @useResult
 $Res call({
- ScannerPhase phase, ScanOutcome? outcome, Failure? failure
+ ScannerPhase phase, ScanOutcome? outcome, Failure? failure, String? token
 });
 
 
@@ -199,12 +268,13 @@ class _$ScannerStateCopyWithImpl<$Res>
 
 /// Create a copy of ScannerState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? phase = null,Object? outcome = freezed,Object? failure = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? phase = null,Object? outcome = freezed,Object? failure = freezed,Object? token = freezed,}) {
   return _then(ScannerState(
 phase: null == phase ? _self.phase : phase // ignore: cast_nullable_to_non_nullable
 as ScannerPhase,outcome: freezed == outcome ? _self.outcome : outcome // ignore: cast_nullable_to_non_nullable
 as ScanOutcome?,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
-as Failure?,
+as Failure?,token: freezed == token ? _self.token : token // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -216,12 +286,14 @@ as Failure?,
 
 
 class _ScannerState implements ScannerState {
-  const _ScannerState({this.phase = ScannerPhase.scanning, this.outcome, this.failure});
+  const _ScannerState({this.phase = ScannerPhase.scanning, this.outcome, this.failure, this.token});
   
 
 @override@JsonKey() final  ScannerPhase phase;
 @override final  ScanOutcome? outcome;
 @override final  Failure? failure;
+/// The code read while [ScannerPhase.joinOffer] waits for the answer.
+@override final  String? token;
 
 /// Create a copy of ScannerState
 /// with the given fields replaced by the non-null parameter values.
@@ -233,18 +305,18 @@ _$ScannerStateCopyWith<_ScannerState> get copyWith => __$ScannerStateCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ScannerState&&(identical(other.phase, phase) || other.phase == phase)&&(identical(other.outcome, outcome) || other.outcome == outcome)&&(identical(other.failure, failure) || other.failure == failure));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ScannerState&&(identical(other.phase, phase) || other.phase == phase)&&(identical(other.outcome, outcome) || other.outcome == outcome)&&(identical(other.failure, failure) || other.failure == failure)&&(identical(other.token, token) || other.token == token));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,phase,outcome,failure);
+    return Object.hash(runtimeType,phase,outcome,failure,token);
 }
 
 @override
 String toString() {
-    return 'ScannerState(phase: $phase, outcome: $outcome, failure: $failure)';
+    return 'ScannerState(phase: $phase, outcome: $outcome, failure: $failure, token: $token)';
 }
 
 
@@ -255,7 +327,7 @@ abstract mixin class _$ScannerStateCopyWith<$Res> implements $ScannerStateCopyWi
   factory _$ScannerStateCopyWith(_ScannerState value, $Res Function(_ScannerState) _then) = __$ScannerStateCopyWithImpl;
 @override @useResult
 $Res call({
- ScannerPhase phase, ScanOutcome? outcome, Failure? failure
+ ScannerPhase phase, ScanOutcome? outcome, Failure? failure, String? token
 });
 
 
@@ -272,12 +344,13 @@ class __$ScannerStateCopyWithImpl<$Res>
 
 /// Create a copy of ScannerState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? phase = null,Object? outcome = freezed,Object? failure = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? phase = null,Object? outcome = freezed,Object? failure = freezed,Object? token = freezed,}) {
   return _then(_ScannerState(
 phase: null == phase ? _self.phase : phase // ignore: cast_nullable_to_non_nullable
 as ScannerPhase,outcome: freezed == outcome ? _self.outcome : outcome // ignore: cast_nullable_to_non_nullable
 as ScanOutcome?,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
-as Failure?,
+as Failure?,token: freezed == token ? _self.token : token // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

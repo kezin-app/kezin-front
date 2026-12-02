@@ -15,4 +15,19 @@ extension ReportFailureTextX on Failure {
       _ => l10n.reportFormErrorGeneric,
     };
   }
+
+  /// The snackbar text of a failed appeal.
+  String appealMessage(BuildContext context) {
+    final l10n = context.l10n;
+    return switch (details?.errorCode) {
+      'REPORT_APPEAL_WINDOW_CLOSED' => l10n.appealErrorWindowClosed,
+      'REPORT_APPEAL_ALREADY_FILED' => l10n.appealErrorAlreadyFiled,
+      'REPORT_APPEAL_NOT_ALLOWED' ||
+      'REPORT_APPEAL_SUBJECT_NOT_FOUND' => l10n.appealErrorNotAllowed,
+      _ =>
+        this is NoConnectionFailure
+            ? l10n.appealErrorOffline
+            : l10n.reportFormErrorGeneric,
+    };
+  }
 }

@@ -8,10 +8,12 @@ import 'package:client_events/src/features/event_page/presentation/blocs/event_p
 import 'package:client_events/src/features/event_page/presentation/blocs/event_save/event_save_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/event_share/event_share_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/participation/participation_bloc.dart';
+import 'package:client_events/src/features/event_page/presentation/blocs/received_invitation/received_invitation_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/helpers/event_page_links.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_action_bar.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_author_actions_bar.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_chat_entry.dart';
+import 'package:client_events/src/features/event_page/presentation/widgets/event_invitation_notice.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_invite_button.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_page_members.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_page_menu.dart';
@@ -54,6 +56,10 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
       ),
       BlocProvider(
         create: (context) => context.di<EventShareBloc>(param1: eventId),
+      ),
+      BlocProvider(
+        create: (context) =>
+            context.di<ReceivedInvitationBloc>(param1: eventId),
       ),
     ],
     child: this,
@@ -120,6 +126,7 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
           return Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              EventInvitationNotice(event: event),
               EventChatEntry(event: event),
               if (EventAuthorActionsBar.isShownFor(event)) ...[
                 MediaQuery.removePadding(
@@ -131,6 +138,9 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
                   event: event,
                   onEdit: () => unawaited(_edit(context)),
                   onCancel: () => unawaited(_cancel(context)),
+                  onParticipants: () => unawaited(
+                    context.router.push(EventOrganizerRoute(eventId: eventId)),
+                  ),
                   onDuplicate: _opener(
                     context,
                     DuplicateEventRouteContract(eventId),

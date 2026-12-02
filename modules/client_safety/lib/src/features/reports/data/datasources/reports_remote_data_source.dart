@@ -9,6 +9,16 @@ import 'package:injectable/injectable.dart';
 abstract interface class ReportsRemoteDataSource {
   Future<ReportCategoryPageResponse> categories(ReportTargetType type);
 
+  Future<ReportCaseResponse> getCase(String caseId);
+
+  Future<ReportDecisionResponse> getDecision(String decisionId);
+
+  /// Answers 201 (a new appeal) through [ApiClient].
+  Future<ReportCaseCreatedResponse> createAppeal({
+    required ReportAppealCreateRequest body,
+    required String idempotencyKey,
+  });
+
   Future<ReportCaseCreatedResponse> create({
     required ReportCreateRequest body,
     required String idempotencyKey,
@@ -23,6 +33,7 @@ class ReportsRemoteDataSourceImpl implements ReportsRemoteDataSource {
   );
 
   static const reportsPath = '/v1/reports';
+  static const appealsPath = '/v1/appeals';
 
   /// The list holds every category of a target (R1-R17).
   static const pageSize = 100;
@@ -37,6 +48,29 @@ class ReportsRemoteDataSourceImpl implements ReportsRemoteDataSource {
         pageNumber: 1,
         limit: pageSize,
       );
+
+  @override
+  Future<ReportCaseResponse> getCase(String caseId) =>
+      _api.reports.reportsGetCase(caseId: caseId);
+
+  @override
+  Future<ReportDecisionResponse> getDecision(String decisionId) =>
+      _api.reports.reportsGetDecision(moderationActionId: decisionId);
+
+  @override
+  Future<ReportCaseCreatedResponse> createAppeal({
+    required ReportAppealCreateRequest body,
+    required String idempotencyKey,
+  }) async {
+    final response = await _apiClient.post<Map<String, dynamic>>(
+      appealsPath,
+      data: body.toJson(),
+      options: ApiOptions(headers: {'Idempotency-Key': idempotencyKey}),
+    );
+    return ReportCaseCreatedResponse.fromJson(
+      response.data ?? (throw const FormatException('Missing appeal response')),
+    );
+  }
 
   @override
   Future<ReportCaseCreatedResponse> create({

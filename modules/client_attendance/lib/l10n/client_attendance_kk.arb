@@ -25,8 +25,6 @@
   "scannerAlreadyDescription": "Қатысуыңыз бұрын жазылған. Қайта ештеңе қосылмады.",
   "scannerQueuedTitle": "Желі пайда болғанда жіберіледі",
   "scannerQueuedDescription": "Белгі телефонда сақталды және код жарамды кезде байланыс пайда болысымен жіберіледі.",
-  "scannerNotParticipantTitle": "Сіз қатысушы емессіз",
-  "scannerNotParticipantDescription": "Алдымен кездесуге жазылыңыз, содан кейін кодты сканерлеңіз.",
   "scannerOtherEventTitle": "Бұл код басқа кездесуге тиесілі",
   "scannerOtherEventDescription": "Өзіңіз келген кездесу бетін ашып, оның кодын сканерлеңіз.",
   "scannerNotYetValidTitle": "Код әлі жарамды емес",
@@ -49,5 +47,11 @@
   "scannerBack": "Артқа",
   "scannerPermissionTitle": "Камераға рұқсат өшірулі",
   "scannerPermissionDescription": "Кодты сканерлеу үшін телефон баптауларында камераға рұқсат беріңіз. Немесе автордан сізді белгілеуін сұраңыз.",
-  "scannerOpenSettings": "Баптауларды ашу"
+  "scannerOpenSettings": "Баптауларды ашу",
+  "scannerJoinOfferTitle": "Сіз әлі қатысушы емессіз",
+  "scannerJoinOfferDescription": "Кездесуге жазылып, қатысуыңызды бір әрекетпен белгілеңіз.",
+  "scannerJoinAndCheckIn": "Жазылу және белгілену",
+  "scannerCancel": "Бас тарту",
+  "scannerJoinedTitle": "Сіз жазылып, белгілендіңіз",
+  "scannerJoinedDescription": "Енді сіз кездесу қатысушысысыз, қатысуыңыз жазылды."
 }

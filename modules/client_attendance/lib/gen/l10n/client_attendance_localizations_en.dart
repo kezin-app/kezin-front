@@ -108,13 +108,6 @@ class ClientAttendanceLocalizationsEn extends ClientAttendanceLocalizations {
       'The scan is saved on this phone and will be sent when the connection is back, while the code is still valid.';
 
   @override
-  String get scannerNotParticipantTitle => 'You are not a participant';
-
-  @override
-  String get scannerNotParticipantDescription =>
-      'Join the event first, then scan the code.';
-
-  @override
   String get scannerOtherEventTitle => 'This code belongs to another event';
 
   @override
@@ -192,4 +185,24 @@ class ClientAttendanceLocalizationsEn extends ClientAttendanceLocalizations {
 
   @override
   String get scannerOpenSettings => 'Open settings';
+
+  @override
+  String get scannerJoinOfferTitle => 'You are not a participant yet';
+
+  @override
+  String get scannerJoinOfferDescription =>
+      'Join this event and mark your attendance in one step.';
+
+  @override
+  String get scannerJoinAndCheckIn => 'Join and check in';
+
+  @override
+  String get scannerCancel => 'Cancel';
+
+  @override
+  String get scannerJoinedTitle => 'You joined and are marked as present';
+
+  @override
+  String get scannerJoinedDescription =>
+      'You are a participant now and your attendance is recorded.';
 }

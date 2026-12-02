@@ -60,10 +60,10 @@ class ScannerResult extends StatelessWidget {
         l10n.scannerQueuedTitle,
         l10n.scannerQueuedDescription,
       ),
-      ScanOutcome.joinAvailable => (
-        KezinAnswerPageStatus.empty,
-        l10n.scannerNotParticipantTitle,
-        l10n.scannerNotParticipantDescription,
+      ScanOutcome.joinedAndCheckedIn => (
+        KezinAnswerPageStatus.success,
+        l10n.scannerJoinedTitle,
+        l10n.scannerJoinedDescription,
       ),
       _ => (
         KezinAnswerPageStatus.success,

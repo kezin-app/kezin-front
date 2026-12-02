@@ -170,4 +170,128 @@ class ClientSafetyLocalizationsEn extends ClientSafetyLocalizations {
   String guestComplaintSentBody(String email) {
     return 'The reply with the case number will come to $email.';
   }
+
+  @override
+  String get safetyLoadingTitle => 'Loading';
+
+  @override
+  String get safetyErrorTitle => 'This did not load';
+
+  @override
+  String get caseTitle => 'Your report';
+
+  @override
+  String caseNumber(String number) {
+    return 'Case $number';
+  }
+
+  @override
+  String caseDeadline(String date) {
+    return 'Reply by $date';
+  }
+
+  @override
+  String get caseTimeline => 'Progress';
+
+  @override
+  String get caseReply => 'Reply';
+
+  @override
+  String get caseAppeal => 'Appeal';
+
+  @override
+  String get caseStatusReceived => 'Received';
+
+  @override
+  String get caseStatusInReview => 'In review';
+
+  @override
+  String get caseStatusAnswered => 'Answered';
+
+  @override
+  String get caseStatusAppealed => 'Appealed';
+
+  @override
+  String get caseStatusClosed => 'Closed';
+
+  @override
+  String get caseStatusOther => 'Updated';
+
+  @override
+  String get caseOutcomeActionTaken => 'Action taken';
+
+  @override
+  String get caseOutcomeNoViolation => 'No violation found';
+
+  @override
+  String get appealOutcomeUpheld => 'Appeal upheld';
+
+  @override
+  String get appealOutcomeRejected => 'Appeal rejected';
+
+  @override
+  String get appealOutcomeResolved => 'Appeal resolved';
+
+  @override
+  String get decisionTitle => 'Decision about you';
+
+  @override
+  String get decisionRule => 'Rule';
+
+  @override
+  String get decisionFacts => 'What it relies on';
+
+  @override
+  String decisionDecidedOn(String date) {
+    return 'Decided on $date';
+  }
+
+  @override
+  String decisionEndsOn(String date) {
+    return 'Lasts until $date';
+  }
+
+  @override
+  String decisionAppealUntil(String date) {
+    return 'You can appeal until $date.';
+  }
+
+  @override
+  String get appealTitle => 'Appeal';
+
+  @override
+  String get appealIntro =>
+      'A person will review this decision again. You may add context.';
+
+  @override
+  String get appealTextLabel => 'Context (optional)';
+
+  @override
+  String get appealTextHelper =>
+      'If you add text, write 20 to 1000 characters.';
+
+  @override
+  String get appealSubmit => 'Send appeal';
+
+  @override
+  String get appealSentTitle => 'Appeal sent';
+
+  @override
+  String get appealSentBody =>
+      'A person will review it and you will see the outcome with reasons in My requests.';
+
+  @override
+  String get appealErrorWindowClosed => 'The time to appeal has passed.';
+
+  @override
+  String get appealErrorAlreadyFiled => 'You already appealed this.';
+
+  @override
+  String get appealErrorNotAllowed => 'This cannot be appealed.';
+
+  @override
+  String get appealErrorOffline => 'No connection. The appeal was not sent.';
+
+  @override
+  String get caseOpenReply => 'Open reply';
 }

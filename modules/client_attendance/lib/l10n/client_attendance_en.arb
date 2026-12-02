@@ -57,8 +57,6 @@
   "scannerAlreadyDescription": "Your attendance is already recorded. Nothing was added twice.",
   "scannerQueuedTitle": "Will be sent when online",
   "scannerQueuedDescription": "The scan is saved on this phone and will be sent when the connection is back, while the code is still valid.",
-  "scannerNotParticipantTitle": "You are not a participant",
-  "scannerNotParticipantDescription": "Join the event first, then scan the code.",
   "scannerOtherEventTitle": "This code belongs to another event",
   "scannerOtherEventDescription": "Open the page of the event you came to and scan its code.",
   "scannerNotYetValidTitle": "The code is not active yet",
@@ -81,5 +79,11 @@
   "scannerBack": "Back",
   "scannerPermissionTitle": "Camera access is off",
   "scannerPermissionDescription": "Allow the camera in the phone settings to scan the code. Or ask the Organizer to mark you present.",
-  "scannerOpenSettings": "Open settings"
+  "scannerOpenSettings": "Open settings",
+  "scannerJoinOfferTitle": "You are not a participant yet",
+  "scannerJoinOfferDescription": "Join this event and mark your attendance in one step.",
+  "scannerJoinAndCheckIn": "Join and check in",
+  "scannerCancel": "Cancel",
+  "scannerJoinedTitle": "You joined and are marked as present",
+  "scannerJoinedDescription": "You are a participant now and your attendance is recorded."
 }

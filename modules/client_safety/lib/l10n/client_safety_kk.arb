@@ -83,5 +83,77 @@
   "guestComplaintSubmit": "Өтінішті жіберу",
   "guestComplaintOffline": "Байланыс жоқ. Өтініш жіберілмеді. Желі пайда болғанда қайта көріңіз.",
   "guestComplaintSentTitle": "Өтініш тіркелді",
-  "guestComplaintSentBody": "Өтініш нөмірі бар жауап {email} мекенжайына келеді."
+  "guestComplaintSentBody": "Өтініш нөмірі бар жауап {email} мекенжайына келеді.",
+  "safetyLoadingTitle": "Жүктелуде",
+  "safetyErrorTitle": "Жүктеу мүмкін болмады",
+  "caseTitle": "Сіздің шағымыңыз",
+  "caseNumber": "Өтініш {number}",
+  "@caseNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "caseDeadline": "Жауап {date} дейін",
+  "@caseDeadline": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "caseTimeline": "Қарау барысы",
+  "caseReply": "Жауап",
+  "caseAppeal": "Шағымдану",
+  "caseStatusReceived": "Қабылданды",
+  "caseStatusInReview": "Қаралуда",
+  "caseStatusAnswered": "Жауап берілді",
+  "caseStatusAppealed": "Апелляция берілді",
+  "caseStatusClosed": "Жабылды",
+  "caseStatusOther": "Жаңартылды",
+  "caseOutcomeActionTaken": "Шара қабылданды",
+  "caseOutcomeNoViolation": "Бұзушылық табылмады",
+  "appealOutcomeUpheld": "Апелляция қанағаттандырылды",
+  "appealOutcomeRejected": "Апелляция қабылданбады",
+  "appealOutcomeResolved": "Апелляция қаралды",
+  "decisionTitle": "Сіз туралы шешім",
+  "decisionRule": "Ереже",
+  "decisionFacts": "Неге сүйенеді",
+  "decisionDecidedOn": "Шешім {date} қабылданды",
+  "@decisionDecidedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "decisionEndsOn": "{date} дейін қолданылады",
+  "@decisionEndsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "decisionAppealUntil": "{date} дейін апелляция беруге болады.",
+  "@decisionAppealUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "appealTitle": "Апелляция",
+  "appealIntro": "Шешімді адам қайта қарайды. Түсініктеме қосуға болады.",
+  "appealTextLabel": "Түсініктеме (міндетті емес)",
+  "appealTextHelper": "Мәтін қоссаңыз, 20-дан 1000 таңбаға дейін жазыңыз.",
+  "appealSubmit": "Апелляцияны жіберу",
+  "appealSentTitle": "Апелляция жіберілді",
+  "appealSentBody": "Оны адам қарайды, нәтижені себептерімен «Менің өтініштерімнен» көресіз.",
+  "appealErrorWindowClosed": "Апелляция беру мерзімі өтті.",
+  "appealErrorAlreadyFiled": "Сіз бұған апелляция бердіңіз.",
+  "appealErrorNotAllowed": "Бұған апелляция беруге болмайды.",
+  "appealErrorOffline": "Байланыс жоқ. Апелляция жіберілмеді.",
+  "caseOpenReply": "Жауапты ашу"
 }

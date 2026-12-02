@@ -107,13 +107,6 @@ class ClientAttendanceLocalizationsKk extends ClientAttendanceLocalizations {
       'Белгі телефонда сақталды және код жарамды кезде байланыс пайда болысымен жіберіледі.';
 
   @override
-  String get scannerNotParticipantTitle => 'Сіз қатысушы емессіз';
-
-  @override
-  String get scannerNotParticipantDescription =>
-      'Алдымен кездесуге жазылыңыз, содан кейін кодты сканерлеңіз.';
-
-  @override
   String get scannerOtherEventTitle => 'Бұл код басқа кездесуге тиесілі';
 
   @override
@@ -191,4 +184,24 @@ class ClientAttendanceLocalizationsKk extends ClientAttendanceLocalizations {
 
   @override
   String get scannerOpenSettings => 'Баптауларды ашу';
+
+  @override
+  String get scannerJoinOfferTitle => 'Сіз әлі қатысушы емессіз';
+
+  @override
+  String get scannerJoinOfferDescription =>
+      'Кездесуге жазылып, қатысуыңызды бір әрекетпен белгілеңіз.';
+
+  @override
+  String get scannerJoinAndCheckIn => 'Жазылу және белгілену';
+
+  @override
+  String get scannerCancel => 'Бас тарту';
+
+  @override
+  String get scannerJoinedTitle => 'Сіз жазылып, белгілендіңіз';
+
+  @override
+  String get scannerJoinedDescription =>
+      'Енді сіз кездесу қатысушысысыз, қатысуыңыз жазылды.';
 }

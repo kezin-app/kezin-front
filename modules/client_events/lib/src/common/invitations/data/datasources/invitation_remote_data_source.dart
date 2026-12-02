@@ -36,6 +36,15 @@ abstract interface class InvitationRemoteDataSource {
   );
 
   Future<InvitationQuotaResponse> getQuota();
+
+  Future<InvitationReceivedPageResponse> listReceived(String eventId);
+
+  Future<void> declineInvitation(String invitationId);
+
+  Future<ReportCaseCreatedResponse> reportInvitationSpam(
+    String invitationId, {
+    required String idempotencyKey,
+  });
 }
 
 @Singleton(as: InvitationRemoteDataSource)
@@ -117,4 +126,24 @@ class InvitationRemoteDataSourceImpl implements InvitationRemoteDataSource {
   @override
   Future<InvitationQuotaResponse> getQuota() =>
       _api.invitations.invitationsGetQuota();
+
+  @override
+  Future<InvitationReceivedPageResponse> listReceived(String eventId) =>
+      _api.invitations.invitationsListReceived(eventId: eventId, limit: 5);
+
+  @override
+  Future<void> declineInvitation(String invitationId) async {
+    await _api.invitations.invitationsDeclineInvitation(
+      invitationId: invitationId,
+    );
+  }
+
+  @override
+  Future<ReportCaseCreatedResponse> reportInvitationSpam(
+    String invitationId, {
+    required String idempotencyKey,
+  }) => _api.reports.reportsCreateInvitationSpamReport(
+    idempotencyKey: idempotencyKey,
+    body: ReportInvitationSpamRequest(invitationId: invitationId),
+  );
 }

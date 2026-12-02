@@ -1,6 +1,9 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:client_safety/src/common/config/constants/client_safety_navigation_paths.dart';
+import 'package:client_safety/src/features/reports/presentation/screens/appeal_form_screen.dart';
 import 'package:client_safety/src/features/reports/presentation/screens/guest_complaint_screen.dart';
+import 'package:client_safety/src/features/reports/presentation/screens/moderation_decision_screen.dart';
+import 'package:client_safety/src/features/reports/presentation/screens/report_case_screen.dart';
 import 'package:client_safety/src/features/reports/presentation/screens/report_form_screen.dart';
 import 'package:flutter/widgets.dart';
 import 'package:shared/shared.dart';
@@ -19,6 +22,18 @@ final List<AutoRoute> clientSafetyRoutes = [
   AutoRoute(
     page: GuestComplaintRoute.page,
     path: ClientSafetyNavigationPaths.guestComplaint,
+  ),
+  AutoRoute(
+    page: ReportCaseRoute.page,
+    path: ClientSafetyNavigationPaths.reportCase,
+  ),
+  AutoRoute(
+    page: ModerationDecisionRoute.page,
+    path: ClientSafetyNavigationPaths.decision,
+  ),
+  AutoRoute(
+    page: AppealFormRoute.page,
+    path: ClientSafetyNavigationPaths.appeal,
   ),
   AutoRoute(
     page: ReportFormRoute.page,

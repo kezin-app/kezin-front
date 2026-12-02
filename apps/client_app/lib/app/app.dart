@@ -68,9 +68,13 @@ class _AppState extends State<App> {
   /// (Story 102.10).
   late final RequestActionRegistry _requestActions = buildRequestActionRegistry(
     downloadExport: sl<OpenDataExportUseCase>().call,
-    cancelJoinRequest: (eventId) async =>
-        (await sl<CancelJoinRequestUseCase>()(EventIdParams(eventId)))
-            .map((_) => unit),
+    cancelJoinRequest: (eventId) async => (await sl<CancelJoinRequestUseCase>()(
+      EventIdParams(eventId),
+    )).map((_) => unit),
+    openCase: (caseId) => _openReportCase(caseId),
+    openAppeal: (contract) async =>
+        (await _appRouter.push<bool>(AppealFormRoute(contract: contract))) ??
+        false,
   );
 
   late final ClientRouteRegistry _routeRegistry = buildClientRouteRegistry(
@@ -79,7 +83,9 @@ class _AppState extends State<App> {
     openPhoneVerification: _openPhoneVerification,
     openRiskAcknowledgment: _openRiskAcknowledgment,
     accountDeletionRequest: _accountDeletionRequest,
-    openAppeal: _showAppealSoon,
+    openAppeal: _openAppeal,
+    openReportCase: _openReportCase,
+    openModerationDecision: _openModerationDecision,
     isSignedIn: () => _userBloc.state.user != null,
     openPublicProfile: _openPublicProfile,
     openProfileWall: _openProfileWall,
@@ -141,7 +147,9 @@ class _AppState extends State<App> {
   late final ReportOutbox _reportOutbox = ReportOutbox(
     isSignedIn: () => _userBloc.state.user != null,
     flush: () async =>
-        (await sl<FlushPendingReportsUseCase>()(const NoParams())).fold(
+        (await sl<FlushPendingReportsUseCase>()(
+          const NoParams(),
+        )).fold(
           (_) => const [],
           (receipts) => [for (final r in receipts) r.caseNumber],
         ),
@@ -151,8 +159,9 @@ class _AppState extends State<App> {
       for (final number in numbers) {
         KezinSnackbar.show(
           context,
-          message: ClientSafetyLocalizations.of(context)
-              .reportQueuedSentSnackbar(number),
+          message: ClientSafetyLocalizations.of(
+            context,
+          ).reportQueuedSentSnackbar(number),
         );
       }
     },
@@ -249,7 +258,9 @@ class _AppState extends State<App> {
   void _openEventScanner(String eventId) {
     final user = _userBloc.state.user;
     if (user == null) return;
-    unawaited(_appRouter.push(ScannerRoute(eventId: eventId, userId: user.id)));
+    unawaited(
+      _appRouter.push(ScannerRoute(eventId: eventId, userId: user.id)),
+    );
   }
 
   /// The event form of the signed-in user (Story 105.1, D2); the Draft on
@@ -276,7 +287,10 @@ class _AppState extends State<App> {
   /// A private link (Story 106.3); a guest joins through sign-in.
   void _openPrivateInvite(String token) => unawaited(
     _appRouter.push(
-      PrivateInviteRoute(token: token, isGuest: _userBloc.state.user == null),
+      PrivateInviteRoute(
+        token: token,
+        isGuest: _userBloc.state.user == null,
+      ),
     ),
   );
 
@@ -331,13 +345,16 @@ class _AppState extends State<App> {
   void _openProfileWall(String userId) =>
       unawaited(_appRouter.push(ProfileWallRoute(userId: userId)));
 
-  /// The appeal flow arrives with Epic 111 (Story 111.6, D5): until then
-  /// the Appeal button says so.
-  void _showAppealSoon(AppealRouteContract contract) {
-    final context = _appRouter.navigatorKey.currentContext;
-    if (context == null || !context.mounted) return;
-    KezinSnackbar.show(context, message: context.l10n.appealComingSoon);
-  }
+  /// The appeal form of a decision (Story 111.3).
+  void _openAppeal(AppealRouteContract contract) =>
+      unawaited(_appRouter.push(AppealFormRoute(contract: contract)));
+
+  void _openReportCase(String caseId) =>
+      unawaited(_appRouter.push(ReportCaseRoute(caseId: caseId)));
+
+  void _openModerationDecision(String decisionId) => unawaited(
+    _appRouter.push(ModerationDecisionRoute(decisionId: decisionId)),
+  );
 
   @override
   void initState() {
@@ -359,9 +376,9 @@ class _AppState extends State<App> {
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => unawaited(
         OnboardingLauncher(
-          isDue: () async =>
-              (await sl<ShouldShowOnboardingUseCase>()(const NoParams()))
-                  .getOrElse(() => false),
+          isDue: () async => (await sl<ShouldShowOnboardingUseCase>()(
+            const NoParams(),
+          )).getOrElse(() => false),
           isGuest: () async => await settledUser(_userBloc) == null,
           open: () => unawaited(_appRouter.push(const OnboardingRoute())),
         ).run(),
