@@ -7,6 +7,7 @@ import 'package:client_events/src/features/event_page/domain/entities/participat
 import 'package:client_events/src/features/event_page/domain/entities/reliability_restriction_notice.dart';
 import 'package:client_events/src/features/event_page/domain/entities/user_gender.dart';
 import 'package:client_events/src/features/event_page/domain/failures/participation_failure.dart';
+import 'package:client_events/src/features/event_page/domain/usecases/get_my_participation_use_case.dart';
 import 'package:client_events/src/features/event_page/domain/usecases/join_event_use_case.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/participation/participation_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_action_bar.dart';
@@ -168,6 +169,63 @@ void main() {
       );
 
       expect(find.text('Request sent'), findsOne);
+    });
+
+    testWidgets('a pending request can be cancelled (BRQ-05 S2, AC15)', (
+      tester,
+    ) async {
+      when(() => harness.cancelRequest(any())).thenAnswer(
+        (_) async => Right(myParticipation()),
+      );
+      await pumpBar(
+        tester,
+        eventDetail(
+          viewer: viewerState(
+            joinAvailability: JoinAvailability.member,
+            participationStatus: 'pending',
+          ),
+        ),
+      );
+
+      await tester.tap(find.widgetWithText(KezinButton, 'Cancel request'));
+      await tester.pump();
+      await tester.pump();
+
+      verify(() => harness.cancelRequest(const EventIdParams('e-1'))).called(1);
+      verify(() => harness.getEventPage(any())).called(1);
+    });
+
+    testWidgets('a restricted viewer\'s pending request shows the appeal', (
+      tester,
+    ) async {
+      when(() => harness.getMine(any())).thenAnswer(
+        (_) async => Right(
+          myParticipation(
+            relation: ParticipationRelation.pending,
+            joinMode: ParticipationJoinMode.request,
+            restriction: const ReliabilityRestrictionNotice(
+              decisionId: 'd-2',
+              reason: 'Late withdrawals',
+              appealable: true,
+            ),
+          ),
+        ),
+      );
+      harness.participation.add(const ParticipationEvent.loaded());
+      await pumpBar(
+        tester,
+        eventDetail(
+          viewer: viewerState(
+            joinAvailability: JoinAvailability.member,
+            participationStatus: 'pending',
+          ),
+        ),
+      );
+      await tester.pump();
+
+      expect(find.text('Request sent'), findsOne);
+      await tester.tap(find.widgetWithText(KezinButton, 'Appeal'));
+      expect(appeals, ['d-2']);
     });
 
     testWidgets('a waitlisted viewer sees the position', (tester) async {

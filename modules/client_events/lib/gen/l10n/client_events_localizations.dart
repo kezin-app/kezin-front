@@ -1357,6 +1357,12 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'Not now'**
   String get pendingJoinFullCancel;
+
+  /// Cancels the viewer's pending join request on the event page (BRQ-05 S2 step 3, AC15).
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel request'**
+  String get eventActionCancelRequest;
 }
 
 class _ClientEventsLocalizationsDelegate
