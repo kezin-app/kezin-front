@@ -822,4 +822,7 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get pendingJoinFullCancel => 'Қазір емес';
+
+  @override
+  String get eventActionCancelRequest => 'Сұранысты болдырмау';
 }

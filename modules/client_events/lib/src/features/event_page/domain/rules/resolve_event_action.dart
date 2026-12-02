@@ -46,7 +46,9 @@ EventAction resolveEventAction({
         canLeave: !started,
       );
     case ParticipationRelation.pending:
-      return started ? const EventActionNone() : const EventActionRequested();
+      return started
+          ? const EventActionNone()
+          : EventActionRequested(restriction: mine?.restriction);
     case ParticipationRelation.waitlisted:
       return started
           ? const EventActionNone()

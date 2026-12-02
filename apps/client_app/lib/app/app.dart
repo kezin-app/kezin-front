@@ -30,6 +30,7 @@ import 'package:client_feed/client_feed.dart';
 import 'package:client_preferences/client_preferences.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart';
+import 'package:dartz/dartz.dart' show unit;
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -63,6 +64,9 @@ class _AppState extends State<App> {
   /// (Story 102.10).
   late final RequestActionRegistry _requestActions = buildRequestActionRegistry(
     downloadExport: sl<OpenDataExportUseCase>().call,
+    cancelJoinRequest: (eventId) async => (await sl<CancelJoinRequestUseCase>()(
+      EventIdParams(eventId),
+    )).map((_) => unit),
   );
 
   late final ClientRouteRegistry _routeRegistry = buildClientRouteRegistry(

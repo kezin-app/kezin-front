@@ -1087,5 +1087,9 @@
   "pendingJoinFullCancel": "Not now",
   "@pendingJoinFullCancel": {
     "description": "Declines the waitlist join of the resume prompt."
+  },
+  "eventActionCancelRequest": "Cancel request",
+  "@eventActionCancelRequest": {
+    "description": "Cancels the viewer's pending join request on the event page (BRQ-05 S2 step 3, AC15)."
   }
 }

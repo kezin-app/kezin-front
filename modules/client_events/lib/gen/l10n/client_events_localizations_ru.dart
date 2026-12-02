@@ -827,4 +827,7 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
 
   @override
   String get pendingJoinFullCancel => 'Не сейчас';
+
+  @override
+  String get eventActionCancelRequest => 'Отменить запрос';
 }

@@ -47,9 +47,15 @@ final class EventActionRestricted extends EventAction {
   const EventActionRestricted();
 }
 
-/// A pending join request: "Request sent" with "Cancel request" (S2).
+/// A pending join request: "Request sent" with "Cancel request" (S2). Under
+/// the reliability restriction the reason is shown with "Appeal" (A3, R10).
 final class EventActionRequested extends EventAction {
-  const EventActionRequested();
+  const EventActionRequested({this.restriction});
+
+  final ReliabilityRestrictionNotice? restriction;
+
+  @override
+  List<Object?> get props => [restriction];
 }
 
 /// On the waitlist: the position and "Leave waitlist" (S3).
