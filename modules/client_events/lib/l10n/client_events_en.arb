@@ -1092,6 +1092,74 @@
   "@eventActionCancelRequest": {
     "description": "Cancels the viewer's pending join request on the event page (BRQ-05 S2 step 3, AC15)."
   },
+  "eventEditTitle": "Edit event",
+  "@eventEditTitle": {
+    "description": "Title of the form when an own event is edited (BRQ-04 S2)."
+  },
+  "eventEditorSave": "Save",
+  "@eventEditorSave": {
+    "description": "Save button when an own event is edited."
+  },
+  "eventEditorSaved": "Saved",
+  "@eventEditorSaved": {
+    "description": "Snackbar after an edit was saved."
+  },
+  "eventEditorSavedHidden": "Saved. The event is hidden until a moderator reviews the new text.",
+  "@eventEditorSavedHidden": {
+    "description": "Snackbar when the edited text matched a stop word (BRQ-04 A16)."
+  },
+  "eventEditNoticeTitle": "Participants will be told",
+  "@eventEditNoticeTitle": {
+    "description": "Title of the notice before a schedule or place change (BRQ-04 S2.2, AC5)."
+  },
+  "eventEditNoticeDescription": "You changed the date, time or place. People who joined or wait are notified, their confirmations reset, and they can leave without a penalty for 24 hours.",
+  "@eventEditNoticeDescription": {
+    "description": "Description of the notice before a schedule or place change."
+  },
+  "eventEditNoticeConfirm": "Save changes",
+  "@eventEditNoticeConfirm": {
+    "description": "Confirms the edit after the notice."
+  },
+  "eventEditNoticeKeep": "Keep editing",
+  "@eventEditNoticeKeep": {
+    "description": "Closes the notice without saving."
+  },
+  "eventEditErrorCapacity": "The number of people cannot be below the number who joined.",
+  "@eventEditErrorCapacity": {
+    "description": "Refusal of BRQ-04 A9, AC6."
+  },
+  "eventEditErrorRestriction": "A restriction cannot be added after people joined. Cancel the event and create it again.",
+  "@eventEditErrorRestriction": {
+    "description": "Refusal of BRQ-04 A9."
+  },
+  "eventEditErrorNotEditable": "This event can no longer be edited.",
+  "@eventEditErrorNotEditable": {
+    "description": "Refusal when the event started or is not editable."
+  },
+  "eventEditLoadErrorTitle": "The event did not load",
+  "@eventEditLoadErrorTitle": {
+    "description": "Title when the event to edit could not be read."
+  },
+  "eventEditLoadRetry": "Try again",
+  "@eventEditLoadRetry": {
+    "description": "Retry of the failed load."
+  },
+  "eventActionsButton": "Actions",
+  "@eventActionsButton": {
+    "description": "Button of the author's menu on the event page (BRQ-04 S8)."
+  },
+  "eventActionsTitle": "Actions",
+  "@eventActionsTitle": {
+    "description": "Title of the author's menu sheet."
+  },
+  "eventActionEdit": "Edit",
+  "@eventActionEdit": {
+    "description": "Row of the author's menu: edit the event."
+  },
+  "eventPageHidden": "Hidden until reviewed",
+  "@eventPageHidden": {
+    "description": "Label of a hidden event the author sees (BRQ-04 A16)."
+  },
   "eventActionLeaveWaitlist": "Leave waitlist",
   "@eventActionLeaveWaitlist": {
     "description": "Leaves the waitlist of the event (BRQ-05 S3, 4.6)."

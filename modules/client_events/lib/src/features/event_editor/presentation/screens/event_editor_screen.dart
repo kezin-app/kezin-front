@@ -4,11 +4,15 @@ import 'package:auto_route/auto_route.dart';
 import 'package:client_events/src/common/config/router/client_events_router.dart';
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
+import 'package:client_events/src/features/event_editor/domain/failures/event_capacity_below_participants_failure.dart';
 import 'package:client_events/src/features/event_editor/domain/failures/event_content_prohibited_failure.dart';
 import 'package:client_events/src/features/event_editor/domain/failures/event_draft_invalid_failure.dart';
+import 'package:client_events/src/features/event_editor/domain/failures/event_not_editable_failure.dart';
 import 'package:client_events/src/features/event_editor/domain/failures/event_photo_invalid_failure.dart';
+import 'package:client_events/src/features/event_editor/domain/failures/event_restriction_after_join_failure.dart';
 import 'package:client_events/src/features/event_editor/domain/failures/organizing_restricted_failure.dart';
 import 'package:client_events/src/features/event_editor/domain/failures/publish_declined_failure.dart';
+import 'package:client_events/src/features/event_editor/domain/rules/event_draft_rules.dart';
 import 'package:client_events/src/features/event_editor/presentation/blocs/event_editor/event_editor_bloc.dart';
 import 'package:client_events/src/features/event_editor/presentation/blocs/place_hours/place_hours_bloc.dart';
 import 'package:client_events/src/features/event_editor/presentation/extensions/event_editor_issue_texts.dart';
@@ -26,24 +30,32 @@ import 'package:shared/shared.dart';
 /// on the device. Closing returns to where ⊕ was tapped and keeps the Draft.
 @RoutePage()
 class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
-  const EventEditorScreen({required this.ownerId, this.placeId, super.key});
+  const EventEditorScreen({
+    required this.ownerId,
+    this.placeId,
+    this.eventId,
+    super.key,
+  });
 
   final String ownerId;
 
   /// The catalog place of "Create an event here" (Story 105.2).
   final String? placeId;
 
+  /// The published event to edit (BRQ-04 S2); null creates a new one.
+  final String? eventId;
+
   @override
   Widget wrappedRoute(BuildContext context) => MultiBlocProvider(
     providers: [
       BlocProvider(
-        create: (context) => context.di<EventEditorBloc>(param1: ownerId)
-          ..add(
-            EventEditorEvent.started(
-              languageCode: Localizations.localeOf(context).languageCode,
-              placeId: placeId,
+        create: (context) =>
+            context.di<EventEditorBloc>(param1: ownerId, param2: eventId)..add(
+              EventEditorEvent.started(
+                languageCode: Localizations.localeOf(context).languageCode,
+                placeId: placeId,
+              ),
             ),
-          ),
       ),
       BlocProvider(create: (context) => context.di<PlaceHoursBloc>()),
     ],
@@ -142,6 +154,80 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
     }
   }
 
+  /// What an edit ended with (BRQ-04 S2, A9, A16): the page reloads after a
+  /// save; a refusal keeps the form and says why.
+  void _onSaveChanged(BuildContext context, EventEditorState state) {
+    final l10n = context.l10n;
+    switch (state.saveStatus) {
+      case SuccessStateStatus():
+        KezinSnackbar.show(
+          context,
+          message: (state.saved?.hiddenPendingReview ?? false)
+              ? l10n.eventEditorSavedHidden
+              : l10n.eventEditorSaved,
+          tone: KezinSnackbarTone.success,
+        );
+        unawaited(context.router.maybePop(true));
+      case ErrorStateStatus(:final failure):
+        final message = switch (failure) {
+          EventDraftInvalidFailure() => l10n.eventEditorPublishFixFields,
+          EventCapacityBelowParticipantsFailure() =>
+            l10n.eventEditErrorCapacity,
+          EventRestrictionAfterJoinFailure() => l10n.eventEditErrorRestriction,
+          EventNotEditableFailure() => l10n.eventEditErrorNotEditable,
+          EventPhotoInvalidFailure() => l10n.eventEditorPhotoInvalid,
+          _ => null,
+        };
+        if (failure is EventContentProhibitedFailure) {
+          unawaited(
+            KezinAlert.show<void>(
+              context,
+              title: l10n.eventEditorProhibitedTitle,
+              description: l10n.eventEditorProhibitedDescription,
+              tone: KezinOverlayTone.error,
+              primaryAction: KezinOverlayAction(
+                label: l10n.eventEditorProhibitedEdit,
+              ),
+            ),
+          );
+          return;
+        }
+        KezinSnackbar.show(
+          context,
+          message: message ?? failure.messageTextOrDefault(context),
+          tone: KezinSnackbarTone.error,
+        );
+      default:
+        break;
+    }
+  }
+
+  /// Save: a change of date, time or place is told to the Organizer first
+  /// (BRQ-04 S2.2, R8, AC5).
+  Future<void> _save(BuildContext context, EventEditorState state) async {
+    final bloc = context.read<EventEditorBloc>();
+    final original = state.original;
+    final l10n = context.l10n;
+    if (original != null &&
+        EventDraftRules.changesScheduleOrPlace(original, state.draft)) {
+      final confirmed = await KezinAlert.show<bool>(
+        context,
+        title: l10n.eventEditNoticeTitle,
+        description: l10n.eventEditNoticeDescription,
+        primaryAction: KezinOverlayAction(
+          label: l10n.eventEditNoticeConfirm,
+          value: true,
+        ),
+        secondaryAction: KezinOverlayAction(
+          label: l10n.eventEditNoticeKeep,
+          value: false,
+        ),
+      );
+      if (!(confirmed ?? false)) return;
+    }
+    bloc.add(const EventEditorEvent.saveRequested());
+  }
+
   Future<void> _showRestricted(
     BuildContext context,
     String? reason,
@@ -177,19 +263,35 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final editing = eventId != null;
     return BlocConsumer<EventEditorBloc, EventEditorState>(
       listenWhen: (previous, current) =>
-          previous.publishStatus != current.publishStatus,
-      listener: _onPublishChanged,
+          previous.publishStatus != current.publishStatus ||
+          previous.saveStatus != current.saveStatus,
+      listener: (context, state) {
+        if (editing) {
+          _onSaveChanged(context, state);
+        } else {
+          _onPublishChanged(context, state);
+        }
+      },
       builder: (context, state) {
         final bloc = context.read<EventEditorBloc>();
         return Scaffold(
           bottomNavigationBar: state.phase == EventEditorPhase.editing
               ? KezinBottomActionBar(
                   primary: KezinBottomAction(
-                    label: l10n.eventEditorPublish,
-                    loading: state.publishStatus.isLoading,
-                    onPressed: state.publishStatus.isLoading
+                    label: editing
+                        ? l10n.eventEditorSave
+                        : l10n.eventEditorPublish,
+                    loading: editing
+                        ? state.saveStatus.isLoading
+                        : state.publishStatus.isLoading,
+                    onPressed: editing
+                        ? (state.saveStatus.isLoading
+                              ? null
+                              : () => unawaited(_save(context, state)))
+                        : state.publishStatus.isLoading
                         ? null
                         : () => bloc.add(
                             EventEditorEvent.publishRequested(
@@ -202,7 +304,7 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
                 )
               : null,
           appBar: KezinAppBar(
-            title: l10n.eventEditorTitle,
+            title: editing ? l10n.eventEditTitle : l10n.eventEditorTitle,
             showBack: false,
             actions: [
               KezinIconButton(
@@ -218,6 +320,18 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
                 status: KezinAnswerPageStatus.loading,
                 title: l10n.eventEditorLoadingTitle,
                 description: '',
+              ),
+              EventEditorPhase.failed => KezinAnswerPage(
+                status: KezinAnswerPageStatus.error,
+                title: l10n.eventEditLoadErrorTitle,
+                description:
+                    state.loadFailure?.messageTextOrDefault(context) ?? '',
+                primaryActionLabel: l10n.eventEditLoadRetry,
+                onPrimaryAction: () => bloc.add(
+                  EventEditorEvent.started(
+                    languageCode: Localizations.localeOf(context).languageCode,
+                  ),
+                ),
               ),
               EventEditorPhase.choice => EventEditorChoiceView(
                 onContinue: () => bloc.add(const EventEditorEvent.continued()),
@@ -235,6 +349,7 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
                 onChanged: (draft) => bloc.add(EventEditorEvent.changed(draft)),
                 onPickLocation: () =>
                     unawaited(_pick(context, meetingPoint: false)),
+                visibilityLocked: editing,
                 uploads: state.uploads,
                 showAllIssues: state.showAllIssues,
                 onAddPhotos: () =>

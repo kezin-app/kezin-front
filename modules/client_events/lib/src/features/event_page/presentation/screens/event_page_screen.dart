@@ -1,11 +1,13 @@
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
+import 'package:client_events/src/common/config/router/client_events_router.dart';
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/event_page/event_page_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/participation/participation_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/helpers/event_page_links.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_action_bar.dart';
+import 'package:client_events/src/features/event_page/presentation/widgets/event_author_actions_bar.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_page_view.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/participation_effects.dart';
 import 'package:design_system/ui_mobile.dart';
@@ -52,14 +54,33 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
         onBack: () => unawaited(context.router.maybePop()),
         onRoute: (point) => unawaited(openRoute(point)),
         onAttributionTap: () => unawaited(openMapAttribution()),
-        actionBuilder: (context, event) => EventActionBar(
-          event: event,
-          onGuestAction: () => _signInFor(context),
-          onAppeal: (decisionId) => context.openClientRoute(
-            AppealRouteContract(appealCaseId: decisionId),
-          ),
-          onShowQr: _opener(context, EventQrRouteContract(eventId)),
-        ),
+        actionBuilder: (context, event) {
+          final bar = EventActionBar(
+            event: event,
+            onGuestAction: () => _signInFor(context),
+            onAppeal: (decisionId) => context.openClientRoute(
+              AppealRouteContract(appealCaseId: decisionId),
+            ),
+            onShowQr: _opener(context, EventQrRouteContract(eventId)),
+          );
+          if (!EventAuthorActionsBar.isShownFor(event)) return bar;
+          // The author's menu sits under the Organizer's attendance actions;
+          // only the lower bar keeps the bottom safe area.
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              MediaQuery.removePadding(
+                context: context,
+                removeBottom: true,
+                child: bar,
+              ),
+              EventAuthorActionsBar(
+                event: event,
+                onEdit: () => unawaited(_edit(context)),
+              ),
+            ],
+          );
+        },
       ),
     ),
   );
@@ -70,6 +91,16 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
       context.read<ClientRouteRegistry>().canOpen(contract)
       ? () => context.openClientRoute(contract)
       : null;
+
+  /// Opens the form with the event's values; a saved edit reloads the page
+  /// (BRQ-04 S2, A16).
+  Future<void> _edit(BuildContext context) async {
+    final bloc = context.read<EventPageBloc>();
+    final saved = await context.router.push<bool>(
+      EventEditorRoute(ownerId: '', eventId: eventId),
+    );
+    if (saved ?? false) bloc.add(const EventPageEvent.retried());
+  }
 
   /// A guest taps Join: the sign-in flow opens with the pending `join` action
   /// (BRQ-01 S2, AC4). The flow stacks under the pages above the shell, so
