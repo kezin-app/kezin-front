@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_action.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_page_detail.dart';
 import 'package:client_events/src/features/event_page/domain/entities/reliability_restriction_notice.dart';
 import 'package:client_events/src/features/event_page/domain/rules/resolve_event_action.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/participation/participation_bloc.dart';
+import 'package:client_events/src/features/event_page/presentation/widgets/confirm_leave.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -86,16 +89,39 @@ class EventActionBar extends StatelessWidget {
                     ),
                     onAppeal: onAppeal,
                   ),
-                  EventActionWaitlisted(:final position) => _StatusText(
-                    text: position == null
-                        ? context.l10n.eventActionWaitlisted
-                        : context.l10n.eventActionWaitlistedPosition(
-                            position,
-                          ),
+                  EventActionWaitlisted(:final position) => _WaitlistedArea(
+                    position: position,
+                    loading: state.running == ParticipationAction.leaveWaitlist,
+                    onLeave: () => context.read<ParticipationBloc>().add(
+                      const ParticipationEvent.waitlistLeft(),
+                    ),
                   ),
-                  EventActionGoing() => _StatusText(
-                    text: context.l10n.eventActionGoing,
-                  ),
+                  EventActionGoing(
+                    :final canConfirm,
+                    :final isConfirmed,
+                    :final needsReconfirm,
+                    :final canLeave,
+                  ) =>
+                    _GoingArea(
+                      canConfirm: canConfirm,
+                      isConfirmed: isConfirmed,
+                      needsReconfirm: needsReconfirm,
+                      canLeave: canLeave,
+                      loading: state.running == ParticipationAction.confirm,
+                      leaving: state.running == ParticipationAction.leave,
+                      onConfirm: () => context.read<ParticipationBloc>().add(
+                        const ParticipationEvent.confirmed(),
+                      ),
+                      onLeave: () => unawaited(
+                        confirmLeave(
+                          context,
+                          lateWithdrawal:
+                              state.mine?.leaveIsLateWithdrawal ?? false,
+                          eventMoved: needsReconfirm,
+                          isPrivate: event.eventType == 'private',
+                        ),
+                      ),
+                    ),
                   EventActionNone() => const SizedBox.shrink(),
                 },
               ],
@@ -225,6 +251,106 @@ class _JoinArea extends StatelessWidget {
           label: l10n.eventActionJoin,
           loading: loading,
           onPressed: onPressed,
+        ),
+      ],
+    );
+  }
+}
+
+/// The waitlist place with its position and "Leave waitlist" (BRQ-05 S3).
+/// "You are going" with "I'm coming" inside the 24 h window (BRQ-05 S4,
+/// R7), "Confirmed" once given, and a request to confirm again after the
+/// Organizer changed date, time or place (A8).
+class _GoingArea extends StatelessWidget {
+  const _GoingArea({
+    required this.canConfirm,
+    required this.isConfirmed,
+    required this.needsReconfirm,
+    required this.canLeave,
+    required this.loading,
+    required this.leaving,
+    required this.onConfirm,
+    required this.onLeave,
+  });
+
+  final bool canLeave;
+  final bool leaving;
+  final VoidCallback onLeave;
+  final bool canConfirm;
+  final bool isConfirmed;
+  final bool needsReconfirm;
+  final bool loading;
+  final VoidCallback onConfirm;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: KezinSpacing.spacing12,
+      children: [
+        _StatusText(
+          text: isConfirmed
+              ? l10n.eventActionGoingConfirmed
+              : l10n.eventActionGoing,
+        ),
+        if (needsReconfirm)
+          Text(
+            l10n.eventActionReconfirmHint,
+            textAlign: TextAlign.center,
+            style: context.kezinText.bodyMedium?.copyWith(
+              color: context.kezinColors.onSurfaceVariant,
+            ),
+          ),
+        if (canConfirm)
+          KezinButton(
+            label: needsReconfirm
+                ? l10n.eventActionReconfirm
+                : l10n.eventActionConfirm,
+            loading: loading,
+            onPressed: onConfirm,
+          ),
+        if (canLeave)
+          KezinButton(
+            label: l10n.eventActionLeave,
+            type: KezinButtonType.text,
+            loading: leaving,
+            onPressed: onLeave,
+          ),
+      ],
+    );
+  }
+}
+
+class _WaitlistedArea extends StatelessWidget {
+  const _WaitlistedArea({
+    required this.position,
+    required this.loading,
+    required this.onLeave,
+  });
+
+  final int? position;
+  final bool loading;
+  final VoidCallback onLeave;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final position = this.position;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: KezinSpacing.spacing12,
+      children: [
+        _StatusText(
+          text: position == null
+              ? l10n.eventActionWaitlisted
+              : l10n.eventActionWaitlistedPosition(position),
+        ),
+        KezinButton(
+          label: l10n.eventActionLeaveWaitlist,
+          type: KezinButtonType.outlined,
+          loading: loading,
+          onPressed: onLeave,
         ),
       ],
     );

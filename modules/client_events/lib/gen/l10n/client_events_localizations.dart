@@ -1561,6 +1561,288 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'Hidden until reviewed'**
   String get eventPageHidden;
+
+  /// Leaves the waitlist of the event (BRQ-05 S3, 4.6).
+  ///
+  /// In en, this message translates to:
+  /// **'Leave waitlist'**
+  String get eventActionLeaveWaitlist;
+
+  /// Confirms attendance inside the 24 h window (BRQ-05 S4, R7).
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m coming'**
+  String get eventActionConfirm;
+
+  /// Confirms again after the Organizer changed the details (BRQ-05 A8).
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm again: I\'m coming'**
+  String get eventActionReconfirm;
+
+  /// Hint above the re-confirm button (BRQ-05 A8).
+  ///
+  /// In en, this message translates to:
+  /// **'The Organizer changed the date, time or place. Please confirm again.'**
+  String get eventActionReconfirmHint;
+
+  /// Status of a participant who confirmed attendance (BRQ-05 S4 step 2).
+  ///
+  /// In en, this message translates to:
+  /// **'You are going, confirmed'**
+  String get eventActionGoingConfirmed;
+
+  /// Title of the confirmation asked right after a join less than 24 h before the start (BRQ-05 A9).
+  ///
+  /// In en, this message translates to:
+  /// **'Are you coming?'**
+  String get eventActionConfirmPromptTitle;
+
+  /// Description of the confirmation prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'The event starts within 24 hours. Let the Organizer know you are coming.'**
+  String get eventActionConfirmPromptDescription;
+
+  /// Postpones the confirmation; it stays available on the page.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get eventActionConfirmLater;
+
+  /// Leaves the event the viewer is going to (BRQ-05 S5).
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get eventActionLeave;
+
+  /// Title of the leave dialog (BRQ-05 S5 step 1).
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this event?'**
+  String get eventLeaveTitle;
+
+  /// Consequence of leaving in the leave dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Your seat goes to someone else.'**
+  String get eventLeaveSeatFreed;
+
+  /// Late withdrawal warning of the leave dialog (BRQ-05 S5 step 2, R9).
+  ///
+  /// In en, this message translates to:
+  /// **'The event starts in less than 2 hours. Leaving now is recorded privately as a late withdrawal.'**
+  String get eventLeaveLateWithdrawal;
+
+  /// Leaving after an organizer change has no impact (BRQ-05 A8, AC12).
+  ///
+  /// In en, this message translates to:
+  /// **'The Organizer changed the event recently, so leaving has no impact on your record.'**
+  String get eventLeaveNoImpact;
+
+  /// Extra line for a Private Event (BRQ-05 A11).
+  ///
+  /// In en, this message translates to:
+  /// **'The address, the participant list and the chat disappear for you at once.'**
+  String get eventLeavePrivateNote;
+
+  /// Confirms leaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get eventLeaveConfirm;
+
+  /// Keeps the seat.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get eventLeaveCancel;
+
+  /// Title of the private link screen (BRQ-07 S3).
+  ///
+  /// In en, this message translates to:
+  /// **'Invite link'**
+  String get privateLinkTitle;
+
+  /// Error state title.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the link'**
+  String get privateLinkLoadErrorTitle;
+
+  /// Error state description.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get privateLinkLoadErrorDescription;
+
+  /// Retry of the error state.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get privateLinkRetry;
+
+  /// Empty state title.
+  ///
+  /// In en, this message translates to:
+  /// **'No invite link yet'**
+  String get privateLinkEmptyTitle;
+
+  /// Empty state description.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a link and send it to the people you want to invite. It works until the event starts.'**
+  String get privateLinkEmptyDescription;
+
+  /// Creates the link.
+  ///
+  /// In en, this message translates to:
+  /// **'Create link'**
+  String get privateLinkCreate;
+
+  /// Effective end of the link.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until {date}, {time}'**
+  String privateLinkValidUntil(DateTime date, DateTime time);
+
+  /// Joins through the link, no limit.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No one has joined with it yet} =1{1 person joined with it} other{{count} people joined with it}}'**
+  String privateLinkUses(int count);
+
+  /// Joins through the link with a limit.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max} joins used'**
+  String privateLinkUsesOf(int count, int max);
+
+  /// Opens the system share sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Share link'**
+  String get privateLinkShare;
+
+  /// Copies the link.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy link'**
+  String get privateLinkCopy;
+
+  /// Snackbar after copying.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get privateLinkCopied;
+
+  /// Optional expiry date field.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry date'**
+  String get privateLinkExpiryLabel;
+
+  /// Helper of the expiry date.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. The link never works after the event starts.'**
+  String get privateLinkExpiryHelper;
+
+  /// Confirm of the date picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get privateLinkPickerConfirm;
+
+  /// Use limit field.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of joins'**
+  String get privateLinkMaxUsesLabel;
+
+  /// Helper of the use limit.
+  ///
+  /// In en, this message translates to:
+  /// **'0 means no limit.'**
+  String get privateLinkMaxUsesHelper;
+
+  /// Saves the expiry date and use limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Save limits'**
+  String get privateLinkSaveLimits;
+
+  /// Regenerates the link.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new link'**
+  String get privateLinkRegenerate;
+
+  /// Dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new link?'**
+  String get privateLinkRegenerateTitle;
+
+  /// Dialog description.
+  ///
+  /// In en, this message translates to:
+  /// **'The old link stops working at once.'**
+  String get privateLinkRegenerateDescription;
+
+  /// Revokes the link.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke link'**
+  String get privateLinkRevoke;
+
+  /// Dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke the link?'**
+  String get privateLinkRevokeTitle;
+
+  /// Dialog description.
+  ///
+  /// In en, this message translates to:
+  /// **'The link stops working at once. You can create a new one later.'**
+  String get privateLinkRevokeDescription;
+
+  /// Dismisses the dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get privateLinkCancel;
+
+  /// Refusal PRIVATE_LINK_EXPIRY_INVALID.
+  ///
+  /// In en, this message translates to:
+  /// **'The expiry date must be in the future and before the event starts.'**
+  String get privateLinkErrorExpiry;
+
+  /// Refusal PRIVATE_LINK_MAX_USES_BELOW_USES.
+  ///
+  /// In en, this message translates to:
+  /// **'The limit cannot be lower than the number of people who already joined.'**
+  String get privateLinkErrorMaxUses;
+
+  /// Refusal after the event started.
+  ///
+  /// In en, this message translates to:
+  /// **'The event has started, so its link can no longer be changed.'**
+  String get privateLinkErrorStarted;
+
+  /// No network.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Try again.'**
+  String get privateLinkErrorOffline;
+
+  /// Any other failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get privateLinkErrorGeneric;
 }
 
 class _ClientEventsLocalizationsDelegate
