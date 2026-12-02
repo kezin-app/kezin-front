@@ -39,6 +39,7 @@ class ClientAppRouter extends RootStackRouter {
     // Over the whole app, pushed by the openers of the report, block and
     // appeal contracts (Epic 111).
     ...clientSafetyRoutes,
+    ...clientEventsSharingRoutes,
     AutoRoute(page: ProfileWallRoute.page, path: '/profile-wall'),
     AutoRoute(page: RequestWallRoute.page, path: '/request-wall'),
     AutoRoute(

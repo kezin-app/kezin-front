@@ -1,13 +1,18 @@
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
+import 'package:client_events/src/features/event_editor/domain/entities/event_update_result.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/photo_refusal.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/photo_upload.dart';
+import 'package:client_events/src/features/event_editor/domain/entities/publish_result.dart';
 import 'package:client_events/src/features/event_editor/domain/failures/event_photo_refused_failure.dart';
 import 'package:client_events/src/features/event_editor/domain/rules/event_draft_rules.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/discard_event_draft_use_case.dart';
+import 'package:client_events/src/features/event_editor/domain/usecases/load_event_for_edit_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/open_event_editor_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/pick_event_photos_use_case.dart';
+import 'package:client_events/src/features/event_editor/domain/usecases/publish_event_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/update_event_draft_use_case.dart';
+import 'package:client_events/src/features/event_editor/domain/usecases/update_event_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/upload_event_photo_use_case.dart';
 import 'package:core/core.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -26,11 +31,15 @@ part 'event_editor_state.dart';
 class EventEditorBloc extends Bloc<EventEditorEvent, EventEditorState> {
   EventEditorBloc(
     @factoryParam this.ownerId,
+    @factoryParam this.editEventId,
     this._open,
     this._update,
     this._discard,
     this._pickPhotos,
     this._uploadPhoto,
+    this._publish,
+    this._loadForEdit,
+    this._updateEvent,
   ) : super(const EventEditorState()) {
     on<_Started>(_onStarted, transformer: droppable());
     on<_Continued>(_onContinued);
@@ -40,16 +49,25 @@ class EventEditorBloc extends Bloc<EventEditorEvent, EventEditorState> {
     on<_PhotosRequested>(_onPhotosRequested, transformer: droppable());
     on<_PhotoPicked>(_onPhotoPicked, transformer: concurrent());
     on<_UploadDismissed>(_onUploadDismissed);
+    on<_PublishRequested>(_onPublishRequested, transformer: droppable());
+    on<_SaveRequested>(_onSaveRequested, transformer: droppable());
   }
 
   /// The signed-in user the Draft belongs to (BRQ-04 R12).
   final String ownerId;
+
+  /// The published event being edited (BRQ-04 S2); null for a new event.
+  /// An edit never touches the Draft on the device.
+  final String? editEventId;
 
   final OpenEventEditorUseCase _open;
   final UpdateEventDraftUseCase _update;
   final DiscardEventDraftUseCase _discard;
   final PickEventPhotosUseCase _pickPhotos;
   final UploadEventPhotoUseCase _uploadPhoto;
+  final PublishEventUseCase _publish;
+  final LoadEventForEditUseCase _loadForEdit;
+  final UpdateEventUseCase _updateEvent;
   int _uploadCounter = 0;
 
   Future<void> _onStarted(
@@ -57,6 +75,11 @@ class EventEditorBloc extends Bloc<EventEditorEvent, EventEditorState> {
     Emitter<EventEditorState> emit,
   ) async {
     emit(const EventEditorState());
+    final editId = editEventId;
+    if (editId != null) {
+      await _startEdit(editId, event.languageCode, emit);
+      return;
+    }
     final result = await _open(
       OpenEventEditorParams(
         ownerId: ownerId,
@@ -107,6 +130,7 @@ class EventEditorBloc extends Bloc<EventEditorEvent, EventEditorState> {
     Emitter<EventEditorState> emit,
   ) async {
     emit(state.copyWith(draft: event.draft));
+    if (editEventId != null) return;
     final result = await _update(
       UpdateEventDraftParams(ownerId: ownerId, draft: event.draft),
     );
@@ -194,4 +218,97 @@ class EventEditorBloc extends Bloc<EventEditorEvent, EventEditorState> {
       ],
     ),
   );
+
+  /// Publish (BRQ-04 S1.4): every field is checked and shows its error, then
+  /// the use case runs the checks and the publication. A second tap while
+  /// one runs is dropped.
+  Future<void> _onPublishRequested(
+    _PublishRequested event,
+    Emitter<EventEditorState> emit,
+  ) async {
+    emit(
+      state.copyWith(
+        showAllIssues: true,
+        publishStatus: const StateStatus.loading(),
+      ),
+    );
+    final result = await _publish(
+      PublishEventParams(
+        ownerId: ownerId,
+        draft: state.draft,
+        languageCode: event.languageCode,
+      ),
+    );
+    result.fold(
+      (failure) =>
+          emit(state.copyWith(publishStatus: StateStatus.error(failure))),
+      (published) => emit(
+        state.copyWith(
+          publishStatus: const StateStatus.success(),
+          published: published,
+        ),
+      ),
+    );
+  }
+
+  Future<void> _startEdit(
+    String eventId,
+    String languageCode,
+    Emitter<EventEditorState> emit,
+  ) async {
+    final result = await _loadForEdit(
+      LoadEventForEditParams(eventId: eventId, languageCode: languageCode),
+    );
+    result.fold(
+      (failure) => emit(
+        EventEditorState(
+          phase: EventEditorPhase.failed,
+          loadFailure: failure,
+        ),
+      ),
+      (start) => emit(
+        EventEditorState(
+          phase: EventEditorPhase.editing,
+          draft: start.snapshot.draft,
+          original: start.snapshot.draft,
+          editCityId: start.snapshot.cityId,
+          categories: start.categories,
+          categoriesFailed: start.categoriesFailed,
+        ),
+      ),
+    );
+  }
+
+  /// Save an edited event (BRQ-04 S2): every field is checked and shows its
+  /// error, then the use case saves.
+  Future<void> _onSaveRequested(
+    _SaveRequested event,
+    Emitter<EventEditorState> emit,
+  ) async {
+    final eventId = editEventId;
+    if (eventId == null) return;
+    emit(
+      state.copyWith(
+        showAllIssues: true,
+        saveStatus: const StateStatus.loading(),
+      ),
+    );
+    final result = await _updateEvent(
+      UpdateEventParams(
+        eventId: eventId,
+        draft: state.draft,
+        cityId: state.editCityId,
+      ),
+    );
+    result.fold(
+      (failure) => emit(state.copyWith(saveStatus: StateStatus.error(failure))),
+      (saved) => emit(
+        state.copyWith(
+          saveStatus: const StateStatus.success(),
+          saved: saved,
+          original: state.draft,
+        ),
+      ),
+    );
+  }
 }

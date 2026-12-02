@@ -1172,6 +1172,102 @@ abstract class ClientEventsLocalizations {
   /// **'Describe this photo'**
   String get eventEditorErrorPhotoAlt;
 
+  /// Publish button of the event form (BRQ-04 S1.4).
+  ///
+  /// In en, this message translates to:
+  /// **'Publish'**
+  String get eventEditorPublish;
+
+  /// Shown when Publish finds invalid fields (BRQ-04 A2).
+  ///
+  /// In en, this message translates to:
+  /// **'Fix the highlighted fields. Your draft is kept.'**
+  String get eventEditorPublishFixFields;
+
+  /// Snackbar after a Private Event was published (BRQ-04 AC1).
+  ///
+  /// In en, this message translates to:
+  /// **'Event published'**
+  String get eventEditorPublished;
+
+  /// Snackbar after a Public Event went to review (BRQ-04 S4, AC9).
+  ///
+  /// In en, this message translates to:
+  /// **'Sent for review. We will notify you when it is decided.'**
+  String get eventEditorUnderReview;
+
+  /// Title of the organizing restriction dialog (BRQ-04 A24).
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot publish events now'**
+  String get eventEditorRestrictedTitle;
+
+  /// Description of the organizing restriction dialog when the server gives no reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Organizing is restricted on your account. Your draft is kept.'**
+  String get eventEditorRestrictedDescription;
+
+  /// Opens the appeal of the restriction.
+  ///
+  /// In en, this message translates to:
+  /// **'Appeal'**
+  String get eventEditorRestrictedAppeal;
+
+  /// Closes the restriction dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get eventEditorRestrictedClose;
+
+  /// Title of the stop-word refusal (BRQ-04 S5.2, AC11).
+  ///
+  /// In en, this message translates to:
+  /// **'Publication refused'**
+  String get eventEditorProhibitedTitle;
+
+  /// Description of the stop-word refusal, citing rule P19.
+  ///
+  /// In en, this message translates to:
+  /// **'The title or description breaks rule P19 of the Community Rules: events for sexual purposes or dating are not allowed. Change the text and try again.'**
+  String get eventEditorProhibitedDescription;
+
+  /// Closes the stop-word refusal.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the text'**
+  String get eventEditorProhibitedEdit;
+
+  /// Shown when the server refuses an attached photo.
+  ///
+  /// In en, this message translates to:
+  /// **'A photo cannot be used. Remove it and add it again.'**
+  String get eventEditorPhotoInvalid;
+
+  /// Error of an address typed without a map point.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the address from the search so the map point is set'**
+  String get eventEditorErrorPointMissing;
+
+  /// Label of an event waiting for the moderator (BRQ-04 S4, AC9).
+  ///
+  /// In en, this message translates to:
+  /// **'Under review'**
+  String get eventPageUnderReview;
+
+  /// Label of an event the moderator declined (BRQ-04 S4.2).
+  ///
+  /// In en, this message translates to:
+  /// **'Returned to draft'**
+  String get eventPageReturnedToDraft;
+
+  /// The moderator's reason of a returned event.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String eventPageReturnReason(String reason);
+
   /// Join button of the event page (BRQ-05 S1, S2).
   ///
   /// In en, this message translates to:
@@ -1357,6 +1453,450 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'Not now'**
   String get pendingJoinFullCancel;
+
+  /// Cancels the viewer's pending join request on the event page (BRQ-05 S2 step 3, AC15).
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel request'**
+  String get eventActionCancelRequest;
+
+  /// Title of the form when an own event is edited (BRQ-04 S2).
+  ///
+  /// In en, this message translates to:
+  /// **'Edit event'**
+  String get eventEditTitle;
+
+  /// Save button when an own event is edited.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get eventEditorSave;
+
+  /// Snackbar after an edit was saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get eventEditorSaved;
+
+  /// Snackbar when the edited text matched a stop word (BRQ-04 A16).
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. The event is hidden until a moderator reviews the new text.'**
+  String get eventEditorSavedHidden;
+
+  /// Title of the notice before a schedule or place change (BRQ-04 S2.2, AC5).
+  ///
+  /// In en, this message translates to:
+  /// **'Participants will be told'**
+  String get eventEditNoticeTitle;
+
+  /// Description of the notice before a schedule or place change.
+  ///
+  /// In en, this message translates to:
+  /// **'You changed the date, time or place. People who joined or wait are notified, their confirmations reset, and they can leave without a penalty for 24 hours.'**
+  String get eventEditNoticeDescription;
+
+  /// Confirms the edit after the notice.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get eventEditNoticeConfirm;
+
+  /// Closes the notice without saving.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get eventEditNoticeKeep;
+
+  /// Refusal of BRQ-04 A9, AC6.
+  ///
+  /// In en, this message translates to:
+  /// **'The number of people cannot be below the number who joined.'**
+  String get eventEditErrorCapacity;
+
+  /// Refusal of BRQ-04 A9.
+  ///
+  /// In en, this message translates to:
+  /// **'A restriction cannot be added after people joined. Cancel the event and create it again.'**
+  String get eventEditErrorRestriction;
+
+  /// Refusal when the event started or is not editable.
+  ///
+  /// In en, this message translates to:
+  /// **'This event can no longer be edited.'**
+  String get eventEditErrorNotEditable;
+
+  /// Title when the event to edit could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'The event did not load'**
+  String get eventEditLoadErrorTitle;
+
+  /// Retry of the failed load.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get eventEditLoadRetry;
+
+  /// Button of the author's menu on the event page (BRQ-04 S8).
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get eventActionsButton;
+
+  /// Title of the author's menu sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get eventActionsTitle;
+
+  /// Row of the author's menu: edit the event.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get eventActionEdit;
+
+  /// Label of a hidden event the author sees (BRQ-04 A16).
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden until reviewed'**
+  String get eventPageHidden;
+
+  /// Leaves the waitlist of the event (BRQ-05 S3, 4.6).
+  ///
+  /// In en, this message translates to:
+  /// **'Leave waitlist'**
+  String get eventActionLeaveWaitlist;
+
+  /// Confirms attendance inside the 24 h window (BRQ-05 S4, R7).
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m coming'**
+  String get eventActionConfirm;
+
+  /// Confirms again after the Organizer changed the details (BRQ-05 A8).
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm again: I\'m coming'**
+  String get eventActionReconfirm;
+
+  /// Hint above the re-confirm button (BRQ-05 A8).
+  ///
+  /// In en, this message translates to:
+  /// **'The Organizer changed the date, time or place. Please confirm again.'**
+  String get eventActionReconfirmHint;
+
+  /// Status of a participant who confirmed attendance (BRQ-05 S4 step 2).
+  ///
+  /// In en, this message translates to:
+  /// **'You are going, confirmed'**
+  String get eventActionGoingConfirmed;
+
+  /// Title of the confirmation asked right after a join less than 24 h before the start (BRQ-05 A9).
+  ///
+  /// In en, this message translates to:
+  /// **'Are you coming?'**
+  String get eventActionConfirmPromptTitle;
+
+  /// Description of the confirmation prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'The event starts within 24 hours. Let the Organizer know you are coming.'**
+  String get eventActionConfirmPromptDescription;
+
+  /// Postpones the confirmation; it stays available on the page.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get eventActionConfirmLater;
+
+  /// Leaves the event the viewer is going to (BRQ-05 S5).
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get eventActionLeave;
+
+  /// Title of the leave dialog (BRQ-05 S5 step 1).
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this event?'**
+  String get eventLeaveTitle;
+
+  /// Consequence of leaving in the leave dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Your seat goes to someone else.'**
+  String get eventLeaveSeatFreed;
+
+  /// Late withdrawal warning of the leave dialog (BRQ-05 S5 step 2, R9).
+  ///
+  /// In en, this message translates to:
+  /// **'The event starts in less than 2 hours. Leaving now is recorded privately as a late withdrawal.'**
+  String get eventLeaveLateWithdrawal;
+
+  /// Leaving after an organizer change has no impact (BRQ-05 A8, AC12).
+  ///
+  /// In en, this message translates to:
+  /// **'The Organizer changed the event recently, so leaving has no impact on your record.'**
+  String get eventLeaveNoImpact;
+
+  /// Extra line for a Private Event (BRQ-05 A11).
+  ///
+  /// In en, this message translates to:
+  /// **'The address, the participant list and the chat disappear for you at once.'**
+  String get eventLeavePrivateNote;
+
+  /// Confirms leaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get eventLeaveConfirm;
+
+  /// Keeps the seat.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get eventLeaveCancel;
+
+  /// Title of the private link screen (BRQ-07 S3).
+  ///
+  /// In en, this message translates to:
+  /// **'Invite link'**
+  String get privateLinkTitle;
+
+  /// Error state title.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the link'**
+  String get privateLinkLoadErrorTitle;
+
+  /// Error state description.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get privateLinkLoadErrorDescription;
+
+  /// Retry of the error state.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get privateLinkRetry;
+
+  /// Empty state title.
+  ///
+  /// In en, this message translates to:
+  /// **'No invite link yet'**
+  String get privateLinkEmptyTitle;
+
+  /// Empty state description.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a link and send it to the people you want to invite. It works until the event starts.'**
+  String get privateLinkEmptyDescription;
+
+  /// Creates the link.
+  ///
+  /// In en, this message translates to:
+  /// **'Create link'**
+  String get privateLinkCreate;
+
+  /// Effective end of the link.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until {date}, {time}'**
+  String privateLinkValidUntil(DateTime date, DateTime time);
+
+  /// Joins through the link, no limit.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No one has joined with it yet} =1{1 person joined with it} other{{count} people joined with it}}'**
+  String privateLinkUses(int count);
+
+  /// Joins through the link with a limit.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max} joins used'**
+  String privateLinkUsesOf(int count, int max);
+
+  /// Opens the system share sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Share link'**
+  String get privateLinkShare;
+
+  /// Copies the link.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy link'**
+  String get privateLinkCopy;
+
+  /// Snackbar after copying.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get privateLinkCopied;
+
+  /// Optional expiry date field.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry date'**
+  String get privateLinkExpiryLabel;
+
+  /// Helper of the expiry date.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. The link never works after the event starts.'**
+  String get privateLinkExpiryHelper;
+
+  /// Confirm of the date picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get privateLinkPickerConfirm;
+
+  /// Use limit field.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of joins'**
+  String get privateLinkMaxUsesLabel;
+
+  /// Helper of the use limit.
+  ///
+  /// In en, this message translates to:
+  /// **'0 means no limit.'**
+  String get privateLinkMaxUsesHelper;
+
+  /// Saves the expiry date and use limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Save limits'**
+  String get privateLinkSaveLimits;
+
+  /// Regenerates the link.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new link'**
+  String get privateLinkRegenerate;
+
+  /// Dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new link?'**
+  String get privateLinkRegenerateTitle;
+
+  /// Dialog description.
+  ///
+  /// In en, this message translates to:
+  /// **'The old link stops working at once.'**
+  String get privateLinkRegenerateDescription;
+
+  /// Revokes the link.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke link'**
+  String get privateLinkRevoke;
+
+  /// Dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke the link?'**
+  String get privateLinkRevokeTitle;
+
+  /// Dialog description.
+  ///
+  /// In en, this message translates to:
+  /// **'The link stops working at once. You can create a new one later.'**
+  String get privateLinkRevokeDescription;
+
+  /// Dismisses the dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get privateLinkCancel;
+
+  /// Refusal PRIVATE_LINK_EXPIRY_INVALID.
+  ///
+  /// In en, this message translates to:
+  /// **'The expiry date must be in the future and before the event starts.'**
+  String get privateLinkErrorExpiry;
+
+  /// Refusal PRIVATE_LINK_MAX_USES_BELOW_USES.
+  ///
+  /// In en, this message translates to:
+  /// **'The limit cannot be lower than the number of people who already joined.'**
+  String get privateLinkErrorMaxUses;
+
+  /// Refusal after the event started.
+  ///
+  /// In en, this message translates to:
+  /// **'The event has started, so its link can no longer be changed.'**
+  String get privateLinkErrorStarted;
+
+  /// No network.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Try again.'**
+  String get privateLinkErrorOffline;
+
+  /// Any other failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get privateLinkErrorGeneric;
+
+  /// Section title of the members list for the Organizer and participants (BRQ-05 S6).
+  ///
+  /// In en, this message translates to:
+  /// **'Participants'**
+  String get eventMembersTitle;
+
+  /// Caption of the Organizer's row in the members list.
+  ///
+  /// In en, this message translates to:
+  /// **'Organizer'**
+  String get eventMembersOrganizer;
+
+  /// Loading text of the members list.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading participants'**
+  String get eventMembersLoading;
+
+  /// Loads the next page of the members list.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get eventMembersShowMore;
+
+  /// Share action in the app bar of the event page (BRQ-07 S1).
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get eventShare;
+
+  /// A member of a Private Event without a link (BRQ-07 A1).
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the organizer for an invite'**
+  String get eventShareAskOrganizer;
+
+  /// Dialog title for the organizer of a Private Event without a link.
+  ///
+  /// In en, this message translates to:
+  /// **'No invite link yet'**
+  String get eventShareNoLinkTitle;
+
+  /// Dialog description.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a link to share this private event.'**
+  String get eventShareNoLinkDescription;
+
+  /// Opens the private link screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Create link'**
+  String get eventShareCreateLink;
 
   /// No description provided for @eventPageMenu.
   ///

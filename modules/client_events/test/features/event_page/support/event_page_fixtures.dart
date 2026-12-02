@@ -97,6 +97,7 @@ EventPageDetail eventDetail({
     attendanceRatePercent: 80,
   ),
   String? cancelReasonLabel,
+  String? returnReason,
   EventViewer? viewer,
   DateTime? startAt,
 }) => EventPageDetail(
@@ -128,6 +129,7 @@ EventPageDetail eventDetail({
   equipment: 'Trekking shoes',
   organizer: organizer,
   cancelReasonLabel: cancelReasonLabel,
+  returnReason: returnReason,
   viewer: viewer,
   categoryId: 'c-1',
   eventType: 'public',

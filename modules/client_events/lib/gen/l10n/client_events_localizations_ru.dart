@@ -664,6 +664,62 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get eventEditorErrorPhotoAlt => 'Опишите это фото';
 
   @override
+  String get eventEditorPublish => 'Опубликовать';
+
+  @override
+  String get eventEditorPublishFixFields =>
+      'Исправьте отмеченные поля. Черновик сохранён.';
+
+  @override
+  String get eventEditorPublished => 'Встреча опубликована';
+
+  @override
+  String get eventEditorUnderReview =>
+      'Отправлено на проверку. Мы сообщим, когда будет решение.';
+
+  @override
+  String get eventEditorRestrictedTitle => 'Сейчас нельзя публиковать встречи';
+
+  @override
+  String get eventEditorRestrictedDescription =>
+      'Организация встреч ограничена на вашем аккаунте. Черновик сохранён.';
+
+  @override
+  String get eventEditorRestrictedAppeal => 'Обжаловать';
+
+  @override
+  String get eventEditorRestrictedClose => 'Закрыть';
+
+  @override
+  String get eventEditorProhibitedTitle => 'В публикации отказано';
+
+  @override
+  String get eventEditorProhibitedDescription =>
+      'Название или описание нарушает правило P19 Правил сообщества: встречи с сексуальной целью или для знакомств запрещены. Измените текст и попробуйте снова.';
+
+  @override
+  String get eventEditorProhibitedEdit => 'Изменить текст';
+
+  @override
+  String get eventEditorPhotoInvalid =>
+      'Фото не подошло. Уберите его и добавьте снова.';
+
+  @override
+  String get eventEditorErrorPointMissing =>
+      'Выберите адрес из поиска, чтобы задать точку на карте';
+
+  @override
+  String get eventPageUnderReview => 'На проверке';
+
+  @override
+  String get eventPageReturnedToDraft => 'Возвращена в черновик';
+
+  @override
+  String eventPageReturnReason(String reason) {
+    return 'Причина: $reason';
+  }
+
+  @override
   String get eventActionJoin => 'Присоединиться';
 
   @override
@@ -771,6 +827,268 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
 
   @override
   String get pendingJoinFullCancel => 'Не сейчас';
+
+  @override
+  String get eventActionCancelRequest => 'Отменить запрос';
+
+  @override
+  String get eventEditTitle => 'Изменить встречу';
+
+  @override
+  String get eventEditorSave => 'Сохранить';
+
+  @override
+  String get eventEditorSaved => 'Сохранено';
+
+  @override
+  String get eventEditorSavedHidden =>
+      'Сохранено. Встреча скрыта, пока модератор не проверит новый текст.';
+
+  @override
+  String get eventEditNoticeTitle => 'Участников предупредим';
+
+  @override
+  String get eventEditNoticeDescription =>
+      'Вы изменили дату, время или место. Записавшиеся и ожидающие получат уведомление, их подтверждения сбросятся, а выйти можно будет без штрафа в течение 24 часов.';
+
+  @override
+  String get eventEditNoticeConfirm => 'Сохранить изменения';
+
+  @override
+  String get eventEditNoticeKeep => 'Продолжить правку';
+
+  @override
+  String get eventEditErrorCapacity =>
+      'Количество мест не может быть меньше числа записавшихся.';
+
+  @override
+  String get eventEditErrorRestriction =>
+      'Ограничение нельзя добавить, когда уже есть участники. Отмените встречу и создайте заново.';
+
+  @override
+  String get eventEditErrorNotEditable => 'Эту встречу больше нельзя изменить.';
+
+  @override
+  String get eventEditLoadErrorTitle => 'Встреча не загрузилась';
+
+  @override
+  String get eventEditLoadRetry => 'Повторить';
+
+  @override
+  String get eventActionsButton => 'Действия';
+
+  @override
+  String get eventActionsTitle => 'Действия';
+
+  @override
+  String get eventActionEdit => 'Изменить';
+
+  @override
+  String get eventPageHidden => 'Скрыта до проверки';
+
+  @override
+  String get eventActionLeaveWaitlist => 'Выйти из листа ожидания';
+
+  @override
+  String get eventActionConfirm => 'Я приду';
+
+  @override
+  String get eventActionReconfirm => 'Подтвердить снова: я приду';
+
+  @override
+  String get eventActionReconfirmHint =>
+      'Организатор изменил дату, время или место. Подтвердите ещё раз.';
+
+  @override
+  String get eventActionGoingConfirmed => 'Вы идёте, подтверждено участие';
+
+  @override
+  String get eventActionConfirmPromptTitle => 'Вы придёте?';
+
+  @override
+  String get eventActionConfirmPromptDescription =>
+      'Событие начнётся в ближайшие 24 часа. Сообщите Организатору, что придёте.';
+
+  @override
+  String get eventActionConfirmLater => 'Позже';
+
+  @override
+  String get eventActionLeave => 'Выйти';
+
+  @override
+  String get eventLeaveTitle => 'Выйти из события?';
+
+  @override
+  String get eventLeaveSeatFreed => 'Ваше место достанется другому человеку.';
+
+  @override
+  String get eventLeaveLateWithdrawal =>
+      'До события меньше 2 часов. Выход сейчас будет записан приватно как поздний отказ.';
+
+  @override
+  String get eventLeaveNoImpact =>
+      'Организатор недавно изменил событие, поэтому выход не повлияет на вашу историю.';
+
+  @override
+  String get eventLeavePrivateNote =>
+      'Адрес, список участников и чат сразу станут недоступны вам.';
+
+  @override
+  String get eventLeaveConfirm => 'Выйти';
+
+  @override
+  String get eventLeaveCancel => 'Остаться';
+
+  @override
+  String get privateLinkTitle => 'Ссылка-приглашение';
+
+  @override
+  String get privateLinkLoadErrorTitle => 'Не удалось загрузить ссылку';
+
+  @override
+  String get privateLinkLoadErrorDescription =>
+      'Проверьте соединение и попробуйте снова.';
+
+  @override
+  String get privateLinkRetry => 'Повторить';
+
+  @override
+  String get privateLinkEmptyTitle => 'Ссылки-приглашения пока нет';
+
+  @override
+  String get privateLinkEmptyDescription =>
+      'Создайте ссылку и отправьте её тем, кого хотите пригласить. Она работает до начала встречи.';
+
+  @override
+  String get privateLinkCreate => 'Создать ссылку';
+
+  @override
+  String privateLinkValidUntil(DateTime date, DateTime time) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.Hm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'Действует до $dateString, $timeString';
+  }
+
+  @override
+  String privateLinkUses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'По ней присоединились $count человека',
+      many: 'По ней присоединились $count человек',
+      few: 'По ней присоединились $count человека',
+      one: 'По ней присоединился 1 человек',
+      zero: 'По ней ещё никто не присоединился',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String privateLinkUsesOf(int count, int max) {
+    return 'Присоединились $count из $max';
+  }
+
+  @override
+  String get privateLinkShare => 'Поделиться ссылкой';
+
+  @override
+  String get privateLinkCopy => 'Скопировать ссылку';
+
+  @override
+  String get privateLinkCopied => 'Скопировано';
+
+  @override
+  String get privateLinkExpiryLabel => 'Дата окончания';
+
+  @override
+  String get privateLinkExpiryHelper =>
+      'Необязательно. После начала встречи ссылка не работает в любом случае.';
+
+  @override
+  String get privateLinkPickerConfirm => 'Готово';
+
+  @override
+  String get privateLinkMaxUsesLabel => 'Число присоединений';
+
+  @override
+  String get privateLinkMaxUsesHelper => '0 означает без ограничения.';
+
+  @override
+  String get privateLinkSaveLimits => 'Сохранить ограничения';
+
+  @override
+  String get privateLinkRegenerate => 'Создать новую ссылку';
+
+  @override
+  String get privateLinkRegenerateTitle => 'Создать новую ссылку?';
+
+  @override
+  String get privateLinkRegenerateDescription =>
+      'Старая ссылка сразу перестанет работать.';
+
+  @override
+  String get privateLinkRevoke => 'Отозвать ссылку';
+
+  @override
+  String get privateLinkRevokeTitle => 'Отозвать ссылку?';
+
+  @override
+  String get privateLinkRevokeDescription =>
+      'Ссылка сразу перестанет работать. Позже можно создать новую.';
+
+  @override
+  String get privateLinkCancel => 'Отмена';
+
+  @override
+  String get privateLinkErrorExpiry =>
+      'Дата окончания должна быть в будущем и до начала встречи.';
+
+  @override
+  String get privateLinkErrorMaxUses =>
+      'Лимит не может быть меньше числа уже присоединившихся.';
+
+  @override
+  String get privateLinkErrorStarted =>
+      'Встреча уже началась, ссылку больше нельзя изменить.';
+
+  @override
+  String get privateLinkErrorOffline => 'Нет соединения. Попробуйте снова.';
+
+  @override
+  String get privateLinkErrorGeneric =>
+      'Что-то пошло не так. Попробуйте снова.';
+
+  @override
+  String get eventMembersTitle => 'Участники';
+
+  @override
+  String get eventMembersOrganizer => 'Организатор';
+
+  @override
+  String get eventMembersLoading => 'Загружаем участников';
+
+  @override
+  String get eventMembersShowMore => 'Показать ещё';
+
+  @override
+  String get eventShare => 'Поделиться';
+
+  @override
+  String get eventShareAskOrganizer =>
+      'Попросите организатора прислать приглашение';
+
+  @override
+  String get eventShareNoLinkTitle => 'Ссылки-приглашения пока нет';
+
+  @override
+  String get eventShareNoLinkDescription =>
+      'Создайте ссылку, чтобы поделиться этой закрытой встречей.';
+
+  @override
+  String get eventShareCreateLink => 'Создать ссылку';
 
   @override
   String get eventPageMenu => 'Ещё';

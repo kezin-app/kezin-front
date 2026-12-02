@@ -56,6 +56,8 @@ abstract class DraftMeetingPoint with _$DraftMeetingPoint {
 @freezed
 abstract class EventDraft with _$EventDraft {
   const factory EventDraft({
+    /// Idempotency key of the publication, assigned with the first save.
+    String? clientDraftId,
     DraftVisibility? visibility,
     @Default('') String title,
     @Default('') String description,

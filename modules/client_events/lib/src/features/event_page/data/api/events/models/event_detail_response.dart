@@ -42,6 +42,8 @@ class EventDetailResponse {
     this.attributes,
     this.photos,
     this.organizer,
+    this.availableActions,
+    this.returnReason,
     this.cancellation,
     this.viewer,
     this.additionalProperties = const {},
@@ -142,6 +144,16 @@ class EventDetailResponse {
   @JsonKey(disallowNullValue: true, includeIfNull: false)
   final EventOrganizer? organizer;
 
+  @JsonKey(
+    name: "available_actions",
+    disallowNullValue: true,
+    includeIfNull: false,
+  )
+  final List<String>? availableActions;
+
+  @JsonKey(name: "return_reason", includeIfNull: false)
+  final String? returnReason;
+
   @JsonKey(includeIfNull: false)
   final EventCancellation? cancellation;
 
@@ -170,6 +182,8 @@ class EventDetailResponse {
     "attributes",
     "photos",
     "organizer",
+    "available_actions",
+    "return_reason",
     "cancellation",
     "viewer",
   };

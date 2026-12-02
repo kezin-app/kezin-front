@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft_options.dart';
 
@@ -35,6 +37,9 @@ enum EventDraftIssue {
   ageRangeInverted,
   justificationRequired,
   restrictionEmpty,
+
+  /// A typed address without a map point (BRQ-14 AC9): needed to publish.
+  pointMissing,
 }
 
 /// The rules of a Draft (BRQ-04 R2–R5, A5, AC2–AC4), pure and testable.
@@ -68,6 +73,33 @@ abstract final class EventDraftRules {
       return draft.copyWith(joinPolicyAdjusted: false);
     }
     return draft;
+  }
+
+  /// Whether an edit changes the date, time, Event Location or Meeting Point:
+  /// then participants are notified, confirmations reset and leaving is
+  /// penalty-free for 24 h (BRQ-04 S2.2, R8, AC5).
+  static bool changesScheduleOrPlace(EventDraft before, EventDraft after) {
+    final a = before.location;
+    final b = after.location;
+    final locationChanged =
+        a?.placeId != b?.placeId ||
+        (a?.placeId == null &&
+            (a?.address != b?.address ||
+                a?.latitude != b?.latitude ||
+                a?.longitude != b?.longitude));
+    final c = before.meetingPoint;
+    final d = after.meetingPoint;
+    final meetingChanged =
+        (c == null) != (d == null) ||
+        (c != null &&
+            d != null &&
+            (c.address != d.address ||
+                c.latitude != d.latitude ||
+                c.longitude != d.longitude));
+    return before.startAt != after.startAt ||
+        before.endAt != after.endAt ||
+        locationChanged ||
+        meetingChanged;
   }
 
   /// One issue per invalid field; a valid Draft returns an empty map.
@@ -119,6 +151,8 @@ abstract final class EventDraftRules {
     final location = draft.location;
     if (location == null || location.address.trim().isEmpty) {
       issues[EventDraftField.location] = EventDraftIssue.required;
+    } else if (!location.hasPoint && location.placeId == null) {
+      issues[EventDraftField.location] = EventDraftIssue.pointMissing;
     }
     final meetingNote = draft.meetingPoint?.note.trim().length ?? 0;
     if (meetingNote > meetingNoteMax) {
@@ -169,4 +203,17 @@ abstract final class EventDraftRules {
     }
     return issues;
   }
+}
+
+/// A new random version-4 id for [EventDraft.clientDraftId].
+String newClientDraftId() {
+  final random = Random.secure();
+  final bytes = List<int>.generate(16, (_) => random.nextInt(256));
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  String hex(int from, int to) => bytes
+      .sublist(from, to)
+      .map((byte) => byte.toRadixString(16).padLeft(2, '0'))
+      .join();
+  return '${hex(0, 4)}-${hex(4, 6)}-${hex(6, 8)}-${hex(8, 10)}-${hex(10, 16)}';
 }

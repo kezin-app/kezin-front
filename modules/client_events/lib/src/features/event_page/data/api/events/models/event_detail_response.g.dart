@@ -32,6 +32,7 @@ EventDetailResponse _$EventDetailResponseFromJson(Map<String, dynamic> json) {
       'attributes',
       'photos',
       'organizer',
+      'available_actions',
     ],
   );
   return EventDetailResponse(
@@ -76,6 +77,10 @@ EventDetailResponse _$EventDetailResponseFromJson(Map<String, dynamic> json) {
     organizer: json['organizer'] == null
         ? null
         : EventOrganizer.fromJson(json['organizer'] as Map<String, dynamic>),
+    availableActions: (json['available_actions'] as List<dynamic>?)
+        ?.map((e) => e as String)
+        .toList(),
+    returnReason: json['return_reason'] as String?,
     cancellation: json['cancellation'] == null
         ? null
         : EventCancellation.fromJson(
@@ -117,6 +122,8 @@ Map<String, dynamic> _$EventDetailResponseToJson(
   'attributes': ?instance.attributes?.toJson(),
   'photos': ?instance.photos?.map((e) => e.toJson()).toList(),
   'organizer': ?instance.organizer?.toJson(),
+  'available_actions': ?instance.availableActions,
+  'return_reason': ?instance.returnReason,
   'cancellation': ?instance.cancellation?.toJson(),
   'viewer': ?instance.viewer?.toJson(),
 };

@@ -5,11 +5,17 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/shared.dart';
 
+Future<Either<Failure, Unit>> _noCancel(String eventId) async =>
+    const Right(unit);
+
 Future<RequestActionHandler> _handler(
   WidgetTester tester,
   Future<Either<Failure, Unit>> Function(String) download,
 ) async {
-  final registry = buildRequestActionRegistry(downloadExport: download);
+  final registry = buildRequestActionRegistry(
+    downloadExport: download,
+    cancelJoinRequest: _noCancel,
+  );
   final handler = registry.handlerFor(RequestActionKind.downloadExport);
   return handler ?? (throw StateError('No handler registered'));
 }
@@ -21,15 +27,16 @@ const _expired = BackendFailure(
 );
 
 void main() {
-  testWidgets('only the export download is registered by this story', (
+  testWidgets('the download and the join request cancel are registered', (
     tester,
   ) async {
     final registry = buildRequestActionRegistry(
       downloadExport: (_) async => const Right(unit),
+      cancelJoinRequest: _noCancel,
     );
 
     expect(registry.handlerFor(RequestActionKind.downloadExport), isNotNull);
-    expect(registry.handlerFor(RequestActionKind.cancelJoinRequest), isNull);
+    expect(registry.handlerFor(RequestActionKind.cancelJoinRequest), isNotNull);
     expect(registry.handlerFor(RequestActionKind.appeal), isNull);
     expect(registry.handlerFor(RequestActionKind.openReply), isNull);
   });
@@ -126,5 +133,98 @@ void main() {
 
     expect(changed, isFalse);
     expect(asked, 0);
+  });
+
+  group('Cancel request (Story 104.3)', () {
+    Future<(RequestActionHandler, BuildContext)> cancelHandler(
+      WidgetTester tester,
+      Future<Either<Failure, Unit>> Function(String) cancel,
+    ) async {
+      final registry = buildRequestActionRegistry(
+        downloadExport: (_) async => const Right(unit),
+        cancelJoinRequest: cancel,
+      );
+      late BuildContext context;
+      await tester.pumpWidget(
+        Builder(
+          builder: (c) {
+            context = c;
+            return const SizedBox();
+          },
+        ),
+      );
+      final handler = registry.handlerFor(RequestActionKind.cancelJoinRequest);
+      return (handler ?? (throw StateError('No handler registered')), context);
+    }
+
+    BackendFailure refused(String code) => BackendFailure(
+      source: 't',
+      message: 'x',
+      details: FailureDetails(statusCode: 409, errorCode: code),
+    );
+
+    testWidgets('cancels the request of the event and reloads the request', (
+      tester,
+    ) async {
+      final asked = <String>[];
+      final (handler, context) = await cancelHandler(tester, (id) async {
+        asked.add(id);
+        return const Right(unit);
+      });
+
+      final changed = await handler.run(
+        context,
+        const RequestActionRefs(eventId: 'ev-1', participationId: 'p-1'),
+      );
+
+      expect(asked, ['ev-1']);
+      expect(changed, isTrue);
+    });
+
+    testWidgets('a request that is no longer pending reloads, not an error', (
+      tester,
+    ) async {
+      for (final code in [
+        'JOIN_REQUEST_NOT_PENDING',
+        'JOIN_REQUEST_NOT_FOUND',
+      ]) {
+        final (handler, context) = await cancelHandler(
+          tester,
+          (_) async => Left(refused(code)),
+        );
+
+        final changed = await handler.run(
+          context,
+          const RequestActionRefs(eventId: 'ev-1'),
+        );
+
+        expect(changed, isTrue, reason: code);
+      }
+    });
+
+    testWidgets('any other failure is reported', (tester) async {
+      final (handler, context) = await cancelHandler(
+        tester,
+        (_) async => const Left(NoConnectionFailure(source: 't')),
+      );
+
+      expect(
+        handler.run(context, const RequestActionRefs(eventId: 'ev-1')),
+        throwsException,
+      );
+    });
+
+    testWidgets('without an event id nothing is asked', (tester) async {
+      var asked = 0;
+      final (handler, context) = await cancelHandler(tester, (_) async {
+        asked++;
+        return const Right(unit);
+      });
+
+      final changed = await handler.run(context, const RequestActionRefs());
+
+      expect(changed, isFalse);
+      expect(asked, 0);
+    });
   });
 }

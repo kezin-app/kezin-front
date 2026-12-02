@@ -658,6 +658,62 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String get eventEditorErrorPhotoAlt => 'Осы фотоны сипаттаңыз';
 
   @override
+  String get eventEditorPublish => 'Жариялау';
+
+  @override
+  String get eventEditorPublishFixFields =>
+      'Белгіленген өрістерді түзетіңіз. Жоба сақталды.';
+
+  @override
+  String get eventEditorPublished => 'Кездесу жарияланды';
+
+  @override
+  String get eventEditorUnderReview =>
+      'Қарауға жіберілді. Шешім шыққанда хабарлаймыз.';
+
+  @override
+  String get eventEditorRestrictedTitle => 'Қазір кездесу жариялауға болмайды';
+
+  @override
+  String get eventEditorRestrictedDescription =>
+      'Аккаунтыңызда кездесу ұйымдастыру шектелген. Жоба сақталды.';
+
+  @override
+  String get eventEditorRestrictedAppeal => 'Шағымдану';
+
+  @override
+  String get eventEditorRestrictedClose => 'Жабу';
+
+  @override
+  String get eventEditorProhibitedTitle => 'Жариялаудан бас тартылды';
+
+  @override
+  String get eventEditorProhibitedDescription =>
+      'Атауы немесе сипаттамасы Қауымдастық ережелерінің P19 ережесін бұзады: жыныстық мақсаттағы немесе танысуға арналған кездесулерге тыйым салынған. Мәтінді өзгертіп, қайта көріңіз.';
+
+  @override
+  String get eventEditorProhibitedEdit => 'Мәтінді өзгерту';
+
+  @override
+  String get eventEditorPhotoInvalid =>
+      'Фото жарамады. Оны алып тастап, қайта қосыңыз.';
+
+  @override
+  String get eventEditorErrorPointMissing =>
+      'Картадағы нүктені қою үшін мекенжайды іздеуден таңдаңыз';
+
+  @override
+  String get eventPageUnderReview => 'Қарауда';
+
+  @override
+  String get eventPageReturnedToDraft => 'Жобаға қайтарылды';
+
+  @override
+  String eventPageReturnReason(String reason) {
+    return 'Себебі: $reason';
+  }
+
+  @override
   String get eventActionJoin => 'Қосылу';
 
   @override
@@ -766,6 +822,265 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get pendingJoinFullCancel => 'Қазір емес';
+
+  @override
+  String get eventActionCancelRequest => 'Сұранысты болдырмау';
+
+  @override
+  String get eventEditTitle => 'Кездесуді өзгерту';
+
+  @override
+  String get eventEditorSave => 'Сақтау';
+
+  @override
+  String get eventEditorSaved => 'Сақталды';
+
+  @override
+  String get eventEditorSavedHidden =>
+      'Сақталды. Модератор жаңа мәтінді қарағанша кездесу жасырылған.';
+
+  @override
+  String get eventEditNoticeTitle => 'Қатысушыларға хабарлаймыз';
+
+  @override
+  String get eventEditNoticeDescription =>
+      'Сіз күнді, уақытты немесе орынды өзгерттіңіз. Қосылғандар мен күтушілерге хабарланады, растаулары қайта сұралады, 24 сағат ішінде айыпсыз шыға алады.';
+
+  @override
+  String get eventEditNoticeConfirm => 'Өзгерістерді сақтау';
+
+  @override
+  String get eventEditNoticeKeep => 'Түзетуді жалғастыру';
+
+  @override
+  String get eventEditErrorCapacity =>
+      'Орын саны қосылғандар санынан кем болмауы керек.';
+
+  @override
+  String get eventEditErrorRestriction =>
+      'Қатысушылар қосылғаннан кейін шектеу қосуға болмайды. Кездесуді бас тартып, қайта жасаңыз.';
+
+  @override
+  String get eventEditErrorNotEditable =>
+      'Бұл кездесуді енді өзгертуге болмайды.';
+
+  @override
+  String get eventEditLoadErrorTitle => 'Кездесу жүктелмеді';
+
+  @override
+  String get eventEditLoadRetry => 'Қайталау';
+
+  @override
+  String get eventActionsButton => 'Әрекеттер';
+
+  @override
+  String get eventActionsTitle => 'Әрекеттер';
+
+  @override
+  String get eventActionEdit => 'Өзгерту';
+
+  @override
+  String get eventPageHidden => 'Қарауға дейін жасырылған';
+
+  @override
+  String get eventActionLeaveWaitlist => 'Күту тізімінен шығу';
+
+  @override
+  String get eventActionConfirm => 'Мен барамын';
+
+  @override
+  String get eventActionReconfirm => 'Қайта растау: мен барамын';
+
+  @override
+  String get eventActionReconfirmHint =>
+      'Ұйымдастырушы күнді, уақытты немесе орынды өзгертті. Қайта растаңыз.';
+
+  @override
+  String get eventActionGoingConfirmed => 'Сіз барасыз, қатысу расталды';
+
+  @override
+  String get eventActionConfirmPromptTitle => 'Сіз келесіз бе?';
+
+  @override
+  String get eventActionConfirmPromptDescription =>
+      'Іс-шара 24 сағат ішінде басталады. Ұйымдастырушыға барарыңызды хабарлаңыз.';
+
+  @override
+  String get eventActionConfirmLater => 'Кейінірек';
+
+  @override
+  String get eventActionLeave => 'Шығу';
+
+  @override
+  String get eventLeaveTitle => 'Іс-шарадан шығу керек пе?';
+
+  @override
+  String get eventLeaveSeatFreed => 'Орныңыз басқа адамға беріледі.';
+
+  @override
+  String get eventLeaveLateWithdrawal =>
+      'Іс-шараға 2 сағаттан аз қалды. Қазір шығу жеке түрде кеш бас тарту ретінде жазылады.';
+
+  @override
+  String get eventLeaveNoImpact =>
+      'Ұйымдастырушы іс-шараны жақында өзгертті, сондықтан шығу тарихыңызға әсер етпейді.';
+
+  @override
+  String get eventLeavePrivateNote =>
+      'Мекенжай, қатысушылар тізімі және чат сізге бірден қолжетімсіз болады.';
+
+  @override
+  String get eventLeaveConfirm => 'Шығу';
+
+  @override
+  String get eventLeaveCancel => 'Қалу';
+
+  @override
+  String get privateLinkTitle => 'Шақыру сілтемесі';
+
+  @override
+  String get privateLinkLoadErrorTitle => 'Сілтемені жүктеу мүмкін болмады';
+
+  @override
+  String get privateLinkLoadErrorDescription =>
+      'Байланысты тексеріп, қайталап көріңіз.';
+
+  @override
+  String get privateLinkRetry => 'Қайталау';
+
+  @override
+  String get privateLinkEmptyTitle => 'Шақыру сілтемесі әлі жоқ';
+
+  @override
+  String get privateLinkEmptyDescription =>
+      'Сілтеме жасап, шақырғыңыз келетін адамдарға жіберіңіз. Ол кездесу басталғанға дейін жұмыс істейді.';
+
+  @override
+  String get privateLinkCreate => 'Сілтеме жасау';
+
+  @override
+  String privateLinkValidUntil(DateTime date, DateTime time) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+    final intl.DateFormat timeDateFormat = intl.DateFormat.Hm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$dateString, $timeString дейін жарамды';
+  }
+
+  @override
+  String privateLinkUses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ол арқылы $count адам қосылды',
+      zero: 'Ол арқылы әлі ешкім қосылмады',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String privateLinkUsesOf(int count, int max) {
+    return '$max орыннан $count қолданылды';
+  }
+
+  @override
+  String get privateLinkShare => 'Сілтемемен бөлісу';
+
+  @override
+  String get privateLinkCopy => 'Сілтемені көшіру';
+
+  @override
+  String get privateLinkCopied => 'Көшірілді';
+
+  @override
+  String get privateLinkExpiryLabel => 'Аяқталу күні';
+
+  @override
+  String get privateLinkExpiryHelper =>
+      'Міндетті емес. Кездесу басталған соң сілтеме қалай болса да жұмыс істемейді.';
+
+  @override
+  String get privateLinkPickerConfirm => 'Дайын';
+
+  @override
+  String get privateLinkMaxUsesLabel => 'Қосылу саны';
+
+  @override
+  String get privateLinkMaxUsesHelper => '0 шектеусіз дегенді білдіреді.';
+
+  @override
+  String get privateLinkSaveLimits => 'Шектеулерді сақтау';
+
+  @override
+  String get privateLinkRegenerate => 'Жаңа сілтеме жасау';
+
+  @override
+  String get privateLinkRegenerateTitle => 'Жаңа сілтеме жасау керек пе?';
+
+  @override
+  String get privateLinkRegenerateDescription =>
+      'Ескі сілтеме дереу жұмыс істемей қалады.';
+
+  @override
+  String get privateLinkRevoke => 'Сілтемені қайтарып алу';
+
+  @override
+  String get privateLinkRevokeTitle => 'Сілтемені қайтарып алу керек пе?';
+
+  @override
+  String get privateLinkRevokeDescription =>
+      'Сілтеме дереу жұмыс істемей қалады. Кейін жаңасын жасауға болады.';
+
+  @override
+  String get privateLinkCancel => 'Бас тарту';
+
+  @override
+  String get privateLinkErrorExpiry =>
+      'Аяқталу күні болашақта және кездесу басталғанға дейін болуы керек.';
+
+  @override
+  String get privateLinkErrorMaxUses =>
+      'Шектеу қосылып қойған адамдар санынан аз болмауы керек.';
+
+  @override
+  String get privateLinkErrorStarted =>
+      'Кездесу басталды, сілтемені енді өзгертуге болмайды.';
+
+  @override
+  String get privateLinkErrorOffline => 'Байланыс жоқ. Қайталап көріңіз.';
+
+  @override
+  String get privateLinkErrorGeneric =>
+      'Бірдеңе дұрыс болмады. Қайталап көріңіз.';
+
+  @override
+  String get eventMembersTitle => 'Қатысушылар';
+
+  @override
+  String get eventMembersOrganizer => 'Ұйымдастырушы';
+
+  @override
+  String get eventMembersLoading => 'Қатысушылар жүктелуде';
+
+  @override
+  String get eventMembersShowMore => 'Тағы көрсету';
+
+  @override
+  String get eventShare => 'Бөлісу';
+
+  @override
+  String get eventShareAskOrganizer => 'Ұйымдастырушыдан шақыру сұраңыз';
+
+  @override
+  String get eventShareNoLinkTitle => 'Шақыру сілтемесі әлі жоқ';
+
+  @override
+  String get eventShareNoLinkDescription =>
+      'Осы жабық кездесумен бөлісу үшін сілтеме жасаңыз.';
+
+  @override
+  String get eventShareCreateLink => 'Сілтеме жасау';
 
   @override
   String get eventPageMenu => 'Тағы';

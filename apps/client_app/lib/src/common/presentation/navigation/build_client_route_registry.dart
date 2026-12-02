@@ -43,6 +43,9 @@ import 'package:shared/shared.dart';
 /// to sign-in with the pending action `create_event` (BRQ-01 A27, BRQ-04
 /// A1; Story 105.1, D2). Without both arguments its contract has no opener.
 ///
+/// A [PrivateLinkRouteContract] opens the private link screen through
+/// [openPrivateLink] for a signed-in user (Story 106.1).
+///
 /// A [DataExportRouteContract] opens "Download my data" through
 /// [openDataExport] (Story 102.8).
 ///
@@ -77,6 +80,7 @@ ClientRouteRegistry buildClientRouteRegistry(
   void Function(String eventId)? openEvent,
   void Function(CreateEventRouteContract contract)? openCreateEvent,
   void Function(ReportRouteContract contract)? openReport,
+  void Function(String eventId)? openPrivateLink,
   Future<void> Function(PendingIntent intent)? savePendingIntent,
   void Function(Object error, StackTrace stackTrace)? onSaveError,
   Duration saveTimeout = const Duration(seconds: 2),
@@ -200,6 +204,11 @@ ClientRouteRegistry buildClientRouteRegistry(
         registry.open(const SignInRouteContract());
       }
     });
+  }
+  if (openPrivateLink != null) {
+    registry.register<PrivateLinkRouteContract>(
+      (contract) => openPrivateLink(contract.eventId),
+    );
   }
   if (openDataExport != null) {
     registry.register<DataExportRouteContract>(openDataExport);

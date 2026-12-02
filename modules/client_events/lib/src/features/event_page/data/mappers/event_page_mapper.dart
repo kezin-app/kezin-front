@@ -1,5 +1,6 @@
 import 'package:client_events/src/features/event_page/data/api/kezin_event_page_api.dart'
     as api;
+import 'package:client_events/src/features/event_page/domain/entities/event_author_action.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_catalog_place.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_cost_outside.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_image.dart';
@@ -45,9 +46,15 @@ extension EventDetailResponseMapper on api.EventDetailResponse {
           ? null
           : organizer.toEntity(),
       cancelReasonLabel: cancellation?.reasonLabel,
+      returnReason: returnReason,
+      authorActions: [
+        for (final action in availableActions ?? const <String>[])
+          ?EventAuthorAction.fromWire(action),
+      ],
       viewer: viewer?.toEntity(),
       categoryId: category?.id,
       eventType: type,
+      audience: audience,
     );
   }
 }
