@@ -331,6 +331,12 @@ abstract class ClientPreferencesLocalizations {
   /// In en, this message translates to:
   /// **'Report a problem'**
   String get settingsReportProblem;
+
+  /// No description provided for @settingsBlockedUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked users'**
+  String get settingsBlockedUsers;
 }
 
 class _ClientPreferencesLocalizationsDelegate

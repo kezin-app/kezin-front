@@ -59,6 +59,7 @@ class ChatRepositoryImpl implements ChatRepository {
       messageId: stored.messageId,
       createdAt: stored.createdAt,
       authorName: stored.authorName,
+      authorId: stored.authorId,
       authorIsOrganizer: stored.authorIsOrganizer,
       isOwn: true,
       text: stored.text,
@@ -79,6 +80,12 @@ class ChatRepositoryImpl implements ChatRepository {
                 as int? ??
             0,
       );
+
+  @override
+  FutureEither<int> getUnreadTotal() => _call(
+    'getUnreadTotal',
+    () async => (await _remote.getBadge())['unread_chat_messages'] as int? ?? 0,
+  );
 
   Future<Either<Failure, T>> _call<T>(
     String operation,

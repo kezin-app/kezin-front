@@ -130,4 +130,7 @@ class ClientPreferencesLocalizationsEn extends ClientPreferencesLocalizations {
 
   @override
   String get settingsReportProblem => 'Report a problem';
+
+  @override
+  String get settingsBlockedUsers => 'Blocked users';
 }

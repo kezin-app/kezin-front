@@ -86,4 +86,12 @@ class ClientChatsLocalizationsKk extends ClientChatsLocalizations {
 
   @override
   String get chatReadOnlyNotice => 'Чат жаңа ғана жабылды';
+
+  @override
+  String get chatMessageReport => 'Шағымдану';
+
+  @override
+  String chatMessageBlock(String name) {
+    return 'Бұғаттау: $name';
+  }
 }

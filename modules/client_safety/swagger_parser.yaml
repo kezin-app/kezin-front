@@ -25,6 +25,11 @@ swagger_parser:
       output_directory: lib/src/features/reports/data/api
       generation:
         root_api_class_name: KezinReportsApi
+    blocks:
+      schema_path: openapi/blocks.yaml
+      output_directory: lib/src/features/blocks/data/api
+      generation:
+        root_api_class_name: KezinBlocksApi
     evidence_media:
       schema_path: openapi/evidence_media.yaml
       output_directory: lib/src/common/evidence/data/api

@@ -1417,6 +1417,12 @@ abstract class ClientProfileLocalizations {
   /// In en, this message translates to:
   /// **'Report'**
   String get publicProfileReport;
+
+  /// No description provided for @publicProfileBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Block {name}'**
+  String publicProfileBlock(String name);
 }
 
 class _ClientProfileLocalizationsDelegate

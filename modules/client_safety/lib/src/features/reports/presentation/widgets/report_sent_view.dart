@@ -12,11 +12,15 @@ class ReportSentView extends StatelessWidget {
   const ReportSentView({
     required this.receipt,
     required this.onDone,
+    this.blocked = false,
     super.key,
   });
 
   final ReportReceipt receipt;
   final VoidCallback onDone;
+
+  /// The author was blocked as well ("Also block this user").
+  final bool blocked;
 
   @override
   Widget build(BuildContext context) {
@@ -32,6 +36,8 @@ class ReportSentView extends StatelessWidget {
               : l10n.reportSentTitle,
           body: receipt.isExisting
               ? l10n.reportSentExistingBody
+              : blocked
+              ? '${l10n.reportSentBody} ${l10n.reportSentBlocked}'
               : l10n.reportSentBody,
           details: l10n.reportSentDetails(receipt.caseNumber, date),
           doneLabel: l10n.reportSentDone,

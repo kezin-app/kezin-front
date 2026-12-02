@@ -155,5 +155,32 @@
   "appealErrorAlreadyFiled": "Вы уже обжаловали это.",
   "appealErrorNotAllowed": "Это нельзя обжаловать.",
   "appealErrorOffline": "Нет соединения. Обжалование не отправлено.",
-  "caseOpenReply": "Открыть ответ"
+  "caseOpenReply": "Открыть ответ",
+  "blockScreenTitle": "Блокировка",
+  "blockConfirmTitle": "Заблокировать этого человека?",
+  "blockEffects": "Он не увидит ваши встречи, не откроет ссылки на них, не сможет присоединиться, пригласить вас или написать вам. Его сообщения будут скрыты для вас. Ему об этом не сообщат.",
+  "blockConfirm": "Заблокировать",
+  "blockedTitle": "Человек заблокирован",
+  "blockedBody": "Он больше не связан с вами и вашими встречами. Разблокировать можно в настройках.",
+  "blockAlsoReport": "Также пожаловаться",
+  "blockSnackbar": "{name} заблокирован",
+  "@blockSnackbar": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "blockUndo": "Отменить",
+  "blockErrorNotAllowed": "Этого человека нельзя заблокировать.",
+  "blockErrorSelf": "Нельзя заблокировать себя.",
+  "blockErrorNotFound": "Этот человек больше недоступен.",
+  "blockErrorOffline": "Нет соединения. Для блокировки нужна сеть.",
+  "blockErrorGeneric": "Не получилось. Попробуйте ещё раз.",
+  "blockedUsersTitle": "Заблокированные",
+  "blockedUsersEmptyTitle": "Нет заблокированных",
+  "blockedUsersEmptyDescription": "Здесь появятся люди, которых вы заблокируете.",
+  "blockedUsersUnblock": "Разблокировать",
+  "reportFormAlsoBlock": "Также заблокировать пользователя",
+  "reportSentBlocked": "Человек тоже заблокирован."
 }

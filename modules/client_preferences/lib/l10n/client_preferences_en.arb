@@ -91,5 +91,6 @@
   "@dismiss": {"description": "Closes a Dialog without doing anything."},
   "settingsDownloadData": "Download my data",
   "@settingsDownloadData": {"description": "Row that opens the data export (BRQ-02 S6)."},
-  "settingsReportProblem": "Report a problem"
+  "settingsReportProblem": "Report a problem",
+  "settingsBlockedUsers": "Blocked users"
 }

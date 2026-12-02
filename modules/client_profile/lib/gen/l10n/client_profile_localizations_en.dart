@@ -792,4 +792,9 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
 
   @override
   String get publicProfileReport => 'Report';
+
+  @override
+  String publicProfileBlock(String name) {
+    return 'Block $name';
+  }
 }

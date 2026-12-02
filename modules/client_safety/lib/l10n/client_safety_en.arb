@@ -169,5 +169,32 @@
   "appealErrorAlreadyFiled": "You already appealed this.",
   "appealErrorNotAllowed": "This cannot be appealed.",
   "appealErrorOffline": "No connection. The appeal was not sent.",
-  "caseOpenReply": "Open reply"
+  "caseOpenReply": "Open reply",
+  "blockScreenTitle": "Block",
+  "blockConfirmTitle": "Block this person?",
+  "blockEffects": "They will not see your events, open your event links, join them, invite you or message you. Their messages are hidden for you. They are not told.",
+  "blockConfirm": "Block",
+  "blockedTitle": "Person blocked",
+  "blockedBody": "They no longer reach you or your events. You can unblock them in Settings.",
+  "blockAlsoReport": "Also report",
+  "blockSnackbar": "{name} is blocked",
+  "@blockSnackbar": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "blockUndo": "Undo",
+  "blockErrorNotAllowed": "This person cannot be blocked.",
+  "blockErrorSelf": "You cannot block yourself.",
+  "blockErrorNotFound": "This person is no longer available.",
+  "blockErrorOffline": "No connection. Blocking needs the network.",
+  "blockErrorGeneric": "This did not work. Try again.",
+  "blockedUsersTitle": "Blocked users",
+  "blockedUsersEmptyTitle": "No blocked users",
+  "blockedUsersEmptyDescription": "People you block will appear here.",
+  "blockedUsersUnblock": "Unblock",
+  "reportFormAlsoBlock": "Also block this user",
+  "reportSentBlocked": "The person is blocked too."
 }

@@ -155,5 +155,32 @@
   "appealErrorAlreadyFiled": "Сіз бұған апелляция бердіңіз.",
   "appealErrorNotAllowed": "Бұған апелляция беруге болмайды.",
   "appealErrorOffline": "Байланыс жоқ. Апелляция жіберілмеді.",
-  "caseOpenReply": "Жауапты ашу"
+  "caseOpenReply": "Жауапты ашу",
+  "blockScreenTitle": "Бұғаттау",
+  "blockConfirmTitle": "Бұл адамды бұғаттайсыз ба?",
+  "blockEffects": "Ол сіздің кездесулеріңізді көрмейді, оларға сілтемелерді аша алмайды, қосыла алмайды, сізді шақыра немесе сізге жаза алмайды. Оның хабарламалары сіз үшін жасырылады. Оған бұл туралы айтылмайды.",
+  "blockConfirm": "Бұғаттау",
+  "blockedTitle": "Адам бұғатталды",
+  "blockedBody": "Ол енді сізбен және кездесулеріңізбен байланыса алмайды. Бұғаттан баптаулардан шығаруға болады.",
+  "blockAlsoReport": "Шағымдану да",
+  "blockSnackbar": "{name} бұғатталды",
+  "@blockSnackbar": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "blockUndo": "Болдырмау",
+  "blockErrorNotAllowed": "Бұл адамды бұғаттауға болмайды.",
+  "blockErrorSelf": "Өзіңізді бұғаттай алмайсыз.",
+  "blockErrorNotFound": "Бұл адам енді қолжетімді емес.",
+  "blockErrorOffline": "Байланыс жоқ. Бұғаттау үшін желі керек.",
+  "blockErrorGeneric": "Болмады. Қайта көріңіз.",
+  "blockedUsersTitle": "Бұғатталғандар",
+  "blockedUsersEmptyTitle": "Бұғатталғандар жоқ",
+  "blockedUsersEmptyDescription": "Сіз бұғаттаған адамдар осында көрінеді.",
+  "blockedUsersUnblock": "Бұғаттан шығару",
+  "reportFormAlsoBlock": "Пайдаланушыны да бұғаттау",
+  "reportSentBlocked": "Адам да бұғатталды."
 }

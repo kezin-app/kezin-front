@@ -22,6 +22,9 @@ abstract interface class ChatRemoteDataSource {
   });
 
   Future<DataMap> updateReadMarker(String chatId, String lastReadMessageId);
+
+  /// `plans_get_badge`.
+  Future<DataMap> getBadge();
 }
 
 @Singleton(as: ChatRemoteDataSource)
@@ -82,6 +85,12 @@ class ChatRemoteDataSourceImpl implements ChatRemoteDataSource {
       '/v1/chats/${Uri.encodeComponent(chatId)}/read-marker',
       data: {'last_read_message_id': lastReadMessageId},
     );
+    return response.data ?? const {};
+  }
+
+  @override
+  Future<DataMap> getBadge() async {
+    final response = await _client.get<DataMap>('/v1/plans/badge');
     return response.data ?? const {};
   }
 }

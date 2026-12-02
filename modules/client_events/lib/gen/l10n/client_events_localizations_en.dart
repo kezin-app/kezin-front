@@ -1424,4 +1424,9 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get invitationGone => 'This invitation is no longer active.';
+
+  @override
+  String eventPageChatEntryUnread(String count) {
+    return 'Chat · $count';
+  }
 }

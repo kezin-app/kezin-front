@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:client_safety/src/common/blocking/domain/repositories/user_blocker.dart';
 import 'package:client_safety/src/common/evidence/domain/repositories/evidence_repository.dart';
 import 'package:client_safety/src/features/reports/domain/analytics/reports_events.dart';
 import 'package:client_safety/src/features/reports/domain/entities/report_draft.dart';
@@ -16,32 +17,50 @@ import 'package:injectable/injectable.dart';
 /// that opened a new case is counted as the anonymous `report` counter
 /// (BRQ-14 S4). Without a network the draft is kept on the device and sent
 /// later by `FlushPendingReportsUseCase`; no acknowledgment is shown until
-/// the server's receipt.
+/// the server's receipt. With `alsoBlockUserId` the author of a reported
+/// message is blocked after the receipt (BRQ-09 S2, A8).
 @lazySingleton
 class SubmitReportUseCase extends UseCase<SubmitReportOutcome, ReportDraft> {
-  SubmitReportUseCase(this._reports, this._evidence, this._pending);
+  SubmitReportUseCase(
+    this._reports,
+    this._evidence,
+    this._pending,
+    this._blocker,
+  );
 
   final ReportsRepository _reports;
   final EvidenceRepository _evidence;
   final PendingReportsStore _pending;
+  final UserBlocker _blocker;
 
   @override
   FutureEither<SubmitReportOutcome> call(ReportDraft params) async {
     try {
       final sent = await send(params);
-      return await sent.fold((failure) async {
-        if (failure is NoConnectionFailure || failure is TimeoutFailure) {
-          final queued = await _pending.add(params);
-          return queued.fold<Either<Failure, SubmitReportOutcome>>(
-            Left.new,
-            (_) => const Right(ReportQueued()),
+      return await sent.fold(
+        (failure) async {
+          if (failure is NoConnectionFailure || failure is TimeoutFailure) {
+            final queued = await _pending.add(params);
+            return queued.fold<Either<Failure, SubmitReportOutcome>>(
+              Left.new,
+              (_) => const Right(ReportQueued()),
+            );
+          }
+          unawaited(
+            Analytics.track(ReportsUseCaseEvent.failure('submit', failure)),
           );
-        }
-        unawaited(
-          Analytics.track(ReportsUseCaseEvent.failure('submit', failure)),
-        );
-        return Left(failure);
-      }, (receipt) => Future.value(Right(ReportSent(receipt))));
+          return Left(failure);
+        },
+        (receipt) async {
+          // "Also block" is a separate call (R6); a failed block does not
+          // undo the report, and the user can block from the profile.
+          final blockId = params.alsoBlockUserId;
+          final blocked = blockId == null
+              ? false
+              : (await _blocker.block(blockId)).isRight();
+          return Right(ReportSent(receipt, blocked: blocked));
+        },
+      );
     } on Object {
       return Left(UnknownFailure(source: '$runtimeType'));
     }
