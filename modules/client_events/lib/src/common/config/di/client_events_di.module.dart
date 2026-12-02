@@ -182,10 +182,14 @@ import 'package:client_events/src/features/event_page/domain/usecases/cancel_joi
     as _i653;
 import 'package:client_events/src/features/event_page/domain/usecases/confirm_attendance_use_case.dart'
     as _i326;
+import 'package:client_events/src/features/event_page/domain/usecases/decline_invitation_use_case.dart'
+    as _i434;
 import 'package:client_events/src/features/event_page/domain/usecases/get_event_page_use_case.dart'
     as _i748;
 import 'package:client_events/src/features/event_page/domain/usecases/get_my_participation_use_case.dart'
     as _i59;
+import 'package:client_events/src/features/event_page/domain/usecases/get_received_invitation_use_case.dart'
+    as _i347;
 import 'package:client_events/src/features/event_page/domain/usecases/join_event_use_case.dart'
     as _i189;
 import 'package:client_events/src/features/event_page/domain/usecases/join_waitlist_use_case.dart'
@@ -196,6 +200,8 @@ import 'package:client_events/src/features/event_page/domain/usecases/leave_wait
     as _i230;
 import 'package:client_events/src/features/event_page/domain/usecases/list_event_members_use_case.dart'
     as _i11;
+import 'package:client_events/src/features/event_page/domain/usecases/report_invitation_spam_use_case.dart'
+    as _i813;
 import 'package:client_events/src/features/event_page/domain/usecases/set_event_saved_use_case.dart'
     as _i1005;
 import 'package:client_events/src/features/event_page/domain/usecases/share_event_use_case.dart'
@@ -210,6 +216,8 @@ import 'package:client_events/src/features/event_page/presentation/blocs/event_s
     as _i692;
 import 'package:client_events/src/features/event_page/presentation/blocs/participation/participation_bloc.dart'
     as _i46;
+import 'package:client_events/src/features/event_page/presentation/blocs/received_invitation/received_invitation_bloc.dart'
+    as _i264;
 import 'package:client_events/src/features/sharing/domain/usecases/create_private_link_use_case.dart'
     as _i471;
 import 'package:client_events/src/features/sharing/domain/usecases/get_invitation_quota_use_case.dart'
@@ -526,6 +534,16 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
         gh<_i221.SystemShare>(),
       ),
     );
+    gh.lazySingleton<_i434.DeclineInvitationUseCase>(
+      () => _i434.DeclineInvitationUseCase(gh<_i683.InvitationRepository>()),
+    );
+    gh.lazySingleton<_i347.GetReceivedInvitationUseCase>(
+      () =>
+          _i347.GetReceivedInvitationUseCase(gh<_i683.InvitationRepository>()),
+    );
+    gh.lazySingleton<_i813.ReportInvitationSpamUseCase>(
+      () => _i813.ReportInvitationSpamUseCase(gh<_i683.InvitationRepository>()),
+    );
     gh.lazySingleton<_i471.CreatePrivateLinkUseCase>(
       () => _i471.CreatePrivateLinkUseCase(gh<_i683.InvitationRepository>()),
     );
@@ -635,6 +653,17 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
         gh<_i864.UpdatePrivateLinkUseCase>(),
         gh<_i638.RegeneratePrivateLinkUseCase>(),
         gh<_i635.RevokePrivateLinkUseCase>(),
+      ),
+    );
+    gh.factoryParam<_i264.ReceivedInvitationBloc, String, dynamic>(
+      (
+        eventId,
+        _,
+      ) => _i264.ReceivedInvitationBloc(
+        eventId,
+        gh<_i347.GetReceivedInvitationUseCase>(),
+        gh<_i434.DeclineInvitationUseCase>(),
+        gh<_i813.ReportInvitationSpamUseCase>(),
       ),
     );
     gh.factoryParam<_i806.PrivateInviteBloc, String, dynamic>(

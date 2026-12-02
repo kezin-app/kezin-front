@@ -1423,4 +1423,23 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   @override
   String get eventWaitlistClosed =>
       'Встреча началась, перевод больше недоступен.';
+
+  @override
+  String invitationFrom(String name) {
+    return '$name приглашает вас';
+  }
+
+  @override
+  String get invitationDecline => 'Отклонить';
+
+  @override
+  String get invitationReport => 'Пожаловаться';
+
+  @override
+  String invitationReported(String number) {
+    return 'Жалоба отправлена. Обращение $number';
+  }
+
+  @override
+  String get invitationGone => 'Это приглашение больше не действует.';
 }

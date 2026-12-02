@@ -387,5 +387,10 @@
   "eventWaitlistPromoteDescription": "Человек получит место вне очереди и узнает об этом.",
   "eventWaitlistPromoted": "{name} теперь участвует",
   "eventWaitlistFull": "Нет свободного места, чтобы перевести человека.",
-  "eventWaitlistClosed": "Встреча началась, перевод больше недоступен."
+  "eventWaitlistClosed": "Встреча началась, перевод больше недоступен.",
+  "invitationFrom": "{name} приглашает вас",
+  "invitationDecline": "Отклонить",
+  "invitationReport": "Пожаловаться",
+  "invitationReported": "Жалоба отправлена. Обращение {number}",
+  "invitationGone": "Это приглашение больше не действует."
 }

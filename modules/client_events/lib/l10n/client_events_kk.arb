@@ -387,5 +387,10 @@
   "eventWaitlistPromoteDescription": "Адам кезектен тыс орын алады және бұл туралы хабарланады.",
   "eventWaitlistPromoted": "{name} енді қатысады",
   "eventWaitlistFull": "Адамды ауыстыруға бос орын жоқ.",
-  "eventWaitlistClosed": "Кездесу басталды, енді ауыстыруға болмайды."
+  "eventWaitlistClosed": "Кездесу басталды, енді ауыстыруға болмайды.",
+  "invitationFrom": "{name} сізді шақырады",
+  "invitationDecline": "Бас тарту",
+  "invitationReport": "Шағымдану",
+  "invitationReported": "Шағым жіберілді. Өтініш {number}",
+  "invitationGone": "Бұл шақыру енді жарамсыз."
 }

@@ -2431,6 +2431,36 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'The event started, so nobody can be promoted.'**
   String get eventWaitlistClosed;
+
+  /// The sender of an invitation on the event page (BRQ-07 S4 step 2).
+  ///
+  /// In en, this message translates to:
+  /// **'{name} invited you'**
+  String invitationFrom(String name);
+
+  /// Declines the invitation silently (R9).
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get invitationDecline;
+
+  /// One-tap spam report (R10).
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get invitationReport;
+
+  /// Snackbar with the case number (AC12).
+  ///
+  /// In en, this message translates to:
+  /// **'Report sent. Case {number}'**
+  String invitationReported(String number);
+
+  /// Refusal INVITATION_NOT_ACTIVE or INVITATION_NOT_FOUND.
+  ///
+  /// In en, this message translates to:
+  /// **'This invitation is no longer active.'**
+  String get invitationGone;
 }
 
 class _ClientEventsLocalizationsDelegate

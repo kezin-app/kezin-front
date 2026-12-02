@@ -1410,4 +1410,23 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   @override
   String get eventWaitlistClosed =>
       'Кездесу басталды, енді ауыстыруға болмайды.';
+
+  @override
+  String invitationFrom(String name) {
+    return '$name сізді шақырады';
+  }
+
+  @override
+  String get invitationDecline => 'Бас тарту';
+
+  @override
+  String get invitationReport => 'Шағымдану';
+
+  @override
+  String invitationReported(String number) {
+    return 'Шағым жіберілді. Өтініш $number';
+  }
+
+  @override
+  String get invitationGone => 'Бұл шақыру енді жарамсыз.';
 }
