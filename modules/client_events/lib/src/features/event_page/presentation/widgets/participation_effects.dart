@@ -41,6 +41,11 @@ class ParticipationEffects extends StatelessWidget {
         listener: (context, state) => unawaited(_askGender(context)),
       ),
       BlocListener<ParticipationBloc, ParticipationState>(
+        listenWhen: (previous, current) =>
+            previous.confirmPrompts != current.confirmPrompts,
+        listener: (context, state) => unawaited(_askConfirmation(context)),
+      ),
+      BlocListener<ParticipationBloc, ParticipationState>(
         listenWhen: (previous, current) => previous.changes != current.changes,
         listener: (context, state) => context.read<EventPageBloc>().add(
           const EventPageEvent.refreshed(),
@@ -83,6 +88,26 @@ class ParticipationEffects extends StatelessWidget {
     ParticipationAction.confirm => const ParticipationEvent.confirmed(),
     null => null,
   };
+
+  /// The event starts within 24 h: confirm right after the join (BRQ-05 A9).
+  Future<void> _askConfirmation(BuildContext context) async {
+    final l10n = context.l10n;
+    final bloc = context.read<ParticipationBloc>();
+    final confirmed = await KezinAlert.show<bool>(
+      context,
+      title: l10n.eventActionConfirmPromptTitle,
+      description: l10n.eventActionConfirmPromptDescription,
+      primaryAction: KezinOverlayAction<bool>(
+        label: l10n.eventActionConfirm,
+        value: true,
+      ),
+      secondaryAction: KezinOverlayAction<bool>(
+        label: l10n.eventActionConfirmLater,
+        value: false,
+      ),
+    );
+    if (confirmed ?? false) bloc.add(const ParticipationEvent.confirmed());
+  }
 
   Future<void> _askGender(BuildContext context) async {
     final l10n = context.l10n;

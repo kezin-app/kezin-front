@@ -1,0 +1,236 @@
+openapi: 3.1.0
+info:
+  title: Kezin API
+  version: 0.1.0
+  description: 'Slice of the Kezin contract (backend docs/api/openapi.yaml) for Story 105.4: events_create_event
+    (create and publish the device Draft). Enums are plain strings; the response is reduced to the event
+    id and state, the outcome, the join policy switch and the warnings. Unknown keys are accepted. To
+    update, replace the slice and run `dart run swagger_parser`.'
+servers:
+- url: https://api.kezin.kz
+tags:
+- name: events
+  description: Operations of the events module.
+paths:
+  /v1/events:
+    post:
+      operationId: events_create_event
+      tags:
+      - events
+      summary: Create and publish an event
+      description: 'Publishes the device Draft. Errors: PHONE_VERIFICATION_REQUIRED, ORGANIZER_ACKNOWLEDGMENT_REQUIRED,
+        ORGANIZING_RESTRICTED, ACCOUNT_SUSPENDED (403), EVENT_* validation (422), EVENT_CONTENT_PROHIBITED
+        (422, rule P19), RATE_LIMITED (429), DEPENDENCY_UNAVAILABLE (503). Trace: BRQ-04 S1, S4, S5, A5,
+        A17, A19, A24.'
+      security:
+      - UserBearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EventCreateRequest'
+      responses:
+        '201':
+          description: Created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventPublishResponse'
+components:
+  schemas:
+    GeoPoint:
+      type: object
+      additionalProperties: true
+      required:
+      - lat
+      - lng
+      properties:
+        lat:
+          type: number
+        lng:
+          type: number
+    Address:
+      type: object
+      additionalProperties: true
+      required:
+      - text
+      - point
+      properties:
+        text:
+          type: string
+        point:
+          $ref: '#/components/schemas/GeoPoint'
+    EventLocationInput:
+      type: object
+      additionalProperties: true
+      required:
+      - place_id
+      - address
+      properties:
+        place_id:
+          type:
+          - string
+          - 'null'
+        address:
+          oneOf:
+          - $ref: '#/components/schemas/Address'
+          - type: 'null'
+    EventMeetingPointInput:
+      type: object
+      additionalProperties: true
+      required:
+      - address
+      - note
+      properties:
+        address:
+          $ref: '#/components/schemas/Address'
+        note:
+          type:
+          - string
+          - 'null'
+    EventRestrictionInput:
+      type: object
+      additionalProperties: true
+      required:
+      - age_min
+      - age_max
+      - gender
+      - justification
+      properties:
+        age_min:
+          type:
+          - integer
+          - 'null'
+        age_max:
+          type:
+          - integer
+          - 'null'
+        gender:
+          type:
+          - string
+          - 'null'
+        justification:
+          type: string
+    EventAttributesInput:
+      type: object
+      additionalProperties: true
+      properties:
+        skill_level:
+          type:
+          - string
+          - 'null'
+        equipment:
+          type:
+          - string
+          - 'null'
+    EventPhotoInput:
+      type: object
+      additionalProperties: true
+      required:
+      - media_id
+      - alt_text
+      properties:
+        media_id:
+          type: string
+        alt_text:
+          type: string
+    EventCreateRequest:
+      type: object
+      additionalProperties: true
+      required:
+      - client_draft_id
+      - type
+      - title
+      - description
+      - category_id
+      - languages
+      - start_at
+      - end_at
+      - city_id
+      - location
+      - capacity
+      - join_policy
+      properties:
+        client_draft_id:
+          type: string
+        type:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        category_id:
+          type: string
+        languages:
+          type: array
+          items:
+            type: string
+        start_at:
+          type: string
+        end_at:
+          type: string
+        city_id:
+          type: string
+        location:
+          $ref: '#/components/schemas/EventLocationInput'
+        meeting_point:
+          oneOf:
+          - $ref: '#/components/schemas/EventMeetingPointInput'
+          - type: 'null'
+        capacity:
+          type: integer
+        join_policy:
+          type: string
+        restriction:
+          oneOf:
+          - $ref: '#/components/schemas/EventRestrictionInput'
+          - type: 'null'
+        attributes:
+          oneOf:
+          - $ref: '#/components/schemas/EventAttributesInput'
+          - type: 'null'
+        photos:
+          type: array
+          items:
+            $ref: '#/components/schemas/EventPhotoInput'
+    PublishedEvent:
+      type: object
+      additionalProperties: true
+      required:
+      - event_id
+      - state
+      properties:
+        event_id:
+          type: string
+        state:
+          type: string
+    EventWarning:
+      type: object
+      additionalProperties: true
+      required:
+      - code
+      properties:
+        code:
+          type: string
+        message:
+          type:
+          - string
+          - 'null'
+    EventPublishResponse:
+      type: object
+      additionalProperties: true
+      required:
+      - event
+      - outcome
+      properties:
+        event:
+          $ref: '#/components/schemas/PublishedEvent'
+        outcome:
+          type: string
+        join_policy_adjusted:
+          type: boolean
+        warnings:
+          type: array
+          items:
+            $ref: '#/components/schemas/EventWarning'

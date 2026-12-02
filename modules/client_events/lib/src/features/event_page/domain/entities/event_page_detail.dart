@@ -36,6 +36,7 @@ class EventPageDetail extends Equatable {
     this.costOutside,
     this.organizer,
     this.cancelReasonLabel,
+    this.returnReason,
     this.viewer,
     this.categoryId,
     this.eventType,
@@ -75,6 +76,9 @@ class EventPageDetail extends Equatable {
   final EventCostOutside? costOutside;
   final EventOrganizerInfo? organizer;
   final String? cancelReasonLabel;
+
+  /// Why a moderator returned the event to Draft (BRQ-04 S4.2).
+  final String? returnReason;
 
   /// The signed-in viewer's own state; null for a guest (Story 104.2).
   final EventViewer? viewer;
@@ -125,6 +129,7 @@ class EventPageDetail extends Equatable {
     costOutside,
     organizer,
     cancelReasonLabel,
+    returnReason,
     viewer,
     categoryId,
     eventType,

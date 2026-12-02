@@ -32,74 +32,90 @@ class EventActionBar extends StatelessWidget {
   final DateTime Function() clock;
 
   @override
-  Widget build(BuildContext context) =>
-      BlocBuilder<ParticipationBloc, ParticipationState>(
-        builder: (context, state) {
-          final action = resolveEventAction(
-            event: event,
-            mine: state.mine,
-            now: clock(),
-          );
-          if (action is EventActionNone) return const SizedBox.shrink();
-          return DecoratedBox(
-            decoration: BoxDecoration(color: context.kezinColors.surface),
-            child: SafeArea(
-              top: false,
-              child: Padding(
-                padding: const EdgeInsets.all(KezinSpacing.spacing16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: KezinSpacing.spacing12,
-                  children: [
-                    switch (action) {
-                      EventActionJoin(:final isGuest, :final restriction) =>
-                        _JoinArea(
-                          loading: state.running == ParticipationAction.join,
-                          restriction: restriction,
-                          onPressed: isGuest
-                              ? onGuestAction
-                              : () => context.read<ParticipationBloc>().add(
-                                  ParticipationEvent.joinPressed(
-                                    categoryId: event.categoryId,
-                                    eventType: event.eventType,
-                                  ),
-                                ),
-                          onAppeal: onAppeal,
-                        ),
-                      EventActionJoinWaitlist(:final isGuest) => _WaitlistArea(
-                        loading:
-                            state.running == ParticipationAction.joinWaitlist,
-                        onPressed: isGuest
-                            ? onGuestAction
-                            : () => context.read<ParticipationBloc>().add(
-                                const ParticipationEvent.waitlistJoinPressed(),
-                              ),
-                      ),
-                      EventActionRestricted() => _StatusText(
-                        text: _restrictedText(context, event.restrictionLabel),
-                      ),
-                      EventActionRequested() => _StatusText(
-                        text: context.l10n.eventActionRequested,
-                      ),
-                      EventActionWaitlisted(:final position) => _StatusText(
-                        text: position == null
-                            ? context.l10n.eventActionWaitlisted
-                            : context.l10n.eventActionWaitlistedPosition(
-                                position,
-                              ),
-                      ),
-                      EventActionGoing() => _StatusText(
-                        text: context.l10n.eventActionGoing,
-                      ),
-                      EventActionNone() => const SizedBox.shrink(),
-                    },
-                  ],
-                ),
-              ),
-            ),
-          );
-        },
+  Widget build(
+    BuildContext context,
+  ) => BlocBuilder<ParticipationBloc, ParticipationState>(
+    builder: (context, state) {
+      final action = resolveEventAction(
+        event: event,
+        mine: state.mine,
+        now: clock(),
       );
+      if (action is EventActionNone) return const SizedBox.shrink();
+      return DecoratedBox(
+        decoration: BoxDecoration(color: context.kezinColors.surface),
+        child: SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.all(KezinSpacing.spacing16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: KezinSpacing.spacing12,
+              children: [
+                switch (action) {
+                  EventActionJoin(:final isGuest, :final restriction) =>
+                    _JoinArea(
+                      loading: state.running == ParticipationAction.join,
+                      restriction: restriction,
+                      onPressed: isGuest
+                          ? onGuestAction
+                          : () => context.read<ParticipationBloc>().add(
+                              ParticipationEvent.joinPressed(
+                                categoryId: event.categoryId,
+                                eventType: event.eventType,
+                              ),
+                            ),
+                      onAppeal: onAppeal,
+                    ),
+                  EventActionJoinWaitlist(:final isGuest) => _WaitlistArea(
+                    loading: state.running == ParticipationAction.joinWaitlist,
+                    onPressed: isGuest
+                        ? onGuestAction
+                        : () => context.read<ParticipationBloc>().add(
+                            const ParticipationEvent.waitlistJoinPressed(),
+                          ),
+                  ),
+                  EventActionRestricted() => _StatusText(
+                    text: _restrictedText(context, event.restrictionLabel),
+                  ),
+                  EventActionRequested(:final restriction) => _RequestedArea(
+                    loading: state.running == ParticipationAction.cancelRequest,
+                    restriction: restriction,
+                    onCancel: () => context.read<ParticipationBloc>().add(
+                      const ParticipationEvent.requestCancelled(),
+                    ),
+                    onAppeal: onAppeal,
+                  ),
+                  EventActionWaitlisted(:final position) => _WaitlistedArea(
+                    position: position,
+                    loading: state.running == ParticipationAction.leaveWaitlist,
+                    onLeave: () => context.read<ParticipationBloc>().add(
+                      const ParticipationEvent.waitlistLeft(),
+                    ),
+                  ),
+                  EventActionGoing(
+                    :final canConfirm,
+                    :final isConfirmed,
+                    :final needsReconfirm,
+                  ) =>
+                    _GoingArea(
+                      canConfirm: canConfirm,
+                      isConfirmed: isConfirmed,
+                      needsReconfirm: needsReconfirm,
+                      loading: state.running == ParticipationAction.confirm,
+                      onConfirm: () => context.read<ParticipationBloc>().add(
+                        const ParticipationEvent.confirmed(),
+                      ),
+                    ),
+                  EventActionNone() => const SizedBox.shrink(),
+                },
+              ],
+            ),
+          ),
+        ),
+      );
+    },
+  );
 }
 
 String _restrictedText(BuildContext context, String? label) => label == null
@@ -124,6 +140,75 @@ class _StatusText extends StatelessWidget {
   );
 }
 
+/// The viewer's reliability restriction: the reason and, when it can be
+/// appealed, "Appeal" (BRQ-05 A3, R10).
+class _RestrictionNotice extends StatelessWidget {
+  const _RestrictionNotice({required this.restriction, required this.onAppeal});
+
+  final ReliabilityRestrictionNotice restriction;
+  final ValueChanged<String> onAppeal;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: KezinSpacing.spacing12,
+      children: [
+        Text(
+          l10n.eventActionRestrictionNotice(restriction.reason),
+          style: context.kezinText.bodyMedium?.copyWith(
+            color: context.kezinColors.onSurfaceVariant,
+          ),
+        ),
+        if (restriction.appealable)
+          KezinButton(
+            label: l10n.eventActionAppeal,
+            type: KezinButtonType.text,
+            onPressed: () => onAppeal(restriction.decisionId),
+          ),
+      ],
+    );
+  }
+}
+
+/// "Request sent" with "Cancel request" (BRQ-05 S2 steps 1 and 3); under the
+/// reliability restriction the reason and "Appeal" too (A3, R10).
+class _RequestedArea extends StatelessWidget {
+  const _RequestedArea({
+    required this.loading,
+    required this.restriction,
+    required this.onCancel,
+    required this.onAppeal,
+  });
+
+  final bool loading;
+  final ReliabilityRestrictionNotice? restriction;
+  final VoidCallback onCancel;
+  final ValueChanged<String> onAppeal;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final restriction = this.restriction;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: KezinSpacing.spacing12,
+      children: [
+        _StatusText(text: l10n.eventActionRequested),
+        if (restriction != null)
+          _RestrictionNotice(restriction: restriction, onAppeal: onAppeal),
+        KezinButton(
+          label: l10n.eventActionCancelRequest,
+          type: KezinButtonType.outlined,
+          loading: loading,
+          onPressed: onCancel,
+        ),
+      ],
+    );
+  }
+}
+
 class _JoinArea extends StatelessWidget {
   const _JoinArea({
     required this.loading,
@@ -145,24 +230,99 @@ class _JoinArea extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: KezinSpacing.spacing12,
       children: [
-        if (restriction != null) ...[
-          Text(
-            l10n.eventActionRestrictionNotice(restriction.reason),
-            style: context.kezinText.bodyMedium?.copyWith(
-              color: context.kezinColors.onSurfaceVariant,
-            ),
-          ),
-          if (restriction.appealable)
-            KezinButton(
-              label: l10n.eventActionAppeal,
-              type: KezinButtonType.text,
-              onPressed: () => onAppeal(restriction.decisionId),
-            ),
-        ],
+        if (restriction != null)
+          _RestrictionNotice(restriction: restriction, onAppeal: onAppeal),
         KezinButton(
           label: l10n.eventActionJoin,
           loading: loading,
           onPressed: onPressed,
+        ),
+      ],
+    );
+  }
+}
+
+/// The waitlist place with its position and "Leave waitlist" (BRQ-05 S3).
+/// "You are going" with "I'm coming" inside the 24 h window (BRQ-05 S4,
+/// R7), "Confirmed" once given, and a request to confirm again after the
+/// Organizer changed date, time or place (A8).
+class _GoingArea extends StatelessWidget {
+  const _GoingArea({
+    required this.canConfirm,
+    required this.isConfirmed,
+    required this.needsReconfirm,
+    required this.loading,
+    required this.onConfirm,
+  });
+
+  final bool canConfirm;
+  final bool isConfirmed;
+  final bool needsReconfirm;
+  final bool loading;
+  final VoidCallback onConfirm;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: KezinSpacing.spacing12,
+      children: [
+        _StatusText(
+          text: isConfirmed
+              ? l10n.eventActionGoingConfirmed
+              : l10n.eventActionGoing,
+        ),
+        if (needsReconfirm)
+          Text(
+            l10n.eventActionReconfirmHint,
+            textAlign: TextAlign.center,
+            style: context.kezinText.bodyMedium?.copyWith(
+              color: context.kezinColors.onSurfaceVariant,
+            ),
+          ),
+        if (canConfirm)
+          KezinButton(
+            label: needsReconfirm
+                ? l10n.eventActionReconfirm
+                : l10n.eventActionConfirm,
+            loading: loading,
+            onPressed: onConfirm,
+          ),
+      ],
+    );
+  }
+}
+
+class _WaitlistedArea extends StatelessWidget {
+  const _WaitlistedArea({
+    required this.position,
+    required this.loading,
+    required this.onLeave,
+  });
+
+  final int? position;
+  final bool loading;
+  final VoidCallback onLeave;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final position = this.position;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: KezinSpacing.spacing12,
+      children: [
+        _StatusText(
+          text: position == null
+              ? l10n.eventActionWaitlisted
+              : l10n.eventActionWaitlistedPosition(position),
+        ),
+        KezinButton(
+          label: l10n.eventActionLeaveWaitlist,
+          type: KezinButtonType.outlined,
+          loading: loading,
+          onPressed: onLeave,
         ),
       ],
     );

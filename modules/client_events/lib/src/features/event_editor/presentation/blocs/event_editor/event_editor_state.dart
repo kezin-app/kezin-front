@@ -29,5 +29,11 @@ sealed class EventEditorState with _$EventEditorState {
 
     /// Photos uploading or refused, not yet part of the Draft.
     @Default(<PhotoUpload>[]) List<PhotoUpload> uploads,
+
+    /// The publication in flight or its failure.
+    @Default(StateStatus.initial()) StateStatus publishStatus,
+
+    /// Set once the server accepted the event.
+    PublishResult? published,
   }) = _EventEditorState;
 }

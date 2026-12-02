@@ -134,7 +134,7 @@ abstract class SharedLocalizations {
   /// No description provided for @errorSecureConnection.
   ///
   /// In en, this message translates to:
-  /// **'A secure connection could not be established.'**
+  /// **'A connection to the server could not be established.'**
   String get errorSecureConnection;
 
   /// No description provided for @errorInvalidResponse.
