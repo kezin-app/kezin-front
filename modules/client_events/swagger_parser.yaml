@@ -34,6 +34,11 @@ swagger_parser:
       output_directory: lib/src/features/event_page/data/api
       generation:
         root_api_class_name: KezinEventPageApi
+    event_requests:
+      schema_path: openapi/event_requests.yaml
+      output_directory: lib/src/features/event_organizer/data/api/event_requests
+      generation:
+        root_api_class_name: KezinEventRequestsApi
     event_cancel:
       schema_path: openapi/event_cancel.yaml
       output_directory: lib/src/features/event_editor/data/api/event_cancel
