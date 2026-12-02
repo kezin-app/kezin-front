@@ -64,8 +64,6 @@ import 'package:client_events/src/features/event_editor/data/repositories/event_
     as _i518;
 import 'package:client_events/src/features/event_editor/data/repositories/local_event_draft_repository.dart'
     as _i514;
-import 'package:client_events/src/features/event_editor/data/repositories/my_event_drafts_source_impl.dart'
-    as _i536;
 import 'package:client_events/src/features/event_editor/data/services/image_picker_event_photo_picker.dart'
     as _i733;
 import 'package:client_events/src/features/event_editor/domain/repositories/event_cancel_repository.dart'
@@ -83,7 +81,7 @@ import 'package:client_events/src/features/event_editor/domain/repositories/even
 import 'package:client_events/src/features/event_editor/domain/repositories/event_publish_repository.dart'
     as _i404;
 import 'package:client_events/src/features/event_editor/domain/usecases/cancel_event_use_case.dart'
-    as _i950;
+    as _i951;
 import 'package:client_events/src/features/event_editor/domain/usecases/discard_event_draft_use_case.dart'
     as _i200;
 import 'package:client_events/src/features/event_editor/domain/usecases/duplicate_event_use_case.dart'
@@ -122,20 +120,38 @@ import 'package:client_events/src/features/event_editor/presentation/blocs/place
     as _i752;
 import 'package:client_events/src/features/event_organizer/data/api/event_requests/kezin_event_requests_api.dart'
     as _i427;
+import 'package:client_events/src/features/event_organizer/data/datasources/event_roster_remote_data_source.dart'
+    as _i863;
 import 'package:client_events/src/features/event_organizer/data/datasources/join_request_remote_data_source.dart'
     as _i940;
 import 'package:client_events/src/features/event_organizer/data/di/event_requests_api_module.dart'
     as _i279;
+import 'package:client_events/src/features/event_organizer/data/repositories/event_roster_repository_impl.dart'
+    as _i950;
 import 'package:client_events/src/features/event_organizer/data/repositories/join_request_repository_impl.dart'
     as _i19;
+import 'package:client_events/src/features/event_organizer/domain/repositories/event_roster_repository.dart'
+    as _i117;
 import 'package:client_events/src/features/event_organizer/domain/repositories/join_request_repository.dart'
     as _i380;
 import 'package:client_events/src/features/event_organizer/domain/usecases/decide_join_request_use_case.dart'
     as _i674;
 import 'package:client_events/src/features/event_organizer/domain/usecases/list_join_requests_use_case.dart'
     as _i517;
+import 'package:client_events/src/features/event_organizer/domain/usecases/load_roster_use_case.dart'
+    as _i988;
+import 'package:client_events/src/features/event_organizer/domain/usecases/load_waitlist_use_case.dart'
+    as _i736;
+import 'package:client_events/src/features/event_organizer/domain/usecases/promote_waitlist_entry_use_case.dart'
+    as _i1030;
+import 'package:client_events/src/features/event_organizer/domain/usecases/release_unconfirmed_use_case.dart'
+    as _i502;
 import 'package:client_events/src/features/event_organizer/presentation/blocs/join_requests/join_requests_bloc.dart'
     as _i568;
+import 'package:client_events/src/features/event_organizer/presentation/blocs/roster/roster_bloc.dart'
+    as _i415;
+import 'package:client_events/src/features/event_organizer/presentation/blocs/waitlist/waitlist_bloc.dart'
+    as _i734;
 import 'package:client_events/src/features/event_page/data/api/kezin_event_page_api.dart'
     as _i283;
 import 'package:client_events/src/features/event_page/data/datasources/event_page_remote_data_source.dart'
@@ -233,7 +249,7 @@ import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared/shared.dart' as _i811;
 
 class ClientEventsPackageModule extends _i526.MicroPackageModule {
-// initializes the registration of main-scope dependencies inside of GetIt
+  // initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
     final invitationApiModule = _$InvitationApiModule();
@@ -247,323 +263,484 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
     final participationApiModule = _$ParticipationApiModule();
     gh.singleton<_i221.SystemShare>(() => const _i307.SharePlusSystemShare());
     gh.singleton<_i346.EventPhotoPicker>(
-        () => const _i733.ImagePickerEventPhotoPicker());
-    gh.lazySingleton<_i769.KezinInvitationsApi>(() =>
-        invitationApiModule.invitationsApi(
-            gh<_i494.ApiClient>(instanceName: 'protectedApiClient')));
-    gh.lazySingleton<_i507.KezinEventCancelApi>(() =>
-        eventCancelApiModule.eventCancelApi(
-            gh<_i494.ApiClient>(instanceName: 'protectedApiClient')));
-    gh.lazySingleton<_i159.KezinEventEditApi>(() => eventEditApiModule
-        .eventEditApi(gh<_i494.ApiClient>(instanceName: 'protectedApiClient')));
-    gh.lazySingleton<_i485.KezinEventMediaApi>(() =>
-        eventMediaApiModule.eventMediaApi(
-            gh<_i494.ApiClient>(instanceName: 'protectedApiClient')));
-    gh.lazySingleton<_i535.KezinEventPlacesApi>(() =>
-        eventPlaceApiModule.eventPlacesApi(
-            gh<_i494.ApiClient>(instanceName: 'protectedApiClient')));
-    gh.lazySingleton<_i209.KezinEventPublishApi>(() =>
-        eventPublishApiModule.eventPublishApi(
-            gh<_i494.ApiClient>(instanceName: 'protectedApiClient')));
-    gh.lazySingleton<_i427.KezinEventRequestsApi>(() =>
-        eventRequestsApiModule.eventRequestsApi(
-            gh<_i494.ApiClient>(instanceName: 'protectedApiClient')));
-    gh.lazySingleton<_i283.KezinEventPageApi>(() => eventPageApiModule
-        .eventPageApi(gh<_i494.ApiClient>(instanceName: 'protectedApiClient')));
-    gh.lazySingleton<_i540.KezinParticipationApi>(() =>
-        participationApiModule.participationApi(
-            gh<_i494.ApiClient>(instanceName: 'protectedApiClient')));
+      () => const _i733.ImagePickerEventPhotoPicker(),
+    );
+    gh.lazySingleton<_i769.KezinInvitationsApi>(
+      () => invitationApiModule.invitationsApi(
+        gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
+      ),
+    );
+    gh.lazySingleton<_i507.KezinEventCancelApi>(
+      () => eventCancelApiModule.eventCancelApi(
+        gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
+      ),
+    );
+    gh.lazySingleton<_i159.KezinEventEditApi>(
+      () => eventEditApiModule.eventEditApi(
+        gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
+      ),
+    );
+    gh.lazySingleton<_i485.KezinEventMediaApi>(
+      () => eventMediaApiModule.eventMediaApi(
+        gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
+      ),
+    );
+    gh.lazySingleton<_i535.KezinEventPlacesApi>(
+      () => eventPlaceApiModule.eventPlacesApi(
+        gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
+      ),
+    );
+    gh.lazySingleton<_i209.KezinEventPublishApi>(
+      () => eventPublishApiModule.eventPublishApi(
+        gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
+      ),
+    );
+    gh.lazySingleton<_i427.KezinEventRequestsApi>(
+      () => eventRequestsApiModule.eventRequestsApi(
+        gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
+      ),
+    );
+    gh.lazySingleton<_i283.KezinEventPageApi>(
+      () => eventPageApiModule.eventPageApi(
+        gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
+      ),
+    );
+    gh.lazySingleton<_i540.KezinParticipationApi>(
+      () => participationApiModule.participationApi(
+        gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
+      ),
+    );
     gh.singleton<_i309.EventDraftRepository>(
-        () => _i514.LocalEventDraftRepository(gh<_i494.LocalStorage>()));
-    gh.singleton<_i435.ParticipationRemoteDataSource>(() =>
-        _i435.ParticipationRemoteDataSourceImpl(
-            gh<_i540.KezinParticipationApi>()));
+      () => _i514.LocalEventDraftRepository(gh<_i494.LocalStorage>()),
+    );
+    gh.singleton<_i435.ParticipationRemoteDataSource>(
+      () => _i435.ParticipationRemoteDataSourceImpl(
+        gh<_i540.KezinParticipationApi>(),
+      ),
+    );
+    gh.singleton<_i863.EventRosterRemoteDataSource>(
+      () => _i863.EventRosterRemoteDataSourceImpl(
+        gh<_i427.KezinEventRequestsApi>(),
+      ),
+    );
     gh.singleton<_i954.EventSaveRepository>(
-        () => _i833.EventSaveRepositoryImpl(gh<_i283.KezinEventPageApi>()));
-    gh.singleton<_i285.EventPageRemoteDataSource>(() =>
-        _i285.EventPageRemoteDataSourceImpl(gh<_i283.KezinEventPageApi>()));
-    gh.singleton<_i940.JoinRequestRemoteDataSource>(() =>
-        _i940.JoinRequestRemoteDataSourceImpl(
-            gh<_i427.KezinEventRequestsApi>()));
+      () => _i833.EventSaveRepositoryImpl(gh<_i283.KezinEventPageApi>()),
+    );
+    gh.singleton<_i285.EventPageRemoteDataSource>(
+      () => _i285.EventPageRemoteDataSourceImpl(gh<_i283.KezinEventPageApi>()),
+    );
+    gh.singleton<_i117.EventRosterRepository>(
+      () => _i950.EventRosterRepositoryImpl(
+        gh<_i863.EventRosterRemoteDataSource>(),
+      ),
+    );
+    gh.singleton<_i940.JoinRequestRemoteDataSource>(
+      () => _i940.JoinRequestRemoteDataSourceImpl(
+        gh<_i427.KezinEventRequestsApi>(),
+      ),
+    );
     gh.lazySingleton<_i200.DiscardEventDraftUseCase>(
-        () => _i200.DiscardEventDraftUseCase(gh<_i309.EventDraftRepository>()));
+      () => _i200.DiscardEventDraftUseCase(gh<_i309.EventDraftRepository>()),
+    );
     gh.lazySingleton<_i675.UpdateEventDraftUseCase>(
-        () => _i675.UpdateEventDraftUseCase(gh<_i309.EventDraftRepository>()));
+      () => _i675.UpdateEventDraftUseCase(gh<_i309.EventDraftRepository>()),
+    );
     gh.lazySingleton<_i1005.SetEventSavedUseCase>(
-        () => _i1005.SetEventSavedUseCase(gh<_i954.EventSaveRepository>()));
-    gh.singleton<_i740.EventPlaceRemoteDataSource>(() =>
-        _i740.EventPlaceRemoteDataSourceImpl(gh<_i535.KezinEventPlacesApi>()));
-    gh.singleton<_i310.EventEditRemoteDataSource>(() =>
-        _i310.EventEditRemoteDataSourceImpl(gh<_i159.KezinEventEditApi>()));
-    gh.singleton<_i120.EventEditRepository>(() =>
-        _i902.EventEditRepositoryImpl(gh<_i310.EventEditRemoteDataSource>()));
-    gh.singleton<_i1072.EventCancelRemoteDataSource>(() =>
-        _i1072.EventCancelRemoteDataSourceImpl(
-            gh<_i507.KezinEventCancelApi>()));
-    gh.singleton<_i380.JoinRequestRepository>(() =>
-        _i19.JoinRequestRepositoryImpl(
-            gh<_i940.JoinRequestRemoteDataSource>()));
+      () => _i1005.SetEventSavedUseCase(gh<_i954.EventSaveRepository>()),
+    );
+    gh.singleton<_i740.EventPlaceRemoteDataSource>(
+      () =>
+          _i740.EventPlaceRemoteDataSourceImpl(gh<_i535.KezinEventPlacesApi>()),
+    );
+    gh.singleton<_i310.EventEditRemoteDataSource>(
+      () => _i310.EventEditRemoteDataSourceImpl(gh<_i159.KezinEventEditApi>()),
+    );
+    gh.singleton<_i120.EventEditRepository>(
+      () =>
+          _i902.EventEditRepositoryImpl(gh<_i310.EventEditRemoteDataSource>()),
+    );
+    gh.singleton<_i1072.EventCancelRemoteDataSource>(
+      () => _i1072.EventCancelRemoteDataSourceImpl(
+        gh<_i507.KezinEventCancelApi>(),
+      ),
+    );
+    gh.singleton<_i380.JoinRequestRepository>(
+      () => _i19.JoinRequestRepositoryImpl(
+        gh<_i940.JoinRequestRemoteDataSource>(),
+      ),
+    );
     gh.lazySingleton<_i1008.PickEventPhotosUseCase>(
-        () => _i1008.PickEventPhotosUseCase(gh<_i346.EventPhotoPicker>()));
+      () => _i1008.PickEventPhotosUseCase(gh<_i346.EventPhotoPicker>()),
+    );
     gh.lazySingleton<_i462.DuplicateEventUseCase>(
-        () => _i462.DuplicateEventUseCase(
-              gh<_i120.EventEditRepository>(),
-              gh<_i811.CatalogRepository>(),
-              gh<_i309.EventDraftRepository>(),
-            ));
-    gh.singleton<_i96.EventCancelRepository>(() =>
-        _i781.EventCancelRepositoryImpl(
-            gh<_i1072.EventCancelRemoteDataSource>()));
-    gh.singleton<_i71.EventMembersRepository>(() =>
-        _i31.EventMembersRepositoryImpl(gh<_i540.KezinParticipationApi>()));
-    gh.singleton<_i932.EventPhotoRemoteDataSource>(() =>
-        _i932.EventPhotoRemoteDataSourceImpl(gh<_i485.KezinEventMediaApi>()));
+      () => _i462.DuplicateEventUseCase(
+        gh<_i120.EventEditRepository>(),
+        gh<_i811.CatalogRepository>(),
+        gh<_i309.EventDraftRepository>(),
+      ),
+    );
+    gh.singleton<_i96.EventCancelRepository>(
+      () => _i781.EventCancelRepositoryImpl(
+        gh<_i1072.EventCancelRemoteDataSource>(),
+      ),
+    );
+    gh.singleton<_i71.EventMembersRepository>(
+      () => _i31.EventMembersRepositoryImpl(gh<_i540.KezinParticipationApi>()),
+    );
+    gh.singleton<_i932.EventPhotoRemoteDataSource>(
+      () =>
+          _i932.EventPhotoRemoteDataSourceImpl(gh<_i485.KezinEventMediaApi>()),
+    );
     gh.lazySingleton<_i240.UpdateEventUseCase>(
-        () => _i240.UpdateEventUseCase(gh<_i120.EventEditRepository>()));
-    gh.singleton<_i882.ParticipationRepository>(() =>
-        _i89.ParticipationRepositoryImpl(
-            gh<_i435.ParticipationRemoteDataSource>()));
-    gh.singleton<_i905.EventPublishRemoteDataSource>(() =>
-        _i905.EventPublishRemoteDataSourceImpl(
-            gh<_i209.KezinEventPublishApi>()));
-    gh.singleton<_i689.InvitationRemoteDataSource>(() =>
-        _i689.InvitationRemoteDataSourceImpl(gh<_i769.KezinInvitationsApi>()));
+      () => _i240.UpdateEventUseCase(gh<_i120.EventEditRepository>()),
+    );
+    gh.singleton<_i882.ParticipationRepository>(
+      () => _i89.ParticipationRepositoryImpl(
+        gh<_i435.ParticipationRemoteDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i988.LoadRosterUseCase>(
+      () => _i988.LoadRosterUseCase(gh<_i117.EventRosterRepository>()),
+    );
+    gh.lazySingleton<_i736.LoadWaitlistUseCase>(
+      () => _i736.LoadWaitlistUseCase(gh<_i117.EventRosterRepository>()),
+    );
+    gh.lazySingleton<_i1030.PromoteWaitlistEntryUseCase>(
+      () =>
+          _i1030.PromoteWaitlistEntryUseCase(gh<_i117.EventRosterRepository>()),
+    );
+    gh.lazySingleton<_i502.ReleaseUnconfirmedUseCase>(
+      () => _i502.ReleaseUnconfirmedUseCase(gh<_i117.EventRosterRepository>()),
+    );
+    gh.singleton<_i905.EventPublishRemoteDataSource>(
+      () => _i905.EventPublishRemoteDataSourceImpl(
+        gh<_i209.KezinEventPublishApi>(),
+      ),
+    );
+    gh.singleton<_i689.InvitationRemoteDataSource>(
+      () =>
+          _i689.InvitationRemoteDataSourceImpl(gh<_i769.KezinInvitationsApi>()),
+    );
     gh.lazySingleton<_i288.LoadEventForEditUseCase>(
-        () => _i288.LoadEventForEditUseCase(
-              gh<_i120.EventEditRepository>(),
-              gh<_i811.CatalogRepository>(),
-            ));
-    gh.singleton<_i811.MyEventDraftsSource>(
-        () => _i536.MyEventDraftsSourceImpl(gh<_i309.EventDraftRepository>()));
-    gh.lazySingleton<_i653.CancelJoinRequestUseCase>(() =>
-        _i653.CancelJoinRequestUseCase(gh<_i882.ParticipationRepository>()));
-    gh.lazySingleton<_i326.ConfirmAttendanceUseCase>(() =>
-        _i326.ConfirmAttendanceUseCase(gh<_i882.ParticipationRepository>()));
-    gh.lazySingleton<_i59.GetMyParticipationUseCase>(() =>
-        _i59.GetMyParticipationUseCase(gh<_i882.ParticipationRepository>()));
+      () => _i288.LoadEventForEditUseCase(
+        gh<_i120.EventEditRepository>(),
+        gh<_i811.CatalogRepository>(),
+      ),
+    );
+    gh.factoryParam<_i734.WaitlistBloc, String, dynamic>(
+      (
+        eventId,
+        _,
+      ) => _i734.WaitlistBloc(
+        eventId,
+        gh<_i736.LoadWaitlistUseCase>(),
+        gh<_i1030.PromoteWaitlistEntryUseCase>(),
+      ),
+    );
+    gh.lazySingleton<_i653.CancelJoinRequestUseCase>(
+      () => _i653.CancelJoinRequestUseCase(gh<_i882.ParticipationRepository>()),
+    );
+    gh.lazySingleton<_i326.ConfirmAttendanceUseCase>(
+      () => _i326.ConfirmAttendanceUseCase(gh<_i882.ParticipationRepository>()),
+    );
+    gh.lazySingleton<_i59.GetMyParticipationUseCase>(
+      () => _i59.GetMyParticipationUseCase(gh<_i882.ParticipationRepository>()),
+    );
     gh.lazySingleton<_i189.JoinEventUseCase>(
-        () => _i189.JoinEventUseCase(gh<_i882.ParticipationRepository>()));
+      () => _i189.JoinEventUseCase(gh<_i882.ParticipationRepository>()),
+    );
     gh.lazySingleton<_i168.JoinWaitlistUseCase>(
-        () => _i168.JoinWaitlistUseCase(gh<_i882.ParticipationRepository>()));
+      () => _i168.JoinWaitlistUseCase(gh<_i882.ParticipationRepository>()),
+    );
     gh.lazySingleton<_i997.LeaveEventUseCase>(
-        () => _i997.LeaveEventUseCase(gh<_i882.ParticipationRepository>()));
+      () => _i997.LeaveEventUseCase(gh<_i882.ParticipationRepository>()),
+    );
     gh.lazySingleton<_i230.LeaveWaitlistUseCase>(
-        () => _i230.LeaveWaitlistUseCase(gh<_i882.ParticipationRepository>()));
-    gh.lazySingleton<_i674.DecideJoinRequestUseCase>(() =>
-        _i674.DecideJoinRequestUseCase(gh<_i380.JoinRequestRepository>()));
+      () => _i230.LeaveWaitlistUseCase(gh<_i882.ParticipationRepository>()),
+    );
+    gh.lazySingleton<_i674.DecideJoinRequestUseCase>(
+      () => _i674.DecideJoinRequestUseCase(gh<_i380.JoinRequestRepository>()),
+    );
     gh.lazySingleton<_i517.ListJoinRequestsUseCase>(
-        () => _i517.ListJoinRequestsUseCase(gh<_i380.JoinRequestRepository>()));
-    gh.lazySingleton<_i950.CancelEventUseCase>(
-        () => _i950.CancelEventUseCase(gh<_i96.EventCancelRepository>()));
-    gh.factoryParam<_i1019.EventSaveBloc, String, dynamic>((
-      eventId,
-      _,
-    ) =>
-        _i1019.EventSaveBloc(
-          eventId,
-          gh<_i1005.SetEventSavedUseCase>(),
-        ));
-    gh.singleton<_i446.EventPageRepository>(() =>
-        _i925.EventPageRepositoryImpl(gh<_i285.EventPageRemoteDataSource>()));
-    gh.factoryParam<_i46.ParticipationBloc, String, _i811.BeforeFirstJoinGate>((
-      eventId,
-      gate,
-    ) =>
-        _i46.ParticipationBloc(
-          eventId,
-          gate,
-          gh<_i59.GetMyParticipationUseCase>(),
-          gh<_i189.JoinEventUseCase>(),
-          gh<_i168.JoinWaitlistUseCase>(),
-          gh<_i653.CancelJoinRequestUseCase>(),
-          gh<_i230.LeaveWaitlistUseCase>(),
-          gh<_i997.LeaveEventUseCase>(),
-          gh<_i326.ConfirmAttendanceUseCase>(),
-        ));
-    gh.singleton<_i404.EventPublishRepository>(() =>
-        _i518.EventPublishRepositoryImpl(
-            gh<_i905.EventPublishRemoteDataSource>()));
-    gh.singleton<_i789.EventPlaceRepository>(() =>
-        _i17.EventPlaceRepositoryImpl(gh<_i740.EventPlaceRemoteDataSource>()));
+      () => _i517.ListJoinRequestsUseCase(gh<_i380.JoinRequestRepository>()),
+    );
+    gh.lazySingleton<_i951.CancelEventUseCase>(
+      () => _i951.CancelEventUseCase(gh<_i96.EventCancelRepository>()),
+    );
+    gh.factoryParam<_i1019.EventSaveBloc, String, dynamic>(
+      (
+        eventId,
+        _,
+      ) => _i1019.EventSaveBloc(
+        eventId,
+        gh<_i1005.SetEventSavedUseCase>(),
+      ),
+    );
+    gh.singleton<_i446.EventPageRepository>(
+      () =>
+          _i925.EventPageRepositoryImpl(gh<_i285.EventPageRemoteDataSource>()),
+    );
+    gh.factoryParam<_i46.ParticipationBloc, String, _i811.BeforeFirstJoinGate>(
+      (
+        eventId,
+        gate,
+      ) => _i46.ParticipationBloc(
+        eventId,
+        gate,
+        gh<_i59.GetMyParticipationUseCase>(),
+        gh<_i189.JoinEventUseCase>(),
+        gh<_i168.JoinWaitlistUseCase>(),
+        gh<_i653.CancelJoinRequestUseCase>(),
+        gh<_i230.LeaveWaitlistUseCase>(),
+        gh<_i997.LeaveEventUseCase>(),
+        gh<_i326.ConfirmAttendanceUseCase>(),
+      ),
+    );
+    gh.singleton<_i404.EventPublishRepository>(
+      () => _i518.EventPublishRepositoryImpl(
+        gh<_i905.EventPublishRemoteDataSource>(),
+      ),
+    );
+    gh.singleton<_i789.EventPlaceRepository>(
+      () =>
+          _i17.EventPlaceRepositoryImpl(gh<_i740.EventPlaceRemoteDataSource>()),
+    );
     gh.lazySingleton<_i9.OpenEventEditorUseCase>(
-        () => _i9.OpenEventEditorUseCase(
-              gh<_i309.EventDraftRepository>(),
-              gh<_i811.CatalogRepository>(),
-              gh<_i789.EventPlaceRepository>(),
-            ));
+      () => _i9.OpenEventEditorUseCase(
+        gh<_i309.EventDraftRepository>(),
+        gh<_i811.CatalogRepository>(),
+        gh<_i789.EventPlaceRepository>(),
+      ),
+    );
     gh.lazySingleton<_i11.ListEventMembersUseCase>(
-        () => _i11.ListEventMembersUseCase(gh<_i71.EventMembersRepository>()));
-    gh.singleton<_i683.InvitationRepository>(() =>
-        _i467.InvitationRepositoryImpl(gh<_i689.InvitationRemoteDataSource>()));
-    gh.lazySingleton<_i175.PublishEventUseCase>(() => _i175.PublishEventUseCase(
-          gh<_i811.BeforeFirstJoinGate>(),
-          gh<_i811.CatalogRepository>(),
-          gh<_i404.EventPublishRepository>(),
-          gh<_i309.EventDraftRepository>(),
-        ));
-    gh.lazySingleton<_i591.ShareEventUseCase>(() => _i591.ShareEventUseCase(
-          gh<_i683.InvitationRepository>(),
-          gh<_i221.SystemShare>(),
-        ));
+      () => _i11.ListEventMembersUseCase(gh<_i71.EventMembersRepository>()),
+    );
+    gh.singleton<_i683.InvitationRepository>(
+      () => _i467.InvitationRepositoryImpl(
+        gh<_i689.InvitationRemoteDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i175.PublishEventUseCase>(
+      () => _i175.PublishEventUseCase(
+        gh<_i811.BeforeFirstJoinGate>(),
+        gh<_i811.CatalogRepository>(),
+        gh<_i404.EventPublishRepository>(),
+        gh<_i309.EventDraftRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i591.ShareEventUseCase>(
+      () => _i591.ShareEventUseCase(
+        gh<_i683.InvitationRepository>(),
+        gh<_i221.SystemShare>(),
+      ),
+    );
     gh.lazySingleton<_i434.DeclineInvitationUseCase>(
-        () => _i434.DeclineInvitationUseCase(gh<_i683.InvitationRepository>()));
-    gh.lazySingleton<_i347.GetReceivedInvitationUseCase>(() =>
-        _i347.GetReceivedInvitationUseCase(gh<_i683.InvitationRepository>()));
-    gh.lazySingleton<_i813.ReportInvitationSpamUseCase>(() =>
-        _i813.ReportInvitationSpamUseCase(gh<_i683.InvitationRepository>()));
+      () => _i434.DeclineInvitationUseCase(gh<_i683.InvitationRepository>()),
+    );
+    gh.lazySingleton<_i347.GetReceivedInvitationUseCase>(
+      () =>
+          _i347.GetReceivedInvitationUseCase(gh<_i683.InvitationRepository>()),
+    );
+    gh.lazySingleton<_i813.ReportInvitationSpamUseCase>(
+      () => _i813.ReportInvitationSpamUseCase(gh<_i683.InvitationRepository>()),
+    );
     gh.lazySingleton<_i471.CreatePrivateLinkUseCase>(
-        () => _i471.CreatePrivateLinkUseCase(gh<_i683.InvitationRepository>()));
-    gh.lazySingleton<_i139.GetInvitationQuotaUseCase>(() =>
-        _i139.GetInvitationQuotaUseCase(gh<_i683.InvitationRepository>()));
+      () => _i471.CreatePrivateLinkUseCase(gh<_i683.InvitationRepository>()),
+    );
+    gh.lazySingleton<_i139.GetInvitationQuotaUseCase>(
+      () => _i139.GetInvitationQuotaUseCase(gh<_i683.InvitationRepository>()),
+    );
     gh.lazySingleton<_i688.GetPrivateLinkUseCase>(
-        () => _i688.GetPrivateLinkUseCase(gh<_i683.InvitationRepository>()));
-    gh.lazySingleton<_i1046.PreviewPrivateLinkUseCase>(() =>
-        _i1046.PreviewPrivateLinkUseCase(gh<_i683.InvitationRepository>()));
+      () => _i688.GetPrivateLinkUseCase(gh<_i683.InvitationRepository>()),
+    );
+    gh.lazySingleton<_i1046.PreviewPrivateLinkUseCase>(
+      () => _i1046.PreviewPrivateLinkUseCase(gh<_i683.InvitationRepository>()),
+    );
     gh.lazySingleton<_i579.RedeemPrivateLinkUseCase>(
-        () => _i579.RedeemPrivateLinkUseCase(gh<_i683.InvitationRepository>()));
-    gh.lazySingleton<_i638.RegeneratePrivateLinkUseCase>(() =>
-        _i638.RegeneratePrivateLinkUseCase(gh<_i683.InvitationRepository>()));
+      () => _i579.RedeemPrivateLinkUseCase(gh<_i683.InvitationRepository>()),
+    );
+    gh.lazySingleton<_i638.RegeneratePrivateLinkUseCase>(
+      () =>
+          _i638.RegeneratePrivateLinkUseCase(gh<_i683.InvitationRepository>()),
+    );
     gh.lazySingleton<_i635.RevokePrivateLinkUseCase>(
-        () => _i635.RevokePrivateLinkUseCase(gh<_i683.InvitationRepository>()));
-    gh.lazySingleton<_i1073.SearchInvitationCandidatesUseCase>(() =>
-        _i1073.SearchInvitationCandidatesUseCase(
-            gh<_i683.InvitationRepository>()));
+      () => _i635.RevokePrivateLinkUseCase(gh<_i683.InvitationRepository>()),
+    );
+    gh.lazySingleton<_i1073.SearchInvitationCandidatesUseCase>(
+      () => _i1073.SearchInvitationCandidatesUseCase(
+        gh<_i683.InvitationRepository>(),
+      ),
+    );
     gh.lazySingleton<_i374.SendInvitationsUseCase>(
-        () => _i374.SendInvitationsUseCase(gh<_i683.InvitationRepository>()));
+      () => _i374.SendInvitationsUseCase(gh<_i683.InvitationRepository>()),
+    );
     gh.lazySingleton<_i864.UpdatePrivateLinkUseCase>(
-        () => _i864.UpdatePrivateLinkUseCase(gh<_i683.InvitationRepository>()));
-    gh.factoryParam<_i692.EventShareBloc, String, dynamic>((
-      eventId,
-      _,
-    ) =>
-        _i692.EventShareBloc(
-          eventId,
-          gh<_i591.ShareEventUseCase>(),
-        ));
-    gh.singleton<_i788.EventPhotoRepository>(() =>
-        _i226.EventPhotoRepositoryImpl(gh<_i932.EventPhotoRemoteDataSource>()));
-    gh.factoryParam<_i584.EventCancelBloc, String, dynamic>((
-      eventId,
-      _,
-    ) =>
-        _i584.EventCancelBloc(
-          eventId,
-          gh<_i950.CancelEventUseCase>(),
-        ));
+      () => _i864.UpdatePrivateLinkUseCase(gh<_i683.InvitationRepository>()),
+    );
+    gh.factoryParam<_i692.EventShareBloc, String, dynamic>(
+      (
+        eventId,
+        _,
+      ) => _i692.EventShareBloc(
+        eventId,
+        gh<_i591.ShareEventUseCase>(),
+      ),
+    );
+    gh.singleton<_i788.EventPhotoRepository>(
+      () => _i226.EventPhotoRepositoryImpl(
+        gh<_i932.EventPhotoRemoteDataSource>(),
+      ),
+    );
+    gh.factoryParam<_i415.RosterBloc, String, DateTime?>(
+      (
+        eventId,
+        startAt,
+      ) => _i415.RosterBloc(
+        eventId,
+        startAt,
+        gh<_i988.LoadRosterUseCase>(),
+        gh<_i502.ReleaseUnconfirmedUseCase>(),
+      ),
+    );
+    gh.factoryParam<_i584.EventCancelBloc, String, dynamic>(
+      (
+        eventId,
+        _,
+      ) => _i584.EventCancelBloc(
+        eventId,
+        gh<_i951.CancelEventUseCase>(),
+      ),
+    );
     gh.lazySingleton<_i748.GetEventPageUseCase>(
-        () => _i748.GetEventPageUseCase(gh<_i446.EventPageRepository>()));
-    gh.factoryParam<_i644.EventMembersBloc, String, dynamic>((
-      eventId,
-      _,
-    ) =>
-        _i644.EventMembersBloc(
-          eventId,
-          gh<_i11.ListEventMembersUseCase>(),
-        ));
-    gh.factoryParam<_i568.JoinRequestsBloc, String, dynamic>((
-      eventId,
-      _,
-    ) =>
-        _i568.JoinRequestsBloc(
-          eventId,
-          gh<_i517.ListJoinRequestsUseCase>(),
-          gh<_i674.DecideJoinRequestUseCase>(),
-        ));
+      () => _i748.GetEventPageUseCase(gh<_i446.EventPageRepository>()),
+    );
+    gh.factoryParam<_i644.EventMembersBloc, String, dynamic>(
+      (
+        eventId,
+        _,
+      ) => _i644.EventMembersBloc(
+        eventId,
+        gh<_i11.ListEventMembersUseCase>(),
+      ),
+    );
+    gh.factoryParam<_i568.JoinRequestsBloc, String, dynamic>(
+      (
+        eventId,
+        _,
+      ) => _i568.JoinRequestsBloc(
+        eventId,
+        gh<_i517.ListJoinRequestsUseCase>(),
+        gh<_i674.DecideJoinRequestUseCase>(),
+      ),
+    );
     gh.lazySingleton<_i1033.GetEventPlaceUseCase>(
-        () => _i1033.GetEventPlaceUseCase(gh<_i789.EventPlaceRepository>()));
+      () => _i1033.GetEventPlaceUseCase(gh<_i789.EventPlaceRepository>()),
+    );
     gh.lazySingleton<_i176.ListEventPlacesUseCase>(
-        () => _i176.ListEventPlacesUseCase(gh<_i789.EventPlaceRepository>()));
-    gh.lazySingleton<_i450.SearchEventAddressesUseCase>(() =>
-        _i450.SearchEventAddressesUseCase(gh<_i789.EventPlaceRepository>()));
-    gh.factoryParam<_i684.PrivateLinkBloc, String, dynamic>((
-      eventId,
-      _,
-    ) =>
-        _i684.PrivateLinkBloc(
-          eventId,
-          gh<_i688.GetPrivateLinkUseCase>(),
-          gh<_i471.CreatePrivateLinkUseCase>(),
-          gh<_i864.UpdatePrivateLinkUseCase>(),
-          gh<_i638.RegeneratePrivateLinkUseCase>(),
-          gh<_i635.RevokePrivateLinkUseCase>(),
-        ));
-    gh.factoryParam<_i264.ReceivedInvitationBloc, String, dynamic>((
-      eventId,
-      _,
-    ) =>
-        _i264.ReceivedInvitationBloc(
-          eventId,
-          gh<_i347.GetReceivedInvitationUseCase>(),
-          gh<_i434.DeclineInvitationUseCase>(),
-          gh<_i813.ReportInvitationSpamUseCase>(),
-        ));
-    gh.factoryParam<_i806.PrivateInviteBloc, String, dynamic>((
-      token,
-      _,
-    ) =>
-        _i806.PrivateInviteBloc(
-          token,
-          gh<_i1046.PreviewPrivateLinkUseCase>(),
-          gh<_i579.RedeemPrivateLinkUseCase>(),
-        ));
+      () => _i176.ListEventPlacesUseCase(gh<_i789.EventPlaceRepository>()),
+    );
+    gh.lazySingleton<_i450.SearchEventAddressesUseCase>(
+      () => _i450.SearchEventAddressesUseCase(gh<_i789.EventPlaceRepository>()),
+    );
+    gh.factoryParam<_i684.PrivateLinkBloc, String, dynamic>(
+      (
+        eventId,
+        _,
+      ) => _i684.PrivateLinkBloc(
+        eventId,
+        gh<_i688.GetPrivateLinkUseCase>(),
+        gh<_i471.CreatePrivateLinkUseCase>(),
+        gh<_i864.UpdatePrivateLinkUseCase>(),
+        gh<_i638.RegeneratePrivateLinkUseCase>(),
+        gh<_i635.RevokePrivateLinkUseCase>(),
+      ),
+    );
+    gh.factoryParam<_i264.ReceivedInvitationBloc, String, dynamic>(
+      (
+        eventId,
+        _,
+      ) => _i264.ReceivedInvitationBloc(
+        eventId,
+        gh<_i347.GetReceivedInvitationUseCase>(),
+        gh<_i434.DeclineInvitationUseCase>(),
+        gh<_i813.ReportInvitationSpamUseCase>(),
+      ),
+    );
+    gh.factoryParam<_i806.PrivateInviteBloc, String, dynamic>(
+      (
+        token,
+        _,
+      ) => _i806.PrivateInviteBloc(
+        token,
+        gh<_i1046.PreviewPrivateLinkUseCase>(),
+        gh<_i579.RedeemPrivateLinkUseCase>(),
+      ),
+    );
     gh.lazySingleton<_i475.UploadEventPhotoUseCase>(
-        () => _i475.UploadEventPhotoUseCase(gh<_i788.EventPhotoRepository>()));
-    gh.factoryParam<_i267.InviteUsersBloc, String, dynamic>((
-      eventId,
-      _,
-    ) =>
-        _i267.InviteUsersBloc(
-          eventId,
-          gh<_i139.GetInvitationQuotaUseCase>(),
-          gh<_i1073.SearchInvitationCandidatesUseCase>(),
-          gh<_i374.SendInvitationsUseCase>(),
-        ));
-    gh.factoryParam<_i752.PlaceListBloc, _i176.ListEventPlacesParams, dynamic>((
-      params,
-      _,
-    ) =>
-        _i752.PlaceListBloc(
-          params,
-          gh<_i176.ListEventPlacesUseCase>(),
-        ));
-    gh.factoryParam<_i367.EventEditorBloc, String, String?>((
-      ownerId,
-      editEventId,
-    ) =>
-        _i367.EventEditorBloc(
-          ownerId,
-          editEventId,
-          gh<_i9.OpenEventEditorUseCase>(),
-          gh<_i675.UpdateEventDraftUseCase>(),
-          gh<_i200.DiscardEventDraftUseCase>(),
-          gh<_i1008.PickEventPhotosUseCase>(),
-          gh<_i475.UploadEventPhotoUseCase>(),
-          gh<_i175.PublishEventUseCase>(),
-          gh<_i288.LoadEventForEditUseCase>(),
-          gh<_i240.UpdateEventUseCase>(),
-          gh<_i462.DuplicateEventUseCase>(),
-        ));
-    gh.factory<_i1020.AddressSearchBloc>(() =>
-        _i1020.AddressSearchBloc(gh<_i450.SearchEventAddressesUseCase>()));
-    gh.factoryParam<_i296.EventPageBloc, String, dynamic>((
-      eventId,
-      _,
-    ) =>
-        _i296.EventPageBloc(
-          eventId,
-          gh<_i748.GetEventPageUseCase>(),
-        ));
+      () => _i475.UploadEventPhotoUseCase(gh<_i788.EventPhotoRepository>()),
+    );
+    gh.factoryParam<_i267.InviteUsersBloc, String, dynamic>(
+      (
+        eventId,
+        _,
+      ) => _i267.InviteUsersBloc(
+        eventId,
+        gh<_i139.GetInvitationQuotaUseCase>(),
+        gh<_i1073.SearchInvitationCandidatesUseCase>(),
+        gh<_i374.SendInvitationsUseCase>(),
+      ),
+    );
+    gh.factoryParam<_i752.PlaceListBloc, _i176.ListEventPlacesParams, dynamic>(
+      (
+        params,
+        _,
+      ) => _i752.PlaceListBloc(
+        params,
+        gh<_i176.ListEventPlacesUseCase>(),
+      ),
+    );
+    gh.factoryParam<_i367.EventEditorBloc, String, String?>(
+      (
+        ownerId,
+        editEventId,
+      ) => _i367.EventEditorBloc(
+        ownerId,
+        editEventId,
+        gh<_i9.OpenEventEditorUseCase>(),
+        gh<_i675.UpdateEventDraftUseCase>(),
+        gh<_i200.DiscardEventDraftUseCase>(),
+        gh<_i1008.PickEventPhotosUseCase>(),
+        gh<_i475.UploadEventPhotoUseCase>(),
+        gh<_i175.PublishEventUseCase>(),
+        gh<_i288.LoadEventForEditUseCase>(),
+        gh<_i240.UpdateEventUseCase>(),
+        gh<_i462.DuplicateEventUseCase>(),
+      ),
+    );
+    gh.factory<_i1020.AddressSearchBloc>(
+      () => _i1020.AddressSearchBloc(gh<_i450.SearchEventAddressesUseCase>()),
+    );
+    gh.factoryParam<_i296.EventPageBloc, String, dynamic>(
+      (
+        eventId,
+        _,
+      ) => _i296.EventPageBloc(
+        eventId,
+        gh<_i748.GetEventPageUseCase>(),
+      ),
+    );
     gh.factoryParam<_i515.PlaceDetailBloc, _i1033.GetEventPlaceParams, dynamic>(
-        (
-      params,
-      _,
-    ) =>
-            _i515.PlaceDetailBloc(
-              params,
-              gh<_i1033.GetEventPlaceUseCase>(),
-            ));
+      (
+        params,
+        _,
+      ) => _i515.PlaceDetailBloc(
+        params,
+        gh<_i1033.GetEventPlaceUseCase>(),
+      ),
+    );
     gh.factory<_i639.PlaceHoursBloc>(
-        () => _i639.PlaceHoursBloc(gh<_i1033.GetEventPlaceUseCase>()));
+      () => _i639.PlaceHoursBloc(gh<_i1033.GetEventPlaceUseCase>()),
+    );
   }
 }
 

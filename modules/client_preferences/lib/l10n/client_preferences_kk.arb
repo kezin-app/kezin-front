@@ -37,5 +37,6 @@
   "settingsDeleteAccount": "Аккаунтты жою",
   "dismiss": "Бас тарту",
   "settingsDownloadData": "Деректерімді жүктеу",
-  "settingsReportProblem": "Мәселе туралы хабарлау"
+  "settingsReportProblem": "Мәселе туралы хабарлау",
+  "settingsBlockedUsers": "Бұғатталғандар"
 }

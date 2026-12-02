@@ -50,7 +50,7 @@ void main() {
   test('a failed preview shows the error; started again retries', () async {
     when(
       () => load(any()),
-    ).thenAnswer((_) async => Left(NoConnectionFailure(source: 't')));
+    ).thenAnswer((_) async => const Left(NoConnectionFailure(source: 't')));
     final bloc = build()..add(const DeleteAccountEvent.started());
     await settle();
     expect(bloc.state.previewStatus, isA<ErrorStateStatus>());
@@ -62,7 +62,7 @@ void main() {
   });
 
   test('nothing is requested before the consequences are loaded', () async {
-    build()..add(const DeleteAccountEvent.confirmed());
+    build().add(const DeleteAccountEvent.confirmed());
     await settle();
 
     verifyNever(() => submit(any()));
@@ -83,7 +83,7 @@ void main() {
   test('a failed request keeps the screen and can be repeated', () async {
     when(
       () => submit(any()),
-    ).thenAnswer((_) async => Left(NoConnectionFailure(source: 't')));
+    ).thenAnswer((_) async => const Left(NoConnectionFailure(source: 't')));
     final bloc = build()..add(const DeleteAccountEvent.started());
     await settle();
 

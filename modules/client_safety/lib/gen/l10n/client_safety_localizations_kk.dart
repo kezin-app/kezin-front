@@ -295,4 +295,63 @@ class ClientSafetyLocalizationsKk extends ClientSafetyLocalizations {
 
   @override
   String get caseOpenReply => 'Жауапты ашу';
+
+  @override
+  String get blockScreenTitle => 'Бұғаттау';
+
+  @override
+  String get blockConfirmTitle => 'Бұл адамды бұғаттайсыз ба?';
+
+  @override
+  String get blockEffects =>
+      'Ол сіздің кездесулеріңізді көрмейді, оларға сілтемелерді аша алмайды, қосыла алмайды, сізді шақыра немесе сізге жаза алмайды. Оның хабарламалары сіз үшін жасырылады. Оған бұл туралы айтылмайды.';
+
+  @override
+  String get blockConfirm => 'Бұғаттау';
+
+  @override
+  String get blockedTitle => 'Адам бұғатталды';
+
+  @override
+  String get blockedBody =>
+      'Ол енді сізбен және кездесулеріңізбен байланыса алмайды. Бұғаттан баптаулардан шығаруға болады.';
+
+  @override
+  String get blockAlsoReport => 'Шағымдану да';
+
+  @override
+  String blockSnackbar(String name) {
+    return '$name бұғатталды';
+  }
+
+  @override
+  String get blockUndo => 'Болдырмау';
+
+  @override
+  String get blockErrorNotAllowed => 'Бұл адамды бұғаттауға болмайды.';
+
+  @override
+  String get blockErrorSelf => 'Өзіңізді бұғаттай алмайсыз.';
+
+  @override
+  String get blockErrorNotFound => 'Бұл адам енді қолжетімді емес.';
+
+  @override
+  String get blockErrorOffline => 'Байланыс жоқ. Бұғаттау үшін желі керек.';
+
+  @override
+  String get blockErrorGeneric => 'Болмады. Қайта көріңіз.';
+
+  @override
+  String get blockedUsersTitle => 'Бұғатталғандар';
+
+  @override
+  String get blockedUsersEmptyTitle => 'Бұғатталғандар жоқ';
+
+  @override
+  String get blockedUsersEmptyDescription =>
+      'Сіз бұғаттаған адамдар осында көрінеді.';
+
+  @override
+  String get blockedUsersUnblock => 'Бұғаттан шығару';
 }

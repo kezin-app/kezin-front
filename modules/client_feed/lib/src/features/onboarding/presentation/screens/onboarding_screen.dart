@@ -18,15 +18,18 @@ class OnboardingScreen extends StatelessWidget implements AutoRouteWrapper {
   const OnboardingScreen({super.key});
 
   @override
-  Widget wrappedRoute(BuildContext context) => BlocProvider(
-    create: (context) => context.di<OnboardingBloc>()
-      ..add(
-        OnboardingEvent.started(
-          languageCode: Localizations.localeOf(context).languageCode,
+  Widget wrappedRoute(BuildContext context) {
+    final languageCode = Localizations.localeOf(context).languageCode;
+    return BlocProvider(
+      create: (context) => context.di<OnboardingBloc>()
+        ..add(
+          OnboardingEvent.started(
+            languageCode: languageCode,
+          ),
         ),
-      ),
-    child: this,
-  );
+      child: this,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {

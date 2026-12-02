@@ -129,7 +129,8 @@ void main() {
           .widgetList<Text>(find.byType(Text))
           .map((text) => text.data ?? '')
           .join(' ');
-      expect(_forbidden[locale]!.hasMatch(texts), isFalse);
+      final a = _forbidden[locale];
+      expect(a?.hasMatch(texts), isFalse);
     });
   }
 }

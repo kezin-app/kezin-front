@@ -27,4 +27,7 @@ abstract interface class ChatRepository {
 
   /// `chats_update_read_marker`: returns the chat's new unread count.
   FutureEither<int> updateReadMarker(String chatId, String lastReadMessageId);
+
+  /// `plans_get_badge`: the unread chat messages over all events.
+  FutureEither<int> getUnreadTotal();
 }

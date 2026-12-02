@@ -301,5 +301,7 @@
   "requestDetailActionUntil": "{date} дейін қолжетімді",
   "requestDetailNotFound": "Бұл сұраныс енді жоқ.",
   "requestDetailActionFailed": "Болмады. Қайталап көріңіз.",
-  "publicProfileReport": "Шағымдану"
+  "publicProfileReport": "Шағымдану",
+  "publicProfileBlock": "Бұғаттау: {name}",
+  "@publicProfileBlock": {"placeholders": {"name": {"type": "String"}}}
 }

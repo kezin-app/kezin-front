@@ -89,9 +89,8 @@ void main() {
     });
 
     test('applying keeps the filters and counts as applied', () async {
-      final bloc = build();
-
-      bloc.add(const FeedFiltersEvent.applied(FeedFilters(hasFreeSeats: true)));
+      final bloc = build()
+        ..add(const FeedFiltersEvent.applied(FeedFilters(hasFreeSeats: true)));
       await bloc.stream.firstWhere((s) => s.appliedSerial == 1);
 
       expect(bloc.state.filters.hasFreeSeats, isTrue);
@@ -103,9 +102,8 @@ void main() {
       when(() => saveFilters(any())).thenAnswer(
         (_) async => const Left(UnknownFailure(source: 'test')),
       );
-      final bloc = build();
-
-      bloc.add(const FeedFiltersEvent.applied(FeedFilters(hasFreeSeats: true)));
+      final bloc = build()
+        ..add(const FeedFiltersEvent.applied(FeedFilters(hasFreeSeats: true)));
       await bloc.stream.firstWhere((s) => s.failureSerial == 1);
 
       expect(bloc.state.filters, FeedFilters.empty);

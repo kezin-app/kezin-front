@@ -43,13 +43,42 @@ class EventChatEntry extends StatelessWidget {
               KezinSpacing.spacing16,
               0,
             ),
-            child: KezinButton(
-              label: context.l10n.eventPageChatEntry,
-              type: KezinButtonType.outlined,
-              onPressed: () =>
-                  context.openClientRoute(ChatRouteContract(event.eventId)),
+            child: _UnreadCount(
+              eventId: event.eventId,
+              builder: (context, unread) => KezinButton(
+                label: unread > 0
+                    ? context.l10n.eventPageChatEntryUnread(
+                        unread > 99 ? '99+' : '$unread',
+                      )
+                    : context.l10n.eventPageChatEntry,
+                type: KezinButtonType.outlined,
+                onPressed: () =>
+                    context.openClientRoute(ChatRouteContract(event.eventId)),
+              ),
             ),
           );
         },
       );
+}
+
+/// Builds [builder] with the unread count of the event's chat from the
+/// [ChatUnreadTracker] the chat module feeds (BRQ-09 AC11); zero while no
+/// tracker is registered or the count is unknown.
+class _UnreadCount extends StatelessWidget {
+  const _UnreadCount({required this.eventId, required this.builder});
+
+  final String eventId;
+  final Widget Function(BuildContext context, int unread) builder;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!context.di.isRegistered<ChatUnreadTracker>()) {
+      return builder(context, 0);
+    }
+    final tracker = context.di<ChatUnreadTracker>();
+    return ListenableBuilder(
+      listenable: tracker,
+      builder: (context, _) => builder(context, tracker.countFor(eventId) ?? 0),
+    );
+  }
 }
