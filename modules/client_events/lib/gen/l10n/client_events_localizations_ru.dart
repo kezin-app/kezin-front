@@ -1091,6 +1091,30 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get eventShareCreateLink => 'Создать ссылку';
 
   @override
+  String get eventActionShowQr => 'Показать QR';
+
+  @override
+  String get eventActionQrWindow =>
+      'QR-код действует с 1 часа до начала и до 2 часов после окончания встречи.';
+
+  @override
+  String get eventSaveAdd => 'Сохранить событие';
+
+  @override
+  String get eventSaveRemove => 'Убрать из сохранённых';
+
+  @override
+  String get eventSaveFailedAdd =>
+      'Не удалось сохранить событие. Попробуйте ещё раз.';
+
+  @override
+  String get eventSaveFailedRemove =>
+      'Не удалось убрать событие из сохранённых. Попробуйте ещё раз.';
+
+  @override
+  String get pendingSaveLabel => 'сохранением события';
+
+  @override
   String get privateInviteTitle => 'Закрытая встреча';
 
   @override

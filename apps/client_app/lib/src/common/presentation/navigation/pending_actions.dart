@@ -12,7 +12,8 @@ import 'package:shared/shared.dart';
 /// opens empty or with the Draft of the device (Story 105.1).
 ///
 /// `join` (BRQ-01 S2, A3, AC4, AC5) joins the event the guest chose and opens
-/// its page (Story 104.2).
+/// its page (Story 104.2). `save` (BRQ-03 A5) saves the event and opens its
+/// page (Story 104.8).
 ///
 /// `join_private_link` (BRQ-07 S5, AC11) opens the private link the guest
 /// came with and then the event page (Story 106.3).
@@ -30,6 +31,7 @@ void registerPendingActions(
   );
   registry
     ..register(PendingAction.joinEventType, joinEventPendingAction())
+    ..register(PendingAction.saveEventType, saveEventPendingAction())
     ..register(
       PendingAction.joinPrivateLinkType,
       joinPrivateLinkPendingAction(),
