@@ -1556,5 +1556,107 @@
   "pendingJoinPrivateLabel": "joining this private event",
   "@pendingJoinPrivateLabel": {
     "description": "Name of the pending action in the prompt \"Continue with ...?\"."
+  },
+  "eventActionScanQr": "Scan QR code",
+  "eventInvite": "Invite",
+  "@eventInvite": {
+    "description": "Invite action in the app bar of the event page (BRQ-07 S4)."
+  },
+  "inviteTitle": "Invite people",
+  "@inviteTitle": {
+    "description": "Title of the invite screen."
+  },
+  "inviteSearchLabel": "Name",
+  "@inviteSearchLabel": {
+    "description": "Search field label."
+  },
+  "inviteSearchPlaceholder": "Search by display name",
+  "@inviteSearchPlaceholder": {
+    "description": "Search placeholder."
+  },
+  "inviteSearchHelper": "Only the display name is searched.",
+  "@inviteSearchHelper": {
+    "description": "Helper: no other identifier finds anyone (BRQ-07 R8)."
+  },
+  "inviteNobodyFound": "Nobody found",
+  "@inviteNobodyFound": {
+    "description": "Empty search result."
+  },
+  "inviteAlreadyGoing": "Already going",
+  "@inviteAlreadyGoing": {
+    "description": "A candidate who is a member."
+  },
+  "inviteAlreadyInvited": "Invited",
+  "@inviteAlreadyInvited": {
+    "description": "A candidate already invited by the caller."
+  },
+  "inviteSend": "Send invitations",
+  "@inviteSend": {
+    "description": "Send button without a selection."
+  },
+  "inviteSendCount": "{count, plural, =1{Send 1 invitation} other{Send {count} invitations}}",
+  "@inviteSendCount": {
+    "description": "Send button with a selection.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inviteSent": "Invitations sent",
+  "@inviteSent": {
+    "description": "Snackbar after sending."
+  },
+  "inviteRemaining": "You can send {count} more today (up to {limit} a day).",
+  "@inviteRemaining": {
+    "description": "Remaining daily invitations.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "inviteNoneLeft": "You have sent all {limit} invitations for today. Try again tomorrow.",
+  "@inviteNoneLeft": {
+    "description": "No invitations left.",
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "inviteLimitReached": "Up to {limit} invitations a day.",
+  "@inviteLimitReached": {
+    "description": "Shown when the selection would pass the daily limit (BRQ-07 A5).",
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "inviteRestricted": "Inviting is paused",
+  "@inviteRestricted": {
+    "description": "Title of the inviting restriction (BRQ-07 A6)."
+  },
+  "inviteRestrictedUntil": "Until {date}",
+  "@inviteRestrictedUntil": {
+    "description": "End date of the restriction.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMd"
+      }
+    }
+  },
+  "inviteErrorCooldown": "Inviting is paused for now.",
+  "@inviteErrorCooldown": {
+    "description": "Refusal INVITATION_COOLDOWN_ACTIVE."
+  },
+  "inviteErrorLimit": "The daily limit of invitations is reached.",
+  "@inviteErrorLimit": {
+    "description": "Refusal INVITATION_DAILY_LIMIT_REACHED."
   }
 }

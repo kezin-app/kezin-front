@@ -178,6 +178,8 @@ import 'package:client_events/src/features/event_page/presentation/blocs/partici
     as _i46;
 import 'package:client_events/src/features/sharing/domain/usecases/create_private_link_use_case.dart'
     as _i471;
+import 'package:client_events/src/features/sharing/domain/usecases/get_invitation_quota_use_case.dart'
+    as _i139;
 import 'package:client_events/src/features/sharing/domain/usecases/get_private_link_use_case.dart'
     as _i688;
 import 'package:client_events/src/features/sharing/domain/usecases/preview_private_link_use_case.dart'
@@ -188,8 +190,14 @@ import 'package:client_events/src/features/sharing/domain/usecases/regenerate_pr
     as _i638;
 import 'package:client_events/src/features/sharing/domain/usecases/revoke_private_link_use_case.dart'
     as _i635;
+import 'package:client_events/src/features/sharing/domain/usecases/search_invitation_candidates_use_case.dart'
+    as _i1073;
+import 'package:client_events/src/features/sharing/domain/usecases/send_invitations_use_case.dart'
+    as _i374;
 import 'package:client_events/src/features/sharing/domain/usecases/update_private_link_use_case.dart'
     as _i864;
+import 'package:client_events/src/features/sharing/presentation/blocs/invite_users/invite_users_bloc.dart'
+    as _i267;
 import 'package:client_events/src/features/sharing/presentation/blocs/private_invite/private_invite_bloc.dart'
     as _i806;
 import 'package:client_events/src/features/sharing/presentation/blocs/private_link/private_link_bloc.dart'
@@ -432,6 +440,9 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i471.CreatePrivateLinkUseCase>(
       () => _i471.CreatePrivateLinkUseCase(gh<_i683.InvitationRepository>()),
     );
+    gh.lazySingleton<_i139.GetInvitationQuotaUseCase>(
+      () => _i139.GetInvitationQuotaUseCase(gh<_i683.InvitationRepository>()),
+    );
     gh.lazySingleton<_i688.GetPrivateLinkUseCase>(
       () => _i688.GetPrivateLinkUseCase(gh<_i683.InvitationRepository>()),
     );
@@ -447,6 +458,14 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
     );
     gh.lazySingleton<_i635.RevokePrivateLinkUseCase>(
       () => _i635.RevokePrivateLinkUseCase(gh<_i683.InvitationRepository>()),
+    );
+    gh.lazySingleton<_i1073.SearchInvitationCandidatesUseCase>(
+      () => _i1073.SearchInvitationCandidatesUseCase(
+        gh<_i683.InvitationRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i374.SendInvitationsUseCase>(
+      () => _i374.SendInvitationsUseCase(gh<_i683.InvitationRepository>()),
     );
     gh.lazySingleton<_i864.UpdatePrivateLinkUseCase>(
       () => _i864.UpdatePrivateLinkUseCase(gh<_i683.InvitationRepository>()),
@@ -520,6 +539,17 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
     );
     gh.lazySingleton<_i475.UploadEventPhotoUseCase>(
       () => _i475.UploadEventPhotoUseCase(gh<_i788.EventPhotoRepository>()),
+    );
+    gh.factoryParam<_i267.InviteUsersBloc, String, dynamic>(
+      (
+        eventId,
+        _,
+      ) => _i267.InviteUsersBloc(
+        eventId,
+        gh<_i139.GetInvitationQuotaUseCase>(),
+        gh<_i1073.SearchInvitationCandidatesUseCase>(),
+        gh<_i374.SendInvitationsUseCase>(),
+      ),
     );
     gh.factoryParam<_i752.PlaceListBloc, _i176.ListEventPlacesParams, dynamic>(
       (

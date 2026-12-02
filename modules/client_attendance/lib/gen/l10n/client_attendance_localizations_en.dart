@@ -73,4 +73,123 @@ class ClientAttendanceLocalizationsEn extends ClientAttendanceLocalizations {
 
   @override
   String get eventQrBack => 'Back';
+
+  @override
+  String get scannerTitle => 'Scan QR code';
+
+  @override
+  String get scannerHint => 'Point the camera at the Organizer\'s QR code';
+
+  @override
+  String get scannerChecking => 'Recording your attendance…';
+
+  @override
+  String get scannerDoneTitle => 'You\'re marked as present';
+
+  @override
+  String get scannerDoneDescription =>
+      'Your attendance at this meeting is recorded.';
+
+  @override
+  String get scannerDone => 'Done';
+
+  @override
+  String get scannerAlreadyTitle => 'Already recorded';
+
+  @override
+  String get scannerAlreadyDescription =>
+      'Your attendance is already recorded. Nothing was added twice.';
+
+  @override
+  String get scannerQueuedTitle => 'Will be sent when online';
+
+  @override
+  String get scannerQueuedDescription =>
+      'The scan is saved on this phone and will be sent when the connection is back, while the code is still valid.';
+
+  @override
+  String get scannerNotParticipantTitle => 'You are not a participant';
+
+  @override
+  String get scannerNotParticipantDescription =>
+      'Join the event first, then scan the code.';
+
+  @override
+  String get scannerOtherEventTitle => 'This code belongs to another event';
+
+  @override
+  String get scannerOtherEventDescription =>
+      'Open the page of the event you came to and scan its code.';
+
+  @override
+  String get scannerNotYetValidTitle => 'The code is not active yet';
+
+  @override
+  String get scannerExpiredTitle => 'The code is no longer active';
+
+  @override
+  String get scannerWindowDescription =>
+      'The code works from 1 hour before the start until 2 hours after the end. The Organizer can mark you present instead.';
+
+  @override
+  String get scannerInvalidTitle => 'This is not a Kezin code';
+
+  @override
+  String get scannerInvalidDescription =>
+      'Scan the QR code the Organizer shows in the Kezin app.';
+
+  @override
+  String get scannerOrganizerTitle => 'You are the Organizer';
+
+  @override
+  String get scannerOrganizerDescription =>
+      'Your attendance is recorded automatically when the event starts.';
+
+  @override
+  String get scannerNotJoinableTitle => 'You cannot join with this code';
+
+  @override
+  String get scannerJoinStartedDescription =>
+      'The event has already started, so joining from the scanner is closed. The Organizer can mark you present.';
+
+  @override
+  String get scannerJoinApprovalDescription =>
+      'This event needs the Organizer\'s approval. Send a join request from the event page.';
+
+  @override
+  String get scannerJoinRestrictionDescription =>
+      'This event is not open to your profile.';
+
+  @override
+  String get scannerJoinFullDescription => 'The event is full.';
+
+  @override
+  String get scannerJoinGenderDescription =>
+      'Add your gender in the join form on the event page, then scan again.';
+
+  @override
+  String get scannerUnavailableTitle => 'Check-in is not available';
+
+  @override
+  String get scannerUnavailableDescription =>
+      'The code cannot be used for this event now. The Organizer can mark you present.';
+
+  @override
+  String get scannerErrorTitle => 'Could not record your attendance';
+
+  @override
+  String get scannerScanAgain => 'Scan again';
+
+  @override
+  String get scannerBack => 'Back';
+
+  @override
+  String get scannerPermissionTitle => 'Camera access is off';
+
+  @override
+  String get scannerPermissionDescription =>
+      'Allow the camera in the phone settings to scan the code. Or ask the Organizer to mark you present.';
+
+  @override
+  String get scannerOpenSettings => 'Open settings';
 }

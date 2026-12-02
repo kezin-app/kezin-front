@@ -151,7 +151,7 @@ void main() {
       () async {
         when(() => chats.getByEvent('e-1'))
             .thenAnswer((_) async => const Right(_chat));
-        when(() => chats.listMessages('c-1', limit: 50)).thenAnswer(
+        when(() => chats.listMessages('c-1')).thenAnswer(
           (_) async => Right(
             ChatHistoryPage(messages: [_stored('m-1')], hasMore: true),
           ),
@@ -183,7 +183,7 @@ void main() {
     test('keeps the chat open when the marker fails', () async {
       when(() => chats.getByEvent('e-1'))
           .thenAnswer((_) async => const Right(_chat));
-      when(() => chats.listMessages('c-1', limit: 50)).thenAnswer(
+      when(() => chats.listMessages('c-1')).thenAnswer(
         (_) async => Right(
           ChatHistoryPage(messages: [_stored('m-1')], hasMore: false),
         ),

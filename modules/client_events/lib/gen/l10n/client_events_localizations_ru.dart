@@ -1214,4 +1214,82 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
 
   @override
   String get pendingJoinPrivateLabel => 'присоединением к закрытой встрече';
+
+  @override
+  String get eventActionScanQr => 'Сканировать QR-код';
+
+  @override
+  String get eventInvite => 'Пригласить';
+
+  @override
+  String get inviteTitle => 'Пригласить людей';
+
+  @override
+  String get inviteSearchLabel => 'Имя';
+
+  @override
+  String get inviteSearchPlaceholder => 'Поиск по отображаемому имени';
+
+  @override
+  String get inviteSearchHelper => 'Поиск идёт только по отображаемому имени.';
+
+  @override
+  String get inviteNobodyFound => 'Никого не найдено';
+
+  @override
+  String get inviteAlreadyGoing => 'Уже участвует';
+
+  @override
+  String get inviteAlreadyInvited => 'Приглашён';
+
+  @override
+  String get inviteSend => 'Отправить приглашения';
+
+  @override
+  String inviteSendCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Отправить $count приглашения',
+      many: 'Отправить $count приглашений',
+      few: 'Отправить $count приглашения',
+      one: 'Отправить 1 приглашение',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inviteSent => 'Приглашения отправлены';
+
+  @override
+  String inviteRemaining(int count, int limit) {
+    return 'Сегодня можно отправить ещё $count (не больше $limit в день).';
+  }
+
+  @override
+  String inviteNoneLeft(int limit) {
+    return 'Вы отправили все $limit приглашений на сегодня. Попробуйте завтра.';
+  }
+
+  @override
+  String inviteLimitReached(int limit) {
+    return 'Не больше $limit приглашений в день.';
+  }
+
+  @override
+  String get inviteRestricted => 'Приглашения приостановлены';
+
+  @override
+  String inviteRestrictedUntil(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'До $dateString';
+  }
+
+  @override
+  String get inviteErrorCooldown => 'Приглашения пока приостановлены.';
+
+  @override
+  String get inviteErrorLimit => 'Дневной лимит приглашений исчерпан.';
 }

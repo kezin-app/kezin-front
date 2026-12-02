@@ -3,6 +3,7 @@ import 'package:client_attendance/src/common/data/mappers/attendance_failure_map
 import 'package:client_attendance/src/common/data/mappers/attendance_mapper.dart';
 import 'package:client_attendance/src/common/domain/entities/attendance_summary.dart';
 import 'package:client_attendance/src/common/domain/entities/event_qr_code.dart';
+import 'package:client_attendance/src/common/domain/entities/scan_result.dart';
 import 'package:client_attendance/src/common/domain/repositories/attendance_repository.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
@@ -24,6 +25,22 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
   FutureEither<AttendanceSummary> getSummary(String eventId) => _call(
     'getSummary',
     () async => (await _remote.getSummary(eventId)).toEntity(),
+  );
+
+  @override
+  FutureEither<ScanResult> submitScan(
+    String eventId, {
+    required String token,
+    required bool joinAndCheckIn,
+    required String idempotencyKey,
+  }) => _call(
+    'submitScan',
+    () async => (await _remote.submitScan(
+      eventId,
+      token: token,
+      joinAndCheckIn: joinAndCheckIn,
+      idempotencyKey: idempotencyKey,
+    )).toEntity(),
   );
 
   Future<Either<Failure, T>> _call<T>(

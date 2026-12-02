@@ -20,4 +20,7 @@ abstract final class ClientEventsNavigationPaths {
 
   /// A root dialog route over the event page (Story 105.6).
   static const String eventCancel = '/event/cancel';
+
+  /// A root path: "Invite" sits over the whole app (Story 106.4).
+  static const String inviteUsers = '/event/invite';
 }
