@@ -1104,6 +1104,108 @@ void main() {
       expect(button.width, lessThan(1120 / 4));
     });
 
+    testWidgets('actions sit flush with the end, beside the title', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        SizedBox(
+          width: 1120,
+          child: KezinTableHeader(
+            title: 'Users',
+            recordCount: 48,
+            actions: [
+              for (final label in ['Refresh', 'Deletions', 'Staff accounts'])
+                KezinButton(
+                  label: label,
+                  type: KezinButtonType.outlined,
+                  expand: false,
+                  onPressed: () {},
+                ),
+            ],
+          ),
+        ),
+        width: 1200,
+      );
+      final header = tester.getRect(find.byType(KezinTableHeader));
+      final title = tester.getRect(find.text('Users'));
+      final refresh = tester.getRect(
+        find.widgetWithText(KezinButton, 'Refresh'),
+      );
+      final last = tester.getRect(
+        find.widgetWithText(KezinButton, 'Staff accounts'),
+      );
+      // One line, with the last action at the end of the header.
+      expect(last.right, closeTo(header.right, 0.5));
+      expect(last.center.dy, closeTo(refresh.center.dy, 0.5));
+      expect(title.left, closeTo(header.left, 0.5));
+    });
+
+    testWidgets('actions that do not fit wrap and stay at the end', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        SizedBox(
+          width: 600,
+          child: KezinTableHeader(
+            title: 'Moderation queue',
+            actions: [
+              for (var i = 0; i < 6; i++)
+                KezinButton(
+                  label: 'Action $i',
+                  expand: false,
+                  onPressed: () {},
+                ),
+            ],
+          ),
+        ),
+        width: 700,
+      );
+      expect(tester.takeException(), isNull);
+      final header = tester.getRect(find.byType(KezinTableHeader));
+      final first = tester.getRect(
+        find.widgetWithText(KezinButton, 'Action 0'),
+      );
+      final last = tester.getRect(find.widgetWithText(KezinButton, 'Action 5'));
+      expect(last.top, greaterThan(first.top));
+      expect(last.right, closeTo(header.right, 0.5));
+    });
+
+    testWidgets('without a search the filters and toggles sit at the end', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        SizedBox(
+          width: 1120,
+          child: KezinTableHeader(
+            title: 'Places',
+            filters: const [Text('State')],
+            toggles: [
+              KezinCheckbox(
+                label: 'Not confirmed',
+                selection: KezinCheckboxSelection.unchecked,
+                onChanged: (_) {},
+              ),
+            ],
+          ),
+        ),
+        width: 1200,
+      );
+      final header = tester.getRect(find.byType(KezinTableHeader));
+      final toggle = tester.getRect(find.byType(KezinCheckbox));
+      expect(toggle.right, closeTo(header.right, 0.5));
+      // The filter sits just before the toggle, not at the start.
+      expect(
+        tester.getTopLeft(find.text('State')).dx,
+        closeTo(
+          toggle.left - KezinSpacing.spacing12 - KezinSize.tableFilterWidth,
+          0.5,
+        ),
+      );
+    });
+
     testWidgets('a label longer than the actions share: no overflow', (
       tester,
     ) async {
