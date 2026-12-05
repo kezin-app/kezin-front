@@ -1,0 +1,8 @@
+library;
+
+export 'gen/l10n/client_notifications_localizations.dart';
+export 'src/common/config/di/client_notifications_di.dart';
+export 'src/common/config/di/client_notifications_di.module.dart';
+export 'src/features/notification_center/presentation/blocs/notification_center_bloc.dart';
+export 'src/features/notification_center/domain/usecases/refresh_notification_badge_use_case.dart';
+export 'src/features/notification_center/presentation/widgets/notification_center_view.dart';

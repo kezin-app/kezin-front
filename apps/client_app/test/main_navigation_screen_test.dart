@@ -19,6 +19,7 @@ import 'package:client_app/src/common/presentation/widgets/mandatory_update_over
 // client_auth; the test provides mocks of them the way the app's DI does.
 import 'package:client_auth/client_auth.dart';
 import 'package:client_feed/client_feed.dart';
+import 'package:client_notifications/client_notifications.dart';
 import 'package:client_auth/src/features/auth/presentation/blocs/auth_phone/auth_phone_bloc.dart';
 import 'package:client_auth/src/features/auth/presentation/blocs/auth_provider/auth_provider_bloc.dart';
 import 'package:client_auth/src/features/registration/domain/entities/legal_document.dart';
@@ -58,6 +59,9 @@ class _MockAuthProviderBloc extends Mock implements AuthProviderBloc {}
 
 class _MockRegistrationBloc extends Mock implements RegistrationBloc {}
 
+class _MockNotificationCenterBloc extends Mock
+    implements NotificationCenterBloc {}
+
 const _guest = UserState(status: StateStatus.success());
 
 final _signedIn = UserState(
@@ -76,6 +80,7 @@ final _signedIn = UserState(
 void main() {
   setUpAll(() {
     registerFallbackValue(const FeedEvent.started());
+    registerFallbackValue(const NotificationCenterStarted());
     registerFallbackValue(const FeedModeEvent.started());
     registerFallbackValue(const FeedFiltersEvent.started());
     registerFallbackValue(const FilterOptionsEvent.started(languageCode: 'en'));
@@ -185,6 +190,19 @@ void main() {
     when(() => registrationBloc.stream).thenAnswer((_) => const Stream.empty());
     when(registrationBloc.close).thenAnswer((_) async {});
     GetIt.instance.registerSingleton<RegistrationBloc>(registrationBloc);
+    // The Notifications tab of a signed-in user (Story 110.1) stays loading.
+    final notificationCenterBloc = _MockNotificationCenterBloc();
+    when(
+      () => notificationCenterBloc.state,
+    ).thenReturn(const NotificationCenterState());
+    when(
+      () => notificationCenterBloc.stream,
+    ).thenAnswer((_) => const Stream.empty());
+    when(notificationCenterBloc.close).thenAnswer((_) async {});
+    when(() => notificationCenterBloc.add(any())).thenReturn(null);
+    GetIt.instance.registerFactoryParam<NotificationCenterBloc, String, void>(
+      (_, _) => notificationCenterBloc,
+    );
   });
 
   tearDown(() async {
@@ -986,7 +1004,7 @@ void main() {
   });
 
   group('signed in', () {
-    testWidgets('My events and Notifications show placeholders', (
+    testWidgets('My events shows a placeholder, Notifications the center', (
       tester,
     ) async {
       await pumpApp(tester, state: _signedIn);
@@ -997,7 +1015,7 @@ void main() {
 
       await tapTab(tester, 'Notifications');
       expect(find.byType(KezinRegistrationWall), findsNothing);
-      expect(find.text('No notifications yet'), findsOneWidget);
+      expect(find.byType(NotificationCenterView), findsOneWidget);
     });
 
     testWidgets('⊕ opens the event creation contract (Story 105.1)', (

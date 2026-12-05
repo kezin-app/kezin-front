@@ -1,0 +1,13 @@
+{
+  "@@locale": "ru",
+  "notificationsTitle": "Уведомления",
+  "notificationsMarkAllRead": "Отметить все прочитанными",
+  "notificationsToday": "Сегодня",
+  "notificationsEarlier": "Ранее",
+  "notificationsEmptyTitle": "Пока ничего нового",
+  "notificationsEmptyDescription": "Здесь появятся изменения по вашим встречам и запросам.",
+  "notificationsOfflineBanner": "Нет соединения. Показан последний сохранённый список.",
+  "notificationsLoadFailedTitle": "Не удалось загрузить уведомления",
+  "notificationsLoadFailedDescription": "Проверьте соединение и повторите попытку.",
+  "notificationsRetry": "Повторить"
+}
