@@ -32,7 +32,10 @@ class CheckOffBloc extends Bloc<CheckOffEvent, CheckOffState> {
   final LoadRosterUseCase _load;
   final SaveCheckOffUseCase _save;
 
-  Future<void> _onLoad(CheckOffEvent event, Emitter<CheckOffState> emit) async {
+  Future<void> _onLoad(
+    CheckOffEvent event,
+    Emitter<CheckOffState> emit,
+  ) async {
     emit(const CheckOffState(status: StateStatus.loading()));
     final result = await _load(AttendanceEventParams(eventId));
     result.fold(

@@ -42,7 +42,10 @@ class LocalPendingScanRepository implements PendingScanRepository {
         return unit;
       });
 
-  FutureEither<T> _guard<T>(String operation, Future<T> Function() body) async {
+  FutureEither<T> _guard<T>(
+    String operation,
+    Future<T> Function() body,
+  ) async {
     try {
       return Right(await body());
     } on Object {
