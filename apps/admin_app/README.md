@@ -3,11 +3,39 @@
 Kezin web administration panel. This app is web-only and uses a persistent
 sidebar with nested URL navigation.
 
-Run from this directory:
+## Run against a backend
+
+`config/config.<flavor>.json` is git-ignored; copy `config/config.example.json`
+and set `API_URL` (the API host, no path: the client adds `/v1/admin`):
 
 ```sh
-flutter run -d chrome --dart-define-from-file=config/config.development.json
+cp config/config.example.json config/config.development.json
+# local stack of a kezin-back checkout: API_URL is http://localhost:<api port>
+# from `make stack-info` there (the default stack uses 8000).
+flutter run -d chrome --web-port 5173 --dart-define-from-file=config/config.development.json
 ```
+
+- Use `--web-port 5173`: the backend allows the origin `http://localhost:5173`
+  (`CORS_ALLOWED_ORIGINS` in `config/run/config.development.env`) and the staff
+  refresh cookie only travels when the backend sends
+  `Access-Control-Allow-Credentials`, so set `CORS_ALLOW_CREDENTIALS=true` in
+  the backend's development env for local work (never commit that).
+- The first staff account of a stack: `make create-super-admin EMAIL=<address>`
+  in the backend checkout prints a one-time setup link; open
+  the link (`<ADMIN_APP_BASE_URL>/setup-password?token=...`) to set the password in the app; `web/index.html` turns it into the hash route.
+
+### Real backend or fakes
+
+Every admin data source that has a `/v1/admin` endpoint on the backend calls
+it through the generated `admin_api` client. The ones without an endpoint yet
+(see `_bmad-output/implementation-artifacts/config-todos.md`, A5) always run on
+their seeded fakes. `USE_FAKE_BACKEND=true` (in the config file or as
+`--dart-define=USE_FAKE_BACKEND=true`) keeps the fakes for every module, for
+offline work and demos; the demo staff accounts are listed in
+`FakeSignInRemoteDataSource`. Widget and unit tests start the module
+containers with `AdminBackend.fakeEnvironment`. A module is wired by giving the
+real data source `@Singleton(as: X, env: [AdminBackend.realEnvironment])` and
+the fake `env: [AdminBackend.fakeEnvironment]`.
 
 Build the production website:
 
