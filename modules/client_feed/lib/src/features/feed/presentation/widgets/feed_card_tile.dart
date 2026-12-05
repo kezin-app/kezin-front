@@ -1,8 +1,10 @@
 import 'package:client_feed/src/common/presentation/extensions/client_feed_context_x.dart';
 import 'package:client_feed/src/features/feed/domain/entities/feed_card.dart';
+import 'package:client_feed/src/features/feed/presentation/blocs/feed_save/feed_save_bloc.dart';
 import 'package:client_feed/src/features/feed/presentation/helpers/feed_format.dart';
 import 'package:core/core.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:shared/shared.dart';
 
@@ -11,7 +13,9 @@ import 'package:shared/shared.dart';
 /// (D-4), restriction label, organizer and Commercial badge. Tapping it
 /// opens the event page; tapping the organizer opens the profile route,
 /// which a guest meets as the registration wall, with no profile request
-/// (BRQ-03 AC10).
+/// (BRQ-03 AC10). The Save toggle (BRQ-03 S1.4, A5) goes through the
+/// [FeedSaveBloc] above it; a guest's tap opens the auth wall with the
+/// pending `save` action (BRQ-01 S2, AC4).
 class FeedCardTile extends StatelessWidget {
   const FeedCardTile({
     required this.card,
@@ -36,6 +40,10 @@ class FeedCardTile extends StatelessWidget {
     final rate = organizer?.attendanceRatePercent;
     final cover = card.cover;
     final avatar = organizer?.avatar;
+    final loadedSaved = card.isSaved;
+    final saved = context.select<FeedSaveBloc, bool>(
+      (bloc) => bloc.state.saved[card.eventId] ?? loadedSaved ?? false,
+    );
     return KezinEventCard(
       title: card.title,
       dateTime: cardDateTime(context, card),
@@ -68,6 +76,17 @@ class FeedCardTile extends StatelessWidget {
       onOrganizerTap: organizer == null
           ? null
           : () => onOpenOrganizer(organizer.userId),
+      saved: saved,
+      onSaveChanged: loadedSaved == null
+          ? (_) => context.openSignInFor(
+              PendingAction(
+                type: PendingAction.saveEventType,
+                eventId: card.eventId,
+              ),
+            )
+          : (value) => context.read<FeedSaveBloc>().add(
+              FeedSaveEvent.toggled(card.eventId, saved: value),
+            ),
       onTap: () => onOpenEvent(card.eventId),
     );
   }

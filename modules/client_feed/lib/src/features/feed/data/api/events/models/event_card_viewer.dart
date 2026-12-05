@@ -11,6 +11,8 @@ part 'event_card_viewer.g.dart';
 )
 class EventCardViewer {
   const EventCardViewer({
+    /// Whether the viewer saved the event (Q-SAVE).
+    this.isSaved,
     this.participationStatus,
     this.waitlistPosition,
     this.additionalProperties = const {},
@@ -18,6 +20,10 @@ class EventCardViewer {
 
   factory EventCardViewer.fromJson(Map<String, Object?> json) =>
       _$EventCardViewerFromJson(json);
+
+  /// Whether the viewer saved the event (Q-SAVE).
+  @JsonKey(name: "is_saved", disallowNullValue: true, includeIfNull: false)
+  final bool? isSaved;
 
   @JsonKey(name: "participation_status", includeIfNull: false)
   final String? participationStatus;
@@ -31,6 +37,7 @@ class EventCardViewer {
   final int? waitlistPosition;
 
   static const _knownKeys = <String>{
+    "is_saved",
     "participation_status",
     "waitlist_position",
   };

@@ -186,6 +186,8 @@ import 'package:client_events/src/features/event_page/domain/repositories/partic
     as _i882;
 import 'package:client_events/src/features/event_page/domain/services/use_case_attendance_confirmer.dart'
     as _i92;
+import 'package:client_events/src/features/event_page/domain/services/use_case_event_saver.dart'
+    as _i693;
 import 'package:client_events/src/features/event_page/domain/usecases/add_event_to_calendar_use_case.dart'
     as _i232;
 import 'package:client_events/src/features/event_page/domain/usecases/cancel_join_request_use_case.dart'
@@ -516,6 +518,9 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
         eventId,
         gh<_i1005.SetEventSavedUseCase>(),
       ),
+    );
+    gh.lazySingleton<_i811.EventSaver>(
+      () => _i693.UseCaseEventSaver(gh<_i1005.SetEventSavedUseCase>()),
     );
     gh.singleton<_i446.EventPageRepository>(
       () =>

@@ -16,6 +16,8 @@ import 'package:client_feed/src/features/feed/domain/usecases/load_recent_search
 import 'package:client_feed/src/features/feed/domain/usecases/remember_search_use_case.dart';
 import 'package:client_feed/src/features/feed/domain/usecases/remove_recent_search_use_case.dart';
 import 'package:client_feed/src/features/feed/domain/usecases/search_events_use_case.dart';
+import 'package:client_feed/src/features/feed/domain/usecases/set_feed_event_saved_use_case.dart';
+import 'package:client_feed/src/features/feed/presentation/blocs/feed_save/feed_save_bloc.dart';
 import 'package:client_feed/src/features/feed/presentation/blocs/search/search_bloc.dart';
 import 'package:client_feed/src/features/feed/presentation/widgets/feed_search_screen.dart';
 import 'package:core/core.dart';
@@ -29,6 +31,8 @@ import 'package:shared/shared.dart';
 
 import '../../../../../design_system/test/support/package_assets.dart';
 import '../support/feed_fixtures.dart';
+
+class _MockSetSaved extends Mock implements SetFeedEventSavedUseCase {}
 
 class _MockSearch extends Mock implements SearchEventsUseCase {}
 
@@ -282,6 +286,7 @@ void main() {
             BlocProvider.value(value: searchBloc),
             BlocProvider.value(value: filtersBloc),
             BlocProvider.value(value: optionsBloc),
+            BlocProvider(create: (_) => FeedSaveBloc(_MockSetSaved())),
           ],
           child: MaterialApp(
             locale: Locale(locale),

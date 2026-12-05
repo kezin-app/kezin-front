@@ -398,4 +398,12 @@ class ClientFeedLocalizationsRu extends ClientFeedLocalizations {
   String popularPlacesCreateHereFor(String place) {
     return 'Создать встречу: $place';
   }
+
+  @override
+  String get feedSaveFailedAdd =>
+      'Не удалось сохранить событие. Попробуйте ещё раз.';
+
+  @override
+  String get feedSaveFailedRemove =>
+      'Не удалось убрать событие из сохранённых. Попробуйте ещё раз.';
 }

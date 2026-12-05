@@ -4,8 +4,10 @@ import 'package:client_feed/src/common/filters/presentation/blocs/filter_options
 import 'package:client_feed/src/common/filters/presentation/blocs/filter_panel/filter_panel_bloc.dart';
 import 'package:client_feed/src/common/popular_places/presentation/blocs/popular_places/popular_places_bloc.dart';
 import 'package:client_feed/src/features/feed/presentation/blocs/feed/feed_bloc.dart';
+import 'package:client_feed/src/features/feed/presentation/blocs/feed_save/feed_save_bloc.dart';
 import 'package:client_feed/src/features/feed/presentation/blocs/search/search_bloc.dart';
 import 'package:client_feed/src/features/feed/presentation/widgets/feed_body.dart';
+import 'package:client_feed/src/features/feed/presentation/widgets/feed_save_failure_listener.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared/shared.dart';
@@ -33,6 +35,7 @@ class FeedView extends StatelessWidget {
           create: (context) =>
               context.di<FeedBloc>()..add(const FeedEvent.started()),
         ),
+        BlocProvider(create: (context) => context.di<FeedSaveBloc>()),
         BlocProvider(
           create: (context) =>
               context.di<FeedModeBloc>()..add(const FeedModeEvent.started()),
@@ -51,22 +54,24 @@ class FeedView extends StatelessWidget {
             ),
         ),
       ],
-      child: FeedBody(
-        createFilterPanel: () => context.di<FilterPanelBloc>(),
-        createSearch: () => context.di<SearchBloc>(),
-        createPlaces: () => context.di<PopularPlacesBloc>(),
-        onCreateEvent: canCreate
-            ? () => context.openClientRoute(const CreateEventRouteContract())
-            : null,
-        onCreateEventHere: canCreate
-            ? (placeId) => context.openClientRoute(
-                CreateEventRouteContract(placeId: placeId),
-              )
-            : null,
-        onOpenEvent: (eventId) =>
-            context.openClientRoute(EventRouteContract(eventId)),
-        onOpenOrganizer: (userId) =>
-            context.openClientRoute(ProfileRouteContract(userId)),
+      child: FeedSaveFailureListener(
+        child: FeedBody(
+          createFilterPanel: () => context.di<FilterPanelBloc>(),
+          createSearch: () => context.di<SearchBloc>(),
+          createPlaces: () => context.di<PopularPlacesBloc>(),
+          onCreateEvent: canCreate
+              ? () => context.openClientRoute(const CreateEventRouteContract())
+              : null,
+          onCreateEventHere: canCreate
+              ? (placeId) => context.openClientRoute(
+                  CreateEventRouteContract(placeId: placeId),
+                )
+              : null,
+          onOpenEvent: (eventId) =>
+              context.openClientRoute(EventRouteContract(eventId)),
+          onOpenOrganizer: (userId) =>
+              context.openClientRoute(ProfileRouteContract(userId)),
+        ),
       ),
     );
   }

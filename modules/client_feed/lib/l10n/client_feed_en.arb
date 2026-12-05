@@ -498,5 +498,13 @@
         "type": "String"
       }
     }
+  },
+  "feedSaveFailedAdd": "Could not save the event. Try again.",
+  "@feedSaveFailedAdd": {
+    "description": "Snackbar when saving an event from a feed card failed (BRQ-03 S1.4, A5)."
+  },
+  "feedSaveFailedRemove": "Could not remove the event from saved. Try again.",
+  "@feedSaveFailedRemove": {
+    "description": "Snackbar when removing an event from saved on a feed card failed (BRQ-03 S1.4, A5)."
   }
 }

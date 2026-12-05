@@ -53,6 +53,7 @@ export 'src/navigation/duplicate_event_route_contract.dart';
 export 'src/navigation/event_check_off_route_contract.dart';
 export 'src/navigation/event_qr_route_contract.dart';
 export 'src/navigation/event_route_contract.dart';
+export 'src/navigation/event_saver.dart';
 export 'src/navigation/event_scanner_route_contract.dart';
 export 'src/navigation/invite_users_route_contract.dart';
 export 'src/navigation/main_tab_reselection.dart';
