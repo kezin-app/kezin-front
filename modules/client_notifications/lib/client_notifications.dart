@@ -3,6 +3,7 @@ library;
 export 'gen/l10n/client_notifications_localizations.dart';
 export 'src/common/config/di/client_notifications_di.dart';
 export 'src/common/config/di/client_notifications_di.module.dart';
+export 'src/common/config/router/client_notifications_router.dart';
 export 'src/common/domain/rules/resolve_notification_target.dart'
     show openableNotificationRoute;
 export 'src/features/notification_center/domain/usecases/refresh_notification_badge_use_case.dart';

@@ -72,6 +72,7 @@ export 'src/navigation/request_action_registry.dart';
 export 'src/navigation/request_route_contract.dart';
 export 'src/repositories/catalogs/catalog_repository.dart';
 export 'src/repositories/catalogs/seeded_catalog_repository.dart';
+export 'src/repositories/consents/marketing_consent_store.dart';
 export 'src/repositories/guest/guest_choices_store.dart';
 export 'src/ui/common/account/kezin_account_menu.dart';
 export 'src/ui/common/account/kezin_account_menu_item.dart';

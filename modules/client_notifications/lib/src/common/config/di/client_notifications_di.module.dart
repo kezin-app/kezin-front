@@ -34,6 +34,20 @@ import 'package:client_notifications/src/features/notification_center/domain/use
     as _i845;
 import 'package:client_notifications/src/features/notification_center/presentation/blocs/notification_center_bloc.dart'
     as _i677;
+import 'package:client_notifications/src/features/notification_settings/data/datasources/notification_settings_remote_data_source.dart'
+    as _i549;
+import 'package:client_notifications/src/features/notification_settings/data/repositories/notification_settings_repository_impl.dart'
+    as _i490;
+import 'package:client_notifications/src/features/notification_settings/domain/repositories/notification_settings_repository.dart'
+    as _i58;
+import 'package:client_notifications/src/features/notification_settings/domain/usecases/load_notification_settings_use_case.dart'
+    as _i882;
+import 'package:client_notifications/src/features/notification_settings/domain/usecases/set_marketing_consent_use_case.dart'
+    as _i236;
+import 'package:client_notifications/src/features/notification_settings/domain/usecases/set_notification_type_use_case.dart'
+    as _i308;
+import 'package:client_notifications/src/features/notification_settings/presentation/blocs/notification_settings_bloc.dart'
+    as _i1014;
 import 'package:client_notifications/src/features/push/data/datasources/push_token_remote_data_source.dart'
     as _i688;
 import 'package:client_notifications/src/features/push/data/gateways/interim_push_gateway.dart'
@@ -86,6 +100,11 @@ class ClientNotificationsPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i151.PushReceivedSignal>(
       () => _i151.PushReceivedSignal(),
     );
+    gh.singleton<_i549.NotificationSettingsRemoteDataSource>(
+      () => _i549.NotificationSettingsRemoteDataSourceImpl(
+        gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
+      ),
+    );
     gh.singleton<_i212.NotificationRemoteDataSource>(
       () => _i212.NotificationRemoteDataSourceImpl(
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
@@ -93,6 +112,9 @@ class ClientNotificationsPackageModule extends _i526.MicroPackageModule {
     );
     gh.singleton<_i682.PushPromptStore>(
       () => _i53.LocalPushPromptStore(gh<_i494.LocalStorage>()),
+    );
+    gh.lazySingleton<_i236.SetMarketingConsentUseCase>(
+      () => _i236.SetMarketingConsentUseCase(gh<_i811.MarketingConsentStore>()),
     );
     gh.singleton<_i745.NotificationCache>(
       () => _i402.LocalNotificationCache(gh<_i494.LocalStorage>()),
@@ -115,6 +137,11 @@ class ClientNotificationsPackageModule extends _i526.MicroPackageModule {
     );
     gh.singleton<_i184.PushTokenRepository>(
       () => _i25.PushTokenRepositoryImpl(gh<_i688.PushTokenRemoteDataSource>()),
+    );
+    gh.singleton<_i58.NotificationSettingsRepository>(
+      () => _i490.NotificationSettingsRepositoryImpl(
+        gh<_i549.NotificationSettingsRemoteDataSource>(),
+      ),
     );
     gh.lazySingleton<_i643.NotificationReadState>(
       () => notificationReadStateModule.notificationReadState(
@@ -159,8 +186,19 @@ class ClientNotificationsPackageModule extends _i526.MicroPackageModule {
         gh<_i811.NotificationUnreadTracker>(),
       ),
     );
+    gh.lazySingleton<_i882.LoadNotificationSettingsUseCase>(
+      () => _i882.LoadNotificationSettingsUseCase(
+        gh<_i58.NotificationSettingsRepository>(),
+        gh<_i811.MarketingConsentStore>(),
+      ),
+    );
     gh.lazySingleton<_i710.OpenPushSettingsUseCase>(
       () => _i710.OpenPushSettingsUseCase(gh<_i335.PushGateway>()),
+    );
+    gh.lazySingleton<_i308.SetNotificationTypeUseCase>(
+      () => _i308.SetNotificationTypeUseCase(
+        gh<_i58.NotificationSettingsRepository>(),
+      ),
     );
     gh.lazySingleton<_i382.SyncPushTokenUseCase>(
       () => _i382.SyncPushTokenUseCase(
@@ -172,6 +210,13 @@ class ClientNotificationsPackageModule extends _i526.MicroPackageModule {
       () => _i112.UnregisterPushTokenUseCase(
         gh<_i335.PushGateway>(),
         gh<_i184.PushTokenRepository>(),
+      ),
+    );
+    gh.factory<_i1014.NotificationSettingsBloc>(
+      () => _i1014.NotificationSettingsBloc(
+        gh<_i882.LoadNotificationSettingsUseCase>(),
+        gh<_i308.SetNotificationTypeUseCase>(),
+        gh<_i236.SetMarketingConsentUseCase>(),
       ),
     );
     gh.lazySingleton<_i427.WatchForegroundPushUseCase>(

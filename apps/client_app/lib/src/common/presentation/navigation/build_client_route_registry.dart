@@ -109,6 +109,7 @@ ClientRouteRegistry buildClientRouteRegistry(
   void Function(MyRequestsRouteContract contract)? openMyRequests,
   void Function(String eventId)? openEvent,
   void Function(String eventId)? openChat,
+  void Function()? openNotificationSettings,
   void Function(CreateEventRouteContract contract)? openCreateEvent,
   void Function(DuplicateEventRouteContract contract)? openDuplicateEvent,
   void Function(ReportRouteContract contract)? openReport,
@@ -263,6 +264,11 @@ ClientRouteRegistry buildClientRouteRegistry(
         );
       }
     });
+  }
+  if (openNotificationSettings != null) {
+    registry.register<NotificationSettingsRouteContract>(
+      (_) => openNotificationSettings(),
+    );
   }
   if (isSignedIn != null && openCreateEvent != null) {
     registry.register<CreateEventRouteContract>((contract) {

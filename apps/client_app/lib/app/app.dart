@@ -99,6 +99,7 @@ class _AppState extends State<App> {
     openMyRequests: _openMyRequests,
     openEvent: _openEvent,
     openChat: _openChat,
+    openNotificationSettings: _openNotificationSettings,
     openCreateEvent: _openCreateEvent,
     openDuplicateEvent: _openDuplicateEvent,
     openReport: _openReport,
@@ -252,6 +253,10 @@ class _AppState extends State<App> {
   /// The chat of an event, for a signed-in user (Story 109.1).
   void _openChat(String eventId) =>
       unawaited(_appRouter.push(ChatRoute(eventId: eventId)));
+
+  /// The notification settings (Story 110.4).
+  void _openNotificationSettings() =>
+      unawaited(_appRouter.push(const NotificationSettingsRoute()));
 
   /// The Organizer's QR code of an event (Story 108.1).
   void _openEventQr(String eventId) =>

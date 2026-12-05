@@ -20,6 +20,8 @@ import 'package:client_preferences/src/features/user_preferences/data/di/setting
     as _i906;
 import 'package:client_preferences/src/features/user_preferences/data/interceptors/accept_language_headers_provider.dart'
     as _i176;
+import 'package:client_preferences/src/features/user_preferences/data/repositories/settings_marketing_consent_store.dart'
+    as _i422;
 import 'package:client_preferences/src/features/user_preferences/data/repositories/settings_repository_impl.dart'
     as _i690;
 import 'package:client_preferences/src/features/user_preferences/data/repositories/user_preferences_repository_impl.dart'
@@ -58,6 +60,7 @@ import 'package:client_preferences/src/features/user_preferences/presentation/bl
     as _i86;
 import 'package:core/core.dart' as _i494;
 import 'package:injectable/injectable.dart' as _i526;
+import 'package:shared/shared.dart' as _i811;
 
 class ClientPreferencesPackageModule extends _i526.MicroPackageModule {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -87,6 +90,9 @@ class ClientPreferencesPackageModule extends _i526.MicroPackageModule {
     );
     gh.singleton<_i762.SettingsRepository>(
       () => _i690.SettingsRepositoryImpl(gh<_i897.SettingsRemoteDataSource>()),
+    );
+    gh.singleton<_i811.MarketingConsentStore>(
+      () => _i422.SettingsMarketingConsentStore(gh<_i762.SettingsRepository>()),
     );
     gh.singleton<_i883.InterfaceLanguageSync>(
       () =>

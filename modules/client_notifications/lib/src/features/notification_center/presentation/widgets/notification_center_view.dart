@@ -145,6 +145,17 @@ class _Header extends StatelessWidget {
                 )
               : null,
         ),
+        if (context.read<ClientRouteRegistry>().canOpen(
+          const NotificationSettingsRouteContract(),
+        ))
+          KezinIconButton(
+            icon: KezinIcons.settings,
+            semanticLabel: context.l10n.notificationSettingsOpen,
+            type: KezinButtonType.text,
+            onPressed: () => context.openClientRoute(
+              const NotificationSettingsRouteContract(),
+            ),
+          ),
       ],
     ),
   );

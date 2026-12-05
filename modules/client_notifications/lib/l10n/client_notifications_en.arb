@@ -37,5 +37,122 @@
   "pushDeniedOpenSettings": "Open settings",
   "@pushDeniedOpenSettings": {
     "description": "Story 110.2 push denied banner (BRQ-10 S1 step 3, A1)."
+  },
+  "notificationSettingsTitle": "Notification settings",
+  "@notificationSettingsTitle": {
+    "description": "Story 110.4 notification settings (BRQ-10 R1, S2)."
+  },
+  "notificationSettingsOpen": "Notification settings",
+  "@notificationSettingsOpen": {
+    "description": "Story 110.4 notification settings (BRQ-10 R1, S2)."
+  },
+  "notificationSettingsSaveFailed": "Couldn't save the change. Try again.",
+  "@notificationSettingsSaveFailed": {
+    "description": "Story 110.4 notification settings (BRQ-10 R1, S2)."
+  },
+  "notificationSettingsOptionalHeader": "You choose",
+  "@notificationSettingsOptionalHeader": {
+    "description": "Story 110.4 notification settings (BRQ-10 R1, S2)."
+  },
+  "notificationSettingsOptionalFooter": "A type that is off sends no push and adds nothing to Notifications.",
+  "@notificationSettingsOptionalFooter": {
+    "description": "Story 110.4 notification settings (BRQ-10 R1, S2)."
+  },
+  "notificationSettingsLockedHeader": "Always on",
+  "@notificationSettingsLockedHeader": {
+    "description": "Story 110.4 notification settings (BRQ-10 R1, S2)."
+  },
+  "notificationSettingsLockedFooter": "These are about your account, your requests and changes to your events, so they stay on.",
+  "@notificationSettingsLockedFooter": {
+    "description": "Story 110.4 notification settings (BRQ-10 R1, S2)."
+  },
+  "notificationSettingsAlwaysOn": "On",
+  "@notificationSettingsAlwaysOn": {
+    "description": "Story 110.4 notification settings (BRQ-10 R1, S2)."
+  },
+  "notificationSettingsMarketingLabel": "Recommendations and news",
+  "@notificationSettingsMarketingLabel": {
+    "description": "Story 110.4 notification settings (BRQ-10 R1, S2)."
+  },
+  "notificationSettingsMarketingDescription": "Event picks and Kezin news, at most {count} in 7 days.",
+  "@notificationSettingsMarketingDescription": {
+    "description": "Consent C5 description; {count} is the 7-day limit (BRQ-10 R3).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationSettingsMarketingResetTitle": "We've updated this consent",
+  "@notificationSettingsMarketingResetTitle": {
+    "description": "Story 110.4 notification settings (BRQ-10 R1, S2)."
+  },
+  "notificationSettingsMarketingResetMessage": "Its text changed, so it was turned off. Tick the box again if you still want recommendations and news.",
+  "@notificationSettingsMarketingResetMessage": {
+    "description": "Story 110.4 notification settings (BRQ-10 R1, S2)."
+  },
+  "notificationTypeJoinRequests": "Join requests to my events",
+  "@notificationTypeJoinRequests": {
+    "description": "Story 110.4 notification settings (BRQ-10 R1, S2)."
+  },
+  "notificationTypeRequestAnswers": "Answers to my requests",
+  "@notificationTypeRequestAnswers": {
+    "description": "Story 110.4 notification settings (BRQ-10 R1, S2)."
+  },
+  "notificationTypeWaitlist": "A place from the waitlist",
+  "@notificationTypeWaitlist": {
+    "description": "Story 110.4 notification settings (BRQ-10 R1, S2)."
+  },
+  "notificationTypeEventChanged": "Changes to my events",
+  "@notificationTypeEventChanged": {
+    "description": "Story 110.4 notification settings (BRQ-10 R1, S2)."
+  },
+  "notificationTypeEventCancelled": "Cancelled events",
+  "@notificationTypeEventCancelled": {
+    "description": "Story 110.4 notification settings (BRQ-10 R1, S2)."
+  },
+  "notificationTypeReminder24h": "Reminder a day before",
+  "@notificationTypeReminder24h": {
+    "description": "Story 110.4 notification settings (BRQ-10 R1, S2)."
+  },
+  "notificationTypeReminder2h": "Reminder 2 hours before",
+  "@notificationTypeReminder2h": {
+    "description": "Story 110.4 notification settings (BRQ-10 R1, S2)."
+  },
+  "notificationTypeEventReview": "Publication of my events",
+  "@notificationTypeEventReview": {
+    "description": "Story 110.4 notification settings (BRQ-10 R1, S2)."
+  },
+  "notificationTypeChat": "Chat messages",
+  "@notificationTypeChat": {
+    "description": "Story 110.4 notification settings (BRQ-10 R1, S2)."
+  },
+  "notificationTypeCases": "My complaints",
+  "@notificationTypeCases": {
+    "description": "Story 110.4 notification settings (BRQ-10 R1, S2)."
+  },
+  "notificationTypeDecisions": "Moderation decisions",
+  "@notificationTypeDecisions": {
+    "description": "Story 110.4 notification settings (BRQ-10 R1, S2)."
+  },
+  "notificationTypeInvitations": "Invitations to events",
+  "@notificationTypeInvitations": {
+    "description": "Story 110.4 notification settings (BRQ-10 R1, S2)."
+  },
+  "notificationTypeAccount": "Sign-ins and account",
+  "@notificationTypeAccount": {
+    "description": "Story 110.4 notification settings (BRQ-10 R1, S2)."
+  },
+  "notificationTypeDataExport": "Download of my data",
+  "@notificationTypeDataExport": {
+    "description": "Story 110.4 notification settings (BRQ-10 R1, S2)."
+  },
+  "notificationTypeCheckOff": "Reminder to mark who came",
+  "@notificationTypeCheckOff": {
+    "description": "Story 110.4 notification settings (BRQ-10 R1, S2)."
+  },
+  "notificationTypeOther": "Other",
+  "@notificationTypeOther": {
+    "description": "Story 110.4 notification settings (BRQ-10 R1, S2)."
   }
 }
