@@ -13,6 +13,9 @@ sealed class ReportFormState with _$ReportFormState {
     DateTime? offlineDate,
     @Default(false) bool contactAllowed,
     @Default(false) bool alsoBlock,
+
+    /// The reporter states they are the identifiable person (R13, S5).
+    @Default(false) bool depicted,
     @Default([]) List<AppPickedFile> files,
     @Default(StateStatus.initial()) StateStatus submitStatus,
 
@@ -35,6 +38,17 @@ sealed class ReportFormState with _$ReportFormState {
     }
     return null;
   }
+
+  /// The image-rights question shows on an image target (avatar, cover,
+  /// event photo) under a category that allows the claim (R13, S5 step 1).
+  bool asksDepicted(ReportTargetKind kind) =>
+      (category?.allowsImageRightsClaim ?? false) &&
+      switch (kind) {
+        ReportTargetKind.avatar ||
+        ReportTargetKind.coverPhoto ||
+        ReportTargetKind.photo => true,
+        _ => false,
+      };
 
   bool get canSubmit =>
       category != null &&

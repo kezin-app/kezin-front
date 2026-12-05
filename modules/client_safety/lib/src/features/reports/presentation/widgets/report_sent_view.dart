@@ -13,6 +13,7 @@ class ReportSentView extends StatelessWidget {
     required this.receipt,
     required this.onDone,
     this.blocked = false,
+    this.photoHidden = false,
     super.key,
   });
 
@@ -21,6 +22,10 @@ class ReportSentView extends StatelessWidget {
 
   /// The author was blocked as well ("Also block this user").
   final bool blocked;
+
+  /// The depicted person objected to the photo: the server hides it for
+  /// everyone pending review (BRQ-11 S5 step 2, R8, AC10).
+  final bool photoHidden;
 
   @override
   Widget build(BuildContext context) {
@@ -36,9 +41,11 @@ class ReportSentView extends StatelessWidget {
               : l10n.reportSentTitle,
           body: receipt.isExisting
               ? l10n.reportSentExistingBody
-              : blocked
-              ? '${l10n.reportSentBody} ${l10n.reportSentBlocked}'
-              : l10n.reportSentBody,
+              : [
+                  l10n.reportSentBody,
+                  if (photoHidden) l10n.reportSentPhotoHidden,
+                  if (blocked) l10n.reportSentBlocked,
+                ].join(' '),
           details: l10n.reportSentDetails(receipt.caseNumber, date),
           doneLabel: l10n.reportSentDone,
           onDone: onDone,

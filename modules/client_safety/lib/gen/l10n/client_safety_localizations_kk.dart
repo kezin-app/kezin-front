@@ -360,4 +360,52 @@ class ClientSafetyLocalizationsKk extends ClientSafetyLocalizations {
 
   @override
   String get reportSentBlocked => 'Адам да бұғатталды.';
+
+  @override
+  String get automatedDecisionTitle => 'Автоматты шектеу';
+
+  @override
+  String automatedDecisionAppliedOn(String date) {
+    return 'Қолданылды: $date';
+  }
+
+  @override
+  String automatedDecisionLiftedOn(String date) {
+    return 'Алынды: $date';
+  }
+
+  @override
+  String get automatedDecisionWhatChanged => 'Не өзгерді';
+
+  @override
+  String get automatedDecisionWhy => 'Неге';
+
+  @override
+  String get automatedDecisionHowToLift => 'Қалай алынады';
+
+  @override
+  String get automatedDecisionAppeal => 'Сіздің апелляцияңыз';
+
+  @override
+  String get automatedDecisionReviewNote =>
+      'Апелляцияны адам 3 жұмыс күні ішінде қарайды.';
+
+  @override
+  String get automatedDecisionOpenAppeal => 'Апелляцияны ашу';
+
+  @override
+  String get appealAutomatedIntro =>
+      'Бұл автоматты шешімді адам 3 жұмыс күні ішінде қайта қарайды. Түсініктеме қосуға болады.';
+
+  @override
+  String get reportFormDepicted =>
+      'Осы фотодағы адам менмін және жариялауға қарсымын';
+
+  @override
+  String get reportFormDepictedDescription =>
+      'Модератор қарап жатқанда фото бәріне жасырылады.';
+
+  @override
+  String get reportSentPhotoHidden =>
+      'Қарау аяқталғанша фото бәріне жасырылды.';
 }

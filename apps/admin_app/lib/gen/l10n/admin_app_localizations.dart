@@ -236,12 +236,6 @@ abstract class AdminAppLocalizations {
   /// **'Compliance'**
   String get sectionCompliance;
 
-  /// Sidebar label of the security incidents section.
-  ///
-  /// In en, this message translates to:
-  /// **'Incidents'**
-  String get sectionIncidents;
-
   /// Name of the super admin staff role (BRQ-13 R11).
   ///
   /// In en, this message translates to:

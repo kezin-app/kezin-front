@@ -475,8 +475,12 @@ class _TableViewport<T> extends StatelessWidget {
             rows,
         ],
       );
+      // Always visible, so a table wider than its viewport shows that it
+      // scrolls instead of silently clipping its last column.
       final scroller = Scrollbar(
         controller: horizontal,
+        thumbVisibility: true,
+        trackVisibility: true,
         notificationPredicate: (notification) =>
             notification.depth == 0 &&
             notification.metrics.axis == Axis.horizontal,

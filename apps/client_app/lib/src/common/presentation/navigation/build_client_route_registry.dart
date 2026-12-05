@@ -91,6 +91,7 @@ ClientRouteRegistry buildClientRouteRegistry(
   void Function(AppealRouteContract contract)? openAppeal,
   void Function(String caseId)? openReportCase,
   void Function(String decisionId)? openModerationDecision,
+  void Function(String decisionId)? openAutomatedDecision,
   void Function(BlockRouteContract contract)? openBlock,
   void Function()? openBlockedUsers,
   bool Function()? isSignedIn,
@@ -207,6 +208,11 @@ ClientRouteRegistry buildClientRouteRegistry(
       (contract) => openModerationDecision(contract.decisionId),
     );
   }
+  if (openAutomatedDecision != null) {
+    registry.register<AutomatedDecisionRouteContract>(
+      (contract) => openAutomatedDecision(contract.decisionId),
+    );
+  }
   if (isSignedIn != null && openBlock != null) {
     registry.register<BlockRouteContract>((contract) {
       if (isSignedIn()) {
@@ -232,9 +238,14 @@ ClientRouteRegistry buildClientRouteRegistry(
     });
   }
   if (openEvent != null) {
-    registry.register<EventRouteContract>(
-      (contract) => openEvent(contract.eventId),
-    );
+    registry
+      ..register<EventRouteContract>((contract) => openEvent(contract.eventId))
+      // "Who was there" has its own screen with the attendance story; until
+      // it registers its opener the event page opens instead (Story 110.1,
+      // D3).
+      ..register<AttendanceCheckOffRouteContract>(
+        (contract) => openEvent(contract.eventId),
+      );
   }
   if (isSignedIn != null && openChat != null) {
     registry.register<ChatRouteContract>((contract) {

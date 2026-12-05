@@ -169,7 +169,7 @@ void main() {
       expect(find.text('Active'), findsNWidgets(4));
     });
 
-    testWidgets('long cell text is cut with an ellipsis; row stays 64', (
+    testWidgets('long cell text wraps and the row grows past 64', (
       tester,
     ) async {
       await _pump(
@@ -181,12 +181,12 @@ void main() {
         ),
       );
       expect(tester.takeException(), isNull);
-      expect(tester.getSize(_rows().first).height, 64);
+      expect(tester.getSize(_rows().first).height, greaterThan(64));
       final name = tester.widget<Text>(
         find.textContaining('A very long participant name'),
       );
-      expect(name.maxLines, 1);
-      expect(name.overflow, TextOverflow.ellipsis);
+      expect(name.maxLines, isNull);
+      expect(name.overflow, isNot(TextOverflow.ellipsis));
     });
 
     testWidgets('a flex column takes the leftover width', (tester) async {

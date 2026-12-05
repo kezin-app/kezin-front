@@ -1498,6 +1498,7 @@
   },
   "eventPageMenu": "More",
   "eventPageReport": "Report",
+  "eventPageReportPhoto": "Report photo",
   "privateInviteTitle": "Private event",
   "@privateInviteTitle": {
     "description": "App bar of a private link page (BRQ-07 S5)."

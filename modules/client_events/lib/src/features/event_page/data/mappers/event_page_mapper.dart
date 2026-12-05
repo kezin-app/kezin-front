@@ -78,7 +78,8 @@ extension on api.Address {
 }
 
 extension on api.MediaImage {
-  EventImage toEntity() => EventImage(url: url, altText: altText);
+  EventImage toEntity() =>
+      EventImage(url: url, altText: altText, mediaId: mediaId);
 }
 
 extension on api.EventCostOutside {

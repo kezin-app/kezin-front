@@ -53,6 +53,9 @@ class ReportFormBloc extends Bloc<ReportFormEvent, ReportFormState> {
     on<ReportFormBlockChanged>(
       (event, emit) => emit(_changed(state.copyWith(alsoBlock: event.value))),
     );
+    on<ReportFormDepictedChanged>(
+      (event, emit) => emit(_changed(state.copyWith(depicted: event.value))),
+    );
     on<ReportFormScreenshotsRequested>(
       _onScreenshots,
       transformer: droppable(),
@@ -142,6 +145,7 @@ class ReportFormBloc extends Bloc<ReportFormEvent, ReportFormState> {
         offlineDate: state.offlineDate,
         contactAllowed: state.contactAllowed,
         alsoBlockUserId: state.alsoBlock ? contract.authorId : null,
+        isDepictedPerson: state.asksDepicted(contract.kind) && state.depicted,
       ),
     );
     result.fold(

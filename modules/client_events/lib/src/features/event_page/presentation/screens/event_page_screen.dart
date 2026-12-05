@@ -116,7 +116,10 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
               ),
             ),
             onAppeal: (decisionId) => context.openClientRoute(
-              AppealRouteContract(appealCaseId: decisionId),
+              AppealRouteContract(
+                appealCaseId: decisionId,
+                subject: AppealSubject.automatedDecision,
+              ),
             ),
             onShowQr: _opener(context, EventQrRouteContract(eventId)),
             onScanQr: _opener(context, EventScannerRouteContract(eventId)),

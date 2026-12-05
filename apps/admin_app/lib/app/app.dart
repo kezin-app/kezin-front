@@ -103,6 +103,7 @@ class _AppState extends State<App> {
           environment: Env.flavor,
           bannerColor: context.kezinColors.primary,
           showTalkerDock: _showTalkerDock,
+          talkerEnabled: Env.logging.enabled,
           onOpenTalker: () => _openTalker(context),
           child: AdminDesktopGate(child: child ?? const SizedBox.shrink()),
         ),

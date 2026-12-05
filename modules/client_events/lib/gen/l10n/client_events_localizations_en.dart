@@ -1159,6 +1159,9 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get eventPageReport => 'Report';
 
   @override
+  String get eventPageReportPhoto => 'Report photo';
+
+  @override
   String get privateInviteTitle => 'Private event';
 
   @override

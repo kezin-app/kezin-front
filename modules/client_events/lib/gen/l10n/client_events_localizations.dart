@@ -2048,6 +2048,12 @@ abstract class ClientEventsLocalizations {
   /// **'Report'**
   String get eventPageReport;
 
+  /// No description provided for @eventPageReportPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Report photo'**
+  String get eventPageReportPhoto;
+
   /// App bar of a private link page (BRQ-07 S5).
   ///
   /// In en, this message translates to:
