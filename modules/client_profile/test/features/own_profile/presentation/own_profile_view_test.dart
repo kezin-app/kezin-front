@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:client_profile/gen/l10n/client_profile_localizations.dart';
 import 'package:client_profile/src/common/domain/own_profile_changes.dart';
@@ -25,6 +24,7 @@ import 'package:shared/shared.dart';
 
 import '../../../../../design_system/test/support/accessibility_guidelines.dart';
 import '../../../../../design_system/test/support/package_assets.dart';
+import '../../../support/package_file.dart';
 import '../support/own_profile_fixtures.dart';
 
 class _MockUseCase extends Mock implements GetOwnProfileUseCase {}
@@ -581,7 +581,9 @@ void main() {
     for (final MapEntry(key: locale, value: pattern) in _forbidden.entries) {
       test('the own-profile copy in $locale has no forbidden word', () {
         final arb = jsonDecode(
-          File('lib/l10n/client_profile_$locale.arb').readAsStringSync(),
+          clientProfileFile(
+            'lib/l10n/client_profile_$locale.arb',
+          ).readAsStringSync(),
         ) as Map<String, dynamic>;
         final copy = {
           for (final entry in arb.entries)
