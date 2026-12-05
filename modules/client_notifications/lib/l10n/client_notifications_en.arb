@@ -1,0 +1,13 @@
+{
+  "@@locale": "en",
+  "notificationsTitle": "Notifications",
+  "notificationsMarkAllRead": "Mark all as read",
+  "notificationsToday": "Today",
+  "notificationsEarlier": "Earlier",
+  "notificationsEmptyTitle": "Nothing new yet",
+  "notificationsEmptyDescription": "Changes to your events and requests will show up here.",
+  "notificationsOfflineBanner": "No connection. Showing the last saved list.",
+  "notificationsLoadFailedTitle": "Could not load notifications",
+  "notificationsLoadFailedDescription": "Check your connection and try again.",
+  "notificationsRetry": "Try again"
+}

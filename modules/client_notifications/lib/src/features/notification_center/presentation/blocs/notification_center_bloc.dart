@@ -1,0 +1,91 @@
+import 'package:bloc_concurrency/bloc_concurrency.dart';
+import 'package:client_notifications/src/features/notification_center/domain/entities/app_notification.dart';
+import 'package:client_notifications/src/features/notification_center/domain/usecases/load_notifications_use_case.dart';
+import 'package:client_notifications/src/features/notification_center/domain/usecases/mark_all_notifications_read_use_case.dart';
+import 'package:client_notifications/src/features/notification_center/domain/usecases/open_notification_use_case.dart';
+import 'package:core/core.dart';
+import 'package:equatable/equatable.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:injectable/injectable.dart';
+import 'package:shared/shared.dart';
+
+part 'notification_center_event.dart';
+part 'notification_center_state.dart';
+
+/// The notification center of one signed-in user (BRQ-10 S3). Maps events to
+/// states; each handler calls one use case.
+@injectable
+class NotificationCenterBloc
+    extends Bloc<NotificationCenterEvent, NotificationCenterState> {
+  NotificationCenterBloc(
+    @factoryParam this.userId,
+    this._load,
+    this._open,
+    this._markAll,
+  ) : super(const NotificationCenterState()) {
+    on<NotificationCenterStarted>(_onStarted, transformer: restartable());
+    on<NotificationTapped>(_onTapped, transformer: droppable());
+    on<NotificationsMarkAllPressed>(_onMarkAll, transformer: droppable());
+    on<NotificationOpenHandled>(
+      (event, emit) => emit(state.copyWith(clearOpening: true)),
+    );
+  }
+
+  final String userId;
+  final LoadNotificationsUseCase _load;
+  final OpenNotificationUseCase _open;
+  final MarkAllNotificationsReadUseCase _markAll;
+
+  Future<void> _onStarted(
+    NotificationCenterStarted event,
+    Emitter<NotificationCenterState> emit,
+  ) async {
+    if (state.items.isEmpty) emit(const NotificationCenterState());
+    final result = await _load(userId);
+    result.fold(
+      (failure) => emit(
+        state.copyWith(
+          status: NotificationCenterStatus.failed,
+          failure: failure,
+        ),
+      ),
+      (list) => emit(
+        state.copyWith(
+          status: NotificationCenterStatus.ready,
+          items: list.items,
+          fromCache: list.fromCache,
+        ),
+      ),
+    );
+  }
+
+  Future<void> _onTapped(
+    NotificationTapped event,
+    Emitter<NotificationCenterState> emit,
+  ) async {
+    final tapped = event.notification;
+    final result = await _open(tapped);
+    emit(
+      state.copyWith(
+        items: [
+          for (final item in state.items)
+            if (item.id == tapped.id) item.asRead() else item,
+        ],
+        opening: result.fold((_) => null, (contract) => contract),
+      ),
+    );
+  }
+
+  Future<void> _onMarkAll(
+    NotificationsMarkAllPressed event,
+    Emitter<NotificationCenterState> emit,
+  ) async {
+    final result = await _markAll(const NoParams());
+    result.fold(
+      (_) {},
+      (_) => emit(
+        state.copyWith(items: [for (final item in state.items) item.asRead()]),
+      ),
+    );
+  }
+}
