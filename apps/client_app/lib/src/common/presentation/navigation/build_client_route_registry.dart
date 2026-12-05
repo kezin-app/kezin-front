@@ -61,9 +61,9 @@ import 'package:shared/shared.dart';
 /// [openEventScanner] (Story 108.2); without it the contract has no opener.
 ///
 /// An [EventCheckOffRouteContract] opens «Кто был» through
-/// [openEventCheckOff] (Story 108.4), and so does the check-off reminder's
-/// [AttendanceCheckOffRouteContract]; without it the contract has no opener,
-/// and the Organizer's button stays hidden.
+/// [openEventCheckOff] (Story 108.4); the check-off reminder (N15) opens it
+/// too. Without it the contract has no opener, the Organizer's button stays
+/// hidden and the reminder opens the event page (Story 110.3).
 ///
 /// A [PrivateLinkRouteContract] opens the private link screen through
 /// [openPrivateLink] for a signed-in user (Story 106.1).
@@ -244,14 +244,9 @@ ClientRouteRegistry buildClientRouteRegistry(
     });
   }
   if (openEvent != null) {
-    registry
-      ..register<EventRouteContract>((contract) => openEvent(contract.eventId))
-      // "Who was there" has its own screen with the attendance story; until
-      // it registers its opener the event page opens instead (Story 110.1,
-      // D3).
-      ..register<AttendanceCheckOffRouteContract>(
-        (contract) => openEvent(contract.eventId),
-      );
+    registry.register<EventRouteContract>(
+      (contract) => openEvent(contract.eventId),
+    );
   }
   if (isSignedIn != null && openChat != null) {
     registry.register<ChatRouteContract>((contract) {
@@ -312,14 +307,9 @@ ClientRouteRegistry buildClientRouteRegistry(
     );
   }
   if (openEventCheckOff != null) {
-    registry
-      ..register<EventCheckOffRouteContract>(
-        (contract) => openEventCheckOff(contract.eventId),
-      )
-      // Replaces the event page fallback of the check-off reminder.
-      ..register<AttendanceCheckOffRouteContract>(
-        (contract) => openEventCheckOff(contract.eventId),
-      );
+    registry.register<EventCheckOffRouteContract>(
+      (contract) => openEventCheckOff(contract.eventId),
+    );
   }
   if (openPrivateLink != null) {
     registry.register<PrivateLinkRouteContract>(

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:client_notifications/src/features/push/domain/usecases/sync_push_token_use_case.dart';
 import 'package:client_notifications/src/features/push/domain/usecases/unregister_push_token_use_case.dart';
 import 'package:client_notifications/src/features/push/domain/usecases/watch_foreground_push_use_case.dart';
+import 'package:client_notifications/src/features/push/domain/usecases/watch_push_actions_use_case.dart';
 import 'package:client_notifications/src/features/push/domain/usecases/watch_push_opens_use_case.dart';
 import 'package:client_notifications/src/features/push/domain/usecases/watch_push_token_rotation_use_case.dart';
 import 'package:core/core.dart';
@@ -16,8 +17,10 @@ import 'package:shared/shared.dart';
 /// - removes it just before sign-out, while the session is still valid;
 /// - keeps the badge and an open center current for pushes received while
 ///   the app is open;
-/// - hands the screen of a tapped push to [onOpen], which routes it through
-///   the route registry (sign-in first when the session expired).
+/// - runs the inline actions of pushes (N6 "I'm coming", Story 110.3);
+/// - hands the screen of a tapped push, or of an action that needs one, to
+///   [onOpen], which routes it through the route registry (sign-in first
+///   when the session expired).
 ///
 /// Without the use cases in the container (a test shell) it does nothing.
 class PushHost extends StatefulWidget {
@@ -49,6 +52,11 @@ class _PushHostState extends State<PushHost> {
       ..add(
         sl<WatchPushOpensUseCase>()(signedIn: signedIn)
             .listen((contract) => widget.onOpen(contract), onError: _ignore),
+      )
+      ..add(
+        sl<WatchPushActionsUseCase>()(
+          signedIn: signedIn,
+        ).listen((contract) => widget.onOpen(contract), onError: _ignore),
       )
       ..add(sl<WatchForegroundPushUseCase>()().listen(null, onError: _ignore))
       ..add(

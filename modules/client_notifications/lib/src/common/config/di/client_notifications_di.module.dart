@@ -62,6 +62,8 @@ import 'package:client_notifications/src/features/push/domain/usecases/unregiste
     as _i112;
 import 'package:client_notifications/src/features/push/domain/usecases/watch_foreground_push_use_case.dart'
     as _i427;
+import 'package:client_notifications/src/features/push/domain/usecases/watch_push_actions_use_case.dart'
+    as _i941;
 import 'package:client_notifications/src/features/push/domain/usecases/watch_push_opens_use_case.dart'
     as _i65;
 import 'package:client_notifications/src/features/push/domain/usecases/watch_push_token_rotation_use_case.dart'
@@ -178,6 +180,13 @@ class ClientNotificationsPackageModule extends _i526.MicroPackageModule {
         gh<_i643.NotificationReadState>(),
         gh<_i811.NotificationUnreadTracker>(),
         gh<_i151.PushReceivedSignal>(),
+      ),
+    );
+    gh.lazySingleton<_i941.WatchPushActionsUseCase>(
+      () => _i941.WatchPushActionsUseCase(
+        gh<_i335.PushGateway>(),
+        gh<_i811.AttendanceConfirmer>(),
+        gh<_i643.NotificationReadState>(),
       ),
     );
     gh.lazySingleton<_i726.EnablePushUseCase>(

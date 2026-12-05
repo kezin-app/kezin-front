@@ -491,7 +491,12 @@ class _AppState extends State<App> {
                                   previous.user?.id != next.user?.id,
                               builder: (context, userState) => PushHost(
                                 signedIn: userState.user != null,
-                                onOpen: _incomingLinks.open,
+                                onOpen: (contract) => _incomingLinks.open(
+                                  openableNotificationRoute(
+                                    contract,
+                                    _routeRegistry.canOpen,
+                                  ),
+                                ),
                                 child: PendingScanSync(
                                   userId: userState.user?.id,
                                   child: child ?? const SizedBox.shrink(),
