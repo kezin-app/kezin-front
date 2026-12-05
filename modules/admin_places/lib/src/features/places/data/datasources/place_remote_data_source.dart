@@ -1,4 +1,5 @@
 import 'package:admin_api/admin_api.dart';
+import 'package:injectable/injectable.dart';
 
 /// `admin_places_list_places`, `admin_places_archive_place` and
 /// `admin_places_restore_place`: answers with the generated client's types or
@@ -24,10 +25,10 @@ abstract class PlaceRemoteDataSource {
   });
 }
 
-/// The data source on the generated `/v1/admin` client. Not registered yet:
-/// the places backend does not exist, so `FakePlaceRemoteDataSource` serves
-/// [PlaceRemoteDataSource]. When the backend exists, register this one
-/// (`@Singleton(as: PlaceRemoteDataSource)`) and drop the fake.
+/// The data source on the generated `/v1/admin` client. Registered for
+/// `AdminBackend.realEnvironment`; the seeded fake serves the same interface
+/// for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
+@LazySingleton(as: PlaceRemoteDataSource, env: [AdminBackend.realEnvironment])
 class PlaceRemoteDataSourceImpl implements PlaceRemoteDataSource {
   PlaceRemoteDataSourceImpl(this._api);
 
