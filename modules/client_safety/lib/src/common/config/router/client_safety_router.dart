@@ -1,5 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:client_safety/src/common/config/constants/client_safety_navigation_paths.dart';
+import 'package:client_safety/src/features/blocks/presentation/screens/block_confirmation_screen.dart';
+import 'package:client_safety/src/features/blocks/presentation/screens/blocked_users_screen.dart';
 import 'package:client_safety/src/features/reports/presentation/screens/appeal_form_screen.dart';
 import 'package:client_safety/src/features/reports/presentation/screens/guest_complaint_screen.dart';
 import 'package:client_safety/src/features/reports/presentation/screens/moderation_decision_screen.dart';
@@ -34,6 +36,14 @@ final List<AutoRoute> clientSafetyRoutes = [
   AutoRoute(
     page: AppealFormRoute.page,
     path: ClientSafetyNavigationPaths.appeal,
+  ),
+  AutoRoute(
+    page: BlockConfirmationRoute.page,
+    path: ClientSafetyNavigationPaths.block,
+  ),
+  AutoRoute(
+    page: BlockedUsersRoute.page,
+    path: ClientSafetyNavigationPaths.blockedUsers,
   ),
   AutoRoute(
     page: ReportFormRoute.page,

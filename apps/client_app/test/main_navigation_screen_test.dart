@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
-
 import 'package:client_app/src/common/config/localization/app_localization_config.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
@@ -18,14 +17,17 @@ import 'package:client_app/src/common/presentation/widgets/mandatory_update_over
 // The phone step's and the registration's blocs are internal to
 // client_auth; the test provides mocks of them the way the app's DI does.
 import 'package:client_auth/client_auth.dart';
-import 'package:client_feed/client_feed.dart';
-import 'package:client_notifications/client_notifications.dart';
 import 'package:client_auth/src/features/auth/presentation/blocs/auth_phone/auth_phone_bloc.dart';
 import 'package:client_auth/src/features/auth/presentation/blocs/auth_provider/auth_provider_bloc.dart';
 import 'package:client_auth/src/features/registration/domain/entities/legal_document.dart';
 import 'package:client_auth/src/features/registration/domain/entities/legal_document_type.dart';
 import 'package:client_auth/src/features/registration/domain/entities/registration_data.dart';
 import 'package:client_auth/src/features/registration/presentation/blocs/registration/registration_bloc.dart';
+import 'package:client_feed/client_feed.dart';
+import 'package:client_notifications/client_notifications.dart';
+import 'package:client_plans/client_plans.dart';
+import 'package:client_plans/src/features/my_events/domain/entities/plan_item.dart';
+import 'package:client_plans/src/features/my_events/presentation/blocs/my_events_list/my_events_list_bloc.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
@@ -59,6 +61,8 @@ class _MockAuthProviderBloc extends Mock implements AuthProviderBloc {}
 
 class _MockRegistrationBloc extends Mock implements RegistrationBloc {}
 
+class _MockMyEventsListBloc extends Mock implements MyEventsListBloc {}
+
 class _MockNotificationCenterBloc extends Mock
     implements NotificationCenterBloc {}
 
@@ -81,6 +85,7 @@ void main() {
   setUpAll(() {
     registerFallbackValue(const FeedEvent.started());
     registerFallbackValue(const NotificationCenterStarted());
+    registerFallbackValue(const MyEventsListEvent.loaded());
     registerFallbackValue(const FeedModeEvent.started());
     registerFallbackValue(const FeedFiltersEvent.started());
     registerFallbackValue(const FilterOptionsEvent.started(languageCode: 'en'));
@@ -190,6 +195,15 @@ void main() {
     when(() => registrationBloc.stream).thenAnswer((_) => const Stream.empty());
     when(registrationBloc.close).thenAnswer((_) async {});
     GetIt.instance.registerSingleton<RegistrationBloc>(registrationBloc);
+    // The My events tab of a signed-in user (Story 107.1) stays loading.
+    final myEventsListBloc = _MockMyEventsListBloc();
+    when(() => myEventsListBloc.state).thenReturn(const MyEventsListState());
+    when(() => myEventsListBloc.stream).thenAnswer((_) => const Stream.empty());
+    when(myEventsListBloc.close).thenAnswer((_) async {});
+    when(() => myEventsListBloc.add(any())).thenReturn(null);
+    GetIt.instance.registerFactoryParam<MyEventsListBloc, PlanSection, String>(
+      (_, _) => myEventsListBloc,
+    );
     // The Notifications tab of a signed-in user (Story 110.1) stays loading.
     final notificationCenterBloc = _MockNotificationCenterBloc();
     when(
@@ -1004,14 +1018,14 @@ void main() {
   });
 
   group('signed in', () {
-    testWidgets('My events shows a placeholder, Notifications the center', (
+    testWidgets('My events shows its list, Notifications the center', (
       tester,
     ) async {
       await pumpApp(tester, state: _signedIn);
 
       await tapTab(tester, 'My events');
       expect(find.byType(KezinRegistrationWall), findsNothing);
-      expect(find.text('Meetups you join or host will appear here.'), findsOne);
+      expect(find.byType(MyEventsView), findsOneWidget);
 
       await tapTab(tester, 'Notifications');
       expect(find.byType(KezinRegistrationWall), findsNothing);
@@ -1156,14 +1170,12 @@ void main() {
       final registration = RegistrationRequest();
       addTearDown(registration.dispose);
       final opened = <DataExportRouteContract>[];
-      final registry = buildClientRouteRegistry(
+      buildClientRouteRegistry(
         request,
         registration,
         openPhoneVerification: () async => true,
         openDataExport: opened.add,
-      );
-
-      registry.open(const DataExportRouteContract());
+      ).open(const DataExportRouteContract());
 
       expect(opened, [const DataExportRouteContract()]);
     });
@@ -1183,9 +1195,7 @@ void main() {
         isSignedIn: () => signedIn,
         openRequest: opened.add,
         openRequestWall: walls.add,
-      );
-
-      registry.open(const RequestRouteContract('r-1'));
+      )..open(const RequestRouteContract('r-1'));
       signedIn = false;
       registry.open(const RequestRouteContract('r-2'));
 
@@ -1199,14 +1209,12 @@ void main() {
       final registration = RegistrationRequest();
       addTearDown(registration.dispose);
       final opened = <MyRequestsRouteContract>[];
-      final registry = buildClientRouteRegistry(
+      buildClientRouteRegistry(
         request,
         registration,
         openPhoneVerification: () async => true,
         openMyRequests: opened.add,
-      );
-
-      registry.open(const MyRequestsRouteContract());
+      ).open(const MyRequestsRouteContract());
 
       expect(opened, hasLength(1));
     });

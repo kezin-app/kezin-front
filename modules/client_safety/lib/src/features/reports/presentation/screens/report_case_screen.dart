@@ -1,9 +1,9 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:client_safety/src/common/presentation/extensions/client_safety_context_x.dart';
+import 'package:client_safety/src/common/presentation/widgets/safety_load_state.dart';
 import 'package:client_safety/src/features/reports/domain/entities/report_case.dart';
 import 'package:client_safety/src/features/reports/presentation/blocs/report_case/report_case_bloc.dart';
 import 'package:client_safety/src/features/reports/presentation/helpers/safety_labels.dart';
-import 'package:client_safety/src/features/reports/presentation/widgets/safety_load_state.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_mobile.dart';

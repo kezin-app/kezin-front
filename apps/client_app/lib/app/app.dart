@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart' show DeepLink;
 import 'package:client_app/app/theme/app_theme_scope.dart';
-import 'package:client_app/src/common/client_app_localization_x.dart';
 import 'package:client_app/src/common/config/localization/app_localization_config.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
@@ -71,7 +70,7 @@ class _AppState extends State<App> {
     cancelJoinRequest: (eventId) async => (await sl<CancelJoinRequestUseCase>()(
       EventIdParams(eventId),
     )).map((_) => unit),
-    openCase: (caseId) => _openReportCase(caseId),
+    openCase: _openReportCase,
     openAppeal: (contract) async =>
         (await _appRouter.push<bool>(AppealFormRoute(contract: contract))) ??
         false,
@@ -86,6 +85,8 @@ class _AppState extends State<App> {
     openAppeal: _openAppeal,
     openReportCase: _openReportCase,
     openModerationDecision: _openModerationDecision,
+    openBlock: _openBlock,
+    openBlockedUsers: _openBlockedUsers,
     isSignedIn: () => _userBloc.state.user != null,
     openPublicProfile: _openPublicProfile,
     openProfileWall: _openProfileWall,
@@ -348,6 +349,13 @@ class _AppState extends State<App> {
   /// The appeal form of a decision (Story 111.3).
   void _openAppeal(AppealRouteContract contract) =>
       unawaited(_appRouter.push(AppealFormRoute(contract: contract)));
+
+  /// The block confirmation (Story 111.4).
+  void _openBlock(BlockRouteContract contract) =>
+      unawaited(_appRouter.push(BlockConfirmationRoute(contract: contract)));
+
+  void _openBlockedUsers() =>
+      unawaited(_appRouter.push(const BlockedUsersRoute()));
 
   void _openReportCase(String caseId) =>
       unawaited(_appRouter.push(ReportCaseRoute(caseId: caseId)));

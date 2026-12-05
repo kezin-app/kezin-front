@@ -7,9 +7,12 @@ sealed class SubmitReportOutcome {
 
 /// The server received it; the acknowledgment shows the case number.
 final class ReportSent extends SubmitReportOutcome {
-  const ReportSent(this.receipt);
+  const ReportSent(this.receipt, {this.blocked = false});
 
   final ReportReceipt receipt;
+
+  /// The author was blocked as well ("Also block this user").
+  final bool blocked;
 }
 
 /// There was no network: the report waits on the device and is sent on

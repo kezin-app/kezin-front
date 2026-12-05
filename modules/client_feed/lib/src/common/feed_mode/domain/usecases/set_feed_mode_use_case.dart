@@ -20,15 +20,16 @@ class SetFeedModeUseCase extends UseCase<Unit, FeedMode> {
   FutureEither<Unit> call(FeedMode params) async {
     try {
       final signedIn = await _tokenStorage.containsRefreshToken();
-      final result = signedIn
-          ? await _modes.writeUserMode(params)
-          : await _modes.writeGuestMode(params);
-      result.fold(
-        (failure) => unawaited(
-          Analytics.track(FeedModeUseCaseEvent.failure('save', failure)),
-        ),
-        (_) {},
-      );
+      final result =
+          (signedIn
+                ? await _modes.writeUserMode(params)
+                : await _modes.writeGuestMode(params))
+            ..fold(
+              (failure) => unawaited(
+                Analytics.track(FeedModeUseCaseEvent.failure('save', failure)),
+              ),
+              (_) {},
+            );
       return result;
     } on Object {
       final failure = UnknownFailure(source: '$runtimeType');

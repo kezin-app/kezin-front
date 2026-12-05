@@ -3,7 +3,6 @@ import 'package:client_app/src/common/presentation/navigation/build_client_route
 import 'package:client_app/src/common/presentation/navigation/pending_actions.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
 import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
@@ -40,8 +39,10 @@ void main() {
 
     test('a guest is sent to sign-in with the pending create_event', () async {
       final opened = <CreateEventRouteContract>[];
-      final registry = build(signedIn: false, openCreateEvent: opened.add);
-      registry.open(const CreateEventRouteContract());
+      build(
+        signedIn: false,
+        openCreateEvent: opened.add,
+      ).open(const CreateEventRouteContract());
       await Future<void>.delayed(Duration.zero);
 
       expect(opened, isEmpty);

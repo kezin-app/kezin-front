@@ -10,6 +10,7 @@ import 'package:client_chats/src/features/event_chat/domain/usecases/watch_chat_
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shared/shared.dart';
 
 class _MockChats extends Mock implements ChatRepository {}
 
@@ -55,7 +56,7 @@ void main() {
         ]),
         () => Stream.fromIterable([const ChatLiveConnected()]),
       ]);
-      final watch = WatchChatUseCase(chats, socket);
+      final watch = WatchChatUseCase(chats, socket, ChatUnreadTracker());
 
       final events = await watch(
         WatchChatParams(
@@ -76,7 +77,7 @@ void main() {
       final socket = _ScriptedSocket([
         () => Stream.fromIterable([const ChatLiveMembershipRevoked()]),
       ]);
-      final watch = WatchChatUseCase(_MockChats(), socket);
+      final watch = WatchChatUseCase(_MockChats(), socket, ChatUnreadTracker());
 
       final events = await watch(
         WatchChatParams(chatId: 'c-1', lastCreatedAt: () => null),

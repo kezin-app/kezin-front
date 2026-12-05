@@ -298,4 +298,69 @@ class ClientSafetyLocalizationsRu extends ClientSafetyLocalizations {
 
   @override
   String get caseOpenReply => 'Открыть ответ';
+
+  @override
+  String get blockScreenTitle => 'Блокировка';
+
+  @override
+  String get blockConfirmTitle => 'Заблокировать этого человека?';
+
+  @override
+  String get blockEffects =>
+      'Он не увидит ваши встречи, не откроет ссылки на них, не сможет присоединиться, пригласить вас или написать вам. Его сообщения будут скрыты для вас. Ему об этом не сообщат.';
+
+  @override
+  String get blockConfirm => 'Заблокировать';
+
+  @override
+  String get blockedTitle => 'Человек заблокирован';
+
+  @override
+  String get blockedBody =>
+      'Он больше не связан с вами и вашими встречами. Разблокировать можно в настройках.';
+
+  @override
+  String get blockAlsoReport => 'Также пожаловаться';
+
+  @override
+  String blockSnackbar(String name) {
+    return '$name заблокирован';
+  }
+
+  @override
+  String get blockUndo => 'Отменить';
+
+  @override
+  String get blockErrorNotAllowed => 'Этого человека нельзя заблокировать.';
+
+  @override
+  String get blockErrorSelf => 'Нельзя заблокировать себя.';
+
+  @override
+  String get blockErrorNotFound => 'Этот человек больше недоступен.';
+
+  @override
+  String get blockErrorOffline => 'Нет соединения. Для блокировки нужна сеть.';
+
+  @override
+  String get blockErrorGeneric => 'Не получилось. Попробуйте ещё раз.';
+
+  @override
+  String get blockedUsersTitle => 'Заблокированные';
+
+  @override
+  String get blockedUsersEmptyTitle => 'Нет заблокированных';
+
+  @override
+  String get blockedUsersEmptyDescription =>
+      'Здесь появятся люди, которых вы заблокируете.';
+
+  @override
+  String get blockedUsersUnblock => 'Разблокировать';
+
+  @override
+  String get reportFormAlsoBlock => 'Также заблокировать пользователя';
+
+  @override
+  String get reportSentBlocked => 'Человек тоже заблокирован.';
 }

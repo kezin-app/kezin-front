@@ -548,10 +548,78 @@ String toString() {
 
 
 /// @nodoc
+
+
+class ReportFormBlockChanged implements ReportFormEvent {
+  const ReportFormBlockChanged({required this.value});
+  
+
+ final  bool value;
+
+/// Create a copy of ReportFormEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ReportFormBlockChangedCopyWith<ReportFormBlockChanged> get copyWith => _$ReportFormBlockChangedCopyWithImpl<ReportFormBlockChanged>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ReportFormBlockChanged&&(identical(other.value, value) || other.value == value));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,value);
+}
+
+@override
+String toString() {
+    return 'ReportFormEvent.blockChanged(value: $value)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ReportFormBlockChangedCopyWith<$Res> implements $ReportFormEventCopyWith<$Res> {
+  factory $ReportFormBlockChangedCopyWith(ReportFormBlockChanged value, $Res Function(ReportFormBlockChanged) _then) = _$ReportFormBlockChangedCopyWithImpl;
+@useResult
+$Res call({
+ bool value
+});
+
+
+
+
+}
+/// @nodoc
+class _$ReportFormBlockChangedCopyWithImpl<$Res>
+    implements $ReportFormBlockChangedCopyWith<$Res> {
+  _$ReportFormBlockChangedCopyWithImpl(this._self, this._then);
+
+  final ReportFormBlockChanged _self;
+  final $Res Function(ReportFormBlockChanged) _then;
+
+/// Create a copy of ReportFormEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? value = null,}) {
+  return _then(ReportFormBlockChanged(
+value: null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
+
+/// @nodoc
 mixin _$ReportFormState {
 
 /// One per user action; a change of the content starts a new one.
- String get idempotencyKey; StateStatus get loadStatus; List<ReportCategory> get categories; String? get categoryCode; String get description; bool get offline; DateTime? get offlineDate; bool get contactAllowed; List<AppPickedFile> get files; StateStatus get submitStatus;/// How the report left the device; null until it did.
+ String get idempotencyKey; StateStatus get loadStatus; List<ReportCategory> get categories; String? get categoryCode; String get description; bool get offline; DateTime? get offlineDate; bool get contactAllowed; bool get alsoBlock; List<AppPickedFile> get files; StateStatus get submitStatus;/// How the report left the device; null until it did.
  SubmitReportOutcome? get outcome;
 /// Create a copy of ReportFormState
 /// with the given fields replaced by the non-null parameter values.
@@ -564,20 +632,20 @@ $ReportFormStateCopyWith<ReportFormState> get copyWith => _$ReportFormStateCopyW
 @override
 bool operator ==(Object other) {
   final _this = this as ReportFormState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ReportFormState&&(identical(other.idempotencyKey, _this.idempotencyKey) || other.idempotencyKey == _this.idempotencyKey)&&(identical(other.loadStatus, _this.loadStatus) || other.loadStatus == _this.loadStatus)&&const DeepCollectionEquality().equals(other.categories, _this.categories)&&(identical(other.categoryCode, _this.categoryCode) || other.categoryCode == _this.categoryCode)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.offline, _this.offline) || other.offline == _this.offline)&&(identical(other.offlineDate, _this.offlineDate) || other.offlineDate == _this.offlineDate)&&(identical(other.contactAllowed, _this.contactAllowed) || other.contactAllowed == _this.contactAllowed)&&const DeepCollectionEquality().equals(other.files, _this.files)&&(identical(other.submitStatus, _this.submitStatus) || other.submitStatus == _this.submitStatus)&&(identical(other.outcome, _this.outcome) || other.outcome == _this.outcome));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ReportFormState&&(identical(other.idempotencyKey, _this.idempotencyKey) || other.idempotencyKey == _this.idempotencyKey)&&(identical(other.loadStatus, _this.loadStatus) || other.loadStatus == _this.loadStatus)&&const DeepCollectionEquality().equals(other.categories, _this.categories)&&(identical(other.categoryCode, _this.categoryCode) || other.categoryCode == _this.categoryCode)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.offline, _this.offline) || other.offline == _this.offline)&&(identical(other.offlineDate, _this.offlineDate) || other.offlineDate == _this.offlineDate)&&(identical(other.contactAllowed, _this.contactAllowed) || other.contactAllowed == _this.contactAllowed)&&(identical(other.alsoBlock, _this.alsoBlock) || other.alsoBlock == _this.alsoBlock)&&const DeepCollectionEquality().equals(other.files, _this.files)&&(identical(other.submitStatus, _this.submitStatus) || other.submitStatus == _this.submitStatus)&&(identical(other.outcome, _this.outcome) || other.outcome == _this.outcome));
 }
 
 
 @override
 int get hashCode {
   final _this = this as ReportFormState;
-  return Object.hash(runtimeType,_this.idempotencyKey,_this.loadStatus,const DeepCollectionEquality().hash(_this.categories),_this.categoryCode,_this.description,_this.offline,_this.offlineDate,_this.contactAllowed,const DeepCollectionEquality().hash(_this.files),_this.submitStatus,_this.outcome);
+  return Object.hash(runtimeType,_this.idempotencyKey,_this.loadStatus,const DeepCollectionEquality().hash(_this.categories),_this.categoryCode,_this.description,_this.offline,_this.offlineDate,_this.contactAllowed,_this.alsoBlock,const DeepCollectionEquality().hash(_this.files),_this.submitStatus,_this.outcome);
 }
 
 @override
 String toString() {
   final _this = this as ReportFormState;
-  return 'ReportFormState(idempotencyKey: ${_this.idempotencyKey}, loadStatus: ${_this.loadStatus}, categories: ${_this.categories}, categoryCode: ${_this.categoryCode}, description: ${_this.description}, offline: ${_this.offline}, offlineDate: ${_this.offlineDate}, contactAllowed: ${_this.contactAllowed}, files: ${_this.files}, submitStatus: ${_this.submitStatus}, outcome: ${_this.outcome})';
+  return 'ReportFormState(idempotencyKey: ${_this.idempotencyKey}, loadStatus: ${_this.loadStatus}, categories: ${_this.categories}, categoryCode: ${_this.categoryCode}, description: ${_this.description}, offline: ${_this.offline}, offlineDate: ${_this.offlineDate}, contactAllowed: ${_this.contactAllowed}, alsoBlock: ${_this.alsoBlock}, files: ${_this.files}, submitStatus: ${_this.submitStatus}, outcome: ${_this.outcome})';
 }
 
 
@@ -588,7 +656,7 @@ abstract mixin class $ReportFormStateCopyWith<$Res>  {
   factory $ReportFormStateCopyWith(ReportFormState value, $Res Function(ReportFormState) _then) = _$ReportFormStateCopyWithImpl;
 @useResult
 $Res call({
- String idempotencyKey, StateStatus loadStatus, List<ReportCategory> categories, String? categoryCode, String description, bool offline, DateTime? offlineDate, bool contactAllowed, List<AppPickedFile> files, StateStatus submitStatus, SubmitReportOutcome? outcome
+ String idempotencyKey, StateStatus loadStatus, List<ReportCategory> categories, String? categoryCode, String description, bool offline, DateTime? offlineDate, bool contactAllowed, bool alsoBlock, List<AppPickedFile> files, StateStatus submitStatus, SubmitReportOutcome? outcome
 });
 
 
@@ -605,7 +673,7 @@ class _$ReportFormStateCopyWithImpl<$Res>
 
 /// Create a copy of ReportFormState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? idempotencyKey = null,Object? loadStatus = null,Object? categories = null,Object? categoryCode = freezed,Object? description = null,Object? offline = null,Object? offlineDate = freezed,Object? contactAllowed = null,Object? files = null,Object? submitStatus = null,Object? outcome = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? idempotencyKey = null,Object? loadStatus = null,Object? categories = null,Object? categoryCode = freezed,Object? description = null,Object? offline = null,Object? offlineDate = freezed,Object? contactAllowed = null,Object? alsoBlock = null,Object? files = null,Object? submitStatus = null,Object? outcome = freezed,}) {
   return _then(ReportFormState(
 idempotencyKey: null == idempotencyKey ? _self.idempotencyKey : idempotencyKey // ignore: cast_nullable_to_non_nullable
 as String,loadStatus: null == loadStatus ? _self.loadStatus : loadStatus // ignore: cast_nullable_to_non_nullable
@@ -615,6 +683,7 @@ as String?,description: null == description ? _self.description : description //
 as String,offline: null == offline ? _self.offline : offline // ignore: cast_nullable_to_non_nullable
 as bool,offlineDate: freezed == offlineDate ? _self.offlineDate : offlineDate // ignore: cast_nullable_to_non_nullable
 as DateTime?,contactAllowed: null == contactAllowed ? _self.contactAllowed : contactAllowed // ignore: cast_nullable_to_non_nullable
+as bool,alsoBlock: null == alsoBlock ? _self.alsoBlock : alsoBlock // ignore: cast_nullable_to_non_nullable
 as bool,files: null == files ? _self.files : files // ignore: cast_nullable_to_non_nullable
 as List<AppPickedFile>,submitStatus: null == submitStatus ? _self.submitStatus : submitStatus // ignore: cast_nullable_to_non_nullable
 as StateStatus,outcome: freezed == outcome ? _self.outcome : outcome // ignore: cast_nullable_to_non_nullable
@@ -648,7 +717,7 @@ $StateStatusCopyWith<$Res> get submitStatus {
 
 
 class _ReportFormState extends ReportFormState {
-  const _ReportFormState({required this.idempotencyKey, this.loadStatus = const StateStatus.initial(),  List<ReportCategory> categories = const [], this.categoryCode, this.description = '', this.offline = false, this.offlineDate, this.contactAllowed = false,  List<AppPickedFile> files = const [], this.submitStatus = const StateStatus.initial(), this.outcome}): _categories = categories,_files = files,super._();
+  const _ReportFormState({required this.idempotencyKey, this.loadStatus = const StateStatus.initial(),  List<ReportCategory> categories = const [], this.categoryCode, this.description = '', this.offline = false, this.offlineDate, this.contactAllowed = false, this.alsoBlock = false,  List<AppPickedFile> files = const [], this.submitStatus = const StateStatus.initial(), this.outcome}): _categories = categories,_files = files,super._();
   
 
 /// One per user action; a change of the content starts a new one.
@@ -666,6 +735,7 @@ class _ReportFormState extends ReportFormState {
 @override@JsonKey() final  bool offline;
 @override final  DateTime? offlineDate;
 @override@JsonKey() final  bool contactAllowed;
+@override@JsonKey() final  bool alsoBlock;
  final  List<AppPickedFile> _files;
 @override@JsonKey() List<AppPickedFile> get files {
   if (_files is EqualUnmodifiableListView) return _files;
@@ -687,18 +757,18 @@ _$ReportFormStateCopyWith<_ReportFormState> get copyWith => __$ReportFormStateCo
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ReportFormState&&(identical(other.idempotencyKey, idempotencyKey) || other.idempotencyKey == idempotencyKey)&&(identical(other.loadStatus, loadStatus) || other.loadStatus == loadStatus)&&const DeepCollectionEquality().equals(other.categories, _categories)&&(identical(other.categoryCode, categoryCode) || other.categoryCode == categoryCode)&&(identical(other.description, description) || other.description == description)&&(identical(other.offline, offline) || other.offline == offline)&&(identical(other.offlineDate, offlineDate) || other.offlineDate == offlineDate)&&(identical(other.contactAllowed, contactAllowed) || other.contactAllowed == contactAllowed)&&const DeepCollectionEquality().equals(other.files, _files)&&(identical(other.submitStatus, submitStatus) || other.submitStatus == submitStatus)&&(identical(other.outcome, outcome) || other.outcome == outcome));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ReportFormState&&(identical(other.idempotencyKey, idempotencyKey) || other.idempotencyKey == idempotencyKey)&&(identical(other.loadStatus, loadStatus) || other.loadStatus == loadStatus)&&const DeepCollectionEquality().equals(other.categories, _categories)&&(identical(other.categoryCode, categoryCode) || other.categoryCode == categoryCode)&&(identical(other.description, description) || other.description == description)&&(identical(other.offline, offline) || other.offline == offline)&&(identical(other.offlineDate, offlineDate) || other.offlineDate == offlineDate)&&(identical(other.contactAllowed, contactAllowed) || other.contactAllowed == contactAllowed)&&(identical(other.alsoBlock, alsoBlock) || other.alsoBlock == alsoBlock)&&const DeepCollectionEquality().equals(other.files, _files)&&(identical(other.submitStatus, submitStatus) || other.submitStatus == submitStatus)&&(identical(other.outcome, outcome) || other.outcome == outcome));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,idempotencyKey,loadStatus,const DeepCollectionEquality().hash(_categories),categoryCode,description,offline,offlineDate,contactAllowed,const DeepCollectionEquality().hash(_files),submitStatus,outcome);
+    return Object.hash(runtimeType,idempotencyKey,loadStatus,const DeepCollectionEquality().hash(_categories),categoryCode,description,offline,offlineDate,contactAllowed,alsoBlock,const DeepCollectionEquality().hash(_files),submitStatus,outcome);
 }
 
 @override
 String toString() {
-    return 'ReportFormState(idempotencyKey: $idempotencyKey, loadStatus: $loadStatus, categories: $categories, categoryCode: $categoryCode, description: $description, offline: $offline, offlineDate: $offlineDate, contactAllowed: $contactAllowed, files: $files, submitStatus: $submitStatus, outcome: $outcome)';
+    return 'ReportFormState(idempotencyKey: $idempotencyKey, loadStatus: $loadStatus, categories: $categories, categoryCode: $categoryCode, description: $description, offline: $offline, offlineDate: $offlineDate, contactAllowed: $contactAllowed, alsoBlock: $alsoBlock, files: $files, submitStatus: $submitStatus, outcome: $outcome)';
 }
 
 
@@ -709,7 +779,7 @@ abstract mixin class _$ReportFormStateCopyWith<$Res> implements $ReportFormState
   factory _$ReportFormStateCopyWith(_ReportFormState value, $Res Function(_ReportFormState) _then) = __$ReportFormStateCopyWithImpl;
 @override @useResult
 $Res call({
- String idempotencyKey, StateStatus loadStatus, List<ReportCategory> categories, String? categoryCode, String description, bool offline, DateTime? offlineDate, bool contactAllowed, List<AppPickedFile> files, StateStatus submitStatus, SubmitReportOutcome? outcome
+ String idempotencyKey, StateStatus loadStatus, List<ReportCategory> categories, String? categoryCode, String description, bool offline, DateTime? offlineDate, bool contactAllowed, bool alsoBlock, List<AppPickedFile> files, StateStatus submitStatus, SubmitReportOutcome? outcome
 });
 
 
@@ -726,7 +796,7 @@ class __$ReportFormStateCopyWithImpl<$Res>
 
 /// Create a copy of ReportFormState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? idempotencyKey = null,Object? loadStatus = null,Object? categories = null,Object? categoryCode = freezed,Object? description = null,Object? offline = null,Object? offlineDate = freezed,Object? contactAllowed = null,Object? files = null,Object? submitStatus = null,Object? outcome = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? idempotencyKey = null,Object? loadStatus = null,Object? categories = null,Object? categoryCode = freezed,Object? description = null,Object? offline = null,Object? offlineDate = freezed,Object? contactAllowed = null,Object? alsoBlock = null,Object? files = null,Object? submitStatus = null,Object? outcome = freezed,}) {
   return _then(_ReportFormState(
 idempotencyKey: null == idempotencyKey ? _self.idempotencyKey : idempotencyKey // ignore: cast_nullable_to_non_nullable
 as String,loadStatus: null == loadStatus ? _self.loadStatus : loadStatus // ignore: cast_nullable_to_non_nullable
@@ -736,6 +806,7 @@ as String?,description: null == description ? _self.description : description //
 as String,offline: null == offline ? _self.offline : offline // ignore: cast_nullable_to_non_nullable
 as bool,offlineDate: freezed == offlineDate ? _self.offlineDate : offlineDate // ignore: cast_nullable_to_non_nullable
 as DateTime?,contactAllowed: null == contactAllowed ? _self.contactAllowed : contactAllowed // ignore: cast_nullable_to_non_nullable
+as bool,alsoBlock: null == alsoBlock ? _self.alsoBlock : alsoBlock // ignore: cast_nullable_to_non_nullable
 as bool,files: null == files ? _self._files : files // ignore: cast_nullable_to_non_nullable
 as List<AppPickedFile>,submitStatus: null == submitStatus ? _self.submitStatus : submitStatus // ignore: cast_nullable_to_non_nullable
 as StateStatus,outcome: freezed == outcome ? _self.outcome : outcome // ignore: cast_nullable_to_non_nullable

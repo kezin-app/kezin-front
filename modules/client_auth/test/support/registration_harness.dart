@@ -89,8 +89,6 @@ BackendFailure registrationBackendFailure(
 /// The registration in English with the real bloc and use cases on mocked
 /// repositories.
 class RegistrationHarness {
-  final guestChoices = MockGuestChoicesStore();
-
   RegistrationHarness() {
     when(guestChoices.read).thenAnswer((_) async => const GuestChoices());
     GetIt.instance.registerFactory<RegistrationBloc>(
@@ -103,6 +101,8 @@ class RegistrationHarness {
       ..register<SignInRouteContract>(openedContracts.add)
       ..register<RegistrationRouteContract>(openedContracts.add);
   }
+
+  final guestChoices = MockGuestChoicesStore();
 
   final MockRegistrationRepository repository = MockRegistrationRepository();
   final MockLegalDocumentsRepository legalDocuments =

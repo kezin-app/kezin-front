@@ -29,6 +29,7 @@ workspace:
   - modules/client_chats
   - modules/client_safety
   - modules/client_attendance
+  - modules/client_plans
 
 dev_dependencies:
   flutter_lints: ^6.0.0

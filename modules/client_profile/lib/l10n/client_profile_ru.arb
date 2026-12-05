@@ -301,5 +301,7 @@
   "requestDetailActionUntil": "Доступно до {date}",
   "requestDetailNotFound": "Этого запроса больше нет.",
   "requestDetailActionFailed": "Не получилось. Повторите попытку.",
-  "publicProfileReport": "Пожаловаться"
+  "publicProfileReport": "Пожаловаться",
+  "publicProfileBlock": "Заблокировать: {name}",
+  "@publicProfileBlock": {"placeholders": {"name": {"type": "String"}}}
 }

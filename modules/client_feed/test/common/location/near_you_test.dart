@@ -341,7 +341,7 @@ void main() {
 
     test('a denial opens the picker; the choice is used and stored', () async {
       requestResult = DeviceLocationPermission.askable;
-      bloc..add(const NearYouEvent.tapped());
+      bloc.add(const NearYouEvent.tapped());
       await settle();
       bloc.add(const NearYouEvent.explanationAccepted());
       await settle();

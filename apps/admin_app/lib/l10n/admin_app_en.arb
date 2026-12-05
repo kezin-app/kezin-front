@@ -42,7 +42,6 @@
   "sectionPlaces": "Places",
   "sectionMetrics": "Metrics",
   "sectionCompliance": "Compliance",
-  "sectionIncidents": "Incidents",
   "roleSuperAdmin": "Super admin",
   "roleAdmin": "Admin",
   "roleModerator": "Moderator",
@@ -72,9 +71,6 @@
   },
   "@sectionCompliance": {
     "description": "Sidebar label of the section with logs, legal documents and app configuration."
-  },
-  "@sectionIncidents": {
-    "description": "Sidebar label of the security incidents section."
   },
   "@roleSuperAdmin": {
     "description": "Name of the super admin staff role (BRQ-13 R11)."
