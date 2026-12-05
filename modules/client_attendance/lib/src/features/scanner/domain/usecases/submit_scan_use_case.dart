@@ -48,8 +48,11 @@ class SubmitScanUseCase
 
   @override
   FutureEither<ScanResult> execute(SubmitScanParams params) async {
+    final id = _ids.newId();
+    final noId = id.fold<Failure?>((failure) => failure, (_) => null);
+    if (noId != null) return Left(noId);
     final scan = PendingScan(
-      id: _ids.newId(),
+      id: id.getOrElse(() => ''),
       eventId: params.eventId,
       token: params.token,
       joinAndCheckIn: params.joinAndCheckIn,
@@ -63,8 +66,8 @@ class SubmitScanUseCase
     );
     final failure = result.fold<Failure?>((failure) => failure, (_) => null);
     if (failure is NoConnectionFailure || failure is TimeoutFailure) {
-      await _queue.add(params.userId, scan);
-      return const Right(ScanResult(ScanOutcome.queued));
+      final queued = await _queue.add(params.userId, scan);
+      return queued.map((_) => const ScanResult(ScanOutcome.queued));
     }
     return result;
   }

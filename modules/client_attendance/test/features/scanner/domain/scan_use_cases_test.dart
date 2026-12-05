@@ -44,8 +44,10 @@ void main() {
   setUp(() {
     repository = _MockRepository();
     queue = _MockQueue();
-    when(() => queue.add(any(), any())).thenAnswer((_) async {});
-    when(() => queue.remove(any(), any())).thenAnswer((_) async {});
+    when(() => queue.add(any(), any()))
+        .thenAnswer((_) async => const Right(unit));
+    when(() => queue.remove(any(), any()))
+        .thenAnswer((_) async => const Right(unit));
   });
 
   void answerSubmit(Either<Failure, ScanResult> answer) => when(
@@ -59,6 +61,7 @@ void main() {
 
   group('SubmitScanUseCase', () {
     late SubmitScanUseCase useCase;
+    late _MockIds ids;
     const params = SubmitScanParams(
       userId: 'user-1',
       eventId: 'event-1',
@@ -66,8 +69,8 @@ void main() {
     );
 
     setUp(() {
-      final ids = _MockIds();
-      when(ids.newId).thenReturn('scan-1');
+      ids = _MockIds();
+      when(ids.newId).thenReturn(const Right('scan-1'));
       useCase = SubmitScanUseCase(repository, queue, ids);
     });
 
@@ -113,6 +116,31 @@ void main() {
       expect(await useCase(params), const Left<Failure, ScanResult>(_expired));
       verifyNever(() => queue.add(any(), any()));
     });
+
+    test('no scan id is a failure and nothing is sent', () async {
+      when(ids.newId).thenReturn(
+        const Left<Failure, String>(UnknownFailure(source: 'test')),
+      );
+
+      expect((await useCase(params)).isLeft(), isTrue);
+      verifyNever(
+        () => repository.submitScan(
+          any(),
+          token: any(named: 'token'),
+          joinAndCheckIn: any(named: 'joinAndCheckIn'),
+          idempotencyKey: any(named: 'idempotencyKey'),
+        ),
+      );
+    });
+
+    test('a queue that cannot be written is a failure', () async {
+      answerSubmit(const Left(_offline));
+      when(
+        () => queue.add(any(), any()),
+      ).thenAnswer((_) async => const Left(UnknownFailure(source: 'test')));
+
+      expect((await useCase(params)).isLeft(), isTrue);
+    });
   });
 
   group('FlushPendingScansUseCase', () {
@@ -125,7 +153,7 @@ void main() {
       'sends each scan with its own id and removes what was taken',
       () async {
         when(() => queue.list('user-1')).thenAnswer(
-          (_) async => [_scan('a'), _scan('b')],
+          (_) async => Right([_scan('a'), _scan('b')]),
         );
         answerSubmit(const Right(ScanResult(ScanOutcome.alreadyRecorded)));
 
@@ -141,7 +169,7 @@ void main() {
       'a refused scan leaves the queue, a lost connection stops the run',
       () async {
         when(() => queue.list('user-1')).thenAnswer(
-          (_) async => [_scan('a'), _scan('b'), _scan('c')],
+          (_) async => Right([_scan('a'), _scan('b'), _scan('c')]),
         );
         var calls = 0;
         when(
@@ -166,16 +194,25 @@ void main() {
     );
 
     test('a first try that still runs keeps the scan', () async {
-      when(() => queue.list('user-1')).thenAnswer((_) async => [_scan('a')]);
+      when(() => queue.list('user-1'))
+          .thenAnswer((_) async => Right([_scan('a')]));
       answerSubmit(const Left(_busy));
 
       expect(await useCase(params), const Right<Failure, int>(0));
       verifyNever(() => queue.remove(any(), any()));
     });
 
+    test('an unreadable queue is a failure', () async {
+      when(
+        () => queue.list('user-1'),
+      ).thenAnswer((_) async => const Left(UnknownFailure(source: 'test')));
+
+      expect((await useCase(params)).isLeft(), isTrue);
+    });
+
     test('a scan older than 48 h is dropped without sending', () async {
       when(() => queue.list('user-1')).thenAnswer(
-        (_) async => [_scan('old', age: const Duration(hours: 49))],
+        (_) async => Right([_scan('old', age: const Duration(hours: 49))]),
       );
 
       expect(await useCase(params), const Right<Failure, int>(1));
