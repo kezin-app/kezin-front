@@ -12,6 +12,19 @@ enum PlanNextAction { none, confirmAttendance, showQr, scanQr, checkOff }
 /// The check-off status of an own past event (BRQ-08 R2).
 enum PlanCheckOff { open, recorded, notRecorded }
 
+/// The chat entry of an item (BRQ-08 S1 step 3, A10): only on items whose
+/// chat the user can open. [unreadCount] is the server's count when the list
+/// was read; null for a read-only chat (BRQ-09 R3), which shows no count.
+class PlanChat extends Equatable {
+  const PlanChat({required this.readOnly, this.unreadCount});
+
+  final bool readOnly;
+  final int? unreadCount;
+
+  @override
+  List<Object?> get props => [readOnly, unreadCount];
+}
+
 /// One event of My events, or the Draft of this device (BRQ-08 S1).
 class PlanItem extends Equatable {
   const PlanItem({
@@ -29,6 +42,7 @@ class PlanItem extends Equatable {
     this.waitlistPosition,
     this.checkOff,
     this.cancellationReason,
+    this.chat,
     this.isDeviceDraft = false,
   });
 
@@ -65,6 +79,9 @@ class PlanItem extends Equatable {
   final PlanCheckOff? checkOff;
   final PlanNextAction nextAction;
   final String? cancellationReason;
+
+  /// Null when the item has no chat entry (waitlisted, pending, Draft).
+  final PlanChat? chat;
   final bool isDeviceDraft;
 
   bool get isCancelled => state == 'cancelled';
@@ -85,6 +102,7 @@ class PlanItem extends Equatable {
     checkOff,
     nextAction,
     cancellationReason,
+    chat,
     isDeviceDraft,
   ];
 }

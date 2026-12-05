@@ -6,8 +6,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared/shared.dart';
 
 /// One item of My events: the event card with its status and, under it, the
-/// next action (BRQ-08 S1). Tapping the card opens the event page, or the
-/// event form for the Draft of this device (BRQ-04 S1.3).
+/// next action and the chat entry (BRQ-08 S1). Tapping the card opens the
+/// event page, or the event form for the Draft of this device (BRQ-04 S1.3).
 class PlanEventTile extends StatelessWidget {
   const PlanEventTile({required this.item, super.key});
 
@@ -41,6 +41,7 @@ class PlanEventTile extends StatelessWidget {
               : context.openClientRoute(EventRouteContract(item.eventId)),
         ),
         _NextAction(item: item),
+        _ChatEntry(item: item),
       ],
     );
   }
@@ -148,6 +149,63 @@ class _NextAction extends StatelessWidget {
       type: KezinButtonType.secondary,
       size: KezinButtonSize.small,
       onPressed: () => registry.open(action.$2),
+    );
+  }
+}
+
+/// The chat entry of an item (BRQ-08 S1 steps 3-4, A10, AC12, AC13): only
+/// when the server gives the item a chat entry (Organizer or joined
+/// participant of a Published, Completed or Cancelled event). Shows the
+/// unread count of the [ChatUnreadTracker] the chat module feeds, the list's
+/// count while the tracker does not know the chat yet, and no count for a
+/// read-only chat (BRQ-09 R3). Opens the chat through [ChatRouteContract].
+class _ChatEntry extends StatelessWidget {
+  const _ChatEntry({required this.item});
+
+  final PlanItem item;
+
+  @override
+  Widget build(BuildContext context) {
+    final chat = item.chat;
+    if (chat == null || item.isDeviceDraft) return const SizedBox.shrink();
+    final contract = ChatRouteContract(item.eventId);
+    final registry = RepositoryProvider.of<ClientRouteRegistry>(context);
+    if (!registry.canOpen(contract)) return const SizedBox.shrink();
+    final di = context.di;
+    if (chat.readOnly || !di.isRegistered<ChatUnreadTracker>()) {
+      return _ChatButton(
+        unread: chat.readOnly ? 0 : chat.unreadCount ?? 0,
+        onPressed: () => registry.open(contract),
+      );
+    }
+    final tracker = di<ChatUnreadTracker>();
+    return ListenableBuilder(
+      listenable: tracker,
+      builder: (context, _) => _ChatButton(
+        unread: tracker.countFor(item.eventId) ?? chat.unreadCount ?? 0,
+        onPressed: () => registry.open(contract),
+      ),
+    );
+  }
+}
+
+/// "Chat" or "Chat · 3", capped at "99+" (BRQ-08 R7).
+class _ChatButton extends StatelessWidget {
+  const _ChatButton({required this.unread, required this.onPressed});
+
+  final int unread;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return KezinButton(
+      label: unread > 0
+          ? l10n.planChatEntryUnread(unread > 99 ? '99+' : '$unread')
+          : l10n.planChatEntry,
+      type: KezinButtonType.outlined,
+      size: KezinButtonSize.small,
+      onPressed: onPressed,
     );
   }
 }

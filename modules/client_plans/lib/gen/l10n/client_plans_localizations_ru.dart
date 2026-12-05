@@ -200,4 +200,12 @@ class ClientPlansLocalizationsRu extends ClientPlansLocalizations {
   @override
   String get planSavedEmptyDescription =>
       'Нажмите на закладку на карточке встречи, чтобы сохранить её на потом.';
+
+  @override
+  String get planChatEntry => 'Чат';
+
+  @override
+  String planChatEntryUnread(String count) {
+    return 'Чат · $count';
+  }
 }

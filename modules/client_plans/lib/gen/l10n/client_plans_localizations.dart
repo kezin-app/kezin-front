@@ -397,6 +397,18 @@ abstract class ClientPlansLocalizations {
   /// In en, this message translates to:
   /// **'Tap the bookmark on an event card to save it for later.'**
   String get planSavedEmptyDescription;
+
+  /// Chat entry of a My events item without unread messages, or of a read-only chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get planChatEntry;
+
+  /// Chat entry of a My events item with unread messages; count is the number, capped at 99+.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat · {count}'**
+  String planChatEntryUnread(String count);
 }
 
 class _ClientPlansLocalizationsDelegate
