@@ -63,13 +63,16 @@ class JoinAndCheckInUseCase
       joinAndCheckIn: true,
       idempotencyKey: key.getOrElse(() => ''),
     );
-    result.fold((_) {}, (scan) {
-      if (scan.outcome == ScanOutcome.joinedAndCheckedIn) {
-        unawaited(
-          Analytics.track(ProductAnalyticsEvent(ProductAnalyticsName.join)),
-        );
-      }
-    });
+    result.fold(
+      (_) {},
+      (scan) {
+        if (scan.outcome == ScanOutcome.joinedAndCheckedIn) {
+          unawaited(
+            Analytics.track(ProductAnalyticsEvent(ProductAnalyticsName.join)),
+          );
+        }
+      },
+    );
     return result;
   }
 }

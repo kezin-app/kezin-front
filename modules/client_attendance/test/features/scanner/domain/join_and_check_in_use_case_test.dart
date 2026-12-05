@@ -35,8 +35,9 @@ void main() {
   });
 
   void answerGate(Either<Failure, bool> answer) =>
-      when(() => gate.ensure(AcknowledgmentKind.participant))
-          .thenAnswer((_) async => answer);
+      when(() => gate.ensure(AcknowledgmentKind.participant)).thenAnswer(
+        (_) async => answer,
+      );
 
   Future<Either<Failure, ScanResult>> submitted() => repository.submitScan(
     'event-1',
