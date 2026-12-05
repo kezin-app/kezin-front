@@ -87,6 +87,10 @@ Create only folders that contain code.
   to typed `Failure` objects.
 - Domain owns entities, contracts, use cases, services, and analytics events;
   it imports neither Flutter, data, nor presentation.
+- Use cases hold business logic only, never data-layer logic: no
+  `try`/`catch`, exception mapping, caching, retries, serialization, storage,
+  or direct I/O. Repository contracts return `Either` and never throw; use
+  cases express business fallbacks on the result (`fold`, `getOrElse`).
 - Presentation imports domain, never data. BLoCs never call `Analytics.track`;
   use cases track operation results.
 - Keep configuration in `common/config/{constants,di,router}` with one module
