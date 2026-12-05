@@ -10,7 +10,7 @@ import 'package:design_system/src/foundation/tokens/kezin_state.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One column header of `Desktop/Table`: padding 4 · 16, gap 8, the label
-/// in `label/large` `On Surface` (one line, ellipsis). A sortable header
+/// in `label/large` `On Surface` (wraps). A sortable header
 /// ([onSort]) is a button with a hover layer and the focus ring; the
 /// sorted one ([ascending] not null) shows `Expand Less` (ascending) or
 /// `Expand More` (descending) and announces the order.
@@ -53,9 +53,6 @@ class KezinTableHeaderCell extends StatelessWidget {
         Flexible(
           child: Text(
             label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            softWrap: false,
             style: context.kezinText.labelLarge?.copyWith(
               color: scheme.onSurface,
             ),

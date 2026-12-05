@@ -11,12 +11,12 @@ enum KezinTableCellKind { text, date, user, status, actions, custom }
 ///
 /// Padding 8 · 16 (Actions 8 · 4), content centred vertically in the 64
 /// row:
-/// - [KezinTableCell.text]: `body/medium` `On Surface`, one line with
-///   ellipsis.
+/// - [KezinTableCell.text]: `body/medium` `On Surface`, wrapping onto more
+///   lines (the row grows) instead of cutting the text.
 /// - [KezinTableCell.date]: `body/medium` `On Surface`, hugging.
 /// - [KezinTableCell.user]: a `Shared/Avatar` Small and, gap 12, the name
 ///   (`body/medium` `On Surface`) over the [secondary] line (`label/small`
-///   `On Surface Variant`, gap 2), each one line with ellipsis. The avatar
+///   `On Surface Variant`, gap 2), each wrapping. The avatar
 ///   is decorative; the name is read.
 /// - [KezinTableCell.status]: a status slot, for example a
 ///   `KezinStatusLabel` or `KezinBadge`.
@@ -102,12 +102,9 @@ class KezinTableCell extends StatelessWidget {
     final content = switch (kind) {
       KezinTableCellKind.text => Text(
         value,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        softWrap: false,
         style: primary,
       ),
-      KezinTableCellKind.date => Text(value, maxLines: 1, style: primary),
+      KezinTableCellKind.date => Text(value, style: primary),
       KezinTableCellKind.user => _UserContent(
         name: value,
         secondary: secondary,
@@ -168,17 +165,11 @@ class _UserContent extends StatelessWidget {
             children: [
               Text(
                 name,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                softWrap: false,
                 style: text.bodyMedium?.copyWith(color: scheme.onSurface),
               ),
               if (secondary != null)
                 Text(
                   secondary,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  softWrap: false,
                   style: text.labelSmall?.copyWith(
                     color: scheme.onSurfaceVariant,
                   ),
