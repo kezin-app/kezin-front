@@ -7,9 +7,9 @@ class AdminDebugOverlay extends StatefulWidget {
     required this.environment,
     required this.bannerColor,
     required this.showTalkerDock,
-    this.talkerEnabled = false,
     required this.onOpenTalker,
     required this.child,
+    this.talkerEnabled = false,
     super.key,
   });
 
