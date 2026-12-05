@@ -1,6 +1,6 @@
+import 'package:client_notifications/src/common/domain/entities/notification_target.dart';
+import 'package:client_notifications/src/common/domain/entities/notification_type.dart';
 import 'package:client_notifications/src/features/notification_center/domain/entities/app_notification.dart';
-import 'package:client_notifications/src/features/notification_center/domain/entities/notification_target.dart';
-import 'package:client_notifications/src/features/notification_center/domain/entities/notification_type.dart';
 import 'package:core/core.dart';
 
 /// Reads the contract's `NotificationItem` JSON; an item without an id or a

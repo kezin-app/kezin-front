@@ -1,4 +1,4 @@
-import 'package:client_notifications/src/features/notification_center/domain/entities/notification_target.dart';
+import 'package:client_notifications/src/common/domain/entities/notification_target.dart';
 import 'package:shared/shared.dart';
 
 /// The route contract a target opens (BRQ-10 R1 "Opens", S1 step 4, S3 step

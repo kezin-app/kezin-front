@@ -29,6 +29,7 @@ import 'package:client_auth/client_auth.dart';
 import 'package:client_chats/client_chats.dart';
 import 'package:client_events/client_events.dart';
 import 'package:client_feed/client_feed.dart';
+import 'package:client_notifications/client_notifications.dart';
 import 'package:client_preferences/client_preferences.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:client_safety/client_safety.dart';
@@ -483,9 +484,13 @@ class _AppState extends State<App> {
                             child: BlocBuilder<UserBloc, UserState>(
                               buildWhen: (previous, next) =>
                                   previous.user?.id != next.user?.id,
-                              builder: (context, userState) => PendingScanSync(
-                                userId: userState.user?.id,
-                                child: child ?? const SizedBox.shrink(),
+                              builder: (context, userState) => PushHost(
+                                signedIn: userState.user != null,
+                                onOpen: _incomingLinks.open,
+                                child: PendingScanSync(
+                                  userId: userState.user?.id,
+                                  child: child ?? const SizedBox.shrink(),
+                                ),
                               ),
                             ),
                           ),

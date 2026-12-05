@@ -60,6 +60,7 @@ export 'src/navigation/notification_unread_tracker.dart';
 export 'src/navigation/pending_action_registry.dart';
 export 'src/navigation/pending_intent.dart';
 export 'src/navigation/pending_intent_store.dart';
+export 'src/navigation/sign_out_hooks.dart';
 export 'src/navigation/phone_verification_gate.dart';
 export 'src/navigation/private_invite_route_contract.dart';
 export 'src/navigation/private_link_route_contract.dart';

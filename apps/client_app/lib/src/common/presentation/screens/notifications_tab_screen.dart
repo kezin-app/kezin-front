@@ -9,7 +9,8 @@ import 'package:shared/shared.dart';
 
 /// The Notifications tab (BRQ-01 R18): a registration wall for
 /// a guest (BRQ-01 R17, S11, AC21; Figma context `Notifications`),
-/// otherwise the notification center (BRQ-10 S3; Story 110.1).
+/// otherwise the notification center (BRQ-10 S3; Story 110.1) with the push
+/// explanation or denied banner (Story 110.2).
 @RoutePage()
 class NotificationsTabScreen extends StatelessWidget {
   const NotificationsTabScreen({super.key});
@@ -32,7 +33,10 @@ class NotificationsTabScreen extends StatelessWidget {
                 l10n.notificationsWallBenefitInvitations,
               ],
             )
-          : NotificationCenterView(userId: userId),
+          : NotificationCenterView(
+              userId: userId,
+              banner: const PushPromptBanner(),
+            ),
     );
   }
 }

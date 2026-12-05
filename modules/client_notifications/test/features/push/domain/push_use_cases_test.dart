@@ -1,0 +1,284 @@
+import 'dart:async';
+
+import 'package:client_notifications/src/common/domain/entities/notification_target.dart';
+import 'package:client_notifications/src/common/domain/entities/notification_type.dart';
+import 'package:client_notifications/src/common/domain/repositories/notification_read_state.dart';
+import 'package:client_notifications/src/features/push/domain/entities/push_message.dart';
+import 'package:client_notifications/src/features/push/domain/entities/push_permission.dart';
+import 'package:client_notifications/src/features/push/domain/entities/push_prompt.dart';
+import 'package:client_notifications/src/features/push/domain/gateways/push_gateway.dart';
+import 'package:client_notifications/src/features/push/domain/repositories/push_prompt_store.dart';
+import 'package:client_notifications/src/features/push/domain/repositories/push_token_repository.dart';
+import 'package:client_notifications/src/features/push/domain/usecases/enable_push_use_case.dart';
+import 'package:client_notifications/src/features/push/domain/usecases/get_push_prompt_use_case.dart';
+import 'package:client_notifications/src/features/push/domain/usecases/sync_push_token_use_case.dart';
+import 'package:client_notifications/src/features/push/domain/usecases/watch_push_opens_use_case.dart';
+import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:shared/shared.dart';
+
+class _MockTokens extends Mock implements PushTokenRepository {}
+
+class _MockNotifications extends Mock implements NotificationReadState {}
+
+class _FakeGateway implements PushGateway {
+  PushPermission current = PushPermission.notAsked;
+  PushPermission answer = PushPermission.granted;
+  String? deviceToken = 'device-token-0001';
+  PushMessage? initial;
+  final opened = StreamController<PushMessage>();
+  int requests = 0;
+
+  @override
+  Future<PushPermission> permission() async => current;
+
+  @override
+  Future<PushPermission> requestPermission() async {
+    requests++;
+    return current = answer;
+  }
+
+  @override
+  Future<String?> token() async => deviceToken;
+
+  @override
+  Future<void> deleteToken() async => deviceToken = null;
+
+  @override
+  Stream<String> get tokenRefreshes => const Stream.empty();
+
+  @override
+  Stream<PushMessage> get foregroundMessages => const Stream.empty();
+
+  @override
+  Stream<PushMessage> get openedMessages => opened.stream;
+
+  @override
+  Future<PushMessage?> initialMessage() async => initial;
+
+  @override
+  Future<void> openSettings() async {}
+}
+
+class _MemoryStore implements PushPromptStore {
+  bool explained = false;
+  bool dismissed = false;
+
+  @override
+  Future<bool> explanationShown() async => explained;
+
+  @override
+  Future<void> markExplanationShown() async => explained = true;
+
+  @override
+  Future<bool> deniedBannerDismissed() async => dismissed;
+
+  @override
+  Future<void> markDeniedBannerDismissed() async => dismissed = true;
+}
+
+PushMessage _push(String id, NotificationTarget target) => PushMessage(
+  notificationId: id,
+  type: NotificationType.eventChanged,
+  target: target,
+);
+
+void main() {
+  late _FakeGateway gateway;
+  late _MemoryStore store;
+  late _MockTokens tokens;
+
+  setUpAll(() => registerFallbackValue(PushPermission.granted));
+
+  setUp(() {
+    gateway = _FakeGateway();
+    store = _MemoryStore();
+    tokens = _MockTokens();
+    when(
+      () => tokens.register(
+        token: any(named: 'token'),
+        permission: any(named: 'permission'),
+      ),
+    ).thenAnswer((_) async => const Right(null));
+  });
+
+  group('GetPushPromptUseCase', () {
+    Future<PushPrompt> prompt() async => (await GetPushPromptUseCase(
+      gateway,
+      store,
+    )(const NoParams())).getOrElse(() => throw StateError('failed'));
+
+    test('explains once before the user was ever asked', () async {
+      expect(await prompt(), PushPrompt.explain);
+      store.explained = true;
+      expect(await prompt(), PushPrompt.none);
+    });
+
+    test('shows the denied banner until it is closed (A1)', () async {
+      gateway.current = PushPermission.denied;
+      expect(await prompt(), PushPrompt.denied);
+      store.dismissed = true;
+      expect(await prompt(), PushPrompt.none);
+    });
+
+    test('shows nothing while push is allowed', () async {
+      gateway.current = PushPermission.provisional;
+      expect(await prompt(), PushPrompt.none);
+    });
+  });
+
+  group('EnablePushUseCase', () {
+    EnablePushUseCase enable() => EnablePushUseCase(
+      gateway,
+      store,
+      SyncPushTokenUseCase(gateway, tokens),
+    );
+
+    test('asks the OS, registers the token and shows nothing more', () async {
+      final result = await enable()(const NoParams());
+
+      expect(result, const Right<Failure, PushPrompt>(PushPrompt.none));
+      expect(gateway.requests, 1);
+      expect(store.explained, isTrue);
+      verify(
+        () => tokens.register(
+          token: 'device-token-0001',
+          permission: PushPermission.granted,
+        ),
+      ).called(1);
+    });
+
+    test('a refusal still registers the device and turns to the denied '
+        'banner (A1)', () async {
+      gateway.answer = PushPermission.denied;
+
+      final result = await enable()(const NoParams());
+
+      expect(result, const Right<Failure, PushPrompt>(PushPrompt.denied));
+      verify(
+        () => tokens.register(
+          token: 'device-token-0001',
+          permission: PushPermission.denied,
+        ),
+      ).called(1);
+    });
+  });
+
+  group('SyncPushTokenUseCase', () {
+    test('does not register a device whose user was never asked', () async {
+      final result = await SyncPushTokenUseCase(
+        gateway,
+        tokens,
+      )(const SyncPushTokenParams());
+
+      expect(result, const Right<Failure, bool>(false));
+      verifyNever(
+        () => tokens.register(
+          token: any(named: 'token'),
+          permission: any(named: 'permission'),
+        ),
+      );
+    });
+
+    test('registers a rotated token with the current permission', () async {
+      gateway.current = PushPermission.granted;
+
+      final result = await SyncPushTokenUseCase(
+        gateway,
+        tokens,
+      )(const SyncPushTokenParams(token: 'rotated-token-0002'));
+
+      expect(result, const Right<Failure, bool>(true));
+      verify(
+        () => tokens.register(
+          token: 'rotated-token-0002',
+          permission: PushPermission.granted,
+        ),
+      ).called(1);
+    });
+  });
+
+  group('WatchPushOpensUseCase', () {
+    late _MockNotifications notifications;
+    late NotificationUnreadTracker unread;
+
+    setUp(() {
+      notifications = _MockNotifications();
+      unread = NotificationUnreadTracker();
+      when(
+        () => notifications.markRead(any()),
+      ).thenAnswer((_) async => const Right(2));
+    });
+
+    test('opens the push that started the app, then later taps, marking '
+        'them read', () async {
+      gateway.initial = _push(
+        'n-1',
+        const NotificationTarget(
+          type: NotificationTargetType.chat,
+          eventId: 'e-1',
+        ),
+      );
+      final opened = <ClientRouteContract>[];
+      final subscription = WatchPushOpensUseCase(
+        gateway,
+        notifications,
+        unread,
+      )(signedIn: () => true).listen(opened.add);
+
+      gateway.opened.add(
+        _push(
+          'n-2',
+          const NotificationTarget(
+            type: NotificationTargetType.event,
+            eventId: 'e-2',
+          ),
+        ),
+      );
+      await pumpEventQueue();
+
+      expect(opened, const [
+        ChatRouteContract('e-1'),
+        EventRouteContract('e-2'),
+      ]);
+      verify(() => notifications.markRead('n-1')).called(1);
+      verify(() => notifications.markRead('n-2')).called(1);
+      expect(unread.count, 2);
+      await subscription.cancel();
+    });
+
+    test('a signed-out tap opens the screen without marking it read, and a '
+        'push without a target opens nothing', () async {
+      final opened = <ClientRouteContract>[];
+      final subscription = WatchPushOpensUseCase(
+        gateway,
+        notifications,
+        unread,
+      )(signedIn: () => false).listen(opened.add);
+
+      gateway.opened
+        ..add(
+          _push(
+            'n-3',
+            const NotificationTarget(
+              type: NotificationTargetType.request,
+              requestId: 'r-1',
+            ),
+          ),
+        )
+        ..add(
+          _push(
+            'n-4',
+            const NotificationTarget(type: NotificationTargetType.none),
+          ),
+        );
+      await pumpEventQueue();
+
+      expect(opened, const [RequestRouteContract('r-1')]);
+      verifyNever(() => notifications.markRead(any()));
+      await subscription.cancel();
+    });
+  });
+}

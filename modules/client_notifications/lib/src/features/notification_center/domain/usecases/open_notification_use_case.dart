@@ -1,6 +1,6 @@
+import 'package:client_notifications/src/common/domain/rules/resolve_notification_target.dart';
 import 'package:client_notifications/src/features/notification_center/domain/entities/app_notification.dart';
 import 'package:client_notifications/src/features/notification_center/domain/repositories/notification_repository.dart';
-import 'package:client_notifications/src/features/notification_center/domain/rules/resolve_notification_target.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';

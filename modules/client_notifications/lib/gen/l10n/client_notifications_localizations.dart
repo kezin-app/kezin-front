@@ -163,6 +163,48 @@ abstract class ClientNotificationsLocalizations {
   /// In en, this message translates to:
   /// **'Try again'**
   String get notificationsRetry;
+
+  /// Story 110.2 push explanation (BRQ-10 S1 step 3, A1).
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on notifications'**
+  String get pushExplainTitle;
+
+  /// Story 110.2 push explanation (BRQ-10 S1 step 3, A1).
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll let you know about your requests, changes to your events and remind you before they start.'**
+  String get pushExplainMessage;
+
+  /// Story 110.2 push explanation (BRQ-10 S1 step 3, A1).
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get pushExplainEnable;
+
+  /// Story 110.2 push explanation (BRQ-10 S1 step 3, A1).
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get pushExplainLater;
+
+  /// Story 110.2 push denied banner (BRQ-10 S1 step 3, A1).
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off'**
+  String get pushDeniedTitle;
+
+  /// Story 110.2 push denied banner (BRQ-10 S1 step 3, A1).
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll still find everything here. To get notifications on your phone, turn them on in the system settings.'**
+  String get pushDeniedMessage;
+
+  /// Story 110.2 push denied banner (BRQ-10 S1 step 3, A1).
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get pushDeniedOpenSettings;
 }
 
 class _ClientNotificationsLocalizationsDelegate
