@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:client_chats/src/features/event_chat/domain/entities/chat_live_event.dart';
 import 'package:client_chats/src/features/event_chat/domain/entities/chat_message.dart';
 import 'package:client_chats/src/features/event_chat/domain/repositories/chat_repository.dart';
@@ -12,8 +10,6 @@ class WatchChatParams extends Equatable {
   const WatchChatParams({
     required this.chatId,
     required this.lastCreatedAt,
-    this.firstBackoff = const Duration(seconds: 1),
-    this.maxBackoff = const Duration(seconds: 30),
   });
 
   final String chatId;
@@ -21,16 +17,14 @@ class WatchChatParams extends Equatable {
   /// The newest message the screen shows, read each time the socket
   /// (re)connects, so the catch-up asks only for what was missed.
   final DateTime? Function() lastCreatedAt;
-  final Duration firstBackoff;
-  final Duration maxBackoff;
 
   @override
-  List<Object?> get props => [chatId, firstBackoff, maxBackoff];
+  List<Object?> get props => [chatId];
 }
 
-/// Keeps an open chat live (BRQ-09 S1 step 3, AC1): connects the socket,
-/// loads the messages missed since the last one shown on every connect and
-/// reconnects with a growing backoff after a drop.
+/// Keeps an open chat live (BRQ-09 S1 step 3, AC1): watches the socket
+/// (which reconnects by itself) and loads the messages missed since the last
+/// one shown on every connect.
 ///
 /// The stream ends only when the listener cancels it or the member loses
 /// access (revoked, or an account that may not use chats). Duplicates are the
@@ -44,36 +38,16 @@ class WatchChatUseCase {
   final ChatUnreadTracker _unread;
 
   Stream<ChatLiveEvent> call(WatchChatParams params) async* {
-    var backoff = params.firstBackoff;
-    while (true) {
-      var access = true;
-      try {
-        await for (final event in _socket.connect(params.chatId)) {
-          if (event is ChatLiveConnected) {
-            backoff = params.firstBackoff;
-            yield event;
-            final missed = await _catchUp(params);
-            if (missed.isNotEmpty) yield ChatLiveCaughtUp(missed);
-            continue;
-          }
-          if (event is ChatLiveUnreadChanged) {
-            _unread.setCount(event.eventId, event.unreadCount);
-          }
-          yield event;
-          if (event is ChatLiveMembershipRevoked) {
-            access = false;
-            break;
-          }
-        }
-      } on Object {
-        // A refused or failed connection is retried below.
+    await for (final event in _socket.watch(params.chatId)) {
+      if (event is ChatLiveUnreadChanged) {
+        _unread.setCount(event.eventId, event.unreadCount);
       }
-      if (!access) return;
-      yield const ChatLiveDisconnected();
-      await Future<void>.delayed(backoff);
-      backoff = backoff * 2 > params.maxBackoff
-          ? params.maxBackoff
-          : backoff * 2;
+      yield event;
+      if (event is ChatLiveConnected) {
+        final missed = await _catchUp(params);
+        if (missed.isNotEmpty) yield ChatLiveCaughtUp(missed);
+      }
+      if (event is ChatLiveMembershipRevoked) return;
     }
   }
 

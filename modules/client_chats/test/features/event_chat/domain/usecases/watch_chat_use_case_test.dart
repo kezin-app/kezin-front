@@ -14,20 +14,7 @@ import 'package:shared/shared.dart';
 
 class _MockChats extends Mock implements ChatRepository {}
 
-class _ScriptedSocket implements ChatSocketGateway {
-  _ScriptedSocket(this.attempts);
-
-  final List<Stream<ChatLiveEvent> Function()> attempts;
-  int calls = 0;
-
-  @override
-  Stream<ChatLiveEvent> connect(String chatId) {
-    final index = calls++;
-    return index < attempts.length
-        ? attempts[index]()
-        : const Stream<ChatLiveEvent>.empty();
-  }
-}
+class _MockSocket extends Mock implements ChatSocketGateway {}
 
 ChatUserMessage _message(String id, int minute) => ChatUserMessage(
   messageId: id,
@@ -41,42 +28,45 @@ ChatUserMessage _message(String id, int minute) => ChatUserMessage(
 
 void main() {
   group('WatchChatUseCase', () {
-    test('reconnects after a drop and loads what was missed', () async {
+    test('loads what was missed on every connect', () async {
       final chats = _MockChats();
+      final socket = _MockSocket();
       final after = DateTime.utc(2026, 12, 2, 10, 5);
       when(() => chats.listMessages('c-1', after: after)).thenAnswer(
         (_) async => Right(
           ChatHistoryPage(messages: [_message('m-9', 7)], hasMore: false),
         ),
       );
-      final socket = _ScriptedSocket([
-        () => Stream.fromIterable([
+      when(() => socket.watch('c-1')).thenAnswer(
+        (_) => Stream.fromIterable([
           const ChatLiveConnected(),
           ChatLiveMessage(_message('m-1', 5)),
+          const ChatLiveDisconnected(),
+          const ChatLiveConnected(),
         ]),
-        () => Stream.fromIterable([const ChatLiveConnected()]),
-      ]);
+      );
       final watch = WatchChatUseCase(chats, socket, ChatUnreadTracker());
 
       final events = await watch(
-        WatchChatParams(
-          chatId: 'c-1',
-          lastCreatedAt: () => after,
-          firstBackoff: Duration.zero,
-          maxBackoff: Duration.zero,
-        ),
-      ).take(6).toList();
+        WatchChatParams(chatId: 'c-1', lastCreatedAt: () => after),
+      ).toList();
 
       expect(events.whereType<ChatLiveConnected>(), hasLength(2));
-      expect(events.whereType<ChatLiveDisconnected>(), isNotEmpty);
-      final caught = events.whereType<ChatLiveCaughtUp>().first;
-      expect(caught.messages.single.messageId, 'm-9');
+      expect(events.whereType<ChatLiveCaughtUp>(), hasLength(2));
+      expect(
+        events.whereType<ChatLiveCaughtUp>().first.messages.single.messageId,
+        'm-9',
+      );
     });
 
     test('stops when the member loses access', () async {
-      final socket = _ScriptedSocket([
-        () => Stream.fromIterable([const ChatLiveMembershipRevoked()]),
-      ]);
+      final socket = _MockSocket();
+      when(() => socket.watch('c-1')).thenAnswer(
+        (_) => Stream.fromIterable([
+          const ChatLiveMembershipRevoked(),
+          const ChatLiveConnected(),
+        ]),
+      );
       final watch = WatchChatUseCase(_MockChats(), socket, ChatUnreadTracker());
 
       final events = await watch(
@@ -84,7 +74,6 @@ void main() {
       ).toList();
 
       expect(events, [const ChatLiveMembershipRevoked()]);
-      expect(socket.calls, 1);
     });
   });
 
