@@ -2,6 +2,7 @@ import 'package:admin_app/src/common/presentation/widgets/sidebar_account_menu.d
 import 'package:admin_auth/admin_auth.dart';
 import 'package:admin_moderation/admin_moderation.dart';
 import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -16,25 +17,31 @@ class _Browser implements StaffWebPushGateway {
   bool tokenDeleted = false;
 
   @override
-  Future<WebPushPermission> permission() async => permissionNow;
+  FutureEither<WebPushPermission> permission() async => Right(permissionNow);
 
   @override
-  Future<WebPushPermission> requestPermission() async {
+  FutureEither<WebPushPermission> requestPermission() async {
     requests++;
-    return permissionNow = WebPushPermission.granted;
+    return Right(permissionNow = WebPushPermission.granted);
   }
 
   @override
-  Future<String?> token() async => 'fcm-token';
+  FutureEither<String?> token() async => const Right('fcm-token');
 
   @override
-  Future<void> deleteToken() async => tokenDeleted = true;
+  FutureEither<Unit> deleteToken() async {
+    tokenDeleted = true;
+    return const Right(unit);
+  }
 
   @override
-  Future<bool> wasPromptShown() async => shown;
+  FutureEither<bool> wasPromptShown() async => Right(shown);
 
   @override
-  Future<void> markPromptShown() async => shown = true;
+  FutureEither<Unit> markPromptShown() async {
+    shown = true;
+    return const Right(unit);
+  }
 }
 
 /// Story 202.13 in the shell: the explanation after sign-in, the browser

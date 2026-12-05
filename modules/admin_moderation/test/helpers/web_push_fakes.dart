@@ -20,26 +20,32 @@ class FakeWebPushGateway implements StaffWebPushGateway {
   bool tokenDeleted = false;
 
   @override
-  Future<WebPushPermission> permission() async => current;
+  FutureEither<WebPushPermission> permission() async => Right(current);
 
   @override
-  Future<WebPushPermission> requestPermission() async {
+  FutureEither<WebPushPermission> requestPermission() async {
     requests++;
     current = afterRequest;
-    return afterRequest;
+    return Right(afterRequest);
   }
 
   @override
-  Future<String?> token() async => tokenValue;
+  FutureEither<String?> token() async => Right(tokenValue);
 
   @override
-  Future<void> deleteToken() async => tokenDeleted = true;
+  FutureEither<Unit> deleteToken() async {
+    tokenDeleted = true;
+    return const Right(unit);
+  }
 
   @override
-  Future<bool> wasPromptShown() async => promptShown;
+  FutureEither<bool> wasPromptShown() async => Right(promptShown);
 
   @override
-  Future<void> markPromptShown() async => promptShown = true;
+  FutureEither<Unit> markPromptShown() async {
+    promptShown = true;
+    return const Right(unit);
+  }
 }
 
 /// A server stand-in: the registered token, or a failure to return.

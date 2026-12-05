@@ -39,12 +39,9 @@ class SetUpStaffWebPushUseCase extends UseCase<WebPushStatus, NoParams> {
   }
 
   Future<WebPushStatus> _resolve() async {
-    final WebPushPermission permission;
-    try {
-      permission = await _gateway.permission();
-    } on Object {
-      return WebPushStatus.unsupported;
-    }
+    final permission = (await _gateway.permission()).getOrElse(
+      () => WebPushPermission.unsupported,
+    );
     switch (permission) {
       case WebPushPermission.unsupported:
         return WebPushStatus.unsupported;
@@ -53,7 +50,8 @@ class SetUpStaffWebPushUseCase extends UseCase<WebPushStatus, NoParams> {
       case WebPushPermission.granted:
         return registerBrowserPush(_gateway, _repository);
       case WebPushPermission.notAsked:
-        final shown = await _gateway.wasPromptShown();
+        // An unreadable flag shows the explanation once more.
+        final shown = (await _gateway.wasPromptShown()).getOrElse(() => false);
         return shown ? WebPushStatus.dismissed : WebPushStatus.needsPrompt;
     }
   }

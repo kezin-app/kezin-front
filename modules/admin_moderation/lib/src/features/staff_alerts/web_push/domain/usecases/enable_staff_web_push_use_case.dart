@@ -31,25 +31,31 @@ class EnableStaffWebPushUseCase extends UseCase<WebPushStatus, NoParams> {
     if (_session.currentStaff == null) {
       return Left(UnauthorizedFailure(source: source));
     }
-    final WebPushStatus status;
-    try {
-      await _gateway.markPromptShown();
-      final permission = await _gateway.requestPermission();
-      status = switch (permission) {
-        WebPushPermission.unsupported => WebPushStatus.unsupported,
-        WebPushPermission.denied => WebPushStatus.denied,
-        WebPushPermission.notAsked => WebPushStatus.dismissed,
-        WebPushPermission.granted => await registerBrowserPush(
-          _gateway,
-          _repository,
-        ),
-      };
-    } on Object {
-      return const Right(WebPushStatus.failed);
-    }
+    final status = await _enable();
     unawaited(
       Analytics.track(WebPushUseCaseEvent.status('enable', status.name)),
     );
     return Right(status);
+  }
+
+  /// A browser error is [WebPushStatus.failed].
+  Future<WebPushStatus> _enable() async {
+    final marked = await _gateway.markPromptShown();
+    if (marked.isLeft()) return WebPushStatus.failed;
+    final requested = await _gateway.requestPermission();
+    final permission = requested.fold<WebPushPermission?>(
+      (_) => null,
+      (permission) => permission,
+    );
+    return switch (permission) {
+      null => WebPushStatus.failed,
+      WebPushPermission.unsupported => WebPushStatus.unsupported,
+      WebPushPermission.denied => WebPushStatus.denied,
+      WebPushPermission.notAsked => WebPushStatus.dismissed,
+      WebPushPermission.granted => await registerBrowserPush(
+        _gateway,
+        _repository,
+      ),
+    };
   }
 }
