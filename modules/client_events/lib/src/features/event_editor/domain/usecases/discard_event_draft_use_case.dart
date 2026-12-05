@@ -13,11 +13,7 @@ class DiscardEventDraftUseCase extends UseCase<Unit, String> {
 
   @override
   FutureEither<Unit> call(String ownerId) async {
-    try {
-      await _repository.clear(ownerId);
-    } on Object {
-      // Ignored, see above.
-    }
+    await _repository.clear(ownerId);
     return const Right(unit);
   }
 }

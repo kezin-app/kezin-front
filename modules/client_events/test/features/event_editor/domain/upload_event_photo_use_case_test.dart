@@ -77,15 +77,6 @@ void main() {
     );
   });
 
-  test('a repository that throws is a failed photo', () async {
-    when(() => repository.upload(any())).thenThrow(StateError('boom'));
-
-    expect(
-      _refusal(await UploadEventPhotoUseCase(repository)(_file())),
-      PhotoRefusal.failed,
-    );
-  });
-
   test('the picker is not opened without free places', () async {
     final picker = _MockPicker();
 

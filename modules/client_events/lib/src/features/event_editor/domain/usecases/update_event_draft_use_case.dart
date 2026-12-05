@@ -34,14 +34,10 @@ class UpdateEventDraftUseCase
     final draft = normalized.isBlank || normalized.clientDraftId != null
         ? normalized
         : normalized.copyWith(clientDraftId: newClientDraftId());
-    try {
-      if (draft.isBlank) {
-        await _repository.clear(params.ownerId);
-      } else {
-        await _repository.write(params.ownerId, draft);
-      }
-    } on Object {
-      // The repository must not throw; the edit goes on regardless.
+    if (draft.isBlank) {
+      await _repository.clear(params.ownerId);
+    } else {
+      await _repository.write(params.ownerId, draft);
     }
     return Right(draft);
   }

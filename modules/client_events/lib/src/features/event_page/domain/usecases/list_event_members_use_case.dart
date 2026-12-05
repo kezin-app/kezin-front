@@ -4,7 +4,6 @@ import 'package:client_events/src/features/event_page/domain/analytics/participa
 import 'package:client_events/src/features/event_page/domain/entities/event_member.dart';
 import 'package:client_events/src/features/event_page/domain/repositories/event_members_repository.dart';
 import 'package:core/core.dart';
-import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
 import 'package:injectable/injectable.dart';
 
@@ -31,23 +30,15 @@ class ListEventMembersUseCase
 
   @override
   FutureEither<EventMemberPage> call(ListEventMembersParams params) async {
-    try {
-      final result = await _repository.list(params.eventId, page: params.page);
-      result.fold(
-        (failure) => unawaited(
-          Analytics.track(
-            ParticipationUseCaseEvent.failure('members', failure),
-          ),
+    final result = await _repository.list(params.eventId, page: params.page);
+    result.fold(
+      (failure) => unawaited(
+        Analytics.track(
+          ParticipationUseCaseEvent.failure('members', failure),
         ),
-        (_) {},
-      );
-      return result;
-    } on Object {
-      final failure = UnknownFailure(source: '$runtimeType');
-      unawaited(
-        Analytics.track(ParticipationUseCaseEvent.failure('members', failure)),
-      );
-      return Left(failure);
-    }
+      ),
+      (_) {},
+    );
+    return result;
   }
 }
