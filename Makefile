@@ -1,5 +1,5 @@
 .PHONY: help \
-	check-hardcoded-ui \
+	check-hardcoded-ui check-l10n \
 	client-dev client-prod client-apk-dev client-apk-prod client-ios-dev client-ios-prod \
 	client-xcode-dev client-xcode-prod client-identity client-icons client-splash \
 	client-android-deploy-dev client-android-deploy-prod \
@@ -24,6 +24,8 @@ help:
 	@echo ""
 	@echo "Quality"
 	@echo "  make check-hardcoded-ui  Reject user-facing string literals in UI code"
+	@echo "  make check-l10n        Reject missing ru/kk keys and banned words in ARB files"
+	@echo "                        (release builds and deploys run it first)"
 	@echo ""
 	@echo "Client"
 	@echo "  make client-dev       Run client app with development config"
@@ -56,19 +58,19 @@ client-prod:
 client-apk-dev:
 	cd $(CLIENT_APP) && flutter build apk --debug --flavor development --dart-define-from-file=$(CLIENT_CONFIG_DEVELOPMENT)
 
-client-apk-prod:
+client-apk-prod: check-l10n
 	cd $(CLIENT_APP) && flutter build apk --release --flavor production --dart-define-from-file=$(CLIENT_CONFIG_PRODUCTION)
 
 client-ios-dev:
 	cd $(CLIENT_APP) && flutter build ios --no-codesign --flavor development --dart-define-from-file=$(CLIENT_CONFIG_DEVELOPMENT)
 
-client-ios-prod:
+client-ios-prod: check-l10n
 	cd $(CLIENT_APP) && flutter build ios --no-codesign --flavor production --dart-define-from-file=$(CLIENT_CONFIG_PRODUCTION)
 
 client-xcode-dev:
 	cd $(CLIENT_APP) && flutter build ios --config-only --flavor development --dart-define-from-file=$(CLIENT_CONFIG_DEVELOPMENT)
 
-client-xcode-prod:
+client-xcode-prod: check-l10n
 	cd $(CLIENT_APP) && flutter build ios --config-only --flavor production --dart-define-from-file=$(CLIENT_CONFIG_PRODUCTION)
 
 client-identity: client-icons client-splash
@@ -93,16 +95,16 @@ client-splash:
 	$(foreach flavor,$(CLIENT_FLAVORS),fvm dart run flutter_native_splash:create --path=app_identity/$(flavor)/flutter_native_splash.yaml --flavor=$(flavor) && ) \
 	true
 
-client-android-deploy-dev:
+client-android-deploy-dev: check-l10n
 	cd $(CLIENT_APP)/android && bundle exec fastlane beta_development
 
-client-android-deploy-prod:
+client-android-deploy-prod: check-l10n
 	cd $(CLIENT_APP)/android && bundle exec fastlane beta_production
 
-client-ios-deploy-dev:
+client-ios-deploy-dev: check-l10n
 	cd $(CLIENT_APP)/ios && bundle exec fastlane beta_development
 
-client-ios-deploy-prod:
+client-ios-deploy-prod: check-l10n
 	cd $(CLIENT_APP)/ios && bundle exec fastlane beta_production
 
 admin-dev:
@@ -116,3 +118,6 @@ widgetbook:
 
 check-hardcoded-ui:
 	dart run tool/validation/check_hardcoded_ui_strings.dart
+
+check-l10n:
+	fvm dart run tool/validation/check_arb_completeness.dart
