@@ -620,10 +620,15 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get eventEditorPhotoCover => 'Cover';
 
   @override
-  String get eventEditorPhotoMoveUp => 'Move up';
+  String get eventEditorPhotoMoveLeft => 'Move left';
 
   @override
-  String get eventEditorPhotoMoveDown => 'Move down';
+  String get eventEditorPhotoMoveRight => 'Move right';
+
+  @override
+  String eventEditorPhotoPosition(int index, int total) {
+    return 'Photo $index of $total';
+  }
 
   @override
   String get eventEditorPhotoRemove => 'Remove photo';

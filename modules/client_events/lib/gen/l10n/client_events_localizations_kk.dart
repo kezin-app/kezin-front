@@ -618,10 +618,15 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String get eventEditorPhotoCover => 'Мұқаба';
 
   @override
-  String get eventEditorPhotoMoveUp => 'Жоғары';
+  String get eventEditorPhotoMoveLeft => 'Солға';
 
   @override
-  String get eventEditorPhotoMoveDown => 'Төмен';
+  String get eventEditorPhotoMoveRight => 'Оңға';
+
+  @override
+  String eventEditorPhotoPosition(int index, int total) {
+    return 'Фото $index/$total';
+  }
 
   @override
   String get eventEditorPhotoRemove => 'Фотоны алып тастау';

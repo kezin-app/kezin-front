@@ -11,6 +11,7 @@ import 'package:client_events/src/features/event_editor/presentation/blocs/place
 import 'package:client_events/src/features/event_editor/presentation/extensions/event_editor_issue_texts.dart';
 import 'package:client_events/src/features/event_editor/presentation/widgets/event_editor_choice_view.dart';
 import 'package:client_events/src/features/event_editor/presentation/widgets/event_editor_form.dart';
+import 'package:client_events/src/features/event_editor/presentation/widgets/event_editor_photos_section.dart';
 import 'package:dartz/dartz.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -342,6 +343,10 @@ void main() {
   group('photos (Story 105.3)', () {
     const first = DraftPhoto(mediaId: 'm-1', url: '', altText: 'Summit');
     const second = DraftPhoto(mediaId: 'm-2', url: '');
+    final altField = find.descendant(
+      of: find.byType(EventEditorPhotoDetails),
+      matching: find.byType(EditableText),
+    );
 
     testWidgets('the first photo is the cover and can be described', (
       tester,
@@ -354,7 +359,9 @@ void main() {
       expect(find.text('Cover'), findsOneWidget);
       expect(find.text('Summit'), findsOneWidget);
 
-      await tester.enterText(find.byType(EditableText).at(4), 'A lake');
+      await tester.tap(find.bySemanticsLabel('Photo 2 of 2'));
+      await tester.pump();
+      await tester.enterText(altField, 'A lake');
 
       expect(changes.last.photos.last.altText, 'A lake');
     });
@@ -368,6 +375,7 @@ void main() {
         showAll: true,
       );
 
+      // Publish selects the first photo without a description.
       expect(find.text('Describe this photo'), findsOneWidget);
     });
 
@@ -377,13 +385,46 @@ void main() {
         validDraft().copyWith(photos: [first, second]),
       );
 
-      await tester.tap(find.bySemanticsLabel('Move up').last);
+      await tester.tap(find.bySemanticsLabel('Photo 2 of 2'));
+      await tester.pump();
+      await tester.tap(find.bySemanticsLabel('Move left'));
       await tester.pump();
       expect(changes.last.photos, [second, first]);
 
-      await tester.tap(find.bySemanticsLabel('Remove photo').first);
+      // The moved photo stays selected: it is now the cover.
+      await tester.tap(find.bySemanticsLabel('Remove photo'));
       await tester.pump();
       expect(changes.last.photos, [first]);
+      expect(find.text('Summit'), findsOneWidget);
+    });
+
+    testWidgets('removing a photo selects the one that takes its place', (
+      tester,
+    ) async {
+      const third = DraftPhoto(mediaId: 'm-3', url: '', altText: 'Lake');
+      final changes = await pumpForm(
+        tester,
+        validDraft().copyWith(photos: [first, second, third]),
+      );
+
+      await tester.tap(find.bySemanticsLabel('Photo 2 of 3'));
+      await tester.pump();
+      await tester.tap(find.bySemanticsLabel('Remove photo'));
+      await tester.pump();
+      expect(changes.last.photos, [first, third]);
+      expect(
+        tester.widget<EditableText>(altField).controller.text,
+        'Lake',
+      );
+
+      // Removing the last photo selects the new last one.
+      await tester.tap(find.bySemanticsLabel('Remove photo'));
+      await tester.pump();
+      expect(changes.last.photos, [first]);
+      expect(
+        tester.widget<EditableText>(altField).controller.text,
+        'Summit',
+      );
     });
 
     testWidgets('Add photos opens the picker until 5 are there', (
@@ -426,7 +467,7 @@ void main() {
       ];
       await pumpForm(tester, validDraft());
 
-      expect(find.text('Uploading a.jpg'), findsOneWidget);
+      expect(find.bySemanticsLabel('Uploading a.jpg'), findsOneWidget);
       expect(find.text('big.png is over 10 MB'), findsOneWidget);
       expect(
         find.text('x.gif is not a JPEG, PNG or HEIC photo'),
