@@ -1,4 +1,5 @@
 import 'package:admin_places/src/features/place_form/domain/entities/place_photo_file.dart';
+import 'package:core/core.dart';
 
 /// What happens over the photo drop area.
 sealed class PlacePhotoDropEvent {
@@ -24,7 +25,8 @@ final class PlacePhotoDroppedEvent extends PlacePhotoDropEvent {
 
 /// Where file drops over the photo area come from. The browser delivers a
 /// dragged file through the DOM, which Flutter does not pass to its own drag
-/// targets, so the platform side provides this stream.
+/// targets, so the platform side provides this stream. It never errors: a
+/// platform error is a `Left`.
 abstract interface class PlacePhotoDropSource {
-  Stream<PlacePhotoDropEvent> get events;
+  StreamEither<PlacePhotoDropEvent> get events;
 }

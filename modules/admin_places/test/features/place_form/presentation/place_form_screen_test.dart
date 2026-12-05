@@ -40,7 +40,7 @@ class _MockSession extends Mock implements AdminStaffSessionContract {}
 
 class _NoDrops implements PlacePhotoDropSource {
   @override
-  Stream<PlacePhotoDropEvent> get events => const Stream.empty();
+  StreamEither<PlacePhotoDropEvent> get events => const Stream.empty();
 }
 
 class _MockPicker extends Mock implements PlacePhotoPicker {}

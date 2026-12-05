@@ -56,7 +56,10 @@ class UploadPlacePhotoUseCase
     if (params.photoCount >= PlaceFormRules.maxPhotos) {
       return Left(_failure(source, 422, 'PLACE_PHOTO_INVALID'));
     }
-    final file = params.file ?? await _picker.pick();
+    final picked = await _pick(params);
+    final notPicked = picked.fold<Failure?>((failure) => failure, (_) => null);
+    if (notPicked != null) return Left(notPicked);
+    final file = picked.getOrElse(() => null);
     if (file == null) return const Right(null);
     final contentType = PlacePhotoRules.contentTypeOf(file);
     if (contentType == null) {
@@ -128,4 +131,11 @@ class UploadPlacePhotoUseCase
         errorCode: code,
         details: FailureDetails(statusCode: status),
       );
+
+  /// The given file, or the one chosen in the file dialog.
+  FutureEither<PlacePhotoFile?> _pick(UploadPlacePhotoParams params) async {
+    final file = params.file;
+    if (file != null) return Right(file);
+    return _picker.pick();
+  }
 }
