@@ -79,9 +79,8 @@ void main() {
 
     expect(
       find.text(
-        '''
-Your 2 upcoming events will be 
-cancelled and their participants (9) notified.''',
+        'Your 2 upcoming events will be '
+        'cancelled and their participants (9) notified.',
       ),
       findsOneWidget,
     );

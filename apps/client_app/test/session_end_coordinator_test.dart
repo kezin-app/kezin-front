@@ -17,6 +17,7 @@ import 'package:client_auth/client_auth.dart';
 import 'package:client_auth/src/features/auth/presentation/blocs/auth_phone/auth_phone_bloc.dart';
 import 'package:client_auth/src/features/auth/presentation/blocs/auth_provider/auth_provider_bloc.dart';
 import 'package:client_feed/client_feed.dart';
+import 'package:client_feed/src/features/feed/presentation/blocs/feed_save/feed_save_bloc.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
@@ -46,6 +47,8 @@ class _MockFeedModeBloc extends Mock implements FeedModeBloc {}
 
 class _MockFeedFiltersBloc extends Mock implements FeedFiltersBloc {}
 
+class _MockFeedSaveBloc extends Mock implements FeedSaveBloc {}
+
 class _MockFilterOptionsBloc extends Mock implements FilterOptionsBloc {}
 
 class _MockAuthPhoneBloc extends Mock implements AuthPhoneBloc {}
@@ -71,6 +74,7 @@ final _otherUser = _signedInAs('user-2');
 void main() {
   setUpAll(() {
     registerFallbackValue(const FeedEvent.started());
+    registerFallbackValue(const FeedSaveEvent.toggled('e', saved: true));
     registerFallbackValue(const FeedModeEvent.started());
     registerFallbackValue(const FeedFiltersEvent.started());
     registerFallbackValue(const FilterOptionsEvent.started(languageCode: 'en'));
@@ -137,6 +141,13 @@ void main() {
     when(feedFiltersBloc.close).thenAnswer((_) async {});
     when(() => feedFiltersBloc.add(any())).thenReturn(null);
     GetIt.instance.registerSingleton<FeedFiltersBloc>(feedFiltersBloc);
+    // The feed cards' Save toggle (M-08) owns a bloc from DI; it stays idle.
+    final feedSaveBloc = _MockFeedSaveBloc();
+    when(() => feedSaveBloc.state).thenReturn(const FeedSaveState());
+    when(() => feedSaveBloc.stream).thenAnswer((_) => const Stream.empty());
+    when(feedSaveBloc.close).thenAnswer((_) async {});
+    when(() => feedSaveBloc.add(any())).thenReturn(null);
+    GetIt.instance.registerSingleton<FeedSaveBloc>(feedSaveBloc);
     final filterOptionsBloc = _MockFilterOptionsBloc();
     when(() => filterOptionsBloc.state).thenReturn(const FilterOptionsState());
     when(

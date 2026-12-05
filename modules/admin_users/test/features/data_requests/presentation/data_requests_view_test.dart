@@ -162,8 +162,11 @@ void main() {
     await tester.enterText(find.byType(EditableText).first, '12 ab-3456');
     await settle(tester);
     expect(find.text('123456'), findsOneWidget);
+    // The field's own label follows the description in the merged node.
     expect(
-      find.bySemanticsLabel('Six-digit verification code the person read back'),
+      find.bySemanticsLabel(
+        RegExp('^Six-digit verification code the person read back'),
+      ),
       findsWidgets,
     );
 
