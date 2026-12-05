@@ -47,19 +47,22 @@ class _FakeGateway implements PushGateway {
   int requests = 0;
 
   @override
-  Future<PushPermission> permission() async => current;
+  FutureEither<PushPermission> permission() async => Right(current);
 
   @override
-  Future<PushPermission> requestPermission() async {
+  FutureEither<PushPermission> requestPermission() async {
     requests++;
-    return current = answer;
+    return Right(current = answer);
   }
 
   @override
-  Future<String?> token() async => deviceToken;
+  FutureEither<String?> token() async => Right(deviceToken);
 
   @override
-  Future<void> deleteToken() async => deviceToken = null;
+  FutureEither<Unit> deleteToken() async {
+    deviceToken = null;
+    return const Right(unit);
+  }
 
   @override
   Stream<String> get tokenRefreshes => const Stream.empty();
@@ -74,10 +77,10 @@ class _FakeGateway implements PushGateway {
   Stream<PushActionTap> get actionTaps => actions.stream;
 
   @override
-  Future<PushMessage?> initialMessage() async => initial;
+  FutureEither<PushMessage?> initialMessage() async => Right(initial);
 
   @override
-  Future<void> openSettings() async {}
+  FutureEither<Unit> openSettings() async => const Right(unit);
 }
 
 class _MemoryStore implements PushPromptStore {
@@ -85,16 +88,22 @@ class _MemoryStore implements PushPromptStore {
   bool dismissed = false;
 
   @override
-  Future<bool> explanationShown() async => explained;
+  FutureEither<bool> explanationShown() async => Right(explained);
 
   @override
-  Future<void> markExplanationShown() async => explained = true;
+  FutureEither<Unit> markExplanationShown() async {
+    explained = true;
+    return const Right(unit);
+  }
 
   @override
-  Future<bool> deniedBannerDismissed() async => dismissed;
+  FutureEither<bool> deniedBannerDismissed() async => Right(dismissed);
 
   @override
-  Future<void> markDeniedBannerDismissed() async => dismissed = true;
+  FutureEither<Unit> markDeniedBannerDismissed() async {
+    dismissed = true;
+    return const Right(unit);
+  }
 }
 
 PushMessage _push(String id, NotificationTarget target) => PushMessage(

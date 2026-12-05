@@ -49,13 +49,9 @@ class WatchPushOpensUseCase {
         .cast<ClientRouteContract>();
   }
 
-  Future<PushMessage?> _initial() async {
-    try {
-      return await _gateway.initialMessage();
-    } on Object {
-      return null;
-    }
-  }
+  /// The push that opened the app; none when it cannot be read.
+  Future<PushMessage?> _initial() async =>
+      (await _gateway.initialMessage()).getOrElse(() => null);
 
   Future<ClientRouteContract?> _open(PushMessage message, bool signedIn) async {
     final id = message.notificationId;

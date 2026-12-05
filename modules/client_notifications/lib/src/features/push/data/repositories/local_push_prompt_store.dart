@@ -1,5 +1,6 @@
 import 'package:client_notifications/src/features/push/domain/repositories/push_prompt_store.dart';
 import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 
 /// The answers on the device's [LocalStorage]; they outlive a sign-out, as
@@ -14,17 +15,36 @@ class LocalPushPromptStore implements PushPromptStore {
   final LocalStorage _storage;
 
   @override
-  Future<bool> explanationShown() => _storage.containsKey(key: explanationKey);
+  FutureEither<bool> explanationShown() => _guard(
+    'explanationShown',
+    () => _storage.containsKey(key: explanationKey),
+  );
 
   @override
-  Future<void> markExplanationShown() =>
-      _storage.write(key: explanationKey, value: 'true');
+  FutureEither<Unit> markExplanationShown() =>
+      _guard('markExplanationShown', () async {
+        await _storage.write(key: explanationKey, value: 'true');
+        return unit;
+      });
 
   @override
-  Future<bool> deniedBannerDismissed() =>
-      _storage.containsKey(key: deniedBannerKey);
+  FutureEither<bool> deniedBannerDismissed() => _guard(
+    'deniedBannerDismissed',
+    () => _storage.containsKey(key: deniedBannerKey),
+  );
 
   @override
-  Future<void> markDeniedBannerDismissed() =>
-      _storage.write(key: deniedBannerKey, value: 'true');
+  FutureEither<Unit> markDeniedBannerDismissed() =>
+      _guard('markDeniedBannerDismissed', () async {
+        await _storage.write(key: deniedBannerKey, value: 'true');
+        return unit;
+      });
+
+  FutureEither<T> _guard<T>(String operation, Future<T> Function() body) async {
+    try {
+      return Right(await body());
+    } on Object {
+      return Left(UnknownFailure(source: '$runtimeType.$operation'));
+    }
+  }
 }

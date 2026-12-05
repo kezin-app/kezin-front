@@ -19,21 +19,21 @@ class GetPushPromptUseCase extends UseCase<PushPrompt, NoParams> {
 
   @override
   FutureEither<PushPrompt> call(NoParams params) async {
-    try {
-      final permission = await _gateway.permission();
-      if (permission.allowsPush) return const Right(PushPrompt.none);
-      if (permission == PushPermission.denied) {
-        return Right(
-          await _store.deniedBannerDismissed()
-              ? PushPrompt.none
-              : PushPrompt.denied,
-        );
-      }
-      return Right(
-        await _store.explanationShown() ? PushPrompt.none : PushPrompt.explain,
-      );
-    } on Object {
+    // Whatever cannot be read shows nothing.
+    final read = await _gateway.permission();
+    final permission = read.fold<PushPermission?>((_) => null, (p) => p);
+    if (permission == null || permission.allowsPush) {
       return const Right(PushPrompt.none);
     }
+    if (permission == PushPermission.denied) {
+      final dismissed = await _store.deniedBannerDismissed();
+      return Right(
+        dismissed.getOrElse(() => true) ? PushPrompt.none : PushPrompt.denied,
+      );
+    }
+    final shown = await _store.explanationShown();
+    return Right(
+      shown.getOrElse(() => true) ? PushPrompt.none : PushPrompt.explain,
+    );
   }
 }

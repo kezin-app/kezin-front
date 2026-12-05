@@ -1,22 +1,25 @@
 import 'package:client_notifications/src/features/push/domain/entities/push_action_tap.dart';
 import 'package:client_notifications/src/features/push/domain/entities/push_message.dart';
 import 'package:client_notifications/src/features/push/domain/entities/push_permission.dart';
+import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 
 /// What the device offers for push (APNs / FCM). The app uses an interim
 /// adapter until the FCM plugin and the Firebase apps are configured
 /// (config-todos M6; Story 110.2 D1).
+/// A platform error is a failure, never a throw.
 abstract interface class PushGateway {
   /// The current OS permission; never opens a prompt.
-  Future<PushPermission> permission();
+  FutureEither<PushPermission> permission();
 
   /// Opens the OS permission dialog and returns the answer.
-  Future<PushPermission> requestPermission();
+  FutureEither<PushPermission> requestPermission();
 
   /// This device's FCM registration token, or null when none can be made.
-  Future<String?> token();
+  FutureEither<String?> token();
 
   /// Drops this device's token at sign-out.
-  Future<void> deleteToken();
+  FutureEither<Unit> deleteToken();
 
   /// A new token after FCM rotated it.
   Stream<String> get tokenRefreshes;
@@ -32,8 +35,8 @@ abstract interface class PushGateway {
   Stream<PushActionTap> get actionTaps;
 
   /// The push whose tap started the app, once; null otherwise.
-  Future<PushMessage?> initialMessage();
+  FutureEither<PushMessage?> initialMessage();
 
   /// Opens the OS notification settings of the app.
-  Future<void> openSettings();
+  FutureEither<Unit> openSettings();
 }

@@ -33,7 +33,7 @@ class WatchPushActionsUseCase {
       case PushAction.confirmAttendance:
         final eventId = tap.message.target.eventId;
         if (eventId == null) return null;
-        if (!signedIn || !await _confirm(eventId)) {
+        if (!signedIn || !await _attendance.confirm(eventId)) {
           return EventRouteContract(eventId);
         }
         final id = tap.message.notificationId;
@@ -43,14 +43,6 @@ class WatchPushActionsUseCase {
         return const NotificationSettingsRouteContract();
       case PushAction.unknown:
         return null;
-    }
-  }
-
-  Future<bool> _confirm(String eventId) async {
-    try {
-      return await _attendance.confirm(eventId);
-    } on Object {
-      return false;
     }
   }
 }

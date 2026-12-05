@@ -1,11 +1,14 @@
+import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
+
 /// What the user already answered about push on this device, so the
 /// explanation and the denied banner are shown once (BRQ-10 A1).
 abstract interface class PushPromptStore {
-  Future<bool> explanationShown();
+  FutureEither<bool> explanationShown();
 
-  Future<void> markExplanationShown();
+  FutureEither<Unit> markExplanationShown();
 
-  Future<bool> deniedBannerDismissed();
+  FutureEither<bool> deniedBannerDismissed();
 
-  Future<void> markDeniedBannerDismissed();
+  FutureEither<Unit> markDeniedBannerDismissed();
 }
