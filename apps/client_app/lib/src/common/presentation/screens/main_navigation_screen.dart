@@ -6,6 +6,7 @@ import 'package:client_app/src/common/presentation/widgets/app_update_banner_hos
 import 'package:client_app/src/common/presentation/widgets/chat_badge_sync.dart';
 import 'package:client_app/src/common/presentation/widgets/client_main_navigation_bar.dart';
 import 'package:client_app/src/common/presentation/widgets/maintenance_banner_host.dart';
+import 'package:client_app/src/common/presentation/widgets/notification_badge_sync.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart' show sl;
 import 'package:flutter/foundation.dart';
@@ -55,35 +56,42 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
             tabsRouter.setActiveIndex(ClientMainTab.feed.index);
           },
           child: ChatBadgeSync(
-            child: _FeedOnRegistration(
-              tabsRouter: tabsRouter,
-              child: _PendingTabOnSignIn(
+            child: NotificationBadgeSync(
+              child: _FeedOnRegistration(
                 tabsRouter: tabsRouter,
-                child: Scaffold(
-                  extendBody: true,
-                  body: MaintenanceBannerHost(
-                    child: AppUpdateBannerHost(child: child),
-                  ),
-                  bottomNavigationBar: ValueListenableBuilder<bool>(
-                    valueListenable: _bottomNavVisible,
-                    builder: (context, visible, child) => visible
-                        ? _MyEventsBadge(
-                            builder: (context, badge) =>
-                                ClientMainNavigationBar(
-                                  myEventsBadgeCount: badge,
-                                  selectedTab: ClientMainTab
-                                      .values[tabsRouter.activeIndex],
-                                  onTabSelected: (tab) {
-                                    if (tab.index == tabsRouter.activeIndex) {
-                                      _reselection.reselect();
-                                    } else {
-                                      tabsRouter.setActiveIndex(tab.index);
-                                    }
-                                  },
-                                  onCreate: () => _onCreate(context),
-                                ),
-                          )
-                        : const SizedBox.shrink(),
+                child: _PendingTabOnSignIn(
+                  tabsRouter: tabsRouter,
+                  child: Scaffold(
+                    extendBody: true,
+                    body: MaintenanceBannerHost(
+                      child: AppUpdateBannerHost(child: child),
+                    ),
+                    bottomNavigationBar: ValueListenableBuilder<bool>(
+                      valueListenable: _bottomNavVisible,
+                      builder: (context, visible, child) => visible
+                          ? _MyEventsBadge(
+                              builder: (context, badge) => _NotificationsBadge(
+                                builder: (context, notificationsBadge) =>
+                                    ClientMainNavigationBar(
+                                      myEventsBadgeCount: badge,
+                                      notificationsBadgeCount:
+                                          notificationsBadge,
+                                      selectedTab: ClientMainTab
+                                          .values[tabsRouter.activeIndex],
+                                      onTabSelected: (tab) {
+                                        if (tab.index ==
+                                            tabsRouter.activeIndex) {
+                                          _reselection.reselect();
+                                        } else {
+                                          tabsRouter.setActiveIndex(tab.index);
+                                        }
+                                      },
+                                      onCreate: () => _onCreate(context),
+                                    ),
+                              ),
+                            )
+                          : const SizedBox.shrink(),
+                    ),
                   ),
                 ),
               ),
@@ -209,6 +217,31 @@ class _MyEventsBadge extends StatelessWidget {
       listenable: tracker,
       builder: (context, _) =>
           builder(context, signedIn ? tracker.total : null),
+    );
+  }
+}
+
+/// Builds [builder] with the Notifications badge: the unread items of the
+/// [NotificationUnreadTracker] (BRQ-10 R6), null without a tracker or for a
+/// guest.
+class _NotificationsBadge extends StatelessWidget {
+  const _NotificationsBadge({required this.builder});
+
+  final Widget Function(BuildContext context, int? badge) builder;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!sl.isRegistered<NotificationUnreadTracker>()) {
+      return builder(context, null);
+    }
+    final tracker = sl<NotificationUnreadTracker>();
+    final signedIn = context.select<UserBloc, bool>(
+      (bloc) => bloc.state.user != null,
+    );
+    return ListenableBuilder(
+      listenable: tracker,
+      builder: (context, _) =>
+          builder(context, signedIn ? tracker.count : null),
     );
   }
 }

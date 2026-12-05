@@ -7,6 +7,7 @@ import 'package:admin_users/src/features/user_search/presentation/widgets/user_s
 import 'package:admin_users/src/features/user_search/presentation/widgets/user_search_filter_panel.dart';
 import 'package:admin_users/src/features/user_search/presentation/widgets/users_list_view.dart';
 import 'package:admin_users/src/features/user_search/presentation/widgets/users_search_bar.dart';
+import 'package:admin_users/src/features/user_search/presentation/widgets/users_section_links.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
@@ -139,6 +140,7 @@ class _UsersTable extends StatelessWidget {
                     ? null
                     : () => bloc.add(const UserSearchRefreshedEvent()),
               ),
+              const UsersSectionLinks(),
             ],
             search: UsersSearchBar(
               initialValue: query.text,

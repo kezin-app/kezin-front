@@ -20,6 +20,7 @@ workspace:
   - modules/client_preferences
   - modules/admin_moderation
   - modules/client_events
+  - modules/client_notifications
   - modules/client_feed
   - modules/admin_compliance
   - modules/admin_analytics
