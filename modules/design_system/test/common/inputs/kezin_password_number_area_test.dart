@@ -211,29 +211,40 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('keeps Corner/Large, not Corner/Full, also while focused', (
-      tester,
-    ) async {
-      await pumpField(tester, const KezinTextArea(label: 'Description'));
-      RoundedRectangleBorder shape() =>
-          controlDecoration(tester).shape as RoundedRectangleBorder;
-      expect(shape().borderRadius, KezinShape.radiusLarge);
+    testWidgets(
+      'has the corners of the text field rounded ends, also focused',
+      (tester) async {
+        RoundedRectangleBorder shape() =>
+            controlDecoration(tester).shape as RoundedRectangleBorder;
 
-      await tester.tap(find.byType(EditableText));
-      await tester.pump();
-      expect(shape().borderRadius, KezinShape.radiusLarge);
-      final ring = tester
-          .widgetList<DecoratedBox>(
-            find.descendant(of: control, matching: find.byType(DecoratedBox)),
-          )
-          .map((box) => box.decoration)
-          .whereType<ShapeDecoration>()
-          .map((decoration) => decoration.shape as RoundedRectangleBorder);
-      expect(
-        ring.every((border) => border.borderRadius == KezinShape.radiusLarge),
-        isTrue,
-      );
-    });
+        await pumpField(tester, const KezinTextField(label: 'Title'));
+        // The single-line field is a pill: its visual corner is half its
+        // height.
+        expect(shape().borderRadius, KezinShape.radiusFull);
+        final expected = BorderRadius.all(
+          Radius.circular(tester.getSize(control).height / 2),
+        );
+
+        await pumpField(tester, const KezinTextArea(label: 'Description'));
+        expect(shape().borderRadius, expected);
+
+        await tester.tap(find.byType(EditableText));
+        await tester.pump();
+        // Fill, hover layer and focus ring share the radius.
+        final layers = tester
+            .widgetList<DecoratedBox>(
+              find.descendant(of: control, matching: find.byType(DecoratedBox)),
+            )
+            .map((box) => box.decoration)
+            .whereType<ShapeDecoration>()
+            .map((decoration) => decoration.shape as RoundedRectangleBorder);
+        expect(layers, isNotEmpty);
+        expect(
+          layers.every((border) => border.borderRadius == expected),
+          isTrue,
+        );
+      },
+    );
 
     testWidgets('error replaces the helper', (tester) async {
       await pumpField(
