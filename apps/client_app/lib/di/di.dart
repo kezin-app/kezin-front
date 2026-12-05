@@ -4,6 +4,7 @@ import 'package:client_auth/client_auth.dart';
 import 'package:client_chats/client_chats.dart';
 import 'package:client_events/client_events.dart';
 import 'package:client_feed/client_feed.dart';
+import 'package:client_plans/client_plans.dart';
 import 'package:client_preferences/client_preferences.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:client_safety/client_safety.dart';
@@ -22,6 +23,7 @@ import 'package:injectable/injectable.dart';
     ExternalModule(ClientProfilePackageModule),
     ExternalModule(ClientPreferencesPackageModule),
     ExternalModule(ClientFeedPackageModule),
+    ExternalModule(ClientPlansPackageModule),
     ExternalModule(ClientSafetyPackageModule),
   ],
 )

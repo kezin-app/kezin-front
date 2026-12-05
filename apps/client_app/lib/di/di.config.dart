@@ -17,6 +17,7 @@ import 'package:client_auth/client_auth.dart' as _i798;
 import 'package:client_chats/client_chats.dart' as _i977;
 import 'package:client_events/client_events.dart' as _i160;
 import 'package:client_feed/client_feed.dart' as _i1010;
+import 'package:client_plans/client_plans.dart' as _i634;
 import 'package:client_preferences/client_preferences.dart' as _i344;
 import 'package:client_profile/client_profile.dart' as _i559;
 import 'package:client_safety/client_safety.dart' as _i646;
@@ -40,6 +41,7 @@ extension GetItInjectableX on _i174.GetIt {
     await _i559.ClientProfilePackageModule().init(gh);
     await _i344.ClientPreferencesPackageModule().init(gh);
     await _i1010.ClientFeedPackageModule().init(gh);
+    await _i634.ClientPlansPackageModule().init(gh);
     await _i646.ClientSafetyPackageModule().init(gh);
     final catalogModule = _$CatalogModule();
     final guestChoicesModule = _$GuestChoicesModule();

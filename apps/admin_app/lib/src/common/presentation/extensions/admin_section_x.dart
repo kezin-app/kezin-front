@@ -11,7 +11,6 @@ extension AdminSectionPresentationX on AdminSection {
     AdminSection.places => l10n.sectionPlaces,
     AdminSection.metrics => l10n.sectionMetrics,
     AdminSection.compliance => l10n.sectionCompliance,
-    AdminSection.incidents => l10n.sectionIncidents,
   };
 
   KezinIcons get icon => switch (this) {
@@ -20,8 +19,7 @@ extension AdminSectionPresentationX on AdminSection {
     AdminSection.events => KezinIcons.plansOutline,
     AdminSection.places => KezinIcons.mapPin,
     AdminSection.metrics => KezinIcons.chart,
-    AdminSection.compliance => KezinIcons.text,
-    AdminSection.incidents => KezinIcons.error,
+    AdminSection.compliance => KezinIcons.settings,
   };
 
   KezinIcons get selectedIcon => switch (this) {

@@ -47,17 +47,16 @@ enum AdminSection {
     AdminStaffRole.moderator,
   }),
 
-  /// Logs, legal documents and app configuration (Epic 207). Support
-  /// reads legal versions and configuration, not the logs.
+  /// Logs, legal documents, app configuration (Epic 207) and the data
+  /// protection incidents (Epic 208, admin and super admin only: the home of
+  /// the section lists the entry for them). Support reads legal versions and
+  /// configuration, not the logs.
   compliance('compliance', {
     AdminStaffRole.superAdmin,
     AdminStaffRole.admin,
     AdminStaffRole.moderator,
     AdminStaffRole.support,
-  }),
-
-  /// Security incidents (Epic 208).
-  incidents('incidents', {AdminStaffRole.superAdmin, AdminStaffRole.admin});
+  });
 
   const AdminSection(this.segment, this.roles);
 

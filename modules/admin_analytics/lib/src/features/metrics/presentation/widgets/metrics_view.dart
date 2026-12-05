@@ -95,7 +95,7 @@ class MetricsView extends StatelessWidget {
               crossAxisAlignment: WrapCrossAlignment.end,
               children: [
                 SizedBox(
-                  width: 320,
+                  width: 380,
                   child: AnalyticsPeriodField(
                     period: state.period,
                     onChanged: (AnalyticsPeriod period) =>

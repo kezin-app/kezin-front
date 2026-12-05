@@ -1,0 +1,149 @@
+{
+  "@@locale": "en",
+  "planDraftUntitled": "Untitled event",
+  "@planDraftUntitled": {
+    "description": "Title of a Draft without a title."
+  },
+  "planNoDate": "Date not set",
+  "@planNoDate": {
+    "description": "Date line of a Draft without a start."
+  },
+  "planDateTime": "{date} · {time}",
+  "@planDateTime": {
+    "description": "Date and time of an item.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "MMMd"
+      },
+      "time": {
+        "type": "DateTime",
+        "format": "Hm"
+      }
+    }
+  },
+  "planDay": "{date}",
+  "@planDay": {
+    "description": "Day of the card stub.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "d"
+      }
+    }
+  },
+  "planMonth": "{date}",
+  "@planMonth": {
+    "description": "Month of the card stub.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "MMM"
+      }
+    }
+  },
+  "planWeekday": "{date}",
+  "@planWeekday": {
+    "description": "Weekday of the card stub.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "E"
+      }
+    }
+  },
+  "planStatusGoing": "You are going",
+  "@planStatusGoing": {
+    "description": "Status of a joined event."
+  },
+  "planStatusPending": "Request sent",
+  "@planStatusPending": {
+    "description": "Status of a join request."
+  },
+  "planStatusWaitlisted": "On the waitlist",
+  "@planStatusWaitlisted": {
+    "description": "Status on the waitlist."
+  },
+  "planStatusWaitlistedPosition": "Waitlist: place {position}",
+  "@planStatusWaitlistedPosition": {
+    "description": "Status on the waitlist with the position.",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "planStatusOrganizing": "You organize",
+  "@planStatusOrganizing": {
+    "description": "Status of an own published event."
+  },
+  "planStatusDraft": "Draft",
+  "@planStatusDraft": {
+    "description": "Status of the Draft on this device."
+  },
+  "planStatusUnderReview": "Under review",
+  "@planStatusUnderReview": {
+    "description": "Status of an own event under review."
+  },
+  "planStatusCancelled": "Cancelled",
+  "@planStatusCancelled": {
+    "description": "Status of a cancelled event."
+  },
+  "planStatusCancelledWithReason": "Cancelled: {reason}",
+  "@planStatusCancelledWithReason": {
+    "description": "Status of a cancelled event with its reason.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "planActionConfirm": "I'm coming",
+  "@planActionConfirm": {
+    "description": "Next action: confirm attendance (opens the event page)."
+  },
+  "planActionShowQr": "Show QR",
+  "@planActionShowQr": {
+    "description": "Next action for the Organizer."
+  },
+  "planActionScanQr": "Scan QR",
+  "@planActionScanQr": {
+    "description": "Next action for a participant."
+  },
+  "planUpcomingEmptyTitle": "No upcoming events",
+  "@planUpcomingEmptyTitle": {
+    "description": "Empty state of the upcoming list."
+  },
+  "planUpcomingEmptyDescription": "Events you join or organize will appear here.",
+  "@planUpcomingEmptyDescription": {
+    "description": "Description of the empty upcoming list."
+  },
+  "planFindEvent": "Find an event",
+  "@planFindEvent": {
+    "description": "Opens the feed."
+  },
+  "planCreateEvent": "Create an event",
+  "@planCreateEvent": {
+    "description": "Opens the event form."
+  },
+  "planLoadErrorTitle": "Could not load your events",
+  "@planLoadErrorTitle": {
+    "description": "Error state title."
+  },
+  "planLoadErrorDescription": "Try again in a moment.",
+  "@planLoadErrorDescription": {
+    "description": "Error state description."
+  },
+  "planOfflineDescription": "Check your connection and try again.",
+  "@planOfflineDescription": {
+    "description": "Offline state description."
+  },
+  "planOfflineBanner": "No connection. This is the list from your last visit.",
+  "@planOfflineBanner": {
+    "description": "Banner over the cached list (BRQ-08 A9)."
+  },
+  "planRetry": "Retry",
+  "@planRetry": {
+    "description": "Retries the load."
+  }
+}
