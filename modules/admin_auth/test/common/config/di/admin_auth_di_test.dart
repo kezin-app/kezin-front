@@ -5,6 +5,7 @@ import 'package:admin_auth/src/features/sign_in/domain/repositories/sign_in_repo
 import 'package:admin_auth/src/features/staff_session/domain/repositories/staff_session_repository.dart';
 import 'package:admin_auth/src/features/staff_session/domain/usecases/restore_staff_session_use_case.dart';
 import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:injectable/injectable.dart' show GetItHelper;
@@ -52,7 +53,10 @@ void main() {
     );
 
     expect(result.isRight(), isTrue);
-    expect(getIt<StaffSessionRepository>().accessToken, 'access-9');
+    expect(
+      getIt<StaffSessionRepository>().accessToken,
+      const Right<Failure, String?>('access-9'),
+    );
     expect(getIt<api.StaffAccessTokenStore>().token, 'access-9');
     expect(
       getIt<AdminStaffSessionContract>().currentStaff,

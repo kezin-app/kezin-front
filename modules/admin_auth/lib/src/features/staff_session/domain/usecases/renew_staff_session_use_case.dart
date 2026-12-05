@@ -57,12 +57,15 @@ class RenewStaffSessionUseCase extends UseCase<bool, RenewStaffSessionParams> {
   }
 
   Future<String> _renew(RenewStaffSessionParams params) async {
-    final current = _repository.accessToken;
+    // An unreadable token reads as no open session.
+    final current = _repository.accessToken.getOrElse(() => null);
     if (current == null) return 'no_session';
     if (current != params.sentToken) {
       // A token of an earlier or another session must not be retried with
       // the current session's credentials.
-      return _repository.isTokenOfOpenSession(params.sentToken)
+      return _repository
+              .isTokenOfOpenSession(params.sentToken)
+              .getOrElse(() => false)
           ? 'renewed_meanwhile'
           : 'other_session';
     }

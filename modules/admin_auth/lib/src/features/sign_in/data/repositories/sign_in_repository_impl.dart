@@ -18,7 +18,8 @@ class SignInRepositoryImpl implements SignInRepository {
   final StaffSessionStore _sessionStore;
 
   @override
-  StaffSessionEndReason? get sessionEndReason => _sessionStore.endReason;
+  Either<Failure, StaffSessionEndReason?> get sessionEndReason =>
+      Right(_sessionStore.endReason);
 
   @override
   FutureEither<StaffMember> signIn({

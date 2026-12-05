@@ -1,6 +1,7 @@
 import 'package:admin_auth/src/common/domain/entities/staff_member.dart';
 import 'package:admin_auth/src/common/domain/entities/staff_session_end_reason.dart';
 import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 
 abstract class SignInRepository {
   /// Signs in with e-mail and password and opens the staff session in
@@ -12,5 +13,5 @@ abstract class SignInRepository {
 
   /// Why the server ended the last session, if it did (shown above the
   /// form until someone signs in).
-  StaffSessionEndReason? get sessionEndReason;
+  Either<Failure, StaffSessionEndReason?> get sessionEndReason;
 }

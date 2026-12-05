@@ -1,4 +1,5 @@
 import 'package:admin_places/src/features/place_form/domain/services/place_photo_drop_source.dart';
+import 'package:core/core.dart';
 import 'package:injectable/injectable.dart';
 
 /// No file drops yet: the browser delivers a dragged file through the DOM,
@@ -11,5 +12,5 @@ class UnsupportedPlacePhotoDropSource implements PlacePhotoDropSource {
   const UnsupportedPlacePhotoDropSource();
 
   @override
-  Stream<PlacePhotoDropEvent> get events => const Stream.empty();
+  StreamEither<PlacePhotoDropEvent> get events => const Stream.empty();
 }

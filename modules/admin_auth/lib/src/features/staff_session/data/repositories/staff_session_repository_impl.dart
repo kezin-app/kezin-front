@@ -30,16 +30,26 @@ class StaffSessionRepositoryImpl implements StaffSessionRepository {
   int _generation = 0;
 
   @override
-  String? get accessToken => _sessionStore.accessToken;
+  Either<Failure, String?> get accessToken => Right(_sessionStore.accessToken);
 
   @override
-  bool isTokenOfOpenSession(String? token) => _sessionStore.ownsToken(token);
+  Either<Failure, bool> isTokenOfOpenSession(String? token) =>
+      Right(_sessionStore.ownsToken(token));
 
   @override
-  StaffSessionEndReason? get lastEndReason => _sessionStore.endReason;
+  Either<Failure, StaffSessionEndReason?> get lastEndReason =>
+      Right(_sessionStore.endReason);
 
   @override
-  Stream<StaffSessionEndReason> get sessionEnded => _ended.stream;
+  StreamEither<StaffSessionEndReason> get sessionEnded =>
+      _ended.stream.transform(
+        StreamTransformer.fromHandlers(
+          handleData: (reason, sink) => sink.add(Right(reason)),
+          handleError: (_, _, sink) => sink.add(
+            Left(UnknownFailure(source: '$runtimeType.sessionEnded')),
+          ),
+        ),
+      );
 
   @override
   FutureEither<StaffMember> refresh() {
@@ -85,7 +95,7 @@ class StaffSessionRepositoryImpl implements StaffSessionRepository {
   }
 
   @override
-  Future<void> signOut() async {
+  FutureEither<Unit> signOut() async {
     try {
       await _remoteDataSource.signOut();
     } on Object {
@@ -94,14 +104,16 @@ class StaffSessionRepositoryImpl implements StaffSessionRepository {
     }
     _generation++;
     _sessionStore.clear();
+    return const Right(unit);
   }
 
   @override
-  void endSession(StaffSessionEndReason reason) {
+  Either<Failure, Unit> endSession(StaffSessionEndReason reason) {
     final wasOpen = _sessionStore.accessToken != null;
     _generation++;
     _sessionStore.clear(endReason: reason);
     if (wasOpen) _ended.add(reason);
+    return const Right(unit);
   }
 
   static Failure _refreshFailure(Failure failure) {

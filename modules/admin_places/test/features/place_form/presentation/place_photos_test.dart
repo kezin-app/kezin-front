@@ -46,7 +46,8 @@ class _Drops implements PlacePhotoDropSource {
   final controller = StreamController<PlacePhotoDropEvent>.broadcast();
 
   @override
-  Stream<PlacePhotoDropEvent> get events => controller.stream;
+  StreamEither<PlacePhotoDropEvent> get events =>
+      controller.stream.map(Right.new);
 }
 
 const _ticket = PlaceUploadTicket(
@@ -298,7 +299,7 @@ void main() {
   testWidgets('choosing a file uploads it and adds a photo without alt text', (
     tester,
   ) async {
-    when(() => picker.pick()).thenAnswer((_) async => _file());
+    when(() => picker.pick()).thenAnswer((_) async => Right(_file()));
     await pump(tester, placeId: null);
     expect(find.text('Photo 1 of 1'), findsNothing);
 
@@ -318,7 +319,7 @@ void main() {
   testWidgets('a photo without alt text blocks the save and says so', (
     tester,
   ) async {
-    when(() => picker.pick()).thenAnswer((_) async => _file());
+    when(() => picker.pick()).thenAnswer((_) async => Right(_file()));
     await pump(tester, placeId: null);
     await tap(tester, find.widgetWithText(KezinButton, 'Choose a file'));
 
@@ -334,7 +335,7 @@ void main() {
   testWidgets('with alt text in the three languages the photo is saved', (
     tester,
   ) async {
-    when(() => picker.pick()).thenAnswer((_) async => _file());
+    when(() => picker.pick()).thenAnswer((_) async => Right(_file()));
     when(() => form.update(any(), any())).thenAnswer(
       (_) async => Right(placeDetails()),
     );
@@ -378,7 +379,7 @@ void main() {
     testWidgets('${entry.key} shows its message and Try again retries', (
       tester,
     ) async {
-      when(() => picker.pick()).thenAnswer((_) async => _file());
+      when(() => picker.pick()).thenAnswer((_) async => Right(_file()));
       when(() => photos.complete(any())).thenAnswer(
         (_) async => Left(_failure(422, entry.key)),
       );
@@ -404,7 +405,7 @@ void main() {
 
   testWidgets('Dismiss clears a failed upload', (tester) async {
     when(() => picker.pick()).thenAnswer(
-      (_) async => _file(name: 'doc.gif', type: 'image/gif'),
+      (_) async => Right(_file(name: 'doc.gif', type: 'image/gif')),
     );
     await pump(tester);
 

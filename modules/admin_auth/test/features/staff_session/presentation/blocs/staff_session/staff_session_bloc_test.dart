@@ -25,14 +25,17 @@ void main() {
   late _MockRestore restore;
   late _MockSignOut signOut;
   late _MockWatchEnd watchEnd;
-  late StreamController<StaffSessionEndReason> ends;
+  late StreamController<Either<Failure, StaffSessionEndReason>> ends;
 
   setUp(() {
     restore = _MockRestore();
     signOut = _MockSignOut();
     watchEnd = _MockWatchEnd();
-    ends = StreamController<StaffSessionEndReason>.broadcast();
-    when(watchEnd.call).thenAnswer((_) => ends.stream);
+    ends = StreamController<Either<Failure, StaffSessionEndReason>>.broadcast();
+    when(
+      () => watchEnd.connect(const NoParams()),
+    ).thenAnswer((_) => ends.stream);
+    when(watchEnd.disconnect).thenAnswer((_) async {});
     when(
       () => signOut(const NoParams()),
     ).thenAnswer((_) async => const Right(null));
@@ -115,7 +118,7 @@ void main() {
     'a session ended during a request shows sign-in over the shell',
     build: build,
     seed: () => signedIn,
-    act: (_) => ends.add(StaffSessionEndReason.revoked),
+    act: (_) => ends.add(const Right(StaffSessionEndReason.revoked)),
     expect: () => [
       const StaffSessionState(
         status: StateStatus.success(),

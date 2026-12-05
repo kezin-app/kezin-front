@@ -7,6 +7,7 @@ import 'package:admin_auth/src/features/staff_session/domain/usecases/restore_st
 import 'package:admin_auth/src/features/staff_session/domain/usecases/sign_out_staff_use_case.dart';
 import 'package:admin_auth/src/features/staff_session/domain/usecases/watch_staff_session_end_use_case.dart';
 import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
@@ -22,19 +23,26 @@ class StaffSessionBloc extends Bloc<StaffSessionEvent, StaffSessionState> {
   StaffSessionBloc(
     this._restoreStaffSession,
     this._signOutStaff,
-    WatchStaffSessionEndUseCase watchStaffSessionEnd,
+    this._watchStaffSessionEnd,
   ) : super(const StaffSessionState()) {
     on<StaffSessionCheckRequestedEvent>(_onCheckRequested);
     on<StaffSessionSignOutRequestedEvent>(_onSignOutRequested);
     on<_StaffSessionEndedEvent>(_onEnded);
-    _endSubscription = watchStaffSessionEnd().listen(
-      (reason) => add(_StaffSessionEndedEvent(reason)),
-    );
+    _endSubscription = _watchStaffSessionEnd
+        .connect(const NoParams())
+        .listen(
+          (result) => result.fold(
+            (_) {},
+            (reason) => add(_StaffSessionEndedEvent(reason)),
+          ),
+        );
   }
 
   final RestoreStaffSessionUseCase _restoreStaffSession;
   final SignOutStaffUseCase _signOutStaff;
-  late final StreamSubscription<StaffSessionEndReason> _endSubscription;
+  final WatchStaffSessionEndUseCase _watchStaffSessionEnd;
+  late final StreamSubscription<Either<Failure, StaffSessionEndReason>>
+  _endSubscription;
 
   Future<void> _onCheckRequested(
     StaffSessionCheckRequestedEvent event,
@@ -83,6 +91,7 @@ class StaffSessionBloc extends Bloc<StaffSessionEvent, StaffSessionState> {
   @override
   Future<void> close() async {
     await _endSubscription.cancel();
+    await _watchStaffSessionEnd.disconnect();
     return super.close();
   }
 }

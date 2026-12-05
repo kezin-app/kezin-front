@@ -99,9 +99,19 @@ void main() {
     verifyNever(() => picker.pick());
   });
 
+  test('a file dialog that fails is the failure', () async {
+    when(
+      () => picker.pick(),
+    ).thenAnswer((_) async => const Left(UnknownFailure(source: 'picker')));
+
+    final result = await useCase(const UploadPlacePhotoParams(photoCount: 3));
+
+    expect(result.isLeft(), isTrue);
+  });
+
   test('without a file it opens the file dialog first', () async {
     when(() => picker.pick())
-        .thenAnswer((_) async => _file(name: 'a.PNG', type: null));
+        .thenAnswer((_) async => Right(_file(name: 'a.PNG', type: null)));
 
     await useCase(const UploadPlacePhotoParams(photoCount: 3));
 
@@ -112,7 +122,7 @@ void main() {
   });
 
   test('a closed file dialog uploads nothing', () async {
-    when(() => picker.pick()).thenAnswer((_) async => null);
+    when(() => picker.pick()).thenAnswer((_) async => const Right(null));
 
     final result = await useCase(const UploadPlacePhotoParams(photoCount: 0));
 
