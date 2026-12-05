@@ -7,7 +7,8 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The links of the users section to its other screens: the deletion monitor
+/// The links of the users section to its other screens, shown as actions in
+/// the users table header: the deletion monitor
 /// (Super admin, Admin, Support) and the staff accounts (Super admin). A link
 /// a role cannot use is not shown.
 class UsersSectionLinks extends StatelessWidget {
@@ -21,37 +22,27 @@ class UsersSectionLinks extends StatelessWidget {
           if (!access.canSeeDeletions && !access.canSeeStaffAccounts) {
             return const SizedBox.shrink();
           }
-          return Padding(
-            padding: const EdgeInsets.fromLTRB(
-              KezinSpacing.spacing24,
-              KezinSpacing.spacing16,
-              KezinSpacing.spacing24,
-              0,
-            ),
-            child: Wrap(
-              spacing: KezinSpacing.spacing12,
-              runSpacing: KezinSpacing.spacing8,
-              children: [
-                if (access.canSeeDeletions)
-                  KezinButton(
-                    label: l10n.usersLinkDeletions,
-                    type: KezinButtonType.outlined,
-                    size: KezinButtonSize.small,
-                    expand: false,
-                    onPressed: () =>
-                        context.router.pushPath(AdminUsersPaths.deletions),
-                  ),
-                if (access.canSeeStaffAccounts)
-                  KezinButton(
-                    label: l10n.usersLinkStaff,
-                    type: KezinButtonType.outlined,
-                    size: KezinButtonSize.small,
-                    expand: false,
-                    onPressed: () =>
-                        context.router.pushPath(AdminUsersPaths.staff),
-                  ),
-              ],
-            ),
+          return Wrap(
+            spacing: KezinSpacing.spacing8,
+            runSpacing: KezinSpacing.spacing8,
+            children: [
+              if (access.canSeeDeletions)
+                KezinButton(
+                  label: l10n.usersLinkDeletions,
+                  type: KezinButtonType.outlined,
+                  expand: false,
+                  onPressed: () =>
+                      context.router.pushPath(AdminUsersPaths.deletions),
+                ),
+              if (access.canSeeStaffAccounts)
+                KezinButton(
+                  label: l10n.usersLinkStaff,
+                  type: KezinButtonType.outlined,
+                  expand: false,
+                  onPressed: () =>
+                      context.router.pushPath(AdminUsersPaths.staff),
+                ),
+            ],
           );
         },
       );

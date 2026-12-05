@@ -220,30 +220,24 @@ class _QueueTableState extends State<_QueueTable> {
                 ? null
                 : () => bloc.add(const QueueRefreshedEvent()),
           ),
-          if (state.canRegister)
-            KezinButton(
-              label: l10n.queueRegisterCase,
-              type: KezinButtonType.text,
-              onPressed: () => unawaited(_register(context, bloc)),
-            ),
           if (context.canOpenAdminRoute(const AdminAgeReviewsRouteContract()))
             KezinButton(
               label: l10n.queueAgeReviews,
-              type: KezinButtonType.text,
+              type: KezinButtonType.outlined,
               onPressed: () =>
                   context.openAdminRoute(const AdminAgeReviewsRouteContract()),
             ),
           if (context.canOpenAdminRoute(const AdminStaffAlertsRouteContract()))
             KezinButton(
               label: l10n.queueStaffAlerts,
-              type: KezinButtonType.text,
+              type: KezinButtonType.outlined,
               onPressed: () =>
                   context.openAdminRoute(const AdminStaffAlertsRouteContract()),
             ),
           if (context.canOpenAdminRoute(const AdminStopWordsRouteContract()))
             KezinButton(
               label: l10n.queueStopWords,
-              type: KezinButtonType.text,
+              type: KezinButtonType.outlined,
               onPressed: () =>
                   context.openAdminRoute(const AdminStopWordsRouteContract()),
             ),
@@ -254,6 +248,11 @@ class _QueueTableState extends State<_QueueTable> {
             type: KezinButtonType.outlined,
             onPressed: widget.onToggleFilters,
           ),
+          if (state.canRegister)
+            KezinButton(
+              label: l10n.queueRegisterCase,
+              onPressed: () => unawaited(_register(context, bloc)),
+            ),
         ],
       ),
       pagination: state.totalPages <= 1
