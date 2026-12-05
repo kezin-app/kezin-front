@@ -57,19 +57,3 @@ class UserPreferencesLocaleRoute extends PageRouteInfo<void> {
     },
   );
 }
-
-/// generated route for
-/// [UserPreferencesNotificationsScreen]
-class UserPreferencesNotificationsRoute extends PageRouteInfo<void> {
-  const UserPreferencesNotificationsRoute({List<PageRouteInfo>? children})
-    : super(UserPreferencesNotificationsRoute.name, initialChildren: children);
-
-  static const String name = 'UserPreferencesNotificationsRoute';
-
-  static PageInfo page = PageInfo(
-    name,
-    builder: (data) {
-      return WrappedRoute(child: const UserPreferencesNotificationsScreen());
-    },
-  );
-}

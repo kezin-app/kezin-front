@@ -15,15 +15,6 @@ class ClientPreferencesLocalizationsKk extends ClientPreferencesLocalizations {
   String get notificationsTitle => 'Хабарландырулар мен дыбыстар';
 
   @override
-  String get pushNotifications => 'Push хабарландырулар';
-
-  @override
-  String get emailNotifications => 'Email хабарландырулар';
-
-  @override
-  String get marketingNotifications => 'Маркетингтік хабарландырулар';
-
-  @override
   String get appearanceTitle => 'Безендіру';
 
   @override

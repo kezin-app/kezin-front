@@ -32,7 +32,6 @@ export 'src/models/auth/user_model/user_model.dart';
 export 'src/models/auth/user_phone_number_model/user_phone_number_model.dart';
 export 'src/models/auth/user_profile_model/user_profile_model.dart';
 export 'src/models/device/user_device_model/user_device_model.dart';
-export 'src/models/preferences/user_preferences_model/user_preferences_model.dart';
 export 'src/models/sessions/user_session_model/user_session_model.dart';
 export 'src/navigation/account_deletion_route_contract.dart';
 export 'src/navigation/account_restriction_holder.dart';

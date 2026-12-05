@@ -3,7 +3,6 @@ import 'package:client_preferences/src/common/config/constants/client_preference
 import 'package:client_preferences/src/features/user_preferences/presentation/screens/settings_screen.dart';
 import 'package:client_preferences/src/features/user_preferences/presentation/screens/user_preferences_appearance_screen.dart';
 import 'package:client_preferences/src/features/user_preferences/presentation/screens/user_preferences_locale_screen.dart';
-import 'package:client_preferences/src/features/user_preferences/presentation/screens/user_preferences_notifications_screen.dart';
 
 part 'client_preferences_router.gr.dart';
 
@@ -17,10 +16,6 @@ final List<AutoRoute> clientPreferencesRoutes = [
   AutoRoute(
     page: SettingsRoute.page,
     path: ClientPreferencesNavigationPaths.settings,
-  ),
-  AutoRoute(
-    page: UserPreferencesNotificationsRoute.page,
-    path: ClientPreferencesNavigationPaths.notifications,
   ),
   AutoRoute(
     page: UserPreferencesAppearanceRoute.page,

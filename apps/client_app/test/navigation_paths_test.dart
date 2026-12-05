@@ -17,8 +17,6 @@ void main() {
     ClientAppNavigationPaths.notifications: NotificationsTabRoute.name,
     ClientAppNavigationPaths.profile: UserProfileRoute.name,
     ClientAppNavigationPaths.profileEdit: UserProfileEditRoute.name,
-    ClientAppNavigationPaths.profileNotifications:
-        UserPreferencesNotificationsRoute.name,
     ClientAppNavigationPaths.profileAppearance:
         UserPreferencesAppearanceRoute.name,
     ClientAppNavigationPaths.profileLanguage: UserPreferencesLocaleRoute.name,
