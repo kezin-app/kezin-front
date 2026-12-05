@@ -62,6 +62,8 @@ class ReportFormScreen extends StatelessWidget implements AutoRouteWrapper {
               ReportSent(:final receipt, :final blocked) => ReportSentView(
                 receipt: receipt,
                 blocked: blocked,
+                photoHidden:
+                    state.depicted && state.asksDepicted(contract.kind),
                 onDone: () => unawaited(context.router.maybePop()),
               ),
               _ when state.loadStatus.isSuccess => ReportFormBody(

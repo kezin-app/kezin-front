@@ -395,4 +395,16 @@ class ClientSafetyLocalizationsEn extends ClientSafetyLocalizations {
   @override
   String get appealAutomatedIntro =>
       'A person will review this automatic decision within 3 working days. You may add context.';
+
+  @override
+  String get reportFormDepicted =>
+      'I am the person in this photo and object to it';
+
+  @override
+  String get reportFormDepictedDescription =>
+      'The photo is hidden for everyone while a moderator reviews it.';
+
+  @override
+  String get reportSentPhotoHidden =>
+      'The photo is hidden for everyone until the review ends.';
 }

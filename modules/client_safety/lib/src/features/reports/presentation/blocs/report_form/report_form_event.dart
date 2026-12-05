@@ -30,6 +30,10 @@ sealed class ReportFormEvent with _$ReportFormEvent {
   /// Submit was tapped.
   const factory ReportFormEvent.submitted() = ReportFormSubmitted;
 
+  /// "I am the person in this photo and object" (BRQ-11 S5 step 1).
+  const factory ReportFormEvent.depictedChanged({required bool value}) =
+      ReportFormDepictedChanged;
+
   /// "Also block this user" (a message report).
   const factory ReportFormEvent.blockChanged({required bool value}) =
       ReportFormBlockChanged;

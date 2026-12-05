@@ -1164,6 +1164,9 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String get eventPageReport => 'Шағымдану';
 
   @override
+  String get eventPageReportPhoto => 'Фотоға шағымдану';
+
+  @override
   String get privateInviteTitle => 'Жабық кездесу';
 
   @override

@@ -781,6 +781,24 @@ abstract class ClientSafetyLocalizations {
   /// In en, this message translates to:
   /// **'A person will review this automatic decision within 3 working days. You may add context.'**
   String get appealAutomatedIntro;
+
+  /// No description provided for @reportFormDepicted.
+  ///
+  /// In en, this message translates to:
+  /// **'I am the person in this photo and object to it'**
+  String get reportFormDepicted;
+
+  /// No description provided for @reportFormDepictedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo is hidden for everyone while a moderator reviews it.'**
+  String get reportFormDepictedDescription;
+
+  /// No description provided for @reportSentPhotoHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo is hidden for everyone until the review ends.'**
+  String get reportSentPhotoHidden;
 }
 
 class _ClientSafetyLocalizationsDelegate

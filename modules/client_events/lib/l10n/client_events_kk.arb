@@ -324,6 +324,7 @@
   "eventActionDuplicate": "Көшірме жасау",
   "eventPageMenu": "Тағы",
   "eventPageReport": "Шағымдану",
+  "eventPageReportPhoto": "Фотоға шағымдану",
   "privateInviteTitle": "Жабық кездесу",
   "privateInvitePrivate": "Жабық",
   "privateInviteWhen": "{date}, {time}",
