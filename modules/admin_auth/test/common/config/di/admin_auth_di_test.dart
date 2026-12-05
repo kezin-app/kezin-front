@@ -30,7 +30,7 @@ void main() {
   setUp(() async {
     getIt = GetIt.asNewInstance()
       ..registerSingleton<ApiRequestHeadersProvider>(_MockHeadersProvider());
-    final gh = GetItHelper(getIt);
+    final gh = GetItHelper(getIt, api.AdminBackend.fakeEnvironment);
     await api.AdminApiPackageModule().init(gh);
     await AdminAuthPackageModule().init(gh);
   });

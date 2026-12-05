@@ -62,6 +62,9 @@ import 'package:admin_auth/src/features/staff_session/presentation/blocs/staff_s
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared/admin_navigation.dart' as _i191;
 
+const String _real = 'real';
+const String _fake = 'fake';
+
 class AdminAuthPackageModule extends _i526.MicroPackageModule {
   // initializes the registration of main-scope dependencies inside of GetIt
   @override
@@ -69,20 +72,53 @@ class AdminAuthPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i447.FakeStaffAuthServer>(
       () => _i447.FakeStaffAuthServer(),
     );
+    gh.lazySingleton<_i76.StaffSessionStore>(
+      () => _i76.StaffSessionStore(gh<_i35.StaffAccessTokenStore>()),
+    );
+    gh.singleton<_i410.StaffSessionRemoteDataSource>(
+      () => _i410.StaffSessionRemoteDataSourceImpl(
+        gh<_i35.AdminApi>(),
+        gh<_i35.AdminAuthRefreshClient>(),
+      ),
+      registerFor: {_real},
+    );
+    gh.lazySingleton<_i191.AdminStaffSessionContract>(
+      () => _i351.AdminStaffSessionReader(gh<_i76.StaffSessionStore>()),
+    );
     gh.singleton<_i320.SignInRemoteDataSource>(
       () => _i380.FakeSignInRemoteDataSource(gh<_i447.FakeStaffAuthServer>()),
+      registerFor: {_fake},
+    );
+    gh.singleton<_i320.SignInRemoteDataSource>(
+      () => _i320.SignInRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+      registerFor: {_real},
+    );
+    gh.singleton<_i292.PasswordSetupRemoteDataSource>(
+      () => _i262.FakePasswordSetupRemoteDataSource(),
+      registerFor: {_fake},
+    );
+    gh.singleton<_i292.PasswordSetupRemoteDataSource>(
+      () => _i292.PasswordSetupRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+      registerFor: {_real},
     );
     gh.singleton<_i410.StaffSessionRemoteDataSource>(
       () => _i1046.FakeStaffSessionRemoteDataSource(
         gh<_i447.FakeStaffAuthServer>(),
         gh<_i35.StaffAccessTokenStore>(),
       ),
+      registerFor: {_fake},
     );
-    gh.lazySingleton<_i76.StaffSessionStore>(
-      () => _i76.StaffSessionStore(gh<_i35.StaffAccessTokenStore>()),
+    gh.lazySingleton<_i308.SignInRepository>(
+      () => _i742.SignInRepositoryImpl(
+        gh<_i320.SignInRemoteDataSource>(),
+        gh<_i76.StaffSessionStore>(),
+      ),
     );
-    gh.singleton<_i292.PasswordSetupRemoteDataSource>(
-      () => _i262.FakePasswordSetupRemoteDataSource(),
+    gh.lazySingleton<_i1042.GetSessionEndReasonUseCase>(
+      () => _i1042.GetSessionEndReasonUseCase(gh<_i308.SignInRepository>()),
+    );
+    gh.lazySingleton<_i702.SignInUseCase>(
+      () => _i702.SignInUseCase(gh<_i308.SignInRepository>()),
     );
     gh.lazySingleton<_i204.PasswordSetupRepository>(
       () => _i823.PasswordSetupRepositoryImpl(
@@ -91,9 +127,6 @@ class AdminAuthPackageModule extends _i526.MicroPackageModule {
     );
     gh.lazySingleton<_i533.SetUpPasswordUseCase>(
       () => _i533.SetUpPasswordUseCase(gh<_i204.PasswordSetupRepository>()),
-    );
-    gh.lazySingleton<_i191.AdminStaffSessionContract>(
-      () => _i351.AdminStaffSessionReader(gh<_i76.StaffSessionStore>()),
     );
     gh.lazySingleton<_i995.StaffSessionRepository>(
       () => _i996.StaffSessionRepositoryImpl(
@@ -135,18 +168,6 @@ class AdminAuthPackageModule extends _i526.MicroPackageModule {
       () => _i504.StaffSessionRenewalAdapter(
         gh<_i463.RenewStaffSessionUseCase>(),
       ),
-    );
-    gh.lazySingleton<_i308.SignInRepository>(
-      () => _i742.SignInRepositoryImpl(
-        gh<_i320.SignInRemoteDataSource>(),
-        gh<_i76.StaffSessionStore>(),
-      ),
-    );
-    gh.lazySingleton<_i1042.GetSessionEndReasonUseCase>(
-      () => _i1042.GetSessionEndReasonUseCase(gh<_i308.SignInRepository>()),
-    );
-    gh.lazySingleton<_i702.SignInUseCase>(
-      () => _i702.SignInUseCase(gh<_i308.SignInRepository>()),
     );
     gh.factory<_i586.SignInBloc>(
       () => _i586.SignInBloc(
