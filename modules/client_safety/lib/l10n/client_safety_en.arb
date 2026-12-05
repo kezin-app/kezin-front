@@ -220,5 +220,8 @@
   "automatedDecisionAppeal": "Your appeal",
   "automatedDecisionReviewNote": "A person reviews an appeal within 3 working days.",
   "automatedDecisionOpenAppeal": "Open appeal",
-  "appealAutomatedIntro": "A person will review this automatic decision within 3 working days. You may add context."
+  "appealAutomatedIntro": "A person will review this automatic decision within 3 working days. You may add context.",
+  "reportFormDepicted": "I am the person in this photo and object to it",
+  "reportFormDepictedDescription": "The photo is hidden for everyone while a moderator reviews it.",
+  "reportSentPhotoHidden": "The photo is hidden for everyone until the review ends."
 }

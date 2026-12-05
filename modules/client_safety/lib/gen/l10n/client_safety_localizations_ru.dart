@@ -399,4 +399,16 @@ class ClientSafetyLocalizationsRu extends ClientSafetyLocalizations {
   @override
   String get appealAutomatedIntro =>
       'Человек рассмотрит это автоматическое решение в течение 3 рабочих дней. Можно добавить пояснение.';
+
+  @override
+  String get reportFormDepicted =>
+      'Я человек на этом фото и возражаю против публикации';
+
+  @override
+  String get reportFormDepictedDescription =>
+      'Фото скроется для всех, пока его рассматривает модератор.';
+
+  @override
+  String get reportSentPhotoHidden =>
+      'Фото скрыто для всех до конца рассмотрения.';
 }

@@ -43,7 +43,10 @@ enum KezinImageViewerType {
 /// announced. Each photo shows `Status=Loading` (progress and a label) until
 /// it is decoded and `Status=Error` when it fails. Close calls [onClose]
 /// (by default it closes the viewer's route). Reduced motion removes the
-/// page and zoom animations. Open it with [KezinImageViewer.show].
+/// page and zoom animations. With [onMore] and [moreLabel] the header
+/// shows "More" before Close; it is called with the viewer's context and
+/// the current photo (for example to report it). Open it with
+/// [KezinImageViewer.show].
 class KezinImageViewer extends StatefulWidget {
   const KezinImageViewer({
     required this.images,
@@ -52,6 +55,8 @@ class KezinImageViewer extends StatefulWidget {
     this.type = KezinImageViewerType.mobile,
     this.onPageChanged,
     this.onClose,
+    this.moreLabel,
+    this.onMore,
     super.key,
   }) : assert(images.length > 0, 'The viewer needs a photo');
 
@@ -69,6 +74,12 @@ class KezinImageViewer extends StatefulWidget {
   /// callback (inline) Close is hidden.
   final VoidCallback? onClose;
 
+  /// The accessible name of "More"; "More" shows only with [onMore].
+  final String? moreLabel;
+
+  /// Called with the viewer's context and the index of the current photo.
+  final void Function(BuildContext context, int index)? onMore;
+
   /// Opens the viewer at [initialIndex] and completes when it is closed
   /// (Close, Escape or back); an empty [images] list opens nothing. Below
   /// 840 dp window width it is full screen, from 840 a panel over a scrim
@@ -82,6 +93,8 @@ class KezinImageViewer extends StatefulWidget {
     String? title,
     int initialIndex = 0,
     bool useRootNavigator = true,
+    String? moreLabel,
+    void Function(BuildContext context, int index)? onMore,
   }) {
     if (images.isEmpty) return Future<void>.value();
     final navigator = Navigator.of(context, rootNavigator: useRootNavigator);
@@ -108,6 +121,8 @@ class KezinImageViewer extends StatefulWidget {
             images: images,
             title: title,
             initialIndex: initialIndex,
+            moreLabel: moreLabel,
+            onMore: onMore,
           ),
         ),
       ),
@@ -197,6 +212,8 @@ class _KezinImageViewerState extends State<KezinImageViewer> {
     final onClose = widget.onClose;
     final route = KezinOverlayScope.routeFor(context);
     final closable = onClose != null || route != null;
+    final moreLabel = widget.moreLabel;
+    final onMore = widget.onMore;
     // The route's name: the title, else the photo's alt, else the counter.
     final name =
         title ??
@@ -222,6 +239,13 @@ class _KezinImageViewerState extends State<KezinImageViewer> {
                       ),
                     ),
             ),
+            if (moreLabel != null && moreLabel.isNotEmpty && onMore != null)
+              KezinIconButton(
+                icon: KezinIcons.moreVert,
+                semanticLabel: moreLabel,
+                type: KezinButtonType.text,
+                onPressed: () => onMore(context, _index),
+              ),
             if (closable)
               KezinOverlayCloseButton(
                 onPressed:
@@ -366,11 +390,15 @@ class _AdaptiveViewerPage extends StatefulWidget {
     required this.images,
     required this.title,
     required this.initialIndex,
+    this.moreLabel,
+    this.onMore,
   });
 
   final List<KezinGalleryImage> images;
   final String? title;
   final int initialIndex;
+  final String? moreLabel;
+  final void Function(BuildContext context, int index)? onMore;
 
   @override
   State<_AdaptiveViewerPage> createState() => _AdaptiveViewerPageState();
@@ -388,6 +416,8 @@ class _AdaptiveViewerPageState extends State<_AdaptiveViewerPage> {
       images: widget.images,
       title: widget.title,
       initialIndex: widget.initialIndex,
+      moreLabel: widget.moreLabel,
+      onMore: widget.onMore,
       type: wide ? KezinImageViewerType.desktop : KezinImageViewerType.mobile,
     );
     if (!wide) return viewer;

@@ -11,7 +11,8 @@ import 'package:shared/src/ui/common/safety/kezin_report_reason.dart';
 /// padding and scrolling. Column gap 16: [title] (`headline/small`, a
 /// header), [subject] (`body/medium`), [reasonsTitle] (`title/medium`),
 /// one `Shared/Radio` per [reasons] (selected by [selectedReasonId]),
-/// [reasonError] (`body/small`, `Error`; `Validation=Error`), the
+/// [reasonError] (`body/small`, `Error`; `Validation=Error`), with
+/// [depictedLabel] the image-rights checkbox (BRQ-11 S5 step 1), the
 /// `Shared/TextArea` [comment] (20–1 000 characters, the screen's limits
 /// and messages), the optional screenshots text button, the checkboxes
 /// «happened offline» (with the screen's [offlineDate] field while
@@ -52,6 +53,10 @@ class KezinReportForm extends StatelessWidget {
     this.offlineDescription,
     this.offlineDate,
     this.contactDescription,
+    this.depictedLabel,
+    this.depictedDescription,
+    this.depicted = false,
+    this.onDepictedChanged,
     this.blockLabel,
     this.blockDescription,
     this.block = false,
@@ -101,6 +106,13 @@ class KezinReportForm extends StatelessWidget {
   final bool contact;
   final ValueChanged<bool> onContactChanged;
 
+  /// «Я человек на фото и возражаю против публикации» (BRQ-11 S5 step 1),
+  /// asked under the image-rights reason; null hides it.
+  final String? depictedLabel;
+  final String? depictedDescription;
+  final bool depicted;
+  final ValueChanged<bool>? onDepictedChanged;
+
   /// «Также заблокировать пользователя» (Figma `Show Block`); null hides it.
   final String? blockLabel;
   final String? blockDescription;
@@ -145,6 +157,8 @@ class KezinReportForm extends StatelessWidget {
     final reasonError = this.reasonError;
     final screenshotsLabel = this.screenshotsLabel;
     final offlineDate = this.offlineDate;
+    final depictedLabel = this.depictedLabel;
+    final onDepictedChanged = this.onDepictedChanged;
     final blockLabel = this.blockLabel;
     final onBlockChanged = this.onBlockChanged;
     final note = this.note;
@@ -202,6 +216,16 @@ class KezinReportForm extends StatelessWidget {
                 reasonError,
                 style: text.bodySmall?.copyWith(color: scheme.error),
               ),
+            ),
+          if (depictedLabel != null &&
+              depictedLabel.isNotEmpty &&
+              onDepictedChanged != null)
+            KezinCheckbox(
+              selection: selection(depicted),
+              onChanged: onDepictedChanged,
+              availability: availability,
+              label: depictedLabel,
+              description: depictedDescription,
             ),
           comment,
           if (screenshotsLabel != null &&

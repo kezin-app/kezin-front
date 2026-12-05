@@ -396,4 +396,16 @@ class ClientSafetyLocalizationsKk extends ClientSafetyLocalizations {
   @override
   String get appealAutomatedIntro =>
       'Бұл автоматты шешімді адам 3 жұмыс күні ішінде қайта қарайды. Түсініктеме қосуға болады.';
+
+  @override
+  String get reportFormDepicted =>
+      'Осы фотодағы адам менмін және жариялауға қарсымын';
+
+  @override
+  String get reportFormDepictedDescription =>
+      'Модератор қарап жатқанда фото бәріне жасырылады.';
+
+  @override
+  String get reportSentPhotoHidden =>
+      'Қарау аяқталғанша фото бәріне жасырылды.';
 }

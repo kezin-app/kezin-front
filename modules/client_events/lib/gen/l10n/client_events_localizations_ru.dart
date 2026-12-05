@@ -1171,6 +1171,9 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get eventPageReport => 'Пожаловаться';
 
   @override
+  String get eventPageReportPhoto => 'Пожаловаться на фото';
+
+  @override
   String get privateInviteTitle => 'Закрытая встреча';
 
   @override
