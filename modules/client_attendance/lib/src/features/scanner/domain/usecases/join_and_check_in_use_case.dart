@@ -54,22 +54,22 @@ class JoinAndCheckInUseCase
     if (failure != null) return Left(failure);
     final passed = gate.getOrElse(() => false);
     if (!passed) return const Right(ScanResult(ScanOutcome.joinDeclined));
+    final key = _ids.newId();
+    final noKey = key.fold<Failure?>((failure) => failure, (_) => null);
+    if (noKey != null) return Left(noKey);
     final result = await _repository.submitScan(
       params.eventId,
       token: params.token,
       joinAndCheckIn: true,
-      idempotencyKey: _ids.newId(),
+      idempotencyKey: key.getOrElse(() => ''),
     );
-    result.fold(
-      (_) {},
-      (scan) {
-        if (scan.outcome == ScanOutcome.joinedAndCheckedIn) {
-          unawaited(
-            Analytics.track(ProductAnalyticsEvent(ProductAnalyticsName.join)),
-          );
-        }
-      },
-    );
+    result.fold((_) {}, (scan) {
+      if (scan.outcome == ScanOutcome.joinedAndCheckedIn) {
+        unawaited(
+          Analytics.track(ProductAnalyticsEvent(ProductAnalyticsName.join)),
+        );
+      }
+    });
     return result;
   }
 }

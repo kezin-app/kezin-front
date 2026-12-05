@@ -97,13 +97,7 @@ class ClientAttendancePackageModule extends _i526.MicroPackageModule {
       ),
     );
     gh.factoryParam<_i601.EventQrBloc, String, dynamic>(
-      (
-        eventId,
-        _,
-      ) => _i601.EventQrBloc(
-        eventId,
-        gh<_i730.GetEventQrUseCase>(),
-      ),
+      (eventId, _) => _i601.EventQrBloc(eventId, gh<_i730.GetEventQrUseCase>()),
     );
     gh.lazySingleton<_i808.JoinAndCheckInUseCase>(
       () => _i808.JoinAndCheckInUseCase(
@@ -112,10 +106,7 @@ class ClientAttendancePackageModule extends _i526.MicroPackageModule {
       ),
     );
     gh.factoryParam<_i565.ScannerBloc, String, String>(
-      (
-        eventId,
-        userId,
-      ) => _i565.ScannerBloc(
+      (eventId, userId) => _i565.ScannerBloc(
         eventId,
         userId,
         gh<_i451.SubmitScanUseCase>(),
@@ -123,10 +114,7 @@ class ClientAttendancePackageModule extends _i526.MicroPackageModule {
       ),
     );
     gh.factoryParam<_i407.CheckOffBloc, String, dynamic>(
-      (
-        eventId,
-        _,
-      ) => _i407.CheckOffBloc(
+      (eventId, _) => _i407.CheckOffBloc(
         eventId,
         gh<_i896.LoadRosterUseCase>(),
         gh<_i178.SaveCheckOffUseCase>(),

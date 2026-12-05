@@ -61,6 +61,7 @@ void main() {
 
   group('SubmitScanUseCase', () {
     late SubmitScanUseCase useCase;
+    late _MockIds ids;
     const params = SubmitScanParams(
       userId: 'user-1',
       eventId: 'event-1',
@@ -68,8 +69,8 @@ void main() {
     );
 
     setUp(() {
-      final ids = _MockIds();
-      when(ids.newId).thenReturn('scan-1');
+      ids = _MockIds();
+      when(ids.newId).thenReturn(const Right('scan-1'));
       useCase = SubmitScanUseCase(repository, queue, ids);
     });
 
@@ -116,11 +117,24 @@ void main() {
       verifyNever(() => queue.add(any(), any()));
     });
 
+    test('no scan id is a failure and nothing is sent', () async {
+      when(ids.newId).thenReturn(const Left(UnknownFailure(source: 'test')));
+
+      expect((await useCase(params)).isLeft(), isTrue);
+      verifyNever(
+        () => repository.submitScan(
+          any(),
+          token: any(named: 'token'),
+          joinAndCheckIn: any(named: 'joinAndCheckIn'),
+          idempotencyKey: any(named: 'idempotencyKey'),
+        ),
+      );
+    });
+
     test('a queue that cannot be written is a failure', () async {
       answerSubmit(const Left(_offline));
-      when(
-        () => queue.add(any(), any()),
-      ).thenAnswer((_) async => const Left(UnknownFailure(source: 'test')));
+      when(() => queue.add(any(), any()))
+          .thenAnswer((_) async => const Left(UnknownFailure(source: 'test')));
 
       expect((await useCase(params)).isLeft(), isTrue);
     });
@@ -135,9 +149,8 @@ void main() {
     test(
       'sends each scan with its own id and removes what was taken',
       () async {
-        when(() => queue.list('user-1')).thenAnswer(
-          (_) async => Right([_scan('a'), _scan('b')]),
-        );
+        when(() => queue.list('user-1'))
+            .thenAnswer((_) async => Right([_scan('a'), _scan('b')]));
         answerSubmit(const Right(ScanResult(ScanOutcome.alreadyRecorded)));
 
         final result = await useCase(params);
@@ -151,9 +164,9 @@ void main() {
     test(
       'a refused scan leaves the queue, a lost connection stops the run',
       () async {
-        when(() => queue.list('user-1')).thenAnswer(
-          (_) async => Right([_scan('a'), _scan('b'), _scan('c')]),
-        );
+        when(
+          () => queue.list('user-1'),
+        ).thenAnswer((_) async => Right([_scan('a'), _scan('b'), _scan('c')]));
         var calls = 0;
         when(
           () => repository.submitScan(
@@ -186,9 +199,8 @@ void main() {
     });
 
     test('an unreadable queue is a failure', () async {
-      when(
-        () => queue.list('user-1'),
-      ).thenAnswer((_) async => const Left(UnknownFailure(source: 'test')));
+      when(() => queue.list('user-1'))
+          .thenAnswer((_) async => const Left(UnknownFailure(source: 'test')));
 
       expect((await useCase(params)).isLeft(), isTrue);
     });

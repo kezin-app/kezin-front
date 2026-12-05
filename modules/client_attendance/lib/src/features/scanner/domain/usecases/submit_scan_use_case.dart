@@ -5,6 +5,7 @@ import 'package:client_attendance/src/common/domain/repositories/pending_scan_re
 import 'package:client_attendance/src/common/domain/services/id_generator.dart';
 import 'package:client_attendance/src/common/domain/usecases/tracked_attendance_use_case.dart';
 import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
 import 'package:injectable/injectable.dart';
 
@@ -47,8 +48,11 @@ class SubmitScanUseCase
 
   @override
   FutureEither<ScanResult> execute(SubmitScanParams params) async {
+    final id = _ids.newId();
+    final noId = id.fold<Failure?>((failure) => failure, (_) => null);
+    if (noId != null) return Left(noId);
     final scan = PendingScan(
-      id: _ids.newId(),
+      id: id.getOrElse(() => ''),
       eventId: params.eventId,
       token: params.token,
       joinAndCheckIn: params.joinAndCheckIn,

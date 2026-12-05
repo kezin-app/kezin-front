@@ -25,7 +25,7 @@ void main() {
     repository = _MockRepository();
     gate = _MockGate();
     final ids = _MockIds();
-    when(ids.newId).thenReturn('key-1');
+    when(ids.newId).thenReturn(const Right('key-1'));
     useCase = JoinAndCheckInUseCase(repository, ids);
     params = JoinAndCheckInParams(
       eventId: 'event-1',
@@ -35,9 +35,8 @@ void main() {
   });
 
   void answerGate(Either<Failure, bool> answer) =>
-      when(() => gate.ensure(AcknowledgmentKind.participant)).thenAnswer(
-        (_) async => answer,
-      );
+      when(() => gate.ensure(AcknowledgmentKind.participant))
+          .thenAnswer((_) async => answer);
 
   Future<Either<Failure, ScanResult>> submitted() => repository.submitScan(
     'event-1',

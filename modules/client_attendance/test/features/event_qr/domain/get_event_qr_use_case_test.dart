@@ -37,12 +37,10 @@ void main() {
   });
 
   test('returns the code with the counter', () async {
-    when(() => repository.getQrCode('event-1')).thenAnswer(
-      (_) async => Right(code),
-    );
-    when(() => repository.getSummary('event-1')).thenAnswer(
-      (_) async => Right(summary),
-    );
+    when(() => repository.getQrCode('event-1'))
+        .thenAnswer((_) async => Right(code));
+    when(() => repository.getSummary('event-1'))
+        .thenAnswer((_) async => Right(summary));
 
     final view = (await useCase(params)).getOrElse(() => throw StateError('x'));
 
@@ -51,12 +49,11 @@ void main() {
   });
 
   test('keeps the code when the counter cannot be read', () async {
-    when(() => repository.getQrCode('event-1')).thenAnswer(
-      (_) async => Right(code),
-    );
-    when(() => repository.getSummary('event-1')).thenAnswer(
-      (_) async => const Left(NoConnectionFailure(source: 'test')),
-    );
+    when(() => repository.getQrCode('event-1'))
+        .thenAnswer((_) async => Right(code));
+    when(
+      () => repository.getSummary('event-1'),
+    ).thenAnswer((_) async => const Left(NoConnectionFailure(source: 'test')));
 
     final view = (await useCase(params)).getOrElse(() => throw StateError('x'));
 
@@ -69,9 +66,8 @@ void main() {
       reason: AttendanceFailureReason.notOrganizer,
       source: 'test',
     );
-    when(() => repository.getQrCode('event-1')).thenAnswer(
-      (_) async => const Left(failure),
-    );
+    when(() => repository.getQrCode('event-1'))
+        .thenAnswer((_) async => const Left(failure));
 
     final result = await useCase(params);
 
