@@ -83,11 +83,11 @@ class _EventEditorFormState extends State<EventEditorForm> {
     final issues = widget.issues;
     final draft = _draft;
     return ListView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(KezinSpacing.spacing16),
       children: [
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 16,
+          spacing: KezinSpacing.spacing16,
           children: [
             KezinSelectField<DraftVisibility>(
               label: l10n.eventEditorVisibilityLabel,

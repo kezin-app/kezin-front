@@ -27,20 +27,6 @@ class ClientAppLocalizationsEn extends ClientAppLocalizations {
   String get mainNavigationProfile => 'Profile';
 
   @override
-  String get myEventsPlaceholderTitle => 'Your meetups will be here';
-
-  @override
-  String get myEventsPlaceholderDescription =>
-      'Meetups you join or host will appear here.';
-
-  @override
-  String get notificationsPlaceholderTitle => 'No notifications yet';
-
-  @override
-  String get notificationsPlaceholderDescription =>
-      'Changes to your meetups and replies to your requests will appear here.';
-
-  @override
   String get registrationWallRegister => 'Register';
 
   @override
@@ -138,32 +124,7 @@ class ClientAppLocalizationsEn extends ClientAppLocalizations {
   }
 
   @override
-  String get profileAvatarRemoveDialogTitle => 'Remove avatar?';
-
-  @override
-  String get profileAvatarRemoveDialogMessage =>
-      'Your current avatar will be removed from your profile.';
-
-  @override
-  String get profileAvatarActionRemove => 'Remove avatar';
-
-  @override
-  String get profileAvatarRemovedSuccessMessage =>
-      'Avatar removed successfully';
-
-  @override
-  String get profileAvatarUpdatedSuccessMessage =>
-      'Avatar updated successfully';
-
-  @override
-  String get dismiss => 'Dismiss';
-
-  @override
   String get sessionLoadFailureTitle => 'Unable to load your session';
-
-  @override
-  String get sessionLoadFailureMessage =>
-      'Check your connection and try again.';
 
   @override
   String get retry => 'Try again';
@@ -225,9 +186,6 @@ class ClientAppLocalizationsEn extends ClientAppLocalizations {
   @override
   String get maintenanceBlockingDescription =>
       'Your unsaved changes are kept. Try again in a moment.';
-
-  @override
-  String get appealComingSoon => 'Appeals will be available soon';
 
   @override
   String pendingActionTitle(String action) {

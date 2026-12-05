@@ -64,9 +64,6 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get eventPageAboutTitle => 'About the event';
 
   @override
-  String get eventPageDetailsTitle => 'Details';
-
-  @override
   String eventPageDate(DateTime date) {
     final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMEd(localeName);
     final String dateString = dateDateFormat.format(date);
@@ -768,9 +765,6 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get eventActionGenderMale => 'Male';
-
-  @override
-  String get eventActionGenderNotNow => 'Not now';
 
   @override
   String get eventActionRetry => 'Retry';

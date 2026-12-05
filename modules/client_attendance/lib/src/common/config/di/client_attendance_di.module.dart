@@ -49,70 +49,89 @@ import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared/shared.dart' as _i811;
 
 class ClientAttendancePackageModule extends _i526.MicroPackageModule {
-// initializes the registration of main-scope dependencies inside of GetIt
+  // initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
     final attendanceApiModule = _$AttendanceApiModule();
     gh.singleton<_i885.IdGenerator>(() => const _i895.UuidIdGenerator());
-    gh.lazySingleton<_i626.KezinAttendanceApi>(() =>
-        attendanceApiModule.attendanceApi(
-            gh<_i494.ApiClient>(instanceName: 'protectedApiClient')));
+    gh.lazySingleton<_i626.KezinAttendanceApi>(
+      () => attendanceApiModule.attendanceApi(
+        gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
+      ),
+    );
     gh.singleton<_i622.PendingScanRepository>(
-        () => _i874.LocalPendingScanRepository(gh<_i494.LocalStorage>()));
-    gh.singleton<_i813.AttendanceRemoteDataSource>(() =>
-        _i813.AttendanceRemoteDataSourceImpl(gh<_i626.KezinAttendanceApi>()));
-    gh.singleton<_i998.AttendanceRepository>(() =>
-        _i715.AttendanceRepositoryImpl(gh<_i813.AttendanceRemoteDataSource>()));
+      () => _i874.LocalPendingScanRepository(gh<_i494.LocalStorage>()),
+    );
+    gh.singleton<_i813.AttendanceRemoteDataSource>(
+      () =>
+          _i813.AttendanceRemoteDataSourceImpl(gh<_i626.KezinAttendanceApi>()),
+    );
+    gh.singleton<_i998.AttendanceRepository>(
+      () => _i715.AttendanceRepositoryImpl(
+        gh<_i813.AttendanceRemoteDataSource>(),
+      ),
+    );
     gh.lazySingleton<_i249.FlushPendingScansUseCase>(
-        () => _i249.FlushPendingScansUseCase(
-              gh<_i998.AttendanceRepository>(),
-              gh<_i622.PendingScanRepository>(),
-            ));
+      () => _i249.FlushPendingScansUseCase(
+        gh<_i998.AttendanceRepository>(),
+        gh<_i622.PendingScanRepository>(),
+      ),
+    );
     gh.lazySingleton<_i896.LoadRosterUseCase>(
-        () => _i896.LoadRosterUseCase(gh<_i998.AttendanceRepository>()));
+      () => _i896.LoadRosterUseCase(gh<_i998.AttendanceRepository>()),
+    );
     gh.lazySingleton<_i178.SaveCheckOffUseCase>(
-        () => _i178.SaveCheckOffUseCase(gh<_i998.AttendanceRepository>()));
+      () => _i178.SaveCheckOffUseCase(gh<_i998.AttendanceRepository>()),
+    );
     gh.lazySingleton<_i730.GetEventQrUseCase>(
-        () => _i730.GetEventQrUseCase(gh<_i998.AttendanceRepository>()));
-    gh.singleton<_i811.AttendanceCountReader>(() =>
-        _i189.AttendanceCountReaderImpl(gh<_i998.AttendanceRepository>()));
-    gh.lazySingleton<_i451.SubmitScanUseCase>(() => _i451.SubmitScanUseCase(
-          gh<_i998.AttendanceRepository>(),
-          gh<_i622.PendingScanRepository>(),
-          gh<_i885.IdGenerator>(),
-        ));
-    gh.factoryParam<_i601.EventQrBloc, String, dynamic>((
-      eventId,
-      _,
-    ) =>
-        _i601.EventQrBloc(
-          eventId,
-          gh<_i730.GetEventQrUseCase>(),
-        ));
+      () => _i730.GetEventQrUseCase(gh<_i998.AttendanceRepository>()),
+    );
+    gh.singleton<_i811.AttendanceCountReader>(
+      () => _i189.AttendanceCountReaderImpl(gh<_i998.AttendanceRepository>()),
+    );
+    gh.lazySingleton<_i451.SubmitScanUseCase>(
+      () => _i451.SubmitScanUseCase(
+        gh<_i998.AttendanceRepository>(),
+        gh<_i622.PendingScanRepository>(),
+        gh<_i885.IdGenerator>(),
+      ),
+    );
+    gh.factoryParam<_i601.EventQrBloc, String, dynamic>(
+      (
+        eventId,
+        _,
+      ) => _i601.EventQrBloc(
+        eventId,
+        gh<_i730.GetEventQrUseCase>(),
+      ),
+    );
     gh.lazySingleton<_i808.JoinAndCheckInUseCase>(
-        () => _i808.JoinAndCheckInUseCase(
-              gh<_i998.AttendanceRepository>(),
-              gh<_i885.IdGenerator>(),
-            ));
-    gh.factoryParam<_i565.ScannerBloc, String, String>((
-      eventId,
-      userId,
-    ) =>
-        _i565.ScannerBloc(
-          eventId,
-          userId,
-          gh<_i451.SubmitScanUseCase>(),
-          gh<_i808.JoinAndCheckInUseCase>(),
-        ));
-    gh.factoryParam<_i407.CheckOffBloc, String, dynamic>((
-      eventId,
-      _,
-    ) =>
-        _i407.CheckOffBloc(
-          eventId,
-          gh<_i896.LoadRosterUseCase>(),
-          gh<_i178.SaveCheckOffUseCase>(),
-        ));
+      () => _i808.JoinAndCheckInUseCase(
+        gh<_i998.AttendanceRepository>(),
+        gh<_i885.IdGenerator>(),
+      ),
+    );
+    gh.factoryParam<_i565.ScannerBloc, String, String>(
+      (
+        eventId,
+        userId,
+      ) => _i565.ScannerBloc(
+        eventId,
+        userId,
+        gh<_i451.SubmitScanUseCase>(),
+        gh<_i808.JoinAndCheckInUseCase>(),
+      ),
+    );
+    gh.factoryParam<_i407.CheckOffBloc, String, dynamic>(
+      (
+        eventId,
+        _,
+      ) => _i407.CheckOffBloc(
+        eventId,
+        gh<_i896.LoadRosterUseCase>(),
+        gh<_i178.SaveCheckOffUseCase>(),
+      ),
+    );
   }
 }
 

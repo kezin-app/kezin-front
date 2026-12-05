@@ -103,7 +103,7 @@ class _EventCancelSheetState extends State<EventCancelSheet> {
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 12,
+            spacing: KezinSpacing.spacing12,
             children: [
               KezinRadioGroup<CancelReason>(
                 groupValue: _reason,

@@ -69,7 +69,7 @@ class RosterSection extends StatelessWidget {
             state.unconfirmedCount > 0;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 8,
+          spacing: KezinSpacing.spacing8,
           children: [
             Text(
               l10n.eventRosterTitle,
@@ -111,7 +111,9 @@ class RosterSection extends StatelessWidget {
                     ),
                   if (canRelease)
                     Padding(
-                      padding: const EdgeInsets.only(top: 12),
+                      padding: const EdgeInsets.only(
+                        top: KezinSpacing.spacing12,
+                      ),
                       child: KezinButton(
                         label: l10n.eventReleaseAction,
                         type: KezinButtonType.outlined,

@@ -81,7 +81,7 @@ class _EventEditorLocationSectionState
     final locationError = widget.issues[EventDraftField.location];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 12,
+      spacing: KezinSpacing.spacing12,
       children: [
         Text(l10n.eventEditorLocationLabel, style: text.labelLarge),
         if (location != null) ...[
@@ -129,7 +129,7 @@ class _EventEditorLocationSectionState
             ),
           ),
           Row(
-            spacing: 12,
+            spacing: KezinSpacing.spacing12,
             children: [
               Expanded(
                 child: KezinButton(

@@ -251,15 +251,6 @@
   "@feedCardCommercial": {
     "description": "Commercial badge of the organizer (BRQ-02 R9)."
   },
-  "feedCardOrganizerHint": "Organizer: {name}",
-  "@feedCardOrganizerHint": {
-    "description": "Screen reader hint of the organizer on a card.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "feedModeTitle": "Non-personalized feed",
   "@feedModeTitle": {
     "description": "Title of the feed switch that orders events by start time only (BRQ-03 S2)."

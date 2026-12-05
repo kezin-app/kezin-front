@@ -27,20 +27,6 @@ class ClientAppLocalizationsRu extends ClientAppLocalizations {
   String get mainNavigationProfile => 'Профиль';
 
   @override
-  String get myEventsPlaceholderTitle => 'Здесь будут ваши встречи';
-
-  @override
-  String get myEventsPlaceholderDescription =>
-      'Встречи, на которые вы записались, и ваши встречи появятся здесь.';
-
-  @override
-  String get notificationsPlaceholderTitle => 'Уведомлений пока нет';
-
-  @override
-  String get notificationsPlaceholderDescription =>
-      'Сюда придут изменения ваших встреч и ответы на заявки.';
-
-  @override
   String get registrationWallRegister => 'Зарегистрироваться';
 
   @override
@@ -134,30 +120,7 @@ class ClientAppLocalizationsRu extends ClientAppLocalizations {
   }
 
   @override
-  String get profileAvatarRemoveDialogTitle => 'Удалить аватар?';
-
-  @override
-  String get profileAvatarRemoveDialogMessage =>
-      'Текущий аватар будет удалён из вашего профиля.';
-
-  @override
-  String get profileAvatarActionRemove => 'Удалить аватар';
-
-  @override
-  String get profileAvatarRemovedSuccessMessage => 'Аватар успешно удалён';
-
-  @override
-  String get profileAvatarUpdatedSuccessMessage => 'Аватар успешно обновлён';
-
-  @override
-  String get dismiss => 'Закрыть';
-
-  @override
   String get sessionLoadFailureTitle => 'Не удалось загрузить сессию';
-
-  @override
-  String get sessionLoadFailureMessage =>
-      'Проверьте подключение и повторите попытку.';
 
   @override
   String get retry => 'Повторить';
@@ -219,9 +182,6 @@ class ClientAppLocalizationsRu extends ClientAppLocalizations {
   @override
   String get maintenanceBlockingDescription =>
       'Несохранённые изменения не потеряются. Повторите попытку чуть позже.';
-
-  @override
-  String get appealComingSoon => 'Обжалование скоро появится';
 
   @override
   String pendingActionTitle(String action) {

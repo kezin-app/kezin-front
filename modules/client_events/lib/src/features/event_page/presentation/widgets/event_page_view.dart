@@ -14,7 +14,7 @@ import 'package:material_ui/material_ui.dart';
 class EventPageView extends StatelessWidget {
   const EventPageView({
     required this.onBack,
-    this.mapLayerBuilder = openStreetMapLayer,
+    this.mapLayerBuilder,
     this.onRoute,
     this.onAttributionTap,
     this.actionBuilder,
@@ -24,7 +24,7 @@ class EventPageView extends StatelessWidget {
 
   /// Leaves the screen.
   final VoidCallback onBack;
-  final EventMapLayerBuilder mapLayerBuilder;
+  final EventMapLayerBuilder? mapLayerBuilder;
   final ValueChanged<EventMapPoint>? onRoute;
   final VoidCallback? onAttributionTap;
 

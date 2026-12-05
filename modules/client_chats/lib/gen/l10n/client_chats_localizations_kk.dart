@@ -58,9 +58,6 @@ class ClientChatsLocalizationsKk extends ClientChatsLocalizations {
   }
 
   @override
-  String get chatRestricted => 'Қазір чаттарға жаза алмайсыз';
-
-  @override
   String get chatLinkWarning => 'Ашар алдында сілтемелерді тексеріңіз';
 
   @override

@@ -8,19 +8,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 /// Builds the map layer of the event page for the places it shows; the
-/// screen uses the OpenStreetMap layer, tests replace it.
+/// screen leaves it null to use the OpenStreetMap layer, tests replace it.
 typedef EventMapLayerBuilder = Widget Function(
   BuildContext context,
   List<EventMapMarkerSpec> markers,
   VoidCallback onUnavailable,
 );
-
-/// The OpenStreetMap layer with its tiles.
-Widget openStreetMapLayer(
-  BuildContext context,
-  List<EventMapMarkerSpec> markers,
-  VoidCallback onUnavailable,
-) => EventPageMapLayer(markers: markers, onUnavailable: onUnavailable);
 
 /// "Where": the map with two distinct labelled markers, the Meeting Point
 /// and the Event Location (BRQ-14 S3.1, AC7), the route button, the OSM
@@ -31,14 +24,14 @@ Widget openStreetMapLayer(
 class EventPageWhere extends StatefulWidget {
   const EventPageWhere({
     required this.event,
-    this.mapLayerBuilder = openStreetMapLayer,
+    this.mapLayerBuilder,
     this.onRoute,
     this.onAttributionTap,
     super.key,
   });
 
   final EventPageDetail event;
-  final EventMapLayerBuilder mapLayerBuilder;
+  final EventMapLayerBuilder? mapLayerBuilder;
 
   /// Opens the device's map app with the given destination.
   final ValueChanged<EventMapPoint>? onRoute;
@@ -105,7 +98,15 @@ class _EventPageWhereState extends State<EventPageWhere> {
             },
             map: _mapUnavailable
                 ? null
-                : widget.mapLayerBuilder(context, markers, _onMapUnavailable),
+                : widget.mapLayerBuilder?.call(
+                        context,
+                        markers,
+                        _onMapUnavailable,
+                      ) ??
+                      EventPageMapLayer(
+                        markers: markers,
+                        onUnavailable: _onMapUnavailable,
+                      ),
             meetLabel: meeting == null
                 ? null
                 : note == null || note.isEmpty

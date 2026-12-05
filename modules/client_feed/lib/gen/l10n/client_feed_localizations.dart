@@ -434,12 +434,6 @@ abstract class ClientFeedLocalizations {
   /// **'Commercial'**
   String get feedCardCommercial;
 
-  /// Screen reader hint of the organizer on a card.
-  ///
-  /// In en, this message translates to:
-  /// **'Organizer: {name}'**
-  String feedCardOrganizerHint(String name);
-
   /// Title of the feed switch that orders events by start time only (BRQ-03 S2).
   ///
   /// In en, this message translates to:

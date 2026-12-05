@@ -21,7 +21,6 @@
       }
     }
   },
-  "chatRestricted": "You can't write in chats right now",
   "chatLinkWarning": "Check links before opening",
   "chatRetry": "Not sent — retry",
   "chatRemovedMessage": "Message removed by moderator",

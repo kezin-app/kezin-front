@@ -36,6 +36,8 @@ import 'package:client_preferences/src/features/user_preferences/domain/usecases
     as _i434;
 import 'package:client_preferences/src/features/user_preferences/domain/usecases/load_settings_use_case.dart'
     as _i948;
+import 'package:client_preferences/src/features/user_preferences/domain/usecases/load_user_theme_use_case.dart'
+    as _i180;
 import 'package:client_preferences/src/features/user_preferences/domain/usecases/set_consent_use_case.dart'
     as _i225;
 import 'package:client_preferences/src/features/user_preferences/domain/usecases/set_feed_personalized_use_case.dart'
@@ -125,9 +127,15 @@ class ClientPreferencesPackageModule extends _i526.MicroPackageModule {
         gh<_i73.SetUserLanguageUseCase>(),
       ),
     );
+    gh.lazySingleton<_i180.LoadUserThemeUseCase>(
+      () => _i180.LoadUserThemeUseCase(
+        gh<_i434.GetUserThemeUseCase>(),
+        gh<_i212.SetUserThemeUseCase>(),
+      ),
+    );
     gh.factory<_i86.ThemeBloc>(
       () => _i86.ThemeBloc(
-        gh<_i434.GetUserThemeUseCase>(),
+        gh<_i180.LoadUserThemeUseCase>(),
         gh<_i212.SetUserThemeUseCase>(),
       ),
     );

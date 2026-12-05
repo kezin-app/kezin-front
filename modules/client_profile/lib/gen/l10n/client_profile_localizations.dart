@@ -116,30 +116,6 @@ abstract class ClientProfileLocalizations {
   /// **'Dismiss'**
   String get dismiss;
 
-  /// No description provided for @profileAvatarActionChange.
-  ///
-  /// In en, this message translates to:
-  /// **'Change avatar'**
-  String get profileAvatarActionChange;
-
-  /// No description provided for @profileAvatarActionRemove.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove avatar'**
-  String get profileAvatarActionRemove;
-
-  /// No description provided for @profileAvatarActionView.
-  ///
-  /// In en, this message translates to:
-  /// **'View avatar'**
-  String get profileAvatarActionView;
-
-  /// No description provided for @profileAvatarActions.
-  ///
-  /// In en, this message translates to:
-  /// **'Avatar actions'**
-  String get profileAvatarActions;
-
   /// No description provided for @profileEditFullNameLabel.
   ///
   /// In en, this message translates to:
@@ -284,24 +260,6 @@ abstract class ClientProfileLocalizations {
   /// **'Profile saved successfully'**
   String get profileSavedSuccessMessage;
 
-  /// No description provided for @revokeAllSessions.
-  ///
-  /// In en, this message translates to:
-  /// **'Revoke all'**
-  String get revokeAllSessions;
-
-  /// No description provided for @revokeAllSessionsDialogMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'You will need to sign in again on every device.'**
-  String get revokeAllSessionsDialogMessage;
-
-  /// No description provided for @revokeAllSessionsDialogTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Revoke all sessions?'**
-  String get revokeAllSessionsDialogTitle;
-
   /// No description provided for @revokeSession.
   ///
   /// In en, this message translates to:
@@ -319,12 +277,6 @@ abstract class ClientProfileLocalizations {
   /// In en, this message translates to:
   /// **'Revoke this session?'**
   String get revokeSessionDialogTitle;
-
-  /// No description provided for @sessionsListEmptyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No sessions yet'**
-  String get sessionsListEmptyTitle;
 
   /// No description provided for @sessionsRetry.
   ///
@@ -829,12 +781,6 @@ abstract class ClientProfileLocalizations {
   /// In en, this message translates to:
   /// **'Undo'**
   String get photoUndo;
-
-  /// Title of the description sheet.
-  ///
-  /// In en, this message translates to:
-  /// **'Description'**
-  String get photoDescriptionTitle;
 
   /// Label of the description field.
   ///

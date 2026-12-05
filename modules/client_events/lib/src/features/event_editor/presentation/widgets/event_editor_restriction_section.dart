@@ -63,7 +63,7 @@ class _EventEditorRestrictionSectionState
     final issues = widget.issues;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 16,
+      spacing: KezinSpacing.spacing16,
       children: [
         KezinCheckbox(
           selection: restriction == null

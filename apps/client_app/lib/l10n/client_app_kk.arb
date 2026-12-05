@@ -5,10 +5,6 @@
   "mainNavigationCreate": "Құру",
   "mainNavigationNotifications": "Хабарландырулар",
   "mainNavigationProfile": "Профиль",
-  "myEventsPlaceholderTitle": "Мұнда сіздің кездесулеріңіз болады",
-  "myEventsPlaceholderDescription": "Сіз жазылған және өзіңіз өткізетін кездесулер осында пайда болады.",
-  "notificationsPlaceholderTitle": "Әзірге хабарландыру жоқ",
-  "notificationsPlaceholderDescription": "Мұнда кездесулеріңіздегі өзгерістер мен өтінімдерге жауаптар келеді.",
   "registrationWallRegister": "Тіркелу",
   "registrationWallSignIn": "Аккаунтыңыз бар ма? Кіру",
   "myEventsWallTitle": "Мұнда сіздің кездесулеріңіз болады",
@@ -67,14 +63,7 @@
       }
     }
   },
-  "profileAvatarRemoveDialogTitle": "Аватарды жою керек пе?",
-  "profileAvatarRemoveDialogMessage": "Қазіргі аватар профиліңізден жойылады.",
-  "profileAvatarActionRemove": "Аватарды жою",
-  "profileAvatarRemovedSuccessMessage": "Аватар сәтті жойылды",
-  "profileAvatarUpdatedSuccessMessage": "Аватар сәтті жаңартылды",
-  "dismiss": "Жабу",
   "sessionLoadFailureTitle": "Сессияны жүктеу мүмкін болмады",
-  "sessionLoadFailureMessage": "Қосылымды тексеріп, әрекетті қайталаңыз.",
   "retry": "Қайталау",
   "sessionExpiredTitle": "Сессия мерзімі аяқталды",
   "sessionExpiredDescription": "Тоқтаған жерден жалғастыру үшін қайта кіріңіз.",
@@ -107,7 +96,6 @@
   "maintenanceBannerTitleMultiDay": "Жоспарлы жұмыстар {start} – {end}",
   "maintenanceBlockingTitle": "Kezin {end} дейін техникалық қызмет көрсетуде",
   "maintenanceBlockingDescription": "Сақталмаған өзгерістер жоғалмайды. Сәлден кейін қайталап көріңіз.",
-  "appealComingSoon": "Шағымдану жақын арада қолжетімді болады",
   "pendingActionTitle": "Жалғастыру: {action}?",
   "@pendingActionTitle": {
     "description": "Title of the prompt that offers the action a guest started before signing in; the action is a bare noun phrase from the action handler.",

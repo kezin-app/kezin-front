@@ -64,7 +64,7 @@ class WaitlistSection extends StatelessWidget {
         final bloc = context.read<WaitlistBloc>();
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 8,
+          spacing: KezinSpacing.spacing8,
           children: [
             Text(
               l10n.eventWaitlistTitle,

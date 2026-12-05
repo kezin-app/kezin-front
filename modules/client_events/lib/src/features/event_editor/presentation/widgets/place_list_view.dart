@@ -31,7 +31,7 @@ class PlaceListView extends StatelessWidget {
         final nature = state.places.where((place) => place.isNature).toList();
         final venues = state.places.where((place) => !place.isNature).toList();
         return ListView(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(KezinSpacing.spacing16),
           children: [
             KezinTextField(
               label: l10n.eventPlaceSearchLabel,
@@ -42,7 +42,7 @@ class PlaceListView extends StatelessWidget {
             ),
             if (canFilterByCategory)
               Padding(
-                padding: const EdgeInsets.only(top: 12),
+                padding: const EdgeInsets.only(top: KezinSpacing.spacing12),
                 child: Align(
                   alignment: Alignment.centerLeft,
                   child: KezinFilterChip(
@@ -53,7 +53,7 @@ class PlaceListView extends StatelessWidget {
                   ),
                 ),
               ),
-            const SizedBox(height: 16),
+            const SizedBox(height: KezinSpacing.spacing16),
             switch (state.status) {
               ErrorStateStatus() => KezinAnswerPage(
                 status: KezinAnswerPageStatus.error,
@@ -104,7 +104,7 @@ class PlaceGroups extends StatelessWidget {
     final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 12,
+      spacing: KezinSpacing.spacing12,
       children: [
         if (nature.isNotEmpty)
           Text(

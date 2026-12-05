@@ -27,20 +27,6 @@ class ClientAppLocalizationsKk extends ClientAppLocalizations {
   String get mainNavigationProfile => 'Профиль';
 
   @override
-  String get myEventsPlaceholderTitle => 'Мұнда сіздің кездесулеріңіз болады';
-
-  @override
-  String get myEventsPlaceholderDescription =>
-      'Сіз жазылған және өзіңіз өткізетін кездесулер осында пайда болады.';
-
-  @override
-  String get notificationsPlaceholderTitle => 'Әзірге хабарландыру жоқ';
-
-  @override
-  String get notificationsPlaceholderDescription =>
-      'Мұнда кездесулеріңіздегі өзгерістер мен өтінімдерге жауаптар келеді.';
-
-  @override
   String get registrationWallRegister => 'Тіркелу';
 
   @override
@@ -140,30 +126,7 @@ class ClientAppLocalizationsKk extends ClientAppLocalizations {
   }
 
   @override
-  String get profileAvatarRemoveDialogTitle => 'Аватарды жою керек пе?';
-
-  @override
-  String get profileAvatarRemoveDialogMessage =>
-      'Қазіргі аватар профиліңізден жойылады.';
-
-  @override
-  String get profileAvatarActionRemove => 'Аватарды жою';
-
-  @override
-  String get profileAvatarRemovedSuccessMessage => 'Аватар сәтті жойылды';
-
-  @override
-  String get profileAvatarUpdatedSuccessMessage => 'Аватар сәтті жаңартылды';
-
-  @override
-  String get dismiss => 'Жабу';
-
-  @override
   String get sessionLoadFailureTitle => 'Сессияны жүктеу мүмкін болмады';
-
-  @override
-  String get sessionLoadFailureMessage =>
-      'Қосылымды тексеріп, әрекетті қайталаңыз.';
 
   @override
   String get retry => 'Қайталау';
@@ -225,9 +188,6 @@ class ClientAppLocalizationsKk extends ClientAppLocalizations {
   @override
   String get maintenanceBlockingDescription =>
       'Сақталмаған өзгерістер жоғалмайды. Сәлден кейін қайталап көріңіз.';
-
-  @override
-  String get appealComingSoon => 'Шағымдану жақын арада қолжетімді болады';
 
   @override
   String pendingActionTitle(String action) {
