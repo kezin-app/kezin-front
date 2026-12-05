@@ -815,13 +815,25 @@
   "@eventEditorPhotoCover": {
     "description": "Label of the first photo."
   },
-  "eventEditorPhotoMoveUp": "Move up",
-  "@eventEditorPhotoMoveUp": {
-    "description": "Moves a photo up; the first photo is the cover."
+  "eventEditorPhotoMoveLeft": "Move left",
+  "@eventEditorPhotoMoveLeft": {
+    "description": "Moves the selected photo one place earlier in the row; the first photo is the cover."
   },
-  "eventEditorPhotoMoveDown": "Move down",
-  "@eventEditorPhotoMoveDown": {
-    "description": "Moves a photo down."
+  "eventEditorPhotoMoveRight": "Move right",
+  "@eventEditorPhotoMoveRight": {
+    "description": "Moves the selected photo one place later in the row."
+  },
+  "eventEditorPhotoPosition": "Photo {index} of {total}",
+  "@eventEditorPhotoPosition": {
+    "description": "Screen-reader name of a photo thumbnail that has no description yet.",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   },
   "eventEditorPhotoRemove": "Remove photo",
   "@eventEditorPhotoRemove": {

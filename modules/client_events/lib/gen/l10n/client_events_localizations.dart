@@ -1112,17 +1112,23 @@ abstract class ClientEventsLocalizations {
   /// **'Cover'**
   String get eventEditorPhotoCover;
 
-  /// Moves a photo up; the first photo is the cover.
+  /// Moves the selected photo one place earlier in the row; the first photo is the cover.
   ///
   /// In en, this message translates to:
-  /// **'Move up'**
-  String get eventEditorPhotoMoveUp;
+  /// **'Move left'**
+  String get eventEditorPhotoMoveLeft;
 
-  /// Moves a photo down.
+  /// Moves the selected photo one place later in the row.
   ///
   /// In en, this message translates to:
-  /// **'Move down'**
-  String get eventEditorPhotoMoveDown;
+  /// **'Move right'**
+  String get eventEditorPhotoMoveRight;
+
+  /// Screen-reader name of a photo thumbnail that has no description yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {index} of {total}'**
+  String eventEditorPhotoPosition(int index, int total);
 
   /// Removes a photo from the event.
   ///
