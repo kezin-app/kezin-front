@@ -108,7 +108,7 @@ class ClientAppLocalizationsRu extends ClientAppLocalizations {
   String get profilePreferencesDevices => 'Устройства';
 
   @override
-  String get profileSupportFaq => 'FAQ';
+  String get profileSupportFaq => 'Частые вопросы';
 
   @override
   String get profileSupportSupport => 'Поддержка';
