@@ -107,6 +107,7 @@ class _KezinTextAreaState extends State<KezinTextArea>
           availability: availability,
           error: error != null,
           focusNode: focusNode,
+          multiline: true,
           minHeight: KezinSize.textAreaMin,
           padding: const EdgeInsets.all(KezinSpacing.spacing16),
           child: Align(

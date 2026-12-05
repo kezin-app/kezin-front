@@ -211,6 +211,30 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('keeps Corner/Large, not Corner/Full, also while focused', (
+      tester,
+    ) async {
+      await pumpField(tester, const KezinTextArea(label: 'Description'));
+      RoundedRectangleBorder shape() =>
+          controlDecoration(tester).shape as RoundedRectangleBorder;
+      expect(shape().borderRadius, KezinShape.radiusLarge);
+
+      await tester.tap(find.byType(EditableText));
+      await tester.pump();
+      expect(shape().borderRadius, KezinShape.radiusLarge);
+      final ring = tester
+          .widgetList<DecoratedBox>(
+            find.descendant(of: control, matching: find.byType(DecoratedBox)),
+          )
+          .map((box) => box.decoration)
+          .whereType<ShapeDecoration>()
+          .map((decoration) => decoration.shape as RoundedRectangleBorder);
+      expect(
+        ring.every((border) => border.borderRadius == KezinShape.radiusLarge),
+        isTrue,
+      );
+    });
+
     testWidgets('error replaces the helper', (tester) async {
       await pumpField(
         tester,

@@ -24,6 +24,7 @@ class KezinFieldControl extends StatefulWidget {
     required this.padding,
     required this.child,
     this.disabledOutline = true,
+    this.multiline = false,
     super.key,
   });
 
@@ -37,6 +38,10 @@ class KezinFieldControl extends StatefulWidget {
   /// Whether the disabled variant draws the 12 % outline (absent from
   /// `Shared/TextField/Filled/Compact`).
   final bool disabledOutline;
+
+  /// Whether the control holds several lines (`TextArea`): its corners use
+  /// the text-area radius instead of Corner/Full.
+  final bool multiline;
 
   final Widget child;
 
@@ -84,6 +89,7 @@ class _KezinFieldControlState extends State<KezinFieldControl> {
       error: widget.error,
       focused: widget.focusNode.hasFocus,
       disabledOutline: widget.disabledOutline,
+      multiline: widget.multiline,
     );
     final hover = _hovered ? style.hover : null;
     final focusRing = style.focusRing;

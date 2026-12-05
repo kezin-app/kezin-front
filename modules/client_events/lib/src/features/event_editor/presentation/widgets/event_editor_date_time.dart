@@ -35,50 +35,47 @@ class EventEditorDateTime extends StatelessWidget {
     final wall = value == null ? null : toAlmatyWallTime(value);
     final today = toAlmatyWallTime(DateTime.now());
     final first = DateTime(today.year, today.month, today.day);
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    // Two full-width picker rows, label at the start and pill at the end,
+    // like the other pickers of the form (Figma `BRQ-04`, 01).
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: KezinSpacing.spacing16,
       children: [
-        Expanded(
-          flex: 3,
-          child: KezinDateField(
-            label: dateLabel,
-            value: wall,
-            firstDate: first,
-            lastDate: DateTime(first.year + 2, first.month, first.day),
-            confirmLabel: l10n.eventEditorPickerConfirm,
-            errorText: errorText,
-            required: true,
-            useRootNavigator: true,
-            onChanged: (date) {
-              if (date == null) return;
-              final time = wall == null
-                  ? _defaultTime
-                  : TimeOfDay(hour: wall.hour, minute: wall.minute);
-              onChanged(_combine(date, time));
-            },
-          ),
+        KezinDateField(
+          label: dateLabel,
+          value: wall,
+          firstDate: first,
+          lastDate: DateTime(first.year + 2, first.month, first.day),
+          confirmLabel: l10n.eventEditorPickerConfirm,
+          errorText: errorText,
+          required: true,
+          useRootNavigator: true,
+          onChanged: (date) {
+            if (date == null) return;
+            final time = wall == null
+                ? _defaultTime
+                : TimeOfDay(hour: wall.hour, minute: wall.minute);
+            onChanged(_combine(date, time));
+          },
         ),
-        const SizedBox(width: 12),
-        Expanded(
-          flex: 2,
-          child: KezinTimeField(
-            label: timeLabel,
-            value: wall == null
-                ? null
-                : TimeOfDay(hour: wall.hour, minute: wall.minute),
-            confirmLabel: l10n.eventEditorPickerDone,
-            timezoneLabel: l10n.eventEditorTimezone,
-            minuteStep: 5,
-            required: true,
-            useRootNavigator: true,
-            availability: wall == null
-                ? KezinFieldAvailability.disabled
-                : KezinFieldAvailability.enabled,
-            onChanged: (time) {
-              if (time == null || wall == null) return;
-              onChanged(_combine(wall, time));
-            },
-          ),
+        KezinTimeField(
+          label: timeLabel,
+          value: wall == null
+              ? null
+              : TimeOfDay(hour: wall.hour, minute: wall.minute),
+          confirmLabel: l10n.eventEditorPickerDone,
+          timezoneLabel: l10n.eventEditorTimezone,
+          minuteStep: 5,
+          required: true,
+          useRootNavigator: true,
+          availability: wall == null
+              ? KezinFieldAvailability.disabled
+              : KezinFieldAvailability.enabled,
+          onChanged: (time) {
+            if (time == null || wall == null) return;
+            onChanged(_combine(wall, time));
+          },
         ),
       ],
     );
