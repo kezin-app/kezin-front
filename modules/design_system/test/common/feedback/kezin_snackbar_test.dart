@@ -257,7 +257,9 @@ void main() {
     expect(find.byType(KezinSnackbarView), findsNothing);
   });
 
-  testWidgets('dismisses itself after 4 s, 6 s with an action', (tester) async {
+  testWidgets('dismisses itself after 4 s, 6 s with an action', (
+    tester,
+  ) async {
     await _pumpHost(
       tester,
       (context) => KezinSnackbar.show(context, message: _message),
@@ -352,7 +354,9 @@ void main() {
     expect(find.byType(KezinSnackbarView), findsNothing);
   });
 
-  testWidgets('the timer pauses while the snackbar is pressed', (tester) async {
+  testWidgets('the timer pauses while the snackbar is pressed', (
+    tester,
+  ) async {
     await _pumpHost(
       tester,
       (context) => KezinSnackbar.show(context, message: _message),
@@ -409,7 +413,9 @@ void main() {
     expect(hits(Offset(1000, surface.center.dy)), isFalse);
   });
 
-  testWidgets('no ScaffoldMessenger: show and hide do nothing', (tester) async {
+  testWidgets('no ScaffoldMessenger: show and hide do nothing', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       Directionality(
         textDirection: TextDirection.ltr,
@@ -514,7 +520,9 @@ void main() {
     expect(half, closeTo(0.5, 0.1));
     expect(
       tester
-          .getSize(find.descendant(of: bar, matching: find.byType(ColoredBox)))
+          .getSize(
+            find.descendant(of: bar, matching: find.byType(ColoredBox)),
+          )
           .height,
       KezinSize.snackbarTimer,
     );
@@ -591,7 +599,9 @@ void main() {
   });
 
   for (final width in [320.0, 1440.0]) {
-    testWidgets('no overflow at $width wide with text scale 2', (tester) async {
+    testWidgets('no overflow at $width wide with text scale 2', (
+      tester,
+    ) async {
       await _pumpHost(
         tester,
         (context) => KezinSnackbar.show(

@@ -24,7 +24,9 @@ void main() {
       ),
     );
 
-    testWidgets('hover shows it after the wait; exit hides it', (tester) async {
+    testWidgets('hover shows it after the wait; exit hides it', (
+      tester,
+    ) async {
       await pump(tester, 'Настройки профиля');
       final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
       addTearDown(mouse.removePointer);

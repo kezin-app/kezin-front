@@ -40,7 +40,10 @@ void main() {
     tester,
   ) async {
     var taps = 0;
-    await pumpAction(tester, KezinLink(label: 'Ок', onPressed: () => taps++));
+    await pumpAction(
+      tester,
+      KezinLink(label: 'Ок', onPressed: () => taps++),
+    );
     final box = tester.getRect(actionFrame);
     expect(box.height, 24);
     expect(box.width, lessThan(48));
@@ -52,11 +55,17 @@ void main() {
     expect(taps, 2);
   });
 
-  testWidgets('underlined while hovered, a link in semantics', (tester) async {
+  testWidgets('underlined while hovered, a link in semantics', (
+    tester,
+  ) async {
     final semantics = tester.ensureSemantics();
     await pumpAction(
       tester,
-      KezinLink(label: 'Поддержка', onPressed: noop, showExternalIcon: true),
+      KezinLink(
+        label: 'Поддержка',
+        onPressed: noop,
+        showExternalIcon: true,
+      ),
     );
     expect(decorationOf(tester, 'Поддержка'), TextDecoration.none);
     expect(tester.getSize(find.byType(KezinIcon)), const Size.square(16));

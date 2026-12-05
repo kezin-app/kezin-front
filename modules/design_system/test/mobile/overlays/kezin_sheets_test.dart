@@ -88,8 +88,10 @@ void main() {
         (context) => KezinBottomSheet.show<bool>(
           context,
           dismissible: false,
-          builder: (_) =>
-              KezinBottomSheet<bool>(title: _title, primaryAction: _confirm()),
+          builder: (_) => KezinBottomSheet<bool>(
+            title: _title,
+            primaryAction: _confirm(),
+          ),
         ),
       );
       await openOverlay(tester);
@@ -219,8 +221,10 @@ void main() {
         tester,
         (context) => KezinBottomSheet.show<void>(
           context,
-          builder: (_) =>
-              const KezinBottomSheet<void>(title: _title, child: TextField()),
+          builder: (_) => const KezinBottomSheet<void>(
+            title: _title,
+            child: TextField(),
+          ),
         ),
       );
       await openOverlay(tester);

@@ -81,7 +81,10 @@ void main() {
       await tester.tap(find.text('open'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
-      await tester.tap(find.byType(KezinButton), warnIfMissed: false);
+      await tester.tap(
+        find.byType(KezinButton),
+        warnIfMissed: false,
+      );
       await tester.pump(const Duration(milliseconds: 400));
       expect(pressed, 0);
       expect(find.byType(KezinBottomSheet<void>), findsOneWidget);
@@ -204,7 +207,10 @@ void main() {
     }
 
     bool onRoot(WidgetTester tester, Finder panel) => find
-        .descendant(of: find.byKey(const Key('nested')), matching: panel)
+        .descendant(
+          of: find.byKey(const Key('nested')),
+          matching: panel,
+        )
         .evaluate()
         .isEmpty;
 
@@ -225,7 +231,9 @@ void main() {
       });
     }
 
-    testWidgets('menu with useRootNavigator opens on the root', (tester) async {
+    testWidgets('menu with useRootNavigator opens on the root', (
+      tester,
+    ) async {
       await pumpNested(
         tester,
         (context) => KezinMenu.show(
@@ -300,7 +308,10 @@ void main() {
           )
           .where((paint) => paint.painter != null);
       for (final arrow in arrows) {
-        expect(tester.getSize(find.byWidget(arrow)), Size.zero);
+        expect(
+          tester.getSize(find.byWidget(arrow)),
+          Size.zero,
+        );
       }
     });
 

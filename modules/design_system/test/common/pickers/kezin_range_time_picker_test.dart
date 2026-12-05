@@ -249,8 +249,10 @@ void main() {
       );
       await tester.pump();
       expect(_wheelValue(tester, 'Hours'), '00');
-      Finder hoursText(String value) =>
-          find.descendant(of: _wheel('Hours'), matching: find.text(value));
+      Finder hoursText(String value) => find.descendant(
+        of: _wheel('Hours'),
+        matching: find.text(value),
+      );
       // Arrow keys on the focused wheel.
       await tester.tap(hoursText('00'));
       await tester.pump();

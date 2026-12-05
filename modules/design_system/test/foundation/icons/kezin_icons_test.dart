@@ -57,9 +57,10 @@ const _catalog = <String, String>{
 void main() {
   test('each of the 46 catalog icons is exactly one value, none extra', () {
     expect(_catalog, hasLength(46));
-    expect({
-      for (final icon in KezinIcons.values) icon.figmaName: icon.name,
-    }, _catalog);
+    expect(
+      {for (final icon in KezinIcons.values) icon.figmaName: icon.name},
+      _catalog,
+    );
     expect(KezinIcons.values, hasLength(46));
   });
 
@@ -82,8 +83,9 @@ void main() {
 
     expect(
       files,
-      [for (final icon in KezinIcons.values) icon.assetPath.split('/').last]
-        ..sort(),
+      [
+        for (final icon in KezinIcons.values) icon.assetPath.split('/').last,
+      ]..sort(),
     );
   });
 

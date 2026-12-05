@@ -40,7 +40,10 @@ Future<void> _pump(
       builder: (context, app) => MediaQuery(
         data: MediaQuery.of(context).copyWith(
           textScaler: TextScaler.linear(textScale),
-          padding: EdgeInsets.only(top: top, bottom: keyboard > 0 ? 0 : bottom),
+          padding: EdgeInsets.only(
+            top: top,
+            bottom: keyboard > 0 ? 0 : bottom,
+          ),
           viewPadding: EdgeInsets.only(top: top, bottom: bottom),
           viewInsets: EdgeInsets.only(bottom: keyboard),
           disableAnimations: reduceMotion,
@@ -209,7 +212,9 @@ void main() {
       expect(find.byType(KezinAppBarBackButton), findsNothing);
     });
 
-    testWidgets('RTL mirrors the arrow and moves actions left', (tester) async {
+    testWidgets('RTL mirrors the arrow and moves actions left', (
+      tester,
+    ) async {
       await _pump(
         tester,
         Scaffold(
@@ -366,7 +371,10 @@ void main() {
       expect(_excluded(tester, titles.last), isFalse);
       expect(tester.getCenter(titles.last).dx, closeTo(220, 0.5));
       expect(tester.getTopRight(find.bySemanticsLabel('Ещё')).dx, 436);
-      expect(_barColor(tester, header), _colors(tester).surfaceContainer);
+      expect(
+        _barColor(tester, header),
+        _colors(tester).surfaceContainer,
+      );
     });
 
     testWidgets('sliver with reduced motion switches without a fade', (
@@ -542,7 +550,9 @@ void main() {
         tester,
         const Scaffold(
           body: Column(
-            children: [KezinPageHeader(appBar: KezinAppBar(title: _title))],
+            children: [
+              KezinPageHeader(appBar: KezinAppBar(title: _title)),
+            ],
           ),
         ),
       );
@@ -946,9 +956,9 @@ void main() {
             const PageTransitionsTheme().builders[platform] ??
             const ZoomPageTransitionsBuilder();
         expect(
-          KezinPageTransitionsBuilder(platform: platform)
-              .platformBuilder
-              .runtimeType,
+          KezinPageTransitionsBuilder(
+            platform: platform,
+          ).platformBuilder.runtimeType,
           expected.runtimeType,
           reason: '$platform',
         );

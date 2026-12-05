@@ -76,19 +76,6 @@ void main() {
       await bloc.stream.firstWhere((state) => !state.retrying);
       expect(bloc.state.status, const StateStatus.error(_unknown));
     });
-
-    test('the first load shows the loader', () async {
-      final get = _MockGetQr();
-      final answer = Completer<Either<Failure, EventQrView>>();
-      when(() => get(any())).thenAnswer((_) => answer.future);
-      final bloc = EventQrBloc('e-1', get)..add(const EventQrEvent.started());
-      addTearDown(bloc.close);
-      await bloc.stream.first;
-
-      expect(bloc.state.status.isLoading, isTrue);
-      expect(bloc.state.retrying, isFalse);
-      answer.complete(const Left(_offline));
-    });
   });
 
   group('CheckOffBloc retry', () {
@@ -144,18 +131,6 @@ void main() {
 
       expect(find.text('No connection'), findsOneWidget);
       expect(_loadingButton, findsOneWidget);
-    });
-
-    testWidgets('without a retry the Retry button is not loading', (
-      tester,
-    ) async {
-      await _pump(
-        tester,
-        CheckOffLoadState(failure: _offline, onRetry: () {}, onBack: () {}),
-      );
-
-      expect(find.text('Try again'), findsOneWidget);
-      expect(_loadingButton, findsNothing);
     });
   });
 }

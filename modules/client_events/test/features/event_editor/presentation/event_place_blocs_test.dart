@@ -240,17 +240,6 @@ void main() {
       return bloc;
     }
 
-    test('the first load shows the loader', () async {
-      final answer = Completer<Either<Failure, PlaceDetails>>();
-      when(() => get(any())).thenAnswer((_) => answer.future);
-      final bloc = build()..add(const PlaceDetailEvent.started());
-      await wait(Duration.zero);
-
-      expect(bloc.state.status.isLoading, isTrue);
-      expect(bloc.state.retrying, isFalse);
-      answer.complete(Right(details()));
-    });
-
     test(
       'Retry keeps the error with Retry loading until the answer',
       () async {

@@ -328,7 +328,10 @@ void main() {
       ));
       expect(
         await paint(const KezinBadge.count(2, tone: KezinBadgeTone.brand)),
-        (scheme.primaryContainer, scheme.onPrimaryContainer),
+        (
+          scheme.primaryContainer,
+          scheme.onPrimaryContainer,
+        ),
       );
       expect(
         await paint(const KezinBadge.count(2, tone: KezinBadgeTone.neutral)),
@@ -367,7 +370,10 @@ void main() {
       await pumpAction(tester, const KezinBadge.count(5));
       expect(find.bySemanticsLabel('5'), findsOneWidget);
       await pumpAction(tester, const KezinBadge.dot());
-      expect(tester.getSemantics(find.byType(KezinBadge)).label, isEmpty);
+      expect(
+        tester.getSemantics(find.byType(KezinBadge)).label,
+        isEmpty,
+      );
       handle.dispose();
     });
   });

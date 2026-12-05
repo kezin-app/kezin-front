@@ -528,7 +528,9 @@ void main() {
       });
     });
 
-    testWidgets('row states: hover, press, selected, disabled', (tester) async {
+    testWidgets('row states: hover, press, selected, disabled', (
+      tester,
+    ) async {
       final taps = <int>[];
       await _pump(
         tester,
@@ -566,7 +568,10 @@ void main() {
         tester
             .widget<Opacity>(
               find
-                  .descendant(of: _rows().at(2), matching: find.byType(Opacity))
+                  .descendant(
+                    of: _rows().at(2),
+                    matching: find.byType(Opacity),
+                  )
                   .first,
             )
             .opacity,
@@ -994,7 +999,11 @@ void main() {
     );
 
     testWidgets('regular: one filters row', (tester) async {
-      await _pump(tester, SizedBox(width: 1120, child: header()), width: 1200);
+      await _pump(
+        tester,
+        SizedBox(width: 1120, child: header()),
+        width: 1200,
+      );
       expect(tester.takeException(), isNull);
       final searchY = tester.getBottomLeft(find.byType(KezinTextField)).dy;
       expect(tester.getBottomLeft(find.text('To')).dy, closeTo(searchY, 1));
@@ -1086,7 +1095,11 @@ void main() {
     });
 
     testWidgets('actions hug their labels on a wide header', (tester) async {
-      await _pump(tester, SizedBox(width: 1120, child: header()), width: 1200);
+      await _pump(
+        tester,
+        SizedBox(width: 1120, child: header()),
+        width: 1200,
+      );
       final button = tester.getSize(find.widgetWithText(KezinButton, 'Add'));
       expect(button.width, lessThan(1120 / 4));
     });

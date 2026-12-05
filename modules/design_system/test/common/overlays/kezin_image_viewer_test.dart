@@ -309,7 +309,9 @@ void main() {
           ],
           supportedLocales: DesignSystemLocalizations.supportedLocales,
           home: KezinImageViewer(
-            images: [KezinGalleryImage(image: _brokenImage())],
+            images: [
+              KezinGalleryImage(image: _brokenImage()),
+            ],
           ),
         ),
       );
@@ -390,7 +392,9 @@ void main() {
       expect(find.byType(KezinImageViewer), findsNothing);
     });
 
-    testWidgets('1280: panel at most 1040 wide; keys reach it', (tester) async {
+    testWidgets('1280: panel at most 1040 wide; keys reach it', (
+      tester,
+    ) async {
       await pumpOverlayHost(
         tester,
         (context) => KezinImageViewer.show(context, images: _photos(2)),

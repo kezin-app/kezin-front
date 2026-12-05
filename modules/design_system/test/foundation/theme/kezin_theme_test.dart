@@ -99,7 +99,10 @@ void main() {
 
       test('uses Material 3 and the surface as scaffold background', () {
         expect(theme.useMaterial3, isTrue);
-        expect(theme.scaffoldBackgroundColor, Color(colors['surface'] ?? 0));
+        expect(
+          theme.scaffoldBackgroundColor,
+          Color(colors['surface'] ?? 0),
+        );
       });
     });
   }
@@ -329,7 +332,10 @@ void main() {
         theme.checkboxTheme.shape,
         RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
       );
-      expect(theme.radioTheme.fillColor?.resolve({}), const Color(0xFF4A4A4A));
+      expect(
+        theme.radioTheme.fillColor?.resolve({}),
+        const Color(0xFF4A4A4A),
+      );
       expect(
         theme.radioTheme.fillColor?.resolve(selected),
         const Color(0xFF181818),
@@ -347,7 +353,10 @@ void main() {
         const Color(0xFFFFFFFF),
       );
       expect(theme.switchTheme.trackOutlineWidth?.resolve({}), 2);
-      expect(theme.chipTheme.color?.resolve(selected), const Color(0xFF1D1D1D));
+      expect(
+        theme.chipTheme.color?.resolve(selected),
+        const Color(0xFF1D1D1D),
+      );
       expect(theme.chipTheme.shape, const StadiumBorder());
     });
 
@@ -475,7 +484,10 @@ void main() {
         isNull,
       );
       expect(rowColor?.resolve({}), const Color(0xFFFAFAFA));
-      expect(rowColor?.resolve({WidgetState.hovered}), const Color(0xFFECECEC));
+      expect(
+        rowColor?.resolve({WidgetState.hovered}),
+        const Color(0xFFECECEC),
+      );
     });
 
     test('icon button, menus, navigation and tooltip take Figma values', () {
@@ -506,7 +518,10 @@ void main() {
       expect(popup.menuPadding, const EdgeInsets.all(8));
       expect(popup.textStyle?.fontSize, 14);
       expect(popup.textStyle?.color, const Color(0xFF4A4A4A));
-      expect(popup.labelTextStyle?.resolve({})?.color, const Color(0xFF4A4A4A));
+      expect(
+        popup.labelTextStyle?.resolve({})?.color,
+        const Color(0xFF4A4A4A),
+      );
       expect(
         popup.labelTextStyle?.resolve({WidgetState.disabled})?.color,
         const Color(0xFF1D1D1D).withValues(alpha: 0.38),
@@ -521,7 +536,10 @@ void main() {
       expect(bar.iconTheme?.resolve({})?.color, const Color(0xFF4A4A4A));
       expect(bar.iconTheme?.resolve(selected)?.color, const Color(0xFF232323));
       expect(bar.labelTextStyle?.resolve({})?.fontSize, 12);
-      expect(bar.labelTextStyle?.resolve({})?.color, const Color(0xFF4A4A4A));
+      expect(
+        bar.labelTextStyle?.resolve({})?.color,
+        const Color(0xFF4A4A4A),
+      );
       expect(
         bar.labelTextStyle?.resolve(selected)?.color,
         const Color(0xFF1D1D1D),

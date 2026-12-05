@@ -414,7 +414,11 @@ void main() {
       expect(track.right - thumb.right, 4);
       expect(
         tester.getSemantics(selectionControl),
-        isSemantics(label: 'Notify', hasToggledState: true, isToggled: true),
+        isSemantics(
+          label: 'Notify',
+          hasToggledState: true,
+          isToggled: true,
+        ),
       );
       handle.dispose();
     });

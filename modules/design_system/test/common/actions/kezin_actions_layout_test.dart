@@ -42,7 +42,10 @@ void main() {
         onChanged: (_) {},
       ),
     ),
-    ('FAB', KezinFab(icon: KezinIcons.add, label: label, onPressed: noop)),
+    (
+      'FAB',
+      KezinFab(icon: KezinIcons.add, label: label, onPressed: noop),
+    ),
     (
       'FAB extended',
       KezinFab(
@@ -81,8 +84,10 @@ void main() {
     ('Google', KezinGoogleButton(onPressed: noop)),
   ];
 
-  Widget column(Widget child) =>
-      Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [child]);
+  Widget column(Widget child) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [child],
+  );
 
   Widget topCenter(Widget child) =>
       Align(alignment: Alignment.topCenter, child: child);

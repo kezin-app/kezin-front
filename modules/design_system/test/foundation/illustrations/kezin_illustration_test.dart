@@ -102,7 +102,9 @@ void main() {
     ]..sort();
     expect(
       files,
-      [for (final scene in KezinIllustrations.values) scene.assetPath]..sort(),
+      [
+        for (final scene in KezinIllustrations.values) scene.assetPath,
+      ]..sort(),
     );
   });
 

@@ -77,7 +77,10 @@ void main() {
       expect(clear.size, const Size.square(48));
       expect(bar.right - clear.right, 4);
       expect(bar.height, 56);
-      expect(clear.left - tester.getRect(find.byType(EditableText)).right, 12);
+      expect(
+        clear.left - tester.getRect(find.byType(EditableText)).right,
+        12,
+      );
     });
 
     testWidgets('loading: spinner replaces clear, padding 16', (tester) async {

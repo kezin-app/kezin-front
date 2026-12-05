@@ -8,8 +8,10 @@ import 'package:material_ui/material_ui.dart';
 import '../actions/support/action_harness.dart';
 
 /// A stretched column, the way a screen gives a list its width.
-Widget _stretched(Widget child) =>
-    Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [child]);
+Widget _stretched(Widget child) => Column(
+  crossAxisAlignment: CrossAxisAlignment.stretch,
+  children: [child],
+);
 
 ColorScheme _scheme(WidgetTester tester) =>
     tester.element(find.byType(Material).first).kezinColors;
@@ -212,7 +214,9 @@ void main() {
       handle.dispose();
     });
 
-    testWidgets('check rows select and announce the selection', (tester) async {
+    testWidgets('check rows select and announce the selection', (
+      tester,
+    ) async {
       final handle = tester.ensureSemantics();
       String? value = 'ru';
       await pumpAction(
@@ -472,7 +476,11 @@ void main() {
       );
       expect(
         tester.getSemantics(find.bySemanticsLabel('Выйти')),
-        matchesSemantics(label: 'Выйти', isButton: true, hasEnabledState: true),
+        matchesSemantics(
+          label: 'Выйти',
+          isButton: true,
+          hasEnabledState: true,
+        ),
       );
       handle.dispose();
     });

@@ -81,8 +81,9 @@ Future<void> pumpPanel(
       supportedLocales: DesignSystemLocalizations.supportedLocales,
       locale: const Locale('en'),
       builder: (context, app) => MediaQuery(
-        data: MediaQuery.of(context)
-            .copyWith(textScaler: TextScaler.linear(textScale)),
+        data: MediaQuery.of(
+          context,
+        ).copyWith(textScaler: TextScaler.linear(textScale)),
         child: app ?? const SizedBox.shrink(),
       ),
       home: Scaffold(body: Center(child: child)),

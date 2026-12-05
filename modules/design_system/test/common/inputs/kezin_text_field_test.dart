@@ -37,7 +37,10 @@ void main() {
 
           final decoration = controlDecoration(tester);
           final shape = decoration.shape as RoundedRectangleBorder;
-          expect(shape.borderRadius, KezinShape.radiusFull);
+          expect(
+            shape.borderRadius,
+            KezinShape.radiusFull,
+          );
           expect(
             decoration.color,
             filled ? scheme.surfaceContainerHigh : scheme.surface,
@@ -158,7 +161,10 @@ void main() {
       await tester.tap(control);
       await tester.pump();
       expect(focusIndicatorOf(tester), isNull);
-      expect(tester.widget<TextField>(find.byType(TextField)).enabled, isFalse);
+      expect(
+        tester.widget<TextField>(find.byType(TextField)).enabled,
+        isFalse,
+      );
 
       final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
       addTearDown(gesture.removePointer);

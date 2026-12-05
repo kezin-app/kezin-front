@@ -229,7 +229,11 @@ void main() {
         textScale: 2,
       );
       expect(tester.takeException(), isNull);
-      await _pump(tester, _select(changes: [], value: 'board'), width: 1440);
+      await _pump(
+        tester,
+        _select(changes: [], value: 'board'),
+        width: 1440,
+      );
       expect(tester.takeException(), isNull);
     });
   });
@@ -874,9 +878,15 @@ void main() {
       await tester.pump();
       await tester.tap(find.text('Apply'));
       await tester.pumpAndSettle();
-      expect(changes, [
-        DateTimeRange(start: DateTime(2026, 11, 2), end: DateTime(2026, 11, 5)),
-      ]);
+      expect(
+        changes,
+        [
+          DateTimeRange(
+            start: DateTime(2026, 11, 2),
+            end: DateTime(2026, 11, 5),
+          ),
+        ],
+      );
     });
 
     testWidgets('Editable: typed period, start without year, wrong order', (

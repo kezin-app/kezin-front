@@ -206,7 +206,9 @@ void main() {
     await drag.up();
   });
 
-  testWidgets('handle is a slider with numeric percent values', (tester) async {
+  testWidgets('handle is a slider with numeric percent values', (
+    tester,
+  ) async {
     final handle = tester.ensureSemantics();
     await pumpDesktop(tester, _pane());
     final node = find.bySemanticsLabel('Resize panes');

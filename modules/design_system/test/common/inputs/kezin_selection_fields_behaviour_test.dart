@@ -51,14 +51,15 @@ Widget _select(
 List<String> _announcements(WidgetTester tester) {
   final announcements = <String>[];
   final messenger = tester.binding.defaultBinaryMessenger
-    ..setMockDecodedMessageHandler<dynamic>(SystemChannels.accessibility, (
-      message,
-    ) async {
-      final data = (message as Map)['data'] as Map;
-      if (data['message'] is String) {
-        announcements.add(data['message'] as String);
-      }
-    });
+    ..setMockDecodedMessageHandler<dynamic>(
+      SystemChannels.accessibility,
+      (message) async {
+        final data = (message as Map)['data'] as Map;
+        if (data['message'] is String) {
+          announcements.add(data['message'] as String);
+        }
+      },
+    );
   addTearDown(
     () => messenger.setMockDecodedMessageHandler<dynamic>(
       SystemChannels.accessibility,

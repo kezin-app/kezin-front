@@ -34,7 +34,10 @@ Future<void> _pump(
       builder: (context, app) => MediaQuery(
         data: MediaQuery.of(context).copyWith(
           textScaler: TextScaler.linear(textScale),
-          padding: EdgeInsets.only(top: top, bottom: keyboard > 0 ? 0 : bottom),
+          padding: EdgeInsets.only(
+            top: top,
+            bottom: keyboard > 0 ? 0 : bottom,
+          ),
           viewPadding: EdgeInsets.only(top: top, bottom: bottom),
           viewInsets: EdgeInsets.only(bottom: keyboard),
           disableAnimations: reduceMotion,

@@ -33,11 +33,14 @@ void main() {
         expect(button.style, style.system);
         expect(button.borderRadius, KezinShape.radiusFull);
       }
-      expect(KezinAppleButtonStyle.values.map((style) => style.system), [
-        SignInWithAppleButtonStyle.whiteOutlined,
-        SignInWithAppleButtonStyle.black,
-        SignInWithAppleButtonStyle.white,
-      ]);
+      expect(
+        KezinAppleButtonStyle.values.map((style) => style.system),
+        [
+          SignInWithAppleButtonStyle.whiteOutlined,
+          SignInWithAppleButtonStyle.black,
+          SignInWithAppleButtonStyle.white,
+        ],
+      );
       debugDefaultTargetPlatformOverride = null;
     });
 
@@ -72,10 +75,15 @@ void main() {
       expect(row.center.dx, closeTo(220, 0.5));
     });
 
-    testWidgets('Black and White styles take the Figma roles', (tester) async {
+    testWidgets('Black and White styles take the Figma roles', (
+      tester,
+    ) async {
       await pumpAction(
         tester,
-        KezinAppleButton(onPressed: noop, style: KezinAppleButtonStyle.black),
+        KezinAppleButton(
+          onPressed: noop,
+          style: KezinAppleButtonStyle.black,
+        ),
       );
       var style = frameOf(tester).style;
       expect(style.background, schemeOf(tester).shadow);
@@ -84,7 +92,10 @@ void main() {
 
       await pumpAction(
         tester,
-        KezinAppleButton(onPressed: noop, style: KezinAppleButtonStyle.white),
+        KezinAppleButton(
+          onPressed: noop,
+          style: KezinAppleButtonStyle.white,
+        ),
       );
       style = frameOf(tester).style;
       expect(style.background, schemeOf(tester).surfaceContainerLowest);
@@ -119,7 +130,9 @@ void main() {
       );
     });
 
-    testWidgets('Neutral and Dark themes take the Figma roles', (tester) async {
+    testWidgets('Neutral and Dark themes take the Figma roles', (
+      tester,
+    ) async {
       await pumpAction(
         tester,
         KezinGoogleButton(
@@ -136,7 +149,10 @@ void main() {
 
       await pumpAction(
         tester,
-        KezinGoogleButton(onPressed: noop, theme: KezinGoogleButtonTheme.dark),
+        KezinGoogleButton(
+          onPressed: noop,
+          theme: KezinGoogleButtonTheme.dark,
+        ),
       );
       style = frameOf(tester).style;
       expect(style.background, scheme.inverseSurface);

@@ -68,7 +68,9 @@ void main() {
 
   int rgb(Color color) => color.toARGB32() & 0xFFFFFF;
 
-  testWidgets('fills its box on Surface Container, decorative', (tester) async {
+  testWidgets('fills its box on Surface Container, decorative', (
+    tester,
+  ) async {
     await pumpArt(tester);
     expect(tester.getSize(find.byType(KezinCoverArt)), const Size(440, 200));
     final fill = tester.widget<ColoredBox>(
@@ -104,13 +106,13 @@ void main() {
   });
 
   test('every colour of the SVG is in the role table', () {
-    final svg = packageFile(Assets.media.coverMountains.path)
-        .readAsStringSync();
+    final svg = packageFile(
+      Assets.media.coverMountains.path,
+    ).readAsStringSync();
     final colours =
-        RegExp('(?:fill|stroke)="([^"]*)"')
-            .allMatches(svg)
-            .map((match) => match.group(1) ?? '')
-            .toSet()
+        RegExp(
+            '(?:fill|stroke)="([^"]*)"',
+          ).allMatches(svg).map((match) => match.group(1) ?? '').toSet()
           ..remove('none');
     expect(colours, isNotEmpty);
     for (final value in colours) {

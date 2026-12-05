@@ -102,7 +102,10 @@ void main() {
   testWidgets('unbounded width falls back to 358', (tester) async {
     await pumpDesktop(
       tester,
-      SingleChildScrollView(scrollDirection: Axis.horizontal, child: _upload()),
+      SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: _upload(),
+      ),
     );
     expect(
       tester.getSize(find.byType(KezinFileUpload)).width,
@@ -170,7 +173,10 @@ void main() {
     expect(_decorations(tester).$1.color?.a, closeTo(KezinState.hover, 0.01));
     final press = await tester.startGesture(tester.getCenter(find.text(_hint)));
     await tester.pump();
-    expect(_decorations(tester).$1.color?.a, closeTo(KezinState.pressed, 0.01));
+    expect(
+      _decorations(tester).$1.color?.a,
+      closeTo(KezinState.pressed, 0.01),
+    );
     await press.up();
   });
 
@@ -293,7 +299,10 @@ void main() {
       tester
           .widget<Opacity>(
             find
-                .ancestor(of: find.text(_title), matching: find.byType(Opacity))
+                .ancestor(
+                  of: find.text(_title),
+                  matching: find.byType(Opacity),
+                )
                 .first,
           )
           .opacity,

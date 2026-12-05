@@ -91,7 +91,9 @@ void main() {
       await pumpIcon(
         tester,
         KezinIcon(icon),
-        iconTheme: const IconThemeData(color: _red),
+        iconTheme: const IconThemeData(
+          color: _red,
+        ),
       );
       await settleIcon(tester, icon);
 

@@ -183,7 +183,9 @@ void main() {
       expect(rects[2].left - rects[1].right, closeTo(8, 0.01));
     });
 
-    testWidgets('vertical: stacked full width with 8 dp gaps', (tester) async {
+    testWidgets('vertical: stacked full width with 8 dp gaps', (
+      tester,
+    ) async {
       await pumpAction(
         tester,
         SizedBox(

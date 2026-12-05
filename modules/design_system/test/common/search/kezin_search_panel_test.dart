@@ -113,7 +113,9 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('↑ ↓ move and wrap, Enter selects, Esc closes', (tester) async {
+    testWidgets('↑ ↓ move and wrap, Enter selects, Esc closes', (
+      tester,
+    ) async {
       final selected = <KezinSearchResult>[];
       await pumpField(
         tester,
@@ -198,7 +200,9 @@ void main() {
       );
     });
 
-    testWidgets('Enter without a highlight submits the query', (tester) async {
+    testWidgets('Enter without a highlight submits the query', (
+      tester,
+    ) async {
       String? submitted;
       await pumpField(
         tester,
@@ -447,10 +451,10 @@ void main() {
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
       await tester.pump();
-      expect(tester.takeAnnouncements().map((a) => a.message), [
-        'Hike to Kok-Zhailau, Meetups',
-        'Medeu trail, Places',
-      ]);
+      expect(
+        tester.takeAnnouncements().map((a) => a.message),
+        ['Hike to Kok-Zhailau, Meetups', 'Medeu trail, Places'],
+      );
 
       await tester.sendKeyEvent(LogicalKeyboardKey.escape);
       await tester.pump();

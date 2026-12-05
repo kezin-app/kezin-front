@@ -136,7 +136,10 @@ void main() {
       items.every((item) => item.layout == KezinNavigationItemLayout.vertical),
       isTrue,
     );
-    expect(tester.getSemantics(find.text('Чаты')).label, 'Чаты\nЕсть новое');
+    expect(
+      tester.getSemantics(find.text('Чаты')).label,
+      'Чаты\nЕсть новое',
+    );
     final group = tester.getSemantics(
       find
           .descendant(

@@ -184,7 +184,9 @@ void main() {
 
     testWidgets(
       'action loading keeps the view and puts the button in loading',
-      (tester) async {
+      (
+        tester,
+      ) async {
         await pumpAction(
           tester,
           const KezinStateView(
@@ -589,8 +591,9 @@ void main() {
     for (final (name, layout) in [
       (
         'a Column',
-        (Widget child) =>
-            SingleChildScrollView(child: Column(children: [child])),
+        (Widget child) => SingleChildScrollView(
+          child: Column(children: [child]),
+        ),
       ),
       ('a ListView', (Widget child) => ListView(children: [child])),
     ]) {

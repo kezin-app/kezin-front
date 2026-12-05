@@ -10,7 +10,10 @@ import 'overlay_harness.dart';
 void main() {
   usePackageAssets();
 
-  List<KezinMenuItem> items(List<String> log, {bool selection = false}) => [
+  List<KezinMenuItem> items(
+    List<String> log, {
+    bool selection = false,
+  }) => [
     KezinMenuItem(
       label: 'Спорт',
       icon: KezinIcons.pencil,
@@ -39,7 +42,10 @@ void main() {
     testWidgets('Actions: title, rows 48, divider, destructive in Error, '
         'disabled row ignores taps', (tester) async {
       final log = <String>[];
-      await pumpPanel(tester, KezinMenu(items: items(log), title: 'Действия'));
+      await pumpPanel(
+        tester,
+        KezinMenu(items: items(log), title: 'Действия'),
+      );
       final scheme = KezinTheme.light().colorScheme;
       expect(find.text('Действия'), findsOneWidget);
       expect(find.byType(KezinListItem), findsNWidgets(2));
@@ -150,8 +156,11 @@ void main() {
         final log = <String>[];
         await pumpOverlayHost(
           tester,
-          (context) =>
-              KezinMenu.show(context, title: 'Действия', items: items(log)),
+          (context) => KezinMenu.show(
+            context,
+            title: 'Действия',
+            items: items(log),
+          ),
           width: width,
         );
         await openOverlay(tester);

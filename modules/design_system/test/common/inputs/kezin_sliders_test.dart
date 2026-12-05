@@ -264,7 +264,9 @@ void main() {
       expect(log, ['start 50', 'end 25']);
     });
 
-    testWidgets('divisions snap the value to the nearest step', (tester) async {
+    testWidgets('divisions snap the value to the nearest step', (
+      tester,
+    ) async {
       await pumpField(tester, const _SliderHost(divisions: 4));
       await tester.tapAt(_at(tester, 0.6));
       await tester.pumpAndSettle();
@@ -302,7 +304,10 @@ void main() {
     testWidgets('keys step by one division when stepped', (tester) async {
       final focus = FocusNode();
       addTearDown(focus.dispose);
-      await pumpField(tester, _SliderHost(divisions: 4, focusNode: focus));
+      await pumpField(
+        tester,
+        _SliderHost(divisions: 4, focusNode: focus),
+      );
       focus.requestFocus();
       await tester.pump();
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
@@ -444,7 +449,10 @@ void main() {
           child: _SliderHost(),
         ),
       );
-      expect(tester.widget<AnimatedContainer>(_thumbs).duration, Duration.zero);
+      expect(
+        tester.widget<AnimatedContainer>(_thumbs).duration,
+        Duration.zero,
+      );
       await pumpField(tester, const _SliderHost());
       expect(
         tester.widget<AnimatedContainer>(_thumbs).duration,
@@ -456,7 +464,10 @@ void main() {
   group('KezinRangeSlider', () {
     testWidgets('shows both values and names its thumbs', (tester) async {
       final handle = tester.ensureSemantics();
-      await pumpField(tester, const _RangeHost(initial: RangeValues(20, 80)));
+      await pumpField(
+        tester,
+        const _RangeHost(initial: RangeValues(20, 80)),
+      );
       expect(find.text('20–80'), findsOneWidget);
       final start = tester
           .getSemantics(find.bySemanticsLabel('Price, minimum'))
@@ -473,7 +484,10 @@ void main() {
     });
 
     testWidgets('a dragged thumb stops at the other one', (tester) async {
-      await pumpField(tester, const _RangeHost(initial: RangeValues(20, 60)));
+      await pumpField(
+        tester,
+        const _RangeHost(initial: RangeValues(20, 60)),
+      );
       final gesture = await tester.startGesture(_at(tester, 0.2));
       await gesture.moveBy(const Offset(20, 0));
       await gesture.moveTo(_at(tester, 0.9));
@@ -485,7 +499,10 @@ void main() {
     testWidgets('equal thumbs: the drag direction picks the thumb', (
       tester,
     ) async {
-      await pumpField(tester, const _RangeHost(initial: RangeValues(50, 50)));
+      await pumpField(
+        tester,
+        const _RangeHost(initial: RangeValues(50, 50)),
+      );
       var gesture = await tester.startGesture(_at(tester, 0.5));
       await gesture.moveBy(const Offset(20, 0));
       await gesture.moveTo(_at(tester, 0.7));
@@ -559,7 +576,10 @@ void main() {
       expect(tester.getSize(controls.at(0)).height, KezinSize.textFieldCompact);
       // Preview: thumbs at 18 and 35 on 18…99, Surface ring.
       expect(_thumbX(tester), _near(_at(tester, 0).dx));
-      expect(_thumbX(tester, 1), _near(_at(tester, 17 / 81).dx));
+      expect(
+        _thumbX(tester, 1),
+        _near(_at(tester, 17 / 81).dx),
+      );
       final side = (_thumbDecoration(tester).shape as CircleBorder).side;
       expect(side.color, scheme.surface);
       expect(side.width, KezinSize.sliderPreviewThumbStroke);
@@ -774,7 +794,10 @@ void main() {
       ).checkWithin(18, 99);
       expect(outside.startOutside, isTrue);
       expect(outside.endOutside, isTrue);
-      expect(const KezinNumberRange(start: 10).isValidWithin(18, 99), isFalse);
+      expect(
+        const KezinNumberRange(start: 10).isValidWithin(18, 99),
+        isFalse,
+      );
     });
 
     test('has value equality', () {
@@ -835,7 +858,12 @@ void main() {
       addTearDown(focus.dispose);
       await pumpField(
         tester,
-        _SliderHost(values: values, initial: 0, max: 1, focusNode: focus),
+        _SliderHost(
+          values: values,
+          initial: 0,
+          max: 1,
+          focusNode: focus,
+        ),
       );
       focus.requestFocus();
       await tester.pump();

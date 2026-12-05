@@ -142,11 +142,16 @@ class _RenderTitleLayout extends RenderBox
     final maxWidth = constraints.maxWidth;
     final rtl = textDirection == TextDirection.rtl;
     if (_fits(maxWidth)) {
-      final actions = layoutChild(_actions, BoxConstraints(maxWidth: maxWidth));
+      final actions = layoutChild(
+        _actions,
+        BoxConstraints(maxWidth: maxWidth),
+      );
       final width = maxWidth.isFinite ? maxWidth : _rowWidth;
       final title = layoutChild(
         _title,
-        BoxConstraints(maxWidth: math.max(0, width - spacing - actions.width)),
+        BoxConstraints(
+          maxWidth: math.max(0, width - spacing - actions.width),
+        ),
       );
       final height = math.max(title.height, actions.height);
       final result = constraints.constrain(Size(width, height));

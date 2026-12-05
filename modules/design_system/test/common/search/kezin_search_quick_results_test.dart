@@ -152,10 +152,10 @@ void main() {
       final icons = tester.widgetList<KezinIcon>(
         find.descendant(of: _rows, matching: find.byType(KezinIcon)),
       );
-      expect(icons.map((icon) => icon.icon).toSet(), {
-        KezinIcons.clock,
-        KezinIcons.close,
-      });
+      expect(
+        icons.map((icon) => icon.icon).toSet(),
+        {KezinIcons.clock, KezinIcons.close},
+      );
       // Meta labels belong to suggestions only.
       expect(find.text('Meetups'), findsNothing);
       // The remove button keeps the row at 48.
@@ -412,11 +412,15 @@ void main() {
         throwsAssertionError,
       );
       expect(
-        () => KezinSearchQuickResults(content: KezinSearchResultsContent.empty),
+        () => KezinSearchQuickResults(
+          content: KezinSearchResultsContent.empty,
+        ),
         throwsAssertionError,
       );
       expect(
-        () => KezinSearchQuickResults(content: KezinSearchResultsContent.error),
+        () => KezinSearchQuickResults(
+          content: KezinSearchResultsContent.error,
+        ),
         throwsAssertionError,
       );
     });
@@ -425,7 +429,9 @@ void main() {
       KezinSearchResultsContent.recent,
       KezinSearchResultsContent.suggestions,
     ]) {
-      testWidgets('${content.name} needs at least one result', (tester) async {
+      testWidgets('${content.name} needs at least one result', (
+        tester,
+      ) async {
         await pumpField(tester, KezinSearchQuickResults(content: content));
         expect(tester.takeException(), isAssertionError);
       });

@@ -41,7 +41,6 @@ class KezinDesktopLocationPicker extends StatelessWidget {
     this.errorMessage,
     this.retryLabel,
     this.onRetry,
-    this.retrying = false,
     super.key,
   }) : assert(title != '', 'The picker needs a title'),
        assert(
@@ -116,10 +115,6 @@ class KezinDesktopLocationPicker extends StatelessWidget {
   final String? retryLabel;
   final VoidCallback? onRetry;
 
-  /// Error: Retry is running; its button shows its loading state and
-  /// ignores taps while the error stays.
-  final bool retrying;
-
   @override
   Widget build(BuildContext context) => KezinProductFallbackWidth(
     width: KezinSize.locationPickerDesktopWidth,
@@ -151,7 +146,6 @@ class KezinDesktopLocationPicker extends StatelessWidget {
           errorMessage: errorMessage,
           retryLabel: retryLabel,
           onRetry: onRetry,
-          retrying: retrying,
         ),
       ),
     ),

@@ -168,7 +168,10 @@ void main() {
       );
 
       expect(KezinShape.shapeNone.borderRadius, BorderRadius.zero);
-      expect(KezinShape.shapeExtraSmall.borderRadius, BorderRadius.circular(4));
+      expect(
+        KezinShape.shapeExtraSmall.borderRadius,
+        BorderRadius.circular(4),
+      );
       expect(KezinShape.shapeSmall.borderRadius, BorderRadius.circular(8));
       expect(KezinShape.shapeMedium.borderRadius, BorderRadius.circular(12));
       expect(KezinShape.shapeLarge.borderRadius, BorderRadius.circular(16));

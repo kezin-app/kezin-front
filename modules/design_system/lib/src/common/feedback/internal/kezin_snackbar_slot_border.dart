@@ -18,8 +18,9 @@ class KezinSnackbarSlotBorder extends ShapeBorder {
   @override
   Path getOuterPath(Rect rect, {TextDirection? textDirection}) =>
       Path()..addRect(
-        KezinSnackbarLayout.of(rect.width)
-            .rectIn(rect, textDirection ?? TextDirection.ltr),
+        KezinSnackbarLayout.of(
+          rect.width,
+        ).rectIn(rect, textDirection ?? TextDirection.ltr),
       );
 
   @override

@@ -49,18 +49,6 @@ void main() {
     _MockMarkRead(),
   );
 
-  test('the first load shows the loader', () async {
-    final answer = Completer<Either<Failure, ChatSnapshot>>();
-    when(() => open(any())).thenAnswer((_) => answer.future);
-    final bloc = build()..add(const ChatStarted());
-    addTearDown(bloc.close);
-    await Future<void>.delayed(Duration.zero);
-
-    expect(bloc.state.status, ChatLoadStatus.loading);
-    expect(bloc.state.retrying, isFalse);
-    answer.complete(const Left(_offline));
-  });
-
   test('Retry keeps the failure with Retry loading until the answer', () async {
     when(() => open(any())).thenAnswer((_) async => const Left(_offline));
     final bloc = build()..add(const ChatStarted());

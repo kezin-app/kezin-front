@@ -217,7 +217,9 @@ void main() {
       handle.dispose();
     });
 
-    testWidgets('asserts that the selected segment is enabled', (tester) async {
+    testWidgets('asserts that the selected segment is enabled', (
+      tester,
+    ) async {
       await pumpAction(
         tester,
         KezinSegmentedControl(

@@ -32,7 +32,11 @@ void main() {
     expect(frameOf(tester).style.content, schemeOf(tester).onSurfaceVariant);
     expect(
       tester.getSemantics(semanticsOf(KezinToggleIconButton)),
-      isSemantics(label: 'В закладки', hasToggledState: true, isToggled: false),
+      isSemantics(
+        label: 'В закладки',
+        hasToggledState: true,
+        isToggled: false,
+      ),
     );
 
     await tester.tap(find.byType(KezinToggleIconButton));
