@@ -168,13 +168,5 @@ void main() {
       expect(result, const Left<Failure, Unit>(failure));
       verify(() => analytics.track(any())).called(1);
     });
-
-    test('a throwing repository is an unknown failure', () async {
-      when(() => repository.accept(any(), any())).thenThrow(StateError('x'));
-
-      final result = await AcceptRiskAcknowledgmentUseCase(repository)(params);
-
-      expect(result.isLeft(), isTrue);
-    });
   });
 }

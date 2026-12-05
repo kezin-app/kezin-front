@@ -36,25 +36,15 @@ class AcceptRiskAcknowledgmentUseCase
 
   @override
   FutureEither<Unit> call(AcceptRiskAcknowledgmentParams params) async {
-    try {
-      final result = await _repository.accept(params.kind, params.documents);
-      result.fold(
-        (failure) => unawaited(
-          Analytics.track(
-            RiskAcknowledgmentUseCaseEvent.failure('accept', failure),
-          ),
-        ),
-        (_) {},
-      );
-      return result;
-    } on Object {
-      final failure = UnknownFailure(source: '$runtimeType');
-      unawaited(
+    final result = await _repository.accept(params.kind, params.documents);
+    result.fold(
+      (failure) => unawaited(
         Analytics.track(
           RiskAcknowledgmentUseCaseEvent.failure('accept', failure),
         ),
-      );
-      return Left(failure);
-    }
+      ),
+      (_) {},
+    );
+    return result;
   }
 }

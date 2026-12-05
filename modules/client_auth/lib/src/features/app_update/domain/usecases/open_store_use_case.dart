@@ -23,11 +23,7 @@ class OpenStoreUseCase extends UseCase<Unit, String?> {
     );
     final url = params == null ? null : Uri.tryParse(params.trim());
     if (url == null || !_allowed(url)) return failure;
-    try {
-      return await _opener.open(url) ? const Right(unit) : failure;
-    } on Object {
-      return failure;
-    }
+    return _opener.open(url);
   }
 
   static bool _allowed(Uri url) {

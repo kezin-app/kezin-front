@@ -3,7 +3,9 @@ import 'package:client_auth/src/features/app_update/data/datasources/app_config_
 import 'package:client_auth/src/features/app_update/data/repositories/app_config_repository_impl.dart';
 import 'package:client_auth/src/features/app_update/data/storage/local_app_update_dismissal_store.dart';
 import 'package:client_auth/src/features/app_update/domain/entities/app_version_gate.dart';
+import 'package:client_auth/src/features/app_update/domain/failures/app_update_storage_failure.dart';
 import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -159,11 +161,11 @@ void main() {
     });
 
     test('keeps the dismissed version under its key', () async {
-      expect(await store.read(), isNull);
-      await store.write('1.4.0');
+      expect(await store.read(), const Right<Failure, String?>(null));
+      expect(await store.write('1.4.0'), const Right<Failure, Unit>(unit));
 
       expect(values, {LocalAppUpdateDismissalStore.key: '1.4.0'});
-      expect(await store.read(), '1.4.0');
+      expect(await store.read(), const Right<Failure, String?>('1.4.0'));
     });
 
     test('a failed write is still remembered for this run', () async {
@@ -174,9 +176,12 @@ void main() {
         ),
       ).thenAnswer((_) => Future<void>.error(Exception('disk')));
 
-      await expectLater(store.write('1.4.0'), throwsException);
+      expect(
+        (await store.write('1.4.0')).swap().toOption().toNullable(),
+        isA<AppUpdateStorageFailure>(),
+      );
 
-      expect(await store.read(), '1.4.0');
+      expect(await store.read(), const Right<Failure, String?>('1.4.0'));
     });
   });
 }

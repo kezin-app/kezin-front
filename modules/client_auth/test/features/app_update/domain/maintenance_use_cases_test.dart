@@ -1,5 +1,6 @@
 import 'package:client_auth/src/features/app_update/domain/entities/maintenance_notice.dart';
 import 'package:client_auth/src/features/app_update/domain/entities/maintenance_window.dart';
+import 'package:client_auth/src/features/app_update/domain/failures/app_update_storage_failure.dart';
 import 'package:client_auth/src/features/app_update/domain/repositories/maintenance_repository.dart';
 import 'package:client_auth/src/features/app_update/domain/usecases/dismiss_maintenance_banner_use_case.dart';
 import 'package:client_auth/src/features/app_update/domain/usecases/load_maintenance_use_case.dart';
@@ -57,7 +58,7 @@ void main() {
     setUp(() {
       repo = _MockRepo();
       store = _MockStore();
-      when(store.read).thenAnswer((_) async => null);
+      when(store.read).thenAnswer((_) async => const Right(null));
       useCase = LoadMaintenanceUseCase(repo, store);
     });
 
@@ -96,7 +97,7 @@ void main() {
 
     test('a dismissed window stays hidden, a different one shows', () async {
       answer(_window);
-      when(store.read).thenAnswer((_) async => _window.key);
+      when(store.read).thenAnswer((_) async => Right(_window.key));
       expect(
         (await at(DateTime.utc(2026, 12, 1, 21))).toOption().toNullable(),
         const MaintenanceNotice.none(),
@@ -136,7 +137,7 @@ void main() {
     test('is maintenance only while a known window is active', () async {
       final repo = _MockRepo();
       final store = _MockStore();
-      when(store.read).thenAnswer((_) async => null);
+      when(store.read).thenAnswer((_) async => const Right(null));
       final load = LoadMaintenanceUseCase(repo, store);
       final resolve = ResolveOutageUseCase(load);
       Future<bool?> at(DateTime t) => withClock(
@@ -158,12 +159,14 @@ void main() {
 
   test('DismissMaintenanceBannerUseCase writes the window key', () async {
     final store = _MockStore();
-    when(() => store.write(any())).thenAnswer((_) async {});
+    when(() => store.write(any())).thenAnswer((_) async => const Right(unit));
     final result = await DismissMaintenanceBannerUseCase(store)(_window);
     expect(result.isRight(), isTrue);
     verify(() => store.write(_window.key)).called(1);
 
-    when(() => store.write(any())).thenThrow(Exception('disk'));
+    when(() => store.write(any())).thenAnswer(
+      (_) async => const Left(AppUpdateStorageFailure(source: 'store')),
+    );
     expect(
       (await DismissMaintenanceBannerUseCase(store)(_window)).isLeft(),
       isTrue,
