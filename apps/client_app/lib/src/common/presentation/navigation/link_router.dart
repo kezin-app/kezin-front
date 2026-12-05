@@ -7,11 +7,8 @@ typedef LinkResolver = ClientRouteContract? Function(List<String> segments);
 /// One pattern of the link router (Story 103.8); modules and later epics
 /// register theirs, for example Story 106.3 the private link `/i/{token}`.
 class LinkPattern {
+
   const LinkPattern({required this.name, required this.resolve});
-
-  final String name;
-  final LinkResolver resolve;
-
   /// `/{prefix}/{id}`: a path of two segments whose first is [prefix] and
   /// whose second is a plain id.
   factory LinkPattern.withId({
@@ -26,6 +23,9 @@ class LinkPattern {
       return LinkRouter.isPlainId(id) ? contract(id) : null;
     },
   );
+
+  final String name;
+  final LinkResolver resolve;
 }
 
 /// Resolves the links of Kezin to routes (BRQ-01 S8 step 2, FR-009).

@@ -26,11 +26,16 @@ class ChatUserMessage extends ChatMessage {
     required this.isOwn,
     required this.text,
     required this.containsLink,
+    this.authorId,
     this.clientMessageId,
     this.delivery = ChatDelivery.sent,
   });
 
   final String authorName;
+
+  /// The author's user id, for the report and block actions (BRQ-09 S2, S3);
+  /// null when the server sent none.
+  final String? authorId;
   final bool authorIsOrganizer;
   final bool isOwn;
   final String text;
@@ -47,6 +52,7 @@ class ChatUserMessage extends ChatMessage {
     messageId: messageId,
     createdAt: createdAt,
     authorName: authorName,
+    authorId: authorId,
     authorIsOrganizer: authorIsOrganizer,
     isOwn: isOwn,
     text: text,
@@ -60,6 +66,7 @@ class ChatUserMessage extends ChatMessage {
     messageId,
     createdAt,
     authorName,
+    authorId,
     authorIsOrganizer,
     isOwn,
     text,

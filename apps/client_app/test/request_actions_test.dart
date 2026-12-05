@@ -95,7 +95,7 @@ void main() {
   ) async {
     final handler = await _handler(
       tester,
-      (_) async => Left(NoConnectionFailure(source: 't')),
+      (_) async => const Left(NoConnectionFailure(source: 't')),
     );
     late BuildContext context;
     await tester.pumpWidget(

@@ -6,6 +6,7 @@ import 'package:client_chats/src/features/event_chat/domain/repositories/pending
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
+import 'package:shared/shared.dart';
 
 /// Opens the chat of an event (BRQ-09 S1 steps 1, 4): the chat, its latest 50
 /// messages with the unsent ones of this device at the end, and the read
@@ -14,12 +15,13 @@ import 'package:injectable/injectable.dart';
 /// The marker is best effort: a failed move leaves the chat open.
 @lazySingleton
 class OpenChatUseCase extends UseCase<ChatSnapshot, String> {
-  OpenChatUseCase(this._chats, this._pending);
+  OpenChatUseCase(this._chats, this._pending, this._unread);
 
   static const pageSize = 50;
 
   final ChatRepository _chats;
   final PendingMessageRepository _pending;
+  final ChatUnreadTracker _unread;
 
   @override
   FutureEither<ChatSnapshot> call(String eventId) async {
@@ -34,6 +36,8 @@ class OpenChatUseCase extends UseCase<ChatSnapshot, String> {
     if (pageFailure != null) return Left(pageFailure);
     final page = pageResult.getOrElse(() => throw StateError('unreachable'));
 
+    // The count the tab total already holds, then what the marker leaves.
+    _unread.setCount(chat.eventId, chat.unreadCount);
     var view = chat;
     final latestStored = page.messages.isEmpty
         ? null
@@ -47,6 +51,7 @@ class OpenChatUseCase extends UseCase<ChatSnapshot, String> {
       );
     }
 
+    _unread.setCount(chat.eventId, view.unreadCount);
     final unsent = await _pending.listFor(chat.chatId);
     final storedKeys = {
       for (final message in page.messages.whereType<ChatUserMessage>())

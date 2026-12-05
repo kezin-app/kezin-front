@@ -1323,6 +1323,90 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get inviteErrorLimit => 'The daily limit of invitations is reached.';
 
   @override
+  String get eventRosterTitle => 'Who is coming';
+
+  @override
+  String eventRosterCounts(int confirmed, int unconfirmed) {
+    return '$confirmed confirmed · $unconfirmed unconfirmed';
+  }
+
+  @override
+  String get eventRosterEmpty => 'Nobody has joined yet';
+
+  @override
+  String get eventRosterConfirmedCaption => 'Confirmed';
+
+  @override
+  String get eventRosterUnconfirmedCaption => 'Not confirmed';
+
+  @override
+  String get eventRosterLoadError => 'The list did not load';
+
+  @override
+  String get eventRosterRetry => 'Try again';
+
+  @override
+  String get eventReleaseAction => 'Release unconfirmed seats';
+
+  @override
+  String get eventReleaseTitle => 'Release unconfirmed seats?';
+
+  @override
+  String get eventReleaseDescription =>
+      'People who have not confirmed leave the event and the seats go to the waitlist in order. They are told that their seat was released.';
+
+  @override
+  String get eventReleaseConfirm => 'Release';
+
+  @override
+  String get eventReleaseCancel => 'Keep them';
+
+  @override
+  String eventReleaseDone(int released) {
+    String _temp0 = intl.Intl.pluralLogic(
+      released,
+      locale: localeName,
+      other: '$released seats released',
+      one: '1 seat released',
+      zero: 'Nobody was released',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventReleaseNotYet => 'Releasing opens 2 hours before the start.';
+
+  @override
+  String get eventWaitlistTitle => 'Waitlist';
+
+  @override
+  String get eventWaitlistEmpty => 'The waitlist is empty';
+
+  @override
+  String get eventWaitlistPromote => 'Move to participants';
+
+  @override
+  String eventWaitlistPromoteTitle(String name) {
+    return 'Move $name to participants?';
+  }
+
+  @override
+  String get eventWaitlistPromoteDescription =>
+      'They get a seat out of turn and are told about it.';
+
+  @override
+  String eventWaitlistPromoted(String name) {
+    return '$name is now going';
+  }
+
+  @override
+  String get eventWaitlistFull => 'There is no free seat to promote anyone.';
+
+  @override
+  String get eventWaitlistClosed =>
+      'The event started, so nobody can be promoted.';
+
+  @override
   String invitationFrom(String name) {
     return '$name invited you';
   }
@@ -1340,6 +1424,11 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get invitationGone => 'This invitation is no longer active.';
+
+  @override
+  String eventPageChatEntryUnread(String count) {
+    return 'Chat · $count';
+  }
 
   @override
   String get eventActionCheckOff => 'Who was there';

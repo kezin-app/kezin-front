@@ -294,4 +294,69 @@ class ClientSafetyLocalizationsEn extends ClientSafetyLocalizations {
 
   @override
   String get caseOpenReply => 'Open reply';
+
+  @override
+  String get blockScreenTitle => 'Block';
+
+  @override
+  String get blockConfirmTitle => 'Block this person?';
+
+  @override
+  String get blockEffects =>
+      'They will not see your events, open your event links, join them, invite you or message you. Their messages are hidden for you. They are not told.';
+
+  @override
+  String get blockConfirm => 'Block';
+
+  @override
+  String get blockedTitle => 'Person blocked';
+
+  @override
+  String get blockedBody =>
+      'They no longer reach you or your events. You can unblock them in Settings.';
+
+  @override
+  String get blockAlsoReport => 'Also report';
+
+  @override
+  String blockSnackbar(String name) {
+    return '$name is blocked';
+  }
+
+  @override
+  String get blockUndo => 'Undo';
+
+  @override
+  String get blockErrorNotAllowed => 'This person cannot be blocked.';
+
+  @override
+  String get blockErrorSelf => 'You cannot block yourself.';
+
+  @override
+  String get blockErrorNotFound => 'This person is no longer available.';
+
+  @override
+  String get blockErrorOffline => 'No connection. Blocking needs the network.';
+
+  @override
+  String get blockErrorGeneric => 'This did not work. Try again.';
+
+  @override
+  String get blockedUsersTitle => 'Blocked users';
+
+  @override
+  String get blockedUsersEmptyTitle => 'No blocked users';
+
+  @override
+  String get blockedUsersEmptyDescription =>
+      'People you block will appear here.';
+
+  @override
+  String get blockedUsersUnblock => 'Unblock';
+
+  @override
+  String get reportFormAlsoBlock => 'Also block this user';
+
+  @override
+  String get reportSentBlocked => 'The person is blocked too.';
 }

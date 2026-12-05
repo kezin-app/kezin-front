@@ -140,7 +140,8 @@ Map<String, Map<String, Map<String, String>>> _groups(Directory workspace) {
           if (!entry.key.startsWith('@')) entry.key: entry.value as String,
       };
       final group = '${root.path.split('/').last}/${match.group(1)}';
-      (result[group] ??= {})[match.group(2)!] = messages;
+      final language = match.group(2);
+      (result[group] ??= {})[language ?? ''] = messages;
     }
   }
   return result;
@@ -161,8 +162,10 @@ Set<String> _parameters(String message) {
   };
   final names = <String>{};
   for (final match in RegExp(r'\{(\w+)\s*[,}]').allMatches(message)) {
-    final name = match.group(1)!;
-    if (!keywords.contains(name) && !RegExp(r'^=\d+$').hasMatch(name)) {
+    final name = match.group(1);
+    if (name != null &&
+        !keywords.contains(name) &&
+        !RegExp(r'^=\d+$').hasMatch(name)) {
       names.add(name);
     }
   }
@@ -215,7 +218,7 @@ List<String> untranslatedViolations(Directory workspace) {
       // Text outside the parameters and punctuation, in letters.
       final words = entry.value
           .replaceAll(RegExp(r'\{[^{}]*\}'), '')
-          .replaceAll(RegExp(r'[^A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі ]'), '');
+          .replaceAll(RegExp('[^A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі ]'), '');
       final hasKazakh = RegExp('[А-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі]').hasMatch(words);
       final hasLatin = RegExp('[A-Za-z]{3}').hasMatch(words);
       if (hasLatin && !hasKazakh && entry.value == en[entry.key]) {
@@ -231,7 +234,8 @@ List<String> bannedWordViolations(Directory workspace) {
   _groups(workspace).forEach((group, languages) {
     languages.forEach((language, messages) {
       for (final entry in messages.entries) {
-        if (_banned[language]!.any((p) => p.hasMatch(entry.value))) {
+        final banned = _banned[language];
+        if (banned != null && banned.any((p) => p.hasMatch(entry.value))) {
           violations.add('$group: $language ${entry.key} uses a banned word');
         }
       }

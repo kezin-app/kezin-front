@@ -86,4 +86,12 @@ class ClientChatsLocalizationsRu extends ClientChatsLocalizations {
 
   @override
   String get chatReadOnlyNotice => 'Чат только что закрылся';
+
+  @override
+  String get chatMessageReport => 'Пожаловаться';
+
+  @override
+  String chatMessageBlock(String name) {
+    return 'Заблокировать: $name';
+  }
 }

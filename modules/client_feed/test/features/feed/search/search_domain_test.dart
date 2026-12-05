@@ -182,7 +182,6 @@ void main() {
         () => feed.searchEvents(
           text: 'chess',
           page: 1,
-          query: const FeedQuery(),
         ),
       ).called(1);
       verifyNever(() => choices.read());
@@ -196,7 +195,6 @@ void main() {
           text: 'chess',
           page: 1,
           cityId: 'city-2',
-          query: const FeedQuery(),
         ),
       ).called(1);
     });

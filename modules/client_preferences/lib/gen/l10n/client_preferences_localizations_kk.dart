@@ -130,4 +130,7 @@ class ClientPreferencesLocalizationsKk extends ClientPreferencesLocalizations {
 
   @override
   String get settingsReportProblem => 'Мәселе туралы хабарлау';
+
+  @override
+  String get settingsBlockedUsers => 'Бұғатталғандар';
 }

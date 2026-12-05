@@ -601,6 +601,126 @@ abstract class ClientSafetyLocalizations {
   /// In en, this message translates to:
   /// **'Open reply'**
   String get caseOpenReply;
+
+  /// No description provided for @blockScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Block'**
+  String get blockScreenTitle;
+
+  /// No description provided for @blockConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Block this person?'**
+  String get blockConfirmTitle;
+
+  /// No description provided for @blockEffects.
+  ///
+  /// In en, this message translates to:
+  /// **'They will not see your events, open your event links, join them, invite you or message you. Their messages are hidden for you. They are not told.'**
+  String get blockEffects;
+
+  /// No description provided for @blockConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Block'**
+  String get blockConfirm;
+
+  /// No description provided for @blockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Person blocked'**
+  String get blockedTitle;
+
+  /// No description provided for @blockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They no longer reach you or your events. You can unblock them in Settings.'**
+  String get blockedBody;
+
+  /// No description provided for @blockAlsoReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Also report'**
+  String get blockAlsoReport;
+
+  /// No description provided for @blockSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is blocked'**
+  String blockSnackbar(String name);
+
+  /// No description provided for @blockUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get blockUndo;
+
+  /// No description provided for @blockErrorNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'This person cannot be blocked.'**
+  String get blockErrorNotAllowed;
+
+  /// No description provided for @blockErrorSelf.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot block yourself.'**
+  String get blockErrorSelf;
+
+  /// No description provided for @blockErrorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This person is no longer available.'**
+  String get blockErrorNotFound;
+
+  /// No description provided for @blockErrorOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Blocking needs the network.'**
+  String get blockErrorOffline;
+
+  /// No description provided for @blockErrorGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'This did not work. Try again.'**
+  String get blockErrorGeneric;
+
+  /// No description provided for @blockedUsersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked users'**
+  String get blockedUsersTitle;
+
+  /// No description provided for @blockedUsersEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No blocked users'**
+  String get blockedUsersEmptyTitle;
+
+  /// No description provided for @blockedUsersEmptyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'People you block will appear here.'**
+  String get blockedUsersEmptyDescription;
+
+  /// No description provided for @blockedUsersUnblock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get blockedUsersUnblock;
+
+  /// No description provided for @reportFormAlsoBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Also block this user'**
+  String get reportFormAlsoBlock;
+
+  /// No description provided for @reportSentBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The person is blocked too.'**
+  String get reportSentBlocked;
 }
 
 class _ClientSafetyLocalizationsDelegate

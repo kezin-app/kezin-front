@@ -1327,6 +1327,91 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String get inviteErrorLimit => 'Күндік шақыру лимиті таусылды.';
 
   @override
+  String get eventRosterTitle => 'Кім барады';
+
+  @override
+  String eventRosterCounts(int confirmed, int unconfirmed) {
+    return '$confirmed растады · $unconfirmed растамады';
+  }
+
+  @override
+  String get eventRosterEmpty => 'Әзірге ешкім қосылған жоқ';
+
+  @override
+  String get eventRosterConfirmedCaption => 'Растады';
+
+  @override
+  String get eventRosterUnconfirmedCaption => 'Расталмаған';
+
+  @override
+  String get eventRosterLoadError => 'Тізім жүктелмеді';
+
+  @override
+  String get eventRosterRetry => 'Қайталау';
+
+  @override
+  String get eventReleaseAction => 'Расталмаған орындарды босату';
+
+  @override
+  String get eventReleaseTitle => 'Расталмаған орындарды босатасыз ба?';
+
+  @override
+  String get eventReleaseDescription =>
+      'Қатысуын растамағандар кездесуден шығады, орындар күту тізіміндегілерге кезекпен беріледі. Оларға орын босатылғаны туралы хабарланады.';
+
+  @override
+  String get eventReleaseConfirm => 'Босату';
+
+  @override
+  String get eventReleaseCancel => 'Қалдыру';
+
+  @override
+  String eventReleaseDone(int released) {
+    String _temp0 = intl.Intl.pluralLogic(
+      released,
+      locale: localeName,
+      other: '$released орын босатылды',
+      one: '1 орын босатылды',
+      zero: 'Ешкім босатылған жоқ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventReleaseNotYet =>
+      'Босату басталуына 2 сағат қалғанда ашылады.';
+
+  @override
+  String get eventWaitlistTitle => 'Күту тізімі';
+
+  @override
+  String get eventWaitlistEmpty => 'Күту тізімі бос';
+
+  @override
+  String get eventWaitlistPromote => 'Қатысушыларға ауыстыру';
+
+  @override
+  String eventWaitlistPromoteTitle(String name) {
+    return '$name қатысушыларға ауыстырылсын ба?';
+  }
+
+  @override
+  String get eventWaitlistPromoteDescription =>
+      'Адам кезектен тыс орын алады және бұл туралы хабарланады.';
+
+  @override
+  String eventWaitlistPromoted(String name) {
+    return '$name енді қатысады';
+  }
+
+  @override
+  String get eventWaitlistFull => 'Адамды ауыстыруға бос орын жоқ.';
+
+  @override
+  String get eventWaitlistClosed =>
+      'Кездесу басталды, енді ауыстыруға болмайды.';
+
+  @override
   String invitationFrom(String name) {
     return '$name сізді шақырады';
   }
@@ -1344,6 +1429,11 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get invitationGone => 'Бұл шақыру енді жарамсыз.';
+
+  @override
+  String eventPageChatEntryUnread(String count) {
+    return 'Чат · $count';
+  }
 
   @override
   String get eventActionCheckOff => 'Кім болды';

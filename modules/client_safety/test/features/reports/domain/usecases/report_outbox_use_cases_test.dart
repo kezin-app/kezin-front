@@ -1,3 +1,4 @@
+import 'package:client_safety/src/common/blocking/domain/repositories/user_blocker.dart';
 import 'package:client_safety/src/common/evidence/domain/repositories/evidence_repository.dart';
 import 'package:client_safety/src/features/reports/domain/entities/report_draft.dart';
 import 'package:client_safety/src/features/reports/domain/entities/report_receipt.dart';
@@ -18,7 +19,13 @@ class _Evidence extends Mock implements EvidenceRepository {}
 
 class _Pending extends Mock implements PendingReportsStore {}
 
-ReportDraft _draft(String key, {List<AppPickedFile> evidence = const []}) =>
+class _Blocker extends Mock implements UserBlocker {}
+
+ReportDraft _draft(
+  String key, {
+  List<AppPickedFile> evidence = const [],
+  String? alsoBlock,
+}) =>
     ReportDraft(
       kind: ReportTargetKind.event,
       targetId: 'e-1',
@@ -26,6 +33,7 @@ ReportDraft _draft(String key, {List<AppPickedFile> evidence = const []}) =>
       description: 'x' * 20,
       idempotencyKey: key,
       evidence: evidence,
+      alsoBlockUserId: alsoBlock,
     );
 
 ReportReceipt _receipt(String number) => ReportReceipt(
@@ -47,6 +55,7 @@ void main() {
   late _Reports reports;
   late _Evidence evidence;
   late _Pending pending;
+  late _Blocker blocker;
   late SubmitReportUseCase submit;
 
   setUpAll(() {
@@ -64,7 +73,9 @@ void main() {
     reports = _Reports();
     evidence = _Evidence();
     pending = _Pending();
-    submit = SubmitReportUseCase(reports, evidence, pending);
+    blocker = _Blocker();
+    submit = SubmitReportUseCase(reports, evidence, pending, blocker);
+    when(() => blocker.block(any())).thenAnswer((_) async => const Right(unit));
     when(() => pending.add(any())).thenAnswer((_) async => const Right(unit));
     when(
       () => pending.remove(any()),
@@ -117,6 +128,44 @@ void main() {
 
       expect(result.isLeft(), isTrue);
       verifyNever(() => pending.add(any()));
+    });
+  });
+
+  group('Also block this user', () {
+    test('blocks the author after the report is received', () async {
+      when(() => reports.create(any(), any())).thenAnswer(
+        (_) async => Right(_receipt('KZ-2026-000002')),
+      );
+
+      final result = await submit(_draft('k-4', alsoBlock: 'u-1'));
+
+      final outcome = result.fold((_) => null, (o) => o);
+      expect(outcome, isA<ReportSent>());
+      expect((outcome! as ReportSent).blocked, isTrue);
+      verify(() => blocker.block('u-1')).called(1);
+    });
+
+    test('a failed block does not undo the report', () async {
+      when(() => reports.create(any(), any())).thenAnswer(
+        (_) async => Right(_receipt('KZ-2026-000003')),
+      );
+      when(() => blocker.block(any())).thenAnswer(
+        (_) async => Left(_refusal(403)),
+      );
+
+      final result = await submit(_draft('k-5', alsoBlock: 'u-1'));
+
+      expect((result.fold((_) => null, (o) => o)! as ReportSent).blocked, isFalse);
+    });
+
+    test('a queued report blocks nobody', () async {
+      when(() => reports.create(any(), any())).thenAnswer(
+        (_) async => Left(_offline()),
+      );
+
+      await submit(_draft('k-6', alsoBlock: 'u-1'));
+
+      verifyNever(() => blocker.block(any()));
     });
   });
 

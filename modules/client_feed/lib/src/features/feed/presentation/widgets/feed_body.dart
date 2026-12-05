@@ -67,31 +67,34 @@ class FeedBody extends StatelessWidget {
       listener: (context, state) => reload(),
       child: Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              KezinSpacing.spacing16,
-              KezinSpacing.spacing16,
-              KezinSpacing.spacing16,
-              0,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing12,
-              children: [
-                FeedSearchEntry(
-                  onOpen: () => unawaited(
-                    FeedSearchRoute.open(
-                      context,
-                      createSearch: createSearch,
-                      createFilterPanel: createFilterPanel,
-                      onOpenEvent: onOpenEvent,
-                      onOpenOrganizer: onOpenOrganizer,
+          SafeArea(
+            bottom: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(
+                KezinSpacing.spacing16,
+                KezinSpacing.spacing16,
+                KezinSpacing.spacing16,
+                0,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: KezinSpacing.spacing12,
+                children: [
+                  FeedSearchEntry(
+                    onOpen: () => unawaited(
+                      FeedSearchRoute.open(
+                        context,
+                        createSearch: createSearch,
+                        createFilterPanel: createFilterPanel,
+                        onOpenEvent: onOpenEvent,
+                        onOpenOrganizer: onOpenOrganizer,
+                      ),
                     ),
                   ),
-                ),
-                FeedModeSwitch(onApplied: reload),
-                FeedFilterBar(createPanel: createFilterPanel),
-              ],
+                  FeedModeSwitch(onApplied: reload),
+                  FeedFilterBar(createPanel: createFilterPanel),
+                ],
+              ),
             ),
           ),
           Expanded(

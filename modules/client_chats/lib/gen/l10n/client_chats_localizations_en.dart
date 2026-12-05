@@ -86,4 +86,12 @@ class ClientChatsLocalizationsEn extends ClientChatsLocalizations {
 
   @override
   String get chatReadOnlyNotice => 'The chat has just closed';
+
+  @override
+  String get chatMessageReport => 'Report';
+
+  @override
+  String chatMessageBlock(String name) {
+    return 'Block $name';
+  }
 }

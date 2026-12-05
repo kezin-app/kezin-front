@@ -199,7 +199,7 @@ void main() {
       await pump(
         tester,
         MyRequestsState(
-          status: StateStatus.error(NoConnectionFailure(source: 't')),
+          status: const StateStatus.error(NoConnectionFailure(source: 't')),
           lists: {
             RequestGroupFilter.active: [item('a')],
           },
@@ -216,7 +216,7 @@ void main() {
     testWidgets('a first load that fails offers Retry', (tester) async {
       await pump(
         tester,
-        MyRequestsState(
+        const MyRequestsState(
           status: StateStatus.error(NoConnectionFailure(source: 't')),
         ),
       );
@@ -441,7 +441,7 @@ void main() {
     testWidgets('offline shows the state with Retry', (tester) async {
       await pump(
         tester,
-        RequestDetailState(
+        const RequestDetailState(
           status: StateStatus.error(NoConnectionFailure(source: 't')),
         ),
       );

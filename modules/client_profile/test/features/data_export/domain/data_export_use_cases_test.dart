@@ -67,7 +67,7 @@ void main() {
   test('a failed load is tracked once', () async {
     when(
       () => repo.current(),
-    ).thenAnswer((_) async => Left(NoConnectionFailure(source: 't')));
+    ).thenAnswer((_) async => const Left(NoConnectionFailure(source: 't')));
 
     expect(
       (await LoadDataExportUseCase(repo)(const NoParams())).isLeft(),

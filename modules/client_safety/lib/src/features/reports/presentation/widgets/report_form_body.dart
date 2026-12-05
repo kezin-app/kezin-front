@@ -126,6 +126,13 @@ class _ReportFormBodyState extends State<ReportFormBody> {
           contact: state.contactAllowed,
           onContactChanged: (value) =>
               bloc.add(ReportFormEvent.contactChanged(value: value)),
+          blockLabel: widget.contract.authorId == null
+              ? null
+              : l10n.reportFormAlsoBlock,
+          blockDescription: widget.contract.authorName,
+          block: state.alsoBlock,
+          onBlockChanged: (value) =>
+              bloc.add(ReportFormEvent.blockChanged(value: value)),
           note: state.offline
               ? l10n.reportFormNoteOffline
               : l10n.reportFormNoteDefault,

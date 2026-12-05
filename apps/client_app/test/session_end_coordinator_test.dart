@@ -14,9 +14,9 @@ import 'package:client_app/src/common/presentation/screens/main_navigation_scree
 // The phone step's bloc is internal to client_auth; the test provides a mock
 // of it the way the app's DI does.
 import 'package:client_auth/client_auth.dart';
-import 'package:client_feed/client_feed.dart';
 import 'package:client_auth/src/features/auth/presentation/blocs/auth_phone/auth_phone_bloc.dart';
 import 'package:client_auth/src/features/auth/presentation/blocs/auth_provider/auth_provider_bloc.dart';
+import 'package:client_feed/client_feed.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';

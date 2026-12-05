@@ -82,7 +82,6 @@ void main() {
         cityId: 'city-1',
         mode: FeedMode.personalized,
         rankingInterestIds: const ['i-1'],
-        query: const FeedQuery(),
       ),
     ).called(1);
     verifyNever(() => analytics.track(any()));
@@ -94,7 +93,7 @@ void main() {
 
     await useCase(const LoadFeedParams());
 
-    verify(() => repository.loadFeed(page: 1, query: const FeedQuery()))
+    verify(() => repository.loadFeed(page: 1))
         .called(1);
     verifyNever(() => choices.read());
     verifyNever(() => modes.readGuestMode());
@@ -161,7 +160,6 @@ void main() {
       () => repository.loadFeed(
         page: 1,
         cityId: 'city-2',
-        query: const FeedQuery(),
       ),
     ).called(1);
   });

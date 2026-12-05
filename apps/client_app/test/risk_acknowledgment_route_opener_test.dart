@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:client_app/src/common/presentation/navigation/build_client_route_registry.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
 import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
@@ -20,12 +18,11 @@ void main() {
     test('opens the screen of the kind and reports the answer', () async {
       final opened = <AcknowledgmentKind>[];
       final answers = <bool>[];
-      final registry = build((kind) async {
+
+      build((kind) async {
         opened.add(kind);
         return true;
-      });
-
-      registry.open(
+      }).open(
         RiskAcknowledgmentRouteContract(
           kind: AcknowledgmentKind.organizer,
           onCompleted: answers.add,
@@ -39,9 +36,7 @@ void main() {
 
     test('a closed screen is reported as not accepted', () async {
       final answers = <bool>[];
-      final registry = build((_) async => null);
-
-      registry.open(
+      build((_) async => null).open(
         RiskAcknowledgmentRouteContract(
           kind: AcknowledgmentKind.participant,
           onCompleted: answers.add,

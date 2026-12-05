@@ -163,7 +163,7 @@ void main() {
   testWidgets('offline shows the state with Retry', (tester) async {
     await pump(
       tester,
-      DataExportState(
+      const DataExportState(
         loadStatus: StateStatus.error(NoConnectionFailure(source: 't')),
       ),
     );

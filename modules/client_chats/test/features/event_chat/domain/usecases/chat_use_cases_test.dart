@@ -11,6 +11,7 @@ import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shared/shared.dart';
 
 class _MockChats extends Mock implements ChatRepository {}
 
@@ -167,7 +168,11 @@ void main() {
           ),
         );
 
-        final result = await OpenChatUseCase(chats, pending)('e-1');
+        final result = await OpenChatUseCase(
+          chats,
+          pending,
+          ChatUnreadTracker(),
+        )('e-1');
         final snapshot = result.getOrElse(() => throw StateError(''));
 
         expect(snapshot.chat.unreadCount, 0);
@@ -192,7 +197,9 @@ void main() {
         (_) async => const Left(NoConnectionFailure(source: 'test')),
       );
 
-      final result = await OpenChatUseCase(chats, pending)('e-1');
+      final result = await OpenChatUseCase(chats, pending, ChatUnreadTracker())(
+        'e-1',
+      );
 
       expect(
         result.getOrElse(() => throw StateError('')).chat.unreadCount,

@@ -46,7 +46,8 @@ void main() {
   ];
 
   group('diffCheckOff', () {
-    test('ticks and unticks what changed; the Organizer and read-only rows never change', () {
+    test('ticks and unticks what changed; '
+        'the Organizer and read-only rows never change', () {
       final change = diffCheckOff(items, {'org', 'a', 'd'});
 
       expect(change.mark, ['a']);
