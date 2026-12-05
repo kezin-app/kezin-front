@@ -51,6 +51,10 @@ backend errors, field validation, or failure-to-UI mapping.
 - Convert exceptions to typed failures at the data or repository boundary.
 - Every repository contract returns `Either` and never throws, including
   local stores and platform wrappers.
+- A contract with no I/O that cannot fail, such as an in-memory holder
+  (`AccountRestrictionHolder`, `RegistrationTokenHolder`) or a getter or
+  stream of current state (`AdminStaffSessionContract`), keeps plain return
+  types. Do not wrap it in `Either`.
 - Use cases never contain `try`/`catch`/`on` or exception mapping, not even
   as a safety net around a repository. A business fallback for a failure is
   written on the `Either` result, for example

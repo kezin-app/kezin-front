@@ -187,7 +187,10 @@ call, caching, JSON or DTO handling, storage keys, or calls to Dio, platform
 channels, plugins, or data sources. Every repository contract returns `Either`
 (`FutureEither`, or a stream of `Either`) and never throws: its implementation
 in `data/` catches and maps the exception. A business fallback for a failure
-is written on the result (`fold`, `getOrElse`), not as a `catch`. See
+is written on the result (`fold`, `getOrElse`), not as a `catch`. Contracts
+with no I/O that cannot fail (in-memory holders such as
+`AccountRestrictionHolder`, getters and streams of current state) keep plain
+return types; do not wrap them in `Either`. See
 [`docs/agent-guidelines/failure-handling.md`](docs/agent-guidelines/failure-handling.md).
 
 ## Domain-Specific Guidelines
