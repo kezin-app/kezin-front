@@ -721,6 +721,66 @@ abstract class ClientSafetyLocalizations {
   /// In en, this message translates to:
   /// **'The person is blocked too.'**
   String get reportSentBlocked;
+
+  /// No description provided for @automatedDecisionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic restriction'**
+  String get automatedDecisionTitle;
+
+  /// No description provided for @automatedDecisionAppliedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied on {date}'**
+  String automatedDecisionAppliedOn(String date);
+
+  /// No description provided for @automatedDecisionLiftedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifted on {date}'**
+  String automatedDecisionLiftedOn(String date);
+
+  /// No description provided for @automatedDecisionWhatChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'What changed'**
+  String get automatedDecisionWhatChanged;
+
+  /// No description provided for @automatedDecisionWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Why'**
+  String get automatedDecisionWhy;
+
+  /// No description provided for @automatedDecisionHowToLift.
+  ///
+  /// In en, this message translates to:
+  /// **'How it is lifted'**
+  String get automatedDecisionHowToLift;
+
+  /// No description provided for @automatedDecisionAppeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Your appeal'**
+  String get automatedDecisionAppeal;
+
+  /// No description provided for @automatedDecisionReviewNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A person reviews an appeal within 3 working days.'**
+  String get automatedDecisionReviewNote;
+
+  /// No description provided for @automatedDecisionOpenAppeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Open appeal'**
+  String get automatedDecisionOpenAppeal;
+
+  /// No description provided for @appealAutomatedIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'A person will review this automatic decision within 3 working days. You may add context.'**
+  String get appealAutomatedIntro;
 }
 
 class _ClientSafetyLocalizationsDelegate

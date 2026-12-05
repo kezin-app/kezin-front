@@ -55,9 +55,8 @@ class SubmitReportUseCase extends UseCase<SubmitReportOutcome, ReportDraft> {
           // "Also block" is a separate call (R6); a failed block does not
           // undo the report, and the user can block from the profile.
           final blockId = params.alsoBlockUserId;
-          final blocked = blockId == null
-              ? false
-              : (await _blocker.block(blockId)).isRight();
+          final blocked =
+              blockId != null && (await _blocker.block(blockId)).isRight();
           return Right(ReportSent(receipt, blocked: blocked));
         },
       );

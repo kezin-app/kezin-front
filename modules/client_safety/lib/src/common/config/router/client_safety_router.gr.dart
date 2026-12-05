@@ -60,6 +60,58 @@ class AppealFormRouteArgs {
 }
 
 /// generated route for
+/// [AutomatedDecisionScreen]
+class AutomatedDecisionRoute extends PageRouteInfo<AutomatedDecisionRouteArgs> {
+  AutomatedDecisionRoute({
+    required String decisionId,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         AutomatedDecisionRoute.name,
+         args: AutomatedDecisionRouteArgs(decisionId: decisionId, key: key),
+         initialChildren: children,
+       );
+
+  static const String name = 'AutomatedDecisionRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<AutomatedDecisionRouteArgs>();
+      return WrappedRoute(
+        child: AutomatedDecisionScreen(
+          decisionId: args.decisionId,
+          key: args.key,
+        ),
+      );
+    },
+  );
+}
+
+class AutomatedDecisionRouteArgs {
+  const AutomatedDecisionRouteArgs({required this.decisionId, this.key});
+
+  final String decisionId;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'AutomatedDecisionRouteArgs{decisionId: $decisionId, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AutomatedDecisionRouteArgs) return false;
+    return decisionId == other.decisionId && key == other.key;
+  }
+
+  @override
+  int get hashCode => decisionId.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [BlockConfirmationScreen]
 class BlockConfirmationRoute extends PageRouteInfo<BlockConfirmationRouteArgs> {
   BlockConfirmationRoute({

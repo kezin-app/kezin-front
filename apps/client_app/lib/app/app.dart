@@ -85,6 +85,7 @@ class _AppState extends State<App> {
     openAppeal: _openAppeal,
     openReportCase: _openReportCase,
     openModerationDecision: _openModerationDecision,
+    openAutomatedDecision: _openAutomatedDecision,
     openBlock: _openBlock,
     openBlockedUsers: _openBlockedUsers,
     isSignedIn: () => _userBloc.state.user != null,
@@ -362,6 +363,11 @@ class _AppState extends State<App> {
 
   void _openModerationDecision(String decisionId) => unawaited(
     _appRouter.push(ModerationDecisionRoute(decisionId: decisionId)),
+  );
+
+  /// The notice of an automated measure (Story 111.6).
+  void _openAutomatedDecision(String decisionId) => unawaited(
+    _appRouter.push(AutomatedDecisionRoute(decisionId: decisionId)),
   );
 
   @override

@@ -20,7 +20,10 @@ class OwnReliabilitySection extends StatelessWidget {
   final OwnReliability reliability;
 
   void _appeal(BuildContext context, String decisionId) {
-    final contract = AppealRouteContract(appealCaseId: decisionId);
+    final contract = AppealRouteContract(
+      appealCaseId: decisionId,
+      subject: AppealSubject.automatedDecision,
+    );
     final registry = context.read<ClientRouteRegistry>();
     if (registry.canOpen(contract)) {
       registry.open(contract);

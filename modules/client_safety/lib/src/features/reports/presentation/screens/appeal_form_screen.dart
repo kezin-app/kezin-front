@@ -87,7 +87,10 @@ class _AppealFormScreenState extends State<AppealFormScreen> {
                     spacing: KezinSpacing.spacing16,
                     children: [
                       Text(
-                        l10n.appealIntro,
+                        widget.contract.subject ==
+                                AppealSubject.automatedDecision
+                            ? l10n.appealAutomatedIntro
+                            : l10n.appealIntro,
                         style: context.kezinText.bodyLarge?.copyWith(
                           color: context.kezinColors.onSurface,
                         ),

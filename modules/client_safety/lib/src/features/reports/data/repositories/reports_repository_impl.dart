@@ -2,6 +2,7 @@ import 'package:client_safety/src/features/reports/data/api/kezin_reports_api.da
     as api;
 import 'package:client_safety/src/features/reports/data/datasources/reports_remote_data_source.dart';
 import 'package:client_safety/src/features/reports/domain/entities/appeal_draft.dart';
+import 'package:client_safety/src/features/reports/domain/entities/automated_decision.dart';
 import 'package:client_safety/src/features/reports/domain/entities/moderation_decision.dart';
 import 'package:client_safety/src/features/reports/domain/entities/report_case.dart';
 import 'package:client_safety/src/features/reports/domain/entities/report_category.dart';
@@ -125,6 +126,29 @@ class ReportsRepositoryImpl implements ReportsRepository {
           endsAt: response.endsAt,
           canAppeal: response.canAppeal,
           appealUntil: response.appealUntil,
+        );
+      });
+
+  @override
+  FutureEither<AutomatedDecision> getAutomatedDecision(String decisionId) =>
+      _run('automated_decision', () async {
+        final response = await _remote.getAutomatedDecision(decisionId);
+        final metric = response.metric;
+        return AutomatedDecision(
+          decisionId: response.automatedDecisionId,
+          title: response.title,
+          explanation: response.explanation,
+          metricLabel: metric?.label,
+          comparisonText: metric?.comparisonText,
+          howToLift: response.howToLift,
+          appliedAt: response.appliedAt,
+          endsAt: response.endsAt,
+          isLifted: response.status == api.ReportAutomatedDecisionStatus.lifted,
+          liftedAt: response.liftedAt,
+          canAppeal: response.canAppeal,
+          appealCaseId: response.appealCaseId,
+          appealStatus: response.appealStatus?.value,
+          appealOutcome: response.appealOutcome?.value,
         );
       });
 

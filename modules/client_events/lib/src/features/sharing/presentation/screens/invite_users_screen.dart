@@ -70,7 +70,10 @@ class InviteUsersScreen extends StatelessWidget implements AutoRouteWrapper {
       ),
       body: InviteUsersView(
         onAppeal: (decisionId) => context.openClientRoute(
-          AppealRouteContract(appealCaseId: decisionId),
+          AppealRouteContract(
+            appealCaseId: decisionId,
+            subject: AppealSubject.automatedDecision,
+          ),
         ),
       ),
     ),
