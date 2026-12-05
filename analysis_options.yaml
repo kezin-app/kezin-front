@@ -9,6 +9,7 @@ plugins:
       common_feature_import: error
       cross_feature_import: error
       invalid_module_dependency: error
+      no_try_in_use_cases: error
 
 analyzer:
   errors:

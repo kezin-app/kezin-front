@@ -6,6 +6,7 @@ import 'package:project_lints/src/rules/class_name_matches_file_name_rule.dart';
 import 'package:project_lints/src/rules/common_feature_import_rule.dart';
 import 'package:project_lints/src/rules/cross_feature_import_rule.dart';
 import 'package:project_lints/src/rules/module_dependency_rule.dart';
+import 'package:project_lints/src/rules/no_try_in_use_cases_rule.dart';
 
 class ProjectLintsPlugin extends Plugin {
   @override
@@ -25,6 +26,7 @@ class ProjectLintsPlugin extends Plugin {
         CommonFeatureImportRule(policyResolver: policyResolver),
       )
       ..registerLintRule(ClassNameMatchesFileNameRule())
-      ..registerLintRule(AvoidForceUnwrapRule());
+      ..registerLintRule(AvoidForceUnwrapRule())
+      ..registerLintRule(NoTryInUseCasesRule());
   }
 }

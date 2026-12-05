@@ -14,6 +14,9 @@ Analyzer lints backed by the workspace `architecture.yaml`.
   using `part` or `part of` are excluded.
 - `avoid_force_unwrap` prevents postfix null assertions (`value!`) so nullable
   values must be handled explicitly.
+- `no_try_in_use_cases` reports `try` in files under `domain/usecases/`.
+  Repository contracts return `Either` and never throw; their implementations
+  catch, and a use case writes a business fallback with `fold` or `getOrElse`.
 
 The workspace enables these rules in the root `analysis_options.yaml`.
 

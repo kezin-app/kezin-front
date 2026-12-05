@@ -6,3 +6,4 @@ export 'src/rules/class_name_matches_file_name_rule.dart';
 export 'src/rules/common_feature_import_rule.dart';
 export 'src/rules/cross_feature_import_rule.dart';
 export 'src/rules/module_dependency_rule.dart';
+export 'src/rules/no_try_in_use_cases_rule.dart';
