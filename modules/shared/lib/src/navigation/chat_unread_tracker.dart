@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 ///
 /// The chat module feeds it (the server's badge, the read marker, the
 /// `unread_changed` frames); other modules only listen. Counts are exact;
+// ignore: comment_references
 /// [badgeLabel] caps the display at "99+".
 class ChatUnreadTracker extends ChangeNotifier {
   final Map<String, int> _byEvent = {};

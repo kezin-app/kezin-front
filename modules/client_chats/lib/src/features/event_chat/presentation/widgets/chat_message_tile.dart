@@ -1,10 +1,9 @@
+import 'dart:async';
+
 import 'package:client_chats/src/common/presentation/extensions/client_chats_context_x.dart';
 import 'package:client_chats/src/features/event_chat/domain/entities/chat_message.dart';
 import 'package:client_chats/src/features/event_chat/presentation/helpers/chat_format.dart';
 import 'package:design_system/design_system.dart';
-
-import 'dart:async';
-
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -36,7 +35,8 @@ class _UserTile extends StatelessWidget {
   final ValueChanged<String>? onRetry;
 
   /// The long-press menu of another member's message: report and block
-  /// through the report and block route contracts (BRQ-09 S2, S3, FR-092). Null for an own message, without the author's id, or while
+  /// through the report and block route contracts (BRQ-09 S2, S3, FR-092).
+  ///  Null for an own message, without the author's id, or while
   /// the client app registers neither contract.
   VoidCallback? _actions(BuildContext context) {
     final authorId = message.authorId;

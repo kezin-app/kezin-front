@@ -1,7 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:client_app/src/common/client_app_localization_x.dart';
 import 'package:client_app/src/common/presentation/widgets/guest_tab_wall.dart';
-import 'package:client_app/src/common/presentation/widgets/main_tab_placeholder.dart';
 import 'package:client_plans/client_plans.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -35,7 +34,7 @@ class MyEventsTabScreen extends StatelessWidget {
               ],
             )
           : MyEventsView(
-              ownerId: userId ?? '',
+              ownerId: userId,
               onFindEvent: () =>
                   context.tabsRouter.setActiveIndex(ClientMainTab.feed.index),
             ),
