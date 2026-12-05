@@ -6,13 +6,17 @@ import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared/admin_navigation.dart';
 
-/// A seeded stand-in for the age review operations until the users backend
-/// serves them. It plays the server: it lists reviews newest first (narrowed
-/// by status), refuses a missing review (`ADMIN_AGE_REVIEW_NOT_FOUND`), a
-/// review that is no longer open (`ADMIN_AGE_REVIEW_ALREADY_DECIDED`) and a
-/// note outside 5 to 500 characters (`VALIDATION_ERROR`), and keeps a
-/// decision for the session (BRQ-01 A14, AC10; Q-USERS-1).
-@Singleton(as: AgeReviewRemoteDataSource)
+/// A seeded stand-in for the age review operations
+/// (`AdminBackend.fakeEnvironment`, offline work and tests). It plays the
+/// server: it lists reviews newest first (narrowed by status), refuses a
+/// missing review (`ADMIN_AGE_REVIEW_NOT_FOUND`), a review that is no longer
+/// open (`ADMIN_AGE_REVIEW_ALREADY_DECIDED`) and a note outside 5 to 500
+/// characters (`VALIDATION_ERROR`), and keeps a decision for the session
+/// (BRQ-01 A14, AC10; Q-USERS-1).
+@LazySingleton(
+  as: AgeReviewRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakeAgeReviewRemoteDataSource implements AgeReviewRemoteDataSource {
   FakeAgeReviewRemoteDataSource(AdminStaffSessionContract session)
     : this.withClock(

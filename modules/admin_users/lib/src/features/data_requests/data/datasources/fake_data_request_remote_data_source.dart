@@ -8,17 +8,21 @@ import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared/admin_navigation.dart';
 
-/// A seeded stand-in for the data-subject request operations until the users
-/// backend exists. It plays the server (BRQ-13 S3 step 3, A12, D-11,
-/// Q-ADMIN-USERS-2): a request is registered only for an account with a
-/// phone (`ADMIN_DSR_PHONE_MISSING` otherwise, user 25 has none) and only
-/// when none is open (`ADMIN_DSR_ALREADY_OPEN`); the code is [code] (the real
-/// server texts a random one); five wrong codes or 30 minutes reject the
-/// request for good (`ADMIN_DSR_VERIFICATION_EXPIRED`); only a verified one
-/// is executed, with the due date counted in working days. User 2 has one
-/// executed export and one rejected request; the others none. Only Admin and
-/// Super admin register, verify and execute; Support and others read.
-@Singleton(as: DataRequestRemoteDataSource)
+/// A seeded stand-in for the data-subject request operations
+/// (`AdminBackend.fakeEnvironment`, offline work and tests). It plays the
+/// server (BRQ-13 S3 step 3, A12, D-11, Q-ADMIN-USERS-2): a request is
+/// registered only for an account with a phone (`ADMIN_DSR_PHONE_MISSING`
+/// otherwise, user 25 has none) and only when none is open
+/// (`ADMIN_DSR_ALREADY_OPEN`); the code is [code] (the real server texts a
+/// random one); five wrong codes or 30 minutes reject the request for good
+/// (`ADMIN_DSR_VERIFICATION_EXPIRED`); only a verified one is executed, with
+/// the due date counted in working days. User 2 has one executed export and one
+/// rejected request; the others none. Only Admin and Super admin register,
+/// verify and execute; Support and others read.
+@LazySingleton(
+  as: DataRequestRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakeDataRequestRemoteDataSource implements DataRequestRemoteDataSource {
   FakeDataRequestRemoteDataSource(
     AdminStaffSessionContract session,

@@ -6,6 +6,7 @@
 
 import 'dart:async' as _i687;
 
+import 'package:admin_api/admin_api.dart' as _i35;
 import 'package:admin_users/src/common/data/fakes/fake_users_store.dart'
     as _i353;
 import 'package:admin_users/src/features/account_deletions/data/datasources/account_deletion_remote_data_source.dart'
@@ -72,10 +73,14 @@ import 'package:admin_users/src/features/user_profile/data/datasources/fake_lega
     as _i972;
 import 'package:admin_users/src/features/user_profile/data/datasources/fake_user_profile_remote_data_source.dart'
     as _i577;
+import 'package:admin_users/src/features/user_profile/data/datasources/fake_user_tab_remote_data_source.dart'
+    as _i995;
 import 'package:admin_users/src/features/user_profile/data/datasources/legal_hold_remote_data_source.dart'
     as _i225;
 import 'package:admin_users/src/features/user_profile/data/datasources/user_profile_remote_data_source.dart'
     as _i911;
+import 'package:admin_users/src/features/user_profile/data/datasources/user_tab_remote_data_source.dart'
+    as _i21;
 import 'package:admin_users/src/features/user_profile/data/repositories/commercial_badge_repository_impl.dart'
     as _i223;
 import 'package:admin_users/src/features/user_profile/data/repositories/legal_hold_repository_impl.dart'
@@ -127,6 +132,9 @@ import 'package:admin_users/src/features/user_search/presentation/blocs/users_se
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared/admin_navigation.dart' as _i191;
 
+const String _fake = 'fake';
+const String _real = 'real';
+
 class AdminUsersPackageModule extends _i526.MicroPackageModule {
   // initializes the registration of main-scope dependencies inside of GetIt
   @override
@@ -137,62 +145,90 @@ class AdminUsersPackageModule extends _i526.MicroPackageModule {
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
-    gh.singleton<_i55.DataRequestRemoteDataSource>(
-      () => _i645.FakeDataRequestRemoteDataSource(
+    gh.lazySingleton<_i21.UserTabRemoteDataSource>(
+      () => _i995.FakeUserTabRemoteDataSource(),
+    );
+    gh.lazySingleton<_i359.CommercialBadgeRemoteDataSource>(
+      () => _i658.FakeCommercialBadgeRemoteDataSource(
         gh<_i191.AdminStaffSessionContract>(),
         gh<_i353.FakeUsersStore>(),
       ),
+      registerFor: {_fake},
+    );
+    gh.lazySingleton<_i225.LegalHoldRemoteDataSource>(
+      () => _i972.FakeLegalHoldRemoteDataSource(
+        gh<_i191.AdminStaffSessionContract>(),
+        gh<_i353.FakeUsersStore>(),
+      ),
+      registerFor: {_fake},
+    );
+    gh.lazySingleton<_i662.AccountDeletionRemoteDataSource>(
+      () => _i902.FakeAccountDeletionRemoteDataSource(
+        gh<_i191.AdminStaffSessionContract>(),
+        gh<_i353.FakeUsersStore>(),
+      ),
+      registerFor: {_fake},
     );
     gh.factory<_i39.UsersSectionAccessBloc>(
       () =>
           _i39.UsersSectionAccessBloc(gh<_i101.GetUsersSectionAccessUseCase>()),
     );
-    gh.singleton<_i185.UserSearchRemoteDataSource>(
-      () => _i108.FakeUserSearchRemoteDataSource(),
+    gh.lazySingleton<_i688.StaffAccountRemoteDataSource>(
+      () => _i156.FakeStaffAccountRemoteDataSource(
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+      registerFor: {_fake},
     );
-    gh.singleton<_i911.UserProfileRemoteDataSource>(
-      () => _i577.FakeUserProfileRemoteDataSource(
+    gh.lazySingleton<_i225.LegalHoldRemoteDataSource>(
+      () => _i225.LegalHoldRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+      registerFor: {_real},
+    );
+    gh.lazySingleton<_i185.UserSearchRemoteDataSource>(
+      () => _i185.UserSearchRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+      registerFor: {_real},
+    );
+    gh.lazySingleton<_i688.StaffAccountRemoteDataSource>(
+      () => _i688.StaffAccountRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+      registerFor: {_real},
+    );
+    gh.lazySingleton<_i55.DataRequestRemoteDataSource>(
+      () => _i55.DataRequestRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+      registerFor: {_real},
+    );
+    gh.lazySingleton<_i55.DataRequestRemoteDataSource>(
+      () => _i645.FakeDataRequestRemoteDataSource(
         gh<_i191.AdminStaffSessionContract>(),
         gh<_i353.FakeUsersStore>(),
       ),
-    );
-    gh.singleton<_i662.AccountDeletionRemoteDataSource>(
-      () => _i902.FakeAccountDeletionRemoteDataSource(
-        gh<_i191.AdminStaffSessionContract>(),
-        gh<_i353.FakeUsersStore>(),
-      ),
-    );
-    gh.lazySingleton<_i610.UserProfileRepository>(
-      () => _i564.UserProfileRepositoryImpl(
-        gh<_i911.UserProfileRemoteDataSource>(),
-      ),
-    );
-    gh.singleton<_i225.LegalHoldRemoteDataSource>(
-      () => _i972.FakeLegalHoldRemoteDataSource(
-        gh<_i191.AdminStaffSessionContract>(),
-        gh<_i353.FakeUsersStore>(),
-      ),
-    );
-    gh.singleton<_i359.CommercialBadgeRemoteDataSource>(
-      () => _i658.FakeCommercialBadgeRemoteDataSource(
-        gh<_i191.AdminStaffSessionContract>(),
-        gh<_i353.FakeUsersStore>(),
-      ),
+      registerFor: {_fake},
     );
     gh.lazySingleton<_i596.DataRequestRepository>(
       () => _i938.DataRequestRepositoryImpl(
         gh<_i55.DataRequestRemoteDataSource>(),
       ),
     );
-    gh.lazySingleton<_i302.UserSearchRepository>(
-      () => _i548.UserSearchRepositoryImpl(
-        gh<_i185.UserSearchRemoteDataSource>(),
-      ),
+    gh.lazySingleton<_i662.AccountDeletionRemoteDataSource>(
+      () => _i662.AccountDeletionRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+      registerFor: {_real},
     );
-    gh.singleton<_i688.StaffAccountRemoteDataSource>(
-      () => _i156.FakeStaffAccountRemoteDataSource(
+    gh.lazySingleton<_i359.CommercialBadgeRemoteDataSource>(
+      () => _i359.CommercialBadgeRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+      registerFor: {_real},
+    );
+    gh.lazySingleton<_i911.UserProfileRemoteDataSource>(
+      () => _i911.UserProfileRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+      registerFor: {_real},
+    );
+    gh.lazySingleton<_i185.UserSearchRemoteDataSource>(
+      () => _i108.FakeUserSearchRemoteDataSource(),
+      registerFor: {_fake},
+    );
+    gh.lazySingleton<_i911.UserProfileRemoteDataSource>(
+      () => _i577.FakeUserProfileRemoteDataSource(
         gh<_i191.AdminStaffSessionContract>(),
+        gh<_i353.FakeUsersStore>(),
       ),
+      registerFor: {_fake},
     );
     gh.lazySingleton<_i1063.StaffAccountRepository>(
       () => _i1053.StaffAccountRepositoryImpl(
@@ -259,21 +295,6 @@ class AdminUsersPackageModule extends _i526.MicroPackageModule {
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
-    gh.lazySingleton<_i481.GetUserProfileUseCase>(
-      () => _i481.GetUserProfileUseCase(
-        gh<_i610.UserProfileRepository>(),
-        gh<_i191.AdminStaffSessionContract>(),
-      ),
-    );
-    gh.lazySingleton<_i348.LoadUserTabUseCase>(
-      () => _i348.LoadUserTabUseCase(
-        gh<_i610.UserProfileRepository>(),
-        gh<_i191.AdminStaffSessionContract>(),
-      ),
-    );
-    gh.factory<_i719.UserProfileBloc>(
-      () => _i719.UserProfileBloc(gh<_i481.GetUserProfileUseCase>()),
-    );
     gh.lazySingleton<_i376.CommercialBadgeRepository>(
       () => _i223.CommercialBadgeRepositoryImpl(
         gh<_i359.CommercialBadgeRemoteDataSource>(),
@@ -282,12 +303,6 @@ class AdminUsersPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i825.SetCommercialBadgeUseCase>(
       () => _i825.SetCommercialBadgeUseCase(
         gh<_i376.CommercialBadgeRepository>(),
-        gh<_i191.AdminStaffSessionContract>(),
-      ),
-    );
-    gh.lazySingleton<_i53.SearchUsersUseCase>(
-      () => _i53.SearchUsersUseCase(
-        gh<_i302.UserSearchRepository>(),
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
@@ -303,14 +318,22 @@ class AdminUsersPackageModule extends _i526.MicroPackageModule {
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
-    gh.factory<_i933.UserTabBloc>(
-      () => _i933.UserTabBloc(gh<_i348.LoadUserTabUseCase>()),
-    );
     gh.factory<_i34.DataRequestVerifyBloc>(
       () => _i34.DataRequestVerifyBloc(gh<_i242.VerifyDataRequestUseCase>()),
     );
     gh.factory<_i861.StaffAccountsBloc>(
       () => _i861.StaffAccountsBloc(gh<_i885.ListStaffAccountsUseCase>()),
+    );
+    gh.lazySingleton<_i302.UserSearchRepository>(
+      () => _i548.UserSearchRepositoryImpl(
+        gh<_i185.UserSearchRemoteDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i610.UserProfileRepository>(
+      () => _i564.UserProfileRepositoryImpl(
+        gh<_i911.UserProfileRemoteDataSource>(),
+        gh<_i21.UserTabRemoteDataSource>(),
+      ),
     );
     gh.lazySingleton<_i1039.ListAccountDeletionsUseCase>(
       () => _i1039.ListAccountDeletionsUseCase(
@@ -333,14 +356,38 @@ class AdminUsersPackageModule extends _i526.MicroPackageModule {
       () =>
           _i606.AccountDeletionsBloc(gh<_i1039.ListAccountDeletionsUseCase>()),
     );
-    gh.factory<_i1037.UserSearchBloc>(
-      () => _i1037.UserSearchBloc(gh<_i53.SearchUsersUseCase>()),
+    gh.lazySingleton<_i481.GetUserProfileUseCase>(
+      () => _i481.GetUserProfileUseCase(
+        gh<_i610.UserProfileRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i348.LoadUserTabUseCase>(
+      () => _i348.LoadUserTabUseCase(
+        gh<_i610.UserProfileRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
     );
     gh.factory<_i114.LegalHoldReleaseBloc>(
       () => _i114.LegalHoldReleaseBloc(gh<_i497.ReleaseLegalHoldUseCase>()),
     );
     gh.factory<_i433.LegalHoldPlaceBloc>(
       () => _i433.LegalHoldPlaceBloc(gh<_i136.PlaceLegalHoldUseCase>()),
+    );
+    gh.factory<_i719.UserProfileBloc>(
+      () => _i719.UserProfileBloc(gh<_i481.GetUserProfileUseCase>()),
+    );
+    gh.lazySingleton<_i53.SearchUsersUseCase>(
+      () => _i53.SearchUsersUseCase(
+        gh<_i302.UserSearchRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.factory<_i933.UserTabBloc>(
+      () => _i933.UserTabBloc(gh<_i348.LoadUserTabUseCase>()),
+    );
+    gh.factory<_i1037.UserSearchBloc>(
+      () => _i1037.UserSearchBloc(gh<_i53.SearchUsersUseCase>()),
     );
   }
 }

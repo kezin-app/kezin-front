@@ -7,13 +7,17 @@ import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared/admin_navigation.dart';
 
-/// A stand-in for the legal-hold operations until the users backend exists
-/// (BRQ-13 A11, R6). Super admin, Admin and moderators place and release;
-/// others are `FORBIDDEN`. A reason of 5 to 500 characters (1000 on release)
-/// is required (`VALIDATION_ERROR`), an unknown user is `USER_NOT_FOUND`, an
-/// unknown hold `ADMIN_LEGAL_HOLD_NOT_FOUND`, a released one
-/// `ADMIN_LEGAL_HOLD_ALREADY_RELEASED`. The state lives in [FakeUsersStore].
-@Singleton(as: LegalHoldRemoteDataSource)
+/// A stand-in for the legal-hold operations (`AdminBackend.fakeEnvironment`,
+/// offline work and tests) (BRQ-13 A11, R6). Super admin, Admin and moderators
+/// place and release; others are `FORBIDDEN`. A reason of 5 to 500 characters
+/// (1000 on release) is required (`VALIDATION_ERROR`), an unknown user is
+/// `USER_NOT_FOUND`, an unknown hold `ADMIN_LEGAL_HOLD_NOT_FOUND`, a released
+/// one `ADMIN_LEGAL_HOLD_ALREADY_RELEASED`. The state lives in
+/// [FakeUsersStore].
+@LazySingleton(
+  as: LegalHoldRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakeLegalHoldRemoteDataSource implements LegalHoldRemoteDataSource {
   FakeLegalHoldRemoteDataSource(this._session, this._store);
 

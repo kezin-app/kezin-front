@@ -6,6 +6,7 @@
 
 import 'dart:async' as _i687;
 
+import 'package:admin_api/admin_api.dart' as _i35;
 import 'package:admin_moderation/src/common/data/fakes/fake_appeals.dart'
     as _i140;
 import 'package:admin_moderation/src/common/data/fakes/fake_case_actions.dart'
@@ -27,7 +28,7 @@ import 'package:admin_moderation/src/common/data/fakes/fake_registered_cases.dar
 import 'package:admin_moderation/src/features/age_reviews/data/datasources/age_review_remote_data_source.dart'
     as _i566;
 import 'package:admin_moderation/src/features/age_reviews/data/datasources/fake_age_review_remote_data_source.dart'
-    as _i978;
+    as _i977;
 import 'package:admin_moderation/src/features/age_reviews/data/repositories/age_review_repository_impl.dart'
     as _i106;
 import 'package:admin_moderation/src/features/age_reviews/domain/repositories/age_review_repository.dart'
@@ -35,7 +36,7 @@ import 'package:admin_moderation/src/features/age_reviews/domain/repositories/ag
 import 'package:admin_moderation/src/features/age_reviews/domain/usecases/decide_age_review_use_case.dart'
     as _i556;
 import 'package:admin_moderation/src/features/age_reviews/domain/usecases/list_age_reviews_use_case.dart'
-    as _i35;
+    as _i36;
 import 'package:admin_moderation/src/features/age_reviews/presentation/blocs/age_review_decision/age_review_decision_bloc.dart'
     as _i56;
 import 'package:admin_moderation/src/features/age_reviews/presentation/blocs/age_reviews/age_reviews_bloc.dart'
@@ -203,7 +204,7 @@ import 'package:admin_moderation/src/features/queue/presentation/blocs/case_regi
 import 'package:admin_moderation/src/features/queue/presentation/blocs/queue/queue_bloc.dart'
     as _i214;
 import 'package:admin_moderation/src/features/staff_alerts/data/datasources/fake_staff_alert_remote_data_source.dart'
-    as _i977;
+    as _i978;
 import 'package:admin_moderation/src/features/staff_alerts/data/datasources/staff_alert_remote_data_source.dart'
     as _i742;
 import 'package:admin_moderation/src/features/staff_alerts/data/repositories/staff_alert_repository_impl.dart'
@@ -268,6 +269,9 @@ import 'package:admin_moderation/src/features/stop_words/presentation/blocs/stop
     as _i969;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared/admin_navigation.dart' as _i191;
+
+const String _fake = 'fake';
+const String _real = 'real';
 
 class AdminModerationPackageModule extends _i526.MicroPackageModule {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -373,6 +377,12 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
+    gh.lazySingleton<_i566.AgeReviewRemoteDataSource>(
+      () => _i977.FakeAgeReviewRemoteDataSource(
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+      registerFor: {_fake},
+    );
     gh.singleton<_i240.ActionRemoteDataSource>(
       () => _i1008.FakeActionRemoteDataSource(
         gh<_i210.CaseRemoteDataSource>(),
@@ -417,17 +427,12 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
       ),
     );
     gh.lazySingleton<_i742.StaffAlertRemoteDataSource>(
-      () => _i977.FakeStaffAlertRemoteDataSource(
+      () => _i978.FakeStaffAlertRemoteDataSource(
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
     gh.factory<_i639.EventReviewBloc>(
       () => _i639.EventReviewBloc(gh<_i16.GetEventReviewUseCase>()),
-    );
-    gh.singleton<_i566.AgeReviewRemoteDataSource>(
-      () => _i978.FakeAgeReviewRemoteDataSource(
-        gh<_i191.AdminStaffSessionContract>(),
-      ),
     );
     gh.singleton<_i213.AgeCheckRemoteDataSource>(
       () => _i124.FakeAgeCheckRemoteDataSource(
@@ -435,6 +440,10 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
         gh<_i91.FakeCaseActions>(),
         gh<_i191.AdminStaffSessionContract>(),
       ),
+    );
+    gh.lazySingleton<_i566.AgeReviewRemoteDataSource>(
+      () => _i566.AgeReviewRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+      registerFor: {_real},
     );
     gh.lazySingleton<_i69.AppealRepository>(
       () => _i657.AppealRepositoryImpl(gh<_i355.AppealRemoteDataSource>()),
@@ -646,8 +655,8 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
-    gh.lazySingleton<_i35.ListAgeReviewsUseCase>(
-      () => _i35.ListAgeReviewsUseCase(
+    gh.lazySingleton<_i36.ListAgeReviewsUseCase>(
+      () => _i36.ListAgeReviewsUseCase(
         gh<_i706.AgeReviewRepository>(),
         gh<_i191.AdminStaffSessionContract>(),
       ),
@@ -707,7 +716,7 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
       () => _i665.StaffAlertReadBloc(gh<_i1047.MarkStaffAlertReadUseCase>()),
     );
     gh.factory<_i196.AgeReviewsBloc>(
-      () => _i196.AgeReviewsBloc(gh<_i35.ListAgeReviewsUseCase>()),
+      () => _i196.AgeReviewsBloc(gh<_i36.ListAgeReviewsUseCase>()),
     );
     gh.factory<_i969.StopWordsBloc>(
       () => _i969.StopWordsBloc(gh<_i905.ListStopWordsUseCase>()),

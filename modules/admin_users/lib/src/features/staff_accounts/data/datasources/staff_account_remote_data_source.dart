@@ -1,4 +1,5 @@
 import 'package:admin_api/admin_api.dart';
+import 'package:injectable/injectable.dart';
 
 /// The staff-account operations of the users module. Throws what the
 /// generated client throws (a `DioException`).
@@ -39,11 +40,13 @@ abstract class StaffAccountRemoteDataSource {
   });
 }
 
-/// The data source on the generated `/v1/admin` client. Not registered yet:
-/// the users backend does not exist, so `FakeStaffAccountRemoteDataSource`
-/// serves [StaffAccountRemoteDataSource]. When the backend exists, register
-/// this one (`@Singleton(as: StaffAccountRemoteDataSource)`) and drop the
-/// fake.
+/// The data source on the generated `/v1/admin` client. Registered for
+/// `AdminBackend.realEnvironment`; the seeded fake serves the same interface
+/// for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
+@LazySingleton(
+  as: StaffAccountRemoteDataSource,
+  env: [AdminBackend.realEnvironment],
+)
 class StaffAccountRemoteDataSourceImpl implements StaffAccountRemoteDataSource {
   StaffAccountRemoteDataSourceImpl(this._api);
 
