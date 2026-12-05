@@ -1872,5 +1872,17 @@
         "type": "String"
       }
     }
+  },
+  "eventCalendarAdd": "Add to calendar",
+  "@eventCalendarAdd": {
+    "description": "Event page button that opens the OS calendar dialog (BRQ-08 S3)."
+  },
+  "eventCalendarAdded": "Added to your calendar",
+  "@eventCalendarAdded": {
+    "description": "Snackbar after the calendar entry was saved."
+  },
+  "eventCalendarNotAdded": "Not added to the calendar. If Kezin has no calendar access, allow it in your phone settings.",
+  "@eventCalendarNotAdded": {
+    "description": "Snackbar when nothing was saved: the dialog was closed or calendar access is denied (BRQ-08 A8)."
   }
 }
