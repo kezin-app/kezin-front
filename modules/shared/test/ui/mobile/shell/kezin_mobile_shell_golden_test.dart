@@ -22,24 +22,13 @@ const _tabs = ['feed', 'my_events', 'notifications', 'profile'];
 void main() {
   usePackageAssets();
 
-  Widget bar(int selected) => KezinBottomNavigation(
-    destinations: mainDestinations(
-      eventsBadge: const KezinBadge.count(3),
-      notificationsBadge: _dot,
-    ),
-    selectedIndex: selected,
-    onSelected: (_) {},
-    createLabel: 'Создать',
-    onCreate: () {},
-  );
-
   group('KezinBottomNavigation goldens', () {
     for (final (index, tab) in _tabs.indexed) {
       for (final dark in [false, true]) {
         final theme = dark ? 'dark' : 'light';
 
         testWidgets('$tab active, ⊕, $theme', (tester) async {
-          await pumpProduct(tester, bar(index), width: 440, dark: dark);
+          await pumpProduct(tester, _Bar(index), width: 440, dark: dark);
           await expectProductGolden(
             tester,
             'bottom_navigation_${tab}_$theme',
@@ -80,4 +69,24 @@ void main() {
       });
     }
   });
+}
+
+/// The bottom navigation with [selected] active, a count badge on My events
+/// and a dot on notifications.
+class _Bar extends StatelessWidget {
+  const _Bar(this.selected);
+
+  final int selected;
+
+  @override
+  Widget build(BuildContext context) => KezinBottomNavigation(
+    destinations: mainDestinations(
+      eventsBadge: const KezinBadge.count(3),
+      notificationsBadge: _dot,
+    ),
+    selectedIndex: selected,
+    onSelected: (_) {},
+    createLabel: 'Создать',
+    onCreate: () {},
+  );
 }

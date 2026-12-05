@@ -158,12 +158,6 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  // The settings screen is a routed page: its wrapper provides the bloc.
-  Widget settingsScreen() => Builder(
-    builder: (context) =>
-        const NotificationSettingsScreen().wrappedRoute(context),
-  );
-
   const center = Scaffold(
     body: SafeArea(child: NotificationCenterView(userId: 'u-1')),
   );
@@ -204,7 +198,7 @@ void main() {
       testWidgets('the notification settings meet the guidelines ($theme)', (
         tester,
       ) async {
-        await pump(tester, settingsScreen(), dark: dark);
+        await pump(tester, const _SettingsScreen(), dark: dark);
         expect(find.byType(KezinStateView), findsNothing);
 
         await expectAccessibilityGuidelines(tester);
@@ -220,7 +214,16 @@ void main() {
     testWidgets('the settings reflow at 200 % text on a phone width', (
       tester,
     ) async {
-      await reflowsAtDoubleText(tester, settingsScreen());
+      await reflowsAtDoubleText(tester, const _SettingsScreen());
     });
   });
+}
+
+/// The settings screen is a routed page: its wrapper provides the bloc.
+class _SettingsScreen extends StatelessWidget {
+  const _SettingsScreen();
+
+  @override
+  Widget build(BuildContext context) =>
+      const NotificationSettingsScreen().wrappedRoute(context);
 }

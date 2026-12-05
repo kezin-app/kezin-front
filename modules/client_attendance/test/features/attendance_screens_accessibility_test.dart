@@ -118,46 +118,19 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Widget checkOff() => BlocProvider<CheckOffBloc>.value(
-    value: _mockBloc<CheckOffBloc, CheckOffState>(
-      _MockCheckOffBloc(),
-      CheckOffState(
-        status: const StateStatus.success(),
-        view: _roster,
-        ticked: const {'u-1', 'u-2'},
-      ),
-    ),
-    child: const CheckOffScreen(eventId: 'e-1'),
-  );
-
-  Widget eventQr() => BlocProvider<EventQrBloc>.value(
-    value: _mockBloc<EventQrBloc, EventQrState>(
-      _MockEventQrBloc(),
-      EventQrState(status: const StateStatus.success(), view: _qr),
-    ),
-    child: const EventQrScreen(eventId: 'e-1'),
-  );
-
   // The camera phases need the scanner plugin; the screens a user reads
   // and acts on are the join offer and the results.
-  Widget scanner(ScannerState state) => BlocProvider<ScannerBloc>.value(
-    value: _mockBloc<ScannerBloc, ScannerState>(_MockScannerBloc(), state),
-    child: const ScannerScreen(eventId: 'e-1', userId: 'u-2'),
-  );
-
-  final screens = <String, Widget Function()>{
-    'check-off': checkOff,
-    'event QR': eventQr,
-    'scanner join offer': () =>
-        scanner(const ScannerState(phase: ScannerPhase.joinOffer)),
-    'scanner checked in': () => scanner(
-      const ScannerState(
-        phase: ScannerPhase.done,
-        outcome: ScanOutcome.checkedIn,
-      ),
+  const screens = <String, Widget>{
+    'check-off': _CheckOff(),
+    'event QR': _EventQr(),
+    'scanner join offer': _Scanner(
+      ScannerState(phase: ScannerPhase.joinOffer),
     ),
-    'scanner refused': () => scanner(
-      const ScannerState(
+    'scanner checked in': _Scanner(
+      ScannerState(phase: ScannerPhase.done, outcome: ScanOutcome.checkedIn),
+    ),
+    'scanner refused': _Scanner(
+      ScannerState(
         phase: ScannerPhase.refused,
         failure: NoConnectionFailure(source: 'test'),
       ),
@@ -169,12 +142,12 @@ void main() {
       tester.pumpWidget(const SizedBox.shrink());
 
   group('accessibility (NFR-06)', () {
-    for (final MapEntry(key: name, value: build) in screens.entries) {
+    for (final MapEntry(key: name, value: screen) in screens.entries) {
       for (final dark in [false, true]) {
         final theme = dark ? 'dark' : 'light';
 
         testWidgets('$name meets the guidelines ($theme)', (tester) async {
-          await pump(tester, build(), dark: dark);
+          await pump(tester, screen, dark: dark);
 
           await expectAccessibilityGuidelines(tester);
           await unmount(tester);
@@ -186,7 +159,7 @@ void main() {
       ) async {
         tester.platformDispatcher.textScaleFactorTestValue = 2;
         addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-        await pump(tester, build());
+        await pump(tester, screen);
         tester.view.physicalSize = Size(360, tester.view.physicalSize.height);
         await tester.pumpAndSettle();
 
@@ -195,4 +168,73 @@ void main() {
       });
     }
   });
+}
+
+/// The check-off screen over a loaded roster.
+class _CheckOff extends StatefulWidget {
+  const _CheckOff();
+
+  @override
+  State<_CheckOff> createState() => _CheckOffState();
+}
+
+class _CheckOffState extends State<_CheckOff> {
+  final _bloc = _mockBloc<CheckOffBloc, CheckOffState>(
+    _MockCheckOffBloc(),
+    CheckOffState(
+      status: const StateStatus.success(),
+      view: _roster,
+      ticked: const {'u-1', 'u-2'},
+    ),
+  );
+
+  @override
+  Widget build(BuildContext context) => BlocProvider<CheckOffBloc>.value(
+    value: _bloc,
+    child: const CheckOffScreen(eventId: 'e-1'),
+  );
+}
+
+/// The event QR screen with a loaded code.
+class _EventQr extends StatefulWidget {
+  const _EventQr();
+
+  @override
+  State<_EventQr> createState() => _EventQrState();
+}
+
+class _EventQrState extends State<_EventQr> {
+  final _bloc = _mockBloc<EventQrBloc, EventQrState>(
+    _MockEventQrBloc(),
+    EventQrState(status: const StateStatus.success(), view: _qr),
+  );
+
+  @override
+  Widget build(BuildContext context) => BlocProvider<EventQrBloc>.value(
+    value: _bloc,
+    child: const EventQrScreen(eventId: 'e-1'),
+  );
+}
+
+/// The scanner screen in [state].
+class _Scanner extends StatefulWidget {
+  const _Scanner(this.state);
+
+  final ScannerState state;
+
+  @override
+  State<_Scanner> createState() => _ScannerViewState();
+}
+
+class _ScannerViewState extends State<_Scanner> {
+  late final _bloc = _mockBloc<ScannerBloc, ScannerState>(
+    _MockScannerBloc(),
+    widget.state,
+  );
+
+  @override
+  Widget build(BuildContext context) => BlocProvider<ScannerBloc>.value(
+    value: _bloc,
+    child: const ScannerScreen(eventId: 'e-1', userId: 'u-2'),
+  );
 }
