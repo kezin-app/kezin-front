@@ -5,3 +5,6 @@ flutter_launcher_icons:
   adaptive_icon_background: "#FFFFFF"
   adaptive_icon_foreground: app_identity/development/images/icon_foreground.png
   remove_alpha_ios: true
+  adaptive_icon_monochrome: app_identity/development/images/icon_monochrome.png
+  image_path_ios_dark_transparent: app_identity/development/images/icon_foreground.png
+  image_path_ios_tinted_grayscale: app_identity/development/images/icon_monochrome.png
