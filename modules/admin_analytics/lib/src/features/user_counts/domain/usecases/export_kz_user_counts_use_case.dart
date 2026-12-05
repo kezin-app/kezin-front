@@ -38,12 +38,8 @@ class ExportKzUserCountsUseCase extends UseCase<AnalyticsCsv, AnalyticsPeriod> {
               '${params.fromParam}_${params.toParam}.csv',
           content: content,
         );
-        try {
-          await _saver.save(csv);
-          return Right(csv);
-        } on Object {
-          return Left(UnknownFailure(source: source));
-        }
+        final saved = await _saver.save(csv);
+        return saved.map((_) => csv);
       },
     );
     AdminAnalyticsUseCaseEvent.track(

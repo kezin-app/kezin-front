@@ -1,6 +1,8 @@
 import 'package:admin_app/src/common/data/web_push/browser_push_bridge.dart';
 import 'package:admin_app/src/common/data/web_push/browser_staff_web_push_gateway.dart';
 import 'package:admin_moderation/admin_moderation.dart';
+import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class _Bridge implements BrowserPushBridge {
@@ -43,25 +45,33 @@ void main() {
       final gateway = BrowserStaffWebPushGateway.withBridge(
         _Bridge(current: entry.key),
       );
-      expect(await gateway.permission(), entry.value, reason: entry.key);
+      expect(
+        (await gateway.permission()).value,
+        entry.value,
+        reason: entry.key,
+      );
     }
   });
 
   test('the prompt answer, token and cleanup go through the bridge', () async {
     final bridge = _Bridge(afterRequest: 'denied');
     final gateway = BrowserStaffWebPushGateway.withBridge(bridge);
-    expect(await gateway.wasPromptShown(), isFalse);
+    expect((await gateway.wasPromptShown()).value, isFalse);
     await gateway.markPromptShown();
-    expect(await gateway.wasPromptShown(), isTrue);
-    expect(await gateway.requestPermission(), WebPushPermission.denied);
-    expect(await gateway.token(), 'fcm-token');
+    expect((await gateway.wasPromptShown()).value, isTrue);
+    expect((await gateway.requestPermission()).value, WebPushPermission.denied);
+    expect((await gateway.token()).value, 'fcm-token');
     await gateway.deleteToken();
     expect(bridge.deleted, isTrue);
   });
 
   test('off the web there is no push', () async {
     final gateway = BrowserStaffWebPushGateway();
-    expect(await gateway.permission(), WebPushPermission.unsupported);
-    expect(await gateway.token(), isNull);
+    expect((await gateway.permission()).value, WebPushPermission.unsupported);
+    expect((await gateway.token()).value, isNull);
   });
+}
+
+extension _EitherValue<T> on Either<Failure, T> {
+  T get value => getOrElse(() => throw StateError('$this'));
 }

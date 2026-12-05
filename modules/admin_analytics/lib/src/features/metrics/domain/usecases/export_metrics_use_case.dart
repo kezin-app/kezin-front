@@ -35,12 +35,8 @@ class ExportMetricsUseCase extends UseCase<AnalyticsCsv, MetricsExportRequest> {
           fileName: fileNameOf(params),
           content: content,
         );
-        try {
-          await _saver.save(csv);
-          return Right(csv);
-        } on Object {
-          return Left(UnknownFailure(source: source));
-        }
+        final saved = await _saver.save(csv);
+        return saved.map((_) => csv);
       },
     );
     AdminAnalyticsUseCaseEvent.track(

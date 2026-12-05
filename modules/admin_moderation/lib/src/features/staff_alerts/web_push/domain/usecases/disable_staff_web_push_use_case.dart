@@ -20,11 +20,8 @@ class DisableStaffWebPushUseCase extends UseCase<WebPushStatus, NoParams> {
   @override
   FutureEither<WebPushStatus> call(NoParams params) async {
     await _repository.unregister();
-    try {
-      await _gateway.deleteToken();
-    } on Object {
-      // Best effort.
-    }
+    // Best effort: a browser that cannot drop the token is not an error.
+    await _gateway.deleteToken();
     return const Right(WebPushStatus.unknown);
   }
 }

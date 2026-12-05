@@ -9,12 +9,7 @@ Future<WebPushStatus> registerBrowserPush(
   StaffWebPushGateway gateway,
   StaffPushTokenRepository repository,
 ) async {
-  final String? token;
-  try {
-    token = await gateway.token();
-  } on Object {
-    return WebPushStatus.failed;
-  }
+  final token = (await gateway.token()).getOrElse(() => null);
   if (token == null || token.trim().isEmpty) return WebPushStatus.failed;
   final result = await repository.register(token.trim());
   return result.fold(
