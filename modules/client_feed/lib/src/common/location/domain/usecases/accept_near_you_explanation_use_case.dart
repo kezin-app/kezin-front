@@ -1,3 +1,4 @@
+import 'package:client_feed/src/common/location/domain/entities/device_location_permission.dart';
 import 'package:client_feed/src/common/location/domain/entities/near_you_outcome.dart';
 import 'package:client_feed/src/common/location/domain/repositories/device_location_repository.dart';
 import 'package:client_feed/src/common/location/domain/repositories/near_you_preferences_repository.dart';
@@ -18,12 +19,15 @@ class AcceptNearYouExplanationUseCase
 
   @override
   FutureEither<NearYouOutcome> call(NoParams params) async {
-    try {
-      await _preferences.markExplained();
-      final permission = await _location.request();
-      return Right(await locateNearYou(_location, permission));
-    } on Object {
-      return const Right(NearYouNeedsDistrict());
-    }
+    // Whatever the device cannot do falls back to choosing a district.
+    final explained = await _preferences.markExplained();
+    if (explained.isLeft()) return const Right(NearYouNeedsDistrict());
+    final requested = await _location.request();
+    final permission = requested.fold<DeviceLocationPermission?>(
+      (_) => null,
+      (permission) => permission,
+    );
+    if (permission == null) return const Right(NearYouNeedsDistrict());
+    return Right(await locateNearYou(_location, permission));
   }
 }
