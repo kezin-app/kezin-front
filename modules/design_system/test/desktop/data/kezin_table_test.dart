@@ -1093,5 +1093,55 @@ void main() {
       await _pump(tester, header(), width: 320);
       expect(tester.takeException(), isNull);
     });
+
+    testWidgets('actions hug their labels on a wide header', (tester) async {
+      await _pump(
+        tester,
+        SizedBox(width: 1120, child: header()),
+        width: 1200,
+      );
+      final button = tester.getSize(find.widgetWithText(KezinButton, 'Add'));
+      expect(button.width, lessThan(1120 / 4));
+    });
+
+    testWidgets('a label longer than the actions share: no overflow', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        SizedBox(
+          width: 328,
+          child: KezinTableHeader(
+            title: 'Action log',
+            description: 'Every action of staff and of the system.',
+            recordCount: 48,
+            actions: [
+              KezinButton(
+                label: 'Refresh',
+                type: KezinButtonType.text,
+                onPressed: () {},
+              ),
+              KezinButton(
+                label: 'Filters (on) with a much longer label',
+                type: KezinButtonType.outlined,
+                expand: false,
+                onPressed: () {},
+              ),
+            ],
+          ),
+        ),
+        width: 400,
+      );
+      expect(tester.takeException(), isNull);
+      final header = tester.getRect(find.byType(KezinTableHeader));
+      for (final label in [
+        'Refresh',
+        'Filters (on) with a much longer label',
+      ]) {
+        final button = tester.getRect(find.widgetWithText(KezinButton, label));
+        expect(button.right, lessThanOrEqualTo(header.right));
+        expect(button.width, isPositive);
+      }
+    });
   });
 }
