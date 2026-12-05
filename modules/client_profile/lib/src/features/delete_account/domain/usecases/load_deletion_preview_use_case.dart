@@ -4,7 +4,6 @@ import 'package:client_profile/src/features/delete_account/domain/analytics/acco
 import 'package:client_profile/src/features/delete_account/domain/entities/deletion_preview.dart';
 import 'package:client_profile/src/features/delete_account/domain/repositories/account_deletion_repository.dart';
 import 'package:core/core.dart';
-import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 
 /// Loads the consequences of deleting the account (BRQ-02 S5 step 1). A
@@ -17,25 +16,15 @@ class LoadDeletionPreviewUseCase extends UseCase<DeletionPreview, NoParams> {
 
   @override
   FutureEither<DeletionPreview> call(NoParams params) async {
-    try {
-      final result = await _repository.preview();
-      result.fold(
-        (failure) => unawaited(
-          Analytics.track(
-            AccountDeletionUseCaseEvent.failure('preview', failure),
-          ),
-        ),
-        (_) {},
-      );
-      return result;
-    } on Object {
-      final failure = UnknownFailure(source: '$runtimeType');
-      unawaited(
+    final result = await _repository.preview();
+    result.fold(
+      (failure) => unawaited(
         Analytics.track(
           AccountDeletionUseCaseEvent.failure('preview', failure),
         ),
-      );
-      return Left(failure);
-    }
+      ),
+      (_) {},
+    );
+    return result;
   }
 }

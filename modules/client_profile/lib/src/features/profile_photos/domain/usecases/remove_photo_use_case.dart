@@ -19,28 +19,20 @@ class RemovePhotoUseCase extends UseCase<Unit, PhotoKind> {
 
   @override
   FutureEither<Unit> call(PhotoKind params) async {
-    try {
-      final result = await _repository.remove(params);
-      return result.fold<Either<Failure, Unit>>(
-        (failure) {
-          unawaited(
-            Analytics.track(
-              ProfilePhotosUseCaseEvent.failure('remove', failure),
-            ),
-          );
-          return Left(failure);
-        },
-        (_) {
-          _changes.notify();
-          return const Right(unit);
-        },
-      );
-    } on Object {
-      final failure = UnknownFailure(source: '$runtimeType');
-      unawaited(
-        Analytics.track(ProfilePhotosUseCaseEvent.failure('remove', failure)),
-      );
-      return Left(failure);
-    }
+    final result = await _repository.remove(params);
+    return result.fold<Either<Failure, Unit>>(
+      (failure) {
+        unawaited(
+          Analytics.track(
+            ProfilePhotosUseCaseEvent.failure('remove', failure),
+          ),
+        );
+        return Left(failure);
+      },
+      (_) {
+        _changes.notify();
+        return const Right(unit);
+      },
+    );
   }
 }

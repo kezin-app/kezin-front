@@ -4,7 +4,6 @@ import 'package:client_profile/src/features/data_export/domain/analytics/data_ex
 import 'package:client_profile/src/features/data_export/domain/entities/data_export.dart';
 import 'package:client_profile/src/features/data_export/domain/repositories/data_export_repository.dart';
 import 'package:core/core.dart';
-import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 
 /// Requests a copy of the personal data (BRQ-02 S6 step 1, R8, A10). Within
@@ -18,21 +17,13 @@ class RequestDataExportUseCase extends UseCase<DataExport, NoParams> {
 
   @override
   FutureEither<DataExport> call(NoParams params) async {
-    try {
-      final result = await _repository.request();
-      result.fold(
-        (failure) => unawaited(
-          Analytics.track(DataExportUseCaseEvent.failure('request', failure)),
-        ),
-        (_) {},
-      );
-      return result;
-    } on Object {
-      final failure = UnknownFailure(source: '$runtimeType');
-      unawaited(
+    final result = await _repository.request();
+    result.fold(
+      (failure) => unawaited(
         Analytics.track(DataExportUseCaseEvent.failure('request', failure)),
-      );
-      return Left(failure);
-    }
+      ),
+      (_) {},
+    );
+    return result;
   }
 }

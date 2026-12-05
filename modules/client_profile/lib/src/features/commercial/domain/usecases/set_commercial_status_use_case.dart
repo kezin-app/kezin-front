@@ -21,24 +21,18 @@ class SetCommercialStatusUseCase extends UseCase<Unit, bool> {
 
   @override
   FutureEither<Unit> call(bool params) async {
-    try {
-      final result = await _repository.set(isCommercial: params);
-      return result.fold<Either<Failure, Unit>>(
-        (failure) {
-          unawaited(
-            Analytics.track(SetCommercialUseCaseEvent.failure(failure)),
-          );
-          return Left(failure);
-        },
-        (_) {
-          _changes.notify();
-          return const Right(unit);
-        },
-      );
-    } on Object {
-      final failure = UnknownFailure(source: '$runtimeType');
-      unawaited(Analytics.track(SetCommercialUseCaseEvent.failure(failure)));
-      return Left(failure);
-    }
+    final result = await _repository.set(isCommercial: params);
+    return result.fold<Either<Failure, Unit>>(
+      (failure) {
+        unawaited(
+          Analytics.track(SetCommercialUseCaseEvent.failure(failure)),
+        );
+        return Left(failure);
+      },
+      (_) {
+        _changes.notify();
+        return const Right(unit);
+      },
+    );
   }
 }

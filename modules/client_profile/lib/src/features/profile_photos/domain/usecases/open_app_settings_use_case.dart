@@ -11,12 +11,5 @@ class OpenAppSettingsUseCase extends UseCase<Unit, NoParams> {
   final AppSettingsOpener _opener;
 
   @override
-  FutureEither<Unit> call(NoParams params) async {
-    try {
-      await _opener.open();
-      return const Right(unit);
-    } on Object {
-      return Left(UnknownFailure(source: '$runtimeType'));
-    }
-  }
+  FutureEither<Unit> call(NoParams params) => _opener.open();
 }

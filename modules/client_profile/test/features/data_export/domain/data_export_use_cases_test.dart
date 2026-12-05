@@ -90,7 +90,9 @@ void main() {
 
     test('opens the fresh signed link', () async {
       when(() => repo.downloadLink(any())).thenAnswer((_) async => Right(link));
-      when(() => launcher.open(any())).thenAnswer((_) async => true);
+      when(
+        () => launcher.open(any()),
+      ).thenAnswer((_) async => const Right(unit));
 
       final result = await OpenDataExportUseCase(repo, launcher)('e-1');
 
@@ -100,7 +102,9 @@ void main() {
 
     test('a link the system cannot open is a failure', () async {
       when(() => repo.downloadLink(any())).thenAnswer((_) async => Right(link));
-      when(() => launcher.open(any())).thenAnswer((_) async => false);
+      when(() => launcher.open(any())).thenAnswer(
+        (_) async => const Left(ExportLinkNotOpenedFailure(source: 'launcher')),
+      );
 
       final failure = (await OpenDataExportUseCase(repo, launcher)('e-1'))
           .swap()

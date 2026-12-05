@@ -17,27 +17,19 @@ class RevokeSessionUseCase extends UseCase<Unit, String> {
 
   @override
   FutureEither<Unit> call(String params) async {
-    try {
-      final result = await _repository.revoke(params);
-      return result.fold<Either<Failure, Unit>>(
-        (failure) {
-          // `SESSION_NOT_FOUND`: another device or the server ended it.
-          if (failure.details?.errorCode == 'SESSION_NOT_FOUND') {
-            return const Right(unit);
-          }
-          unawaited(
-            Analytics.track(SessionsUseCaseEvent.failure('revoke', failure)),
-          );
-          return Left(failure);
-        },
-        Right.new,
-      );
-    } on Object {
-      final failure = UnknownFailure(source: '$runtimeType');
-      unawaited(
-        Analytics.track(SessionsUseCaseEvent.failure('revoke', failure)),
-      );
-      return Left(failure);
-    }
+    final result = await _repository.revoke(params);
+    return result.fold<Either<Failure, Unit>>(
+      (failure) {
+        // `SESSION_NOT_FOUND`: another device or the server ended it.
+        if (failure.details?.errorCode == 'SESSION_NOT_FOUND') {
+          return const Right(unit);
+        }
+        unawaited(
+          Analytics.track(SessionsUseCaseEvent.failure('revoke', failure)),
+        );
+        return Left(failure);
+      },
+      Right.new,
+    );
   }
 }
