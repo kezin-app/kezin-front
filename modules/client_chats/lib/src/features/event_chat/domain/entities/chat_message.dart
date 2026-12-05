@@ -6,10 +6,7 @@ enum ChatDelivery { sending, sent, failed }
 
 /// One item of the chat history (contract `ChatMessage`).
 sealed class ChatMessage extends Equatable {
-  const ChatMessage({
-    required this.messageId,
-    required this.createdAt,
-  });
+  const ChatMessage({required this.messageId, required this.createdAt});
 
   final String messageId;
   final DateTime createdAt;

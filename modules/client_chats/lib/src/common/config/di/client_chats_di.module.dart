@@ -102,10 +102,7 @@ class ClientChatsPackageModule extends _i526.MicroPackageModule {
       ),
     );
     gh.factoryParam<_i884.ChatBloc, String, dynamic>(
-      (
-        eventId,
-        _,
-      ) => _i884.ChatBloc(
+      (eventId, _) => _i884.ChatBloc(
         eventId,
         gh<_i18.OpenChatUseCase>(),
         gh<_i110.LoadOlderMessagesUseCase>(),

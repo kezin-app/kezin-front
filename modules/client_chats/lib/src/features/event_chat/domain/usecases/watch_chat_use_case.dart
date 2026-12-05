@@ -2,15 +2,14 @@ import 'package:client_chats/src/features/event_chat/domain/entities/chat_live_e
 import 'package:client_chats/src/features/event_chat/domain/entities/chat_message.dart';
 import 'package:client_chats/src/features/event_chat/domain/repositories/chat_repository.dart';
 import 'package:client_chats/src/features/event_chat/domain/repositories/chat_socket_gateway.dart';
+import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared/shared.dart';
 
 class WatchChatParams extends Equatable {
-  const WatchChatParams({
-    required this.chatId,
-    required this.lastCreatedAt,
-  });
+  const WatchChatParams({required this.chatId, required this.lastCreatedAt});
 
   final String chatId;
 
@@ -30,26 +29,33 @@ class WatchChatParams extends Equatable {
 /// access (revoked, or an account that may not use chats). Duplicates are the
 /// bloc's to drop: it compares message ids.
 @lazySingleton
-class WatchChatUseCase {
+class WatchChatUseCase
+    implements StreamUseCase<ChatLiveEvent, WatchChatParams> {
   WatchChatUseCase(this._chats, this._socket, this._unread);
 
   final ChatRepository _chats;
   final ChatSocketGateway _socket;
   final ChatUnreadTracker _unread;
 
-  Stream<ChatLiveEvent> call(WatchChatParams params) async* {
-    await for (final event in _socket.watch(params.chatId)) {
+  @override
+  StreamEither<ChatLiveEvent> connect(WatchChatParams params) async* {
+    await for (final item in _socket.watch(params.chatId)) {
+      final event = item.fold<ChatLiveEvent?>((_) => null, (event) => event);
       if (event is ChatLiveUnreadChanged) {
         _unread.setCount(event.eventId, event.unreadCount);
       }
-      yield event;
+      yield item;
       if (event is ChatLiveConnected) {
         final missed = await _catchUp(params);
-        if (missed.isNotEmpty) yield ChatLiveCaughtUp(missed);
+        if (missed.isNotEmpty) yield Right(ChatLiveCaughtUp(missed));
       }
       if (event is ChatLiveMembershipRevoked) return;
     }
   }
+
+  // The listener's cancel releases the socket.
+  @override
+  Future<void> disconnect() async {}
 
   Future<List<ChatMessage>> _catchUp(WatchChatParams params) async {
     final after = params.lastCreatedAt();

@@ -5,6 +5,7 @@ import 'package:client_chats/src/features/event_chat/data/mappers/chat_frame_map
 import 'package:client_chats/src/features/event_chat/domain/entities/chat_live_event.dart';
 import 'package:client_chats/src/features/event_chat/domain/repositories/chat_socket_gateway.dart';
 import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:uuid/uuid.dart';
@@ -32,14 +33,14 @@ class WebSocketChatGateway implements ChatSocketGateway {
   final Duration maxBackoff;
 
   @override
-  Stream<ChatLiveEvent> watch(String chatId) async* {
+  StreamEither<ChatLiveEvent> watch(String chatId) async* {
     var backoff = firstBackoff;
     while (true) {
       var revoked = false;
       try {
         await for (final event in _attempt(chatId)) {
           if (event is ChatLiveConnected) backoff = firstBackoff;
-          yield event;
+          yield Right(event);
           if (event is ChatLiveMembershipRevoked) {
             revoked = true;
             break;
@@ -49,7 +50,7 @@ class WebSocketChatGateway implements ChatSocketGateway {
         // A refused or failed connection is retried below.
       }
       if (revoked) return;
-      yield const ChatLiveDisconnected();
+      yield const Right(ChatLiveDisconnected());
       await Future<void>.delayed(backoff);
       backoff = backoff * 2 > maxBackoff ? maxBackoff : backoff * 2;
     }

@@ -27,7 +27,11 @@ void main() {
         () => Stream.fromIterable([const ChatLiveConnected()]),
       ], calls);
 
-      final events = await gateway.watch('c-1').take(5).toList();
+      final events = await gateway
+          .watch('c-1')
+          .take(5)
+          .map((e) => e.getOrElse(() => throw StateError('left')))
+          .toList();
 
       expect(events, const [
         ChatLiveConnected(),
@@ -48,7 +52,10 @@ void main() {
         ]),
       ], calls);
 
-      final events = await gateway.watch('c-1').toList();
+      final events = await gateway
+          .watch('c-1')
+          .map((e) => e.getOrElse(() => throw StateError('left')))
+          .toList();
 
       expect(events, const [ChatLiveConnected(), ChatLiveMembershipRevoked()]);
       expect(calls, hasLength(1));

@@ -19,16 +19,20 @@ class _MemoryPending implements PendingMessageRepository {
   final Map<String, PendingChatMessage> items = {};
 
   @override
-  Future<List<PendingChatMessage>> listFor(String chatId) async =>
-      items.values.where((m) => m.chatId == chatId).toList();
+  FutureEither<List<PendingChatMessage>> listFor(String chatId) async =>
+      Right(items.values.where((m) => m.chatId == chatId).toList());
 
   @override
-  Future<void> save(PendingChatMessage message) async =>
-      items[message.clientMessageId] = message;
+  FutureEither<Unit> save(PendingChatMessage message) async {
+    items[message.clientMessageId] = message;
+    return const Right(unit);
+  }
 
   @override
-  Future<void> remove(String clientMessageId) async =>
-      items.remove(clientMessageId);
+  FutureEither<Unit> remove(String clientMessageId) async {
+    items.remove(clientMessageId);
+    return const Right(unit);
+  }
 }
 
 ChatUserMessage _stored(String id, {String? key}) => ChatUserMessage(
@@ -66,16 +70,11 @@ void main() {
     SendChatMessageUseCase build() => SendChatMessageUseCase(chats, pending);
 
     test('keeps the copy while sending and drops it once stored', () async {
-      when(
-        () => chats.sendMessage(
-          'c-1',
-          clientMessageId: 'k-1',
-          text: 'Hi',
-        ),
-      ).thenAnswer((_) async {
-        expect(pending.items, contains('k-1'));
-        return Right(_stored('m-1', key: 'k-1'));
-      });
+      when(() => chats.sendMessage('c-1', clientMessageId: 'k-1', text: 'Hi'))
+          .thenAnswer((_) async {
+            expect(pending.items, contains('k-1'));
+            return Right(_stored('m-1', key: 'k-1'));
+          });
 
       final result = await build()(
         const SendChatMessageParams(
@@ -153,9 +152,8 @@ void main() {
         when(() => chats.getByEvent('e-1'))
             .thenAnswer((_) async => const Right(_chat));
         when(() => chats.listMessages('c-1')).thenAnswer(
-          (_) async => Right(
-            ChatHistoryPage(messages: [_stored('m-1')], hasMore: true),
-          ),
+          (_) async =>
+              Right(ChatHistoryPage(messages: [_stored('m-1')], hasMore: true)),
         );
         when(() => chats.updateReadMarker('c-1', 'm-1'))
             .thenAnswer((_) async => const Right(0));
@@ -189,9 +187,8 @@ void main() {
       when(() => chats.getByEvent('e-1'))
           .thenAnswer((_) async => const Right(_chat));
       when(() => chats.listMessages('c-1')).thenAnswer(
-        (_) async => Right(
-          ChatHistoryPage(messages: [_stored('m-1')], hasMore: false),
-        ),
+        (_) async =>
+            Right(ChatHistoryPage(messages: [_stored('m-1')], hasMore: false)),
       );
       when(() => chats.updateReadMarker('c-1', 'm-1')).thenAnswer(
         (_) async => const Left(NoConnectionFailure(source: 'test')),
@@ -201,10 +198,7 @@ void main() {
         'e-1',
       );
 
-      expect(
-        result.getOrElse(() => throw StateError('')).chat.unreadCount,
-        3,
-      );
+      expect(result.getOrElse(() => throw StateError('')).chat.unreadCount, 3);
     });
   });
 }

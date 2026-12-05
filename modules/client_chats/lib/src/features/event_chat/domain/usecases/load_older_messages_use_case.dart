@@ -27,8 +27,5 @@ class LoadOlderMessagesUseCase
 
   @override
   FutureEither<ChatHistoryPage> call(LoadOlderParams params) =>
-      _chats.listMessages(
-        params.chatId,
-        before: params.before,
-      );
+      _chats.listMessages(params.chatId, before: params.before);
 }

@@ -38,18 +38,19 @@ void main() {
         ),
       );
       when(() => socket.watch('c-1')).thenAnswer(
-        (_) => Stream.fromIterable([
+        (_) => Stream<ChatLiveEvent>.fromIterable([
           const ChatLiveConnected(),
           ChatLiveMessage(_message('m-1', 5)),
           const ChatLiveDisconnected(),
           const ChatLiveConnected(),
-        ]),
+        ]).map(Right.new),
       );
       final watch = WatchChatUseCase(chats, socket, ChatUnreadTracker());
 
-      final events = await watch(
-        WatchChatParams(chatId: 'c-1', lastCreatedAt: () => after),
-      ).toList();
+      final events = await watch
+          .connect(WatchChatParams(chatId: 'c-1', lastCreatedAt: () => after))
+          .map((e) => e.getOrElse(() => throw StateError('left')))
+          .toList();
 
       expect(events.whereType<ChatLiveConnected>(), hasLength(2));
       expect(events.whereType<ChatLiveCaughtUp>(), hasLength(2));
@@ -62,16 +63,17 @@ void main() {
     test('stops when the member loses access', () async {
       final socket = _MockSocket();
       when(() => socket.watch('c-1')).thenAnswer(
-        (_) => Stream.fromIterable([
+        (_) => Stream<ChatLiveEvent>.fromIterable([
           const ChatLiveMembershipRevoked(),
           const ChatLiveConnected(),
-        ]),
+        ]).map(Right.new),
       );
       final watch = WatchChatUseCase(_MockChats(), socket, ChatUnreadTracker());
 
-      final events = await watch(
-        WatchChatParams(chatId: 'c-1', lastCreatedAt: () => null),
-      ).toList();
+      final events = await watch
+          .connect(WatchChatParams(chatId: 'c-1', lastCreatedAt: () => null))
+          .map((e) => e.getOrElse(() => throw StateError('left')))
+          .toList();
 
       expect(events, [const ChatLiveMembershipRevoked()]);
     });
