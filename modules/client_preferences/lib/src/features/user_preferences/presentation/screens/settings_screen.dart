@@ -58,8 +58,9 @@ class SettingsScreen extends StatelessWidget implements AutoRouteWrapper {
             onAppearanceTap: () => unawaited(
               context.router.push(const UserPreferencesAppearanceRoute()),
             ),
-            onNotificationsTap: () => unawaited(
-              context.router.push(const UserPreferencesNotificationsRoute()),
+            // The notification settings of Story 110.4.
+            onNotificationsTap: () => context.openClientRoute(
+              const NotificationSettingsRouteContract(),
             ),
             onDownloadData: () =>
                 context.openClientRoute(const DataExportRouteContract()),

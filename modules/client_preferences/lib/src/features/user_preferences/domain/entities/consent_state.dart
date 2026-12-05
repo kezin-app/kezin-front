@@ -7,6 +7,7 @@ class ConsentState extends Equatable {
     required this.granted,
     required this.documents,
     this.changedAt,
+    this.resetForNewText = false,
   });
 
   final bool granted;
@@ -15,12 +16,16 @@ class ConsentState extends Equatable {
   final List<ConsentDocument> documents;
   final DateTime? changedAt;
 
+  /// Withdrawn because its text changed materially (BRQ-10 A8).
+  final bool resetForNewText;
+
   ConsentState copyWith({bool? granted}) => ConsentState(
     granted: granted ?? this.granted,
     documents: documents,
     changedAt: changedAt,
+    resetForNewText: resetForNewText && granted != true,
   );
 
   @override
-  List<Object?> get props => [granted, documents, changedAt];
+  List<Object?> get props => [granted, documents, changedAt, resetForNewText];
 }

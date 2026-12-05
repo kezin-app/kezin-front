@@ -99,8 +99,9 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                     const _CommercialGroup(),
                     MyRequestsRow(onTap: () => push(const MyRequestsRoute())),
                     UserPreferencesItemsList(
-                      onNotificationsTap: () =>
-                          push(const UserPreferencesNotificationsRoute()),
+                      onNotificationsTap: () => context.openClientRoute(
+                        const NotificationSettingsRouteContract(),
+                      ),
                       onAppearanceTap: () =>
                           push(const UserPreferencesAppearanceRoute()),
                       onLanguageTap: () =>

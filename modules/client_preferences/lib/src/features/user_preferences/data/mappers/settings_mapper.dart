@@ -18,6 +18,7 @@ extension ConsentStateMapper on UserConsentState {
         ),
     ],
     changedAt: changedAt,
+    resetForNewText: resetDueToTextChange,
   );
 }
 

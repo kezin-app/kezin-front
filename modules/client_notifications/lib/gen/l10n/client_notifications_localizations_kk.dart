@@ -68,4 +68,96 @@ class ClientNotificationsLocalizationsKk
 
   @override
   String get pushDeniedOpenSettings => 'Параметрлерді ашу';
+
+  @override
+  String get notificationSettingsTitle => 'Хабарландыру параметрлері';
+
+  @override
+  String get notificationSettingsOpen => 'Хабарландыру параметрлері';
+
+  @override
+  String get notificationSettingsSaveFailed =>
+      'Сақтау мүмкін болмады. Қайталап көріңіз.';
+
+  @override
+  String get notificationSettingsOptionalHeader => 'Өзіңіз таңдайсыз';
+
+  @override
+  String get notificationSettingsOptionalFooter =>
+      'Өшірілген түр бойынша пуш келмейді және «Хабарландыруларда» жазба болмайды.';
+
+  @override
+  String get notificationSettingsLockedHeader => 'Әрқашан қосулы';
+
+  @override
+  String get notificationSettingsLockedFooter =>
+      'Олар аккаунтыңызға, өтінімдеріңізге және кездесулердегі өзгерістерге қатысты, сондықтан өшірілмейді.';
+
+  @override
+  String get notificationSettingsAlwaysOn => 'Қосулы';
+
+  @override
+  String get notificationSettingsMarketingLabel => 'Ұсыныстар мен жаңалықтар';
+
+  @override
+  String notificationSettingsMarketingDescription(int count) {
+    return 'Кездесулер іріктемесі мен Kezin жаңалықтары, 7 күнде $count реттен артық емес.';
+  }
+
+  @override
+  String get notificationSettingsMarketingResetTitle =>
+      'Бұл келісімді жаңарттық';
+
+  @override
+  String get notificationSettingsMarketingResetMessage =>
+      'Мәтіні өзгергендіктен, ол өшірілді. Ұсыныстар мен жаңалықтарды алғыңыз келсе, қайта белгілеңіз.';
+
+  @override
+  String get notificationTypeJoinRequests => 'Менің кездесулеріме өтінімдер';
+
+  @override
+  String get notificationTypeRequestAnswers => 'Өтінімдеріме жауаптар';
+
+  @override
+  String get notificationTypeWaitlist => 'Күту тізімінен орын';
+
+  @override
+  String get notificationTypeEventChanged => 'Кездесулердегі өзгерістер';
+
+  @override
+  String get notificationTypeEventCancelled => 'Кездесулердің тоқтатылуы';
+
+  @override
+  String get notificationTypeReminder24h => 'Бір күн бұрын еске салу';
+
+  @override
+  String get notificationTypeReminder2h => '2 сағат бұрын еске салу';
+
+  @override
+  String get notificationTypeEventReview => 'Менің кездесулерімнің жариялануы';
+
+  @override
+  String get notificationTypeChat => 'Чаттағы хабарлар';
+
+  @override
+  String get notificationTypeCases => 'Менің шағымдарым';
+
+  @override
+  String get notificationTypeDecisions => 'Модерация шешімдері';
+
+  @override
+  String get notificationTypeInvitations => 'Кездесулерге шақырулар';
+
+  @override
+  String get notificationTypeAccount => 'Кірулер және аккаунт';
+
+  @override
+  String get notificationTypeDataExport => 'Деректерімді жүктеу';
+
+  @override
+  String get notificationTypeCheckOff =>
+      'Кім келгенін белгілеу туралы еске салу';
+
+  @override
+  String get notificationTypeOther => 'Басқа';
 }

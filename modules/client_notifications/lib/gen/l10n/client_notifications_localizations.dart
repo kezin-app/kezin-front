@@ -205,6 +205,174 @@ abstract class ClientNotificationsLocalizations {
   /// In en, this message translates to:
   /// **'Open settings'**
   String get pushDeniedOpenSettings;
+
+  /// Story 110.4 notification settings (BRQ-10 R1, S2).
+  ///
+  /// In en, this message translates to:
+  /// **'Notification settings'**
+  String get notificationSettingsTitle;
+
+  /// Story 110.4 notification settings (BRQ-10 R1, S2).
+  ///
+  /// In en, this message translates to:
+  /// **'Notification settings'**
+  String get notificationSettingsOpen;
+
+  /// Story 110.4 notification settings (BRQ-10 R1, S2).
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the change. Try again.'**
+  String get notificationSettingsSaveFailed;
+
+  /// Story 110.4 notification settings (BRQ-10 R1, S2).
+  ///
+  /// In en, this message translates to:
+  /// **'You choose'**
+  String get notificationSettingsOptionalHeader;
+
+  /// Story 110.4 notification settings (BRQ-10 R1, S2).
+  ///
+  /// In en, this message translates to:
+  /// **'A type that is off sends no push and adds nothing to Notifications.'**
+  String get notificationSettingsOptionalFooter;
+
+  /// Story 110.4 notification settings (BRQ-10 R1, S2).
+  ///
+  /// In en, this message translates to:
+  /// **'Always on'**
+  String get notificationSettingsLockedHeader;
+
+  /// Story 110.4 notification settings (BRQ-10 R1, S2).
+  ///
+  /// In en, this message translates to:
+  /// **'These are about your account, your requests and changes to your events, so they stay on.'**
+  String get notificationSettingsLockedFooter;
+
+  /// Story 110.4 notification settings (BRQ-10 R1, S2).
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get notificationSettingsAlwaysOn;
+
+  /// Story 110.4 notification settings (BRQ-10 R1, S2).
+  ///
+  /// In en, this message translates to:
+  /// **'Recommendations and news'**
+  String get notificationSettingsMarketingLabel;
+
+  /// Consent C5 description; {count} is the 7-day limit (BRQ-10 R3).
+  ///
+  /// In en, this message translates to:
+  /// **'Event picks and Kezin news, at most {count} in 7 days.'**
+  String notificationSettingsMarketingDescription(int count);
+
+  /// Story 110.4 notification settings (BRQ-10 R1, S2).
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ve updated this consent'**
+  String get notificationSettingsMarketingResetTitle;
+
+  /// Story 110.4 notification settings (BRQ-10 R1, S2).
+  ///
+  /// In en, this message translates to:
+  /// **'Its text changed, so it was turned off. Tick the box again if you still want recommendations and news.'**
+  String get notificationSettingsMarketingResetMessage;
+
+  /// Story 110.4 notification settings (BRQ-10 R1, S2).
+  ///
+  /// In en, this message translates to:
+  /// **'Join requests to my events'**
+  String get notificationTypeJoinRequests;
+
+  /// Story 110.4 notification settings (BRQ-10 R1, S2).
+  ///
+  /// In en, this message translates to:
+  /// **'Answers to my requests'**
+  String get notificationTypeRequestAnswers;
+
+  /// Story 110.4 notification settings (BRQ-10 R1, S2).
+  ///
+  /// In en, this message translates to:
+  /// **'A place from the waitlist'**
+  String get notificationTypeWaitlist;
+
+  /// Story 110.4 notification settings (BRQ-10 R1, S2).
+  ///
+  /// In en, this message translates to:
+  /// **'Changes to my events'**
+  String get notificationTypeEventChanged;
+
+  /// Story 110.4 notification settings (BRQ-10 R1, S2).
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled events'**
+  String get notificationTypeEventCancelled;
+
+  /// Story 110.4 notification settings (BRQ-10 R1, S2).
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder a day before'**
+  String get notificationTypeReminder24h;
+
+  /// Story 110.4 notification settings (BRQ-10 R1, S2).
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder 2 hours before'**
+  String get notificationTypeReminder2h;
+
+  /// Story 110.4 notification settings (BRQ-10 R1, S2).
+  ///
+  /// In en, this message translates to:
+  /// **'Publication of my events'**
+  String get notificationTypeEventReview;
+
+  /// Story 110.4 notification settings (BRQ-10 R1, S2).
+  ///
+  /// In en, this message translates to:
+  /// **'Chat messages'**
+  String get notificationTypeChat;
+
+  /// Story 110.4 notification settings (BRQ-10 R1, S2).
+  ///
+  /// In en, this message translates to:
+  /// **'My complaints'**
+  String get notificationTypeCases;
+
+  /// Story 110.4 notification settings (BRQ-10 R1, S2).
+  ///
+  /// In en, this message translates to:
+  /// **'Moderation decisions'**
+  String get notificationTypeDecisions;
+
+  /// Story 110.4 notification settings (BRQ-10 R1, S2).
+  ///
+  /// In en, this message translates to:
+  /// **'Invitations to events'**
+  String get notificationTypeInvitations;
+
+  /// Story 110.4 notification settings (BRQ-10 R1, S2).
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-ins and account'**
+  String get notificationTypeAccount;
+
+  /// Story 110.4 notification settings (BRQ-10 R1, S2).
+  ///
+  /// In en, this message translates to:
+  /// **'Download of my data'**
+  String get notificationTypeDataExport;
+
+  /// Story 110.4 notification settings (BRQ-10 R1, S2).
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder to mark who came'**
+  String get notificationTypeCheckOff;
+
+  /// Story 110.4 notification settings (BRQ-10 R1, S2).
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get notificationTypeOther;
 }
 
 class _ClientNotificationsLocalizationsDelegate
