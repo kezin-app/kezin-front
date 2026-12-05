@@ -59,7 +59,7 @@
   "actionLogFiltersSubtitle": "Журналды орындаушы, нысан, іс немесе уақыт бойынша тарылтыңыз.",
   "actionLogFilterActor": "Орындаушы",
   "actionLogFilterAction": "Әрекет",
-  "actionLogFilterActionHelper": "Кодтың бір бөлігі, мысалы reports.case.",
+  "actionLogFilterActionHelper": "Толық код, мысалы reports.case.replied.",
   "actionLogFilterModule": "Модуль",
   "actionLogFilterObjectType": "Нысан түрі",
   "actionLogFilterObjectId": "Нысан",

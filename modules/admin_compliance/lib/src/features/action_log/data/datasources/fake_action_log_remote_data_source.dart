@@ -6,12 +6,16 @@ import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared/admin_navigation.dart';
 
-/// A seeded stand-in for the action log operations until the audits backend
-/// serves them. It plays the server: super admin, admin and moderator read,
-/// support is `FORBIDDEN`; entries are newest first, filters narrow them, an
-/// unknown entry is `AUDIT_ENTRY_NOT_FOUND`, and nothing can be written
+/// A seeded stand-in for the action log operations, used offline and in
+/// tests (`AdminBackend.fakeEnvironment`). It plays the server: super
+/// admin, admin and moderator read, support is `FORBIDDEN`; entries are
+/// newest first, filters narrow them, an unknown entry is
+/// `AUDIT_ENTRY_NOT_FOUND`, and nothing can be written
 /// (BRQ-13 R6, A17, AC6, AC13; Q-AUDITS-1).
-@LazySingleton(as: ActionLogRemoteDataSource)
+@LazySingleton(
+  as: ActionLogRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakeActionLogRemoteDataSource implements ActionLogRemoteDataSource {
   FakeActionLogRemoteDataSource(AdminStaffSessionContract session)
     : this.withClock(
@@ -82,7 +86,7 @@ class FakeActionLogRemoteDataSource implements ActionLogRemoteDataSource {
     final matching = [
       for (final entry in _seed)
         if ((actorId == null || entry.actor.userId == actorId) &&
-            (action == null || entry.action.contains(action)) &&
+            (action == null || entry.action == action) &&
             (module == null || entry.module == module) &&
             (objectType == null || entry.objectType == objectType) &&
             (objectId == null || entry.objectId == objectId) &&

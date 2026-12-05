@@ -6,6 +6,7 @@
 
 import 'dart:async' as _i687;
 
+import 'package:admin_api/admin_api.dart' as _i35;
 import 'package:admin_compliance/src/features/access_log/data/datasources/access_log_remote_data_source.dart'
     as _i932;
 import 'package:admin_compliance/src/features/access_log/data/datasources/fake_access_log_remote_data_source.dart'
@@ -103,7 +104,7 @@ import 'package:admin_compliance/src/features/legal_documents/data/datasources/f
 import 'package:admin_compliance/src/features/legal_documents/data/datasources/legal_document_remote_data_source.dart'
     as _i67;
 import 'package:admin_compliance/src/features/legal_documents/data/repositories/legal_document_repository_impl.dart'
-    as _i35;
+    as _i36;
 import 'package:admin_compliance/src/features/legal_documents/domain/repositories/legal_document_repository.dart'
     as _i626;
 import 'package:admin_compliance/src/features/legal_documents/domain/usecases/announce_legal_version_use_case.dart'
@@ -157,10 +158,19 @@ import 'package:admin_compliance/src/features/server_config/presentation/blocs/s
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared/admin_navigation.dart' as _i191;
 
+const String _fake = 'fake';
+const String _real = 'real';
+
 class AdminCompliancePackageModule extends _i526.MicroPackageModule {
   // initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
+    gh.lazySingleton<_i932.AccessLogRemoteDataSource>(
+      () => _i743.FakeAccessLogRemoteDataSource(
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+      registerFor: {_fake},
+    );
     gh.lazySingleton<_i451.GetComplianceEntriesUseCase>(
       () => _i451.GetComplianceEntriesUseCase(
         gh<_i191.AdminStaffSessionContract>(),
@@ -169,10 +179,11 @@ class AdminCompliancePackageModule extends _i526.MicroPackageModule {
     gh.factory<_i589.ComplianceHomeBloc>(
       () => _i589.ComplianceHomeBloc(gh<_i451.GetComplianceEntriesUseCase>()),
     );
-    gh.lazySingleton<_i932.AccessLogRemoteDataSource>(
-      () => _i743.FakeAccessLogRemoteDataSource(
+    gh.lazySingleton<_i1023.ActionLogRemoteDataSource>(
+      () => _i360.FakeActionLogRemoteDataSource(
         gh<_i191.AdminStaffSessionContract>(),
       ),
+      registerFor: {_fake},
     );
     gh.lazySingleton<_i873.IncidentRemoteDataSource>(
       () => _i183.FakeIncidentRemoteDataSource(
@@ -189,15 +200,18 @@ class AdminCompliancePackageModule extends _i526.MicroPackageModule {
         gh<_i786.ServerConfigRemoteDataSource>(),
       ),
     );
+    gh.lazySingleton<_i932.AccessLogRemoteDataSource>(
+      () => _i932.AccessLogRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+      registerFor: {_real},
+    );
     gh.lazySingleton<_i67.LegalDocumentRemoteDataSource>(
       () => _i136.FakeLegalDocumentRemoteDataSource(
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
     gh.lazySingleton<_i1023.ActionLogRemoteDataSource>(
-      () => _i360.FakeActionLogRemoteDataSource(
-        gh<_i191.AdminStaffSessionContract>(),
-      ),
+      () => _i1023.ActionLogRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+      registerFor: {_real},
     );
     gh.lazySingleton<_i938.AppConfigRemoteDataSource>(
       () => _i720.FakeAppConfigRemoteDataSource(
@@ -218,7 +232,7 @@ class AdminCompliancePackageModule extends _i526.MicroPackageModule {
       () => _i652.AccessLogBloc(gh<_i343.ListAccessLogUseCase>()),
     );
     gh.lazySingleton<_i626.LegalDocumentRepository>(
-      () => _i35.LegalDocumentRepositoryImpl(
+      () => _i36.LegalDocumentRepositoryImpl(
         gh<_i67.LegalDocumentRemoteDataSource>(),
       ),
     );

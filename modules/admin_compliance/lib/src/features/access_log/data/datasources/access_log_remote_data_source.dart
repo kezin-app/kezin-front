@@ -1,4 +1,5 @@
 import 'package:admin_api/admin_api.dart';
+import 'package:injectable/injectable.dart';
 
 /// `admin_audits_list_access_entries`: answers with the generated client's
 /// types or throws what it throws (a `DioException`).
@@ -15,11 +16,13 @@ abstract class AccessLogRemoteDataSource {
   });
 }
 
-/// The data source on the generated `/v1/admin` client. Not registered yet:
-/// the audits backend does not serve the log, so
-/// `FakeAccessLogRemoteDataSource` serves [AccessLogRemoteDataSource]. When
-/// the backend exists, register this one
-/// (`@Singleton(as: AccessLogRemoteDataSource)`) and drop the fake.
+/// The data source on the generated `/v1/admin` client. Registered for
+/// `AdminBackend.realEnvironment`; the seeded fake serves the same interface
+/// for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
+@LazySingleton(
+  as: AccessLogRemoteDataSource,
+  env: [AdminBackend.realEnvironment],
+)
 class AccessLogRemoteDataSourceImpl implements AccessLogRemoteDataSource {
   AccessLogRemoteDataSourceImpl(this._api);
 

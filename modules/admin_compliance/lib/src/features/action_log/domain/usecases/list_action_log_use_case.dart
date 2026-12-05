@@ -27,8 +27,10 @@ class ListActionLogParams extends Equatable {
 /// Q-AUDITS-1). Super admin, admin and moderator read it; with another role
 /// (or nobody signed in) it makes no request and fails as forbidden, the
 /// server stays the authority. A filter the server would refuse for its shape
-/// (an identifier that is not a UUID, a range that ends before it starts) is
-/// refused before any request as `VALIDATION_ERROR`.
+/// (an identifier that is not a UUID, an action that is not a whole dotted
+/// code, a module that is not a module name, a range that ends before it
+/// starts) is refused before any request as `VALIDATION_ERROR`. The server
+/// matches the action and module exactly.
 @lazySingleton
 class ListActionLogUseCase
     extends UseCase<LogPage<ActionLogEntry>, ListActionLogParams> {
@@ -39,6 +41,17 @@ class ListActionLogUseCase
     AdminStaffRole.admin,
     AdminStaffRole.moderator,
   };
+
+  /// The shape of an action code, for example `reports.case.replied`.
+  static final actionCode = RegExp(r'^[a-z_]+\.[a-z_]+\.[a-z_]+$');
+
+  /// The shape of a module name, for example `reports`.
+  static final moduleName = RegExp(r'^[a-z_]+$');
+
+  static bool _matchesOrEmpty(RegExp shape, String value, int maxLength) {
+    final text = value.trim();
+    return text.isEmpty || (text.length <= maxLength && shape.hasMatch(text));
+  }
 
   final ActionLogRepository _repository;
   final AdminStaffSessionContract _session;
@@ -57,6 +70,9 @@ class ListActionLogUseCase
     if (!LogFilterRules.isUuidOrEmpty(filter.actorId) ||
         !LogFilterRules.isUuidOrEmpty(filter.objectId) ||
         !LogFilterRules.isUuidOrEmpty(filter.caseId) ||
+        !_matchesOrEmpty(actionCode, filter.action, 80) ||
+        !_matchesOrEmpty(moduleName, filter.module, 32) ||
+        filter.objectType.trim().length > 40 ||
         (from != null && to != null && to.isBefore(from))) {
       return Left(LogFilterRules.invalid(source));
     }
