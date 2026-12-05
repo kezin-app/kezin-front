@@ -13,7 +13,8 @@ import 'package:injectable/injectable.dart';
 /// Event Location, after the catalog place name; a Private Event address
 /// goes in only for a member (R5), anyone else gets the city. Nothing is sent
 /// to Kezin servers (R6). Returns whether the entry was saved; an event
-/// without a start or end adds nothing.
+/// without a start or end adds nothing; a calendar that cannot open is a
+/// failure.
 @lazySingleton
 class AddEventToCalendarUseCase
     extends UseCase<bool, AddEventToCalendarParams> {
@@ -36,7 +37,7 @@ class AddEventToCalendarUseCase
           '${ShareEventUseCase.publicHost}/${params.languageCode}'
           '/e/${event.eventId}',
     );
-    return Right(await _calendar.add(entry));
+    return _calendar.add(entry);
   }
 
   static String? _location(EventPageDetail event) {
