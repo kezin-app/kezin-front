@@ -14,7 +14,8 @@ class PlansRepositoryImpl implements PlansRepository {
   final Map<PlanSection, List<PlanItem>> _cache = {};
 
   @override
-  List<PlanItem>? cached(PlanSection section) => _cache[section];
+  Either<Failure, List<PlanItem>?> cached(PlanSection section) =>
+      Right(_cache[section]);
 
   @override
   FutureEither<List<PlanItem>> listMyEvents(PlanSection section) async {

@@ -84,7 +84,9 @@ void main() {
     when(() => repository.listMyEvents(PlanSection.upcoming)).thenAnswer(
       (_) async => const Left(NoConnectionFailure(source: 'test')),
     );
-    when(() => repository.cached(PlanSection.upcoming)).thenReturn([early]);
+    when(
+      () => repository.cached(PlanSection.upcoming),
+    ).thenReturn(Right([early]));
 
     final list = (await useCase(params)).getOrElse(
       () => const MyEventsList(items: []),
@@ -98,7 +100,9 @@ void main() {
     when(() => repository.listMyEvents(PlanSection.upcoming)).thenAnswer(
       (_) async => const Left(NoConnectionFailure(source: 'test')),
     );
-    when(() => repository.cached(PlanSection.upcoming)).thenReturn(null);
+    when(
+      () => repository.cached(PlanSection.upcoming),
+    ).thenReturn(const Right(null));
 
     expect((await useCase(params)).isLeft(), isTrue);
   });
@@ -107,7 +111,9 @@ void main() {
     when(() => repository.listMyEvents(PlanSection.upcoming)).thenAnswer(
       (_) async => const Left(UnknownFailure(source: 'test')),
     );
-    when(() => repository.cached(PlanSection.upcoming)).thenReturn([early]);
+    when(
+      () => repository.cached(PlanSection.upcoming),
+    ).thenReturn(Right([early]));
 
     expect((await useCase(params)).isLeft(), isTrue);
   });
