@@ -36,9 +36,10 @@ class AddressSearchView extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             if (state.unavailable) ...[
-              KezinCallout(
+              KezinBanner(
                 title: l10n.eventPlaceAddressUnavailableTitle,
-                description: l10n.eventPlaceAddressUnavailableDescription,
+                message: l10n.eventPlaceAddressUnavailableDescription,
+                tone: KezinBannerTone.warning,
               ),
               const SizedBox(height: 16),
               KezinButton(

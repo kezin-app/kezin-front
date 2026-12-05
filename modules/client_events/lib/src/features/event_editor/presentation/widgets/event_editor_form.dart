@@ -206,7 +206,7 @@ class _EventEditorFormState extends State<EventEditorForm> {
               ),
             ),
             if (draft.joinPolicyAdjusted)
-              KezinCallout(title: l10n.eventEditorJoinAdjusted),
+              KezinBanner(title: l10n.eventEditorJoinAdjusted),
             KezinMultiSelect<DraftLanguage>(
               label: l10n.eventEditorLanguagesLabel,
               placeholder: l10n.eventEditorLanguagesPlaceholder,

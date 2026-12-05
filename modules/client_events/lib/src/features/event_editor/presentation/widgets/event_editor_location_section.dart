@@ -110,9 +110,10 @@ class _EventEditorLocationSectionState
           builder: (context, state) {
             final closed = state.closedPlace;
             if (closed == null) return const SizedBox.shrink();
-            return KezinCallout(
+            return KezinBanner(
               title: l10n.eventPlaceClosedAtTime,
-              description: placeHoursText(context, closed),
+              message: placeHoursText(context, closed),
+              tone: KezinBannerTone.warning,
             );
           },
         ),

@@ -49,11 +49,7 @@ class PlaceDetailView extends StatelessWidget {
                   for (final photo in photos)
                     KezinImage(
                       ratio: KezinImageRatio.sixteenNine,
-                      image: placeImage(
-                        context,
-                        photo.url,
-                        logicalWidth: 600,
-                      ),
+                      image: placeImage(context, photo.url, logicalWidth: 600),
                       alt: photo.altText ?? summary.name,
                     ),
                   Text(summary.name, style: emphasized.headlineSmall),
@@ -66,9 +62,10 @@ class PlaceDetailView extends StatelessWidget {
                   ),
                   Text(summary.addressText, style: text.bodyMedium),
                   if (summary.isClosedForEvent)
-                    KezinCallout(
+                    KezinBanner(
                       title: l10n.eventPlaceClosedAtTime,
-                      description: placeHoursText(context, summary),
+                      message: placeHoursText(context, summary),
+                      tone: KezinBannerTone.warning,
                     ),
                   Text(
                     placeHoursText(context, summary),
@@ -109,10 +106,7 @@ class PlaceDetailView extends StatelessWidget {
         ),
         Padding(
           padding: const EdgeInsets.all(16),
-          child: KezinButton(
-            label: l10n.eventPlaceChoose,
-            onPressed: onChoose,
-          ),
+          child: KezinButton(label: l10n.eventPlaceChoose, onPressed: onChoose),
         ),
       ],
     );
