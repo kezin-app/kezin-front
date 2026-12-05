@@ -12,6 +12,7 @@ import 'package:client_chats/src/features/event_chat/domain/usecases/open_chat_u
 import 'package:client_chats/src/features/event_chat/domain/usecases/send_chat_message_use_case.dart';
 import 'package:client_chats/src/features/event_chat/domain/usecases/watch_chat_use_case.dart';
 import 'package:core/core.dart';
+import 'package:dartz/dartz.dart' show Either;
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
@@ -52,7 +53,7 @@ class ChatBloc extends Bloc<ChatEvent, ChatBlocState> {
   final MarkChatReadUseCase _markRead;
   // Cancelled by _stopLive, which close() calls.
   // ignore: cancel_subscriptions
-  StreamSubscription<ChatLiveEvent>? _live;
+  StreamSubscription<Either<Failure, ChatLiveEvent>>? _live;
 
   Future<void> _onStarted(
     ChatStarted event,
@@ -90,18 +91,23 @@ class ChatBloc extends Bloc<ChatEvent, ChatBlocState> {
     final chat = state.chat;
     if (chat == null || state.status != ChatLoadStatus.ready) return;
     await _stopLive();
-    _live = _watch(
-      WatchChatParams(
-        chatId: chat.chatId,
-        lastCreatedAt: () => newestStoredAt(state.messages),
-      ),
-    ).listen((live) => add(ChatLiveReceived(live)));
+    _live = _watch
+        .connect(
+          WatchChatParams(
+            chatId: chat.chatId,
+            lastCreatedAt: () => newestStoredAt(state.messages),
+          ),
+        )
+        .listen(
+          (live) => live.fold((_) {}, (live) => add(ChatLiveReceived(live))),
+        );
   }
 
   Future<void> _stopLive() async {
     final live = _live;
     _live = null;
     await live?.cancel();
+    if (live != null) await _watch.disconnect();
   }
 
   Future<void> _onLiveReceived(
@@ -252,20 +258,17 @@ class ChatBloc extends Bloc<ChatEvent, ChatBlocState> {
         clientMessageId: key,
       ),
     );
-    result.fold(
-      (failure) => emit(_afterFailure(key, failure)),
-      (outcome) {
-        final stored = outcome.stored;
-        final without = _without(key);
-        final ChatMessage? sent =
-            stored ?? _own(key)?.withDelivery(ChatDelivery.sent);
-        emit(
-          state.copyWith(
-            messages: sent == null ? without : mergeMessages(without, [sent]),
-          ),
-        );
-      },
-    );
+    result.fold((failure) => emit(_afterFailure(key, failure)), (outcome) {
+      final stored = outcome.stored;
+      final without = _without(key);
+      final ChatMessage? sent =
+          stored ?? _own(key)?.withDelivery(ChatDelivery.sent);
+      emit(
+        state.copyWith(
+          messages: sent == null ? without : mergeMessages(without, [sent]),
+        ),
+      );
+    });
   }
 
   ChatBlocState _afterFailure(String key, Failure failure) {

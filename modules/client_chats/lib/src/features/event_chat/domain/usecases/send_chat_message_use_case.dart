@@ -70,6 +70,8 @@ class SendChatMessageUseCase
       );
     }
     final key = params.clientMessageId ?? const Uuid().v4();
+    // The device copy only serves a retry: a failed save or remove does not
+    // stop the send.
     await _pending.save(
       PendingChatMessage(
         clientMessageId: key,

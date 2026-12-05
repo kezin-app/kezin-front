@@ -11,8 +11,6 @@ class DiscardPendingMessageUseCase extends UseCase<Unit, String> {
   final PendingMessageRepository _pending;
 
   @override
-  FutureEither<Unit> call(String clientMessageId) async {
-    await _pending.remove(clientMessageId);
-    return const Right(unit);
-  }
+  FutureEither<Unit> call(String clientMessageId) =>
+      _pending.remove(clientMessageId);
 }

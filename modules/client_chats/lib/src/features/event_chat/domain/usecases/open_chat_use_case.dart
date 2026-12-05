@@ -29,9 +29,7 @@ class OpenChatUseCase extends UseCase<ChatSnapshot, String> {
     final chatFailure = chatResult.fold<Failure?>((f) => f, (_) => null);
     if (chatFailure != null) return Left(chatFailure);
     final chat = chatResult.getOrElse(() => throw StateError('unreachable'));
-    final pageResult = await _chats.listMessages(
-      chat.chatId,
-    );
+    final pageResult = await _chats.listMessages(chat.chatId);
     final pageFailure = pageResult.fold<Failure?>((f) => f, (_) => null);
     if (pageFailure != null) return Left(pageFailure);
     final page = pageResult.getOrElse(() => throw StateError('unreachable'));
@@ -52,7 +50,9 @@ class OpenChatUseCase extends UseCase<ChatSnapshot, String> {
     }
 
     _unread.setCount(chat.eventId, view.unreadCount);
-    final unsent = await _pending.listFor(chat.chatId);
+    // Unsent messages that cannot be read are not shown.
+    final unsent = (await _pending.listFor(chat.chatId))
+        .getOrElse(() => const []);
     final storedKeys = {
       for (final message in page.messages.whereType<ChatUserMessage>())
         if (message.clientMessageId != null) message.clientMessageId,

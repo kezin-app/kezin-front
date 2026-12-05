@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:client_chats/src/features/event_chat/domain/entities/pending_chat_message.dart';
 import 'package:client_chats/src/features/event_chat/domain/repositories/pending_message_repository.dart';
 import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 
 /// The unsent messages on the device's [LocalStorage], one key per message,
@@ -17,7 +18,40 @@ class LocalPendingMessageRepository implements PendingMessageRepository {
   final LocalStorage _storage;
 
   @override
-  Future<List<PendingChatMessage>> listFor(String chatId) async {
+  FutureEither<List<PendingChatMessage>> listFor(String chatId) =>
+      _guard('listFor', () => _listFor(chatId));
+
+  @override
+  FutureEither<Unit> save(PendingChatMessage message) =>
+      _guard('save', () async {
+        await _storage.write(
+          key: '$keyPrefix${message.clientMessageId}',
+          value: jsonEncode({
+            'client_message_id': message.clientMessageId,
+            'chat_id': message.chatId,
+            'text': message.text,
+            'created_at': message.createdAt.toUtc().toIso8601String(),
+          }),
+        );
+        return unit;
+      });
+
+  @override
+  FutureEither<Unit> remove(String clientMessageId) =>
+      _guard('remove', () async {
+        await _storage.delete(key: '$keyPrefix$clientMessageId');
+        return unit;
+      });
+
+  FutureEither<T> _guard<T>(String operation, Future<T> Function() body) async {
+    try {
+      return Right(await body());
+    } on Object {
+      return Left(UnknownFailure(source: '$runtimeType.$operation'));
+    }
+  }
+
+  Future<List<PendingChatMessage>> _listFor(String chatId) async {
     final all = await _storage.readAll();
     final messages = <PendingChatMessage>[];
     for (final entry in all.entries) {
@@ -28,21 +62,6 @@ class LocalPendingMessageRepository implements PendingMessageRepository {
     messages.sort((a, b) => a.createdAt.compareTo(b.createdAt));
     return messages;
   }
-
-  @override
-  Future<void> save(PendingChatMessage message) => _storage.write(
-    key: '$keyPrefix${message.clientMessageId}',
-    value: jsonEncode({
-      'client_message_id': message.clientMessageId,
-      'chat_id': message.chatId,
-      'text': message.text,
-      'created_at': message.createdAt.toUtc().toIso8601String(),
-    }),
-  );
-
-  @override
-  Future<void> remove(String clientMessageId) =>
-      _storage.delete(key: '$keyPrefix$clientMessageId');
 
   PendingChatMessage? _decode(String raw) {
     try {
