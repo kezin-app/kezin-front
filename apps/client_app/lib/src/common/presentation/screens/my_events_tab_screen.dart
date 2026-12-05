@@ -2,14 +2,15 @@ import 'package:auto_route/auto_route.dart';
 import 'package:client_app/src/common/client_app_localization_x.dart';
 import 'package:client_app/src/common/presentation/widgets/guest_tab_wall.dart';
 import 'package:client_app/src/common/presentation/widgets/main_tab_placeholder.dart';
+import 'package:client_plans/client_plans.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 /// The My events tab (BRQ-01 R18): a registration wall for a guest (R17,
-/// S11, AC21; Figma context `MyEvents`), otherwise an empty placeholder
-/// until the plans module arrives (Epic 107).
+/// S11, AC21; Figma context `MyEvents`), otherwise the lists of the plans
+/// module (Epic 107).
 @RoutePage()
 class MyEventsTabScreen extends StatelessWidget {
   const MyEventsTabScreen({super.key});
@@ -17,9 +18,10 @@ class MyEventsTabScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final guest = context.select<UserBloc, bool>(
-      (bloc) => bloc.state.user == null,
+    final userId = context.select<UserBloc, String?>(
+      (bloc) => bloc.state.user?.id,
     );
+    final guest = userId == null;
     return MainTabTickerMode(
       child: guest
           ? GuestTabWall(
@@ -32,9 +34,10 @@ class MyEventsTabScreen extends StatelessWidget {
                 l10n.myEventsWallBenefitReminders,
               ],
             )
-          : MainTabPlaceholder(
-              title: l10n.myEventsPlaceholderTitle,
-              description: l10n.myEventsPlaceholderDescription,
+          : MyEventsView(
+              ownerId: userId ?? '',
+              onFindEvent: () =>
+                  context.tabsRouter.setActiveIndex(ClientMainTab.feed.index),
             ),
     );
   }

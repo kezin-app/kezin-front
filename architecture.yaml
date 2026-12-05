@@ -26,6 +26,7 @@ groups:
     - client_chats
     - client_events
     - client_feed
+    - client_plans
     - client_preferences
     - client_profile
     - client_safety
@@ -159,6 +160,14 @@ modules:
 
   client_feed:
     path: modules/client_feed
+    allow:
+      groups:
+        - core
+        - ui
+        - shared
+
+  client_plans:
+    path: modules/client_plans
     allow:
       groups:
         - core

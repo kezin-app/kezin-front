@@ -1,0 +1,306 @@
+// ignore_for_file: deprecated_member_use
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'client_plans_localizations_en.dart';
+import 'client_plans_localizations_kk.dart';
+import 'client_plans_localizations_ru.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of ClientPlansLocalizations
+/// returned by `ClientPlansLocalizations.of(context)`.
+///
+/// Applications need to include `ClientPlansLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/client_plans_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: ClientPlansLocalizations.localizationsDelegates,
+///   supportedLocales: ClientPlansLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the ClientPlansLocalizations.supportedLocales
+/// property.
+abstract class ClientPlansLocalizations {
+  ClientPlansLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static ClientPlansLocalizations of(BuildContext context) {
+    return Localizations.of<ClientPlansLocalizations>(
+      context,
+      ClientPlansLocalizations,
+    )!;
+  }
+
+  static const LocalizationsDelegate<ClientPlansLocalizations> delegate =
+      _ClientPlansLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('kk'),
+    Locale('ru'),
+  ];
+
+  /// Title of a Draft without a title.
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled event'**
+  String get planDraftUntitled;
+
+  /// Date line of a Draft without a start.
+  ///
+  /// In en, this message translates to:
+  /// **'Date not set'**
+  String get planNoDate;
+
+  /// Date and time of an item.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · {time}'**
+  String planDateTime(DateTime date, DateTime time);
+
+  /// Day of the card stub.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String planDay(DateTime date);
+
+  /// Month of the card stub.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String planMonth(DateTime date);
+
+  /// Weekday of the card stub.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String planWeekday(DateTime date);
+
+  /// Status of a joined event.
+  ///
+  /// In en, this message translates to:
+  /// **'You are going'**
+  String get planStatusGoing;
+
+  /// Status of a join request.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent'**
+  String get planStatusPending;
+
+  /// Status on the waitlist.
+  ///
+  /// In en, this message translates to:
+  /// **'On the waitlist'**
+  String get planStatusWaitlisted;
+
+  /// Status on the waitlist with the position.
+  ///
+  /// In en, this message translates to:
+  /// **'Waitlist: place {position}'**
+  String planStatusWaitlistedPosition(int position);
+
+  /// Status of an own published event.
+  ///
+  /// In en, this message translates to:
+  /// **'You organize'**
+  String get planStatusOrganizing;
+
+  /// Status of the Draft on this device.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get planStatusDraft;
+
+  /// Status of an own event under review.
+  ///
+  /// In en, this message translates to:
+  /// **'Under review'**
+  String get planStatusUnderReview;
+
+  /// Status of a cancelled event.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get planStatusCancelled;
+
+  /// Status of a cancelled event with its reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled: {reason}'**
+  String planStatusCancelledWithReason(String reason);
+
+  /// Next action: confirm attendance (opens the event page).
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m coming'**
+  String get planActionConfirm;
+
+  /// Next action for the Organizer.
+  ///
+  /// In en, this message translates to:
+  /// **'Show QR'**
+  String get planActionShowQr;
+
+  /// Next action for a participant.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan QR'**
+  String get planActionScanQr;
+
+  /// Empty state of the upcoming list.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming events'**
+  String get planUpcomingEmptyTitle;
+
+  /// Description of the empty upcoming list.
+  ///
+  /// In en, this message translates to:
+  /// **'Events you join or organize will appear here.'**
+  String get planUpcomingEmptyDescription;
+
+  /// Opens the feed.
+  ///
+  /// In en, this message translates to:
+  /// **'Find an event'**
+  String get planFindEvent;
+
+  /// Opens the event form.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an event'**
+  String get planCreateEvent;
+
+  /// Error state title.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your events'**
+  String get planLoadErrorTitle;
+
+  /// Error state description.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again in a moment.'**
+  String get planLoadErrorDescription;
+
+  /// Offline state description.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get planOfflineDescription;
+
+  /// Banner over the cached list (BRQ-08 A9).
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. This is the list from your last visit.'**
+  String get planOfflineBanner;
+
+  /// Retries the load.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get planRetry;
+}
+
+class _ClientPlansLocalizationsDelegate
+    extends LocalizationsDelegate<ClientPlansLocalizations> {
+  const _ClientPlansLocalizationsDelegate();
+
+  @override
+  Future<ClientPlansLocalizations> load(Locale locale) {
+    return SynchronousFuture<ClientPlansLocalizations>(
+      lookupClientPlansLocalizations(locale),
+    );
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'kk', 'ru'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_ClientPlansLocalizationsDelegate old) => false;
+}
+
+ClientPlansLocalizations lookupClientPlansLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return ClientPlansLocalizationsEn();
+    case 'kk':
+      return ClientPlansLocalizationsKk();
+    case 'ru':
+      return ClientPlansLocalizationsRu();
+  }
+
+  throw FlutterError(
+    'ClientPlansLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}
