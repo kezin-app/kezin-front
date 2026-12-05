@@ -150,7 +150,9 @@ as String,
 /// @nodoc
 mixin _$FilterOptionsState {
 
- StateStatus get status; FeedFilterOptions? get options;
+ StateStatus get status;/// A retry after an error runs: the error stays on screen and its Retry
+/// button shows the loading state.
+ bool get isRetrying; FeedFilterOptions? get options;
 /// Create a copy of FilterOptionsState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -162,20 +164,20 @@ $FilterOptionsStateCopyWith<FilterOptionsState> get copyWith => _$FilterOptionsS
 @override
 bool operator ==(Object other) {
   final _this = this as FilterOptionsState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FilterOptionsState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.options, _this.options) || other.options == _this.options));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FilterOptionsState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.isRetrying, _this.isRetrying) || other.isRetrying == _this.isRetrying)&&(identical(other.options, _this.options) || other.options == _this.options));
 }
 
 
 @override
 int get hashCode {
   final _this = this as FilterOptionsState;
-  return Object.hash(runtimeType,_this.status,_this.options);
+  return Object.hash(runtimeType,_this.status,_this.isRetrying,_this.options);
 }
 
 @override
 String toString() {
   final _this = this as FilterOptionsState;
-  return 'FilterOptionsState(status: ${_this.status}, options: ${_this.options})';
+  return 'FilterOptionsState(status: ${_this.status}, isRetrying: ${_this.isRetrying}, options: ${_this.options})';
 }
 
 
@@ -186,7 +188,7 @@ abstract mixin class $FilterOptionsStateCopyWith<$Res>  {
   factory $FilterOptionsStateCopyWith(FilterOptionsState value, $Res Function(FilterOptionsState) _then) = _$FilterOptionsStateCopyWithImpl;
 @useResult
 $Res call({
- StateStatus status, FeedFilterOptions? options
+ StateStatus status, bool isRetrying, FeedFilterOptions? options
 });
 
 
@@ -203,10 +205,11 @@ class _$FilterOptionsStateCopyWithImpl<$Res>
 
 /// Create a copy of FilterOptionsState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? options = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? isRetrying = null,Object? options = freezed,}) {
   return _then(FilterOptionsState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as StateStatus,options: freezed == options ? _self.options : options // ignore: cast_nullable_to_non_nullable
+as StateStatus,isRetrying: null == isRetrying ? _self.isRetrying : isRetrying // ignore: cast_nullable_to_non_nullable
+as bool,options: freezed == options ? _self.options : options // ignore: cast_nullable_to_non_nullable
 as FeedFilterOptions?,
   ));
 }
@@ -228,10 +231,13 @@ $StateStatusCopyWith<$Res> get status {
 
 
 class _FilterOptionsState implements FilterOptionsState {
-  const _FilterOptionsState({this.status = const StateStatus.initial(), this.options});
+  const _FilterOptionsState({this.status = const StateStatus.initial(), this.isRetrying = false, this.options});
   
 
 @override@JsonKey() final  StateStatus status;
+/// A retry after an error runs: the error stays on screen and its Retry
+/// button shows the loading state.
+@override@JsonKey() final  bool isRetrying;
 @override final  FeedFilterOptions? options;
 
 /// Create a copy of FilterOptionsState
@@ -244,18 +250,18 @@ _$FilterOptionsStateCopyWith<_FilterOptionsState> get copyWith => __$FilterOptio
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FilterOptionsState&&(identical(other.status, status) || other.status == status)&&(identical(other.options, options) || other.options == options));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FilterOptionsState&&(identical(other.status, status) || other.status == status)&&(identical(other.isRetrying, isRetrying) || other.isRetrying == isRetrying)&&(identical(other.options, options) || other.options == options));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,status,options);
+    return Object.hash(runtimeType,status,isRetrying,options);
 }
 
 @override
 String toString() {
-    return 'FilterOptionsState(status: $status, options: $options)';
+    return 'FilterOptionsState(status: $status, isRetrying: $isRetrying, options: $options)';
 }
 
 
@@ -266,7 +272,7 @@ abstract mixin class _$FilterOptionsStateCopyWith<$Res> implements $FilterOption
   factory _$FilterOptionsStateCopyWith(_FilterOptionsState value, $Res Function(_FilterOptionsState) _then) = __$FilterOptionsStateCopyWithImpl;
 @override @useResult
 $Res call({
- StateStatus status, FeedFilterOptions? options
+ StateStatus status, bool isRetrying, FeedFilterOptions? options
 });
 
 
@@ -283,10 +289,11 @@ class __$FilterOptionsStateCopyWithImpl<$Res>
 
 /// Create a copy of FilterOptionsState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? options = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? isRetrying = null,Object? options = freezed,}) {
   return _then(_FilterOptionsState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as StateStatus,options: freezed == options ? _self.options : options // ignore: cast_nullable_to_non_nullable
+as StateStatus,isRetrying: null == isRetrying ? _self.isRetrying : isRetrying // ignore: cast_nullable_to_non_nullable
+as bool,options: freezed == options ? _self.options : options // ignore: cast_nullable_to_non_nullable
 as FeedFilterOptions?,
   ));
 }

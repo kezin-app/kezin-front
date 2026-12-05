@@ -13,10 +13,15 @@ class CheckOffLoadState extends StatelessWidget {
     required this.onRetry,
     required this.onBack,
     this.failure,
+    this.retrying = false,
     super.key,
   });
 
   final Failure? failure;
+
+  /// Retry runs: the error stays and its Retry button shows its loading
+  /// state.
+  final bool retrying;
   final VoidCallback onRetry;
   final VoidCallback onBack;
 
@@ -56,6 +61,7 @@ class CheckOffLoadState extends StatelessWidget {
           : failure.messageTextOrDefault(context),
       primaryActionLabel: l10n.checkOffRetry,
       onPrimaryAction: onRetry,
+      primaryActionLoading: retrying,
       secondaryActionLabel: l10n.checkOffBack,
       onSecondaryAction: onBack,
     );

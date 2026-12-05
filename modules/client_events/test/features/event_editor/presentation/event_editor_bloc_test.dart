@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:client_events/src/features/event_editor/domain/entities/draft_photo.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_edit_snapshot.dart';
@@ -430,6 +432,35 @@ void main() {
       expect(bloc.state.phase, EventEditorPhase.failed);
       expect(bloc.state.loadFailure, isNotNull);
     });
+
+    test(
+      'Retry keeps the failed phase with Retry loading until the answer',
+      () async {
+        editEventId = 'e-1';
+        when(() => loadForEdit(any())).thenAnswer(
+          (_) async => const Left(UnknownFailure(source: 'test')),
+        );
+        final bloc = build()
+          ..add(const EventEditorEvent.started(languageCode: 'en'));
+        await settle();
+
+        final answer = Completer<Either<Failure, EventEditStart>>();
+        when(() => loadForEdit(any())).thenAnswer((_) => answer.future);
+        bloc.add(const EventEditorEvent.started(languageCode: 'en'));
+        await settle();
+
+        expect(bloc.state.phase, EventEditorPhase.failed);
+        expect(bloc.state.loadFailure, isNotNull);
+        expect(bloc.state.retrying, isTrue);
+
+        answer.complete(Right(EventEditStart(snapshot: snapshot)));
+        await settle();
+
+        expect(bloc.state.phase, EventEditorPhase.editing);
+        expect(bloc.state.retrying, isFalse);
+        expect(bloc.state.loadFailure, isNull);
+      },
+    );
 
     test('save sends the edited values with the event city', () async {
       when(() => updateEvent(any())).thenAnswer(

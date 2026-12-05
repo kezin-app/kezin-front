@@ -25,7 +25,7 @@ class PrivateLinkView extends StatelessWidget {
     final l10n = context.l10n;
     return BlocBuilder<PrivateLinkBloc, PrivateLinkState>(
       builder: (context, state) {
-        if (state.loading) {
+        if (state.loading && state.loadFailure == null) {
           return const Center(
             child: KezinProgress(type: KezinProgressType.circular),
           );
@@ -36,6 +36,7 @@ class PrivateLinkView extends StatelessWidget {
             title: l10n.privateLinkLoadErrorTitle,
             description: l10n.privateLinkLoadErrorDescription,
             actionLabel: l10n.privateLinkRetry,
+            actionLoading: state.loading,
             onAction: () => context.read<PrivateLinkBloc>().add(
               const PrivateLinkEvent.started(),
             ),

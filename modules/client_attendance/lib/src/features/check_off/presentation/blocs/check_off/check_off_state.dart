@@ -13,5 +13,9 @@ sealed class CheckOffState with _$CheckOffState {
 
     /// The state of «Готово».
     @Default(StateStatus.initial()) StateStatus saveStatus,
+
+    /// A retry after an error runs: the error stays on screen and its Retry
+    /// button shows its loading state.
+    @Default(false) bool retrying,
   }) = _CheckOffState;
 }

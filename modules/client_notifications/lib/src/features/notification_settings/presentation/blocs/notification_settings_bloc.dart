@@ -36,7 +36,9 @@ class NotificationSettingsBloc
     NotificationSettingsStarted event,
     Emitter<NotificationSettingsState> emit,
   ) async {
-    emit(const NotificationSettingsState());
+    // A retry keeps the load failure, so the error stays on screen (its
+    // Retry button shows the loading state) until the answer replaces it.
+    emit(NotificationSettingsState(loadFailure: state.loadFailure));
     final result = await _load(const NoParams());
     result.fold(
       (failure) => emit(

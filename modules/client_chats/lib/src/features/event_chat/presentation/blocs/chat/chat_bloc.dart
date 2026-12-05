@@ -58,14 +58,22 @@ class ChatBloc extends Bloc<ChatEvent, ChatBlocState> {
     ChatStarted event,
     Emitter<ChatBlocState> emit,
   ) async {
-    emit(const ChatBlocState());
+    // A retry keeps the failure on screen, with Retry loading.
+    emit(
+      state.status == ChatLoadStatus.failed
+          ? state.copyWith(retrying: true)
+          : const ChatBlocState(),
+    );
     final result = await _open(eventId);
     result.fold(
       (failure) => emit(
-        state.copyWith(status: ChatLoadStatus.failed, failure: failure),
+        const ChatBlocState().copyWith(
+          status: ChatLoadStatus.failed,
+          failure: failure,
+        ),
       ),
       (snapshot) => emit(
-        state.copyWith(
+        const ChatBlocState().copyWith(
           status: ChatLoadStatus.ready,
           chat: snapshot.chat,
           messages: snapshot.messages,

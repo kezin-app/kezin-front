@@ -19,7 +19,7 @@ class NotificationSettingsContent extends StatelessWidget {
           final l10n = context.l10n;
           final data = state.data;
           if (data == null) {
-            return state.status == NotificationSettingsStatus.failed
+            return state.loadFailure != null
                 ? KezinStateView(
                     type: KezinStateViewType.error,
                     title: l10n.notificationsLoadFailedTitle,
@@ -29,6 +29,8 @@ class NotificationSettingsContent extends StatelessWidget {
                         context.read<NotificationSettingsBloc>().add(
                           const NotificationSettingsStarted(),
                         ),
+                    actionLoading:
+                        state.status == NotificationSettingsStatus.loading,
                   )
                 : const Center(
                     child: KezinProgress(type: KezinProgressType.circular),

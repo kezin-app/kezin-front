@@ -6,6 +6,10 @@ sealed class SessionsState with _$SessionsState {
     @Default(<DeviceSession>[]) List<DeviceSession> sessions,
     @Default(StateStatus.initial()) StateStatus listStatus,
 
+    /// The last failed load. Kept while a retry runs, so the error view stays
+    /// on screen with Retry loading; cleared by a successful load.
+    Failure? listFailure,
+
     /// The failure of the last revoke, shown once.
     Failure? transientActionFailure,
     String? revokingSessionId,

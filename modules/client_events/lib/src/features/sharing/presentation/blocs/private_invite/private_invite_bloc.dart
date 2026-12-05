@@ -34,15 +34,18 @@ class PrivateInviteBloc extends Bloc<PrivateInviteEvent, PrivateInviteState> {
     PrivateInviteStarted event,
     Emitter<PrivateInviteState> emit,
   ) async {
-    emit(state.copyWith(loading: true, loadFailure: null));
+    // A retry keeps the previous failure on screen, with Retry loading.
+    emit(state.copyWith(loading: true));
     final result = await _preview(PrivateLinkTokenParams(token));
     result.fold(
       (failure) => emit(
         _isInvalid(failure)
-            ? state.copyWith(loading: false, invalid: true)
+            ? state.copyWith(loading: false, invalid: true, loadFailure: null)
             : state.copyWith(loading: false, loadFailure: failure),
       ),
-      (preview) => emit(state.copyWith(loading: false, preview: preview)),
+      (preview) => emit(
+        state.copyWith(loading: false, preview: preview, loadFailure: null),
+      ),
     );
   }
 

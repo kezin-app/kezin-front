@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:client_auth/src/features/registration/data/mappers/registration_failure_mapper.dart';
 import 'package:client_auth/src/features/registration/domain/entities/registration_submission.dart';
 import 'package:client_auth/src/features/registration/domain/failures/registration_session_not_saved_failure.dart';
@@ -181,6 +183,33 @@ void main() {
       await tester.tap(find.widgetWithText(KezinButton, 'Retry'));
       await tester.pumpAndSettle();
 
+      expect(c1, findsOneWidget);
+    });
+
+    testWidgets('Retry keeps the error and shows its loading state', (
+      tester,
+    ) async {
+      when(
+        () => harness.catalogs.cities(languageCode: 'en'),
+      ).thenAnswer((_) async => const Left(NoConnectionFailure(source: 't')));
+      await harness.pump(tester);
+
+      harness.stubData();
+      final cities = Completer<Either<Failure, List<CatalogCity>>>();
+      when(
+        () => harness.catalogs.cities(languageCode: 'en'),
+      ).thenAnswer((_) => cities.future);
+      await tester.tap(find.widgetWithText(KezinButton, 'Retry'));
+      await tester.pump();
+
+      expect(find.text('Could not open the registration'), findsOneWidget);
+      expect(
+        tester.widget<KezinButton>(find.byType(KezinButton)).loading,
+        isTrue,
+      );
+
+      cities.complete(const Right([almaty]));
+      await tester.pumpAndSettle();
       expect(c1, findsOneWidget);
     });
   });

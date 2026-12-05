@@ -6,6 +6,10 @@ sealed class ReportFormState with _$ReportFormState {
     /// One per user action; a change of the content starts a new one.
     required String idempotencyKey,
     @Default(StateStatus.initial()) StateStatus loadStatus,
+
+    /// Retry after a failed load is running: the error stays on screen
+    /// with its Retry button loading.
+    @Default(false) bool retrying,
     @Default([]) List<ReportCategory> categories,
     String? categoryCode,
     @Default('') String description,

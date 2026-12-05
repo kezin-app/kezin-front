@@ -9,16 +9,19 @@ import 'package:shared/shared.dart';
 /// Someone else's profile while it loads, or after it failed with [failure]:
 /// "Profile not available" (the owner blocked the viewer, BRQ-02 A1, AC2) and
 /// "Deleted user" (A2) with Back and no retry; the offline state and any other
-/// error with Retry.
+/// error with Retry. While [retrying] the failure stays on screen and Retry
+/// shows its loading state.
 class PublicProfileLoadState extends StatelessWidget {
   const PublicProfileLoadState({
     required this.onRetry,
     required this.onBack,
     this.failure,
+    this.retrying = false,
     super.key,
   });
 
   final Failure? failure;
+  final bool retrying;
   final VoidCallback onRetry;
   final VoidCallback onBack;
 
@@ -64,6 +67,7 @@ class PublicProfileLoadState extends StatelessWidget {
           : failure.messageTextOrDefault(context),
       primaryActionLabel: l10n.ownProfileRetry,
       onPrimaryAction: onRetry,
+      primaryActionLoading: retrying,
       secondaryActionLabel: l10n.publicProfileBack,
       onSecondaryAction: onBack,
     );

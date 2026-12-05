@@ -86,22 +86,25 @@ class _Body extends StatelessWidget {
     final status = state.status;
     final failure = status is ErrorStateStatus ? status.failure : null;
     if (items == null) {
-      if (failure == null) {
+      // A retry keeps the last failure on screen with Retry loading.
+      final shown = failure ?? (status.isLoading ? state.failure : null);
+      if (shown == null) {
         return KezinAnswerPage(
           status: KezinAnswerPageStatus.loading,
           title: l10n.requestsLoadingTitle,
           description: l10n.ownProfileLoadingDescription,
         );
       }
-      final offline = failure is NoConnectionFailure;
+      final offline = shown is NoConnectionFailure;
       return KezinAnswerPage(
         status: offline
             ? KezinAnswerPageStatus.offline
             : KezinAnswerPageStatus.error,
         title: offline ? l10n.requestsOfflineTitle : l10n.requestsErrorTitle,
-        description: failure.messageTextOrDefault(context),
+        description: shown.messageTextOrDefault(context),
         primaryActionLabel: l10n.sessionsRetry,
         onPrimaryAction: () => bloc.add(const MyRequestsEvent.started()),
+        primaryActionLoading: status.isLoading,
       );
     }
     return KezinRefreshIndicator(

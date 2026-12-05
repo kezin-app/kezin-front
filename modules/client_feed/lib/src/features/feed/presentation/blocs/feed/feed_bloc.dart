@@ -31,7 +31,11 @@ class FeedBloc extends Bloc<FeedEvent, FeedState> {
       };
 
   Future<void> _onFirstPage(Emitter<FeedState> emit) async {
-    emit(const FeedState(status: StateStatus.loading()));
+    emit(
+      state.status.isError
+          ? state.copyWith(isRetrying: true)
+          : const FeedState(status: StateStatus.loading()),
+    );
     final result = await _loadFeed(const LoadFeedParams());
     result.fold(
       (failure) => emit(FeedState(status: StateStatus.error(failure))),

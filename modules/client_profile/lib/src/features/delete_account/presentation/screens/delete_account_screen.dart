@@ -89,8 +89,10 @@ class DeleteAccountScreen extends StatelessWidget implements AutoRouteWrapper {
                 ? _PreviewState(
                     failure: switch (state.previewStatus) {
                       ErrorStateStatus(:final failure) => failure,
+                      LoadingStateStatus() => state.previewFailure,
                       _ => null,
                     },
+                    retrying: state.previewStatus.isLoading,
                   )
                 : _Consequences(
                     preview: preview,
@@ -105,9 +107,13 @@ class DeleteAccountScreen extends StatelessWidget implements AutoRouteWrapper {
 }
 
 class _PreviewState extends StatelessWidget {
-  const _PreviewState({this.failure});
+  const _PreviewState({this.failure, this.retrying = false});
 
   final Failure? failure;
+
+  /// A retry runs: the failure stays on screen and Retry shows its loading
+  /// state.
+  final bool retrying;
 
   @override
   Widget build(BuildContext context) {
@@ -131,6 +137,7 @@ class _PreviewState extends StatelessWidget {
       onPrimaryAction: () => context.read<DeleteAccountBloc>().add(
         const DeleteAccountEvent.started(),
       ),
+      primaryActionLoading: retrying,
     );
   }
 }

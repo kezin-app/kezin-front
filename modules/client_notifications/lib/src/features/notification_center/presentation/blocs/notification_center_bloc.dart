@@ -40,7 +40,13 @@ class NotificationCenterBloc
     NotificationCenterStarted event,
     Emitter<NotificationCenterState> emit,
   ) async {
-    if (state.items.isEmpty) emit(const NotificationCenterState());
+    if (state.status == NotificationCenterStatus.failed) {
+      // A retry keeps the error on screen (its Retry button shows the
+      // loading state) until the answer replaces it.
+      emit(state.copyWith(status: NotificationCenterStatus.loading));
+    } else if (state.items.isEmpty) {
+      emit(const NotificationCenterState());
+    }
     final result = await _load(userId);
     result.fold(
       (failure) => emit(

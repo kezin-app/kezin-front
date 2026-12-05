@@ -40,10 +40,16 @@ class OnboardingBloc extends Bloc<OnboardingEvent, OnboardingState> {
   final FinishOnboardingUseCase _finish;
 
   Future<void> _onStarted(_Started event, Emitter<OnboardingState> emit) async {
-    emit(state.copyWith(status: const StateStatus.loading()));
+    emit(
+      state.status.isError
+          ? state.copyWith(isRetrying: true)
+          : state.copyWith(status: const StateStatus.loading()),
+    );
     final result = await _load(event.languageCode);
     result.fold(
-      (failure) => emit(state.copyWith(status: StateStatus.error(failure))),
+      (failure) => emit(
+        state.copyWith(status: StateStatus.error(failure), isRetrying: false),
+      ),
       (OnboardingData data) {
         // Earlier choices that the catalog still has come back selected.
         final cityKnown = data.cities.any((c) => c.id == data.saved.cityId);

@@ -72,6 +72,7 @@ class _FeedFilterSheetBody extends StatelessWidget {
                 ErrorStateStatus(:final failure) => failure,
                 _ => null,
               },
+              retrying: optionsState.isRetrying,
             );
           }
           return BlocBuilder<FilterPanelBloc, FilterPanelState>(
@@ -208,9 +209,12 @@ class _FeedFilterSheetBody extends StatelessWidget {
 
 /// The sheet while the options load, or when they could not be loaded.
 class _OptionsState extends StatelessWidget {
-  const _OptionsState({required this.failure});
+  const _OptionsState({required this.failure, required this.retrying});
 
   final Failure? failure;
+
+  /// Retry runs: the error stays and its button shows the loading state.
+  final bool retrying;
 
   @override
   Widget build(BuildContext context) {
@@ -227,6 +231,7 @@ class _OptionsState extends StatelessWidget {
       title: offline ? l10n.feedOfflineTitle : l10n.filtersErrorTitle,
       description: failure.messageTextOrDefault(context),
       actionLabel: l10n.feedRetry,
+      actionLoading: retrying,
       onAction: () => context.read<FilterOptionsBloc>().add(
         FilterOptionsEvent.started(
           languageCode: Localizations.localeOf(context).languageCode,

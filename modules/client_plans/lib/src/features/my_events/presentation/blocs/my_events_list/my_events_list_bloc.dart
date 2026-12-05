@@ -30,7 +30,9 @@ class MyEventsListBloc extends Bloc<MyEventsListEvent, MyEventsListState> {
     MyEventsListLoaded event,
     Emitter<MyEventsListState> emit,
   ) async {
-    emit(state.copyWith(loading: true, failure: null));
+    // A retry after a failure keeps the error on screen (its Retry button
+    // shows the loading state) until the answer replaces it.
+    emit(state.copyWith(loading: true));
     final result = await _load(LoadMyEventsParams(section, ownerId));
     result.fold(
       (failure) => emit(
@@ -39,6 +41,7 @@ class MyEventsListBloc extends Bloc<MyEventsListEvent, MyEventsListState> {
       (list) => emit(
         state.copyWith(
           loading: false,
+          failure: null,
           items: list.items,
           fromCache: list.fromCache,
         ),

@@ -79,7 +79,9 @@ String toString() {
 mixin _$RequestDetailState {
 
  StateStatus get status;/// The request; null until loaded.
- RequestDetail? get detail;
+ RequestDetail? get detail;/// The last failed load. Kept while a retry runs, so the error view stays
+/// on screen with Retry loading; cleared by a successful load.
+ Failure? get failure;
 /// Create a copy of RequestDetailState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -91,20 +93,20 @@ $RequestDetailStateCopyWith<RequestDetailState> get copyWith => _$RequestDetailS
 @override
 bool operator ==(Object other) {
   final _this = this as RequestDetailState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RequestDetailState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.detail, _this.detail) || other.detail == _this.detail));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RequestDetailState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.detail, _this.detail) || other.detail == _this.detail)&&(identical(other.failure, _this.failure) || other.failure == _this.failure));
 }
 
 
 @override
 int get hashCode {
   final _this = this as RequestDetailState;
-  return Object.hash(runtimeType,_this.status,_this.detail);
+  return Object.hash(runtimeType,_this.status,_this.detail,_this.failure);
 }
 
 @override
 String toString() {
   final _this = this as RequestDetailState;
-  return 'RequestDetailState(status: ${_this.status}, detail: ${_this.detail})';
+  return 'RequestDetailState(status: ${_this.status}, detail: ${_this.detail}, failure: ${_this.failure})';
 }
 
 
@@ -115,7 +117,7 @@ abstract mixin class $RequestDetailStateCopyWith<$Res>  {
   factory $RequestDetailStateCopyWith(RequestDetailState value, $Res Function(RequestDetailState) _then) = _$RequestDetailStateCopyWithImpl;
 @useResult
 $Res call({
- StateStatus status, RequestDetail? detail
+ StateStatus status, RequestDetail? detail, Failure? failure
 });
 
 
@@ -132,11 +134,12 @@ class _$RequestDetailStateCopyWithImpl<$Res>
 
 /// Create a copy of RequestDetailState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? detail = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? detail = freezed,Object? failure = freezed,}) {
   return _then(RequestDetailState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as StateStatus,detail: freezed == detail ? _self.detail : detail // ignore: cast_nullable_to_non_nullable
-as RequestDetail?,
+as RequestDetail?,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+as Failure?,
   ));
 }
 /// Create a copy of RequestDetailState
@@ -157,12 +160,15 @@ $StateStatusCopyWith<$Res> get status {
 
 
 class _RequestDetailState implements RequestDetailState {
-  const _RequestDetailState({this.status = const StateStatus.initial(), this.detail});
+  const _RequestDetailState({this.status = const StateStatus.initial(), this.detail, this.failure});
   
 
 @override@JsonKey() final  StateStatus status;
 /// The request; null until loaded.
 @override final  RequestDetail? detail;
+/// The last failed load. Kept while a retry runs, so the error view stays
+/// on screen with Retry loading; cleared by a successful load.
+@override final  Failure? failure;
 
 /// Create a copy of RequestDetailState
 /// with the given fields replaced by the non-null parameter values.
@@ -174,18 +180,18 @@ _$RequestDetailStateCopyWith<_RequestDetailState> get copyWith => __$RequestDeta
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RequestDetailState&&(identical(other.status, status) || other.status == status)&&(identical(other.detail, detail) || other.detail == detail));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RequestDetailState&&(identical(other.status, status) || other.status == status)&&(identical(other.detail, detail) || other.detail == detail)&&(identical(other.failure, failure) || other.failure == failure));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,status,detail);
+    return Object.hash(runtimeType,status,detail,failure);
 }
 
 @override
 String toString() {
-    return 'RequestDetailState(status: $status, detail: $detail)';
+    return 'RequestDetailState(status: $status, detail: $detail, failure: $failure)';
 }
 
 
@@ -196,7 +202,7 @@ abstract mixin class _$RequestDetailStateCopyWith<$Res> implements $RequestDetai
   factory _$RequestDetailStateCopyWith(_RequestDetailState value, $Res Function(_RequestDetailState) _then) = __$RequestDetailStateCopyWithImpl;
 @override @useResult
 $Res call({
- StateStatus status, RequestDetail? detail
+ StateStatus status, RequestDetail? detail, Failure? failure
 });
 
 
@@ -213,11 +219,12 @@ class __$RequestDetailStateCopyWithImpl<$Res>
 
 /// Create a copy of RequestDetailState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? detail = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? detail = freezed,Object? failure = freezed,}) {
   return _then(_RequestDetailState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as StateStatus,detail: freezed == detail ? _self.detail : detail // ignore: cast_nullable_to_non_nullable
-as RequestDetail?,
+as RequestDetail?,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+as Failure?,
   ));
 }
 

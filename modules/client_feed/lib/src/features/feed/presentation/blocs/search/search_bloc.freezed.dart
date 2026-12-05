@@ -349,7 +349,9 @@ as String,
 mixin _$SearchState {
 
 /// The text in the field, as typed.
- String get query; StateStatus get status; List<FeedCard> get events;/// The last loaded page, 1-based.
+ String get query; StateStatus get status;/// A retry after an error runs: the error stays on screen and its Retry
+/// button shows the loading state.
+ bool get isRetrying; List<FeedCard> get events;/// The last loaded page, 1-based.
  int get page; bool get hasNext; bool get isLoadingMore;/// Why the next page failed; Retry asks for it again.
  Failure? get loadMoreFailure;/// The recent queries of the device, newest first.
  List<String> get recents;
@@ -364,20 +366,20 @@ $SearchStateCopyWith<SearchState> get copyWith => _$SearchStateCopyWithImpl<Sear
 @override
 bool operator ==(Object other) {
   final _this = this as SearchState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SearchState&&(identical(other.query, _this.query) || other.query == _this.query)&&(identical(other.status, _this.status) || other.status == _this.status)&&const DeepCollectionEquality().equals(other.events, _this.events)&&(identical(other.page, _this.page) || other.page == _this.page)&&(identical(other.hasNext, _this.hasNext) || other.hasNext == _this.hasNext)&&(identical(other.isLoadingMore, _this.isLoadingMore) || other.isLoadingMore == _this.isLoadingMore)&&(identical(other.loadMoreFailure, _this.loadMoreFailure) || other.loadMoreFailure == _this.loadMoreFailure)&&const DeepCollectionEquality().equals(other.recents, _this.recents));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SearchState&&(identical(other.query, _this.query) || other.query == _this.query)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.isRetrying, _this.isRetrying) || other.isRetrying == _this.isRetrying)&&const DeepCollectionEquality().equals(other.events, _this.events)&&(identical(other.page, _this.page) || other.page == _this.page)&&(identical(other.hasNext, _this.hasNext) || other.hasNext == _this.hasNext)&&(identical(other.isLoadingMore, _this.isLoadingMore) || other.isLoadingMore == _this.isLoadingMore)&&(identical(other.loadMoreFailure, _this.loadMoreFailure) || other.loadMoreFailure == _this.loadMoreFailure)&&const DeepCollectionEquality().equals(other.recents, _this.recents));
 }
 
 
 @override
 int get hashCode {
   final _this = this as SearchState;
-  return Object.hash(runtimeType,_this.query,_this.status,const DeepCollectionEquality().hash(_this.events),_this.page,_this.hasNext,_this.isLoadingMore,_this.loadMoreFailure,const DeepCollectionEquality().hash(_this.recents));
+  return Object.hash(runtimeType,_this.query,_this.status,_this.isRetrying,const DeepCollectionEquality().hash(_this.events),_this.page,_this.hasNext,_this.isLoadingMore,_this.loadMoreFailure,const DeepCollectionEquality().hash(_this.recents));
 }
 
 @override
 String toString() {
   final _this = this as SearchState;
-  return 'SearchState(query: ${_this.query}, status: ${_this.status}, events: ${_this.events}, page: ${_this.page}, hasNext: ${_this.hasNext}, isLoadingMore: ${_this.isLoadingMore}, loadMoreFailure: ${_this.loadMoreFailure}, recents: ${_this.recents})';
+  return 'SearchState(query: ${_this.query}, status: ${_this.status}, isRetrying: ${_this.isRetrying}, events: ${_this.events}, page: ${_this.page}, hasNext: ${_this.hasNext}, isLoadingMore: ${_this.isLoadingMore}, loadMoreFailure: ${_this.loadMoreFailure}, recents: ${_this.recents})';
 }
 
 
@@ -388,7 +390,7 @@ abstract mixin class $SearchStateCopyWith<$Res>  {
   factory $SearchStateCopyWith(SearchState value, $Res Function(SearchState) _then) = _$SearchStateCopyWithImpl;
 @useResult
 $Res call({
- String query, StateStatus status, List<FeedCard> events, int page, bool hasNext, bool isLoadingMore, Failure? loadMoreFailure, List<String> recents
+ String query, StateStatus status, bool isRetrying, List<FeedCard> events, int page, bool hasNext, bool isLoadingMore, Failure? loadMoreFailure, List<String> recents
 });
 
 
@@ -405,11 +407,12 @@ class _$SearchStateCopyWithImpl<$Res>
 
 /// Create a copy of SearchState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? query = null,Object? status = null,Object? events = null,Object? page = null,Object? hasNext = null,Object? isLoadingMore = null,Object? loadMoreFailure = freezed,Object? recents = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? query = null,Object? status = null,Object? isRetrying = null,Object? events = null,Object? page = null,Object? hasNext = null,Object? isLoadingMore = null,Object? loadMoreFailure = freezed,Object? recents = null,}) {
   return _then(SearchState(
 query: null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as StateStatus,events: null == events ? _self.events : events // ignore: cast_nullable_to_non_nullable
+as StateStatus,isRetrying: null == isRetrying ? _self.isRetrying : isRetrying // ignore: cast_nullable_to_non_nullable
+as bool,events: null == events ? _self.events : events // ignore: cast_nullable_to_non_nullable
 as List<FeedCard>,page: null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
 as int,hasNext: null == hasNext ? _self.hasNext : hasNext // ignore: cast_nullable_to_non_nullable
 as bool,isLoadingMore: null == isLoadingMore ? _self.isLoadingMore : isLoadingMore // ignore: cast_nullable_to_non_nullable
@@ -436,12 +439,15 @@ $StateStatusCopyWith<$Res> get status {
 
 
 class _SearchState extends SearchState {
-  const _SearchState({this.query = '', this.status = const StateStatus.initial(),  List<FeedCard> events = const <FeedCard>[], this.page = 1, this.hasNext = false, this.isLoadingMore = false, this.loadMoreFailure,  List<String> recents = const <String>[]}): _events = events,_recents = recents,super._();
+  const _SearchState({this.query = '', this.status = const StateStatus.initial(), this.isRetrying = false,  List<FeedCard> events = const <FeedCard>[], this.page = 1, this.hasNext = false, this.isLoadingMore = false, this.loadMoreFailure,  List<String> recents = const <String>[]}): _events = events,_recents = recents,super._();
   
 
 /// The text in the field, as typed.
 @override@JsonKey() final  String query;
 @override@JsonKey() final  StateStatus status;
+/// A retry after an error runs: the error stays on screen and its Retry
+/// button shows the loading state.
+@override@JsonKey() final  bool isRetrying;
  final  List<FeedCard> _events;
 @override@JsonKey() List<FeedCard> get events {
   if (_events is EqualUnmodifiableListView) return _events;
@@ -475,18 +481,18 @@ _$SearchStateCopyWith<_SearchState> get copyWith => __$SearchStateCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SearchState&&(identical(other.query, query) || other.query == query)&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.events, _events)&&(identical(other.page, page) || other.page == page)&&(identical(other.hasNext, hasNext) || other.hasNext == hasNext)&&(identical(other.isLoadingMore, isLoadingMore) || other.isLoadingMore == isLoadingMore)&&(identical(other.loadMoreFailure, loadMoreFailure) || other.loadMoreFailure == loadMoreFailure)&&const DeepCollectionEquality().equals(other.recents, _recents));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SearchState&&(identical(other.query, query) || other.query == query)&&(identical(other.status, status) || other.status == status)&&(identical(other.isRetrying, isRetrying) || other.isRetrying == isRetrying)&&const DeepCollectionEquality().equals(other.events, _events)&&(identical(other.page, page) || other.page == page)&&(identical(other.hasNext, hasNext) || other.hasNext == hasNext)&&(identical(other.isLoadingMore, isLoadingMore) || other.isLoadingMore == isLoadingMore)&&(identical(other.loadMoreFailure, loadMoreFailure) || other.loadMoreFailure == loadMoreFailure)&&const DeepCollectionEquality().equals(other.recents, _recents));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,query,status,const DeepCollectionEquality().hash(_events),page,hasNext,isLoadingMore,loadMoreFailure,const DeepCollectionEquality().hash(_recents));
+    return Object.hash(runtimeType,query,status,isRetrying,const DeepCollectionEquality().hash(_events),page,hasNext,isLoadingMore,loadMoreFailure,const DeepCollectionEquality().hash(_recents));
 }
 
 @override
 String toString() {
-    return 'SearchState(query: $query, status: $status, events: $events, page: $page, hasNext: $hasNext, isLoadingMore: $isLoadingMore, loadMoreFailure: $loadMoreFailure, recents: $recents)';
+    return 'SearchState(query: $query, status: $status, isRetrying: $isRetrying, events: $events, page: $page, hasNext: $hasNext, isLoadingMore: $isLoadingMore, loadMoreFailure: $loadMoreFailure, recents: $recents)';
 }
 
 
@@ -497,7 +503,7 @@ abstract mixin class _$SearchStateCopyWith<$Res> implements $SearchStateCopyWith
   factory _$SearchStateCopyWith(_SearchState value, $Res Function(_SearchState) _then) = __$SearchStateCopyWithImpl;
 @override @useResult
 $Res call({
- String query, StateStatus status, List<FeedCard> events, int page, bool hasNext, bool isLoadingMore, Failure? loadMoreFailure, List<String> recents
+ String query, StateStatus status, bool isRetrying, List<FeedCard> events, int page, bool hasNext, bool isLoadingMore, Failure? loadMoreFailure, List<String> recents
 });
 
 
@@ -514,11 +520,12 @@ class __$SearchStateCopyWithImpl<$Res>
 
 /// Create a copy of SearchState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? query = null,Object? status = null,Object? events = null,Object? page = null,Object? hasNext = null,Object? isLoadingMore = null,Object? loadMoreFailure = freezed,Object? recents = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? query = null,Object? status = null,Object? isRetrying = null,Object? events = null,Object? page = null,Object? hasNext = null,Object? isLoadingMore = null,Object? loadMoreFailure = freezed,Object? recents = null,}) {
   return _then(_SearchState(
 query: null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as StateStatus,events: null == events ? _self._events : events // ignore: cast_nullable_to_non_nullable
+as StateStatus,isRetrying: null == isRetrying ? _self.isRetrying : isRetrying // ignore: cast_nullable_to_non_nullable
+as bool,events: null == events ? _self._events : events // ignore: cast_nullable_to_non_nullable
 as List<FeedCard>,page: null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
 as int,hasNext: null == hasNext ? _self.hasNext : hasNext // ignore: cast_nullable_to_non_nullable
 as bool,isLoadingMore: null == isLoadingMore ? _self.isLoadingMore : isLoadingMore // ignore: cast_nullable_to_non_nullable

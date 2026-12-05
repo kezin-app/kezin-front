@@ -76,7 +76,12 @@ class ProfileEditorBloc extends Bloc<ProfileEditorEvent, ProfileEditorState> {
     emit(state.copyWith(loadStatus: const StateStatus.loading()));
     final result = await _load(event.languageCode);
     result.fold(
-      (failure) => emit(state.copyWith(loadStatus: StateStatus.error(failure))),
+      (failure) => emit(
+        state.copyWith(
+          loadStatus: StateStatus.error(failure),
+          loadFailure: failure,
+        ),
+      ),
       (ProfileEditorData data) => emit(
         ProfileEditorState(
           loadStatus: const StateStatus.success(),

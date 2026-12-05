@@ -36,7 +36,11 @@ class CheckOffBloc extends Bloc<CheckOffEvent, CheckOffState> {
     CheckOffEvent event,
     Emitter<CheckOffState> emit,
   ) async {
-    emit(const CheckOffState(status: StateStatus.loading()));
+    emit(
+      state.status is ErrorStateStatus
+          ? state.copyWith(retrying: true)
+          : const CheckOffState(status: StateStatus.loading()),
+    );
     final result = await _load(AttendanceEventParams(eventId));
     result.fold(
       (failure) => emit(CheckOffState(status: StateStatus.error(failure))),

@@ -332,6 +332,7 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
                 description:
                     state.loadFailure?.messageTextOrDefault(context) ?? '',
                 primaryActionLabel: l10n.eventEditLoadRetry,
+                primaryActionLoading: state.retrying,
                 onPrimaryAction: () => bloc.add(
                   EventEditorEvent.started(
                     languageCode: Localizations.localeOf(context).languageCode,

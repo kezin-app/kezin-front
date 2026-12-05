@@ -26,7 +26,11 @@ class DistrictPickerBloc
     _Started event,
     Emitter<DistrictPickerState> emit,
   ) async {
-    emit(state.copyWith(status: const StateStatus.loading()));
+    emit(
+      state.status.isError
+          ? state.copyWith(isRetrying: true)
+          : state.copyWith(status: const StateStatus.loading()),
+    );
     final result = await _list(
       ListNearYouDistrictsParams(
         cityId: event.cityId,
@@ -34,10 +38,13 @@ class DistrictPickerBloc
       ),
     );
     result.fold(
-      (failure) => emit(state.copyWith(status: StateStatus.error(failure))),
+      (failure) => emit(
+        state.copyWith(status: StateStatus.error(failure), isRetrying: false),
+      ),
       (districts) => emit(
         state.copyWith(
           status: const StateStatus.success(),
+          isRetrying: false,
           districts: districts,
         ),
       ),

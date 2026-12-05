@@ -5,6 +5,10 @@ sealed class SettingsState with _$SettingsState {
   const factory SettingsState({
     @Default(StateStatus.initial()) StateStatus loadStatus,
 
+    /// The last failed load. Kept while a retry runs, so the error view stays
+    /// on screen with Retry loading; cleared by a successful load.
+    Failure? loadFailure,
+
     /// The values shown; null until loaded.
     SettingsData? data,
 

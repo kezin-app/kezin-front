@@ -316,7 +316,9 @@ String toString() {
 /// @nodoc
 mixin _$OnboardingState {
 
- StateStatus get status;/// The cities and interests; null until loaded.
+ StateStatus get status;/// A retry after an error runs: the error stays on screen and its Retry
+/// button shows the loading state.
+ bool get isRetrying;/// The cities and interests; null until loaded.
  OnboardingData? get data;/// The city on screen.
  String? get cityId;/// The interests on screen.
  List<String> get interestIds;/// Saving the choices.
@@ -332,20 +334,20 @@ $OnboardingStateCopyWith<OnboardingState> get copyWith => _$OnboardingStateCopyW
 @override
 bool operator ==(Object other) {
   final _this = this as OnboardingState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OnboardingState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.data, _this.data) || other.data == _this.data)&&(identical(other.cityId, _this.cityId) || other.cityId == _this.cityId)&&const DeepCollectionEquality().equals(other.interestIds, _this.interestIds)&&(identical(other.finishStatus, _this.finishStatus) || other.finishStatus == _this.finishStatus));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OnboardingState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.isRetrying, _this.isRetrying) || other.isRetrying == _this.isRetrying)&&(identical(other.data, _this.data) || other.data == _this.data)&&(identical(other.cityId, _this.cityId) || other.cityId == _this.cityId)&&const DeepCollectionEquality().equals(other.interestIds, _this.interestIds)&&(identical(other.finishStatus, _this.finishStatus) || other.finishStatus == _this.finishStatus));
 }
 
 
 @override
 int get hashCode {
   final _this = this as OnboardingState;
-  return Object.hash(runtimeType,_this.status,_this.data,_this.cityId,const DeepCollectionEquality().hash(_this.interestIds),_this.finishStatus);
+  return Object.hash(runtimeType,_this.status,_this.isRetrying,_this.data,_this.cityId,const DeepCollectionEquality().hash(_this.interestIds),_this.finishStatus);
 }
 
 @override
 String toString() {
   final _this = this as OnboardingState;
-  return 'OnboardingState(status: ${_this.status}, data: ${_this.data}, cityId: ${_this.cityId}, interestIds: ${_this.interestIds}, finishStatus: ${_this.finishStatus})';
+  return 'OnboardingState(status: ${_this.status}, isRetrying: ${_this.isRetrying}, data: ${_this.data}, cityId: ${_this.cityId}, interestIds: ${_this.interestIds}, finishStatus: ${_this.finishStatus})';
 }
 
 
@@ -356,7 +358,7 @@ abstract mixin class $OnboardingStateCopyWith<$Res>  {
   factory $OnboardingStateCopyWith(OnboardingState value, $Res Function(OnboardingState) _then) = _$OnboardingStateCopyWithImpl;
 @useResult
 $Res call({
- StateStatus status, OnboardingData? data, String? cityId, List<String> interestIds, StateStatus finishStatus
+ StateStatus status, bool isRetrying, OnboardingData? data, String? cityId, List<String> interestIds, StateStatus finishStatus
 });
 
 
@@ -373,10 +375,11 @@ class _$OnboardingStateCopyWithImpl<$Res>
 
 /// Create a copy of OnboardingState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? data = freezed,Object? cityId = freezed,Object? interestIds = null,Object? finishStatus = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? isRetrying = null,Object? data = freezed,Object? cityId = freezed,Object? interestIds = null,Object? finishStatus = null,}) {
   return _then(OnboardingState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as StateStatus,data: freezed == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
+as StateStatus,isRetrying: null == isRetrying ? _self.isRetrying : isRetrying // ignore: cast_nullable_to_non_nullable
+as bool,data: freezed == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
 as OnboardingData?,cityId: freezed == cityId ? _self.cityId : cityId // ignore: cast_nullable_to_non_nullable
 as String?,interestIds: null == interestIds ? _self.interestIds : interestIds // ignore: cast_nullable_to_non_nullable
 as List<String>,finishStatus: null == finishStatus ? _self.finishStatus : finishStatus // ignore: cast_nullable_to_non_nullable
@@ -410,10 +413,13 @@ $StateStatusCopyWith<$Res> get finishStatus {
 
 
 class _OnboardingState implements OnboardingState {
-  const _OnboardingState({this.status = const StateStatus.initial(), this.data, this.cityId,  List<String> interestIds = const <String>[], this.finishStatus = const StateStatus.initial()}): _interestIds = interestIds;
+  const _OnboardingState({this.status = const StateStatus.initial(), this.isRetrying = false, this.data, this.cityId,  List<String> interestIds = const <String>[], this.finishStatus = const StateStatus.initial()}): _interestIds = interestIds;
   
 
 @override@JsonKey() final  StateStatus status;
+/// A retry after an error runs: the error stays on screen and its Retry
+/// button shows the loading state.
+@override@JsonKey() final  bool isRetrying;
 /// The cities and interests; null until loaded.
 @override final  OnboardingData? data;
 /// The city on screen.
@@ -440,18 +446,18 @@ _$OnboardingStateCopyWith<_OnboardingState> get copyWith => __$OnboardingStateCo
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OnboardingState&&(identical(other.status, status) || other.status == status)&&(identical(other.data, data) || other.data == data)&&(identical(other.cityId, cityId) || other.cityId == cityId)&&const DeepCollectionEquality().equals(other.interestIds, _interestIds)&&(identical(other.finishStatus, finishStatus) || other.finishStatus == finishStatus));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OnboardingState&&(identical(other.status, status) || other.status == status)&&(identical(other.isRetrying, isRetrying) || other.isRetrying == isRetrying)&&(identical(other.data, data) || other.data == data)&&(identical(other.cityId, cityId) || other.cityId == cityId)&&const DeepCollectionEquality().equals(other.interestIds, _interestIds)&&(identical(other.finishStatus, finishStatus) || other.finishStatus == finishStatus));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,status,data,cityId,const DeepCollectionEquality().hash(_interestIds),finishStatus);
+    return Object.hash(runtimeType,status,isRetrying,data,cityId,const DeepCollectionEquality().hash(_interestIds),finishStatus);
 }
 
 @override
 String toString() {
-    return 'OnboardingState(status: $status, data: $data, cityId: $cityId, interestIds: $interestIds, finishStatus: $finishStatus)';
+    return 'OnboardingState(status: $status, isRetrying: $isRetrying, data: $data, cityId: $cityId, interestIds: $interestIds, finishStatus: $finishStatus)';
 }
 
 
@@ -462,7 +468,7 @@ abstract mixin class _$OnboardingStateCopyWith<$Res> implements $OnboardingState
   factory _$OnboardingStateCopyWith(_OnboardingState value, $Res Function(_OnboardingState) _then) = __$OnboardingStateCopyWithImpl;
 @override @useResult
 $Res call({
- StateStatus status, OnboardingData? data, String? cityId, List<String> interestIds, StateStatus finishStatus
+ StateStatus status, bool isRetrying, OnboardingData? data, String? cityId, List<String> interestIds, StateStatus finishStatus
 });
 
 
@@ -479,10 +485,11 @@ class __$OnboardingStateCopyWithImpl<$Res>
 
 /// Create a copy of OnboardingState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? data = freezed,Object? cityId = freezed,Object? interestIds = null,Object? finishStatus = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? isRetrying = null,Object? data = freezed,Object? cityId = freezed,Object? interestIds = null,Object? finishStatus = null,}) {
   return _then(_OnboardingState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as StateStatus,data: freezed == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
+as StateStatus,isRetrying: null == isRetrying ? _self.isRetrying : isRetrying // ignore: cast_nullable_to_non_nullable
+as bool,data: freezed == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
 as OnboardingData?,cityId: freezed == cityId ? _self.cityId : cityId // ignore: cast_nullable_to_non_nullable
 as String?,interestIds: null == interestIds ? _self._interestIds : interestIds // ignore: cast_nullable_to_non_nullable
 as List<String>,finishStatus: null == finishStatus ? _self.finishStatus : finishStatus // ignore: cast_nullable_to_non_nullable

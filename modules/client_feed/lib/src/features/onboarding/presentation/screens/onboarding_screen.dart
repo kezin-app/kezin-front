@@ -57,6 +57,7 @@ class OnboardingScreen extends StatelessWidget implements AutoRouteWrapper {
                   ErrorStateStatus(:final failure) => failure,
                   _ => null,
                 },
+                retrying: state.isRetrying,
               ),
               final data => ListView(
                 padding: const EdgeInsets.all(KezinSpacing.spacing24),
@@ -145,9 +146,12 @@ class OnboardingScreen extends StatelessWidget implements AutoRouteWrapper {
 /// Loading, or the failure of loading with Retry and "Skip": the onboarding
 /// is optional, so a catalog that cannot be read never blocks the app.
 class _LoadState extends StatelessWidget {
-  const _LoadState({this.failure});
+  const _LoadState({this.failure, this.retrying = false});
 
   final Failure? failure;
+
+  /// Retry runs: the error stays and its button shows the loading state.
+  final bool retrying;
 
   @override
   Widget build(BuildContext context) {
@@ -168,6 +172,7 @@ class _LoadState extends StatelessWidget {
       title: offline ? l10n.onboardingOfflineTitle : l10n.onboardingErrorTitle,
       description: failure.messageTextOrDefault(context),
       primaryActionLabel: l10n.onboardingRetry,
+      primaryActionLoading: retrying,
       onPrimaryAction: () => context.read<OnboardingBloc>().add(
         OnboardingEvent.started(
           languageCode: Localizations.localeOf(context).languageCode,

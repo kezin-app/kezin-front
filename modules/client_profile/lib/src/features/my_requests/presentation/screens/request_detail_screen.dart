@@ -62,8 +62,10 @@ class RequestDetailScreen extends StatelessWidget implements AutoRouteWrapper {
                 ? _LoadState(
                     failure: switch (state.status) {
                       ErrorStateStatus(:final failure) => failure,
+                      LoadingStateStatus() => state.failure,
                       _ => null,
                     },
+                    retrying: state.status.isLoading,
                   )
                 : _Detail(detail: detail),
           ),
@@ -74,9 +76,13 @@ class RequestDetailScreen extends StatelessWidget implements AutoRouteWrapper {
 }
 
 class _LoadState extends StatelessWidget {
-  const _LoadState({this.failure});
+  const _LoadState({this.failure, this.retrying = false});
 
   final Failure? failure;
+
+  /// A retry runs: the failure stays on screen and Retry shows its loading
+  /// state.
+  final bool retrying;
 
   @override
   Widget build(BuildContext context) {
@@ -100,6 +106,7 @@ class _LoadState extends StatelessWidget {
       onPrimaryAction: () => context.read<RequestDetailBloc>().add(
         const RequestDetailEvent.started(),
       ),
+      primaryActionLoading: retrying,
     );
   }
 }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:client_profile/src/features/data_export/domain/entities/data_export.dart';
 import 'package:client_profile/src/features/data_export/domain/usecases/load_data_export_use_case.dart';
 import 'package:client_profile/src/features/data_export/domain/usecases/open_data_export_use_case.dart';
@@ -132,5 +134,22 @@ void main() {
     when(() => load(any())).thenAnswer((_) async => const Right(null));
     await opened();
     expect(bloc.state.loadStatus, isA<SuccessStateStatus>());
+  });
+
+  test('a retry keeps the failure while it loads; success clears it', () async {
+    when(
+      () => load(any()),
+    ).thenAnswer((_) async => const Left(NoConnectionFailure(source: 't')));
+    await opened();
+
+    final pending = Completer<Either<Failure, DataExport?>>();
+    when(() => load(any())).thenAnswer((_) => pending.future);
+    await opened();
+    expect(bloc.state.loadStatus.isLoading, isTrue);
+    expect(bloc.state.loadFailure, isA<NoConnectionFailure>());
+
+    pending.complete(const Right(null));
+    await settle();
+    expect(bloc.state.loadFailure, isNull);
   });
 }

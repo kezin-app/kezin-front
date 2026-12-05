@@ -26,10 +26,16 @@ class FilterOptionsBloc extends Bloc<FilterOptionsEvent, FilterOptionsState> {
     _Started event,
     Emitter<FilterOptionsState> emit,
   ) async {
-    emit(state.copyWith(status: const StateStatus.loading()));
+    emit(
+      state.status.isError
+          ? state.copyWith(isRetrying: true)
+          : state.copyWith(status: const StateStatus.loading()),
+    );
     final result = await _load(event.languageCode);
     result.fold(
-      (failure) => emit(state.copyWith(status: StateStatus.error(failure))),
+      (failure) => emit(
+        state.copyWith(status: StateStatus.error(failure), isRetrying: false),
+      ),
       (options) => emit(
         FilterOptionsState(
           status: const StateStatus.success(),

@@ -9,6 +9,10 @@ sealed class RegistrationState with _$RegistrationState {
     /// Loading of the documents and catalogs.
     @Default(StateStatus.initial()) StateStatus loadStatus,
 
+    /// Retry after a failed load is running: the error stays on screen
+    /// with its Retry button loading.
+    @Default(false) bool retrying,
+
     /// Set once loaded.
     RegistrationData? data,
 

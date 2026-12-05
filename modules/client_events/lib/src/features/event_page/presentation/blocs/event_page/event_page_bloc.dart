@@ -57,7 +57,11 @@ class EventPageBloc extends Bloc<EventPageEvent, EventPageState> {
   ) async {
     if (_loading) return;
     _loading = true;
-    emit(const EventPageState(status: StateStatus.loading()));
+    emit(
+      state.status is ErrorStateStatus
+          ? state.copyWith(retrying: true)
+          : const EventPageState(status: StateStatus.loading()),
+    );
     final result = await _getEventPage(GetEventPageParams(eventId));
     _loading = false;
     result.fold(

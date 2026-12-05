@@ -7,5 +7,9 @@ sealed class OwnProfileState with _$OwnProfileState {
 
     /// The last profile loaded. A failed refresh keeps it on screen.
     OwnProfile? profile,
+
+    /// The last failed load. Kept while a retry runs, so the error view stays
+    /// on screen with Retry loading; cleared by a successful load.
+    Failure? failure,
   }) = _OwnProfileState;
 }

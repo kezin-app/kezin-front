@@ -5,15 +5,18 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 /// The editor while it loads, or after loading failed with [failure] (the
-/// offline state when there is no connection) with Retry.
+/// offline state when there is no connection) with Retry. While [retrying]
+/// the failure stays on screen and Retry shows its loading state.
 class ProfileEditorLoadState extends StatelessWidget {
   const ProfileEditorLoadState({
     required this.onRetry,
     this.failure,
+    this.retrying = false,
     super.key,
   });
 
   final Failure? failure;
+  final bool retrying;
   final VoidCallback onRetry;
 
   @override
@@ -38,6 +41,7 @@ class ProfileEditorLoadState extends StatelessWidget {
           : failure.messageTextOrDefault(context),
       primaryActionLabel: l10n.ownProfileRetry,
       onPrimaryAction: onRetry,
+      primaryActionLoading: retrying,
     );
   }
 }

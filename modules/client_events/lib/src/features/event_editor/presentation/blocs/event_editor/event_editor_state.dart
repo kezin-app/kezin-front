@@ -47,5 +47,9 @@ sealed class EventEditorState with _$EventEditorState {
     @Default(StateStatus.initial()) StateStatus saveStatus,
     EventUpdateResult? saved,
     Failure? loadFailure,
+
+    /// A retry after [loadFailure] runs: the error stays on screen and its
+    /// Retry button shows its loading state.
+    @Default(false) bool retrying,
   }) = _EventEditorState;
 }

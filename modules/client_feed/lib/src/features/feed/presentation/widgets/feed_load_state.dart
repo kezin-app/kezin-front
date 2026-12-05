@@ -9,10 +9,18 @@ import 'package:shared/shared.dart';
 /// offline state with no cache (BRQ-03 A3), "Too many requests" for a guest
 /// over the limit (A7), any other error with its message; all with Retry.
 class FeedLoadState extends StatelessWidget {
-  const FeedLoadState({required this.onRetry, this.failure, super.key});
+  const FeedLoadState({
+    required this.onRetry,
+    this.failure,
+    this.retrying = false,
+    super.key,
+  });
 
   final Failure? failure;
   final VoidCallback onRetry;
+
+  /// Retry runs: the error stays and its button shows the loading state.
+  final bool retrying;
 
   @override
   Widget build(BuildContext context) {
@@ -32,6 +40,7 @@ class FeedLoadState extends StatelessWidget {
         description: l10n.feedRateLimitedDescription,
         primaryActionLabel: l10n.feedRetry,
         onPrimaryAction: onRetry,
+        primaryActionLoading: retrying,
       );
     }
     final offline = failure is NoConnectionFailure;
@@ -45,6 +54,7 @@ class FeedLoadState extends StatelessWidget {
           : failure.messageTextOrDefault(context),
       primaryActionLabel: l10n.feedRetry,
       onPrimaryAction: onRetry,
+      primaryActionLoading: retrying,
     );
   }
 }
