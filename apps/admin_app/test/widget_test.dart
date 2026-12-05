@@ -110,7 +110,7 @@ void main() {
 
   test('opens the section address after sign-in', () {
     final deepLink = MainNavigationRoute(
-      children: [AdminSectionRoute(section: 'incidents')],
+      children: [AdminSectionRoute(section: 'nothing-here')],
     );
     const signedIn = StaffSessionState(
       staff: _admin,

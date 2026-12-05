@@ -9,12 +9,19 @@ class AdminDebugOverlay extends StatefulWidget {
     required this.showTalkerDock,
     required this.onOpenTalker,
     required this.child,
+    this.talkerEnabled = false,
     super.key,
   });
 
   final String environment;
   final Color bannerColor;
   final ValueListenable<bool> showTalkerDock;
+
+  /// Whether the Talker dock is offered at all: it floats over the bottom
+  /// corner of every screen, so it is off unless logging is turned on
+  /// (`ENABLE_LOGGING`); the environment banner stays.
+  final bool talkerEnabled;
+
   final VoidCallback onOpenTalker;
   final Widget child;
 
@@ -40,22 +47,23 @@ class _AdminDebugOverlayState extends State<AdminDebugOverlay> {
     return Stack(
       children: [
         widget.child,
-        ValueListenableBuilder<bool>(
-          valueListenable: widget.showTalkerDock,
-          builder: (context, showTalkerDock, _) {
-            if (!showTalkerDock) {
-              return const SizedBox.shrink();
-            }
-            return ValueListenableBuilder<bool>(
-              valueListenable: _dockRight,
-              builder: (context, dockRight, child) => TalkerDockControl(
-                dockRight: dockRight,
-                onSwapDockSide: () => _dockRight.value = !_dockRight.value,
-                openTalker: widget.onOpenTalker,
-              ),
-            );
-          },
-        ),
+        if (widget.talkerEnabled)
+          ValueListenableBuilder<bool>(
+            valueListenable: widget.showTalkerDock,
+            builder: (context, showTalkerDock, _) {
+              if (!showTalkerDock) {
+                return const SizedBox.shrink();
+              }
+              return ValueListenableBuilder<bool>(
+                valueListenable: _dockRight,
+                builder: (context, dockRight, child) => TalkerDockControl(
+                  dockRight: dockRight,
+                  onSwapDockSide: () => _dockRight.value = !_dockRight.value,
+                  openTalker: widget.onOpenTalker,
+                ),
+              );
+            },
+          ),
         Align(
           alignment: Alignment.topRight,
           child: Banner(
