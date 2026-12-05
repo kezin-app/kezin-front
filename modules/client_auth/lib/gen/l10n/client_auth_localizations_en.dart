@@ -320,53 +320,41 @@ class ClientAuthLocalizationsEn extends ClientAuthLocalizations {
 
   @override
   String authProviderCancelled(String provider) {
-    String _temp0 = intl.Intl.selectLogic(
-      provider,
-      {
-        'apple': 'Apple',
-        'google': 'Google',
-        'other': 'this service',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(provider, {
+      'apple': 'Apple',
+      'google': 'Google',
+      'other': 'this service',
+    });
     return 'Sign-in with $_temp0 was cancelled. You can sign in with your phone number.';
   }
 
   @override
   String authProviderFailed(String provider) {
-    String _temp0 = intl.Intl.selectLogic(
-      provider,
-      {
-        'apple': 'Apple',
-        'google': 'Google',
-        'other': 'this service',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(provider, {
+      'apple': 'Apple',
+      'google': 'Google',
+      'other': 'this service',
+    });
     return 'Could not sign in with $_temp0. Try again or sign in with your phone number.';
   }
 
   @override
   String authProviderUnavailable(String provider) {
-    String _temp0 = intl.Intl.selectLogic(
-      provider,
-      {
-        'apple': 'Apple',
-        'google': 'Google',
-        'other': 'this service',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(provider, {
+      'apple': 'Apple',
+      'google': 'Google',
+      'other': 'this service',
+    });
     return 'Sign-in with $_temp0 is unavailable right now. Sign in with your phone number.';
   }
 
   @override
   String authProviderTokenInvalid(String provider) {
-    String _temp0 = intl.Intl.selectLogic(
-      provider,
-      {
-        'apple': 'Apple account',
-        'google': 'Google account',
-        'other': 'account',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(provider, {
+      'apple': 'Apple account',
+      'google': 'Google account',
+      'other': 'account',
+    });
     return 'Could not confirm your $_temp0. Try again or sign in with your phone number.';
   }
 

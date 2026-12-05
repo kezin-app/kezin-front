@@ -1,6 +1,8 @@
 import 'package:client_auth/src/features/auth/data/providers/apple_nonce.dart';
 import 'package:client_auth/src/features/auth/data/providers/google_sign_in_identity_provider.dart';
 import 'package:client_auth/src/features/auth/data/providers/sign_in_with_apple_identity_provider.dart';
+import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -29,9 +31,9 @@ void main() {
     final provider = SignInWithAppleIdentityProvider();
 
     debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
-    expect(provider.isAvailable, isTrue);
+    expect(provider.isAvailable, const Right<Failure, bool>(true));
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
-    expect(provider.isAvailable, isFalse);
+    expect(provider.isAvailable, const Right<Failure, bool>(false));
   });
 
   test('Google is hidden without its client id (D3)', () {
@@ -40,7 +42,7 @@ void main() {
     // The test build has no GOOGLE_*_CLIENT_ID defines.
     for (final platform in [TargetPlatform.iOS, TargetPlatform.android]) {
       debugDefaultTargetPlatformOverride = platform;
-      expect(provider.isAvailable, isFalse);
+      expect(provider.isAvailable, const Right<Failure, bool>(false));
     }
   });
 }

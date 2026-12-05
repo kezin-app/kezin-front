@@ -52,9 +52,8 @@ void main() {
   });
 
   test('reads the participant state and its documents', () async {
-    when(
-      () => remote.getCurrentUser(),
-    ).thenAnswer((_) async => _account(participantCurrent: false));
+    when(() => remote.getCurrentUser())
+        .thenAnswer((_) async => _account(participantCurrent: false));
 
     final result = await repository.getState(AcknowledgmentKind.participant);
 
@@ -62,9 +61,8 @@ void main() {
   });
 
   test('reads the organizer state', () async {
-    when(
-      () => remote.getCurrentUser(),
-    ).thenAnswer((_) async => _account(participantCurrent: false));
+    when(() => remote.getCurrentUser())
+        .thenAnswer((_) async => _account(participantCurrent: false));
 
     final result = await repository.getState(AcknowledgmentKind.organizer);
 

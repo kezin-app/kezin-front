@@ -19,11 +19,8 @@ part 'risk_acknowledgment_state.dart';
 @injectable
 class RiskAcknowledgmentBloc
     extends Bloc<RiskAcknowledgmentEvent, RiskAcknowledgmentState> {
-  RiskAcknowledgmentBloc(
-    @factoryParam this.kind,
-    this._get,
-    this._accept,
-  ) : super(const RiskAcknowledgmentState()) {
+  RiskAcknowledgmentBloc(@factoryParam this.kind, this._get, this._accept)
+    : super(const RiskAcknowledgmentState()) {
     on<RiskAcknowledgmentStarted>(_onLoad, transformer: droppable());
     on<RiskAcknowledgmentRetried>(_onLoad, transformer: droppable());
     on<RiskAcknowledgmentCheckChanged>(

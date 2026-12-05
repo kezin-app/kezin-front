@@ -83,7 +83,7 @@ void main() {
     });
 
     test('reports availability from the provider', () {
-      when(() => apple.isAvailable).thenReturn(true);
+      when(() => apple.isAvailable).thenReturn(const Right(true));
 
       expect(
         SignInWithAppleUseCase(

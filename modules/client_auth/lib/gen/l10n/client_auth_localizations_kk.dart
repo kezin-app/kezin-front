@@ -318,53 +318,41 @@ class ClientAuthLocalizationsKk extends ClientAuthLocalizations {
 
   @override
   String authProviderCancelled(String provider) {
-    String _temp0 = intl.Intl.selectLogic(
-      provider,
-      {
-        'apple': 'Apple',
-        'google': 'Google',
-        'other': 'бұл қызмет',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(provider, {
+      'apple': 'Apple',
+      'google': 'Google',
+      'other': 'бұл қызмет',
+    });
     return '$_temp0 арқылы кіру тоқтатылды. Телефон нөмірі арқылы кіруге болады.';
   }
 
   @override
   String authProviderFailed(String provider) {
-    String _temp0 = intl.Intl.selectLogic(
-      provider,
-      {
-        'apple': 'Apple',
-        'google': 'Google',
-        'other': 'бұл қызмет',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(provider, {
+      'apple': 'Apple',
+      'google': 'Google',
+      'other': 'бұл қызмет',
+    });
     return '$_temp0 арқылы кіру мүмкін болмады. Қайталап көріңіз немесе телефон нөмірі арқылы кіріңіз.';
   }
 
   @override
   String authProviderUnavailable(String provider) {
-    String _temp0 = intl.Intl.selectLogic(
-      provider,
-      {
-        'apple': 'Apple',
-        'google': 'Google',
-        'other': 'бұл қызмет',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(provider, {
+      'apple': 'Apple',
+      'google': 'Google',
+      'other': 'бұл қызмет',
+    });
     return '$_temp0 арқылы кіру қазір қолжетімсіз. Телефон нөмірі арқылы кіріңіз.';
   }
 
   @override
   String authProviderTokenInvalid(String provider) {
-    String _temp0 = intl.Intl.selectLogic(
-      provider,
-      {
-        'apple': 'Apple аккаунтын',
-        'google': 'Google аккаунтын',
-        'other': 'Аккаунтты',
-      },
-    );
+    String _temp0 = intl.Intl.selectLogic(provider, {
+      'apple': 'Apple аккаунтын',
+      'google': 'Google аккаунтын',
+      'other': 'Аккаунтты',
+    });
     return '$_temp0 растау мүмкін болмады. Қайталап көріңіз немесе телефон нөмірі арқылы кіріңіз.';
   }
 

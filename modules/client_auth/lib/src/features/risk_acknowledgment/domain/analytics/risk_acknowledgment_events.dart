@@ -3,10 +3,7 @@ import 'package:core/core.dart';
 /// Failures only, with type and source: never a document or a user value
 /// (BRQ-14 anonymous analytics).
 final class RiskAcknowledgmentUseCaseEvent extends AnalyticsEvent {
-  const RiskAcknowledgmentUseCaseEvent({
-    required super.name,
-    super.properties,
-  });
+  const RiskAcknowledgmentUseCaseEvent({required super.name, super.properties});
 
   factory RiskAcknowledgmentUseCaseEvent.failure(
     String operation,
