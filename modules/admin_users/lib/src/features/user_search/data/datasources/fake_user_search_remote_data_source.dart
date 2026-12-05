@@ -7,16 +7,20 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 
-/// A seeded stand-in for `admin_users_list_users` until the users backend
-/// exists. It plays the server: it matches the text by `search_by` (`phone`
-/// exactly as E.164, `display_name` by a case-insensitive part, `user_id`
-/// exactly, `event_id` as the event's Organizer and participants, `auto` by
-/// the shape of the text), filters by `status`, sorts (`created_at`,
-/// `display_name`, `status`; any other key is `INVALID_SORT_KEY`) and pages
-/// the seed. A text the server would refuse is `SEARCH_QUERY_INVALID`. The
-/// answer holds the last four digits of a phone, never the full number
-/// (BRQ-13 S3 step 1, R7). Every staff role is let in.
-@Singleton(as: UserSearchRemoteDataSource)
+/// A seeded stand-in for `admin_users_list_users`
+/// (`AdminBackend.fakeEnvironment`, offline work and tests). It plays the
+/// server: it matches the text by `search_by` (`phone` exactly as E.164,
+/// `display_name` by a case-insensitive part, `user_id` exactly, `event_id` as
+/// the event's Organizer and participants, `auto` by the shape of the text),
+/// filters by `status`, sorts (`created_at`, `display_name`, `status`; any
+/// other key is `INVALID_SORT_KEY`) and pages the seed. A text the server would
+/// refuse is `SEARCH_QUERY_INVALID`. The answer holds the last four digits of a
+/// phone, never the full number (BRQ-13 S3 step 1, R7). Every staff role is let
+/// in.
+@LazySingleton(
+  as: UserSearchRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakeUserSearchRemoteDataSource implements UserSearchRemoteDataSource {
   FakeUserSearchRemoteDataSource()
     : this.withClock(

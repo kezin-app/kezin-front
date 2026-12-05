@@ -6,11 +6,15 @@ import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared/admin_navigation.dart';
 
-/// A stand-in for `admin_users_list_account_deletions` until the users
-/// backend exists (BRQ-13 R8, A11): the jobs of [FakeUsersStore] sorted by
-/// due date, earliest first. A job whose user has an active legal hold is
-/// `partially_held` with its held scopes. Moderators are `FORBIDDEN`.
-@Singleton(as: AccountDeletionRemoteDataSource)
+/// A stand-in for `admin_users_list_account_deletions`
+/// (`AdminBackend.fakeEnvironment`, offline work and tests) (BRQ-13 R8, A11):
+/// the jobs of [FakeUsersStore] sorted by due date, earliest first. A job whose
+/// user has an active legal hold is `partially_held` with its held scopes.
+/// Moderators are `FORBIDDEN`.
+@LazySingleton(
+  as: AccountDeletionRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakeAccountDeletionRemoteDataSource
     implements AccountDeletionRemoteDataSource {
   FakeAccountDeletionRemoteDataSource(this._session, this._store);

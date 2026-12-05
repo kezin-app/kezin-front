@@ -1,4 +1,5 @@
 import 'package:admin_api/admin_api.dart';
+import 'package:injectable/injectable.dart';
 
 /// The four operations of the data-subject requests of a user. Throws what
 /// the generated client throws (a `DioException`).
@@ -26,11 +27,13 @@ abstract class DataRequestRemoteDataSource {
   });
 }
 
-/// The data source on the generated `/v1/admin` client. Not registered yet:
-/// the users backend does not exist, so `FakeDataRequestRemoteDataSource`
-/// serves [DataRequestRemoteDataSource]. When the backend exists, register
-/// this one (`@Singleton(as: DataRequestRemoteDataSource)`) and drop the
-/// fake.
+/// The data source on the generated `/v1/admin` client. Registered for
+/// `AdminBackend.realEnvironment`; the seeded fake serves the same interface
+/// for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
+@LazySingleton(
+  as: DataRequestRemoteDataSource,
+  env: [AdminBackend.realEnvironment],
+)
 class DataRequestRemoteDataSourceImpl implements DataRequestRemoteDataSource {
   DataRequestRemoteDataSourceImpl(this._api);
 

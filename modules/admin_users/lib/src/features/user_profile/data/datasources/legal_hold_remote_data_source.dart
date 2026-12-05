@@ -1,4 +1,5 @@
 import 'package:admin_api/admin_api.dart';
+import 'package:injectable/injectable.dart';
 
 /// The two legal-hold operations. Throws what the generated client throws.
 abstract class LegalHoldRemoteDataSource {
@@ -14,10 +15,13 @@ abstract class LegalHoldRemoteDataSource {
   });
 }
 
-/// The data source on the generated `/v1/admin` client. Not registered yet:
-/// the users backend does not exist, so `FakeLegalHoldRemoteDataSource`
-/// serves [LegalHoldRemoteDataSource]. When the backend exists, register this
-/// one (`@Singleton(as: LegalHoldRemoteDataSource)`) and drop the fake.
+/// The data source on the generated `/v1/admin` client. Registered for
+/// `AdminBackend.realEnvironment`; the seeded fake serves the same interface
+/// for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
+@LazySingleton(
+  as: LegalHoldRemoteDataSource,
+  env: [AdminBackend.realEnvironment],
+)
 class LegalHoldRemoteDataSourceImpl implements LegalHoldRemoteDataSource {
   LegalHoldRemoteDataSourceImpl(this._api);
 
