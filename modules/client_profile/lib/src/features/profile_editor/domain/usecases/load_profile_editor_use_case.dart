@@ -21,33 +21,28 @@ class LoadProfileEditorUseCase extends UseCase<ProfileEditorData, String> {
 
   @override
   FutureEither<ProfileEditorData> call(String params) async {
-    try {
-      final (profile, cities, categories) = await (
-        _repository.load(),
-        _catalogs.cities(languageCode: params),
-        _catalogs.categories(languageCode: params),
-      ).wait;
-      final failure =
-          profile.fold<Failure?>((failure) => failure, (_) => null) ??
-          cities.fold<Failure?>((failure) => failure, (_) => null) ??
-          categories.fold<Failure?>((failure) => failure, (_) => null);
-      if (failure != null) return _failed(failure);
-      final loadedCities = cities.getOrElse(() => const []);
-      if (loadedCities.isEmpty) {
-        return _failed(InvalidResponseFailure(source: '$runtimeType'));
-      }
-      return Right(
-        ProfileEditorData(
-          profile: profile.getOrElse(() => throw StateError('unreachable')),
-          categories: [...categories.getOrElse(() => const [])]
-            ..sort((a, b) => a.position.compareTo(b.position)),
-          cities: loadedCities,
-        ),
-      );
-    } on Object {
-      // A repository must not throw; if one does, the retry state shows.
-      return _failed(UnknownFailure(source: '$runtimeType'));
+    final (profile, cities, categories) = await (
+      _repository.load(),
+      _catalogs.cities(languageCode: params),
+      _catalogs.categories(languageCode: params),
+    ).wait;
+    final failure =
+        profile.fold<Failure?>((failure) => failure, (_) => null) ??
+        cities.fold<Failure?>((failure) => failure, (_) => null) ??
+        categories.fold<Failure?>((failure) => failure, (_) => null);
+    if (failure != null) return _failed(failure);
+    final loadedCities = cities.getOrElse(() => const []);
+    if (loadedCities.isEmpty) {
+      return _failed(InvalidResponseFailure(source: '$runtimeType'));
     }
+    return Right(
+      ProfileEditorData(
+        profile: profile.getOrElse(() => throw StateError('unreachable')),
+        categories: [...categories.getOrElse(() => const [])]
+          ..sort((a, b) => a.position.compareTo(b.position)),
+        cities: loadedCities,
+      ),
+    );
   }
 
   Either<Failure, ProfileEditorData> _failed(Failure failure) {

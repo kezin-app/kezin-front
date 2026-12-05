@@ -1,5 +1,6 @@
 import 'package:client_profile/src/features/data_export/domain/entities/data_export.dart';
 import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 
 /// The data export operations (`users_request_data_export`,
 /// `users_get_data_export`, `users_get_data_export_download`).
@@ -18,15 +19,17 @@ abstract interface class DataExportRepository {
 
 /// Opens a download link outside the app (the system browser).
 abstract interface class DataExportLauncher {
-  /// Whether the link was opened.
-  Future<bool> open(Uri uri);
+  /// Opens [uri]; fails with `ExportLinkNotOpenedFailure` when it could not
+  /// be opened.
+  FutureEither<Unit> open(Uri uri);
 }
 
-/// Remembers the export of this device between app runs.
+/// Remembers the export of this device between app runs. A storage error is
+/// a failure.
 abstract interface class DataExportIdStore {
-  Future<String?> read();
+  FutureEither<String?> read();
 
-  Future<void> write(String exportId);
+  FutureEither<Unit> write(String exportId);
 
-  Future<void> clear();
+  FutureEither<Unit> clear();
 }

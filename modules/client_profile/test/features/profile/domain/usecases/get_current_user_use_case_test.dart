@@ -14,7 +14,7 @@ void main() {
 
   setUp(() {
     repository = _MockUserProfileRepository();
-    when(repository.hasSession).thenAnswer((_) async => true);
+    when(repository.hasSession).thenAnswer((_) async => const Right(true));
     when(
       () => repository.getCurrentUser(cancelToken: any(named: 'cancelToken')),
     ).thenAnswer((_) async => Right<Failure, User>(_user));
@@ -25,7 +25,7 @@ void main() {
   test(
     'returns unauthenticated without requesting user when session is absent',
     () async {
-      when(repository.hasSession).thenAnswer((_) async => false);
+      when(repository.hasSession).thenAnswer((_) async => const Right(false));
 
       final result = await useCase(_params);
 
@@ -35,6 +35,16 @@ void main() {
       );
     },
   );
+
+  test('an unreadable session is a failure', () async {
+    const failure = UnknownFailure(source: 'test');
+    when(repository.hasSession).thenAnswer((_) async => const Left(failure));
+
+    expect(await useCase(_params), const Left<Failure, User?>(failure));
+    verifyNever(
+      () => repository.getCurrentUser(cancelToken: any(named: 'cancelToken')),
+    );
+  });
 
   test('loads current user when session exists', () async {
     final result = await useCase(_params);
@@ -126,7 +136,7 @@ void main() {
     test('a guest leaves the holder alone', () async {
       const held = AccountRestriction(status: UserStatus.suspended);
       holder.hold(held);
-      when(repository.hasSession).thenAnswer((_) async => false);
+      when(repository.hasSession).thenAnswer((_) async => const Right(false));
 
       await useCase(_params);
 

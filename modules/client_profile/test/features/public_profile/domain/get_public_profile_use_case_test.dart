@@ -58,12 +58,4 @@ void main() {
     expect(event.properties.toString(), isNot(contains('u-2')));
     expect(event.properties.toString(), contains('USER_DELETED'));
   });
-
-  test('turns a throwing repository into a failure', () async {
-    when(() => repository.getPublicProfile('u-2')).thenThrow(StateError('x'));
-
-    final result = await useCase(const GetPublicProfileParams('u-2'));
-
-    expect(result.fold((f) => f, (_) => null), isA<UnknownFailure>());
-  });
 }

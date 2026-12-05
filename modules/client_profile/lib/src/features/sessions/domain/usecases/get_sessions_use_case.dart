@@ -4,7 +4,6 @@ import 'package:client_profile/src/features/sessions/domain/analytics/sessions_e
 import 'package:client_profile/src/features/sessions/domain/entities/device_session.dart';
 import 'package:client_profile/src/features/sessions/domain/repositories/sessions_repository.dart';
 import 'package:core/core.dart';
-import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 
 /// Lists where the user is signed in (BRQ-01 A19), the most recently active
@@ -17,19 +16,13 @@ class GetSessionsUseCase extends UseCase<List<DeviceSession>, NoParams> {
 
   @override
   FutureEither<List<DeviceSession>> call(NoParams params) async {
-    try {
-      final result = await _repository.list();
-      result.fold(
-        (failure) => unawaited(
-          Analytics.track(SessionsUseCaseEvent.failure('list', failure)),
-        ),
-        (_) {},
-      );
-      return result;
-    } on Object {
-      final failure = UnknownFailure(source: '$runtimeType');
-      unawaited(Analytics.track(SessionsUseCaseEvent.failure('list', failure)));
-      return Left(failure);
-    }
+    final result = await _repository.list();
+    result.fold(
+      (failure) => unawaited(
+        Analytics.track(SessionsUseCaseEvent.failure('list', failure)),
+      ),
+      (_) {},
+    );
+    return result;
   }
 }

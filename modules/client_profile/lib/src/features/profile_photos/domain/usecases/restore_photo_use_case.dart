@@ -30,28 +30,20 @@ class RestorePhotoUseCase extends UseCase<Unit, RestorePhotoParams> {
 
   @override
   FutureEither<Unit> call(RestorePhotoParams params) async {
-    try {
-      final result = await _repository.restore(params.kind, params.mediaId);
-      return result.fold<Either<Failure, Unit>>(
-        (failure) {
-          unawaited(
-            Analytics.track(
-              ProfilePhotosUseCaseEvent.failure('restore', failure),
-            ),
-          );
-          return Left(failure);
-        },
-        (_) {
-          _changes.notify();
-          return const Right(unit);
-        },
-      );
-    } on Object {
-      final failure = UnknownFailure(source: '$runtimeType');
-      unawaited(
-        Analytics.track(ProfilePhotosUseCaseEvent.failure('restore', failure)),
-      );
-      return Left(failure);
-    }
+    final result = await _repository.restore(params.kind, params.mediaId);
+    return result.fold<Either<Failure, Unit>>(
+      (failure) {
+        unawaited(
+          Analytics.track(
+            ProfilePhotosUseCaseEvent.failure('restore', failure),
+          ),
+        );
+        return Left(failure);
+      },
+      (_) {
+        _changes.notify();
+        return const Right(unit);
+      },
+    );
   }
 }

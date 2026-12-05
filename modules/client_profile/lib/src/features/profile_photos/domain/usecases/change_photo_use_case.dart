@@ -55,32 +55,27 @@ class ChangePhotoUseCase
 
   @override
   FutureEither<PhotoChangeOutcome> call(ChangePhotoParams params) async {
-    try {
-      final selected = await _selector.select(
-        params.kind,
-        editorTitle: params.editorTitle,
-      );
-      return await selected.fold<FutureEither<PhotoChangeOutcome>>(
-        (failure) async => _failed(failure),
-        (file) async {
-          if (file == null) return const Right(PhotoChangeOutcome.cancelled);
-          final invalid = _check(file);
-          if (invalid != null) return _failed(invalid);
-          final uploaded = await _repository.upload(
-            kind: params.kind,
-            file: file,
-            onProgress: params.onProgress,
-          );
-          return uploaded.fold(_failed, (_) {
-            _changes.notify();
-            return const Right(PhotoChangeOutcome.changed);
-          });
-        },
-      );
-    } on Object {
-      // A repository must not throw; if one does, the reason is generic.
-      return _failed(UnknownFailure(source: '$runtimeType'));
-    }
+    final selected = await _selector.select(
+      params.kind,
+      editorTitle: params.editorTitle,
+    );
+    return selected.fold<FutureEither<PhotoChangeOutcome>>(
+      (failure) async => _failed(failure),
+      (file) async {
+        if (file == null) return const Right(PhotoChangeOutcome.cancelled);
+        final invalid = _check(file);
+        if (invalid != null) return _failed(invalid);
+        final uploaded = await _repository.upload(
+          kind: params.kind,
+          file: file,
+          onProgress: params.onProgress,
+        );
+        return uploaded.fold(_failed, (_) {
+          _changes.notify();
+          return const Right(PhotoChangeOutcome.changed);
+        });
+      },
+    );
   }
 
   Failure? _check(AppPickedFile file) {

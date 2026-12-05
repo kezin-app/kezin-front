@@ -5,7 +5,6 @@ import 'package:client_profile/src/features/delete_account/domain/entities/delet
 import 'package:client_profile/src/features/delete_account/domain/entities/deletion_requested.dart';
 import 'package:client_profile/src/features/delete_account/domain/repositories/account_deletion_repository.dart';
 import 'package:core/core.dart';
-import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 
 /// Requests the deletion of the account (BRQ-02 S5 step 2, R7, AC8, A7).
@@ -20,25 +19,15 @@ class SubmitAccountDeletionUseCase
 
   @override
   FutureEither<DeletionRequested> call(DeletionReason params) async {
-    try {
-      final result = await _repository.request(params);
-      result.fold(
-        (failure) => unawaited(
-          Analytics.track(
-            AccountDeletionUseCaseEvent.failure('request', failure),
-          ),
-        ),
-        (_) {},
-      );
-      return result;
-    } on Object {
-      final failure = UnknownFailure(source: '$runtimeType');
-      unawaited(
+    final result = await _repository.request(params);
+    result.fold(
+      (failure) => unawaited(
         Analytics.track(
           AccountDeletionUseCaseEvent.failure('request', failure),
         ),
-      );
-      return Left(failure);
-    }
+      ),
+      (_) {},
+    );
+    return result;
   }
 }
