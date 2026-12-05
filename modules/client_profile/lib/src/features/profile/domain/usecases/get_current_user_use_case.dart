@@ -18,9 +18,10 @@ class GetCurrentUserUseCase extends UseCase<User?, GetCurrentUserParams> {
 
   @override
   FutureEither<User?> call(GetCurrentUserParams params) async {
-    if (!await _repository.hasSession()) {
-      return const Right(null);
-    }
+    final session = await _repository.hasSession();
+    final failure = session.fold<Failure?>((failure) => failure, (_) => null);
+    if (failure != null) return Left(failure);
+    if (!session.getOrElse(() => false)) return const Right(null);
 
     final result = trackUserProfileUseCase(
       _repository

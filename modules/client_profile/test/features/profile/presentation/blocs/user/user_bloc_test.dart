@@ -15,7 +15,7 @@ void main() {
   test('clears the current user when the session is missing', () async {
     final repository = _MockUserProfileRepository();
     var hasSession = true;
-    when(repository.hasSession).thenAnswer((_) async => hasSession);
+    when(repository.hasSession).thenAnswer((_) async => Right(hasSession));
     when(
       () => repository.getCurrentUser(cancelToken: any(named: 'cancelToken')),
     ).thenAnswer((_) async => Right<Failure, User>(_user));
@@ -50,7 +50,7 @@ void main() {
     () async {
       final repository = _MockUserProfileRepository();
       final currentUser = Completer<Either<Failure, User>>();
-      when(repository.hasSession).thenAnswer((_) async => true);
+      when(repository.hasSession).thenAnswer((_) async => const Right(true));
       when(
         () => repository.getCurrentUser(cancelToken: any(named: 'cancelToken')),
       ).thenAnswer((_) => currentUser.future);
@@ -84,7 +84,7 @@ void main() {
 
   test('a failed sign-out request still ends as a signed-out guest', () async {
     final repository = _MockUserProfileRepository();
-    when(repository.hasSession).thenAnswer((_) async => true);
+    when(repository.hasSession).thenAnswer((_) async => const Right(true));
     when(
       () => repository.getCurrentUser(cancelToken: any(named: 'cancelToken')),
     ).thenAnswer((_) async => Right<Failure, User>(_user));

@@ -3,6 +3,8 @@ import 'package:client_profile/src/features/data_export/data/datasources/data_ex
 import 'package:client_profile/src/features/data_export/data/repositories/data_export_repository_impl.dart';
 import 'package:client_profile/src/features/data_export/domain/entities/data_export.dart';
 import 'package:client_profile/src/features/data_export/domain/repositories/data_export_repository.dart';
+import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -48,12 +50,12 @@ void main() {
     remote = _MockRemote();
     store = _MockStore();
     repository = DataExportRepositoryImpl(remote, store);
-    when(() => store.write(any())).thenAnswer((_) async {});
-    when(store.clear).thenAnswer((_) async {});
+    when(() => store.write(any())).thenAnswer((_) async => const Right(unit));
+    when(store.clear).thenAnswer((_) async => const Right(unit));
   });
 
   test('without a stored export there is nothing to read', () async {
-    when(store.read).thenAnswer((_) async => null);
+    when(store.read).thenAnswer((_) async => const Right(null));
 
     final result = await repository.current();
 
@@ -63,7 +65,7 @@ void main() {
   });
 
   test('the stored export is read again and mapped', () async {
-    when(store.read).thenAnswer((_) async => 'e-1');
+    when(store.read).thenAnswer((_) async => const Right('e-1'));
     when(() => remote.get('e-1')).thenAnswer((_) async => _response('ready'));
 
     final export = (await repository.current()).toOption().toNullable();
@@ -75,7 +77,7 @@ void main() {
   });
 
   test('an export the server no longer knows is forgotten', () async {
-    when(store.read).thenAnswer((_) async => 'e-1');
+    when(store.read).thenAnswer((_) async => const Right('e-1'));
     when(
       () => remote.get(any()),
     ).thenThrow(_backend(404, 'DATA_EXPORT_NOT_FOUND'));
@@ -87,11 +89,30 @@ void main() {
   });
 
   test('another error is a failure and the id stays', () async {
-    when(store.read).thenAnswer((_) async => 'e-1');
+    when(store.read).thenAnswer((_) async => const Right('e-1'));
     when(() => remote.get(any())).thenThrow(_backend(503, 'DEPENDENCY'));
 
     expect((await repository.current()).isLeft(), isTrue);
     verifyNever(store.clear);
+  });
+
+  test('an unreadable store is a failure', () async {
+    when(store.read).thenAnswer(
+      (_) async => const Left(UnknownFailure(source: 'test')),
+    );
+
+    expect((await repository.current()).isLeft(), isTrue);
+    verifyNever(() => remote.get(any()));
+  });
+
+  test('a request whose id cannot be stored is a failure', () async {
+    when(() => remote.request())
+        .thenAnswer((_) async => _response('preparing'));
+    when(() => store.write(any())).thenAnswer(
+      (_) async => const Left(UnknownFailure(source: 'test')),
+    );
+
+    expect((await repository.request()).isLeft(), isTrue);
   });
 
   test('a request stores the id of the export it returns', () async {

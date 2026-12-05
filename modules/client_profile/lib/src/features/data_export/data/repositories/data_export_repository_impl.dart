@@ -14,15 +14,22 @@ class DataExportRepositoryImpl implements DataExportRepository {
   final DataExportIdStore _store;
 
   @override
-  FutureEither<DataExport?> current() => _run('current', () async {
-    final id = await _store.read();
-    if (id == null) return null;
+  FutureEither<DataExport?> current() async {
+    final stored = await _store.read();
+    final failure = stored.fold<Failure?>((failure) => failure, (_) => null);
+    if (failure != null) return Left(failure);
+    final id = stored.getOrElse(() => null);
+    return id == null ? const Right(null) : _read(id);
+  }
+
+  FutureEither<DataExport?> _read(String id) => _run('current', () async {
     try {
       return (await _remote.get(id)).toEntity();
     } on Object catch (error) {
       if (error is Exception) {
         final failure = await error.toFailure(source: '$runtimeType.current');
-        // `DATA_EXPORT_NOT_FOUND`: the server no longer knows it.
+        // `DATA_EXPORT_NOT_FOUND`: the server no longer knows it. A store
+        // that cannot forget it asks again next time.
         if (failure.details?.errorCode == 'DATA_EXPORT_NOT_FOUND') {
           await _store.clear();
           return null;
@@ -33,11 +40,16 @@ class DataExportRepositoryImpl implements DataExportRepository {
   });
 
   @override
-  FutureEither<DataExport> request() => _run('request', () async {
-    final export = (await _remote.request()).toEntity();
-    await _store.write(export.id);
-    return export;
-  });
+  FutureEither<DataExport> request() async {
+    final requested = await _run(
+      'request',
+      () async => (await _remote.request()).toEntity(),
+    );
+    return requested.fold(
+      (failure) => Future.value(Left(failure)),
+      (export) async => (await _store.write(export.id)).map((_) => export),
+    );
+  }
 
   @override
   FutureEither<Uri> downloadLink(String exportId) => _run('download', () async {

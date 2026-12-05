@@ -24,11 +24,12 @@ abstract interface class DataExportLauncher {
   FutureEither<Unit> open(Uri uri);
 }
 
-/// Remembers the export of this device between app runs.
+/// Remembers the export of this device between app runs. A storage error is
+/// a failure.
 abstract interface class DataExportIdStore {
-  Future<String?> read();
+  FutureEither<String?> read();
 
-  Future<void> write(String exportId);
+  FutureEither<Unit> write(String exportId);
 
-  Future<void> clear();
+  FutureEither<Unit> clear();
 }

@@ -13,7 +13,13 @@ class UserProfileRepositoryImpl implements UserProfileRepository {
   final TokenStorage _tokenStorage;
 
   @override
-  Future<bool> hasSession() => _tokenStorage.containsRefreshToken();
+  FutureEither<bool> hasSession() async {
+    try {
+      return Right(await _tokenStorage.containsRefreshToken());
+    } on Object {
+      return Left(UnknownFailure(source: '$runtimeType.hasSession'));
+    }
+  }
 
   @override
   FutureEither<User> getCurrentUser({ApiCancelToken? cancelToken}) async {
