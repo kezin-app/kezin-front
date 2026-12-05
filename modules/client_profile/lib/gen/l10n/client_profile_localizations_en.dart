@@ -18,18 +18,6 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
   String get dismiss => 'Dismiss';
 
   @override
-  String get profileAvatarActionChange => 'Change avatar';
-
-  @override
-  String get profileAvatarActionRemove => 'Remove avatar';
-
-  @override
-  String get profileAvatarActionView => 'View avatar';
-
-  @override
-  String get profileAvatarActions => 'Avatar actions';
-
-  @override
   String get profileEditFullNameLabel => 'Full Name';
 
   @override
@@ -111,16 +99,6 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
   String get profileSavedSuccessMessage => 'Profile saved successfully';
 
   @override
-  String get revokeAllSessions => 'Revoke all';
-
-  @override
-  String get revokeAllSessionsDialogMessage =>
-      'You will need to sign in again on every device.';
-
-  @override
-  String get revokeAllSessionsDialogTitle => 'Revoke all sessions?';
-
-  @override
   String get revokeSession => 'Revoke';
 
   @override
@@ -129,9 +107,6 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
 
   @override
   String get revokeSessionDialogTitle => 'Revoke this session?';
-
-  @override
-  String get sessionsListEmptyTitle => 'No sessions yet';
 
   @override
   String get sessionsRetry => 'Try again';
@@ -442,9 +417,6 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
 
   @override
   String get photoUndo => 'Undo';
-
-  @override
-  String get photoDescriptionTitle => 'Description';
 
   @override
   String get photoDescriptionLabel => 'Description';

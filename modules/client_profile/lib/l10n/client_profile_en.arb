@@ -2,10 +2,6 @@
   "@@locale": "en",
   "logout": "Log out",
   "dismiss": "Dismiss",
-  "profileAvatarActionChange": "Change avatar",
-  "profileAvatarActionRemove": "Remove avatar",
-  "profileAvatarActionView": "View avatar",
-  "profileAvatarActions": "Avatar actions",
   "profileEditFullNameLabel": "Full Name",
   "profileEditDiscardChanges": "Discard changes",
   "profileEditDiscardChangesMessage": "Your profile changes have not been saved.",
@@ -44,13 +40,9 @@
   "profileEditTitle": "Edit Profile",
   "profileEditVerifyNow": "Verify",
   "profileSavedSuccessMessage": "Profile saved successfully",
-  "revokeAllSessions": "Revoke all",
-  "revokeAllSessionsDialogMessage": "You will need to sign in again on every device.",
-  "revokeAllSessionsDialogTitle": "Revoke all sessions?",
   "revokeSession": "Revoke",
   "revokeSessionDialogMessage": "This device will need to sign in again.",
   "revokeSessionDialogTitle": "Revoke this session?",
-  "sessionsListEmptyTitle": "No sessions yet",
   "sessionsRetry": "Try again",
   "sessionsSessionLastActive": "Last active: {formatted}",
   "@sessionsSessionLastActive": {
@@ -421,10 +413,6 @@
   "photoUndo": "Undo",
   "@photoUndo": {
     "description": "Action of the removal Snackbar (A21)."
-  },
-  "photoDescriptionTitle": "Description",
-  "@photoDescriptionTitle": {
-    "description": "Title of the description sheet."
   },
   "photoDescriptionLabel": "Description",
   "@photoDescriptionLabel": {

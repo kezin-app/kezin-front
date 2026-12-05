@@ -205,11 +205,6 @@ class ClientFeedLocalizationsEn extends ClientFeedLocalizations {
   String get feedCardCommercial => 'Commercial';
 
   @override
-  String feedCardOrganizerHint(String name) {
-    return 'Organizer: $name';
-  }
-
-  @override
   String get feedModeTitle => 'Non-personalized feed';
 
   @override

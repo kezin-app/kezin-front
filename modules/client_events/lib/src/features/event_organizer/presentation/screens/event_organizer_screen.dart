@@ -8,6 +8,7 @@ import 'package:client_events/src/features/event_organizer/presentation/blocs/wa
 import 'package:client_events/src/features/event_organizer/presentation/widgets/join_requests_section.dart';
 import 'package:client_events/src/features/event_organizer/presentation/widgets/roster_section.dart';
 import 'package:client_events/src/features/event_organizer/presentation/widgets/waitlist_section.dart';
+import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_mobile.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -60,10 +61,10 @@ class EventOrganizerScreen extends StatelessWidget implements AutoRouteWrapper {
     ),
     body: const SafeArea(
       child: SingleChildScrollView(
-        padding: EdgeInsets.all(16),
+        padding: EdgeInsets.all(KezinSpacing.spacing16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 24,
+          spacing: KezinSpacing.spacing24,
           children: [JoinRequestsSection(), RosterSection(), WaitlistSection()],
         ),
       ),

@@ -50,7 +50,7 @@ class JoinRequestsSection extends StatelessWidget {
         final bloc = context.read<JoinRequestsBloc>();
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 8,
+          spacing: KezinSpacing.spacing8,
           children: [
             Text(
               l10n.eventRequestsTitle,

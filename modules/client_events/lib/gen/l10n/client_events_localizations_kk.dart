@@ -65,9 +65,6 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String get eventPageAboutTitle => 'Кездесу туралы';
 
   @override
-  String get eventPageDetailsTitle => 'Мәліметтер';
-
-  @override
   String eventPageDate(DateTime date) {
     final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMEd(localeName);
     final String dateString = dateDateFormat.format(date);
@@ -768,9 +765,6 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get eventActionGenderMale => 'Ер';
-
-  @override
-  String get eventActionGenderNotNow => 'Қазір емес';
 
   @override
   String get eventActionRetry => 'Қайталау';

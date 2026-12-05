@@ -69,10 +69,6 @@
   "@eventPageAboutTitle": {
     "description": "Section title of the description."
   },
-  "eventPageDetailsTitle": "Details",
-  "@eventPageDetailsTitle": {
-    "description": "Section title of the facts."
-  },
   "eventPageDate": "{date}",
   "@eventPageDate": {
     "description": "Date line, for example \"Sat, Nov 7\".",
@@ -1031,10 +1027,6 @@
   "eventActionGenderMale": "Male",
   "@eventActionGenderMale": {
     "description": "Gender option."
-  },
-  "eventActionGenderNotNow": "Not now",
-  "@eventActionGenderNotNow": {
-    "description": "Dismisses the gender question; the join is not completed."
   },
   "eventActionRetry": "Retry",
   "@eventActionRetry": {

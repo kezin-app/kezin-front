@@ -205,11 +205,6 @@ class ClientFeedLocalizationsKk extends ClientFeedLocalizations {
   String get feedCardCommercial => 'Коммерциялық';
 
   @override
-  String feedCardOrganizerHint(String name) {
-    return 'Ұйымдастырушы: $name';
-  }
-
-  @override
   String get feedModeTitle => 'Жекелендірілмеген лента';
 
   @override

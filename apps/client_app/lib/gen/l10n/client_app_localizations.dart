@@ -134,30 +134,6 @@ abstract class ClientAppLocalizations {
   /// **'Profile'**
   String get mainNavigationProfile;
 
-  /// No description provided for @myEventsPlaceholderTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Your meetups will be here'**
-  String get myEventsPlaceholderTitle;
-
-  /// No description provided for @myEventsPlaceholderDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Meetups you join or host will appear here.'**
-  String get myEventsPlaceholderDescription;
-
-  /// No description provided for @notificationsPlaceholderTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No notifications yet'**
-  String get notificationsPlaceholderTitle;
-
-  /// No description provided for @notificationsPlaceholderDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Changes to your meetups and replies to your requests will appear here.'**
-  String get notificationsPlaceholderDescription;
-
   /// No description provided for @registrationWallRegister.
   ///
   /// In en, this message translates to:
@@ -320,53 +296,11 @@ abstract class ClientAppLocalizations {
   /// **'Build number: {buildNumber}'**
   String appBuildNumberValue(String buildNumber);
 
-  /// No description provided for @profileAvatarRemoveDialogTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove avatar?'**
-  String get profileAvatarRemoveDialogTitle;
-
-  /// No description provided for @profileAvatarRemoveDialogMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Your current avatar will be removed from your profile.'**
-  String get profileAvatarRemoveDialogMessage;
-
-  /// No description provided for @profileAvatarActionRemove.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove avatar'**
-  String get profileAvatarActionRemove;
-
-  /// No description provided for @profileAvatarRemovedSuccessMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Avatar removed successfully'**
-  String get profileAvatarRemovedSuccessMessage;
-
-  /// No description provided for @profileAvatarUpdatedSuccessMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Avatar updated successfully'**
-  String get profileAvatarUpdatedSuccessMessage;
-
-  /// No description provided for @dismiss.
-  ///
-  /// In en, this message translates to:
-  /// **'Dismiss'**
-  String get dismiss;
-
   /// No description provided for @sessionLoadFailureTitle.
   ///
   /// In en, this message translates to:
   /// **'Unable to load your session'**
   String get sessionLoadFailureTitle;
-
-  /// No description provided for @sessionLoadFailureMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Check your connection and try again.'**
-  String get sessionLoadFailureMessage;
 
   /// No description provided for @retry.
   ///
@@ -469,12 +403,6 @@ abstract class ClientAppLocalizations {
   /// In en, this message translates to:
   /// **'Your unsaved changes are kept. Try again in a moment.'**
   String get maintenanceBlockingDescription;
-
-  /// No description provided for @appealComingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Appeals will be available soon'**
-  String get appealComingSoon;
 
   /// Title of the prompt that offers the action a guest started before signing in; the action is a bare noun phrase from the action handler.
   ///

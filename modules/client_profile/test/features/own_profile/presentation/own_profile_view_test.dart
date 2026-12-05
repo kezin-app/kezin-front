@@ -226,7 +226,10 @@ void main() {
         await tester.pump();
 
         expect(appeals, [
-          const AppealRouteContract(appealCaseId: 'decision-1'),
+          const AppealRouteContract(
+            appealCaseId: 'decision-1',
+            subject: AppealSubject.automatedDecision,
+          ),
         ]);
       },
     );

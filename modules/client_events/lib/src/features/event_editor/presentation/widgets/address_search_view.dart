@@ -23,7 +23,7 @@ class AddressSearchView extends StatelessWidget {
       builder: (context, state) {
         final typed = state.query.trim();
         return ListView(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(KezinSpacing.spacing16),
           children: [
             KezinTextField(
               label: l10n.eventPlaceAddressLabel,
@@ -34,14 +34,14 @@ class AddressSearchView extends StatelessWidget {
               onChanged: (value) =>
                   bloc.add(AddressSearchEvent.queryChanged(value)),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: KezinSpacing.spacing16),
             if (state.unavailable) ...[
               KezinBanner(
                 title: l10n.eventPlaceAddressUnavailableTitle,
                 message: l10n.eventPlaceAddressUnavailableDescription,
                 tone: KezinBannerTone.warning,
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: KezinSpacing.spacing16),
               KezinButton(
                 label: l10n.eventPlaceUseTyped,
                 onPressed: typed.isEmpty

@@ -18,18 +18,6 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
   String get dismiss => 'Жабу';
 
   @override
-  String get profileAvatarActionChange => 'Аватарды өзгерту';
-
-  @override
-  String get profileAvatarActionRemove => 'Аватарды жою';
-
-  @override
-  String get profileAvatarActionView => 'Аватарды көру';
-
-  @override
-  String get profileAvatarActions => 'Аватармен әрекеттер';
-
-  @override
   String get profileEditFullNameLabel => 'Толық аты';
 
   @override
@@ -112,17 +100,6 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
   String get profileSavedSuccessMessage => 'Профиль сәтті сақталды';
 
   @override
-  String get revokeAllSessions => 'Барлық сеанстарды алып тастау';
-
-  @override
-  String get revokeAllSessionsDialogMessage =>
-      'Барлық құрылғыларға қайта кіру қажет болады.';
-
-  @override
-  String get revokeAllSessionsDialogTitle =>
-      'Барлық сеанстар алып тасталсын ба?';
-
-  @override
   String get revokeSession => 'Алып тастау';
 
   @override
@@ -131,9 +108,6 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
 
   @override
   String get revokeSessionDialogTitle => 'Бұл сеанс алып тасталсын ба?';
-
-  @override
-  String get sessionsListEmptyTitle => 'Әзірше сеанстар жоқ';
 
   @override
   String get sessionsRetry => 'Қайталау';
@@ -442,9 +416,6 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
 
   @override
   String get photoUndo => 'Болдырмау';
-
-  @override
-  String get photoDescriptionTitle => 'Сипаттама';
 
   @override
   String get photoDescriptionLabel => 'Сипаттама';

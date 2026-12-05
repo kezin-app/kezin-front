@@ -58,9 +58,6 @@ class ClientChatsLocalizationsEn extends ClientChatsLocalizations {
   }
 
   @override
-  String get chatRestricted => 'You can\'t write in chats right now';
-
-  @override
   String get chatLinkWarning => 'Check links before opening';
 
   @override

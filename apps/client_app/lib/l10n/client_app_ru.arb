@@ -5,10 +5,6 @@
   "mainNavigationCreate": "Создать",
   "mainNavigationNotifications": "Уведомления",
   "mainNavigationProfile": "Профиль",
-  "myEventsPlaceholderTitle": "Здесь будут ваши встречи",
-  "myEventsPlaceholderDescription": "Встречи, на которые вы записались, и ваши встречи появятся здесь.",
-  "notificationsPlaceholderTitle": "Уведомлений пока нет",
-  "notificationsPlaceholderDescription": "Сюда придут изменения ваших встреч и ответы на заявки.",
   "registrationWallRegister": "Зарегистрироваться",
   "registrationWallSignIn": "Уже есть аккаунт? Войти",
   "myEventsWallTitle": "Здесь будут ваши встречи",
@@ -67,14 +63,7 @@
       }
     }
   },
-  "profileAvatarRemoveDialogTitle": "Удалить аватар?",
-  "profileAvatarRemoveDialogMessage": "Текущий аватар будет удалён из вашего профиля.",
-  "profileAvatarActionRemove": "Удалить аватар",
-  "profileAvatarRemovedSuccessMessage": "Аватар успешно удалён",
-  "profileAvatarUpdatedSuccessMessage": "Аватар успешно обновлён",
-  "dismiss": "Закрыть",
   "sessionLoadFailureTitle": "Не удалось загрузить сессию",
-  "sessionLoadFailureMessage": "Проверьте подключение и повторите попытку.",
   "retry": "Повторить",
   "sessionExpiredTitle": "Сессия истекла",
   "sessionExpiredDescription": "Войдите снова, чтобы продолжить с того же места.",
@@ -107,7 +96,6 @@
   "maintenanceBannerTitleMultiDay": "Плановые работы {start} – {end}",
   "maintenanceBlockingTitle": "Kezin на техническом обслуживании до {end}",
   "maintenanceBlockingDescription": "Несохранённые изменения не потеряются. Повторите попытку чуть позже.",
-  "appealComingSoon": "Обжалование скоро появится",
   "pendingActionTitle": "Продолжить: {action}?",
   "@pendingActionTitle": {
     "description": "Title of the prompt that offers the action a guest started before signing in; the action is a bare noun phrase from the action handler.",

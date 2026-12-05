@@ -5,10 +5,6 @@
   "mainNavigationCreate": "Create",
   "mainNavigationNotifications": "Notifications",
   "mainNavigationProfile": "Profile",
-  "myEventsPlaceholderTitle": "Your meetups will be here",
-  "myEventsPlaceholderDescription": "Meetups you join or host will appear here.",
-  "notificationsPlaceholderTitle": "No notifications yet",
-  "notificationsPlaceholderDescription": "Changes to your meetups and replies to your requests will appear here.",
   "registrationWallRegister": "Register",
   "registrationWallSignIn": "Already have an account? Sign in",
   "myEventsWallTitle": "Your meetups will be here",
@@ -67,14 +63,7 @@
       }
     }
   },
-  "profileAvatarRemoveDialogTitle": "Remove avatar?",
-  "profileAvatarRemoveDialogMessage": "Your current avatar will be removed from your profile.",
-  "profileAvatarActionRemove": "Remove avatar",
-  "profileAvatarRemovedSuccessMessage": "Avatar removed successfully",
-  "profileAvatarUpdatedSuccessMessage": "Avatar updated successfully",
-  "dismiss": "Dismiss",
   "sessionLoadFailureTitle": "Unable to load your session",
-  "sessionLoadFailureMessage": "Check your connection and try again.",
   "retry": "Try again",
   "sessionExpiredTitle": "Your session has expired",
   "sessionExpiredDescription": "Sign in again to continue where you left off.",
@@ -149,7 +138,6 @@
   "@maintenanceBlockingDescription": {
     "description": "Explanation on the maintenance screen; the action reads Try again."
   },
-  "appealComingSoon": "Appeals will be available soon",
   "pendingActionTitle": "Continue with {action}?",
   "@pendingActionTitle": {
     "description": "Title of the prompt that offers the action a guest started before signing in; the action is a bare noun phrase from the action handler.",

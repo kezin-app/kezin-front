@@ -18,18 +18,6 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
   String get dismiss => 'Закрыть';
 
   @override
-  String get profileAvatarActionChange => 'Изменить аватар';
-
-  @override
-  String get profileAvatarActionRemove => 'Удалить аватар';
-
-  @override
-  String get profileAvatarActionView => 'Посмотреть аватар';
-
-  @override
-  String get profileAvatarActions => 'Действия с аватаром';
-
-  @override
   String get profileEditFullNameLabel => 'Полное имя';
 
   @override
@@ -113,16 +101,6 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
   String get profileSavedSuccessMessage => 'Профиль успешно сохранён';
 
   @override
-  String get revokeAllSessions => 'Отозвать всё';
-
-  @override
-  String get revokeAllSessionsDialogMessage =>
-      'Потребуется повторный вход на всех устройствах.';
-
-  @override
-  String get revokeAllSessionsDialogTitle => 'Отозвать все сеансы?';
-
-  @override
   String get revokeSession => 'Отозвать';
 
   @override
@@ -131,9 +109,6 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
 
   @override
   String get revokeSessionDialogTitle => 'Отозвать этот сеанс?';
-
-  @override
-  String get sessionsListEmptyTitle => 'Сеансов пока нет';
 
   @override
   String get sessionsRetry => 'Повторить';
@@ -448,9 +423,6 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
 
   @override
   String get photoUndo => 'Отменить';
-
-  @override
-  String get photoDescriptionTitle => 'Описание';
 
   @override
   String get photoDescriptionLabel => 'Описание';

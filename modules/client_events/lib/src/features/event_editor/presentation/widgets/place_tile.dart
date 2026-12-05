@@ -27,7 +27,7 @@ class PlaceTile extends StatelessWidget {
       semanticLabel: place.name,
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 8,
+        spacing: KezinSpacing.spacing8,
         children: [
           KezinImage(
             ratio: KezinImageRatio.sixteenNine,

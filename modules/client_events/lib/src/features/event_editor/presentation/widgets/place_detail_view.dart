@@ -40,11 +40,11 @@ class PlaceDetailView extends StatelessWidget {
       children: [
         Expanded(
           child: ListView(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(KezinSpacing.spacing16),
             children: [
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: 12,
+                spacing: KezinSpacing.spacing12,
                 children: [
                   for (final photo in photos)
                     KezinImage(
@@ -105,7 +105,7 @@ class PlaceDetailView extends StatelessWidget {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(KezinSpacing.spacing16),
           child: KezinButton(label: l10n.eventPlaceChoose, onPressed: onChoose),
         ),
       ],

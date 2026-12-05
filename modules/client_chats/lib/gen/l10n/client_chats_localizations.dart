@@ -188,12 +188,6 @@ abstract class ClientChatsLocalizations {
   /// **'You can\'t write in chats until {date}'**
   String chatRestrictedUntil(String date);
 
-  /// No description provided for @chatRestricted.
-  ///
-  /// In en, this message translates to:
-  /// **'You can\'t write in chats right now'**
-  String get chatRestricted;
-
   /// No description provided for @chatLinkWarning.
   ///
   /// In en, this message translates to:

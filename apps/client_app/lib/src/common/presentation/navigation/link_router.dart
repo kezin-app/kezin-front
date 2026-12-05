@@ -7,8 +7,8 @@ typedef LinkResolver = ClientRouteContract? Function(List<String> segments);
 /// One pattern of the link router (Story 103.8); modules and later epics
 /// register theirs, for example Story 106.3 the private link `/i/{token}`.
 class LinkPattern {
-
   const LinkPattern({required this.name, required this.resolve});
+
   /// `/{prefix}/{id}`: a path of two segments whose first is [prefix] and
   /// whose second is a plain id.
   factory LinkPattern.withId({

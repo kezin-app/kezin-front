@@ -200,12 +200,6 @@ abstract class ClientEventsLocalizations {
   /// **'About the event'**
   String get eventPageAboutTitle;
 
-  /// Section title of the facts.
-  ///
-  /// In en, this message translates to:
-  /// **'Details'**
-  String get eventPageDetailsTitle;
-
   /// Date line, for example "Sat, Nov 7".
   ///
   /// In en, this message translates to:
@@ -1357,12 +1351,6 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'Male'**
   String get eventActionGenderMale;
-
-  /// Dismisses the gender question; the join is not completed.
-  ///
-  /// In en, this message translates to:
-  /// **'Not now'**
-  String get eventActionGenderNotNow;
 
   /// Retry action of the snackbar after a join that did not reach the server (BRQ-05 A12).
   ///
