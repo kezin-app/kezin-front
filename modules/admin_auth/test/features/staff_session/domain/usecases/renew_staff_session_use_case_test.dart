@@ -30,7 +30,10 @@ void main() {
     setUp(() {
       repository = _MockRepository();
       useCase = RenewStaffSessionUseCase(repository);
-      when(() => repository.accessToken).thenReturn('access-1');
+      when(() => repository.accessToken).thenReturn(const Right('access-1'));
+      when(
+        () => repository.endSession(any()),
+      ).thenReturn(const Right(unit));
     });
 
     Future<bool> renew(String? errorCode, {String? sentToken = 'access-1'}) =>
@@ -38,21 +41,32 @@ void main() {
           RenewStaffSessionParams(sentToken: sentToken, errorCode: errorCode),
         ).then((result) => result.getOrElse(() => false));
 
+    test('an unreadable token reads as no session', () async {
+      when(
+        () => repository.accessToken,
+      ).thenReturn(const Left(UnknownFailure(source: 'test')));
+
+      expect(await renew('TOKEN_EXPIRED'), isFalse);
+      verifyNever(repository.refresh);
+    });
+
     test('no open session: no renewal', () async {
-      when(() => repository.accessToken).thenReturn(null);
+      when(() => repository.accessToken).thenReturn(const Right(null));
 
       expect(await renew('TOKEN_EXPIRED'), isFalse);
       verifyNever(repository.refresh);
     });
 
     test('a token renewed meanwhile: retry without a refresh', () async {
-      when(() => repository.isTokenOfOpenSession('access-0')).thenReturn(true);
+      when(() => repository.isTokenOfOpenSession('access-0'))
+          .thenReturn(const Right(true));
       expect(await renew('TOKEN_EXPIRED', sentToken: 'access-0'), isTrue);
       verifyNever(repository.refresh);
     });
 
     test('a token of another session is not retried', () async {
-      when(() => repository.isTokenOfOpenSession('access-0')).thenReturn(false);
+      when(() => repository.isTokenOfOpenSession('access-0'))
+          .thenReturn(const Right(false));
 
       expect(await renew('TOKEN_EXPIRED', sentToken: 'access-0'), isFalse);
       verifyNever(repository.refresh);

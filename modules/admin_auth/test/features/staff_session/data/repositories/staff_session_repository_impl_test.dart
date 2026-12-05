@@ -134,7 +134,10 @@ void main() {
       response.complete(sessionResponse(accessToken: 'access-2'));
 
       expect(failureOf(await refresh), isA<StaffSessionSupersededFailure>());
-      expect(repository.lastEndReason, isNull);
+      expect(
+        repository.lastEndReason,
+        const Right<Failure, StaffSessionEndReason?>(null),
+      );
     });
   });
 
@@ -175,7 +178,10 @@ void main() {
       verify(dataSource.signOut).called(1);
       expect(tokenStore.token, isNull);
       expect(store.staff, isNull);
-      expect(repository.lastEndReason, isNull);
+      expect(
+        repository.lastEndReason,
+        const Right<Failure, StaffSessionEndReason?>(null),
+      );
     });
 
     test('drops the session when the server call fails', () async {
@@ -193,24 +199,38 @@ void main() {
       store.open(accessToken: 'access-1', staff: admin);
       final ended = expectLater(
         repository.sessionEnded,
-        emits(StaffSessionEndReason.revoked),
+        emits(
+          const Right<Failure, StaffSessionEndReason>(
+            StaffSessionEndReason.revoked,
+          ),
+        ),
       );
 
       repository.endSession(StaffSessionEndReason.revoked);
 
       await ended;
       expect(tokenStore.token, isNull);
-      expect(repository.lastEndReason, StaffSessionEndReason.revoked);
+      expect(
+        repository.lastEndReason,
+        const Right<Failure, StaffSessionEndReason?>(
+          StaffSessionEndReason.revoked,
+        ),
+      );
     });
 
     test('without an open session keeps the reason and emits nothing', () {
-      final emitted = <StaffSessionEndReason>[];
+      final emitted = <Either<Failure, StaffSessionEndReason>>[];
       final subscription = repository.sessionEnded.listen(emitted.add);
       addTearDown(subscription.cancel);
 
       repository.endSession(StaffSessionEndReason.idle);
 
-      expect(repository.lastEndReason, StaffSessionEndReason.idle);
+      expect(
+        repository.lastEndReason,
+        const Right<Failure, StaffSessionEndReason?>(
+          StaffSessionEndReason.idle,
+        ),
+      );
       expect(emitted, isEmpty);
     });
   });

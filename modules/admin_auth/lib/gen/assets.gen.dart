@@ -19,9 +19,7 @@ class $AssetsAdminAuthGen {
   List<String> get values => [aGitkeep];
 }
 
-class Assets {
-  const Assets._();
-
+abstract final class Assets {
   static const String package = 'admin_auth';
 
   static const $AssetsAdminAuthGen adminAuth = $AssetsAdminAuthGen();

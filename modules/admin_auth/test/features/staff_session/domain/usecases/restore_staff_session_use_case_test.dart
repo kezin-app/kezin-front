@@ -27,14 +27,15 @@ void main() {
   setUp(() {
     repository = _MockRepository();
     useCase = RestoreStaffSessionUseCase(repository);
-    when(() => repository.lastEndReason).thenReturn(null);
+    when(() => repository.lastEndReason).thenReturn(const Right(null));
+    when(() => repository.endSession(any())).thenReturn(const Right(unit));
   });
 
   Future<Either<Failure, StaffMember?>> restore() => useCase(const NoParams());
 
   test('a page load refreshes with the cookie, then reads auth/me', () async {
     var token = null as String?;
-    when(() => repository.accessToken).thenAnswer((_) => token);
+    when(() => repository.accessToken).thenAnswer((_) => Right(token));
     when(repository.refresh).thenAnswer((_) async {
       token = 'access-1';
       return const Right(moderator);
@@ -46,7 +47,7 @@ void main() {
   });
 
   test('a held token skips the refresh (after sign-in)', () async {
-    when(() => repository.accessToken).thenReturn('access-1');
+    when(() => repository.accessToken).thenReturn(const Right('access-1'));
     when(repository.currentStaff).thenAnswer((_) async => const Right(admin));
 
     expect(await restore(), const Right<Failure, StaffMember?>(admin));
@@ -54,7 +55,7 @@ void main() {
   });
 
   test('no valid cookie means nobody is signed in', () async {
-    when(() => repository.accessToken).thenReturn(null);
+    when(() => repository.accessToken).thenReturn(const Right(null));
     when(repository.refresh).thenAnswer(
       (_) async => const Left(StaffRefreshTokenInvalidFailure(source: 'test')),
     );
@@ -64,7 +65,7 @@ void main() {
   });
 
   test('an ended session on refresh keeps its reason', () async {
-    when(() => repository.accessToken).thenReturn(null);
+    when(() => repository.accessToken).thenReturn(const Right(null));
     when(repository.refresh).thenAnswer((_) async => const Left(_idle));
 
     expect(await restore(), const Left<Failure, StaffMember?>(_idle));
@@ -72,7 +73,7 @@ void main() {
   });
 
   test('a transport failure on refresh can be retried', () async {
-    when(() => repository.accessToken).thenReturn(null);
+    when(() => repository.accessToken).thenReturn(const Right(null));
     when(repository.refresh).thenAnswer((_) async => const Left(_offline));
 
     expect(await restore(), const Left<Failure, StaffMember?>(_offline));
@@ -80,7 +81,7 @@ void main() {
   });
 
   test('an ended session on auth/me ends it', () async {
-    when(() => repository.accessToken).thenReturn('access-1');
+    when(() => repository.accessToken).thenReturn(const Right('access-1'));
     when(repository.currentStaff).thenAnswer((_) async => const Left(_idle));
 
     expect(await restore(), const Left<Failure, StaffMember?>(_idle));
@@ -89,10 +90,10 @@ void main() {
 
   test('auth/me failing after its 401 renewal ended the session', () async {
     var token = 'access-1' as String?;
-    when(() => repository.accessToken).thenAnswer((_) => token);
+    when(() => repository.accessToken).thenAnswer((_) => Right(token));
     when(
       () => repository.lastEndReason,
-    ).thenReturn(StaffSessionEndReason.revoked);
+    ).thenReturn(const Right(StaffSessionEndReason.revoked));
     when(repository.currentStaff).thenAnswer((_) async {
       token = null;
       return const Left(RequestFailedFailure(source: 'test'));
@@ -111,7 +112,7 @@ void main() {
   });
 
   test('auth/me offline keeps the session and can be retried', () async {
-    when(() => repository.accessToken).thenReturn('access-1');
+    when(() => repository.accessToken).thenReturn(const Right('access-1'));
     when(
       repository.currentStaff,
     ).thenAnswer((_) async => const Left(_offline));
