@@ -145,5 +145,98 @@
   "planRetry": "Retry",
   "@planRetry": {
     "description": "Retries the load."
+  },
+  "planTabUpcoming": "Upcoming",
+  "@planTabUpcoming": {
+    "description": "Tab of My events with upcoming events."
+  },
+  "planTabPast": "Past",
+  "@planTabPast": {
+    "description": "Tab of My events with past events."
+  },
+  "planTabsLabel": "My events lists",
+  "@planTabsLabel": {
+    "description": "Accessible name of the My events tab bar."
+  },
+  "planStatusAttended": "You were there",
+  "@planStatusAttended": {
+    "description": "Status of a past event with an Attendance Record (BRQ-08 R1)."
+  },
+  "planStatusMissed": "Missed",
+  "@planStatusMissed": {
+    "description": "Status of a recorded past event without the user's record; seen only by the user (BRQ-08 R1)."
+  },
+  "planStatusUnrecorded": "Attendance not recorded yet",
+  "@planStatusUnrecorded": {
+    "description": "Status of a past participation not yet recorded (Q-PLANS-2)."
+  },
+  "planStatusAuthor": "You organized this event",
+  "@planStatusAuthor": {
+    "description": "Status of an own past event while the check-off is open (BRQ-08 R2)."
+  },
+  "planStatusAuthorRecorded": "You organized this event · Attendance recorded",
+  "@planStatusAuthorRecorded": {
+    "description": "Status of an own past event with a recorded check-off (BRQ-08 R2)."
+  },
+  "planStatusAuthorNotRecorded": "You organized this event · Attendance not recorded",
+  "@planStatusAuthorNotRecorded": {
+    "description": "Status of an own past event without a check-off (BRQ-08 R2)."
+  },
+  "planActionCheckOff": "Check off who came",
+  "@planActionCheckOff": {
+    "description": "Next action of an own event until end + 24 h; opens Who was there (BRQ-08 R2)."
+  },
+  "planPastEmptyTitle": "No past events yet",
+  "@planPastEmptyTitle": {
+    "description": "Empty state of the past list."
+  },
+  "planPastEmptyDescription": "Events you attended or organized will stay here.",
+  "@planPastEmptyDescription": {
+    "description": "Description of the empty past list."
+  },
+  "planTabSaved": "Saved",
+  "@planTabSaved": {
+    "description": "Tab of My events with saved events (Q-SAVE)."
+  },
+  "planSavedEnded": "Ended",
+  "@planSavedEnded": {
+    "description": "Status of a saved event that is over."
+  },
+  "planSavedHidden": "Unavailable",
+  "@planSavedHidden": {
+    "description": "Status of a saved event that is hidden."
+  },
+  "planSavedFull": "No seats",
+  "@planSavedFull": {
+    "description": "Status of a saved event without seats."
+  },
+  "planSavedSeatsLeft": "{count, plural, =1{1 seat left} other{{count} seats left}}",
+  "@planSavedSeatsLeft": {
+    "description": "Status of a saved event with free seats.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planSavedRemoved": "Removed from saved",
+  "@planSavedRemoved": {
+    "description": "Snackbar after unsaving an event."
+  },
+  "planSavedUndo": "Undo",
+  "@planSavedUndo": {
+    "description": "Snackbar action that saves the event again."
+  },
+  "planSavedUpdateFailed": "Could not update saved events. Try again.",
+  "@planSavedUpdateFailed": {
+    "description": "Snackbar when an unsave or undo failed."
+  },
+  "planSavedEmptyTitle": "Nothing saved yet",
+  "@planSavedEmptyTitle": {
+    "description": "Empty state of the saved list."
+  },
+  "planSavedEmptyDescription": "Tap the bookmark on an event card to save it for later.",
+  "@planSavedEmptyDescription": {
+    "description": "Description of the empty saved list: how to save events."
   }
 }

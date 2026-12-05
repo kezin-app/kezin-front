@@ -1171,6 +1171,9 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get eventPageReport => 'Пожаловаться';
 
   @override
+  String get eventPageReportPhoto => 'Пожаловаться на фото';
+
+  @override
   String get privateInviteTitle => 'Закрытая встреча';
 
   @override
@@ -1447,4 +1450,14 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String eventPageChatEntryUnread(String count) {
     return 'Чат · $count';
   }
+
+  @override
+  String get eventCalendarAdd => 'Добавить в календарь';
+
+  @override
+  String get eventCalendarAdded => 'Добавлено в календарь';
+
+  @override
+  String get eventCalendarNotAdded =>
+      'Встреча не добавлена в календарь. Если у Kezin нет доступа к календарю, разрешите его в настройках телефона.';
 }

@@ -2048,6 +2048,12 @@ abstract class ClientEventsLocalizations {
   /// **'Report'**
   String get eventPageReport;
 
+  /// No description provided for @eventPageReportPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Report photo'**
+  String get eventPageReportPhoto;
+
   /// App bar of a private link page (BRQ-07 S5).
   ///
   /// In en, this message translates to:
@@ -2467,6 +2473,24 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'Chat · {count}'**
   String eventPageChatEntryUnread(String count);
+
+  /// Event page button that opens the OS calendar dialog (BRQ-08 S3).
+  ///
+  /// In en, this message translates to:
+  /// **'Add to calendar'**
+  String get eventCalendarAdd;
+
+  /// Snackbar after the calendar entry was saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to your calendar'**
+  String get eventCalendarAdded;
+
+  /// Snackbar when nothing was saved: the dialog was closed or calendar access is denied (BRQ-08 A8).
+  ///
+  /// In en, this message translates to:
+  /// **'Not added to the calendar. If Kezin has no calendar access, allow it in your phone settings.'**
+  String get eventCalendarNotAdded;
 }
 
 class _ClientEventsLocalizationsDelegate

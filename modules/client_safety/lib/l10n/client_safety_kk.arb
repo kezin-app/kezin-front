@@ -192,5 +192,8 @@
   "automatedDecisionAppeal": "Сіздің апелляцияңыз",
   "automatedDecisionReviewNote": "Апелляцияны адам 3 жұмыс күні ішінде қарайды.",
   "automatedDecisionOpenAppeal": "Апелляцияны ашу",
-  "appealAutomatedIntro": "Бұл автоматты шешімді адам 3 жұмыс күні ішінде қайта қарайды. Түсініктеме қосуға болады."
+  "appealAutomatedIntro": "Бұл автоматты шешімді адам 3 жұмыс күні ішінде қайта қарайды. Түсініктеме қосуға болады.",
+  "reportFormDepicted": "Осы фотодағы адам менмін және жариялауға қарсымын",
+  "reportFormDepictedDescription": "Модератор қарап жатқанда фото бәріне жасырылады.",
+  "reportSentPhotoHidden": "Қарау аяқталғанша фото бәріне жасырылды."
 }

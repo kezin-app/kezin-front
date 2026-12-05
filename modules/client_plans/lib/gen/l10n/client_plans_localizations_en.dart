@@ -119,4 +119,83 @@ class ClientPlansLocalizationsEn extends ClientPlansLocalizations {
 
   @override
   String get planRetry => 'Retry';
+
+  @override
+  String get planTabUpcoming => 'Upcoming';
+
+  @override
+  String get planTabPast => 'Past';
+
+  @override
+  String get planTabsLabel => 'My events lists';
+
+  @override
+  String get planStatusAttended => 'You were there';
+
+  @override
+  String get planStatusMissed => 'Missed';
+
+  @override
+  String get planStatusUnrecorded => 'Attendance not recorded yet';
+
+  @override
+  String get planStatusAuthor => 'You organized this event';
+
+  @override
+  String get planStatusAuthorRecorded =>
+      'You organized this event · Attendance recorded';
+
+  @override
+  String get planStatusAuthorNotRecorded =>
+      'You organized this event · Attendance not recorded';
+
+  @override
+  String get planActionCheckOff => 'Check off who came';
+
+  @override
+  String get planPastEmptyTitle => 'No past events yet';
+
+  @override
+  String get planPastEmptyDescription =>
+      'Events you attended or organized will stay here.';
+
+  @override
+  String get planTabSaved => 'Saved';
+
+  @override
+  String get planSavedEnded => 'Ended';
+
+  @override
+  String get planSavedHidden => 'Unavailable';
+
+  @override
+  String get planSavedFull => 'No seats';
+
+  @override
+  String planSavedSeatsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count seats left',
+      one: '1 seat left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planSavedRemoved => 'Removed from saved';
+
+  @override
+  String get planSavedUndo => 'Undo';
+
+  @override
+  String get planSavedUpdateFailed =>
+      'Could not update saved events. Try again.';
+
+  @override
+  String get planSavedEmptyTitle => 'Nothing saved yet';
+
+  @override
+  String get planSavedEmptyDescription =>
+      'Tap the bookmark on an event card to save it for later.';
 }

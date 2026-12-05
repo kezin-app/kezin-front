@@ -2,6 +2,7 @@ library;
 
 export 'gen/api/admin_api.dart';
 export 'src/auth/admin_auth_refresh_client.dart';
+export 'src/config/admin_backend.dart';
 export 'src/config/di/admin_api_di.dart';
 export 'src/config/di/admin_api_di.module.dart';
 export 'src/config/di/admin_api_module.dart';

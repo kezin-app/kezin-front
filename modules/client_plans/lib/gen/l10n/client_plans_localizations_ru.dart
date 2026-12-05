@@ -120,4 +120,84 @@ class ClientPlansLocalizationsRu extends ClientPlansLocalizations {
 
   @override
   String get planRetry => 'Повторить';
+
+  @override
+  String get planTabUpcoming => 'Предстоящие';
+
+  @override
+  String get planTabPast => 'Прошедшие';
+
+  @override
+  String get planTabsLabel => 'Списки моих встреч';
+
+  @override
+  String get planStatusAttended => 'Вы были';
+
+  @override
+  String get planStatusMissed => 'Пропущено';
+
+  @override
+  String get planStatusUnrecorded => 'Явка ещё не отмечена';
+
+  @override
+  String get planStatusAuthor => 'Вы автор встречи';
+
+  @override
+  String get planStatusAuthorRecorded => 'Вы автор встречи · Явка отмечена';
+
+  @override
+  String get planStatusAuthorNotRecorded =>
+      'Вы автор встречи · Явка не отмечена';
+
+  @override
+  String get planActionCheckOff => 'Отметить, кто был';
+
+  @override
+  String get planPastEmptyTitle => 'Прошедших встреч пока нет';
+
+  @override
+  String get planPastEmptyDescription =>
+      'Здесь останутся встречи, на которых вы были или которые организовали.';
+
+  @override
+  String get planTabSaved => 'Сохранённые';
+
+  @override
+  String get planSavedEnded => 'Завершена';
+
+  @override
+  String get planSavedHidden => 'Недоступна';
+
+  @override
+  String get planSavedFull => 'Мест нет';
+
+  @override
+  String planSavedSeatsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Осталось $count места',
+      many: 'Осталось $count мест',
+      few: 'Осталось $count места',
+      one: 'Осталось $count место',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planSavedRemoved => 'Удалено из сохранённых';
+
+  @override
+  String get planSavedUndo => 'Отменить';
+
+  @override
+  String get planSavedUpdateFailed =>
+      'Не удалось обновить сохранённые. Попробуйте ещё раз.';
+
+  @override
+  String get planSavedEmptyTitle => 'Пока ничего не сохранено';
+
+  @override
+  String get planSavedEmptyDescription =>
+      'Нажмите на закладку на карточке встречи, чтобы сохранить её на потом.';
 }

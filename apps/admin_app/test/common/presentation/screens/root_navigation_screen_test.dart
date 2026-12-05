@@ -1,6 +1,7 @@
 import 'dart:async';
 
-import 'package:admin_api/admin_api.dart' show AdminApiPackageModule;
+import 'package:admin_api/admin_api.dart'
+    show AdminApiPackageModule, AdminBackend;
 import 'package:admin_app/src/common/config/localization/app_localization_config.dart';
 import 'package:admin_app/src/common/config/router/admin_app_router.dart';
 import 'package:admin_auth/admin_auth.dart';
@@ -34,7 +35,7 @@ void main() {
     await sl.reset();
     // The auth screens take their blocs from DI; nothing is submitted here.
     sl.registerSingleton<ApiRequestHeadersProvider>(_MockHeadersProvider());
-    final gh = GetItHelper(sl);
+    final gh = GetItHelper(sl, AdminBackend.fakeEnvironment);
     await AdminApiPackageModule().init(gh);
     await AdminAuthPackageModule().init(gh);
     // The shell keeps the unread alert count of the sidebar badge.
