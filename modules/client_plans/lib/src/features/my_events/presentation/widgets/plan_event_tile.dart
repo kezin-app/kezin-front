@@ -17,7 +17,7 @@ class PlanEventTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final start = item.startAt;
-    final wall = start == null ? null : start.toUtc().add(_almatyOffset);
+    final wall = start?.toUtc().add(_almatyOffset);
     final coverUrl = item.coverUrl;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -50,6 +50,12 @@ class PlanEventTile extends StatelessWidget {
 
 KezinEventCardStatus _cardStatus(PlanItem item) {
   if (item.isCancelled) return KezinEventCardStatus.cancelled;
+  final checkOff = item.checkOff;
+  if (item.role == PlanRole.organizer && checkOff != null) {
+    return checkOff == PlanCheckOff.recorded
+        ? KezinEventCardStatus.joined
+        : KezinEventCardStatus.full;
+  }
   if (item.role == PlanRole.organizer) {
     return item.state == 'published'
         ? KezinEventCardStatus.joined
@@ -58,6 +64,7 @@ KezinEventCardStatus _cardStatus(PlanItem item) {
   return switch (item.status) {
     PlanStatus.waitlisted => KezinEventCardStatus.waitlisted,
     PlanStatus.pending => KezinEventCardStatus.requested,
+    PlanStatus.missed || PlanStatus.unrecorded => KezinEventCardStatus.full,
     _ => KezinEventCardStatus.joined,
   };
 }
@@ -69,6 +76,16 @@ String _statusLabel(BuildContext context, PlanItem item) {
     return reason == null || reason.isEmpty
         ? l10n.planStatusCancelled
         : l10n.planStatusCancelledWithReason(reason);
+  }
+  // An own past event is shown as organized with its check-off status,
+  // never as "attended" (BRQ-08 S1 step 2, R2, AC10).
+  final checkOff = item.checkOff;
+  if (item.role == PlanRole.organizer && checkOff != null) {
+    return switch (checkOff) {
+      PlanCheckOff.recorded => l10n.planStatusAuthorRecorded,
+      PlanCheckOff.notRecorded => l10n.planStatusAuthorNotRecorded,
+      PlanCheckOff.open => l10n.planStatusAuthor,
+    };
   }
   if (item.role == PlanRole.organizer) {
     return switch (item.state) {
@@ -83,13 +100,19 @@ String _statusLabel(BuildContext context, PlanItem item) {
       null => l10n.planStatusWaitlisted,
     },
     PlanStatus.pending => l10n.planStatusPending,
+    // Past participations (BRQ-08 R1, Q-PLANS-2); "missed" is in the user's
+    // own list only, so only they see it.
+    PlanStatus.attended => l10n.planStatusAttended,
+    PlanStatus.missed => l10n.planStatusMissed,
+    PlanStatus.unrecorded => l10n.planStatusUnrecorded,
     _ => l10n.planStatusGoing,
   };
 }
 
-/// "I'm coming", "Show QR" and "Scan QR" (BRQ-08 S1 step 1). "I'm coming" is
-/// confirmed on the event page; the QR screens belong to Epic 108 and show
-/// once the client app registers them.
+/// "I'm coming", "Show QR", "Scan QR" (BRQ-08 S1 step 1) and «Отметить, кто
+/// был» of an own event until end + 24 h (S1 step 2, R2). "I'm coming" is
+/// confirmed on the event page; the QR and check-off screens belong to Epic
+/// 108 and show once the client app registers them.
 class _NextAction extends StatelessWidget {
   const _NextAction({required this.item});
 
@@ -100,18 +123,23 @@ class _NextAction extends StatelessWidget {
     final l10n = context.l10n;
     final registry = RepositoryProvider.of<ClientRouteRegistry>(context);
     final event = EventRouteContract(item.eventId);
-    final (String, ClientRouteContract)? action = switch (item.nextAction) {
-      PlanNextAction.confirmAttendance => (l10n.planActionConfirm, event),
-      PlanNextAction.showQr => (
-        l10n.planActionShowQr,
-        EventQrRouteContract(item.eventId),
-      ),
-      PlanNextAction.scanQr => (
-        l10n.planActionScanQr,
-        EventScannerRouteContract(item.eventId),
-      ),
-      _ => null,
-    };
+    final checkOff =
+        item.nextAction == PlanNextAction.checkOff ||
+        (item.role == PlanRole.organizer && item.checkOff == PlanCheckOff.open);
+    final action = checkOff
+        ? (l10n.planActionCheckOff, EventCheckOffRouteContract(item.eventId))
+        : switch (item.nextAction) {
+            PlanNextAction.confirmAttendance => (l10n.planActionConfirm, event),
+            PlanNextAction.showQr => (
+              l10n.planActionShowQr,
+              EventQrRouteContract(item.eventId),
+            ),
+            PlanNextAction.scanQr => (
+              l10n.planActionScanQr,
+              EventScannerRouteContract(item.eventId),
+            ),
+            _ => null,
+          };
     if (action == null || !registry.canOpen(action.$2)) {
       return const SizedBox.shrink();
     }

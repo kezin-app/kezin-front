@@ -26,5 +26,17 @@
   "planLoadErrorDescription": "Біраздан кейін қайталап көріңіз.",
   "planOfflineDescription": "Байланысты тексеріп, қайталап көріңіз.",
   "planOfflineBanner": "Байланыс жоқ. Соңғы рет көрген тізім көрсетілген.",
-  "planRetry": "Қайталау"
+  "planRetry": "Қайталау",
+  "planTabUpcoming": "Алдағы",
+  "planTabPast": "Өткен",
+  "planTabsLabel": "Менің кездесулерімнің тізімдері",
+  "planStatusAttended": "Сіз болдыңыз",
+  "planStatusMissed": "Өткізіп алдыңыз",
+  "planStatusUnrecorded": "Қатысу әлі белгіленбеген",
+  "planStatusAuthor": "Сіз кездесу авторысыз",
+  "planStatusAuthorRecorded": "Сіз кездесу авторысыз · Қатысу белгіленді",
+  "planStatusAuthorNotRecorded": "Сіз кездесу авторысыз · Қатысу белгіленбеді",
+  "planActionCheckOff": "Кім болғанын белгілеу",
+  "planPastEmptyTitle": "Өткен кездесулер әзірге жоқ",
+  "planPastEmptyDescription": "Мұнда сіз болған немесе ұйымдастырған кездесулер сақталады."
 }

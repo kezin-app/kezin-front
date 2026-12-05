@@ -26,5 +26,17 @@
   "planLoadErrorDescription": "Попробуйте ещё раз чуть позже.",
   "planOfflineDescription": "Проверьте соединение и попробуйте снова.",
   "planOfflineBanner": "Нет соединения. Показан список с прошлого раза.",
-  "planRetry": "Повторить"
+  "planRetry": "Повторить",
+  "planTabUpcoming": "Предстоящие",
+  "planTabPast": "Прошедшие",
+  "planTabsLabel": "Списки моих встреч",
+  "planStatusAttended": "Вы были",
+  "planStatusMissed": "Пропущено",
+  "planStatusUnrecorded": "Явка ещё не отмечена",
+  "planStatusAuthor": "Вы автор встречи",
+  "planStatusAuthorRecorded": "Вы автор встречи · Явка отмечена",
+  "planStatusAuthorNotRecorded": "Вы автор встречи · Явка не отмечена",
+  "planActionCheckOff": "Отметить, кто был",
+  "planPastEmptyTitle": "Прошедших встреч пока нет",
+  "planPastEmptyDescription": "Здесь останутся встречи, на которых вы были или которые организовали."
 }

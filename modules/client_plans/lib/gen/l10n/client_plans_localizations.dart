@@ -265,6 +265,78 @@ abstract class ClientPlansLocalizations {
   /// In en, this message translates to:
   /// **'Retry'**
   String get planRetry;
+
+  /// Tab of My events with upcoming events.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get planTabUpcoming;
+
+  /// Tab of My events with past events.
+  ///
+  /// In en, this message translates to:
+  /// **'Past'**
+  String get planTabPast;
+
+  /// Accessible name of the My events tab bar.
+  ///
+  /// In en, this message translates to:
+  /// **'My events lists'**
+  String get planTabsLabel;
+
+  /// Status of a past event with an Attendance Record (BRQ-08 R1).
+  ///
+  /// In en, this message translates to:
+  /// **'You were there'**
+  String get planStatusAttended;
+
+  /// Status of a recorded past event without the user's record; seen only by the user (BRQ-08 R1).
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get planStatusMissed;
+
+  /// Status of a past participation not yet recorded (Q-PLANS-2).
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance not recorded yet'**
+  String get planStatusUnrecorded;
+
+  /// Status of an own past event while the check-off is open (BRQ-08 R2).
+  ///
+  /// In en, this message translates to:
+  /// **'You organized this event'**
+  String get planStatusAuthor;
+
+  /// Status of an own past event with a recorded check-off (BRQ-08 R2).
+  ///
+  /// In en, this message translates to:
+  /// **'You organized this event · Attendance recorded'**
+  String get planStatusAuthorRecorded;
+
+  /// Status of an own past event without a check-off (BRQ-08 R2).
+  ///
+  /// In en, this message translates to:
+  /// **'You organized this event · Attendance not recorded'**
+  String get planStatusAuthorNotRecorded;
+
+  /// Next action of an own event until end + 24 h; opens Who was there (BRQ-08 R2).
+  ///
+  /// In en, this message translates to:
+  /// **'Check off who came'**
+  String get planActionCheckOff;
+
+  /// Empty state of the past list.
+  ///
+  /// In en, this message translates to:
+  /// **'No past events yet'**
+  String get planPastEmptyTitle;
+
+  /// Description of the empty past list.
+  ///
+  /// In en, this message translates to:
+  /// **'Events you attended or organized will stay here.'**
+  String get planPastEmptyDescription;
 }
 
 class _ClientPlansLocalizationsDelegate

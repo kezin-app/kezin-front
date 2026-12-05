@@ -120,4 +120,42 @@ class ClientPlansLocalizationsRu extends ClientPlansLocalizations {
 
   @override
   String get planRetry => 'Повторить';
+
+  @override
+  String get planTabUpcoming => 'Предстоящие';
+
+  @override
+  String get planTabPast => 'Прошедшие';
+
+  @override
+  String get planTabsLabel => 'Списки моих встреч';
+
+  @override
+  String get planStatusAttended => 'Вы были';
+
+  @override
+  String get planStatusMissed => 'Пропущено';
+
+  @override
+  String get planStatusUnrecorded => 'Явка ещё не отмечена';
+
+  @override
+  String get planStatusAuthor => 'Вы автор встречи';
+
+  @override
+  String get planStatusAuthorRecorded => 'Вы автор встречи · Явка отмечена';
+
+  @override
+  String get planStatusAuthorNotRecorded =>
+      'Вы автор встречи · Явка не отмечена';
+
+  @override
+  String get planActionCheckOff => 'Отметить, кто был';
+
+  @override
+  String get planPastEmptyTitle => 'Прошедших встреч пока нет';
+
+  @override
+  String get planPastEmptyDescription =>
+      'Здесь останутся встречи, на которых вы были или которые организовали.';
 }

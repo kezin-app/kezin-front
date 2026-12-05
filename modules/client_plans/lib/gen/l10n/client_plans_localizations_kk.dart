@@ -119,4 +119,43 @@ class ClientPlansLocalizationsKk extends ClientPlansLocalizations {
 
   @override
   String get planRetry => 'Қайталау';
+
+  @override
+  String get planTabUpcoming => 'Алдағы';
+
+  @override
+  String get planTabPast => 'Өткен';
+
+  @override
+  String get planTabsLabel => 'Менің кездесулерімнің тізімдері';
+
+  @override
+  String get planStatusAttended => 'Сіз болдыңыз';
+
+  @override
+  String get planStatusMissed => 'Өткізіп алдыңыз';
+
+  @override
+  String get planStatusUnrecorded => 'Қатысу әлі белгіленбеген';
+
+  @override
+  String get planStatusAuthor => 'Сіз кездесу авторысыз';
+
+  @override
+  String get planStatusAuthorRecorded =>
+      'Сіз кездесу авторысыз · Қатысу белгіленді';
+
+  @override
+  String get planStatusAuthorNotRecorded =>
+      'Сіз кездесу авторысыз · Қатысу белгіленбеді';
+
+  @override
+  String get planActionCheckOff => 'Кім болғанын белгілеу';
+
+  @override
+  String get planPastEmptyTitle => 'Өткен кездесулер әзірге жоқ';
+
+  @override
+  String get planPastEmptyDescription =>
+      'Мұнда сіз болған немесе ұйымдастырған кездесулер сақталады.';
 }

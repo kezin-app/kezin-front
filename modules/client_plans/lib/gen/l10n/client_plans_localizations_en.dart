@@ -119,4 +119,43 @@ class ClientPlansLocalizationsEn extends ClientPlansLocalizations {
 
   @override
   String get planRetry => 'Retry';
+
+  @override
+  String get planTabUpcoming => 'Upcoming';
+
+  @override
+  String get planTabPast => 'Past';
+
+  @override
+  String get planTabsLabel => 'My events lists';
+
+  @override
+  String get planStatusAttended => 'You were there';
+
+  @override
+  String get planStatusMissed => 'Missed';
+
+  @override
+  String get planStatusUnrecorded => 'Attendance not recorded yet';
+
+  @override
+  String get planStatusAuthor => 'You organized this event';
+
+  @override
+  String get planStatusAuthorRecorded =>
+      'You organized this event · Attendance recorded';
+
+  @override
+  String get planStatusAuthorNotRecorded =>
+      'You organized this event · Attendance not recorded';
+
+  @override
+  String get planActionCheckOff => 'Check off who came';
+
+  @override
+  String get planPastEmptyTitle => 'No past events yet';
+
+  @override
+  String get planPastEmptyDescription =>
+      'Events you attended or organized will stay here.';
 }

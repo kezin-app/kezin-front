@@ -145,5 +145,53 @@
   "planRetry": "Retry",
   "@planRetry": {
     "description": "Retries the load."
+  },
+  "planTabUpcoming": "Upcoming",
+  "@planTabUpcoming": {
+    "description": "Tab of My events with upcoming events."
+  },
+  "planTabPast": "Past",
+  "@planTabPast": {
+    "description": "Tab of My events with past events."
+  },
+  "planTabsLabel": "My events lists",
+  "@planTabsLabel": {
+    "description": "Accessible name of the My events tab bar."
+  },
+  "planStatusAttended": "You were there",
+  "@planStatusAttended": {
+    "description": "Status of a past event with an Attendance Record (BRQ-08 R1)."
+  },
+  "planStatusMissed": "Missed",
+  "@planStatusMissed": {
+    "description": "Status of a recorded past event without the user's record; seen only by the user (BRQ-08 R1)."
+  },
+  "planStatusUnrecorded": "Attendance not recorded yet",
+  "@planStatusUnrecorded": {
+    "description": "Status of a past participation not yet recorded (Q-PLANS-2)."
+  },
+  "planStatusAuthor": "You organized this event",
+  "@planStatusAuthor": {
+    "description": "Status of an own past event while the check-off is open (BRQ-08 R2)."
+  },
+  "planStatusAuthorRecorded": "You organized this event · Attendance recorded",
+  "@planStatusAuthorRecorded": {
+    "description": "Status of an own past event with a recorded check-off (BRQ-08 R2)."
+  },
+  "planStatusAuthorNotRecorded": "You organized this event · Attendance not recorded",
+  "@planStatusAuthorNotRecorded": {
+    "description": "Status of an own past event without a check-off (BRQ-08 R2)."
+  },
+  "planActionCheckOff": "Check off who came",
+  "@planActionCheckOff": {
+    "description": "Next action of an own event until end + 24 h; opens Who was there (BRQ-08 R2)."
+  },
+  "planPastEmptyTitle": "No past events yet",
+  "@planPastEmptyTitle": {
+    "description": "Empty state of the past list."
+  },
+  "planPastEmptyDescription": "Events you attended or organized will stay here.",
+  "@planPastEmptyDescription": {
+    "description": "Description of the empty past list."
   }
 }
