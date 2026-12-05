@@ -53,11 +53,7 @@ class DuplicateEventUseCase
         endAt: null,
       ),
     );
-    try {
-      await _drafts.write(params.ownerId, copy);
-    } on Object {
-      // The copy is still shown; the next edit keeps it.
-    }
+    await _drafts.write(params.ownerId, copy);
     final categories = await _catalogs.categories(
       languageCode: params.languageCode,
     );

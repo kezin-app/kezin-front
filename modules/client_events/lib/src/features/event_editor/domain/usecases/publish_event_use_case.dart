@@ -93,11 +93,7 @@ class PublishEventUseCase extends UseCase<PublishResult, PublishEventParams> {
     final result = await _publisher.create(draft, cityId: cityId);
     if (result.isRight()) {
       unawaited(_track(ProductAnalyticsName.publish, draft));
-      try {
-        await _drafts.clear(params.ownerId);
-      } on Object {
-        // The next edit overwrites it anyway.
-      }
+      await _drafts.clear(params.ownerId);
     }
     return result;
   }

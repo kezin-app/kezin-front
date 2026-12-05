@@ -36,15 +36,6 @@ class UploadEventPhotoUseCase extends UseCase<DraftPhoto, AppPickedFile> {
         ),
       );
     }
-    try {
-      return await _repository.upload(file);
-    } on Object {
-      return Left(
-        EventPhotoRefusedFailure(
-          reason: PhotoRefusal.failed,
-          source: '$runtimeType',
-        ),
-      );
-    }
+    return _repository.upload(file);
   }
 }

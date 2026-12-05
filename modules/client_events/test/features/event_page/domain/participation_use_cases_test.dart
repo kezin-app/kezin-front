@@ -176,19 +176,6 @@ void main() {
       expect(tracked.single, isNot(isA<ProductAnalyticsEvent>()));
     });
 
-    test('a throwing repository is an unknown failure', () async {
-      when(
-        () => repository.join(
-          any(),
-          idempotencyKey: any(named: 'idempotencyKey'),
-        ),
-      ).thenThrow(StateError('x'));
-
-      final result = await JoinEventUseCase(repository)(params());
-
-      expect(result.fold((f) => f, (_) => null), isA<UnknownFailure>());
-    });
-
     test('each action gets its own key by default', () {
       final first = JoinEventParams(eventId: 'e-1', gate: gate);
       final second = JoinEventParams(eventId: 'e-1', gate: gate);

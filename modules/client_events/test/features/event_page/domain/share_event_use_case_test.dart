@@ -33,7 +33,21 @@ void main() {
         text: any(named: 'text'),
         subject: any(named: 'subject'),
       ),
-    ).thenAnswer((_) async {});
+    ).thenAnswer((_) async => const Right(unit));
+  });
+
+  test('a share sheet that cannot open is the failure', () async {
+    const failure = UnknownFailure(source: 'sheet');
+    when(
+      () => share.share(
+        text: any(named: 'text'),
+        subject: any(named: 'subject'),
+      ),
+    ).thenAnswer((_) async => const Left(failure));
+
+    final result = await useCase(params(isGuest: true));
+
+    expect(result, const Left<Failure, ShareOutcome>(failure));
   });
 
   test(
@@ -106,9 +120,8 @@ void main() {
 
   test('a refusal is returned and nothing is shared', () async {
     const failure = UnknownFailure(source: 'test');
-    when(
-      () => repository.getSharePayload('e-1'),
-    ).thenAnswer((_) async => const Left(failure));
+    when(() => repository.getSharePayload('e-1'))
+        .thenAnswer((_) async => const Left(failure));
 
     final result = await useCase(params(isGuest: false));
 

@@ -6,6 +6,7 @@ import 'package:client_events/src/features/event_page/domain/entities/event_page
 import 'package:client_events/src/features/event_page/domain/repositories/device_calendar.dart';
 import 'package:client_events/src/features/event_page/domain/usecases/add_event_to_calendar_params.dart';
 import 'package:client_events/src/features/event_page/domain/usecases/add_event_to_calendar_use_case.dart';
+import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -57,7 +58,7 @@ void main() {
   setUp(() {
     calendar = _MockCalendar();
     useCase = AddEventToCalendarUseCase(calendar);
-    when(() => calendar.add(any())).thenAnswer((_) async => true);
+    when(() => calendar.add(any())).thenAnswer((_) async => const Right(true));
   });
 
   CalendarEntry captured() =>
