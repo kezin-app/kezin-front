@@ -193,5 +193,50 @@
   "planPastEmptyDescription": "Events you attended or organized will stay here.",
   "@planPastEmptyDescription": {
     "description": "Description of the empty past list."
+  },
+  "planTabSaved": "Saved",
+  "@planTabSaved": {
+    "description": "Tab of My events with saved events (Q-SAVE)."
+  },
+  "planSavedEnded": "Ended",
+  "@planSavedEnded": {
+    "description": "Status of a saved event that is over."
+  },
+  "planSavedHidden": "Unavailable",
+  "@planSavedHidden": {
+    "description": "Status of a saved event that is hidden."
+  },
+  "planSavedFull": "No seats",
+  "@planSavedFull": {
+    "description": "Status of a saved event without seats."
+  },
+  "planSavedSeatsLeft": "{count, plural, =1{1 seat left} other{{count} seats left}}",
+  "@planSavedSeatsLeft": {
+    "description": "Status of a saved event with free seats.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planSavedRemoved": "Removed from saved",
+  "@planSavedRemoved": {
+    "description": "Snackbar after unsaving an event."
+  },
+  "planSavedUndo": "Undo",
+  "@planSavedUndo": {
+    "description": "Snackbar action that saves the event again."
+  },
+  "planSavedUpdateFailed": "Could not update saved events. Try again.",
+  "@planSavedUpdateFailed": {
+    "description": "Snackbar when an unsave or undo failed."
+  },
+  "planSavedEmptyTitle": "Nothing saved yet",
+  "@planSavedEmptyTitle": {
+    "description": "Empty state of the saved list."
+  },
+  "planSavedEmptyDescription": "Tap the bookmark on an event card to save it for later.",
+  "@planSavedEmptyDescription": {
+    "description": "Description of the empty saved list: how to save events."
   }
 }
