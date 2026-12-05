@@ -1460,4 +1460,20 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   @override
   String get eventCalendarNotAdded =>
       'Встреча не добавлена в календарь. Если у Kezin нет доступа к календарю, разрешите его в настройках телефона.';
+
+  @override
+  String get eventActionCheckOff => 'Кто был';
+
+  @override
+  String eventAttendanceMarked(int marked, int total) {
+    return 'Отмечено $marked из $total';
+  }
+
+  @override
+  String eventAttendanceCame(int came, int total) {
+    return 'Пришли $came из $total';
+  }
+
+  @override
+  String get eventAttendanceNotRecorded => 'Явка не отмечена';
 }

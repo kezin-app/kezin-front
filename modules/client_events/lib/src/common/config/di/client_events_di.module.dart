@@ -194,6 +194,8 @@ import 'package:client_events/src/features/event_page/domain/usecases/confirm_at
     as _i326;
 import 'package:client_events/src/features/event_page/domain/usecases/decline_invitation_use_case.dart'
     as _i434;
+import 'package:client_events/src/features/event_page/domain/usecases/get_attendance_count_use_case.dart'
+    as _i849;
 import 'package:client_events/src/features/event_page/domain/usecases/get_event_page_use_case.dart'
     as _i748;
 import 'package:client_events/src/features/event_page/domain/usecases/get_my_participation_use_case.dart'
@@ -216,6 +218,8 @@ import 'package:client_events/src/features/event_page/domain/usecases/set_event_
     as _i1005;
 import 'package:client_events/src/features/event_page/domain/usecases/share_event_use_case.dart'
     as _i591;
+import 'package:client_events/src/features/event_page/presentation/blocs/attendance_count/attendance_count_bloc.dart'
+    as _i935;
 import 'package:client_events/src/features/event_page/presentation/blocs/event_calendar/event_calendar_bloc.dart'
     as _i254;
 import 'package:client_events/src/features/event_page/presentation/blocs/event_members/event_members_bloc.dart'
@@ -333,6 +337,9 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
     gh.singleton<_i529.DeviceCalendar>(
       () => const _i782.Add2CalendarDeviceCalendar(),
     );
+    gh.lazySingleton<_i849.GetAttendanceCountUseCase>(
+      () => _i849.GetAttendanceCountUseCase(gh<_i811.AttendanceCountReader>()),
+    );
     gh.singleton<_i863.EventRosterRemoteDataSource>(
       () => _i863.EventRosterRemoteDataSourceImpl(
         gh<_i427.KezinEventRequestsApi>(),
@@ -347,6 +354,15 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
     gh.singleton<_i117.EventRosterRepository>(
       () => _i950.EventRosterRepositoryImpl(
         gh<_i863.EventRosterRemoteDataSource>(),
+      ),
+    );
+    gh.factoryParam<_i935.AttendanceCountBloc, String, dynamic>(
+      (
+        eventId,
+        _,
+      ) => _i935.AttendanceCountBloc(
+        eventId,
+        gh<_i849.GetAttendanceCountUseCase>(),
       ),
     );
     gh.singleton<_i940.JoinRequestRemoteDataSource>(

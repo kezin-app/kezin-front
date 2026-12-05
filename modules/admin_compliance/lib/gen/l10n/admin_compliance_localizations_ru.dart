@@ -211,7 +211,7 @@ class AdminComplianceLocalizationsRu extends AdminComplianceLocalizations {
 
   @override
   String get actionLogFilterActionHelper =>
-      'Часть кода, например reports.case.';
+      'Полный код, например reports.case.replied.';
 
   @override
   String get actionLogFilterModule => 'Модуль';

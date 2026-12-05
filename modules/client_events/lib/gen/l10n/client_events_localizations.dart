@@ -2491,6 +2491,30 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'Not added to the calendar. If Kezin has no calendar access, allow it in your phone settings.'**
   String get eventCalendarNotAdded;
+
+  /// No description provided for @eventActionCheckOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Who was there'**
+  String get eventActionCheckOff;
+
+  /// No description provided for @eventAttendanceMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked {marked} of {total}'**
+  String eventAttendanceMarked(int marked, int total);
+
+  /// No description provided for @eventAttendanceCame.
+  ///
+  /// In en, this message translates to:
+  /// **'{came} of {total} came'**
+  String eventAttendanceCame(int came, int total);
+
+  /// No description provided for @eventAttendanceNotRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance not recorded'**
+  String get eventAttendanceNotRecorded;
 }
 
 class _ClientEventsLocalizationsDelegate

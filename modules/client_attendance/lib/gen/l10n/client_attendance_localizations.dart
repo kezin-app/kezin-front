@@ -427,6 +427,138 @@ abstract class ClientAttendanceLocalizations {
   /// In en, this message translates to:
   /// **'You are a participant now and your attendance is recorded.'**
   String get scannerJoinedDescription;
+
+  /// No description provided for @checkOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who was there'**
+  String get checkOffTitle;
+
+  /// No description provided for @checkOffOrganizer.
+  ///
+  /// In en, this message translates to:
+  /// **'Organizer'**
+  String get checkOffOrganizer;
+
+  /// Live counter of «Кто был», the Organizer included (BRQ-06 S2, AC14), never a percent.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked {marked} of {total}'**
+  String checkOffMarked(int marked, int total);
+
+  /// Final counter after end + 24 h and after «Done» (BRQ-06 S2 step 2, AC15), never a percent.
+  ///
+  /// In en, this message translates to:
+  /// **'{came} of {total} came'**
+  String checkOffCame(int came, int total);
+
+  /// No description provided for @checkOffNotRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance not recorded'**
+  String get checkOffNotRecorded;
+
+  /// No description provided for @checkOffReadOnlyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes are closed. To correct attendance, contact moderation.'**
+  String get checkOffReadOnlyHint;
+
+  /// No description provided for @checkOffDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get checkOffDone;
+
+  /// No description provided for @checkOffRemoveQrTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the QR mark?'**
+  String get checkOffRemoveQrTitle;
+
+  /// No description provided for @checkOffRemoveQrDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'This person marked themselves present by scanning the code. Removing the mark deletes their attendance record.'**
+  String get checkOffRemoveQrDescription;
+
+  /// No description provided for @checkOffRemoveQrConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove mark'**
+  String get checkOffRemoveQrConfirm;
+
+  /// No description provided for @checkOffRemoveQrCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get checkOffRemoveQrCancel;
+
+  /// No description provided for @checkOffLoadingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the list'**
+  String get checkOffLoadingTitle;
+
+  /// No description provided for @checkOffLoadingDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Just a moment.'**
+  String get checkOffLoadingDescription;
+
+  /// No description provided for @checkOffNotOpenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not open yet'**
+  String get checkOffNotOpenTitle;
+
+  /// No description provided for @checkOffNotOpenDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'You can mark who came once the event starts.'**
+  String get checkOffNotOpenDescription;
+
+  /// No description provided for @checkOffUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The list is not available'**
+  String get checkOffUnavailableTitle;
+
+  /// No description provided for @checkOffUnavailableDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance is shown only to the Organizer of an event that has not been cancelled.'**
+  String get checkOffUnavailableDescription;
+
+  /// No description provided for @checkOffOfflineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection'**
+  String get checkOffOfflineTitle;
+
+  /// No description provided for @checkOffOfflineDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to the internet to see who came.'**
+  String get checkOffOfflineDescription;
+
+  /// No description provided for @checkOffErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the list'**
+  String get checkOffErrorTitle;
+
+  /// No description provided for @checkOffRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get checkOffRetry;
+
+  /// No description provided for @checkOffBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get checkOffBack;
 }
 
 class _ClientAttendanceLocalizationsDelegate

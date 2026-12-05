@@ -5,11 +5,13 @@ import 'package:client_events/src/features/event_page/domain/entities/event_acti
 import 'package:client_events/src/features/event_page/domain/entities/event_page_detail.dart';
 import 'package:client_events/src/features/event_page/domain/entities/reliability_restriction_notice.dart';
 import 'package:client_events/src/features/event_page/domain/rules/resolve_event_action.dart';
+import 'package:client_events/src/features/event_page/presentation/blocs/attendance_count/attendance_count_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/participation/participation_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/confirm_leave.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared/shared.dart';
 
 /// The action area of the event page (BRQ-05 S1-S5, BRQ-01 A1): what the
 /// viewer can do now, decided by [resolveEventAction]. Needs a
@@ -25,6 +27,7 @@ class EventActionBar extends StatelessWidget {
     required this.onAppeal,
     this.onShowQr,
     this.onScanQr,
+    this.onCheckOff,
     this.clock = DateTime.now,
     super.key,
   });
@@ -40,6 +43,10 @@ class EventActionBar extends StatelessWidget {
   /// Opens the in-app QR scanner (Story 108.2); null while no screen is
   /// registered for it, and the button is not shown.
   final VoidCallback? onScanQr;
+
+  /// Opens «Кто был» (Story 108.4); null while no screen is registered for
+  /// it, and neither the button nor the counters are shown.
+  final VoidCallback? onCheckOff;
 
   /// The current time; replaced in tests.
   final DateTime Function() clock;
@@ -139,8 +146,10 @@ class EventActionBar extends StatelessWidget {
                       ),
                     ),
                   EventActionOrganizer(:final attendance) => _OrganizerArea(
+                    eventId: event.eventId,
                     attendance: attendance,
                     onShowQr: onShowQr,
+                    onCheckOff: onCheckOff,
                   ),
                   EventActionNone() => const SizedBox.shrink(),
                 },
@@ -412,29 +421,85 @@ class _WaitlistArea extends StatelessWidget {
   }
 }
 
-/// The Organizer's attendance actions (BRQ-06 S1, R2): "Show QR" inside the
-/// window of the code; outside it the window is explained instead.
+/// The Organizer's attendance actions (BRQ-06 S1, S2, R2, R8): the counters
+/// once «Кто был» is open, "Show QR" inside the window of the code (outside it
+/// the window is explained instead) and «Кто был» while the attendance module
+/// registers its screen.
 class _OrganizerArea extends StatelessWidget {
-  const _OrganizerArea({required this.attendance, required this.onShowQr});
+  const _OrganizerArea({
+    required this.eventId,
+    required this.attendance,
+    required this.onShowQr,
+    required this.onCheckOff,
+  });
 
+  final String eventId;
   final OrganizerAttendance attendance;
   final VoidCallback? onShowQr;
+  final VoidCallback? onCheckOff;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final onShowQr = this.onShowQr;
-    if (attendance.qr == QrAvailability.offered) {
-      return onShowQr == null
-          ? const SizedBox.shrink()
-          : KezinButton(label: l10n.eventActionShowQr, onPressed: onShowQr);
-    }
-    return Text(
-      l10n.eventActionQrWindow,
-      textAlign: TextAlign.center,
-      style: context.kezinText.bodyMedium?.copyWith(
-        color: context.kezinColors.onSurfaceVariant,
-      ),
+    final onCheckOff = this.onCheckOff;
+    final checkOffOpen = attendance.checkOff != CheckOffAvailability.notYet;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: KezinSpacing.spacing12,
+      children: [
+        if (checkOffOpen && onCheckOff != null)
+          BlocProvider(
+            key: ValueKey('attendance-count-$eventId'),
+            create: (context) =>
+                context.di<AttendanceCountBloc>(param1: eventId)
+                  ..add(const AttendanceCountEvent.started()),
+            child: const _AttendanceCountLine(),
+          ),
+        if (attendance.qr == QrAvailability.offered)
+          if (onShowQr != null)
+            KezinButton(label: l10n.eventActionShowQr, onPressed: onShowQr)
+          else
+            const SizedBox.shrink()
+        else
+          Text(
+            l10n.eventActionQrWindow,
+            textAlign: TextAlign.center,
+            style: context.kezinText.bodyMedium?.copyWith(
+              color: context.kezinColors.onSurfaceVariant,
+            ),
+          ),
+        if (checkOffOpen && onCheckOff != null)
+          KezinButton(
+            label: l10n.eventActionCheckOff,
+            type: KezinButtonType.secondary,
+            onPressed: onCheckOff,
+          ),
+      ],
+    );
+  }
+}
+
+/// «Отмечено N из M», «Пришли N из M» or «Явка не отмечена»: never a percent
+/// (BRQ-06 R8, AC15).
+class _AttendanceCountLine extends StatelessWidget {
+  const _AttendanceCountLine();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return BlocBuilder<AttendanceCountBloc, AttendanceCountState>(
+      builder: (context, state) {
+        final count = state.count;
+        if (count == null) return const SizedBox.shrink();
+        return KezinAttendanceSummary(
+          title: count.isNotRecorded
+              ? l10n.eventAttendanceNotRecorded
+              : count.isClosed
+              ? l10n.eventAttendanceCame(count.marked, count.total)
+              : l10n.eventAttendanceMarked(count.marked, count.total),
+        );
+      },
     );
   }
 }

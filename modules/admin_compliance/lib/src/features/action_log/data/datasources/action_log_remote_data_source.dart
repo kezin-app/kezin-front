@@ -1,4 +1,5 @@
 import 'package:admin_api/admin_api.dart';
+import 'package:injectable/injectable.dart';
 
 /// `admin_audits_list_action_entries` and `admin_audits_get_action_entry`:
 /// answers with the generated client's types or throws what it throws (a
@@ -21,11 +22,13 @@ abstract class ActionLogRemoteDataSource {
   Future<AdminAuditActionEntry> get(String entryId);
 }
 
-/// The data source on the generated `/v1/admin` client. Not registered yet:
-/// the audits backend does not serve the log, so
-/// `FakeActionLogRemoteDataSource` serves [ActionLogRemoteDataSource]. When
-/// the backend exists, register this one
-/// (`@Singleton(as: ActionLogRemoteDataSource)`) and drop the fake.
+/// The data source on the generated `/v1/admin` client. Registered for
+/// `AdminBackend.realEnvironment`; the seeded fake serves the same interface
+/// for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
+@LazySingleton(
+  as: ActionLogRemoteDataSource,
+  env: [AdminBackend.realEnvironment],
+)
 class ActionLogRemoteDataSourceImpl implements ActionLogRemoteDataSource {
   ActionLogRemoteDataSourceImpl(this._api);
 

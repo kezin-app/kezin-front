@@ -124,6 +124,7 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
             ),
             onShowQr: _opener(context, EventQrRouteContract(eventId)),
             onScanQr: _opener(context, EventScannerRouteContract(eventId)),
+            onCheckOff: _opener(context, EventCheckOffRouteContract(eventId)),
           );
           // The author's menu sits under the Organizer's attendance actions;
           // only the lower bar keeps the bottom safe area.

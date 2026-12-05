@@ -6,12 +6,16 @@ import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared/admin_navigation.dart';
 
-/// A seeded stand-in for the access log operation until the audits backend
-/// serves it. It plays the server: super admin and admin read, moderator and
-/// support are `FORBIDDEN`; entries are newest first and filters narrow them.
+/// A seeded stand-in for the access log operation, used offline and in
+/// tests (`AdminBackend.fakeEnvironment`). It plays the server: super admin
+/// and admin read, moderator and support are `FORBIDDEN`; entries are newest
+/// first and filters narrow them.
 /// Reading the log is itself logged, as the server does: each read adds an
 /// `access_log_view` entry (BRQ-13 R7).
-@LazySingleton(as: AccessLogRemoteDataSource)
+@LazySingleton(
+  as: AccessLogRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakeAccessLogRemoteDataSource implements AccessLogRemoteDataSource {
   FakeAccessLogRemoteDataSource(AdminStaffSessionContract session)
     : this.withClock(

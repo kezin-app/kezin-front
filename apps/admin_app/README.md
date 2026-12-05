@@ -34,8 +34,9 @@ their seeded fakes. `USE_FAKE_BACKEND=true` (in the config file or as
 offline work and demos; the demo staff accounts are listed in
 `FakeSignInRemoteDataSource`. Widget and unit tests start the module
 containers with `AdminBackend.fakeEnvironment`. A module is wired by giving the
-real data source `@Singleton(as: X, env: [AdminBackend.realEnvironment])` and
-the fake `env: [AdminBackend.fakeEnvironment]`.
+real data source `@LazySingleton(as: X, env: [AdminBackend.realEnvironment])`
+and the fake `env: [AdminBackend.fakeEnvironment]` (lazy: an eager singleton
+breaks the web app at start-up).
 
 Build the production website:
 

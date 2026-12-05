@@ -461,7 +461,7 @@ abstract class AdminComplianceLocalizations {
   /// No description provided for @actionLogFilterActionHelper.
   ///
   /// In en, this message translates to:
-  /// **'Part of the code, for example reports.case.'**
+  /// **'The whole code, for example reports.case.replied.'**
   String get actionLogFilterActionHelper;
 
   /// No description provided for @actionLogFilterModule.

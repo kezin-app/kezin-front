@@ -75,12 +75,14 @@ void main() {
     });
 
     test(
-      'an identifier that is not a UUID is refused before any request',
+      'a filter of the wrong shape is refused before any request',
       () async {
         for (final filter in const [
           ActionLogFilter(actorId: 'nope'),
           ActionLogFilter(objectId: '123'),
           ActionLogFilter(caseId: 'case-1'),
+          ActionLogFilter(action: 'reports.case'),
+          ActionLogFilter(module: 'Reports'),
         ]) {
           final result = await list(ListActionLogParams(filter: filter));
           final failure = result.swap().toOption().toNullable();
@@ -112,7 +114,7 @@ void main() {
       await list(
         const ListActionLogParams(
           filter: ActionLogFilter(
-            action: ' reports.case ',
+            action: ' reports.case.replied ',
             emergencyOnly: true,
           ),
           page: 0,
@@ -128,7 +130,7 @@ void main() {
       expect(
         captured[0],
         const ActionLogFilter(
-          action: 'reports.case',
+          action: 'reports.case.replied',
           emergencyOnly: true,
         ),
       );

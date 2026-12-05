@@ -1447,4 +1447,20 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   @override
   String get eventCalendarNotAdded =>
       'Кездесу күнтізбеге қосылмады. Kezin-де күнтізбеге рұқсат болмаса, оны телефон баптауларында беріңіз.';
+
+  @override
+  String get eventActionCheckOff => 'Кім болды';
+
+  @override
+  String eventAttendanceMarked(int marked, int total) {
+    return 'Белгіленді: $marked / $total';
+  }
+
+  @override
+  String eventAttendanceCame(int came, int total) {
+    return 'Келгендер: $came / $total';
+  }
+
+  @override
+  String get eventAttendanceNotRecorded => 'Қатысу белгіленбеген';
 }
