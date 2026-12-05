@@ -76,15 +76,21 @@ client-identity: client-icons client-splash
 # flutter_launcher_icons only finds flavor configs named
 # flutter_launcher_icons-<flavor>.yaml in the app folder, so the configs from
 # app_identity/<flavor>/ are copied there for the run and always removed.
+# The package also rewrites ASSETCATALOG_COMPILER_APPICON_NAME in the Xcode
+# project, which the app_identity xcconfig already sets, so the project file
+# is restored after every run, also when the run fails.
+CLIENT_PBXPROJ := ios/Runner.xcodeproj/project.pbxproj
+
 client-icons:
 	cd $(CLIENT_APP) && \
-	trap 'rm -f $(addprefix flutter_launcher_icons-,$(addsuffix .yaml,$(CLIENT_FLAVORS)))' EXIT && \
+	cp $(CLIENT_PBXPROJ) $(CLIENT_PBXPROJ).icons-backup && \
+	trap 'mv -f $(CLIENT_PBXPROJ).icons-backup $(CLIENT_PBXPROJ); rm -f $(addprefix flutter_launcher_icons-,$(addsuffix .yaml,$(CLIENT_FLAVORS)))' EXIT && \
 	$(foreach flavor,$(CLIENT_FLAVORS),cp app_identity/$(flavor)/flutter_launcher_icons.yaml flutter_launcher_icons-$(flavor).yaml && ) \
-	dart run flutter_launcher_icons
+	fvm dart run flutter_launcher_icons
 
 client-splash:
 	cd $(CLIENT_APP) && \
-	$(foreach flavor,$(CLIENT_FLAVORS),dart run flutter_native_splash:create --path=app_identity/$(flavor)/flutter_native_splash.yaml --flavor=$(flavor) && ) \
+	$(foreach flavor,$(CLIENT_FLAVORS),fvm dart run flutter_native_splash:create --path=app_identity/$(flavor)/flutter_native_splash.yaml --flavor=$(flavor) && ) \
 	true
 
 client-android-deploy-dev:
