@@ -5,7 +5,6 @@ import 'package:client_attendance/src/common/domain/repositories/pending_scan_re
 import 'package:client_attendance/src/common/domain/services/id_generator.dart';
 import 'package:client_attendance/src/common/domain/usecases/tracked_attendance_use_case.dart';
 import 'package:core/core.dart';
-import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
 import 'package:injectable/injectable.dart';
 
@@ -63,8 +62,8 @@ class SubmitScanUseCase
     );
     final failure = result.fold<Failure?>((failure) => failure, (_) => null);
     if (failure is NoConnectionFailure || failure is TimeoutFailure) {
-      await _queue.add(params.userId, scan);
-      return const Right(ScanResult(ScanOutcome.queued));
+      final queued = await _queue.add(params.userId, scan);
+      return queued.map((_) => const ScanResult(ScanOutcome.queued));
     }
     return result;
   }

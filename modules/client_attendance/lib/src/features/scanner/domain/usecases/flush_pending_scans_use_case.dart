@@ -23,7 +23,8 @@ class FlushPendingScansParams extends Equatable {
 /// scan leaves the queue when the server answered it (taken or refused: the
 /// window has closed, another event, ...) or when it is older than
 /// [maxAge]; a failure of the connection stops the run and keeps the rest
-/// for the next try. Returns how many scans left the queue.
+/// for the next try. Returns how many scans left the queue; a queue that
+/// cannot be read or changed is a failure.
 @lazySingleton
 class FlushPendingScansUseCase extends UseCase<int, FlushPendingScansParams> {
   FlushPendingScansUseCase(this._repository, this._queue);
@@ -37,19 +38,19 @@ class FlushPendingScansUseCase extends UseCase<int, FlushPendingScansParams> {
 
   @override
   FutureEither<int> call(FlushPendingScansParams params) async {
-    final scans = await _queue.list(params.userId);
+    final listed = await _queue.list(params.userId);
+    final unreadable = _failureOf(listed);
+    if (unreadable != null) return Left(unreadable);
+    final scans = listed.getOrElse(() => const []);
     final now = DateTime.now().toUtc();
     var done = 0;
     for (final scan in scans) {
-      if (now.difference(scan.scannedAt) > maxAge) {
-        await _queue.remove(params.userId, scan.id);
-        done++;
-        continue;
+      if (now.difference(scan.scannedAt) <= maxAge) {
+        final failure = _failureOf(await _send(scan));
+        if (failure != null && !_isFinal(failure)) break;
       }
-      final result = await _send(scan);
-      final failure = result.fold<Failure?>((failure) => failure, (_) => null);
-      if (failure != null && !_isFinal(failure)) break;
-      await _queue.remove(params.userId, scan.id);
+      final removed = _failureOf(await _queue.remove(params.userId, scan.id));
+      if (removed != null) return Left(removed);
       done++;
     }
     return Right(done);
@@ -61,6 +62,9 @@ class FlushPendingScansUseCase extends UseCase<int, FlushPendingScansParams> {
     joinAndCheckIn: scan.joinAndCheckIn,
     idempotencyKey: scan.id,
   );
+
+  static Failure? _failureOf<T>(Either<Failure, T> result) =>
+      result.fold((failure) => failure, (_) => null);
 
   /// A refusal of the server is an answer; a lost connection, a busy server
   /// or a first try still running is not.
