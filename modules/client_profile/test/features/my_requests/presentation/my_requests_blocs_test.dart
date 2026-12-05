@@ -1,4 +1,8 @@
+import 'dart:async';
+
+import 'package:client_profile/src/features/my_requests/domain/entities/request_detail.dart';
 import 'package:client_profile/src/features/my_requests/domain/entities/request_group_filter.dart';
+import 'package:client_profile/src/features/my_requests/domain/entities/request_item.dart';
 import 'package:client_profile/src/features/my_requests/domain/usecases/get_request_detail_use_case.dart';
 import 'package:client_profile/src/features/my_requests/domain/usecases/get_request_summary_use_case.dart';
 import 'package:client_profile/src/features/my_requests/domain/usecases/get_requests_use_case.dart';
@@ -110,6 +114,30 @@ void main() {
       expect(bloc.state.lists, isEmpty);
       expect(bloc.state.status, isA<ErrorStateStatus>());
     });
+
+    test(
+      'a retry keeps the failure while it loads; success clears it',
+      () async {
+        when(() => list(RequestGroupFilter.active)).thenAnswer(
+          (_) async => const Left(NoConnectionFailure(source: 't')),
+        );
+        bloc.add(const MyRequestsEvent.started());
+        await settle();
+
+        final pending = Completer<Either<Failure, List<RequestItem>>>();
+        when(
+          () => list(RequestGroupFilter.active),
+        ).thenAnswer((_) => pending.future);
+        bloc.add(const MyRequestsEvent.started());
+        await settle();
+        expect(bloc.state.status.isLoading, isTrue);
+        expect(bloc.state.failure, isA<NoConnectionFailure>());
+
+        pending.complete(Right([item('a1')]));
+        await settle();
+        expect(bloc.state.failure, isNull);
+      },
+    );
   });
 
   group('RequestDetailBloc', () {
@@ -131,6 +159,28 @@ void main() {
 
       expect(bloc.state.detail?.id, 'r-1');
       verify(() => get('r-1')).called(2);
+    });
+
+    test('a retry keeps the failure while it loads', () async {
+      final get = _MockDetail();
+      when(() => get(any())).thenAnswer(
+        (_) async => const Left(NoConnectionFailure(source: 't')),
+      );
+      final bloc = RequestDetailBloc('r-1', get);
+      addTearDown(bloc.close);
+      bloc.add(const RequestDetailEvent.started());
+      await settle();
+
+      final pending = Completer<Either<Failure, RequestDetail>>();
+      when(() => get(any())).thenAnswer((_) => pending.future);
+      bloc.add(const RequestDetailEvent.started());
+      await settle();
+      expect(bloc.state.status.isLoading, isTrue);
+      expect(bloc.state.failure, isA<NoConnectionFailure>());
+
+      pending.complete(Right(detail()));
+      await settle();
+      expect(bloc.state.failure, isNull);
     });
   });
 }

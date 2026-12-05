@@ -32,9 +32,7 @@ void main() {
       expect(find.bySemanticsLabel('Hide password'), findsOneWidget);
       expect(
         tester
-            .widget<KezinToggleIconButton>(
-              find.byType(KezinToggleIconButton),
-            )
+            .widget<KezinToggleIconButton>(find.byType(KezinToggleIconButton))
             .selected,
         isTrue,
       );

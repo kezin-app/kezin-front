@@ -71,7 +71,10 @@ class _ChatBody extends StatelessWidget {
         ChatLoadStatus.loading => const Center(
           child: KezinProgress(type: KezinProgressType.circular),
         ),
-        ChatLoadStatus.failed => _ChatFailureView(failure: state.failure),
+        ChatLoadStatus.failed => _ChatFailureView(
+          failure: state.failure,
+          retrying: state.retrying,
+        ),
         ChatLoadStatus.ready => Column(
           children: [
             if (state.chat?.organizerBlocked ?? false)
@@ -90,9 +93,10 @@ class _ChatBody extends StatelessWidget {
 }
 
 class _ChatFailureView extends StatelessWidget {
-  const _ChatFailureView({required this.failure});
+  const _ChatFailureView({required this.failure, required this.retrying});
 
   final Failure? failure;
+  final bool retrying;
 
   @override
   Widget build(BuildContext context) {
@@ -113,6 +117,7 @@ class _ChatFailureView extends StatelessWidget {
         title: context.l10n.chatLoadFailedTitle,
         description: context.l10n.chatLoadFailedDescription,
         actionLabel: context.l10n.chatRetryLoad,
+        actionLoading: retrying,
         onAction: () => context.read<ChatBloc>().add(const ChatStarted()),
       ),
     };

@@ -182,6 +182,28 @@ void main() {
       expect(find.byType(KezinButton), findsNothing);
     });
 
+    testWidgets(
+      'action loading keeps the view and puts the button in loading',
+      (tester) async {
+        await pumpAction(
+          tester,
+          const KezinStateView(
+            type: KezinStateViewType.error,
+            title: _title,
+            description: _description,
+            actionLabel: _primary,
+            onAction: _noop,
+            actionLoading: true,
+          ),
+        );
+        expect(find.text(_title), findsOneWidget);
+        expect(
+          tester.widget<KezinButton>(find.byType(KezinButton)).loading,
+          isTrue,
+        );
+      },
+    );
+
     testWidgets('an illustration swap replaces the type default', (
       tester,
     ) async {
@@ -341,6 +363,28 @@ void main() {
       expect(_style(tester, _details)?.fontSize, text.bodySmall?.fontSize);
       expect(_style(tester, _details)?.color, _scheme(tester).onSurfaceVariant);
       expect(find.byType(KezinButton), findsNothing);
+    });
+
+    testWidgets('primary action loading puts only its button in loading', (
+      tester,
+    ) async {
+      await pumpAction(
+        tester,
+        const KezinAnswerPage(
+          status: KezinAnswerPageStatus.error,
+          title: _title,
+          description: _description,
+          primaryActionLabel: _primary,
+          onPrimaryAction: _noop,
+          primaryActionLoading: true,
+          secondaryActionLabel: _secondary,
+          onSecondaryAction: _noop,
+        ),
+        layout: _FullScreen.new,
+      );
+      final buttons = tester.widgetList<KezinButton>(find.byType(KezinButton));
+      expect(buttons.map((b) => b.loading), [true, false]);
+      expect(find.text(_title), findsOneWidget);
     });
 
     testWidgets('only a secondary action shows the text button alone', (
@@ -545,9 +589,8 @@ void main() {
     for (final (name, layout) in [
       (
         'a Column',
-        (Widget child) => SingleChildScrollView(
-          child: Column(children: [child]),
-        ),
+        (Widget child) =>
+            SingleChildScrollView(child: Column(children: [child])),
       ),
       ('a ListView', (Widget child) => ListView(children: [child])),
     ]) {

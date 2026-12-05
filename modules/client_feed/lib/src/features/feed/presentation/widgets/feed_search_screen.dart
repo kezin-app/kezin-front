@@ -175,6 +175,7 @@ class _SearchBody extends StatelessWidget {
         return switch (state.status) {
           ErrorStateStatus(:final failure) => FeedLoadState(
             failure: failure,
+            retrying: state.isRetrying,
             onRetry: () => onQuery(controller.text, submitted: true),
           ),
           SuccessStateStatus() when state.events.isEmpty => SearchEmptyState(

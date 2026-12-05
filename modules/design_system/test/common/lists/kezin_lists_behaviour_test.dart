@@ -7,15 +7,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../actions/support/action_harness.dart';
 
-Widget _stretched(Widget child) => Column(
-  crossAxisAlignment: CrossAxisAlignment.stretch,
-  children: [child],
-);
+Widget _stretched(Widget child) =>
+    Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [child]);
 
-Widget _rtl(Widget child) => Directionality(
-  textDirection: TextDirection.rtl,
-  child: _stretched(child),
-);
+Widget _rtl(Widget child) =>
+    Directionality(textDirection: TextDirection.rtl, child: _stretched(child));
 
 ColorScheme _scheme(WidgetTester tester) =>
     tester.element(find.byType(Material).first).kezinColors;
@@ -68,10 +64,7 @@ void main() {
         expect(_mirrored(tester, find.byType(KezinIcon)), rtl);
         final row = tester.getRect(find.byType(KezinSettingsRow));
         final chevron = tester.getRect(find.byType(KezinIcon));
-        expect(
-          rtl ? chevron.left - row.left : row.right - chevron.right,
-          16,
-        );
+        expect(rtl ? chevron.left - row.left : row.right - chevron.right, 16);
 
         await pumpAction(
           tester,
@@ -107,10 +100,7 @@ void main() {
       final divider = tester.getRect(_dividers(tester));
       expect(divider.right, 440 - (16 + 28 + 12));
       expect(divider.left, 16);
-      expect(
-        tester.getRect(find.text('Два')).right,
-        divider.right,
-      );
+      expect(tester.getRect(find.text('Два')).right, divider.right);
     });
   });
 

@@ -67,6 +67,7 @@ class GuestComplaintScreen extends StatelessWidget implements AutoRouteWrapper {
                       ErrorStateStatus(:final failure) => failure,
                       _ => null,
                     },
+                    retrying: state.retrying,
                     onRetry: () => context.read<GuestComplaintBloc>().add(
                       const GuestComplaintEvent.started(),
                     ),

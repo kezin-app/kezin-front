@@ -42,6 +42,7 @@ class ReportCaseScreen extends StatelessWidget implements AutoRouteWrapper {
               ErrorStateStatus(:final failure) => failure,
               _ => null,
             },
+            retrying: state.retrying,
             onRetry: () => context.read<ReportCaseBloc>().add(
               const ReportCaseEvent.started(),
             ),

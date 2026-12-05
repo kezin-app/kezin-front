@@ -580,6 +580,32 @@ void main() {
       expect(find.byType(KezinEventCard), findsOneWidget);
     });
 
+    testWidgets('Retry keeps the error on screen with its button loading', (
+      tester,
+    ) async {
+      answer(1, const Left(NoConnectionFailure(source: 'test')));
+      await pump(tester);
+
+      final reload = Completer<Either<Failure, FeedPage>>();
+      when(() => useCase(any())).thenAnswer((_) => reload.future);
+      await tester.tap(text('Try again'));
+      await tester.pump();
+
+      expect(text('No connection'), findsOneWidget);
+      expect(text('Loading events'), findsNothing);
+      expect(
+        tester
+            .widget<KezinButton>(find.widgetWithText(KezinButton, 'Try again'))
+            .loading,
+        isTrue,
+      );
+
+      reload.complete(Right(feedPage([feedCard()])));
+      await tester.pump();
+      await tester.pump();
+      expect(find.byType(KezinEventCard), findsOneWidget);
+    });
+
     testWidgets('a guest over the rate limit sees the one-minute message', (
       tester,
     ) async {

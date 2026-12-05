@@ -7,5 +7,9 @@ sealed class RequestDetailState with _$RequestDetailState {
 
     /// The request; null until loaded.
     RequestDetail? detail,
+
+    /// The last failed load. Kept while a retry runs, so the error view stays
+    /// on screen with Retry loading; cleared by a successful load.
+    Failure? failure,
   }) = _RequestDetailState;
 }

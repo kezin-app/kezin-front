@@ -46,9 +46,7 @@ class _HostState extends State<_Host> {
 Widget Function(Widget) _at(double width, {bool reduceMotion = false}) =>
     (child) => Builder(
       builder: (context) => MediaQuery(
-        data: MediaQuery.of(
-          context,
-        ).copyWith(disableAnimations: reduceMotion),
+        data: MediaQuery.of(context).copyWith(disableAnimations: reduceMotion),
         child: SingleChildScrollView(
           child: Align(
             alignment: AlignmentDirectional.topStart,

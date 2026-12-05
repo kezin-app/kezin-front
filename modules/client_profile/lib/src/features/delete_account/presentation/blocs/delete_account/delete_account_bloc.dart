@@ -41,12 +41,17 @@ class DeleteAccountBloc extends Bloc<DeleteAccountEvent, DeleteAccountState> {
     emit(state.copyWith(previewStatus: const StateStatus.loading()));
     final result = await _loadPreview(const NoParams());
     result.fold(
-      (failure) =>
-          emit(state.copyWith(previewStatus: StateStatus.error(failure))),
+      (failure) => emit(
+        state.copyWith(
+          previewStatus: StateStatus.error(failure),
+          previewFailure: failure,
+        ),
+      ),
       (DeletionPreview preview) => emit(
         state.copyWith(
           previewStatus: const StateStatus.success(),
           preview: preview,
+          previewFailure: null,
         ),
       ),
     );

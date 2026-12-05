@@ -42,6 +42,7 @@ class KezinMobileLocationPicker extends StatelessWidget {
     this.errorMessage,
     this.retryLabel,
     this.onRetry,
+    this.retrying = false,
     super.key,
   }) : assert(title != '', 'The picker needs a title'),
        assert(
@@ -116,6 +117,10 @@ class KezinMobileLocationPicker extends StatelessWidget {
   final String? retryLabel;
   final VoidCallback? onRetry;
 
+  /// Error: Retry is running; its button shows its loading state and
+  /// ignores taps while the error stays.
+  final bool retrying;
+
   @override
   Widget build(BuildContext context) => ColoredBox(
     color: context.kezinColors.surface,
@@ -143,6 +148,7 @@ class KezinMobileLocationPicker extends StatelessWidget {
         errorMessage: errorMessage,
         retryLabel: retryLabel,
         onRetry: onRetry,
+        retrying: retrying,
       ),
     ),
   );

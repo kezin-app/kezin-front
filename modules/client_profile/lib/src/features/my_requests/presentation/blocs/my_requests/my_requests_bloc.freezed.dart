@@ -147,7 +147,10 @@ as RequestGroupFilter,
 mixin _$MyRequestsState {
 
  RequestGroupFilter get group;/// The last loaded list of each chip; absent until it loaded once.
- Map<RequestGroupFilter, List<RequestItem>> get lists; StateStatus get status;
+ Map<RequestGroupFilter, List<RequestItem>> get lists; StateStatus get status;/// The last failed load of the chip [group]. Kept while a retry runs, so
+/// the error view stays on screen with Retry loading; cleared by a
+/// successful load or a chip change.
+ Failure? get failure;
 /// Create a copy of MyRequestsState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -159,20 +162,20 @@ $MyRequestsStateCopyWith<MyRequestsState> get copyWith => _$MyRequestsStateCopyW
 @override
 bool operator ==(Object other) {
   final _this = this as MyRequestsState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MyRequestsState&&(identical(other.group, _this.group) || other.group == _this.group)&&const DeepCollectionEquality().equals(other.lists, _this.lists)&&(identical(other.status, _this.status) || other.status == _this.status));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MyRequestsState&&(identical(other.group, _this.group) || other.group == _this.group)&&const DeepCollectionEquality().equals(other.lists, _this.lists)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.failure, _this.failure) || other.failure == _this.failure));
 }
 
 
 @override
 int get hashCode {
   final _this = this as MyRequestsState;
-  return Object.hash(runtimeType,_this.group,const DeepCollectionEquality().hash(_this.lists),_this.status);
+  return Object.hash(runtimeType,_this.group,const DeepCollectionEquality().hash(_this.lists),_this.status,_this.failure);
 }
 
 @override
 String toString() {
   final _this = this as MyRequestsState;
-  return 'MyRequestsState(group: ${_this.group}, lists: ${_this.lists}, status: ${_this.status})';
+  return 'MyRequestsState(group: ${_this.group}, lists: ${_this.lists}, status: ${_this.status}, failure: ${_this.failure})';
 }
 
 
@@ -183,7 +186,7 @@ abstract mixin class $MyRequestsStateCopyWith<$Res>  {
   factory $MyRequestsStateCopyWith(MyRequestsState value, $Res Function(MyRequestsState) _then) = _$MyRequestsStateCopyWithImpl;
 @useResult
 $Res call({
- RequestGroupFilter group, Map<RequestGroupFilter, List<RequestItem>> lists, StateStatus status
+ RequestGroupFilter group, Map<RequestGroupFilter, List<RequestItem>> lists, StateStatus status, Failure? failure
 });
 
 
@@ -200,12 +203,13 @@ class _$MyRequestsStateCopyWithImpl<$Res>
 
 /// Create a copy of MyRequestsState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? group = null,Object? lists = null,Object? status = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? group = null,Object? lists = null,Object? status = null,Object? failure = freezed,}) {
   return _then(MyRequestsState(
 group: null == group ? _self.group : group // ignore: cast_nullable_to_non_nullable
 as RequestGroupFilter,lists: null == lists ? _self.lists : lists // ignore: cast_nullable_to_non_nullable
 as Map<RequestGroupFilter, List<RequestItem>>,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as StateStatus,
+as StateStatus,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+as Failure?,
   ));
 }
 /// Create a copy of MyRequestsState
@@ -226,7 +230,7 @@ $StateStatusCopyWith<$Res> get status {
 
 
 class _MyRequestsState implements MyRequestsState {
-  const _MyRequestsState({this.group = RequestGroupFilter.active,  Map<RequestGroupFilter, List<RequestItem>> lists = const <RequestGroupFilter, List<RequestItem>>{}, this.status = const StateStatus.initial()}): _lists = lists;
+  const _MyRequestsState({this.group = RequestGroupFilter.active,  Map<RequestGroupFilter, List<RequestItem>> lists = const <RequestGroupFilter, List<RequestItem>>{}, this.status = const StateStatus.initial(), this.failure}): _lists = lists;
   
 
 @override@JsonKey() final  RequestGroupFilter group;
@@ -240,6 +244,10 @@ class _MyRequestsState implements MyRequestsState {
 }
 
 @override@JsonKey() final  StateStatus status;
+/// The last failed load of the chip [group]. Kept while a retry runs, so
+/// the error view stays on screen with Retry loading; cleared by a
+/// successful load or a chip change.
+@override final  Failure? failure;
 
 /// Create a copy of MyRequestsState
 /// with the given fields replaced by the non-null parameter values.
@@ -251,18 +259,18 @@ _$MyRequestsStateCopyWith<_MyRequestsState> get copyWith => __$MyRequestsStateCo
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MyRequestsState&&(identical(other.group, group) || other.group == group)&&const DeepCollectionEquality().equals(other.lists, _lists)&&(identical(other.status, status) || other.status == status));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MyRequestsState&&(identical(other.group, group) || other.group == group)&&const DeepCollectionEquality().equals(other.lists, _lists)&&(identical(other.status, status) || other.status == status)&&(identical(other.failure, failure) || other.failure == failure));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,group,const DeepCollectionEquality().hash(_lists),status);
+    return Object.hash(runtimeType,group,const DeepCollectionEquality().hash(_lists),status,failure);
 }
 
 @override
 String toString() {
-    return 'MyRequestsState(group: $group, lists: $lists, status: $status)';
+    return 'MyRequestsState(group: $group, lists: $lists, status: $status, failure: $failure)';
 }
 
 
@@ -273,7 +281,7 @@ abstract mixin class _$MyRequestsStateCopyWith<$Res> implements $MyRequestsState
   factory _$MyRequestsStateCopyWith(_MyRequestsState value, $Res Function(_MyRequestsState) _then) = __$MyRequestsStateCopyWithImpl;
 @override @useResult
 $Res call({
- RequestGroupFilter group, Map<RequestGroupFilter, List<RequestItem>> lists, StateStatus status
+ RequestGroupFilter group, Map<RequestGroupFilter, List<RequestItem>> lists, StateStatus status, Failure? failure
 });
 
 
@@ -290,12 +298,13 @@ class __$MyRequestsStateCopyWithImpl<$Res>
 
 /// Create a copy of MyRequestsState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? group = null,Object? lists = null,Object? status = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? group = null,Object? lists = null,Object? status = null,Object? failure = freezed,}) {
   return _then(_MyRequestsState(
 group: null == group ? _self.group : group // ignore: cast_nullable_to_non_nullable
 as RequestGroupFilter,lists: null == lists ? _self._lists : lists // ignore: cast_nullable_to_non_nullable
 as Map<RequestGroupFilter, List<RequestItem>>,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as StateStatus,
+as StateStatus,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+as Failure?,
   ));
 }
 

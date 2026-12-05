@@ -25,7 +25,11 @@ class PlaceDetailBloc extends Bloc<PlaceDetailEvent, PlaceDetailState> {
     PlaceDetailEvent event,
     Emitter<PlaceDetailState> emit,
   ) async {
-    emit(const PlaceDetailState(status: StateStatus.loading()));
+    emit(
+      state.status is ErrorStateStatus
+          ? state.copyWith(retrying: true)
+          : const PlaceDetailState(status: StateStatus.loading()),
+    );
     final result = await _getPlace(params);
     result.fold(
       (failure) => emit(PlaceDetailState(status: StateStatus.error(failure))),

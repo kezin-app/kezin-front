@@ -199,9 +199,7 @@ void main() {
       expect(find.byType(KezinProgress), findsNothing);
     });
 
-    testWidgets('keyboard: arrows, Home, End; mirrored in RTL', (
-      tester,
-    ) async {
+    testWidgets('keyboard: arrows, Home, End; mirrored in RTL', (tester) async {
       var calls = await pumpAt(tester, 5);
       Focus.of(tester.element(find.text('11'))).requestFocus();
       await tester.pump();
@@ -232,9 +230,7 @@ void main() {
       await pumpAt(tester, 5);
       expect(
         tester.getSemantics(
-          find.byWidgetPredicate(
-            (w) => w is KezinPageNumber && w.page == 6,
-          ),
+          find.byWidgetPredicate((w) => w is KezinPageNumber && w.page == 6),
         ),
         matchesSemantics(
           label: 'Page 6',
@@ -283,10 +279,7 @@ void main() {
       tester,
     ) async {
       final calls = <int>[];
-      await _pump(
-        tester,
-        SelectionHost(onChanged: calls.add),
-      );
+      await _pump(tester, SelectionHost(onChanged: calls.add));
       // Next on page 11 moves to the last page; Next turns disabled.
       Focus.of(
         tester.element(

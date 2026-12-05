@@ -44,7 +44,9 @@ class OwnProfileBloc extends Bloc<OwnProfileEvent, OwnProfileState> {
     emit(state.copyWith(status: const StateStatus.loading()));
     final result = await _getOwnProfile(const NoParams());
     result.fold(
-      (failure) => emit(state.copyWith(status: StateStatus.error(failure))),
+      (failure) => emit(
+        state.copyWith(status: StateStatus.error(failure), failure: failure),
+      ),
       (profile) => emit(
         OwnProfileState(status: const StateStatus.success(), profile: profile),
       ),

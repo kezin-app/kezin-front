@@ -22,10 +22,7 @@ void main() {
             .value,
         0.4,
       );
-      expect(
-        tester.getSemantics(find.byType(KezinAvatar)).value,
-        'Loading',
-      );
+      expect(tester.getSemantics(find.byType(KezinAvatar)).value, 'Loading');
       await pumpAction(tester, const KezinAvatar(name: 'Б Е', loading: true));
       expect(
         tester

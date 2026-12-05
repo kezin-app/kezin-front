@@ -74,6 +74,7 @@ class EventPlaceDetailScreen extends StatelessWidget
                 title: l10n.eventPlaceErrorTitle,
                 description: l10n.eventPlaceErrorDescription,
                 primaryActionLabel: l10n.eventPlaceRetry,
+                primaryActionLoading: state.retrying,
                 onPrimaryAction: () => context.read<PlaceDetailBloc>().add(
                   const PlaceDetailEvent.started(),
                 ),

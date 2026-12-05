@@ -509,6 +509,28 @@ void main() {
       expect(text('No connection'), findsNothing);
     });
 
+    testWidgets('Retry keeps the error on screen with its button loading', (
+      tester,
+    ) async {
+      answer(const Left(NoConnectionFailure(source: 'test')));
+      await pump(tester);
+
+      final pending = Completer<Either<Failure, OwnProfile>>();
+      when(() => useCase(any())).thenAnswer((_) => pending.future);
+      await tester.tap(text('Try again'));
+      await tester.pump();
+
+      expect(text('No connection'), findsOneWidget);
+      final page = tester.widget<KezinAnswerPage>(find.byType(KezinAnswerPage));
+      expect(page.status, KezinAnswerPageStatus.offline);
+      expect(page.primaryActionLoading, isTrue);
+
+      pending.complete(Right(profile()));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(text('Aida Nur'), findsOneWidget);
+    });
+
     testWidgets('an error offers Retry', (tester) async {
       answer(const Left(ServiceUnavailableFailure(source: 'test')));
       await pump(tester);

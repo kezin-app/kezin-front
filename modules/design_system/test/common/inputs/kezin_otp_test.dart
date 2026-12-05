@@ -73,10 +73,7 @@ void main() {
     testWidgets('backspace runs back across cells', (tester) async {
       final controller = TextEditingController(text: '1234');
       addTearDown(controller.dispose);
-      await pumpField(
-        tester,
-        KezinOtpInput(controller: controller, length: 4),
-      );
+      await pumpField(tester, KezinOtpInput(controller: controller, length: 4));
       await tester.enterText(find.byType(EditableText), '12');
       await tester.pump();
       expect(digits(tester), ['1', '2', '', '']);
@@ -172,10 +169,7 @@ void main() {
       final controller = TextEditingController(text: '123456');
       addTearDown(controller.dispose);
       await pumpField(tester, KezinOtpInput(controller: controller));
-      await pumpField(
-        tester,
-        KezinOtpInput(controller: controller, length: 4),
-      );
+      await pumpField(tester, KezinOtpInput(controller: controller, length: 4));
       await tester.pump();
       expect(controller.text, '1234');
       expect(digits(tester), ['1', '2', '3', '4']);
@@ -200,10 +194,7 @@ void main() {
       );
       second.requestFocus();
       await tester.pump();
-      expect(
-        tester.widgetList<KezinOtpCell>(cells).first.focused,
-        isTrue,
-      );
+      expect(tester.widgetList<KezinOtpCell>(cells).first.focused, isTrue);
       // With the OTP input gone, focusing the old node must not reach it.
       await pumpField(tester, TextField(focusNode: first));
       first.requestFocus();

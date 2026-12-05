@@ -23,9 +23,7 @@ final _broken = Uint8List.fromList(const [0, 1, 2, 3]);
 Widget Function(Widget) _at(double width, {bool reduceMotion = false}) =>
     (child) => Builder(
       builder: (context) => MediaQuery(
-        data: MediaQuery.of(
-          context,
-        ).copyWith(disableAnimations: reduceMotion),
+        data: MediaQuery.of(context).copyWith(disableAnimations: reduceMotion),
         child: SingleChildScrollView(
           child: Align(
             alignment: AlignmentDirectional.topStart,
@@ -434,9 +432,7 @@ void main() {
       expect(pages, [1]);
     });
 
-    testWidgets('the arrows and the arrow keys move one photo', (
-      tester,
-    ) async {
+    testWidgets('the arrows and the arrow keys move one photo', (tester) async {
       await pumpAction(
         tester,
         KezinGallery(images: _photos(3), layout: KezinGalleryLayout.carousel),

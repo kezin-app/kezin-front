@@ -30,12 +30,23 @@ class BlockedUsersBloc extends Bloc<BlockedUsersEvent, BlockedUsersState> {
     BlockedUsersStarted event,
     Emitter<BlockedUsersState> emit,
   ) async {
-    emit(state.copyWith(status: const StateStatus.loading()));
+    // A retry keeps the error on screen; its Retry button shows the load.
+    emit(
+      state.status.isError
+          ? state.copyWith(retrying: true)
+          : state.copyWith(status: const StateStatus.loading()),
+    );
     final result = await _list(const NoParams());
     result.fold(
-      (failure) => emit(state.copyWith(status: StateStatus.error(failure))),
+      (failure) => emit(
+        state.copyWith(status: StateStatus.error(failure), retrying: false),
+      ),
       (users) => emit(
-        state.copyWith(status: const StateStatus.success(), users: users),
+        state.copyWith(
+          status: const StateStatus.success(),
+          retrying: false,
+          users: users,
+        ),
       ),
     );
   }

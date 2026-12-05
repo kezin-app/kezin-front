@@ -34,11 +34,7 @@ void main() {
       ),
       'FAB': (
         KezinFab(icon: KezinIcons.add, label: 'Создать', onPressed: noop),
-        const KezinFab(
-          icon: KezinIcons.add,
-          label: 'Создать',
-          onPressed: null,
-        ),
+        const KezinFab(icon: KezinIcons.add, label: 'Создать', onPressed: null),
         KezinFab,
       ),
       'ToggleIconButton': (
@@ -94,9 +90,7 @@ void main() {
     }
   });
 
-  testWidgets('the state layer uses the KezinState opacities', (
-    tester,
-  ) async {
+  testWidgets('the state layer uses the KezinState opacities', (tester) async {
     await pumpAction(
       tester,
       KezinButton(
@@ -138,22 +132,13 @@ void main() {
       find.byType(KezinTouchTarget),
     );
     expect(target.size, Size.zero);
-    expect(
-      target.hitTest(BoxHitTestResult(), position: Offset.zero),
-      isFalse,
-    );
+    expect(target.hitTest(BoxHitTestResult(), position: Offset.zero), isFalse);
     await tester.tapAt(tester.getCenter(find.byType(KezinTouchTarget)));
     expect(tester.takeException(), isNull);
   });
 
   test('a button and a link need a label', () {
-    expect(
-      () => KezinButton(label: '', onPressed: noop),
-      throwsAssertionError,
-    );
-    expect(
-      () => KezinLink(label: '', onPressed: noop),
-      throwsAssertionError,
-    );
+    expect(() => KezinButton(label: '', onPressed: noop), throwsAssertionError);
+    expect(() => KezinLink(label: '', onPressed: noop), throwsAssertionError);
   });
 }

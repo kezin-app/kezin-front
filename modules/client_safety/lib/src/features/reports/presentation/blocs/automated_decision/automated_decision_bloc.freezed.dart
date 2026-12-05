@@ -78,7 +78,9 @@ String toString() {
 /// @nodoc
 mixin _$AutomatedDecisionState {
 
- StateStatus get status; AutomatedDecision? get decision;
+ StateStatus get status;/// Retry after a failed load is running: the error stays on screen
+/// with its Retry button loading.
+ bool get retrying; AutomatedDecision? get decision;
 /// Create a copy of AutomatedDecisionState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -90,20 +92,20 @@ $AutomatedDecisionStateCopyWith<AutomatedDecisionState> get copyWith => _$Automa
 @override
 bool operator ==(Object other) {
   final _this = this as AutomatedDecisionState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AutomatedDecisionState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.decision, _this.decision) || other.decision == _this.decision));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AutomatedDecisionState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.retrying, _this.retrying) || other.retrying == _this.retrying)&&(identical(other.decision, _this.decision) || other.decision == _this.decision));
 }
 
 
 @override
 int get hashCode {
   final _this = this as AutomatedDecisionState;
-  return Object.hash(runtimeType,_this.status,_this.decision);
+  return Object.hash(runtimeType,_this.status,_this.retrying,_this.decision);
 }
 
 @override
 String toString() {
   final _this = this as AutomatedDecisionState;
-  return 'AutomatedDecisionState(status: ${_this.status}, decision: ${_this.decision})';
+  return 'AutomatedDecisionState(status: ${_this.status}, retrying: ${_this.retrying}, decision: ${_this.decision})';
 }
 
 
@@ -114,7 +116,7 @@ abstract mixin class $AutomatedDecisionStateCopyWith<$Res>  {
   factory $AutomatedDecisionStateCopyWith(AutomatedDecisionState value, $Res Function(AutomatedDecisionState) _then) = _$AutomatedDecisionStateCopyWithImpl;
 @useResult
 $Res call({
- StateStatus status, AutomatedDecision? decision
+ StateStatus status, bool retrying, AutomatedDecision? decision
 });
 
 
@@ -131,10 +133,11 @@ class _$AutomatedDecisionStateCopyWithImpl<$Res>
 
 /// Create a copy of AutomatedDecisionState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? decision = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? retrying = null,Object? decision = freezed,}) {
   return _then(AutomatedDecisionState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as StateStatus,decision: freezed == decision ? _self.decision : decision // ignore: cast_nullable_to_non_nullable
+as StateStatus,retrying: null == retrying ? _self.retrying : retrying // ignore: cast_nullable_to_non_nullable
+as bool,decision: freezed == decision ? _self.decision : decision // ignore: cast_nullable_to_non_nullable
 as AutomatedDecision?,
   ));
 }
@@ -156,10 +159,13 @@ $StateStatusCopyWith<$Res> get status {
 
 
 class _AutomatedDecisionState implements AutomatedDecisionState {
-  const _AutomatedDecisionState({this.status = const StateStatus.initial(), this.decision});
+  const _AutomatedDecisionState({this.status = const StateStatus.initial(), this.retrying = false, this.decision});
   
 
 @override@JsonKey() final  StateStatus status;
+/// Retry after a failed load is running: the error stays on screen
+/// with its Retry button loading.
+@override@JsonKey() final  bool retrying;
 @override final  AutomatedDecision? decision;
 
 /// Create a copy of AutomatedDecisionState
@@ -172,18 +178,18 @@ _$AutomatedDecisionStateCopyWith<_AutomatedDecisionState> get copyWith => __$Aut
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AutomatedDecisionState&&(identical(other.status, status) || other.status == status)&&(identical(other.decision, decision) || other.decision == decision));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AutomatedDecisionState&&(identical(other.status, status) || other.status == status)&&(identical(other.retrying, retrying) || other.retrying == retrying)&&(identical(other.decision, decision) || other.decision == decision));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,status,decision);
+    return Object.hash(runtimeType,status,retrying,decision);
 }
 
 @override
 String toString() {
-    return 'AutomatedDecisionState(status: $status, decision: $decision)';
+    return 'AutomatedDecisionState(status: $status, retrying: $retrying, decision: $decision)';
 }
 
 
@@ -194,7 +200,7 @@ abstract mixin class _$AutomatedDecisionStateCopyWith<$Res> implements $Automate
   factory _$AutomatedDecisionStateCopyWith(_AutomatedDecisionState value, $Res Function(_AutomatedDecisionState) _then) = __$AutomatedDecisionStateCopyWithImpl;
 @override @useResult
 $Res call({
- StateStatus status, AutomatedDecision? decision
+ StateStatus status, bool retrying, AutomatedDecision? decision
 });
 
 
@@ -211,10 +217,11 @@ class __$AutomatedDecisionStateCopyWithImpl<$Res>
 
 /// Create a copy of AutomatedDecisionState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? decision = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? retrying = null,Object? decision = freezed,}) {
   return _then(_AutomatedDecisionState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as StateStatus,decision: freezed == decision ? _self.decision : decision // ignore: cast_nullable_to_non_nullable
+as StateStatus,retrying: null == retrying ? _self.retrying : retrying // ignore: cast_nullable_to_non_nullable
+as bool,decision: freezed == decision ? _self.decision : decision // ignore: cast_nullable_to_non_nullable
 as AutomatedDecision?,
   ));
 }

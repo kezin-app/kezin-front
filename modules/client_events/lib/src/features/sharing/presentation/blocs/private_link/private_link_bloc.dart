@@ -48,11 +48,13 @@ class PrivateLinkBloc extends Bloc<PrivateLinkEvent, PrivateLinkState> {
     PrivateLinkStarted event,
     Emitter<PrivateLinkState> emit,
   ) async {
-    emit(state.copyWith(loading: true, loadFailure: null));
+    // A retry keeps the previous failure on screen, with Retry loading.
+    emit(state.copyWith(loading: true));
     final result = await _get(PrivateLinkParams(eventId));
     result.fold(
       (failure) => emit(state.copyWith(loading: false, loadFailure: failure)),
-      (link) => emit(state.copyWith(loading: false, link: link)),
+      (link) =>
+          emit(state.copyWith(loading: false, link: link, loadFailure: null)),
     );
   }
 

@@ -40,6 +40,7 @@ class KezinLocationPickerLayout extends StatelessWidget {
     required this.errorMessage,
     required this.retryLabel,
     required this.onRetry,
+    this.retrying = false,
     super.key,
   });
 
@@ -64,6 +65,7 @@ class KezinLocationPickerLayout extends StatelessWidget {
   final String? errorMessage;
   final String? retryLabel;
   final VoidCallback? onRetry;
+  final bool retrying;
 
   @override
   Widget build(BuildContext context) {
@@ -236,6 +238,7 @@ class _MapOrError extends StatelessWidget {
         description: message,
         actionLabel: hasRetry ? retryLabel : null,
         onAction: hasRetry ? onRetry : null,
+        actionLoading: hasRetry && layout.retrying,
       ),
     );
   }

@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:client_preferences/src/features/user_preferences/domain/entities/consent_kind.dart';
 import 'package:client_preferences/src/features/user_preferences/domain/entities/consent_state.dart';
+import 'package:client_preferences/src/features/user_preferences/domain/entities/settings_data.dart';
 import 'package:client_preferences/src/features/user_preferences/domain/usecases/load_settings_use_case.dart';
 import 'package:client_preferences/src/features/user_preferences/domain/usecases/set_consent_use_case.dart';
 import 'package:client_preferences/src/features/user_preferences/domain/usecases/set_feed_personalized_use_case.dart';
@@ -67,6 +70,23 @@ void main() {
     when(() => load(any())).thenAnswer((_) async => const Right(settingsData));
     await opened();
     expect(bloc.state.data, settingsData);
+  });
+
+  test('a retry keeps the failure while it loads; success clears it', () async {
+    when(() => load(any())).thenAnswer(
+      (_) async => const Left(NoConnectionFailure(source: 't')),
+    );
+    await opened();
+
+    final pending = Completer<Either<Failure, SettingsData>>();
+    when(() => load(any())).thenAnswer((_) => pending.future);
+    await opened();
+    expect(bloc.state.loadStatus.isLoading, isTrue);
+    expect(bloc.state.loadFailure, isA<NoConnectionFailure>());
+
+    pending.complete(const Right(settingsData));
+    await settle();
+    expect(bloc.state.loadFailure, isNull);
   });
 
   test('the feed switch is saved and shown', () async {

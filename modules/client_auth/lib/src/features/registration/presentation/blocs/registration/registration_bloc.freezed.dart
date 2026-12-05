@@ -560,7 +560,9 @@ mixin _$RegistrationState {
 
 /// The language of the latest load.
  String? get languageCode;/// Loading of the documents and catalogs.
- StateStatus get loadStatus;/// Set once loaded.
+ StateStatus get loadStatus;/// Retry after a failed load is running: the error stays on screen
+/// with its Retry button loading.
+ bool get retrying;/// Set once loaded.
  RegistrationData? get data;/// C1 and C5 start unticked (BRQ-01 R9).
  bool get c1Granted; bool get c5Granted;/// A calendar date from the date field.
  DateTime? get dateOfBirth;/// As typed.
@@ -578,20 +580,20 @@ $RegistrationStateCopyWith<RegistrationState> get copyWith => _$RegistrationStat
 @override
 bool operator ==(Object other) {
   final _this = this as RegistrationState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RegistrationState&&(identical(other.languageCode, _this.languageCode) || other.languageCode == _this.languageCode)&&(identical(other.loadStatus, _this.loadStatus) || other.loadStatus == _this.loadStatus)&&(identical(other.data, _this.data) || other.data == _this.data)&&(identical(other.c1Granted, _this.c1Granted) || other.c1Granted == _this.c1Granted)&&(identical(other.c5Granted, _this.c5Granted) || other.c5Granted == _this.c5Granted)&&(identical(other.dateOfBirth, _this.dateOfBirth) || other.dateOfBirth == _this.dateOfBirth)&&(identical(other.displayName, _this.displayName) || other.displayName == _this.displayName)&&const DeepCollectionEquality().equals(other.interestIds, _this.interestIds)&&(identical(other.cityId, _this.cityId) || other.cityId == _this.cityId)&&(identical(other.submitStatus, _this.submitStatus) || other.submitStatus == _this.submitStatus));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RegistrationState&&(identical(other.languageCode, _this.languageCode) || other.languageCode == _this.languageCode)&&(identical(other.loadStatus, _this.loadStatus) || other.loadStatus == _this.loadStatus)&&(identical(other.retrying, _this.retrying) || other.retrying == _this.retrying)&&(identical(other.data, _this.data) || other.data == _this.data)&&(identical(other.c1Granted, _this.c1Granted) || other.c1Granted == _this.c1Granted)&&(identical(other.c5Granted, _this.c5Granted) || other.c5Granted == _this.c5Granted)&&(identical(other.dateOfBirth, _this.dateOfBirth) || other.dateOfBirth == _this.dateOfBirth)&&(identical(other.displayName, _this.displayName) || other.displayName == _this.displayName)&&const DeepCollectionEquality().equals(other.interestIds, _this.interestIds)&&(identical(other.cityId, _this.cityId) || other.cityId == _this.cityId)&&(identical(other.submitStatus, _this.submitStatus) || other.submitStatus == _this.submitStatus));
 }
 
 
 @override
 int get hashCode {
   final _this = this as RegistrationState;
-  return Object.hash(runtimeType,_this.languageCode,_this.loadStatus,_this.data,_this.c1Granted,_this.c5Granted,_this.dateOfBirth,_this.displayName,const DeepCollectionEquality().hash(_this.interestIds),_this.cityId,_this.submitStatus);
+  return Object.hash(runtimeType,_this.languageCode,_this.loadStatus,_this.retrying,_this.data,_this.c1Granted,_this.c5Granted,_this.dateOfBirth,_this.displayName,const DeepCollectionEquality().hash(_this.interestIds),_this.cityId,_this.submitStatus);
 }
 
 @override
 String toString() {
   final _this = this as RegistrationState;
-  return 'RegistrationState(languageCode: ${_this.languageCode}, loadStatus: ${_this.loadStatus}, data: ${_this.data}, c1Granted: ${_this.c1Granted}, c5Granted: ${_this.c5Granted}, dateOfBirth: ${_this.dateOfBirth}, displayName: ${_this.displayName}, interestIds: ${_this.interestIds}, cityId: ${_this.cityId}, submitStatus: ${_this.submitStatus})';
+  return 'RegistrationState(languageCode: ${_this.languageCode}, loadStatus: ${_this.loadStatus}, retrying: ${_this.retrying}, data: ${_this.data}, c1Granted: ${_this.c1Granted}, c5Granted: ${_this.c5Granted}, dateOfBirth: ${_this.dateOfBirth}, displayName: ${_this.displayName}, interestIds: ${_this.interestIds}, cityId: ${_this.cityId}, submitStatus: ${_this.submitStatus})';
 }
 
 
@@ -602,7 +604,7 @@ abstract mixin class $RegistrationStateCopyWith<$Res>  {
   factory $RegistrationStateCopyWith(RegistrationState value, $Res Function(RegistrationState) _then) = _$RegistrationStateCopyWithImpl;
 @useResult
 $Res call({
- String? languageCode, StateStatus loadStatus, RegistrationData? data, bool c1Granted, bool c5Granted, DateTime? dateOfBirth, String displayName, Set<String> interestIds, String? cityId, StateStatus submitStatus
+ String? languageCode, StateStatus loadStatus, bool retrying, RegistrationData? data, bool c1Granted, bool c5Granted, DateTime? dateOfBirth, String displayName, Set<String> interestIds, String? cityId, StateStatus submitStatus
 });
 
 
@@ -619,11 +621,12 @@ class _$RegistrationStateCopyWithImpl<$Res>
 
 /// Create a copy of RegistrationState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? languageCode = freezed,Object? loadStatus = null,Object? data = freezed,Object? c1Granted = null,Object? c5Granted = null,Object? dateOfBirth = freezed,Object? displayName = null,Object? interestIds = null,Object? cityId = freezed,Object? submitStatus = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? languageCode = freezed,Object? loadStatus = null,Object? retrying = null,Object? data = freezed,Object? c1Granted = null,Object? c5Granted = null,Object? dateOfBirth = freezed,Object? displayName = null,Object? interestIds = null,Object? cityId = freezed,Object? submitStatus = null,}) {
   return _then(RegistrationState(
 languageCode: freezed == languageCode ? _self.languageCode : languageCode // ignore: cast_nullable_to_non_nullable
 as String?,loadStatus: null == loadStatus ? _self.loadStatus : loadStatus // ignore: cast_nullable_to_non_nullable
-as StateStatus,data: freezed == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
+as StateStatus,retrying: null == retrying ? _self.retrying : retrying // ignore: cast_nullable_to_non_nullable
+as bool,data: freezed == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
 as RegistrationData?,c1Granted: null == c1Granted ? _self.c1Granted : c1Granted // ignore: cast_nullable_to_non_nullable
 as bool,c5Granted: null == c5Granted ? _self.c5Granted : c5Granted // ignore: cast_nullable_to_non_nullable
 as bool,dateOfBirth: freezed == dateOfBirth ? _self.dateOfBirth : dateOfBirth // ignore: cast_nullable_to_non_nullable
@@ -661,13 +664,16 @@ $StateStatusCopyWith<$Res> get submitStatus {
 
 
 class _RegistrationState implements RegistrationState {
-  const _RegistrationState({this.languageCode, this.loadStatus = const StateStatus.initial(), this.data, this.c1Granted = false, this.c5Granted = false, this.dateOfBirth, this.displayName = '',  Set<String> interestIds = const <String>{}, this.cityId, this.submitStatus = const StateStatus.initial()}): _interestIds = interestIds;
+  const _RegistrationState({this.languageCode, this.loadStatus = const StateStatus.initial(), this.retrying = false, this.data, this.c1Granted = false, this.c5Granted = false, this.dateOfBirth, this.displayName = '',  Set<String> interestIds = const <String>{}, this.cityId, this.submitStatus = const StateStatus.initial()}): _interestIds = interestIds;
   
 
 /// The language of the latest load.
 @override final  String? languageCode;
 /// Loading of the documents and catalogs.
 @override@JsonKey() final  StateStatus loadStatus;
+/// Retry after a failed load is running: the error stays on screen
+/// with its Retry button loading.
+@override@JsonKey() final  bool retrying;
 /// Set once loaded.
 @override final  RegistrationData? data;
 /// C1 and C5 start unticked (BRQ-01 R9).
@@ -699,18 +705,18 @@ _$RegistrationStateCopyWith<_RegistrationState> get copyWith => __$RegistrationS
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RegistrationState&&(identical(other.languageCode, languageCode) || other.languageCode == languageCode)&&(identical(other.loadStatus, loadStatus) || other.loadStatus == loadStatus)&&(identical(other.data, data) || other.data == data)&&(identical(other.c1Granted, c1Granted) || other.c1Granted == c1Granted)&&(identical(other.c5Granted, c5Granted) || other.c5Granted == c5Granted)&&(identical(other.dateOfBirth, dateOfBirth) || other.dateOfBirth == dateOfBirth)&&(identical(other.displayName, displayName) || other.displayName == displayName)&&const DeepCollectionEquality().equals(other.interestIds, _interestIds)&&(identical(other.cityId, cityId) || other.cityId == cityId)&&(identical(other.submitStatus, submitStatus) || other.submitStatus == submitStatus));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RegistrationState&&(identical(other.languageCode, languageCode) || other.languageCode == languageCode)&&(identical(other.loadStatus, loadStatus) || other.loadStatus == loadStatus)&&(identical(other.retrying, retrying) || other.retrying == retrying)&&(identical(other.data, data) || other.data == data)&&(identical(other.c1Granted, c1Granted) || other.c1Granted == c1Granted)&&(identical(other.c5Granted, c5Granted) || other.c5Granted == c5Granted)&&(identical(other.dateOfBirth, dateOfBirth) || other.dateOfBirth == dateOfBirth)&&(identical(other.displayName, displayName) || other.displayName == displayName)&&const DeepCollectionEquality().equals(other.interestIds, _interestIds)&&(identical(other.cityId, cityId) || other.cityId == cityId)&&(identical(other.submitStatus, submitStatus) || other.submitStatus == submitStatus));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,languageCode,loadStatus,data,c1Granted,c5Granted,dateOfBirth,displayName,const DeepCollectionEquality().hash(_interestIds),cityId,submitStatus);
+    return Object.hash(runtimeType,languageCode,loadStatus,retrying,data,c1Granted,c5Granted,dateOfBirth,displayName,const DeepCollectionEquality().hash(_interestIds),cityId,submitStatus);
 }
 
 @override
 String toString() {
-    return 'RegistrationState(languageCode: $languageCode, loadStatus: $loadStatus, data: $data, c1Granted: $c1Granted, c5Granted: $c5Granted, dateOfBirth: $dateOfBirth, displayName: $displayName, interestIds: $interestIds, cityId: $cityId, submitStatus: $submitStatus)';
+    return 'RegistrationState(languageCode: $languageCode, loadStatus: $loadStatus, retrying: $retrying, data: $data, c1Granted: $c1Granted, c5Granted: $c5Granted, dateOfBirth: $dateOfBirth, displayName: $displayName, interestIds: $interestIds, cityId: $cityId, submitStatus: $submitStatus)';
 }
 
 
@@ -721,7 +727,7 @@ abstract mixin class _$RegistrationStateCopyWith<$Res> implements $RegistrationS
   factory _$RegistrationStateCopyWith(_RegistrationState value, $Res Function(_RegistrationState) _then) = __$RegistrationStateCopyWithImpl;
 @override @useResult
 $Res call({
- String? languageCode, StateStatus loadStatus, RegistrationData? data, bool c1Granted, bool c5Granted, DateTime? dateOfBirth, String displayName, Set<String> interestIds, String? cityId, StateStatus submitStatus
+ String? languageCode, StateStatus loadStatus, bool retrying, RegistrationData? data, bool c1Granted, bool c5Granted, DateTime? dateOfBirth, String displayName, Set<String> interestIds, String? cityId, StateStatus submitStatus
 });
 
 
@@ -738,11 +744,12 @@ class __$RegistrationStateCopyWithImpl<$Res>
 
 /// Create a copy of RegistrationState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? languageCode = freezed,Object? loadStatus = null,Object? data = freezed,Object? c1Granted = null,Object? c5Granted = null,Object? dateOfBirth = freezed,Object? displayName = null,Object? interestIds = null,Object? cityId = freezed,Object? submitStatus = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? languageCode = freezed,Object? loadStatus = null,Object? retrying = null,Object? data = freezed,Object? c1Granted = null,Object? c5Granted = null,Object? dateOfBirth = freezed,Object? displayName = null,Object? interestIds = null,Object? cityId = freezed,Object? submitStatus = null,}) {
   return _then(_RegistrationState(
 languageCode: freezed == languageCode ? _self.languageCode : languageCode // ignore: cast_nullable_to_non_nullable
 as String?,loadStatus: null == loadStatus ? _self.loadStatus : loadStatus // ignore: cast_nullable_to_non_nullable
-as StateStatus,data: freezed == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
+as StateStatus,retrying: null == retrying ? _self.retrying : retrying // ignore: cast_nullable_to_non_nullable
+as bool,data: freezed == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
 as RegistrationData?,c1Granted: null == c1Granted ? _self.c1Granted : c1Granted // ignore: cast_nullable_to_non_nullable
 as bool,c5Granted: null == c5Granted ? _self.c5Granted : c5Granted // ignore: cast_nullable_to_non_nullable
 as bool,dateOfBirth: freezed == dateOfBirth ? _self.dateOfBirth : dateOfBirth // ignore: cast_nullable_to_non_nullable

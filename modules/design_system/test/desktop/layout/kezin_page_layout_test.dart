@@ -199,9 +199,7 @@ void main() {
     expect(pressed, ['Body 1']);
   });
 
-  testWidgets('skip link is the first node for screen readers', (
-    tester,
-  ) async {
+  testWidgets('skip link is the first node for screen readers', (tester) async {
     final handle = tester.ensureSemantics();
     await _pump(
       tester,

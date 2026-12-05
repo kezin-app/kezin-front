@@ -216,7 +216,9 @@ as bool,
 /// @nodoc
 mixin _$SettingsState {
 
- StateStatus get loadStatus;/// The values shown; null until loaded.
+ StateStatus get loadStatus;/// The last failed load. Kept while a retry runs, so the error view stays
+/// on screen with Retry loading; cleared by a successful load.
+ Failure? get loadFailure;/// The values shown; null until loaded.
  SettingsData? get data;/// The change being saved (the control is inert meanwhile).
  Set<SettingsChange> get saving;/// The last failed save; [failureSerial] tells a new one from the same.
  Failure? get saveFailure; int get failureSerial;
@@ -231,20 +233,20 @@ $SettingsStateCopyWith<SettingsState> get copyWith => _$SettingsStateCopyWithImp
 @override
 bool operator ==(Object other) {
   final _this = this as SettingsState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SettingsState&&(identical(other.loadStatus, _this.loadStatus) || other.loadStatus == _this.loadStatus)&&(identical(other.data, _this.data) || other.data == _this.data)&&const DeepCollectionEquality().equals(other.saving, _this.saving)&&(identical(other.saveFailure, _this.saveFailure) || other.saveFailure == _this.saveFailure)&&(identical(other.failureSerial, _this.failureSerial) || other.failureSerial == _this.failureSerial));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SettingsState&&(identical(other.loadStatus, _this.loadStatus) || other.loadStatus == _this.loadStatus)&&(identical(other.loadFailure, _this.loadFailure) || other.loadFailure == _this.loadFailure)&&(identical(other.data, _this.data) || other.data == _this.data)&&const DeepCollectionEquality().equals(other.saving, _this.saving)&&(identical(other.saveFailure, _this.saveFailure) || other.saveFailure == _this.saveFailure)&&(identical(other.failureSerial, _this.failureSerial) || other.failureSerial == _this.failureSerial));
 }
 
 
 @override
 int get hashCode {
   final _this = this as SettingsState;
-  return Object.hash(runtimeType,_this.loadStatus,_this.data,const DeepCollectionEquality().hash(_this.saving),_this.saveFailure,_this.failureSerial);
+  return Object.hash(runtimeType,_this.loadStatus,_this.loadFailure,_this.data,const DeepCollectionEquality().hash(_this.saving),_this.saveFailure,_this.failureSerial);
 }
 
 @override
 String toString() {
   final _this = this as SettingsState;
-  return 'SettingsState(loadStatus: ${_this.loadStatus}, data: ${_this.data}, saving: ${_this.saving}, saveFailure: ${_this.saveFailure}, failureSerial: ${_this.failureSerial})';
+  return 'SettingsState(loadStatus: ${_this.loadStatus}, loadFailure: ${_this.loadFailure}, data: ${_this.data}, saving: ${_this.saving}, saveFailure: ${_this.saveFailure}, failureSerial: ${_this.failureSerial})';
 }
 
 
@@ -255,7 +257,7 @@ abstract mixin class $SettingsStateCopyWith<$Res>  {
   factory $SettingsStateCopyWith(SettingsState value, $Res Function(SettingsState) _then) = _$SettingsStateCopyWithImpl;
 @useResult
 $Res call({
- StateStatus loadStatus, SettingsData? data, Set<SettingsChange> saving, Failure? saveFailure, int failureSerial
+ StateStatus loadStatus, Failure? loadFailure, SettingsData? data, Set<SettingsChange> saving, Failure? saveFailure, int failureSerial
 });
 
 
@@ -272,10 +274,11 @@ class _$SettingsStateCopyWithImpl<$Res>
 
 /// Create a copy of SettingsState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? loadStatus = null,Object? data = freezed,Object? saving = null,Object? saveFailure = freezed,Object? failureSerial = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? loadStatus = null,Object? loadFailure = freezed,Object? data = freezed,Object? saving = null,Object? saveFailure = freezed,Object? failureSerial = null,}) {
   return _then(SettingsState(
 loadStatus: null == loadStatus ? _self.loadStatus : loadStatus // ignore: cast_nullable_to_non_nullable
-as StateStatus,data: freezed == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
+as StateStatus,loadFailure: freezed == loadFailure ? _self.loadFailure : loadFailure // ignore: cast_nullable_to_non_nullable
+as Failure?,data: freezed == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
 as SettingsData?,saving: null == saving ? _self.saving : saving // ignore: cast_nullable_to_non_nullable
 as Set<SettingsChange>,saveFailure: freezed == saveFailure ? _self.saveFailure : saveFailure // ignore: cast_nullable_to_non_nullable
 as Failure?,failureSerial: null == failureSerial ? _self.failureSerial : failureSerial // ignore: cast_nullable_to_non_nullable
@@ -300,10 +303,13 @@ $StateStatusCopyWith<$Res> get loadStatus {
 
 
 class _SettingsState implements SettingsState {
-  const _SettingsState({this.loadStatus = const StateStatus.initial(), this.data,  Set<SettingsChange> saving = const <SettingsChange>{}, this.saveFailure, this.failureSerial = 0}): _saving = saving;
+  const _SettingsState({this.loadStatus = const StateStatus.initial(), this.loadFailure, this.data,  Set<SettingsChange> saving = const <SettingsChange>{}, this.saveFailure, this.failureSerial = 0}): _saving = saving;
   
 
 @override@JsonKey() final  StateStatus loadStatus;
+/// The last failed load. Kept while a retry runs, so the error view stays
+/// on screen with Retry loading; cleared by a successful load.
+@override final  Failure? loadFailure;
 /// The values shown; null until loaded.
 @override final  SettingsData? data;
 /// The change being saved (the control is inert meanwhile).
@@ -329,18 +335,18 @@ _$SettingsStateCopyWith<_SettingsState> get copyWith => __$SettingsStateCopyWith
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SettingsState&&(identical(other.loadStatus, loadStatus) || other.loadStatus == loadStatus)&&(identical(other.data, data) || other.data == data)&&const DeepCollectionEquality().equals(other.saving, _saving)&&(identical(other.saveFailure, saveFailure) || other.saveFailure == saveFailure)&&(identical(other.failureSerial, failureSerial) || other.failureSerial == failureSerial));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SettingsState&&(identical(other.loadStatus, loadStatus) || other.loadStatus == loadStatus)&&(identical(other.loadFailure, loadFailure) || other.loadFailure == loadFailure)&&(identical(other.data, data) || other.data == data)&&const DeepCollectionEquality().equals(other.saving, _saving)&&(identical(other.saveFailure, saveFailure) || other.saveFailure == saveFailure)&&(identical(other.failureSerial, failureSerial) || other.failureSerial == failureSerial));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,loadStatus,data,const DeepCollectionEquality().hash(_saving),saveFailure,failureSerial);
+    return Object.hash(runtimeType,loadStatus,loadFailure,data,const DeepCollectionEquality().hash(_saving),saveFailure,failureSerial);
 }
 
 @override
 String toString() {
-    return 'SettingsState(loadStatus: $loadStatus, data: $data, saving: $saving, saveFailure: $saveFailure, failureSerial: $failureSerial)';
+    return 'SettingsState(loadStatus: $loadStatus, loadFailure: $loadFailure, data: $data, saving: $saving, saveFailure: $saveFailure, failureSerial: $failureSerial)';
 }
 
 
@@ -351,7 +357,7 @@ abstract mixin class _$SettingsStateCopyWith<$Res> implements $SettingsStateCopy
   factory _$SettingsStateCopyWith(_SettingsState value, $Res Function(_SettingsState) _then) = __$SettingsStateCopyWithImpl;
 @override @useResult
 $Res call({
- StateStatus loadStatus, SettingsData? data, Set<SettingsChange> saving, Failure? saveFailure, int failureSerial
+ StateStatus loadStatus, Failure? loadFailure, SettingsData? data, Set<SettingsChange> saving, Failure? saveFailure, int failureSerial
 });
 
 
@@ -368,10 +374,11 @@ class __$SettingsStateCopyWithImpl<$Res>
 
 /// Create a copy of SettingsState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? loadStatus = null,Object? data = freezed,Object? saving = null,Object? saveFailure = freezed,Object? failureSerial = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? loadStatus = null,Object? loadFailure = freezed,Object? data = freezed,Object? saving = null,Object? saveFailure = freezed,Object? failureSerial = null,}) {
   return _then(_SettingsState(
 loadStatus: null == loadStatus ? _self.loadStatus : loadStatus // ignore: cast_nullable_to_non_nullable
-as StateStatus,data: freezed == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
+as StateStatus,loadFailure: freezed == loadFailure ? _self.loadFailure : loadFailure // ignore: cast_nullable_to_non_nullable
+as Failure?,data: freezed == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
 as SettingsData?,saving: null == saving ? _self._saving : saving // ignore: cast_nullable_to_non_nullable
 as Set<SettingsChange>,saveFailure: freezed == saveFailure ? _self.saveFailure : saveFailure // ignore: cast_nullable_to_non_nullable
 as Failure?,failureSerial: null == failureSerial ? _self.failureSerial : failureSerial // ignore: cast_nullable_to_non_nullable

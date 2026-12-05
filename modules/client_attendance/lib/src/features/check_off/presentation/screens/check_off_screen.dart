@@ -72,6 +72,7 @@ class CheckOffScreen extends StatelessWidget implements AutoRouteWrapper {
                   ErrorStateStatus(:final failure) => failure,
                   _ => null,
                 },
+                retrying: state.retrying,
                 onRetry: () => context.read<CheckOffBloc>().add(
                   const CheckOffEvent.retried(),
                 ),

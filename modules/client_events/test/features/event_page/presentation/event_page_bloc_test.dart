@@ -60,6 +60,41 @@ void main() {
     verify(() => useCase(any())).called(2);
   });
 
+  test('Retry keeps the error with Retry loading until the answer', () async {
+    answerWith(const Left(NoConnectionFailure(source: 'test')));
+    final bloc = build()..add(const EventPageEvent.started());
+    await bloc.stream.firstWhere((s) => s.status.isError);
+
+    final completer = Completer<Either<Failure, EventPageDetail>>();
+    when(() => useCase(any())).thenAnswer((_) => completer.future);
+    bloc.add(const EventPageEvent.retried());
+    await Future<void>.delayed(Duration.zero);
+
+    expect(bloc.state.status.isError, isTrue);
+    expect(bloc.state.retrying, isTrue);
+
+    completer.complete(Right(eventDetail()));
+    await bloc.stream.firstWhere((s) => s.status.isSuccess);
+    expect(bloc.state.retrying, isFalse);
+  });
+
+  test('a failed retry shows the new error without loading', () async {
+    answerWith(const Left(NoConnectionFailure(source: 'test')));
+    final bloc = build()..add(const EventPageEvent.started());
+    await bloc.stream.firstWhere((s) => s.status.isError);
+
+    answerWith(const Left(UnknownFailure(source: 'test')));
+    bloc.add(const EventPageEvent.retried());
+    await bloc.stream.firstWhere(
+      (s) => !s.retrying && s.status is ErrorStateStatus,
+    );
+
+    expect(
+      (bloc.state.status as ErrorStateStatus).failure,
+      isA<UnknownFailure>(),
+    );
+  });
+
   test('an unknown event leaves no stale event', () async {
     answerWith(Right(eventDetail()));
     final bloc = build()..add(const EventPageEvent.started());

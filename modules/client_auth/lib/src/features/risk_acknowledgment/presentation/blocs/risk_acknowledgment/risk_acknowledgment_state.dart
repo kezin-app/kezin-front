@@ -4,6 +4,10 @@ part of 'risk_acknowledgment_bloc.dart';
 sealed class RiskAcknowledgmentState with _$RiskAcknowledgmentState {
   const factory RiskAcknowledgmentState({
     @Default(StateStatus.initial()) StateStatus loadStatus,
+
+    /// Retry after a failed load is running: the error stays on screen
+    /// with its Retry button loading.
+    @Default(false) bool retrying,
     @Default(StateStatus.initial()) StateStatus submitStatus,
     @Default(<AcknowledgmentDocument>[]) List<AcknowledgmentDocument> documents,
     @Default(false) bool checked,

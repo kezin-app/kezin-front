@@ -28,7 +28,7 @@ class MyRequestsBloc extends Bloc<MyRequestsEvent, MyRequestsState> {
     _GroupChanged event,
     Emitter<MyRequestsState> emit,
   ) {
-    emit(state.copyWith(group: event.group));
+    emit(state.copyWith(group: event.group, failure: null));
     return _load(emit);
   }
 
@@ -37,11 +37,14 @@ class MyRequestsBloc extends Bloc<MyRequestsEvent, MyRequestsState> {
     emit(state.copyWith(status: const StateStatus.loading()));
     final result = await _list(group);
     result.fold(
-      (failure) => emit(state.copyWith(status: StateStatus.error(failure))),
+      (failure) => emit(
+        state.copyWith(status: StateStatus.error(failure), failure: failure),
+      ),
       (List<RequestItem> items) => emit(
         state.copyWith(
           status: const StateStatus.success(),
           lists: {...state.lists, group: items},
+          failure: null,
         ),
       ),
     );

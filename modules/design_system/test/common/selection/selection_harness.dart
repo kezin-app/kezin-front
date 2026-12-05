@@ -10,10 +10,8 @@ const longText =
     'участие и об изменениях в расписании встреч, на которые я записан';
 
 /// A stretched column, the way a form gives a control its width.
-Widget stretched(Widget child) => Column(
-  crossAxisAlignment: CrossAxisAlignment.stretch,
-  children: [child],
-);
+Widget stretched(Widget child) =>
+    Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [child]);
 
 /// The row of the only Checkbox, Radio or Switch.
 final Finder selectionControl = find.byType(KezinSelectionControl);

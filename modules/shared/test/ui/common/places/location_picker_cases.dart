@@ -54,6 +54,7 @@ Widget _picker({
   List<String>? log,
   bool chips = true,
   bool retry = true,
+  bool retrying = false,
   String? selectedLabel = 'Выбранное место',
   String? selectedAddress = _address,
 }) {
@@ -84,6 +85,7 @@ Widget _picker({
           errorMessage: error ? _errorMessage : null,
           retryLabel: 'Повторить',
           onRetry: retry ? () => events.add('retry') : null,
+          retrying: retrying,
         )
       : KezinMobileLocationPicker(
           title: _title,
@@ -108,6 +110,7 @@ Widget _picker({
           errorMessage: error ? _errorMessage : null,
           retryLabel: 'Повторить',
           onRetry: retry ? () => events.add('retry') : null,
+          retrying: retrying,
         );
 }
 
@@ -255,6 +258,39 @@ void locationPickerCases({required bool desktop}) {
         width: width,
       );
       expect(find.text('Повторить'), findsNothing);
+    });
+
+    testWidgets('error while retrying: the error stays, Retry loads', (
+      tester,
+    ) async {
+      final log = <String>[];
+      await pumpProduct(
+        tester,
+        _picker(
+          desktop: desktop,
+          status: KezinLocationPickerStatus.error,
+          retrying: true,
+          log: log,
+        ),
+        width: width,
+      );
+      expect(find.byType(KezinStateView), findsOneWidget);
+      expect(find.text(_errorTitle), findsOneWidget);
+      final retry = tester.widget<KezinButton>(
+        find.descendant(
+          of: find.byType(KezinStateView),
+          matching: find.byType(KezinButton),
+        ),
+      );
+      expect(retry.loading, isTrue);
+      await tester.tap(
+        find.descendant(
+          of: find.byType(KezinStateView),
+          matching: find.byType(KezinButton),
+        ),
+        warnIfMissed: false,
+      );
+      expect(log, isEmpty);
     });
 
     testWidgets('target chips: selected announced, the other switches', (

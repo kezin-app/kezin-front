@@ -75,11 +75,10 @@ class _MaintenanceOverlayState extends State<MaintenanceOverlay>
                     ),
                     description: context.l10n.maintenanceBlockingDescription,
                     primaryActionLabel: context.l10n.retry,
-                    onPrimaryAction: state.retrying
-                        ? null
-                        : () => context.read<MaintenanceBloc>().add(
-                            const MaintenanceEvent.retryRequested(),
-                          ),
+                    primaryActionLoading: state.retrying,
+                    onPrimaryAction: () => context.read<MaintenanceBloc>().add(
+                      const MaintenanceEvent.retryRequested(),
+                    ),
                   ),
                 ),
               ],

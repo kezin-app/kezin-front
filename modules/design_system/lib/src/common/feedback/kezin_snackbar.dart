@@ -66,9 +66,7 @@ abstract final class KezinSnackbar {
     assert(message != '', 'A snackbar needs a message');
     final messenger = ScaffoldMessenger.maybeOf(context);
     if (messenger == null) return;
-    final transparent = context.kezinColors.inverseSurface.withValues(
-      alpha: 0,
-    );
+    final transparent = context.kezinColors.inverseSurface.withValues(alpha: 0);
 
     _current[messenger]?.closed = true;
     // Plays the exit animation of the current snackbar and drops any

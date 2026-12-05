@@ -265,9 +265,7 @@ void main() {
     );
   });
 
-  testWidgets('end edge in RTL: handle on the left, → shrinks', (
-    tester,
-  ) async {
+  testWidgets('end edge in RTL: handle on the left, → shrinks', (tester) async {
     await pumpDesktop(
       tester,
       _panel(edge: KezinPanelResizeEdge.end),

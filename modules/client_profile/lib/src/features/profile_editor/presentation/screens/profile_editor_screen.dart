@@ -126,8 +126,10 @@ class ProfileEditorScreen extends StatelessWidget implements AutoRouteWrapper {
                 _ => ProfileEditorLoadState(
                   failure: switch (state.loadStatus) {
                     ErrorStateStatus(:final failure) => failure,
+                    LoadingStateStatus() => state.loadFailure,
                     _ => null,
                   },
+                  retrying: state.loadStatus.isLoading,
                   onRetry: () => context.read<ProfileEditorBloc>().add(
                     ProfileEditorEvent.started(
                       languageCode: Localizations.localeOf(

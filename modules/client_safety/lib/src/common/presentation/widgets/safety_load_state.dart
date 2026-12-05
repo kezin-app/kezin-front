@@ -7,10 +7,18 @@ import 'package:shared/shared.dart';
 /// The answer page of a screen that reads one thing: loading, offline or
 /// error with Retry.
 class SafetyLoadState extends StatelessWidget {
-  const SafetyLoadState({required this.onRetry, this.failure, super.key});
+  const SafetyLoadState({
+    required this.onRetry,
+    this.failure,
+    this.retrying = false,
+    super.key,
+  });
 
   final Failure? failure;
   final VoidCallback onRetry;
+
+  /// Retry is running: the error stays and its button shows the load.
+  final bool retrying;
 
   @override
   Widget build(BuildContext context) {
@@ -32,6 +40,7 @@ class SafetyLoadState extends StatelessWidget {
       description: failure.messageTextOrDefault(context),
       primaryActionLabel: l10n.reportFormRetry,
       onPrimaryAction: onRetry,
+      primaryActionLoading: retrying,
     );
   }
 }

@@ -111,7 +111,9 @@ String toString() {
 mixin _$OwnProfileState {
 
  StateStatus get status;/// The last profile loaded. A failed refresh keeps it on screen.
- OwnProfile? get profile;
+ OwnProfile? get profile;/// The last failed load. Kept while a retry runs, so the error view stays
+/// on screen with Retry loading; cleared by a successful load.
+ Failure? get failure;
 /// Create a copy of OwnProfileState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -123,20 +125,20 @@ $OwnProfileStateCopyWith<OwnProfileState> get copyWith => _$OwnProfileStateCopyW
 @override
 bool operator ==(Object other) {
   final _this = this as OwnProfileState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OwnProfileState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.profile, _this.profile) || other.profile == _this.profile));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OwnProfileState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.profile, _this.profile) || other.profile == _this.profile)&&(identical(other.failure, _this.failure) || other.failure == _this.failure));
 }
 
 
 @override
 int get hashCode {
   final _this = this as OwnProfileState;
-  return Object.hash(runtimeType,_this.status,_this.profile);
+  return Object.hash(runtimeType,_this.status,_this.profile,_this.failure);
 }
 
 @override
 String toString() {
   final _this = this as OwnProfileState;
-  return 'OwnProfileState(status: ${_this.status}, profile: ${_this.profile})';
+  return 'OwnProfileState(status: ${_this.status}, profile: ${_this.profile}, failure: ${_this.failure})';
 }
 
 
@@ -147,7 +149,7 @@ abstract mixin class $OwnProfileStateCopyWith<$Res>  {
   factory $OwnProfileStateCopyWith(OwnProfileState value, $Res Function(OwnProfileState) _then) = _$OwnProfileStateCopyWithImpl;
 @useResult
 $Res call({
- StateStatus status, OwnProfile? profile
+ StateStatus status, OwnProfile? profile, Failure? failure
 });
 
 
@@ -164,11 +166,12 @@ class _$OwnProfileStateCopyWithImpl<$Res>
 
 /// Create a copy of OwnProfileState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? profile = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? profile = freezed,Object? failure = freezed,}) {
   return _then(OwnProfileState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as StateStatus,profile: freezed == profile ? _self.profile : profile // ignore: cast_nullable_to_non_nullable
-as OwnProfile?,
+as OwnProfile?,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+as Failure?,
   ));
 }
 /// Create a copy of OwnProfileState
@@ -189,12 +192,15 @@ $StateStatusCopyWith<$Res> get status {
 
 
 class _OwnProfileState implements OwnProfileState {
-  const _OwnProfileState({this.status = const StateStatus.initial(), this.profile});
+  const _OwnProfileState({this.status = const StateStatus.initial(), this.profile, this.failure});
   
 
 @override@JsonKey() final  StateStatus status;
 /// The last profile loaded. A failed refresh keeps it on screen.
 @override final  OwnProfile? profile;
+/// The last failed load. Kept while a retry runs, so the error view stays
+/// on screen with Retry loading; cleared by a successful load.
+@override final  Failure? failure;
 
 /// Create a copy of OwnProfileState
 /// with the given fields replaced by the non-null parameter values.
@@ -206,18 +212,18 @@ _$OwnProfileStateCopyWith<_OwnProfileState> get copyWith => __$OwnProfileStateCo
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OwnProfileState&&(identical(other.status, status) || other.status == status)&&(identical(other.profile, profile) || other.profile == profile));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OwnProfileState&&(identical(other.status, status) || other.status == status)&&(identical(other.profile, profile) || other.profile == profile)&&(identical(other.failure, failure) || other.failure == failure));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,status,profile);
+    return Object.hash(runtimeType,status,profile,failure);
 }
 
 @override
 String toString() {
-    return 'OwnProfileState(status: $status, profile: $profile)';
+    return 'OwnProfileState(status: $status, profile: $profile, failure: $failure)';
 }
 
 
@@ -228,7 +234,7 @@ abstract mixin class _$OwnProfileStateCopyWith<$Res> implements $OwnProfileState
   factory _$OwnProfileStateCopyWith(_OwnProfileState value, $Res Function(_OwnProfileState) _then) = __$OwnProfileStateCopyWithImpl;
 @override @useResult
 $Res call({
- StateStatus status, OwnProfile? profile
+ StateStatus status, OwnProfile? profile, Failure? failure
 });
 
 
@@ -245,11 +251,12 @@ class __$OwnProfileStateCopyWithImpl<$Res>
 
 /// Create a copy of OwnProfileState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? profile = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? profile = freezed,Object? failure = freezed,}) {
   return _then(_OwnProfileState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as StateStatus,profile: freezed == profile ? _self.profile : profile // ignore: cast_nullable_to_non_nullable
-as OwnProfile?,
+as OwnProfile?,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+as Failure?,
   ));
 }
 

@@ -9,10 +9,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../actions/support/action_harness.dart';
 
-Widget _stretched(Widget child) => Column(
-  crossAxisAlignment: CrossAxisAlignment.stretch,
-  children: [child],
-);
+Widget _stretched(Widget child) =>
+    Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [child]);
 
 ColorScheme _scheme(WidgetTester tester) =>
     tester.element(find.byType(Material).last).kezinColors;
@@ -168,11 +166,7 @@ void main() {
         KezinTab(label: 'Участники'),
         KezinTab(label: 'Чат', enabled: false),
       ];
-      await pumpAction(
-        tester,
-        const _TabsHost(tabs: tabs),
-        layout: _stretched,
-      );
+      await pumpAction(tester, const _TabsHost(tabs: tabs), layout: _stretched);
       await tester.tap(find.text('Участники'));
       await tester.pump();
       await tester.tap(find.text('Участники'));
@@ -300,10 +294,7 @@ void main() {
             widget is Semantics &&
             widget.properties.role == SemanticsRole.tabBar,
       );
-      expect(
-        tester.getSemantics(bar),
-        isSemantics(label: 'Разделы'),
-      );
+      expect(tester.getSemantics(bar), isSemantics(label: 'Разделы'));
       expect(
         tester.getSemantics(bar).getSemanticsData().role,
         SemanticsRole.tabBar,
@@ -547,9 +538,7 @@ void main() {
   });
 
   group('KezinBreadcrumbs', () {
-    testWidgets('full: links call back, current is plain text', (
-      tester,
-    ) async {
+    testWidgets('full: links call back, current is plain text', (tester) async {
       final taps = <String>[];
       await pumpAction(
         tester,
@@ -680,9 +669,7 @@ void main() {
       ]);
     });
 
-    testWidgets('error on the current step; caller text wins', (
-      tester,
-    ) async {
+    testWidgets('error on the current step; caller text wins', (tester) async {
       await pumpAction(
         tester,
         KezinStepper(steps: steps, currentIndex: 1, hasError: true),
@@ -861,10 +848,7 @@ void main() {
       expect(before.right, greaterThan(320));
       await tester.tapAt(Offset(before.left + 8, before.center.dy));
       await tester.pumpAndSettle();
-      expect(
-        tester.state<_TabsHostState>(find.byType(_TabsHost)).calls,
-        [1],
-      );
+      expect(tester.state<_TabsHostState>(find.byType(_TabsHost)).calls, [1]);
       expect(page.offset, 300);
       final third = tester.getRect(find.text('Участники встречи'));
       expect(third.left, greaterThanOrEqualTo(0));
@@ -889,35 +873,29 @@ void main() {
     });
 
     for (final key in [LogicalKeyboardKey.space, LogicalKeyboardKey.enter]) {
-      testWidgets(
-        'disabled selected tab: Tab reaches the first enabled tab; '
-        '${key.keyLabel} selects it',
-        (tester) async {
-          await pumpAction(
-            tester,
-            const _TabsHost(
-              tabs: [
-                KezinTab(label: 'Описание', enabled: false),
-                KezinTab(label: 'Участники'),
-                KezinTab(label: 'Чат'),
-              ],
-            ),
-            layout: _stretched,
-          );
-          await tester.sendKeyEvent(LogicalKeyboardKey.tab);
-          await tester.pump();
-          expect(
-            Focus.of(tester.element(find.text('Участники'))).hasPrimaryFocus,
-            isTrue,
-          );
-          await tester.sendKeyEvent(key);
-          await tester.pumpAndSettle();
-          expect(
-            tester.state<_TabsHostState>(find.byType(_TabsHost)).calls,
-            [1],
-          );
-        },
-      );
+      testWidgets('disabled selected tab: Tab reaches the first enabled tab; '
+          '${key.keyLabel} selects it', (tester) async {
+        await pumpAction(
+          tester,
+          const _TabsHost(
+            tabs: [
+              KezinTab(label: 'Описание', enabled: false),
+              KezinTab(label: 'Участники'),
+              KezinTab(label: 'Чат'),
+            ],
+          ),
+          layout: _stretched,
+        );
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pump();
+        expect(
+          Focus.of(tester.element(find.text('Участники'))).hasPrimaryFocus,
+          isTrue,
+        );
+        await tester.sendKeyEvent(key);
+        await tester.pumpAndSettle();
+        expect(tester.state<_TabsHostState>(find.byType(_TabsHost)).calls, [1]);
+      });
     }
 
     testWidgets('one Tab stop: the selected tab, then out of the bar', (
@@ -1030,10 +1008,7 @@ void main() {
       await tester.pump();
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
       await tester.pump();
-      expect(
-        tester.state<_TabsHostState>(find.byType(_TabsHost)).calls,
-        [1],
-      );
+      expect(tester.state<_TabsHostState>(find.byType(_TabsHost)).calls, [1]);
     });
   });
 

@@ -78,7 +78,9 @@ String toString() {
 /// @nodoc
 mixin _$PlaceDetailState {
 
- StateStatus get status; PlaceDetails? get place;
+ StateStatus get status; PlaceDetails? get place;/// A retry after an error runs: the error stays on screen and its Retry
+/// button shows its loading state.
+ bool get retrying;
 /// Create a copy of PlaceDetailState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -90,20 +92,20 @@ $PlaceDetailStateCopyWith<PlaceDetailState> get copyWith => _$PlaceDetailStateCo
 @override
 bool operator ==(Object other) {
   final _this = this as PlaceDetailState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlaceDetailState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.place, _this.place) || other.place == _this.place));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlaceDetailState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.place, _this.place) || other.place == _this.place)&&(identical(other.retrying, _this.retrying) || other.retrying == _this.retrying));
 }
 
 
 @override
 int get hashCode {
   final _this = this as PlaceDetailState;
-  return Object.hash(runtimeType,_this.status,_this.place);
+  return Object.hash(runtimeType,_this.status,_this.place,_this.retrying);
 }
 
 @override
 String toString() {
   final _this = this as PlaceDetailState;
-  return 'PlaceDetailState(status: ${_this.status}, place: ${_this.place})';
+  return 'PlaceDetailState(status: ${_this.status}, place: ${_this.place}, retrying: ${_this.retrying})';
 }
 
 
@@ -114,7 +116,7 @@ abstract mixin class $PlaceDetailStateCopyWith<$Res>  {
   factory $PlaceDetailStateCopyWith(PlaceDetailState value, $Res Function(PlaceDetailState) _then) = _$PlaceDetailStateCopyWithImpl;
 @useResult
 $Res call({
- StateStatus status, PlaceDetails? place
+ StateStatus status, PlaceDetails? place, bool retrying
 });
 
 
@@ -131,11 +133,12 @@ class _$PlaceDetailStateCopyWithImpl<$Res>
 
 /// Create a copy of PlaceDetailState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? place = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? place = freezed,Object? retrying = null,}) {
   return _then(PlaceDetailState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as StateStatus,place: freezed == place ? _self.place : place // ignore: cast_nullable_to_non_nullable
-as PlaceDetails?,
+as PlaceDetails?,retrying: null == retrying ? _self.retrying : retrying // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 /// Create a copy of PlaceDetailState
@@ -156,11 +159,14 @@ $StateStatusCopyWith<$Res> get status {
 
 
 class _PlaceDetailState implements PlaceDetailState {
-  const _PlaceDetailState({this.status = const StateStatus.initial(), this.place});
+  const _PlaceDetailState({this.status = const StateStatus.initial(), this.place, this.retrying = false});
   
 
 @override@JsonKey() final  StateStatus status;
 @override final  PlaceDetails? place;
+/// A retry after an error runs: the error stays on screen and its Retry
+/// button shows its loading state.
+@override@JsonKey() final  bool retrying;
 
 /// Create a copy of PlaceDetailState
 /// with the given fields replaced by the non-null parameter values.
@@ -172,18 +178,18 @@ _$PlaceDetailStateCopyWith<_PlaceDetailState> get copyWith => __$PlaceDetailStat
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlaceDetailState&&(identical(other.status, status) || other.status == status)&&(identical(other.place, place) || other.place == place));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlaceDetailState&&(identical(other.status, status) || other.status == status)&&(identical(other.place, place) || other.place == place)&&(identical(other.retrying, retrying) || other.retrying == retrying));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,status,place);
+    return Object.hash(runtimeType,status,place,retrying);
 }
 
 @override
 String toString() {
-    return 'PlaceDetailState(status: $status, place: $place)';
+    return 'PlaceDetailState(status: $status, place: $place, retrying: $retrying)';
 }
 
 
@@ -194,7 +200,7 @@ abstract mixin class _$PlaceDetailStateCopyWith<$Res> implements $PlaceDetailSta
   factory _$PlaceDetailStateCopyWith(_PlaceDetailState value, $Res Function(_PlaceDetailState) _then) = __$PlaceDetailStateCopyWithImpl;
 @override @useResult
 $Res call({
- StateStatus status, PlaceDetails? place
+ StateStatus status, PlaceDetails? place, bool retrying
 });
 
 
@@ -211,11 +217,12 @@ class __$PlaceDetailStateCopyWithImpl<$Res>
 
 /// Create a copy of PlaceDetailState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? place = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? place = freezed,Object? retrying = null,}) {
   return _then(_PlaceDetailState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as StateStatus,place: freezed == place ? _self.place : place // ignore: cast_nullable_to_non_nullable
-as PlaceDetails?,
+as PlaceDetails?,retrying: null == retrying ? _self.retrying : retrying // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

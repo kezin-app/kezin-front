@@ -14,9 +14,10 @@ void main() {
   test('every colour of the SVG is in the role table', () {
     final svg = packageFile(Assets.media.authHero.path).readAsStringSync();
     final colours =
-        RegExp(
-            '(?:fill|stroke)="([^"]*)"',
-          ).allMatches(svg).map((match) => match.group(1) ?? '').toSet()
+        RegExp('(?:fill|stroke)="([^"]*)"')
+            .allMatches(svg)
+            .map((match) => match.group(1) ?? '')
+            .toSet()
           ..remove('none');
     expect(colours, hasLength(KezinAuthHeroColors.roles.length));
     for (final value in colours) {

@@ -210,7 +210,9 @@ String toString() {
 /// @nodoc
 mixin _$RiskAcknowledgmentState {
 
- StateStatus get loadStatus; StateStatus get submitStatus; List<AcknowledgmentDocument> get documents; bool get checked;/// True once the acknowledgment is stored (or was already current).
+ StateStatus get loadStatus;/// Retry after a failed load is running: the error stays on screen
+/// with its Retry button loading.
+ bool get retrying; StateStatus get submitStatus; List<AcknowledgmentDocument> get documents; bool get checked;/// True once the acknowledgment is stored (or was already current).
  bool get accepted;
 /// Create a copy of RiskAcknowledgmentState
 /// with the given fields replaced by the non-null parameter values.
@@ -223,20 +225,20 @@ $RiskAcknowledgmentStateCopyWith<RiskAcknowledgmentState> get copyWith => _$Risk
 @override
 bool operator ==(Object other) {
   final _this = this as RiskAcknowledgmentState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RiskAcknowledgmentState&&(identical(other.loadStatus, _this.loadStatus) || other.loadStatus == _this.loadStatus)&&(identical(other.submitStatus, _this.submitStatus) || other.submitStatus == _this.submitStatus)&&const DeepCollectionEquality().equals(other.documents, _this.documents)&&(identical(other.checked, _this.checked) || other.checked == _this.checked)&&(identical(other.accepted, _this.accepted) || other.accepted == _this.accepted));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RiskAcknowledgmentState&&(identical(other.loadStatus, _this.loadStatus) || other.loadStatus == _this.loadStatus)&&(identical(other.retrying, _this.retrying) || other.retrying == _this.retrying)&&(identical(other.submitStatus, _this.submitStatus) || other.submitStatus == _this.submitStatus)&&const DeepCollectionEquality().equals(other.documents, _this.documents)&&(identical(other.checked, _this.checked) || other.checked == _this.checked)&&(identical(other.accepted, _this.accepted) || other.accepted == _this.accepted));
 }
 
 
 @override
 int get hashCode {
   final _this = this as RiskAcknowledgmentState;
-  return Object.hash(runtimeType,_this.loadStatus,_this.submitStatus,const DeepCollectionEquality().hash(_this.documents),_this.checked,_this.accepted);
+  return Object.hash(runtimeType,_this.loadStatus,_this.retrying,_this.submitStatus,const DeepCollectionEquality().hash(_this.documents),_this.checked,_this.accepted);
 }
 
 @override
 String toString() {
   final _this = this as RiskAcknowledgmentState;
-  return 'RiskAcknowledgmentState(loadStatus: ${_this.loadStatus}, submitStatus: ${_this.submitStatus}, documents: ${_this.documents}, checked: ${_this.checked}, accepted: ${_this.accepted})';
+  return 'RiskAcknowledgmentState(loadStatus: ${_this.loadStatus}, retrying: ${_this.retrying}, submitStatus: ${_this.submitStatus}, documents: ${_this.documents}, checked: ${_this.checked}, accepted: ${_this.accepted})';
 }
 
 
@@ -247,7 +249,7 @@ abstract mixin class $RiskAcknowledgmentStateCopyWith<$Res>  {
   factory $RiskAcknowledgmentStateCopyWith(RiskAcknowledgmentState value, $Res Function(RiskAcknowledgmentState) _then) = _$RiskAcknowledgmentStateCopyWithImpl;
 @useResult
 $Res call({
- StateStatus loadStatus, StateStatus submitStatus, List<AcknowledgmentDocument> documents, bool checked, bool accepted
+ StateStatus loadStatus, bool retrying, StateStatus submitStatus, List<AcknowledgmentDocument> documents, bool checked, bool accepted
 });
 
 
@@ -264,10 +266,11 @@ class _$RiskAcknowledgmentStateCopyWithImpl<$Res>
 
 /// Create a copy of RiskAcknowledgmentState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? loadStatus = null,Object? submitStatus = null,Object? documents = null,Object? checked = null,Object? accepted = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? loadStatus = null,Object? retrying = null,Object? submitStatus = null,Object? documents = null,Object? checked = null,Object? accepted = null,}) {
   return _then(RiskAcknowledgmentState(
 loadStatus: null == loadStatus ? _self.loadStatus : loadStatus // ignore: cast_nullable_to_non_nullable
-as StateStatus,submitStatus: null == submitStatus ? _self.submitStatus : submitStatus // ignore: cast_nullable_to_non_nullable
+as StateStatus,retrying: null == retrying ? _self.retrying : retrying // ignore: cast_nullable_to_non_nullable
+as bool,submitStatus: null == submitStatus ? _self.submitStatus : submitStatus // ignore: cast_nullable_to_non_nullable
 as StateStatus,documents: null == documents ? _self.documents : documents // ignore: cast_nullable_to_non_nullable
 as List<AcknowledgmentDocument>,checked: null == checked ? _self.checked : checked // ignore: cast_nullable_to_non_nullable
 as bool,accepted: null == accepted ? _self.accepted : accepted // ignore: cast_nullable_to_non_nullable
@@ -301,10 +304,13 @@ $StateStatusCopyWith<$Res> get submitStatus {
 
 
 class _RiskAcknowledgmentState implements RiskAcknowledgmentState {
-  const _RiskAcknowledgmentState({this.loadStatus = const StateStatus.initial(), this.submitStatus = const StateStatus.initial(),  List<AcknowledgmentDocument> documents = const <AcknowledgmentDocument>[], this.checked = false, this.accepted = false}): _documents = documents;
+  const _RiskAcknowledgmentState({this.loadStatus = const StateStatus.initial(), this.retrying = false, this.submitStatus = const StateStatus.initial(),  List<AcknowledgmentDocument> documents = const <AcknowledgmentDocument>[], this.checked = false, this.accepted = false}): _documents = documents;
   
 
 @override@JsonKey() final  StateStatus loadStatus;
+/// Retry after a failed load is running: the error stays on screen
+/// with its Retry button loading.
+@override@JsonKey() final  bool retrying;
 @override@JsonKey() final  StateStatus submitStatus;
  final  List<AcknowledgmentDocument> _documents;
 @override@JsonKey() List<AcknowledgmentDocument> get documents {
@@ -327,18 +333,18 @@ _$RiskAcknowledgmentStateCopyWith<_RiskAcknowledgmentState> get copyWith => __$R
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RiskAcknowledgmentState&&(identical(other.loadStatus, loadStatus) || other.loadStatus == loadStatus)&&(identical(other.submitStatus, submitStatus) || other.submitStatus == submitStatus)&&const DeepCollectionEquality().equals(other.documents, _documents)&&(identical(other.checked, checked) || other.checked == checked)&&(identical(other.accepted, accepted) || other.accepted == accepted));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RiskAcknowledgmentState&&(identical(other.loadStatus, loadStatus) || other.loadStatus == loadStatus)&&(identical(other.retrying, retrying) || other.retrying == retrying)&&(identical(other.submitStatus, submitStatus) || other.submitStatus == submitStatus)&&const DeepCollectionEquality().equals(other.documents, _documents)&&(identical(other.checked, checked) || other.checked == checked)&&(identical(other.accepted, accepted) || other.accepted == accepted));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,loadStatus,submitStatus,const DeepCollectionEquality().hash(_documents),checked,accepted);
+    return Object.hash(runtimeType,loadStatus,retrying,submitStatus,const DeepCollectionEquality().hash(_documents),checked,accepted);
 }
 
 @override
 String toString() {
-    return 'RiskAcknowledgmentState(loadStatus: $loadStatus, submitStatus: $submitStatus, documents: $documents, checked: $checked, accepted: $accepted)';
+    return 'RiskAcknowledgmentState(loadStatus: $loadStatus, retrying: $retrying, submitStatus: $submitStatus, documents: $documents, checked: $checked, accepted: $accepted)';
 }
 
 
@@ -349,7 +355,7 @@ abstract mixin class _$RiskAcknowledgmentStateCopyWith<$Res> implements $RiskAck
   factory _$RiskAcknowledgmentStateCopyWith(_RiskAcknowledgmentState value, $Res Function(_RiskAcknowledgmentState) _then) = __$RiskAcknowledgmentStateCopyWithImpl;
 @override @useResult
 $Res call({
- StateStatus loadStatus, StateStatus submitStatus, List<AcknowledgmentDocument> documents, bool checked, bool accepted
+ StateStatus loadStatus, bool retrying, StateStatus submitStatus, List<AcknowledgmentDocument> documents, bool checked, bool accepted
 });
 
 
@@ -366,10 +372,11 @@ class __$RiskAcknowledgmentStateCopyWithImpl<$Res>
 
 /// Create a copy of RiskAcknowledgmentState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? loadStatus = null,Object? submitStatus = null,Object? documents = null,Object? checked = null,Object? accepted = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? loadStatus = null,Object? retrying = null,Object? submitStatus = null,Object? documents = null,Object? checked = null,Object? accepted = null,}) {
   return _then(_RiskAcknowledgmentState(
 loadStatus: null == loadStatus ? _self.loadStatus : loadStatus // ignore: cast_nullable_to_non_nullable
-as StateStatus,submitStatus: null == submitStatus ? _self.submitStatus : submitStatus // ignore: cast_nullable_to_non_nullable
+as StateStatus,retrying: null == retrying ? _self.retrying : retrying // ignore: cast_nullable_to_non_nullable
+as bool,submitStatus: null == submitStatus ? _self.submitStatus : submitStatus // ignore: cast_nullable_to_non_nullable
 as StateStatus,documents: null == documents ? _self._documents : documents // ignore: cast_nullable_to_non_nullable
 as List<AcknowledgmentDocument>,checked: null == checked ? _self.checked : checked // ignore: cast_nullable_to_non_nullable
 as bool,accepted: null == accepted ? _self.accepted : accepted // ignore: cast_nullable_to_non_nullable

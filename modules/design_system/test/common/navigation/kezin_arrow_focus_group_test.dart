@@ -82,9 +82,7 @@ void main() {
     expect(parentKeys, 1);
   });
 
-  testWidgets('ties on the axis are ordered by the other axis', (
-    tester,
-  ) async {
+  testWidgets('ties on the axis are ordered by the other axis', (tester) async {
     await pumpDesktop(
       tester,
       const KezinArrowFocusGroup(
@@ -149,9 +147,7 @@ void main() {
           controller: controller,
           child: KezinArrowFocusGroup(
             axis: Axis.vertical,
-            child: Column(
-              children: [for (var i = 0; i < 6; i++) _Item('$i')],
-            ),
+            child: Column(children: [for (var i = 0; i < 6; i++) _Item('$i')]),
           ),
         ),
       ),

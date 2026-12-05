@@ -41,11 +41,17 @@ class SessionsBloc extends Bloc<SessionsEvent, SessionsState> {
     );
     final result = await _get(const NoParams());
     result.fold(
-      (failure) => emit(state.copyWith(listStatus: StateStatus.error(failure))),
+      (failure) => emit(
+        state.copyWith(
+          listStatus: StateStatus.error(failure),
+          listFailure: failure,
+        ),
+      ),
       (sessions) => emit(
         state.copyWith(
           listStatus: const StateStatus.success(),
           sessions: sessions,
+          listFailure: null,
         ),
       ),
     );

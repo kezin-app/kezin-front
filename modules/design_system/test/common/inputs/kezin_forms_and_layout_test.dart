@@ -41,9 +41,7 @@ void main() {
       );
     });
 
-    testWidgets('error replaces the message and marks invalid', (
-      tester,
-    ) async {
+    testWidgets('error replaces the message and marks invalid', (tester) async {
       await pumpField(
         tester,
         const KezinFormField(
@@ -150,11 +148,7 @@ void main() {
       ('TextArea', KezinTextArea(label: text, helperText: text, maxLength: 9)),
       (
         'PhoneField',
-        KezinPhoneField(
-          label: text,
-          helperText: text,
-          onCountryPressed: () {},
-        ),
+        KezinPhoneField(label: text, helperText: text, onCountryPressed: () {}),
       ),
       ('OtpInput', KezinOtpInput(label: text, helperText: text)),
       (
@@ -169,10 +163,7 @@ void main() {
       ),
       (
         'CountryList',
-        KezinCountryList(
-          selected: KezinCountry.kazakhstan,
-          onSelected: (_) {},
-        ),
+        KezinCountryList(selected: KezinCountry.kazakhstan, onSelected: (_) {}),
       ),
       (
         'FormField',

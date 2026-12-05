@@ -75,6 +75,7 @@ class ReportFormScreen extends StatelessWidget implements AutoRouteWrapper {
                   ErrorStateStatus(:final failure) => failure,
                   _ => null,
                 },
+                retrying: state.retrying,
                 onRetry: () => context.read<ReportFormBloc>().add(
                   const ReportFormEvent.started(),
                 ),

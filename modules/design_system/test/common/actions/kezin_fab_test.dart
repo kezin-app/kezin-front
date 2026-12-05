@@ -29,10 +29,7 @@ void main() {
     final scheme = schemeOf(tester);
     expect(style.background, scheme.primary);
     expect(style.content, scheme.onPrimary);
-    expect(
-      style.shadows,
-      tester.element(actionFrame).kezinElevations.level3,
-    );
+    expect(style.shadows, tester.element(actionFrame).kezinElevations.level3);
     expect(frameOf(tester).shape, KezinShape.shapeLarge);
     semantics.dispose();
   });
@@ -59,9 +56,7 @@ void main() {
     expect(box.right - label.right, 20);
   });
 
-  testWidgets('disabled drops the shadow and dims the content', (
-    tester,
-  ) async {
+  testWidgets('disabled drops the shadow and dims the content', (tester) async {
     await pumpAction(
       tester,
       const KezinFab(
@@ -75,9 +70,8 @@ void main() {
     expect(style.shadows, isEmpty);
     expect(
       style.background,
-      schemeOf(tester).onSurface.withValues(
-        alpha: KezinState.disabledContainer,
-      ),
+      schemeOf(tester).onSurface
+          .withValues(alpha: KezinState.disabledContainer),
     );
   });
 }

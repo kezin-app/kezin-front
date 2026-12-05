@@ -329,10 +329,7 @@ void main() {
     testWidgets('is filled Surface Container High without a stroke', (
       tester,
     ) async {
-      await pumpAction(
-        tester,
-        KezinInputChip(label: 'A', onRemoved: () {}),
-      );
+      await pumpAction(tester, KezinInputChip(label: 'A', onRemoved: () {}));
       final frame = tester.widget<KezinActionFrame>(chipBox(KezinInputChip));
       final scheme = tester.element(chipBox(KezinInputChip)).kezinColors;
       expect(frame.style.background, scheme.surfaceContainerHigh);

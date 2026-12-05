@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:client_profile/src/features/sessions/domain/entities/device_session.dart';
 import 'package:client_profile/src/features/sessions/domain/usecases/get_sessions_use_case.dart';
 import 'package:client_profile/src/features/sessions/domain/usecases/revoke_other_sessions_use_case.dart';
 import 'package:client_profile/src/features/sessions/domain/usecases/revoke_session_use_case.dart';
@@ -63,6 +66,24 @@ void main() {
     bloc.add(const SessionsEvent.refreshed());
     await settle();
     expect(bloc.state.sessions, [thisDevice]);
+  });
+
+  test('a retry keeps the failure while it loads; success clears it', () async {
+    when(
+      () => get(any()),
+    ).thenAnswer((_) async => const Left(NoConnectionFailure(source: 't')));
+    await opened();
+
+    final pending = Completer<Either<Failure, List<DeviceSession>>>();
+    when(() => get(any())).thenAnswer((_) => pending.future);
+    bloc.add(const SessionsEvent.refreshed());
+    await settle();
+    expect(bloc.state.listStatus.isLoading, isTrue);
+    expect(bloc.state.listFailure, isA<NoConnectionFailure>());
+
+    pending.complete(Right([thisDevice]));
+    await settle();
+    expect(bloc.state.listFailure, isNull);
   });
 
   test('revoking another device removes its row', () async {

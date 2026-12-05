@@ -215,7 +215,9 @@ mixin _$CheckOffState {
  StateStatus get status;/// Set only with a successful load.
  RosterView? get view;/// The people ticked now, before «Готово».
  Set<String> get ticked;/// The state of «Готово».
- StateStatus get saveStatus;
+ StateStatus get saveStatus;/// A retry after an error runs: the error stays on screen and its Retry
+/// button shows its loading state.
+ bool get retrying;
 /// Create a copy of CheckOffState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -227,20 +229,20 @@ $CheckOffStateCopyWith<CheckOffState> get copyWith => _$CheckOffStateCopyWithImp
 @override
 bool operator ==(Object other) {
   final _this = this as CheckOffState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CheckOffState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.view, _this.view) || other.view == _this.view)&&const DeepCollectionEquality().equals(other.ticked, _this.ticked)&&(identical(other.saveStatus, _this.saveStatus) || other.saveStatus == _this.saveStatus));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CheckOffState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.view, _this.view) || other.view == _this.view)&&const DeepCollectionEquality().equals(other.ticked, _this.ticked)&&(identical(other.saveStatus, _this.saveStatus) || other.saveStatus == _this.saveStatus)&&(identical(other.retrying, _this.retrying) || other.retrying == _this.retrying));
 }
 
 
 @override
 int get hashCode {
   final _this = this as CheckOffState;
-  return Object.hash(runtimeType,_this.status,_this.view,const DeepCollectionEquality().hash(_this.ticked),_this.saveStatus);
+  return Object.hash(runtimeType,_this.status,_this.view,const DeepCollectionEquality().hash(_this.ticked),_this.saveStatus,_this.retrying);
 }
 
 @override
 String toString() {
   final _this = this as CheckOffState;
-  return 'CheckOffState(status: ${_this.status}, view: ${_this.view}, ticked: ${_this.ticked}, saveStatus: ${_this.saveStatus})';
+  return 'CheckOffState(status: ${_this.status}, view: ${_this.view}, ticked: ${_this.ticked}, saveStatus: ${_this.saveStatus}, retrying: ${_this.retrying})';
 }
 
 
@@ -251,7 +253,7 @@ abstract mixin class $CheckOffStateCopyWith<$Res>  {
   factory $CheckOffStateCopyWith(CheckOffState value, $Res Function(CheckOffState) _then) = _$CheckOffStateCopyWithImpl;
 @useResult
 $Res call({
- StateStatus status, RosterView? view, Set<String> ticked, StateStatus saveStatus
+ StateStatus status, RosterView? view, Set<String> ticked, StateStatus saveStatus, bool retrying
 });
 
 
@@ -268,13 +270,14 @@ class _$CheckOffStateCopyWithImpl<$Res>
 
 /// Create a copy of CheckOffState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? view = freezed,Object? ticked = null,Object? saveStatus = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? view = freezed,Object? ticked = null,Object? saveStatus = null,Object? retrying = null,}) {
   return _then(CheckOffState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as StateStatus,view: freezed == view ? _self.view : view // ignore: cast_nullable_to_non_nullable
 as RosterView?,ticked: null == ticked ? _self.ticked : ticked // ignore: cast_nullable_to_non_nullable
 as Set<String>,saveStatus: null == saveStatus ? _self.saveStatus : saveStatus // ignore: cast_nullable_to_non_nullable
-as StateStatus,
+as StateStatus,retrying: null == retrying ? _self.retrying : retrying // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 /// Create a copy of CheckOffState
@@ -304,7 +307,7 @@ $StateStatusCopyWith<$Res> get saveStatus {
 
 
 class _CheckOffState implements CheckOffState {
-  const _CheckOffState({this.status = const StateStatus.initial(), this.view,  Set<String> ticked = const <String>{}, this.saveStatus = const StateStatus.initial()}): _ticked = ticked;
+  const _CheckOffState({this.status = const StateStatus.initial(), this.view,  Set<String> ticked = const <String>{}, this.saveStatus = const StateStatus.initial(), this.retrying = false}): _ticked = ticked;
   
 
 @override@JsonKey() final  StateStatus status;
@@ -321,6 +324,9 @@ class _CheckOffState implements CheckOffState {
 
 /// The state of «Готово».
 @override@JsonKey() final  StateStatus saveStatus;
+/// A retry after an error runs: the error stays on screen and its Retry
+/// button shows its loading state.
+@override@JsonKey() final  bool retrying;
 
 /// Create a copy of CheckOffState
 /// with the given fields replaced by the non-null parameter values.
@@ -332,18 +338,18 @@ _$CheckOffStateCopyWith<_CheckOffState> get copyWith => __$CheckOffStateCopyWith
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CheckOffState&&(identical(other.status, status) || other.status == status)&&(identical(other.view, view) || other.view == view)&&const DeepCollectionEquality().equals(other.ticked, _ticked)&&(identical(other.saveStatus, saveStatus) || other.saveStatus == saveStatus));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CheckOffState&&(identical(other.status, status) || other.status == status)&&(identical(other.view, view) || other.view == view)&&const DeepCollectionEquality().equals(other.ticked, _ticked)&&(identical(other.saveStatus, saveStatus) || other.saveStatus == saveStatus)&&(identical(other.retrying, retrying) || other.retrying == retrying));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,status,view,const DeepCollectionEquality().hash(_ticked),saveStatus);
+    return Object.hash(runtimeType,status,view,const DeepCollectionEquality().hash(_ticked),saveStatus,retrying);
 }
 
 @override
 String toString() {
-    return 'CheckOffState(status: $status, view: $view, ticked: $ticked, saveStatus: $saveStatus)';
+    return 'CheckOffState(status: $status, view: $view, ticked: $ticked, saveStatus: $saveStatus, retrying: $retrying)';
 }
 
 
@@ -354,7 +360,7 @@ abstract mixin class _$CheckOffStateCopyWith<$Res> implements $CheckOffStateCopy
   factory _$CheckOffStateCopyWith(_CheckOffState value, $Res Function(_CheckOffState) _then) = __$CheckOffStateCopyWithImpl;
 @override @useResult
 $Res call({
- StateStatus status, RosterView? view, Set<String> ticked, StateStatus saveStatus
+ StateStatus status, RosterView? view, Set<String> ticked, StateStatus saveStatus, bool retrying
 });
 
 
@@ -371,13 +377,14 @@ class __$CheckOffStateCopyWithImpl<$Res>
 
 /// Create a copy of CheckOffState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? view = freezed,Object? ticked = null,Object? saveStatus = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? view = freezed,Object? ticked = null,Object? saveStatus = null,Object? retrying = null,}) {
   return _then(_CheckOffState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as StateStatus,view: freezed == view ? _self.view : view // ignore: cast_nullable_to_non_nullable
 as RosterView?,ticked: null == ticked ? _self._ticked : ticked // ignore: cast_nullable_to_non_nullable
 as Set<String>,saveStatus: null == saveStatus ? _self.saveStatus : saveStatus // ignore: cast_nullable_to_non_nullable
-as StateStatus,
+as StateStatus,retrying: null == retrying ? _self.retrying : retrying // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

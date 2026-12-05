@@ -9,15 +9,11 @@ import '../actions/support/action_harness.dart';
 const _title = 'Заголовок';
 const _body = 'Краткое описание содержимого. Текст переносится по ширине.';
 
-Widget _stretched(Widget child) => Column(
-  crossAxisAlignment: CrossAxisAlignment.stretch,
-  children: [child],
-);
+Widget _stretched(Widget child) =>
+    Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [child]);
 
-Widget _rtl(Widget child) => Directionality(
-  textDirection: TextDirection.rtl,
-  child: _stretched(child),
-);
+Widget _rtl(Widget child) =>
+    Directionality(textDirection: TextDirection.rtl, child: _stretched(child));
 
 final _cardNode = find.descendant(
   of: find.byType(KezinCard),
@@ -253,11 +249,7 @@ void main() {
       expect(_hasFocusRing(tester, KezinCard), isFalse);
       expect(
         tester.getSemantics(_cardNode),
-        matchesSemantics(
-          label: _title,
-          isButton: true,
-          hasEnabledState: true,
-        ),
+        matchesSemantics(label: _title, isButton: true, hasEnabledState: true),
       );
       handle.dispose();
     });

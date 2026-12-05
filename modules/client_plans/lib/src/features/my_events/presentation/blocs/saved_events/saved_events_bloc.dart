@@ -30,13 +30,16 @@ class SavedEventsBloc extends Bloc<SavedEventsEvent, SavedEventsState> {
     SavedEventsLoaded event,
     Emitter<SavedEventsState> emit,
   ) async {
-    emit(state.copyWith(loading: true, failure: null));
+    // A retry after a failure keeps the error on screen (its Retry button
+    // shows the loading state) until the answer replaces it.
+    emit(state.copyWith(loading: true));
     final result = await _load(const NoParams());
     result.fold(
       (failure) => emit(
         state.copyWith(loading: false, failure: failure, items: const []),
       ),
-      (items) => emit(state.copyWith(loading: false, items: items)),
+      (items) =>
+          emit(state.copyWith(loading: false, failure: null, items: items)),
     );
   }
 

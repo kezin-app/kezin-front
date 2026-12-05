@@ -100,9 +100,7 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(
       labelColor(tester, 'Лента'),
-      theme.colorScheme.onSurface.withValues(
-        alpha: KezinState.disabledContent,
-      ),
+      theme.colorScheme.onSurface.withValues(alpha: KezinState.disabledContent),
     );
     final node = tester.getSemantics(find.bySemanticsLabel('Лента'));
     expect(

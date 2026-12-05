@@ -378,6 +378,38 @@ void main() {
       expect(find.text('Try again'), findsOneWidget);
     });
 
+    testWidgets('Retry keeps the error on screen with its button loading', (
+      tester,
+    ) async {
+      when(() => load(any())).thenAnswer(
+        (_) async => const Left(NoConnectionFailure(source: 't')),
+      );
+      await pump(tester);
+
+      final reload = Completer<Either<Failure, OnboardingData>>();
+      when(() => load(any())).thenAnswer((_) => reload.future);
+      await tester.tap(find.text('Try again'));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump();
+
+      expect(find.text('No connection'), findsOneWidget);
+      expect(
+        tester
+            .widget<KezinButton>(find.widgetWithText(KezinButton, 'Try again'))
+            .loading,
+        isTrue,
+      );
+
+      reload.complete(const Right(data));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump();
+      expect(find.text('Try again'), findsNothing);
+    });
+
     testWidgets('ru and kk are complete', (tester) async {
       for (final (locale, title) in [
         ('ru', 'Добро пожаловать в Kezin'),

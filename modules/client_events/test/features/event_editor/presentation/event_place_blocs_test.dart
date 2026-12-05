@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:client_events/src/features/event_editor/domain/entities/address_suggestion.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/place_details.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/get_event_place_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/list_event_places_use_case.dart';
 import 'package:client_events/src/features/event_editor/domain/usecases/search_event_addresses_use_case.dart';
 import 'package:client_events/src/features/event_editor/presentation/blocs/address_search/address_search_bloc.dart';
+import 'package:client_events/src/features/event_editor/presentation/blocs/place_detail/place_detail_bloc.dart';
 import 'package:client_events/src/features/event_editor/presentation/blocs/place_hours/place_hours_bloc.dart';
 import 'package:client_events/src/features/event_editor/presentation/blocs/place_list/place_list_bloc.dart';
 import 'package:core/core.dart';
@@ -224,5 +227,55 @@ void main() {
 
       expect(bloc.state.closedPlace, isNull);
     });
+  });
+
+  group('PlaceDetailBloc', () {
+    late _MockGet get;
+
+    setUp(() => get = _MockGet());
+
+    PlaceDetailBloc build() {
+      final bloc = PlaceDetailBloc(const GetEventPlaceParams('n-1'), get);
+      addTearDown(bloc.close);
+      return bloc;
+    }
+
+    test('the first load shows the loader', () async {
+      final answer = Completer<Either<Failure, PlaceDetails>>();
+      when(() => get(any())).thenAnswer((_) => answer.future);
+      final bloc = build()..add(const PlaceDetailEvent.started());
+      await wait(Duration.zero);
+
+      expect(bloc.state.status.isLoading, isTrue);
+      expect(bloc.state.retrying, isFalse);
+      answer.complete(Right(details()));
+    });
+
+    test(
+      'Retry keeps the error with Retry loading until the answer',
+      () async {
+        when(() => get(any())).thenAnswer(
+          (_) async => const Left(UnknownFailure(source: 'test')),
+        );
+        final bloc = build()..add(const PlaceDetailEvent.started());
+        await wait(Duration.zero);
+        expect(bloc.state.status.isError, isTrue);
+
+        final answer = Completer<Either<Failure, PlaceDetails>>();
+        when(() => get(any())).thenAnswer((_) => answer.future);
+        bloc.add(const PlaceDetailEvent.started());
+        await wait(Duration.zero);
+
+        expect(bloc.state.status.isError, isTrue);
+        expect(bloc.state.retrying, isTrue);
+
+        answer.complete(Right(details()));
+        await wait(Duration.zero);
+
+        expect(bloc.state.status.isSuccess, isTrue);
+        expect(bloc.state.retrying, isFalse);
+        expect(bloc.state.place, details());
+      },
+    );
   });
 }

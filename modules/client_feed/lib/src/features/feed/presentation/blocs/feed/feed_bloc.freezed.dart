@@ -174,7 +174,9 @@ String toString() {
 /// @nodoc
 mixin _$FeedState {
 
- StateStatus get status; List<FeedCard> get events;/// The last loaded page, 1-based.
+ StateStatus get status;/// A retry after an error runs: the error stays on screen and its Retry
+/// button shows the loading state.
+ bool get isRetrying; List<FeedCard> get events;/// The last loaded page, 1-based.
  int get page; bool get hasNext;/// The first page comes from the device (offline, BRQ-03 A3).
  bool get fromCache; bool get isRefreshing; bool get isLoadingMore;/// Why a pull to refresh failed while the list stayed.
  Failure? get refreshFailure;/// Why the next page failed; Retry asks for it again.
@@ -190,20 +192,20 @@ $FeedStateCopyWith<FeedState> get copyWith => _$FeedStateCopyWithImpl<FeedState>
 @override
 bool operator ==(Object other) {
   final _this = this as FeedState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FeedState&&(identical(other.status, _this.status) || other.status == _this.status)&&const DeepCollectionEquality().equals(other.events, _this.events)&&(identical(other.page, _this.page) || other.page == _this.page)&&(identical(other.hasNext, _this.hasNext) || other.hasNext == _this.hasNext)&&(identical(other.fromCache, _this.fromCache) || other.fromCache == _this.fromCache)&&(identical(other.isRefreshing, _this.isRefreshing) || other.isRefreshing == _this.isRefreshing)&&(identical(other.isLoadingMore, _this.isLoadingMore) || other.isLoadingMore == _this.isLoadingMore)&&(identical(other.refreshFailure, _this.refreshFailure) || other.refreshFailure == _this.refreshFailure)&&(identical(other.loadMoreFailure, _this.loadMoreFailure) || other.loadMoreFailure == _this.loadMoreFailure));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FeedState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.isRetrying, _this.isRetrying) || other.isRetrying == _this.isRetrying)&&const DeepCollectionEquality().equals(other.events, _this.events)&&(identical(other.page, _this.page) || other.page == _this.page)&&(identical(other.hasNext, _this.hasNext) || other.hasNext == _this.hasNext)&&(identical(other.fromCache, _this.fromCache) || other.fromCache == _this.fromCache)&&(identical(other.isRefreshing, _this.isRefreshing) || other.isRefreshing == _this.isRefreshing)&&(identical(other.isLoadingMore, _this.isLoadingMore) || other.isLoadingMore == _this.isLoadingMore)&&(identical(other.refreshFailure, _this.refreshFailure) || other.refreshFailure == _this.refreshFailure)&&(identical(other.loadMoreFailure, _this.loadMoreFailure) || other.loadMoreFailure == _this.loadMoreFailure));
 }
 
 
 @override
 int get hashCode {
   final _this = this as FeedState;
-  return Object.hash(runtimeType,_this.status,const DeepCollectionEquality().hash(_this.events),_this.page,_this.hasNext,_this.fromCache,_this.isRefreshing,_this.isLoadingMore,_this.refreshFailure,_this.loadMoreFailure);
+  return Object.hash(runtimeType,_this.status,_this.isRetrying,const DeepCollectionEquality().hash(_this.events),_this.page,_this.hasNext,_this.fromCache,_this.isRefreshing,_this.isLoadingMore,_this.refreshFailure,_this.loadMoreFailure);
 }
 
 @override
 String toString() {
   final _this = this as FeedState;
-  return 'FeedState(status: ${_this.status}, events: ${_this.events}, page: ${_this.page}, hasNext: ${_this.hasNext}, fromCache: ${_this.fromCache}, isRefreshing: ${_this.isRefreshing}, isLoadingMore: ${_this.isLoadingMore}, refreshFailure: ${_this.refreshFailure}, loadMoreFailure: ${_this.loadMoreFailure})';
+  return 'FeedState(status: ${_this.status}, isRetrying: ${_this.isRetrying}, events: ${_this.events}, page: ${_this.page}, hasNext: ${_this.hasNext}, fromCache: ${_this.fromCache}, isRefreshing: ${_this.isRefreshing}, isLoadingMore: ${_this.isLoadingMore}, refreshFailure: ${_this.refreshFailure}, loadMoreFailure: ${_this.loadMoreFailure})';
 }
 
 
@@ -214,7 +216,7 @@ abstract mixin class $FeedStateCopyWith<$Res>  {
   factory $FeedStateCopyWith(FeedState value, $Res Function(FeedState) _then) = _$FeedStateCopyWithImpl;
 @useResult
 $Res call({
- StateStatus status, List<FeedCard> events, int page, bool hasNext, bool fromCache, bool isRefreshing, bool isLoadingMore, Failure? refreshFailure, Failure? loadMoreFailure
+ StateStatus status, bool isRetrying, List<FeedCard> events, int page, bool hasNext, bool fromCache, bool isRefreshing, bool isLoadingMore, Failure? refreshFailure, Failure? loadMoreFailure
 });
 
 
@@ -231,10 +233,11 @@ class _$FeedStateCopyWithImpl<$Res>
 
 /// Create a copy of FeedState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? events = null,Object? page = null,Object? hasNext = null,Object? fromCache = null,Object? isRefreshing = null,Object? isLoadingMore = null,Object? refreshFailure = freezed,Object? loadMoreFailure = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? isRetrying = null,Object? events = null,Object? page = null,Object? hasNext = null,Object? fromCache = null,Object? isRefreshing = null,Object? isLoadingMore = null,Object? refreshFailure = freezed,Object? loadMoreFailure = freezed,}) {
   return _then(FeedState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as StateStatus,events: null == events ? _self.events : events // ignore: cast_nullable_to_non_nullable
+as StateStatus,isRetrying: null == isRetrying ? _self.isRetrying : isRetrying // ignore: cast_nullable_to_non_nullable
+as bool,events: null == events ? _self.events : events // ignore: cast_nullable_to_non_nullable
 as List<FeedCard>,page: null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
 as int,hasNext: null == hasNext ? _self.hasNext : hasNext // ignore: cast_nullable_to_non_nullable
 as bool,fromCache: null == fromCache ? _self.fromCache : fromCache // ignore: cast_nullable_to_non_nullable
@@ -263,10 +266,13 @@ $StateStatusCopyWith<$Res> get status {
 
 
 class _FeedState implements FeedState {
-  const _FeedState({this.status = const StateStatus.initial(),  List<FeedCard> events = const <FeedCard>[], this.page = 1, this.hasNext = false, this.fromCache = false, this.isRefreshing = false, this.isLoadingMore = false, this.refreshFailure, this.loadMoreFailure}): _events = events;
+  const _FeedState({this.status = const StateStatus.initial(), this.isRetrying = false,  List<FeedCard> events = const <FeedCard>[], this.page = 1, this.hasNext = false, this.fromCache = false, this.isRefreshing = false, this.isLoadingMore = false, this.refreshFailure, this.loadMoreFailure}): _events = events;
   
 
 @override@JsonKey() final  StateStatus status;
+/// A retry after an error runs: the error stays on screen and its Retry
+/// button shows the loading state.
+@override@JsonKey() final  bool isRetrying;
  final  List<FeedCard> _events;
 @override@JsonKey() List<FeedCard> get events {
   if (_events is EqualUnmodifiableListView) return _events;
@@ -296,18 +302,18 @@ _$FeedStateCopyWith<_FeedState> get copyWith => __$FeedStateCopyWithImpl<_FeedSt
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FeedState&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.events, _events)&&(identical(other.page, page) || other.page == page)&&(identical(other.hasNext, hasNext) || other.hasNext == hasNext)&&(identical(other.fromCache, fromCache) || other.fromCache == fromCache)&&(identical(other.isRefreshing, isRefreshing) || other.isRefreshing == isRefreshing)&&(identical(other.isLoadingMore, isLoadingMore) || other.isLoadingMore == isLoadingMore)&&(identical(other.refreshFailure, refreshFailure) || other.refreshFailure == refreshFailure)&&(identical(other.loadMoreFailure, loadMoreFailure) || other.loadMoreFailure == loadMoreFailure));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FeedState&&(identical(other.status, status) || other.status == status)&&(identical(other.isRetrying, isRetrying) || other.isRetrying == isRetrying)&&const DeepCollectionEquality().equals(other.events, _events)&&(identical(other.page, page) || other.page == page)&&(identical(other.hasNext, hasNext) || other.hasNext == hasNext)&&(identical(other.fromCache, fromCache) || other.fromCache == fromCache)&&(identical(other.isRefreshing, isRefreshing) || other.isRefreshing == isRefreshing)&&(identical(other.isLoadingMore, isLoadingMore) || other.isLoadingMore == isLoadingMore)&&(identical(other.refreshFailure, refreshFailure) || other.refreshFailure == refreshFailure)&&(identical(other.loadMoreFailure, loadMoreFailure) || other.loadMoreFailure == loadMoreFailure));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,status,const DeepCollectionEquality().hash(_events),page,hasNext,fromCache,isRefreshing,isLoadingMore,refreshFailure,loadMoreFailure);
+    return Object.hash(runtimeType,status,isRetrying,const DeepCollectionEquality().hash(_events),page,hasNext,fromCache,isRefreshing,isLoadingMore,refreshFailure,loadMoreFailure);
 }
 
 @override
 String toString() {
-    return 'FeedState(status: $status, events: $events, page: $page, hasNext: $hasNext, fromCache: $fromCache, isRefreshing: $isRefreshing, isLoadingMore: $isLoadingMore, refreshFailure: $refreshFailure, loadMoreFailure: $loadMoreFailure)';
+    return 'FeedState(status: $status, isRetrying: $isRetrying, events: $events, page: $page, hasNext: $hasNext, fromCache: $fromCache, isRefreshing: $isRefreshing, isLoadingMore: $isLoadingMore, refreshFailure: $refreshFailure, loadMoreFailure: $loadMoreFailure)';
 }
 
 
@@ -318,7 +324,7 @@ abstract mixin class _$FeedStateCopyWith<$Res> implements $FeedStateCopyWith<$Re
   factory _$FeedStateCopyWith(_FeedState value, $Res Function(_FeedState) _then) = __$FeedStateCopyWithImpl;
 @override @useResult
 $Res call({
- StateStatus status, List<FeedCard> events, int page, bool hasNext, bool fromCache, bool isRefreshing, bool isLoadingMore, Failure? refreshFailure, Failure? loadMoreFailure
+ StateStatus status, bool isRetrying, List<FeedCard> events, int page, bool hasNext, bool fromCache, bool isRefreshing, bool isLoadingMore, Failure? refreshFailure, Failure? loadMoreFailure
 });
 
 
@@ -335,10 +341,11 @@ class __$FeedStateCopyWithImpl<$Res>
 
 /// Create a copy of FeedState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? events = null,Object? page = null,Object? hasNext = null,Object? fromCache = null,Object? isRefreshing = null,Object? isLoadingMore = null,Object? refreshFailure = freezed,Object? loadMoreFailure = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? isRetrying = null,Object? events = null,Object? page = null,Object? hasNext = null,Object? fromCache = null,Object? isRefreshing = null,Object? isLoadingMore = null,Object? refreshFailure = freezed,Object? loadMoreFailure = freezed,}) {
   return _then(_FeedState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as StateStatus,events: null == events ? _self._events : events // ignore: cast_nullable_to_non_nullable
+as StateStatus,isRetrying: null == isRetrying ? _self.isRetrying : isRetrying // ignore: cast_nullable_to_non_nullable
+as bool,events: null == events ? _self._events : events // ignore: cast_nullable_to_non_nullable
 as List<FeedCard>,page: null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
 as int,hasNext: null == hasNext ? _self.hasNext : hasNext // ignore: cast_nullable_to_non_nullable
 as bool,fromCache: null == fromCache ? _self.fromCache : fromCache // ignore: cast_nullable_to_non_nullable

@@ -423,7 +423,9 @@ String toString() {
 mixin _$ProfileEditorState {
 
 /// Loading of the profile and the catalogs.
- StateStatus get loadStatus;/// The saved profile and the catalogs; null until loaded.
+ StateStatus get loadStatus;/// The last failed load. Kept while a retry runs, so the error view stays
+/// on screen with Retry loading; cleared by a successful load.
+ Failure? get loadFailure;/// The saved profile and the catalogs; null until loaded.
  ProfileEditorData? get data;/// The values on screen; null until loaded.
  EditableProfile? get draft;/// The save request.
  StateStatus get saveStatus;
@@ -438,20 +440,20 @@ $ProfileEditorStateCopyWith<ProfileEditorState> get copyWith => _$ProfileEditorS
 @override
 bool operator ==(Object other) {
   final _this = this as ProfileEditorState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProfileEditorState&&(identical(other.loadStatus, _this.loadStatus) || other.loadStatus == _this.loadStatus)&&(identical(other.data, _this.data) || other.data == _this.data)&&(identical(other.draft, _this.draft) || other.draft == _this.draft)&&(identical(other.saveStatus, _this.saveStatus) || other.saveStatus == _this.saveStatus));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProfileEditorState&&(identical(other.loadStatus, _this.loadStatus) || other.loadStatus == _this.loadStatus)&&(identical(other.loadFailure, _this.loadFailure) || other.loadFailure == _this.loadFailure)&&(identical(other.data, _this.data) || other.data == _this.data)&&(identical(other.draft, _this.draft) || other.draft == _this.draft)&&(identical(other.saveStatus, _this.saveStatus) || other.saveStatus == _this.saveStatus));
 }
 
 
 @override
 int get hashCode {
   final _this = this as ProfileEditorState;
-  return Object.hash(runtimeType,_this.loadStatus,_this.data,_this.draft,_this.saveStatus);
+  return Object.hash(runtimeType,_this.loadStatus,_this.loadFailure,_this.data,_this.draft,_this.saveStatus);
 }
 
 @override
 String toString() {
   final _this = this as ProfileEditorState;
-  return 'ProfileEditorState(loadStatus: ${_this.loadStatus}, data: ${_this.data}, draft: ${_this.draft}, saveStatus: ${_this.saveStatus})';
+  return 'ProfileEditorState(loadStatus: ${_this.loadStatus}, loadFailure: ${_this.loadFailure}, data: ${_this.data}, draft: ${_this.draft}, saveStatus: ${_this.saveStatus})';
 }
 
 
@@ -462,7 +464,7 @@ abstract mixin class $ProfileEditorStateCopyWith<$Res>  {
   factory $ProfileEditorStateCopyWith(ProfileEditorState value, $Res Function(ProfileEditorState) _then) = _$ProfileEditorStateCopyWithImpl;
 @useResult
 $Res call({
- StateStatus loadStatus, ProfileEditorData? data, EditableProfile? draft, StateStatus saveStatus
+ StateStatus loadStatus, Failure? loadFailure, ProfileEditorData? data, EditableProfile? draft, StateStatus saveStatus
 });
 
 
@@ -479,10 +481,11 @@ class _$ProfileEditorStateCopyWithImpl<$Res>
 
 /// Create a copy of ProfileEditorState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? loadStatus = null,Object? data = freezed,Object? draft = freezed,Object? saveStatus = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? loadStatus = null,Object? loadFailure = freezed,Object? data = freezed,Object? draft = freezed,Object? saveStatus = null,}) {
   return _then(ProfileEditorState(
 loadStatus: null == loadStatus ? _self.loadStatus : loadStatus // ignore: cast_nullable_to_non_nullable
-as StateStatus,data: freezed == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
+as StateStatus,loadFailure: freezed == loadFailure ? _self.loadFailure : loadFailure // ignore: cast_nullable_to_non_nullable
+as Failure?,data: freezed == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
 as ProfileEditorData?,draft: freezed == draft ? _self.draft : draft // ignore: cast_nullable_to_non_nullable
 as EditableProfile?,saveStatus: null == saveStatus ? _self.saveStatus : saveStatus // ignore: cast_nullable_to_non_nullable
 as StateStatus,
@@ -515,11 +518,14 @@ $StateStatusCopyWith<$Res> get saveStatus {
 
 
 class _ProfileEditorState extends ProfileEditorState {
-  const _ProfileEditorState({this.loadStatus = const StateStatus.initial(), this.data, this.draft, this.saveStatus = const StateStatus.initial()}): super._();
+  const _ProfileEditorState({this.loadStatus = const StateStatus.initial(), this.loadFailure, this.data, this.draft, this.saveStatus = const StateStatus.initial()}): super._();
   
 
 /// Loading of the profile and the catalogs.
 @override@JsonKey() final  StateStatus loadStatus;
+/// The last failed load. Kept while a retry runs, so the error view stays
+/// on screen with Retry loading; cleared by a successful load.
+@override final  Failure? loadFailure;
 /// The saved profile and the catalogs; null until loaded.
 @override final  ProfileEditorData? data;
 /// The values on screen; null until loaded.
@@ -537,18 +543,18 @@ _$ProfileEditorStateCopyWith<_ProfileEditorState> get copyWith => __$ProfileEdit
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProfileEditorState&&(identical(other.loadStatus, loadStatus) || other.loadStatus == loadStatus)&&(identical(other.data, data) || other.data == data)&&(identical(other.draft, draft) || other.draft == draft)&&(identical(other.saveStatus, saveStatus) || other.saveStatus == saveStatus));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProfileEditorState&&(identical(other.loadStatus, loadStatus) || other.loadStatus == loadStatus)&&(identical(other.loadFailure, loadFailure) || other.loadFailure == loadFailure)&&(identical(other.data, data) || other.data == data)&&(identical(other.draft, draft) || other.draft == draft)&&(identical(other.saveStatus, saveStatus) || other.saveStatus == saveStatus));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,loadStatus,data,draft,saveStatus);
+    return Object.hash(runtimeType,loadStatus,loadFailure,data,draft,saveStatus);
 }
 
 @override
 String toString() {
-    return 'ProfileEditorState(loadStatus: $loadStatus, data: $data, draft: $draft, saveStatus: $saveStatus)';
+    return 'ProfileEditorState(loadStatus: $loadStatus, loadFailure: $loadFailure, data: $data, draft: $draft, saveStatus: $saveStatus)';
 }
 
 
@@ -559,7 +565,7 @@ abstract mixin class _$ProfileEditorStateCopyWith<$Res> implements $ProfileEdito
   factory _$ProfileEditorStateCopyWith(_ProfileEditorState value, $Res Function(_ProfileEditorState) _then) = __$ProfileEditorStateCopyWithImpl;
 @override @useResult
 $Res call({
- StateStatus loadStatus, ProfileEditorData? data, EditableProfile? draft, StateStatus saveStatus
+ StateStatus loadStatus, Failure? loadFailure, ProfileEditorData? data, EditableProfile? draft, StateStatus saveStatus
 });
 
 
@@ -576,10 +582,11 @@ class __$ProfileEditorStateCopyWithImpl<$Res>
 
 /// Create a copy of ProfileEditorState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? loadStatus = null,Object? data = freezed,Object? draft = freezed,Object? saveStatus = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? loadStatus = null,Object? loadFailure = freezed,Object? data = freezed,Object? draft = freezed,Object? saveStatus = null,}) {
   return _then(_ProfileEditorState(
 loadStatus: null == loadStatus ? _self.loadStatus : loadStatus // ignore: cast_nullable_to_non_nullable
-as StateStatus,data: freezed == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
+as StateStatus,loadFailure: freezed == loadFailure ? _self.loadFailure : loadFailure // ignore: cast_nullable_to_non_nullable
+as Failure?,data: freezed == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
 as ProfileEditorData?,draft: freezed == draft ? _self.draft : draft // ignore: cast_nullable_to_non_nullable
 as EditableProfile?,saveStatus: null == saveStatus ? _self.saveStatus : saveStatus // ignore: cast_nullable_to_non_nullable
 as StateStatus,

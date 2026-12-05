@@ -143,7 +143,9 @@ String toString() {
 mixin _$EventQrState {
 
  StateStatus get status;/// Set only with a successful load.
- EventQrView? get view;
+ EventQrView? get view;/// A retry after an error runs: the error stays on screen and its Retry
+/// button shows its loading state.
+ bool get retrying;
 /// Create a copy of EventQrState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -155,20 +157,20 @@ $EventQrStateCopyWith<EventQrState> get copyWith => _$EventQrStateCopyWithImpl<E
 @override
 bool operator ==(Object other) {
   final _this = this as EventQrState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventQrState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.view, _this.view) || other.view == _this.view));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventQrState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.view, _this.view) || other.view == _this.view)&&(identical(other.retrying, _this.retrying) || other.retrying == _this.retrying));
 }
 
 
 @override
 int get hashCode {
   final _this = this as EventQrState;
-  return Object.hash(runtimeType,_this.status,_this.view);
+  return Object.hash(runtimeType,_this.status,_this.view,_this.retrying);
 }
 
 @override
 String toString() {
   final _this = this as EventQrState;
-  return 'EventQrState(status: ${_this.status}, view: ${_this.view})';
+  return 'EventQrState(status: ${_this.status}, view: ${_this.view}, retrying: ${_this.retrying})';
 }
 
 
@@ -179,7 +181,7 @@ abstract mixin class $EventQrStateCopyWith<$Res>  {
   factory $EventQrStateCopyWith(EventQrState value, $Res Function(EventQrState) _then) = _$EventQrStateCopyWithImpl;
 @useResult
 $Res call({
- StateStatus status, EventQrView? view
+ StateStatus status, EventQrView? view, bool retrying
 });
 
 
@@ -196,11 +198,12 @@ class _$EventQrStateCopyWithImpl<$Res>
 
 /// Create a copy of EventQrState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? view = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? view = freezed,Object? retrying = null,}) {
   return _then(EventQrState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as StateStatus,view: freezed == view ? _self.view : view // ignore: cast_nullable_to_non_nullable
-as EventQrView?,
+as EventQrView?,retrying: null == retrying ? _self.retrying : retrying // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 /// Create a copy of EventQrState
@@ -221,12 +224,15 @@ $StateStatusCopyWith<$Res> get status {
 
 
 class _EventQrState implements EventQrState {
-  const _EventQrState({this.status = const StateStatus.initial(), this.view});
+  const _EventQrState({this.status = const StateStatus.initial(), this.view, this.retrying = false});
   
 
 @override@JsonKey() final  StateStatus status;
 /// Set only with a successful load.
 @override final  EventQrView? view;
+/// A retry after an error runs: the error stays on screen and its Retry
+/// button shows its loading state.
+@override@JsonKey() final  bool retrying;
 
 /// Create a copy of EventQrState
 /// with the given fields replaced by the non-null parameter values.
@@ -238,18 +244,18 @@ _$EventQrStateCopyWith<_EventQrState> get copyWith => __$EventQrStateCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventQrState&&(identical(other.status, status) || other.status == status)&&(identical(other.view, view) || other.view == view));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventQrState&&(identical(other.status, status) || other.status == status)&&(identical(other.view, view) || other.view == view)&&(identical(other.retrying, retrying) || other.retrying == retrying));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,status,view);
+    return Object.hash(runtimeType,status,view,retrying);
 }
 
 @override
 String toString() {
-    return 'EventQrState(status: $status, view: $view)';
+    return 'EventQrState(status: $status, view: $view, retrying: $retrying)';
 }
 
 
@@ -260,7 +266,7 @@ abstract mixin class _$EventQrStateCopyWith<$Res> implements $EventQrStateCopyWi
   factory _$EventQrStateCopyWith(_EventQrState value, $Res Function(_EventQrState) _then) = __$EventQrStateCopyWithImpl;
 @override @useResult
 $Res call({
- StateStatus status, EventQrView? view
+ StateStatus status, EventQrView? view, bool retrying
 });
 
 
@@ -277,11 +283,12 @@ class __$EventQrStateCopyWithImpl<$Res>
 
 /// Create a copy of EventQrState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? view = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? view = freezed,Object? retrying = null,}) {
   return _then(_EventQrState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as StateStatus,view: freezed == view ? _self.view : view // ignore: cast_nullable_to_non_nullable
-as EventQrView?,
+as EventQrView?,retrying: null == retrying ? _self.retrying : retrying // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

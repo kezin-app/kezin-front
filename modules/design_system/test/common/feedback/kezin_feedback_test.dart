@@ -7,10 +7,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../actions/support/action_harness.dart';
 
-Widget _stretched(Widget child) => Column(
-  crossAxisAlignment: CrossAxisAlignment.stretch,
-  children: [child],
-);
+Widget _stretched(Widget child) =>
+    Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [child]);
 
 Widget _reducedMotion(Widget child) => Builder(
   builder: (context) => MediaQuery(
@@ -366,10 +364,7 @@ void main() {
     await pumpAction(
       tester,
       const Column(
-        children: [
-          KezinSkeleton(shimmer: true),
-          KezinSkeleton(shimmer: true),
-        ],
+        children: [KezinSkeleton(shimmer: true), KezinSkeleton(shimmer: true)],
       ),
       layout: _stretched,
     );
@@ -469,9 +464,7 @@ void main() {
       }
     }
 
-    testWidgets('close and actions call back; close is named', (
-      tester,
-    ) async {
+    testWidgets('close and actions call back; close is named', (tester) async {
       final calls = <String>[];
       await pumpAction(
         tester,
