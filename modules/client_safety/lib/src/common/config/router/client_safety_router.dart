@@ -3,6 +3,7 @@ import 'package:client_safety/src/common/config/constants/client_safety_navigati
 import 'package:client_safety/src/features/blocks/presentation/screens/block_confirmation_screen.dart';
 import 'package:client_safety/src/features/blocks/presentation/screens/blocked_users_screen.dart';
 import 'package:client_safety/src/features/reports/presentation/screens/appeal_form_screen.dart';
+import 'package:client_safety/src/features/reports/presentation/screens/automated_decision_screen.dart';
 import 'package:client_safety/src/features/reports/presentation/screens/guest_complaint_screen.dart';
 import 'package:client_safety/src/features/reports/presentation/screens/moderation_decision_screen.dart';
 import 'package:client_safety/src/features/reports/presentation/screens/report_case_screen.dart';
@@ -32,6 +33,10 @@ final List<AutoRoute> clientSafetyRoutes = [
   AutoRoute(
     page: ModerationDecisionRoute.page,
     path: ClientSafetyNavigationPaths.decision,
+  ),
+  AutoRoute(
+    page: AutomatedDecisionRoute.page,
+    path: ClientSafetyNavigationPaths.automatedDecision,
   ),
   AutoRoute(
     page: AppealFormRoute.page,

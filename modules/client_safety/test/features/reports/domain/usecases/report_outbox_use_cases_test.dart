@@ -25,16 +25,15 @@ ReportDraft _draft(
   String key, {
   List<AppPickedFile> evidence = const [],
   String? alsoBlock,
-}) =>
-    ReportDraft(
-      kind: ReportTargetKind.event,
-      targetId: 'e-1',
-      categoryCode: 'r3',
-      description: 'x' * 20,
-      idempotencyKey: key,
-      evidence: evidence,
-      alsoBlockUserId: alsoBlock,
-    );
+}) => ReportDraft(
+  kind: ReportTargetKind.event,
+  targetId: 'e-1',
+  categoryCode: 'r3',
+  description: 'x' * 20,
+  idempotencyKey: key,
+  evidence: evidence,
+  alsoBlockUserId: alsoBlock,
+);
 
 ReportReceipt _receipt(String number) => ReportReceipt(
   caseId: 'c-$number',
@@ -140,8 +139,10 @@ void main() {
       final result = await submit(_draft('k-4', alsoBlock: 'u-1'));
 
       final outcome = result.fold((_) => null, (o) => o);
-      expect(outcome, isA<ReportSent>());
-      expect((outcome! as ReportSent).blocked, isTrue);
+      expect(
+        outcome,
+        isA<ReportSent>().having((o) => o.blocked, 'blocked', true),
+      );
       verify(() => blocker.block('u-1')).called(1);
     });
 
@@ -155,7 +156,11 @@ void main() {
 
       final result = await submit(_draft('k-5', alsoBlock: 'u-1'));
 
-      expect((result.fold((_) => null, (o) => o)! as ReportSent).blocked, isFalse);
+      final outcome = result.fold((_) => null, (o) => o);
+      expect(
+        outcome,
+        isA<ReportSent>().having((o) => o.blocked, 'blocked', false),
+      );
     });
 
     test('a queued report blocks nobody', () async {

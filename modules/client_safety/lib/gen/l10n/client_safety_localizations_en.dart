@@ -359,4 +359,40 @@ class ClientSafetyLocalizationsEn extends ClientSafetyLocalizations {
 
   @override
   String get reportSentBlocked => 'The person is blocked too.';
+
+  @override
+  String get automatedDecisionTitle => 'Automatic restriction';
+
+  @override
+  String automatedDecisionAppliedOn(String date) {
+    return 'Applied on $date';
+  }
+
+  @override
+  String automatedDecisionLiftedOn(String date) {
+    return 'Lifted on $date';
+  }
+
+  @override
+  String get automatedDecisionWhatChanged => 'What changed';
+
+  @override
+  String get automatedDecisionWhy => 'Why';
+
+  @override
+  String get automatedDecisionHowToLift => 'How it is lifted';
+
+  @override
+  String get automatedDecisionAppeal => 'Your appeal';
+
+  @override
+  String get automatedDecisionReviewNote =>
+      'A person reviews an appeal within 3 working days.';
+
+  @override
+  String get automatedDecisionOpenAppeal => 'Open appeal';
+
+  @override
+  String get appealAutomatedIntro =>
+      'A person will review this automatic decision within 3 working days. You may add context.';
 }

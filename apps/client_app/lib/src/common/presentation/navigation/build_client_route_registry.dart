@@ -91,6 +91,7 @@ ClientRouteRegistry buildClientRouteRegistry(
   void Function(AppealRouteContract contract)? openAppeal,
   void Function(String caseId)? openReportCase,
   void Function(String decisionId)? openModerationDecision,
+  void Function(String decisionId)? openAutomatedDecision,
   void Function(BlockRouteContract contract)? openBlock,
   void Function()? openBlockedUsers,
   bool Function()? isSignedIn,
@@ -205,6 +206,11 @@ ClientRouteRegistry buildClientRouteRegistry(
   if (openModerationDecision != null) {
     registry.register<ModerationDecisionRouteContract>(
       (contract) => openModerationDecision(contract.decisionId),
+    );
+  }
+  if (openAutomatedDecision != null) {
+    registry.register<AutomatedDecisionRouteContract>(
+      (contract) => openAutomatedDecision(contract.decisionId),
     );
   }
   if (isSignedIn != null && openBlock != null) {

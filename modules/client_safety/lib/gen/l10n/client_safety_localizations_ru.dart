@@ -363,4 +363,40 @@ class ClientSafetyLocalizationsRu extends ClientSafetyLocalizations {
 
   @override
   String get reportSentBlocked => 'Человек тоже заблокирован.';
+
+  @override
+  String get automatedDecisionTitle => 'Автоматическое ограничение';
+
+  @override
+  String automatedDecisionAppliedOn(String date) {
+    return 'Применено $date';
+  }
+
+  @override
+  String automatedDecisionLiftedOn(String date) {
+    return 'Снято $date';
+  }
+
+  @override
+  String get automatedDecisionWhatChanged => 'Что изменилось';
+
+  @override
+  String get automatedDecisionWhy => 'Почему';
+
+  @override
+  String get automatedDecisionHowToLift => 'Как снять';
+
+  @override
+  String get automatedDecisionAppeal => 'Ваше обжалование';
+
+  @override
+  String get automatedDecisionReviewNote =>
+      'Человек рассмотрит обжалование в течение 3 рабочих дней.';
+
+  @override
+  String get automatedDecisionOpenAppeal => 'Открыть обжалование';
+
+  @override
+  String get appealAutomatedIntro =>
+      'Человек рассмотрит это автоматическое решение в течение 3 рабочих дней. Можно добавить пояснение.';
 }

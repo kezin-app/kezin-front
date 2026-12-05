@@ -16,7 +16,9 @@ import 'package:shared/shared.dart';
 ///
 /// [openCase] opens the case with its reasoned reply (`openReply`);
 /// [openAppeal] opens the appeal form and completes with true once an appeal
-/// was filed, so the request reloads. Each is registered only when given.
+/// was filed, so the request reloads: a report row appeals the reply of its
+/// case, a `moderation_decision` row (no case id) appeals the decision.
+/// Each is registered only when given.
 ///
 /// [downloadExport] asks for a fresh signed link of the export and opens it.
 /// An export that is not ready or expired comes back as the server's code:
@@ -102,13 +104,17 @@ extension on RequestActionRegistry {
           label: (context) => ClientSafetyLocalizations.of(context).caseAppeal,
           run: (context, refs) async {
             final caseId = refs.caseId;
-            if (caseId == null) return false;
-            return openAppeal(
-              AppealRouteContract(
-                appealCaseId: caseId,
-                subject: AppealSubject.caseReply,
-              ),
-            );
+            final decisionId = refs.decisionId;
+            if (caseId != null) {
+              return openAppeal(
+                AppealRouteContract(
+                  appealCaseId: caseId,
+                  subject: AppealSubject.caseReply,
+                ),
+              );
+            }
+            if (decisionId == null) return false;
+            return openAppeal(AppealRouteContract(appealCaseId: decisionId));
           },
         ),
       );
