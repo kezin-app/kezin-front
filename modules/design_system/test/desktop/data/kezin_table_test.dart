@@ -169,7 +169,7 @@ void main() {
       expect(find.text('Active'), findsNWidgets(4));
     });
 
-    testWidgets('long cell text is cut with an ellipsis; row stays 64', (
+    testWidgets('long cell text wraps and the row grows past 64', (
       tester,
     ) async {
       await _pump(
@@ -181,12 +181,12 @@ void main() {
         ),
       );
       expect(tester.takeException(), isNull);
-      expect(tester.getSize(_rows().first).height, 64);
+      expect(tester.getSize(_rows().first).height, greaterThan(64));
       final name = tester.widget<Text>(
         find.textContaining('A very long participant name'),
       );
-      expect(name.maxLines, 1);
-      expect(name.overflow, TextOverflow.ellipsis);
+      expect(name.maxLines, isNull);
+      expect(name.overflow, isNot(TextOverflow.ellipsis));
     });
 
     testWidgets('a flex column takes the leftover width', (tester) async {
@@ -1092,6 +1092,56 @@ void main() {
     testWidgets('narrow 320 with every part: no overflow', (tester) async {
       await _pump(tester, header(), width: 320);
       expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('actions hug their labels on a wide header', (tester) async {
+      await _pump(
+        tester,
+        SizedBox(width: 1120, child: header()),
+        width: 1200,
+      );
+      final button = tester.getSize(find.widgetWithText(KezinButton, 'Add'));
+      expect(button.width, lessThan(1120 / 4));
+    });
+
+    testWidgets('a label longer than the actions share: no overflow', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        SizedBox(
+          width: 328,
+          child: KezinTableHeader(
+            title: 'Action log',
+            description: 'Every action of staff and of the system.',
+            recordCount: 48,
+            actions: [
+              KezinButton(
+                label: 'Refresh',
+                type: KezinButtonType.text,
+                onPressed: () {},
+              ),
+              KezinButton(
+                label: 'Filters (on) with a much longer label',
+                type: KezinButtonType.outlined,
+                expand: false,
+                onPressed: () {},
+              ),
+            ],
+          ),
+        ),
+        width: 400,
+      );
+      expect(tester.takeException(), isNull);
+      final header = tester.getRect(find.byType(KezinTableHeader));
+      for (final label in [
+        'Refresh',
+        'Filters (on) with a much longer label',
+      ]) {
+        final button = tester.getRect(find.widgetWithText(KezinButton, label));
+        expect(button.right, lessThanOrEqualTo(header.right));
+        expect(button.width, isPositive);
+      }
     });
   });
 }

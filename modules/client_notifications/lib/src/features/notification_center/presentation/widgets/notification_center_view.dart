@@ -1,0 +1,274 @@
+import 'dart:async';
+
+import 'package:client_notifications/src/common/domain/push_received_signal.dart';
+import 'package:client_notifications/src/common/presentation/extensions/client_notifications_context_x.dart';
+import 'package:client_notifications/src/features/notification_center/domain/entities/app_notification.dart';
+import 'package:client_notifications/src/features/notification_center/presentation/blocs/notification_center_bloc.dart';
+import 'package:client_notifications/src/features/notification_center/presentation/helpers/notification_format.dart';
+import 'package:core/core.dart' show sl;
+import 'package:design_system/design_system.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared/shared.dart';
+
+/// The Notifications tab of a signed-in user (BRQ-10 S3): the last 30 days,
+/// newest first, grouped Today / Earlier, unread highlighted. A tap marks the
+/// item read and opens its target through the route contracts. [banner]
+/// (the push explanation or denied banner, Story 110.2) sits above the
+/// list, and a push received while the center is open reloads it.
+class NotificationCenterView extends StatelessWidget {
+  const NotificationCenterView({required this.userId, this.banner, super.key});
+
+  final String userId;
+  final Widget? banner;
+
+  @override
+  Widget build(BuildContext context) => BlocProvider(
+    key: ValueKey(userId),
+    create: (context) =>
+        context.di<NotificationCenterBloc>(param1: userId)
+          ..add(const NotificationCenterStarted()),
+    child: _ReloadOnPush(child: _CenterBody(banner: banner)),
+  );
+}
+
+/// Reloads the list when a push arrives while the app is open (Story 110.2).
+class _ReloadOnPush extends StatefulWidget {
+  const _ReloadOnPush({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_ReloadOnPush> createState() => _ReloadOnPushState();
+}
+
+class _ReloadOnPushState extends State<_ReloadOnPush> {
+  PushReceivedSignal? _signal;
+
+  @override
+  void initState() {
+    super.initState();
+    if (sl.isRegistered<PushReceivedSignal>()) {
+      _signal = sl<PushReceivedSignal>()..addListener(_reload);
+    }
+  }
+
+  @override
+  void dispose() {
+    _signal?.removeListener(_reload);
+    super.dispose();
+  }
+
+  void _reload() {
+    if (!mounted) return;
+    context.read<NotificationCenterBloc>().add(
+      const NotificationCenterStarted(),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}
+
+class _CenterBody extends StatelessWidget {
+  const _CenterBody({this.banner});
+
+  final Widget? banner;
+
+  @override
+  Widget build(BuildContext context) =>
+      BlocConsumer<NotificationCenterBloc, NotificationCenterState>(
+        listenWhen: (previous, current) =>
+            previous.opening != current.opening && current.opening != null,
+        listener: (context, state) {
+          final contract = state.opening;
+          if (contract == null) return;
+          context.openClientRoute(contract);
+          context.read<NotificationCenterBloc>().add(
+            const NotificationOpenHandled(),
+          );
+        },
+        builder: (context, state) => SafeArea(
+          bottom: false,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _Header(canMarkAll: state.items.any((item) => !item.isRead)),
+              ?banner,
+              if (state.fromCache)
+                KezinBanner(
+                  title: context.l10n.notificationsOfflineBanner,
+                  tone: KezinBannerTone.offline,
+                  layout: KezinBannerLayout.fullWidth,
+                ),
+              Expanded(child: _Content(state: state)),
+            ],
+          ),
+        ),
+      );
+}
+
+class _Header extends StatelessWidget {
+  const _Header({required this.canMarkAll});
+
+  final bool canMarkAll;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(
+      KezinSpacing.spacing16,
+      KezinSpacing.spacing12,
+      KezinSpacing.spacing8,
+      KezinSpacing.spacing8,
+    ),
+    child: Row(
+      children: [
+        Expanded(
+          child: Semantics(
+            header: true,
+            child: Text(
+              context.l10n.notificationsTitle,
+              style: context.kezinText.headlineSmall,
+            ),
+          ),
+        ),
+        KezinButton(
+          label: context.l10n.notificationsMarkAllRead,
+          type: KezinButtonType.text,
+          size: KezinButtonSize.small,
+          expand: false,
+          onPressed: canMarkAll
+              ? () => context.read<NotificationCenterBloc>().add(
+                  const NotificationsMarkAllPressed(),
+                )
+              : null,
+        ),
+      ],
+    ),
+  );
+}
+
+class _Content extends StatelessWidget {
+  const _Content({required this.state});
+
+  final NotificationCenterState state;
+
+  @override
+  Widget build(BuildContext context) {
+    switch (state.status) {
+      case NotificationCenterStatus.loading:
+        return const Center(
+          child: KezinProgress(type: KezinProgressType.circular),
+        );
+      case NotificationCenterStatus.failed:
+        return KezinStateView(
+          type: KezinStateViewType.error,
+          title: context.l10n.notificationsLoadFailedTitle,
+          description: context.l10n.notificationsLoadFailedDescription,
+          actionLabel: context.l10n.notificationsRetry,
+          onAction: () => context.read<NotificationCenterBloc>().add(
+            const NotificationCenterStarted(),
+          ),
+        );
+      case NotificationCenterStatus.ready:
+        if (state.items.isEmpty) {
+          return KezinStateView(
+            title: context.l10n.notificationsEmptyTitle,
+            description: context.l10n.notificationsEmptyDescription,
+          );
+        }
+        return _Groups(items: state.items);
+    }
+  }
+}
+
+class _Groups extends StatelessWidget {
+  const _Groups({required this.items});
+
+  final List<AppNotification> items;
+
+  @override
+  Widget build(BuildContext context) {
+    final now = DateTime.now();
+    final today = items.where((i) => isToday(i.createdAt, now)).toList();
+    final earlier = items.where((i) => !isToday(i.createdAt, now)).toList();
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    final rows = <Widget>[
+      if (today.isNotEmpty) ...[
+        _GroupTitle(context.l10n.notificationsToday),
+        for (final item in today) _Row(item: item, now: now, locale: locale),
+      ],
+      if (earlier.isNotEmpty) ...[
+        _GroupTitle(context.l10n.notificationsEarlier),
+        for (final item in earlier) _Row(item: item, now: now, locale: locale),
+      ],
+    ];
+    return RefreshIndicator(
+      onRefresh: () async {
+        context.read<NotificationCenterBloc>().add(
+          const NotificationCenterStarted(),
+        );
+      },
+      child: ListView(
+        padding: const EdgeInsets.only(bottom: KezinSpacing.spacing24),
+        children: rows,
+      ),
+    );
+  }
+}
+
+class _GroupTitle extends StatelessWidget {
+  const _GroupTitle(this.title);
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(
+      KezinSpacing.spacing16,
+      KezinSpacing.spacing12,
+      KezinSpacing.spacing16,
+      KezinSpacing.spacing4,
+    ),
+    child: Semantics(
+      header: true,
+      child: Text(
+        title,
+        style: context.kezinText.labelLarge?.copyWith(
+          color: context.kezinColors.onSurfaceVariant,
+        ),
+      ),
+    ),
+  );
+}
+
+class _Row extends StatelessWidget {
+  const _Row({required this.item, required this.now, required this.locale});
+
+  final AppNotification item;
+  final DateTime now;
+  final String locale;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(
+      horizontal: KezinSpacing.spacing8,
+      vertical: KezinSpacing.spacing4,
+    ),
+    child: KezinNotificationItem(
+      type: item.type.glyph,
+      title: item.title,
+      eventTitle: item.eventTitle,
+      message: item.message,
+      time: notificationTimeLabel(item.createdAt, now, locale),
+      read: item.isRead,
+      onTap: () => unawaited(
+        Future<void>.sync(
+          () => context.read<NotificationCenterBloc>().add(
+            NotificationTapped(item),
+          ),
+        ),
+      ),
+    ),
+  );
+}

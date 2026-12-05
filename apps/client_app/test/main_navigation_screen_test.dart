@@ -24,6 +24,10 @@ import 'package:client_auth/src/features/registration/domain/entities/legal_docu
 import 'package:client_auth/src/features/registration/domain/entities/registration_data.dart';
 import 'package:client_auth/src/features/registration/presentation/blocs/registration/registration_bloc.dart';
 import 'package:client_feed/client_feed.dart';
+import 'package:client_notifications/client_notifications.dart';
+import 'package:client_plans/client_plans.dart';
+import 'package:client_plans/src/features/my_events/domain/entities/plan_item.dart';
+import 'package:client_plans/src/features/my_events/presentation/blocs/my_events_list/my_events_list_bloc.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
@@ -57,6 +61,11 @@ class _MockAuthProviderBloc extends Mock implements AuthProviderBloc {}
 
 class _MockRegistrationBloc extends Mock implements RegistrationBloc {}
 
+class _MockMyEventsListBloc extends Mock implements MyEventsListBloc {}
+
+class _MockNotificationCenterBloc extends Mock
+    implements NotificationCenterBloc {}
+
 const _guest = UserState(status: StateStatus.success());
 
 final _signedIn = UserState(
@@ -75,6 +84,8 @@ final _signedIn = UserState(
 void main() {
   setUpAll(() {
     registerFallbackValue(const FeedEvent.started());
+    registerFallbackValue(const NotificationCenterStarted());
+    registerFallbackValue(const MyEventsListEvent.loaded());
     registerFallbackValue(const FeedModeEvent.started());
     registerFallbackValue(const FeedFiltersEvent.started());
     registerFallbackValue(const FilterOptionsEvent.started(languageCode: 'en'));
@@ -184,6 +195,28 @@ void main() {
     when(() => registrationBloc.stream).thenAnswer((_) => const Stream.empty());
     when(registrationBloc.close).thenAnswer((_) async {});
     GetIt.instance.registerSingleton<RegistrationBloc>(registrationBloc);
+    // The My events tab of a signed-in user (Story 107.1) stays loading.
+    final myEventsListBloc = _MockMyEventsListBloc();
+    when(() => myEventsListBloc.state).thenReturn(const MyEventsListState());
+    when(() => myEventsListBloc.stream).thenAnswer((_) => const Stream.empty());
+    when(myEventsListBloc.close).thenAnswer((_) async {});
+    when(() => myEventsListBloc.add(any())).thenReturn(null);
+    GetIt.instance.registerFactoryParam<MyEventsListBloc, PlanSection, String>(
+      (_, _) => myEventsListBloc,
+    );
+    // The Notifications tab of a signed-in user (Story 110.1) stays loading.
+    final notificationCenterBloc = _MockNotificationCenterBloc();
+    when(
+      () => notificationCenterBloc.state,
+    ).thenReturn(const NotificationCenterState());
+    when(
+      () => notificationCenterBloc.stream,
+    ).thenAnswer((_) => const Stream.empty());
+    when(notificationCenterBloc.close).thenAnswer((_) async {});
+    when(() => notificationCenterBloc.add(any())).thenReturn(null);
+    GetIt.instance.registerFactoryParam<NotificationCenterBloc, String, void>(
+      (_, _) => notificationCenterBloc,
+    );
   });
 
   tearDown(() async {
@@ -985,18 +1018,18 @@ void main() {
   });
 
   group('signed in', () {
-    testWidgets('My events and Notifications show placeholders', (
+    testWidgets('My events shows its list, Notifications the center', (
       tester,
     ) async {
       await pumpApp(tester, state: _signedIn);
 
       await tapTab(tester, 'My events');
       expect(find.byType(KezinRegistrationWall), findsNothing);
-      expect(find.text('Meetups you join or host will appear here.'), findsOne);
+      expect(find.byType(MyEventsView), findsOneWidget);
 
       await tapTab(tester, 'Notifications');
       expect(find.byType(KezinRegistrationWall), findsNothing);
-      expect(find.text('No notifications yet'), findsOneWidget);
+      expect(find.byType(NotificationCenterView), findsOneWidget);
     });
 
     testWidgets('⊕ opens the event creation contract (Story 105.1)', (

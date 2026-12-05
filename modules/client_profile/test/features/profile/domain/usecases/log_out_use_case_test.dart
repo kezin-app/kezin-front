@@ -18,7 +18,7 @@ void main() {
     repository = _MockUserProfileRepository();
     holder = InMemoryAccountRestrictionHolder()
       ..hold(const AccountRestriction(status: UserStatus.banned));
-    useCase = LogOutUseCase(repository, holder);
+    useCase = LogOutUseCase(repository, holder, SignOutHooks());
   });
 
   test('signs out through the repository', () async {
@@ -62,6 +62,7 @@ void main() {
       final realUseCase = LogOutUseCase(
         UserProfileRepositoryImpl(remote, tokenStorage),
         holder,
+        SignOutHooks(),
       );
 
       final result = await realUseCase(const NoParams());

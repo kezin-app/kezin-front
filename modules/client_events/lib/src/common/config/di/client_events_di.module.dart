@@ -64,6 +64,8 @@ import 'package:client_events/src/features/event_editor/data/repositories/event_
     as _i518;
 import 'package:client_events/src/features/event_editor/data/repositories/local_event_draft_repository.dart'
     as _i514;
+import 'package:client_events/src/features/event_editor/data/repositories/my_event_drafts_source_impl.dart'
+    as _i536;
 import 'package:client_events/src/features/event_editor/data/services/image_picker_event_photo_picker.dart'
     as _i733;
 import 'package:client_events/src/features/event_editor/domain/repositories/event_cancel_repository.dart'
@@ -170,6 +172,10 @@ import 'package:client_events/src/features/event_page/data/repositories/event_sa
     as _i833;
 import 'package:client_events/src/features/event_page/data/repositories/participation_repository_impl.dart'
     as _i89;
+import 'package:client_events/src/features/event_page/data/services/add_2_calendar_device_calendar.dart'
+    as _i782;
+import 'package:client_events/src/features/event_page/domain/repositories/device_calendar.dart'
+    as _i529;
 import 'package:client_events/src/features/event_page/domain/repositories/event_members_repository.dart'
     as _i71;
 import 'package:client_events/src/features/event_page/domain/repositories/event_page_repository.dart'
@@ -178,6 +184,8 @@ import 'package:client_events/src/features/event_page/domain/repositories/event_
     as _i954;
 import 'package:client_events/src/features/event_page/domain/repositories/participation_repository.dart'
     as _i882;
+import 'package:client_events/src/features/event_page/domain/usecases/add_event_to_calendar_use_case.dart'
+    as _i232;
 import 'package:client_events/src/features/event_page/domain/usecases/cancel_join_request_use_case.dart'
     as _i653;
 import 'package:client_events/src/features/event_page/domain/usecases/confirm_attendance_use_case.dart'
@@ -210,6 +218,8 @@ import 'package:client_events/src/features/event_page/domain/usecases/share_even
     as _i591;
 import 'package:client_events/src/features/event_page/presentation/blocs/attendance_count/attendance_count_bloc.dart'
     as _i935;
+import 'package:client_events/src/features/event_page/presentation/blocs/event_calendar/event_calendar_bloc.dart'
+    as _i254;
 import 'package:client_events/src/features/event_page/presentation/blocs/event_members/event_members_bloc.dart'
     as _i644;
 import 'package:client_events/src/features/event_page/presentation/blocs/event_page/event_page_bloc.dart'
@@ -298,6 +308,8 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
     gh.singleton<_i435.ParticipationRemoteDataSource>(() =>
         _i435.ParticipationRemoteDataSourceImpl(
             gh<_i540.KezinParticipationApi>()));
+    gh.singleton<_i529.DeviceCalendar>(
+        () => const _i782.Add2CalendarDeviceCalendar());
     gh.lazySingleton<_i849.GetAttendanceCountUseCase>(() =>
         _i849.GetAttendanceCountUseCase(gh<_i811.AttendanceCountReader>()));
     gh.singleton<_i863.EventRosterRemoteDataSource>(() =>
@@ -377,6 +389,8 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
               gh<_i120.EventEditRepository>(),
               gh<_i811.CatalogRepository>(),
             ));
+    gh.lazySingleton<_i232.AddEventToCalendarUseCase>(
+        () => _i232.AddEventToCalendarUseCase(gh<_i529.DeviceCalendar>()));
     gh.factoryParam<_i734.WaitlistBloc, String, dynamic>((
       eventId,
       _,
@@ -386,6 +400,8 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
           gh<_i736.LoadWaitlistUseCase>(),
           gh<_i1030.PromoteWaitlistEntryUseCase>(),
         ));
+    gh.singleton<_i811.MyEventDraftsSource>(
+        () => _i536.MyEventDraftsSourceImpl(gh<_i309.EventDraftRepository>()));
     gh.lazySingleton<_i653.CancelJoinRequestUseCase>(() =>
         _i653.CancelJoinRequestUseCase(gh<_i882.ParticipationRepository>()));
     gh.lazySingleton<_i326.ConfirmAttendanceUseCase>(() =>
@@ -503,6 +519,8 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
           gh<_i988.LoadRosterUseCase>(),
           gh<_i502.ReleaseUnconfirmedUseCase>(),
         ));
+    gh.factory<_i254.EventCalendarBloc>(
+        () => _i254.EventCalendarBloc(gh<_i232.AddEventToCalendarUseCase>()));
     gh.factoryParam<_i584.EventCancelBloc, String, dynamic>((
       eventId,
       _,

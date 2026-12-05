@@ -36,6 +36,10 @@
 		<string>????</string>
 		<key>CFBundleVersion</key>
 		<string>$(FLUTTER_BUILD_NUMBER)</string>
+		<key>NSCalendarsUsageDescription</key>
+		<string>Kezin adds an event you join to your calendar only when you tap "Add to calendar". Kezin does not read your calendar.</string>
+		<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
+		<string>Kezin adds an event you join to your calendar only when you tap "Add to calendar". Kezin does not read your calendar.</string>
 		<key>NSCameraUsageDescription</key>
 		<string>Kezin uses the camera only to scan the QR code of an event you came to. Nothing is recorded or stored.</string>
 		<key>NSLocationDefaultAccuracyReduced</key>

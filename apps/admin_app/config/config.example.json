@@ -1,5 +1,6 @@
 {
   "API_URL": "YOUR_API_URL",
+  "USE_FAKE_BACKEND": false,
   "FLAVOR": "development",
   "ENABLE_LOGGING": true,
   "ENABLE_ANALYTICS": false,

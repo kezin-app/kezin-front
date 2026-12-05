@@ -17,8 +17,7 @@ void main() {
     AdminAppNavigationPaths.home: AdminHomeRoute.name,
     AdminAppNavigationPaths.section(AdminSection.moderation):
         AdminQueueRoute.name,
-    AdminAppNavigationPaths.section(AdminSection.incidents):
-        AdminSectionRoute.name,
+    '/home/nothing-here': AdminSectionRoute.name,
   };
 
   for (final MapEntry(key: path, value: routeName) in cases.entries) {

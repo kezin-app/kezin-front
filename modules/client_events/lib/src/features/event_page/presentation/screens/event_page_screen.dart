@@ -12,6 +12,7 @@ import 'package:client_events/src/features/event_page/presentation/blocs/receive
 import 'package:client_events/src/features/event_page/presentation/helpers/event_page_links.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_action_bar.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_author_actions_bar.dart';
+import 'package:client_events/src/features/event_page/presentation/widgets/event_calendar_entry.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_chat_entry.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_invitation_notice.dart';
 import 'package:client_events/src/features/event_page/presentation/widgets/event_invite_button.dart';
@@ -116,7 +117,10 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
               ),
             ),
             onAppeal: (decisionId) => context.openClientRoute(
-              AppealRouteContract(appealCaseId: decisionId),
+              AppealRouteContract(
+                appealCaseId: decisionId,
+                subject: AppealSubject.automatedDecision,
+              ),
             ),
             onShowQr: _opener(context, EventQrRouteContract(eventId)),
             onScanQr: _opener(context, EventScannerRouteContract(eventId)),
@@ -129,6 +133,7 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
             children: [
               EventInvitationNotice(event: event),
               EventChatEntry(event: event),
+              EventCalendarEntry(event: event),
               if (EventAuthorActionsBar.isShownFor(event)) ...[
                 MediaQuery.removePadding(
                   context: context,

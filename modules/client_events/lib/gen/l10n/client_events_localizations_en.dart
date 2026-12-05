@@ -1159,6 +1159,9 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get eventPageReport => 'Report';
 
   @override
+  String get eventPageReportPhoto => 'Report photo';
+
+  @override
   String get privateInviteTitle => 'Private event';
 
   @override
@@ -1429,6 +1432,16 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String eventPageChatEntryUnread(String count) {
     return 'Chat · $count';
   }
+
+  @override
+  String get eventCalendarAdd => 'Add to calendar';
+
+  @override
+  String get eventCalendarAdded => 'Added to your calendar';
+
+  @override
+  String get eventCalendarNotAdded =>
+      'Not added to the calendar. If Kezin has no calendar access, allow it in your phone settings.';
 
   @override
   String get eventActionCheckOff => 'Who was there';

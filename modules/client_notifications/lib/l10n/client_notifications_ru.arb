@@ -1,0 +1,20 @@
+{
+  "@@locale": "ru",
+  "notificationsTitle": "Уведомления",
+  "notificationsMarkAllRead": "Отметить все прочитанными",
+  "notificationsToday": "Сегодня",
+  "notificationsEarlier": "Ранее",
+  "notificationsEmptyTitle": "Пока ничего нового",
+  "notificationsEmptyDescription": "Здесь появятся изменения по вашим встречам и запросам.",
+  "notificationsOfflineBanner": "Нет соединения. Показан последний сохранённый список.",
+  "notificationsLoadFailedTitle": "Не удалось загрузить уведомления",
+  "notificationsLoadFailedDescription": "Проверьте соединение и повторите попытку.",
+  "notificationsRetry": "Повторить",
+  "pushExplainTitle": "Включите уведомления",
+  "pushExplainMessage": "Сообщим о ваших заявках, изменениях во встречах и напомним перед началом.",
+  "pushExplainEnable": "Включить",
+  "pushExplainLater": "Не сейчас",
+  "pushDeniedTitle": "Уведомления выключены",
+  "pushDeniedMessage": "Всё по-прежнему будет здесь. Чтобы получать уведомления на телефон, включите их в настройках системы.",
+  "pushDeniedOpenSettings": "Открыть настройки"
+}

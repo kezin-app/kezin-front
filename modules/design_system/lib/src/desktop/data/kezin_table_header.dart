@@ -34,9 +34,11 @@ class KezinTableHeader extends StatelessWidget {
     this.recordCount,
     this.recordCountLabel,
     this.actions = const [],
+    this.notice,
     this.search,
     this.searchLabel,
     this.filters = const [],
+    this.toggles = const [],
     this.filtersAction,
     super.key,
   }) : assert(
@@ -60,6 +62,10 @@ class KezinTableHeader extends StatelessWidget {
   /// Figma Reset, Export and Primary action buttons.
   final List<Widget> actions;
 
+  /// A banner or note under the title row and above the filters, for
+  /// example a `KezinBanner`; none when null.
+  final Widget? notice;
+
   /// Figma `Search` field, for example a `KezinTextField` or
   /// `KezinSearchBar`.
   final Widget? search;
@@ -69,6 +75,12 @@ class KezinTableHeader extends StatelessWidget {
 
   /// Figma `Date from` / `Date to` fields, or other filter fields.
   final List<Widget> filters;
+
+  /// Filter controls that size to their label, such as a `KezinCheckbox`:
+  /// after the [filters] in the filters row (they share what the row has
+  /// left, so a long label wraps only when the row is full), and in a
+  /// wrapping row under the filters when Compact.
+  final List<Widget> toggles;
 
   /// Figma `Additional filters` button.
   final Widget? filtersAction;
@@ -85,7 +97,10 @@ class KezinTableHeader extends StatelessWidget {
         (recordCount ?? 0) > 0 ||
         actions.isNotEmpty;
     final hasFilters =
-        search != null || filters.isNotEmpty || filtersAction != null;
+        search != null ||
+        filters.isNotEmpty ||
+        toggles.isNotEmpty ||
+        filtersAction != null;
 
     return KezinFiniteWidth(
       fallback: KezinSize.tableDefaultWidth,
@@ -118,12 +133,14 @@ class KezinTableHeader extends StatelessWidget {
                   actions: actions,
                   compact: compact,
                 ),
+              ?notice,
               if (hasFilters)
                 _FiltersRow(
                   search: search == null
                       ? null
                       : _SearchControl(label: searchLabel, field: search),
                   filters: filters,
+                  toggles: toggles,
                   filtersAction: filtersAction,
                   compact: compact,
                 ),
@@ -207,7 +224,13 @@ class _TitleRow extends StatelessWidget {
               alignment: WrapAlignment.end,
               spacing: KezinSpacing.spacing8,
               runSpacing: KezinSpacing.spacing8,
-              children: actions,
+              children: [
+                // IntrinsicWidth sizes each action to its content, so a
+                // button that fills its parent hugs its label here, but never
+                // past the width the actions have: a label too long for a
+                // narrow header ellipsizes instead of overflowing.
+                for (final action in actions) IntrinsicWidth(child: action),
+              ],
             ),
           ),
       ],
@@ -247,12 +270,14 @@ class _FiltersRow extends StatelessWidget {
   const _FiltersRow({
     required this.search,
     required this.filters,
+    required this.toggles,
     required this.filtersAction,
     required this.compact,
   });
 
   final Widget? search;
   final List<Widget> filters;
+  final List<Widget> toggles;
   final Widget? filtersAction;
   final bool compact;
 
@@ -268,6 +293,7 @@ class _FiltersRow extends StatelessWidget {
           if (search != null) Expanded(child: search) else const Spacer(),
           for (final filter in filters)
             SizedBox(width: KezinSize.tableFilterWidth, child: filter),
+          for (final toggle in toggles) Flexible(child: toggle),
           ?filtersAction,
         ],
       );
@@ -287,6 +313,12 @@ class _FiltersRow extends StatelessWidget {
             ],
           ),
         if (filters.isNotEmpty) _FilterGrid(filters: filters),
+        if (toggles.isNotEmpty)
+          Wrap(
+            spacing: KezinSpacing.spacing12,
+            runSpacing: KezinSpacing.spacing12,
+            children: toggles,
+          ),
       ],
     );
   }

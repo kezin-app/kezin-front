@@ -94,7 +94,6 @@ class _UsersSearchBarState extends State<UsersSearchBar> {
             final disabled = search.isEmpty || search == widget.activeSearch;
             return KezinButton(
               label: l10n.usersSearch,
-              type: KezinButtonType.outlined,
               size: KezinButtonSize.small,
               leadingIcon: KezinIcons.search,
               expand: false,

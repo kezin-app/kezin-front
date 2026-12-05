@@ -1,4 +1,5 @@
 import 'package:client_safety/src/features/reports/domain/entities/appeal_draft.dart';
+import 'package:client_safety/src/features/reports/domain/entities/automated_decision.dart';
 import 'package:client_safety/src/features/reports/domain/entities/moderation_decision.dart';
 import 'package:client_safety/src/features/reports/domain/entities/report_case.dart';
 import 'package:client_safety/src/features/reports/domain/entities/report_category.dart';
@@ -23,6 +24,9 @@ abstract interface class ReportsRepository {
 
   /// `reports_get_decision`: a moderation action about the caller.
   FutureEither<ModerationDecision> getDecision(String decisionId);
+
+  /// `reports_get_automated_decision`: an automated measure about the caller.
+  FutureEither<AutomatedDecision> getAutomatedDecision(String decisionId);
 
   /// `reports_create_appeal`: a linked appeal case with its own deadline.
   FutureEither<ReportReceipt> createAppeal(AppealDraft draft);

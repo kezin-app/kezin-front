@@ -179,16 +179,12 @@ class _CaseCell extends StatelessWidget {
       children: [
         Text(
           row.caseNumberLabel,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
           style: emphasized.bodyMedium.copyWith(
             color: row.isOverdue ? scheme.error : scheme.onSurface,
           ),
         ),
         Text(
           row.itemKindLabel,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
           style: text.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
         ),
       ],
@@ -212,14 +208,10 @@ class _TargetCell extends StatelessWidget {
       children: [
         Text(
           row.title,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
           style: text.bodyMedium?.copyWith(color: scheme.onSurface),
         ),
         Text(
           row.targetTypeLabel,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
           style: text.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
         ),
       ],

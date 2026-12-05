@@ -182,5 +182,18 @@
   "blockedUsersEmptyDescription": "Сіз бұғаттаған адамдар осында көрінеді.",
   "blockedUsersUnblock": "Бұғаттан шығару",
   "reportFormAlsoBlock": "Пайдаланушыны да бұғаттау",
-  "reportSentBlocked": "Адам да бұғатталды."
+  "reportSentBlocked": "Адам да бұғатталды.",
+  "automatedDecisionTitle": "Автоматты шектеу",
+  "automatedDecisionAppliedOn": "Қолданылды: {date}",
+  "automatedDecisionLiftedOn": "Алынды: {date}",
+  "automatedDecisionWhatChanged": "Не өзгерді",
+  "automatedDecisionWhy": "Неге",
+  "automatedDecisionHowToLift": "Қалай алынады",
+  "automatedDecisionAppeal": "Сіздің апелляцияңыз",
+  "automatedDecisionReviewNote": "Апелляцияны адам 3 жұмыс күні ішінде қарайды.",
+  "automatedDecisionOpenAppeal": "Апелляцияны ашу",
+  "appealAutomatedIntro": "Бұл автоматты шешімді адам 3 жұмыс күні ішінде қайта қарайды. Түсініктеме қосуға болады.",
+  "reportFormDepicted": "Осы фотодағы адам менмін және жариялауға қарсымын",
+  "reportFormDepictedDescription": "Модератор қарап жатқанда фото бәріне жасырылады.",
+  "reportSentPhotoHidden": "Қарау аяқталғанша фото бәріне жасырылды."
 }

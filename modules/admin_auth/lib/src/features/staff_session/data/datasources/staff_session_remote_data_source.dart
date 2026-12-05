@@ -1,5 +1,6 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:dio/dio.dart';
+import 'package:injectable/injectable.dart';
 
 /// The staff session operations: answers like the generated client, or
 /// throws what it throws (a `DioException` with an `ErrorResponse` body for
@@ -16,10 +17,12 @@ abstract class StaffSessionRemoteDataSource {
 }
 
 /// The data source on the `/v1/admin` clients. Not registered yet: the
-/// staff auth backend does not exist, so `FakeStaffSessionRemoteDataSource`
-/// serves [StaffSessionRemoteDataSource]. When the backend exists, register
-/// this one (`@Singleton(as: StaffSessionRemoteDataSource)`) together with
-/// `SignInRemoteDataSourceImpl` and drop the fakes.
+/// Registered for `AdminBackend.realEnvironment`; the seeded fake serves the
+/// same interface for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
+@LazySingleton(
+  as: StaffSessionRemoteDataSource,
+  env: [AdminBackend.realEnvironment],
+)
 class StaffSessionRemoteDataSourceImpl implements StaffSessionRemoteDataSource {
   StaffSessionRemoteDataSourceImpl(this._api, this._refreshClient);
 

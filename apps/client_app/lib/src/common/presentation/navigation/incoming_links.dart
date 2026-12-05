@@ -5,7 +5,8 @@ import 'package:shared/shared.dart';
 /// ready (Story 103.8): a link of a cold start arrives before the user is
 /// known, so it is held and opened after [markReady]; a later link replaces
 /// a held one. A link is opened at most once and a failure never reaches
-/// the router.
+/// the router. The screen of a tapped push (Story 110.2) goes the same way
+/// through [open].
 class IncomingLinks {
   IncomingLinks({
     required this._router,
@@ -36,6 +37,20 @@ class IncomingLinks {
       _onError?.call(error, stackTrace);
     }
     return uri;
+  }
+
+  /// Opens [contract] now, or holds it until [markReady] (a push that
+  /// started the app).
+  void open(ClientRouteContract contract) {
+    if (!_ready) {
+      _held = contract;
+      return;
+    }
+    try {
+      _open(contract);
+    } on Object catch (error, stackTrace) {
+      _onError?.call(error, stackTrace);
+    }
   }
 
   /// The user is settled and the navigator exists: opens the held link.

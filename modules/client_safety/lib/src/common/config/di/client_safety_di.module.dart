@@ -70,6 +70,8 @@ import 'package:client_safety/src/features/reports/domain/usecases/create_appeal
     as _i226;
 import 'package:client_safety/src/features/reports/domain/usecases/flush_pending_reports_use_case.dart'
     as _i595;
+import 'package:client_safety/src/features/reports/domain/usecases/get_automated_decision_use_case.dart'
+    as _i539;
 import 'package:client_safety/src/features/reports/domain/usecases/get_moderation_decision_use_case.dart'
     as _i891;
 import 'package:client_safety/src/features/reports/domain/usecases/get_report_case_use_case.dart'
@@ -86,6 +88,8 @@ import 'package:client_safety/src/features/reports/domain/usecases/submit_report
     as _i58;
 import 'package:client_safety/src/features/reports/presentation/blocs/appeal_form/appeal_form_bloc.dart'
     as _i126;
+import 'package:client_safety/src/features/reports/presentation/blocs/automated_decision/automated_decision_bloc.dart'
+    as _i91;
 import 'package:client_safety/src/features/reports/presentation/blocs/guest_complaint/guest_complaint_bloc.dart'
     as _i499;
 import 'package:client_safety/src/features/reports/presentation/blocs/moderation_decision/moderation_decision_bloc.dart'
@@ -169,6 +173,9 @@ class ClientSafetyPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i226.CreateAppealUseCase>(
       () => _i226.CreateAppealUseCase(gh<_i26.ReportsRepository>()),
     );
+    gh.lazySingleton<_i539.GetAutomatedDecisionUseCase>(
+      () => _i539.GetAutomatedDecisionUseCase(gh<_i26.ReportsRepository>()),
+    );
     gh.lazySingleton<_i891.GetModerationDecisionUseCase>(
       () => _i891.GetModerationDecisionUseCase(gh<_i26.ReportsRepository>()),
     );
@@ -177,6 +184,15 @@ class ClientSafetyPackageModule extends _i526.MicroPackageModule {
     );
     gh.lazySingleton<_i716.ListReportCategoriesUseCase>(
       () => _i716.ListReportCategoriesUseCase(gh<_i26.ReportsRepository>()),
+    );
+    gh.factoryParam<_i91.AutomatedDecisionBloc, String, dynamic>(
+      (
+        decisionId,
+        _,
+      ) => _i91.AutomatedDecisionBloc(
+        decisionId,
+        gh<_i539.GetAutomatedDecisionUseCase>(),
+      ),
     );
     gh.factoryParam<_i304.ModerationDecisionBloc, String, dynamic>(
       (

@@ -13,6 +13,10 @@ abstract interface class ReportsRemoteDataSource {
 
   Future<ReportDecisionResponse> getDecision(String decisionId);
 
+  Future<ReportAutomatedDecisionResponse> getAutomatedDecision(
+    String decisionId,
+  );
+
   /// Answers 201 (a new appeal) through [ApiClient].
   Future<ReportCaseCreatedResponse> createAppeal({
     required ReportAppealCreateRequest body,
@@ -56,6 +60,13 @@ class ReportsRemoteDataSourceImpl implements ReportsRemoteDataSource {
   @override
   Future<ReportDecisionResponse> getDecision(String decisionId) =>
       _api.reports.reportsGetDecision(moderationActionId: decisionId);
+
+  @override
+  Future<ReportAutomatedDecisionResponse> getAutomatedDecision(
+    String decisionId,
+  ) => _api.reports.reportsGetAutomatedDecision(
+    automatedDecisionId: decisionId,
+  );
 
   @override
   Future<ReportCaseCreatedResponse> createAppeal({

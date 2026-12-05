@@ -61,7 +61,8 @@ import 'package:shared/shared.dart';
 /// [openEventScanner] (Story 108.2); without it the contract has no opener.
 ///
 /// An [EventCheckOffRouteContract] opens «Кто был» through
-/// [openEventCheckOff] (Story 108.4); without it the contract has no opener,
+/// [openEventCheckOff] (Story 108.4), and so does the check-off reminder's
+/// [AttendanceCheckOffRouteContract]; without it the contract has no opener,
 /// and the Organizer's button stays hidden.
 ///
 /// A [PrivateLinkRouteContract] opens the private link screen through
@@ -95,6 +96,7 @@ ClientRouteRegistry buildClientRouteRegistry(
   void Function(AppealRouteContract contract)? openAppeal,
   void Function(String caseId)? openReportCase,
   void Function(String decisionId)? openModerationDecision,
+  void Function(String decisionId)? openAutomatedDecision,
   void Function(BlockRouteContract contract)? openBlock,
   void Function()? openBlockedUsers,
   bool Function()? isSignedIn,
@@ -212,6 +214,11 @@ ClientRouteRegistry buildClientRouteRegistry(
       (contract) => openModerationDecision(contract.decisionId),
     );
   }
+  if (openAutomatedDecision != null) {
+    registry.register<AutomatedDecisionRouteContract>(
+      (contract) => openAutomatedDecision(contract.decisionId),
+    );
+  }
   if (isSignedIn != null && openBlock != null) {
     registry.register<BlockRouteContract>((contract) {
       if (isSignedIn()) {
@@ -237,9 +244,14 @@ ClientRouteRegistry buildClientRouteRegistry(
     });
   }
   if (openEvent != null) {
-    registry.register<EventRouteContract>(
-      (contract) => openEvent(contract.eventId),
-    );
+    registry
+      ..register<EventRouteContract>((contract) => openEvent(contract.eventId))
+      // "Who was there" has its own screen with the attendance story; until
+      // it registers its opener the event page opens instead (Story 110.1,
+      // D3).
+      ..register<AttendanceCheckOffRouteContract>(
+        (contract) => openEvent(contract.eventId),
+      );
   }
   if (isSignedIn != null && openChat != null) {
     registry.register<ChatRouteContract>((contract) {
@@ -300,9 +312,14 @@ ClientRouteRegistry buildClientRouteRegistry(
     );
   }
   if (openEventCheckOff != null) {
-    registry.register<EventCheckOffRouteContract>(
-      (contract) => openEventCheckOff(contract.eventId),
-    );
+    registry
+      ..register<EventCheckOffRouteContract>(
+        (contract) => openEventCheckOff(contract.eventId),
+      )
+      // Replaces the event page fallback of the check-off reminder.
+      ..register<AttendanceCheckOffRouteContract>(
+        (contract) => openEventCheckOff(contract.eventId),
+      );
   }
   if (openPrivateLink != null) {
     registry.register<PrivateLinkRouteContract>(

@@ -84,9 +84,15 @@ void main() {
     await _wait(tester);
     expect(find.text('Case C-2026-0412'), findsOneWidget);
 
-    await tester.tap(find.text('Incidents'));
+    await tester.tap(find.text('Places'));
     await _wait(tester);
-    expect(find.text('Incidents is coming soon'), findsOneWidget);
+    expect(
+      find.text(
+        'The catalog of popular places that Organizers pick for their '
+        'events.',
+      ),
+      findsOneWidget,
+    );
     expect(find.text('Case C-2026-0412'), findsNothing);
 
     // Back in the section, the case is still the screen on its stack, not
