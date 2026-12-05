@@ -1,5 +1,6 @@
 import 'package:design_system/src/common/containers/internal/kezin_finite_width.dart';
 import 'package:design_system/src/common/display/kezin_badge.dart';
+import 'package:design_system/src/desktop/data/internal/kezin_table_title_layout.dart';
 import 'package:design_system/src/foundation/extensions/build_context_kezin_x.dart';
 import 'package:design_system/src/foundation/tokens/kezin_size.dart';
 import 'package:design_system/src/foundation/tokens/kezin_spacing.dart';
@@ -12,18 +13,21 @@ import 'package:material_ui/material_ui.dart';
 /// - Title row (Figma `Show Title Row`), gap 12: the [title]
 ///   (`title/large`, a heading) with the [recordCount] as a `Shared/Badge`
 ///   Small Neutral (gap 12), the [description] under it (`body/small` `On
-///   Surface Variant`, gap 4), and the [actions] at the end, gap 8 (Figma
-///   Reset `Button/Text`, Export `Button/Outlined`, Primary action
-///   `Button/Primary`, all Medium — pass them in that order).
+///   Surface Variant`, gap 4), and the [actions] flush with the end, gap 8
+///   (Figma Reset `Button/Text`, Export `Button/Outlined`, Primary action
+///   `Button/Primary`, all Medium — pass them in that order). The actions
+///   wrap, still at the end, only when they do not fit next to the title,
+///   and drop under the heading when not even one fits there.
 /// - Filters row (Figma `Show Filters Row`), gap 12, bottom-aligned: the
 ///   [search] field under [searchLabel] (`label/large` `On Surface
 ///   Variant`, gap 8) filling the row, the [filters] (Figma Date from /
-///   Date to, 288 each) and the [filtersAction] (Figma Additional filters,
-///   `Button/Outlined` Medium).
+///   Date to, 288 each), the [toggles] and the [filtersAction] (Figma
+///   Additional filters, `Button/Outlined` Medium). Without a search the
+///   rest of the row sits at the end.
 ///
 /// Below 840 dp of its own width the header is Figma `Size=Compact`: the
 /// search and the filters action share the first row and the [filters]
-/// share the rows below (two per row at 688); the actions wrap. Regular
+/// share the rows below (two per row at 688). Regular
 /// also falls back to Compact when the search (280), the filters (288
 /// each) and the filters button do not fit in one row. Parts left null
 /// take no space.
@@ -131,7 +135,6 @@ class KezinTableHeader extends StatelessWidget {
                   recordCount: recordCount,
                   recordCountLabel: recordCountLabel,
                   actions: actions,
-                  compact: compact,
                 ),
               ?notice,
               if (hasFilters)
@@ -159,7 +162,6 @@ class _TitleRow extends StatelessWidget {
     required this.recordCount,
     required this.recordCountLabel,
     required this.actions,
-    required this.compact,
   });
 
   final String? title;
@@ -167,7 +169,6 @@ class _TitleRow extends StatelessWidget {
   final int? recordCount;
   final String? recordCountLabel;
   final List<Widget> actions;
-  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -177,50 +178,41 @@ class _TitleRow extends StatelessWidget {
     final description = this.description;
     final recordCount = this.recordCount ?? 0;
 
-    final heading = Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: KezinSpacing.spacing4,
-      children: [
-        if (title != null || recordCount > 0)
-          Row(
-            spacing: KezinSpacing.spacing12,
-            children: [
-              if (title != null)
-                Flexible(
-                  child: Semantics(
-                    header: true,
-                    child: Text(
-                      title,
-                      style: text.titleLarge?.copyWith(
-                        color: scheme.onSurface,
+    return KezinTableTitleLayout(
+      title: title == null && recordCount == 0
+          ? null
+          : Row(
+              spacing: KezinSpacing.spacing12,
+              children: [
+                if (title != null)
+                  Flexible(
+                    child: Semantics(
+                      header: true,
+                      child: Text(
+                        title,
+                        style: text.titleLarge?.copyWith(
+                          color: scheme.onSurface,
+                        ),
                       ),
                     ),
                   ),
-                ),
-              if (recordCount > 0)
-                KezinBadge.count(
-                  recordCount,
-                  tone: KezinBadgeTone.neutral,
-                  semanticLabel: recordCountLabel,
-                ),
-            ],
-          ),
-        if (description != null)
-          Text(
-            description,
-            style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
-          ),
-      ],
-    );
-
-    return Row(
-      spacing: KezinSpacing.spacing12,
-      children: [
-        Expanded(child: heading),
-        if (actions.isNotEmpty)
-          Flexible(
-            child: Wrap(
+                if (recordCount > 0)
+                  KezinBadge.count(
+                    recordCount,
+                    tone: KezinBadgeTone.neutral,
+                    semanticLabel: recordCountLabel,
+                  ),
+              ],
+            ),
+      description: description == null
+          ? null
+          : Text(
+              description,
+              style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+            ),
+      actions: actions.isEmpty
+          ? null
+          : Wrap(
               alignment: WrapAlignment.end,
               spacing: KezinSpacing.spacing8,
               runSpacing: KezinSpacing.spacing8,
@@ -232,8 +224,6 @@ class _TitleRow extends StatelessWidget {
                 for (final action in actions) IntrinsicWidth(child: action),
               ],
             ),
-          ),
-      ],
     );
   }
 }
@@ -286,14 +276,21 @@ class _FiltersRow extends StatelessWidget {
     final search = this.search;
     final filtersAction = this.filtersAction;
     if (!compact) {
+      // Without a search the controls sit at the end, as when the search
+      // fills the start.
       return Row(
+        mainAxisAlignment: MainAxisAlignment.end,
         crossAxisAlignment: CrossAxisAlignment.end,
         spacing: KezinSpacing.spacing12,
         children: [
-          if (search != null) Expanded(child: search) else const Spacer(),
+          if (search != null) Expanded(child: search),
           for (final filter in filters)
             SizedBox(width: KezinSize.tableFilterWidth, child: filter),
-          for (final toggle in toggles) Flexible(child: toggle),
+          // IntrinsicWidth hugs the label of a control that fills its
+          // parent; Flexible caps it at what the row has left, where a long
+          // label wraps.
+          for (final toggle in toggles)
+            Flexible(child: IntrinsicWidth(child: toggle)),
           ?filtersAction,
         ],
       );
