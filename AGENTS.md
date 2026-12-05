@@ -103,6 +103,9 @@ validation paths required to complete the request.
 - `flutter test modules/core`: test one package; replace the path as needed.
 - `dart run tool/validation/check_hardcoded_ui_strings.dart`: reject
   user-facing literals.
+- `dart run tool/validation/check_arb_completeness.dart` (`make check-l10n`):
+  reject a missing en/ru/kk ARB file or key and the words banned by project
+  rule 4 in any message; release builds and deploys run it first.
 - `dart run tool/validation/check_design_tokens.dart`: reject colour
   literals and theme lookups outside the design system tokens and theme.
 - `cd <package> && dart run build_runner build --delete-conflicting-outputs`:
