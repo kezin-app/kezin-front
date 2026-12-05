@@ -75,7 +75,7 @@ class _EventEditorRestrictionSectionState
         ),
         if (restriction != null) ...[
           if (issues[EventDraftField.restriction] case final text?)
-            KezinCallout(title: text),
+            KezinBanner(title: text, tone: KezinBannerTone.error),
           KezinTextField(
             label: l10n.eventEditorAgeMinLabel,
             controller: _ageMin,
