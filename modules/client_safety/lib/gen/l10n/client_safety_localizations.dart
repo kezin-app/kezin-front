@@ -709,6 +709,18 @@ abstract class ClientSafetyLocalizations {
   /// In en, this message translates to:
   /// **'Unblock'**
   String get blockedUsersUnblock;
+
+  /// No description provided for @reportFormAlsoBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Also block this user'**
+  String get reportFormAlsoBlock;
+
+  /// No description provided for @reportSentBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The person is blocked too.'**
+  String get reportSentBlocked;
 }
 
 class _ClientSafetyLocalizationsDelegate

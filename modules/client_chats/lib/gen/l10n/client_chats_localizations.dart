@@ -241,6 +241,18 @@ abstract class ClientChatsLocalizations {
   /// In en, this message translates to:
   /// **'The chat has just closed'**
   String get chatReadOnlyNotice;
+
+  /// No description provided for @chatMessageReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get chatMessageReport;
+
+  /// No description provided for @chatMessageBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Block {name}'**
+  String chatMessageBlock(String name);
 }
 
 class _ClientChatsLocalizationsDelegate

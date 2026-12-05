@@ -12,6 +12,7 @@ sealed class ReportFormState with _$ReportFormState {
     @Default(false) bool offline,
     DateTime? offlineDate,
     @Default(false) bool contactAllowed,
+    @Default(false) bool alsoBlock,
     @Default([]) List<AppPickedFile> files,
     @Default(StateStatus.initial()) StateStatus submitStatus,
 

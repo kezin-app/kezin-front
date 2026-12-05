@@ -357,4 +357,10 @@ class ClientSafetyLocalizationsRu extends ClientSafetyLocalizations {
 
   @override
   String get blockedUsersUnblock => 'Разблокировать';
+
+  @override
+  String get reportFormAlsoBlock => 'Также заблокировать пользователя';
+
+  @override
+  String get reportSentBlocked => 'Человек тоже заблокирован.';
 }

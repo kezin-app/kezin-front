@@ -6,6 +6,8 @@
 
 import 'dart:async' as _i687;
 
+import 'package:client_safety/src/common/blocking/domain/repositories/user_blocker.dart'
+    as _i491;
 import 'package:client_safety/src/common/evidence/data/api/kezin_evidence_media_api.dart'
     as _i924;
 import 'package:client_safety/src/common/evidence/data/datasources/evidence_remote_data_source.dart'
@@ -24,6 +26,8 @@ import 'package:client_safety/src/features/blocks/data/di/blocks_api_module.dart
     as _i835;
 import 'package:client_safety/src/features/blocks/data/repositories/blocks_repository_impl.dart'
     as _i692;
+import 'package:client_safety/src/features/blocks/data/repositories/user_blocker_impl.dart'
+    as _i482;
 import 'package:client_safety/src/features/blocks/domain/repositories/blocks_repository.dart'
     as _i581;
 import 'package:client_safety/src/features/blocks/domain/usecases/block_user_use_case.dart'
@@ -226,13 +230,6 @@ class ClientSafetyPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i751.UnblockUserUseCase>(
       () => _i751.UnblockUserUseCase(gh<_i581.BlocksRepository>()),
     );
-    gh.lazySingleton<_i58.SubmitReportUseCase>(
-      () => _i58.SubmitReportUseCase(
-        gh<_i26.ReportsRepository>(),
-        gh<_i268.EvidenceRepository>(),
-        gh<_i892.PendingReportsStore>(),
-      ),
-    );
     gh.factoryParam<
       _i499.GuestComplaintBloc,
       _i811.ReportRouteContract,
@@ -247,16 +244,21 @@ class ClientSafetyPackageModule extends _i526.MicroPackageModule {
         gh<_i312.SubmitGuestComplaintUseCase>(),
       ),
     );
+    gh.singleton<_i491.UserBlocker>(
+      () => _i482.UserBlockerImpl(gh<_i581.BlocksRepository>()),
+    );
     gh.factory<_i362.BlockedUsersBloc>(
       () => _i362.BlockedUsersBloc(
         gh<_i1054.ListBlockedUsersUseCase>(),
         gh<_i751.UnblockUserUseCase>(),
       ),
     );
-    gh.lazySingleton<_i595.FlushPendingReportsUseCase>(
-      () => _i595.FlushPendingReportsUseCase(
+    gh.lazySingleton<_i58.SubmitReportUseCase>(
+      () => _i58.SubmitReportUseCase(
+        gh<_i26.ReportsRepository>(),
+        gh<_i268.EvidenceRepository>(),
         gh<_i892.PendingReportsStore>(),
-        gh<_i58.SubmitReportUseCase>(),
+        gh<_i491.UserBlocker>(),
       ),
     );
     gh.factoryParam<_i110.BlockConfirmationBloc, String, dynamic>(
@@ -277,6 +279,12 @@ class ClientSafetyPackageModule extends _i526.MicroPackageModule {
         contract,
         gh<_i716.ListReportCategoriesUseCase>(),
         gh<_i965.PickEvidenceUseCase>(),
+        gh<_i58.SubmitReportUseCase>(),
+      ),
+    );
+    gh.lazySingleton<_i595.FlushPendingReportsUseCase>(
+      () => _i595.FlushPendingReportsUseCase(
+        gh<_i892.PendingReportsStore>(),
         gh<_i58.SubmitReportUseCase>(),
       ),
     );

@@ -25,7 +25,7 @@ class ProfileEditorScreen extends StatelessWidget implements AutoRouteWrapper {
 
   @override
   Widget wrappedRoute(BuildContext context) => BlocProvider(
-    create: (context) => context.di<ProfileEditorBloc>()
+    create: (_) => context.di<ProfileEditorBloc>()
       ..add(
         ProfileEditorEvent.started(
           languageCode: Localizations.localeOf(context).languageCode,

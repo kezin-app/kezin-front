@@ -353,4 +353,10 @@ class ClientSafetyLocalizationsEn extends ClientSafetyLocalizations {
 
   @override
   String get blockedUsersUnblock => 'Unblock';
+
+  @override
+  String get reportFormAlsoBlock => 'Also block this user';
+
+  @override
+  String get reportSentBlocked => 'The person is blocked too.';
 }

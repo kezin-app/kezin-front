@@ -180,5 +180,7 @@
   "blockedUsersTitle": "Заблокированные",
   "blockedUsersEmptyTitle": "Нет заблокированных",
   "blockedUsersEmptyDescription": "Здесь появятся люди, которых вы заблокируете.",
-  "blockedUsersUnblock": "Разблокировать"
+  "blockedUsersUnblock": "Разблокировать",
+  "reportFormAlsoBlock": "Также заблокировать пользователя",
+  "reportSentBlocked": "Человек тоже заблокирован."
 }

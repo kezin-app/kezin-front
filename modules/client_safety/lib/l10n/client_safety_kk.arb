@@ -180,5 +180,7 @@
   "blockedUsersTitle": "Бұғатталғандар",
   "blockedUsersEmptyTitle": "Бұғатталғандар жоқ",
   "blockedUsersEmptyDescription": "Сіз бұғаттаған адамдар осында көрінеді.",
-  "blockedUsersUnblock": "Бұғаттан шығару"
+  "blockedUsersUnblock": "Бұғаттан шығару",
+  "reportFormAlsoBlock": "Пайдаланушыны да бұғаттау",
+  "reportSentBlocked": "Адам да бұғатталды."
 }
