@@ -2,14 +2,15 @@ import 'package:client_plans/src/common/presentation/extensions/client_plans_con
 import 'package:client_plans/src/features/my_events/domain/entities/plan_item.dart';
 import 'package:client_plans/src/features/my_events/presentation/blocs/my_events_list/my_events_list_bloc.dart';
 import 'package:client_plans/src/features/my_events/presentation/widgets/my_events_section_list.dart';
+import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared/shared.dart';
 
-/// The content of the My events tab for a signed-in user (BRQ-08 S1). The
-/// client app places it in the tab and passes [onFindEvent], which switches to
-/// the feed.
-class MyEventsView extends StatelessWidget {
+/// The content of the My events tab for a signed-in user (BRQ-08 S1): the
+/// "Upcoming" and "Past" lists under tabs. The client app places it in the
+/// tab and passes [onFindEvent], which switches to the feed.
+class MyEventsView extends StatefulWidget {
   const MyEventsView({
     required this.ownerId,
     required this.onFindEvent,
@@ -21,17 +22,80 @@ class MyEventsView extends StatelessWidget {
   final VoidCallback onFindEvent;
 
   @override
+  State<MyEventsView> createState() => _MyEventsViewState();
+}
+
+class _MyEventsViewState extends State<MyEventsView> {
+  int _tab = 0;
+
+  @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    return Column(
+      children: [
+        KezinTabs(
+          tabs: [
+            KezinTab(label: l10n.planTabUpcoming),
+            KezinTab(label: l10n.planTabPast),
+          ],
+          selectedIndex: _tab,
+          onChanged: (index) => setState(() => _tab = index),
+          semanticLabel: l10n.planTabsLabel,
+        ),
+        Expanded(
+          child: IndexedStack(
+            index: _tab,
+            children: [
+              _SectionTab(
+                section: PlanSection.upcoming,
+                ownerId: widget.ownerId,
+                emptyTitle: l10n.planUpcomingEmptyTitle,
+                emptyDescription: l10n.planUpcomingEmptyDescription,
+                onFindEvent: widget.onFindEvent,
+              ),
+              _SectionTab(
+                section: PlanSection.past,
+                ownerId: widget.ownerId,
+                emptyTitle: l10n.planPastEmptyTitle,
+                emptyDescription: l10n.planPastEmptyDescription,
+                onFindEvent: widget.onFindEvent,
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// One list of My events with its own bloc, kept while another tab is
+/// shown.
+class _SectionTab extends StatelessWidget {
+  const _SectionTab({
+    required this.section,
+    required this.ownerId,
+    required this.emptyTitle,
+    required this.emptyDescription,
+    required this.onFindEvent,
+  });
+
+  final PlanSection section;
+  final String ownerId;
+  final String emptyTitle;
+  final String emptyDescription;
+  final VoidCallback onFindEvent;
+
+  @override
+  Widget build(BuildContext context) {
     return BlocProvider(
-      key: ValueKey('upcoming-$ownerId'),
+      key: ValueKey('${section.name}-$ownerId'),
       create: (context) => context.di<MyEventsListBloc>(
-        param1: PlanSection.upcoming,
+        param1: section,
         param2: ownerId,
       )..add(const MyEventsListEvent.loaded()),
       child: MyEventsSectionList(
-        emptyTitle: l10n.planUpcomingEmptyTitle,
-        emptyDescription: l10n.planUpcomingEmptyDescription,
+        emptyTitle: emptyTitle,
+        emptyDescription: emptyDescription,
         onFindEvent: onFindEvent,
         onCreateEvent: () =>
             context.openClientRoute(const CreateEventRouteContract()),
