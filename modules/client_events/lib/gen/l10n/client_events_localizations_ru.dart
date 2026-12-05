@@ -624,10 +624,15 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get eventEditorPhotoCover => 'Обложка';
 
   @override
-  String get eventEditorPhotoMoveUp => 'Выше';
+  String get eventEditorPhotoMoveLeft => 'Левее';
 
   @override
-  String get eventEditorPhotoMoveDown => 'Ниже';
+  String get eventEditorPhotoMoveRight => 'Правее';
+
+  @override
+  String eventEditorPhotoPosition(int index, int total) {
+    return 'Фото $index из $total';
+  }
 
   @override
   String get eventEditorPhotoRemove => 'Убрать фото';
