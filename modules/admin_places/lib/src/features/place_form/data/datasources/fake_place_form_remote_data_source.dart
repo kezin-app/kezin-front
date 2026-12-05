@@ -9,8 +9,9 @@ import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared/admin_navigation.dart';
 
-/// A seeded stand-in for the place operations until the places backend
-/// exists. It plays the server: it refuses a venue without opening hours or a
+/// A seeded stand-in for the place operations
+/// (`AdminBackend.fakeEnvironment`, offline work and tests). It plays the
+/// server: it refuses a venue without opening hours or a
 /// nature place without access rules (`PLACE_KIND_FIELDS_INVALID`), hours that
 /// do not add up (`PLACE_HOURS_INVALID`), a city, district or category it does
 /// not know (`CATALOG_ITEM_INVALID`), photos over 10 or without alt text in
@@ -20,7 +21,10 @@ import 'package:shared/admin_navigation.dart';
 /// today when the hours, the exceptions or the access rules change or when
 /// `confirm_checked` is true, and moves the last change (BRQ-13 S6; D-13;
 /// Q-DISTRICT). It reads and writes the shared [FakePlaceCatalog].
-@Singleton(as: PlaceFormRemoteDataSource)
+@LazySingleton(
+  as: PlaceFormRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakePlaceFormRemoteDataSource implements PlaceFormRemoteDataSource {
   FakePlaceFormRemoteDataSource(
     FakePlaceCatalog catalog,

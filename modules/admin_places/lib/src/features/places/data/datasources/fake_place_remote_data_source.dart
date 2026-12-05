@@ -7,14 +7,18 @@ import 'package:admin_places/src/features/places/data/datasources/place_remote_d
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 
-/// A seeded stand-in for the place operations until the places backend
-/// exists. It plays the server: it lists the catalog sorted and narrowed
+/// A seeded stand-in for the place operations
+/// (`AdminBackend.fakeEnvironment`, offline work and tests). It plays the
+/// server: it lists the catalog sorted and narrowed
 /// (`INVALID_SORT_KEY` for an unknown key), works out the 90-day flag from the
 /// confirmation date, and archives and restores places (`PLACE_NOT_FOUND`,
 /// `PLACE_ARCHIVED`, `PLACE_NOT_ARCHIVED`, `VALIDATION_ERROR` for a reason
 /// outside 5 to 1000 characters) (BRQ-13 S6; D-13). It reads and writes the
 /// shared [FakePlaceCatalog].
-@Singleton(as: PlaceRemoteDataSource)
+@LazySingleton(
+  as: PlaceRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakePlaceRemoteDataSource implements PlaceRemoteDataSource {
   FakePlaceRemoteDataSource(FakePlaceCatalog catalog)
     : this.withDelay(catalog, delay: const Duration(milliseconds: 300));
