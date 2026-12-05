@@ -44,4 +44,27 @@ class ClientNotificationsLocalizationsRu
 
   @override
   String get notificationsRetry => 'Повторить';
+
+  @override
+  String get pushExplainTitle => 'Включите уведомления';
+
+  @override
+  String get pushExplainMessage =>
+      'Сообщим о ваших заявках, изменениях во встречах и напомним перед началом.';
+
+  @override
+  String get pushExplainEnable => 'Включить';
+
+  @override
+  String get pushExplainLater => 'Не сейчас';
+
+  @override
+  String get pushDeniedTitle => 'Уведомления выключены';
+
+  @override
+  String get pushDeniedMessage =>
+      'Всё по-прежнему будет здесь. Чтобы получать уведомления на телефон, включите их в настройках системы.';
+
+  @override
+  String get pushDeniedOpenSettings => 'Открыть настройки';
 }

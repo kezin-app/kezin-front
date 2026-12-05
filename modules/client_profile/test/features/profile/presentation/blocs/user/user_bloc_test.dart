@@ -21,7 +21,11 @@ void main() {
     ).thenAnswer((_) async => Right<Failure, User>(_user));
     final bloc = UserBloc(
       GetCurrentUserUseCase(repository, InMemoryAccountRestrictionHolder()),
-      LogOutUseCase(repository, InMemoryAccountRestrictionHolder()),
+      LogOutUseCase(
+        repository,
+        InMemoryAccountRestrictionHolder(),
+        SignOutHooks(),
+      ),
     );
     addTearDown(bloc.close);
 
@@ -55,7 +59,11 @@ void main() {
       ).thenAnswer((_) async => const Right<Failure, void>(null));
       final bloc = UserBloc(
         GetCurrentUserUseCase(repository, InMemoryAccountRestrictionHolder()),
-        LogOutUseCase(repository, InMemoryAccountRestrictionHolder()),
+        LogOutUseCase(
+          repository,
+          InMemoryAccountRestrictionHolder(),
+          SignOutHooks(),
+        ),
       );
       addTearDown(bloc.close);
 
@@ -85,7 +93,11 @@ void main() {
     );
     final bloc = UserBloc(
       GetCurrentUserUseCase(repository, InMemoryAccountRestrictionHolder()),
-      LogOutUseCase(repository, InMemoryAccountRestrictionHolder()),
+      LogOutUseCase(
+        repository,
+        InMemoryAccountRestrictionHolder(),
+        SignOutHooks(),
+      ),
     );
     addTearDown(bloc.close);
 

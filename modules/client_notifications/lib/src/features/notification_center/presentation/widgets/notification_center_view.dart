@@ -1,9 +1,11 @@
 import 'dart:async';
 
+import 'package:client_notifications/src/common/domain/push_received_signal.dart';
 import 'package:client_notifications/src/common/presentation/extensions/client_notifications_context_x.dart';
 import 'package:client_notifications/src/features/notification_center/domain/entities/app_notification.dart';
 import 'package:client_notifications/src/features/notification_center/presentation/blocs/notification_center_bloc.dart';
 import 'package:client_notifications/src/features/notification_center/presentation/helpers/notification_format.dart';
+import 'package:core/core.dart' show sl;
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,11 +13,14 @@ import 'package:shared/shared.dart';
 
 /// The Notifications tab of a signed-in user (BRQ-10 S3): the last 30 days,
 /// newest first, grouped Today / Earlier, unread highlighted. A tap marks the
-/// item read and opens its target through the route contracts.
+/// item read and opens its target through the route contracts. [banner]
+/// (the push explanation or denied banner, Story 110.2) sits above the
+/// list, and a push received while the center is open reloads it.
 class NotificationCenterView extends StatelessWidget {
-  const NotificationCenterView({required this.userId, super.key});
+  const NotificationCenterView({required this.userId, this.banner, super.key});
 
   final String userId;
+  final Widget? banner;
 
   @override
   Widget build(BuildContext context) => BlocProvider(
@@ -23,12 +28,52 @@ class NotificationCenterView extends StatelessWidget {
     create: (context) =>
         context.di<NotificationCenterBloc>(param1: userId)
           ..add(const NotificationCenterStarted()),
-    child: const _CenterBody(),
+    child: _ReloadOnPush(child: _CenterBody(banner: banner)),
   );
 }
 
+/// Reloads the list when a push arrives while the app is open (Story 110.2).
+class _ReloadOnPush extends StatefulWidget {
+  const _ReloadOnPush({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_ReloadOnPush> createState() => _ReloadOnPushState();
+}
+
+class _ReloadOnPushState extends State<_ReloadOnPush> {
+  PushReceivedSignal? _signal;
+
+  @override
+  void initState() {
+    super.initState();
+    if (sl.isRegistered<PushReceivedSignal>()) {
+      _signal = sl<PushReceivedSignal>()..addListener(_reload);
+    }
+  }
+
+  @override
+  void dispose() {
+    _signal?.removeListener(_reload);
+    super.dispose();
+  }
+
+  void _reload() {
+    if (!mounted) return;
+    context.read<NotificationCenterBloc>().add(
+      const NotificationCenterStarted(),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}
+
 class _CenterBody extends StatelessWidget {
-  const _CenterBody();
+  const _CenterBody({this.banner});
+
+  final Widget? banner;
 
   @override
   Widget build(BuildContext context) =>
@@ -48,9 +93,8 @@ class _CenterBody extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _Header(
-                canMarkAll: state.items.any((item) => !item.isRead),
-              ),
+              _Header(canMarkAll: state.items.any((item) => !item.isRead)),
+              ?banner,
               if (state.fromCache)
                 KezinBanner(
                   title: context.l10n.notificationsOfflineBanner,

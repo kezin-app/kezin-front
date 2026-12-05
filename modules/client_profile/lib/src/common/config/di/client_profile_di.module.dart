@@ -102,6 +102,8 @@ import 'package:client_profile/src/features/own_profile/presentation/blocs/own_p
     as _i707;
 import 'package:client_profile/src/features/profile/data/datasources/user_profile_remote_data_source.dart'
     as _i694;
+import 'package:client_profile/src/features/profile/data/di/sign_out_hooks_module.dart'
+    as _i347;
 import 'package:client_profile/src/features/profile/data/repositories/user_profile_repository_impl.dart'
     as _i328;
 import 'package:client_profile/src/features/profile/domain/repositories/user_profile_repository.dart'
@@ -212,6 +214,7 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
   // initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
+    final signOutHooksModule = _$SignOutHooksModule();
     final commercialApiModule = _$CommercialApiModule();
     final dataExportApiModule = _$DataExportApiModule();
     final accountDeletionApiModule = _$AccountDeletionApiModule();
@@ -222,6 +225,9 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
     final publicProfileApiModule = _$PublicProfileApiModule();
     final sessionsApiModule = _$SessionsApiModule();
     gh.lazySingleton<_i122.OwnProfileChanges>(() => _i122.OwnProfileChanges());
+    gh.lazySingleton<_i811.SignOutHooks>(
+      () => signOutHooksModule.signOutHooks(),
+    );
     gh.singleton<_i632.AppSettingsOpener>(
       () => const _i124.AppSettingsOpenerImpl(),
     );
@@ -392,6 +398,13 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i764.RevokeSessionUseCase>(
       () => _i764.RevokeSessionUseCase(gh<_i481.SessionsRepository>()),
     );
+    gh.lazySingleton<_i527.LogOutUseCase>(
+      () => _i527.LogOutUseCase(
+        gh<_i569.UserProfileRepository>(),
+        gh<_i811.AccountRestrictionHolder>(),
+        gh<_i811.SignOutHooks>(),
+      ),
+    );
     gh.lazySingleton<_i243.CreateUserProfileUseCase>(
       () => _i243.CreateUserProfileUseCase(gh<_i569.UserProfileRepository>()),
     );
@@ -447,12 +460,6 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
     );
     gh.lazySingleton<_i225.GetCurrentUserUseCase>(
       () => _i225.GetCurrentUserUseCase(
-        gh<_i569.UserProfileRepository>(),
-        gh<_i811.AccountRestrictionHolder>(),
-      ),
-    );
-    gh.lazySingleton<_i527.LogOutUseCase>(
-      () => _i527.LogOutUseCase(
         gh<_i569.UserProfileRepository>(),
         gh<_i811.AccountRestrictionHolder>(),
       ),
@@ -595,6 +602,8 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
     );
   }
 }
+
+class _$SignOutHooksModule extends _i347.SignOutHooksModule {}
 
 class _$CommercialApiModule extends _i539.CommercialApiModule {}
 

@@ -45,4 +45,27 @@ class ClientNotificationsLocalizationsKk
 
   @override
   String get notificationsRetry => 'Қайталау';
+
+  @override
+  String get pushExplainTitle => 'Хабарландыруларды қосыңыз';
+
+  @override
+  String get pushExplainMessage =>
+      'Өтінімдеріңіз бен кездесулердегі өзгерістер туралы хабарлаймыз және басталар алдында еске саламыз.';
+
+  @override
+  String get pushExplainEnable => 'Қосу';
+
+  @override
+  String get pushExplainLater => 'Қазір емес';
+
+  @override
+  String get pushDeniedTitle => 'Хабарландырулар өшірулі';
+
+  @override
+  String get pushDeniedMessage =>
+      'Барлығы бұрынғыша осында болады. Телефонға хабарландыру алу үшін оларды жүйе параметрлерінен қосыңыз.';
+
+  @override
+  String get pushDeniedOpenSettings => 'Параметрлерді ашу';
 }

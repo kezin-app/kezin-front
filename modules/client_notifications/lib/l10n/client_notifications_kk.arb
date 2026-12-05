@@ -9,5 +9,12 @@
   "notificationsOfflineBanner": "Байланыс жоқ. Соңғы сақталған тізім көрсетілді.",
   "notificationsLoadFailedTitle": "Хабарландыруларды жүктеу мүмкін болмады",
   "notificationsLoadFailedDescription": "Байланысты тексеріп, қайталап көріңіз.",
-  "notificationsRetry": "Қайталау"
+  "notificationsRetry": "Қайталау",
+  "pushExplainTitle": "Хабарландыруларды қосыңыз",
+  "pushExplainMessage": "Өтінімдеріңіз бен кездесулердегі өзгерістер туралы хабарлаймыз және басталар алдында еске саламыз.",
+  "pushExplainEnable": "Қосу",
+  "pushExplainLater": "Қазір емес",
+  "pushDeniedTitle": "Хабарландырулар өшірулі",
+  "pushDeniedMessage": "Барлығы бұрынғыша осында болады. Телефонға хабарландыру алу үшін оларды жүйе параметрлерінен қосыңыз.",
+  "pushDeniedOpenSettings": "Параметрлерді ашу"
 }

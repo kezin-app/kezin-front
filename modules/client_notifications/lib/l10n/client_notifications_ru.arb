@@ -9,5 +9,12 @@
   "notificationsOfflineBanner": "Нет соединения. Показан последний сохранённый список.",
   "notificationsLoadFailedTitle": "Не удалось загрузить уведомления",
   "notificationsLoadFailedDescription": "Проверьте соединение и повторите попытку.",
-  "notificationsRetry": "Повторить"
+  "notificationsRetry": "Повторить",
+  "pushExplainTitle": "Включите уведомления",
+  "pushExplainMessage": "Сообщим о ваших заявках, изменениях во встречах и напомним перед началом.",
+  "pushExplainEnable": "Включить",
+  "pushExplainLater": "Не сейчас",
+  "pushDeniedTitle": "Уведомления выключены",
+  "pushDeniedMessage": "Всё по-прежнему будет здесь. Чтобы получать уведомления на телефон, включите их в настройках системы.",
+  "pushDeniedOpenSettings": "Открыть настройки"
 }

@@ -44,4 +44,27 @@ class ClientNotificationsLocalizationsEn
 
   @override
   String get notificationsRetry => 'Try again';
+
+  @override
+  String get pushExplainTitle => 'Turn on notifications';
+
+  @override
+  String get pushExplainMessage =>
+      'We\'ll let you know about your requests, changes to your events and remind you before they start.';
+
+  @override
+  String get pushExplainEnable => 'Turn on';
+
+  @override
+  String get pushExplainLater => 'Not now';
+
+  @override
+  String get pushDeniedTitle => 'Notifications are off';
+
+  @override
+  String get pushDeniedMessage =>
+      'You\'ll still find everything here. To get notifications on your phone, turn them on in the system settings.';
+
+  @override
+  String get pushDeniedOpenSettings => 'Open settings';
 }

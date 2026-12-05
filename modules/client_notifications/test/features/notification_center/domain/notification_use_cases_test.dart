@@ -1,6 +1,6 @@
+import 'package:client_notifications/src/common/domain/entities/notification_target.dart';
+import 'package:client_notifications/src/common/domain/entities/notification_type.dart';
 import 'package:client_notifications/src/features/notification_center/domain/entities/app_notification.dart';
-import 'package:client_notifications/src/features/notification_center/domain/entities/notification_target.dart';
-import 'package:client_notifications/src/features/notification_center/domain/entities/notification_type.dart';
 import 'package:client_notifications/src/features/notification_center/domain/repositories/notification_cache.dart';
 import 'package:client_notifications/src/features/notification_center/domain/repositories/notification_repository.dart';
 import 'package:client_notifications/src/features/notification_center/domain/usecases/load_notifications_use_case.dart';

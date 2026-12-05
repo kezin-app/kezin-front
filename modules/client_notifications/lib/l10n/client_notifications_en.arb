@@ -9,5 +9,33 @@
   "notificationsOfflineBanner": "No connection. Showing the last saved list.",
   "notificationsLoadFailedTitle": "Could not load notifications",
   "notificationsLoadFailedDescription": "Check your connection and try again.",
-  "notificationsRetry": "Try again"
+  "notificationsRetry": "Try again",
+  "pushExplainTitle": "Turn on notifications",
+  "@pushExplainTitle": {
+    "description": "Story 110.2 push explanation (BRQ-10 S1 step 3, A1)."
+  },
+  "pushExplainMessage": "We'll let you know about your requests, changes to your events and remind you before they start.",
+  "@pushExplainMessage": {
+    "description": "Story 110.2 push explanation (BRQ-10 S1 step 3, A1)."
+  },
+  "pushExplainEnable": "Turn on",
+  "@pushExplainEnable": {
+    "description": "Story 110.2 push explanation (BRQ-10 S1 step 3, A1)."
+  },
+  "pushExplainLater": "Not now",
+  "@pushExplainLater": {
+    "description": "Story 110.2 push explanation (BRQ-10 S1 step 3, A1)."
+  },
+  "pushDeniedTitle": "Notifications are off",
+  "@pushDeniedTitle": {
+    "description": "Story 110.2 push denied banner (BRQ-10 S1 step 3, A1)."
+  },
+  "pushDeniedMessage": "You'll still find everything here. To get notifications on your phone, turn them on in the system settings.",
+  "@pushDeniedMessage": {
+    "description": "Story 110.2 push denied banner (BRQ-10 S1 step 3, A1)."
+  },
+  "pushDeniedOpenSettings": "Open settings",
+  "@pushDeniedOpenSettings": {
+    "description": "Story 110.2 push denied banner (BRQ-10 S1 step 3, A1)."
+  }
 }
