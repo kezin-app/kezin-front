@@ -1450,4 +1450,14 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String eventPageChatEntryUnread(String count) {
     return 'Чат · $count';
   }
+
+  @override
+  String get eventCalendarAdd => 'Добавить в календарь';
+
+  @override
+  String get eventCalendarAdded => 'Добавлено в календарь';
+
+  @override
+  String get eventCalendarNotAdded =>
+      'Встреча не добавлена в календарь. Если у Kezin нет доступа к календарю, разрешите его в настройках телефона.';
 }

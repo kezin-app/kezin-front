@@ -1437,4 +1437,14 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String eventPageChatEntryUnread(String count) {
     return 'Чат · $count';
   }
+
+  @override
+  String get eventCalendarAdd => 'Күнтізбеге қосу';
+
+  @override
+  String get eventCalendarAdded => 'Күнтізбеге қосылды';
+
+  @override
+  String get eventCalendarNotAdded =>
+      'Кездесу күнтізбеге қосылмады. Kezin-де күнтізбеге рұқсат болмаса, оны телефон баптауларында беріңіз.';
 }

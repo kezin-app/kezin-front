@@ -394,5 +394,8 @@
   "invitationReport": "Шағымдану",
   "invitationReported": "Шағым жіберілді. Өтініш {number}",
   "invitationGone": "Бұл шақыру енді жарамсыз.",
-  "eventPageChatEntryUnread": "Чат · {count}"
+  "eventPageChatEntryUnread": "Чат · {count}",
+  "eventCalendarAdd": "Күнтізбеге қосу",
+  "eventCalendarAdded": "Күнтізбеге қосылды",
+  "eventCalendarNotAdded": "Кездесу күнтізбеге қосылмады. Kezin-де күнтізбеге рұқсат болмаса, оны телефон баптауларында беріңіз."
 }
