@@ -123,39 +123,49 @@ class _Header extends StatelessWidget {
       KezinSpacing.spacing8,
       KezinSpacing.spacing8,
     ),
-    child: Row(
+    // The actions follow the title on its line and move under it when
+    // they do not fit (200 % text on a phone width, NFR-06).
+    child: Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        Expanded(
-          child: Semantics(
-            header: true,
-            child: Text(
-              context.l10n.notificationsTitle,
-              style: context.kezinText.headlineSmall,
-            ),
+        Semantics(
+          header: true,
+          child: Text(
+            context.l10n.notificationsTitle,
+            style: context.kezinText.headlineSmall,
           ),
         ),
-        KezinButton(
-          label: context.l10n.notificationsMarkAllRead,
-          type: KezinButtonType.text,
-          size: KezinButtonSize.small,
-          expand: false,
-          onPressed: canMarkAll
-              ? () => context.read<NotificationCenterBloc>().add(
-                  const NotificationsMarkAllPressed(),
-                )
-              : null,
-        ),
-        if (context.read<ClientRouteRegistry>().canOpen(
-          const NotificationSettingsRouteContract(),
-        ))
-          KezinIconButton(
-            icon: KezinIcons.settings,
-            semanticLabel: context.l10n.notificationSettingsOpen,
-            type: KezinButtonType.text,
-            onPressed: () => context.openClientRoute(
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // The label ellipsizes rather than overflow the line.
+            Flexible(
+              child: KezinButton(
+                label: context.l10n.notificationsMarkAllRead,
+                type: KezinButtonType.text,
+                size: KezinButtonSize.small,
+                expand: false,
+                onPressed: canMarkAll
+                    ? () => context.read<NotificationCenterBloc>().add(
+                        const NotificationsMarkAllPressed(),
+                      )
+                    : null,
+              ),
+            ),
+            if (context.read<ClientRouteRegistry>().canOpen(
               const NotificationSettingsRouteContract(),
-            ),
-          ),
+            ))
+              KezinIconButton(
+                icon: KezinIcons.settings,
+                semanticLabel: context.l10n.notificationSettingsOpen,
+                type: KezinButtonType.text,
+                onPressed: () => context.openClientRoute(
+                  const NotificationSettingsRouteContract(),
+                ),
+              ),
+          ],
+        ),
       ],
     ),
   );

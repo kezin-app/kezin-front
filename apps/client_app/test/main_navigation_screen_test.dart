@@ -97,6 +97,9 @@ void main() {
     registerFallbackValue(const FeedModeEvent.started());
     registerFallbackValue(const FeedFiltersEvent.started());
     registerFallbackValue(const FilterOptionsEvent.started(languageCode: 'en'));
+    // setUp stubs the maintenance bloc for every group, not only the
+    // maintenance one, so a single group also runs on its own.
+    registerFallbackValue(const MaintenanceEvent.started());
   });
 
   usePackageAssets();
@@ -275,6 +278,7 @@ void main() {
     UserState? state,
     ClientRouteRegistry? registry,
     AppUpdateState appUpdate = const AppUpdateState(),
+    bool dark = false,
   }) async {
     userState = state ?? _guest;
     appUpdateState = appUpdate;
@@ -322,13 +326,14 @@ void main() {
             BlocProvider<MaintenanceBloc>.value(value: maintenanceBloc),
           ],
           child: MaterialApp.router(
+            debugShowCheckedModeBanner: false,
             routerConfig: router.config(),
             builder: (context, child) => MandatoryUpdateOverlay(
               child: MaintenanceOverlay(
                 child: child ?? const SizedBox.shrink(),
               ),
             ),
-            theme: KezinTheme.light(),
+            theme: dark ? KezinTheme.dark() : KezinTheme.light(),
             locale: const Locale('en'),
             localizationsDelegates:
                 AppLocalizationConfig.appLocalizationsDelegates,
@@ -516,6 +521,47 @@ void main() {
 
       await emit(tester, loading);
       await emit(tester, _signedIn);
+      expect(find.text('Unable to load your session'), findsNothing);
+    });
+
+    KezinAnswerPage page(WidgetTester tester) => tester.widget<KezinAnswerPage>(
+      find.ancestor(
+        of: find.text('Unable to load your session'),
+        matching: find.byType(KezinAnswerPage),
+      ),
+    );
+
+    testWidgets('a server failure shows the error page', (tester) async {
+      await pumpApp(tester);
+      await emit(tester, failed);
+
+      expect(page(tester).status, KezinAnswerPageStatus.error);
+      expect(page(tester).primaryActionLabel, 'Try again');
+    });
+
+    testWidgets('no connection shows the offline page; Try again retries', (
+      tester,
+    ) async {
+      await pumpApp(tester);
+      await emit(
+        tester,
+        const UserState(
+          status: StateStatus.error(NoConnectionFailure(source: 'test')),
+        ),
+      );
+
+      expect(find.text('Unable to load your session'), findsOneWidget);
+      expect(page(tester).status, KezinAnswerPageStatus.offline);
+      await tester.tap(retry());
+      verify(() => userBloc.add(const UserEvent.refreshUser())).called(1);
+    });
+
+    testWidgets('a first load shows no failure page over the splash', (
+      tester,
+    ) async {
+      await pumpApp(tester);
+      await emit(tester, loading);
+
       expect(find.text('Unable to load your session'), findsNothing);
     });
   });
@@ -1730,6 +1776,67 @@ void main() {
         isFalse,
       );
     });
+  });
+
+  /// The client shells in light and dark (story 112.4, UX-DR11): the
+  /// guest Feed and Profile wall, a user's My events and Notifications, and
+  /// the session failure page. The images are generated and compared on
+  /// Linux only (see `flutter_test_config.dart`).
+  group('shell goldens', () {
+    final shell = find.byType(MaterialApp);
+
+    for (final dark in [false, true]) {
+      final theme = dark ? 'dark' : 'light';
+
+      testWidgets('guest Feed, $theme', (tester) async {
+        await pumpApp(tester, dark: dark);
+        await expectLater(
+          shell,
+          matchesGoldenFile('goldens/shell_guest_feed_$theme.png'),
+        );
+      });
+
+      testWidgets('guest Profile wall, $theme', (tester) async {
+        await pumpApp(tester, dark: dark);
+        await tapTab(tester, 'Profile');
+        await expectLater(
+          shell,
+          matchesGoldenFile('goldens/shell_guest_profile_$theme.png'),
+        );
+      });
+
+      testWidgets('signed-in My events, $theme', (tester) async {
+        await pumpApp(tester, state: _signedIn, dark: dark);
+        await tapTab(tester, 'My events');
+        await expectLater(
+          shell,
+          matchesGoldenFile('goldens/shell_my_events_$theme.png'),
+        );
+      });
+
+      testWidgets('signed-in Notifications, $theme', (tester) async {
+        await pumpApp(tester, state: _signedIn, dark: dark);
+        await tapTab(tester, 'Notifications');
+        await expectLater(
+          shell,
+          matchesGoldenFile('goldens/shell_notifications_$theme.png'),
+        );
+      });
+
+      testWidgets('session failure offline, $theme', (tester) async {
+        await pumpApp(tester, dark: dark);
+        userState = const UserState(
+          status: StateStatus.error(NoConnectionFailure(source: 'test')),
+        );
+        userStates.add(userState);
+        await tester.pump();
+        await tester.pump();
+        await expectLater(
+          shell,
+          matchesGoldenFile('goldens/shell_session_offline_$theme.png'),
+        );
+      });
+    }
   });
 
   test('a route without showBottomNav hides the bar', () {
