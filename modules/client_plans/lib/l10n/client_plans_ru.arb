@@ -48,5 +48,7 @@
   "planSavedUndo": "Отменить",
   "planSavedUpdateFailed": "Не удалось обновить сохранённые. Попробуйте ещё раз.",
   "planSavedEmptyTitle": "Пока ничего не сохранено",
-  "planSavedEmptyDescription": "Нажмите на закладку на карточке встречи, чтобы сохранить её на потом."
+  "planSavedEmptyDescription": "Нажмите на закладку на карточке встречи, чтобы сохранить её на потом.",
+  "planChatEntry": "Чат",
+  "planChatEntryUnread": "Чат · {count}"
 }

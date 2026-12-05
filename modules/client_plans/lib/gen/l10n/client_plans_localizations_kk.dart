@@ -197,4 +197,12 @@ class ClientPlansLocalizationsKk extends ClientPlansLocalizations {
   @override
   String get planSavedEmptyDescription =>
       'Кездесуді кейінге сақтау үшін оның карточкасындағы бетбелгіні басыңыз.';
+
+  @override
+  String get planChatEntry => 'Чат';
+
+  @override
+  String planChatEntryUnread(String count) {
+    return 'Чат · $count';
+  }
 }

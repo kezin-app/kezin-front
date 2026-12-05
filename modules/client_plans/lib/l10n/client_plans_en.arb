@@ -238,5 +238,18 @@
   "planSavedEmptyDescription": "Tap the bookmark on an event card to save it for later.",
   "@planSavedEmptyDescription": {
     "description": "Description of the empty saved list: how to save events."
+  },
+  "planChatEntry": "Chat",
+  "@planChatEntry": {
+    "description": "Chat entry of a My events item without unread messages, or of a read-only chat."
+  },
+  "planChatEntryUnread": "Chat · {count}",
+  "@planChatEntryUnread": {
+    "description": "Chat entry of a My events item with unread messages; count is the number, capped at 99+.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
   }
 }

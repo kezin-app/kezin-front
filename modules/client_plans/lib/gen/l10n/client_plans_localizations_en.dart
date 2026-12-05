@@ -198,4 +198,12 @@ class ClientPlansLocalizationsEn extends ClientPlansLocalizations {
   @override
   String get planSavedEmptyDescription =>
       'Tap the bookmark on an event card to save it for later.';
+
+  @override
+  String get planChatEntry => 'Chat';
+
+  @override
+  String planChatEntryUnread(String count) {
+    return 'Chat · $count';
+  }
 }

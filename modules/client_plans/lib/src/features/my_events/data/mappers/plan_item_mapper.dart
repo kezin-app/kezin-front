@@ -37,5 +37,12 @@ extension PlanItemMapper on api.PlanItem {
       _ => PlanNextAction.none,
     },
     cancellationReason: cancellationReason,
+    chat: switch (chat) {
+      final entry? => PlanChat(
+        readOnly: entry.readOnly,
+        unreadCount: entry.readOnly ? null : entry.unreadCount,
+      ),
+      null => null,
+    },
   );
 }
