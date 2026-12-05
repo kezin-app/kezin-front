@@ -114,7 +114,7 @@ class ClientAppLocalizationsKk extends ClientAppLocalizations {
   String get profilePreferencesDevices => 'Құрылғылар';
 
   @override
-  String get profileSupportFaq => 'FAQ';
+  String get profileSupportFaq => 'Жиі қойылатын сұрақтар';
 
   @override
   String get profileSupportSupport => 'Қолдау';

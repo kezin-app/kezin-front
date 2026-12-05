@@ -63,7 +63,7 @@ class ClientFeedLocalizationsKk extends ClientFeedLocalizations {
 
   @override
   String get districtPickerDescription =>
-      'Осы аудандағы іс-шаралар таспада жоғары тұрады.';
+      'Осы аудандағы іс-шаралар лентада жоғары тұрады.';
 
   @override
   String get districtPickerLoading => 'Аудандар жүктелуде';
@@ -82,7 +82,7 @@ class ClientFeedLocalizationsKk extends ClientFeedLocalizations {
 
   @override
   String get districtPickerEmptyDescription =>
-      'Таспада бүкіл қаланың іс-шаралары көрсетіледі.';
+      'Лентада бүкіл қаланың іс-шаралары көрсетіледі.';
 
   @override
   String get nearYouSettingsTitle => 'Kezin үшін геолокация өшірулі';
