@@ -17,6 +17,10 @@ Analyzer lints backed by the workspace `architecture.yaml`.
 - `no_try_in_use_cases` reports `try` in files under `domain/usecases/`.
   Repository contracts return `Either` and never throw; their implementations
   catch, and a use case writes a business fallback with `fold` or `getOrElse`.
+- `either_contracts` requires every abstract member of a domain contract (files
+  in `domain/{repositories,gateways,services,providers}`, directly in `domain/`,
+  or in `lib/src/repositories`) to return `FutureEither`, `Either` or
+  `StreamEither`.
 
 The workspace enables these rules in the root `analysis_options.yaml`.
 
