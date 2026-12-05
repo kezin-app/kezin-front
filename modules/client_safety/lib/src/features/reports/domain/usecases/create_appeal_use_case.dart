@@ -5,7 +5,6 @@ import 'package:client_safety/src/features/reports/domain/entities/appeal_draft.
 import 'package:client_safety/src/features/reports/domain/entities/report_receipt.dart';
 import 'package:client_safety/src/features/reports/domain/repositories/reports_repository.dart';
 import 'package:core/core.dart';
-import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 
 /// Files an appeal (BRQ-11 S2 step 3, S4 step 2): a linked case with its own
@@ -18,17 +17,13 @@ class CreateAppealUseCase extends UseCase<ReportReceipt, AppealDraft> {
 
   @override
   FutureEither<ReportReceipt> call(AppealDraft params) async {
-    try {
-      final result = await _repository.createAppeal(params);
-      result.fold(
-        (failure) => unawaited(
-          Analytics.track(ReportsUseCaseEvent.failure('appeal', failure)),
-        ),
-        (_) {},
-      );
-      return result;
-    } on Object {
-      return Left(UnknownFailure(source: '$runtimeType'));
-    }
+    final result = await _repository.createAppeal(params);
+    result.fold(
+      (failure) => unawaited(
+        Analytics.track(ReportsUseCaseEvent.failure('appeal', failure)),
+      ),
+      (_) {},
+    );
+    return result;
   }
 }

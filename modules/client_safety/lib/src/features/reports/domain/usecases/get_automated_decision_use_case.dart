@@ -4,7 +4,6 @@ import 'package:client_safety/src/features/reports/domain/analytics/reports_even
 import 'package:client_safety/src/features/reports/domain/entities/automated_decision.dart';
 import 'package:client_safety/src/features/reports/domain/repositories/reports_repository.dart';
 import 'package:core/core.dart';
-import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 
 /// Reads the notice of an automated measure about the user (BRQ-11 S4 step
@@ -17,19 +16,15 @@ class GetAutomatedDecisionUseCase extends UseCase<AutomatedDecision, String> {
 
   @override
   FutureEither<AutomatedDecision> call(String params) async {
-    try {
-      final result = await _repository.getAutomatedDecision(params);
-      result.fold(
-        (failure) => unawaited(
-          Analytics.track(
-            ReportsUseCaseEvent.failure('automated_decision', failure),
-          ),
+    final result = await _repository.getAutomatedDecision(params);
+    result.fold(
+      (failure) => unawaited(
+        Analytics.track(
+          ReportsUseCaseEvent.failure('automated_decision', failure),
         ),
-        (_) {},
-      );
-      return result;
-    } on Object {
-      return Left(UnknownFailure(source: '$runtimeType'));
-    }
+      ),
+      (_) {},
+    );
+    return result;
   }
 }

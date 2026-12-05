@@ -4,7 +4,6 @@ import 'package:client_preferences/src/features/user_preferences/domain/analytic
 import 'package:client_preferences/src/features/user_preferences/domain/entities/settings_data.dart';
 import 'package:client_preferences/src/features/user_preferences/domain/repositories/settings_repository.dart';
 import 'package:core/core.dart';
-import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 
 /// Loads the settings and the consents (BRQ-02 S4). A failed load is
@@ -17,19 +16,13 @@ class LoadSettingsUseCase extends UseCase<SettingsData, NoParams> {
 
   @override
   FutureEither<SettingsData> call(NoParams params) async {
-    try {
-      final result = await _repository.load();
-      result.fold(
-        (failure) => unawaited(
-          Analytics.track(SettingsUseCaseEvent.failure('load', failure)),
-        ),
-        (_) {},
-      );
-      return result;
-    } on Object {
-      final failure = UnknownFailure(source: '$runtimeType');
-      unawaited(Analytics.track(SettingsUseCaseEvent.failure('load', failure)));
-      return Left(failure);
-    }
+    final result = await _repository.load();
+    result.fold(
+      (failure) => unawaited(
+        Analytics.track(SettingsUseCaseEvent.failure('load', failure)),
+      ),
+      (_) {},
+    );
+    return result;
   }
 }
