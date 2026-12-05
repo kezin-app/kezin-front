@@ -4,7 +4,6 @@ import 'package:client_feed/src/common/location/domain/analytics/near_you_events
 import 'package:client_feed/src/common/location/domain/entities/near_you_district.dart';
 import 'package:client_feed/src/common/location/domain/repositories/districts_repository.dart';
 import 'package:core/core.dart';
-import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
 import 'package:injectable/injectable.dart';
 
@@ -33,24 +32,16 @@ class ListNearYouDistrictsUseCase
   FutureEither<List<NearYouDistrict>> call(
     ListNearYouDistrictsParams params,
   ) async {
-    try {
-      final result = await _districts.list(
-        cityId: params.cityId,
-        languageCode: params.languageCode,
-      );
-      result.fold(
-        (failure) => unawaited(
-          Analytics.track(NearYouUseCaseEvent.failure('districts', failure)),
-        ),
-        (_) {},
-      );
-      return result;
-    } on Object {
-      final failure = UnknownFailure(source: '$runtimeType');
-      unawaited(
+    final result = await _districts.list(
+      cityId: params.cityId,
+      languageCode: params.languageCode,
+    );
+    result.fold(
+      (failure) => unawaited(
         Analytics.track(NearYouUseCaseEvent.failure('districts', failure)),
-      );
-      return Left(failure);
-    }
+      ),
+      (_) {},
+    );
+    return result;
   }
 }

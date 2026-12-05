@@ -75,8 +75,10 @@ void main() {
       Analytics.initialize([analytics]);
       addTearDown(() => Analytics.initialize([]));
       resolve = ResolveNearYouUseCase(location, preferences);
-      when(() => preferences.wasExplained()).thenAnswer((_) async => false);
-      when(() => preferences.markExplained()).thenAnswer((_) async {});
+      when(() => preferences.wasExplained())
+          .thenAnswer((_) async => const Right(false));
+      when(() => preferences.markExplained())
+          .thenAnswer((_) async => const Right(unit));
       when(location.current).thenAnswer((_) async => Right(almaty));
     });
 
@@ -88,7 +90,7 @@ void main() {
     test('a silent check never shows the system dialog', () async {
       when(
         location.permission,
-      ).thenAnswer((_) async => DeviceLocationPermission.askable);
+      ).thenAnswer((_) async => const Right(DeviceLocationPermission.askable));
 
       expect(await run(interactive: false), const NearYouIdle());
       verifyNever(location.request);
@@ -97,7 +99,7 @@ void main() {
     test('a first use shows the explanation before any dialog', () async {
       when(
         location.permission,
-      ).thenAnswer((_) async => DeviceLocationPermission.askable);
+      ).thenAnswer((_) async => const Right(DeviceLocationPermission.askable));
 
       expect(await run(interactive: true), const NearYouNeedsExplanation());
       verifyNever(location.request);
@@ -106,11 +108,14 @@ void main() {
     test('after the explanation the system dialog is shown directly', () async {
       when(
         location.permission,
-      ).thenAnswer((_) async => DeviceLocationPermission.askable);
-      when(() => preferences.wasExplained()).thenAnswer((_) async => true);
+      ).thenAnswer((_) async => const Right(DeviceLocationPermission.askable));
+      when(() => preferences.wasExplained())
+          .thenAnswer((_) async => const Right(true));
       when(
         location.request,
-      ).thenAnswer((_) async => DeviceLocationPermission.deniedForever);
+      ).thenAnswer(
+        (_) async => const Right(DeviceLocationPermission.deniedForever),
+      );
 
       expect(await run(interactive: true), const NearYouNeedsSettings());
     });
@@ -118,7 +123,7 @@ void main() {
     test('an allowed permission reads the position, silently too', () async {
       when(
         location.permission,
-      ).thenAnswer((_) async => DeviceLocationPermission.granted);
+      ).thenAnswer((_) async => const Right(DeviceLocationPermission.granted));
 
       expect(await run(interactive: false), NearYouLocated(almaty));
       expect(await run(interactive: true), NearYouLocated(almaty));
@@ -127,7 +132,9 @@ void main() {
     test('denied permanently asks for the settings', () async {
       when(
         location.permission,
-      ).thenAnswer((_) async => DeviceLocationPermission.deniedForever);
+      ).thenAnswer(
+        (_) async => const Right(DeviceLocationPermission.deniedForever),
+      );
 
       expect(await run(interactive: true), const NearYouNeedsSettings());
       expect(await run(interactive: false), const NearYouNeedsSettings());
@@ -136,7 +143,9 @@ void main() {
     test('a service that is off needs a district only when used', () async {
       when(
         location.permission,
-      ).thenAnswer((_) async => DeviceLocationPermission.serviceOff);
+      ).thenAnswer(
+        (_) async => const Right(DeviceLocationPermission.serviceOff),
+      );
 
       expect(await run(interactive: true), const NearYouNeedsDistrict());
       expect(await run(interactive: false), const NearYouIdle());
@@ -145,7 +154,7 @@ void main() {
     test('a position that cannot be read needs a district', () async {
       when(
         location.permission,
-      ).thenAnswer((_) async => DeviceLocationPermission.granted);
+      ).thenAnswer((_) async => const Right(DeviceLocationPermission.granted));
       when(location.current).thenAnswer(
         (_) async => const Left(UnknownFailure(source: 'test')),
       );
@@ -153,16 +162,10 @@ void main() {
       expect(await run(interactive: true), const NearYouNeedsDistrict());
     });
 
-    test('a thrown error never reaches the caller', () async {
-      when(location.permission).thenAnswer((_) async => throw StateError('x'));
-
-      expect(await run(interactive: false), const NearYouNeedsDistrict());
-    });
-
     test('"Allow" remembers the explanation and shows the dialog', () async {
       when(
         location.request,
-      ).thenAnswer((_) async => DeviceLocationPermission.granted);
+      ).thenAnswer((_) async => const Right(DeviceLocationPermission.granted));
       final accept = AcceptNearYouExplanationUseCase(location, preferences);
 
       final result = await accept(const NoParams());
@@ -177,7 +180,7 @@ void main() {
     test('"Allow" then a denial needs a district', () async {
       when(
         location.request,
-      ).thenAnswer((_) async => DeviceLocationPermission.askable);
+      ).thenAnswer((_) async => const Right(DeviceLocationPermission.askable));
       final accept = AcceptNearYouExplanationUseCase(location, preferences);
 
       expect(
@@ -187,8 +190,10 @@ void main() {
     });
 
     test('the district is read and saved on the device', () async {
-      when(preferences.readDistrictId).thenAnswer((_) async => 'd1');
-      when(() => preferences.saveDistrictId('d2')).thenAnswer((_) async {});
+      when(preferences.readDistrictId)
+          .thenAnswer((_) async => const Right('d1'));
+      when(() => preferences.saveDistrictId('d2'))
+          .thenAnswer((_) async => const Right(unit));
 
       expect(
         await ReadNearYouDistrictUseCase(preferences)(const NoParams()),
@@ -202,8 +207,9 @@ void main() {
     });
 
     test('unreadable storage reads as no district', () async {
-      when(preferences.readDistrictId)
-          .thenAnswer((_) async => throw StateError('x'));
+      when(preferences.readDistrictId).thenAnswer(
+        (_) async => const Left(UnknownFailure(source: 'test')),
+      );
 
       expect(
         await ReadNearYouDistrictUseCase(preferences)(const NoParams()),
@@ -212,7 +218,7 @@ void main() {
     });
 
     test('the settings open through the repository', () async {
-      when(location.openSettings).thenAnswer((_) async {});
+      when(location.openSettings).thenAnswer((_) async => const Right(unit));
 
       final result = await OpenLocationSettingsUseCase(location)(
         const NoParams(),
@@ -259,16 +265,33 @@ void main() {
         (invocation) async => written[invocation.namedArguments[#key]],
       );
 
-      expect(await repository.wasExplained(), isFalse);
+      expect(
+        await repository.wasExplained(),
+        const Right<Failure, bool>(false),
+      );
       await repository.markExplained();
       await repository.saveDistrictId('d1');
 
-      expect(await repository.wasExplained(), isTrue);
-      expect(await repository.readDistrictId(), 'd1');
+      expect(await repository.wasExplained(), const Right<Failure, bool>(true));
+      expect(
+        await repository.readDistrictId(),
+        const Right<Failure, String?>('d1'),
+      );
       expect(
         written.keys,
         unorderedEquals(['near_you_explained', 'near_you_district_id']),
       );
+    });
+
+    test('a storage error is a failure', () async {
+      final storage = _MockStorage();
+      final repository = NearYouPreferencesRepositoryImpl(storage);
+      when(
+        () => storage.read(key: any(named: 'key')),
+      ).thenThrow(StateError('x'));
+
+      expect((await repository.readDistrictId()).isLeft(), isTrue);
+      expect((await repository.wasExplained()).isLeft(), isTrue);
     });
   });
 
@@ -286,15 +309,20 @@ void main() {
       permission = DeviceLocationPermission.askable;
       explained = false;
       requestResult = DeviceLocationPermission.granted;
-      when(location.permission).thenAnswer((_) async => permission);
+      when(location.permission).thenAnswer((_) async => Right(permission));
       when(location.request)
-          .thenAnswer((_) async => permission = requestResult);
+          .thenAnswer((_) async => Right(permission = requestResult));
       when(location.current).thenAnswer((_) async => Right(almaty));
-      when(location.openSettings).thenAnswer((_) async {});
-      when(preferences.wasExplained).thenAnswer((_) async => explained);
-      when(preferences.markExplained).thenAnswer((_) async => explained = true);
-      when(preferences.readDistrictId).thenAnswer((_) async => null);
-      when(() => preferences.saveDistrictId(any())).thenAnswer((_) async {});
+      when(location.openSettings).thenAnswer((_) async => const Right(unit));
+      when(preferences.wasExplained).thenAnswer((_) async => Right(explained));
+      when(preferences.markExplained).thenAnswer((_) async {
+        explained = true;
+        return const Right(unit);
+      });
+      when(preferences.readDistrictId)
+          .thenAnswer((_) async => const Right(null));
+      when(() => preferences.saveDistrictId(any()))
+          .thenAnswer((_) async => const Right(unit));
       bloc = NearYouBloc(
         ResolveNearYouUseCase(location, preferences),
         AcceptNearYouExplanationUseCase(location, preferences),
@@ -358,7 +386,8 @@ void main() {
     test(
       'denied permanently shows the banner and keeps the district',
       () async {
-        when(preferences.readDistrictId).thenAnswer((_) async => 'd1');
+        when(preferences.readDistrictId)
+            .thenAnswer((_) async => const Right('d1'));
         permission = DeviceLocationPermission.deniedForever;
 
         bloc.add(const NearYouEvent.started());
@@ -398,7 +427,8 @@ void main() {
 
     test('a revoked permission drops the point without a prompt', () async {
       permission = DeviceLocationPermission.granted;
-      when(preferences.readDistrictId).thenAnswer((_) async => 'd1');
+      when(preferences.readDistrictId)
+          .thenAnswer((_) async => const Right('d1'));
       bloc.add(const NearYouEvent.started());
       await settle();
       expect(bloc.state.selection, NearYouPoint(almaty));
@@ -422,7 +452,7 @@ void main() {
     test('a second tap while one runs is dropped', () async {
       when(location.permission).thenAnswer((_) async {
         await Future<void>.delayed(const Duration(milliseconds: 20));
-        return DeviceLocationPermission.granted;
+        return const Right(DeviceLocationPermission.granted);
       });
 
       bloc
@@ -444,10 +474,14 @@ void main() {
       preferences = _MockPreferences();
       when(
         location.permission,
-      ).thenAnswer((_) async => DeviceLocationPermission.deniedForever);
-      when(location.openSettings).thenAnswer((_) async {});
-      when(preferences.wasExplained).thenAnswer((_) async => false);
-      when(preferences.readDistrictId).thenAnswer((_) async => 'd1');
+      ).thenAnswer(
+        (_) async => const Right(DeviceLocationPermission.deniedForever),
+      );
+      when(location.openSettings).thenAnswer((_) async => const Right(unit));
+      when(preferences.wasExplained)
+          .thenAnswer((_) async => const Right(false));
+      when(preferences.readDistrictId)
+          .thenAnswer((_) async => const Right('d1'));
       bloc = NearYouBloc(
         ResolveNearYouUseCase(location, preferences),
         AcceptNearYouExplanationUseCase(location, preferences),
@@ -504,7 +538,7 @@ void main() {
     ) async {
       when(
         location.permission,
-      ).thenAnswer((_) async => DeviceLocationPermission.askable);
+      ).thenAnswer((_) async => const Right(DeviceLocationPermission.askable));
       await pump(
         tester,
         NearYouPromptListener(

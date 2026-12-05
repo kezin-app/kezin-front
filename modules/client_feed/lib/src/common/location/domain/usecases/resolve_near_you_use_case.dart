@@ -39,22 +39,25 @@ class ResolveNearYouUseCase
 
   @override
   FutureEither<NearYouOutcome> call(ResolveNearYouParams params) async {
-    try {
-      var permission = await _location.permission();
-      if (permission == DeviceLocationPermission.askable) {
-        if (!params.interactive) return const Right(NearYouIdle());
-        if (!await _preferences.wasExplained()) {
-          return const Right(NearYouNeedsExplanation());
-        }
-        permission = await _location.request();
-      }
-      if (!params.interactive &&
-          permission == DeviceLocationPermission.serviceOff) {
-        return const Right(NearYouIdle());
-      }
-      return Right(await locateNearYou(_location, permission));
-    } on Object {
-      return const Right(NearYouNeedsDistrict());
+    // Whatever the device cannot do falls back to choosing a district.
+    const fallback = Right<Failure, NearYouOutcome>(NearYouNeedsDistrict());
+    var permission = _valueOf(await _location.permission());
+    if (permission == null) return fallback;
+    if (permission == DeviceLocationPermission.askable) {
+      if (!params.interactive) return const Right(NearYouIdle());
+      final explained = _valueOf(await _preferences.wasExplained());
+      if (explained == null) return fallback;
+      if (!explained) return const Right(NearYouNeedsExplanation());
+      permission = _valueOf(await _location.request());
+      if (permission == null) return fallback;
     }
+    if (!params.interactive &&
+        permission == DeviceLocationPermission.serviceOff) {
+      return const Right(NearYouIdle());
+    }
+    return Right(await locateNearYou(_location, permission));
   }
+
+  static T? _valueOf<T>(Either<Failure, T> result) =>
+      result.fold((_) => null, (value) => value);
 }

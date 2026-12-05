@@ -12,10 +12,8 @@ class ReadNearYouDistrictUseCase extends UseCase<String?, NoParams> {
 
   @override
   FutureEither<String?> call(NoParams params) async {
-    try {
-      return Right(await _preferences.readDistrictId());
-    } on Object {
-      return const Right(null);
-    }
+    // An unreadable district reads as none.
+    final district = await _preferences.readDistrictId();
+    return Right(district.getOrElse(() => null));
   }
 }
