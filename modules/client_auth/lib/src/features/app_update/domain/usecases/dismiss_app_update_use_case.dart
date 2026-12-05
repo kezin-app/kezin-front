@@ -1,4 +1,3 @@
-import 'package:client_auth/src/features/app_update/domain/failures/app_update_storage_failure.dart';
 import 'package:client_auth/src/features/app_update/domain/repositories/app_update_dismissal_store.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
@@ -13,12 +12,5 @@ class DismissAppUpdateUseCase extends UseCase<Unit, String> {
   final AppUpdateDismissalStore _store;
 
   @override
-  FutureEither<Unit> call(String params) async {
-    try {
-      await _store.write(params);
-      return const Right(unit);
-    } on Object {
-      return Left(AppUpdateStorageFailure(source: '$runtimeType'));
-    }
-  }
+  FutureEither<Unit> call(String params) => _store.write(params);
 }

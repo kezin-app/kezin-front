@@ -1,5 +1,6 @@
 import 'package:client_auth/src/features/app_update/domain/entities/maintenance_window.dart';
 import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 
 /// Reads the maintenance window of the app config
 /// (`app_configs_get_config`).
@@ -10,7 +11,7 @@ abstract interface class MaintenanceRepository {
 
 /// The banner the user dismissed, by [MaintenanceWindow.key].
 abstract interface class MaintenanceDismissalStore {
-  Future<String?> read();
+  FutureEither<String?> read();
 
-  Future<void> write(String key);
+  FutureEither<Unit> write(String key);
 }

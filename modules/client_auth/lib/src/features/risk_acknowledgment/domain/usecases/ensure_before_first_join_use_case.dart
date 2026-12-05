@@ -43,7 +43,8 @@ class EnsureBeforeFirstJoinUseCase
       );
     }
     if (state.isCurrent) return const Right(BeforeFirstJoinOutcome.cleared);
-    final accepted = await prompt.show(params);
+    // A screen that could not be opened counts as declined.
+    final accepted = (await prompt.show(params)).getOrElse(() => false);
     return Right(
       accepted
           ? BeforeFirstJoinOutcome.cleared

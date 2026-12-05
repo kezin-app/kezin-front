@@ -55,7 +55,7 @@ void main() {
     setUp(() {
       config = _MockConfig();
       dismissal = _MockDismissal();
-      when(() => dismissal.read()).thenAnswer((_) async => null);
+      when(() => dismissal.read()).thenAnswer((_) async => const Right(null));
       useCase = LoadAppUpdateUseCase(config, dismissal);
     });
 
@@ -106,7 +106,9 @@ void main() {
     });
 
     test('a dismissed version stays hidden, a newer one shows (A23)', () async {
-      when(() => dismissal.read()).thenAnswer((_) async => '1.4.0');
+      when(
+        () => dismissal.read(),
+      ).thenAnswer((_) async => const Right('1.4.0'));
       answer(_gate(AppUpdateKind.optional));
       expect(
         await at(start),
@@ -114,7 +116,9 @@ void main() {
       );
 
       // The cached gate is re-judged against the dismissal.
-      when(() => dismissal.read()).thenAnswer((_) async => '1.3.0');
+      when(
+        () => dismissal.read(),
+      ).thenAnswer((_) async => const Right('1.3.0'));
       expect(
         await at(start),
         const Right<Failure, AppUpdate>(
@@ -124,7 +128,9 @@ void main() {
     });
 
     test('a new latest version shows after an older dismissal', () async {
-      when(() => dismissal.read()).thenAnswer((_) async => '1.4.0');
+      when(
+        () => dismissal.read(),
+      ).thenAnswer((_) async => const Right('1.4.0'));
       answer(_gate(AppUpdateKind.optional, latest: '1.5.0'));
 
       expect(
@@ -136,7 +142,9 @@ void main() {
     });
 
     test('a dismissal never hides a mandatory update', () async {
-      when(() => dismissal.read()).thenAnswer((_) async => '1.4.0');
+      when(
+        () => dismissal.read(),
+      ).thenAnswer((_) async => const Right('1.4.0'));
       answer(_gate(AppUpdateKind.mandatory));
 
       expect(
@@ -148,7 +156,9 @@ void main() {
     });
 
     test('an unreadable dismissal shows the banner', () async {
-      when(() => dismissal.read()).thenThrow(Exception('storage'));
+      when(() => dismissal.read()).thenAnswer(
+        (_) async => const Left(AppUpdateStorageFailure(source: 'store')),
+      );
       answer(_gate(AppUpdateKind.optional));
 
       expect((await at(start)).isRight(), isTrue);
@@ -214,17 +224,6 @@ void main() {
       verify(() => config.versionGate()).called(2);
     });
 
-    test('a repository that throws is a failure', () async {
-      when(() => config.versionGate()).thenThrow(Exception('boom'));
-
-      final result = await at(start);
-
-      expect(
-        result.swap().getOrElse(() => throw StateError('no')),
-        isA<UnknownFailure>(),
-      );
-    });
-
     test('calls made while a read runs share it', () async {
       final slow = Completer<Either<Failure, AppVersionGate?>>();
       when(() => config.versionGate()).thenAnswer((_) => slow.future);
@@ -248,21 +247,19 @@ void main() {
     });
 
     test('stores the dismissed version', () async {
-      when(() => store.write(any())).thenAnswer((_) async {});
+      when(() => store.write(any())).thenAnswer((_) async => const Right(unit));
 
       expect(await useCase('1.4.0'), const Right<Failure, Unit>(unit));
       verify(() => store.write('1.4.0')).called(1);
     });
 
     test('a write that fails is a storage failure', () async {
-      when(() => store.write(any())).thenThrow(Exception('disk'));
-
-      expect(
-        await useCase('1.4.0'),
-        const Left<Failure, Unit>(
-          AppUpdateStorageFailure(source: 'DismissAppUpdateUseCase'),
-        ),
+      const failure = Left<Failure, Unit>(
+        AppUpdateStorageFailure(source: 'store'),
       );
+      when(() => store.write(any())).thenAnswer((_) async => failure);
+
+      expect(await useCase('1.4.0'), failure);
     });
   });
 
@@ -272,6 +269,9 @@ void main() {
     const unavailable = Left<Failure, Unit>(
       AppStoreUnavailableFailure(source: 'OpenStoreUseCase'),
     );
+    const refused = Left<Failure, Unit>(
+      AppStoreUnavailableFailure(source: 'opener'),
+    );
 
     setUp(() {
       opener = _MockOpener();
@@ -279,22 +279,18 @@ void main() {
     });
 
     test('opens the store page', () async {
-      when(() => opener.open(any())).thenAnswer((_) async => true);
+      when(
+        () => opener.open(any()),
+      ).thenAnswer((_) async => const Right(unit));
 
       expect(await useCase(_storeUrl), const Right<Failure, Unit>(unit));
       verify(() => opener.open(Uri.parse(_storeUrl))).called(1);
     });
 
     test('a launch that fails keeps the failure (A24)', () async {
-      when(() => opener.open(any())).thenAnswer((_) async => false);
+      when(() => opener.open(any())).thenAnswer((_) async => refused);
 
-      expect(await useCase(_storeUrl), unavailable);
-    });
-
-    test('a launch that throws is the same failure', () async {
-      when(() => opener.open(any())).thenThrow(Exception('platform'));
-
-      expect(await useCase(_storeUrl), unavailable);
+      expect(await useCase(_storeUrl), refused);
     });
 
     test('a null, empty or unsafe URL is never launched', () async {
@@ -313,7 +309,9 @@ void main() {
     });
 
     test('a store scheme opens only on its own platform', () async {
-      when(() => opener.open(any())).thenAnswer((_) async => true);
+      when(
+        () => opener.open(any()),
+      ).thenAnswer((_) async => const Right(unit));
       const cases = {
         'itms-apps://apps.apple.com/app/id1': TargetPlatform.iOS,
         'market://details?id=kz.kezin': TargetPlatform.android,
@@ -341,8 +339,10 @@ void main() {
     setUp(() {
       config = _MockConfig();
       dismissal = _MockDismissal();
-      when(() => dismissal.read()).thenAnswer((_) async => null);
-      when(() => dismissal.write(any())).thenAnswer((_) async {});
+      when(() => dismissal.read()).thenAnswer((_) async => const Right(null));
+      when(
+        () => dismissal.write(any()),
+      ).thenAnswer((_) async => const Right(unit));
       useCase = LoadAppUpdateUseCase(config, dismissal);
     });
 

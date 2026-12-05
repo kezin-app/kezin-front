@@ -4,7 +4,6 @@ import 'package:client_auth/src/features/risk_acknowledgment/domain/analytics/ri
 import 'package:client_auth/src/features/risk_acknowledgment/domain/entities/risk_acknowledgment_state.dart';
 import 'package:client_auth/src/features/risk_acknowledgment/domain/repositories/risk_acknowledgment_repository.dart';
 import 'package:core/core.dart';
-import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared/shared.dart';
 
@@ -19,23 +18,15 @@ class GetRiskAcknowledgmentUseCase
 
   @override
   FutureEither<RiskAcknowledgmentState> call(AcknowledgmentKind params) async {
-    try {
-      final result = await _repository.getState(params);
-      result.fold(
-        (failure) => unawaited(
-          Analytics.track(
-            RiskAcknowledgmentUseCaseEvent.failure('get', failure),
-          ),
+    final result = await _repository.getState(params);
+    result.fold(
+      (failure) => unawaited(
+        Analytics.track(
+          RiskAcknowledgmentUseCaseEvent.failure('get', failure),
         ),
-        (_) {},
-      );
-      return result;
-    } on Object {
-      final failure = UnknownFailure(source: '$runtimeType');
-      unawaited(
-        Analytics.track(RiskAcknowledgmentUseCaseEvent.failure('get', failure)),
-      );
-      return Left(failure);
-    }
+      ),
+      (_) {},
+    );
+    return result;
   }
 }

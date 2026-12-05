@@ -1,5 +1,4 @@
 import 'package:client_auth/src/features/app_update/domain/entities/maintenance_window.dart';
-import 'package:client_auth/src/features/app_update/domain/failures/app_update_storage_failure.dart';
 import 'package:client_auth/src/features/app_update/domain/repositories/maintenance_repository.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
@@ -14,12 +13,5 @@ class DismissMaintenanceBannerUseCase extends UseCase<Unit, MaintenanceWindow> {
   final MaintenanceDismissalStore _store;
 
   @override
-  FutureEither<Unit> call(MaintenanceWindow params) async {
-    try {
-      await _store.write(params.key);
-      return const Right(unit);
-    } on Object {
-      return Left(AppUpdateStorageFailure(source: '$runtimeType'));
-    }
-  }
+  FutureEither<Unit> call(MaintenanceWindow params) => _store.write(params.key);
 }
