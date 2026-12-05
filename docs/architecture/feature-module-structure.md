@@ -91,6 +91,8 @@ Create only folders that contain code.
   `try`/`catch`, exception mapping, caching, retries, serialization, storage,
   or direct I/O. Repository contracts return `Either` and never throw; use
   cases express business fallbacks on the result (`fold`, `getOrElse`).
+  Contracts with no I/O that cannot fail (in-memory holders, current-state
+  getters and streams) keep plain return types.
 - Presentation imports domain, never data. BLoCs never call `Analytics.track`;
   use cases track operation results.
 - Keep configuration in `common/config/{constants,di,router}` with one module
