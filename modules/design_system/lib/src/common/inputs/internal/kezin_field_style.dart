@@ -15,15 +15,16 @@ enum KezinSupportingKind { helper, error, success }
 /// Filled: `Surface Container High`, no stroke at rest; `Surface` while
 /// focused; a 2 dp `Error` stroke on error; `Surface Container Low` when
 /// read-only; label `title/medium` in `On Surface` with an `Error` asterisk;
-/// Corner/Full, like the buttons (a text area keeps Corner/Large).
+/// Corner/Full, like the buttons.
 ///
 /// Outlined: `Surface` with a 1 dp `Outline` stroke, `Error` on error;
 /// `Surface Container Low` when read-only; label `label/medium` in
-/// `On Surface Variant`, `Error` on error; Corner/Full (a text area keeps
-/// Corner/Medium).
+/// `On Surface Variant`, `Error` on error; Corner/Full.
 ///
-/// Both: the focus indicator is a 2 dp inner stroke in `Primary`, `Error`
-/// with an error; the hover layer is `On Surface` at `state/hover`; disabled
+/// Both: a text area cannot be a stadium, so its corners have the radius of
+/// the rounded ends of a single-line field, half of its 48 dp height
+/// (founder's decision, 2026-12-05); the focus indicator is a 2 dp inner
+/// stroke in `Primary`, `Error` with an error; the hover layer is `On Surface` at `state/hover`; disabled
 /// content is at the disabled opacity with a 12 % `On Surface` outline.
 @immutable
 class KezinFieldStyle {
@@ -105,11 +106,7 @@ class KezinFieldStyle {
     return KezinFieldStyle._(
       fill: fill,
       border: border,
-      radius: !multiline
-          ? KezinShape.radiusFull
-          : filled
-          ? KezinShape.radiusLarge
-          : KezinShape.radiusMedium,
+      radius: multiline ? textAreaRadius : KezinShape.radiusFull,
       focusRing: focused && !disabled
           ? (showError ? scheme.error : scheme.primary)
           : null,
@@ -124,6 +121,12 @@ class KezinFieldStyle {
       icon: dim(scheme.onSurfaceVariant),
     );
   }
+
+  /// Corners of a text area: the same visual corner as the rounded ends of
+  /// a Medium single-line field, half of its height.
+  static const BorderRadius textAreaRadius = BorderRadius.all(
+    Radius.circular(KezinSize.textFieldMedium / 2),
+  );
 
   /// Fill of `Control`.
   final Color fill;

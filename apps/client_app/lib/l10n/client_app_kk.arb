@@ -30,7 +30,7 @@
   "profilePreferencesAppearance": "Сыртқы көрініс",
   "profilePreferencesLanguage": "Тіл",
   "profilePreferencesDevices": "Құрылғылар",
-  "profileSupportFaq": "FAQ",
+  "profileSupportFaq": "Жиі қойылатын сұрақтар",
   "profileSupportSupport": "Қолдау",
   "appVersionWithBuild": "Нұсқа {version} ({buildNumber})",
   "@appVersionWithBuild": {

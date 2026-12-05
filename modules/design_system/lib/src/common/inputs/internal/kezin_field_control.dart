@@ -40,7 +40,8 @@ class KezinFieldControl extends StatefulWidget {
   final bool disabledOutline;
 
   /// Whether the control holds several lines (`TextArea`): its corners use
-  /// the text-area radius instead of Corner/Full.
+  /// the radius of the rounded ends of a single-line field instead of
+  /// Corner/Full.
   final bool multiline;
 
   final Widget child;
