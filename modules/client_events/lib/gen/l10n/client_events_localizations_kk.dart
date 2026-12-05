@@ -608,11 +608,11 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String get eventEditorPhotosAdd => 'Фото қосу';
 
   @override
-  String get eventEditorPhotoAltLabel => 'Фото сипаттамасы';
+  String get eventEditorPhotosAltLabel => 'Фотолар сипаттамасы';
 
   @override
-  String get eventEditorPhotoAltHelper =>
-      'Фотода не бар екенін, оны көре алмайтындарға сипаттаңыз.';
+  String get eventEditorPhotosAltHelper =>
+      'Міндетті емес. Барлық фотоға бір сипаттама: оларда не бар екенін көре алмайтындарға.';
 
   @override
   String get eventEditorPhotoCover => 'Мұқаба';
@@ -658,9 +658,6 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get eventEditorPhotoDismiss => 'Түсінікті';
-
-  @override
-  String get eventEditorErrorPhotoAlt => 'Осы фотоны сипаттаңыз';
 
   @override
   String get eventEditorPublish => 'Жариялау';

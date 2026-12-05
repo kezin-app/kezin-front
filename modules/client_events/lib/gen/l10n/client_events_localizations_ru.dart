@@ -614,11 +614,11 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get eventEditorPhotosAdd => 'Добавить фото';
 
   @override
-  String get eventEditorPhotoAltLabel => 'Описание фото';
+  String get eventEditorPhotosAltLabel => 'Описание фотографий';
 
   @override
-  String get eventEditorPhotoAltHelper =>
-      'Опишите, что на фото, для тех, кто его не видит.';
+  String get eventEditorPhotosAltHelper =>
+      'Необязательно. Одно описание для всех фото: что на них, для тех, кто их не видит.';
 
   @override
   String get eventEditorPhotoCover => 'Обложка';
@@ -664,9 +664,6 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
 
   @override
   String get eventEditorPhotoDismiss => 'Понятно';
-
-  @override
-  String get eventEditorErrorPhotoAlt => 'Опишите это фото';
 
   @override
   String get eventEditorPublish => 'Опубликовать';

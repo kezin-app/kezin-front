@@ -1,5 +1,6 @@
 import 'package:client_events/src/features/event_editor/data/api/event_edit/kezin_event_edit_api.dart'
     as api;
+import 'package:client_events/src/features/event_editor/data/mappers/photos_alt_text.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/draft_photo.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft_options.dart';
@@ -62,12 +63,11 @@ extension EventEditViewMapper on api.EventEditView {
         photos: [
           for (final photo in photos ?? const <api.Photo>[])
             if (photo.mediaId != null)
-              DraftPhoto(
-                mediaId: photo.mediaId ?? '',
-                url: photo.url,
-                altText: photo.altText ?? '',
-              ),
+              DraftPhoto(mediaId: photo.mediaId ?? '', url: photo.url),
         ],
+        photosAltText: sharedPhotosAltText([
+          for (final photo in photos ?? const <api.Photo>[]) photo.altText,
+        ]),
       ),
     );
   }
@@ -135,7 +135,7 @@ extension EventUpdateRequestMapper on EventDraft {
             ),
       photos: [
         for (final photo in photos)
-          api.PhotoInput(mediaId: photo.mediaId, altText: photo.altText.trim()),
+          api.PhotoInput(mediaId: photo.mediaId, altText: photoAltText),
       ],
       additionalProperties: cleared,
     );

@@ -26,7 +26,6 @@ class EventEditorForm extends StatefulWidget {
     required this.onAddPhotos,
     required this.onDismissUpload,
     this.uploads = const [],
-    this.showAllIssues = false,
     this.visibilityLocked = false,
     super.key,
   });
@@ -45,7 +44,6 @@ class EventEditorForm extends StatefulWidget {
   final VoidCallback onAddPhotos;
   final ValueChanged<String> onDismissUpload;
   final List<PhotoUpload> uploads;
-  final bool showAllIssues;
 
   /// The type cannot change after publication (BRQ-04 §4.7).
   final bool visibilityLocked;
@@ -239,10 +237,13 @@ class _EventEditorFormState extends State<EventEditorForm> {
             ),
             EventEditorPhotosSection(
               photos: draft.photos,
+              altText: draft.photosAltText,
+              altTextError: issues[EventDraftField.photos],
               uploads: widget.uploads,
-              showAllIssues: widget.showAllIssues,
               onChanged: (photos) =>
                   widget.onChanged(draft.copyWith(photos: photos)),
+              onAltTextChanged: (value) =>
+                  widget.onChanged(draft.copyWith(photosAltText: value)),
               onAdd: widget.onAddPhotos,
               onDismissUpload: widget.onDismissUpload,
             ),

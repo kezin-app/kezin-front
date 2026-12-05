@@ -803,13 +803,13 @@
   "@eventEditorPhotosAdd": {
     "description": "Opens the device picker."
   },
-  "eventEditorPhotoAltLabel": "Photo description",
-  "@eventEditorPhotoAltLabel": {
-    "description": "Label of the alt text field of a photo (BRQ-04 R7)."
+  "eventEditorPhotosAltLabel": "Photos description",
+  "@eventEditorPhotosAltLabel": {
+    "description": "Label of the one optional description (alt text) of all photos of the event (BRQ-04 R7; founder decision 2026-12-05)."
   },
-  "eventEditorPhotoAltHelper": "Describe what the photo shows, for people who cannot see it.",
-  "@eventEditorPhotoAltHelper": {
-    "description": "Helper of the alt text field."
+  "eventEditorPhotosAltHelper": "Optional. One description for all photos: what they show, for people who cannot see them.",
+  "@eventEditorPhotosAltHelper": {
+    "description": "Helper of the photos description field."
   },
   "eventEditorPhotoCover": "Cover",
   "@eventEditorPhotoCover": {
@@ -887,10 +887,6 @@
   "eventEditorPhotoDismiss": "Got it",
   "@eventEditorPhotoDismiss": {
     "description": "Dismisses a refused photo."
-  },
-  "eventEditorErrorPhotoAlt": "Describe this photo",
-  "@eventEditorErrorPhotoAlt": {
-    "description": "Error on a photo without alt text (BRQ-04 A17, AC15)."
   },
   "eventEditorPublish": "Publish",
   "@eventEditorPublish": {

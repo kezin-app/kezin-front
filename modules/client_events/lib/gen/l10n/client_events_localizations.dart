@@ -1094,17 +1094,17 @@ abstract class ClientEventsLocalizations {
   /// **'Add photos'**
   String get eventEditorPhotosAdd;
 
-  /// Label of the alt text field of a photo (BRQ-04 R7).
+  /// Label of the one optional description (alt text) of all photos of the event (BRQ-04 R7; founder decision 2026-12-05).
   ///
   /// In en, this message translates to:
-  /// **'Photo description'**
-  String get eventEditorPhotoAltLabel;
+  /// **'Photos description'**
+  String get eventEditorPhotosAltLabel;
 
-  /// Helper of the alt text field.
+  /// Helper of the photos description field.
   ///
   /// In en, this message translates to:
-  /// **'Describe what the photo shows, for people who cannot see it.'**
-  String get eventEditorPhotoAltHelper;
+  /// **'Optional. One description for all photos: what they show, for people who cannot see them.'**
+  String get eventEditorPhotosAltHelper;
 
   /// Label of the first photo.
   ///
@@ -1171,12 +1171,6 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'Got it'**
   String get eventEditorPhotoDismiss;
-
-  /// Error on a photo without alt text (BRQ-04 A17, AC15).
-  ///
-  /// In en, this message translates to:
-  /// **'Describe this photo'**
-  String get eventEditorErrorPhotoAlt;
 
   /// Publish button of the event form (BRQ-04 S1.4).
   ///

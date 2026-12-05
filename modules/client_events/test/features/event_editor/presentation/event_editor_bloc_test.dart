@@ -226,7 +226,7 @@ void main() {
           validDraft().copyWith(
             photos: [
               for (var i = 0; i < 3; i++)
-                DraftPhoto(mediaId: 'm-$i', url: 'u-$i', altText: 'a'),
+                DraftPhoto(mediaId: 'm-$i', url: 'u-$i'),
             ],
           ),
         ),
