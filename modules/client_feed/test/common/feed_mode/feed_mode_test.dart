@@ -11,6 +11,7 @@ import 'package:client_feed/src/common/feed_mode/domain/usecases/load_feed_mode_
 import 'package:client_feed/src/common/feed_mode/domain/usecases/set_feed_mode_use_case.dart';
 import 'package:client_feed/src/common/feed_mode/presentation/blocs/feed_mode/feed_mode_bloc.dart';
 import 'package:client_feed/src/common/feed_mode/presentation/widgets/feed_mode_switch.dart';
+import 'package:client_feed/src/common/session/domain/repositories/session_status_repository.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:design_system/design_system.dart';
@@ -28,7 +29,7 @@ class _MockStorage extends Mock implements LocalStorage {}
 
 class _MockModes extends Mock implements FeedModeRepository {}
 
-class _MockTokens extends Mock implements TokenStorage {}
+class _MockTokens extends Mock implements SessionStatusRepository {}
 
 class _MockLoad extends Mock implements LoadFeedModeUseCase {}
 
@@ -90,7 +91,7 @@ void main() {
         () => storage.read(key: FeedModeRepositoryImpl.guestModeKey),
       ).thenAnswer((_) async => null);
 
-      expect(await repository.readGuestMode(), FeedMode.personalized);
+      expect((await repository.readGuestMode()).value, FeedMode.personalized);
     });
 
     test('a guest value is kept on the device only', () async {
@@ -108,15 +109,18 @@ void main() {
         ),
       ).called(1);
       verifyNever(() => remote.writeFeedMode(any()));
-      expect(await repository.readGuestMode(), FeedMode.nonPersonalized);
+      expect(
+        (await repository.readGuestMode()).value,
+        FeedMode.nonPersonalized,
+      );
     });
 
-    test('an unreadable device value reads as personalized', () async {
+    test('an unreadable device value is a failure', () async {
       when(
         () => storage.read(key: any(named: 'key')),
       ).thenThrow(StateError('boom'));
 
-      expect(await repository.readGuestMode(), FeedMode.personalized);
+      expect((await repository.readGuestMode()).isLeft(), isTrue);
     });
 
     test('a failed device write is a failure', () async {
@@ -198,13 +202,13 @@ void main() {
     });
 
     void signedIn({required bool value}) => when(
-      () => tokens.containsRefreshToken(),
-    ).thenAnswer((_) async => value);
+      () => tokens.isSignedIn(),
+    ).thenAnswer((_) async => Right(value));
 
     test('load: a guest reads the device, a user the server', () async {
       when(
         () => modes.readGuestMode(),
-      ).thenAnswer((_) async => FeedMode.nonPersonalized);
+      ).thenAnswer((_) async => const Right(FeedMode.nonPersonalized));
       when(
         () => modes.readUserMode(),
       ).thenAnswer((_) async => const Right(FeedMode.personalized));
@@ -242,7 +246,8 @@ void main() {
     });
 
     test('load: a throwing collaborator becomes an UnknownFailure', () async {
-      when(() => tokens.containsRefreshToken()).thenThrow(StateError('boom'));
+      when(() => tokens.isSignedIn())
+          .thenAnswer((_) async => const Left(UnknownFailure(source: 'test')));
 
       final result = await LoadFeedModeUseCase(modes, tokens)(
         const NoParams(),
@@ -429,4 +434,8 @@ void main() {
       );
     });
   });
+}
+
+extension _EitherValue<T> on Either<Failure, T> {
+  T get value => getOrElse(() => throw StateError('$this'));
 }

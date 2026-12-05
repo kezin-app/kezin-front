@@ -12,10 +12,7 @@ class ClearRecentSearchesUseCase extends UseCase<List<String>, NoParams> {
 
   @override
   FutureEither<List<String>> call(NoParams params) async {
-    try {
-      return Right(await _repository.clear());
-    } on Object {
-      return const Right([]);
-    }
+    // The history is best effort: an unreadable one reads as empty.
+    return Right((await _repository.clear()).getOrElse(() => const []));
   }
 }

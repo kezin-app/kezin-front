@@ -13,11 +13,8 @@ class RememberSearchUseCase extends UseCase<Unit, String> {
 
   @override
   FutureEither<Unit> call(String params) async {
-    try {
-      await _repository.add(params);
-    } on Object {
-      // The history is best effort.
-    }
+    // The history is best effort: a failed write is not shown.
+    await _repository.add(params);
     return const Right(unit);
   }
 }

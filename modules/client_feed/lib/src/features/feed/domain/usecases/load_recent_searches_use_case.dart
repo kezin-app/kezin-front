@@ -13,10 +13,7 @@ class LoadRecentSearchesUseCase extends UseCase<List<String>, NoParams> {
 
   @override
   FutureEither<List<String>> call(NoParams params) async {
-    try {
-      return Right(await _repository.read());
-    } on Object {
-      return const Right([]);
-    }
+    // The history is best effort: an unreadable one reads as empty.
+    return Right((await _repository.read()).getOrElse(() => const []));
   }
 }

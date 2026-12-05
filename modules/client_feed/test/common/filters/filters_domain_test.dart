@@ -11,6 +11,8 @@ import 'package:client_feed/src/common/filters/domain/usecases/count_feed_matche
 import 'package:client_feed/src/common/filters/domain/usecases/load_feed_filter_options_use_case.dart';
 import 'package:client_feed/src/common/filters/domain/usecases/load_feed_filters_use_case.dart';
 import 'package:client_feed/src/common/filters/domain/usecases/save_feed_filters_use_case.dart';
+import 'package:client_feed/src/common/session/domain/repositories/session_status_repository.dart';
+import 'package:client_feed/src/common/session/domain/usecases/read_guest_city_use_case.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -27,7 +29,7 @@ class _MockRemote extends Mock implements FeedCountRemoteDataSource {}
 
 class _MockCatalogs extends Mock implements CatalogRepository {}
 
-class _MockTokens extends Mock implements TokenStorage {}
+class _MockTokens extends Mock implements SessionStatusRepository {}
 
 class _MockChoices extends Mock implements GuestChoicesStore {}
 
@@ -186,40 +188,40 @@ void main() {
         hasFreeSeats: true,
       );
 
-      await repository.write(filters);
+      (await repository.write(filters)).value;
 
-      expect(await repository.read(), filters);
+      expect((await repository.read()).value, filters);
       expect(jsonDecode(stored ?? ''), containsPair('date', 'custom'));
     });
 
     test(
       'a preset is stored as a preset, so it follows the calendar',
       () async {
-        await repository.write(
+        (await repository.write(
           const FeedFilters(date: FeedDatePreset.weekend),
-        );
+        )).value;
 
         expect(
           jsonDecode(stored ?? ''),
           allOf(containsPair('date', 'weekend'), containsPair('from', null)),
         );
-        expect((await repository.read()).date, FeedDatePreset.weekend);
+        expect((await repository.read()).value.date, FeedDatePreset.weekend);
       },
     );
 
     test('empty filters delete the value', () async {
-      await repository.write(const FeedFilters(hasFreeSeats: true));
-      await repository.write(FeedFilters.empty);
+      (await repository.write(const FeedFilters(hasFreeSeats: true))).value;
+      (await repository.write(FeedFilters.empty)).value;
 
       expect(stored, isNull);
-      expect(await repository.read(), FeedFilters.empty);
+      expect((await repository.read()).value, FeedFilters.empty);
     });
 
     test('an unreadable value reads as no filters', () async {
       stored = 'not json';
-      expect(await repository.read(), FeedFilters.empty);
+      expect((await repository.read()).value, FeedFilters.empty);
       stored = jsonEncode([1]);
-      expect(await repository.read(), FeedFilters.empty);
+      expect((await repository.read()).value, FeedFilters.empty);
     });
 
     test(
@@ -231,7 +233,7 @@ void main() {
           'categories': ['a', 1],
         });
 
-        final filters = await repository.read();
+        final filters = (await repository.read()).value;
 
         expect(filters.date, isNull);
         expect(filters.languages, ['ru']);
@@ -340,23 +342,27 @@ void main() {
       analytics = _MockAnalyticsProvider();
       when(() => analytics.track(any())).thenAnswer((_) async {});
       Analytics.initialize([analytics]);
-      when(() => tokens.containsRefreshToken()).thenAnswer((_) async => false);
+      when(() => tokens.isSignedIn())
+          .thenAnswer((_) async => const Right(false));
       when(
         () => choices.read(),
-      ).thenAnswer((_) async => const GuestChoices(cityId: 'city-astana'));
+      ).thenAnswer(
+        (_) async => const Right(GuestChoices(cityId: 'city-astana')),
+      );
     });
 
     test('load returns the stored filters, none when unreadable', () async {
       final useCase = LoadFeedFiltersUseCase(repository);
       when(
         () => repository.read(),
-      ).thenAnswer((_) async => const FeedFilters(hasFreeSeats: true));
+      ).thenAnswer((_) async => const Right(FeedFilters(hasFreeSeats: true)));
       expect(
         await useCase(const NoParams()),
         const Right<Failure, FeedFilters>(FeedFilters(hasFreeSeats: true)),
       );
 
-      when(() => repository.read()).thenThrow(StateError('boom'));
+      when(() => repository.read())
+          .thenAnswer((_) async => const Left(UnknownFailure(source: 'test')));
       expect(
         await useCase(const NoParams()),
         const Right<Failure, FeedFilters>(FeedFilters.empty),
@@ -364,7 +370,8 @@ void main() {
     });
 
     test('save stores the filters and returns them', () async {
-      when(() => repository.write(any())).thenAnswer((_) async {});
+      when(() => repository.write(any()))
+          .thenAnswer((_) async => const Right(unit));
 
       final result = await SaveFeedFiltersUseCase(repository)(
         const FeedFilters(hasFreeSeats: true),
@@ -377,7 +384,8 @@ void main() {
     });
 
     test('save reports a device that cannot store, tracked once', () async {
-      when(() => repository.write(any())).thenThrow(StateError('full'));
+      when(() => repository.write(any()))
+          .thenAnswer((_) async => const Left(UnknownFailure(source: 'test')));
 
       final result = await SaveFeedFiltersUseCase(repository)(
         const FeedFilters(hasFreeSeats: true),
@@ -400,7 +408,10 @@ void main() {
           query: any(named: 'query'),
         ),
       ).thenAnswer((_) async => const Right(4));
-      final useCase = CountFeedMatchesUseCase(counts, tokens, choices);
+      final useCase = CountFeedMatchesUseCase(
+        counts,
+        ReadGuestCityUseCase(tokens, choices),
+      );
 
       await useCase(const FeedFilters(hasFreeSeats: true));
       verify(
@@ -417,7 +428,8 @@ void main() {
     });
 
     test('count of a signed-in user never reads the device city', () async {
-      when(() => tokens.containsRefreshToken()).thenAnswer((_) async => true);
+      when(() => tokens.isSignedIn())
+          .thenAnswer((_) async => const Right(true));
       when(
         () => counts.count(
           cityId: any(named: 'cityId'),
@@ -425,7 +437,10 @@ void main() {
         ),
       ).thenAnswer((_) async => const Right(4));
 
-      await CountFeedMatchesUseCase(counts, tokens, choices)(
+      await CountFeedMatchesUseCase(
+        counts,
+        ReadGuestCityUseCase(tokens, choices),
+      )(
         FeedFilters.empty,
       );
 
@@ -443,9 +458,13 @@ void main() {
         (_) async => const Left(NoConnectionFailure(source: 'test')),
       );
 
-      final result = await CountFeedMatchesUseCase(counts, tokens, choices)(
-        const FeedFilters(cityId: 'secret-city'),
-      );
+      final result =
+          await CountFeedMatchesUseCase(
+            counts,
+            ReadGuestCityUseCase(tokens, choices),
+          )(
+            const FeedFilters(cityId: 'secret-city'),
+          );
 
       expect(result.isLeft(), isTrue);
       final event =
@@ -461,7 +480,10 @@ void main() {
       when(
         () => catalogs.categories(languageCode: 'en'),
       ).thenAnswer((_) async => const Right([_running, _chess]));
-      final useCase = LoadFeedFilterOptionsUseCase(catalogs, tokens, choices);
+      final useCase = LoadFeedFilterOptionsUseCase(
+        catalogs,
+        ReadGuestCityUseCase(tokens, choices),
+      );
 
       final options = (await useCase('en')).getOrElse(
         () => throw StateError('left'),
@@ -473,7 +495,8 @@ void main() {
     });
 
     test('options of a user use the default city as the base', () async {
-      when(() => tokens.containsRefreshToken()).thenAnswer((_) async => true);
+      when(() => tokens.isSignedIn())
+          .thenAnswer((_) async => const Right(true));
       when(
         () => catalogs.cities(languageCode: 'en'),
       ).thenAnswer((_) async => const Right([_astana, _almaty]));
@@ -483,8 +506,7 @@ void main() {
 
       final result = await LoadFeedFilterOptionsUseCase(
         catalogs,
-        tokens,
-        choices,
+        ReadGuestCityUseCase(tokens, choices),
       )('en');
 
       expect(
@@ -500,7 +522,10 @@ void main() {
       when(
         () => catalogs.categories(languageCode: 'en'),
       ).thenAnswer((_) async => const Right([]));
-      final useCase = LoadFeedFilterOptionsUseCase(catalogs, tokens, choices);
+      final useCase = LoadFeedFilterOptionsUseCase(
+        catalogs,
+        ReadGuestCityUseCase(tokens, choices),
+      );
 
       expect(
         (await useCase('en')).fold((failure) => failure, (_) => null),
@@ -531,4 +556,8 @@ void main() {
       );
     });
   });
+}
+
+extension _EitherValue<T> on Either<Failure, T> {
+  T get value => getOrElse(() => throw StateError('$this'));
 }

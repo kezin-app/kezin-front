@@ -11,6 +11,7 @@ import 'package:client_feed/src/features/feed/domain/entities/feed_time_group.da
 import 'package:client_feed/src/features/feed/domain/entities/feed_viewer_status.dart';
 import 'package:client_feed/src/features/feed/domain/failures/feed_rate_limited_failure.dart';
 import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -214,12 +215,12 @@ void main() {
       answer(pageJson([cardJson()], hasNext: true));
 
       await repository.loadFeed(page: 1, cityId: 'city-1');
-      final cached = await repository.readCachedFeed(cityId: 'city-1');
+      final cached = (await repository.readCachedFeed(cityId: 'city-1')).value;
 
       expect(stored.keys, ['feed_first_page_city-1_server']);
       expect(cached?.events.single, feedCard());
       expect(cached?.hasNext, isTrue);
-      expect(await repository.readCachedFeed(cityId: 'other'), isNull);
+      expect((await repository.readCachedFeed(cityId: 'other')).value, isNull);
     });
 
     test('caches a guest page per feed mode and sends the mode', () async {
@@ -239,11 +240,11 @@ void main() {
         ),
       ).called(1);
       expect(
-        await repository.readCachedFeed(mode: FeedMode.nonPersonalized),
+        (await repository.readCachedFeed(mode: FeedMode.nonPersonalized)).value,
         isNotNull,
       );
       expect(
-        await repository.readCachedFeed(mode: FeedMode.personalized),
+        (await repository.readCachedFeed(mode: FeedMode.personalized)).value,
         isNull,
       );
     });
@@ -379,10 +380,10 @@ void main() {
     test('an unreadable cache reads as empty', () async {
       stored['feed_first_page_default_server'] = 'not json';
 
-      expect(await repository.readCachedFeed(), isNull);
+      expect((await repository.readCachedFeed()).value, isNull);
 
       stored['feed_first_page_default_server'] = jsonEncode({'items': 1});
-      expect(await repository.readCachedFeed(), isNull);
+      expect((await repository.readCachedFeed()).value, isNull);
     });
 
     test('RATE_LIMITED (429) is a rate limit failure', () async {
@@ -422,4 +423,8 @@ void main() {
       expect(await failureOf(), isNotNull);
     });
   });
+}
+
+extension _EitherValue<T> on Either<Failure, T> {
+  T get value => getOrElse(() => throw StateError('$this'));
 }

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:client_feed/src/common/filters/domain/entities/feed_filters.dart';
 import 'package:client_feed/src/common/filters/domain/repositories/feed_filters_repository.dart';
 import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 
 @Singleton(as: FeedFiltersRepository)
@@ -15,25 +16,40 @@ class FeedFiltersRepositoryImpl implements FeedFiltersRepository {
   final LocalStorage _storage;
 
   @override
-  Future<FeedFilters> read() async {
+  FutureEither<FeedFilters> read() async {
+    final String? raw;
     try {
-      final raw = await _storage.read(key: storageKey);
-      if (raw == null) return FeedFilters.empty;
-      final json = jsonDecode(raw);
-      return json is Map<String, Object?> ? _decode(json) : FeedFilters.empty;
+      raw = await _storage.read(key: storageKey);
     } on Object {
-      // Unreadable filters read as none.
-      return FeedFilters.empty;
+      return Left(UnknownFailure(source: '$runtimeType.read'));
+    }
+    if (raw == null) return const Right(FeedFilters.empty);
+    try {
+      final json = jsonDecode(raw);
+      return Right(
+        json is Map<String, Object?> ? _decode(json) : FeedFilters.empty,
+      );
+    } on Object {
+      // A value that cannot be decoded reads as no filters.
+      return const Right(FeedFilters.empty);
     }
   }
 
   @override
-  Future<void> write(FeedFilters filters) async {
-    if (filters.isEmpty) {
-      await _storage.delete(key: storageKey);
-      return;
+  FutureEither<Unit> write(FeedFilters filters) async {
+    try {
+      if (filters.isEmpty) {
+        await _storage.delete(key: storageKey);
+      } else {
+        await _storage.write(
+          key: storageKey,
+          value: jsonEncode(_encode(filters)),
+        );
+      }
+      return const Right(unit);
+    } on Object {
+      return Left(UnknownFailure(source: '$runtimeType.write'));
     }
-    await _storage.write(key: storageKey, value: jsonEncode(_encode(filters)));
   }
 
   Map<String, Object?> _encode(FeedFilters filters) => {

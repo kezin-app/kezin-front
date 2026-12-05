@@ -90,7 +90,8 @@ BackendFailure registrationBackendFailure(
 /// repositories.
 class RegistrationHarness {
   RegistrationHarness() {
-    when(guestChoices.read).thenAnswer((_) async => const GuestChoices());
+    when(guestChoices.read)
+        .thenAnswer((_) async => const Right(GuestChoices()));
     GetIt.instance.registerFactory<RegistrationBloc>(
       () => RegistrationBloc(
         LoadRegistrationDataUseCase(legalDocuments, catalogs, guestChoices),

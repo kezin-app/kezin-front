@@ -14,10 +14,8 @@ class ShouldShowOnboardingUseCase extends UseCase<bool, NoParams> {
 
   @override
   FutureEither<bool> call(NoParams params) async {
-    try {
-      return Right(!await _store.isOnboardingDone());
-    } on Object {
-      return const Right(false);
-    }
+    final done = await _store.isOnboardingDone();
+    // An unreadable state skips the onboarding rather than block the app.
+    return Right(!done.getOrElse(() => true));
   }
 }

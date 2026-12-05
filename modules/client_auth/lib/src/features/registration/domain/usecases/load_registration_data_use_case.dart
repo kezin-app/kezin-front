@@ -30,15 +30,6 @@ class LoadRegistrationDataUseCase extends UseCase<RegistrationData, String> {
 
   @override
   FutureEither<RegistrationData> call(String params) async {
-    try {
-      return await _load(params);
-    } on Object {
-      // A repository must not throw; if one does, the retry state shows.
-      return _failed(UnknownFailure(source: '$runtimeType'));
-    }
-  }
-
-  FutureEither<RegistrationData> _load(String params) async {
     final (documents, cities, categories) = await (
       _legalDocuments.currentDocuments(languageCode: params),
       _catalogs.cities(languageCode: params),
@@ -69,18 +60,12 @@ class LoadRegistrationDataUseCase extends UseCase<RegistrationData, String> {
         categories: [...categories.getOrElse(() => const [])]
           ..sort((a, b) => a.position.compareTo(b.position)),
         defaultCityId: defaultCity.id,
-        guestChoices: await _readGuestChoices(),
+        // Unreadable choices read as none.
+        guestChoices: (await _guestChoices.read()).getOrElse(
+          () => const GuestChoices(),
+        ),
       ),
     );
-  }
-
-  /// The onboarding choices of the guest; unreadable storage reads as none.
-  Future<GuestChoices> _readGuestChoices() async {
-    try {
-      return await _guestChoices.read();
-    } on Object {
-      return const GuestChoices();
-    }
   }
 
   Either<Failure, RegistrationData> _failed(Failure failure) {
