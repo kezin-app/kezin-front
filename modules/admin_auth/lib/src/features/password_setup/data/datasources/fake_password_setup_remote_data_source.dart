@@ -17,7 +17,10 @@ import 'package:injectable/injectable.dart';
 /// one over 72 bytes `VALIDATION_FAILED` (422). Setting a password here
 /// does not add a sign-in account: the fake sign-in keeps its own seeded
 /// accounts.
-@Singleton(as: PasswordSetupRemoteDataSource)
+@Singleton(
+  as: PasswordSetupRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakePasswordSetupRemoteDataSource
     implements PasswordSetupRemoteDataSource {
   FakePasswordSetupRemoteDataSource()

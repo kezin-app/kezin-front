@@ -8,7 +8,10 @@ import 'package:injectable/injectable.dart';
 /// backend exists, on the shared [FakeStaffAuthServer] (see there for what
 /// it checks). It reads the access token the request would carry from
 /// [StaffAccessTokenStore].
-@Singleton(as: StaffSessionRemoteDataSource)
+@Singleton(
+  as: StaffSessionRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakeStaffSessionRemoteDataSource implements StaffSessionRemoteDataSource {
   FakeStaffSessionRemoteDataSource(
     FakeStaffAuthServer server,

@@ -19,7 +19,7 @@ import 'package:injectable/injectable.dart';
 /// 20 attempts in a minute are `RATE_LIMITED`. A successful sign-in opens
 /// a session in [FakeStaffAuthServer], as the server sets the refresh
 /// cookie.
-@Singleton(as: SignInRemoteDataSource)
+@Singleton(as: SignInRemoteDataSource, env: [AdminBackend.fakeEnvironment])
 class FakeSignInRemoteDataSource implements SignInRemoteDataSource {
   FakeSignInRemoteDataSource(FakeStaffAuthServer server)
     : this.withClock(

@@ -60,6 +60,20 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
   <script src="firebase-config.js"></script>
   <script src="kezin_push.js"></script>
+  <script>
+    // The backend builds staff setup links as <admin origin>/setup-password?token=...
+    // The app routes with hash URLs, so move the token to the hash route
+    // before Flutter starts and drop it from the address bar query.
+    (function () {
+      var path = window.location.pathname.replace(/\/+$/, '');
+      if (path.slice(-15) === '/setup-password') {
+        var base = path.slice(0, -15);
+        window.history.replaceState(
+          null, '',
+          base + '/#/sign-in/password-setup' + window.location.search);
+      }
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
