@@ -96,18 +96,26 @@ class FeedRepositoryImpl implements FeedRepository {
   }
 
   @override
-  Future<FeedPage?> readCachedFeed({String? cityId, FeedMode? mode}) async {
+  FutureEither<FeedPage?> readCachedFeed({
+    String? cityId,
+    FeedMode? mode,
+  }) async {
+    final String? raw;
     try {
-      final raw = await _storage.read(
+      raw = await _storage.read(
         key: feedFirstPageCacheKey(cityId: cityId, mode: mode),
       );
-      if (raw == null) return null;
-      final json = jsonDecode(raw);
-      if (json is! Map<String, Object?>) return null;
-      return EventFeedResponse.fromJson(json).toEntity();
     } on Object {
-      // An unreadable cache reads as empty.
-      return null;
+      return Left(UnknownFailure(source: '$runtimeType.readCachedFeed'));
+    }
+    if (raw == null) return const Right(null);
+    try {
+      final json = jsonDecode(raw);
+      if (json is! Map<String, Object?>) return const Right(null);
+      return Right(EventFeedResponse.fromJson(json).toEntity());
+    } on Object {
+      // A cache that cannot be decoded reads as empty.
+      return const Right(null);
     }
   }
 

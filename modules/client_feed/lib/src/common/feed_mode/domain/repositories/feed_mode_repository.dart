@@ -13,7 +13,7 @@ abstract interface class FeedModeRepository {
   FutureEither<Unit> writeUserMode(FeedMode mode);
 
   /// The guest's mode on the device; personalized when never set.
-  Future<FeedMode> readGuestMode();
+  FutureEither<FeedMode> readGuestMode();
 
   /// Keeps [mode] on the device.
   FutureEither<Unit> writeGuestMode(FeedMode mode);

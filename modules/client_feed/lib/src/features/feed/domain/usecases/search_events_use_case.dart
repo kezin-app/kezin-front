@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:client_feed/src/common/filters/domain/entities/feed_filters.dart';
 import 'package:client_feed/src/common/filters/domain/repositories/feed_filters_repository.dart';
+import 'package:client_feed/src/common/session/domain/usecases/read_guest_city_use_case.dart';
 import 'package:client_feed/src/features/feed/domain/analytics/search_events.dart';
 import 'package:client_feed/src/features/feed/domain/entities/feed_page.dart';
 import 'package:client_feed/src/features/feed/domain/repositories/feed_repository.dart';
@@ -10,7 +11,6 @@ import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
 import 'package:injectable/injectable.dart';
-import 'package:shared/shared.dart';
 
 class SearchEventsParams extends Equatable {
   const SearchEventsParams({
@@ -43,8 +43,7 @@ class SearchEventsParams extends Equatable {
 class SearchEventsUseCase extends UseCase<FeedPage, SearchEventsParams> {
   SearchEventsUseCase(
     this._repository,
-    this._tokenStorage,
-    this._guestChoices,
+    this._guestCity,
     this._filters,
     this._recents,
   );
@@ -53,43 +52,40 @@ class SearchEventsUseCase extends UseCase<FeedPage, SearchEventsParams> {
   static const minLength = 2;
 
   final FeedRepository _repository;
-  final TokenStorage _tokenStorage;
-  final GuestChoicesStore _guestChoices;
+  final ReadGuestCityUseCase _guestCity;
   final FeedFiltersRepository _filters;
   final RecentSearchesRepository _recents;
 
   @override
   FutureEither<FeedPage> call(SearchEventsParams params) async {
-    try {
-      final text = params.text.trim();
-      if (text.length < minLength) {
-        return const Right(FeedPage(events: [], page: 1, hasNext: false));
-      }
-      final signedIn = await _tokenStorage.containsRefreshToken();
-      final guestCity = signedIn ? null : (await _guestChoices.read()).cityId;
-      final filters = await _filters.read();
-      final result = await _repository.searchEvents(
+    final text = params.text.trim();
+    if (text.length < minLength) {
+      return const Right(FeedPage(events: [], page: 1, hasNext: false));
+    }
+    final guestCity = await _guestCity(const NoParams());
+    // Unreadable filters read as none.
+    final filters = (await _filters.read()).getOrElse(() => FeedFilters.empty);
+    final result = await guestCity.fold<FutureEither<FeedPage>>(
+      (failure) async => Left(failure),
+      (guestCity) => _repository.searchEvents(
         text: text,
         page: params.page,
         cityId: filters.cityId ?? guestCity,
         query: filters.toQuery(almatyNow()),
-      );
-      final failure = result.fold<Failure?>((failure) => failure, (_) => null);
-      if (failure != null) {
-        unawaited(Analytics.track(SearchUseCaseEvent.failure(failure)));
-        return result;
-      }
-      final found = result.getOrElse(
-        () => const FeedPage(events: [], page: 1, hasNext: false),
-      );
-      if (params.remember && params.page == 1 && found.events.isNotEmpty) {
-        await _recents.add(text);
-      }
-      return result;
-    } on Object {
-      final failure = UnknownFailure(source: '$runtimeType');
+      ),
+    );
+    final failure = result.fold<Failure?>((failure) => failure, (_) => null);
+    if (failure != null) {
       unawaited(Analytics.track(SearchUseCaseEvent.failure(failure)));
-      return Left(failure);
+      return result;
     }
+    final found = result.getOrElse(
+      () => const FeedPage(events: [], page: 1, hasNext: false),
+    );
+    if (params.remember && params.page == 1 && found.events.isNotEmpty) {
+      // The history is best effort: a search never fails for it.
+      await _recents.add(text);
+    }
+    return result;
   }
 }

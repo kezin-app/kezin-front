@@ -20,35 +20,35 @@ class LoadOnboardingUseCase extends UseCase<OnboardingData, String> {
 
   @override
   FutureEither<OnboardingData> call(String params) async {
-    try {
-      final (cities, categories) = await (
-        _catalogs.cities(languageCode: params),
-        _catalogs.categories(languageCode: params),
-      ).wait;
-      final failure =
-          cities.fold<Failure?>((failure) => failure, (_) => null) ??
-          categories.fold<Failure?>((failure) => failure, (_) => null);
-      if (failure != null) return _failed(failure);
-      final loadedCities = cities.getOrElse(() => const []);
-      if (loadedCities.isEmpty) {
-        return _failed(InvalidResponseFailure(source: '$runtimeType'));
-      }
-      final defaultCity = loadedCities.firstWhere(
-        (city) => city.isDefault,
-        orElse: () => loadedCities.first,
-      );
-      return Right(
+    final (cities, categories) = await (
+      _catalogs.cities(languageCode: params),
+      _catalogs.categories(languageCode: params),
+    ).wait;
+    final failure =
+        cities.fold<Failure?>((failure) => failure, (_) => null) ??
+        categories.fold<Failure?>((failure) => failure, (_) => null);
+    if (failure != null) return _failed(failure);
+    final loadedCities = cities.getOrElse(() => const []);
+    if (loadedCities.isEmpty) {
+      return _failed(InvalidResponseFailure(source: '$runtimeType'));
+    }
+    final defaultCity = loadedCities.firstWhere(
+      (city) => city.isDefault,
+      orElse: () => loadedCities.first,
+    );
+    final saved = await _store.read();
+    return saved.fold(
+      _failed,
+      (saved) => Right(
         OnboardingData(
           cities: loadedCities,
           categories: [...categories.getOrElse(() => const [])]
             ..sort((a, b) => a.position.compareTo(b.position)),
           defaultCityId: defaultCity.id,
-          saved: await _store.read(),
+          saved: saved,
         ),
-      );
-    } on Object {
-      return _failed(UnknownFailure(source: '$runtimeType'));
-    }
+      ),
+    );
   }
 
   Either<Failure, OnboardingData> _failed(Failure failure) {

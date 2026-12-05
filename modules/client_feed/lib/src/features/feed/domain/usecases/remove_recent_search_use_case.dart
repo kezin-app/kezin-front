@@ -12,10 +12,7 @@ class RemoveRecentSearchUseCase extends UseCase<List<String>, String> {
 
   @override
   FutureEither<List<String>> call(String params) async {
-    try {
-      return Right(await _repository.remove(params));
-    } on Object {
-      return const Right([]);
-    }
+    // The history is best effort: an unreadable one reads as empty.
+    return Right((await _repository.remove(params)).getOrElse(() => const []));
   }
 }

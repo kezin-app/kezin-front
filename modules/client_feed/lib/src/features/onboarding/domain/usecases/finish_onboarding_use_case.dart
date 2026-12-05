@@ -18,15 +18,15 @@ class FinishOnboardingUseCase extends UseCase<Unit, GuestChoices?> {
 
   @override
   FutureEither<Unit> call(GuestChoices? params) async {
-    try {
-      await _store.finish(params == null || params.isEmpty ? null : params);
-      return const Right(unit);
-    } on Object {
-      final failure = UnknownFailure(source: '$runtimeType');
-      unawaited(
+    final result = await _store.finish(
+      params == null || params.isEmpty ? null : params,
+    );
+    result.fold(
+      (failure) => unawaited(
         Analytics.track(OnboardingUseCaseEvent.failure('finish', failure)),
-      );
-      return Left(failure);
-    }
+      ),
+      (_) {},
+    );
+    return result;
   }
 }

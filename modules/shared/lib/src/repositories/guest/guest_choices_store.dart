@@ -1,24 +1,26 @@
 import 'dart:convert';
 
 import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 import 'package:shared/src/entities/guest/guest_choices.dart';
 
 /// The guest's onboarding state on the device (BRQ-01 S1, R2): whether the
 /// onboarding was shown (finished or skipped) and the choices made. It is
 /// read by the feed (ranking), the registration (prefill) and the app (first
-/// launch). Nothing here is ever sent to a server.
+/// launch). Nothing here is ever sent to a server. A storage error is a
+/// failure, never a throw.
 abstract interface class GuestChoicesStore {
   /// The onboarding was finished or skipped.
-  Future<bool> isOnboardingDone();
+  FutureEither<bool> isOnboardingDone();
 
   /// The choices; empty when skipped or never made.
-  Future<GuestChoices> read();
+  FutureEither<GuestChoices> read();
 
   /// Stores [choices] (null: skipped) and marks the onboarding done.
-  Future<void> finish(GuestChoices? choices);
+  FutureEither<Unit> finish(GuestChoices? choices);
 
   /// Forgets everything (the account took over, or the user asked).
-  Future<void> clear();
+  FutureEither<Unit> clear();
 }
 
 /// [GuestChoicesStore] on the [LocalStorage] of the device. An unreadable
@@ -33,11 +35,15 @@ class LocalGuestChoicesStore implements GuestChoicesStore {
   final LocalStorage _storage;
 
   @override
-  Future<bool> isOnboardingDone() async =>
-      await _storage.read(key: doneKey) == 'true';
+  FutureEither<bool> isOnboardingDone() => _guard(
+    'isOnboardingDone',
+    () async => await _storage.read(key: doneKey) == 'true',
+  );
 
   @override
-  Future<GuestChoices> read() async {
+  FutureEither<GuestChoices> read() => _guard('read', _read);
+
+  Future<GuestChoices> _read() async {
     final city = await _storage.read(key: cityKey);
     final raw = await _storage.read(key: interestsKey);
     var interests = <String>[];
@@ -61,7 +67,13 @@ class LocalGuestChoicesStore implements GuestChoicesStore {
   }
 
   @override
-  Future<void> finish(GuestChoices? choices) async {
+  FutureEither<Unit> finish(GuestChoices? choices) =>
+      _guard('finish', () async {
+        await _finish(choices);
+        return unit;
+      });
+
+  Future<void> _finish(GuestChoices? choices) async {
     final city = choices?.cityId;
     if (city == null) {
       await _storage.delete(key: cityKey);
@@ -78,9 +90,18 @@ class LocalGuestChoicesStore implements GuestChoicesStore {
   }
 
   @override
-  Future<void> clear() async {
+  FutureEither<Unit> clear() => _guard('clear', () async {
     await _storage.delete(key: cityKey);
     await _storage.delete(key: interestsKey);
     await _storage.delete(key: doneKey);
+    return unit;
+  });
+
+  FutureEither<T> _guard<T>(String operation, Future<T> Function() body) async {
+    try {
+      return Right(await body());
+    } on Object {
+      return Left(UnknownFailure(source: '$runtimeType.$operation'));
+    }
   }
 }

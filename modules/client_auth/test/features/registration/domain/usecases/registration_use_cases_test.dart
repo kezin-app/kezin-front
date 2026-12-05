@@ -79,7 +79,8 @@ void main() {
       legalDocuments = MockLegalDocumentsRepository();
       catalogs = MockCatalogRepository();
       guestChoices = MockGuestChoicesStore();
-      when(guestChoices.read).thenAnswer((_) async => const GuestChoices());
+      when(guestChoices.read)
+          .thenAnswer((_) async => const Right(GuestChoices()));
       when(() => legalDocuments.currentDocuments(languageCode: 'kk'))
           .thenAnswer((_) async => Right(currentDocuments));
       when(() => catalogs.cities(languageCode: 'kk'))
@@ -103,7 +104,7 @@ void main() {
         cityId: '2a28dc09-fb56-53ec-ad97-5bca5d84256a',
         interestIds: ['11111111-1111-5111-8111-111111111111'],
       );
-      when(guestChoices.read).thenAnswer((_) async => chosen);
+      when(guestChoices.read).thenAnswer((_) async => const Right(chosen));
 
       final result = await LoadRegistrationDataUseCase(
         legalDocuments,
@@ -118,7 +119,8 @@ void main() {
     });
 
     test('unreadable guest choices read as none', () async {
-      when(guestChoices.read).thenThrow(StateError('storage'));
+      when(guestChoices.read)
+          .thenAnswer((_) async => const Left(UnknownFailure(source: 'test')));
 
       final result = await LoadRegistrationDataUseCase(
         legalDocuments,
@@ -183,19 +185,6 @@ void main() {
       )('kk');
 
       expect(_failure(result), isA<InvalidResponseFailure>());
-    });
-
-    test('a throwing repository fails instead of hanging', () async {
-      when(() => catalogs.categories(languageCode: 'kk'))
-          .thenThrow(StateError('broken'));
-
-      final result = await LoadRegistrationDataUseCase(
-        legalDocuments,
-        catalogs,
-        guestChoices,
-      )('kk');
-
-      expect(_failure(result), isA<UnknownFailure>());
     });
 
     test('fails without a city', () async {

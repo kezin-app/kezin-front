@@ -85,8 +85,9 @@ void main() {
       when(
         () => catalogs.categories(languageCode: any(named: 'languageCode')),
       ).thenAnswer((_) async => const Right([running, board]));
-      when(store.read).thenAnswer((_) async => const GuestChoices());
-      when(() => store.finish(any())).thenAnswer((_) async {});
+      when(store.read).thenAnswer((_) async => const Right(GuestChoices()));
+      when(() => store.finish(any()))
+          .thenAnswer((_) async => const Right(unit));
     });
 
     tearDown(() => Analytics.initialize([]));
@@ -94,14 +95,15 @@ void main() {
     test(
       'the first launch shows the onboarding, a done one does not',
       () async {
-        when(store.isOnboardingDone).thenAnswer((_) async => false);
+        when(store.isOnboardingDone)
+            .thenAnswer((_) async => const Right(false));
         expect(
           (await ShouldShowOnboardingUseCase(store)(const NoParams()))
               .toOption()
               .toNullable(),
           isTrue,
         );
-        when(store.isOnboardingDone).thenAnswer((_) async => true);
+        when(store.isOnboardingDone).thenAnswer((_) async => const Right(true));
         expect(
           (await ShouldShowOnboardingUseCase(store)(const NoParams()))
               .toOption()
@@ -112,7 +114,8 @@ void main() {
     );
 
     test('broken storage never traps the user in the onboarding', () async {
-      when(store.isOnboardingDone).thenThrow(StateError('storage'));
+      when(store.isOnboardingDone)
+          .thenAnswer((_) async => const Left(UnknownFailure(source: 'test')));
 
       final due = await ShouldShowOnboardingUseCase(store)(const NoParams());
 
@@ -171,7 +174,8 @@ void main() {
     });
 
     test('a storage failure is a failure', () async {
-      when(() => store.finish(any())).thenThrow(StateError('storage'));
+      when(() => store.finish(any()))
+          .thenAnswer((_) async => const Left(UnknownFailure(source: 'test')));
 
       expect((await FinishOnboardingUseCase(store)(null)).isLeft(), isTrue);
     });
