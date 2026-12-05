@@ -4,6 +4,9 @@ import 'package:client_notifications/src/common/domain/repositories/notification
 import 'package:client_notifications/src/common/domain/rules/resolve_notification_target.dart';
 import 'package:client_notifications/src/features/push/domain/entities/push_message.dart';
 import 'package:client_notifications/src/features/push/domain/gateways/push_gateway.dart';
+import 'package:client_notifications/src/features/push/domain/usecases/push_watch_params.dart';
+import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared/shared.dart';
 
@@ -14,27 +17,28 @@ import 'package:shared/shared.dart';
 /// the route registry, which asks for sign-in first when the session
 /// expired (FR-008).
 @lazySingleton
-class WatchPushOpensUseCase {
+class WatchPushOpensUseCase
+    implements StreamUseCase<ClientRouteContract, PushWatchParams> {
   WatchPushOpensUseCase(this._gateway, this._notifications, this._unread);
 
   final PushGateway _gateway;
   final NotificationReadState _notifications;
   final NotificationUnreadTracker _unread;
 
-  Stream<ClientRouteContract> call({required bool Function() signedIn}) {
-    StreamSubscription<PushMessage?>? subscription;
-    late final StreamController<PushMessage> messages;
+  @override
+  StreamEither<ClientRouteContract> connect(PushWatchParams params) {
+    StreamSubscription<Object?>? subscription;
+    late final StreamController<Either<Failure, PushMessage>> messages;
     // The initial push, then the later taps; a plain controller, so a
     // cancel never waits on a pending tap.
-    messages = StreamController<PushMessage>(
+    messages = StreamController<Either<Failure, PushMessage>>(
       onListen: () {
         subscription = Stream.fromFuture(_initial()).listen(
           (initial) {
-            if (initial != null) messages.add(initial);
+            if (initial != null) messages.add(Right(initial));
           },
           onDone: () => subscription = _gateway.openedMessages.listen(
             messages.add,
-            onError: messages.addError,
             onDone: messages.close,
           ),
         );
@@ -44,10 +48,23 @@ class WatchPushOpensUseCase {
       onCancel: () => subscription?.cancel(),
     );
     return messages.stream
-        .asyncMap((message) => _open(message, signedIn()))
-        .where((contract) => contract != null)
-        .cast<ClientRouteContract>();
+        .asyncMap(
+          (message) =>
+              message.fold<Future<Either<Failure, ClientRouteContract>?>>(
+                (failure) async => Left(failure),
+                (message) async {
+                  final contract = await _open(message, params.signedIn());
+                  return contract == null ? null : Right(contract);
+                },
+              ),
+        )
+        .where((result) => result != null)
+        .cast<Either<Failure, ClientRouteContract>>();
   }
+
+  // The listener's cancel releases the gateway stream.
+  @override
+  Future<void> disconnect() async {}
 
   /// The push that opened the app; none when it cannot be read.
   Future<PushMessage?> _initial() async =>

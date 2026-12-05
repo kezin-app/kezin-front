@@ -7,7 +7,8 @@ import 'package:dartz/dartz.dart';
 /// What the device offers for push (APNs / FCM). The app uses an interim
 /// adapter until the FCM plugin and the Firebase apps are configured
 /// (config-todos M6; Story 110.2 D1).
-/// A platform error is a failure, never a throw.
+/// A platform error is a failure, never a throw; the streams never error
+/// and deliver a failure as a [Left].
 abstract interface class PushGateway {
   /// The current OS permission; never opens a prompt.
   FutureEither<PushPermission> permission();
@@ -22,17 +23,17 @@ abstract interface class PushGateway {
   FutureEither<Unit> deleteToken();
 
   /// A new token after FCM rotated it.
-  Stream<String> get tokenRefreshes;
+  StreamEither<String> get tokenRefreshes;
 
   /// Pushes received while the app is in the foreground (no system banner).
-  Stream<PushMessage> get foregroundMessages;
+  StreamEither<PushMessage> get foregroundMessages;
 
   /// Pushes the user tapped while the app was running or in the background.
-  Stream<PushMessage> get openedMessages;
+  StreamEither<PushMessage> get openedMessages;
 
   /// Inline actions tapped on a push (N6 "I'm coming"), delivered to the
   /// app without opening a screen.
-  Stream<PushActionTap> get actionTaps;
+  StreamEither<PushActionTap> get actionTaps;
 
   /// The push whose tap started the app, once; null otherwise.
   FutureEither<PushMessage?> initialMessage();

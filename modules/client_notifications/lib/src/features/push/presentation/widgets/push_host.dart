@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:client_notifications/src/features/push/domain/usecases/push_watch_params.dart';
 import 'package:client_notifications/src/features/push/domain/usecases/sync_push_token_use_case.dart';
 import 'package:client_notifications/src/features/push/domain/usecases/unregister_push_token_use_case.dart';
 import 'package:client_notifications/src/features/push/domain/usecases/watch_foreground_push_use_case.dart';
@@ -7,6 +8,7 @@ import 'package:client_notifications/src/features/push/domain/usecases/watch_pus
 import 'package:client_notifications/src/features/push/domain/usecases/watch_push_opens_use_case.dart';
 import 'package:client_notifications/src/features/push/domain/usecases/watch_push_token_rotation_use_case.dart';
 import 'package:core/core.dart';
+import 'package:dartz/dartz.dart' show Either;
 import 'package:flutter/widgets.dart';
 import 'package:shared/shared.dart';
 
@@ -41,28 +43,26 @@ class PushHost extends StatefulWidget {
 
 class _PushHostState extends State<PushHost> {
   final List<StreamSubscription<Object?>> _subscriptions = [];
+  final List<StreamUseCase<Object?, Object?>> _watchers = [];
   SignOutHooks? _hooks;
 
   @override
   void initState() {
     super.initState();
     if (!sl.isRegistered<WatchPushOpensUseCase>()) return;
-    bool signedIn() => mounted && widget.signedIn;
+    final params = PushWatchParams(
+      signedIn: () => mounted && widget.signedIn,
+    );
+    final opens = sl<WatchPushOpensUseCase>();
+    final actions = sl<WatchPushActionsUseCase>();
+    final foreground = sl<WatchForegroundPushUseCase>();
+    final rotation = sl<WatchPushTokenRotationUseCase>();
+    _watchers.addAll([opens, actions, foreground, rotation]);
     _subscriptions
-      ..add(
-        sl<WatchPushOpensUseCase>()(signedIn: signedIn)
-            .listen((contract) => widget.onOpen(contract), onError: _ignore),
-      )
-      ..add(
-        sl<WatchPushActionsUseCase>()(
-          signedIn: signedIn,
-        ).listen((contract) => widget.onOpen(contract), onError: _ignore),
-      )
-      ..add(sl<WatchForegroundPushUseCase>()().listen(null, onError: _ignore))
-      ..add(
-        sl<WatchPushTokenRotationUseCase>()(signedIn: signedIn)
-            .listen(null, onError: _ignore),
-      );
+      ..add(opens.connect(params).listen(_open))
+      ..add(actions.connect(params).listen(_open))
+      ..add(foreground.connect(const NoParams()).listen(null))
+      ..add(rotation.connect(params).listen(null));
     if (sl.isRegistered<SignOutHooks>()) {
       _hooks = sl<SignOutHooks>()..add(_unregister);
     }
@@ -81,6 +81,9 @@ class _PushHostState extends State<PushHost> {
     for (final subscription in _subscriptions) {
       unawaited(subscription.cancel());
     }
+    for (final watcher in _watchers) {
+      unawaited(watcher.disconnect());
+    }
     super.dispose();
   }
 
@@ -94,7 +97,9 @@ class _PushHostState extends State<PushHost> {
     await sl<UnregisterPushTokenUseCase>()(const NoParams());
   }
 
-  static void _ignore(Object error) {}
+  /// A push that cannot be read opens nothing.
+  void _open(Either<Failure, ClientRouteContract> contract) =>
+      contract.fold((_) {}, widget.onOpen);
 
   @override
   Widget build(BuildContext context) => widget.child;

@@ -13,6 +13,7 @@ import 'package:client_notifications/src/features/push/domain/repositories/push_
 import 'package:client_notifications/src/features/push/domain/repositories/push_token_repository.dart';
 import 'package:client_notifications/src/features/push/domain/usecases/enable_push_use_case.dart';
 import 'package:client_notifications/src/features/push/domain/usecases/get_push_prompt_use_case.dart';
+import 'package:client_notifications/src/features/push/domain/usecases/push_watch_params.dart';
 import 'package:client_notifications/src/features/push/domain/usecases/sync_push_token_use_case.dart';
 import 'package:client_notifications/src/features/push/domain/usecases/watch_push_actions_use_case.dart';
 import 'package:client_notifications/src/features/push/domain/usecases/watch_push_opens_use_case.dart';
@@ -42,8 +43,8 @@ class _FakeGateway implements PushGateway {
   PushPermission answer = PushPermission.granted;
   String? deviceToken = 'device-token-0001';
   PushMessage? initial;
-  final opened = StreamController<PushMessage>();
-  final actions = StreamController<PushActionTap>();
+  final opened = StreamController<Either<Failure, PushMessage>>();
+  final actions = StreamController<Either<Failure, PushActionTap>>();
   int requests = 0;
 
   @override
@@ -65,16 +66,16 @@ class _FakeGateway implements PushGateway {
   }
 
   @override
-  Stream<String> get tokenRefreshes => const Stream.empty();
+  StreamEither<String> get tokenRefreshes => const Stream.empty();
 
   @override
-  Stream<PushMessage> get foregroundMessages => const Stream.empty();
+  StreamEither<PushMessage> get foregroundMessages => const Stream.empty();
 
   @override
-  Stream<PushMessage> get openedMessages => opened.stream;
+  StreamEither<PushMessage> get openedMessages => opened.stream;
 
   @override
-  Stream<PushActionTap> get actionTaps => actions.stream;
+  StreamEither<PushActionTap> get actionTaps => actions.stream;
 
   @override
   FutureEither<PushMessage?> initialMessage() async => Right(initial);
@@ -249,18 +250,25 @@ void main() {
         ),
       );
       final opened = <ClientRouteContract>[];
-      final subscription = WatchPushOpensUseCase(
-        gateway,
-        notifications,
-        unread,
-      )(signedIn: () => true).listen(opened.add);
+      final subscription =
+          WatchPushOpensUseCase(
+                gateway,
+                notifications,
+                unread,
+              )
+              .connect(PushWatchParams(signedIn: () => true))
+              .listen(
+                (r) => r.fold((_) {}, opened.add),
+              );
 
       gateway.opened.add(
-        _push(
-          'n-2',
-          const NotificationTarget(
-            type: NotificationTargetType.event,
-            eventId: 'e-2',
+        Right(
+          _push(
+            'n-2',
+            const NotificationTarget(
+              type: NotificationTargetType.event,
+              eventId: 'e-2',
+            ),
           ),
         ),
       );
@@ -279,26 +287,38 @@ void main() {
     test('a signed-out tap opens the screen without marking it read, and a '
         'push without a target opens nothing', () async {
       final opened = <ClientRouteContract>[];
-      final subscription = WatchPushOpensUseCase(
-        gateway,
-        notifications,
-        unread,
-      )(signedIn: () => false).listen(opened.add);
+      final subscription =
+          WatchPushOpensUseCase(
+                gateway,
+                notifications,
+                unread,
+              )
+              .connect(PushWatchParams(signedIn: () => false))
+              .listen(
+                (r) => r.fold((_) {}, opened.add),
+              );
 
       gateway.opened
         ..add(
-          _push(
-            'n-3',
-            const NotificationTarget(
-              type: NotificationTargetType.request,
-              requestId: 'r-1',
+          Right(
+            _push(
+              'n-3',
+              const NotificationTarget(
+                type: NotificationTargetType.request,
+                requestId: 'r-1',
+              ),
             ),
           ),
         )
         ..add(
-          _push(
-            'n-4',
-            const NotificationTarget(type: NotificationTargetType.none),
+          const Left(UnknownFailure(source: 'test')),
+        )
+        ..add(
+          Right(
+            _push(
+              'n-4',
+              const NotificationTarget(type: NotificationTargetType.none),
+            ),
           ),
         );
       await pumpEventQueue();
@@ -334,12 +354,19 @@ void main() {
       bool signedIn = true,
     }) async {
       final opened = <ClientRouteContract>[];
-      final subscription = WatchPushActionsUseCase(
-        gateway,
-        confirmer,
-        notifications,
-      )(signedIn: () => signedIn).listen(opened.add);
-      taps.forEach(gateway.actions.add);
+      final subscription =
+          WatchPushActionsUseCase(
+                gateway,
+                confirmer,
+                notifications,
+              )
+              .connect(PushWatchParams(signedIn: () => signedIn))
+              .listen(
+                (r) => r.fold((_) {}, opened.add),
+              );
+      for (final tap in taps) {
+        gateway.actions.add(Right(tap));
+      }
       await pumpEventQueue();
       await subscription.cancel();
       return opened;

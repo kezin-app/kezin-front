@@ -63,16 +63,16 @@ class InterimPushGateway implements PushGateway {
   });
 
   @override
-  Stream<String> get tokenRefreshes => const Stream.empty();
+  StreamEither<String> get tokenRefreshes => const Stream.empty();
 
   @override
-  Stream<PushMessage> get foregroundMessages => const Stream.empty();
+  StreamEither<PushMessage> get foregroundMessages => const Stream.empty();
 
   @override
-  Stream<PushMessage> get openedMessages => const Stream.empty();
+  StreamEither<PushMessage> get openedMessages => const Stream.empty();
 
   @override
-  Stream<PushActionTap> get actionTaps => const Stream.empty();
+  StreamEither<PushActionTap> get actionTaps => const Stream.empty();
 
   @override
   FutureEither<PushMessage?> initialMessage() async => const Right(null);
