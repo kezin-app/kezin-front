@@ -272,6 +272,9 @@ components:
       type: object
       additionalProperties: true
       properties:
+        is_saved:
+          type: boolean
+          description: Whether the viewer saved the event (Q-SAVE).
         participation_status:
           type:
           - string

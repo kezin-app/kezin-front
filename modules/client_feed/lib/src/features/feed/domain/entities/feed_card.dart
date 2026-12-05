@@ -25,6 +25,7 @@ class FeedCard extends Equatable {
     this.organizer,
     this.viewerStatus = FeedViewerStatus.none,
     this.waitlistPosition,
+    this.isSaved,
   });
 
   final String eventId;
@@ -49,6 +50,10 @@ class FeedCard extends Equatable {
   final FeedOrganizer? organizer;
   final FeedViewerStatus viewerStatus;
   final int? waitlistPosition;
+
+  /// Whether the viewer saved the event (Q-SAVE); null for a guest, whose
+  /// card has no viewer state.
+  final bool? isSaved;
 
   /// People going, the organizer included (D-4): `joined_count + 1`.
   int? get participants {
@@ -85,5 +90,6 @@ class FeedCard extends Equatable {
     organizer,
     viewerStatus,
     waitlistPosition,
+    isSaved,
   ];
 }

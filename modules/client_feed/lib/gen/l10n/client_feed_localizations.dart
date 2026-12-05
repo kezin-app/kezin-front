@@ -763,6 +763,18 @@ abstract class ClientFeedLocalizations {
   /// In en, this message translates to:
   /// **'Create an event at {place}'**
   String popularPlacesCreateHereFor(String place);
+
+  /// Snackbar when saving an event from a feed card failed (BRQ-03 S1.4, A5).
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the event. Try again.'**
+  String get feedSaveFailedAdd;
+
+  /// Snackbar when removing an event from saved on a feed card failed (BRQ-03 S1.4, A5).
+  ///
+  /// In en, this message translates to:
+  /// **'Could not remove the event from saved. Try again.'**
+  String get feedSaveFailedRemove;
 }
 
 class _ClientFeedLocalizationsDelegate

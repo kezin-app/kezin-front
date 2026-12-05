@@ -390,4 +390,11 @@ class ClientFeedLocalizationsEn extends ClientFeedLocalizations {
   String popularPlacesCreateHereFor(String place) {
     return 'Create an event at $place';
   }
+
+  @override
+  String get feedSaveFailedAdd => 'Could not save the event. Try again.';
+
+  @override
+  String get feedSaveFailedRemove =>
+      'Could not remove the event from saved. Try again.';
 }

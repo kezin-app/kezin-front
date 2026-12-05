@@ -44,6 +44,7 @@ extension on api.EventCard {
         waitlistPosition: viewer?.waitlistPosition,
       ),
       waitlistPosition: viewer?.waitlistPosition,
+      isSaved: viewer == null ? null : viewer.isSaved ?? false,
     );
   }
 }

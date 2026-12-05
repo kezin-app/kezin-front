@@ -126,8 +126,12 @@ import 'package:client_feed/src/features/feed/domain/usecases/remove_recent_sear
     as _i311;
 import 'package:client_feed/src/features/feed/domain/usecases/search_events_use_case.dart'
     as _i42;
+import 'package:client_feed/src/features/feed/domain/usecases/set_feed_event_saved_use_case.dart'
+    as _i896;
 import 'package:client_feed/src/features/feed/presentation/blocs/feed/feed_bloc.dart'
     as _i656;
+import 'package:client_feed/src/features/feed/presentation/blocs/feed_save/feed_save_bloc.dart'
+    as _i509;
 import 'package:client_feed/src/features/feed/presentation/blocs/search/search_bloc.dart'
     as _i1029;
 import 'package:client_feed/src/features/onboarding/domain/usecases/finish_onboarding_use_case.dart'
@@ -200,6 +204,9 @@ class ClientFeedPackageModule extends _i526.MicroPackageModule {
         gh<_i811.CatalogRepository>(),
         gh<_i811.GuestChoicesStore>(),
       ),
+    );
+    gh.lazySingleton<_i896.SetFeedEventSavedUseCase>(
+      () => _i896.SetFeedEventSavedUseCase(gh<_i811.EventSaver>()),
     );
     gh.lazySingleton<_i70.FinishOnboardingUseCase>(
       () => _i70.FinishOnboardingUseCase(gh<_i811.GuestChoicesStore>()),
@@ -278,6 +285,9 @@ class ClientFeedPackageModule extends _i526.MicroPackageModule {
       () => _i937.PopularPlacesRemoteDataSourceImpl(
         gh<_i1.KezinPopularPlacesApi>(),
       ),
+    );
+    gh.factory<_i509.FeedSaveBloc>(
+      () => _i509.FeedSaveBloc(gh<_i896.SetFeedEventSavedUseCase>()),
     );
     gh.lazySingleton<_i962.AcceptNearYouExplanationUseCase>(
       () => _i962.AcceptNearYouExplanationUseCase(
