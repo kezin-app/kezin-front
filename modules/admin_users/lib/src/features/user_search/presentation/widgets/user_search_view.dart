@@ -129,30 +129,32 @@ class _UsersTable extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: KezinSpacing.spacing12,
         children: [
-          KezinTableHeader(
-            title: l10n.usersTitle,
-            recordCount: failure == null ? state.totalItems : null,
-            actions: [
-              KezinButton(
-                label: l10n.usersRefresh,
-                type: KezinButtonType.text,
-                onPressed: loading
-                    ? null
-                    : () => bloc.add(const UserSearchRefreshedEvent()),
+          UsersSectionLinks(
+            builder: (context, links) => KezinTableHeader(
+              title: l10n.usersTitle,
+              recordCount: failure == null ? state.totalItems : null,
+              actions: [
+                KezinButton(
+                  label: l10n.usersRefresh,
+                  type: KezinButtonType.text,
+                  onPressed: loading
+                      ? null
+                      : () => bloc.add(const UserSearchRefreshedEvent()),
+                ),
+                ...links,
+              ],
+              search: UsersSearchBar(
+                initialValue: query.text,
+                activeSearch: query.text,
+                onSearch: (text) => bloc.add(UserSearchSubmittedEvent(text)),
               ),
-              const UsersSectionLinks(),
-            ],
-            search: UsersSearchBar(
-              initialValue: query.text,
-              activeSearch: query.text,
-              onSearch: (text) => bloc.add(UserSearchSubmittedEvent(text)),
-            ),
-            filtersAction: KezinButton(
-              label: filtered
-                  ? l10n.usersFiltersWithCount(1)
-                  : l10n.usersFilters,
-              type: KezinButtonType.outlined,
-              onPressed: onToggleFilters,
+              filtersAction: KezinButton(
+                label: filtered
+                    ? l10n.usersFiltersWithCount(1)
+                    : l10n.usersFilters,
+                type: KezinButtonType.outlined,
+                onPressed: onToggleFilters,
+              ),
             ),
           ),
           UserSearchByChips(

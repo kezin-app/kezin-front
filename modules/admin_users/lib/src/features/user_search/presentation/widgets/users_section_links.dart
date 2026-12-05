@@ -7,43 +7,41 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The links of the users section to its other screens, shown as actions in
-/// the users table header: the deletion monitor
+/// The links of the users section to its other screens, handed to
+/// [builder] as actions for the users table header: the deletion monitor
 /// (Super admin, Admin, Support) and the staff accounts (Super admin). A link
 /// a role cannot use is not shown.
+///
+/// The links come as separate buttons, not one group, so the header wraps
+/// them one by one and only when they do not fit.
 class UsersSectionLinks extends StatelessWidget {
-  const UsersSectionLinks({super.key});
+  const UsersSectionLinks({required this.builder, super.key});
+
+  /// Builds the header from the visible links, in order.
+  final Widget Function(BuildContext context, List<Widget> links) builder;
 
   @override
   Widget build(BuildContext context) =>
       BlocBuilder<UsersSectionAccessBloc, UsersSectionAccess>(
         builder: (context, access) {
           final l10n = context.l10n;
-          if (!access.canSeeDeletions && !access.canSeeStaffAccounts) {
-            return const SizedBox.shrink();
-          }
-          return Wrap(
-            spacing: KezinSpacing.spacing8,
-            runSpacing: KezinSpacing.spacing8,
-            children: [
-              if (access.canSeeDeletions)
-                KezinButton(
-                  label: l10n.usersLinkDeletions,
-                  type: KezinButtonType.outlined,
-                  expand: false,
-                  onPressed: () =>
-                      context.router.pushPath(AdminUsersPaths.deletions),
-                ),
-              if (access.canSeeStaffAccounts)
-                KezinButton(
-                  label: l10n.usersLinkStaff,
-                  type: KezinButtonType.outlined,
-                  expand: false,
-                  onPressed: () =>
-                      context.router.pushPath(AdminUsersPaths.staff),
-                ),
-            ],
-          );
+          return builder(context, [
+            if (access.canSeeDeletions)
+              KezinButton(
+                label: l10n.usersLinkDeletions,
+                type: KezinButtonType.outlined,
+                expand: false,
+                onPressed: () =>
+                    context.router.pushPath(AdminUsersPaths.deletions),
+              ),
+            if (access.canSeeStaffAccounts)
+              KezinButton(
+                label: l10n.usersLinkStaff,
+                type: KezinButtonType.outlined,
+                expand: false,
+                onPressed: () => context.router.pushPath(AdminUsersPaths.staff),
+              ),
+          ]);
         },
       );
 }
