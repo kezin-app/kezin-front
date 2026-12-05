@@ -2,11 +2,16 @@ import 'dart:async';
 
 import 'package:client_app/app/app.dart';
 import 'package:client_app/di/di.dart';
+import 'package:client_app/src/common/presentation/first_frame_icons.dart';
 import 'package:core/core.dart';
+import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
 Future<void> main() => AppErrorHandler.run(() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Parsed while the dependencies are set up; awaited before runApp so the
+  // navigation and app bar icons show in the first frame.
+  final iconsPrecached = KezinIcons.precache(clientFirstFrameIcons);
   await configureDependencies();
   final appVersion = await sl<GetAppInfoUseCase>()(const NoParams())
       .then((result) => result.fold((_) => null, (info) => info.version));
@@ -30,5 +35,6 @@ Future<void> main() => AppErrorHandler.run(() async {
   unawaited(
     Analytics.track(const AnalyticsEvent(name: AnalyticsEventNames.appOpened)),
   );
+  await iconsPrecached;
   runApp(const App());
 });

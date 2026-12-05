@@ -1,4 +1,5 @@
 import 'package:design_system/gen/assets.gen.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 /// The icons of the Kezin Figma file, page `00 — Foundations`: one value per
 /// `Shared/Icon/*` component, named after it in lowerCamelCase. Outline and
@@ -67,6 +68,22 @@ enum KezinIcons {
 
   /// Name of the Figma component, for example `Shared/Icon/Arrow Back`.
   final String figmaName;
+
+  /// Reads and parses the SVG files of [icons] into the flutter_svg cache.
+  ///
+  /// `KezinIcon` then finds the parsed icon in memory instead of reading the
+  /// asset bundle and parsing the file after its first build, so the icon
+  /// shows at once. Await it before `runApp` with the icons of the first
+  /// screen (bottom navigation, app bars). The cache key matches `KezinIcon`
+  /// because neither sets an `SvgTheme`. An icon that fails to load is
+  /// skipped here; `KezinIcon` loads it again and reports the error itself.
+  static Future<void> precache(Iterable<KezinIcons> icons) => Future.wait([
+    for (final icon in icons)
+      SvgAssetLoader(
+        icon.assetPath,
+        packageName: package,
+      ).loadBytes(null).then<void>((_) {}, onError: (Object _) {}),
+  ]);
 
   /// Generated reference to the SVG file of this icon.
   SvgGenImage get asset => switch (this) {

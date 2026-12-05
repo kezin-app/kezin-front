@@ -1,6 +1,7 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_users/src/common/data/fakes/fake_user_seed.dart';
 import 'package:admin_users/src/features/user_profile/data/datasources/fake_user_profile_remote_data_source.dart';
+import 'package:admin_users/src/features/user_profile/data/datasources/fake_user_tab_remote_data_source.dart';
 import 'package:admin_users/src/features/user_profile/domain/entities/user_profile_tab.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -88,7 +89,9 @@ void main() {
   });
 
   test('the lists page, and an empty user has none', () async {
-    signIn(AdminStaffRole.support);
+    final source = FakeUserTabRemoteDataSource.withClock(
+      () => DateTime.utc(2026, 11, 30),
+    );
     final first = await source.loadTab(
       userId: id1,
       tab: UserProfileTab.eventsJoined,

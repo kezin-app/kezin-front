@@ -3,24 +3,23 @@ import 'package:admin_users/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_users/src/common/data/fakes/fake_user_seed.dart';
 import 'package:admin_users/src/common/data/fakes/fake_users_store.dart';
 import 'package:admin_users/src/features/user_profile/data/datasources/user_profile_remote_data_source.dart';
-import 'package:admin_users/src/features/user_profile/domain/entities/user_profile_tab.dart';
-import 'package:admin_users/src/features/user_profile/domain/entities/user_tab_page.dart';
-import 'package:admin_users/src/features/user_profile/domain/entities/user_tab_row.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared/admin_navigation.dart';
 
-/// A seeded stand-in for `admin_users_get_user` and the profile's lists
-/// until their backends exist. It plays the server's privacy rules (BRQ-13
-/// R7, AC8, Q-ADMIN-USERS-3): admin and super admin get the `full` view
-/// (full phone, consents), a moderator with a `case_id` the `case_linked`
-/// view (masked phone, consents), a moderator without one and support the
-/// `basic` view (masked phone, no consents). An unknown user is
-/// `USER_NOT_FOUND`; the case id `unlinked-case` is
-/// `ADMIN_CASE_LINK_INVALID`. User 1 has rows in every list (25 joined
-/// events, two pages), user 2 has none, the others a few.
-@Singleton(as: UserProfileRemoteDataSource)
+/// A seeded stand-in for `admin_users_get_user`
+/// (`AdminBackend.fakeEnvironment`, offline work and tests). It plays the
+/// server's privacy rules (BRQ-13 R7, AC8, Q-ADMIN-USERS-3): admin and super
+/// admin get the `full` view (full phone, consents), a moderator with a
+/// `case_id` the `case_linked` view (masked phone, consents), a moderator
+/// without one and support the `basic` view (masked phone, no consents). An
+/// unknown user is `USER_NOT_FOUND`; the case id `unlinked-case` is
+/// `ADMIN_CASE_LINK_INVALID`.
+@LazySingleton(
+  as: UserProfileRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakeUserProfileRemoteDataSource implements UserProfileRemoteDataSource {
   FakeUserProfileRemoteDataSource(
     AdminStaffSessionContract session,
@@ -59,7 +58,7 @@ class FakeUserProfileRemoteDataSource implements UserProfileRemoteDataSource {
     if (role == null) {
       throw _error('/v1/admin/users/$userId', 401, 'UNAUTHORIZED');
     }
-    final number = _numberOf(userId);
+    final number = numberOf(userId);
     if (number == null) {
       throw _error('/v1/admin/users/$userId', 404, 'USER_NOT_FOUND');
     }
@@ -196,63 +195,8 @@ class FakeUserProfileRemoteDataSource implements UserProfileRemoteDataSource {
     };
   }
 
-  @override
-  Future<UserTabPage> loadTab({
-    required String userId,
-    required UserProfileTab tab,
-    required int page,
-    required int limit,
-  }) async {
-    if (delay > Duration.zero) await Future<void>.delayed(delay);
-    final number = _numberOf(userId);
-    if (number == null) {
-      throw _error('/v1/admin/users/$userId', 404, 'USER_NOT_FOUND');
-    }
-    final now = _now().toUtc();
-    final total = switch (number) {
-      2 => 0,
-      1 => tab == UserProfileTab.eventsJoined ? 25 : 3,
-      _ => number % 3,
-    };
-    final first = (page - 1) * limit;
-    final rows = [
-      for (var i = first; i < total && i < first + limit; i++)
-        UserTabRow(
-          id: '${tab.name}-$i',
-          title: switch (tab) {
-            UserProfileTab.blocksBy ||
-            UserProfileTab.blocksAgainst => 'Person ${i + 1}',
-            UserProfileTab.reportsBy ||
-            UserProfileTab.reportsAgainst => 'KZ-2026-${100000 + i}',
-            UserProfileTab.moderationHistory => 'warn',
-            _ => 'Meetup ${i + 1}',
-          },
-          subtitle: switch (tab) {
-            UserProfileTab.reportsBy ||
-            UserProfileTab.reportsAgainst => 'Event ${i + 1}',
-            UserProfileTab.moderationHistory => 'Rule P${i + 1}',
-            _ => null,
-          },
-          status: switch (tab) {
-            UserProfileTab.reportsBy ||
-            UserProfileTab.reportsAgainst => 'received',
-            UserProfileTab.moderationHistory => 'active',
-            UserProfileTab.eventsOrganized => 'published',
-            UserProfileTab.eventsJoined => 'going',
-            _ => null,
-          },
-          at: now.subtract(Duration(days: i + 1)),
-        ),
-    ];
-    return UserTabPage(
-      rows: rows,
-      page: page,
-      totalPages: total == 0 ? 1 : (total / limit).ceil(),
-      totalItems: total,
-    );
-  }
-
-  static int? _numberOf(String userId) {
+  /// The seed number of [userId], or `null` for a user outside the seed.
+  static int? numberOf(String userId) {
     for (var i = 1; i <= 26; i++) {
       if (FakeUserSeed.idOf(i) == userId) return i;
     }

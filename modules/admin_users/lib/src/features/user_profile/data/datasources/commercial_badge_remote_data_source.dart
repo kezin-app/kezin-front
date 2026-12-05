@@ -1,4 +1,5 @@
 import 'package:admin_api/admin_api.dart';
+import 'package:injectable/injectable.dart';
 
 abstract class CommercialBadgeRemoteDataSource {
   Future<AdminUserCommercialBadgeResponse> set({
@@ -8,11 +9,13 @@ abstract class CommercialBadgeRemoteDataSource {
   });
 }
 
-/// The data source on the generated `/v1/admin` client. Not registered yet:
-/// the users backend does not exist, so `FakeCommercialBadgeRemoteDataSource`
-/// serves [CommercialBadgeRemoteDataSource]. When the backend exists,
-/// register this one (`@Singleton(as: CommercialBadgeRemoteDataSource)`) and
-/// drop the fake.
+/// The data source on the generated `/v1/admin` client. Registered for
+/// `AdminBackend.realEnvironment`; the seeded fake serves the same interface
+/// for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
+@LazySingleton(
+  as: CommercialBadgeRemoteDataSource,
+  env: [AdminBackend.realEnvironment],
+)
 class CommercialBadgeRemoteDataSourceImpl
     implements CommercialBadgeRemoteDataSource {
   CommercialBadgeRemoteDataSourceImpl(this._api);

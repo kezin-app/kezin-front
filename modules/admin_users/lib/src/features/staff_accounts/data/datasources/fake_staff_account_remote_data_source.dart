@@ -6,17 +6,21 @@ import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared/admin_navigation.dart';
 
-/// A seeded stand-in for the staff-account operations until the users
-/// backend exists (BRQ-13 4.2, 4.3, A17, R11, D-10, D-33). Only the super
-/// admin is let in (`FORBIDDEN` otherwise). It plays the server's rules: an
-/// e-mail used twice is `ADMIN_STAFF_EMAIL_TAKEN`, an emergency account with
-/// another role than super admin `ADMIN_STAFF_EMERGENCY_ROLE_INVALID`,
-/// changing or disabling one's own account `ADMIN_STAFF_SELF_CHANGE_FORBIDDEN`,
-/// demoting or disabling the last active super admin
-/// `ADMIN_STAFF_LAST_SUPER_ADMIN`, an unknown member `ADMIN_STAFF_NOT_FOUND`.
-/// A new setup link makes the account `invited`; links are never stored. The
-/// signed-in member is the first super admin of the list; there is no MFA.
-@Singleton(as: StaffAccountRemoteDataSource)
+/// A seeded stand-in for the staff-account operations
+/// (`AdminBackend.fakeEnvironment`, offline work and tests) (BRQ-13 4.2, 4.3,
+/// A17, R11, D-10, D-33). Only the super admin is let in (`FORBIDDEN`
+/// otherwise). It plays the server's rules: an e-mail used twice is
+/// `ADMIN_STAFF_EMAIL_TAKEN`, an emergency account with another role than super
+/// admin `ADMIN_STAFF_EMERGENCY_ROLE_INVALID`, changing or disabling one's own
+/// account `ADMIN_STAFF_SELF_CHANGE_FORBIDDEN`, demoting or disabling the last
+/// active super admin `ADMIN_STAFF_LAST_SUPER_ADMIN`, an unknown member
+/// `ADMIN_STAFF_NOT_FOUND`. A new setup link makes the account `invited`; links
+/// are never stored. The signed-in member is the first super admin of the list;
+/// there is no MFA.
+@LazySingleton(
+  as: StaffAccountRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakeStaffAccountRemoteDataSource implements StaffAccountRemoteDataSource {
   FakeStaffAccountRemoteDataSource(AdminStaffSessionContract session)
     : this.withClock(

@@ -13,7 +13,8 @@ app_identity/
 │   ├── flutter_native_splash.yaml   # flutter_native_splash config
 │   └── images/
 │       ├── icon.png
-│       └── icon_foreground.png
+│       ├── icon_foreground.png
+│       └── icon_monochrome.png
 └── production/                      # same files
 ```
 
@@ -104,6 +105,7 @@ the artwork here: change the component in Figma and export again.
 | `development/images/icon.png` | `Client / Development` (`61982:49`) | 1024 x 1024, opaque, no alpha channel |
 | `production/images/icon_foreground.png` | `Client / Production` without the tile background | 1024 x 1024, transparent |
 | `development/images/icon_foreground.png` | `Client / Development` without the tile background | 1024 x 1024, transparent |
+| `production/images/icon_monochrome.png`, `development/images/icon_monochrome.png` | `Pin body` minus `Hole` of `Client / Production` (`61990:157`, `61990:158`), white, no tile | 1024 x 1024, transparent |
 
 The admin web icons come from the third variant, `Admin` (`61982:56`); see
 `apps/admin_app/README.md`.
@@ -118,12 +120,26 @@ collection:
   tile background hidden. Delete the copy after the export; the component set
   itself is not changed. Store the file exactly as exported.
 
+- `icon_monochrome.png`: export of a temporary frame holding copies of the
+  `Pin body` and `Hole` layers, combined with a Subtract boolean and filled
+  white, with no tile. Delete the frame after the export. The pin shape is
+  the same in both flavors, so both folders hold the same file.
+
 `icon.png` is the source of the iOS icons and of the legacy Android icons.
 `icon_foreground.png` is the foreground layer of the Android adaptive icon. Its
 background layer is a plain color: `#5726D2` (Figma variable `Schemes/Brand`)
 for production, `#FFFFFF` (`Schemes/On Brand`) for development. The
 development icon is the production icon inverted: white tile, purple pin,
 white hole.
+
+`icon_monochrome.png` is the monochrome layer of the Android adaptive icon,
+which Android 13 and later tint for themed icons; only its alpha is used. On
+iOS 18 and later it is also the tinted icon (`image_path_ios_tinted_grayscale`),
+and `icon_foreground.png` is the dark icon (`image_path_ios_dark_transparent`):
+the pin on the system dark background, its hole keeping the tile color of the
+flavor. With dark and tinted variants, `flutter_launcher_icons` writes the
+single-size `universal` icon set (Xcode 14 and later) instead of the legacy
+per-size set.
 
 The foreground is the full tile, not a pre-padded adaptive canvas:
 `flutter_launcher_icons` 0.14.4 wraps the adaptive foreground in a 16 % inset.
@@ -156,8 +172,8 @@ Run from the `app/` folder:
 | Command | What it does |
 | --- | --- |
 | `make client-identity` | `client-icons` and `client-splash` |
-| `make client-icons` | Runs `flutter_launcher_icons` for every flavor. The package only finds configs named `flutter_launcher_icons-<flavor>.yaml` in the app folder, so they are copied there for the run and removed afterwards. |
-| `make client-splash` | Runs `flutter_native_splash:create --path=app_identity/<flavor>/flutter_native_splash.yaml --flavor=<flavor>` for every flavor. |
+| `make client-icons` | Runs `flutter_launcher_icons` through fvm for every flavor. The package only finds configs named `flutter_launcher_icons-<flavor>.yaml` in the app folder, so they are copied there for the run and removed afterwards. The package also rewrites `ios/Runner.xcodeproj/project.pbxproj`; the icon set name already comes from `app_identity.xcconfig`, so the target restores the project file after the run. |
+| `make client-splash` | Runs, through fvm, `flutter_native_splash:create --path=app_identity/<flavor>/flutter_native_splash.yaml --flavor=<flavor>` for every flavor. |
 | `make client-xcode-dev`, `make client-xcode-prod` | `flutter build ios --config-only` for the flavor, so a build started from Xcode gets the matching Dart defines. Run it again after switching the flavor in Xcode. |
 
 Changing the name or bundle id needs no command: build again. Changing an icon
@@ -168,7 +184,9 @@ files.
 the production icons. Copy them again after regenerating the production icon:
 
 - `ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-<size>.png` from
-  `AppIcon-production.appiconset/AppIcon-production-<size>.png`;
+  `AppIcon-production.appiconset/AppIcon-production-<size>.png`; the sizes
+  the universal set no longer has (`@1x` of 20, 29, 40 and 76) are resized
+  from `AppIcon-production-1024x1024@1x.png`;
 - `android/app/src/main/res/mipmap-<density>/ic_launcher.png` from
   `android/app/src/production/res/mipmap-<density>/ic_launcher.png`.
 

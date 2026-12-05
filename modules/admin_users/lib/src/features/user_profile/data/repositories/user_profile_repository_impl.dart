@@ -1,5 +1,6 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_users/src/features/user_profile/data/datasources/user_profile_remote_data_source.dart';
+import 'package:admin_users/src/features/user_profile/data/datasources/user_tab_remote_data_source.dart';
 import 'package:admin_users/src/features/user_profile/data/mappers/user_profile_mapper.dart';
 import 'package:admin_users/src/features/user_profile/domain/entities/user_access_reason.dart';
 import 'package:admin_users/src/features/user_profile/domain/entities/user_profile.dart';
@@ -12,12 +13,13 @@ import 'package:injectable/injectable.dart';
 
 @LazySingleton(as: UserProfileRepository)
 class UserProfileRepositoryImpl implements UserProfileRepository {
-  UserProfileRepositoryImpl(this._remoteDataSource);
+  UserProfileRepositoryImpl(this._remoteDataSource, this._tabDataSource);
 
   /// Rows per page of a profile list.
   static const pageSize = 20;
 
   final UserProfileRemoteDataSource _remoteDataSource;
+  final UserTabRemoteDataSource _tabDataSource;
 
   @override
   FutureEither<UserProfile> getProfile({
@@ -45,7 +47,7 @@ class UserProfileRepositoryImpl implements UserProfileRepository {
   }) async {
     try {
       return Right(
-        await _remoteDataSource.loadTab(
+        await _tabDataSource.loadTab(
           userId: userId,
           tab: tab,
           page: page,
