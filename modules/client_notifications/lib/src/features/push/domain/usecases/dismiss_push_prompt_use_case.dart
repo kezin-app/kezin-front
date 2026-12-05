@@ -14,17 +14,15 @@ class DismissPushPromptUseCase extends UseCase<void, PushPrompt> {
 
   @override
   FutureEither<void> call(PushPrompt params) async {
-    try {
-      switch (params) {
-        case PushPrompt.explain:
-          await _store.markExplanationShown();
-        case PushPrompt.denied:
-          await _store.markDeniedBannerDismissed();
-        case PushPrompt.none:
-          break;
-      }
-    } on Object {
-      // Not kept: the prompt may come back at the next launch.
+    // A failed write is not shown: the prompt may come back at the next
+    // launch.
+    switch (params) {
+      case PushPrompt.explain:
+        await _store.markExplanationShown();
+      case PushPrompt.denied:
+        await _store.markDeniedBannerDismissed();
+      case PushPrompt.none:
+        break;
     }
     return const Right(null);
   }

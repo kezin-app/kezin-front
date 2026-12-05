@@ -22,13 +22,13 @@ class EnablePushUseCase extends UseCase<PushPrompt, NoParams> {
 
   @override
   FutureEither<PushPrompt> call(NoParams params) async {
-    final PushPermission permission;
-    try {
-      await _store.markExplanationShown();
-      permission = await _gateway.requestPermission();
-    } on Object {
-      return const Right(PushPrompt.none);
-    }
+    // When the device cannot keep the answer or ask the OS, nothing more is
+    // shown.
+    final shown = await _store.markExplanationShown();
+    if (shown.isLeft()) return const Right(PushPrompt.none);
+    final asked = await _gateway.requestPermission();
+    final permission = asked.fold<PushPermission?>((_) => null, (p) => p);
+    if (permission == null) return const Right(PushPrompt.none);
     await _sync(const SyncPushTokenParams());
     return Right(
       permission == PushPermission.denied ? PushPrompt.denied : PushPrompt.none,

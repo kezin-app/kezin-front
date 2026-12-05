@@ -7,6 +7,7 @@ import 'package:client_notifications/src/features/push/domain/entities/push_mess
 import 'package:client_notifications/src/features/push/domain/entities/push_permission.dart';
 import 'package:client_notifications/src/features/push/domain/gateways/push_gateway.dart';
 import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 
 /// Stands in for FCM until the Firebase apps and the APNs key exist
@@ -26,20 +27,23 @@ class InterimPushGateway implements PushGateway {
   final LocalStorage _storage;
 
   @override
-  Future<PushPermission> permission() async {
+  FutureEither<PushPermission> permission() => _guard('permission', () async {
     final raw = await _storage.read(key: permissionKey);
     return PushPermission.values.asNameMap()[raw] ?? PushPermission.notAsked;
-  }
+  });
 
   @override
-  Future<PushPermission> requestPermission() async {
-    const answer = PushPermission.granted;
-    await _storage.write(key: permissionKey, value: answer.name);
-    return answer;
-  }
+  FutureEither<PushPermission> requestPermission() =>
+      _guard('requestPermission', () async {
+        const answer = PushPermission.granted;
+        await _storage.write(key: permissionKey, value: answer.name);
+        return answer;
+      });
 
   @override
-  Future<String?> token() async {
+  FutureEither<String?> token() => _guard('token', _token);
+
+  Future<String?> _token() async {
     final kept = await _storage.read(key: tokenKey);
     if (kept != null) return kept;
     final random = Random.secure();
@@ -53,24 +57,37 @@ class InterimPushGateway implements PushGateway {
   }
 
   @override
-  Future<void> deleteToken() => _storage.delete(key: tokenKey);
+  FutureEither<Unit> deleteToken() => _guard('deleteToken', () async {
+    await _storage.delete(key: tokenKey);
+    return unit;
+  });
 
   @override
-  Stream<String> get tokenRefreshes => const Stream.empty();
+  StreamEither<String> get tokenRefreshes => const Stream.empty();
 
   @override
-  Stream<PushMessage> get foregroundMessages => const Stream.empty();
+  StreamEither<PushMessage> get foregroundMessages => const Stream.empty();
 
   @override
-  Stream<PushMessage> get openedMessages => const Stream.empty();
+  StreamEither<PushMessage> get openedMessages => const Stream.empty();
 
   @override
-  Stream<PushActionTap> get actionTaps => const Stream.empty();
+  StreamEither<PushActionTap> get actionTaps => const Stream.empty();
 
   @override
-  Future<PushMessage?> initialMessage() async => null;
+  FutureEither<PushMessage?> initialMessage() async => const Right(null);
 
   @override
-  Future<void> openSettings() =>
-      AppSettings.openAppSettings(type: AppSettingsType.notification);
+  FutureEither<Unit> openSettings() => _guard('openSettings', () async {
+    await AppSettings.openAppSettings(type: AppSettingsType.notification);
+    return unit;
+  });
+
+  FutureEither<T> _guard<T>(String operation, Future<T> Function() body) async {
+    try {
+      return Right(await body());
+    } on Object {
+      return Left(UnknownFailure(source: '$runtimeType.$operation'));
+    }
+  }
 }
