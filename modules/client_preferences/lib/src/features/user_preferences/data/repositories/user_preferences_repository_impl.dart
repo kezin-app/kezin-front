@@ -67,11 +67,8 @@ class UserPreferencesRepositoryImpl implements UserPreferencesRepository {
   /// The choice goes to `users_update_settings`; a guest, or no connection,
   /// keeps the choice on the device only.
   Future<void> _pushLanguage(UserLanguage? language) async {
-    try {
-      await _languageSync.push(language?.languageCode);
-    } on Object {
-      return;
-    }
+    // A failure is ignored: the choice stays on the device.
+    await _languageSync.push(language?.languageCode);
   }
 
   Future<UserLanguage?> _readLocalLanguage() async {

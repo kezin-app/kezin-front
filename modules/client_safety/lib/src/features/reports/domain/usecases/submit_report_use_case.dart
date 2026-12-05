@@ -35,34 +35,30 @@ class SubmitReportUseCase extends UseCase<SubmitReportOutcome, ReportDraft> {
 
   @override
   FutureEither<SubmitReportOutcome> call(ReportDraft params) async {
-    try {
-      final sent = await send(params);
-      return await sent.fold(
-        (failure) async {
-          if (failure is NoConnectionFailure || failure is TimeoutFailure) {
-            final queued = await _pending.add(params);
-            return queued.fold<Either<Failure, SubmitReportOutcome>>(
-              Left.new,
-              (_) => const Right(ReportQueued()),
-            );
-          }
-          unawaited(
-            Analytics.track(ReportsUseCaseEvent.failure('submit', failure)),
+    final sent = await send(params);
+    return await sent.fold(
+      (failure) async {
+        if (failure is NoConnectionFailure || failure is TimeoutFailure) {
+          final queued = await _pending.add(params);
+          return queued.fold<Either<Failure, SubmitReportOutcome>>(
+            Left.new,
+            (_) => const Right(ReportQueued()),
           );
-          return Left(failure);
-        },
-        (receipt) async {
-          // "Also block" is a separate call (R6); a failed block does not
-          // undo the report, and the user can block from the profile.
-          final blockId = params.alsoBlockUserId;
-          final blocked =
-              blockId != null && (await _blocker.block(blockId)).isRight();
-          return Right(ReportSent(receipt, blocked: blocked));
-        },
-      );
-    } on Object {
-      return Left(UnknownFailure(source: '$runtimeType'));
-    }
+        }
+        unawaited(
+          Analytics.track(ReportsUseCaseEvent.failure('submit', failure)),
+        );
+        return Left(failure);
+      },
+      (receipt) async {
+        // "Also block" is a separate call (R6); a failed block does not
+        // undo the report, and the user can block from the profile.
+        final blockId = params.alsoBlockUserId;
+        final blocked =
+            blockId != null && (await _blocker.block(blockId)).isRight();
+        return Right(ReportSent(receipt, blocked: blocked));
+      },
+    );
   }
 
   /// Uploads the evidence and creates the case; counts a new case.

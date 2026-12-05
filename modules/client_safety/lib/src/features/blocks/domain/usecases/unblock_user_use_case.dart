@@ -15,17 +15,13 @@ class UnblockUserUseCase extends UseCase<Unit, String> {
 
   @override
   FutureEither<Unit> call(String params) async {
-    try {
-      final result = await _repository.delete(params);
-      result.fold(
-        (failure) => unawaited(
-          Analytics.track(BlocksUseCaseEvent.failure('unblock', failure)),
-        ),
-        (_) {},
-      );
-      return result;
-    } on Object {
-      return Left(UnknownFailure(source: '$runtimeType'));
-    }
+    final result = await _repository.delete(params);
+    result.fold(
+      (failure) => unawaited(
+        Analytics.track(BlocksUseCaseEvent.failure('unblock', failure)),
+      ),
+      (_) {},
+    );
+    return result;
   }
 }

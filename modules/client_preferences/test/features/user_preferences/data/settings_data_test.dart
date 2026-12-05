@@ -147,7 +147,9 @@ void main() {
           (_) async => _settings(),
         );
 
-        await InterfaceLanguageSyncImpl(remote).push(code);
+        final result = await InterfaceLanguageSyncImpl(remote).push(code);
+
+        expect(result.isRight(), isTrue);
 
         final request =
             verify(() => remote.updateSettings(captureAny())).captured.single
@@ -155,5 +157,13 @@ void main() {
         expect(request.toJson(), {'interface_language': expected});
       });
     }
+
+    test('a server that cannot be reached is a failure', () async {
+      when(() => remote.updateSettings(any())).thenThrow(Exception('offline'));
+
+      final result = await InterfaceLanguageSyncImpl(remote).push('ru');
+
+      expect(result.isLeft(), isTrue);
+    });
   });
 }
