@@ -106,8 +106,9 @@ void main() {
     });
 
     test('a dismissed version stays hidden, a newer one shows (A23)', () async {
-      when(() => dismissal.read())
-          .thenAnswer((_) async => const Right('1.4.0'));
+      when(
+        () => dismissal.read(),
+      ).thenAnswer((_) async => const Right('1.4.0'));
       answer(_gate(AppUpdateKind.optional));
       expect(
         await at(start),
@@ -115,8 +116,9 @@ void main() {
       );
 
       // The cached gate is re-judged against the dismissal.
-      when(() => dismissal.read())
-          .thenAnswer((_) async => const Right('1.3.0'));
+      when(
+        () => dismissal.read(),
+      ).thenAnswer((_) async => const Right('1.3.0'));
       expect(
         await at(start),
         const Right<Failure, AppUpdate>(
@@ -126,8 +128,9 @@ void main() {
     });
 
     test('a new latest version shows after an older dismissal', () async {
-      when(() => dismissal.read())
-          .thenAnswer((_) async => const Right('1.4.0'));
+      when(
+        () => dismissal.read(),
+      ).thenAnswer((_) async => const Right('1.4.0'));
       answer(_gate(AppUpdateKind.optional, latest: '1.5.0'));
 
       expect(
@@ -139,8 +142,9 @@ void main() {
     });
 
     test('a dismissal never hides a mandatory update', () async {
-      when(() => dismissal.read())
-          .thenAnswer((_) async => const Right('1.4.0'));
+      when(
+        () => dismissal.read(),
+      ).thenAnswer((_) async => const Right('1.4.0'));
       answer(_gate(AppUpdateKind.mandatory));
 
       expect(
@@ -275,7 +279,9 @@ void main() {
     });
 
     test('opens the store page', () async {
-      when(() => opener.open(any())).thenAnswer((_) async => const Right(unit));
+      when(
+        () => opener.open(any()),
+      ).thenAnswer((_) async => const Right(unit));
 
       expect(await useCase(_storeUrl), const Right<Failure, Unit>(unit));
       verify(() => opener.open(Uri.parse(_storeUrl))).called(1);
@@ -303,7 +309,9 @@ void main() {
     });
 
     test('a store scheme opens only on its own platform', () async {
-      when(() => opener.open(any())).thenAnswer((_) async => const Right(unit));
+      when(
+        () => opener.open(any()),
+      ).thenAnswer((_) async => const Right(unit));
       const cases = {
         'itms-apps://apps.apple.com/app/id1': TargetPlatform.iOS,
         'market://details?id=kz.kezin': TargetPlatform.android,
@@ -332,8 +340,9 @@ void main() {
       config = _MockConfig();
       dismissal = _MockDismissal();
       when(() => dismissal.read()).thenAnswer((_) async => const Right(null));
-      when(() => dismissal.write(any()))
-          .thenAnswer((_) async => const Right(unit));
+      when(
+        () => dismissal.write(any()),
+      ).thenAnswer((_) async => const Right(unit));
       useCase = LoadAppUpdateUseCase(config, dismissal);
     });
 

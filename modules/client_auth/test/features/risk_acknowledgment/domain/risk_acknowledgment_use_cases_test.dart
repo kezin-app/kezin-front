@@ -49,9 +49,9 @@ void main() {
     );
   });
 
-  void state(Either<Failure, RiskAcknowledgmentState> result) =>
-      when(() => repository.getState(AcknowledgmentKind.participant))
-          .thenAnswer((_) async => result);
+  void state(Either<Failure, RiskAcknowledgmentState> result) => when(
+    () => repository.getState(AcknowledgmentKind.participant),
+  ).thenAnswer((_) async => result);
 
   group('EnsureBeforeFirstJoinUseCase', () {
     test('a current acknowledgment shows nothing (AC15)', () async {
@@ -84,7 +84,9 @@ void main() {
 
     test('the phone check runs before the acknowledgment', () async {
       state(const Right(staleState));
-      when(() => prompt.show(any())).thenAnswer((_) async => const Right(true));
+      when(
+        () => prompt.show(any()),
+      ).thenAnswer((_) async => const Right(true));
 
       await ensure(AcknowledgmentKind.participant);
 
@@ -97,7 +99,9 @@ void main() {
 
     test('an outdated acknowledgment is shown, accepted: cleared', () async {
       state(const Right(staleState));
-      when(() => prompt.show(any())).thenAnswer((_) async => const Right(true));
+      when(
+        () => prompt.show(any()),
+      ).thenAnswer((_) async => const Right(true));
 
       final result = await ensure(AcknowledgmentKind.participant);
 
@@ -111,8 +115,9 @@ void main() {
 
     test('a screen that cannot open declines the gate', () async {
       state(const Right(staleState));
-      when(() => prompt.show(any()))
-          .thenAnswer((_) async => const Left(UnknownFailure(source: 'test')));
+      when(
+        () => prompt.show(any()),
+      ).thenAnswer((_) async => const Left(UnknownFailure(source: 'test')));
 
       final result = await ensure(AcknowledgmentKind.participant);
 
@@ -126,8 +131,9 @@ void main() {
 
     test('declining the acknowledgment declines the gate (A21)', () async {
       state(const Right(staleState));
-      when(() => prompt.show(any()))
-          .thenAnswer((_) async => const Right(false));
+      when(
+        () => prompt.show(any()),
+      ).thenAnswer((_) async => const Right(false));
 
       final result = await ensure(AcknowledgmentKind.participant);
 
@@ -158,8 +164,9 @@ void main() {
     );
 
     test('sends the shown versions', () async {
-      when(() => repository.accept(any(), any()))
-          .thenAnswer((_) async => const Right(unit));
+      when(
+        () => repository.accept(any(), any()),
+      ).thenAnswer((_) async => const Right(unit));
 
       final result = await AcceptRiskAcknowledgmentUseCase(repository)(params);
 
@@ -174,8 +181,9 @@ void main() {
 
     test('a failure is tracked once and returned', () async {
       const failure = NoConnectionFailure(source: 'test');
-      when(() => repository.accept(any(), any()))
-          .thenAnswer((_) async => const Left(failure));
+      when(
+        () => repository.accept(any(), any()),
+      ).thenAnswer((_) async => const Left(failure));
 
       final result = await AcceptRiskAcknowledgmentUseCase(repository)(params);
 

@@ -21,7 +21,9 @@ class GetRiskAcknowledgmentUseCase
     final result = await _repository.getState(params);
     result.fold(
       (failure) => unawaited(
-        Analytics.track(RiskAcknowledgmentUseCaseEvent.failure('get', failure)),
+        Analytics.track(
+          RiskAcknowledgmentUseCaseEvent.failure('get', failure),
+        ),
       ),
       (_) {},
     );

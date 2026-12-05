@@ -81,7 +81,10 @@ void main() {
     await save(const PendingDestination.tab(ClientMainTab.myEvents));
     await save(const PendingAction(type: 'create_event'));
 
-    expect(await at(savedAt, take), const PendingAction(type: 'create_event'));
+    expect(
+      await at(savedAt, take),
+      const PendingAction(type: 'create_event'),
+    );
     expect(await at(savedAt, take), isNull);
   });
 
@@ -127,7 +130,10 @@ void main() {
   test('25 hours old is discarded', () async {
     await save(const PendingAction(type: 'create_event'));
 
-    expect(await at(savedAt.add(const Duration(hours: 25)), take), isNull);
+    expect(
+      await at(savedAt.add(const Duration(hours: 25)), take),
+      isNull,
+    );
   });
 
   for (final raw in [
