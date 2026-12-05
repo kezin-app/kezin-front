@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:client_notifications/src/common/domain/push_received_signal.dart';
+import 'package:client_notifications/src/common/domain/rules/resolve_notification_target.dart';
 import 'package:client_notifications/src/common/presentation/extensions/client_notifications_context_x.dart';
 import 'package:client_notifications/src/features/notification_center/domain/entities/app_notification.dart';
 import 'package:client_notifications/src/features/notification_center/presentation/blocs/notification_center_bloc.dart';
@@ -83,7 +84,8 @@ class _CenterBody extends StatelessWidget {
         listener: (context, state) {
           final contract = state.opening;
           if (contract == null) return;
-          context.openClientRoute(contract);
+          final registry = context.read<ClientRouteRegistry>();
+          registry.open(openableNotificationRoute(contract, registry.canOpen));
           context.read<NotificationCenterBloc>().add(
             const NotificationOpenHandled(),
           );

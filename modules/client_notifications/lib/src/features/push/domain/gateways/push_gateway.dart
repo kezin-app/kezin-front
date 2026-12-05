@@ -1,3 +1,4 @@
+import 'package:client_notifications/src/features/push/domain/entities/push_action_tap.dart';
 import 'package:client_notifications/src/features/push/domain/entities/push_message.dart';
 import 'package:client_notifications/src/features/push/domain/entities/push_permission.dart';
 
@@ -25,6 +26,10 @@ abstract interface class PushGateway {
 
   /// Pushes the user tapped while the app was running or in the background.
   Stream<PushMessage> get openedMessages;
+
+  /// Inline actions tapped on a push (N6 "I'm coming"), delivered to the
+  /// app without opening a screen.
+  Stream<PushActionTap> get actionTaps;
 
   /// The push whose tap started the app, once; null otherwise.
   Future<PushMessage?> initialMessage();

@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:client_notifications/src/common/domain/entities/notification_target.dart';
 import 'package:client_notifications/src/common/domain/entities/notification_type.dart';
 import 'package:client_notifications/src/common/domain/repositories/notification_read_state.dart';
+import 'package:client_notifications/src/common/domain/rules/resolve_notification_target.dart';
+import 'package:client_notifications/src/features/push/domain/entities/push_action_tap.dart';
 import 'package:client_notifications/src/features/push/domain/entities/push_message.dart';
 import 'package:client_notifications/src/features/push/domain/entities/push_permission.dart';
 import 'package:client_notifications/src/features/push/domain/entities/push_prompt.dart';
@@ -12,6 +14,7 @@ import 'package:client_notifications/src/features/push/domain/repositories/push_
 import 'package:client_notifications/src/features/push/domain/usecases/enable_push_use_case.dart';
 import 'package:client_notifications/src/features/push/domain/usecases/get_push_prompt_use_case.dart';
 import 'package:client_notifications/src/features/push/domain/usecases/sync_push_token_use_case.dart';
+import 'package:client_notifications/src/features/push/domain/usecases/watch_push_actions_use_case.dart';
 import 'package:client_notifications/src/features/push/domain/usecases/watch_push_opens_use_case.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
@@ -23,12 +26,24 @@ class _MockTokens extends Mock implements PushTokenRepository {}
 
 class _MockNotifications extends Mock implements NotificationReadState {}
 
+class _FakeConfirmer implements AttendanceConfirmer {
+  bool succeeds = true;
+  final confirmed = <String>[];
+
+  @override
+  Future<bool> confirm(String eventId) async {
+    confirmed.add(eventId);
+    return succeeds;
+  }
+}
+
 class _FakeGateway implements PushGateway {
   PushPermission current = PushPermission.notAsked;
   PushPermission answer = PushPermission.granted;
   String? deviceToken = 'device-token-0001';
   PushMessage? initial;
   final opened = StreamController<PushMessage>();
+  final actions = StreamController<PushActionTap>();
   int requests = 0;
 
   @override
@@ -54,6 +69,9 @@ class _FakeGateway implements PushGateway {
 
   @override
   Stream<PushMessage> get openedMessages => opened.stream;
+
+  @override
+  Stream<PushActionTap> get actionTaps => actions.stream;
 
   @override
   Future<PushMessage?> initialMessage() async => initial;
@@ -280,5 +298,90 @@ void main() {
       verifyNever(() => notifications.markRead(any()));
       await subscription.cancel();
     });
+  });
+
+  group('WatchPushActionsUseCase', () {
+    late _MockNotifications notifications;
+    late _FakeConfirmer confirmer;
+    const reminder = PushMessage(
+      notificationId: 'n-6',
+      type: NotificationType.reminder24h,
+      target: NotificationTarget(
+        type: NotificationTargetType.event,
+        eventId: 'e-6',
+      ),
+    );
+
+    setUp(() {
+      notifications = _MockNotifications();
+      confirmer = _FakeConfirmer();
+      when(
+        () => notifications.markRead(any()),
+      ).thenAnswer((_) async => const Right(0));
+    });
+
+    Future<List<ClientRouteContract>> run(
+      List<PushActionTap> taps, {
+      bool signedIn = true,
+    }) async {
+      final opened = <ClientRouteContract>[];
+      final subscription = WatchPushActionsUseCase(
+        gateway,
+        confirmer,
+        notifications,
+      )(signedIn: () => signedIn).listen(opened.add);
+      taps.forEach(gateway.actions.add);
+      await pumpEventQueue();
+      await subscription.cancel();
+      return opened;
+    }
+
+    test('"I\'m coming" confirms without opening anything (AC3)', () async {
+      final opened = await run(const [
+        PushActionTap(action: PushAction.confirmAttendance, message: reminder),
+      ]);
+
+      expect(opened, isEmpty);
+      expect(confirmer.confirmed, ['e-6']);
+      verify(() => notifications.markRead('n-6')).called(1);
+    });
+
+    test('a failed confirmation opens the event page', () async {
+      confirmer.succeeds = false;
+
+      final opened = await run(const [
+        PushActionTap(action: PushAction.confirmAttendance, message: reminder),
+      ]);
+
+      expect(opened, const [EventRouteContract('e-6')]);
+      verifyNever(() => notifications.markRead(any()));
+    });
+
+    test('signed out, the event page opens without a confirmation', () async {
+      final opened = await run(const [
+        PushActionTap(action: PushAction.confirmAttendance, message: reminder),
+      ], signedIn: false);
+
+      expect(opened, const [EventRouteContract('e-6')]);
+      expect(confirmer.confirmed, isEmpty);
+    });
+
+    test('turning marketing off opens the notification settings', () async {
+      final opened = await run(const [
+        PushActionTap(action: PushAction.turnOffMarketing, message: reminder),
+      ]);
+
+      expect(opened, const [NotificationSettingsRouteContract()]);
+    });
+  });
+
+  test('"Who was there" opens the event page while it has no opener', () {
+    const checkOff = EventCheckOffRouteContract('e-15');
+
+    expect(
+      openableNotificationRoute(checkOff, (_) => false),
+      const EventRouteContract('e-15'),
+    );
+    expect(openableNotificationRoute(checkOff, (_) => true), checkOff);
   });
 }
