@@ -296,19 +296,24 @@ class EventEditorPhotoAddTile extends StatelessWidget {
           ),
           child: Padding(
             padding: const EdgeInsets.all(KezinSpacing.spacing8),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              spacing: KezinSpacing.spacing8,
-              children: [
-                KezinIcon(KezinIcons.add, color: scheme.onSurfaceVariant),
-                Text(
-                  context.l10n.eventEditorPhotosAdd,
-                  textAlign: TextAlign.center,
-                  style: context.kezinText.labelLarge?.copyWith(
-                    color: scheme.onSurfaceVariant,
+            // The tile stays square: at the largest text sizes the content
+            // scales down to fit instead of overflowing.
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                spacing: KezinSpacing.spacing8,
+                children: [
+                  KezinIcon(KezinIcons.add, color: scheme.onSurfaceVariant),
+                  Text(
+                    context.l10n.eventEditorPhotosAdd,
+                    textAlign: TextAlign.center,
+                    style: context.kezinText.labelLarge?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

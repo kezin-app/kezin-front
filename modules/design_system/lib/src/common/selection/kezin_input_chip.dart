@@ -121,9 +121,11 @@ class _RemoveTarget extends StatelessWidget {
       enabled: true,
       onTap: onRemoved,
       semanticLabel: context.designL10n.chipRemove(label),
-      // KezinRemoveHitArea gives the 48 × 48 area; widening here too would
-      // reach over the label.
-      touchTarget: Size.zero,
+      // KezinRemoveHitArea routes taps in the 48 × 48 area; here it only
+      // sets the semantics bounds to that same area, which starts at the
+      // glyph and never reaches over the label.
+      touchTargetAlignment: AlignmentDirectional.centerStart,
+      touchTargetWidensHitTest: false,
       child: const KezinIcon(KezinIcons.close),
     );
   }

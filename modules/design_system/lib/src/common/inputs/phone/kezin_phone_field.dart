@@ -264,7 +264,6 @@ class _CountryButton extends StatelessWidget {
     final l10n = DesignSystemLocalizations.of(context);
     return KezinTouchTarget(
       child: Semantics(
-        container: true,
         button: true,
         enabled: onPressed != null,
         label: l10n.phoneCountryCode,

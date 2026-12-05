@@ -78,6 +78,7 @@ FeedCard feedCard({
   int joined = 4,
   FeedViewerStatus viewerStatus = FeedViewerStatus.none,
   int? waitlistPosition,
+  bool withCover = true,
   FeedOrganizer? organizer = const FeedOrganizer(
     userId: 'u-9',
     name: 'Aida Nur',
@@ -91,7 +92,9 @@ FeedCard feedCard({
   startAt: DateTime.utc(2026, 12, 6, 3),
   endAt: DateTime.utc(2026, 12, 6, 8),
   group: group,
-  cover: const FeedImage(url: '/media/hike.jpg', altText: 'The trail'),
+  cover: withCover
+      ? const FeedImage(url: '/media/hike.jpg', altText: 'The trail')
+      : null,
   categoryName: 'Hiking',
   cityName: 'Almaty',
   districtName: 'Medeu',

@@ -20,6 +20,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared/shared.dart';
 
+import '../../../../../design_system/test/support/accessibility_guidelines.dart';
 import '../../../../../design_system/test/support/package_assets.dart';
 import '../support/event_page_fixtures.dart';
 
@@ -61,7 +62,7 @@ void main() {
     VoidCallback onUnavailable,
   ) {
     mapMarkers = markers;
-    return Row(
+    return Wrap(
       children: [
         for (final marker in markers)
           KezinMapMarker(
@@ -490,6 +491,30 @@ void main() {
         routeUri(point, platform: TargetPlatform.iOS).toString(),
         'https://maps.apple.com/?daddr=43.15%2C77.06',
       );
+    });
+  });
+
+  group('accessibility (NFR-06)', () {
+    testWidgets('meets the tap-target, label and contrast guidelines', (
+      tester,
+    ) async {
+      answer(Right(eventDetail()));
+      await pump(tester);
+
+      await expectAccessibilityGuidelines(tester);
+    });
+
+    testWidgets('reflows without clipping at 200 % text on a phone width', (
+      tester,
+    ) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      answer(Right(eventDetail()));
+      await pump(tester);
+      tester.view.physicalSize = Size(360, tester.view.physicalSize.height);
+      await tester.pump();
+
+      expect(tester.takeException(), isNull);
     });
   });
 }

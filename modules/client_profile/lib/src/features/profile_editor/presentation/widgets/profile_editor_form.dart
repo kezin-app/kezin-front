@@ -59,6 +59,9 @@ class _ProfileEditorFormState extends State<ProfileEditorForm> {
     };
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
+      // Tapping outside a field hides the keyboard; not an action to
+      // announce.
+      excludeFromSemantics: true,
       onTap: () => FocusScope.of(context).unfocus(),
       child: ListView(
         padding: const EdgeInsets.all(KezinSpacing.spacing16),

@@ -20,6 +20,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared/shared.dart';
 
+import '../../../../../design_system/test/support/accessibility_guidelines.dart';
 import '../../../../../design_system/test/support/package_assets.dart';
 import '../support/event_editor_fixtures.dart';
 
@@ -497,4 +498,32 @@ void main() {
       expect(shown, isNot(matches(_forbidden[locale] ?? RegExp(''))));
     });
   }
+
+  group('accessibility (NFR-06)', () {
+    testWidgets('meets the tap-target, label and contrast guidelines', (
+      tester,
+    ) async {
+      await pumpForm(
+        tester,
+        validDraft().copyWith(startAt: testNow.add(const Duration(days: 3))),
+      );
+
+      await expectAccessibilityGuidelines(tester);
+    });
+
+    testWidgets('reflows without clipping at 200 % text on a phone width', (
+      tester,
+    ) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await pumpForm(
+        tester,
+        validDraft().copyWith(startAt: testNow.add(const Duration(days: 3))),
+      );
+      tester.view.physicalSize = Size(360, tester.view.physicalSize.height);
+      await tester.pump();
+
+      expect(tester.takeException(), isNull);
+    });
+  });
 }
