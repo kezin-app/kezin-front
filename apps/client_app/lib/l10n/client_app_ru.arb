@@ -30,7 +30,7 @@
   "profilePreferencesAppearance": "Внешний вид",
   "profilePreferencesLanguage": "Язык",
   "profilePreferencesDevices": "Устройства",
-  "profileSupportFaq": "FAQ",
+  "profileSupportFaq": "Частые вопросы",
   "profileSupportSupport": "Поддержка",
   "appVersionWithBuild": "Версия {version} ({buildNumber})",
   "@appVersionWithBuild": {
