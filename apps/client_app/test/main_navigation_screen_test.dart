@@ -24,6 +24,7 @@ import 'package:client_auth/src/features/registration/domain/entities/legal_docu
 import 'package:client_auth/src/features/registration/domain/entities/registration_data.dart';
 import 'package:client_auth/src/features/registration/presentation/blocs/registration/registration_bloc.dart';
 import 'package:client_feed/client_feed.dart';
+import 'package:client_feed/src/features/feed/presentation/blocs/feed_save/feed_save_bloc.dart';
 import 'package:client_notifications/client_notifications.dart';
 import 'package:client_plans/client_plans.dart';
 import 'package:client_plans/src/features/my_events/domain/entities/plan_item.dart';
@@ -53,6 +54,8 @@ class _MockFeedBloc extends Mock implements FeedBloc {}
 class _MockFeedModeBloc extends Mock implements FeedModeBloc {}
 
 class _MockFeedFiltersBloc extends Mock implements FeedFiltersBloc {}
+
+class _MockFeedSaveBloc extends Mock implements FeedSaveBloc {}
 
 class _MockFilterOptionsBloc extends Mock implements FilterOptionsBloc {}
 
@@ -87,6 +90,7 @@ final _signedIn = UserState(
 void main() {
   setUpAll(() {
     registerFallbackValue(const FeedEvent.started());
+    registerFallbackValue(const FeedSaveEvent.toggled('e', saved: true));
     registerFallbackValue(const NotificationCenterStarted());
     registerFallbackValue(const MyEventsListEvent.loaded());
     registerFallbackValue(const SavedEventsEvent.loaded());
@@ -153,6 +157,13 @@ void main() {
     when(feedFiltersBloc.close).thenAnswer((_) async {});
     when(() => feedFiltersBloc.add(any())).thenReturn(null);
     GetIt.instance.registerSingleton<FeedFiltersBloc>(feedFiltersBloc);
+    // The feed cards' Save toggle (M-08) owns a bloc from DI; it stays idle.
+    final feedSaveBloc = _MockFeedSaveBloc();
+    when(() => feedSaveBloc.state).thenReturn(const FeedSaveState());
+    when(() => feedSaveBloc.stream).thenAnswer((_) => const Stream.empty());
+    when(feedSaveBloc.close).thenAnswer((_) async {});
+    when(() => feedSaveBloc.add(any())).thenReturn(null);
+    GetIt.instance.registerSingleton<FeedSaveBloc>(feedSaveBloc);
     final filterOptionsBloc = _MockFilterOptionsBloc();
     when(() => filterOptionsBloc.state).thenReturn(const FilterOptionsState());
     when(
