@@ -83,7 +83,7 @@
   "actionLogFiltersSubtitle": "Narrow the log by actor, object, case or time.",
   "actionLogFilterActor": "Actor",
   "actionLogFilterAction": "Action",
-  "actionLogFilterActionHelper": "Part of the code, for example reports.case.",
+  "actionLogFilterActionHelper": "The whole code, for example reports.case.replied.",
   "actionLogFilterModule": "Module",
   "actionLogFilterObjectType": "Object type",
   "actionLogFilterObjectId": "Object",

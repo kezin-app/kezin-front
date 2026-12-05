@@ -59,7 +59,7 @@
   "actionLogFiltersSubtitle": "Сузьте журнал по исполнителю, объекту, делу или времени.",
   "actionLogFilterActor": "Исполнитель",
   "actionLogFilterAction": "Действие",
-  "actionLogFilterActionHelper": "Часть кода, например reports.case.",
+  "actionLogFilterActionHelper": "Полный код, например reports.case.replied.",
   "actionLogFilterModule": "Модуль",
   "actionLogFilterObjectType": "Тип объекта",
   "actionLogFilterObjectId": "Объект",

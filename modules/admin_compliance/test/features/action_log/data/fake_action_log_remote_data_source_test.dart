@@ -73,11 +73,10 @@ void main() {
     );
     final byCase = await list(caseId: FakeLogSeed.caseId);
     expect(byCase.items.every((e) => e.caseId == FakeLogSeed.caseId), isTrue);
-    final byAction = await list(action: 'legal_documents');
-    expect(
-      byAction.items.every((e) => e.action.contains('legal_documents')),
-      isTrue,
-    );
+    const code = 'legal_documents.version.announced';
+    final byAction = await list(action: code);
+    expect(byAction.items, isNotEmpty);
+    expect(byAction.items.every((e) => e.action == code), isTrue);
     final recent = await list(
       from: fixtureNow.subtract(const Duration(hours: 10)).toIso8601String(),
     );

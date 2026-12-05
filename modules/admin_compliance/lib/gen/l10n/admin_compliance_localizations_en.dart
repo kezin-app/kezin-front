@@ -207,7 +207,7 @@ class AdminComplianceLocalizationsEn extends AdminComplianceLocalizations {
 
   @override
   String get actionLogFilterActionHelper =>
-      'Part of the code, for example reports.case.';
+      'The whole code, for example reports.case.replied.';
 
   @override
   String get actionLogFilterModule => 'Module';
