@@ -7,33 +7,39 @@ import 'package:client_events/src/features/event_editor/presentation/helpers/pla
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The photos of the event (BRQ-04 R7, A17): up to 5, each with a mandatory
-/// description (alt text); the first is the cover.
+/// The photos of the event (BRQ-04 R7): up to 5, the first is the cover,
+/// and one optional description (alt text) for all of them (founder
+/// decision 2026-12-05, replaces the per-photo description of A17).
 ///
 /// The photos sit in one horizontally scrolling row of square thumbnails,
 /// followed by a tile per upload in flight and the add tile while fewer
-/// than 5 are there. Tapping a thumbnail selects it; the description field
-/// and the move and remove actions of the selected photo show below the
-/// row. A thumbnail whose description is missing (after Publish) or too
-/// long shows the error state; Publish selects the first such photo. A
-/// refused upload shows its reason under the row until dismissed.
+/// than 5 are there. Tapping a thumbnail selects it; the move and remove
+/// actions of the selected photo show below the row, then the description
+/// field of the photos. A refused upload shows its reason under the row
+/// until dismissed.
 class EventEditorPhotosSection extends StatefulWidget {
   const EventEditorPhotosSection({
     required this.photos,
+    required this.altText,
     required this.uploads,
-    required this.showAllIssues,
     required this.onChanged,
+    required this.onAltTextChanged,
     required this.onAdd,
     required this.onDismissUpload,
+    this.altTextError,
     super.key,
   });
 
   final List<DraftPhoto> photos;
+
+  /// The one description of all [photos].
+  final String altText;
   final List<PhotoUpload> uploads;
 
-  /// Photos without a description show their error (after Publish).
-  final bool showAllIssues;
+  /// The error of the description (too long), or null.
+  final String? altTextError;
   final ValueChanged<List<DraftPhoto>> onChanged;
+  final ValueChanged<String> onAltTextChanged;
   final VoidCallback onAdd;
   final ValueChanged<String> onDismissUpload;
 
@@ -46,27 +52,6 @@ class _EventEditorPhotosSectionState extends State<EventEditorPhotosSection> {
   /// The media id of the selected photo; null (or an id no longer in the
   /// list) falls back to the first photo.
   String? _selectedId;
-
-  @override
-  void initState() {
-    super.initState();
-    if (widget.showAllIssues) _selectFirstIssue();
-  }
-
-  @override
-  void didUpdateWidget(EventEditorPhotosSection oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (widget.showAllIssues && !oldWidget.showAllIssues) _selectFirstIssue();
-  }
-
-  void _selectFirstIssue() {
-    for (final photo in widget.photos) {
-      if (_hasIssue(photo, showAllIssues: true)) {
-        _selectedId = photo.mediaId;
-        return;
-      }
-    }
-  }
 
   int get _selectedIndex {
     final index = widget.photos.indexWhere((p) => p.mediaId == _selectedId);
@@ -108,6 +93,7 @@ class _EventEditorPhotosSectionState extends State<EventEditorPhotosSection> {
     final canAdd =
         photos.length + widget.uploads.length < EventDraftRules.photoMax;
     final selectedIndex = _selectedIndex;
+    final alt = widget.altText.trim();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: KezinSpacing.spacing12,
@@ -127,12 +113,9 @@ class _EventEditorPhotosSectionState extends State<EventEditorPhotosSection> {
                   EventEditorPhotoThumbnail(
                     key: ValueKey(photo.mediaId),
                     photo: photo,
+                    alt: alt,
                     isCover: index == 0,
                     selected: index == selectedIndex,
-                    hasIssue: _hasIssue(
-                      photo,
-                      showAllIssues: widget.showAllIssues,
-                    ),
                     fallbackLabel: l10n.eventEditorPhotoPosition(
                       index + 1,
                       photos.length,
@@ -156,15 +139,8 @@ class _EventEditorPhotosSectionState extends State<EventEditorPhotosSection> {
             primaryActionLabel: l10n.eventEditorPhotoDismiss,
             onPrimaryAction: () => widget.onDismissUpload(upload.localId),
           ),
-        if (photos.isNotEmpty)
-          EventEditorPhotoDetails(
-            key: ValueKey(photos[selectedIndex].mediaId),
-            photo: photos[selectedIndex],
-            showAllIssues: widget.showAllIssues,
-            onAltChanged: (value) => widget.onChanged([
-              for (final (i, item) in photos.indexed)
-                if (i == selectedIndex) item.withAltText(value) else item,
-            ]),
+        if (photos.isNotEmpty) ...[
+          EventEditorPhotoActions(
             onMoveLeft: selectedIndex == 0
                 ? null
                 : () => _move(selectedIndex, -1),
@@ -173,13 +149,15 @@ class _EventEditorPhotosSectionState extends State<EventEditorPhotosSection> {
                 : () => _move(selectedIndex, 1),
             onRemove: () => _remove(selectedIndex),
           ),
+          EventEditorPhotosAltField(
+            value: widget.altText,
+            errorText: widget.altTextError,
+            onChanged: widget.onAltTextChanged,
+          ),
+        ],
       ],
     );
   }
-
-  static bool _hasIssue(DraftPhoto photo, {required bool showAllIssues}) =>
-      photo.altText.length > EventDraftRules.altTextMax ||
-      (showAllIssues && photo.altText.trim().isEmpty);
 
   static String _refusalText(BuildContext context, PhotoUpload upload) {
     final l10n = context.l10n;
@@ -194,24 +172,25 @@ class _EventEditorPhotosSectionState extends State<EventEditorPhotosSection> {
   }
 }
 
-/// A square photo thumbnail of the row: the cover label on the first, an
-/// outline in `Primary` when selected and in `Error` (with the error icon)
-/// when its description is missing or too long.
+/// A square photo thumbnail of the row: the cover label on the first and an
+/// outline in `Primary` when selected.
 class EventEditorPhotoThumbnail extends StatelessWidget {
   const EventEditorPhotoThumbnail({
     required this.photo,
+    required this.alt,
     required this.isCover,
     required this.selected,
-    required this.hasIssue,
     required this.fallbackLabel,
     required this.onTap,
     super.key,
   });
 
   final DraftPhoto photo;
+
+  /// The shared description of the photos, trimmed; empty when none.
+  final String alt;
   final bool isCover;
   final bool selected;
-  final bool hasIssue;
 
   /// Names a thumbnail whose photo has no description yet.
   final String fallbackLabel;
@@ -220,12 +199,7 @@ class EventEditorPhotoThumbnail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = context.kezinColors;
-    final alt = photo.altText.trim();
-    final outline = hasIssue
-        ? scheme.error
-        : selected
-        ? scheme.primary
-        : null;
+    final outline = selected ? scheme.primary : null;
     return Semantics(
       label: alt.isEmpty ? fallbackLabel : null,
       child: KezinPressable(
@@ -265,14 +239,6 @@ class EventEditorPhotoThumbnail extends StatelessWidget {
                   bottom: KezinSpacing.spacing8,
                   child: KezinStatusLabel(
                     label: context.l10n.eventEditorPhotoCover,
-                  ),
-                ),
-              if (hasIssue)
-                PositionedDirectional(
-                  top: KezinSpacing.spacing8,
-                  end: KezinSpacing.spacing8,
-                  child: ExcludeSemantics(
-                    child: KezinIcon(KezinIcons.error, color: scheme.error),
                   ),
                 ),
             ],
@@ -351,33 +317,69 @@ class EventEditorPhotoAddTile extends StatelessWidget {
   }
 }
 
-/// The description field and the actions of the selected photo.
-class EventEditorPhotoDetails extends StatefulWidget {
-  const EventEditorPhotoDetails({
-    required this.photo,
-    required this.showAllIssues,
-    required this.onAltChanged,
+/// The move and remove actions of the selected photo.
+class EventEditorPhotoActions extends StatelessWidget {
+  const EventEditorPhotoActions({
     required this.onMoveLeft,
     required this.onMoveRight,
     required this.onRemove,
     super.key,
   });
 
-  final DraftPhoto photo;
-  final bool showAllIssues;
-  final ValueChanged<String> onAltChanged;
   final VoidCallback? onMoveLeft;
   final VoidCallback? onMoveRight;
   final VoidCallback onRemove;
 
   @override
-  State<EventEditorPhotoDetails> createState() =>
-      _EventEditorPhotoDetailsState();
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Row(
+      spacing: KezinSpacing.spacing8,
+      children: [
+        KezinIconButton(
+          icon: KezinIcons.arrowBack,
+          semanticLabel: l10n.eventEditorPhotoMoveLeft,
+          type: KezinButtonType.outlined,
+          onPressed: onMoveLeft,
+        ),
+        KezinIconButton(
+          icon: KezinIcons.arrowForward,
+          semanticLabel: l10n.eventEditorPhotoMoveRight,
+          type: KezinButtonType.outlined,
+          onPressed: onMoveRight,
+        ),
+        KezinIconButton(
+          icon: KezinIcons.trash,
+          semanticLabel: l10n.eventEditorPhotoRemove,
+          type: KezinButtonType.outlined,
+          onPressed: onRemove,
+        ),
+      ],
+    );
+  }
 }
 
-class _EventEditorPhotoDetailsState extends State<EventEditorPhotoDetails> {
+/// The one optional description of all photos of the event.
+class EventEditorPhotosAltField extends StatefulWidget {
+  const EventEditorPhotosAltField({
+    required this.value,
+    required this.onChanged,
+    this.errorText,
+    super.key,
+  });
+
+  final String value;
+  final String? errorText;
+  final ValueChanged<String> onChanged;
+
+  @override
+  State<EventEditorPhotosAltField> createState() =>
+      _EventEditorPhotosAltFieldState();
+}
+
+class _EventEditorPhotosAltFieldState extends State<EventEditorPhotosAltField> {
   late final TextEditingController _alt = TextEditingController(
-    text: widget.photo.altText,
+    text: widget.value,
   );
 
   @override
@@ -389,48 +391,12 @@ class _EventEditorPhotoDetailsState extends State<EventEditorPhotoDetails> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final alt = widget.photo.altText;
-    final error = alt.length > EventDraftRules.altTextMax
-        ? l10n.eventEditorErrorLength(1, EventDraftRules.altTextMax)
-        : (widget.showAllIssues && alt.trim().isEmpty)
-        ? l10n.eventEditorErrorPhotoAlt
-        : null;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: KezinSpacing.spacing8,
-      children: [
-        KezinTextField(
-          label: l10n.eventEditorPhotoAltLabel,
-          controller: _alt,
-          required: true,
-          helperText: l10n.eventEditorPhotoAltHelper,
-          errorText: error,
-          onChanged: widget.onAltChanged,
-        ),
-        Row(
-          spacing: KezinSpacing.spacing8,
-          children: [
-            KezinIconButton(
-              icon: KezinIcons.arrowBack,
-              semanticLabel: l10n.eventEditorPhotoMoveLeft,
-              type: KezinButtonType.outlined,
-              onPressed: widget.onMoveLeft,
-            ),
-            KezinIconButton(
-              icon: KezinIcons.arrowForward,
-              semanticLabel: l10n.eventEditorPhotoMoveRight,
-              type: KezinButtonType.outlined,
-              onPressed: widget.onMoveRight,
-            ),
-            KezinIconButton(
-              icon: KezinIcons.trash,
-              semanticLabel: l10n.eventEditorPhotoRemove,
-              type: KezinButtonType.outlined,
-              onPressed: widget.onRemove,
-            ),
-          ],
-        ),
-      ],
+    return KezinTextField(
+      label: l10n.eventEditorPhotosAltLabel,
+      controller: _alt,
+      helperText: l10n.eventEditorPhotosAltHelper,
+      errorText: widget.errorText,
+      onChanged: widget.onChanged,
     );
   }
 }

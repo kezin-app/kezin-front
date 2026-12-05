@@ -1,3 +1,4 @@
+import 'package:client_events/src/features/event_editor/data/mappers/photos_alt_text.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/draft_photo.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft_options.dart';
@@ -53,9 +54,9 @@ extension EventDraftJson on EventDraft {
         {
           'media_id': photo.mediaId,
           'url': photo.url,
-          'alt_text': photo.altText,
         },
     ],
+    'photos_alt_text': photosAltText,
   };
 
   static EventDraft fromJson(Map<String, Object?> json) {
@@ -116,6 +117,13 @@ extension EventDraftJson on EventDraft {
         for (final photo in (json['photos'] as List<Object?>? ?? const []))
           if (photo is Map<String, Object?>) ?_photo(photo),
       ],
+      // A Draft kept before the shared description holds one per photo.
+      photosAltText:
+          (json['photos_alt_text'] as String?) ??
+          sharedPhotosAltText([
+            for (final photo in (json['photos'] as List<Object?>? ?? const []))
+              if (photo is Map<String, Object?>) photo['alt_text'] as String?,
+          ]),
     );
   }
 }
@@ -124,9 +132,5 @@ DraftPhoto? _photo(Map<String, Object?> json) {
   final mediaId = json['media_id'];
   final url = json['url'];
   if (mediaId is! String || url is! String) return null;
-  return DraftPhoto(
-    mediaId: mediaId,
-    url: url,
-    altText: (json['alt_text'] as String?) ?? '',
-  );
+  return DraftPhoto(mediaId: mediaId, url: url);
 }

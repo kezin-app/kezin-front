@@ -170,11 +170,10 @@ abstract final class EventDraftRules {
       issues[EventDraftField.languages] = EventDraftIssue.required;
     }
 
-    if (draft.photos.any((photo) => photo.altText.length > altTextMax)) {
+    // The shared description of the photos is optional (founder decision
+    // 2026-12-05); only its length is checked.
+    if (draft.photos.isNotEmpty && draft.photoAltText.length > altTextMax) {
       issues[EventDraftField.photos] = EventDraftIssue.tooLong;
-    } else if (draft.photos.any((photo) => photo.altText.trim().isEmpty)) {
-      // Publish is blocked with an error on that photo (A17, AC15).
-      issues[EventDraftField.photos] = EventDraftIssue.required;
     }
 
     if (draft.equipment.trim().length > equipmentMax) {

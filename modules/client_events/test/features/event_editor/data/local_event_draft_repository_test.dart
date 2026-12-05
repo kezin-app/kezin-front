@@ -45,9 +45,8 @@ void main() {
 
   test('a Draft survives a round trip with every field', () async {
     final draft = validDraft().copyWith(
-      photos: const [
-        DraftPhoto(mediaId: 'm-1', url: 'https://x/1.jpg', altText: 'Summit'),
-      ],
+      photos: const [DraftPhoto(mediaId: 'm-1', url: 'https://x/1.jpg')],
+      photosAltText: 'Summit',
       meetingPoint: const DraftMeetingPoint(
         address: 'Main gate',
         latitude: 43.3,

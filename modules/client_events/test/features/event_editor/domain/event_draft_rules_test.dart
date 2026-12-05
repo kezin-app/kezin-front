@@ -136,51 +136,25 @@ void main() {
     });
   });
 
-  group('photos (R7, A17, AC15)', () {
-    const described = DraftPhoto(mediaId: 'm-1', url: 'u', altText: 'Summit');
+  group(
+    'photos (R7; one optional description, founder decision 2026-12-05)',
+    () {
+      const photo = DraftPhoto(mediaId: 'm-1', url: 'u');
 
-    test('described photos are valid', () {
-      expect(check(validDraft().copyWith(photos: [described])), isEmpty);
-    });
+      test('photos without a description are valid', () {
+        expect(check(validDraft().copyWith(photos: [photo, photo])), isEmpty);
+      });
 
-    test('a photo without a description blocks publication', () {
-      expect(
-        check(
-          validDraft().copyWith(
-            photos: [
-              described,
-              const DraftPhoto(mediaId: 'm-2', url: 'u'),
-            ],
-          ),
-        ),
-        {EventDraftField.photos: EventDraftIssue.required},
-      );
-    });
-
-    test('a blank description counts as none', () {
-      expect(
-        check(
-          validDraft().copyWith(
-            photos: [const DraftPhoto(mediaId: 'm-2', url: 'u', altText: '  ')],
-          ),
-        )[EventDraftField.photos],
-        EventDraftIssue.required,
-      );
-    });
-
-    test('a description over 120 characters is too long', () {
-      expect(
-        check(
-          validDraft().copyWith(
-            photos: [
-              DraftPhoto(mediaId: 'm-2', url: 'u', altText: 'a' * 121),
-            ],
-          ),
-        )[EventDraftField.photos],
-        EventDraftIssue.tooLong,
-      );
-    });
-  });
+      test('a description over 120 characters is too long', () {
+        expect(
+          check(
+            validDraft().copyWith(photos: [photo], photosAltText: 'a' * 121),
+          )[EventDraftField.photos],
+          EventDraftIssue.tooLong,
+        );
+      });
+    },
+  );
 
   test('an address without a map point needs one to publish', () {
     expect(

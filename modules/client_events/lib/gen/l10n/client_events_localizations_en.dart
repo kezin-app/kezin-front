@@ -610,11 +610,11 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get eventEditorPhotosAdd => 'Add photos';
 
   @override
-  String get eventEditorPhotoAltLabel => 'Photo description';
+  String get eventEditorPhotosAltLabel => 'Photos description';
 
   @override
-  String get eventEditorPhotoAltHelper =>
-      'Describe what the photo shows, for people who cannot see it.';
+  String get eventEditorPhotosAltHelper =>
+      'Optional. One description for all photos: what they show, for people who cannot see them.';
 
   @override
   String get eventEditorPhotoCover => 'Cover';
@@ -660,9 +660,6 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get eventEditorPhotoDismiss => 'Got it';
-
-  @override
-  String get eventEditorErrorPhotoAlt => 'Describe this photo';
 
   @override
   String get eventEditorPublish => 'Publish';

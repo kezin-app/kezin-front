@@ -79,6 +79,11 @@ abstract class EventDraft with _$EventDraft {
 
     /// Up to 5 photos; the first is the cover (BRQ-04 R7).
     @Default(<DraftPhoto>[]) List<DraftPhoto> photos,
+
+    /// One optional description for all [photos], sent as the alt text of
+    /// each of them; empty means none (founder decision 2026-12-05, replaces
+    /// the per-photo description of BRQ-04 A17).
+    @Default('') String photosAltText,
   }) = _EventDraft;
 
   const EventDraft._();
@@ -99,5 +104,9 @@ abstract class EventDraft with _$EventDraft {
       restriction == null &&
       skillLevel == null &&
       equipment.trim().isEmpty &&
-      photos.isEmpty;
+      photos.isEmpty &&
+      photosAltText.trim().isEmpty;
+
+  /// The alt text every photo is sent with: the shared description, trimmed.
+  String get photoAltText => photosAltText.trim();
 }

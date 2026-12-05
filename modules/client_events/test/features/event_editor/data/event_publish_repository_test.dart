@@ -167,8 +167,10 @@ void main() {
           skillLevel: DraftSkillLevel.beginner,
           equipment: 'Water',
           photos: const [
-            DraftPhoto(mediaId: 'm-1', url: 'u', altText: ' Summit '),
+            DraftPhoto(mediaId: 'm-1', url: 'u'),
+            DraftPhoto(mediaId: 'm-2', url: 'u'),
           ],
+          photosAltText: ' Summit ',
         ),
       );
 
@@ -190,8 +192,10 @@ void main() {
         _map(body['attributes'])['skill_level'],
         'beginner',
       );
+      // The one description of the photos is the alt text of each.
       expect(body['photos'], [
         {'media_id': 'm-1', 'alt_text': 'Summit'},
+        {'media_id': 'm-2', 'alt_text': 'Summit'},
       ]);
     },
   );

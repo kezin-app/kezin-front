@@ -59,10 +59,7 @@ extension EventCreateRequestMapper on EventDraft {
             ),
       photos: [
         for (final photo in photos)
-          api.EventPhotoInput(
-            mediaId: photo.mediaId,
-            altText: photo.altText.trim(),
-          ),
+          api.EventPhotoInput(mediaId: photo.mediaId, altText: photoAltText),
       ],
     );
   }
