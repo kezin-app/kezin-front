@@ -66,15 +66,13 @@ const String _real = 'real';
 const String _fake = 'fake';
 
 class AdminAuthPackageModule extends _i526.MicroPackageModule {
-  // initializes the registration of main-scope dependencies inside of GetIt
+// initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
     gh.lazySingleton<_i447.FakeStaffAuthServer>(
-      () => _i447.FakeStaffAuthServer(),
-    );
+        () => _i447.FakeStaffAuthServer());
     gh.lazySingleton<_i76.StaffSessionStore>(
-      () => _i76.StaffSessionStore(gh<_i35.StaffAccessTokenStore>()),
-    );
+        () => _i76.StaffSessionStore(gh<_i35.StaffAccessTokenStore>()));
     gh.lazySingleton<_i410.StaffSessionRemoteDataSource>(
       () => _i410.StaffSessionRemoteDataSourceImpl(
         gh<_i35.AdminApi>(),
@@ -83,8 +81,7 @@ class AdminAuthPackageModule extends _i526.MicroPackageModule {
       registerFor: {_real},
     );
     gh.lazySingleton<_i191.AdminStaffSessionContract>(
-      () => _i351.AdminStaffSessionReader(gh<_i76.StaffSessionStore>()),
-    );
+        () => _i351.AdminStaffSessionReader(gh<_i76.StaffSessionStore>()));
     gh.singleton<_i320.SignInRemoteDataSource>(
       () => _i380.FakeSignInRemoteDataSource(gh<_i447.FakeStaffAuthServer>()),
       registerFor: {_fake},
@@ -108,72 +105,50 @@ class AdminAuthPackageModule extends _i526.MicroPackageModule {
       ),
       registerFor: {_fake},
     );
-    gh.lazySingleton<_i308.SignInRepository>(
-      () => _i742.SignInRepositoryImpl(
-        gh<_i320.SignInRemoteDataSource>(),
-        gh<_i76.StaffSessionStore>(),
-      ),
-    );
+    gh.lazySingleton<_i308.SignInRepository>(() => _i742.SignInRepositoryImpl(
+          gh<_i320.SignInRemoteDataSource>(),
+          gh<_i76.StaffSessionStore>(),
+        ));
     gh.lazySingleton<_i1042.GetSessionEndReasonUseCase>(
-      () => _i1042.GetSessionEndReasonUseCase(gh<_i308.SignInRepository>()),
-    );
+        () => _i1042.GetSessionEndReasonUseCase(gh<_i308.SignInRepository>()));
     gh.lazySingleton<_i702.SignInUseCase>(
-      () => _i702.SignInUseCase(gh<_i308.SignInRepository>()),
-    );
-    gh.lazySingleton<_i204.PasswordSetupRepository>(
-      () => _i823.PasswordSetupRepositoryImpl(
-        gh<_i292.PasswordSetupRemoteDataSource>(),
-      ),
-    );
+        () => _i702.SignInUseCase(gh<_i308.SignInRepository>()));
+    gh.lazySingleton<_i204.PasswordSetupRepository>(() =>
+        _i823.PasswordSetupRepositoryImpl(
+            gh<_i292.PasswordSetupRemoteDataSource>()));
     gh.lazySingleton<_i533.SetUpPasswordUseCase>(
-      () => _i533.SetUpPasswordUseCase(gh<_i204.PasswordSetupRepository>()),
-    );
+        () => _i533.SetUpPasswordUseCase(gh<_i204.PasswordSetupRepository>()));
     gh.lazySingleton<_i995.StaffSessionRepository>(
-      () => _i996.StaffSessionRepositoryImpl(
-        gh<_i410.StaffSessionRemoteDataSource>(),
-        gh<_i76.StaffSessionStore>(),
-      ),
-    );
-    gh.factoryParam<_i510.PasswordSetupBloc, String?, dynamic>(
-      (
-        token,
-        _,
-      ) => _i510.PasswordSetupBloc(
-        gh<_i533.SetUpPasswordUseCase>(),
-        token,
-      ),
-    );
-    gh.lazySingleton<_i463.RenewStaffSessionUseCase>(
-      () => _i463.RenewStaffSessionUseCase(gh<_i995.StaffSessionRepository>()),
-    );
-    gh.lazySingleton<_i844.RestoreStaffSessionUseCase>(
-      () =>
-          _i844.RestoreStaffSessionUseCase(gh<_i995.StaffSessionRepository>()),
-    );
+        () => _i996.StaffSessionRepositoryImpl(
+              gh<_i410.StaffSessionRemoteDataSource>(),
+              gh<_i76.StaffSessionStore>(),
+            ));
+    gh.factoryParam<_i510.PasswordSetupBloc, String?, dynamic>((
+      token,
+      _,
+    ) =>
+        _i510.PasswordSetupBloc(
+          gh<_i533.SetUpPasswordUseCase>(),
+          token,
+        ));
+    gh.lazySingleton<_i463.RenewStaffSessionUseCase>(() =>
+        _i463.RenewStaffSessionUseCase(gh<_i995.StaffSessionRepository>()));
+    gh.lazySingleton<_i844.RestoreStaffSessionUseCase>(() =>
+        _i844.RestoreStaffSessionUseCase(gh<_i995.StaffSessionRepository>()));
     gh.lazySingleton<_i788.SignOutStaffUseCase>(
-      () => _i788.SignOutStaffUseCase(gh<_i995.StaffSessionRepository>()),
-    );
-    gh.lazySingleton<_i403.WatchStaffSessionEndUseCase>(
-      () =>
-          _i403.WatchStaffSessionEndUseCase(gh<_i995.StaffSessionRepository>()),
-    );
-    gh.lazySingleton<_i35.StaffSessionRenewal>(
-      () => _i504.StaffSessionRenewalAdapter(
-        gh<_i463.RenewStaffSessionUseCase>(),
-      ),
-    );
-    gh.factory<_i586.SignInBloc>(
-      () => _i586.SignInBloc(
-        gh<_i702.SignInUseCase>(),
-        gh<_i1042.GetSessionEndReasonUseCase>(),
-      ),
-    );
-    gh.factory<_i726.StaffSessionBloc>(
-      () => _i726.StaffSessionBloc(
-        gh<_i844.RestoreStaffSessionUseCase>(),
-        gh<_i788.SignOutStaffUseCase>(),
-        gh<_i403.WatchStaffSessionEndUseCase>(),
-      ),
-    );
+        () => _i788.SignOutStaffUseCase(gh<_i995.StaffSessionRepository>()));
+    gh.lazySingleton<_i403.WatchStaffSessionEndUseCase>(() =>
+        _i403.WatchStaffSessionEndUseCase(gh<_i995.StaffSessionRepository>()));
+    gh.factory<_i726.StaffSessionBloc>(() => _i726.StaffSessionBloc(
+          gh<_i844.RestoreStaffSessionUseCase>(),
+          gh<_i788.SignOutStaffUseCase>(),
+          gh<_i403.WatchStaffSessionEndUseCase>(),
+        ));
+    gh.lazySingleton<_i35.StaffSessionRenewal>(() =>
+        _i504.StaffSessionRenewalAdapter(gh<_i463.RenewStaffSessionUseCase>()));
+    gh.factory<_i586.SignInBloc>(() => _i586.SignInBloc(
+          gh<_i702.SignInUseCase>(),
+          gh<_i1042.GetSessionEndReasonUseCase>(),
+        ));
   }
 }
