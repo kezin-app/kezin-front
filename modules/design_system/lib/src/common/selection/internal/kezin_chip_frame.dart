@@ -62,6 +62,8 @@ class KezinChipFrame extends StatelessWidget {
       expanded: expanded,
       focusNode: focusNode,
       minSize: const Size(0, KezinSize.chip),
+      // The remove glyph's 48 × 48 semantics area reaches past the chip.
+      clipContent: trailing == null,
       padding: EdgeInsetsDirectional.fromSTEB(
         leading == null ? KezinSpacing.spacing12 : KezinSpacing.spacing8,
         KezinSpacing.spacing4,

@@ -81,6 +81,9 @@ class UserProfileEditForm extends StatelessWidget {
         appBar: AppBar(title: Text(l10n.profileEditTitle)),
         body: GestureDetector(
           behavior: HitTestBehavior.opaque,
+          // Tapping outside a field hides the keyboard; not an action to
+          // announce.
+          excludeFromSemantics: true,
           onTap: () {
             FocusScope.of(context).unfocus();
           },

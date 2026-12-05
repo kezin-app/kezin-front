@@ -154,6 +154,19 @@ arguments; default size `KezinSize.icon`). Do not use Material `Icons.*`, an
 icon font, or another icon set; a missing icon is added to Figma first, then
 exported as SVG to `modules/design_system/assets/icons/kezin/` and declared
 in `KezinIcons`.
+Accessibility (NFR-06): an icon that is the only content of a control, or
+that carries meaning no text next to it says (a status, a warning), gets a
+`semanticLabel`; a decorative icon, or one next to a text that already says
+the same, gets none and stays out of semantics (the default). Icon-only
+actions use `KezinIconButton`, whose `semanticLabel` is required. Every
+label comes from ARB through `context.l10n`, never a literal. An image
+passes its description as `alt` (for event photos the shared photo
+description, when present). Do not add a second tappable node for the same
+action: a `GestureDetector` that only widens a target or dismisses the
+keyboard sets `excludeFromSemantics: true`. Screen widget tests call
+`expectAccessibilityGuidelines` from
+`modules/design_system/test/support/accessibility_guidelines.dart` and
+render at 200 % text on a 360 dp width without overflow.
 Never write methods or functions that return a widget (e.g.
 `Widget _buildHeader()`); extract a widget class instead, `const` where
 possible. Strict, no exceptions except `build`, builder callbacks

@@ -101,6 +101,9 @@ class _KezinFieldControlState extends State<KezinFieldControl> {
         onExit: (_) => _setHovered(false),
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
+          // The input inside already exposes tap and focus; this tap on the
+          // padding would be an unlabeled duplicate for screen readers.
+          excludeFromSemantics: true,
           onTap: widget.availability.isDisabled
               ? null
               : widget.focusNode.requestFocus,

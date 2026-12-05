@@ -37,6 +37,9 @@ class KezinActionFrame extends StatefulWidget {
     this.inMutuallyExclusiveGroup = false,
     this.focusNode,
     this.touchTarget = const Size.square(KezinSize.touchTargetMobile),
+    this.touchTargetAlignment = AlignmentDirectional.center,
+    this.touchTargetWidensHitTest = true,
+    this.clipContent = true,
     this.statesController,
     this.role = SemanticsRole.none,
     this.delegateStates = false,
@@ -83,6 +86,17 @@ class KezinActionFrame extends StatefulWidget {
   /// Minimum hit area around the action; [Size.zero] when a parent
   /// provides it instead.
   final Size touchTarget;
+
+  /// See [KezinTouchTarget.alignment].
+  final AlignmentGeometry touchTargetAlignment;
+
+  /// See [KezinTouchTarget.widensHitTest].
+  final bool touchTargetWidensHitTest;
+
+  /// Whether [child] is clipped to [shape]. False keeps the semantics
+  /// bounds of a nested action (the remove glyph of an input chip) from
+  /// being cut to the frame; the state layer still follows [shape].
+  final bool clipContent;
 
   /// Lets a component restyle itself from the runtime interaction states.
   final WidgetStatesController? statesController;
@@ -201,8 +215,9 @@ class _KezinActionFrameState extends State<KezinActionFrame> {
 
     return KezinTouchTarget(
       minSize: widget.touchTarget,
+      alignment: widget.touchTargetAlignment,
+      widensHitTest: widget.touchTargetWidensHitTest,
       child: Semantics(
-        container: true,
         button: !widget.isLink && widget.role == SemanticsRole.none,
         role: widget.role,
         link: widget.isLink,
@@ -228,7 +243,7 @@ class _KezinActionFrameState extends State<KezinActionFrame> {
             child: Material(
               type: MaterialType.transparency,
               shape: widget.shape,
-              clipBehavior: Clip.antiAlias,
+              clipBehavior: widget.clipContent ? Clip.antiAlias : Clip.none,
               child: InkWell(
                 onTap: interactive ? widget.onTap : null,
                 focusNode: widget.focusNode,

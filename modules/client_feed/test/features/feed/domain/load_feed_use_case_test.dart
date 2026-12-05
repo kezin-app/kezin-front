@@ -93,8 +93,7 @@ void main() {
 
     await useCase(const LoadFeedParams());
 
-    verify(() => repository.loadFeed(page: 1))
-        .called(1);
+    verify(() => repository.loadFeed(page: 1)).called(1);
     verifyNever(() => choices.read());
     verifyNever(() => modes.readGuestMode());
   });

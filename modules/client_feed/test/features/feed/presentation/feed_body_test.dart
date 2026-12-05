@@ -43,6 +43,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared/shared.dart';
 
+import '../../../../../design_system/test/support/accessibility_guidelines.dart';
 import '../../../../../design_system/test/support/package_assets.dart';
 import '../support/feed_fixtures.dart';
 
@@ -641,5 +642,39 @@ void main() {
         }
       });
     }
+  });
+
+  group('accessibility (NFR-06)', () {
+    testWidgets('meets the tap-target, label and contrast guidelines', (
+      tester,
+    ) async {
+      // Without covers: the contrast check runs real async work, where
+      // the image cache would reach for a platform plugin.
+      answer(
+        1,
+        Right(
+          feedPage([
+            feedCard(withCover: false),
+            feedCard(id: 'e-2', withCover: false),
+          ]),
+        ),
+      );
+      await pump(tester);
+
+      await expectAccessibilityGuidelines(tester);
+    });
+
+    testWidgets('reflows without clipping at 200 % text on a phone width', (
+      tester,
+    ) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      answer(1, Right(feedPage([feedCard(), feedCard(id: 'e-2')])));
+      await pump(tester);
+      tester.view.physicalSize = Size(360, tester.view.physicalSize.height);
+      await tester.pump();
+
+      expect(tester.takeException(), isNull);
+    });
   });
 }
