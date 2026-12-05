@@ -160,6 +160,8 @@ class PlacesView extends StatelessWidget {
                         PlacesStateFilterChangedEvent(_stateFilters[index]),
                       ),
                     ),
+                  ],
+                  toggles: [
                     KezinCheckbox(
                       label: l10n.placesFilterNotConfirmed,
                       selection: query.notChecked90DaysOnly

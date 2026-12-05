@@ -38,6 +38,7 @@ class KezinTableHeader extends StatelessWidget {
     this.search,
     this.searchLabel,
     this.filters = const [],
+    this.toggles = const [],
     this.filtersAction,
     super.key,
   }) : assert(
@@ -75,6 +76,12 @@ class KezinTableHeader extends StatelessWidget {
   /// Figma `Date from` / `Date to` fields, or other filter fields.
   final List<Widget> filters;
 
+  /// Filter controls that size to their label, such as a `KezinCheckbox`:
+  /// after the [filters] in the filters row (they share what the row has
+  /// left, so a long label wraps only when the row is full), and in a
+  /// wrapping row under the filters when Compact.
+  final List<Widget> toggles;
+
   /// Figma `Additional filters` button.
   final Widget? filtersAction;
 
@@ -90,7 +97,10 @@ class KezinTableHeader extends StatelessWidget {
         (recordCount ?? 0) > 0 ||
         actions.isNotEmpty;
     final hasFilters =
-        search != null || filters.isNotEmpty || filtersAction != null;
+        search != null ||
+        filters.isNotEmpty ||
+        toggles.isNotEmpty ||
+        filtersAction != null;
 
     return KezinFiniteWidth(
       fallback: KezinSize.tableDefaultWidth,
@@ -130,6 +140,7 @@ class KezinTableHeader extends StatelessWidget {
                       ? null
                       : _SearchControl(label: searchLabel, field: search),
                   filters: filters,
+                  toggles: toggles,
                   filtersAction: filtersAction,
                   compact: compact,
                 ),
@@ -258,12 +269,14 @@ class _FiltersRow extends StatelessWidget {
   const _FiltersRow({
     required this.search,
     required this.filters,
+    required this.toggles,
     required this.filtersAction,
     required this.compact,
   });
 
   final Widget? search;
   final List<Widget> filters;
+  final List<Widget> toggles;
   final Widget? filtersAction;
   final bool compact;
 
@@ -279,6 +292,7 @@ class _FiltersRow extends StatelessWidget {
           if (search != null) Expanded(child: search) else const Spacer(),
           for (final filter in filters)
             SizedBox(width: KezinSize.tableFilterWidth, child: filter),
+          for (final toggle in toggles) Flexible(child: toggle),
           ?filtersAction,
         ],
       );
@@ -298,6 +312,12 @@ class _FiltersRow extends StatelessWidget {
             ],
           ),
         if (filters.isNotEmpty) _FilterGrid(filters: filters),
+        if (toggles.isNotEmpty)
+          Wrap(
+            spacing: KezinSpacing.spacing12,
+            runSpacing: KezinSpacing.spacing12,
+            children: toggles,
+          ),
       ],
     );
   }
