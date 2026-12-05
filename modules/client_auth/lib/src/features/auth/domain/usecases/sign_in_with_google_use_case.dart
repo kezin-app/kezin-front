@@ -30,7 +30,7 @@ class SignInWithGoogleUseCase extends UseCase<SignInOutcome, NoParams> {
   final AccountRestrictionHolder _restrictionHolder;
 
   /// Whether the button is offered on this platform.
-  bool get isAvailable => _provider.isAvailable;
+  bool get isAvailable => _provider.isAvailable.getOrElse(() => false);
 
   @override
   FutureEither<SignInOutcome> call(NoParams params) async {

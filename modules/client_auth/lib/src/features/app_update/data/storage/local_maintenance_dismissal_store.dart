@@ -1,5 +1,7 @@
+import 'package:client_auth/src/features/app_update/domain/failures/app_update_storage_failure.dart';
 import 'package:client_auth/src/features/app_update/domain/repositories/maintenance_repository.dart';
 import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 
 /// Keeps the dismissed window in the [LocalStorage] of the device, and in
@@ -14,12 +16,22 @@ class LocalMaintenanceDismissalStore implements MaintenanceDismissalStore {
   String? _dismissed;
 
   @override
-  Future<String?> read() async =>
-      _dismissed ?? await _storage.read(key: storageKey);
+  FutureEither<String?> read() async {
+    try {
+      return Right(_dismissed ?? await _storage.read(key: storageKey));
+    } on Object {
+      return Left(AppUpdateStorageFailure(source: '$runtimeType.read'));
+    }
+  }
 
   @override
-  Future<void> write(String key) {
+  FutureEither<Unit> write(String key) async {
     _dismissed = key;
-    return _storage.write(key: storageKey, value: key);
+    try {
+      await _storage.write(key: storageKey, value: key);
+      return const Right(unit);
+    } on Object {
+      return Left(AppUpdateStorageFailure(source: '$runtimeType.write'));
+    }
   }
 }

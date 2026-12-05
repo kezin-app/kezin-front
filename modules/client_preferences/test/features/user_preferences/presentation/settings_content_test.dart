@@ -216,6 +216,22 @@ void main() {
     );
   });
 
+  testWidgets('a retry keeps the error on screen with Retry loading', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      const SettingsState(
+        loadStatus: StateStatus.loading(),
+        loadFailure: NoConnectionFailure(source: 't'),
+      ),
+    );
+
+    expect(find.text('No connection'), findsOneWidget);
+    final page = tester.widget<KezinAnswerPage>(find.byType(KezinAnswerPage));
+    expect(page.primaryActionLoading, isTrue);
+  });
+
   testWidgets('the texts exist in ru and kk without forbidden words', (
     tester,
   ) async {

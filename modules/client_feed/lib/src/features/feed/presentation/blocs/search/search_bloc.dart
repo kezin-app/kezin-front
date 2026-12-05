@@ -65,12 +65,17 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
       emit(state.copyWith(recents: recents.getOrElse(() => const [])));
       return;
     }
+    // Retry of the same query after an error keeps the error on screen.
+    final retrying =
+        event.submitted && state.status.isError && state.query.trim() == text;
     emit(
-      SearchState(
-        query: event.text,
-        status: const StateStatus.loading(),
-        recents: state.recents,
-      ),
+      retrying
+          ? state.copyWith(isRetrying: true)
+          : SearchState(
+              query: event.text,
+              status: const StateStatus.loading(),
+              recents: state.recents,
+            ),
     );
     if (!event.submitted) {
       await Future<void>.delayed(defaultPause);
@@ -82,10 +87,13 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
     );
     if (emit.isDone) return;
     result.fold(
-      (failure) => emit(state.copyWith(status: StateStatus.error(failure))),
+      (failure) => emit(
+        state.copyWith(status: StateStatus.error(failure), isRetrying: false),
+      ),
       (page) => emit(
         state.copyWith(
           status: const StateStatus.success(),
+          isRetrying: false,
           events: page.events,
           page: page.page,
           hasNext: page.hasNext,

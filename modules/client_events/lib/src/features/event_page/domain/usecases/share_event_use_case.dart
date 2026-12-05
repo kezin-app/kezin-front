@@ -65,8 +65,11 @@ class ShareEventUseCase extends UseCase<ShareOutcome, ShareEventParams> {
   FutureEither<ShareOutcome> call(ShareEventParams params) async {
     if (params.isGuest) {
       final url = '$publicHost/${params.languageCode}/e/${params.eventId}';
-      await _open(params, text: '${params.title}\n$url', subject: params.title);
-      return const Right(ShareOpened());
+      return _open(
+        params,
+        text: '${params.title}\n$url',
+        subject: params.title,
+      );
     }
     final result = await _repository.getSharePayload(params.eventId);
     return result.fold<Future<Either<Failure, ShareOutcome>>>(
@@ -82,16 +85,19 @@ class ShareEventUseCase extends UseCase<ShareOutcome, ShareEventParams> {
     if (!payload.hasLink) {
       return Right(ShareNeedsLink(canManageLink: payload.canManageLink));
     }
-    await _open(params, text: payload.text, subject: payload.subject);
-    return const Right(ShareOpened());
+    return _open(params, text: payload.text, subject: payload.subject);
   }
 
-  Future<void> _open(
+  /// A sheet that cannot open is the failure of the share; nothing is
+  /// counted then.
+  Future<Either<Failure, ShareOutcome>> _open(
     ShareEventParams params, {
     required String text,
     required String subject,
   }) async {
-    await _share.share(text: text, subject: subject);
+    final opened = await _share.share(text: text, subject: subject);
+    final failure = opened.fold<Failure?>((failure) => failure, (_) => null);
+    if (failure != null) return Left(failure);
     unawaited(
       Analytics.track(
         ProductAnalyticsEvent(
@@ -101,5 +107,6 @@ class ShareEventUseCase extends UseCase<ShareOutcome, ShareEventParams> {
         ),
       ),
     );
+    return const Right(ShareOpened());
   }
 }

@@ -32,12 +32,12 @@ class MyEventsSectionList extends StatelessWidget {
         void retry() => context.read<MyEventsListBloc>().add(
           const MyEventsListEvent.loaded(),
         );
-        if (state.loading && state.items.isEmpty) {
+        final failure = state.failure;
+        if (state.loading && state.items.isEmpty && failure == null) {
           return const Center(
             child: KezinProgress(type: KezinProgressType.circular),
           );
         }
-        final failure = state.failure;
         if (failure != null) {
           return KezinStateView(
             type: failure is NoConnectionFailure
@@ -49,6 +49,7 @@ class MyEventsSectionList extends StatelessWidget {
                 : l10n.planLoadErrorDescription,
             actionLabel: l10n.planRetry,
             onAction: retry,
+            actionLoading: state.loading,
           );
         }
         if (state.items.isEmpty) {

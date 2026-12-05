@@ -3,6 +3,7 @@ import 'package:admin_auth/src/features/staff_session/domain/repositories/staff_
 import 'package:admin_auth/src/features/staff_session/domain/usecases/sign_out_staff_use_case.dart';
 import 'package:admin_auth/src/features/staff_session/domain/usecases/watch_staff_session_end_use_case.dart';
 import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -14,7 +15,7 @@ void main() {
   setUp(() => repository = _MockRepository());
 
   test('sign-out goes through the repository', () async {
-    when(repository.signOut).thenAnswer((_) async {});
+    when(repository.signOut).thenAnswer((_) async => const Right(unit));
 
     final result = await SignOutStaffUseCase(repository)(const NoParams());
 
@@ -25,11 +26,13 @@ void main() {
   test('session ends come from the repository', () {
     when(
       () => repository.sessionEnded,
-    ).thenAnswer((_) => Stream.value(StaffSessionEndReason.idle));
+    ).thenAnswer((_) => Stream.value(const Right(StaffSessionEndReason.idle)));
 
     expect(
-      WatchStaffSessionEndUseCase(repository)(),
-      emits(StaffSessionEndReason.idle),
+      WatchStaffSessionEndUseCase(repository).connect(const NoParams()),
+      emits(
+        const Right<Failure, StaffSessionEndReason>(StaffSessionEndReason.idle),
+      ),
     );
   });
 }

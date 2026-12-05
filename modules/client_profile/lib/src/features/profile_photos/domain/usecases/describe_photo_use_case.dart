@@ -35,33 +35,23 @@ class DescribePhotoUseCase extends UseCase<Unit, DescribePhotoParams> {
   FutureEither<Unit> call(DescribePhotoParams params) async {
     final trimmed = params.text.trim();
     final text = String.fromCharCodes(trimmed.runes.take(maxLength));
-    try {
-      final result = await _repository.describe(
-        mediaId: params.mediaId,
-        description: text.isEmpty ? null : text,
-      );
-      return result.fold<Either<Failure, Unit>>(
-        (failure) {
-          unawaited(
-            Analytics.track(
-              ProfilePhotosUseCaseEvent.failure('describe', failure),
-            ),
-          );
-          return Left(failure);
-        },
-        (_) {
-          _changes.notify();
-          return const Right(unit);
-        },
-      );
-    } on Object {
-      final failure = UnknownFailure(source: '$runtimeType');
-      unawaited(
-        Analytics.track(
-          ProfilePhotosUseCaseEvent.failure('describe', failure),
-        ),
-      );
-      return Left(failure);
-    }
+    final result = await _repository.describe(
+      mediaId: params.mediaId,
+      description: text.isEmpty ? null : text,
+    );
+    return result.fold<Either<Failure, Unit>>(
+      (failure) {
+        unawaited(
+          Analytics.track(
+            ProfilePhotosUseCaseEvent.failure('describe', failure),
+          ),
+        );
+        return Left(failure);
+      },
+      (_) {
+        _changes.notify();
+        return const Right(unit);
+      },
+    );
   }
 }

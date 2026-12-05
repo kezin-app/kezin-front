@@ -66,15 +66,4 @@ void main() {
     expect(event.name, 'event_page_get_usecase_failure');
     expect(event.properties.toString(), isNot(contains('e-1')));
   });
-
-  test('a throwing repository becomes an UnknownFailure', () async {
-    when(() => repository.getEvent('e-1')).thenThrow(StateError('boom'));
-
-    final result = await useCase(const GetEventPageParams('e-1'));
-
-    expect(
-      result.fold((failure) => failure, (_) => null),
-      isA<UnknownFailure>(),
-    );
-  });
 }

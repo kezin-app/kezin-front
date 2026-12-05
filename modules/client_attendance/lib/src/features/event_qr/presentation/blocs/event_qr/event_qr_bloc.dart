@@ -29,7 +29,11 @@ class EventQrBloc extends Bloc<EventQrEvent, EventQrState> {
   final GetEventQrUseCase _getEventQr;
 
   Future<void> _onLoad(EventQrEvent event, Emitter<EventQrState> emit) async {
-    emit(const EventQrState(status: StateStatus.loading()));
+    emit(
+      state.status is ErrorStateStatus
+          ? state.copyWith(retrying: true)
+          : const EventQrState(status: StateStatus.loading()),
+    );
     final result = await _getEventQr(AttendanceEventParams(eventId));
     result.fold(
       (failure) => emit(EventQrState(status: StateStatus.error(failure))),

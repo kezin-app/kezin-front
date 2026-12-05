@@ -1,4 +1,3 @@
-import 'package:client_auth/src/features/pending_intent/domain/failures/pending_intent_storage_failure.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
@@ -13,12 +12,5 @@ class SavePendingIntentUseCase extends UseCase<Unit, PendingIntent> {
   final PendingIntentStore _store;
 
   @override
-  FutureEither<Unit> call(PendingIntent params) async {
-    try {
-      await _store.save(params);
-      return const Right(unit);
-    } on Object {
-      return Left(PendingIntentStorageFailure(source: '$runtimeType'));
-    }
-  }
+  FutureEither<Unit> call(PendingIntent params) => _store.save(params);
 }

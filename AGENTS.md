@@ -181,6 +181,14 @@ Keep Blocs and Cubits focused on state coordination; never call
 `Analytics.track` from them. Track business-operation success or failure in the
 owning use case after the repository result, with event definitions under that
 feature's `domain/analytics/` directory.
+Use cases hold business logic only; never put data-layer logic in a use case.
+No `try`/`catch`/`on`, exception mapping, `toFailure`, retries of a failed
+call, caching, JSON or DTO handling, storage keys, or calls to Dio, platform
+channels, plugins, or data sources. Every repository contract returns `Either`
+(`FutureEither`, or a stream of `Either`) and never throws: its implementation
+in `data/` catches and maps the exception. A business fallback for a failure
+is written on the result (`fold`, `getOrElse`), not as a `catch`. See
+[`docs/agent-guidelines/failure-handling.md`](docs/agent-guidelines/failure-handling.md).
 
 ## Domain-Specific Guidelines
 

@@ -1,4 +1,3 @@
-import 'package:client_auth/src/features/pending_intent/domain/failures/pending_intent_storage_failure.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
@@ -13,12 +12,5 @@ class ClearPendingIntentUseCase extends UseCase<Unit, NoParams> {
   final PendingIntentStore _store;
 
   @override
-  FutureEither<Unit> call(NoParams params) async {
-    try {
-      await _store.clear();
-      return const Right(unit);
-    } on Object {
-      return Left(PendingIntentStorageFailure(source: '$runtimeType'));
-    }
-  }
+  FutureEither<Unit> call(NoParams params) => _store.clear();
 }

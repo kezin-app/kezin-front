@@ -414,6 +414,31 @@ void main() {
           .called(1);
     });
 
+    testWidgets('Try again shows its loading state while the check runs', (
+      tester,
+    ) async {
+      await pumpApp(tester);
+      await emitMaintenance(tester, blocking);
+      maintenanceState = blocking.copyWith(retrying: true);
+      maintenanceStates.add(maintenanceState);
+      await tester.pump();
+      await tester.pump();
+
+      expect(
+        find.text('Kezin is under maintenance until Dec 1 22:00'),
+        findsOneWidget,
+      );
+      final retry = find.ancestor(
+        of: find.text('Try again'),
+        matching: find.byType(KezinButton),
+      );
+      expect(tester.widget<KezinButton>(retry).loading, isTrue);
+      await tester.tap(retry, warnIfMissed: false);
+      verifyNever(
+        () => maintenanceBloc.add(const MaintenanceEvent.retryRequested()),
+      );
+    });
+
     testWidgets('the screen beneath keeps its state and returns after the '
         'state goes (R13)', (tester) async {
       await pumpApp(tester);
@@ -440,6 +465,47 @@ void main() {
       await emitMaintenance(tester, blocking);
 
       expect(find.text('Update the app'), findsOneWidget);
+    });
+  });
+
+  group('session load failure', () {
+    const failure = TimeoutFailure(source: 'test');
+    const failed = UserState(status: StateStatus.error(failure));
+    const loading = UserState(status: StateStatus.loading());
+
+    Finder retry() => find.ancestor(
+      of: find.text('Try again'),
+      matching: find.byType(KezinButton),
+    );
+
+    Future<void> emit(WidgetTester tester, UserState state) async {
+      userState = state;
+      userStates.add(state);
+      await tester.pump();
+      await tester.pump();
+    }
+
+    testWidgets('Try again keeps the error with its button loading', (
+      tester,
+    ) async {
+      await pumpApp(tester);
+      await emit(tester, failed);
+      expect(find.text('Unable to load your session'), findsOneWidget);
+      expect(tester.widget<KezinButton>(retry()).loading, isFalse);
+      await tester.tap(retry());
+      verify(() => userBloc.add(const UserEvent.refreshUser())).called(1);
+
+      await emit(tester, loading);
+      expect(find.text('Unable to load your session'), findsOneWidget);
+      expect(tester.widget<KezinButton>(retry()).loading, isTrue);
+
+      await emit(tester, failed);
+      expect(find.text('Unable to load your session'), findsOneWidget);
+      expect(tester.widget<KezinButton>(retry()).loading, isFalse);
+
+      await emit(tester, loading);
+      await emit(tester, _signedIn);
+      expect(find.text('Unable to load your session'), findsNothing);
     });
   });
 

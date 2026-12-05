@@ -4,8 +4,10 @@ import 'package:client_auth/src/features/app_update/data/api/kezin_app_config_ap
 import 'package:client_auth/src/features/app_update/data/datasources/app_config_remote_data_source.dart';
 import 'package:client_auth/src/features/app_update/data/repositories/maintenance_repository_impl.dart';
 import 'package:client_auth/src/features/app_update/data/storage/local_maintenance_dismissal_store.dart';
+import 'package:client_auth/src/features/app_update/domain/failures/app_update_storage_failure.dart';
 import 'package:clock/clock.dart';
 import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -136,8 +138,11 @@ void main() {
       when(() => storage.read(key: any(named: 'key')))
           .thenAnswer((_) async => null);
       final store = LocalMaintenanceDismissalStore(storage);
-      await expectLater(store.write('k'), throwsException);
-      expect(await store.read(), 'k');
+      expect(
+        (await store.write('k')).swap().toOption().toNullable(),
+        isA<AppUpdateStorageFailure>(),
+      );
+      expect(await store.read(), const Right<Failure, String?>('k'));
     },
   );
 }

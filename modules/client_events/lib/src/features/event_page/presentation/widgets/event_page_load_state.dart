@@ -15,10 +15,15 @@ class EventPageLoadState extends StatelessWidget {
     required this.onRetry,
     required this.onBack,
     this.failure,
+    this.retrying = false,
     super.key,
   });
 
   final Failure? failure;
+
+  /// Retry runs: the error stays and its Retry button shows its loading
+  /// state.
+  final bool retrying;
   final VoidCallback onRetry;
   final VoidCallback onBack;
 
@@ -49,6 +54,7 @@ class EventPageLoadState extends StatelessWidget {
         description: l10n.eventPageRateLimitedDescription,
         primaryActionLabel: l10n.eventPageRetry,
         onPrimaryAction: onRetry,
+        primaryActionLoading: retrying,
         secondaryActionLabel: l10n.eventPageBack,
         onSecondaryAction: onBack,
       );
@@ -64,6 +70,7 @@ class EventPageLoadState extends StatelessWidget {
           : failure.messageTextOrDefault(context),
       primaryActionLabel: l10n.eventPageRetry,
       onPrimaryAction: onRetry,
+      primaryActionLoading: retrying,
       secondaryActionLabel: l10n.eventPageBack,
       onSecondaryAction: onBack,
     );

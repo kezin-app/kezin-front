@@ -38,40 +38,32 @@ class LoadMaintenanceUseCase
 
   @override
   FutureEither<MaintenanceNotice> call(LoadMaintenanceParams params) async {
-    try {
-      final result = await _repository.window(force: params.force);
-      return await result.fold<FutureEither<MaintenanceNotice>>(
-        (failure) async {
-          final known = _window;
-          if (known != null && known.hasEnded(clock.now())) {
-            _window = null;
-            return const Right(MaintenanceNotice.none());
-          }
-          unawaited(
-            Analytics.track(LoadMaintenanceUseCaseEvent.failure(failure)),
-          );
-          return Left(failure);
-        },
-        (window) async {
-          _window = window;
-          return Right(await _decide(window));
-        },
-      );
-    } on Object {
-      return Left(UnknownFailure(source: '$runtimeType'));
-    }
+    final result = await _repository.window(force: params.force);
+    return result.fold<FutureEither<MaintenanceNotice>>(
+      (failure) async {
+        final known = _window;
+        if (known != null && known.hasEnded(clock.now())) {
+          _window = null;
+          return const Right(MaintenanceNotice.none());
+        }
+        unawaited(
+          Analytics.track(LoadMaintenanceUseCaseEvent.failure(failure)),
+        );
+        return Left(failure);
+      },
+      (window) async {
+        _window = window;
+        return Right(await _decide(window));
+      },
+    );
   }
 
   Future<MaintenanceNotice> _decide(MaintenanceWindow? window) async {
     if (window == null || !window.isNoticeDue(clock.now())) {
       return const MaintenanceNotice.none();
     }
-    String? dismissed;
-    try {
-      dismissed = await _dismissal.read();
-    } on Object {
-      // An unreadable dismissal shows the banner again.
-    }
+    // An unreadable dismissal shows the banner again.
+    final dismissed = (await _dismissal.read()).getOrElse(() => null);
     if (dismissed == window.key) return const MaintenanceNotice.none();
     return MaintenanceNotice.banner(window);
   }

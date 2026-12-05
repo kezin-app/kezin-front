@@ -16,23 +16,15 @@ class SetFeedPersonalizedUseCase extends UseCase<Unit, bool> {
 
   @override
   FutureEither<Unit> call(bool params) async {
-    try {
-      final result = await _repository.setFeedPersonalized(
-        personalized: params,
-      );
-      result.fold(
-        (failure) => unawaited(
-          Analytics.track(SettingsUseCaseEvent.failure('feed_mode', failure)),
-        ),
-        (_) {},
-      );
-      return result;
-    } on Object {
-      final failure = UnknownFailure(source: '$runtimeType');
-      unawaited(
+    final result = await _repository.setFeedPersonalized(
+      personalized: params,
+    );
+    result.fold(
+      (failure) => unawaited(
         Analytics.track(SettingsUseCaseEvent.failure('feed_mode', failure)),
-      );
-      return Left(failure);
-    }
+      ),
+      (_) {},
+    );
+    return result;
   }
 }

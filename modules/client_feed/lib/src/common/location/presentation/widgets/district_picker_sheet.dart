@@ -65,6 +65,7 @@ class _DistrictPickerBody extends StatelessWidget {
                 : l10n.districtPickerErrorTitle,
             description: failure.messageTextOrDefault(context),
             actionLabel: l10n.districtPickerRetry,
+            actionLoading: state.isRetrying,
             onAction: () => context.read<DistrictPickerBloc>().add(
               DistrictPickerEvent.started(
                 cityId: cityId,

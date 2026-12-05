@@ -68,7 +68,7 @@ void main() {
     when(
       () => repository.exportCsv(any()),
     ).thenAnswer((_) async => const Right('date,count\n2026-11-26,63250'));
-    when(() => saver.save(any())).thenAnswer((_) async {});
+    when(() => saver.save(any())).thenAnswer((_) async => const Right(unit));
   });
 
   group('GetKzUserCountSummaryUseCase', () {

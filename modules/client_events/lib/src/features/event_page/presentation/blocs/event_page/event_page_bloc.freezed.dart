@@ -143,7 +143,9 @@ String toString() {
 mixin _$EventPageState {
 
  StateStatus get status;/// Set only with a successful load.
- EventPageDetail? get event;
+ EventPageDetail? get event;/// A retry after an error runs: the error stays on screen and its Retry
+/// button shows its loading state.
+ bool get retrying;
 /// Create a copy of EventPageState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -155,20 +157,20 @@ $EventPageStateCopyWith<EventPageState> get copyWith => _$EventPageStateCopyWith
 @override
 bool operator ==(Object other) {
   final _this = this as EventPageState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventPageState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.event, _this.event) || other.event == _this.event));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventPageState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.event, _this.event) || other.event == _this.event)&&(identical(other.retrying, _this.retrying) || other.retrying == _this.retrying));
 }
 
 
 @override
 int get hashCode {
   final _this = this as EventPageState;
-  return Object.hash(runtimeType,_this.status,_this.event);
+  return Object.hash(runtimeType,_this.status,_this.event,_this.retrying);
 }
 
 @override
 String toString() {
   final _this = this as EventPageState;
-  return 'EventPageState(status: ${_this.status}, event: ${_this.event})';
+  return 'EventPageState(status: ${_this.status}, event: ${_this.event}, retrying: ${_this.retrying})';
 }
 
 
@@ -179,7 +181,7 @@ abstract mixin class $EventPageStateCopyWith<$Res>  {
   factory $EventPageStateCopyWith(EventPageState value, $Res Function(EventPageState) _then) = _$EventPageStateCopyWithImpl;
 @useResult
 $Res call({
- StateStatus status, EventPageDetail? event
+ StateStatus status, EventPageDetail? event, bool retrying
 });
 
 
@@ -196,11 +198,12 @@ class _$EventPageStateCopyWithImpl<$Res>
 
 /// Create a copy of EventPageState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? event = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? event = freezed,Object? retrying = null,}) {
   return _then(EventPageState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as StateStatus,event: freezed == event ? _self.event : event // ignore: cast_nullable_to_non_nullable
-as EventPageDetail?,
+as EventPageDetail?,retrying: null == retrying ? _self.retrying : retrying // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 /// Create a copy of EventPageState
@@ -221,12 +224,15 @@ $StateStatusCopyWith<$Res> get status {
 
 
 class _EventPageState implements EventPageState {
-  const _EventPageState({this.status = const StateStatus.initial(), this.event});
+  const _EventPageState({this.status = const StateStatus.initial(), this.event, this.retrying = false});
   
 
 @override@JsonKey() final  StateStatus status;
 /// Set only with a successful load.
 @override final  EventPageDetail? event;
+/// A retry after an error runs: the error stays on screen and its Retry
+/// button shows its loading state.
+@override@JsonKey() final  bool retrying;
 
 /// Create a copy of EventPageState
 /// with the given fields replaced by the non-null parameter values.
@@ -238,18 +244,18 @@ _$EventPageStateCopyWith<_EventPageState> get copyWith => __$EventPageStateCopyW
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventPageState&&(identical(other.status, status) || other.status == status)&&(identical(other.event, event) || other.event == event));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventPageState&&(identical(other.status, status) || other.status == status)&&(identical(other.event, event) || other.event == event)&&(identical(other.retrying, retrying) || other.retrying == retrying));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,status,event);
+    return Object.hash(runtimeType,status,event,retrying);
 }
 
 @override
 String toString() {
-    return 'EventPageState(status: $status, event: $event)';
+    return 'EventPageState(status: $status, event: $event, retrying: $retrying)';
 }
 
 
@@ -260,7 +266,7 @@ abstract mixin class _$EventPageStateCopyWith<$Res> implements $EventPageStateCo
   factory _$EventPageStateCopyWith(_EventPageState value, $Res Function(_EventPageState) _then) = __$EventPageStateCopyWithImpl;
 @override @useResult
 $Res call({
- StateStatus status, EventPageDetail? event
+ StateStatus status, EventPageDetail? event, bool retrying
 });
 
 
@@ -277,11 +283,12 @@ class __$EventPageStateCopyWithImpl<$Res>
 
 /// Create a copy of EventPageState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? event = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? event = freezed,Object? retrying = null,}) {
   return _then(_EventPageState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as StateStatus,event: freezed == event ? _self.event : event // ignore: cast_nullable_to_non_nullable
-as EventPageDetail?,
+as EventPageDetail?,retrying: null == retrying ? _self.retrying : retrying // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

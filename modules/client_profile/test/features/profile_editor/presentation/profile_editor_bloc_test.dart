@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:client_profile/src/features/profile_editor/domain/entities/profile_editor_data.dart';
 import 'package:client_profile/src/features/profile_editor/domain/failures/display_name_failure.dart';
 import 'package:client_profile/src/features/profile_editor/domain/usecases/load_profile_editor_use_case.dart';
 import 'package:client_profile/src/features/profile_editor/domain/usecases/save_profile_use_case.dart';
@@ -56,6 +59,23 @@ void main() {
     when(() => load(any())).thenAnswer((_) async => const Right(editorData));
     await opened();
     expect(bloc.state.draft, savedProfile);
+  });
+
+  test('a retry keeps the failure while it loads; success clears it', () async {
+    when(() => load(any())).thenAnswer(
+      (_) async => const Left(NoConnectionFailure(source: 't')),
+    );
+    await opened();
+
+    final pending = Completer<Either<Failure, ProfileEditorData>>();
+    when(() => load(any())).thenAnswer((_) => pending.future);
+    await opened();
+    expect(bloc.state.loadStatus.isLoading, isTrue);
+    expect(bloc.state.loadFailure, isA<NoConnectionFailure>());
+
+    pending.complete(const Right(editorData));
+    await settle();
+    expect(bloc.state.loadFailure, isNull);
   });
 
   test('edits make the draft dirty; undoing them makes it clean', () async {

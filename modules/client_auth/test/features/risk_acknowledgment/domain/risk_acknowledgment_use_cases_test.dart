@@ -84,7 +84,9 @@ void main() {
 
     test('the phone check runs before the acknowledgment', () async {
       state(const Right(staleState));
-      when(() => prompt.show(any())).thenAnswer((_) async => true);
+      when(
+        () => prompt.show(any()),
+      ).thenAnswer((_) async => const Right(true));
 
       await ensure(AcknowledgmentKind.participant);
 
@@ -97,7 +99,9 @@ void main() {
 
     test('an outdated acknowledgment is shown, accepted: cleared', () async {
       state(const Right(staleState));
-      when(() => prompt.show(any())).thenAnswer((_) async => true);
+      when(
+        () => prompt.show(any()),
+      ).thenAnswer((_) async => const Right(true));
 
       final result = await ensure(AcknowledgmentKind.participant);
 
@@ -109,9 +113,27 @@ void main() {
       );
     });
 
+    test('a screen that cannot open declines the gate', () async {
+      state(const Right(staleState));
+      when(
+        () => prompt.show(any()),
+      ).thenAnswer((_) async => const Left(UnknownFailure(source: 'test')));
+
+      final result = await ensure(AcknowledgmentKind.participant);
+
+      expect(
+        result,
+        const Right<Failure, BeforeFirstJoinOutcome>(
+          BeforeFirstJoinOutcome.declined,
+        ),
+      );
+    });
+
     test('declining the acknowledgment declines the gate (A21)', () async {
       state(const Right(staleState));
-      when(() => prompt.show(any())).thenAnswer((_) async => false);
+      when(
+        () => prompt.show(any()),
+      ).thenAnswer((_) async => const Right(false));
 
       final result = await ensure(AcknowledgmentKind.participant);
 
@@ -167,14 +189,6 @@ void main() {
 
       expect(result, const Left<Failure, Unit>(failure));
       verify(() => analytics.track(any())).called(1);
-    });
-
-    test('a throwing repository is an unknown failure', () async {
-      when(() => repository.accept(any(), any())).thenThrow(StateError('x'));
-
-      final result = await AcceptRiskAcknowledgmentUseCase(repository)(params);
-
-      expect(result.isLeft(), isTrue);
     });
   });
 }

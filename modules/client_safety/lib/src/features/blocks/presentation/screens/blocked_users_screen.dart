@@ -99,6 +99,7 @@ class BlockedUsersScreen extends StatelessWidget implements AutoRouteWrapper {
                 ErrorStateStatus(:final failure) => failure,
                 _ => null,
               },
+              retrying: state.retrying,
               onRetry: () => context.read<BlockedUsersBloc>().add(
                 const BlockedUsersEvent.started(),
               ),

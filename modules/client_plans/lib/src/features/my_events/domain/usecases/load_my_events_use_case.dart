@@ -38,7 +38,7 @@ class LoadMyEventsUseCase extends UseCase<MyEventsList, LoadMyEventsParams> {
       (_) => false,
     );
     if (offline) {
-      final cached = _repository.cached(params.section);
+      final cached = _repository.cached(params.section).getOrElse(() => null);
       if (cached != null) {
         return Right(
           MyEventsList(

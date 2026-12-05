@@ -208,7 +208,9 @@ void main() {
     });
 
     test('a failing store does not fail the edit', () async {
-      when(() => drafts.write(any(), any())).thenThrow(StateError('boom'));
+      when(() => drafts.write(any(), any())).thenAnswer(
+        (_) async => const Left(UnknownFailure(source: 'store')),
+      );
 
       final result = await UpdateEventDraftUseCase(drafts)(
         UpdateEventDraftParams(ownerId: 'u-1', draft: validDraft()),

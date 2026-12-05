@@ -19,8 +19,9 @@ abstract interface class FeedRepository {
     FeedQuery query = const FeedQuery(),
   });
 
-  /// The cached first page for [cityId] and [mode], or null.
-  Future<FeedPage?> readCachedFeed({String? cityId, FeedMode? mode});
+  /// The cached first page for [cityId] and [mode]; null when none or not
+  /// decodable. Fails when the device storage cannot be read.
+  FutureEither<FeedPage?> readCachedFeed({String? cityId, FeedMode? mode});
 
   /// Page [page] (1-based) of 20 events whose title or description matches
   /// [text] (`events_search_events`, BRQ-03 S4). [cityId] and [query] are

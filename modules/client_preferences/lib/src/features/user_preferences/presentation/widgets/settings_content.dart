@@ -101,8 +101,10 @@ class SettingsContent extends StatelessWidget {
                 child: _LoadState(
                   failure: switch (state.loadStatus) {
                     ErrorStateStatus(:final failure) => failure,
+                    LoadingStateStatus() => state.loadFailure,
                     _ => null,
                   },
+                  retrying: state.loadStatus.isLoading,
                   onRetry: () => bloc.add(const SettingsEvent.started()),
                 ),
               )
@@ -202,10 +204,18 @@ class SettingsContent extends StatelessWidget {
 }
 
 class _LoadState extends StatelessWidget {
-  const _LoadState({required this.onRetry, this.failure});
+  const _LoadState({
+    required this.onRetry,
+    this.failure,
+    this.retrying = false,
+  });
 
   final Failure? failure;
   final VoidCallback onRetry;
+
+  /// A retry runs: the failure stays on screen and Retry shows its loading
+  /// state.
+  final bool retrying;
 
   @override
   Widget build(BuildContext context) {
@@ -227,6 +237,7 @@ class _LoadState extends StatelessWidget {
       description: failure.messageTextOrDefault(context),
       primaryActionLabel: l10n.settingsRetry,
       onPrimaryAction: onRetry,
+      primaryActionLoading: retrying,
     );
   }
 }

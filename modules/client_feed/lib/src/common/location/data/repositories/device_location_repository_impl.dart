@@ -16,10 +16,12 @@ class DeviceLocationRepositoryImpl implements DeviceLocationRepository {
   final LocationPlatform _platform;
 
   @override
-  Future<DeviceLocationPermission> permission() => _platform.permission();
+  FutureEither<DeviceLocationPermission> permission() =>
+      _guard('permission', _platform.permission);
 
   @override
-  Future<DeviceLocationPermission> request() => _platform.request();
+  FutureEither<DeviceLocationPermission> request() =>
+      _guard('request', _platform.request);
 
   @override
   FutureEither<ApproximateLocation> current() async {
@@ -37,5 +39,16 @@ class DeviceLocationRepositoryImpl implements DeviceLocationRepository {
   }
 
   @override
-  Future<void> openSettings() => _platform.openSettings();
+  FutureEither<Unit> openSettings() => _guard('openSettings', () async {
+    await _platform.openSettings();
+    return unit;
+  });
+
+  FutureEither<T> _guard<T>(String operation, Future<T> Function() body) async {
+    try {
+      return Right(await body());
+    } on Object {
+      return Left(UnknownFailure(source: '$runtimeType.$operation'));
+    }
+  }
 }

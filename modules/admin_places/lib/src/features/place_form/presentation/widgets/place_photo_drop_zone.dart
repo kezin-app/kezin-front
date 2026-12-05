@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:admin_places/src/features/place_form/domain/entities/place_photo_file.dart';
 import 'package:admin_places/src/features/place_form/domain/services/place_photo_drop_source.dart';
+import 'package:core/core.dart';
+import 'package:dartz/dartz.dart' show Either;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -24,15 +26,16 @@ class PlacePhotoDropZone extends StatefulWidget {
 }
 
 class _PlacePhotoDropZoneState extends State<PlacePhotoDropZone> {
-  StreamSubscription<PlacePhotoDropEvent>? _subscription;
+  StreamSubscription<Either<Failure, PlacePhotoDropEvent>>? _subscription;
   bool _dragOver = false;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     unawaited(_subscription?.cancel());
+    // A platform error leaves the area as it is; choosing a file still works.
     _subscription = context.read<PlacePhotoDropSource>().events.listen(
-      _onEvent,
+      (result) => result.fold((_) {}, _onEvent),
     );
   }
 

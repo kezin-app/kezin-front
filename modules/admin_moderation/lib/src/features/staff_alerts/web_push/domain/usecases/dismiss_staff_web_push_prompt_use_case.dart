@@ -16,11 +16,9 @@ class DismissStaffWebPushPromptUseCase
 
   @override
   FutureEither<WebPushStatus> call(NoParams params) async {
-    try {
-      await _gateway.markPromptShown();
-    } on Object {
-      // The explanation may come back; the staff member is not blocked.
-    }
+    // If this fails the explanation may come back; the staff member is not
+    // blocked.
+    await _gateway.markPromptShown();
     return const Right(WebPushStatus.dismissed);
   }
 }

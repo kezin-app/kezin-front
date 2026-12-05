@@ -7,5 +7,9 @@ sealed class EventQrState with _$EventQrState {
 
     /// Set only with a successful load.
     EventQrView? view,
+
+    /// A retry after an error runs: the error stays on screen and its Retry
+    /// button shows its loading state.
+    @Default(false) bool retrying,
   }) = _EventQrState;
 }

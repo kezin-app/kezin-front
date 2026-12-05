@@ -38,12 +38,11 @@ class FeedModeRepositoryImpl implements FeedModeRepository {
   }
 
   @override
-  Future<FeedMode> readGuestMode() async {
+  FutureEither<FeedMode> readGuestMode() async {
     try {
-      return FeedMode.fromWire(await _storage.read(key: guestModeKey));
+      return Right(FeedMode.fromWire(await _storage.read(key: guestModeKey)));
     } on Object {
-      // An unreadable value reads as the default.
-      return FeedMode.personalized;
+      return Left(UnknownFailure(source: '$runtimeType.readGuestMode'));
     }
   }
 

@@ -41,25 +41,17 @@ class SetConsentUseCase extends UseCase<ConsentState, SetConsentParams> {
     if (params.current.granted == params.granted) {
       return Right(params.current);
     }
-    try {
-      final result = await _repository.recordConsent(
-        kind: params.kind,
-        granted: params.granted,
-        current: params.current,
-      );
-      result.fold(
-        (failure) => unawaited(
-          Analytics.track(SettingsUseCaseEvent.failure('consent', failure)),
-        ),
-        (_) {},
-      );
-      return result;
-    } on Object {
-      final failure = UnknownFailure(source: '$runtimeType');
-      unawaited(
+    final result = await _repository.recordConsent(
+      kind: params.kind,
+      granted: params.granted,
+      current: params.current,
+    );
+    result.fold(
+      (failure) => unawaited(
         Analytics.track(SettingsUseCaseEvent.failure('consent', failure)),
-      );
-      return Left(failure);
-    }
+      ),
+      (_) {},
+    );
+    return result;
   }
 }

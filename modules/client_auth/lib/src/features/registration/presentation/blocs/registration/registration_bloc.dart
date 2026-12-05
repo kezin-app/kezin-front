@@ -38,10 +38,13 @@ class RegistrationBloc extends Bloc<RegistrationEvent, RegistrationState> {
     Emitter<RegistrationState> emit,
   ) async {
     final languageCode = event.languageCode;
+    // A retry keeps the error on screen; its Retry button shows the load.
+    final retrying = state.loadStatus.isError;
     emit(
       state.copyWith(
         languageCode: languageCode,
-        loadStatus: const StateStatus.loading(),
+        loadStatus: retrying ? state.loadStatus : const StateStatus.loading(),
+        retrying: retrying,
         // New document versions need a new consent.
         c1Granted: !event.resetConsents && state.c1Granted,
         c5Granted: !event.resetConsents && state.c5Granted,
@@ -50,10 +53,13 @@ class RegistrationBloc extends Bloc<RegistrationEvent, RegistrationState> {
     final result = await _loadData(languageCode);
     if (state.languageCode != languageCode) return;
     result.fold(
-      (failure) => emit(state.copyWith(loadStatus: StateStatus.error(failure))),
+      (failure) => emit(
+        state.copyWith(loadStatus: StateStatus.error(failure), retrying: false),
+      ),
       (data) => emit(
         state.copyWith(
           loadStatus: const StateStatus.success(),
+          retrying: false,
           data: data,
           // A city chosen before a reload stays when it is still offered.
           // A first load takes the city and the interests the user chose as

@@ -31,8 +31,8 @@ void main() {
   );
 
   void offer({bool apple = true, bool google = true}) {
-    when(() => harness.apple.isAvailable).thenReturn(apple);
-    when(() => harness.google.isAvailable).thenReturn(google);
+    when(() => harness.apple.isAvailable).thenReturn(Right(apple));
+    when(() => harness.google.isAvailable).thenReturn(Right(google));
   }
 
   /// Not pumpAndSettle: the progress line and the snackbar keep animating.

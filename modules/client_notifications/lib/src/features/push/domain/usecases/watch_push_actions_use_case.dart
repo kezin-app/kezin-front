@@ -3,6 +3,9 @@ import 'dart:async';
 import 'package:client_notifications/src/common/domain/repositories/notification_read_state.dart';
 import 'package:client_notifications/src/features/push/domain/entities/push_action_tap.dart';
 import 'package:client_notifications/src/features/push/domain/gateways/push_gateway.dart';
+import 'package:client_notifications/src/features/push/domain/usecases/push_watch_params.dart';
+import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared/shared.dart';
 
@@ -15,25 +18,39 @@ import 'package:shared/shared.dart';
 /// - "Turn off" on a marketing push opens the notification settings with
 ///   the C5 checkbox (BRQ-10 S2 step 3).
 @lazySingleton
-class WatchPushActionsUseCase {
+class WatchPushActionsUseCase
+    implements StreamUseCase<ClientRouteContract, PushWatchParams> {
   WatchPushActionsUseCase(this._gateway, this._attendance, this._notifications);
 
   final PushGateway _gateway;
   final AttendanceConfirmer _attendance;
   final NotificationReadState _notifications;
 
-  Stream<ClientRouteContract> call({required bool Function() signedIn}) =>
-      _gateway.actionTaps
-          .asyncMap((tap) => _handle(tap, signedIn()))
-          .where((contract) => contract != null)
-          .cast<ClientRouteContract>();
+  @override
+  StreamEither<ClientRouteContract> connect(PushWatchParams params) => _gateway
+      .actionTaps
+      .asyncMap(
+        (tap) => tap.fold<Future<Either<Failure, ClientRouteContract>?>>(
+          (failure) => Future.value(Left(failure)),
+          (tap) async {
+            final contract = await _handle(tap, params.signedIn());
+            return contract == null ? null : Right(contract);
+          },
+        ),
+      )
+      .where((result) => result != null)
+      .cast<Either<Failure, ClientRouteContract>>();
+
+  // The listener's cancel releases the gateway stream.
+  @override
+  Future<void> disconnect() async {}
 
   Future<ClientRouteContract?> _handle(PushActionTap tap, bool signedIn) async {
     switch (tap.action) {
       case PushAction.confirmAttendance:
         final eventId = tap.message.target.eventId;
         if (eventId == null) return null;
-        if (!signedIn || !await _confirm(eventId)) {
+        if (!signedIn || !await _attendance.confirm(eventId)) {
           return EventRouteContract(eventId);
         }
         final id = tap.message.notificationId;
@@ -43,14 +60,6 @@ class WatchPushActionsUseCase {
         return const NotificationSettingsRouteContract();
       case PushAction.unknown:
         return null;
-    }
-  }
-
-  Future<bool> _confirm(String eventId) async {
-    try {
-      return await _attendance.confirm(eventId);
-    } on Object {
-      return false;
     }
   }
 }

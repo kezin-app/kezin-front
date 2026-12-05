@@ -47,6 +47,7 @@ class RegistrationConsentsScreen extends StatelessWidget {
             ErrorStateStatus(:final failure) => failure,
             _ => null,
           },
+          retrying: state.retrying,
           onClose: close,
         );
       },
@@ -143,9 +144,16 @@ class _ConsentsStep extends StatelessWidget {
 /// The documents and catalogs are loading, or failed with [failure] and
 /// can be retried.
 class _RegistrationLoadState extends StatelessWidget {
-  const _RegistrationLoadState({required this.onClose, this.failure});
+  const _RegistrationLoadState({
+    required this.onClose,
+    this.failure,
+    this.retrying = false,
+  });
 
   final Failure? failure;
+
+  /// Retry is running: the error stays and its button shows the load.
+  final bool retrying;
   final VoidCallback? onClose;
 
   @override
@@ -172,6 +180,7 @@ class _RegistrationLoadState extends StatelessWidget {
                 title: l10n.registrationLoadErrorTitle,
                 description: failure.messageTextOrDefault(context),
                 primaryActionLabel: l10n.registrationRetry,
+                primaryActionLoading: retrying,
                 onPrimaryAction: () => context.read<RegistrationBloc>().add(
                   RegistrationEvent.started(
                     languageCode: Localizations.localeOf(context).languageCode,

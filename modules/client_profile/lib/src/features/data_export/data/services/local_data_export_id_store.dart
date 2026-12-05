@@ -1,5 +1,6 @@
 import 'package:client_profile/src/features/data_export/domain/repositories/data_export_repository.dart';
 import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 
 /// Keeps the export id of this device in the [LocalStorage].
@@ -12,12 +13,28 @@ class LocalDataExportIdStore implements DataExportIdStore {
   final LocalStorage _storage;
 
   @override
-  Future<String?> read() => _storage.read(key: key);
+  FutureEither<String?> read() => _guard('read', () => _storage.read(key: key));
 
   @override
-  Future<void> write(String exportId) =>
-      _storage.write(key: key, value: exportId);
+  FutureEither<Unit> write(String exportId) => _guard('write', () async {
+    await _storage.write(key: key, value: exportId);
+    return unit;
+  });
 
   @override
-  Future<void> clear() => _storage.delete(key: key);
+  FutureEither<Unit> clear() => _guard('clear', () async {
+    await _storage.delete(key: key);
+    return unit;
+  });
+
+  FutureEither<T> _guard<T>(
+    String operation,
+    Future<T> Function() body,
+  ) async {
+    try {
+      return Right(await body());
+    } on Object {
+      return Left(UnknownFailure(source: '$runtimeType.$operation'));
+    }
+  }
 }

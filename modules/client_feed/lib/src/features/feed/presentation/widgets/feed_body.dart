@@ -177,6 +177,7 @@ class FeedContent extends StatelessWidget {
             ErrorStateStatus(:final failure) => failure,
             _ => null,
           },
+          retrying: state.isRetrying,
           onRetry: retry,
         );
       },

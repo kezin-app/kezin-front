@@ -173,6 +173,22 @@ cancelled and their participants (9) notified.''',
     );
   });
 
+  testWidgets('a retry keeps the error on screen with Retry loading', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      const DeleteAccountState(
+        previewStatus: StateStatus.loading(),
+        previewFailure: NoConnectionFailure(source: 't'),
+      ),
+    );
+
+    expect(find.text('No connection'), findsOneWidget);
+    final page = tester.widget<KezinAnswerPage>(find.byType(KezinAnswerPage));
+    expect(page.primaryActionLoading, isTrue);
+  });
+
   testWidgets('ru and kk are complete', (tester) async {
     for (final (locale, title) in [
       ('ru', 'Удаление аккаунта'),

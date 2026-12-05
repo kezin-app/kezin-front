@@ -77,7 +77,11 @@ class EventEditorBloc extends Bloc<EventEditorEvent, EventEditorState> {
     _Started event,
     Emitter<EventEditorState> emit,
   ) async {
-    emit(const EventEditorState());
+    emit(
+      state.phase == EventEditorPhase.failed
+          ? state.copyWith(retrying: true)
+          : const EventEditorState(),
+    );
     final copyOf = event.duplicateOf;
     if (copyOf != null) {
       await _startDuplicate(copyOf, event.languageCode, emit);

@@ -26,7 +26,7 @@ class PrivateInviteView extends StatelessWidget {
     final l10n = context.l10n;
     return BlocBuilder<PrivateInviteBloc, PrivateInviteState>(
       builder: (context, state) {
-        if (state.loading) {
+        if (state.loading && state.loadFailure == null) {
           return const Center(
             child: KezinProgress(type: KezinProgressType.circular),
           );
@@ -49,6 +49,7 @@ class PrivateInviteView extends StatelessWidget {
             title: l10n.privateLinkLoadErrorTitle,
             description: loadFailure.invitationMessage(context),
             actionLabel: l10n.privateLinkRetry,
+            actionLoading: state.loading,
             onAction: () => context.read<PrivateInviteBloc>().add(
               const PrivateInviteEvent.started(),
             ),

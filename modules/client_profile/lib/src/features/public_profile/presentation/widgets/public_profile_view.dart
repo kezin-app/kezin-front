@@ -27,8 +27,10 @@ class PublicProfileView extends StatelessWidget {
         return PublicProfileLoadState(
           failure: switch (state.status) {
             ErrorStateStatus(:final failure) => failure,
+            LoadingStateStatus() => state.failure,
             _ => null,
           },
+          retrying: state.status.isLoading,
           onRetry: () => context.read<PublicProfileBloc>().add(
             const PublicProfileEvent.retried(),
           ),

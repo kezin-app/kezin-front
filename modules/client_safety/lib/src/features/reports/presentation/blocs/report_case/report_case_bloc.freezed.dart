@@ -78,7 +78,9 @@ String toString() {
 /// @nodoc
 mixin _$ReportCaseState {
 
- StateStatus get status; ReportCase? get reportCase;
+ StateStatus get status;/// Retry after a failed load is running: the error stays on screen
+/// with its Retry button loading.
+ bool get retrying; ReportCase? get reportCase;
 /// Create a copy of ReportCaseState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -90,20 +92,20 @@ $ReportCaseStateCopyWith<ReportCaseState> get copyWith => _$ReportCaseStateCopyW
 @override
 bool operator ==(Object other) {
   final _this = this as ReportCaseState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ReportCaseState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.reportCase, _this.reportCase) || other.reportCase == _this.reportCase));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ReportCaseState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.retrying, _this.retrying) || other.retrying == _this.retrying)&&(identical(other.reportCase, _this.reportCase) || other.reportCase == _this.reportCase));
 }
 
 
 @override
 int get hashCode {
   final _this = this as ReportCaseState;
-  return Object.hash(runtimeType,_this.status,_this.reportCase);
+  return Object.hash(runtimeType,_this.status,_this.retrying,_this.reportCase);
 }
 
 @override
 String toString() {
   final _this = this as ReportCaseState;
-  return 'ReportCaseState(status: ${_this.status}, reportCase: ${_this.reportCase})';
+  return 'ReportCaseState(status: ${_this.status}, retrying: ${_this.retrying}, reportCase: ${_this.reportCase})';
 }
 
 
@@ -114,7 +116,7 @@ abstract mixin class $ReportCaseStateCopyWith<$Res>  {
   factory $ReportCaseStateCopyWith(ReportCaseState value, $Res Function(ReportCaseState) _then) = _$ReportCaseStateCopyWithImpl;
 @useResult
 $Res call({
- StateStatus status, ReportCase? reportCase
+ StateStatus status, bool retrying, ReportCase? reportCase
 });
 
 
@@ -131,10 +133,11 @@ class _$ReportCaseStateCopyWithImpl<$Res>
 
 /// Create a copy of ReportCaseState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? reportCase = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? retrying = null,Object? reportCase = freezed,}) {
   return _then(ReportCaseState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as StateStatus,reportCase: freezed == reportCase ? _self.reportCase : reportCase // ignore: cast_nullable_to_non_nullable
+as StateStatus,retrying: null == retrying ? _self.retrying : retrying // ignore: cast_nullable_to_non_nullable
+as bool,reportCase: freezed == reportCase ? _self.reportCase : reportCase // ignore: cast_nullable_to_non_nullable
 as ReportCase?,
   ));
 }
@@ -156,10 +159,13 @@ $StateStatusCopyWith<$Res> get status {
 
 
 class _ReportCaseState implements ReportCaseState {
-  const _ReportCaseState({this.status = const StateStatus.initial(), this.reportCase});
+  const _ReportCaseState({this.status = const StateStatus.initial(), this.retrying = false, this.reportCase});
   
 
 @override@JsonKey() final  StateStatus status;
+/// Retry after a failed load is running: the error stays on screen
+/// with its Retry button loading.
+@override@JsonKey() final  bool retrying;
 @override final  ReportCase? reportCase;
 
 /// Create a copy of ReportCaseState
@@ -172,18 +178,18 @@ _$ReportCaseStateCopyWith<_ReportCaseState> get copyWith => __$ReportCaseStateCo
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ReportCaseState&&(identical(other.status, status) || other.status == status)&&(identical(other.reportCase, reportCase) || other.reportCase == reportCase));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ReportCaseState&&(identical(other.status, status) || other.status == status)&&(identical(other.retrying, retrying) || other.retrying == retrying)&&(identical(other.reportCase, reportCase) || other.reportCase == reportCase));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,status,reportCase);
+    return Object.hash(runtimeType,status,retrying,reportCase);
 }
 
 @override
 String toString() {
-    return 'ReportCaseState(status: $status, reportCase: $reportCase)';
+    return 'ReportCaseState(status: $status, retrying: $retrying, reportCase: $reportCase)';
 }
 
 
@@ -194,7 +200,7 @@ abstract mixin class _$ReportCaseStateCopyWith<$Res> implements $ReportCaseState
   factory _$ReportCaseStateCopyWith(_ReportCaseState value, $Res Function(_ReportCaseState) _then) = __$ReportCaseStateCopyWithImpl;
 @override @useResult
 $Res call({
- StateStatus status, ReportCase? reportCase
+ StateStatus status, bool retrying, ReportCase? reportCase
 });
 
 
@@ -211,10 +217,11 @@ class __$ReportCaseStateCopyWithImpl<$Res>
 
 /// Create a copy of ReportCaseState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? reportCase = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? retrying = null,Object? reportCase = freezed,}) {
   return _then(_ReportCaseState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as StateStatus,reportCase: freezed == reportCase ? _self.reportCase : reportCase // ignore: cast_nullable_to_non_nullable
+as StateStatus,retrying: null == retrying ? _self.retrying : retrying // ignore: cast_nullable_to_non_nullable
+as bool,reportCase: freezed == reportCase ? _self.reportCase : reportCase // ignore: cast_nullable_to_non_nullable
 as ReportCase?,
   ));
 }

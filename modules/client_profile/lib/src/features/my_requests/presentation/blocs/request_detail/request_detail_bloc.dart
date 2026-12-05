@@ -30,7 +30,9 @@ class RequestDetailBloc extends Bloc<RequestDetailEvent, RequestDetailState> {
     emit(state.copyWith(status: const StateStatus.loading()));
     final result = await _detail(requestId);
     result.fold(
-      (failure) => emit(state.copyWith(status: StateStatus.error(failure))),
+      (failure) => emit(
+        state.copyWith(status: StateStatus.error(failure), failure: failure),
+      ),
       (RequestDetail detail) => emit(
         RequestDetailState(status: const StateStatus.success(), detail: detail),
       ),

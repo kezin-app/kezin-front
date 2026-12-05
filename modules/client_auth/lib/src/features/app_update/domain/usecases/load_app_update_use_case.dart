@@ -41,16 +41,11 @@ class LoadAppUpdateUseCase extends UseCase<AppUpdate, NoParams> {
 
   @override
   FutureEither<AppUpdate> call(NoParams params) async {
-    try {
-      final fetched = await _gateOrFetch();
-      return await fetched.fold<FutureEither<AppUpdate>>(
-        (failure) async => Left(failure),
-        (gate) async => Right(await _decide(gate)),
-      );
-    } on Object {
-      // A repository must not throw; if one does, nothing is shown.
-      return _track(UnknownFailure(source: '$runtimeType'));
-    }
+    final fetched = await _gateOrFetch();
+    return fetched.fold<FutureEither<AppUpdate>>(
+      (failure) async => Left(failure),
+      (gate) async => Right(await _decide(gate)),
+    );
   }
 
   Future<Either<Failure, AppVersionGate?>> _gateOrFetch() {
@@ -96,22 +91,13 @@ class LoadAppUpdateUseCase extends UseCase<AppUpdate, NoParams> {
       case AppUpdateKind.mandatory:
         return AppUpdate.mandatory(storeUrl: gate.storeUrl);
       case AppUpdateKind.optional:
-        String? dismissed;
-        try {
-          dismissed = await _dismissal.read();
-        } on Object {
-          // An unreadable dismissal shows the banner again.
-        }
+        // An unreadable dismissal shows the banner again.
+        final dismissed = (await _dismissal.read()).getOrElse(() => null);
         if (dismissed == gate.latestVersion) return const AppUpdate.none();
         return AppUpdate.optional(
           latestVersion: gate.latestVersion,
           storeUrl: gate.storeUrl,
         );
     }
-  }
-
-  Either<Failure, AppUpdate> _track(Failure failure) {
-    unawaited(Analytics.track(LoadAppUpdateUseCaseEvent.failure(failure)));
-    return Left(failure);
   }
 }

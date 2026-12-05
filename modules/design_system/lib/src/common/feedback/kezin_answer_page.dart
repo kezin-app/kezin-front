@@ -60,6 +60,7 @@ class KezinAnswerPage extends StatelessWidget {
     this.illustration,
     this.primaryActionLabel,
     this.onPrimaryAction,
+    this.primaryActionLoading = false,
     this.secondaryActionLabel,
     this.onSecondaryAction,
     super.key,
@@ -96,6 +97,10 @@ class KezinAnswerPage extends StatelessWidget {
   /// `Show Actions=false`. A label needs its callback.
   final String? primaryActionLabel;
   final VoidCallback? onPrimaryAction;
+
+  /// The primary action is running (for example a retry): its button shows
+  /// its loading state and ignores taps while the page stays as it is.
+  final bool primaryActionLoading;
 
   /// Figma `Secondary Action`; null is `Show Secondary Action=false`.
   final String? secondaryActionLabel;
@@ -182,7 +187,11 @@ class KezinAnswerPage extends StatelessWidget {
               spacing: KezinSpacing.spacing8,
               children: [
                 if (primaryLabel != null)
-                  KezinButton(label: primaryLabel, onPressed: onPrimaryAction),
+                  KezinButton(
+                    label: primaryLabel,
+                    onPressed: onPrimaryAction,
+                    loading: primaryActionLoading,
+                  ),
                 if (secondaryLabel != null)
                   KezinButton(
                     label: secondaryLabel,

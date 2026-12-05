@@ -4,7 +4,6 @@ import 'package:client_profile/src/features/public_profile/domain/analytics/get_
 import 'package:client_profile/src/features/public_profile/domain/entities/public_profile.dart';
 import 'package:client_profile/src/features/public_profile/domain/repositories/public_profile_repository.dart';
 import 'package:core/core.dart';
-import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
 import 'package:injectable/injectable.dart';
 
@@ -29,20 +28,13 @@ class GetPublicProfileUseCase
 
   @override
   FutureEither<PublicProfile> call(GetPublicProfileParams params) async {
-    try {
-      final result = await _repository.getPublicProfile(params.userId);
-      result.fold(
-        (failure) => unawaited(
-          Analytics.track(GetPublicProfileUseCaseEvent.failure(failure)),
-        ),
-        (_) {},
-      );
-      return result;
-    } on Object {
-      // A repository must not throw; if one does, the screen shows an error.
-      final failure = UnknownFailure(source: '$runtimeType');
-      unawaited(Analytics.track(GetPublicProfileUseCaseEvent.failure(failure)));
-      return Left(failure);
-    }
+    final result = await _repository.getPublicProfile(params.userId);
+    result.fold(
+      (failure) => unawaited(
+        Analytics.track(GetPublicProfileUseCaseEvent.failure(failure)),
+      ),
+      (_) {},
+    );
+    return result;
   }
 }

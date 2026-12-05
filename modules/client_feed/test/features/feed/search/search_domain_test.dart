@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:client_feed/src/common/filters/domain/entities/feed_filters.dart';
 import 'package:client_feed/src/common/filters/domain/repositories/feed_filters_repository.dart';
+import 'package:client_feed/src/common/session/domain/repositories/session_status_repository.dart';
+import 'package:client_feed/src/common/session/domain/usecases/read_guest_city_use_case.dart';
 import 'package:client_feed/src/features/feed/data/repositories/recent_searches_repository_impl.dart';
 import 'package:client_feed/src/features/feed/domain/failures/feed_rate_limited_failure.dart';
 import 'package:client_feed/src/features/feed/domain/repositories/feed_repository.dart';
@@ -27,7 +29,7 @@ class _MockFilters extends Mock implements FeedFiltersRepository {}
 
 class _MockRecents extends Mock implements RecentSearchesRepository {}
 
-class _MockTokens extends Mock implements TokenStorage {}
+class _MockTokens extends Mock implements SessionStatusRepository {}
 
 class _MockChoices extends Mock implements GuestChoicesStore {}
 
@@ -67,21 +69,21 @@ void main() {
     test(
       'keeps the newest first and a query once, whatever its case',
       () async {
-        await repository.add('chess');
-        await repository.add('volleyball');
-        final after = await repository.add('  Chess ');
+        (await repository.add('chess')).value;
+        (await repository.add('volleyball')).value;
+        final after = (await repository.add('  Chess ')).value;
 
         expect(after, ['Chess', 'volleyball']);
-        expect(await repository.read(), ['Chess', 'volleyball']);
+        expect((await repository.read()).value, ['Chess', 'volleyball']);
       },
     );
 
     test('keeps at most ten queries', () async {
       for (var i = 0; i < 12; i++) {
-        await repository.add('query $i');
+        (await repository.add('query $i')).value;
       }
 
-      final queries = await repository.read();
+      final queries = (await repository.read()).value;
 
       expect(queries.length, RecentSearchesRepository.maxQueries);
       expect(queries.first, 'query 11');
@@ -89,27 +91,27 @@ void main() {
     });
 
     test('a blank query is not kept', () async {
-      expect(await repository.add('   '), isEmpty);
+      expect((await repository.add('   ')).value, isEmpty);
       expect(stored, isNull);
     });
 
     test('removes one query and clears all', () async {
-      await repository.add('a1');
-      await repository.add('b2');
+      (await repository.add('a1')).value;
+      (await repository.add('b2')).value;
 
-      expect(await repository.remove('a1'), ['b2']);
-      expect(await repository.clear(), isEmpty);
+      expect((await repository.remove('a1')).value, ['b2']);
+      expect((await repository.clear()).value, isEmpty);
       expect(stored, isNull);
     });
 
     test('an unreadable history reads as empty', () async {
       stored = 'not json';
-      expect(await repository.read(), isEmpty);
+      expect((await repository.read()).value, isEmpty);
       stored = jsonEncode({'a': 1});
-      expect(await repository.read(), isEmpty);
+      expect((await repository.read()).value, isEmpty);
     });
 
-    test('a storage that fails never fails the search', () async {
+    test('a storage that fails is a failure', () async {
       when(
         () => storage.write(
           key: any(named: 'key'),
@@ -117,7 +119,7 @@ void main() {
         ),
       ).thenThrow(StateError('full'));
 
-      expect(await repository.add('chess'), ['chess']);
+      expect((await repository.add('chess')).isLeft(), isTrue);
     });
   });
 
@@ -139,12 +141,14 @@ void main() {
       analytics = _MockAnalyticsProvider();
       when(() => analytics.track(any())).thenAnswer((_) async {});
       Analytics.initialize([analytics]);
-      when(() => tokens.containsRefreshToken()).thenAnswer((_) async => false);
+      when(() => tokens.isSignedIn())
+          .thenAnswer((_) async => const Right(false));
       when(
         () => choices.read(),
-      ).thenAnswer((_) async => const GuestChoices(cityId: 'city-1'));
-      when(() => filters.read()).thenAnswer((_) async => FeedFilters.empty);
-      when(() => recents.add(any())).thenAnswer((_) async => const []);
+      ).thenAnswer((_) async => const Right(GuestChoices(cityId: 'city-1')));
+      when(() => filters.read())
+          .thenAnswer((_) async => const Right(FeedFilters.empty));
+      when(() => recents.add(any())).thenAnswer((_) async => const Right([]));
       when(
         () => feed.searchEvents(
           text: any(named: 'text'),
@@ -153,12 +157,18 @@ void main() {
           query: any(named: 'query'),
         ),
       ).thenAnswer((_) async => Right(feedPage([feedCard()])));
-      search = SearchEventsUseCase(feed, tokens, choices, filters, recents);
+      search = SearchEventsUseCase(
+        feed,
+        ReadGuestCityUseCase(tokens, choices),
+        filters,
+        recents,
+      );
     });
 
     test('a guest searches the device city with the active filters', () async {
       when(() => filters.read()).thenAnswer(
-        (_) async => const FeedFilters(languages: ['kk'], hasFreeSeats: true),
+        (_) async =>
+            const Right(FeedFilters(languages: ['kk'], hasFreeSeats: true)),
       );
 
       final result = await search(const SearchEventsParams(text: ' волейбол '));
@@ -175,7 +185,8 @@ void main() {
     });
 
     test('a filter city wins; a user sends no device city', () async {
-      when(() => tokens.containsRefreshToken()).thenAnswer((_) async => true);
+      when(() => tokens.isSignedIn())
+          .thenAnswer((_) async => const Right(true));
 
       await search(const SearchEventsParams(text: 'chess'));
       verify(
@@ -188,7 +199,7 @@ void main() {
 
       when(
         () => filters.read(),
-      ).thenAnswer((_) async => const FeedFilters(cityId: 'city-2'));
+      ).thenAnswer((_) async => const Right(FeedFilters(cityId: 'city-2')));
       await search(const SearchEventsParams(text: 'chess'));
       verify(
         () => feed.searchEvents(
@@ -264,8 +275,10 @@ void main() {
       expect(event.properties.toString(), isNot(contains('secret')));
     });
 
-    test('a throwing collaborator becomes an UnknownFailure', () async {
-      when(() => filters.read()).thenThrow(StateError('boom'));
+    test('an unreadable session is a failure', () async {
+      when(
+        () => tokens.isSignedIn(),
+      ).thenAnswer((_) async => const Left(UnknownFailure(source: 'test')));
 
       final result = await search(const SearchEventsParams(text: 'chess'));
 
@@ -278,9 +291,10 @@ void main() {
     test('the history use cases never fail', () async {
       List<String> listOf(Either<Failure, List<String>> result) =>
           result.getOrElse(() => throw StateError('left'));
-      when(() => recents.read()).thenAnswer((_) async => ['a1']);
-      when(() => recents.remove(any())).thenAnswer((_) async => ['b2']);
-      when(() => recents.clear()).thenAnswer((_) async => const []);
+      when(() => recents.read()).thenAnswer((_) async => const Right(['a1']));
+      when(() => recents.remove(any()))
+          .thenAnswer((_) async => const Right(['b2']));
+      when(() => recents.clear()).thenAnswer((_) async => const Right([]));
 
       expect(
         listOf(await LoadRecentSearchesUseCase(recents)(const NoParams())),
@@ -293,8 +307,10 @@ void main() {
       );
       expect((await RememberSearchUseCase(recents)('chess')).isRight(), isTrue);
 
-      when(() => recents.read()).thenThrow(StateError('boom'));
-      when(() => recents.add(any())).thenThrow(StateError('boom'));
+      when(() => recents.read())
+          .thenAnswer((_) async => const Left(UnknownFailure(source: 'test')));
+      when(() => recents.add(any()))
+          .thenAnswer((_) async => const Left(UnknownFailure(source: 'test')));
       expect(
         listOf(await LoadRecentSearchesUseCase(recents)(const NoParams())),
         isEmpty,
@@ -302,4 +318,8 @@ void main() {
       expect((await RememberSearchUseCase(recents)('chess')).isRight(), isTrue);
     });
   });
+}
+
+extension _EitherValue<T> on Either<Failure, T> {
+  T get value => getOrElse(() => throw StateError('$this'));
 }

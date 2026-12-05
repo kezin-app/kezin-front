@@ -1,7 +1,9 @@
 import 'dart:convert';
 
+import 'package:client_auth/src/features/pending_intent/domain/failures/pending_intent_storage_failure.dart';
 import 'package:clock/clock.dart';
 import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared/shared.dart';
 
@@ -22,23 +24,34 @@ class LocalPendingIntentStore implements PendingIntentStore {
   final LocalStorage _storage;
 
   @override
-  Future<void> save(PendingIntent intent) => _storage.write(
-    key: key,
-    value: jsonEncode({
-      ..._encode(intent),
-      'saved_at': clock.now().toUtc().toIso8601String(),
-    }),
-  );
+  FutureEither<Unit> save(PendingIntent intent) => _guard('save', () async {
+    await _storage.write(
+      key: key,
+      value: jsonEncode({
+        ..._encode(intent),
+        'saved_at': clock.now().toUtc().toIso8601String(),
+      }),
+    );
+    return unit;
+  });
 
   @override
-  Future<PendingIntent?> take() async {
-    final intent = await peek();
+  FutureEither<PendingIntent?> take() => _guard('take', () async {
+    final intent = await _read();
     await _storage.delete(key: key);
     return intent;
-  }
+  });
 
   @override
-  Future<PendingIntent?> peek() async {
+  FutureEither<PendingIntent?> peek() => _guard('peek', _read);
+
+  @override
+  FutureEither<Unit> clear() => _guard('clear', () async {
+    await _storage.delete(key: key);
+    return unit;
+  });
+
+  Future<PendingIntent?> _read() async {
     final raw = await _storage.read(key: key);
     if (raw == null) return null;
     final intent = _decode(raw);
@@ -46,8 +59,15 @@ class LocalPendingIntentStore implements PendingIntentStore {
     return intent;
   }
 
-  @override
-  Future<void> clear() => _storage.delete(key: key);
+  FutureEither<T> _guard<T>(String operation, Future<T> Function() body) async {
+    try {
+      return Right(await body());
+    } on Object {
+      return Left(
+        PendingIntentStorageFailure(source: '$runtimeType.$operation'),
+      );
+    }
+  }
 
   static Map<String, Object?> _encode(PendingIntent intent) => switch (intent) {
     PendingTabDestination(:final tab) => {'kind': 'tab', 'tab': tab.name},

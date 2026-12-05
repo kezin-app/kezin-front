@@ -169,10 +169,11 @@ class _Content extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     switch (state.status) {
-      case NotificationCenterStatus.loading:
+      case NotificationCenterStatus.loading when state.failure == null:
         return const Center(
           child: KezinProgress(type: KezinProgressType.circular),
         );
+      case NotificationCenterStatus.loading:
       case NotificationCenterStatus.failed:
         return KezinStateView(
           type: KezinStateViewType.error,
@@ -182,6 +183,7 @@ class _Content extends StatelessWidget {
           onAction: () => context.read<NotificationCenterBloc>().add(
             const NotificationCenterStarted(),
           ),
+          actionLoading: state.status == NotificationCenterStatus.loading,
         );
       case NotificationCenterStatus.ready:
         if (state.items.isEmpty) {

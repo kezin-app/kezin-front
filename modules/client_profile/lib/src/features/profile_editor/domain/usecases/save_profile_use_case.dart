@@ -41,21 +41,13 @@ class SaveProfileUseCase extends UseCase<EditableProfile, EditableProfile> {
         ),
       );
     }
-    try {
-      final result = await _repository.save(params);
-      result.fold(
-        (failure) => unawaited(
-          Analytics.track(ProfileEditorUseCaseEvent.saveFailure(failure)),
-        ),
-        (_) => _changes.notify(),
-      );
-      return result;
-    } on Object {
-      final failure = UnknownFailure(source: '$runtimeType');
-      unawaited(
+    final result = await _repository.save(params);
+    result.fold(
+      (failure) => unawaited(
         Analytics.track(ProfileEditorUseCaseEvent.saveFailure(failure)),
-      );
-      return Left(failure);
-    }
+      ),
+      (_) => _changes.notify(),
+    );
+    return result;
   }
 }

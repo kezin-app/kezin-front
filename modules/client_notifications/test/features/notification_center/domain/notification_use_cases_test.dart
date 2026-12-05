@@ -17,14 +17,20 @@ class _MemoryCache implements NotificationCache {
   final Map<String, List<AppNotification>> store = {};
 
   @override
-  Future<List<AppNotification>?> read(String userId) async => store[userId];
+  FutureEither<List<AppNotification>?> read(String userId) async =>
+      Right(store[userId]);
 
   @override
-  Future<void> write(String userId, List<AppNotification> items) async =>
-      store[userId] = items;
+  FutureEither<Unit> write(String userId, List<AppNotification> items) async {
+    store[userId] = items;
+    return const Right(unit);
+  }
 
   @override
-  Future<void> clear(String userId) async => store.remove(userId);
+  FutureEither<Unit> clear(String userId) async {
+    store.remove(userId);
+    return const Right(unit);
+  }
 }
 
 AppNotification _item(

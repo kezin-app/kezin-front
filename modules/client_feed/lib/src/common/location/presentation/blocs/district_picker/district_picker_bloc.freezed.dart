@@ -153,7 +153,9 @@ as String,
 /// @nodoc
 mixin _$DistrictPickerState {
 
- StateStatus get status; List<NearYouDistrict> get districts;
+ StateStatus get status;/// A retry after an error runs: the error stays on screen and its Retry
+/// button shows the loading state.
+ bool get isRetrying; List<NearYouDistrict> get districts;
 /// Create a copy of DistrictPickerState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -165,20 +167,20 @@ $DistrictPickerStateCopyWith<DistrictPickerState> get copyWith => _$DistrictPick
 @override
 bool operator ==(Object other) {
   final _this = this as DistrictPickerState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DistrictPickerState&&(identical(other.status, _this.status) || other.status == _this.status)&&const DeepCollectionEquality().equals(other.districts, _this.districts));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DistrictPickerState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.isRetrying, _this.isRetrying) || other.isRetrying == _this.isRetrying)&&const DeepCollectionEquality().equals(other.districts, _this.districts));
 }
 
 
 @override
 int get hashCode {
   final _this = this as DistrictPickerState;
-  return Object.hash(runtimeType,_this.status,const DeepCollectionEquality().hash(_this.districts));
+  return Object.hash(runtimeType,_this.status,_this.isRetrying,const DeepCollectionEquality().hash(_this.districts));
 }
 
 @override
 String toString() {
   final _this = this as DistrictPickerState;
-  return 'DistrictPickerState(status: ${_this.status}, districts: ${_this.districts})';
+  return 'DistrictPickerState(status: ${_this.status}, isRetrying: ${_this.isRetrying}, districts: ${_this.districts})';
 }
 
 
@@ -189,7 +191,7 @@ abstract mixin class $DistrictPickerStateCopyWith<$Res>  {
   factory $DistrictPickerStateCopyWith(DistrictPickerState value, $Res Function(DistrictPickerState) _then) = _$DistrictPickerStateCopyWithImpl;
 @useResult
 $Res call({
- StateStatus status, List<NearYouDistrict> districts
+ StateStatus status, bool isRetrying, List<NearYouDistrict> districts
 });
 
 
@@ -206,10 +208,11 @@ class _$DistrictPickerStateCopyWithImpl<$Res>
 
 /// Create a copy of DistrictPickerState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? districts = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? isRetrying = null,Object? districts = null,}) {
   return _then(DistrictPickerState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as StateStatus,districts: null == districts ? _self.districts : districts // ignore: cast_nullable_to_non_nullable
+as StateStatus,isRetrying: null == isRetrying ? _self.isRetrying : isRetrying // ignore: cast_nullable_to_non_nullable
+as bool,districts: null == districts ? _self.districts : districts // ignore: cast_nullable_to_non_nullable
 as List<NearYouDistrict>,
   ));
 }
@@ -231,10 +234,13 @@ $StateStatusCopyWith<$Res> get status {
 
 
 class _DistrictPickerState implements DistrictPickerState {
-  const _DistrictPickerState({this.status = const StateStatus.initial(),  List<NearYouDistrict> districts = const <NearYouDistrict>[]}): _districts = districts;
+  const _DistrictPickerState({this.status = const StateStatus.initial(), this.isRetrying = false,  List<NearYouDistrict> districts = const <NearYouDistrict>[]}): _districts = districts;
   
 
 @override@JsonKey() final  StateStatus status;
+/// A retry after an error runs: the error stays on screen and its Retry
+/// button shows the loading state.
+@override@JsonKey() final  bool isRetrying;
  final  List<NearYouDistrict> _districts;
 @override@JsonKey() List<NearYouDistrict> get districts {
   if (_districts is EqualUnmodifiableListView) return _districts;
@@ -253,18 +259,18 @@ _$DistrictPickerStateCopyWith<_DistrictPickerState> get copyWith => __$DistrictP
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DistrictPickerState&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.districts, _districts));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DistrictPickerState&&(identical(other.status, status) || other.status == status)&&(identical(other.isRetrying, isRetrying) || other.isRetrying == isRetrying)&&const DeepCollectionEquality().equals(other.districts, _districts));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,status,const DeepCollectionEquality().hash(_districts));
+    return Object.hash(runtimeType,status,isRetrying,const DeepCollectionEquality().hash(_districts));
 }
 
 @override
 String toString() {
-    return 'DistrictPickerState(status: $status, districts: $districts)';
+    return 'DistrictPickerState(status: $status, isRetrying: $isRetrying, districts: $districts)';
 }
 
 
@@ -275,7 +281,7 @@ abstract mixin class _$DistrictPickerStateCopyWith<$Res> implements $DistrictPic
   factory _$DistrictPickerStateCopyWith(_DistrictPickerState value, $Res Function(_DistrictPickerState) _then) = __$DistrictPickerStateCopyWithImpl;
 @override @useResult
 $Res call({
- StateStatus status, List<NearYouDistrict> districts
+ StateStatus status, bool isRetrying, List<NearYouDistrict> districts
 });
 
 
@@ -292,10 +298,11 @@ class __$DistrictPickerStateCopyWithImpl<$Res>
 
 /// Create a copy of DistrictPickerState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? districts = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? isRetrying = null,Object? districts = null,}) {
   return _then(_DistrictPickerState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as StateStatus,districts: null == districts ? _self._districts : districts // ignore: cast_nullable_to_non_nullable
+as StateStatus,isRetrying: null == isRetrying ? _self.isRetrying : isRetrying // ignore: cast_nullable_to_non_nullable
+as bool,districts: null == districts ? _self._districts : districts // ignore: cast_nullable_to_non_nullable
 as List<NearYouDistrict>,
   ));
 }

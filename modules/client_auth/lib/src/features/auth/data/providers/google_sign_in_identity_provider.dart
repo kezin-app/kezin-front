@@ -22,13 +22,13 @@ class GoogleSignInIdentityProvider implements GoogleIdentityProvider {
   static String get _serverClientId => Env.googleSignIn.serverClientId;
 
   @override
-  bool get isAvailable {
-    if (kIsWeb) return false;
-    return switch (defaultTargetPlatform) {
+  Either<Failure, bool> get isAvailable {
+    if (kIsWeb) return const Right(false);
+    return Right(switch (defaultTargetPlatform) {
       TargetPlatform.iOS => _iosClientId.isNotEmpty,
       TargetPlatform.android => _serverClientId.isNotEmpty,
       _ => false,
-    };
+    });
   }
 
   @override

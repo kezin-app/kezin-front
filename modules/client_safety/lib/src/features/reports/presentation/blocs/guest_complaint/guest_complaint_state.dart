@@ -4,6 +4,10 @@ part of 'guest_complaint_bloc.dart';
 sealed class GuestComplaintState with _$GuestComplaintState {
   const factory GuestComplaintState({
     @Default(StateStatus.initial()) StateStatus loadStatus,
+
+    /// Retry after a failed load is running: the error stays on screen
+    /// with its Retry button loading.
+    @Default(false) bool retrying,
     @Default([]) List<ReportCategory> categories,
     String? categoryCode,
     @Default('') String email,

@@ -5,10 +5,11 @@ import 'package:client_notifications/src/common/domain/entities/notification_typ
 import 'package:client_notifications/src/features/notification_center/domain/entities/app_notification.dart';
 import 'package:client_notifications/src/features/notification_center/domain/repositories/notification_cache.dart';
 import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 
 /// The last list on the device's [LocalStorage], one key per user id. An
-/// unreadable value reads as no list.
+/// unreadable value reads as no list; a storage error is a failure.
 @Singleton(as: NotificationCache)
 class LocalNotificationCache implements NotificationCache {
   LocalNotificationCache(this._storage);
@@ -18,10 +19,41 @@ class LocalNotificationCache implements NotificationCache {
   final LocalStorage _storage;
 
   @override
-  Future<List<AppNotification>?> read(String userId) async {
+  FutureEither<List<AppNotification>?> read(String userId) =>
+      _guard('read', () async {
+        final raw = await _storage.read(key: '$keyPrefix$userId');
+        return raw == null ? null : _parse(raw);
+      });
+
+  @override
+  FutureEither<Unit> write(String userId, List<AppNotification> items) =>
+      _guard('write', () async {
+        await _storage.write(
+          key: '$keyPrefix$userId',
+          value: jsonEncode(items.map(_encode).toList()),
+        );
+        return unit;
+      });
+
+  @override
+  FutureEither<Unit> clear(String userId) => _guard('clear', () async {
+    await _storage.delete(key: '$keyPrefix$userId');
+    return unit;
+  });
+
+  FutureEither<T> _guard<T>(
+    String operation,
+    Future<T> Function() body,
+  ) async {
     try {
-      final raw = await _storage.read(key: '$keyPrefix$userId');
-      if (raw == null) return null;
+      return Right(await body());
+    } on Object {
+      return Left(UnknownFailure(source: '$runtimeType.$operation'));
+    }
+  }
+
+  List<AppNotification>? _parse(String raw) {
+    try {
       final list = jsonDecode(raw);
       if (list is! List) return null;
       return [
@@ -32,22 +64,6 @@ class LocalNotificationCache implements NotificationCache {
       return null;
     }
   }
-
-  @override
-  Future<void> write(String userId, List<AppNotification> items) async {
-    try {
-      await _storage.write(
-        key: '$keyPrefix$userId',
-        value: jsonEncode(items.map(_encode).toList()),
-      );
-    } on Object {
-      // A cache that cannot be written only costs the offline copy.
-    }
-  }
-
-  @override
-  Future<void> clear(String userId) =>
-      _storage.delete(key: '$keyPrefix$userId');
 
   Map<String, Object?> _encode(AppNotification n) => {
     'id': n.id,

@@ -60,6 +60,23 @@ void main() {
     verify(() => useCase(any())).called(2);
   });
 
+  test('a retry keeps the failure while it loads; success clears it', () async {
+    answerWith(const Left(NoConnectionFailure(source: 'test')));
+    final bloc = build()..add(const PublicProfileEvent.started());
+    await bloc.stream.firstWhere((s) => s.status.isError);
+
+    final pending = Completer<Either<Failure, PublicProfile>>();
+    when(() => useCase(any())).thenAnswer((_) => pending.future);
+    bloc.add(const PublicProfileEvent.retried());
+    await pumpEventQueue();
+    expect(bloc.state.status.isLoading, isTrue);
+    expect(bloc.state.failure, isA<NoConnectionFailure>());
+
+    pending.complete(Right(publicProfile()));
+    await bloc.stream.firstWhere((s) => s.status.isSuccess);
+    expect(bloc.state.failure, isNull);
+  });
+
   test('a blocked profile is never shown stale', () async {
     answerWith(Right(publicProfile()));
     final bloc = build()..add(const PublicProfileEvent.started());

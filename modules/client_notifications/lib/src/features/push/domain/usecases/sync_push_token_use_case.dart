@@ -30,18 +30,22 @@ class SyncPushTokenUseCase extends UseCase<bool, SyncPushTokenParams> {
 
   @override
   FutureEither<bool> call(SyncPushTokenParams params) async {
-    try {
-      final permission = await _gateway.permission();
-      if (permission == PushPermission.notAsked) return const Right(false);
-      final token = params.token ?? await _gateway.token();
-      if (token == null || token.isEmpty) return const Right(false);
-      final result = await _tokens.register(
-        token: token,
-        permission: permission,
-      );
-      return result.map((_) => true);
-    } on Object {
-      return Left(UnknownFailure(source: '$runtimeType.call'));
-    }
+    final read = await _gateway.permission();
+    final readFailure = read.fold<Failure?>((failure) => failure, (_) => null);
+    if (readFailure != null) return Left(readFailure);
+    final permission = read.getOrElse(() => PushPermission.notAsked);
+    if (permission == PushPermission.notAsked) return const Right(false);
+
+    final given = params.token;
+    final fetched = given == null
+        ? await _gateway.token()
+        : Right<Failure, String?>(given);
+    final tokenFailure = fetched.fold<Failure?>((f) => f, (_) => null);
+    if (tokenFailure != null) return Left(tokenFailure);
+    final token = fetched.getOrElse(() => null);
+    if (token == null || token.isEmpty) return const Right(false);
+
+    final result = await _tokens.register(token: token, permission: permission);
+    return result.map((_) => true);
   }
 }

@@ -25,6 +25,7 @@ class ChatBlocState extends Equatable {
     this.loadingOlder = false,
     this.notice,
     this.restrictedUntil,
+    this.retrying = false,
   });
 
   final ChatLoadStatus status;
@@ -40,6 +41,10 @@ class ChatBlocState extends Equatable {
   /// The account may not write in chats until then (BRQ-09 A7).
   final DateTime? restrictedUntil;
 
+  /// A retry after a failed load runs: the error stays on screen and its
+  /// Retry button shows its loading state.
+  final bool retrying;
+
   ChatBlocState copyWith({
     ChatLoadStatus? status,
     Failure? failure,
@@ -50,6 +55,7 @@ class ChatBlocState extends Equatable {
     ChatNotice? notice,
     bool clearNotice = false,
     DateTime? restrictedUntil,
+    bool? retrying,
   }) => ChatBlocState(
     status: status ?? this.status,
     failure: status == ChatLoadStatus.ready ? null : failure ?? this.failure,
@@ -59,6 +65,7 @@ class ChatBlocState extends Equatable {
     loadingOlder: loadingOlder ?? this.loadingOlder,
     notice: clearNotice ? null : notice ?? this.notice,
     restrictedUntil: restrictedUntil ?? this.restrictedUntil,
+    retrying: retrying ?? this.retrying,
   );
 
   @override
@@ -71,5 +78,6 @@ class ChatBlocState extends Equatable {
     loadingOlder,
     notice,
     restrictedUntil,
+    retrying,
   ];
 }

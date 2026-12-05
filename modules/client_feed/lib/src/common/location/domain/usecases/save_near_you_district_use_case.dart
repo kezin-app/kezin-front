@@ -11,12 +11,5 @@ class SaveNearYouDistrictUseCase extends UseCase<Unit, String> {
   final NearYouPreferencesRepository _preferences;
 
   @override
-  FutureEither<Unit> call(String params) async {
-    try {
-      await _preferences.saveDistrictId(params);
-      return const Right(unit);
-    } on Object {
-      return Left(UnknownFailure(source: '$runtimeType'));
-    }
-  }
+  FutureEither<Unit> call(String params) => _preferences.saveDistrictId(params);
 }

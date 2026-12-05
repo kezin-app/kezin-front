@@ -13,11 +13,8 @@ class LoadFeedFiltersUseCase extends UseCase<FeedFilters, NoParams> {
 
   @override
   FutureEither<FeedFilters> call(NoParams params) async {
-    try {
-      return Right(await _repository.read());
-    } on Object {
-      // Unreadable filters read as none; the feed still opens.
-      return const Right(FeedFilters.empty);
-    }
+    final filters = await _repository.read();
+    // Unreadable filters read as none; the feed still opens.
+    return Right(filters.getOrElse(() => FeedFilters.empty));
   }
 }

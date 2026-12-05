@@ -71,7 +71,7 @@ void main() {
     when(() => repository.exportCsv(any())).thenAnswer(
       (_) async => const Right('week_start,weekly_attended_participations'),
     );
-    when(() => saver.save(any())).thenAnswer((_) async {});
+    when(() => saver.save(any())).thenAnswer((_) async => const Right(unit));
   });
 
   group('GetMetricsUseCase', () {
@@ -220,7 +220,9 @@ void main() {
     });
 
     test('a browser that cannot save is a failure', () async {
-      when(() => saver.save(any())).thenThrow(UnsupportedError('no browser'));
+      when(
+        () => saver.save(any()),
+      ).thenAnswer((_) async => const Left(UnknownFailure(source: 'saver')));
 
       final result = await ExportMetricsUseCase(repository, saver, guard)(
         request,

@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:client_profile/src/features/data_export/domain/analytics/data_export_events.dart';
-import 'package:client_profile/src/features/data_export/domain/failures/export_link_not_opened_failure.dart';
 import 'package:client_profile/src/features/data_export/domain/repositories/data_export_repository.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
@@ -20,18 +19,12 @@ class OpenDataExportUseCase extends UseCase<Unit, String> {
 
   @override
   FutureEither<Unit> call(String params) async {
-    try {
-      final link = await _repository.downloadLink(params);
-      final failure = link.fold<Failure?>((failure) => failure, (_) => null);
-      if (failure != null) return _failed(failure);
-      final uri = link.getOrElse(Uri.new);
-      final opened = await _launcher.open(uri);
-      return opened
-          ? const Right(unit)
-          : _failed(ExportLinkNotOpenedFailure(source: '$runtimeType'));
-    } on Object {
-      return _failed(ExportLinkNotOpenedFailure(source: '$runtimeType'));
-    }
+    final link = await _repository.downloadLink(params);
+    final opened = await link.fold<FutureEither<Unit>>(
+      (failure) => Future.value(Left(failure)),
+      _launcher.open,
+    );
+    return opened.fold(_failed, Right.new);
   }
 
   Either<Failure, Unit> _failed(Failure failure) {

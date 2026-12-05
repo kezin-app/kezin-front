@@ -81,6 +81,7 @@ class RiskAcknowledgmentScreen extends StatelessWidget
                 title: l10n.riskAckLoadErrorTitle,
                 description: failure.messageTextOrDefault(context),
                 primaryActionLabel: l10n.registrationRetry,
+                primaryActionLoading: state.retrying,
                 onPrimaryAction: () => context
                     .read<RiskAcknowledgmentBloc>()
                     .add(const RiskAcknowledgmentEvent.retried()),

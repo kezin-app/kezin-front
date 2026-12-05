@@ -6,6 +6,8 @@ import 'package:client_feed/src/common/popular_places/domain/entities/popular_pl
 import 'package:client_feed/src/common/popular_places/domain/repositories/popular_places_repository.dart';
 import 'package:client_feed/src/common/popular_places/domain/usecases/load_popular_places_use_case.dart';
 import 'package:client_feed/src/common/popular_places/presentation/blocs/popular_places/popular_places_bloc.dart';
+import 'package:client_feed/src/common/session/domain/repositories/session_status_repository.dart';
+import 'package:client_feed/src/common/session/domain/usecases/read_guest_city_use_case.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -16,7 +18,7 @@ class _MockRemote extends Mock implements PopularPlacesRemoteDataSource {}
 
 class _MockRepository extends Mock implements PopularPlacesRepository {}
 
-class _MockTokens extends Mock implements TokenStorage {}
+class _MockTokens extends Mock implements SessionStatusRepository {}
 
 class _MockChoices extends Mock implements GuestChoicesStore {}
 
@@ -137,22 +139,27 @@ void main() {
       analytics = _MockAnalyticsProvider();
       when(() => analytics.track(any())).thenAnswer((_) async {});
       Analytics.initialize([analytics]);
-      when(() => tokens.containsRefreshToken()).thenAnswer((_) async => false);
+      when(() => tokens.isSignedIn())
+          .thenAnswer((_) async => const Right(false));
       when(
         () => choices.read(),
-      ).thenAnswer((_) async => const GuestChoices(cityId: 'city-1'));
+      ).thenAnswer((_) async => const Right(GuestChoices(cityId: 'city-1')));
       when(
         () => repository.list(cityId: any(named: 'cityId')),
       ).thenAnswer((_) async => const Right([_place]));
     });
 
     test('a guest asks for the device city, a user for none', () async {
-      final useCase = LoadPopularPlacesUseCase(repository, tokens, choices);
+      final useCase = LoadPopularPlacesUseCase(
+        repository,
+        ReadGuestCityUseCase(tokens, choices),
+      );
 
       await useCase(const NoParams());
       verify(() => repository.list(cityId: 'city-1')).called(1);
 
-      when(() => tokens.containsRefreshToken()).thenAnswer((_) async => true);
+      when(() => tokens.isSignedIn())
+          .thenAnswer((_) async => const Right(true));
       await useCase(const NoParams());
       verify(() => repository.list()).called(1);
     });
@@ -166,8 +173,7 @@ void main() {
 
       final result = await LoadPopularPlacesUseCase(
         repository,
-        tokens,
-        choices,
+        ReadGuestCityUseCase(tokens, choices),
       )(const NoParams());
 
       expect(result.isLeft(), isTrue);
@@ -179,12 +185,12 @@ void main() {
     });
 
     test('a throwing collaborator becomes an UnknownFailure', () async {
-      when(() => tokens.containsRefreshToken()).thenThrow(StateError('boom'));
+      when(() => tokens.isSignedIn())
+          .thenAnswer((_) async => const Left(UnknownFailure(source: 'test')));
 
       final result = await LoadPopularPlacesUseCase(
         repository,
-        tokens,
-        choices,
+        ReadGuestCityUseCase(tokens, choices),
       )(const NoParams());
 
       expect(

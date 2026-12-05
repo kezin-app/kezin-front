@@ -121,8 +121,8 @@ class AuthHarness {
     registry
       ..register<RegistrationRouteContract>(openedContracts.add)
       ..register<AccountDeletionRouteContract>(openedContracts.add);
-    when(() => apple.isAvailable).thenReturn(false);
-    when(() => google.isAvailable).thenReturn(false);
+    when(() => apple.isAvailable).thenReturn(const Right(false));
+    when(() => google.isAvailable).thenReturn(const Right(false));
   }
 
   final MockAuthRepository repository = MockAuthRepository();

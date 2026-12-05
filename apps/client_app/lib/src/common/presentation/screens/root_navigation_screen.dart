@@ -73,21 +73,9 @@ class RootNavigationScreen extends StatelessWidget {
                 ),
               ),
             ),
-            if (state.user == null)
-              if (state.status case ErrorStateStatus(:final failure))
-                Positioned.fill(
-                  child: KezinAnswerPage(
-                    status: failure is NoConnectionFailure
-                        ? KezinAnswerPageStatus.offline
-                        : KezinAnswerPageStatus.error,
-                    title: context.l10n.sessionLoadFailureTitle,
-                    description: failure.messageTextOrDefault(context),
-                    primaryActionLabel: context.l10n.retry,
-                    onPrimaryAction: () => context.read<UserBloc>().add(
-                      const UserEvent.refreshUser(),
-                    ),
-                  ),
-                ),
+            if (state.user == null &&
+                (state.status.isError || state.status.isLoading))
+              Positioned.fill(child: _SessionLoadFailure(state: state)),
           ],
         ),
       ),
@@ -103,5 +91,63 @@ class RootNavigationScreen extends StatelessWidget {
     } else {
       clear();
     }
+  }
+}
+
+/// The session failed to load and there is no user: the error with Retry.
+/// A retry keeps the error on screen with its button loading until the
+/// session loads or fails again; a first load shows nothing here (the
+/// splash beneath).
+class _SessionLoadFailure extends StatefulWidget {
+  const _SessionLoadFailure({required this.state});
+
+  final UserState state;
+
+  @override
+  State<_SessionLoadFailure> createState() => _SessionLoadFailureState();
+}
+
+class _SessionLoadFailureState extends State<_SessionLoadFailure> {
+  /// The last failure, kept while its retry runs.
+  Failure? _failure;
+
+  @override
+  void initState() {
+    super.initState();
+    _sync();
+  }
+
+  @override
+  void didUpdateWidget(_SessionLoadFailure oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _sync();
+  }
+
+  void _sync() {
+    switch (widget.state.status) {
+      case ErrorStateStatus(:final failure):
+        _failure = failure;
+      case LoadingStateStatus():
+        break;
+      case InitialStateStatus() || SuccessStateStatus():
+        _failure = null;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final failure = _failure;
+    if (failure == null) return const SizedBox.shrink();
+    return KezinAnswerPage(
+      status: failure is NoConnectionFailure
+          ? KezinAnswerPageStatus.offline
+          : KezinAnswerPageStatus.error,
+      title: context.l10n.sessionLoadFailureTitle,
+      description: failure.messageTextOrDefault(context),
+      primaryActionLabel: context.l10n.retry,
+      primaryActionLoading: widget.state.status.isLoading,
+      onPrimaryAction: () =>
+          context.read<UserBloc>().add(const UserEvent.refreshUser()),
+    );
   }
 }

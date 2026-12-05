@@ -7,5 +7,9 @@ sealed class PublicProfileState with _$PublicProfileState {
 
     /// Set only with a successful load.
     PublicProfile? profile,
+
+    /// The last failed load. Kept while a retry runs, so the error view stays
+    /// on screen with Retry loading; cleared by a successful load.
+    Failure? failure,
   }) = _PublicProfileState;
 }

@@ -6,6 +6,10 @@ sealed class SearchState with _$SearchState {
     /// The text in the field, as typed.
     @Default('') String query,
     @Default(StateStatus.initial()) StateStatus status,
+
+    /// A retry after an error runs: the error stays on screen and its Retry
+    /// button shows the loading state.
+    @Default(false) bool isRetrying,
     @Default(<FeedCard>[]) List<FeedCard> events,
 
     /// The last loaded page, 1-based.

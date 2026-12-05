@@ -4,6 +4,7 @@ import 'package:client_feed/src/common/feed_mode/domain/entities/feed_mode.dart'
 import 'package:client_feed/src/common/feed_mode/domain/repositories/feed_mode_repository.dart';
 import 'package:client_feed/src/common/filters/domain/entities/feed_filters.dart';
 import 'package:client_feed/src/common/filters/domain/repositories/feed_filters_repository.dart';
+import 'package:client_feed/src/common/session/domain/repositories/session_status_repository.dart';
 import 'package:client_feed/src/features/feed/domain/analytics/load_feed_events.dart';
 import 'package:client_feed/src/features/feed/domain/entities/feed_page.dart';
 import 'package:client_feed/src/features/feed/domain/repositories/feed_repository.dart';
@@ -34,68 +35,80 @@ class LoadFeedParams extends Equatable {
 class LoadFeedUseCase extends UseCase<FeedPage, LoadFeedParams> {
   LoadFeedUseCase(
     this._repository,
-    this._tokenStorage,
+    this._session,
     this._guestChoices,
     this._modes,
     this._filters,
   );
 
   final FeedRepository _repository;
-  final TokenStorage _tokenStorage;
+  final SessionStatusRepository _session;
   final GuestChoicesStore _guestChoices;
   final FeedModeRepository _modes;
   final FeedFiltersRepository _filters;
 
   @override
   FutureEither<FeedPage> call(LoadFeedParams params) async {
-    try {
-      final signedIn = await _tokenStorage.containsRefreshToken();
-      final choices = signedIn ? null : await _guestChoices.read();
-      final filters = await _filters.read();
-      final query = filters.toQuery(almatyNow());
-      // A city chosen in the filters wins over the guest's device city.
-      final cityId = filters.cityId ?? choices?.cityId;
-      final mode = signedIn ? null : await _modes.readGuestMode();
-      // Interests are not used by the non-personalized feed (BRQ-03 4.7).
-      final interestIds = mode == FeedMode.nonPersonalized
-          ? const <String>[]
-          : choices?.interestIds ?? const <String>[];
-      final result = await _repository.loadFeed(
-        page: params.page,
+    final session = await _session.isSignedIn();
+    final sessionFailure = session.fold<Failure?>((f) => f, (_) => null);
+    if (sessionFailure != null) return _failed(sessionFailure);
+    final signedIn = session.getOrElse(() => false);
+    GuestChoices? choices;
+    FeedMode? mode;
+    if (!signedIn) {
+      final read = await _guestChoices.read();
+      final readFailure = read.fold<Failure?>((f) => f, (_) => null);
+      if (readFailure != null) return _failed(readFailure);
+      choices = read.getOrElse(() => const GuestChoices());
+      // An unreadable guest mode reads as the default.
+      mode = (await _modes.readGuestMode()).getOrElse(
+        () => FeedMode.personalized,
+      );
+    }
+    // Unreadable filters read as none; the feed still opens.
+    final filters = (await _filters.read()).getOrElse(() => FeedFilters.empty);
+    final query = filters.toQuery(almatyNow());
+    // A city chosen in the filters wins over the guest's device city.
+    final cityId = filters.cityId ?? choices?.cityId;
+    // Interests are not used by the non-personalized feed (BRQ-03 4.7).
+    final interestIds = mode == FeedMode.nonPersonalized
+        ? const <String>[]
+        : choices?.interestIds ?? const <String>[];
+    final result = await _repository.loadFeed(
+      page: params.page,
+      cityId: cityId,
+      mode: mode,
+      rankingInterestIds: interestIds,
+      query: query,
+    );
+    final failure = result.fold<Failure?>((failure) => failure, (_) => null);
+    if (failure == null) return result;
+    // A cached page holds no filter but the city: with other filters on it
+    // would be wrong, so offline shows the error state (BRQ-03 A3).
+    if (failure is NoConnectionFailure &&
+        params.page == 1 &&
+        query == const FeedQuery()) {
+      // An unreadable cache reads as empty.
+      final cached = (await _repository.readCachedFeed(
         cityId: cityId,
         mode: mode,
-        rankingInterestIds: interestIds,
-        query: query,
-      );
-      final failure = result.fold<Failure?>((failure) => failure, (_) => null);
-      if (failure == null) return result;
-      // A cached page holds no filter but the city: with other filters on it
-      // would be wrong, so offline shows the error state (BRQ-03 A3).
-      if (failure is NoConnectionFailure &&
-          params.page == 1 &&
-          query == const FeedQuery()) {
-        final cached = await _repository.readCachedFeed(
-          cityId: cityId,
-          mode: mode,
+      )).getOrElse(() => null);
+      if (cached != null) {
+        return Right(
+          FeedPage(
+            events: cached.events,
+            page: cached.page,
+            hasNext: cached.hasNext,
+            fromCache: true,
+          ),
         );
-        if (cached != null) {
-          return Right(
-            FeedPage(
-              events: cached.events,
-              page: cached.page,
-              hasNext: cached.hasNext,
-              fromCache: true,
-            ),
-          );
-        }
       }
-      unawaited(Analytics.track(LoadFeedUseCaseEvent.failure(failure)));
-      return result;
-    } on Object {
-      // A collaborator must not throw; if one does, the screen shows an error.
-      final failure = UnknownFailure(source: '$runtimeType');
-      unawaited(Analytics.track(LoadFeedUseCaseEvent.failure(failure)));
-      return Left(failure);
     }
+    return _failed(failure);
+  }
+
+  Either<Failure, FeedPage> _failed(Failure failure) {
+    unawaited(Analytics.track(LoadFeedUseCaseEvent.failure(failure)));
+    return Left(failure);
   }
 }

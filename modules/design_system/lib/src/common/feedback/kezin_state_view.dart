@@ -47,6 +47,7 @@ class KezinStateView extends StatelessWidget {
     this.illustration,
     this.actionLabel,
     this.onAction,
+    this.actionLoading = false,
     super.key,
   }) : assert(
          actionLabel == null || onAction != null,
@@ -66,6 +67,10 @@ class KezinStateView extends StatelessWidget {
   /// Figma `Show Action` and its label; null hides the action.
   final String? actionLabel;
   final VoidCallback? onAction;
+
+  /// The action is running (for example a retry): its button shows its
+  /// loading state and ignores taps while the view stays as it is.
+  final bool actionLoading;
 
   @override
   Widget build(BuildContext context) {
@@ -102,7 +107,11 @@ class KezinStateView extends StatelessWidget {
               style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
             ),
             if (actionLabel != null)
-              KezinButton(label: actionLabel, onPressed: onAction),
+              KezinButton(
+                label: actionLabel,
+                onPressed: onAction,
+                loading: actionLoading,
+              ),
           ],
         ),
       ),

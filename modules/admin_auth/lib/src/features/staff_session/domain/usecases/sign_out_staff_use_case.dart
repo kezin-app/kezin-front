@@ -16,6 +16,7 @@ class SignOutStaffUseCase extends UseCase<void, NoParams> {
 
   @override
   FutureEither<void> call(NoParams params) async {
+    // The session is dropped on this device whatever the server answers.
     await _repository.signOut();
     unawaited(Analytics.track(StaffSessionUseCaseEvent.signedOut()));
     return const Right(null);

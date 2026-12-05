@@ -18,15 +18,12 @@ class SaveFeedFiltersUseCase extends UseCase<FeedFilters, FeedFilters> {
 
   @override
   FutureEither<FeedFilters> call(FeedFilters params) async {
-    try {
-      await _repository.write(params);
-      return Right(params);
-    } on Object {
-      final failure = UnknownFailure(source: '$runtimeType');
+    final written = await _repository.write(params);
+    return written.fold((failure) {
       unawaited(
         Analytics.track(FeedFiltersUseCaseEvent.failure('save', failure)),
       );
       return Left(failure);
-    }
+    }, (_) => Right(params));
   }
 }

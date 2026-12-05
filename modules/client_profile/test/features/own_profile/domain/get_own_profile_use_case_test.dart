@@ -53,12 +53,4 @@ void main() {
     expect(event.name, 'own_profile_get_usecase_failure');
     expect(event.properties.toString(), isNot(contains('Aida')));
   });
-
-  test('turns a throwing repository into a failure', () async {
-    when(repository.getOwnProfile).thenThrow(StateError('boom'));
-
-    final result = await useCase(const NoParams());
-
-    expect(result.fold((f) => f, (_) => null), isA<UnknownFailure>());
-  });
 }

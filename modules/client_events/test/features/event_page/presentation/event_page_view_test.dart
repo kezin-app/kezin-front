@@ -425,6 +425,31 @@ void main() {
       expect(text('Sunday hike to Kok-Zhailau'), findsOneWidget);
     });
 
+    testWidgets(
+      'Retry keeps the error on screen with its button loading',
+      (tester) async {
+        answer(const Left(NoConnectionFailure(source: 'test')));
+        await pump(tester);
+
+        final reload = Completer<Either<Failure, EventPageDetail>>();
+        when(() => useCase(any())).thenAnswer((_) => reload.future);
+        await tester.tap(text('Try again'));
+        await tester.pump();
+
+        expect(text('No connection'), findsOneWidget);
+        expect(text('Loading the event'), findsNothing);
+        expect(
+          find.byWidgetPredicate((w) => w is KezinButton && w.loading),
+          findsOneWidget,
+        );
+
+        reload.complete(Right(eventDetail()));
+        await tester.pump();
+        await tester.pump();
+        expect(text('Sunday hike to Kok-Zhailau'), findsOneWidget);
+      },
+    );
+
     testWidgets('a rate limit says to try again in a minute', (tester) async {
       answer(const Left(EventPageRateLimitedFailure(source: 'test')));
       await pump(tester);

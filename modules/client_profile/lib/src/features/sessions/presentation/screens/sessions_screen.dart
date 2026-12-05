@@ -51,8 +51,10 @@ class SessionsScreen extends StatelessWidget
               : _LoadState(
                   failure: switch (state.listStatus) {
                     ErrorStateStatus(:final failure) => failure,
+                    LoadingStateStatus() => state.listFailure,
                     _ => null,
                   },
+                  retrying: state.listStatus.isLoading,
                 ),
         );
       },
@@ -81,9 +83,13 @@ class SessionsScreen extends StatelessWidget
 }
 
 class _LoadState extends StatelessWidget {
-  const _LoadState({this.failure});
+  const _LoadState({this.failure, this.retrying = false});
 
   final Failure? failure;
+
+  /// A retry runs: the failure stays on screen and Retry shows its loading
+  /// state.
+  final bool retrying;
 
   @override
   Widget build(BuildContext context) {
@@ -106,6 +112,7 @@ class _LoadState extends StatelessWidget {
       primaryActionLabel: l10n.sessionsRetry,
       onPrimaryAction: () =>
           context.read<SessionsBloc>().add(const SessionsEvent.refreshed()),
+      primaryActionLoading: retrying,
     );
   }
 }

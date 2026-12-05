@@ -104,6 +104,23 @@ void main() {
     expect(bloc.state.data, registrationData());
   });
 
+  test('a retry keeps the error while it runs', () async {
+    const failure = NoConnectionFailure(source: 'test');
+    when(() => load(any())).thenAnswer((_) async => const Left(failure));
+    await started();
+
+    final retry = Completer<Either<Failure, RegistrationData>>();
+    when(() => load(any())).thenAnswer((_) => retry.future);
+    await started();
+    expect(bloc.state.loadStatus, const StateStatus.error(failure));
+    expect(bloc.state.retrying, isTrue);
+
+    retry.complete(Right(registrationData()));
+    await pumpEventQueue();
+    expect(bloc.state.loadStatus, const StateStatus.success());
+    expect(bloc.state.retrying, isFalse);
+  });
+
   test('a reload in another language wins over the running one', () async {
     final slow = Completer<Either<Failure, RegistrationData>>();
     when(() => load('ru')).thenAnswer((_) => slow.future);

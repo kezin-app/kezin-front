@@ -1,3 +1,7 @@
+import 'dart:async';
+
+import 'package:client_auth/src/features/risk_acknowledgment/domain/entities/risk_acknowledgment_state.dart'
+    as domain;
 import 'package:client_auth/src/features/risk_acknowledgment/domain/usecases/accept_risk_acknowledgment_use_case.dart';
 import 'package:client_auth/src/features/risk_acknowledgment/domain/usecases/get_risk_acknowledgment_use_case.dart';
 import 'package:client_auth/src/features/risk_acknowledgment/presentation/blocs/risk_acknowledgment/risk_acknowledgment_bloc.dart';
@@ -71,6 +75,25 @@ void main() {
     bloc.add(const RiskAcknowledgmentEvent.retried());
     await settle();
     expect(bloc.state.loadStatus, const StateStatus.success());
+  });
+
+  test('a retry keeps the error while it runs', () async {
+    const failure = NoConnectionFailure(source: 'test');
+    when(() => get(any())).thenAnswer((_) async => const Left(failure));
+    bloc.add(const RiskAcknowledgmentEvent.started());
+    await settle();
+
+    final retry = Completer<Either<Failure, domain.RiskAcknowledgmentState>>();
+    when(() => get(any())).thenAnswer((_) => retry.future);
+    bloc.add(const RiskAcknowledgmentEvent.retried());
+    await settle();
+    expect(bloc.state.loadStatus, const StateStatus.error(failure));
+    expect(bloc.state.retrying, isTrue);
+
+    retry.complete(const Right(staleState));
+    await settle();
+    expect(bloc.state.loadStatus, const StateStatus.success());
+    expect(bloc.state.retrying, isFalse);
   });
 
   test('submit without the box does nothing', () async {

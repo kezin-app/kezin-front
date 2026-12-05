@@ -1,5 +1,7 @@
+import 'package:client_auth/src/features/app_update/domain/failures/app_update_storage_failure.dart';
 import 'package:client_auth/src/features/app_update/domain/repositories/app_update_dismissal_store.dart';
 import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 
 /// Keeps the dismissed `latest_version` in the [LocalStorage] of the device
@@ -15,11 +17,22 @@ class LocalAppUpdateDismissalStore implements AppUpdateDismissalStore {
   String? _dismissed;
 
   @override
-  Future<String?> read() async => _dismissed ?? await _storage.read(key: key);
+  FutureEither<String?> read() async {
+    try {
+      return Right(_dismissed ?? await _storage.read(key: key));
+    } on Object {
+      return Left(AppUpdateStorageFailure(source: '$runtimeType.read'));
+    }
+  }
 
   @override
-  Future<void> write(String latestVersion) {
+  FutureEither<Unit> write(String latestVersion) async {
     _dismissed = latestVersion;
-    return _storage.write(key: key, value: latestVersion);
+    try {
+      await _storage.write(key: key, value: latestVersion);
+      return const Right(unit);
+    } on Object {
+      return Left(AppUpdateStorageFailure(source: '$runtimeType.write'));
+    }
   }
 }

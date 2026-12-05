@@ -12,12 +12,5 @@ class OpenLocationSettingsUseCase extends UseCase<Unit, NoParams> {
   final DeviceLocationRepository _location;
 
   @override
-  FutureEither<Unit> call(NoParams params) async {
-    try {
-      await _location.openSettings();
-      return const Right(unit);
-    } on Object {
-      return Left(UnknownFailure(source: '$runtimeType'));
-    }
-  }
+  FutureEither<Unit> call(NoParams params) => _location.openSettings();
 }

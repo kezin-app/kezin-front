@@ -1,11 +1,13 @@
 import 'package:admin_app/src/common/data/web_push/browser_push_bridge.dart';
 import 'package:admin_moderation/admin_moderation.dart';
+import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 
 /// Web push of the staff member's browser (BRQ-13 A2), through the page's
 /// `kezin_push.js` and the Firebase web SDK. Off the web the bridge says
-/// "unsupported", so every call is a no-op.
+/// "unsupported", so every call is a no-op. A browser error is a failure.
 @LazySingleton(as: StaffWebPushGateway)
 class BrowserStaffWebPushGateway implements StaffWebPushGateway {
   BrowserStaffWebPushGateway() : this.withBridge(createBrowserPushBridge());
@@ -16,24 +18,44 @@ class BrowserStaffWebPushGateway implements StaffWebPushGateway {
   final BrowserPushBridge _bridge;
 
   @override
-  Future<WebPushPermission> permission() async =>
-      _permission(_bridge.permission());
+  FutureEither<WebPushPermission> permission() =>
+      _guard('permission', () async => _permission(_bridge.permission()));
 
   @override
-  Future<WebPushPermission> requestPermission() async =>
-      _permission(await _bridge.requestPermission());
+  FutureEither<WebPushPermission> requestPermission() => _guard(
+    'requestPermission',
+    () async => _permission(await _bridge.requestPermission()),
+  );
 
   @override
-  Future<String?> token() => _bridge.token();
+  FutureEither<String?> token() => _guard('token', _bridge.token);
 
   @override
-  Future<void> deleteToken() => _bridge.deleteToken();
+  FutureEither<Unit> deleteToken() => _guard('deleteToken', () async {
+    await _bridge.deleteToken();
+    return unit;
+  });
 
   @override
-  Future<bool> wasPromptShown() async => _bridge.promptShown;
+  FutureEither<bool> wasPromptShown() =>
+      _guard('wasPromptShown', () async => _bridge.promptShown);
 
   @override
-  Future<void> markPromptShown() async => _bridge.markPromptShown();
+  FutureEither<Unit> markPromptShown() => _guard('markPromptShown', () async {
+    _bridge.markPromptShown();
+    return unit;
+  });
+
+  FutureEither<T> _guard<T>(
+    String operation,
+    Future<T> Function() body,
+  ) async {
+    try {
+      return Right(await body());
+    } on Object {
+      return Left(UnknownFailure(source: '$runtimeType.$operation'));
+    }
+  }
 
   static WebPushPermission _permission(String name) => switch (name) {
     'granted' => WebPushPermission.granted,

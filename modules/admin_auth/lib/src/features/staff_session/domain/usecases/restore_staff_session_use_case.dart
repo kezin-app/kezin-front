@@ -47,7 +47,7 @@ class RestoreStaffSessionUseCase extends UseCase<StaffMember?, NoParams> {
   }
 
   Future<Either<Failure, StaffMember?>> _restore() async {
-    if (_repository.accessToken == null) {
+    if (_accessToken == null) {
       final refreshed = await _repository.refresh();
       final failure = refreshed.fold((failure) => failure, (_) => null);
       if (failure is StaffRefreshTokenInvalidFailure ||
@@ -68,15 +68,20 @@ class RestoreStaffSessionUseCase extends UseCase<StaffMember?, NoParams> {
         return Left(failure);
       }
       // A 401 renewal that failed has already ended the session.
-      if (_repository.accessToken == null) {
+      if (_accessToken == null) {
         return Left(
           StaffSessionEndedFailure(
             source: failure.source,
-            reason: _repository.lastEndReason ?? StaffSessionEndReason.revoked,
+            reason:
+                _repository.lastEndReason.getOrElse(() => null) ??
+                StaffSessionEndReason.revoked,
           ),
         );
       }
       return Left(failure);
     }, Right.new);
   }
+
+  /// An unreadable token reads as no open session.
+  String? get _accessToken => _repository.accessToken.getOrElse(() => null);
 }

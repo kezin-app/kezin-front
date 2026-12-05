@@ -68,15 +68,23 @@ class GuestComplaintBloc
     GuestComplaintStarted event,
     Emitter<GuestComplaintState> emit,
   ) async {
-    emit(state.copyWith(loadStatus: const StateStatus.loading()));
+    // A retry keeps the error on screen; its Retry button shows the load.
+    emit(
+      state.loadStatus.isError
+          ? state.copyWith(retrying: true)
+          : state.copyWith(loadStatus: const StateStatus.loading()),
+    );
     final result = await _categories(
       _eventId == null ? ReportTargetKind.platform : ReportTargetKind.event,
     );
     result.fold(
-      (failure) => emit(state.copyWith(loadStatus: StateStatus.error(failure))),
+      (failure) => emit(
+        state.copyWith(loadStatus: StateStatus.error(failure), retrying: false),
+      ),
       (categories) => emit(
         state.copyWith(
           loadStatus: const StateStatus.success(),
+          retrying: false,
           categories: categories,
         ),
       ),

@@ -78,7 +78,9 @@ String toString() {
 /// @nodoc
 mixin _$ModerationDecisionState {
 
- StateStatus get status; ModerationDecision? get decision;
+ StateStatus get status;/// Retry after a failed load is running: the error stays on screen
+/// with its Retry button loading.
+ bool get retrying; ModerationDecision? get decision;
 /// Create a copy of ModerationDecisionState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -90,20 +92,20 @@ $ModerationDecisionStateCopyWith<ModerationDecisionState> get copyWith => _$Mode
 @override
 bool operator ==(Object other) {
   final _this = this as ModerationDecisionState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ModerationDecisionState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.decision, _this.decision) || other.decision == _this.decision));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ModerationDecisionState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.retrying, _this.retrying) || other.retrying == _this.retrying)&&(identical(other.decision, _this.decision) || other.decision == _this.decision));
 }
 
 
 @override
 int get hashCode {
   final _this = this as ModerationDecisionState;
-  return Object.hash(runtimeType,_this.status,_this.decision);
+  return Object.hash(runtimeType,_this.status,_this.retrying,_this.decision);
 }
 
 @override
 String toString() {
   final _this = this as ModerationDecisionState;
-  return 'ModerationDecisionState(status: ${_this.status}, decision: ${_this.decision})';
+  return 'ModerationDecisionState(status: ${_this.status}, retrying: ${_this.retrying}, decision: ${_this.decision})';
 }
 
 
@@ -114,7 +116,7 @@ abstract mixin class $ModerationDecisionStateCopyWith<$Res>  {
   factory $ModerationDecisionStateCopyWith(ModerationDecisionState value, $Res Function(ModerationDecisionState) _then) = _$ModerationDecisionStateCopyWithImpl;
 @useResult
 $Res call({
- StateStatus status, ModerationDecision? decision
+ StateStatus status, bool retrying, ModerationDecision? decision
 });
 
 
@@ -131,10 +133,11 @@ class _$ModerationDecisionStateCopyWithImpl<$Res>
 
 /// Create a copy of ModerationDecisionState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? decision = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? retrying = null,Object? decision = freezed,}) {
   return _then(ModerationDecisionState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as StateStatus,decision: freezed == decision ? _self.decision : decision // ignore: cast_nullable_to_non_nullable
+as StateStatus,retrying: null == retrying ? _self.retrying : retrying // ignore: cast_nullable_to_non_nullable
+as bool,decision: freezed == decision ? _self.decision : decision // ignore: cast_nullable_to_non_nullable
 as ModerationDecision?,
   ));
 }
@@ -156,10 +159,13 @@ $StateStatusCopyWith<$Res> get status {
 
 
 class _ModerationDecisionState implements ModerationDecisionState {
-  const _ModerationDecisionState({this.status = const StateStatus.initial(), this.decision});
+  const _ModerationDecisionState({this.status = const StateStatus.initial(), this.retrying = false, this.decision});
   
 
 @override@JsonKey() final  StateStatus status;
+/// Retry after a failed load is running: the error stays on screen
+/// with its Retry button loading.
+@override@JsonKey() final  bool retrying;
 @override final  ModerationDecision? decision;
 
 /// Create a copy of ModerationDecisionState
@@ -172,18 +178,18 @@ _$ModerationDecisionStateCopyWith<_ModerationDecisionState> get copyWith => __$M
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ModerationDecisionState&&(identical(other.status, status) || other.status == status)&&(identical(other.decision, decision) || other.decision == decision));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ModerationDecisionState&&(identical(other.status, status) || other.status == status)&&(identical(other.retrying, retrying) || other.retrying == retrying)&&(identical(other.decision, decision) || other.decision == decision));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,status,decision);
+    return Object.hash(runtimeType,status,retrying,decision);
 }
 
 @override
 String toString() {
-    return 'ModerationDecisionState(status: $status, decision: $decision)';
+    return 'ModerationDecisionState(status: $status, retrying: $retrying, decision: $decision)';
 }
 
 
@@ -194,7 +200,7 @@ abstract mixin class _$ModerationDecisionStateCopyWith<$Res> implements $Moderat
   factory _$ModerationDecisionStateCopyWith(_ModerationDecisionState value, $Res Function(_ModerationDecisionState) _then) = __$ModerationDecisionStateCopyWithImpl;
 @override @useResult
 $Res call({
- StateStatus status, ModerationDecision? decision
+ StateStatus status, bool retrying, ModerationDecision? decision
 });
 
 
@@ -211,10 +217,11 @@ class __$ModerationDecisionStateCopyWithImpl<$Res>
 
 /// Create a copy of ModerationDecisionState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? decision = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? retrying = null,Object? decision = freezed,}) {
   return _then(_ModerationDecisionState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as StateStatus,decision: freezed == decision ? _self.decision : decision // ignore: cast_nullable_to_non_nullable
+as StateStatus,retrying: null == retrying ? _self.retrying : retrying // ignore: cast_nullable_to_non_nullable
+as bool,decision: freezed == decision ? _self.decision : decision // ignore: cast_nullable_to_non_nullable
 as ModerationDecision?,
   ));
 }

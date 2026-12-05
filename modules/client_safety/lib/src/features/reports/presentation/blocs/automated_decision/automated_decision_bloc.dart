@@ -27,12 +27,23 @@ class AutomatedDecisionBloc
     AutomatedDecisionStarted event,
     Emitter<AutomatedDecisionState> emit,
   ) async {
-    emit(state.copyWith(status: const StateStatus.loading()));
+    // A retry keeps the error on screen; its Retry button shows the load.
+    emit(
+      state.status.isError
+          ? state.copyWith(retrying: true)
+          : state.copyWith(status: const StateStatus.loading()),
+    );
     final result = await _get(decisionId);
     result.fold(
-      (failure) => emit(state.copyWith(status: StateStatus.error(failure))),
+      (failure) => emit(
+        state.copyWith(status: StateStatus.error(failure), retrying: false),
+      ),
       (value) => emit(
-        state.copyWith(status: const StateStatus.success(), decision: value),
+        state.copyWith(
+          status: const StateStatus.success(),
+          retrying: false,
+          decision: value,
+        ),
       ),
     );
   }

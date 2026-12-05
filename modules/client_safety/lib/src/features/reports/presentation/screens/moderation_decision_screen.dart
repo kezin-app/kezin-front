@@ -42,6 +42,7 @@ class ModerationDecisionScreen extends StatelessWidget
               ErrorStateStatus(:final failure) => failure,
               _ => null,
             },
+            retrying: state.retrying,
             onRetry: () => context.read<ModerationDecisionBloc>().add(
               const ModerationDecisionEvent.started(),
             ),

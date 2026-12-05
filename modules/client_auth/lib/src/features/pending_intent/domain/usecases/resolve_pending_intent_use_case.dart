@@ -1,5 +1,4 @@
 import 'package:client_auth/src/features/pending_intent/domain/entities/pending_resolution.dart';
-import 'package:client_auth/src/features/pending_intent/domain/failures/pending_intent_storage_failure.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
@@ -42,23 +41,21 @@ class ResolvePendingIntentUseCase
     ResolvePendingIntentParams params,
   ) async {
     final user = params.user;
-    try {
-      if (user.status != UserStatus.active) {
-        await _store.clear();
-        return const Right(NoPendingResolution());
-      }
-      // The profile data comes first; the intent waits for the next resolve.
-      if (!user.isUserDataUploaded) return const Right(NoPendingResolution());
+    if (user.status != UserStatus.active) {
+      final cleared = await _store.clear();
+      return cleared.map((_) => const NoPendingResolution());
+    }
+    // The profile data comes first; the intent waits for the next resolve.
+    if (!user.isUserDataUploaded) return const Right(NoPendingResolution());
 
-      final intent = await _store.take();
-      return Right(switch (intent) {
+    final taken = await _store.take();
+    return taken.map(
+      (intent) => switch (intent) {
         PendingDestination() => OpenPendingDestination(intent),
         PendingAction() when params.handlers.hasHandler(intent.type) =>
           ConfirmPendingAction(intent),
         _ => const NoPendingResolution(),
-      });
-    } on Object {
-      return Left(PendingIntentStorageFailure(source: '$runtimeType'));
-    }
+      },
+    );
   }
 }

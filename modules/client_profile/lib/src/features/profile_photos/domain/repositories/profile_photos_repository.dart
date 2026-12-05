@@ -44,5 +44,5 @@ abstract interface class PhotoSelector {
 
 /// Opens the system settings page of the app (BRQ-02 A20).
 abstract interface class AppSettingsOpener {
-  Future<void> open();
+  FutureEither<Unit> open();
 }

@@ -4,6 +4,10 @@ part of 'feed_bloc.dart';
 sealed class FeedState with _$FeedState {
   const factory FeedState({
     @Default(StateStatus.initial()) StateStatus status,
+
+    /// A retry after an error runs: the error stays on screen and its Retry
+    /// button shows the loading state.
+    @Default(false) bool isRetrying,
     @Default(<FeedCard>[]) List<FeedCard> events,
 
     /// The last loaded page, 1-based.

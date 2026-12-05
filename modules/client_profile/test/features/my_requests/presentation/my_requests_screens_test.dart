@@ -231,6 +231,22 @@ void main() {
       );
     });
 
+    testWidgets('a retry keeps the error on screen with Retry loading', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        const MyRequestsState(
+          status: StateStatus.loading(),
+          failure: NoConnectionFailure(source: 't'),
+        ),
+      );
+
+      expect(find.text('No connection'), findsOneWidget);
+      final page = tester.widget<KezinAnswerPage>(find.byType(KezinAnswerPage));
+      expect(page.primaryActionLoading, isTrue);
+    });
+
     testWidgets('ru and kk are complete', (tester) async {
       for (final (locale, title) in [
         ('ru', 'Мои запросы'),
@@ -453,6 +469,22 @@ void main() {
         verify(() => bloc.add(captureAny())).captured.single,
         const RequestDetailEvent.started(),
       );
+    });
+
+    testWidgets('a retry keeps the error on screen with Retry loading', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        const RequestDetailState(
+          status: StateStatus.loading(),
+          failure: NoConnectionFailure(source: 't'),
+        ),
+      );
+
+      expect(find.text('No connection'), findsOneWidget);
+      final page = tester.widget<KezinAnswerPage>(find.byType(KezinAnswerPage));
+      expect(page.primaryActionLoading, isTrue);
     });
   });
 }

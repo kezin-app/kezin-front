@@ -48,8 +48,10 @@ class DataExportScreen extends StatelessWidget implements AutoRouteWrapper {
               : _LoadState(
                   failure: switch (state.loadStatus) {
                     ErrorStateStatus(:final failure) => failure,
+                    LoadingStateStatus() => state.loadFailure,
                     _ => null,
                   },
+                  retrying: state.loadStatus.isLoading,
                 ),
         ),
       ),
@@ -58,9 +60,13 @@ class DataExportScreen extends StatelessWidget implements AutoRouteWrapper {
 }
 
 class _LoadState extends StatelessWidget {
-  const _LoadState({this.failure});
+  const _LoadState({this.failure, this.retrying = false});
 
   final Failure? failure;
+
+  /// A retry runs: the failure stays on screen and Retry shows its loading
+  /// state.
+  final bool retrying;
 
   @override
   Widget build(BuildContext context) {
@@ -84,6 +90,7 @@ class _LoadState extends StatelessWidget {
       onPrimaryAction: () => context.read<DataExportBloc>().add(
         const DataExportEvent.started(),
       ),
+      primaryActionLoading: retrying,
     );
   }
 }

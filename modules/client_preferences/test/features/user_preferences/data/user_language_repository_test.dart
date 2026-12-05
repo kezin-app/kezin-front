@@ -1,6 +1,8 @@
 import 'package:client_preferences/src/common/domain/interface_language_sync.dart';
 import 'package:client_preferences/src/features/user_preferences/data/datasources/user_preferences_local_data_source.dart';
 import 'package:client_preferences/src/features/user_preferences/data/repositories/user_preferences_repository_impl.dart';
+import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared/shared.dart';
@@ -27,7 +29,7 @@ void main() {
     when(
       () => local.removeUserPreference(key: any(named: 'key')),
     ).thenAnswer((_) async {});
-    when(() => sync.push(any())).thenAnswer((_) async {});
+    when(() => sync.push(any())).thenAnswer((_) async => const Right(unit));
   });
 
   test('a chosen language is stored and sent to the settings', () async {
@@ -51,7 +53,9 @@ void main() {
   });
 
   test('a guest or an offline device keeps the choice on the device', () async {
-    when(() => sync.push(any())).thenThrow(Exception('401'));
+    when(
+      () => sync.push(any()),
+    ).thenAnswer((_) async => const Left(UnknownFailure(source: 'test')));
 
     final result = await repository.setLanguage(UserLanguage.ru);
     await Future<void>.delayed(Duration.zero);

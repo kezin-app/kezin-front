@@ -26,6 +26,7 @@ class LoadNotificationsUseCase extends UseCase<NotificationList, String> {
     final result = await _repository.list();
     final items = result.fold<List<AppNotification>?>((_) => null, (v) => v);
     if (items != null) {
+      // A cache that cannot be written only costs the offline copy.
       await _cache.write(userId, items);
       _unread.setCount(
         items
@@ -34,7 +35,7 @@ class LoadNotificationsUseCase extends UseCase<NotificationList, String> {
       );
       return Right(NotificationList(items: items));
     }
-    final kept = await _cache.read(userId);
+    final kept = (await _cache.read(userId)).getOrElse(() => null);
     if (kept != null) {
       return Right(NotificationList(items: kept, fromCache: true));
     }

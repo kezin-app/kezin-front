@@ -5,6 +5,10 @@ sealed class OnboardingState with _$OnboardingState {
   const factory OnboardingState({
     @Default(StateStatus.initial()) StateStatus status,
 
+    /// A retry after an error runs: the error stays on screen and its Retry
+    /// button shows the loading state.
+    @Default(false) bool isRetrying,
+
     /// The cities and interests; null until loaded.
     OnboardingData? data,
 

@@ -18,11 +18,8 @@ class UnregisterPushTokenUseCase extends UseCase<void, NoParams> {
   @override
   FutureEither<void> call(NoParams params) async {
     await _tokens.delete();
-    try {
-      await _gateway.deleteToken();
-    } on Object {
-      // A token left on the device is replaced at the next sign-in.
-    }
+    // A token left on the device is replaced at the next sign-in.
+    await _gateway.deleteToken();
     return const Right(null);
   }
 }

@@ -450,7 +450,9 @@ String toString() {
 /// @nodoc
 mixin _$GuestComplaintState {
 
- StateStatus get loadStatus; List<ReportCategory> get categories; String? get categoryCode; String get email; String get description; bool get offline; DateTime? get offlineDate; StateStatus get submitStatus;/// Set once the server registered the complaint.
+ StateStatus get loadStatus;/// Retry after a failed load is running: the error stays on screen
+/// with its Retry button loading.
+ bool get retrying; List<ReportCategory> get categories; String? get categoryCode; String get email; String get description; bool get offline; DateTime? get offlineDate; StateStatus get submitStatus;/// Set once the server registered the complaint.
  GuestComplaintReceipt? get receipt;
 /// Create a copy of GuestComplaintState
 /// with the given fields replaced by the non-null parameter values.
@@ -463,20 +465,20 @@ $GuestComplaintStateCopyWith<GuestComplaintState> get copyWith => _$GuestComplai
 @override
 bool operator ==(Object other) {
   final _this = this as GuestComplaintState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GuestComplaintState&&(identical(other.loadStatus, _this.loadStatus) || other.loadStatus == _this.loadStatus)&&const DeepCollectionEquality().equals(other.categories, _this.categories)&&(identical(other.categoryCode, _this.categoryCode) || other.categoryCode == _this.categoryCode)&&(identical(other.email, _this.email) || other.email == _this.email)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.offline, _this.offline) || other.offline == _this.offline)&&(identical(other.offlineDate, _this.offlineDate) || other.offlineDate == _this.offlineDate)&&(identical(other.submitStatus, _this.submitStatus) || other.submitStatus == _this.submitStatus)&&(identical(other.receipt, _this.receipt) || other.receipt == _this.receipt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GuestComplaintState&&(identical(other.loadStatus, _this.loadStatus) || other.loadStatus == _this.loadStatus)&&(identical(other.retrying, _this.retrying) || other.retrying == _this.retrying)&&const DeepCollectionEquality().equals(other.categories, _this.categories)&&(identical(other.categoryCode, _this.categoryCode) || other.categoryCode == _this.categoryCode)&&(identical(other.email, _this.email) || other.email == _this.email)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.offline, _this.offline) || other.offline == _this.offline)&&(identical(other.offlineDate, _this.offlineDate) || other.offlineDate == _this.offlineDate)&&(identical(other.submitStatus, _this.submitStatus) || other.submitStatus == _this.submitStatus)&&(identical(other.receipt, _this.receipt) || other.receipt == _this.receipt));
 }
 
 
 @override
 int get hashCode {
   final _this = this as GuestComplaintState;
-  return Object.hash(runtimeType,_this.loadStatus,const DeepCollectionEquality().hash(_this.categories),_this.categoryCode,_this.email,_this.description,_this.offline,_this.offlineDate,_this.submitStatus,_this.receipt);
+  return Object.hash(runtimeType,_this.loadStatus,_this.retrying,const DeepCollectionEquality().hash(_this.categories),_this.categoryCode,_this.email,_this.description,_this.offline,_this.offlineDate,_this.submitStatus,_this.receipt);
 }
 
 @override
 String toString() {
   final _this = this as GuestComplaintState;
-  return 'GuestComplaintState(loadStatus: ${_this.loadStatus}, categories: ${_this.categories}, categoryCode: ${_this.categoryCode}, email: ${_this.email}, description: ${_this.description}, offline: ${_this.offline}, offlineDate: ${_this.offlineDate}, submitStatus: ${_this.submitStatus}, receipt: ${_this.receipt})';
+  return 'GuestComplaintState(loadStatus: ${_this.loadStatus}, retrying: ${_this.retrying}, categories: ${_this.categories}, categoryCode: ${_this.categoryCode}, email: ${_this.email}, description: ${_this.description}, offline: ${_this.offline}, offlineDate: ${_this.offlineDate}, submitStatus: ${_this.submitStatus}, receipt: ${_this.receipt})';
 }
 
 
@@ -487,7 +489,7 @@ abstract mixin class $GuestComplaintStateCopyWith<$Res>  {
   factory $GuestComplaintStateCopyWith(GuestComplaintState value, $Res Function(GuestComplaintState) _then) = _$GuestComplaintStateCopyWithImpl;
 @useResult
 $Res call({
- StateStatus loadStatus, List<ReportCategory> categories, String? categoryCode, String email, String description, bool offline, DateTime? offlineDate, StateStatus submitStatus, GuestComplaintReceipt? receipt
+ StateStatus loadStatus, bool retrying, List<ReportCategory> categories, String? categoryCode, String email, String description, bool offline, DateTime? offlineDate, StateStatus submitStatus, GuestComplaintReceipt? receipt
 });
 
 
@@ -504,10 +506,11 @@ class _$GuestComplaintStateCopyWithImpl<$Res>
 
 /// Create a copy of GuestComplaintState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? loadStatus = null,Object? categories = null,Object? categoryCode = freezed,Object? email = null,Object? description = null,Object? offline = null,Object? offlineDate = freezed,Object? submitStatus = null,Object? receipt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? loadStatus = null,Object? retrying = null,Object? categories = null,Object? categoryCode = freezed,Object? email = null,Object? description = null,Object? offline = null,Object? offlineDate = freezed,Object? submitStatus = null,Object? receipt = freezed,}) {
   return _then(GuestComplaintState(
 loadStatus: null == loadStatus ? _self.loadStatus : loadStatus // ignore: cast_nullable_to_non_nullable
-as StateStatus,categories: null == categories ? _self.categories : categories // ignore: cast_nullable_to_non_nullable
+as StateStatus,retrying: null == retrying ? _self.retrying : retrying // ignore: cast_nullable_to_non_nullable
+as bool,categories: null == categories ? _self.categories : categories // ignore: cast_nullable_to_non_nullable
 as List<ReportCategory>,categoryCode: freezed == categoryCode ? _self.categoryCode : categoryCode // ignore: cast_nullable_to_non_nullable
 as String?,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
@@ -545,10 +548,13 @@ $StateStatusCopyWith<$Res> get submitStatus {
 
 
 class _GuestComplaintState extends GuestComplaintState {
-  const _GuestComplaintState({this.loadStatus = const StateStatus.initial(),  List<ReportCategory> categories = const [], this.categoryCode, this.email = '', this.description = '', this.offline = false, this.offlineDate, this.submitStatus = const StateStatus.initial(), this.receipt}): _categories = categories,super._();
+  const _GuestComplaintState({this.loadStatus = const StateStatus.initial(), this.retrying = false,  List<ReportCategory> categories = const [], this.categoryCode, this.email = '', this.description = '', this.offline = false, this.offlineDate, this.submitStatus = const StateStatus.initial(), this.receipt}): _categories = categories,super._();
   
 
 @override@JsonKey() final  StateStatus loadStatus;
+/// Retry after a failed load is running: the error stays on screen
+/// with its Retry button loading.
+@override@JsonKey() final  bool retrying;
  final  List<ReportCategory> _categories;
 @override@JsonKey() List<ReportCategory> get categories {
   if (_categories is EqualUnmodifiableListView) return _categories;
@@ -575,18 +581,18 @@ _$GuestComplaintStateCopyWith<_GuestComplaintState> get copyWith => __$GuestComp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GuestComplaintState&&(identical(other.loadStatus, loadStatus) || other.loadStatus == loadStatus)&&const DeepCollectionEquality().equals(other.categories, _categories)&&(identical(other.categoryCode, categoryCode) || other.categoryCode == categoryCode)&&(identical(other.email, email) || other.email == email)&&(identical(other.description, description) || other.description == description)&&(identical(other.offline, offline) || other.offline == offline)&&(identical(other.offlineDate, offlineDate) || other.offlineDate == offlineDate)&&(identical(other.submitStatus, submitStatus) || other.submitStatus == submitStatus)&&(identical(other.receipt, receipt) || other.receipt == receipt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GuestComplaintState&&(identical(other.loadStatus, loadStatus) || other.loadStatus == loadStatus)&&(identical(other.retrying, retrying) || other.retrying == retrying)&&const DeepCollectionEquality().equals(other.categories, _categories)&&(identical(other.categoryCode, categoryCode) || other.categoryCode == categoryCode)&&(identical(other.email, email) || other.email == email)&&(identical(other.description, description) || other.description == description)&&(identical(other.offline, offline) || other.offline == offline)&&(identical(other.offlineDate, offlineDate) || other.offlineDate == offlineDate)&&(identical(other.submitStatus, submitStatus) || other.submitStatus == submitStatus)&&(identical(other.receipt, receipt) || other.receipt == receipt));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,loadStatus,const DeepCollectionEquality().hash(_categories),categoryCode,email,description,offline,offlineDate,submitStatus,receipt);
+    return Object.hash(runtimeType,loadStatus,retrying,const DeepCollectionEquality().hash(_categories),categoryCode,email,description,offline,offlineDate,submitStatus,receipt);
 }
 
 @override
 String toString() {
-    return 'GuestComplaintState(loadStatus: $loadStatus, categories: $categories, categoryCode: $categoryCode, email: $email, description: $description, offline: $offline, offlineDate: $offlineDate, submitStatus: $submitStatus, receipt: $receipt)';
+    return 'GuestComplaintState(loadStatus: $loadStatus, retrying: $retrying, categories: $categories, categoryCode: $categoryCode, email: $email, description: $description, offline: $offline, offlineDate: $offlineDate, submitStatus: $submitStatus, receipt: $receipt)';
 }
 
 
@@ -597,7 +603,7 @@ abstract mixin class _$GuestComplaintStateCopyWith<$Res> implements $GuestCompla
   factory _$GuestComplaintStateCopyWith(_GuestComplaintState value, $Res Function(_GuestComplaintState) _then) = __$GuestComplaintStateCopyWithImpl;
 @override @useResult
 $Res call({
- StateStatus loadStatus, List<ReportCategory> categories, String? categoryCode, String email, String description, bool offline, DateTime? offlineDate, StateStatus submitStatus, GuestComplaintReceipt? receipt
+ StateStatus loadStatus, bool retrying, List<ReportCategory> categories, String? categoryCode, String email, String description, bool offline, DateTime? offlineDate, StateStatus submitStatus, GuestComplaintReceipt? receipt
 });
 
 
@@ -614,10 +620,11 @@ class __$GuestComplaintStateCopyWithImpl<$Res>
 
 /// Create a copy of GuestComplaintState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? loadStatus = null,Object? categories = null,Object? categoryCode = freezed,Object? email = null,Object? description = null,Object? offline = null,Object? offlineDate = freezed,Object? submitStatus = null,Object? receipt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? loadStatus = null,Object? retrying = null,Object? categories = null,Object? categoryCode = freezed,Object? email = null,Object? description = null,Object? offline = null,Object? offlineDate = freezed,Object? submitStatus = null,Object? receipt = freezed,}) {
   return _then(_GuestComplaintState(
 loadStatus: null == loadStatus ? _self.loadStatus : loadStatus // ignore: cast_nullable_to_non_nullable
-as StateStatus,categories: null == categories ? _self._categories : categories // ignore: cast_nullable_to_non_nullable
+as StateStatus,retrying: null == retrying ? _self.retrying : retrying // ignore: cast_nullable_to_non_nullable
+as bool,categories: null == categories ? _self._categories : categories // ignore: cast_nullable_to_non_nullable
 as List<ReportCategory>,categoryCode: freezed == categoryCode ? _self.categoryCode : categoryCode // ignore: cast_nullable_to_non_nullable
 as String?,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable

@@ -47,6 +47,7 @@ class AutomatedDecisionScreen extends StatelessWidget
               ErrorStateStatus(:final failure) => failure,
               _ => null,
             },
+            retrying: state.retrying,
             onRetry: () => context.read<AutomatedDecisionBloc>().add(
               const AutomatedDecisionEvent.started(),
             ),

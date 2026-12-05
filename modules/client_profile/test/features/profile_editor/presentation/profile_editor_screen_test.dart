@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:client_profile/gen/l10n/client_profile_localizations.dart';
+import 'package:client_profile/src/features/profile_editor/domain/entities/profile_editor_data.dart';
 import 'package:client_profile/src/features/profile_editor/domain/failures/display_name_failure.dart';
 import 'package:client_profile/src/features/profile_editor/domain/usecases/load_profile_editor_use_case.dart';
 import 'package:client_profile/src/features/profile_editor/domain/usecases/save_profile_use_case.dart';
@@ -159,6 +160,28 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(bloc.state.draft, savedProfile);
+    expect(field('Name'), findsOneWidget);
+  });
+
+  testWidgets('Retry keeps the error on screen with its button loading', (
+    tester,
+  ) async {
+    when(() => load(any())).thenAnswer(
+      (_) async => const Left(NoConnectionFailure(source: 't')),
+    );
+    await pump(tester);
+
+    final pending = Completer<Either<Failure, ProfileEditorData>>();
+    when(() => load(any())).thenAnswer((_) => pending.future);
+    await tester.tap(find.text('Try again'));
+    await tester.pump();
+
+    expect(find.text('No connection'), findsOneWidget);
+    final page = tester.widget<KezinAnswerPage>(find.byType(KezinAnswerPage));
+    expect(page.primaryActionLoading, isTrue);
+
+    pending.complete(const Right(editorData));
+    await tester.pumpAndSettle();
     expect(field('Name'), findsOneWidget);
   });
 

@@ -178,7 +178,9 @@ String toString() {
 /// @nodoc
 mixin _$BlockedUsersState {
 
- StateStatus get status; List<BlockedUser> get users;/// The person whose "Unblock" is running.
+ StateStatus get status;/// Retry after a failed load is running: the error stays on screen
+/// with its Retry button loading.
+ bool get retrying; List<BlockedUser> get users;/// The person whose "Unblock" is running.
  String? get unblocking;/// The failure of the last "Unblock", shown once.
  Failure? get failure;
 /// Create a copy of BlockedUsersState
@@ -192,20 +194,20 @@ $BlockedUsersStateCopyWith<BlockedUsersState> get copyWith => _$BlockedUsersStat
 @override
 bool operator ==(Object other) {
   final _this = this as BlockedUsersState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BlockedUsersState&&(identical(other.status, _this.status) || other.status == _this.status)&&const DeepCollectionEquality().equals(other.users, _this.users)&&(identical(other.unblocking, _this.unblocking) || other.unblocking == _this.unblocking)&&(identical(other.failure, _this.failure) || other.failure == _this.failure));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BlockedUsersState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.retrying, _this.retrying) || other.retrying == _this.retrying)&&const DeepCollectionEquality().equals(other.users, _this.users)&&(identical(other.unblocking, _this.unblocking) || other.unblocking == _this.unblocking)&&(identical(other.failure, _this.failure) || other.failure == _this.failure));
 }
 
 
 @override
 int get hashCode {
   final _this = this as BlockedUsersState;
-  return Object.hash(runtimeType,_this.status,const DeepCollectionEquality().hash(_this.users),_this.unblocking,_this.failure);
+  return Object.hash(runtimeType,_this.status,_this.retrying,const DeepCollectionEquality().hash(_this.users),_this.unblocking,_this.failure);
 }
 
 @override
 String toString() {
   final _this = this as BlockedUsersState;
-  return 'BlockedUsersState(status: ${_this.status}, users: ${_this.users}, unblocking: ${_this.unblocking}, failure: ${_this.failure})';
+  return 'BlockedUsersState(status: ${_this.status}, retrying: ${_this.retrying}, users: ${_this.users}, unblocking: ${_this.unblocking}, failure: ${_this.failure})';
 }
 
 
@@ -216,7 +218,7 @@ abstract mixin class $BlockedUsersStateCopyWith<$Res>  {
   factory $BlockedUsersStateCopyWith(BlockedUsersState value, $Res Function(BlockedUsersState) _then) = _$BlockedUsersStateCopyWithImpl;
 @useResult
 $Res call({
- StateStatus status, List<BlockedUser> users, String? unblocking, Failure? failure
+ StateStatus status, bool retrying, List<BlockedUser> users, String? unblocking, Failure? failure
 });
 
 
@@ -233,10 +235,11 @@ class _$BlockedUsersStateCopyWithImpl<$Res>
 
 /// Create a copy of BlockedUsersState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? users = null,Object? unblocking = freezed,Object? failure = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? retrying = null,Object? users = null,Object? unblocking = freezed,Object? failure = freezed,}) {
   return _then(BlockedUsersState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as StateStatus,users: null == users ? _self.users : users // ignore: cast_nullable_to_non_nullable
+as StateStatus,retrying: null == retrying ? _self.retrying : retrying // ignore: cast_nullable_to_non_nullable
+as bool,users: null == users ? _self.users : users // ignore: cast_nullable_to_non_nullable
 as List<BlockedUser>,unblocking: freezed == unblocking ? _self.unblocking : unblocking // ignore: cast_nullable_to_non_nullable
 as String?,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
 as Failure?,
@@ -260,10 +263,13 @@ $StateStatusCopyWith<$Res> get status {
 
 
 class _BlockedUsersState implements BlockedUsersState {
-  const _BlockedUsersState({this.status = const StateStatus.initial(),  List<BlockedUser> users = const [], this.unblocking, this.failure}): _users = users;
+  const _BlockedUsersState({this.status = const StateStatus.initial(), this.retrying = false,  List<BlockedUser> users = const [], this.unblocking, this.failure}): _users = users;
   
 
 @override@JsonKey() final  StateStatus status;
+/// Retry after a failed load is running: the error stays on screen
+/// with its Retry button loading.
+@override@JsonKey() final  bool retrying;
  final  List<BlockedUser> _users;
 @override@JsonKey() List<BlockedUser> get users {
   if (_users is EqualUnmodifiableListView) return _users;
@@ -286,18 +292,18 @@ _$BlockedUsersStateCopyWith<_BlockedUsersState> get copyWith => __$BlockedUsersS
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BlockedUsersState&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.users, _users)&&(identical(other.unblocking, unblocking) || other.unblocking == unblocking)&&(identical(other.failure, failure) || other.failure == failure));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BlockedUsersState&&(identical(other.status, status) || other.status == status)&&(identical(other.retrying, retrying) || other.retrying == retrying)&&const DeepCollectionEquality().equals(other.users, _users)&&(identical(other.unblocking, unblocking) || other.unblocking == unblocking)&&(identical(other.failure, failure) || other.failure == failure));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,status,const DeepCollectionEquality().hash(_users),unblocking,failure);
+    return Object.hash(runtimeType,status,retrying,const DeepCollectionEquality().hash(_users),unblocking,failure);
 }
 
 @override
 String toString() {
-    return 'BlockedUsersState(status: $status, users: $users, unblocking: $unblocking, failure: $failure)';
+    return 'BlockedUsersState(status: $status, retrying: $retrying, users: $users, unblocking: $unblocking, failure: $failure)';
 }
 
 
@@ -308,7 +314,7 @@ abstract mixin class _$BlockedUsersStateCopyWith<$Res> implements $BlockedUsersS
   factory _$BlockedUsersStateCopyWith(_BlockedUsersState value, $Res Function(_BlockedUsersState) _then) = __$BlockedUsersStateCopyWithImpl;
 @override @useResult
 $Res call({
- StateStatus status, List<BlockedUser> users, String? unblocking, Failure? failure
+ StateStatus status, bool retrying, List<BlockedUser> users, String? unblocking, Failure? failure
 });
 
 
@@ -325,10 +331,11 @@ class __$BlockedUsersStateCopyWithImpl<$Res>
 
 /// Create a copy of BlockedUsersState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? users = null,Object? unblocking = freezed,Object? failure = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? retrying = null,Object? users = null,Object? unblocking = freezed,Object? failure = freezed,}) {
   return _then(_BlockedUsersState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as StateStatus,users: null == users ? _self._users : users // ignore: cast_nullable_to_non_nullable
+as StateStatus,retrying: null == retrying ? _self.retrying : retrying // ignore: cast_nullable_to_non_nullable
+as bool,users: null == users ? _self._users : users // ignore: cast_nullable_to_non_nullable
 as List<BlockedUser>,unblocking: freezed == unblocking ? _self.unblocking : unblocking // ignore: cast_nullable_to_non_nullable
 as String?,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
 as Failure?,

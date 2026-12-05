@@ -30,10 +30,20 @@ class PublicProfileBloc extends Bloc<PublicProfileEvent, PublicProfileState> {
     PublicProfileEvent event,
     Emitter<PublicProfileState> emit,
   ) async {
-    emit(const PublicProfileState(status: StateStatus.loading()));
+    emit(
+      PublicProfileState(
+        status: const StateStatus.loading(),
+        failure: state.failure,
+      ),
+    );
     final result = await _getPublicProfile(GetPublicProfileParams(userId));
     result.fold(
-      (failure) => emit(PublicProfileState(status: StateStatus.error(failure))),
+      (failure) => emit(
+        PublicProfileState(
+          status: StateStatus.error(failure),
+          failure: failure,
+        ),
+      ),
       (profile) => emit(
         PublicProfileState(
           status: const StateStatus.success(),
