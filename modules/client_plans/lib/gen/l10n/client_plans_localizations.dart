@@ -337,6 +337,66 @@ abstract class ClientPlansLocalizations {
   /// In en, this message translates to:
   /// **'Events you attended or organized will stay here.'**
   String get planPastEmptyDescription;
+
+  /// Tab of My events with saved events (Q-SAVE).
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get planTabSaved;
+
+  /// Status of a saved event that is over.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get planSavedEnded;
+
+  /// Status of a saved event that is hidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get planSavedHidden;
+
+  /// Status of a saved event without seats.
+  ///
+  /// In en, this message translates to:
+  /// **'No seats'**
+  String get planSavedFull;
+
+  /// Status of a saved event with free seats.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 seat left} other{{count} seats left}}'**
+  String planSavedSeatsLeft(int count);
+
+  /// Snackbar after unsaving an event.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from saved'**
+  String get planSavedRemoved;
+
+  /// Snackbar action that saves the event again.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get planSavedUndo;
+
+  /// Snackbar when an unsave or undo failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update saved events. Try again.'**
+  String get planSavedUpdateFailed;
+
+  /// Empty state of the saved list.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing saved yet'**
+  String get planSavedEmptyTitle;
+
+  /// Description of the empty saved list: how to save events.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the bookmark on an event card to save it for later.'**
+  String get planSavedEmptyDescription;
 }
 
 class _ClientPlansLocalizationsDelegate

@@ -38,5 +38,15 @@
   "planStatusAuthorNotRecorded": "Вы автор встречи · Явка не отмечена",
   "planActionCheckOff": "Отметить, кто был",
   "planPastEmptyTitle": "Прошедших встреч пока нет",
-  "planPastEmptyDescription": "Здесь останутся встречи, на которых вы были или которые организовали."
+  "planPastEmptyDescription": "Здесь останутся встречи, на которых вы были или которые организовали.",
+  "planTabSaved": "Сохранённые",
+  "planSavedEnded": "Завершена",
+  "planSavedHidden": "Недоступна",
+  "planSavedFull": "Мест нет",
+  "planSavedSeatsLeft": "{count, plural, one{Осталось {count} место} few{Осталось {count} места} many{Осталось {count} мест} other{Осталось {count} места}}",
+  "planSavedRemoved": "Удалено из сохранённых",
+  "planSavedUndo": "Отменить",
+  "planSavedUpdateFailed": "Не удалось обновить сохранённые. Попробуйте ещё раз.",
+  "planSavedEmptyTitle": "Пока ничего не сохранено",
+  "planSavedEmptyDescription": "Нажмите на закладку на карточке встречи, чтобы сохранить её на потом."
 }

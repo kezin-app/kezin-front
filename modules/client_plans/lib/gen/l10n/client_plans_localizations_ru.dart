@@ -158,4 +158,46 @@ class ClientPlansLocalizationsRu extends ClientPlansLocalizations {
   @override
   String get planPastEmptyDescription =>
       'Здесь останутся встречи, на которых вы были или которые организовали.';
+
+  @override
+  String get planTabSaved => 'Сохранённые';
+
+  @override
+  String get planSavedEnded => 'Завершена';
+
+  @override
+  String get planSavedHidden => 'Недоступна';
+
+  @override
+  String get planSavedFull => 'Мест нет';
+
+  @override
+  String planSavedSeatsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Осталось $count места',
+      many: 'Осталось $count мест',
+      few: 'Осталось $count места',
+      one: 'Осталось $count место',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planSavedRemoved => 'Удалено из сохранённых';
+
+  @override
+  String get planSavedUndo => 'Отменить';
+
+  @override
+  String get planSavedUpdateFailed =>
+      'Не удалось обновить сохранённые. Попробуйте ещё раз.';
+
+  @override
+  String get planSavedEmptyTitle => 'Пока ничего не сохранено';
+
+  @override
+  String get planSavedEmptyDescription =>
+      'Нажмите на закладку на карточке встречи, чтобы сохранить её на потом.';
 }

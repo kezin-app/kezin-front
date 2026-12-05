@@ -1,15 +1,18 @@
 import 'package:client_plans/src/common/presentation/extensions/client_plans_context_x.dart';
 import 'package:client_plans/src/features/my_events/domain/entities/plan_item.dart';
 import 'package:client_plans/src/features/my_events/presentation/blocs/my_events_list/my_events_list_bloc.dart';
+import 'package:client_plans/src/features/my_events/presentation/blocs/saved_events/saved_events_bloc.dart';
 import 'package:client_plans/src/features/my_events/presentation/widgets/my_events_section_list.dart';
+import 'package:client_plans/src/features/my_events/presentation/widgets/saved_events_list.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared/shared.dart';
 
 /// The content of the My events tab for a signed-in user (BRQ-08 S1): the
-/// "Upcoming" and "Past" lists under tabs. The client app places it in the
-/// tab and passes [onFindEvent], which switches to the feed.
+/// "Upcoming", "Past" and "Saved" lists under tabs (Q-SAVE). The client app
+/// places it in the tab and passes [onFindEvent], which switches to the
+/// feed.
 class MyEventsView extends StatefulWidget {
   const MyEventsView({
     required this.ownerId,
@@ -37,6 +40,7 @@ class _MyEventsViewState extends State<MyEventsView> {
           tabs: [
             KezinTab(label: l10n.planTabUpcoming),
             KezinTab(label: l10n.planTabPast),
+            KezinTab(label: l10n.planTabSaved),
           ],
           selectedIndex: _tab,
           onChanged: (index) => setState(() => _tab = index),
@@ -59,6 +63,12 @@ class _MyEventsViewState extends State<MyEventsView> {
                 emptyTitle: l10n.planPastEmptyTitle,
                 emptyDescription: l10n.planPastEmptyDescription,
                 onFindEvent: widget.onFindEvent,
+              ),
+              BlocProvider(
+                create: (context) =>
+                    context.di<SavedEventsBloc>()
+                      ..add(const SavedEventsEvent.loaded()),
+                child: SavedEventsList(onFindEvent: widget.onFindEvent),
               ),
             ],
           ),

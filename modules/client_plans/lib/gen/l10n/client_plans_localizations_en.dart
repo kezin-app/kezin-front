@@ -158,4 +158,44 @@ class ClientPlansLocalizationsEn extends ClientPlansLocalizations {
   @override
   String get planPastEmptyDescription =>
       'Events you attended or organized will stay here.';
+
+  @override
+  String get planTabSaved => 'Saved';
+
+  @override
+  String get planSavedEnded => 'Ended';
+
+  @override
+  String get planSavedHidden => 'Unavailable';
+
+  @override
+  String get planSavedFull => 'No seats';
+
+  @override
+  String planSavedSeatsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count seats left',
+      one: '1 seat left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planSavedRemoved => 'Removed from saved';
+
+  @override
+  String get planSavedUndo => 'Undo';
+
+  @override
+  String get planSavedUpdateFailed =>
+      'Could not update saved events. Try again.';
+
+  @override
+  String get planSavedEmptyTitle => 'Nothing saved yet';
+
+  @override
+  String get planSavedEmptyDescription =>
+      'Tap the bookmark on an event card to save it for later.';
 }

@@ -158,4 +158,43 @@ class ClientPlansLocalizationsKk extends ClientPlansLocalizations {
   @override
   String get planPastEmptyDescription =>
       'Мұнда сіз болған немесе ұйымдастырған кездесулер сақталады.';
+
+  @override
+  String get planTabSaved => 'Сақталғандар';
+
+  @override
+  String get planSavedEnded => 'Аяқталды';
+
+  @override
+  String get planSavedHidden => 'Қолжетімсіз';
+
+  @override
+  String get planSavedFull => 'Орын жоқ';
+
+  @override
+  String planSavedSeatsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count орын қалды',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planSavedRemoved => 'Сақталғандардан өшірілді';
+
+  @override
+  String get planSavedUndo => 'Болдырмау';
+
+  @override
+  String get planSavedUpdateFailed =>
+      'Сақталғандарды жаңарту мүмкін болмады. Қайталап көріңіз.';
+
+  @override
+  String get planSavedEmptyTitle => 'Әзірге ештеңе сақталмаған';
+
+  @override
+  String get planSavedEmptyDescription =>
+      'Кездесуді кейінге сақтау үшін оның карточкасындағы бетбелгіні басыңыз.';
 }
