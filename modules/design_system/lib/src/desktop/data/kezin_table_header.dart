@@ -225,10 +225,11 @@ class _TitleRow extends StatelessWidget {
               spacing: KezinSpacing.spacing8,
               runSpacing: KezinSpacing.spacing8,
               children: [
-                // A Row gives its children an unbounded width, so a button
-                // that fills its parent hugs its label here.
-                for (final action in actions)
-                  Row(mainAxisSize: MainAxisSize.min, children: [action]),
+                // IntrinsicWidth sizes each action to its content, so a
+                // button that fills its parent hugs its label here, but never
+                // past the width the actions have: a label too long for a
+                // narrow header ellipsizes instead of overflowing.
+                for (final action in actions) IntrinsicWidth(child: action),
               ],
             ),
           ),
