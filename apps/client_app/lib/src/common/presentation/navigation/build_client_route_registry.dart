@@ -60,6 +60,11 @@ import 'package:shared/shared.dart';
 /// An [EventScannerRouteContract] opens the in-app scanner through
 /// [openEventScanner] (Story 108.2); without it the contract has no opener.
 ///
+/// An [EventCheckOffRouteContract] opens «Кто был» through
+/// [openEventCheckOff] (Story 108.4), and so does the check-off reminder's
+/// [AttendanceCheckOffRouteContract]; without it the contract has no opener,
+/// and the Organizer's button stays hidden.
+///
 /// A [PrivateLinkRouteContract] opens the private link screen through
 /// [openPrivateLink] for a signed-in user (Story 106.1).
 ///
@@ -110,6 +115,7 @@ ClientRouteRegistry buildClientRouteRegistry(
   void Function(ReportRouteContract contract)? openGuestComplaint,
   void Function(String eventId)? openEventQr,
   void Function(String eventId)? openEventScanner,
+  void Function(String eventId)? openEventCheckOff,
   void Function(String eventId)? openPrivateLink,
   void Function(String token)? openPrivateInvite,
   void Function(String eventId)? openInviteUsers,
@@ -304,6 +310,16 @@ ClientRouteRegistry buildClientRouteRegistry(
     registry.register<EventScannerRouteContract>(
       (contract) => openEventScanner(contract.eventId),
     );
+  }
+  if (openEventCheckOff != null) {
+    registry
+      ..register<EventCheckOffRouteContract>(
+        (contract) => openEventCheckOff(contract.eventId),
+      )
+      // Replaces the event page fallback of the check-off reminder.
+      ..register<AttendanceCheckOffRouteContract>(
+        (contract) => openEventCheckOff(contract.eventId),
+      );
   }
   if (openPrivateLink != null) {
     registry.register<PrivateLinkRouteContract>(

@@ -203,4 +203,79 @@ class ClientAttendanceLocalizationsRu extends ClientAttendanceLocalizations {
   @override
   String get scannerJoinedDescription =>
       'Теперь вы участник встречи, ваше присутствие записано.';
+
+  @override
+  String get checkOffTitle => 'Кто был';
+
+  @override
+  String get checkOffOrganizer => 'Автор';
+
+  @override
+  String checkOffMarked(int marked, int total) {
+    return 'Отмечено $marked из $total';
+  }
+
+  @override
+  String checkOffCame(int came, int total) {
+    return 'Пришли $came из $total';
+  }
+
+  @override
+  String get checkOffNotRecorded => 'Явка не отмечена';
+
+  @override
+  String get checkOffReadOnlyHint =>
+      'Изменения закрыты. Чтобы исправить явку, обратитесь в модерацию.';
+
+  @override
+  String get checkOffDone => 'Готово';
+
+  @override
+  String get checkOffRemoveQrTitle => 'Снять отметку по QR?';
+
+  @override
+  String get checkOffRemoveQrDescription =>
+      'Этот человек отметился сам, отсканировав код. Если снять отметку, запись о его присутствии будет удалена.';
+
+  @override
+  String get checkOffRemoveQrConfirm => 'Снять отметку';
+
+  @override
+  String get checkOffRemoveQrCancel => 'Оставить';
+
+  @override
+  String get checkOffLoadingTitle => 'Загружаем список';
+
+  @override
+  String get checkOffLoadingDescription => 'Это займёт мгновение.';
+
+  @override
+  String get checkOffNotOpenTitle => 'Пока закрыто';
+
+  @override
+  String get checkOffNotOpenDescription =>
+      'Отмечать, кто пришёл, можно после начала встречи.';
+
+  @override
+  String get checkOffUnavailableTitle => 'Список недоступен';
+
+  @override
+  String get checkOffUnavailableDescription =>
+      'Явка показывается только автору встречи, которая не отменена.';
+
+  @override
+  String get checkOffOfflineTitle => 'Нет соединения';
+
+  @override
+  String get checkOffOfflineDescription =>
+      'Подключитесь к интернету, чтобы увидеть, кто пришёл.';
+
+  @override
+  String get checkOffErrorTitle => 'Не удалось загрузить список';
+
+  @override
+  String get checkOffRetry => 'Повторить';
+
+  @override
+  String get checkOffBack => 'Назад';
 }

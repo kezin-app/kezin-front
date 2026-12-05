@@ -1442,4 +1442,20 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   @override
   String get eventCalendarNotAdded =>
       'Not added to the calendar. If Kezin has no calendar access, allow it in your phone settings.';
+
+  @override
+  String get eventActionCheckOff => 'Who was there';
+
+  @override
+  String eventAttendanceMarked(int marked, int total) {
+    return 'Marked $marked of $total';
+  }
+
+  @override
+  String eventAttendanceCame(int came, int total) {
+    return '$came of $total came';
+  }
+
+  @override
+  String get eventAttendanceNotRecorded => 'Attendance not recorded';
 }

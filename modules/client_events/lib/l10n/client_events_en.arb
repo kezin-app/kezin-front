@@ -1884,5 +1884,15 @@
   "eventCalendarNotAdded": "Not added to the calendar. If Kezin has no calendar access, allow it in your phone settings.",
   "@eventCalendarNotAdded": {
     "description": "Snackbar when nothing was saved: the dialog was closed or calendar access is denied (BRQ-08 A8)."
-  }
+  },
+  "eventActionCheckOff": "Who was there",
+  "eventAttendanceMarked": "Marked {marked} of {total}",
+  "@eventAttendanceMarked": {
+    "placeholders": {"marked": {"type": "int"}, "total": {"type": "int"}}
+  },
+  "eventAttendanceCame": "{came} of {total} came",
+  "@eventAttendanceCame": {
+    "placeholders": {"came": {"type": "int"}, "total": {"type": "int"}}
+  },
+  "eventAttendanceNotRecorded": "Attendance not recorded"
 }

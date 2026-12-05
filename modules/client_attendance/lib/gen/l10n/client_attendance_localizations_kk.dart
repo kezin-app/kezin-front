@@ -204,4 +204,80 @@ class ClientAttendanceLocalizationsKk extends ClientAttendanceLocalizations {
   @override
   String get scannerJoinedDescription =>
       'Енді сіз кездесу қатысушысысыз, қатысуыңыз жазылды.';
+
+  @override
+  String get checkOffTitle => 'Кім болды';
+
+  @override
+  String get checkOffOrganizer => 'Автор';
+
+  @override
+  String checkOffMarked(int marked, int total) {
+    return 'Белгіленді: $marked / $total';
+  }
+
+  @override
+  String checkOffCame(int came, int total) {
+    return 'Келгендер: $came / $total';
+  }
+
+  @override
+  String get checkOffNotRecorded => 'Қатысу белгіленбеген';
+
+  @override
+  String get checkOffReadOnlyHint =>
+      'Өзгерістер жабық. Қатысуды түзету үшін модерацияға хабарласыңыз.';
+
+  @override
+  String get checkOffDone => 'Дайын';
+
+  @override
+  String get checkOffRemoveQrTitle =>
+      'QR арқылы қойылған белгіні алу керек пе?';
+
+  @override
+  String get checkOffRemoveQrDescription =>
+      'Бұл адам кодты сканерлеп, өзін өзі белгілеген. Белгіні алсаңыз, оның қатысу жазбасы жойылады.';
+
+  @override
+  String get checkOffRemoveQrConfirm => 'Белгіні алу';
+
+  @override
+  String get checkOffRemoveQrCancel => 'Қалдыру';
+
+  @override
+  String get checkOffLoadingTitle => 'Тізім жүктелуде';
+
+  @override
+  String get checkOffLoadingDescription => 'Бір сәт күтіңіз.';
+
+  @override
+  String get checkOffNotOpenTitle => 'Әзірге жабық';
+
+  @override
+  String get checkOffNotOpenDescription =>
+      'Кімнің келгенін кездесу басталғаннан кейін белгілеуге болады.';
+
+  @override
+  String get checkOffUnavailableTitle => 'Тізім қолжетімсіз';
+
+  @override
+  String get checkOffUnavailableDescription =>
+      'Қатысу тек бас тартылмаған кездесудің авторына көрсетіледі.';
+
+  @override
+  String get checkOffOfflineTitle => 'Байланыс жоқ';
+
+  @override
+  String get checkOffOfflineDescription =>
+      'Кімнің келгенін көру үшін интернетке қосылыңыз.';
+
+  @override
+  String get checkOffErrorTitle => 'Тізімді жүктеу мүмкін болмады';
+
+  @override
+  String get checkOffRetry => 'Қайталау';
+
+  @override
+  String get checkOffBack => 'Артқа';
 }

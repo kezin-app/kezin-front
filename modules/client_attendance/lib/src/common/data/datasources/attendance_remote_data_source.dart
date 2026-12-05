@@ -13,6 +13,19 @@ abstract interface class AttendanceRemoteDataSource {
     required bool joinAndCheckIn,
     required String idempotencyKey,
   });
+
+  Future<AttendanceRosterPageResponse> listRoster(
+    String eventId, {
+    required int page,
+    required int limit,
+  });
+
+  Future<AttendanceSummaryResponse> submitCheckOff(
+    String eventId, {
+    required List<String> markUserIds,
+    required List<String> unmarkUserIds,
+    required bool confirmQrRemoval,
+  });
 }
 
 @Singleton(as: AttendanceRemoteDataSource)
@@ -39,5 +52,31 @@ class AttendanceRemoteDataSourceImpl implements AttendanceRemoteDataSource {
     eventId: eventId,
     idempotencyKey: idempotencyKey,
     body: AttendanceScanRequest(token: token, joinAndCheckIn: joinAndCheckIn),
+  );
+
+  @override
+  Future<AttendanceRosterPageResponse> listRoster(
+    String eventId, {
+    required int page,
+    required int limit,
+  }) => _api.attendances.attendancesListRoster(
+    eventId: eventId,
+    pageNumber: page,
+    limit: limit,
+  );
+
+  @override
+  Future<AttendanceSummaryResponse> submitCheckOff(
+    String eventId, {
+    required List<String> markUserIds,
+    required List<String> unmarkUserIds,
+    required bool confirmQrRemoval,
+  }) => _api.attendances.attendancesSubmitCheckOff(
+    eventId: eventId,
+    body: AttendanceCheckOffRequest(
+      markUserIds: markUserIds,
+      unmarkUserIds: unmarkUserIds,
+      confirmQrRemoval: confirmQrRemoval,
+    ),
   );
 }

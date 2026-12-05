@@ -85,5 +85,49 @@
   "scannerJoinAndCheckIn": "Join and check in",
   "scannerCancel": "Cancel",
   "scannerJoinedTitle": "You joined and are marked as present",
-  "scannerJoinedDescription": "You are a participant now and your attendance is recorded."
+  "scannerJoinedDescription": "You are a participant now and your attendance is recorded.",
+  "checkOffTitle": "Who was there",
+  "checkOffOrganizer": "Organizer",
+  "checkOffMarked": "Marked {marked} of {total}",
+  "checkOffCame": "{came} of {total} came",
+  "checkOffNotRecorded": "Attendance not recorded",
+  "checkOffReadOnlyHint": "Changes are closed. To correct attendance, contact moderation.",
+  "checkOffDone": "Done",
+  "checkOffRemoveQrTitle": "Remove the QR mark?",
+  "checkOffRemoveQrDescription": "This person marked themselves present by scanning the code. Removing the mark deletes their attendance record.",
+  "checkOffRemoveQrConfirm": "Remove mark",
+  "checkOffRemoveQrCancel": "Keep",
+  "checkOffLoadingTitle": "Loading the list",
+  "checkOffLoadingDescription": "Just a moment.",
+  "checkOffNotOpenTitle": "Not open yet",
+  "checkOffNotOpenDescription": "You can mark who came once the event starts.",
+  "checkOffUnavailableTitle": "The list is not available",
+  "checkOffUnavailableDescription": "Attendance is shown only to the Organizer of an event that has not been cancelled.",
+  "checkOffOfflineTitle": "No connection",
+  "checkOffOfflineDescription": "Connect to the internet to see who came.",
+  "checkOffErrorTitle": "Could not load the list",
+  "checkOffRetry": "Try again",
+  "checkOffBack": "Back",
+  "@checkOffMarked": {
+    "description": "Live counter of «Кто был», the Organizer included (BRQ-06 S2, AC14), never a percent.",
+    "placeholders": {
+      "marked": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@checkOffCame": {
+    "description": "Final counter after end + 24 h and after «Done» (BRQ-06 S2 step 2, AC15), never a percent.",
+    "placeholders": {
+      "came": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }

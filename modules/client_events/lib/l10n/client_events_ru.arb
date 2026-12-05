@@ -397,5 +397,9 @@
   "eventPageChatEntryUnread": "Чат · {count}",
   "eventCalendarAdd": "Добавить в календарь",
   "eventCalendarAdded": "Добавлено в календарь",
-  "eventCalendarNotAdded": "Встреча не добавлена в календарь. Если у Kezin нет доступа к календарю, разрешите его в настройках телефона."
+  "eventCalendarNotAdded": "Встреча не добавлена в календарь. Если у Kezin нет доступа к календарю, разрешите его в настройках телефона.",
+  "eventActionCheckOff": "Кто был",
+  "eventAttendanceMarked": "Отмечено {marked} из {total}",
+  "eventAttendanceCame": "Пришли {came} из {total}",
+  "eventAttendanceNotRecorded": "Явка не отмечена"
 }

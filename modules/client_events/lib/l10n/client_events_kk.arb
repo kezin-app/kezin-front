@@ -397,5 +397,9 @@
   "eventPageChatEntryUnread": "Чат · {count}",
   "eventCalendarAdd": "Күнтізбеге қосу",
   "eventCalendarAdded": "Күнтізбеге қосылды",
-  "eventCalendarNotAdded": "Кездесу күнтізбеге қосылмады. Kezin-де күнтізбеге рұқсат болмаса, оны телефон баптауларында беріңіз."
+  "eventCalendarNotAdded": "Кездесу күнтізбеге қосылмады. Kezin-де күнтізбеге рұқсат болмаса, оны телефон баптауларында беріңіз.",
+  "eventActionCheckOff": "Кім болды",
+  "eventAttendanceMarked": "Белгіленді: {marked} / {total}",
+  "eventAttendanceCame": "Келгендер: {came} / {total}",
+  "eventAttendanceNotRecorded": "Қатысу белгіленбеген"
 }
