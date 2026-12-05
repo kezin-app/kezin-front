@@ -1,14 +1,11 @@
 import 'package:client_preferences/src/common/domain/interface_language_sync.dart';
 import 'package:client_preferences/src/features/user_preferences/data/datasources/user_preferences_local_data_source.dart';
-import 'package:client_preferences/src/features/user_preferences/data/datasources/user_preferences_remote_data_source.dart';
 import 'package:client_preferences/src/features/user_preferences/data/repositories/user_preferences_repository_impl.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared/shared.dart';
 
 class _MockLocal extends Mock implements UserPreferencesLocalDataSource {}
-
-class _MockRemote extends Mock implements UserPreferencesRemoteDataSource {}
 
 class _MockSync extends Mock implements InterfaceLanguageSync {}
 
@@ -20,7 +17,7 @@ void main() {
   setUp(() {
     local = _MockLocal();
     sync = _MockSync();
-    repository = UserPreferencesRepositoryImpl(local, _MockRemote(), sync);
+    repository = UserPreferencesRepositoryImpl(local, sync);
     when(
       () => local.setUserPreference(
         key: any(named: 'key'),

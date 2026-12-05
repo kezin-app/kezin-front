@@ -15,15 +15,6 @@ class ClientPreferencesLocalizationsEn extends ClientPreferencesLocalizations {
   String get notificationsTitle => 'Notifications and sounds';
 
   @override
-  String get pushNotifications => 'Push notifications';
-
-  @override
-  String get emailNotifications => 'Email notifications';
-
-  @override
-  String get marketingNotifications => 'Marketing notifications';
-
-  @override
   String get appearanceTitle => 'Appearance';
 
   @override

@@ -15,15 +15,6 @@ class ClientPreferencesLocalizationsRu extends ClientPreferencesLocalizations {
   String get notificationsTitle => 'Уведомления и звуки';
 
   @override
-  String get pushNotifications => 'Push-уведомления';
-
-  @override
-  String get emailNotifications => 'Email-уведомления';
-
-  @override
-  String get marketingNotifications => 'Маркетинговые уведомления';
-
-  @override
   String get appearanceTitle => 'Оформление';
 
   @override

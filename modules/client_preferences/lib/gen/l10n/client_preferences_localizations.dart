@@ -110,24 +110,6 @@ abstract class ClientPreferencesLocalizations {
   /// **'Notifications and sounds'**
   String get notificationsTitle;
 
-  /// No description provided for @pushNotifications.
-  ///
-  /// In en, this message translates to:
-  /// **'Push notifications'**
-  String get pushNotifications;
-
-  /// No description provided for @emailNotifications.
-  ///
-  /// In en, this message translates to:
-  /// **'Email notifications'**
-  String get emailNotifications;
-
-  /// No description provided for @marketingNotifications.
-  ///
-  /// In en, this message translates to:
-  /// **'Marketing notifications'**
-  String get marketingNotifications;
-
   /// No description provided for @appearanceTitle.
   ///
   /// In en, this message translates to:

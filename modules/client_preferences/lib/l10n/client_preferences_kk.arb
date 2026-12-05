@@ -1,9 +1,6 @@
 {
   "@@locale": "kk",
   "notificationsTitle": "Хабарландырулар мен дыбыстар",
-  "pushNotifications": "Push хабарландырулар",
-  "emailNotifications": "Email хабарландырулар",
-  "marketingNotifications": "Маркетингтік хабарландырулар",
   "appearanceTitle": "Безендіру",
   "themeSystem": "Жүйелік",
   "themeLight": "Ашық",
