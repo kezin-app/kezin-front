@@ -19,7 +19,7 @@ abstract class StaffSessionRemoteDataSource {
 /// The data source on the `/v1/admin` clients. Not registered yet: the
 /// Registered for `AdminBackend.realEnvironment`; the seeded fake serves the
 /// same interface for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
-@Singleton(
+@LazySingleton(
   as: StaffSessionRemoteDataSource,
   env: [AdminBackend.realEnvironment],
 )

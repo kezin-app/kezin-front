@@ -11,7 +11,7 @@ abstract class PasswordSetupRemoteDataSource {
 /// The data source on the generated `/v1/admin` client. Not registered yet:
 /// Registered for `AdminBackend.realEnvironment`; the seeded fake serves the
 /// same interface for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
-@Singleton(
+@LazySingleton(
   as: PasswordSetupRemoteDataSource,
   env: [AdminBackend.realEnvironment],
 )

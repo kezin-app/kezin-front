@@ -11,7 +11,7 @@ abstract class SignInRemoteDataSource {
 /// The data source on the generated `/v1/admin` client. Not registered yet:
 /// Registered for `AdminBackend.realEnvironment`; the seeded fake serves the
 /// same interface for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
-@Singleton(as: SignInRemoteDataSource, env: [AdminBackend.realEnvironment])
+@LazySingleton(as: SignInRemoteDataSource, env: [AdminBackend.realEnvironment])
 class SignInRemoteDataSourceImpl implements SignInRemoteDataSource {
   SignInRemoteDataSourceImpl(this._api);
 
