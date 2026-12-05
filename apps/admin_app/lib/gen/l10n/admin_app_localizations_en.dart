@@ -83,9 +83,6 @@ class AdminAppLocalizationsEn extends AdminAppLocalizations {
   String get sectionCompliance => 'Compliance';
 
   @override
-  String get sectionIncidents => 'Incidents';
-
-  @override
   String get roleSuperAdmin => 'Super admin';
 
   @override

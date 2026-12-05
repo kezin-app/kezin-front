@@ -52,12 +52,11 @@ void main() {
           'Places',
           'Metrics',
           'Compliance',
-          'Incidents',
         ]);
       });
     }
 
-    testWidgets('a moderator does not see incidents', (tester) async {
+    testWidgets('a moderator does not see metrics', (tester) async {
       await open(tester, StaffRole.moderator);
 
       expect(sidebarLabels(tester), [
@@ -70,7 +69,7 @@ void main() {
       ]);
     });
 
-    testWidgets('support sees neither metrics nor incidents', (tester) async {
+    testWidgets('support does not see metrics', (tester) async {
       await open(tester, StaffRole.support);
 
       expect(sidebarLabels(tester), [
@@ -94,25 +93,13 @@ void main() {
   });
 
   group('sections', () {
-    testWidgets('a section whose module is not built says coming soon', (
-      tester,
-    ) async {
-      await open(tester, StaffRole.admin);
-
-      await tester.tap(find.text('Incidents'));
-      await ShellHarness.settle(tester);
-
-      expect(find.text('Incidents is coming soon'), findsOneWidget);
-      expect(selectedIndex(tester), 6);
-    });
-
-    testWidgets('a deep link to a section the role can use opens it', (
+    testWidgets('the sidebar has no separate incidents section', (
       tester,
     ) async {
       await open(tester, StaffRole.admin, path: '/home/incidents');
 
-      expect(find.text('Incidents is coming soon'), findsOneWidget);
-      expect(selectedIndex(tester), 6);
+      expect(find.text('Page not found'), findsOneWidget);
+      expect(sidebarLabels(tester), isNot(contains('Incidents')));
     });
 
     testWidgets('an address that matches no section says not found', (
@@ -126,27 +113,18 @@ void main() {
 
   group('the not-available state', () {
     testWidgets('a deep link to a hidden section shows it', (tester) async {
-      await open(tester, StaffRole.moderator, path: '/home/incidents');
+      await open(tester, StaffRole.support, path: '/home/metrics');
 
       expect(find.byType(AdminNotAvailableState), findsOneWidget);
       expect(find.text('Not available for your role'), findsOneWidget);
       // The section screen is never built, so it asks for nothing.
-      expect(find.text('Incidents is coming soon'), findsNothing);
       expect(selectedIndex(tester), isNull);
-    });
-
-    testWidgets('support cannot open metrics by address either', (
-      tester,
-    ) async {
-      await open(tester, StaffRole.support, path: '/home/metrics');
-
-      expect(find.byType(AdminNotAvailableState), findsOneWidget);
     });
 
     testWidgets('the sidebar leads away from it to an allowed section', (
       tester,
     ) async {
-      await open(tester, StaffRole.moderator, path: '/home/incidents');
+      await open(tester, StaffRole.support, path: '/home/metrics');
 
       await tester.tap(find.text('Places'));
       await ShellHarness.settle(tester);

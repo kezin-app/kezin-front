@@ -11,7 +11,9 @@ abstract final class StaffAlertLinks {
   static StaffAlertLink? resolve(StaffAlert alert, AdminStaffRole role) {
     final link = _target(alert);
     if (link == null) return null;
-    return _section(link).isAvailableTo(role) ? link : null;
+    return _section(link).isAvailableTo(role) && _roleMayOpen(link, role)
+        ? link
+        : null;
   }
 
   static StaffAlertLink? _target(StaffAlert alert) {
@@ -30,11 +32,18 @@ abstract final class StaffAlertLinks {
     };
   }
 
+  /// The incidents sit in the compliance section, which every role sees;
+  /// only admin and super admin may open them (BRQ-13 4.2).
+  static bool _roleMayOpen(StaffAlertLink link, AdminStaffRole role) =>
+      link != StaffAlertLink.incident ||
+      role == AdminStaffRole.superAdmin ||
+      role == AdminStaffRole.admin;
+
   static AdminSection _section(StaffAlertLink link) => switch (link) {
     StaffAlertLink.caseItem ||
     StaffAlertLink.caseGroup ||
     StaffAlertLink.ageReviews => AdminSection.moderation,
-    StaffAlertLink.incident => AdminSection.incidents,
+    StaffAlertLink.incident => AdminSection.compliance,
     StaffAlertLink.user => AdminSection.users,
     StaffAlertLink.userCount => AdminSection.metrics,
   };

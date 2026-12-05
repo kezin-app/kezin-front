@@ -84,9 +84,6 @@ class AdminAppLocalizationsKk extends AdminAppLocalizations {
   String get sectionCompliance => 'Талаптарға сәйкестік';
 
   @override
-  String get sectionIncidents => 'Инциденттер';
-
-  @override
   String get roleSuperAdmin => 'Суперәкімші';
 
   @override

@@ -11,22 +11,17 @@ void main() {
       expect(AdminSection.forRole(AdminStaffRole.admin), AdminSection.values);
     });
 
-    test('moderator does not see incidents', () {
-      expect(
-        AdminSection.forRole(AdminStaffRole.moderator),
-        isNot(contains(AdminSection.incidents)),
-      );
+    test('moderator sees metrics', () {
       expect(
         AdminSection.forRole(AdminStaffRole.moderator),
         contains(AdminSection.metrics),
       );
     });
 
-    test('support sees neither metrics nor incidents (Q-ADMIN-SUPPORT-1)', () {
+    test('support does not see metrics (Q-ADMIN-SUPPORT-1)', () {
       final support = AdminSection.forRole(AdminStaffRole.support);
 
       expect(support, isNot(contains(AdminSection.metrics)));
-      expect(support, isNot(contains(AdminSection.incidents)));
       expect(support, contains(AdminSection.moderation));
       expect(support, contains(AdminSection.compliance));
     });
