@@ -238,14 +238,9 @@ ClientRouteRegistry buildClientRouteRegistry(
     });
   }
   if (openEvent != null) {
-    registry
-      ..register<EventRouteContract>((contract) => openEvent(contract.eventId))
-      // "Who was there" has its own screen with the attendance story; until
-      // it registers its opener the event page opens instead (Story 110.1,
-      // D3).
-      ..register<AttendanceCheckOffRouteContract>(
-        (contract) => openEvent(contract.eventId),
-      );
+    registry.register<EventRouteContract>(
+      (contract) => openEvent(contract.eventId),
+    );
   }
   if (isSignedIn != null && openChat != null) {
     registry.register<ChatRouteContract>((contract) {

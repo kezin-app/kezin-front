@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:app_settings/app_settings.dart';
+import 'package:client_notifications/src/features/push/domain/entities/push_action_tap.dart';
 import 'package:client_notifications/src/features/push/domain/entities/push_message.dart';
 import 'package:client_notifications/src/features/push/domain/entities/push_permission.dart';
 import 'package:client_notifications/src/features/push/domain/gateways/push_gateway.dart';
@@ -62,6 +63,9 @@ class InterimPushGateway implements PushGateway {
 
   @override
   Stream<PushMessage> get openedMessages => const Stream.empty();
+
+  @override
+  Stream<PushActionTap> get actionTaps => const Stream.empty();
 
   @override
   Future<PushMessage?> initialMessage() async => null;

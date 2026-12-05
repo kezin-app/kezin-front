@@ -184,6 +184,8 @@ import 'package:client_events/src/features/event_page/domain/repositories/event_
     as _i954;
 import 'package:client_events/src/features/event_page/domain/repositories/participation_repository.dart'
     as _i882;
+import 'package:client_events/src/features/event_page/domain/services/use_case_attendance_confirmer.dart'
+    as _i92;
 import 'package:client_events/src/features/event_page/domain/usecases/add_event_to_calendar_use_case.dart'
     as _i232;
 import 'package:client_events/src/features/event_page/domain/usecases/cancel_join_request_use_case.dart'
@@ -476,6 +478,10 @@ class ClientEventsPackageModule extends _i526.MicroPackageModule {
     );
     gh.lazySingleton<_i230.LeaveWaitlistUseCase>(
       () => _i230.LeaveWaitlistUseCase(gh<_i882.ParticipationRepository>()),
+    );
+    gh.lazySingleton<_i811.AttendanceConfirmer>(
+      () =>
+          _i92.UseCaseAttendanceConfirmer(gh<_i326.ConfirmAttendanceUseCase>()),
     );
     gh.lazySingleton<_i674.DecideJoinRequestUseCase>(
       () => _i674.DecideJoinRequestUseCase(gh<_i380.JoinRequestRepository>()),

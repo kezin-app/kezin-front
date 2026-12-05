@@ -28,6 +28,7 @@ import 'package:client_notifications/client_notifications.dart';
 import 'package:client_plans/client_plans.dart';
 import 'package:client_plans/src/features/my_events/domain/entities/plan_item.dart';
 import 'package:client_plans/src/features/my_events/presentation/blocs/my_events_list/my_events_list_bloc.dart';
+import 'package:client_plans/src/features/my_events/presentation/blocs/saved_events/saved_events_bloc.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
@@ -63,6 +64,8 @@ class _MockRegistrationBloc extends Mock implements RegistrationBloc {}
 
 class _MockMyEventsListBloc extends Mock implements MyEventsListBloc {}
 
+class _MockSavedEventsBloc extends Mock implements SavedEventsBloc {}
+
 class _MockNotificationCenterBloc extends Mock
     implements NotificationCenterBloc {}
 
@@ -86,6 +89,7 @@ void main() {
     registerFallbackValue(const FeedEvent.started());
     registerFallbackValue(const NotificationCenterStarted());
     registerFallbackValue(const MyEventsListEvent.loaded());
+    registerFallbackValue(const SavedEventsEvent.loaded());
     registerFallbackValue(const FeedModeEvent.started());
     registerFallbackValue(const FeedFiltersEvent.started());
     registerFallbackValue(const FilterOptionsEvent.started(languageCode: 'en'));
@@ -204,6 +208,12 @@ void main() {
     GetIt.instance.registerFactoryParam<MyEventsListBloc, PlanSection, String>(
       (_, _) => myEventsListBloc,
     );
+    final savedEventsBloc = _MockSavedEventsBloc();
+    when(() => savedEventsBloc.state).thenReturn(const SavedEventsState());
+    when(() => savedEventsBloc.stream).thenAnswer((_) => const Stream.empty());
+    when(savedEventsBloc.close).thenAnswer((_) async {});
+    when(() => savedEventsBloc.add(any())).thenReturn(null);
+    GetIt.instance.registerFactory<SavedEventsBloc>(() => savedEventsBloc);
     // The Notifications tab of a signed-in user (Story 110.1) stays loading.
     final notificationCenterBloc = _MockNotificationCenterBloc();
     when(

@@ -9,7 +9,8 @@ import 'package:shared/shared.dart';
 /// - `chat` opens the chat of the event;
 /// - `request` opens the request in My requests;
 /// - `decision` opens the moderation decision notice (Story 110.1 D4);
-/// - `attendance_check_off` opens "Who was there" (N15);
+/// - `attendance_check_off` opens "Who was there" (N15; the event page while
+///   that screen has no opener, see [openableNotificationRoute]);
 /// - `notification_settings` opens the notification settings.
 ClientRouteContract? resolveNotificationTarget(NotificationTarget target) {
   final eventId = target.eventId;
@@ -27,9 +28,23 @@ ClientRouteContract? resolveNotificationTarget(NotificationTarget target) {
     NotificationTargetType.decision =>
       decisionId == null ? null : ModerationDecisionRouteContract(decisionId),
     NotificationTargetType.attendanceCheckOff =>
-      eventId == null ? null : AttendanceCheckOffRouteContract(eventId),
+      eventId == null ? null : EventCheckOffRouteContract(eventId),
     NotificationTargetType.notificationSettings =>
       const NotificationSettingsRouteContract(),
     NotificationTargetType.settings || NotificationTargetType.none => null,
+  };
+}
+
+/// [contract], or the screen to open instead while [contract] has no opener:
+/// "Who was there" falls back to the event page until the attendance module
+/// registers it (Story 110.3, D2).
+ClientRouteContract openableNotificationRoute(
+  ClientRouteContract contract,
+  bool Function(ClientRouteContract contract) canOpen,
+) {
+  if (canOpen(contract)) return contract;
+  return switch (contract) {
+    EventCheckOffRouteContract(:final eventId) => EventRouteContract(eventId),
+    _ => contract,
   };
 }
