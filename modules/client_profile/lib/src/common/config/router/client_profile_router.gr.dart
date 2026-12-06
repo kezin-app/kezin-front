@@ -234,22 +234,6 @@ class ProfileEditorRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [ProfileTabShellScreen]
-class ProfileTabShellRoute extends PageRouteInfo<void> {
-  const ProfileTabShellRoute({List<PageRouteInfo>? children})
-    : super(ProfileTabShellRoute.name, initialChildren: children);
-
-  static const String name = 'ProfileTabShellRoute';
-
-  static PageInfo page = PageInfo(
-    name,
-    builder: (data) {
-      return WrappedRoute(child: const ProfileTabShellScreen());
-    },
-  );
-}
-
-/// generated route for
 /// [PublicProfileScreen]
 class PublicProfileRoute extends PageRouteInfo<PublicProfileRouteArgs> {
   PublicProfileRoute({

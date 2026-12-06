@@ -60,23 +60,21 @@ class SettingsScreen extends StatelessWidget implements AutoRouteWrapper {
             ),
             // The notification settings of Story 110.4.
             onNotificationsTap: () => unawaited(
-              context.router.pushRootPath(ClientNotificationsPaths.settings),
+              context.router.pushPath(ClientNotificationsPaths.settings),
             ),
             onDownloadData: () => unawaited(
-              context.router.pushRootPath(ClientProfilePaths.dataExport),
+              context.router.pushPath(ClientProfilePaths.dataExport),
             ),
             onDeleteAccount: () => unawaited(
-              context.router.pushRootPath(
-                ClientProfilePaths.deleteAccountFor(),
-              ),
+              context.router.pushPath(ClientProfilePaths.deleteAccountFor()),
             ),
             onWithdrawPersonalData: () =>
                 unawaited(_confirmWithdrawal(context)),
             onBlockedUsers: () => unawaited(
-              context.router.pushRootPath(ClientSafetyPaths.blockedUsers),
+              context.router.pushPath(ClientSafetyPaths.blockedUsers),
             ),
             onReportProblem: () => unawaited(
-              context.router.pushRootPath(
+              context.router.pushPath(
                 ClientSafetyPaths.reportOf(
                   kind: ReportTargetKind.platform.name,
                 ),
@@ -107,7 +105,7 @@ class SettingsScreen extends StatelessWidget implements AutoRouteWrapper {
     );
     if ((proceed ?? false) && context.mounted) {
       unawaited(
-        context.router.pushRootPath(
+        context.router.pushPath(
           ClientProfilePaths.deleteAccountFor(
             reason: DeleteAccountReason.consentWithdrawn.name,
           ),

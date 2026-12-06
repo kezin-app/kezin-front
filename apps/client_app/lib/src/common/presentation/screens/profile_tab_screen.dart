@@ -9,7 +9,7 @@ import 'package:shared/shared.dart';
 /// The Profile tab gate (BRQ-01 R18): a guest gets the registration wall
 /// (R17, S11, AC21; Figma context `My profile`) and the profile shell is
 /// never built, so no `UserProfileBloc` and no profile request exist for
-/// a guest. A user gets the profile flow (`ProfileTabShellRoute`).
+/// a guest. A user gets the profile flow inside a `ProfileScope`.
 @RoutePage()
 class ProfileTabScreen extends StatelessWidget {
   const ProfileTabScreen({super.key});
@@ -32,7 +32,7 @@ class ProfileTabScreen extends StatelessWidget {
                 l10n.profileWallBenefitSettings,
               ],
             )
-          : const AutoRouter(),
+          : const ProfileScope(child: AutoRouter()),
     );
   }
 }

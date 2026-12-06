@@ -22,7 +22,7 @@ class OwnReliabilitySection extends StatelessWidget {
 
   void _appeal(BuildContext context, String decisionId) {
     unawaited(
-      context.router.pushRootPath(
+      context.router.pushPath(
         ClientSafetyPaths.appealOf(
           decisionId,
           subject: AppealSubject.automatedDecision.name,

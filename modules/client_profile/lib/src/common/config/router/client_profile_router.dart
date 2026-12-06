@@ -6,7 +6,6 @@ import 'package:client_profile/src/features/data_export/presentation/screens/dat
 import 'package:client_profile/src/features/delete_account/presentation/screens/delete_account_screen.dart';
 import 'package:client_profile/src/features/my_requests/presentation/screens/my_requests_screen.dart';
 import 'package:client_profile/src/features/my_requests/presentation/screens/request_detail_screen.dart';
-import 'package:client_profile/src/features/profile/presentation/screens/profile_tab_shell_screen.dart';
 import 'package:client_profile/src/features/profile_editor/presentation/screens/profile_editor_screen.dart';
 import 'package:client_profile/src/features/public_profile/presentation/screens/public_profile_screen.dart';
 import 'package:client_profile/src/features/sessions/presentation/screens/sessions_screen.dart';
@@ -21,7 +20,6 @@ class ClientProfileRouter extends RootStackRouter {
   List<AutoRoute> get routes => [
     ...clientProfilePublicRoutes,
     ...clientProfileRootRoutes,
-    ...clientProfileFeatureRoutes,
   ];
 }
 
@@ -58,22 +56,5 @@ final List<AutoRoute> clientProfileRootRoutes = [
   AutoRoute(
     page: AccountDeletionRoute.page,
     path: ClientProfileNavigationPaths.deletion,
-  ),
-];
-
-final List<AutoRoute> clientProfileFeatureRoutes = [
-  AutoRoute(
-    page: ProfileTabShellRoute.page,
-    path: ClientProfileNavigationPaths.profile,
-    children: [
-      AutoRoute(
-        page: ProfileEditorRoute.page,
-        path: ClientProfileNavigationPaths.profileEditor,
-      ),
-      AutoRoute(
-        page: SessionsRoute.page,
-        path: ClientProfileNavigationPaths.sessions,
-      ),
-    ],
   ),
 ];

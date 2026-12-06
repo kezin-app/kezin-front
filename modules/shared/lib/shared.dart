@@ -18,7 +18,6 @@ export 'src/common/navigation/paths/client_profile_paths.dart';
 export 'src/common/navigation/paths/client_safety_paths.dart';
 export 'src/common/navigation/pending_intent.dart';
 export 'src/common/navigation/pending_intent_writer.dart';
-export 'src/common/navigation/push_root_path_x.dart';
 export 'src/common/navigation/sign_in_entry_x.dart';
 export 'src/common/presentation/extensions/failure_ui_x.dart';
 export 'src/common/presentation/mixins/ui_failure_handler_mixin.dart';
