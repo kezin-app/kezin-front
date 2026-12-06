@@ -1139,7 +1139,8 @@ class AdminReportsClient {
   /// The sender gets no N10 (AC20). New reports after the decision open a new file (A24).
   /// Roles: super_admin, admin, moderator.
   /// Errors: ADMIN_REPORT_FILE_NOT_FOUND (404), ADMIN_REPORT_FILE_ALREADY_DECIDED (409),
-  /// ADMIN_REPORT_RULE_REQUIRED (422), ADMIN_REPORT_DURATION_INVALID (422), FORBIDDEN (403).
+  /// ADMIN_REPORT_RULE_REQUIRED (422), ADMIN_REPORT_DURATION_INVALID (422),
+  /// ADMIN_REPORT_TEMPLATE_NOT_FOUND (422), FORBIDDEN (403).
   /// Trace: BRQ-13 S9 steps 3–5, R15, A24, A25, AC20, AC21, 4.6 invitation report file;
   /// BRQ-11 A8, A13; BRQ-07 A6.
   Future<models.AdminReportInvitationFileResponse>
