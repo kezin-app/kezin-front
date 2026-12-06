@@ -6,6 +6,7 @@ sealed class AppealFormState with _$AppealFormState {
     required String idempotencyKey,
     @Default('') String description,
     @Default(StateStatus.initial()) StateStatus status,
+    @Default([]) List<AppPickedFile> files,
 
     /// The appeal case, once the server created it.
     ReportReceipt? receipt,
