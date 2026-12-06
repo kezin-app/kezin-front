@@ -1,5 +1,8 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:client_auth/client_auth.dart';
+import 'package:client_auth/src/common/domain/repositories/legal_document_text_repository.dart';
+import 'package:client_auth/src/common/domain/usecases/load_legal_document_text_use_case.dart';
+import 'package:client_auth/src/common/presentation/blocs/legal_document_text_cubit.dart';
 import 'package:client_auth/src/features/auth/data/storage/in_memory_registration_token_holder.dart';
 import 'package:client_auth/src/features/registration/domain/entities/legal_document.dart';
 import 'package:client_auth/src/features/registration/domain/entities/legal_document_type.dart';
@@ -28,6 +31,9 @@ class MockRegistrationRepository extends Mock
 
 class MockLegalDocumentsRepository extends Mock
     implements LegalDocumentsRepository {}
+
+class MockLegalDocumentTextRepository extends Mock
+    implements LegalDocumentTextRepository {}
 
 class MockCatalogRepository extends Mock implements CatalogRepository {}
 
@@ -94,6 +100,19 @@ class RegistrationHarness {
   RegistrationHarness() {
     when(guestChoices.read)
         .thenAnswer((_) async => const Right(GuestChoices()));
+    // The document sheets read the text from the server; here it fails, so
+    // they keep the local summary.
+    when(
+      () => legalDocumentTexts.currentDocumentId(
+        type: any(named: 'type'),
+        languageCode: any(named: 'languageCode'),
+      ),
+    ).thenAnswer((_) async => const Left(InvalidResponseFailure(source: 't')));
+    GetIt.instance.registerFactory<LegalDocumentTextCubit>(
+      () => LegalDocumentTextCubit(
+        LoadLegalDocumentTextUseCase(legalDocumentTexts),
+      ),
+    );
     GetIt.instance.registerFactory<RegistrationBloc>(
       () => RegistrationBloc(
         LoadRegistrationDataUseCase(legalDocuments, catalogs, guestChoices),
@@ -103,6 +122,7 @@ class RegistrationHarness {
   }
 
   final guestChoices = MockGuestChoicesStore();
+  final legalDocumentTexts = MockLegalDocumentTextRepository();
 
   final MockRegistrationRepository repository = MockRegistrationRepository();
   final MockLegalDocumentsRepository legalDocuments =

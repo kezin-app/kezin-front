@@ -99,11 +99,13 @@ class _ConsentsStep extends StatelessWidget {
               label: l10n.registrationTermsLink,
               title: terms?.title ?? l10n.registrationTermsLink,
               summary: l10n.registrationTermsSummary,
+              documentType: 'terms_of_service',
             ),
             LegalDocumentLink(
               label: l10n.registrationPrivacyLink,
               title: privacy?.title ?? l10n.registrationPrivacyLink,
               summary: l10n.registrationPrivacySummary,
+              documentType: 'privacy_policy',
             ),
           ],
         ),
@@ -121,6 +123,7 @@ class _ConsentsStep extends StatelessWidget {
           label: l10n.registrationPersonalDataLink,
           title: personalData?.title ?? l10n.registrationPersonalDataLink,
           summary: l10n.registrationPersonalDataSummary,
+          documentType: 'personal_data_consent',
         ),
         KezinCheckbox(
           selection: c5Granted
@@ -135,6 +138,7 @@ class _ConsentsStep extends StatelessWidget {
           label: l10n.registrationMarketingLink,
           title: marketing?.title ?? l10n.registrationMarketingLink,
           summary: l10n.registrationMarketingSummary,
+          documentType: 'consent_c5_marketing',
         ),
       ],
     );
