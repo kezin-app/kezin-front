@@ -155,12 +155,14 @@ class FeedContent extends StatelessWidget {
         if (state.status.isSuccess) {
           // Filters that match nothing offer to reset them (BRQ-03 A9).
           if (!filters.isEmpty) {
-            return KezinStateView(
-              title: context.l10n.feedFilteredEmptyTitle,
-              description: context.l10n.feedFilteredEmptyDescription,
-              actionLabel: context.l10n.feedFiltersReset,
-              onAction: () => context.read<FeedFiltersBloc>().add(
-                const FeedFiltersEvent.applied(FeedFilters.empty),
+            return Center(
+              child: KezinStateView(
+                title: context.l10n.feedFilteredEmptyTitle,
+                description: context.l10n.feedFilteredEmptyDescription,
+                actionLabel: context.l10n.feedFiltersReset,
+                onAction: () => context.read<FeedFiltersBloc>().add(
+                  const FeedFiltersEvent.applied(FeedFilters.empty),
+                ),
               ),
             );
           }

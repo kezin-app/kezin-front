@@ -23,13 +23,15 @@ class SearchEmptyState extends StatelessWidget {
     return Column(
       children: [
         Expanded(
-          child: KezinStateView(
-            title: l10n.searchEmptyTitle,
-            description: onResetFilters == null
-                ? l10n.searchEmptyDescription
-                : l10n.searchEmptyFilteredDescription,
-            actionLabel: l10n.searchClear,
-            onAction: onClearSearch,
+          child: Center(
+            child: KezinStateView(
+              title: l10n.searchEmptyTitle,
+              description: onResetFilters == null
+                  ? l10n.searchEmptyDescription
+                  : l10n.searchEmptyFilteredDescription,
+              actionLabel: l10n.searchClear,
+              onAction: onClearSearch,
+            ),
           ),
         ),
         if (onResetFilters != null)

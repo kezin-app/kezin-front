@@ -34,11 +34,13 @@ class FeedEmptyCity extends StatelessWidget {
         final l10n = context.l10n;
         final onCreateEvent = this.onCreateEvent;
         if (state.places.isEmpty && onCreateEvent == null) {
-          return KezinStateView(
-            title: l10n.feedEmptyTitle,
-            description: l10n.feedEmptyDescription,
-            actionLabel: l10n.feedRetry,
-            onAction: onRetry,
+          return Center(
+            child: KezinStateView(
+              title: l10n.feedEmptyTitle,
+              description: l10n.feedEmptyDescription,
+              actionLabel: l10n.feedRetry,
+              onAction: onRetry,
+            ),
           );
         }
         return ListView(
