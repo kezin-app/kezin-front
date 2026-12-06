@@ -142,14 +142,13 @@ literal argument (hex or decimal) and `Color.from…(` (allowed only in
 `src/foundation/tokens/` and `src/foundation/theme/`), `Theme.of(` and
 `Theme.maybeOf(` (only in its `src/foundation/theme/` and
 `src/foundation/extensions/build_context_kezin_x.dart`),
-`fromSeed` and the retired names `DesignSpacingTokens`,
+`Icons.` (anywhere), `fromSeed` and the retired names `DesignSpacingTokens`,
 `DesignRadiusTokens`, `designColors`, `designTextTheme` (nowhere). It skips
 `lib/gen/` (assets, fonts, gen-l10n output) and `*.g.dart`, `*.gr.dart`,
 `*.gen.dart`, `*.freezed.dart`, `*.config.dart`, `*.mocks.dart`. A
 deliberate exception carries `// design-tokens: allow` and a reason, on the
 line or on a comment line just above it. Other literal values are a review
-rule, not checked by the tool. There is no `Icons.` rule yet: ten Material
-icons stay until Figma provides their glyphs (story 16, decision I2).
+rule, not checked by the tool. `Icons.` (Material icons) is rejected everywhere.
 Icons come only from the design system: `KezinIcon(KezinIcons.arrowBack)`,
 one `KezinIcons` value per Figma `Shared/Icon/*` component. The glyph takes
 its color and size from the parent `IconTheme` (or the `color` / `size`

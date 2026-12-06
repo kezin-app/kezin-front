@@ -406,6 +406,12 @@ abstract class SharedLocalizations {
   /// In en, this message translates to:
   /// **'View profile photo'**
   String get profileViewAvatar;
+
+  /// Label of the debug-only button that opens the Talker log viewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Talker'**
+  String get debugTalkerOpen;
 }
 
 class _SharedLocalizationsDelegate

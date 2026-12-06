@@ -205,5 +205,9 @@
   "profileViewAvatar": "View profile photo",
   "@profileViewAvatar": {
     "description": "Accessibility hint of the avatar in the other-view Product/Shared/ProfileHeader: it opens the photo full screen."
+  },
+  "debugTalkerOpen": "Open Talker",
+  "@debugTalkerOpen": {
+    "description": "Label of the debug-only button that opens the Talker log viewer."
   }
 }

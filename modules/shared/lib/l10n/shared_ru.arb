@@ -50,5 +50,6 @@
   "messageActions": "Действия с сообщением",
   "adminNotAvailableTitle": "Недоступно для вашей роли",
   "adminNotAvailableDescription": "Ваша роль не позволяет открыть этот экран или выполнить это действие. Если нужен доступ, обратитесь к суперадминистратору.",
-  "profileViewAvatar": "Открыть фото профиля"
+  "profileViewAvatar": "Открыть фото профиля",
+  "debugTalkerOpen": "Открыть Talker"
 }

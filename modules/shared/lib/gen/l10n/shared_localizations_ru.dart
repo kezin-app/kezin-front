@@ -182,4 +182,7 @@ class SharedLocalizationsRu extends SharedLocalizations {
 
   @override
   String get profileViewAvatar => 'Открыть фото профиля';
+
+  @override
+  String get debugTalkerOpen => 'Открыть Talker';
 }
