@@ -1,4 +1,3 @@
-import 'package:client_app/src/common/config/router/client_app_navigation_paths.dart';
 import 'package:client_app/src/common/config/router/client_app_route_guard.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
@@ -38,14 +37,13 @@ void main() {
   tearDown(() => router.dispose());
 
   final cases = <String, String>{
-    ClientAppNavigationPaths.feed: FeedTabRoute.name,
-    ClientAppNavigationPaths.myEvents: MyEventsTabRoute.name,
-    ClientAppNavigationPaths.notifications: NotificationsTabRoute.name,
-    ClientAppNavigationPaths.profile: UserProfileRoute.name,
-    ClientAppNavigationPaths.profileAppearance:
-        UserPreferencesAppearanceRoute.name,
-    ClientAppNavigationPaths.profileLanguage: UserPreferencesLocaleRoute.name,
-    ClientAppNavigationPaths.profileDevices: SessionsRoute.name,
+    '/home': FeedTabRoute.name,
+    '/home/my-events': MyEventsTabRoute.name,
+    '/home/notifications': NotificationsTabRoute.name,
+    '/home/profile': UserProfileRoute.name,
+    '/home/profile/appearance': UserPreferencesAppearanceRoute.name,
+    '/home/profile/locale': UserPreferencesLocaleRoute.name,
+    '/home/profile/devices': SessionsRoute.name,
   };
 
   test('the phone verification sits on the root router', () {
