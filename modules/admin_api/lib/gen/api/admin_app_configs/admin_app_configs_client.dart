@@ -216,7 +216,7 @@ class AdminAppConfigsClient {
   ///
   /// The tile URL template must contain `{z}`, `{x}`, `{y}` and no user identifier
   /// placeholder; the attribution must contain «© OpenStreetMap contributors» (BRQ-14 S3.4,
-  /// R7, AC7, AC8).
+  /// R7, AC7, AC8). `max_zoom` must not be below `min_zoom` (VALIDATION_FAILED on `max_zoom`).
   /// Roles: super_admin, admin.
   /// Errors: APP_CONFIG_TILE_URL_INVALID (422), APP_CONFIG_ATTRIBUTION_REQUIRED (422), FORBIDDEN (403).
   /// Trace: BRQ-14 S3.4, R7, AC7, AC8; BRQ-13 R6.
@@ -308,6 +308,8 @@ class AdminAppConfigsClient {
     String? acceptLanguage,
     int? pageNumber,
     int? limit,
+
+    /// Default asc for this operation.
     models.AdminUsersListAccountDeletionsSortingMethod? sortingMethod,
 
     /// Column to sort by; each operation lists its allowed values. Invalid → INVALID_SORT_KEY (422).
@@ -438,6 +440,8 @@ class AdminAppConfigsClient {
     String? acceptLanguage,
     int? pageNumber,
     int? limit,
+
+    /// Default asc for this operation.
     models.AdminUsersListAccountDeletionsSortingMethod? sortingMethod,
 
     /// Column to sort by; each operation lists its allowed values. Invalid → INVALID_SORT_KEY (422).
@@ -575,6 +579,8 @@ class AdminAppConfigsClient {
     String? acceptLanguage,
     int? pageNumber,
     int? limit,
+
+    /// Default asc for this operation.
     models.AdminUsersListAccountDeletionsSortingMethod? sortingMethod,
 
     /// Column to sort by; each operation lists its allowed values. Invalid → INVALID_SORT_KEY (422).

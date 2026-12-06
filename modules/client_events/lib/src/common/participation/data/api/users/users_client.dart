@@ -44,7 +44,7 @@ class UsersClient {
       validateStatus: (status) => status != null && (status == 200),
     );
     final response = await _transport.request<dynamic>(
-      "/v1/users/me",
+      "/v1/users/me/profile",
       options: _options,
       data: convert.jsonEncode(body),
       cancelToken: cancelToken,

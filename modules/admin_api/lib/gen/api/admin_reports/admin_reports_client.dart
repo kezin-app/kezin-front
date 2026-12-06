@@ -1344,6 +1344,8 @@ class AdminReportsClient {
     String? acceptLanguage,
     int? pageNumber,
     int? limit,
+
+    /// Default asc for this operation.
     models.AdminUsersListAccountDeletionsSortingMethod? sortingMethod,
 
     /// Column to sort by; each operation lists its allowed values. Invalid → INVALID_SORT_KEY (422).
@@ -1412,6 +1414,8 @@ class AdminReportsClient {
     String? acceptLanguage,
     int? pageNumber,
     int? limit,
+
+    /// Default asc for this operation.
     models.AdminUsersListAccountDeletionsSortingMethod? sortingMethod,
 
     /// Column to sort by; each operation lists its allowed values. Invalid → INVALID_SORT_KEY (422).
