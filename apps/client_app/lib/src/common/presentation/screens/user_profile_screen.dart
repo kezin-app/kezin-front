@@ -102,7 +102,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                     MyRequestsRow(onTap: () => push(const MyRequestsRoute())),
                     UserPreferencesItemsList(
                       onNotificationsTap: () => unawaited(
-                        context.router.pushPath(
+                        context.router.pushRootPath(
                           ClientNotificationsPaths.settings,
                         ),
                       ),
