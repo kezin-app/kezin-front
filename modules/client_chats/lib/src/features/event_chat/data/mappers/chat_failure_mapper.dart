@@ -1,3 +1,4 @@
+import 'package:client_chats/src/features/event_chat/data/repositories/web_socket_chat_gateway.dart';
 import 'package:client_chats/src/features/event_chat/domain/failures/chat_failure.dart';
 import 'package:core/core.dart';
 
@@ -23,5 +24,19 @@ extension ChatFailureMapper on Failure {
       source: failure.source,
       details: details,
     );
+  }
+}
+
+/// Reads an `error` frame of the chat socket as the failure of the same REST
+/// error envelope (`message` and `details` mirror `ErrorResponse`).
+extension ChatSocketErrorFrameMapper on ChatSocketErrorFrameException {
+  Failure toFailure(String source) {
+    final details = frame['details'];
+    final statusCode = details is Map ? details['status_code'] : null;
+    return HttpErrorModel.fromJson({
+      'message': frame['message'] is String ? frame['message'] : '',
+      'code': statusCode is int ? statusCode : 0,
+      'details': details is Map ? details.cast<String, dynamic>() : null,
+    }).toFailure(source);
   }
 }
