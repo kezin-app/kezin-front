@@ -37,7 +37,6 @@
   "accountRestrictedCheckAgain": "Check again",
   "accountRestrictedAppeal": "Appeal",
   "accountRestrictedSignOut": "Sign out",
-  "accountRestrictedAppealUnavailable": "Appeals will be available soon",
   "userDeletionRequestedTitle": "Account deletion is pending",
   "userDeletionRequestedMessage": "This account is scheduled for deletion, so you cannot sign in.",
   "userDeletionRequestedDueOn": "It will be deleted on {date}.",

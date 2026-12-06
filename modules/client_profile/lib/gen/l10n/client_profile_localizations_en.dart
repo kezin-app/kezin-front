@@ -89,10 +89,6 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
   String get accountRestrictedSignOut => 'Sign out';
 
   @override
-  String get accountRestrictedAppealUnavailable =>
-      'Appeals will be available soon';
-
-  @override
   String get userDeletionRequestedTitle => 'Account deletion is pending';
 
   @override

@@ -24,8 +24,6 @@ import 'package:client_chats/src/features/event_chat/domain/repositories/chat_so
     as _i306;
 import 'package:client_chats/src/features/event_chat/domain/repositories/pending_message_repository.dart'
     as _i259;
-import 'package:client_chats/src/features/event_chat/domain/usecases/discard_pending_message_use_case.dart'
-    as _i852;
 import 'package:client_chats/src/features/event_chat/domain/usecases/load_older_messages_use_case.dart'
     as _i110;
 import 'package:client_chats/src/features/event_chat/domain/usecases/mark_chat_read_use_case.dart'
@@ -67,11 +65,6 @@ class ClientChatsPackageModule extends _i526.MicroPackageModule {
         gh<_i700.ChatRemoteDataSource>(),
       ),
     );
-    gh.lazySingleton<_i852.DiscardPendingMessageUseCase>(
-      () => _i852.DiscardPendingMessageUseCase(
-        gh<_i259.PendingMessageRepository>(),
-      ),
-    );
     gh.singleton<_i306.ChatSocketGateway>(
       () =>
           chatSocketModule.chatSocketGateway(gh<_i122.WebSocketChatGateway>()),
@@ -101,16 +94,16 @@ class ClientChatsPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i317.MarkChatReadUseCase>(
       () => _i317.MarkChatReadUseCase(gh<_i608.ChatRepository>()),
     );
-    gh.lazySingleton<_i787.RefreshChatBadgeUseCase>(
-      () => _i787.RefreshChatBadgeUseCase(
-        gh<_i608.ChatRepository>(),
-        gh<_i811.ChatUnreadTracker>(),
-      ),
-    );
     gh.lazySingleton<_i400.WatchChatUseCase>(
       () => _i400.WatchChatUseCase(
         gh<_i608.ChatRepository>(),
         gh<_i306.ChatSocketGateway>(),
+        gh<_i811.ChatUnreadTracker>(),
+      ),
+    );
+    gh.lazySingleton<_i787.RefreshChatBadgeUseCase>(
+      () => _i787.RefreshChatBadgeUseCase(
+        gh<_i608.ChatRepository>(),
         gh<_i811.ChatUnreadTracker>(),
       ),
     );

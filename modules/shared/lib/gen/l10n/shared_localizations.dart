@@ -257,12 +257,6 @@ abstract class SharedLocalizations {
   /// **'Change profile photo'**
   String get profileChangeAvatar;
 
-  /// Accessible name of the upload progress on the avatar or cover of Product/Shared/ProfileHeader.
-  ///
-  /// In en, this message translates to:
-  /// **'Uploading photo'**
-  String get profileUploading;
-
   /// Accessible name of the Back icon button on the cover of another person's Product/Shared/ProfileHeader.
   ///
   /// In en, this message translates to:

@@ -147,7 +147,7 @@ class _Body extends StatelessWidget {
                     key: ValueKey(item.id),
                     item: item,
                     onTap: () => unawaited(
-                      context.router.pushPath(
+                      context.router.pushRootPath(
                         ClientProfilePaths.requestDetailOf(item.id),
                       ),
                     ),
