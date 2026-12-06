@@ -31,7 +31,7 @@ class UserPreferencesItemsList extends StatelessWidget {
           onTap: onAppearanceTap,
           title: context.l10n.profilePreferencesAppearance,
           leadingIcon: KezinIcons.visibility,
-          leadingTone: KezinSettingsLeadingTone.tertiary,
+          leadingTone: KezinSettingsLeadingTone.secondary,
         ),
         KezinSettingsRow(
           onTap: onLanguageTap,
