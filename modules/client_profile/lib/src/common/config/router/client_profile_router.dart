@@ -7,8 +7,6 @@ import 'package:client_profile/src/features/delete_account/presentation/screens/
 import 'package:client_profile/src/features/my_requests/presentation/screens/my_requests_screen.dart';
 import 'package:client_profile/src/features/my_requests/presentation/screens/request_detail_screen.dart';
 import 'package:client_profile/src/features/profile/presentation/screens/profile_tab_shell_screen.dart';
-import 'package:client_profile/src/features/profile/presentation/screens/user_data_registration_screen.dart';
-import 'package:client_profile/src/features/profile/presentation/screens/user_profile_edit_screen.dart';
 import 'package:client_profile/src/features/profile_editor/presentation/screens/profile_editor_screen.dart';
 import 'package:client_profile/src/features/public_profile/presentation/screens/public_profile_screen.dart';
 import 'package:client_profile/src/features/sessions/presentation/screens/sessions_screen.dart';
@@ -54,10 +52,6 @@ final List<AutoRoute> clientProfilePublicRoutes = [
 
 final List<AutoRoute> clientProfileRootRoutes = [
   AutoRoute(
-    page: UserDataRegistrationRoute.page,
-    path: ClientProfileNavigationPaths.register,
-  ),
-  AutoRoute(
     page: AccountRestrictedRoute.page,
     path: ClientProfileNavigationPaths.restricted,
   ),
@@ -72,10 +66,6 @@ final List<AutoRoute> clientProfileFeatureRoutes = [
     page: ProfileTabShellRoute.page,
     path: ClientProfileNavigationPaths.profile,
     children: [
-      AutoRoute(
-        page: UserProfileEditRoute.page,
-        path: ClientProfileNavigationPaths.profileEdit,
-      ),
       AutoRoute(
         page: ProfileEditorRoute.page,
         path: ClientProfileNavigationPaths.profileEditor,

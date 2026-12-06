@@ -18,9 +18,6 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
   String get dismiss => 'Жабу';
 
   @override
-  String get profileEditFullNameLabel => 'Толық аты';
-
-  @override
   String get profileEditDiscardChanges => 'Сақтамай шығу';
 
   @override
@@ -29,13 +26,6 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
 
   @override
   String get profileEditDiscardChangesTitle => 'Сақтамай шығасыз ба?';
-
-  @override
-  String get profileEditInvalidOtpMessage =>
-      'Код сәйкес келмеді. Тексеріп, қайта енгізіңіз.';
-
-  @override
-  String get profileEditOtpCodeLabel => 'SMS-тегі код';
 
   @override
   String get profileEditLogout => 'Шығу';
@@ -48,59 +38,7 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
   String get profileEditLogoutDialogTitle => 'Шығу керек пе?';
 
   @override
-  String profileEditOtpBottomSheetDescription(String phoneNumber) {
-    return '$phoneNumber нөміріне 6 таңбалы код жібердік. Нөмірді растау үшін сол кодты енгізіңіз.';
-  }
-
-  @override
-  String get profileEditOtpBottomSheetTitle => 'Растау кодын енгізіңіз';
-
-  @override
-  String get profileEditPhoneNumberLabel => 'Телефон нөмірі';
-
-  @override
-  String get profileEditPhoneNumberInvalidFormatMessage =>
-      'Телефон нөмірінің 10 санын енгізіңіз.';
-
-  @override
-  String get profileEditPhoneVerificationPrompt => 'Телефон нөмірі расталмаған';
-
-  @override
-  String profileEditPhoneVerificationRequestMessage(String phoneNumber) {
-    return '$phoneNumber нөміріне код жіберу керек пе?';
-  }
-
-  @override
-  String get profileEditPhoneVerificationRequestTitle =>
-      'Телефон нөмірін растау';
-
-  @override
-  String get profileEditPhoneVerificationSendCode => 'Жіберу';
-
-  @override
-  String get profileEditPhoneVerified => 'Расталды';
-
-  @override
-  String get profileEditRemoveAccount => 'Аккаунтты жою';
-
-  @override
-  String get profileEditRemoveAccountDialogMessage =>
-      'Аккаунтты жоюға сұрау жіберіледі, содан кейін жүйеден шығасыз.';
-
-  @override
-  String get profileEditRemoveAccountDialogTitle => 'Аккаунтты жою керек пе?';
-
-  @override
-  String get profileEditSaveChanges => 'Өзгерістерді сақтау';
-
-  @override
   String get profileEditTitle => 'Профильді өңдеу';
-
-  @override
-  String get profileEditVerifyNow => 'Растау';
-
-  @override
-  String get profileSavedSuccessMessage => 'Профиль сәтті сақталды';
 
   @override
   String get revokeSession => 'Алып тастау';

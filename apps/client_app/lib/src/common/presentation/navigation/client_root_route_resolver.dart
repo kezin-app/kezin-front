@@ -46,10 +46,7 @@ List<PageRouteInfo<dynamic>> clientRoutesForUserState(
         ),
         UserStatus.deletionRequested => AccountDeletionRoute(),
         UserStatus.deleted => AccountDeletionRoute(isDeleted: true),
-        UserStatus.active =>
-          user.isUserDataUploaded
-              ? const MainNavigationRoute()
-              : const UserDataRegistrationRoute(),
+        UserStatus.active => const MainNavigationRoute(),
       },
       if (signInRequested) const AuthWrapperRoute(),
     ];

@@ -120,7 +120,6 @@ class ClientAppRouter extends RootStackRouter {
                       initial: true,
                       meta: const {'showBottomNav': true},
                     ),
-                    AutoRoute(page: UserProfileEditRoute.page, path: 'edit'),
                     AutoRoute(page: ProfileEditorRoute.page, path: 'editor'),
                     ...clientPreferencesRoutes,
                     AutoRoute(page: SessionsRoute.page, path: 'devices'),

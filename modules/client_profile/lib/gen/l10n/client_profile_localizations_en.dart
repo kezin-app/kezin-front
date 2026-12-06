@@ -18,9 +18,6 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
   String get dismiss => 'Dismiss';
 
   @override
-  String get profileEditFullNameLabel => 'Full Name';
-
-  @override
   String get profileEditDiscardChanges => 'Discard changes';
 
   @override
@@ -29,13 +26,6 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
 
   @override
   String get profileEditDiscardChangesTitle => 'Leave without saving?';
-
-  @override
-  String get profileEditInvalidOtpMessage =>
-      'That code is not valid. Check it and try again.';
-
-  @override
-  String get profileEditOtpCodeLabel => 'Code from the SMS';
 
   @override
   String get profileEditLogout => 'Log out';
@@ -48,58 +38,7 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
   String get profileEditLogoutDialogTitle => 'Log out?';
 
   @override
-  String profileEditOtpBottomSheetDescription(String phoneNumber) {
-    return 'We sent a 6-digit code to $phoneNumber. Enter it to confirm your number.';
-  }
-
-  @override
-  String get profileEditOtpBottomSheetTitle => 'Enter verification code';
-
-  @override
-  String get profileEditPhoneNumberLabel => 'Phone Number';
-
-  @override
-  String get profileEditPhoneNumberInvalidFormatMessage =>
-      'Enter 10 phone number digits.';
-
-  @override
-  String get profileEditPhoneVerificationPrompt => 'Phone number not verified';
-
-  @override
-  String profileEditPhoneVerificationRequestMessage(String phoneNumber) {
-    return 'Send code to $phoneNumber?';
-  }
-
-  @override
-  String get profileEditPhoneVerificationRequestTitle => 'Verify phone number';
-
-  @override
-  String get profileEditPhoneVerificationSendCode => 'Send';
-
-  @override
-  String get profileEditPhoneVerified => 'Verified';
-
-  @override
-  String get profileEditRemoveAccount => 'Remove account';
-
-  @override
-  String get profileEditRemoveAccountDialogMessage =>
-      'This will request account deletion and sign you out.';
-
-  @override
-  String get profileEditRemoveAccountDialogTitle => 'Remove account?';
-
-  @override
-  String get profileEditSaveChanges => 'Save changes';
-
-  @override
   String get profileEditTitle => 'Edit Profile';
-
-  @override
-  String get profileEditVerifyNow => 'Verify';
-
-  @override
-  String get profileSavedSuccessMessage => 'Profile saved successfully';
 
   @override
   String get revokeSession => 'Revoke';

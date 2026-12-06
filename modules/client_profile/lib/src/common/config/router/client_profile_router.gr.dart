@@ -373,35 +373,3 @@ class SessionsRoute extends PageRouteInfo<void> {
     },
   );
 }
-
-/// generated route for
-/// [UserDataRegistrationScreen]
-class UserDataRegistrationRoute extends PageRouteInfo<void> {
-  const UserDataRegistrationRoute({List<PageRouteInfo>? children})
-    : super(UserDataRegistrationRoute.name, initialChildren: children);
-
-  static const String name = 'UserDataRegistrationRoute';
-
-  static PageInfo page = PageInfo(
-    name,
-    builder: (data) {
-      return WrappedRoute(child: const UserDataRegistrationScreen());
-    },
-  );
-}
-
-/// generated route for
-/// [UserProfileEditScreen]
-class UserProfileEditRoute extends PageRouteInfo<void> {
-  const UserProfileEditRoute({List<PageRouteInfo>? children})
-    : super(UserProfileEditRoute.name, initialChildren: children);
-
-  static const String name = 'UserProfileEditRoute';
-
-  static PageInfo page = PageInfo(
-    name,
-    builder: (data) {
-      return WrappedRoute(child: const UserProfileEditScreen());
-    },
-  );
-}

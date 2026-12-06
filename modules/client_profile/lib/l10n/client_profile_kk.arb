@@ -2,45 +2,13 @@
   "@@locale": "kk",
   "logout": "Шығу",
   "dismiss": "Жабу",
-  "profileEditFullNameLabel": "Толық аты",
   "profileEditDiscardChanges": "Сақтамай шығу",
   "profileEditDiscardChangesMessage": "Профильдегі өзгерістер әлі сақталған жоқ.",
   "profileEditDiscardChangesTitle": "Сақтамай шығасыз ба?",
-  "profileEditInvalidOtpMessage": "Код сәйкес келмеді. Тексеріп, қайта енгізіңіз.",
-  "profileEditOtpCodeLabel": "SMS-тегі код",
   "profileEditLogout": "Шығу",
   "profileEditLogoutDialogMessage": "Аккаунтқа қайта кіру үшін қайта авторизациядан өту қажет болады.",
   "profileEditLogoutDialogTitle": "Шығу керек пе?",
-  "profileEditOtpBottomSheetDescription": "{phoneNumber} нөміріне 6 таңбалы код жібердік. Нөмірді растау үшін сол кодты енгізіңіз.",
-  "@profileEditOtpBottomSheetDescription": {
-    "placeholders": {
-      "phoneNumber": {
-        "type": "String"
-      }
-    }
-  },
-  "profileEditOtpBottomSheetTitle": "Растау кодын енгізіңіз",
-  "profileEditPhoneNumberLabel": "Телефон нөмірі",
-  "profileEditPhoneNumberInvalidFormatMessage": "Телефон нөмірінің 10 санын енгізіңіз.",
-  "profileEditPhoneVerificationPrompt": "Телефон нөмірі расталмаған",
-  "profileEditPhoneVerificationRequestMessage": "{phoneNumber} нөміріне код жіберу керек пе?",
-  "@profileEditPhoneVerificationRequestMessage": {
-    "placeholders": {
-      "phoneNumber": {
-        "type": "String"
-      }
-    }
-  },
-  "profileEditPhoneVerificationRequestTitle": "Телефон нөмірін растау",
-  "profileEditPhoneVerificationSendCode": "Жіберу",
-  "profileEditPhoneVerified": "Расталды",
-  "profileEditRemoveAccount": "Аккаунтты жою",
-  "profileEditRemoveAccountDialogMessage": "Аккаунтты жоюға сұрау жіберіледі, содан кейін жүйеден шығасыз.",
-  "profileEditRemoveAccountDialogTitle": "Аккаунтты жою керек пе?",
-  "profileEditSaveChanges": "Өзгерістерді сақтау",
   "profileEditTitle": "Профильді өңдеу",
-  "profileEditVerifyNow": "Растау",
-  "profileSavedSuccessMessage": "Профиль сәтті сақталды",
   "revokeSession": "Алып тастау",
   "revokeSessionDialogMessage": "Бұл құрылғыға қайта кіру қажет болады.",
   "revokeSessionDialogTitle": "Бұл сеанс алып тасталсын ба?",
@@ -295,5 +263,11 @@
   "requestDetailActionFailed": "Болмады. Қайталап көріңіз.",
   "publicProfileReport": "Шағымдану",
   "publicProfileBlock": "Бұғаттау: {name}",
-  "@publicProfileBlock": {"placeholders": {"name": {"type": "String"}}}
+  "@publicProfileBlock": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

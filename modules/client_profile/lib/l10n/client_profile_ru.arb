@@ -2,45 +2,13 @@
   "@@locale": "ru",
   "logout": "Выйти",
   "dismiss": "Закрыть",
-  "profileEditFullNameLabel": "Полное имя",
   "profileEditDiscardChanges": "Выйти без сохранения",
   "profileEditDiscardChangesMessage": "Изменения профиля ещё не сохранены.",
   "profileEditDiscardChangesTitle": "Выйти без сохранения?",
-  "profileEditInvalidOtpMessage": "Код не подошёл. Проверьте его и попробуйте ещё раз.",
-  "profileEditOtpCodeLabel": "Код из SMS",
   "profileEditLogout": "Выйти",
   "profileEditLogoutDialogMessage": "Чтобы снова получить доступ к аккаунту, потребуется войти.",
   "profileEditLogoutDialogTitle": "Выйти?",
-  "profileEditOtpBottomSheetDescription": "Мы отправили 6-значный код на номер {phoneNumber}. Введите его, чтобы подтвердить номер.",
-  "@profileEditOtpBottomSheetDescription": {
-    "placeholders": {
-      "phoneNumber": {
-        "type": "String"
-      }
-    }
-  },
-  "profileEditOtpBottomSheetTitle": "Введите код подтверждения",
-  "profileEditPhoneNumberLabel": "Номер телефона",
-  "profileEditPhoneNumberInvalidFormatMessage": "Введите 10 цифр номера телефона.",
-  "profileEditPhoneVerificationPrompt": "Номер телефона не подтверждён",
-  "profileEditPhoneVerificationRequestMessage": "Отправить код на {phoneNumber}?",
-  "@profileEditPhoneVerificationRequestMessage": {
-    "placeholders": {
-      "phoneNumber": {
-        "type": "String"
-      }
-    }
-  },
-  "profileEditPhoneVerificationRequestTitle": "Подтвердить номер телефона",
-  "profileEditPhoneVerificationSendCode": "Отправить",
-  "profileEditPhoneVerified": "Подтверждён",
-  "profileEditRemoveAccount": "Удалить аккаунт",
-  "profileEditRemoveAccountDialogMessage": "Будет отправлен запрос на удаление аккаунта, после чего вы выйдете.",
-  "profileEditRemoveAccountDialogTitle": "Удалить аккаунт?",
-  "profileEditSaveChanges": "Сохранить изменения",
   "profileEditTitle": "Редактировать профиль",
-  "profileEditVerifyNow": "Подтвердить",
-  "profileSavedSuccessMessage": "Профиль успешно сохранён",
   "revokeSession": "Отозвать",
   "revokeSessionDialogMessage": "На этом устройстве потребуется войти снова.",
   "revokeSessionDialogTitle": "Отозвать этот сеанс?",
@@ -295,5 +263,11 @@
   "requestDetailActionFailed": "Не получилось. Повторите попытку.",
   "publicProfileReport": "Пожаловаться",
   "publicProfileBlock": "Заблокировать: {name}",
-  "@publicProfileBlock": {"placeholders": {"name": {"type": "String"}}}
+  "@publicProfileBlock": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

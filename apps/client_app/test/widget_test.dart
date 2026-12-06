@@ -176,18 +176,6 @@ void main() {
       [MainNavigationRoute.name],
     );
   });
-
-  test('opens registration for a user without profile data', () {
-    expect(
-      _names(
-        UserState(
-          user: _user(isUserDataUploaded: false),
-          status: const StateStatus.success(),
-        ),
-      ),
-      [UserDataRegistrationRoute.name],
-    );
-  });
 }
 
 User _user({
