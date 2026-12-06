@@ -1143,11 +1143,6 @@ class AdminComplianceLocalizationsEn extends AdminComplianceLocalizations {
       'The discovery time cannot be in the future.';
 
   @override
-  String incidentScreenTitle(String number) {
-    return 'Incident $number';
-  }
-
-  @override
   String get incidentFactStatus => 'Status';
 
   @override

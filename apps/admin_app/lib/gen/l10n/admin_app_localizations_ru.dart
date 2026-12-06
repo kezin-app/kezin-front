@@ -41,10 +41,6 @@ class AdminAppLocalizationsRu extends AdminAppLocalizations {
       'Не удалось загрузить сессию администратора';
 
   @override
-  String get sessionLoadFailureMessage =>
-      'Проверьте подключение и повторите попытку.';
-
-  @override
   String get retry => 'Повторить';
 
   @override

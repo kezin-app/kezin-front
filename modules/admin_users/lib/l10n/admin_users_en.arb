@@ -68,12 +68,10 @@
       }
     }
   },
-  "profileTitle": "User profile",
   "profileBack": "Back",
   "profileRefresh": "Refresh",
   "profileApplyAction": "Apply action",
   "profileApplyActionSemantics": "Apply a moderation action to this user",
-  "profileActionUnavailable": "Applying an action is not available yet.",
   "profileReasonTitle": "Why do you open this profile?",
   "profileReasonDescription": "The reason is written to the access log with your name and the time.",
   "profileReasonCaseReview": "Case review",

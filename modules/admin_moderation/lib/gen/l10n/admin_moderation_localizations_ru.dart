@@ -38,9 +38,6 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
   String get queueFiltersApply => 'Применить';
 
   @override
-  String get queueFiltersClose => 'Закрыть фильтры';
-
-  @override
   String get queueFilterAll => 'Все';
 
   @override
@@ -705,9 +702,6 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
   String get caseActionsLabel => 'Меры по обращению';
 
   @override
-  String get caseActionInterim => 'временная';
-
-  @override
   String caseActionLine(String type, String status) {
     return '$type ($status)';
   }
@@ -804,9 +798,6 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
 
   @override
   String get caseGroupTitle => 'Группа обращений';
-
-  @override
-  String get caseFileTitle => 'Досье приглашений';
 
   @override
   String get caseGroupTableLabel => 'Обращения группы';
@@ -1140,11 +1131,6 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
   @override
   String caseActionFromTo(String start, String end) {
     return 'С $start по $end';
-  }
-
-  @override
-  String caseActionFrom(String start) {
-    return 'С $start';
   }
 
   @override
@@ -1969,9 +1955,6 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
   String get inviteFileSubmit => 'Отправить решение';
 
   @override
-  String get inviteFileErrorDecision => 'Выберите решение.';
-
-  @override
   String get inviteFileErrorTemplate => 'Выберите шаблон.';
 
   @override
@@ -2104,9 +2087,6 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
   @override
   String get ageReviewsDescription =>
       'Повторные попытки зарегистрироваться с другой датой рождения, пока личность помечена. Даты видны только сотрудникам.';
-
-  @override
-  String get ageReviewsFilterLabel => 'Статус';
 
   @override
   String get ageReviewsFilterAll => 'Все';
@@ -2814,7 +2794,4 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
   @override
   String get userActionCaseDescription =>
       'Открыто сотрудником из профиля пользователя для применения меры модерации.';
-
-  @override
-  String get userActionBack => 'Назад';
 }

@@ -38,9 +38,6 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
   String get queueFiltersApply => 'Қолдану';
 
   @override
-  String get queueFiltersClose => 'Сүзгілерді жабу';
-
-  @override
   String get queueFilterAll => 'Барлығы';
 
   @override
@@ -678,9 +675,6 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
   String get caseActionsLabel => 'Өтініш бойынша шаралар';
 
   @override
-  String get caseActionInterim => 'уақытша';
-
-  @override
   String caseActionLine(String type, String status) {
     return '$type ($status)';
   }
@@ -776,9 +770,6 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
 
   @override
   String get caseGroupTitle => 'Өтініштер тобы';
-
-  @override
-  String get caseFileTitle => 'Шақыру құжаты';
 
   @override
   String get caseGroupTableLabel => 'Топ өтініштері';
@@ -1106,11 +1097,6 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
   @override
   String caseActionFromTo(String start, String end) {
     return '$start бастап $end дейін';
-  }
-
-  @override
-  String caseActionFrom(String start) {
-    return '$start бастап';
   }
 
   @override
@@ -1939,9 +1925,6 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
   String get inviteFileSubmit => 'Шешімді жіберу';
 
   @override
-  String get inviteFileErrorDecision => 'Шешімді таңдаңыз.';
-
-  @override
   String get inviteFileErrorTemplate => 'Үлгіні таңдаңыз.';
 
   @override
@@ -2074,9 +2057,6 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
   @override
   String get ageReviewsDescription =>
       'Тұлға белгіленген кезде басқа туған күнмен қайта тіркелуге әрекеттер. Күндерді тек қызметкерлер көреді.';
-
-  @override
-  String get ageReviewsFilterLabel => 'Күйі';
 
   @override
   String get ageReviewsFilterAll => 'Барлығы';
@@ -2788,7 +2768,4 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
   @override
   String get userActionCaseDescription =>
       'Модерация шарасын қолдану үшін қызметкер пайдаланушы профилінен ашты.';
-
-  @override
-  String get userActionBack => 'Артқа';
 }

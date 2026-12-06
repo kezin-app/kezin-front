@@ -15,7 +15,6 @@
   "queueFiltersSubtitle": "Кезекті тарылту",
   "queueFiltersReset": "Тазалау",
   "queueFiltersApply": "Қолдану",
-  "queueFiltersClose": "Сүзгілерді жабу",
   "queueFilterAll": "Барлығы",
   "queueFilterItemKind": "Элемент",
   "queueFilterCaseKind": "Өтініш түрі",
@@ -323,7 +322,6 @@
   "caseSectionActions": "Қабылданған шаралар",
   "caseNoActions": "Өтініш бойынша шаралар әлі жоқ.",
   "caseActionsLabel": "Өтініш бойынша шаралар",
-  "caseActionInterim": "уақытша",
   "caseActionLine": "{type} ({status})",
   "@caseActionLine": {
     "placeholders": {
@@ -400,7 +398,6 @@
   "caseNoTimeline": "Қадамдар әлі жоқ.",
   "caseTimelineSystem": "Жүйе",
   "caseGroupTitle": "Өтініштер тобы",
-  "caseFileTitle": "Шақыру құжаты",
   "caseGroupTableLabel": "Топ өтініштері",
   "caseGroupNote": "Бұл топтағы әр шағым иесі жауап алады.",
   "caseGroupEmptyTitle": "Топта өтініштер жоқ",
@@ -572,14 +569,6 @@
         "type": "String"
       },
       "end": {
-        "type": "String"
-      }
-    }
-  },
-  "caseActionFrom": "{start} бастап",
-  "@caseActionFrom": {
-    "placeholders": {
-      "start": {
         "type": "String"
       }
     }
@@ -991,7 +980,6 @@
   "inviteFileTemplateHelper": "Шағымданушылар осы жауапты алады. Онда тек «Шара қабылданды» немесе «Бұзушылық табылмады» айтылады.",
   "inviteFileTemplatePreview": "Әр шағымданушыға жауап",
   "inviteFileSubmit": "Шешімді жіберу",
-  "inviteFileErrorDecision": "Шешімді таңдаңыз.",
   "inviteFileErrorTemplate": "Үлгіні таңдаңыз.",
   "inviteFileErrorTitle": "Файл шешілмеді",
   "inviteFileErrorForbidden": "Рөліңіз шақыру файлдары бойынша шешім қабылдауға рұқсат бермейді.",
@@ -1029,7 +1017,6 @@
   "ageReviewsTitle": "Жасты тексеру",
   "ageReviewsTableLabel": "Жасты тексеру: басқа туған күнмен қайта тіркелу",
   "ageReviewsDescription": "Тұлға белгіленген кезде басқа туған күнмен қайта тіркелуге әрекеттер. Күндерді тек қызметкерлер көреді.",
-  "ageReviewsFilterLabel": "Күйі",
   "ageReviewsFilterAll": "Барлығы",
   "ageReviewStatusOpen": "Ашық",
   "ageReviewStatusRefused": "Бас тарту сақталды",
@@ -1307,6 +1294,5 @@
   "webPushOffFailed": "Хабарландыруға рұқсат берілген, бірақ бұл браузерді тіркеу мүмкін болмады. Төмендегі хабарландырулар мен санауыш жұмыс істейді.",
   "webPushTryAgain": "Қайталау",
   "userActionLoading": "Осы пайдаланушы бойынша өтініш ашылуда",
-  "userActionCaseDescription": "Модерация шарасын қолдану үшін қызметкер пайдаланушы профилінен ашты.",
-  "userActionBack": "Артқа"
+  "userActionCaseDescription": "Модерация шарасын қолдану үшін қызметкер пайдаланушы профилінен ашты."
 }

@@ -15,7 +15,6 @@
   "queueFiltersSubtitle": "Сузить очередь",
   "queueFiltersReset": "Сбросить",
   "queueFiltersApply": "Применить",
-  "queueFiltersClose": "Закрыть фильтры",
   "queueFilterAll": "Все",
   "queueFilterItemKind": "Элемент",
   "queueFilterCaseKind": "Тип обращения",
@@ -323,7 +322,6 @@
   "caseSectionActions": "Принятые меры",
   "caseNoActions": "По обращению мер пока нет.",
   "caseActionsLabel": "Меры по обращению",
-  "caseActionInterim": "временная",
   "caseActionLine": "{type} ({status})",
   "@caseActionLine": {
     "placeholders": {
@@ -400,7 +398,6 @@
   "caseNoTimeline": "Шагов пока нет.",
   "caseTimelineSystem": "Система",
   "caseGroupTitle": "Группа обращений",
-  "caseFileTitle": "Досье приглашений",
   "caseGroupTableLabel": "Обращения группы",
   "caseGroupNote": "Каждый автор жалобы в этой группе получит ответ.",
   "caseGroupEmptyTitle": "В группе нет обращений",
@@ -572,14 +569,6 @@
         "type": "String"
       },
       "end": {
-        "type": "String"
-      }
-    }
-  },
-  "caseActionFrom": "С {start}",
-  "@caseActionFrom": {
-    "placeholders": {
-      "start": {
         "type": "String"
       }
     }
@@ -991,7 +980,6 @@
   "inviteFileTemplateHelper": "Заявители получат этот ответ. В нём только «Принятые меры» или «Нарушение не найдено».",
   "inviteFileTemplatePreview": "Ответ каждому заявителю",
   "inviteFileSubmit": "Отправить решение",
-  "inviteFileErrorDecision": "Выберите решение.",
   "inviteFileErrorTemplate": "Выберите шаблон.",
   "inviteFileErrorTitle": "Файл не решён",
   "inviteFileErrorForbidden": "Ваша роль не позволяет принимать решения по файлам приглашений.",
@@ -1029,7 +1017,6 @@
   "ageReviewsTitle": "Проверки возраста",
   "ageReviewsTableLabel": "Проверки возраста: повторные регистрации с другой датой рождения",
   "ageReviewsDescription": "Повторные попытки зарегистрироваться с другой датой рождения, пока личность помечена. Даты видны только сотрудникам.",
-  "ageReviewsFilterLabel": "Статус",
   "ageReviewsFilterAll": "Все",
   "ageReviewStatusOpen": "Открыта",
   "ageReviewStatusRefused": "Отказ сохранён",
@@ -1307,6 +1294,5 @@
   "webPushOffFailed": "Уведомления разрешены, но этот браузер не удалось зарегистрировать. Оповещения ниже и счётчик работают.",
   "webPushTryAgain": "Повторить",
   "userActionLoading": "Открываем обращение по этому пользователю",
-  "userActionCaseDescription": "Открыто сотрудником из профиля пользователя для применения меры модерации.",
-  "userActionBack": "Назад"
+  "userActionCaseDescription": "Открыто сотрудником из профиля пользователя для применения меры модерации."
 }

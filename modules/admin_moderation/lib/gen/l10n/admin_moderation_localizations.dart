@@ -152,12 +152,6 @@ abstract class AdminModerationLocalizations {
   /// **'Apply'**
   String get queueFiltersApply;
 
-  /// No description provided for @queueFiltersClose.
-  ///
-  /// In en, this message translates to:
-  /// **'Close filters'**
-  String get queueFiltersClose;
-
   /// No description provided for @queueFilterAll.
   ///
   /// In en, this message translates to:
@@ -1274,12 +1268,6 @@ abstract class AdminModerationLocalizations {
   /// **'Actions on the case'**
   String get caseActionsLabel;
 
-  /// No description provided for @caseActionInterim.
-  ///
-  /// In en, this message translates to:
-  /// **'interim'**
-  String get caseActionInterim;
-
   /// No description provided for @caseActionLine.
   ///
   /// In en, this message translates to:
@@ -1453,12 +1441,6 @@ abstract class AdminModerationLocalizations {
   /// In en, this message translates to:
   /// **'Case group'**
   String get caseGroupTitle;
-
-  /// No description provided for @caseFileTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Invitation file'**
-  String get caseFileTitle;
 
   /// No description provided for @caseGroupTableLabel.
   ///
@@ -2017,12 +1999,6 @@ abstract class AdminModerationLocalizations {
   /// In en, this message translates to:
   /// **'From {start} to {end}'**
   String caseActionFromTo(String start, String end);
-
-  /// No description provided for @caseActionFrom.
-  ///
-  /// In en, this message translates to:
-  /// **'From {start}'**
-  String caseActionFrom(String start);
 
   /// No description provided for @caseActionScheduledFor.
   ///
@@ -3452,12 +3428,6 @@ abstract class AdminModerationLocalizations {
   /// **'Send decision'**
   String get inviteFileSubmit;
 
-  /// No description provided for @inviteFileErrorDecision.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a decision.'**
-  String get inviteFileErrorDecision;
-
   /// No description provided for @inviteFileErrorTemplate.
   ///
   /// In en, this message translates to:
@@ -3679,12 +3649,6 @@ abstract class AdminModerationLocalizations {
   /// In en, this message translates to:
   /// **'Retries to register with another date of birth while the identity is flagged. The dates are shown to staff only.'**
   String get ageReviewsDescription;
-
-  /// No description provided for @ageReviewsFilterLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Status'**
-  String get ageReviewsFilterLabel;
 
   /// No description provided for @ageReviewsFilterAll.
   ///
@@ -4945,12 +4909,6 @@ abstract class AdminModerationLocalizations {
   /// In en, this message translates to:
   /// **'Opened by staff from the user profile to apply a moderation action.'**
   String get userActionCaseDescription;
-
-  /// No description provided for @userActionBack.
-  ///
-  /// In en, this message translates to:
-  /// **'Back'**
-  String get userActionBack;
 }
 
 class _AdminModerationLocalizationsDelegate

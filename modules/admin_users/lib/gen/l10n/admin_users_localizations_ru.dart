@@ -154,9 +154,6 @@ class AdminUsersLocalizationsRu extends AdminUsersLocalizations {
   }
 
   @override
-  String get profileTitle => 'Профиль пользователя';
-
-  @override
   String get profileBack => 'Назад';
 
   @override
@@ -168,9 +165,6 @@ class AdminUsersLocalizationsRu extends AdminUsersLocalizations {
   @override
   String get profileApplyActionSemantics =>
       'Применить меру модерации к этому пользователю';
-
-  @override
-  String get profileActionUnavailable => 'Применение меры пока недоступно.';
 
   @override
   String get profileReasonTitle => 'Зачем вы открываете этот профиль?';

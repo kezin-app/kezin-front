@@ -368,12 +368,6 @@ abstract class AdminUsersLocalizations {
   /// **'Page {page} of {total}'**
   String usersPagination(int page, int total);
 
-  /// No description provided for @profileTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'User profile'**
-  String get profileTitle;
-
   /// No description provided for @profileBack.
   ///
   /// In en, this message translates to:
@@ -397,12 +391,6 @@ abstract class AdminUsersLocalizations {
   /// In en, this message translates to:
   /// **'Apply a moderation action to this user'**
   String get profileApplyActionSemantics;
-
-  /// No description provided for @profileActionUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Applying an action is not available yet.'**
-  String get profileActionUnavailable;
 
   /// No description provided for @profileReasonTitle.
   ///
