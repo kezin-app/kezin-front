@@ -781,6 +781,10 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get eventActionErrorNotJoinable => 'You cannot join this event now.';
 
   @override
+  String get eventActionErrorConfirmationWindow =>
+      'You can confirm only within 24 hours before the start.';
+
+  @override
   String get eventActionErrorOrganizer => 'You organize this event.';
 
   @override

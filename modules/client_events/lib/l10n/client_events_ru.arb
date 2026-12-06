@@ -212,6 +212,7 @@
   "eventActionErrorFull": "Места только что закончились. Можно встать в лист ожидания.",
   "eventActionErrorRestriction": "Вы не подходите под ограничение этого события.",
   "eventActionErrorNotJoinable": "Сейчас присоединиться к событию нельзя.",
+  "eventActionErrorConfirmationWindow": "Подтвердить участие можно только в последние 24 часа до начала.",
   "eventActionErrorOrganizer": "Вы организуете это событие.",
   "eventActionErrorJoinRight": "Это частное событие. Нужно приглашение или его ссылка.",
   "eventActionErrorGate": "Завершите шаги с телефоном и соглашением, чтобы присоединиться.",

@@ -1376,6 +1376,12 @@ abstract class ClientEventsLocalizations {
   /// **'You cannot join this event now.'**
   String get eventActionErrorNotJoinable;
 
+  /// Snackbar when attendance confirmation is refused because the confirmation window is not open or already closed.
+  ///
+  /// In en, this message translates to:
+  /// **'You can confirm only within 24 hours before the start.'**
+  String get eventActionErrorConfirmationWindow;
+
   /// Snackbar when the organizer tried to join.
   ///
   /// In en, this message translates to:

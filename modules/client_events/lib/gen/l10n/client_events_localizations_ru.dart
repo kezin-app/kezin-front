@@ -788,6 +788,10 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
       'Сейчас присоединиться к событию нельзя.';
 
   @override
+  String get eventActionErrorConfirmationWindow =>
+      'Подтвердить участие можно только в последние 24 часа до начала.';
+
+  @override
   String get eventActionErrorOrganizer => 'Вы организуете это событие.';
 
   @override

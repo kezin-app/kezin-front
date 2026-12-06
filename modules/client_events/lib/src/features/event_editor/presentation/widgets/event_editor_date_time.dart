@@ -1,5 +1,5 @@
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
-import 'package:client_events/src/features/event_editor/domain/rules/almaty_time.dart';
+import 'package:client_events/src/common/time/almaty_wall_time.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -32,8 +32,8 @@ class EventEditorDateTime extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final value = this.value;
-    final wall = value == null ? null : toAlmatyWallTime(value);
-    final today = toAlmatyWallTime(DateTime.now());
+    final wall = value == null ? null : almatyWallTime(value);
+    final today = almatyWallTime(DateTime.now());
     final first = DateTime(today.year, today.month, today.day);
     // Two full-width picker rows, label at the start and pill at the end,
     // like the other pickers of the form (Figma `BRQ-04`, 01).
@@ -81,7 +81,7 @@ class EventEditorDateTime extends StatelessWidget {
     );
   }
 
-  static DateTime _combine(DateTime date, TimeOfDay time) => fromAlmatyWallTime(
+  static DateTime _combine(DateTime date, TimeOfDay time) => fromAlmatyWall(
     DateTime(date.year, date.month, date.day, time.hour, time.minute),
   );
 }
