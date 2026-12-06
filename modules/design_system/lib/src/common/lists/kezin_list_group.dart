@@ -22,6 +22,7 @@ class KezinListGroup extends StatelessWidget {
     this.header,
     this.footer,
     this.rounded = false,
+    this.fill,
     super.key,
   });
 
@@ -37,6 +38,9 @@ class KezinListGroup extends StatelessWidget {
   /// Corner/Extra-large instead of Corner/Large: half the height of a
   /// 56 row, so a one-row group is as round as a button.
   final bool rounded;
+
+  /// The surface behind the rows; null is `Surface Container Low`.
+  final Color? fill;
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +61,7 @@ class KezinListGroup extends StatelessWidget {
               ? KezinShape.radiusExtraLarge
               : KezinShape.radiusLarge,
           child: ColoredBox(
-            color: context.kezinColors.surfaceContainerLow,
+            color: fill ?? context.kezinColors.surfaceContainerLow,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               mainAxisSize: MainAxisSize.min,

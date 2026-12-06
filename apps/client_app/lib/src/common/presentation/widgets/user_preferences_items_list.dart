@@ -18,6 +18,7 @@ class UserPreferencesItemsList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return KezinListGroup(
+      fill: context.kezinColors.surfaceContainer,
       rounded: true,
       children: [
         KezinSettingsRow(

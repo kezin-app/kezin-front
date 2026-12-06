@@ -112,6 +112,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                           push(const UserPreferencesLocaleRoute()),
                     ),
                     KezinListGroup(
+                      fill: context.kezinColors.surfaceContainer,
                       rounded: true,
                       children: [
                         KezinSettingsRow(

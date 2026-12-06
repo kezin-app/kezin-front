@@ -18,6 +18,7 @@ class MyRequestsRow extends StatelessWidget {
         builder: (context, state) {
           final count = state.activeCount;
           return KezinListGroup(
+            fill: context.kezinColors.surfaceContainer,
             rounded: true,
             children: [
               KezinSettingsRow(
