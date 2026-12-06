@@ -57,25 +57,29 @@ class SavedEventsList extends StatelessWidget {
             );
           }
           if (failure != null) {
-            return KezinStateView(
-              type: failure is NoConnectionFailure
-                  ? KezinStateViewType.offline
-                  : KezinStateViewType.error,
-              title: l10n.planLoadErrorTitle,
-              description: failure is NoConnectionFailure
-                  ? l10n.planOfflineDescription
-                  : l10n.planLoadErrorDescription,
-              actionLabel: l10n.planRetry,
-              onAction: retry,
-              actionLoading: state.loading,
+            return Center(
+              child: KezinStateView(
+                type: failure is NoConnectionFailure
+                    ? KezinStateViewType.offline
+                    : KezinStateViewType.error,
+                title: l10n.planLoadErrorTitle,
+                description: failure is NoConnectionFailure
+                    ? l10n.planOfflineDescription
+                    : l10n.planLoadErrorDescription,
+                actionLabel: l10n.planRetry,
+                onAction: retry,
+                actionLoading: state.loading,
+              ),
             );
           }
           if (state.items.isEmpty) {
-            return KezinStateView(
-              title: l10n.planSavedEmptyTitle,
-              description: l10n.planSavedEmptyDescription,
-              actionLabel: l10n.planFindEvent,
-              onAction: onFindEvent,
+            return Center(
+              child: KezinStateView(
+                title: l10n.planSavedEmptyTitle,
+                description: l10n.planSavedEmptyDescription,
+                actionLabel: l10n.planFindEvent,
+                onAction: onFindEvent,
+              ),
             );
           }
           return ListView.separated(

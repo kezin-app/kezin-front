@@ -39,17 +39,19 @@ class MyEventsSectionList extends StatelessWidget {
           );
         }
         if (failure != null) {
-          return KezinStateView(
-            type: failure is NoConnectionFailure
-                ? KezinStateViewType.offline
-                : KezinStateViewType.error,
-            title: l10n.planLoadErrorTitle,
-            description: failure is NoConnectionFailure
-                ? l10n.planOfflineDescription
-                : l10n.planLoadErrorDescription,
-            actionLabel: l10n.planRetry,
-            onAction: retry,
-            actionLoading: state.loading,
+          return Center(
+            child: KezinStateView(
+              type: failure is NoConnectionFailure
+                  ? KezinStateViewType.offline
+                  : KezinStateViewType.error,
+              title: l10n.planLoadErrorTitle,
+              description: failure is NoConnectionFailure
+                  ? l10n.planOfflineDescription
+                  : l10n.planLoadErrorDescription,
+              actionLabel: l10n.planRetry,
+              onAction: retry,
+              actionLoading: state.loading,
+            ),
           );
         }
         if (state.items.isEmpty) {
