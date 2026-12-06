@@ -64,6 +64,22 @@ void main() {
       expect(data.validationResult, SemanticsValidationResult.invalid);
       expect(data.hint, 'Check the value');
     });
+
+    testWidgets('announces the label once', (tester) async {
+      final handle = tester.ensureSemantics();
+      await pumpField(
+        tester,
+        const KezinFormField(
+          label: 'Title',
+          supportingText: 'A hint',
+          control: SizedBox(height: 48),
+        ),
+      );
+
+      expect(find.bySemanticsLabel('Title'), findsOneWidget);
+      expect(find.bySemanticsLabel('A hint'), findsNothing);
+      handle.dispose();
+    });
   });
 
   group('KezinFormGroup', () {

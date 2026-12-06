@@ -335,6 +335,7 @@ class _UserProfileEditScreenState extends State<UserProfileEditScreen>
                     ),
                     child: KezinOtpInput(
                       controller: otpCodeController,
+                      label: context.l10n.profileEditOtpCodeLabel,
                       length: state.otpLength,
                       autofocus: true,
                       loading: state.otpStatus.isLoading,

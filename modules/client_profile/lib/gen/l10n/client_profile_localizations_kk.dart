@@ -35,6 +35,9 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
       'Код сәйкес келмеді. Тексеріп, қайта енгізіңіз.';
 
   @override
+  String get profileEditOtpCodeLabel => 'SMS-тегі код';
+
+  @override
   String get profileEditLogout => 'Шығу';
 
   @override

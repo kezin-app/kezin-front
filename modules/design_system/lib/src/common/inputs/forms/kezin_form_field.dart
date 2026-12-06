@@ -15,7 +15,9 @@ import 'package:material_ui/material_ui.dart';
 ///
 /// [errorText] replaces [supportingText] in `Error`; [successText] replaces
 /// it in neutral roles. The control and its message are one semantics node
-/// named by [label], marked invalid on error.
+/// named by [label], marked invalid on error. The error, success and
+/// availability of a custom [control] are not passed to it: give the control
+/// its own state.
 class KezinFormField extends StatelessWidget {
   const KezinFormField({
     required this.label,
@@ -74,25 +76,32 @@ class KezinFormField extends StatelessWidget {
           : SemanticsValidationResult.none,
       child: KezinFieldRoot(
         children: [
-          KezinFieldLabel(
-            label: label,
-            required: required,
-            style: context.kezinText.labelMedium,
-            color: disabled
-                ? labelColor.withValues(alpha: KezinState.disabledContent)
-                : labelColor,
-            requiredColor: scheme.error,
+          // The container node above already carries the label, the hint
+          // and the validation result, so the visible texts stay out of
+          // semantics instead of being announced twice.
+          ExcludeSemantics(
+            child: KezinFieldLabel(
+              label: label,
+              required: required,
+              style: context.kezinText.labelMedium,
+              color: disabled
+                  ? labelColor.withValues(alpha: KezinState.disabledContent)
+                  : labelColor,
+              requiredColor: scheme.error,
+            ),
           ),
           control,
           if (message != null)
-            KezinFieldSupporting(
-              message: message,
-              kind: error != null
-                  ? KezinSupportingKind.error
-                  : (successText != null
-                        ? KezinSupportingKind.success
-                        : KezinSupportingKind.helper),
-              disabled: disabled,
+            ExcludeSemantics(
+              child: KezinFieldSupporting(
+                message: message,
+                kind: error != null
+                    ? KezinSupportingKind.error
+                    : (successText != null
+                          ? KezinSupportingKind.success
+                          : KezinSupportingKind.helper),
+                disabled: disabled,
+              ),
             ),
         ],
       ),

@@ -7,6 +7,7 @@
   "profileEditDiscardChangesMessage": "Your profile changes have not been saved.",
   "profileEditDiscardChangesTitle": "Leave without saving?",
   "profileEditInvalidOtpMessage": "That code is not valid. Check it and try again.",
+  "profileEditOtpCodeLabel": "Code from the SMS",
   "profileEditLogout": "Log out",
   "profileEditLogoutDialogMessage": "You will need to sign in again to access your account.",
   "profileEditLogoutDialogTitle": "Log out?",

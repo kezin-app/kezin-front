@@ -35,6 +35,9 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
       'That code is not valid. Check it and try again.';
 
   @override
+  String get profileEditOtpCodeLabel => 'Code from the SMS';
+
+  @override
   String get profileEditLogout => 'Log out';
 
   @override
