@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shared/src/navigation/client_route_contract.dart';
-import 'package:shared/src/navigation/pending_intent.dart';
+import 'package:shared/src/common/navigation/client_route_contract.dart';
+import 'package:shared/src/common/navigation/pending_intent.dart';
 
 /// Opens the screen behind a [ClientRouteContract] of type [T].
 typedef ClientRouteOpener<T extends ClientRouteContract> = void Function(

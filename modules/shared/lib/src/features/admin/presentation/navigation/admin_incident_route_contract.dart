@@ -1,4 +1,4 @@
-import 'package:shared/src/navigation/admin/admin_route_contract.dart';
+import 'package:shared/src/features/admin/presentation/navigation/admin_route_contract.dart';
 
 /// Opens one security incident (BRQ-13 A14). The owning module registers
 /// the screen (under the compliance section); a role that cannot open it gets

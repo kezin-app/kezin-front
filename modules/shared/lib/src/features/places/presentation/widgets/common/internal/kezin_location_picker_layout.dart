@@ -1,12 +1,12 @@
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/src/ui/common/filters/kezin_filter_option.dart';
-import 'package:shared/src/ui/common/internal/kezin_choice_chip_wrap.dart';
-import 'package:shared/src/ui/common/internal/kezin_panel_actions.dart';
-import 'package:shared/src/ui/common/internal/kezin_panel_column.dart';
-import 'package:shared/src/ui/common/internal/kezin_panel_header.dart';
-import 'package:shared/src/ui/common/places/kezin_location_picker_status.dart';
-import 'package:shared/src/ui/common/places/kezin_location_picker_target.dart';
+import 'package:shared/src/common/presentation/widgets/internal/kezin_choice_chip_wrap.dart';
+import 'package:shared/src/common/presentation/widgets/internal/kezin_panel_actions.dart';
+import 'package:shared/src/common/presentation/widgets/internal/kezin_panel_column.dart';
+import 'package:shared/src/common/presentation/widgets/internal/kezin_panel_header.dart';
+import 'package:shared/src/common/presentation/widgets/kezin_filter_option.dart';
+import 'package:shared/src/features/places/presentation/widgets/common/kezin_location_picker_status.dart';
+import 'package:shared/src/features/places/presentation/widgets/common/kezin_location_picker_target.dart';
 
 /// The body shared by `KezinMobileLocationPicker` and
 /// `KezinDesktopLocationPicker`: header, target chips, the search column

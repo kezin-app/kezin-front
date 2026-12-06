@@ -1,5 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
-import 'package:shared/src/entities/auth/auth_login_response.dart';
+import 'package:shared/src/features/auth/domain/entities/auth_login_response.dart';
 
 part 'auth_login_response_model.g.dart';
 

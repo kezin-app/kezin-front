@@ -1,4 +1,4 @@
-import 'package:shared/src/navigation/client_route_contract.dart';
+import 'package:shared/src/common/navigation/client_route_contract.dart';
 
 /// The phone requirement before the first join or publication (BRQ-01
 /// R6, FR-002): Apple / Google accounts verify a phone first.

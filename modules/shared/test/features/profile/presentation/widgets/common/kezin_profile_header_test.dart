@@ -3,8 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
-import '../../../../../design_system/test/support/package_assets.dart';
-import '../../../support/product_harness.dart';
+import '../../../../../../../design_system/test/support/package_assets.dart';
+import '../../../../../support/product_harness.dart';
 
 const _name = 'Айдана К.';
 const _meta = 'Алматы · в Kezin 1 год 2 месяца · Русский, Қазақша';

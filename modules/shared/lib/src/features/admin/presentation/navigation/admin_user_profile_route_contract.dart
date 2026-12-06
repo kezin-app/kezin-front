@@ -1,4 +1,4 @@
-import 'package:shared/src/navigation/admin/admin_route_contract.dart';
+import 'package:shared/src/features/admin/presentation/navigation/admin_route_contract.dart';
 
 /// Opens the profile of one user for staff (BRQ-13 S3). When it is opened
 /// from a case, [caseId] is set and the profile is read with

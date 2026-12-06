@@ -3,8 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
-import '../../../../../design_system/test/support/package_assets.dart';
-import '../../../support/product_harness.dart';
+import '../../../../../../../design_system/test/support/package_assets.dart';
+import '../../../../../support/product_harness.dart';
 
 const _type = 'Апелляция · KZ-2026-000123';
 const _subject = 'Ограничение «только с одобрением»';

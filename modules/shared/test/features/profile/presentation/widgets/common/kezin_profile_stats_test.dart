@@ -2,10 +2,10 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
-import 'package:shared/src/ui/common/profile/internal/kezin_attendance_meter.dart';
+import 'package:shared/src/features/profile/presentation/widgets/common/internal/kezin_attendance_meter.dart';
 
-import '../../../../../design_system/test/support/package_assets.dart';
-import '../../../support/product_harness.dart';
+import '../../../../../../../design_system/test/support/package_assets.dart';
+import '../../../../../support/product_harness.dart';
 
 const _how = 'Как считаем — только встречи с отметкой явки';
 const _note = 'покажем после 3 встреч с отметкой явки';

@@ -1,5 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
-import 'package:shared/src/entities/device/user_device.dart';
+import 'package:shared/src/features/auth/domain/entities/user_device.dart';
 
 part 'user_device_model.g.dart';
 

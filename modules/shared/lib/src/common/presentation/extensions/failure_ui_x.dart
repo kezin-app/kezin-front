@@ -1,6 +1,6 @@
 import 'package:core/core.dart';
 import 'package:flutter/widgets.dart';
-import 'package:shared/src/localization/shared_localization_context_x.dart';
+import 'package:shared/src/common/localization/shared_localization_context_x.dart';
 
 extension FailureUiX on Failure {
   String messageTextOrDefault(BuildContext context) {

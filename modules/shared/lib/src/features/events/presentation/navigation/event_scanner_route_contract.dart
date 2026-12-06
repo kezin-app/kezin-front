@@ -1,4 +1,4 @@
-import 'package:shared/src/navigation/client_route_contract.dart';
+import 'package:shared/src/common/navigation/client_route_contract.dart';
 
 /// Opens the in-app QR scanner for the event [eventId] (BRQ-06 S1 step 2,
 /// Story 108.2): the event page offers it to a participant, and before the

@@ -2,8 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/shared.dart';
 import 'package:shared/ui_mobile.dart';
 
-import '../../../../../design_system/test/support/package_assets.dart';
-import '../../../support/product_harness.dart';
+import '../../../../../../../design_system/test/support/package_assets.dart';
+import '../../../../../support/product_harness.dart';
 
 /// `KezinMobileFooter`, light and dark (deferred-work L194, L203). The
 /// images are generated and compared on Linux only (see

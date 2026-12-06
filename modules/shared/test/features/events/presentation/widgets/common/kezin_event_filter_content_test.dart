@@ -3,10 +3,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
-import 'package:shared/src/ui/common/filters/internal/kezin_filter_options_check.dart';
+import 'package:shared/src/common/presentation/widgets/internal/kezin_filter_options_check.dart';
 
-import '../../../../../design_system/test/support/package_assets.dart';
-import '../../../support/product_harness.dart';
+import '../../../../../../../design_system/test/support/package_assets.dart';
+import '../../../../../support/product_harness.dart';
 import 'filter_samples.dart';
 
 /// A runtime value, so the const constructor checks run at test time.

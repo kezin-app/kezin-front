@@ -5,7 +5,7 @@ import 'package:shared/shared.dart';
 import 'package:shared/ui_desktop.dart';
 import 'package:shared/ui_mobile.dart';
 
-import '../../../support/product_harness.dart';
+import '../../../../../support/product_harness.dart';
 
 const _title = 'Выбрать место';
 const _visit = 'Место активности';

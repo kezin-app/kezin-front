@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:shared/src/navigation/admin/admin_staff_role.dart';
+import 'package:shared/src/features/admin/domain/contracts/admin_staff_role.dart';
 
 /// The signed-in staff member as other admin modules see it: enough to
 /// greet the person and to hide what the role cannot do. The server stays

@@ -1,5 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
-import 'package:shared/src/entities/auth/auth_verify_request.dart';
+import 'package:shared/src/features/auth/domain/entities/auth_verify_request.dart';
 
 part 'auth_verify_request_model.g.dart';
 

@@ -2,7 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 // The barrel does not compile until later stories; import the file itself.
-import 'package:shared/src/utils/media_image.dart';
+import 'package:shared/src/common/media/media_image.dart';
 
 void main() {
   const base = 'https://api.kezin.app/v1/';

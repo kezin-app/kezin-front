@@ -1,6 +1,6 @@
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/src/ui/common/internal/kezin_product_fallback_width.dart';
+import 'package:shared/src/common/presentation/widgets/internal/kezin_product_fallback_width.dart';
 
 /// `Product/Shared/ReportForm` `Step=Sent`: the automatic acknowledgment
 /// of a report (BRQ-11 S1 step 3, R2, AC1).

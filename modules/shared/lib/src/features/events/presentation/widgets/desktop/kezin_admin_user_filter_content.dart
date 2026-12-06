@@ -1,8 +1,8 @@
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/src/ui/common/filters/internal/kezin_filter_options_check.dart';
-import 'package:shared/src/ui/common/filters/kezin_filter_option.dart';
-import 'package:shared/src/ui/common/internal/kezin_choice_chip_wrap.dart';
+import 'package:shared/src/common/presentation/widgets/internal/kezin_choice_chip_wrap.dart';
+import 'package:shared/src/common/presentation/widgets/internal/kezin_filter_options_check.dart';
+import 'package:shared/src/common/presentation/widgets/kezin_filter_option.dart';
 
 /// `Product/Desktop/Admin/UserFilterContent`: the user filter of the Web
 /// Admin (admin app only), the content of `KezinDesktopFilterPanel`.

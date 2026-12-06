@@ -1,7 +1,7 @@
 import 'package:json_annotation/json_annotation.dart';
-import 'package:shared/src/entities/auth/user.dart';
-import 'package:shared/src/entities/auth/user_role.dart';
-import 'package:shared/src/entities/auth/user_status.dart';
+import 'package:shared/src/features/auth/domain/entities/user.dart';
+import 'package:shared/src/features/auth/domain/entities/user_role.dart';
+import 'package:shared/src/features/auth/domain/entities/user_status.dart';
 
 part 'user_model.g.dart';
 

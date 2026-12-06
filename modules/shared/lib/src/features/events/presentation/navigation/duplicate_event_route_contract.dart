@@ -1,4 +1,4 @@
-import 'package:shared/src/navigation/client_route_contract.dart';
+import 'package:shared/src/common/navigation/client_route_contract.dart';
 
 /// Opens the creation form with a copy of the author's own event [eventId]
 /// (BRQ-04 S6, AC14): everything but the dates, participants, chat and

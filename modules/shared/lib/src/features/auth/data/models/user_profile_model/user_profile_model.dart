@@ -1,6 +1,6 @@
 import 'package:json_annotation/json_annotation.dart';
-import 'package:shared/src/entities/auth/user_profile.dart';
-import 'package:shared/src/models/auth/user_phone_number_model/user_phone_number_model.dart';
+import 'package:shared/src/features/auth/data/models/user_phone_number_model/user_phone_number_model.dart';
+import 'package:shared/src/features/auth/domain/entities/user_profile.dart';
 
 part 'user_profile_model.g.dart';
 

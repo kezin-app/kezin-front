@@ -1,8 +1,8 @@
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/src/localization/shared_localization_context_x.dart';
-import 'package:shared/src/ui/common/internal/kezin_product_cover.dart';
-import 'package:shared/src/ui/common/internal/kezin_product_fallback_width.dart';
+import 'package:shared/src/common/localization/shared_localization_context_x.dart';
+import 'package:shared/src/common/presentation/widgets/internal/kezin_product_cover.dart';
+import 'package:shared/src/common/presentation/widgets/internal/kezin_product_fallback_width.dart';
 
 /// `Product/Shared/LocationCard`: the one place card of the product — a
 /// tile of the popular places, or a row of the place picker of event

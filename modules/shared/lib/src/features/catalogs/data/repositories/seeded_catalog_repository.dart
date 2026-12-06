@@ -1,8 +1,8 @@
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
-import 'package:shared/src/entities/catalogs/catalog_category.dart';
-import 'package:shared/src/entities/catalogs/catalog_city.dart';
-import 'package:shared/src/repositories/catalogs/catalog_repository.dart';
+import 'package:shared/src/features/catalogs/domain/entities/catalog_category.dart';
+import 'package:shared/src/features/catalogs/domain/entities/catalog_city.dart';
+import 'package:shared/src/features/catalogs/domain/repositories/catalog_repository.dart';
 
 /// INTERIM: stands in for the catalogs API until the backend catalogs
 /// module exists (Story 101.3, D2). It returns the backend seed

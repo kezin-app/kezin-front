@@ -1,7 +1,7 @@
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/src/ui/desktop/attendance/kezin_attendance_row.dart';
+import 'package:shared/src/features/attendance/presentation/widgets/desktop/kezin_attendance_row.dart';
 
 /// The texts of `KezinAttendanceTable` that are not row data: the table's
 /// name for screen readers, the column titles and the dash for an empty

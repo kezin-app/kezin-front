@@ -1,4 +1,4 @@
-import 'package:shared/src/navigation/client_route_contract.dart';
+import 'package:shared/src/common/navigation/client_route_contract.dart';
 
 /// Opens the deletion-pending state over the app when a sign-in is
 /// refused with `ACCOUNT_DELETION_PENDING` (BRQ-01 A19, Story 101.6, D4).

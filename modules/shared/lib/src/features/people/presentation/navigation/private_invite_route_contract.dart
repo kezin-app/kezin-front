@@ -1,4 +1,4 @@
-import 'package:shared/src/navigation/client_route_contract.dart';
+import 'package:shared/src/common/navigation/client_route_contract.dart';
 
 /// Opens the private link [token] (BRQ-07 S5, R6): the restricted view of the
 /// Private Event and "Join". Opened by the link router for `/i/{token}`

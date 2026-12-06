@@ -1,4 +1,4 @@
-import 'package:shared/src/entities/auth/account_restriction.dart';
+import 'package:shared/src/features/auth/domain/entities/account_restriction.dart';
 
 /// Keeps the details of the current account restriction in memory (Story
 /// 101.6, D2).

@@ -1,4 +1,4 @@
-import 'package:shared/src/navigation/client_route_contract.dart';
+import 'package:shared/src/common/navigation/client_route_contract.dart';
 
 /// Opens the page of the event [eventId] (BRQ-01 AC2, S8): from a card of
 /// the feed (Story 103.3), a deep link (Story 103.8), a notification or the

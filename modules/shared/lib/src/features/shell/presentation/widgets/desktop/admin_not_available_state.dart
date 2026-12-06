@@ -1,6 +1,6 @@
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/src/localization/shared_localization_context_x.dart';
+import 'package:shared/src/common/localization/shared_localization_context_x.dart';
 
 /// The Web Admin state "Not available for your role": shown in place of a
 /// section the staff role cannot open and by any screen whose operation

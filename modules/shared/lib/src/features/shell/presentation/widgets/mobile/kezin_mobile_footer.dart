@@ -1,7 +1,7 @@
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/src/ui/common/shell/internal/kezin_footer_content.dart';
-import 'package:shared/src/ui/common/shell/kezin_footer_link.dart';
+import 'package:shared/src/features/shell/presentation/widgets/common/internal/kezin_footer_content.dart';
+import 'package:shared/src/features/shell/presentation/widgets/common/kezin_footer_link.dart';
 
 /// `Product/Mobile/Footer`: the footer of the mobile public web (below
 /// 1024 wide); in the app the rules and support links live in Profile.

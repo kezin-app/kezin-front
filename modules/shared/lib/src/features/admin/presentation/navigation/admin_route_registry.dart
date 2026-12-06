@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shared/src/navigation/admin/admin_route_contract.dart';
+import 'package:shared/src/features/admin/presentation/navigation/admin_route_contract.dart';
 
 /// Opens the screen behind an [AdminRouteContract] of type [T].
 typedef AdminRouteOpener<T extends AdminRouteContract> = void Function(

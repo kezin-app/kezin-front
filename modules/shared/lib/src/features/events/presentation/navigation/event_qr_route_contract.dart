@@ -1,4 +1,4 @@
-import 'package:shared/src/navigation/client_route_contract.dart';
+import 'package:shared/src/common/navigation/client_route_contract.dart';
 
 /// Opens the full-screen QR code of the event [eventId] for its Organizer
 /// (BRQ-06 S1 step 1, Story 108.1). The event page offers it inside the QR

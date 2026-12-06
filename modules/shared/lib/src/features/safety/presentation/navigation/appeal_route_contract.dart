@@ -1,4 +1,4 @@
-import 'package:shared/src/navigation/client_route_contract.dart';
+import 'package:shared/src/common/navigation/client_route_contract.dart';
 
 /// What an appeal is filed against (`ReportAppealSubjectType`, BRQ-11 S2
 /// step 3, S4).

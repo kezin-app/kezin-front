@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:shared/src/navigation/pending_intent.dart';
+import 'package:shared/src/common/navigation/pending_intent.dart';
 
 /// What the app does for one type of [PendingAction] once the guest has
 /// signed in and confirmed it (BRQ-01 S2 step 5).

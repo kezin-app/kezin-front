@@ -1,4 +1,4 @@
-import 'package:shared/src/navigation/admin/admin_current_staff.dart';
+import 'package:shared/src/features/admin/domain/contracts/admin_current_staff.dart';
 
 /// Read access to the staff session for admin modules (ADMIN-MODULES.md
 /// §4). `admin_auth` owns the session and registers the implementation;

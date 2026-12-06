@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:shared/src/entities/auth/user_status.dart';
+import 'package:shared/src/features/auth/domain/entities/user_status.dart';
 
 /// Why and until when an account is restricted (contract
 /// `AuthAccountRestriction`, BRQ-01 A19): what the full-screen restricted

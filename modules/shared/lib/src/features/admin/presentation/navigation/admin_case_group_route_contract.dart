@@ -1,4 +1,4 @@
-import 'package:shared/src/navigation/admin/admin_route_contract.dart';
+import 'package:shared/src/features/admin/presentation/navigation/admin_route_contract.dart';
 
 /// Opens a case group (duplicate reports on one target, BRQ-13 A3) as the
 /// list of its member cases. [caseGroupId] is the queue item's

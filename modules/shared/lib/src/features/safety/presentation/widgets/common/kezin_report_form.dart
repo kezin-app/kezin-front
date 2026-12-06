@@ -1,7 +1,7 @@
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/src/ui/common/internal/kezin_product_fallback_width.dart';
-import 'package:shared/src/ui/common/safety/kezin_report_reason.dart';
+import 'package:shared/src/common/presentation/widgets/internal/kezin_product_fallback_width.dart';
+import 'package:shared/src/features/safety/presentation/widgets/common/kezin_report_reason.dart';
 
 /// `Product/Shared/ReportForm` (`Step=Form`): the report on an event, a
 /// person, a profile photo, a chat message or Kezin itself (BRQ-11 S1;

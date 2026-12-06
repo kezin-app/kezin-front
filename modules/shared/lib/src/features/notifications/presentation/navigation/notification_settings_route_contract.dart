@@ -1,4 +1,4 @@
-import 'package:shared/src/navigation/client_route_contract.dart';
+import 'package:shared/src/common/navigation/client_route_contract.dart';
 
 /// Opens the notification settings (BRQ-10 S2, S3 step 3): the per-type
 /// switches and the marketing consent. From the Notifications tab header,

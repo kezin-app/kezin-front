@@ -2,7 +2,7 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter/foundation.dart';
 import 'package:inspector/inspector.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/src/localization/shared_localization_context_x.dart';
+import 'package:shared/src/common/localization/shared_localization_context_x.dart';
 
 class DebugOverlay extends StatelessWidget {
   const DebugOverlay({

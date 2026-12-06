@@ -5,9 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 import 'package:shared/ui_mobile.dart';
 
-import '../../../../../design_system/test/support/package_assets.dart';
-import '../../../support/product_harness.dart';
-import '../../common/filters/filter_samples.dart';
+import '../../../../../../../design_system/test/support/package_assets.dart';
+import '../../../../../support/product_harness.dart';
+import '../common/filter_samples.dart';
 
 const _apply = 'Показать 12 встреч';
 

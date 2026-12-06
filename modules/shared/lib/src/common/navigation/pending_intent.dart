@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:shared/src/navigation/client_route_contract.dart';
+import 'package:shared/src/common/navigation/client_route_contract.dart';
 
 /// What a guest was about to do when the registration wall or ⊕ sent them
 /// to sign-in (BRQ-01 S2, S11, R4, A5): exactly one destination or action,

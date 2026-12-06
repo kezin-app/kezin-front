@@ -1,4 +1,4 @@
-import 'package:shared/src/navigation/client_route_contract.dart';
+import 'package:shared/src/common/navigation/client_route_contract.dart';
 
 /// Opens one of the user's requests (BRQ-02 S8 steps 1 and 4, A18): from a
 /// push or in-app notification, a deep link or the My requests list. A guest

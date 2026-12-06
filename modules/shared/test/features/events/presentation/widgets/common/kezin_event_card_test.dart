@@ -3,11 +3,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
-import 'package:shared/src/ui/common/events/internal/kezin_ticket_perforation.dart';
+import 'package:shared/src/features/events/presentation/widgets/common/internal/kezin_ticket_perforation.dart';
 
-import '../../../../../design_system/test/support/package_assets.dart';
-import '../../../support/pixel_probe.dart';
-import '../../../support/product_harness.dart';
+import '../../../../../../../design_system/test/support/package_assets.dart';
+import '../../../../../support/pixel_probe.dart';
+import '../../../../../support/product_harness.dart';
 
 const _title = 'На Көк-Жайлау вместе';
 

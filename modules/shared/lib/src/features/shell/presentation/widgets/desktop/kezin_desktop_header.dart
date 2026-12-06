@@ -4,7 +4,7 @@ import 'dart:ui' show SemanticsRole;
 import 'package:design_system/design_system.dart';
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/src/localization/shared_localization_context_x.dart';
+import 'package:shared/src/common/localization/shared_localization_context_x.dart';
 
 /// `Product/Desktop/Header`: the main navigation of the web from 1024 wide
 /// (BRQ-12 S5: Feed · My events · ⊕ · Notifications · Profile · language;

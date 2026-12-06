@@ -1,4 +1,4 @@
-import 'package:shared/src/navigation/client_route_contract.dart';
+import 'package:shared/src/common/navigation/client_route_contract.dart';
 
 /// Opens "Invite" of the event [eventId] (BRQ-07 S4): search Kezin users by
 /// display name and send in-app invitations. A signed-in member or the

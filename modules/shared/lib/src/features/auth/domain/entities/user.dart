@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
-import 'package:shared/src/entities/auth/account_restriction.dart';
-import 'package:shared/src/entities/auth/user_role.dart';
-import 'package:shared/src/entities/auth/user_status.dart';
+import 'package:shared/src/features/auth/domain/entities/account_restriction.dart';
+import 'package:shared/src/features/auth/domain/entities/user_role.dart';
+import 'package:shared/src/features/auth/domain/entities/user_status.dart';
 
 class User extends Equatable {
   const User({

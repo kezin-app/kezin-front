@@ -1,4 +1,4 @@
-import 'package:shared/src/navigation/client_route_contract.dart';
+import 'package:shared/src/common/navigation/client_route_contract.dart';
 
 /// Opens the confirmation to block [userId] (BRQ-11 S3, R6; BRQ-09 S3):
 /// from a profile, a participant row or a chat message. The safety module

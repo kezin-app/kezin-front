@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:shared/src/ui/desktop/moderation/kezin_deadline_badge.dart';
+import 'package:shared/src/features/admin/presentation/widgets/desktop/kezin_deadline_badge.dart';
 
 /// One deadline of a queue row as texts (the caller writes them from the
 /// server's timestamps; nothing here is computed), for `KezinDeadlineBadge`.

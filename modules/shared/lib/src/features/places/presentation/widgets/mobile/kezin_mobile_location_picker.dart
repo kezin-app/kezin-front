@@ -1,8 +1,8 @@
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/src/ui/common/places/internal/kezin_location_picker_layout.dart';
-import 'package:shared/src/ui/common/places/kezin_location_picker_status.dart';
-import 'package:shared/src/ui/common/places/kezin_location_picker_target.dart';
+import 'package:shared/src/features/places/presentation/widgets/common/internal/kezin_location_picker_layout.dart';
+import 'package:shared/src/features/places/presentation/widgets/common/kezin_location_picker_status.dart';
+import 'package:shared/src/features/places/presentation/widgets/common/kezin_location_picker_target.dart';
 
 /// `Product/Mobile/LocationPicker`: the full-screen picker of the Event
 /// Location or the Meeting Point in event creation (BRQ-04 S7, R6; BRQ-14

@@ -1,4 +1,4 @@
-import 'package:shared/src/navigation/admin/admin_route_contract.dart';
+import 'package:shared/src/features/admin/presentation/navigation/admin_route_contract.dart';
 
 /// Opens the staff view of one event card (BRQ-13 S4). [caseId] is set
 /// when it is opened from a case. The owning module (`admin_events`)

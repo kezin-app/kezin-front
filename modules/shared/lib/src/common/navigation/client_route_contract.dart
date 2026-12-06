@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:shared/src/navigation/pending_intent.dart';
+import 'package:shared/src/common/navigation/pending_intent.dart';
 
 /// A typed request to open a screen another client module owns.
 ///

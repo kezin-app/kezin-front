@@ -4,8 +4,8 @@ import 'dart:ui' show SemanticsRole;
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_mobile.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/src/localization/shared_localization_context_x.dart';
-import 'package:shared/src/ui/mobile/shell/internal/kezin_bottom_navigation_shape.dart';
+import 'package:shared/src/common/localization/shared_localization_context_x.dart';
+import 'package:shared/src/features/shell/presentation/widgets/mobile/internal/kezin_bottom_navigation_shape.dart';
 
 /// `Product/Mobile/BottomNavigation`: the main navigation of the mobile
 /// app and the mobile web (BRQ-01 R18: Feed · My events · ⊕ ·

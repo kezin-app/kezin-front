@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:shared/src/entities/device/user_device.dart';
+import 'package:shared/src/features/auth/domain/entities/user_device.dart';
 
 class UserSession extends Equatable {
   const UserSession({

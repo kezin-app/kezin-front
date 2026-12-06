@@ -1,4 +1,4 @@
-import 'package:shared/src/navigation/client_route_contract.dart';
+import 'package:shared/src/common/navigation/client_route_contract.dart';
 
 /// Opens the case of the user's own report or appeal with its status, the
 /// fixed deadline and the reasoned reply (BRQ-11 S2; Story 111.3). My

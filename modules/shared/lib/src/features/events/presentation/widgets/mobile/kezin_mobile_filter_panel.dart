@@ -1,8 +1,8 @@
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/src/ui/common/internal/kezin_panel_actions.dart';
-import 'package:shared/src/ui/common/internal/kezin_panel_column.dart';
-import 'package:shared/src/ui/common/internal/kezin_panel_header.dart';
+import 'package:shared/src/common/presentation/widgets/internal/kezin_panel_actions.dart';
+import 'package:shared/src/common/presentation/widgets/internal/kezin_panel_column.dart';
+import 'package:shared/src/common/presentation/widgets/internal/kezin_panel_header.dart';
 
 /// `Product/Mobile/FilterPanel`: the filter sheet of the feed and search
 /// (BRQ-03 S3).

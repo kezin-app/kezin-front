@@ -1,4 +1,4 @@
-import 'package:shared/src/navigation/admin/admin_route_contract.dart';
+import 'package:shared/src/features/admin/presentation/navigation/admin_route_contract.dart';
 
 /// Opens the counter of users from Kazakhstan (BRQ-13 A13). The owning
 /// module registers the screen when the metrics section is built; until it

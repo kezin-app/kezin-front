@@ -1,6 +1,6 @@
 import 'package:json_annotation/json_annotation.dart';
-import 'package:shared/src/entities/auth/auth_login_request.dart';
-import 'package:shared/src/models/device/user_device_model/user_device_model.dart';
+import 'package:shared/src/features/auth/data/models/user_device_model/user_device_model.dart';
+import 'package:shared/src/features/auth/domain/entities/auth_login_request.dart';
 
 part 'auth_login_request_model.g.dart';
 

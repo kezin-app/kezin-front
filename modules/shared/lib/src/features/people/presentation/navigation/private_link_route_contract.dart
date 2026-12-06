@@ -1,4 +1,4 @@
-import 'package:shared/src/navigation/client_route_contract.dart';
+import 'package:shared/src/common/navigation/client_route_contract.dart';
 
 /// Opens «Ссылка-приглашение» of the Private Event [eventId] (BRQ-07 S3,
 /// R11): create, limit, copy, share, regenerate and revoke the link. Only the

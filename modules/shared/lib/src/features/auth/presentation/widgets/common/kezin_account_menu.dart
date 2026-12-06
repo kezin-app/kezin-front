@@ -1,7 +1,7 @@
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/src/ui/common/account/kezin_account_menu_item.dart';
-import 'package:shared/src/ui/common/internal/kezin_product_fallback_width.dart';
+import 'package:shared/src/common/presentation/widgets/internal/kezin_product_fallback_width.dart';
+import 'package:shared/src/features/auth/presentation/widgets/common/kezin_account_menu_item.dart';
 
 /// `Product/Shared/AccountMenu`: the account shortcuts opened from the
 /// avatar of the web header (BRQ-12 S5, S6) or a mobile sheet.

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 // The barrel does not compile until later stories; this file is pure Dart.
-import 'package:shared/src/utils/media_url.dart';
+import 'package:shared/src/common/media/media_url.dart';
 
 void main() {
   const base = 'https://api.kezin.app/v1/';

@@ -1,8 +1,8 @@
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/src/localization/shared_localization_context_x.dart';
-import 'package:shared/src/ui/common/internal/kezin_product_fallback_width.dart';
-import 'package:shared/src/ui/common/profile/internal/kezin_attendance_meter.dart';
+import 'package:shared/src/common/localization/shared_localization_context_x.dart';
+import 'package:shared/src/common/presentation/widgets/internal/kezin_product_fallback_width.dart';
+import 'package:shared/src/features/profile/presentation/widgets/common/internal/kezin_attendance_meter.dart';
 
 /// Figma `State` of `Product/Shared/ReliabilityCard`.
 enum KezinReliabilityState {

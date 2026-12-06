@@ -3,8 +3,8 @@ import 'dart:ui' show SemanticsRole;
 
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/src/localization/shared_localization_context_x.dart';
-import 'package:shared/src/ui/common/shell/kezin_footer_link.dart';
+import 'package:shared/src/common/localization/shared_localization_context_x.dart';
+import 'package:shared/src/features/shell/presentation/widgets/common/kezin_footer_link.dart';
 
 /// The content both footers share: on `Surface` (full width) with
 /// [padding] on every side and gap 16, the content held to

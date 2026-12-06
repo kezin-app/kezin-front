@@ -1,4 +1,4 @@
-import 'package:shared/src/navigation/client_route_contract.dart';
+import 'package:shared/src/common/navigation/client_route_contract.dart';
 
 /// Why the account is being deleted (`reason` of
 /// `users_request_account_deletion`, BRQ-02 S5, A7).

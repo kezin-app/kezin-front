@@ -1,5 +1,5 @@
 import 'package:core/core.dart';
-import 'package:shared/src/navigation/client_route_contract.dart';
+import 'package:shared/src/common/navigation/client_route_contract.dart';
 
 /// Which acknowledgment a person gives before the first join or the first
 /// publication (BRQ-01 S6, contract `UserAcknowledgmentType`).

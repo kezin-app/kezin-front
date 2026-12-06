@@ -2,10 +2,10 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
-import 'package:shared/src/ui/common/places/internal/kezin_location_picker_layout.dart';
+import 'package:shared/src/features/places/presentation/widgets/common/internal/kezin_location_picker_layout.dart';
 
-import '../../../../../design_system/test/support/package_assets.dart';
-import '../../../support/product_harness.dart';
+import '../../../../../../../design_system/test/support/package_assets.dart';
+import '../../../../../support/product_harness.dart';
 
 const _title = 'Выбрать место';
 const _cancel = 'Отмена';

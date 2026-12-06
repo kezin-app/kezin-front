@@ -1,4 +1,4 @@
-import 'package:shared/src/navigation/admin/admin_route_contract.dart';
+import 'package:shared/src/features/admin/presentation/navigation/admin_route_contract.dart';
 
 /// Applies a moderation action to one user from the user's profile, without
 /// a case to start from (BRQ-13 S3 step 2, S2; Q12, D-21). The owning

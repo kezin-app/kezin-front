@@ -1,4 +1,4 @@
-import 'package:shared/src/navigation/admin/admin_route_contract.dart';
+import 'package:shared/src/features/admin/presentation/navigation/admin_route_contract.dart';
 
 /// Opens one case of the moderation queue (BRQ-13 S1 step 3). The owning
 /// module (`admin_moderation`) registers the screen; until it does, the

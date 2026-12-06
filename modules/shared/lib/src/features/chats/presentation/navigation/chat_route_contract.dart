@@ -1,4 +1,4 @@
-import 'package:shared/src/navigation/client_route_contract.dart';
+import 'package:shared/src/common/navigation/client_route_contract.dart';
 
 /// Opens the chat of the event [eventId] (BRQ-09 S1; Story 109.1): from the
 /// "Chat" entry of the event page, the chat entry of the event's item in My

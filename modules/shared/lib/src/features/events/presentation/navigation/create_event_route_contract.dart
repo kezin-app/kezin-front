@@ -1,4 +1,4 @@
-import 'package:shared/src/navigation/client_route_contract.dart';
+import 'package:shared/src/common/navigation/client_route_contract.dart';
 
 /// Opens the event creation form for the signed-in user (BRQ-04 S1, R16,
 /// A1): ⊕ of the main navigation, "Create an event" in the empty states of

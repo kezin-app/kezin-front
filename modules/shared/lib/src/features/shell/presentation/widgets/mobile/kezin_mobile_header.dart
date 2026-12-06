@@ -1,6 +1,6 @@
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/src/localization/shared_localization_context_x.dart';
+import 'package:shared/src/common/localization/shared_localization_context_x.dart';
 
 /// `Product/Mobile/Header`: the top of a main section of the app — the
 /// Kezin wordmark, an optional greeting, the city and actions.

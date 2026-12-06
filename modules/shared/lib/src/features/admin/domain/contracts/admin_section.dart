@@ -1,4 +1,4 @@
-import 'package:shared/src/navigation/admin/admin_staff_role.dart';
+import 'package:shared/src/features/admin/domain/contracts/admin_staff_role.dart';
 
 /// A section of the admin navigation (BRQ-13 4.2, R11; UX-DR1).
 ///

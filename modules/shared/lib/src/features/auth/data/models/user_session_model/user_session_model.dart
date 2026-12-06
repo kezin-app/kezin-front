@@ -1,6 +1,6 @@
 import 'package:json_annotation/json_annotation.dart';
-import 'package:shared/src/entities/sessions/user_session.dart';
-import 'package:shared/src/models/device/user_device_model/user_device_model.dart';
+import 'package:shared/src/features/auth/data/models/user_device_model/user_device_model.dart';
+import 'package:shared/src/features/auth/domain/entities/user_session.dart';
 
 part 'user_session_model.g.dart';
 

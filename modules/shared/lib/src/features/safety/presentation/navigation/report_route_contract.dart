@@ -1,4 +1,4 @@
-import 'package:shared/src/navigation/client_route_contract.dart';
+import 'package:shared/src/common/navigation/client_route_contract.dart';
 
 /// What a report is about (BRQ-11 4.7, A12). The images are identified by
 /// their media id.

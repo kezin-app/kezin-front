@@ -1,8 +1,8 @@
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/src/localization/shared_localization_context_x.dart';
-import 'package:shared/src/ui/common/internal/kezin_product_fallback_width.dart';
-import 'package:shared/src/ui/common/places/kezin_map_marker.dart';
+import 'package:shared/src/common/localization/shared_localization_context_x.dart';
+import 'package:shared/src/common/presentation/widgets/internal/kezin_product_fallback_width.dart';
+import 'package:shared/src/features/places/presentation/widgets/common/kezin_map_marker.dart';
 
 /// Figma `Target` of `Product/Shared/MapPreview`: which places of the event
 /// are shown.

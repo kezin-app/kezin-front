@@ -1,6 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/widgets.dart';
-import 'package:shared/src/utils/media_url.dart';
+import 'package:shared/src/common/media/media_url.dart';
 
 /// A cached [ImageProvider] for a media file (for example an avatar) the
 /// backend returns as [url], resolved with [resolveMediaUrl] against

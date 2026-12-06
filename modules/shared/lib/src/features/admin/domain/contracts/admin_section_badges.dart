@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:shared/src/navigation/admin/admin_section.dart';
+import 'package:shared/src/features/admin/domain/contracts/admin_section.dart';
 
 /// The counts shown as a badge on a sidebar item (for example the unread
 /// staff alerts of the moderation section, Story 202.11).

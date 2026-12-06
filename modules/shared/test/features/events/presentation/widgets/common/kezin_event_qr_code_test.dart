@@ -3,11 +3,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:qr/qr.dart';
 import 'package:shared/shared.dart';
-import 'package:shared/src/ui/common/events/internal/kezin_qr_painter.dart';
+import 'package:shared/src/features/events/presentation/widgets/common/internal/kezin_qr_painter.dart';
 
-import '../../../../../design_system/test/support/package_assets.dart';
-import '../../../support/pixel_probe.dart';
-import '../../../support/product_harness.dart';
+import '../../../../../../../design_system/test/support/package_assets.dart';
+import '../../../../../support/pixel_probe.dart';
+import '../../../../../support/product_harness.dart';
 
 /// An opaque check-in token, as the backend would issue it.
 const _token = 'kz1.ev_8f3a2c.3b9d71e04c';

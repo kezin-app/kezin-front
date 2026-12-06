@@ -1,9 +1,9 @@
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/src/ui/common/internal/kezin_panel_actions.dart';
-import 'package:shared/src/ui/common/internal/kezin_panel_column.dart';
-import 'package:shared/src/ui/common/internal/kezin_panel_header.dart';
-import 'package:shared/src/ui/common/internal/kezin_product_fallback_width.dart';
+import 'package:shared/src/common/presentation/widgets/internal/kezin_panel_actions.dart';
+import 'package:shared/src/common/presentation/widgets/internal/kezin_panel_column.dart';
+import 'package:shared/src/common/presentation/widgets/internal/kezin_panel_header.dart';
+import 'package:shared/src/common/presentation/widgets/internal/kezin_product_fallback_width.dart';
 
 /// `Product/Desktop/FilterPanel`: the filter side panel of the desktop
 /// layouts — the Web Admin user list with `KezinAdminUserFilterContent`

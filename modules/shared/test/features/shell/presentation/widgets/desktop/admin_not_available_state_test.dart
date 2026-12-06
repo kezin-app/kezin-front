@@ -3,8 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/admin_navigation.dart';
 import 'package:shared/ui_desktop.dart';
 
-import '../../../../../design_system/test/support/package_assets.dart';
-import '../../../support/shell_harness.dart';
+import '../../../../../../../design_system/test/support/package_assets.dart';
+import '../../../../../support/shell_harness.dart';
 
 void main() {
   usePackageAssets();

@@ -1,7 +1,7 @@
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/src/ui/common/shell/internal/kezin_footer_content.dart';
-import 'package:shared/src/ui/common/shell/kezin_footer_link.dart';
+import 'package:shared/src/features/shell/presentation/widgets/common/internal/kezin_footer_content.dart';
+import 'package:shared/src/features/shell/presentation/widgets/common/kezin_footer_link.dart';
 
 /// `Product/Desktop/Footer`: the footer of the public web pages from 1024
 /// wide (landing, rules, about); not used in the app or the admin.

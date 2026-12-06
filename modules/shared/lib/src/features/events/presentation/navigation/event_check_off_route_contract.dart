@@ -1,4 +1,4 @@
-import 'package:shared/src/navigation/client_route_contract.dart';
+import 'package:shared/src/common/navigation/client_route_contract.dart';
 
 /// Opens «Кто был» (BRQ-06 S2, Story 108.4) of the event [eventId] for its
 /// Organizer: tick who came, untick mistakes, read-only after end + 24 h.

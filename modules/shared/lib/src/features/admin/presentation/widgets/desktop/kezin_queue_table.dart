@@ -1,8 +1,8 @@
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/src/ui/desktop/moderation/kezin_deadline_badge.dart';
-import 'package:shared/src/ui/desktop/moderation/kezin_queue_row.dart';
+import 'package:shared/src/features/admin/presentation/widgets/desktop/kezin_deadline_badge.dart';
+import 'package:shared/src/features/admin/presentation/widgets/desktop/kezin_queue_row.dart';
 
 /// The texts of `KezinQueueTable` that are not row data: the table's name for
 /// screen readers, the column titles and the dash for an empty value.

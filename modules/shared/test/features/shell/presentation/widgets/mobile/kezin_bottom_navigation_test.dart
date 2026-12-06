@@ -5,11 +5,11 @@ import 'package:design_system/ui_mobile.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/src/ui/mobile/shell/internal/kezin_bottom_navigation_shape.dart';
+import 'package:shared/src/features/shell/presentation/widgets/mobile/internal/kezin_bottom_navigation_shape.dart';
 import 'package:shared/ui_mobile.dart';
 
-import '../../../../../design_system/test/support/package_assets.dart';
-import '../../../support/shell_harness.dart';
+import '../../../../../../../design_system/test/support/package_assets.dart';
+import '../../../../../support/shell_harness.dart';
 
 const _dot = KezinBadge.dot(
   size: KezinBadgeSize.small,

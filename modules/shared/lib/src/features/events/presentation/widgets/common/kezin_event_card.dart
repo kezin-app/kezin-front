@@ -1,9 +1,9 @@
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/src/localization/shared_localization_context_x.dart';
-import 'package:shared/src/ui/common/events/internal/kezin_ticket_perforation.dart';
-import 'package:shared/src/ui/common/internal/kezin_product_cover.dart';
-import 'package:shared/src/ui/common/internal/kezin_product_fallback_width.dart';
+import 'package:shared/src/common/localization/shared_localization_context_x.dart';
+import 'package:shared/src/common/presentation/widgets/internal/kezin_product_cover.dart';
+import 'package:shared/src/common/presentation/widgets/internal/kezin_product_fallback_width.dart';
+import 'package:shared/src/features/events/presentation/widgets/common/internal/kezin_ticket_perforation.dart';
 
 /// Figma `Status` of `Product/Shared/EventCard`, extended with the join
 /// states of BRQ-05 (decision E2); each has the tone of the stub status

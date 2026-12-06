@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
-import 'package:shared/src/entities/guest/guest_choices.dart';
+import 'package:shared/src/features/guest/domain/entities/guest_choices.dart';
 
 /// The guest's onboarding state on the device (BRQ-01 S1, R2): whether the
 /// onboarding was shown (finished or skipped) and the choices made. It is

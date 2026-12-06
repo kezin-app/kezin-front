@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:shared/src/entities/auth/user_phone_number.dart';
+import 'package:shared/src/features/auth/domain/entities/user_phone_number.dart';
 
 class UserProfile extends Equatable {
   const UserProfile({

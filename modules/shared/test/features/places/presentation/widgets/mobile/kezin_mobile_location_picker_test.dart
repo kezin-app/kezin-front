@@ -4,9 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 import 'package:shared/ui_mobile.dart';
 
-import '../../../../../design_system/test/support/package_assets.dart';
-import '../../../support/product_harness.dart';
-import '../../common/places/location_picker_cases.dart';
+import '../../../../../../../design_system/test/support/package_assets.dart';
+import '../../../../../support/product_harness.dart';
+import '../common/location_picker_cases.dart';
 
 void main() {
   usePackageAssets();

@@ -1,6 +1,6 @@
 import 'package:core/core.dart';
-import 'package:shared/src/entities/catalogs/catalog_category.dart';
-import 'package:shared/src/entities/catalogs/catalog_city.dart';
+import 'package:shared/src/features/catalogs/domain/entities/catalog_category.dart';
+import 'package:shared/src/features/catalogs/domain/entities/catalog_city.dart';
 
 /// The read-only catalogs of cities and categories (contract
 /// `catalogs_list_cities`, `catalogs_list_categories`), shared by the

@@ -31,25 +31,33 @@ tests stay with their owning package.
 ### UI folder layout
 
 Base components live in `modules/design_system/lib/src/` and product
-components in `modules/shared/lib/src/ui/`, split by platform first, then by
-category (base) or domain (product):
+components in `modules/shared/lib/src/features/<feature>/presentation/widgets/`,
+split by platform first, then by category (base) or kept flat per feature
+(product). `shared` is laid out like a feature module:
+`lib/src/features/<feature>/{data,domain,presentation}` (only folders with real
+code), plus `lib/src/common/` for code used by several features. Features in
+`shared` never import each other; a contract two features need moves to
+`common` (checked by the `common_feature_import` / `cross_feature_import`
+lints). Route contracts live in `presentation/navigation/`, trackers, gates and
+hooks in `domain/contracts/`:
 
 - `design_system/lib/src/foundation/<category>/`: tokens, theme, icons,
   illustrations, assets and extensions.
 - `design_system/lib/src/{common,mobile,desktop}/<category>/` and
-  `shared/lib/src/ui/{common,mobile,desktop}/<domain>/`: `common` holds
+  `shared/lib/src/features/<feature>/presentation/widgets/{common,mobile,desktop}/`:
+  `common` holds
   adaptive components (both platforms, or a switch at the breakpoint),
   `mobile` and `desktop` hold platform-only components. The Figma name or
   platform frame (`Mobile/…`, `Desktop/…`, `Product/Mobile/…`) decides the
   platform; otherwise the behaviour does.
 - `internal/` folders sit next to the components that own them. Internals
   used across categories or platforms go to `common/<category>/internal/`
-  (base) or `ui/common/internal/` (product).
+  (base) or `shared/lib/src/common/presentation/widgets/internal/` (product).
 - Import rule: `common` may import `mobile` and `desktop`; `mobile` and
   `desktop` never import each other (checked by
   `test/tool/validation/ui_platform_imports_test.dart`).
 - Barrels: `design_system.dart` exports foundation + common, `shared.dart`
-  exports the non-UI code + `ui/common`; each package adds `ui_mobile.dart`
+  exports the non-UI code + every feature's `widgets/common`; each package adds `ui_mobile.dart`
   and `ui_desktop.dart` for its platform folders. The overall barrel never
   exports mobile or desktop, and no barrel re-exports another; import the
   platform barrel only where a platform component is used. The
