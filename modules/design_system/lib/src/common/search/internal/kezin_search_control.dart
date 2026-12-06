@@ -78,6 +78,8 @@ class _KezinSearchControlState extends State<KezinSearchControl> {
         onExit: (_) => _setHovered(false),
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
+          // Only widens the target: the text field is the one node.
+          excludeFromSemantics: true,
           onTap: enabled ? widget.focusNode.requestFocus : null,
           child: DecoratedBox(
             decoration: ShapeDecoration(
