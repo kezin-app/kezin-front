@@ -69,6 +69,13 @@ class ChatLiveMembershipRevoked extends ChatLiveEvent {
   const ChatLiveMembershipRevoked();
 }
 
+/// The socket was closed with 4403: the account may not use chats (it left
+/// the active status, or the session is restricted). The socket does not
+/// reconnect; a send answers the restriction (BRQ-09 A7).
+class ChatLiveAccountRestricted extends ChatLiveEvent {
+  const ChatLiveAccountRestricted();
+}
+
 /// The unread count of a chat of the user changed (BRQ-09 R8; Story 109.3).
 class ChatLiveUnreadChanged extends ChatLiveEvent {
   const ChatLiveUnreadChanged({
