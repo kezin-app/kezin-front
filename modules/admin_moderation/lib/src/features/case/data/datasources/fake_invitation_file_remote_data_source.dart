@@ -1,5 +1,4 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_moderation/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_case_replies.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_invitation_files.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_report_seed.dart';

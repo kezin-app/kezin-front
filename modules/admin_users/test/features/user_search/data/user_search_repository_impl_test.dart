@@ -1,5 +1,4 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_users/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_users/src/common/domain/entities/admin_user_status.dart';
 import 'package:admin_users/src/features/user_search/data/datasources/user_search_remote_data_source.dart';
 import 'package:admin_users/src/features/user_search/data/models/user_search_remote_request.dart';
@@ -107,7 +106,6 @@ void main() {
     when(() => source.listUsers(any())).thenThrow(
       fakeAdminApiError(
         path: '/v1/admin/users',
-        method: 'GET',
         statusCode: 403,
         errorCode: 'FORBIDDEN',
       ),

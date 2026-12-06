@@ -1,5 +1,4 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_compliance/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_compliance/src/common/data/fakes/fake_log_seed.dart';
 import 'package:admin_compliance/src/features/access_log/data/datasources/access_log_remote_data_source.dart';
 import 'package:flutter/foundation.dart';
@@ -63,7 +62,6 @@ class FakeAccessLogRemoteDataSource implements AccessLogRemoteDataSource {
     if (staff == null) {
       throw fakeAdminApiError(
         path: _path,
-        method: 'GET',
         statusCode: 401,
         errorCode: 'UNAUTHORIZED',
       );
@@ -72,7 +70,6 @@ class FakeAccessLogRemoteDataSource implements AccessLogRemoteDataSource {
         staff.role != AdminStaffRole.admin) {
       throw fakeAdminApiError(
         path: _path,
-        method: 'GET',
         statusCode: 403,
         errorCode: 'FORBIDDEN',
       );

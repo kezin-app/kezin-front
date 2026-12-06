@@ -1,5 +1,4 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_compliance/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_compliance/src/features/incidents/data/datasources/incident_remote_data_source.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
@@ -80,7 +79,6 @@ class FakeIncidentRemoteDataSource implements IncidentRemoteDataSource {
     if (!const ['discovered_at', 'authority_due_at'].contains(sortKey)) {
       throw fakeAdminApiError(
         path: _path,
-        method: 'GET',
         statusCode: 422,
         errorCode: 'INVALID_SORT_KEY',
       );

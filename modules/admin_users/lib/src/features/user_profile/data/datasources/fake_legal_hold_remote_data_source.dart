@@ -1,5 +1,4 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_users/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_users/src/common/data/fakes/fake_user_seed.dart';
 import 'package:admin_users/src/common/data/fakes/fake_users_store.dart';
 import 'package:admin_users/src/features/user_profile/data/datasources/legal_hold_remote_data_source.dart';

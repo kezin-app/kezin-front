@@ -1,5 +1,4 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_moderation/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_moderation/src/features/case/data/datasources/event_review_remote_data_source.dart';
 import 'package:admin_moderation/src/features/case/data/models/event_review_remote_response.dart';
 import 'package:admin_moderation/src/features/case/data/repositories/event_review_repository_impl.dart';
@@ -103,7 +102,6 @@ void main() {
     when(() => source.getEventReview(any())).thenThrow(
       fakeAdminApiError(
         path: '/v1/admin/events/x',
-        method: 'GET',
         statusCode: 404,
         errorCode: 'EVENT_NOT_FOUND',
       ),

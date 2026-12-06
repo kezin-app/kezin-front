@@ -1,5 +1,4 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_moderation/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_moderation/src/features/case/data/datasources/appeal_remote_data_source.dart';
 import 'package:admin_moderation/src/features/case/data/datasources/automated_decision_remote_data_source.dart';
 import 'package:admin_moderation/src/features/case/data/datasources/fake_case_remote_data_source.dart';
@@ -157,7 +156,6 @@ void main() {
       when(() => source.listForUser(any())).thenThrow(
         fakeAdminApiError(
           path: '/v1/admin/reports/automated-decisions',
-          method: 'GET',
           statusCode: 403,
           errorCode: 'FORBIDDEN',
         ),

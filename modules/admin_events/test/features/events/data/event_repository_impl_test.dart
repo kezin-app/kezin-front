@@ -1,5 +1,5 @@
+import 'package:admin_api/admin_api.dart';
 import 'package:admin_api/admin_api.dart' as api;
-import 'package:admin_events/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_events/src/common/data/fakes/fake_event_seed.dart';
 import 'package:admin_events/src/features/events/data/datasources/event_remote_data_source.dart';
 import 'package:admin_events/src/features/events/data/repositories/event_repository_impl.dart';
@@ -106,7 +106,6 @@ void main() {
     when(() => source.get(any())).thenThrow(
       fakeAdminApiError(
         path: '/v1/admin/events/x',
-        method: 'GET',
         statusCode: 404,
         errorCode: 'EVENT_NOT_FOUND',
       ),

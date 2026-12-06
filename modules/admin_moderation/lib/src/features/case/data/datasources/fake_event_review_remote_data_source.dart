@@ -1,5 +1,4 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_moderation/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_event_reviews.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_report_seed.dart';
 import 'package:admin_moderation/src/features/case/data/datasources/event_review_remote_data_source.dart';
@@ -56,7 +55,6 @@ class FakeEventReviewRemoteDataSource implements EventReviewRemoteDataSource {
     if (spec == null || item == null) {
       throw fakeAdminApiError(
         path: '/v1/admin/events/$eventId',
-        method: 'GET',
         statusCode: 404,
         errorCode: 'EVENT_NOT_FOUND',
       );
