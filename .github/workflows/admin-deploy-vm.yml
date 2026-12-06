@@ -1,0 +1,110 @@
+name: Admin Deploy to VM
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "admin-vm-dev-*"
+
+permissions:
+  contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
+concurrency:
+  group: admin-deploy-vm-development
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and deploy Admin to the development VM
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: development
+    steps:
+      - name: Check out source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Set up Admin Flutter
+        uses: ./.github/actions/setup-admin-flutter
+
+      - name: Build Admin web
+        working-directory: apps/admin_app
+        env:
+          API_URL: ${{ vars.ADMIN_VM_API_URL }}
+        run: |
+          set -euo pipefail
+          [[ "${API_URL}" =~ ^https://[A-Za-z0-9.-]+$ ]] || {
+            echo "::error::ADMIN_VM_API_URL must be an https URL without a path."
+            exit 1
+          }
+          flutter build web --release \
+            --dart-define="API_URL=${API_URL}" \
+            --dart-define="FLAVOR=development" \
+            --dart-define="USE_FAKE_BACKEND=false" \
+            --dart-define="ENABLE_LOGGING=false" \
+            --dart-define="ENABLE_ANALYTICS=false" \
+            --dart-define="ENABLE_CRASHLYTICS=false"
+          printf '{"source_sha":"%s","release_tag":"%s"}\n' \
+            "${GITHUB_SHA}" "${GITHUB_REF_NAME}" >build/web/release.json
+          tar --create --gzip --file="${RUNNER_TEMP}/admin-web.tar.gz" --directory=build/web .
+
+      - name: Prepare SSH
+        env:
+          VM_SSH_KNOWN_HOSTS: ${{ secrets.VM_SSH_KNOWN_HOSTS }}
+          VM_SSH_PRIVATE_KEY: ${{ secrets.VM_SSH_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          install -d -m 0700 ~/.ssh
+          printf '%s\n' "${VM_SSH_PRIVATE_KEY}" >~/.ssh/deploy_key
+          chmod 0600 ~/.ssh/deploy_key
+          printf '%s\n' "${VM_SSH_KNOWN_HOSTS}" >~/.ssh/known_hosts
+          chmod 0644 ~/.ssh/known_hosts
+
+      - name: Publish to the VM
+        env:
+          VM_HOST: ${{ secrets.VM_HOST }}
+          VM_USER: ${{ secrets.VM_USER }}
+        run: |
+          set -euo pipefail
+          remote="${VM_USER}@${VM_HOST}"
+          ssh_options=(-i ~/.ssh/deploy_key -o BatchMode=yes -o StrictHostKeyChecking=yes)
+          scp "${ssh_options[@]}" "${RUNNER_TEMP}/admin-web.tar.gz" "${remote}:/tmp/admin-web.tar.gz"
+          # shellcheck disable=SC2029
+          ssh "${ssh_options[@]}" "${remote}" "sudo GITHUB_SHA_REMOTE=${GITHUB_SHA} bash -s" <<'REMOTE'
+          set -euo pipefail
+          admin_directory="/opt/kezin-back-development/admin"
+          release="${GITHUB_SHA_REMOTE}"
+          [[ -d "${admin_directory}" ]] || { echo "Deploy the backend first." >&2; exit 1; }
+          target="${admin_directory}/releases/${release}"
+          install -d -m 0755 "${target}"
+          tar --extract --gzip --file=/tmp/admin-web.tar.gz --directory="${target}"
+          test -f "${target}/index.html"
+          ln -sfn "releases/${release}" "${admin_directory}/current.new"
+          mv -T "${admin_directory}/current.new" "${admin_directory}/current"
+          ls -1dt "${admin_directory}"/releases/* | tail -n +4 | xargs -r rm -rf --
+          rm -f /tmp/admin-web.tar.gz
+          REMOTE
+
+      - name: Check public admin
+        env:
+          ADMIN_URL: ${{ vars.ADMIN_VM_PUBLIC_URL }}
+        run: |
+          set -euo pipefail
+          [[ -n "${ADMIN_URL}" ]] || {
+            echo "ADMIN_VM_PUBLIC_URL is not set; skipping the public check."
+            exit 0
+          }
+          for _ in $(seq 1 12); do
+            if curl --fail --silent --show-error "${ADMIN_URL}/release.json" \
+              | jq -e --arg sha "${GITHUB_SHA}" '.source_sha == $sha' >/dev/null; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::The admin at ${ADMIN_URL} does not serve this release."
+          exit 1
