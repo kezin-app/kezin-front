@@ -26,6 +26,7 @@ class AdminApiPackageModule extends _i526.MicroPackageModule {
       () => adminApiModule.adminApiDio(
         gh<_i494.ApiRequestHeadersProvider>(),
         gh<_i464.StaffAccessTokenStore>(),
+        gh<_i494.Talker>(),
       ),
       instanceName: 'adminApiDio',
     );

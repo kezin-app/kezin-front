@@ -1,5 +1,6 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_moderation/src/features/case/data/models/case_list_remote_request.dart';
+import 'package:injectable/injectable.dart';
 
 /// `admin_reports_get_case`, `admin_reports_list_cases` and
 /// `admin_reports_assign_case`: answers with the response or throws what
@@ -21,10 +22,10 @@ abstract class CaseRemoteDataSource {
   });
 }
 
-/// The data source on the generated `/v1/admin` client. Not registered
-/// yet: the reports backend does not exist, so `FakeCaseRemoteDataSource`
-/// serves [CaseRemoteDataSource]. When the backend exists, register this
-/// one (`@Singleton(as: CaseRemoteDataSource)`) and drop the fake.
+/// The data source on the generated `/v1/admin` client. Registered for
+/// `AdminBackend.realEnvironment`; the seeded fake serves the same interface
+/// for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
+@LazySingleton(as: CaseRemoteDataSource, env: [AdminBackend.realEnvironment])
 class CaseRemoteDataSourceImpl implements CaseRemoteDataSource {
   CaseRemoteDataSourceImpl(this._api);
 

@@ -24,7 +24,10 @@ import 'package:injectable/injectable.dart';
 /// The seed holds single cases of every kind, an objection, a case group
 /// (`case_group_id`, D-36), an invitation file, overdue and 80 % items, and
 /// 20 more reports so the queue has two pages. Every staff role is let in.
-@Singleton(as: QueueRemoteDataSource)
+@Singleton(
+  as: QueueRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakeQueueRemoteDataSource implements QueueRemoteDataSource {
   FakeQueueRemoteDataSource(
     FakeCaseAssignments assignments,

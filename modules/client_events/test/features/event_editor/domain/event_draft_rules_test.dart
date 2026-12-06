@@ -1,7 +1,7 @@
+import 'package:client_events/src/common/time/almaty_wall_time.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/draft_photo.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft_options.dart';
-import 'package:client_events/src/features/event_editor/domain/rules/almaty_time.dart';
 import 'package:client_events/src/features/event_editor/domain/rules/event_draft_rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -320,9 +320,9 @@ void main() {
   group('Almaty time', () {
     test('is UTC+5 both ways', () {
       final utc = DateTime.utc(2026, 12, 5, 8);
-      final wall = toAlmatyWallTime(utc);
+      final wall = almatyWallTime(utc);
       expect(wall, DateTime(2026, 12, 5, 13));
-      expect(fromAlmatyWallTime(wall), utc);
+      expect(fromAlmatyWall(wall), utc);
     });
   });
 }

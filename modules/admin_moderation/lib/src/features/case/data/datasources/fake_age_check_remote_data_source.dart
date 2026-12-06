@@ -16,7 +16,10 @@ import 'package:shared/admin_navigation.dart';
 /// missing rule or reason (`ADMIN_REPORT_RULE_REQUIRED`), then keeps the
 /// outcome in [FakeCaseActions], so the fake case shows it. "Refuted" also
 /// writes the `restore` that reverts the suspension (BRQ-13 A7).
-@Singleton(as: AgeCheckRemoteDataSource)
+@Singleton(
+  as: AgeCheckRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakeAgeCheckRemoteDataSource implements AgeCheckRemoteDataSource {
   FakeAgeCheckRemoteDataSource(
     CaseRemoteDataSource cases,

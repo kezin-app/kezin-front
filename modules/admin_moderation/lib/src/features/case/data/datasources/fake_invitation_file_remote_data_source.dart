@@ -25,7 +25,10 @@ import 'package:shared/admin_navigation.dart';
 /// (`ADMIN_REPORT_TEMPLATE_NOT_FOUND`), then answers every member case with
 /// the template text, "Action taken" or "No violation found" (R15), each
 /// stored separately in [FakeCaseReplies], so the queue and the cases agree.
-@Singleton(as: InvitationFileRemoteDataSource)
+@Singleton(
+  as: InvitationFileRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakeInvitationFileRemoteDataSource
     implements InvitationFileRemoteDataSource {
   FakeInvitationFileRemoteDataSource(

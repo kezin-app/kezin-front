@@ -1,4 +1,5 @@
 import 'package:admin_api/admin_api.dart';
+import 'package:injectable/injectable.dart';
 
 /// `admin_notifications_list_staff_alerts` and
 /// `admin_notifications_mark_staff_alert_read`: answers with the generated
@@ -13,11 +14,13 @@ abstract class StaffAlertRemoteDataSource {
   Future<AdminStaffAlert> markRead(String alertId);
 }
 
-/// The data source on the generated `/v1/admin` client. Not registered yet:
-/// the notifications backend does not serve staff alerts, so
-/// `FakeStaffAlertRemoteDataSource` serves [StaffAlertRemoteDataSource].
-/// When the backend exists, register this one
-/// (`@Singleton(as: StaffAlertRemoteDataSource)`) and drop the fake.
+/// The data source on the generated `/v1/admin` client. Registered for
+/// `AdminBackend.realEnvironment`; the seeded fake serves the same interface
+/// for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
+@LazySingleton(
+  as: StaffAlertRemoteDataSource,
+  env: [AdminBackend.realEnvironment],
+)
 class StaffAlertRemoteDataSourceImpl implements StaffAlertRemoteDataSource {
   StaffAlertRemoteDataSourceImpl(this._api);
 

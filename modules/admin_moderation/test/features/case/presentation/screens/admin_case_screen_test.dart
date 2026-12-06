@@ -680,12 +680,15 @@ void main() {
       answer(Right(openedCase(caseDetail())));
       await pump(tester);
       expect(find.text('Unassigned'), findsOneWidget);
+      // The reload after the assignment brings the server's case.
+      answer(Right(openedCase(caseDetail(assignee: moderatorRef))));
 
       await tester.tap(find.text('Assign to me'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
       await tester.pump(const Duration(milliseconds: 100));
 
+      verify(() => getCase(const GetCaseParams('case-1'))).called(2);
       expect(find.text('Moderator'), findsWidgets);
       expect(find.text('Assigned to Moderator.'), findsOneWidget);
       // Nobody to unassign before; now there is.

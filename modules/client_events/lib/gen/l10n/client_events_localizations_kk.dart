@@ -782,6 +782,10 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
       'Қазір іс-шараға қосылу мүмкін емес.';
 
   @override
+  String get eventActionErrorConfirmationWindow =>
+      'Қатысуды тек басталуға дейінгі соңғы 24 сағатта растауға болады.';
+
+  @override
   String get eventActionErrorOrganizer => 'Бұл іс-шараны сіз ұйымдастырасыз.';
 
   @override
@@ -1425,6 +1429,9 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String invitationReported(String number) {
     return 'Шағым жіберілді. Өтініш $number';
   }
+
+  @override
+  String get invitationBlockSender => 'Бұғаттау';
 
   @override
   String get invitationGone => 'Бұл шақыру енді жарамсыз.';

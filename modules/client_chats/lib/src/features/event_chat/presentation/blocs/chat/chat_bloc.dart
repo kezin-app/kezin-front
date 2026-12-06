@@ -147,6 +147,10 @@ class ChatBloc extends Bloc<ChatEvent, ChatBlocState> {
             ),
           ),
         );
+      case ChatLiveAccountRestricted():
+        // The account may not use chats: live updates stop and the screen
+        // stays; a send answers the restriction with its end date.
+        await _stopLive();
       case ChatLiveConnected() ||
           ChatLiveDisconnected() ||
           ChatLiveUnreadChanged():

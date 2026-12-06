@@ -1,4 +1,5 @@
 import 'package:admin_api/admin_api.dart';
+import 'package:injectable/injectable.dart';
 
 /// `admin_analytics_get_kz_user_count_summary`,
 /// `admin_analytics_list_kz_user_counts` and
@@ -19,11 +20,13 @@ abstract class UserCountsRemoteDataSource {
   Future<String> exportCsv({required String from, required String to});
 }
 
-/// The data source on the generated `/v1/admin` client. Not registered yet:
-/// the analytics backend does not serve the counter, so
-/// `FakeUserCountsRemoteDataSource` serves [UserCountsRemoteDataSource]. When
-/// the backend exists, register this one
-/// (`@Singleton(as: UserCountsRemoteDataSource)`) and drop the fake.
+/// The data source on the generated `/v1/admin` client. Registered for
+/// `AdminBackend.realEnvironment`; the seeded fake serves the same interface
+/// for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
+@LazySingleton(
+  as: UserCountsRemoteDataSource,
+  env: [AdminBackend.realEnvironment],
+)
 class UserCountsRemoteDataSourceImpl implements UserCountsRemoteDataSource {
   UserCountsRemoteDataSourceImpl(this._api);
 

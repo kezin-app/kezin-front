@@ -169,6 +169,11 @@ keyboard sets `excludeFromSemantics: true`. Screen widget tests call
 `expectAccessibilityGuidelines` from
 `modules/design_system/test/support/accessibility_guidelines.dart` and
 render at 200 % text on a 360 dp width without overflow.
+Admin modules (`admin_*`): the generated `admin_api` client exports models
+whose names can match a domain type (for example `StaffRole` in `admin_auth`).
+When both are needed, import the client as
+`import 'package:admin_api/admin_api.dart' as api;` and write `api.StaffRole`;
+do not rename the domain type or the generated model.
 Never write methods or functions that return a widget (e.g.
 `Widget _buildHeader()`); extract a widget class instead, `const` where
 possible. Strict, no exceptions except `build`, builder callbacks

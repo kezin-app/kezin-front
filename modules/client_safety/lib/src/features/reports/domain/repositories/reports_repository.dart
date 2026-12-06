@@ -29,5 +29,8 @@ abstract interface class ReportsRepository {
   FutureEither<AutomatedDecision> getAutomatedDecision(String decisionId);
 
   /// `reports_create_appeal`: a linked appeal case with its own deadline.
-  FutureEither<ReportReceipt> createAppeal(AppealDraft draft);
+  FutureEither<ReportReceipt> createAppeal(
+    AppealDraft draft,
+    List<String> evidenceMediaIds,
+  );
 }

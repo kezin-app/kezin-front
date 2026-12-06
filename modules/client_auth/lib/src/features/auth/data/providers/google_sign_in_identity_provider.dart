@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:client_auth/src/features/auth/domain/entities/identity_provider.dart';
+import 'package:client_auth/src/features/auth/data/providers/google_client_ids.dart';
 import 'package:client_auth/src/features/auth/domain/failures/provider_sign_in_failure.dart';
 import 'package:client_auth/src/features/auth/domain/providers/google_identity_provider.dart';
 import 'package:core/core.dart';
@@ -15,11 +16,14 @@ import 'package:injectable/injectable.dart';
 /// the provider is not offered.
 @Singleton(as: GoogleIdentityProvider)
 class GoogleSignInIdentityProvider implements GoogleIdentityProvider {
+  GoogleSignInIdentityProvider(this._clientIds);
+
+  final GoogleClientIds _clientIds;
   Future<void>? _initialization;
 
-  static String get _iosClientId => Env.googleSignIn.iosClientId;
+  String get _iosClientId => _clientIds.ios;
 
-  static String get _serverClientId => Env.googleSignIn.serverClientId;
+  String get _serverClientId => _clientIds.server;
 
   @override
   Either<Failure, bool> get isAvailable {

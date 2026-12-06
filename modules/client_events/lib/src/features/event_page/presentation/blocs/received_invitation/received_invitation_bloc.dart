@@ -77,6 +77,7 @@ class ReceivedInvitationBloc
           invitation: null,
           running: null,
           caseNumber: caseNumber,
+          reportedInvitation: invitation,
           reportSerial: state.reportSerial + 1,
         ),
       ),

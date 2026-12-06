@@ -10,7 +10,10 @@ import 'package:injectable/injectable.dart';
 /// (BRQ-11 S4, R7), each with the metric that crossed its threshold. A
 /// decision lifted in [FakeAppeals] (by an upheld appeal or by the
 /// `lift_automated_decision` action) shows lifted with its time and reason.
-@Singleton(as: AutomatedDecisionRemoteDataSource)
+@Singleton(
+  as: AutomatedDecisionRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakeAutomatedDecisionRemoteDataSource
     implements AutomatedDecisionRemoteDataSource {
   FakeAutomatedDecisionRemoteDataSource(FakeAppeals appeals)

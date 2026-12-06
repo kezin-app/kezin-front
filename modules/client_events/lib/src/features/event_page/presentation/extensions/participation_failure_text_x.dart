@@ -14,9 +14,10 @@ extension ParticipationFailureTextX on Failure {
         ParticipationFailureReason.restrictionNotMet =>
           l10n.eventActionErrorRestriction,
         ParticipationFailureReason.notJoinable ||
-        ParticipationFailureReason.waitlistNotApplicable ||
-        ParticipationFailureReason.confirmationWindow =>
+        ParticipationFailureReason.waitlistNotApplicable =>
           l10n.eventActionErrorNotJoinable,
+        ParticipationFailureReason.confirmationWindow =>
+          l10n.eventActionErrorConfirmationWindow,
         ParticipationFailureReason.organizerCannotJoin =>
           l10n.eventActionErrorOrganizer,
         ParticipationFailureReason.joinRightRequired =>

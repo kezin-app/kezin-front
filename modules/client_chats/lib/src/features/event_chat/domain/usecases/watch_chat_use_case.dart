@@ -49,7 +49,10 @@ class WatchChatUseCase
         final missed = await _catchUp(params);
         if (missed.isNotEmpty) yield Right(ChatLiveCaughtUp(missed));
       }
-      if (event is ChatLiveMembershipRevoked) return;
+      if (event is ChatLiveMembershipRevoked ||
+          event is ChatLiveAccountRestricted) {
+        return;
+      }
     }
   }
 

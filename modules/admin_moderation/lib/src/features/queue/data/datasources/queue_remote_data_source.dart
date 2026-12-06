@@ -1,5 +1,6 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_moderation/src/features/queue/data/models/queue_remote_request.dart';
+import 'package:injectable/injectable.dart';
 
 /// `admin_reports_list_queue`: answers with the page or throws what the
 /// generated client throws (a `DioException`).
@@ -9,10 +10,10 @@ abstract class QueueRemoteDataSource {
   );
 }
 
-/// The data source on the generated `/v1/admin` client. Not registered
-/// yet: the reports backend does not exist, so `FakeQueueRemoteDataSource`
-/// serves [QueueRemoteDataSource]. When the backend exists, register this
-/// one (`@Singleton(as: QueueRemoteDataSource)`) and drop the fake.
+/// The data source on the generated `/v1/admin` client. Registered for
+/// `AdminBackend.realEnvironment`; the seeded fake serves the same interface
+/// for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
+@LazySingleton(as: QueueRemoteDataSource, env: [AdminBackend.realEnvironment])
 class QueueRemoteDataSourceImpl implements QueueRemoteDataSource {
   QueueRemoteDataSourceImpl(this._api);
 
