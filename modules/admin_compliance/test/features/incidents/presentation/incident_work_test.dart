@@ -19,6 +19,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../../helpers/accessibility.dart';
 import '../../../helpers/incident_fixtures.dart';
 import '../../../helpers/log_fixtures.dart';
 import '../../../helpers/pump_compliance.dart';
@@ -489,6 +490,19 @@ void main() {
     CloseIncidentParams closeParams() =>
         verify(() => close(captureAny())).captured.single
             as CloseIncidentParams;
+
+    testWidgets('the close dialog meets the WCAG 2.2 AA guidelines', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        incident(summary: breach, checklist: checklist(done: 5)),
+      );
+      await tester.tap(button('Close incident'));
+      await settle(tester);
+
+      await expectMeetsWcagAa(tester);
+    });
 
     testWidgets('closes a breach with its root cause and fix', (tester) async {
       final closed = incident(

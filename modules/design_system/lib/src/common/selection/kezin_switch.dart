@@ -14,7 +14,7 @@ import 'package:material_ui/material_ui.dart';
 /// opposite of [selected]. With a [label] the row
 /// fills its parent and is the tap target; without one the control is
 /// 64 × 48 and [semanticLabel] names it.
-class KezinSwitch extends StatelessWidget {
+class KezinSwitch extends StatefulWidget {
   const KezinSwitch({
     required this.selected,
     required this.onChanged,
@@ -49,21 +49,32 @@ class KezinSwitch extends StatelessWidget {
   /// Accessible name when there is no [label].
   final String? semanticLabel;
 
+  @override
+  State<KezinSwitch> createState() => _KezinSwitchState();
+}
+
+class _KezinSwitchState extends State<KezinSwitch> {
   /// Half the distance between the Off and On thumb centres, which sit
   /// half a track height in from each end.
   static const double _halfTravel =
       (KezinSize.switchTrackWidth - KezinSize.switchTrackHeight) / 2;
 
+  double _dragOffset = 0;
+
   @override
   Widget build(BuildContext context) => KezinSelectionControl(
-    availability: availability,
-    onActivate: () => onChanged(!selected),
+    availability: widget.availability,
+    onActivate: () => widget.onChanged(!widget.selected),
+    onDragUpdate: (distance) => setState(() => _dragOffset = distance),
     onDragEnd: (distance) {
       // Toggle only past half the thumb travel, away from the current side.
-      if (!selected && distance >= _halfTravel) onChanged(true);
-      if (selected && distance <= -_halfTravel) onChanged(false);
+      if (!widget.selected && distance >= _halfTravel) widget.onChanged(true);
+      if (widget.selected && distance <= -_halfTravel) widget.onChanged(false);
     },
-    indicator: KezinSwitchTrack(selected: selected),
+    indicator: KezinSwitchTrack(
+      selected: widget.selected,
+      dragOffset: _dragOffset,
+    ),
     ringShape: KezinShape.shapeFull,
     // Figma draws an `On Primary` ring around the On track, which is
     // invisible on the surface; `Primary` keeps it visible.
@@ -72,9 +83,9 @@ class KezinSwitch extends StatelessWidget {
       KezinSize.switchTarget,
       KezinSize.touchTargetMobile,
     ),
-    label: label,
-    description: description,
-    semanticLabel: semanticLabel,
-    toggled: selected,
+    label: widget.label,
+    description: widget.description,
+    semanticLabel: widget.semanticLabel,
+    toggled: widget.selected,
   );
 }

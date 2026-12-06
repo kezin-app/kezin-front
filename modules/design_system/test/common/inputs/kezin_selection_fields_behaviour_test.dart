@@ -366,6 +366,8 @@ void main() {
     ) async {
       final changes = <List<String>>[];
       await pumpSelection(tester, multi(changes, values: ['ghost', 'hike']));
+      // The unknown value has a chip of its own.
+      expect(find.widgetWithText(KezinInputChip, 'ghost'), findsOneWidget);
       await tester.tap(find.bySemanticsLabel('Remove Hiking'));
       await tester.pumpAndSettle();
       expect(changes.last, ['ghost']);
@@ -374,6 +376,20 @@ void main() {
       await tester.tap(find.text('Running'));
       await tester.pumpAndSettle();
       expect(changes.last, ['ghost', 'run']);
+    });
+
+    testWidgets('a value outside the options is shown and removable', (
+      tester,
+    ) async {
+      final changes = <List<String>>[];
+      await pumpSelection(tester, multi(changes, values: ['ghost', 'hike']));
+      final chips = tester.widgetList<KezinInputChip>(
+        find.byType(KezinInputChip),
+      );
+      expect([for (final chip in chips) chip.label], ['Hiking', 'ghost']);
+      await tester.tap(find.bySemanticsLabel('Remove ghost'));
+      await tester.pumpAndSettle();
+      expect(changes.last, ['hike']);
     });
 
     testWidgets('the open list follows the caller', (tester) async {

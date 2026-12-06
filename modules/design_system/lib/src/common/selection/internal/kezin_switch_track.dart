@@ -7,21 +7,35 @@ import 'package:material_ui/material_ui.dart';
 /// Off: `Surface Container Highest` with an `Outline` stroke and a 16
 /// `Outline` thumb at the start. On: `Primary` with a 24 `On Primary`
 /// thumb 4 from the end. The thumb moves instantly under reduced motion.
+///
+/// While the thumb is dragged, [dragOffset] (toward the end side, negative
+/// toward the start) moves it along its travel without animation.
 class KezinSwitchTrack extends StatelessWidget {
-  const KezinSwitchTrack({required this.selected, super.key});
+  const KezinSwitchTrack({
+    required this.selected,
+    this.dragOffset = 0,
+    super.key,
+  });
 
   final bool selected;
+  final double dragOffset;
 
   @override
   Widget build(BuildContext context) {
     final scheme = context.kezinColors;
-    final duration = MediaQuery.disableAnimationsOf(context)
+    final dragging = dragOffset != 0;
+    final duration = dragging || MediaQuery.disableAnimationsOf(context)
         ? KezinMotion.durationReduced
         : KezinMotion.durationShort;
     final thumb = selected ? KezinSize.switchThumbOn : KezinSize.switchThumbOff;
     // The Off thumb is centred in a track-high square at the start; the On
     // thumb keeps the same inset from the end.
     final inset = (KezinSize.switchTrackHeight - thumb) / 2;
+    const travel = KezinSize.switchTrackWidth - KezinSize.switchTrackHeight;
+    // The thumb stays on the track: Off only moves forward, On only back.
+    final shift = selected
+        ? dragOffset.clamp(-travel, 0.0)
+        : dragOffset.clamp(0.0, travel);
 
     return SizedBox(
       width: KezinSize.switchTrackWidth,
@@ -50,9 +64,11 @@ class KezinSwitchTrack extends StatelessWidget {
           AnimatedPositionedDirectional(
             duration: duration,
             curve: KezinMotion.easingStandard,
-            start: selected
-                ? KezinSize.switchTrackWidth - inset - thumb
-                : inset,
+            start:
+                (selected
+                    ? KezinSize.switchTrackWidth - inset - thumb
+                    : inset) +
+                shift,
             top: inset,
             width: thumb,
             height: thumb,

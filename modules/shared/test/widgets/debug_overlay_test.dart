@@ -1,3 +1,4 @@
+import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
@@ -11,6 +12,14 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        theme: KezinTheme.light(),
+        localizationsDelegates: const [
+          ...GlobalMaterialLocalizations.delegates,
+          DesignSystemLocalizations.delegate,
+          SharedLocalizations.delegate,
+        ],
+        supportedLocales: SharedLocalizations.supportedLocales,
+        locale: const Locale('en'),
         home: DebugOverlay(
           showTalkerDock: showTalkerDock,
           onOpenTalker: () {},
@@ -22,7 +31,7 @@ void main() {
       ),
     );
 
-    expect(find.byIcon(Icons.bug_report_outlined), findsOneWidget);
+    expect(find.text('Open Talker'), findsOneWidget);
   });
 
   testWidgets('hides Talker button in a production release build', (
@@ -33,6 +42,14 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        theme: KezinTheme.light(),
+        localizationsDelegates: const [
+          ...GlobalMaterialLocalizations.delegates,
+          DesignSystemLocalizations.delegate,
+          SharedLocalizations.delegate,
+        ],
+        supportedLocales: SharedLocalizations.supportedLocales,
+        locale: const Locale('en'),
         home: DebugOverlay(
           showTalkerDock: showTalkerDock,
           onOpenTalker: () {},
@@ -44,6 +61,6 @@ void main() {
       ),
     );
 
-    expect(find.byIcon(Icons.bug_report_outlined), findsNothing);
+    expect(find.text('Open Talker'), findsNothing);
   });
 }

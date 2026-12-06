@@ -91,7 +91,9 @@ void main() {
             'final h = Theme.maybeOf(context);\n'
             'final i = DesignSpacingTokens.md + DesignRadiusTokens.md;\n'
             'final j = context.designColors;\n'
-            'final k = context.designTextTheme;\n',
+            'final k = context.designTextTheme;\n'
+            'final l = Icon(Icons.add);\n'
+            'final m = KezinIcon(KezinIcons.add);\n',
       );
       final out = StringBuffer();
       final err = StringBuffer();
@@ -110,6 +112,7 @@ void main() {
         '$file:9: retired design-system name',
         '$file:10: retired design-system name',
         '$file:11: retired design-system name',
+        '$file:12: Icons.',
       ]);
       expect(err.toString(), contains('$file:1: Color(literal'));
     });

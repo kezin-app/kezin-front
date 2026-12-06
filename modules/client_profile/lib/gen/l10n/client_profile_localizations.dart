@@ -146,6 +146,12 @@ abstract class ClientProfileLocalizations {
   /// **'That code is not valid. Check it and try again.'**
   String get profileEditInvalidOtpMessage;
 
+  /// No description provided for @profileEditOtpCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Code from the SMS'**
+  String get profileEditOtpCodeLabel;
+
   /// No description provided for @profileEditLogout.
   ///
   /// In en, this message translates to:

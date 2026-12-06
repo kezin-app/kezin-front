@@ -35,6 +35,9 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
       'Код не подошёл. Проверьте его и попробуйте ещё раз.';
 
   @override
+  String get profileEditOtpCodeLabel => 'Код из SMS';
+
+  @override
   String get profileEditLogout => 'Выйти';
 
   @override

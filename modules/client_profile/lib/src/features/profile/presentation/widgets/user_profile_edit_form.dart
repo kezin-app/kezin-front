@@ -161,7 +161,10 @@ class UserProfileEditForm extends StatelessWidget {
                           loading: accountDeletionStatus.isLoading,
                         ),
                     ],
-                    const SizedBox(height: 96),
+                    // Clearance for the floating save button.
+                    const SizedBox(
+                      height: KezinSpacing.spacing64 + KezinSpacing.spacing32,
+                    ),
                   ]),
                 ),
               ),

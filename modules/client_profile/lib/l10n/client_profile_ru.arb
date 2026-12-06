@@ -7,6 +7,7 @@
   "profileEditDiscardChangesMessage": "Изменения профиля ещё не сохранены.",
   "profileEditDiscardChangesTitle": "Выйти без сохранения?",
   "profileEditInvalidOtpMessage": "Код не подошёл. Проверьте его и попробуйте ещё раз.",
+  "profileEditOtpCodeLabel": "Код из SMS",
   "profileEditLogout": "Выйти",
   "profileEditLogoutDialogMessage": "Чтобы снова получить доступ к аккаунту, потребуется войти.",
   "profileEditLogoutDialogTitle": "Выйти?",

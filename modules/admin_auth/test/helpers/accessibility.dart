@@ -27,9 +27,7 @@ Future<void> expectMeetsWcagAa(WidgetTester tester) async {
 /// Like Flutter's `labeledTapTargetGuideline`, but a tap node takes its name
 /// from its content (WCAG 4.1.2, name from content): a node with no label of
 /// its own passes when a node inside it has one, or is a text field. The
-/// design system's click-to-focus padding of the search bar and the image
-/// tiles of the gallery are such nodes (listed in `deferred-work.md` as
-/// `shared:` findings).
+/// image tiles of the gallery are such nodes.
 class NamedTapTargetGuideline extends AccessibilityGuideline {
   const NamedTapTargetGuideline();
 

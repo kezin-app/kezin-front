@@ -1,6 +1,8 @@
+import 'package:design_system/design_system.dart';
 import 'package:flutter/foundation.dart';
 import 'package:inspector/inspector.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/src/localization/shared_localization_context_x.dart';
 
 class DebugOverlay extends StatelessWidget {
   const DebugOverlay({
@@ -39,12 +41,14 @@ class DebugOverlay extends StatelessWidget {
           builder: (context, showTalkerDock, _) {
             if (!showTalkerDock) return const SizedBox.shrink();
 
-            return Positioned(
-              bottom: 20,
-              right: 20,
-              child: FloatingActionButton.small(
+            return PositionedDirectional(
+              bottom: KezinSpacing.spacing20,
+              end: KezinSpacing.spacing20,
+              child: KezinButton(
+                label: context.l10n.debugTalkerOpen,
                 onPressed: onOpenTalker,
-                child: const Icon(Icons.bug_report_outlined),
+                size: KezinButtonSize.small,
+                expand: false,
               ),
             );
           },

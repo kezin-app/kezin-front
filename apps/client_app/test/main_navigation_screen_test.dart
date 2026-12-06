@@ -17,19 +17,12 @@ import 'package:client_app/src/common/presentation/widgets/mandatory_update_over
 // The phone step's and the registration's blocs are internal to
 // client_auth; the test provides mocks of them the way the app's DI does.
 import 'package:client_auth/client_auth.dart';
-import 'package:client_auth/src/features/auth/presentation/blocs/auth_phone/auth_phone_bloc.dart';
-import 'package:client_auth/src/features/auth/presentation/blocs/auth_provider/auth_provider_bloc.dart';
-import 'package:client_auth/src/features/registration/domain/entities/legal_document.dart';
-import 'package:client_auth/src/features/registration/domain/entities/legal_document_type.dart';
-import 'package:client_auth/src/features/registration/domain/entities/registration_data.dart';
-import 'package:client_auth/src/features/registration/presentation/blocs/registration/registration_bloc.dart';
+import 'package:client_auth/testing.dart';
 import 'package:client_feed/client_feed.dart';
-import 'package:client_feed/src/features/feed/presentation/blocs/feed_save/feed_save_bloc.dart';
+import 'package:client_feed/testing.dart';
 import 'package:client_notifications/client_notifications.dart';
 import 'package:client_plans/client_plans.dart';
-import 'package:client_plans/src/features/my_events/domain/entities/plan_item.dart';
-import 'package:client_plans/src/features/my_events/presentation/blocs/my_events_list/my_events_list_bloc.dart';
-import 'package:client_plans/src/features/my_events/presentation/blocs/saved_events/saved_events_bloc.dart';
+import 'package:client_plans/testing.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';

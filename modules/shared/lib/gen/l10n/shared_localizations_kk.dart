@@ -183,4 +183,7 @@ class SharedLocalizationsKk extends SharedLocalizations {
 
   @override
   String get profileViewAvatar => 'Профиль фотосын ашу';
+
+  @override
+  String get debugTalkerOpen => 'Talker ашу';
 }

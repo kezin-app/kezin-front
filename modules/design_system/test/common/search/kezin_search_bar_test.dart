@@ -1,5 +1,9 @@
 import 'package:design_system/design_system.dart';
 import 'package:design_system/src/common/search/internal/kezin_search_control.dart';
+
+import 'dart:ui' show SemanticsAction;
+
+import 'package:flutter/rendering.dart' show SemanticsNode;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -246,5 +250,25 @@ void main() {
       const KezinSearchBar(placeholder: _placeholder, enabled: false),
     );
     expect(cursorOf(), MouseCursor.defer);
+  });
+
+  testWidgets('the padding adds no unlabelled tap node', (tester) async {
+    final handle = tester.ensureSemantics();
+    await pumpField(tester, const KezinSearchBar(placeholder: _placeholder));
+    final tappable = <SemanticsNode>[];
+    void visit(SemanticsNode node) {
+      if (node.getSemanticsData().hasAction(SemanticsAction.tap) &&
+          !node.flagsCollection.isTextField) {
+        tappable.add(node);
+      }
+      node.visitChildren((child) {
+        visit(child);
+        return true;
+      });
+    }
+
+    visit(tester.binding.pipelineOwner.semanticsOwner!.rootSemanticsNode!);
+    expect(tappable, isEmpty);
+    handle.dispose();
   });
 }

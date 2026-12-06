@@ -248,6 +248,8 @@ final designTokenRules = <DesignTokenRule>[
     RegExp(r'\bTheme\.maybeOf\('),
     const [_theme, _accessors],
   ),
+  // Material icons: use `KezinIcons` (not `KezinIcons.`, `CupertinoIcons.`).
+  DesignTokenRule('Icons.', RegExp(r'(?<![A-Za-z0-9_])Icons\.'), const []),
   DesignTokenRule('fromSeed', RegExp(r'\bfromSeed\b'), const []),
   DesignTokenRule(
     'retired design-system name',

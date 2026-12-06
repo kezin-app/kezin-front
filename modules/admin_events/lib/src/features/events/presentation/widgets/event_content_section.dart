@@ -3,6 +3,7 @@ import 'package:admin_events/src/features/events/domain/entities/staff_event.dar
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/shared.dart';
 import 'package:shared/ui_desktop.dart';
 
 /// The description and the photos of the event as the Organizer wrote them:
@@ -18,7 +19,8 @@ class EventContentSection extends StatelessWidget {
     final scheme = context.kezinColors;
     final photos = [
       for (final photo in event.photos)
-        KezinGalleryImage(image: NetworkImage(photo.url), alt: photo.altText),
+        if (resolveMediaImage(photo.url) case final provider?)
+          KezinGalleryImage(image: provider, alt: photo.altText),
     ];
     return KezinCaseSection(
       title: l10n.eventSectionContent,

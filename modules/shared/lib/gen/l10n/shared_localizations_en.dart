@@ -182,4 +182,7 @@ class SharedLocalizationsEn extends SharedLocalizations {
 
   @override
   String get profileViewAvatar => 'View profile photo';
+
+  @override
+  String get debugTalkerOpen => 'Open Talker';
 }

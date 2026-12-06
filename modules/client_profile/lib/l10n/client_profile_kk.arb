@@ -7,6 +7,7 @@
   "profileEditDiscardChangesMessage": "Профильдегі өзгерістер әлі сақталған жоқ.",
   "profileEditDiscardChangesTitle": "Сақтамай шығасыз ба?",
   "profileEditInvalidOtpMessage": "Код сәйкес келмеді. Тексеріп, қайта енгізіңіз.",
+  "profileEditOtpCodeLabel": "SMS-тегі код",
   "profileEditLogout": "Шығу",
   "profileEditLogoutDialogMessage": "Аккаунтқа қайта кіру үшін қайта авторизациядан өту қажет болады.",
   "profileEditLogoutDialogTitle": "Шығу керек пе?",
