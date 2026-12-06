@@ -1,8 +1,7 @@
-import 'package:design_system/design_system.dart';
-import 'package:design_system/src/common/search/internal/kezin_search_control.dart';
-
 import 'dart:ui' show SemanticsAction;
 
+import 'package:design_system/design_system.dart';
+import 'package:design_system/src/common/search/internal/kezin_search_control.dart';
 import 'package:flutter/rendering.dart' show SemanticsNode;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';

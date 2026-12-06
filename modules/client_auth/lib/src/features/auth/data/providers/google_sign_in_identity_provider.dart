@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:client_auth/src/features/auth/domain/entities/identity_provider.dart';
 import 'package:client_auth/src/features/auth/data/providers/google_client_ids.dart';
+import 'package:client_auth/src/features/auth/domain/entities/identity_provider.dart';
 import 'package:client_auth/src/features/auth/domain/failures/provider_sign_in_failure.dart';
 import 'package:client_auth/src/features/auth/domain/providers/google_identity_provider.dart';
 import 'package:core/core.dart';
