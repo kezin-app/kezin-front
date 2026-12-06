@@ -15,6 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../../helpers/accessibility.dart';
 import '../../../helpers/incident_fixtures.dart';
 import '../../../helpers/log_fixtures.dart';
 import '../../../helpers/pump_compliance.dart';
@@ -84,6 +85,12 @@ void main() {
     await settle(tester);
     return bloc;
   }
+
+  testWidgets('meets the WCAG 2.2 AA guidelines', (tester) async {
+    await pump(tester);
+
+    await expectMeetsWcagAa(tester);
+  });
 
   testWidgets('lists incidents with status, discovery and deadline', (
     tester,
