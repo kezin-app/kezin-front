@@ -48,7 +48,9 @@ extension GetItInjectableX on _i174.GetIt {
     final catalogModule = _$CatalogModule();
     final guestChoicesModule = _$GuestChoicesModule();
     gh.lazySingleton<_i811.CatalogRepository>(
-      () => catalogModule.catalogRepository(),
+      () => catalogModule.catalogRepository(
+        gh<_i494.ApiClient>(instanceName: 'publicApiClient'),
+      ),
     );
     gh.lazySingleton<_i811.GuestChoicesStore>(
       () => guestChoicesModule.guestChoicesStore(gh<_i494.LocalStorage>()),
