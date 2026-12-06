@@ -6,6 +6,7 @@ import 'package:client_events/src/features/sharing/presentation/blocs/invite_use
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared/shared.dart';
 
 /// The body of the invite screen: quota or restriction, the search field, the
 /// found people with check boxes and the send button. Needs an
@@ -184,7 +185,7 @@ class _CandidateRow extends StatelessWidget {
       children: [
         KezinAvatar(
           name: candidate.displayName,
-          image: url == null ? null : NetworkImage(url),
+          image: resolveMediaImage(url),
           excludeFromSemantics: true,
         ),
         Expanded(

@@ -33,7 +33,7 @@ class PlanEventTile extends StatelessWidget {
           weekday: wall == null ? '' : l10n.planWeekday(wall),
           status: _cardStatus(item),
           statusLabel: _statusLabel(context, item),
-          cover: coverUrl == null ? null : NetworkImage(coverUrl),
+          cover: resolveMediaImage(coverUrl),
           coverAlt: item.coverAlt,
           location: item.placeName,
           onTap: () => item.isDeviceDraft

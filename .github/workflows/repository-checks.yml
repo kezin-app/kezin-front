@@ -68,6 +68,12 @@ jobs:
       - name: Check design tokens
         run: dart run tool/validation/check_design_tokens.dart
 
+      - name: Check design_system barrels are current
+        working-directory: modules/design_system
+        run: |
+          dart run index_generator
+          git diff --exit-code -- lib/design_system.dart lib/ui_mobile.dart lib/ui_desktop.dart
+
       - name: Run root tool tests
         run: dart test test/tool
 

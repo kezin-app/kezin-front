@@ -88,9 +88,7 @@ class WaitlistSection extends StatelessWidget {
                       role: KezinParticipantRole.waitlisted,
                       name: entry.name,
                       position: entry.position,
-                      avatar: entry.avatarUrl == null
-                          ? null
-                          : NetworkImage(entry.avatarUrl ?? ''),
+                      avatar: resolveMediaImage(entry.avatarUrl),
                       onMore: state.promoteStatus.isLoading
                           ? null
                           : () => _promote(context, entry),

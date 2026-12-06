@@ -3,6 +3,7 @@ import 'package:admin_places/src/features/place_form/presentation/controllers/pl
 import 'package:admin_places/src/features/place_form/presentation/widgets/place_text_trio.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/shared.dart';
 
 /// One photo of the place: the image, whether it is the cover, its position,
 /// the alt text in Russian, Kazakh and English, and the ways to move it up or
@@ -60,7 +61,7 @@ class PlacePhotoRow extends StatelessWidget {
               spacing: KezinSpacing.spacing8,
               children: [
                 KezinImage(
-                  image: url == null ? null : NetworkImage(url),
+                  image: resolveMediaImage(url),
                   alt: photo.altText.ru.text,
                   ratio: KezinImageRatio.threeTwo,
                 ),

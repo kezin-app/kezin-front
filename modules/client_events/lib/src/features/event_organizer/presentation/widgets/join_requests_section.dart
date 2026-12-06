@@ -74,9 +74,7 @@ class JoinRequestsSection extends StatelessWidget {
                       key: ValueKey(request.participationId),
                       role: KezinParticipantRole.request,
                       name: request.name,
-                      avatar: request.avatarUrl == null
-                          ? null
-                          : NetworkImage(request.avatarUrl ?? ''),
+                      avatar: resolveMediaImage(request.avatarUrl),
                       declineLabel: l10n.eventRequestsDecline,
                       approveLabel: l10n.eventRequestsApprove,
                       onDecline:

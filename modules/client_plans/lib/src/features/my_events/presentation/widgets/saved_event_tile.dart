@@ -29,7 +29,7 @@ class SavedEventTile extends StatelessWidget {
       weekday: l10n.planWeekday(wall),
       status: status,
       statusLabel: label,
-      cover: coverUrl == null ? null : NetworkImage(coverUrl),
+      cover: resolveMediaImage(coverUrl),
       coverAlt: item.coverAlt,
       location: item.location,
       saved: true,

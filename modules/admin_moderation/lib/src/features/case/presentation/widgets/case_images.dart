@@ -1,6 +1,7 @@
 import 'package:admin_moderation/src/features/case/domain/entities/case_person.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/shared.dart';
 
 /// Images of a case from their signed URLs, never public ones (BRQ-11 R10):
 /// a grid that opens the image viewer at the tapped one.
@@ -20,7 +21,8 @@ class CaseImages extends StatelessWidget {
   Widget build(BuildContext context) {
     final photos = [
       for (final image in images)
-        KezinGalleryImage(image: NetworkImage(image.url), alt: image.altText),
+        if (resolveMediaImage(image.url) case final provider?)
+          KezinGalleryImage(image: provider, alt: image.altText),
     ];
     return KezinGallery(
       images: photos,

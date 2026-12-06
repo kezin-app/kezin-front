@@ -105,9 +105,7 @@ class RosterSection extends StatelessWidget {
                       caption: entry.confirmed
                           ? l10n.eventRosterConfirmedCaption
                           : l10n.eventRosterUnconfirmedCaption,
-                      avatar: entry.avatarUrl == null
-                          ? null
-                          : NetworkImage(entry.avatarUrl ?? ''),
+                      avatar: resolveMediaImage(entry.avatarUrl),
                     ),
                   if (canRelease)
                     Padding(
