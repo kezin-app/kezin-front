@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:auto_route/auto_route.dart';
 import 'package:client_auth/src/common/presentation/extensions/client_auth_context_x.dart';
 import 'package:client_auth/src/features/risk_acknowledgment/presentation/blocs/risk_acknowledgment/risk_acknowledgment_bloc.dart';
@@ -13,7 +11,8 @@ import 'package:shared/shared.dart';
 
 /// The risk acknowledgment before the first join or publication (BRQ-01 S6,
 /// A21, A22, AC15). Pops with true once accepted and with false when the
-/// person declines or closes it.
+/// person declines or closes it. Both pop by force: the `PopScope` only
+/// turns the system back gesture into a decline.
 @RoutePage()
 class RiskAcknowledgmentScreen extends StatelessWidget
     implements AutoRouteWrapper {
@@ -39,7 +38,9 @@ class RiskAcknowledgmentScreen extends StatelessWidget
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    void decline() => unawaited(context.router.maybePop(false));
+    // A forced pop: `maybePop` on a route guarded by `PopScope(canPop: false)`
+    // only calls `onPopInvokedWithResult` again, which looped forever.
+    void decline() => context.router.pop(false);
     return PopScope<bool>(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
@@ -52,7 +53,7 @@ class RiskAcknowledgmentScreen extends StatelessWidget
                 current.submitStatus is ErrorStateStatus),
         listener: (context, state) {
           if (state.accepted) {
-            unawaited(context.router.maybePop(true));
+            context.router.pop(true);
           } else {
             KezinSnackbar.show(context, message: l10n.riskAckSaveFailed);
           }
