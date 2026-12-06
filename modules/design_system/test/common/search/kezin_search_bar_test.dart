@@ -266,7 +266,17 @@ void main() {
       });
     }
 
-    visit(tester.binding.pipelineOwner.semanticsOwner!.rootSemanticsNode!);
+    final root = tester
+        .binding
+        .renderViews
+        .first
+        .owner
+        ?.semanticsOwner
+        ?.rootSemanticsNode;
+    expect(root, isNotNull);
+    if (root != null) {
+      visit(root);
+    }
     expect(tappable, isEmpty);
     handle.dispose();
   });

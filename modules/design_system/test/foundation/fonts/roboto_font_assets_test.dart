@@ -10,7 +10,7 @@ void main() {
       for (final match in RegExp(
         r'-\s*asset:\s*(\S+)\s+weight:\s*(\d+)',
       ).allMatches(packageFile('pubspec.yaml').readAsStringSync()))
-        int.parse(match.group(2)!): match.group(1)!,
+        int.parse(match.group(2) ?? ''): match.group(1) ?? '',
     };
 
     expect(declared, {
