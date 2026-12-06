@@ -13,7 +13,10 @@ import 'package:injectable/injectable.dart';
 /// (`MEDIA_UPLOAD_MISSING`) and bytes that do not start like an image
 /// (`MEDIA_UNREADABLE`: the first byte is 0). A reserved photo is registered
 /// in the shared [FakePlaceCatalog] so a place may use it (D-24).
-@Singleton(as: PlaceMediaRemoteDataSource)
+@Singleton(
+  as: PlaceMediaRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakePlaceMediaRemoteDataSource implements PlaceMediaRemoteDataSource {
   FakePlaceMediaRemoteDataSource(FakePlaceCatalog catalog)
     : this.withDelay(catalog, delay: const Duration(milliseconds: 300));

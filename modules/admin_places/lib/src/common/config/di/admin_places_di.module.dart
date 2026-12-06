@@ -73,6 +73,7 @@ import 'package:admin_places/src/features/places/presentation/blocs/place_state_
     as _i699;
 import 'package:admin_places/src/features/places/presentation/blocs/places/places_bloc.dart'
     as _i417;
+import 'package:dio/dio.dart' as _i361;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared/admin_navigation.dart' as _i191;
 
@@ -91,6 +92,13 @@ class AdminPlacesPackageModule extends _i526.MicroPackageModule {
       () => _i151.FakePlaceRemoteDataSource(gh<_i545.FakePlaceCatalog>()),
       registerFor: {_fake},
     );
+    gh.singleton<_i845.PlaceMediaRemoteDataSource>(
+      () => _i142.FakePlaceMediaRemoteDataSource(gh<_i545.FakePlaceCatalog>()),
+      registerFor: {_fake},
+    );
+    gh.lazySingleton<_i1065.PlacePhotoDropSource>(
+      () => const _i394.UnsupportedPlacePhotoDropSource(),
+    );
     gh.lazySingleton<_i919.PlaceFormRemoteDataSource>(
       () => _i745.FakePlaceFormRemoteDataSource(
         gh<_i545.FakePlaceCatalog>(),
@@ -98,17 +106,25 @@ class AdminPlacesPackageModule extends _i526.MicroPackageModule {
       ),
       registerFor: {_fake},
     );
-    gh.lazySingleton<_i1065.PlacePhotoDropSource>(
-      () => const _i394.UnsupportedPlacePhotoDropSource(),
+    gh.lazySingleton<_i845.PlaceMediaRemoteDataSource>(
+      () => _i845.PlaceMediaRemoteDataSourceImpl(
+        gh<_i35.AdminApi>(),
+        gh<_i361.Dio>(),
+      ),
+      registerFor: {_real},
     );
     gh.singleton<_i329.PlaceReferenceRemoteDataSource>(
       () => _i301.FakePlaceReferenceRemoteDataSource(),
-    );
-    gh.singleton<_i845.PlaceMediaRemoteDataSource>(
-      () => _i142.FakePlaceMediaRemoteDataSource(gh<_i545.FakePlaceCatalog>()),
+      registerFor: {_fake},
     );
     gh.lazySingleton<_i919.PlaceFormRemoteDataSource>(
       () => _i919.PlaceFormRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+      registerFor: {_real},
+    );
+    gh.lazySingleton<_i329.PlaceReferenceRemoteDataSource>(
+      () => _i329.PlaceReferenceRemoteDataSourceImpl(
+        gh<_i361.Dio>(instanceName: 'adminApiDio'),
+      ),
       registerFor: {_real},
     );
     gh.lazySingleton<_i23.PlaceRemoteDataSource>(
@@ -136,21 +152,6 @@ class AdminPlacesPackageModule extends _i526.MicroPackageModule {
         gh<_i329.PlaceReferenceRemoteDataSource>(),
       ),
     );
-    gh.lazySingleton<_i477.ChangePlaceStateUseCase>(
-      () => _i477.ChangePlaceStateUseCase(
-        gh<_i582.PlaceRepository>(),
-        gh<_i191.AdminStaffSessionContract>(),
-      ),
-    );
-    gh.lazySingleton<_i237.ListPlacesUseCase>(
-      () => _i237.ListPlacesUseCase(
-        gh<_i582.PlaceRepository>(),
-        gh<_i191.AdminStaffSessionContract>(),
-      ),
-    );
-    gh.factory<_i699.PlaceStateChangeBloc>(
-      () => _i699.PlaceStateChangeBloc(gh<_i477.ChangePlaceStateUseCase>()),
-    );
     gh.lazySingleton<_i337.ConfirmPlaceInformationUseCase>(
       () => _i337.ConfirmPlaceInformationUseCase(
         gh<_i899.PlaceFormRepository>(),
@@ -169,6 +170,24 @@ class AdminPlacesPackageModule extends _i526.MicroPackageModule {
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
+    gh.factory<_i655.PlaceConfirmBloc>(
+      () => _i655.PlaceConfirmBloc(gh<_i337.ConfirmPlaceInformationUseCase>()),
+    );
+    gh.factory<_i813.PlaceFormBloc>(
+      () => _i813.PlaceFormBloc(gh<_i609.LoadPlaceFormUseCase>()),
+    );
+    gh.lazySingleton<_i477.ChangePlaceStateUseCase>(
+      () => _i477.ChangePlaceStateUseCase(
+        gh<_i582.PlaceRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i237.ListPlacesUseCase>(
+      () => _i237.ListPlacesUseCase(
+        gh<_i582.PlaceRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
     gh.factory<_i629.PlacePhotoUploadBloc>(
       () => _i629.PlacePhotoUploadBloc(gh<_i164.UploadPlacePhotoUseCase>()),
     );
@@ -181,11 +200,8 @@ class AdminPlacesPackageModule extends _i526.MicroPackageModule {
     gh.factory<_i844.PlaceSaveBloc>(
       () => _i844.PlaceSaveBloc(gh<_i708.SavePlaceUseCase>()),
     );
-    gh.factory<_i655.PlaceConfirmBloc>(
-      () => _i655.PlaceConfirmBloc(gh<_i337.ConfirmPlaceInformationUseCase>()),
-    );
-    gh.factory<_i813.PlaceFormBloc>(
-      () => _i813.PlaceFormBloc(gh<_i609.LoadPlaceFormUseCase>()),
+    gh.factory<_i699.PlaceStateChangeBloc>(
+      () => _i699.PlaceStateChangeBloc(gh<_i477.ChangePlaceStateUseCase>()),
     );
     gh.factory<_i168.PlaceLocationSearchBloc>(
       () => _i168.PlaceLocationSearchBloc(

@@ -1,4 +1,5 @@
 import 'package:admin_api/admin_api.dart';
+import 'package:injectable/injectable.dart';
 
 /// The `admin_app_configs_*` operations of the parameters and the working
 /// calendar: answers with the generated client's types or throws what it
@@ -25,11 +26,13 @@ abstract class ServerConfigRemoteDataSource {
   );
 }
 
-/// The data source on the generated `/v1/admin` client. Not registered yet:
-/// the app_configs backend does not serve these operations, so
-/// `FakeServerConfigRemoteDataSource` serves [ServerConfigRemoteDataSource].
-/// When the backend exists, register this one
-/// (`@Singleton(as: ServerConfigRemoteDataSource)`) and drop the fake.
+/// The data source on the generated `/v1/admin` client. Registered for
+/// `AdminBackend.realEnvironment`; the seeded fake serves the same interface
+/// for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
+@LazySingleton(
+  as: ServerConfigRemoteDataSource,
+  env: [AdminBackend.realEnvironment],
+)
 class ServerConfigRemoteDataSourceImpl implements ServerConfigRemoteDataSource {
   ServerConfigRemoteDataSourceImpl(this._api);
 

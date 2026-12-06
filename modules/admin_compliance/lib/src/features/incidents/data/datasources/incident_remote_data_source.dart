@@ -1,4 +1,5 @@
 import 'package:admin_api/admin_api.dart';
+import 'package:injectable/injectable.dart';
 
 /// The incident operations: answers with the generated client's types or
 /// throws what it throws (a `DioException`).
@@ -42,10 +43,13 @@ abstract class IncidentRemoteDataSource {
   );
 }
 
-/// The data source on the generated `/v1/admin` client. Not registered yet:
-/// the incidents backend does not exist, so `FakeIncidentRemoteDataSource`
-/// serves [IncidentRemoteDataSource]. When the backend exists, register this
-/// one (`@LazySingleton(as: IncidentRemoteDataSource)`) and drop the fake.
+/// The data source on the generated `/v1/admin` client. Registered for
+/// `AdminBackend.realEnvironment`; the seeded fake serves the same interface
+/// for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
+@LazySingleton(
+  as: IncidentRemoteDataSource,
+  env: [AdminBackend.realEnvironment],
+)
 class IncidentRemoteDataSourceImpl implements IncidentRemoteDataSource {
   IncidentRemoteDataSourceImpl(this._api);
 

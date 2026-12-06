@@ -11,7 +11,10 @@ import 'package:injectable/injectable.dart';
 /// sorts by `start_at`, `created_at` or `review_due_at` (an unknown key is
 /// `INVALID_SORT_KEY`), pages the result and answers a missing event with
 /// `EVENT_NOT_FOUND` (BRQ-13 S3 steps 1-2, R3, A1).
-@Singleton(as: EventRemoteDataSource)
+@Singleton(
+  as: EventRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakeEventRemoteDataSource implements EventRemoteDataSource {
   FakeEventRemoteDataSource(FakeEventStore store)
     : this.withStore(store, delay: const Duration(milliseconds: 300));

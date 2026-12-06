@@ -13,7 +13,10 @@ import 'package:shared/admin_navigation.dart';
 /// `APP_CONFIG_TILE_URL_INVALID` and an attribution without
 /// «© OpenStreetMap contributors» is `APP_CONFIG_ATTRIBUTION_REQUIRED`
 /// (BRQ-01 S9, R15; BRQ-14 S3 step 4, R7).
-@LazySingleton(as: AppConfigRemoteDataSource)
+@LazySingleton(
+  as: AppConfigRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakeAppConfigRemoteDataSource implements AppConfigRemoteDataSource {
   FakeAppConfigRemoteDataSource(AdminStaffSessionContract session)
     : this.withClock(

@@ -2,6 +2,7 @@ import 'package:admin_api/admin_api.dart';
 import 'package:admin_users/src/features/user_profile/domain/entities/user_profile_tab.dart';
 import 'package:admin_users/src/features/user_profile/domain/entities/user_tab_page.dart';
 import 'package:admin_users/src/features/user_profile/domain/entities/user_tab_row.dart';
+import 'package:injectable/injectable.dart';
 
 /// The list operations of the profile's tabs (`admin_blocks_list_blocks`,
 /// `admin_reports_list_cases`, `admin_reports_list_actions`,
@@ -16,12 +17,10 @@ abstract class UserTabRemoteDataSource {
   });
 }
 
-/// The data source on the generated `/v1/admin` client. Not registered yet:
-/// the blocks, reports, events and participations backends do not serve
-/// these lists, so `FakeUserTabRemoteDataSource` serves
-/// [UserTabRemoteDataSource] in every environment. When they do, register
-/// this one for `AdminBackend.realEnvironment` and the fake for
-/// `AdminBackend.fakeEnvironment`.
+/// The data source on the generated `/v1/admin` client. Registered for
+/// `AdminBackend.realEnvironment`; the seeded fake serves the same interface
+/// for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
+@LazySingleton(as: UserTabRemoteDataSource, env: [AdminBackend.realEnvironment])
 class UserTabRemoteDataSourceImpl implements UserTabRemoteDataSource {
   UserTabRemoteDataSourceImpl(this._api);
 

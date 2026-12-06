@@ -1,4 +1,5 @@
 import 'package:admin_api/admin_api.dart';
+import 'package:injectable/injectable.dart';
 
 /// The `admin_legal_documents_*` operations: answers with the generated
 /// client's types or throws what it throws (a `DioException`).
@@ -30,11 +31,13 @@ abstract class LegalDocumentRemoteDataSource {
   Future<AdminLegalDocumentVersionResponse> publish(String versionId);
 }
 
-/// The data source on the generated `/v1/admin` client. Not registered yet:
-/// the legal documents backend does not serve these operations, so
-/// `FakeLegalDocumentRemoteDataSource` serves
-/// [LegalDocumentRemoteDataSource]. When the backend exists, register this
-/// one (`@Singleton(as: LegalDocumentRemoteDataSource)`) and drop the fake.
+/// The data source on the generated `/v1/admin` client. Registered for
+/// `AdminBackend.realEnvironment`; the seeded fake serves the same interface
+/// for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
+@LazySingleton(
+  as: LegalDocumentRemoteDataSource,
+  env: [AdminBackend.realEnvironment],
+)
 class LegalDocumentRemoteDataSourceImpl
     implements LegalDocumentRemoteDataSource {
   LegalDocumentRemoteDataSourceImpl(this._api);

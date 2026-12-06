@@ -1,6 +1,6 @@
+import 'package:admin_analytics/src/common/data/datasources/fake_analytics_category_remote_data_source.dart';
 import 'package:admin_analytics/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_analytics/src/common/data/fakes/fake_analytics_server.dart';
-import 'package:admin_analytics/src/common/data/repositories/analytics_category_repository_impl.dart';
 import 'package:admin_analytics/src/features/funnel/data/datasources/funnel_remote_data_source.dart';
 import 'package:admin_api/admin_api.dart';
 import 'package:flutter/foundation.dart';
@@ -67,7 +67,7 @@ class FakeFunnelRemoteDataSource implements FunnelRemoteDataSource {
   /// The counters of the seed, newest day first.
   List<AdminAnalyticsCounter> _counters() {
     final today = FakeAnalyticsServer.almatyDate(_now());
-    const categories = AnalyticsCategoryRepositoryImpl.seededCategories;
+    const categories = FakeAnalyticsCategoryRemoteDataSource.seededCategories;
     final rows = <AdminAnalyticsCounter>[];
     for (var d = 0; d < seededDays; d++) {
       final date = DateTime.utc(today.year, today.month, today.day - d);

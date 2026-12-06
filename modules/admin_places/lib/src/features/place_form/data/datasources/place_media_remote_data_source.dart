@@ -1,5 +1,6 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:dio/dio.dart';
+import 'package:injectable/injectable.dart';
 
 /// `admin_media_create_upload` and `admin_media_complete_upload`, and the PUT
 /// of the file to the presigned URL between them: answers with the generated
@@ -12,13 +13,13 @@ abstract class PlaceMediaRemoteDataSource {
   Future<AdminMediaObjectResponse> completeUpload(String mediaId);
 }
 
-/// The data source on the generated `/v1/admin` client. Not registered yet:
-/// the media backend does not exist, so `FakePlaceMediaRemoteDataSource`
-/// serves [PlaceMediaRemoteDataSource]. When the backend exists, register
-/// this one (`@Singleton(as: PlaceMediaRemoteDataSource)`) and drop the fake.
-///
-/// The file goes to the storage with its own plain `Dio`: the presigned URL
-/// is not an admin API address and must not receive the staff access token.
+/// The data source on the generated `/v1/admin` client. Registered for
+/// `AdminBackend.realEnvironment`; the seeded fake serves the same interface
+/// for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
+@LazySingleton(
+  as: PlaceMediaRemoteDataSource,
+  env: [AdminBackend.realEnvironment],
+)
 class PlaceMediaRemoteDataSourceImpl implements PlaceMediaRemoteDataSource {
   PlaceMediaRemoteDataSourceImpl(this._api, this._storage);
 

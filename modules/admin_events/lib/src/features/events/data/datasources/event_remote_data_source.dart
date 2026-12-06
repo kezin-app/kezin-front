@@ -1,4 +1,5 @@
 import 'package:admin_api/admin_api.dart';
+import 'package:injectable/injectable.dart';
 
 /// `admin_events_list_events` and `admin_events_get_event`: answers with the
 /// generated client's types or throws what it throws (a `DioException`).
@@ -20,11 +21,10 @@ abstract class EventRemoteDataSource {
   Future<AdminEventResponse> get(String eventId);
 }
 
-/// The data source on the generated `/v1/admin` client. Not registered yet:
-/// the events backend does not serve the staff operations, so
-/// `FakeEventRemoteDataSource` serves [EventRemoteDataSource]. When the
-/// backend exists, register this one
-/// (`@Singleton(as: EventRemoteDataSource)`) and drop the fake.
+/// The data source on the generated `/v1/admin` client. Registered for
+/// `AdminBackend.realEnvironment`; the seeded fake serves the same interface
+/// for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
+@LazySingleton(as: EventRemoteDataSource, env: [AdminBackend.realEnvironment])
 class EventRemoteDataSourceImpl implements EventRemoteDataSource {
   EventRemoteDataSourceImpl(this._api);
 

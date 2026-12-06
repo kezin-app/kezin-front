@@ -6,6 +6,10 @@
 
 import 'dart:async' as _i687;
 
+import 'package:admin_analytics/src/common/data/datasources/analytics_category_remote_data_source.dart'
+    as _i504;
+import 'package:admin_analytics/src/common/data/datasources/fake_analytics_category_remote_data_source.dart'
+    as _i471;
 import 'package:admin_analytics/src/common/data/repositories/analytics_category_repository_impl.dart'
     as _i307;
 import 'package:admin_analytics/src/common/data/services/browser_csv_file_saver.dart'
@@ -75,6 +79,7 @@ import 'package:admin_analytics/src/features/user_counts/presentation/blocs/summ
 import 'package:admin_analytics/src/features/user_counts/presentation/blocs/user_counts_export/kz_user_counts_export_bloc.dart'
     as _i945;
 import 'package:admin_api/admin_api.dart' as _i35;
+import 'package:dio/dio.dart' as _i361;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared/admin_navigation.dart' as _i191;
 
@@ -88,11 +93,11 @@ class AdminAnalyticsPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i835.CsvFileSaver>(
       () => const _i542.BrowserCsvFileSaver(),
     );
-    gh.lazySingleton<_i559.AnalyticsAccessGuard>(
-      () => _i559.AnalyticsAccessGuard(gh<_i191.AdminStaffSessionContract>()),
-    );
-    gh.lazySingleton<_i466.AnalyticsCategoryRepository>(
-      () => const _i307.AnalyticsCategoryRepositoryImpl(),
+    gh.lazySingleton<_i1068.MetricsRemoteDataSource>(
+      () => _i49.FakeMetricsRemoteDataSource(
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+      registerFor: {_fake},
     );
     gh.lazySingleton<_i586.UserCountsRemoteDataSource>(
       () => _i752.FakeUserCountsRemoteDataSource(
@@ -107,18 +112,6 @@ class AdminAnalyticsPackageModule extends _i526.MicroPackageModule {
       registerFor: {_fake},
     );
     gh.lazySingleton<_i1068.MetricsRemoteDataSource>(
-      () => _i49.FakeMetricsRemoteDataSource(
-        gh<_i191.AdminStaffSessionContract>(),
-      ),
-      registerFor: {_fake},
-    );
-    gh.lazySingleton<_i327.ListAnalyticsCategoriesUseCase>(
-      () => _i327.ListAnalyticsCategoriesUseCase(
-        gh<_i466.AnalyticsCategoryRepository>(),
-        gh<_i559.AnalyticsAccessGuard>(),
-      ),
-    );
-    gh.lazySingleton<_i1068.MetricsRemoteDataSource>(
       () => _i1068.MetricsRemoteDataSourceImpl(gh<_i35.AdminApi>()),
       registerFor: {_real},
     );
@@ -130,13 +123,26 @@ class AdminAnalyticsPackageModule extends _i526.MicroPackageModule {
       () => _i586.UserCountsRemoteDataSourceImpl(gh<_i35.AdminApi>()),
       registerFor: {_real},
     );
-    gh.factory<_i264.AnalyticsCategoriesBloc>(
-      () => _i264.AnalyticsCategoriesBloc(
-        gh<_i327.ListAnalyticsCategoriesUseCase>(),
+    gh.lazySingleton<_i504.AnalyticsCategoryRemoteDataSource>(
+      () => const _i471.FakeAnalyticsCategoryRemoteDataSource(),
+      registerFor: {_fake},
+    );
+    gh.lazySingleton<_i504.AnalyticsCategoryRemoteDataSource>(
+      () => _i504.AnalyticsCategoryRemoteDataSourceImpl(
+        gh<_i361.Dio>(instanceName: 'adminApiDio'),
       ),
+      registerFor: {_real},
+    );
+    gh.lazySingleton<_i559.AnalyticsAccessGuard>(
+      () => _i559.AnalyticsAccessGuard(gh<_i191.AdminStaffSessionContract>()),
     );
     gh.lazySingleton<_i826.MetricsRepository>(
       () => _i452.MetricsRepositoryImpl(gh<_i1068.MetricsRemoteDataSource>()),
+    );
+    gh.lazySingleton<_i466.AnalyticsCategoryRepository>(
+      () => _i307.AnalyticsCategoryRepositoryImpl(
+        gh<_i504.AnalyticsCategoryRemoteDataSource>(),
+      ),
     );
     gh.lazySingleton<_i663.UserCountsRepository>(
       () => _i918.UserCountsRepositoryImpl(
@@ -145,6 +151,12 @@ class AdminAnalyticsPackageModule extends _i526.MicroPackageModule {
     );
     gh.lazySingleton<_i936.FunnelRepository>(
       () => _i319.FunnelRepositoryImpl(gh<_i552.FunnelRemoteDataSource>()),
+    );
+    gh.lazySingleton<_i327.ListAnalyticsCategoriesUseCase>(
+      () => _i327.ListAnalyticsCategoriesUseCase(
+        gh<_i466.AnalyticsCategoryRepository>(),
+        gh<_i559.AnalyticsAccessGuard>(),
+      ),
     );
     gh.lazySingleton<_i144.ExportMetricsUseCase>(
       () => _i144.ExportMetricsUseCase(
@@ -175,6 +187,11 @@ class AdminAnalyticsPackageModule extends _i526.MicroPackageModule {
       () => _i73.ListCountersUseCase(
         gh<_i936.FunnelRepository>(),
         gh<_i559.AnalyticsAccessGuard>(),
+      ),
+    );
+    gh.factory<_i264.AnalyticsCategoriesBloc>(
+      () => _i264.AnalyticsCategoriesBloc(
+        gh<_i327.ListAnalyticsCategoriesUseCase>(),
       ),
     );
     gh.factory<_i749.FunnelBloc>(

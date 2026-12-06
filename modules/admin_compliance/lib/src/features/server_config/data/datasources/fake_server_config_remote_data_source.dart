@@ -11,7 +11,10 @@ import 'package:shared/admin_navigation.dart';
 /// unknown key is `APP_CONFIG_KEY_UNKNOWN`, a value of the wrong type is
 /// `APP_CONFIG_VALUE_TYPE_MISMATCH` and a reason outside 5 to 1000
 /// characters is `VALIDATION_ERROR` (BRQ-04 A14; BRQ-13 R2, R3, AC2).
-@LazySingleton(as: ServerConfigRemoteDataSource)
+@LazySingleton(
+  as: ServerConfigRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakeServerConfigRemoteDataSource implements ServerConfigRemoteDataSource {
   FakeServerConfigRemoteDataSource(AdminStaffSessionContract session)
     : this.withClock(

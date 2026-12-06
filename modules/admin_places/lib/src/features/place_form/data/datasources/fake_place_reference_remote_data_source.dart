@@ -1,11 +1,14 @@
-import 'package:admin_api/admin_api.dart' show CatalogItem;
+import 'package:admin_api/admin_api.dart' show AdminBackend, CatalogItem;
 import 'package:admin_places/src/common/data/fakes/fake_place_catalog.dart';
 import 'package:admin_places/src/features/place_form/data/datasources/place_reference_remote_data_source.dart';
 import 'package:injectable/injectable.dart';
 
 /// A seeded stand-in for the catalogs and the address search: Almaty with its
 /// districts, a few event categories and a handful of known places.
-@Singleton(as: PlaceReferenceRemoteDataSource)
+@Singleton(
+  as: PlaceReferenceRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakePlaceReferenceRemoteDataSource
     implements PlaceReferenceRemoteDataSource {
   FakePlaceReferenceRemoteDataSource()
