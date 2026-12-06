@@ -1,5 +1,4 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_users/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_users/src/common/data/fakes/fake_user_seed.dart';
 import 'package:admin_users/src/features/user_search/data/datasources/user_search_remote_data_source.dart';
 import 'package:admin_users/src/features/user_search/data/models/user_search_remote_request.dart';
@@ -144,7 +143,6 @@ class FakeUserSearchRemoteDataSource implements UserSearchRemoteDataSource {
 
   static DioException _error(String code) => fakeAdminApiError(
     path: _path,
-    method: 'GET',
     statusCode: 422,
     errorCode: code,
   );

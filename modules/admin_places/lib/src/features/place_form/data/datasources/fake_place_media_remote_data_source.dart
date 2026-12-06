@@ -1,5 +1,4 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_places/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_places/src/common/data/fakes/fake_place_catalog.dart';
 import 'package:admin_places/src/features/place_form/data/datasources/place_media_remote_data_source.dart';
 import 'package:dio/dio.dart';

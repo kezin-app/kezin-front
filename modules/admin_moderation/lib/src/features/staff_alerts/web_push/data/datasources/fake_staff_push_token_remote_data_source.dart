@@ -1,5 +1,4 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_moderation/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_moderation/src/features/staff_alerts/web_push/data/datasources/staff_push_token_remote_data_source.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared/admin_navigation.dart';

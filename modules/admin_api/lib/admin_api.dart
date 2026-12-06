@@ -12,3 +12,4 @@ export 'src/network/staff_session_interceptor.dart'
     show StaffSessionInterceptor;
 export 'src/session/staff_access_token_store.dart';
 export 'src/session/staff_session_renewal.dart';
+export 'src/testing/fake_admin_api_error.dart';

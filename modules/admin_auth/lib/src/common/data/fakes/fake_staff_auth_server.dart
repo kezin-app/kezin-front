@@ -1,5 +1,4 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_auth/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 

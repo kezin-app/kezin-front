@@ -1,5 +1,4 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_events/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_events/src/common/data/fakes/fake_event_store.dart';
 import 'package:admin_events/src/features/events/data/datasources/event_remote_data_source.dart';
 import 'package:flutter/foundation.dart';
@@ -48,7 +47,6 @@ class FakeEventRemoteDataSource implements EventRemoteDataSource {
     if (!const {'start_at', 'created_at', 'review_due_at'}.contains(sortKey)) {
       throw fakeAdminApiError(
         path: _path,
-        method: 'GET',
         statusCode: 422,
         errorCode: 'INVALID_SORT_KEY',
       );
@@ -110,7 +108,6 @@ class FakeEventRemoteDataSource implements EventRemoteDataSource {
     if (event == null) {
       throw fakeAdminApiError(
         path: '$_path/$eventId',
-        method: 'GET',
         statusCode: 404,
         errorCode: 'EVENT_NOT_FOUND',
       );

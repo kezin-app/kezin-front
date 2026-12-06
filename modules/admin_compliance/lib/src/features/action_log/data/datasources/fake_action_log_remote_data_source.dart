@@ -1,5 +1,4 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_compliance/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_compliance/src/common/data/fakes/fake_log_seed.dart';
 import 'package:admin_compliance/src/features/action_log/data/datasources/action_log_remote_data_source.dart';
 import 'package:flutter/foundation.dart';
@@ -121,7 +120,6 @@ class FakeActionLogRemoteDataSource implements ActionLogRemoteDataSource {
     }
     throw fakeAdminApiError(
       path: path,
-      method: 'GET',
       statusCode: 404,
       errorCode: 'AUDIT_ENTRY_NOT_FOUND',
     );

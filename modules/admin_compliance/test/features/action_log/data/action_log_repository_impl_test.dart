@@ -1,5 +1,4 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_compliance/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_compliance/src/common/domain/entities/log_page.dart';
 import 'package:admin_compliance/src/features/action_log/data/datasources/action_log_remote_data_source.dart';
 import 'package:admin_compliance/src/features/action_log/data/repositories/action_log_repository_impl.dart';
@@ -115,7 +114,6 @@ void main() {
       ).thenThrow(
         fakeAdminApiError(
           path: '/x',
-          method: 'GET',
           statusCode: 403,
           errorCode: 'FORBIDDEN',
         ),

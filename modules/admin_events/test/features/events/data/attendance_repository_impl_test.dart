@@ -1,5 +1,5 @@
+import 'package:admin_api/admin_api.dart';
 import 'package:admin_api/admin_api.dart' as api;
-import 'package:admin_events/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_events/src/common/data/fakes/fake_event_seed.dart';
 import 'package:admin_events/src/common/data/fakes/fake_event_store.dart';
 import 'package:admin_events/src/features/events/data/datasources/attendance_remote_data_source.dart';
@@ -76,7 +76,6 @@ void main() {
     when(() => source.get(any())).thenThrow(
       fakeAdminApiError(
         path: '/v1/admin/events/x/attendance',
-        method: 'GET',
         statusCode: 409,
         errorCode: 'ATTENDANCE_NOT_AVAILABLE',
       ),
