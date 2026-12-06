@@ -2150,12 +2150,6 @@ abstract class AdminComplianceLocalizations {
   /// **'The discovery time cannot be in the future.'**
   String get incidentFieldErrorDiscovered;
 
-  /// No description provided for @incidentScreenTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Incident {number}'**
-  String incidentScreenTitle(String number);
-
   /// No description provided for @incidentFactStatus.
   ///
   /// In en, this message translates to:

@@ -38,9 +38,6 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
   String get queueFiltersApply => 'Apply';
 
   @override
-  String get queueFiltersClose => 'Close filters';
-
-  @override
   String get queueFilterAll => 'All';
 
   @override
@@ -687,9 +684,6 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
   String get caseActionsLabel => 'Actions on the case';
 
   @override
-  String get caseActionInterim => 'interim';
-
-  @override
   String caseActionLine(String type, String status) {
     return '$type ($status)';
   }
@@ -785,9 +779,6 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
 
   @override
   String get caseGroupTitle => 'Case group';
-
-  @override
-  String get caseFileTitle => 'Invitation file';
 
   @override
   String get caseGroupTableLabel => 'Cases of the group';
@@ -1110,11 +1101,6 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
   @override
   String caseActionFromTo(String start, String end) {
     return 'From $start to $end';
-  }
-
-  @override
-  String caseActionFrom(String start) {
-    return 'From $start';
   }
 
   @override
@@ -1936,9 +1922,6 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
   String get inviteFileSubmit => 'Send decision';
 
   @override
-  String get inviteFileErrorDecision => 'Choose a decision.';
-
-  @override
   String get inviteFileErrorTemplate => 'Choose a template.';
 
   @override
@@ -2070,9 +2053,6 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
   @override
   String get ageReviewsDescription =>
       'Retries to register with another date of birth while the identity is flagged. The dates are shown to staff only.';
-
-  @override
-  String get ageReviewsFilterLabel => 'Status';
 
   @override
   String get ageReviewsFilterAll => 'All';
@@ -2779,7 +2759,4 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
   @override
   String get userActionCaseDescription =>
       'Opened by staff from the user profile to apply a moderation action.';
-
-  @override
-  String get userActionBack => 'Back';
 }

@@ -358,14 +358,6 @@
   "incidentFieldErrorSubjects": "Бүтін сан енгізіңіз, 0 немесе одан көп.",
   "incidentFieldErrorConsequences": "4000 таңбадан аспайтын мәтін енгізіңіз.",
   "incidentFieldErrorDiscovered": "Анықталған уақыт болашақта болмауы керек.",
-  "incidentScreenTitle": "{number} инциденті",
-  "@incidentScreenTitle": {
-    "placeholders": {
-      "number": {
-        "type": "String"
-      }
-    }
-  },
   "incidentFactStatus": "Мәртебесі",
   "incidentFactClassification": "Баға",
   "incidentFactDiscovered": "Анықталған",

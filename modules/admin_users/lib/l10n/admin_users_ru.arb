@@ -68,12 +68,10 @@
       }
     }
   },
-  "profileTitle": "Профиль пользователя",
   "profileBack": "Назад",
   "profileRefresh": "Обновить",
   "profileApplyAction": "Применить меру",
   "profileApplyActionSemantics": "Применить меру модерации к этому пользователю",
-  "profileActionUnavailable": "Применение меры пока недоступно.",
   "profileReasonTitle": "Зачем вы открываете этот профиль?",
   "profileReasonDescription": "Причина записывается в журнал доступа с вашим именем и временем.",
   "profileReasonCaseReview": "Разбор обращения",

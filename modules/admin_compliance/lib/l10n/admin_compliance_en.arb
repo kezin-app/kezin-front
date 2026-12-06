@@ -461,14 +461,6 @@
   "incidentFieldErrorSubjects": "Enter a whole number, 0 or more.",
   "incidentFieldErrorConsequences": "Enter up to 4000 characters.",
   "incidentFieldErrorDiscovered": "The discovery time cannot be in the future.",
-  "incidentScreenTitle": "Incident {number}",
-  "@incidentScreenTitle": {
-    "placeholders": {
-      "number": {
-        "type": "String"
-      }
-    }
-  },
   "incidentFactStatus": "Status",
   "incidentFactClassification": "Assessment",
   "incidentFactDiscovered": "Discovered",

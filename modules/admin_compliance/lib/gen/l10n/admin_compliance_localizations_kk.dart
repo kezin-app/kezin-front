@@ -1154,11 +1154,6 @@ class AdminComplianceLocalizationsKk extends AdminComplianceLocalizations {
       'Анықталған уақыт болашақта болмауы керек.';
 
   @override
-  String incidentScreenTitle(String number) {
-    return '$number инциденті';
-  }
-
-  @override
   String get incidentFactStatus => 'Мәртебесі';
 
   @override

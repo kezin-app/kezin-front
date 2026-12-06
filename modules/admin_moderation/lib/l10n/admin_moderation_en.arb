@@ -15,7 +15,6 @@
   "queueFiltersSubtitle": "Narrow the queue",
   "queueFiltersReset": "Reset",
   "queueFiltersApply": "Apply",
-  "queueFiltersClose": "Close filters",
   "queueFilterAll": "All",
   "queueFilterItemKind": "Item",
   "queueFilterCaseKind": "Case kind",
@@ -323,7 +322,6 @@
   "caseSectionActions": "Earlier actions",
   "caseNoActions": "No actions on this case yet.",
   "caseActionsLabel": "Actions on the case",
-  "caseActionInterim": "interim",
   "caseActionLine": "{type} ({status})",
   "@caseActionLine": {
     "placeholders": {
@@ -400,7 +398,6 @@
   "caseNoTimeline": "No steps yet.",
   "caseTimelineSystem": "System",
   "caseGroupTitle": "Case group",
-  "caseFileTitle": "Invitation file",
   "caseGroupTableLabel": "Cases of the group",
   "caseGroupNote": "Every reporter of this group gets a reply.",
   "caseGroupEmptyTitle": "No cases in this group",
@@ -572,14 +569,6 @@
         "type": "String"
       },
       "end": {
-        "type": "String"
-      }
-    }
-  },
-  "caseActionFrom": "From {start}",
-  "@caseActionFrom": {
-    "placeholders": {
-      "start": {
         "type": "String"
       }
     }
@@ -991,7 +980,6 @@
   "inviteFileTemplateHelper": "Reporters get this reply. It says only \"Action taken\" or \"No violation found\".",
   "inviteFileTemplatePreview": "Reply to every reporter",
   "inviteFileSubmit": "Send decision",
-  "inviteFileErrorDecision": "Choose a decision.",
   "inviteFileErrorTemplate": "Choose a template.",
   "inviteFileErrorTitle": "The file was not decided",
   "inviteFileErrorForbidden": "Your role does not allow deciding invitation files.",
@@ -1057,7 +1045,6 @@
   "ageReviewsTitle": "Age reviews",
   "ageReviewsTableLabel": "Age reviews: retries to register with another date of birth",
   "ageReviewsDescription": "Retries to register with another date of birth while the identity is flagged. The dates are shown to staff only.",
-  "ageReviewsFilterLabel": "Status",
   "ageReviewsFilterAll": "All",
   "ageReviewStatusOpen": "Open",
   "ageReviewStatusRefused": "Refusal kept",
@@ -1387,6 +1374,5 @@
   "webPushOffFailed": "Notifications are allowed, but this browser could not be registered for them. The alerts below and the badge still work.",
   "webPushTryAgain": "Try again",
   "userActionLoading": "Opening a case on this user",
-  "userActionCaseDescription": "Opened by staff from the user profile to apply a moderation action.",
-  "userActionBack": "Back"
+  "userActionCaseDescription": "Opened by staff from the user profile to apply a moderation action."
 }

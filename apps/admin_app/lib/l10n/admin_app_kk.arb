@@ -9,7 +9,6 @@
   "devTalkerDockLeft": "Talker басқаруын оңға жылжыту",
   "devTalkerDockRight": "Talker басқаруын солға жылжыту",
   "sessionLoadFailureTitle": "Әкімші сессиясын жүктеу мүмкін болмады",
-  "sessionLoadFailureMessage": "Қосылымды тексеріп, әрекетті қайталаңыз.",
   "retry": "Қайталау",
   "account": "Аккаунт",
   "adminNavigation": "Әкімші бөлімдері",

@@ -154,9 +154,6 @@ class AdminUsersLocalizationsKk extends AdminUsersLocalizations {
   }
 
   @override
-  String get profileTitle => 'Пайдаланушы профилі';
-
-  @override
   String get profileBack => 'Артқа';
 
   @override
@@ -168,9 +165,6 @@ class AdminUsersLocalizationsKk extends AdminUsersLocalizations {
   @override
   String get profileApplyActionSemantics =>
       'Осы пайдаланушыға модерация шарасын қолдану';
-
-  @override
-  String get profileActionUnavailable => 'Шараны қолдану әзірге қолжетімсіз.';
 
   @override
   String get profileReasonTitle => 'Бұл профильді не үшін ашасыз?';

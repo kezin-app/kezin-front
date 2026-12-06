@@ -68,12 +68,10 @@
       }
     }
   },
-  "profileTitle": "Пайдаланушы профилі",
   "profileBack": "Артқа",
   "profileRefresh": "Жаңарту",
   "profileApplyAction": "Шара қолдану",
   "profileApplyActionSemantics": "Осы пайдаланушыға модерация шарасын қолдану",
-  "profileActionUnavailable": "Шараны қолдану әзірге қолжетімсіз.",
   "profileReasonTitle": "Бұл профильді не үшін ашасыз?",
   "profileReasonDescription": "Себеп қолжетімділік журналына атыңызбен және уақытымен жазылады.",
   "profileReasonCaseReview": "Өтінішті қарау",
