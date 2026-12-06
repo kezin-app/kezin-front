@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:client_events/gen/l10n/client_events_localizations.dart';
 import 'package:client_events/src/features/event_page/domain/entities/join_outcome.dart';
 import 'package:client_events/src/features/event_page/domain/entities/participation_relation.dart';
@@ -19,14 +20,15 @@ import '../../../../../design_system/test/support/package_assets.dart';
 import '../support/event_page_fixtures.dart';
 import '../support/participation_harness.dart';
 
+class MockStackRouter extends Mock implements StackRouter {}
+
 void main() {
   usePackageAssets();
 
   late MockJoin join;
   late MockJoinWaitlist joinWaitlist;
   late MockGate gate;
-  late ClientRouteRegistry routes;
-  late List<EventRouteContract> opened;
+  late MockStackRouter router;
   late BuildContext context;
 
   setUpAll(ParticipationHarness.registerFallbacks);
@@ -35,9 +37,8 @@ void main() {
     join = MockJoin();
     joinWaitlist = MockJoinWaitlist();
     gate = MockGate();
-    routes = ClientRouteRegistry();
-    opened = [];
-    routes.register<EventRouteContract>(opened.add);
+    router = MockStackRouter();
+    when(() => router.pushPath<Object?>(any())).thenAnswer((_) async => null);
     await GetIt.instance.reset();
     GetIt.instance
       ..registerSingleton<JoinEventUseCase>(join)
@@ -48,25 +49,26 @@ void main() {
 
   Future<void> pumpApp(WidgetTester tester) async {
     await tester.pumpWidget(
-      MultiRepositoryProvider(
-        providers: [
-          RepositoryProvider<ClientRouteRegistry>.value(value: routes),
-          RepositoryProvider<BeforeFirstJoinGate>.value(value: gate),
-        ],
-        child: MaterialApp(
-          theme: KezinTheme.light(),
-          localizationsDelegates: const [
-            ...GlobalMaterialLocalizations.delegates,
-            ClientEventsLocalizations.delegate,
-            DesignSystemLocalizations.delegate,
-            SharedLocalizations.delegate,
-          ],
-          supportedLocales: ClientEventsLocalizations.supportedLocales,
-          home: Builder(
-            builder: (builderContext) {
-              context = builderContext;
-              return const SizedBox();
-            },
+      StackRouterScope(
+        controller: router,
+        stateHash: 0,
+        child: RepositoryProvider<BeforeFirstJoinGate>.value(
+          value: gate,
+          child: MaterialApp(
+            theme: KezinTheme.light(),
+            localizationsDelegates: const [
+              ...GlobalMaterialLocalizations.delegates,
+              ClientEventsLocalizations.delegate,
+              DesignSystemLocalizations.delegate,
+              SharedLocalizations.delegate,
+            ],
+            supportedLocales: ClientEventsLocalizations.supportedLocales,
+            home: Builder(
+              builder: (builderContext) {
+                context = builderContext;
+                return const SizedBox();
+              },
+            ),
           ),
         ),
       ),
@@ -99,7 +101,9 @@ void main() {
         verify(() => join(captureAny())).captured.single as JoinEventParams;
     expect(params.eventId, 'e-1');
     expect(params.gate, gate);
-    expect(opened, [const EventRouteContract('e-1')]);
+    verify(
+      () => router.pushPath<Object?>(ClientEventsPaths.eventPageOf('e-1')),
+    ).called(1);
   });
 
   testWidgets('a refusal still opens the page, which shows the state', (
@@ -117,7 +121,9 @@ void main() {
 
     await handler.run(context, action);
 
-    expect(opened, [const EventRouteContract('e-1')]);
+    verify(
+      () => router.pushPath<Object?>(ClientEventsPaths.eventPageOf('e-1')),
+    ).called(1);
   });
 
   testWidgets('a person who backs out of the gate still lands on the page', (
@@ -130,7 +136,9 @@ void main() {
 
     await handler.run(context, action);
 
-    expect(opened, [const EventRouteContract('e-1')]);
+    verify(
+      () => router.pushPath<Object?>(ClientEventsPaths.eventPageOf('e-1')),
+    ).called(1);
   });
 
   testWidgets('a failure that never reached the server is reported', (
@@ -143,7 +151,9 @@ void main() {
 
     await expectLater(handler.run(context, action), throwsStateError);
 
-    expect(opened, [const EventRouteContract('e-1')]);
+    verify(
+      () => router.pushPath<Object?>(ClientEventsPaths.eventPageOf('e-1')),
+    ).called(1);
   });
 
   testWidgets('a full event offers the waitlist, no seat is taken (A3)', (
@@ -178,7 +188,9 @@ void main() {
 
     verify(() => join(any())).called(1);
     verify(() => joinWaitlist(any())).called(1);
-    expect(opened, [const EventRouteContract('e-1')]);
+    verify(
+      () => router.pushPath<Object?>(ClientEventsPaths.eventPageOf('e-1')),
+    ).called(1);
   });
 
   testWidgets('declining the waitlist offer joins nothing', (tester) async {
@@ -199,7 +211,9 @@ void main() {
     await run;
 
     verifyNever(() => joinWaitlist(any()));
-    expect(opened, [const EventRouteContract('e-1')]);
+    verify(
+      () => router.pushPath<Object?>(ClientEventsPaths.eventPageOf('e-1')),
+    ).called(1);
   });
 
   testWidgets('an action without an event does nothing', (tester) async {
@@ -208,6 +222,6 @@ void main() {
     await handler.run(context, const PendingAction(type: 'join'));
 
     verifyNever(() => join(any()));
-    expect(opened, isEmpty);
+    verifyNever(() => router.pushPath<Object?>(any()));
   });
 }

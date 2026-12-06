@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:auto_route/auto_route.dart';
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
 import 'package:client_events/src/features/event_page/domain/usecases/set_event_saved_use_case.dart';
 import 'package:core/core.dart';
@@ -15,7 +18,11 @@ PendingActionHandler saveEventPendingAction() => PendingActionHandler(
     final result = await context.di<SetEventSavedUseCase>()(
       SetEventSavedParams(eventId, saved: true),
     );
-    if (context.mounted) context.openClientRoute(EventRouteContract(eventId));
+    if (context.mounted) {
+      unawaited(
+        context.router.pushPath(ClientEventsPaths.eventPageOf(eventId)),
+      );
+    }
     final failure = result.fold<Failure?>((failure) => failure, (_) => null);
     if (failure != null) {
       throw StateError('The pending save failed: ${failure.runtimeType}');

@@ -74,7 +74,7 @@ class _RegistrationProfileScreenState extends State<RegistrationProfileScreen> {
               IdentityAlreadyRegisteredFailure() ||
               RegistrationSessionNotSavedFailure():
             _showError(context, failure);
-            context.openClientRoute(const SignInRouteContract());
+            unawaited(context.startSignIn());
           // New document versions: consent again to the reloaded ones.
           case DocumentVersionNotCurrentFailure():
             _showError(context, failure);

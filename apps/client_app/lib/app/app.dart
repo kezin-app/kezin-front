@@ -3,10 +3,11 @@ import 'dart:async';
 import 'package:auto_route/auto_route.dart' show DeepLink;
 import 'package:client_app/app/theme/app_theme_scope.dart';
 import 'package:client_app/src/common/config/localization/app_localization_config.dart';
+import 'package:client_app/src/common/config/router/client_app_route_guard.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
 import 'package:client_app/src/common/presentation/navigation/account_state_coordinator.dart';
-import 'package:client_app/src/common/presentation/navigation/build_client_route_registry.dart';
+import 'package:client_app/src/common/presentation/navigation/app_account_deletion_handler.dart';
 import 'package:client_app/src/common/presentation/navigation/build_link_router.dart';
 import 'package:client_app/src/common/presentation/navigation/incoming_links.dart';
 import 'package:client_app/src/common/presentation/navigation/onboarding_launcher.dart';
@@ -17,16 +18,17 @@ import 'package:client_app/src/common/presentation/navigation/pending_tab_select
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
 import 'package:client_app/src/common/presentation/navigation/report_outbox.dart';
 import 'package:client_app/src/common/presentation/navigation/request_actions.dart';
+import 'package:client_app/src/common/presentation/navigation/save_pending_intent_writer.dart';
 import 'package:client_app/src/common/presentation/navigation/session_end_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/settled_user.dart';
 import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
+import 'package:client_app/src/common/presentation/navigation/user_bloc_current_user_reader.dart';
 import 'package:client_app/src/common/presentation/widgets/app_update_scope.dart';
 import 'package:client_app/src/common/presentation/widgets/maintenance_overlay.dart';
 import 'package:client_app/src/common/presentation/widgets/maintenance_scope.dart';
 import 'package:client_app/src/common/presentation/widgets/mandatory_update_overlay.dart';
 import 'package:client_attendance/client_attendance.dart';
 import 'package:client_auth/client_auth.dart';
-import 'package:client_chats/client_chats.dart';
 import 'package:client_events/client_events.dart';
 import 'package:client_feed/client_feed.dart';
 import 'package:client_notifications/client_notifications.dart';
@@ -52,7 +54,34 @@ class _AppState extends State<App> {
   final ValueNotifier<bool> _showTalkerDock = ValueNotifier<bool>(true);
   late final ApiClientFactory _apiClientFactory = sl<ApiClientFactory>();
   late final CoreNavigationBloc _navigationBloc = CoreNavigationBloc();
-  late final ClientAppRouter _appRouter = ClientAppRouter();
+  late final ClientAppRouter _appRouter = ClientAppRouter(
+    routeGuard: ClientAppRouteGuard(
+      isSignedIn: () => _userBloc.state.user != null,
+      signInRequest: _signInRequest,
+      registrationRequest: _registrationRequest,
+      accountDeletionRequest: _accountDeletionRequest,
+      pendingWriter: _pendingWriter,
+      profileWallName: ProfileWallRoute.name,
+      requestWallName: RequestWallRoute.name,
+    ),
+  );
+
+  /// Writes the pending intent of a guest before the sign-in flow opens
+  /// (Story 101.7, D3).
+  late final PendingIntentWriter _pendingWriter = SavePendingIntentWriter(
+    save: (intent) async {
+      final result = await sl<SavePendingIntentUseCase>()(intent);
+      result.fold(
+        (failure) => sl<Talker>().error('Pending intent not saved: $failure'),
+        (_) {},
+      );
+    },
+    onError: (error, stackTrace) =>
+        sl<Talker>().error('Pending intent save failed', error, stackTrace),
+  );
+
+  /// Opens [path] over the current screen.
+  void _openPath(String path) => unawaited(_appRouter.pushPath(path));
   final SignInRequest _signInRequest = SignInRequest();
   final RegistrationRequest _registrationRequest = RegistrationRequest();
   final AccountDeletionRequest _accountDeletionRequest =
@@ -71,68 +100,23 @@ class _AppState extends State<App> {
     cancelJoinRequest: (eventId) async => (await sl<CancelJoinRequestUseCase>()(
       EventIdParams(eventId),
     )).map((_) => unit),
-    openCase: _openReportCase,
-    openAppeal: (contract) async =>
-        (await _appRouter.push<bool>(AppealFormRoute(contract: contract))) ??
-        false,
-  );
-
-  late final ClientRouteRegistry _routeRegistry = buildClientRouteRegistry(
-    _signInRequest,
-    _registrationRequest,
-    openPhoneVerification: _openPhoneVerification,
-    openRiskAcknowledgment: _openRiskAcknowledgment,
-    accountDeletionRequest: _accountDeletionRequest,
-    openAppeal: _openAppeal,
-    openReportCase: _openReportCase,
-    openModerationDecision: _openModerationDecision,
-    openAutomatedDecision: _openAutomatedDecision,
-    openBlock: _openBlock,
-    openBlockedUsers: _openBlockedUsers,
-    isSignedIn: () => _userBloc.state.user != null,
-    openPublicProfile: _openPublicProfile,
-    openProfileWall: _openProfileWall,
-    openAccountDeletion: _openAccountDeletion,
-    openDataExport: _openDataExport,
-    openRequest: _openRequest,
-    openRequestWall: _openRequestWall,
-    openMyRequests: _openMyRequests,
-    openEvent: _openEvent,
-    openChat: _openChat,
-    openNotificationSettings: _openNotificationSettings,
-    openCreateEvent: _openCreateEvent,
-    openDuplicateEvent: _openDuplicateEvent,
-    openReport: _openReport,
-    openGuestComplaint: _openGuestComplaint,
-    openEventQr: _openEventQr,
-    openEventScanner: _openEventScanner,
-    openEventCheckOff: _openEventCheckOff,
-    openPrivateLink: _openPrivateLink,
-    openPrivateInvite: _openPrivateInvite,
-    openInviteUsers: _openInviteUsers,
-    savePendingIntent: (intent) async {
-      final result = await sl<SavePendingIntentUseCase>()(intent);
-      result.fold(
-        (failure) => sl<Talker>().error('Pending intent not saved: $failure'),
-        (_) {},
-      );
-    },
-    onSaveError: (error, stackTrace) =>
-        sl<Talker>().error('Pending intent save failed', error, stackTrace),
+    openCase: (caseId) => _openPath(ClientSafetyPaths.reportCaseOf(caseId)),
+    openAppeal: (path) async =>
+        (await _appRouter.pushPath<bool>(path)) ?? false,
   );
 
   /// Kezin links opened by the platform (Story 103.8); held until the user
   /// is settled.
   late final IncomingLinks _incomingLinks = IncomingLinks(
     router: buildLinkRouter(),
-    open: _routeRegistry.open,
+    open: _openPath,
     onError: (error, stackTrace) =>
         sl<Talker>().error('Link not opened', error, stackTrace),
   );
   late final PhoneVerificationGate _phoneVerificationGate =
       ClientPhoneVerificationGate(
         currentUser: () => settledUser(_userBloc),
-        routes: _routeRegistry,
+        openPath: _openPhoneVerification,
       );
 
   /// The checks before the first join or publication (Story 104.1): the
@@ -142,7 +126,9 @@ class _AppState extends State<App> {
         EnsureBeforeFirstJoinUseCase(
           phoneGate: _phoneVerificationGate,
           getState: sl<GetRiskAcknowledgmentUseCase>(),
-          prompt: ClientRiskAcknowledgmentPrompt(routes: _routeRegistry),
+          prompt: ClientRiskAcknowledgmentPrompt(
+            openPath: (path) => _appRouter.pushPath<bool>(path),
+          ),
         ),
       );
   late final UserBloc _userBloc = sl<UserBloc>()
@@ -176,7 +162,7 @@ class _AppState extends State<App> {
     resolveUseCase: sl<ResolvePendingIntentUseCase>(),
     clearUseCase: sl<ClearPendingIntentUseCase>(),
     handlers: _pendingActions,
-    routes: _routeRegistry,
+    openPath: _openPath,
     tabSelection: _pendingTabSelection,
     context: () => _appRouter.navigatorKey.currentContext,
     onError: (error, stackTrace) =>
@@ -210,181 +196,36 @@ class _AppState extends State<App> {
       ),
     );
 
-  /// Pushes the flow; once it ends as verified the refreshed user is
-  /// awaited, so the next gate call sees the verified phone.
-  Future<bool?> _openPhoneVerification() async {
-    final verified = await _appRouter.push<bool>(
-      const PhoneVerificationWrapperRoute(),
-    );
+  /// Pushes the phone verification; once it ends as verified the refreshed
+  /// user is awaited, so the next gate call sees the verified phone.
+  Future<bool?> _openPhoneVerification(String path) async {
+    final verified = await _appRouter.pushPath<bool>(path);
     if (verified ?? false) await settledUser(_userBloc, refresh: true);
     return verified;
   }
 
-  /// Pushes the acknowledgment; it pops with true once accepted.
-  Future<bool?> _openRiskAcknowledgment(AcknowledgmentKind kind) =>
-      _appRouter.push<bool>(RiskAcknowledgmentRoute(kind: kind));
-
-  /// A signed-in viewer sees the public profile. The wall a guest met before
-  /// signing in is dropped first, so Back leaves the profile for the screen
-  /// the guest came from (Story 102.2, D2).
-  void _openPublicProfile(String userId) {
-    _appRouter.removeWhere((route) => route.name == ProfileWallRoute.name);
-    unawaited(_appRouter.push(PublicProfileRoute(userId: userId)));
-  }
-
-  /// A signed-in user sees the request; the wall a guest met before signing
-  /// in is dropped first, so Back leaves the request (Story 102.10, A18).
-  void _openRequest(String requestId) {
-    _appRouter.removeWhere((route) => route.name == RequestWallRoute.name);
-    unawaited(_appRouter.push(RequestDetailRoute(requestId: requestId)));
-  }
-
-  /// A guest meets the registration wall; no request is loaded.
-  void _openRequestWall(String requestId) =>
-      unawaited(_appRouter.push(RequestWallRoute(requestId: requestId)));
-
-  void _openMyRequests(MyRequestsRouteContract contract) =>
-      unawaited(_appRouter.push(const MyRequestsRoute()));
-
-  /// The page of an event, for guests and users alike (Story 103.2, D5).
-  void _openEvent(String eventId) =>
-      unawaited(_appRouter.push(EventPageRoute(eventId: eventId)));
-
-  /// The chat of an event, for a signed-in user (Story 109.1).
-  void _openChat(String eventId) =>
-      unawaited(_appRouter.push(ChatRoute(eventId: eventId)));
-
-  /// The notification settings (Story 110.4).
-  void _openNotificationSettings() =>
-      unawaited(_appRouter.push(const NotificationSettingsRoute()));
-
-  /// The Organizer's QR code of an event (Story 108.1).
-  void _openEventQr(String eventId) =>
-      unawaited(_appRouter.push(EventQrRoute(eventId: eventId)));
-
-  /// «Кто был» of the Organizer's event (Story 108.4).
-  void _openEventCheckOff(String eventId) =>
-      unawaited(_appRouter.push(CheckOffRoute(eventId: eventId)));
-
-  /// The in-app scanner of an event for the signed-in user (Story 108.2); a
-  /// scan made offline is queued under that user's id.
-  void _openEventScanner(String eventId) {
-    final user = _userBloc.state.user;
-    if (user == null) return;
-    unawaited(
-      _appRouter.push(ScannerRoute(eventId: eventId, userId: user.id)),
-    );
-  }
-
-  /// The event form of the signed-in user (Story 105.1, D2); the Draft on
-  /// the device belongs to that user.
-  void _openCreateEvent(CreateEventRouteContract contract) {
-    final user = _userBloc.state.user;
-    if (user == null) return;
-    unawaited(
-      _appRouter.push(
-        EventEditorRoute(ownerId: user.id, placeId: contract.placeId),
-      ),
-    );
-  }
-
-  /// "Invite" of an event (Story 106.4).
-  void _openInviteUsers(String eventId) =>
-      unawaited(_appRouter.push(InviteUsersRoute(eventId: eventId)));
-
-  /// The complaint channel of a guest (Story 111.2); only an event and Kezin
-  /// itself can be reported without an account.
-  void _openGuestComplaint(ReportRouteContract contract) =>
-      unawaited(_appRouter.push(GuestComplaintRoute(contract: contract)));
-
-  /// A private link (Story 106.3); a guest joins through sign-in.
-  void _openPrivateInvite(String token) => unawaited(
-    _appRouter.push(
-      PrivateInviteRoute(
-        token: token,
-        isGuest: _userBloc.state.user == null,
-      ),
-    ),
-  );
-
-  /// The report form (Story 111.1).
-  void _openReport(ReportRouteContract contract) =>
-      unawaited(_appRouter.push(ReportFormRoute(contract: contract)));
-
-  /// «Ссылка-приглашение» of a Private Event (Story 106.1).
-  void _openPrivateLink(String eventId) =>
-      unawaited(_appRouter.push(PrivateLinkRoute(eventId: eventId)));
-
-  /// The creation form with a copy of an own event (Story 105.7): it replaces
-  /// the Draft of the signed-in user.
-  void _openDuplicateEvent(DuplicateEventRouteContract contract) {
-    final user = _userBloc.state.user;
-    if (user == null) return;
-    unawaited(
-      _appRouter.push(
-        EventEditorRoute(ownerId: user.id, duplicateOf: contract.eventId),
-      ),
-    );
-  }
-
-  /// "Download my data" (Story 102.8).
-  void _openDataExport(DataExportRouteContract contract) =>
-      unawaited(_appRouter.push(const DataExportRoute()));
-
-  /// The deletion flow (Story 102.7): the consequences, then the
-  /// confirmation. A requested deletion ends the session on the server, so
-  /// the tokens go, the flow closes and the deletion-pending state shows
-  /// (BRQ-01 A19).
-  void _openAccountDeletion(DeleteAccountRouteContract contract) => unawaited(
-    _appRouter.push(
-      DeleteAccountRoute(
-        reason: contract.reason,
-        onRequested: (dueOn) => unawaited(_onDeletionRequested(dueOn)),
-      ),
-    ),
-  );
-
-  Future<void> _onDeletionRequested(DateTime dueOn) async {
-    try {
-      await sl<TokenStorage>().clearTokens();
-    } on Object catch (error, stackTrace) {
-      sl<Talker>().error('Tokens not cleared', error, stackTrace);
-    }
-    _appRouter.removeWhere((route) => route.name == DeleteAccountRoute.name);
-    _accountState.handle(AccountDeletionPendingReport(dueOn: dueOn));
-  }
-
-  /// A guest meets the registration wall; no profile request is made.
-  void _openProfileWall(String userId) =>
-      unawaited(_appRouter.push(ProfileWallRoute(userId: userId)));
-
-  /// The appeal form of a decision (Story 111.3).
-  void _openAppeal(AppealRouteContract contract) =>
-      unawaited(_appRouter.push(AppealFormRoute(contract: contract)));
-
-  /// The block confirmation (Story 111.4).
-  void _openBlock(BlockRouteContract contract) =>
-      unawaited(_appRouter.push(BlockConfirmationRoute(contract: contract)));
-
-  void _openBlockedUsers() =>
-      unawaited(_appRouter.push(const BlockedUsersRoute()));
-
-  void _openReportCase(String caseId) =>
-      unawaited(_appRouter.push(ReportCaseRoute(caseId: caseId)));
-
-  void _openModerationDecision(String decisionId) => unawaited(
-    _appRouter.push(ModerationDecisionRoute(decisionId: decisionId)),
-  );
-
-  /// The notice of an automated measure (Story 111.6).
-  void _openAutomatedDecision(String decisionId) => unawaited(
-    _appRouter.push(AutomatedDecisionRoute(decisionId: decisionId)),
-  );
+  /// A requested deletion ends the session on the server, so the tokens go,
+  /// the flow closes and the deletion-pending state shows (BRQ-01 A19).
+  late final AccountDeletionHandler _accountDeletion =
+      AppAccountDeletionHandler(
+        clearTokens: () async {
+          try {
+            await sl<TokenStorage>().clearTokens();
+          } on Object catch (error, stackTrace) {
+            sl<Talker>().error('Tokens not cleared', error, stackTrace);
+          }
+        },
+        closeFlow: () => _appRouter.removeWhere(
+          (route) => route.name == DeleteAccountRoute.name,
+        ),
+        report: (dueOn) =>
+            _accountState.handle(AccountDeletionPendingReport(dueOn: dueOn)),
+      );
 
   @override
   void initState() {
     super.initState();
-    registerPendingActions(_pendingActions, _routeRegistry);
+    registerPendingActions(_pendingActions, _openPath);
     _reportOutbox.start();
     // The publication of an event runs the checks before a first
     // publication through the same gate as the join (Story 105.4).
@@ -445,7 +286,13 @@ class _AppState extends State<App> {
       RepositoryProvider.value(value: _signInRequest),
       RepositoryProvider.value(value: _registrationRequest),
       RepositoryProvider.value(value: _accountDeletionRequest),
-      RepositoryProvider.value(value: _routeRegistry),
+      RepositoryProvider<CurrentUserReader>.value(
+        value: UserBlocCurrentUserReader(_userBloc),
+      ),
+      RepositoryProvider<PendingIntentWriter>.value(value: _pendingWriter),
+      RepositoryProvider<AccountDeletionHandler>.value(
+        value: _accountDeletion,
+      ),
       RepositoryProvider.value(value: _pendingTabSelection),
       RepositoryProvider.value(value: _pendingActions),
       RepositoryProvider.value(value: _requestActions),
@@ -496,12 +343,7 @@ class _AppState extends State<App> {
                                   previous.user?.id != next.user?.id,
                               builder: (context, userState) => PushHost(
                                 signedIn: userState.user != null,
-                                onOpen: (contract) => _incomingLinks.open(
-                                  openableNotificationRoute(
-                                    contract,
-                                    _routeRegistry.canOpen,
-                                  ),
-                                ),
+                                onOpen: _incomingLinks.open,
                                 child: PendingScanSync(
                                   userId: userState.user?.id,
                                   child: child ?? const SizedBox.shrink(),

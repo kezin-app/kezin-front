@@ -1,5 +1,4 @@
 import 'package:core/core.dart';
-import 'package:shared/src/common/navigation/client_route_contract.dart';
 
 /// Which acknowledgment a person gives before the first join or the first
 /// publication (BRQ-01 S6, contract `UserAcknowledgmentType`).
@@ -23,20 +22,4 @@ abstract interface class BeforeFirstJoinGate {
   /// `Right(false)` when the person backed out of one of them (the join is
   /// not completed, BRQ-01 A21); `Left` when the state could not be read.
   FutureEither<bool> ensure(AcknowledgmentKind kind);
-}
-
-/// Opens the risk acknowledgment over the current screen (BRQ-01 S6). The
-/// opener reports the end to [onCompleted]: true once accepted, false when
-/// the person declined or closed it.
-class RiskAcknowledgmentRouteContract extends ClientRouteContract {
-  const RiskAcknowledgmentRouteContract({
-    required this.kind,
-    required this.onCompleted,
-  });
-
-  final AcknowledgmentKind kind;
-  final void Function(bool accepted) onCompleted;
-
-  @override
-  List<Object?> get props => [kind, onCompleted];
 }

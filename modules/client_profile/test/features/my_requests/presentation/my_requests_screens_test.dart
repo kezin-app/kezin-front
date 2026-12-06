@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:auto_route/auto_route.dart';
+
 import 'package:client_profile/gen/l10n/client_profile_localizations.dart';
 import 'package:client_profile/src/features/my_requests/domain/entities/request_detail.dart';
 import 'package:client_profile/src/features/my_requests/domain/entities/request_group_filter.dart';
@@ -19,6 +21,8 @@ import 'package:shared/shared.dart';
 
 import '../../../../../design_system/test/support/package_assets.dart';
 import '../support/request_fixtures.dart';
+
+class _MockStackRouter extends Mock implements StackRouter {}
 
 class _MockListBloc extends Mock implements MyRequestsBloc {}
 
@@ -55,11 +59,14 @@ void main() {
 
   group('MyRequestsScreen', () {
     late _MockListBloc bloc;
-    late List<RequestRouteContract> opened;
+    late _MockStackRouter router;
 
     setUp(() {
       bloc = _MockListBloc();
-      opened = [];
+      router = _MockStackRouter();
+      when(
+        () => router.pushPath<Object?>(any()),
+      ).thenAnswer((_) async => null);
       when(() => bloc.stream).thenAnswer((_) => const Stream.empty());
       when(() => bloc.add(any())).thenReturn(null);
       when(bloc.close).thenAnswer((_) async {});
@@ -77,15 +84,13 @@ void main() {
       await tester.pumpWidget(
         _app(
           locale: locale,
-          providers: [
-            RepositoryProvider<ClientRouteRegistry>.value(
-              value: ClientRouteRegistry()
-                ..register<RequestRouteContract>(opened.add),
+          child: StackRouterScope(
+            controller: router,
+            stateHash: 0,
+            child: BlocProvider<MyRequestsBloc>.value(
+              value: bloc,
+              child: const MyRequestsScreen(),
             ),
-          ],
-          child: BlocProvider<MyRequestsBloc>.value(
-            value: bloc,
-            child: const MyRequestsScreen(),
           ),
         ),
       );
@@ -175,7 +180,11 @@ void main() {
       await tester.tap(find.text('Join request'));
       await tester.pump();
 
-      expect(opened, [const RequestRouteContract('req-7')]);
+      verify(
+        () => router.pushPath<Object?>(
+          ClientProfilePaths.requestDetailOf('req-7'),
+        ),
+      ).called(1);
     });
 
     testWidgets('no requests: the empty state explains what appears (A17)', (
@@ -327,9 +336,6 @@ void main() {
           providers: [
             RepositoryProvider<RequestActionRegistry>.value(
               value: registry ?? RequestActionRegistry(),
-            ),
-            RepositoryProvider<ClientRouteRegistry>.value(
-              value: ClientRouteRegistry(),
             ),
           ],
           child: BlocProvider<RequestDetailBloc>.value(

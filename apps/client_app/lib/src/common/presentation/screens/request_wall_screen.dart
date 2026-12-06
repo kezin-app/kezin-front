@@ -12,7 +12,7 @@ import 'package:shared/shared.dart';
 /// destination, so the same request opens afterwards (Story 101.7).
 @RoutePage()
 class RequestWallScreen extends StatelessWidget {
-  const RequestWallScreen({required this.requestId, super.key});
+  const RequestWallScreen({@PathParam() required this.requestId, super.key});
 
   final String requestId;
 
@@ -41,13 +41,13 @@ class RequestWallScreen extends StatelessWidget {
                   l10n.otherProfileWallBenefitChats,
                 ],
                 registerLabel: l10n.registrationWallRegister,
-                onRegister: () => context.openSignInFor(
-                  PendingDestination.request(requestId),
+                onRegister: () => context.startSignIn(
+                  intent: PendingDestination.request(requestId),
                   mode: SignInMode.register,
                 ),
                 signInLabel: l10n.registrationWallSignIn,
-                onSignIn: () => context.openSignInFor(
-                  PendingDestination.request(requestId),
+                onSignIn: () => context.startSignIn(
+                  intent: PendingDestination.request(requestId),
                 ),
               ),
             ),

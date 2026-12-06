@@ -118,9 +118,6 @@ class AuthHarness {
         (phone, request) =>
             AuthCodeBloc(verifySmsCode, requestSmsCode, phone, request),
       );
-    registry
-      ..register<RegistrationRouteContract>(openedContracts.add)
-      ..register<AccountDeletionRouteContract>(openedContracts.add);
     when(() => apple.isAvailable).thenReturn(const Right(false));
     when(() => google.isAvailable).thenReturn(const Right(false));
   }
@@ -132,8 +129,9 @@ class AuthHarness {
   final MockAccountRestrictionHolder restrictionHolder =
       MockAccountRestrictionHolder();
   final CoreNavigationBloc navigation = CoreNavigationBloc();
-  final ClientRouteRegistry registry = ClientRouteRegistry();
-  final List<ClientRouteContract> openedContracts = [];
+
+  /// The gate paths the flow pushed, as the app router receives them.
+  final List<String> openedPaths = [];
   late AuthTestRouter router;
 
   static void setUpAll() {
@@ -166,28 +164,25 @@ class AuthHarness {
     tester.platformDispatcher.accessibilityFeaturesTestValue =
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
-    router = AuthTestRouter();
+    router = AuthTestRouter(openedPaths);
     addTearDown(router.dispose);
     await tester.pumpWidget(
-      RepositoryProvider.value(
-        value: registry,
-        child: BlocProvider.value(
-          value: navigation,
-          child: MaterialApp.router(
-            routerConfig: router.config(
-              deepLinkBuilder: (_) =>
-                  DeepLink([AuthWrapperRoute(children: routes)]),
-            ),
-            theme: KezinTheme.light(),
-            locale: const Locale('en'),
-            localizationsDelegates: const [
-              ...GlobalMaterialLocalizations.delegates,
-              DesignSystemLocalizations.delegate,
-              SharedLocalizations.delegate,
-              ClientAuthLocalizations.delegate,
-            ],
-            supportedLocales: ClientAuthLocalizations.supportedLocales,
+      BlocProvider.value(
+        value: navigation,
+        child: MaterialApp.router(
+          routerConfig: router.config(
+            deepLinkBuilder: (_) =>
+                DeepLink([AuthWrapperRoute(children: routes)]),
           ),
+          theme: KezinTheme.light(),
+          locale: const Locale('en'),
+          localizationsDelegates: const [
+            ...GlobalMaterialLocalizations.delegates,
+            DesignSystemLocalizations.delegate,
+            SharedLocalizations.delegate,
+            ClientAuthLocalizations.delegate,
+          ],
+          supportedLocales: ClientAuthLocalizations.supportedLocales,
         ),
       ),
     );
@@ -197,8 +192,13 @@ class AuthHarness {
 
 /// The flow of `clientAuthRoutes` as the root of a test app.
 class AuthTestRouter extends RootStackRouter {
+  AuthTestRouter(this.openedPaths);
+
+  final List<String> openedPaths;
+
   @override
   List<AutoRoute> get routes => [
+    ...gateRoutes(openedPaths),
     AutoRoute(
       page: AuthWrapperRoute.page,
       path: '/',
@@ -210,3 +210,31 @@ class AuthTestRouter extends RootStackRouter {
     ),
   ];
 }
+
+/// The gate paths of `ClientAuthPaths` the way the app router handles them:
+/// the path is recorded in [opened] and the navigation is blocked.
+List<AutoRoute> gateRoutes(List<String> opened) => [
+  for (final path in [
+    ClientAuthPaths.signIn,
+    ClientAuthPaths.signUp,
+    ClientAuthPaths.deletionNotice,
+  ])
+    AutoRoute(
+      page: PageInfo.emptyShell('Gate$path'),
+      path: path,
+      guards: [
+        AutoRouteGuard.simple((resolver, router) {
+          final query = resolver.route.queryParams.rawMap;
+          opened.add(
+            Uri(
+              path: path,
+              queryParameters: query.isEmpty
+                  ? null
+                  : {for (final e in query.entries) e.key: '${e.value}'},
+            ).toString(),
+          );
+          resolver.next(false);
+        }),
+      ],
+    ),
+];

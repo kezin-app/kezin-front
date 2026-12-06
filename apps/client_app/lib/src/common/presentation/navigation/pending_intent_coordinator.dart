@@ -15,7 +15,7 @@ import 'package:shared/shared.dart';
 /// Story 101.7, D4, D6).
 ///
 /// - A tab is selected in the shell; a profile is opened through the
-///   [ClientRouteRegistry] when an opener exists (otherwise the shell
+///   the path opener when one is provided (otherwise the shell
 ///   stays).
 /// - An action with a registered handler is offered behind a prompt and
 ///   runs only on Confirm; Cancel or dismissing drops it. A handler that
@@ -31,7 +31,7 @@ class PendingIntentCoordinator {
     required this.resolveUseCase,
     required this.clearUseCase,
     required this.handlers,
-    required this.routes,
+    required this.openPath,
     required this.tabSelection,
     required this.context,
     this.onError,
@@ -44,7 +44,7 @@ class PendingIntentCoordinator {
 
   final UserBloc userBloc;
   final PendingActionRegistry handlers;
-  final ClientRouteRegistry routes;
+  final void Function(String path) openPath;
   final PendingTabSelection tabSelection;
 
   /// The context of the root navigator, or null before it exists.
@@ -99,20 +99,19 @@ class PendingIntentCoordinator {
   void _open(PendingDestination destination) {
     switch (destination) {
       case PendingRequestDestination(:final requestId):
-        _openContract(RequestRouteContract(requestId));
+        _openPath(ClientProfilePaths.requestDetailOf(requestId));
       case PendingTabDestination(:final tab):
         tabSelection.request(tab);
       case PendingProfileDestination(:final userId):
-        _openContract(ProfileRouteContract(userId));
+        _openPath(ClientProfilePaths.publicProfileOf(userId));
     }
   }
 
   /// Without an opener the shell stays where it is; a failing opener is
   /// reported and the shell stays too.
-  void _openContract(ClientRouteContract contract) {
-    if (!routes.canOpen(contract)) return;
+  void _openPath(String path) {
     try {
-      routes.open(contract);
+      openPath(path);
     } on Object catch (error, stackTrace) {
       onError?.call(error, stackTrace);
     }

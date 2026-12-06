@@ -12,21 +12,23 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
-/// The in-app QR scanner of an event (BRQ-06 S1 steps 2-3), opened by the
-/// `EventScannerRouteContract` from the event page: the user expects
-/// [eventId], and a code of another event is refused (A6). [userId] is the
-/// signed-in user, under whose id an offline scan is queued (A5).
+/// The in-app QR scanner of an event (BRQ-06 S1 steps 2-3), opened by
+/// path from the event page: the user expects [eventId], and a code of
+/// another event is refused (A6). An offline scan is queued under the id of
+/// the signed-in user, read from the [CurrentUserReader] (A5); the router
+/// guard keeps guests out.
 @RoutePage()
 class ScannerScreen extends StatelessWidget implements AutoRouteWrapper {
-  const ScannerScreen({required this.eventId, required this.userId, super.key});
+  const ScannerScreen({@PathParam() required this.eventId, super.key});
 
   final String eventId;
-  final String userId;
 
   @override
   Widget wrappedRoute(BuildContext context) => BlocProvider(
-    create: (context) =>
-        context.di<ScannerBloc>(param1: eventId, param2: userId),
+    create: (context) => context.di<ScannerBloc>(
+      param1: eventId,
+      param2: context.read<CurrentUserReader>().userId ?? '',
+    ),
     child: this,
   );
 

@@ -13,13 +13,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
-/// «Кто был» of the Organizer's event (BRQ-06 S2, S3, A7), opened by the
-/// `EventCheckOffRouteContract`: tick who came, untick mistakes (a record made
+/// «Кто был» of the Organizer's event (BRQ-06 S2, S3, A7), opened by
+/// path: tick who came, untick mistakes (a record made
 /// by a scan asks «Снять отметку по QR?» first) and save with «Готово»; the
 /// screen is read-only after end + 24 h.
 @RoutePage()
 class CheckOffScreen extends StatelessWidget implements AutoRouteWrapper {
-  const CheckOffScreen({required this.eventId, super.key});
+  const CheckOffScreen({@PathParam() required this.eventId, super.key});
 
   final String eventId;
 

@@ -2,12 +2,12 @@ import 'dart:async';
 
 import 'package:client_safety/src/common/config/constants/client_safety_constants.dart';
 import 'package:client_safety/src/common/presentation/extensions/client_safety_context_x.dart';
+import 'package:client_safety/src/features/reports/domain/entities/report_target.dart';
 import 'package:client_safety/src/features/reports/presentation/blocs/guest_complaint/guest_complaint_bloc.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shared/shared.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// The fields of the guest complaint: the contact e-mail of Kezin, the
@@ -15,12 +15,12 @@ import 'package:url_launcher/url_launcher.dart';
 /// offline". The widget keeps the text controllers; the bloc keeps values.
 class GuestComplaintForm extends StatefulWidget {
   const GuestComplaintForm({
-    required this.contract,
+    required this.target,
     required this.state,
     super.key,
   });
 
-  final ReportRouteContract contract;
+  final ReportTarget target;
   final GuestComplaintState state;
 
   @override

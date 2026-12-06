@@ -6,7 +6,7 @@ import 'package:shared/shared.dart';
 /// and confirmed it (BRQ-01 S2, Story 101.7, D5). Epics 104-111 add theirs.
 ///
 /// `create_event` (BRQ-01 A27, BRQ-04 A1) opens the event form through the
-/// [CreateEventRouteContract]: the guest is signed in by then, so the form
+/// the event form path: the guest is signed in by then, so the form
 /// opens empty or with the Draft of the device (Story 105.1).
 ///
 /// `open_chat` (BRQ-09 AC3) opens the chat of the event once the guest
@@ -20,7 +20,7 @@ import 'package:shared/shared.dart';
 /// came with and then the event page (Story 106.3).
 void registerPendingActions(
   PendingActionRegistry registry,
-  ClientRouteRegistry routes,
+  void Function(String path) openPath,
 ) {
   registry
     ..register(
@@ -28,7 +28,7 @@ void registerPendingActions(
       PendingActionHandler(
         label: (context) => context.l10n.pendingActionCreateEvent,
         run: (context, action) async =>
-            routes.open(const CreateEventRouteContract()),
+            openPath(ClientEventsPaths.createEvent()),
       ),
     )
     ..register(PendingAction.joinEventType, joinEventPendingAction())
@@ -39,7 +39,7 @@ void registerPendingActions(
         label: (context) => context.l10n.pendingActionOpenChat,
         run: (context, action) async {
           final eventId = action.eventId;
-          if (eventId != null) routes.open(ChatRouteContract(eventId));
+          if (eventId != null) openPath(ClientChatsPaths.chatOf(eventId));
         },
       ),
     )

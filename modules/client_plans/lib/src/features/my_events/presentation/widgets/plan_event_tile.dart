@@ -1,8 +1,10 @@
+import 'dart:async';
+
+import 'package:auto_route/auto_route.dart';
 import 'package:client_plans/src/common/presentation/extensions/client_plans_context_x.dart';
 import 'package:client_plans/src/features/my_events/domain/entities/plan_item.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared/shared.dart';
 
 /// One item of My events: the event card with its status and, under it, the
@@ -36,9 +38,13 @@ class PlanEventTile extends StatelessWidget {
           cover: resolveMediaImage(coverUrl),
           coverAlt: item.coverAlt,
           location: item.placeName,
-          onTap: () => item.isDeviceDraft
-              ? context.openClientRoute(const CreateEventRouteContract())
-              : context.openClientRoute(EventRouteContract(item.eventId)),
+          onTap: () => unawaited(
+            context.router.pushPath(
+              item.isDeviceDraft
+                  ? ClientEventsPaths.createEvent()
+                  : ClientEventsPaths.eventPageOf(item.eventId),
+            ),
+          ),
         ),
         _NextAction(item: item),
         _ChatEntry(item: item),
@@ -112,8 +118,8 @@ String _statusLabel(BuildContext context, PlanItem item) {
 
 /// "I'm coming", "Show QR", "Scan QR" (BRQ-08 S1 step 1) and «Отметить, кто
 /// был» of an own event until end + 24 h (S1 step 2, R2). "I'm coming" is
-/// confirmed on the event page; the QR and check-off screens belong to Epic
-/// 108 and show once the client app registers them.
+/// confirmed on the event page; the QR and check-off screens are opened by
+/// path (`ClientAttendancePaths`).
 class _NextAction extends StatelessWidget {
   const _NextAction({required this.item});
 
@@ -122,33 +128,33 @@ class _NextAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final registry = RepositoryProvider.of<ClientRouteRegistry>(context);
-    final event = EventRouteContract(item.eventId);
+    final event = ClientEventsPaths.eventPageOf(item.eventId);
     final checkOff =
         item.nextAction == PlanNextAction.checkOff ||
         (item.role == PlanRole.organizer && item.checkOff == PlanCheckOff.open);
     final action = checkOff
-        ? (l10n.planActionCheckOff, EventCheckOffRouteContract(item.eventId))
+        ? (
+            l10n.planActionCheckOff,
+            ClientAttendancePaths.checkOffOf(item.eventId),
+          )
         : switch (item.nextAction) {
             PlanNextAction.confirmAttendance => (l10n.planActionConfirm, event),
             PlanNextAction.showQr => (
               l10n.planActionShowQr,
-              EventQrRouteContract(item.eventId),
+              ClientAttendancePaths.eventQrOf(item.eventId),
             ),
             PlanNextAction.scanQr => (
               l10n.planActionScanQr,
-              EventScannerRouteContract(item.eventId),
+              ClientAttendancePaths.scannerOf(item.eventId),
             ),
             _ => null,
           };
-    if (action == null || !registry.canOpen(action.$2)) {
-      return const SizedBox.shrink();
-    }
+    if (action == null) return const SizedBox.shrink();
     return KezinButton(
       label: action.$1,
       type: KezinButtonType.secondary,
       size: KezinButtonSize.small,
-      onPressed: () => registry.open(action.$2),
+      onPressed: () => unawaited(context.router.pushPath(action.$2)),
     );
   }
 }
@@ -158,7 +164,7 @@ class _NextAction extends StatelessWidget {
 /// participant of a Published, Completed or Cancelled event). Shows the
 /// unread count of the [ChatUnreadTracker] the chat module feeds, the list's
 /// count while the tracker does not know the chat yet, and no count for a
-/// read-only chat (BRQ-09 R3). Opens the chat through [ChatRouteContract].
+/// read-only chat (BRQ-09 R3). Opens the chat by path (`ClientChatsPaths`).
 class _ChatEntry extends StatelessWidget {
   const _ChatEntry({required this.item});
 
@@ -168,14 +174,13 @@ class _ChatEntry extends StatelessWidget {
   Widget build(BuildContext context) {
     final chat = item.chat;
     if (chat == null || item.isDeviceDraft) return const SizedBox.shrink();
-    final contract = ChatRouteContract(item.eventId);
-    final registry = RepositoryProvider.of<ClientRouteRegistry>(context);
-    if (!registry.canOpen(contract)) return const SizedBox.shrink();
+    final router = context.router;
+    final path = ClientChatsPaths.chatOf(item.eventId);
     final di = context.di;
     if (chat.readOnly || !di.isRegistered<ChatUnreadTracker>()) {
       return _ChatButton(
         unread: chat.readOnly ? 0 : chat.unreadCount ?? 0,
-        onPressed: () => registry.open(contract),
+        onPressed: () => unawaited(router.pushPath(path)),
       );
     }
     final tracker = di<ChatUnreadTracker>();
@@ -183,7 +188,7 @@ class _ChatEntry extends StatelessWidget {
       listenable: tracker,
       builder: (context, _) => _ChatButton(
         unread: tracker.countFor(item.eventId) ?? chat.unreadCount ?? 0,
-        onPressed: () => registry.open(contract),
+        onPressed: () => unawaited(router.pushPath(path)),
       ),
     );
   }

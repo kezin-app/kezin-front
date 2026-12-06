@@ -3,21 +3,17 @@ import 'package:client_app/src/common/presentation/navigation/link_router.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/shared.dart';
 
-class _Event extends ClientRouteContract {
-  const _Event(this.id);
-  final String id;
-
-  @override
-  List<Object?> get props => [id];
-}
-
 LinkRouter _router() => LinkRouter(
   patterns: [
-    LinkPattern.withId(name: 'event', prefix: 'e', contract: _Event.new),
+    LinkPattern.withId(
+      name: 'event',
+      prefix: 'e',
+      path: ClientEventsPaths.eventPageOf,
+    ),
     LinkPattern.withId(
       name: 'profile',
       prefix: 'u',
-      contract: ProfileRouteContract.new,
+      path: ClientProfilePaths.publicProfileOf,
     ),
   ],
 );
@@ -27,7 +23,7 @@ void main() {
     test('opens a public event link', () {
       expect(
         _router().resolve(Uri.parse('https://kezin.kz/e/abc-1')),
-        const _Event('abc-1'),
+        ClientEventsPaths.eventPageOf('abc-1'),
       );
     });
 
@@ -39,14 +35,18 @@ void main() {
         'https://kezin.kz/kk/e/x1/',
         'https://kezin.kz/en/e/x1?utm=a#b',
       ]) {
-        expect(router.resolve(Uri.parse(url)), const _Event('x1'), reason: url);
+        expect(
+          router.resolve(Uri.parse(url)),
+          ClientEventsPaths.eventPageOf('x1'),
+          reason: url,
+        );
       }
     });
 
     test('opens a profile link', () {
       expect(
         _router().resolve(Uri.parse('https://kezin.kz/u/u1')),
-        const ProfileRouteContract('u1'),
+        ClientProfilePaths.publicProfileOf('u1'),
       );
     });
 
@@ -70,25 +70,29 @@ void main() {
     test('the first matching pattern wins and later ones can be added', () {
       final router = LinkRouter()
         ..register(
-          LinkPattern.withId(name: 'a', prefix: 'e', contract: _Event.new),
+          LinkPattern.withId(
+            name: 'a',
+            prefix: 'e',
+            path: ClientEventsPaths.eventPageOf,
+          ),
         )
         ..register(
           LinkPattern.withId(
             name: 'b',
             prefix: 'i',
-            contract: ProfileRouteContract.new,
+            path: ClientProfilePaths.publicProfileOf,
           ),
         );
       expect(
         router.resolve(Uri.parse('https://kezin.kz/i/tok')),
-        isA<ProfileRouteContract>(),
+        ClientProfilePaths.publicProfileOf('tok'),
       );
     });
   });
 
   group('IncomingLinks', () {
     test('holds a link until ready and opens it once', () {
-      final opened = <ClientRouteContract>[];
+      final opened = <String>[];
       final links = IncomingLinks(router: _router(), open: opened.add);
 
       final uri = Uri.parse('https://kezin.kz/e/a');
@@ -97,26 +101,26 @@ void main() {
       links
         ..markReady()
         ..markReady();
-      expect(opened, [const _Event('a')]);
+      expect(opened, [ClientEventsPaths.eventPageOf('a')]);
     });
 
     test('a later link replaces a held one', () {
-      final opened = <ClientRouteContract>[];
+      final opened = <String>[];
       IncomingLinks(router: _router(), open: opened.add)
         ..observe(Uri.parse('https://kezin.kz/e/a'))
         ..observe(Uri.parse('https://kezin.kz/e/b'))
         ..markReady();
-      expect(opened, [const _Event('b')]);
+      expect(opened, [ClientEventsPaths.eventPageOf('b')]);
     });
 
     test('opens at once when ready; ignores unknown and internal paths', () {
-      final opened = <ClientRouteContract>[];
+      final opened = <String>[];
       IncomingLinks(router: _router(), open: opened.add)
         ..markReady()
         ..observe(Uri.parse('/home/profile'))
         ..observe(Uri.parse('https://kezin.kz/ru/almaty'))
         ..observe(Uri.parse('https://kezin.kz/e/c'));
-      expect(opened, [const _Event('c')]);
+      expect(opened, [ClientEventsPaths.eventPageOf('c')]);
     });
 
     test('an opener failure is reported, not thrown', () {
@@ -130,6 +134,34 @@ void main() {
         () => links.observe(Uri.parse('https://kezin.kz/e/a')),
         returnsNormally,
       );
+      expect(errors, hasLength(1));
+    });
+
+    test('a tapped push is held until ready, then opened once', () {
+      final opened = <String>[];
+      final path = ClientEventsPaths.eventPageOf('p1');
+      final links = IncomingLinks(router: _router(), open: opened.add)
+        ..open(path);
+      expect(opened, isEmpty);
+
+      links
+        ..markReady()
+        ..markReady();
+      expect(opened, [path]);
+
+      links.open(path);
+      expect(opened, [path, path]);
+    });
+
+    test('a failing push opener is reported, not thrown', () {
+      final errors = <Object>[];
+      IncomingLinks(
+          router: _router(),
+          open: (_) => throw StateError('x'),
+          onError: (error, _) => errors.add(error),
+        )
+        ..markReady()
+        ..open(ClientEventsPaths.eventPageOf('p1'));
       expect(errors, hasLength(1));
     });
   });

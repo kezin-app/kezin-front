@@ -13,10 +13,10 @@ import 'package:shared/shared.dart';
 
 /// "Invite" of an event (BRQ-07 S4, R5, R8, A5-A7, AC7-AC9, AC16): search
 /// Kezin users by display name, tick them and send in-app invitations.
-/// Opened by the [InviteUsersRouteContract].
+/// Opened by path.
 @RoutePage()
 class InviteUsersScreen extends StatelessWidget implements AutoRouteWrapper {
-  const InviteUsersScreen({required this.eventId, super.key});
+  const InviteUsersScreen({@PathParam() required this.eventId, super.key});
 
   final String eventId;
 
@@ -69,10 +69,12 @@ class InviteUsersScreen extends StatelessWidget implements AutoRouteWrapper {
         onBack: () => unawaited(context.router.maybePop()),
       ),
       body: InviteUsersView(
-        onAppeal: (decisionId) => context.openClientRoute(
-          AppealRouteContract(
-            appealCaseId: decisionId,
-            subject: AppealSubject.automatedDecision,
+        onAppeal: (decisionId) => unawaited(
+          context.router.pushPath(
+            ClientSafetyPaths.appealOf(
+              decisionId,
+              subject: AppealSubject.automatedDecision.name,
+            ),
           ),
         ),
       ),

@@ -29,12 +29,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 /// The page of an event (BRQ-01 AC2, AC14, A20; BRQ-03 A8; BRQ-14 S3),
-/// opened by the `EventRouteContract` for guests and users alike. Its action
+/// opened by path for guests and users alike. Its action
 /// area (Epic 104) follows the viewer: a guest meets the auth wall with the
 /// pending action, a signed-in viewer joins, requests, waits or leaves.
 @RoutePage()
 class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
-  const EventPageScreen({required this.eventId, super.key});
+  const EventPageScreen({@PathParam() required this.eventId, super.key});
 
   final String eventId;
 
@@ -116,15 +116,27 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
                 eventId: eventId,
               ),
             ),
-            onAppeal: (decisionId) => context.openClientRoute(
-              AppealRouteContract(
-                appealCaseId: decisionId,
-                subject: AppealSubject.automatedDecision,
+            onAppeal: (decisionId) => unawaited(
+              context.router.pushPath(
+                ClientSafetyPaths.appealOf(
+                  decisionId,
+                  subject: AppealSubject.automatedDecision.name,
+                ),
               ),
             ),
-            onShowQr: _opener(context, EventQrRouteContract(eventId)),
-            onScanQr: _opener(context, EventScannerRouteContract(eventId)),
-            onCheckOff: _opener(context, EventCheckOffRouteContract(eventId)),
+            onShowQr: () => unawaited(
+              context.router.pushPath(
+                ClientAttendancePaths.eventQrOf(eventId),
+              ),
+            ),
+            onScanQr: () => unawaited(
+              context.router.pushPath(ClientAttendancePaths.scannerOf(eventId)),
+            ),
+            onCheckOff: () => unawaited(
+              context.router.pushPath(
+                ClientAttendancePaths.checkOffOf(eventId),
+              ),
+            ),
           );
           // The author's menu sits under the Organizer's attendance actions;
           // only the lower bar keeps the bottom safe area.
@@ -152,9 +164,10 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
                       ),
                     ),
                   ),
-                  onDuplicate: _opener(
-                    context,
-                    DuplicateEventRouteContract(eventId),
+                  onDuplicate: () => unawaited(
+                    context.router.pushPath(
+                      ClientEventsPaths.duplicateEvent(eventId),
+                    ),
                   ),
                 ),
               ] else
@@ -166,19 +179,12 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
     ),
   );
 
-  /// The opener of [contract], or null while the client app registers none
-  /// (the Organizer's actions of Epic 108 appear with their screens).
-  VoidCallback? _opener(BuildContext context, ClientRouteContract contract) =>
-      context.read<ClientRouteRegistry>().canOpen(contract)
-      ? () => context.openClientRoute(contract)
-      : null;
-
   /// Opens the form with the event's values; a saved edit reloads the page
   /// (BRQ-04 S2, A16).
   Future<void> _edit(BuildContext context) async {
     final bloc = context.read<EventPageBloc>();
     final saved = await context.router.push<bool>(
-      EventEditorRoute(ownerId: '', eventId: eventId),
+      EventEditorRoute(eventId: eventId),
     );
     if (saved ?? false) bloc.add(const EventPageEvent.retried());
   }
@@ -206,7 +212,7 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
   /// shell, so the page closes; after sign-in the same event opens again.
   void _signInFor(BuildContext context, PendingAction action) {
     final router = context.router;
-    context.openSignInFor(action);
+    unawaited(context.startSignIn(intent: action));
     unawaited(router.maybePop());
   }
 }

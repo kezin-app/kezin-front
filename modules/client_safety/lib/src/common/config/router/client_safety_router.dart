@@ -1,5 +1,4 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:client_safety/src/common/config/constants/client_safety_navigation_paths.dart';
 import 'package:client_safety/src/features/blocks/presentation/screens/block_confirmation_screen.dart';
 import 'package:client_safety/src/features/blocks/presentation/screens/blocked_users_screen.dart';
 import 'package:client_safety/src/features/reports/presentation/screens/appeal_form_screen.dart';
@@ -19,39 +18,39 @@ class ClientSafetyRouter extends RootStackRouter {
   List<AutoRoute> get routes => [...clientSafetyRoutes];
 }
 
-/// Over the whole app, pushed by the openers of the route contracts of
-/// Epic 111 (reports, blocks, appeals).
+/// Over the whole app, opened by path (`ClientSafetyPaths`; Epic 111:
+/// reports, blocks, appeals).
 final List<AutoRoute> clientSafetyRoutes = [
   AutoRoute(
     page: GuestComplaintRoute.page,
-    path: ClientSafetyNavigationPaths.guestComplaint,
+    path: ClientSafetyPaths.guestComplaint,
   ),
   AutoRoute(
     page: ReportCaseRoute.page,
-    path: ClientSafetyNavigationPaths.reportCase,
+    path: ClientSafetyPaths.reportCase,
   ),
   AutoRoute(
     page: ModerationDecisionRoute.page,
-    path: ClientSafetyNavigationPaths.decision,
+    path: ClientSafetyPaths.decision,
   ),
   AutoRoute(
     page: AutomatedDecisionRoute.page,
-    path: ClientSafetyNavigationPaths.automatedDecision,
+    path: ClientSafetyPaths.automatedDecision,
   ),
   AutoRoute(
     page: AppealFormRoute.page,
-    path: ClientSafetyNavigationPaths.appeal,
+    path: ClientSafetyPaths.appeal,
   ),
   AutoRoute(
     page: BlockConfirmationRoute.page,
-    path: ClientSafetyNavigationPaths.block,
+    path: ClientSafetyPaths.block,
   ),
   AutoRoute(
     page: BlockedUsersRoute.page,
-    path: ClientSafetyNavigationPaths.blockedUsers,
+    path: ClientSafetyPaths.blockedUsers,
   ),
   AutoRoute(
     page: ReportFormRoute.page,
-    path: ClientSafetyNavigationPaths.reportForm,
+    path: ClientSafetyPaths.reportForm,
   ),
 ];

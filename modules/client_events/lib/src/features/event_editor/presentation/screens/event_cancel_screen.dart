@@ -19,7 +19,7 @@ import 'package:shared/shared.dart';
 /// without a reason (and without text for "Other").
 @RoutePage()
 class EventCancelScreen extends StatelessWidget implements AutoRouteWrapper {
-  const EventCancelScreen({required this.eventId, super.key});
+  const EventCancelScreen({@PathParam() required this.eventId, super.key});
 
   final String eventId;
 

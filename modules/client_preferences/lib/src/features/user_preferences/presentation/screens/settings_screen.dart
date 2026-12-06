@@ -59,31 +59,27 @@ class SettingsScreen extends StatelessWidget implements AutoRouteWrapper {
               context.router.push(const UserPreferencesAppearanceRoute()),
             ),
             // The notification settings of Story 110.4.
-            onNotificationsTap: () => context.openClientRoute(
-              const NotificationSettingsRouteContract(),
+            onNotificationsTap: () => unawaited(
+              context.router.pushPath(ClientNotificationsPaths.settings),
             ),
-            onDownloadData: () =>
-                context.openClientRoute(const DataExportRouteContract()),
-            onDeleteAccount: () =>
-                context.openClientRoute(const DeleteAccountRouteContract()),
+            onDownloadData: () => unawaited(
+              context.router.pushPath(ClientProfilePaths.dataExport),
+            ),
+            onDeleteAccount: () => unawaited(
+              context.router.pushPath(ClientProfilePaths.deleteAccountFor()),
+            ),
             onWithdrawPersonalData: () =>
                 unawaited(_confirmWithdrawal(context)),
-            onBlockedUsers:
-                RepositoryProvider.of<ClientRouteRegistry>(
-                  context,
-                ).canOpen(const BlockedUsersRouteContract())
-                ? () => context.openClientRoute(
-                    const BlockedUsersRouteContract(),
-                  )
-                : null,
-            onReportProblem:
-                RepositoryProvider.of<ClientRouteRegistry>(
-                  context,
-                ).canOpen(const ReportRouteContract.platform())
-                ? () => context.openClientRoute(
-                    const ReportRouteContract.platform(),
-                  )
-                : null,
+            onBlockedUsers: () => unawaited(
+              context.router.pushPath(ClientSafetyPaths.blockedUsers),
+            ),
+            onReportProblem: () => unawaited(
+              context.router.pushPath(
+                ClientSafetyPaths.reportOf(
+                  kind: ReportTargetKind.platform.name,
+                ),
+              ),
+            ),
           ),
         ),
       ),
@@ -108,9 +104,11 @@ class SettingsScreen extends StatelessWidget implements AutoRouteWrapper {
       secondaryAction: KezinOverlayAction(label: l10n.dismiss, value: false),
     );
     if ((proceed ?? false) && context.mounted) {
-      context.openClientRoute(
-        const DeleteAccountRouteContract(
-          reason: DeleteAccountReason.consentWithdrawn,
+      unawaited(
+        context.router.pushPath(
+          ClientProfilePaths.deleteAccountFor(
+            reason: DeleteAccountReason.consentWithdrawn.name,
+          ),
         ),
       );
     }

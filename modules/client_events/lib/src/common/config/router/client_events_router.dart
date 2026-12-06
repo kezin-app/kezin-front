@@ -10,6 +10,7 @@ import 'package:client_events/src/features/sharing/presentation/screens/invite_u
 import 'package:client_events/src/features/sharing/presentation/screens/private_invite_screen.dart';
 import 'package:client_events/src/features/sharing/presentation/screens/private_link_screen.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/shared.dart';
 
 part 'client_events_router.gr.dart';
 
@@ -23,21 +24,21 @@ class ClientEventsRouter extends RootStackRouter {
   ];
 }
 
-/// Over the whole app, pushed by the `EventRouteContract` opener of the
-/// client app (Story 103.2, D5): a guest and a user open the same page.
+/// Over the whole app, opened by path (`ClientEventsPaths`; Story 103.2, D5):
+/// a guest and a user open the same page.
 final List<AutoRoute> clientEventsPublicRoutes = [
   AutoRoute(
     page: EventPageRoute.page,
-    path: ClientEventsNavigationPaths.eventPage,
+    path: ClientEventsPaths.eventPage,
   ),
 ];
 
-/// Over the whole app, pushed by the `CreateEventRouteContract` opener of the
-/// client app (Story 105.1, D2): the event form of a signed-in user.
+/// Over the whole app (Story 105.1, D2): the event form of a signed-in user
+/// is opened by path, the organizer's pages by the module itself.
 final List<AutoRoute> clientEventsOrganizerRoutes = [
   AutoRoute(
     page: EventEditorRoute.page,
-    path: ClientEventsNavigationPaths.eventEditor,
+    path: ClientEventsPaths.eventEditor,
   ),
   AutoRoute(
     page: EventOrganizerRoute.page,
@@ -62,19 +63,19 @@ final List<AutoRoute> clientEventsOrganizerRoutes = [
   ),
 ];
 
-/// Over the whole app, pushed by the `PrivateLinkRouteContract` opener of the
-/// client app (Story 106.1): the private link of an Organizer's event.
+/// Over the whole app, opened by path (Story 106.1, 106.3, 106.4): the private
+/// link of an Organizer's event, "Invite" and a private link page.
 final List<AutoRoute> clientEventsSharingRoutes = [
   AutoRoute(
     page: PrivateLinkRoute.page,
-    path: ClientEventsNavigationPaths.privateLink,
+    path: ClientEventsPaths.privateLink,
   ),
   AutoRoute(
     page: InviteUsersRoute.page,
-    path: ClientEventsNavigationPaths.inviteUsers,
+    path: ClientEventsPaths.inviteUsers,
   ),
   AutoRoute(
     page: PrivateInviteRoute.page,
-    path: ClientEventsNavigationPaths.privateInvite,
+    path: ClientEventsPaths.privateInvite,
   ),
 ];

@@ -1,5 +1,4 @@
 import 'package:client_app/src/common/presentation/navigation/link_router.dart';
-import 'package:shared/shared.dart';
 
 /// Receives the links the platform delivers and opens them once the app is
 /// ready (Story 103.8): a link of a cold start arrives before the user is
@@ -15,22 +14,22 @@ class IncomingLinks {
   });
 
   final LinkRouter _router;
-  final void Function(ClientRouteContract contract) _open;
+  final void Function(String path) _open;
   final void Function(Object error, StackTrace stackTrace)? _onError;
 
   bool _ready = false;
-  ClientRouteContract? _held;
+  String? _held;
 
   /// Called for every URI the platform hands to the router; returns [uri]
   /// unchanged (the router decides what to do with it).
   Uri observe(Uri uri) {
     try {
-      final contract = _router.resolve(uri);
-      if (contract != null) {
+      final path = _router.resolve(uri);
+      if (path != null) {
         if (_ready) {
-          _open(contract);
+          _open(path);
         } else {
-          _held = contract;
+          _held = path;
         }
       }
     } on Object catch (error, stackTrace) {
@@ -39,15 +38,15 @@ class IncomingLinks {
     return uri;
   }
 
-  /// Opens [contract] now, or holds it until [markReady] (a push that
+  /// Opens [path] now, or holds it until [markReady] (a push that
   /// started the app).
-  void open(ClientRouteContract contract) {
+  void open(String path) {
     if (!_ready) {
-      _held = contract;
+      _held = path;
       return;
     }
     try {
-      _open(contract);
+      _open(path);
     } on Object catch (error, stackTrace) {
       _onError?.call(error, stackTrace);
     }

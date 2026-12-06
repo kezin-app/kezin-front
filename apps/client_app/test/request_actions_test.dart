@@ -227,4 +227,122 @@ void main() {
       expect(asked, 0);
     });
   });
+
+  group('report actions open paths', () {
+    Future<BuildContext> pumpContext(WidgetTester tester) async {
+      late BuildContext context;
+      await tester.pumpWidget(
+        Builder(
+          builder: (c) {
+            context = c;
+            return const SizedBox();
+          },
+        ),
+      );
+      return context;
+    }
+
+    testWidgets('they are registered only with their callbacks', (
+      tester,
+    ) async {
+      final registry = buildRequestActionRegistry(
+        downloadExport: (_) async => const Right(unit),
+        cancelJoinRequest: _noCancel,
+        openCase: (_) {},
+        openAppeal: (_) async => false,
+      );
+
+      expect(registry.handlerFor(RequestActionKind.openReply), isNotNull);
+      expect(registry.handlerFor(RequestActionKind.appeal), isNotNull);
+    });
+
+    testWidgets('Open reply passes the case id', (tester) async {
+      final opened = <String>[];
+      final handler = buildRequestActionRegistry(
+        downloadExport: (_) async => const Right(unit),
+        cancelJoinRequest: _noCancel,
+        openCase: opened.add,
+      ).handlerFor(RequestActionKind.openReply);
+      final context = await pumpContext(tester);
+
+      final changed = await handler?.run(
+        context,
+        const RequestActionRefs(caseId: 'case-1'),
+      );
+
+      expect(opened, ['case-1']);
+      expect(changed, isFalse);
+    });
+
+    testWidgets('Appeal of a case opens the appeal path of the reply', (
+      tester,
+    ) async {
+      final paths = <String>[];
+      final handler = buildRequestActionRegistry(
+        downloadExport: (_) async => const Right(unit),
+        cancelJoinRequest: _noCancel,
+        openAppeal: (path) async {
+          paths.add(path);
+          return true;
+        },
+      ).handlerFor(RequestActionKind.appeal);
+      final context = await pumpContext(tester);
+
+      final changed = await handler?.run(
+        context,
+        const RequestActionRefs(caseId: 'case-1'),
+      );
+
+      expect(paths, [
+        ClientSafetyPaths.appealOf(
+          'case-1',
+          subject: AppealSubject.caseReply.name,
+        ),
+      ]);
+      expect(changed, isTrue);
+    });
+
+    testWidgets('Appeal of a decision opens the appeal path of it', (
+      tester,
+    ) async {
+      final paths = <String>[];
+      final handler = buildRequestActionRegistry(
+        downloadExport: (_) async => const Right(unit),
+        cancelJoinRequest: _noCancel,
+        openAppeal: (path) async {
+          paths.add(path);
+          return false;
+        },
+      ).handlerFor(RequestActionKind.appeal);
+      final context = await pumpContext(tester);
+
+      final changed = await handler?.run(
+        context,
+        const RequestActionRefs(decisionId: 'dec-1'),
+      );
+
+      expect(paths, [ClientSafetyPaths.appealOf('dec-1')]);
+      expect(changed, isFalse);
+    });
+
+    testWidgets('Appeal without a case or a decision opens nothing', (
+      tester,
+    ) async {
+      final paths = <String>[];
+      final handler = buildRequestActionRegistry(
+        downloadExport: (_) async => const Right(unit),
+        cancelJoinRequest: _noCancel,
+        openAppeal: (path) async {
+          paths.add(path);
+          return true;
+        },
+      ).handlerFor(RequestActionKind.appeal);
+      final context = await pumpContext(tester);
+
+      final changed = await handler?.run(context, const RequestActionRefs());
+
+      expect(paths, isEmpty);
+      expect(changed, isFalse);
+    });
+  });
 }

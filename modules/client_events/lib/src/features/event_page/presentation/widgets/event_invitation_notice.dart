@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:auto_route/auto_route.dart';
 import 'package:client_events/src/common/invitations/presentation/extensions/invitation_failure_text_x.dart';
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_page_detail.dart';
@@ -36,20 +39,24 @@ class EventInvitationNotice extends StatelessWidget {
             previous.reportSerial != current.reportSerial,
         listener: (context, state) {
           final reported = state.reportedInvitation;
-          final registry = context.read<ClientRouteRegistry>();
-          final block = reported == null
-              ? null
-              : BlockRouteContract(
-                  userId: reported.senderId,
-                  name: reported.senderName,
-                );
-          final offer = block != null && registry.canOpen(block);
+          final router = context.router;
           KezinSnackbar.show(
             context,
             message: context.l10n.invitationReported(state.caseNumber ?? ''),
             tone: KezinSnackbarTone.success,
-            actionLabel: offer ? context.l10n.invitationBlockSender : null,
-            onAction: offer ? () => registry.open(block) : null,
+            actionLabel: reported == null
+                ? null
+                : context.l10n.invitationBlockSender,
+            onAction: reported == null
+                ? null
+                : () => unawaited(
+                    router.pushPath(
+                      ClientSafetyPaths.blockOf(
+                        userId: reported.senderId,
+                        name: reported.senderName,
+                      ),
+                    ),
+                  ),
           );
         },
       ),

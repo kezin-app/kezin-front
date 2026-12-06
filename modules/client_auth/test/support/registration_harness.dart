@@ -21,6 +21,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared/shared.dart';
 
+import 'auth_harness.dart' show gateRoutes;
+
 class MockRegistrationRepository extends Mock
     implements RegistrationRepository {}
 
@@ -98,9 +100,6 @@ class RegistrationHarness {
         RegisterUserUseCase(repository, tokenHolder),
       ),
     );
-    registry
-      ..register<SignInRouteContract>(openedContracts.add)
-      ..register<RegistrationRouteContract>(openedContracts.add);
   }
 
   final guestChoices = MockGuestChoicesStore();
@@ -111,8 +110,9 @@ class RegistrationHarness {
   final MockCatalogRepository catalogs = MockCatalogRepository();
   final RegistrationTokenHolder tokenHolder = InMemoryRegistrationTokenHolder();
   final CoreNavigationBloc navigation = CoreNavigationBloc();
-  final ClientRouteRegistry registry = ClientRouteRegistry();
-  final List<ClientRouteContract> openedContracts = [];
+
+  /// The gate paths the flow pushed, as the app router receives them.
+  final List<String> openedPaths = [];
   late RegistrationTestRouter router;
 
   static void setUpAll() {
@@ -168,30 +168,27 @@ class RegistrationHarness {
     tester.view.physicalSize = const Size(400, 1000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    router = RegistrationTestRouter();
+    router = RegistrationTestRouter(openedPaths);
     addTearDown(router.dispose);
     await tester.pumpWidget(
-      RepositoryProvider.value(
-        value: registry,
-        child: BlocProvider.value(
-          value: navigation,
-          child: MaterialApp.router(
-            routerConfig: router.config(
-              deepLinkBuilder: (_) => const DeepLink([
-                RegistrationShellRoute(),
-                RegistrationRoute(),
-              ]),
-            ),
-            theme: KezinTheme.light(),
-            locale: const Locale('en'),
-            localizationsDelegates: const [
-              ...GlobalMaterialLocalizations.delegates,
-              DesignSystemLocalizations.delegate,
-              SharedLocalizations.delegate,
-              ClientAuthLocalizations.delegate,
-            ],
-            supportedLocales: ClientAuthLocalizations.supportedLocales,
+      BlocProvider.value(
+        value: navigation,
+        child: MaterialApp.router(
+          routerConfig: router.config(
+            deepLinkBuilder: (_) => const DeepLink([
+              RegistrationShellRoute(),
+              RegistrationRoute(),
+            ]),
           ),
+          theme: KezinTheme.light(),
+          locale: const Locale('en'),
+          localizationsDelegates: const [
+            ...GlobalMaterialLocalizations.delegates,
+            DesignSystemLocalizations.delegate,
+            SharedLocalizations.delegate,
+            ClientAuthLocalizations.delegate,
+          ],
+          supportedLocales: ClientAuthLocalizations.supportedLocales,
         ),
       ),
     );
@@ -221,8 +218,13 @@ class RegistrationShellRoute extends PageRouteInfo<void> {
 /// The registration of `clientAuthRoutes` over a shell, as the client app
 /// stacks it.
 class RegistrationTestRouter extends RootStackRouter {
+  RegistrationTestRouter(this.openedPaths);
+
+  final List<String> openedPaths;
+
   @override
   List<AutoRoute> get routes => [
+    ...gateRoutes(openedPaths),
     AutoRoute(page: RegistrationShellRoute.page, path: '/', initial: true),
     AutoRoute(
       page: RegistrationRoute.page,

@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:auto_route/auto_route.dart';
 import 'package:client_feed/src/common/feed_mode/presentation/blocs/feed_mode/feed_mode_bloc.dart';
 import 'package:client_feed/src/common/filters/presentation/blocs/feed_filters/feed_filters_bloc.dart';
 import 'package:client_feed/src/common/filters/presentation/blocs/filter_options/filter_options_bloc.dart';
@@ -13,10 +16,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared/shared.dart';
 
 /// The content of the Feed tab (BRQ-03 S1): owns its [FeedBloc] and opens
-/// the event page of a card and the organizer's profile route through the
-/// route contracts of `shared`, which the client app registers. A guest who
-/// taps an organizer meets the registration wall and no profile request is
-/// made (BRQ-03 AC10).
+/// the event page of a card, the organizer's profile and the event form by
+/// path (`ClientEventsPaths`, `ClientProfilePaths`). A guest who taps an
+/// organizer meets the registration wall (the app router guard) and no
+/// profile request is made (BRQ-03 AC10).
 class FeedView extends StatelessWidget {
   const FeedView({super.key});
 
@@ -24,11 +27,6 @@ class FeedView extends StatelessWidget {
   Widget build(BuildContext context) {
     // Read here: a provider's create callback must not listen to the locale.
     final languageCode = Localizations.localeOf(context).languageCode;
-    // Until the create-event route is registered its entries stay hidden
-    // (Story 103.7); a guest meets the auth wall inside the opener.
-    final canCreate = context.read<ClientRouteRegistry>().canOpen(
-      const CreateEventRouteContract(),
-    );
     return MultiBlocProvider(
       providers: [
         BlocProvider(
@@ -59,18 +57,21 @@ class FeedView extends StatelessWidget {
           createFilterPanel: () => context.di<FilterPanelBloc>(),
           createSearch: () => context.di<SearchBloc>(),
           createPlaces: () => context.di<PopularPlacesBloc>(),
-          onCreateEvent: canCreate
-              ? () => context.openClientRoute(const CreateEventRouteContract())
-              : null,
-          onCreateEventHere: canCreate
-              ? (placeId) => context.openClientRoute(
-                  CreateEventRouteContract(placeId: placeId),
-                )
-              : null,
-          onOpenEvent: (eventId) =>
-              context.openClientRoute(EventRouteContract(eventId)),
-          onOpenOrganizer: (userId) =>
-              context.openClientRoute(ProfileRouteContract(userId)),
+          // A guest meets sign-in inside the app router guard (Story 103.7).
+          onCreateEvent: () => unawaited(
+            context.router.pushPath(ClientEventsPaths.createEvent()),
+          ),
+          onCreateEventHere: (placeId) => unawaited(
+            context.router.pushPath(
+              ClientEventsPaths.createEvent(placeId: placeId),
+            ),
+          ),
+          onOpenEvent: (eventId) => unawaited(
+            context.router.pushPath(ClientEventsPaths.eventPageOf(eventId)),
+          ),
+          onOpenOrganizer: (userId) => unawaited(
+            context.router.pushPath(ClientProfilePaths.publicProfileOf(userId)),
+          ),
         ),
       ),
     );

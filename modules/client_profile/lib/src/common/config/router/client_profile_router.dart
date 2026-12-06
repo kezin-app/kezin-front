@@ -27,28 +27,28 @@ class ClientProfileRouter extends RootStackRouter {
   ];
 }
 
-/// Over the whole app, pushed by the `ProfileRouteContract` opener of the
-/// client app for a signed-in viewer (Story 102.2, D2).
+/// Over the whole app, opened by path (`ClientProfilePaths`; Story 102.2,
+/// D2).
 final List<AutoRoute> clientProfilePublicRoutes = [
   AutoRoute(
     page: PublicProfileRoute.page,
-    path: ClientProfileNavigationPaths.publicProfile,
+    path: ClientProfilePaths.publicProfile,
   ),
   AutoRoute(
     page: MyRequestsRoute.page,
-    path: ClientProfileNavigationPaths.myRequests,
+    path: ClientProfilePaths.myRequests,
   ),
   AutoRoute(
     page: RequestDetailRoute.page,
-    path: ClientProfileNavigationPaths.requestDetail,
+    path: ClientProfilePaths.requestDetail,
   ),
   AutoRoute(
     page: DataExportRoute.page,
-    path: ClientProfileNavigationPaths.dataExport,
+    path: ClientProfilePaths.dataExport,
   ),
   AutoRoute(
     page: DeleteAccountRoute.page,
-    path: ClientProfileNavigationPaths.deleteAccount,
+    path: ClientProfilePaths.deleteAccount,
   ),
 ];
 

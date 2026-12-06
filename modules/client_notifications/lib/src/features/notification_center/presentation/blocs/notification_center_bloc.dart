@@ -7,7 +7,6 @@ import 'package:core/core.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:shared/shared.dart';
 
 part 'notification_center_event.dart';
 part 'notification_center_state.dart';
@@ -77,7 +76,7 @@ class NotificationCenterBloc
           for (final item in state.items)
             if (item.id == tapped.id) item.asRead() else item,
         ],
-        opening: result.fold((_) => null, (contract) => contract),
+        opening: result.fold((_) => null, (path) => path),
       ),
     );
   }

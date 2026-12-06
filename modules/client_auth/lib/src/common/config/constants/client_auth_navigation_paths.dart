@@ -8,10 +8,5 @@ abstract final class ClientAuthNavigationPaths {
   static const registrationStop = 'stop';
   static const registrationProfile = 'profile';
 
-  /// A root path: the flow sits on the app's root router.
-  static const phoneVerification = '/verify-phone';
   static const phoneVerificationLink = 'link';
-
-  /// A root path (Story 104.1).
-  static const riskAcknowledgment = '/risk-acknowledgment';
 }

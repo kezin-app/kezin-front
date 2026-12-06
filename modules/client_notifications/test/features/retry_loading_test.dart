@@ -42,20 +42,17 @@ const _failure = UnknownFailure(source: 'test');
 
 Future<void> _pump(WidgetTester tester, Widget child) async {
   await tester.pumpWidget(
-    RepositoryProvider<ClientRouteRegistry>(
-      create: (_) => ClientRouteRegistry(),
-      child: MaterialApp(
-        locale: const Locale('en'),
-        theme: KezinTheme.light(),
-        localizationsDelegates: const [
-          ...GlobalMaterialLocalizations.delegates,
-          ClientNotificationsLocalizations.delegate,
-          DesignSystemLocalizations.delegate,
-          SharedLocalizations.delegate,
-        ],
-        supportedLocales: ClientNotificationsLocalizations.supportedLocales,
-        home: Scaffold(body: child),
-      ),
+    MaterialApp(
+      locale: const Locale('en'),
+      theme: KezinTheme.light(),
+      localizationsDelegates: const [
+        ...GlobalMaterialLocalizations.delegates,
+        ClientNotificationsLocalizations.delegate,
+        DesignSystemLocalizations.delegate,
+        SharedLocalizations.delegate,
+      ],
+      supportedLocales: ClientNotificationsLocalizations.supportedLocales,
+      home: Scaffold(body: child),
     ),
   );
   await tester.pump();

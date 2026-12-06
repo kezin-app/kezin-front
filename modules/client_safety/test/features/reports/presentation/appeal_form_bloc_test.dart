@@ -1,3 +1,4 @@
+import 'package:client_safety/src/features/reports/domain/entities/appeal_target.dart';
 import 'package:client_safety/src/features/reports/domain/usecases/create_appeal_use_case.dart';
 import 'package:client_safety/src/features/reports/domain/usecases/pick_evidence_use_case.dart';
 import 'package:client_safety/src/features/reports/presentation/blocs/appeal_form/appeal_form_bloc.dart';
@@ -5,7 +6,6 @@ import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:shared/shared.dart';
 
 class _MockCreate extends Mock implements CreateAppealUseCase {}
 
@@ -21,7 +21,7 @@ void main() {
   setUp(() {
     pick = _MockPick();
     bloc = AppealFormBloc(
-      const AppealRouteContract(appealCaseId: 'd-1'),
+      const AppealTarget(appealCaseId: 'd-1'),
       _MockCreate(),
       pick,
     );

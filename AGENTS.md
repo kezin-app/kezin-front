@@ -244,9 +244,8 @@ Navigation is path-based, where a path makes sense.
 - List every path in these classes, even one nothing uses yet.
 - The app router reads these constants for its `path:` values, so they are the
   only source of paths. Do not write a second copy of a path in the router.
-- New cross-module navigation uses paths, not a new `ClientRouteContract` or
-  `ClientRouteRegistry` opener. Existing contracts move to paths when their
-  code is touched.
+- Cross-module navigation uses paths. The route-contract and registry
+  mechanism no longer exists; do not reintroduce it.
 
 ## Testing Guidelines
 

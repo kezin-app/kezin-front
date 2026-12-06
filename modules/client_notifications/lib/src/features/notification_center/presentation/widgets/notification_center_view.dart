@@ -1,7 +1,8 @@
 import 'dart:async';
 
+import 'package:auto_route/auto_route.dart';
+
 import 'package:client_notifications/src/common/domain/push_received_signal.dart';
-import 'package:client_notifications/src/common/domain/rules/resolve_notification_target.dart';
 import 'package:client_notifications/src/common/presentation/extensions/client_notifications_context_x.dart';
 import 'package:client_notifications/src/features/notification_center/domain/entities/app_notification.dart';
 import 'package:client_notifications/src/features/notification_center/presentation/blocs/notification_center_bloc.dart';
@@ -82,10 +83,9 @@ class _CenterBody extends StatelessWidget {
         listenWhen: (previous, current) =>
             previous.opening != current.opening && current.opening != null,
         listener: (context, state) {
-          final contract = state.opening;
-          if (contract == null) return;
-          final registry = context.read<ClientRouteRegistry>();
-          registry.open(openableNotificationRoute(contract, registry.canOpen));
+          final path = state.opening;
+          if (path == null) return;
+          unawaited(context.router.pushPath(path));
           context.read<NotificationCenterBloc>().add(
             const NotificationOpenHandled(),
           );
@@ -153,17 +153,14 @@ class _Header extends StatelessWidget {
                     : null,
               ),
             ),
-            if (context.read<ClientRouteRegistry>().canOpen(
-              const NotificationSettingsRouteContract(),
-            ))
-              KezinIconButton(
-                icon: KezinIcons.settings,
-                semanticLabel: context.l10n.notificationSettingsOpen,
-                type: KezinButtonType.text,
-                onPressed: () => context.openClientRoute(
-                  const NotificationSettingsRouteContract(),
-                ),
+            KezinIconButton(
+              icon: KezinIcons.settings,
+              semanticLabel: context.l10n.notificationSettingsOpen,
+              type: KezinButtonType.text,
+              onPressed: () => unawaited(
+                context.router.pushPath(ClientNotificationsPaths.settings),
               ),
+            ),
           ],
         ),
       ],

@@ -3,6 +3,7 @@ import 'package:client_safety/src/common/config/constants/client_safety_constant
 import 'package:client_safety/src/features/reports/domain/entities/guest_complaint_draft.dart';
 import 'package:client_safety/src/features/reports/domain/entities/guest_complaint_receipt.dart';
 import 'package:client_safety/src/features/reports/domain/entities/report_category.dart';
+import 'package:client_safety/src/features/reports/domain/entities/report_target.dart';
 import 'package:client_safety/src/features/reports/domain/usecases/list_guest_complaint_categories_use_case.dart';
 import 'package:client_safety/src/features/reports/domain/usecases/submit_guest_complaint_use_case.dart';
 import 'package:core/core.dart';
@@ -21,7 +22,7 @@ part 'guest_complaint_state.dart';
 class GuestComplaintBloc
     extends Bloc<GuestComplaintEvent, GuestComplaintState> {
   GuestComplaintBloc(
-    @factoryParam this.contract,
+    @factoryParam this.target,
     this._categories,
     this._submit,
   ) : super(const GuestComplaintState()) {
@@ -54,7 +55,7 @@ class GuestComplaintBloc
   static final emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 
   /// Only an event and Kezin itself can be reported by a guest.
-  final ReportRouteContract contract;
+  final ReportTarget target;
   final ListGuestComplaintCategoriesUseCase _categories;
   final SubmitGuestComplaintUseCase _submit;
 
@@ -62,7 +63,7 @@ class GuestComplaintBloc
       next.copyWith(submitStatus: const StateStatus.initial());
 
   String? get _eventId =>
-      contract.kind == ReportTargetKind.event ? contract.targetId : null;
+      target.kind == ReportTargetKind.event ? target.targetId : null;
 
   Future<void> _onStarted(
     GuestComplaintStarted event,

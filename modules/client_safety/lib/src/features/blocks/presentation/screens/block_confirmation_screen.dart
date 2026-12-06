@@ -19,14 +19,20 @@ import 'package:shared/shared.dart';
 @RoutePage()
 class BlockConfirmationScreen extends StatelessWidget
     implements AutoRouteWrapper {
-  const BlockConfirmationScreen({required this.contract, super.key});
+  const BlockConfirmationScreen({
+    @PathParam() required this.userId,
+    @queryParam this.name = '',
+    @queryParam this.avatarUrl,
+    super.key,
+  });
 
-  final BlockRouteContract contract;
+  final String userId;
+  final String name;
+  final String? avatarUrl;
 
   @override
   Widget wrappedRoute(BuildContext context) => BlocProvider(
-    create: (context) =>
-        context.di<BlockConfirmationBloc>(param1: contract.userId),
+    create: (context) => context.di<BlockConfirmationBloc>(param1: userId),
     child: this,
   );
 
@@ -60,7 +66,7 @@ class BlockConfirmationScreen extends StatelessWidget
         } else if (state.blocked) {
           KezinSnackbar.show(
             context,
-            message: l10n.blockSnackbar(contract.name),
+            message: l10n.blockSnackbar(name),
             actionLabel: l10n.blockUndo,
             showTimer: true,
             onAction: () => bloc.add(const BlockConfirmationEvent.undone()),
@@ -80,9 +86,9 @@ class BlockConfirmationScreen extends StatelessWidget
                 title: state.blocked
                     ? l10n.blockedTitle
                     : l10n.blockConfirmTitle,
-                name: contract.name,
+                name: name,
                 avatar: resolveMediaImage(
-                  contract.avatarUrl,
+                  avatarUrl,
                   baseUrl: Env.api.url,
                   maxWidth: mediaDecodeSize(context, 64),
                 ),
@@ -98,12 +104,15 @@ class BlockConfirmationScreen extends StatelessWidget
                 onDone: () => unawaited(context.router.maybePop()),
                 reportLabel: l10n.blockAlsoReport,
                 onReport: () {
-                  unawaited(context.router.maybePop());
-                  context.openClientRoute(
-                    ReportRouteContract(
-                      kind: ReportTargetKind.user,
-                      targetId: contract.userId,
-                      subject: contract.name,
+                  final router = context.router;
+                  unawaited(router.maybePop());
+                  unawaited(
+                    router.pushPath(
+                      ClientSafetyPaths.reportOf(
+                        kind: ReportTargetKind.user.name,
+                        targetId: userId,
+                        subject: name,
+                      ),
                     ),
                   );
                 },

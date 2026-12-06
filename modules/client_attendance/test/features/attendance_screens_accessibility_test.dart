@@ -235,6 +235,6 @@ class _ScannerViewState extends State<_Scanner> {
   @override
   Widget build(BuildContext context) => BlocProvider<ScannerBloc>.value(
     value: _bloc,
-    child: const ScannerScreen(eventId: 'e-1', userId: 'u-2'),
+    child: const ScannerScreen(eventId: 'e-1'),
   );
 }

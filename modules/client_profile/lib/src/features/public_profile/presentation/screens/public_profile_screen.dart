@@ -8,12 +8,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 /// Another person's public profile (BRQ-02 S1, S2, A1, A2, A13, AC1, AC2,
-/// AC19), opened by the `ProfileRouteContract` for a signed-in viewer. A
-/// guest never reaches it: the client app shows the registration wall and
-/// sends no request (BRQ-01 S11, AC20).
+/// AC19), opened by path (`ClientProfilePaths.publicProfile`) for a signed-in
+/// viewer. A guest never reaches it: the client app shows the registration wall
+/// and sends no request (BRQ-01 S11, AC20).
 @RoutePage()
 class PublicProfileScreen extends StatelessWidget implements AutoRouteWrapper {
-  const PublicProfileScreen({required this.userId, super.key});
+  const PublicProfileScreen({@PathParam() required this.userId, super.key});
 
   final String userId;
 

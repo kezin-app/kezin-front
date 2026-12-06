@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:auto_route/auto_route.dart';
 import 'package:client_plans/src/common/presentation/extensions/client_plans_context_x.dart';
 import 'package:client_plans/src/features/my_events/domain/entities/saved_event.dart';
 import 'package:client_plans/src/features/my_events/presentation/blocs/saved_events/saved_events_bloc.dart';
@@ -38,7 +41,9 @@ class SavedEventTile extends StatelessWidget {
           context.read<SavedEventsBloc>().add(SavedEventsEvent.unsaved(item));
         }
       },
-      onTap: () => context.openClientRoute(EventRouteContract(item.eventId)),
+      onTap: () => unawaited(
+        context.router.pushPath(ClientEventsPaths.eventPageOf(item.eventId)),
+      ),
     );
   }
 }

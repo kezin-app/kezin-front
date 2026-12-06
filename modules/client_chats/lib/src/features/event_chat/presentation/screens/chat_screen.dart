@@ -14,11 +14,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
-/// The chat of an event (BRQ-09 S1), opened by the `ChatRouteContract`. Back
+/// The chat of an event (BRQ-09 S1), opened by path (`ClientChatsPaths`). Back
 /// returns to where the chat was opened (A12).
 @RoutePage()
 class ChatScreen extends StatelessWidget implements AutoRouteWrapper {
-  const ChatScreen({required this.eventId, super.key});
+  const ChatScreen({@PathParam() required this.eventId, super.key});
 
   final String eventId;
 

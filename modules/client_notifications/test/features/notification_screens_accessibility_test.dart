@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:client_notifications/gen/l10n/client_notifications_localizations.dart';
 import 'package:client_notifications/src/common/domain/entities/notification_target.dart';
 import 'package:client_notifications/src/common/domain/entities/notification_type.dart';
@@ -18,7 +19,6 @@ import 'package:client_notifications/src/features/notification_settings/presenta
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:material_ui/material_ui.dart';
@@ -96,6 +96,8 @@ const _settings = NotificationSettingsData(
   marketing: MarketingConsent(granted: false, maxPerWeek: 2),
 );
 
+class _MockStackRouter extends Mock implements StackRouter {}
+
 void main() {
   usePackageAssets();
 
@@ -136,23 +138,17 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      RepositoryProvider<ClientRouteRegistry>(
-        // As in the app: the center's header also shows the settings icon.
-        create: (_) =>
-            ClientRouteRegistry()
-              ..register<NotificationSettingsRouteContract>((_) {}),
-        child: MaterialApp(
-          locale: const Locale('en'),
-          theme: dark ? KezinTheme.dark() : KezinTheme.light(),
-          localizationsDelegates: const [
-            ...GlobalMaterialLocalizations.delegates,
-            ClientNotificationsLocalizations.delegate,
-            DesignSystemLocalizations.delegate,
-            SharedLocalizations.delegate,
-          ],
-          supportedLocales: ClientNotificationsLocalizations.supportedLocales,
-          home: child,
-        ),
+      MaterialApp(
+        locale: const Locale('en'),
+        theme: dark ? KezinTheme.dark() : KezinTheme.light(),
+        localizationsDelegates: const [
+          ...GlobalMaterialLocalizations.delegates,
+          ClientNotificationsLocalizations.delegate,
+          DesignSystemLocalizations.delegate,
+          SharedLocalizations.delegate,
+        ],
+        supportedLocales: ClientNotificationsLocalizations.supportedLocales,
+        home: child,
       ),
     );
     await tester.pumpAndSettle();
@@ -170,6 +166,22 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   }
+
+  testWidgets('the settings icon opens the settings path', (tester) async {
+    final router = _MockStackRouter();
+    when(() => router.pushPath<Object?>(any())).thenAnswer((_) async => null);
+
+    await pump(
+      tester,
+      StackRouterScope(controller: router, stateHash: 0, child: center),
+    );
+    await tester.tap(find.bySemanticsLabel('Notification settings'));
+    await tester.pump();
+
+    verify(
+      () => router.pushPath<Object?>(ClientNotificationsPaths.settings),
+    ).called(1);
+  });
 
   group('accessibility (NFR-06)', () {
     for (final dark in [false, true]) {

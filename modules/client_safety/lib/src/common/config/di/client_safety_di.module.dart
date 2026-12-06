@@ -58,6 +58,10 @@ import 'package:client_safety/src/features/reports/data/repositories/reports_rep
     as _i600;
 import 'package:client_safety/src/features/reports/data/services/image_picker_evidence_picker.dart'
     as _i544;
+import 'package:client_safety/src/features/reports/domain/entities/appeal_target.dart'
+    as _i726;
+import 'package:client_safety/src/features/reports/domain/entities/report_target.dart'
+    as _i168;
 import 'package:client_safety/src/features/reports/domain/repositories/evidence_picker.dart'
     as _i163;
 import 'package:client_safety/src/features/reports/domain/repositories/guest_complaints_repository.dart'
@@ -100,7 +104,6 @@ import 'package:client_safety/src/features/reports/presentation/blocs/report_for
     as _i828;
 import 'package:core/core.dart' as _i494;
 import 'package:injectable/injectable.dart' as _i526;
-import 'package:shared/shared.dart' as _i811;
 
 class ClientSafetyPackageModule extends _i526.MicroPackageModule {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -240,16 +243,12 @@ class ClientSafetyPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i751.UnblockUserUseCase>(
       () => _i751.UnblockUserUseCase(gh<_i581.BlocksRepository>()),
     );
-    gh.factoryParam<
-      _i499.GuestComplaintBloc,
-      _i811.ReportRouteContract,
-      dynamic
-    >(
+    gh.factoryParam<_i499.GuestComplaintBloc, _i168.ReportTarget, dynamic>(
       (
-        contract,
+        target,
         _,
       ) => _i499.GuestComplaintBloc(
-        contract,
+        target,
         gh<_i438.ListGuestComplaintCategoriesUseCase>(),
         gh<_i312.SubmitGuestComplaintUseCase>(),
       ),
@@ -263,12 +262,12 @@ class ClientSafetyPackageModule extends _i526.MicroPackageModule {
         gh<_i751.UnblockUserUseCase>(),
       ),
     );
-    gh.factoryParam<_i126.AppealFormBloc, _i811.AppealRouteContract, dynamic>(
+    gh.factoryParam<_i126.AppealFormBloc, _i726.AppealTarget, dynamic>(
       (
-        contract,
+        target,
         _,
       ) => _i126.AppealFormBloc(
-        contract,
+        target,
         gh<_i226.CreateAppealUseCase>(),
         gh<_i965.PickEvidenceUseCase>(),
       ),
@@ -291,20 +290,20 @@ class ClientSafetyPackageModule extends _i526.MicroPackageModule {
         gh<_i751.UnblockUserUseCase>(),
       ),
     );
-    gh.factoryParam<_i828.ReportFormBloc, _i811.ReportRouteContract, dynamic>(
-      (
-        contract,
-        _,
-      ) => _i828.ReportFormBloc(
-        contract,
-        gh<_i716.ListReportCategoriesUseCase>(),
-        gh<_i965.PickEvidenceUseCase>(),
-        gh<_i58.SubmitReportUseCase>(),
-      ),
-    );
     gh.lazySingleton<_i595.FlushPendingReportsUseCase>(
       () => _i595.FlushPendingReportsUseCase(
         gh<_i892.PendingReportsStore>(),
+        gh<_i58.SubmitReportUseCase>(),
+      ),
+    );
+    gh.factoryParam<_i828.ReportFormBloc, _i168.ReportTarget, dynamic>(
+      (
+        target,
+        _,
+      ) => _i828.ReportFormBloc(
+        target,
+        gh<_i716.ListReportCategoriesUseCase>(),
+        gh<_i965.PickEvidenceUseCase>(),
         gh<_i58.SubmitReportUseCase>(),
       ),
     );

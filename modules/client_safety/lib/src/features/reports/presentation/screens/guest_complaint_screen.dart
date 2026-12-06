@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:client_safety/src/common/presentation/extensions/client_safety_context_x.dart';
+import 'package:client_safety/src/features/reports/domain/entities/report_target.dart';
 import 'package:client_safety/src/features/reports/presentation/blocs/guest_complaint/guest_complaint_bloc.dart';
 import 'package:client_safety/src/features/reports/presentation/extensions/report_failure_text_x.dart';
 import 'package:client_safety/src/features/reports/presentation/widgets/guest_complaint_form.dart';
@@ -19,14 +20,34 @@ import 'package:shared/shared.dart';
 /// by e-mail.
 @RoutePage()
 class GuestComplaintScreen extends StatelessWidget implements AutoRouteWrapper {
-  const GuestComplaintScreen({required this.contract, super.key});
+  const GuestComplaintScreen({
+    @queryParam this.kind,
+    @queryParam this.targetId,
+    @queryParam this.subject,
+    @queryParam this.authorId,
+    @queryParam this.authorName,
+    super.key,
+  });
 
-  final ReportRouteContract contract;
+  /// The `name` of `ReportTargetKind`; the platform when absent or unknown.
+  final String? kind;
+  final String? targetId;
+  final String? subject;
+  final String? authorId;
+  final String? authorName;
+
+  ReportTarget get _target => ReportTarget.fromPath(
+    kind: kind,
+    targetId: targetId,
+    subject: subject,
+    authorId: authorId,
+    authorName: authorName,
+  );
 
   @override
   Widget wrappedRoute(BuildContext context) => BlocProvider(
     create: (context) =>
-        context.di<GuestComplaintBloc>(param1: contract)
+        context.di<GuestComplaintBloc>(param1: _target)
           ..add(const GuestComplaintEvent.started()),
     child: this,
   );
@@ -61,7 +82,7 @@ class GuestComplaintScreen extends StatelessWidget implements AutoRouteWrapper {
                     onDone: () => unawaited(context.router.maybePop()),
                   )
                 : state.loadStatus.isSuccess
-                ? GuestComplaintForm(contract: contract, state: state)
+                ? GuestComplaintForm(target: _target, state: state)
                 : ReportFormLoadState(
                     failure: switch (state.loadStatus) {
                       ErrorStateStatus(:final failure) => failure,

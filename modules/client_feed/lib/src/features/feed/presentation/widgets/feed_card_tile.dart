@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:client_feed/src/common/presentation/extensions/client_feed_context_x.dart';
 import 'package:client_feed/src/features/feed/domain/entities/feed_card.dart';
 import 'package:client_feed/src/features/feed/presentation/blocs/feed_save/feed_save_bloc.dart';
@@ -78,10 +80,12 @@ class FeedCardTile extends StatelessWidget {
           : () => onOpenOrganizer(organizer.userId),
       saved: saved,
       onSaveChanged: loadedSaved == null
-          ? (_) => context.openSignInFor(
-              PendingAction(
-                type: PendingAction.saveEventType,
-                eventId: card.eventId,
+          ? (_) => unawaited(
+              context.startSignIn(
+                intent: PendingAction(
+                  type: PendingAction.saveEventType,
+                  eventId: card.eventId,
+                ),
               ),
             )
           : (value) => context.read<FeedSaveBloc>().add(

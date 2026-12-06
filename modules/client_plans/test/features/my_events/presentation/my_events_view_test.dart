@@ -1,10 +1,10 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:client_plans/client_plans.dart';
 import 'package:client_plans/src/features/my_events/domain/entities/plan_item.dart';
 import 'package:client_plans/src/features/my_events/domain/entities/saved_event.dart';
 import 'package:client_plans/src/features/my_events/presentation/blocs/my_events_list/my_events_list_bloc.dart';
 import 'package:client_plans/src/features/my_events/presentation/blocs/saved_events/saved_events_bloc.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:material_ui/material_ui.dart';
@@ -17,6 +17,8 @@ import '../../../../../design_system/test/support/package_assets.dart';
 class _MockMyEventsListBloc extends Mock implements MyEventsListBloc {}
 
 class _MockSavedEventsBloc extends Mock implements SavedEventsBloc {}
+
+class _MockStackRouter extends Mock implements StackRouter {}
 
 final _start = DateTime(2030, 6, 12, 19);
 
@@ -76,8 +78,11 @@ void main() {
 
   late MyEventsListState listState;
   late SavedEventsState savedState;
+  late _MockStackRouter router;
 
   setUp(() {
+    router = _MockStackRouter();
+    when(() => router.pushPath<Object?>(any())).thenAnswer((_) async => null);
     listState = MyEventsListState(loading: false, items: _upcoming);
     savedState = SavedEventsState(loading: false, items: _saved);
     GetIt.instance.registerFactoryParam<MyEventsListBloc, PlanSection, String>(
@@ -106,12 +111,10 @@ void main() {
     tester.view.physicalSize = const Size(400, 900);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    final registry = ClientRouteRegistry()
-      ..register<ChatRouteContract>((_) {})
-      ..register<CreateEventRouteContract>((_) {});
     await tester.pumpWidget(
-      RepositoryProvider.value(
-        value: registry,
+      StackRouterScope(
+        controller: router,
+        stateHash: 0,
         child: MaterialApp(
           locale: const Locale('en'),
           theme: dark ? KezinTheme.dark() : KezinTheme.light(),
@@ -132,6 +135,50 @@ void main() {
     );
     await tester.pumpAndSettle();
   }
+
+  group('navigation by path', () {
+    testWidgets('the card opens the event page', (tester) async {
+      await pump(tester);
+
+      await tester.tap(find.text('Board games at the café'));
+
+      verify(
+        () => router.pushPath<Object?>(ClientEventsPaths.eventPageOf('e-1')),
+      ).called(1);
+    });
+
+    testWidgets('the next action opens the QR code', (tester) async {
+      await pump(tester);
+
+      await tester.tap(find.text('Show QR'));
+
+      verify(
+        () => router.pushPath<Object?>(ClientAttendancePaths.eventQrOf('e-1')),
+      ).called(1);
+    });
+
+    testWidgets('the chat entry opens the chat', (tester) async {
+      await pump(tester);
+
+      await tester.tap(find.text('Chat · 3'));
+
+      verify(
+        () => router.pushPath<Object?>(ClientChatsPaths.chatOf('e-1')),
+      ).called(1);
+    });
+
+    testWidgets('a saved card opens the event page', (tester) async {
+      await pump(tester);
+      await tester.tap(find.text('Saved'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Photo walk in the old town'));
+
+      verify(
+        () => router.pushPath<Object?>(ClientEventsPaths.eventPageOf('s-1')),
+      ).called(1);
+    });
+  });
 
   group('accessibility (NFR-06)', () {
     for (final dark in [false, true]) {

@@ -14,12 +14,19 @@ part of 'client_safety_router.dart';
 /// [AppealFormScreen]
 class AppealFormRoute extends PageRouteInfo<AppealFormRouteArgs> {
   AppealFormRoute({
-    required AppealRouteContract contract,
+    required String appealCaseId,
+    String? subject,
     Key? key,
     List<PageRouteInfo>? children,
   }) : super(
          AppealFormRoute.name,
-         args: AppealFormRouteArgs(contract: contract, key: key),
+         args: AppealFormRouteArgs(
+           appealCaseId: appealCaseId,
+           subject: subject,
+           key: key,
+         ),
+         rawPathParams: {'appealCaseId': appealCaseId},
+         rawQueryParams: {'subject': subject},
          initialChildren: children,
        );
 
@@ -28,35 +35,54 @@ class AppealFormRoute extends PageRouteInfo<AppealFormRouteArgs> {
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<AppealFormRouteArgs>();
+      final pathParams = data.inheritedPathParams;
+      final queryParams = data.queryParams;
+      final args = data.argsAs<AppealFormRouteArgs>(
+        orElse: () => AppealFormRouteArgs(
+          appealCaseId: pathParams.getString('appealCaseId'),
+          subject: queryParams.optString('subject'),
+        ),
+      );
       return WrappedRoute(
-        child: AppealFormScreen(contract: args.contract, key: args.key),
+        child: AppealFormScreen(
+          appealCaseId: args.appealCaseId,
+          subject: args.subject,
+          key: args.key,
+        ),
       );
     },
   );
 }
 
 class AppealFormRouteArgs {
-  const AppealFormRouteArgs({required this.contract, this.key});
+  const AppealFormRouteArgs({
+    required this.appealCaseId,
+    this.subject,
+    this.key,
+  });
 
-  final AppealRouteContract contract;
+  final String appealCaseId;
+
+  final String? subject;
 
   final Key? key;
 
   @override
   String toString() {
-    return 'AppealFormRouteArgs{contract: $contract, key: $key}';
+    return 'AppealFormRouteArgs{appealCaseId: $appealCaseId, subject: $subject, key: $key}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! AppealFormRouteArgs) return false;
-    return contract == other.contract && key == other.key;
+    return appealCaseId == other.appealCaseId &&
+        subject == other.subject &&
+        key == other.key;
   }
 
   @override
-  int get hashCode => contract.hashCode ^ key.hashCode;
+  int get hashCode => appealCaseId.hashCode ^ subject.hashCode ^ key.hashCode;
 }
 
 /// generated route for
@@ -69,6 +95,7 @@ class AutomatedDecisionRoute extends PageRouteInfo<AutomatedDecisionRouteArgs> {
   }) : super(
          AutomatedDecisionRoute.name,
          args: AutomatedDecisionRouteArgs(decisionId: decisionId, key: key),
+         rawPathParams: {'decisionId': decisionId},
          initialChildren: children,
        );
 
@@ -77,7 +104,12 @@ class AutomatedDecisionRoute extends PageRouteInfo<AutomatedDecisionRouteArgs> {
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<AutomatedDecisionRouteArgs>();
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<AutomatedDecisionRouteArgs>(
+        orElse: () => AutomatedDecisionRouteArgs(
+          decisionId: pathParams.getString('decisionId'),
+        ),
+      );
       return WrappedRoute(
         child: AutomatedDecisionScreen(
           decisionId: args.decisionId,
@@ -115,12 +147,21 @@ class AutomatedDecisionRouteArgs {
 /// [BlockConfirmationScreen]
 class BlockConfirmationRoute extends PageRouteInfo<BlockConfirmationRouteArgs> {
   BlockConfirmationRoute({
-    required BlockRouteContract contract,
+    required String userId,
+    String name = '',
+    String? avatarUrl,
     Key? key,
     List<PageRouteInfo>? children,
   }) : super(
          BlockConfirmationRoute.name,
-         args: BlockConfirmationRouteArgs(contract: contract, key: key),
+         args: BlockConfirmationRouteArgs(
+           userId: userId,
+           name: name,
+           avatarUrl: avatarUrl,
+           key: key,
+         ),
+         rawPathParams: {'userId': userId},
+         rawQueryParams: {'name': name, 'avatarUrl': avatarUrl},
          initialChildren: children,
        );
 
@@ -129,35 +170,61 @@ class BlockConfirmationRoute extends PageRouteInfo<BlockConfirmationRouteArgs> {
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<BlockConfirmationRouteArgs>();
+      final pathParams = data.inheritedPathParams;
+      final queryParams = data.queryParams;
+      final args = data.argsAs<BlockConfirmationRouteArgs>(
+        orElse: () => BlockConfirmationRouteArgs(
+          userId: pathParams.getString('userId'),
+          name: queryParams.getString('name', ''),
+          avatarUrl: queryParams.optString('avatarUrl'),
+        ),
+      );
       return WrappedRoute(
-        child: BlockConfirmationScreen(contract: args.contract, key: args.key),
+        child: BlockConfirmationScreen(
+          userId: args.userId,
+          name: args.name,
+          avatarUrl: args.avatarUrl,
+          key: args.key,
+        ),
       );
     },
   );
 }
 
 class BlockConfirmationRouteArgs {
-  const BlockConfirmationRouteArgs({required this.contract, this.key});
+  const BlockConfirmationRouteArgs({
+    required this.userId,
+    this.name = '',
+    this.avatarUrl,
+    this.key,
+  });
 
-  final BlockRouteContract contract;
+  final String userId;
+
+  final String name;
+
+  final String? avatarUrl;
 
   final Key? key;
 
   @override
   String toString() {
-    return 'BlockConfirmationRouteArgs{contract: $contract, key: $key}';
+    return 'BlockConfirmationRouteArgs{userId: $userId, name: $name, avatarUrl: $avatarUrl, key: $key}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! BlockConfirmationRouteArgs) return false;
-    return contract == other.contract && key == other.key;
+    return userId == other.userId &&
+        name == other.name &&
+        avatarUrl == other.avatarUrl &&
+        key == other.key;
   }
 
   @override
-  int get hashCode => contract.hashCode ^ key.hashCode;
+  int get hashCode =>
+      userId.hashCode ^ name.hashCode ^ avatarUrl.hashCode ^ key.hashCode;
 }
 
 /// generated route for
@@ -180,12 +247,30 @@ class BlockedUsersRoute extends PageRouteInfo<void> {
 /// [GuestComplaintScreen]
 class GuestComplaintRoute extends PageRouteInfo<GuestComplaintRouteArgs> {
   GuestComplaintRoute({
-    required ReportRouteContract contract,
+    String? kind,
+    String? targetId,
+    String? subject,
+    String? authorId,
+    String? authorName,
     Key? key,
     List<PageRouteInfo>? children,
   }) : super(
          GuestComplaintRoute.name,
-         args: GuestComplaintRouteArgs(contract: contract, key: key),
+         args: GuestComplaintRouteArgs(
+           kind: kind,
+           targetId: targetId,
+           subject: subject,
+           authorId: authorId,
+           authorName: authorName,
+           key: key,
+         ),
+         rawQueryParams: {
+           'kind': kind,
+           'targetId': targetId,
+           'subject': subject,
+           'authorId': authorId,
+           'authorName': authorName,
+         },
          initialChildren: children,
        );
 
@@ -194,35 +279,77 @@ class GuestComplaintRoute extends PageRouteInfo<GuestComplaintRouteArgs> {
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<GuestComplaintRouteArgs>();
+      final queryParams = data.queryParams;
+      final args = data.argsAs<GuestComplaintRouteArgs>(
+        orElse: () => GuestComplaintRouteArgs(
+          kind: queryParams.optString('kind'),
+          targetId: queryParams.optString('targetId'),
+          subject: queryParams.optString('subject'),
+          authorId: queryParams.optString('authorId'),
+          authorName: queryParams.optString('authorName'),
+        ),
+      );
       return WrappedRoute(
-        child: GuestComplaintScreen(contract: args.contract, key: args.key),
+        child: GuestComplaintScreen(
+          kind: args.kind,
+          targetId: args.targetId,
+          subject: args.subject,
+          authorId: args.authorId,
+          authorName: args.authorName,
+          key: args.key,
+        ),
       );
     },
   );
 }
 
 class GuestComplaintRouteArgs {
-  const GuestComplaintRouteArgs({required this.contract, this.key});
+  const GuestComplaintRouteArgs({
+    this.kind,
+    this.targetId,
+    this.subject,
+    this.authorId,
+    this.authorName,
+    this.key,
+  });
 
-  final ReportRouteContract contract;
+  final String? kind;
+
+  final String? targetId;
+
+  final String? subject;
+
+  final String? authorId;
+
+  final String? authorName;
 
   final Key? key;
 
   @override
   String toString() {
-    return 'GuestComplaintRouteArgs{contract: $contract, key: $key}';
+    return 'GuestComplaintRouteArgs{kind: $kind, targetId: $targetId, subject: $subject, authorId: $authorId, authorName: $authorName, key: $key}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! GuestComplaintRouteArgs) return false;
-    return contract == other.contract && key == other.key;
+    return kind == other.kind &&
+        targetId == other.targetId &&
+        subject == other.subject &&
+        authorId == other.authorId &&
+        authorName == other.authorName &&
+        key == other.key;
   }
 
   @override
-  int get hashCode => contract.hashCode ^ key.hashCode;
+  int get hashCode =>
+      kind.hashCode ^
+      targetId.hashCode ^
+      subject.hashCode ^
+      authorId.hashCode ^
+      authorName.hashCode ^
+      key.hashCode;
 }
 
 /// generated route for
@@ -236,6 +363,7 @@ class ModerationDecisionRoute
   }) : super(
          ModerationDecisionRoute.name,
          args: ModerationDecisionRouteArgs(decisionId: decisionId, key: key),
+         rawPathParams: {'decisionId': decisionId},
          initialChildren: children,
        );
 
@@ -244,7 +372,12 @@ class ModerationDecisionRoute
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<ModerationDecisionRouteArgs>();
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<ModerationDecisionRouteArgs>(
+        orElse: () => ModerationDecisionRouteArgs(
+          decisionId: pathParams.getString('decisionId'),
+        ),
+      );
       return WrappedRoute(
         child: ModerationDecisionScreen(
           decisionId: args.decisionId,
@@ -288,6 +421,7 @@ class ReportCaseRoute extends PageRouteInfo<ReportCaseRouteArgs> {
   }) : super(
          ReportCaseRoute.name,
          args: ReportCaseRouteArgs(caseId: caseId, key: key),
+         rawPathParams: {'caseId': caseId},
          initialChildren: children,
        );
 
@@ -296,7 +430,11 @@ class ReportCaseRoute extends PageRouteInfo<ReportCaseRouteArgs> {
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<ReportCaseRouteArgs>();
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<ReportCaseRouteArgs>(
+        orElse: () =>
+            ReportCaseRouteArgs(caseId: pathParams.getString('caseId')),
+      );
       return WrappedRoute(
         child: ReportCaseScreen(caseId: args.caseId, key: args.key),
       );
@@ -331,12 +469,30 @@ class ReportCaseRouteArgs {
 /// [ReportFormScreen]
 class ReportFormRoute extends PageRouteInfo<ReportFormRouteArgs> {
   ReportFormRoute({
-    required ReportRouteContract contract,
+    String? kind,
+    String? targetId,
+    String? subject,
+    String? authorId,
+    String? authorName,
     Key? key,
     List<PageRouteInfo>? children,
   }) : super(
          ReportFormRoute.name,
-         args: ReportFormRouteArgs(contract: contract, key: key),
+         args: ReportFormRouteArgs(
+           kind: kind,
+           targetId: targetId,
+           subject: subject,
+           authorId: authorId,
+           authorName: authorName,
+           key: key,
+         ),
+         rawQueryParams: {
+           'kind': kind,
+           'targetId': targetId,
+           'subject': subject,
+           'authorId': authorId,
+           'authorName': authorName,
+         },
          initialChildren: children,
        );
 
@@ -345,33 +501,75 @@ class ReportFormRoute extends PageRouteInfo<ReportFormRouteArgs> {
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<ReportFormRouteArgs>();
+      final queryParams = data.queryParams;
+      final args = data.argsAs<ReportFormRouteArgs>(
+        orElse: () => ReportFormRouteArgs(
+          kind: queryParams.optString('kind'),
+          targetId: queryParams.optString('targetId'),
+          subject: queryParams.optString('subject'),
+          authorId: queryParams.optString('authorId'),
+          authorName: queryParams.optString('authorName'),
+        ),
+      );
       return WrappedRoute(
-        child: ReportFormScreen(contract: args.contract, key: args.key),
+        child: ReportFormScreen(
+          kind: args.kind,
+          targetId: args.targetId,
+          subject: args.subject,
+          authorId: args.authorId,
+          authorName: args.authorName,
+          key: args.key,
+        ),
       );
     },
   );
 }
 
 class ReportFormRouteArgs {
-  const ReportFormRouteArgs({required this.contract, this.key});
+  const ReportFormRouteArgs({
+    this.kind,
+    this.targetId,
+    this.subject,
+    this.authorId,
+    this.authorName,
+    this.key,
+  });
 
-  final ReportRouteContract contract;
+  final String? kind;
+
+  final String? targetId;
+
+  final String? subject;
+
+  final String? authorId;
+
+  final String? authorName;
 
   final Key? key;
 
   @override
   String toString() {
-    return 'ReportFormRouteArgs{contract: $contract, key: $key}';
+    return 'ReportFormRouteArgs{kind: $kind, targetId: $targetId, subject: $subject, authorId: $authorId, authorName: $authorName, key: $key}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! ReportFormRouteArgs) return false;
-    return contract == other.contract && key == other.key;
+    return kind == other.kind &&
+        targetId == other.targetId &&
+        subject == other.subject &&
+        authorId == other.authorId &&
+        authorName == other.authorName &&
+        key == other.key;
   }
 
   @override
-  int get hashCode => contract.hashCode ^ key.hashCode;
+  int get hashCode =>
+      kind.hashCode ^
+      targetId.hashCode ^
+      subject.hashCode ^
+      authorId.hashCode ^
+      authorName.hashCode ^
+      key.hashCode;
 }

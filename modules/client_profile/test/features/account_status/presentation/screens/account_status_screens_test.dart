@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:client_profile/gen/l10n/client_profile_localizations.dart';
 import 'package:client_profile/src/features/account_status/presentation/screens/account_deletion_screen.dart';
 import 'package:client_profile/src/features/account_status/presentation/screens/account_restricted_screen.dart';
@@ -6,6 +7,7 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mocktail/mocktail.dart';
 import 'package:shared/shared.dart';
 
 PopScope<Object?> _popScope(WidgetTester tester) =>
@@ -15,15 +17,16 @@ PopScope<Object?> _popScope(WidgetTester tester) =>
       ),
     );
 
+class _MockStackRouter extends Mock implements StackRouter {}
+
 void main() {
   late CoreNavigationBloc navigation;
-  late ClientRouteRegistry registry;
-  late List<AppealRouteContract> appeals;
+  late _MockStackRouter router;
 
   setUp(() {
     navigation = CoreNavigationBloc();
-    registry = ClientRouteRegistry();
-    appeals = [];
+    router = _MockStackRouter();
+    when(() => router.pushPath<Object?>(any())).thenAnswer((_) async => null);
   });
 
   tearDown(() => navigation.close());
@@ -34,8 +37,9 @@ void main() {
     Locale locale = const Locale('en'),
   }) async {
     await tester.pumpWidget(
-      MultiRepositoryProvider(
-        providers: [RepositoryProvider.value(value: registry)],
+      StackRouterScope(
+        controller: router,
+        stateHash: 0,
         child: BlocProvider.value(
           value: navigation,
           child: MaterialApp(
@@ -110,25 +114,7 @@ void main() {
       expect(find.byType(KezinButton), findsNWidgets(2));
     });
 
-    testWidgets('Appeal opens the contract with the case id', (tester) async {
-      registry.register<AppealRouteContract>(appeals.add);
-      await pump(
-        tester,
-        const AccountRestrictedScreen(
-          restriction: AccountRestriction(
-            status: UserStatus.banned,
-            appealCaseId: 'case-2',
-          ),
-        ),
-      );
-
-      await tester.tap(find.text('Appeal'));
-      await tester.pump();
-
-      expect(appeals, [const AppealRouteContract(appealCaseId: 'case-2')]);
-    });
-
-    testWidgets('Appeal without an opener shows a Snackbar, no crash', (
+    testWidgets('Appeal opens the appeal path with the case id', (
       tester,
     ) async {
       await pump(
@@ -144,8 +130,9 @@ void main() {
       await tester.tap(find.text('Appeal'));
       await tester.pump();
 
-      expect(find.text('Appeals will be available soon'), findsOneWidget);
-      expect(tester.takeException(), isNull);
+      verify(
+        () => router.pushPath<Object?>(ClientSafetyPaths.appealOf('case-2')),
+      ).called(1);
     });
 
     testWidgets('Sign out dispatches the logout', (tester) async {

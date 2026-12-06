@@ -19,7 +19,7 @@ import 'package:shared/shared.dart';
 ///   the C5 checkbox (BRQ-10 S2 step 3).
 @lazySingleton
 class WatchPushActionsUseCase
-    implements StreamUseCase<ClientRouteContract, PushWatchParams> {
+    implements StreamUseCase<String, PushWatchParams> {
   WatchPushActionsUseCase(this._gateway, this._attendance, this._notifications);
 
   final PushGateway _gateway;
@@ -27,37 +27,36 @@ class WatchPushActionsUseCase
   final NotificationReadState _notifications;
 
   @override
-  StreamEither<ClientRouteContract> connect(PushWatchParams params) => _gateway
-      .actionTaps
+  StreamEither<String> connect(PushWatchParams params) => _gateway.actionTaps
       .asyncMap(
-        (tap) => tap.fold<Future<Either<Failure, ClientRouteContract>?>>(
+        (tap) => tap.fold<Future<Either<Failure, String>?>>(
           (failure) => Future.value(Left(failure)),
           (tap) async {
-            final contract = await _handle(tap, params.signedIn());
-            return contract == null ? null : Right(contract);
+            final path = await _handle(tap, params.signedIn());
+            return path == null ? null : Right(path);
           },
         ),
       )
       .where((result) => result != null)
-      .cast<Either<Failure, ClientRouteContract>>();
+      .cast<Either<Failure, String>>();
 
   // The listener's cancel releases the gateway stream.
   @override
   Future<void> disconnect() async {}
 
-  Future<ClientRouteContract?> _handle(PushActionTap tap, bool signedIn) async {
+  Future<String?> _handle(PushActionTap tap, bool signedIn) async {
     switch (tap.action) {
       case PushAction.confirmAttendance:
         final eventId = tap.message.target.eventId;
         if (eventId == null) return null;
         if (!signedIn || !await _attendance.confirm(eventId)) {
-          return EventRouteContract(eventId);
+          return ClientEventsPaths.eventPageOf(eventId);
         }
         final id = tap.message.notificationId;
         if (id != null) await _notifications.markRead(id);
         return null;
       case PushAction.turnOffMarketing:
-        return const NotificationSettingsRouteContract();
+        return ClientNotificationsPaths.settings;
       case PushAction.unknown:
         return null;
     }

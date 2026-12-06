@@ -15,7 +15,7 @@ import 'package:shared/shared.dart';
 /// after signing in (Story 101.7).
 @RoutePage()
 class ProfileWallScreen extends StatelessWidget {
-  const ProfileWallScreen({required this.userId, super.key});
+  const ProfileWallScreen({@PathParam() required this.userId, super.key});
 
   final String userId;
 
@@ -44,13 +44,14 @@ class ProfileWallScreen extends StatelessWidget {
                   l10n.otherProfileWallBenefitChats,
                 ],
                 registerLabel: l10n.registrationWallRegister,
-                onRegister: () => context.openSignInFor(
-                  PendingDestination.profile(userId),
+                onRegister: () => context.startSignIn(
+                  intent: PendingDestination.profile(userId),
                   mode: SignInMode.register,
                 ),
                 signInLabel: l10n.registrationWallSignIn,
-                onSignIn: () =>
-                    context.openSignInFor(PendingDestination.profile(userId)),
+                onSignIn: () => context.startSignIn(
+                  intent: PendingDestination.profile(userId),
+                ),
               ),
             ),
           ),

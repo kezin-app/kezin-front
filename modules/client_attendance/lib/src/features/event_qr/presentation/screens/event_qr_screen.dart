@@ -14,11 +14,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 /// The full-screen QR code of the Organizer's event (BRQ-06 S1 steps 1 and 3,
-/// R2), opened by the `EventQrRouteContract`: the screen is bright, shows
-/// «Отмечено N из M» and keeps the counter up to date while it is open.
+/// R2), opened by path: the screen is bright, shows «Отмечено N из M» and
+/// keeps the counter up to date while it is open.
 @RoutePage()
 class EventQrScreen extends StatelessWidget implements AutoRouteWrapper {
-  const EventQrScreen({required this.eventId, super.key});
+  const EventQrScreen({@PathParam() required this.eventId, super.key});
 
   final String eventId;
 

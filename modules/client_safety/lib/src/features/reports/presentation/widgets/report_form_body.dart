@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:client_safety/src/common/presentation/extensions/client_safety_context_x.dart';
+import 'package:client_safety/src/features/reports/domain/entities/report_target.dart';
 import 'package:client_safety/src/features/reports/presentation/blocs/report_form/report_form_bloc.dart';
 import 'package:client_safety/src/features/reports/presentation/widgets/report_evidence_list.dart';
 import 'package:core/core.dart';
@@ -15,12 +16,12 @@ import 'package:url_launcher/url_launcher.dart';
 /// the text controller, the bloc keeps the values.
 class ReportFormBody extends StatefulWidget {
   const ReportFormBody({
-    required this.contract,
+    required this.target,
     required this.state,
     super.key,
   });
 
-  final ReportRouteContract contract;
+  final ReportTarget target;
   final ReportFormState state;
 
   @override
@@ -41,8 +42,8 @@ class _ReportFormBodyState extends State<ReportFormBody> {
 
   String? _subject() {
     final l10n = context.l10n;
-    final name = widget.contract.subject;
-    return switch (widget.contract.kind) {
+    final name = widget.target.subject;
+    return switch (widget.target.kind) {
       ReportTargetKind.platform => l10n.reportFormSubjectPlatform,
       ReportTargetKind.event when name != null => l10n.reportFormSubjectEvent(
         name,
@@ -126,17 +127,17 @@ class _ReportFormBodyState extends State<ReportFormBody> {
           contact: state.contactAllowed,
           onContactChanged: (value) =>
               bloc.add(ReportFormEvent.contactChanged(value: value)),
-          depictedLabel: state.asksDepicted(widget.contract.kind)
+          depictedLabel: state.asksDepicted(widget.target.kind)
               ? l10n.reportFormDepicted
               : null,
           depictedDescription: l10n.reportFormDepictedDescription,
           depicted: state.depicted,
           onDepictedChanged: (value) =>
               bloc.add(ReportFormEvent.depictedChanged(value: value)),
-          blockLabel: widget.contract.authorId == null
+          blockLabel: widget.target.authorId == null
               ? null
               : l10n.reportFormAlsoBlock,
-          blockDescription: widget.contract.authorName,
+          blockDescription: widget.target.authorName,
           block: state.alsoBlock,
           onBlockChanged: (value) =>
               bloc.add(ReportFormEvent.blockChanged(value: value)),

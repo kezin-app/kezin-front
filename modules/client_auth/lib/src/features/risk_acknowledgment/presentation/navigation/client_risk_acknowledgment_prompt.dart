@@ -6,14 +6,16 @@ import 'package:dartz/dartz.dart';
 import 'package:shared/shared.dart';
 
 /// [RiskAcknowledgmentPrompt] of the client app (Story 104.1): opens
-/// [RiskAcknowledgmentRouteContract] through `routes` and completes with
-/// the person's answer. Calls made while the screen is open share its
-/// answer. A failing opener completes with a failure and leaves the prompt
-/// usable.
+/// the risk acknowledgment by path (`ClientAuthPaths.riskAcknowledgment`) on
+/// the root router and completes with the person's answer. Calls made while
+/// the screen is open share its answer. A failing push completes with a
+/// failure and leaves the prompt usable.
 class ClientRiskAcknowledgmentPrompt implements RiskAcknowledgmentPrompt {
-  ClientRiskAcknowledgmentPrompt({required this._routes});
+  ClientRiskAcknowledgmentPrompt({required this._openPath});
 
-  final ClientRouteRegistry _routes;
+  /// Pushes a path and completes with the screen's result
+  /// (null when it was closed).
+  final Future<bool?> Function(String path) _openPath;
   final Map<AcknowledgmentKind, Completer<Either<Failure, bool>>> _pending = {};
 
   @override
@@ -26,17 +28,23 @@ class ClientRiskAcknowledgmentPrompt implements RiskAcknowledgmentPrompt {
       if (!completer.isCompleted) completer.complete(answer);
     }
 
+    unawaited(_open(kind, complete));
+    return completer.future;
+  }
+
+  Future<void> _open(
+    AcknowledgmentKind kind,
+    void Function(Either<Failure, bool> answer) complete,
+  ) async {
     try {
-      _routes.open(
-        RiskAcknowledgmentRouteContract(
-          kind: kind,
-          onCompleted: (accepted) => complete(Right(accepted)),
-        ),
+      final accepted = await _openPath(
+        ClientAuthPaths.riskAcknowledgmentFor(kind.name),
       );
+      // A dismissed screen counts as declined.
+      complete(Right(accepted ?? false));
     } on Object {
-      // No opener, or the opener threw: the prompt stays usable.
+      // The push failed: the prompt stays usable.
       complete(Left(UnknownFailure(source: '$runtimeType.show')));
     }
-    return completer.future;
   }
 }

@@ -74,7 +74,7 @@ void main() {
         resolveUseCase: resolve,
         clearUseCase: clear,
         handlers: PendingActionRegistry(),
-        routes: ClientRouteRegistry(),
+        openPath: (_) {},
         tabSelection: tabs,
         context: () => null,
       ),

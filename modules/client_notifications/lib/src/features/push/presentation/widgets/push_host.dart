@@ -34,7 +34,7 @@ class PushHost extends StatefulWidget {
   });
 
   final bool signedIn;
-  final void Function(ClientRouteContract contract) onOpen;
+  final void Function(String path) onOpen;
   final Widget child;
 
   @override
@@ -98,8 +98,7 @@ class _PushHostState extends State<PushHost> {
   }
 
   /// A push that cannot be read opens nothing.
-  void _open(Either<Failure, ClientRouteContract> contract) =>
-      contract.fold((_) {}, widget.onOpen);
+  void _open(Either<Failure, String> path) => path.fold((_) {}, widget.onOpen);
 
   @override
   Widget build(BuildContext context) => widget.child;

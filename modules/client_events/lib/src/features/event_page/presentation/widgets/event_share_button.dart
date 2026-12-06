@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:auto_route/auto_route.dart';
 import 'package:client_events/src/common/invitations/presentation/extensions/invitation_failure_text_x.dart';
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
 import 'package:client_events/src/features/event_page/domain/entities/share_outcome.dart';
@@ -92,7 +93,9 @@ class EventShareButton extends StatelessWidget {
       ),
     );
     if ((create ?? false) && context.mounted) {
-      context.openClientRoute(PrivateLinkRouteContract(eventId));
+      unawaited(
+        context.router.pushPath(ClientEventsPaths.privateLinkOf(eventId)),
+      );
     }
   }
 }

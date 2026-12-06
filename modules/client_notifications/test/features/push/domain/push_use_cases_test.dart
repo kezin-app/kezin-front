@@ -249,7 +249,7 @@ void main() {
           eventId: 'e-1',
         ),
       );
-      final opened = <ClientRouteContract>[];
+      final opened = <String>[];
       final subscription =
           WatchPushOpensUseCase(
                 gateway,
@@ -274,9 +274,9 @@ void main() {
       );
       await pumpEventQueue();
 
-      expect(opened, const [
-        ChatRouteContract('e-1'),
-        EventRouteContract('e-2'),
+      expect(opened, [
+        ClientChatsPaths.chatOf('e-1'),
+        ClientEventsPaths.eventPageOf('e-2'),
       ]);
       verify(() => notifications.markRead('n-1')).called(1);
       verify(() => notifications.markRead('n-2')).called(1);
@@ -286,7 +286,7 @@ void main() {
 
     test('a signed-out tap opens the screen without marking it read, and a '
         'push without a target opens nothing', () async {
-      final opened = <ClientRouteContract>[];
+      final opened = <String>[];
       final subscription =
           WatchPushOpensUseCase(
                 gateway,
@@ -323,7 +323,7 @@ void main() {
         );
       await pumpEventQueue();
 
-      expect(opened, const [RequestRouteContract('r-1')]);
+      expect(opened, [ClientProfilePaths.requestDetailOf('r-1')]);
       verifyNever(() => notifications.markRead(any()));
       await subscription.cancel();
     });
@@ -349,11 +349,11 @@ void main() {
       ).thenAnswer((_) async => const Right(0));
     });
 
-    Future<List<ClientRouteContract>> run(
+    Future<List<String>> run(
       List<PushActionTap> taps, {
       bool signedIn = true,
     }) async {
-      final opened = <ClientRouteContract>[];
+      final opened = <String>[];
       final subscription =
           WatchPushActionsUseCase(
                 gateway,
@@ -389,7 +389,7 @@ void main() {
         PushActionTap(action: PushAction.confirmAttendance, message: reminder),
       ]);
 
-      expect(opened, const [EventRouteContract('e-6')]);
+      expect(opened, [ClientEventsPaths.eventPageOf('e-6')]);
       verifyNever(() => notifications.markRead(any()));
     });
 
@@ -398,7 +398,7 @@ void main() {
         PushActionTap(action: PushAction.confirmAttendance, message: reminder),
       ], signedIn: false);
 
-      expect(opened, const [EventRouteContract('e-6')]);
+      expect(opened, [ClientEventsPaths.eventPageOf('e-6')]);
       expect(confirmer.confirmed, isEmpty);
     });
 
@@ -407,17 +407,39 @@ void main() {
         PushActionTap(action: PushAction.turnOffMarketing, message: reminder),
       ]);
 
-      expect(opened, const [NotificationSettingsRouteContract()]);
+      expect(opened, [ClientNotificationsPaths.settings]);
     });
   });
 
-  test('"Who was there" opens the event page while it has no opener', () {
-    const checkOff = EventCheckOffRouteContract('e-15');
+  group('resolveNotificationTarget', () {
+    test('"Who was there" opens the check-off path', () {
+      expect(
+        resolveNotificationTarget(
+          const NotificationTarget(
+            type: NotificationTargetType.attendanceCheckOff,
+            eventId: 'e-15',
+          ),
+        ),
+        ClientAttendancePaths.checkOffOf('e-15'),
+      );
+    });
 
-    expect(
-      openableNotificationRoute(checkOff, (_) => false),
-      const EventRouteContract('e-15'),
-    );
-    expect(openableNotificationRoute(checkOff, (_) => true), checkOff);
+    test('a decision opens the decision path, a missing id nothing', () {
+      expect(
+        resolveNotificationTarget(
+          const NotificationTarget(
+            type: NotificationTargetType.decision,
+            decisionId: 'd-1',
+          ),
+        ),
+        ClientSafetyPaths.decisionOf('d-1'),
+      );
+      expect(
+        resolveNotificationTarget(
+          const NotificationTarget(type: NotificationTargetType.decision),
+        ),
+        isNull,
+      );
+    });
   });
 }

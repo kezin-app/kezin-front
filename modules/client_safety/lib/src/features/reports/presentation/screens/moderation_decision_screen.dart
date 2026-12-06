@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:client_safety/src/common/presentation/extensions/client_safety_context_x.dart';
 import 'package:client_safety/src/common/presentation/widgets/safety_load_state.dart';
@@ -17,7 +19,10 @@ import 'package:shared/shared.dart';
 @RoutePage()
 class ModerationDecisionScreen extends StatelessWidget
     implements AutoRouteWrapper {
-  const ModerationDecisionScreen({required this.decisionId, super.key});
+  const ModerationDecisionScreen({
+    @PathParam() required this.decisionId,
+    super.key,
+  });
 
   final String decisionId;
 
@@ -111,8 +116,10 @@ class _DecisionView extends StatelessWidget {
               children: [
                 KezinButton(
                   label: l10n.caseAppeal,
-                  onPressed: () => context.openClientRoute(
-                    AppealRouteContract(appealCaseId: value.decisionId),
+                  onPressed: () => unawaited(
+                    context.router.pushPath(
+                      ClientSafetyPaths.appealOf(value.decisionId),
+                    ),
                   ),
                 ),
                 if (appealUntil != null)

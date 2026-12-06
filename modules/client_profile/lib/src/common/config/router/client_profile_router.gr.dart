@@ -153,54 +153,41 @@ class DataExportRoute extends PageRouteInfo<void> {
 /// generated route for
 /// [DeleteAccountScreen]
 class DeleteAccountRoute extends PageRouteInfo<DeleteAccountRouteArgs> {
-  DeleteAccountRoute({
-    required void Function(DateTime) onRequested,
-    DeleteAccountReason reason = DeleteAccountReason.userRequest,
-    Key? key,
-    List<PageRouteInfo>? children,
-  }) : super(
-         DeleteAccountRoute.name,
-         args: DeleteAccountRouteArgs(
-           onRequested: onRequested,
-           reason: reason,
-           key: key,
-         ),
-         initialChildren: children,
-       );
+  DeleteAccountRoute({String? reason, Key? key, List<PageRouteInfo>? children})
+    : super(
+        DeleteAccountRoute.name,
+        args: DeleteAccountRouteArgs(reason: reason, key: key),
+        rawQueryParams: {'reason': reason},
+        initialChildren: children,
+      );
 
   static const String name = 'DeleteAccountRoute';
 
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<DeleteAccountRouteArgs>();
+      final queryParams = data.queryParams;
+      final args = data.argsAs<DeleteAccountRouteArgs>(
+        orElse: () =>
+            DeleteAccountRouteArgs(reason: queryParams.optString('reason')),
+      );
       return WrappedRoute(
-        child: DeleteAccountScreen(
-          onRequested: args.onRequested,
-          reason: args.reason,
-          key: args.key,
-        ),
+        child: DeleteAccountScreen(reason: args.reason, key: args.key),
       );
     },
   );
 }
 
 class DeleteAccountRouteArgs {
-  const DeleteAccountRouteArgs({
-    required this.onRequested,
-    this.reason = DeleteAccountReason.userRequest,
-    this.key,
-  });
+  const DeleteAccountRouteArgs({this.reason, this.key});
 
-  final void Function(DateTime) onRequested;
-
-  final DeleteAccountReason reason;
+  final String? reason;
 
   final Key? key;
 
   @override
   String toString() {
-    return 'DeleteAccountRouteArgs{onRequested: $onRequested, reason: $reason, key: $key}';
+    return 'DeleteAccountRouteArgs{reason: $reason, key: $key}';
   }
 
   @override
@@ -272,6 +259,7 @@ class PublicProfileRoute extends PageRouteInfo<PublicProfileRouteArgs> {
   }) : super(
          PublicProfileRoute.name,
          args: PublicProfileRouteArgs(userId: userId, key: key),
+         rawPathParams: {'userId': userId},
          initialChildren: children,
        );
 
@@ -280,7 +268,11 @@ class PublicProfileRoute extends PageRouteInfo<PublicProfileRouteArgs> {
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<PublicProfileRouteArgs>();
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<PublicProfileRouteArgs>(
+        orElse: () =>
+            PublicProfileRouteArgs(userId: pathParams.getString('userId')),
+      );
       return WrappedRoute(
         child: PublicProfileScreen(userId: args.userId, key: args.key),
       );
@@ -321,6 +313,7 @@ class RequestDetailRoute extends PageRouteInfo<RequestDetailRouteArgs> {
   }) : super(
          RequestDetailRoute.name,
          args: RequestDetailRouteArgs(requestId: requestId, key: key),
+         rawPathParams: {'requestId': requestId},
          initialChildren: children,
        );
 
@@ -329,7 +322,12 @@ class RequestDetailRoute extends PageRouteInfo<RequestDetailRouteArgs> {
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<RequestDetailRouteArgs>();
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<RequestDetailRouteArgs>(
+        orElse: () => RequestDetailRouteArgs(
+          requestId: pathParams.getString('requestId'),
+        ),
+      );
       return WrappedRoute(
         child: RequestDetailScreen(requestId: args.requestId, key: args.key),
       );

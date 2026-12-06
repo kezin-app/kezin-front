@@ -85,7 +85,7 @@ void main() {
       harness.navigation.state.nextCommand,
       isA<AuthenticatedNavigationCommand>(),
     );
-    expect(harness.openedContracts, isEmpty);
+    expect(harness.openedPaths, isEmpty);
   });
 
   testWidgets('a pending deletion opens the deletion state, no Snackbar', (
@@ -106,8 +106,10 @@ void main() {
 
     await tap(tester, KezinAppleButton);
 
-    expect(harness.openedContracts, [
-      AccountDeletionRouteContract(dueOn: DateTime(2026, 12, 27)),
+    expect(harness.openedPaths, [
+      ClientAuthPaths.deletionNoticeDue(
+        dueOn: DateTime(2026, 12, 27).toIso8601String(),
+      ),
     ]);
     expect(find.byType(KezinSnackbar), findsNothing);
   });
@@ -128,7 +130,7 @@ void main() {
 
     await tap(tester, KezinGoogleButton);
 
-    expect(harness.openedContracts, [const RegistrationRouteContract()]);
+    expect(harness.openedPaths, [ClientAuthPaths.signUp]);
     expect(harness.tokenHolder.current, token);
     expect(harness.navigation.state.nextCommand, isNull);
 

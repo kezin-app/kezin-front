@@ -134,7 +134,7 @@ void main() {
         expect(unread.count, 2);
         expect(
           result.getOrElse(() => null),
-          const EventRouteContract('e-1'),
+          ClientEventsPaths.eventPageOf('e-1'),
         );
       },
     );
@@ -158,7 +158,7 @@ void main() {
         );
         await useCase(_item('b', isRead: true));
 
-        expect(failed.getOrElse(() => null), const ChatRouteContract('e-9'));
+        expect(failed.getOrElse(() => null), ClientChatsPaths.chatOf('e-9'));
         verifyNever(() => repository.markRead('b'));
       },
     );
@@ -174,7 +174,7 @@ void main() {
         ),
       );
 
-      expect(result.getOrElse(() => null), const MyRequestsRouteContract());
+      expect(result.getOrElse(() => null), ClientProfilePaths.myRequests);
     });
   });
 }

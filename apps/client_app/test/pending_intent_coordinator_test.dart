@@ -44,7 +44,7 @@ void main() {
   late _MockResolve resolve;
   late _MockClear clear;
   late PendingActionRegistry handlers;
-  late ClientRouteRegistry routes;
+  late List<String> opened;
   late PendingTabSelection tabs;
   late GlobalKey<NavigatorState> navigatorKey;
   late PendingIntentCoordinator coordinator;
@@ -66,7 +66,7 @@ void main() {
     resolve = _MockResolve();
     clear = _MockClear();
     handlers = PendingActionRegistry();
-    routes = ClientRouteRegistry();
+    opened = [];
     tabs = PendingTabSelection();
     addTearDown(tabs.dispose);
     navigatorKey = GlobalKey<NavigatorState>();
@@ -79,7 +79,7 @@ void main() {
       resolveUseCase: resolve,
       clearUseCase: clear,
       handlers: handlers,
-      routes: routes,
+      openPath: opened.add,
       tabSelection: tabs,
       context: () => navigatorKey.currentContext,
     );
@@ -113,50 +113,37 @@ void main() {
       verify(() => userBloc.add(const UserEvent.refreshUser())).called(1);
     });
 
-    test('a profile opens through its contract', () async {
-      final opened = <ProfileRouteContract>[];
-      routes.register<ProfileRouteContract>(opened.add);
+    test('a profile opens through its path (A26)', () async {
       resolveTo(
         const OpenPendingDestination(PendingDestination.profile('user-9')),
       );
 
       await coordinator.onAuthenticated();
 
-      expect(opened, [const ProfileRouteContract('user-9')]);
+      expect(opened, [ClientProfilePaths.publicProfileOf('user-9')]);
       expect(tabs.requested.value, isNull);
     });
 
-    test('a request opens through its contract (A18)', () async {
-      final opened = <RequestRouteContract>[];
-      routes.register<RequestRouteContract>(opened.add);
+    test('a request opens through its path (A18)', () async {
       resolveTo(
         const OpenPendingDestination(PendingDestination.request('request-5')),
       );
 
       await coordinator.onAuthenticated();
 
-      expect(opened, [const RequestRouteContract('request-5')]);
+      expect(opened, [ClientProfilePaths.requestDetailOf('request-5')]);
       expect(tabs.requested.value, isNull);
     });
 
-    test('a request without an opener leaves the Feed alone', () async {
+    test('an id with reserved characters stays one path segment', () async {
       resolveTo(
-        const OpenPendingDestination(PendingDestination.request('request-5')),
+        const OpenPendingDestination(PendingDestination.profile('a/b c')),
       );
 
       await coordinator.onAuthenticated();
 
-      expect(tabs.requested.value, isNull);
-    });
-
-    test('a profile without an opener leaves the Feed alone (A26)', () async {
-      resolveTo(
-        const OpenPendingDestination(PendingDestination.profile('user-9')),
-      );
-
-      await coordinator.onAuthenticated();
-
-      expect(tabs.requested.value, isNull);
+      expect(opened, [ClientProfilePaths.publicProfileOf('a/b c')]);
+      expect(opened.single, isNot(contains('a/b')));
     });
 
     test('nothing pending does nothing', () async {
@@ -213,20 +200,19 @@ void main() {
     verify(() => resolve(any())).called(1);
   });
 
-  group('profile destination errors', () {
-    test('a throwing opener is reported and the Feed stays', () async {
+  group('destination errors', () {
+    test('a throwing path opener is reported and the Feed stays', () async {
       final errors = <Object>[];
       coordinator = PendingIntentCoordinator(
         userBloc: userBloc,
         resolveUseCase: resolve,
         clearUseCase: clear,
         handlers: handlers,
-        routes: routes,
+        openPath: (_) => throw StateError('boom'),
         tabSelection: tabs,
         context: () => null,
         onError: (error, _) => errors.add(error),
       );
-      routes.register<ProfileRouteContract>((_) => throw StateError('boom'));
       resolveTo(
         const OpenPendingDestination(PendingDestination.profile('user-9')),
       );
@@ -235,27 +221,6 @@ void main() {
 
       expect(errors, hasLength(1));
       expect(tabs.requested.value, isNull);
-    });
-
-    test('a missing opener does nothing and reports nothing', () async {
-      final errors = <Object>[];
-      coordinator = PendingIntentCoordinator(
-        userBloc: userBloc,
-        resolveUseCase: resolve,
-        clearUseCase: clear,
-        handlers: handlers,
-        routes: routes,
-        tabSelection: tabs,
-        context: () => null,
-        onError: (error, _) => errors.add(error),
-      );
-      resolveTo(
-        const OpenPendingDestination(PendingDestination.profile('user-9')),
-      );
-
-      await coordinator.onAuthenticated();
-
-      expect(errors, isEmpty);
     });
   });
 

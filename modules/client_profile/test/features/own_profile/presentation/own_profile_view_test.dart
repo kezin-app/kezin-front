@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:auto_route/auto_route.dart';
 import 'package:client_profile/gen/l10n/client_profile_localizations.dart';
 import 'package:client_profile/src/common/domain/own_profile_changes.dart';
 import 'package:client_profile/src/features/own_profile/domain/entities/own_appeal_status.dart';
@@ -29,6 +30,8 @@ import '../support/own_profile_fixtures.dart';
 
 class _MockUseCase extends Mock implements GetOwnProfileUseCase {}
 
+class _MockStackRouter extends Mock implements StackRouter {}
+
 /// Words the product never uses about a person (BRQ-02 R10).
 final _forbidden = {
   'en': RegExp('verif|safe|checked', caseSensitive: false),
@@ -42,15 +45,14 @@ void main() {
   usePackageAssets();
 
   late _MockUseCase useCase;
-  late ClientRouteRegistry registry;
-  late List<AppealRouteContract> appeals;
+  late _MockStackRouter router;
 
   setUpAll(() => registerFallbackValue(const NoParams()));
 
   setUp(() {
     useCase = _MockUseCase();
-    registry = ClientRouteRegistry();
-    appeals = [];
+    router = _MockStackRouter();
+    when(() => router.pushPath<Object?>(any())).thenAnswer((_) async => null);
   });
 
   void answer(Either<Failure, OwnProfile> result) =>
@@ -68,8 +70,9 @@ void main() {
     // Closing inside the fake-async test zone is not awaited: it would hang.
     addTearDown(() => unawaited(bloc.close()));
     await tester.pumpWidget(
-      RepositoryProvider.value(
-        value: registry,
+      StackRouterScope(
+        controller: router,
+        stateHash: 0,
         child: BlocProvider.value(
           value: bloc,
           child: MaterialApp(
@@ -211,7 +214,6 @@ void main() {
       (
         tester,
       ) async {
-        registry.register<AppealRouteContract>(appeals.add);
         answer(Right(profile(reliability: restricted())));
         await pump(tester);
 
@@ -225,25 +227,16 @@ void main() {
         await tester.tap(text('Appeal'));
         await tester.pump();
 
-        expect(appeals, [
-          const AppealRouteContract(
-            appealCaseId: 'decision-1',
-            subject: AppealSubject.automatedDecision,
+        verify(
+          () => router.pushPath<Object?>(
+            ClientSafetyPaths.appealOf(
+              'decision-1',
+              subject: AppealSubject.automatedDecision.name,
+            ),
           ),
-        ]);
+        ).called(1);
       },
     );
-
-    testWidgets('without an opener Appeal shows a message', (tester) async {
-      answer(Right(profile(reliability: restricted())));
-      await pump(tester);
-
-      await tester.tap(text('Appeal'));
-      await tester.pump();
-
-      expect(text('Appeals will be available soon'), findsOneWidget);
-      expect(appeals, isEmpty);
-    });
 
     for (final (status, expected) in [
       (OwnAppealStatus.underReview, 'Your appeal is under review'),

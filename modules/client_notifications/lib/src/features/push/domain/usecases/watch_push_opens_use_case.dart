@@ -13,12 +13,11 @@ import 'package:shared/shared.dart';
 /// The screens tapped pushes open (BRQ-10 S1 step 4): the push that started
 /// the app first, then every later tap. The item is marked read and the
 /// badge follows (best effort, only while signed in); a push whose target
-/// is gone or unknown opens nothing. The caller opens the contract through
-/// the route registry, which asks for sign-in first when the session
-/// expired (FR-008).
+/// is gone or unknown opens nothing. The caller opens the path through the
+/// router, whose guard asks for sign-in first when the session expired
+/// (FR-008).
 @lazySingleton
-class WatchPushOpensUseCase
-    implements StreamUseCase<ClientRouteContract, PushWatchParams> {
+class WatchPushOpensUseCase implements StreamUseCase<String, PushWatchParams> {
   WatchPushOpensUseCase(this._gateway, this._notifications, this._unread);
 
   final PushGateway _gateway;
@@ -26,7 +25,7 @@ class WatchPushOpensUseCase
   final NotificationUnreadTracker _unread;
 
   @override
-  StreamEither<ClientRouteContract> connect(PushWatchParams params) {
+  StreamEither<String> connect(PushWatchParams params) {
     StreamSubscription<Object?>? subscription;
     late final StreamController<Either<Failure, PushMessage>> messages;
     // The initial push, then the later taps; a plain controller, so a
@@ -49,17 +48,16 @@ class WatchPushOpensUseCase
     );
     return messages.stream
         .asyncMap(
-          (message) =>
-              message.fold<Future<Either<Failure, ClientRouteContract>?>>(
-                (failure) async => Left(failure),
-                (message) async {
-                  final contract = await _open(message, params.signedIn());
-                  return contract == null ? null : Right(contract);
-                },
-              ),
+          (message) => message.fold<Future<Either<Failure, String>?>>(
+            (failure) async => Left(failure),
+            (message) async {
+              final path = await _open(message, params.signedIn());
+              return path == null ? null : Right(path);
+            },
+          ),
         )
         .where((result) => result != null)
-        .cast<Either<Failure, ClientRouteContract>>();
+        .cast<Either<Failure, String>>();
   }
 
   // The listener's cancel releases the gateway stream.
@@ -70,7 +68,7 @@ class WatchPushOpensUseCase
   Future<PushMessage?> _initial() async =>
       (await _gateway.initialMessage()).getOrElse(() => null);
 
-  Future<ClientRouteContract?> _open(PushMessage message, bool signedIn) async {
+  Future<String?> _open(PushMessage message, bool signedIn) async {
     final id = message.notificationId;
     if (signedIn && id != null) {
       final badge = await _notifications.markRead(id);

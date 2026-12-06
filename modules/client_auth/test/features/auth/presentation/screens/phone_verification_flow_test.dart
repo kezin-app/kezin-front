@@ -197,33 +197,37 @@ void main() {
     expect(refreshedUser(harness), isTrue);
   });
 
-  testWidgets('a gate whose opener throws answers false and stays usable', (
+  testWidgets('a gate whose push throws answers false and stays usable', (
     tester,
   ) async {
-    final registry = ClientRouteRegistry()
-      ..register<PhoneVerificationRouteContract>(
-        (_) => throw StateError('no router'),
-      );
-    var opened = 0;
+    var throwing = true;
+    final opened = <String>[];
     final gate = ClientPhoneVerificationGate(
       currentUser: () async => unverifiedUser,
-      routes: registry,
+      openPath: (path) async {
+        opened.add(path);
+        if (throwing) throw StateError('no router');
+        return true;
+      },
     );
 
     expect(await gate.ensureVerified(), isFalse);
-    registry.register<PhoneVerificationRouteContract>((contract) {
-      opened++;
-      contract.onCompleted(true);
-    });
+    throwing = false;
 
     expect(await gate.ensureVerified(), isTrue);
-    expect(opened, 1);
-    // No opener at all.
-    final empty = ClientPhoneVerificationGate(
+    expect(opened, [
+      ClientAuthPaths.phoneVerification,
+      ClientAuthPaths.phoneVerification,
+    ]);
+  });
+
+  testWidgets('a closed flow (null result) answers false', (tester) async {
+    final gate = ClientPhoneVerificationGate(
       currentUser: () async => unverifiedUser,
-      routes: ClientRouteRegistry(),
+      openPath: (_) async => null,
     );
-    expect(await empty.ensureVerified(), isFalse);
+
+    expect(await gate.ensureVerified(), isFalse);
   });
 
   testWidgets('PHONE_ALREADY_VERIFIED on the code step is verified', (

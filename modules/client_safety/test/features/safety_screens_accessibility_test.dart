@@ -8,6 +8,7 @@ import 'package:client_safety/src/features/reports/domain/entities/automated_dec
 import 'package:client_safety/src/features/reports/domain/entities/moderation_decision.dart';
 import 'package:client_safety/src/features/reports/domain/entities/report_case.dart';
 import 'package:client_safety/src/features/reports/domain/entities/report_category.dart';
+import 'package:client_safety/src/features/reports/domain/entities/report_target.dart';
 import 'package:client_safety/src/features/reports/presentation/blocs/appeal_form/appeal_form_bloc.dart';
 import 'package:client_safety/src/features/reports/presentation/blocs/automated_decision/automated_decision_bloc.dart';
 import 'package:client_safety/src/features/reports/presentation/blocs/guest_complaint/guest_complaint_bloc.dart';
@@ -67,7 +68,7 @@ const _categories = [
   ),
 ];
 
-const _eventReport = ReportRouteContract(
+const _eventReport = ReportTarget(
   kind: ReportTargetKind.event,
   targetId: 'e-1',
   subject: 'Board games at the café',
@@ -137,7 +138,11 @@ final _screens = <String, Widget Function()>{
       categoryCode: 'harassment',
       description: 'The organizer sent rude messages in the chat.',
     ),
-    const ReportFormScreen(contract: _eventReport),
+    ReportFormScreen(
+      kind: _eventReport.kind.name,
+      targetId: _eventReport.targetId,
+      subject: _eventReport.subject,
+    ),
   ),
   'guest complaint': () => _withBloc<GuestComplaintBloc, GuestComplaintState>(
     _MockGuestComplaintBloc(),
@@ -147,12 +152,16 @@ final _screens = <String, Widget Function()>{
       categoryCode: 'spam',
       email: 'guest@example.com',
     ),
-    const GuestComplaintScreen(contract: _eventReport),
+    GuestComplaintScreen(
+      kind: _eventReport.kind.name,
+      targetId: _eventReport.targetId,
+      subject: _eventReport.subject,
+    ),
   ),
   'appeal form': () => _withBloc<AppealFormBloc, AppealFormState>(
     _MockAppealFormBloc(),
     const AppealFormState(idempotencyKey: 'k-2'),
-    const AppealFormScreen(contract: AppealRouteContract(appealCaseId: 'd-1')),
+    const AppealFormScreen(appealCaseId: 'd-1'),
   ),
   'report case': () => _withBloc<ReportCaseBloc, ReportCaseState>(
     _MockReportCaseBloc(),
@@ -187,7 +196,8 @@ final _screens = <String, Widget Function()>{
         _MockBlockConfirmationBloc(),
         const BlockConfirmationState(),
         const BlockConfirmationScreen(
-          contract: BlockRouteContract(userId: 'u-1', name: 'Aigerim Sadykova'),
+          userId: 'u-1',
+          name: 'Aigerim Sadykova',
         ),
       ),
 };
@@ -204,20 +214,17 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      RepositoryProvider<ClientRouteRegistry>(
-        create: (_) => ClientRouteRegistry(),
-        child: MaterialApp(
-          locale: const Locale('en'),
-          theme: dark ? KezinTheme.dark() : KezinTheme.light(),
-          localizationsDelegates: const [
-            ...GlobalMaterialLocalizations.delegates,
-            ClientSafetyLocalizations.delegate,
-            DesignSystemLocalizations.delegate,
-            SharedLocalizations.delegate,
-          ],
-          supportedLocales: ClientSafetyLocalizations.supportedLocales,
-          home: child,
-        ),
+      MaterialApp(
+        locale: const Locale('en'),
+        theme: dark ? KezinTheme.dark() : KezinTheme.light(),
+        localizationsDelegates: const [
+          ...GlobalMaterialLocalizations.delegates,
+          ClientSafetyLocalizations.delegate,
+          DesignSystemLocalizations.delegate,
+          SharedLocalizations.delegate,
+        ],
+        supportedLocales: ClientSafetyLocalizations.supportedLocales,
+        home: child,
       ),
     );
     await tester.pumpAndSettle();

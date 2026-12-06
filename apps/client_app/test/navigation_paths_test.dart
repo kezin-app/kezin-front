@@ -1,14 +1,40 @@
 import 'package:client_app/src/common/config/router/client_app_navigation_paths.dart';
+import 'package:client_app/src/common/config/router/client_app_route_guard.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
+import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
+import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
+import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
 import 'package:client_auth/client_auth.dart';
 import 'package:client_preferences/client_preferences.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:shared/shared.dart';
+
+class _MockPendingWriter extends Mock implements PendingIntentWriter {}
 
 void main() {
   late ClientAppRouter router;
 
-  setUp(() => router = ClientAppRouter());
+  setUp(() {
+    final signInRequest = SignInRequest();
+    final registrationRequest = RegistrationRequest();
+    final deletionRequest = AccountDeletionRequest();
+    addTearDown(signInRequest.dispose);
+    addTearDown(registrationRequest.dispose);
+    addTearDown(deletionRequest.dispose);
+    router = ClientAppRouter(
+      routeGuard: ClientAppRouteGuard(
+        isSignedIn: () => true,
+        signInRequest: signInRequest,
+        registrationRequest: registrationRequest,
+        accountDeletionRequest: deletionRequest,
+        pendingWriter: _MockPendingWriter(),
+        profileWallName: ProfileWallRoute.name,
+        requestWallName: RequestWallRoute.name,
+      ),
+    );
+  });
   tearDown(() => router.dispose());
 
   final cases = <String, String>{
@@ -24,7 +50,7 @@ void main() {
   };
 
   test('the phone verification sits on the root router', () {
-    final matches = router.matcher.match('/verify-phone');
+    final matches = router.matcher.match(ClientAuthPaths.phoneVerification);
 
     expect(matches?.first.name, PhoneVerificationWrapperRoute.name);
   });

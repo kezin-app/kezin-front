@@ -21,14 +21,14 @@ class NotificationCenterState extends Equatable {
   final Failure? failure;
 
   /// The screen a tap opens, once.
-  final ClientRouteContract? opening;
+  final String? opening;
 
   NotificationCenterState copyWith({
     NotificationCenterStatus? status,
     List<AppNotification>? items,
     bool? fromCache,
     Failure? failure,
-    ClientRouteContract? opening,
+    String? opening,
     bool clearOpening = false,
   }) => NotificationCenterState(
     status: status ?? this.status,

@@ -69,22 +69,19 @@ class PhoneVerificationHarness {
           link,
         ),
       );
-    registry.register<PhoneVerificationRouteContract>((contract) async {
-      final verified = await router.push<bool>(
-        const PhoneVerificationWrapperRoute(),
-      );
-      contract.onCompleted(verified ?? false);
-    });
     gate = ClientPhoneVerificationGate(
       currentUser: () async => user,
-      routes: registry,
+      openPath: (path) {
+        openedPaths.add(path);
+        return router.push<bool>(const PhoneVerificationWrapperRoute());
+      },
     );
   }
 
   final MockPhoneVerificationRepository repository =
       MockPhoneVerificationRepository();
   final CoreNavigationBloc navigation = CoreNavigationBloc();
-  final ClientRouteRegistry registry = ClientRouteRegistry();
+  final List<String> openedPaths = [];
   late final ClientPhoneVerificationGate gate;
   late PhoneVerificationTestRouter router;
   User? user = unverifiedUser;
@@ -109,22 +106,19 @@ class PhoneVerificationHarness {
     router = PhoneVerificationTestRouter();
     addTearDown(router.dispose);
     await tester.pumpWidget(
-      RepositoryProvider.value(
-        value: registry,
-        child: BlocProvider.value(
-          value: navigation,
-          child: MaterialApp.router(
-            routerConfig: router.config(),
-            theme: KezinTheme.light(),
-            locale: const Locale('en'),
-            localizationsDelegates: const [
-              ...GlobalMaterialLocalizations.delegates,
-              DesignSystemLocalizations.delegate,
-              SharedLocalizations.delegate,
-              ClientAuthLocalizations.delegate,
-            ],
-            supportedLocales: ClientAuthLocalizations.supportedLocales,
-          ),
+      BlocProvider.value(
+        value: navigation,
+        child: MaterialApp.router(
+          routerConfig: router.config(),
+          theme: KezinTheme.light(),
+          locale: const Locale('en'),
+          localizationsDelegates: const [
+            ...GlobalMaterialLocalizations.delegates,
+            DesignSystemLocalizations.delegate,
+            SharedLocalizations.delegate,
+            ClientAuthLocalizations.delegate,
+          ],
+          supportedLocales: ClientAuthLocalizations.supportedLocales,
         ),
       ),
     );

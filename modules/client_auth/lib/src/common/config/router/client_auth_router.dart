@@ -33,12 +33,12 @@ class ClientAuthRouter extends RootStackRouter {
 }
 
 /// The risk acknowledgment (BRQ-01 S6, Story 104.1): the client app places it
-/// on its root router, above the whole shell, and pushes it for the
-/// `RiskAcknowledgmentRouteContract`; it pops with true once accepted.
+/// on its root router, above the whole shell, and pushes it by
+/// `ClientAuthPaths.riskAcknowledgment`; it pops with true once accepted.
 final List<AutoRoute> clientAuthRiskAcknowledgmentRoutes = [
   AutoRoute(
     page: RiskAcknowledgmentRoute.page,
-    path: ClientAuthNavigationPaths.riskAcknowledgment,
+    path: ClientAuthPaths.riskAcknowledgment,
   ),
 ];
 
@@ -84,12 +84,13 @@ final List<AutoRoute> clientAuthRoutes = [
 ];
 
 /// The phone verification (BRQ-01 R6, A12, Story 101.4 D5): the client app
-/// places it on its root router, above the whole shell, and pushes it for
-/// the `PhoneVerificationGate`; it pops with true once verified.
+/// places it on its root router, above the whole shell, and pushes it by
+/// `ClientAuthPaths.phoneVerification` for the `PhoneVerificationGate`; it
+/// pops with true once verified.
 final List<AutoRoute> clientAuthPhoneVerificationRoutes = [
   AutoRoute(
     page: PhoneVerificationWrapperRoute.page,
-    path: ClientAuthNavigationPaths.phoneVerification,
+    path: ClientAuthPaths.phoneVerification,
     children: [
       AutoRoute(
         page: PhoneVerificationPhoneRoute.page,

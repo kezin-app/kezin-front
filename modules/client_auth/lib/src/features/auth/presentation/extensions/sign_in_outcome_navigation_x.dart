@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:auto_route/auto_route.dart';
 import 'package:client_auth/src/features/auth/domain/entities/sign_in_outcome.dart';
 import 'package:client_auth/src/features/auth/domain/failures/account_deletion_pending_failure.dart';
 import 'package:core/core.dart';
@@ -18,7 +21,7 @@ extension SignInOutcomeNavigationX on BuildContext {
           const CoreNavigationEvent.authenticated(),
         );
       case RegistrationRequired():
-        openClientRoute(const RegistrationRouteContract());
+        unawaited(router.pushPath(ClientAuthPaths.signUp));
     }
   }
 }
@@ -29,7 +32,13 @@ extension SignInFailureNavigationX on BuildContext {
   /// D4). Returns whether [failure] was one and was handled.
   bool openDeletionPending(Failure failure) {
     if (failure is! AccountDeletionPendingFailure) return false;
-    openClientRoute(AccountDeletionRouteContract(dueOn: failure.dueOn));
+    unawaited(
+      router.pushPath(
+        ClientAuthPaths.deletionNoticeDue(
+          dueOn: failure.dueOn?.toIso8601String(),
+        ),
+      ),
+    );
     return true;
   }
 }

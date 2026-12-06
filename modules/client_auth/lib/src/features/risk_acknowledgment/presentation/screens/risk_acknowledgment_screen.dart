@@ -17,14 +17,21 @@ import 'package:shared/shared.dart';
 @RoutePage()
 class RiskAcknowledgmentScreen extends StatelessWidget
     implements AutoRouteWrapper {
-  const RiskAcknowledgmentScreen({required this.kind, super.key});
+  const RiskAcknowledgmentScreen({@PathParam() required this.kind, super.key});
 
-  final AcknowledgmentKind kind;
+  /// The `name` of an [AcknowledgmentKind]; an unknown value falls back to the
+  /// participant acknowledgment.
+  final String kind;
+
+  AcknowledgmentKind get _kind => AcknowledgmentKind.values.firstWhere(
+    (value) => value.name == kind,
+    orElse: () => AcknowledgmentKind.participant,
+  );
 
   @override
   Widget wrappedRoute(BuildContext context) => BlocProvider(
     create: (context) =>
-        context.di<RiskAcknowledgmentBloc>(param1: kind)
+        context.di<RiskAcknowledgmentBloc>(param1: _kind)
           ..add(const RiskAcknowledgmentEvent.started()),
     child: this,
   );
@@ -52,7 +59,7 @@ class RiskAcknowledgmentScreen extends StatelessWidget
         },
         builder: (context, state) => Scaffold(
           appBar: KezinAppBar(
-            title: switch (kind) {
+            title: switch (_kind) {
               AcknowledgmentKind.participant => l10n.riskAckTitle,
               AcknowledgmentKind.organizer => l10n.riskAckOrganizerTitle,
             },
@@ -61,7 +68,7 @@ class RiskAcknowledgmentScreen extends StatelessWidget
           body: SafeArea(
             child: switch (state.loadStatus) {
               SuccessStateStatus() => RiskAcknowledgmentContent(
-                kind: kind,
+                kind: _kind,
                 documents: state.documents,
                 checked: state.checked,
                 submitting: state.submitStatus is LoadingStateStatus,

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:client_profile/src/common/presentation/extensions/client_profile_context_x.dart';
 import 'package:client_profile/src/features/my_requests/domain/entities/request_group_filter.dart';
@@ -144,8 +146,10 @@ class _Body extends StatelessWidget {
                   RequestRow(
                     key: ValueKey(item.id),
                     item: item,
-                    onTap: () => context.openClientRoute(
-                      RequestRouteContract(item.id),
+                    onTap: () => unawaited(
+                      context.router.pushPath(
+                        ClientProfilePaths.requestDetailOf(item.id),
+                      ),
                     ),
                   ),
               ],

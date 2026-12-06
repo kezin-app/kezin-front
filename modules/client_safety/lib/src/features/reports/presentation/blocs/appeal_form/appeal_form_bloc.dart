@@ -1,6 +1,7 @@
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:client_safety/src/common/config/constants/client_safety_constants.dart';
 import 'package:client_safety/src/features/reports/domain/entities/appeal_draft.dart';
+import 'package:client_safety/src/features/reports/domain/entities/appeal_target.dart';
 import 'package:client_safety/src/features/reports/domain/entities/report_receipt.dart';
 import 'package:client_safety/src/features/reports/domain/usecases/create_appeal_use_case.dart';
 import 'package:client_safety/src/features/reports/domain/usecases/pick_evidence_use_case.dart';
@@ -8,7 +9,6 @@ import 'package:core/core.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
-import 'package:shared/shared.dart';
 import 'package:uuid/uuid.dart';
 
 part 'appeal_form_bloc.freezed.dart';
@@ -16,10 +16,10 @@ part 'appeal_form_event.dart';
 part 'appeal_form_state.dart';
 
 /// The appeal form (BRQ-11 S2 step 3, S4 step 2): the decision is
-/// pre-filled by the contract, the text is optional context.
+/// pre-filled by the path, the text is optional context.
 @injectable
 class AppealFormBloc extends Bloc<AppealFormEvent, AppealFormState> {
-  AppealFormBloc(@factoryParam this.contract, this._create, this._pickEvidence)
+  AppealFormBloc(@factoryParam this.target, this._create, this._pickEvidence)
     : super(AppealFormState(idempotencyKey: const Uuid().v4())) {
     on<AppealFormDescriptionChanged>(
       (event, emit) => emit(
@@ -45,7 +45,7 @@ class AppealFormBloc extends Bloc<AppealFormEvent, AppealFormState> {
     on<AppealFormSubmitted>(_onSubmitted, transformer: droppable());
   }
 
-  final AppealRouteContract contract;
+  final AppealTarget target;
   final CreateAppealUseCase _create;
   final PickEvidenceUseCase _pickEvidence;
 
@@ -78,8 +78,8 @@ class AppealFormBloc extends Bloc<AppealFormEvent, AppealFormState> {
     emit(state.copyWith(status: const StateStatus.loading()));
     final result = await _create(
       AppealDraft(
-        subject: contract.subject,
-        subjectId: contract.appealCaseId,
+        subject: target.subject,
+        subjectId: target.appealCaseId,
         idempotencyKey: state.idempotencyKey,
         description: state.description,
         evidence: state.files,

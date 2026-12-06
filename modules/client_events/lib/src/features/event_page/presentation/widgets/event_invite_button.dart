@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:auto_route/auto_route.dart';
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_page_detail.dart';
 import 'package:client_events/src/features/event_page/domain/rules/can_invite_to_event.dart';
@@ -8,8 +11,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared/shared.dart';
 
 /// "Invite" in the app bar of the event page (BRQ-07 S4): opens the invite
-/// screen through the [InviteUsersRouteContract]. Needs a
-/// [ParticipationBloc] above it; hidden when [canInviteToEvent] says no.
+/// screen by path. Needs a [ParticipationBloc] above it; hidden when
+/// [canInviteToEvent] says no.
 class EventInviteButton extends StatelessWidget {
   const EventInviteButton({
     required this.event,
@@ -34,8 +37,10 @@ class EventInviteButton extends StatelessWidget {
             type: KezinButtonType.text,
             size: KezinButtonSize.small,
             expand: false,
-            onPressed: () => context.openClientRoute(
-              InviteUsersRouteContract(event.eventId),
+            onPressed: () => unawaited(
+              context.router.pushPath(
+                ClientEventsPaths.inviteUsersOf(event.eventId),
+              ),
             ),
           );
         },

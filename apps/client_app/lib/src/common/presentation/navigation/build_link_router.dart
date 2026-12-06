@@ -10,18 +10,18 @@ LinkRouter buildLinkRouter() => LinkRouter(
     LinkPattern.withId(
       name: 'event',
       prefix: 'e',
-      contract: EventRouteContract.new,
+      path: ClientEventsPaths.eventPageOf,
     ),
     // A private link (Story 106.3): guests and users alike.
     LinkPattern.withId(
       name: 'private_invite',
       prefix: 'i',
-      contract: PrivateInviteRouteContract.new,
+      path: ClientEventsPaths.privateInviteOf,
     ),
     LinkPattern.withId(
       name: 'profile',
       prefix: 'u',
-      contract: ProfileRouteContract.new,
+      path: ClientProfilePaths.publicProfileOf,
     ),
   ],
 );

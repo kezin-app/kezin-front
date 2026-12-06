@@ -3,19 +3,22 @@ import 'dart:async';
 import 'package:shared/shared.dart';
 
 /// [PhoneVerificationGate] of the client app (Story 101.4, D5): reads the
-/// current user, and opens [PhoneVerificationRouteContract] through
-/// `routes` when its phone is not verified yet. Calls made while the flow
-/// is open share its result. A failing opener completes with false and
-/// leaves the gate usable.
+/// current user, and opens the phone verification by path
+/// (`ClientAuthPaths.phoneVerification`) when its phone is not verified yet.
+/// Calls made while the flow is open share its result. A failing push
+/// completes with false and leaves the gate usable.
 class ClientPhoneVerificationGate implements PhoneVerificationGate {
   ClientPhoneVerificationGate({
     required this._currentUser,
-    required this._routes,
+    required this._openPath,
   });
 
   /// The signed-in user once it has loaded (a refresh may be running).
   final Future<User?> Function() _currentUser;
-  final ClientRouteRegistry _routes;
+
+  /// Pushes a path on the root router and completes with the screen's result
+  /// (null when it was closed).
+  final Future<bool?> Function(String path) _openPath;
   Completer<bool>? _pending;
 
   @override
@@ -34,16 +37,17 @@ class ClientPhoneVerificationGate implements PhoneVerificationGate {
       if (!completer.isCompleted) completer.complete(verified);
     }
 
+    unawaited(_open(complete));
+    return completer.future;
+  }
+
+  Future<void> _open(void Function({required bool verified}) complete) async {
     try {
-      _routes.open(
-        PhoneVerificationRouteContract(
-          onCompleted: (verified) => complete(verified: verified),
-        ),
-      );
+      final verified = await _openPath(ClientAuthPaths.phoneVerification);
+      complete(verified: verified ?? false);
     } on Object {
-      // No opener, or the opener threw: not verified, the gate stays usable.
+      // The push failed: not verified, the gate stays usable.
       complete(verified: false);
     }
-    return completer.future;
   }
 }

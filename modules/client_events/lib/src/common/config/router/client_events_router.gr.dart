@@ -20,6 +20,7 @@ class EventCancelRoute extends PageRouteInfo<EventCancelRouteArgs> {
   }) : super(
          EventCancelRoute.name,
          args: EventCancelRouteArgs(eventId: eventId, key: key),
+         rawPathParams: {'eventId': eventId},
          initialChildren: children,
        );
 
@@ -28,7 +29,11 @@ class EventCancelRoute extends PageRouteInfo<EventCancelRouteArgs> {
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<EventCancelRouteArgs>();
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<EventCancelRouteArgs>(
+        orElse: () =>
+            EventCancelRouteArgs(eventId: pathParams.getString('eventId')),
+      );
       return WrappedRoute(
         child: EventCancelScreen(eventId: args.eventId, key: args.key),
       );
@@ -63,7 +68,6 @@ class EventCancelRouteArgs {
 /// [EventEditorScreen]
 class EventEditorRoute extends PageRouteInfo<EventEditorRouteArgs> {
   EventEditorRoute({
-    required String ownerId,
     String? placeId,
     String? eventId,
     String? duplicateOf,
@@ -72,12 +76,16 @@ class EventEditorRoute extends PageRouteInfo<EventEditorRouteArgs> {
   }) : super(
          EventEditorRoute.name,
          args: EventEditorRouteArgs(
-           ownerId: ownerId,
            placeId: placeId,
            eventId: eventId,
            duplicateOf: duplicateOf,
            key: key,
          ),
+         rawQueryParams: {
+           'placeId': placeId,
+           'eventId': eventId,
+           'duplicateOf': duplicateOf,
+         },
          initialChildren: children,
        );
 
@@ -86,10 +94,16 @@ class EventEditorRoute extends PageRouteInfo<EventEditorRouteArgs> {
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<EventEditorRouteArgs>();
+      final queryParams = data.queryParams;
+      final args = data.argsAs<EventEditorRouteArgs>(
+        orElse: () => EventEditorRouteArgs(
+          placeId: queryParams.optString('placeId'),
+          eventId: queryParams.optString('eventId'),
+          duplicateOf: queryParams.optString('duplicateOf'),
+        ),
+      );
       return WrappedRoute(
         child: EventEditorScreen(
-          ownerId: args.ownerId,
           placeId: args.placeId,
           eventId: args.eventId,
           duplicateOf: args.duplicateOf,
@@ -102,14 +116,11 @@ class EventEditorRoute extends PageRouteInfo<EventEditorRouteArgs> {
 
 class EventEditorRouteArgs {
   const EventEditorRouteArgs({
-    required this.ownerId,
     this.placeId,
     this.eventId,
     this.duplicateOf,
     this.key,
   });
-
-  final String ownerId;
 
   final String? placeId;
 
@@ -121,15 +132,14 @@ class EventEditorRouteArgs {
 
   @override
   String toString() {
-    return 'EventEditorRouteArgs{ownerId: $ownerId, placeId: $placeId, eventId: $eventId, duplicateOf: $duplicateOf, key: $key}';
+    return 'EventEditorRouteArgs{placeId: $placeId, eventId: $eventId, duplicateOf: $duplicateOf, key: $key}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! EventEditorRouteArgs) return false;
-    return ownerId == other.ownerId &&
-        placeId == other.placeId &&
+    return placeId == other.placeId &&
         eventId == other.eventId &&
         duplicateOf == other.duplicateOf &&
         key == other.key;
@@ -137,11 +147,7 @@ class EventEditorRouteArgs {
 
   @override
   int get hashCode =>
-      ownerId.hashCode ^
-      placeId.hashCode ^
-      eventId.hashCode ^
-      duplicateOf.hashCode ^
-      key.hashCode;
+      placeId.hashCode ^ eventId.hashCode ^ duplicateOf.hashCode ^ key.hashCode;
 }
 
 /// generated route for
@@ -159,6 +165,7 @@ class EventOrganizerRoute extends PageRouteInfo<EventOrganizerRouteArgs> {
            startAt: startAt,
            key: key,
          ),
+         rawPathParams: {'eventId': eventId},
          initialChildren: children,
        );
 
@@ -167,7 +174,11 @@ class EventOrganizerRoute extends PageRouteInfo<EventOrganizerRouteArgs> {
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<EventOrganizerRouteArgs>();
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<EventOrganizerRouteArgs>(
+        orElse: () =>
+            EventOrganizerRouteArgs(eventId: pathParams.getString('eventId')),
+      );
       return WrappedRoute(
         child: EventOrganizerScreen(
           eventId: args.eventId,
@@ -220,6 +231,7 @@ class EventPageRoute extends PageRouteInfo<EventPageRouteArgs> {
   }) : super(
          EventPageRoute.name,
          args: EventPageRouteArgs(eventId: eventId, key: key),
+         rawPathParams: {'eventId': eventId},
          initialChildren: children,
        );
 
@@ -228,7 +240,11 @@ class EventPageRoute extends PageRouteInfo<EventPageRouteArgs> {
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<EventPageRouteArgs>();
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<EventPageRouteArgs>(
+        orElse: () =>
+            EventPageRouteArgs(eventId: pathParams.getString('eventId')),
+      );
       return WrappedRoute(
         child: EventPageScreen(eventId: args.eventId, key: args.key),
       );
@@ -428,6 +444,7 @@ class InviteUsersRoute extends PageRouteInfo<InviteUsersRouteArgs> {
   }) : super(
          InviteUsersRoute.name,
          args: InviteUsersRouteArgs(eventId: eventId, key: key),
+         rawPathParams: {'eventId': eventId},
          initialChildren: children,
        );
 
@@ -436,7 +453,11 @@ class InviteUsersRoute extends PageRouteInfo<InviteUsersRouteArgs> {
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<InviteUsersRouteArgs>();
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<InviteUsersRouteArgs>(
+        orElse: () =>
+            InviteUsersRouteArgs(eventId: pathParams.getString('eventId')),
+      );
       return WrappedRoute(
         child: InviteUsersScreen(eventId: args.eventId, key: args.key),
       );
@@ -472,12 +493,12 @@ class InviteUsersRouteArgs {
 class PrivateInviteRoute extends PageRouteInfo<PrivateInviteRouteArgs> {
   PrivateInviteRoute({
     required String token,
-    required bool isGuest,
     Key? key,
     List<PageRouteInfo>? children,
   }) : super(
          PrivateInviteRoute.name,
-         args: PrivateInviteRouteArgs(token: token, isGuest: isGuest, key: key),
+         args: PrivateInviteRouteArgs(token: token, key: key),
+         rawPathParams: {'token': token},
          initialChildren: children,
        );
 
@@ -486,45 +507,39 @@ class PrivateInviteRoute extends PageRouteInfo<PrivateInviteRouteArgs> {
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<PrivateInviteRouteArgs>();
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<PrivateInviteRouteArgs>(
+        orElse: () =>
+            PrivateInviteRouteArgs(token: pathParams.getString('token')),
+      );
       return WrappedRoute(
-        child: PrivateInviteScreen(
-          token: args.token,
-          isGuest: args.isGuest,
-          key: args.key,
-        ),
+        child: PrivateInviteScreen(token: args.token, key: args.key),
       );
     },
   );
 }
 
 class PrivateInviteRouteArgs {
-  const PrivateInviteRouteArgs({
-    required this.token,
-    required this.isGuest,
-    this.key,
-  });
+  const PrivateInviteRouteArgs({required this.token, this.key});
 
   final String token;
-
-  final bool isGuest;
 
   final Key? key;
 
   @override
   String toString() {
-    return 'PrivateInviteRouteArgs{token: $token, isGuest: $isGuest, key: $key}';
+    return 'PrivateInviteRouteArgs{token: $token, key: $key}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! PrivateInviteRouteArgs) return false;
-    return token == other.token && isGuest == other.isGuest && key == other.key;
+    return token == other.token && key == other.key;
   }
 
   @override
-  int get hashCode => token.hashCode ^ isGuest.hashCode ^ key.hashCode;
+  int get hashCode => token.hashCode ^ key.hashCode;
 }
 
 /// generated route for
@@ -537,6 +552,7 @@ class PrivateLinkRoute extends PageRouteInfo<PrivateLinkRouteArgs> {
   }) : super(
          PrivateLinkRoute.name,
          args: PrivateLinkRouteArgs(eventId: eventId, key: key),
+         rawPathParams: {'eventId': eventId},
          initialChildren: children,
        );
 
@@ -545,7 +561,11 @@ class PrivateLinkRoute extends PageRouteInfo<PrivateLinkRouteArgs> {
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<PrivateLinkRouteArgs>();
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<PrivateLinkRouteArgs>(
+        orElse: () =>
+            PrivateLinkRouteArgs(eventId: pathParams.getString('eventId')),
+      );
       return WrappedRoute(
         child: PrivateLinkScreen(eventId: args.eventId, key: args.key),
       );

@@ -1,11 +1,12 @@
+import 'dart:async';
+
+import 'package:auto_route/auto_route.dart';
 import 'package:client_profile/src/common/presentation/extensions/client_profile_context_x.dart';
 import 'package:client_profile/src/common/presentation/helpers/profile_presentation.dart';
 import 'package:client_profile/src/features/own_profile/domain/entities/own_appeal_status.dart';
 import 'package:client_profile/src/features/own_profile/domain/entities/own_reliability.dart';
 import 'package:client_profile/src/features/own_profile/domain/entities/own_reliability_restriction.dart';
 import 'package:client_profile/src/features/own_profile/presentation/helpers/own_profile_presentation_x.dart';
-import 'package:design_system/design_system.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
@@ -20,18 +21,13 @@ class OwnReliabilitySection extends StatelessWidget {
   final OwnReliability reliability;
 
   void _appeal(BuildContext context, String decisionId) {
-    final contract = AppealRouteContract(
-      appealCaseId: decisionId,
-      subject: AppealSubject.automatedDecision,
-    );
-    final registry = context.read<ClientRouteRegistry>();
-    if (registry.canOpen(contract)) {
-      registry.open(contract);
-      return;
-    }
-    KezinSnackbar.show(
-      context,
-      message: context.l10n.accountRestrictedAppealUnavailable,
+    unawaited(
+      context.router.pushPath(
+        ClientSafetyPaths.appealOf(
+          decisionId,
+          subject: AppealSubject.automatedDecision.name,
+        ),
+      ),
     );
   }
 

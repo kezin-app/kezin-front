@@ -13,11 +13,10 @@ import 'package:shared/shared.dart';
 
 /// «Ссылка-приглашение» (BRQ-07 S3, R11, AC14, AC15): the one place where
 /// the Organizer of a Private Event creates, limits, copies, shares,
-/// regenerates and revokes the link. Opened by the
-/// [PrivateLinkRouteContract].
+/// regenerates and revokes the link. Opened by path.
 @RoutePage()
 class PrivateLinkScreen extends StatelessWidget implements AutoRouteWrapper {
-  const PrivateLinkScreen({required this.eventId, super.key});
+  const PrivateLinkScreen({@PathParam() required this.eventId, super.key});
 
   final String eventId;
 

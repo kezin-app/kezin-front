@@ -10,9 +10,10 @@ import 'package:shared/shared.dart';
 /// copy, no data of the tab. The main navigation stays visible.
 ///
 /// «Зарегистрироваться» and «Уже есть аккаунт? Войти» both open the sign-in
-/// flow over the shell (AC22) through `SignInRouteContract`; the contract
-/// carries the mode until Stories 101.2 / 101.3 split the flows, and the
-/// tab to resume after sign-in (BRQ-01 S2, R4; Story 101.7, D3).
+/// flow over the shell (AC22) through `context.startSignIn`; the primitive
+/// mode goes in the sign-in path until Stories 101.2 / 101.3 split the flows,
+/// and the tab to resume after sign-in is written as the pending intent
+/// (BRQ-01 S2, R4; Story 101.7, D3).
 class GuestTabWall extends StatefulWidget {
   const GuestTabWall({
     required this.tab,
@@ -71,13 +72,14 @@ class _GuestTabWallState extends State<GuestTabWall> {
                   description: widget.description,
                   benefits: widget.benefits,
                   registerLabel: l10n.registrationWallRegister,
-                  onRegister: () => context.openSignInFor(
-                    PendingDestination.tab(widget.tab),
+                  onRegister: () => context.startSignIn(
+                    intent: PendingDestination.tab(widget.tab),
                     mode: SignInMode.register,
                   ),
                   signInLabel: l10n.registrationWallSignIn,
-                  onSignIn: () =>
-                      context.openSignInFor(PendingDestination.tab(widget.tab)),
+                  onSignIn: () => context.startSignIn(
+                    intent: PendingDestination.tab(widget.tab),
+                  ),
                 ),
               ),
             ),

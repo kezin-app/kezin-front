@@ -365,12 +365,13 @@ class RegistrationStopRouteArgs {
 class RiskAcknowledgmentRoute
     extends PageRouteInfo<RiskAcknowledgmentRouteArgs> {
   RiskAcknowledgmentRoute({
-    required AcknowledgmentKind kind,
+    required String kind,
     Key? key,
     List<PageRouteInfo>? children,
   }) : super(
          RiskAcknowledgmentRoute.name,
          args: RiskAcknowledgmentRouteArgs(kind: kind, key: key),
+         rawPathParams: {'kind': kind},
          initialChildren: children,
        );
 
@@ -379,7 +380,11 @@ class RiskAcknowledgmentRoute
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<RiskAcknowledgmentRouteArgs>();
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<RiskAcknowledgmentRouteArgs>(
+        orElse: () =>
+            RiskAcknowledgmentRouteArgs(kind: pathParams.getString('kind')),
+      );
       return WrappedRoute(
         child: RiskAcknowledgmentScreen(kind: args.kind, key: args.key),
       );
@@ -390,7 +395,7 @@ class RiskAcknowledgmentRoute
 class RiskAcknowledgmentRouteArgs {
   const RiskAcknowledgmentRouteArgs({required this.kind, this.key});
 
-  final AcknowledgmentKind kind;
+  final String kind;
 
   final Key? key;
 

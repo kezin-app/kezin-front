@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:client_safety/src/common/presentation/extensions/client_safety_context_x.dart';
+import 'package:client_safety/src/features/reports/domain/entities/report_target.dart';
 import 'package:client_safety/src/features/reports/domain/entities/submit_report_outcome.dart';
 import 'package:client_safety/src/features/reports/presentation/blocs/report_form/report_form_bloc.dart';
 import 'package:client_safety/src/features/reports/presentation/extensions/report_failure_text_x.dart';
@@ -22,14 +23,34 @@ import 'package:shared/shared.dart';
 /// report made without a network is saved and sent later (A4).
 @RoutePage()
 class ReportFormScreen extends StatelessWidget implements AutoRouteWrapper {
-  const ReportFormScreen({required this.contract, super.key});
+  const ReportFormScreen({
+    @queryParam this.kind,
+    @queryParam this.targetId,
+    @queryParam this.subject,
+    @queryParam this.authorId,
+    @queryParam this.authorName,
+    super.key,
+  });
 
-  final ReportRouteContract contract;
+  /// The `name` of `ReportTargetKind`; the platform when absent or unknown.
+  final String? kind;
+  final String? targetId;
+  final String? subject;
+  final String? authorId;
+  final String? authorName;
+
+  ReportTarget get _target => ReportTarget.fromPath(
+    kind: kind,
+    targetId: targetId,
+    subject: subject,
+    authorId: authorId,
+    authorName: authorName,
+  );
 
   @override
   Widget wrappedRoute(BuildContext context) => BlocProvider(
     create: (context) =>
-        context.di<ReportFormBloc>(param1: contract)
+        context.di<ReportFormBloc>(param1: _target)
           ..add(const ReportFormEvent.started()),
     child: this,
   );
@@ -62,12 +83,11 @@ class ReportFormScreen extends StatelessWidget implements AutoRouteWrapper {
               ReportSent(:final receipt, :final blocked) => ReportSentView(
                 receipt: receipt,
                 blocked: blocked,
-                photoHidden:
-                    state.depicted && state.asksDepicted(contract.kind),
+                photoHidden: state.depicted && state.asksDepicted(_target.kind),
                 onDone: () => unawaited(context.router.maybePop()),
               ),
               _ when state.loadStatus.isSuccess => ReportFormBody(
-                contract: contract,
+                target: _target,
                 state: state,
               ),
               _ => ReportFormLoadState(

@@ -22,7 +22,7 @@ import 'package:shared/shared.dart';
 /// exists opens the list.
 @RoutePage()
 class RequestDetailScreen extends StatelessWidget implements AutoRouteWrapper {
-  const RequestDetailScreen({required this.requestId, super.key});
+  const RequestDetailScreen({@PathParam() required this.requestId, super.key});
 
   final String requestId;
 
@@ -49,8 +49,9 @@ class RequestDetailScreen extends StatelessWidget implements AutoRouteWrapper {
             tone: KezinSnackbarTone.error,
           );
           // The request is gone: the list opens in its place.
-          unawaited(context.router.maybePop());
-          context.openClientRoute(const MyRequestsRouteContract());
+          final router = context.router;
+          unawaited(router.maybePop());
+          unawaited(router.pushPath(ClientProfilePaths.myRequests));
         }
       },
       builder: (context, state) {

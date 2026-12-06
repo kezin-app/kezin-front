@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:auto_route/auto_route.dart';
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/event_members/event_members_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/helpers/event_media.dart';
@@ -9,7 +12,7 @@ import 'package:shared/shared.dart';
 
 /// "Participants" of an event for its Organizer and joined participants
 /// (BRQ-05 S6 step 2, R11, AC13): display name and avatar of each person;
-/// tapping one opens their profile through [ProfileRouteContract]. It shows
+/// tapping one opens their profile by path. It shows
 /// only what the server returns. Needs an [EventMembersBloc] above it.
 class EventPageMembers extends StatelessWidget {
   const EventPageMembers({super.key});
@@ -50,8 +53,10 @@ class EventPageMembers extends StatelessWidget {
                 ),
                 onTap: member.isDeleted
                     ? null
-                    : () => context.openClientRoute(
-                        ProfileRouteContract(member.userId),
+                    : () => unawaited(
+                        context.router.pushPath(
+                          ClientProfilePaths.publicProfileOf(member.userId),
+                        ),
                       ),
               ),
             if (state.status.isLoading)

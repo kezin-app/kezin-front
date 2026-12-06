@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:client_safety/src/common/presentation/extensions/client_safety_context_x.dart';
 import 'package:client_safety/src/common/presentation/widgets/safety_load_state.dart';
@@ -17,7 +19,7 @@ import 'package:shared/shared.dart';
 /// reasoned reply. "Appeal" shows while the 14-day window is open.
 @RoutePage()
 class ReportCaseScreen extends StatelessWidget implements AutoRouteWrapper {
-  const ReportCaseScreen({required this.caseId, super.key});
+  const ReportCaseScreen({@PathParam() required this.caseId, super.key});
 
   final String caseId;
 
@@ -144,10 +146,12 @@ class _CaseView extends StatelessWidget {
             padding: const EdgeInsets.only(top: KezinSpacing.spacing24),
             child: KezinButton(
               label: l10n.caseAppeal,
-              onPressed: () => context.openClientRoute(
-                AppealRouteContract(
-                  appealCaseId: value.caseId,
-                  subject: AppealSubject.caseReply,
+              onPressed: () => unawaited(
+                context.router.pushPath(
+                  ClientSafetyPaths.appealOf(
+                    value.caseId,
+                    subject: AppealSubject.caseReply.name,
+                  ),
                 ),
               ),
             ),

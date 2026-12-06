@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:client_profile/src/common/presentation/extensions/client_profile_context_x.dart';
 import 'package:core/core_navigation/core_navigation_bloc.dart';
@@ -28,15 +30,8 @@ class AccountRestrictedScreen extends StatelessWidget {
       );
 
   void _appeal(BuildContext context, String appealCaseId) {
-    final contract = AppealRouteContract(appealCaseId: appealCaseId);
-    final registry = context.read<ClientRouteRegistry>();
-    if (registry.canOpen(contract)) {
-      registry.open(contract);
-      return;
-    }
-    KezinSnackbar.show(
-      context,
-      message: context.l10n.accountRestrictedAppealUnavailable,
+    unawaited(
+      context.router.pushPath(ClientSafetyPaths.appealOf(appealCaseId)),
     );
   }
 

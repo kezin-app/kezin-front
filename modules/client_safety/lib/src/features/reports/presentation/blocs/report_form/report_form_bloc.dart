@@ -1,6 +1,7 @@
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:client_safety/src/features/reports/domain/entities/report_category.dart';
 import 'package:client_safety/src/features/reports/domain/entities/report_draft.dart';
+import 'package:client_safety/src/features/reports/domain/entities/report_target.dart';
 import 'package:client_safety/src/features/reports/domain/entities/submit_report_outcome.dart';
 import 'package:client_safety/src/features/reports/domain/usecases/list_report_categories_use_case.dart';
 import 'package:client_safety/src/features/reports/domain/usecases/pick_evidence_use_case.dart';
@@ -21,7 +22,7 @@ part 'report_form_state.dart';
 @injectable
 class ReportFormBloc extends Bloc<ReportFormEvent, ReportFormState> {
   ReportFormBloc(
-    @factoryParam this.contract,
+    @factoryParam this.target,
     this._categories,
     this._pickEvidence,
     this._submit,
@@ -79,7 +80,7 @@ class ReportFormBloc extends Bloc<ReportFormEvent, ReportFormState> {
   static const maxLength = 1000;
   static const maxScreenshots = 3;
 
-  final ReportRouteContract contract;
+  final ReportTarget target;
   final ListReportCategoriesUseCase _categories;
   final PickEvidenceUseCase _pickEvidence;
   final SubmitReportUseCase _submit;
@@ -102,7 +103,7 @@ class ReportFormBloc extends Bloc<ReportFormEvent, ReportFormState> {
           ? state.copyWith(retrying: true)
           : state.copyWith(loadStatus: const StateStatus.loading()),
     );
-    final result = await _categories(contract.kind);
+    final result = await _categories(target.kind);
     result.fold(
       (failure) => emit(
         state.copyWith(loadStatus: StateStatus.error(failure), retrying: false),
@@ -143,8 +144,8 @@ class ReportFormBloc extends Bloc<ReportFormEvent, ReportFormState> {
     emit(state.copyWith(submitStatus: const StateStatus.loading()));
     final result = await _submit(
       ReportDraft(
-        kind: contract.kind,
-        targetId: contract.targetId,
+        kind: target.kind,
+        targetId: target.targetId,
         categoryCode: category.code,
         description: state.description.trim(),
         idempotencyKey: state.idempotencyKey,
@@ -152,8 +153,8 @@ class ReportFormBloc extends Bloc<ReportFormEvent, ReportFormState> {
         happenedOffline: state.offline,
         offlineDate: state.offlineDate,
         contactAllowed: state.contactAllowed,
-        alsoBlockUserId: state.alsoBlock ? contract.authorId : null,
-        isDepictedPerson: state.asksDepicted(contract.kind) && state.depicted,
+        alsoBlockUserId: state.alsoBlock ? target.authorId : null,
+        isDepictedPerson: state.asksDepicted(target.kind) && state.depicted,
       ),
     );
     result.fold(

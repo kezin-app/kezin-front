@@ -1,9 +1,17 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
 import 'package:shared/shared.dart';
 
+class MockStackRouter extends Mock implements StackRouter {}
+
+class MockPendingIntentWriter extends Mock implements PendingIntentWriter {}
+
 void main() {
+  setUpAll(() => registerFallbackValue(const PendingAction(type: 'x')));
+
   group('PendingActionRegistry', () {
     PendingActionHandler handler(String label) =>
         PendingActionHandler(label: (_) => label, run: (_, _) async {});
@@ -44,44 +52,63 @@ void main() {
         isNot(const PendingAction(type: 'join_event')),
       );
     });
-
-    test('a sign-in contract carries its pending intent', () {
-      expect(
-        const SignInRouteContract(pending: PendingAction(type: 'x')),
-        isNot(const SignInRouteContract()),
-      );
-    });
   });
 
-  testWidgets('openSignInFor opens the sign-in contract with the intent', (
-    tester,
-  ) async {
-    final opened = <ClientRouteContract>[];
-    final registry = ClientRouteRegistry()
-      ..register<SignInRouteContract>(opened.add);
+  group('startSignIn', () {
+    late MockStackRouter router;
+    late MockPendingIntentWriter writer;
     late BuildContext context;
-    await tester.pumpWidget(
-      RepositoryProvider.value(
-        value: registry,
-        child: Builder(
-          builder: (c) {
-            context = c;
-            return const SizedBox.shrink();
-          },
+
+    setUp(() {
+      router = MockStackRouter();
+      writer = MockPendingIntentWriter();
+      when(() => router.pushPath<Object?>(any())).thenAnswer((_) async => null);
+      when(() => writer.write(any())).thenAnswer((_) async {});
+    });
+
+    Future<void> pump(WidgetTester tester) => tester.pumpWidget(
+      RepositoryProvider<PendingIntentWriter>.value(
+        value: writer,
+        child: StackRouterScope(
+          controller: router,
+          stateHash: 0,
+          child: Builder(
+            builder: (c) {
+              context = c;
+              return const SizedBox.shrink();
+            },
+          ),
         ),
       ),
     );
 
-    context.openSignInFor(
-      const PendingDestination.tab(ClientMainTab.myEvents),
-      mode: SignInMode.register,
-    );
+    testWidgets('writes the intent, then opens the sign-in path', (
+      tester,
+    ) async {
+      await pump(tester);
+      const intent = PendingDestination.tab(ClientMainTab.myEvents);
 
-    expect(opened, [
-      const SignInRouteContract(
-        mode: SignInMode.register,
-        pending: PendingDestination.tab(ClientMainTab.myEvents),
-      ),
-    ]);
+      await context.startSignIn(intent: intent, mode: SignInMode.register);
+
+      verifyInOrder([
+        () => writer.write(intent),
+        () => router.pushPath<Object?>(
+          ClientAuthPaths.signInWith(mode: 'register'),
+        ),
+      ]);
+    });
+
+    testWidgets('without an intent only the path opens', (tester) async {
+      await pump(tester);
+
+      await context.startSignIn();
+
+      verifyNever(() => writer.write(any()));
+      verify(
+        () => router.pushPath<Object?>(
+          ClientAuthPaths.signInWith(mode: 'signIn'),
+        ),
+      ).called(1);
+    });
   });
 }

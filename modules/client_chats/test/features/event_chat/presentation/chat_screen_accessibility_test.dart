@@ -76,22 +76,19 @@ void main() {
     when(bloc.close).thenAnswer((_) async {});
     when(() => bloc.add(any())).thenReturn(null);
     await tester.pumpWidget(
-      RepositoryProvider<ClientRouteRegistry>(
-        create: (_) => ClientRouteRegistry(),
-        child: BlocProvider<ChatBloc>.value(
-          value: bloc,
-          child: MaterialApp(
-            locale: const Locale('en'),
-            theme: dark ? KezinTheme.dark() : KezinTheme.light(),
-            localizationsDelegates: const [
-              ...GlobalMaterialLocalizations.delegates,
-              ClientChatsLocalizations.delegate,
-              DesignSystemLocalizations.delegate,
-              SharedLocalizations.delegate,
-            ],
-            supportedLocales: ClientChatsLocalizations.supportedLocales,
-            home: const ChatScreen(eventId: 'e-1'),
-          ),
+      BlocProvider<ChatBloc>.value(
+        value: bloc,
+        child: MaterialApp(
+          locale: const Locale('en'),
+          theme: dark ? KezinTheme.dark() : KezinTheme.light(),
+          localizationsDelegates: const [
+            ...GlobalMaterialLocalizations.delegates,
+            ClientChatsLocalizations.delegate,
+            DesignSystemLocalizations.delegate,
+            SharedLocalizations.delegate,
+          ],
+          supportedLocales: ClientChatsLocalizations.supportedLocales,
+          home: const ChatScreen(eventId: 'e-1'),
         ),
       ),
     );

@@ -21,7 +21,7 @@ import 'package:shared/shared.dart';
 @RoutePage()
 class EventOrganizerScreen extends StatelessWidget implements AutoRouteWrapper {
   const EventOrganizerScreen({
-    required this.eventId,
+    @PathParam() required this.eventId,
     this.startAt,
     super.key,
   });

@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:client_app/src/common/config/localization/app_localization_config.dart';
+import 'package:client_app/src/common/config/router/client_app_route_guard.dart';
 import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
-import 'package:client_app/src/common/presentation/navigation/build_client_route_registry.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
 import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
@@ -18,12 +18,14 @@ import 'package:client_app/src/common/presentation/widgets/mandatory_update_over
 // client_auth; the test provides mocks of them the way the app's DI does.
 import 'package:client_auth/client_auth.dart';
 import 'package:client_auth/testing.dart';
+import 'package:client_events/client_events.dart';
 import 'package:client_feed/client_feed.dart';
 import 'package:client_feed/testing.dart';
 import 'package:client_notifications/client_notifications.dart';
 import 'package:client_plans/client_plans.dart';
 import 'package:client_plans/testing.dart';
 import 'package:client_profile/client_profile.dart';
+import 'package:client_safety/client_safety.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_mobile.dart';
@@ -35,6 +37,11 @@ import 'package:mocktail/mocktail.dart';
 import 'package:shared/shared.dart';
 
 import '../../../modules/design_system/test/support/package_assets.dart';
+import 'support/path_navigation_harness.dart';
+
+class _MockRouteGuard extends Mock implements ClientAppRouteGuard {}
+
+class _FakeNavigationResolver extends Fake implements NavigationResolver {}
 
 class _MockUserBloc extends Mock implements UserBloc {}
 
@@ -82,6 +89,9 @@ final _signedIn = UserState(
 
 void main() {
   setUpAll(() {
+    registerFallbackValue(const PendingAction(type: 'fallback'));
+    registerFallbackValue(_FakeNavigationResolver());
+    registerFallbackValue(MockStackRouter());
     registerFallbackValue(const FeedEvent.started());
     registerFallbackValue(const FeedSaveEvent.toggled('e', saved: true));
     registerFallbackValue(const NotificationCenterStarted());
@@ -109,11 +119,24 @@ void main() {
   late SignInRequest signInRequest;
   late RegistrationRequest registrationRequest;
   late AccountDeletionRequest deletionRequest;
-  late List<AppealRouteContract> appeals;
-  late ClientRouteRegistry routeRegistry;
+  late ClientAppRouter appRouter;
+  late MockPendingIntentWriter pendingWriter;
+
+  /// The intents the guest wrote before the sign-in opened.
+  late List<PendingIntent> written;
+
+  /// The routes a `capturePushes` app was asked to open over the shell; the
+  /// guard stops them, so their screens (and DI) are never built.
+  late List<RouteMatch<dynamic>> pushed;
   late PendingTabSelection pendingTabs;
 
   setUp(() {
+    written = [];
+    pushed = [];
+    pendingWriter = MockPendingIntentWriter();
+    when(() => pendingWriter.write(any())).thenAnswer((invocation) async {
+      written.add(invocation.positionalArguments.single as PendingIntent);
+    });
     userBloc = _MockUserBloc();
     appUpdateBloc = _MockAppUpdateBloc();
     maintenanceBloc = _MockMaintenanceBloc();
@@ -261,12 +284,13 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  /// Pumps the app router with the app's own route registry, or
-  /// [registry] when given.
+  /// Pumps the app router with the app's own route guard, or, with
+  /// [capturePushes], a guard that stops every route over the shell and
+  /// records it in [pushed].
   Future<void> pumpApp(
     WidgetTester tester, {
     UserState? state,
-    ClientRouteRegistry? registry,
+    bool capturePushes = false,
     AppUpdateState appUpdate = const AppUpdateState(),
     bool dark = false,
   }) async {
@@ -280,33 +304,45 @@ void main() {
     tester.platformDispatcher.accessibilityFeaturesTestValue =
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
-    final router = ClientAppRouter();
-    addTearDown(router.dispose);
     signInRequest = SignInRequest();
     addTearDown(signInRequest.dispose);
     registrationRequest = RegistrationRequest();
     addTearDown(registrationRequest.dispose);
     deletionRequest = AccountDeletionRequest();
     addTearDown(deletionRequest.dispose);
-    appeals = [];
     pendingTabs = PendingTabSelection();
     addTearDown(pendingTabs.dispose);
-    routeRegistry =
-        registry ??
-        buildClientRouteRegistry(
-          signInRequest,
-          registrationRequest,
-          openPhoneVerification: () async => true,
-          accountDeletionRequest: deletionRequest,
-          openAppeal: appeals.add,
-        );
+    final ClientAppRouteGuard routeGuard;
+    if (capturePushes) {
+      final guard = _MockRouteGuard();
+      when(() => guard.onNavigation(any(), any())).thenAnswer((invocation) {
+        final resolver =
+            invocation.positionalArguments.first as NavigationResolver;
+        final push = resolver.route.name != RootNavigationRoute.name;
+        if (push) pushed.add(resolver.route);
+        resolver.next(!push);
+      });
+      routeGuard = guard;
+    } else {
+      routeGuard = ClientAppRouteGuard(
+        isSignedIn: () => userState.user != null,
+        signInRequest: signInRequest,
+        registrationRequest: registrationRequest,
+        accountDeletionRequest: deletionRequest,
+        pendingWriter: pendingWriter,
+        profileWallName: ProfileWallRoute.name,
+        requestWallName: RequestWallRoute.name,
+      );
+    }
+    appRouter = ClientAppRouter(routeGuard: routeGuard);
+    addTearDown(appRouter.dispose);
     await tester.pumpWidget(
       MultiRepositoryProvider(
         providers: [
           RepositoryProvider.value(value: signInRequest),
           RepositoryProvider.value(value: registrationRequest),
           RepositoryProvider.value(value: deletionRequest),
-          RepositoryProvider.value(value: routeRegistry),
+          RepositoryProvider<PendingIntentWriter>.value(value: pendingWriter),
           RepositoryProvider.value(value: pendingTabs),
         ],
         child: MultiBlocProvider(
@@ -317,7 +353,7 @@ void main() {
           ],
           child: MaterialApp.router(
             debugShowCheckedModeBanner: false,
-            routerConfig: router.config(),
+            routerConfig: appRouter.config(),
             builder: (context, child) => MandatoryUpdateOverlay(
               child: MaintenanceOverlay(
                 child: child ?? const SizedBox.shrink(),
@@ -871,47 +907,38 @@ void main() {
 
       await tester.tap(find.byType(KezinCreateDestination));
       await tester.pump();
+      await tester.pump();
 
       expect(signInRequest.requested.value, isTrue);
     });
 
-    testWidgets('the wall actions ask for registration and sign-in', (
+    testWidgets('the wall actions save the tab and ask for sign-in', (
       tester,
     ) async {
-      final signInRequests = <SignInRouteContract>[];
-      await pumpApp(
-        tester,
-        registry: ClientRouteRegistry()
-          ..register<SignInRouteContract>(signInRequests.add),
-      );
+      await pumpApp(tester);
       await tapTab(tester, 'Notifications');
 
       await tester.ensureVisible(find.text('Register'));
       await tester.tap(find.text('Register'));
+      await tester.pumpAndSettle();
+      expect(signInRequest.requested.value, isTrue);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
       await tester.ensureVisible(find.text('Already have an account? Sign in'));
       await tester.tap(find.text('Already have an account? Sign in'));
-      await tester.pump();
+      await tester.pumpAndSettle();
 
-      expect(signInRequests, [
-        const SignInRouteContract(
-          mode: SignInMode.register,
-          pending: PendingDestination.tab(ClientMainTab.notifications),
-        ),
-        const SignInRouteContract(
-          pending: PendingDestination.tab(ClientMainTab.notifications),
-        ),
+      expect(signInRequest.requested.value, isTrue);
+      expect(written, [
+        const PendingDestination.tab(ClientMainTab.notifications),
+        const PendingDestination.tab(ClientMainTab.notifications),
       ]);
     });
 
     testWidgets('each wall saves its own tab as the pending destination', (
       tester,
     ) async {
-      final signInRequests = <SignInRouteContract>[];
-      await pumpApp(
-        tester,
-        registry: ClientRouteRegistry()
-          ..register<SignInRouteContract>(signInRequests.add),
-      );
+      await pumpApp(tester);
       for (final (label, tab) in [
         ('My events', ClientMainTab.myEvents),
         ('Profile', ClientMainTab.profile),
@@ -919,36 +946,31 @@ void main() {
         await tapTab(tester, label);
         await tester.ensureVisible(find.text('Register'));
         await tester.tap(find.text('Register'));
-        await tester.pump();
-        expect(signInRequests.last.pending, PendingDestination.tab(tab));
+        await tester.pumpAndSettle();
+        expect(written.last, PendingDestination.tab(tab));
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
       }
     });
 
-    testWidgets('the plus action saves the create_event action', (
-      tester,
-    ) async {
-      final signInRequests = <SignInRouteContract>[];
-      await pumpApp(
-        tester,
-        registry: ClientRouteRegistry()
-          ..register<SignInRouteContract>(signInRequests.add),
-      );
+    testWidgets('the plus action saves the create_event action, then asks '
+        'for sign-in', (tester) async {
+      await pumpApp(tester);
 
       await tester.tap(find.byType(KezinCreateDestination));
-      await tester.pump();
+      await tester.pumpAndSettle();
 
-      expect(signInRequests, [
-        const SignInRouteContract(
-          pending: PendingAction(type: PendingAction.createEventType),
-        ),
+      expect(written, [
+        const PendingAction(type: PendingAction.createEventType),
       ]);
+      expect(signInRequest.requested.value, isTrue);
     });
 
     testWidgets('a pending tab is selected once the user signs in', (
       tester,
     ) async {
       await pumpApp(tester);
-      routeRegistry.open(const SignInRouteContract());
+      unawaited(appRouter.pushPath(ClientAuthPaths.signInWith()));
       await tester.pumpAndSettle();
 
       await emitUser(tester, _signedIn);
@@ -966,7 +988,7 @@ void main() {
       tester,
     ) async {
       await pumpApp(tester);
-      routeRegistry.open(const RegistrationRouteContract());
+      unawaited(appRouter.pushPath(ClientAuthPaths.signUp));
       await tester.pumpAndSettle();
       await emitUser(tester, const UserState(status: StateStatus.loading()));
 
@@ -1011,6 +1033,58 @@ void main() {
 
       expect(position(notifications).pixels, 0);
       expect(position(myEvents).pixels, 150);
+    });
+  });
+
+  group('guest tab wall', () {
+    testWidgets('Register and Sign in open the sign-in path in their mode '
+        'after saving the tab', (tester) async {
+      final router = MockStackRouter();
+      when(() => router.pushPath<Object?>(any())).thenAnswer((_) async => null);
+      await tester.pumpWidget(
+        RepositoryProvider<PendingIntentWriter>.value(
+          value: pendingWriter,
+          child: MaterialApp(
+            theme: KezinTheme.light(),
+            locale: const Locale('en'),
+            localizationsDelegates:
+                AppLocalizationConfig.appLocalizationsDelegates,
+            supportedLocales: AppLocalizationConfig.supportedLocales,
+            home: StackRouterScope(
+              controller: router,
+              stateHash: 0,
+              child: const GuestTabWall(
+                tab: ClientMainTab.myEvents,
+                title: 'Title',
+                description: 'Description',
+                benefits: ['One'],
+              ),
+            ),
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('Register'));
+      await tester.pump();
+      await tester.pump();
+      await tester.tap(find.text('Already have an account? Sign in'));
+      await tester.pump();
+      await tester.pump();
+
+      verifyInOrder([
+        () => pendingWriter.write(
+          const PendingDestination.tab(ClientMainTab.myEvents),
+        ),
+        () => router.pushPath<Object?>(
+          ClientAuthPaths.signInWith(mode: SignInMode.register.name),
+        ),
+        () => pendingWriter.write(
+          const PendingDestination.tab(ClientMainTab.myEvents),
+        ),
+        () => router.pushPath<Object?>(
+          ClientAuthPaths.signInWith(mode: SignInMode.signIn.name),
+        ),
+      ]);
     });
   });
 
@@ -1114,7 +1188,7 @@ void main() {
       await tester.tap(find.byType(KezinCreateDestination));
       await tester.pumpAndSettle();
 
-      routeRegistry.open(const RegistrationRouteContract());
+      unawaited(appRouter.pushPath(ClientAuthPaths.signUp));
       await tester.pumpAndSettle();
 
       expect(registration, findsOneWidget);
@@ -1136,11 +1210,11 @@ void main() {
       tester,
     ) async {
       await pumpApp(tester);
-      routeRegistry.open(const RegistrationRouteContract());
+      unawaited(appRouter.pushPath(ClientAuthPaths.signUp));
       await tester.pumpAndSettle();
       expect(registration, findsOneWidget);
 
-      routeRegistry.open(const SignInRouteContract());
+      unawaited(appRouter.pushPath(ClientAuthPaths.signInWith()));
       await tester.pumpAndSettle();
 
       expect(registration, findsNothing);
@@ -1151,7 +1225,7 @@ void main() {
     testWidgets('the registered user lands on the Feed (D6)', (tester) async {
       await pumpApp(tester);
       await tapTab(tester, 'Notifications');
-      routeRegistry.open(const RegistrationRouteContract());
+      unawaited(appRouter.pushPath(ClientAuthPaths.signUp));
       await tester.pumpAndSettle();
 
       // The account is created: the session loads under the flow.
@@ -1185,22 +1259,16 @@ void main() {
       expect(find.byType(NotificationCenterView), findsOneWidget);
     });
 
-    testWidgets('⊕ opens the event creation contract (Story 105.1)', (
-      tester,
-    ) async {
-      final opened = <CreateEventRouteContract>[];
-      await pumpApp(
-        tester,
-        state: _signedIn,
-        registry: ClientRouteRegistry()
-          ..register<CreateEventRouteContract>(opened.add),
-      );
+    testWidgets('⊕ opens the event form path (Story 105.1)', (tester) async {
+      await pumpApp(tester, state: _signedIn, capturePushes: true);
 
       await tester.tap(find.byType(KezinCreateDestination));
       await tester.pump();
 
-      expect(opened, [const CreateEventRouteContract()]);
+      expect(pushed.map((route) => route.name), [EventEditorRoute.name]);
+      expect(pushed.single.queryParams.optString('placeId'), isNull);
       expect(signInRequest.requested.value, isFalse);
+      expect(written, isEmpty);
     });
 
     testWidgets('signing out lands on the guest Feed', (tester) async {
@@ -1273,9 +1341,8 @@ void main() {
   });
 
   test('the shell tabs follow the ClientMainTab order', () {
-    final router = ClientAppRouter();
-    addTearDown(router.dispose);
-    final root = router.routes.firstWhere(
+    final harness = PathNavigationHarness();
+    final root = harness.router.routes.firstWhere(
       (route) => route.name == RootNavigationRoute.name,
     );
     final shell = (root.children ?? const <AutoRoute>[]).firstWhere(
@@ -1293,353 +1360,6 @@ void main() {
       ],
     );
     expect(ClientMainTab.values.length, tabs.length);
-  });
-
-  group('buildClientRouteRegistry', () {
-    test('DeleteAccountRouteContract opens the deletion flow (102.7)', () {
-      final request = SignInRequest();
-      addTearDown(request.dispose);
-      final registration = RegistrationRequest();
-      addTearDown(registration.dispose);
-      final opened = <DeleteAccountRouteContract>[];
-      final registry = buildClientRouteRegistry(
-        request,
-        registration,
-        openPhoneVerification: () async => true,
-        openAccountDeletion: opened.add,
-      );
-
-      const contract = DeleteAccountRouteContract(
-        reason: DeleteAccountReason.consentWithdrawn,
-      );
-      registry.open(contract);
-
-      expect(opened, [contract]);
-    });
-
-    test('DataExportRouteContract opens "Download my data" (102.8)', () {
-      final request = SignInRequest();
-      addTearDown(request.dispose);
-      final registration = RegistrationRequest();
-      addTearDown(registration.dispose);
-      final opened = <DataExportRouteContract>[];
-      buildClientRouteRegistry(
-        request,
-        registration,
-        openPhoneVerification: () async => true,
-        openDataExport: opened.add,
-      ).open(const DataExportRouteContract());
-
-      expect(opened, [const DataExportRouteContract()]);
-    });
-
-    test('a request opens for a user, the wall for a guest (A18)', () {
-      final request = SignInRequest();
-      addTearDown(request.dispose);
-      final registration = RegistrationRequest();
-      addTearDown(registration.dispose);
-      var signedIn = true;
-      final opened = <String>[];
-      final walls = <String>[];
-      final registry = buildClientRouteRegistry(
-        request,
-        registration,
-        openPhoneVerification: () async => true,
-        isSignedIn: () => signedIn,
-        openRequest: opened.add,
-        openRequestWall: walls.add,
-      )..open(const RequestRouteContract('r-1'));
-      signedIn = false;
-      registry.open(const RequestRouteContract('r-2'));
-
-      expect(opened, ['r-1']);
-      expect(walls, ['r-2']);
-    });
-
-    test('MyRequestsRouteContract opens the list (102.10)', () {
-      final request = SignInRequest();
-      addTearDown(request.dispose);
-      final registration = RegistrationRequest();
-      addTearDown(registration.dispose);
-      final opened = <MyRequestsRouteContract>[];
-      buildClientRouteRegistry(
-        request,
-        registration,
-        openPhoneVerification: () async => true,
-        openMyRequests: opened.add,
-      ).open(const MyRequestsRouteContract());
-
-      expect(opened, hasLength(1));
-    });
-
-    test('without an opener the contract is not registered', () {
-      final request = SignInRequest();
-      addTearDown(request.dispose);
-      final registration = RegistrationRequest();
-      addTearDown(registration.dispose);
-
-      final registry = buildClientRouteRegistry(
-        request,
-        registration,
-        openPhoneVerification: () async => true,
-      );
-
-      expect(registry.canOpen(const DeleteAccountRouteContract()), isFalse);
-    });
-
-    for (final mode in SignInMode.values) {
-      test('SignInRouteContract($mode) requests sign-in', () {
-        final request = SignInRequest();
-        addTearDown(request.dispose);
-        final registration = RegistrationRequest();
-        addTearDown(registration.dispose);
-
-        buildClientRouteRegistry(
-          request,
-          registration,
-          openPhoneVerification: () async => true,
-        ).open(SignInRouteContract(mode: mode));
-
-        expect(request.requested.value, isTrue);
-        expect(registration.requested.value, isFalse);
-      });
-    }
-
-    test('a pending intent is saved before the sign-in opens', () async {
-      final request = SignInRequest();
-      addTearDown(request.dispose);
-      final registration = RegistrationRequest();
-      addTearDown(registration.dispose);
-      final saved = <PendingIntent>[];
-      final gate = Completer<void>();
-
-      buildClientRouteRegistry(
-        request,
-        registration,
-        openPhoneVerification: () async => true,
-        savePendingIntent: (intent) async {
-          await gate.future;
-          saved.add(intent);
-        },
-      ).open(
-        const SignInRouteContract(
-          pending: PendingAction(type: PendingAction.createEventType),
-        ),
-      );
-      expect(request.requested.value, isFalse);
-
-      gate.complete();
-      await Future<void>.delayed(Duration.zero);
-
-      expect(saved, [const PendingAction(type: PendingAction.createEventType)]);
-      expect(request.requested.value, isTrue);
-    });
-
-    test('a failing save still opens the sign-in', () async {
-      final request = SignInRequest();
-      addTearDown(request.dispose);
-      final registration = RegistrationRequest();
-      addTearDown(registration.dispose);
-
-      buildClientRouteRegistry(
-        request,
-        registration,
-        openPhoneVerification: () async => true,
-        savePendingIntent: (_) async => throw StateError('disk full'),
-      ).open(
-        const SignInRouteContract(
-          pending: PendingDestination.tab(ClientMainTab.profile),
-        ),
-      );
-      await Future<void>.delayed(Duration.zero);
-
-      expect(request.requested.value, isTrue);
-    });
-
-    testWidgets('a hung save still opens the sign-in, once', (tester) async {
-      final request = SignInRequest();
-      addTearDown(request.dispose);
-      final registration = RegistrationRequest();
-      addTearDown(registration.dispose);
-      var opened = 0;
-      request.requested.addListener(() {
-        if (request.requested.value) opened++;
-      });
-
-      buildClientRouteRegistry(
-        request,
-        registration,
-        openPhoneVerification: () async => true,
-        savePendingIntent: (_) => Completer<void>().future,
-      ).open(
-        const SignInRouteContract(
-          pending: PendingDestination.tab(ClientMainTab.profile),
-        ),
-      );
-      await tester.pump(const Duration(seconds: 1));
-      expect(request.requested.value, isFalse);
-
-      await tester.pump(const Duration(seconds: 2));
-
-      expect(request.requested.value, isTrue);
-      expect(opened, 1);
-    });
-
-    testWidgets('a double tap saves and opens once', (tester) async {
-      final request = SignInRequest();
-      addTearDown(request.dispose);
-      final registration = RegistrationRequest();
-      addTearDown(registration.dispose);
-      var saves = 0;
-      var opened = 0;
-      request.requested.addListener(() {
-        if (request.requested.value) opened++;
-      });
-      final gate = Completer<void>();
-      final registry = buildClientRouteRegistry(
-        request,
-        registration,
-        openPhoneVerification: () async => true,
-        savePendingIntent: (_) {
-          saves++;
-          return gate.future;
-        },
-      );
-      const contract = SignInRouteContract(
-        pending: PendingDestination.tab(ClientMainTab.profile),
-      );
-
-      registry
-        ..open(contract)
-        ..open(contract);
-      gate.complete();
-      await tester.pump();
-
-      expect(saves, 1);
-      expect(opened, 1);
-    });
-
-    test('a plain sign-in saves nothing', () {
-      final request = SignInRequest();
-      addTearDown(request.dispose);
-      final registration = RegistrationRequest();
-      addTearDown(registration.dispose);
-      var saves = 0;
-
-      buildClientRouteRegistry(
-        request,
-        registration,
-        openPhoneVerification: () async => true,
-        savePendingIntent: (_) async => saves++,
-      ).open(const SignInRouteContract());
-
-      expect(saves, 0);
-      expect(request.requested.value, isTrue);
-    });
-
-    test('SignInRouteContract replaces the registration (D6)', () {
-      final request = SignInRequest();
-      addTearDown(request.dispose);
-      final registration = RegistrationRequest()..request();
-      addTearDown(registration.dispose);
-
-      buildClientRouteRegistry(
-        request,
-        registration,
-        openPhoneVerification: () async => true,
-      ).open(const SignInRouteContract());
-
-      expect(request.requested.value, isTrue);
-      expect(registration.requested.value, isFalse);
-    });
-
-    test('a completed registration is cleared and counted', () {
-      final registration = RegistrationRequest()..request();
-      addTearDown(registration.dispose);
-
-      registration.complete();
-
-      expect(registration.requested.value, isFalse);
-      expect(registration.completions.value, 1);
-    });
-
-    for (final (opened, reported) in [
-      (true, true),
-      (false, false),
-      (null, false),
-    ]) {
-      test(
-        'PhoneVerificationRouteContract reports $opened as $reported',
-        () async {
-          final request = SignInRequest();
-          addTearDown(request.dispose);
-          final registration = RegistrationRequest();
-          addTearDown(registration.dispose);
-          final results = <bool>[];
-
-          buildClientRouteRegistry(
-            request,
-            registration,
-            openPhoneVerification: () async => opened,
-          ).open(PhoneVerificationRouteContract(onCompleted: results.add));
-          await pumpEventQueue();
-
-          expect(results, [reported]);
-          expect(request.requested.value, isFalse);
-        },
-      );
-    }
-
-    test('an opener that throws reports false', () async {
-      final request = SignInRequest();
-      addTearDown(request.dispose);
-      final registration = RegistrationRequest();
-      addTearDown(registration.dispose);
-      final results = <bool>[];
-
-      buildClientRouteRegistry(
-        request,
-        registration,
-        openPhoneVerification: () => throw StateError('no router'),
-      ).open(PhoneVerificationRouteContract(onCompleted: results.add));
-      await pumpEventQueue();
-
-      expect(results, [false]);
-    });
-
-    test('the registry can open the phone verification', () {
-      final request = SignInRequest();
-      addTearDown(request.dispose);
-      final registration = RegistrationRequest();
-      addTearDown(registration.dispose);
-
-      final registry = buildClientRouteRegistry(
-        request,
-        registration,
-        openPhoneVerification: () async => true,
-      );
-
-      expect(
-        registry.canOpen(PhoneVerificationRouteContract(onCompleted: (_) {})),
-        isTrue,
-      );
-    });
-
-    test('RegistrationRouteContract replaces sign-in with registration', () {
-      final request = SignInRequest()..request();
-      addTearDown(request.dispose);
-      final registration = RegistrationRequest();
-      addTearDown(registration.dispose);
-
-      buildClientRouteRegistry(
-        request,
-        registration,
-        openPhoneVerification: () async => true,
-      ).open(const RegistrationRouteContract());
-
-      expect(request.requested.value, isFalse);
-      expect(registration.requested.value, isTrue);
-    });
   });
 
   group('account states (Story 101.6)', () {
@@ -1662,6 +1382,7 @@ void main() {
         '(matrix: Suspended)', (tester) async {
       await pumpApp(
         tester,
+        capturePushes: true,
         state: userWith(
           UserStatus.suspended,
           restriction: AccountRestriction(
@@ -1678,10 +1399,11 @@ void main() {
       expect(find.text('Suspended until December 12, 2099'), findsOneWidget);
       expect(find.byType(KezinNavigationItem), findsNothing);
 
-      // Appeal opens its contract through the app registry (D5).
+      // Appeal opens the appeal path of the case (D5).
       await tester.tap(find.text('Appeal'));
       await tester.pumpAndSettle();
-      expect(appeals, [const AppealRouteContract(appealCaseId: 'case-1')]);
+      expect(pushed.map((route) => route.name), [AppealFormRoute.name]);
+      expect(pushed.single.params.getString('appealCaseId'), 'case-1');
     });
 
     testWidgets('a banned user without details sees the generic reason '
@@ -1717,11 +1439,13 @@ void main() {
       tester,
     ) async {
       await pumpApp(tester);
-      routeRegistry.open(const SignInRouteContract());
+      unawaited(appRouter.pushPath(ClientAuthPaths.signInWith()));
       await tester.pumpAndSettle();
 
-      routeRegistry.open(
-        AccountDeletionRouteContract(dueOn: DateTime(2026, 12, 27)),
+      unawaited(
+        appRouter.pushPath(
+          ClientAuthPaths.deletionNoticeDue(dueOn: '2026-12-27'),
+        ),
       );
       await tester.pumpAndSettle();
 
@@ -1754,47 +1478,6 @@ void main() {
       expect(deletionRequest.notice.value, isNull);
       expect(find.text('Account deletion is pending'), findsNothing);
       expect(find.byType(KezinNavigationItem), findsWidgets);
-    });
-
-    test('the deletion contract replaces the sign-in and registration', () {
-      final signIn = SignInRequest()..request();
-      addTearDown(signIn.dispose);
-      final registration = RegistrationRequest()..request();
-      addTearDown(registration.dispose);
-      final deletion = AccountDeletionRequest();
-      addTearDown(deletion.dispose);
-
-      buildClientRouteRegistry(
-        signIn,
-        registration,
-        openPhoneVerification: () async => true,
-        accountDeletionRequest: deletion,
-      ).open(AccountDeletionRouteContract(dueOn: DateTime(2026, 12, 27)));
-
-      expect(signIn.requested.value, isFalse);
-      expect(registration.requested.value, isFalse);
-      expect(
-        deletion.notice.value,
-        AccountDeletionNotice(dueOn: DateTime(2026, 12, 27)),
-      );
-    });
-
-    test('the appeal has no opener until one is given', () {
-      final signIn = SignInRequest();
-      addTearDown(signIn.dispose);
-      final registration = RegistrationRequest();
-      addTearDown(registration.dispose);
-
-      final registry = buildClientRouteRegistry(
-        signIn,
-        registration,
-        openPhoneVerification: () async => true,
-      );
-
-      expect(
-        registry.canOpen(const AppealRouteContract(appealCaseId: 'case-1')),
-        isFalse,
-      );
     });
   });
 

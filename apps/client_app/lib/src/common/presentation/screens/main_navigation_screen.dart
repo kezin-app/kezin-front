@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
@@ -102,16 +104,10 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     ),
   );
 
-  void _onCreate(BuildContext context) {
-    final guest = context.read<UserBloc>().state.user == null;
-    if (guest) {
-      context.openSignInFor(
-        const PendingAction(type: PendingAction.createEventType),
-      );
-      return;
-    }
-    context.openClientRoute(const CreateEventRouteContract());
-  }
+  /// Opens the event form; the router guard signs a guest in first, with the
+  /// pending action `create_event` (BRQ-01 A27, BRQ-04 A1).
+  void _onCreate(BuildContext context) =>
+      unawaited(context.router.pushPath(ClientEventsPaths.createEvent()));
 
   void _setBottomNavVisible(bool visible) {
     WidgetsBinding.instance.addPostFrameCallback((_) {

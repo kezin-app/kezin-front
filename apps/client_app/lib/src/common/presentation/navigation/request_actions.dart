@@ -29,7 +29,7 @@ RequestActionRegistry buildRequestActionRegistry({
   required Future<Either<Failure, Unit>> Function(String eventId)
   cancelJoinRequest,
   void Function(String caseId)? openCase,
-  Future<bool> Function(AppealRouteContract contract)? openAppeal,
+  Future<bool> Function(String path)? openAppeal,
 }) => RequestActionRegistry()
   ..register(
     RequestActionKind.cancelJoinRequest,
@@ -80,7 +80,7 @@ extension on RequestActionRegistry {
   /// "Open reply" and "Appeal" of a report (Story 111.3).
   void registerReportActions({
     required void Function(String caseId)? openCase,
-    required Future<bool> Function(AppealRouteContract contract)? openAppeal,
+    required Future<bool> Function(String path)? openAppeal,
   }) {
     if (openCase != null) {
       register(
@@ -107,14 +107,14 @@ extension on RequestActionRegistry {
             final decisionId = refs.decisionId;
             if (caseId != null) {
               return openAppeal(
-                AppealRouteContract(
-                  appealCaseId: caseId,
-                  subject: AppealSubject.caseReply,
+                ClientSafetyPaths.appealOf(
+                  caseId,
+                  subject: AppealSubject.caseReply.name,
                 ),
               );
             }
             if (decisionId == null) return false;
-            return openAppeal(AppealRouteContract(appealCaseId: decisionId));
+            return openAppeal(ClientSafetyPaths.appealOf(decisionId));
           },
         ),
       );

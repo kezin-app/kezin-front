@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:auto_route/auto_route.dart';
 import 'package:client_plans/src/common/presentation/extensions/client_plans_context_x.dart';
 import 'package:client_plans/src/features/my_events/domain/entities/plan_item.dart';
 import 'package:client_plans/src/features/my_events/presentation/blocs/my_events_list/my_events_list_bloc.dart';
@@ -107,8 +110,9 @@ class _SectionTab extends StatelessWidget {
         emptyTitle: emptyTitle,
         emptyDescription: emptyDescription,
         onFindEvent: onFindEvent,
-        onCreateEvent: () =>
-            context.openClientRoute(const CreateEventRouteContract()),
+        onCreateEvent: () => unawaited(
+          context.router.pushPath(ClientEventsPaths.createEvent()),
+        ),
       ),
     );
   }

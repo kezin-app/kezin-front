@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:auto_route/auto_route.dart';
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_lifecycle.dart';
 import 'package:client_events/src/features/event_page/domain/entities/event_page_detail.dart';
@@ -11,7 +14,7 @@ import 'package:shared/shared.dart';
 /// The "Chat" entry of the event page (BRQ-09 S1, A1, A2): only for the
 /// Organizer and a joined participant of a Published, Completed or Cancelled
 /// event. A waitlisted or pending viewer and a non-member see none. Opens the
-/// chat through the [ChatRouteContract]. Needs a [ParticipationBloc] above it.
+/// chat by path. Needs a [ParticipationBloc] above it.
 class EventChatEntry extends StatelessWidget {
   const EventChatEntry({required this.event, super.key});
 
@@ -52,8 +55,11 @@ class EventChatEntry extends StatelessWidget {
                       )
                     : context.l10n.eventPageChatEntry,
                 type: KezinButtonType.outlined,
-                onPressed: () =>
-                    context.openClientRoute(ChatRouteContract(event.eventId)),
+                onPressed: () => unawaited(
+                  context.router.pushPath(
+                    ClientChatsPaths.chatOf(event.eventId),
+                  ),
+                ),
               ),
             ),
           );

@@ -20,6 +20,7 @@ class CheckOffRoute extends PageRouteInfo<CheckOffRouteArgs> {
   }) : super(
          CheckOffRoute.name,
          args: CheckOffRouteArgs(eventId: eventId, key: key),
+         rawPathParams: {'eventId': eventId},
          initialChildren: children,
        );
 
@@ -28,7 +29,11 @@ class CheckOffRoute extends PageRouteInfo<CheckOffRouteArgs> {
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<CheckOffRouteArgs>();
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<CheckOffRouteArgs>(
+        orElse: () =>
+            CheckOffRouteArgs(eventId: pathParams.getString('eventId')),
+      );
       return WrappedRoute(
         child: CheckOffScreen(eventId: args.eventId, key: args.key),
       );
@@ -69,6 +74,7 @@ class EventQrRoute extends PageRouteInfo<EventQrRouteArgs> {
   }) : super(
          EventQrRoute.name,
          args: EventQrRouteArgs(eventId: eventId, key: key),
+         rawPathParams: {'eventId': eventId},
          initialChildren: children,
        );
 
@@ -77,7 +83,11 @@ class EventQrRoute extends PageRouteInfo<EventQrRouteArgs> {
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<EventQrRouteArgs>();
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<EventQrRouteArgs>(
+        orElse: () =>
+            EventQrRouteArgs(eventId: pathParams.getString('eventId')),
+      );
       return WrappedRoute(
         child: EventQrScreen(eventId: args.eventId, key: args.key),
       );
@@ -113,12 +123,12 @@ class EventQrRouteArgs {
 class ScannerRoute extends PageRouteInfo<ScannerRouteArgs> {
   ScannerRoute({
     required String eventId,
-    required String userId,
     Key? key,
     List<PageRouteInfo>? children,
   }) : super(
          ScannerRoute.name,
-         args: ScannerRouteArgs(eventId: eventId, userId: userId, key: key),
+         args: ScannerRouteArgs(eventId: eventId, key: key),
+         rawPathParams: {'eventId': eventId},
          initialChildren: children,
        );
 
@@ -127,45 +137,37 @@ class ScannerRoute extends PageRouteInfo<ScannerRouteArgs> {
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<ScannerRouteArgs>();
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<ScannerRouteArgs>(
+        orElse: () =>
+            ScannerRouteArgs(eventId: pathParams.getString('eventId')),
+      );
       return WrappedRoute(
-        child: ScannerScreen(
-          eventId: args.eventId,
-          userId: args.userId,
-          key: args.key,
-        ),
+        child: ScannerScreen(eventId: args.eventId, key: args.key),
       );
     },
   );
 }
 
 class ScannerRouteArgs {
-  const ScannerRouteArgs({
-    required this.eventId,
-    required this.userId,
-    this.key,
-  });
+  const ScannerRouteArgs({required this.eventId, this.key});
 
   final String eventId;
-
-  final String userId;
 
   final Key? key;
 
   @override
   String toString() {
-    return 'ScannerRouteArgs{eventId: $eventId, userId: $userId, key: $key}';
+    return 'ScannerRouteArgs{eventId: $eventId, key: $key}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! ScannerRouteArgs) return false;
-    return eventId == other.eventId &&
-        userId == other.userId &&
-        key == other.key;
+    return eventId == other.eventId && key == other.key;
   }
 
   @override
-  int get hashCode => eventId.hashCode ^ userId.hashCode ^ key.hashCode;
+  int get hashCode => eventId.hashCode ^ key.hashCode;
 }

@@ -10,15 +10,14 @@ import 'package:shared/shared.dart';
 /// it opens. A failed mark never blocks the target; the badge follows the
 /// server's answer. Null means the item has no target.
 @lazySingleton
-class OpenNotificationUseCase
-    extends UseCase<ClientRouteContract?, AppNotification> {
+class OpenNotificationUseCase extends UseCase<String?, AppNotification> {
   OpenNotificationUseCase(this._repository, this._unread);
 
   final NotificationRepository _repository;
   final NotificationUnreadTracker _unread;
 
   @override
-  FutureEither<ClientRouteContract?> call(AppNotification params) async {
+  FutureEither<String?> call(AppNotification params) async {
     if (!params.isRead) {
       final marked = await _repository.markRead(params.id);
       marked.fold((_) {}, _unread.setCount);

@@ -17,6 +17,7 @@ class ChatRoute extends PageRouteInfo<ChatRouteArgs> {
     : super(
         ChatRoute.name,
         args: ChatRouteArgs(eventId: eventId, key: key),
+        rawPathParams: {'eventId': eventId},
         initialChildren: children,
       );
 
@@ -25,7 +26,10 @@ class ChatRoute extends PageRouteInfo<ChatRouteArgs> {
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<ChatRouteArgs>();
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<ChatRouteArgs>(
+        orElse: () => ChatRouteArgs(eventId: pathParams.getString('eventId')),
+      );
       return WrappedRoute(
         child: ChatScreen(eventId: args.eventId, key: args.key),
       );

@@ -348,7 +348,7 @@ void main() {
         find.text('Your sign-in has expired. Enter your phone number again.'),
         findsOneWidget,
       );
-      expect(harness.openedContracts, [const SignInRouteContract()]);
+      expect(harness.openedPaths, [ClientAuthPaths.signInWith(mode: 'signIn')]);
       expect(harness.tokenHolder.current, isNull);
     });
 
@@ -463,7 +463,9 @@ void main() {
         await submitWith(tester, failure);
 
         expect(find.text(message), findsOneWidget);
-        expect(harness.openedContracts, [const SignInRouteContract()]);
+        expect(harness.openedPaths, [
+          ClientAuthPaths.signInWith(mode: 'signIn'),
+        ]);
         expect(harness.tokenHolder.current, isNull);
       });
     }

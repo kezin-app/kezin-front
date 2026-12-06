@@ -14,26 +14,25 @@ import 'package:shared/shared.dart';
 
 /// Deleting the account (BRQ-02 S5, R7, AC8, A7): what will happen, then a
 /// Dialog to confirm (irreversible). When the deletion is requested the
-/// client app is told through [onRequested] with the latest date of erasure;
-/// it ends the session and shows the deletion-pending state (BRQ-01 A19).
+/// client app is told through the `AccountDeletionHandler` with the latest date
+/// of erasure; it ends the session and shows the deletion-pending state
+/// (BRQ-01 A19).
 @RoutePage()
 class DeleteAccountScreen extends StatelessWidget implements AutoRouteWrapper {
-  const DeleteAccountScreen({
-    required this.onRequested,
-    this.reason = DeleteAccountReason.userRequest,
-    super.key,
-  });
+  const DeleteAccountScreen({@queryParam this.reason, super.key});
 
-  final DeleteAccountReason reason;
+  /// The `name` of `DeleteAccountReason`; a request of the user when absent or
+  /// unknown.
+  final String? reason;
 
-  /// Called once, with the latest date of erasure, when the server accepted
-  /// the request.
-  final void Function(DateTime dueOn) onRequested;
+  DeleteAccountReason get _reason =>
+      DeleteAccountReason.values.asNameMap()[reason] ??
+      DeleteAccountReason.userRequest;
 
   @override
   Widget wrappedRoute(BuildContext context) => BlocProvider(
     create: (context) => context.di<DeleteAccountBloc>(
-      param1: switch (reason) {
+      param1: switch (_reason) {
         DeleteAccountReason.userRequest => DeletionReason.userRequest,
         DeleteAccountReason.consentWithdrawn => DeletionReason.consentWithdrawn,
       },
@@ -68,7 +67,11 @@ class DeleteAccountScreen extends StatelessWidget implements AutoRouteWrapper {
       listener: (context, state) {
         final requested = state.requested;
         if (requested != null) {
-          onRequested(requested.dueOn);
+          unawaited(
+            context.read<AccountDeletionHandler>().onDeletionRequested(
+              requested.dueOn,
+            ),
+          );
           return;
         }
         final status = state.requestStatus;

@@ -11,6 +11,22 @@
 part of 'client_app_router.dart';
 
 /// generated route for
+/// [DeletionNoticeGateScreen]
+class DeletionNoticeGateRoute extends PageRouteInfo<void> {
+  const DeletionNoticeGateRoute({List<PageRouteInfo>? children})
+    : super(DeletionNoticeGateRoute.name, initialChildren: children);
+
+  static const String name = 'DeletionNoticeGateRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const DeletionNoticeGateScreen();
+    },
+  );
+}
+
+/// generated route for
 /// [FeedTabScreen]
 class FeedTabRoute extends PageRouteInfo<void> {
   const FeedTabRoute({List<PageRouteInfo>? children})
@@ -100,6 +116,7 @@ class ProfileWallRoute extends PageRouteInfo<ProfileWallRouteArgs> {
   }) : super(
          ProfileWallRoute.name,
          args: ProfileWallRouteArgs(userId: userId, key: key),
+         rawPathParams: {'userId': userId},
          initialChildren: children,
        );
 
@@ -108,7 +125,11 @@ class ProfileWallRoute extends PageRouteInfo<ProfileWallRouteArgs> {
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<ProfileWallRouteArgs>();
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<ProfileWallRouteArgs>(
+        orElse: () =>
+            ProfileWallRouteArgs(userId: pathParams.getString('userId')),
+      );
       return ProfileWallScreen(userId: args.userId, key: args.key);
     },
   );
@@ -147,6 +168,7 @@ class RequestWallRoute extends PageRouteInfo<RequestWallRouteArgs> {
   }) : super(
          RequestWallRoute.name,
          args: RequestWallRouteArgs(requestId: requestId, key: key),
+         rawPathParams: {'requestId': requestId},
          initialChildren: children,
        );
 
@@ -155,7 +177,11 @@ class RequestWallRoute extends PageRouteInfo<RequestWallRouteArgs> {
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final args = data.argsAs<RequestWallRouteArgs>();
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<RequestWallRouteArgs>(
+        orElse: () =>
+            RequestWallRouteArgs(requestId: pathParams.getString('requestId')),
+      );
       return RequestWallScreen(requestId: args.requestId, key: args.key);
     },
   );
@@ -196,6 +222,38 @@ class RootNavigationRoute extends PageRouteInfo<void> {
     name,
     builder: (data) {
       return const RootNavigationScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [SignInGateScreen]
+class SignInGateRoute extends PageRouteInfo<void> {
+  const SignInGateRoute({List<PageRouteInfo>? children})
+    : super(SignInGateRoute.name, initialChildren: children);
+
+  static const String name = 'SignInGateRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const SignInGateScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [SignUpGateScreen]
+class SignUpGateRoute extends PageRouteInfo<void> {
+  const SignUpGateRoute({List<PageRouteInfo>? children})
+    : super(SignUpGateRoute.name, initialChildren: children);
+
+  static const String name = 'SignUpGateRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const SignUpGateScreen();
     },
   );
 }

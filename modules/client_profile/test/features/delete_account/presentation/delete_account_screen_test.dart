@@ -16,21 +16,25 @@ import '../support/deletion_fixtures.dart';
 
 class _MockBloc extends Mock implements DeleteAccountBloc {}
 
+class _MockHandler extends Mock implements AccountDeletionHandler {}
+
 void main() {
   usePackageAssets();
 
   late _MockBloc bloc;
   late StreamController<DeleteAccountState> states;
-  late List<DateTime> requestedDates;
+  late _MockHandler handler;
 
   setUpAll(() {
     registerFallbackValue(const DeleteAccountEvent.started());
+    registerFallbackValue(DateTime(2026));
   });
 
   setUp(() {
     bloc = _MockBloc();
     states = StreamController<DeleteAccountState>.broadcast();
-    requestedDates = [];
+    handler = _MockHandler();
+    when(() => handler.onDeletionRequested(any())).thenAnswer((_) async {});
     when(() => bloc.stream).thenAnswer((_) => states.stream);
     when(() => bloc.add(any())).thenReturn(null);
     when(bloc.close).thenAnswer((_) async {});
@@ -58,9 +62,12 @@ void main() {
           SharedLocalizations.delegate,
         ],
         supportedLocales: ClientProfileLocalizations.supportedLocales,
-        home: BlocProvider<DeleteAccountBloc>.value(
-          value: bloc,
-          child: DeleteAccountScreen(onRequested: requestedDates.add),
+        home: RepositoryProvider<AccountDeletionHandler>.value(
+          value: handler,
+          child: BlocProvider<DeleteAccountBloc>.value(
+            value: bloc,
+            child: const DeleteAccountScreen(),
+          ),
         ),
       ),
     );
@@ -137,7 +144,9 @@ void main() {
     states.add(done);
     await tester.pump();
 
-    expect(requestedDates, [DateTime(2026, 12, 21)]);
+    verify(
+      () => handler.onDeletionRequested(DateTime(2026, 12, 21)),
+    ).called(1);
   });
 
   testWidgets('a failed request says why and the screen stays', (tester) async {
@@ -151,7 +160,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
 
-    expect(requestedDates, isEmpty);
+    verifyNever(() => handler.onDeletionRequested(any()));
     expect(find.text('Delete your account?'), findsOneWidget);
   });
 

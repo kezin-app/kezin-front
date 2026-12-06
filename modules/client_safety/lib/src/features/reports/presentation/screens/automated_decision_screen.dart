@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
-import 'package:client_safety/src/common/config/router/client_safety_router.dart';
 import 'package:client_safety/src/common/presentation/extensions/client_safety_context_x.dart';
 import 'package:client_safety/src/common/presentation/widgets/safety_load_state.dart';
 import 'package:client_safety/src/features/reports/domain/entities/automated_decision.dart';
@@ -22,7 +21,10 @@ import 'package:shared/shared.dart';
 @RoutePage()
 class AutomatedDecisionScreen extends StatelessWidget
     implements AutoRouteWrapper {
-  const AutomatedDecisionScreen({required this.decisionId, super.key});
+  const AutomatedDecisionScreen({
+    @PathParam() required this.decisionId,
+    super.key,
+  });
 
   final String decisionId;
 
@@ -67,12 +69,10 @@ class _AutomatedDecisionView extends StatelessWidget {
   /// notice once an appeal was filed (S4 step 2).
   Future<void> _appeal(BuildContext context) async {
     final bloc = context.read<AutomatedDecisionBloc>();
-    final filed = await context.router.push<bool>(
-      AppealFormRoute(
-        contract: AppealRouteContract(
-          appealCaseId: value.decisionId,
-          subject: AppealSubject.automatedDecision,
-        ),
+    final filed = await context.router.pushPath<bool>(
+      ClientSafetyPaths.appealOf(
+        value.decisionId,
+        subject: AppealSubject.automatedDecision.name,
       ),
     );
     if (filed ?? false) bloc.add(const AutomatedDecisionEvent.started());
@@ -168,8 +168,10 @@ class _AutomatedDecisionView extends StatelessWidget {
           KezinButton(
             label: l10n.automatedDecisionOpenAppeal,
             type: KezinButtonType.outlined,
-            onPressed: () => context.openClientRoute(
-              ReportCaseRouteContract(appealCaseId),
+            onPressed: () => unawaited(
+              context.router.pushPath(
+                ClientSafetyPaths.reportCaseOf(appealCaseId),
+              ),
             ),
           ),
         ] else if (value.canAppeal)

@@ -131,8 +131,10 @@ void main() {
 
     await enterCode(tester, '000000');
 
-    expect(harness.openedContracts, [
-      AccountDeletionRouteContract(dueOn: DateTime(2026, 12, 27)),
+    expect(harness.openedPaths, [
+      ClientAuthPaths.deletionNoticeDue(
+        dueOn: DateTime(2026, 12, 27).toIso8601String(),
+      ),
     ]);
     expect(harness.navigation.state.nextCommand, isNull);
   });
@@ -221,7 +223,7 @@ void main() {
       harness.navigation.state.nextCommand,
       isA<AuthenticatedNavigationCommand>(),
     );
-    expect(harness.openedContracts, isEmpty);
+    expect(harness.openedPaths, isEmpty);
   });
 
   testWidgets('a new number keeps the token and opens registration (D5)', (
@@ -236,7 +238,7 @@ void main() {
 
     await enterCode(tester, '000000');
 
-    expect(harness.openedContracts, [const RegistrationRouteContract()]);
+    expect(harness.openedPaths, [ClientAuthPaths.signUp]);
     expect(harness.tokenHolder.current, token);
     expect(harness.navigation.state.nextCommand, isNull);
   });

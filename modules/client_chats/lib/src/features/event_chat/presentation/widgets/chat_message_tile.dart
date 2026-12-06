@@ -1,11 +1,11 @@
 import 'dart:async';
 
+import 'package:auto_route/auto_route.dart';
 import 'package:client_chats/src/common/presentation/extensions/client_chats_context_x.dart';
 import 'package:client_chats/src/features/event_chat/domain/entities/chat_message.dart';
 import 'package:client_chats/src/features/event_chat/presentation/helpers/chat_format.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
@@ -34,39 +34,40 @@ class _UserTile extends StatelessWidget {
   final ChatUserMessage message;
   final ValueChanged<String>? onRetry;
 
-  /// The long-press menu of another member's message: report and block
-  /// through the report and block route contracts (BRQ-09 S2, S3, FR-092).
-  ///  Null for an own message, without the author's id, or while
-  /// the client app registers neither contract.
+  /// The long-press menu of another member's message: report and block by
+  /// path (BRQ-09 S2, S3, FR-092). Null for an own message or one without the
+  /// author's id.
   VoidCallback? _actions(BuildContext context) {
     final authorId = message.authorId;
     if (message.isOwn || authorId == null) return null;
-    final registry = RepositoryProvider.of<ClientRouteRegistry>(context);
-    final report = ReportRouteContract(
-      kind: ReportTargetKind.message,
-      targetId: message.messageId,
-      subject: message.authorName,
-      authorId: authorId,
-      authorName: message.authorName,
-    );
-    final block = BlockRouteContract(
-      userId: authorId,
-      name: message.authorName,
-    );
     final items = [
-      if (registry.canOpen(report))
-        KezinMenuItem(
-          label: context.l10n.chatMessageReport,
-          onSelected: () => registry.open(report),
+      KezinMenuItem(
+        label: context.l10n.chatMessageReport,
+        onSelected: () => unawaited(
+          context.router.pushPath(
+            ClientSafetyPaths.reportOf(
+              kind: ReportTargetKind.message.name,
+              targetId: message.messageId,
+              subject: message.authorName,
+              authorId: authorId,
+              authorName: message.authorName,
+            ),
+          ),
         ),
-      if (registry.canOpen(block))
-        KezinMenuItem(
-          label: context.l10n.chatMessageBlock(message.authorName),
-          destructive: true,
-          onSelected: () => registry.open(block),
+      ),
+      KezinMenuItem(
+        label: context.l10n.chatMessageBlock(message.authorName),
+        destructive: true,
+        onSelected: () => unawaited(
+          context.router.pushPath(
+            ClientSafetyPaths.blockOf(
+              userId: authorId,
+              name: message.authorName,
+            ),
+          ),
         ),
+      ),
     ];
-    if (items.isEmpty) return null;
     return () => unawaited(KezinMenu.show(context, items: items));
   }
 

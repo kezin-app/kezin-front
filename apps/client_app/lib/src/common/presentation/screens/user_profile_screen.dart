@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:client_app/src/common/client_app_localization_x.dart';
 import 'package:client_app/src/common/presentation/widgets/app_support_items_list.dart';
@@ -99,8 +101,10 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                     const _CommercialGroup(),
                     MyRequestsRow(onTap: () => push(const MyRequestsRoute())),
                     UserPreferencesItemsList(
-                      onNotificationsTap: () => context.openClientRoute(
-                        const NotificationSettingsRouteContract(),
+                      onNotificationsTap: () => unawaited(
+                        context.router.pushPath(
+                          ClientNotificationsPaths.settings,
+                        ),
                       ),
                       onAppearanceTap: () =>
                           push(const UserPreferencesAppearanceRoute()),

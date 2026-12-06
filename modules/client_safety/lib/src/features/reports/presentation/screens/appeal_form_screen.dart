@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:auto_route/auto_route.dart';
 import 'package:client_safety/src/common/config/constants/client_safety_constants.dart';
 import 'package:client_safety/src/common/presentation/extensions/client_safety_context_x.dart';
+import 'package:client_safety/src/features/reports/domain/entities/appeal_target.dart';
 import 'package:client_safety/src/features/reports/presentation/blocs/appeal_form/appeal_form_bloc.dart';
 import 'package:client_safety/src/features/reports/presentation/extensions/report_failure_text_x.dart';
 import 'package:client_safety/src/features/reports/presentation/widgets/report_evidence_list.dart';
@@ -20,13 +21,24 @@ import 'package:shared/shared.dart';
 /// `true` once an appeal exists, so the request behind it reloads.
 @RoutePage()
 class AppealFormScreen extends StatefulWidget implements AutoRouteWrapper {
-  const AppealFormScreen({required this.contract, super.key});
+  const AppealFormScreen({
+    @PathParam() required this.appealCaseId,
+    @queryParam this.subject,
+    super.key,
+  });
 
-  final AppealRouteContract contract;
+  /// The id of what is appealed, as [subject] says.
+  final String appealCaseId;
+
+  /// The `name` of `AppealSubject`; a moderation decision when absent.
+  final String? subject;
+
+  AppealTarget get _target =>
+      AppealTarget.fromPath(appealCaseId: appealCaseId, subject: subject);
 
   @override
   Widget wrappedRoute(BuildContext context) => BlocProvider(
-    create: (context) => context.di<AppealFormBloc>(param1: contract),
+    create: (context) => context.di<AppealFormBloc>(param1: _target),
     child: this,
   );
 
@@ -88,7 +100,7 @@ class _AppealFormScreenState extends State<AppealFormScreen> {
                     spacing: KezinSpacing.spacing16,
                     children: [
                       Text(
-                        widget.contract.subject ==
+                        widget._target.subject ==
                                 AppealSubject.automatedDecision
                             ? l10n.appealAutomatedIntro
                             : l10n.appealIntro,

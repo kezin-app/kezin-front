@@ -18,16 +18,9 @@ import 'package:shared/shared.dart';
 /// event page, where the one-tap Join confirms (nothing is joined without it).
 @RoutePage()
 class PrivateInviteScreen extends StatelessWidget implements AutoRouteWrapper {
-  const PrivateInviteScreen({
-    required this.token,
-    required this.isGuest,
-    super.key,
-  });
+  const PrivateInviteScreen({@PathParam() required this.token, super.key});
 
   final String token;
-
-  /// Decided by the client app when it opens the page.
-  final bool isGuest;
 
   @override
   Widget wrappedRoute(BuildContext context) => BlocProvider(
@@ -47,9 +40,9 @@ class PrivateInviteScreen extends StatelessWidget implements AutoRouteWrapper {
           final eventId = state.openEventId;
           if (eventId == null) return;
           // The invite page makes way for the event page.
-          final routes = RepositoryProvider.of<ClientRouteRegistry>(context);
-          unawaited(context.router.maybePop());
-          routes.open(EventRouteContract(eventId));
+          final router = context.router;
+          unawaited(router.maybePop());
+          unawaited(router.pushPath(ClientEventsPaths.eventPageOf(eventId)));
         },
       ),
       BlocListener<PrivateInviteBloc, PrivateInviteState>(
@@ -71,7 +64,9 @@ class PrivateInviteScreen extends StatelessWidget implements AutoRouteWrapper {
         onBack: () => unawaited(context.router.maybePop()),
       ),
       body: PrivateInviteView(
-        onJoin: () => isGuest ? _signInFor(context) : _join(context),
+        onJoin: () => context.read<CurrentUserReader>().userId == null
+            ? _signInFor(context)
+            : _join(context),
         onBack: () => unawaited(context.router.maybePop()),
       ),
     ),
@@ -86,8 +81,13 @@ class PrivateInviteScreen extends StatelessWidget implements AutoRouteWrapper {
   /// above the shell, so this page closes.
   void _signInFor(BuildContext context) {
     final router = context.router;
-    context.openSignInFor(
-      PendingAction(type: PendingAction.joinPrivateLinkType, token: token),
+    unawaited(
+      context.startSignIn(
+        intent: PendingAction(
+          type: PendingAction.joinPrivateLinkType,
+          token: token,
+        ),
+      ),
     );
     unawaited(router.maybePop());
   }

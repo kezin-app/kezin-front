@@ -30,23 +30,4 @@ void main() {
       throwsA(isA<AssertionError>()),
     );
   });
-
-  test('the appeal contract is equal by its case', () {
-    expect(
-      const AppealRouteContract(appealCaseId: 'a'),
-      const AppealRouteContract(appealCaseId: 'a'),
-    );
-    expect(
-      const AppealRouteContract(appealCaseId: 'a'),
-      isNot(const AppealRouteContract(appealCaseId: 'b')),
-    );
-  });
-
-  test('a closed registry has no opener for the appeal contract', () {
-    final registry = ClientRouteRegistry();
-    const contract = AppealRouteContract(appealCaseId: 'a');
-
-    expect(registry.canOpen(contract), isFalse);
-    expect(() => registry.open(contract), throwsStateError);
-  });
 }

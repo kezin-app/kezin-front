@@ -25,20 +25,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
-/// The event form (BRQ-04 S1, R16), opened by the `CreateEventRouteContract`
-/// for a signed-in user. [ownerId] is that user: the Draft is kept per user
-/// on the device. Closing returns to where ⊕ was tapped and keeps the Draft.
+/// The event form (BRQ-04 S1, R16), opened by path for a signed-in user. The
+/// Draft is kept per user on the device, under the id the [CurrentUserReader]
+/// gives. Closing returns to where ⊕ was tapped and keeps the Draft.
 @RoutePage()
 class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
   const EventEditorScreen({
-    required this.ownerId,
-    this.placeId,
-    this.eventId,
-    this.duplicateOf,
+    @queryParam this.placeId,
+    @queryParam this.eventId,
+    @queryParam this.duplicateOf,
     super.key,
   });
-
-  final String ownerId;
 
   /// The catalog place of "Create an event here" (Story 105.2).
   final String? placeId;
@@ -54,7 +51,10 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
     providers: [
       BlocProvider(
         create: (_) =>
-            context.di<EventEditorBloc>(param1: ownerId, param2: eventId)..add(
+            context.di<EventEditorBloc>(
+              param1: context.read<CurrentUserReader>().userId ?? '',
+              param2: eventId,
+            )..add(
               EventEditorEvent.started(
                 languageCode: Localizations.localeOf(context).languageCode,
                 placeId: placeId,
@@ -115,7 +115,9 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
           tone: KezinSnackbarTone.success,
         );
         unawaited(
-          context.router.replace(EventPageRoute(eventId: published.eventId)),
+          context.router.replacePath(
+            ClientEventsPaths.eventPageOf(published.eventId),
+          ),
         );
       case ErrorStateStatus(:final failure):
         switch (failure) {
@@ -261,7 +263,14 @@ class EventEditorScreen extends StatelessWidget implements AutoRouteWrapper {
             ),
     );
     if ((appeal ?? false) && appealCaseId != null && context.mounted) {
-      context.openClientRoute(AppealRouteContract(appealCaseId: appealCaseId));
+      unawaited(
+        context.router.pushPath(
+          ClientSafetyPaths.appealOf(
+            appealCaseId,
+            subject: AppealSubject.moderationDecision.name,
+          ),
+        ),
+      );
     }
   }
 
