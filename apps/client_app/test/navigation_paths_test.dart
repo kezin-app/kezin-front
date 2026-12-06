@@ -42,7 +42,6 @@ void main() {
     ClientAppNavigationPaths.myEvents: MyEventsTabRoute.name,
     ClientAppNavigationPaths.notifications: NotificationsTabRoute.name,
     ClientAppNavigationPaths.profile: UserProfileRoute.name,
-    ClientAppNavigationPaths.profileEdit: UserProfileEditRoute.name,
     ClientAppNavigationPaths.profileAppearance:
         UserPreferencesAppearanceRoute.name,
     ClientAppNavigationPaths.profileLanguage: UserPreferencesLocaleRoute.name,

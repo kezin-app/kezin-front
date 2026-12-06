@@ -10,7 +10,6 @@ abstract final class ClientAppNavigationPaths {
   static const myEvents = '$home/my-events';
   static const notifications = '$home/notifications';
   static const profile = '$home/profile';
-  static const profileEdit = '$profile/edit';
   static const profileAppearance = '$profile/appearance';
   static const profileLanguage = '$profile/locale';
   static const profileDevices = '$profile/devices';

@@ -18,9 +18,6 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
   String get dismiss => 'Закрыть';
 
   @override
-  String get profileEditFullNameLabel => 'Полное имя';
-
-  @override
   String get profileEditDiscardChanges => 'Выйти без сохранения';
 
   @override
@@ -29,13 +26,6 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
 
   @override
   String get profileEditDiscardChangesTitle => 'Выйти без сохранения?';
-
-  @override
-  String get profileEditInvalidOtpMessage =>
-      'Код не подошёл. Проверьте его и попробуйте ещё раз.';
-
-  @override
-  String get profileEditOtpCodeLabel => 'Код из SMS';
 
   @override
   String get profileEditLogout => 'Выйти';
@@ -48,60 +38,7 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
   String get profileEditLogoutDialogTitle => 'Выйти?';
 
   @override
-  String profileEditOtpBottomSheetDescription(String phoneNumber) {
-    return 'Мы отправили 6-значный код на номер $phoneNumber. Введите его, чтобы подтвердить номер.';
-  }
-
-  @override
-  String get profileEditOtpBottomSheetTitle => 'Введите код подтверждения';
-
-  @override
-  String get profileEditPhoneNumberLabel => 'Номер телефона';
-
-  @override
-  String get profileEditPhoneNumberInvalidFormatMessage =>
-      'Введите 10 цифр номера телефона.';
-
-  @override
-  String get profileEditPhoneVerificationPrompt =>
-      'Номер телефона не подтверждён';
-
-  @override
-  String profileEditPhoneVerificationRequestMessage(String phoneNumber) {
-    return 'Отправить код на $phoneNumber?';
-  }
-
-  @override
-  String get profileEditPhoneVerificationRequestTitle =>
-      'Подтвердить номер телефона';
-
-  @override
-  String get profileEditPhoneVerificationSendCode => 'Отправить';
-
-  @override
-  String get profileEditPhoneVerified => 'Подтверждён';
-
-  @override
-  String get profileEditRemoveAccount => 'Удалить аккаунт';
-
-  @override
-  String get profileEditRemoveAccountDialogMessage =>
-      'Будет отправлен запрос на удаление аккаунта, после чего вы выйдете.';
-
-  @override
-  String get profileEditRemoveAccountDialogTitle => 'Удалить аккаунт?';
-
-  @override
-  String get profileEditSaveChanges => 'Сохранить изменения';
-
-  @override
   String get profileEditTitle => 'Редактировать профиль';
-
-  @override
-  String get profileEditVerifyNow => 'Подтвердить';
-
-  @override
-  String get profileSavedSuccessMessage => 'Профиль успешно сохранён';
 
   @override
   String get revokeSession => 'Отозвать';

@@ -2,45 +2,13 @@
   "@@locale": "en",
   "logout": "Log out",
   "dismiss": "Dismiss",
-  "profileEditFullNameLabel": "Full Name",
   "profileEditDiscardChanges": "Discard changes",
   "profileEditDiscardChangesMessage": "Your profile changes have not been saved.",
   "profileEditDiscardChangesTitle": "Leave without saving?",
-  "profileEditInvalidOtpMessage": "That code is not valid. Check it and try again.",
-  "profileEditOtpCodeLabel": "Code from the SMS",
   "profileEditLogout": "Log out",
   "profileEditLogoutDialogMessage": "You will need to sign in again to access your account.",
   "profileEditLogoutDialogTitle": "Log out?",
-  "profileEditOtpBottomSheetDescription": "We sent a 6-digit code to {phoneNumber}. Enter it to confirm your number.",
-  "@profileEditOtpBottomSheetDescription": {
-    "placeholders": {
-      "phoneNumber": {
-        "type": "String"
-      }
-    }
-  },
-  "profileEditOtpBottomSheetTitle": "Enter verification code",
-  "profileEditPhoneNumberLabel": "Phone Number",
-  "profileEditPhoneNumberInvalidFormatMessage": "Enter 10 phone number digits.",
-  "profileEditPhoneVerificationPrompt": "Phone number not verified",
-  "profileEditPhoneVerificationRequestMessage": "Send code to {phoneNumber}?",
-  "@profileEditPhoneVerificationRequestMessage": {
-    "placeholders": {
-      "phoneNumber": {
-        "type": "String"
-      }
-    }
-  },
-  "profileEditPhoneVerificationRequestTitle": "Verify phone number",
-  "profileEditPhoneVerificationSendCode": "Send",
-  "profileEditPhoneVerified": "Verified",
-  "profileEditRemoveAccount": "Remove account",
-  "profileEditRemoveAccountDialogMessage": "This will request account deletion and sign you out.",
-  "profileEditRemoveAccountDialogTitle": "Remove account?",
-  "profileEditSaveChanges": "Save changes",
   "profileEditTitle": "Edit Profile",
-  "profileEditVerifyNow": "Verify",
-  "profileSavedSuccessMessage": "Profile saved successfully",
   "revokeSession": "Revoke",
   "revokeSessionDialogMessage": "This device will need to sign in again.",
   "revokeSessionDialogTitle": "Revoke this session?",
@@ -458,31 +426,57 @@
     "description": "Opens the system settings of the app."
   },
   "sessionsThisDevice": "This device",
-  "@sessionsThisDevice": {"description": "Marks the current device in the devices list (BRQ-01 A19)."},
+  "@sessionsThisDevice": {
+    "description": "Marks the current device in the devices list (BRQ-01 A19)."
+  },
   "sessionsPlatformIos": "iOS",
-  "@sessionsPlatformIos": {"description": "Platform name in the devices list."},
+  "@sessionsPlatformIos": {
+    "description": "Platform name in the devices list."
+  },
   "sessionsPlatformAndroid": "Android",
-  "@sessionsPlatformAndroid": {"description": "Platform name in the devices list."},
+  "@sessionsPlatformAndroid": {
+    "description": "Platform name in the devices list."
+  },
   "sessionsPlatformWeb": "Web",
-  "@sessionsPlatformWeb": {"description": "Platform name in the devices list."},
+  "@sessionsPlatformWeb": {
+    "description": "Platform name in the devices list."
+  },
   "sessionsOthersEmptyTitle": "No other devices",
-  "@sessionsOthersEmptyTitle": {"description": "Empty state when the user is signed in on this device only."},
+  "@sessionsOthersEmptyTitle": {
+    "description": "Empty state when the user is signed in on this device only."
+  },
   "sessionsOthersEmptyDescription": "You are signed in only on this device.",
-  "@sessionsOthersEmptyDescription": {"description": "Description of the empty state."},
+  "@sessionsOthersEmptyDescription": {
+    "description": "Description of the empty state."
+  },
   "revokeOthers": "Sign out all other devices",
-  "@revokeOthers": {"description": "Action that revokes every session but this one."},
+  "@revokeOthers": {
+    "description": "Action that revokes every session but this one."
+  },
   "revokeOthersDialogTitle": "Sign out all other devices?",
-  "@revokeOthersDialogTitle": {"description": "Title of the confirmation Dialog."},
+  "@revokeOthersDialogTitle": {
+    "description": "Title of the confirmation Dialog."
+  },
   "revokeOthersDialogMessage": "Every other device will need to sign in again. You stay signed in here.",
-  "@revokeOthersDialogMessage": {"description": "Message of the confirmation Dialog."},
+  "@revokeOthersDialogMessage": {
+    "description": "Message of the confirmation Dialog."
+  },
   "revokeCurrentDialogTitle": "Sign out of this device?",
-  "@revokeCurrentDialogTitle": {"description": "Title of the Dialog when the user revokes this device."},
+  "@revokeCurrentDialogTitle": {
+    "description": "Title of the Dialog when the user revokes this device."
+  },
   "revokeCurrentDialogMessage": "You will need to sign in again on this device.",
-  "@revokeCurrentDialogMessage": {"description": "Message of the Dialog when the user revokes this device."},
+  "@revokeCurrentDialogMessage": {
+    "description": "Message of the Dialog when the user revokes this device."
+  },
   "sessionsOfflineTitle": "No connection",
-  "@sessionsOfflineTitle": {"description": "Title of the offline state of the devices list."},
+  "@sessionsOfflineTitle": {
+    "description": "Title of the offline state of the devices list."
+  },
   "sessionsErrorTitle": "Could not load your devices",
-  "@sessionsErrorTitle": {"description": "Title of the error state of the devices list."},
+  "@sessionsErrorTitle": {
+    "description": "Title of the error state of the devices list."
+  },
   "deleteAccountTitle": "Delete account",
   "@deleteAccountTitle": {
     "description": "Title of the account deletion screen."
@@ -628,11 +622,17 @@
     "description": "Title of the error state."
   },
   "commercialTitle": "I organize commercially",
-  "@commercialTitle": {"description": "Switch that shows the Commercial label (BRQ-02 S7)."},
+  "@commercialTitle": {
+    "description": "Switch that shows the Commercial label (BRQ-02 S7)."
+  },
   "commercialDescription": "Turn this on if you charge participants for your events outside Kezin: trainers, clubs, venues and guides. It is mandatory then. Your profile and event cards show \"Commercial\"; the label is your own declaration.",
-  "@commercialDescription": {"description": "Explains when the Commercial label is mandatory (R9); it never claims verification (R10)."},
+  "@commercialDescription": {
+    "description": "Explains when the Commercial label is mandatory (R9); it never claims verification (R10)."
+  },
   "commercialSetByModerator": "A moderator set the Commercial label on your profile, so you cannot turn it off.",
-  "@commercialSetByModerator": {"description": "Shown when the label was set by a moderator; also the error COMMERCIAL_SET_BY_MODERATOR."},
+  "@commercialSetByModerator": {
+    "description": "Shown when the label was set by a moderator; also the error COMMERCIAL_SET_BY_MODERATOR."
+  },
   "myRequestsTitle": "My requests",
   "@myRequestsTitle": {
     "description": "Title of the My requests screen and row (BRQ-02 S8)."
@@ -837,5 +837,11 @@
   },
   "publicProfileReport": "Report",
   "publicProfileBlock": "Block {name}",
-  "@publicProfileBlock": {"placeholders": {"name": {"type": "String"}}}
+  "@publicProfileBlock": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

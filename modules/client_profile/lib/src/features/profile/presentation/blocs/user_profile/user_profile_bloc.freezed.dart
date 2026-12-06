@@ -88,273 +88,9 @@ String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
 
 
 /// @nodoc
-
-
-class UserProfileProfileLoaded with DiagnosticableTreeMixin implements UserProfileEvent {
-  const UserProfileProfileLoaded();
-  
-
-
-
-
-
-@override
-void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    properties
-    ..add(DiagnosticsProperty('type', 'UserProfileEvent.profileLoaded'))
-    ;
-}
-
-@override
-bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileProfileLoaded);
-}
-
-
-@override
-int get hashCode => runtimeType.hashCode;
-
-@override
-String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-    return 'UserProfileEvent.profileLoaded()';
-}
-
-
-}
-
-
-
-
-/// @nodoc
-
-
-class UserProfileAvatarUploadRequested with DiagnosticableTreeMixin implements UserProfileEvent {
-  const UserProfileAvatarUploadRequested(this.avatar);
-  
-
- final  AppPickedFile avatar;
-
-/// Create a copy of UserProfileEvent
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$UserProfileAvatarUploadRequestedCopyWith<UserProfileAvatarUploadRequested> get copyWith => _$UserProfileAvatarUploadRequestedCopyWithImpl<UserProfileAvatarUploadRequested>(this, _$identity);
-
-
-@override
-void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    properties
-    ..add(DiagnosticsProperty('type', 'UserProfileEvent.avatarUploadRequested'))
-    ..add(DiagnosticsProperty('avatar', avatar));
-}
-
-@override
-bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileAvatarUploadRequested&&(identical(other.avatar, avatar) || other.avatar == avatar));
-}
-
-
-@override
-int get hashCode {
-    return Object.hash(runtimeType,avatar);
-}
-
-@override
-String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-    return 'UserProfileEvent.avatarUploadRequested(avatar: $avatar)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class $UserProfileAvatarUploadRequestedCopyWith<$Res> implements $UserProfileEventCopyWith<$Res> {
-  factory $UserProfileAvatarUploadRequestedCopyWith(UserProfileAvatarUploadRequested value, $Res Function(UserProfileAvatarUploadRequested) _then) = _$UserProfileAvatarUploadRequestedCopyWithImpl;
-@useResult
-$Res call({
- AppPickedFile avatar
-});
-
-
-
-
-}
-/// @nodoc
-class _$UserProfileAvatarUploadRequestedCopyWithImpl<$Res>
-    implements $UserProfileAvatarUploadRequestedCopyWith<$Res> {
-  _$UserProfileAvatarUploadRequestedCopyWithImpl(this._self, this._then);
-
-  final UserProfileAvatarUploadRequested _self;
-  final $Res Function(UserProfileAvatarUploadRequested) _then;
-
-/// Create a copy of UserProfileEvent
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? avatar = null,}) {
-  return _then(UserProfileAvatarUploadRequested(
-null == avatar ? _self.avatar : avatar // ignore: cast_nullable_to_non_nullable
-as AppPickedFile,
-  ));
-}
-
-
-}
-
-/// @nodoc
-
-
-class UserProfileAvatarRemoveRequested with DiagnosticableTreeMixin implements UserProfileEvent {
-  const UserProfileAvatarRemoveRequested();
-  
-
-
-
-
-
-@override
-void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    properties
-    ..add(DiagnosticsProperty('type', 'UserProfileEvent.avatarRemoveRequested'))
-    ;
-}
-
-@override
-bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileAvatarRemoveRequested);
-}
-
-
-@override
-int get hashCode => runtimeType.hashCode;
-
-@override
-String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-    return 'UserProfileEvent.avatarRemoveRequested()';
-}
-
-
-}
-
-
-
-
-/// @nodoc
-
-
-class UserProfileAvatarStatusReset with DiagnosticableTreeMixin implements UserProfileEvent {
-  const UserProfileAvatarStatusReset();
-  
-
-
-
-
-
-@override
-void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    properties
-    ..add(DiagnosticsProperty('type', 'UserProfileEvent.avatarStatusReset'))
-    ;
-}
-
-@override
-bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileAvatarStatusReset);
-}
-
-
-@override
-int get hashCode => runtimeType.hashCode;
-
-@override
-String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-    return 'UserProfileEvent.avatarStatusReset()';
-}
-
-
-}
-
-
-
-
-/// @nodoc
-
-
-class UserProfileAccountDeletionRequested with DiagnosticableTreeMixin implements UserProfileEvent {
-  const UserProfileAccountDeletionRequested();
-  
-
-
-
-
-
-@override
-void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    properties
-    ..add(DiagnosticsProperty('type', 'UserProfileEvent.accountDeletionRequested'))
-    ;
-}
-
-@override
-bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileAccountDeletionRequested);
-}
-
-
-@override
-int get hashCode => runtimeType.hashCode;
-
-@override
-String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-    return 'UserProfileEvent.accountDeletionRequested()';
-}
-
-
-}
-
-
-
-
-/// @nodoc
-
-
-class UserProfileAccountDeletionStatusReset with DiagnosticableTreeMixin implements UserProfileEvent {
-  const UserProfileAccountDeletionStatusReset();
-  
-
-
-
-
-
-@override
-void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    properties
-    ..add(DiagnosticsProperty('type', 'UserProfileEvent.accountDeletionStatusReset'))
-    ;
-}
-
-@override
-bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileAccountDeletionStatusReset);
-}
-
-
-@override
-int get hashCode => runtimeType.hashCode;
-
-@override
-String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-    return 'UserProfileEvent.accountDeletionStatusReset()';
-}
-
-
-}
-
-
-
-
-/// @nodoc
 mixin _$UserProfileState implements DiagnosticableTreeMixin {
 
- AppInfo? get appInfo; User? get user; UserProfile? get profile; bool get showAppBuildDetails; StateStatus get status; StateStatus get profileStatus; StateStatus get avatarStatus; StateStatus get accountDeletionStatus; double? get avatarUploadProgress; UserProfileAvatarAction? get avatarAction;
+ AppInfo? get appInfo; bool get showAppBuildDetails; StateStatus get status;
 /// Create a copy of UserProfileState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -367,26 +103,26 @@ void debugFillProperties(DiagnosticPropertiesBuilder properties) {
   final _this = this as UserProfileState;
   properties
     ..add(DiagnosticsProperty('type', 'UserProfileState'))
-    ..add(DiagnosticsProperty('appInfo', _this.appInfo))..add(DiagnosticsProperty('user', _this.user))..add(DiagnosticsProperty('profile', _this.profile))..add(DiagnosticsProperty('showAppBuildDetails', _this.showAppBuildDetails))..add(DiagnosticsProperty('status', _this.status))..add(DiagnosticsProperty('profileStatus', _this.profileStatus))..add(DiagnosticsProperty('avatarStatus', _this.avatarStatus))..add(DiagnosticsProperty('accountDeletionStatus', _this.accountDeletionStatus))..add(DiagnosticsProperty('avatarUploadProgress', _this.avatarUploadProgress))..add(DiagnosticsProperty('avatarAction', _this.avatarAction));
+    ..add(DiagnosticsProperty('appInfo', _this.appInfo))..add(DiagnosticsProperty('showAppBuildDetails', _this.showAppBuildDetails))..add(DiagnosticsProperty('status', _this.status));
 }
 
 @override
 bool operator ==(Object other) {
   final _this = this as UserProfileState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileState&&(identical(other.appInfo, _this.appInfo) || other.appInfo == _this.appInfo)&&(identical(other.user, _this.user) || other.user == _this.user)&&(identical(other.profile, _this.profile) || other.profile == _this.profile)&&(identical(other.showAppBuildDetails, _this.showAppBuildDetails) || other.showAppBuildDetails == _this.showAppBuildDetails)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.profileStatus, _this.profileStatus) || other.profileStatus == _this.profileStatus)&&(identical(other.avatarStatus, _this.avatarStatus) || other.avatarStatus == _this.avatarStatus)&&(identical(other.accountDeletionStatus, _this.accountDeletionStatus) || other.accountDeletionStatus == _this.accountDeletionStatus)&&(identical(other.avatarUploadProgress, _this.avatarUploadProgress) || other.avatarUploadProgress == _this.avatarUploadProgress)&&(identical(other.avatarAction, _this.avatarAction) || other.avatarAction == _this.avatarAction));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileState&&(identical(other.appInfo, _this.appInfo) || other.appInfo == _this.appInfo)&&(identical(other.showAppBuildDetails, _this.showAppBuildDetails) || other.showAppBuildDetails == _this.showAppBuildDetails)&&(identical(other.status, _this.status) || other.status == _this.status));
 }
 
 
 @override
 int get hashCode {
   final _this = this as UserProfileState;
-  return Object.hash(runtimeType,_this.appInfo,_this.user,_this.profile,_this.showAppBuildDetails,_this.status,_this.profileStatus,_this.avatarStatus,_this.accountDeletionStatus,_this.avatarUploadProgress,_this.avatarAction);
+  return Object.hash(runtimeType,_this.appInfo,_this.showAppBuildDetails,_this.status);
 }
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
   final _this = this as UserProfileState;
-  return 'UserProfileState(appInfo: ${_this.appInfo}, user: ${_this.user}, profile: ${_this.profile}, showAppBuildDetails: ${_this.showAppBuildDetails}, status: ${_this.status}, profileStatus: ${_this.profileStatus}, avatarStatus: ${_this.avatarStatus}, accountDeletionStatus: ${_this.accountDeletionStatus}, avatarUploadProgress: ${_this.avatarUploadProgress}, avatarAction: ${_this.avatarAction})';
+  return 'UserProfileState(appInfo: ${_this.appInfo}, showAppBuildDetails: ${_this.showAppBuildDetails}, status: ${_this.status})';
 }
 
 
@@ -397,11 +133,11 @@ abstract mixin class $UserProfileStateCopyWith<$Res>  {
   factory $UserProfileStateCopyWith(UserProfileState value, $Res Function(UserProfileState) _then) = _$UserProfileStateCopyWithImpl;
 @useResult
 $Res call({
- AppInfo? appInfo, User? user, UserProfile? profile, bool showAppBuildDetails, StateStatus status, StateStatus profileStatus, StateStatus avatarStatus, StateStatus accountDeletionStatus, double? avatarUploadProgress, UserProfileAvatarAction? avatarAction
+ AppInfo? appInfo, bool showAppBuildDetails, StateStatus status
 });
 
 
-$StateStatusCopyWith<$Res> get status;$StateStatusCopyWith<$Res> get profileStatus;$StateStatusCopyWith<$Res> get avatarStatus;$StateStatusCopyWith<$Res> get accountDeletionStatus;
+$StateStatusCopyWith<$Res> get status;
 
 }
 /// @nodoc
@@ -414,19 +150,12 @@ class _$UserProfileStateCopyWithImpl<$Res>
 
 /// Create a copy of UserProfileState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? appInfo = freezed,Object? user = freezed,Object? profile = freezed,Object? showAppBuildDetails = null,Object? status = null,Object? profileStatus = null,Object? avatarStatus = null,Object? accountDeletionStatus = null,Object? avatarUploadProgress = freezed,Object? avatarAction = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? appInfo = freezed,Object? showAppBuildDetails = null,Object? status = null,}) {
   return _then(UserProfileState(
 appInfo: freezed == appInfo ? _self.appInfo : appInfo // ignore: cast_nullable_to_non_nullable
-as AppInfo?,user: freezed == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
-as User?,profile: freezed == profile ? _self.profile : profile // ignore: cast_nullable_to_non_nullable
-as UserProfile?,showAppBuildDetails: null == showAppBuildDetails ? _self.showAppBuildDetails : showAppBuildDetails // ignore: cast_nullable_to_non_nullable
+as AppInfo?,showAppBuildDetails: null == showAppBuildDetails ? _self.showAppBuildDetails : showAppBuildDetails // ignore: cast_nullable_to_non_nullable
 as bool,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as StateStatus,profileStatus: null == profileStatus ? _self.profileStatus : profileStatus // ignore: cast_nullable_to_non_nullable
-as StateStatus,avatarStatus: null == avatarStatus ? _self.avatarStatus : avatarStatus // ignore: cast_nullable_to_non_nullable
-as StateStatus,accountDeletionStatus: null == accountDeletionStatus ? _self.accountDeletionStatus : accountDeletionStatus // ignore: cast_nullable_to_non_nullable
-as StateStatus,avatarUploadProgress: freezed == avatarUploadProgress ? _self.avatarUploadProgress : avatarUploadProgress // ignore: cast_nullable_to_non_nullable
-as double?,avatarAction: freezed == avatarAction ? _self.avatarAction : avatarAction // ignore: cast_nullable_to_non_nullable
-as UserProfileAvatarAction?,
+as StateStatus,
   ));
 }
 /// Create a copy of UserProfileState
@@ -438,33 +167,6 @@ $StateStatusCopyWith<$Res> get status {
   return $StateStatusCopyWith<$Res>(_self.status, (value) {
     return _then(_self.copyWith(status: value));
   });
-}/// Create a copy of UserProfileState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$StateStatusCopyWith<$Res> get profileStatus {
-  
-  return $StateStatusCopyWith<$Res>(_self.profileStatus, (value) {
-    return _then(_self.copyWith(profileStatus: value));
-  });
-}/// Create a copy of UserProfileState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$StateStatusCopyWith<$Res> get avatarStatus {
-  
-  return $StateStatusCopyWith<$Res>(_self.avatarStatus, (value) {
-    return _then(_self.copyWith(avatarStatus: value));
-  });
-}/// Create a copy of UserProfileState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$StateStatusCopyWith<$Res> get accountDeletionStatus {
-  
-  return $StateStatusCopyWith<$Res>(_self.accountDeletionStatus, (value) {
-    return _then(_self.copyWith(accountDeletionStatus: value));
-  });
 }
 }
 
@@ -474,19 +176,12 @@ $StateStatusCopyWith<$Res> get accountDeletionStatus {
 
 
 class _UserProfileState with DiagnosticableTreeMixin implements UserProfileState {
-  const _UserProfileState({this.appInfo, this.user, this.profile, this.showAppBuildDetails = false, this.status = const StateStatus.initial(), this.profileStatus = const StateStatus.initial(), this.avatarStatus = const StateStatus.initial(), this.accountDeletionStatus = const StateStatus.initial(), this.avatarUploadProgress, this.avatarAction});
+  const _UserProfileState({this.appInfo, this.showAppBuildDetails = false, this.status = const StateStatus.initial()});
   
 
 @override final  AppInfo? appInfo;
-@override final  User? user;
-@override final  UserProfile? profile;
 @override@JsonKey() final  bool showAppBuildDetails;
 @override@JsonKey() final  StateStatus status;
-@override@JsonKey() final  StateStatus profileStatus;
-@override@JsonKey() final  StateStatus avatarStatus;
-@override@JsonKey() final  StateStatus accountDeletionStatus;
-@override final  double? avatarUploadProgress;
-@override final  UserProfileAvatarAction? avatarAction;
 
 /// Create a copy of UserProfileState
 /// with the given fields replaced by the non-null parameter values.
@@ -499,23 +194,23 @@ _$UserProfileStateCopyWith<_UserProfileState> get copyWith => __$UserProfileStat
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     properties
     ..add(DiagnosticsProperty('type', 'UserProfileState'))
-    ..add(DiagnosticsProperty('appInfo', appInfo))..add(DiagnosticsProperty('user', user))..add(DiagnosticsProperty('profile', profile))..add(DiagnosticsProperty('showAppBuildDetails', showAppBuildDetails))..add(DiagnosticsProperty('status', status))..add(DiagnosticsProperty('profileStatus', profileStatus))..add(DiagnosticsProperty('avatarStatus', avatarStatus))..add(DiagnosticsProperty('accountDeletionStatus', accountDeletionStatus))..add(DiagnosticsProperty('avatarUploadProgress', avatarUploadProgress))..add(DiagnosticsProperty('avatarAction', avatarAction));
+    ..add(DiagnosticsProperty('appInfo', appInfo))..add(DiagnosticsProperty('showAppBuildDetails', showAppBuildDetails))..add(DiagnosticsProperty('status', status));
 }
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserProfileState&&(identical(other.appInfo, appInfo) || other.appInfo == appInfo)&&(identical(other.user, user) || other.user == user)&&(identical(other.profile, profile) || other.profile == profile)&&(identical(other.showAppBuildDetails, showAppBuildDetails) || other.showAppBuildDetails == showAppBuildDetails)&&(identical(other.status, status) || other.status == status)&&(identical(other.profileStatus, profileStatus) || other.profileStatus == profileStatus)&&(identical(other.avatarStatus, avatarStatus) || other.avatarStatus == avatarStatus)&&(identical(other.accountDeletionStatus, accountDeletionStatus) || other.accountDeletionStatus == accountDeletionStatus)&&(identical(other.avatarUploadProgress, avatarUploadProgress) || other.avatarUploadProgress == avatarUploadProgress)&&(identical(other.avatarAction, avatarAction) || other.avatarAction == avatarAction));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserProfileState&&(identical(other.appInfo, appInfo) || other.appInfo == appInfo)&&(identical(other.showAppBuildDetails, showAppBuildDetails) || other.showAppBuildDetails == showAppBuildDetails)&&(identical(other.status, status) || other.status == status));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,appInfo,user,profile,showAppBuildDetails,status,profileStatus,avatarStatus,accountDeletionStatus,avatarUploadProgress,avatarAction);
+    return Object.hash(runtimeType,appInfo,showAppBuildDetails,status);
 }
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-    return 'UserProfileState(appInfo: $appInfo, user: $user, profile: $profile, showAppBuildDetails: $showAppBuildDetails, status: $status, profileStatus: $profileStatus, avatarStatus: $avatarStatus, accountDeletionStatus: $accountDeletionStatus, avatarUploadProgress: $avatarUploadProgress, avatarAction: $avatarAction)';
+    return 'UserProfileState(appInfo: $appInfo, showAppBuildDetails: $showAppBuildDetails, status: $status)';
 }
 
 
@@ -526,11 +221,11 @@ abstract mixin class _$UserProfileStateCopyWith<$Res> implements $UserProfileSta
   factory _$UserProfileStateCopyWith(_UserProfileState value, $Res Function(_UserProfileState) _then) = __$UserProfileStateCopyWithImpl;
 @override @useResult
 $Res call({
- AppInfo? appInfo, User? user, UserProfile? profile, bool showAppBuildDetails, StateStatus status, StateStatus profileStatus, StateStatus avatarStatus, StateStatus accountDeletionStatus, double? avatarUploadProgress, UserProfileAvatarAction? avatarAction
+ AppInfo? appInfo, bool showAppBuildDetails, StateStatus status
 });
 
 
-@override $StateStatusCopyWith<$Res> get status;@override $StateStatusCopyWith<$Res> get profileStatus;@override $StateStatusCopyWith<$Res> get avatarStatus;@override $StateStatusCopyWith<$Res> get accountDeletionStatus;
+@override $StateStatusCopyWith<$Res> get status;
 
 }
 /// @nodoc
@@ -543,19 +238,12 @@ class __$UserProfileStateCopyWithImpl<$Res>
 
 /// Create a copy of UserProfileState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? appInfo = freezed,Object? user = freezed,Object? profile = freezed,Object? showAppBuildDetails = null,Object? status = null,Object? profileStatus = null,Object? avatarStatus = null,Object? accountDeletionStatus = null,Object? avatarUploadProgress = freezed,Object? avatarAction = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? appInfo = freezed,Object? showAppBuildDetails = null,Object? status = null,}) {
   return _then(_UserProfileState(
 appInfo: freezed == appInfo ? _self.appInfo : appInfo // ignore: cast_nullable_to_non_nullable
-as AppInfo?,user: freezed == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
-as User?,profile: freezed == profile ? _self.profile : profile // ignore: cast_nullable_to_non_nullable
-as UserProfile?,showAppBuildDetails: null == showAppBuildDetails ? _self.showAppBuildDetails : showAppBuildDetails // ignore: cast_nullable_to_non_nullable
+as AppInfo?,showAppBuildDetails: null == showAppBuildDetails ? _self.showAppBuildDetails : showAppBuildDetails // ignore: cast_nullable_to_non_nullable
 as bool,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as StateStatus,profileStatus: null == profileStatus ? _self.profileStatus : profileStatus // ignore: cast_nullable_to_non_nullable
-as StateStatus,avatarStatus: null == avatarStatus ? _self.avatarStatus : avatarStatus // ignore: cast_nullable_to_non_nullable
-as StateStatus,accountDeletionStatus: null == accountDeletionStatus ? _self.accountDeletionStatus : accountDeletionStatus // ignore: cast_nullable_to_non_nullable
-as StateStatus,avatarUploadProgress: freezed == avatarUploadProgress ? _self.avatarUploadProgress : avatarUploadProgress // ignore: cast_nullable_to_non_nullable
-as double?,avatarAction: freezed == avatarAction ? _self.avatarAction : avatarAction // ignore: cast_nullable_to_non_nullable
-as UserProfileAvatarAction?,
+as StateStatus,
   ));
 }
 
@@ -567,33 +255,6 @@ $StateStatusCopyWith<$Res> get status {
   
   return $StateStatusCopyWith<$Res>(_self.status, (value) {
     return _then(_self.copyWith(status: value));
-  });
-}/// Create a copy of UserProfileState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$StateStatusCopyWith<$Res> get profileStatus {
-  
-  return $StateStatusCopyWith<$Res>(_self.profileStatus, (value) {
-    return _then(_self.copyWith(profileStatus: value));
-  });
-}/// Create a copy of UserProfileState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$StateStatusCopyWith<$Res> get avatarStatus {
-  
-  return $StateStatusCopyWith<$Res>(_self.avatarStatus, (value) {
-    return _then(_self.copyWith(avatarStatus: value));
-  });
-}/// Create a copy of UserProfileState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$StateStatusCopyWith<$Res> get accountDeletionStatus {
-  
-  return $StateStatusCopyWith<$Res>(_self.accountDeletionStatus, (value) {
-    return _then(_self.copyWith(accountDeletionStatus: value));
   });
 }
 }

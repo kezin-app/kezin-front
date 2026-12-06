@@ -116,12 +116,6 @@ abstract class ClientProfileLocalizations {
   /// **'Dismiss'**
   String get dismiss;
 
-  /// No description provided for @profileEditFullNameLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Full Name'**
-  String get profileEditFullNameLabel;
-
   /// No description provided for @profileEditDiscardChanges.
   ///
   /// In en, this message translates to:
@@ -139,18 +133,6 @@ abstract class ClientProfileLocalizations {
   /// In en, this message translates to:
   /// **'Leave without saving?'**
   String get profileEditDiscardChangesTitle;
-
-  /// No description provided for @profileEditInvalidOtpMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'That code is not valid. Check it and try again.'**
-  String get profileEditInvalidOtpMessage;
-
-  /// No description provided for @profileEditOtpCodeLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Code from the SMS'**
-  String get profileEditOtpCodeLabel;
 
   /// No description provided for @profileEditLogout.
   ///
@@ -170,101 +152,11 @@ abstract class ClientProfileLocalizations {
   /// **'Log out?'**
   String get profileEditLogoutDialogTitle;
 
-  /// No description provided for @profileEditOtpBottomSheetDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'We sent a 6-digit code to {phoneNumber}. Enter it to confirm your number.'**
-  String profileEditOtpBottomSheetDescription(String phoneNumber);
-
-  /// No description provided for @profileEditOtpBottomSheetTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter verification code'**
-  String get profileEditOtpBottomSheetTitle;
-
-  /// No description provided for @profileEditPhoneNumberLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Phone Number'**
-  String get profileEditPhoneNumberLabel;
-
-  /// No description provided for @profileEditPhoneNumberInvalidFormatMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter 10 phone number digits.'**
-  String get profileEditPhoneNumberInvalidFormatMessage;
-
-  /// No description provided for @profileEditPhoneVerificationPrompt.
-  ///
-  /// In en, this message translates to:
-  /// **'Phone number not verified'**
-  String get profileEditPhoneVerificationPrompt;
-
-  /// No description provided for @profileEditPhoneVerificationRequestMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Send code to {phoneNumber}?'**
-  String profileEditPhoneVerificationRequestMessage(String phoneNumber);
-
-  /// No description provided for @profileEditPhoneVerificationRequestTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Verify phone number'**
-  String get profileEditPhoneVerificationRequestTitle;
-
-  /// No description provided for @profileEditPhoneVerificationSendCode.
-  ///
-  /// In en, this message translates to:
-  /// **'Send'**
-  String get profileEditPhoneVerificationSendCode;
-
-  /// No description provided for @profileEditPhoneVerified.
-  ///
-  /// In en, this message translates to:
-  /// **'Verified'**
-  String get profileEditPhoneVerified;
-
-  /// No description provided for @profileEditRemoveAccount.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove account'**
-  String get profileEditRemoveAccount;
-
-  /// No description provided for @profileEditRemoveAccountDialogMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'This will request account deletion and sign you out.'**
-  String get profileEditRemoveAccountDialogMessage;
-
-  /// No description provided for @profileEditRemoveAccountDialogTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove account?'**
-  String get profileEditRemoveAccountDialogTitle;
-
-  /// No description provided for @profileEditSaveChanges.
-  ///
-  /// In en, this message translates to:
-  /// **'Save changes'**
-  String get profileEditSaveChanges;
-
   /// No description provided for @profileEditTitle.
   ///
   /// In en, this message translates to:
   /// **'Edit Profile'**
   String get profileEditTitle;
-
-  /// No description provided for @profileEditVerifyNow.
-  ///
-  /// In en, this message translates to:
-  /// **'Verify'**
-  String get profileEditVerifyNow;
-
-  /// No description provided for @profileSavedSuccessMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Profile saved successfully'**
-  String get profileSavedSuccessMessage;
 
   /// No description provided for @revokeSession.
   ///
