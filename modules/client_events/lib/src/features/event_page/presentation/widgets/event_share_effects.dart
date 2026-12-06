@@ -4,19 +4,20 @@ import 'package:auto_route/auto_route.dart';
 import 'package:client_events/src/common/invitations/presentation/extensions/invitation_failure_text_x.dart';
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
 import 'package:client_events/src/features/event_page/domain/entities/share_outcome.dart';
-import 'package:client_events/src/features/event_page/presentation/blocs/event_page/event_page_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/event_share/event_share_bloc.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared/shared.dart';
 
-/// "Share" in the app bar of the event page (BRQ-07 S1): guests and users
-/// alike. Needs an [EventPageBloc] and an [EventShareBloc] above it.
-/// A Private Event without a link offers the Organizer to create one and
-/// tells a member to ask the Organizer (A1).
-class EventShareButton extends StatelessWidget {
-  const EventShareButton({super.key});
+/// The answers of "Share" in the More menu of the event page (BRQ-07 S1):
+/// a failure shows a Snackbar; a Private Event without a link offers the
+/// Organizer to create one and tells a member to ask the Organizer (A1).
+/// Needs an [EventShareBloc] above it.
+class EventShareEffects extends StatelessWidget {
+  const EventShareEffects({required this.child, super.key});
+
+  final Widget child;
 
   @override
   Widget build(BuildContext context) => MultiBlocListener(
@@ -43,30 +44,7 @@ class EventShareButton extends StatelessWidget {
         },
       ),
     ],
-    child: BlocBuilder<EventPageBloc, EventPageState>(
-      builder: (context, page) {
-        final event = page.event;
-        if (event == null) return const SizedBox.shrink();
-        return BlocBuilder<EventShareBloc, EventShareState>(
-          builder: (context, share) => KezinButton(
-            label: context.l10n.eventShare,
-            type: KezinButtonType.text,
-            size: KezinButtonSize.small,
-            expand: false,
-            loading: share.running,
-            onPressed: () => context.read<EventShareBloc>().add(
-              EventShareEvent.pressed(
-                title: event.title,
-                isGuest: event.viewer == null,
-                languageCode: Localizations.localeOf(context).languageCode,
-                categoryId: event.categoryId,
-                eventType: event.eventType,
-              ),
-            ),
-          ),
-        );
-      },
-    ),
+    child: child,
   );
 
   Future<void> _offerLink(
