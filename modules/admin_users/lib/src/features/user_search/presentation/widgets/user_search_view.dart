@@ -86,17 +86,9 @@ class _UserSearchViewState extends State<UserSearchView> {
         ),
       );
 
-  /// Opens the profile through the route registry (BRQ-13 S3 step 2): the
-  /// profile screen belongs to the same module's later story, so until it
-  /// registers its route the row says the profile is not available.
-  void _open(AdminUserSummary user) {
-    final contract = AdminUserProfileRouteContract(userId: user.userId);
-    if (context.canOpenAdminRoute(contract)) {
-      context.openAdminRoute(contract);
-      return;
-    }
-    KezinSnackbar.show(context, message: context.l10n.usersOpenUnavailable);
-  }
+  /// Opens the profile of [user] (BRQ-13 S3 step 2).
+  void _open(AdminUserSummary user) =>
+      context.openAdminPath(AdminUsersPaths.profileOf(user.userId));
 }
 
 class _UsersTable extends StatelessWidget {

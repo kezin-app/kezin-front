@@ -1,3 +1,4 @@
+import 'package:admin_events/src/common/config/constants/admin_events_navigation_paths.dart';
 import 'package:admin_events/src/features/events/presentation/screens/admin_event_screen.dart';
 import 'package:admin_events/src/features/events/presentation/screens/admin_events_screen.dart';
 import 'package:auto_route/auto_route.dart';
@@ -29,7 +30,7 @@ final List<AutoRoute> adminEventsRoutes = [
     children: [
       AutoRoute(
         page: AdminEventsRoute.page,
-        path: AdminEventsPaths.listSegment,
+        path: AdminEventsNavigationPaths.listSegment,
         initial: true,
       ),
       AutoRoute(
@@ -39,35 +40,3 @@ final List<AutoRoute> adminEventsRoutes = [
     ],
   ),
 ];
-
-/// The paths of the events section under `/home`.
-abstract final class AdminEventsPaths {
-  /// The segments below the section's own, in its router.
-  static const listSegment = '';
-  static const eventSegment = ':eventId';
-
-  static const list = 'events';
-
-  /// The absolute path of one event card; [caseId] is the case it is opened
-  /// from.
-  static String eventOf(String eventId, {String? caseId}) {
-    final base = '/home/$list/${Uri.encodeComponent(eventId)}';
-    return caseId == null
-        ? base
-        : '$base?caseId=${Uri.encodeQueryComponent(caseId)}';
-  }
-}
-
-/// Registers what opens an event card in [registry], so a case or a profile
-/// opens its event (ADMIN-MODULES.md §4). [open] opens an absolute path of
-/// the admin router; `apps/admin_app` passes its own router's.
-void registerAdminEventsRoutes(
-  AdminRouteRegistry registry,
-  void Function(String path) open,
-) {
-  registry.register<AdminEventRouteContract>(
-    (contract) => open(
-      AdminEventsPaths.eventOf(contract.eventId, caseId: contract.caseId),
-    ),
-  );
-}

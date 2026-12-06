@@ -1,3 +1,4 @@
+import 'package:admin_users/src/common/config/constants/admin_users_navigation_paths.dart';
 import 'package:admin_users/src/features/account_deletions/presentation/screens/admin_account_deletions_screen.dart';
 import 'package:admin_users/src/features/data_requests/presentation/screens/admin_data_requests_screen.dart';
 import 'package:admin_users/src/features/staff_accounts/presentation/screens/admin_staff_accounts_screen.dart';
@@ -32,74 +33,25 @@ final List<AutoRoute> adminUsersRoutes = [
     children: [
       AutoRoute(
         page: AdminUserSearchRoute.page,
-        path: AdminUsersPaths.searchSegment,
+        path: AdminUsersNavigationPaths.searchSegment,
         initial: true,
       ),
       AutoRoute(
         page: AdminUserProfileRoute.page,
-        path: '${AdminUsersPaths.profileSegment}/:userId',
+        path: AdminUsersPaths.profileSegment,
       ),
       AutoRoute(
         page: AdminStaffAccountsRoute.page,
-        path: AdminUsersPaths.staffSegment,
+        path: AdminUsersNavigationPaths.staffSegment,
       ),
       AutoRoute(
         page: AdminAccountDeletionsRoute.page,
-        path: AdminUsersPaths.deletionsSegment,
+        path: AdminUsersNavigationPaths.deletionsSegment,
       ),
       AutoRoute(
         page: AdminDataRequestsRoute.page,
-        path:
-            '${AdminUsersPaths.profileSegment}/:userId/'
-            '${AdminUsersPaths.dataRequestsSegment}',
+        path: AdminUsersNavigationPaths.dataRequestsSegment,
       ),
     ],
   ),
 ];
-
-/// The paths of the users section under `/home`.
-abstract final class AdminUsersPaths {
-  /// The segments below the section's own, in its router.
-  static const searchSegment = '';
-
-  static const profileSegment = 'profile';
-  static const dataRequestsSegment = 'data-requests';
-  static const deletionsSegment = 'deletions';
-  static const staffSegment = 'staff';
-
-  static const search = 'users';
-  static const profile = 'users/profile';
-
-  /// The absolute path of the staff accounts.
-  static const staff = '/home/users/$staffSegment';
-
-  /// The absolute path of the deletion monitor.
-  static const deletions = '/home/users/$deletionsSegment';
-
-  /// The absolute path of the data-subject requests of a user.
-  static String dataRequestsOf(String userId) =>
-      '/home/$profile/${Uri.encodeComponent(userId)}/$dataRequestsSegment';
-
-  /// The absolute path of a profile; [caseId] is set when it is opened from
-  /// a case.
-  static String profileOf(String userId, {String? caseId}) {
-    final path = '/home/$profile/${Uri.encodeComponent(userId)}';
-    return caseId == null
-        ? path
-        : '$path?caseId=${Uri.encodeQueryComponent(caseId)}';
-  }
-}
-
-/// Registers what opens a profile in [registry], so a search row, a case or
-/// an event opens it (ADMIN-MODULES.md §4). [open] opens an absolute path of
-/// the admin router; `apps/admin_app` passes its own router's.
-void registerAdminUsersRoutes(
-  AdminRouteRegistry registry,
-  void Function(String path) open,
-) {
-  registry.register<AdminUserProfileRouteContract>(
-    (contract) => open(
-      AdminUsersPaths.profileOf(contract.userId, caseId: contract.caseId),
-    ),
-  );
-}

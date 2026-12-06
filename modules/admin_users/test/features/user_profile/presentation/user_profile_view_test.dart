@@ -34,7 +34,7 @@ Failure _failure(int status, String code) => AdminApiFailure(
 void main() {
   late _MockGetProfile getProfile;
   late _MockLoadTab loadTab;
-  late AdminRouteRegistry registry;
+  late List<String> openedPaths;
   var backs = 0;
 
   setUpAll(() {
@@ -47,7 +47,7 @@ void main() {
   setUp(() {
     getProfile = _MockGetProfile();
     loadTab = _MockLoadTab();
-    registry = AdminRouteRegistry();
+    openedPaths = [];
     backs = 0;
     sl.registerFactory<UserTabBloc>(() => UserTabBloc(loadTab));
     when(() => loadTab(any())).thenAnswer(
@@ -73,7 +73,10 @@ void main() {
         value: bloc,
         child: UserProfileView(onBack: () => backs++),
       ),
-      wrap: (app) => RepositoryProvider.value(value: registry, child: app),
+      wrap: (app) => RepositoryProvider.value(
+        value: AdminPathOpener(openedPaths.add),
+        child: app,
+      ),
     );
     return bloc;
   }
@@ -304,8 +307,6 @@ void main() {
 
   group('Apply action', () {
     testWidgets('opens the action route in one step', (tester) async {
-      AdminUserActionRouteContract? opened_;
-      registry.register<AdminUserActionRouteContract>((c) => opened_ = c);
       answer(Right(opened(UserPrivacyLevel.basic)));
       await pump(tester);
       await tester.tap(find.text('Authority request'));
@@ -313,13 +314,12 @@ void main() {
       await tester.tap(find.text('Open profile'));
       await settle(tester);
       await tester.tap(find.text('Apply action'));
-      expect(opened_, const AdminUserActionRouteContract(userId: 'user-1'));
+      expect(openedPaths, [AdminModerationPaths.userActionOf('user-1')]);
     });
 
-    testWidgets('is hidden for support, from a case and without a route', (
+    testWidgets('is hidden for support', (
       tester,
     ) async {
-      registry.register<AdminUserActionRouteContract>((_) {});
       answer(Right(opened(UserPrivacyLevel.basic, canApply: false)));
       await pump(tester, caseId: 'c');
       expect(find.text('Apply action'), findsNothing);
@@ -328,13 +328,6 @@ void main() {
     testWidgets('is hidden when the profile is opened from a case', (
       tester,
     ) async {
-      registry.register<AdminUserActionRouteContract>((_) {});
-      answer(Right(opened(UserPrivacyLevel.basic)));
-      await pump(tester, caseId: 'c');
-      expect(find.text('Apply action'), findsNothing);
-    });
-
-    testWidgets('is hidden while no module registered it', (tester) async {
       answer(Right(opened(UserPrivacyLevel.basic)));
       await pump(tester, caseId: 'c');
       expect(find.text('Apply action'), findsNothing);

@@ -66,9 +66,11 @@ class ShellHarness {
   late final StreamController<StaffSessionState> _states;
   late final MockCoreNavigationBloc navigation;
   final AdminSectionBadges badges = AdminSectionBadges();
-  final AdminRouteRegistry registry = AdminRouteRegistry();
   final HarnessStaffSession session = HarnessStaffSession();
   late final AdminAppRouter router;
+
+  /// What the app provides: opens a path inside the mounted shell.
+  late final AdminPathOpener pathOpener;
 
   static Future<ShellHarness> create({StaffWebPushGateway? webPush}) async {
     registerFallbackValue(const StaffSessionEvent.checkRequested());
@@ -127,25 +129,13 @@ class ShellHarness {
     addTearDown(tester.view.reset);
     router = AdminAppRouter();
     addTearDown(router.dispose);
-    // What the app does: a case, a group and a file open by their path.
-    registerAdminModerationRoutes(
-      registry,
-      (path) => unawaited(router.openInShell(path)),
-    );
-    registerAdminEventsRoutes(
-      registry,
-      (path) => unawaited(router.openInShell(path)),
-    );
-    registerAdminAnalyticsRoutes(
-      registry,
-      (path) => unawaited(router.openInShell(path)),
-    );
+    pathOpener = AdminPathOpener(router.openInShell);
     await tester.pumpWidget(
       MultiBlocProvider(
         providers: [
           BlocProvider<StaffSessionBloc>.value(value: sessionBloc),
           BlocProvider<CoreNavigationBloc>.value(value: navigation),
-          RepositoryProvider.value(value: registry),
+          RepositoryProvider.value(value: pathOpener),
           RepositoryProvider.value(value: badges),
         ],
         child: MaterialApp.router(

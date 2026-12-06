@@ -26,9 +26,6 @@ class EventReviewSection extends StatelessWidget {
     final l10n = context.l10n;
     final review = event.review;
     final caseId = review.reviewCaseId;
-    final contract = caseId == null
-        ? null
-        : AdminCaseRouteContract(caseId: caseId);
     return KezinCaseSection(
       title: l10n.eventSectionReview,
       child: Column(
@@ -70,7 +67,7 @@ class EventReviewSection extends StatelessWidget {
               ),
             ],
           ),
-          if (contract != null && context.canOpenAdminRoute(contract))
+          if (caseId != null)
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: KezinButton(
@@ -78,7 +75,9 @@ class EventReviewSection extends StatelessWidget {
                 type: KezinButtonType.outlined,
                 size: KezinButtonSize.small,
                 expand: false,
-                onPressed: () => context.openAdminRoute(contract),
+                onPressed: () => context.openAdminPath(
+                  AdminModerationPaths.caseOf(caseId),
+                ),
               ),
             ),
         ],

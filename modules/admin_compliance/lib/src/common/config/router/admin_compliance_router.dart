@@ -1,3 +1,4 @@
+import 'package:admin_compliance/src/common/config/constants/admin_compliance_navigation_paths.dart';
 import 'package:admin_compliance/src/features/access_log/presentation/screens/admin_access_log_screen.dart';
 import 'package:admin_compliance/src/features/action_log/presentation/screens/admin_action_log_screen.dart';
 import 'package:admin_compliance/src/features/app_config/presentation/screens/admin_app_config_screen.dart';
@@ -36,20 +37,20 @@ final List<AutoRoute> adminComplianceRoutes = [
     children: [
       AutoRoute(
         page: AdminComplianceHomeRoute.page,
-        path: AdminCompliancePaths.homeSegment,
+        path: AdminComplianceNavigationPaths.homeSegment,
         initial: true,
       ),
       AutoRoute(
         page: AdminActionLogRoute.page,
-        path: AdminCompliancePaths.actionLogSegment,
+        path: AdminComplianceNavigationPaths.actionLogSegment,
       ),
       AutoRoute(
         page: AdminAccessLogRoute.page,
-        path: AdminCompliancePaths.accessLogSegment,
+        path: AdminComplianceNavigationPaths.accessLogSegment,
       ),
       AutoRoute(
         page: AdminIncidentsRoute.page,
-        path: AdminCompliancePaths.incidentsSegment,
+        path: AdminComplianceNavigationPaths.incidentsSegment,
       ),
       AutoRoute(
         page: AdminIncidentRoute.page,
@@ -57,68 +58,20 @@ final List<AutoRoute> adminComplianceRoutes = [
       ),
       AutoRoute(
         page: AdminAppConfigRoute.page,
-        path: AdminCompliancePaths.appConfigSegment,
+        path: AdminComplianceNavigationPaths.appConfigSegment,
       ),
       AutoRoute(
         page: AdminServerConfigRoute.page,
-        path: AdminCompliancePaths.serverConfigSegment,
+        path: AdminComplianceNavigationPaths.serverConfigSegment,
       ),
       AutoRoute(
         page: AdminLegalDocumentsRoute.page,
-        path: AdminCompliancePaths.legalDocumentsSegment,
+        path: AdminComplianceNavigationPaths.legalDocumentsSegment,
       ),
       AutoRoute(
         page: AdminLegalDocumentRoute.page,
-        path: '${AdminCompliancePaths.legalDocumentsSegment}/:versionId',
+        path: AdminComplianceNavigationPaths.legalDocumentSegment,
       ),
     ],
   ),
 ];
-
-/// The paths of the compliance section under `/home`: the start is the
-/// section's own segment, the rest are below it.
-abstract final class AdminCompliancePaths {
-  /// The segments below the section's own, in its router.
-  static const homeSegment = '';
-  static const actionLogSegment = 'action-log';
-  static const accessLogSegment = 'access-log';
-  static const legalDocumentsSegment = 'legal-documents';
-  static const appConfigSegment = 'app-config';
-  static const serverConfigSegment = 'server-config';
-  static const incidentsSegment = 'incidents';
-  static const incidentSegment = 'incidents/:incidentId';
-
-  static const home = 'compliance';
-  static const actionLog = 'compliance/action-log';
-  static const accessLog = 'compliance/access-log';
-  static const legalDocuments = 'compliance/legal-documents';
-  static const appConfig = 'compliance/app-config';
-  static const serverConfig = 'compliance/server-config';
-  static const incidents = 'compliance/incidents';
-
-  /// The absolute paths of the logs.
-  static const actionLogPath = '/home/$actionLog';
-  static const accessLogPath = '/home/$accessLog';
-  static const legalDocumentsPath = '/home/$legalDocuments';
-  static const appConfigPath = '/home/$appConfig';
-  static const serverConfigPath = '/home/$serverConfig';
-
-  /// The absolute path of the incident list.
-  static const incidentsPath = '/home/$incidents';
-
-  /// The absolute path of one incident.
-  static String incidentOf(String incidentId) =>
-      '$incidentsPath/${Uri.encodeComponent(incidentId)}';
-}
-
-/// Registers what opens an incident in [registry], so a staff alert opens it
-/// (ADMIN-MODULES.md §4). [open] opens an absolute path of the admin router;
-/// `apps/admin_app` passes its own router's.
-void registerAdminComplianceRoutes(
-  AdminRouteRegistry registry,
-  void Function(String path) open,
-) {
-  registry.register<AdminIncidentRouteContract>(
-    (contract) => open(AdminCompliancePaths.incidentOf(contract.incidentId)),
-  );
-}

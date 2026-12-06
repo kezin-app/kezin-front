@@ -14,13 +14,13 @@ Future<void> settle(WidgetTester tester) async {
 }
 
 /// Pumps [child] on a wide desktop window with the module's localizations
-/// and a route registry; [registry] is what the screen opens other screens
+/// and a path opener; [opener] is what the screen opens other screens
 /// through.
 Future<void> pumpEventsScreen(
   WidgetTester tester, {
   required Widget child,
   required List<BlocProvider<dynamic>> providers,
-  AdminRouteRegistry? registry,
+  AdminPathOpener? opener,
   Size size = const Size(2200, 2400),
   Locale locale = const Locale('en'),
 }) async {
@@ -28,8 +28,8 @@ Future<void> pumpEventsScreen(
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
-    RepositoryProvider<AdminRouteRegistry>.value(
-      value: registry ?? AdminRouteRegistry(),
+    RepositoryProvider<AdminPathOpener>.value(
+      value: opener ?? AdminPathOpener((_) {}),
       child: MaterialApp(
         theme: KezinTheme.light(),
         locale: locale,

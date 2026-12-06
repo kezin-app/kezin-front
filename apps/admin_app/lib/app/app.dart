@@ -1,16 +1,11 @@
 import 'dart:async';
 
-import 'package:admin_analytics/admin_analytics.dart';
 import 'package:admin_app/src/common/admin_app_localization_x.dart';
 import 'package:admin_app/src/common/config/localization/app_localization_config.dart';
 import 'package:admin_app/src/common/config/router/admin_app_router.dart';
 import 'package:admin_app/src/common/presentation/widgets/admin_debug_overlay.dart';
 import 'package:admin_app/src/common/presentation/widgets/admin_desktop_gate.dart';
 import 'package:admin_auth/admin_auth.dart';
-import 'package:admin_compliance/admin_compliance.dart';
-import 'package:admin_events/admin_events.dart';
-import 'package:admin_moderation/admin_moderation.dart';
-import 'package:admin_users/admin_users.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -34,45 +29,14 @@ class _AppState extends State<App> {
   // the desktop gate builds the content. A `401` from `/v1/admin` is
   // handled by the admin Dio and this bloc (refresh, or the session ends).
   late final StaffSessionBloc _sessionBloc = sl<StaffSessionBloc>();
-  // What modules use to open each other's screens and to show a count on
-  // their sidebar section; modules register theirs when they are built.
-  final AdminRouteRegistry _routeRegistry = AdminRouteRegistry();
+  // What modules use to open each other's screens by path: inside the
+  // mounted shell (only its content changes, the sidebar stays), and Back
+  // returns to the queue or to the case the user came from.
+  late final AdminPathOpener _pathOpener = AdminPathOpener(
+    _appRouter.openInShell,
+  );
+  // What modules use to show a count on their sidebar section.
   final AdminSectionBadges _sectionBadges = AdminSectionBadges();
-
-  @override
-  void initState() {
-    super.initState();
-    // The moderation module opens a case, a case group and an invitation
-    // file through the registry. They open inside the mounted shell (only
-    // its content changes, the sidebar stays) and Back returns to the queue
-    // or to the case the user came from.
-    registerAdminModerationRoutes(
-      _routeRegistry,
-      (path) => unawaited(_appRouter.openInShell(path)),
-    );
-    // The users module opens a user's profile from a search row, a case or
-    // an event the same way.
-    registerAdminUsersRoutes(
-      _routeRegistry,
-      (path) => unawaited(_appRouter.openInShell(path)),
-    );
-    // The events module opens the staff card of an event, for a case or a
-    // profile that links to it.
-    registerAdminEventsRoutes(
-      _routeRegistry,
-      (path) => unawaited(_appRouter.openInShell(path)),
-    );
-    // The compliance module opens an incident from a staff alert.
-    registerAdminComplianceRoutes(
-      _routeRegistry,
-      (path) => unawaited(_appRouter.openInShell(path)),
-    );
-    // The metrics module opens the users from Kazakhstan the same way.
-    registerAdminAnalyticsRoutes(
-      _routeRegistry,
-      (path) => unawaited(_appRouter.openInShell(path)),
-    );
-  }
 
   @override
   void dispose() {
@@ -89,7 +53,7 @@ class _AppState extends State<App> {
     providers: [
       BlocProvider.value(value: _navigationBloc),
       BlocProvider.value(value: _sessionBloc),
-      RepositoryProvider.value(value: _routeRegistry),
+      RepositoryProvider.value(value: _pathOpener),
       RepositoryProvider.value(value: _sectionBadges),
     ],
     child: CoreNavigationListener(

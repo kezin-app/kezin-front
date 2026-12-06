@@ -24,8 +24,8 @@ class InvitationFileOverviewSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final contract = AdminUserProfileRouteContract(
-      userId: file.sender.userId,
+    final profilePath = AdminUsersPaths.profileOf(
+      file.sender.userId,
       caseId: file.reports.firstOrNull?.caseId,
     );
     final decision = file.decision;
@@ -70,17 +70,16 @@ class InvitationFileOverviewSection extends StatelessWidget {
                 ),
             ],
           ),
-          if (context.canOpenAdminRoute(contract))
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: KezinButton(
-                label: l10n.inviteFileOpenProfile,
-                type: KezinButtonType.outlined,
-                size: KezinButtonSize.small,
-                expand: false,
-                onPressed: () => context.openAdminRoute(contract),
-              ),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: KezinButton(
+              label: l10n.inviteFileOpenProfile,
+              type: KezinButtonType.outlined,
+              size: KezinButtonSize.small,
+              expand: false,
+              onPressed: () => context.openAdminPath(profilePath),
             ),
+          ),
         ],
       ),
     );

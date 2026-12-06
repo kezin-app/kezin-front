@@ -70,7 +70,9 @@ void main() {
         providers: [
           BlocProvider<StaffSessionBloc>.value(value: sessionBloc),
           BlocProvider(create: (_) => CoreNavigationBloc()),
-          RepositoryProvider(create: (_) => AdminRouteRegistry()),
+          RepositoryProvider(
+            create: (_) => AdminPathOpener(router.openInShell),
+          ),
           RepositoryProvider(create: (_) => AdminSectionBadges()),
         ],
         child: MaterialApp.router(

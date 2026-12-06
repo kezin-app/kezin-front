@@ -30,14 +30,14 @@ Future<void> _settle(WidgetTester tester) async {
 
 void main() {
   late _MockList listCases;
-  late AdminRouteRegistry registry;
+  late List<String> opened;
   const query = CaseListQuery.group('group-1');
 
   setUpAll(() => registerFallbackValue(const ListCasesParams(query: query)));
 
   setUp(() {
     listCases = _MockList();
-    registry = AdminRouteRegistry();
+    opened = [];
   });
 
   void answer(Either<Failure, CaseListPage> result) =>
@@ -52,7 +52,7 @@ void main() {
     addTearDown(bloc.close);
     await tester.pumpWidget(
       RepositoryProvider.value(
-        value: registry,
+        value: AdminPathOpener(opened.add),
         child: MaterialApp(
           theme: KezinTheme.light(),
           locale: const Locale('en'),
@@ -121,13 +121,11 @@ void main() {
   testWidgets('a row opens its case, with the mouse and the keyboard', (
     tester,
   ) async {
-    final opened = <AdminRouteContract>[];
-    registry.register<AdminCaseRouteContract>(opened.add);
     answer(Right(caseListPage([caseListItem('1'), caseListItem('2')])));
     await pump(tester);
 
     await tester.tap(find.text('C-2'));
-    expect(opened.last, const AdminCaseRouteContract(caseId: 'case-2'));
+    expect(opened.last, AdminModerationPaths.caseOf('case-2'));
 
     Focus.of(tester.element(find.text('Aigerim').first)).requestFocus();
     await tester.pump();

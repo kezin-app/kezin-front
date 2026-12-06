@@ -1,9 +1,9 @@
 import 'package:admin_auth/admin_auth.dart';
-import 'package:admin_moderation/admin_moderation.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared/admin_navigation.dart';
 
 import '../../../../../../modules/design_system/test/support/package_assets.dart';
 import '../../../support/shell_harness.dart';

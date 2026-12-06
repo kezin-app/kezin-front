@@ -1,5 +1,6 @@
 import 'package:admin_api/admin_api.dart' show AdminApiFailure;
 import 'package:admin_moderation/gen/l10n/admin_moderation_localizations.dart';
+import 'package:admin_moderation/src/common/config/constants/admin_moderation_navigation_paths.dart';
 import 'package:admin_moderation/src/features/staff_alerts/domain/entities/staff_alert.dart';
 import 'package:core/core.dart';
 import 'package:shared/admin_navigation.dart';
@@ -24,22 +25,20 @@ extension StaffAlertTypeLabelX on StaffAlertType {
 }
 
 extension StaffAlertLinkX on StaffAlertLink {
-  /// The route this link opens for [objectId]; null when the alert has no
-  /// object that route needs.
-  AdminRouteContract? contract(String? objectId) => switch (this) {
-    StaffAlertLink.caseItem when objectId != null => AdminCaseRouteContract(
-      caseId: objectId,
-    ),
+  /// The path this link opens for [objectId]; null when the alert has no
+  /// object that path needs.
+  String? path(String? objectId) => switch (this) {
+    StaffAlertLink.caseItem when objectId != null =>
+      AdminModerationPaths.caseOf(objectId),
     StaffAlertLink.caseGroup when objectId != null =>
-      AdminCaseGroupRouteContract(caseGroupId: objectId),
-    StaffAlertLink.incident when objectId != null => AdminIncidentRouteContract(
-      incidentId: objectId,
+      AdminModerationNavigationPaths.groupOf(objectId),
+    StaffAlertLink.incident when objectId != null =>
+      AdminCompliancePaths.incidentOf(objectId),
+    StaffAlertLink.user when objectId != null => AdminUsersPaths.profileOf(
+      objectId,
     ),
-    StaffAlertLink.user when objectId != null => AdminUserProfileRouteContract(
-      userId: objectId,
-    ),
-    StaffAlertLink.userCount => const AdminKzUserCountRouteContract(),
-    StaffAlertLink.ageReviews => const AdminAgeReviewsRouteContract(),
+    StaffAlertLink.userCount => AdminAnalyticsPaths.userCounts,
+    StaffAlertLink.ageReviews => AdminModerationNavigationPaths.ageReviews,
     _ => null,
   };
 

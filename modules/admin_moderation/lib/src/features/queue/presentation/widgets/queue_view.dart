@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:admin_moderation/src/common/config/constants/admin_moderation_navigation_paths.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/admin_moderation_context_x.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/report_time_formatter.dart';
 import 'package:admin_moderation/src/features/queue/domain/entities/queue_item.dart';
@@ -85,25 +86,24 @@ class _QueueViewState extends State<QueueView> {
   );
 
   void _open(QueueItem item) {
-    final contract = _contractOf(item);
-    if (contract != null && context.canOpenAdminRoute(contract)) {
-      context.openAdminRoute(contract);
+    final path = _pathOf(item);
+    if (path != null) {
+      context.openAdminPath(path);
       return;
     }
     KezinSnackbar.show(context, message: context.l10n.queueOpenUnavailable);
   }
 
-  static AdminRouteContract? _contractOf(QueueItem item) {
+  static String? _pathOf(QueueItem item) {
     final caseId = item.caseId;
     final groupId = item.caseGroupId;
     return switch (item.itemKind) {
-      QueueItemKind.singleCase when caseId != null => AdminCaseRouteContract(
-        caseId: caseId,
-      ),
+      QueueItemKind.singleCase when caseId != null =>
+        AdminModerationPaths.caseOf(caseId),
       QueueItemKind.caseGroup when groupId != null =>
-        AdminCaseGroupRouteContract(caseGroupId: groupId),
+        AdminModerationNavigationPaths.groupOf(groupId),
       QueueItemKind.invitationFile when groupId != null =>
-        AdminInvitationFileRouteContract(groupId: groupId),
+        AdminModerationNavigationPaths.fileOf(groupId),
       _ => null,
     };
   }
@@ -250,27 +250,25 @@ class _QueueTableState extends State<_QueueTable> {
                 ? null
                 : () => bloc.add(const QueueRefreshedEvent()),
           ),
-          if (context.canOpenAdminRoute(const AdminAgeReviewsRouteContract()))
-            KezinButton(
-              label: l10n.queueAgeReviews,
-              type: KezinButtonType.outlined,
-              onPressed: () =>
-                  context.openAdminRoute(const AdminAgeReviewsRouteContract()),
+          KezinButton(
+            label: l10n.queueAgeReviews,
+            type: KezinButtonType.outlined,
+            onPressed: () => context.openAdminPath(
+              AdminModerationNavigationPaths.ageReviews,
             ),
-          if (context.canOpenAdminRoute(const AdminStaffAlertsRouteContract()))
-            KezinButton(
-              label: l10n.queueStaffAlerts,
-              type: KezinButtonType.outlined,
-              onPressed: () =>
-                  context.openAdminRoute(const AdminStaffAlertsRouteContract()),
-            ),
-          if (context.canOpenAdminRoute(const AdminStopWordsRouteContract()))
-            KezinButton(
-              label: l10n.queueStopWords,
-              type: KezinButtonType.outlined,
-              onPressed: () =>
-                  context.openAdminRoute(const AdminStopWordsRouteContract()),
-            ),
+          ),
+          KezinButton(
+            label: l10n.queueStaffAlerts,
+            type: KezinButtonType.outlined,
+            onPressed: () =>
+                context.openAdminPath(AdminModerationNavigationPaths.alerts),
+          ),
+          KezinButton(
+            label: l10n.queueStopWords,
+            type: KezinButtonType.outlined,
+            onPressed: () =>
+                context.openAdminPath(AdminModerationNavigationPaths.stopWords),
+          ),
           KezinButton(
             label: active == 0
                 ? l10n.queueFilters

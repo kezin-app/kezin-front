@@ -45,8 +45,7 @@ void main() {
   late _MockList list;
   late _MockMark mark;
   late AdminSectionBadges badges;
-  late AdminRouteRegistry registry;
-  late List<AdminRouteContract> opened;
+  late List<String> opened;
 
   setUpAll(() {
     registerFallbackValue(const ListStaffAlertsParams());
@@ -57,12 +56,7 @@ void main() {
     list = _MockList();
     mark = _MockMark();
     badges = AdminSectionBadges();
-    registry = AdminRouteRegistry();
     opened = [];
-    registry
-      ..register<AdminCaseRouteContract>(opened.add)
-      ..register<AdminKzUserCountRouteContract>(opened.add)
-      ..register<AdminIncidentRouteContract>(opened.add);
     addTearDown(badges.dispose);
     when(() => list(any())).thenAnswer(
       (_) async => Right(
@@ -121,7 +115,7 @@ void main() {
           body: MultiRepositoryProvider(
             providers: [
               RepositoryProvider.value(value: badges),
-              RepositoryProvider.value(value: registry),
+              RepositoryProvider.value(value: AdminPathOpener(opened.add)),
             ],
             child: MultiBlocProvider(
               providers: [
@@ -173,15 +167,6 @@ void main() {
     expect(find.widgetWithText(KezinButton, 'Mark as read'), findsOneWidget);
   });
 
-  testWidgets('a link to a screen that is not registered is not shown', (
-    tester,
-  ) async {
-    registry = AdminRouteRegistry()..register<AdminCaseRouteContract>((_) {});
-    await pump(tester);
-    expect(find.widgetWithText(KezinButton, 'Open case'), findsNWidgets(2));
-    expect(find.widgetWithText(KezinButton, 'Open user count'), findsNothing);
-  });
-
   testWidgets('opening an alert marks it read and opens its link', (
     tester,
   ) async {
@@ -189,7 +174,7 @@ void main() {
     await tester.tap(find.widgetWithText(KezinButton, 'Open case').first);
     await _settle(tester);
     verify(() => mark('alert-1')).called(1);
-    expect(opened, [const AdminCaseRouteContract(caseId: 'case-C-1')]);
+    expect(opened, [AdminModerationPaths.caseOf('case-C-1')]);
     // The list reloads after the mark.
     verify(() => list(any())).called(greaterThan(1));
   });
@@ -199,7 +184,7 @@ void main() {
     await tester.tap(find.widgetWithText(KezinButton, 'Open user count'));
     await _settle(tester);
     verify(() => mark('alert-2')).called(1);
-    expect(opened, [const AdminKzUserCountRouteContract()]);
+    expect(opened, [AdminAnalyticsPaths.userCounts]);
   });
 
   testWidgets('mark as read marks without opening anything', (tester) async {
@@ -215,7 +200,7 @@ void main() {
     await tester.tap(find.text('Case overdue'));
     await _settle(tester);
     verifyNever(() => mark('alert-4'));
-    expect(opened, [const AdminCaseRouteContract(caseId: 'case-C-1')]);
+    expect(opened, [AdminModerationPaths.caseOf('case-C-1')]);
   });
 
   testWidgets('a gone alert shows its message and opens nothing', (

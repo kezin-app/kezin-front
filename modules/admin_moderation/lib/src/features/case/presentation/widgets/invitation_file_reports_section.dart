@@ -80,12 +80,8 @@ class _InvitationFileReportsSectionState
               title: l10n.inviteFileReportsEmptyTitle,
               description: l10n.inviteFileReportsEmptyDescription,
             ),
-            onRowTap: (row) {
-              final contract = AdminCaseRouteContract(caseId: row.id);
-              if (context.canOpenAdminRoute(contract)) {
-                context.openAdminRoute(contract);
-              }
-            },
+            onRowTap: (row) =>
+                context.openAdminPath(AdminModerationPaths.caseOf(row.id)),
           ),
         ],
       ),

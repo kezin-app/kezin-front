@@ -46,9 +46,9 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     await ShellHarness.settle(tester);
 
-    harness.registry.open(
-      const AdminEventRouteContract(
-        eventId: '00000000-0000-4000-8000-000000000004',
+    harness.pathOpener.open(
+      AdminEventsPaths.eventOf(
+        '00000000-0000-4000-8000-000000000004',
         caseId: 'case-1',
       ),
     );
@@ -71,9 +71,9 @@ void main() {
     await ShellHarness.settle(tester);
 
     // Hiking to Kok Tobe ended 30 hours ago and was never recorded.
-    harness.registry.open(
-      const AdminEventRouteContract(
-        eventId: '00000000-0000-4000-8000-000000000007',
+    harness.pathOpener.open(
+      AdminEventsPaths.eventOf(
+        '00000000-0000-4000-8000-000000000007',
         caseId: 'case-1',
       ),
     );
