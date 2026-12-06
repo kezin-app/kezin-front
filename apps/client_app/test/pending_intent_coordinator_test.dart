@@ -21,16 +21,14 @@ class _MockResolve extends Mock implements ResolvePendingIntentUseCase {}
 
 class _MockClear extends Mock implements ClearPendingIntentUseCase {}
 
-User _user({UserStatus status = UserStatus.active, bool uploaded = true}) =>
-    User(
-      id: 'user-1',
-      email: 'user@example.com',
-      role: UserRole.user,
-      status: status,
-      isVerified: true,
-      createdAt: DateTime.utc(2026),
-      isUserDataUploaded: uploaded,
-    );
+User _user({UserStatus status = UserStatus.active}) => User(
+  id: 'user-1',
+  email: 'user@example.com',
+  role: UserRole.user,
+  status: status,
+  isVerified: true,
+  createdAt: DateTime.utc(2026),
+);
 
 UserState _stateOf(User? user) =>
     UserState(user: user, status: const StateStatus.success());

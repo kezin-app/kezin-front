@@ -71,16 +71,14 @@ void main() {
   });
 
   group('ResolvePendingIntentUseCase', () {
-    User user({UserStatus status = UserStatus.active, bool uploaded = true}) =>
-        User(
-          id: 'user-1',
-          email: 'user@example.com',
-          role: UserRole.user,
-          status: status,
-          isVerified: true,
-          createdAt: DateTime.utc(2026),
-          isUserDataUploaded: uploaded,
-        );
+    User user({UserStatus status = UserStatus.active}) => User(
+      id: 'user-1',
+      email: 'user@example.com',
+      role: UserRole.user,
+      status: status,
+      isVerified: true,
+      createdAt: DateTime.utc(2026),
+    );
 
     Future<PendingResolution?> resolve([User? forUser]) async {
       final result = await ResolvePendingIntentUseCase(store)(
@@ -109,13 +107,6 @@ void main() {
         },
       );
     }
-
-    test('a user without profile data keeps the intent', () async {
-      expect(await resolve(user(uploaded: false)), const NoPendingResolution());
-
-      verifyNever(() => store.take());
-      verifyNever(() => store.clear());
-    });
 
     test('nothing pending resolves to nothing', () async {
       when(() => store.take()).thenAnswer((_) async => const Right(null));

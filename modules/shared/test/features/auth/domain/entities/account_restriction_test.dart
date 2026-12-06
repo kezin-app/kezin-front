@@ -9,7 +9,6 @@ void main() {
     status: UserStatus.suspended,
     isVerified: true,
     createdAt: DateTime.utc(2026),
-    isUserDataUploaded: true,
   );
 
   test('a user has no restriction until one is added', () {

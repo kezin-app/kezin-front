@@ -33,7 +33,6 @@ void main() {
           status: UserStatus.active,
           isVerified: true,
           createdAt: DateTime.utc(2026),
-          isUserDataUploaded: true,
         ),
         handlers: PendingActionRegistry(),
       ),
@@ -49,7 +48,6 @@ void main() {
       status: UserStatus.active,
       isVerified: true,
       createdAt: DateTime.utc(2026),
-      isUserDataUploaded: true,
     );
     when(() => userBloc.state)
         .thenReturn(UserState(user: user, status: const StateStatus.success()));

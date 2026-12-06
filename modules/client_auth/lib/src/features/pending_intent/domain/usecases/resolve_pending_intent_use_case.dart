@@ -1,6 +1,5 @@
 import 'package:client_auth/src/features/pending_intent/domain/entities/pending_resolution.dart';
 import 'package:core/core.dart';
-import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared/shared.dart';
@@ -45,9 +44,6 @@ class ResolvePendingIntentUseCase
       final cleared = await _store.clear();
       return cleared.map((_) => const NoPendingResolution());
     }
-    // The profile data comes first; the intent waits for the next resolve.
-    if (!user.isUserDataUploaded) return const Right(NoPendingResolution());
-
     final taken = await _store.take();
     return taken.map(
       (intent) => switch (intent) {

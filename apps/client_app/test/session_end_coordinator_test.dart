@@ -65,7 +65,6 @@ UserState _signedInAs(String id) => UserState(
     status: UserStatus.active,
     isVerified: true,
     createdAt: DateTime.utc(2026),
-    isUserDataUploaded: true,
   ),
   status: const StateStatus.success(),
 );
