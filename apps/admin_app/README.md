@@ -27,8 +27,11 @@ flutter run -d chrome --web-port 5173 --dart-define-from-file=config/config.deve
 ### Real backend or fakes
 
 Every admin data source that has a `/v1/admin` endpoint on the backend calls
-it through the generated `admin_api` client. The ones without an endpoint yet
-(see `_bmad-output/implementation-artifacts/config-todos.md`, A5) always run on
+it through the generated `admin_api` client; the place form's cities, districts,
+categories and address search and the analytics category filter read the
+public `/v1/catalogs/*` and `/v1/geo/search` with the same Dio. The few
+without a usable endpoint (web push token registration, assignable staff, see
+`_bmad-output/implementation-artifacts/config-todos.md`, A5) always run on
 their seeded fakes. `USE_FAKE_BACKEND=true` (in the config file or as
 `--dart-define=USE_FAKE_BACKEND=true`) keeps the fakes for every module, for
 offline work and demos; the demo staff accounts are listed in

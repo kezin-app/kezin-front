@@ -1,5 +1,5 @@
+import 'package:admin_analytics/src/common/data/datasources/fake_analytics_category_remote_data_source.dart';
 import 'package:admin_analytics/src/common/data/fakes/fake_analytics_server.dart';
-import 'package:admin_analytics/src/common/data/repositories/analytics_category_repository_impl.dart';
 import 'package:admin_analytics/src/common/domain/entities/analytics_category.dart';
 import 'package:admin_analytics/src/features/metrics/data/datasources/metrics_remote_data_source.dart';
 import 'package:admin_api/admin_api.dart';
@@ -47,7 +47,7 @@ class FakeMetricsRemoteDataSource implements MetricsRemoteDataSource {
 
   List<AdminAnalyticsEventMetric> _events() {
     final now = _now().toUtc();
-    const categories = AnalyticsCategoryRepositoryImpl.seededCategories;
+    const categories = FakeAnalyticsCategoryRemoteDataSource.seededCategories;
     return [
       for (var i = 0; i < seededEvents; i++)
         _event(i, now, categories[i % categories.length]),

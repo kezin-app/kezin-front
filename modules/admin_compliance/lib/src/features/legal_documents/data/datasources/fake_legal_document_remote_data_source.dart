@@ -12,7 +12,10 @@ import 'package:shared/admin_navigation.dart';
 /// and a date at least 10 calendar days ahead, one version per type is
 /// announced at a time, and only the first version of a type is published
 /// at once (BRQ-14 S2, A3, 4.6; D-25).
-@LazySingleton(as: LegalDocumentRemoteDataSource)
+@LazySingleton(
+  as: LegalDocumentRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakeLegalDocumentRemoteDataSource
     implements LegalDocumentRemoteDataSource {
   FakeLegalDocumentRemoteDataSource(AdminStaffSessionContract session)

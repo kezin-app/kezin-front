@@ -1,4 +1,5 @@
 import 'package:admin_api/admin_api.dart';
+import 'package:injectable/injectable.dart';
 
 /// `admin_attendances_get_event_attendance` and
 /// `admin_attendances_create_correction`: answers with the generated
@@ -12,11 +13,13 @@ abstract class AttendanceRemoteDataSource {
   });
 }
 
-/// The data source on the generated `/v1/admin` client. Not registered yet:
-/// the attendances backend does not serve the staff operations, so
-/// `FakeAttendanceRemoteDataSource` serves [AttendanceRemoteDataSource].
-/// When the backend exists, register this one
-/// (`@Singleton(as: AttendanceRemoteDataSource)`) and drop the fake.
+/// The data source on the generated `/v1/admin` client. Registered for
+/// `AdminBackend.realEnvironment`; the seeded fake serves the same interface
+/// for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
+@LazySingleton(
+  as: AttendanceRemoteDataSource,
+  env: [AdminBackend.realEnvironment],
+)
 class AttendanceRemoteDataSourceImpl implements AttendanceRemoteDataSource {
   AttendanceRemoteDataSourceImpl(this._api);
 

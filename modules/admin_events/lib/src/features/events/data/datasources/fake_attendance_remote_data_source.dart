@@ -19,7 +19,10 @@ import 'package:shared/admin_navigation.dart';
 /// removes a participant's record, keeps the correction entry (never edited
 /// or deleted, R6), recomputes the recording status from participant records
 /// only and refuses the cases of BRQ-13 A19-A22 with their error codes.
-@Singleton(as: AttendanceRemoteDataSource)
+@Singleton(
+  as: AttendanceRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakeAttendanceRemoteDataSource implements AttendanceRemoteDataSource {
   FakeAttendanceRemoteDataSource(
     FakeEventStore store,

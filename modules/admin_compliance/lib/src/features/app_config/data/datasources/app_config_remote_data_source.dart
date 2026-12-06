@@ -1,4 +1,5 @@
 import 'package:admin_api/admin_api.dart';
+import 'package:injectable/injectable.dart';
 
 /// The `admin_app_configs_*` operations of the app versions and the map:
 /// answers with the generated client's types or throws what it throws (a
@@ -18,11 +19,13 @@ abstract class AppConfigRemoteDataSource {
   );
 }
 
-/// The data source on the generated `/v1/admin` client. Not registered yet:
-/// the app_configs backend does not serve these operations, so
-/// `FakeAppConfigRemoteDataSource` serves [AppConfigRemoteDataSource]. When
-/// the backend exists, register this one
-/// (`@Singleton(as: AppConfigRemoteDataSource)`) and drop the fake.
+/// The data source on the generated `/v1/admin` client. Registered for
+/// `AdminBackend.realEnvironment`; the seeded fake serves the same interface
+/// for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
+@LazySingleton(
+  as: AppConfigRemoteDataSource,
+  env: [AdminBackend.realEnvironment],
+)
 class AppConfigRemoteDataSourceImpl implements AppConfigRemoteDataSource {
   AppConfigRemoteDataSourceImpl(this._api);
 

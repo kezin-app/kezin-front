@@ -1,3 +1,4 @@
+import 'package:admin_api/admin_api.dart';
 import 'package:admin_users/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_users/src/features/user_profile/data/datasources/fake_user_profile_remote_data_source.dart';
 import 'package:admin_users/src/features/user_profile/data/datasources/user_tab_remote_data_source.dart';
@@ -13,7 +14,10 @@ import 'package:injectable/injectable.dart';
 /// events, two pages), user 2 has none, the others a few. A user outside
 /// the seed (any real user) is `USER_NOT_FOUND`, so with the real backend
 /// these tabs show their error state rather than invented rows.
-@LazySingleton(as: UserTabRemoteDataSource)
+@LazySingleton(
+  as: UserTabRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakeUserTabRemoteDataSource implements UserTabRemoteDataSource {
   FakeUserTabRemoteDataSource()
     : this.withClock(DateTime.now, delay: const Duration(milliseconds: 300));

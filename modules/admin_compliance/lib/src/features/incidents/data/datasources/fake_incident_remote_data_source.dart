@@ -16,7 +16,10 @@ import 'package:shared/admin_navigation.dart';
 /// server uses the official calendar). The 75 % alert time and the overdue
 /// flag are set on the seeded incidents the way the server's job would set
 /// them. Every change is kept for the session (BRQ-13 S5, R10, A14, AC11).
-@LazySingleton(as: IncidentRemoteDataSource)
+@LazySingleton(
+  as: IncidentRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakeIncidentRemoteDataSource implements IncidentRemoteDataSource {
   FakeIncidentRemoteDataSource(AdminStaffSessionContract session)
     : this.withClock(
