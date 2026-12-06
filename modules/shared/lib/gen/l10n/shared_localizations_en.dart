@@ -102,9 +102,6 @@ class SharedLocalizationsEn extends SharedLocalizations {
   String get profileChangeAvatar => 'Change profile photo';
 
   @override
-  String get profileUploading => 'Uploading photo';
-
-  @override
   String get profileBack => 'Back';
 
   @override

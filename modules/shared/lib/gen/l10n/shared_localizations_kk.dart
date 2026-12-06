@@ -103,9 +103,6 @@ class SharedLocalizationsKk extends SharedLocalizations {
   String get profileChangeAvatar => 'Профиль фотосын өзгерту';
 
   @override
-  String get profileUploading => 'Фото жүктелуде';
-
-  @override
   String get profileBack => 'Артқа';
 
   @override

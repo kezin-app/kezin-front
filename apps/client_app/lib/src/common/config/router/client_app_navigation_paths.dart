@@ -1,6 +1,5 @@
 abstract final class ClientAppNavigationPaths {
   static const auth = '/auth';
-  static const register = '/register';
   static const blocked = '/blocked';
   static const deletionRequested = '/deletion-requested';
 

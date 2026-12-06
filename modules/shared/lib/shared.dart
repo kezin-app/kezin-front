@@ -47,7 +47,6 @@ export 'src/features/auth/domain/entities/auth_login_request.dart';
 export 'src/features/auth/domain/entities/auth_login_response.dart';
 export 'src/features/auth/domain/entities/auth_verify_request.dart';
 export 'src/features/auth/domain/entities/auth_verify_response.dart';
-export 'src/features/auth/domain/entities/country_dial_code.dart';
 export 'src/features/auth/domain/entities/user.dart';
 export 'src/features/auth/domain/entities/user_device.dart';
 export 'src/features/auth/domain/entities/user_phone_number.dart';

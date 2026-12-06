@@ -89,9 +89,6 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
   String get accountRestrictedSignOut => 'Выйти';
 
   @override
-  String get accountRestrictedAppealUnavailable => 'Обжалование скоро появится';
-
-  @override
   String get userDeletionRequestedTitle => 'Аккаунт ожидает удаления';
 
   @override

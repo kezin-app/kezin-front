@@ -91,10 +91,6 @@
   "@profileChangeAvatar": {
     "description": "Accessibility hint of the avatar in the own Product/Shared/ProfileHeader: it opens the photo actions."
   },
-  "profileUploading": "Uploading photo",
-  "@profileUploading": {
-    "description": "Accessible name of the upload progress on the avatar or cover of Product/Shared/ProfileHeader."
-  },
   "profileBack": "Back",
   "@profileBack": {
     "description": "Accessible name of the Back icon button on the cover of another person's Product/Shared/ProfileHeader."

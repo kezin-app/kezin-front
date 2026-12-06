@@ -102,9 +102,6 @@ class SharedLocalizationsRu extends SharedLocalizations {
   String get profileChangeAvatar => 'Изменить фото профиля';
 
   @override
-  String get profileUploading => 'Загрузка фото';
-
-  @override
   String get profileBack => 'Назад';
 
   @override
