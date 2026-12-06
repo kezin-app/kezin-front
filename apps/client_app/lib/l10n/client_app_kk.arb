@@ -1,9 +1,9 @@
 {
   "@@locale": "kk",
   "mainNavigationFeed": "Лента",
-  "mainNavigationMyEvents": "Менің кездесулерім",
+  "mainNavigationMyEvents": "Кездесулер",
   "mainNavigationCreate": "Құру",
-  "mainNavigationNotifications": "Хабарландырулар",
+  "mainNavigationNotifications": "Хабарлар",
   "mainNavigationProfile": "Профиль",
   "registrationWallRegister": "Тіркелу",
   "registrationWallSignIn": "Аккаунтыңыз бар ма? Кіру",

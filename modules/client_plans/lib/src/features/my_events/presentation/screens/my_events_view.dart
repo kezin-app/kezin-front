@@ -37,46 +37,49 @@ class _MyEventsViewState extends State<MyEventsView> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return Column(
-      children: [
-        KezinTabs(
-          tabs: [
-            KezinTab(label: l10n.planTabUpcoming),
-            KezinTab(label: l10n.planTabPast),
-            KezinTab(label: l10n.planTabSaved),
-          ],
-          selectedIndex: _tab,
-          onChanged: (index) => setState(() => _tab = index),
-          semanticLabel: l10n.planTabsLabel,
-        ),
-        Expanded(
-          child: IndexedStack(
-            index: _tab,
-            children: [
-              _SectionTab(
-                section: PlanSection.upcoming,
-                ownerId: widget.ownerId,
-                emptyTitle: l10n.planUpcomingEmptyTitle,
-                emptyDescription: l10n.planUpcomingEmptyDescription,
-                onFindEvent: widget.onFindEvent,
-              ),
-              _SectionTab(
-                section: PlanSection.past,
-                ownerId: widget.ownerId,
-                emptyTitle: l10n.planPastEmptyTitle,
-                emptyDescription: l10n.planPastEmptyDescription,
-                onFindEvent: widget.onFindEvent,
-              ),
-              BlocProvider(
-                create: (context) =>
-                    context.di<SavedEventsBloc>()
-                      ..add(const SavedEventsEvent.loaded()),
-                child: SavedEventsList(onFindEvent: widget.onFindEvent),
-              ),
+    return SafeArea(
+      bottom: false,
+      child: Column(
+        children: [
+          KezinTabs(
+            tabs: [
+              KezinTab(label: l10n.planTabUpcoming),
+              KezinTab(label: l10n.planTabPast),
+              KezinTab(label: l10n.planTabSaved),
             ],
+            selectedIndex: _tab,
+            onChanged: (index) => setState(() => _tab = index),
+            semanticLabel: l10n.planTabsLabel,
           ),
-        ),
-      ],
+          Expanded(
+            child: IndexedStack(
+              index: _tab,
+              children: [
+                _SectionTab(
+                  section: PlanSection.upcoming,
+                  ownerId: widget.ownerId,
+                  emptyTitle: l10n.planUpcomingEmptyTitle,
+                  emptyDescription: l10n.planUpcomingEmptyDescription,
+                  onFindEvent: widget.onFindEvent,
+                ),
+                _SectionTab(
+                  section: PlanSection.past,
+                  ownerId: widget.ownerId,
+                  emptyTitle: l10n.planPastEmptyTitle,
+                  emptyDescription: l10n.planPastEmptyDescription,
+                  onFindEvent: widget.onFindEvent,
+                ),
+                BlocProvider(
+                  create: (context) =>
+                      context.di<SavedEventsBloc>()
+                        ..add(const SavedEventsEvent.loaded()),
+                  child: SavedEventsList(onFindEvent: widget.onFindEvent),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

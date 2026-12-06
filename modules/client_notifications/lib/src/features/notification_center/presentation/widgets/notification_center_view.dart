@@ -123,48 +123,84 @@ class _Header extends StatelessWidget {
       KezinSpacing.spacing8,
       KezinSpacing.spacing8,
     ),
-    // The actions follow the title on its line and move under it when
-    // they do not fit (200 % text on a phone width, NFR-06).
-    child: Wrap(
-      alignment: WrapAlignment.spaceBetween,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        Semantics(
-          header: true,
-          child: Text(
-            context.l10n.notificationsTitle,
-            style: context.kezinText.headlineSmall,
+    child: MediaQuery.textScalerOf(context).scale(1) >= _stackedTextScale
+        // At large text the actions move under the title, at the end edge
+        // (200 % text on a phone width, NFR-06).
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const _HeaderTitle(),
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: _HeaderActions(canMarkAll: canMarkAll),
+              ),
+            ],
+          )
+        // The title keeps its natural width and the actions take the rest,
+        // pinned to the end edge; the mark-all label ellipsizes when a long
+        // title (Kazakh) leaves little room.
+        : Row(
+            children: [
+              const _HeaderTitle(),
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: _HeaderActions(canMarkAll: canMarkAll),
+                ),
+              ),
+            ],
           ),
-        ),
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // The label ellipsizes rather than overflow the line.
-            Flexible(
-              child: KezinButton(
-                label: context.l10n.notificationsMarkAllRead,
-                type: KezinButtonType.text,
-                size: KezinButtonSize.small,
-                expand: false,
-                onPressed: canMarkAll
-                    ? () => context.read<NotificationCenterBloc>().add(
-                        const NotificationsMarkAllPressed(),
-                      )
-                    : null,
-              ),
-            ),
-            KezinIconButton(
-              icon: KezinIcons.settings,
-              semanticLabel: context.l10n.notificationSettingsOpen,
-              type: KezinButtonType.text,
-              onPressed: () => unawaited(
-                context.router.pushPath(ClientNotificationsPaths.settings),
-              ),
-            ),
-          ],
-        ),
-      ],
+  );
+}
+
+/// Text scale from which the header actions stack under the title.
+const double _stackedTextScale = 1.5;
+
+class _HeaderTitle extends StatelessWidget {
+  const _HeaderTitle();
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    header: true,
+    child: Text(
+      context.l10n.notificationsTitle,
+      style: context.kezinText.headlineSmall,
     ),
+  );
+}
+
+class _HeaderActions extends StatelessWidget {
+  const _HeaderActions({required this.canMarkAll});
+
+  final bool canMarkAll;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      // The label ellipsizes rather than overflow the line.
+      Flexible(
+        child: KezinButton(
+          label: context.l10n.notificationsMarkAllRead,
+          type: KezinButtonType.text,
+          size: KezinButtonSize.small,
+          expand: false,
+          onPressed: canMarkAll
+              ? () => context.read<NotificationCenterBloc>().add(
+                  const NotificationsMarkAllPressed(),
+                )
+              : null,
+        ),
+      ),
+      KezinIconButton(
+        icon: KezinIcons.settings,
+        semanticLabel: context.l10n.notificationSettingsOpen,
+        type: KezinButtonType.text,
+        onPressed: () => unawaited(
+          context.router.pushPath(ClientNotificationsPaths.settings),
+        ),
+      ),
+    ],
   );
 }
 

@@ -15,13 +15,13 @@ class ClientAppLocalizationsKk extends ClientAppLocalizations {
   String get mainNavigationFeed => 'Лента';
 
   @override
-  String get mainNavigationMyEvents => 'Менің кездесулерім';
+  String get mainNavigationMyEvents => 'Кездесулер';
 
   @override
   String get mainNavigationCreate => 'Құру';
 
   @override
-  String get mainNavigationNotifications => 'Хабарландырулар';
+  String get mainNavigationNotifications => 'Хабарлар';
 
   @override
   String get mainNavigationProfile => 'Профиль';

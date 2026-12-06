@@ -98,7 +98,7 @@ class KezinVerticalNavigationItem extends StatelessWidget {
           const SizedBox(height: KezinSpacing.spacing4),
           Text(
             label,
-            maxLines: 1,
+            maxLines: 2,
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,
             style: context.kezinText.labelMedium?.copyWith(color: labelColor),
