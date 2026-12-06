@@ -116,14 +116,16 @@ import 'package:client_auth/src/features/pending_intent/domain/usecases/save_pen
     as _i517;
 import 'package:client_auth/src/features/registration/data/api/kezin_registration_api.dart'
     as _i1057;
+import 'package:client_auth/src/features/registration/data/datasources/legal_documents_remote_data_source.dart'
+    as _i124;
 import 'package:client_auth/src/features/registration/data/datasources/registration_remote_data_source.dart'
     as _i740;
 import 'package:client_auth/src/features/registration/data/di/registration_api_module.dart'
     as _i603;
+import 'package:client_auth/src/features/registration/data/repositories/legal_documents_repository_impl.dart'
+    as _i320;
 import 'package:client_auth/src/features/registration/data/repositories/registration_repository_impl.dart'
     as _i68;
-import 'package:client_auth/src/features/registration/data/repositories/static_legal_documents_repository.dart'
-    as _i557;
 import 'package:client_auth/src/features/registration/domain/repositories/legal_documents_repository.dart'
     as _i413;
 import 'package:client_auth/src/features/registration/domain/repositories/registration_repository.dart'
@@ -166,9 +168,6 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
     gh.singleton<_i482.StoreOpener>(() => _i387.UrlLauncherStoreOpener());
     gh.singleton<_i811.PendingIntentStore>(
       () => _i966.LocalPendingIntentStore(gh<_i494.LocalStorage>()),
-    );
-    gh.singleton<_i413.LegalDocumentsRepository>(
-      () => _i557.StaticLegalDocumentsRepository(),
     );
     gh.lazySingleton<_i377.KezinAppConfigApi>(
       () => appConfigApiModule.appConfigApi(
@@ -219,6 +218,15 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
     gh.singleton<_i392.AppConfigRemoteDataSource>(
       () => _i392.AppConfigRemoteDataSourceImpl(gh<_i377.KezinAppConfigApi>()),
     );
+    gh.lazySingleton<_i162.ClearPendingIntentUseCase>(
+      () => _i162.ClearPendingIntentUseCase(gh<_i811.PendingIntentStore>()),
+    );
+    gh.lazySingleton<_i806.ResolvePendingIntentUseCase>(
+      () => _i806.ResolvePendingIntentUseCase(gh<_i811.PendingIntentStore>()),
+    );
+    gh.lazySingleton<_i517.SavePendingIntentUseCase>(
+      () => _i517.SavePendingIntentUseCase(gh<_i811.PendingIntentStore>()),
+    );
     gh.singleton<_i863.RiskAcknowledgmentRemoteDataSource>(
       () => _i863.RiskAcknowledgmentRemoteDataSourceImpl(
         gh<_i12.KezinRiskAcknowledgmentApi>(),
@@ -230,21 +238,10 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
     gh.singleton<_i279.AuthRemoteDataSource>(
       () => _i279.AuthRemoteDataSourceImpl(gh<_i300.KezinAuthApi>()),
     );
-    gh.lazySingleton<_i165.LoadRegistrationDataUseCase>(
-      () => _i165.LoadRegistrationDataUseCase(
-        gh<_i413.LegalDocumentsRepository>(),
-        gh<_i811.CatalogRepository>(),
-        gh<_i811.GuestChoicesStore>(),
+    gh.singleton<_i124.LegalDocumentsRemoteDataSource>(
+      () => _i124.LegalDocumentsRemoteDataSourceImpl(
+        gh<_i1057.KezinRegistrationApi>(),
       ),
-    );
-    gh.lazySingleton<_i162.ClearPendingIntentUseCase>(
-      () => _i162.ClearPendingIntentUseCase(gh<_i811.PendingIntentStore>()),
-    );
-    gh.lazySingleton<_i806.ResolvePendingIntentUseCase>(
-      () => _i806.ResolvePendingIntentUseCase(gh<_i811.PendingIntentStore>()),
-    );
-    gh.lazySingleton<_i517.SavePendingIntentUseCase>(
-      () => _i517.SavePendingIntentUseCase(gh<_i811.PendingIntentStore>()),
     );
     gh.singleton<_i258.RiskAcknowledgmentRepository>(
       () => _i14.RiskAcknowledgmentRepositoryImpl(
@@ -287,14 +284,6 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
         gh<_i494.DeviceInfoService>(),
       ),
     );
-    gh.lazySingleton<_i773.SignInWithGoogleUseCase>(
-      () => _i773.SignInWithGoogleUseCase(
-        gh<_i509.GoogleIdentityProvider>(),
-        gh<_i296.AuthRepository>(),
-        gh<_i811.RegistrationTokenHolder>(),
-        gh<_i811.AccountRestrictionHolder>(),
-      ),
-    );
     gh.lazySingleton<_i359.AcceptRiskAcknowledgmentUseCase>(
       () => _i359.AcceptRiskAcknowledgmentUseCase(
         gh<_i258.RiskAcknowledgmentRepository>(),
@@ -303,6 +292,18 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i101.GetRiskAcknowledgmentUseCase>(
       () => _i101.GetRiskAcknowledgmentUseCase(
         gh<_i258.RiskAcknowledgmentRepository>(),
+      ),
+    );
+    gh.singleton<_i413.LegalDocumentsRepository>(
+      () => _i320.LegalDocumentsRepositoryImpl(
+        gh<_i124.LegalDocumentsRemoteDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i165.LoadRegistrationDataUseCase>(
+      () => _i165.LoadRegistrationDataUseCase(
+        gh<_i413.LegalDocumentsRepository>(),
+        gh<_i811.CatalogRepository>(),
+        gh<_i811.GuestChoicesStore>(),
       ),
     );
     gh.lazySingleton<_i858.RequestSmsCodeUseCase>(
@@ -337,6 +338,14 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
         gh<_i494.DeviceInfoService>(),
       ),
     );
+    gh.lazySingleton<_i773.SignInWithGoogleUseCase>(
+      () => _i773.SignInWithGoogleUseCase(
+        gh<_i509.GoogleIdentityProvider>(),
+        gh<_i296.AuthRepository>(),
+        gh<_i811.RegistrationTokenHolder>(),
+        gh<_i811.AccountRestrictionHolder>(),
+      ),
+    );
     gh.lazySingleton<_i631.SignInWithAppleUseCase>(
       () => _i631.SignInWithAppleUseCase(
         gh<_i585.AppleIdentityProvider>(),
@@ -364,27 +373,6 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
       ),
     );
     gh.factoryParam<
-      _i216.AuthCodeBloc,
-      _i637.PhoneNumber,
-      _i369.SmsCodeRequest
-    >(
-      (
-        phone,
-        request,
-      ) => _i216.AuthCodeBloc(
-        gh<_i1036.VerifySmsCodeUseCase>(),
-        gh<_i858.RequestSmsCodeUseCase>(),
-        phone,
-        request,
-      ),
-    );
-    gh.lazySingleton<_i207.RegisterUserUseCase>(
-      () => _i207.RegisterUserUseCase(
-        gh<_i961.RegistrationRepository>(),
-        gh<_i811.RegistrationTokenHolder>(),
-      ),
-    );
-    gh.factoryParam<
       _i474.PhoneVerificationLinkBloc,
       _i869.PhoneLinkRequired,
       dynamic
@@ -400,10 +388,30 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i39.ResolveOutageUseCase>(
       () => _i39.ResolveOutageUseCase(gh<_i766.LoadMaintenanceUseCase>()),
     );
+    gh.lazySingleton<_i207.RegisterUserUseCase>(
+      () => _i207.RegisterUserUseCase(
+        gh<_i961.RegistrationRepository>(),
+        gh<_i811.RegistrationTokenHolder>(),
+      ),
+    );
     gh.factory<_i262.RegistrationBloc>(
       () => _i262.RegistrationBloc(
         gh<_i165.LoadRegistrationDataUseCase>(),
         gh<_i207.RegisterUserUseCase>(),
+      ),
+    );
+    gh.factoryParam<
+      _i91.RiskAcknowledgmentBloc,
+      _i811.AcknowledgmentKind,
+      dynamic
+    >(
+      (
+        kind,
+        _,
+      ) => _i91.RiskAcknowledgmentBloc(
+        kind,
+        gh<_i101.GetRiskAcknowledgmentUseCase>(),
+        gh<_i359.AcceptRiskAcknowledgmentUseCase>(),
       ),
     );
     gh.factory<_i131.MaintenanceBloc>(
@@ -434,25 +442,26 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
         gh<_i773.SignInWithGoogleUseCase>(),
       ),
     );
-    gh.factoryParam<
-      _i91.RiskAcknowledgmentBloc,
-      _i811.AcknowledgmentKind,
-      dynamic
-    >(
-      (
-        kind,
-        _,
-      ) => _i91.RiskAcknowledgmentBloc(
-        kind,
-        gh<_i101.GetRiskAcknowledgmentUseCase>(),
-        gh<_i359.AcceptRiskAcknowledgmentUseCase>(),
-      ),
-    );
     gh.factory<_i986.AppUpdateBloc>(
       () => _i986.AppUpdateBloc(
         gh<_i1044.LoadAppUpdateUseCase>(),
         gh<_i1071.DismissAppUpdateUseCase>(),
         gh<_i664.OpenStoreUseCase>(),
+      ),
+    );
+    gh.factoryParam<
+      _i216.AuthCodeBloc,
+      _i637.PhoneNumber,
+      _i369.SmsCodeRequest
+    >(
+      (
+        phone,
+        request,
+      ) => _i216.AuthCodeBloc(
+        gh<_i1036.VerifySmsCodeUseCase>(),
+        gh<_i858.RequestSmsCodeUseCase>(),
+        phone,
+        request,
       ),
     );
   }

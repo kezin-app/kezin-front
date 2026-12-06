@@ -4,9 +4,8 @@ import 'package:client_attendance/src/common/domain/entities/roster_item.dart';
 import 'package:client_attendance/src/common/domain/entities/scan_result.dart';
 import 'package:core/core.dart';
 
-/// The `attendances_*` operations of the `/v1` contract (BRQ-06). The
-/// attendances backend module is not built yet; the implementation talks to
-/// the generated client and the screens do not change when it exists.
+/// The `attendances_*` operations of the `/v1` contract (BRQ-06); the
+/// implementation talks to the generated client.
 abstract interface class AttendanceRepository {
   /// The event's QR code (Organizer only).
   FutureEither<EventQrCode> getQrCode(String eventId);

@@ -214,14 +214,14 @@ void main() {
           ],
           cities: const [
             CatalogCity(
-              id: SeededCatalogRepository.almatyId,
+              id: '2a28dc09-fb56-53ec-ad97-5bca5d84256a',
               slug: 'almaty',
               name: 'Almaty',
               isDefault: true,
             ),
           ],
           categories: const [],
-          defaultCityId: SeededCatalogRepository.almatyId,
+          defaultCityId: '2a28dc09-fb56-53ec-ad97-5bca5d84256a',
         ),
       ),
     );
