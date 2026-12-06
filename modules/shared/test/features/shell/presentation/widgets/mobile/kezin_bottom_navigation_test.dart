@@ -66,10 +66,28 @@ void main() {
   );
 
   group('layout', () {
-    testWidgets('440 wide: 408 bar 16 from the edges, 108 high, ⊕ centred', (
+    testWidgets('a label that wraps to two lines makes the bar taller', (
       tester,
     ) async {
       await pumpBar(tester);
+      expect(background(tester).height, greaterThan(108));
+    });
+
+    testWidgets('440 wide: 408 bar 16 from the edges, 108 high, ⊕ centred', (
+      tester,
+    ) async {
+      // One-line labels: the bar keeps the 108 of the Figma frame.
+      await pumpBar(
+        tester,
+        destinations: [
+          for (final (index, destination) in mainDestinations().indexed)
+            KezinNavigationDestination(
+              label: const ['Лента', 'Планы', 'Пуши', 'Я'][index],
+              icon: destination.icon,
+              selectedIcon: destination.selectedIcon,
+            ),
+        ],
+      );
       final rect = background(tester);
       expect(rect, const Rect.fromLTWH(16, 900 - 16 - 108, 408, 108));
       final decoration =
