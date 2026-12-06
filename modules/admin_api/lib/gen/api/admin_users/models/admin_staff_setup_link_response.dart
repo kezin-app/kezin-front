@@ -2,7 +2,7 @@
 
 class AdminStaffSetupLinkResponse {
   const AdminStaffSetupLinkResponse({
-    /// One-time password setup link; shown once, only its hash is stored.
+    /// One-time password setup link `<admin origin>/#/sign-in/password-setup?token=<setup token>`; shown once, only its hash is stored.
     required this.setupUrl,
     required this.expiresAt,
   });
@@ -17,7 +17,7 @@ class AdminStaffSetupLinkResponse {
     );
   }
 
-  /// One-time password setup link; shown once, only its hash is stored.
+  /// One-time password setup link `<admin origin>/#/sign-in/password-setup?token=<setup token>`; shown once, only its hash is stored.
   final String setupUrl;
 
   final DateTime expiresAt;
