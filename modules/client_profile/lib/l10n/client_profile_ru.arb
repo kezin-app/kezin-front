@@ -37,7 +37,6 @@
   "accountRestrictedCheckAgain": "Проверить снова",
   "accountRestrictedAppeal": "Обжаловать",
   "accountRestrictedSignOut": "Выйти",
-  "accountRestrictedAppealUnavailable": "Обжалование скоро появится",
   "userDeletionRequestedTitle": "Аккаунт ожидает удаления",
   "userDeletionRequestedMessage": "Этот аккаунт поставлен на удаление, поэтому войти в него нельзя.",
   "userDeletionRequestedDueOn": "Он будет удалён {date}.",

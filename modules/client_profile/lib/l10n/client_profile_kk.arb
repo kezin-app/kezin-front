@@ -37,7 +37,6 @@
   "accountRestrictedCheckAgain": "Қайта тексеру",
   "accountRestrictedAppeal": "Шағымдану",
   "accountRestrictedSignOut": "Шығу",
-  "accountRestrictedAppealUnavailable": "Шағымдану жақын арада қолжетімді болады",
   "userDeletionRequestedTitle": "Аккаунт жоюды күтіп тұр",
   "userDeletionRequestedMessage": "Бұл аккаунт жоюға жоспарланған, сондықтан оған кіру мүмкін емес.",
   "userDeletionRequestedDueOn": "Ол {date} жойылады.",

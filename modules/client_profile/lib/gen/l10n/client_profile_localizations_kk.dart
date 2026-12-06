@@ -89,10 +89,6 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
   String get accountRestrictedSignOut => 'Шығу';
 
   @override
-  String get accountRestrictedAppealUnavailable =>
-      'Шағымдану жақын арада қолжетімді болады';
-
-  @override
   String get userDeletionRequestedTitle => 'Аккаунт жоюды күтіп тұр';
 
   @override

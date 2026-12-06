@@ -236,12 +236,6 @@ abstract class ClientProfileLocalizations {
   /// **'Sign out'**
   String get accountRestrictedSignOut;
 
-  /// No description provided for @accountRestrictedAppealUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Appeals will be available soon'**
-  String get accountRestrictedAppealUnavailable;
-
   /// No description provided for @userDeletionRequestedTitle.
   ///
   /// In en, this message translates to:
