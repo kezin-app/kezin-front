@@ -12,7 +12,10 @@ import 'package:shared/admin_navigation.dart';
 /// (`REPORT_CASE_NOT_FOUND`) and keeps the record in [FakePoliceReports], so
 /// the fake case lists it. A record is never changed or removed (BRQ-13 A9,
 /// R6).
-@Singleton(as: PoliceReportRemoteDataSource)
+@Singleton(
+  as: PoliceReportRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakePoliceReportRemoteDataSource implements PoliceReportRemoteDataSource {
   FakePoliceReportRemoteDataSource(
     CaseRemoteDataSource cases,

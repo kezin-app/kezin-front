@@ -150,6 +150,27 @@ class _QueueTableState extends State<_QueueTable> {
   Map<String, QueueItem> _byId = const {};
   List<QueueItem>? _builtFrom;
   Locale? _builtLocale;
+  DateTime? _builtNow;
+
+  /// The time of the last minute tick: relative deadline texts ("in 3
+  /// days", "2 hours overdue") follow it between loads.
+  DateTime? _tickedAt;
+  Timer? _ticker;
+
+  @override
+  void initState() {
+    super.initState();
+    _ticker = Timer.periodic(
+      const Duration(seconds: 60),
+      (_) => setState(() => _tickedAt = DateTime.now()),
+    );
+  }
+
+  @override
+  void dispose() {
+    _ticker?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -159,13 +180,22 @@ class _QueueTableState extends State<_QueueTable> {
     final locale = Localizations.localeOf(context);
     // Rows are rebuilt only for new items or a new language: the table keys
     // its rows by identity, so a stable list keeps keyboard focus.
-    if (!identical(_builtFrom, state.items) || _builtLocale != locale) {
+    final loadedAt = state.loadedAt;
+    final tickedAt = _tickedAt;
+    final now =
+        tickedAt != null && (loadedAt == null || tickedAt.isAfter(loadedAt))
+        ? tickedAt
+        : loadedAt ?? DateTime.now();
+    if (!identical(_builtFrom, state.items) ||
+        _builtLocale != locale ||
+        _builtNow != now) {
       _builtFrom = state.items;
       _builtLocale = locale;
+      _builtNow = now;
       _byId = {for (final item in state.items) item.id: item};
       _rows = QueueRowMapper(
         l10n: l10n,
-        now: state.loadedAt ?? DateTime.now(),
+        now: now,
       ).rows(state.items);
     }
     final loading = state.status.isLoading;

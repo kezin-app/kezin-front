@@ -191,7 +191,11 @@ class CaseView extends StatelessWidget {
               tone: KezinSnackbarTone.error,
             );
           } else if (assigned != null && state.status is SuccessStateStatus) {
-            context.read<CaseBloc>().add(CaseReplacedEvent(assigned));
+            // The answer shows at once; the reload brings the rest of the
+            // case (history, deadlines) the assignment changed.
+            context.read<CaseBloc>()
+              ..add(CaseReplacedEvent(assigned))
+              ..add(const CaseRefreshedEvent());
             final assignee = assigned.assignee;
             KezinSnackbar.show(
               context,

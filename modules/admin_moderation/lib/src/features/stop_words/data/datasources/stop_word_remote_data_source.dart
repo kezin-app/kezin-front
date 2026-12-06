@@ -1,4 +1,5 @@
 import 'package:admin_api/admin_api.dart';
+import 'package:injectable/injectable.dart';
 
 /// The four stop-word operations of `/v1/admin/reports/stop-words`: answers
 /// with the generated client's types or throws what it throws (a
@@ -26,11 +27,13 @@ abstract class StopWordRemoteDataSource {
   });
 }
 
-/// The data source on the generated `/v1/admin` client. Not registered yet:
-/// the reports backend does not serve the stop-word operations, so
-/// `FakeStopWordRemoteDataSource` serves [StopWordRemoteDataSource]. When the
-/// backend exists, register this one
-/// (`@Singleton(as: StopWordRemoteDataSource)`) and drop the fake.
+/// The data source on the generated `/v1/admin` client. Registered for
+/// `AdminBackend.realEnvironment`; the seeded fake serves the same interface
+/// for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
+@LazySingleton(
+  as: StopWordRemoteDataSource,
+  env: [AdminBackend.realEnvironment],
+)
 class StopWordRemoteDataSourceImpl implements StopWordRemoteDataSource {
   StopWordRemoteDataSourceImpl(this._api);
 

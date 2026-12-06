@@ -18,7 +18,10 @@ import 'package:injectable/injectable.dart';
 /// legal deadline is the receipt time plus 20 calendar days (BRQ-13 4.3,
 /// §5; Q-ADMIN-REPORTS-1); a staff case is received now and has no reporter
 /// reply (D-21).
-@Singleton(as: CaseRegistrationRemoteDataSource)
+@Singleton(
+  as: CaseRegistrationRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakeCaseRegistrationRemoteDataSource
     implements CaseRegistrationRemoteDataSource {
   FakeCaseRegistrationRemoteDataSource(FakeRegisteredCases registered)

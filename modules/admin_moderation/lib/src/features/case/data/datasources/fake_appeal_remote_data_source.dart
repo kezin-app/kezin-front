@@ -23,7 +23,10 @@ import 'package:shared/admin_navigation.dart';
 /// appealed action reverted, or a lifted automated decision, effective at
 /// once, BRQ-11 AC9); an appeal of a case reply writes none, because the
 /// reviewer then acts on the original case.
-@Singleton(as: AppealRemoteDataSource)
+@Singleton(
+  as: AppealRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakeAppealRemoteDataSource implements AppealRemoteDataSource {
   FakeAppealRemoteDataSource(
     CaseRemoteDataSource cases,

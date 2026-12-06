@@ -13,7 +13,10 @@ import 'package:shared/admin_navigation.dart';
 /// the columns `date,count` only. It refuses a range over 400 days
 /// (`ANALYTICS_RANGE_INVALID`) and every role but an Admin (BRQ-13 S4, A13,
 /// R9, AC10).
-@LazySingleton(as: UserCountsRemoteDataSource)
+@LazySingleton(
+  as: UserCountsRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakeUserCountsRemoteDataSource implements UserCountsRemoteDataSource {
   FakeUserCountsRemoteDataSource(AdminStaffSessionContract session)
     : this.withClock(

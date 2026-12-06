@@ -14,7 +14,10 @@ import 'package:shared/admin_navigation.dart';
 /// (`ADMIN_REPORT_STOP_WORD_NOT_FOUND`, `ADMIN_REPORT_STOP_WORD_ARCHIVED`)
 /// and out-of-range texts (`VALIDATION_ERROR`), and keeps every change for
 /// the session (BRQ-04 S5, R11, A15).
-@Singleton(as: StopWordRemoteDataSource)
+@Singleton(
+  as: StopWordRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakeStopWordRemoteDataSource implements StopWordRemoteDataSource {
   FakeStopWordRemoteDataSource(AdminStaffSessionContract session)
     : this.withClock(

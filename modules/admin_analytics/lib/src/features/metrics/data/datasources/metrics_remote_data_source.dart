@@ -1,4 +1,5 @@
 import 'package:admin_api/admin_api.dart';
+import 'package:injectable/injectable.dart';
 
 /// `admin_analytics_list_weekly_metrics`, `admin_analytics_list_event_metrics`
 /// and `admin_analytics_export_metrics`: answers with the generated client's
@@ -30,11 +31,10 @@ abstract class MetricsRemoteDataSource {
   });
 }
 
-/// The data source on the generated `/v1/admin` client. Not registered yet:
-/// the analytics backend does not serve the metrics, so
-/// `FakeMetricsRemoteDataSource` serves [MetricsRemoteDataSource]. When the
-/// backend exists, register this one
-/// (`@Singleton(as: MetricsRemoteDataSource)`) and drop the fake.
+/// The data source on the generated `/v1/admin` client. Registered for
+/// `AdminBackend.realEnvironment`; the seeded fake serves the same interface
+/// for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
+@LazySingleton(as: MetricsRemoteDataSource, env: [AdminBackend.realEnvironment])
 class MetricsRemoteDataSourceImpl implements MetricsRemoteDataSource {
   MetricsRemoteDataSourceImpl(this._api);
 

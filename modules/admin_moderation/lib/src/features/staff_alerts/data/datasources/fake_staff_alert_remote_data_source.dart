@@ -11,7 +11,10 @@ import 'package:shared/admin_navigation.dart';
 /// roles, the list is newest first, read state is kept per staff member for
 /// the session, and an unknown alert is `ADMIN_STAFF_ALERT_NOT_FOUND`
 /// (BRQ-13 A2, A13, A14, A17; AC3, AC13).
-@LazySingleton(as: StaffAlertRemoteDataSource)
+@LazySingleton(
+  as: StaffAlertRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakeStaffAlertRemoteDataSource implements StaffAlertRemoteDataSource {
   FakeStaffAlertRemoteDataSource(AdminStaffSessionContract session)
     : this.withClock(

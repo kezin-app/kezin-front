@@ -153,6 +153,19 @@ void main() {
     );
   });
 
+  testWidgets('refreshes the relative deadline texts every minute', (
+    tester,
+  ) async {
+    answer(Right(queuePage([queueItem('3')])));
+    await pump(tester);
+    expect(find.text('in 4 days'), findsOneWidget);
+
+    // The loaded time is fixed in the fixture; the tick reads the clock.
+    await tester.pump(const Duration(seconds: 61));
+
+    expect(find.text('in 4 days'), findsNothing);
+  });
+
   testWidgets('shows the empty state', (tester) async {
     answer(Right(queuePage(const [])));
     await pump(tester);

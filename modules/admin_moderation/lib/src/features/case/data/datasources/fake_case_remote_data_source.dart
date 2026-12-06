@@ -28,7 +28,10 @@ import 'package:injectable/injectable.dart';
 /// `ErrorResponse` bodies: `REPORT_CASE_NOT_FOUND` (404),
 /// `ADMIN_REPORT_ASSIGNEE_INVALID` (422) and `ADMIN_REPORT_CASE_CLOSED`
 /// (409). The signed image URLs are placeholders that do not load.
-@Singleton(as: CaseRemoteDataSource)
+@Singleton(
+  as: CaseRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
   FakeCaseRemoteDataSource(
     FakeCaseAssignments assignments,
