@@ -31,8 +31,11 @@ import 'package:material_ui/material_ui.dart';
 /// search bar ([searchPlaceholder]) above the checkboxes that filters
 /// them ([emptyText] when nothing matches); Picker lists them all.
 /// Read-only (or no [onChanged]) shows the chips without removal and
-/// without "Add"; Disabled draws everything at 38 %. Values that are not
-/// among [options] are kept in every change (they have no chip).
+/// without "Add"; Disabled draws everything at 38 %. A value that is not
+/// among [options] is kept in every change and shown as a chip labelled with
+/// its `toString()` after the known ones, so it can be removed. (Combobox and
+/// Select name an unknown value with their `valueLabel`; nothing more is
+/// needed there.)
 class KezinMultiSelect<T extends Object> extends StatefulWidget {
   const KezinMultiSelect({
     required this.label,
@@ -147,9 +150,13 @@ class _KezinMultiSelectState<T extends Object>
   bool get _editable =>
       widget.availability.isEnabled && widget.onChanged != null;
 
+  /// The chosen options in option order, then the values no option has.
   List<KezinSelectOption<T>> get _chosen => [
     for (final option in widget.options)
       if (widget.values.contains(option.value)) option,
+    for (final value in widget.values)
+      if (!widget.options.any((option) => option.value == value))
+        KezinSelectOption<T>(value: value, label: value.toString()),
   ];
 
   void _remove(T value) => widget.onChanged?.call([
