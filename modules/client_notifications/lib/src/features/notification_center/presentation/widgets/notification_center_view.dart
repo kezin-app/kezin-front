@@ -218,21 +218,25 @@ class _Content extends StatelessWidget {
         );
       case NotificationCenterStatus.loading:
       case NotificationCenterStatus.failed:
-        return KezinStateView(
-          type: KezinStateViewType.error,
-          title: context.l10n.notificationsLoadFailedTitle,
-          description: context.l10n.notificationsLoadFailedDescription,
-          actionLabel: context.l10n.notificationsRetry,
-          onAction: () => context.read<NotificationCenterBloc>().add(
-            const NotificationCenterStarted(),
+        return Center(
+          child: KezinStateView(
+            type: KezinStateViewType.error,
+            title: context.l10n.notificationsLoadFailedTitle,
+            description: context.l10n.notificationsLoadFailedDescription,
+            actionLabel: context.l10n.notificationsRetry,
+            onAction: () => context.read<NotificationCenterBloc>().add(
+              const NotificationCenterStarted(),
+            ),
+            actionLoading: state.status == NotificationCenterStatus.loading,
           ),
-          actionLoading: state.status == NotificationCenterStatus.loading,
         );
       case NotificationCenterStatus.ready:
         if (state.items.isEmpty) {
-          return KezinStateView(
-            title: context.l10n.notificationsEmptyTitle,
-            description: context.l10n.notificationsEmptyDescription,
+          return Center(
+            child: KezinStateView(
+              title: context.l10n.notificationsEmptyTitle,
+              description: context.l10n.notificationsEmptyDescription,
+            ),
           );
         }
         return _Groups(items: state.items);
