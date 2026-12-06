@@ -229,6 +229,25 @@ Read and follow the relevant document before changing code in these domains:
   changes, read
   [`docs/agent-guidelines/session-navigation.md`](docs/agent-guidelines/session-navigation.md).
 
+## Navigation paths
+
+Navigation is path-based, where a path makes sense.
+
+- Pass only primitive arguments (`String`, `int`, `bool`) as path or query
+  parameters. Never pass entities, blocs or other objects through a path.
+- Never hardcode a path string in feature or app code. Every path comes from
+  a const class.
+- `modules/shared` holds one const path class per module. It lists only the
+  pages that other modules navigate to.
+- Navigation that stays inside one module uses a const path class in that
+  module's `common`, not exported through its public barrel.
+- List every path in these classes, even one nothing uses yet.
+- The app router reads these constants for its `path:` values, so they are the
+  only source of paths. Do not write a second copy of a path in the router.
+- New cross-module navigation uses paths, not a new `ClientRouteContract` or
+  `ClientRouteRegistry` opener. Existing contracts move to paths when their
+  code is touched.
+
 ## Testing Guidelines
 
 Use `flutter_test` and `mocktail` for test doubles; do not create handwritten
