@@ -15,7 +15,10 @@ import 'package:shared/admin_navigation.dart';
 /// the roles of the contract (Support and, for the export, a moderator).
 /// Every figure is an aggregate: the event id is the only identifier (BRQ-13
 /// R14, AC19).
-@LazySingleton(as: MetricsRemoteDataSource)
+@LazySingleton(
+  as: MetricsRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakeMetricsRemoteDataSource implements MetricsRemoteDataSource {
   FakeMetricsRemoteDataSource(AdminStaffSessionContract session)
     : this.withClock(

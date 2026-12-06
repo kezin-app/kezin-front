@@ -8,6 +8,7 @@ import 'package:admin_auth/src/features/password_setup/presentation/extensions/p
 import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
@@ -42,6 +43,27 @@ class _AdminPasswordSetupScreenState extends State<AdminPasswordSetupScreen> {
   final TextEditingController _passwordController = TextEditingController();
   final TextEditingController _confirmationController = TextEditingController();
   final FocusNode _confirmationFocusNode = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.token != null) {
+      // The bloc already holds the token; the one-time token must not stay
+      // in the address bar or the browser history (BRQ-13 R11).
+      WidgetsBinding.instance.addPostFrameCallback((_) => _hideToken());
+    }
+  }
+
+  void _hideToken() => unawaited(
+    SystemNavigator.routeInformationUpdated(
+      uri: Uri(
+        path:
+            '/${AdminAuthNavigationPaths.signIn}/'
+            '${AdminAuthNavigationPaths.passwordSetup}',
+      ),
+      replace: true,
+    ),
+  );
 
   @override
   void dispose() {

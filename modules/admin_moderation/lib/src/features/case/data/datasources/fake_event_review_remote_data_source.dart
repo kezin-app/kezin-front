@@ -15,7 +15,10 @@ import 'package:injectable/injectable.dart';
 /// `EVENT_NOT_FOUND` (404) for any other id. An event of the seed
 /// auto-approves right after a moderator first read it, so the conflict of
 /// a decision on a published event can be tried (BRQ-13 A1, AC4).
-@Singleton(as: EventReviewRemoteDataSource)
+@Singleton(
+  as: EventReviewRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakeEventReviewRemoteDataSource implements EventReviewRemoteDataSource {
   FakeEventReviewRemoteDataSource(FakeEventReviews reviews)
     : this.withClock(

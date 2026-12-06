@@ -1,4 +1,5 @@
 import 'package:admin_api/admin_api.dart';
+import 'package:injectable/injectable.dart';
 
 /// `admin_analytics_get_funnel` and `admin_analytics_list_counters`: answers
 /// with the generated client's types or throws what it throws (a
@@ -24,11 +25,10 @@ abstract class FunnelRemoteDataSource {
   });
 }
 
-/// The data source on the generated `/v1/admin` client. Not registered yet:
-/// the analytics backend does not serve the funnel, so
-/// `FakeFunnelRemoteDataSource` serves [FunnelRemoteDataSource]. When the
-/// backend exists, register this one
-/// (`@Singleton(as: FunnelRemoteDataSource)`) and drop the fake.
+/// The data source on the generated `/v1/admin` client. Registered for
+/// `AdminBackend.realEnvironment`; the seeded fake serves the same interface
+/// for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
+@LazySingleton(as: FunnelRemoteDataSource, env: [AdminBackend.realEnvironment])
 class FunnelRemoteDataSourceImpl implements FunnelRemoteDataSource {
   FunnelRemoteDataSourceImpl(this._api);
 

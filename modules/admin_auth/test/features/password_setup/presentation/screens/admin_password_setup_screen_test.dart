@@ -12,6 +12,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:design_system/design_system.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
@@ -101,6 +102,32 @@ void main() {
     );
     await tester.pumpAndSettle();
   }
+
+  testWidgets('removes the setup token from the address bar', (tester) async {
+    final reported = <String>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.navigation,
+      (call) async {
+        if (call.method == 'routeInformationUpdated') {
+          final arguments = call.arguments as Map<Object?, Object?>;
+          reported.add((arguments['uri'] ?? arguments['location']).toString());
+        }
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.navigation,
+        null,
+      ),
+    );
+
+    await open(tester, '/sign-in/password-setup?token=$_token');
+
+    // The last address the screen reports has no query.
+    expect(reported, isNotEmpty);
+    expect(reported.last, '/sign-in/password-setup');
+  });
 
   Future<void> openWithToken(WidgetTester tester) =>
       open(tester, '/sign-in/password-setup?token=$_token');

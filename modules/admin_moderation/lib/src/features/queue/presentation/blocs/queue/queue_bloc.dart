@@ -17,7 +17,10 @@ class QueueBloc extends Bloc<QueueEvent, QueueState> {
     on<QueueStartedEvent>((event, emit) => _load(emit));
     on<QueueRefreshedEvent>((event, emit) => _load(emit));
     on<QueueFilterChangedEvent>(
-      (event, emit) => _load(emit, filter: event.filter, page: 1),
+      // Apply with nothing changed keeps the page and does not reload.
+      (event, emit) => event.filter == state.filter
+          ? null
+          : _load(emit, filter: event.filter, page: 1),
     );
     on<QueuePageChangedEvent>((event, emit) => _load(emit, page: event.page));
   }

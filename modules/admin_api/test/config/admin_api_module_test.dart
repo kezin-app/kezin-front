@@ -13,22 +13,33 @@ class _MockHeadersProvider extends Mock implements ApiRequestHeadersProvider {}
 
 class _MockRenewal extends Mock implements StaffSessionRenewal {}
 
+class _RecordingTalkerObserver extends TalkerObserver {
+  final messages = <String>[];
+
+  @override
+  void onLog(TalkerData log) => messages.add(log.generateTextMessage());
+}
+
 void main() {
   late StaffAccessTokenStore tokenStore;
   late RecordingAdapter adapter;
   late AdminApi api;
   late AdminAuthRefreshClient refreshClient;
   late _MockRenewal renewal;
+  late Talker talker;
+  late _RecordingTalkerObserver logs;
 
   setUp(() async {
     await GetIt.instance.reset();
     tokenStore = StaffAccessTokenStore();
+    logs = _RecordingTalkerObserver();
+    talker = Talker(observer: logs);
     final headersProvider = _MockHeadersProvider();
     when(
       headersProvider.headers,
     ).thenAnswer((_) async => {'Accept-Language': 'kk'});
     final module = _Module();
-    final dio = module.adminApiDio(headersProvider, tokenStore);
+    final dio = module.adminApiDio(headersProvider, tokenStore, talker);
     adapter = RecordingAdapter((_) => (status: 200, body: meBody()));
     dio.httpClientAdapter = adapter;
     api = module.adminApi(dio);
@@ -61,6 +72,16 @@ void main() {
     expect(request.path, '/v1/admin/auth/me');
     expect(authorization(request), 'Bearer access-1');
     expect(request.headers['Accept-Language'], 'kk');
+  });
+
+  test('a request is logged without the Authorization value', () async {
+    tokenStore.save('access-secret');
+
+    await api.adminAuth.adminAuthGetCurrentStaff();
+
+    final logged = logs.messages.join('\n');
+    expect(logged, contains('/v1/admin/auth/me'));
+    expect(logged, isNot(contains('access-secret')));
   });
 
   test('the refresh call sends no token and no cookie', () async {

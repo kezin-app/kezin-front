@@ -1,4 +1,5 @@
 import 'package:admin_api/admin_api.dart';
+import 'package:injectable/injectable.dart';
 
 /// `admin_reports_get_invitation_file` and
 /// `admin_reports_resolve_invitation_file`: answers with the response or
@@ -12,11 +13,13 @@ abstract class InvitationFileRemoteDataSource {
   });
 }
 
-/// The data source on the generated `/v1/admin` client. Not registered
-/// yet: the reports backend does not exist, so
-/// `FakeInvitationFileRemoteDataSource` serves
-/// [InvitationFileRemoteDataSource]. When the backend exists, register this
-/// one (`@Singleton(as: InvitationFileRemoteDataSource)`) and drop the fake.
+/// The data source on the generated `/v1/admin` client. Registered for
+/// `AdminBackend.realEnvironment`; the seeded fake serves the same interface
+/// for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
+@LazySingleton(
+  as: InvitationFileRemoteDataSource,
+  env: [AdminBackend.realEnvironment],
+)
 class InvitationFileRemoteDataSourceImpl
     implements InvitationFileRemoteDataSource {
   InvitationFileRemoteDataSourceImpl(this._api);

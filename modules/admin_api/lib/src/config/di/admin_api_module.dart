@@ -10,13 +10,15 @@ import 'package:core/core.dart';
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:injectable/injectable.dart';
+import 'package:talker_dio_logger/talker_dio_logger.dart';
 
 /// The name of the Dio behind the `/v1/admin` clients.
 const adminApiDioName = 'adminApiDio';
 
 /// The `/v1/admin` clients on one Dio: the API base URL, JSON headers,
 /// browser credentials, `Accept-Language` on every call, `StaffBearer` on
-/// the operations that require it, and one session renewal after a `401`.
+/// the operations that require it, one session renewal after a `401`, and a
+/// Talker log that never prints the `Authorization` value.
 @module
 abstract class AdminApiModule {
   @Named(adminApiDioName)
@@ -24,6 +26,7 @@ abstract class AdminApiModule {
   Dio adminApiDio(
     ApiRequestHeadersProvider headersProvider,
     StaffAccessTokenStore tokenStore,
+    Talker talker,
   ) {
     const config = ApiConfig(baseUrl: '');
     final dio = Dio(
@@ -39,6 +42,13 @@ abstract class AdminApiModule {
       AcceptLanguageInterceptor(headersProvider),
       StaffBearerInterceptor(tokenStore),
       StaffSessionInterceptor(dio: dio, renewal: _registeredRenewal),
+      TalkerDioLogger(
+        talker: talker,
+        settings: const TalkerDioLoggerSettings(
+          hiddenHeaders: {'authorization'},
+          printRequestHeaders: true,
+        ),
+      ),
     ]);
     return dio;
   }

@@ -22,7 +22,10 @@ import 'package:shared/admin_navigation.dart';
 /// becomes answered with the reply and `appeal_until` 14 days ahead, and
 /// with `apply_to_group` every open member case of the group gets the same
 /// reply, each stored separately (BRQ-13 A3).
-@Singleton(as: ReplyRemoteDataSource)
+@Singleton(
+  as: ReplyRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakeReplyRemoteDataSource implements ReplyRemoteDataSource {
   FakeReplyRemoteDataSource(
     CaseRemoteDataSource cases,

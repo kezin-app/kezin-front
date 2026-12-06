@@ -234,7 +234,7 @@ import 'package:admin_moderation/src/features/staff_alerts/web_push/domain/gatew
 import 'package:admin_moderation/src/features/staff_alerts/web_push/domain/repositories/staff_push_token_repository.dart'
     as _i616;
 import 'package:admin_moderation/src/features/staff_alerts/web_push/domain/usecases/disable_staff_web_push_use_case.dart'
-    as _i902;
+    as _i901;
 import 'package:admin_moderation/src/features/staff_alerts/web_push/domain/usecases/dismiss_staff_web_push_prompt_use_case.dart'
     as _i727;
 import 'package:admin_moderation/src/features/staff_alerts/web_push/domain/usecases/enable_staff_web_push_use_case.dart'
@@ -250,7 +250,7 @@ import 'package:admin_moderation/src/features/stop_words/data/datasources/stop_w
 import 'package:admin_moderation/src/features/stop_words/data/repositories/stop_word_repository_impl.dart'
     as _i398;
 import 'package:admin_moderation/src/features/stop_words/domain/repositories/stop_word_repository.dart'
-    as _i901;
+    as _i902;
 import 'package:admin_moderation/src/features/stop_words/domain/usecases/archive_stop_word_use_case.dart'
     as _i844;
 import 'package:admin_moderation/src/features/stop_words/domain/usecases/create_stop_word_use_case.dart'
@@ -292,17 +292,55 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i494.FakeRegisteredCases>(
       () => _i494.FakeRegisteredCases(),
     );
-    gh.singleton<_i619.EventReviewRemoteDataSource>(
-      () => _i179.FakeEventReviewRemoteDataSource(gh<_i760.FakeEventReviews>()),
-    );
-    gh.singleton<_i46.CaseRegistrationRemoteDataSource>(
-      () => _i392.FakeCaseRegistrationRemoteDataSource(
+    gh.singleton<_i928.QueueRemoteDataSource>(
+      () => _i594.FakeQueueRemoteDataSource(
+        gh<_i694.FakeCaseAssignments>(),
+        gh<_i759.FakeCaseTriage>(),
+        gh<_i1018.FakeCaseReplies>(),
+        gh<_i760.FakeEventReviews>(),
+        gh<_i140.FakeAppeals>(),
         gh<_i494.FakeRegisteredCases>(),
       ),
+      registerFor: {_fake},
     );
-    gh.singleton<_i755.AutomatedDecisionRemoteDataSource>(
-      () =>
-          _i1058.FakeAutomatedDecisionRemoteDataSource(gh<_i140.FakeAppeals>()),
+    gh.lazySingleton<_i727.DismissStaffWebPushPromptUseCase>(
+      () => _i727.DismissStaffWebPushPromptUseCase(
+        gh<_i953.StaffWebPushGateway>(),
+      ),
+    );
+    gh.lazySingleton<_i625.StaffPushTokenRemoteDataSource>(
+      () => _i491.FakeStaffPushTokenRemoteDataSource(
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.singleton<_i327.AssignableStaffRemoteDataSource>(
+      () => _i327.FakeAssignableStaffRemoteDataSource(),
+    );
+    gh.lazySingleton<_i566.AgeReviewRemoteDataSource>(
+      () => _i977.FakeAgeReviewRemoteDataSource(
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+      registerFor: {_fake},
+    );
+    gh.singleton<_i611.StopWordRemoteDataSource>(
+      () => _i128.FakeStopWordRemoteDataSource(
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+      registerFor: {_fake},
+    );
+    gh.lazySingleton<_i742.StaffAlertRemoteDataSource>(
+      () => _i978.FakeStaffAlertRemoteDataSource(
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+      registerFor: {_fake},
+    );
+    gh.lazySingleton<_i742.StaffAlertRemoteDataSource>(
+      () => _i742.StaffAlertRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+      registerFor: {_real},
+    );
+    gh.lazySingleton<_i240.ActionRemoteDataSource>(
+      () => _i240.ActionRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+      registerFor: {_real},
     );
     gh.singleton<_i210.CaseRemoteDataSource>(
       () => _i642.FakeCaseRemoteDataSource(
@@ -315,24 +353,78 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
         gh<_i494.FakeRegisteredCases>(),
         gh<_i266.FakePoliceReports>(),
       ),
+      registerFor: {_fake},
     );
-    gh.lazySingleton<_i727.DismissStaffWebPushPromptUseCase>(
-      () => _i727.DismissStaffWebPushPromptUseCase(
-        gh<_i953.StaffWebPushGateway>(),
+    gh.lazySingleton<_i619.EventReviewRemoteDataSource>(
+      () => _i619.EventReviewRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+      registerFor: {_real},
+    );
+    gh.singleton<_i755.AutomatedDecisionRemoteDataSource>(
+      () =>
+          _i1058.FakeAutomatedDecisionRemoteDataSource(gh<_i140.FakeAppeals>()),
+      registerFor: {_fake},
+    );
+    gh.lazySingleton<_i410.InvitationFileRemoteDataSource>(
+      () => _i410.InvitationFileRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+      registerFor: {_real},
+    );
+    gh.singleton<_i619.EventReviewRemoteDataSource>(
+      () => _i179.FakeEventReviewRemoteDataSource(gh<_i760.FakeEventReviews>()),
+      registerFor: {_fake},
+    );
+    gh.singleton<_i46.CaseRegistrationRemoteDataSource>(
+      () => _i392.FakeCaseRegistrationRemoteDataSource(
+        gh<_i494.FakeRegisteredCases>(),
       ),
+      registerFor: {_fake},
     );
-    gh.lazySingleton<_i625.StaffPushTokenRemoteDataSource>(
-      () => _i491.FakeStaffPushTokenRemoteDataSource(
+    gh.lazySingleton<_i755.AutomatedDecisionRemoteDataSource>(
+      () => _i755.AutomatedDecisionRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+      registerFor: {_real},
+    );
+    gh.lazySingleton<_i355.AppealRemoteDataSource>(
+      () => _i355.AppealRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+      registerFor: {_real},
+    );
+    gh.singleton<_i265.PoliceReportRemoteDataSource>(
+      () => _i451.FakePoliceReportRemoteDataSource(
+        gh<_i210.CaseRemoteDataSource>(),
+        gh<_i266.FakePoliceReports>(),
         gh<_i191.AdminStaffSessionContract>(),
       ),
+      registerFor: {_fake},
     );
-    gh.lazySingleton<_i545.CaseRegistrationRepository>(
-      () => _i554.CaseRegistrationRepositoryImpl(
-        gh<_i46.CaseRegistrationRemoteDataSource>(),
-      ),
+    gh.lazySingleton<_i928.QueueRemoteDataSource>(
+      () => _i928.QueueRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+      registerFor: {_real},
     );
-    gh.singleton<_i327.AssignableStaffRemoteDataSource>(
-      () => _i327.FakeAssignableStaffRemoteDataSource(),
+    gh.lazySingleton<_i265.PoliceReportRemoteDataSource>(
+      () => _i265.PoliceReportRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+      registerFor: {_real},
+    );
+    gh.lazySingleton<_i210.CaseRemoteDataSource>(
+      () => _i210.CaseRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+      registerFor: {_real},
+    );
+    gh.lazySingleton<_i213.AgeCheckRemoteDataSource>(
+      () => _i213.AgeCheckRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+      registerFor: {_real},
+    );
+    gh.lazySingleton<_i566.AgeReviewRemoteDataSource>(
+      () => _i566.AgeReviewRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+      registerFor: {_real},
+    );
+    gh.lazySingleton<_i967.ReplyRemoteDataSource>(
+      () => _i967.ReplyRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+      registerFor: {_real},
+    );
+    gh.lazySingleton<_i46.CaseRegistrationRemoteDataSource>(
+      () => _i46.CaseRegistrationRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+      registerFor: {_real},
+    );
+    gh.lazySingleton<_i611.StopWordRemoteDataSource>(
+      () => _i611.StopWordRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+      registerFor: {_real},
     );
     gh.singleton<_i967.ReplyRemoteDataSource>(
       () => _i512.FakeReplyRemoteDataSource(
@@ -340,6 +432,94 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
         gh<_i1018.FakeCaseReplies>(),
         gh<_i191.AdminStaffSessionContract>(),
       ),
+      registerFor: {_fake},
+    );
+    gh.lazySingleton<_i798.QueueRepository>(
+      () => _i63.QueueRepositoryImpl(gh<_i928.QueueRemoteDataSource>()),
+    );
+    gh.lazySingleton<_i306.AutomatedDecisionRepository>(
+      () => _i1038.AutomatedDecisionRepositoryImpl(
+        gh<_i755.AutomatedDecisionRemoteDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i933.ReplyRepository>(
+      () => _i624.ReplyRepositoryImpl(gh<_i967.ReplyRemoteDataSource>()),
+    );
+    gh.lazySingleton<_i501.ListAutomatedDecisionsUseCase>(
+      () => _i501.ListAutomatedDecisionsUseCase(
+        gh<_i306.AutomatedDecisionRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i706.AgeReviewRepository>(
+      () =>
+          _i106.AgeReviewRepositoryImpl(gh<_i566.AgeReviewRemoteDataSource>()),
+    );
+    gh.lazySingleton<_i616.StaffPushTokenRepository>(
+      () => _i896.StaffPushTokenRepositoryImpl(
+        gh<_i625.StaffPushTokenRemoteDataSource>(),
+      ),
+    );
+    gh.singleton<_i355.AppealRemoteDataSource>(
+      () => _i638.FakeAppealRemoteDataSource(
+        gh<_i210.CaseRemoteDataSource>(),
+        gh<_i140.FakeAppeals>(),
+        gh<_i91.FakeCaseActions>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+      registerFor: {_fake},
+    );
+    gh.singleton<_i240.ActionRemoteDataSource>(
+      () => _i1008.FakeActionRemoteDataSource(
+        gh<_i210.CaseRemoteDataSource>(),
+        gh<_i91.FakeCaseActions>(),
+        gh<_i760.FakeEventReviews>(),
+        gh<_i140.FakeAppeals>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+      registerFor: {_fake},
+    );
+    gh.lazySingleton<_i901.DisableStaffWebPushUseCase>(
+      () => _i901.DisableStaffWebPushUseCase(
+        gh<_i953.StaffWebPushGateway>(),
+        gh<_i616.StaffPushTokenRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i545.CaseRegistrationRepository>(
+      () => _i554.CaseRegistrationRepositoryImpl(
+        gh<_i46.CaseRegistrationRemoteDataSource>(),
+      ),
+    );
+    gh.singleton<_i213.AgeCheckRemoteDataSource>(
+      () => _i124.FakeAgeCheckRemoteDataSource(
+        gh<_i210.CaseRemoteDataSource>(),
+        gh<_i91.FakeCaseActions>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+      registerFor: {_fake},
+    );
+    gh.lazySingleton<_i988.EnableStaffWebPushUseCase>(
+      () => _i988.EnableStaffWebPushUseCase(
+        gh<_i953.StaffWebPushGateway>(),
+        gh<_i616.StaffPushTokenRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i388.SetUpStaffWebPushUseCase>(
+      () => _i388.SetUpStaffWebPushUseCase(
+        gh<_i953.StaffWebPushGateway>(),
+        gh<_i616.StaffPushTokenRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i620.ListAppealTemplatesUseCase>(
+      () => _i620.ListAppealTemplatesUseCase(gh<_i933.ReplyRepository>()),
+    );
+    gh.lazySingleton<_i251.ListInvitationFileTemplatesUseCase>(
+      () =>
+          _i251.ListInvitationFileTemplatesUseCase(gh<_i933.ReplyRepository>()),
+    );
+    gh.lazySingleton<_i1009.ListReplyTemplatesUseCase>(
+      () => _i1009.ListReplyTemplatesUseCase(gh<_i933.ReplyRepository>()),
     );
     gh.lazySingleton<_i889.CaseRepository>(
       () => _i1011.CaseRepositoryImpl(
@@ -370,118 +550,9 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
-    gh.singleton<_i265.PoliceReportRemoteDataSource>(
-      () => _i451.FakePoliceReportRemoteDataSource(
-        gh<_i210.CaseRemoteDataSource>(),
-        gh<_i266.FakePoliceReports>(),
-        gh<_i191.AdminStaffSessionContract>(),
-      ),
-    );
-    gh.lazySingleton<_i566.AgeReviewRemoteDataSource>(
-      () => _i977.FakeAgeReviewRemoteDataSource(
-        gh<_i191.AdminStaffSessionContract>(),
-      ),
-      registerFor: {_fake},
-    );
-    gh.singleton<_i240.ActionRemoteDataSource>(
-      () => _i1008.FakeActionRemoteDataSource(
-        gh<_i210.CaseRemoteDataSource>(),
-        gh<_i91.FakeCaseActions>(),
-        gh<_i760.FakeEventReviews>(),
-        gh<_i140.FakeAppeals>(),
-        gh<_i191.AdminStaffSessionContract>(),
-      ),
-    );
-    gh.lazySingleton<_i470.ListCasesUseCase>(
-      () => _i470.ListCasesUseCase(gh<_i889.CaseRepository>()),
-    );
-    gh.singleton<_i355.AppealRemoteDataSource>(
-      () => _i638.FakeAppealRemoteDataSource(
-        gh<_i210.CaseRemoteDataSource>(),
-        gh<_i140.FakeAppeals>(),
-        gh<_i91.FakeCaseActions>(),
-        gh<_i191.AdminStaffSessionContract>(),
-      ),
-    );
-    gh.lazySingleton<_i342.PoliceReportRepository>(
-      () => _i945.PoliceReportRepositoryImpl(
-        gh<_i265.PoliceReportRemoteDataSource>(),
-      ),
-    );
-    gh.lazySingleton<_i16.GetEventReviewUseCase>(
-      () => _i16.GetEventReviewUseCase(gh<_i230.EventReviewRepository>()),
-    );
-    gh.singleton<_i928.QueueRemoteDataSource>(
-      () => _i594.FakeQueueRemoteDataSource(
-        gh<_i694.FakeCaseAssignments>(),
-        gh<_i759.FakeCaseTriage>(),
-        gh<_i1018.FakeCaseReplies>(),
-        gh<_i760.FakeEventReviews>(),
-        gh<_i140.FakeAppeals>(),
-        gh<_i494.FakeRegisteredCases>(),
-      ),
-    );
-    gh.singleton<_i611.StopWordRemoteDataSource>(
-      () => _i128.FakeStopWordRemoteDataSource(
-        gh<_i191.AdminStaffSessionContract>(),
-      ),
-    );
-    gh.lazySingleton<_i742.StaffAlertRemoteDataSource>(
-      () => _i978.FakeStaffAlertRemoteDataSource(
-        gh<_i191.AdminStaffSessionContract>(),
-      ),
-    );
-    gh.factory<_i639.EventReviewBloc>(
-      () => _i639.EventReviewBloc(gh<_i16.GetEventReviewUseCase>()),
-    );
-    gh.singleton<_i213.AgeCheckRemoteDataSource>(
-      () => _i124.FakeAgeCheckRemoteDataSource(
-        gh<_i210.CaseRemoteDataSource>(),
-        gh<_i91.FakeCaseActions>(),
-        gh<_i191.AdminStaffSessionContract>(),
-      ),
-    );
-    gh.lazySingleton<_i566.AgeReviewRemoteDataSource>(
-      () => _i566.AgeReviewRemoteDataSourceImpl(gh<_i35.AdminApi>()),
-      registerFor: {_real},
-    );
-    gh.lazySingleton<_i69.AppealRepository>(
-      () => _i657.AppealRepositoryImpl(gh<_i355.AppealRemoteDataSource>()),
-    );
-    gh.lazySingleton<_i901.StopWordRepository>(
-      () => _i398.StopWordRepositoryImpl(gh<_i611.StopWordRemoteDataSource>()),
-    );
-    gh.factory<_i118.CaseBloc>(
-      () => _i118.CaseBloc(gh<_i959.GetCaseUseCase>()),
-    );
-    gh.lazySingleton<_i940.RegisterCaseUseCase>(
-      () => _i940.RegisterCaseUseCase(
-        gh<_i545.CaseRegistrationRepository>(),
-        gh<_i191.AdminStaffSessionContract>(),
-      ),
-    );
-    gh.lazySingleton<_i798.QueueRepository>(
-      () => _i63.QueueRepositoryImpl(gh<_i928.QueueRemoteDataSource>()),
-    );
-    gh.lazySingleton<_i157.ActionRepository>(
-      () => _i585.ActionRepositoryImpl(gh<_i240.ActionRemoteDataSource>()),
-    );
-    gh.lazySingleton<_i306.AutomatedDecisionRepository>(
-      () => _i1038.AutomatedDecisionRepositoryImpl(
-        gh<_i755.AutomatedDecisionRemoteDataSource>(),
-      ),
-    );
-    gh.lazySingleton<_i933.ReplyRepository>(
-      () => _i624.ReplyRepositoryImpl(gh<_i967.ReplyRemoteDataSource>()),
-    );
-    gh.factory<_i643.CaseAssignmentBloc>(
-      () => _i643.CaseAssignmentBloc(gh<_i4.AssignCaseUseCase>()),
-    );
-    gh.lazySingleton<_i603.RecordPoliceReportUseCase>(
-      () => _i603.RecordPoliceReportUseCase(
-        gh<_i342.PoliceReportRepository>(),
-        gh<_i889.CaseRepository>(),
-        gh<_i191.AdminStaffSessionContract>(),
+    gh.lazySingleton<_i502.StaffAlertRepository>(
+      () => _i593.StaffAlertRepositoryImpl(
+        gh<_i742.StaffAlertRemoteDataSource>(),
       ),
     );
     gh.singleton<_i410.InvitationFileRemoteDataSource>(
@@ -491,79 +562,10 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
         gh<_i1018.FakeCaseReplies>(),
         gh<_i191.AdminStaffSessionContract>(),
       ),
+      registerFor: {_fake},
     );
-    gh.lazySingleton<_i501.ListAutomatedDecisionsUseCase>(
-      () => _i501.ListAutomatedDecisionsUseCase(
-        gh<_i306.AutomatedDecisionRepository>(),
-      ),
-    );
-    gh.lazySingleton<_i706.AgeReviewRepository>(
-      () =>
-          _i106.AgeReviewRepositoryImpl(gh<_i566.AgeReviewRemoteDataSource>()),
-    );
-    gh.lazySingleton<_i586.AgeCheckRepository>(
-      () => _i886.AgeCheckRepositoryImpl(gh<_i213.AgeCheckRemoteDataSource>()),
-    );
-    gh.lazySingleton<_i616.StaffPushTokenRepository>(
-      () => _i896.StaffPushTokenRepositoryImpl(
-        gh<_i625.StaffPushTokenRemoteDataSource>(),
-      ),
-    );
-    gh.lazySingleton<_i60.InvitationFileRepository>(
-      () => _i784.InvitationFileRepositoryImpl(
-        gh<_i410.InvitationFileRemoteDataSource>(),
-      ),
-    );
-    gh.lazySingleton<_i252.ApplyActionUseCase>(
-      () => _i252.ApplyActionUseCase(
-        gh<_i157.ActionRepository>(),
-        gh<_i889.CaseRepository>(),
-        gh<_i191.AdminStaffSessionContract>(),
-      ),
-    );
-    gh.factory<_i1039.CaseListBloc>(
-      () => _i1039.CaseListBloc(gh<_i470.ListCasesUseCase>()),
-    );
-    gh.lazySingleton<_i902.DisableStaffWebPushUseCase>(
-      () => _i902.DisableStaffWebPushUseCase(
-        gh<_i953.StaffWebPushGateway>(),
-        gh<_i616.StaffPushTokenRepository>(),
-      ),
-    );
-    gh.lazySingleton<_i988.EnableStaffWebPushUseCase>(
-      () => _i988.EnableStaffWebPushUseCase(
-        gh<_i953.StaffWebPushGateway>(),
-        gh<_i616.StaffPushTokenRepository>(),
-        gh<_i191.AdminStaffSessionContract>(),
-      ),
-    );
-    gh.lazySingleton<_i388.SetUpStaffWebPushUseCase>(
-      () => _i388.SetUpStaffWebPushUseCase(
-        gh<_i953.StaffWebPushGateway>(),
-        gh<_i616.StaffPushTokenRepository>(),
-        gh<_i191.AdminStaffSessionContract>(),
-      ),
-    );
-    gh.factory<_i422.CaseTriageBloc>(
-      () => _i422.CaseTriageBloc(gh<_i245.TriageCaseUseCase>()),
-    );
-    gh.lazySingleton<_i620.ListAppealTemplatesUseCase>(
-      () => _i620.ListAppealTemplatesUseCase(gh<_i933.ReplyRepository>()),
-    );
-    gh.lazySingleton<_i251.ListInvitationFileTemplatesUseCase>(
-      () =>
-          _i251.ListInvitationFileTemplatesUseCase(gh<_i933.ReplyRepository>()),
-    );
-    gh.lazySingleton<_i1009.ListReplyTemplatesUseCase>(
-      () => _i1009.ListReplyTemplatesUseCase(gh<_i933.ReplyRepository>()),
-    );
-    gh.lazySingleton<_i502.StaffAlertRepository>(
-      () => _i593.StaffAlertRepositoryImpl(
-        gh<_i742.StaffAlertRemoteDataSource>(),
-      ),
-    );
-    gh.factory<_i1068.PoliceReportBloc>(
-      () => _i1068.PoliceReportBloc(gh<_i603.RecordPoliceReportUseCase>()),
+    gh.lazySingleton<_i470.ListCasesUseCase>(
+      () => _i470.ListCasesUseCase(gh<_i889.CaseRepository>()),
     );
     gh.lazySingleton<_i134.GetQueueUseCase>(
       () => _i134.GetQueueUseCase(
@@ -571,12 +573,17 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
+    gh.lazySingleton<_i342.PoliceReportRepository>(
+      () => _i945.PoliceReportRepositoryImpl(
+        gh<_i265.PoliceReportRemoteDataSource>(),
+      ),
+    );
     gh.lazySingleton<_i697.StaffWebPushBloc>(
       () => _i697.StaffWebPushBloc(
         gh<_i388.SetUpStaffWebPushUseCase>(),
         gh<_i988.EnableStaffWebPushUseCase>(),
         gh<_i727.DismissStaffWebPushPromptUseCase>(),
-        gh<_i902.DisableStaffWebPushUseCase>(),
+        gh<_i901.DisableStaffWebPushUseCase>(),
       ),
     );
     gh.factory<_i490.AutomatedDecisionsBloc>(
@@ -584,17 +591,11 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
         gh<_i501.ListAutomatedDecisionsUseCase>(),
       ),
     );
-    gh.factory<_i634.CaseRegistrationBloc>(
-      () => _i634.CaseRegistrationBloc(gh<_i940.RegisterCaseUseCase>()),
+    gh.lazySingleton<_i16.GetEventReviewUseCase>(
+      () => _i16.GetEventReviewUseCase(gh<_i230.EventReviewRepository>()),
     );
-    gh.factory<_i544.CaseActionBloc>(
-      () => _i544.CaseActionBloc(gh<_i252.ApplyActionUseCase>()),
-    );
-    gh.lazySingleton<_i425.DecideAppealUseCase>(
-      () => _i425.DecideAppealUseCase(
-        gh<_i69.AppealRepository>(),
-        gh<_i191.AdminStaffSessionContract>(),
-      ),
+    gh.factory<_i639.EventReviewBloc>(
+      () => _i639.EventReviewBloc(gh<_i16.GetEventReviewUseCase>()),
     );
     gh.factory<_i647.InvitationFileTemplatesBloc>(
       () => _i647.InvitationFileTemplatesBloc(
@@ -604,32 +605,11 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
     gh.factory<_i214.QueueBloc>(
       () => _i214.QueueBloc(gh<_i134.GetQueueUseCase>()),
     );
-    gh.lazySingleton<_i844.ArchiveStopWordUseCase>(
-      () => _i844.ArchiveStopWordUseCase(
-        gh<_i901.StopWordRepository>(),
-        gh<_i191.AdminStaffSessionContract>(),
-      ),
-    );
-    gh.lazySingleton<_i57.CreateStopWordUseCase>(
-      () => _i57.CreateStopWordUseCase(
-        gh<_i901.StopWordRepository>(),
-        gh<_i191.AdminStaffSessionContract>(),
-      ),
-    );
-    gh.lazySingleton<_i905.ListStopWordsUseCase>(
-      () => _i905.ListStopWordsUseCase(
-        gh<_i901.StopWordRepository>(),
-        gh<_i191.AdminStaffSessionContract>(),
-      ),
-    );
-    gh.lazySingleton<_i532.UpdateStopWordUseCase>(
-      () => _i532.UpdateStopWordUseCase(
-        gh<_i901.StopWordRepository>(),
-        gh<_i191.AdminStaffSessionContract>(),
-      ),
-    );
     gh.factory<_i316.AppealTemplatesBloc>(
       () => _i316.AppealTemplatesBloc(gh<_i620.ListAppealTemplatesUseCase>()),
+    );
+    gh.lazySingleton<_i69.AppealRepository>(
+      () => _i657.AppealRepositoryImpl(gh<_i355.AppealRemoteDataSource>()),
     );
     gh.lazySingleton<_i334.GetUnreadStaffAlertCountUseCase>(
       () => _i334.GetUnreadStaffAlertCountUseCase(
@@ -649,6 +629,21 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
+    gh.lazySingleton<_i902.StopWordRepository>(
+      () => _i398.StopWordRepositoryImpl(gh<_i611.StopWordRemoteDataSource>()),
+    );
+    gh.factory<_i118.CaseBloc>(
+      () => _i118.CaseBloc(gh<_i959.GetCaseUseCase>()),
+    );
+    gh.lazySingleton<_i940.RegisterCaseUseCase>(
+      () => _i940.RegisterCaseUseCase(
+        gh<_i545.CaseRegistrationRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i157.ActionRepository>(
+      () => _i585.ActionRepositoryImpl(gh<_i240.ActionRemoteDataSource>()),
+    );
     gh.lazySingleton<_i556.DecideAgeReviewUseCase>(
       () => _i556.DecideAgeReviewUseCase(
         gh<_i706.AgeReviewRepository>(),
@@ -661,14 +656,107 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
-    gh.factory<_i966.StopWordUpdateBloc>(
-      () => _i966.StopWordUpdateBloc(gh<_i532.UpdateStopWordUseCase>()),
-    );
     gh.lazySingleton<_i573.ReplyToCaseUseCase>(
       () => _i573.ReplyToCaseUseCase(
         gh<_i933.ReplyRepository>(),
         gh<_i191.AdminStaffSessionContract>(),
       ),
+    );
+    gh.factory<_i643.CaseAssignmentBloc>(
+      () => _i643.CaseAssignmentBloc(gh<_i4.AssignCaseUseCase>()),
+    );
+    gh.factory<_i523.StaffAlertsBadgeBloc>(
+      () => _i523.StaffAlertsBadgeBloc(
+        gh<_i334.GetUnreadStaffAlertCountUseCase>(),
+      ),
+    );
+    gh.lazySingleton<_i603.RecordPoliceReportUseCase>(
+      () => _i603.RecordPoliceReportUseCase(
+        gh<_i342.PoliceReportRepository>(),
+        gh<_i889.CaseRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i586.AgeCheckRepository>(
+      () => _i886.AgeCheckRepositoryImpl(gh<_i213.AgeCheckRemoteDataSource>()),
+    );
+    gh.lazySingleton<_i60.InvitationFileRepository>(
+      () => _i784.InvitationFileRepositoryImpl(
+        gh<_i410.InvitationFileRemoteDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i252.ApplyActionUseCase>(
+      () => _i252.ApplyActionUseCase(
+        gh<_i157.ActionRepository>(),
+        gh<_i889.CaseRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.factory<_i909.ReplyTemplatesBloc>(
+      () => _i909.ReplyTemplatesBloc(gh<_i1009.ListReplyTemplatesUseCase>()),
+    );
+    gh.factory<_i56.AgeReviewDecisionBloc>(
+      () => _i56.AgeReviewDecisionBloc(gh<_i556.DecideAgeReviewUseCase>()),
+    );
+    gh.factory<_i1039.CaseListBloc>(
+      () => _i1039.CaseListBloc(gh<_i470.ListCasesUseCase>()),
+    );
+    gh.factory<_i422.CaseTriageBloc>(
+      () => _i422.CaseTriageBloc(gh<_i245.TriageCaseUseCase>()),
+    );
+    gh.factory<_i1068.PoliceReportBloc>(
+      () => _i1068.PoliceReportBloc(gh<_i603.RecordPoliceReportUseCase>()),
+    );
+    gh.factory<_i183.StaffAlertsBloc>(
+      () => _i183.StaffAlertsBloc(gh<_i561.ListStaffAlertsUseCase>()),
+    );
+    gh.factory<_i665.StaffAlertReadBloc>(
+      () => _i665.StaffAlertReadBloc(gh<_i1047.MarkStaffAlertReadUseCase>()),
+    );
+    gh.factory<_i196.AgeReviewsBloc>(
+      () => _i196.AgeReviewsBloc(gh<_i36.ListAgeReviewsUseCase>()),
+    );
+    gh.factory<_i634.CaseRegistrationBloc>(
+      () => _i634.CaseRegistrationBloc(gh<_i940.RegisterCaseUseCase>()),
+    );
+    gh.factory<_i544.CaseActionBloc>(
+      () => _i544.CaseActionBloc(gh<_i252.ApplyActionUseCase>()),
+    );
+    gh.lazySingleton<_i425.DecideAppealUseCase>(
+      () => _i425.DecideAppealUseCase(
+        gh<_i69.AppealRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i844.ArchiveStopWordUseCase>(
+      () => _i844.ArchiveStopWordUseCase(
+        gh<_i902.StopWordRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i57.CreateStopWordUseCase>(
+      () => _i57.CreateStopWordUseCase(
+        gh<_i902.StopWordRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i905.ListStopWordsUseCase>(
+      () => _i905.ListStopWordsUseCase(
+        gh<_i902.StopWordRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.lazySingleton<_i532.UpdateStopWordUseCase>(
+      () => _i532.UpdateStopWordUseCase(
+        gh<_i902.StopWordRepository>(),
+        gh<_i191.AdminStaffSessionContract>(),
+      ),
+    );
+    gh.factory<_i239.CaseReplyBloc>(
+      () => _i239.CaseReplyBloc(gh<_i573.ReplyToCaseUseCase>()),
+    );
+    gh.factory<_i966.StopWordUpdateBloc>(
+      () => _i966.StopWordUpdateBloc(gh<_i532.UpdateStopWordUseCase>()),
     );
     gh.factory<_i1048.AppealDecisionBloc>(
       () => _i1048.AppealDecisionBloc(gh<_i425.DecideAppealUseCase>()),
@@ -685,11 +773,6 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
-    gh.factory<_i523.StaffAlertsBadgeBloc>(
-      () => _i523.StaffAlertsBadgeBloc(
-        gh<_i334.GetUnreadStaffAlertCountUseCase>(),
-      ),
-    );
     gh.factory<_i216.StopWordCreateBloc>(
       () => _i216.StopWordCreateBloc(gh<_i57.CreateStopWordUseCase>()),
     );
@@ -700,23 +783,8 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
         gh<_i191.AdminStaffSessionContract>(),
       ),
     );
-    gh.factory<_i909.ReplyTemplatesBloc>(
-      () => _i909.ReplyTemplatesBloc(gh<_i1009.ListReplyTemplatesUseCase>()),
-    );
     gh.factory<_i852.StopWordArchiveBloc>(
       () => _i852.StopWordArchiveBloc(gh<_i844.ArchiveStopWordUseCase>()),
-    );
-    gh.factory<_i56.AgeReviewDecisionBloc>(
-      () => _i56.AgeReviewDecisionBloc(gh<_i556.DecideAgeReviewUseCase>()),
-    );
-    gh.factory<_i183.StaffAlertsBloc>(
-      () => _i183.StaffAlertsBloc(gh<_i561.ListStaffAlertsUseCase>()),
-    );
-    gh.factory<_i665.StaffAlertReadBloc>(
-      () => _i665.StaffAlertReadBloc(gh<_i1047.MarkStaffAlertReadUseCase>()),
-    );
-    gh.factory<_i196.AgeReviewsBloc>(
-      () => _i196.AgeReviewsBloc(gh<_i36.ListAgeReviewsUseCase>()),
     );
     gh.factory<_i969.StopWordsBloc>(
       () => _i969.StopWordsBloc(gh<_i905.ListStopWordsUseCase>()),
@@ -728,9 +796,6 @@ class AdminModerationPackageModule extends _i526.MicroPackageModule {
       () => _i258.InvitationFileDecisionBloc(
         gh<_i800.ResolveInvitationFileUseCase>(),
       ),
-    );
-    gh.factory<_i239.CaseReplyBloc>(
-      () => _i239.CaseReplyBloc(gh<_i573.ReplyToCaseUseCase>()),
     );
     gh.factory<_i460.InvitationFileBloc>(
       () => _i460.InvitationFileBloc(gh<_i131.GetInvitationFileUseCase>()),

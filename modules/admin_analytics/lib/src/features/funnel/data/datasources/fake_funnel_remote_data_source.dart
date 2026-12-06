@@ -14,7 +14,10 @@ import 'package:shared/admin_navigation.dart';
 /// sorted and paged; it refuses a range over 400 days
 /// (`ANALYTICS_RANGE_INVALID`), a sort key that is not `day` or `count`
 /// (`INVALID_SORT_KEY`) and Support (BRQ-14 S4, R13; BRQ-13 R14).
-@LazySingleton(as: FunnelRemoteDataSource)
+@LazySingleton(
+  as: FunnelRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakeFunnelRemoteDataSource implements FunnelRemoteDataSource {
   FakeFunnelRemoteDataSource(AdminStaffSessionContract session)
     : this.withClock(

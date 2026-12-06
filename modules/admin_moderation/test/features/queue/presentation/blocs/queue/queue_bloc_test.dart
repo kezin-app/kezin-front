@@ -71,6 +71,22 @@ void main() {
   );
 
   blocTest<QueueBloc, QueueState>(
+    'applying the filter already in force does nothing',
+    build: build,
+    seed: () => QueueState(
+      items: first.items,
+      page: 2,
+      totalPages: 2,
+      filter: const QueueFilter(overdueOnly: true),
+      status: const StateStatus.success(),
+    ),
+    act: (bloc) =>
+        bloc.add(const QueueFilterChangedEvent(QueueFilter(overdueOnly: true))),
+    expect: () => <QueueState>[],
+    verify: (_) => verifyNever(() => useCase(any())),
+  );
+
+  blocTest<QueueBloc, QueueState>(
     'a page change keeps the rows while it loads',
     build: build,
     seed: () => QueueState(items: first.items, totalPages: 2),

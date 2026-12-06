@@ -22,7 +22,10 @@ import 'package:shared/admin_navigation.dart';
 /// `ADMIN_REPORT_ACTION_ALREADY_REVERTED`),
 /// then keeps the action in [FakeCaseActions], so the fake case shows it. A
 /// permanent ban on a case that is not S1 is scheduled 24 hours ahead (A5).
-@Singleton(as: ActionRemoteDataSource)
+@Singleton(
+  as: ActionRemoteDataSource,
+  env: [AdminBackend.fakeEnvironment],
+)
 class FakeActionRemoteDataSource implements ActionRemoteDataSource {
   FakeActionRemoteDataSource(
     CaseRemoteDataSource cases,
