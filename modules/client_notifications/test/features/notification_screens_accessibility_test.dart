@@ -133,13 +133,15 @@ void main() {
     WidgetTester tester,
     Widget child, {
     bool dark = false,
+    Locale locale = const Locale('en'),
+    double width = 400,
   }) async {
-    tester.view.physicalSize = const Size(400, 900);
+    tester.view.physicalSize = Size(width, 900);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       MaterialApp(
-        locale: const Locale('en'),
+        locale: locale,
         theme: dark ? KezinTheme.dark() : KezinTheme.light(),
         localizationsDelegates: const [
           ...GlobalMaterialLocalizations.delegates,
@@ -182,6 +184,25 @@ void main() {
       () => router.pushPath<Object?>(ClientNotificationsPaths.settings),
     ).called(1);
   });
+
+  // Kazakh has the longest title and mark-all label; the settings icon must
+  // sit at the end edge on one line and when the actions stack at large text.
+  for (final scale in [1.0, 2.0]) {
+    testWidgets('the settings icon stays at the end edge (kk, $scale x text)', (
+      tester,
+    ) async {
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      // The test font is wider than the real one, so a wider view stands in
+      // for a phone at 1x.
+      final width = scale == 1 ? 700.0 : 393.0;
+      await pump(tester, center, locale: const Locale('kk'), width: width);
+
+      final icon = tester.getRect(find.byType(KezinIconButton));
+      expect(tester.takeException(), isNull);
+      expect(icon.right, greaterThanOrEqualTo(width - KezinSpacing.spacing8));
+    });
+  }
 
   group('accessibility (NFR-06)', () {
     for (final dark in [false, true]) {
