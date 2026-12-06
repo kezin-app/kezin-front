@@ -148,6 +148,29 @@ void main() {
     ],
   );
 
+  // Intended (deferred-work L510): no session cookie means the next sign-in
+  // is not a return to the kept shell, so the shell and the reason go.
+  blocTest<StaffSessionBloc, StaffSessionState>(
+    'a check that finds no session drops the kept shell',
+    setUp: () => answer(const Right(null)),
+    build: build,
+    seed: () => const StaffSessionState(
+      status: StateStatus.success(),
+      endReason: StaffSessionEndReason.idle,
+      shellOwnerId: 'staff-admin',
+    ),
+    act: (bloc) => bloc.add(const StaffSessionEvent.checkRequested()),
+    expect: () => [
+      const StaffSessionState(
+        status: StateStatus.loading(),
+        endReason: StaffSessionEndReason.idle,
+        shellOwnerId: 'staff-admin',
+      ),
+      const StaffSessionState(status: StateStatus.success()),
+    ],
+    verify: (bloc) => expect(bloc.state.keepsShell, isFalse),
+  );
+
   blocTest<StaffSessionBloc, StaffSessionState>(
     'sign-out drops the session and the shell',
     build: build,
