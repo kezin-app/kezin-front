@@ -1,3 +1,4 @@
+import 'package:admin_moderation/src/common/config/constants/admin_moderation_navigation_paths.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/admin_moderation_context_x.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/report_labels_x.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_detail.dart';
@@ -36,15 +37,14 @@ class CaseOverviewSection extends StatelessWidget {
     final review = detail.reviewDueAt;
     final outcome = detail.outcome;
     final group = detail.group;
-    final groupContract = group == null
+    final groupPath = group == null
         ? null
         : switch (group.kind) {
-            CaseGroupKind.target => AdminCaseGroupRouteContract(
-              caseGroupId: group.groupId,
+            CaseGroupKind.target => AdminModerationNavigationPaths.groupOf(
+              group.groupId,
             ),
-            CaseGroupKind.invitationSender => AdminInvitationFileRouteContract(
-              groupId: group.groupId,
-            ),
+            CaseGroupKind.invitationSender =>
+              AdminModerationNavigationPaths.fileOf(group.groupId),
           };
     return KezinCaseSection(
       title: l10n.caseSectionOverview,
@@ -136,8 +136,7 @@ class CaseOverviewSection extends StatelessWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               CaseAssignmentBar(opened: opened),
-              if (groupContract != null &&
-                  context.canOpenAdminRoute(groupContract))
+              if (groupPath != null)
                 KezinButton(
                   label: group?.kind == CaseGroupKind.target
                       ? l10n.caseOpenGroup
@@ -145,7 +144,7 @@ class CaseOverviewSection extends StatelessWidget {
                   type: KezinButtonType.text,
                   size: KezinButtonSize.small,
                   expand: false,
-                  onPressed: () => context.openAdminRoute(groupContract),
+                  onPressed: () => context.openAdminPath(groupPath),
                 ),
             ],
           ),

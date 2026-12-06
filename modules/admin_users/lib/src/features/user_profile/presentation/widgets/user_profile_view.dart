@@ -1,4 +1,4 @@
-import 'package:admin_users/src/common/config/router/admin_users_router.dart';
+import 'package:admin_users/src/common/config/constants/admin_users_navigation_paths.dart';
 import 'package:admin_users/src/common/domain/rules/admin_users_rules.dart';
 import 'package:admin_users/src/common/presentation/extensions/admin_users_context_x.dart';
 import 'package:admin_users/src/common/presentation/widgets/user_reason_dialog.dart';
@@ -21,7 +21,6 @@ import 'package:admin_users/src/features/user_profile/presentation/widgets/user_
 import 'package:admin_users/src/features/user_profile/presentation/widgets/user_profile_holds_section.dart';
 import 'package:admin_users/src/features/user_profile/presentation/widgets/user_profile_stats_section.dart';
 import 'package:admin_users/src/features/user_profile/presentation/widgets/user_profile_tabs.dart';
-import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -218,13 +217,9 @@ class _Profile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final profile = opened.profile;
-    final action = AdminUserActionRouteContract(userId: profile.userId);
     // The action opens a case on the user in the background; from a case
     // the moderator acts on that case instead (BRQ-13 S3 step 2, Q12).
-    final canAct =
-        opened.canApplyAction &&
-        caseId == null &&
-        context.canOpenAdminRoute(action);
+    final canAct = opened.canApplyAction && caseId == null;
     return SingleChildScrollView(
       padding: const EdgeInsets.all(KezinSpacing.spacing24),
       child: Center(
@@ -243,12 +238,16 @@ class _Profile extends StatelessWidget {
                 onOpenDataRequests:
                     reason == UserAccessReason.dataSubjectRequest &&
                         opened.canOpenDataRequests
-                    ? () => context.router.pushPath(
-                        AdminUsersPaths.dataRequestsOf(profile.userId),
+                    ? () => context.openAdminPath(
+                        AdminUsersNavigationPaths.dataRequestsOf(
+                          profile.userId,
+                        ),
                       )
                     : null,
                 onApplyAction: canAct
-                    ? () => context.openAdminRoute(action)
+                    ? () => context.openAdminPath(
+                        AdminModerationPaths.userActionOf(profile.userId),
+                      )
                     : null,
               ),
               Text(

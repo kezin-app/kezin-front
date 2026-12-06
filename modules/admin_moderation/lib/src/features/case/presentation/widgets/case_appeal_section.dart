@@ -40,9 +40,6 @@ class CaseAppealSection extends StatelessWidget {
     final targetDue = deadlines.targetDueAt;
     final outcome = detail.appealOutcome;
     final originalCaseId = subject?.caseId;
-    final contract = originalCaseId == null
-        ? null
-        : AdminCaseRouteContract(caseId: originalCaseId);
     final decidedBy = subject?.decidedBy;
     return KezinCaseSection(
       title: l10n.caseAppealTitle,
@@ -87,7 +84,8 @@ class CaseAppealSection extends StatelessWidget {
                 ),
             ],
           ),
-          if (contract != null || (opened.canAct && detail.canDecideAppeal))
+          if (originalCaseId != null ||
+              (opened.canAct && detail.canDecideAppeal))
             Wrap(
               spacing: KezinSpacing.spacing8,
               runSpacing: KezinSpacing.spacing8,
@@ -101,15 +99,15 @@ class CaseAppealSection extends StatelessWidget {
                       CaseAppealDialog.show(context, detail: detail),
                     ),
                   ),
-                if (contract != null)
+                if (originalCaseId != null)
                   KezinButton(
                     label: l10n.caseAppealOpenOriginal,
                     type: KezinButtonType.outlined,
                     size: KezinButtonSize.small,
                     expand: false,
-                    onPressed: context.canOpenAdminRoute(contract)
-                        ? () => context.openAdminRoute(contract)
-                        : null,
+                    onPressed: () => context.openAdminPath(
+                      AdminModerationPaths.caseOf(originalCaseId),
+                    ),
                   ),
               ],
             ),

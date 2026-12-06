@@ -35,12 +35,8 @@ class CaseGroupView extends StatelessWidget {
               tableLabel: l10n.caseGroupTableLabel,
               emptyTitle: l10n.caseGroupEmptyTitle,
               emptyDescription: l10n.caseGroupEmptyDescription,
-              onOpen: (caseId) {
-                final contract = AdminCaseRouteContract(caseId: caseId);
-                if (context.canOpenAdminRoute(contract)) {
-                  context.openAdminRoute(contract);
-                }
-              },
+              onOpen: (caseId) =>
+                  context.openAdminPath(AdminModerationPaths.caseOf(caseId)),
               header: KezinTableHeader(
                 title: title,
                 recordCount: state.failure == null ? state.totalItems : null,

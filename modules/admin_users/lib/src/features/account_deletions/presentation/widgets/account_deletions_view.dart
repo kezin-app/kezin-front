@@ -58,14 +58,8 @@ class AccountDeletionsView extends StatelessWidget {
                     actionLabel: l10n.usersRetry,
                     onAction: () => bloc.add(const UserListRefreshedEvent()),
                   ),
-            onRowTap: (job) {
-              final contract = AdminUserProfileRouteContract(
-                userId: job.userId,
-              );
-              if (context.canOpenAdminRoute(contract)) {
-                context.openAdminRoute(contract);
-              }
-            },
+            onRowTap: (job) =>
+                context.openAdminPath(AdminUsersPaths.profileOf(job.userId)),
             header: KezinTableHeader(
               title: l10n.deletionTitle,
               description: l10n.deletionSubtitle,

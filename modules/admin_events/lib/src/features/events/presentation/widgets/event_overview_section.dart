@@ -26,7 +26,6 @@ class EventOverviewSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final restriction = event.restriction;
-    final contract = AdminUserProfileRouteContract(userId: event.organizerId);
     final district = event.districtName;
     return KezinCaseSection(
       title: l10n.eventSectionOverview,
@@ -125,17 +124,18 @@ class EventOverviewSection extends StatelessWidget {
                 ),
             ],
           ),
-          if (context.canOpenAdminRoute(contract))
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: KezinButton(
-                label: l10n.eventOpenOrganizer,
-                type: KezinButtonType.outlined,
-                size: KezinButtonSize.small,
-                expand: false,
-                onPressed: () => context.openAdminRoute(contract),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: KezinButton(
+              label: l10n.eventOpenOrganizer,
+              type: KezinButtonType.outlined,
+              size: KezinButtonSize.small,
+              expand: false,
+              onPressed: () => context.openAdminPath(
+                AdminUsersPaths.profileOf(event.organizerId),
               ),
             ),
+          ),
         ],
       ),
     );

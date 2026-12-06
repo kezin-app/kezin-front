@@ -36,14 +36,11 @@ class CaseTargetSection extends StatelessWidget {
     final snapshot = target.snapshot;
     final owner = target.owner;
     final targetId = target.id;
-    final profile = owner == null || owner.isDeleted
+    final profilePath = owner == null || owner.isDeleted
         ? null
-        : AdminUserProfileRouteContract(
-            userId: owner.userId,
-            caseId: detail.caseId,
-          );
-    final event = target.type == ReportTargetType.event && targetId != null
-        ? AdminEventRouteContract(eventId: targetId, caseId: detail.caseId)
+        : AdminUsersPaths.profileOf(owner.userId, caseId: detail.caseId);
+    final eventPath = target.type == ReportTargetType.event && targetId != null
+        ? AdminEventsPaths.eventOf(targetId, caseId: detail.caseId)
         : null;
     return KezinCaseSection(
       title: l10n.caseSectionTarget,
@@ -110,21 +107,21 @@ class CaseTargetSection extends StatelessWidget {
             spacing: KezinSpacing.spacing8,
             runSpacing: KezinSpacing.spacing8,
             children: [
-              if (profile != null && context.canOpenAdminRoute(profile))
+              if (profilePath != null)
                 KezinButton(
                   label: l10n.caseOpenProfile,
                   type: KezinButtonType.outlined,
                   size: KezinButtonSize.small,
                   expand: false,
-                  onPressed: () => context.openAdminRoute(profile),
+                  onPressed: () => context.openAdminPath(profilePath),
                 ),
-              if (event != null && context.canOpenAdminRoute(event))
+              if (eventPath != null)
                 KezinButton(
                   label: l10n.caseOpenEvent,
                   type: KezinButtonType.outlined,
                   size: KezinButtonSize.small,
                   expand: false,
-                  onPressed: () => context.openAdminRoute(event),
+                  onPressed: () => context.openAdminPath(eventPath),
                 ),
             ],
           ),

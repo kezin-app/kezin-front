@@ -83,7 +83,7 @@ void main() {
     await pumpUsers(
       tester,
       RepositoryProvider.value(
-        value: AdminRouteRegistry(),
+        value: AdminPathOpener((_) {}),
         child: BlocProvider.value(
           value: bloc,
           child: UserProfileView(onBack: () {}),

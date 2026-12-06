@@ -78,8 +78,6 @@ class CasePartyCasesSection extends StatelessWidget {
     );
   }
 
-  void _open(BuildContext context, String caseId) {
-    final contract = AdminCaseRouteContract(caseId: caseId);
-    if (context.canOpenAdminRoute(contract)) context.openAdminRoute(contract);
-  }
+  void _open(BuildContext context, String caseId) =>
+      context.openAdminPath(AdminModerationPaths.caseOf(caseId));
 }

@@ -1,3 +1,4 @@
+import 'package:admin_analytics/src/common/config/constants/admin_analytics_navigation_paths.dart';
 import 'package:admin_analytics/src/features/funnel/presentation/screens/admin_funnel_screen.dart';
 import 'package:admin_analytics/src/features/metrics/presentation/screens/admin_metrics_screen.dart';
 import 'package:admin_analytics/src/features/user_counts/presentation/screens/admin_user_counts_screen.dart';
@@ -29,12 +30,12 @@ final List<AutoRoute> adminAnalyticsRoutes = [
     children: [
       AutoRoute(
         page: AdminMetricsRoute.page,
-        path: AdminAnalyticsPaths.metricsSegment,
+        path: AdminAnalyticsNavigationPaths.metricsSegment,
         initial: true,
       ),
       AutoRoute(
         page: AdminFunnelRoute.page,
-        path: AdminAnalyticsPaths.funnelSegment,
+        path: AdminAnalyticsNavigationPaths.funnelSegment,
       ),
       AutoRoute(
         page: AdminUserCountsRoute.page,
@@ -43,30 +44,3 @@ final List<AutoRoute> adminAnalyticsRoutes = [
     ],
   ),
 ];
-
-/// The paths of the metrics section under `/home`: the metrics screen is the
-/// section's own segment, the rest are below it.
-abstract final class AdminAnalyticsPaths {
-  /// The segments below the section's own, in its router.
-  static const metricsSegment = '';
-  static const funnelSegment = 'funnel';
-  static const userCountsSegment = 'users';
-
-  /// The absolute paths of the screens.
-  static const metrics = '/home/metrics';
-  static const funnel = '/home/metrics/funnel';
-  static const userCounts = '/home/metrics/users';
-}
-
-/// Registers what opens the users from Kazakhstan in [registry], so the
-/// user-count alert of the staff alerts links to it (BRQ-13 A13; ADMIN-
-/// MODULES.md §4). [open] opens an absolute path of the admin router;
-/// `apps/admin_app` passes its own router's.
-void registerAdminAnalyticsRoutes(
-  AdminRouteRegistry registry,
-  void Function(String path) open,
-) {
-  registry.register<AdminKzUserCountRouteContract>(
-    (contract) => open(AdminAnalyticsPaths.userCounts),
-  );
-}

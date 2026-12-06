@@ -29,16 +29,13 @@ AdminApiFailure _failure(int status, String code) => AdminApiFailure(
 
 void main() {
   late _MockList list;
-  late AdminRouteRegistry registry;
-  late List<AdminEventRouteContract> opened;
+  late List<String> opened;
 
   setUpAll(() => registerFallbackValue(const ListEventsParams()));
 
   setUp(() {
     list = _MockList();
     opened = [];
-    registry = AdminRouteRegistry()
-      ..register<AdminEventRouteContract>(opened.add);
     when(() => list(any())).thenAnswer(
       (_) async => Right(
         eventPage([
@@ -68,7 +65,7 @@ void main() {
     addTearDown(bloc.close);
     await pumpEventsScreen(
       tester,
-      registry: registry,
+      opener: AdminPathOpener(opened.add),
       providers: [BlocProvider<EventsBloc>.value(value: bloc)],
       child: const EventsView(),
     );
@@ -103,8 +100,7 @@ void main() {
     await tester.tap(find.text('Running club 5 km'));
     await settle(tester);
 
-    expect(opened.single.eventId, 'event-2');
-    expect(opened.single.caseId, isNull);
+    expect(opened, [AdminEventsPaths.eventOf('event-2')]);
   });
 
   testWidgets('searching sends the text and goes back to the first page', (

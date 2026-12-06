@@ -70,7 +70,7 @@ void main() {
   late _MockList listCases;
   late _MockTriage triage;
   late _MockApply apply;
-  late AdminRouteRegistry registry;
+  late List<String> opened;
 
   setUpAll(() {
     registerFallbackValue(const GetCaseParams('x'));
@@ -92,7 +92,7 @@ void main() {
     listCases = _MockList();
     triage = _MockTriage();
     apply = _MockApply();
-    registry = AdminRouteRegistry();
+    opened = [];
     when(() => listCases(any())).thenAnswer(
       (_) async => Right(caseListPage(const [])),
     );
@@ -128,7 +128,7 @@ void main() {
     addTearDown(templatesBloc.close);
     await tester.pumpWidget(
       RepositoryProvider.value(
-        value: registry,
+        value: AdminPathOpener(opened.add),
         child: MaterialApp(
           theme: KezinTheme.light(),
           locale: const Locale('en'),
@@ -498,23 +498,9 @@ void main() {
   });
 
   group('links to the target', () {
-    testWidgets('are hidden while the target modules are not built', (
-      tester,
-    ) async {
-      answer(Right(openedCase(caseDetail())));
-      await pump(tester);
-
-      expect(find.text("Open the owner's profile"), findsNothing);
-      expect(find.text('Open the event card'), findsNothing);
-    });
-
     testWidgets('open the profile and the event with the case id', (
       tester,
     ) async {
-      final opened = <AdminRouteContract>[];
-      registry
-        ..register<AdminUserProfileRouteContract>(opened.add)
-        ..register<AdminEventRouteContract>(opened.add);
       answer(Right(openedCase(caseDetail())));
       await pump(tester);
 
@@ -522,16 +508,12 @@ void main() {
       await tester.tap(find.text('Open the event card'));
 
       expect(opened, [
-        const AdminUserProfileRouteContract(
-          userId: 'user-owner',
-          caseId: 'case-1',
-        ),
-        const AdminEventRouteContract(eventId: 'target-1', caseId: 'case-1'),
+        AdminUsersPaths.profileOf('user-owner', caseId: 'case-1'),
+        AdminEventsPaths.eventOf('target-1', caseId: 'case-1'),
       ]);
     });
 
     testWidgets('a deleted owner has no profile link', (tester) async {
-      registry.register<AdminUserProfileRouteContract>((_) {});
       answer(
         Right(
           openedCase(
@@ -558,8 +540,6 @@ void main() {
       when(() => listCases(any())).thenAnswer(
         (_) async => Right(caseListPage([caseListItem('7')])),
       );
-      final opened = <AdminRouteContract>[];
-      registry.register<AdminCaseRouteContract>(opened.add);
       answer(
         Right(
           openedCase(
@@ -603,7 +583,7 @@ void main() {
 
       await tester.tap(find.text('C-7').first);
 
-      expect(opened, [const AdminCaseRouteContract(caseId: 'case-7')]);
+      expect(opened, [AdminModerationPaths.caseOf('case-7')]);
     });
 
     testWidgets('say so when there are none', (tester) async {

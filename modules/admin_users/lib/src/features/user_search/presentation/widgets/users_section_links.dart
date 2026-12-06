@@ -1,11 +1,11 @@
-import 'package:admin_users/src/common/config/router/admin_users_router.dart';
+import 'package:admin_users/src/common/config/constants/admin_users_navigation_paths.dart';
 import 'package:admin_users/src/common/presentation/extensions/admin_users_context_x.dart';
 import 'package:admin_users/src/features/user_search/domain/entities/users_section_access.dart';
 import 'package:admin_users/src/features/user_search/presentation/blocs/users_section_access/users_section_access_bloc.dart';
-import 'package:auto_route/auto_route.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/admin_navigation.dart';
 
 /// The links of the users section to its other screens, handed to
 /// [builder] as actions for the users table header: the deletion monitor
@@ -31,15 +31,17 @@ class UsersSectionLinks extends StatelessWidget {
                 label: l10n.usersLinkDeletions,
                 type: KezinButtonType.outlined,
                 expand: false,
-                onPressed: () =>
-                    context.router.pushPath(AdminUsersPaths.deletions),
+                onPressed: () => context.openAdminPath(
+                  AdminUsersNavigationPaths.deletions,
+                ),
               ),
             if (access.canSeeStaffAccounts)
               KezinButton(
                 label: l10n.usersLinkStaff,
                 type: KezinButtonType.outlined,
                 expand: false,
-                onPressed: () => context.router.pushPath(AdminUsersPaths.staff),
+                onPressed: () =>
+                    context.openAdminPath(AdminUsersNavigationPaths.staff),
               ),
           ]);
         },

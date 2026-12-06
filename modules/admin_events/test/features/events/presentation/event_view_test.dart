@@ -30,15 +30,11 @@ AdminApiFailure _failure(int status, String code) => AdminApiFailure(
 
 void main() {
   late _MockGet get;
-  late AdminRouteRegistry registry;
-  late List<AdminRouteContract> opened;
+  late List<String> opened;
 
   setUp(() {
     get = _MockGet();
     opened = [];
-    registry = AdminRouteRegistry()
-      ..register<AdminCaseRouteContract>(opened.add)
-      ..register<AdminUserProfileRouteContract>(opened.add);
     when(() => get(any())).thenAnswer((_) async => Right(staffEvent()));
   });
 
@@ -48,7 +44,7 @@ void main() {
     addTearDown(bloc.close);
     await pumpEventsScreen(
       tester,
-      registry: registry,
+      opener: AdminPathOpener(opened.add),
       locale: locale ?? const Locale('en'),
       providers: [BlocProvider<EventBloc>.value(value: bloc)],
       child: const EventView(),
@@ -264,21 +260,10 @@ void main() {
     await tester.tap(find.text("Open the Organizer's profile"));
     await settle(tester);
 
-    expect(opened.whereType<AdminCaseRouteContract>().single.caseId, 'case-1');
-    expect(
-      opened.whereType<AdminUserProfileRouteContract>().single.userId,
-      '10000000-0000-4000-8000-000000000001',
-    );
-  });
-
-  testWidgets('no link shows when no module can open its screen', (
-    tester,
-  ) async {
-    registry = AdminRouteRegistry();
-    await pump(tester);
-
-    expect(find.text('Open the review case'), findsNothing);
-    expect(find.text("Open the Organizer's profile"), findsNothing);
+    expect(opened, [
+      AdminModerationPaths.caseOf('case-1'),
+      AdminUsersPaths.profileOf('10000000-0000-4000-8000-000000000001'),
+    ]);
   });
 
   testWidgets('a missing event shows "Event not found"', (tester) async {

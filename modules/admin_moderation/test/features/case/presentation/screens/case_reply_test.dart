@@ -164,7 +164,7 @@ void main() {
     addTearDown(templatesBloc.close);
     await tester.pumpWidget(
       RepositoryProvider.value(
-        value: AdminRouteRegistry(),
+        value: AdminPathOpener((_) {}),
         child: MaterialApp(
           theme: KezinTheme.light(),
           locale: const Locale('en'),

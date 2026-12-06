@@ -30,7 +30,7 @@ class _MockAccessUseCase extends Mock implements GetUsersSectionAccessUseCase {}
 
 void main() {
   late _MockUseCase useCase;
-  late AdminRouteRegistry registry;
+  late List<String> openedPaths;
 
   setUpAll(
     () => registerFallbackValue(
@@ -40,7 +40,7 @@ void main() {
 
   setUp(() {
     useCase = _MockUseCase();
-    registry = AdminRouteRegistry();
+    openedPaths = [];
   });
 
   void answer(Either<Failure, UserSearchPage> result) =>
@@ -60,7 +60,10 @@ void main() {
         ],
         child: const UserSearchView(),
       ),
-      wrap: (app) => RepositoryProvider.value(value: registry, child: app),
+      wrap: (app) => RepositoryProvider.value(
+        value: AdminPathOpener(openedPaths.add),
+        child: app,
+      ),
     );
     return bloc;
   }
@@ -218,30 +221,16 @@ void main() {
     expect(find.text('No internet connection'), findsOneWidget);
   });
 
-  testWidgets('a row opens the profile through the route contract', (
+  testWidgets('a row opens the profile path', (
     tester,
   ) async {
-    final opened = <AdminRouteContract>[];
-    registry.register<AdminUserProfileRouteContract>(opened.add);
     answer(Right(searchPage([summary('1', name: 'Aigerim S.')])));
     await pump(tester);
 
     await tester.tap(find.text('Aigerim S.'));
     await tester.pump();
 
-    expect(opened, [const AdminUserProfileRouteContract(userId: 'user-1')]);
-  });
-
-  testWidgets('without a profile screen the row says it is not available', (
-    tester,
-  ) async {
-    answer(Right(searchPage([summary('1', name: 'Aigerim S.')])));
-    await pump(tester);
-
-    await tester.tap(find.text('Aigerim S.'));
-    await settle(tester);
-
-    expect(find.text('The profile is not available yet.'), findsOneWidget);
+    expect(openedPaths, [AdminUsersPaths.profileOf('user-1')]);
   });
 
   testWidgets('typing a phone and pressing Search sends it with its type', (

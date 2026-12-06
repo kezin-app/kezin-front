@@ -54,8 +54,7 @@ void main() {
   late _MockGet get;
   late _MockAttendance attendance;
   late _MockCreate create;
-  late AdminRouteRegistry registry;
-  late List<AdminCaseRouteContract> openedCases;
+  late List<String> openedPaths;
 
   setUpAll(() {
     registerFallbackValue('');
@@ -73,9 +72,7 @@ void main() {
     get = _MockGet();
     attendance = _MockAttendance();
     create = _MockCreate();
-    openedCases = [];
-    registry = AdminRouteRegistry()
-      ..register<AdminCaseRouteContract>(openedCases.add);
+    openedPaths = [];
     when(() => get(any())).thenAnswer(
       (_) async => Right(staffEvent(state: EventLifecycle.completed)),
     );
@@ -92,7 +89,7 @@ void main() {
     addTearDown(correction.close);
     await pumpEventsScreen(
       tester,
-      registry: registry,
+      opener: AdminPathOpener(openedPaths.add),
       providers: [
         BlocProvider<EventBloc>.value(value: event),
         BlocProvider<AttendanceBloc>.value(value: tab),
@@ -286,7 +283,7 @@ void main() {
     await tester.tap(find.widgetWithText(KezinButton, 'Return to the case'));
     await settle(tester);
 
-    expect(openedCases.single.caseId, 'case-77');
+    expect(openedPaths, [AdminModerationPaths.caseOf('case-77')]);
   });
 
   testWidgets('no case banner without a case', (tester) async {

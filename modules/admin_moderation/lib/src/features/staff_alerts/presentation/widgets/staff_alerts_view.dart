@@ -22,17 +22,13 @@ class StaffAlertsView extends StatelessWidget {
   const StaffAlertsView({super.key});
 
   /// What opening [alert] opens, or null when it shows no link: the role
-  /// cannot open it (the use case left no link) or no screen is registered.
-  static AdminRouteContract? _target(BuildContext context, StaffAlert alert) {
-    final contract = alert.link?.contract(alert.objectId);
-    if (contract == null || !context.canOpenAdminRoute(contract)) return null;
-    return contract;
-  }
+  /// cannot open it (the use case left no link) or it has no object.
+  static String? _target(StaffAlert alert) => alert.link?.path(alert.objectId);
 
   Future<void> _open(
     BuildContext context,
     StaffAlert alert,
-    AdminRouteContract? target,
+    String? target,
   ) async {
     final alerts = context.read<StaffAlertsBloc>();
     final readBloc = context.read<StaffAlertReadBloc>();
@@ -56,7 +52,7 @@ class StaffAlertsView extends StatelessWidget {
         if (failure.isStaffAlertGone) return;
       }
     }
-    if (target != null && context.mounted) context.openAdminRoute(target);
+    if (target != null && context.mounted) context.openAdminPath(target);
   }
 
   @override
@@ -107,8 +103,7 @@ class StaffAlertsView extends StatelessWidget {
                     actionLabel: l10n.caseRetry,
                     onAction: () => bloc.add(const StaffAlertsRefreshedEvent()),
                   ),
-            onRowTap: (row) =>
-                unawaited(_open(context, row, _target(context, row))),
+            onRowTap: (row) => unawaited(_open(context, row, _target(row))),
             header: KezinTableHeader(
               title: l10n.staffAlertsTitle,
               description: l10n.staffAlertsDescription,
@@ -172,7 +167,7 @@ class StaffAlertsView extends StatelessWidget {
                 label: l10n.staffAlertsColumnActions,
                 width: 320,
                 cellBuilder: (context, row) {
-                  final target = _target(context, row);
+                  final target = _target(row);
                   final link = row.link;
                   if (target != null && link != null) {
                     return KezinTableCell.actions([

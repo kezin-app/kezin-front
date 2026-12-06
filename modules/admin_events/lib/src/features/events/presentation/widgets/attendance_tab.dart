@@ -282,13 +282,12 @@ class _CaseBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final contract = AdminCaseRouteContract(caseId: caseId);
-    final canOpen = context.canOpenAdminRoute(contract);
     return KezinBanner(
       title: l10n.attendanceFromCaseTitle,
       message: l10n.attendanceFromCaseMessage,
-      primaryActionLabel: canOpen ? l10n.attendanceReturnToCase : null,
-      onPrimaryAction: canOpen ? () => context.openAdminRoute(contract) : null,
+      primaryActionLabel: l10n.attendanceReturnToCase,
+      onPrimaryAction: () =>
+          context.openAdminPath(AdminModerationPaths.caseOf(caseId)),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:admin_moderation/admin_moderation.dart';
+import 'package:admin_moderation/src/common/config/constants/admin_moderation_navigation_paths.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_severity.dart';
 import 'package:admin_moderation/src/features/queue/domain/entities/queue_assignee_filter.dart';
 import 'package:admin_moderation/src/features/queue/domain/entities/queue_filter.dart';
@@ -10,7 +11,6 @@ import 'package:admin_moderation/src/features/queue/presentation/widgets/queue_v
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -26,7 +26,7 @@ class _MockUseCase extends Mock implements GetQueueUseCase {}
 
 void main() {
   late _MockUseCase useCase;
-  late AdminRouteRegistry registry;
+  late List<String> opened;
 
   setUpAll(
     () => registerFallbackValue(const GetQueueParams(filter: QueueFilter.none)),
@@ -34,7 +34,7 @@ void main() {
 
   setUp(() {
     useCase = _MockUseCase();
-    registry = AdminRouteRegistry();
+    opened = [];
   });
 
   void answer(Either<Failure, QueuePage> result) =>
@@ -49,7 +49,7 @@ void main() {
     addTearDown(bloc.close);
     await tester.pumpWidget(
       RepositoryProvider.value(
-        value: registry,
+        value: AdminPathOpener(opened.add),
         child: MaterialApp(
           theme: KezinTheme.light(),
           locale: const Locale('en'),
@@ -274,13 +274,9 @@ void main() {
     ).called(1);
   });
 
-  testWidgets('opening a row uses the registered route contract', (
+  testWidgets('opening a row opens the path of its case or group', (
     tester,
   ) async {
-    final opened = <AdminRouteContract>[];
-    registry
-      ..register<AdminCaseRouteContract>(opened.add)
-      ..register<AdminCaseGroupRouteContract>(opened.add);
     answer(
       Right(
         queuePage([
@@ -297,56 +293,27 @@ void main() {
     await tester.pump();
 
     expect(opened, [
-      const AdminCaseRouteContract(caseId: 'case-1'),
-      const AdminCaseGroupRouteContract(caseGroupId: 'group-2'),
+      AdminModerationPaths.caseOf('case-1'),
+      AdminModerationNavigationPaths.groupOf('group-2'),
     ]);
   });
 
-  testWidgets('"Age reviews" opens the registered list when there is one', (
-    tester,
-  ) async {
+  testWidgets('"Age reviews" opens the list', (tester) async {
     answer(Right(queuePage([queueItem('1')])));
-    await pump(tester);
-    expect(find.text('Age reviews'), findsNothing);
-
-    final opened = <AdminRouteContract>[];
-    registry.register<AdminAgeReviewsRouteContract>(opened.add);
     await pump(tester);
     await tester.tap(find.text('Age reviews'));
     await tester.pump();
 
-    expect(opened, [const AdminAgeReviewsRouteContract()]);
+    expect(opened, [AdminModerationNavigationPaths.ageReviews]);
   });
 
-  testWidgets('"Stop words" opens the registered list when there is one', (
-    tester,
-  ) async {
+  testWidgets('"Stop words" opens the list', (tester) async {
     answer(Right(queuePage([queueItem('1')])));
-    await pump(tester);
-    expect(find.text('Stop words'), findsNothing);
-
-    final opened = <AdminRouteContract>[];
-    registry.register<AdminStopWordsRouteContract>(opened.add);
     await pump(tester);
     await tester.tap(find.text('Stop words'));
     await tester.pump();
 
-    expect(opened, [const AdminStopWordsRouteContract()]);
-  });
-
-  testWidgets('a row opens by keyboard; without a screen it says so', (
-    tester,
-  ) async {
-    answer(Right(queuePage([queueItem('1')])));
-    await pump(tester);
-
-    Focus.of(tester.element(find.text('Title 1'))).requestFocus();
-    await tester.pump();
-    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 100));
-
-    expect(find.text('Opening a case is not available yet.'), findsOneWidget);
+    expect(opened, [AdminModerationNavigationPaths.stopWords]);
   });
 
   testWidgets('the table and its rows have semantics', (tester) async {

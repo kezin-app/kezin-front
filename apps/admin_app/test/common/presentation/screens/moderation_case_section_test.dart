@@ -2,7 +2,6 @@ import 'package:admin_app/src/common/config/router/admin_app_navigation_paths.da
 import 'package:admin_app/src/common/presentation/screens/main_navigation_screen.dart';
 import 'package:admin_app/src/common/presentation/widgets/sidebar.dart';
 import 'package:admin_auth/admin_auth.dart';
-import 'package:admin_moderation/admin_moderation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/admin_navigation.dart';

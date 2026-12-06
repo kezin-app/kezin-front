@@ -90,14 +90,12 @@ class _CaseLink extends StatelessWidget {
   Widget build(BuildContext context) {
     final id = caseId;
     if (id == null) return const SizedBox.shrink();
-    final contract = AdminCaseRouteContract(caseId: id);
-    if (!context.canOpenAdminRoute(contract)) return const SizedBox.shrink();
     return KezinButton(
       label: context.l10n.eventOpenCase,
       type: KezinButtonType.text,
       size: KezinButtonSize.small,
       expand: false,
-      onPressed: () => context.openAdminRoute(contract),
+      onPressed: () => context.openAdminPath(AdminModerationPaths.caseOf(id)),
     );
   }
 }

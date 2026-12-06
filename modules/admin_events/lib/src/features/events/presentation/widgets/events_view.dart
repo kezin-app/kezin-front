@@ -125,8 +125,8 @@ class _EventsTable extends StatelessWidget {
                 actionLabel: l10n.eventsRetry,
                 onAction: () => bloc.add(const EventsRefreshedEvent()),
               ),
-        onRowTap: (row) => context.openAdminRoute(
-          AdminEventRouteContract(eventId: row.eventId),
+        onRowTap: (row) => context.openAdminPath(
+          AdminEventsPaths.eventOf(row.eventId),
         ),
         header: KezinTableHeader(
           title: l10n.eventsTitle,
