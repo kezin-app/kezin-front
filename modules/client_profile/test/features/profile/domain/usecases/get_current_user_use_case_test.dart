@@ -63,7 +63,6 @@ void main() {
       status: status,
       isVerified: true,
       createdAt: DateTime.utc(2026),
-      isUserDataUploaded: true,
     );
 
     void answer(UserStatus status) => when(
@@ -154,7 +153,6 @@ final _user = User(
   status: UserStatus.active,
   isVerified: true,
   createdAt: DateTime.utc(2026),
-  isUserDataUploaded: true,
 );
 
 class _MockUserProfileRepository extends Mock

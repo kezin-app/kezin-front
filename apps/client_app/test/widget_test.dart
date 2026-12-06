@@ -179,7 +179,6 @@ void main() {
 }
 
 User _user({
-  bool isUserDataUploaded = true,
   UserStatus status = UserStatus.active,
   AccountRestriction? restriction,
 }) => User(
@@ -189,6 +188,5 @@ User _user({
   status: status,
   isVerified: true,
   createdAt: DateTime.utc(2026),
-  isUserDataUploaded: isUserDataUploaded,
   restriction: restriction,
 );

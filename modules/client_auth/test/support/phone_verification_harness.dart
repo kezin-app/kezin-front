@@ -33,7 +33,6 @@ final unverifiedUser = User(
   status: UserStatus.active,
   isVerified: false,
   createdAt: DateTime.utc(2026, 11),
-  isUserDataUploaded: true,
 );
 
 /// The phone verification as the client app runs it: a host screen asks

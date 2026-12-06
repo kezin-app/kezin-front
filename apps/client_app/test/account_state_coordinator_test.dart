@@ -36,7 +36,6 @@ void main() {
     status: status,
     isVerified: true,
     createdAt: DateTime.utc(2026),
-    isUserDataUploaded: true,
     restriction: restriction,
   );
 

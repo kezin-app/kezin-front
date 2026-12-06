@@ -54,6 +54,5 @@ class CurrentUserResponseModel {
     },
     isVerified: phoneVerified,
     createdAt: createdAt,
-    isUserDataUploaded: true,
   );
 }

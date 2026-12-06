@@ -14,7 +14,6 @@ class UserModel extends User {
     required super.status,
     required super.isVerified,
     required super.createdAt,
-    required super.isUserDataUploaded,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) =>
@@ -27,7 +26,6 @@ class UserModel extends User {
     status: user.status,
     isVerified: user.isVerified,
     createdAt: user.createdAt,
-    isUserDataUploaded: user.isUserDataUploaded,
   );
 
   Map<String, dynamic> toJson() => _$UserModelToJson(this);

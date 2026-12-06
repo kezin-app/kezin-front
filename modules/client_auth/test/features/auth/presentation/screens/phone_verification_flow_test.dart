@@ -95,7 +95,6 @@ void main() {
       status: UserStatus.active,
       isVerified: true,
       createdAt: DateTime.utc(2026, 11),
-      isUserDataUploaded: true,
     );
     await harness.pump(tester);
 

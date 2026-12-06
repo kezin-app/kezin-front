@@ -16,7 +16,6 @@ final _user = User(
   status: UserStatus.active,
   isVerified: true,
   createdAt: DateTime.utc(2026),
-  isUserDataUploaded: true,
 );
 
 void main() {

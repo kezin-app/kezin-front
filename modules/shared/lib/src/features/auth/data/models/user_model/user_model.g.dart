@@ -15,7 +15,6 @@ UserModel _$UserModelFromJson(Map<String, dynamic> json) => UserModel(
   status: $enumDecode(_$UserStatusEnumMap, json['status']),
   isVerified: json['is_verified'] as bool,
   createdAt: DateTime.parse(json['created_at'] as String),
-  isUserDataUploaded: json['is_user_data_uploaded'] as bool,
 );
 
 Map<String, dynamic> _$UserModelToJson(UserModel instance) => <String, dynamic>{
@@ -25,7 +24,6 @@ Map<String, dynamic> _$UserModelToJson(UserModel instance) => <String, dynamic>{
   'status': _$UserStatusEnumMap[instance.status]!,
   'is_verified': instance.isVerified,
   'created_at': instance.createdAt.toIso8601String(),
-  'is_user_data_uploaded': instance.isUserDataUploaded,
 };
 
 const _$UserRoleEnumMap = {

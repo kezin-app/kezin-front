@@ -82,7 +82,6 @@ final _signedIn = UserState(
     status: UserStatus.active,
     isVerified: true,
     createdAt: DateTime.utc(2026),
-    isUserDataUploaded: true,
   ),
   status: const StateStatus.success(),
 );
@@ -1372,7 +1371,6 @@ void main() {
             status: status,
             isVerified: true,
             createdAt: DateTime.utc(2026),
-            isUserDataUploaded: true,
             restriction: restriction,
           ),
           status: const StateStatus.success(),
