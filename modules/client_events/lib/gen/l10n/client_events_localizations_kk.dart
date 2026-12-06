@@ -1431,6 +1431,9 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   }
 
   @override
+  String get invitationBlockSender => 'Бұғаттау';
+
+  @override
   String get invitationGone => 'Бұл шақыру енді жарамсыз.';
 
   @override

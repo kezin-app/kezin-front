@@ -1426,6 +1426,9 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   }
 
   @override
+  String get invitationBlockSender => 'Block sender';
+
+  @override
   String get invitationGone => 'This invitation is no longer active.';
 
   @override

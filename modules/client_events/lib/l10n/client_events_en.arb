@@ -1864,6 +1864,10 @@
       }
     }
   },
+  "invitationBlockSender": "Block sender",
+  "@invitationBlockSender": {
+    "description": "Snackbar action after a spam report: opens the block flow for the sender (BRQ-07 S4 step 4)."
+  },
   "invitationGone": "This invitation is no longer active.",
   "@invitationGone": {
     "description": "Refusal INVITATION_NOT_ACTIVE or INVITATION_NOT_FOUND."

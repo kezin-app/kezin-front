@@ -2456,6 +2456,12 @@ abstract class ClientEventsLocalizations {
   /// **'Report sent. Case {number}'**
   String invitationReported(String number);
 
+  /// Snackbar action after a spam report: opens the block flow for the sender (BRQ-07 S4 step 4).
+  ///
+  /// In en, this message translates to:
+  /// **'Block sender'**
+  String get invitationBlockSender;
+
   /// Refusal INVITATION_NOT_ACTIVE or INVITATION_NOT_FOUND.
   ///
   /// In en, this message translates to:

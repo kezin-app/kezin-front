@@ -392,6 +392,7 @@
   "invitationDecline": "Бас тарту",
   "invitationReport": "Шағымдану",
   "invitationReported": "Шағым жіберілді. Өтініш {number}",
+  "invitationBlockSender": "Бұғаттау",
   "invitationGone": "Бұл шақыру енді жарамсыз.",
   "eventPageChatEntryUnread": "Чат · {count}",
   "eventCalendarAdd": "Күнтізбеге қосу",

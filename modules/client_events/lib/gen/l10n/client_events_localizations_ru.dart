@@ -1444,6 +1444,9 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   }
 
   @override
+  String get invitationBlockSender => 'Заблокировать';
+
+  @override
   String get invitationGone => 'Это приглашение больше не действует.';
 
   @override

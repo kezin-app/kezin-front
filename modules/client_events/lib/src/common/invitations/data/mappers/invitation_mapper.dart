@@ -89,6 +89,7 @@ extension ReceivedInvitationMapper on api.InvitationReceivedItem {
   ReceivedInvitation toEntity() => ReceivedInvitation(
     invitationId: invitationId,
     eventId: event.eventId,
+    senderId: sender.userId,
     senderName: sender.displayName,
   );
 }

@@ -5,6 +5,7 @@ import 'package:client_events/src/features/event_page/presentation/blocs/receive
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared/shared.dart';
 
 /// "{name} invited you" with "Decline" and "Report" above the action area of
 /// the event page (BRQ-07 S4 steps 2-4). Needs a [ReceivedInvitationBloc]
@@ -33,11 +34,24 @@ class EventInvitationNotice extends StatelessWidget {
       BlocListener<ReceivedInvitationBloc, ReceivedInvitationState>(
         listenWhen: (previous, current) =>
             previous.reportSerial != current.reportSerial,
-        listener: (context, state) => KezinSnackbar.show(
-          context,
-          message: context.l10n.invitationReported(state.caseNumber ?? ''),
-          tone: KezinSnackbarTone.success,
-        ),
+        listener: (context, state) {
+          final reported = state.reportedInvitation;
+          final registry = context.read<ClientRouteRegistry>();
+          final block = reported == null
+              ? null
+              : BlockRouteContract(
+                  userId: reported.senderId,
+                  name: reported.senderName,
+                );
+          final offer = block != null && registry.canOpen(block);
+          KezinSnackbar.show(
+            context,
+            message: context.l10n.invitationReported(state.caseNumber ?? ''),
+            tone: KezinSnackbarTone.success,
+            actionLabel: offer ? context.l10n.invitationBlockSender : null,
+            onAction: offer ? () => registry.open(block) : null,
+          );
+        },
       ),
     ],
     child: BlocBuilder<ReceivedInvitationBloc, ReceivedInvitationState>(
