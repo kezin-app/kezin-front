@@ -40,10 +40,18 @@ class StaffSessionInterceptor extends Interceptor {
     }
 
     final failure = err.toAdminApiFailure(source: '$runtimeType.onError');
-    final renewed = await renewal.renewAfterUnauthorized(
-      sentToken: _sentToken(options.headers[_authorizationHeader]),
-      errorCode: failure is AdminApiFailure ? failure.errorCode : null,
-    );
+    final bool renewed;
+    try {
+      renewed = await renewal.renewAfterUnauthorized(
+        sentToken: _sentToken(options.headers[_authorizationHeader]),
+        errorCode: failure is AdminApiFailure ? failure.errorCode : null,
+      );
+    } on Object {
+      // A renewal that throws must still answer the request: a handler left
+      // open keeps every screen waiting on it loading for good.
+      handler.next(err);
+      return;
+    }
     if (!renewed) {
       handler.next(err);
       return;
@@ -58,6 +66,8 @@ class StaffSessionInterceptor extends Interceptor {
       handler.resolve(await _dio.fetch<Object?>(retry));
     } on DioException catch (retryError) {
       handler.next(retryError);
+    } on Object {
+      handler.next(err);
     }
   }
 

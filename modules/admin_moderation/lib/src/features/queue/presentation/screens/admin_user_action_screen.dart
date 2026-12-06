@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:admin_moderation/src/common/config/router/admin_moderation_router.dart';
 import 'package:admin_moderation/src/features/queue/presentation/blocs/case_registration/case_registration_bloc.dart';
 import 'package:admin_moderation/src/features/queue/presentation/widgets/user_action_view.dart';
@@ -30,8 +32,12 @@ class AdminUserActionScreen extends StatelessWidget
   @override
   Widget build(BuildContext context) => UserActionView(
     userId: userId,
-    onOpened: (caseId) => context.router.replacePath(
-      AdminModerationPaths.caseOf(caseId, applyAction: true),
+    // A typed route in this section's own stack: no path to resolve against
+    // the whole router, and the step is replaced so Back never lands on it.
+    onOpened: (caseId) => unawaited(
+      context.router.replace(
+        AdminCaseRoute(caseId: caseId, applyAction: true),
+      ),
     ),
   );
 }
