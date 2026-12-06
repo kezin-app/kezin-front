@@ -1,4 +1,5 @@
 import 'package:client_auth/src/features/auth/data/providers/apple_nonce.dart';
+import 'package:client_auth/src/features/auth/data/providers/google_client_ids.dart';
 import 'package:client_auth/src/features/auth/data/providers/google_sign_in_identity_provider.dart';
 import 'package:client_auth/src/features/auth/data/providers/sign_in_with_apple_identity_provider.dart';
 import 'package:core/core.dart';
@@ -37,12 +38,29 @@ void main() {
   });
 
   test('Google is hidden without its client id (D3)', () {
-    final provider = GoogleSignInIdentityProvider();
+    final provider = GoogleSignInIdentityProvider(
+      const GoogleClientIds(ios: '', server: ''),
+    );
 
-    // The test build has no GOOGLE_*_CLIENT_ID defines.
     for (final platform in [TargetPlatform.iOS, TargetPlatform.android]) {
       debugDefaultTargetPlatformOverride = platform;
       expect(provider.isAvailable, const Right<Failure, bool>(false));
     }
+  });
+
+  test('Google is offered with the client id of the platform (D3)', () {
+    const ids = GoogleClientIds(ios: 'ios-id', server: '');
+    final provider = GoogleSignInIdentityProvider(ids);
+
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    expect(provider.isAvailable, const Right<Failure, bool>(true));
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    expect(provider.isAvailable, const Right<Failure, bool>(false));
+    expect(
+      GoogleSignInIdentityProvider(
+        const GoogleClientIds(ios: '', server: 'srv'),
+      ).isAvailable,
+      const Right<Failure, bool>(true),
+    );
   });
 }

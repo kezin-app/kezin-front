@@ -186,7 +186,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ParticipationMemberPageResponse'
-  /v1/users/me:
+  /v1/users/me/profile:
     patch:
       operationId: users_update_own_profile
       tags:

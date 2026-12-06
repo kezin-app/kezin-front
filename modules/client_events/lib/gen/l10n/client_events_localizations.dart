@@ -1376,6 +1376,12 @@ abstract class ClientEventsLocalizations {
   /// **'You cannot join this event now.'**
   String get eventActionErrorNotJoinable;
 
+  /// Snackbar when attendance confirmation is refused because the confirmation window is not open or already closed.
+  ///
+  /// In en, this message translates to:
+  /// **'You can confirm only within 24 hours before the start.'**
+  String get eventActionErrorConfirmationWindow;
+
   /// Snackbar when the organizer tried to join.
   ///
   /// In en, this message translates to:
@@ -2449,6 +2455,12 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'Report sent. Case {number}'**
   String invitationReported(String number);
+
+  /// Snackbar action after a spam report: opens the block flow for the sender (BRQ-07 S4 step 4).
+  ///
+  /// In en, this message translates to:
+  /// **'Block sender'**
+  String get invitationBlockSender;
 
   /// Refusal INVITATION_NOT_ACTIVE or INVITATION_NOT_FOUND.
   ///

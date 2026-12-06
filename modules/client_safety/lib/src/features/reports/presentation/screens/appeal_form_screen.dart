@@ -5,6 +5,7 @@ import 'package:client_safety/src/common/config/constants/client_safety_constant
 import 'package:client_safety/src/common/presentation/extensions/client_safety_context_x.dart';
 import 'package:client_safety/src/features/reports/presentation/blocs/appeal_form/appeal_form_bloc.dart';
 import 'package:client_safety/src/features/reports/presentation/extensions/report_failure_text_x.dart';
+import 'package:client_safety/src/features/reports/presentation/widgets/report_evidence_list.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_mobile.dart';
@@ -110,6 +111,23 @@ class _AppealFormScreenState extends State<AppealFormScreen> {
                             .read<AppealFormBloc>()
                             .add(AppealFormEvent.descriptionChanged(value)),
                       ),
+                      ReportEvidenceList(
+                        files: state.files,
+                        enabled: !submitting,
+                        onRemove: (index) => context.read<AppealFormBloc>().add(
+                          AppealFormEvent.screenshotRemoved(index),
+                        ),
+                      ),
+                      if (state.files.length < AppealFormBloc.maxScreenshots)
+                        KezinButton(
+                          label: l10n.reportFormScreenshots,
+                          type: KezinButtonType.outlined,
+                          onPressed: submitting
+                              ? null
+                              : () => context.read<AppealFormBloc>().add(
+                                  const AppealFormEvent.screenshotsRequested(),
+                                ),
+                        ),
                       KezinButton(
                         label: l10n.appealSubmit,
                         loading: submitting,

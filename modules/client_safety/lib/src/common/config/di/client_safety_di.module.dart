@@ -170,9 +170,6 @@ class ClientSafetyPackageModule extends _i526.MicroPackageModule {
         gh<_i397.KezinBlocksApi>(),
       ),
     );
-    gh.lazySingleton<_i226.CreateAppealUseCase>(
-      () => _i226.CreateAppealUseCase(gh<_i26.ReportsRepository>()),
-    );
     gh.lazySingleton<_i539.GetAutomatedDecisionUseCase>(
       () => _i539.GetAutomatedDecisionUseCase(gh<_i26.ReportsRepository>()),
     );
@@ -212,15 +209,6 @@ class ClientSafetyPackageModule extends _i526.MicroPackageModule {
         gh<_i347.GetReportCaseUseCase>(),
       ),
     );
-    gh.factoryParam<_i126.AppealFormBloc, _i811.AppealRouteContract, dynamic>(
-      (
-        contract,
-        _,
-      ) => _i126.AppealFormBloc(
-        contract,
-        gh<_i226.CreateAppealUseCase>(),
-      ),
-    );
     gh.singleton<_i581.BlocksRepository>(
       () => _i692.BlocksRepositoryImpl(gh<_i10.BlocksRemoteDataSource>()),
     );
@@ -235,6 +223,12 @@ class ClientSafetyPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i312.SubmitGuestComplaintUseCase>(
       () => _i312.SubmitGuestComplaintUseCase(
         gh<_i1029.GuestComplaintsRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i226.CreateAppealUseCase>(
+      () => _i226.CreateAppealUseCase(
+        gh<_i26.ReportsRepository>(),
+        gh<_i268.EvidenceRepository>(),
       ),
     );
     gh.lazySingleton<_i995.BlockUserUseCase>(
@@ -267,6 +261,16 @@ class ClientSafetyPackageModule extends _i526.MicroPackageModule {
       () => _i362.BlockedUsersBloc(
         gh<_i1054.ListBlockedUsersUseCase>(),
         gh<_i751.UnblockUserUseCase>(),
+      ),
+    );
+    gh.factoryParam<_i126.AppealFormBloc, _i811.AppealRouteContract, dynamic>(
+      (
+        contract,
+        _,
+      ) => _i126.AppealFormBloc(
+        contract,
+        gh<_i226.CreateAppealUseCase>(),
+        gh<_i965.PickEvidenceUseCase>(),
       ),
     );
     gh.lazySingleton<_i58.SubmitReportUseCase>(

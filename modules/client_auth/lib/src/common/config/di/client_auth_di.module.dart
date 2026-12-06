@@ -54,6 +54,8 @@ import 'package:client_auth/src/features/auth/data/datasources/phone_verificatio
     as _i644;
 import 'package:client_auth/src/features/auth/data/di/auth_api_module.dart'
     as _i30;
+import 'package:client_auth/src/features/auth/data/providers/google_client_ids.dart'
+    as _i927;
 import 'package:client_auth/src/features/auth/data/providers/google_sign_in_identity_provider.dart'
     as _i151;
 import 'package:client_auth/src/features/auth/data/providers/sign_in_with_apple_identity_provider.dart'
@@ -160,10 +162,8 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
     final authApiModule = _$AuthApiModule();
     final registrationApiModule = _$RegistrationApiModule();
     final riskAcknowledgmentApiModule = _$RiskAcknowledgmentApiModule();
+    gh.factory<_i927.GoogleClientIds>(() => _i927.GoogleClientIds.fromEnv());
     gh.singleton<_i482.StoreOpener>(() => _i387.UrlLauncherStoreOpener());
-    gh.singleton<_i509.GoogleIdentityProvider>(
-      () => _i151.GoogleSignInIdentityProvider(),
-    );
     gh.singleton<_i811.PendingIntentStore>(
       () => _i966.LocalPendingIntentStore(gh<_i494.LocalStorage>()),
     );
@@ -223,6 +223,9 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
       () => _i863.RiskAcknowledgmentRemoteDataSourceImpl(
         gh<_i12.KezinRiskAcknowledgmentApi>(),
       ),
+    );
+    gh.singleton<_i509.GoogleIdentityProvider>(
+      () => _i151.GoogleSignInIdentityProvider(gh<_i927.GoogleClientIds>()),
     );
     gh.singleton<_i279.AuthRemoteDataSource>(
       () => _i279.AuthRemoteDataSourceImpl(gh<_i300.KezinAuthApi>()),

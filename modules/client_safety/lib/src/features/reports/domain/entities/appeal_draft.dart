@@ -1,3 +1,4 @@
+import 'package:core/core.dart';
 import 'package:equatable/equatable.dart';
 import 'package:shared/shared.dart';
 
@@ -10,6 +11,7 @@ class AppealDraft extends Equatable {
     required this.subjectId,
     required this.idempotencyKey,
     this.description,
+    this.evidence = const [],
   });
 
   final AppealSubject subject;
@@ -17,6 +19,15 @@ class AppealDraft extends Equatable {
   final String idempotencyKey;
   final String? description;
 
+  /// Up to 3 screenshots, uploaded when the appeal is sent.
+  final List<AppPickedFile> evidence;
+
   @override
-  List<Object?> get props => [subject, subjectId, idempotencyKey, description];
+  List<Object?> get props => [
+    subject,
+    subjectId,
+    idempotencyKey,
+    description,
+    evidence,
+  ];
 }

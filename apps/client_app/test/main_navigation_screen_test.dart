@@ -169,9 +169,8 @@ void main() {
     GetIt.instance.registerSingleton<FeedSaveBloc>(feedSaveBloc);
     final filterOptionsBloc = _MockFilterOptionsBloc();
     when(() => filterOptionsBloc.state).thenReturn(const FilterOptionsState());
-    when(
-      () => filterOptionsBloc.stream,
-    ).thenAnswer((_) => const Stream.empty());
+    when(() => filterOptionsBloc.stream)
+        .thenAnswer((_) => const Stream.empty());
     when(filterOptionsBloc.close).thenAnswer((_) async {});
     when(() => filterOptionsBloc.add(any())).thenReturn(null);
     GetIt.instance.registerSingleton<FilterOptionsBloc>(filterOptionsBloc);
@@ -230,12 +229,10 @@ void main() {
     GetIt.instance.registerFactory<SavedEventsBloc>(() => savedEventsBloc);
     // The Notifications tab of a signed-in user (Story 110.1) stays loading.
     final notificationCenterBloc = _MockNotificationCenterBloc();
-    when(
-      () => notificationCenterBloc.state,
-    ).thenReturn(const NotificationCenterState());
-    when(
-      () => notificationCenterBloc.stream,
-    ).thenAnswer((_) => const Stream.empty());
+    when(() => notificationCenterBloc.state)
+        .thenReturn(const NotificationCenterState());
+    when(() => notificationCenterBloc.stream)
+        .thenAnswer((_) => const Stream.empty());
     when(notificationCenterBloc.close).thenAnswer((_) async {});
     when(() => notificationCenterBloc.add(any())).thenReturn(null);
     GetIt.instance.registerFactoryParam<NotificationCenterBloc, String, void>(
@@ -800,6 +797,36 @@ void main() {
       expect(find.text('Loading events'), findsOneWidget);
       expect(find.byType(KezinRegistrationWall), findsNothing);
       expect(signInRequest.requested.value, isFalse);
+    });
+
+    testWidgets('the bar is hidden on a route without showBottomNav and '
+        'returns on Back', (tester) async {
+      await pumpApp(tester);
+      expect(find.byType(ClientMainNavigationBar), findsOneWidget);
+      final navigator = Navigator.of(
+        tester.element(find.byType(ClientMainNavigationBar)),
+      );
+
+      // The tab's own stack: a route with no `showBottomNav` meta.
+      final tabNavigator = tester
+          .stateList<NavigatorState>(find.byType(Navigator))
+          .firstWhere((state) => state != navigator);
+      tabNavigator
+          .push<void>(
+            MaterialPageRoute<void>(
+              builder: (_) => const Scaffold(body: Text('Pushed page')),
+            ),
+          )
+          .ignore();
+      await tester.pumpAndSettle();
+
+      expect(find.text('Pushed page'), findsOneWidget);
+      expect(find.byType(ClientMainNavigationBar), findsNothing);
+
+      tabNavigator.pop();
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ClientMainNavigationBar), findsOneWidget);
     });
 
     for (final (tab, title) in [

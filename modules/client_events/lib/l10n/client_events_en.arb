@@ -1044,6 +1044,10 @@
   "@eventActionErrorNotJoinable": {
     "description": "Snackbar when the event is not joinable (started, cancelled or frozen)."
   },
+  "eventActionErrorConfirmationWindow": "You can confirm only within 24 hours before the start.",
+  "@eventActionErrorConfirmationWindow": {
+    "description": "Snackbar when attendance confirmation is refused because the confirmation window is not open or already closed."
+  },
   "eventActionErrorOrganizer": "You organize this event.",
   "@eventActionErrorOrganizer": {
     "description": "Snackbar when the organizer tried to join."
@@ -1859,6 +1863,10 @@
         "type": "String"
       }
     }
+  },
+  "invitationBlockSender": "Block sender",
+  "@invitationBlockSender": {
+    "description": "Snackbar action after a spam report: opens the block flow for the sender (BRQ-07 S4 step 4)."
   },
   "invitationGone": "This invitation is no longer active.",
   "@invitationGone": {
