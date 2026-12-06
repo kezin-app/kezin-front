@@ -296,6 +296,34 @@ void main() {
       await tester.pump();
     }
 
+    testWidgets('the thumb follows the finger and returns on release', (
+      tester,
+    ) async {
+      await pumpAction(
+        tester,
+        KezinSwitch(selected: false, label: 'Label', onChanged: (_) {}),
+      );
+      final thumb = find.descendant(
+        of: find.byType(KezinSwitchTrack),
+        matching: find.byType(AnimatedPositionedDirectional),
+      );
+      final rest = tester.getRect(thumb).left;
+      final gesture = await tester.startGesture(
+        tester.getCenter(find.byType(KezinSwitchTrack)),
+      );
+      await gesture.moveBy(const Offset(20, 0));
+      await gesture.moveBy(const Offset(6, 0));
+      await tester.pump();
+      expect(tester.getRect(thumb).left - rest, 6);
+      // The thumb stops at the end of the track.
+      await gesture.moveBy(const Offset(60, 0));
+      await tester.pump();
+      expect(tester.getRect(thumb).left - rest, 20);
+      await gesture.up();
+      await tester.pumpAndSettle();
+      expect(tester.getRect(thumb).left, rest);
+    });
+
     testWidgets('a drag toggles only past half the thumb travel', (
       tester,
     ) async {

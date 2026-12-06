@@ -34,6 +34,7 @@ class KezinSelectionControl extends StatefulWidget {
     this.skipTraversal = false,
     this.shortcuts = const {},
     this.onDragEnd,
+    this.onDragUpdate,
     super.key,
   });
 
@@ -78,6 +79,10 @@ class KezinSelectionControl extends StatefulWidget {
   /// toward the end side (negative toward the start), mirrored in RTL.
   final ValueChanged<double>? onDragEnd;
 
+  /// The distance of the running drag toward the end side (as for
+  /// [onDragEnd]) each time it changes; 0 when the drag ends or cancels.
+  final ValueChanged<double>? onDragUpdate;
+
   @override
   State<KezinSelectionControl> createState() => _KezinSelectionControlState();
 }
@@ -98,13 +103,25 @@ class _KezinSelectionControlState extends State<KezinSelectionControl> {
     if (_pressed != pressed) setState(() => _pressed = pressed);
   }
 
-  void _onDragEnd(DragEndDetails details) {
-    final distance = _dragDistance;
+  double _towardEnd(double distance) =>
+      Directionality.of(context) == TextDirection.ltr ? distance : -distance;
+
+  void _onDragUpdate(DragUpdateDetails details) {
+    _dragDistance += details.primaryDelta ?? 0;
+    widget.onDragUpdate?.call(_towardEnd(_dragDistance));
+  }
+
+  void _cancelDrag() {
     _dragDistance = 0;
     _setPressed(false);
+    widget.onDragUpdate?.call(0);
+  }
+
+  void _onDragEnd(DragEndDetails details) {
+    final distance = _dragDistance;
+    _cancelDrag();
     if (!_enabled) return;
-    final ltr = Directionality.of(context) == TextDirection.ltr;
-    widget.onDragEnd?.call(ltr ? distance : -distance);
+    widget.onDragEnd?.call(_towardEnd(distance));
   }
 
   @override
@@ -153,13 +170,9 @@ class _KezinSelectionControlState extends State<KezinSelectionControl> {
           _dragDistance = 0;
           _setPressed(true);
         },
-        onHorizontalDragUpdate: (details) =>
-            _dragDistance += details.primaryDelta ?? 0,
+        onHorizontalDragUpdate: _onDragUpdate,
         onHorizontalDragEnd: _onDragEnd,
-        onHorizontalDragCancel: () {
-          _dragDistance = 0;
-          _setPressed(false);
-        },
+        onHorizontalDragCancel: _cancelDrag,
         child: target,
       );
     }
