@@ -6,9 +6,14 @@ import 'package:client_events/src/features/event_page/domain/entities/my_partici
 import 'package:client_events/src/features/event_page/domain/entities/participation_relation.dart';
 import 'package:client_events/src/features/event_page/domain/rules/resolve_organizer_attendance.dart';
 
+const _organizerAudience = 'organizer';
+
 /// Decides the action area of an event page from the page ([event]), the
 /// viewer's own participation ([mine], null for a guest or while it loads)
 /// and the time [now] (BRQ-05 S1-S5, BRQ-01 A1, A2).
+///
+/// The server sends no `viewer` on the Organizer's own page, so the Organizer
+/// is recognised by the page audience, never taken for a guest.
 ///
 /// A guest sees "Join" ("Join waitlist" for a full Open event) and meets the
 /// auth wall on tap. A signed-in viewer's button comes from the server's
@@ -19,7 +24,9 @@ EventAction resolveEventAction({
   MyParticipation? mine,
 }) {
   final viewer = event.viewer;
-  final relation = viewer == null
+  final relation = event.audience == _organizerAudience
+      ? ParticipationRelation.organizer
+      : viewer == null
       ? ParticipationRelation.none
       : mine?.relation ?? _relationOf(viewer);
   if (relation == ParticipationRelation.organizer) {

@@ -100,6 +100,7 @@ EventPageDetail eventDetail({
   String? returnReason,
   EventViewer? viewer,
   DateTime? startAt,
+  String audience = '',
 }) => EventPageDetail(
   eventId: 'e-1',
   title: 'Sunday hike to Kok-Zhailau',
@@ -131,6 +132,7 @@ EventPageDetail eventDetail({
   cancelReasonLabel: cancelReasonLabel,
   returnReason: returnReason,
   viewer: viewer,
+  audience: audience,
   categoryId: 'c-1',
   eventType: 'public',
 );

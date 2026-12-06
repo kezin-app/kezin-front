@@ -271,5 +271,20 @@ void main() {
         ),
       );
     });
+
+    test('the organizer page has no viewer and is never a guest', () {
+      expect(
+        resolve(
+          now: early,
+          event: eventDetail(audience: 'organizer'),
+        ),
+        const EventActionOrganizer(
+          OrganizerAttendance(
+            qr: QrAvailability.notYet,
+            checkOff: CheckOffAvailability.notYet,
+          ),
+        ),
+      );
+    });
   });
 }
