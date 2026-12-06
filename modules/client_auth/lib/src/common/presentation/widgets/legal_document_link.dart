@@ -30,30 +30,44 @@ class LegalDocumentLink extends StatelessWidget {
   final String documentType;
 
   @override
-  Widget build(BuildContext context) {
-    final languageCode = Localizations.localeOf(context).languageCode;
-    return KezinButton(
-      label: label,
-      type: KezinButtonType.text,
-      expand: false,
-      onPressed: () => unawaited(
-        KezinBottomSheet.show<void>(
-          context,
-          useRootNavigator: true,
-          builder: (_) => BlocProvider(
-            create: (context) {
-              final cubit = context.di<LegalDocumentTextCubit>();
-              unawaited(
-                cubit.load(type: documentType, languageCode: languageCode),
-              );
-              return cubit;
-            },
-            child: _LegalDocumentSheet(title: title, summary: summary),
-          ),
-        ),
+  Widget build(BuildContext context) => KezinButton(
+    label: label,
+    type: KezinButtonType.text,
+    expand: false,
+    onPressed: () => unawaited(
+      showLegalDocumentSheet(
+        context,
+        title: title,
+        summary: summary,
+        documentType: documentType,
       ),
-    );
-  }
+    ),
+  );
+}
+
+/// Opens the legal document [documentType] in a `KezinBottomSheet` (see
+/// [LegalDocumentLink]).
+Future<void> showLegalDocumentSheet(
+  BuildContext context, {
+  required String title,
+  required String summary,
+  required String documentType,
+}) {
+  final languageCode = Localizations.localeOf(context).languageCode;
+  return KezinBottomSheet.show<void>(
+    context,
+    useRootNavigator: true,
+    builder: (_) => BlocProvider(
+      create: (context) {
+        final cubit = context.di<LegalDocumentTextCubit>();
+        unawaited(
+          cubit.load(type: documentType, languageCode: languageCode),
+        );
+        return cubit;
+      },
+      child: _LegalDocumentSheet(title: title, summary: summary),
+    ),
+  );
 }
 
 class _LegalDocumentSheet extends StatelessWidget {
