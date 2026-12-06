@@ -66,17 +66,20 @@ class RiskAcknowledgmentContent extends StatelessWidget {
                       label: l10n.registrationTermsLink,
                       title: l10n.registrationTermsLink,
                       summary: l10n.registrationTermsSummary,
+                      documentType: 'terms_of_service',
                     ),
                     LegalDocumentLink(
                       label: l10n.riskAckCommunityRulesLink,
                       title: l10n.riskAckCommunityRulesLink,
                       summary: l10n.riskAckCommunityRulesSummary,
+                      documentType: 'community_rules',
                     ),
                     if (organizer)
                       LegalDocumentLink(
                         label: l10n.riskAckOrganizerTermsLink,
                         title: l10n.riskAckOrganizerTermsLink,
                         summary: l10n.riskAckOrganizerTermsSummary,
+                        documentType: 'organizer_terms',
                       ),
                   ],
                 ),

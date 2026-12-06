@@ -6,6 +6,16 @@
 
 import 'dart:async' as _i687;
 
+import 'package:client_auth/src/common/data/datasources/legal_document_text_remote_data_source.dart'
+    as _i699;
+import 'package:client_auth/src/common/data/repositories/legal_document_text_repository_impl.dart'
+    as _i928;
+import 'package:client_auth/src/common/domain/repositories/legal_document_text_repository.dart'
+    as _i749;
+import 'package:client_auth/src/common/domain/usecases/load_legal_document_text_use_case.dart'
+    as _i65;
+import 'package:client_auth/src/common/presentation/blocs/legal_document_text_cubit.dart'
+    as _i523;
 import 'package:client_auth/src/features/app_update/data/api/kezin_app_config_api.dart'
     as _i377;
 import 'package:client_auth/src/features/app_update/data/datasources/app_config_remote_data_source.dart'
@@ -232,6 +242,16 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
         gh<_i12.KezinRiskAcknowledgmentApi>(),
       ),
     );
+    gh.singleton<_i699.LegalDocumentTextRemoteDataSource>(
+      () => _i699.LegalDocumentTextRemoteDataSourceImpl(
+        gh<_i494.ApiClient>(instanceName: 'publicApiClient'),
+      ),
+    );
+    gh.singleton<_i749.LegalDocumentTextRepository>(
+      () => _i928.LegalDocumentTextRepositoryImpl(
+        gh<_i699.LegalDocumentTextRemoteDataSource>(),
+      ),
+    );
     gh.singleton<_i509.GoogleIdentityProvider>(
       () => _i151.GoogleSignInIdentityProvider(gh<_i927.GoogleClientIds>()),
     );
@@ -276,6 +296,11 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
     gh.singleton<_i75.AppConfigRepository>(
       () =>
           _i755.AppConfigRepositoryImpl(gh<_i392.AppConfigRemoteDataSource>()),
+    );
+    gh.lazySingleton<_i65.LoadLegalDocumentTextUseCase>(
+      () => _i65.LoadLegalDocumentTextUseCase(
+        gh<_i749.LegalDocumentTextRepository>(),
+      ),
     );
     gh.singleton<_i296.AuthRepository>(
       () => _i201.AuthRepositoryImpl(
@@ -330,6 +355,10 @@ class ClientAuthPackageModule extends _i526.MicroPackageModule {
         gh<_i75.AppConfigRepository>(),
         gh<_i319.AppUpdateDismissalStore>(),
       ),
+    );
+    gh.factory<_i523.LegalDocumentTextCubit>(
+      () =>
+          _i523.LegalDocumentTextCubit(gh<_i65.LoadLegalDocumentTextUseCase>()),
     );
     gh.singleton<_i961.RegistrationRepository>(
       () => _i68.RegistrationRepositoryImpl(
