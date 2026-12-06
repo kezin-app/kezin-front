@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:client_feed/src/common/feed_mode/domain/entities/feed_mode.dart';
+import 'package:client_feed/src/common/feed_mode/presentation/blocs/feed_mode/feed_mode_bloc.dart';
 import 'package:client_feed/src/common/feed_mode/presentation/widgets/feed_mode_switch.dart';
 import 'package:client_feed/src/common/filters/domain/entities/feed_filters.dart';
 import 'package:client_feed/src/common/filters/presentation/blocs/feed_filters/feed_filters_bloc.dart';
@@ -91,7 +93,14 @@ class FeedBody extends StatelessWidget {
                       ),
                     ),
                   ),
-                  FeedModeSwitch(onApplied: reload),
+                  // Shown only while the non-personalized feed is on (or being
+                  // saved); the Settings switch turns it on again.
+                  if (context.select<FeedModeBloc, bool>(
+                    (bloc) =>
+                        bloc.state.mode == FeedMode.nonPersonalized ||
+                        bloc.state.saving,
+                  ))
+                    FeedModeSwitch(onApplied: reload),
                   FeedFilterBar(createPanel: createFilterPanel),
                 ],
               ),
