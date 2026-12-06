@@ -153,31 +153,33 @@ class ReportsRepositoryImpl implements ReportsRepository {
       });
 
   @override
-  FutureEither<ReportReceipt> createAppeal(AppealDraft draft) =>
-      _run('appeal', () async {
-        final text = draft.description?.trim();
-        final response = await _remote.createAppeal(
-          idempotencyKey: draft.idempotencyKey,
-          body: api.ReportAppealCreateRequest(
-            subjectType: switch (draft.subject) {
-              AppealSubject.caseReply => api.ReportAppealSubjectType.caseReply,
-              AppealSubject.moderationDecision =>
-                api.ReportAppealSubjectType.moderationDecision,
-              AppealSubject.automatedDecision =>
-                api.ReportAppealSubjectType.automatedDecision,
-            },
-            subjectId: draft.subjectId,
-            description: text == null || text.isEmpty ? null : text,
-            evidenceMediaIds: const [],
-          ),
-        );
-        return ReportReceipt(
-          caseId: response.caseId,
-          caseNumber: response.caseNumber,
-          dueAt: response.dueAt,
-          isExisting: response.isExisting,
-        );
-      });
+  FutureEither<ReportReceipt> createAppeal(
+    AppealDraft draft,
+    List<String> mediaIds,
+  ) => _run('appeal', () async {
+    final text = draft.description?.trim();
+    final response = await _remote.createAppeal(
+      idempotencyKey: draft.idempotencyKey,
+      body: api.ReportAppealCreateRequest(
+        subjectType: switch (draft.subject) {
+          AppealSubject.caseReply => api.ReportAppealSubjectType.caseReply,
+          AppealSubject.moderationDecision =>
+            api.ReportAppealSubjectType.moderationDecision,
+          AppealSubject.automatedDecision =>
+            api.ReportAppealSubjectType.automatedDecision,
+        },
+        subjectId: draft.subjectId,
+        description: text == null || text.isEmpty ? null : text,
+        evidenceMediaIds: mediaIds,
+      ),
+    );
+    return ReportReceipt(
+      caseId: response.caseId,
+      caseNumber: response.caseNumber,
+      dueAt: response.dueAt,
+      isExisting: response.isExisting,
+    );
+  });
 
   FutureEither<T> _run<T>(String operation, Future<T> Function() body) async {
     try {

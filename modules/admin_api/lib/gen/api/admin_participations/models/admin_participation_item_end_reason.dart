@@ -4,6 +4,7 @@ enum AdminParticipationItemEndReason {
   self("self"),
   released("released"),
   removedByModeration("removed_by_moderation"),
+  blocked("blocked"),
   accountClosed("account_closed");
 
   const AdminParticipationItemEndReason(this.value);

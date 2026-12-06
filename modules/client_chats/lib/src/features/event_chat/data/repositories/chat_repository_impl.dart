@@ -1,6 +1,7 @@
 import 'package:client_chats/src/features/event_chat/data/datasources/chat_remote_data_source.dart';
 import 'package:client_chats/src/features/event_chat/data/mappers/chat_failure_mapper.dart';
 import 'package:client_chats/src/features/event_chat/data/mappers/chat_mapper.dart';
+import 'package:client_chats/src/features/event_chat/data/repositories/web_socket_chat_gateway.dart';
 import 'package:client_chats/src/features/event_chat/domain/entities/chat_history_page.dart';
 import 'package:client_chats/src/features/event_chat/domain/entities/chat_message.dart';
 import 'package:client_chats/src/features/event_chat/domain/entities/chat_view.dart';
@@ -11,9 +12,10 @@ import 'package:injectable/injectable.dart';
 
 @Singleton(as: ChatRepository)
 class ChatRepositoryImpl implements ChatRepository {
-  ChatRepositoryImpl(this._remote);
+  ChatRepositoryImpl(this._remote, this._socket);
 
   final ChatRemoteDataSource _remote;
+  final WebSocketChatGateway _socket;
 
   @override
   FutureEither<ChatView> getByEvent(String eventId) => _call(
@@ -46,14 +48,23 @@ class ChatRepositoryImpl implements ChatRepository {
     required String clientMessageId,
     required String text,
   }) => _call('sendMessage', () async {
-    final json = await _remote.sendMessage(
-      chatId,
-      clientMessageId: clientMessageId,
-      text: text,
-    );
-    final stored = ChatMapper.userMessage(
-      (json['message'] as Map).cast<String, Object?>(),
-    );
+    // Over the open socket first (answered by `message_ack`); over REST when
+    // the socket is down or the ack is late. Both carry the same key, so the
+    // server stores the message once.
+    final message =
+        await _socket.sendMessage(
+          chatId,
+          clientMessageId: clientMessageId,
+          text: text,
+        ) ??
+        (await _remote.sendMessage(
+              chatId,
+              clientMessageId: clientMessageId,
+              text: text,
+            ))['message']
+            as Map? ??
+        const {};
+    final stored = ChatMapper.userMessage(message.cast<String, Object?>());
     if (stored == null) throw const FormatException('message');
     return ChatUserMessage(
       messageId: stored.messageId,
@@ -93,6 +104,10 @@ class ChatRepositoryImpl implements ChatRepository {
   ) async {
     try {
       return Right(await request());
+    } on ChatSocketErrorFrameException catch (error) {
+      return Left(
+        error.toFailure('$runtimeType.$operation').toChatFailure(),
+      );
     } on Object catch (error) {
       if (error is Exception) {
         final failure = await error.toFailure(

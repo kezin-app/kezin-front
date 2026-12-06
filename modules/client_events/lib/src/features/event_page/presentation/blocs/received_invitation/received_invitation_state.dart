@@ -17,5 +17,9 @@ sealed class ReceivedInvitationState with _$ReceivedInvitationState {
     /// report through [reportSerial].
     String? caseNumber,
     @Default(0) int reportSerial,
+
+    /// The sender of the last reported invitation, to offer blocking them
+    /// (BRQ-07 S4 step 4, R10).
+    ReceivedInvitation? reportedInvitation,
   }) = _ReceivedInvitationState;
 }
