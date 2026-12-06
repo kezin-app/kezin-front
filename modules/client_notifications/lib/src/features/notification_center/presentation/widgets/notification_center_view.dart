@@ -232,10 +232,20 @@ class _Content extends StatelessWidget {
         );
       case NotificationCenterStatus.ready:
         if (state.items.isEmpty) {
-          return Center(
-            child: KezinStateView(
-              title: context.l10n.notificationsEmptyTitle,
-              description: context.l10n.notificationsEmptyDescription,
+          return _PullToRefresh(
+            builder: (physics) => LayoutBuilder(
+              builder: (context, constraints) => SingleChildScrollView(
+                physics: physics,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                  child: Center(
+                    child: KezinStateView(
+                      title: context.l10n.notificationsEmptyTitle,
+                      description: context.l10n.notificationsEmptyDescription,
+                    ),
+                  ),
+                ),
+              ),
             ),
           );
         }
@@ -265,19 +275,43 @@ class _Groups extends StatelessWidget {
         for (final item in earlier) _Row(item: item, now: now, locale: locale),
       ],
     ];
-    return RefreshIndicator(
-      onRefresh: () async {
-        context.read<NotificationCenterBloc>().add(
-          const NotificationCenterStarted(),
-        );
-      },
-      child: ListView(
+    return _PullToRefresh(
+      builder: (physics) => ListView(
+        physics: physics,
         padding: const EdgeInsets.only(bottom: KezinSpacing.spacing24),
         children: rows,
       ),
     );
   }
 }
+
+/// Pull to refresh of the list; the spinner opens below the header. The
+/// reload has no loading flag, so the spinner ends with the next state, or
+/// after [_refreshTimeout] when the list did not change.
+class _PullToRefresh extends StatelessWidget {
+  const _PullToRefresh({required this.builder});
+
+  final Widget Function(ScrollPhysics physics) builder;
+
+  @override
+  Widget build(BuildContext context) => KezinRefreshIndicator(
+    onRefresh: () async {
+      final bloc = context.read<NotificationCenterBloc>()
+        ..add(const NotificationCenterStarted());
+      await bloc.stream.first.timeout(
+        _refreshTimeout,
+        onTimeout: () => bloc.state,
+      );
+    },
+    child: builder(
+      AlwaysScrollableScrollPhysics(
+        parent: ScrollConfiguration.of(context).getScrollPhysics(context),
+      ),
+    ),
+  );
+}
+
+const Duration _refreshTimeout = Duration(seconds: 3);
 
 class _GroupTitle extends StatelessWidget {
   const _GroupTitle(this.title);

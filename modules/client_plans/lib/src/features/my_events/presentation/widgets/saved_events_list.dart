@@ -1,4 +1,6 @@
 import 'package:client_plans/src/common/presentation/extensions/client_plans_context_x.dart';
+import 'package:client_plans/src/common/presentation/widgets/pull_to_refresh.dart';
+import 'package:client_plans/src/common/presentation/widgets/pullable_center.dart';
 import 'package:client_plans/src/features/my_events/presentation/blocs/saved_events/saved_events_bloc.dart';
 import 'package:client_plans/src/features/my_events/presentation/widgets/saved_event_tile.dart';
 import 'package:core/core.dart';
@@ -73,23 +75,33 @@ class SavedEventsList extends StatelessWidget {
             );
           }
           if (state.items.isEmpty) {
-            return Center(
-              child: KezinStateView(
-                title: l10n.planSavedEmptyTitle,
-                description: l10n.planSavedEmptyDescription,
-                actionLabel: l10n.planFindEvent,
-                onAction: onFindEvent,
+            return PullToRefresh<SavedEventsBloc, SavedEventsState>(
+              reload: (bloc) => bloc.add(const SavedEventsEvent.loaded()),
+              isLoading: (state) => state.loading,
+              builder: (physics) => PullableCenter(
+                physics: physics,
+                child: KezinStateView(
+                  title: l10n.planSavedEmptyTitle,
+                  description: l10n.planSavedEmptyDescription,
+                  actionLabel: l10n.planFindEvent,
+                  onAction: onFindEvent,
+                ),
               ),
             );
           }
-          return ListView.separated(
-            padding: const EdgeInsets.all(KezinSpacing.spacing16),
-            itemCount: state.items.length,
-            separatorBuilder: (_, _) =>
-                const SizedBox(height: KezinSpacing.spacing16),
-            itemBuilder: (context, index) => SavedEventTile(
-              key: ValueKey(state.items[index].eventId),
-              item: state.items[index],
+          return PullToRefresh<SavedEventsBloc, SavedEventsState>(
+            reload: (bloc) => bloc.add(const SavedEventsEvent.loaded()),
+            isLoading: (state) => state.loading,
+            builder: (physics) => ListView.separated(
+              physics: physics,
+              padding: const EdgeInsets.all(KezinSpacing.spacing16),
+              itemCount: state.items.length,
+              separatorBuilder: (_, _) =>
+                  const SizedBox(height: KezinSpacing.spacing16),
+              itemBuilder: (context, index) => SavedEventTile(
+                key: ValueKey(state.items[index].eventId),
+                item: state.items[index],
+              ),
             ),
           );
         },

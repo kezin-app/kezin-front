@@ -1,4 +1,6 @@
 import 'package:client_plans/src/common/presentation/extensions/client_plans_context_x.dart';
+import 'package:client_plans/src/common/presentation/widgets/pull_to_refresh.dart';
+import 'package:client_plans/src/common/presentation/widgets/pullable_center.dart';
 import 'package:client_plans/src/features/my_events/presentation/blocs/my_events_list/my_events_list_bloc.dart';
 import 'package:client_plans/src/features/my_events/presentation/widgets/plan_event_tile.dart';
 import 'package:core/core.dart';
@@ -55,22 +57,29 @@ class MyEventsSectionList extends StatelessWidget {
           );
         }
         if (state.items.isEmpty) {
-          return Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              KezinStateView(
-                title: emptyTitle,
-                description: emptyDescription,
-                actionLabel: l10n.planFindEvent,
-                onAction: onFindEvent,
+          return PullToRefresh<MyEventsListBloc, MyEventsListState>(
+            reload: (bloc) => bloc.add(const MyEventsListEvent.loaded()),
+            isLoading: (state) => state.loading,
+            builder: (physics) => PullableCenter(
+              physics: physics,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  KezinStateView(
+                    title: emptyTitle,
+                    description: emptyDescription,
+                    actionLabel: l10n.planFindEvent,
+                    onAction: onFindEvent,
+                  ),
+                  KezinButton(
+                    label: l10n.planCreateEvent,
+                    type: KezinButtonType.text,
+                    expand: false,
+                    onPressed: onCreateEvent,
+                  ),
+                ],
               ),
-              KezinButton(
-                label: l10n.planCreateEvent,
-                type: KezinButtonType.text,
-                expand: false,
-                onPressed: onCreateEvent,
-              ),
-            ],
+            ),
           );
         }
         return Column(
@@ -83,13 +92,18 @@ class MyEventsSectionList extends StatelessWidget {
                 onPrimaryAction: retry,
               ),
             Expanded(
-              child: ListView.separated(
-                padding: const EdgeInsets.all(KezinSpacing.spacing16),
-                itemCount: state.items.length,
-                separatorBuilder: (_, _) =>
-                    const SizedBox(height: KezinSpacing.spacing16),
-                itemBuilder: (context, index) =>
-                    PlanEventTile(item: state.items[index]),
+              child: PullToRefresh<MyEventsListBloc, MyEventsListState>(
+                reload: (bloc) => bloc.add(const MyEventsListEvent.loaded()),
+                isLoading: (state) => state.loading,
+                builder: (physics) => ListView.separated(
+                  physics: physics,
+                  padding: const EdgeInsets.all(KezinSpacing.spacing16),
+                  itemCount: state.items.length,
+                  separatorBuilder: (_, _) =>
+                      const SizedBox(height: KezinSpacing.spacing16),
+                  itemBuilder: (context, index) =>
+                      PlanEventTile(item: state.items[index]),
+                ),
               ),
             ),
           ],
