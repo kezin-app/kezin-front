@@ -1,5 +1,4 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_users/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_users/src/common/data/fakes/fake_users_store.dart';
 import 'package:admin_users/src/features/account_deletions/data/datasources/account_deletion_remote_data_source.dart';
 import 'package:dio/dio.dart';
@@ -48,7 +47,6 @@ class FakeAccountDeletionRemoteDataSource
 
   DioException _error(int status, String code) => fakeAdminApiError(
     path: '/v1/admin/account-deletions',
-    method: 'GET',
     statusCode: status,
     errorCode: code,
   );

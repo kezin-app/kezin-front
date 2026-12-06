@@ -1,5 +1,4 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_users/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_users/src/features/user_profile/data/datasources/fake_user_profile_remote_data_source.dart';
 import 'package:admin_users/src/features/user_profile/data/datasources/user_tab_remote_data_source.dart';
 import 'package:admin_users/src/features/user_profile/domain/entities/user_profile_tab.dart';
@@ -43,7 +42,6 @@ class FakeUserTabRemoteDataSource implements UserTabRemoteDataSource {
     if (number == null) {
       throw fakeAdminApiError(
         path: '/v1/admin/users/$userId',
-        method: 'GET',
         statusCode: 404,
         errorCode: 'USER_NOT_FOUND',
       );

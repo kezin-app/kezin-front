@@ -40,10 +40,6 @@ class AdminAppLocalizationsEn extends AdminAppLocalizations {
   String get sessionLoadFailureTitle => 'Unable to load the admin session';
 
   @override
-  String get sessionLoadFailureMessage =>
-      'Check your connection and try again.';
-
-  @override
   String get retry => 'Try again';
 
   @override

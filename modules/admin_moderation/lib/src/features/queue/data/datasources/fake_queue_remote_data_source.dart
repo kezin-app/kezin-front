@@ -1,5 +1,4 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_moderation/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_appeals.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_case_assignments.dart';
 import 'package:admin_moderation/src/common/data/fakes/fake_case_replies.dart';
@@ -83,7 +82,6 @@ class FakeQueueRemoteDataSource implements QueueRemoteDataSource {
     if (!keys.contains(request.sortKey)) {
       throw fakeAdminApiError(
         path: _path,
-        method: 'GET',
         statusCode: 422,
         errorCode: 'INVALID_SORT_KEY',
       );

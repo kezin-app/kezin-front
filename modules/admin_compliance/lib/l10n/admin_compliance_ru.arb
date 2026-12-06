@@ -358,14 +358,6 @@
   "incidentFieldErrorSubjects": "Введите целое число, 0 или больше.",
   "incidentFieldErrorConsequences": "Введите не более 4000 символов.",
   "incidentFieldErrorDiscovered": "Время обнаружения не может быть в будущем.",
-  "incidentScreenTitle": "Инцидент {number}",
-  "@incidentScreenTitle": {
-    "placeholders": {
-      "number": {
-        "type": "String"
-      }
-    }
-  },
   "incidentFactStatus": "Статус",
   "incidentFactClassification": "Оценка",
   "incidentFactDiscovered": "Обнаружен",

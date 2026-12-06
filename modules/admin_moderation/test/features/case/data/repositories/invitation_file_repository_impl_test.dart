@@ -1,5 +1,4 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_moderation/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_moderation/src/features/case/data/datasources/fake_case_remote_data_source.dart';
 import 'package:admin_moderation/src/features/case/data/datasources/fake_invitation_file_remote_data_source.dart';
 import 'package:admin_moderation/src/features/case/data/datasources/invitation_file_remote_data_source.dart';
@@ -90,7 +89,6 @@ void main() {
     when(() => source.getFile('file-9')).thenThrow(
       fakeAdminApiError(
         path: '/v1/admin/reports/invitation-files/file-9',
-        method: 'GET',
         statusCode: 404,
         errorCode: 'ADMIN_REPORT_FILE_NOT_FOUND',
       ),

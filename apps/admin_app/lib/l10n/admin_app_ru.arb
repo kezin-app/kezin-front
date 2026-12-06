@@ -9,7 +9,6 @@
   "devTalkerDockLeft": "Переместить Talker вправо",
   "devTalkerDockRight": "Переместить Talker влево",
   "sessionLoadFailureTitle": "Не удалось загрузить сессию администратора",
-  "sessionLoadFailureMessage": "Проверьте подключение и повторите попытку.",
   "retry": "Повторить",
   "account": "Аккаунт",
   "adminNavigation": "Разделы админки",

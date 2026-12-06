@@ -1,13 +1,13 @@
-import 'package:admin_api/admin_api.dart';
+import 'package:admin_api/gen/api/admin_api.dart';
 import 'package:dio/dio.dart';
 
 /// What the generated client throws for an error status: a bad-response
 /// `DioException` with an `ErrorResponse` JSON body.
 DioException fakeAdminApiError({
   required String path,
-  required String method,
   required int statusCode,
   required String errorCode,
+  String method = 'GET',
   DateTime? retryAt,
 }) {
   final request = RequestOptions(path: path, method: method);

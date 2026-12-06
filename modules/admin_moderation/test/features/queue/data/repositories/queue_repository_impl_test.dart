@@ -1,5 +1,4 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_moderation/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_case_kind.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_case_status.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_severity.dart';
@@ -162,7 +161,6 @@ void main() {
     when(() => source.listQueue(any())).thenThrow(
       fakeAdminApiError(
         path: '/v1/admin/reports/queue',
-        method: 'GET',
         statusCode: 403,
         errorCode: 'FORBIDDEN',
       ),

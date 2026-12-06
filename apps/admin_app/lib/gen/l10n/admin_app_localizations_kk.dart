@@ -41,10 +41,6 @@ class AdminAppLocalizationsKk extends AdminAppLocalizations {
       'Әкімші сессиясын жүктеу мүмкін болмады';
 
   @override
-  String get sessionLoadFailureMessage =>
-      'Қосылымды тексеріп, әрекетті қайталаңыз.';
-
-  @override
   String get retry => 'Қайталау';
 
   @override

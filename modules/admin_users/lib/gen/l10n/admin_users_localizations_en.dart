@@ -153,9 +153,6 @@ class AdminUsersLocalizationsEn extends AdminUsersLocalizations {
   }
 
   @override
-  String get profileTitle => 'User profile';
-
-  @override
   String get profileBack => 'Back';
 
   @override
@@ -167,10 +164,6 @@ class AdminUsersLocalizationsEn extends AdminUsersLocalizations {
   @override
   String get profileApplyActionSemantics =>
       'Apply a moderation action to this user';
-
-  @override
-  String get profileActionUnavailable =>
-      'Applying an action is not available yet.';
 
   @override
   String get profileReasonTitle => 'Why do you open this profile?';

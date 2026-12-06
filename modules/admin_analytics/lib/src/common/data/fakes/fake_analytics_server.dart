@@ -1,4 +1,4 @@
-import 'package:admin_analytics/src/common/data/fakes/fake_admin_api_error.dart';
+import 'package:admin_api/admin_api.dart';
 import 'package:shared/admin_navigation.dart';
 
 /// What the fake servers of the metrics section share: the Almaty calendar,

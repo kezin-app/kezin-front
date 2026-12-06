@@ -1,5 +1,4 @@
 import 'package:admin_analytics/src/common/data/datasources/fake_analytics_category_remote_data_source.dart';
-import 'package:admin_analytics/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_analytics/src/common/data/fakes/fake_analytics_server.dart';
 import 'package:admin_analytics/src/features/funnel/data/datasources/funnel_remote_data_source.dart';
 import 'package:admin_api/admin_api.dart';

@@ -158,12 +158,6 @@ abstract class AdminAppLocalizations {
   /// **'Unable to load the admin session'**
   String get sessionLoadFailureTitle;
 
-  /// No description provided for @sessionLoadFailureMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Check your connection and try again.'**
-  String get sessionLoadFailureMessage;
-
   /// No description provided for @retry.
   ///
   /// In en, this message translates to:

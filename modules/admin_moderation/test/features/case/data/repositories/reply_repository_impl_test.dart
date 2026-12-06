@@ -1,5 +1,4 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_moderation/src/common/data/fakes/fake_admin_api_error.dart';
 import 'package:admin_moderation/src/features/case/data/datasources/fake_case_remote_data_source.dart';
 import 'package:admin_moderation/src/features/case/data/datasources/reply_remote_data_source.dart';
 import 'package:admin_moderation/src/features/case/data/repositories/reply_repository_impl.dart';
@@ -125,7 +124,6 @@ void main() {
         .thenThrow(
           fakeAdminApiError(
             path: '/v1/admin/reports/reply-templates',
-            method: 'GET',
             statusCode: 403,
             errorCode: 'FORBIDDEN',
           ),

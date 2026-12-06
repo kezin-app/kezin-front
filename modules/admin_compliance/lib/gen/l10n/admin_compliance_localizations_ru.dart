@@ -1155,11 +1155,6 @@ class AdminComplianceLocalizationsRu extends AdminComplianceLocalizations {
       'Время обнаружения не может быть в будущем.';
 
   @override
-  String incidentScreenTitle(String number) {
-    return 'Инцидент $number';
-  }
-
-  @override
   String get incidentFactStatus => 'Статус';
 
   @override
