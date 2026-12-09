@@ -24,11 +24,12 @@ class EventChatEntry extends StatelessWidget {
   Widget build(BuildContext context) =>
       BlocBuilder<ParticipationBloc, ParticipationState>(
         builder: (context, state) {
-          final relation =
-              state.mine?.relation ??
-              (event.viewer?.participationStatus == 'going'
-                  ? ParticipationRelation.going
-                  : ParticipationRelation.none);
+          final relation = event.isOrganizerView
+              ? ParticipationRelation.organizer
+              : state.mine?.relation ??
+                    (event.viewer?.participationStatus == 'going'
+                        ? ParticipationRelation.going
+                        : ParticipationRelation.none);
           final isMember =
               relation == ParticipationRelation.going ||
               relation == ParticipationRelation.organizer;

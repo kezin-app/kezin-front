@@ -43,7 +43,9 @@ class EventSaveButton extends StatelessWidget {
     child: BlocBuilder<EventPageBloc, EventPageState>(
       builder: (context, page) {
         final event = page.event;
-        if (event == null) return const SizedBox.shrink();
+        if (event == null || event.isOrganizerView) {
+          return const SizedBox.shrink();
+        }
         return BlocBuilder<EventSaveBloc, EventSaveState>(
           builder: (context, save) {
             final isSaved = save.isSaved;
@@ -53,7 +55,7 @@ class EventSaveButton extends StatelessWidget {
               semanticLabel: isSaved
                   ? context.l10n.eventSaveRemove
                   : context.l10n.eventSaveAdd,
-              onPressed: event.viewer == null
+              onPressed: event.isGuestView
                   ? onGuestTap
                   : () => context.read<EventSaveBloc>().add(
                       const EventSaveEvent.toggled(),

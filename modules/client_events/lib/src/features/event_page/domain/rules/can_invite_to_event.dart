@@ -13,10 +13,13 @@ bool canInviteToEvent({
   MyParticipation? mine,
 }) {
   final viewer = event.viewer;
-  if (viewer == null || event.state != EventLifecycle.published) return false;
+  if (event.isGuestView || event.state != EventLifecycle.published) {
+    return false;
+  }
   final startAt = event.startAt;
   if (startAt == null || !now.isBefore(startAt)) return false;
-  if (event.eventType != 'private') return true;
+  if (event.eventType != 'private' || event.isOrganizerView) return true;
+  if (viewer == null) return false;
   final relation =
       mine?.relation ??
       (viewer.participationStatus == 'going'

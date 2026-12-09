@@ -40,7 +40,9 @@ class EventPageMenu extends StatelessWidget {
       (bloc) => bloc.state,
     );
     if (event == null) return const SizedBox.shrink();
-    final isOrganizer = mine.mine?.relation == ParticipationRelation.organizer;
+    final isOrganizer =
+        event.isOrganizerView ||
+        mine.mine?.relation == ParticipationRelation.organizer;
     final l10n = context.l10n;
     return Builder(
       builder: (anchor) => KezinIconButton(
@@ -55,7 +57,7 @@ class EventPageMenu extends StatelessWidget {
               onSelected: () => anchor.read<EventShareBloc>().add(
                 EventShareEvent.pressed(
                   title: event.title,
-                  isGuest: event.viewer == null,
+                  isGuest: event.isGuestView,
                   languageCode: Localizations.localeOf(
                     anchor,
                   ).languageCode,

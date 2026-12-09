@@ -6,8 +6,6 @@ import 'package:client_events/src/features/event_page/domain/entities/my_partici
 import 'package:client_events/src/features/event_page/domain/entities/participation_relation.dart';
 import 'package:client_events/src/features/event_page/domain/rules/resolve_organizer_attendance.dart';
 
-const _organizerAudience = 'organizer';
-
 /// Decides the action area of an event page from the page ([event]), the
 /// viewer's own participation ([mine], null for a guest or while it loads)
 /// and the time [now] (BRQ-05 S1-S5, BRQ-01 A1, A2).
@@ -24,7 +22,7 @@ EventAction resolveEventAction({
   MyParticipation? mine,
 }) {
   final viewer = event.viewer;
-  final relation = event.audience == _organizerAudience
+  final relation = event.isOrganizerView
       ? ParticipationRelation.organizer
       : viewer == null
       ? ParticipationRelation.none
