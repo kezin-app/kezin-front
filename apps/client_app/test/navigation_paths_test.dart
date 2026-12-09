@@ -25,6 +25,7 @@ void main() {
     router = ClientAppRouter(
       routeGuard: ClientAppRouteGuard(
         isSignedIn: () => true,
+        isPhoneVerified: () => false,
         signInRequest: signInRequest,
         registrationRequest: registrationRequest,
         accountDeletionRequest: deletionRequest,

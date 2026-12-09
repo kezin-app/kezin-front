@@ -129,12 +129,8 @@ void main() {
 
   group('paths without a guard rule', () {
     test('pass for a guest', () async {
-      for (final path in [
-        ClientAuthPaths.phoneVerification,
-        ClientAuthPaths.riskAcknowledgmentFor('participant'),
-      ]) {
-        expect(await harness.navigate(path), isTrue, reason: path);
-      }
+      final path = ClientAuthPaths.riskAcknowledgmentFor('participant');
+      expect(await harness.navigate(path), isTrue, reason: path);
     });
   });
 }

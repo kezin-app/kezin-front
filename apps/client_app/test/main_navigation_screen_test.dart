@@ -325,6 +325,7 @@ void main() {
     } else {
       routeGuard = ClientAppRouteGuard(
         isSignedIn: () => userState.user != null,
+        isPhoneVerified: () => false,
         signInRequest: signInRequest,
         registrationRequest: registrationRequest,
         accountDeletionRequest: deletionRequest,

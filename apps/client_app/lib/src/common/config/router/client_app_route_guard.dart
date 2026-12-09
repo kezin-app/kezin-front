@@ -19,9 +19,13 @@ import 'package:shared/shared.dart';
 ///   pending action that resumes after sign-in.
 /// - A guest who blocks someone is signed in first; the in-app scanner needs
 ///   a signed-in user.
+/// - The phone verification (`ClientAuthPaths.phoneVerification`) opens only
+///   for a signed-in user whose phone is not verified yet (BRQ-01 R6, A12): a
+///   guest and a verified user are refused.
 class ClientAppRouteGuard extends AutoRouteGuard {
   ClientAppRouteGuard({
     required this.isSignedIn,
+    required this.isPhoneVerified,
     required this.signInRequest,
     required this.registrationRequest,
     required this.accountDeletionRequest,
@@ -31,6 +35,9 @@ class ClientAppRouteGuard extends AutoRouteGuard {
   });
 
   final bool Function() isSignedIn;
+
+  /// Whether the signed-in user's phone is verified (false for a guest).
+  final bool Function() isPhoneVerified;
   final SignInRequest signInRequest;
   final RegistrationRequest registrationRequest;
   final AccountDeletionRequest accountDeletionRequest;
@@ -135,6 +142,8 @@ class ClientAppRouteGuard extends AutoRouteGuard {
         unawaited(_signIn());
       case ClientAttendancePaths.scanner:
         resolver.next(isSignedIn());
+      case ClientAuthPaths.phoneVerification:
+        resolver.next(isSignedIn() && !isPhoneVerified());
       default:
         resolver.next();
     }
