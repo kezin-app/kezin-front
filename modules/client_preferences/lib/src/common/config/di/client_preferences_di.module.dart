@@ -12,6 +12,8 @@ import 'package:client_preferences/src/features/user_preferences/data/api/kezin_
     as _i932;
 import 'package:client_preferences/src/features/user_preferences/data/datasources/settings_remote_data_source.dart'
     as _i897;
+import 'package:client_preferences/src/features/user_preferences/data/datasources/system_app_language_data_source.dart'
+    as _i915;
 import 'package:client_preferences/src/features/user_preferences/data/datasources/user_preferences_local_data_source.dart'
     as _i937;
 import 'package:client_preferences/src/features/user_preferences/data/di/settings_api_module.dart'
@@ -66,6 +68,9 @@ class ClientPreferencesPackageModule extends _i526.MicroPackageModule {
         localStorage: gh<_i494.LocalStorage>(),
       ),
     );
+    gh.singleton<_i915.SystemAppLanguageDataSource>(
+      () => _i915.SystemAppLanguageDataSourceImpl(),
+    );
     gh.lazySingleton<_i932.KezinSettingsApi>(
       () => settingsApiModule.settingsApi(
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
@@ -107,6 +112,7 @@ class ClientPreferencesPackageModule extends _i526.MicroPackageModule {
       () => _i233.UserPreferencesRepositoryImpl(
         gh<_i937.UserPreferencesLocalDataSource>(),
         gh<_i883.InterfaceLanguageSync>(),
+        gh<_i915.SystemAppLanguageDataSource>(),
       ),
     );
     gh.lazySingleton<_i973.GetUserLanguageUseCase>(

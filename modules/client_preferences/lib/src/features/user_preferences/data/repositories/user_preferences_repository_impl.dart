@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:client_preferences/src/common/config/constants/client_preferences_constants.dart';
 import 'package:client_preferences/src/common/domain/interface_language_sync.dart';
+import 'package:client_preferences/src/features/user_preferences/data/datasources/system_app_language_data_source.dart';
 import 'package:client_preferences/src/features/user_preferences/data/datasources/user_preferences_local_data_source.dart';
 import 'package:client_preferences/src/features/user_preferences/domain/repositories/user_preferences_repository.dart';
 import 'package:core/core.dart';
@@ -14,9 +15,11 @@ class UserPreferencesRepositoryImpl implements UserPreferencesRepository {
   UserPreferencesRepositoryImpl(
     this._localDataSource,
     this._languageSync,
+    this._systemAppLanguage,
   );
   final UserPreferencesLocalDataSource _localDataSource;
   final InterfaceLanguageSync _languageSync;
+  final SystemAppLanguageDataSource _systemAppLanguage;
 
   @override
   FutureEither<UserTheme?> getTheme() async {
@@ -30,7 +33,11 @@ class UserPreferencesRepositoryImpl implements UserPreferencesRepository {
   @override
   FutureEither<UserLanguage?> getLanguage() async {
     try {
-      return Right(await _readLocalLanguage());
+      final stored = await _readLocalLanguage();
+      if (!await _systemAppLanguage.isSupported()) {
+        return Right(stored);
+      }
+      return Right(await _syncWithSystemAppLanguage(stored));
     } on Exception catch (e) {
       return Left(await e.toFailure(source: '$runtimeType.getLanguage'));
     }
@@ -52,11 +59,11 @@ class UserPreferencesRepositoryImpl implements UserPreferencesRepository {
   FutureEither<void> setLanguage(UserLanguage? language) async {
     try {
       // Null is "system default": nothing is stored (BRQ-02 R11).
-      await (language == null
-          ? _localDataSource.removeUserPreference(
-              key: ClientPreferencesConstants.localeStorageKey,
-            )
-          : _writeLocalLanguage(language));
+      await _storeLocalLanguage(language);
+      if (await _systemAppLanguage.isSupported()) {
+        await _systemAppLanguage.write(language?.languageCode);
+        await _markSystemAppLanguageLinked();
+      }
       unawaited(_pushLanguage(language));
       return const Right(null);
     } on Exception catch (e) {
@@ -70,6 +77,49 @@ class UserPreferencesRepositoryImpl implements UserPreferencesRepository {
     // A failure is ignored: the choice stays on the device.
     await _languageSync.push(language?.languageCode);
   }
+
+  /// Keeps the choice made in the app and the app's language in the system
+  /// settings the same, and returns the language to use.
+  Future<UserLanguage?> _syncWithSystemAppLanguage(
+    UserLanguage? stored,
+  ) async {
+    final linked =
+        await _localDataSource.getUserPreference(
+          key: ClientPreferencesConstants.systemAppLanguageLinkedStorageKey,
+        ) !=
+        null;
+    if (!linked) {
+      await _markSystemAppLanguageLinked();
+      // A choice made in the app before the two were linked is kept: it goes
+      // to the system settings once.
+      if (stored != null) {
+        await _systemAppLanguage.write(stored.languageCode);
+        return stored;
+      }
+    }
+    // The system settings changed the language: that choice wins and is
+    // saved like one made in the app.
+    final system = UserLanguage.fromLanguageCode(
+      await _systemAppLanguage.read(),
+    );
+    if (system != stored) {
+      await _storeLocalLanguage(system);
+      unawaited(_pushLanguage(system));
+    }
+    return system;
+  }
+
+  Future<void> _markSystemAppLanguageLinked() =>
+      _localDataSource.setUserPreference(
+        key: ClientPreferencesConstants.systemAppLanguageLinkedStorageKey,
+        value: 'true',
+      );
+
+  Future<void> _storeLocalLanguage(UserLanguage? language) => language == null
+      ? _localDataSource.removeUserPreference(
+          key: ClientPreferencesConstants.localeStorageKey,
+        )
+      : _writeLocalLanguage(language);
 
   Future<UserLanguage?> _readLocalLanguage() async {
     final value = await _localDataSource.getUserPreference(

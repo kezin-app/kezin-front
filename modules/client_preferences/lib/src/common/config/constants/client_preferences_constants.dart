@@ -12,4 +12,9 @@ abstract final class ClientPreferencesConstants {
 
   static const String themeModeStorageKey = 'theme_mode';
   static const String localeStorageKey = 'language_code';
+
+  /// Set once the in-app language and the app's language in the system
+  /// settings are kept the same (iOS).
+  static const String systemAppLanguageLinkedStorageKey =
+      'system_app_language_linked';
 }
