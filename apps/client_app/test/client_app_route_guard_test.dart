@@ -6,6 +6,7 @@ import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
 import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
+import 'package:client_auth/client_auth.dart';
 import 'package:client_events/client_events.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -28,6 +29,7 @@ RouteData<dynamic> _routeNamed(String name) {
 
 void main() {
   late bool signedIn;
+  late bool phoneVerified;
   late SignInRequest signInRequest;
   late RegistrationRequest registrationRequest;
   late AccountDeletionRequest deletionRequest;
@@ -44,6 +46,7 @@ void main() {
 
   setUp(() {
     signedIn = false;
+    phoneVerified = false;
     log = [];
     signInRequest = SignInRequest();
     registrationRequest = RegistrationRequest();
@@ -63,6 +66,7 @@ void main() {
     when(() => stackRouter.removeWhere(any())).thenReturn(true);
     guard = ClientAppRouteGuard(
       isSignedIn: () => signedIn,
+      isPhoneVerified: () => phoneVerified,
       signInRequest: signInRequest,
       registrationRequest: registrationRequest,
       accountDeletionRequest: deletionRequest,
@@ -119,6 +123,7 @@ void main() {
       ClientAuthPaths.signInWith(): SignInGateRoute.name,
       ClientAuthPaths.signUp: SignUpGateRoute.name,
       ClientAuthPaths.deletionNoticeDue(): DeletionNoticeGateRoute.name,
+      ClientAuthPaths.phoneVerification: PhoneVerificationWrapperRoute.name,
     };
     for (final MapEntry(key: path, value: name) in cases.entries) {
       test('$path resolves to $name', () {
@@ -349,6 +354,26 @@ void main() {
       }
       expectNothingPushed();
       verifyNever(() => writer.write(any()));
+    });
+  });
+
+  group('the phone verification', () {
+    test('is refused for a guest', () async {
+      expect(await navigate(ClientAuthPaths.phoneVerification), isFalse);
+      expectNothingPushed();
+    });
+
+    test('is refused for a user whose phone is verified', () async {
+      signedIn = true;
+      phoneVerified = true;
+
+      expect(await navigate(ClientAuthPaths.phoneVerification), isFalse);
+    });
+
+    test('opens for a signed-in user whose phone is not verified', () async {
+      signedIn = true;
+
+      expect(await navigate(ClientAuthPaths.phoneVerification), isTrue);
     });
   });
 

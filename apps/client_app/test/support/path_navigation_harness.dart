@@ -31,6 +31,7 @@ class PathNavigationHarness {
     when(() => stack.removeWhere(any())).thenReturn(true);
     guard = ClientAppRouteGuard(
       isSignedIn: () => signedIn,
+      isPhoneVerified: () => false,
       signInRequest: signInRequest,
       registrationRequest: registrationRequest,
       accountDeletionRequest: deletionRequest,

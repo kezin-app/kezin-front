@@ -57,6 +57,7 @@ class _AppState extends State<App> {
   late final ClientAppRouter _appRouter = ClientAppRouter(
     routeGuard: ClientAppRouteGuard(
       isSignedIn: () => _userBloc.state.user != null,
+      isPhoneVerified: () => _userBloc.state.user?.isVerified ?? false,
       signInRequest: _signInRequest,
       registrationRequest: _registrationRequest,
       accountDeletionRequest: _accountDeletionRequest,
