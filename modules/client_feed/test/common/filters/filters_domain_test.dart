@@ -151,6 +151,35 @@ void main() {
     });
   });
 
+  group('FeedFilterOptions.offered', () {
+    const options = FeedFilterOptions(
+      cities: [_almaty, _astana],
+      categories: [_running, _chess],
+      baseCityId: 'city-almaty',
+    );
+
+    test('keeps filters the catalogs still offer', () {
+      const filters = FeedFilters(
+        cityId: 'city-astana',
+        categoryIds: ['cat-run'],
+        hasFreeSeats: true,
+      );
+      expect(options.offered(filters), same(filters));
+    });
+
+    test('drops a city and interests the catalogs no longer offer', () {
+      const filters = FeedFilters(
+        cityId: 'city-gone',
+        categoryIds: ['cat-gone', 'cat-chess'],
+        hasFreeSeats: true,
+      );
+      expect(
+        options.offered(filters),
+        const FeedFilters(categoryIds: ['cat-chess'], hasFreeSeats: true),
+      );
+    });
+  });
+
   group('FeedFiltersRepositoryImpl', () {
     late _MockStorage storage;
     late FeedFiltersRepositoryImpl repository;

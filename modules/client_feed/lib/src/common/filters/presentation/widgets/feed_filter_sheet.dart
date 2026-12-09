@@ -77,7 +77,7 @@ class _FeedFilterSheetBody extends StatelessWidget {
           }
           return BlocBuilder<FilterPanelBloc, FilterPanelState>(
             builder: (context, state) {
-              final draft = state.draft;
+              final draft = options.offered(state.draft);
               final count = state.count;
               final bloc = context.read<FilterPanelBloc>();
               final locale = Localizations.localeOf(context).languageCode;

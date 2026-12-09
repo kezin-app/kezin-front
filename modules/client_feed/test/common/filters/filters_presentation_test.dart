@@ -319,6 +319,28 @@ void main() {
       );
     });
 
+    testWidgets('a saved city and interest the catalogs dropped do not break '
+        'the sheet', (tester) async {
+      await pump(
+        tester,
+        stored: const FeedFilters(
+          cityId: 'gone-city',
+          categoryIds: ['run', 'gone-interest'],
+        ),
+      );
+
+      await tester.tap(find.byType(KezinButton).first);
+      await settle(tester);
+
+      expect(tester.takeException(), isNull);
+      expect(find.byType(KezinEventFilterContent), findsOneWidget);
+      final content = tester.widget<KezinEventFilterContent>(
+        find.byType(KezinEventFilterContent),
+      );
+      expect(content.selectedCityId, 'almaty');
+      expect(content.selectedInterestIds, {'run'});
+    });
+
     testWidgets('Apply shows the live number and applies the draft', (
       tester,
     ) async {
