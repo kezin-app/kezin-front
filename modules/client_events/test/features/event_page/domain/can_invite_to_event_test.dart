@@ -18,6 +18,7 @@ void main() {
     EventLifecycle state = EventLifecycle.published,
     DateTime? startAt,
     String type = 'public',
+    String audience = '',
   }) => EventPageDetail(
     eventId: 'e-1',
     title: 'Chess in the park',
@@ -27,6 +28,7 @@ void main() {
     startAt: startAt ?? DateTime.utc(2026, 12, 5, 10),
     viewer: viewer,
     eventType: type,
+    audience: audience,
   );
 
   MyParticipation mine(ParticipationRelation relation) => MyParticipation(
@@ -34,6 +36,26 @@ void main() {
     relation: relation,
     joinMode: ParticipationJoinMode.instant,
   );
+
+  test('the Organizer, whose page carries no viewer, can invite', () {
+    for (final type in ['public', 'private']) {
+      expect(
+        canInviteToEvent(
+          event: event(viewer: null, type: type, audience: 'organizer'),
+          now: now,
+        ),
+        isTrue,
+      );
+    }
+  });
+
+  test('the Organizer page is not a guest view', () {
+    final own = event(viewer: null, audience: 'organizer');
+    expect(own.isOrganizerView, isTrue);
+    expect(own.isGuestView, isFalse);
+    expect(event(viewer: null).isGuestView, isTrue);
+    expect(event().isGuestView, isFalse);
+  });
 
   test('a guest cannot invite', () {
     expect(canInviteToEvent(event: event(viewer: null), now: now), isFalse);

@@ -101,7 +101,14 @@ class EventPageDetail extends Equatable {
 
   /// The viewer is the Organizer or a joined participant: the members list and
   /// the private address are theirs (BRQ-05 S6).
-  bool get isMemberView => audience == 'member' || audience == 'organizer';
+  bool get isMemberView => audience == 'member' || isOrganizerView;
+
+  /// The viewer is the Organizer of this event. The server sends no [viewer]
+  /// on the Organizer's own page, so the audience says it.
+  bool get isOrganizerView => audience == 'organizer';
+
+  /// The viewer is not signed in: no [viewer] state and not the Organizer.
+  bool get isGuestView => viewer == null && !isOrganizerView;
 
   /// People going, the organizer included (D-4): `joined_count + 1`.
   int? get participants {
