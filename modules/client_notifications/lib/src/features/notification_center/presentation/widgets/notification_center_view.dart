@@ -278,7 +278,11 @@ class _Groups extends StatelessWidget {
     return _PullToRefresh(
       builder: (physics) => ListView(
         physics: physics,
-        padding: const EdgeInsets.only(bottom: KezinSpacing.spacing24),
+        // The list runs under the floating main navigation; the inset lets
+        // its end scroll above the bar.
+        padding: EdgeInsets.only(
+          bottom: KezinSpacing.spacing24 + MediaQuery.paddingOf(context).bottom,
+        ),
         children: rows,
       ),
     );

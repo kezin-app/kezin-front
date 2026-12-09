@@ -44,7 +44,12 @@ class FeedEmptyCity extends StatelessWidget {
           );
         }
         return ListView(
-          padding: const EdgeInsets.all(KezinSpacing.spacing16),
+          // The list runs under the floating main navigation; the inset
+          // lets its end scroll above the bar.
+          padding: const EdgeInsets.all(KezinSpacing.spacing16).copyWith(
+            bottom:
+                KezinSpacing.spacing16 + MediaQuery.paddingOf(context).bottom,
+          ),
           children: [
             if (state.places.isNotEmpty) ...[
               PopularPlacesSection(

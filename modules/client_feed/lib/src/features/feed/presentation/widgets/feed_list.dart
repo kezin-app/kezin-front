@@ -98,7 +98,13 @@ class _FeedListState extends State<FeedList> {
           ),
           slivers: [
             SliverPadding(
-              padding: const EdgeInsets.all(KezinSpacing.spacing16),
+              // The list runs under the floating main navigation; the inset
+              // lets its end scroll above the bar.
+              padding: const EdgeInsets.all(KezinSpacing.spacing16).copyWith(
+                bottom:
+                    KezinSpacing.spacing16 +
+                    MediaQuery.paddingOf(context).bottom,
+              ),
               sliver: SliverList.separated(
                 itemCount: banners.length + rows.length + 1,
                 separatorBuilder: (context, index) =>
