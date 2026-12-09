@@ -144,6 +144,37 @@ void main() {
     expect(headers[ClientHeadersProvider.platformHeader], 'android');
   });
 
+  test('sends only major.minor.patch of a suffixed version name', () async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    when(deviceInfo.getAppInfo).thenAnswer(
+      (_) async => const AppInfo(
+        appName: 'Kezin',
+        packageName: 'kz.kezin.development',
+        version: '0.1.1-development',
+        buildNumber: '3',
+        buildSignature: '',
+        installerStore: null,
+      ),
+    );
+
+    final headers = await ClientHeadersProvider(
+      storage,
+      deviceInfo,
+      talker,
+    ).headers();
+
+    expect(headers[ClientHeadersProvider.appVersionHeader], '0.1.1');
+  });
+
+  test('contractAppVersion keeps the leading major.minor.patch', () {
+    expect(ClientHeadersProvider.contractAppVersion('1.4.0'), '1.4.0');
+    expect(ClientHeadersProvider.contractAppVersion('1.4.0-staging'), '1.4.0');
+    expect(ClientHeadersProvider.contractAppVersion('10.20.30+7'), '10.20.30');
+    expect(ClientHeadersProvider.contractAppVersion('1.4'), isNull);
+    expect(ClientHeadersProvider.contractAppVersion('dev-1.4.0'), isNull);
+    expect(ClientHeadersProvider.contractAppVersion(''), isNull);
+  });
+
   group('ApiClientFactory', () {
     late _MockTokenStorage tokens;
     late _MockHttpClientAdapter adapter;

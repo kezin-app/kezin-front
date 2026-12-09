@@ -13,8 +13,12 @@ Future<void> main() => AppErrorHandler.run(() async {
   // navigation and app bar icons show in the first frame.
   final iconsPrecached = KezinIcons.precache(clientFirstFrameIcons);
   await configureDependencies();
-  final appVersion = await sl<GetAppInfoUseCase>()(const NoParams())
-      .then((result) => result.fold((_) => null, (info) => info.version));
+  final appVersion = await sl<GetAppInfoUseCase>()(const NoParams()).then(
+    (result) => result.fold(
+      (_) => null,
+      (info) => ClientHeadersProvider.contractAppVersion(info.version),
+    ),
+  );
   final productAnalytics = ProductAnalyticsProvider(
     DioProductAnalyticsSender(
       baseUrl: Env.api.url,

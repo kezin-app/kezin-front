@@ -82,7 +82,9 @@ class ClientHeadersProvider implements ApiRequestHeadersProvider {
 
   Future<String?> _appVersion() async {
     try {
-      return (await _deviceInfoService.getAppInfo()).version;
+      return contractAppVersion(
+        (await _deviceInfoService.getAppInfo()).version,
+      );
     } on Object catch (error, stackTrace) {
       _talker.handle(error, stackTrace, 'App version is unavailable');
       return null;
@@ -98,6 +100,15 @@ class ClientHeadersProvider implements ApiRequestHeadersProvider {
       ),
     );
   }
+
+  static final _semver = RegExp(r'^\d+\.\d+\.\d+');
+
+  /// The `X-App-Version` value for an installed version name: its leading
+  /// `major.minor.patch`. The contract accepts only that form, while a
+  /// flavor may add a suffix (Android `0.1.1-development`). Null when the
+  /// name does not start with one, so the header is omitted.
+  static String? contractAppVersion(String version) =>
+      _semver.stringMatch(version);
 
   /// The contract `ClientPlatform` of this build: `ios`, `android` or
   /// `web`; null on other platforms (desktop development builds).
