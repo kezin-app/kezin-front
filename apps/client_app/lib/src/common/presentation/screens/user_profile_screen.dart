@@ -147,6 +147,13 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                   );
                 },
               ),
+              // The page runs under the floating main navigation; the inset
+              // lets its end scroll above the bar.
+              SliverPadding(
+                padding: EdgeInsets.only(
+                  bottom: MediaQuery.paddingOf(context).bottom,
+                ),
+              ),
             ],
           ),
         ),
