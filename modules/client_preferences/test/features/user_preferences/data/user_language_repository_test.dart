@@ -35,7 +35,7 @@ void main() {
     sync = _MockSync();
     system = _MockSystem();
     repository = UserPreferencesRepositoryImpl(local, sync, system);
-    when(() => system.isSupported).thenReturn(false);
+    when(() => system.isSupported()).thenAnswer((_) async => false);
     when(() => system.write(any())).thenAnswer((_) async {});
     when(
       () => local.setUserPreference(
@@ -96,7 +96,9 @@ void main() {
   });
 
   group('with a per-app system language', () {
-    setUp(() => when(() => system.isSupported).thenReturn(true));
+    setUp(
+      () => when(() => system.isSupported()).thenAnswer((_) async => true),
+    );
 
     test('a language chosen in the app goes to the system settings', () async {
       final result = await repository.setLanguage(UserLanguage.en);

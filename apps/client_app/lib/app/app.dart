@@ -50,7 +50,7 @@ class App extends StatefulWidget {
   State<App> createState() => _AppState();
 }
 
-class _AppState extends State<App> {
+class _AppState extends State<App> with WidgetsBindingObserver {
   final ValueNotifier<bool> _showTalkerDock = ValueNotifier<bool>(true);
   late final ApiClientFactory _apiClientFactory = sl<ApiClientFactory>();
   late final CoreNavigationBloc _navigationBloc = CoreNavigationBloc();
@@ -226,6 +226,7 @@ class _AppState extends State<App> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     registerPendingActions(_pendingActions, _openPath);
     _reportOutbox.start();
     // The publication of an event runs the checks before a first
@@ -262,8 +263,29 @@ class _AppState extends State<App> {
     _incomingLinks.markReady();
   }
 
+  // The app's language may have been changed in the system settings while
+  // the app was open or in the background: the choice is read again.
+  @override
+  void didChangeLocales(List<Locale>? locales) => _readLanguageAgain();
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _readLanguageAgain();
+  }
+
+  void _readLanguageAgain() {
+    if (_localeBloc.isClosed) return;
+    _localeBloc.add(
+      LocaleEvent.started(
+        deviceLanguageCode:
+            WidgetsBinding.instance.platformDispatcher.locale.languageCode,
+      ),
+    );
+  }
+
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _reportOutbox.dispose();
     _accountState.dispose();
     _sessionEnd.dispose();

@@ -34,7 +34,7 @@ class UserPreferencesRepositoryImpl implements UserPreferencesRepository {
   FutureEither<UserLanguage?> getLanguage() async {
     try {
       final stored = await _readLocalLanguage();
-      if (!_systemAppLanguage.isSupported) {
+      if (!await _systemAppLanguage.isSupported()) {
         return Right(stored);
       }
       return Right(await _syncWithSystemAppLanguage(stored));
@@ -60,7 +60,7 @@ class UserPreferencesRepositoryImpl implements UserPreferencesRepository {
     try {
       // Null is "system default": nothing is stored (BRQ-02 R11).
       await _storeLocalLanguage(language);
-      if (_systemAppLanguage.isSupported) {
+      if (await _systemAppLanguage.isSupported()) {
         await _systemAppLanguage.write(language?.languageCode);
       }
       unawaited(_pushLanguage(language));
@@ -99,8 +99,8 @@ class UserPreferencesRepositoryImpl implements UserPreferencesRepository {
         return stored;
       }
     }
-    // The system settings changed the language while the app was closed:
-    // that choice wins and is saved like one made in the app.
+    // The system settings changed the language: that choice wins and is
+    // saved like one made in the app.
     final system = UserLanguage.fromLanguageCode(
       await _systemAppLanguage.read(),
     );
