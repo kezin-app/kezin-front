@@ -62,6 +62,7 @@ class UserPreferencesRepositoryImpl implements UserPreferencesRepository {
       await _storeLocalLanguage(language);
       if (await _systemAppLanguage.isSupported()) {
         await _systemAppLanguage.write(language?.languageCode);
+        await _markSystemAppLanguageLinked();
       }
       unawaited(_pushLanguage(language));
       return const Right(null);
@@ -88,10 +89,7 @@ class UserPreferencesRepositoryImpl implements UserPreferencesRepository {
         ) !=
         null;
     if (!linked) {
-      await _localDataSource.setUserPreference(
-        key: ClientPreferencesConstants.systemAppLanguageLinkedStorageKey,
-        value: 'true',
-      );
+      await _markSystemAppLanguageLinked();
       // A choice made in the app before the two were linked is kept: it goes
       // to the system settings once.
       if (stored != null) {
@@ -110,6 +108,12 @@ class UserPreferencesRepositoryImpl implements UserPreferencesRepository {
     }
     return system;
   }
+
+  Future<void> _markSystemAppLanguageLinked() =>
+      _localDataSource.setUserPreference(
+        key: ClientPreferencesConstants.systemAppLanguageLinkedStorageKey,
+        value: 'true',
+      );
 
   Future<void> _storeLocalLanguage(UserLanguage? language) => language == null
       ? _localDataSource.removeUserPreference(

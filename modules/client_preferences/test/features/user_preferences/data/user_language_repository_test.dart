@@ -105,6 +105,14 @@ void main() {
 
       expect(result.isRight(), isTrue);
       verify(() => system.write('en')).called(1);
+      // The two are the same from now on: a later read lets the system
+      // settings win instead of copying the stored choice over them.
+      verify(
+        () => local.setUserPreference(
+          key: 'system_app_language_linked',
+          value: 'true',
+        ),
+      ).called(1);
     });
 
     test(
