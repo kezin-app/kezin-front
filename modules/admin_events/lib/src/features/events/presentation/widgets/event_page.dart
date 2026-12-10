@@ -17,8 +17,8 @@ import 'package:material_ui/material_ui.dart';
 /// An opened event as a page (BRQ-13 S1 step 3, S3, A1): the head, the
 /// facts, the review routing, why it was returned, hidden or cancelled, the
 /// description and photos as written, and the state history. Every role
-/// reads it. While a refresh runs the page stays and a progress line shows
-/// above it.
+/// reads it. While a refresh runs the page stays and the Refresh button shows
+/// its loading state.
 class EventPage extends StatefulWidget {
   const EventPage({
     required this.event,
@@ -62,7 +62,6 @@ class _EventPageState extends State<EventPage> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: KezinSpacing.spacing24,
             children: [
-              if (refreshing) KezinProgress(semanticLabel: l10n.eventLoading),
               EventHeader(
                 event: event,
                 actions: [
@@ -71,11 +70,10 @@ class _EventPageState extends State<EventPage> {
                     type: KezinButtonType.text,
                     size: KezinButtonSize.small,
                     expand: false,
-                    onPressed: refreshing
-                        ? null
-                        : () => context.read<EventBloc>().add(
-                            const EventRefreshedEvent(),
-                          ),
+                    loading: refreshing,
+                    onPressed: () => context.read<EventBloc>().add(
+                      const EventRefreshedEvent(),
+                    ),
                   ),
                   KezinButton(
                     label: l10n.eventBack,

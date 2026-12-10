@@ -1,6 +1,7 @@
 import 'package:admin_events/src/common/presentation/extensions/admin_events_context_x.dart';
 import 'package:admin_events/src/features/events/domain/entities/event_summary.dart';
 import 'package:admin_events/src/features/events/presentation/blocs/events/events_bloc.dart';
+import 'package:admin_events/src/features/events/presentation/extensions/event_failure_text_x.dart';
 import 'package:admin_events/src/features/events/presentation/extensions/event_formatter.dart';
 import 'package:admin_events/src/features/events/presentation/extensions/event_labels_x.dart';
 import 'package:admin_events/src/features/events/presentation/widgets/events_filter_panel.dart';
@@ -10,7 +11,6 @@ import 'package:design_system/ui_desktop.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/admin_navigation.dart';
-import 'package:shared/shared.dart';
 import 'package:shared/ui_desktop.dart';
 
 /// The event lookup screen body (BRQ-13 S3 steps 1-2): the search, the table
@@ -29,17 +29,30 @@ class _EventsViewState extends State<EventsView> {
 
   bool _filtersOpen = false;
 
+  /// The Refresh button started the load that runs: its progress shows on
+  /// that button, not on the table.
+  bool _refreshRequested = false;
+
   @override
-  Widget build(BuildContext context) => BlocListener<EventsBloc, EventsState>(
-    listenWhen: (previous, current) =>
-        previous.status != current.status &&
-        current.failure != null &&
-        current.items.isNotEmpty,
-    listener: (context, state) => KezinSnackbar.show(
-      context,
-      message: state.failure?.messageTextOrDefault(context) ?? '',
-      tone: KezinSnackbarTone.error,
-    ),
+  Widget build(BuildContext context) => MultiBlocListener(
+    listeners: [
+      BlocListener<EventsBloc, EventsState>(
+        listenWhen: (previous, current) =>
+            previous.status != current.status &&
+            current.failure != null &&
+            current.items.isNotEmpty,
+        listener: (context, state) => KezinSnackbar.show(
+          context,
+          message: state.failure?.eventMessage(context.l10n) ?? '',
+          tone: KezinSnackbarTone.error,
+        ),
+      ),
+      BlocListener<EventsBloc, EventsState>(
+        listenWhen: (previous, current) =>
+            _refreshRequested && !current.status.isLoading,
+        listener: (context, state) => setState(() => _refreshRequested = false),
+      ),
+    ],
     child: BlocBuilder<EventsBloc, EventsState>(
       builder: (context, state) {
         final failure = state.failure;
@@ -55,6 +68,13 @@ class _EventsViewState extends State<EventsView> {
               Expanded(
                 child: _EventsTable(
                   state: state,
+                  refreshing: _refreshRequested,
+                  onRefresh: () {
+                    setState(() => _refreshRequested = true);
+                    context.read<EventsBloc>().add(
+                      const EventsRefreshedEvent(),
+                    );
+                  },
                   onToggleFilters: () =>
                       setState(() => _filtersOpen = !_filtersOpen),
                 ),
@@ -79,9 +99,16 @@ class _EventsViewState extends State<EventsView> {
 }
 
 class _EventsTable extends StatelessWidget {
-  const _EventsTable({required this.state, required this.onToggleFilters});
+  const _EventsTable({
+    required this.state,
+    required this.refreshing,
+    required this.onRefresh,
+    required this.onToggleFilters,
+  });
 
   final EventsState state;
+  final bool refreshing;
+  final VoidCallback onRefresh;
   final VoidCallback onToggleFilters;
 
   @override
@@ -104,7 +131,7 @@ class _EventsTable extends StatelessWidget {
       label: l10n.eventsTableLabel,
       child: KezinTable<EventSummary>(
         rows: state.items,
-        loading: loading,
+        loading: loading && !refreshing,
         sortColumnIndex: sortColumn,
         sortAscending: state.filter.ascending,
         empty: KezinTableMessage(
@@ -146,9 +173,8 @@ class _EventsTable extends StatelessWidget {
             KezinButton(
               label: l10n.eventsRefresh,
               type: KezinButtonType.text,
-              onPressed: loading
-                  ? null
-                  : () => bloc.add(const EventsRefreshedEvent()),
+              loading: loading && refreshing,
+              onPressed: loading && !refreshing ? null : onRefresh,
             ),
             KezinButton(
               label: active == 0
