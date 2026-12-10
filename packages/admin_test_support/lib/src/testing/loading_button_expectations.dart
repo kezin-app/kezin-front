@@ -1,5 +1,8 @@
 import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:design_system/design_system.dart';
+// The skeleton row of the table is not exported; a test-only reach.
+// ignore: implementation_imports
+import 'package:design_system/src/desktop/data/internal/kezin_table_skeleton_row.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -15,12 +18,16 @@ bool isLoadingAction(Widget widget) => switch (widget) {
 Finder findLoadingActions() => find.byWidgetPredicate(isLoadingAction);
 
 /// The progress widgets a screen could show next to (and so duplicate) the
-/// loading state of a button: bars, spinners and skeletons.
+/// loading state of a button: bars, spinners, skeletons and the loading
+/// rows of a table.
 Finder findProgressWidgets() => find.byWidgetPredicate(
   (widget) =>
       widget is ProgressIndicator ||
       widget is KezinProgress ||
-      widget is KezinSkeleton,
+      widget is KezinSkeleton ||
+      widget is KezinSkeletonBone ||
+      // The loading rows of a table are internal to the design system.
+      widget is KezinTableSkeletonRow,
 );
 
 int _progressOutside(Finder button) {

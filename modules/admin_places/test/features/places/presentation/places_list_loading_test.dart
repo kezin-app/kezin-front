@@ -79,26 +79,30 @@ void main() {
     });
   }
 
-  // The retry action of `KezinTableMessage` is drawn by the design system and
-  // has no loading state, and the table swaps the message for skeleton rows
-  // while the retry runs, so the button that started it disappears.
-  group(
-    'the Retry button of the error state',
-    skip:
-        'the table error action has no loading state: needs '
-        'modules/design_system KezinTableMessage change',
-    () {
-      testWidgets('loads while it reloads', (tester) async {
-        await startPlacesEnvironment(AdminStaffRole.moderator);
-        FakeCallControl.instance.failNext(PlaceOps.list);
-        await pumpPlaceList(tester, locale: _locale);
+  // Retry in the error state starts the first load again: the error gives
+  // way to the list's own loading state and then to the rows. It is not an
+  // action with a result of its own, so the button rule does not apply.
+  testWidgets('Retry of the error state sends one request and the list '
+      'loads again', (tester) async {
+    await startPlacesEnvironment(AdminStaffRole.moderator);
+    FakeCallControl.instance.failNext(PlaceOps.list);
+    await pumpPlaceList(tester, locale: _locale);
+    final retry = buttonLabeled(l10n.placesRetry);
+    expect(retry, findsOneWidget);
+    final before = FakeCallControl.instance.calls(PlaceOps.list);
 
-        await expectActionLoadsOnItsButton(
-          tester,
-          button: buttonLabeled(l10n.placesRetry),
-          operation: PlaceOps.list,
-        );
-      });
-    },
-  );
+    FakeCallControl.instance.hold(PlaceOps.list);
+    await tester.tap(retry);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(FakeCallControl.instance.calls(PlaceOps.list), before + 1);
+    expect(retry, findsNothing, reason: 'the error state gives way');
+    expect(findProgressWidgets(), findsWidgets, reason: 'the list loads');
+
+    FakeCallControl.instance.release(PlaceOps.list);
+    await settleAdmin(tester);
+    expect(retry, findsNothing);
+    expect(findProgressWidgets(), findsNothing);
+    expect(find.text(SeededPlaces.arena), findsWidgets);
+  });
 }

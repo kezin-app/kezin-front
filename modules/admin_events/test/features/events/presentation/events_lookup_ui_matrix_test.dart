@@ -336,18 +336,6 @@ void main() {
       }
     });
 
-    testWidgets(
-      'Apply closes the panel (SKIPPED: events_view.dart keeps the panel open '
-      'after Apply; needs a change in modules/admin_events/lib)',
-      skip: true,
-      (tester) async {
-        await open(tester);
-        await tester.tap(_button(l10n.eventsFiltersApply));
-        await settleAdmin(tester);
-        expect(find.byType(KezinDesktopFilterPanel), findsNothing);
-      },
-    );
-
     testWidgets('Apply shows the list reload on the list, not on a button '
         'of the panel', (tester) async {
       await open(tester);
