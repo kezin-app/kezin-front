@@ -81,6 +81,9 @@ Future<AdminTestRouter> pumpAdminRoutes(
       locale: locale,
       localizationsDelegates: adminTestLocalizationsDelegates,
       supportedLocales: adminTestLocales,
+      // The shell gives every section screen a Scaffold (snackbars need
+      // one); so does the test.
+      builder: (context, child) => Scaffold(body: child),
       routerConfig: router.config(
         includePrefixMatches: true,
         deepLinkBuilder: (_) => DeepLink.path(path),
