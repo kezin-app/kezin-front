@@ -90,21 +90,12 @@ class CheckOffScreen extends StatelessWidget implements AutoRouteWrapper {
                   ),
                 ),
                 if (!view.isReadOnly)
-                  DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: context.kezinColors.surface,
-                    ),
-                    child: SafeArea(
-                      top: false,
-                      child: Padding(
-                        padding: const EdgeInsets.all(KezinSpacing.spacing16),
-                        child: KezinButton(
-                          label: l10n.checkOffDone,
-                          loading: state.saveStatus.isLoading,
-                          onPressed: () => context.read<CheckOffBloc>().add(
-                            const CheckOffEvent.done(),
-                          ),
-                        ),
+                  KezinBottomActionBar(
+                    primary: KezinBottomAction(
+                      label: l10n.checkOffDone,
+                      loading: state.saveStatus.isLoading,
+                      onPressed: () => context.read<CheckOffBloc>().add(
+                        const CheckOffEvent.done(),
                       ),
                     ),
                   ),

@@ -7,6 +7,7 @@ import 'package:client_profile/src/features/sessions/presentation/blocs/sessions
 import 'package:client_profile/src/features/sessions/presentation/widgets/session_list_item.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
+import 'package:design_system/ui_mobile.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -45,7 +46,7 @@ class SessionsScreen extends StatelessWidget
       builder: (context, state) {
         final loaded = state.listStatus.isSuccess || state.sessions.isNotEmpty;
         return Scaffold(
-          appBar: AppBar(title: Text(context.l10n.sessionsTitle)),
+          appBar: KezinAppBar(title: context.l10n.sessionsTitle),
           body: loaded
               ? _SessionsList(state: state)
               : _LoadState(

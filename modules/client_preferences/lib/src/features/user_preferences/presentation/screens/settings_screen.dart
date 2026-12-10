@@ -8,6 +8,7 @@ import 'package:client_preferences/src/features/user_preferences/presentation/bl
 import 'package:client_preferences/src/features/user_preferences/presentation/blocs/settings/settings_bloc.dart';
 import 'package:client_preferences/src/features/user_preferences/presentation/widgets/settings_content.dart';
 import 'package:design_system/design_system.dart';
+import 'package:design_system/ui_mobile.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
@@ -43,7 +44,7 @@ class SettingsScreen extends StatelessWidget implements AutoRouteWrapper {
         );
       },
       child: Scaffold(
-        appBar: AppBar(title: Text(l10n.settingsTitle)),
+        appBar: KezinAppBar(title: l10n.settingsTitle),
         body: SafeArea(
           child: SettingsContent(
             languageName: _languageName(

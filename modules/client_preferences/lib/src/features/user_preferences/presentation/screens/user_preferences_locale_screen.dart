@@ -4,6 +4,7 @@ import 'package:client_preferences/src/common/presentation/extensions/client_pre
 import 'package:client_preferences/src/features/user_preferences/presentation/blocs/locale/locale_bloc.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
+import 'package:design_system/ui_mobile.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
@@ -27,7 +28,7 @@ class UserPreferencesLocaleScreen extends StatelessWidget
         }
       },
       child: Scaffold(
-        appBar: AppBar(title: Text(context.l10n.languageTitle)),
+        appBar: KezinAppBar(title: context.l10n.languageTitle),
         body: SafeArea(
           child: BlocBuilder<LocaleBloc, LocaleState>(
             // The selected row and every row while a change runs take no
