@@ -1,4 +1,5 @@
 import 'package:admin_api/admin_api.dart';
+import 'package:flutter/foundation.dart';
 
 /// A decision the fake server stored for an invitation file.
 class FakeFileResolution {
@@ -34,10 +35,25 @@ class FakeFileResolution {
 /// backend exists.
 class FakeInvitationFiles {
   final Map<String, FakeFileResolution> _byGroup = {};
+  final Map<String, AdminReportInvitationFileResponseStatus> _forced = {};
 
   /// The decision of [groupId], or null while it is open.
   FakeFileResolution? of(String groupId) => _byGroup[groupId];
 
   void save(String groupId, FakeFileResolution resolution) =>
       _byGroup[groupId] = resolution;
+
+  /// The status a test forced on [groupId], or null (`open` until decided,
+  /// then `replied`).
+  AdminReportInvitationFileResponseStatus? forcedStatusOf(String groupId) =>
+      _forced[groupId];
+
+  /// Puts the file in [status] (decided, replied or closed): the seeded
+  /// files are open and a decision leaves them replied, so the other states
+  /// of BRQ-13 4.6 are reached only this way.
+  @visibleForTesting
+  void forceStatus(
+    String groupId,
+    AdminReportInvitationFileResponseStatus status,
+  ) => _forced[groupId] = status;
 }

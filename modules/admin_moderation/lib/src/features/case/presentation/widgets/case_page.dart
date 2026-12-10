@@ -65,7 +65,6 @@ class CasePage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: KezinSpacing.spacing24,
             children: [
-              if (refreshing) KezinProgress(semanticLabel: l10n.caseLoading),
               CaseHeader(
                 detail: detail,
                 formatter: formatter,
@@ -75,6 +74,7 @@ class CasePage extends StatelessWidget {
                     type: KezinButtonType.text,
                     size: KezinButtonSize.small,
                     expand: false,
+                    loading: refreshing,
                     onPressed: refreshing
                         ? null
                         : () => context.read<CaseBloc>().add(

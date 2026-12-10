@@ -59,7 +59,9 @@ class _CaseListViewState extends State<CaseListView> {
       return const AdminNotAvailableState();
     }
     final offline = failure is NoConnectionFailure;
-    final loading = state.status.isLoading;
+    // Only the first load fills the table with its loading rows; a reload
+    // shows on the button that asked for it.
+    final loading = state.status.isLoading && state.items.isEmpty;
     return KezinCaseListTable(
       rows: _rows,
       loading: loading,

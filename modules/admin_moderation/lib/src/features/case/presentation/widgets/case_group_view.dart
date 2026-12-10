@@ -44,6 +44,7 @@ class CaseGroupView extends StatelessWidget {
                   KezinButton(
                     label: l10n.caseRefresh,
                     type: KezinButtonType.text,
+                    loading: state.status.isLoading,
                     onPressed: state.status.isLoading
                         ? null
                         : () => context.read<CaseListBloc>().add(

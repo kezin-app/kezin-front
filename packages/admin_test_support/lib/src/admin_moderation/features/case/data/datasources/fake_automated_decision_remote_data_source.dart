@@ -4,6 +4,7 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_moderation/src/features/case/data/datasources/automated_decision_remote_data_source.dart';
 import 'package:admin_test_support/src/admin_moderation/common/data/fakes/fake_appeals.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:flutter/foundation.dart';
 
 /// A seeded test double for `admin_reports_list_automated_decisions` until the
@@ -32,10 +33,13 @@ class FakeAutomatedDecisionRemoteDataSource
   final Duration delay;
   final FakeAppeals _appeals;
 
+  static const listOp = 'moderation_automated_decisions.list';
+
   @override
   Future<AdminReportAutomatedDecisionPageResponse> listForUser(
     String userId,
   ) async {
+    await FakeCallControl.instance.enter(listOp);
     if (delay > Duration.zero) await Future<void>.delayed(delay);
     final now = _now().toUtc();
     final items = [

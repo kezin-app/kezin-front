@@ -6,6 +6,7 @@ import 'package:admin_moderation/src/features/case/data/datasources/age_check_re
 import 'package:admin_moderation/src/features/case/data/datasources/case_remote_data_source.dart';
 import 'package:admin_test_support/src/admin_api/testing/fake_admin_api_error.dart';
 import 'package:admin_test_support/src/admin_moderation/common/data/fakes/fake_case_actions.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared/admin_navigation.dart';
@@ -55,11 +56,14 @@ class FakeAgeCheckRemoteDataSource implements AgeCheckRemoteDataSource {
 
   static int _counter = 0;
 
+  static const resolveOp = 'moderation_age_check.resolve';
+
   @override
   Future<AdminReportActionResponse> resolve({
     required String actionId,
     required AdminReportAgeCheckRequest body,
   }) async {
+    await FakeCallControl.instance.enter(resolveOp);
     if (delay > Duration.zero) await Future<void>.delayed(delay);
     final caseId = _caseOf(actionId);
     if (caseId == null) throw _error(404, 'REPORT_DECISION_NOT_FOUND');

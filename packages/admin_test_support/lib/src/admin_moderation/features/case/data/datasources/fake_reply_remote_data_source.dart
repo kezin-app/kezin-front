@@ -7,6 +7,7 @@ import 'package:admin_moderation/src/features/case/data/datasources/reply_remote
 import 'package:admin_moderation/src/features/case/data/models/case_list_remote_request.dart';
 import 'package:admin_test_support/src/admin_api/testing/fake_admin_api_error.dart';
 import 'package:admin_test_support/src/admin_moderation/common/data/fakes/fake_case_replies.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared/admin_navigation.dart';
@@ -153,10 +154,22 @@ class FakeReplyRemoteDataSource implements ReplyRemoteDataSource {
     ),
   ];
 
+  static const templatesOp = 'moderation_reply.templates';
+  static const appealTemplatesOp = 'moderation_reply.appeal_templates';
+  static const fileTemplatesOp = 'moderation_reply.file_templates';
+  static const replyOp = 'moderation_reply.reply';
+
   @override
   Future<AdminReportReplyTemplatePageResponse> listTemplates(
     AdminReportTemplatePurpose purpose,
   ) async {
+    await FakeCallControl.instance.enter(
+      purpose == AdminReportTemplatePurpose.reporterReply
+          ? templatesOp
+          : purpose == AdminReportTemplatePurpose.appealReply
+          ? appealTemplatesOp
+          : fileTemplatesOp,
+    );
     await _wait();
     final items = switch (purpose) {
       AdminReportTemplatePurpose.appealReply => appealTemplates,
@@ -181,6 +194,7 @@ class FakeReplyRemoteDataSource implements ReplyRemoteDataSource {
     required String caseId,
     required AdminReportReplyRequest body,
   }) async {
+    await FakeCallControl.instance.enter(replyOp);
     await _wait();
     final found = await _cases.getCase(caseId);
     if (found.status == AdminReportCaseStatus.closed) {
