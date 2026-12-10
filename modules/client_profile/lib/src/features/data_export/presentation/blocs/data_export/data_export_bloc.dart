@@ -13,13 +13,14 @@ part 'data_export_event.dart';
 part 'data_export_state.dart';
 
 /// "Download my data" (BRQ-02 S6, A10, A12, R8): the status of the export,
-/// a request and the download. Maps events to states; each event calls one
-/// use case. One action at a time.
+/// a request, the refresh and the download. Maps events to states; each event
+/// calls one use case. One action at a time.
 @injectable
 class DataExportBloc extends Bloc<DataExportEvent, DataExportState> {
   DataExportBloc(this._load, this._request, this._open)
     : super(const DataExportState()) {
     on<_Started>(_onStarted, transformer: restartable());
+    on<_Refreshed>(_onRefreshed, transformer: droppable());
     on<_Requested>(_onRequested, transformer: droppable());
     on<_DownloadRequested>(_onDownload, transformer: droppable());
   }
@@ -45,6 +46,18 @@ class DataExportBloc extends Bloc<DataExportEvent, DataExportState> {
           loadFailure: null,
         ),
       ),
+    );
+  }
+
+  Future<void> _onRefreshed(
+    _Refreshed event,
+    Emitter<DataExportState> emit,
+  ) async {
+    emit(state.copyWith(working: true));
+    final result = await _load(const NoParams());
+    result.fold(
+      (failure) => emit(_failed(failure)),
+      (export) => emit(state.copyWith(working: false, export: export)),
     );
   }
 

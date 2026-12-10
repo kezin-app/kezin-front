@@ -187,7 +187,10 @@ class _ExportAction extends StatelessWidget {
         : switch (export.status) {
             DataExportStatus.preparing => KezinBottomAction(
               label: l10n.dataExportRefresh,
-              onPressed: () => bloc.add(const DataExportEvent.started()),
+              loading: state.working,
+              onPressed: state.working
+                  ? null
+                  : () => bloc.add(const DataExportEvent.refreshed()),
             ),
             DataExportStatus.ready => KezinBottomAction(
               label: l10n.dataExportDownload,

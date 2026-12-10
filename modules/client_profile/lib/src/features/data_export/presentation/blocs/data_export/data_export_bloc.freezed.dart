@@ -78,6 +78,38 @@ String toString() {
 /// @nodoc
 
 
+class _Refreshed implements DataExportEvent {
+  const _Refreshed();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Refreshed);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'DataExportEvent.refreshed()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
 class _Requested implements DataExportEvent {
   const _Requested();
   

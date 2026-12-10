@@ -101,7 +101,7 @@ void main() {
     await tester.pump();
     expect(
       verify(() => bloc.add(captureAny())).captured.single,
-      const DataExportEvent.started(),
+      const DataExportEvent.refreshed(),
     );
   });
 

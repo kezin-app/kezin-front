@@ -31,6 +31,7 @@ class FakeDataExportRemoteDataSource implements DataExportRemoteDataSource {
   DateTime _requestedAt = DateTime.utc(2026);
   DateTime? _readyAt;
   DateTime? _linkExpiresAt;
+  DateTime? _nextRequestAt;
 
   /// The link a download answers with.
   String downloadUrl = 'https://files.example.com/export-1.json?sig=abc';
@@ -39,12 +40,15 @@ class FakeDataExportRemoteDataSource implements DataExportRemoteDataSource {
   bool get hasExport => _status != null;
 
   /// Puts an export on the server in [status], requested [requestedAgo] ago.
-  /// A ready export has a link valid for 7 days after [readyAgo]; an expired
-  /// one has a link that ended. The 24 h rule counts from the request.
+  /// A ready export has a link valid for 7 days after [readyAgo]. The 24 h
+  /// rule counts from the request; [nextRequestIn] overrides the moment a new
+  /// request is possible again (an expired export can still be inside the
+  /// window the server holds).
   void seed(
     UserDataExportStatus status, {
     Duration requestedAgo = const Duration(hours: 2),
     Duration readyAgo = const Duration(hours: 1),
+    Duration? nextRequestIn,
   }) {
     final now = _session.now();
     _status = status;
@@ -53,7 +57,14 @@ class FakeDataExportRemoteDataSource implements DataExportRemoteDataSource {
         ? null
         : now.subtract(readyAgo);
     _linkExpiresAt = _readyAt?.add(const Duration(days: 7));
+    _nextRequestAt = nextRequestIn == null
+        ? _requestedAt.add(const Duration(hours: 24))
+        : now.add(nextRequestIn);
   }
+
+  /// The link ran out on the server: the export is expired from now on (the
+  /// screen may still show it as ready until it reloads).
+  void expire() => _status = UserDataExportStatus.expired;
 
   /// Removes the export, as if none was ever requested.
   void clear() => _status = null;
@@ -77,7 +88,8 @@ class FakeDataExportRemoteDataSource implements DataExportRemoteDataSource {
             .substring(0, 10),
         readyAt: _readyAt,
         linkExpiresAt: _linkExpiresAt,
-        nextRequestAvailableAt: _requestedAt.add(const Duration(hours: 24)),
+        nextRequestAvailableAt:
+            _nextRequestAt ?? _requestedAt.add(const Duration(hours: 24)),
       );
 
   @override
@@ -91,12 +103,15 @@ class FakeDataExportRemoteDataSource implements DataExportRemoteDataSource {
     final now = _session.now();
     final within24h =
         _status != null &&
-        now.isBefore(_requestedAt.add(const Duration(hours: 24)));
+        now.isBefore(
+          _nextRequestAt ?? _requestedAt.add(const Duration(hours: 24)),
+        );
     if (!within24h) {
       _status = UserDataExportStatus.preparing;
       _requestedAt = now;
       _readyAt = null;
       _linkExpiresAt = null;
+      _nextRequestAt = now.add(const Duration(hours: 24));
     }
     return _body(_status ?? UserDataExportStatus.preparing);
   }
