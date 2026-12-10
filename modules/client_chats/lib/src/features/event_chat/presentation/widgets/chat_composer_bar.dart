@@ -57,6 +57,8 @@ class _ChatComposerBarState extends State<ChatComposerBar> {
           placeholder: context.l10n.chatComposerPlaceholder,
           onSend: enabled && sendable ? _send : null,
           enabled: enabled,
+          // The progress of a send is the loading state of the send button.
+          sending: state.sending,
           disabledReason: reason,
           counterText: ChatTextRules.showsCounter(text)
               ? context.l10n.chatCounter(length, ChatTextRules.maxLength)

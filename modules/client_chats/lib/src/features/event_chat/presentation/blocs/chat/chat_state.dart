@@ -45,6 +45,12 @@ class ChatBlocState extends Equatable {
   /// Retry button shows its loading state.
   final bool retrying;
 
+  /// A message of the member is on its way (the send button loads).
+  bool get sending => messages.any(
+    (message) =>
+        message is ChatUserMessage && message.delivery == ChatDelivery.sending,
+  );
+
   ChatBlocState copyWith({
     ChatLoadStatus? status,
     Failure? failure,
