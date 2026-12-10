@@ -20,7 +20,10 @@ void main() {
       final box = e.renderObject! as RenderBox;
       if (box.size.width <= 24 && box.size.height == 48) {
         final chain = <String>[];
-        e.visitAncestorElements((a) { chain.add(a.widget.runtimeType.toString()); return chain.length < 12; });
+        e.visitAncestorElements((a) {
+          chain.add(a.widget.runtimeType.toString());
+          return chain.length < 12;
+        });
         debugPrint('ROW24 ${box.size} ${chain.join(' < ')}');
       }
     }

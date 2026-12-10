@@ -3,8 +3,10 @@ import 'package:client_test_support/src/client_auth/fake_auth_remote_data_source
 import 'package:client_test_support/src/client_app/client_app_pump.dart';
 import 'package:client_test_support/src/testing/client_viewer.dart';
 import 'package:core/core.dart';
+import 'package:core/core_navigation/core_navigation_bloc.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The digits of the phone [signInThroughTheApp] types (a Kazakh number).
@@ -23,7 +25,10 @@ Future<void> signInThroughTheApp(
   WidgetTester tester, {
   ClientViewer account = const ClientViewer.signedIn(),
 }) async {
-  sl<FakeAuthRemoteDataSource>().seedAccount(clientAppPhoneE164, viewer: account);
+  sl<FakeAuthRemoteDataSource>().seedAccount(
+    clientAppPhoneE164,
+    viewer: account,
+  );
   final locale = Localizations.localeOf(
     tester.element(find.byType(KezinPhoneField)),
   );
@@ -46,5 +51,14 @@ Future<void> signInThroughTheApp(
     matching: find.byType(EditableText),
   );
   await tester.enterText(code, FakeAuthRemoteDataSource.validCode);
+  await settleApp(tester, seconds: 3);
+}
+
+/// Signs the user out the way the account screens do: asks the app's
+/// `CoreNavigationBloc` for the logout, which the real `App` turns into the
+/// session end (pending intent cleared, tokens cleared, guest shell).
+Future<void> signOutThroughTheApp(WidgetTester tester) async {
+  final context = tester.element(find.byType(Navigator).first);
+  context.read<CoreNavigationBloc>().add(const CoreNavigationEvent.loggedOut());
   await settleApp(tester, seconds: 3);
 }
