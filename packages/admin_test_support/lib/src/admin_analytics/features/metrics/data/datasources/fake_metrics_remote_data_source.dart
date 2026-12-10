@@ -6,6 +6,7 @@ import 'package:admin_analytics/src/features/metrics/data/datasources/metrics_re
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_test_support/src/admin_analytics/common/data/datasources/fake_analytics_category_remote_data_source.dart';
 import 'package:admin_test_support/src/admin_analytics/common/data/fakes/fake_analytics_server.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared/admin_navigation.dart';
 
@@ -35,6 +36,11 @@ class FakeMetricsRemoteDataSource implements MetricsRemoteDataSource {
   final DateTime Function() _now;
   final AdminStaffSessionContract? _session;
   final Duration delay;
+
+  /// The operations a test holds, counts or fails with `FakeCallControl`.
+  static const weeklyOp = 'metrics.weekly';
+  static const eventsOp = 'metrics.events';
+  static const exportOp = 'metrics.export';
 
   static const _weeklyPath = '/v1/admin/analytics/metrics/weekly';
   static const _eventsPath = '/v1/admin/analytics/metrics/events';
@@ -126,7 +132,7 @@ class FakeMetricsRemoteDataSource implements MetricsRemoteDataSource {
     required String to,
     required int limit,
   }) async {
-    if (delay > Duration.zero) await Future<void>.delayed(delay);
+    await _wait(weeklyOp);
     FakeAnalyticsServer.requireRole(
       _session,
       _weeklyPath,
@@ -185,7 +191,7 @@ class FakeMetricsRemoteDataSource implements MetricsRemoteDataSource {
     String? categoryId,
     RecordingStatus? recordingStatus,
   }) async {
-    if (delay > Duration.zero) await Future<void>.delayed(delay);
+    await _wait(eventsOp);
     FakeAnalyticsServer.requireRole(
       _session,
       _eventsPath,
@@ -223,7 +229,7 @@ class FakeMetricsRemoteDataSource implements MetricsRemoteDataSource {
     EventType? eventType,
     String? categoryId,
   }) async {
-    if (delay > Duration.zero) await Future<void>.delayed(delay);
+    await _wait(exportOp);
     FakeAnalyticsServer.requireRole(
       _session,
       _exportPath,
@@ -266,6 +272,11 @@ class FakeMetricsRemoteDataSource implements MetricsRemoteDataSource {
             ].join(','),
         ].join('\n');
     }
+  }
+
+  Future<void> _wait(String operation) async {
+    await FakeCallControl.instance.enter(operation);
+    if (delay > Duration.zero) await Future<void>.delayed(delay);
   }
 
   static String _date(DateTime value) =>

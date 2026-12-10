@@ -4,6 +4,7 @@
 import 'package:admin_analytics/src/features/user_counts/data/datasources/user_counts_remote_data_source.dart';
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_test_support/src/admin_analytics/common/data/fakes/fake_analytics_server.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared/admin_navigation.dart';
 
@@ -39,6 +40,11 @@ class FakeUserCountsRemoteDataSource implements UserCountsRemoteDataSource {
   /// raises it to cross the early-warning threshold.
   final int baseCount;
 
+  /// The operations a test holds, counts or fails with `FakeCallControl`.
+  static const summaryOp = 'user_counts.summary';
+  static const listOp = 'user_counts.list';
+  static const exportOp = 'user_counts.export';
+
   static const _summaryPath = '/v1/admin/analytics/kz-user-counts/summary';
   static const _listPath = '/v1/admin/analytics/kz-user-counts';
   static const _exportPath = '/v1/admin/analytics/kz-user-counts/export';
@@ -66,7 +72,7 @@ class FakeUserCountsRemoteDataSource implements UserCountsRemoteDataSource {
 
   @override
   Future<AdminAnalyticsKzUserCountSummaryResponse> getSummary() async {
-    if (delay > Duration.zero) await Future<void>.delayed(delay);
+    await _wait(summaryOp);
     FakeAnalyticsServer.requireRole(
       _session,
       _summaryPath,
@@ -138,7 +144,7 @@ class FakeUserCountsRemoteDataSource implements UserCountsRemoteDataSource {
     required int limit,
     required AdminUsersListAccountDeletionsSortingMethod sortingMethod,
   }) async {
-    if (delay > Duration.zero) await Future<void>.delayed(delay);
+    await _wait(listOp);
     FakeAnalyticsServer.requireRole(
       _session,
       _listPath,
@@ -177,7 +183,7 @@ class FakeUserCountsRemoteDataSource implements UserCountsRemoteDataSource {
 
   @override
   Future<String> exportCsv({required String from, required String to}) async {
-    if (delay > Duration.zero) await Future<void>.delayed(delay);
+    await _wait(exportOp);
     FakeAnalyticsServer.requireRole(
       _session,
       _exportPath,
@@ -189,6 +195,11 @@ class FakeUserCountsRemoteDataSource implements UserCountsRemoteDataSource {
       'date,count',
       for (final c in rows) '${_date(c.date)},${c.count}',
     ].join('\n');
+  }
+
+  Future<void> _wait(String operation) async {
+    await FakeCallControl.instance.enter(operation);
+    if (delay > Duration.zero) await Future<void>.delayed(delay);
   }
 
   static String _date(DateTime value) =>

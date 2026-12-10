@@ -6,6 +6,7 @@ import 'package:admin_api/admin_api.dart';
 import 'package:admin_test_support/src/admin_analytics/common/data/datasources/fake_analytics_category_remote_data_source.dart';
 import 'package:admin_test_support/src/admin_analytics/common/data/fakes/fake_analytics_server.dart';
 import 'package:admin_test_support/src/admin_api/testing/fake_admin_api_error.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared/admin_navigation.dart';
 
@@ -34,6 +35,10 @@ class FakeFunnelRemoteDataSource implements FunnelRemoteDataSource {
   final DateTime Function() _now;
   final AdminStaffSessionContract? _session;
   final Duration delay;
+
+  /// The operations a test holds, counts or fails with `FakeCallControl`.
+  static const funnelOp = 'funnel.get';
+  static const countersOp = 'funnel.counters';
 
   static const _funnelPath = '/v1/admin/analytics/funnel';
   static const _countersPath = '/v1/admin/analytics/counters';
@@ -153,7 +158,7 @@ class FakeFunnelRemoteDataSource implements FunnelRemoteDataSource {
     String? categoryId,
     EventType? eventType,
   }) async {
-    if (delay > Duration.zero) await Future<void>.delayed(delay);
+    await _wait(funnelOp);
     FakeAnalyticsServer.requireRole(
       _session,
       _funnelPath,
@@ -212,7 +217,7 @@ class FakeFunnelRemoteDataSource implements FunnelRemoteDataSource {
     AdminAnalyticsCounterName? name,
     ClientPlatform? platform,
   }) async {
-    if (delay > Duration.zero) await Future<void>.delayed(delay);
+    await _wait(countersOp);
     FakeAnalyticsServer.requireRole(
       _session,
       _countersPath,
@@ -263,6 +268,11 @@ class FakeFunnelRemoteDataSource implements FunnelRemoteDataSource {
         hasPrevious: page > 1,
       ),
     );
+  }
+
+  Future<void> _wait(String operation) async {
+    await FakeCallControl.instance.enter(operation);
+    if (delay > Duration.zero) await Future<void>.delayed(delay);
   }
 
   static String _date(DateTime value) =>
