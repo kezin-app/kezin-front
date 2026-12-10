@@ -37,6 +37,7 @@ void main() {
     'SplitButton': KezinSplitButton,
     'ButtonGroup': KezinButtonGroup,
     'Link': KezinLink,
+    'Link/Inline': KezinLinkText,
     'ToggleIconButton': KezinToggleIconButton,
     'FAB': KezinFab,
     'Button/Apple': KezinAppleButton,
@@ -65,6 +66,7 @@ void main() {
     expect(useCases['SplitButton'], ['Idle', 'Loading']);
     expect(useCases['ButtonGroup'], ['Horizontal', 'Vertical']);
     expect(useCases['Link'], ['Medium', 'Large']);
+    expect(useCases['Link/Inline'], ['Medium', 'Large']);
     expect(useCases['ToggleIconButton'], ['Unselected', 'Selected']);
     expect(useCases['FAB'], ['Regular', 'Extended']);
     expect(useCases['Button/Apple'], ['White Outline', 'Black', 'White']);
@@ -115,6 +117,9 @@ void main() {
     for (final size in KezinLinkSize.values)
       'Link/${title(size.name)}': (tester, reason) =>
           expect(first<KezinLink>(tester).size, size, reason: reason),
+    for (final size in KezinLinkSize.values)
+      'Link/Inline/${title(size.name)}': (tester, reason) =>
+          expect(first<KezinLinkText>(tester).size, size, reason: reason),
     for (final selected in [false, true])
       'ToggleIconButton/${selected ? 'Selected' : 'Unselected'}':
           (tester, reason) => expect(

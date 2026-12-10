@@ -17,6 +17,7 @@ abstract final class ActionsFolder {
     'SplitButton',
     'ButtonGroup',
     'Link',
+    'Link/Inline',
     'ToggleIconButton',
     'FAB',
     'Button/Apple',
@@ -31,6 +32,7 @@ abstract final class ActionsFolder {
       _splitButton(),
       _buttonGroup(),
       _link(),
+      _inlineLink(),
       _toggleIconButton(),
       _fab(),
       _apple(),
@@ -161,6 +163,36 @@ abstract final class ActionsFolder {
         ),
     ],
   );
+
+  static WidgetbookComponent _inlineLink() => WidgetbookComponent(
+    name: 'Link/Inline',
+    useCases: [
+      // `Layout & Resizing`: inside a paragraph the link is an inline span
+      // that wraps by words (KezinLinkText).
+      for (final size in KezinLinkSize.values)
+        WidgetbookUseCase(
+          name: _title(size.name),
+          builder: (context) => ActionStage(
+            width: ActionKnobs.width(context),
+            child: KezinLinkText(
+              size: size,
+              parts: [
+                const KezinPlainPart(inlineBefore),
+                KezinLinkPart(
+                  label: ActionKnobs.label(context),
+                  onPressed: ActionKnobs.onPressed(context),
+                ),
+                const KezinPlainPart(inlineAfter),
+              ],
+            ),
+          ),
+        ),
+    ],
+  );
+
+  /// Sample paragraph around an inline link (catalogue content).
+  static const String inlineBefore = 'Продолжая, вы принимаете ';
+  static const String inlineAfter = ' и подтверждаете, что вам есть 18 лет.';
 
   static WidgetbookComponent _toggleIconButton() => WidgetbookComponent(
     name: 'ToggleIconButton',
