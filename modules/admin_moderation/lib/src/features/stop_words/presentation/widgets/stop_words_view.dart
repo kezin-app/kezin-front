@@ -242,7 +242,7 @@ class StopWordsView extends StatelessWidget {
             if (state.canEdit)
               KezinTableColumn<StopWord>(
                 label: l10n.stopWordsColumnActions,
-                width: 352,
+                width: 288,
                 cellBuilder: (context, row) => KezinTableCell.actions([
                   KezinButton(
                     label: l10n.stopWordEdit,

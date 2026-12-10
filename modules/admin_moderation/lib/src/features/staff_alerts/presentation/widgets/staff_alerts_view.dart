@@ -60,6 +60,9 @@ class StaffAlertsView extends StatelessWidget {
     final l10n = context.l10n;
     final bloc = context.read<StaffAlertsBloc>();
     final state = context.watch<StaffAlertsBloc>().state;
+    final reading = context.watch<StaffAlertReadBloc>().state;
+    // The alert being marked read: its button shows the loading state.
+    final readingId = reading.status.isLoading ? reading.alertId : null;
     final failure = state.items.isEmpty ? state.failure : null;
     if (failure != null && failure.isForbidden) {
       return const Center(child: AdminNotAvailableState());
@@ -177,6 +180,7 @@ class StaffAlertsView extends StatelessWidget {
                         size: KezinButtonSize.small,
                         expand: false,
                         semanticLabel: l10n.staffAlertOpenSemantics(row.title),
+                        loading: readingId == row.alertId,
                         onPressed: () => unawaited(_open(context, row, target)),
                       ),
                     ]);
@@ -191,6 +195,7 @@ class StaffAlertsView extends StatelessWidget {
                       semanticLabel: l10n.staffAlertMarkReadSemantics(
                         row.title,
                       ),
+                      loading: readingId == row.alertId,
                       onPressed: () => unawaited(_open(context, row, null)),
                     ),
                   ]);

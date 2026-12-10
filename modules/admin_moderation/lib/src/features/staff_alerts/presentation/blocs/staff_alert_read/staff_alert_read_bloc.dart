@@ -23,14 +23,28 @@ class StaffAlertReadBloc
     StaffAlertOpenedEvent event,
     Emitter<StaffAlertReadState> emit,
   ) async {
-    emit(const StaffAlertReadState(status: StateStatus.loading()));
+    emit(
+      StaffAlertReadState(
+        status: const StateStatus.loading(),
+        alertId: event.alertId,
+      ),
+    );
     final result = await _markStaffAlertReadUseCase(event.alertId);
     if (emit.isDone) return;
     result.fold(
       (failure) =>
-          emit(StaffAlertReadState(status: StateStatus.error(failure))),
+          emit(
+        StaffAlertReadState(
+          status: StateStatus.error(failure),
+          alertId: event.alertId,
+        ),
+      ),
       (alert) => emit(
-        StaffAlertReadState(status: const StateStatus.success(), read: alert),
+        StaffAlertReadState(
+          status: const StateStatus.success(),
+          alertId: event.alertId,
+          read: alert,
+        ),
       ),
     );
   }

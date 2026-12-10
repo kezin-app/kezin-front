@@ -167,7 +167,7 @@ class AgeReviewsView extends StatelessWidget {
             if (state.canDecide)
               KezinTableColumn<AgeReview>(
                 label: l10n.ageReviewsColumnActions,
-                width: 704,
+                width: 560,
                 cellBuilder: (context, row) => row.isOpen
                     ? KezinTableCell.actions([
                         for (final decision in AgeReviewDecision.values)
