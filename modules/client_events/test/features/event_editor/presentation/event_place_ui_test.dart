@@ -1,0 +1,615 @@
+// The Event Location picker and the place details (BRQ-04 S7, R6, R13, R14,
+// A19, A21, AC16, AC17; BRQ-14 AC9; spec 105-2): the catalog, the address
+// entry, the closed-at-this-time warning and what the picker hands back to
+// the form.
+import 'dart:async';
+
+import 'package:client_events/client_events.dart';
+import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
+import 'package:client_events/src/features/event_editor/domain/entities/event_draft_options.dart';
+import 'package:client_events/src/features/event_editor/presentation/widgets/address_search_view.dart';
+import 'package:client_events/src/features/event_editor/presentation/widgets/event_editor_form.dart';
+import 'package:client_events/src/features/event_editor/presentation/widgets/place_detail_view.dart';
+import 'package:client_test_support/client_test_support.dart';
+import 'package:core/core.dart';
+import 'package:design_system/design_system.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared/shared.dart';
+
+import 'event_editor_test_support.dart';
+
+/// 22:30 in Almaty (UTC+5) five days ahead: after the Tea House closes.
+DateTime _lateEvening() => DateTime.now()
+    .toUtc()
+    .add(const Duration(days: 5))
+    .copyWith(hour: 17, minute: 30, second: 0, millisecond: 0, microsecond: 0);
+
+/// 12:00 in Almaty five days ahead: the Tea House is open.
+DateTime _noon() => DateTime.now()
+    .toUtc()
+    .add(const Duration(days: 5))
+    .copyWith(hour: 7, minute: 0, second: 0, millisecond: 0, microsecond: 0);
+
+class _Opened {
+  _Opened(this.shell, this.picked);
+
+  final ClientTestRouter shell;
+
+  /// What the page handed back; null while it is open or when it closed
+  /// without a choice.
+  final ValueNotifier<DraftLocation?> picked;
+}
+
+Future<_Opened> _openPicker(
+  WidgetTester tester, {
+  ClientViewer viewer = member,
+  bool addressOnly = false,
+  String? categoryId,
+  DateTime? startAt,
+  Locale locale = const Locale('en'),
+  Size size = clientPhoneSize,
+  double textScale = 1,
+  void Function(FakeEventPlaceRemoteDataSource places)? seed,
+  Future<void> Function()? beforePump,
+}) async {
+  final env = await ClientFakeEnvironment.create(viewer: viewer);
+  addTearDown(env.dispose);
+  seed?.call(sl<FakeEventPlaceRemoteDataSource>());
+  await beforePump?.call();
+  final shell = await pumpClientRoutes(
+    tester,
+    routes: editorTestRoutes,
+    path: '/base',
+    locale: locale,
+    size: size,
+    textScale: textScale,
+  );
+  final picked = ValueNotifier<DraftLocation?>(null);
+  unawaited(
+    shell.root
+        .push<DraftLocation>(
+          EventPlacePickerRoute(
+            addressOnly: addressOnly,
+            categoryId: categoryId,
+            startAt: startAt,
+            endAt: startAt?.add(const Duration(hours: 2)),
+          ),
+        )
+        .then((value) => picked.value = value),
+  );
+  await settleClient(tester);
+  return _Opened(shell, picked);
+}
+
+/// Types into the search field with the pause the bloc waits for.
+Future<void> _typeSearch(WidgetTester tester, Finder field, String text) async {
+  await tester.enterText(
+    find.descendant(of: field, matching: find.byType(EditableText)),
+    text,
+  );
+  await tester.pump(const Duration(milliseconds: 500));
+  await settleClient(tester);
+}
+
+List<ShownWhen<bool>> _filterMatrix(ClientEventsLocalizations l10n) => [
+  ShownWhen(
+    '"Fits my category"',
+    brq: 'BRQ-04 S7.1 (filter by the category of the event)',
+    when: {true},
+    finder: () => find.text(l10n.eventPlaceFitsCategory),
+  ),
+];
+
+void main() {
+  group('the catalog (BRQ-04 S7.1, S7.2, R13, R14)', () {
+    for (final locale in const [Locale('en'), Locale('ru'), Locale('kk')]) {
+      testWidgets('lists the places grouped Nature and Venues in '
+          '${locale.languageCode}', (tester) async {
+        await _openPicker(tester, locale: locale);
+        final l10n = await l10nFor(locale);
+        expect(find.text(l10n.eventPlaceGroupNature), findsOneWidget);
+        expect(find.text(l10n.eventPlaceGroupVenues), findsOneWidget);
+        expect(find.text('Kok-Zhailau'), findsOneWidget);
+        expect(find.text('Tea House'), findsOneWidget);
+        expect(find.text(l10n.eventPlaceTabPlaces), findsOneWidget);
+        expect(find.text(l10n.eventPlaceTabAddress), findsOneWidget);
+      });
+    }
+
+    testWidgets('a nature place shows its access rule, a venue its hours; '
+        'both the number of meetups and when the hours were checked', (
+      tester,
+    ) async {
+      await _openPicker(tester);
+      final l10n = await l10nFor(const Locale('en'));
+      expect(find.textContaining(l10n.eventPlacePassRequired), findsWidgets);
+      expect(find.textContaining('10:00–22:00'), findsWidgets);
+      expect(find.text(l10n.eventPlaceUpcoming(3)), findsNWidgets(2));
+      expect(find.textContaining('As of'), findsWidgets);
+    });
+
+    testWidgets('the texts never say verified or safe (BRQ-04 R14)', (
+      tester,
+    ) async {
+      await _openPicker(tester);
+      final forbidden = RegExp('verified|safe|checked', caseSensitive: false);
+      for (final text in tester.widgetList<Text>(find.byType(Text))) {
+        expect(forbidden.hasMatch(text.data ?? ''), isFalse, reason: text.data);
+      }
+    });
+
+    for (final withCategory in [false, true]) {
+      testWidgets('the category filter is ${withCategory ? 'shown' : 'absent'} '
+          '${withCategory ? 'for an event with a category' : 'without one'}', (
+        tester,
+      ) async {
+        await _openPicker(
+          tester,
+          categoryId: withCategory ? 'cat-food' : null,
+        );
+        expectShownWhen(
+          _filterMatrix(await l10nFor(const Locale('en'))),
+          withCategory,
+        );
+      });
+    }
+
+    testWidgets('the category filter keeps only the places that fit', (
+      tester,
+    ) async {
+      await _openPicker(tester, categoryId: 'cat-food');
+      final l10n = await l10nFor(const Locale('en'));
+      expect(find.text('Kok-Zhailau'), findsOneWidget);
+      await tapAndSettle(tester, find.text(l10n.eventPlaceFitsCategory));
+      expect(find.text('Kok-Zhailau'), findsNothing);
+      expect(find.text('Tea House'), findsOneWidget);
+    });
+
+    testWidgets('a name search narrows the list after a pause', (tester) async {
+      await _openPicker(tester);
+      final l10n = await l10nFor(const Locale('en'));
+      await _typeSearch(tester, find.byType(KezinSearchBar), 'tea');
+      expect(find.text('Tea House'), findsOneWidget);
+      expect(find.text('Kok-Zhailau'), findsNothing);
+      await _typeSearch(tester, find.byType(KezinSearchBar), 'nothing like it');
+      expect(find.text(l10n.eventPlaceEmptyTitle), findsOneWidget);
+      expect(
+        buttonLabelled(l10n.eventPlaceTabAddress),
+        findsOneWidget,
+        reason: '"Enter address" stays one tap away',
+      );
+    });
+  });
+
+  group('the catalog failing (BRQ-04 A21)', () {
+    testWidgets('offline: the error keeps "Enter address" and Retry', (
+      tester,
+    ) async {
+      await _openPicker(
+        tester,
+        beforePump: () async => FakeCallControl.instance.failNextOffline(
+          FakeEventPlaceRemoteDataSource.listPlacesOp,
+        ),
+      );
+      final l10n = await l10nFor(const Locale('en'));
+      expect(find.text(l10n.eventPlaceErrorTitle), findsOneWidget);
+      expect(find.text('Kok-Zhailau'), findsNothing);
+      expect(buttonLabelled(l10n.eventPlaceTabAddress), findsOneWidget);
+      await tapAndSettle(tester, buttonLabelled(l10n.eventPlaceRetry));
+      expect(find.text('Kok-Zhailau'), findsOneWidget);
+    });
+
+    testWidgets('"Enter address" in the error opens the address entry', (
+      tester,
+    ) async {
+      await _openPicker(
+        tester,
+        beforePump: () async => FakeCallControl.instance.failNext(
+          FakeEventPlaceRemoteDataSource.listPlacesOp,
+        ),
+      );
+      final l10n = await l10nFor(const Locale('en'));
+      await tapAndSettle(tester, buttonLabelled(l10n.eventPlaceTabAddress));
+      expect(find.byType(AddressSearchView), findsOneWidget);
+    });
+  });
+
+  group('place details (BRQ-04 S7.3, S7.4, AC16)', () {
+    Future<_Opened> openDetails(
+      WidgetTester tester, {
+      DateTime? startAt,
+      String place = 'Kok-Zhailau',
+      void Function(FakeEventPlaceRemoteDataSource places)? seed,
+    }) async {
+      final opened = await _openPicker(tester, startAt: startAt, seed: seed);
+      await tapAndSettle(tester, find.text(place));
+      return opened;
+    }
+
+    testWidgets('show the description, the weekly hours, how to get there '
+        'and tips', (tester) async {
+      await openDetails(tester, place: 'Tea House');
+      final l10n = await l10nFor(const Locale('en'));
+      expect(find.byType(PlaceDetailView), findsOneWidget);
+      expect(find.text(l10n.eventPlaceAbout), findsOneWidget);
+      expect(find.text(l10n.eventPlaceWeeklyHours), findsOneWidget);
+      expect(find.text(l10n.eventPlaceHowToGet), findsOneWidget);
+      expect(find.text('Take bus 12.'), findsOneWidget);
+      expect(find.text(l10n.eventPlaceTips), findsOneWidget);
+    });
+
+    testWidgets('"Choose this place" fills the Event Location with the '
+        'place, its address and its map point (AC16)', (tester) async {
+      final opened = await openDetails(tester);
+      final l10n = await l10nFor(const Locale('en'));
+      await tapAndSettle(tester, buttonLabelled(l10n.eventPlaceChoose));
+      final picked = opened.picked.value;
+      expect(picked?.placeId, 'place-kz');
+      expect(picked?.placeName, 'Kok-Zhailau');
+      expect(picked?.address, 'Almaty, Kok-Zhailau');
+      expect(picked?.hasPoint, isTrue);
+      expect(find.byType(PlaceDetailView), findsNothing);
+    });
+
+    testWidgets('going back from the details changes nothing', (tester) async {
+      final opened = await openDetails(tester);
+      final l10n = await l10nFor(const Locale('en'));
+      expect(find.text(l10n.eventPlaceDetailTitle), findsOneWidget);
+      await opened.shell.root.maybePop();
+      await settleClient(tester);
+      expect(find.byType(PlaceDetailView), findsNothing);
+      expect(opened.picked.value, isNull);
+      expect(find.text(l10n.eventPlaceTitle), findsOneWidget);
+    });
+
+    testWidgets('a place that is open at the event time shows no warning', (
+      tester,
+    ) async {
+      await openDetails(tester, startAt: _noon(), place: 'Tea House');
+      final l10n = await l10nFor(const Locale('en'));
+      expect(find.text(l10n.eventPlaceClosedAtTime), findsNothing);
+    });
+
+    testWidgets('a venue closed at the event time warns with its hours and '
+        'still lets the Organizer choose it (A19, AC17)', (tester) async {
+      final opened = await openDetails(
+        tester,
+        startAt: _lateEvening(),
+        place: 'Tea House',
+      );
+      final l10n = await l10nFor(const Locale('en'));
+      expect(find.text(l10n.eventPlaceClosedAtTime), findsOneWidget);
+      expect(find.textContaining('10:00–22:00'), findsWidgets);
+      await tapAndSettle(tester, buttonLabelled(l10n.eventPlaceChoose));
+      expect(opened.picked.value?.placeId, 'place-tea');
+    });
+
+    testWidgets('a nature place closed for the season warns the same way', (
+      tester,
+    ) async {
+      await openDetails(
+        tester,
+        startAt: _noon(),
+        seed: (places) {
+          final first = places.places.first;
+          places.places[0] = FakeCatalogPlace(
+            id: first.id,
+            name: first.name,
+            isNature: true,
+            address: first.address,
+            closedForSeason: true,
+          );
+        },
+      );
+      final l10n = await l10nFor(const Locale('en'));
+      expect(find.text(l10n.eventPlaceClosedAtTime), findsOneWidget);
+      expect(buttonLabelled(l10n.eventPlaceChoose), findsOneWidget);
+    });
+
+    testWidgets('a place that did not load shows an error with Retry that '
+        'loads on its own button', (tester) async {
+      final env = await ClientFakeEnvironment.create(viewer: member);
+      addTearDown(env.dispose);
+      final shell = await pumpClientRoutes(
+        tester,
+        routes: editorTestRoutes,
+        path: '/base',
+      );
+      FakeCallControl.instance.failNextOffline(
+        FakeEventPlaceRemoteDataSource.getPlaceOp,
+      );
+      unawaited(
+        shell.root.push<DraftLocation>(
+          EventPlaceDetailRoute(placeId: 'place-kz'),
+        ),
+      );
+      await settleClient(tester);
+      final l10n = await l10nFor(const Locale('en'));
+      expect(find.text(l10n.eventPlaceErrorTitle), findsOneWidget);
+      expect(find.byType(PlaceDetailView), findsNothing);
+      await expectActionLoadsOnItsButton(
+        tester,
+        button: buttonLabelled(l10n.eventPlaceRetry),
+        operation: FakeEventPlaceRemoteDataSource.getPlaceOp,
+      );
+      expect(find.byType(PlaceDetailView), findsOneWidget);
+    });
+  });
+
+  group('the address entry (BRQ-04 S7.5, R6; BRQ-14 AC9)', () {
+    testWidgets('three characters search; the result hands back the address '
+        'with its map point and no place', (tester) async {
+      final opened = await _openPicker(tester);
+      final l10n = await l10nFor(const Locale('en'));
+      await tapAndSettle(tester, find.text(l10n.eventPlaceTabAddress));
+      await _typeSearch(
+        tester,
+        fieldLabelled(l10n.eventPlaceAddressLabel),
+        'Ab',
+      );
+      expect(
+        FakeCallControl.instance.calls(
+          FakeEventPlaceRemoteDataSource.searchAddressesOp,
+        ),
+        0,
+        reason: 'under 3 characters nothing is searched',
+      );
+      await _typeSearch(
+        tester,
+        fieldLabelled(l10n.eventPlaceAddressLabel),
+        'Abay',
+      );
+      await tapAndSettle(tester, find.text('Abay Avenue 10'));
+      final picked = opened.picked.value;
+      expect(picked?.address, 'Abay Avenue 10, Almaty');
+      expect(picked?.placeId, isNull);
+      expect(picked?.hasPoint, isTrue);
+    });
+
+    testWidgets('no result says so', (tester) async {
+      await _openPicker(tester);
+      final l10n = await l10nFor(const Locale('en'));
+      await tapAndSettle(tester, find.text(l10n.eventPlaceTabAddress));
+      await _typeSearch(
+        tester,
+        fieldLabelled(l10n.eventPlaceAddressLabel),
+        'Zzzzz',
+      );
+      expect(find.text(l10n.eventPlaceAddressNoResults), findsOneWidget);
+    });
+
+    testWidgets('when the search is unavailable the typed address can still '
+        'be used, without a map point (BRQ-14 AC9)', (tester) async {
+      final opened = await _openPicker(tester);
+      final l10n = await l10nFor(const Locale('en'));
+      await tapAndSettle(tester, find.text(l10n.eventPlaceTabAddress));
+      FakeCallControl.instance.failNextOffline(
+        FakeEventPlaceRemoteDataSource.searchAddressesOp,
+      );
+      await _typeSearch(
+        tester,
+        fieldLabelled(l10n.eventPlaceAddressLabel),
+        'Somewhere 5',
+      );
+      expect(find.text(l10n.eventPlaceAddressUnavailableTitle), findsOneWidget);
+      await tapAndSettle(tester, buttonLabelled(l10n.eventPlaceUseTyped));
+      final picked = opened.picked.value;
+      expect(picked?.address, 'Somewhere 5');
+      expect(picked?.hasPoint, isFalse);
+    });
+
+    testWidgets('the Meeting Point takes an address only: no catalog tab '
+        '(R6)', (tester) async {
+      await _openPicker(tester, addressOnly: true);
+      final l10n = await l10nFor(const Locale('en'));
+      expect(find.text(l10n.eventPlaceTabPlaces), findsNothing);
+      expect(find.byType(AddressSearchView), findsOneWidget);
+      expect(find.text('Kok-Zhailau'), findsNothing);
+    });
+
+    testWidgets('closing the picker without a choice hands back nothing', (
+      tester,
+    ) async {
+      final opened = await _openPicker(tester);
+      await opened.shell.root.maybePop();
+      await settleClient(tester);
+      expect(opened.picked.value, isNull);
+      expect(find.byType(AddressSearchView), findsNothing);
+    });
+  });
+
+  group('in the form (BRQ-04 S7.4, S7.5, A19, AC16, AC17)', () {
+    testWidgets('a place picked in the catalog fills the Event Location', (
+      tester,
+    ) async {
+      await pumpEditor(tester, viewer: member);
+      final l10n = await l10nFor(const Locale('en'));
+      await tapAndSettle(
+        tester,
+        buttonLabelled(l10n.eventEditorLocationChoose),
+      );
+      await tapAndSettle(tester, find.text('Kok-Zhailau'));
+      await tapAndSettle(tester, buttonLabelled(l10n.eventPlaceChoose));
+      expect(find.byType(EventEditorForm), findsOneWidget);
+      expect(find.text('Kok-Zhailau'), findsOneWidget);
+      expect(find.text('Almaty, Kok-Zhailau'), findsOneWidget);
+      expect((await keptDraft())?.location?.placeId, 'place-kz');
+    });
+
+    testWidgets('"Create an event here" fills the location of an empty '
+        'form', (tester) async {
+      await pumpEditor(tester, viewer: member, query: '?placeId=place-tea');
+      expect(find.byType(EventEditorForm), findsOneWidget);
+      expect(find.text('Tea House'), findsOneWidget);
+    });
+
+    testWidgets('"Create an event here" fills the location after "New '
+        'event" too', (tester) async {
+      await pumpEditor(
+        tester,
+        viewer: member,
+        query: '?placeId=place-tea',
+        draft: readyDraft(),
+      );
+      final l10n = await l10nFor(const Locale('en'));
+      await tapAndSettle(tester, buttonLabelled(l10n.eventEditorNewEvent));
+      expect(find.text('Tea House'), findsOneWidget);
+    });
+
+    testWidgets('a Meeting Point is separate from the Event Location and '
+        'optional (R6)', (tester) async {
+      await pumpEditor(tester, viewer: member, draft: readyDraft());
+      final l10n = await l10nFor(const Locale('en'));
+      await tapAndSettle(tester, buttonLabelled(l10n.eventEditorContinueDraft));
+      await tapAndSettle(
+        tester,
+        buttonLabelled(l10n.eventEditorMeetingPointAdd),
+      );
+      expect(find.text(l10n.eventPlaceTabPlaces), findsNothing);
+      await _typeSearch(
+        tester,
+        fieldLabelled(l10n.eventPlaceAddressLabel),
+        'Dostyk',
+      );
+      await tapAndSettle(tester, find.text('Dostyk Avenue 5'));
+      final draft = await keptDraft();
+      expect(draft?.meetingPoint?.address, 'Dostyk Avenue 5, Almaty');
+      expect(draft?.location?.placeId, 'place-kz');
+      await tapAndSettle(
+        tester,
+        buttonLabelled(l10n.eventEditorMeetingPointRemove),
+      );
+      expect((await keptDraft())?.meetingPoint, isNull);
+    });
+
+    testWidgets('a typed address without a map point is flagged and blocks '
+        'Publish until a point exists (BRQ-14 AC9)', (tester) async {
+      await pumpEditor(
+        tester,
+        viewer: member,
+        draft: readyDraft().copyWith(
+          location: const DraftLocation(address: 'Somewhere 5'),
+        ),
+      );
+      final l10n = await l10nFor(const Locale('en'));
+      await tapAndSettle(tester, buttonLabelled(l10n.eventEditorContinueDraft));
+      expect(find.text(l10n.eventEditorLocationNoPoint), findsOneWidget);
+      await tapAndSettle(tester, buttonLabelled(l10n.eventEditorPublish));
+      expect(find.text(l10n.eventEditorErrorPointMissing), findsOneWidget);
+      expect(serverEvents.created, isEmpty);
+    });
+
+    testWidgets('a catalog place closed at the event time warns in the form '
+        'and Publish still works (A19, AC17)', (tester) async {
+      await pumpEditor(
+        tester,
+        viewer: member,
+        draft:
+            readyDraft(
+              visibility: DraftVisibility.private,
+              startAt: _lateEvening(),
+              endAt: _lateEvening().add(const Duration(hours: 1)),
+            ).copyWith(
+              location: const DraftLocation(
+                address: 'Abay Avenue 10, Almaty',
+                placeId: 'place-tea',
+                placeName: 'Tea House',
+                latitude: 43.24,
+                longitude: 76.94,
+              ),
+            ),
+      );
+      final l10n = await l10nFor(const Locale('en'));
+      await tapAndSettle(tester, buttonLabelled(l10n.eventEditorContinueDraft));
+      expect(find.text(l10n.eventPlaceClosedAtTime), findsOneWidget);
+      await tapAndSettle(tester, buttonLabelled(l10n.eventEditorPublish));
+      expect(serverEvents.created, hasLength(1));
+    });
+
+    testWidgets('a place open at the event time shows no warning', (
+      tester,
+    ) async {
+      await pumpEditor(
+        tester,
+        viewer: member,
+        draft: readyDraft(startAt: _noon()).copyWith(
+          location: const DraftLocation(
+            address: 'Abay Avenue 10, Almaty',
+            placeId: 'place-tea',
+            placeName: 'Tea House',
+            latitude: 43.24,
+            longitude: 76.94,
+          ),
+        ),
+      );
+      final l10n = await l10nFor(const Locale('en'));
+      await tapAndSettle(tester, buttonLabelled(l10n.eventEditorContinueDraft));
+      expect(find.text(l10n.eventPlaceClosedAtTime), findsNothing);
+    });
+  });
+
+  group('layout', () {
+    testClientLayouts('the catalog with long place texts', (
+      tester,
+      layout,
+    ) async {
+      final env = await ClientFakeEnvironment.create(viewer: member);
+      addTearDown(env.dispose);
+      sl<FakeEventPlaceRemoteDataSource>().places.add(
+        FakeCatalogPlace(
+          id: 'place-long',
+          name: 'Қазақстандағы ең үлкен және ең әдемі табиғи саябақтардың бірі',
+          isNature: true,
+          address: 'Алматы облысы, Іле Алатауы ұлттық паркі, Түрген шатқалы',
+          district: 'Қарасай ауданы',
+          kindLabel: 'Ұлттық саябақ',
+          description: 'Өте ұзын сипаттама ' * 10,
+          passRequired: true,
+        ),
+      );
+      final shell = await layout.pump(
+        tester,
+        routes: editorTestRoutes,
+        path: '/base',
+      );
+      unawaited(shell.root.push<DraftLocation>(EventPlacePickerRoute()));
+      await settleClient(tester);
+      expect(find.byType(KezinLocationCard), findsWidgets);
+    });
+
+    testClientLayouts('the place details', (tester, layout) async {
+      final env = await ClientFakeEnvironment.create(viewer: member);
+      addTearDown(env.dispose);
+      final shell = await layout.pump(
+        tester,
+        routes: editorTestRoutes,
+        path: '/base',
+      );
+      unawaited(
+        shell.root.push<DraftLocation>(
+          EventPlaceDetailRoute(placeId: 'place-tea', startAt: _lateEvening()),
+        ),
+      );
+      await settleClient(tester);
+      expect(find.byType(PlaceDetailView), findsOneWidget);
+    });
+
+    testClientLayouts('the address entry', (tester, layout) async {
+      final env = await ClientFakeEnvironment.create(viewer: member);
+      addTearDown(env.dispose);
+      final shell = await layout.pump(
+        tester,
+        routes: editorTestRoutes,
+        path: '/base',
+      );
+      unawaited(
+        shell.root.push<DraftLocation>(
+          EventPlacePickerRoute(addressOnly: true),
+        ),
+      );
+      await settleClient(tester);
+      expect(find.byType(AddressSearchView), findsOneWidget);
+    });
+  });
+}

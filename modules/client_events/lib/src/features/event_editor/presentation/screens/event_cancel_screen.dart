@@ -97,9 +97,14 @@ class _EventCancelSheetState extends State<EventCancelSheet> {
               ),
             ),
           ),
+          // The sheet sits in a route of the module's router, not in an
+          // overlay route of the design system, so closing is the router's
+          // (BRQ-04 S3: keeping the event closes with null).
           secondaryAction: KezinOverlayAction(
             label: l10n.eventCancelKeep,
+            closes: false,
             enabled: !status.isLoading,
+            onPressed: () => unawaited(context.router.maybePop()),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
