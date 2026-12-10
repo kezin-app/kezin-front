@@ -5,6 +5,7 @@ import 'dart:convert';
 
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_auth/src/features/password_setup/data/datasources/password_setup_remote_data_source.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
@@ -29,6 +30,9 @@ class FakePasswordSetupRemoteDataSource
 
   final Duration delay;
 
+  /// The operation a test holds, counts or fails with `FakeCallControl`.
+  static const setUpPasswordOp = 'password_setup.set_up_password';
+
   static const demoTokens = [
     'kezin-setup-demo-0000000000000000000001',
     'kezin-setup-demo-0000000000000000000002',
@@ -50,6 +54,7 @@ class FakePasswordSetupRemoteDataSource
   Future<SuccessResponse> setUpPassword(
     AuthStaffPasswordSetupRequest request,
   ) async {
+    await FakeCallControl.instance.enter(setUpPasswordOp);
     if (delay > Duration.zero) await Future<void>.delayed(delay);
     final token = request.setupToken;
     final password = request.password;

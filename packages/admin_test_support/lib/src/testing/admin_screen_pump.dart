@@ -47,12 +47,14 @@ const Size adminContentSize = Size(1280 - KezinSize.sidebarExpandedWidth, 900);
 /// what the shell provides to every screen. The screen creates its real
 /// blocs from the container, so start an `AdminFakeEnvironment` first.
 ///
+/// [mountedAt] is `/` for the routes beside the shell (sign-in).
 /// [wrap] adds providers above the app, for a screen that needs more than
 /// the path opener and the section badges.
 Future<AdminTestRouter> pumpAdminRoutes(
   WidgetTester tester, {
   required List<AutoRoute> routes,
   required String path,
+  String mountedAt = '/home',
   Locale locale = const Locale('en'),
   Size size = adminContentSize,
   Widget Function(Widget app)? wrap,
@@ -60,7 +62,7 @@ Future<AdminTestRouter> pumpAdminRoutes(
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  final router = AdminTestRouter(routes);
+  final router = AdminTestRouter(routes, mountedAt: mountedAt);
   addTearDown(router.dispose);
   final badges = AdminSectionBadges();
   addTearDown(badges.dispose);
@@ -79,6 +81,9 @@ Future<AdminTestRouter> pumpAdminRoutes(
       locale: locale,
       localizationsDelegates: adminTestLocalizationsDelegates,
       supportedLocales: adminTestLocales,
+      // The shell gives every section screen a Scaffold (snackbars need
+      // one); so does the test.
+      builder: (context, child) => Scaffold(body: child),
       routerConfig: router.config(
         includePrefixMatches: true,
         deepLinkBuilder: (_) => DeepLink.path(path),
