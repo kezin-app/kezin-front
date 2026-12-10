@@ -8,6 +8,7 @@ final class PlacesState extends Equatable {
     this.totalPages = 1,
     this.totalItems = 0,
     this.canManage = false,
+    this.refreshing = false,
   });
 
   final StateStatus status;
@@ -21,6 +22,9 @@ final class PlacesState extends Equatable {
   /// False for Support, who reads the catalog only.
   final bool canManage;
 
+  /// Whether the reload that runs was asked for with the Refresh button.
+  final bool refreshing;
+
   Failure? get failure => switch (status) {
     ErrorStateStatus(:final failure) => failure,
     _ => null,
@@ -33,6 +37,7 @@ final class PlacesState extends Equatable {
     int? totalPages,
     int? totalItems,
     bool? canManage,
+    bool? refreshing,
   }) => PlacesState(
     status: status ?? this.status,
     items: items ?? this.items,
@@ -40,6 +45,7 @@ final class PlacesState extends Equatable {
     totalPages: totalPages ?? this.totalPages,
     totalItems: totalItems ?? this.totalItems,
     canManage: canManage ?? this.canManage,
+    refreshing: refreshing ?? this.refreshing,
   );
 
   @override
@@ -50,5 +56,6 @@ final class PlacesState extends Equatable {
     totalPages,
     totalItems,
     canManage,
+    refreshing,
   ];
 }

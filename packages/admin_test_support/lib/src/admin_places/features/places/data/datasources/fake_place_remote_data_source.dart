@@ -7,6 +7,7 @@ import 'package:admin_places/src/features/places/data/datasources/place_remote_d
 import 'package:admin_test_support/src/admin_api/testing/fake_admin_api_error.dart';
 import 'package:admin_test_support/src/admin_places/common/data/fakes/fake_place_catalog.dart';
 import 'package:admin_test_support/src/admin_places/common/data/fakes/fake_place_response_x.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:dio/dio.dart';
 
 /// A seeded test double for the place operations
@@ -29,6 +30,11 @@ class FakePlaceRemoteDataSource implements PlaceRemoteDataSource {
   final FakePlaceCatalog _catalog;
   final Duration delay;
 
+  /// The operations a test holds, counts or fails with `FakeCallControl`.
+  static const listOp = 'places.list';
+  static const archiveOp = 'places.archive';
+  static const restoreOp = 'places.restore';
+
   static const _path = '/v1/admin/places';
 
   @override
@@ -40,6 +46,7 @@ class FakePlaceRemoteDataSource implements PlaceRemoteDataSource {
     AdminPlaceState? state,
     bool? notChecked90Days,
   }) async {
+    await FakeCallControl.instance.enter(listOp);
     if (delay > Duration.zero) await Future<void>.delayed(delay);
     if (!const {'name', 'checked_at', 'updated_at'}.contains(sortKey)) {
       throw _error('GET', 422, 'INVALID_SORT_KEY');
@@ -100,6 +107,7 @@ class FakePlaceRemoteDataSource implements PlaceRemoteDataSource {
     AdminPlaceReasonRequest body, {
     required bool archive,
   }) async {
+    await FakeCallControl.instance.enter(archive ? archiveOp : restoreOp);
     if (delay > Duration.zero) await Future<void>.delayed(delay);
     final place = _catalog.byId(placeId);
     final suffix = archive ? '/archive' : '/restore';

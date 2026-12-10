@@ -46,6 +46,10 @@ class FakePlaceCatalog {
     }
   }
 
+  /// Empties the catalog, for a test of the empty list.
+  @visibleForTesting
+  void removeAll() => _places = [];
+
   /// Registers an uploaded photo so a place may use it.
   void registerMedia(String mediaId) => _media.add(mediaId);
 

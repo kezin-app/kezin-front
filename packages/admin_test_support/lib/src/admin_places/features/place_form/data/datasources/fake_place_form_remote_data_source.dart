@@ -8,6 +8,7 @@ import 'package:admin_places/src/features/place_form/data/datasources/place_form
 import 'package:admin_test_support/src/admin_api/testing/fake_admin_api_error.dart';
 import 'package:admin_test_support/src/admin_places/common/data/fakes/fake_place_catalog.dart';
 import 'package:admin_test_support/src/admin_places/features/place_form/data/datasources/fake_place_reference_remote_data_source.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:dio/dio.dart';
 import 'package:shared/admin_navigation.dart';
 
@@ -43,6 +44,11 @@ class FakePlaceFormRemoteDataSource implements PlaceFormRemoteDataSource {
   final AdminStaffSessionContract? _session;
   final Duration delay;
 
+  /// The operations a test holds, counts or fails with `FakeCallControl`.
+  static const getOp = 'place_form.get';
+  static const createOp = 'place_form.create';
+  static const updateOp = 'place_form.update';
+
   static const _path = '/v1/admin/places';
   static const _fallbackStaff = AdminPlaceStaffRef(
     userId: 'fake-staff-moderator',
@@ -51,7 +57,7 @@ class FakePlaceFormRemoteDataSource implements PlaceFormRemoteDataSource {
 
   @override
   Future<AdminPlaceResponse> get(String placeId) async {
-    await _wait();
+    await _wait(getOp);
     final place = _catalog.byId(placeId);
     if (place == null) throw _error('GET', 404, 'PLACE_NOT_FOUND', placeId);
     return _catalog.withFlag(place);
@@ -59,7 +65,7 @@ class FakePlaceFormRemoteDataSource implements PlaceFormRemoteDataSource {
 
   @override
   Future<AdminPlaceResponse> create(AdminPlaceUpsertRequest body) async {
-    await _wait();
+    await _wait(createOp);
     _validate(body, '');
     final now = _catalog.now;
     final staff = _staff();
@@ -83,7 +89,7 @@ class FakePlaceFormRemoteDataSource implements PlaceFormRemoteDataSource {
     String placeId,
     AdminPlaceUpsertRequest body,
   ) async {
-    await _wait();
+    await _wait(updateOp);
     final current = _catalog.byId(placeId);
     if (current == null) throw _error('PUT', 404, 'PLACE_NOT_FOUND', placeId);
     if (current.state == AdminPlaceState.archived) {
@@ -278,7 +284,8 @@ class FakePlaceFormRemoteDataSource implements PlaceFormRemoteDataSource {
 
   static String _json(Object? value) => jsonEncode(value);
 
-  Future<void> _wait() async {
+  Future<void> _wait(String operation) async {
+    await FakeCallControl.instance.enter(operation);
     if (delay > Duration.zero) await Future<void>.delayed(delay);
   }
 

@@ -4,6 +4,7 @@
 import 'package:admin_api/admin_api.dart' show CatalogItem;
 import 'package:admin_places/src/features/place_form/data/datasources/place_reference_remote_data_source.dart';
 import 'package:admin_test_support/src/admin_places/common/data/fakes/fake_place_catalog.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 
 /// A seeded test double for the catalogs and the address search: Almaty with
 /// its districts, a few event categories and a handful of known places.
@@ -15,6 +16,12 @@ class FakePlaceReferenceRemoteDataSource
   FakePlaceReferenceRemoteDataSource.withDelay({this.delay = Duration.zero});
 
   final Duration delay;
+
+  /// The operations a test holds, counts or fails with `FakeCallControl`.
+  static const citiesOp = 'place_reference.cities';
+  static const districtsOp = 'place_reference.districts';
+  static const categoriesOp = 'place_reference.categories';
+  static const searchOp = 'place_reference.search';
 
   static const districtNames = [
     'Almalinsky',
@@ -69,13 +76,13 @@ class FakePlaceReferenceRemoteDataSource
 
   @override
   Future<List<CatalogItem>> cities() async {
-    await _wait();
+    await _wait(citiesOp);
     return [FakePlaceCatalog.almaty];
   }
 
   @override
   Future<List<CatalogItem>> districts(String cityId) async {
-    await _wait();
+    await _wait(districtsOp);
     if (cityId != FakePlaceCatalog.cityId) return const [];
     return [
       for (final name in districtNames)
@@ -85,7 +92,7 @@ class FakePlaceReferenceRemoteDataSource
 
   @override
   Future<List<CatalogItem>> categories() async {
-    await _wait();
+    await _wait(categoriesOp);
     return [
       for (final name in categoryNames)
         CatalogItem(id: categoryId(name), name: name),
@@ -94,7 +101,7 @@ class FakePlaceReferenceRemoteDataSource
 
   @override
   Future<List<PlaceGeoMatch>> searchLocations(String query) async {
-    await _wait();
+    await _wait(searchOp);
     final needle = query.toLowerCase();
     return [
       for (final place in _places)
@@ -104,7 +111,8 @@ class FakePlaceReferenceRemoteDataSource
     ];
   }
 
-  Future<void> _wait() async {
+  Future<void> _wait(String operation) async {
+    await FakeCallControl.instance.enter(operation);
     if (delay > Duration.zero) await Future<void>.delayed(delay);
   }
 }
