@@ -164,6 +164,12 @@ abstract class ClientNotificationsLocalizations {
   /// **'Try again'**
   String get notificationsRetry;
 
+  /// Snackbar when Mark all as read fails (BRQ-10 S3 step 2).
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t mark the notifications as read. Try again.'**
+  String get notificationsMarkAllFailed;
+
   /// Story 110.2 push explanation (BRQ-10 S1 step 3, A1).
   ///
   /// In en, this message translates to:

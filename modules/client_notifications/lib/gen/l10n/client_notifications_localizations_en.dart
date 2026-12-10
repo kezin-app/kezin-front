@@ -46,6 +46,10 @@ class ClientNotificationsLocalizationsEn
   String get notificationsRetry => 'Try again';
 
   @override
+  String get notificationsMarkAllFailed =>
+      'Couldn\'t mark the notifications as read. Try again.';
+
+  @override
   String get pushExplainTitle => 'Turn on notifications';
 
   @override

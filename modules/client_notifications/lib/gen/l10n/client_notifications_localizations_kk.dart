@@ -47,6 +47,10 @@ class ClientNotificationsLocalizationsKk
   String get notificationsRetry => 'Қайталау';
 
   @override
+  String get notificationsMarkAllFailed =>
+      'Хабарландыруларды оқылды деп белгілеу мүмкін болмады. Қайталап көріңіз.';
+
+  @override
   String get pushExplainTitle => 'Хабарландыруларды қосыңыз';
 
   @override

@@ -9,6 +9,8 @@ class NotificationCenterState extends Equatable {
     this.fromCache = false,
     this.failure,
     this.opening,
+    this.markingAll = false,
+    this.markAllFailed = false,
   });
 
   final NotificationCenterStatus status;
@@ -23,6 +25,12 @@ class NotificationCenterState extends Equatable {
   /// The screen a tap opens, once.
   final String? opening;
 
+  /// "Mark all as read" is on its way.
+  final bool markingAll;
+
+  /// "Mark all as read" failed; shown once.
+  final bool markAllFailed;
+
   NotificationCenterState copyWith({
     NotificationCenterStatus? status,
     List<AppNotification>? items,
@@ -30,6 +38,8 @@ class NotificationCenterState extends Equatable {
     Failure? failure,
     String? opening,
     bool clearOpening = false,
+    bool? markingAll,
+    bool? markAllFailed,
   }) => NotificationCenterState(
     status: status ?? this.status,
     items: items ?? this.items,
@@ -38,8 +48,18 @@ class NotificationCenterState extends Equatable {
         ? null
         : failure ?? this.failure,
     opening: clearOpening ? null : opening ?? this.opening,
+    markingAll: markingAll ?? this.markingAll,
+    markAllFailed: markAllFailed ?? this.markAllFailed,
   );
 
   @override
-  List<Object?> get props => [status, items, fromCache, failure, opening];
+  List<Object?> get props => [
+    status,
+    items,
+    fromCache,
+    failure,
+    opening,
+    markingAll,
+    markAllFailed,
+  ];
 }

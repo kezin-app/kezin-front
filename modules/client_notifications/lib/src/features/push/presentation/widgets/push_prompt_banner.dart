@@ -73,9 +73,8 @@ class _PromptBodyState extends State<_PromptBody> with WidgetsBindingObserver {
                 message: l10n.pushExplainMessage,
                 icon: KezinIcons.bell,
                 primaryActionLabel: l10n.pushExplainEnable,
-                onPrimaryAction: state.busy
-                    ? null
-                    : () => bloc.add(const PushEnablePressed()),
+                primaryActionLoading: state.busy,
+                onPrimaryAction: () => bloc.add(const PushEnablePressed()),
                 secondaryActionLabel: l10n.pushExplainLater,
                 onSecondaryAction: state.busy
                     ? null
@@ -89,6 +88,7 @@ class _PromptBodyState extends State<_PromptBody> with WidgetsBindingObserver {
                 message: l10n.pushDeniedMessage,
                 tone: KezinBannerTone.warning,
                 primaryActionLabel: l10n.pushDeniedOpenSettings,
+                primaryActionLoading: state.busy,
                 onPrimaryAction: () => bloc.add(const PushSettingsPressed()),
                 onClose: () => bloc.add(const PushPromptDismissed()),
               ),
