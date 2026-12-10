@@ -7,20 +7,19 @@ import 'package:client_test_support/client_test_support.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_mobile.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shared/shared.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/shared.dart';
 
 const _guest = ClientViewer.guest;
 const _member = ClientViewer.signedIn();
 const _unverifiedPhone = ClientViewer.signedIn(phoneVerified: false);
-final _suspended = ClientViewer.suspended(reason: 'Spam');
-final _banned = ClientViewer.banned(reason: 'Fraud');
+const _suspended = ClientViewer.suspended(reason: 'Spam');
+const _banned = ClientViewer.banned(reason: 'Fraud');
 final _deletionPending = ClientViewer.deletionPending(
   dueOn: DateTime(2027, 1, 12),
 );
-final _deleted = ClientViewer.deleted();
+const _deleted = ClientViewer.deleted();
 
 /// A restricted session keeps "delete my account" (`x-allow-restricted-session`
 /// of the contract); a pending or finished deletion has no session left.
@@ -249,8 +248,6 @@ void main() {
       final l10n = await loadProfileL10n(const Locale('en'));
       calls.failNext(
         FakeAccountDeletionRemoteDataSource.requestOp,
-        statusCode: 500,
-        errorCode: 'INTERNAL_ERROR',
       );
       await _openConfirmation(tester);
       await tester.tap(_confirmButton(l10n));

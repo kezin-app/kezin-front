@@ -3,9 +3,7 @@
 // repository; only the remote data source is a fake.
 import 'package:auto_route/auto_route.dart';
 import 'package:client_profile/client_profile.dart';
-import 'package:client_profile/src/features/my_requests/presentation/blocs/requests_summary/requests_summary_bloc.dart';
 import 'package:client_profile/src/features/my_requests/presentation/helpers/request_labels.dart';
-import 'package:client_profile/src/features/my_requests/presentation/widgets/my_requests_row.dart';
 import 'package:client_test_support/client_test_support.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
@@ -17,12 +15,12 @@ import 'package:shared/shared.dart';
 const _guest = ClientViewer.guest;
 const _member = ClientViewer.signedIn();
 const _unverifiedPhone = ClientViewer.signedIn(phoneVerified: false);
-final _suspended = ClientViewer.suspended(reason: 'Spam');
-final _banned = ClientViewer.banned(reason: 'Fraud');
+const _suspended = ClientViewer.suspended(reason: 'Spam');
+const _banned = ClientViewer.banned(reason: 'Fraud');
 final _deletionPending = ClientViewer.deletionPending(
   dueOn: DateTime(2027, 1, 12),
 );
-final _deleted = ClientViewer.deleted();
+const _deleted = ClientViewer.deleted();
 
 /// A restricted session keeps My requests (`x-allow-restricted-session` of
 /// the contract: a suspended user must be able to see their appeal); a
@@ -80,7 +78,7 @@ FakeRequest _request(
 );
 
 List<FakeRequest> get _typical => [
-  _request('r-join', daysAgo: 1),
+  _request('r-join'),
   _request(
     'r-appeal',
     type: 'appeal',
@@ -351,19 +349,25 @@ void main() {
       sl<FakeRequestsRemoteDataSource>().seed([
         _request(
           'a',
-          subject: 'Очень длинное название события для проверки переноса строк в списке',
+          subject:
+              'Очень длинное название события для проверки переноса строк '
+              'в списке',
         ),
         _request(
           'b',
           type: 'appeal',
           detail: 'under_review',
-          subject: 'Өте ұзын іс-шара атауы, жолдың тасымалдануын тексеру үшін жазылған',
+          subject:
+              'Өте ұзын іс-шара атауы, жолдың тасымалдануын тексеру үшін '
+              'жазылған',
         ),
         _request(
           'c',
           type: 'moderation_decision',
           detail: 'received',
-          subject: 'A very long English event title that has to wrap on a narrow phone',
+          subject:
+              'A very long English event title that has to wrap on a narrow '
+              'phone',
         ),
       ]);
       await layout.pump(

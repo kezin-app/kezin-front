@@ -4,7 +4,6 @@
 // does (`clientRoutesForUserState` of `apps/client_app`, tested there): a
 // suspended or banned user gets the restricted state, a pending or deleted
 // account the deletion state, anyone else neither.
-import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:client_profile/client_profile.dart';
@@ -29,7 +28,7 @@ final _suspendedWithAppeal = ClientViewer.suspended(
   appealCaseId: 'case-9',
 );
 const _suspendedBare = ClientViewer.suspended();
-final _bannedWithAppeal = ClientViewer.banned(
+const _bannedWithAppeal = ClientViewer.banned(
   reason: 'Fraud',
   appealCaseId: 'case-7',
 );
@@ -37,7 +36,7 @@ const _bannedBare = ClientViewer.banned();
 final _deletionPending = ClientViewer.deletionPending(
   dueOn: DateTime(2027, 1, 12),
 );
-final _deleted = ClientViewer.deleted();
+const _deleted = ClientViewer.deleted();
 
 final _suspended = {_suspendedWithAppeal, _suspendedBare};
 final _banned = {_bannedWithAppeal, _bannedBare};
@@ -339,7 +338,7 @@ void main() {
       bool signedIn = true,
       Locale locale = const Locale('en'),
     }) async {
-      final env = await ClientFakeEnvironment.create(viewer: _guest);
+      final env = await ClientFakeEnvironment.create();
       addTearDown(env.dispose);
       return pumpClientRoutes(
         tester,

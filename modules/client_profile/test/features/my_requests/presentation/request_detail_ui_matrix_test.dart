@@ -10,7 +10,6 @@ import 'package:client_profile/src/features/my_requests/presentation/helpers/req
 import 'package:client_test_support/client_test_support.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
@@ -18,12 +17,12 @@ import 'package:shared/shared.dart';
 const _guest = ClientViewer.guest;
 const _member = ClientViewer.signedIn();
 const _unverifiedPhone = ClientViewer.signedIn(phoneVerified: false);
-final _suspended = ClientViewer.suspended(reason: 'Spam');
-final _banned = ClientViewer.banned(reason: 'Fraud');
+const _suspended = ClientViewer.suspended(reason: 'Spam');
+const _banned = ClientViewer.banned(reason: 'Fraud');
 final _deletionPending = ClientViewer.deletionPending(
   dueOn: DateTime(2027, 1, 12),
 );
-final _deleted = ClientViewer.deleted();
+const _deleted = ClientViewer.deleted();
 
 /// A restricted session keeps My requests (a suspended user must be able to
 /// follow an appeal); a pending or finished deletion has no session left.
@@ -42,7 +41,7 @@ late ClientProfileLocalizations _en;
 
 FakeCallControl get _calls => FakeCallControl.instance;
 
-/// The action buttons of the handlers the tests register: "do <kind>".
+/// The action buttons of the handlers the tests register: "do (kind)".
 String _label(RequestActionKind kind) => 'do ${kind.name}';
 
 const _serverKey = <RequestActionKind, String>{
@@ -65,7 +64,6 @@ class _Case {
     this.deadline = false,
     this.reason,
     this.reply,
-    this.note,
   });
 
   final String name;
@@ -80,7 +78,6 @@ class _Case {
   final bool deadline;
   final String? reason;
   final String? reply;
-  final String? note;
 
   bool get showsDeadline => deadline && status == 'under_review';
 }
@@ -229,7 +226,7 @@ FakeRequest _toRequest(_Case c, {String id = 'r-1'}) {
     actions: [
       for (final kind in c.actions)
         (
-          kind: _serverKey[kind]!,
+          kind: _serverKey[kind] ?? kind.name,
           availableUntil:
               kind == RequestActionKind.appeal ||
                   kind == RequestActionKind.downloadExport
@@ -246,7 +243,7 @@ FakeRequest _toRequest(_Case c, {String id = 'r-1'}) {
       (
         statusDetail: c.detail,
         occurredAt: now.subtract(const Duration(days: 1)),
-        note: c.note,
+        note: null,
       ),
     ],
     exportId: 'export-1',
@@ -373,14 +370,15 @@ void main() {
               l10n.requestDetailDeadline('\u0000').split('\u0000').first,
             ),
             c.showsDeadline ? findsOneWidget : findsNothing,
-            reason: 'the deadline is the open request\'s alone',
+            reason: "the deadline is the open request's alone",
           );
           expect(
             find.text(l10n.requestDetailReason),
             c.reason == null ? findsNothing : findsOneWidget,
           );
-          if (c.reason != null) {
-            expect(find.text(c.reason!), findsOneWidget);
+          final reason = c.reason;
+          if (reason != null) {
+            expect(find.text(reason), findsOneWidget);
           }
           expect(
             find.text(l10n.requestDetailReplyActionTaken),
@@ -507,7 +505,9 @@ void main() {
         RequestActionHandler(
           label: (_) => _label(RequestActionKind.downloadExport),
           run: (context, refs) async {
-            final result = await sl<OpenDataExportUseCase>()(refs.exportId!);
+            final exportId = refs.exportId;
+            if (exportId == null) return false;
+            final result = await sl<OpenDataExportUseCase>()(exportId);
             return result.isLeft();
           },
         ),
@@ -633,9 +633,13 @@ void main() {
           type: base.type,
           status: base.status,
           statusDetail: base.statusDetail,
-          subjectLabel: 'Очень длинное название события, которое не помещается в одну строку',
+          subjectLabel:
+              'Очень длинное название события, которое не помещается '
+              'в одну строку',
           createdAt: base.createdAt,
-          reason: 'Өте ұзын себеп: шешім ережелерді бірнеше рет бұзғаны үшін қабылданды',
+          reason:
+              'Өте ұзын себеп: шешім ережелерді бірнеше рет бұзғаны '
+              'үшін қабылданды',
           replyOutcome: 'action_taken',
           actions: base.actions,
           timeline: base.timeline,

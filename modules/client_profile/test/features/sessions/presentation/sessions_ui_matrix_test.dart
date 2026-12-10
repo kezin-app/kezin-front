@@ -13,12 +13,12 @@ import 'package:flutter_test/flutter_test.dart';
 const _guest = ClientViewer.guest;
 const _member = ClientViewer.signedIn();
 const _unverifiedPhone = ClientViewer.signedIn(phoneVerified: false);
-final _suspended = ClientViewer.suspended(reason: 'Spam');
-final _banned = ClientViewer.banned(reason: 'Fraud');
+const _suspended = ClientViewer.suspended(reason: 'Spam');
+const _banned = ClientViewer.banned(reason: 'Fraud');
 final _deletionPending = ClientViewer.deletionPending(
   dueOn: DateTime(2027, 1, 12),
 );
-final _deleted = ClientViewer.deleted();
+const _deleted = ClientViewer.deleted();
 
 /// A restricted session keeps these operations (`x-allow-restricted-session`
 /// of the contract); a pending or finished deletion has no session at all.
@@ -132,7 +132,7 @@ void main() {
       final l10n = await loadProfileL10n(const Locale('en'));
       final keys = [
         for (final row in tester.widgetList<SessionListItem>(_rows()))
-          (row.key! as ValueKey<String>).value,
+          (row.key as ValueKey<String>?)?.value,
       ];
       expect(keys, ['this', 'other-2', 'other-1']);
       expect(l10n.sessionsThisDevice, isNotEmpty);
@@ -215,8 +215,6 @@ void main() {
       final l10n = await loadProfileL10n(const Locale('en'));
       FakeCallControl.instance.failNext(
         FakeSessionsRemoteDataSource.revokeOp,
-        statusCode: 500,
-        errorCode: 'INTERNAL_ERROR',
       );
       await tester.drag(_rows().at(1), const Offset(-300, 0));
       await tester.pump(const Duration(milliseconds: 400));
