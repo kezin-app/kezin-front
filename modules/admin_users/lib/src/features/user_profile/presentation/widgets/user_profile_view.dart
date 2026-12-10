@@ -56,8 +56,10 @@ class UserProfileView extends StatelessWidget {
               opened: opened,
               caseId: state.caseId,
               reason: state.reason,
-              refreshing: state.status.isLoading,
-              onRefresh: () => bloc.add(const UserProfileRefreshedEvent()),
+              loading: state.status.isLoading,
+              refreshing: state.refreshing,
+              onRefresh: () =>
+                  bloc.add(const UserProfileRefreshedEvent(fromButton: true)),
               onBack: onBack,
             );
           }
@@ -112,6 +114,7 @@ class _Profile extends StatelessWidget {
     required this.opened,
     required this.caseId,
     required this.reason,
+    required this.loading,
     required this.refreshing,
     required this.onRefresh,
     required this.onBack,
@@ -120,6 +123,7 @@ class _Profile extends StatelessWidget {
   final OpenedUserProfile opened;
   final String? caseId;
   final UserAccessReason? reason;
+  final bool loading;
   final bool refreshing;
   final VoidCallback onRefresh;
   final VoidCallback onBack;
@@ -229,9 +233,11 @@ class _Profile extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: KezinSpacing.spacing24,
             children: [
-              if (refreshing) KezinProgress(semanticLabel: l10n.profileLoading),
+              if (loading && !refreshing)
+                KezinProgress(semanticLabel: l10n.profileLoading),
               UserProfileHeader(
                 profile: profile,
+                loading: loading,
                 refreshing: refreshing,
                 onRefresh: onRefresh,
                 onBack: onBack,

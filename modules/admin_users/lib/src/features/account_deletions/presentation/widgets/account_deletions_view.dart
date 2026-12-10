@@ -43,7 +43,7 @@ class AccountDeletionsView extends StatelessWidget {
           padding: const EdgeInsets.all(KezinSpacing.spacing24),
           child: KezinTable<AccountDeletion>(
             rows: page?.items ?? const [],
-            loading: loading,
+            loading: loading && !state.refreshing,
             empty: KezinTableMessage(
               title: l10n.deletionEmptyTitle,
               description: l10n.deletionEmptyDescription,
@@ -68,9 +68,12 @@ class AccountDeletionsView extends StatelessWidget {
                 KezinButton(
                   label: l10n.usersRefresh,
                   type: KezinButtonType.text,
-                  onPressed: loading
+                  loading: loading && state.refreshing,
+                  onPressed: loading && !state.refreshing
                       ? null
-                      : () => bloc.add(const UserListRefreshedEvent()),
+                      : () => bloc.add(
+                          const UserListRefreshedEvent(fromButton: true),
+                        ),
                 ),
                 KezinButton(
                   label: l10n.profileBack,

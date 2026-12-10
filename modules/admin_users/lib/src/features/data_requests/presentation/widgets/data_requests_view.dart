@@ -88,7 +88,7 @@ class DataRequestsView extends StatelessWidget {
               Expanded(
                 child: KezinTable<DataRequest>(
                   rows: page?.requests ?? const [],
-                  loading: loading,
+                  loading: loading && !state.refreshing,
                   empty: KezinTableMessage(
                     title: l10n.dsrEmptyTitle,
                     description: l10n.dsrEmptyDescription,
@@ -112,9 +112,12 @@ class DataRequestsView extends StatelessWidget {
                       KezinButton(
                         label: l10n.usersRefresh,
                         type: KezinButtonType.text,
-                        onPressed: loading
+                        loading: loading && state.refreshing,
+                        onPressed: loading && !state.refreshing
                             ? null
-                            : () => bloc.add(const UserListRefreshedEvent()),
+                            : () => bloc.add(
+                                const UserListRefreshedEvent(fromButton: true),
+                              ),
                       ),
                       KezinButton(
                         label: l10n.profileBack,

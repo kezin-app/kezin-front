@@ -21,8 +21,15 @@ final class UserListStartedEvent extends UserListEvent {
   List<Object?> get props => [scope];
 }
 
+/// Reload the current page. [fromButton] is true when the Refresh button
+/// asked for it: that button then shows the progress, not the list.
 final class UserListRefreshedEvent extends UserListEvent {
-  const UserListRefreshedEvent();
+  const UserListRefreshedEvent({this.fromButton = false});
+
+  final bool fromButton;
+
+  @override
+  List<Object?> get props => [fromButton];
 }
 
 /// Show the 1-based [page].
@@ -43,6 +50,7 @@ final class UserListState<T> extends Equatable {
     this.scope,
     this.page = 1,
     this.data,
+    this.refreshing = false,
   });
 
   final StateStatus status;
@@ -50,13 +58,16 @@ final class UserListState<T> extends Equatable {
   final int page;
   final T? data;
 
+  /// The running reload was asked for by the Refresh button.
+  final bool refreshing;
+
   Failure? get failure => switch (status) {
     ErrorStateStatus(:final failure) => failure,
     _ => null,
   };
 
   @override
-  List<Object?> get props => [status, scope, page, data];
+  List<Object?> get props => [status, scope, page, data, refreshing];
 }
 
 /// The base of a bloc that reads one paged list through one use case: it
@@ -67,7 +78,9 @@ abstract class UserListBloc<T> extends Bloc<UserListEvent, UserListState<T>> {
     on<UserListStartedEvent>(
       (event, emit) => _load(emit, scope: event.scope, page: 1),
     );
-    on<UserListRefreshedEvent>((event, emit) => _load(emit));
+    on<UserListRefreshedEvent>(
+      (event, emit) => _load(emit, refreshing: event.fromButton),
+    );
     on<UserListPageChangedEvent>(
       (event, emit) => _load(emit, page: event.page),
     );
@@ -82,6 +95,7 @@ abstract class UserListBloc<T> extends Bloc<UserListEvent, UserListState<T>> {
     Emitter<UserListState<T>> emit, {
     String? scope,
     int? page,
+    bool refreshing = false,
   }) async {
     final id = ++_request;
     final nextScope = scope ?? state.scope;
@@ -92,6 +106,7 @@ abstract class UserListBloc<T> extends Bloc<UserListEvent, UserListState<T>> {
         scope: nextScope,
         page: nextPage,
         data: scope == null ? state.data : null,
+        refreshing: refreshing,
       ),
     );
     final result = await fetch(page: nextPage, scope: nextScope);
