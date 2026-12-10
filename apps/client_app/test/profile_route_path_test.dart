@@ -166,13 +166,33 @@ void main() {
       expect(match.params.getString('requestId'), 'r-2');
     });
 
-    test('my requests and the data export need no sign-in rule', () async {
+    test('a signed-in user opens my requests and the data export', () async {
+      harness.signedIn = true;
       for (final path in [
         ClientProfilePaths.myRequests,
         ClientProfilePaths.dataExport,
       ]) {
         expect(await harness.navigate(path), isTrue, reason: path);
       }
+    });
+
+    test('a guest is signed in first, resuming on the Profile tab '
+        '(BRQ-01 R1, S11)', () async {
+      for (final path in [
+        ClientProfilePaths.myRequests,
+        ClientProfilePaths.dataExport,
+        ClientProfilePaths.deleteAccount,
+      ]) {
+        expect(await harness.navigate(path), isFalse, reason: path);
+      }
+      expect(
+        harness.written,
+        everyElement(
+          const PendingDestination.tab(ClientMainTab.profile),
+        ),
+      );
+      expect(harness.written, hasLength(3));
+      expect(harness.signInRequest.requested.value, isTrue);
     });
   });
 

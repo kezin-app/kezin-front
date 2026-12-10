@@ -343,17 +343,57 @@ void main() {
       expect(signInRequest.requested.value, isTrue);
     });
 
-    test('other paths pass untouched', () async {
+    test('the private invitation and the walls pass untouched (BRQ-01 R1, '
+        'BRQ-07 A2)', () async {
       for (final path in [
         ClientEventsPaths.privateInviteOf('tok'),
-        ClientAttendancePaths.eventQrOf('e1'),
-        ClientSafetyPaths.blockedUsers,
         ClientAppPaths.profileWallOf('u1'),
+        ClientAppPaths.requestWallOf('r1'),
       ]) {
         expect(await navigate(path), isTrue, reason: path);
       }
       expectNothingPushed();
       verifyNever(() => writer.write(any()));
+    });
+
+    test(
+      'any other page is closed and opens the sign-in (BRQ-01 R1)',
+      () async {
+        for (final path in [
+          ClientAttendancePaths.eventQrOf('e1'),
+          ClientAttendancePaths.checkOffOf('e1'),
+          ClientEventsPaths.privateLinkOf('e1'),
+          ClientEventsPaths.inviteUsersOf('e1'),
+          ClientSafetyPaths.appealOf('a1'),
+          ClientSafetyPaths.reportCaseOf('c1'),
+          ClientSafetyPaths.decisionOf('d1'),
+          ClientSafetyPaths.automatedDecisionOf('d1'),
+        ]) {
+          signInRequest.clear();
+          expect(await navigate(path), isFalse, reason: path);
+          expect(signInRequest.requested.value, isTrue, reason: path);
+        }
+        verifyNever(() => writer.write(any()));
+      },
+    );
+
+    test('the account pages resume on the Profile tab (BRQ-01 S11)', () async {
+      for (final path in [
+        ClientProfilePaths.myRequests,
+        ClientProfilePaths.dataExport,
+        ClientProfilePaths.deleteAccount,
+        ClientSafetyPaths.blockedUsers,
+        ClientNotificationsPaths.settings,
+      ]) {
+        signInRequest.clear();
+        clearInteractions(writer);
+        expect(await navigate(path), isFalse, reason: path);
+        verify(
+          () =>
+              writer.write(const PendingDestination.tab(ClientMainTab.profile)),
+        ).called(1);
+        expect(signInRequest.requested.value, isTrue, reason: path);
+      }
     });
   });
 
@@ -409,6 +449,28 @@ void main() {
       );
 
       expect(proceeds, isTrue);
+      expectNothingPushed();
+    });
+
+    test('opens the account pages and the walls are refused', () async {
+      for (final path in [
+        ClientProfilePaths.myRequests,
+        ClientProfilePaths.dataExport,
+        ClientProfilePaths.deleteAccount,
+        ClientSafetyPaths.blockedUsers,
+        ClientAttendancePaths.eventQrOf('e1'),
+        ClientSafetyPaths.appealOf('a1'),
+      ]) {
+        expect(await navigate(path), isTrue, reason: path);
+      }
+      for (final path in [
+        ClientAppPaths.profileWallOf('u1'),
+        ClientAppPaths.requestWallOf('r1'),
+      ]) {
+        expect(await navigate(path), isFalse, reason: path);
+      }
+      verifyNever(() => writer.write(any()));
+      expect(signInRequest.requested.value, isFalse);
       expectNothingPushed();
     });
 
