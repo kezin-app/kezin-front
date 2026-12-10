@@ -1,4 +1,4 @@
-import 'package:admin_moderation/src/features/staff_alerts/web_push/data/datasources/fake_staff_push_token_remote_data_source.dart';
+import 'package:admin_test_support/src/admin_moderation/features/staff_alerts/web_push/data/datasources/fake_staff_push_token_remote_data_source.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/admin_navigation.dart';

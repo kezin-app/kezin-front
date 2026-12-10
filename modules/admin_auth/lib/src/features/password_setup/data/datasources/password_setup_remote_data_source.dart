@@ -8,13 +8,8 @@ abstract class PasswordSetupRemoteDataSource {
   Future<SuccessResponse> setUpPassword(AuthStaffPasswordSetupRequest request);
 }
 
-/// The data source on the generated `/v1/admin` client. Not registered yet:
-/// Registered for `AdminBackend.realEnvironment`; the seeded fake serves the
-/// same interface for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
-@LazySingleton(
-  as: PasswordSetupRemoteDataSource,
-  env: [AdminBackend.realEnvironment],
-)
+/// The data source on the generated `/v1/admin` client.
+@LazySingleton(as: PasswordSetupRemoteDataSource)
 class PasswordSetupRemoteDataSourceImpl
     implements PasswordSetupRemoteDataSource {
   PasswordSetupRemoteDataSourceImpl(this._api);

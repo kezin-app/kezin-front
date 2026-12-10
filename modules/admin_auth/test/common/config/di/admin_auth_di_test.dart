@@ -4,6 +4,7 @@ import 'package:admin_auth/src/features/sign_in/data/datasources/sign_in_remote_
 import 'package:admin_auth/src/features/sign_in/domain/repositories/sign_in_repository.dart';
 import 'package:admin_auth/src/features/staff_session/domain/repositories/staff_session_repository.dart';
 import 'package:admin_auth/src/features/staff_session/domain/usecases/restore_staff_session_use_case.dart';
+import 'package:admin_test_support/admin_test_support.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -31,9 +32,10 @@ void main() {
   setUp(() async {
     getIt = GetIt.asNewInstance()
       ..registerSingleton<ApiRequestHeadersProvider>(_MockHeadersProvider());
-    final gh = GetItHelper(getIt, api.AdminBackend.fakeEnvironment);
+    final gh = GetItHelper(getIt);
     await api.AdminApiPackageModule().init(gh);
     await AdminAuthPackageModule().init(gh);
+    await registerAdminAuthFakes(getIt);
   });
 
   tearDown(() => getIt.reset());

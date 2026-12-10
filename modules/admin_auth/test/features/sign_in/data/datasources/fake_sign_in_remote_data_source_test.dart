@@ -1,6 +1,6 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_auth/src/common/data/fakes/fake_staff_auth_server.dart';
-import 'package:admin_auth/src/features/sign_in/data/datasources/fake_sign_in_remote_data_source.dart';
+import 'package:admin_test_support/src/admin_auth/common/data/fakes/fake_staff_auth_server.dart';
+import 'package:admin_test_support/src/admin_auth/features/sign_in/data/datasources/fake_sign_in_remote_data_source.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 

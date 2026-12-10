@@ -1,5 +1,5 @@
-import 'package:admin_analytics/src/features/funnel/data/datasources/fake_funnel_remote_data_source.dart';
 import 'package:admin_api/admin_api.dart';
+import 'package:admin_test_support/src/admin_analytics/features/funnel/data/datasources/fake_funnel_remote_data_source.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/admin_navigation.dart';

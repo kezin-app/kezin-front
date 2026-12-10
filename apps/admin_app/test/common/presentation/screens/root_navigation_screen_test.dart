@@ -1,11 +1,11 @@
 import 'dart:async';
 
-import 'package:admin_api/admin_api.dart'
-    show AdminApiPackageModule, AdminBackend;
+import 'package:admin_api/admin_api.dart' show AdminApiPackageModule;
 import 'package:admin_app/src/common/config/localization/app_localization_config.dart';
 import 'package:admin_app/src/common/config/router/admin_app_router.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:admin_moderation/admin_moderation.dart';
+import 'package:admin_test_support/admin_test_support.dart';
 import 'package:admin_users/admin_users.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
@@ -35,12 +35,15 @@ void main() {
     await sl.reset();
     // The auth screens take their blocs from DI; nothing is submitted here.
     sl.registerSingleton<ApiRequestHeadersProvider>(_MockHeadersProvider());
-    final gh = GetItHelper(sl, AdminBackend.fakeEnvironment);
+    final gh = GetItHelper(sl);
     await AdminApiPackageModule().init(gh);
     await AdminAuthPackageModule().init(gh);
     // The shell keeps the unread alert count of the sidebar badge.
     await AdminModerationPackageModule().init(gh);
     await AdminUsersPackageModule().init(gh);
+    await registerAdminAuthFakes(sl);
+    await registerAdminModerationFakes(sl);
+    await registerAdminUsersFakes(sl);
     sl.registerSingleton<StaffWebPushGateway>(
       const UnsupportedStaffWebPushGateway(),
     );

@@ -9,13 +9,8 @@ abstract class CaseRegistrationRemoteDataSource {
   );
 }
 
-/// The data source on the generated `/v1/admin` client. Registered for
-/// `AdminBackend.realEnvironment`; the seeded fake serves the same interface
-/// for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
-@LazySingleton(
-  as: CaseRegistrationRemoteDataSource,
-  env: [AdminBackend.realEnvironment],
-)
+/// The data source on the generated `/v1/admin` client.
+@LazySingleton(as: CaseRegistrationRemoteDataSource)
 class CaseRegistrationRemoteDataSourceImpl
     implements CaseRegistrationRemoteDataSource {
   CaseRegistrationRemoteDataSourceImpl(this._api);

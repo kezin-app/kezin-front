@@ -1,7 +1,7 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_moderation/src/common/data/fakes/fake_police_reports.dart';
-import 'package:admin_moderation/src/features/case/data/datasources/fake_case_remote_data_source.dart';
-import 'package:admin_moderation/src/features/case/data/datasources/fake_police_report_remote_data_source.dart';
+import 'package:admin_test_support/src/admin_moderation/common/data/fakes/fake_police_reports.dart';
+import 'package:admin_test_support/src/admin_moderation/features/case/data/datasources/fake_case_remote_data_source.dart';
+import 'package:admin_test_support/src/admin_moderation/features/case/data/datasources/fake_police_report_remote_data_source.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 

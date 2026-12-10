@@ -1,7 +1,7 @@
 import 'package:admin_api/admin_api.dart' show AdminApiFailure;
-import 'package:admin_compliance/src/features/incidents/data/datasources/fake_incident_remote_data_source.dart';
 import 'package:admin_compliance/src/features/incidents/data/repositories/incident_repository_impl.dart';
 import 'package:admin_compliance/src/features/incidents/domain/entities/incident.dart';
+import 'package:admin_test_support/src/admin_compliance/features/incidents/data/datasources/fake_incident_remote_data_source.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared/admin_navigation.dart';

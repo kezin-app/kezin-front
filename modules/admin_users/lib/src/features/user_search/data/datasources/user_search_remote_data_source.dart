@@ -8,13 +8,8 @@ abstract class UserSearchRemoteDataSource {
   Future<AdminUserPageResponse> listUsers(UserSearchRemoteRequest request);
 }
 
-/// The data source on the generated `/v1/admin` client. Registered for
-/// `AdminBackend.realEnvironment`; the seeded fake serves the same interface
-/// for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
-@LazySingleton(
-  as: UserSearchRemoteDataSource,
-  env: [AdminBackend.realEnvironment],
-)
+/// The data source on the generated `/v1/admin` client.
+@LazySingleton(as: UserSearchRemoteDataSource)
 class UserSearchRemoteDataSourceImpl implements UserSearchRemoteDataSource {
   UserSearchRemoteDataSourceImpl(this._api);
 

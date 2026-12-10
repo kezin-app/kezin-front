@@ -1,9 +1,9 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_moderation/src/common/data/fakes/fake_case_replies.dart';
-import 'package:admin_moderation/src/common/data/fakes/fake_invitation_files.dart';
-import 'package:admin_moderation/src/features/case/data/datasources/fake_case_remote_data_source.dart';
-import 'package:admin_moderation/src/features/case/data/datasources/fake_invitation_file_remote_data_source.dart';
-import 'package:admin_moderation/src/features/case/data/datasources/fake_reply_remote_data_source.dart';
+import 'package:admin_test_support/src/admin_moderation/common/data/fakes/fake_case_replies.dart';
+import 'package:admin_test_support/src/admin_moderation/common/data/fakes/fake_invitation_files.dart';
+import 'package:admin_test_support/src/admin_moderation/features/case/data/datasources/fake_case_remote_data_source.dart';
+import 'package:admin_test_support/src/admin_moderation/features/case/data/datasources/fake_invitation_file_remote_data_source.dart';
+import 'package:admin_test_support/src/admin_moderation/features/case/data/datasources/fake_reply_remote_data_source.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 

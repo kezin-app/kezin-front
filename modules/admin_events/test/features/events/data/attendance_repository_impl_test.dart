@@ -1,12 +1,12 @@
-import 'package:admin_api/admin_api.dart';
 import 'package:admin_api/admin_api.dart' as api;
-import 'package:admin_events/src/common/data/fakes/fake_event_seed.dart';
-import 'package:admin_events/src/common/data/fakes/fake_event_store.dart';
 import 'package:admin_events/src/features/events/data/datasources/attendance_remote_data_source.dart';
-import 'package:admin_events/src/features/events/data/datasources/fake_attendance_remote_data_source.dart';
 import 'package:admin_events/src/features/events/data/repositories/attendance_repository_impl.dart';
 import 'package:admin_events/src/features/events/domain/entities/event_attendance.dart';
 import 'package:admin_events/src/features/events/domain/entities/staff_event.dart';
+import 'package:admin_test_support/src/admin_api/testing/fake_admin_api_error.dart';
+import 'package:admin_test_support/src/admin_events/common/data/fakes/fake_event_seed.dart';
+import 'package:admin_test_support/src/admin_events/common/data/fakes/fake_event_store.dart';
+import 'package:admin_test_support/src/admin_events/features/events/data/datasources/fake_attendance_remote_data_source.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 

@@ -1,8 +1,7 @@
 import 'dart:async';
 
 import 'package:admin_analytics/admin_analytics.dart';
-import 'package:admin_api/admin_api.dart'
-    show AdminApiPackageModule, AdminBackend;
+import 'package:admin_api/admin_api.dart' show AdminApiPackageModule;
 import 'package:admin_app/src/common/config/localization/app_localization_config.dart';
 import 'package:admin_app/src/common/config/router/admin_app_router.dart';
 import 'package:admin_auth/admin_auth.dart';
@@ -10,6 +9,7 @@ import 'package:admin_compliance/admin_compliance.dart';
 import 'package:admin_events/admin_events.dart';
 import 'package:admin_moderation/admin_moderation.dart';
 import 'package:admin_places/admin_places.dart';
+import 'package:admin_test_support/admin_test_support.dart';
 import 'package:admin_users/admin_users.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
@@ -77,9 +77,10 @@ class ShellHarness {
     registerFallbackValue(const CoreNavigationEvent.loggedOut());
     await sl.reset();
     sl.registerSingleton<ApiRequestHeadersProvider>(_MockHeadersProvider());
-    final gh = GetItHelper(sl, AdminBackend.fakeEnvironment);
+    final gh = GetItHelper(sl);
     await AdminApiPackageModule().init(gh);
     await AdminAuthPackageModule().init(gh);
+    await registerAdminAuthFakes(sl);
 
     final harness = ShellHarness._()
       .._states = StreamController<StaffSessionState>.broadcast()
@@ -108,6 +109,14 @@ class ShellHarness {
       webPush ?? const UnsupportedStaffWebPushGateway(),
     );
     await AdminPlacesPackageModule().init(gh);
+    // The app registers only real data sources; the harness swaps in the
+    // seeded fakes before anything resolves them.
+    await registerAdminEventsFakes(sl);
+    await registerAdminModerationFakes(sl);
+    await registerAdminComplianceFakes(sl);
+    await registerAdminAnalyticsFakes(sl);
+    await registerAdminUsersFakes(sl);
+    await registerAdminPlacesFakes(sl);
     when(() => harness.navigation.state).thenReturn(
       const CoreNavigationState(),
     );

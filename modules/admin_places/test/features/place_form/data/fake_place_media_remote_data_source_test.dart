@@ -1,9 +1,9 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_places/src/common/data/fakes/fake_place_catalog.dart';
-import 'package:admin_places/src/features/place_form/data/datasources/fake_place_media_remote_data_source.dart';
 import 'package:admin_places/src/features/place_form/data/repositories/place_photo_repository_impl.dart';
 import 'package:admin_places/src/features/place_form/domain/entities/place_draft.dart';
 import 'package:admin_places/src/features/place_form/domain/entities/place_photo_file.dart';
+import 'package:admin_test_support/src/admin_places/common/data/fakes/fake_place_catalog.dart';
+import 'package:admin_test_support/src/admin_places/features/place_form/data/datasources/fake_place_media_remote_data_source.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';

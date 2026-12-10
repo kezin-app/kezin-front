@@ -1,11 +1,11 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_moderation/src/common/data/fakes/fake_case_actions.dart';
-import 'package:admin_moderation/src/common/data/fakes/fake_event_reviews.dart';
-import 'package:admin_moderation/src/features/case/data/datasources/fake_action_remote_data_source.dart';
-import 'package:admin_moderation/src/features/case/data/datasources/fake_case_remote_data_source.dart';
-import 'package:admin_moderation/src/features/case/data/datasources/fake_event_review_remote_data_source.dart';
-import 'package:admin_moderation/src/features/queue/data/datasources/fake_queue_remote_data_source.dart';
 import 'package:admin_moderation/src/features/queue/data/models/queue_remote_request.dart';
+import 'package:admin_test_support/src/admin_moderation/common/data/fakes/fake_case_actions.dart';
+import 'package:admin_test_support/src/admin_moderation/common/data/fakes/fake_event_reviews.dart';
+import 'package:admin_test_support/src/admin_moderation/features/case/data/datasources/fake_action_remote_data_source.dart';
+import 'package:admin_test_support/src/admin_moderation/features/case/data/datasources/fake_case_remote_data_source.dart';
+import 'package:admin_test_support/src/admin_moderation/features/case/data/datasources/fake_event_review_remote_data_source.dart';
+import 'package:admin_test_support/src/admin_moderation/features/queue/data/datasources/fake_queue_remote_data_source.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 

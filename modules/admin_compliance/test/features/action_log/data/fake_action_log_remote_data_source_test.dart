@@ -1,6 +1,6 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_compliance/src/common/data/fakes/fake_log_seed.dart';
-import 'package:admin_compliance/src/features/action_log/data/datasources/fake_action_log_remote_data_source.dart';
+import 'package:admin_test_support/src/admin_compliance/common/data/fakes/fake_log_seed.dart';
+import 'package:admin_test_support/src/admin_compliance/features/action_log/data/datasources/fake_action_log_remote_data_source.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';

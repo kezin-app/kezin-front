@@ -22,13 +22,8 @@ abstract class ActionLogRemoteDataSource {
   Future<AdminAuditActionEntry> get(String entryId);
 }
 
-/// The data source on the generated `/v1/admin` client. Registered for
-/// `AdminBackend.realEnvironment`; the seeded fake serves the same interface
-/// for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
-@LazySingleton(
-  as: ActionLogRemoteDataSource,
-  env: [AdminBackend.realEnvironment],
-)
+/// The data source on the generated `/v1/admin` client.
+@LazySingleton(as: ActionLogRemoteDataSource)
 class ActionLogRemoteDataSourceImpl implements ActionLogRemoteDataSource {
   ActionLogRemoteDataSourceImpl(this._api);
 

@@ -4,9 +4,9 @@ import 'package:client_notifications/src/features/push/domain/entities/push_perm
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 
-/// What the device offers for push (APNs / FCM). The app uses an interim
-/// adapter until the FCM plugin and the Firebase apps are configured
-/// (config-todos M6; Story 110.2 D1).
+/// What the device offers for push (APNs / FCM). Until the FCM adapter and
+/// the Firebase apps are configured (config-todos M6; Story 110.2 D1) the app
+/// registers `UnavailablePushGateway`, which reports push as unavailable.
 /// A platform error is a failure, never a throw; the streams never error
 /// and deliver a failure as a [Left].
 abstract interface class PushGateway {

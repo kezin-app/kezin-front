@@ -19,13 +19,8 @@ abstract class AppConfigRemoteDataSource {
   );
 }
 
-/// The data source on the generated `/v1/admin` client. Registered for
-/// `AdminBackend.realEnvironment`; the seeded fake serves the same interface
-/// for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
-@LazySingleton(
-  as: AppConfigRemoteDataSource,
-  env: [AdminBackend.realEnvironment],
-)
+/// The data source on the generated `/v1/admin` client.
+@LazySingleton(as: AppConfigRemoteDataSource)
 class AppConfigRemoteDataSourceImpl implements AppConfigRemoteDataSource {
   AppConfigRemoteDataSourceImpl(this._api);
 

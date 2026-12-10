@@ -1,5 +1,5 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_auth/src/features/password_setup/data/datasources/fake_password_setup_remote_data_source.dart';
+import 'package:admin_test_support/src/admin_auth/features/password_setup/data/datasources/fake_password_setup_remote_data_source.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 
