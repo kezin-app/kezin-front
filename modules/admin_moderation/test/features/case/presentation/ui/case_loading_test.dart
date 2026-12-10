@@ -258,6 +258,35 @@ void main() {
       );
     });
 
+    testWidgets('Decline event$suffix loads on its button', (tester) async {
+      await startAs(AdminStaffRole.moderator);
+      await openCase(tester, SeededCase.reviewPilot, size: tallContent);
+      await tapVisible(tester, buttonLabelled(_l10n.caseEventReviewDecline));
+      await settleAdmin(tester);
+      await choose(tester, selectField(_l10n.caseActionRuleLabel), _rule('P1'));
+      await tester.enterText(dialogTextArea(0), 'The event breaks the rules.');
+      await tester.pump();
+      await expectLoads(
+        tester,
+        button: dialogButton(_l10n.caseEventReviewDeclineSubmit),
+        operation: FakeActionRemoteDataSource.createOp,
+        failWith: failing ? _fail : null,
+      );
+    });
+
+    testWidgets('Keep published$suffix loads on its button', (tester) async {
+      await startAs(AdminStaffRole.moderator);
+      await openCase(tester, SeededCase.reviewFlagged, size: tallContent);
+      await tapVisible(tester, buttonLabelled(_l10n.caseEventReviewKeep));
+      await settleAdmin(tester);
+      await expectLoads(
+        tester,
+        button: dialogButton(_l10n.caseEventReviewKeepSubmit),
+        operation: FakeActionRemoteDataSource.createOp,
+        failWith: failing ? _fail : null,
+      );
+    });
+
     testWidgets('Refresh$suffix loads on its button', (tester) async {
       await startAs(AdminStaffRole.moderator);
       await openCase(tester, SeededCase.report, size: tallContent);
