@@ -11,7 +11,7 @@ import 'package:shared/src/common/presentation/widgets/internal/kezin_product_fa
 /// `Surface Container Lowest`, 1 dp `Outline Variant` (selected: 2 dp
 /// `Primary`), Corner/Large. The 112 high media edge to edge ([cover] or
 /// the mountain art) with the [kindLabel] pill (`Surface`, Corner/Full,
-/// `label/medium`) at its top-start; the body (padding 10 · 16 · 8 · 16,
+/// `label/medium`) at its bottom-start; the body (padding 10 · 16 · 8 · 16,
 /// gap 4): [title] (`title/medium`, one line), `MapPin` + [address]
 /// (`body/small`, `On Surface Variant`), `Clock` + [hours] (`label/medium`),
 /// [description] (`body/small`, `On Surface Variant`, one line); a divider
@@ -154,7 +154,7 @@ class _Media extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.all(KezinSpacing.spacing8),
               child: Align(
-                alignment: AlignmentDirectional.topStart,
+                alignment: AlignmentDirectional.bottomStart,
                 child: DecoratedBox(
                   decoration: ShapeDecoration(
                     color: scheme.surface,
