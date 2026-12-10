@@ -100,7 +100,7 @@ void main() {
           tester,
           viewer: member,
           locale: locale,
-          seed: (events) => _event(events),
+          seed: _event,
         );
         final l10n = await l10nFor(locale);
         expect(find.text(l10n.eventCancelTitle), findsOneWidget);
@@ -115,7 +115,7 @@ void main() {
 
     testWidgets('"Other" asks for text and keeps submit disabled until it is '
         'typed (AC7)', (tester) async {
-      await _open(tester, viewer: member, seed: (events) => _event(events));
+      await _open(tester, viewer: member, seed: _event);
       final l10n = await l10nFor(const Locale('en'));
       await tapAndSettle(tester, find.text(l10n.eventCancelReasonOther));
       expectShownWhen(_reasonMatrix(l10n), true);
@@ -131,7 +131,7 @@ void main() {
       final opened = await _open(
         tester,
         viewer: member,
-        seed: (events) => _event(events),
+        seed: _event,
       );
       final l10n = await l10nFor(const Locale('en'));
       await tapAndSettle(tester, find.text(l10n.eventCancelReasonWeather));
@@ -145,7 +145,7 @@ void main() {
     });
 
     testWidgets('"Other" is sent with its text', (tester) async {
-      await _open(tester, viewer: member, seed: (events) => _event(events));
+      await _open(tester, viewer: member, seed: _event);
       final l10n = await l10nFor(const Locale('en'));
       await tapAndSettle(tester, find.text(l10n.eventCancelReasonOther));
       await typeInto(tester, l10n.eventCancelTextLabel, 'The host fell ill');
@@ -174,7 +174,7 @@ void main() {
       final opened = await _open(
         tester,
         viewer: member,
-        seed: (events) => _event(events),
+        seed: _event,
       );
       var closedWith = true;
       unawaited(opened.result.then((value) => closedWith = value ?? false));
@@ -204,7 +204,7 @@ void main() {
         await _open(
           tester,
           viewer: viewer,
-          seed: (events) => _event(events),
+          seed: _event,
         );
         final l10n = await l10nFor(const Locale('en'));
         await tapAndSettle(tester, find.text(l10n.eventCancelReasonWeather));
@@ -274,7 +274,7 @@ void main() {
     testWidgets('a failed request keeps the dialog and the reason', (
       tester,
     ) async {
-      await _open(tester, viewer: member, seed: (events) => _event(events));
+      await _open(tester, viewer: member, seed: _event);
       final l10n = await l10nFor(const Locale('en'));
       FakeCallControl.instance.failNext(
         FakeEventCancelRemoteDataSource.cancelOp,
@@ -303,7 +303,7 @@ void main() {
             : 'a cancellation that '
                   'succeeds',
         (tester) async {
-          await _open(tester, viewer: member, seed: (events) => _event(events));
+          await _open(tester, viewer: member, seed: _event);
           final l10n = await l10nFor(const Locale('en'));
           await tapAndSettle(tester, find.text(l10n.eventCancelReasonVenue));
           await expectActionLoadsOnItsButton(
@@ -320,7 +320,7 @@ void main() {
     }
 
     testWidgets('while it runs, Keep the event is disabled', (tester) async {
-      await _open(tester, viewer: member, seed: (events) => _event(events));
+      await _open(tester, viewer: member, seed: _event);
       final l10n = await l10nFor(const Locale('en'));
       await tapAndSettle(tester, find.text(l10n.eventCancelReasonVenue));
       FakeCallControl.instance.hold(FakeEventCancelRemoteDataSource.cancelOp);

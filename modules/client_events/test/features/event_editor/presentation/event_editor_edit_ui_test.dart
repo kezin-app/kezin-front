@@ -68,7 +68,7 @@ List<ShownWhen<ClientViewer>> _viewerMatrix(ClientEventsLocalizations l10n) => [
   ),
   ShownWhen(
     'the load-failed state',
-    brq: 'BRQ-04 4.2 (the organizer view is the organizer\'s)',
+    brq: "BRQ-04 4.2 (the organizer view is the organizer's)",
     when: {stranger, ClientViewer.guest},
     finder: () => find.text(l10n.eventEditLoadErrorTitle),
   ),
@@ -92,7 +92,7 @@ void main() {
             viewer: viewer,
             query: _editQuery,
             locale: locale,
-            seed: (events) => _own(events),
+            seed: _own,
           );
           final l10n = await l10nFor(locale);
           expectShownWhen(_viewerMatrix(l10n), viewer);
@@ -107,7 +107,7 @@ void main() {
         tester,
         viewer: member,
         query: _editQuery,
-        seed: (events) => _own(events),
+        seed: _own,
       );
       final select = tester.widget<KezinSelectField<DraftVisibility>>(
         find.byType(KezinSelectField<DraftVisibility>),
@@ -121,7 +121,7 @@ void main() {
         tester,
         viewer: const ClientViewer.signedIn(phoneVerified: false),
         query: _editQuery,
-        seed: (events) => _own(events),
+        seed: _own,
       );
       expect(find.byType(EventEditorForm), findsOneWidget);
     });
@@ -210,7 +210,7 @@ void main() {
         tester,
         viewer: member,
         query: _editQuery,
-        seed: (events) => _own(events),
+        seed: _own,
       );
       final l10n = await l10nFor(const Locale('en'));
       await typeInto(tester, l10n.eventEditorTitleLabel, 'Moonlight hike');
@@ -287,7 +287,7 @@ void main() {
         tester,
         viewer: member,
         query: _editQuery,
-        seed: (events) => _own(events),
+        seed: _own,
       );
       final l10n = await l10nFor(const Locale('en'));
       await typeInto(tester, l10n.eventEditorTitleLabel, 'Partner dance night');
@@ -302,7 +302,7 @@ void main() {
         tester,
         viewer: member,
         query: _editQuery,
-        seed: (events) => _own(events),
+        seed: _own,
       );
       final l10n = await l10nFor(const Locale('en'));
       await typeInto(
@@ -323,7 +323,7 @@ void main() {
         tester,
         viewer: member,
         query: _editQuery,
-        seed: (events) => _own(events),
+        seed: _own,
       );
       final l10n = await l10nFor(const Locale('en'));
       await typeInto(tester, l10n.eventEditorTitleLabel, 'abc');
@@ -343,7 +343,7 @@ void main() {
         viewer: member,
         query: _editQuery,
         draft: readyDraft(title: 'A kept draft title'),
-        seed: (events) => _own(events),
+        seed: _own,
       );
       final l10n = await l10nFor(const Locale('en'));
       await typeInto(tester, l10n.eventEditorTitleLabel, 'Moonlight hike');
@@ -358,7 +358,7 @@ void main() {
         tester,
         viewer: member,
         query: _editQuery,
-        seed: (events) => _own(events),
+        seed: _own,
       );
       final l10n = await l10nFor(const Locale('en'));
       await typeInto(tester, l10n.eventEditorTitleLabel, 'Moonlight hike');
@@ -439,7 +439,7 @@ void main() {
           tester,
           viewer: member,
           query: _editQuery,
-          seed: (events) => _own(events),
+          seed: _own,
         );
         final l10n = await l10nFor(const Locale('en'));
         await expectActionLoadsOnItsButton(
@@ -458,7 +458,7 @@ void main() {
         tester,
         viewer: member,
         query: _editQuery,
-        seed: (events) => _own(events),
+        seed: _own,
         beforePump: () async => FakeCallControl.instance.failNextOffline(
           FakeEventEditRemoteDataSource.getOp,
         ),
@@ -507,7 +507,7 @@ void main() {
         tester,
         viewer: member,
         query: duplicateQuery,
-        seed: (events) => _own(events),
+        seed: _own,
       );
       final l10n = await l10nFor(const Locale('en'));
       await tapAndSettle(tester, buttonLabelled(l10n.eventEditorPublish));
@@ -527,7 +527,7 @@ void main() {
           tester,
           viewer: viewer,
           query: duplicateQuery,
-          seed: (events) => _own(events),
+          seed: _own,
         );
         final l10n = await l10nFor(const Locale('en'));
         expect(find.text(l10n.eventEditLoadErrorTitle), findsOneWidget);

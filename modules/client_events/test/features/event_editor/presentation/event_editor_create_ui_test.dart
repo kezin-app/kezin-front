@@ -3,7 +3,6 @@
 // the device keeps, the choice at the next open, validation, the checks
 // before a first publication (phone, risk acknowledgment), the outcomes of a
 // publication and the loading state of the Publish button.
-import 'dart:async';
 
 import 'package:client_events/client_events.dart';
 import 'package:client_events/src/features/event_editor/domain/entities/event_draft.dart';
@@ -56,7 +55,8 @@ void main() {
     for (final locale in const [Locale('en'), Locale('ru'), Locale('kk')]) {
       for (final hasDraft in [false, true]) {
         testWidgets(
-          '${hasDraft ? 'with a kept draft' : 'without a draft'} in ${locale.languageCode}',
+          '${hasDraft ? 'with a kept draft' : 'without a draft'} '
+          'in ${locale.languageCode}',
           (tester) async {
             await pumpEditor(
               tester,
@@ -111,7 +111,7 @@ void main() {
       await pumpEditor(
         tester,
         viewer: stranger,
-        beforePump: () => keepDraft(readyDraft(), ownerId: 'user-1'),
+        beforePump: () => keepDraft(readyDraft()),
       );
       expect(find.byType(EventEditorChoiceView), findsNothing);
       expect(find.byType(EventEditorForm), findsOneWidget);
@@ -349,7 +349,7 @@ void main() {
       }
 
       testWidgets('a guest who reaches the form gets a refusal and keeps the '
-          'draft (the sign-in wall of the route is the app guard\'s)', (
+          "draft (the sign-in wall of the route is the app guard's)", (
         tester,
       ) async {
         await pumpEditor(
@@ -368,7 +368,7 @@ void main() {
     },
   );
 
-  group('what a publication ends with (BRQ-04 S1.5, S4, S5, A12, A13, AC1, AC9, AC11)', () {
+  group('what a publication ends with (BRQ-04 S1.5, S4, S5, AC1, AC9)', () {
     Future<ClientTestRouter> publishWith(
       WidgetTester tester, {
       required EventDraft draft,

@@ -687,13 +687,11 @@ void main() {
       final env = await ClientFakeEnvironment.create(viewer: organizer);
       addTearDown(env.dispose);
       seedPeople(serverEvents.seed(startAt: beforeReleaseWindow()));
-      for (final op in [
+      [
         FakeJoinRequestRemoteDataSource.listOp,
         FakeEventRosterRemoteDataSource.rosterOp,
         FakeEventRosterRemoteDataSource.waitlistOp,
-      ]) {
-        FakeCallControl.instance.failNextOffline(op);
-      }
+      ].forEach(FakeCallControl.instance.failNextOffline);
       final shell = await pumpClientRoutes(
         tester,
         routes: clientEventsOrganizerRoutes,
