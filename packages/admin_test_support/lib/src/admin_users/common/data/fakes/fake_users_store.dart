@@ -1,5 +1,6 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_test_support/src/admin_users/common/data/fakes/fake_user_seed.dart';
+import 'package:flutter/foundation.dart';
 
 /// The in-memory state the fake users servers share, so a legal hold placed
 /// on a profile shows on the deletions list and a deletion started from a
@@ -139,6 +140,10 @@ class FakeUsersStore {
       executedBy: job.executedBy,
     );
   }
+
+  /// Replaces the deletion jobs (a test of the empty monitor passes `[]`).
+  @visibleForTesting
+  void seedDeletions(List<AdminAccountDeletion> jobs) => _deletions = [...jobs];
 
   /// Starts a staff deletion for a data-subject request (sign-in blocked at
   /// once) and returns its id.

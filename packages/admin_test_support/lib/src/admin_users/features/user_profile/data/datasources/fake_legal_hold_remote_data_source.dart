@@ -5,6 +5,7 @@ import 'package:admin_api/admin_api.dart';
 import 'package:admin_test_support/src/admin_api/testing/fake_admin_api_error.dart';
 import 'package:admin_test_support/src/admin_users/common/data/fakes/fake_user_seed.dart';
 import 'package:admin_test_support/src/admin_users/common/data/fakes/fake_users_store.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:admin_users/src/features/user_profile/data/datasources/legal_hold_remote_data_source.dart';
 import 'package:dio/dio.dart';
 import 'package:shared/admin_navigation.dart';
@@ -22,11 +23,16 @@ class FakeLegalHoldRemoteDataSource implements LegalHoldRemoteDataSource {
   final AdminStaffSessionContract _session;
   final FakeUsersStore _store;
 
+  /// The operations a test holds, counts or fails with `FakeCallControl`.
+  static const placeOp = 'users.legal_hold_place';
+  static const releaseOp = 'users.legal_hold_release';
+
   @override
   Future<AdminLegalHoldResponse> place({
     required String userId,
     required String reason,
   }) async {
+    await FakeCallControl.instance.enter(placeOp);
     final by = _staff(userId);
     _requireUser(userId);
     if (reason.trim().length < 5 || reason.trim().length > 500) {
@@ -41,6 +47,7 @@ class FakeLegalHoldRemoteDataSource implements LegalHoldRemoteDataSource {
     required String holdId,
     required String reason,
   }) async {
+    await FakeCallControl.instance.enter(releaseOp);
     final by = _staff(userId);
     _requireUser(userId);
     if (reason.trim().length < 5 || reason.trim().length > 1000) {

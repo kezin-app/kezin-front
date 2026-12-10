@@ -5,6 +5,7 @@ import 'package:admin_api/admin_api.dart';
 import 'package:admin_test_support/src/admin_api/testing/fake_admin_api_error.dart';
 import 'package:admin_test_support/src/admin_users/common/data/fakes/fake_user_seed.dart';
 import 'package:admin_test_support/src/admin_users/common/data/fakes/fake_users_store.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:admin_users/src/features/user_profile/data/datasources/user_profile_remote_data_source.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
@@ -45,12 +46,16 @@ class FakeUserProfileRemoteDataSource implements UserProfileRemoteDataSource {
 
   static const unlinkedCaseId = 'unlinked-case';
 
+  /// The operation a test holds, counts or fails with `FakeCallControl`.
+  static const getOp = 'users.get';
+
   @override
   Future<AdminUserProfileResponse> getUser({
     required String userId,
     required AdminUserAccessReason accessReason,
     String? caseId,
   }) async {
+    await FakeCallControl.instance.enter(getOp);
     if (delay > Duration.zero) await Future<void>.delayed(delay);
     final role = _session.currentStaff?.role;
     if (role == null) {

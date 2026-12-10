@@ -4,6 +4,7 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_test_support/src/admin_api/testing/fake_admin_api_error.dart';
 import 'package:admin_test_support/src/admin_users/common/data/fakes/fake_users_store.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:admin_users/src/features/account_deletions/data/datasources/account_deletion_remote_data_source.dart';
 import 'package:dio/dio.dart';
 import 'package:shared/admin_navigation.dart';
@@ -20,11 +21,15 @@ class FakeAccountDeletionRemoteDataSource
   final AdminStaffSessionContract _session;
   final FakeUsersStore _store;
 
+  /// The operation a test holds, counts or fails with `FakeCallControl`.
+  static const listOp = 'account_deletions.list';
+
   @override
   Future<AdminAccountDeletionPageResponse> list({
     required int page,
     required int limit,
   }) async {
+    await FakeCallControl.instance.enter(listOp);
     final staff = _session.currentStaff;
     if (staff == null) throw _error(401, 'UNAUTHORIZED');
     if (staff.role == AdminStaffRole.moderator) throw _error(403, 'FORBIDDEN');

@@ -4,6 +4,7 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_test_support/src/admin_api/testing/fake_admin_api_error.dart';
 import 'package:admin_test_support/src/admin_users/common/data/fakes/fake_user_seed.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:admin_users/src/features/user_search/data/datasources/user_search_remote_data_source.dart';
 import 'package:admin_users/src/features/user_search/data/models/user_search_remote_request.dart';
 import 'package:dio/dio.dart';
@@ -35,6 +36,9 @@ class FakeUserSearchRemoteDataSource implements UserSearchRemoteDataSource {
   final DateTime Function() _now;
   final Duration delay;
 
+  /// The operation a test holds, counts or fails with `FakeCallControl`.
+  static const searchOp = 'users.search';
+
   static const _path = '/v1/admin/users';
   static final _uuid = RegExp(
     r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$',
@@ -46,6 +50,7 @@ class FakeUserSearchRemoteDataSource implements UserSearchRemoteDataSource {
   Future<AdminUserPageResponse> listUsers(
     UserSearchRemoteRequest request,
   ) async {
+    await FakeCallControl.instance.enter(searchOp);
     if (delay > Duration.zero) await Future<void>.delayed(delay);
     const keys = {'created_at', 'display_name', 'status'};
     if (!keys.contains(request.sortKey)) {
