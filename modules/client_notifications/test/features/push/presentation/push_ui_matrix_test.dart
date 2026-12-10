@@ -502,17 +502,33 @@ void main() {
       expect(_tokens.registrations.single['language'], 'en');
     });
 
-    // The repository reads `PlatformDispatcher.instance.locale`, which a
-    // widget test cannot set (only the test dispatcher's value is settable):
-    // needs a locale seam in PushTokenRepositoryImpl.
     for (final language in const ['ru', 'kk']) {
-      testWidgets(
-        'the token goes with the device language (R5): $language '
-        '(skipped: needs a locale seam in PushTokenRepositoryImpl)',
-        (tester) async {},
-        skip: true,
-      );
+      testWidgets('the token goes with the device language (R5): $language', (
+        tester,
+      ) async {
+        await startHosted(
+          tester,
+          setUp: () {
+            _os.osPermission = PushPermission.granted;
+            sl<FakeDeviceLocaleReader>().language = language;
+          },
+        );
+        expect(_tokens.registrations.single['language'], language);
+      });
     }
+
+    testWidgets('a language the app has no texts in falls back to ru', (
+      tester,
+    ) async {
+      await startHosted(
+        tester,
+        setUp: () {
+          _os.osPermission = PushPermission.granted;
+          sl<FakeDeviceLocaleReader>().language = 'fr';
+        },
+      );
+      expect(_tokens.registrations.single['language'], 'ru');
+    });
 
     testWidgets('sign-out removes the token while the session is valid', (
       tester,

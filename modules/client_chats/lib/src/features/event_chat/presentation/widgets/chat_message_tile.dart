@@ -13,26 +13,43 @@ import 'package:shared/shared.dart';
 /// before opening" hint under a message with a link (BRQ-09 R2), or the
 /// muted line of a system message (A3).
 class ChatMessageTile extends StatelessWidget {
-  const ChatMessageTile({required this.message, this.onRetry, super.key});
+  const ChatMessageTile({
+    required this.message,
+    this.onRetry,
+    this.retryLoading = false,
+    super.key,
+  });
 
   final ChatMessage message;
 
   /// Called with the key of a message that was not sent.
   final ValueChanged<String>? onRetry;
 
+  /// The resend of this message runs: its Retry button loads.
+  final bool retryLoading;
+
   @override
   Widget build(BuildContext context) => switch (message) {
-    final ChatUserMessage user => _UserTile(message: user, onRetry: onRetry),
+    final ChatUserMessage user => _UserTile(
+      message: user,
+      onRetry: onRetry,
+      retryLoading: retryLoading,
+    ),
     final ChatRemovedMessage removed => _RemovedTile(message: removed),
     final ChatSystemMessage system => _SystemTile(message: system),
   };
 }
 
 class _UserTile extends StatelessWidget {
-  const _UserTile({required this.message, required this.onRetry});
+  const _UserTile({
+    required this.message,
+    required this.onRetry,
+    required this.retryLoading,
+  });
 
   final ChatUserMessage message;
   final ValueChanged<String>? onRetry;
+  final bool retryLoading;
 
   /// The long-press menu of another member's message: report and block by
   /// path (BRQ-09 S2, S3, FR-092). Null for an own message or one without the
@@ -99,6 +116,7 @@ class _UserTile extends StatelessWidget {
           },
           retryLabel: context.l10n.chatRetry,
           onRetry: key == null || retry == null ? null : () => retry(key),
+          retryLoading: retryLoading,
           onActions: _actions(context),
         ),
         if (message.containsLink)

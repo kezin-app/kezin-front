@@ -1,6 +1,5 @@
-import 'dart:ui';
-
 import 'package:client_notifications/src/features/push/data/datasources/push_token_remote_data_source.dart';
+import 'package:client_notifications/src/features/push/domain/contracts/device_locale_reader.dart';
 import 'package:client_notifications/src/features/push/domain/entities/push_permission.dart';
 import 'package:client_notifications/src/features/push/domain/repositories/push_token_repository.dart';
 import 'package:core/core.dart';
@@ -12,11 +11,12 @@ import 'package:injectable/injectable.dart';
 /// another platform nothing is sent.
 @Singleton(as: PushTokenRepository)
 class PushTokenRepositoryImpl implements PushTokenRepository {
-  PushTokenRepositoryImpl(this._remote);
+  PushTokenRepositoryImpl(this._remote, this._locale);
 
   static const _languages = {'ru', 'kk', 'en'};
 
   final PushTokenRemoteDataSource _remote;
+  final DeviceLocaleReader _locale;
 
   @override
   FutureEither<void> register({
@@ -25,7 +25,7 @@ class PushTokenRepositoryImpl implements PushTokenRepository {
   }) async {
     final platform = ClientHeadersProvider.clientPlatform;
     if (platform != 'ios' && platform != 'android') return const Right(null);
-    final language = PlatformDispatcher.instance.locale.languageCode;
+    final language = _locale.languageCode;
     try {
       await _remote.register({
         'token': token,

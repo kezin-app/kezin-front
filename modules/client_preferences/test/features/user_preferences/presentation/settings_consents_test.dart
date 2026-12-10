@@ -10,7 +10,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
-import '../../../support/loading_without_size.dart';
 import '../../../support/preferences_ui_support.dart';
 
 const _member = ClientViewer.signedIn();
@@ -439,30 +438,13 @@ void main() {
       testWidgets('the feed switch row: a save that $outcome', (tester) async {
         await pumpPreferences(tester, _member);
         final l10n = await loadPreferencesL10n(const Locale('en'));
-        await expectRowLoadsOnItsButtonExceptSize(
+        await expectActionLoadsOnItsButton(
           tester,
           button: _feedRow(l10n),
           operation: FakeSettingsRemoteDataSource.updateSettingsOp,
           failWith: failWith,
         );
       });
-
-      testWidgets(
-        'SKIPPED needs modules/design_system change (KezinSettingsRow shrinks '
-        'while loading, its spinner is narrower than the switch): the feed '
-        'switch row keeps its size while loading, a save that $outcome',
-        skip: true,
-        (tester) async {
-          await pumpPreferences(tester, _member);
-          final l10n = await loadPreferencesL10n(const Locale('en'));
-          await expectActionLoadsOnItsButton(
-            tester,
-            button: _feedRow(l10n),
-            operation: FakeSettingsRemoteDataSource.updateSettingsOp,
-            failWith: failWith,
-          );
-        },
-      );
 
       testWidgets('Retry of the load state: a retry that $outcome', (
         tester,

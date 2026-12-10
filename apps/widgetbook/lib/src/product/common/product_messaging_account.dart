@@ -311,6 +311,25 @@ abstract final class ProductMessagingAccount {
           ),
         ),
       WidgetbookUseCase(
+        name: 'Outgoing Retry loading',
+        builder: (context) => ActionStage(
+          width: _width(context, panelWidths),
+          child: KezinMessageBubble(
+            direction: KezinMessageDirection.outgoing,
+            message: context.knobs.string(
+              // Widgetbook knob name. hardcoded-ui-text: allow
+              label: 'Message',
+              initialValue: message,
+            ),
+            time: messageTime,
+            delivery: KezinMessageDelivery.sending,
+            retryLabel: retry,
+            onRetry: () {},
+            retryLoading: true,
+          ),
+        ),
+      ),
+      WidgetbookUseCase(
         name: 'Removed',
         builder: (context) => ActionStage(
           width: _width(context, panelWidths),

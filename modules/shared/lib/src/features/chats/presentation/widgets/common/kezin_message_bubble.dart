@@ -42,7 +42,8 @@ enum KezinMessageDelivery {
 /// «Организатор», BRQ-09 4.2), [message] (`body/large`), [time]
 /// (`body/small`). Outgoing (`Primary`, `On Primary`): [message] and the
 /// time row with the [delivery] glyph, announced as text. A failed message
-/// shows the [retryLabel] text button under the bubble (decision M2).
+/// shows the [retryLabel] text button under the bubble (decision M2); it
+/// loads while [retryLoading].
 ///
 /// [removed] shows the screen's «Сообщение удалено модератором» muted on
 /// `Surface Container`, without delivery or actions (BRQ-09 A11). Links stay
@@ -62,6 +63,7 @@ class KezinMessageBubble extends StatelessWidget {
     this.delivery = KezinMessageDelivery.sent,
     this.retryLabel,
     this.onRetry,
+    this.retryLoading = false,
     this.removed = false,
     this.onActions,
     super.key,
@@ -89,6 +91,12 @@ class KezinMessageBubble extends StatelessWidget {
   final String? retryLabel;
   final VoidCallback? onRetry;
 
+  /// A resend started by the Retry button runs: the button stays under the
+  /// bubble in its loading state (label hidden, spinner in its place, same
+  /// size, taps ignored) instead of disappearing. Pair it with a
+  /// [delivery] of [KezinMessageDelivery.sending].
+  final bool retryLoading;
+
   /// The message was removed by a moderator.
   final bool removed;
 
@@ -110,7 +118,7 @@ class KezinMessageBubble extends StatelessWidget {
     final onActions = removed ? null : this.onActions;
     final showRetry =
         outgoing &&
-        delivery == KezinMessageDelivery.failed &&
+        (delivery == KezinMessageDelivery.failed || retryLoading) &&
         retryLabel != null &&
         retryLabel.isNotEmpty &&
         onRetry != null;
@@ -216,6 +224,7 @@ class KezinMessageBubble extends StatelessWidget {
               KezinButton(
                 label: retryLabel,
                 onPressed: onRetry,
+                loading: retryLoading,
                 type: KezinButtonType.text,
                 size: KezinButtonSize.small,
                 expand: false,

@@ -221,7 +221,7 @@ class ChatBloc extends Bloc<ChatEvent, ChatBlocState> {
         .where((m) => m.clientMessageId == event.clientMessageId)
         .firstOrNull;
     if (failed == null) return Future<void>.value();
-    return _deliver(event.clientMessageId, failed.text, emit);
+    return _deliver(event.clientMessageId, failed.text, emit, resend: true);
   }
 
   Future<void> _deliver(
@@ -229,6 +229,7 @@ class ChatBloc extends Bloc<ChatEvent, ChatBlocState> {
     String text,
     Emitter<ChatBlocState> emit, {
     bool addOptimistic = false,
+    bool resend = false,
   }) async {
     final chat = state.chat;
     if (chat == null) return;
@@ -253,7 +254,12 @@ class ChatBloc extends Bloc<ChatEvent, ChatBlocState> {
         ),
       );
     } else {
-      emit(state.copyWith(messages: _withDelivery(key, ChatDelivery.sending)));
+      emit(
+        state.copyWith(
+          messages: _withDelivery(key, ChatDelivery.sending),
+          resendingKey: resend ? key : null,
+        ),
+      );
     }
     final result = await _send(
       SendChatMessageParams(
@@ -262,18 +268,25 @@ class ChatBloc extends Bloc<ChatEvent, ChatBlocState> {
         clientMessageId: key,
       ),
     );
-    result.fold((failure) => emit(_afterFailure(key, failure)), (outcome) {
+    result.fold((failure) => _finish(emit, _afterFailure(key, failure)), (
+      outcome,
+    ) {
       final stored = outcome.stored;
       final without = _without(key);
       final ChatMessage? sent =
           stored ?? _own(key)?.withDelivery(ChatDelivery.sent);
-      emit(
+      _finish(
+        emit,
         state.copyWith(
           messages: sent == null ? without : mergeMessages(without, [sent]),
         ),
       );
     });
   }
+
+  /// Emits the end state of a delivery: the Retry button stops loading.
+  void _finish(Emitter<ChatBlocState> emit, ChatBlocState next) =>
+      emit(next.copyWith(clearResendingKey: true));
 
   ChatBlocState _afterFailure(String key, Failure failure) {
     if (failure is ChatFailure) {
@@ -287,9 +300,15 @@ class ChatBloc extends Bloc<ChatEvent, ChatBlocState> {
             ),
           );
         case ChatFailureReason.restricted:
+          // Without an end date there is no "until <date>" to show (BRQ-09
+          // A7 gives no wording for it); the refusal must still be visible.
+          final until = failure.until;
           return state.copyWith(
             messages: _without(key),
-            restrictedUntil: failure.until,
+            restrictedUntil: until,
+            notice: until == null
+                ? const ChatNotice(ChatNoticeKind.notSent)
+                : null,
           );
         case ChatFailureReason.readOnly:
           return state.copyWith(

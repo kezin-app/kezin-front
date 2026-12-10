@@ -116,6 +116,7 @@ void main() {
       'Outgoing Sending',
       'Outgoing Sent',
       'Outgoing Failed',
+      'Outgoing Retry loading',
       'Removed',
     ]);
     expect(useCases['MessageComposer'], [
