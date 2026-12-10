@@ -124,12 +124,13 @@ class ProfilePhotosBloc extends Bloc<ProfilePhotosEvent, ProfilePhotosState> {
     _DescribeRequested event,
     Emitter<ProfilePhotosState> emit,
   ) async {
+    emit(state.copyWith(describing: true));
     final result = await _describe(
       DescribePhotoParams(mediaId: event.mediaId, text: event.text),
     );
     emit(
       _withOutcome(
-        state,
+        state.copyWith(describing: false),
         result.fold(PhotoOutcome.failed, (_) => const PhotoOutcome.described()),
       ),
     );

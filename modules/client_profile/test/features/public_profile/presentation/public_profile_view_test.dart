@@ -26,6 +26,8 @@ import '../support/public_profile_fixtures.dart';
 
 class _MockUseCase extends Mock implements GetPublicProfileUseCase {}
 
+class _MockCurrentUser extends Mock implements CurrentUserReader {}
+
 /// Words the product never uses about a person (BRQ-02 R10).
 final _forbidden = {
   'en': RegExp('verif|safe|checked', caseSensitive: false),
@@ -68,20 +70,25 @@ void main() {
       ..add(const PublicProfileEvent.started());
     // Closing inside the fake-async test zone is not awaited: it would hang.
     addTearDown(() => unawaited(bloc.close()));
+    final currentUser = _MockCurrentUser();
+    when(() => currentUser.userId).thenReturn('viewer-1');
     await tester.pumpWidget(
-      BlocProvider.value(
-        value: bloc,
-        child: MaterialApp(
-          locale: Locale(locale),
-          theme: KezinTheme.light(),
-          localizationsDelegates: const [
-            ...GlobalMaterialLocalizations.delegates,
-            ClientProfileLocalizations.delegate,
-            DesignSystemLocalizations.delegate,
-            SharedLocalizations.delegate,
-          ],
-          supportedLocales: ClientProfileLocalizations.supportedLocales,
-          home: Scaffold(body: PublicProfileView(onBack: () => backs++)),
+      RepositoryProvider<CurrentUserReader>.value(
+        value: currentUser,
+        child: BlocProvider.value(
+          value: bloc,
+          child: MaterialApp(
+            locale: Locale(locale),
+            theme: KezinTheme.light(),
+            localizationsDelegates: const [
+              ...GlobalMaterialLocalizations.delegates,
+              ClientProfileLocalizations.delegate,
+              DesignSystemLocalizations.delegate,
+              SharedLocalizations.delegate,
+            ],
+            supportedLocales: ClientProfileLocalizations.supportedLocales,
+            home: Scaffold(body: PublicProfileView(onBack: () => backs++)),
+          ),
         ),
       ),
     );

@@ -79,14 +79,12 @@ class ProfilePhotosHost extends StatelessWidget {
     final mediaId = photo.mediaId;
     if (mediaId == null) return;
     final l10n = context.l10n;
-    final text = await PhotoDescriptionSheet.show(
+    await PhotoDescriptionSheet.show(
       context,
+      bloc: context.read<ProfilePhotosBloc>(),
+      mediaId: mediaId,
       current: photo.altText,
       title: kind == PhotoKind.avatar ? l10n.photoDescribe : l10n.coverDescribe,
-    );
-    if (text == null || !context.mounted) return;
-    context.read<ProfilePhotosBloc>().add(
-      ProfilePhotosEvent.describeRequested(mediaId: mediaId, text: text),
     );
   }
 
