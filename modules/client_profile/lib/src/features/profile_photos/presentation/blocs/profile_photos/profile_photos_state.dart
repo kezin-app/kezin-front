@@ -29,6 +29,10 @@ sealed class ProfilePhotosState with _$ProfilePhotosState {
     /// Share (0..1) of the bytes sent, null before the first byte.
     double? progress,
 
+    /// The description is being saved: Save of the description sheet shows
+    /// its loading state.
+    @Default(false) bool describing,
+
     /// Photos removed, shown as missing at once (initials, mountain cover).
     @Default(<PhotoKind>{}) Set<PhotoKind> hidden,
 

@@ -1,27 +1,45 @@
 import 'package:client_profile/src/common/presentation/extensions/client_profile_context_x.dart';
 import 'package:client_profile/src/features/profile_photos/domain/usecases/describe_photo_use_case.dart';
+import 'package:client_profile/src/features/profile_photos/presentation/blocs/profile_photos/profile_photos_bloc.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_mobile.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The description Dialog of a photo (BRQ-02 S9 step 4, R12): one field of
-/// up to 120 characters and "Save". Pops with the text, or null when closed.
+/// The description sheet of a photo (BRQ-02 S9 step 4, R12): one field of up
+/// to 120 characters and "Save". Save shows its loading state while the
+/// description is saved, then the sheet closes; a failure keeps the sheet
+/// and the text. `bloc` is the photos bloc of the profile: the sheet lives
+/// above the root navigator, outside the provider of the profile.
 abstract final class PhotoDescriptionSheet {
-  static Future<String?> show(
+  static Future<void> show(
     BuildContext context, {
+    required ProfilePhotosBloc bloc,
+    required String mediaId,
     required String? current,
     required String title,
-  }) => KezinBottomSheet.show<String>(
+  }) => KezinBottomSheet.show<void>(
     context,
     useRootNavigator: true,
-    builder: (sheetContext) =>
-        _DescriptionContent(title: title, current: current),
+    builder: (sheetContext) => BlocProvider.value(
+      value: bloc,
+      child: _DescriptionContent(
+        mediaId: mediaId,
+        title: title,
+        current: current,
+      ),
+    ),
   );
 }
 
 class _DescriptionContent extends StatefulWidget {
-  const _DescriptionContent({required this.title, required this.current});
+  const _DescriptionContent({
+    required this.mediaId,
+    required this.title,
+    required this.current,
+  });
 
+  final String mediaId;
   final String title;
   final String? current;
 
@@ -43,28 +61,43 @@ class _DescriptionContentState extends State<_DescriptionContent> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return KezinBottomSheet<String>(
-      title: widget.title,
-      primaryAction: KezinOverlayAction<String>(
-        label: l10n.photoDescriptionSave,
-        // The text is read when the action runs, so the sheet closes there.
-        closes: false,
-        onPressed: () => Navigator.of(context).pop(_controller.text),
-      ),
-      child: Padding(
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.viewInsetsOf(context).bottom,
-        ),
-        child: KezinTextField(
-          label: l10n.photoDescriptionLabel,
-          controller: _controller,
-          helperText: l10n.photoDescriptionHelper(
-            DescribePhotoUseCase.maxLength,
+    return BlocConsumer<ProfilePhotosBloc, ProfilePhotosState>(
+      listenWhen: (previous, current) =>
+          previous.outcomeSerial != current.outcomeSerial &&
+          current.outcome is PhotoDescribed,
+      listener: (context, state) => Navigator.of(context).pop(),
+      builder: (context, state) => KezinBottomSheet<void>(
+        title: widget.title,
+        primaryAction: KezinOverlayAction<void>(
+          label: l10n.photoDescriptionSave,
+          // The sheet closes when the description is saved.
+          closes: false,
+          loading: state.describing,
+          onPressed: () => context.read<ProfilePhotosBloc>().add(
+            ProfilePhotosEvent.describeRequested(
+              mediaId: widget.mediaId,
+              text: _controller.text,
+            ),
           ),
-          maxLength: DescribePhotoUseCase.maxLength,
-          showCounter: true,
-          autofocus: true,
-          textInputAction: TextInputAction.done,
+        ),
+        child: Padding(
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.viewInsetsOf(context).bottom,
+          ),
+          child: KezinTextField(
+            label: l10n.photoDescriptionLabel,
+            controller: _controller,
+            helperText: l10n.photoDescriptionHelper(
+              DescribePhotoUseCase.maxLength,
+            ),
+            maxLength: DescribePhotoUseCase.maxLength,
+            showCounter: true,
+            autofocus: true,
+            availability: state.describing
+                ? KezinFieldAvailability.disabled
+                : KezinFieldAvailability.enabled,
+            textInputAction: TextInputAction.done,
+          ),
         ),
       ),
     );

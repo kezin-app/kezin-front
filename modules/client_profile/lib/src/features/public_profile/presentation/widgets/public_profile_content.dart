@@ -7,13 +7,16 @@ import 'package:client_profile/src/common/presentation/helpers/profile_presentat
 import 'package:client_profile/src/common/presentation/widgets/profile_tags.dart';
 import 'package:client_profile/src/features/public_profile/domain/entities/public_profile.dart';
 import 'package:design_system/design_system.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 /// The loaded public profile (BRQ-02 S1, S2, R1, AC1, AC19): the same layout
 /// as the own profile (header, stats, interests, languages) without phone,
-/// date of birth, age, exact location or reliability. The header has Back
-/// only; tapping the avatar opens it full screen with no action sheet.
+/// date of birth, age, exact location or reliability. The header has Back and
+/// More; tapping the avatar opens it full screen with no action sheet. The
+/// viewer's own id has no More: own content is never reported (BRQ-11 A6) and
+/// nobody blocks themselves.
 class PublicProfileContent extends StatelessWidget {
   const PublicProfileContent({
     required this.profile,
@@ -24,8 +27,8 @@ class PublicProfileContent extends StatelessWidget {
   final PublicProfile profile;
   final VoidCallback onBack;
 
-  /// "More": report or block the person (BRQ-11 S1; never offered for the own
-  /// profile, which has its own screen). Both entries open by path.
+  /// "More": report or block the person (BRQ-11 S1, S3). Both entries open by
+  /// path.
   void _openMenu(BuildContext context) {
     final router = context.router;
     final l10n = context.l10n;
@@ -62,6 +65,8 @@ class PublicProfileContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final isOwnProfile =
+        context.read<CurrentUserReader>().userId == profile.userId;
     final reputation = profile.reputation;
     final avatarImage = profile.avatar;
     final avatar = profileImageProvider(
@@ -92,7 +97,7 @@ class PublicProfileContent extends StatelessWidget {
           cover: cover,
           coverAlt: profile.cover?.altText,
           onBack: onBack,
-          onMore: () => _openMenu(context),
+          onMore: isOwnProfile ? null : () => _openMenu(context),
           onAvatarTap: avatarImage == null
               ? null
               : () => viewProfileAvatar(
