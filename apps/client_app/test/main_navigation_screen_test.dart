@@ -415,7 +415,13 @@ void main() {
       await pumpApp(tester);
       await emitMaintenance(tester, banner);
 
-      await tester.tap(find.byType(KezinIconButton));
+      // The banner's close button (the feed has its own filter button).
+      await tester.tap(
+        find.descendant(
+          of: find.byType(KezinBanner),
+          matching: find.byType(KezinIconButton),
+        ),
+      );
 
       verify(() => maintenanceBloc.add(const MaintenanceEvent.dismissed()))
           .called(1);
@@ -637,7 +643,13 @@ void main() {
       verify(() => appUpdateBloc.add(const AppUpdateEvent.openStoreRequested()))
           .called(1);
 
-      await tester.tap(find.byType(KezinIconButton));
+      // The banner's close button (the feed has its own filter button).
+      await tester.tap(
+        find.descendant(
+          of: find.byType(KezinBanner),
+          matching: find.byType(KezinIconButton),
+        ),
+      );
       verify(() => appUpdateBloc.add(const AppUpdateEvent.dismissed()))
           .called(1);
     });
