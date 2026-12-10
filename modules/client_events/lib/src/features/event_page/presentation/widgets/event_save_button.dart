@@ -34,9 +34,10 @@ class EventSaveButton extends StatelessWidget {
             previous.failureSerial != current.failureSerial,
         listener: (context, state) => KezinSnackbar.show(
           context,
+          // The icon was reverted: still saved means the removal failed.
           message: state.isSaved
-              ? context.l10n.eventSaveFailedAdd
-              : context.l10n.eventSaveFailedRemove,
+              ? context.l10n.eventSaveFailedRemove
+              : context.l10n.eventSaveFailedAdd,
         ),
       ),
     ],

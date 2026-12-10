@@ -6,6 +6,7 @@ import 'package:client_events/src/common/presentation/extensions/client_events_c
 import 'package:client_events/src/features/sharing/presentation/blocs/private_link/private_link_bloc.dart';
 import 'package:client_events/src/features/sharing/presentation/widgets/private_link_card.dart';
 import 'package:client_events/src/features/sharing/presentation/widgets/private_link_limits_form.dart';
+import 'package:client_events/src/features/sharing/presentation/widgets/sharing_state_view.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -31,7 +32,7 @@ class PrivateLinkView extends StatelessWidget {
           );
         }
         if (state.loadFailure != null) {
-          return KezinStateView(
+          return SharingStateView(
             type: KezinStateViewType.error,
             title: l10n.privateLinkLoadErrorTitle,
             description: l10n.privateLinkLoadErrorDescription,
@@ -44,15 +45,14 @@ class PrivateLinkView extends StatelessWidget {
         }
         final link = state.link;
         if (link == null) {
-          return KezinStateView(
+          return SharingStateView(
             title: l10n.privateLinkEmptyTitle,
             description: l10n.privateLinkEmptyDescription,
             actionLabel: l10n.privateLinkCreate,
-            onAction: state.running == null
-                ? () => context.read<PrivateLinkBloc>().add(
-                    const PrivateLinkEvent.createPressed(),
-                  )
-                : null,
+            actionLoading: state.running == PrivateLinkAction.create,
+            onAction: () => context.read<PrivateLinkBloc>().add(
+              const PrivateLinkEvent.createPressed(),
+            ),
           );
         }
         return _LinkBody(link: link, state: state, share: share);
