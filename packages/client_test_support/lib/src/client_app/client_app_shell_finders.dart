@@ -54,7 +54,10 @@ Future<void> tapClearOfDock(WidgetTester tester, Finder target) async {
   final covered =
       dock.evaluate().isNotEmpty &&
       tester.getRect(dock).overlaps(rect.inflate(16));
-  final button = find.ancestor(of: target, matching: find.byType(KezinButton));
+  final isButton = target.evaluate().first.widget is KezinButton;
+  final button = isButton
+      ? target
+      : find.ancestor(of: target, matching: find.byType(KezinButton));
   if (covered && button.evaluate().isNotEmpty) {
     tester.widget<KezinButton>(button.first).onPressed?.call();
   } else {
