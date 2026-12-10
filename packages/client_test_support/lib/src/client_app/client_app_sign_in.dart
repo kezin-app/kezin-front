@@ -1,10 +1,9 @@
 import 'package:client_auth/client_auth.dart';
-import 'package:client_test_support/src/client_auth/fake_auth_remote_data_source.dart';
-import 'package:client_test_support/src/client_app/client_app_pump.dart';
+import 'package:client_test_support/src/client_app/client_app_handle.dart';
 import 'package:client_test_support/src/client_app/client_app_shell_finders.dart';
+import 'package:client_test_support/src/client_auth/fake_auth_remote_data_source.dart';
 import 'package:client_test_support/src/testing/client_viewer.dart';
 import 'package:core/core.dart';
-import 'package:core/core_navigation/core_navigation_bloc.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

@@ -177,8 +177,9 @@ class ClientAppRouteGuard extends AutoRouteGuard {
     }
   }
 
-  /// What a guest may open without signing in (BRQ-01 R1): the event page, a private invitation (restricted view, BRQ-07), the guest
-  /// complaint channel, the onboarding and the walls (handled in [onNavigation]).
+  /// What a guest may open without signing in (BRQ-01 R1): the event page, a
+  /// private invitation (restricted view, BRQ-07), the guest complaint
+  /// channel, the onboarding and the walls (handled in [onNavigation]).
   static final Set<String> _guestPaths = {
     ClientEventsPaths.eventPage,
     ClientEventsPaths.privateInvite,

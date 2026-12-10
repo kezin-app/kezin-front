@@ -1,11 +1,10 @@
 import 'package:client_app/app/app.dart';
 import 'package:client_app/gen/l10n/client_app_localizations.dart';
-import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_app/src/common/presentation/widgets/client_main_navigation_bar.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:client_safety/client_safety.dart';
 import 'package:client_test_support/client_test_support.dart';
-import 'package:client_test_support/src/client_app/client_app_pump.dart';
+import 'package:client_test_support/src/client_app/client_app_handle.dart';
 import 'package:client_test_support/src/client_app/client_app_shell_finders.dart';
 import 'package:client_test_support/src/client_app/client_app_sign_in.dart';
 import 'package:core/core.dart';
@@ -74,7 +73,7 @@ void main() {
       await pumpClientApp(
         tester,
         app: const App(),
-        viewer: ClientViewer.suspended(appealCaseId: 'case-7'),
+        viewer: const ClientViewer.suspended(appealCaseId: 'case-7'),
       );
 
       expect(find.text(l10n.accountRestrictedSuspendedTitle), findsOneWidget);
@@ -126,7 +125,7 @@ void main() {
           tester,
           app: const App(),
           locale: locale,
-          viewer: ClientViewer.banned(
+          viewer: const ClientViewer.banned(
             reason: 'Fraud',
             appealCaseId: 'case-9',
           ),
@@ -147,7 +146,7 @@ void main() {
       await pumpClientApp(
         tester,
         app: const App(),
-        viewer: ClientViewer.banned(),
+        viewer: const ClientViewer.banned(),
       );
 
       expect(find.text(l10n.accountRestrictedGenericReason), findsOneWidget);
@@ -163,7 +162,10 @@ void main() {
       final app = await pumpClientApp(
         tester,
         app: const App(),
-        viewer: ClientViewer.suspended(reason: 'Spam', appealCaseId: 'case-7'),
+        viewer: const ClientViewer.suspended(
+          reason: 'Spam',
+          appealCaseId: 'case-7',
+        ),
       );
 
       await tapAlertFreeButton(tester, l10n.accountRestrictedAppeal);
@@ -181,7 +183,7 @@ void main() {
       final app = await pumpClientApp(
         tester,
         app: const App(),
-        viewer: ClientViewer.banned(reason: 'Fraud'),
+        viewer: const ClientViewer.banned(reason: 'Fraud'),
       );
 
       await tapAlertFreeButton(tester, l10n.accountRestrictedSignOut);
@@ -200,7 +202,7 @@ void main() {
       final app = await pumpClientApp(
         tester,
         app: const App(),
-        viewer: ClientViewer.suspended(reason: 'Spam'),
+        viewer: const ClientViewer.suspended(reason: 'Spam'),
       );
       await app.environment.setViewer(const ClientViewer.signedIn());
 
@@ -216,7 +218,7 @@ void main() {
       final app = await pumpClientApp(
         tester,
         app: const App(),
-        viewer: ClientViewer.banned(reason: 'Fraud'),
+        viewer: const ClientViewer.banned(reason: 'Fraud'),
       );
 
       await tester.binding.handlePopRoute();
@@ -235,7 +237,7 @@ void main() {
 
       await signInThroughTheApp(
         tester,
-        account: ClientViewer.banned(reason: 'Fraud'),
+        account: const ClientViewer.banned(reason: 'Fraud'),
       );
 
       expect(app.shows('AccountRestrictedRoute'), isTrue);
@@ -344,7 +346,7 @@ void main() {
       final app = await pumpClientApp(
         tester,
         app: const App(),
-        viewer: ClientViewer.suspended(reason: 'Spam'),
+        viewer: const ClientViewer.suspended(reason: 'Spam'),
       );
 
       await app.open('/event/e-1');

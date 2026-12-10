@@ -1,9 +1,6 @@
-import 'dart:async';
-
-import 'package:client_test_support/src/client_app/client_app_pump.dart';
+import 'package:client_test_support/src/client_app/client_app_handle.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_mobile.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The bottom bar item labelled [label].

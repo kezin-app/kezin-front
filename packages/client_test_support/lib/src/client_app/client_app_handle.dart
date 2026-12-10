@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:client_test_support/src/testing/client_fake_environment.dart';
 import 'package:client_test_support/src/testing/client_viewer.dart';
 import 'package:core/core.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/shared.dart';
@@ -52,6 +53,30 @@ class ClientAppHandle {
   String? get topRoute => router.topRoute.name;
 }
 
+/// The camera plugin of the QR scanner (`mobile_scanner`) has no
+/// implementation in a widget test: its channels answer "camera permission
+/// denied", so the scanner screen opens on its own no-camera state.
+void mockCameraPlugin(WidgetTester tester) {
+  final messenger = tester.binding.defaultBinaryMessenger;
+  const names = [
+    'dev.steenbakker.mobile_scanner/scanner/method',
+    'dev.steenbakker.mobile_scanner/scanner/event',
+    'dev.steenbakker.mobile_scanner/scanner/deviceOrientation',
+  ];
+  for (final name in names) {
+    messenger.setMockMethodCallHandler(MethodChannel(name), (call) async {
+      // `state`: 0 undetermined, 1 authorized, 2 denied.
+      if (call.method == 'state') return 2;
+      return null;
+    });
+  }
+  addTearDown(() {
+    for (final name in names) {
+      messenger.setMockMethodCallHandler(MethodChannel(name), null);
+    }
+  });
+}
+
 /// Timed pumps: a snackbar, a spinner or a retry loop never settles.
 Future<void> settleApp(WidgetTester tester, {int seconds = 2}) async {
   for (var i = 0; i < seconds * 4; i++) {
@@ -99,6 +124,7 @@ Future<ClientAppHandle> pumpClientApp(
     tester.platformDispatcher.defaultRouteNameTestValue = initialLink;
   }
 
+  mockCameraPlugin(tester);
   final env = await ClientFakeEnvironment.create(viewer: viewer);
   addTearDown(env.dispose);
   if (!onboarding) await sl<GuestChoicesStore>().finish(null);

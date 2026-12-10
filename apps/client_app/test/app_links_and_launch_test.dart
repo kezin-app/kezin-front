@@ -1,18 +1,13 @@
 import 'package:client_app/app/app.dart';
 import 'package:client_app/gen/l10n/client_app_localizations.dart';
-import 'package:client_app/src/common/config/router/client_app_router.dart';
-import 'package:client_events/client_events.dart';
 import 'package:client_feed/client_feed.dart';
-import 'package:client_profile/client_profile.dart';
 import 'package:client_test_support/client_test_support.dart';
-import 'package:client_test_support/src/client_app/client_app_pump.dart';
+import 'package:client_test_support/src/client_app/client_app_handle.dart';
 import 'package:client_test_support/src/client_app/client_app_shell_finders.dart';
-import 'package:client_test_support/src/client_app/client_app_sign_in.dart';
 import 'package:core/core.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shared/shared.dart';
 
 /// The platform hands the app a link while it runs (an app link or a
 /// universal link of the operating system).
@@ -161,7 +156,7 @@ void main() {
         final app = await pumpClientApp(
           tester,
           app: const App(),
-          viewer: ClientViewer.suspended(reason: 'Spam'),
+          viewer: const ClientViewer.suspended(reason: 'Spam'),
         );
 
         await _deliver(tester, 'https://kezin.kz/e/e-1');
@@ -258,21 +253,22 @@ void main() {
       );
       expect(app.shows(OnboardingRoute.name), isTrue);
 
-      await tapVisible(tester, find.text('Skip'));
+      final feed = await ClientFeedLocalizations.delegate.load(
+        const Locale('en'),
+      );
+      await tapVisible(tester, find.text(feed.onboardingSkip));
       expect(app.shows(OnboardingRoute.name), isFalse);
       expect(app.shows('FeedTabRoute'), isTrue);
-      expect(
-        (await tester.runAsync(
-          () => sl<ShouldShowOnboardingUseCase>()(const NoParams()),
-        ))!.getOrElse(() => true),
-        isFalse,
+      final due = await tester.runAsync(
+        () => sl<ShouldShowOnboardingUseCase>()(const NoParams()),
       );
+      expect(due?.getOrElse(() => true), isFalse);
     });
 
     for (final viewer in [
       const ClientViewer.signedIn(),
       const ClientViewer.signedIn(phoneVerified: false),
-      ClientViewer.suspended(reason: 'Spam'),
+      const ClientViewer.suspended(reason: 'Spam'),
     ]) {
       testWidgets('${viewer.label} never sees it', (tester) async {
         final app = await pumpClientApp(

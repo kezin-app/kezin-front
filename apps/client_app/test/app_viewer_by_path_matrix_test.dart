@@ -10,9 +10,8 @@ import 'package:client_notifications/client_notifications.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:client_safety/client_safety.dart';
 import 'package:client_test_support/client_test_support.dart';
-import 'package:client_test_support/src/client_app/client_app_pump.dart';
+import 'package:client_test_support/src/client_app/client_app_handle.dart';
 import 'package:core/core.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/shared.dart';
 
@@ -510,10 +509,8 @@ List<String> _allRouterTemplates() {
 /// A concrete path for [template] (`:param` filled with a sample).
 String _concrete(String template) {
   final path = template.replaceAllMapped(RegExp(r':(\w+)'), (m) {
-    return switch (m.group(1)) {
-      'kind' => 'participant',
-      final name => '${name!.substring(0, 1)}-1',
-    };
+    final name = m.group(1) ?? 'id';
+    return name == 'kind' ? 'participant' : '${name.substring(0, 1)}-1';
   });
   if (path == ClientSafetyPaths.reportForm) return '$path?kind=platform';
   if (path.startsWith('/block/')) return '$path?name=Aida';
@@ -628,8 +625,8 @@ void main() {
     ClientViewer.guest,
     const ClientViewer.signedIn(),
     const ClientViewer.signedIn(phoneVerified: false),
-    ClientViewer.suspended(reason: 'Spam', appealCaseId: 'a-1'),
-    ClientViewer.banned(),
+    const ClientViewer.suspended(reason: 'Spam', appealCaseId: 'a-1'),
+    const ClientViewer.banned(),
     ClientViewer.deletionPending(dueOn: DateTime(2026, 12, 24)),
     const ClientViewer.deleted(),
   ];

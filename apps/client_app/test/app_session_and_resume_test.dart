@@ -6,7 +6,7 @@ import 'package:client_chats/client_chats.dart';
 import 'package:client_events/client_events.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:client_test_support/client_test_support.dart';
-import 'package:client_test_support/src/client_app/client_app_pump.dart';
+import 'package:client_test_support/src/client_app/client_app_handle.dart';
 import 'package:client_test_support/src/client_app/client_app_session_end.dart';
 import 'package:client_test_support/src/client_app/client_app_shell_finders.dart';
 import 'package:client_test_support/src/client_app/client_app_sign_in.dart';
@@ -227,7 +227,7 @@ void main() {
         await signInThroughTheApp(tester);
 
         await tapAlertAction(tester, l10n.pendingActionCancel);
-        await settleApp(tester, seconds: 2);
+        await settleApp(tester);
 
         expect(app.shows(EventEditorRoute.name), isFalse);
         expect(app.shows(ChatRoute.name), isFalse);
@@ -274,7 +274,7 @@ void main() {
         const PendingAction(type: PendingAction.createEventType),
       );
 
-      await signInThroughTheApp(tester, account: ClientViewer.banned());
+      await signInThroughTheApp(tester, account: const ClientViewer.banned());
 
       expect(app.shows('AccountRestrictedRoute'), isTrue);
       expect(app.shows(EventEditorRoute.name), isFalse);

@@ -4,11 +4,9 @@ import 'package:client_app/app/app.dart';
 import 'package:client_app/gen/l10n/client_app_localizations.dart';
 import 'package:client_app/src/common/presentation/widgets/client_main_navigation_bar.dart';
 import 'package:client_auth/client_auth.dart';
-import 'package:client_chats/client_chats.dart';
 import 'package:client_events/client_events.dart';
-import 'package:client_profile/client_profile.dart';
 import 'package:client_test_support/client_test_support.dart';
-import 'package:client_test_support/src/client_app/client_app_pump.dart';
+import 'package:client_test_support/src/client_app/client_app_handle.dart';
 import 'package:client_test_support/src/client_app/client_app_shell_finders.dart';
 import 'package:client_test_support/src/client_app/client_app_sign_in.dart';
 import 'package:core/core.dart';
@@ -367,7 +365,7 @@ void main() {
         viewer: const ClientViewer.signedIn(),
         seed: (_) async {
           sl<FakeChatWorld>()
-            ..seedChat(eventId: 'e-1')
+            ..seedChat()
             ..addMessage('e-1', 'Hello')
             ..addMessage('e-1', 'Anyone there?');
         },

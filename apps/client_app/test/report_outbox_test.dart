@@ -153,7 +153,7 @@ void main() {
     await resume(tester);
     expect(flushes, 1, reason: 'one run at a time');
 
-    gate!.complete(['R-7']);
+    gate?.complete(['R-7']);
     await tester.pump();
     expect(announced, [
       ['R-7'],
@@ -168,7 +168,7 @@ void main() {
     tester,
   ) async {
     var calls = 0;
-    final failing = _track(
+    _track(
       ReportOutbox(
         isSignedIn: () => true,
         flush: () async {
@@ -178,9 +178,7 @@ void main() {
         },
         onSent: announced.add,
       ),
-    );
-
-    failing.start();
+    ).start();
     await tester.pump();
     expect(announced, isEmpty);
 

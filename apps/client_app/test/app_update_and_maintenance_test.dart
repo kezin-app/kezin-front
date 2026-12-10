@@ -3,8 +3,8 @@ import 'package:client_app/gen/l10n/client_app_localizations.dart';
 import 'package:client_app/src/common/presentation/widgets/client_main_navigation_bar.dart';
 import 'package:client_test_support/client_test_support.dart';
 import 'package:client_test_support/src/client_app/client_app_config.dart';
+import 'package:client_test_support/src/client_app/client_app_handle.dart';
 import 'package:client_test_support/src/client_app/client_app_loading.dart';
-import 'package:client_test_support/src/client_app/client_app_pump.dart';
 import 'package:client_test_support/src/client_app/client_app_shell_finders.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
@@ -23,6 +23,11 @@ FakeStoreOpener get _opener => sl<FakeStoreOpener>();
 
 /// Almaty is UTC+5 all year (BRQ-01 S9).
 DateTime _almaty(DateTime utc) => utc.toUtc().add(const Duration(hours: 5));
+
+/// "10 Dec 20:00" in [tag].
+String _dateTime(DateTime almaty, String tag) =>
+    '${DateFormat.MMMd(tag).format(almaty)} '
+    '${DateFormat.Hm(tag).format(almaty)}';
 
 Finder _banner() => find.byType(KezinBanner);
 
@@ -124,7 +129,7 @@ void main() {
     // for five minutes below the fake, so a widget test cannot change it.
     testWidgets('dismissing hides it for this version, also after the app '
         'returns to the foreground (A23)', (tester) async {
-      await _pump(tester, appConfig(update: 'optional', latest: '1.4.0'));
+      await _pump(tester, appConfig(update: 'optional'));
 
       await tapClearOfDock(
         tester,
@@ -264,8 +269,8 @@ void main() {
       final end = _almaty(window.endsAt);
       expect(start.day == end.day, isFalse);
       final title = l10n.maintenanceBannerTitleMultiDay(
-        '${DateFormat.MMMd('en').format(start)} ${DateFormat.Hm('en').format(start)}',
-        '${DateFormat.MMMd('en').format(end)} ${DateFormat.Hm('en').format(end)}',
+        _dateTime(start, 'en'),
+        _dateTime(end, 'en'),
       );
       expect(find.text(title), findsOneWidget);
     });
@@ -327,9 +332,7 @@ void main() {
         final tag = locale.toLanguageTag();
         expect(
           find.text(
-            l10n.maintenanceBlockingTitle(
-              '${DateFormat.MMMd(tag).format(end)} ${DateFormat.Hm(tag).format(end)}',
-            ),
+            l10n.maintenanceBlockingTitle(_dateTime(end, tag)),
           ),
           findsOneWidget,
         );

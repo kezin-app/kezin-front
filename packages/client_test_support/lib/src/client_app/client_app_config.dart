@@ -2,8 +2,8 @@
 // ignore_for_file: implementation_imports
 
 import 'package:client_auth/src/features/app_update/data/api/kezin_app_config_api.dart';
-import 'package:client_test_support/src/client_app/client_app_pump.dart';
-import 'package:client_test_support/src/client_app/client_app_session_end.dart';
+import 'package:client_test_support/src/client_app/client_app_handle.dart';
+import 'package:client_test_support/src/client_app/session_end_http_adapter.dart';
 import 'package:client_test_support/src/client_auth/fake_app_config_remote_data_source.dart';
 import 'package:core/core.dart';
 import 'package:flutter_test/flutter_test.dart';

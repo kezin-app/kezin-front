@@ -2,13 +2,12 @@ import 'package:client_app/app/app.dart';
 import 'package:client_app/gen/l10n/client_app_localizations.dart';
 import 'package:client_test_support/client_test_support.dart';
 import 'package:client_test_support/src/client_app/client_app_config.dart';
-import 'package:client_test_support/src/client_app/client_app_pump.dart';
+import 'package:client_test_support/src/client_app/client_app_handle.dart';
 import 'package:client_test_support/src/client_app/client_app_session_end.dart';
 import 'package:client_test_support/src/client_app/client_app_shell_finders.dart';
 import 'package:client_test_support/src/client_app/client_app_sign_in.dart';
-import 'package:design_system/design_system.dart';
 import 'package:core/core.dart';
-import 'package:flutter/widgets.dart';
+import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/shared.dart';
 
@@ -125,7 +124,7 @@ void main() {
       blockedUntil: DateTime.now().add(const Duration(days: 20)),
       appealCaseId: 'case-1',
     ),
-    ClientViewer.banned(reason: _longReason, appealCaseId: 'case-2'),
+    const ClientViewer.banned(reason: _longReason, appealCaseId: 'case-2'),
     ClientViewer.deletionPending(dueOn: DateTime(2026, 12, 24)),
     const ClientViewer.deleted(),
   ]) {
