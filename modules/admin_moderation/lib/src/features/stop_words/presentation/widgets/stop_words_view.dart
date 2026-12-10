@@ -111,7 +111,10 @@ class StopWordsView extends StatelessWidget {
       return const Center(child: AdminNotAvailableState());
     }
     final offline = failure is NoConnectionFailure;
+    // A load over shown rows is a refresh: its progress is the Refresh
+    // button's loading state; only an empty table shows its own.
     final loading = state.status.isLoading;
+    final refreshing = loading && state.items.isNotEmpty;
     final format = StopWordFormatter(l10n);
     final sorted = switch (state.sortKey) {
       StopWordSortKey.term => 0,
@@ -126,7 +129,7 @@ class StopWordsView extends StatelessWidget {
         label: l10n.stopWordsTableLabel,
         child: KezinTable<StopWord>(
           rows: state.items,
-          loading: loading,
+          loading: loading && !refreshing,
           sortColumnIndex: sorted,
           sortAscending: state.ascending,
           empty: KezinTableMessage(
@@ -153,9 +156,8 @@ class StopWordsView extends StatelessWidget {
               KezinButton(
                 label: l10n.queueRefresh,
                 type: KezinButtonType.text,
-                onPressed: loading
-                    ? null
-                    : () => bloc.add(const StopWordsRefreshedEvent()),
+                loading: refreshing,
+                onPressed: () => bloc.add(const StopWordsRefreshedEvent()),
               ),
               if (state.canEdit)
                 KezinButton(

@@ -71,7 +71,10 @@ class AgeReviewsView extends StatelessWidget {
       return const Center(child: AdminNotAvailableState());
     }
     final offline = failure is NoConnectionFailure;
+    // A load over shown rows is a refresh: its progress is the Refresh
+    // button's loading state; only an empty table shows its own.
     final loading = state.status.isLoading;
+    final refreshing = loading && state.items.isNotEmpty;
     final format = AgeReviewFormatter(l10n);
     return Padding(
       padding: const EdgeInsets.all(KezinSpacing.spacing24),
@@ -81,7 +84,7 @@ class AgeReviewsView extends StatelessWidget {
         label: l10n.ageReviewsTableLabel,
         child: KezinTable<AgeReview>(
           rows: state.items,
-          loading: loading,
+          loading: loading && !refreshing,
           empty: KezinTableMessage(
             title: l10n.ageReviewsEmptyTitle,
             description: l10n.ageReviewsEmptyDescription,
@@ -106,9 +109,8 @@ class AgeReviewsView extends StatelessWidget {
               KezinButton(
                 label: l10n.queueRefresh,
                 type: KezinButtonType.text,
-                onPressed: loading
-                    ? null
-                    : () => bloc.add(const AgeReviewsRefreshedEvent()),
+                loading: refreshing,
+                onPressed: () => bloc.add(const AgeReviewsRefreshedEvent()),
               ),
             ],
             filters: [

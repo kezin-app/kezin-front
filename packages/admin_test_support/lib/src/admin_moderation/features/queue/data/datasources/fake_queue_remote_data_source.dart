@@ -12,6 +12,7 @@ import 'package:admin_test_support/src/admin_moderation/common/data/fakes/fake_c
 import 'package:admin_test_support/src/admin_moderation/common/data/fakes/fake_event_reviews.dart';
 import 'package:admin_test_support/src/admin_moderation/common/data/fakes/fake_registered_cases.dart';
 import 'package:admin_test_support/src/admin_moderation/common/data/fakes/fake_report_seed.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:flutter/foundation.dart';
 
 /// A seeded test double for `admin_reports_list_queue` until the reports
@@ -71,11 +72,15 @@ class FakeQueueRemoteDataSource implements QueueRemoteDataSource {
   final FakeAppeals _appeals;
   final FakeRegisteredCases _registered;
 
+  /// The operation a test holds, counts or fails with `FakeCallControl`.
+  static const listOp = 'moderation_queue.list';
+
   static const _path = '/v1/admin/reports/queue';
   @override
   Future<AdminReportQueueItemPageResponse> listQueue(
     QueueRemoteRequest request,
   ) async {
+    await FakeCallControl.instance.enter(listOp);
     if (delay > Duration.zero) await Future<void>.delayed(delay);
     const keys = {'legal_due_at', 'target_due_at', 'created_at', 'severity'};
     if (!keys.contains(request.sortKey)) {

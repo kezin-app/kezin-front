@@ -4,6 +4,7 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_moderation/src/features/staff_alerts/web_push/data/datasources/staff_push_token_remote_data_source.dart';
 import 'package:admin_test_support/src/admin_api/testing/fake_admin_api_error.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:shared/admin_navigation.dart';
 
 /// A seeded test double for the staff push token operations until the
@@ -17,6 +18,10 @@ class FakeStaffPushTokenRemoteDataSource
 
   final AdminStaffSessionContract _session;
 
+  /// The operations a test holds, counts or fails with `FakeCallControl`.
+  static const registerOp = 'staff_push_token.register';
+  static const unregisterOp = 'staff_push_token.unregister';
+
   static const _path = '/v1/admin/notifications/push-tokens/current';
 
   /// The token held by each staff member, by staff id.
@@ -27,6 +32,7 @@ class FakeStaffPushTokenRemoteDataSource
 
   @override
   Future<AdminStaffPushTokenResponse> register(String token) async {
+    await FakeCallControl.instance.enter(registerOp);
     final staff = _session.currentStaff;
     if (staff == null) {
       throw fakeAdminApiError(
@@ -55,6 +61,7 @@ class FakeStaffPushTokenRemoteDataSource
 
   @override
   Future<void> unregister() async {
+    await FakeCallControl.instance.enter(unregisterOp);
     final staff = _session.currentStaff;
     if (staff == null) {
       throw fakeAdminApiError(
