@@ -194,7 +194,7 @@ class _Consequences extends StatelessWidget {
 }
 
 /// The sticky actions (Figma `Последствия удаления`): the destructive Delete
-/// and a text button that offers the data export first (S5 step 1, S6).
+/// (S5 step 1).
 class _DeleteActions extends StatelessWidget {
   const _DeleteActions({required this.deleting, required this.onDelete});
 
@@ -213,27 +213,11 @@ class _DeleteActions extends StatelessWidget {
             horizontal: KezinSpacing.spacing16,
             vertical: KezinSpacing.spacing12,
           ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KezinSpacing.spacing8,
-            children: [
-              KezinButton(
-                label: l10n.deleteAccountAction,
-                tone: KezinActionTone.destructive,
-                loading: deleting,
-                onPressed: deleting ? null : onDelete,
-              ),
-              KezinButton(
-                label: l10n.deleteAccountDownloadFirst,
-                type: KezinButtonType.text,
-                onPressed: deleting
-                    ? null
-                    : () => unawaited(
-                        context.router.pushPath(ClientProfilePaths.dataExport),
-                      ),
-              ),
-            ],
+          child: KezinButton(
+            label: l10n.deleteAccountAction,
+            tone: KezinActionTone.destructive,
+            loading: deleting,
+            onPressed: deleting ? null : onDelete,
           ),
         ),
       ),

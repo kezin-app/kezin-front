@@ -722,9 +722,6 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
       'Everything waiting for an answer: appeals, join requests, data exports and complaints.';
 
   @override
-  String get deleteAccountDownloadFirst => 'Download my data first';
-
-  @override
   String get dataExportContentsHeader => 'What will be in the file';
 
   @override

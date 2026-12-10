@@ -859,10 +859,6 @@
   "@myRequestsIntro": {
     "description": "Intro under the title of My requests (BRQ-02 S8)."
   },
-  "deleteAccountDownloadFirst": "Download my data first",
-  "@deleteAccountDownloadFirst": {
-    "description": "Text button that opens the data export from the account deletion screen."
-  },
   "dataExportContentsHeader": "What will be in the file",
   "@dataExportContentsHeader": {
     "description": "Header of the list of the export contents (BRQ-02 S6 step 1)."

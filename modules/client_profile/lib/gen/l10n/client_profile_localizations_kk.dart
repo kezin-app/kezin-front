@@ -715,10 +715,7 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
 
   @override
   String get myRequestsIntro =>
-      'Жауап күтіп тұрғанның бәрі: апелляциялар, кездесуге өтінімдер, деректер выгрузкасы және шағымдар.';
-
-  @override
-  String get deleteAccountDownloadFirst => 'Алдымен деректерімді жүктеу';
+      'Жауап күтіп тұрғанның бәрі: апелляциялар, кездесуге өтінімдер, деректерді жүктеп алу және шағымдар.';
 
   @override
   String get dataExportContentsHeader => 'Файлда не болады';

@@ -735,9 +735,6 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
       'Всё, что ждёт ответа: апелляции, заявки на встречи, выгрузка данных и жалобы.';
 
   @override
-  String get deleteAccountDownloadFirst => 'Сначала скачать мои данные';
-
-  @override
   String get dataExportContentsHeader => 'Что будет в файле';
 
   @override

@@ -1286,12 +1286,6 @@ abstract class ClientProfileLocalizations {
   /// **'Everything waiting for an answer: appeals, join requests, data exports and complaints.'**
   String get myRequestsIntro;
 
-  /// Text button that opens the data export from the account deletion screen.
-  ///
-  /// In en, this message translates to:
-  /// **'Download my data first'**
-  String get deleteAccountDownloadFirst;
-
   /// Header of the list of the export contents (BRQ-02 S6 step 1).
   ///
   /// In en, this message translates to:

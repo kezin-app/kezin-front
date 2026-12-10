@@ -273,7 +273,6 @@
   "profileEditorDone": "Готово",
   "profileEditorAdd": "Добавить",
   "myRequestsIntro": "Всё, что ждёт ответа: апелляции, заявки на встречи, выгрузка данных и жалобы.",
-  "deleteAccountDownloadFirst": "Сначала скачать мои данные",
   "dataExportContentsHeader": "Что будет в файле",
   "dataExportContentProfile": "Профиль и согласия",
   "dataExportContentEvents": "Встречи",
