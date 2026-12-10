@@ -23,13 +23,9 @@ class FakeRequest {
     this.replyOutcome,
     this.actions = const [],
     this.timeline = const [],
-    this.refs = const api.RequestRefs(
-      eventId: null,
-      participationId: null,
-      exportId: null,
-      caseId: null,
-      decisionId: null,
-    ),
+    this.eventId,
+    this.exportId,
+    this.caseId,
   });
 
   final String id;
@@ -53,7 +49,11 @@ class FakeRequest {
   /// The status steps: `(statusDetail, occurredAt, note)`.
   final List<({String statusDetail, DateTime occurredAt, String? note})>
   timeline;
-  final api.RequestRefs refs;
+
+  /// The ids in the owning modules an action needs (`RequestRefs`).
+  final String? eventId;
+  final String? exportId;
+  final String? caseId;
 }
 
 /// `requests_get_summary`, `requests_list_requests` and
@@ -171,7 +171,13 @@ class FakeRequestsRemoteDataSource implements RequestsRemoteDataSource {
         for (final a in r.actions)
           api.RequestAction(kind: a.kind, availableUntil: a.availableUntil),
       ],
-      refs: r.refs,
+      refs: api.RequestRefs(
+        eventId: r.eventId,
+        participationId: null,
+        exportId: r.exportId,
+        caseId: r.caseId,
+        decisionId: null,
+      ),
     );
   }
 }

@@ -220,7 +220,7 @@ class _Detail extends StatelessWidget {
   }
 }
 
-class _ActionButton extends StatelessWidget {
+class _ActionButton extends StatefulWidget {
   const _ActionButton({
     required this.handler,
     required this.refs,
@@ -231,11 +231,21 @@ class _ActionButton extends StatelessWidget {
   final RequestActionRefs refs;
   final DateTime? availableUntil;
 
+  @override
+  State<_ActionButton> createState() => _ActionButtonState();
+}
+
+class _ActionButtonState extends State<_ActionButton> {
+  /// The handler runs: its button shows the loading state and a second tap
+  /// is ignored.
+  bool _running = false;
+
   Future<void> _run(BuildContext context) async {
     final bloc = context.read<RequestDetailBloc>();
+    setState(() => _running = true);
     var changed = false;
     try {
-      changed = await handler.run(context, refs);
+      changed = await widget.handler.run(context, widget.refs);
     } on Object {
       if (context.mounted) {
         KezinSnackbar.show(
@@ -244,6 +254,8 @@ class _ActionButton extends StatelessWidget {
           tone: KezinSnackbarTone.error,
         );
       }
+    } finally {
+      if (mounted) setState(() => _running = false);
     }
     if (changed) bloc.add(const RequestDetailEvent.started());
   }
@@ -252,7 +264,7 @@ class _ActionButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final locale = Localizations.localeOf(context).toLanguageTag();
-    final until = availableUntil;
+    final until = widget.availableUntil;
     return Padding(
       padding: const EdgeInsets.only(top: KezinSpacing.spacing24),
       child: Column(
@@ -260,8 +272,9 @@ class _ActionButton extends StatelessWidget {
         spacing: KezinSpacing.spacing8,
         children: [
           KezinButton(
-            label: handler.label(context),
-            onPressed: () => unawaited(_run(context)),
+            label: widget.handler.label(context),
+            loading: _running,
+            onPressed: _running ? null : () => unawaited(_run(context)),
           ),
           if (until != null)
             Text(
