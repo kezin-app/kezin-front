@@ -362,6 +362,25 @@ void main() {
     });
   });
 
+  testWidgets('"Refresh": loading on its button, success', (tester) async {
+    await _pump(tester);
+    await expectActionLoadsOnItsButton(
+      tester,
+      button: find.widgetWithText(KezinButton, _l10n.queueRefresh),
+      operation: _list,
+    );
+  });
+
+  testWidgets('"Refresh": loading on its button, failure', (tester) async {
+    await _pump(tester);
+    await expectActionLoadsOnItsButton(
+      tester,
+      button: find.widgetWithText(KezinButton, _l10n.queueRefresh),
+      operation: _list,
+      failWith: (statusCode: 500, errorCode: 'INTERNAL_ERROR'),
+    );
+  });
+
   testWidgets('the page meets WCAG 2.2 AA', (tester) async {
     await _pump(tester, role: AdminStaffRole.admin);
     await expectMeetsWcagAa(tester);

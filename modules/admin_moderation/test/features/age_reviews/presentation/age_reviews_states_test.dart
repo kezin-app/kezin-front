@@ -239,6 +239,33 @@ void main() {
     expect(find.text(l10n.ageReviewErrorAlreadyDecided), findsOneWidget);
   });
 
+  testWidgets('"Refresh": loading on its button, success', (tester) async {
+    await pumpModerationScreen(
+      tester,
+      role: AdminStaffRole.admin,
+      path: _path,
+    );
+    await expectActionLoadsOnItsButton(
+      tester,
+      button: find.widgetWithText(KezinButton, l10n.queueRefresh),
+      operation: _list,
+    );
+  });
+
+  testWidgets('"Refresh": loading on its button, failure', (tester) async {
+    await pumpModerationScreen(
+      tester,
+      role: AdminStaffRole.admin,
+      path: _path,
+    );
+    await expectActionLoadsOnItsButton(
+      tester,
+      button: find.widgetWithText(KezinButton, l10n.queueRefresh),
+      operation: _list,
+      failWith: (statusCode: 500, errorCode: 'INTERNAL_ERROR'),
+    );
+  });
+
   testWidgets('the page meets WCAG 2.2 AA', (tester) async {
     await pumpModerationScreen(
       tester,
