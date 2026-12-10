@@ -4,6 +4,7 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_moderation/src/features/stop_words/data/datasources/stop_word_remote_data_source.dart';
 import 'package:admin_test_support/src/admin_api/testing/fake_admin_api_error.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared/admin_navigation.dart';
@@ -37,6 +38,12 @@ class FakeStopWordRemoteDataSource implements StopWordRemoteDataSource {
   List<AdminReportStopWord> _words;
   int _nextId = 100;
 
+  /// The operations a test holds, counts or fails with `FakeCallControl`.
+  static const listOp = 'stop_words.list';
+  static const createOp = 'stop_words.create';
+  static const updateOp = 'stop_words.update';
+  static const archiveOp = 'stop_words.archive';
+
   static const _path = '/v1/admin/reports/stop-words';
   static const _staffFallback = AdminReportStaffRef(
     userId: 'fake-staff-moderator',
@@ -57,7 +64,7 @@ class FakeStopWordRemoteDataSource implements StopWordRemoteDataSource {
     AdminReportStopWordLanguage? language,
     AdminReportStopWordSeverity? severity,
   }) async {
-    await _wait();
+    await _wait(listOp);
     if (!const ['term', 'added_at', 'updated_at'].contains(sortKey)) {
       throw _error(422, 'INVALID_SORT_KEY', 'GET');
     }
@@ -104,7 +111,7 @@ class FakeStopWordRemoteDataSource implements StopWordRemoteDataSource {
   Future<AdminReportStopWord> create(
     AdminReportStopWordCreateRequest body,
   ) async {
-    await _wait();
+    await _wait(createOp);
     final term = body.term.trim();
     if (term.isEmpty || term.length > 100) {
       throw _error(422, 'VALIDATION_ERROR', 'POST');
@@ -133,7 +140,7 @@ class FakeStopWordRemoteDataSource implements StopWordRemoteDataSource {
     required String stopWordId,
     required AdminReportStopWordUpdateRequest body,
   }) async {
-    await _wait();
+    await _wait(updateOp);
     final index = _indexOf(stopWordId, 'PATCH');
     final word = _words[index];
     if (word.state == AdminReportStopWordState.archived) {
@@ -171,7 +178,7 @@ class FakeStopWordRemoteDataSource implements StopWordRemoteDataSource {
     required String stopWordId,
     required AdminReportReasonRequest body,
   }) async {
-    await _wait();
+    await _wait(archiveOp);
     final index = _indexOf(stopWordId, 'POST');
     final word = _words[index];
     if (word.state == AdminReportStopWordState.archived) {
@@ -198,7 +205,8 @@ class FakeStopWordRemoteDataSource implements StopWordRemoteDataSource {
     return archived;
   }
 
-  Future<void> _wait() async {
+  Future<void> _wait(String operation) async {
+    await FakeCallControl.instance.enter(operation);
     if (delay > Duration.zero) await Future<void>.delayed(delay);
   }
 

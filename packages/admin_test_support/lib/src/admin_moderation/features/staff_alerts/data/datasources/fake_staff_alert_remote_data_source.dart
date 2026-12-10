@@ -4,6 +4,7 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_moderation/src/features/staff_alerts/data/datasources/staff_alert_remote_data_source.dart';
 import 'package:admin_test_support/src/admin_api/testing/fake_admin_api_error.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared/admin_navigation.dart';
@@ -36,6 +37,10 @@ class FakeStaffAlertRemoteDataSource implements StaffAlertRemoteDataSource {
   /// The alerts a staff member has read, by staff id.
   final Map<String, Map<String, DateTime>> _read = {};
 
+  /// The operations a test holds, counts or fails with `FakeCallControl`.
+  static const listOp = 'staff_alerts.list';
+  static const markReadOp = 'staff_alerts.mark_read';
+
   static const _path = '/v1/admin/notifications/staff-alerts';
 
   /// The id of an alert addressed to every role, for tests and the demo.
@@ -47,6 +52,7 @@ class FakeStaffAlertRemoteDataSource implements StaffAlertRemoteDataSource {
     required int limit,
     required bool unreadOnly,
   }) async {
+    await FakeCallControl.instance.enter(listOp);
     if (delay > Duration.zero) await Future<void>.delayed(delay);
     final staff = _session.currentStaff;
     if (staff == null) throw _error(401, 'UNAUTHORIZED', 'GET', _path);
@@ -76,6 +82,7 @@ class FakeStaffAlertRemoteDataSource implements StaffAlertRemoteDataSource {
 
   @override
   Future<AdminStaffAlert> markRead(String alertId) async {
+    await FakeCallControl.instance.enter(markReadOp);
     if (delay > Duration.zero) await Future<void>.delayed(delay);
     final staff = _session.currentStaff;
     final path = '$_path/$alertId/read';

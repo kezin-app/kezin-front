@@ -4,6 +4,7 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_moderation/src/features/age_reviews/data/datasources/age_review_remote_data_source.dart';
 import 'package:admin_test_support/src/admin_api/testing/fake_admin_api_error.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared/admin_navigation.dart';
@@ -35,6 +36,10 @@ class FakeAgeReviewRemoteDataSource implements AgeReviewRemoteDataSource {
   final Duration delay;
   List<AdminAgeReview> _reviews;
 
+  /// The operations a test holds, counts or fails with `FakeCallControl`.
+  static const listOp = 'age_reviews.list';
+  static const decideOp = 'age_reviews.decide';
+
   static const _path = '/v1/admin/age-reviews';
   static const _staffFallback = AdminStaffRef(
     userId: 'fake-staff-moderator',
@@ -51,6 +56,7 @@ class FakeAgeReviewRemoteDataSource implements AgeReviewRemoteDataSource {
     required int limit,
     AdminUsersListAgeReviewsStatus? status,
   }) async {
+    await FakeCallControl.instance.enter(listOp);
     if (delay > Duration.zero) await Future<void>.delayed(delay);
     final filtered = [
       for (final review in _reviews)
@@ -78,6 +84,7 @@ class FakeAgeReviewRemoteDataSource implements AgeReviewRemoteDataSource {
     required String reviewId,
     required AdminAgeReviewDecisionRequest body,
   }) async {
+    await FakeCallControl.instance.enter(decideOp);
     if (delay > Duration.zero) await Future<void>.delayed(delay);
     final index = _reviews.indexWhere((review) => review.reviewId == reviewId);
     if (index < 0) throw _error(404, 'ADMIN_AGE_REVIEW_NOT_FOUND');
