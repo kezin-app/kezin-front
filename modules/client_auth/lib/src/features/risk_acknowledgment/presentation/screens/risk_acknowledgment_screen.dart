@@ -66,7 +66,23 @@ class RiskAcknowledgmentScreen extends StatelessWidget
             },
             onBack: decline,
           ),
+          // The actions sit in the bottom bar, so a Snackbar about them
+          // floats above them instead of hiding the buttons.
+          bottomNavigationBar: state.loadStatus is SuccessStateStatus
+              ? SafeArea(
+                  child: RiskAcknowledgmentActions(
+                    checked: state.checked,
+                    submitting: state.submitStatus is LoadingStateStatus,
+                    onContinue: () =>
+                        context.read<RiskAcknowledgmentBloc>().add(
+                          const RiskAcknowledgmentEvent.submitted(),
+                        ),
+                    onDecline: decline,
+                  ),
+                )
+              : null,
           body: SafeArea(
+            bottom: false,
             child: switch (state.loadStatus) {
               SuccessStateStatus() => RiskAcknowledgmentContent(
                 kind: _kind,
@@ -77,10 +93,6 @@ class RiskAcknowledgmentScreen extends StatelessWidget
                     context.read<RiskAcknowledgmentBloc>().add(
                       RiskAcknowledgmentEvent.checkChanged(checked: checked),
                     ),
-                onContinue: () => context.read<RiskAcknowledgmentBloc>().add(
-                  const RiskAcknowledgmentEvent.submitted(),
-                ),
-                onDecline: decline,
               ),
               ErrorStateStatus(:final failure) => KezinAnswerPage(
                 status: failure is NoConnectionFailure

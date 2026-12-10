@@ -5,10 +5,10 @@ import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
-/// The text, the document links, the required checkbox and the two actions
-/// of the risk acknowledgment (BRQ-01 S6.1, S6.2, R14, A21). The checkbox is
-/// never pre-ticked; Continue stays disabled until it is ticked, and shows
-/// its loading state while the acceptance is stored.
+/// The text, the document links and the required checkbox of the risk
+/// acknowledgment (BRQ-01 S6.1, S6.2, R14, A21). The checkbox is never
+/// pre-ticked. The two actions are [RiskAcknowledgmentActions], in the bottom
+/// bar of the screen, so a Snackbar about them floats above them.
 class RiskAcknowledgmentContent extends StatelessWidget {
   const RiskAcknowledgmentContent({
     required this.kind,
@@ -16,8 +16,6 @@ class RiskAcknowledgmentContent extends StatelessWidget {
     required this.checked,
     required this.submitting,
     required this.onCheckChanged,
-    required this.onContinue,
-    required this.onDecline,
     super.key,
   });
 
@@ -26,8 +24,6 @@ class RiskAcknowledgmentContent extends StatelessWidget {
   final bool checked;
   final bool submitting;
   final ValueChanged<bool> onCheckChanged;
-  final VoidCallback onContinue;
-  final VoidCallback onDecline;
 
   @override
   Widget build(BuildContext context) {
@@ -35,89 +31,104 @@ class RiskAcknowledgmentContent extends StatelessWidget {
     final scheme = context.kezinColors;
     final text = context.kezinText;
     final organizer = kind == AcknowledgmentKind.organizer;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Expanded(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(KezinSpacing.spacing16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing16,
-              children: [
-                Semantics(
-                  header: true,
-                  child: Text(
-                    l10n.riskAckHeadline,
-                    style: text.headlineSmall?.copyWith(
-                      color: scheme.onSurface,
-                    ),
-                  ),
-                ),
-                Text(
-                  organizer ? l10n.riskAckOrganizerBody : l10n.riskAckBody,
-                  style: text.bodyLarge?.copyWith(color: scheme.onSurface),
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: KezinSpacing.spacing8,
-                  children: [
-                    LegalDocumentLink(
-                      label: l10n.registrationTermsLink,
-                      title: l10n.registrationTermsLink,
-                      summary: l10n.registrationTermsSummary,
-                      documentType: 'terms_of_service',
-                    ),
-                    LegalDocumentLink(
-                      label: l10n.riskAckCommunityRulesLink,
-                      title: l10n.riskAckCommunityRulesLink,
-                      summary: l10n.riskAckCommunityRulesSummary,
-                      documentType: 'community_rules',
-                    ),
-                    if (organizer)
-                      LegalDocumentLink(
-                        label: l10n.riskAckOrganizerTermsLink,
-                        title: l10n.riskAckOrganizerTermsLink,
-                        summary: l10n.riskAckOrganizerTermsSummary,
-                        documentType: 'organizer_terms',
-                      ),
-                  ],
-                ),
-                KezinCheckbox(
-                  selection: checked
-                      ? KezinCheckboxSelection.checked
-                      : KezinCheckboxSelection.unchecked,
-                  label: l10n.riskAckCheckboxLabel,
-                  description: l10n.riskAckCheckboxDescription,
-                  availability: submitting
-                      ? KezinFieldAvailability.disabled
-                      : KezinFieldAvailability.enabled,
-                  onChanged: onCheckChanged,
-                ),
-              ],
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(KezinSpacing.spacing16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: KezinSpacing.spacing16,
+        children: [
+          Semantics(
+            header: true,
+            child: Text(
+              l10n.riskAckHeadline,
+              style: text.headlineSmall?.copyWith(color: scheme.onSurface),
             ),
           ),
-        ),
-        Padding(
-          padding: const EdgeInsets.all(KezinSpacing.spacing16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+          Text(
+            organizer ? l10n.riskAckOrganizerBody : l10n.riskAckBody,
+            style: text.bodyLarge?.copyWith(color: scheme.onSurface),
+          ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             spacing: KezinSpacing.spacing8,
             children: [
-              KezinButton(
-                label: l10n.riskAckContinue,
-                loading: submitting,
-                onPressed: checked ? onContinue : null,
+              LegalDocumentLink(
+                label: l10n.registrationTermsLink,
+                title: l10n.registrationTermsLink,
+                summary: l10n.registrationTermsSummary,
+                documentType: 'terms_of_service',
               ),
-              KezinButton(
-                label: l10n.riskAckDecline,
-                type: KezinButtonType.text,
-                onPressed: submitting ? null : onDecline,
+              LegalDocumentLink(
+                label: l10n.riskAckCommunityRulesLink,
+                title: l10n.riskAckCommunityRulesLink,
+                summary: l10n.riskAckCommunityRulesSummary,
+                documentType: 'community_rules',
               ),
+              if (organizer)
+                LegalDocumentLink(
+                  label: l10n.riskAckOrganizerTermsLink,
+                  title: l10n.riskAckOrganizerTermsLink,
+                  summary: l10n.riskAckOrganizerTermsSummary,
+                  documentType: 'organizer_terms',
+                ),
             ],
           ),
-        ),
-      ],
+          KezinCheckbox(
+            selection: checked
+                ? KezinCheckboxSelection.checked
+                : KezinCheckboxSelection.unchecked,
+            label: l10n.riskAckCheckboxLabel,
+            description: l10n.riskAckCheckboxDescription,
+            availability: submitting
+                ? KezinFieldAvailability.disabled
+                : KezinFieldAvailability.enabled,
+            onChanged: onCheckChanged,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Continue and Not now of the risk acknowledgment (BRQ-01 S6.3, A21):
+/// Continue stays disabled until the box is ticked and shows its loading
+/// state while the acceptance is stored; Not now is disabled meanwhile.
+class RiskAcknowledgmentActions extends StatelessWidget {
+  const RiskAcknowledgmentActions({
+    required this.checked,
+    required this.submitting,
+    required this.onContinue,
+    required this.onDecline,
+    super.key,
+  });
+
+  final bool checked;
+  final bool submitting;
+  final VoidCallback onContinue;
+  final VoidCallback onDecline;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Padding(
+      padding: const EdgeInsets.all(KezinSpacing.spacing16),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: KezinSpacing.spacing8,
+        children: [
+          KezinButton(
+            label: l10n.riskAckContinue,
+            loading: submitting,
+            onPressed: checked ? onContinue : null,
+          ),
+          KezinButton(
+            label: l10n.riskAckDecline,
+            type: KezinButtonType.text,
+            onPressed: submitting ? null : onDecline,
+          ),
+        ],
+      ),
     );
   }
 }

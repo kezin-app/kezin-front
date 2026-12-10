@@ -46,51 +46,47 @@ class RegistrationStepLayout extends StatelessWidget {
         showBack: onBack == null ? null : true,
         onBack: onBack,
       ),
+      // The action sits in the bottom bar, so a Snackbar about it floats
+      // above it instead of hiding the button the person taps to retry.
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            KezinSpacing.spacing16,
+            0,
+            KezinSpacing.spacing16,
+            KezinSpacing.spacing24,
+          ),
+          child: action,
+        ),
+      ),
       body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: KezinSpacing.spacing16,
-                  vertical: KezinSpacing.spacing24,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: spacing,
-                  children: [
-                    KezinStepIndicator(count: steps, currentIndex: step - 1),
-                    Semantics(
-                      header: true,
-                      child: Text(
-                        headline,
-                        style: text.headlineSmall?.copyWith(
-                          color: scheme.onSurface,
-                        ),
-                      ),
-                    ),
-                    Text(
-                      description,
-                      style: text.bodyMedium?.copyWith(
-                        color: scheme.onSurfaceVariant,
-                      ),
-                    ),
-                    ...children,
-                  ],
+        bottom: false,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(
+            horizontal: KezinSpacing.spacing16,
+            vertical: KezinSpacing.spacing24,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: spacing,
+            children: [
+              KezinStepIndicator(count: steps, currentIndex: step - 1),
+              Semantics(
+                header: true,
+                child: Text(
+                  headline,
+                  style: text.headlineSmall?.copyWith(color: scheme.onSurface),
                 ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                KezinSpacing.spacing16,
-                0,
-                KezinSpacing.spacing16,
-                KezinSpacing.spacing24,
+              Text(
+                description,
+                style: text.bodyMedium?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                ),
               ),
-              child: action,
-            ),
-          ],
+              ...children,
+            ],
+          ),
         ),
       ),
     );

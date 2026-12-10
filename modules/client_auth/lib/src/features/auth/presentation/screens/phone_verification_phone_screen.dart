@@ -135,61 +135,59 @@ class _PhoneVerificationPhoneScreenState
             showBack: true,
             onBack: () => context.finishPhoneVerification(verified: false),
           ),
+          // The button sits in the bottom bar, so a Snackbar about it floats
+          // above it instead of hiding the button the person taps to retry.
+          bottomNavigationBar: SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(
+                KezinSpacing.spacing16,
+                0,
+                KezinSpacing.spacing16,
+                KezinSpacing.spacing16,
+              ),
+              child: KezinButton(
+                label: l10n.authGetCode,
+                loading: state.status.isLoading,
+                onPressed: _submit,
+              ),
+            ),
+          ),
           body: SafeArea(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.all(KezinSpacing.spacing16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      spacing: KezinSpacing.spacing16,
-                      children: [
-                        Semantics(
-                          header: true,
-                          child: Text(
-                            l10n.phoneVerificationHeadline,
-                            style: text.headlineSmall?.copyWith(
-                              color: scheme.onSurface,
-                            ),
-                          ),
-                        ),
-                        Text(
-                          l10n.phoneVerificationDescription,
-                          style: text.bodyMedium?.copyWith(
-                            color: scheme.onSurfaceVariant,
-                          ),
-                        ),
-                        KezinPhoneField(
-                          label: l10n.authPhoneLabel,
-                          country: _country,
-                          onCountryPressed: () => unawaited(_pickCountry()),
-                          controller: _controller,
-                          placeholder: l10n.authPhonePlaceholder,
-                          errorText: invalid ? l10n.authPhoneInvalid : null,
-                          textInputAction: TextInputAction.done,
-                          onChanged: (_) => _edited(),
-                          onSubmitted: (_) => _submit(),
-                        ),
-                      ],
+            bottom: false,
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(KezinSpacing.spacing16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: KezinSpacing.spacing16,
+                children: [
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      l10n.phoneVerificationHeadline,
+                      style: text.headlineSmall?.copyWith(
+                        color: scheme.onSurface,
+                      ),
                     ),
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    KezinSpacing.spacing16,
-                    0,
-                    KezinSpacing.spacing16,
-                    KezinSpacing.spacing16,
+                  Text(
+                    l10n.phoneVerificationDescription,
+                    style: text.bodyMedium?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
                   ),
-                  child: KezinButton(
-                    label: l10n.authGetCode,
-                    loading: state.status.isLoading,
-                    onPressed: _submit,
+                  KezinPhoneField(
+                    label: l10n.authPhoneLabel,
+                    country: _country,
+                    onCountryPressed: () => unawaited(_pickCountry()),
+                    controller: _controller,
+                    placeholder: l10n.authPhonePlaceholder,
+                    errorText: invalid ? l10n.authPhoneInvalid : null,
+                    textInputAction: TextInputAction.done,
+                    onChanged: (_) => _edited(),
+                    onSubmitted: (_) => _submit(),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         );
