@@ -1,0 +1,103 @@
+import 'dart:io';
+
+import 'package:admin_test_support/admin_test_support.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared/admin_navigation.dart';
+
+import '../../../helpers/accessibility.dart';
+import '../../../helpers/places_ui_harness.dart';
+
+/// The list lays out at the content size of the shell without an overflow or
+/// any other Flutter exception, in every interface language, with the seeded
+/// places, with the archive dialog open and in its empty and error states.
+/// `testWidgets` fails on an overflow by itself.
+void main() {
+  for (final locale in placesLocales) {
+    final l10n = placesL10n(locale);
+    final language = locale.languageCode;
+
+    testWidgets('the list lays out in $language', (tester) async {
+      await startPlacesEnvironment(AdminStaffRole.moderator);
+      await pumpPlaceList(tester, locale: locale);
+
+      expect(find.text(SeededPlaces.lake), findsOneWidget);
+      expect(find.text(l10n.placesTitle), findsOneWidget);
+    });
+
+    testWidgets('the list of Support lays out in $language', (tester) async {
+      await startPlacesEnvironment(AdminStaffRole.support);
+      await pumpPlaceList(tester, locale: locale);
+
+      expect(buttonLabeled(l10n.placesView), findsWidgets);
+    });
+
+    testWidgets('the archive dialog lays out in $language', (tester) async {
+      await startPlacesEnvironment(AdminStaffRole.moderator);
+      await pumpPlaceList(tester, locale: locale);
+      await tapVisible(
+        tester,
+        buttonSemantic(l10n.placesArchiveSemantics(SeededPlaces.lake)),
+      );
+      await settleAdmin(tester);
+      await tester.tap(dialogButton(l10n.placesArchive));
+      await tester.pump();
+
+      expect(find.text(l10n.placesReasonError), findsOneWidget);
+    });
+
+    testWidgets('the empty state lays out in $language', (
+      tester,
+    ) async {
+      await startPlacesEnvironment(AdminStaffRole.moderator);
+      seededPlaceCatalog.removeAll();
+      await pumpPlaceList(tester, locale: locale);
+      expect(find.text(l10n.placesEmptyTitle), findsOneWidget);
+    });
+
+    testWidgets('the error state lays out in $language', (tester) async {
+      await startPlacesEnvironment(AdminStaffRole.moderator);
+      FakeCallControl.instance.failNext(PlaceOps.list);
+      await pumpPlaceList(tester, locale: locale);
+      expect(find.text(l10n.placesErrorTitle), findsOneWidget);
+    });
+
+    testWidgets('the list meets WCAG 2.2 AA in $language', (tester) async {
+      await startPlacesEnvironment(AdminStaffRole.moderator);
+      await pumpPlaceList(tester, locale: locale);
+
+      await expectMeetsWcagAa(tester);
+    });
+  }
+
+  test('no text of the module uses the banned wording or a paid offer', () {
+    // Project rule 4: never «проверено», «безопасно», "checked"; BRQ-04 R13:
+    // no paid placement, promotion or ranking anywhere in the catalog.
+    final banned = [
+      'проверено',
+      'проверен',
+      'безопасно',
+      'checked',
+      'продвиж',
+      'реклам',
+      'sponsor',
+      'boost',
+      'promot',
+    ];
+    for (final code in ['en', 'ru', 'kk']) {
+      // `flutter test` runs from the workspace root or from the package.
+      final path = 'lib/l10n/admin_places_$code.arb';
+      final file = File(path).existsSync()
+          ? File(path)
+          : File('modules/admin_places/$path');
+      final arb = file.readAsStringSync();
+      final text = arb.toLowerCase();
+      for (final word in banned) {
+        // The key `placeNotConfirmed90Days` is not text; check values only.
+        final values = RegExp(
+          r'"[^"@][^"]*":\s*"((?:[^"\\]|\\.)*)"',
+        ).allMatches(text).map((match) => match.group(1) ?? '').join(' ');
+        expect(values, isNot(contains(word)), reason: '$word in $code');
+      }
+    }
+  });
+}

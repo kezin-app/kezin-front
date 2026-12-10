@@ -5,6 +5,7 @@ import 'package:admin_api/admin_api.dart';
 import 'package:admin_places/src/features/place_form/data/datasources/place_media_remote_data_source.dart';
 import 'package:admin_test_support/src/admin_api/testing/fake_admin_api_error.dart';
 import 'package:admin_test_support/src/admin_places/common/data/fakes/fake_place_catalog.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:dio/dio.dart';
 
 /// A seeded test double for the media operations.
@@ -27,6 +28,11 @@ class FakePlaceMediaRemoteDataSource implements PlaceMediaRemoteDataSource {
   final FakePlaceCatalog _catalog;
   final Duration delay;
 
+  /// The operations a test holds, counts or fails with `FakeCallControl`.
+  static const createUploadOp = 'place_media.create_upload';
+  static const putFileOp = 'place_media.put_file';
+  static const completeUploadOp = 'place_media.complete_upload';
+
   static const _path = '/v1/admin/media/uploads';
   static const _allowed = {'image/jpeg', 'image/png', 'image/heic'};
   final Map<String, List<int>?> _uploads = {};
@@ -36,7 +42,7 @@ class FakePlaceMediaRemoteDataSource implements PlaceMediaRemoteDataSource {
   Future<AdminMediaUploadResponse> createUpload(
     AdminMediaUploadRequest body,
   ) async {
-    await _wait();
+    await _wait(createUploadOp);
     if (!_allowed.contains(body.contentType.value)) {
       throw _error('POST', 422, 'MEDIA_UNSUPPORTED_FORMAT');
     }
@@ -56,13 +62,13 @@ class FakePlaceMediaRemoteDataSource implements PlaceMediaRemoteDataSource {
 
   @override
   Future<void> putFile(AdminMediaUploadResponse upload, List<int> bytes) async {
-    await _wait();
+    await _wait(putFileOp);
     _uploads[upload.mediaId] = bytes;
   }
 
   @override
   Future<AdminMediaObjectResponse> completeUpload(String mediaId) async {
-    await _wait();
+    await _wait(completeUploadOp);
     if (!_uploads.containsKey(mediaId)) {
       throw _error('POST', 404, 'MEDIA_NOT_FOUND');
     }
@@ -86,7 +92,8 @@ class FakePlaceMediaRemoteDataSource implements PlaceMediaRemoteDataSource {
     );
   }
 
-  Future<void> _wait() async {
+  Future<void> _wait(String operation) async {
+    await FakeCallControl.instance.enter(operation);
     if (delay > Duration.zero) await Future<void>.delayed(delay);
   }
 

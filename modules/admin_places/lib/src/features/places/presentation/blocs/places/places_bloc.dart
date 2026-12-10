@@ -15,7 +15,9 @@ part 'places_state.dart';
 class PlacesBloc extends Bloc<PlacesEvent, PlacesState> {
   PlacesBloc(this._listPlacesUseCase) : super(const PlacesState()) {
     on<PlacesStartedEvent>((event, emit) => _load(emit, state.query));
-    on<PlacesRefreshedEvent>((event, emit) => _load(emit, state.query));
+    on<PlacesRefreshedEvent>(
+      (event, emit) => _load(emit, state.query, refreshing: event.requested),
+    );
     on<PlacesPageChangedEvent>(
       (event, emit) => _load(emit, state.query.copyWith(page: event.page)),
     );
@@ -60,10 +62,20 @@ class PlacesBloc extends Bloc<PlacesEvent, PlacesState> {
     );
   }
 
-  Future<void> _load(Emitter<PlacesState> emit, PlaceListQuery query) async {
+  Future<void> _load(
+    Emitter<PlacesState> emit,
+    PlaceListQuery query, {
+    bool refreshing = false,
+  }) async {
     final id = ++_request;
     final previous = state;
-    emit(state.copyWith(status: const StateStatus.loading(), query: query));
+    emit(
+      state.copyWith(
+        status: const StateStatus.loading(),
+        query: query,
+        refreshing: refreshing,
+      ),
+    );
     final result = await _listPlacesUseCase(query);
     if (id != _request || emit.isDone) return;
     result.fold(
@@ -72,6 +84,7 @@ class PlacesBloc extends Bloc<PlacesEvent, PlacesState> {
         previous.copyWith(
           status: StateStatus.error(failure),
           query: query.copyWith(page: previous.query.page),
+          refreshing: false,
         ),
       ),
       (loaded) => emit(
@@ -82,6 +95,7 @@ class PlacesBloc extends Bloc<PlacesEvent, PlacesState> {
           totalPages: loaded.totalPages,
           totalItems: loaded.totalItems,
           canManage: loaded.canManage,
+          refreshing: false,
         ),
       ),
     );

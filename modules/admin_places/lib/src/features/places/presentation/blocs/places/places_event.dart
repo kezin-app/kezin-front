@@ -13,7 +13,14 @@ final class PlacesStartedEvent extends PlacesEvent {
 
 /// Read the current page again (after a change or a failure).
 final class PlacesRefreshedEvent extends PlacesEvent {
-  const PlacesRefreshedEvent();
+  const PlacesRefreshedEvent({this.requested = false});
+
+  /// Whether the staff member pressed Refresh, so that button shows the
+  /// loading state (an automatic reload after a change shows none).
+  final bool requested;
+
+  @override
+  List<Object?> get props => [requested];
 }
 
 final class PlacesPageChangedEvent extends PlacesEvent {
