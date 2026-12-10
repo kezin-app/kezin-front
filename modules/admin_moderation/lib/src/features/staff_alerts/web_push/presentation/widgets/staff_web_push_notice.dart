@@ -42,14 +42,17 @@ class StaffWebPushNotice extends StatelessWidget {
           child: KezinBanner(
             title: l10n.webPushOffTitle,
             message: message,
-            primaryActionLabel: canAllow && !state.busy
+            // While the prompt or the registration runs the button stays
+            // and shows it; it does not disappear.
+            primaryActionLabel: canAllow
                 ? (state.status == WebPushStatus.failed
                       ? l10n.webPushTryAgain
                       : l10n.webPushAllow)
                 : null,
-            onPrimaryAction: canAllow && !state.busy
+            onPrimaryAction: canAllow
                 ? () => push.add(const StaffWebPushAllowedEvent())
                 : null,
+            primaryActionLoading: state.busy,
           ),
         );
       },

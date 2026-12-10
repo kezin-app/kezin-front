@@ -78,6 +78,7 @@ class KezinBanner extends StatelessWidget {
     this.icon,
     this.primaryActionLabel,
     this.onPrimaryAction,
+    this.primaryActionLoading = false,
     this.secondaryActionLabel,
     this.onSecondaryAction,
     this.onClose,
@@ -101,6 +102,10 @@ class KezinBanner extends StatelessWidget {
   /// Figma `Primary Action`; null is `Show Actions=false`.
   final String? primaryActionLabel;
   final VoidCallback? onPrimaryAction;
+
+  /// The primary action runs: its button shows the loading state (the
+  /// label hides, a spinner takes its place, taps are ignored).
+  final bool primaryActionLoading;
 
   /// Figma `Secondary Action`; null is `Show Secondary Action=false`.
   final String? secondaryActionLabel;
@@ -154,6 +159,7 @@ class KezinBanner extends StatelessWidget {
         KezinButton(
           label: primaryLabel,
           onPressed: onPrimaryAction,
+          loading: primaryActionLoading,
           type: KezinButtonType.text,
           size: KezinButtonSize.small,
           expand: false,
