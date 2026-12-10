@@ -1,13 +1,28 @@
 import 'dart:ui' show Size;
 
+import 'package:flutter/foundation.dart' show TargetPlatform;
+
 /// Layer 2. Sizes in dp from the Figma "Size Usage" rules and from the
 /// base components on pages 00–03 of the Kezin file.
 abstract final class KezinSize {
   /// Minimum touch target on mobile.
   static const double touchTargetMobile = 48;
 
-  /// Minimum pointer target on web.
+  /// Minimum pointer target on web and desktop.
   static const double touchTargetWeb = 24;
+
+  /// Figma Global Rules 12, A4: the minimum target of [platform]. Touch
+  /// platforms (Android, iOS, Fuchsia, also in a mobile browser) take
+  /// [touchTargetMobile]; pointer platforms (macOS, Windows, Linux, the Web
+  /// Admin) take [touchTargetWeb] (WCAG 2.2 SC 2.5.8).
+  static double touchTargetFor(TargetPlatform platform) => switch (platform) {
+    TargetPlatform.android ||
+    TargetPlatform.iOS ||
+    TargetPlatform.fuchsia => touchTargetMobile,
+    TargetPlatform.macOS ||
+    TargetPlatform.windows ||
+    TargetPlatform.linux => touchTargetWeb,
+  };
 
   /// Inside cards, rows and toolbars.
   static const double buttonSmall = 40;

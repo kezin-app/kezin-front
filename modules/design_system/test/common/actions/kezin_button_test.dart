@@ -174,6 +174,32 @@ void main() {
       expect(taps, 0);
     });
 
+    testWidgets('keeps keyboard focus when it starts loading', (
+      tester,
+    ) async {
+      Future<void> pump({required bool loading}) => pumpAction(
+        tester,
+        KezinButton(label: 'Сохранить', onPressed: noop, loading: loading),
+      );
+      await pump(loading: false);
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      FocusNode? focused() => FocusManager.instance.primaryFocus;
+      final before = focused();
+      expect(before?.context, isNotNull);
+      expect(
+        find.ancestor(
+          of: find.byWidgetPredicate((w) => w == before?.context?.widget),
+          matching: find.byType(KezinButton),
+        ),
+        findsOne,
+      );
+
+      await pump(loading: true);
+      expect(focused(), same(before));
+      expect(focused()?.hasPrimaryFocus, isTrue);
+    });
+
     testWidgets('announces busy through the localized loading value', (
       tester,
     ) async {

@@ -5,7 +5,6 @@ import 'package:design_system/src/common/actions/internal/kezin_action_states.da
 import 'package:design_system/src/common/actions/internal/kezin_action_style.dart';
 import 'package:design_system/src/common/actions/internal/kezin_touch_target.dart';
 import 'package:design_system/src/foundation/extensions/build_context_kezin_x.dart';
-import 'package:design_system/src/foundation/tokens/kezin_size.dart';
 import 'package:design_system/src/foundation/tokens/kezin_state.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
@@ -36,7 +35,7 @@ class KezinActionFrame extends StatefulWidget {
     this.selected,
     this.inMutuallyExclusiveGroup = false,
     this.focusNode,
-    this.touchTarget = const Size.square(KezinSize.touchTargetMobile),
+    this.touchTarget,
     this.touchTargetAlignment = AlignmentDirectional.center,
     this.touchTargetWidensHitTest = true,
     this.clipContent = true,
@@ -83,9 +82,10 @@ class KezinActionFrame extends StatefulWidget {
   /// Lets a group move keyboard focus between its actions.
   final FocusNode? focusNode;
 
-  /// Minimum hit area around the action; [Size.zero] when a parent
-  /// provides it instead.
-  final Size touchTarget;
+  /// Minimum hit area around the action; null takes the platform minimum
+  /// (see [KezinTouchTarget]), [Size.zero] when a parent provides it
+  /// instead.
+  final Size? touchTarget;
 
   /// See [KezinTouchTarget.alignment].
   final AlignmentGeometry touchTargetAlignment;
@@ -175,6 +175,10 @@ class _KezinActionFrameState extends State<KezinActionFrame> {
 
   void _onFocusChange(bool focused) => setState(() => _focused = focused);
 
+  void _onTap() {
+    if (!widget.busy) widget.onTap?.call();
+  }
+
   bool get _showFocusRing =>
       _focused &&
       FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
@@ -202,7 +206,7 @@ class _KezinActionFrameState extends State<KezinActionFrame> {
             _StateLayer(
               style.stateLayer,
             ).resolve(
-              widget.enabled
+              interactive
                   ? states?.value ?? const {}
                   : const {
                       WidgetState.disabled,
@@ -245,14 +249,17 @@ class _KezinActionFrameState extends State<KezinActionFrame> {
               shape: widget.shape,
               clipBehavior: widget.clipContent ? Clip.antiAlias : Clip.none,
               child: InkWell(
-                onTap: interactive ? widget.onTap : null,
+                // While busy the action keeps its tap handler (so it keeps
+                // keyboard focus) but ignores taps.
+                onTap: widget.enabled && widget.onTap != null ? _onTap : null,
+                mouseCursor: widget.busy ? SystemMouseCursors.basic : null,
                 focusNode: widget.focusNode,
                 onFocusChange: _onFocusChange,
                 canRequestFocus: widget.enabled,
                 statesController: states,
                 customBorder: widget.shape,
                 splashFactory: NoSplash.splashFactory,
-                overlayColor: delegate
+                overlayColor: delegate || !interactive
                     ? WidgetStatePropertyAll(
                         style.stateLayer.withValues(alpha: 0),
                       )

@@ -6,6 +6,10 @@ import 'package:flutter/widgets.dart';
 /// Figma layer `Touch Target`: widens the hit area of [child] to at least
 /// [minSize] around its centre without changing its layout size.
 ///
+/// Without [minSize] the area follows Figma Global Rules 12, A4:
+/// 48 × 48 on touch platforms, 24 × 24 on pointer platforms (see
+/// [KezinSize.touchTargetFor]).
+///
 /// A tap that lands in the widened area is passed to [child] at the nearest
 /// point inside it, so the visual box of a Small button (40 high) or a Link
 /// (24 high) stays the Figma size while the target stays 48 × 48. The area
@@ -18,13 +22,17 @@ import 'package:flutter/widgets.dart';
 class KezinTouchTarget extends SingleChildRenderObjectWidget {
   const KezinTouchTarget({
     required Widget super.child,
-    this.minSize = const Size.square(KezinSize.touchTargetMobile),
+    this.minSize,
     this.alignment = AlignmentDirectional.center,
     this.widensHitTest = true,
     super.key,
   });
 
-  final Size minSize;
+  /// Null takes the platform minimum.
+  final Size? minSize;
+
+  Size get _resolvedMinSize =>
+      minSize ?? Size.square(KezinSize.touchTargetFor(defaultTargetPlatform));
 
   /// Where [child] sits in the widened area: the centre by default;
   /// `centerStart` widens toward the end only.
@@ -37,7 +45,7 @@ class KezinTouchTarget extends SingleChildRenderObjectWidget {
 
   @override
   RenderObject createRenderObject(BuildContext context) => _RenderTouchTarget(
-    minSize: minSize,
+    minSize: _resolvedMinSize,
     alignment: alignment.resolve(
       Directionality.maybeOf(context) ?? TextDirection.ltr,
     ),
@@ -47,7 +55,7 @@ class KezinTouchTarget extends SingleChildRenderObjectWidget {
   @override
   void updateRenderObject(BuildContext context, RenderObject renderObject) {
     (renderObject as _RenderTouchTarget)
-      ..minSize = minSize
+      ..minSize = _resolvedMinSize
       ..alignment = alignment.resolve(
         Directionality.maybeOf(context) ?? TextDirection.ltr,
       )

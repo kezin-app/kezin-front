@@ -15,6 +15,7 @@ export 'src/common/actions/kezin_fab.dart';
 export 'src/common/actions/kezin_google_button.dart';
 export 'src/common/actions/kezin_icon_button.dart';
 export 'src/common/actions/kezin_link.dart';
+export 'src/common/actions/kezin_link_text.dart';
 export 'src/common/actions/kezin_pressable.dart';
 export 'src/common/actions/kezin_split_button.dart';
 export 'src/common/actions/kezin_toggle_icon_button.dart';
