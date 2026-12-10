@@ -96,6 +96,17 @@ void main() {
       );
     });
 
+    test('Support cannot open a new place and nothing is requested', () async {
+      when(() => session.currentStaff)
+          .thenReturn(_staff(AdminStaffRole.support));
+      final result = await LoadPlaceFormUseCase(repository, session)(
+        const LoadPlaceFormParams(),
+      );
+      expect(_code(result), 'FORBIDDEN');
+      verifyNever(() => repository.catalog());
+      verifyNever(() => repository.get(any()));
+    });
+
     test('a missing place comes back as its failure', () async {
       when(() => repository.get(any()))
           .thenAnswer((_) async => const Left(_notFound));

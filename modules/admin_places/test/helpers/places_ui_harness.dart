@@ -1,4 +1,6 @@
 import 'package:admin_places/admin_places.dart';
+import 'package:admin_places/src/features/place_form/domain/entities/place_photo_file.dart';
+import 'package:admin_places/src/features/place_form/domain/services/place_photo_picker.dart';
 import 'package:admin_test_support/admin_test_support.dart';
 import 'package:admin_test_support/src/admin_places/common/data/fakes/fake_place_catalog.dart';
 import 'package:admin_test_support/src/admin_places/features/place_form/data/datasources/fake_place_form_remote_data_source.dart';
@@ -7,10 +9,13 @@ import 'package:admin_test_support/src/admin_places/features/place_form/data/dat
 import 'package:admin_test_support/src/admin_places/features/places/data/datasources/fake_place_remote_data_source.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
+import 'package:shared/ui_desktop.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mocktail/mocktail.dart';
 import 'package:shared/admin_navigation.dart';
 
 /// The staff roles the places screens are tested for.
@@ -171,4 +176,99 @@ Future<void> tapVisible(WidgetTester tester, Finder finder) async {
   await tester.ensureVisible(finder);
   await tester.pump();
   await tester.tap(finder);
+}
+
+/// The browser's file dialog, which a test cannot open: a double that answers
+/// with the file queued by [QueuedPhotoPicker.next] (a small JPEG when none is).
+class QueuedPhotoPicker extends Mock implements PlacePhotoPicker {
+  final List<PlacePhotoFile?> _queue = [];
+
+  /// How many times the file dialog was opened.
+  int opened = 0;
+
+  /// The file of the next dialog; null closes it without a choice.
+  void next(PlacePhotoFile? file) => _queue.add(file);
+
+  /// A small JPEG named [filename].
+  static PlacePhotoFile jpeg([String filename = 'lake.jpg']) => PlacePhotoFile(
+    bytes: List.filled(2048, 1),
+    filename: filename,
+    contentType: 'image/jpeg',
+  );
+
+  @override
+  FutureEither<PlacePhotoFile?> pick() async {
+    opened++;
+    return Right(_queue.isEmpty ? jpeg() : _queue.removeAt(0));
+  }
+}
+
+/// Puts [QueuedPhotoPicker] in place of the browser's file dialog; call before the
+/// form is pumped.
+Future<QueuedPhotoPicker> useFakePhotoPicker() async {
+  final picker = QueuedPhotoPicker();
+  if (sl.isRegistered<PlacePhotoPicker>()) {
+    await sl.unregister<PlacePhotoPicker>();
+  }
+  sl.registerSingleton<PlacePhotoPicker>(picker);
+  return picker;
+}
+
+/// A design-system text field or area with [label].
+Finder fieldLabeled(String label) => find.byWidgetPredicate(
+  (widget) =>
+      (widget is KezinTextField && widget.label == label) ||
+      (widget is KezinTextArea && widget.label == label),
+);
+
+/// Types [text] into the field with [label], after scrolling it into view.
+Future<void> enterField(
+  WidgetTester tester,
+  String label,
+  String text,
+) async {
+  final input = find.descendant(
+    of: fieldLabeled(label),
+    matching: find.byType(EditableText),
+  );
+  await tester.ensureVisible(input);
+  await tester.enterText(input, text);
+  await tester.pump();
+}
+
+/// The label of the field of one language of a text of the form.
+String trioLabel(String label, String language) => '$label · $language';
+
+/// Fills the names, the address and the map point of the form of a new place
+/// (a nature place, which needs nothing else).
+Future<void> fillNewNaturePlace(
+  WidgetTester tester,
+  AdminPlacesLocalizations l10n,
+) async {
+  final name = l10n.placeFormName;
+  await enterField(tester, trioLabel(name, l10n.placeFormLanguageRu), 'Родник');
+  await enterField(tester, trioLabel(name, l10n.placeFormLanguageKk), 'Бұлақ');
+  await enterField(tester, trioLabel(name, l10n.placeFormLanguageEn), 'Spring');
+  await chooseMapPoint(tester, l10n);
+}
+
+/// Picks "Kok-Tobe" in the map point dialog; the dialog sets the address.
+Future<void> chooseMapPoint(
+  WidgetTester tester,
+  AdminPlacesLocalizations l10n,
+) async {
+  await tapVisible(tester, buttonLabeled(l10n.placeFormChooseOnMap));
+  await settleAdmin(tester);
+  await tester.enterText(
+    find.descendant(
+      of: find.byType(KezinDesktopLocationPicker),
+      matching: find.byType(EditableText),
+    ),
+    'Kok',
+  );
+  await settleAdmin(tester);
+  await tester.tap(find.byType(KezinLocationCard).first);
+  await tester.pump();
+  await tester.tap(buttonLabeled(l10n.placeFormPickerChoose));
+  await settleAdmin(tester);
 }

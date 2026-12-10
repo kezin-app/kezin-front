@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:admin_api/admin_api.dart' show AdminApiFailure;
 import 'package:admin_places/src/common/domain/analytics/place_events.dart';
 import 'package:admin_places/src/features/place_form/domain/entities/place_catalog.dart';
 import 'package:admin_places/src/features/place_form/domain/entities/place_details.dart';
@@ -34,6 +35,17 @@ class LoadPlaceFormUseCase extends UseCase<PlaceFormData, LoadPlaceFormParams> {
     final staff = _session.currentStaff;
     final canEdit = staff != null && staff.role != AdminStaffRole.support;
     final placeId = params.placeId;
+    // Support does not add places: a new place is refused without a request.
+    if (placeId == null && !canEdit) {
+      return Left(
+        AdminApiFailure(
+          source: '$runtimeType.call',
+          statusCode: 403,
+          errorCode: 'FORBIDDEN',
+          details: const FailureDetails(statusCode: 403),
+        ),
+      );
+    }
     final catalogResult = await _repository.catalog();
     final placeResult = placeId == null ? null : await _repository.get(placeId);
     final failure =
