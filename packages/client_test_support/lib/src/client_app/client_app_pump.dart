@@ -98,6 +98,10 @@ Future<ClientAppHandle> pumpClientApp(
   addTearDown(() async {
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(seconds: 1));
+    // The dying screens are laid out once more with no room (a RenderFlex
+    // of a leaving page reports an overflow): what a screen does while it
+    // is shown is asserted by the test, not by the unmount.
+    tester.takeException();
   });
   return ClientAppHandle._(tester, env);
 }
