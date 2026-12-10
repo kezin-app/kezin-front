@@ -4,6 +4,7 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_compliance/src/features/server_config/data/datasources/server_config_remote_data_source.dart';
 import 'package:admin_test_support/src/admin_api/testing/fake_admin_api_error.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared/admin_navigation.dart';
 
@@ -68,6 +69,13 @@ class FakeServerConfigRemoteDataSource implements ServerConfigRemoteDataSource {
 
   static const _path = '/v1/admin/app-config';
 
+  /// The operations a test holds, counts or fails with `FakeCallControl`.
+  static const listParametersOp = 'compliance.server_config.listParameters';
+  static const updateParameterOp = 'compliance.server_config.updateParameter';
+  static const listCalendarDaysOp = 'compliance.server_config.listCalendarDays';
+  static const updateCalendarDayOp =
+      'compliance.server_config.updateCalendarDay';
+
   final List<_Parameter> _parameters = [];
   final Map<String, _Day> _days = {};
 
@@ -110,6 +118,7 @@ class FakeServerConfigRemoteDataSource implements ServerConfigRemoteDataSource {
     required int pageNumber,
     required int limit,
   }) async {
+    await FakeCallControl.instance.enter(listParametersOp);
     await _wait();
     _guard('GET', '$_path/parameters', write: false);
     final sorted = [..._parameters]..sort((a, b) => a.key.compareTo(b.key));
@@ -128,6 +137,7 @@ class FakeServerConfigRemoteDataSource implements ServerConfigRemoteDataSource {
     String key,
     AdminAppParameterUpdateRequest body,
   ) async {
+    await FakeCallControl.instance.enter(updateParameterOp);
     await _wait();
     final path = '$_path/parameters/$key';
     _guard('PUT', path, write: true);
@@ -158,6 +168,7 @@ class FakeServerConfigRemoteDataSource implements ServerConfigRemoteDataSource {
     required int pageNumber,
     required int limit,
   }) async {
+    await FakeCallControl.instance.enter(listCalendarDaysOp);
     await _wait();
     _guard('GET', '$_path/working-calendar', write: false);
     final keys = _days.keys.toList()..sort();
@@ -182,6 +193,7 @@ class FakeServerConfigRemoteDataSource implements ServerConfigRemoteDataSource {
     String day,
     AdminAppCalendarDayUpdateRequest body,
   ) async {
+    await FakeCallControl.instance.enter(updateCalendarDayOp);
     await _wait();
     final path = '$_path/working-calendar/$day';
     _guard('PUT', path, write: true);

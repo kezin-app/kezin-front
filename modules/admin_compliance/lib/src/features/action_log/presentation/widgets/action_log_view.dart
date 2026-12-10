@@ -118,7 +118,7 @@ class _ActionLogTable extends StatelessWidget {
             label: l10n.actionLogTableLabel,
             child: KezinTable<ActionLogEntry>(
               rows: state.items,
-              loading: loading,
+              loading: loading && !state.refreshing,
               onRowTap: onOpen,
               empty: KezinTableMessage(
                 title: state.filter.isActive
@@ -148,6 +148,7 @@ class _ActionLogTable extends StatelessWidget {
                   KezinButton(
                     label: l10n.complianceRefresh,
                     type: KezinButtonType.text,
+                    loading: loading && state.refreshing,
                     onPressed: loading
                         ? null
                         : () => bloc.add(const ActionLogRefreshedEvent()),

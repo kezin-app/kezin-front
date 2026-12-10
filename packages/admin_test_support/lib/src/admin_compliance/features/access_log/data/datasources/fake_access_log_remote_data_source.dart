@@ -5,6 +5,7 @@ import 'package:admin_api/admin_api.dart';
 import 'package:admin_compliance/src/features/access_log/data/datasources/access_log_remote_data_source.dart';
 import 'package:admin_test_support/src/admin_api/testing/fake_admin_api_error.dart';
 import 'package:admin_test_support/src/admin_compliance/common/data/fakes/fake_log_seed.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared/admin_navigation.dart';
 
@@ -35,6 +36,9 @@ class FakeAccessLogRemoteDataSource implements AccessLogRemoteDataSource {
 
   static const _path = '/v1/admin/audits/access';
 
+  /// The operations a test holds, counts or fails with `FakeCallControl`.
+  static const listOp = 'compliance.access_log.list';
+
   late final List<AdminAuditAccessEntry> _entries = [
     ...FakeLogSeed.accessEntries(_now().toUtc()),
   ];
@@ -56,6 +60,7 @@ class FakeAccessLogRemoteDataSource implements AccessLogRemoteDataSource {
     String? from,
     String? to,
   }) async {
+    await FakeCallControl.instance.enter(listOp);
     if (delay > Duration.zero) await Future<void>.delayed(delay);
     final staff = _session.currentStaff;
     if (staff == null) {

@@ -3,6 +3,7 @@ part of 'access_log_bloc.dart';
 final class AccessLogState extends Equatable {
   const AccessLogState({
     this.status = const StateStatus.initial(),
+    this.refreshing = false,
     this.items = const [],
     this.page = 1,
     this.totalPages = 1,
@@ -11,6 +12,10 @@ final class AccessLogState extends Equatable {
   });
 
   final StateStatus status;
+
+  /// Whether the running reload was asked for by the Refresh button, which
+  /// then shows the progress, not the table.
+  final bool refreshing;
 
   /// The loaded page; it stays while a reload runs or fails.
   final List<AccessLogEntry> items;
@@ -28,6 +33,7 @@ final class AccessLogState extends Equatable {
 
   AccessLogState copyWith({
     StateStatus? status,
+    bool? refreshing,
     List<AccessLogEntry>? items,
     int? page,
     int? totalPages,
@@ -35,6 +41,7 @@ final class AccessLogState extends Equatable {
     AccessLogFilter? filter,
   }) => AccessLogState(
     status: status ?? this.status,
+    refreshing: refreshing ?? this.refreshing,
     items: items ?? this.items,
     page: page ?? this.page,
     totalPages: totalPages ?? this.totalPages,
@@ -45,6 +52,7 @@ final class AccessLogState extends Equatable {
   @override
   List<Object?> get props => [
     status,
+    refreshing,
     items,
     page,
     totalPages,

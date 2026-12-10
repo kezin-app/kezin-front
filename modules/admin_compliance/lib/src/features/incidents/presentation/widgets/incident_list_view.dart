@@ -108,7 +108,7 @@ class _IncidentsTable extends StatelessWidget {
             label: l10n.incidentsTableLabel,
             child: KezinTable<IncidentSummary>(
               rows: state.items,
-              loading: loading,
+              loading: loading && !state.refreshing,
               sortColumnIndex: sorted,
               sortAscending: query.ascending,
               onRowTap: (row) => onOpen(row.incidentId),
@@ -141,6 +141,7 @@ class _IncidentsTable extends StatelessWidget {
                   KezinButton(
                     label: l10n.complianceRefresh,
                     type: KezinButtonType.text,
+                    loading: loading && state.refreshing,
                     onPressed: loading
                         ? null
                         : () => bloc.add(const IncidentListRefreshedEvent()),

@@ -15,7 +15,9 @@ class IncidentListBloc extends Bloc<IncidentListEvent, IncidentListState> {
   IncidentListBloc(this._listIncidentsUseCase)
     : super(const IncidentListState()) {
     on<IncidentListStartedEvent>((event, emit) => _load(emit, state.query));
-    on<IncidentListRefreshedEvent>((event, emit) => _load(emit, state.query));
+    on<IncidentListRefreshedEvent>(
+      (event, emit) => _load(emit, state.query, refreshing: true),
+    );
     on<IncidentListPageChangedEvent>(
       (event, emit) => _load(
         emit,
@@ -67,19 +69,31 @@ class IncidentListBloc extends Bloc<IncidentListEvent, IncidentListState> {
 
   Future<void> _load(
     Emitter<IncidentListState> emit,
-    IncidentListQuery query,
-  ) async {
+    IncidentListQuery query, {
+    bool refreshing = false,
+  }) async {
     final id = ++_request;
     final previous = state;
-    emit(state.copyWith(status: const StateStatus.loading(), query: query));
+    emit(
+      state.copyWith(
+        status: const StateStatus.loading(),
+        refreshing: refreshing,
+        query: query,
+      ),
+    );
     final result = await _listIncidentsUseCase(query);
     if (id != _request || emit.isDone) return;
     result.fold(
       (failure) => emit(
-        previous.copyWith(status: StateStatus.error(failure), query: query),
+        previous.copyWith(
+          refreshing: false,
+          status: StateStatus.error(failure),
+          query: query,
+        ),
       ),
       (loaded) => emit(
         state.copyWith(
+          refreshing: false,
           status: const StateStatus.success(),
           items: loaded.items,
           query: IncidentListQuery(

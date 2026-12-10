@@ -4,6 +4,7 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_compliance/src/features/incidents/data/datasources/incident_remote_data_source.dart';
 import 'package:admin_test_support/src/admin_api/testing/fake_admin_api_error.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared/admin_navigation.dart';
@@ -39,6 +40,15 @@ class FakeIncidentRemoteDataSource implements IncidentRemoteDataSource {
 
   static const _path = '/v1/admin/incidents';
 
+  /// The operations a test holds, counts or fails with `FakeCallControl`.
+  static const listOp = 'compliance.incidents.list';
+  static const createOp = 'compliance.incidents.create';
+  static const getOp = 'compliance.incidents.get';
+  static const recordStepOp = 'compliance.incidents.recordStep';
+  static const authorityNoticeOp = 'compliance.incidents.authorityNotice';
+  static const notifyUsersOp = 'compliance.incidents.notifyUsers';
+  static const closeOp = 'compliance.incidents.close';
+
   /// The seeded incidents, for tests and the demo.
   static const overdueId = '10000000-0000-4000-8000-000000000004';
   static const alertedId = '10000000-0000-4000-8000-000000000003';
@@ -55,6 +65,77 @@ class FakeIncidentRemoteDataSource implements IncidentRemoteDataSource {
 
   Map<String, AdminIncidentResponse> get _store =>
       _incidents ??= _seed(_now().toUtc());
+
+  /// Seeds an incident in any state, for tests: [status] and
+  /// [classification] as given, the checklist steps in [done] marked done,
+  /// the 75 % alert set when [alerted] and the deadline overdue when
+  /// [overdue]. A closed incident gets its closing record, and a
+  /// "not a breach" one its justification. Returns its id.
+  @visibleForTesting
+  String seedIncident({
+    required AdminIncidentStatus status,
+    AdminIncidentClassification classification =
+        AdminIncidentClassification.undetermined,
+    Set<AdminIncidentChecklistItemKind> done = const {},
+    bool alerted = false,
+    bool overdue = false,
+  }) {
+    final now = _now().toUtc();
+    final id = '10000000-0000-4000-8000-${_next.toString().padLeft(12, '0')}';
+    final number = _next;
+    _next++;
+    final discovered = now.subtract(Duration(hours: overdue ? 100 : 20));
+    final closed = status == AdminIncidentStatus.closed;
+    final notBreach =
+        classification == AdminIncidentClassification.notPersonalDataBreach;
+    final doneAt = now.subtract(const Duration(hours: 1));
+    _store[id] = AdminIncidentResponse(
+      incidentId: id,
+      incidentNumber: 'INC-${now.year}-${number.toString().padLeft(3, '0')}',
+      status: status,
+      classification: classification,
+      title: 'Seeded ${status.value} incident',
+      description: 'An incident seeded in the state ${status.value}.',
+      discoveredAt: discovered,
+      registeredAt: discovered.add(const Duration(minutes: 30)),
+      registeredBy: _registrar,
+      responsiblePerson: 'Aigerim Admin',
+      systems: const ['Mobile API'],
+      dataCategories: const ['E-mail'],
+      subjectsCountEstimate: 10,
+      consequences: null,
+      authorityDueAt: authorityDue(discovered),
+      alerted75At: alerted ? now.subtract(const Duration(hours: 2)) : null,
+      isAuthorityOverdue: overdue,
+      authorityNotifiedAt:
+          done.contains(
+            AdminIncidentChecklistItemKind.notifyAuthority,
+          )
+          ? doneAt
+          : null,
+      usersNotifiedAt: done.contains(AdminIncidentChecklistItemKind.notifyUsers)
+          ? doneAt
+          : null,
+      rootCause: closed ? 'A leaked access key.' : null,
+      fix: closed ? 'The key was rotated.' : null,
+      notBreachJustification: closed && notBreach
+          ? 'No personal data was reachable.'
+          : null,
+      closedAt: closed ? doneAt : null,
+      closedBy: closed ? _registrar : null,
+      checklist: [
+        for (final kind in AdminIncidentChecklistItemKind.values)
+          AdminIncidentChecklistItem(
+            kind: kind,
+            done: done.contains(kind),
+            doneAt: done.contains(kind) ? doneAt : null,
+          ),
+      ],
+      steps: const [],
+      userNotices: const [],
+    );
+    return id;
+  }
 
   /// The deadline of an incident discovered at [discovered]: one working
   /// day later at the same time.
@@ -74,6 +155,7 @@ class FakeIncidentRemoteDataSource implements IncidentRemoteDataSource {
     required String sortKey,
     AdminIncidentStatus? status,
   }) async {
+    await FakeCallControl.instance.enter(listOp);
     await _check('GET', _path);
     if (!const ['discovered_at', 'authority_due_at'].contains(sortKey)) {
       throw fakeAdminApiError(
@@ -116,6 +198,7 @@ class FakeIncidentRemoteDataSource implements IncidentRemoteDataSource {
 
   @override
   Future<AdminIncidentResponse> create(AdminIncidentCreateRequest body) async {
+    await FakeCallControl.instance.enter(createOp);
     await _check('POST', _path);
     final now = _now().toUtc();
     if (body.discoveredAt.isAfter(now)) {
@@ -173,6 +256,7 @@ class FakeIncidentRemoteDataSource implements IncidentRemoteDataSource {
 
   @override
   Future<AdminIncidentResponse> get(String incidentId) async {
+    await FakeCallControl.instance.enter(getOp);
     await _check('GET', '$_path/$incidentId');
     return _find(incidentId, 'GET');
   }
@@ -182,6 +266,7 @@ class FakeIncidentRemoteDataSource implements IncidentRemoteDataSource {
     String incidentId,
     AdminIncidentStepCreateRequest body,
   ) async {
+    await FakeCallControl.instance.enter(recordStepOp);
     final path = '$_path/$incidentId/steps';
     await _check('POST', path);
     final incident = _find(incidentId, 'POST');
@@ -215,6 +300,7 @@ class FakeIncidentRemoteDataSource implements IncidentRemoteDataSource {
   Future<AdminIncidentAuthorityNoticeResponse> authorityNotice(
     String incidentId,
   ) async {
+    await FakeCallControl.instance.enter(authorityNoticeOp);
     await _check('GET', '$_path/$incidentId/authority-notice');
     final incident = _find(incidentId, 'GET');
     return AdminIncidentAuthorityNoticeResponse(
@@ -246,6 +332,7 @@ class FakeIncidentRemoteDataSource implements IncidentRemoteDataSource {
     String incidentId,
     AdminIncidentUserNoticeRequest body,
   ) async {
+    await FakeCallControl.instance.enter(notifyUsersOp);
     final path = '$_path/$incidentId/user-notices';
     await _check('POST', path);
     final incident = _find(incidentId, 'POST');
@@ -295,6 +382,7 @@ class FakeIncidentRemoteDataSource implements IncidentRemoteDataSource {
     String incidentId,
     AdminIncidentCloseRequest body,
   ) async {
+    await FakeCallControl.instance.enter(closeOp);
     final path = '$_path/$incidentId/close';
     await _check('POST', path);
     final incident = _find(incidentId, 'POST');

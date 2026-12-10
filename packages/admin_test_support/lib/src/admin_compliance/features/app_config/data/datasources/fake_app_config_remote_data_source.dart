@@ -4,6 +4,7 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_compliance/src/features/app_config/data/datasources/app_config_remote_data_source.dart';
 import 'package:admin_test_support/src/admin_api/testing/fake_admin_api_error.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared/admin_navigation.dart';
 
@@ -57,6 +58,12 @@ class FakeAppConfigRemoteDataSource implements AppConfigRemoteDataSource {
 
   static const _path = '/v1/admin/app-config';
 
+  /// The operations a test holds, counts or fails with `FakeCallControl`.
+  static const listVersionsOp = 'compliance.app_config.listVersions';
+  static const updateVersionOp = 'compliance.app_config.updateVersion';
+  static const getMapConfigOp = 'compliance.app_config.getMapConfig';
+  static const updateMapConfigOp = 'compliance.app_config.updateMapConfig';
+
   final Map<ClientPlatform, _Version> _versions = {};
   late DateTime _updatedAt;
   late AdminAppMapConfig _map;
@@ -108,6 +115,7 @@ class FakeAppConfigRemoteDataSource implements AppConfigRemoteDataSource {
 
   @override
   Future<AdminAppVersionPageResponse> listVersions() async {
+    await FakeCallControl.instance.enter(listVersionsOp);
     await _wait();
     _guard('GET', '$_path/versions', write: false);
     return AdminAppVersionPageResponse(
@@ -128,6 +136,7 @@ class FakeAppConfigRemoteDataSource implements AppConfigRemoteDataSource {
     ClientPlatform platform,
     AdminAppVersionUpdateRequest body,
   ) async {
+    await FakeCallControl.instance.enter(updateVersionOp);
     await _wait();
     final path = '$_path/versions/${platform.value}';
     _guard('PUT', path, write: true);
@@ -145,6 +154,7 @@ class FakeAppConfigRemoteDataSource implements AppConfigRemoteDataSource {
 
   @override
   Future<AdminAppMapConfig> getMapConfig() async {
+    await FakeCallControl.instance.enter(getMapConfigOp);
     await _wait();
     _guard('GET', '$_path/map', write: false);
     return _map;
@@ -154,6 +164,7 @@ class FakeAppConfigRemoteDataSource implements AppConfigRemoteDataSource {
   Future<AdminAppMapConfig> updateMapConfig(
     AdminAppMapConfigUpdateRequest body,
   ) async {
+    await FakeCallControl.instance.enter(updateMapConfigOp);
     await _wait();
     const path = '$_path/map';
     _guard('PUT', path, write: true);
