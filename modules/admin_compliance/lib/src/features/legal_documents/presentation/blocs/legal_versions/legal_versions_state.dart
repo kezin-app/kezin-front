@@ -3,6 +3,7 @@ part of 'legal_versions_bloc.dart';
 final class LegalVersionsState extends Equatable {
   const LegalVersionsState({
     this.status = const StateStatus.initial(),
+    this.refreshing = false,
     this.items = const [],
     this.page = 1,
     this.totalPages = 1,
@@ -12,6 +13,10 @@ final class LegalVersionsState extends Equatable {
   });
 
   final StateStatus status;
+
+  /// Whether the running reload was asked for by the Refresh button, which
+  /// then shows the progress, not the table.
+  final bool refreshing;
 
   /// The loaded page; it stays while a reload runs or fails.
   final List<LegalDocumentVersion> items;
@@ -32,6 +37,7 @@ final class LegalVersionsState extends Equatable {
 
   LegalVersionsState copyWith({
     StateStatus? status,
+    bool? refreshing,
     List<LegalDocumentVersion>? items,
     int? page,
     int? totalPages,
@@ -40,6 +46,7 @@ final class LegalVersionsState extends Equatable {
     LegalVersionFilter? filter,
   }) => LegalVersionsState(
     status: status ?? this.status,
+    refreshing: refreshing ?? this.refreshing,
     items: items ?? this.items,
     page: page ?? this.page,
     totalPages: totalPages ?? this.totalPages,
@@ -51,6 +58,7 @@ final class LegalVersionsState extends Equatable {
   @override
   List<Object?> get props => [
     status,
+    refreshing,
     items,
     page,
     totalPages,

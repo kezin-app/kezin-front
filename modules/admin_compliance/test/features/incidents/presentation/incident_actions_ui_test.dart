@@ -241,6 +241,9 @@ void main() {
       await settleAdmin(tester);
       expect(find.text(l10n.incidentAuthorityNoticeCopied), findsOneWidget);
 
+      // The snackbar covers the dialog's footer until it times out.
+      await tester.pump(const Duration(seconds: 8));
+      await settleAdmin(tester);
       await tester.tap(dialogButton(l10n.complianceClose));
       await settleAdmin(tester);
       expect(find.byWidgetPredicate((w) => w is KezinDialog), findsNothing);

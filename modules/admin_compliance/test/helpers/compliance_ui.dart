@@ -67,15 +67,16 @@ Finder pageButton(String label) => find.widgetWithText(KezinButton, label);
 /// app's ScaffoldMessenger and shows the snackbars, and ignores pointers so
 /// the page behind stays usable.
 void installSnackbarHost(WidgetTester tester) {
-  final overlay = tester.state<OverlayState>(find.byType(Overlay).first);
-  overlay.insert(
-    OverlayEntry(
-      builder: (_) => const IgnorePointer(
-        child: Scaffold(
-          backgroundColor: Color(0x00000000),
-          body: SizedBox.shrink(),
+  tester
+      .state<OverlayState>(find.byType(Overlay).first)
+      .insert(
+        OverlayEntry(
+          builder: (_) => const IgnorePointer(
+            child: Scaffold(
+              backgroundColor: Color(0x00000000),
+              body: SizedBox.shrink(),
+            ),
+          ),
         ),
-      ),
-    ),
-  );
+      );
 }

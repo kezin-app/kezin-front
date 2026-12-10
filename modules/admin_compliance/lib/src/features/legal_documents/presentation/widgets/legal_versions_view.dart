@@ -61,7 +61,7 @@ class LegalVersionsView extends StatelessWidget {
               label: l10n.legalTableLabel,
               child: KezinTable<LegalDocumentVersion>(
                 rows: state.items,
-                loading: loading,
+                loading: loading && !state.refreshing,
                 onRowTap: (row) => unawaited(
                   context.router.push(
                     AdminLegalDocumentRoute(versionId: row.versionId),
@@ -98,6 +98,7 @@ class LegalVersionsView extends StatelessWidget {
                     KezinButton(
                       label: l10n.complianceRefresh,
                       type: KezinButtonType.text,
+                      loading: loading && state.refreshing,
                       onPressed: loading
                           ? null
                           : () => bloc.add(const LegalVersionsRefreshedEvent()),

@@ -102,7 +102,7 @@ class _AccessLogTable extends StatelessWidget {
             label: l10n.accessLogTableLabel,
             child: KezinTable<AccessLogEntry>(
               rows: state.items,
-              loading: loading,
+              loading: loading && !state.refreshing,
               empty: KezinTableMessage(
                 title: state.filter.isActive
                     ? l10n.accessLogEmptyFilteredTitle
@@ -131,6 +131,7 @@ class _AccessLogTable extends StatelessWidget {
                   KezinButton(
                     label: l10n.complianceRefresh,
                     type: KezinButtonType.text,
+                    loading: loading && state.refreshing,
                     onPressed: loading
                         ? null
                         : () => bloc.add(const AccessLogRefreshedEvent()),

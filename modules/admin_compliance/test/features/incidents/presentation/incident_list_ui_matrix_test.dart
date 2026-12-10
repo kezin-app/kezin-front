@@ -256,4 +256,28 @@ void main() {
     expect(find.byWidgetPredicate((w) => w is KezinDialog), findsNothing);
     expect(FakeCallControl.instance.calls(_create), 0);
   });
+
+  testWidgets('Refresh loads on its own button, success and failure', (
+    tester,
+  ) async {
+    await pumpComplianceScreen(
+      tester,
+      role: AdminStaffRole.superAdmin,
+      path: _path,
+    );
+    final l10n = textsOf(const Locale('en'));
+    final refresh = pageButton(l10n.complianceRefresh);
+
+    await expectActionLoadsOnItsButton(
+      tester,
+      button: refresh,
+      operation: _list,
+      failWith: (statusCode: 500, errorCode: 'INTERNAL_ERROR'),
+    );
+    await expectActionLoadsOnItsButton(
+      tester,
+      button: refresh,
+      operation: _list,
+    );
+  });
 }

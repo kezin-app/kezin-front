@@ -18,7 +18,7 @@ class AccessLogBloc extends Bloc<AccessLogEvent, AccessLogState> {
       (event, emit) => _load(emit, 1, state.filter),
     );
     on<AccessLogRefreshedEvent>(
-      (event, emit) => _load(emit, state.page, state.filter),
+      (event, emit) => _load(emit, state.page, state.filter, refreshing: true),
     );
     on<AccessLogPageChangedEvent>(
       (event, emit) => _load(emit, event.page, state.filter),
@@ -36,13 +36,15 @@ class AccessLogBloc extends Bloc<AccessLogEvent, AccessLogState> {
   Future<void> _load(
     Emitter<AccessLogState> emit,
     int page,
-    AccessLogFilter filter,
-  ) async {
+    AccessLogFilter filter, {
+    bool refreshing = false,
+  }) async {
     final id = ++_request;
     final previous = state;
     emit(
       state.copyWith(
         status: const StateStatus.loading(),
+        refreshing: refreshing,
         page: page,
         filter: filter,
       ),
@@ -53,10 +55,15 @@ class AccessLogBloc extends Bloc<AccessLogEvent, AccessLogState> {
     if (id != _request || emit.isDone) return;
     result.fold(
       (failure) => emit(
-        previous.copyWith(status: StateStatus.error(failure), filter: filter),
+        previous.copyWith(
+          refreshing: false,
+          status: StateStatus.error(failure),
+          filter: filter,
+        ),
       ),
       (loaded) => emit(
         state.copyWith(
+          refreshing: false,
           status: const StateStatus.success(),
           items: loaded.items,
           page: loaded.page,

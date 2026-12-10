@@ -202,4 +202,28 @@ void main() {
 
     expect(find.byType(AdminNotAvailableState), findsOneWidget);
   });
+
+  testWidgets('Refresh loads on its own button, success and failure', (
+    tester,
+  ) async {
+    await pumpComplianceScreen(
+      tester,
+      role: AdminStaffRole.support,
+      path: _path,
+    );
+    final l10n = textsOf(const Locale('en'));
+    final refresh = pageButton(l10n.complianceRefresh);
+
+    await expectActionLoadsOnItsButton(
+      tester,
+      button: refresh,
+      operation: _list,
+      failWith: (statusCode: 500, errorCode: 'INTERNAL_ERROR'),
+    );
+    await expectActionLoadsOnItsButton(
+      tester,
+      button: refresh,
+      operation: _list,
+    );
+  });
 }
