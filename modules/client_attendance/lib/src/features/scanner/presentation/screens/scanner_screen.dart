@@ -39,6 +39,11 @@ class ScannerScreen extends StatelessWidget implements AutoRouteWrapper {
       appBar: KezinAppBar(title: context.l10n.scannerTitle, onBack: back),
       body: BlocBuilder<ScannerBloc, ScannerState>(
         builder: (context, state) => switch (state.phase) {
+          ScannerPhase.checking when state.token != null => ScannerJoinOffer(
+            joining: true,
+            onJoin: () {},
+            onCancel: () {},
+          ),
           ScannerPhase.scanning || ScannerPhase.checking => ScannerCamera(
             checking: state.phase == ScannerPhase.checking,
             onCode: (token) =>
