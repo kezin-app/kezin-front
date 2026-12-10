@@ -20,38 +20,36 @@ class EventQrContent extends StatelessWidget {
     final code = view.code;
     final summary = view.summary;
     final active = code.state == EventQrState.active;
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(KezinSpacing.spacing24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: KezinSpacing.spacing24,
-          children: [
-            KezinEventQrCode(
-              data: code.token,
-              state: active
-                  ? KezinQrCodeState.active
-                  : KezinQrCodeState.inactive,
-            ),
-            if (summary != null)
-              KezinAttendanceSummary(
-                title: l10n.eventQrMarked(
-                  summary.markedCount,
-                  summary.totalCount,
-                ),
-                hint: active
-                    ? l10n.eventQrHint
-                    : switch (code.state) {
-                        EventQrState.notYetValid => l10n.eventQrNotYetValid,
-                        _ => l10n.eventQrExpired,
-                      },
-              )
-            else
-              KezinAttendanceSummary(title: l10n.eventQrHint),
-            _WindowText(code: code),
-          ],
-        ),
+    return SingleChildScrollView(
+      padding: const EdgeInsets.symmetric(
+        horizontal: KezinSpacing.spacing16,
+        vertical: KezinSpacing.spacing24,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: KezinSpacing.spacing24,
+        children: [
+          KezinEventQrCode(
+            data: code.token,
+            state: active ? KezinQrCodeState.active : KezinQrCodeState.inactive,
+          ),
+          if (summary != null)
+            KezinAttendanceSummary(
+              title: l10n.eventQrMarked(
+                summary.markedCount,
+                summary.totalCount,
+              ),
+              hint: active
+                  ? l10n.eventQrHint
+                  : switch (code.state) {
+                      EventQrState.notYetValid => l10n.eventQrNotYetValid,
+                      _ => l10n.eventQrExpired,
+                    },
+            )
+          else
+            KezinAttendanceSummary(title: l10n.eventQrHint),
+          _WindowText(code: code),
+        ],
       ),
     );
   }
