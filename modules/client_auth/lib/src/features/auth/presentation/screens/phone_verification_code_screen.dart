@@ -192,10 +192,13 @@ class _PhoneVerificationCodeScreenState
                       label: l10n.authCodeLabel,
                       controller: _controller,
                       autofocus: true,
-                      loading: verifying,
                       errorText: failure?.codeFieldMessage(context),
+                      // The load shows on the Continue button alone; the
+                      // field only stops taking digits meanwhile.
                       availability: unusable
                           ? KezinFieldAvailability.disabled
+                          : verifying
+                          ? KezinFieldAvailability.readOnly
                           : KezinFieldAvailability.enabled,
                       onChanged: (_) => context
                           .read<PhoneVerificationCodeBloc>()

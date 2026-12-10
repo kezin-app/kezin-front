@@ -30,6 +30,10 @@ class FakeRiskAcknowledgmentRemoteDataSource
     (type: 'community_rules', version: '1.0'),
   ];
 
+  /// The acceptances the server stored, oldest first (what the screen sent:
+  /// the kind and the document versions).
+  final List<UserAcknowledgmentRequest> acceptedRequests = [];
+
   UserAcknowledgmentState _state({required bool acknowledged}) =>
       UserAcknowledgmentState(
         isCurrent: acknowledged,
@@ -77,6 +81,7 @@ class FakeRiskAcknowledgmentRemoteDataSource
         method: 'POST',
       );
     }
+    acceptedRequests.add(body);
     _session.viewer = body.type == UserAcknowledgmentType.participant
         ? viewer.copyWith(participantRiskAcknowledged: true)
         : viewer.copyWith(organizerRiskAcknowledged: true);

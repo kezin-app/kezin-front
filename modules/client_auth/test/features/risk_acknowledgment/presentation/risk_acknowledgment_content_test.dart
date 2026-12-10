@@ -39,14 +39,25 @@ void main() {
       ],
       supportedLocales: ClientAuthLocalizations.supportedLocales,
       home: Scaffold(
-        body: RiskAcknowledgmentContent(
-          kind: kind,
-          documents: staleState.documents,
-          checked: checked,
-          submitting: submitting,
-          onCheckChanged: onCheck ?? (_) {},
-          onContinue: onContinue ?? () {},
-          onDecline: onDecline ?? () {},
+        // As the screen lays them out: the content, the actions below it.
+        body: Column(
+          children: [
+            Expanded(
+              child: RiskAcknowledgmentContent(
+                kind: kind,
+                documents: staleState.documents,
+                checked: checked,
+                submitting: submitting,
+                onCheckChanged: onCheck ?? (_) {},
+              ),
+            ),
+            RiskAcknowledgmentActions(
+              checked: checked,
+              submitting: submitting,
+              onContinue: onContinue ?? () {},
+              onDecline: onDecline ?? () {},
+            ),
+          ],
         ),
       ),
     ),
