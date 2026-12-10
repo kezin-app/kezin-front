@@ -5,6 +5,7 @@ import 'package:client_profile/src/common/presentation/extensions/client_profile
 import 'package:client_profile/src/features/delete_account/domain/entities/deletion_preview.dart';
 import 'package:client_profile/src/features/delete_account/domain/entities/deletion_reason.dart';
 import 'package:client_profile/src/features/delete_account/presentation/blocs/delete_account/delete_account_bloc.dart';
+import 'package:client_profile/src/features/delete_account/presentation/widgets/delete_account_confirm_sheet.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_mobile.dart';
@@ -40,23 +41,6 @@ class DeleteAccountScreen extends StatelessWidget implements AutoRouteWrapper {
     child: this,
   );
 
-  Future<void> _confirm(BuildContext context) async {
-    final l10n = context.l10n;
-    final bloc = context.read<DeleteAccountBloc>();
-    await KezinAlert.show<void>(
-      context,
-      title: l10n.deleteAccountDialogTitle,
-      description: l10n.deleteAccountDialogMessage,
-      tone: KezinOverlayTone.error,
-      primaryAction: KezinOverlayAction(
-        label: l10n.deleteAccountConfirm,
-        destructive: true,
-        onPressed: () => bloc.add(const DeleteAccountEvent.confirmed()),
-      ),
-      secondaryAction: KezinOverlayAction(label: l10n.dismiss),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -90,8 +74,9 @@ class DeleteAccountScreen extends StatelessWidget implements AutoRouteWrapper {
           bottomNavigationBar: preview == null
               ? null
               : _DeleteActions(
-                  deleting: state.requestStatus.isLoading,
-                  onDelete: () => unawaited(_confirm(context)),
+                  onDelete: () => unawaited(
+                    DeleteAccountConfirmSheet.show(context),
+                  ),
                 ),
           body: SafeArea(
             child: preview == null
@@ -196,9 +181,10 @@ class _Consequences extends StatelessWidget {
 /// The sticky actions (Figma `Последствия удаления`): the destructive Delete
 /// (S5 step 1).
 class _DeleteActions extends StatelessWidget {
-  const _DeleteActions({required this.deleting, required this.onDelete});
+  const _DeleteActions({required this.onDelete});
 
-  final bool deleting;
+  /// Opens the confirmation; the request and its loading state belong to the
+  /// confirm button of that sheet.
   final VoidCallback onDelete;
 
   @override
@@ -216,8 +202,7 @@ class _DeleteActions extends StatelessWidget {
           child: KezinButton(
             label: l10n.deleteAccountAction,
             tone: KezinActionTone.destructive,
-            loading: deleting,
-            onPressed: deleting ? null : onDelete,
+            onPressed: onDelete,
           ),
         ),
       ),
