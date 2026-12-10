@@ -54,9 +54,16 @@ class ParticipationEffects extends StatelessWidget {
       ),
       BlocListener<ParticipationBloc, ParticipationState>(
         listenWhen: (previous, current) => previous.changes != current.changes,
-        listener: (context, state) => context.read<EventPageBloc>().add(
-          const EventPageEvent.refreshed(),
-        ),
+        listener: (context, state) {
+          context.read<EventPageBloc>().add(const EventPageEvent.refreshed());
+          // The state moved on (a request decided, a seat gone): the own
+          // participation is read again too, or it would keep the old state.
+          if (state.failure != null) {
+            context.read<ParticipationBloc>().add(
+              const ParticipationEvent.loaded(),
+            );
+          }
+        },
       ),
     ],
     child: child,

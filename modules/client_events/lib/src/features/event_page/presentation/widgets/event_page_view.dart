@@ -57,7 +57,14 @@ class EventPageView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Expanded(child: content),
-              builder(context, event),
+              // At large text the action area can outgrow the screen: it
+              // takes at most half of it and scrolls inside that.
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxHeight: MediaQuery.sizeOf(context).height / 2,
+                ),
+                child: SingleChildScrollView(child: builder(context, event)),
+              ),
             ],
           );
         }
