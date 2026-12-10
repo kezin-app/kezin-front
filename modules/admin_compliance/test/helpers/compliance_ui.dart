@@ -1,7 +1,9 @@
 import 'package:admin_compliance/admin_compliance.dart';
 import 'package:admin_test_support/admin_test_support.dart';
 import 'package:design_system/design_system.dart';
+import 'package:design_system/ui_desktop.dart';
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/admin_navigation.dart';
 
@@ -31,7 +33,12 @@ Future<AdminTestRouter> pumpComplianceScreen(
     routes: adminComplianceRoutes,
     path: path,
     locale: locale,
+    // The shell's page background, which gives the text fields of a page
+    // their Material ancestor.
+    wrap: (app) =>
+        Material(color: KezinTheme.light().colorScheme.surface, child: app),
   );
+  installSnackbarHost(tester);
   await settleAdmin(tester);
   return router;
 }
@@ -42,3 +49,32 @@ List<String> actionLabels(WidgetTester tester) => [
   for (final button in tester.widgetList<KezinButton>(find.byType(KezinButton)))
     button.label,
 ];
+
+/// A text button inside the open dialog, not the one of the same name on the
+/// page behind it.
+Finder dialogButton(String label) => find.descendant(
+  of: find.byWidgetPredicate((widget) => widget is KezinDialog),
+  matching: find.widgetWithText(KezinButton, label),
+);
+
+/// A text button on the page itself.
+Finder pageButton(String label) => find.widgetWithText(KezinButton, label);
+
+/// `pumpAdminRoutes` pumps a page without the shell's Scaffold, so a
+/// snackbar raised by a page would have no Scaffold to show in. This adds an
+/// invisible one to the root navigator's overlay: it registers with the
+/// app's ScaffoldMessenger and shows the snackbars, and ignores pointers so
+/// the page behind stays usable.
+void installSnackbarHost(WidgetTester tester) {
+  final overlay = tester.state<OverlayState>(find.byType(Overlay).first);
+  overlay.insert(
+    OverlayEntry(
+      builder: (_) => const IgnorePointer(
+        child: Scaffold(
+          backgroundColor: Color(0x00000000),
+          body: SizedBox.shrink(),
+        ),
+      ),
+    ),
+  );
+}
