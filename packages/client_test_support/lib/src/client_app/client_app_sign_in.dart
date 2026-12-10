@@ -1,6 +1,7 @@
 import 'package:client_auth/client_auth.dart';
 import 'package:client_test_support/src/client_auth/fake_auth_remote_data_source.dart';
 import 'package:client_test_support/src/client_app/client_app_pump.dart';
+import 'package:client_test_support/src/client_app/client_app_shell_finders.dart';
 import 'package:client_test_support/src/testing/client_viewer.dart';
 import 'package:core/core.dart';
 import 'package:core/core_navigation/core_navigation_bloc.dart';
@@ -41,10 +42,7 @@ Future<void> signInThroughTheApp(
   await tester.enterText(phone, clientAppPhoneDigits);
   await tester.pump();
   final getCode = find.widgetWithText(KezinButton, l10n.authGetCode);
-  await tester.ensureVisible(getCode);
-  await tester.pump();
-  await tester.tap(getCode);
-  await settleApp(tester);
+  await tapVisible(tester, getCode);
 
   final code = find.descendant(
     of: find.byType(KezinOtpInput),

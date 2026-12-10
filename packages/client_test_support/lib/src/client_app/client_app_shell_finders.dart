@@ -50,7 +50,9 @@ Future<void> tapVisible(WidgetTester tester, Finder target) async {
 /// real tap.
 Future<void> tapClearOfDock(WidgetTester tester, Finder target) async {
   final rect = tester.getRect(target);
-  final dock = find.widgetWithText(KezinButton, 'Open Talker');
+  final dock = find.byWidgetPredicate(
+    (widget) => widget is KezinButton && widget.label.contains('Talker'),
+  );
   final covered =
       dock.evaluate().isNotEmpty &&
       tester.getRect(dock).overlaps(rect.inflate(16));

@@ -69,7 +69,8 @@ Future<void> settleApp(WidgetTester tester, {int seconds = 2}) async {
 /// [size], system [locale] and [textScale].
 ///
 /// The guest onboarding is marked done unless [onboarding] is true. The
-/// system locale and the text scale are reset after the test.
+/// system locale and the text scale are reset after the test. [initialLink]
+/// is a link that starts the app (a cold start from an app link).
 Future<ClientAppHandle> pumpClientApp(
   WidgetTester tester, {
   required Widget app,
@@ -78,6 +79,7 @@ Future<ClientAppHandle> pumpClientApp(
   Size size = clientAppPhoneSize,
   double textScale = 1.0,
   bool onboarding = false,
+  String? initialLink,
   Future<void> Function(ClientFakeEnvironment env)? seed,
 }) async {
   tester.view
@@ -91,6 +93,11 @@ Future<ClientAppHandle> pumpClientApp(
     tester.view.reset();
     tester.platformDispatcher.clearAllTestValues();
   });
+
+  // A link that started the app (the platform gives it as the first route).
+  if (initialLink != null) {
+    tester.platformDispatcher.defaultRouteNameTestValue = initialLink;
+  }
 
   final env = await ClientFakeEnvironment.create(viewer: viewer);
   addTearDown(env.dispose);
