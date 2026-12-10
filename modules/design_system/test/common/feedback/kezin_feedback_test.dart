@@ -394,6 +394,38 @@ void main() {
     const title = 'Подтвердите телефон';
     const message = 'Чтобы создавать встречи, подтвердите номер телефона.';
 
+    testWidgets('a running primary action loads on its button, same size, '
+        'and ignores taps', (tester) async {
+      var taps = 0;
+      Future<Size> pumpBanner({required bool loading}) async {
+        await pumpAction(
+          tester,
+          KezinBanner(
+            title: title,
+            primaryActionLabel: 'Подтвердить',
+            onPrimaryAction: () => taps++,
+            primaryActionLoading: loading,
+          ),
+          width: 1440,
+          layout: _stretched,
+        );
+        return tester.getSize(find.byType(KezinButton));
+      }
+
+      final idle = await pumpBanner(loading: false);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+
+      final loading = await pumpBanner(loading: true);
+      expect(loading, idle);
+      expect(
+        tester.widget<KezinButton>(find.byType(KezinButton)).loading,
+        isTrue,
+      );
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      await tester.tap(find.byType(KezinButton));
+      expect(taps, 0);
+    });
+
     for (final tone in KezinBannerTone.values) {
       for (final layout in KezinBannerLayout.values) {
         testWidgets('${tone.name} ${layout.name}: icon, tint, corners', (

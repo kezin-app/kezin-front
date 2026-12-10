@@ -286,8 +286,7 @@ void main() {
     }
   }
 
-  testWidgets('the notice action loads on its button (needs KezinBanner '
-      'loading action)', (tester) async {
+  testWidgets('the notice action loads on its button', (tester) async {
     await pumpModerationScreen(
       tester,
       role: AdminStaffRole.admin,
@@ -301,9 +300,7 @@ void main() {
       button: find.widgetWithText(KezinButton, _l10n.webPushAllow),
       operation: 'staff_push_token.register',
     );
-    // Skipped: KezinBanner has no loading primary action, so the notice
-    // hides the button while registering: needs a design_system change.
-  }, skip: true);
+  });
 
   testWidgets('"Refresh": loading on its button, success', (tester) async {
     await _pump(tester);
