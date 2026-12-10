@@ -34,7 +34,7 @@ class PrivateLinkCard extends StatelessWidget {
         ),
         Text(
           l10n.privateLinkValidUntil(validUntil, validUntil),
-          style: context.kezinText.bodyMedium?.copyWith(
+          style: context.kezinText.bodySmall?.copyWith(
             color: context.kezinColors.onSurfaceVariant,
           ),
         ),
@@ -43,15 +43,27 @@ class PrivateLinkCard extends StatelessWidget {
             final max? => l10n.privateLinkUsesOf(link.usesCount, max),
             null => l10n.privateLinkUses(link.usesCount),
           },
-          style: context.kezinText.bodyMedium?.copyWith(
+          style: context.kezinText.bodySmall?.copyWith(
             color: context.kezinColors.onSurfaceVariant,
           ),
         ),
-        KezinButton(label: l10n.privateLinkShare, onPressed: onShare),
-        KezinButton(
-          label: l10n.privateLinkCopy,
-          type: KezinButtonType.outlined,
-          onPressed: onCopy,
+        Row(
+          spacing: KezinSpacing.spacing8,
+          children: [
+            Expanded(
+              child: KezinButton(
+                label: l10n.privateLinkCopy,
+                type: KezinButtonType.secondary,
+                onPressed: onCopy,
+              ),
+            ),
+            Expanded(
+              child: KezinButton(
+                label: l10n.privateLinkShare,
+                onPressed: onShare,
+              ),
+            ),
+          ],
         ),
       ],
     );
