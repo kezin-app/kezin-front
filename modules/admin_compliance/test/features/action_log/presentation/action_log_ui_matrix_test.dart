@@ -1,4 +1,3 @@
-import 'package:admin_compliance/admin_compliance.dart';
 import 'package:admin_compliance/src/features/action_log/domain/entities/action_log_entry.dart';
 import 'package:admin_test_support/admin_test_support.dart';
 import 'package:admin_test_support/src/admin_compliance/features/action_log/data/datasources/fake_action_log_remote_data_source.dart';

@@ -73,7 +73,8 @@ class FakeServerConfigRemoteDataSource implements ServerConfigRemoteDataSource {
   static const listParametersOp = 'compliance.server_config.listParameters';
   static const updateParameterOp = 'compliance.server_config.updateParameter';
   static const listCalendarDaysOp = 'compliance.server_config.listCalendarDays';
-  static const updateCalendarDayOp = 'compliance.server_config.updateCalendarDay';
+  static const updateCalendarDayOp =
+      'compliance.server_config.updateCalendarDay';
 
   final List<_Parameter> _parameters = [];
   final Map<String, _Day> _days = {};

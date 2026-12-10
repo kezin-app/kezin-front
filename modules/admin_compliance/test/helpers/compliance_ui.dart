@@ -2,9 +2,8 @@ import 'package:admin_compliance/admin_compliance.dart';
 import 'package:admin_test_support/admin_test_support.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
-import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared/admin_navigation.dart';
 
 /// The locales every screen is pumped in.
@@ -16,12 +15,14 @@ AdminComplianceLocalizations textsOf(Locale locale) =>
 
 /// Starts every admin module on the seeded fakes, signs [role] in and pumps
 /// the real screen at [path] of the compliance section through its real
-/// routes. [prepare] runs before the screen is pumped (hold or fail a call).
-/// The environment is disposed when the test ends.
+/// routes. [pathFor] builds the path from the environment (to seed an
+/// object first). [prepare] runs before the screen is pumped (hold or fail a
+/// call). The environment is disposed when the test ends.
 Future<AdminTestRouter> pumpComplianceScreen(
   WidgetTester tester, {
   required AdminStaffRole role,
-  required String path,
+  String? path,
+  String Function(AdminFakeEnvironment environment)? pathFor,
   Locale locale = const Locale('en'),
   void Function(AdminFakeEnvironment environment)? prepare,
 }) async {
@@ -31,7 +32,7 @@ Future<AdminTestRouter> pumpComplianceScreen(
   final router = await pumpAdminRoutes(
     tester,
     routes: adminComplianceRoutes,
-    path: path,
+    path: pathFor?.call(environment) ?? path ?? '',
     locale: locale,
     // The shell's page background, which gives the text fields of a page
     // their Material ancestor.

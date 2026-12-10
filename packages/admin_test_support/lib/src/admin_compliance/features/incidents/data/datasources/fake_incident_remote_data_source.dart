@@ -66,6 +66,77 @@ class FakeIncidentRemoteDataSource implements IncidentRemoteDataSource {
   Map<String, AdminIncidentResponse> get _store =>
       _incidents ??= _seed(_now().toUtc());
 
+  /// Seeds an incident in any state, for tests: [status] and
+  /// [classification] as given, the checklist steps in [done] marked done,
+  /// the 75 % alert set when [alerted] and the deadline overdue when
+  /// [overdue]. A closed incident gets its closing record, and a
+  /// "not a breach" one its justification. Returns its id.
+  @visibleForTesting
+  String seedIncident({
+    required AdminIncidentStatus status,
+    AdminIncidentClassification classification =
+        AdminIncidentClassification.undetermined,
+    Set<AdminIncidentChecklistItemKind> done = const {},
+    bool alerted = false,
+    bool overdue = false,
+  }) {
+    final now = _now().toUtc();
+    final id = '10000000-0000-4000-8000-${_next.toString().padLeft(12, '0')}';
+    final number = _next;
+    _next++;
+    final discovered = now.subtract(Duration(hours: overdue ? 100 : 20));
+    final closed = status == AdminIncidentStatus.closed;
+    final notBreach =
+        classification == AdminIncidentClassification.notPersonalDataBreach;
+    final doneAt = now.subtract(const Duration(hours: 1));
+    _store[id] = AdminIncidentResponse(
+      incidentId: id,
+      incidentNumber: 'INC-${now.year}-${number.toString().padLeft(3, '0')}',
+      status: status,
+      classification: classification,
+      title: 'Seeded ${status.value} incident',
+      description: 'An incident seeded in the state ${status.value}.',
+      discoveredAt: discovered,
+      registeredAt: discovered.add(const Duration(minutes: 30)),
+      registeredBy: _registrar,
+      responsiblePerson: 'Aigerim Admin',
+      systems: const ['Mobile API'],
+      dataCategories: const ['E-mail'],
+      subjectsCountEstimate: 10,
+      consequences: null,
+      authorityDueAt: authorityDue(discovered),
+      alerted75At: alerted ? now.subtract(const Duration(hours: 2)) : null,
+      isAuthorityOverdue: overdue,
+      authorityNotifiedAt:
+          done.contains(
+            AdminIncidentChecklistItemKind.notifyAuthority,
+          )
+          ? doneAt
+          : null,
+      usersNotifiedAt: done.contains(AdminIncidentChecklistItemKind.notifyUsers)
+          ? doneAt
+          : null,
+      rootCause: closed ? 'A leaked access key.' : null,
+      fix: closed ? 'The key was rotated.' : null,
+      notBreachJustification: closed && notBreach
+          ? 'No personal data was reachable.'
+          : null,
+      closedAt: closed ? doneAt : null,
+      closedBy: closed ? _registrar : null,
+      checklist: [
+        for (final kind in AdminIncidentChecklistItemKind.values)
+          AdminIncidentChecklistItem(
+            kind: kind,
+            done: done.contains(kind),
+            doneAt: done.contains(kind) ? doneAt : null,
+          ),
+      ],
+      steps: const [],
+      userNotices: const [],
+    );
+    return id;
+  }
+
   /// The deadline of an incident discovered at [discovered]: one working
   /// day later at the same time.
   static DateTime authorityDue(DateTime discovered) {
