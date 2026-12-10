@@ -28,6 +28,9 @@ class NotificationCenterBloc
     on<NotificationOpenHandled>(
       (event, emit) => emit(state.copyWith(clearOpening: true)),
     );
+    on<NotificationMarkAllNoticeShown>(
+      (event, emit) => emit(state.copyWith(markAllFailed: false)),
+    );
   }
 
   final String userId;
@@ -85,11 +88,15 @@ class NotificationCenterBloc
     NotificationsMarkAllPressed event,
     Emitter<NotificationCenterState> emit,
   ) async {
+    emit(state.copyWith(markingAll: true));
     final result = await _markAll(const NoParams());
     result.fold(
-      (_) {},
+      (_) => emit(state.copyWith(markingAll: false, markAllFailed: true)),
       (_) => emit(
-        state.copyWith(items: [for (final item in state.items) item.asRead()]),
+        state.copyWith(
+          markingAll: false,
+          items: [for (final item in state.items) item.asRead()],
+        ),
       ),
     );
   }

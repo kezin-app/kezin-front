@@ -59,6 +59,8 @@ class PushPromptBloc extends Bloc<PushPromptEvent, PushPromptState> {
     PushSettingsPressed event,
     Emitter<PushPromptState> emit,
   ) async {
+    emit(state.copyWith(busy: true));
     await _openSettings(const NoParams());
+    emit(state.copyWith(busy: false));
   }
 }

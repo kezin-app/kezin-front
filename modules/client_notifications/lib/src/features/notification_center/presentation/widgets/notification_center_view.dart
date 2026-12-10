@@ -81,8 +81,19 @@ class _CenterBody extends StatelessWidget {
   Widget build(BuildContext context) =>
       BlocConsumer<NotificationCenterBloc, NotificationCenterState>(
         listenWhen: (previous, current) =>
-            previous.opening != current.opening && current.opening != null,
+            (previous.opening != current.opening && current.opening != null) ||
+            (!previous.markAllFailed && current.markAllFailed),
         listener: (context, state) {
+          if (state.markAllFailed) {
+            KezinSnackbar.show(
+              context,
+              message: context.l10n.notificationsMarkAllFailed,
+              tone: KezinSnackbarTone.error,
+            );
+            context.read<NotificationCenterBloc>().add(
+              const NotificationMarkAllNoticeShown(),
+            );
+          }
           final path = state.opening;
           if (path == null) return;
           unawaited(context.router.pushPath(path));
@@ -92,66 +103,122 @@ class _CenterBody extends StatelessWidget {
         },
         builder: (context, state) => SafeArea(
           bottom: false,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              _Header(canMarkAll: state.items.any((item) => !item.isRead)),
-              ?banner,
-              if (state.fromCache)
-                KezinBanner(
-                  title: context.l10n.notificationsOfflineBanner,
-                  tone: KezinBannerTone.offline,
-                  layout: KezinBannerLayout.fullWidth,
+          child: LayoutBuilder(
+            builder: (context, constraints) => Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // The header and the banners scroll within their share, so at
+                // large text they never push the list off the screen.
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxHeight: constraints.maxHeight * _topShare,
+                  ),
+                  child: SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _Header(
+                          canMarkAll: state.items.any((item) => !item.isRead),
+                          markingAll: state.markingAll,
+                        ),
+                        ?banner,
+                        if (state.fromCache)
+                          KezinBanner(
+                            title: context.l10n.notificationsOfflineBanner,
+                            tone: KezinBannerTone.offline,
+                            layout: KezinBannerLayout.fullWidth,
+                          ),
+                      ],
+                    ),
+                  ),
                 ),
-              Expanded(child: _Content(state: state)),
-            ],
+                Expanded(child: _Content(state: state)),
+              ],
+            ),
           ),
         ),
       );
 }
 
+/// The most of the height the header and the banners take; the list keeps
+/// the rest.
+const double _topShare = 0.6;
+
 class _Header extends StatelessWidget {
-  const _Header({required this.canMarkAll});
+  const _Header({required this.canMarkAll, required this.markingAll});
 
   final bool canMarkAll;
+  final bool markingAll;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(
-      KezinSpacing.spacing16,
-      KezinSpacing.spacing12,
-      KezinSpacing.spacing8,
-      KezinSpacing.spacing8,
-    ),
-    child: MediaQuery.textScalerOf(context).scale(1) >= _stackedTextScale
-        // At large text the actions move under the title, at the end edge
-        // (200 % text on a phone width, NFR-06).
-        ? Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const _HeaderTitle(),
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: _HeaderActions(canMarkAll: canMarkAll),
+  Widget build(BuildContext context) {
+    final actions = _HeaderActions(
+      canMarkAll: canMarkAll,
+      markingAll: markingAll,
+    );
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        KezinSpacing.spacing16,
+        KezinSpacing.spacing12,
+        KezinSpacing.spacing8,
+        KezinSpacing.spacing8,
+      ),
+      child: LayoutBuilder(
+        builder: (context, constraints) =>
+            _stacks(context, constraints.maxWidth)
+            // The actions move under the title, at the end edge, at large
+            // text (200 % on a phone width, NFR-06) and when a long title
+            // leaves them less than [_minActionsWidth] (Kazakh on a narrow
+            // phone).
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const _HeaderTitle(),
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: actions,
+                  ),
+                ],
+              )
+            // The title keeps its natural width and the actions take the
+            // rest, pinned to the end edge; the mark-all label ellipsizes
+            // when the title leaves little room.
+            : Row(
+                children: [
+                  const _HeaderTitle(),
+                  Expanded(
+                    child: Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: actions,
+                    ),
+                  ),
+                ],
               ),
-            ],
-          )
-        // The title keeps its natural width and the actions take the rest,
-        // pinned to the end edge; the mark-all label ellipsizes when a long
-        // title (Kazakh) leaves little room.
-        : Row(
-            children: [
-              const _HeaderTitle(),
-              Expanded(
-                child: Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: _HeaderActions(canMarkAll: canMarkAll),
-                ),
-              ),
-            ],
-          ),
-  );
+      ),
+    );
+  }
+
+  bool _stacks(BuildContext context, double maxWidth) {
+    final scaler = MediaQuery.textScalerOf(context);
+    if (scaler.scale(1) >= _stackedTextScale) return true;
+    final title = TextPainter(
+      text: TextSpan(
+        text: context.l10n.notificationsTitle,
+        style: context.kezinText.headlineSmall,
+      ),
+      textDirection: Directionality.of(context),
+      textScaler: scaler,
+      maxLines: 1,
+    )..layout();
+    final width = title.width;
+    title.dispose();
+    return width + _minActionsWidth > maxWidth;
+  }
 }
+
+/// The least the actions need beside the title: the settings button and a
+/// mark-all label that has begun to ellipsize.
+const double _minActionsWidth = 144;
 
 /// Text scale from which the header actions stack under the title.
 const double _stackedTextScale = 1.5;
@@ -170,9 +237,10 @@ class _HeaderTitle extends StatelessWidget {
 }
 
 class _HeaderActions extends StatelessWidget {
-  const _HeaderActions({required this.canMarkAll});
+  const _HeaderActions({required this.canMarkAll, required this.markingAll});
 
   final bool canMarkAll;
+  final bool markingAll;
 
   @override
   Widget build(BuildContext context) => Row(
@@ -185,6 +253,7 @@ class _HeaderActions extends StatelessWidget {
           type: KezinButtonType.text,
           size: KezinButtonSize.small,
           expand: false,
+          loading: markingAll,
           onPressed: canMarkAll
               ? () => context.read<NotificationCenterBloc>().add(
                   const NotificationsMarkAllPressed(),

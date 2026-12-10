@@ -29,3 +29,8 @@ class NotificationsMarkAllPressed extends NotificationCenterEvent {
 class NotificationOpenHandled extends NotificationCenterEvent {
   const NotificationOpenHandled();
 }
+
+/// The snackbar of a failed "Mark all as read" was shown.
+class NotificationMarkAllNoticeShown extends NotificationCenterEvent {
+  const NotificationMarkAllNoticeShown();
+}

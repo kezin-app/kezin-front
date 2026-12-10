@@ -10,6 +10,10 @@
   "notificationsLoadFailedTitle": "Could not load notifications",
   "notificationsLoadFailedDescription": "Check your connection and try again.",
   "notificationsRetry": "Try again",
+  "notificationsMarkAllFailed": "Couldn't mark the notifications as read. Try again.",
+  "@notificationsMarkAllFailed": {
+    "description": "Snackbar when Mark all as read fails (BRQ-10 S3 step 2)."
+  },
   "pushExplainTitle": "Turn on notifications",
   "@pushExplainTitle": {
     "description": "Story 110.2 push explanation (BRQ-10 S1 step 3, A1)."

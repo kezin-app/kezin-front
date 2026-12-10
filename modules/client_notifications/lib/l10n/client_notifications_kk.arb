@@ -10,6 +10,7 @@
   "notificationsLoadFailedTitle": "Хабарландыруларды жүктеу мүмкін болмады",
   "notificationsLoadFailedDescription": "Байланысты тексеріп, қайталап көріңіз.",
   "notificationsRetry": "Қайталау",
+  "notificationsMarkAllFailed": "Хабарландыруларды оқылды деп белгілеу мүмкін болмады. Қайталап көріңіз.",
   "pushExplainTitle": "Хабарландыруларды қосыңыз",
   "pushExplainMessage": "Өтінімдеріңіз бен кездесулердегі өзгерістер туралы хабарлаймыз және басталар алдында еске саламыз.",
   "pushExplainEnable": "Қосу",

@@ -46,6 +46,10 @@ class ClientNotificationsLocalizationsRu
   String get notificationsRetry => 'Повторить';
 
   @override
+  String get notificationsMarkAllFailed =>
+      'Не удалось отметить уведомления прочитанными. Повторите попытку.';
+
+  @override
   String get pushExplainTitle => 'Включите уведомления';
 
   @override

@@ -10,6 +10,7 @@
   "notificationsLoadFailedTitle": "Не удалось загрузить уведомления",
   "notificationsLoadFailedDescription": "Проверьте соединение и повторите попытку.",
   "notificationsRetry": "Повторить",
+  "notificationsMarkAllFailed": "Не удалось отметить уведомления прочитанными. Повторите попытку.",
   "pushExplainTitle": "Включите уведомления",
   "pushExplainMessage": "Сообщим о ваших заявках, изменениях во встречах и напомним перед началом.",
   "pushExplainEnable": "Включить",
