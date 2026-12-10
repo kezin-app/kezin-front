@@ -209,7 +209,7 @@ class _ActionLogTable extends StatelessWidget {
                 ),
                 KezinTableColumn<ActionLogEntry>(
                   label: l10n.actionLogColumnActions,
-                  width: 176,
+                  width: 224,
                   cellBuilder: (context, row) => KezinTableCell.actions([
                     KezinButton(
                       label: l10n.actionLogOpen,

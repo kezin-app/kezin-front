@@ -5,6 +5,7 @@ import 'package:admin_api/admin_api.dart';
 import 'package:admin_compliance/src/features/action_log/data/datasources/action_log_remote_data_source.dart';
 import 'package:admin_test_support/src/admin_api/testing/fake_admin_api_error.dart';
 import 'package:admin_test_support/src/admin_compliance/common/data/fakes/fake_log_seed.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared/admin_navigation.dart';
 
@@ -34,6 +35,10 @@ class FakeActionLogRemoteDataSource implements ActionLogRemoteDataSource {
   final Duration delay;
 
   static const _path = '/v1/admin/audits/actions';
+
+  /// The operations a test holds, counts or fails with `FakeCallControl`.
+  static const listOp = 'compliance.action_log.list';
+  static const getOp = 'compliance.action_log.get';
 
   /// An entry of the emergency admin account, for tests and the demo.
   static const emergencyEntryId = '00000000-0000-4000-8000-0000000000e1';
@@ -77,6 +82,7 @@ class FakeActionLogRemoteDataSource implements ActionLogRemoteDataSource {
     String? from,
     String? to,
   }) async {
+    await FakeCallControl.instance.enter(listOp);
     if (delay > Duration.zero) await Future<void>.delayed(delay);
     _check('GET', _path);
     final start = from == null ? null : DateTime.parse(from);
@@ -111,6 +117,7 @@ class FakeActionLogRemoteDataSource implements ActionLogRemoteDataSource {
 
   @override
   Future<AdminAuditActionEntry> get(String entryId) async {
+    await FakeCallControl.instance.enter(getOp);
     if (delay > Duration.zero) await Future<void>.delayed(delay);
     final path = '$_path/$entryId';
     _check('GET', path);

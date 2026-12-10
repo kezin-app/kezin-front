@@ -4,6 +4,7 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_compliance/src/features/legal_documents/data/datasources/legal_document_remote_data_source.dart';
 import 'package:admin_test_support/src/admin_api/testing/fake_admin_api_error.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared/admin_navigation.dart';
 
@@ -37,6 +38,14 @@ class FakeLegalDocumentRemoteDataSource
   final Duration delay;
 
   static const _path = '/v1/admin/legal-documents/versions';
+
+  /// The operations a test holds, counts or fails with `FakeCallControl`.
+  static const listOp = 'compliance.legal.list';
+  static const getOp = 'compliance.legal.get';
+  static const createOp = 'compliance.legal.create';
+  static const updateTextOp = 'compliance.legal.updateText';
+  static const announceOp = 'compliance.legal.announce';
+  static const publishOp = 'compliance.legal.publish';
 
   /// A draft with KK and RU texts that can be announced, for tests and the
   /// demo (terms of service 1.1).
@@ -197,6 +206,7 @@ class FakeLegalDocumentRemoteDataSource
     LegalDocumentType? documentType,
     AdminLegalDocumentStatus? status,
   }) async {
+    await FakeCallControl.instance.enter(listOp);
     await _wait();
     _guard('GET', _path, write: false);
     final matching = [
@@ -225,6 +235,7 @@ class FakeLegalDocumentRemoteDataSource
 
   @override
   Future<AdminLegalDocumentVersionResponse> get(String versionId) async {
+    await FakeCallControl.instance.enter(getOp);
     await _wait();
     final path = '$_path/$versionId';
     _guard('GET', path, write: false);
@@ -235,6 +246,7 @@ class FakeLegalDocumentRemoteDataSource
   Future<AdminLegalDocumentVersionResponse> create(
     AdminLegalDocumentVersionCreateRequest body,
   ) async {
+    await FakeCallControl.instance.enter(createOp);
     await _wait();
     _guard('POST', _path, write: true);
     final same = _versions.where((item) => item.type == body.documentType);
@@ -264,6 +276,7 @@ class FakeLegalDocumentRemoteDataSource
     Language language,
     AdminLegalDocumentTextUpdateRequest body,
   ) async {
+    await FakeCallControl.instance.enter(updateTextOp);
     await _wait();
     final path = '$_path/$versionId/texts/${language.value}';
     _guard('PUT', path, write: true);
@@ -281,6 +294,7 @@ class FakeLegalDocumentRemoteDataSource
     String versionId,
     AdminLegalDocumentAnnounceRequest body,
   ) async {
+    await FakeCallControl.instance.enter(announceOp);
     await _wait();
     final path = '$_path/$versionId/announce';
     _guard('POST', path, write: true);
@@ -312,6 +326,7 @@ class FakeLegalDocumentRemoteDataSource
 
   @override
   Future<AdminLegalDocumentVersionResponse> publish(String versionId) async {
+    await FakeCallControl.instance.enter(publishOp);
     await _wait();
     final path = '$_path/$versionId/publish';
     _guard('POST', path, write: true);

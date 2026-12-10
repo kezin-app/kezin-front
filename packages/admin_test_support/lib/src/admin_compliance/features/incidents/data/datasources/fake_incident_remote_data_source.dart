@@ -4,6 +4,7 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_compliance/src/features/incidents/data/datasources/incident_remote_data_source.dart';
 import 'package:admin_test_support/src/admin_api/testing/fake_admin_api_error.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared/admin_navigation.dart';
@@ -38,6 +39,15 @@ class FakeIncidentRemoteDataSource implements IncidentRemoteDataSource {
   final Duration delay;
 
   static const _path = '/v1/admin/incidents';
+
+  /// The operations a test holds, counts or fails with `FakeCallControl`.
+  static const listOp = 'compliance.incidents.list';
+  static const createOp = 'compliance.incidents.create';
+  static const getOp = 'compliance.incidents.get';
+  static const recordStepOp = 'compliance.incidents.recordStep';
+  static const authorityNoticeOp = 'compliance.incidents.authorityNotice';
+  static const notifyUsersOp = 'compliance.incidents.notifyUsers';
+  static const closeOp = 'compliance.incidents.close';
 
   /// The seeded incidents, for tests and the demo.
   static const overdueId = '10000000-0000-4000-8000-000000000004';
@@ -74,6 +84,7 @@ class FakeIncidentRemoteDataSource implements IncidentRemoteDataSource {
     required String sortKey,
     AdminIncidentStatus? status,
   }) async {
+    await FakeCallControl.instance.enter(listOp);
     await _check('GET', _path);
     if (!const ['discovered_at', 'authority_due_at'].contains(sortKey)) {
       throw fakeAdminApiError(
@@ -116,6 +127,7 @@ class FakeIncidentRemoteDataSource implements IncidentRemoteDataSource {
 
   @override
   Future<AdminIncidentResponse> create(AdminIncidentCreateRequest body) async {
+    await FakeCallControl.instance.enter(createOp);
     await _check('POST', _path);
     final now = _now().toUtc();
     if (body.discoveredAt.isAfter(now)) {
@@ -173,6 +185,7 @@ class FakeIncidentRemoteDataSource implements IncidentRemoteDataSource {
 
   @override
   Future<AdminIncidentResponse> get(String incidentId) async {
+    await FakeCallControl.instance.enter(getOp);
     await _check('GET', '$_path/$incidentId');
     return _find(incidentId, 'GET');
   }
@@ -182,6 +195,7 @@ class FakeIncidentRemoteDataSource implements IncidentRemoteDataSource {
     String incidentId,
     AdminIncidentStepCreateRequest body,
   ) async {
+    await FakeCallControl.instance.enter(recordStepOp);
     final path = '$_path/$incidentId/steps';
     await _check('POST', path);
     final incident = _find(incidentId, 'POST');
@@ -215,6 +229,7 @@ class FakeIncidentRemoteDataSource implements IncidentRemoteDataSource {
   Future<AdminIncidentAuthorityNoticeResponse> authorityNotice(
     String incidentId,
   ) async {
+    await FakeCallControl.instance.enter(authorityNoticeOp);
     await _check('GET', '$_path/$incidentId/authority-notice');
     final incident = _find(incidentId, 'GET');
     return AdminIncidentAuthorityNoticeResponse(
@@ -246,6 +261,7 @@ class FakeIncidentRemoteDataSource implements IncidentRemoteDataSource {
     String incidentId,
     AdminIncidentUserNoticeRequest body,
   ) async {
+    await FakeCallControl.instance.enter(notifyUsersOp);
     final path = '$_path/$incidentId/user-notices';
     await _check('POST', path);
     final incident = _find(incidentId, 'POST');
@@ -295,6 +311,7 @@ class FakeIncidentRemoteDataSource implements IncidentRemoteDataSource {
     String incidentId,
     AdminIncidentCloseRequest body,
   ) async {
+    await FakeCallControl.instance.enter(closeOp);
     final path = '$_path/$incidentId/close';
     await _check('POST', path);
     final incident = _find(incidentId, 'POST');
