@@ -36,7 +36,7 @@ class EventPageMembers extends StatelessWidget {
               header: true,
               child: Text(
                 l10n.eventMembersTitle,
-                style: text.titleMedium?.copyWith(color: scheme.onSurface),
+                style: text.titleLarge?.copyWith(color: scheme.onSurface),
               ),
             ),
             for (final member in state.members)

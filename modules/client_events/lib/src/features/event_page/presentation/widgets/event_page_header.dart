@@ -20,8 +20,17 @@ class EventPageHeader extends StatelessWidget {
     final reason = event.cancelReasonLabel;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: KezinSpacing.spacing12,
+      spacing: KezinSpacing.spacing24,
       children: [
+        Semantics(
+          header: true,
+          child: Text(
+            event.title,
+            style: context.kezinText.headlineSmall?.copyWith(
+              color: context.kezinColors.onSurface,
+            ),
+          ),
+        ),
         Wrap(
           spacing: KezinSpacing.spacing8,
           runSpacing: KezinSpacing.spacing8,
@@ -44,15 +53,6 @@ class EventPageHeader extends StatelessWidget {
             if (restriction != null && restriction.isNotEmpty)
               KezinStatusLabel(label: restriction),
           ],
-        ),
-        Semantics(
-          header: true,
-          child: Text(
-            event.title,
-            style: context.kezinText.headlineSmall?.copyWith(
-              color: context.kezinColors.onSurface,
-            ),
-          ),
         ),
         if (event.state == EventLifecycle.draft &&
             event.returnReason != null &&

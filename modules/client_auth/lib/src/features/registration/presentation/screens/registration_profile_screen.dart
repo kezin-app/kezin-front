@@ -126,6 +126,7 @@ class _RegistrationProfileScreenState extends State<RegistrationProfileScreen> {
         final categories = data?.categories ?? const <CatalogCategory>[];
         return RegistrationStepLayout(
           step: 3,
+          spacing: KezinSpacing.spacing16,
           headline: l10n.registrationProfileHeadline,
           description: l10n.registrationProfileDescription,
           action: KezinButton(
@@ -152,15 +153,21 @@ class _RegistrationProfileScreenState extends State<RegistrationProfileScreen> {
                   bloc.add(RegistrationEvent.displayNameChanged(name)),
             ),
             if (categories.isNotEmpty) ...[
-              Text(
-                l10n.registrationInterestsTitle,
-                style: text.titleMedium?.copyWith(color: scheme.onSurface),
-              ),
-              Text(
-                l10n.registrationInterestsDescription,
-                style: text.bodyMedium?.copyWith(
-                  color: scheme.onSurfaceVariant,
-                ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: KezinSpacing.spacing4,
+                children: [
+                  Text(
+                    l10n.registrationInterestsTitle,
+                    style: text.titleLarge?.copyWith(color: scheme.onSurface),
+                  ),
+                  Text(
+                    l10n.registrationInterestsDescription,
+                    style: text.bodySmall?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
               ),
               Wrap(
                 spacing: KezinSpacing.spacing8,

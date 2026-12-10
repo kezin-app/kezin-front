@@ -456,6 +456,7 @@
   "@riskAckCheckboxLabel": {
     "description": "The required checkbox of the risk acknowledgment (BRQ-01 S6.2, A21)."
   },
+  "riskAckCheckboxDescription": "Required",
   "riskAckContinue": "Continue",
   "@riskAckContinue": {
     "description": "Accepts the acknowledgment."

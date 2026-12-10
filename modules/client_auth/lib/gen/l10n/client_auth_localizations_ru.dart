@@ -465,6 +465,9 @@ class ClientAuthLocalizationsRu extends ClientAuthLocalizations {
   String get riskAckCheckboxLabel => 'Я прочитал(а) это и принимаю';
 
   @override
+  String get riskAckCheckboxDescription => 'Обязательно';
+
+  @override
   String get riskAckContinue => 'Продолжить';
 
   @override

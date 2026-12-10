@@ -42,6 +42,11 @@ const _options = FeedFilterOptions(
   baseCityId: 'almaty',
 );
 
+/// The filter icon button, found by its accessible name.
+Finder filtersButton(String label) => find.byWidgetPredicate(
+  (widget) => widget is KezinIconButton && widget.semanticLabel == label,
+);
+
 void main() {
   usePackageAssets();
 
@@ -227,7 +232,10 @@ void main() {
             ],
             supportedLocales: ClientFeedLocalizations.supportedLocales,
             home: Scaffold(
-              body: FeedFilterBar(createPanel: () => FilterPanelBloc(count)),
+              body: FeedFilterBar(
+                createPanel: () => FilterPanelBloc(count),
+                field: const SizedBox(),
+              ),
             ),
           ),
         ),
@@ -244,7 +252,7 @@ void main() {
     testWidgets('no filter: a plain button and no chips', (tester) async {
       await pump(tester);
 
-      expect(find.text('Filters'), findsOneWidget);
+      expect(filtersButton('Filters'), findsOneWidget);
       expect(find.byType(KezinInputChip), findsNothing);
     });
 
@@ -259,7 +267,7 @@ void main() {
         ),
       );
 
-      expect(find.text('Filters (2)'), findsOneWidget);
+      expect(filtersButton('Filters (2)'), findsOneWidget);
       expect(find.text('Running'), findsOneWidget);
       expect(find.text('Has free seats'), findsOneWidget);
       expect(find.byType(KezinInputChip), findsNWidgets(2));
@@ -285,7 +293,7 @@ void main() {
         filtersBloc.state.filters,
         const FeedFilters(categoryIds: ['run']),
       );
-      expect(find.text('Filters (1)'), findsOneWidget);
+      expect(filtersButton('Filters (1)'), findsOneWidget);
       expect(find.byType(KezinInputChip), findsOneWidget);
     });
 
@@ -294,7 +302,7 @@ void main() {
     ) async {
       await pump(tester);
 
-      await tester.tap(find.text('Filters'));
+      await tester.tap(filtersButton('Filters'));
       await settle(tester);
 
       for (final title in [
@@ -329,7 +337,7 @@ void main() {
         ),
       );
 
-      await tester.tap(find.byType(KezinButton).first);
+      await tester.tap(find.byType(KezinIconButton).first);
       await settle(tester);
 
       expect(tester.takeException(), isNull);
@@ -345,7 +353,7 @@ void main() {
       tester,
     ) async {
       await pump(tester);
-      await tester.tap(find.text('Filters'));
+      await tester.tap(filtersButton('Filters'));
       await settle(tester);
 
       expect(find.text('Show 5 events'), findsOneWidget);
@@ -361,14 +369,14 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
 
       expect(filtersBloc.state.filters.hasFreeSeats, isTrue);
-      expect(find.text('Filters (1)'), findsOneWidget);
+      expect(filtersButton('Filters (1)'), findsOneWidget);
     });
 
     testWidgets('Reset clears the draft and closing applies nothing', (
       tester,
     ) async {
       await pump(tester, stored: const FeedFilters(hasFreeSeats: true));
-      await tester.tap(find.text('Filters (1)'));
+      await tester.tap(filtersButton('Filters (1)'));
       await settle(tester);
 
       await tester.tap(find.text('Reset'));
@@ -382,7 +390,7 @@ void main() {
 
     testWidgets('a city other than the base is a filter', (tester) async {
       await pump(tester);
-      await tester.tap(find.text('Filters'));
+      await tester.tap(filtersButton('Filters'));
       await settle(tester);
 
       await tester.tap(find.text('Astana'));
@@ -405,7 +413,7 @@ void main() {
         ),
       );
 
-      expect(find.text('Фильтры (2)'), findsOneWidget);
+      expect(filtersButton('Фильтры (2)'), findsOneWidget);
       expect(find.text('Выходные'), findsOneWidget);
     });
   });

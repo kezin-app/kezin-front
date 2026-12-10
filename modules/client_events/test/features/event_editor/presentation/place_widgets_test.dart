@@ -64,10 +64,10 @@ void main() {
       await pump(tester, PlaceTile(place: nature(), onTap: () => taps++));
 
       expect(find.text('Kok-Zhailau'), findsOneWidget);
-      expect(find.text('Mountain · Medeu'), findsOneWidget);
-      expect(find.text('Almaty, Kok-Zhailau'), findsOneWidget);
+      expect(find.text('Mountain'), findsOneWidget);
+      expect(find.text('Medeu · Almaty, Kok-Zhailau'), findsOneWidget);
       expect(
-        find.text('May to October · Free entry · Pass required'),
+        find.textContaining('May to October · Free entry · Pass required'),
         findsOneWidget,
       );
       expect(find.text('A plateau above the city.'), findsOneWidget);
@@ -83,7 +83,7 @@ void main() {
     ) async {
       await pump(tester, PlaceTile(place: venue(), onTap: () {}));
 
-      expect(find.text('Open 10:00–00:00'), findsOneWidget);
+      expect(find.textContaining('Open 10:00–00:00'), findsOneWidget);
       expect(find.text('No meetups yet'), findsOneWidget);
     });
 

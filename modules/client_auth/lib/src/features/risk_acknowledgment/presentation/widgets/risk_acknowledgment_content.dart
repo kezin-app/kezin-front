@@ -1,5 +1,5 @@
 import 'package:client_auth/src/common/presentation/extensions/client_auth_context_x.dart';
-import 'package:client_auth/src/common/presentation/widgets/legal_document_row.dart';
+import 'package:client_auth/src/common/presentation/widgets/legal_document_link.dart';
 import 'package:client_auth/src/features/risk_acknowledgment/domain/entities/acknowledgment_document.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
@@ -59,21 +59,25 @@ class RiskAcknowledgmentContent extends StatelessWidget {
                   style: text.bodyLarge?.copyWith(color: scheme.onSurface),
                 ),
                 Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: KezinSpacing.spacing8,
                   children: [
-                    LegalDocumentRow(
+                    LegalDocumentLink(
                       label: l10n.registrationTermsLink,
+                      title: l10n.registrationTermsLink,
                       summary: l10n.registrationTermsSummary,
                       documentType: 'terms_of_service',
                     ),
-                    LegalDocumentRow(
+                    LegalDocumentLink(
                       label: l10n.riskAckCommunityRulesLink,
+                      title: l10n.riskAckCommunityRulesLink,
                       summary: l10n.riskAckCommunityRulesSummary,
                       documentType: 'community_rules',
                     ),
                     if (organizer)
-                      LegalDocumentRow(
+                      LegalDocumentLink(
                         label: l10n.riskAckOrganizerTermsLink,
+                        title: l10n.riskAckOrganizerTermsLink,
                         summary: l10n.riskAckOrganizerTermsSummary,
                         documentType: 'organizer_terms',
                       ),
@@ -84,6 +88,7 @@ class RiskAcknowledgmentContent extends StatelessWidget {
                       ? KezinCheckboxSelection.checked
                       : KezinCheckboxSelection.unchecked,
                   label: l10n.riskAckCheckboxLabel,
+                  description: l10n.riskAckCheckboxDescription,
                   availability: submitting
                       ? KezinFieldAvailability.disabled
                       : KezinFieldAvailability.enabled,

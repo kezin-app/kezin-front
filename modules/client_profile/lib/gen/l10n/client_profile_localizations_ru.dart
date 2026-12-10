@@ -720,4 +720,39 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
   String publicProfileBlock(String name) {
     return 'Заблокировать: $name';
   }
+
+  @override
+  String get profileEditorCancel => 'Отмена';
+
+  @override
+  String get profileEditorDone => 'Готово';
+
+  @override
+  String get profileEditorAdd => 'Добавить';
+
+  @override
+  String get myRequestsIntro =>
+      'Всё, что ждёт ответа: апелляции, заявки на встречи, выгрузка данных и жалобы.';
+
+  @override
+  String get deleteAccountDownloadFirst => 'Сначала скачать мои данные';
+
+  @override
+  String get dataExportContentsHeader => 'Что будет в файле';
+
+  @override
+  String get dataExportContentProfile => 'Профиль и согласия';
+
+  @override
+  String get dataExportContentEvents => 'Встречи';
+
+  @override
+  String get dataExportContentMessages => 'Ваши сообщения';
+
+  @override
+  String get dataExportContentReports => 'Ваши жалобы';
+
+  @override
+  String get dataExportContentsFooter =>
+      'Данных других людей в файле не будет.';
 }

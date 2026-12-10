@@ -81,32 +81,29 @@ class _FeedSearchScreenState extends State<FeedSearchScreen> {
             children: [
               Padding(
                 padding: const EdgeInsets.all(KezinSpacing.spacing16),
-                child: Row(
-                  spacing: KezinSpacing.spacing8,
-                  children: [
-                    KezinIconButton(
-                      icon: KezinIcons.arrowBack,
-                      semanticLabel: l10n.searchBack,
-                      type: KezinButtonType.text,
-                      onPressed: () => Navigator.of(context).maybePop(),
-                    ),
-                    Expanded(
-                      child: KezinSearchBar(
-                        placeholder: l10n.searchPlaceholder,
-                        controller: _controller,
-                        autofocus: true,
-                        onChanged: _query,
-                        onSubmitted: (text) => _query(text, submitted: true),
+                child: FeedFilterBar(
+                  createPanel: widget.createFilterPanel,
+                  field: Row(
+                    spacing: KezinSpacing.spacing8,
+                    children: [
+                      KezinIconButton(
+                        icon: KezinIcons.arrowBack,
+                        semanticLabel: l10n.searchBack,
+                        type: KezinButtonType.text,
+                        onPressed: () => Navigator.of(context).maybePop(),
                       ),
-                    ),
-                  ],
+                      Expanded(
+                        child: KezinSearchBar(
+                          placeholder: l10n.searchPlaceholder,
+                          controller: _controller,
+                          autofocus: true,
+                          onChanged: _query,
+                          onSubmitted: (text) => _query(text, submitted: true),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: KezinSpacing.spacing16,
-                ),
-                child: FeedFilterBar(createPanel: widget.createFilterPanel),
               ),
               Expanded(
                 child: _SearchBody(

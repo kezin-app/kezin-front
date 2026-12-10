@@ -264,6 +264,23 @@
   "@eventPageWhereTitle": {
     "description": "Section title of the map."
   },
+  "eventPagePlaceTitle": "Event place",
+  "@eventPagePlaceTitle": {
+    "description": "Section title of the catalog place card."
+  },
+  "eventPageMeetingPointTitle": "Meeting point",
+  "@eventPageMeetingPointTitle": {
+    "description": "Section title of the meeting point map."
+  },
+  "eventPageOrganizerNameRole": "{name} · event author",
+  "@eventPageOrganizerNameRole": {
+    "description": "Organizer name with the author role.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "eventPageMeetLabel": "Meeting point: {address}",
   "@eventPageMeetLabel": {
     "description": "Meeting Point label of the map.",
@@ -447,6 +464,30 @@
   "eventEditorJoinApproval": "By approval",
   "@eventEditorJoinApproval": {
     "description": "Approval Join Policy."
+  },
+  "eventEditorJoinOpenDescription": "People join right away while there are seats.",
+  "@eventEditorJoinOpenDescription": {
+    "description": "What the Open option means."
+  },
+  "eventEditorJoinApprovalDescription": "You confirm each participant.",
+  "@eventEditorJoinApprovalDescription": {
+    "description": "What the By approval option means."
+  },
+  "eventEditorSectionWhen": "When",
+  "@eventEditorSectionWhen": {
+    "description": "Heading of the date and time fields."
+  },
+  "eventEditorSectionWhere": "Where",
+  "@eventEditorSectionWhere": {
+    "description": "Heading of the place fields."
+  },
+  "eventEditorSectionWho": "Who can join",
+  "@eventEditorSectionWho": {
+    "description": "Heading of the capacity, join and restriction fields."
+  },
+  "eventEditorSectionExtra": "Additional",
+  "@eventEditorSectionExtra": {
+    "description": "Heading of the optional fields."
   },
   "eventEditorJoinAdjusted": "A public event for 2 people needs your approval for each request, so it was switched to By approval.",
   "@eventEditorJoinAdjusted": {

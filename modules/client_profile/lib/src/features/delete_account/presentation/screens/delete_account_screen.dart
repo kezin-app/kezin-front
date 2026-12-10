@@ -87,6 +87,12 @@ class DeleteAccountScreen extends StatelessWidget implements AutoRouteWrapper {
         final preview = state.preview;
         return Scaffold(
           appBar: KezinAppBar(title: l10n.deleteAccountTitle),
+          bottomNavigationBar: preview == null
+              ? null
+              : _DeleteActions(
+                  deleting: state.requestStatus.isLoading,
+                  onDelete: () => unawaited(_confirm(context)),
+                ),
           body: SafeArea(
             child: preview == null
                 ? _PreviewState(
@@ -97,11 +103,7 @@ class DeleteAccountScreen extends StatelessWidget implements AutoRouteWrapper {
                     },
                     retrying: state.previewStatus.isLoading,
                   )
-                : _Consequences(
-                    preview: preview,
-                    deleting: state.requestStatus.isLoading,
-                    onDelete: () => unawaited(_confirm(context)),
-                  ),
+                : _Consequences(preview: preview),
           ),
         );
       },
@@ -146,15 +148,9 @@ class _PreviewState extends StatelessWidget {
 }
 
 class _Consequences extends StatelessWidget {
-  const _Consequences({
-    required this.preview,
-    required this.deleting,
-    required this.onDelete,
-  });
+  const _Consequences({required this.preview});
 
   final DeletionPreview preview;
-  final bool deleting;
-  final VoidCallback onDelete;
 
   @override
   Widget build(BuildContext context) {
@@ -183,21 +179,64 @@ class _Consequences extends StatelessWidget {
           style: text.bodyLarge?.copyWith(color: scheme.onSurfaceVariant),
         ),
         const SizedBox(height: KezinSpacing.spacing16),
-        for (final line in lines)
-          Padding(
-            padding: const EdgeInsets.only(bottom: KezinSpacing.spacing12),
-            child: Text(
-              line,
-              style: text.bodyLarge?.copyWith(color: scheme.onSurface),
-            ),
-          ),
-        const SizedBox(height: KezinSpacing.spacing16),
-        KezinButton(
-          label: l10n.deleteAccountAction,
-          loading: deleting,
-          onPressed: deleting ? null : onDelete,
+        KezinListGroup(
+          children: [
+            for (final line in lines)
+              KezinSettingsRow(
+                title: line,
+                accessory: KezinSettingsAccessory.none,
+              ),
+          ],
         ),
       ],
+    );
+  }
+}
+
+/// The sticky actions (Figma `Последствия удаления`): the destructive Delete
+/// and a text button that offers the data export first (S5 step 1, S6).
+class _DeleteActions extends StatelessWidget {
+  const _DeleteActions({required this.deleting, required this.onDelete});
+
+  final bool deleting;
+  final VoidCallback onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Material(
+      color: context.kezinColors.surface,
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: KezinSpacing.spacing16,
+            vertical: KezinSpacing.spacing12,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: KezinSpacing.spacing8,
+            children: [
+              KezinButton(
+                label: l10n.deleteAccountAction,
+                tone: KezinActionTone.destructive,
+                loading: deleting,
+                onPressed: deleting ? null : onDelete,
+              ),
+              KezinButton(
+                label: l10n.deleteAccountDownloadFirst,
+                type: KezinButtonType.text,
+                onPressed: deleting
+                    ? null
+                    : () => unawaited(
+                        context.router.pushPath(ClientProfilePaths.dataExport),
+                      ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

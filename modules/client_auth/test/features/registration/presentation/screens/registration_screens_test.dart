@@ -116,10 +116,20 @@ void main() {
       expect(find.byType(RegistrationBirthDateScreen), findsOneWidget);
     });
 
+    testWidgets('shows the step indicator at step 1 of 3', (tester) async {
+      await harness.pump(tester);
+
+      final indicator = tester.widget<KezinStepIndicator>(
+        find.byType(KezinStepIndicator),
+      );
+      expect(indicator.count, 3);
+      expect(indicator.currentIndex, 0);
+    });
+
     testWidgets('the Terms link opens its title and summary', (tester) async {
       await harness.pump(tester);
 
-      await tester.tap(find.widgetWithText(KezinButton, 'Terms of Service'));
+      await tester.tap(find.widgetWithText(KezinLink, 'Terms of Service'));
       await tester.pumpAndSettle();
 
       expect(find.byType(KezinBottomSheet<void>), findsOneWidget);
@@ -135,7 +145,7 @@ void main() {
 
       await tester.tap(
         find.widgetWithText(
-          KezinButton,
+          KezinLink,
           'Consent to the processing of personal data',
         ),
       );
@@ -150,7 +160,7 @@ void main() {
       await tester.pumpAndSettle();
 
       await tester.tap(
-        find.widgetWithText(KezinButton, 'Consent to receive news and offers'),
+        find.widgetWithText(KezinLink, 'Consent to receive news and offers'),
       );
       await tester.pumpAndSettle();
       expect(find.text('Title consentC5Marketing'), findsOneWidget);

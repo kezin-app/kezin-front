@@ -52,11 +52,28 @@ class EventQrScreen extends StatelessWidget implements AutoRouteWrapper {
                 onBack: back,
               );
             }
-            return PeriodicRefresh(
-              onTick: () => context.read<EventQrBloc>().add(
-                const EventQrEvent.refreshed(),
-              ),
-              child: EventQrContent(view: view),
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: PeriodicRefresh(
+                    onTick: () => context.read<EventQrBloc>().add(
+                      const EventQrEvent.refreshed(),
+                    ),
+                    child: EventQrContent(view: view),
+                  ),
+                ),
+                KezinBottomActionBar(
+                  primary: KezinBottomAction(
+                    label: context.l10n.eventQrMarkManually,
+                    onPressed: () => unawaited(
+                      context.router.pushPath(
+                        ClientAttendancePaths.checkOffOf(eventId),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             );
           },
         ),

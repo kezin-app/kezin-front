@@ -192,6 +192,18 @@ void main() {
     expect(changes.last.capacity, 12);
   });
 
+  testWidgets('how people join is two radios with their explanation', (
+    tester,
+  ) async {
+    final changes = await pumpForm(tester, const EventDraft());
+
+    expect(find.text('You confirm each participant.'), findsOneWidget);
+    await tester.ensureVisible(find.text('By approval'));
+    await tester.tap(find.text('By approval'));
+
+    expect(changes.last.joinPolicy, DraftJoinPolicy.approval);
+  });
+
   testWidgets('rule A5 shows its explanation', (tester) async {
     await pumpForm(
       tester,

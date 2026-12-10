@@ -7,7 +7,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
-/// A link to a legal document (BRQ-01 S5.1): opens the document in a
+/// A link to a legal document (BRQ-01 S5.1, S6.1; `Shared/Link` with the
+/// external icon): opens the document in a
 /// `KezinBottomSheet`. The sheet shows [title] and the local [summary]
 /// first and swaps in the server text (`legal_documents_get_document`,
 /// summary then full text, in the interface language) once it is loaded;
@@ -30,10 +31,9 @@ class LegalDocumentLink extends StatelessWidget {
   final String documentType;
 
   @override
-  Widget build(BuildContext context) => KezinButton(
+  Widget build(BuildContext context) => KezinLink(
     label: label,
-    type: KezinButtonType.text,
-    expand: false,
+    showExternalIcon: true,
     onPressed: () => unawaited(
       showLegalDocumentSheet(
         context,

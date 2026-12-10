@@ -268,5 +268,16 @@
         "type": "String"
       }
     }
-  }
+  },
+  "profileEditorCancel": "Бас тарту",
+  "profileEditorDone": "Дайын",
+  "profileEditorAdd": "Қосу",
+  "myRequestsIntro": "Жауап күтіп тұрғанның бәрі: апелляциялар, кездесуге өтінімдер, деректер выгрузкасы және шағымдар.",
+  "deleteAccountDownloadFirst": "Алдымен деректерімді жүктеу",
+  "dataExportContentsHeader": "Файлда не болады",
+  "dataExportContentProfile": "Профиль және келісімдер",
+  "dataExportContentEvents": "Кездесулер",
+  "dataExportContentMessages": "Сіздің хабарламаларыңыз",
+  "dataExportContentReports": "Сіздің шағымдарыңыз",
+  "dataExportContentsFooter": "Файлда басқа адамдардың деректері болмайды."
 }

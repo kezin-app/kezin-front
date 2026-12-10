@@ -205,6 +205,17 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
   String get eventPageWhereTitle => 'Where';
 
   @override
+  String get eventPagePlaceTitle => 'Event place';
+
+  @override
+  String get eventPageMeetingPointTitle => 'Meeting point';
+
+  @override
+  String eventPageOrganizerNameRole(String name) {
+    return '$name · event author';
+  }
+
+  @override
   String eventPageMeetLabel(String address) {
     return 'Meeting point: $address';
   }
@@ -332,6 +343,26 @@ class ClientEventsLocalizationsEn extends ClientEventsLocalizations {
 
   @override
   String get eventEditorJoinApproval => 'By approval';
+
+  @override
+  String get eventEditorJoinOpenDescription =>
+      'People join right away while there are seats.';
+
+  @override
+  String get eventEditorJoinApprovalDescription =>
+      'You confirm each participant.';
+
+  @override
+  String get eventEditorSectionWhen => 'When';
+
+  @override
+  String get eventEditorSectionWhere => 'Where';
+
+  @override
+  String get eventEditorSectionWho => 'Who can join';
+
+  @override
+  String get eventEditorSectionExtra => 'Additional';
 
   @override
   String get eventEditorJoinAdjusted =>

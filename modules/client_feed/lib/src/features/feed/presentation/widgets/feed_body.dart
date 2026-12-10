@@ -82,17 +82,6 @@ class FeedBody extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 spacing: KezinSpacing.spacing12,
                 children: [
-                  FeedSearchEntry(
-                    onOpen: () => unawaited(
-                      FeedSearchRoute.open(
-                        context,
-                        createSearch: createSearch,
-                        createFilterPanel: createFilterPanel,
-                        onOpenEvent: onOpenEvent,
-                        onOpenOrganizer: onOpenOrganizer,
-                      ),
-                    ),
-                  ),
                   // Shown only while the non-personalized feed is on (or being
                   // saved); the Settings switch turns it on again.
                   if (context.select<FeedModeBloc, bool>(
@@ -101,7 +90,20 @@ class FeedBody extends StatelessWidget {
                         bloc.state.saving,
                   ))
                     FeedModeSwitch(onApplied: reload),
-                  FeedFilterBar(createPanel: createFilterPanel),
+                  FeedFilterBar(
+                    createPanel: createFilterPanel,
+                    field: FeedSearchEntry(
+                      onOpen: () => unawaited(
+                        FeedSearchRoute.open(
+                          context,
+                          createSearch: createSearch,
+                          createFilterPanel: createFilterPanel,
+                          onOpenEvent: onOpenEvent,
+                          onOpenOrganizer: onOpenOrganizer,
+                        ),
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),

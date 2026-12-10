@@ -12,11 +12,19 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared/shared.dart';
 
-/// The "Filters" button with the number of active filters, and the active
-/// filters as removable chips (BRQ-03 S3 step 3). Needs a [FeedFiltersBloc]
-/// and a [FilterOptionsBloc] above it. A failed save shows a snackbar.
+/// The filter icon button with the number of active filters as a badge, next
+/// to [field] (the search bar), and the active filters as removable chips
+/// below (BRQ-03 S3 step 3). Needs a [FeedFiltersBloc] and a
+/// [FilterOptionsBloc] above it. A failed save shows a snackbar.
 class FeedFilterBar extends StatelessWidget {
-  const FeedFilterBar({required this.createPanel, super.key});
+  const FeedFilterBar({
+    required this.createPanel,
+    required this.field,
+    super.key,
+  });
+
+  /// The search bar (with whatever leads it) the filter button sits beside.
+  final Widget field;
 
   /// Builds the bloc of the filter sheet.
   final FilterPanelBloc Function() createPanel;
@@ -53,17 +61,17 @@ class FeedFilterBar extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: KezinSpacing.spacing8,
           children: [
-            KezinButton(
-              label: count == 0
-                  ? l10n.filtersButton
-                  : l10n.filtersButtonCount(count),
-              type: KezinButtonType.outlined,
-              size: KezinButtonSize.small,
-              leadingIcon: KezinIcons.filter,
-              expand: false,
-              onPressed: () => unawaited(
-                FeedFilterSheet.openAndApply(context, create: createPanel),
-              ),
+            Row(
+              spacing: KezinSpacing.spacing8,
+              children: [
+                Expanded(child: field),
+                _FilterButton(
+                  count: count,
+                  onPressed: () => unawaited(
+                    FeedFilterSheet.openAndApply(context, create: createPanel),
+                  ),
+                ),
+              ],
             ),
             if (chips.isNotEmpty)
               SingleChildScrollView(
@@ -82,6 +90,41 @@ class FeedFilterBar extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+}
+
+/// The icon button: filled with the count badge while filters are active,
+/// plain otherwise.
+class _FilterButton extends StatelessWidget {
+  const _FilterButton({required this.count, required this.onPressed});
+
+  final int count;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        KezinIconButton(
+          icon: KezinIcons.filter,
+          semanticLabel: count == 0
+              ? l10n.filtersButton
+              : l10n.filtersButtonCount(count),
+          type: count == 0 ? KezinButtonType.text : KezinButtonType.primary,
+          onPressed: onPressed,
+        ),
+        if (count > 0)
+          PositionedDirectional(
+            top: 0,
+            end: 0,
+            child: ExcludeSemantics(
+              child: KezinBadge.count(count, tone: KezinBadgeTone.neutral),
+            ),
+          ),
+      ],
     );
   }
 }

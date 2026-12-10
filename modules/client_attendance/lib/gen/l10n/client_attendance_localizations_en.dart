@@ -40,6 +40,9 @@ class ClientAttendanceLocalizationsEn extends ClientAttendanceLocalizations {
   }
 
   @override
+  String get eventQrMarkManually => 'Mark manually';
+
+  @override
   String get eventQrNotYetValid => 'The code is not active yet.';
 
   @override

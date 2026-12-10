@@ -76,20 +76,30 @@ class _EventPageWhereState extends State<EventPageWhere> {
         ),
     ];
     final note = meeting?.note;
+    final titleStyle = context.kezinText.titleLarge?.copyWith(
+      color: context.kezinColors.onSurface,
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: KezinSpacing.spacing12,
+      spacing: KezinSpacing.spacing24,
       children: [
-        Semantics(
-          header: true,
-          child: Text(
-            l10n.eventPageWhereTitle,
-            style: context.kezinText.titleMedium?.copyWith(
-              color: context.kezinColors.onSurface,
+        if (place != null) ...[
+          Semantics(
+            header: true,
+            child: Text(l10n.eventPagePlaceTitle, style: titleStyle),
+          ),
+          EventPagePlaceCard(place: place, address: location),
+        ],
+        if (markers.isNotEmpty) ...[
+          Semantics(
+            header: true,
+            child: Text(
+              meeting == null
+                  ? l10n.eventPageWhereTitle
+                  : l10n.eventPageMeetingPointTitle,
+              style: titleStyle,
             ),
           ),
-        ),
-        if (markers.isNotEmpty)
           KezinMapPreview(
             target: switch ((meeting != null, location != null)) {
               (true, true) => KezinMapTarget.both,
@@ -121,7 +131,7 @@ class _EventPageWhereState extends State<EventPageWhere> {
                 : () => onRoute(destination),
             onAttributionTap: widget.onAttributionTap,
           ),
-        if (place != null) EventPagePlaceCard(place: place, address: location),
+        ],
       ],
     );
   }

@@ -211,6 +211,17 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get eventPageWhereTitle => 'Где';
 
   @override
+  String get eventPagePlaceTitle => 'Место встречи';
+
+  @override
+  String get eventPageMeetingPointTitle => 'Точка сбора';
+
+  @override
+  String eventPageOrganizerNameRole(String name) {
+    return '$name · автор встречи';
+  }
+
+  @override
   String eventPageMeetLabel(String address) {
     return 'Сбор: $address';
   }
@@ -338,6 +349,26 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
 
   @override
   String get eventEditorJoinApproval => 'По одобрению';
+
+  @override
+  String get eventEditorJoinOpenDescription =>
+      'Записываются сразу, пока есть места';
+
+  @override
+  String get eventEditorJoinApprovalDescription =>
+      'Вы подтверждаете каждого участника';
+
+  @override
+  String get eventEditorSectionWhen => 'Когда';
+
+  @override
+  String get eventEditorSectionWhere => 'Где';
+
+  @override
+  String get eventEditorSectionWho => 'Кто может присоединиться';
+
+  @override
+  String get eventEditorSectionExtra => 'Дополнительно';
 
   @override
   String get eventEditorJoinAdjusted =>

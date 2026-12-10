@@ -31,7 +31,7 @@ class EventPageOrganizer extends StatelessWidget {
     return Semantics(
       container: true,
       child: Row(
-        spacing: KezinSpacing.spacing12,
+        spacing: KezinSpacing.spacing16,
         children: [
           KezinAvatar(
             size: KezinAvatarSize.large,
@@ -49,8 +49,8 @@ class EventPageOrganizer extends StatelessWidget {
               spacing: KezinSpacing.spacing4,
               children: [
                 Text(
-                  organizer.name,
-                  style: text.titleMedium?.copyWith(color: scheme.onSurface),
+                  l10n.eventPageOrganizerNameRole(organizer.name),
+                  style: text.titleSmall?.copyWith(color: scheme.onSurface),
                 ),
                 Text(
                   stats,

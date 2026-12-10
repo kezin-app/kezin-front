@@ -1261,6 +1261,72 @@ abstract class ClientProfileLocalizations {
   /// In en, this message translates to:
   /// **'Block {name}'**
   String publicProfileBlock(String name);
+
+  /// Cancel button of the profile editor app bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get profileEditorCancel;
+
+  /// Save button of the profile editor app bar and close button of the pickers.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get profileEditorDone;
+
+  /// Chip that opens the interests and languages pickers.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get profileEditorAdd;
+
+  /// Intro under the title of My requests (BRQ-02 S8).
+  ///
+  /// In en, this message translates to:
+  /// **'Everything waiting for an answer: appeals, join requests, data exports and complaints.'**
+  String get myRequestsIntro;
+
+  /// Text button that opens the data export from the account deletion screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Download my data first'**
+  String get deleteAccountDownloadFirst;
+
+  /// Header of the list of the export contents (BRQ-02 S6 step 1).
+  ///
+  /// In en, this message translates to:
+  /// **'What will be in the file'**
+  String get dataExportContentsHeader;
+
+  /// Export contents row.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile and consents'**
+  String get dataExportContentProfile;
+
+  /// Export contents row: organized and joined events and attendance.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get dataExportContentEvents;
+
+  /// Export contents row.
+  ///
+  /// In en, this message translates to:
+  /// **'Your messages'**
+  String get dataExportContentMessages;
+
+  /// Export contents row.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reports'**
+  String get dataExportContentReports;
+
+  /// Footer of the export contents list (BRQ-02 R8, AC10).
+  ///
+  /// In en, this message translates to:
+  /// **'The file will not contain other people\'s data.'**
+  String get dataExportContentsFooter;
 }
 
 class _ClientProfileLocalizationsDelegate

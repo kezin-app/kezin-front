@@ -93,13 +93,17 @@ void main() {
 
     expect(find.text('Aida Nur'), findsOneWidget);
     expect(find.text('Hiking'), findsOneWidget);
-    expect(find.text('Board games'), findsOneWidget);
+    // An interest that is not chosen is only in the picker behind Add.
+    expect(find.text('Board games'), findsNothing);
+    expect(find.text('Add'), findsNWidgets(2));
     expect(find.text('Russian'), findsOneWidget);
     expect(find.textContaining('Avatar'), findsNothing);
     expect(find.textContaining('Cover'), findsNothing);
-    // Nothing changed yet: Save is off.
+    // Nothing changed yet: Done (save) in the app bar is off.
     expect(
-      tester.widget<KezinButton>(find.byType(KezinButton)).onPressed,
+      tester
+          .widget<KezinButton>(find.widgetWithText(KezinButton, 'Done'))
+          .onPressed,
       isNull,
     );
   });
@@ -116,7 +120,7 @@ void main() {
 
     await tester.enterText(field('Name'), 'A');
     await tester.pump();
-    await tester.tap(find.widgetWithText(KezinButton, 'Save'));
+    await tester.tap(find.widgetWithText(KezinButton, 'Done'));
     await tester.pumpAndSettle();
 
     expect(find.text('The name must be at least 2 characters'), findsOneWidget);

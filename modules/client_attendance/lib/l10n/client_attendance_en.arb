@@ -36,6 +36,10 @@
       }
     }
   },
+  "eventQrMarkManually": "Mark manually",
+  "@eventQrMarkManually": {
+    "description": "Button of the event QR screen that opens the Organizer check-off."
+  },
   "eventQrNotYetValid": "The code is not active yet.",
   "eventQrExpired": "The code is no longer active.",
   "eventQrLoadingTitle": "Loading the code",

@@ -4,6 +4,7 @@
   "eventQrHint": "Покажите этот код участникам на месте встречи.",
   "eventQrMarked": "Отмечено {marked} из {total}",
   "eventQrWindow": "Код действует с {from} до {to}.",
+  "eventQrMarkManually": "Отметить вручную",
   "eventQrNotYetValid": "Код пока не действует.",
   "eventQrExpired": "Код больше не действует.",
   "eventQrLoadingTitle": "Загружаем код",

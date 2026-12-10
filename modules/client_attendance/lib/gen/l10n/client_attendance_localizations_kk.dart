@@ -40,6 +40,9 @@ class ClientAttendanceLocalizationsKk extends ClientAttendanceLocalizations {
   }
 
   @override
+  String get eventQrMarkManually => 'Қолмен белгілеу';
+
+  @override
   String get eventQrNotYetValid => 'Код әлі жарамды емес.';
 
   @override
