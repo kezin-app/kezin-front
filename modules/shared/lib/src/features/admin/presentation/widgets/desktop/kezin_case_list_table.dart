@@ -19,6 +19,7 @@ class KezinCaseListRow {
     required this.reporterLabel,
     required this.deadline,
     this.reporterImage,
+    this.severitySemanticLabel,
   });
 
   /// Tells the row apart for the caller (the case id).
@@ -27,6 +28,10 @@ class KezinCaseListRow {
   final String caseKindLabel;
   final String statusLabel;
   final String severityLabel;
+
+  /// What a screen reader says instead of [severityLabel] (`S1` is read
+  /// as a level); null reads [severityLabel].
+  final String? severitySemanticLabel;
 
   /// The target title and its type.
   final String targetLabel;
@@ -137,7 +142,10 @@ class KezinCaseListTable extends StatelessWidget {
         KezinTableColumn(
           label: labels.severityColumn,
           width: 112,
-          cellBuilder: (context, row) => KezinTableCell.text(row.severityLabel),
+          cellBuilder: (context, row) => KezinTableCell.text(
+            row.severityLabel,
+            semanticLabel: row.severitySemanticLabel,
+          ),
         ),
         KezinTableColumn(
           label: labels.statusColumn,

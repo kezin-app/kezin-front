@@ -826,6 +826,11 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
       'Two actions of the same level within 12 months raise the next case one level.';
 
   @override
+  String severitySpoken(int level) {
+    return 'Severity level $level';
+  }
+
+  @override
   String get caseTriageGroupLabel => 'Severity';
 
   @override

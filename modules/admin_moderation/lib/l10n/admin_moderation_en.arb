@@ -432,6 +432,15 @@
     }
   },
   "caseTriageRule": "Two actions of the same level within 12 months raise the next case one level.",
+  "severitySpoken": "Severity level {level}",
+  "@severitySpoken": {
+    "description": "Read by screen readers for the severity code S1 to S4.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
   "caseTriageGroupLabel": "Severity",
   "caseTriageS1": "Interim measure at once",
   "caseTriageS2": "Content removed or suspension for 7 to 30 days",

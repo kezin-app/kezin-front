@@ -112,7 +112,10 @@ class KezinQueueTable extends StatelessWidget {
         KezinTableColumn(
           label: labels.severityColumn,
           width: 120,
-          cellBuilder: (context, row) => KezinTableCell.text(row.severityLabel),
+          cellBuilder: (context, row) => KezinTableCell.text(
+            row.severityLabel,
+            semanticLabel: row.severitySemanticLabel,
+          ),
         ),
         KezinTableColumn(
           label: labels.statusColumn,

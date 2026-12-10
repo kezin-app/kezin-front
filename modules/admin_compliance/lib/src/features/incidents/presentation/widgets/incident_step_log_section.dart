@@ -86,7 +86,9 @@ class _StepEntry extends StatelessWidget {
     children: [
       Text(title, style: context.kezinText.titleSmall),
       for (final line in lines)
-        SelectableText(line, style: context.kezinText.bodyMedium),
+        SelectionArea(
+          child: Text(line, style: context.kezinText.bodyMedium),
+        ),
     ],
   );
 }

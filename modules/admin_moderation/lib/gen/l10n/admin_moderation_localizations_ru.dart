@@ -848,6 +848,11 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
       'Две меры одного уровня за 12 месяцев повышают следующее обращение на один уровень.';
 
   @override
+  String severitySpoken(int level) {
+    return 'Уровень серьёзности $level';
+  }
+
+  @override
   String get caseTriageGroupLabel => 'Серьёзность';
 
   @override

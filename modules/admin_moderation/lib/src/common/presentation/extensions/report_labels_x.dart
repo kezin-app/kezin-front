@@ -1,6 +1,7 @@
 import 'package:admin_moderation/gen/l10n/admin_moderation_localizations.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_case_kind.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_case_status.dart';
+import 'package:admin_moderation/src/common/domain/entities/report_severity.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_target_type.dart';
 
 extension ReportCaseKindLabelX on ReportCaseKind {
@@ -60,3 +61,9 @@ String reportCategoryLabel(AdminModerationLocalizations l10n, String code) =>
       'r17' => l10n.queueCategoryR17,
       _ => code.toUpperCase(),
     };
+
+extension ReportSeveritySpokenX on ReportSeverity {
+  /// What a screen reader says for the `S1`–`S4` code: "Severity level 1".
+  String spoken(AdminModerationLocalizations l10n) =>
+      l10n.severitySpoken(index + 1);
+}

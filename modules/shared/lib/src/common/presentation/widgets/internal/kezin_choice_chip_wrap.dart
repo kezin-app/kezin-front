@@ -37,6 +37,7 @@ class KezinChoiceChipWrap extends StatelessWidget {
         for (final option in options)
           KezinChoiceChip(
             label: option.label,
+            semanticLabel: option.semanticLabel,
             selected: option.id == selectedId,
             onSelected: () => onSelected(option.id),
             onReselected: option.id == reselectableId ? onReselected : null,

@@ -171,6 +171,19 @@ void main() {
       expect(button('Authority notice'), findsOneWidget);
     });
 
+    testWidgets('the work screen meets the WCAG 2.2 AA guidelines', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        incident(
+          checklist: checklist(done: 1),
+          steps: [step(note: 'Closed the bucket', evidence: 'TICKET-1')],
+        ),
+      );
+      await expectMeetsWcagAa(tester);
+    });
+
     testWidgets('the log has no edit or delete, only add note', (tester) async {
       await pump(
         tester,

@@ -244,6 +244,60 @@ void main() {
     expect(find.widgetWithText(KezinButton, 'Filters (4)'), findsOneWidget);
   });
 
+  testWidgets('opening the filters moves focus into the panel, closing '
+      'returns it to the Filters button', (tester) async {
+    answer(Right(queuePage([queueItem('1')])));
+    await pump(tester);
+
+    await tester.tap(find.widgetWithText(KezinButton, 'Filters'));
+    await _settle(tester);
+    final panel = find.byType(KezinDesktopFilterPanel);
+    final inPanel = FocusManager.instance.primaryFocus?.context;
+    expect(inPanel, isNotNull);
+    expect(
+      find.descendant(
+        of: panel,
+        matching: find.byWidgetPredicate(
+          (widget) => widget == inPanel?.widget,
+        ),
+      ),
+      findsOneWidget,
+    );
+
+    await tester.tap(
+      find.descendant(of: panel, matching: find.byType(KezinIconButton)).first,
+    );
+    await _settle(tester);
+    expect(panel, findsNothing);
+    final back = FocusManager.instance.primaryFocus?.context;
+    expect(
+      find.ancestor(
+        of: find.byWidgetPredicate((widget) => widget == back?.widget),
+        matching: find.widgetWithText(KezinButton, 'Filters'),
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('severity codes are read as levels', (tester) async {
+    final handle = tester.ensureSemantics();
+    answer(Right(queuePage([queueItem('1')])));
+    await pump(tester);
+    // The S2 cell of the row.
+    expect(find.bySemanticsLabel(RegExp('Severity level 2')), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(KezinButton, 'Filters'));
+    await _settle(tester);
+    for (var level = 1; level <= 4; level++) {
+      expect(
+        find.bySemanticsLabel(RegExp('Severity level $level')),
+        findsWidgets,
+        reason: 'S$level',
+      );
+    }
+    handle.dispose();
+  });
+
   testWidgets('an empty filtered result says so', (tester) async {
     answer(Right(queuePage([queueItem('1')])));
     await pump(tester);

@@ -2,6 +2,7 @@ import 'package:admin_moderation/gen/l10n/admin_moderation_localizations.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/report_labels_x.dart';
 import 'package:admin_moderation/src/common/presentation/extensions/report_time_formatter.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_list_item.dart';
+import 'package:admin_moderation/src/features/case/presentation/extensions/case_labels_x.dart';
 import 'package:shared/ui_desktop.dart';
 
 /// Turns cases of a list into the texts of `KezinCaseListRow`s. The
@@ -28,9 +29,8 @@ class CaseRowMapper {
       caseNumberLabel: item.caseNumber,
       caseKindLabel: item.kind.label(l10n),
       statusLabel: item.status.label(l10n),
-      severityLabel: severity == null
-          ? l10n.queueNoSeverity
-          : severity.name.toUpperCase(),
+      severityLabel: severity == null ? l10n.queueNoSeverity : severity.code,
+      severitySemanticLabel: severity?.spoken(l10n),
       targetLabel: '${item.targetType.label(l10n)}: ${item.targetTitle}',
       reporterLabel: reporter?.displayName ?? l10n.caseReporterGuest,
       deadline: time.deadline(item.dueAt),

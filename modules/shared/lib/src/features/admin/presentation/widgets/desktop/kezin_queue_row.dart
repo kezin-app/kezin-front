@@ -50,6 +50,7 @@ class KezinQueueRow {
     required this.legalDeadline,
     this.targetDeadline,
     this.isOverdue = false,
+    this.severitySemanticLabel,
   });
 
   /// Tells the row apart for the caller (the case or the case group id).
@@ -65,6 +66,10 @@ class KezinQueueRow {
   final String title;
   final String categoryLabel;
   final String severityLabel;
+
+  /// What a screen reader says instead of [severityLabel] (`S1` is read
+  /// as a level); null reads [severityLabel].
+  final String? severitySemanticLabel;
   final String statusLabel;
 
   /// Reports behind the item: member cases of a group or file, 1 otherwise.
