@@ -6,6 +6,7 @@ import 'package:admin_events/src/features/events/data/datasources/attendance_rem
 import 'package:admin_test_support/src/admin_api/testing/fake_admin_api_error.dart';
 import 'package:admin_test_support/src/admin_events/common/data/fakes/fake_event_seed.dart';
 import 'package:admin_test_support/src/admin_events/common/data/fakes/fake_event_store.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared/admin_navigation.dart';
@@ -45,6 +46,16 @@ class FakeAttendanceRemoteDataSource implements AttendanceRemoteDataSource {
 
   static const _window = Duration(hours: 24);
 
+  /// The operations a widget test can hold, count and fail through
+  /// `FakeCallControl`.
+  static const getOp = 'attendance.get';
+  static const correctOp = 'attendance.correct';
+
+  Future<void> _wait(String operation) async {
+    await FakeCallControl.instance.enter(operation);
+    if (delay > Duration.zero) await Future<void>.delayed(delay);
+  }
+
   static const _names = [
     'Timur B.',
     'Ainur Z.',
@@ -58,7 +69,7 @@ class FakeAttendanceRemoteDataSource implements AttendanceRemoteDataSource {
 
   @override
   Future<AdminAttendanceResponse> get(String eventId) async {
-    if (delay > Duration.zero) await Future<void>.delayed(delay);
+    await _wait(getOp);
     return _response(_checked(eventId, 'GET'));
   }
 
@@ -67,7 +78,7 @@ class FakeAttendanceRemoteDataSource implements AttendanceRemoteDataSource {
     required String eventId,
     required AdminAttendanceCorrectionRequest body,
   }) async {
-    if (delay > Duration.zero) await Future<void>.delayed(delay);
+    await _wait(correctOp);
     final path = '/v1/admin/events/$eventId/attendance/corrections';
     DioException error(int status, String code) => fakeAdminApiError(
       path: path,
