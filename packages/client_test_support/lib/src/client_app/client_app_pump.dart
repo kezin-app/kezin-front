@@ -55,6 +55,11 @@ class ClientAppHandle {
 /// Timed pumps: a snackbar, a spinner or a retry loop never settles.
 Future<void> settleApp(WidgetTester tester, {int seconds = 2}) async {
   for (var i = 0; i < seconds * 4; i++) {
+    // The token storage and the local stores answer on the real clock (a
+    // platform channel mock); give them a moment before each frame.
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 2)),
+    );
     await tester.pump(const Duration(milliseconds: 250));
   }
 }
