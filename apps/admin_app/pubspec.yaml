@@ -37,6 +37,8 @@ dependencies:
   material_ui: ^1.11.1
 
 dev_dependencies:
+  admin_test_support:
+    path: ../../packages/admin_test_support
   flutter_test:
     sdk: flutter
   auto_route_generator: ^10.5.0

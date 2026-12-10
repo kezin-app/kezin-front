@@ -1,4 +1,5 @@
 import 'package:admin_api/admin_api.dart';
+import 'package:injectable/injectable.dart';
 
 /// `admin_notifications_register_staff_push_token` and
 /// `admin_notifications_delete_staff_push_token`: answers with the generated
@@ -9,11 +10,8 @@ abstract class StaffPushTokenRemoteDataSource {
   Future<void> unregister();
 }
 
-/// The data source on the generated `/v1/admin` client. Not registered yet:
-/// the notifications backend does not store staff push tokens (Q7), so
-/// `FakeStaffPushTokenRemoteDataSource` serves
-/// [StaffPushTokenRemoteDataSource]. When the backend exists, register this
-/// one (`@Singleton(as: StaffPushTokenRemoteDataSource)`) and drop the fake.
+/// The data source on the generated `/v1/admin` client.
+@LazySingleton(as: StaffPushTokenRemoteDataSource)
 class StaffPushTokenRemoteDataSourceImpl
     implements StaffPushTokenRemoteDataSource {
   StaffPushTokenRemoteDataSourceImpl(this._api);

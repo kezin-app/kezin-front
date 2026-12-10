@@ -26,7 +26,7 @@ import 'package:injectable/injectable.dart';
   ],
 )
 Future<void> configureDependencies() async {
-  await sl.init(environment: AdminBackend.environment);
+  await sl.init();
   sl<ApiClientFactory>().registerHeadersProvider(
     sl<ApiRequestHeadersProvider>(),
   );

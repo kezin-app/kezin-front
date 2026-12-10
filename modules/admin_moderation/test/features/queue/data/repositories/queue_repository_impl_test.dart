@@ -8,6 +8,7 @@ import 'package:admin_moderation/src/features/queue/data/repositories/queue_repo
 import 'package:admin_moderation/src/features/queue/domain/entities/queue_assignee_filter.dart';
 import 'package:admin_moderation/src/features/queue/domain/entities/queue_filter.dart';
 import 'package:admin_moderation/src/features/queue/domain/entities/queue_item_kind.dart';
+import 'package:admin_test_support/src/admin_api/testing/fake_admin_api_error.dart';
 import 'package:core/core.dart' hide PaginationMeta;
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';

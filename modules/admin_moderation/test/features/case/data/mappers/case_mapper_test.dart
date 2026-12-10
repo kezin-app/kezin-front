@@ -2,11 +2,11 @@ import 'package:admin_moderation/src/common/domain/entities/report_case_kind.dar
 import 'package:admin_moderation/src/common/domain/entities/report_case_status.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_severity.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_target_type.dart';
-import 'package:admin_moderation/src/features/case/data/datasources/fake_case_remote_data_source.dart';
 import 'package:admin_moderation/src/features/case/data/mappers/case_mapper.dart';
 import 'package:admin_moderation/src/features/case/data/mappers/case_snapshot_reader.dart';
 import 'package:admin_moderation/src/features/case/data/models/case_list_remote_request.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_enums.dart';
+import 'package:admin_test_support/src/admin_moderation/features/case/data/datasources/fake_case_remote_data_source.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

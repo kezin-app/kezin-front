@@ -1,6 +1,6 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_users/src/common/data/fakes/fake_user_seed.dart';
-import 'package:admin_users/src/common/data/fakes/fake_users_store.dart';
+import 'package:admin_test_support/src/admin_users/common/data/fakes/fake_user_seed.dart';
+import 'package:admin_test_support/src/admin_users/common/data/fakes/fake_users_store.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

@@ -16,13 +16,8 @@ abstract class AccessLogRemoteDataSource {
   });
 }
 
-/// The data source on the generated `/v1/admin` client. Registered for
-/// `AdminBackend.realEnvironment`; the seeded fake serves the same interface
-/// for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
-@LazySingleton(
-  as: AccessLogRemoteDataSource,
-  env: [AdminBackend.realEnvironment],
-)
+/// The data source on the generated `/v1/admin` client.
+@LazySingleton(as: AccessLogRemoteDataSource)
 class AccessLogRemoteDataSourceImpl implements AccessLogRemoteDataSource {
   AccessLogRemoteDataSourceImpl(this._api);
 

@@ -24,22 +24,17 @@ flutter run -d chrome --web-port 5173 --dart-define-from-file=config/config.deve
   in the backend checkout prints a one-time setup link; open
   the link (`<ADMIN_APP_BASE_URL>/setup-password?token=...`) to set the password in the app; `web/index.html` turns it into the hash route.
 
-### Real backend or fakes
+### Backend
 
-Every admin data source that has a `/v1/admin` endpoint on the backend calls
-it through the generated `admin_api` client; the place form's cities, districts,
-categories and address search and the analytics category filter read the
-public `/v1/catalogs/*` and `/v1/geo/search` with the same Dio. The few
-without a usable endpoint (web push token registration, assignable staff, see
-`_bmad-output/implementation-artifacts/config-todos.md`, A5) always run on
-their seeded fakes. `USE_FAKE_BACKEND=true` (in the config file or as
-`--dart-define=USE_FAKE_BACKEND=true`) keeps the fakes for every module, for
-offline work and demos; the demo staff accounts are listed in
-`FakeSignInRemoteDataSource`. Widget and unit tests start the module
-containers with `AdminBackend.fakeEnvironment`. A module is wired by giving the
-real data source `@LazySingleton(as: X, env: [AdminBackend.realEnvironment])`
-and the fake `env: [AdminBackend.fakeEnvironment]` (lazy: an eager singleton
-breaks the web app at start-up).
+Every admin data source calls the backend: the `/v1/admin` operations through
+the generated `admin_api` client, and the place form's cities, districts,
+categories and address search and the analytics category filter through the
+public `/v1/catalogs/*` and `/v1/geo/search` on the same Dio. The app has no
+fake or offline mode. The seeded fakes live in the dev-only
+`packages/admin_test_support` package; widget and unit tests register them by
+hand over the module containers (see `test/support/shell_harness.dart`).
+Register real data sources lazily (`@LazySingleton(as: X)`): an eager
+singleton breaks the web app at start-up.
 
 Build the production website:
 

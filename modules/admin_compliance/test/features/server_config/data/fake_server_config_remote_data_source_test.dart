@@ -1,5 +1,5 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_compliance/src/features/server_config/data/datasources/fake_server_config_remote_data_source.dart';
+import 'package:admin_test_support/src/admin_compliance/features/server_config/data/datasources/fake_server_config_remote_data_source.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';

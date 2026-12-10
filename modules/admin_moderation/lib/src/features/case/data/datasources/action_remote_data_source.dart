@@ -9,10 +9,8 @@ abstract class ActionRemoteDataSource {
   );
 }
 
-/// The data source on the generated `/v1/admin` client. Registered for
-/// `AdminBackend.realEnvironment`; the seeded fake serves the same interface
-/// for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
-@LazySingleton(as: ActionRemoteDataSource, env: [AdminBackend.realEnvironment])
+/// The data source on the generated `/v1/admin` client.
+@LazySingleton(as: ActionRemoteDataSource)
 class ActionRemoteDataSourceImpl implements ActionRemoteDataSource {
   ActionRemoteDataSourceImpl(this._api);
 

@@ -3,6 +3,7 @@ import 'package:admin_moderation/src/features/case/data/datasources/event_review
 import 'package:admin_moderation/src/features/case/data/models/event_review_remote_response.dart';
 import 'package:admin_moderation/src/features/case/data/repositories/event_review_repository_impl.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/event_review.dart';
+import 'package:admin_test_support/src/admin_api/testing/fake_admin_api_error.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 

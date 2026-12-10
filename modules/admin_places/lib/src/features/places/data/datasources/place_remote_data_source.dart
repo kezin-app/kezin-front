@@ -25,10 +25,8 @@ abstract class PlaceRemoteDataSource {
   });
 }
 
-/// The data source on the generated `/v1/admin` client. Registered for
-/// `AdminBackend.realEnvironment`; the seeded fake serves the same interface
-/// for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
-@LazySingleton(as: PlaceRemoteDataSource, env: [AdminBackend.realEnvironment])
+/// The data source on the generated `/v1/admin` client.
+@LazySingleton(as: PlaceRemoteDataSource)
 class PlaceRemoteDataSourceImpl implements PlaceRemoteDataSource {
   PlaceRemoteDataSourceImpl(this._api);
 

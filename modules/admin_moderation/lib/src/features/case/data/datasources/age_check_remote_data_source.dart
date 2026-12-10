@@ -10,13 +10,8 @@ abstract class AgeCheckRemoteDataSource {
   });
 }
 
-/// The data source on the generated `/v1/admin` client. Registered for
-/// `AdminBackend.realEnvironment`; the seeded fake serves the same interface
-/// for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
-@LazySingleton(
-  as: AgeCheckRemoteDataSource,
-  env: [AdminBackend.realEnvironment],
-)
+/// The data source on the generated `/v1/admin` client.
+@LazySingleton(as: AgeCheckRemoteDataSource)
 class AgeCheckRemoteDataSourceImpl implements AgeCheckRemoteDataSource {
   AgeCheckRemoteDataSourceImpl(this._api);
 

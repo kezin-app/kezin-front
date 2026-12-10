@@ -10,10 +10,8 @@ abstract class AppealRemoteDataSource {
   });
 }
 
-/// The data source on the generated `/v1/admin` client. Registered for
-/// `AdminBackend.realEnvironment`; the seeded fake serves the same interface
-/// for `AdminBackend.fakeEnvironment` (`USE_FAKE_BACKEND=true`).
-@LazySingleton(as: AppealRemoteDataSource, env: [AdminBackend.realEnvironment])
+/// The data source on the generated `/v1/admin` client.
+@LazySingleton(as: AppealRemoteDataSource)
 class AppealRemoteDataSourceImpl implements AppealRemoteDataSource {
   AppealRemoteDataSourceImpl(this._api);
 

@@ -1,7 +1,7 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_places/src/common/data/fakes/fake_place_catalog.dart';
-import 'package:admin_places/src/features/place_form/data/datasources/fake_place_form_remote_data_source.dart';
-import 'package:admin_places/src/features/place_form/data/datasources/fake_place_reference_remote_data_source.dart';
+import 'package:admin_test_support/src/admin_places/common/data/fakes/fake_place_catalog.dart';
+import 'package:admin_test_support/src/admin_places/features/place_form/data/datasources/fake_place_form_remote_data_source.dart';
+import 'package:admin_test_support/src/admin_places/features/place_form/data/datasources/fake_place_reference_remote_data_source.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared/admin_navigation.dart';

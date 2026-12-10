@@ -1,5 +1,5 @@
 import 'package:admin_analytics/src/common/domain/entities/analytics_category.dart';
-import 'package:admin_api/admin_api.dart' show AdminBackend, adminApiDioName;
+import 'package:admin_api/admin_api.dart' show adminApiDioName;
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 
@@ -11,12 +11,8 @@ abstract class AnalyticsCategoryRemoteDataSource {
   Future<List<AnalyticsCategory>> list();
 }
 
-/// Reads `/v1/catalogs/categories` on the admin Dio. Registered for
-/// `AdminBackend.realEnvironment`.
-@LazySingleton(
-  as: AnalyticsCategoryRemoteDataSource,
-  env: [AdminBackend.realEnvironment],
-)
+/// Reads `/v1/catalogs/categories` on the admin Dio.
+@LazySingleton(as: AnalyticsCategoryRemoteDataSource)
 class AnalyticsCategoryRemoteDataSourceImpl
     implements AnalyticsCategoryRemoteDataSource {
   AnalyticsCategoryRemoteDataSourceImpl(@Named(adminApiDioName) this._dio);

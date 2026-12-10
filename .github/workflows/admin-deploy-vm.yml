@@ -45,7 +45,6 @@ jobs:
           flutter build web --release \
             --dart-define="API_URL=${API_URL}" \
             --dart-define="FLAVOR=development" \
-            --dart-define="USE_FAKE_BACKEND=false" \
             --dart-define="ENABLE_LOGGING=false" \
             --dart-define="ENABLE_ANALYTICS=false" \
             --dart-define="ENABLE_CRASHLYTICS=false"

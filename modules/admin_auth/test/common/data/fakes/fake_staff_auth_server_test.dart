@@ -1,5 +1,5 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_auth/src/common/data/fakes/fake_staff_auth_server.dart';
+import 'package:admin_test_support/src/admin_auth/common/data/fakes/fake_staff_auth_server.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 

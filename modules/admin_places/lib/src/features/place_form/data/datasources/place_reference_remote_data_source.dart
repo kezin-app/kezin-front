@@ -1,5 +1,4 @@
-import 'package:admin_api/admin_api.dart'
-    show AdminBackend, CatalogItem, adminApiDioName;
+import 'package:admin_api/admin_api.dart' show CatalogItem, adminApiDioName;
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 
@@ -20,16 +19,11 @@ abstract class PlaceReferenceRemoteDataSource {
   Future<List<PlaceGeoMatch>> searchLocations(String query);
 }
 
-/// Reads the public catalog and geo endpoints on the admin Dio. Registered for
-/// `AdminBackend.realEnvironment`; the seeded fake serves the same interface
-/// for `AdminBackend.fakeEnvironment`.
+/// Reads the public catalog and geo endpoints on the admin Dio.
 ///
 /// `/v1/geo/search` declares the user bearer; the admin Dio sends the staff
 /// bearer, so the backend may refuse the search until it accepts staff tokens.
-@LazySingleton(
-  as: PlaceReferenceRemoteDataSource,
-  env: [AdminBackend.realEnvironment],
-)
+@LazySingleton(as: PlaceReferenceRemoteDataSource)
 class PlaceReferenceRemoteDataSourceImpl
     implements PlaceReferenceRemoteDataSource {
   PlaceReferenceRemoteDataSourceImpl(@Named(adminApiDioName) this._dio);

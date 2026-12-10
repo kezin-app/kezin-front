@@ -8,8 +8,6 @@ import 'dart:async' as _i687;
 
 import 'package:admin_analytics/src/common/data/datasources/analytics_category_remote_data_source.dart'
     as _i504;
-import 'package:admin_analytics/src/common/data/datasources/fake_analytics_category_remote_data_source.dart'
-    as _i471;
 import 'package:admin_analytics/src/common/data/repositories/analytics_category_repository_impl.dart'
     as _i307;
 import 'package:admin_analytics/src/common/data/services/browser_csv_file_saver.dart'
@@ -24,8 +22,6 @@ import 'package:admin_analytics/src/common/domain/usecases/list_analytics_catego
     as _i327;
 import 'package:admin_analytics/src/common/presentation/blocs/categories/analytics_categories_bloc.dart'
     as _i264;
-import 'package:admin_analytics/src/features/funnel/data/datasources/fake_funnel_remote_data_source.dart'
-    as _i1039;
 import 'package:admin_analytics/src/features/funnel/data/datasources/funnel_remote_data_source.dart'
     as _i552;
 import 'package:admin_analytics/src/features/funnel/data/repositories/funnel_repository_impl.dart'
@@ -40,8 +36,6 @@ import 'package:admin_analytics/src/features/funnel/presentation/blocs/counters/
     as _i368;
 import 'package:admin_analytics/src/features/funnel/presentation/blocs/funnel/funnel_bloc.dart'
     as _i749;
-import 'package:admin_analytics/src/features/metrics/data/datasources/fake_metrics_remote_data_source.dart'
-    as _i49;
 import 'package:admin_analytics/src/features/metrics/data/datasources/metrics_remote_data_source.dart'
     as _i1068;
 import 'package:admin_analytics/src/features/metrics/data/repositories/metrics_repository_impl.dart'
@@ -58,8 +52,6 @@ import 'package:admin_analytics/src/features/metrics/presentation/blocs/metrics/
     as _i285;
 import 'package:admin_analytics/src/features/metrics/presentation/blocs/metrics_export/metrics_export_bloc.dart'
     as _i189;
-import 'package:admin_analytics/src/features/user_counts/data/datasources/fake_user_counts_remote_data_source.dart'
-    as _i752;
 import 'package:admin_analytics/src/features/user_counts/data/datasources/user_counts_remote_data_source.dart'
     as _i586;
 import 'package:admin_analytics/src/features/user_counts/data/repositories/user_counts_repository_impl.dart'
@@ -83,9 +75,6 @@ import 'package:dio/dio.dart' as _i361;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared/admin_navigation.dart' as _i191;
 
-const String _fake = 'fake';
-const String _real = 'real';
-
 class AdminAnalyticsPackageModule extends _i526.MicroPackageModule {
   // initializes the registration of main-scope dependencies inside of GetIt
   @override
@@ -93,45 +82,19 @@ class AdminAnalyticsPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i835.CsvFileSaver>(
       () => const _i542.BrowserCsvFileSaver(),
     );
-    gh.lazySingleton<_i1068.MetricsRemoteDataSource>(
-      () => _i49.FakeMetricsRemoteDataSource(
-        gh<_i191.AdminStaffSessionContract>(),
-      ),
-      registerFor: {_fake},
-    );
-    gh.lazySingleton<_i586.UserCountsRemoteDataSource>(
-      () => _i752.FakeUserCountsRemoteDataSource(
-        gh<_i191.AdminStaffSessionContract>(),
-      ),
-      registerFor: {_fake},
-    );
-    gh.lazySingleton<_i552.FunnelRemoteDataSource>(
-      () => _i1039.FakeFunnelRemoteDataSource(
-        gh<_i191.AdminStaffSessionContract>(),
-      ),
-      registerFor: {_fake},
-    );
-    gh.lazySingleton<_i1068.MetricsRemoteDataSource>(
-      () => _i1068.MetricsRemoteDataSourceImpl(gh<_i35.AdminApi>()),
-      registerFor: {_real},
-    );
-    gh.lazySingleton<_i552.FunnelRemoteDataSource>(
-      () => _i552.FunnelRemoteDataSourceImpl(gh<_i35.AdminApi>()),
-      registerFor: {_real},
-    );
-    gh.lazySingleton<_i586.UserCountsRemoteDataSource>(
-      () => _i586.UserCountsRemoteDataSourceImpl(gh<_i35.AdminApi>()),
-      registerFor: {_real},
-    );
-    gh.lazySingleton<_i504.AnalyticsCategoryRemoteDataSource>(
-      () => const _i471.FakeAnalyticsCategoryRemoteDataSource(),
-      registerFor: {_fake},
-    );
     gh.lazySingleton<_i504.AnalyticsCategoryRemoteDataSource>(
       () => _i504.AnalyticsCategoryRemoteDataSourceImpl(
         gh<_i361.Dio>(instanceName: 'adminApiDio'),
       ),
-      registerFor: {_real},
+    );
+    gh.lazySingleton<_i1068.MetricsRemoteDataSource>(
+      () => _i1068.MetricsRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+    );
+    gh.lazySingleton<_i552.FunnelRemoteDataSource>(
+      () => _i552.FunnelRemoteDataSourceImpl(gh<_i35.AdminApi>()),
+    );
+    gh.lazySingleton<_i586.UserCountsRemoteDataSource>(
+      () => _i586.UserCountsRemoteDataSourceImpl(gh<_i35.AdminApi>()),
     );
     gh.lazySingleton<_i559.AnalyticsAccessGuard>(
       () => _i559.AnalyticsAccessGuard(gh<_i191.AdminStaffSessionContract>()),

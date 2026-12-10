@@ -6,6 +6,7 @@ import 'package:admin_moderation/src/features/case/data/datasources/case_remote_
 import 'package:admin_moderation/src/features/case/data/models/case_list_remote_request.dart';
 import 'package:admin_moderation/src/features/case/data/repositories/case_repository_impl.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_list_item.dart';
+import 'package:admin_test_support/src/admin_api/testing/fake_admin_api_error.dart';
 import 'package:core/core.dart' hide PaginationMeta;
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';

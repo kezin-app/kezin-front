@@ -1,7 +1,7 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_moderation/src/features/stop_words/data/datasources/fake_stop_word_remote_data_source.dart';
 import 'package:admin_moderation/src/features/stop_words/data/repositories/stop_word_repository_impl.dart';
 import 'package:admin_moderation/src/features/stop_words/domain/entities/stop_word.dart';
+import 'package:admin_test_support/src/admin_moderation/features/stop_words/data/datasources/fake_stop_word_remote_data_source.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

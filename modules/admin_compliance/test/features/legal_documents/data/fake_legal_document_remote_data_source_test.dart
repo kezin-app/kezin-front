@@ -1,5 +1,5 @@
 import 'package:admin_api/admin_api.dart';
-import 'package:admin_compliance/src/features/legal_documents/data/datasources/fake_legal_document_remote_data_source.dart';
+import 'package:admin_test_support/src/admin_compliance/features/legal_documents/data/datasources/fake_legal_document_remote_data_source.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';

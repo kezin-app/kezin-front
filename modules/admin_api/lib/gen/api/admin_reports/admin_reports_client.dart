@@ -8,6 +8,9 @@ import 'package:dio/dio.dart'
 import '../admin_users/models/admin_users_list_account_deletions_sorting_method.dart'
     as models
     show AdminUsersListAccountDeletionsSortingMethod;
+import 'models/admin_assignable_staff_list_response.dart'
+    as models
+    show AdminAssignableStaffListResponse;
 import 'models/admin_report_action_create_request.dart'
     as models
     show AdminReportActionCreateRequest;
@@ -423,6 +426,63 @@ class AdminReportsClient {
       cancelToken: cancelToken,
     );
     return models.AdminReportActionResponse.fromJson(
+      response.data as Map<String, Object?>,
+    );
+  }
+
+  /// Staff a case can be assigned to.
+  ///
+  /// The enabled staff accounts with role moderator, admin or super_admin: exactly the set
+  /// `admin_reports_assign_case` accepts as `assignee_staff_id`. Sorted by display name; not
+  /// paginated (staff are a handful).
+  /// Roles: super_admin, admin, moderator.
+  /// Errors: FORBIDDEN (403).
+  /// Trace: BRQ-13 4.7 case.assignee, S1.
+  Future<models.AdminAssignableStaffListResponse>
+  adminReportsListAssignableStaff({
+    Map<String, Object?> extra = const {
+      "openapi.servers": [
+        {
+          "url": "https://api.kezin.kz",
+          "description":
+              "production host (Decision Q-INVITATIONS-2, DECISIONS.md)",
+        },
+      ],
+      "openapi.security": [
+        {"StaffBearer": []},
+      ],
+      "openapi.securitySchemes": {
+        "StaffBearer": {
+          "type": "http",
+          "scheme": "bearer",
+          "bearerFormat": "JWT",
+          "description": "Access token of a staff account (role super_admin, admin, moderator or support), issued after e-mail + password sign-in (no MFA, Decision D-32). Trace BRQ-13 R11, A16.",
+        },
+      },
+    },
+    CancelToken? cancelToken,
+    Options? options,
+
+    /// Response language for system strings (en, kk, ru). Unsupported or missing → ru. Trace BRQ-14 S1.1, R1.
+    String? acceptLanguage,
+  }) async {
+    final _options = (options ?? Options()).copyWith(
+      method: "GET",
+      responseType: ResponseType.json,
+      extra: {...?options?.extra, ...extra},
+      headers: {
+        ...?options?.headers,
+        'Accept': "application/json",
+        if (acceptLanguage != null) "Accept-Language": acceptLanguage,
+      },
+      validateStatus: (status) => status != null && (status == 200),
+    );
+    final response = await _transport.request<dynamic>(
+      "/v1/admin/reports/assignable-staff",
+      options: _options,
+      cancelToken: cancelToken,
+    );
+    return models.AdminAssignableStaffListResponse.fromJson(
       response.data as Map<String, Object?>,
     );
   }

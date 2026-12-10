@@ -7,16 +7,10 @@
 import 'dart:async' as _i687;
 
 import 'package:admin_api/admin_api.dart' as _i35;
-import 'package:admin_events/src/common/data/fakes/fake_event_store.dart'
-    as _i375;
 import 'package:admin_events/src/features/events/data/datasources/attendance_remote_data_source.dart'
     as _i958;
 import 'package:admin_events/src/features/events/data/datasources/event_remote_data_source.dart'
     as _i798;
-import 'package:admin_events/src/features/events/data/datasources/fake_attendance_remote_data_source.dart'
-    as _i960;
-import 'package:admin_events/src/features/events/data/datasources/fake_event_remote_data_source.dart'
-    as _i170;
 import 'package:admin_events/src/features/events/data/repositories/attendance_repository_impl.dart'
     as _i640;
 import 'package:admin_events/src/features/events/data/repositories/event_repository_impl.dart'
@@ -44,32 +38,15 @@ import 'package:admin_events/src/features/events/presentation/blocs/events/event
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared/admin_navigation.dart' as _i191;
 
-const String _real = 'real';
-const String _fake = 'fake';
-
 class AdminEventsPackageModule extends _i526.MicroPackageModule {
   // initializes the registration of main-scope dependencies inside of GetIt
   @override
   _i687.FutureOr<void> init(_i526.GetItHelper gh) {
-    gh.singleton<_i375.FakeEventStore>(() => _i375.FakeEventStore());
-    gh.lazySingleton<_i798.EventRemoteDataSource>(
-      () => _i798.EventRemoteDataSourceImpl(gh<_i35.AdminApi>()),
-      registerFor: {_real},
-    );
-    gh.singleton<_i798.EventRemoteDataSource>(
-      () => _i170.FakeEventRemoteDataSource(gh<_i375.FakeEventStore>()),
-      registerFor: {_fake},
-    );
-    gh.singleton<_i958.AttendanceRemoteDataSource>(
-      () => _i960.FakeAttendanceRemoteDataSource(
-        gh<_i375.FakeEventStore>(),
-        gh<_i191.AdminStaffSessionContract>(),
-      ),
-      registerFor: {_fake},
-    );
     gh.lazySingleton<_i958.AttendanceRemoteDataSource>(
       () => _i958.AttendanceRemoteDataSourceImpl(gh<_i35.AdminApi>()),
-      registerFor: {_real},
+    );
+    gh.lazySingleton<_i798.EventRemoteDataSource>(
+      () => _i798.EventRemoteDataSourceImpl(gh<_i35.AdminApi>()),
     );
     gh.lazySingleton<_i518.EventRepository>(
       () => _i13.EventRepositoryImpl(gh<_i798.EventRemoteDataSource>()),
