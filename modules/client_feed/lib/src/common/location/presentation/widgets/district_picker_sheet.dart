@@ -9,17 +9,17 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
 /// The manual district choice shown when location is not available (BRQ-03
-/// S6 step 2, AC11). Completes with the id of the chosen district, or null
+/// S6 step 2, AC11). Completes with the chosen district, or null
 /// when the sheet was closed.
 abstract final class DistrictPickerSheet {
   /// [create] builds the bloc that loads the districts of [cityId].
-  static Future<String?> show(
+  static Future<NearYouDistrict?> show(
     BuildContext context, {
     required String cityId,
     required DistrictPickerBloc Function() create,
   }) {
     final languageCode = Localizations.localeOf(context).languageCode;
-    return KezinBottomSheet.show<String>(
+    return KezinBottomSheet.show<NearYouDistrict>(
       context,
       useRootNavigator: true,
       builder: (sheetContext) => BlocProvider<DistrictPickerBloc>(
@@ -109,6 +109,6 @@ class _DistrictRow extends StatelessWidget {
   Widget build(BuildContext context) => KezinListAction(
     title: district.name,
     icon: KezinIcons.mapPin,
-    onPressed: () => Navigator.of(context).pop(district.id),
+    onPressed: () => Navigator.of(context).pop(district),
   );
 }

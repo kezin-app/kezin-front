@@ -10,7 +10,7 @@ sealed class NearYouState with _$NearYouState {
     ApproximateLocation? location,
 
     /// The district chosen by the person, kept on the device.
-    String? districtId,
+    NearYouDistrict? district,
 
     @Default(NearYouPrompt.none) NearYouPrompt prompt,
 
@@ -27,8 +27,8 @@ sealed class NearYouState with _$NearYouState {
   NearYouSelection get selection {
     final location = this.location;
     if (location != null) return NearYouPoint(location);
-    final districtId = this.districtId;
-    if (districtId != null) return NearYouInDistrict(districtId);
+    final district = this.district;
+    if (district != null) return NearYouInDistrict(district.id);
     return const NearYouNothing();
   }
 }

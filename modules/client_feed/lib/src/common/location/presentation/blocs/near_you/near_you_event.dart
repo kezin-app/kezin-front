@@ -18,8 +18,12 @@ sealed class NearYouEvent with _$NearYouEvent {
   /// "Not now" on the explanation, or it was closed.
   const factory NearYouEvent.explanationDismissed() = _ExplanationDismissed;
 
-  const factory NearYouEvent.districtPicked(String districtId) =
+  const factory NearYouEvent.districtPicked(NearYouDistrict district) =
       _DistrictPicked;
+
+  /// "Change district" of the feed: the picker opens.
+  const factory NearYouEvent.districtChangeRequested() =
+      _DistrictChangeRequested;
 
   /// The picker was closed without a choice.
   const factory NearYouEvent.pickerDismissed() = _PickerDismissed;

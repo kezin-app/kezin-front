@@ -48,6 +48,15 @@ class EventsClient {
 
     /// Filter: hide full events (BRQ-03 AC5).
     bool? hasFreeSeats,
+
+    /// Two meanings, fixed by the mode: in the personalized app feed it is a ranking input only (district proximity, no event is excluded); in `mode=non_personalized` it is a filter (only events whose derived district equals it). Trace BRQ-03 S1.2, S2.2, S6.
+    String? districtId,
+
+    /// Approximate device latitude for district proximity. Rounded to 2 decimals, never stored or logged (BRQ-03 R8).
+    num? nearLat,
+
+    /// Approximate device longitude.
+    num? nearLng,
   }) async {
     final _options = (options ?? Options()).copyWith(
       method: "GET",
@@ -76,6 +85,9 @@ class EventsClient {
         if (languages != null)
           "languages": ListParam(languages, ListFormat.multi),
         if (hasFreeSeats != null) "has_free_seats": hasFreeSeats,
+        if (districtId != null) "district_id": districtId,
+        if (nearLat != null) "near_lat": nearLat,
+        if (nearLng != null) "near_lng": nearLng,
       },
       cancelToken: cancelToken,
     );

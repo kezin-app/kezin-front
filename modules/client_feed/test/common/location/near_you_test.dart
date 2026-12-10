@@ -30,6 +30,9 @@ import 'package:shared/shared.dart';
 
 import '../../../../design_system/test/support/package_assets.dart';
 
+const _d1 = NearYouDistrict(id: 'd1', name: 'Medeu');
+const _d2 = NearYouDistrict(id: 'd2', name: 'Alatau');
+
 class _MockLocation extends Mock implements DeviceLocationRepository {}
 
 class _MockPreferences extends Mock implements NearYouPreferencesRepository {}
@@ -46,6 +49,7 @@ void main() {
   usePackageAssets();
 
   setUpAll(() {
+    registerFallbackValue(_d1);
     registerFallbackValue(const NoParams());
     registerFallbackValue(const AnalyticsEvent(name: 'fallback'));
     registerFallbackValue(Duration.zero);
@@ -190,30 +194,29 @@ void main() {
     });
 
     test('the district is read and saved on the device', () async {
-      when(preferences.readDistrictId)
-          .thenAnswer((_) async => const Right('d1'));
-      when(() => preferences.saveDistrictId('d2'))
+      when(preferences.readDistrict).thenAnswer((_) async => const Right(_d1));
+      when(() => preferences.saveDistrict(_d2))
           .thenAnswer((_) async => const Right(unit));
 
       expect(
         await ReadNearYouDistrictUseCase(preferences)(const NoParams()),
-        const Right<Failure, String?>('d1'),
+        const Right<Failure, NearYouDistrict?>(_d1),
       );
       expect(
-        (await SaveNearYouDistrictUseCase(preferences)('d2')).isRight(),
+        (await SaveNearYouDistrictUseCase(preferences)(_d2)).isRight(),
         isTrue,
       );
-      verify(() => preferences.saveDistrictId('d2')).called(1);
+      verify(() => preferences.saveDistrict(_d2)).called(1);
     });
 
     test('unreadable storage reads as no district', () async {
-      when(preferences.readDistrictId).thenAnswer(
+      when(preferences.readDistrict).thenAnswer(
         (_) async => const Left(UnknownFailure(source: 'test')),
       );
 
       expect(
         await ReadNearYouDistrictUseCase(preferences)(const NoParams()),
-        const Right<Failure, String?>(null),
+        const Right<Failure, NearYouDistrict?>(null),
       );
     });
 
@@ -270,16 +273,20 @@ void main() {
         const Right<Failure, bool>(false),
       );
       await repository.markExplained();
-      await repository.saveDistrictId('d1');
+      await repository.saveDistrict(_d1);
 
       expect(await repository.wasExplained(), const Right<Failure, bool>(true));
       expect(
-        await repository.readDistrictId(),
-        const Right<Failure, String?>('d1'),
+        await repository.readDistrict(),
+        const Right<Failure, NearYouDistrict?>(_d1),
       );
       expect(
         written.keys,
-        unorderedEquals(['near_you_explained', 'near_you_district_id']),
+        unorderedEquals([
+          'near_you_explained',
+          'near_you_district_id',
+          'near_you_district_name',
+        ]),
       );
     });
 
@@ -290,7 +297,7 @@ void main() {
         () => storage.read(key: any(named: 'key')),
       ).thenThrow(StateError('x'));
 
-      expect((await repository.readDistrictId()).isLeft(), isTrue);
+      expect((await repository.readDistrict()).isLeft(), isTrue);
       expect((await repository.wasExplained()).isLeft(), isTrue);
     });
   });
@@ -319,9 +326,10 @@ void main() {
         explained = true;
         return const Right(unit);
       });
-      when(preferences.readDistrictId)
-          .thenAnswer((_) async => const Right(null));
-      when(() => preferences.saveDistrictId(any()))
+      when(preferences.readDistrict).thenAnswer(
+        (_) async => const Right<Failure, NearYouDistrict?>(null),
+      );
+      when(() => preferences.saveDistrict(any()))
           .thenAnswer((_) async => const Right(unit));
       bloc = NearYouBloc(
         ResolveNearYouUseCase(location, preferences),
@@ -375,19 +383,19 @@ void main() {
       await settle();
       expect(bloc.state.prompt, NearYouPrompt.districtPicker);
 
-      bloc.add(const NearYouEvent.districtPicked('d1'));
+      bloc.add(const NearYouEvent.districtPicked(_d1));
       await settle();
 
       expect(bloc.state.selection, const NearYouInDistrict('d1'));
       expect(bloc.state.prompt, NearYouPrompt.none);
-      verify(() => preferences.saveDistrictId('d1')).called(1);
+      verify(() => preferences.saveDistrict(_d1)).called(1);
     });
 
     test(
       'denied permanently shows the banner and keeps the district',
       () async {
-        when(preferences.readDistrictId)
-            .thenAnswer((_) async => const Right('d1'));
+        when(preferences.readDistrict)
+            .thenAnswer((_) async => const Right(_d1));
         permission = DeviceLocationPermission.deniedForever;
 
         bloc.add(const NearYouEvent.started());
@@ -427,8 +435,7 @@ void main() {
 
     test('a revoked permission drops the point without a prompt', () async {
       permission = DeviceLocationPermission.granted;
-      when(preferences.readDistrictId)
-          .thenAnswer((_) async => const Right('d1'));
+      when(preferences.readDistrict).thenAnswer((_) async => const Right(_d1));
       bloc.add(const NearYouEvent.started());
       await settle();
       expect(bloc.state.selection, NearYouPoint(almaty));
@@ -480,8 +487,7 @@ void main() {
       when(location.openSettings).thenAnswer((_) async => const Right(unit));
       when(preferences.wasExplained)
           .thenAnswer((_) async => const Right(false));
-      when(preferences.readDistrictId)
-          .thenAnswer((_) async => const Right('d1'));
+      when(preferences.readDistrict).thenAnswer((_) async => const Right(_d1));
       bloc = NearYouBloc(
         ResolveNearYouUseCase(location, preferences),
         AcceptNearYouExplanationUseCase(location, preferences),

@@ -99,6 +99,32 @@ paths:
         description: 'Filter: hide full events (BRQ-03 AC5).'
         schema:
           type: boolean
+      - name: district_id
+        in: query
+        required: false
+        description: 'Two meanings, fixed by the mode: in the personalized app feed it is a ranking
+          input only (district proximity, no event is excluded); in `mode=non_personalized` it is a
+          filter (only events whose derived district equals it). Trace BRQ-03 S1.2, S2.2, S6.'
+        schema:
+          type: string
+          format: uuid
+      - name: near_lat
+        in: query
+        required: false
+        description: Approximate device latitude for district proximity. Rounded to 2 decimals, never
+          stored or logged (BRQ-03 R8).
+        schema:
+          type: number
+          minimum: -90
+          maximum: 90
+      - name: near_lng
+        in: query
+        required: false
+        description: Approximate device longitude.
+        schema:
+          type: number
+          minimum: -180
+          maximum: 180
       responses:
         '200':
           description: OK.

@@ -21,6 +21,9 @@ typedef FakeFeedRequest = ({
   String? dateTo,
   List<String> languages,
   bool? hasFreeSeats,
+  String? districtId,
+  double? nearLat,
+  double? nearLng,
 });
 
 /// `GET /v1/events/feed` and `GET /v1/events/search` (BRQ-03 S1, S4), playing
@@ -166,6 +169,9 @@ class FakeFeedRemoteDataSource implements FeedRemoteDataSource {
     String? dateTo,
     List<String>? languages,
     bool? hasFreeSeats,
+    String? districtId,
+    double? nearLat,
+    double? nearLng,
   }) async {
     listRequests.add((
       page: page,
@@ -178,6 +184,9 @@ class FakeFeedRemoteDataSource implements FeedRemoteDataSource {
       dateTo: dateTo,
       languages: languages ?? const [],
       hasFreeSeats: hasFreeSeats,
+      districtId: districtId,
+      nearLat: nearLat,
+      nearLng: nearLng,
     ));
     await FakeCallControl.instance.enter(listOp);
     final matches = matching(
@@ -228,6 +237,9 @@ class FakeFeedRemoteDataSource implements FeedRemoteDataSource {
       dateTo: dateTo,
       languages: languages ?? const [],
       hasFreeSeats: hasFreeSeats,
+      districtId: null,
+      nearLat: null,
+      nearLng: null,
     ));
     await FakeCallControl.instance.enter(searchOp);
     final matches = matching(

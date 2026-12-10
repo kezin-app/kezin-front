@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:client_feed/src/common/feed_mode/domain/entities/feed_cache_key.dart';
 import 'package:client_feed/src/common/feed_mode/domain/entities/feed_mode.dart';
 import 'package:client_feed/src/common/filters/domain/entities/feed_filters.dart';
+import 'package:client_feed/src/common/location/domain/entities/near_you_selection.dart';
 import 'package:client_feed/src/features/feed/data/api/kezin_feed_api.dart';
 import 'package:client_feed/src/features/feed/data/datasources/feed_remote_data_source.dart';
 import 'package:client_feed/src/features/feed/data/mappers/feed_failure_mapper.dart';
@@ -30,6 +31,7 @@ class FeedRepositoryImpl implements FeedRepository {
     FeedMode? mode,
     List<String> rankingInterestIds = const [],
     FeedQuery query = const FeedQuery(),
+    NearYouSelection near = const NearYouNothing(),
   }) async {
     try {
       final response = await _remoteDataSource.listFeed(
@@ -45,10 +47,22 @@ class FeedRepositoryImpl implements FeedRepository {
         dateTo: query.dateTo,
         languages: query.languages.isEmpty ? null : query.languages,
         hasFreeSeats: query.hasFreeSeats ? true : null,
+        districtId: switch (near) {
+          NearYouInDistrict(:final districtId) => districtId,
+          _ => null,
+        },
+        nearLat: switch (near) {
+          NearYouPoint(:final location) => location.latitude,
+          _ => null,
+        },
+        nearLng: switch (near) {
+          NearYouPoint(:final location) => location.longitude,
+          _ => null,
+        },
       );
       final result = response.toEntity();
       // Only the page without filters but the city is kept for offline.
-      if (page == 1 && query == const FeedQuery()) {
+      if (page == 1 && query == const FeedQuery() && near is NearYouNothing) {
         await _writeCache(cityId, mode, response);
       }
       return Right(result);

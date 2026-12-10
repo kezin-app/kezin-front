@@ -64,15 +64,15 @@ class _NearYouPromptListenerState extends State<NearYouPromptListener>
               : const NearYouEvent.explanationDismissed(),
         );
       case NearYouPrompt.districtPicker:
-        final districtId = await DistrictPickerSheet.show(
+        final district = await DistrictPickerSheet.show(
           context,
           cityId: widget.cityId,
           create: widget.createPickerBloc,
         );
         bloc.add(
-          districtId == null
+          district == null
               ? const NearYouEvent.pickerDismissed()
-              : NearYouEvent.districtPicked(districtId),
+              : NearYouEvent.districtPicked(district),
         );
     }
   }

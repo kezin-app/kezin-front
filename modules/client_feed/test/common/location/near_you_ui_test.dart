@@ -2,7 +2,8 @@
 // BRQ-01 S7, A17, AC12; BRQ-14 location; spec 103-9): the explanation
 // sheet, the system dialog, the district picker and the settings banner, on
 // the real bloc, use cases and repositories over the fake location
-// platform. The feed does not place these parts yet (see the skipped test).
+// platform, on a test page of their own; the feed itself places them
+// (`feed_home_test.dart`).
 import 'package:client_feed/client_feed.dart';
 import 'package:client_feed/src/common/location/domain/entities/approximate_location.dart';
 import 'package:client_feed/src/common/location/domain/entities/device_location_permission.dart';
@@ -348,22 +349,6 @@ void main() {
       expect(find.text(l10n.districtPickerErrorTitle), findsOneWidget);
     });
   });
-
-  // Skipped: the feed has no "near you" entry yet.
-  testWidgets(
-    'the feed offers "near you" and ranks by the chosen district or the '
-    'approximate location (BRQ-03 S1.2, S6, AC11) [skip: not wired: '
-    'FeedView has no NearYouBloc and the feed request has no district or '
-    'near_lat/near_lng; needs a design for the entry and the contract '
-    'parameters]',
-    (tester) async {
-      final env = await ClientFakeEnvironment.create();
-      addTearDown(env.dispose);
-      await pumpFeed(tester);
-      expect(find.byType(NearYouSettingsBanner), findsOneWidget);
-    },
-    skip: true,
-  );
 
   group('layout', () {
     testClientLayouts('the explanation sheet and the district picker', (

@@ -4,6 +4,7 @@ import 'package:client_feed/src/common/feed_mode/domain/entities/feed_mode.dart'
 import 'package:client_feed/src/common/feed_mode/domain/repositories/feed_mode_repository.dart';
 import 'package:client_feed/src/common/filters/domain/entities/feed_filters.dart';
 import 'package:client_feed/src/common/filters/domain/repositories/feed_filters_repository.dart';
+import 'package:client_feed/src/common/location/domain/entities/near_you_selection.dart';
 import 'package:client_feed/src/common/session/domain/repositories/session_status_repository.dart';
 import 'package:client_feed/src/features/feed/domain/analytics/load_feed_events.dart';
 import 'package:client_feed/src/features/feed/domain/entities/feed_page.dart';
@@ -15,22 +16,25 @@ import 'package:injectable/injectable.dart';
 import 'package:shared/shared.dart';
 
 class LoadFeedParams extends Equatable {
-  const LoadFeedParams({this.page = 1});
+  const LoadFeedParams({this.page = 1, this.near = const NearYouNothing()});
 
   /// 1-based page; the first page is also what pull to refresh asks for.
   final int page;
 
+  /// What "near you" is based on right now (BRQ-03 S6).
+  final NearYouSelection near;
+
   @override
-  List<Object?> get props => [page];
+  List<Object?> get props => [page, near];
 }
 
 /// Loads a page of the feed (BRQ-03 S1, A3, A7, R7). A guest sends the
 /// city, interests and feed mode kept on the device (no interests when the
 /// feed is non-personalized, BRQ-03 S2); a signed-in user sends none of them
-/// (the server reads the profile). The filters of the device (BRQ-03 S3) go
-/// with every page. When the first page fails for lack of a
-/// network the last cached first page is returned, marked as cached. A
-/// failure is tracked once, without any value of the feed.
+/// (the server reads the profile). The filters of the device (BRQ-03 S3) and
+/// the "near you" selection (S6) go with every page. When the first page
+/// fails for lack of a network the last cached first page is returned,
+/// marked as cached. A failure is tracked once, without any value of the feed.
 @lazySingleton
 class LoadFeedUseCase extends UseCase<FeedPage, LoadFeedParams> {
   LoadFeedUseCase(
@@ -80,6 +84,7 @@ class LoadFeedUseCase extends UseCase<FeedPage, LoadFeedParams> {
       mode: mode,
       rankingInterestIds: interestIds,
       query: query,
+      near: params.near,
     );
     final failure = result.fold<Failure?>((failure) => failure, (_) => null);
     if (failure == null) return result;
@@ -87,7 +92,8 @@ class LoadFeedUseCase extends UseCase<FeedPage, LoadFeedParams> {
     // would be wrong, so offline shows the error state (BRQ-03 A3).
     if (failure is NoConnectionFailure &&
         params.page == 1 &&
-        query == const FeedQuery()) {
+        query == const FeedQuery() &&
+        params.near is NearYouNothing) {
       // An unreadable cache reads as empty.
       final cached = (await _repository.readCachedFeed(
         cityId: cityId,
