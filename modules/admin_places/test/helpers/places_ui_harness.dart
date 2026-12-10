@@ -7,16 +7,16 @@ import 'package:admin_test_support/src/admin_places/features/place_form/data/dat
 import 'package:admin_test_support/src/admin_places/features/place_form/data/datasources/fake_place_media_remote_data_source.dart';
 import 'package:admin_test_support/src/admin_places/features/place_form/data/datasources/fake_place_reference_remote_data_source.dart';
 import 'package:admin_test_support/src/admin_places/features/places/data/datasources/fake_place_remote_data_source.dart';
-import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 import 'package:design_system/design_system.dart';
 import 'package:design_system/ui_desktop.dart';
-import 'package:shared/ui_desktop.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared/admin_navigation.dart';
+import 'package:shared/shared.dart';
+import 'package:shared/ui_desktop.dart';
 
 /// The staff roles the places screens are tested for.
 const placesRoles = AdminStaffRole.values;
@@ -92,20 +92,6 @@ Future<AdminFakeEnvironment> startPlacesEnvironment(
   return environment;
 }
 
-/// The shell hosts every screen in a `Scaffold`, which snackbars need;
-/// `pumpAdminRoutes` does not add one, so the places section is mounted under
-/// a host page that does. The screens and their routes are the real ones.
-final placesTestRoutes = <AutoRoute>[
-  AutoRoute(
-    page: PageInfo(
-      'AdminPlacesTestShellRoute',
-      builder: (_) => const Scaffold(body: AutoRouter()),
-    ),
-    path: AdminSection.places.segment,
-    children: adminPlacesRoutes.first.children,
-  ),
-];
-
 /// Pumps the place list (`/home/places`) and lets the fake answer.
 Future<AdminTestRouter> pumpPlaceList(
   WidgetTester tester, {
@@ -114,7 +100,7 @@ Future<AdminTestRouter> pumpPlaceList(
 }) async {
   final router = await pumpAdminRoutes(
     tester,
-    routes: placesTestRoutes,
+    routes: adminPlacesRoutes,
     path: AdminPlacesPaths.listPath,
     locale: locale,
   );
@@ -131,13 +117,17 @@ Future<AdminTestRouter> pumpPlaceForm(
 }) async {
   final router = await pumpAdminRoutes(
     tester,
-    routes: placesTestRoutes,
+    routes: adminPlacesRoutes,
     path: placeId == 'new'
         ? AdminPlacesPaths.newPlacePath
         : AdminPlacesPaths.placeOf(placeId),
     locale: locale,
   );
-  if (settle) await settleAdmin(tester);
+  // The form reads the choices one after the other, then the place.
+  if (settle) {
+    await settleAdmin(tester);
+    await settleAdmin(tester);
+  }
   return router;
 }
 
@@ -178,8 +168,9 @@ Future<void> tapVisible(WidgetTester tester, Finder finder) async {
   await tester.tap(finder);
 }
 
-/// The browser's file dialog, which a test cannot open: a double that answers
-/// with the file queued by [QueuedPhotoPicker.next] (a small JPEG when none is).
+/// The browser's file dialog, which a test cannot open: a double that
+/// answers with the file queued by [QueuedPhotoPicker.next] (a small JPEG
+/// when none is).
 class QueuedPhotoPicker extends Mock implements PlacePhotoPicker {
   final List<PlacePhotoFile?> _queue = [];
 
@@ -203,8 +194,8 @@ class QueuedPhotoPicker extends Mock implements PlacePhotoPicker {
   }
 }
 
-/// Puts [QueuedPhotoPicker] in place of the browser's file dialog; call before the
-/// form is pumped.
+/// Puts [QueuedPhotoPicker] in place of the browser's file dialog; call
+/// before the form is pumped.
 Future<QueuedPhotoPicker> useFakePhotoPicker() async {
   final picker = QueuedPhotoPicker();
   if (sl.isRegistered<PlacePhotoPicker>()) {

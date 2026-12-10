@@ -148,7 +148,10 @@ void main() {
       await tester.pump();
 
       expect(find.byType(KezinDateField), findsWidgets);
-      expect(find.text(l10n.placeFormRemoveException), findsWidgets);
+      expect(
+        find.bySemanticsLabel(l10n.placeFormRemoveException),
+        findsWidgets,
+      );
     });
   });
 
@@ -164,9 +167,8 @@ void main() {
 
       expect(find.text(l10n.placeFormSaveErrorTitle), findsOneWidget);
       expect(find.text(l10n.placeFormIssuesSummary), findsOneWidget);
-      // The names of the three languages are one required field group, the
-      // address another, the map point a third.
-      expect(find.text(l10n.placeFormIssueRequired), findsNWidgets(2));
+      // The names (one group), the address and the map point are required.
+      expect(find.text(l10n.placeFormIssueRequired), findsNWidgets(3));
       expect(find.text(l10n.placeFormPointMissing), findsNothing);
       expect(FakeCallControl.instance.calls(PlaceOps.create), 0);
     });
@@ -193,7 +195,7 @@ void main() {
       await startPlacesEnvironment(AdminStaffRole.moderator);
       await pumpPlaceForm(tester, placeId: 'new', locale: _locale);
       await fillNewNaturePlace(tester, l10n);
-      await tester.tap(find.text(l10n.placeKindVenue));
+      await tapVisible(tester, find.text(l10n.placeKindVenue));
       await tester.pump();
 
       await tapVisible(tester, buttonLabeled(l10n.placeFormSave));
