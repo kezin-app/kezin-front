@@ -25,7 +25,18 @@ class SignInRequest {
 
   void resetForNewAccount() => _accountEpoch.value++;
 
+  final ValueNotifier<bool> _presentedAbove = ValueNotifier(false);
+
+  /// Whether the flow is presented above the pages pushed over the root
+  /// (by the `AuthFlowPresenter`) instead of in the declarative root stack,
+  /// which such a page hides.
+  ValueListenable<bool> get presentedAbove => _presentedAbove;
+
+  // ignore: use_setters_to_change_properties, a command of the presenter.
+  void presentAbove({required bool above}) => _presentedAbove.value = above;
+
   void dispose() {
+    _presentedAbove.dispose();
     _requested.dispose();
     _accountEpoch.dispose();
   }

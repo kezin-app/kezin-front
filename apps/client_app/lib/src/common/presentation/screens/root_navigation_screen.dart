@@ -48,6 +48,8 @@ class RootNavigationScreen extends StatelessWidget {
                   signInRequest.requested,
                   registrationRequest.requested,
                   signInRequest.accountEpoch,
+                  signInRequest.presentedAbove,
+                  registrationRequest.presentedAbove,
                   deletionRequest.notice,
                 ]),
                 builder: (context, child) => KeyedSubtree(
@@ -59,6 +61,9 @@ class RootNavigationScreen extends StatelessWidget {
                       registrationRequested:
                           registrationRequest.requested.value,
                       deletion: deletionRequest.notice.value,
+                      flowPresentedAbove:
+                          signInRequest.presentedAbove.value ||
+                          registrationRequest.presentedAbove.value,
                     ),
                     onPopRoute: (route, _) {
                       if (route.name == AuthWrapperRoute.name) {

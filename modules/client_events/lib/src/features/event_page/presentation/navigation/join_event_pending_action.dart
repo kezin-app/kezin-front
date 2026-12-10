@@ -1,7 +1,5 @@
-import 'dart:async';
-
-import 'package:auto_route/auto_route.dart';
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
+import 'package:client_events/src/common/presentation/navigation/open_page_after_sign_in.dart';
 import 'package:client_events/src/features/event_page/domain/failures/participation_failure.dart';
 import 'package:client_events/src/features/event_page/domain/usecases/join_event_use_case.dart';
 import 'package:client_events/src/features/event_page/domain/usecases/join_waitlist_use_case.dart';
@@ -54,11 +52,7 @@ PendingActionHandler joinEventPendingAction() => PendingActionHandler(
         await joinWaitlist(JoinEventParams(eventId: eventId, gate: gate));
       }
     }
-    if (context.mounted) {
-      unawaited(
-        context.router.pushPath(ClientEventsPaths.eventPageOf(eventId)),
-      );
-    }
+    if (context.mounted) context.openEventPageAfterSignIn(eventId);
     if (failure != null && failure is! ParticipationFailure) {
       throw StateError('The pending join failed: ${failure.runtimeType}');
     }

@@ -52,6 +52,11 @@ class FakeCallControl {
   /// How many times [operation] was requested.
   int calls(String operation) => _calls[operation] ?? 0;
 
+  /// How many calls of every operation were requested, all together: a test
+  /// that asserts "nothing was sent" reads this instead of listing the
+  /// operations it can think of.
+  int get totalCalls => _calls.values.fold(0, (sum, count) => sum + count);
+
   /// Keeps every call of [operation] waiting until [release].
   void hold(String operation) =>
       _holds.putIfAbsent(operation, Completer<void>.new);

@@ -23,11 +23,37 @@ import 'package:shared/shared.dart';
 /// A signed-in user keeps their screen; only a "Sign in" after the session
 /// expired ([signInRequested], Story 101.5) stacks the auth flow over it,
 /// with the screen and its form still mounted underneath.
+///
+/// With [flowPresentedAbove] the auth flow itself is left out: a page pushed
+/// over the root hides it, so the `AuthFlowPresenter` puts it on the root
+/// router instead. The rest of the stack is what it would be with the flow.
 List<PageRouteInfo<dynamic>> clientRoutesForUserState(
   UserState state, {
   required bool signInRequested,
   bool registrationRequested = false,
   AccountDeletionNotice? deletion,
+  bool flowPresentedAbove = false,
+}) {
+  final routes = _routesForUserState(
+    state,
+    signInRequested: signInRequested,
+    registrationRequested: registrationRequested,
+    deletion: deletion,
+  );
+  if (!flowPresentedAbove) return routes;
+  return [
+    for (final route in routes)
+      if (route.routeName != AuthWrapperRoute.name &&
+          route.routeName != RegistrationRoute.name)
+        route,
+  ];
+}
+
+List<PageRouteInfo<dynamic>> _routesForUserState(
+  UserState state, {
+  required bool signInRequested,
+  required bool registrationRequested,
+  required AccountDeletionNotice? deletion,
 }) {
   if (deletion != null && state.user == null) {
     return [

@@ -206,11 +206,8 @@ class EventPageScreen extends StatelessWidget implements AutoRouteWrapper {
   }
 
   /// A guest taps Join or Save: the sign-in flow opens with the pending
-  /// [action] (BRQ-01 S2, AC4). The flow stacks under the pages above the
-  /// shell, so the page closes; after sign-in the same event opens again.
-  void _signInFor(BuildContext context, PendingAction action) {
-    final router = context.router;
-    unawaited(context.startSignIn(intent: action));
-    unawaited(router.maybePop());
-  }
+  /// [action] (BRQ-01 S2, AC4). The flow opens above this page, so backing
+  /// out of it returns here; after sign-in the event page opens again, fresh.
+  void _signInFor(BuildContext context, PendingAction action) =>
+      unawaited(context.startSignIn(intent: action));
 }

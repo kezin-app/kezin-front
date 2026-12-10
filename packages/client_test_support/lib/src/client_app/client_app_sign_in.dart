@@ -29,6 +29,16 @@ Future<void> signInThroughTheApp(
     clientAppPhoneE164,
     viewer: account,
   );
+  await _typePhoneAndCode(tester);
+}
+
+/// Goes through the real auth flow with a number that has no account: the
+/// fake server answers `registration_required`, and the app opens the
+/// registration (BRQ-01 S5).
+Future<void> signInWithoutAccountThroughTheApp(WidgetTester tester) =>
+    _typePhoneAndCode(tester);
+
+Future<void> _typePhoneAndCode(WidgetTester tester) async {
   final locale = Localizations.localeOf(
     tester.element(find.byType(KezinPhoneField)),
   );

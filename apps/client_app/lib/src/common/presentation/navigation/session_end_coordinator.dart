@@ -31,6 +31,7 @@ class SessionEndCoordinator {
     required this.context,
     this.restrictionHolder,
     this.onOtherAccountSignedIn,
+    this.onGuestMode,
   }) {
     signInRequest.requested.addListener(_onSignInRequestChanged);
     _userSubscription = userBloc.stream.listen(_onUserState);
@@ -46,6 +47,11 @@ class SessionEndCoordinator {
   /// what the previous account was about to do is forgotten (Story 101.7,
   /// D6).
   final VoidCallback? onOtherAccountSignedIn;
+
+  /// Called when the session ended for good and the user is a guest again:
+  /// the pages above the shell (a form of the signed-out user) close, so the
+  /// guest lands on the shell (spec 101-5: "guest mode, Feed").
+  final VoidCallback? onGuestMode;
 
   /// The context of the root navigator, or null before it exists.
   final BuildContext? Function() context;
@@ -136,7 +142,7 @@ class SessionEndCoordinator {
       // The popup could not be shown: the user is signed out anyway.
     } finally {
       _busy = false;
-      userBloc.add(const UserEvent.refreshUser());
+      _enterGuestMode();
     }
   }
 
@@ -167,7 +173,7 @@ class SessionEndCoordinator {
       return;
     }
     _busy = false;
-    userBloc.add(const UserEvent.refreshUser());
+    _enterGuestMode();
   }
 
   Future<void> _closeSignInAfterRefresh() async {
@@ -196,7 +202,12 @@ class SessionEndCoordinator {
     if (signInRequest.requested.value || !_reSigningIn || _closing) return;
     _reSigningIn = false;
     _busy = false;
+    _enterGuestMode();
+  }
+
+  void _enterGuestMode() {
     userBloc.add(const UserEvent.refreshUser());
+    onGuestMode?.call();
   }
 
   void _onUserState(UserState state) {

@@ -63,22 +63,53 @@ final List<AutoRoute> registrationRoutes = [
   ),
 ];
 
+/// The steps of the sign-in flow under `AuthWrapperRoute`.
+final List<AutoRoute> _signInSteps = [
+  AutoRoute(
+    page: AuthPhoneRoute.page,
+    path: ClientAuthNavigationPaths.phone,
+    initial: true,
+  ),
+  AutoRoute(page: AuthCodeRoute.page, path: ClientAuthNavigationPaths.code),
+];
+
 final List<AutoRoute> clientAuthRoutes = [
   AutoRoute(
     page: AuthWrapperRoute.page,
     path: ClientAuthNavigationPaths.auth,
-    children: [
-      AutoRoute(
-        page: AuthPhoneRoute.page,
-        path: ClientAuthNavigationPaths.phone,
-        initial: true,
-      ),
-      AutoRoute(page: AuthCodeRoute.page, path: ClientAuthNavigationPaths.code),
-    ],
+    children: _signInSteps,
   ),
   AutoRoute(
     page: RegistrationRoute.page,
     path: ClientAuthNavigationPaths.registration,
+    children: registrationRoutes,
+  ),
+];
+
+/// The same sign-in flow and registration as routes of the app's root
+/// router, at the given root paths. A page pushed over the root hides the
+/// flows of the root stack (`clientAuthRoutes`); the app presents them with
+/// these instead, above that page.
+///
+/// The flow leaves at once, with no exit animation: a route that is still
+/// leaving takes the pageless routes above it along (the "Continue with
+/// joining?" prompt a pending action opens right after the sign-in).
+List<AutoRoute> clientAuthFlowRoutesAt({
+  required String signInPath,
+  required String registrationPath,
+}) => [
+  CustomRoute<void>(
+    page: AuthWrapperRoute.page,
+    path: signInPath,
+    transitionsBuilder: TransitionsBuilders.slideBottom,
+    reverseDuration: Duration.zero,
+    children: _signInSteps,
+  ),
+  CustomRoute<void>(
+    page: RegistrationRoute.page,
+    path: registrationPath,
+    transitionsBuilder: TransitionsBuilders.slideBottom,
+    reverseDuration: Duration.zero,
     children: registrationRoutes,
   ),
 ];

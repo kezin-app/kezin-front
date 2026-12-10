@@ -1,9 +1,7 @@
-import 'dart:async';
-
-import 'package:auto_route/auto_route.dart';
 import 'package:client_events/src/common/invitations/domain/entities/private_link_preview.dart';
 import 'package:client_events/src/common/invitations/domain/failures/invitation_failure.dart';
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
+import 'package:client_events/src/common/presentation/navigation/open_page_after_sign_in.dart';
 import 'package:client_events/src/features/sharing/domain/usecases/private_link_token_params.dart';
 import 'package:client_events/src/features/sharing/domain/usecases/redeem_private_link_use_case.dart';
 import 'package:shared/shared.dart';
@@ -27,19 +25,13 @@ PendingActionHandler joinPrivateLinkPendingAction() => PendingActionHandler(
     final outcome = result.fold<Object>((failure) => failure, (value) => value);
     switch (outcome) {
       case PrivateLinkAccepted(:final eventId):
-        unawaited(
-          context.router.pushPath(ClientEventsPaths.eventPageOf(eventId)),
-        );
+        context.openEventPageAfterSignIn(eventId, inviteToken: token);
       case PrivateLinkRedemptionCancelled():
-        unawaited(
-          context.router.pushPath(ClientEventsPaths.privateInviteOf(token)),
-        );
+        context.openPrivateInviteAfterSignIn(token);
       case InvitationFailure(:final reason)
           when reason == InvitationFailureReason.linkInvalid ||
               reason == InvitationFailureReason.eventUnavailable:
-        unawaited(
-          context.router.pushPath(ClientEventsPaths.privateInviteOf(token)),
-        );
+        context.openPrivateInviteAfterSignIn(token);
       default:
         throw StateError(
           'The pending private link failed: ${outcome.runtimeType}',

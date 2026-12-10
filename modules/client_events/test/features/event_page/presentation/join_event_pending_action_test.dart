@@ -39,6 +39,8 @@ void main() {
     gate = MockGate();
     router = MockStackRouter();
     when(() => router.pushPath<Object?>(any())).thenAnswer((_) async => null);
+    // The guest's copy of the page, underneath the sign-in flow, closes first.
+    when(() => router.removeWhere(any())).thenReturn(false);
     await GetIt.instance.reset();
     GetIt.instance
       ..registerSingleton<JoinEventUseCase>(join)

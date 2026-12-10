@@ -13,12 +13,14 @@ List<String> _names(
   bool signInRequested = false,
   bool registrationRequested = false,
   AccountDeletionNotice? deletion,
+  bool flowPresentedAbove = false,
 }) => [
   for (final PageRouteInfo<dynamic> route in clientRoutesForUserState(
     state,
     signInRequested: signInRequested,
     registrationRequested: registrationRequested,
     deletion: deletion,
+    flowPresentedAbove: flowPresentedAbove,
   ))
     route.routeName,
 ];
@@ -83,6 +85,34 @@ void main() {
         signInRequested: true,
       ),
       [MainNavigationRoute.name, AuthWrapperRoute.name],
+    );
+  });
+
+  test('a flow presented above a page leaves the stack as it would be '
+      'without the flow: the shell stays, never the splash', () {
+    expect(
+      _names(
+        const UserState(status: StateStatus.loading()),
+        signInRequested: true,
+        flowPresentedAbove: true,
+      ),
+      [MainNavigationRoute.name],
+    );
+    expect(
+      _names(
+        const UserState(status: StateStatus.success()),
+        registrationRequested: true,
+        flowPresentedAbove: true,
+      ),
+      [MainNavigationRoute.name],
+    );
+    expect(
+      _names(
+        UserState(user: _user(), status: const StateStatus.success()),
+        signInRequested: true,
+        flowPresentedAbove: true,
+      ),
+      [MainNavigationRoute.name],
     );
   });
 
