@@ -21,7 +21,8 @@ enum KezinTableCellKind { text, date, user, status, actions, custom }
 /// - [KezinTableCell.status]: a status slot, for example a
 ///   `KezinStatusLabel` or `KezinBadge`.
 /// - [KezinTableCell.actions]: icon buttons (`Shared/IconButton` Text
-///   48), gap 12.
+///   48), gap 12; actions wider than the column wrap onto more lines
+///   (gap 8, the row grows).
 /// - [KezinTableCell.custom]: any content with the default padding.
 class KezinTableCell extends StatelessWidget {
   /// `Kind=Text`.
@@ -110,10 +111,18 @@ class KezinTableCell extends StatelessWidget {
         secondary: secondary,
         image: image,
       ),
-      KezinTableCellKind.actions => Row(
-        mainAxisSize: MainAxisSize.min,
+      // A Wrap, so actions that do not fit the column (longer labels in
+      // another language) go onto the next line and the row grows, like
+      // the text kinds, instead of overflowing.
+      KezinTableCellKind.actions => Wrap(
         spacing: KezinSpacing.spacing12,
-        children: actions,
+        runSpacing: KezinSpacing.spacing8,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          // Each action hugs its content, as it did in a row: a button
+          // that fills the width it is given would take a whole line.
+          for (final action in actions) IntrinsicWidth(child: action),
+        ],
       ),
       KezinTableCellKind.status ||
       KezinTableCellKind.custom => child ?? const SizedBox.shrink(),

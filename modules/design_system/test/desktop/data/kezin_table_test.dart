@@ -982,6 +982,68 @@ void main() {
     });
   });
 
+  group('KezinTableCell actions', () {
+    testWidgets('actions wider than the column wrap, without overflow', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        Align(
+          alignment: Alignment.topLeft,
+          child: SizedBox(
+            width: 240,
+            child: KezinTableCell.actions([
+              for (final label in ['Отключить', 'Новая ссылка', 'Выйти'])
+                KezinButton(
+                  label: label,
+                  type: KezinButtonType.outlined,
+                  size: KezinButtonSize.small,
+                  onPressed: () {},
+                ),
+            ]),
+          ),
+        ),
+      );
+
+      expect(tester.takeException(), isNull);
+      final tops = {
+        for (final button in tester.widgetList(find.byType(KezinButton)))
+          tester.getTopLeft(find.byWidget(button)).dy,
+      };
+      expect(tops.length, greaterThan(1), reason: 'a second line of actions');
+      expect(
+        tester.getSize(find.byType(KezinTableCell)).width,
+        lessThanOrEqualTo(240),
+      );
+    });
+
+    testWidgets('actions that fit stay on one line', (tester) async {
+      await _pump(
+        tester,
+        Align(
+          alignment: Alignment.topLeft,
+          child: KezinTableCell.actions([
+            // The default button fills the width it is given; in the
+            // cell it hugs its label.
+            for (final label in ['Edit', 'Remove'])
+              KezinButton(
+                label: label,
+                type: KezinButtonType.text,
+                size: KezinButtonSize.small,
+                onPressed: () {},
+              ),
+          ]),
+        ),
+      );
+
+      final tops = {
+        for (final button in tester.widgetList(find.byType(KezinButton)))
+          tester.getTopLeft(find.byWidget(button)).dy,
+      };
+      expect(tops, hasLength(1));
+    });
+  });
+
   group('KezinTableHeader', () {
     Widget header() => KezinTableHeader(
       title: 'Participants',
