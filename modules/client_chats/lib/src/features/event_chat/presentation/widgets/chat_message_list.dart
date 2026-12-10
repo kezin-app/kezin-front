@@ -1,4 +1,5 @@
 import 'package:client_chats/src/common/presentation/extensions/client_chats_context_x.dart';
+import 'package:client_chats/src/features/event_chat/domain/entities/chat_message.dart';
 import 'package:client_chats/src/features/event_chat/presentation/blocs/chat/chat_bloc.dart';
 import 'package:client_chats/src/features/event_chat/presentation/widgets/chat_message_tile.dart';
 import 'package:design_system/design_system.dart';
@@ -48,6 +49,9 @@ class ChatMessageList extends StatelessWidget {
           return ChatMessageTile(
             key: ValueKey(message.messageId),
             message: message,
+            retryLoading:
+                message is ChatUserMessage &&
+                message.clientMessageId == state.resendingKey,
             onRetry: (key) =>
                 context.read<ChatBloc>().add(ChatRetryPressed(key)),
           );

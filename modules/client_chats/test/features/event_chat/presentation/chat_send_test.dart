@@ -248,14 +248,29 @@ void main() {
           },
         );
 
-        // The retry button of a failed bubble has no loading state; the
-        // bubble shows the sending glyph instead.
-        testWidgets(
-          'SKIPPED: Retry shows its loading state on its own button: needs '
-          'modules/shared KezinMessageBubble to take a retry loading flag',
-          (tester) async {},
-          skip: true,
-        );
+        for (final failWith in <({int statusCode, String errorCode})?>[
+          null,
+          (statusCode: 500, errorCode: 'INTERNAL_ERROR'),
+        ]) {
+          testWidgets(
+            'Retry shows its loading state on its own button: a resend that '
+            '${failWith == null ? 'succeeds' : 'fails'}',
+            (tester) async {
+              await failFirstSend(
+                tester,
+                () => FakeCallControl.instance.failNextOffline(
+                  FakeChatRemoteDataSource.sendMessageOp,
+                ),
+              );
+              await expectActionLoadsOnItsButton(
+                tester,
+                button: buttonLabelled(l10n.chatRetry),
+                operation: FakeChatRemoteDataSource.sendMessageOp,
+                failWith: failWith,
+              );
+            },
+          );
+        }
       });
 
       group('sending too fast (A6, AC6)', () {
@@ -306,6 +321,29 @@ void main() {
             expect(find.text('Let me in'), findsNothing);
             expect(chatWorld.chat().messages, isEmpty);
           },
+        );
+
+        testWidgets(
+          'banned with no end date: the refused send is never silent, the '
+          'message is not stored and no date is invented',
+          (tester) async {
+            await open(tester, viewer: const ClientViewer.banned());
+            await typeMessage(tester, 'Let me in');
+            await tester.tap(sendButton(locale));
+            await settle(tester);
+            expect(find.text(l10n.chatNotSent), findsOneWidget);
+            expect(find.text('Let me in'), findsNothing);
+            expect(chatWorld.chat().messages, isEmpty);
+            expect(callsOf(FakeChatRemoteDataSource.sendMessageOp), 1);
+          },
+        );
+
+        testWidgets(
+          'SKIPPED: a restricted viewer sees the composer replaced by the '
+          'notice before any send (A7): needs a contract change (the chat '
+          'view or the session must carry the restriction and blocked_until)',
+          (tester) async {},
+          skip: true,
         );
       });
     });

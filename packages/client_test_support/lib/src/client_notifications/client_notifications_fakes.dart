@@ -4,7 +4,9 @@
 import 'package:client_notifications/src/features/notification_center/data/datasources/notification_remote_data_source.dart';
 import 'package:client_notifications/src/features/notification_settings/data/datasources/notification_settings_remote_data_source.dart';
 import 'package:client_notifications/src/features/push/data/datasources/push_token_remote_data_source.dart';
+import 'package:client_notifications/src/features/push/domain/contracts/device_locale_reader.dart';
 import 'package:client_notifications/src/features/push/domain/gateways/push_gateway.dart';
+import 'package:client_test_support/src/client_notifications/fake_device_locale_reader.dart';
 import 'package:client_test_support/src/client_notifications/fake_marketing_consent_store.dart';
 import 'package:client_test_support/src/client_notifications/fake_notification_remote_data_source.dart';
 import 'package:client_test_support/src/client_notifications/fake_notification_settings_remote_data_source.dart';
@@ -15,6 +17,7 @@ import 'package:client_test_support/src/testing/fake_aware_get_it_helper.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared/shared.dart';
 
+export 'package:client_test_support/src/client_notifications/fake_device_locale_reader.dart';
 export 'package:client_test_support/src/client_notifications/fake_marketing_consent_store.dart';
 export 'package:client_test_support/src/client_notifications/fake_notification_remote_data_source.dart';
 export 'package:client_test_support/src/client_notifications/fake_notification_settings_remote_data_source.dart';
@@ -28,7 +31,9 @@ export 'package:client_test_support/src/client_notifications/fake_push_token_rem
 /// - the push token (`FakePushTokenRemoteDataSource`);
 /// - the OS and the push service behind the module's `PushGateway`
 ///   (`FakePushGateway`: permission, token, taps; the plugins are not
-///   mocked).
+///   mocked);
+/// - the device language behind `DeviceLocaleReader`
+///   (`FakeDeviceLocaleReader.language`, `en` by default).
 ///
 /// Each is also registered under its own type, so a test seeds it with
 /// `sl<FakeNotificationRemoteDataSource>()` and so on.
@@ -52,15 +57,18 @@ Future<void> registerClientNotificationsFakes(GetIt sl) async {
   final settings = FakeNotificationSettingsRemoteDataSource(session);
   final tokens = FakePushTokenRemoteDataSource(session);
   final gateway = FakePushGateway();
+  final deviceLocale = FakeDeviceLocaleReader();
   sl
     ..registerSingleton<FakeNotificationRemoteDataSource>(center)
     ..registerSingleton<FakeNotificationSettingsRemoteDataSource>(settings)
     ..registerSingleton<FakePushTokenRemoteDataSource>(tokens)
+    ..registerSingleton<FakeDeviceLocaleReader>(deviceLocale)
     ..registerSingleton<FakePushGateway>(gateway, dispose: (g) => g.dispose());
   await registerFake<NotificationRemoteDataSource>(sl, center);
   await registerFake<NotificationSettingsRemoteDataSource>(sl, settings);
   await registerFake<PushTokenRemoteDataSource>(sl, tokens);
   await registerFake<PushGateway>(sl, gateway);
+  await registerFake<DeviceLocaleReader>(sl, deviceLocale);
 }
 
 /// Makes consent C5 readable and recordable in the started container: the

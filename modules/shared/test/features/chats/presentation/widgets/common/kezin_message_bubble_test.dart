@@ -27,6 +27,7 @@ KezinMessageBubble _incoming({
 KezinMessageBubble _outgoing(
   KezinMessageDelivery delivery, {
   VoidCallback? onRetry,
+  bool retryLoading = false,
 }) => KezinMessageBubble(
   direction: KezinMessageDirection.outgoing,
   message: _text,
@@ -34,6 +35,7 @@ KezinMessageBubble _outgoing(
   delivery: delivery,
   retryLabel: 'Отправить повторно',
   onRetry: onRetry ?? () {},
+  retryLoading: retryLoading,
 );
 
 void main() {
@@ -116,6 +118,38 @@ void main() {
     expect(retries, 1);
     await pumpProduct(tester, _outgoing(KezinMessageDelivery.sent));
     expect(find.byType(KezinButton), findsNothing);
+  });
+
+  testWidgets('retryLoading: the Retry button stays and loads, taps ignored', (
+    tester,
+  ) async {
+    var retries = 0;
+    await pumpProduct(
+      tester,
+      _outgoing(KezinMessageDelivery.failed, onRetry: () => retries++),
+    );
+    final idle = tester.getSize(find.byType(KezinButton));
+    await pumpProduct(
+      tester,
+      _outgoing(
+        KezinMessageDelivery.sending,
+        onRetry: () => retries++,
+        retryLoading: true,
+      ),
+    );
+    final button = find.byType(KezinButton);
+    expect(button, findsOneWidget);
+    expect(tester.widget<KezinButton>(button).loading, isTrue);
+    expect(
+      find.descendant(
+        of: button,
+        matching: find.byType(CircularProgressIndicator),
+      ),
+      findsOneWidget,
+    );
+    expect(tester.getSize(button), idle);
+    await tester.tap(button, warnIfMissed: false);
+    expect(retries, 0);
   });
 
   test('Read is not a delivery state (BRQ-09 4.7)', () {

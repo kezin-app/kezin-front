@@ -26,6 +26,7 @@ class ChatBlocState extends Equatable {
     this.notice,
     this.restrictedUntil,
     this.retrying = false,
+    this.resendingKey,
   });
 
   final ChatLoadStatus status;
@@ -45,10 +46,17 @@ class ChatBlocState extends Equatable {
   /// Retry button shows its loading state.
   final bool retrying;
 
-  /// A message of the member is on its way (the send button loads).
+  /// The key of the failed message whose Retry runs now: its Retry button
+  /// shows its loading state.
+  final String? resendingKey;
+
+  /// A new message of the member is on its way (the send button loads). A
+  /// resend started by Retry loads its own Retry button instead.
   bool get sending => messages.any(
     (message) =>
-        message is ChatUserMessage && message.delivery == ChatDelivery.sending,
+        message is ChatUserMessage &&
+        message.delivery == ChatDelivery.sending &&
+        message.clientMessageId != resendingKey,
   );
 
   ChatBlocState copyWith({
@@ -62,6 +70,8 @@ class ChatBlocState extends Equatable {
     bool clearNotice = false,
     DateTime? restrictedUntil,
     bool? retrying,
+    String? resendingKey,
+    bool clearResendingKey = false,
   }) => ChatBlocState(
     status: status ?? this.status,
     failure: status == ChatLoadStatus.ready ? null : failure ?? this.failure,
@@ -72,6 +82,7 @@ class ChatBlocState extends Equatable {
     notice: clearNotice ? null : notice ?? this.notice,
     restrictedUntil: restrictedUntil ?? this.restrictedUntil,
     retrying: retrying ?? this.retrying,
+    resendingKey: clearResendingKey ? null : resendingKey ?? this.resendingKey,
   );
 
   @override
@@ -85,5 +96,6 @@ class ChatBlocState extends Equatable {
     notice,
     restrictedUntil,
     retrying,
+    resendingKey,
   ];
 }
