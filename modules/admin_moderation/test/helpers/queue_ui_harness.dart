@@ -1,8 +1,5 @@
 import 'package:admin_moderation/admin_moderation.dart';
 import 'package:admin_test_support/admin_test_support.dart';
-import 'package:auto_route/auto_route.dart';
-import 'package:design_system/design_system.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/admin_navigation.dart';
@@ -18,9 +15,7 @@ const Locale queueUiRu = Locale('ru');
 const List<Locale> queueUiLocales = [Locale('en'), queueUiRu, Locale('kk')];
 
 /// Starts the admin modules on the seeded fakes with [role] signed in, and
-/// pumps the real moderation screen at [path] of the moderation routes, in
-/// a `Scaffold` like the shell's, so a snackbar a screen shows is on the
-/// screen (`pumpAdminRoutes` mounts none).
+/// pumps the real moderation screen at [path] of the moderation routes.
 ///
 /// [beforePump] runs once the fakes are in place and before the screen is
 /// built (to hold or fail its first load); [settle] false returns right
@@ -45,38 +40,12 @@ Future<AdminTestRouter> pumpModerationScreen(
     await tester.runAsync(environment.dispose);
   });
   beforePump?.call();
-  tester.view.physicalSize = adminContentSize;
-  tester.view.devicePixelRatio = 1;
-  addTearDown(tester.view.reset);
-  final router = AdminTestRouter(adminModerationRoutes);
-  addTearDown(router.dispose);
-  final badges = AdminSectionBadges();
-  addTearDown(badges.dispose);
-  await tester.pumpWidget(
-    MultiRepositoryProvider(
-      providers: [
-        RepositoryProvider.value(
-          value: AdminPathOpener((opened) {
-            router.openedPaths.add(opened);
-            return router.navigatePath(opened);
-          }),
-        ),
-        RepositoryProvider.value(value: badges),
-      ],
-      child: MaterialApp.router(
-        theme: KezinTheme.light(),
-        locale: locale,
-        localizationsDelegates: adminTestLocalizationsDelegates,
-        supportedLocales: adminTestLocales,
-        builder: (context, child) => Scaffold(body: child),
-        routerConfig: router.config(
-          includePrefixMatches: true,
-          deepLinkBuilder: (_) => DeepLink.path(path),
-        ),
-      ),
-    ),
+  final router = await pumpAdminRoutes(
+    tester,
+    routes: adminModerationRoutes,
+    path: path,
+    locale: locale,
   );
-  await tester.pump();
   if (settle) await settleAdmin(tester);
   return router;
 }
