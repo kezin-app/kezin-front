@@ -4,6 +4,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:client_profile/src/common/presentation/extensions/client_profile_context_x.dart';
 import 'package:client_profile/src/features/sessions/domain/entities/device_session.dart';
 import 'package:client_profile/src/features/sessions/presentation/blocs/sessions/sessions_bloc.dart';
+import 'package:client_profile/src/features/sessions/presentation/widgets/session_confirm_sheet.dart';
 import 'package:client_profile/src/features/sessions/presentation/widgets/session_list_item.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
@@ -219,21 +220,13 @@ class _SessionsList extends StatelessWidget {
     required String message,
     required String action,
     required SessionsEvent event,
-  }) {
-    final bloc = context.read<SessionsBloc>();
-    return KezinAlert.show<void>(
-      context,
-      title: title,
-      description: message,
-      tone: KezinOverlayTone.error,
-      primaryAction: KezinOverlayAction(
-        label: action,
-        destructive: true,
-        onPressed: () => bloc.add(event),
-      ),
-      secondaryAction: KezinOverlayAction(label: context.l10n.dismiss),
-    );
-  }
+  }) => SessionConfirmSheet.show(
+    context,
+    title: title,
+    message: message,
+    action: action,
+    event: event,
+  );
 }
 
 /// One device in the list; the revoke action is inert while one runs.
