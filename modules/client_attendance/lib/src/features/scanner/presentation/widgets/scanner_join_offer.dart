@@ -9,11 +9,16 @@ class ScannerJoinOffer extends StatelessWidget {
   const ScannerJoinOffer({
     required this.onJoin,
     required this.onCancel,
+    this.joining = false,
     super.key,
   });
 
   final VoidCallback onJoin;
   final VoidCallback onCancel;
+
+  /// The join is sent: the action shows its loading state and the offer
+  /// stays on the screen; Cancel does nothing until the answer.
+  final bool joining;
 
   @override
   Widget build(BuildContext context) {
@@ -24,8 +29,9 @@ class ScannerJoinOffer extends StatelessWidget {
       description: l10n.scannerJoinOfferDescription,
       primaryActionLabel: l10n.scannerJoinAndCheckIn,
       onPrimaryAction: onJoin,
+      primaryActionLoading: joining,
       secondaryActionLabel: l10n.scannerCancel,
-      onSecondaryAction: onCancel,
+      onSecondaryAction: joining ? () {} : onCancel,
     );
   }
 }
