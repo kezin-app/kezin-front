@@ -31,6 +31,7 @@ workspace:
   - modules/client_attendance
   - modules/client_plans
   - packages/admin_test_support
+  - packages/client_test_support
 
 dev_dependencies:
   flutter_lints: ^6.0.0
