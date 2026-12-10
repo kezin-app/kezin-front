@@ -80,7 +80,12 @@ extension EventUpdateRequestMapper on EventDraft {
     final place = location;
     final meeting = meetingPoint;
     final restriction = this.restriction;
+    // The edit contract takes the text as well (BRQ-04 S2.3: a changed title
+    // or description is re-screened); the generated slice does not list it
+    // and keeps unknown keys, so it travels with the explicit nulls.
     final cleared = <String, Object?>{
+      'title': title.trim(),
+      'description': description.trim(),
       if (meeting == null) 'meeting_point': null,
       if (restriction == null) 'restriction': null,
       if (skillLevel == null && equipment.trim().isEmpty) 'attributes': null,
