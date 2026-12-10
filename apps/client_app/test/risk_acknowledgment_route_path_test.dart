@@ -22,21 +22,32 @@ void main() {
       });
     }
 
-    for (final signedIn in [false, true]) {
-      test('passes the guard for ${signedIn ? 'a user' : 'a guest'}', () async {
-        harness.signedIn = signedIn;
+    test('passes the guard for a user', () async {
+      harness.signedIn = true;
 
-        final opened = await harness.navigate(
-          ClientAuthPaths.riskAcknowledgmentFor(
-            AcknowledgmentKind.organizer.name,
-          ),
-        );
+      final opened = await harness.navigate(
+        ClientAuthPaths.riskAcknowledgmentFor(
+          AcknowledgmentKind.organizer.name,
+        ),
+      );
 
-        expect(opened, isTrue);
-        expect(harness.written, isEmpty);
-        expect(harness.signInRequest.requested.value, isFalse);
-        verifyNever(() => harness.stack.pushPath<Object?>(any()));
-      });
-    }
+      expect(opened, isTrue);
+      expect(harness.written, isEmpty);
+      expect(harness.signInRequest.requested.value, isFalse);
+      verifyNever(() => harness.stack.pushPath<Object?>(any()));
+    });
+
+    test('is refused for a guest: only a signed-in user acknowledges '
+        '(BRQ-01 R1)', () async {
+      final opened = await harness.navigate(
+        ClientAuthPaths.riskAcknowledgmentFor(
+          AcknowledgmentKind.organizer.name,
+        ),
+      );
+
+      expect(opened, isFalse);
+      expect(harness.written, isEmpty);
+      expect(harness.signInRequest.requested.value, isFalse);
+    });
   });
 }

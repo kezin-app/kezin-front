@@ -64,6 +64,7 @@ class _AppState extends State<App> with WidgetsBindingObserver {
       pendingWriter: _pendingWriter,
       profileWallName: ProfileWallRoute.name,
       requestWallName: RequestWallRoute.name,
+      accountStatus: () => _userBloc.state.user?.status,
     ),
   );
 

@@ -127,10 +127,18 @@ void main() {
     });
   });
 
-  group('paths without a guard rule', () {
-    test('pass for a guest', () async {
-      final path = ClientAuthPaths.riskAcknowledgmentFor('participant');
+  group('the risk acknowledgment path', () {
+    final path = ClientAuthPaths.riskAcknowledgmentFor('participant');
+
+    test('passes for a signed-in user', () async {
+      harness.signedIn = true;
       expect(await harness.navigate(path), isTrue, reason: path);
+    });
+
+    test('is refused for a guest, with no sign-in (BRQ-01 R1)', () async {
+      expect(await harness.navigate(path), isFalse, reason: path);
+      expect(harness.signInRequest.requested.value, isFalse);
+      expect(harness.written, isEmpty);
     });
   });
 }
