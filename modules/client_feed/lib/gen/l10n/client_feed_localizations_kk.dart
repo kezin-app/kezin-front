@@ -208,8 +208,7 @@ class ClientFeedLocalizationsKk extends ClientFeedLocalizations {
   String get feedModeTitle => 'Жекелендірілмеген лента';
 
   @override
-  String get feedModeDescription =>
-      'Іс-шараларды басталу уақыты бойынша, қызығушылықтарыңызды ескермей көрсету.';
+  String get feedModeDescription => 'Тек уақыт бойынша, қызығушылықтарсыз';
 
   @override
   String get filtersButton => 'Сүзгілер';
@@ -394,4 +393,85 @@ class ClientFeedLocalizationsKk extends ClientFeedLocalizations {
   @override
   String get feedSaveFailedRemove =>
       'Іс-шараны сақталғандардан алып тастау мүмкін болмады. Қайталап көріңіз.';
+
+  @override
+  String get feedGreetingMorning => 'Қайырлы таң';
+
+  @override
+  String get feedGreetingDay => 'Қайырлы күн';
+
+  @override
+  String get feedGreetingEvening => 'Қайырлы кеш';
+
+  @override
+  String get feedGreetingNight => 'Қайырлы түн';
+
+  @override
+  String get feedTitleUser => 'Бүгін қайда барамыз?';
+
+  @override
+  String get feedTitleGuest => 'Өз адамдарыңызды офлайн табыңыз';
+
+  @override
+  String get feedChipForYou => 'Сіз үшін';
+
+  @override
+  String get feedChipAll => 'Барлығы';
+
+  @override
+  String get feedAll => 'Барлығы';
+
+  @override
+  String get popularPlacesSubtitle => 'Көбіне қайда кездесуге шақырады';
+
+  @override
+  String popularPlacesEventsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count кездесу',
+      one: '$count кездесу',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get feedNearYouTitle => 'Сізге жақын';
+
+  @override
+  String feedNearYouDistrict(String district) {
+    return '$district · шамамен';
+  }
+
+  @override
+  String get feedNearYouPoint => 'Шамамен орналасқан жеріңіз бойынша';
+
+  @override
+  String get feedNearYouNothing => 'Ауданыңыздағы кездесулерді көрсетеміз';
+
+  @override
+  String get feedNearYouChange => 'Ауданды өзгерту';
+
+  @override
+  String get feedNearYouShow => 'Көрсету';
+
+  @override
+  String get feedNearYouApplied => 'Жақын кездесулерді көрсетудеміз';
+
+  @override
+  String get feedModeEnabled => 'Жекелендірілмеген лента қосылды';
+
+  @override
+  String get feedModeBannerTitle => 'Уақыт бойынша лента';
+
+  @override
+  String get feedModeBannerMessage =>
+      'Қызығушылықтар мен әрекеттерді ескермей — тек қала мен аудан.';
+
+  @override
+  String get feedModeBannerAction => 'Менің лентамды қайтару';
+
+  @override
+  String get feedEndDescription =>
+      'Өзіңізге керегін таппадыңыз ба? Адамдарды өзіңіз жинаңыз — бір минут жеткілікті.';
 }

@@ -3,8 +3,8 @@ import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The end of the list: a spinner while the next page loads, "Couldn't load
-/// more events" with Retry after a failure, "That's all for now" at the end
-/// of the feed (BRQ-03 A11).
+/// more events" with Retry after a failure, the callout "That's all for now"
+/// with "Create an event" at the end of the feed (BRQ-03 A11).
 class FeedFooter extends StatelessWidget {
   const FeedFooter({
     required this.hasNext,
@@ -29,25 +29,12 @@ class FeedFooter extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     if (!hasNext) {
-      final onCreateEvent = this.onCreateEvent;
-      return Column(
-        spacing: KezinSpacing.spacing12,
-        children: [
-          Text(
-            l10n.feedEnd,
-            style: context.kezinText.bodyMedium?.copyWith(
-              color: context.kezinColors.onSurfaceVariant,
-            ),
-          ),
-          if (onCreateEvent != null)
-            KezinButton(
-              label: l10n.feedCreateEvent,
-              type: KezinButtonType.outlined,
-              size: KezinButtonSize.small,
-              expand: false,
-              onPressed: onCreateEvent,
-            ),
-        ],
+      return KezinCallout(
+        title: l10n.feedEnd,
+        description: l10n.feedEndDescription,
+        appearance: KezinCalloutAppearance.outlined,
+        primaryActionLabel: onCreateEvent == null ? null : l10n.feedCreateEvent,
+        onPrimaryAction: onCreateEvent,
       );
     }
     if (loadMoreFailed) {

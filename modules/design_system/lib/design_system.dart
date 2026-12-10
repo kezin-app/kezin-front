@@ -23,6 +23,7 @@ export 'src/common/containers/kezin_callout.dart';
 export 'src/common/containers/kezin_card.dart';
 export 'src/common/containers/kezin_container.dart';
 export 'src/common/containers/kezin_divider.dart';
+export 'src/common/containers/kezin_section_header.dart';
 export 'src/common/display/kezin_accordion.dart';
 export 'src/common/display/kezin_accordion_item.dart';
 export 'src/common/display/kezin_accordion_list.dart';

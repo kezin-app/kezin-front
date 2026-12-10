@@ -13,6 +13,14 @@ import 'package:client_feed/src/common/filters/domain/usecases/save_feed_filters
 import 'package:client_feed/src/common/filters/presentation/blocs/feed_filters/feed_filters_bloc.dart';
 import 'package:client_feed/src/common/filters/presentation/blocs/filter_options/filter_options_bloc.dart';
 import 'package:client_feed/src/common/filters/presentation/blocs/filter_panel/filter_panel_bloc.dart';
+import 'package:client_feed/src/common/location/domain/entities/near_you_district.dart';
+import 'package:client_feed/src/common/location/domain/entities/near_you_outcome.dart';
+import 'package:client_feed/src/common/location/domain/usecases/accept_near_you_explanation_use_case.dart';
+import 'package:client_feed/src/common/location/domain/usecases/open_location_settings_use_case.dart';
+import 'package:client_feed/src/common/location/domain/usecases/read_near_you_district_use_case.dart';
+import 'package:client_feed/src/common/location/domain/usecases/resolve_near_you_use_case.dart';
+import 'package:client_feed/src/common/location/domain/usecases/save_near_you_district_use_case.dart';
+import 'package:client_feed/src/common/location/presentation/blocs/near_you/near_you_bloc.dart';
 import 'package:client_feed/src/common/popular_places/domain/entities/popular_place.dart';
 import 'package:client_feed/src/common/popular_places/domain/usecases/load_popular_places_use_case.dart';
 import 'package:client_feed/src/common/popular_places/presentation/blocs/popular_places/popular_places_bloc.dart';
@@ -71,6 +79,19 @@ class _MockRemember extends Mock implements RememberSearchUseCase {}
 
 class _MockLoadPlaces extends Mock implements LoadPopularPlacesUseCase {}
 
+class _MockResolveNearYou extends Mock implements ResolveNearYouUseCase {}
+
+class _MockAcceptNearYou extends Mock
+    implements AcceptNearYouExplanationUseCase {}
+
+class _MockReadDistrict extends Mock implements ReadNearYouDistrictUseCase {}
+
+class _MockSaveDistrict extends Mock implements SaveNearYouDistrictUseCase {}
+
+class _MockOpenSettings extends Mock implements OpenLocationSettingsUseCase {}
+
+class _MockCurrentUser extends Mock implements CurrentUserReader {}
+
 class _MockCount extends Mock implements CountFeedMatchesUseCase {}
 
 class _MockLoadOptions extends Mock implements LoadFeedFilterOptionsUseCase {}
@@ -96,6 +117,7 @@ void main() {
     registerFallbackValue(const LoadFeedParams());
     registerFallbackValue(const NoParams());
     registerFallbackValue(FeedFilters.empty);
+    registerFallbackValue(const ResolveNearYouParams(interactive: false));
   });
 
   setUp(() {
@@ -116,6 +138,7 @@ void main() {
     String locale = 'en',
     bool canCreate = false,
     List<PopularPlace> places = const [],
+    bool signedIn = false,
   }) async {
     tester.view.physicalSize = const Size(600, 4000);
     tester.view.devicePixelRatio = 1;
@@ -146,50 +169,76 @@ void main() {
     );
     final optionsBloc = FilterOptionsBloc(loadOptions);
     addTearDown(() => unawaited(optionsBloc.close()));
+    final loadPlaces = _MockLoadPlaces();
+    when(() => loadPlaces(any())).thenAnswer((_) async => Right(places));
+    final placesBloc = PopularPlacesBloc(loadPlaces)
+      ..add(const PopularPlacesEvent.started());
+    addTearDown(() => unawaited(placesBloc.close()));
+    final resolve = _MockResolveNearYou();
+    when(
+      () => resolve(any()),
+    ).thenAnswer((_) async => const Right(NearYouIdle()));
+    final readDistrict = _MockReadDistrict();
+    when(
+      () => readDistrict(any()),
+    ).thenAnswer((_) async => const Right<Failure, NearYouDistrict?>(null));
+    final nearYouBloc = NearYouBloc(
+      resolve,
+      _MockAcceptNearYou(),
+      readDistrict,
+      _MockSaveDistrict(),
+      _MockOpenSettings(),
+    )..add(const NearYouEvent.started());
+    addTearDown(() => unawaited(nearYouBloc.close()));
+    final currentUser = _MockCurrentUser();
+    when(() => currentUser.userId).thenReturn(signedIn ? 'u1' : null);
     await tester.pumpWidget(
-      MultiBlocProvider(
+      MultiRepositoryProvider(
         providers: [
-          BlocProvider.value(value: bloc),
-          BlocProvider.value(value: modeBloc),
-          BlocProvider.value(value: filtersBloc),
-          BlocProvider.value(value: optionsBloc),
-          BlocProvider(create: (_) => FeedSaveBloc(_MockSetSaved())),
+          RepositoryProvider<CurrentUserReader>.value(value: currentUser),
         ],
-        child: MaterialApp(
-          locale: Locale(locale),
-          theme: KezinTheme.light(),
-          localizationsDelegates: const [
-            ...GlobalMaterialLocalizations.delegates,
-            ClientFeedLocalizations.delegate,
-            DesignSystemLocalizations.delegate,
-            SharedLocalizations.delegate,
+        child: MultiBlocProvider(
+          providers: [
+            BlocProvider.value(value: placesBloc),
+            BlocProvider.value(value: nearYouBloc),
+            BlocProvider.value(value: bloc),
+            BlocProvider.value(value: modeBloc),
+            BlocProvider.value(value: filtersBloc),
+            BlocProvider.value(value: optionsBloc),
+            BlocProvider(create: (_) => FeedSaveBloc(_MockSetSaved())),
           ],
-          supportedLocales: ClientFeedLocalizations.supportedLocales,
-          home: Scaffold(
-            body: FeedBody(
-              createFilterPanel: () => FilterPanelBloc(_MockCount()),
-              createPlaces: () {
-                final load = _MockLoadPlaces();
-                when(() => load(any())).thenAnswer((_) async => Right(places));
-                return PopularPlacesBloc(load);
-              },
-              onCreateEvent: canCreate ? () => created.add(null) : null,
-              onCreateEventHere: canCreate ? created.add : null,
-              createSearch: () {
-                final loadRecents = _MockLoadRecents();
-                when(
-                  () => loadRecents(any()),
-                ).thenAnswer((_) async => const Right(<String>[]));
-                return SearchBloc(
-                  _MockSearch(),
-                  loadRecents,
-                  _MockRemoveRecent(),
-                  _MockClearRecents(),
-                  _MockRemember(),
-                );
-              },
-              onOpenEvent: events.add,
-              onOpenOrganizer: organizers.add,
+          child: MaterialApp(
+            locale: Locale(locale),
+            theme: KezinTheme.light(),
+            localizationsDelegates: const [
+              ...GlobalMaterialLocalizations.delegates,
+              ClientFeedLocalizations.delegate,
+              DesignSystemLocalizations.delegate,
+              SharedLocalizations.delegate,
+            ],
+            supportedLocales: ClientFeedLocalizations.supportedLocales,
+            home: Scaffold(
+              body: FeedBody(
+                createFilterPanel: () => FilterPanelBloc(_MockCount()),
+                createDistrictPicker: () => throw UnimplementedError(),
+                onCreateEvent: canCreate ? () => created.add(null) : null,
+                onCreateEventHere: canCreate ? created.add : null,
+                createSearch: () {
+                  final loadRecents = _MockLoadRecents();
+                  when(
+                    () => loadRecents(any()),
+                  ).thenAnswer((_) async => const Right(<String>[]));
+                  return SearchBloc(
+                    _MockSearch(),
+                    loadRecents,
+                    _MockRemoveRecent(),
+                    _MockClearRecents(),
+                    _MockRemember(),
+                  );
+                },
+                onOpenEvent: events.add,
+                onOpenOrganizer: organizers.add,
+              ),
             ),
           ),
         ),

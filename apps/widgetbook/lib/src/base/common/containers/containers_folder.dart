@@ -18,6 +18,7 @@ abstract final class ContainersFolder {
     'Card',
     'Divider',
     'Callout',
+    'SectionHeader',
   ];
 
   static const String title = 'Заголовок';
@@ -32,6 +33,9 @@ abstract final class ContainersFolder {
   static const String calloutTitle = 'Твои люди. Твои планы.';
   static const String calloutDescription =
       'Походы, настолки и кофе с новыми людьми.';
+  static const String sectionTitle = 'Сегодня вечером';
+  static const String sectionDescription = 'По вашим интересам: бег, походы';
+  static const String sectionAction = 'Все';
   static const String primaryAction = 'Найти встречу';
   static const String secondaryAction = 'Создать встречу';
 
@@ -63,7 +67,13 @@ abstract final class ContainersFolder {
 
   static WidgetbookFolder folder() => WidgetbookFolder(
     name: name,
-    children: [_container(), _card(), _divider(), _callout()],
+    children: [
+      _container(),
+      _card(),
+      _divider(),
+      _callout(),
+      _sectionHeader(),
+    ],
   );
 
   static String _body(BuildContext context) =>
@@ -144,6 +154,41 @@ abstract final class ContainersFolder {
             ),
           ),
         ),
+    ],
+  );
+
+  static WidgetbookComponent _sectionHeader() => WidgetbookComponent(
+    name: 'SectionHeader',
+    useCases: [
+      WidgetbookUseCase(
+        name: 'Default',
+        builder: (context) => ActionStage(
+          width: ActionKnobs.width(context),
+          child: KezinSectionHeader(
+            title: sectionTitle,
+            description:
+                // Widgetbook knob name. hardcoded-ui-text: allow
+                DataDisplayKnobs.flag(
+                  context,
+                  // Widgetbook knob name. hardcoded-ui-text: allow
+                  'Show description',
+                  initialValue: true,
+                )
+                ? DataDisplayKnobs.text(context, sectionDescription, longBody)
+                : null,
+            actionLabel:
+                DataDisplayKnobs.flag(
+                  context,
+                  // Widgetbook knob name. hardcoded-ui-text: allow
+                  'Show action',
+                  initialValue: true,
+                )
+                ? sectionAction
+                : null,
+            onAction: ActionKnobs.onPressed(context),
+          ),
+        ),
+      ),
     ],
   );
 

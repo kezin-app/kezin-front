@@ -1,3 +1,4 @@
+import 'package:client_feed/src/common/location/domain/entities/near_you_district.dart';
 import 'package:core/core.dart';
 import 'package:dartz/dartz.dart';
 
@@ -8,7 +9,8 @@ abstract interface class NearYouPreferencesRepository {
 
   FutureEither<Unit> markExplained();
 
-  FutureEither<String?> readDistrictId();
+  /// The district chosen before, with the name it had when chosen.
+  FutureEither<NearYouDistrict?> readDistrict();
 
-  FutureEither<Unit> saveDistrictId(String districtId);
+  FutureEither<Unit> saveDistrict(NearYouDistrict district);
 }

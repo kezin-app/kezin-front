@@ -15,6 +15,13 @@ class FakePopularPlacesRemoteDataSource
   List<({String id, String name, String? kind, String? street})> _places =
       const [];
 
+  Map<String, int> _upcomingEvents = const {};
+
+  /// Sets the number of upcoming events per place id; a place not named has
+  /// none counted.
+  // ignore: use_setters_to_change_properties
+  void seedUpcomingEvents(Map<String, int> counts) => _upcomingEvents = counts;
+
   /// The city id of every request, in order.
   final List<String?> cityRequests = [];
 
@@ -39,6 +46,8 @@ class FakePopularPlacesRemoteDataSource
             'place_id': place.id,
             'name': place.name,
             'kind_label': ?place.kind,
+            if (_upcomingEvents.containsKey(place.id))
+              'upcoming_events_count': _upcomingEvents[place.id],
             if (place.street != null) 'address': {'text': place.street},
           },
       ],

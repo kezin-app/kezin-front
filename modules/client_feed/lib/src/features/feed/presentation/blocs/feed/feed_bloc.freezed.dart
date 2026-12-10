@@ -172,6 +172,74 @@ String toString() {
 
 
 /// @nodoc
+
+
+class FeedNearYouChanged implements FeedEvent {
+  const FeedNearYouChanged(this.near);
+  
+
+ final  NearYouSelection near;
+
+/// Create a copy of FeedEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$FeedNearYouChangedCopyWith<FeedNearYouChanged> get copyWith => _$FeedNearYouChangedCopyWithImpl<FeedNearYouChanged>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is FeedNearYouChanged&&(identical(other.near, near) || other.near == near));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,near);
+}
+
+@override
+String toString() {
+    return 'FeedEvent.nearYouChanged(near: $near)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $FeedNearYouChangedCopyWith<$Res> implements $FeedEventCopyWith<$Res> {
+  factory $FeedNearYouChangedCopyWith(FeedNearYouChanged value, $Res Function(FeedNearYouChanged) _then) = _$FeedNearYouChangedCopyWithImpl;
+@useResult
+$Res call({
+ NearYouSelection near
+});
+
+
+
+
+}
+/// @nodoc
+class _$FeedNearYouChangedCopyWithImpl<$Res>
+    implements $FeedNearYouChangedCopyWith<$Res> {
+  _$FeedNearYouChangedCopyWithImpl(this._self, this._then);
+
+  final FeedNearYouChanged _self;
+  final $Res Function(FeedNearYouChanged) _then;
+
+/// Create a copy of FeedEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? near = null,}) {
+  return _then(FeedNearYouChanged(
+null == near ? _self.near : near // ignore: cast_nullable_to_non_nullable
+as NearYouSelection,
+  ));
+}
+
+
+}
+
+/// @nodoc
 mixin _$FeedState {
 
  StateStatus get status;/// A retry after an error runs: the error stays on screen and its Retry

@@ -56,7 +56,11 @@ void main() {
     final env = await ClientFakeEnvironment.create(viewer: viewer);
     addTearDown(env.dispose);
     sl<FakeFeedRemoteDataSource>().seed(events ?? _events());
-    final shell = await pumpFeed(tester, locale: locale);
+    final shell = await pumpFeed(
+      tester,
+      locale: locale,
+      size: const Size(360, 2400),
+    );
     // The fake feed answers without a request that no fake answered.
     expect(env.apiRequestsWithoutFake, isEmpty);
     return shell;
@@ -167,7 +171,7 @@ void main() {
         ),
       );
       sl<FakeFeedRemoteDataSource>().seed(_events());
-      await pumpFeed(tester);
+      await pumpFeed(tester, size: const Size(360, 2400));
       final request = sl<FakeFeedRemoteDataSource>().listRequests.first;
       expect(request.cityId, 'city-almaty');
       expect(request.rankingInterestIds, ['cat-music', 'cat-sport']);
@@ -183,7 +187,7 @@ void main() {
         const GuestChoices(cityId: 'city-almaty', interestIds: ['cat-music']),
       );
       sl<FakeFeedRemoteDataSource>().seed(_events());
-      await pumpFeed(tester);
+      await pumpFeed(tester, size: const Size(360, 2400));
       final request = sl<FakeFeedRemoteDataSource>().listRequests.first;
       expect(request.cityId, isNull);
       expect(request.rankingInterestIds, isEmpty);
@@ -216,7 +220,7 @@ void main() {
         const GuestChoices(cityId: 'city-almaty', interestIds: ['cat-sport']),
       );
       sl<FakeFeedRemoteDataSource>().seed(events);
-      await pumpFeed(tester);
+      await pumpFeed(tester, size: const Size(360, 2400));
       expect(
         tester.getTopLeft(find.text('Morning run')).dy,
         lessThan(tester.getTopLeft(find.text('Music night')).dy),
@@ -232,7 +236,7 @@ void main() {
       sl<FakeFeedRemoteDataSource>()
         ..userInterestIds = ['cat-sport']
         ..seed(events);
-      await pumpFeed(tester);
+      await pumpFeed(tester, size: const Size(360, 2400));
       expect(
         tester.getTopLeft(find.text('Morning run')).dy,
         lessThan(tester.getTopLeft(find.text('Music night')).dy),
@@ -243,7 +247,12 @@ void main() {
   group('taps', () {
     testWidgets('a card opens its event page', (tester) async {
       final shell = await pump(tester, _guest);
-      await tester.tap(find.text('Board games'));
+      await tester.tap(
+        find.descendant(
+          of: find.byType(KezinEventCard),
+          matching: find.text('Board games'),
+        ),
+      );
       await tester.pump();
       expect(shell.pushedPaths, [ClientEventsPaths.eventPageOf('open')]);
     });
@@ -256,7 +265,7 @@ void main() {
           final env = await ClientFakeEnvironment.create(viewer: viewer);
           addTearDown(env.dispose);
           sl<FakeFeedRemoteDataSource>().seed(_events());
-          final shell = await pumpFeed(tester);
+          final shell = await pumpFeed(tester, size: const Size(360, 2400));
           await tester.tap(find.text('Dana'));
           await tester.pump();
           // The app router guard turns this path into the registration wall

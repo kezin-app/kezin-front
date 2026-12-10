@@ -13,7 +13,7 @@ import 'package:shared/ui_mobile.dart';
 import '../../../support/feed_ui_harness.dart';
 
 const _viewers = [ClientViewer.guest, ClientViewer.signedIn()];
-const _tall = Size(360, 2400);
+const _tall = Size(360, 4000);
 
 FakeFeedRemoteDataSource get _feed => sl<FakeFeedRemoteDataSource>();
 
@@ -148,7 +148,7 @@ void main() {
         await _openSheet(tester);
         expect(find.text(l10n.filtersApplyCount(3)), findsOneWidget);
         // Free seats on: the number goes, then the new one comes.
-        await tester.tap(find.byType(KezinSwitch));
+        await tester.tap(find.byType(KezinSwitch).last);
         await tester.pump();
         expect(find.text(l10n.filtersApply), findsOneWidget);
         expect(find.text(l10n.filtersApplyCount(3)), findsNothing);
@@ -177,7 +177,7 @@ void main() {
           'and one chip (AC12)', (tester) async {
         final l10n = await start(tester);
         await _openSheet(tester);
-        await tester.tap(find.byType(KezinSwitch));
+        await tester.tap(find.byType(KezinSwitch).last);
         await settleClient(tester);
         await _apply(tester, l10n.filtersApplyCount(2));
         expect(find.text('Open run'), findsOneWidget);
@@ -266,13 +266,13 @@ void main() {
       ) async {
         final l10n = await start(tester);
         await _openSheet(tester);
-        await tester.tap(find.byType(KezinSwitch));
+        await tester.tap(find.byType(KezinSwitch).last);
         await settleClient(tester);
         expect(_resetEnabled(tester, l10n), isTrue);
         await tester.tap(find.text(l10n.filtersReset));
         await settleClient(tester);
         expect(_resetEnabled(tester, l10n), isFalse);
-        await tester.tap(find.byType(KezinSwitch));
+        await tester.tap(find.byType(KezinSwitch).last);
         await settleClient(tester);
         final before = _feed.listRequests.length;
         // Close: the sheet's close button, nothing is applied.
@@ -296,7 +296,7 @@ void main() {
       ) async {
         final l10n = await start(tester);
         await _openSheet(tester);
-        await tester.tap(find.byType(KezinSwitch));
+        await tester.tap(find.byType(KezinSwitch).last);
         await settleClient(tester);
         await _apply(tester, l10n.filtersApplyCount(2));
         await pumpFeed(tester, size: _tall);
@@ -308,7 +308,7 @@ void main() {
           'cached page that ignores it (D5)', (tester) async {
         final l10n = await start(tester);
         await _openSheet(tester);
-        await tester.tap(find.byType(KezinSwitch));
+        await tester.tap(find.byType(KezinSwitch).last);
         await settleClient(tester);
         FakeCallControl.instance.failNextOffline(
           FakeFeedRemoteDataSource.listOp,

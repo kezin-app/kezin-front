@@ -443,7 +443,7 @@ abstract class ClientFeedLocalizations {
   /// Description of the non-personalized feed switch.
   ///
   /// In en, this message translates to:
-  /// **'Order events by start time, without your interests.'**
+  /// **'Only by time, without your interests'**
   String get feedModeDescription;
 
   /// Label of the button that opens the filter sheet (BRQ-03 S3).
@@ -769,6 +769,144 @@ abstract class ClientFeedLocalizations {
   /// In en, this message translates to:
   /// **'Could not remove the event from saved. Try again.'**
   String get feedSaveFailedRemove;
+
+  /// Greeting of the feed header from 05:00 to 11:59 (Asia/Almaty), BRQ-03 S1 step 6.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get feedGreetingMorning;
+
+  /// Greeting of the feed header from 12:00 to 17:59.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get feedGreetingDay;
+
+  /// Greeting of the feed header from 18:00 to 22:59.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get feedGreetingEvening;
+
+  /// Greeting of the feed header from 23:00 to 04:59.
+  ///
+  /// In en, this message translates to:
+  /// **'Good night'**
+  String get feedGreetingNight;
+
+  /// Title of the feed of a signed-in user.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to today?'**
+  String get feedTitleUser;
+
+  /// Title of the feed of a guest.
+  ///
+  /// In en, this message translates to:
+  /// **'Find your people offline'**
+  String get feedTitleGuest;
+
+  /// First category chip of a signed-in user: no category chosen (S1 step 6).
+  ///
+  /// In en, this message translates to:
+  /// **'For you'**
+  String get feedChipForYou;
+
+  /// First category chip of a guest: no category chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get feedChipAll;
+
+  /// Action of a section header that applies the date of the section as a filter.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get feedAll;
+
+  /// Subtitle of the popular places section.
+  ///
+  /// In en, this message translates to:
+  /// **'Where people meet most often'**
+  String get popularPlacesSubtitle;
+
+  /// Activity label of a popular place with upcoming events.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} event} other{{count} events}}'**
+  String popularPlacesEventsCount(int count);
+
+  /// Title of the near you section (BRQ-03 S6).
+  ///
+  /// In en, this message translates to:
+  /// **'Near you'**
+  String get feedNearYouTitle;
+
+  /// Subtitle of the near you section with the district the person chose.
+  ///
+  /// In en, this message translates to:
+  /// **'{district} · approximate'**
+  String feedNearYouDistrict(String district);
+
+  /// Subtitle of the near you section that uses the approximate position.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on your approximate location'**
+  String get feedNearYouPoint;
+
+  /// Subtitle of the near you section before a position or district is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll show events in your district'**
+  String get feedNearYouNothing;
+
+  /// Action of the near you section that opens the district picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Change district'**
+  String get feedNearYouChange;
+
+  /// Action of the near you section that asks for the approximate position.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get feedNearYouShow;
+
+  /// Snackbar after the near you selection changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing events near you'**
+  String get feedNearYouApplied;
+
+  /// Snackbar after the non-personalized feed was turned on (S2).
+  ///
+  /// In en, this message translates to:
+  /// **'Non-personalized feed is on'**
+  String get feedModeEnabled;
+
+  /// Title of the banner shown while the non-personalized feed is on.
+  ///
+  /// In en, this message translates to:
+  /// **'Feed by time'**
+  String get feedModeBannerTitle;
+
+  /// Message of the non-personalized feed banner.
+  ///
+  /// In en, this message translates to:
+  /// **'Without your interests and activity: only the city and district.'**
+  String get feedModeBannerMessage;
+
+  /// Action of the non-personalized feed banner that turns the mode off.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to my feed'**
+  String get feedModeBannerAction;
+
+  /// Description of the block at the end of the feed (A11).
+  ///
+  /// In en, this message translates to:
+  /// **'Didn\'t find yours? Bring people together yourself: it takes a minute.'**
+  String get feedEndDescription;
 }
 
 class _ClientFeedLocalizationsDelegate

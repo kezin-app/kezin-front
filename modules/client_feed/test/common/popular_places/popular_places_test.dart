@@ -34,6 +34,7 @@ const _place = PopularPlace(
   description: 'The old park',
   coverUrl: '/media/park.jpg',
   coverAlt: 'The park',
+  upcomingEventsCount: 0,
 );
 
 void main() {

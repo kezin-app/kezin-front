@@ -18,7 +18,7 @@ import '../../../support/feed_ui_harness.dart';
 const _viewers = [ClientViewer.guest, ClientViewer.signedIn()];
 
 /// A phone tall enough to build a few cards at once.
-const _tall = Size(360, 2400);
+const _tall = Size(360, 4000);
 
 Finder _answerButton() => find.descendant(
   of: find.byType(KezinAnswerPage),
@@ -34,10 +34,12 @@ Future<void> _scrollTo(WidgetTester tester, Finder finder) async {
   await tester.scrollUntilVisible(
     finder,
     600,
-    scrollable: find.descendant(
-      of: find.byType(CustomScrollView),
-      matching: find.byType(Scrollable),
-    ),
+    scrollable: find
+        .descendant(
+          of: find.byType(CustomScrollView),
+          matching: find.byType(Scrollable),
+        )
+        .first,
     maxScrolls: 200,
   );
   await tester.pump();
@@ -46,7 +48,7 @@ Future<void> _scrollTo(WidgetTester tester, Finder finder) async {
 /// The pull gesture of the refresh indicator: a drag in steps, as a finger.
 Future<void> _pullToRefresh(WidgetTester tester) async {
   final gesture = await tester.startGesture(
-    tester.getCenter(find.byType(CustomScrollView)),
+    tester.getTopLeft(find.byType(CustomScrollView)) + const Offset(180, 300),
   );
   for (var i = 0; i < 4; i++) {
     await gesture.moveBy(const Offset(0, 100));
@@ -135,7 +137,7 @@ void main() {
           FakeCallControl.instance.failNextOffline(
             FakeFeedRemoteDataSource.listOp,
           );
-          await pumpFeed(tester);
+          await pumpFeed(tester, size: _tall);
           final l10n = await feedL10n(const Locale('en'));
           expect(find.text(l10n.feedOfflineTitle), findsOneWidget);
           expect(find.text(l10n.feedRetry), findsOneWidget);
@@ -254,12 +256,14 @@ void main() {
         final env = await ClientFakeEnvironment.create(viewer: viewer);
         addTearDown(env.dispose);
         _feed.seedMany(2);
+        // A phone the list scrolls on: the pull needs a scrollable list.
         await pumpFeed(tester);
         final l10n = await feedL10n(const Locale('en'));
         FakeCallControl.instance.failNext(FakeFeedRemoteDataSource.listOp);
         await _pullToRefresh(tester);
         await settleClient(tester);
-        expect(_cards(), findsNWidgets(2), reason: 'the content stays');
+        await _scrollTo(tester, find.text(l10n.feedRefreshFailed));
+        expect(find.text('Event 1'), findsOneWidget, reason: 'content stays');
         expect(find.text(l10n.feedRefreshFailed), findsOneWidget);
         expect(find.text(l10n.feedErrorTitle), findsNothing);
       });
@@ -272,7 +276,7 @@ void main() {
         _feed.seedMany(2, titlePrefix: 'Fresh');
         await _pullToRefresh(tester);
         await settleClient(tester);
-        expect(_cards(), findsNWidgets(2));
+        await _scrollTo(tester, find.text('Fresh 1'));
         expect(find.text('Fresh 1'), findsOneWidget);
         expect(find.text('Event 1'), findsNothing);
       });

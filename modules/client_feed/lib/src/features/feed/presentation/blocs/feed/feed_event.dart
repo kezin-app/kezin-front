@@ -13,4 +13,9 @@ sealed class FeedEvent with _$FeedEvent {
 
   /// The list neared its end, or Retry after a next page failed.
   const factory FeedEvent.nextPageRequested() = FeedNextPageRequested;
+
+  /// What "near you" is based on changed (BRQ-03 S6): the feed loads again
+  /// with it.
+  const factory FeedEvent.nearYouChanged(NearYouSelection near) =
+      FeedNearYouChanged;
 }

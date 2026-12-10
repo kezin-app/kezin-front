@@ -1,7 +1,6 @@
-// A test-only page for the "near you" parts of the location flow: the feed
-// does not place them yet (Story 103.9: "nothing is visible in the app until
-// the feed uses it"), so they are pumped on a page of their own, with what
-// the feed would give them.
+// A test-only page for the "near you" parts of the location flow, pumped on
+// a page of their own with what the feed gives them (the feed's own wiring
+// is tested in `feed_home_test.dart`).
 import 'package:auto_route/auto_route.dart';
 import 'package:client_feed/src/common/location/presentation/blocs/near_you/near_you_bloc.dart';
 import 'package:client_feed/src/common/location/presentation/widgets/near_you_prompt_listener.dart';

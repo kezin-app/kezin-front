@@ -369,10 +369,7 @@ void main() {
       expect(bloc.state.saving, isFalse);
     });
 
-    Future<FeedModeBloc> pump(
-      WidgetTester tester,
-      VoidCallback onApplied,
-    ) async {
+    Future<FeedModeBloc> pump(WidgetTester tester) async {
       final bloc = FeedModeBloc(load, set)..add(const FeedModeEvent.started());
       addTearDown(() => unawaited(bloc.close()));
       await tester.pumpWidget(
@@ -387,7 +384,7 @@ void main() {
               SharedLocalizations.delegate,
             ],
             supportedLocales: ClientFeedLocalizations.supportedLocales,
-            home: Scaffold(body: FeedModeSwitch(onApplied: onApplied)),
+            home: const Scaffold(body: FeedModeSwitch()),
           ),
         ),
       );
@@ -395,11 +392,10 @@ void main() {
       return bloc;
     }
 
-    testWidgets('turning it on saves and asks the feed to reload', (
+    testWidgets('turning it on saves the mode', (
       tester,
     ) async {
-      var applied = 0;
-      await pump(tester, () => applied++);
+      final bloc = await pump(tester);
       expect(find.text('Non-personalized feed'), findsOneWidget);
 
       await tester.tap(find.byType(KezinSwitch));
@@ -407,7 +403,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 50));
 
       verify(() => set(FeedMode.nonPersonalized)).called(1);
-      expect(applied, 1);
+      expect(bloc.state.appliedSerial, 1);
       expect(
         tester.widget<KezinSwitch>(find.byType(KezinSwitch)).selected,
         isTrue,
@@ -420,14 +416,13 @@ void main() {
       when(() => set(any())).thenAnswer(
         (_) async => const Left(NoConnectionFailure(source: 'test')),
       );
-      var applied = 0;
-      await pump(tester, () => applied++);
+      final bloc = await pump(tester);
 
       await tester.tap(find.byType(KezinSwitch));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 50));
 
-      expect(applied, 0);
+      expect(bloc.state.appliedSerial, 0);
       expect(
         tester.widget<KezinSwitch>(find.byType(KezinSwitch)).selected,
         isFalse,

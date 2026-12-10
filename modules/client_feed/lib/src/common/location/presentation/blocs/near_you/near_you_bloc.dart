@@ -1,5 +1,6 @@
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:client_feed/src/common/location/domain/entities/approximate_location.dart';
+import 'package:client_feed/src/common/location/domain/entities/near_you_district.dart';
 import 'package:client_feed/src/common/location/domain/entities/near_you_outcome.dart';
 import 'package:client_feed/src/common/location/domain/entities/near_you_selection.dart';
 import 'package:client_feed/src/common/location/domain/usecases/accept_near_you_explanation_use_case.dart';
@@ -37,6 +38,10 @@ class NearYouBloc extends Bloc<NearYouEvent, NearYouState> {
       (event, emit) => emit(state.copyWith(prompt: NearYouPrompt.none)),
     );
     on<_DistrictPicked>(_onDistrictPicked);
+    on<_DistrictChangeRequested>(
+      (event, emit) =>
+          emit(state.copyWith(prompt: NearYouPrompt.districtPicker)),
+    );
     on<_PickerDismissed>(
       (event, emit) => emit(state.copyWith(prompt: NearYouPrompt.none)),
     );
@@ -56,7 +61,7 @@ class NearYouBloc extends Bloc<NearYouEvent, NearYouState> {
     final district = (await _readDistrict(const NoParams())).getOrElse(
       () => null,
     );
-    emit(state.copyWith(districtId: district));
+    emit(state.copyWith(district: district));
     await _check(emit, interactive: false);
   }
 
@@ -101,11 +106,11 @@ class NearYouBloc extends Bloc<NearYouEvent, NearYouState> {
     // Used at once; a storage failure only means it is not remembered.
     emit(
       state.copyWith(
-        districtId: event.districtId,
+        district: event.district,
         prompt: NearYouPrompt.none,
       ),
     );
-    await _saveDistrict(event.districtId);
+    await _saveDistrict(event.district);
   }
 
   /// Applies [outcome]. A silent check shows no prompt; a position that is
@@ -150,7 +155,7 @@ class NearYouBloc extends Bloc<NearYouEvent, NearYouState> {
             location: null,
             settingsNeeded: true,
             // The chosen district stays; without one the person picks now.
-            prompt: interactive && state.districtId == null
+            prompt: interactive && state.district == null
                 ? NearYouPrompt.districtPicker
                 : state.prompt,
             working: false,

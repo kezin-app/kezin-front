@@ -11,6 +11,7 @@ class PopularPlace extends Equatable {
     this.description,
     this.coverUrl,
     this.coverAlt,
+    this.upcomingEventsCount,
   });
 
   final String id;
@@ -23,6 +24,9 @@ class PopularPlace extends Equatable {
   final String? coverUrl;
   final String? coverAlt;
 
+  /// Upcoming events at the place; null when the server does not say.
+  final int? upcomingEventsCount;
+
   @override
   List<Object?> get props => [
     id,
@@ -32,5 +36,6 @@ class PopularPlace extends Equatable {
     description,
     coverUrl,
     coverAlt,
+    upcomingEventsCount,
   ];
 }

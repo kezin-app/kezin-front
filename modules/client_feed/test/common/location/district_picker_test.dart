@@ -130,7 +130,7 @@ void main() {
       tester.view.physicalSize = const Size(600, 1600);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
-      String? chosen;
+      NearYouDistrict? chosen;
       var closed = false;
       await tester.pumpWidget(
         MaterialApp(
@@ -170,7 +170,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
 
       expect(closed, isTrue);
-      expect(chosen, 'd2');
+      expect(chosen, const NearYouDistrict(id: 'd2', name: 'Auezov'));
     });
 
     testWidgets('a failure shows Retry that loads again', (tester) async {

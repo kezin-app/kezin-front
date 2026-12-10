@@ -164,11 +164,17 @@ class ClientFeedPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i821.NearYouPreferencesRepository>(
       () => _i559.NearYouPreferencesRepositoryImpl(gh<_i494.LocalStorage>()),
     );
+    gh.lazySingleton<_i896.SetFeedEventSavedUseCase>(
+      () => _i896.SetFeedEventSavedUseCase(gh<_i811.EventSaver>()),
+    );
     gh.lazySingleton<_i1048.LocationPlatform>(
       () => const _i1048.GeolocatorLocationPlatform(),
     );
     gh.singleton<_i346.FeedFiltersRepository>(
       () => _i1068.FeedFiltersRepositoryImpl(gh<_i494.LocalStorage>()),
+    );
+    gh.factory<_i509.FeedSaveBloc>(
+      () => _i509.FeedSaveBloc(gh<_i896.SetFeedEventSavedUseCase>()),
     );
     gh.singleton<_i615.RecentSearchesRepository>(
       () => _i1041.RecentSearchesRepositoryImpl(gh<_i494.LocalStorage>()),
@@ -198,21 +204,6 @@ class ClientFeedPackageModule extends _i526.MicroPackageModule {
         gh<_i494.ApiClient>(instanceName: 'protectedApiClient'),
       ),
     );
-    gh.lazySingleton<_i317.LoadOnboardingUseCase>(
-      () => _i317.LoadOnboardingUseCase(
-        gh<_i811.CatalogRepository>(),
-        gh<_i811.GuestChoicesStore>(),
-      ),
-    );
-    gh.lazySingleton<_i896.SetFeedEventSavedUseCase>(
-      () => _i896.SetFeedEventSavedUseCase(gh<_i811.EventSaver>()),
-    );
-    gh.lazySingleton<_i70.FinishOnboardingUseCase>(
-      () => _i70.FinishOnboardingUseCase(gh<_i811.GuestChoicesStore>()),
-    );
-    gh.lazySingleton<_i206.ShouldShowOnboardingUseCase>(
-      () => _i206.ShouldShowOnboardingUseCase(gh<_i811.GuestChoicesStore>()),
-    );
     gh.lazySingleton<_i647.ReadNearYouDistrictUseCase>(
       () => _i647.ReadNearYouDistrictUseCase(
         gh<_i821.NearYouPreferencesRepository>(),
@@ -226,17 +217,23 @@ class ClientFeedPackageModule extends _i526.MicroPackageModule {
     gh.lazySingleton<_i720.SessionStatusRepository>(
       () => _i210.SessionStatusRepositoryImpl(gh<_i494.TokenStorage>()),
     );
-    gh.factory<_i347.OnboardingBloc>(
-      () => _i347.OnboardingBloc(
-        gh<_i317.LoadOnboardingUseCase>(),
-        gh<_i70.FinishOnboardingUseCase>(),
-      ),
-    );
     gh.singleton<_i967.FeedModeRemoteDataSource>(
       () => _i967.FeedModeRemoteDataSourceImpl(gh<_i276.KezinFeedModeApi>()),
     );
+    gh.lazySingleton<_i70.FinishOnboardingUseCase>(
+      () => _i70.FinishOnboardingUseCase(gh<_i811.GuestChoicesStore>()),
+    );
+    gh.lazySingleton<_i206.ShouldShowOnboardingUseCase>(
+      () => _i206.ShouldShowOnboardingUseCase(gh<_i811.GuestChoicesStore>()),
+    );
     gh.singleton<_i680.FeedRemoteDataSource>(
       () => _i680.FeedRemoteDataSourceImpl(gh<_i575.KezinFeedApi>()),
+    );
+    gh.lazySingleton<_i317.LoadOnboardingUseCase>(
+      () => _i317.LoadOnboardingUseCase(
+        gh<_i811.CatalogRepository>(),
+        gh<_i811.GuestChoicesStore>(),
+      ),
     );
     gh.lazySingleton<_i440.LoadFeedFiltersUseCase>(
       () => _i440.LoadFeedFiltersUseCase(gh<_i346.FeedFiltersRepository>()),
@@ -285,15 +282,6 @@ class ClientFeedPackageModule extends _i526.MicroPackageModule {
         gh<_i1.KezinPopularPlacesApi>(),
       ),
     );
-    gh.lazySingleton<_i863.ReadGuestCityUseCase>(
-      () => _i863.ReadGuestCityUseCase(
-        gh<_i720.SessionStatusRepository>(),
-        gh<_i811.GuestChoicesStore>(),
-      ),
-    );
-    gh.factory<_i509.FeedSaveBloc>(
-      () => _i509.FeedSaveBloc(gh<_i896.SetFeedEventSavedUseCase>()),
-    );
     gh.lazySingleton<_i962.AcceptNearYouExplanationUseCase>(
       () => _i962.AcceptNearYouExplanationUseCase(
         gh<_i416.DeviceLocationRepository>(),
@@ -311,10 +299,10 @@ class ClientFeedPackageModule extends _i526.MicroPackageModule {
         gh<_i416.DeviceLocationRepository>(),
       ),
     );
-    gh.lazySingleton<_i97.LoadFeedFilterOptionsUseCase>(
-      () => _i97.LoadFeedFilterOptionsUseCase(
-        gh<_i811.CatalogRepository>(),
-        gh<_i863.ReadGuestCityUseCase>(),
+    gh.lazySingleton<_i863.ReadGuestCityUseCase>(
+      () => _i863.ReadGuestCityUseCase(
+        gh<_i720.SessionStatusRepository>(),
+        gh<_i811.GuestChoicesStore>(),
       ),
     );
     gh.singleton<_i73.FeedRepository>(
@@ -327,6 +315,12 @@ class ClientFeedPackageModule extends _i526.MicroPackageModule {
       () => _i127.FeedModeRepositoryImpl(
         gh<_i967.FeedModeRemoteDataSource>(),
         gh<_i494.LocalStorage>(),
+      ),
+    );
+    gh.factory<_i347.OnboardingBloc>(
+      () => _i347.OnboardingBloc(
+        gh<_i317.LoadOnboardingUseCase>(),
+        gh<_i70.FinishOnboardingUseCase>(),
       ),
     );
     gh.factory<_i927.NearYouBloc>(
@@ -343,9 +337,6 @@ class ClientFeedPackageModule extends _i526.MicroPackageModule {
         gh<_i51.FeedModeRepository>(),
         gh<_i720.SessionStatusRepository>(),
       ),
-    );
-    gh.factory<_i874.FilterOptionsBloc>(
-      () => _i874.FilterOptionsBloc(gh<_i97.LoadFeedFilterOptionsUseCase>()),
     );
     gh.singleton<_i536.PopularPlacesRepository>(
       () => _i481.PopularPlacesRepositoryImpl(
@@ -364,6 +355,18 @@ class ClientFeedPackageModule extends _i526.MicroPackageModule {
       () =>
           _i939.DistrictsRepositoryImpl(gh<_i778.DistrictsRemoteDataSource>()),
     );
+    gh.lazySingleton<_i97.LoadFeedFilterOptionsUseCase>(
+      () => _i97.LoadFeedFilterOptionsUseCase(
+        gh<_i811.CatalogRepository>(),
+        gh<_i863.ReadGuestCityUseCase>(),
+      ),
+    );
+    gh.lazySingleton<_i820.CountFeedMatchesUseCase>(
+      () => _i820.CountFeedMatchesUseCase(
+        gh<_i439.FeedCountRepository>(),
+        gh<_i863.ReadGuestCityUseCase>(),
+      ),
+    );
     gh.lazySingleton<_i774.LoadFeedUseCase>(
       () => _i774.LoadFeedUseCase(
         gh<_i73.FeedRepository>(),
@@ -371,12 +374,6 @@ class ClientFeedPackageModule extends _i526.MicroPackageModule {
         gh<_i811.GuestChoicesStore>(),
         gh<_i51.FeedModeRepository>(),
         gh<_i346.FeedFiltersRepository>(),
-      ),
-    );
-    gh.lazySingleton<_i820.CountFeedMatchesUseCase>(
-      () => _i820.CountFeedMatchesUseCase(
-        gh<_i439.FeedCountRepository>(),
-        gh<_i863.ReadGuestCityUseCase>(),
       ),
     );
     gh.factory<_i1029.SearchBloc>(
@@ -405,6 +402,9 @@ class ClientFeedPackageModule extends _i526.MicroPackageModule {
         gh<_i536.PopularPlacesRepository>(),
         gh<_i863.ReadGuestCityUseCase>(),
       ),
+    );
+    gh.factory<_i874.FilterOptionsBloc>(
+      () => _i874.FilterOptionsBloc(gh<_i97.LoadFeedFilterOptionsUseCase>()),
     );
     gh.factory<_i740.FeedModeBloc>(
       () => _i740.FeedModeBloc(

@@ -14,6 +14,9 @@ abstract interface class FeedRemoteDataSource {
     String? dateTo,
     List<String>? languages,
     bool? hasFreeSeats,
+    String? districtId,
+    double? nearLat,
+    double? nearLng,
   });
 
   Future<EventFeedResponse> searchEvents({
@@ -47,6 +50,9 @@ class FeedRemoteDataSourceImpl implements FeedRemoteDataSource {
     String? dateTo,
     List<String>? languages,
     bool? hasFreeSeats,
+    String? districtId,
+    double? nearLat,
+    double? nearLng,
   }) => _api.events.eventsListFeed(
     pageNumber: page,
     limit: limit,
@@ -58,6 +64,9 @@ class FeedRemoteDataSourceImpl implements FeedRemoteDataSource {
     dateTo: dateTo,
     languages: languages,
     hasFreeSeats: hasFreeSeats,
+    districtId: districtId,
+    nearLat: nearLat,
+    nearLng: nearLng,
   );
 
   @override
