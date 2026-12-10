@@ -111,7 +111,7 @@ class AccountDeletionsView extends StatelessWidget {
               ),
               KezinTableColumn(
                 label: l10n.deletionColumnDue,
-                width: 320,
+                width: 400,
                 cellBuilder: (context, job) => KezinTableCell.custom(
                   Row(
                     spacing: KezinSpacing.spacing8,

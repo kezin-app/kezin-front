@@ -5,6 +5,7 @@ import 'package:admin_api/admin_api.dart';
 import 'package:admin_test_support/src/admin_api/testing/fake_admin_api_error.dart';
 import 'package:admin_test_support/src/admin_users/common/data/fakes/fake_user_seed.dart';
 import 'package:admin_test_support/src/admin_users/common/data/fakes/fake_users_store.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:admin_users/src/features/data_requests/data/datasources/data_request_remote_data_source.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
@@ -47,6 +48,12 @@ class FakeDataRequestRemoteDataSource implements DataRequestRemoteDataSource {
   final Duration delay;
 
   /// The code of every request in the fake.
+  /// The operations a test holds, counts or fails with `FakeCallControl`.
+  static const listOp = 'data_requests.list';
+  static const createOp = 'data_requests.create';
+  static const verifyOp = 'data_requests.verify';
+  static const executeOp = 'data_requests.execute';
+
   static const code = '123456';
   static const maxWrongCodes = 5;
   static const codeMinutes = 30;
@@ -63,7 +70,7 @@ class FakeDataRequestRemoteDataSource implements DataRequestRemoteDataSource {
     required int page,
     required int limit,
   }) async {
-    await _wait();
+    await _wait(listOp);
     _requireStaff(userId, write: false);
     _requireUser(userId);
     final all = [..._seeded(userId)]
@@ -89,7 +96,7 @@ class FakeDataRequestRemoteDataSource implements DataRequestRemoteDataSource {
     required String userId,
     required AdminDataSubjectRequestCreateRequest body,
   }) async {
-    await _wait();
+    await _wait(createOp);
     final staff = _requireStaff(userId, write: true);
     final number = _requireUser(userId);
     final user = FakeUserSeed.seed(_now())[number - 1];
@@ -133,7 +140,7 @@ class FakeDataRequestRemoteDataSource implements DataRequestRemoteDataSource {
     required String requestId,
     required String code,
   }) async {
-    await _wait();
+    await _wait(verifyOp);
     _requireStaff(userId, write: true);
     final request = _find(userId, requestId);
     if (request.status != AdminDataSubjectRequestStatus.awaitingVerification) {
@@ -173,7 +180,7 @@ class FakeDataRequestRemoteDataSource implements DataRequestRemoteDataSource {
     required String userId,
     required String requestId,
   }) async {
-    await _wait();
+    await _wait(executeOp);
     final staff = _requireStaff(userId, write: true);
     final request = _find(userId, requestId);
     if (request.status == AdminDataSubjectRequestStatus.awaitingVerification) {
@@ -318,7 +325,8 @@ class FakeDataRequestRemoteDataSource implements DataRequestRemoteDataSource {
     throw _error(userId, 'GET', 404, 'USER_NOT_FOUND');
   }
 
-  Future<void> _wait() async {
+  Future<void> _wait(String operation) async {
+    await FakeCallControl.instance.enter(operation);
     if (delay > Duration.zero) await Future<void>.delayed(delay);
   }
 

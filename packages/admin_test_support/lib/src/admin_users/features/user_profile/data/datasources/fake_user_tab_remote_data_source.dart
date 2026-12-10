@@ -3,6 +3,7 @@
 
 import 'package:admin_test_support/src/admin_api/testing/fake_admin_api_error.dart';
 import 'package:admin_test_support/src/admin_users/features/user_profile/data/datasources/fake_user_profile_remote_data_source.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:admin_users/src/features/user_profile/data/datasources/user_tab_remote_data_source.dart';
 import 'package:admin_users/src/features/user_profile/domain/entities/user_profile_tab.dart';
 import 'package:admin_users/src/features/user_profile/domain/entities/user_tab_page.dart';
@@ -28,6 +29,9 @@ class FakeUserTabRemoteDataSource implements UserTabRemoteDataSource {
   final DateTime Function() _now;
   final Duration delay;
 
+  /// The operation a test holds, counts or fails with `FakeCallControl`.
+  static const loadOp = 'users.tab';
+
   @override
   Future<UserTabPage> loadTab({
     required String userId,
@@ -35,6 +39,7 @@ class FakeUserTabRemoteDataSource implements UserTabRemoteDataSource {
     required int page,
     required int limit,
   }) async {
+    await FakeCallControl.instance.enter(loadOp);
     if (delay > Duration.zero) await Future<void>.delayed(delay);
     final number = FakeUserProfileRemoteDataSource.numberOf(userId);
     if (number == null) {
