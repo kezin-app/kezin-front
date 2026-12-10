@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:client_test_support/src/testing/client_fake_environment.dart';
 import 'package:client_test_support/src/testing/client_viewer.dart';
@@ -77,6 +79,18 @@ void mockCameraPlugin(WidgetTester tester) {
   });
 }
 
+/// The tile cache of the map on an event page asks the platform for the cache
+/// folder (`path_provider`), which a widget test does not have: the plugin
+/// answers with the system temp folder.
+void mockPathProviderPlugin(WidgetTester tester) {
+  final messenger = tester.binding.defaultBinaryMessenger;
+  const channel = MethodChannel('plugins.flutter.io/path_provider');
+  messenger.setMockMethodCallHandler(channel, (call) async {
+    return Directory.systemTemp.path;
+  });
+  addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+}
+
 /// Timed pumps: a snackbar, a spinner or a retry loop never settles.
 Future<void> settleApp(WidgetTester tester, {int seconds = 2}) async {
   for (var i = 0; i < seconds * 4; i++) {
@@ -125,6 +139,7 @@ Future<ClientAppHandle> pumpClientApp(
   }
 
   mockCameraPlugin(tester);
+  mockPathProviderPlugin(tester);
   final env = await ClientFakeEnvironment.create(viewer: viewer);
   addTearDown(env.dispose);
   if (!onboarding) await sl<GuestChoicesStore>().finish(null);

@@ -77,18 +77,14 @@ class PrivateInviteScreen extends StatelessWidget implements AutoRouteWrapper {
   );
 
   /// A guest taps Join: the sign-in flow opens with the pending action
-  /// `join_private_link` (S5 step 2, AC11). The flow stacks under the pages
-  /// above the shell, so this page closes.
-  void _signInFor(BuildContext context) {
-    final router = context.router;
-    unawaited(
-      context.startSignIn(
-        intent: PendingAction(
-          type: PendingAction.joinPrivateLinkType,
-          token: token,
-        ),
+  /// `join_private_link` (S5 step 2, AC11). The flow opens above this page,
+  /// so backing out of it returns here.
+  void _signInFor(BuildContext context) => unawaited(
+    context.startSignIn(
+      intent: PendingAction(
+        type: PendingAction.joinPrivateLinkType,
+        token: token,
       ),
-    );
-    unawaited(router.maybePop());
-  }
+    ),
+  );
 }

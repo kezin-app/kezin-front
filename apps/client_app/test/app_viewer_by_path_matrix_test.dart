@@ -408,6 +408,54 @@ const List<PathRow> _rows = [
     signedIn: Refused(),
   ),
   PathRow(
+    '/sign-in-flow',
+    brq: 'BRQ-01 S2, S11 (the flow above a page opens only for the presenter)',
+    guest: Refused(),
+    signedIn: Refused(),
+  ),
+  PathRow(
+    '/sign-in-flow/phone',
+    brq: 'BRQ-01 S2, S11 (the flow above a page opens only for the presenter)',
+    guest: Refused(),
+    signedIn: Refused(),
+  ),
+  PathRow(
+    '/sign-in-flow/code',
+    brq: 'BRQ-01 S2, S11 (the flow above a page opens only for the presenter)',
+    guest: Refused(),
+    signedIn: Refused(),
+  ),
+  PathRow(
+    '/sign-up-flow',
+    brq: 'BRQ-01 S2, S11 (the flow above a page opens only for the presenter)',
+    guest: Refused(),
+    signedIn: Refused(),
+  ),
+  PathRow(
+    '/sign-up-flow/consents',
+    brq: 'BRQ-01 S2, S11 (the flow above a page opens only for the presenter)',
+    guest: Refused(),
+    signedIn: Refused(),
+  ),
+  PathRow(
+    '/sign-up-flow/birth-date',
+    brq: 'BRQ-01 S2, S11 (the flow above a page opens only for the presenter)',
+    guest: Refused(),
+    signedIn: Refused(),
+  ),
+  PathRow(
+    '/sign-up-flow/stop',
+    brq: 'BRQ-01 S2, S11 (the flow above a page opens only for the presenter)',
+    guest: Refused(),
+    signedIn: Refused(),
+  ),
+  PathRow(
+    '/sign-up-flow/profile',
+    brq: 'BRQ-01 S2, S11 (the flow above a page opens only for the presenter)',
+    guest: Refused(),
+    signedIn: Refused(),
+  ),
+  PathRow(
     '/restricted',
     brq: 'BRQ-01 A19',
     guest: Refused(),
@@ -539,12 +587,22 @@ const _guardedOps = <String>[
   FakeRiskAcknowledgmentRemoteDataSource.getStateOp,
 ];
 
+const _allOperations = 'all operations';
+
+Map<String, int> _withoutTotal(Map<String, int> counts) => {
+  for (final entry in counts.entries)
+    if (entry.key != _allOperations) entry.key: entry.value,
+};
+
 /// How many requests reached the guarded fakes; for a guest also every
-/// request no fake answers (a signed-in shell loads its tabs on its own).
+/// operation of every fake and every request no fake answers (a signed-in
+/// shell loads its tabs on its own).
 Map<String, int> _requestCounts(ClientAppHandle app) => {
   for (final op in _guardedOps) op: FakeCallControl.instance.calls(op),
   if (!app.environment.viewer.isSignedIn)
     'unfaked': app.environment.apiRequestsWithoutFake.length,
+  // Every operation of every fake, not only the guarded ones above.
+  _allOperations: FakeCallControl.instance.totalCalls,
 };
 
 Future<PendingIntent?> _pendingIntent(WidgetTester tester) async {
@@ -598,8 +656,13 @@ Future<void> _expectOutcome(
         'MainNavigationRoute',
         'FeedTabRoute',
       ], reason: '$reason: nothing opens');
+      // A refused path may land on a second shell, which loads its Feed.
       if (!requestsAllowed) {
-        expect(_requestCounts(app), before, reason: '$reason: no request');
+        expect(
+          _withoutTotal(_requestCounts(app)),
+          _withoutTotal(before),
+          reason: '$reason: no request',
+        );
       }
     case AccountState(:final route):
       expect(chain, ['RootNavigationRoute', route], reason: reason);

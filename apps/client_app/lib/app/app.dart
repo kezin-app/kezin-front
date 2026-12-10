@@ -8,6 +8,7 @@ import 'package:client_app/src/common/config/router/client_app_router.dart';
 import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
 import 'package:client_app/src/common/presentation/navigation/account_state_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/app_account_deletion_handler.dart';
+import 'package:client_app/src/common/presentation/navigation/auth_flow_presenter.dart';
 import 'package:client_app/src/common/presentation/navigation/build_link_router.dart';
 import 'package:client_app/src/common/presentation/navigation/incoming_links.dart';
 import 'package:client_app/src/common/presentation/navigation/onboarding_launcher.dart';
@@ -165,6 +166,7 @@ class _AppState extends State<App> with WidgetsBindingObserver {
     clearUseCase: sl<ClearPendingIntentUseCase>(),
     handlers: _pendingActions,
     openPath: _openPath,
+    flowClosed: () => _authFlowPresenter.closed(),
     tabSelection: _pendingTabSelection,
     context: () => _appRouter.navigatorKey.currentContext,
     onError: (error, stackTrace) =>
@@ -180,6 +182,7 @@ class _AppState extends State<App> with WidgetsBindingObserver {
     context: () => _appRouter.navigatorKey.currentContext,
     restrictionHolder: sl<AccountRestrictionHolder>(),
     onOtherAccountSignedIn: () => _pendingWiring.onOtherAccountSignedIn(),
+    onGuestMode: _appRouter.popUntilRoot,
   );
   late final AccountStateCoordinator _accountState = AccountStateCoordinator(
     userBloc: _userBloc,
@@ -188,6 +191,10 @@ class _AppState extends State<App> with WidgetsBindingObserver {
     signInRequest: _signInRequest,
     registrationRequest: _registrationRequest,
   );
+
+  /// Shows the sign-in flow above a page pushed over the root; created in
+  /// [initState], so it listens to the requests from the start.
+  late final AuthFlowPresenter _authFlowPresenter;
   late final AppUpdateBloc _appUpdateBloc = sl<AppUpdateBloc>();
   late final MaintenanceBloc _maintenanceBloc = sl<MaintenanceBloc>();
   late final LocaleBloc _localeBloc = sl<LocaleBloc>()
@@ -236,6 +243,11 @@ class _AppState extends State<App> with WidgetsBindingObserver {
       sl.registerSingleton<BeforeFirstJoinGate>(_beforeFirstJoinGate);
     }
     _sessionEnd.bind(_apiClientFactory);
+    _authFlowPresenter = AuthFlowPresenter(
+      router: _appRouter,
+      signInRequest: _signInRequest,
+      registrationRequest: _registrationRequest,
+    );
     _accountState.bind(_apiClientFactory);
     // A link of a cold start opens once the user is known (Story 103.8).
     WidgetsBinding.instance.addPostFrameCallback(
@@ -288,6 +300,7 @@ class _AppState extends State<App> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _reportOutbox.dispose();
+    _authFlowPresenter.dispose();
     _accountState.dispose();
     _sessionEnd.dispose();
     _showTalkerDock.dispose();

@@ -27,6 +27,11 @@ import 'package:shared/shared.dart';
 
 part 'client_app_router.gr.dart';
 
+/// Root paths of the sign-in flow and the registration presented above a
+/// page pushed over the root. Only the `AuthFlowPresenter` opens them.
+const String _signInFlowPath = '/sign-in-flow';
+const String _registrationFlowPath = '/sign-up-flow';
+
 @AutoRouterConfig(replaceInRouteName: 'Screen,Route')
 class ClientAppRouter extends RootStackRouter {
   ClientAppRouter({required this.routeGuard});
@@ -63,6 +68,12 @@ class ClientAppRouter extends RootStackRouter {
     // 108.1): the Organizer's QR code.
     ...clientAttendanceRoutes,
     ...clientEventsSharingRoutes,
+    // The sign-in flow and the registration above a page pushed over the
+    // root, which hides the ones of the root stack (`AuthFlowPresenter`).
+    ...clientAuthFlowRoutesAt(
+      signInPath: _signInFlowPath,
+      registrationPath: _registrationFlowPath,
+    ),
     AutoRoute(page: ProfileWallRoute.page, path: ClientAppPaths.profileWall),
     AutoRoute(page: RequestWallRoute.page, path: ClientAppPaths.requestWall),
     // Gate paths: the guard turns them into root stack state and blocks the

@@ -35,7 +35,13 @@ class PendingIntentCoordinator {
     required this.tabSelection,
     required this.context,
     this.onError,
+    this.flowClosed,
   });
+
+  /// Completes once a sign-in flow that is leaving the root stack is gone
+  /// (`AuthFlowPresenter.closed`). A prompt opened while it still leaves
+  /// would leave with it.
+  final Future<void> Function()? flowClosed;
 
   /// Told about errors that are swallowed (a throwing route opener).
   final void Function(Object error, StackTrace stackTrace)? onError;
@@ -118,6 +124,7 @@ class PendingIntentCoordinator {
   }
 
   Future<void> _offer(PendingAction action) async {
+    await flowClosed?.call();
     final handler = handlers.handlerFor(action.type);
     final overlayContext = context();
     if (handler == null || overlayContext == null || !overlayContext.mounted) {

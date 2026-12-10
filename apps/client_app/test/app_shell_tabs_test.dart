@@ -156,6 +156,7 @@ void main() {
             locale: locale,
           );
           final before = _counts();
+          final totalBefore = FakeCallControl.instance.totalCalls;
 
           await tapMainTab(tester, tab.label(l10n));
 
@@ -168,6 +169,11 @@ void main() {
           expect(find.text(l10n.registrationWallSignIn), findsOneWidget);
           expect(_bar(), findsOneWidget, reason: 'the bar stays (AC21)');
           expect(_counts(), before, reason: 'R17: no data of the tab');
+          expect(
+            FakeCallControl.instance.totalCalls,
+            totalBefore,
+            reason: 'R17: no operation of any kind',
+          );
           expect(app.environment.apiRequestsWithoutFake, isEmpty);
         });
       }

@@ -11,20 +11,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
 
-const _guest = ClientViewer.guest;
 const _member = ClientViewer.signedIn();
 const _unverifiedPhone = ClientViewer.signedIn(phoneVerified: false);
 const _suspended = ClientViewer.suspended(reason: 'Spam');
 const _banned = ClientViewer.banned(reason: 'Fraud');
-final _deletionPending = ClientViewer.deletionPending(
-  dueOn: DateTime(2027, 1, 12),
-);
-const _deleted = ClientViewer.deleted();
 
 /// A restricted session keeps the export (`x-allow-restricted-session` of the
 /// contract); a pending or finished deletion has no session left.
 final _withSession = {_member, _unverifiedPhone, _suspended, _banned};
-final _noSession = [_guest, _deletionPending, _deleted];
 
 late ClientProfileLocalizations _en;
 
@@ -169,23 +163,10 @@ void main() {
       }
     }
 
-    // The export id lives on the device, so the screen does not call the
-    // server before showing "Request a copy": nothing on the screen itself
-    // turns a viewer without a session away. Only the route guard of the app
-    // can (BRQ-01 R17: a guest never sees signed-in content).
-    for (final viewer in _noSession) {
-      testWidgets(
-        'SKIPPED needs apps/client_app route guard wall for '
-        'ClientProfilePaths.dataExport: ${viewer.label} never sees the '
-        'request screen',
-        (tester) async {
-          await _pump(tester, viewer);
-          expect(_contents(), findsNothing);
-          expect(find.text(_en.dataExportRequest), findsNothing);
-        },
-        skip: true,
-      );
-    }
+    // A guest, a deletion-pending and a deleted viewer never reach this
+    // screen: the app route guard refuses the path, pinned by
+    // apps/client_app/test/app_viewer_by_path_matrix_test.dart
+    // (ClientProfilePaths.dataExport row, BRQ-01 R17).
   });
 
   group('what each state of the export shows and allows', () {

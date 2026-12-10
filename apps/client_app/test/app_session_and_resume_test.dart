@@ -117,10 +117,7 @@ void main() {
 
     // BRQ-01 S11 step 3-4, AC20: Register / Sign in on the wall of a profile
     // or a request opens the sign-in flow and keeps the destination. The
-    // flow of the app is a child of the root route, so a page pushed over the
-    // root (the walls, the event page, the private invitation) hides it: the
-    // guest sees no change after the tap. The flag, the pending intent and
-    // the flow are all there, under the page.
+    // flow shows above the wall (a root-level route), not under it.
     for (final wall in [
       (
         'profile',
@@ -136,8 +133,7 @@ void main() {
       ),
     ]) {
       testWidgets(
-        'SKIPPED needs an apps/client_app router change (auth flows at root '
-        'level): the ${wall.$1} wall: Sign in opens the flow over the wall',
+        'the ${wall.$1} wall: Sign in opens the flow over the wall',
         (tester) async {
           final l10n = await _l10n();
           final app = await pumpClientApp(tester, app: const App());
@@ -149,7 +145,6 @@ void main() {
           expect(await _pending(tester), wall.$4);
           expect(app.shows(AuthWrapperRoute.name), isTrue);
         },
-        skip: true,
       );
     }
 

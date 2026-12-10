@@ -119,6 +119,39 @@ handle:
 tested separately in `apps/client_app`. Here the guard only records. A screen
 that needs the tab shell around it is out of scope.
 
+### `pumpClientApp` and `ClientAppHandle`
+
+The whole app, not one screen: it pumps the real `App` (passed in as `app:`
+because this package never imports `apps/client_app`) with its real router,
+route guard, shell, tabs, walls, overlays and session handling, on the fake
+environment. Use it for what only the shell decides: the auth walls, gate
+paths, deep links, resume after sign-in, account-state screens.
+
+```dart
+final app = await pumpClientApp(
+  tester,
+  app: const App(),
+  viewer: ClientViewer.guest,      // or signedIn, restricted, ...
+  locale: const Locale('ru'),      // system locale
+  size: clientAppPhoneSize,        // 360 x 800
+  textScale: 1.0,
+  onboarding: false,               // true: the guest onboarding shows
+  initialLink: '/events/e-1',      // a cold start from a link
+  seed: (env) async {},            // seed the fakes before the first frame
+);
+await app.open('/profiles/u-2');   // pushPath, then settle
+app.shows(AuthWrapperRoute.name);  // on the active route chain?
+app.rootStack;                     // names of the root stack, bottom first
+app.topRoute;                      // topmost route of the root stack
+app.settle();                      // timed pumps, never pumpAndSettle
+```
+
+The onboarding is marked done unless `onboarding` is true. The locale and the
+text scale are reset after the test; the app and the environment are torn
+down by the helper. Related helpers in `lib/src/client_app/`:
+`tapMainTab`, `tapVisible`, `signInThroughTheApp`, the session-end adapter
+and the shell finders.
+
 ### `FakeCallControl`
 
 ```dart
@@ -126,6 +159,7 @@ final calls = FakeCallControl.instance;
 calls.hold(op);                    // the next calls wait
 calls.release(op);
 calls.calls(op);                   // how many requests reached the fake
+calls.totalCalls;                  // all operations together: "nothing was sent"
 calls.failNext(op, statusCode: 409, errorCode: 'EVENT_FULL', times: 1);
 calls.failNextOffline(op);         // Dio connection error → NoConnectionFailure
 calls.failNextTimeout(op);         // Dio receive timeout → TimeoutFailure

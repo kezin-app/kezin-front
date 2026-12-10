@@ -4,6 +4,8 @@ import 'package:auto_route/auto_route.dart';
 import 'package:client_app/src/common/presentation/navigation/account_deletion_request.dart';
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
 import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
+import 'package:client_auth/client_auth.dart'
+    show AuthWrapperRoute, RegistrationRoute;
 import 'package:client_events/client_events.dart';
 import 'package:client_feed/client_feed.dart';
 import 'package:shared/shared.dart';
@@ -26,6 +28,9 @@ import 'package:shared/shared.dart';
 ///   Profile tab as the pending destination for the account pages (BRQ-01 R1,
 ///   S2, S11). Only the paths in [_guestPaths] stay open: the event page, the
 ///   private invitation, the complaint channel, the onboarding and the walls.
+/// - The sign-in flow and the registration above a page pushed over the root
+///   (`AuthFlowPresenter`) open only while the presenter has them requested; a
+///   link to them opens nothing.
 /// - A suspended, banned, deletion-pending or deleted account has the
 ///   full-screen state instead of the app (BRQ-01 A19): every path is
 ///   refused, except the appeal chain of a suspended or banned account
@@ -69,6 +74,16 @@ class ClientAppRouteGuard extends AutoRouteGuard {
     final route = resolver.route;
     if (_stateReplacesApp(route)) {
       resolver.next(false);
+      return;
+    }
+    // The flows presented above a page pushed over the root open only for
+    // the presenter, while the matching request stands.
+    if (route.name == AuthWrapperRoute.name) {
+      resolver.next(signInRequest.presentedAbove.value);
+      return;
+    }
+    if (route.name == RegistrationRoute.name) {
+      resolver.next(registrationRequest.presentedAbove.value);
       return;
     }
     final query = route.queryParams;
