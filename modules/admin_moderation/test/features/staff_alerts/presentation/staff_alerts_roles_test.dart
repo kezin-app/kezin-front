@@ -1,7 +1,6 @@
 import 'package:admin_test_support/admin_test_support.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter/widgets.dart';
 import 'package:shared/admin_navigation.dart';
 import 'package:shared/ui_desktop.dart';
 
@@ -123,7 +122,8 @@ void main() {
           locale: locale,
         );
         expectShownWhen(rules, role);
-        final expected = _expected[role]!;
+        final expected = _expected[role];
+        if (expected == null) fail('no expectation for $role');
         // Rows: one unread/read status label each; the unread filter
         // segment carries the unread count.
         expect(

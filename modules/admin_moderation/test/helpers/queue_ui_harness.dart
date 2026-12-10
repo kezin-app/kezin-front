@@ -2,12 +2,10 @@ import 'package:admin_moderation/admin_moderation.dart';
 import 'package:admin_test_support/admin_test_support.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/admin_navigation.dart';
-import 'package:shared/shared.dart';
 
 /// The localizations of [locale], for texts a test looks up by key.
 AdminModerationLocalizations moderationL10n(Locale locale) =>
@@ -39,9 +37,10 @@ Future<AdminTestRouter> pumpModerationScreen(
   void Function()? beforePump,
   bool settle = true,
 }) async {
-  final environment = (await tester.runAsync(
+  final environment = await tester.runAsync(
     () => AdminFakeEnvironment.create(role: role, webPush: webPush),
-  ))!;
+  );
+  if (environment == null) fail('the admin environment did not start');
   addTearDown(() async {
     await tester.runAsync(environment.dispose);
   });

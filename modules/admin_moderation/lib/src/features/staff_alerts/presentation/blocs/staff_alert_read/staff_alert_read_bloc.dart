@@ -32,8 +32,7 @@ class StaffAlertReadBloc
     final result = await _markStaffAlertReadUseCase(event.alertId);
     if (emit.isDone) return;
     result.fold(
-      (failure) =>
-          emit(
+      (failure) => emit(
         StaffAlertReadState(
           status: StateStatus.error(failure),
           alertId: event.alertId,
