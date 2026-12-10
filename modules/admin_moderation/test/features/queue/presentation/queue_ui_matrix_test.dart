@@ -255,6 +255,21 @@ void main() {
     });
   });
 
+  for (final failure in [false, true]) {
+    testWidgets('"Refresh": loading on its button, '
+        '${failure ? 'failure' : 'success'}', (tester) async {
+      await _pump(tester);
+      await expectActionLoadsOnItsButton(
+        tester,
+        button: find.widgetWithText(KezinButton, _l10n.queueRefresh),
+        operation: _list,
+        failWith: failure
+            ? (statusCode: 500, errorCode: 'INTERNAL_ERROR')
+            : null,
+      );
+    });
+  }
+
   testWidgets('the page meets WCAG 2.2 AA', (tester) async {
     await _pump(tester);
     await expectMeetsWcagAa(tester);

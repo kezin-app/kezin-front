@@ -224,13 +224,16 @@ class _QueueTableState extends State<_QueueTable> {
         now: now,
       ).rows(state.items);
     }
+    // A load over shown rows is a refresh: its progress is the Refresh
+    // button's loading state; only an empty table shows its own.
     final loading = state.status.isLoading;
+    final refreshing = loading && state.items.isNotEmpty;
     final failure = state.items.isEmpty ? state.failure : null;
     final offline = failure is NoConnectionFailure;
     final active = state.filter.activeCount;
     return KezinQueueTable(
       rows: _rows,
-      loading: loading,
+      loading: loading && !refreshing,
       labels: KezinQueueTableLabels(
         tableLabel: l10n.queueTableLabel,
         caseColumn: l10n.queueColumnCase,
@@ -272,9 +275,8 @@ class _QueueTableState extends State<_QueueTable> {
           KezinButton(
             label: l10n.queueRefresh,
             type: KezinButtonType.text,
-            onPressed: loading
-                ? null
-                : () => bloc.add(const QueueRefreshedEvent()),
+            loading: refreshing,
+            onPressed: () => bloc.add(const QueueRefreshedEvent()),
           ),
           KezinButton(
             label: l10n.queueAgeReviews,
