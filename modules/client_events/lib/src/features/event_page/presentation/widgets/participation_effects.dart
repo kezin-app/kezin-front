@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
 import 'package:client_events/src/features/event_page/domain/entities/user_gender.dart';
+import 'package:client_events/src/features/event_page/domain/failures/participation_failure.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/event_page/event_page_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/participation/participation_bloc.dart';
 import 'package:client_events/src/features/event_page/presentation/blocs/received_invitation/received_invitation_bloc.dart';
@@ -58,7 +59,9 @@ class ParticipationEffects extends StatelessWidget {
           context.read<EventPageBloc>().add(const EventPageEvent.refreshed());
           // The state moved on (a request decided, a seat gone): the own
           // participation is read again too, or it would keep the old state.
-          if (state.failure != null) {
+          final failure = state.failure;
+          if (failure is ParticipationFailure &&
+              failure.reason == ParticipationFailureReason.stateChanged) {
             context.read<ParticipationBloc>().add(
               const ParticipationEvent.loaded(),
             );

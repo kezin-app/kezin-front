@@ -3,6 +3,7 @@ import 'package:client_events/src/common/invitations/presentation/extensions/inv
 import 'package:client_events/src/common/presentation/extensions/client_events_context_x.dart';
 import 'package:client_events/src/common/time/almaty_wall_time.dart';
 import 'package:client_events/src/features/sharing/presentation/blocs/private_invite/private_invite_bloc.dart';
+import 'package:client_events/src/features/sharing/presentation/widgets/sharing_state_view.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
@@ -32,7 +33,7 @@ class PrivateInviteView extends StatelessWidget {
           );
         }
         if (state.invalid) {
-          return KezinStateView(
+          return SharingStateView(
             type: KezinStateViewType.error,
             title: l10n.privateInviteInvalidTitle,
             description: l10n.privateInviteInvalidDescription,
@@ -42,7 +43,7 @@ class PrivateInviteView extends StatelessWidget {
         }
         final loadFailure = state.loadFailure;
         if (loadFailure != null) {
-          return KezinStateView(
+          return SharingStateView(
             type: loadFailure is NoConnectionFailure
                 ? KezinStateViewType.offline
                 : KezinStateViewType.error,
@@ -57,7 +58,7 @@ class PrivateInviteView extends StatelessWidget {
         }
         final preview = state.preview;
         if (preview is PrivateLinkPreviewCancelled || state.cancelledOnJoin) {
-          return KezinStateView(
+          return SharingStateView(
             title: l10n.privateInviteCancelledTitle,
             description: l10n.privateInviteCancelledDescription,
             actionLabel: l10n.eventPageBack,
