@@ -173,18 +173,8 @@ void main() {
     });
   });
 
-  // `expectActionLoadsOnItsButton` also pins "the size does not change". The
-  // spinner of `KezinSettingsRow` is narrower than the switch, so the long
-  // description wraps in more width and the row gets shorter while it saves
-  // (290 -> 258 dp at 360 dp wide): it needs the design system row to keep
-  // the switch's width for the spinner.
-  const rowSizeSkip =
-      'skipped: the row changes height while it saves, needs '
-      'design_system kezin_settings_row.dart to give the spinner the width '
-      'of the switch';
-
   group('loading shows on the switch alone', () {
-    testWidgets('turning it on ($rowSizeSkip)', (tester) async {
+    testWidgets('turning it on', (tester) async {
       await _pump(tester, _Badge.off);
       await expectActionLoadsOnItsButton(
         tester,
@@ -192,9 +182,9 @@ void main() {
         operation: FakeCommercialRemoteDataSource.setOp,
       );
       expect(find.text(_l10n.ownProfileCommercial), findsOneWidget);
-    }, skip: true);
+    });
 
-    testWidgets('turning it on fails ($rowSizeSkip)', (tester) async {
+    testWidgets('turning it on fails', (tester) async {
       await _pump(tester, _Badge.off);
       await expectActionLoadsOnItsButton(
         tester,
@@ -203,9 +193,9 @@ void main() {
         failWith: (statusCode: 500, errorCode: 'INTERNAL_ERROR'),
       );
       expect(_rowWidget(tester).selected, isFalse);
-    }, skip: true);
+    });
 
-    testWidgets('turning it off ($rowSizeSkip)', (tester) async {
+    testWidgets('turning it off', (tester) async {
       await _pump(tester, _Badge.byUser);
       await expectActionLoadsOnItsButton(
         tester,
@@ -213,9 +203,9 @@ void main() {
         operation: FakeCommercialRemoteDataSource.setOp,
       );
       expect(find.text(_l10n.ownProfileCommercial), findsNothing);
-    }, skip: true);
+    });
 
-    testWidgets('turning it off fails ($rowSizeSkip)', (tester) async {
+    testWidgets('turning it off fails', (tester) async {
       await _pump(tester, _Badge.byUser);
       await expectActionLoadsOnItsButton(
         tester,
@@ -224,48 +214,6 @@ void main() {
         failWith: (statusCode: 500, errorCode: 'INTERNAL_ERROR'),
       );
       expect(_rowWidget(tester).selected, isTrue);
-    }, skip: true);
-  });
-
-  // The same rule without the size check, so everything else stays pinned:
-  // this row alone loads, the saving value shows, a second tap sends nothing,
-  // no other progress appears and the row is normal afterwards.
-  group('loading shows on the switch alone (all but its size)', () {
-    for (final fails in [false, true]) {
-      for (final from in [_Badge.off, _Badge.byUser]) {
-        testWidgets(
-          '${from == _Badge.off ? 'on' : 'off'}'
-          '${fails ? ', the save fails' : ''}',
-          (tester) async {
-            await _pump(tester, from);
-            final calls = FakeCallControl.instance;
-            const op = FakeCommercialRemoteDataSource.setOp;
-            calls.hold(op);
-            if (fails) calls.failNext(op);
-            final progressBefore = findProgressWidgets().evaluate().length;
-            await tester.tap(_row());
-            await tester.pump();
-            await tester.pump(const Duration(milliseconds: 50));
-            expect(calls.calls(op), 1);
-            expect(_rowWidget(tester).loading, isTrue);
-            expect(findLoadingActions(), findsOneWidget);
-            // The switch shows the value being saved meanwhile.
-            expect(_rowWidget(tester).selected, from == _Badge.off);
-            expect(findProgressWidgets().evaluate().length, progressBefore + 1);
-            await tester.tap(_row(), warnIfMissed: false);
-            await tester.pump();
-            expect(calls.calls(op), 1, reason: 'a second tap sends nothing');
-            calls.release(op);
-            await settleClient(tester);
-            expect(_rowWidget(tester).loading, isFalse);
-            expect(findLoadingActions(), findsNothing);
-            expect(
-              _rowWidget(tester).selected,
-              fails ? from != _Badge.off : from == _Badge.off,
-            );
-          },
-        );
-      }
-    }
+    });
   });
 }

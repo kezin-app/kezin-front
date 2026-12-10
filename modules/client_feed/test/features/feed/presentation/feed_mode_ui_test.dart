@@ -149,16 +149,10 @@ void main() {
       await pumpFeed(tester, size: const Size(360, 1600));
     }
 
-    // Skipped: the rule needs the row to keep its size while loading; the
-    // spinner (20 dp) is narrower than the switch (52 dp), so the
-    // description wraps to fewer lines and the row gets shorter (154 to 114
-    // at 360 dp). Needs the design-system change in the report.
     for (final failure in [false, true]) {
       testWidgets(
         'loading shows on the switch row alone, the size unchanged, '
-        '${failure ? 'failure' : 'success'} [skip: needs '
-        'modules/design_system/lib/src/common/lists/kezin_settings_row.dart '
-        'to keep the accessory slot size while loading]',
+        '${failure ? 'failure' : 'success'}',
         (tester) async {
           await start(tester);
           await expectActionLoadsOnItsButton(
@@ -170,7 +164,6 @@ void main() {
                 : null,
           );
         },
-        skip: true,
       );
     }
 
