@@ -66,7 +66,7 @@ class UserCountsView extends StatelessWidget {
               description: l10n.userCountsDescription,
               tab: AnalyticsTab.userCounts,
               showUserCounts: true,
-              refreshing: state.status.isLoading,
+              refreshing: state.status.isLoading && summary != null,
               onRefresh: () {
                 summaryBloc.add(const KzUserCountSummaryRefreshedEvent());
                 dailyBloc.add(const KzDailyCountsRefreshedEvent());
@@ -77,9 +77,9 @@ class UserCountsView extends StatelessWidget {
                 failure: failure,
                 onRetry: () =>
                     summaryBloc.add(const KzUserCountSummaryRefreshedEvent()),
-              )
-            else if (summary != null)
-              KzUserCountSummarySection(summary: summary),
+              ),
+            // A failed reload keeps the figures already on screen.
+            if (summary != null) KzUserCountSummarySection(summary: summary),
             const KzDailyCountsTable(),
           ],
         ),

@@ -23,7 +23,13 @@ class KzDailyCountsBloc extends Bloc<KzDailyCountsEvent, KzDailyCountsState> {
        ) {
     on<KzDailyCountsStartedEvent>((event, emit) => _load(emit, page: 1));
     on<KzDailyCountsRefreshedEvent>(
-      (event, emit) => _load(emit, page: state.page),
+      // The Refresh button of the screen shows the progress; the rows on
+      // screen stay without a second progress line over the table.
+      (event, emit) => _load(
+        emit,
+        page: state.page,
+        quiet: state.items.isNotEmpty && state.failure == null,
+      ),
     );
     on<KzDailyCountsPeriodChangedEvent>(
       (event, emit) => _load(emit, period: event.period, page: 1),
@@ -42,11 +48,12 @@ class KzDailyCountsBloc extends Bloc<KzDailyCountsEvent, KzDailyCountsState> {
     Emitter<KzDailyCountsState> emit, {
     required int page,
     AnalyticsPeriod? period,
+    bool quiet = false,
   }) async {
     final id = ++_request;
     final previous = state;
     final next = state.copyWith(
-      status: const StateStatus.loading(),
+      status: quiet ? state.status : const StateStatus.loading(),
       period: period,
       page: page,
     );
