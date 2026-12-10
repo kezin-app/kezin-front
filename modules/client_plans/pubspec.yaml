@@ -35,6 +35,8 @@ dependencies:
   retrofit: ^4.10.0
 
 dev_dependencies:
+  client_test_support:
+    path: ../../packages/client_test_support
   build_runner: ^2.13.0
   retrofit_generator: ^10.3.3
   swagger_parser: ^2.4.0
