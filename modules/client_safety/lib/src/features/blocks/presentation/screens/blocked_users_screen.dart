@@ -60,6 +60,7 @@ class BlockedUsersScreen extends StatelessWidget implements AutoRouteWrapper {
                     ),
                     child: Row(
                       spacing: KezinSpacing.spacing12,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         KezinAvatar(
                           name: user.name,
@@ -69,7 +70,7 @@ class BlockedUsersScreen extends StatelessWidget implements AutoRouteWrapper {
                             maxWidth: mediaDecodeSize(context, 40),
                           ),
                         ),
-                        Expanded(
+                        Flexible(
                           child: Text(
                             user.name,
                             maxLines: 1,
@@ -77,17 +78,19 @@ class BlockedUsersScreen extends StatelessWidget implements AutoRouteWrapper {
                             style: context.kezinText.bodyLarge,
                           ),
                         ),
-                        KezinButton(
-                          label: l10n.blockedUsersUnblock,
-                          type: KezinButtonType.outlined,
-                          size: KezinButtonSize.small,
-                          expand: false,
-                          loading: state.unblocking == user.userId,
-                          onPressed: state.unblocking == null
-                              ? () => context.read<BlockedUsersBloc>().add(
-                                  BlockedUsersEvent.unblocked(user.userId),
-                                )
-                              : null,
+                        Flexible(
+                          child: KezinButton(
+                            label: l10n.blockedUsersUnblock,
+                            type: KezinButtonType.outlined,
+                            size: KezinButtonSize.small,
+                            expand: false,
+                            loading: state.unblocking == user.userId,
+                            onPressed: state.unblocking == null
+                                ? () => context.read<BlockedUsersBloc>().add(
+                                    BlockedUsersEvent.unblocked(user.userId),
+                                  )
+                                : null,
+                          ),
                         ),
                       ],
                     ),
