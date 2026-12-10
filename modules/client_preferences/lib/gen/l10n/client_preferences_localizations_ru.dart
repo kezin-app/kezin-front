@@ -125,4 +125,18 @@ class ClientPreferencesLocalizationsRu extends ClientPreferencesLocalizations {
 
   @override
   String get settingsBlockedUsers => 'Заблокированные';
+
+  @override
+  String get settingsGuestTitle => 'Войдите, чтобы открыть настройки';
+
+  @override
+  String get settingsGuestDescription =>
+      'Настройки относятся к вашему аккаунту.';
+
+  @override
+  String get settingsGuestAction => 'Войти';
+
+  @override
+  String get settingsConsentMarketingReset =>
+      'Текст этого согласия изменился, поэтому оно выключено. Отметьте его снова, если согласны с новым текстом.';
 }

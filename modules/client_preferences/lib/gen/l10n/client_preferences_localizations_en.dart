@@ -124,4 +124,17 @@ class ClientPreferencesLocalizationsEn extends ClientPreferencesLocalizations {
 
   @override
   String get settingsBlockedUsers => 'Blocked users';
+
+  @override
+  String get settingsGuestTitle => 'Sign in to open settings';
+
+  @override
+  String get settingsGuestDescription => 'Settings belong to your account.';
+
+  @override
+  String get settingsGuestAction => 'Sign in';
+
+  @override
+  String get settingsConsentMarketingReset =>
+      'The text of this consent changed, so it was switched off. Tick it again if you agree with the new text.';
 }

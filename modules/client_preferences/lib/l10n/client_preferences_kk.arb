@@ -35,5 +35,9 @@
   "dismiss": "Бас тарту",
   "settingsDownloadData": "Деректерімді жүктеу",
   "settingsReportProblem": "Мәселе туралы хабарлау",
-  "settingsBlockedUsers": "Бұғатталғандар"
+  "settingsBlockedUsers": "Бұғатталғандар",
+  "settingsGuestTitle": "Баптауларды ашу үшін кіріңіз",
+  "settingsGuestDescription": "Баптаулар аккаунтыңызға қатысты.",
+  "settingsGuestAction": "Кіру",
+  "settingsConsentMarketingReset": "Бұл келісімнің мәтіні өзгерді, сондықтан ол өшірілді. Жаңа мәтінмен келіссеңіз, оны қайта белгілеңіз."
 }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:client_preferences/src/features/user_preferences/data/api/kezin_settings_api.dart';
 import 'package:client_preferences/src/features/user_preferences/data/datasources/settings_remote_data_source.dart';
 import 'package:client_preferences/src/features/user_preferences/data/mappers/settings_mapper.dart';
@@ -17,11 +19,26 @@ class SettingsRepositoryImpl implements SettingsRepository {
 
   @override
   FutureEither<SettingsData> load() => _run('load', () async {
-    final (settings, consents) = await (
-      _remote.getSettings(),
-      _remote.getConsents(),
-    ).wait;
-    return (settings, consents).toEntity();
+    try {
+      final (settings, consents) = await (
+        _remote.getSettings(),
+        _remote.getConsents(),
+      ).wait;
+      return (settings, consents).toEntity();
+    }
+    // The parallel wait of two requests wraps the failure in an Error; it is
+    // unwrapped here and mapped like any other failure.
+    // ignore: avoid_catching_errors
+    on ParallelWaitError<
+      (UserSettingsResponse?, UserConsentsResponse?),
+      (AsyncError?, AsyncError?)
+    > catch (error) {
+      // Report the request's own failure (offline, server error), not the
+      // wrapper the parallel wait throws.
+      final failed = error.errors.$1 ?? error.errors.$2;
+      if (failed == null) rethrow;
+      Error.throwWithStackTrace(failed.error, failed.stackTrace);
+    }
   });
 
   @override
