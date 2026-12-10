@@ -17,5 +17,6 @@ extension on api.PlaceCard {
     description: shortDescription,
     coverUrl: cover?.url,
     coverAlt: cover?.altText,
+    upcomingEventsCount: upcomingEventsCount,
   );
 }

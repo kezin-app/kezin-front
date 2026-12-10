@@ -162,7 +162,13 @@ void main() {
           ]);
           await pumpFeed(tester, locale: locale);
           final l10n = await feedL10n(locale);
-          expect(find.text('Sport'), findsOneWidget);
+          expect(
+            find.descendant(
+              of: find.byType(KezinEventCard),
+              matching: find.text('Sport'),
+            ),
+            findsOneWidget,
+          );
           expect(
             find.text('Women only'),
             findsOneWidget,

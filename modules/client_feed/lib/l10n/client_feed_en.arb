@@ -255,7 +255,7 @@
   "@feedModeTitle": {
     "description": "Title of the feed switch that orders events by start time only (BRQ-03 S2)."
   },
-  "feedModeDescription": "Order events by start time, without your interests.",
+  "feedModeDescription": "Only by time, without your interests",
   "@feedModeDescription": {
     "description": "Description of the non-personalized feed switch."
   },
@@ -497,5 +497,107 @@
   "feedSaveFailedRemove": "Could not remove the event from saved. Try again.",
   "@feedSaveFailedRemove": {
     "description": "Snackbar when removing an event from saved on a feed card failed (BRQ-03 S1.4, A5)."
+  },
+  "feedGreetingMorning": "Good morning",
+  "@feedGreetingMorning": {
+    "description": "Greeting of the feed header from 05:00 to 11:59 (Asia/Almaty), BRQ-03 S1 step 6."
+  },
+  "feedGreetingDay": "Good afternoon",
+  "@feedGreetingDay": {
+    "description": "Greeting of the feed header from 12:00 to 17:59."
+  },
+  "feedGreetingEvening": "Good evening",
+  "@feedGreetingEvening": {
+    "description": "Greeting of the feed header from 18:00 to 22:59."
+  },
+  "feedGreetingNight": "Good night",
+  "@feedGreetingNight": {
+    "description": "Greeting of the feed header from 23:00 to 04:59."
+  },
+  "feedTitleUser": "Where to today?",
+  "@feedTitleUser": {
+    "description": "Title of the feed of a signed-in user."
+  },
+  "feedTitleGuest": "Find your people offline",
+  "@feedTitleGuest": {
+    "description": "Title of the feed of a guest."
+  },
+  "feedChipForYou": "For you",
+  "@feedChipForYou": {
+    "description": "First category chip of a signed-in user: no category chosen (S1 step 6)."
+  },
+  "feedChipAll": "All",
+  "@feedChipAll": {
+    "description": "First category chip of a guest: no category chosen."
+  },
+  "feedAll": "All",
+  "@feedAll": {
+    "description": "Action of a section header that applies the date of the section as a filter."
+  },
+  "popularPlacesSubtitle": "Where people meet most often",
+  "@popularPlacesSubtitle": {
+    "description": "Subtitle of the popular places section."
+  },
+  "popularPlacesEventsCount": "{count, plural, one{{count} event} other{{count} events}}",
+  "@popularPlacesEventsCount": {
+    "description": "Activity label of a popular place with upcoming events.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "feedNearYouTitle": "Near you",
+  "@feedNearYouTitle": {
+    "description": "Title of the near you section (BRQ-03 S6)."
+  },
+  "feedNearYouDistrict": "{district} · approximate",
+  "@feedNearYouDistrict": {
+    "description": "Subtitle of the near you section with the district the person chose.",
+    "placeholders": {
+      "district": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNearYouPoint": "Based on your approximate location",
+  "@feedNearYouPoint": {
+    "description": "Subtitle of the near you section that uses the approximate position."
+  },
+  "feedNearYouNothing": "We'll show events in your district",
+  "@feedNearYouNothing": {
+    "description": "Subtitle of the near you section before a position or district is chosen."
+  },
+  "feedNearYouChange": "Change district",
+  "@feedNearYouChange": {
+    "description": "Action of the near you section that opens the district picker."
+  },
+  "feedNearYouShow": "Show",
+  "@feedNearYouShow": {
+    "description": "Action of the near you section that asks for the approximate position."
+  },
+  "feedNearYouApplied": "Showing events near you",
+  "@feedNearYouApplied": {
+    "description": "Snackbar after the near you selection changed."
+  },
+  "feedModeEnabled": "Non-personalized feed is on",
+  "@feedModeEnabled": {
+    "description": "Snackbar after the non-personalized feed was turned on (S2)."
+  },
+  "feedModeBannerTitle": "Feed by time",
+  "@feedModeBannerTitle": {
+    "description": "Title of the banner shown while the non-personalized feed is on."
+  },
+  "feedModeBannerMessage": "Without your interests and activity: only the city and district.",
+  "@feedModeBannerMessage": {
+    "description": "Message of the non-personalized feed banner."
+  },
+  "feedModeBannerAction": "Back to my feed",
+  "@feedModeBannerAction": {
+    "description": "Action of the non-personalized feed banner that turns the mode off."
+  },
+  "feedEndDescription": "Didn't find yours? Bring people together yourself: it takes a minute.",
+  "@feedEndDescription": {
+    "description": "Description of the block at the end of the feed (A11)."
   }
 }

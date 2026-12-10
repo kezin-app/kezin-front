@@ -52,6 +52,9 @@ void main() {
         addTearDown(env.dispose);
         sl<FakeFeedRemoteDataSource>().seed(_longEvents());
         await layout.pump(tester, routes: feedTestRoutes, path: feedTestPath);
+        // At large text the header, chips and sections push the first card
+        // below the fold: the feed scrolls to it.
+        await scrollFeedTo(tester, find.byType(KezinEventCard));
         expect(find.byType(KezinEventCard), findsWidgets);
       });
 

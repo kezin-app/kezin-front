@@ -51,6 +51,10 @@ Future<void> _storeNonPersonalized(ClientViewer viewer) async {
   }
 }
 
+/// The switch sits at the end of the feed (BRQ-03 S2): scroll to it.
+Future<void> _toSwitch(WidgetTester tester) =>
+    scrollFeedTo(tester, _switchRow());
+
 bool _on(WidgetTester tester) =>
     tester.widget<KezinSettingsRow>(_switchRow()).selected;
 
@@ -67,6 +71,7 @@ void main() {
         _feed.seed(_events());
         if (nonPersonalized) await _storeNonPersonalized(viewer);
         await pumpFeed(tester, locale: locale, size: const Size(360, 1600));
+        await _toSwitch(tester);
       }
 
       for (final locale in const [Locale('en'), Locale('ru')]) {
@@ -84,11 +89,13 @@ void main() {
         );
       }
 
-      testWidgets('while personalized the feed row is not shown (see the '
-          'skipped test below for the requirement)', (tester) async {
+      testWidgets('while personalized the switch at the end is off, with no '
+          'banner', (tester) async {
         await start(tester, nonPersonalized: false);
         final l10n = await feedL10n(const Locale('en'));
-        expect(find.text(l10n.feedModeTitle), findsNothing);
+        expect(find.text(l10n.feedModeTitle), findsOneWidget);
+        expect(_on(tester), isFalse);
+        expect(find.text(l10n.feedModeBannerTitle), findsNothing);
         expect(
           _feed.listRequests.last.mode,
           viewer.isSignedIn ? isNull : 'personalized',
@@ -120,21 +127,56 @@ void main() {
           '(AC3)', (tester) async {
         await start(tester);
         await pumpFeed(tester, size: const Size(360, 1600));
+        await _toSwitch(tester);
         expect(_on(tester), isTrue);
       });
 
-      testWidgets('turning it off reloads the feed in the relevance order '
-          'and the row goes', (tester) async {
+      testWidgets('while on, a banner at the top says so; its action turns '
+          'it off and the feed reloads in the relevance order', (tester) async {
+        await start(tester);
+        final l10n = await feedL10n(const Locale('en'));
+        await tester.drag(find.byType(CustomScrollView), const Offset(0, 3000));
+        await tester.pump();
+        expect(find.text(l10n.feedModeBannerTitle), findsOneWidget);
+        expect(find.text(l10n.feedModeBannerMessage), findsOneWidget);
+        final before = _feed.listRequests.length;
+        await tester.tap(find.text(l10n.feedModeBannerAction));
+        await settleClient(tester);
+        expect(_feed.listRequests.length, greaterThan(before));
+        expect(find.text(l10n.feedModeBannerTitle), findsNothing);
+        expect(find.byType(KezinEventCard), findsNWidgets(2));
+        if (viewer.isSignedIn) {
+          expect(sl<FakeFeedModeRemoteDataSource>().mode, 'personalized');
+        }
+      });
+
+      testWidgets('turning it off with the switch reloads the feed and the '
+          'switch stays', (tester) async {
         await start(tester);
         final l10n = await feedL10n(const Locale('en'));
         final before = _feed.listRequests.length;
         await tester.tap(find.byType(KezinSwitch));
         await settleClient(tester);
         expect(_feed.listRequests.length, greaterThan(before));
-        expect(find.text(l10n.feedModeTitle), findsNothing);
-        expect(find.byType(KezinEventCard), findsNWidgets(2));
+        await _toSwitch(tester);
+        expect(find.text(l10n.feedModeTitle), findsOneWidget);
+        expect(_on(tester), isFalse);
+      });
+
+      testWidgets('turning it on from the feed saves it, reloads by time and '
+          'says so in a snackbar (S2 step 1)', (tester) async {
+        await start(tester, nonPersonalized: false);
+        final l10n = await feedL10n(const Locale('en'));
+        final before = _feed.listRequests.length;
+        await tester.tap(find.byType(KezinSwitch));
+        await settleClient(tester);
+        expect(_feed.listRequests.length, greaterThan(before));
+        expect(find.text(l10n.feedModeEnabled), findsOneWidget);
+        expect(_on(tester), isTrue);
         if (viewer.isSignedIn) {
-          expect(sl<FakeFeedModeRemoteDataSource>().mode, 'personalized');
+          expect(sl<FakeFeedModeRemoteDataSource>().mode, 'non_personalized');
+        } else {
+          expect(_feed.listRequests.last.mode, 'non_personalized');
         }
       });
     });
@@ -147,6 +189,7 @@ void main() {
       _feed.seed(_events());
       await _storeNonPersonalized(_member);
       await pumpFeed(tester, size: const Size(360, 1600));
+      await _toSwitch(tester);
     }
 
     for (final failure in [false, true]) {
@@ -238,32 +281,12 @@ void main() {
       FakeCallControl.instance.failNext(FakeFeedModeRemoteDataSource.readOp);
       await pumpFeed(tester, size: const Size(360, 1600));
       final l10n = await feedL10n(const Locale('en'));
-      expect(find.text(l10n.feedModeTitle), findsNothing);
       expect(find.byType(KezinEventCard), findsNWidgets(2));
+      await _toSwitch(tester);
+      expect(find.text(l10n.feedModeTitle), findsOneWidget);
+      expect(_on(tester), isFalse);
     });
   });
-
-  // Skipped: a founder decision (see the reason in the description).
-  testWidgets(
-    'a guest can turn the non-personalized feed on from the feed (BRQ-03 S2 '
-    'step 1, 4.2; BRQ-01 S1.4) [skip: founder decision: the feed shows the '
-    'switch only while it is on (commit 4b2fd18c), a guest has no Settings; '
-    'needs a guest entry point in feed_body.dart]',
-    (tester) async {
-      final env = await ClientFakeEnvironment.create();
-      addTearDown(env.dispose);
-      _feed.seed(_events());
-      await pumpFeed(tester);
-      expect(
-        _switchRow(),
-        findsOneWidget,
-        reason:
-            'a guest has no Settings (the Profile tab is the registration '
-            'wall), so the feed is the only place the guest could turn it on',
-      );
-    },
-    skip: true,
-  );
 
   group('layout', () {
     testClientLayouts('the feed with the switch on', (tester, layout) async {
@@ -272,6 +295,7 @@ void main() {
       _feed.seed(_events());
       await _storeNonPersonalized(_guest);
       await layout.pump(tester, routes: feedTestRoutes, path: feedTestPath);
+      await _toSwitch(tester);
       expect(_switchRow(), findsOneWidget);
     });
   });

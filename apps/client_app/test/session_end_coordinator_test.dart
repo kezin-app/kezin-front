@@ -10,6 +10,7 @@ import 'package:client_app/src/common/presentation/navigation/pending_tab_select
 import 'package:client_app/src/common/presentation/navigation/registration_request.dart';
 import 'package:client_app/src/common/presentation/navigation/session_end_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/sign_in_request.dart';
+import 'package:client_app/src/common/presentation/navigation/user_bloc_current_user_reader.dart';
 import 'package:client_app/src/common/presentation/screens/main_navigation_screen.dart';
 // The phone step's bloc is internal to client_auth; the test provides a mock
 // of it the way the app's DI does.
@@ -47,6 +48,10 @@ class _MockFeedBloc extends Mock implements FeedBloc {}
 
 class _MockFeedModeBloc extends Mock implements FeedModeBloc {}
 
+class _MockPopularPlacesBloc extends Mock implements PopularPlacesBloc {}
+
+class _MockNearYouBloc extends Mock implements NearYouBloc {}
+
 class _MockFeedFiltersBloc extends Mock implements FeedFiltersBloc {}
 
 class _MockFeedSaveBloc extends Mock implements FeedSaveBloc {}
@@ -75,6 +80,8 @@ final _otherUser = _signedInAs('user-2');
 void main() {
   setUpAll(() {
     registerFallbackValue(const FeedEvent.started());
+    registerFallbackValue(const PopularPlacesEvent.started());
+    registerFallbackValue(const NearYouEvent.started());
     registerFallbackValue(const FeedSaveEvent.toggled('e', saved: true));
     registerFallbackValue(const FeedModeEvent.started());
     registerFallbackValue(const FeedFiltersEvent.started());
@@ -136,6 +143,21 @@ void main() {
     when(feedModeBloc.close).thenAnswer((_) async {});
     when(() => feedModeBloc.add(any())).thenReturn(null);
     GetIt.instance.registerSingleton<FeedModeBloc>(feedModeBloc);
+    final popularPlacesBloc = _MockPopularPlacesBloc();
+    when(
+      () => popularPlacesBloc.state,
+    ).thenReturn(const PopularPlacesState());
+    when(() => popularPlacesBloc.stream)
+        .thenAnswer((_) => const Stream.empty());
+    when(popularPlacesBloc.close).thenAnswer((_) async {});
+    when(() => popularPlacesBloc.add(any())).thenReturn(null);
+    GetIt.instance.registerSingleton<PopularPlacesBloc>(popularPlacesBloc);
+    final nearYouBloc = _MockNearYouBloc();
+    when(() => nearYouBloc.state).thenReturn(const NearYouState());
+    when(() => nearYouBloc.stream).thenAnswer((_) => const Stream.empty());
+    when(nearYouBloc.close).thenAnswer((_) async {});
+    when(() => nearYouBloc.add(any())).thenReturn(null);
+    GetIt.instance.registerSingleton<NearYouBloc>(nearYouBloc);
     final feedFiltersBloc = _MockFeedFiltersBloc();
     when(() => feedFiltersBloc.state).thenReturn(const FeedFiltersState());
     when(() => feedFiltersBloc.stream).thenAnswer((_) => const Stream.empty());
@@ -220,6 +242,9 @@ void main() {
     await tester.pumpWidget(
       MultiRepositoryProvider(
         providers: [
+          RepositoryProvider<CurrentUserReader>.value(
+            value: UserBlocCurrentUserReader(userBloc),
+          ),
           RepositoryProvider.value(value: signInRequest),
           RepositoryProvider.value(value: registrationRequest),
           RepositoryProvider.value(value: deletionRequest),

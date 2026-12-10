@@ -208,8 +208,7 @@ class ClientFeedLocalizationsEn extends ClientFeedLocalizations {
   String get feedModeTitle => 'Non-personalized feed';
 
   @override
-  String get feedModeDescription =>
-      'Order events by start time, without your interests.';
+  String get feedModeDescription => 'Only by time, without your interests';
 
   @override
   String get filtersButton => 'Filters';
@@ -392,4 +391,85 @@ class ClientFeedLocalizationsEn extends ClientFeedLocalizations {
   @override
   String get feedSaveFailedRemove =>
       'Could not remove the event from saved. Try again.';
+
+  @override
+  String get feedGreetingMorning => 'Good morning';
+
+  @override
+  String get feedGreetingDay => 'Good afternoon';
+
+  @override
+  String get feedGreetingEvening => 'Good evening';
+
+  @override
+  String get feedGreetingNight => 'Good night';
+
+  @override
+  String get feedTitleUser => 'Where to today?';
+
+  @override
+  String get feedTitleGuest => 'Find your people offline';
+
+  @override
+  String get feedChipForYou => 'For you';
+
+  @override
+  String get feedChipAll => 'All';
+
+  @override
+  String get feedAll => 'All';
+
+  @override
+  String get popularPlacesSubtitle => 'Where people meet most often';
+
+  @override
+  String popularPlacesEventsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count events',
+      one: '$count event',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get feedNearYouTitle => 'Near you';
+
+  @override
+  String feedNearYouDistrict(String district) {
+    return '$district · approximate';
+  }
+
+  @override
+  String get feedNearYouPoint => 'Based on your approximate location';
+
+  @override
+  String get feedNearYouNothing => 'We\'ll show events in your district';
+
+  @override
+  String get feedNearYouChange => 'Change district';
+
+  @override
+  String get feedNearYouShow => 'Show';
+
+  @override
+  String get feedNearYouApplied => 'Showing events near you';
+
+  @override
+  String get feedModeEnabled => 'Non-personalized feed is on';
+
+  @override
+  String get feedModeBannerTitle => 'Feed by time';
+
+  @override
+  String get feedModeBannerMessage =>
+      'Without your interests and activity: only the city and district.';
+
+  @override
+  String get feedModeBannerAction => 'Back to my feed';
+
+  @override
+  String get feedEndDescription =>
+      'Didn\'t find yours? Bring people together yourself: it takes a minute.';
 }

@@ -5,6 +5,8 @@ import 'package:client_feed/src/common/feed_mode/presentation/blocs/feed_mode/fe
 import 'package:client_feed/src/common/filters/presentation/blocs/feed_filters/feed_filters_bloc.dart';
 import 'package:client_feed/src/common/filters/presentation/blocs/filter_options/filter_options_bloc.dart';
 import 'package:client_feed/src/common/filters/presentation/blocs/filter_panel/filter_panel_bloc.dart';
+import 'package:client_feed/src/common/location/presentation/blocs/district_picker/district_picker_bloc.dart';
+import 'package:client_feed/src/common/location/presentation/blocs/near_you/near_you_bloc.dart';
 import 'package:client_feed/src/common/popular_places/presentation/blocs/popular_places/popular_places_bloc.dart';
 import 'package:client_feed/src/features/feed/presentation/blocs/feed/feed_bloc.dart';
 import 'package:client_feed/src/features/feed/presentation/blocs/feed_save/feed_save_bloc.dart';
@@ -44,6 +46,15 @@ class FeedView extends StatelessWidget {
                 ..add(const FeedFiltersEvent.started()),
         ),
         BlocProvider(
+          create: (context) =>
+              context.di<PopularPlacesBloc>()
+                ..add(const PopularPlacesEvent.started()),
+        ),
+        BlocProvider(
+          create: (context) =>
+              context.di<NearYouBloc>()..add(const NearYouEvent.started()),
+        ),
+        BlocProvider(
           create: (context) => context.di<FilterOptionsBloc>()
             ..add(
               FilterOptionsEvent.started(
@@ -56,7 +67,7 @@ class FeedView extends StatelessWidget {
         child: FeedBody(
           createFilterPanel: () => context.di<FilterPanelBloc>(),
           createSearch: () => context.di<SearchBloc>(),
-          createPlaces: () => context.di<PopularPlacesBloc>(),
+          createDistrictPicker: () => context.di<DistrictPickerBloc>(),
           // A guest meets sign-in inside the app router guard (Story 103.7).
           onCreateEvent: () => unawaited(
             context.router.pushPath(ClientEventsPaths.createEvent()),

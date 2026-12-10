@@ -107,7 +107,7 @@ class ClientFeedLocalizationsRu extends ClientFeedLocalizations {
   String get feedTimeGroupLater => 'Позже';
 
   @override
-  String get feedEnd => 'Пока всё';
+  String get feedEnd => 'На сейчас это всё';
 
   @override
   String get feedRetry => 'Повторить';
@@ -213,8 +213,7 @@ class ClientFeedLocalizationsRu extends ClientFeedLocalizations {
   String get feedModeTitle => 'Лента без персонализации';
 
   @override
-  String get feedModeDescription =>
-      'Показывать события по времени начала, не учитывая ваши интересы.';
+  String get feedModeDescription => 'Только по времени, без учёта интересов';
 
   @override
   String get filtersButton => 'Фильтры';
@@ -401,4 +400,87 @@ class ClientFeedLocalizationsRu extends ClientFeedLocalizations {
   @override
   String get feedSaveFailedRemove =>
       'Не удалось убрать событие из сохранённых. Попробуйте ещё раз.';
+
+  @override
+  String get feedGreetingMorning => 'Доброе утро';
+
+  @override
+  String get feedGreetingDay => 'Добрый день';
+
+  @override
+  String get feedGreetingEvening => 'Добрый вечер';
+
+  @override
+  String get feedGreetingNight => 'Доброй ночи';
+
+  @override
+  String get feedTitleUser => 'Куда сходим сегодня?';
+
+  @override
+  String get feedTitleGuest => 'Найдите своих людей офлайн';
+
+  @override
+  String get feedChipForYou => 'Для вас';
+
+  @override
+  String get feedChipAll => 'Все';
+
+  @override
+  String get feedAll => 'Все';
+
+  @override
+  String get popularPlacesSubtitle => 'Куда чаще всего зовут встречаться';
+
+  @override
+  String popularPlacesEventsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count встречи',
+      many: '$count встреч',
+      few: '$count встречи',
+      one: '$count встреча',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get feedNearYouTitle => 'Рядом с вами';
+
+  @override
+  String feedNearYouDistrict(String district) {
+    return '$district · приблизительно';
+  }
+
+  @override
+  String get feedNearYouPoint => 'По приблизительному местоположению';
+
+  @override
+  String get feedNearYouNothing => 'Покажем встречи в вашем районе';
+
+  @override
+  String get feedNearYouChange => 'Сменить район';
+
+  @override
+  String get feedNearYouShow => 'Показать';
+
+  @override
+  String get feedNearYouApplied => 'Показываем встречи рядом';
+
+  @override
+  String get feedModeEnabled => 'Лента без персонализации включена';
+
+  @override
+  String get feedModeBannerTitle => 'Лента по времени';
+
+  @override
+  String get feedModeBannerMessage =>
+      'Без учёта интересов и действий — только город и район.';
+
+  @override
+  String get feedModeBannerAction => 'Вернуть мою ленту';
+
+  @override
+  String get feedEndDescription =>
+      'Не нашли своё? Соберите людей сами — это займёт минуту.';
 }

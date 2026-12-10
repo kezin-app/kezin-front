@@ -47,3 +47,17 @@ DateTime feedStart({int days = 3, int hour = 0}) => DateTime.utc(
 /// The localizations of the feed for [locale].
 Future<ClientFeedLocalizations> feedL10n(Locale locale) =>
     ClientFeedLocalizations.delegate.load(locale);
+
+/// Scrolls the feed until [target] is on screen: the header, the chips and
+/// the sections of the feed push what sits lower out of the built range.
+Future<void> scrollFeedTo(WidgetTester tester, Finder target) =>
+    tester.scrollUntilVisible(
+      target,
+      300,
+      scrollable: find
+          .descendant(
+            of: find.byType(CustomScrollView),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
