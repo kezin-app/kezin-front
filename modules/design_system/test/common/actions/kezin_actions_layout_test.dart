@@ -103,7 +103,9 @@ void main() {
           reason: name,
         );
       }
-      if (find.text(longLabel).evaluate().isNotEmpty) {
+      // A link wraps by words (Figma `Shared/Link`); the rest cut the
+      // label with an ellipsis.
+      if (name != 'Link' && find.text(longLabel).evaluate().isNotEmpty) {
         expect(isEllipsized(tester, longLabel), isTrue, reason: name);
       }
     }

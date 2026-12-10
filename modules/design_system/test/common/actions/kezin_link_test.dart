@@ -1,4 +1,5 @@
 import 'package:design_system/design_system.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -80,5 +81,39 @@ void main() {
     await tester.pumpAndSettle();
     expect(decorationOf(tester, 'Поддержка'), TextDecoration.underline);
     semantics.dispose();
+  });
+
+  testWidgets('wraps a long label by words instead of cutting it', (
+    tester,
+  ) async {
+    await pumpAction(
+      tester,
+      KezinLink(label: longLabel, onPressed: noop),
+      width: 240,
+    );
+    final text = tester.widget<Text>(find.text(longLabel));
+    expect(text.maxLines, isNull);
+    expect(text.overflow, isNull);
+    expect(tester.getSize(actionFrame).height, greaterThan(24));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the touch target is 24 × 24 on a pointer platform', (
+    tester,
+  ) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+    var taps = 0;
+    await pumpAction(
+      tester,
+      KezinLink(label: 'Ок', onPressed: () => taps++),
+    );
+    final box = tester.getRect(actionFrame);
+    // The box is already 24 high: no widening above or below it.
+    await tester.tapAt(box.center - const Offset(0, 11));
+    expect(taps, 1);
+    await tester.tapAt(box.center - const Offset(0, 14));
+    expect(taps, 1);
+    debugDefaultTargetPlatformOverride = null;
   });
 }

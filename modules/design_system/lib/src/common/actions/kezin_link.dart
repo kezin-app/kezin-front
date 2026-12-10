@@ -1,5 +1,6 @@
 import 'package:design_system/src/common/actions/internal/kezin_action_frame.dart';
 import 'package:design_system/src/common/actions/internal/kezin_action_style.dart';
+import 'package:design_system/src/common/actions/kezin_link_text.dart';
 import 'package:design_system/src/foundation/extensions/build_context_kezin_x.dart';
 import 'package:design_system/src/foundation/icons/kezin_icon.dart';
 import 'package:design_system/src/foundation/icons/kezin_icons.dart';
@@ -22,9 +23,12 @@ enum KezinLinkSize {
 /// `Shared/Link`: a text link in `Primary`, underlined while hovered or
 /// pressed.
 ///
-/// Hugs its label with 2 · 4 padding. The touch target is 48 × 48 around the
-/// link without changing its layout size. [onPressed] null is
-/// `Availability=Disabled`.
+/// Hugs its label with 2 · 4 padding and wraps by words when the label is
+/// wider than the space (Figma `Layout & Resizing`); a word longer than a
+/// line breaks by characters. The touch target follows the platform minimum
+/// around the link without changing its layout size. [onPressed] null is
+/// `Availability=Disabled`. A link inside a paragraph is a
+/// [KezinLinkText].
 class KezinLink extends StatefulWidget {
   const KezinLink({
     required this.label,
@@ -90,8 +94,6 @@ class _KezinLinkState extends State<KezinLink> {
               valueListenable: _states,
               builder: (context, states, _) => Text(
                 widget.label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
                 style: text?.copyWith(
                   decoration:
                       states.contains(WidgetState.hovered) ||
