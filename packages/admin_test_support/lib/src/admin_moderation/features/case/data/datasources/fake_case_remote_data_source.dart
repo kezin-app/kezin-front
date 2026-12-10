@@ -14,6 +14,7 @@ import 'package:admin_test_support/src/admin_moderation/common/data/fakes/fake_e
 import 'package:admin_test_support/src/admin_moderation/common/data/fakes/fake_police_reports.dart';
 import 'package:admin_test_support/src/admin_moderation/common/data/fakes/fake_registered_cases.dart';
 import 'package:admin_test_support/src/admin_moderation/common/data/fakes/fake_report_seed.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
@@ -153,8 +154,15 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
     ),
   ];
 
+  /// The operations a test can hold, count or fail with `FakeCallControl`.
+  static const getOp = 'moderation_case.get';
+  static const listOp = 'moderation_case.list';
+  static const assignOp = 'moderation_case.assign';
+  static const triageOp = 'moderation_case.triage';
+
   @override
   Future<AdminReportCaseResponse> getCase(String caseId) async {
+    await FakeCallControl.instance.enter(getOp);
     await _wait();
     return _find(caseId).detail;
   }
@@ -163,6 +171,7 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
   Future<AdminReportCasePageResponse> listCases(
     CaseListRemoteRequest request,
   ) async {
+    await FakeCallControl.instance.enter(listOp);
     await _wait();
     final items = [
       for (final entry in _cases())
@@ -191,6 +200,7 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
     required String caseId,
     required String? assigneeStaffId,
   }) async {
+    await FakeCallControl.instance.enter(assignOp);
     await _wait();
     final found = _find(caseId);
     AdminReportStaffRef? assignee;
@@ -224,6 +234,7 @@ class FakeCaseRemoteDataSource implements CaseRemoteDataSource {
     required AdminReportSeverity severity,
     required String? note,
   }) async {
+    await FakeCallControl.instance.enter(triageOp);
     await _wait();
     final found = _find(caseId);
     final status = found.detail.status;

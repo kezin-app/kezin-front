@@ -11,6 +11,7 @@ import 'package:admin_test_support/src/admin_moderation/common/data/fakes/fake_c
 import 'package:admin_test_support/src/admin_moderation/common/data/fakes/fake_invitation_files.dart';
 import 'package:admin_test_support/src/admin_moderation/common/data/fakes/fake_report_seed.dart';
 import 'package:admin_test_support/src/admin_moderation/features/case/data/datasources/fake_reply_remote_data_source.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared/admin_navigation.dart';
@@ -86,8 +87,12 @@ class FakeInvitationFileRemoteDataSource
   };
   static const _appealWindow = Duration(days: 14);
 
+  static const getOp = 'moderation_invitation_file.get';
+  static const resolveOp = 'moderation_invitation_file.resolve';
+
   @override
   Future<AdminReportInvitationFileResponse> getFile(String groupId) async {
+    await FakeCallControl.instance.enter(getOp);
     await _wait();
     return _build(groupId);
   }
@@ -97,6 +102,7 @@ class FakeInvitationFileRemoteDataSource
     required String groupId,
     required AdminReportInvitationFileResolveRequest body,
   }) async {
+    await FakeCallControl.instance.enter(resolveOp);
     await _wait();
     final file = await _build(groupId);
     if (file.status != AdminReportInvitationFileResponseStatus.open) {
@@ -217,9 +223,11 @@ class FakeInvitationFileRemoteDataSource
     final deadlines = queued.deadlines;
     return AdminReportInvitationFileResponse(
       groupId: groupId,
-      status: resolution == null
-          ? AdminReportInvitationFileResponseStatus.open
-          : AdminReportInvitationFileResponseStatus.replied,
+      status:
+          _files.forcedStatusOf(groupId) ??
+          (resolution == null
+              ? AdminReportInvitationFileResponseStatus.open
+              : AdminReportInvitationFileResponseStatus.replied),
       decision: switch (resolution?.decision) {
         AdminReportInvitationFileResolveRequestDecision.noViolation =>
           AdminReportInvitationFileResponseDecision.noViolation,

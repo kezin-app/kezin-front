@@ -7,6 +7,7 @@ import 'package:admin_moderation/src/features/case/data/models/event_review_remo
 import 'package:admin_test_support/src/admin_api/testing/fake_admin_api_error.dart';
 import 'package:admin_test_support/src/admin_moderation/common/data/fakes/fake_event_reviews.dart';
 import 'package:admin_test_support/src/admin_moderation/common/data/fakes/fake_report_seed.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:flutter/foundation.dart';
 
 /// A seeded test double for `admin_events_get_event` until the events backend
@@ -43,8 +44,11 @@ class FakeEventReviewRemoteDataSource implements EventReviewRemoteDataSource {
     return caseId != null && FakeEventReviews.eventIdOf(caseId) == eventId;
   }
 
+  static const getOp = 'moderation_event_review.get';
+
   @override
   Future<EventReviewRemoteResponse> getEventReview(String eventId) async {
+    await FakeCallControl.instance.enter(getOp);
     if (delay > Duration.zero) await Future<void>.delayed(delay);
     final spec = _reviews.specOf(eventId);
     final item = [

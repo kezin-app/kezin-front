@@ -10,14 +10,27 @@ import 'package:material_ui/material_ui.dart';
 /// The assignment controls of an opened case (BRQ-13 4.7 case.assignee):
 /// assign to me, to another staff member, or unassign. Support gets none
 /// (read-only, BRQ-13 4.2), so the whole bar is left out for it. One request
-/// runs at a time; the buttons wait while it does.
-class CaseAssignmentBar extends StatelessWidget {
+/// runs at a time; the buttons wait while it does and the one that started
+/// it shows the loading state.
+class CaseAssignmentBar extends StatefulWidget {
   const CaseAssignmentBar({required this.opened, super.key});
 
   final OpenedCase opened;
 
   @override
+  State<CaseAssignmentBar> createState() => _CaseAssignmentBarState();
+}
+
+class _CaseAssignmentBarState extends State<CaseAssignmentBar> {
+  static const _meKey = 'me';
+  static const _nobodyKey = 'nobody';
+
+  /// The button that sent the request in flight.
+  String? _requested;
+
+  @override
   Widget build(BuildContext context) {
+    final opened = widget.opened;
     if (!opened.canAssign) return const SizedBox.shrink();
     final l10n = context.l10n;
     final detail = opened.detail;
@@ -26,9 +39,14 @@ class CaseAssignmentBar extends StatelessWidget {
     );
     final bloc = context.read<CaseAssignmentBloc>();
     final closed = detail.status == ReportCaseStatus.closed;
-    void assign(CaseAssignee assignee) => bloc.add(
-      CaseAssignmentRequestedEvent(caseId: detail.caseId, assignee: assignee),
-    );
+    void assign(CaseAssignee assignee, String key) {
+      setState(() => _requested = key);
+      bloc.add(
+        CaseAssignmentRequestedEvent(caseId: detail.caseId, assignee: assignee),
+      );
+    }
+
+    bool loading(String key) => busy && _requested == key;
     return Semantics(
       container: true,
       explicitChildNodes: true,
@@ -42,10 +60,10 @@ class CaseAssignmentBar extends StatelessWidget {
             type: KezinButtonType.outlined,
             size: KezinButtonSize.small,
             expand: false,
-            loading: busy,
+            loading: loading(_meKey),
             onPressed: busy || closed
                 ? null
-                : () => assign(const CaseAssigneeMe()),
+                : () => assign(const CaseAssigneeMe(), _meKey),
           ),
           for (final staff in opened.assignableStaff)
             KezinButton(
@@ -53,9 +71,10 @@ class CaseAssignmentBar extends StatelessWidget {
               type: KezinButtonType.outlined,
               size: KezinButtonSize.small,
               expand: false,
+              loading: loading(staff.userId),
               onPressed: busy || closed
                   ? null
-                  : () => assign(CaseAssigneeStaff(staff.userId)),
+                  : () => assign(CaseAssigneeStaff(staff.userId), staff.userId),
             ),
           if (detail.assignee != null)
             KezinButton(
@@ -63,9 +82,10 @@ class CaseAssignmentBar extends StatelessWidget {
               type: KezinButtonType.text,
               size: KezinButtonSize.small,
               expand: false,
+              loading: loading(_nobodyKey),
               onPressed: busy || closed
                   ? null
-                  : () => assign(const CaseAssigneeNobody()),
+                  : () => assign(const CaseAssigneeNobody(), _nobodyKey),
             ),
         ],
       ),

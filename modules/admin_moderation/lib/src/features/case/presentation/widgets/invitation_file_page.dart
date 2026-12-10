@@ -44,7 +44,6 @@ class InvitationFilePage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: KezinSpacing.spacing24,
             children: [
-              if (refreshing) KezinProgress(semanticLabel: l10n.caseLoading),
               InvitationFileHeader(
                 file: file,
                 formatter: formatter,
@@ -54,6 +53,7 @@ class InvitationFilePage extends StatelessWidget {
                     type: KezinButtonType.text,
                     size: KezinButtonSize.small,
                     expand: false,
+                    loading: refreshing,
                     onPressed: refreshing
                         ? null
                         : () => context.read<InvitationFileBloc>().add(

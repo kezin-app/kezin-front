@@ -8,6 +8,7 @@ import 'package:admin_test_support/src/admin_api/testing/fake_admin_api_error.da
 import 'package:admin_test_support/src/admin_moderation/common/data/fakes/fake_appeals.dart';
 import 'package:admin_test_support/src/admin_moderation/common/data/fakes/fake_case_actions.dart';
 import 'package:admin_test_support/src/admin_moderation/features/case/data/datasources/fake_reply_remote_data_source.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared/admin_navigation.dart';
@@ -69,11 +70,14 @@ class FakeAppealRemoteDataSource implements AppealRemoteDataSource {
 
   static int _counter = 0;
 
+  static const decideOp = 'moderation_appeal.decide';
+
   @override
   Future<AdminReportCaseResponse> decideAppeal({
     required String caseId,
     required AdminReportAppealDecisionRequest body,
   }) async {
+    await FakeCallControl.instance.enter(decideOp);
     if (delay > Duration.zero) await Future<void>.delayed(delay);
     final found = await _cases.getCase(caseId);
     if (found.kind != AdminReportCaseKind.appeal) {

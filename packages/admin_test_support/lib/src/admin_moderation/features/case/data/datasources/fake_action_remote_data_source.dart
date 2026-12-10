@@ -8,6 +8,7 @@ import 'package:admin_test_support/src/admin_api/testing/fake_admin_api_error.da
 import 'package:admin_test_support/src/admin_moderation/common/data/fakes/fake_appeals.dart';
 import 'package:admin_test_support/src/admin_moderation/common/data/fakes/fake_case_actions.dart';
 import 'package:admin_test_support/src/admin_moderation/common/data/fakes/fake_event_reviews.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared/admin_navigation.dart';
@@ -73,10 +74,13 @@ class FakeActionRemoteDataSource implements ActionRemoteDataSource {
   /// The seeded event whose state differs from what the case shows.
   static const changedEventTargetId = 'fake-target-group-1';
 
+  static const createOp = 'moderation_action.create';
+
   @override
   Future<AdminReportActionResponse> createAction(
     AdminReportActionCreateRequest request,
   ) async {
+    await FakeCallControl.instance.enter(createOp);
     if (delay > Duration.zero) await Future<void>.delayed(delay);
     final caseId = request.caseId;
     if (caseId == null) {

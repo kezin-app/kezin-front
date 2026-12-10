@@ -6,6 +6,7 @@ import 'package:admin_moderation/src/features/case/data/datasources/case_remote_
 import 'package:admin_moderation/src/features/case/data/datasources/police_report_remote_data_source.dart';
 import 'package:admin_test_support/src/admin_api/testing/fake_admin_api_error.dart';
 import 'package:admin_test_support/src/admin_moderation/common/data/fakes/fake_police_reports.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared/admin_navigation.dart';
 
@@ -50,11 +51,14 @@ class FakePoliceReportRemoteDataSource implements PoliceReportRemoteDataSource {
 
   static int _counter = 0;
 
+  static const recordOp = 'moderation_police_report.record';
+
   @override
   Future<AdminReportPoliceReport> record({
     required String caseId,
     required AdminReportPoliceReportRequest body,
   }) async {
+    await FakeCallControl.instance.enter(recordOp);
     if (delay > Duration.zero) await Future<void>.delayed(delay);
     // Throws the 404 of an unknown case.
     await _cases.getCase(caseId);
