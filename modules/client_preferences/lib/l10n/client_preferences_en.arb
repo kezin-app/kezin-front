@@ -89,5 +89,13 @@
   "settingsDownloadData": "Download my data",
   "@settingsDownloadData": {"description": "Row that opens the data export (BRQ-02 S6)."},
   "settingsReportProblem": "Report a problem",
-  "settingsBlockedUsers": "Blocked users"
+  "settingsBlockedUsers": "Blocked users",
+  "settingsGuestTitle": "Sign in to open settings",
+  "@settingsGuestTitle": {"description": "Title of Settings for a guest (BRQ-14: a guest does not open settings)."},
+  "settingsGuestDescription": "Settings belong to your account.",
+  "@settingsGuestDescription": {"description": "Description of Settings for a guest."},
+  "settingsGuestAction": "Sign in",
+  "@settingsGuestAction": {"description": "Action of Settings for a guest: opens sign-in."},
+  "settingsConsentMarketingReset": "The text of this consent changed, so it was switched off. Tick it again if you agree with the new text.",
+  "@settingsConsentMarketingReset": {"description": "Explanation under the marketing checkbox when the consent was reset because its text changed (BRQ-10 A8)."}
 }

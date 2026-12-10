@@ -319,6 +319,30 @@ abstract class ClientPreferencesLocalizations {
   /// In en, this message translates to:
   /// **'Blocked users'**
   String get settingsBlockedUsers;
+
+  /// Title of Settings for a guest (BRQ-14: a guest does not open settings).
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to open settings'**
+  String get settingsGuestTitle;
+
+  /// Description of Settings for a guest.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings belong to your account.'**
+  String get settingsGuestDescription;
+
+  /// Action of Settings for a guest: opens sign-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get settingsGuestAction;
+
+  /// Explanation under the marketing checkbox when the consent was reset because its text changed (BRQ-10 A8).
+  ///
+  /// In en, this message translates to:
+  /// **'The text of this consent changed, so it was switched off. Tick it again if you agree with the new text.'**
+  String get settingsConsentMarketingReset;
 }
 
 class _ClientPreferencesLocalizationsDelegate

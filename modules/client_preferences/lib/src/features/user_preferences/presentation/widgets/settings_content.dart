@@ -54,50 +54,51 @@ class SettingsContent extends StatelessWidget {
       builder: (context, state) {
         final bloc = context.read<SettingsBloc>();
         final data = state.data;
-        return ListView(
-          padding: const EdgeInsets.only(bottom: KezinSpacing.spacing32),
-          children: [
-            KezinListView(
-              groups: [
-                KezinListGroup(
-                  rounded: true,
-                  children: [
-                    KezinSettingsRow(
-                      title: l10n.languageTitle,
-                      value: languageName,
-                      onTap: onLanguageTap,
-                    ),
-                    KezinSettingsRow(
-                      title: l10n.appearanceTitle,
-                      onTap: onAppearanceTap,
-                    ),
-                    KezinSettingsRow(
-                      title: l10n.notificationsTitle,
-                      onTap: onNotificationsTap,
-                    ),
-                  ],
+        final navigation = KezinListView(
+          groups: [
+            KezinListGroup(
+              rounded: true,
+              children: [
+                KezinSettingsRow(
+                  title: l10n.languageTitle,
+                  value: languageName,
+                  onTap: onLanguageTap,
                 ),
-                if (data != null)
-                  KezinListGroup(
-                    rounded: true,
-                    children: [
-                      KezinSettingsRow(
-                        title: l10n.settingsFeedTitle,
-                        description: l10n.settingsFeedDescription,
-                        accessory: KezinSettingsAccessory.toggle,
-                        selected: !data.feedPersonalized,
-                        loading: state.saving.contains(SettingsChange.feed),
-                        onSwitchChanged: (off) => bloc.add(
-                          SettingsEvent.feedChanged(personalized: !off),
-                        ),
-                      ),
-                    ],
-                  ),
+                KezinSettingsRow(
+                  title: l10n.appearanceTitle,
+                  onTap: onAppearanceTap,
+                ),
+                KezinSettingsRow(
+                  title: l10n.notificationsTitle,
+                  onTap: onNotificationsTap,
+                ),
               ],
             ),
-            if (data == null)
-              SizedBox(
-                height: 360,
+            if (data != null)
+              KezinListGroup(
+                rounded: true,
+                children: [
+                  KezinSettingsRow(
+                    title: l10n.settingsFeedTitle,
+                    description: l10n.settingsFeedDescription,
+                    accessory: KezinSettingsAccessory.toggle,
+                    selected: !data.feedPersonalized,
+                    loading: state.saving.contains(SettingsChange.feed),
+                    onSwitchChanged: (off) => bloc.add(
+                      SettingsEvent.feedChanged(personalized: !off),
+                    ),
+                  ),
+                ],
+              ),
+          ],
+        );
+        if (data == null) {
+          // The load state gets what is left of the screen below the rows that
+          // need no data, so its Retry is in view (not squeezed into a box).
+          return Column(
+            children: [
+              navigation,
+              Expanded(
                 child: _LoadState(
                   failure: switch (state.loadStatus) {
                     ErrorStateStatus(:final failure) => failure,
@@ -107,95 +108,106 @@ class SettingsContent extends StatelessWidget {
                   retrying: state.loadStatus.isLoading,
                   onRetry: () => bloc.add(const SettingsEvent.started()),
                 ),
-              )
-            else
-              Padding(
-                padding: const EdgeInsets.all(KezinSpacing.spacing16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: KezinSpacing.spacing12,
-                  children: [
-                    Text(
-                      l10n.settingsConsentsTitle,
-                      style: text.titleMedium?.copyWith(
-                        color: scheme.onSurface,
+              ),
+            ],
+          );
+        }
+        return ListView(
+          padding: const EdgeInsets.only(bottom: KezinSpacing.spacing32),
+          children: [
+            navigation,
+            Padding(
+              padding: const EdgeInsets.all(KezinSpacing.spacing16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: KezinSpacing.spacing12,
+                children: [
+                  Text(
+                    l10n.settingsConsentsTitle,
+                    style: text.titleMedium?.copyWith(
+                      color: scheme.onSurface,
+                    ),
+                  ),
+                  KezinCheckbox(
+                    selection: data.personalData.granted
+                        ? KezinCheckboxSelection.checked
+                        : KezinCheckboxSelection.unchecked,
+                    label: l10n.settingsConsentPersonalDataLabel,
+                    description: l10n.settingsConsentPersonalDataDescription,
+                    // Only unticking does anything: it asks to delete the
+                    // account (A7); the box stays ticked meanwhile.
+                    onChanged: (granted) {
+                      if (!granted) onWithdrawPersonalData();
+                    },
+                  ),
+                  KezinCheckbox(
+                    selection: data.location.granted
+                        ? KezinCheckboxSelection.checked
+                        : KezinCheckboxSelection.unchecked,
+                    label: l10n.settingsConsentLocationLabel,
+                    description: l10n.settingsConsentLocationDescription,
+                    availability: state.saving.contains(SettingsChange.location)
+                        ? KezinFieldAvailability.disabled
+                        : KezinFieldAvailability.enabled,
+                    onChanged: (granted) => bloc.add(
+                      SettingsEvent.consentChanged(
+                        kind: ConsentKind.location,
+                        granted: granted,
                       ),
                     ),
-                    KezinCheckbox(
-                      selection: data.personalData.granted
-                          ? KezinCheckboxSelection.checked
-                          : KezinCheckboxSelection.unchecked,
-                      label: l10n.settingsConsentPersonalDataLabel,
-                      description: l10n.settingsConsentPersonalDataDescription,
-                      // Only unticking does anything: it asks to delete the
-                      // account (A7); the box stays ticked meanwhile.
-                      onChanged: (granted) {
-                        if (!granted) onWithdrawPersonalData();
-                      },
-                    ),
-                    KezinCheckbox(
-                      selection: data.location.granted
-                          ? KezinCheckboxSelection.checked
-                          : KezinCheckboxSelection.unchecked,
-                      label: l10n.settingsConsentLocationLabel,
-                      description: l10n.settingsConsentLocationDescription,
-                      availability:
-                          state.saving.contains(SettingsChange.location)
-                          ? KezinFieldAvailability.disabled
-                          : KezinFieldAvailability.enabled,
-                      onChanged: (granted) => bloc.add(
-                        SettingsEvent.consentChanged(
-                          kind: ConsentKind.location,
-                          granted: granted,
-                        ),
-                      ),
-                    ),
-                    KezinCheckbox(
-                      selection: data.marketing.granted
-                          ? KezinCheckboxSelection.checked
-                          : KezinCheckboxSelection.unchecked,
-                      label: l10n.settingsConsentMarketingLabel,
-                      description: l10n.settingsConsentMarketingDescription(
+                  ),
+                  KezinCheckbox(
+                    selection: data.marketing.granted
+                        ? KezinCheckboxSelection.checked
+                        : KezinCheckboxSelection.unchecked,
+                    label: l10n.settingsConsentMarketingLabel,
+                    description: [
+                      l10n.settingsConsentMarketingDescription(
                         data.marketingMaxPerWeek,
                       ),
-                      availability:
-                          state.saving.contains(SettingsChange.marketing)
-                          ? KezinFieldAvailability.disabled
-                          : KezinFieldAvailability.enabled,
-                      onChanged: (granted) => bloc.add(
-                        SettingsEvent.consentChanged(
-                          kind: ConsentKind.marketing,
-                          granted: granted,
-                        ),
+                      // The text changed materially: the consent was
+                      // switched off and the user is told why (BRQ-10 A8).
+                      if (data.marketing.resetForNewText)
+                        l10n.settingsConsentMarketingReset,
+                    ].join('\n'),
+                    availability:
+                        state.saving.contains(SettingsChange.marketing)
+                        ? KezinFieldAvailability.disabled
+                        : KezinFieldAvailability.enabled,
+                    onChanged: (granted) => bloc.add(
+                      SettingsEvent.consentChanged(
+                        kind: ConsentKind.marketing,
+                        granted: granted,
                       ),
                     ),
-                    KezinListGroup(
-                      rounded: true,
-                      children: [
+                  ),
+                  KezinListGroup(
+                    rounded: true,
+                    children: [
+                      KezinSettingsRow(
+                        title: l10n.settingsDownloadData,
+                        onTap: onDownloadData,
+                      ),
+                      if (onBlockedUsers case final onBlocked?)
                         KezinSettingsRow(
-                          title: l10n.settingsDownloadData,
-                          onTap: onDownloadData,
+                          title: l10n.settingsBlockedUsers,
+                          onTap: onBlocked,
                         ),
-                        if (onBlockedUsers case final onBlocked?)
-                          KezinSettingsRow(
-                            title: l10n.settingsBlockedUsers,
-                            onTap: onBlocked,
-                          ),
-                        if (onReportProblem case final onReport?)
-                          KezinSettingsRow(
-                            title: l10n.settingsReportProblem,
-                            onTap: onReport,
-                          ),
-                        KezinListAction(
-                          title: l10n.settingsDeleteAccount,
-                          tone: KezinActionTone.destructive,
-                          onPressed: onDeleteAccount,
+                      if (onReportProblem case final onReport?)
+                        KezinSettingsRow(
+                          title: l10n.settingsReportProblem,
+                          onTap: onReport,
                         ),
-                      ],
-                    ),
-                  ],
-                ),
+                      KezinListAction(
+                        title: l10n.settingsDeleteAccount,
+                        tone: KezinActionTone.destructive,
+                        onPressed: onDeleteAccount,
+                      ),
+                    ],
+                  ),
+                ],
               ),
+            ),
           ],
         );
       },

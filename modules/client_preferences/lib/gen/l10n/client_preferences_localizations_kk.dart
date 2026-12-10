@@ -124,4 +124,17 @@ class ClientPreferencesLocalizationsKk extends ClientPreferencesLocalizations {
 
   @override
   String get settingsBlockedUsers => 'Бұғатталғандар';
+
+  @override
+  String get settingsGuestTitle => 'Баптауларды ашу үшін кіріңіз';
+
+  @override
+  String get settingsGuestDescription => 'Баптаулар аккаунтыңызға қатысты.';
+
+  @override
+  String get settingsGuestAction => 'Кіру';
+
+  @override
+  String get settingsConsentMarketingReset =>
+      'Бұл келісімнің мәтіні өзгерді, сондықтан ол өшірілді. Жаңа мәтінмен келіссеңіз, оны қайта белгілеңіз.';
 }

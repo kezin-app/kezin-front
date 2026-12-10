@@ -35,5 +35,9 @@
   "dismiss": "Отмена",
   "settingsDownloadData": "Скачать мои данные",
   "settingsReportProblem": "Сообщить о проблеме",
-  "settingsBlockedUsers": "Заблокированные"
+  "settingsBlockedUsers": "Заблокированные",
+  "settingsGuestTitle": "Войдите, чтобы открыть настройки",
+  "settingsGuestDescription": "Настройки относятся к вашему аккаунту.",
+  "settingsGuestAction": "Войти",
+  "settingsConsentMarketingReset": "Текст этого согласия изменился, поэтому оно выключено. Отметьте его снова, если согласны с новым текстом."
 }

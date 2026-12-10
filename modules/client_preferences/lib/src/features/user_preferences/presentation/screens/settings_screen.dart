@@ -23,14 +23,35 @@ class SettingsScreen extends StatelessWidget implements AutoRouteWrapper {
 
   @override
   Widget wrappedRoute(BuildContext context) => BlocProvider(
-    create: (context) =>
-        context.di<SettingsBloc>()..add(const SettingsEvent.started()),
+    create: (context) {
+      final bloc = context.di<SettingsBloc>();
+      // A guest has no settings: nothing is requested for them (BRQ-14).
+      if (_isSignedIn(context)) bloc.add(const SettingsEvent.started());
+      return bloc;
+    },
     child: this,
   );
+
+  static bool _isSignedIn(BuildContext context) =>
+      context.read<CurrentUserReader>().userId != null;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    if (!_isSignedIn(context)) {
+      return Scaffold(
+        appBar: KezinAppBar(title: l10n.settingsTitle),
+        body: SafeArea(
+          child: KezinAnswerPage(
+            status: KezinAnswerPageStatus.empty,
+            title: l10n.settingsGuestTitle,
+            description: l10n.settingsGuestDescription,
+            primaryActionLabel: l10n.settingsGuestAction,
+            onPrimaryAction: () => unawaited(context.startSignIn()),
+          ),
+        ),
+      );
+    }
     return BlocListener<SettingsBloc, SettingsState>(
       listenWhen: (previous, current) =>
           previous.failureSerial != current.failureSerial,
