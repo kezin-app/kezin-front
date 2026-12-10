@@ -3,6 +3,7 @@
 
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_test_support/src/admin_api/testing/fake_admin_api_error.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:admin_users/src/features/staff_accounts/data/datasources/staff_account_remote_data_source.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
@@ -41,6 +42,15 @@ class FakeStaffAccountRemoteDataSource implements StaffAccountRemoteDataSource {
   List<AdminStaffAccount>? _accounts;
   var _sequence = 0;
 
+  /// The operations a test holds, counts or fails with `FakeCallControl`.
+  static const listOp = 'staff_accounts.list';
+  static const createOp = 'staff_accounts.create';
+  static const changeRoleOp = 'staff_accounts.change_role';
+  static const disableOp = 'staff_accounts.disable';
+  static const enableOp = 'staff_accounts.enable';
+  static const revokeSessionsOp = 'staff_accounts.revoke_sessions';
+  static const reissueSetupLinkOp = 'staff_accounts.reissue_setup_link';
+
   /// The one-time link host of the fake.
   static const setupUrlPrefix = 'https://admin.kezin.kz/setup?token=';
 
@@ -49,7 +59,7 @@ class FakeStaffAccountRemoteDataSource implements StaffAccountRemoteDataSource {
     required int page,
     required int limit,
   }) async {
-    await _wait();
+    await _wait(listOp);
     _requireSuperAdmin();
     final all = [..._load()]
       ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
@@ -71,7 +81,7 @@ class FakeStaffAccountRemoteDataSource implements StaffAccountRemoteDataSource {
   Future<AdminStaffAccountCreatedResponse> create(
     AdminStaffAccountCreateRequest body,
   ) async {
-    await _wait();
+    await _wait(createOp);
     _requireSuperAdmin();
     final accounts = _load();
     if (body.isEmergency && body.role != StaffRole.superAdmin) {
@@ -104,7 +114,7 @@ class FakeStaffAccountRemoteDataSource implements StaffAccountRemoteDataSource {
     required StaffRole role,
     required String reason,
   }) async {
-    await _wait();
+    await _wait(changeRoleOp);
     final account = _target(userId, self: true);
     if (account.role == StaffRole.superAdmin &&
         role != StaffRole.superAdmin &&
@@ -123,7 +133,7 @@ class FakeStaffAccountRemoteDataSource implements StaffAccountRemoteDataSource {
     required String userId,
     required String reason,
   }) async {
-    await _wait();
+    await _wait(disableOp);
     final account = _target(userId, self: true);
     if (account.role == StaffRole.superAdmin && _isLastSuperAdmin(account)) {
       throw _error(409, 'ADMIN_STAFF_LAST_SUPER_ADMIN');
@@ -139,7 +149,7 @@ class FakeStaffAccountRemoteDataSource implements StaffAccountRemoteDataSource {
     required String userId,
     required String reason,
   }) async {
-    await _wait();
+    await _wait(enableOp);
     final account = _target(userId);
     return _replace(account, state: AdminStaffAccountAccountState.active);
   }
@@ -149,7 +159,7 @@ class FakeStaffAccountRemoteDataSource implements StaffAccountRemoteDataSource {
     required String userId,
     required String reason,
   }) async {
-    await _wait();
+    await _wait(revokeSessionsOp);
     _target(userId);
     return const AdminStaffSessionRevocationResponse(revokedSessions: 2);
   }
@@ -159,7 +169,7 @@ class FakeStaffAccountRemoteDataSource implements StaffAccountRemoteDataSource {
     required String userId,
     required String reason,
   }) async {
-    await _wait();
+    await _wait(reissueSetupLinkOp);
     final account = _target(userId);
     // A disabled account stays disabled (D-33).
     if (account.accountState != AdminStaffAccountAccountState.disabled) {
@@ -302,7 +312,8 @@ class FakeStaffAccountRemoteDataSource implements StaffAccountRemoteDataSource {
     ];
   }
 
-  Future<void> _wait() async {
+  Future<void> _wait(String operation) async {
+    await FakeCallControl.instance.enter(operation);
     if (delay > Duration.zero) await Future<void>.delayed(delay);
   }
 
