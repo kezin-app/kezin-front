@@ -7,6 +7,10 @@ sealed class WaitlistState with _$WaitlistState {
     @Default(<WaitlistEntry>[]) List<WaitlistEntry> entries,
     @Default(StateStatus.initial()) StateStatus promoteStatus,
 
+    /// The entry whose promotion is on its way (its More shows the loading
+    /// state).
+    String? promotingEntryId,
+
     /// The name of the person just promoted.
     String? promotedName,
   }) = _WaitlistState;

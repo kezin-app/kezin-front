@@ -40,6 +40,7 @@ class WaitlistBloc extends Bloc<WaitlistEvent, WaitlistState> {
     emit(
       state.copyWith(
         promoteStatus: const StateStatus.loading(),
+        promotingEntryId: event.entry.entryId,
         promotedName: null,
       ),
     );
@@ -50,12 +51,17 @@ class WaitlistBloc extends Bloc<WaitlistEvent, WaitlistState> {
       ),
     );
     result.fold(
-      (failure) =>
-          emit(state.copyWith(promoteStatus: StateStatus.error(failure))),
+      (failure) => emit(
+        state.copyWith(
+          promoteStatus: StateStatus.error(failure),
+          promotingEntryId: null,
+        ),
+      ),
       (_) {
         emit(
           state.copyWith(
             promoteStatus: const StateStatus.success(),
+            promotingEntryId: null,
             promotedName: event.entry.name,
           ),
         );

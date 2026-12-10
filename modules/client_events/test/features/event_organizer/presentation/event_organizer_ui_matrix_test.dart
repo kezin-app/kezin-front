@@ -533,17 +533,35 @@ void main() {
       );
     });
 
-    // Needs modules/shared/lib/src/features/people/presentation/widgets/common/
-    // kezin_participant_row.dart: the row has no loading state for Approve,
-    // Decline or More (it only disables them while a decision runs), so the
-    // loading-button rule cannot hold. Needs approveLoading, declineLoading
-    // and moreLoading passed to its KezinButton / KezinIconButton.
-    testWidgets(
-      'Approve, Decline and More show the loading state of the pressed button '
-      '(needs modules/shared KezinParticipantRow change)',
-      (tester) async {},
-      skip: true,
-    );
+    for (final decline in [false, true]) {
+      for (final failure in [false, true]) {
+        testWidgets(
+          '${decline ? 'Decline' : 'Approve'} shows the loading state of '
+          'the pressed button alone${failure ? ', the request fails' : ''}',
+          (tester) async {
+            await pumpOrganizerScreen(
+              tester,
+              viewer: organizer,
+              seed: (events) =>
+                  seedPeople(events.seed(startAt: beforeReleaseWindow())),
+            );
+            final l10n = await l10nOf(const Locale('en'));
+            await expectActionLoadsOnItsButton(
+              tester,
+              button: _button(
+                decline ? l10n.eventRequestsDecline : l10n.eventRequestsApprove,
+              ),
+              operation: decline
+                  ? FakeJoinRequestRemoteDataSource.declineOp
+                  : FakeJoinRequestRemoteDataSource.approveOp,
+              failWith: failure
+                  ? (statusCode: 500, errorCode: 'INTERNAL_ERROR')
+                  : null,
+            );
+          },
+        );
+      }
+    }
   });
 
   group('the waitlist (BRQ-05 S3, A5, R4, R5)', () {
@@ -626,6 +644,42 @@ void main() {
       await _tap(tester, _button(l10n.eventWaitlistPromote));
       expect(find.text(l10n.eventWaitlistClosed), findsOneWidget);
     });
+
+    for (final failure in [false, true]) {
+      testWidgets(
+        'More shows the loading state of the promoted person alone'
+        '${failure ? ', the request fails' : ''}',
+        (tester) async {
+          await pumpOrganizerScreen(
+            tester,
+            viewer: organizer,
+            seed: (events) => seedPeople(
+              events.seed(capacity: 5, startAt: beforeReleaseWindow()),
+            ),
+          );
+          final l10n = await l10nOf(const Locale('en'));
+          final calls = FakeCallControl.instance;
+          const op = FakeEventRosterRemoteDataSource.promoteOp;
+          final more = _moreOf(waitlistedName);
+          final sizeBefore = tester.getSize(more);
+          calls.hold(op);
+          if (failure) calls.failNext(op);
+          // The confirmation starts the request, so More shows the state.
+          await _tap(tester, more);
+          await _tap(tester, _button(l10n.eventWaitlistPromote));
+          expect(calls.calls(op), 1);
+          expect(isLoadingAction(tester.widget(more)), isTrue);
+          expect(findLoadingActions(), findsOneWidget);
+          expect(tester.getSize(more), sizeBefore);
+          await tester.tap(more, warnIfMissed: false);
+          await tester.pump();
+          expect(calls.calls(op), 1, reason: 'a second tap sends nothing');
+          calls.release(op);
+          await settleClient(tester);
+          expect(findLoadingActions(), findsNothing);
+        },
+      );
+    }
   });
 
   group('loading shows on the release button alone', () {

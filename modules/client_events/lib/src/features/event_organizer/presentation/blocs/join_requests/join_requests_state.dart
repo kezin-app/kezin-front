@@ -17,8 +17,9 @@ sealed class JoinRequestsState with _$JoinRequestsState {
     @Default(StateStatus.initial()) StateStatus status,
     @Default(<JoinRequest>[]) List<JoinRequest> requests,
 
-    /// Requests whose decision is on its way.
-    @Default(<String>{}) Set<String> deciding,
+    /// Requests whose decision is on its way, by participation id: true for
+    /// an approval, false for a decline (the button that shows loading).
+    @Default(<String, bool>{}) Map<String, bool> deciding,
     JoinRequestNotice? notice,
 
     /// The failure of the last decision.
