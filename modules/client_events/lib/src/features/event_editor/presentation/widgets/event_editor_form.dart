@@ -5,9 +5,11 @@ import 'package:client_events/src/features/event_editor/domain/entities/photo_up
 import 'package:client_events/src/features/event_editor/domain/rules/event_draft_rules.dart';
 import 'package:client_events/src/features/event_editor/presentation/extensions/event_editor_issue_texts.dart';
 import 'package:client_events/src/features/event_editor/presentation/widgets/event_editor_date_time.dart';
+import 'package:client_events/src/features/event_editor/presentation/widgets/event_editor_join_policy.dart';
 import 'package:client_events/src/features/event_editor/presentation/widgets/event_editor_location_section.dart';
 import 'package:client_events/src/features/event_editor/presentation/widgets/event_editor_photos_section.dart';
 import 'package:client_events/src/features/event_editor/presentation/widgets/event_editor_restriction_section.dart';
+import 'package:client_events/src/features/event_editor/presentation/widgets/event_editor_section_title.dart';
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/shared.dart';
@@ -149,13 +151,7 @@ class _EventEditorFormState extends State<EventEditorForm> {
               onChanged: (value) =>
                   widget.onChanged(draft.copyWith(categoryId: value)),
             ),
-            EventEditorLocationSection(
-              draft: draft,
-              issues: issues,
-              onChanged: widget.onChanged,
-              onPickLocation: widget.onPickLocation,
-              onPickMeetingPoint: widget.onPickMeetingPoint,
-            ),
+            EventEditorSectionTitle(l10n.eventEditorSectionWhen),
             EventEditorDateTime(
               dateLabel: l10n.eventEditorStartDate,
               timeLabel: l10n.eventEditorStartTime,
@@ -172,6 +168,15 @@ class _EventEditorFormState extends State<EventEditorForm> {
               onChanged: (value) =>
                   widget.onChanged(draft.copyWith(endAt: value)),
             ),
+            EventEditorSectionTitle(l10n.eventEditorSectionWhere),
+            EventEditorLocationSection(
+              draft: draft,
+              issues: issues,
+              onChanged: widget.onChanged,
+              onPickLocation: widget.onPickLocation,
+              onPickMeetingPoint: widget.onPickMeetingPoint,
+            ),
+            EventEditorSectionTitle(l10n.eventEditorSectionWho),
             KezinTextField(
               label: l10n.eventEditorCapacityLabel,
               controller: _capacity,
@@ -184,23 +189,10 @@ class _EventEditorFormState extends State<EventEditorForm> {
                 draft.copyWith(capacity: int.tryParse(value)),
               ),
             ),
-            KezinSelectField<DraftJoinPolicy>(
-              label: l10n.eventEditorJoinPolicyLabel,
+            EventEditorJoinPolicy(
               value: draft.joinPolicy,
-              required: true,
-              useRootNavigator: true,
-              options: [
-                KezinSelectOption(
-                  value: DraftJoinPolicy.open,
-                  label: l10n.eventEditorJoinOpen,
-                ),
-                KezinSelectOption(
-                  value: DraftJoinPolicy.approval,
-                  label: l10n.eventEditorJoinApproval,
-                ),
-              ],
               onChanged: (value) => widget.onChanged(
-                draft.copyWith(joinPolicy: value ?? draft.joinPolicy),
+                draft.copyWith(joinPolicy: value),
               ),
             ),
             if (draft.joinPolicyAdjusted)
@@ -235,6 +227,15 @@ class _EventEditorFormState extends State<EventEditorForm> {
               onChanged: (values) =>
                   widget.onChanged(draft.copyWith(languages: values.toSet())),
             ),
+            EventEditorRestrictionSection(
+              restriction: draft.restriction,
+              issues: issues,
+              onChanged: (value) => widget.onChanged(
+                value == null
+                    ? draft.copyWith(restriction: null)
+                    : draft.copyWith(restriction: value),
+              ),
+            ),
             EventEditorPhotosSection(
               photos: draft.photos,
               altText: draft.photosAltText,
@@ -247,15 +248,7 @@ class _EventEditorFormState extends State<EventEditorForm> {
               onAdd: widget.onAddPhotos,
               onDismissUpload: widget.onDismissUpload,
             ),
-            EventEditorRestrictionSection(
-              restriction: draft.restriction,
-              issues: issues,
-              onChanged: (value) => widget.onChanged(
-                value == null
-                    ? draft.copyWith(restriction: null)
-                    : draft.copyWith(restriction: value),
-              ),
-            ),
+            EventEditorSectionTitle(l10n.eventEditorSectionExtra),
             KezinSelectField<DraftSkillLevel>(
               label: l10n.eventEditorSkillLabel,
               placeholder: l10n.eventEditorSkillPlaceholder,

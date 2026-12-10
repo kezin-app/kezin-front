@@ -6,8 +6,10 @@ import 'package:dartz/dartz.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../../helpers/accessibility.dart';
 import '../../../helpers/incident_fixtures.dart';
 import '../../../helpers/pump_compliance.dart';
 
@@ -41,6 +43,19 @@ void main() {
     expect(find.text('Authority deadline'), findsOneWidget);
     expect(find.text('Customer e-mails could be read.'), findsOneWidget);
     expect(find.byType(KezinBanner), findsNothing);
+  });
+
+  testWidgets('meets the WCAG 2.2 AA guidelines', (tester) async {
+    await pump(tester, incident(consequences: 'Customer e-mails leaked.'));
+    await expectMeetsWcagAa(tester);
+    // The facts stay selectable without being 20 px tap targets.
+    expect(
+      find.ancestor(
+        of: find.text('Customer e-mails leaked.'),
+        matching: find.byType(SelectionArea),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('an overdue deadline is a red banner', (tester) async {

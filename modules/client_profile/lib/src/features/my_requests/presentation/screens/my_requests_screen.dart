@@ -40,7 +40,25 @@ class MyRequestsScreen extends StatelessWidget implements AutoRouteWrapper {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Padding(
-                  padding: const EdgeInsets.all(KezinSpacing.spacing16),
+                  padding: const EdgeInsets.fromLTRB(
+                    KezinSpacing.spacing16,
+                    KezinSpacing.spacing24,
+                    KezinSpacing.spacing16,
+                    0,
+                  ),
+                  child: Text(
+                    l10n.myRequestsIntro,
+                    style: context.kezinText.bodyMedium?.copyWith(
+                      color: context.kezinColors.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(KezinSpacing.spacing24)
+                      .copyWith(
+                        left: KezinSpacing.spacing16,
+                        right: KezinSpacing.spacing16,
+                      ),
                   child: Wrap(
                     spacing: KezinSpacing.spacing8,
                     children: [
@@ -116,11 +134,15 @@ class _Body extends StatelessWidget {
       },
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.symmetric(horizontal: KezinSpacing.spacing16),
         children: [
           if (failure != null)
             Padding(
-              padding: const EdgeInsets.only(bottom: KezinSpacing.spacing12),
+              padding: const EdgeInsets.fromLTRB(
+                KezinSpacing.spacing16,
+                0,
+                KezinSpacing.spacing16,
+                KezinSpacing.spacing12,
+              ),
               child: Text(
                 l10n.requestsOfflineNote,
                 style: context.kezinText.bodyMedium?.copyWith(
@@ -140,12 +162,13 @@ class _Body extends StatelessWidget {
               ),
             )
           else
-            KezinListGroup(
+            Column(
               children: [
-                for (final item in items)
+                for (final (index, item) in items.indexed)
                   RequestRow(
                     key: ValueKey(item.id),
                     item: item,
+                    showDivider: index < items.length - 1,
                     onTap: () => unawaited(
                       context.router.pushPath(
                         ClientProfilePaths.requestDetailOf(item.id),

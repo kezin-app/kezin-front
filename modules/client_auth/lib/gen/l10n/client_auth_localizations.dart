@@ -752,6 +752,12 @@ abstract class ClientAuthLocalizations {
   /// **'I have read this and accept it'**
   String get riskAckCheckboxLabel;
 
+  /// No description provided for @riskAckCheckboxDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get riskAckCheckboxDescription;
+
   /// Accepts the acknowledgment.
   ///
   /// In en, this message translates to:

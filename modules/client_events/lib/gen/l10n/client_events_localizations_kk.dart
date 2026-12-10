@@ -206,6 +206,17 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String get eventPageWhereTitle => 'Қайда';
 
   @override
+  String get eventPagePlaceTitle => 'Кездесу орны';
+
+  @override
+  String get eventPageMeetingPointTitle => 'Жиналу орны';
+
+  @override
+  String eventPageOrganizerNameRole(String name) {
+    return '$name · кездесу авторы';
+  }
+
+  @override
   String eventPageMeetLabel(String address) {
     return 'Жиналу: $address';
   }
@@ -333,6 +344,25 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
 
   @override
   String get eventEditorJoinApproval => 'Мақұлдау арқылы';
+
+  @override
+  String get eventEditorJoinOpenDescription => 'Орын болғанша бірден жазылады';
+
+  @override
+  String get eventEditorJoinApprovalDescription =>
+      'Әр қатысушыны өзіңіз растайсыз';
+
+  @override
+  String get eventEditorSectionWhen => 'Қашан';
+
+  @override
+  String get eventEditorSectionWhere => 'Қайда';
+
+  @override
+  String get eventEditorSectionWho => 'Кім қосыла алады';
+
+  @override
+  String get eventEditorSectionExtra => 'Қосымша';
 
   @override
   String get eventEditorJoinAdjusted =>

@@ -136,45 +136,60 @@ class _PhoneVerificationPhoneScreenState
             onBack: () => context.finishPhoneVerification(verified: false),
           ),
           body: SafeArea(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(KezinSpacing.spacing16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: KezinSpacing.spacing16,
-                children: [
-                  Semantics(
-                    header: true,
-                    child: Text(
-                      l10n.phoneVerificationHeadline,
-                      style: text.headlineSmall?.copyWith(
-                        color: scheme.onSurface,
-                      ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(KezinSpacing.spacing16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: KezinSpacing.spacing16,
+                      children: [
+                        Semantics(
+                          header: true,
+                          child: Text(
+                            l10n.phoneVerificationHeadline,
+                            style: text.headlineSmall?.copyWith(
+                              color: scheme.onSurface,
+                            ),
+                          ),
+                        ),
+                        Text(
+                          l10n.phoneVerificationDescription,
+                          style: text.bodyMedium?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                          ),
+                        ),
+                        KezinPhoneField(
+                          label: l10n.authPhoneLabel,
+                          country: _country,
+                          onCountryPressed: () => unawaited(_pickCountry()),
+                          controller: _controller,
+                          placeholder: l10n.authPhonePlaceholder,
+                          errorText: invalid ? l10n.authPhoneInvalid : null,
+                          textInputAction: TextInputAction.done,
+                          onChanged: (_) => _edited(),
+                          onSubmitted: (_) => _submit(),
+                        ),
+                      ],
                     ),
                   ),
-                  Text(
-                    l10n.phoneVerificationDescription,
-                    style: text.bodyMedium?.copyWith(
-                      color: scheme.onSurfaceVariant,
-                    ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    KezinSpacing.spacing16,
+                    0,
+                    KezinSpacing.spacing16,
+                    KezinSpacing.spacing16,
                   ),
-                  KezinPhoneField(
-                    label: l10n.authPhoneLabel,
-                    country: _country,
-                    onCountryPressed: () => unawaited(_pickCountry()),
-                    controller: _controller,
-                    placeholder: l10n.authPhonePlaceholder,
-                    errorText: invalid ? l10n.authPhoneInvalid : null,
-                    textInputAction: TextInputAction.done,
-                    onChanged: (_) => _edited(),
-                    onSubmitted: (_) => _submit(),
-                  ),
-                  KezinButton(
+                  child: KezinButton(
                     label: l10n.authGetCode,
                     loading: state.status.isLoading,
                     onPressed: _submit,
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         );

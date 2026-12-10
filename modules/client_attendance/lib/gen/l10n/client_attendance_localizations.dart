@@ -128,6 +128,12 @@ abstract class ClientAttendanceLocalizations {
   /// **'The code works from {from} to {to}.'**
   String eventQrWindow(DateTime from, DateTime to);
 
+  /// Button of the event QR screen that opens the Organizer check-off.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark manually'**
+  String get eventQrMarkManually;
+
   /// No description provided for @eventQrNotYetValid.
   ///
   /// In en, this message translates to:

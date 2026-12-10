@@ -1,4 +1,5 @@
 import 'package:client_events/src/features/event_page/domain/entities/event_map_point.dart';
+import 'package:design_system/design_system.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
@@ -84,8 +85,8 @@ class _EventPageMapLayerState extends State<EventPageMapLayer> {
             for (final marker in widget.markers)
               Marker(
                 point: _latLng(marker.point),
-                width: 40,
-                height: 40,
+                width: KezinSize.mapMarker,
+                height: KezinSize.mapMarker,
                 child: KezinMapMarker(
                   kind: marker.kind,
                   semanticLabel: marker.semanticLabel,

@@ -1502,6 +1502,12 @@ abstract class AdminModerationLocalizations {
   /// **'Two actions of the same level within 12 months raise the next case one level.'**
   String get caseTriageRule;
 
+  /// Read by screen readers for the severity code S1 to S4.
+  ///
+  /// In en, this message translates to:
+  /// **'Severity level {level}'**
+  String severitySpoken(int level);
+
   /// No description provided for @caseTriageGroupLabel.
   ///
   /// In en, this message translates to:

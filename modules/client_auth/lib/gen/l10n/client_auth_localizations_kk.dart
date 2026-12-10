@@ -448,6 +448,9 @@ class ClientAuthLocalizationsKk extends ClientAuthLocalizations {
   String get riskAckCheckboxLabel => 'Мен мұны оқыдым және қабылдаймын';
 
   @override
+  String get riskAckCheckboxDescription => 'Міндетті';
+
+  @override
   String get riskAckContinue => 'Жалғастыру';
 
   @override

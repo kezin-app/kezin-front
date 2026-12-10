@@ -33,10 +33,8 @@ class PlaceListView extends StatelessWidget {
         return ListView(
           padding: const EdgeInsets.all(KezinSpacing.spacing16),
           children: [
-            KezinTextField(
-              label: l10n.eventPlaceSearchLabel,
-              leadingIcon: KezinIcons.search,
-              showClearButton: true,
+            KezinSearchBar(
+              placeholder: l10n.eventPlaceSearchLabel,
               onChanged: (value) =>
                   bloc.add(PlaceListEvent.queryChanged(value)),
             ),

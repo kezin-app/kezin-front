@@ -707,4 +707,36 @@ class ClientProfileLocalizationsEn extends ClientProfileLocalizations {
   String publicProfileBlock(String name) {
     return 'Block $name';
   }
+
+  @override
+  String get profileEditorCancel => 'Cancel';
+
+  @override
+  String get profileEditorDone => 'Done';
+
+  @override
+  String get profileEditorAdd => 'Add';
+
+  @override
+  String get myRequestsIntro =>
+      'Everything waiting for an answer: appeals, join requests, data exports and complaints.';
+
+  @override
+  String get dataExportContentsHeader => 'What will be in the file';
+
+  @override
+  String get dataExportContentProfile => 'Profile and consents';
+
+  @override
+  String get dataExportContentEvents => 'Events';
+
+  @override
+  String get dataExportContentMessages => 'Your messages';
+
+  @override
+  String get dataExportContentReports => 'Your reports';
+
+  @override
+  String get dataExportContentsFooter =>
+      'The file will not contain other people\'s data.';
 }

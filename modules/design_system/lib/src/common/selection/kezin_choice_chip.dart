@@ -22,6 +22,7 @@ class KezinChoiceChip extends StatelessWidget {
     required this.onSelected,
     this.enabled = true,
     this.onReselected,
+    this.semanticLabel,
     super.key,
   }) : assert(label != '', 'A chip needs a label');
 
@@ -41,6 +42,10 @@ class KezinChoiceChip extends StatelessWidget {
   /// editor (for example own dates that reopen the range picker); null
   /// keeps the repeated tap a no-op.
   final VoidCallback? onReselected;
+
+  /// What a screen reader says instead of [label], for a short code such
+  /// as `S1`; null reads [label].
+  final String? semanticLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -84,6 +89,7 @@ class KezinChoiceChip extends StatelessWidget {
     return KezinChipFrame(
       style: style,
       label: label,
+      semanticLabel: semanticLabel,
       enabled: enabled,
       selected: selected,
       inMutuallyExclusiveGroup: true,

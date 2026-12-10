@@ -73,6 +73,7 @@ class KezinButton extends StatelessWidget {
     this.expand = true,
     this.semanticLabel,
     this.semanticHint,
+    this.focusNode,
     super.key,
   }) : assert(label != '', 'A button needs a label');
 
@@ -104,6 +105,10 @@ class KezinButton extends StatelessWidget {
   /// What pressing the button does, when the label does not say it (for
   /// example «Выбрать язык»).
   final String? semanticHint;
+
+  /// Lets the caller return keyboard focus to the button, for example
+  /// when a panel it opened closes.
+  final FocusNode? focusNode;
 
   @override
   Widget build(BuildContext context) {
@@ -146,6 +151,7 @@ class KezinButton extends StatelessWidget {
       onTap: onPressed,
       semanticLabel: semanticLabel,
       semanticHint: semanticHint,
+      focusNode: focusNode,
       minSize: Size(KezinSize.buttonMinWidth, size.minHeight),
       padding: EdgeInsets.symmetric(
         horizontal: size.sidePadding,

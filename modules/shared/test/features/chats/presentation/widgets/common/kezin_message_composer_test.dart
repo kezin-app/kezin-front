@@ -35,7 +35,7 @@ void main() {
     );
     expect(find.text(_placeholder), findsOneWidget);
     expect(send(tester).onPressed, isNull);
-    expect(send(tester).icon, KezinIcons.arrowForward);
+    expect(send(tester).icon, KezinIcons.expandLess);
     expect(send(tester).semanticLabel, 'Отправить сообщение');
     final pill = tester.widget<DecoratedBox>(
       find.descendant(of: composer, matching: find.byType(DecoratedBox)).at(1),
@@ -216,51 +216,40 @@ void main() {
     );
   });
 
-  testWidgets('RTL mirrors the send arrow; 320 × 2 fits', (tester) async {
-    final controller = TextEditingController(text: 'Сәлем!');
-    addTearDown(controller.dispose);
-    await pumpProduct(
-      tester,
-      KezinMessageComposer(
-        controller: controller,
-        placeholder: 'Хабарлама жазу',
-        onSend: () {},
-      ),
-      direction: TextDirection.rtl,
-    );
-    expect(
-      tester
-          .widget<Transform>(
-            find
-                .ancestor(
-                  of: find.byType(KezinIconButton),
-                  matching: find.byType(Transform),
-                )
-                .first,
-          )
-          .transform
-          .storage
-          .first,
-      -1,
-    );
-    expect(
-      tester.getCenter(find.byType(KezinIconButton)).dx,
-      lessThan(tester.getCenter(find.byType(TextField)).dx),
-    );
-    await pumpProduct(
-      tester,
-      KezinMessageComposer(
-        controller: controller,
-        placeholder: 'Хабарлама жазу',
-        onSend: () {},
-        counterText: '6 / 2 000',
-      ),
-      width: 320,
-      textScale: 2,
-      locale: const Locale('kk'),
-    );
-    expect(tester.takeException(), isNull);
-  });
+  testWidgets(
+    'RTL keeps the upward send chevron and moves it to the start; 320 × 2 fits',
+    (tester) async {
+      final controller = TextEditingController(text: 'Сәлем!');
+      addTearDown(controller.dispose);
+      await pumpProduct(
+        tester,
+        KezinMessageComposer(
+          controller: controller,
+          placeholder: 'Хабарлама жазу',
+          onSend: () {},
+        ),
+        direction: TextDirection.rtl,
+      );
+      expect(send(tester).icon, KezinIcons.expandLess);
+      expect(
+        tester.getCenter(find.byType(KezinIconButton)).dx,
+        lessThan(tester.getCenter(find.byType(TextField)).dx),
+      );
+      await pumpProduct(
+        tester,
+        KezinMessageComposer(
+          controller: controller,
+          placeholder: 'Хабарлама жазу',
+          onSend: () {},
+          counterText: '6 / 2 000',
+        ),
+        width: 320,
+        textScale: 2,
+        locale: const Locale('kk'),
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   productGoldens(
     'message_composer',

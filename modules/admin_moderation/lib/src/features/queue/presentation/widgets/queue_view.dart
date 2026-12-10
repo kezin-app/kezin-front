@@ -34,6 +34,30 @@ class _QueueViewState extends State<QueueView> {
 
   bool _filtersOpen = false;
 
+  /// The Filters button gets focus back when the panel closes (NFR-06).
+  final _filtersButton = FocusNode(debugLabel: 'Queue filters button');
+
+  @override
+  void dispose() {
+    _filtersButton.dispose();
+    super.dispose();
+  }
+
+  void _toggleFilters() {
+    if (_filtersOpen) {
+      _closeFilters();
+    } else {
+      setState(() => _filtersOpen = true);
+    }
+  }
+
+  void _closeFilters() {
+    setState(() => _filtersOpen = false);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _filtersButton.requestFocus();
+    });
+  }
+
   @override
   Widget build(BuildContext context) => BlocListener<QueueBloc, QueueState>(
     listenWhen: (previous, current) =>
@@ -61,8 +85,8 @@ class _QueueViewState extends State<QueueView> {
                 child: _QueueTable(
                   state: state,
                   onOpen: _open,
-                  onToggleFilters: () =>
-                      setState(() => _filtersOpen = !_filtersOpen),
+                  filtersButton: _filtersButton,
+                  onToggleFilters: _toggleFilters,
                 ),
               ),
               if (_filtersOpen)
@@ -70,7 +94,7 @@ class _QueueViewState extends State<QueueView> {
                   width: _panelWidth,
                   child: QueueFilterPanel(
                     filter: state.filter,
-                    onClose: () => setState(() => _filtersOpen = false),
+                    onClose: _closeFilters,
                     onApply: (filter) {
                       context.read<QueueBloc>().add(
                         QueueFilterChangedEvent(filter),
@@ -114,11 +138,13 @@ class _QueueTable extends StatefulWidget {
     required this.state,
     required this.onOpen,
     required this.onToggleFilters,
+    required this.filtersButton,
   });
 
   final QueueState state;
   final ValueChanged<QueueItem> onOpen;
   final VoidCallback onToggleFilters;
+  final FocusNode filtersButton;
 
   @override
   State<_QueueTable> createState() => _QueueTableState();
@@ -274,6 +300,7 @@ class _QueueTableState extends State<_QueueTable> {
                 ? l10n.queueFilters
                 : l10n.queueFiltersWithCount(active),
             type: KezinButtonType.outlined,
+            focusNode: widget.filtersButton,
             onPressed: widget.onToggleFilters,
           ),
           if (state.canRegister)

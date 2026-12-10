@@ -1,34 +1,46 @@
 import 'package:client_profile/src/common/presentation/extensions/client_profile_context_x.dart';
 import 'package:client_profile/src/features/my_requests/domain/entities/request_item.dart';
 import 'package:client_profile/src/features/my_requests/presentation/helpers/request_labels.dart';
-import 'package:design_system/design_system.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared/shared.dart';
 
-/// One request in the list (BRQ-02 S8 step 2): the type, then the subject
-/// and the date, with the status on the right. Rows go one after another
-/// without gaps.
-class RequestRow extends StatelessWidget implements KezinGroupedRow {
-  const RequestRow({required this.item, required this.onTap, super.key});
+/// One request in the list (BRQ-02 S8 step 2): the type, the subject, the
+/// date and the status (`Product/Shared/RequestRow`). Rows go one after
+/// another without gaps; the last one has no divider.
+class RequestRow extends StatelessWidget {
+  const RequestRow({
+    required this.item,
+    required this.onTap,
+    this.showDivider = true,
+    super.key,
+  });
 
   final RequestItem item;
   final VoidCallback onTap;
+  final bool showDivider;
 
-  @override
-  bool get hasLeading => false;
+  /// The tone of the status label; a status this client does not know is
+  /// neutral (S8 step 5).
+  KezinRequestStatus get _status => switch (item.status) {
+    'under_review' => KezinRequestStatus.underReview,
+    'approved' => KezinRequestStatus.approved,
+    'rejected' => KezinRequestStatus.rejected,
+    'done' => KezinRequestStatus.done,
+    _ => KezinRequestStatus.cancelled,
+  };
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final locale = Localizations.localeOf(context).toLanguageTag();
-    return KezinSettingsRow(
-      title: l10n.requestTypeLabel(item.type),
-      description: l10n.requestRowSubtitle(
-        item.subjectLabel,
-        DateFormat.yMMMd(locale).format(item.createdAt.toLocal()),
-      ),
-      value: l10n.requestStatusLabel(item.statusDetail),
-      valueMaxLines: 2,
+    return KezinRequestRow(
+      type: l10n.requestTypeLabel(item.type),
+      subject: item.subjectLabel,
+      meta: DateFormat.yMMMd(locale).format(item.createdAt.toLocal()),
+      status: _status,
+      statusLabel: l10n.requestStatusLabel(item.statusDetail),
+      showDivider: showDivider,
       onTap: onTap,
     );
   }

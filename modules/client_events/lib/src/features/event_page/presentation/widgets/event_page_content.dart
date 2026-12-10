@@ -10,7 +10,7 @@ import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The loaded event page (BRQ-01 AC2, FR-012, FR-054): photos, title and
-/// labels, facts, description, organizer and "Where". It is read-only; the
+/// labels, facts, organizer, description and "Where". It is read-only; the
 /// action area under the content stays empty until Epics 104, 105 and 106
 /// add Join, Share and the author actions.
 class EventPageContent extends StatelessWidget {
@@ -39,71 +39,43 @@ class EventPageContent extends StatelessWidget {
     final description = event.description;
     final organizer = event.organizer;
     return SingleChildScrollView(
-      padding: const EdgeInsets.only(bottom: KezinSpacing.spacing24),
+      padding: const EdgeInsets.symmetric(
+        horizontal: KezinSpacing.spacing16,
+        vertical: KezinSpacing.spacing24,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing16,
+        spacing: KezinSpacing.spacing24,
         children: [
-          EventPagePhotos(photos: event.photos, title: event.title),
-          Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: KezinSpacing.spacing16,
-            ),
-            child: Column(
+          EventPageHeader(event: event),
+          EventPageFacts(event: event),
+          if (organizer != null) EventPageOrganizer(organizer: organizer),
+          if (description != null && description.isNotEmpty)
+            Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KezinSpacing.spacing20,
+              spacing: KezinSpacing.spacing24,
               children: [
-                EventPageHeader(event: event),
-                EventPageFacts(event: event),
-                if (description != null && description.isNotEmpty)
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: KezinSpacing.spacing8,
-                    children: [
-                      Semantics(
-                        header: true,
-                        child: Text(
-                          l10n.eventPageAboutTitle,
-                          style: text.titleMedium?.copyWith(
-                            color: scheme.onSurface,
-                          ),
-                        ),
-                      ),
-                      Text(
-                        description,
-                        style: text.bodyMedium?.copyWith(
-                          color: scheme.onSurface,
-                        ),
-                      ),
-                    ],
+                Semantics(
+                  header: true,
+                  child: Text(
+                    l10n.eventPageAboutTitle,
+                    style: text.titleLarge?.copyWith(color: scheme.onSurface),
                   ),
-                if (organizer != null)
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    spacing: KezinSpacing.spacing12,
-                    children: [
-                      Semantics(
-                        header: true,
-                        child: Text(
-                          l10n.eventPageOrganizerTitle,
-                          style: text.titleMedium?.copyWith(
-                            color: scheme.onSurface,
-                          ),
-                        ),
-                      ),
-                      EventPageOrganizer(organizer: organizer),
-                    ],
-                  ),
-                ?membersSection,
-                EventPageWhere(
-                  event: event,
-                  mapLayerBuilder: mapLayerBuilder,
-                  onRoute: onRoute,
-                  onAttributionTap: onAttributionTap,
+                ),
+                Text(
+                  description,
+                  style: text.bodyMedium?.copyWith(color: scheme.onSurface),
                 ),
               ],
             ),
+          EventPagePhotos(photos: event.photos, title: event.title),
+          EventPageWhere(
+            event: event,
+            mapLayerBuilder: mapLayerBuilder,
+            onRoute: onRoute,
+            onAttributionTap: onAttributionTap,
           ),
+          ?membersSection,
         ],
       ),
     );

@@ -91,9 +91,9 @@ class _ConsentsStep extends StatelessWidget {
             : null,
       ),
       children: [
-        Wrap(
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           spacing: KezinSpacing.spacing8,
-          runSpacing: KezinSpacing.spacing8,
           children: [
             LegalDocumentLink(
               label: l10n.registrationTermsLink,

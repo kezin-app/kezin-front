@@ -13,7 +13,8 @@ import 'package:shared/ui_desktop.dart';
 
 /// The filter panel of the queue (BRQ-13 S1 step 2): a
 /// `KezinDesktopFilterPanel` with the queue's filter groups. Choices are
-/// kept as a draft and reach the queue only on Apply.
+/// kept as a draft and reach the queue only on Apply. Opening the panel
+/// moves keyboard focus to its first control.
 class QueueFilterPanel extends StatefulWidget {
   const QueueFilterPanel({
     required this.filter,
@@ -36,104 +37,132 @@ class _QueueFilterPanelState extends State<QueueFilterPanel> {
 
   late QueueFilter _draft = widget.filter;
 
+  /// Holds the panel's controls; on open, focus moves to the first one. Not
+  /// a scope: the panel sits beside the table, so Tab leaves it as usual.
+  final _panel = FocusNode(
+    debugLabel: 'Queue filter panel',
+    skipTraversal: true,
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final first = _panel.traversalDescendants.firstOrNull;
+      first?.requestFocus();
+    });
+  }
+
+  @override
+  void dispose() {
+    _panel.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final all = KezinFilterOption(id: _all, label: l10n.queueFilterAll);
-    return KezinDesktopFilterPanel(
-      title: l10n.queueFilters,
-      subtitle: l10n.queueFiltersSubtitle,
-      resetLabel: l10n.queueFiltersReset,
-      onReset: _draft.isActive
-          ? () => setState(() => _draft = QueueFilter.none)
-          : null,
-      applyLabel: l10n.queueFiltersApply,
-      onApply: () => widget.onApply(_draft),
-      onClose: widget.onClose,
-      content: KezinQueueFilterContent(
-        groups: [
-          KezinQueueFilterGroup(
-            title: l10n.queueFilterItemKind,
-            options: [
-              all,
-              for (final kind in QueueItemKind.values)
-                KezinFilterOption(id: kind.name, label: kind.label(l10n)),
-            ],
-            selectedId: _draft.itemKind?.name ?? _all,
-            onSelected: (id) => _change(
-              itemKind: QueueItemKind.values.asNameMap()[id],
-              clearItemKind: id == _all,
+    return Focus(
+      focusNode: _panel,
+      canRequestFocus: false,
+      child: KezinDesktopFilterPanel(
+        title: l10n.queueFilters,
+        subtitle: l10n.queueFiltersSubtitle,
+        resetLabel: l10n.queueFiltersReset,
+        onReset: _draft.isActive
+            ? () => setState(() => _draft = QueueFilter.none)
+            : null,
+        applyLabel: l10n.queueFiltersApply,
+        onApply: () => widget.onApply(_draft),
+        onClose: widget.onClose,
+        content: KezinQueueFilterContent(
+          groups: [
+            KezinQueueFilterGroup(
+              title: l10n.queueFilterItemKind,
+              options: [
+                all,
+                for (final kind in QueueItemKind.values)
+                  KezinFilterOption(id: kind.name, label: kind.label(l10n)),
+              ],
+              selectedId: _draft.itemKind?.name ?? _all,
+              onSelected: (id) => _change(
+                itemKind: QueueItemKind.values.asNameMap()[id],
+                clearItemKind: id == _all,
+              ),
             ),
-          ),
-          KezinQueueFilterGroup(
-            title: l10n.queueFilterCaseKind,
-            options: [
-              all,
-              for (final kind in ReportCaseKind.values)
-                KezinFilterOption(id: kind.name, label: kind.label(l10n)),
-            ],
-            selectedId: _draft.caseKind?.name ?? _all,
-            onSelected: (id) => _change(
-              caseKind: ReportCaseKind.values.asNameMap()[id],
-              clearCaseKind: id == _all,
+            KezinQueueFilterGroup(
+              title: l10n.queueFilterCaseKind,
+              options: [
+                all,
+                for (final kind in ReportCaseKind.values)
+                  KezinFilterOption(id: kind.name, label: kind.label(l10n)),
+              ],
+              selectedId: _draft.caseKind?.name ?? _all,
+              onSelected: (id) => _change(
+                caseKind: ReportCaseKind.values.asNameMap()[id],
+                clearCaseKind: id == _all,
+              ),
             ),
-          ),
-          KezinQueueFilterGroup(
-            title: l10n.queueFilterSeverity,
-            options: [
-              all,
-              for (final severity in ReportSeverity.values)
+            KezinQueueFilterGroup(
+              title: l10n.queueFilterSeverity,
+              options: [
+                all,
+                for (final severity in ReportSeverity.values)
+                  KezinFilterOption(
+                    id: severity.name,
+                    label: severity.name.toUpperCase(),
+                    semanticLabel: severity.spoken(l10n),
+                  ),
+              ],
+              selectedId: _draft.severity?.name ?? _all,
+              onSelected: (id) => _change(
+                severity: ReportSeverity.values.asNameMap()[id],
+                clearSeverity: id == _all,
+              ),
+            ),
+            KezinQueueFilterGroup(
+              title: l10n.queueFilterStatus,
+              options: [
+                all,
+                for (final status in ReportCaseStatus.values)
+                  KezinFilterOption(id: status.name, label: status.label(l10n)),
+              ],
+              selectedId: _draft.status?.name ?? _all,
+              onSelected: (id) => _change(
+                status: ReportCaseStatus.values.asNameMap()[id],
+                clearStatus: id == _all,
+              ),
+            ),
+            KezinQueueFilterGroup(
+              title: l10n.queueFilterAssignee,
+              options: [
                 KezinFilterOption(
-                  id: severity.name,
-                  label: severity.name.toUpperCase(),
+                  id: QueueAssigneeFilter.anyone.name,
+                  label: l10n.queueFilterAssigneeAnyone,
                 ),
-            ],
-            selectedId: _draft.severity?.name ?? _all,
-            onSelected: (id) => _change(
-              severity: ReportSeverity.values.asNameMap()[id],
-              clearSeverity: id == _all,
-            ),
-          ),
-          KezinQueueFilterGroup(
-            title: l10n.queueFilterStatus,
-            options: [
-              all,
-              for (final status in ReportCaseStatus.values)
-                KezinFilterOption(id: status.name, label: status.label(l10n)),
-            ],
-            selectedId: _draft.status?.name ?? _all,
-            onSelected: (id) => _change(
-              status: ReportCaseStatus.values.asNameMap()[id],
-              clearStatus: id == _all,
-            ),
-          ),
-          KezinQueueFilterGroup(
-            title: l10n.queueFilterAssignee,
-            options: [
-              KezinFilterOption(
-                id: QueueAssigneeFilter.anyone.name,
-                label: l10n.queueFilterAssigneeAnyone,
+                KezinFilterOption(
+                  id: QueueAssigneeFilter.me.name,
+                  label: l10n.queueFilterAssigneeMe,
+                ),
+                KezinFilterOption(
+                  id: QueueAssigneeFilter.unassigned.name,
+                  label: l10n.queueFilterAssigneeUnassigned,
+                ),
+              ],
+              selectedId: _draft.assignee.name,
+              onSelected: (id) => _change(
+                assignee:
+                    QueueAssigneeFilter.values.asNameMap()[id] ??
+                    QueueAssigneeFilter.anyone,
               ),
-              KezinFilterOption(
-                id: QueueAssigneeFilter.me.name,
-                label: l10n.queueFilterAssigneeMe,
-              ),
-              KezinFilterOption(
-                id: QueueAssigneeFilter.unassigned.name,
-                label: l10n.queueFilterAssigneeUnassigned,
-              ),
-            ],
-            selectedId: _draft.assignee.name,
-            onSelected: (id) => _change(
-              assignee:
-                  QueueAssigneeFilter.values.asNameMap()[id] ??
-                  QueueAssigneeFilter.anyone,
             ),
-          ),
-        ],
-        overdueOnlyLabel: l10n.queueFilterOverdueOnly,
-        overdueOnly: _draft.overdueOnly,
-        onOverdueOnlyChanged: (value) => _change(overdueOnly: value),
+          ],
+          overdueOnlyLabel: l10n.queueFilterOverdueOnly,
+          overdueOnly: _draft.overdueOnly,
+          onOverdueOnlyChanged: (value) => _change(overdueOnly: value),
+        ),
       ),
     );
   }

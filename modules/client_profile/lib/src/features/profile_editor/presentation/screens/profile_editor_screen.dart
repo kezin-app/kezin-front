@@ -109,7 +109,17 @@ class ProfileEditorScreen extends StatelessWidget implements AutoRouteWrapper {
             }
           },
           child: Scaffold(
-            appBar: KezinAppBar(title: l10n.profileEditTitle),
+            appBar: KezinModalAppBar(
+              title: l10n.profileEditTitle,
+              cancelLabel: l10n.profileEditorCancel,
+              confirmLabel: l10n.profileEditorDone,
+              confirmLoading: saving,
+              onConfirm: state.dirty && draft != null
+                  ? () => context.read<ProfileEditorBloc>().add(
+                      const ProfileEditorEvent.saved(),
+                    )
+                  : null,
+            ),
             body: SafeArea(
               child: switch ((data, draft)) {
                 (final ProfileEditorData data, final draft?) =>
@@ -117,11 +127,7 @@ class ProfileEditorScreen extends StatelessWidget implements AutoRouteWrapper {
                     data: data,
                     draft: draft,
                     saving: saving,
-                    dirty: state.dirty,
                     nameError: state.saveFailure?.displayNameMessage(context),
-                    onSave: () => context.read<ProfileEditorBloc>().add(
-                      const ProfileEditorEvent.saved(),
-                    ),
                   ),
                 _ => ProfileEditorLoadState(
                   failure: switch (state.loadStatus) {

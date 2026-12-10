@@ -490,7 +490,13 @@ void main() {
       expect(find.byType(KezinLocationCard), findsNWidgets(2));
       // Search and filters stay above.
       expect(find.byType(FeedSearchEntry), findsOneWidget);
-      expect(text('Filters'), findsOneWidget);
+      expect(
+        find.byWidgetPredicate(
+          (widget) =>
+              widget is KezinIconButton && widget.semanticLabel == 'Filters',
+        ),
+        findsOneWidget,
+      );
 
       await tester.tap(text('Create an event here').first);
       expect(created, ['p-1']);

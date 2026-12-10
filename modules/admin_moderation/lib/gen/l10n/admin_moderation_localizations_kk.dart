@@ -817,6 +817,11 @@ class AdminModerationLocalizationsKk extends AdminModerationLocalizations {
       '12 айдағы бір деңгейдегі екі шара келесі өтінішті бір деңгейге көтереді.';
 
   @override
+  String severitySpoken(int level) {
+    return 'Ауырлық деңгейі $level';
+  }
+
+  @override
   String get caseTriageGroupLabel => 'Ауырлық';
 
   @override

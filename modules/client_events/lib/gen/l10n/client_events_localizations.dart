@@ -368,6 +368,24 @@ abstract class ClientEventsLocalizations {
   /// **'Where'**
   String get eventPageWhereTitle;
 
+  /// Section title of the catalog place card.
+  ///
+  /// In en, this message translates to:
+  /// **'Event place'**
+  String get eventPagePlaceTitle;
+
+  /// Section title of the meeting point map.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting point'**
+  String get eventPageMeetingPointTitle;
+
+  /// Organizer name with the author role.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · event author'**
+  String eventPageOrganizerNameRole(String name);
+
   /// Meeting Point label of the map.
   ///
   /// In en, this message translates to:
@@ -595,6 +613,42 @@ abstract class ClientEventsLocalizations {
   /// In en, this message translates to:
   /// **'By approval'**
   String get eventEditorJoinApproval;
+
+  /// What the Open option means.
+  ///
+  /// In en, this message translates to:
+  /// **'People join right away while there are seats.'**
+  String get eventEditorJoinOpenDescription;
+
+  /// What the By approval option means.
+  ///
+  /// In en, this message translates to:
+  /// **'You confirm each participant.'**
+  String get eventEditorJoinApprovalDescription;
+
+  /// Heading of the date and time fields.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get eventEditorSectionWhen;
+
+  /// Heading of the place fields.
+  ///
+  /// In en, this message translates to:
+  /// **'Where'**
+  String get eventEditorSectionWhere;
+
+  /// Heading of the capacity, join and restriction fields.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can join'**
+  String get eventEditorSectionWho;
+
+  /// Heading of the optional fields.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional'**
+  String get eventEditorSectionExtra;
 
   /// Explains rule A5 (BRQ-04 A5, AC3).
   ///

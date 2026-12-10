@@ -5,16 +5,26 @@ import 'package:flutter/foundation.dart';
 /// the [label] it shows.
 @immutable
 class KezinFilterOption {
-  const KezinFilterOption({required this.id, required this.label})
-    : assert(label != '', 'A filter option needs a label');
+  const KezinFilterOption({
+    required this.id,
+    required this.label,
+    this.semanticLabel,
+  }) : assert(label != '', 'A filter option needs a label');
 
   final String id;
   final String label;
 
-  @override
-  bool operator ==(Object other) =>
-      other is KezinFilterOption && other.id == id && other.label == label;
+  /// What a screen reader says instead of [label], for a short code such
+  /// as `S1`; null reads [label].
+  final String? semanticLabel;
 
   @override
-  int get hashCode => Object.hash(id, label);
+  bool operator ==(Object other) =>
+      other is KezinFilterOption &&
+      other.id == id &&
+      other.label == label &&
+      other.semanticLabel == semanticLabel;
+
+  @override
+  int get hashCode => Object.hash(id, label, semanticLabel);
 }

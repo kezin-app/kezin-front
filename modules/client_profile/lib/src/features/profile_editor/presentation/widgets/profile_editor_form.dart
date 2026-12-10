@@ -7,14 +7,12 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The fields of the profile editor and its Save button.
+/// The fields of the profile editor; Save is in the app bar.
 class ProfileEditorForm extends StatefulWidget {
   const ProfileEditorForm({
     required this.data,
     required this.draft,
     required this.saving,
-    required this.dirty,
-    required this.onSave,
     this.nameError,
     super.key,
   });
@@ -22,9 +20,7 @@ class ProfileEditorForm extends StatefulWidget {
   final ProfileEditorData data;
   final EditableProfile draft;
   final bool saving;
-  final bool dirty;
   final String? nameError;
-  final VoidCallback onSave;
 
   /// The language chips, in the order of the own profile.
   static const languageCodes = ['ru', 'kk', 'en', 'other'];
@@ -44,11 +40,25 @@ class _ProfileEditorFormState extends State<ProfileEditorForm> {
     super.dispose();
   }
 
+  /// Sends one toggle event for every value that was added or removed.
+  void _toggleChanged({
+    required List<String> before,
+    required List<String> after,
+    required ProfileEditorEvent Function(String value, {required bool selected})
+    toEvent,
+  }) {
+    final bloc = context.read<ProfileEditorBloc>();
+    for (final value in after.where((value) => !before.contains(value))) {
+      bloc.add(toEvent(value, selected: true));
+    }
+    for (final value in before.where((value) => !after.contains(value))) {
+      bloc.add(toEvent(value, selected: false));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final text = context.kezinText;
-    final scheme = context.kezinColors;
     final bloc = context.read<ProfileEditorBloc>();
     final draft = widget.draft;
     final languageLabels = {
@@ -82,6 +92,57 @@ class _ProfileEditorFormState extends State<ProfileEditorForm> {
             textInputAction: TextInputAction.done,
             onChanged: (name) => bloc.add(ProfileEditorEvent.nameChanged(name)),
           ),
+          if (widget.data.categories.isNotEmpty) ...[
+            const SizedBox(height: KezinSpacing.spacing24),
+            KezinMultiSelect<String>(
+              label: l10n.profileEditorInterestsTitle,
+              addLabel: l10n.profileEditorAdd,
+              doneLabel: l10n.profileEditorDone,
+              useRootNavigator: true,
+              options: [
+                for (final category in widget.data.categories)
+                  KezinSelectOption(value: category.id, label: category.name),
+              ],
+              values: draft.interestIds,
+              onChanged: widget.saving
+                  ? null
+                  : (ids) => _toggleChanged(
+                      before: draft.interestIds,
+                      after: ids,
+                      toEvent: (id, {required selected}) =>
+                          ProfileEditorEvent.interestToggled(
+                            id: id,
+                            selected: selected,
+                          ),
+                    ),
+            ),
+          ],
+          const SizedBox(height: KezinSpacing.spacing24),
+          KezinMultiSelect<String>(
+            label: l10n.profileEditorLanguagesTitle,
+            addLabel: l10n.profileEditorAdd,
+            doneLabel: l10n.profileEditorDone,
+            useRootNavigator: true,
+            options: [
+              for (final code in ProfileEditorForm.languageCodes)
+                KezinSelectOption(
+                  value: code,
+                  label: languageLabels[code] ?? code,
+                ),
+            ],
+            values: draft.languages,
+            onChanged: widget.saving
+                ? null
+                : (codes) => _toggleChanged(
+                    before: draft.languages,
+                    after: codes,
+                    toEvent: (code, {required selected}) =>
+                        ProfileEditorEvent.languageToggled(
+                          code: code,
+                          selected: selected,
+                        ),
+                  ),
+          ),
           const SizedBox(height: KezinSpacing.spacing24),
           KezinSelectField<String>(
             label: l10n.profileEditorCityLabel,
@@ -99,60 +160,6 @@ class _ProfileEditorFormState extends State<ProfileEditorForm> {
                       bloc.add(ProfileEditorEvent.cityChanged(cityId));
                     }
                   },
-          ),
-          if (widget.data.categories.isNotEmpty) ...[
-            const SizedBox(height: KezinSpacing.spacing24),
-            Text(
-              l10n.profileEditorInterestsTitle,
-              style: text.titleMedium?.copyWith(color: scheme.onSurface),
-            ),
-            const SizedBox(height: KezinSpacing.spacing8),
-            Wrap(
-              spacing: KezinSpacing.spacing8,
-              runSpacing: KezinSpacing.spacing8,
-              children: [
-                for (final category in widget.data.categories)
-                  KezinFilterChip(
-                    label: category.name,
-                    selected: draft.interestIds.contains(category.id),
-                    onSelected: (selected) => bloc.add(
-                      ProfileEditorEvent.interestToggled(
-                        id: category.id,
-                        selected: selected,
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ],
-          const SizedBox(height: KezinSpacing.spacing24),
-          Text(
-            l10n.profileEditorLanguagesTitle,
-            style: text.titleMedium?.copyWith(color: scheme.onSurface),
-          ),
-          const SizedBox(height: KezinSpacing.spacing8),
-          Wrap(
-            spacing: KezinSpacing.spacing8,
-            runSpacing: KezinSpacing.spacing8,
-            children: [
-              for (final code in ProfileEditorForm.languageCodes)
-                KezinFilterChip(
-                  label: languageLabels[code] ?? code,
-                  selected: draft.languages.contains(code),
-                  onSelected: (selected) => bloc.add(
-                    ProfileEditorEvent.languageToggled(
-                      code: code,
-                      selected: selected,
-                    ),
-                  ),
-                ),
-            ],
-          ),
-          const SizedBox(height: KezinSpacing.spacing32),
-          KezinButton(
-            label: l10n.profileEditorSave,
-            loading: widget.saving,
-            onPressed: widget.dirty && !widget.saving ? widget.onSave : null,
           ),
         ],
       ),

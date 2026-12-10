@@ -22,6 +22,7 @@ class KezinChipFrame extends StatelessWidget {
     this.inMutuallyExclusiveGroup = false,
     this.expanded,
     this.focusNode,
+    this.semanticLabel,
     super.key,
   });
 
@@ -47,6 +48,10 @@ class KezinChipFrame extends StatelessWidget {
   /// Whether the list the chip opens is showing; null when it opens none.
   final bool? expanded;
   final FocusNode? focusNode;
+
+  /// What a screen reader says instead of [label], for a short code such
+  /// as `S1`; null reads [label].
+  final String? semanticLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -82,6 +87,7 @@ class KezinChipFrame extends StatelessWidget {
             Flexible(
               child: Text(
                 label,
+                semanticsLabel: semanticLabel,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: context.kezinText.labelLarge?.copyWith(

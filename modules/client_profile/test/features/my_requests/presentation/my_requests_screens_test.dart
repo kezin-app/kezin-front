@@ -199,7 +199,13 @@ void main() {
       );
 
       expect(find.text('No active requests'), findsOneWidget);
-      expect(find.textContaining('data exports'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(KezinAnswerPage),
+          matching: find.textContaining('data exports'),
+        ),
+        findsOneWidget,
+      );
     });
 
     testWidgets('a failed reload keeps the list and notes the connection', (

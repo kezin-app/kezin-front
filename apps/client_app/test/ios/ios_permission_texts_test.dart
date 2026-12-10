@@ -6,9 +6,10 @@ import 'package:flutter_test/flutter_test.dart';
 /// BRQ-14): each `NS*UsageDescription` key of `Info.plist` is translated in
 /// `<lang>.lproj/InfoPlist.strings`, and the languages are declared.
 void main() {
+  final ios = _iosRunner();
   const languages = ['en', 'ru', 'kk'];
   const banned = ['проверено', 'безопасно', 'checked'];
-  final plist = File('ios/Runner/Info.plist').readAsStringSync();
+  final plist = File('${ios.path}/Info.plist').readAsStringSync();
   final keys = RegExp(
     r'<key>(NS\w+UsageDescription)</key>',
   ).allMatches(plist).map((m) => m[1] ?? '').toList();
@@ -20,7 +21,7 @@ void main() {
   for (final language in languages) {
     group(language, () {
       final strings = File(
-        'ios/Runner/$language.lproj/InfoPlist.strings',
+        '${ios.path}/$language.lproj/InfoPlist.strings',
       ).readAsStringSync();
 
       test('translates every usage description', () {
@@ -38,10 +39,23 @@ void main() {
       test('is declared in Info.plist and the Runner project', () {
         expect(plist, contains('<string>$language</string>'));
         expect(
-          File('ios/Runner.xcodeproj/project.pbxproj').readAsStringSync(),
+          File('${ios.parent.path}/Runner.xcodeproj/project.pbxproj')
+              .readAsStringSync(),
           contains('path = $language.lproj/InfoPlist.strings'),
         );
       });
     });
   }
+}
+
+/// `ios/Runner` of this package, whether the test runs from the package
+/// folder or from the repository root (`tool/scripts/run_all_tests.sh`).
+Directory _iosRunner() {
+  for (final root in ['.', 'apps/client_app']) {
+    final runner = Directory('$root/ios/Runner');
+    if (File('${runner.path}/Info.plist').existsSync()) return runner;
+  }
+  throw StateError(
+    'ios/Runner/Info.plist not found from ${Directory.current.path}',
+  );
 }

@@ -38,6 +38,7 @@ class QueueRowMapper {
       severityLabel: severity == null
           ? l10n.queueNoSeverity
           : severity.name.toUpperCase(),
+      severitySemanticLabel: severity?.spoken(l10n),
       statusLabel: item.status.label(l10n),
       reportsCount: item.reportsCount,
       assigneeLabel: item.assignee?.displayName ?? l10n.queueUnassigned,

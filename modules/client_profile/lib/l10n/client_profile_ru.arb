@@ -268,5 +268,15 @@
         "type": "String"
       }
     }
-  }
+  },
+  "profileEditorCancel": "Отмена",
+  "profileEditorDone": "Готово",
+  "profileEditorAdd": "Добавить",
+  "myRequestsIntro": "Всё, что ждёт ответа: апелляции, заявки на встречи, выгрузка данных и жалобы.",
+  "dataExportContentsHeader": "Что будет в файле",
+  "dataExportContentProfile": "Профиль и согласия",
+  "dataExportContentEvents": "Встречи",
+  "dataExportContentMessages": "Ваши сообщения",
+  "dataExportContentReports": "Ваши жалобы",
+  "dataExportContentsFooter": "Данных других людей в файле не будет."
 }

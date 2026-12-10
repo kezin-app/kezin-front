@@ -198,17 +198,18 @@ class IncidentFacts extends StatelessWidget {
         ),
         KezinCaseSection(
           title: l10n.incidentFactDescription,
-          child: SelectableText(
-            incident.description,
-            style: context.kezinText.bodyMedium,
+          child: SelectionArea(
+            child: Text(
+              incident.description,
+              style: context.kezinText.bodyMedium,
+            ),
           ),
         ),
         if (consequences != null)
           KezinCaseSection(
             title: l10n.incidentFactConsequences,
-            child: SelectableText(
-              consequences,
-              style: context.kezinText.bodyMedium,
+            child: SelectionArea(
+              child: Text(consequences, style: context.kezinText.bodyMedium),
             ),
           ),
       ],

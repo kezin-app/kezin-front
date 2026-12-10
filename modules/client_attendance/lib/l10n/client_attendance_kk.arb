@@ -4,6 +4,7 @@
   "eventQrHint": "Бұл кодты кездесу орнында қатысушыларға көрсетіңіз.",
   "eventQrMarked": "Белгіленді: {marked} / {total}",
   "eventQrWindow": "Код {from} бастап {to} дейін жарамды.",
+  "eventQrMarkManually": "Қолмен белгілеу",
   "eventQrNotYetValid": "Код әлі жарамды емес.",
   "eventQrExpired": "Кодтың мерзімі аяқталды.",
   "eventQrLoadingTitle": "Код жүктелуде",

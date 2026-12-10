@@ -14,6 +14,7 @@ class RegistrationStepLayout extends StatelessWidget {
     required this.children,
     required this.action,
     this.onBack,
+    this.spacing = KezinSpacing.spacing24,
     super.key,
   });
 
@@ -30,6 +31,9 @@ class RegistrationStepLayout extends StatelessWidget {
   /// Replaces the default back of the app bar (the first step closes the
   /// whole flow).
   final VoidCallback? onBack;
+
+  /// The gap between the blocks (Figma 24; the profile step uses 16).
+  final double spacing;
 
   @override
   Widget build(BuildContext context) {
@@ -48,17 +52,15 @@ class RegistrationStepLayout extends StatelessWidget {
           children: [
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.all(KezinSpacing.spacing16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: KezinSpacing.spacing16,
+                  vertical: KezinSpacing.spacing24,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: KezinSpacing.spacing16,
+                  spacing: spacing,
                   children: [
-                    Text(
-                      l10n.registrationStep(step, steps),
-                      style: text.labelLarge?.copyWith(
-                        color: scheme.onSurfaceVariant,
-                      ),
-                    ),
+                    KezinStepIndicator(count: steps, currentIndex: step - 1),
                     Semantics(
                       header: true,
                       child: Text(
@@ -80,7 +82,12 @@ class RegistrationStepLayout extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.all(KezinSpacing.spacing16),
+              padding: const EdgeInsets.fromLTRB(
+                KezinSpacing.spacing16,
+                0,
+                KezinSpacing.spacing16,
+                KezinSpacing.spacing24,
+              ),
               child: action,
             ),
           ],

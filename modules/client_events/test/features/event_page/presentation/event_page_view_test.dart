@@ -164,7 +164,7 @@ void main() {
       answer(Right(eventDetail()));
       await pump(tester);
 
-      expect(text('Aida Nur'), findsOneWidget);
+      expect(text('Aida Nur · event author'), findsOneWidget);
       expect(
         text('6 events posted · 11 attended · Attendance 80 %'),
         findsOneWidget,

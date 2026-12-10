@@ -12,7 +12,8 @@ import 'package:shared/src/common/presentation/widgets/internal/kezin_product_fa
 /// Row padding 8, gap 4 on `Surface` under an `Outline Variant` line: the
 /// input pill (`Surface Container High`, Corner/Full, padding 12 · 16,
 /// `body/large`, grows to [maxLines] lines) named by [placeholder], and
-/// the `Primary` send button (Arrow Forward, mirrored in RTL), enabled only
+/// the `Primary` send button (Figma node `61243:4907`: an upward chevron,
+/// `Expand Less`, the same in both directions), enabled only
 /// while [enabled], not [sending], [controller] holds non-blank text and
 /// [onSend] is given. On the web and desktop, Enter sends (same gate) and
 /// Shift+Enter starts a new line; on phones Enter is a new line.
@@ -178,14 +179,11 @@ class _KezinMessageComposerState extends State<KezinMessageComposer> {
         ),
         ListenableBuilder(
           listenable: widget.controller,
-          builder: (context, _) => Transform.flip(
-            flipX: Directionality.of(context) == TextDirection.rtl,
-            child: KezinIconButton(
-              icon: KezinIcons.arrowForward,
-              semanticLabel: context.l10n.messageSend,
-              loading: widget.sending,
-              onPressed: _canSend ? _send : null,
-            ),
+          builder: (context, _) => KezinIconButton(
+            icon: KezinIcons.expandLess,
+            semanticLabel: context.l10n.messageSend,
+            loading: widget.sending,
+            onPressed: _canSend ? _send : null,
           ),
         ),
       ],

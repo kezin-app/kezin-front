@@ -703,4 +703,36 @@ class ClientProfileLocalizationsKk extends ClientProfileLocalizations {
   String publicProfileBlock(String name) {
     return 'Бұғаттау: $name';
   }
+
+  @override
+  String get profileEditorCancel => 'Бас тарту';
+
+  @override
+  String get profileEditorDone => 'Дайын';
+
+  @override
+  String get profileEditorAdd => 'Қосу';
+
+  @override
+  String get myRequestsIntro =>
+      'Жауап күтіп тұрғанның бәрі: апелляциялар, кездесуге өтінімдер, деректерді жүктеп алу және шағымдар.';
+
+  @override
+  String get dataExportContentsHeader => 'Файлда не болады';
+
+  @override
+  String get dataExportContentProfile => 'Профиль және келісімдер';
+
+  @override
+  String get dataExportContentEvents => 'Кездесулер';
+
+  @override
+  String get dataExportContentMessages => 'Сіздің хабарламаларыңыз';
+
+  @override
+  String get dataExportContentReports => 'Сіздің шағымдарыңыз';
+
+  @override
+  String get dataExportContentsFooter =>
+      'Файлда басқа адамдардың деректері болмайды.';
 }

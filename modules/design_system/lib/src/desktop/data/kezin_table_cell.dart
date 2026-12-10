@@ -26,16 +26,23 @@ enum KezinTableCellKind { text, date, user, status, actions, custom }
 /// - [KezinTableCell.custom]: any content with the default padding.
 class KezinTableCell extends StatelessWidget {
   /// `Kind=Text`.
-  const KezinTableCell.text(String this.value, {super.key})
-    : kind = KezinTableCellKind.text,
-      secondary = null,
-      image = null,
-      child = null,
-      actions = const [];
+  ///
+  /// [semanticLabel] is what a screen reader says instead of [value], for a
+  /// short code such as `S1`.
+  const KezinTableCell.text(
+    String this.value, {
+    this.semanticLabel,
+    super.key,
+  }) : kind = KezinTableCellKind.text,
+       secondary = null,
+       image = null,
+       child = null,
+       actions = const [];
 
   /// `Kind=Date`.
   const KezinTableCell.date(String this.value, {super.key})
-    : kind = KezinTableCellKind.date,
+    : semanticLabel = null,
+      kind = KezinTableCellKind.date,
       secondary = null,
       image = null,
       child = null,
@@ -48,13 +55,15 @@ class KezinTableCell extends StatelessWidget {
     this.secondary,
     this.image,
     super.key,
-  }) : kind = KezinTableCellKind.user,
+  }) : semanticLabel = null,
+       kind = KezinTableCellKind.user,
        child = null,
        actions = const [];
 
   /// `Kind=Status`.
   const KezinTableCell.status(Widget this.child, {super.key})
-    : kind = KezinTableCellKind.status,
+    : semanticLabel = null,
+      kind = KezinTableCellKind.status,
       value = null,
       secondary = null,
       image = null,
@@ -62,7 +71,8 @@ class KezinTableCell extends StatelessWidget {
 
   /// `Kind=Actions`.
   const KezinTableCell.actions(this.actions, {super.key})
-    : kind = KezinTableCellKind.actions,
+    : semanticLabel = null,
+      kind = KezinTableCellKind.actions,
       value = null,
       secondary = null,
       image = null,
@@ -70,7 +80,8 @@ class KezinTableCell extends StatelessWidget {
 
   /// Any other content.
   const KezinTableCell.custom(Widget this.child, {super.key})
-    : kind = KezinTableCellKind.custom,
+    : semanticLabel = null,
+      kind = KezinTableCellKind.custom,
       value = null,
       secondary = null,
       image = null,
@@ -93,6 +104,9 @@ class KezinTableCell extends StatelessWidget {
   /// Buttons of the Actions kind.
   final List<Widget> actions;
 
+  /// `Kind=Text` only: read instead of the value.
+  final String? semanticLabel;
+
   @override
   Widget build(BuildContext context) {
     final scheme = context.kezinColors;
@@ -103,6 +117,7 @@ class KezinTableCell extends StatelessWidget {
     final content = switch (kind) {
       KezinTableCellKind.text => Text(
         value,
+        semanticsLabel: semanticLabel,
         style: primary,
       ),
       KezinTableCellKind.date => Text(value, style: primary),

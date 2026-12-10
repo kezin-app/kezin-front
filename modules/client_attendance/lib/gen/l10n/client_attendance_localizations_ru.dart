@@ -39,6 +39,9 @@ class ClientAttendanceLocalizationsRu extends ClientAttendanceLocalizations {
   }
 
   @override
+  String get eventQrMarkManually => 'Отметить вручную';
+
+  @override
   String get eventQrNotYetValid => 'Код пока не действует.';
 
   @override
