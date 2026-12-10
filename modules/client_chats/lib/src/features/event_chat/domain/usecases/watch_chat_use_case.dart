@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:client_chats/src/features/event_chat/domain/entities/chat_live_event.dart';
 import 'package:client_chats/src/features/event_chat/domain/entities/chat_message.dart';
 import 'package:client_chats/src/features/event_chat/domain/repositories/chat_repository.dart';
@@ -38,22 +40,47 @@ class WatchChatUseCase
   final ChatUnreadTracker _unread;
 
   @override
-  StreamEither<ChatLiveEvent> connect(WatchChatParams params) async* {
-    await for (final item in _socket.watch(params.chatId)) {
+  StreamEither<ChatLiveEvent> connect(WatchChatParams params) {
+    // Not an `async*` generator: a cancel of one that waits for the next
+    // socket frame only completes at that frame, so a closed chat would keep
+    // its socket subscription until the server happened to send something.
+    late final StreamController<Either<Failure, ChatLiveEvent>> controller;
+    StreamSubscription<Either<Failure, ChatLiveEvent>>? subscription;
+    var queue = Future<void>.value();
+
+    Future<void> handle(Either<Failure, ChatLiveEvent> item) async {
+      if (controller.isClosed) return;
       final event = item.fold<ChatLiveEvent?>((_) => null, (event) => event);
       if (event is ChatLiveUnreadChanged) {
         _unread.setCount(event.eventId, event.unreadCount);
       }
-      yield item;
+      controller.add(item);
       if (event is ChatLiveConnected) {
         final missed = await _catchUp(params);
-        if (missed.isNotEmpty) yield Right(ChatLiveCaughtUp(missed));
+        if (missed.isNotEmpty && !controller.isClosed) {
+          controller.add(Right(ChatLiveCaughtUp(missed)));
+        }
       }
       if (event is ChatLiveMembershipRevoked ||
           event is ChatLiveAccountRestricted) {
-        return;
+        unawaited(controller.close());
       }
     }
+
+    controller = StreamController<Either<Failure, ChatLiveEvent>>(
+      onListen: () {
+        subscription = _socket
+            .watch(params.chatId)
+            .listen(
+              // One frame at a time: the catch-up of a connect finishes
+              // before the next frame is handled.
+              (item) => queue = queue.then((_) => handle(item)),
+              onDone: () => unawaited(queue.then((_) => controller.close())),
+            );
+      },
+      onCancel: () => subscription?.cancel(),
+    );
+    return controller.stream;
   }
 
   // The listener's cancel releases the socket.

@@ -18,12 +18,7 @@ class ChatMessageList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final messages = state.messages;
-    if (messages.isEmpty) {
-      return KezinStateView(
-        title: context.l10n.chatEmptyTitle,
-        description: context.l10n.chatEmptyDescription,
-      );
-    }
+    if (messages.isEmpty) return const _EmptyChat();
     return NotificationListener<ScrollNotification>(
       onNotification: (notification) {
         final metrics = notification.metrics;
@@ -60,4 +55,25 @@ class ChatMessageList extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The empty chat. It scrolls, so a composer grown by a long draft or large
+/// text leaves it room to overflow nowhere.
+class _EmptyChat extends StatelessWidget {
+  const _EmptyChat();
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) => SingleChildScrollView(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: constraints.maxHeight),
+        child: Center(
+          child: KezinStateView(
+            title: context.l10n.chatEmptyTitle,
+            description: context.l10n.chatEmptyDescription,
+          ),
+        ),
+      ),
+    ),
+  );
 }
