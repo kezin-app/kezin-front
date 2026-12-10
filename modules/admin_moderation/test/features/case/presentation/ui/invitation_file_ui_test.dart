@@ -4,7 +4,6 @@ import 'package:admin_moderation/src/features/case/domain/entities/invitation_fi
 import 'package:admin_moderation/src/features/case/presentation/extensions/invitation_file_labels_x.dart';
 import 'package:admin_test_support/admin_test_support.dart';
 import 'package:admin_test_support/src/admin_moderation/features/case/data/datasources/fake_invitation_file_remote_data_source.dart';
-import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/admin_navigation.dart';
@@ -191,7 +190,10 @@ void main() {
   }
 
   group('the decision dialog', () {
-    Future<void> openDecision(WidgetTester tester, {String id = 'file-1'}) async {
+    Future<void> openDecision(
+      WidgetTester tester, {
+      String id = 'file-1',
+    }) async {
       await openFile(tester, id, size: tallContent);
       await tester.tap(buttonLabelled(_l10n.inviteFileDecideButton));
       await settleAdmin(tester);
@@ -325,7 +327,9 @@ void main() {
       final router = await openGroup(tester, 'group-1');
       await tester.tap(find.text('C-2026-0460'));
       await settleAdmin(tester);
-      expect(router.openedPaths, [AdminModerationPaths.caseOf('case-group-1-1')]);
+      expect(router.openedPaths, [
+        AdminModerationPaths.caseOf('case-group-1-1'),
+      ]);
     });
 
     testWidgets('a group with no member says so', (tester) async {

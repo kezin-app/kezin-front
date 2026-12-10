@@ -8,10 +8,6 @@ import 'package:admin_test_support/src/admin_moderation/common/data/fakes/fake_i
 import 'package:admin_test_support/src/admin_moderation/common/data/fakes/fake_police_reports.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
-import 'package:design_system/ui_desktop.dart';
-import 'package:auto_route/auto_route.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shared/shared.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/admin_navigation.dart';
@@ -109,48 +105,18 @@ Future<AdminFakeEnvironment> startAs(AdminStaffRole role) async {
   return environment;
 }
 
-/// Pumps the real screen at [path] like `pumpAdminRoutes`, with the Scaffold
-/// the shell gives every screen: snackbars need one.
 Future<AdminTestRouter> _pump(
   WidgetTester tester,
   String path, {
   required Locale locale,
   required Size size,
-}) async {
-  tester.view.physicalSize = size;
-  tester.view.devicePixelRatio = 1;
-  addTearDown(tester.view.reset);
-  final router = AdminTestRouter(adminModerationRoutes);
-  addTearDown(router.dispose);
-  final badges = AdminSectionBadges();
-  addTearDown(badges.dispose);
-  await tester.pumpWidget(
-    MultiRepositoryProvider(
-      providers: [
-        RepositoryProvider.value(
-          value: AdminPathOpener((opened) {
-            router.openedPaths.add(opened);
-            return router.navigatePath(opened);
-          }),
-        ),
-        RepositoryProvider.value(value: badges),
-      ],
-      child: MaterialApp.router(
-        theme: KezinTheme.light(),
-        locale: locale,
-        localizationsDelegates: adminTestLocalizationsDelegates,
-        supportedLocales: adminTestLocales,
-        builder: (context, child) => Scaffold(body: child),
-        routerConfig: router.config(
-          includePrefixMatches: true,
-          deepLinkBuilder: (_) => DeepLink.path(path),
-        ),
-      ),
-    ),
-  );
-  await tester.pump();
-  return router;
-}
+}) => pumpAdminRoutes(
+  tester,
+  routes: adminModerationRoutes,
+  path: path,
+  locale: locale,
+  size: size,
+);
 
 /// Opens the case [caseId] through the real routes and lets the fakes
 /// answer.

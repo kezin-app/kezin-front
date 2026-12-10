@@ -85,7 +85,6 @@ const _kinds = [
 Set<String> _names(List<_Kind> kinds) => {for (final k in kinds) k.name};
 
 const _appeals = [_appealDecision, _appealReply, _objection];
-const _reviews = [_reviewPilot, _reviewAlways, _reviewFlagged];
 
 /// What each type of case shows a moderator (BRQ-13 S1 step 3, S2, A4, A7,
 /// A10, R3; BRQ-04 S4; BRQ-11 S4).
@@ -116,7 +115,10 @@ List<ShownWhen<String>> _rules(AdminModerationLocalizations l10n) => [
   ShownWhen(
     'the earlier cases of the target owner',
     brq: 'BRQ-13 S1 step 3 (a platform target has no owner)',
-    when: _names([for (final k in _kinds) if (k != _guest) k]),
+    when: _names([
+      for (final k in _kinds)
+        if (k != _guest) k,
+    ]),
     finder: () => find.text(l10n.caseSectionOwnerCases),
   ),
   ShownWhen(
@@ -206,7 +208,10 @@ List<ShownWhen<String>> _rules(AdminModerationLocalizations l10n) => [
   ShownWhen(
     'Apply action',
     brq: 'BRQ-13 S2 (a platform complaint has nothing to act on)',
-    when: _names([for (final k in _kinds) if (k != _guest) k]),
+    when: _names([
+      for (final k in _kinds)
+        if (k != _guest) k,
+    ]),
     finder: () => buttonLabelled(l10n.caseActionApplyButton),
   ),
   ShownWhen(

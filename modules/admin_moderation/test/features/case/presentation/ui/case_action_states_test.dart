@@ -1,7 +1,6 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/case_enums.dart';
 import 'package:admin_moderation/src/features/case/presentation/extensions/case_labels_x.dart';
-import 'package:admin_test_support/admin_test_support.dart';
 import 'package:admin_test_support/src/admin_moderation/common/data/fakes/fake_case_seeding.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -155,6 +154,9 @@ const _rows = [
   ),
 ];
 
+String _offers(_Row row, AdminStaffRole role) =>
+    row.restorable && actingRoles.contains(role) ? 'offers' : 'does not offer';
+
 void main() {
   for (final row in _rows) {
     final name =
@@ -162,7 +164,8 @@ void main() {
         '${row.rejected ? ' (not applied: the target changed)' : ''}';
     for (final role in allRoles) {
       testWidgets(
-        'a $name action is a record and ${row.restorable && actingRoles.contains(role) ? 'offers' : 'does not offer'} '
+        'a $name action is a record and '
+        '${_offers(row, role)} '
         'Restore to ${role.name}',
         (tester) async {
           await startAs(role);

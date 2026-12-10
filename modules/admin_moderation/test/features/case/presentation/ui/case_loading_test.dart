@@ -1,4 +1,3 @@
-import 'package:admin_api/admin_api.dart';
 import 'package:admin_moderation/gen/l10n/admin_moderation_localizations.dart';
 import 'package:admin_moderation/src/common/domain/entities/report_severity.dart';
 import 'package:admin_moderation/src/features/case/domain/entities/moderation_rule.dart';
@@ -11,7 +10,6 @@ import 'package:admin_test_support/src/admin_moderation/features/case/data/datas
 import 'package:admin_test_support/src/admin_moderation/features/case/data/datasources/fake_police_report_remote_data_source.dart';
 import 'package:admin_test_support/src/admin_moderation/features/case/data/datasources/fake_reply_remote_data_source.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared/admin_navigation.dart';
@@ -22,7 +20,8 @@ const _fail = (statusCode: 500, errorCode: 'INTERNAL_ERROR');
 
 AdminModerationLocalizations get _l10n => l10nOf(const Locale('en'));
 
-String _rule(String code) => ModerationRule.byCode(code)!.optionLabel(_l10n);
+String _rule(String code) =>
+    ModerationRule.all.firstWhere((r) => r.code == code).optionLabel(_l10n);
 
 Future<void> _fillAction(
   WidgetTester tester, {
@@ -159,10 +158,12 @@ void main() {
       await tapVisible(tester, buttonLabelled(_l10n.casePoliceRecordButton));
       await settleAdmin(tester);
       await tester.enterText(
-        find.descendant(
-          of: openDialog(),
-          matching: find.byType(EditableText),
-        ).first,
+        find
+            .descendant(
+              of: openDialog(),
+              matching: find.byType(EditableText),
+            )
+            .first,
         'KUI-123',
       );
       await tester.pump();

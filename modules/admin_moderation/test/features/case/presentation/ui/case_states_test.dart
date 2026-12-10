@@ -14,7 +14,7 @@ import 'package:shared/admin_navigation.dart';
 import '../../support/case_ui_support.dart';
 
 final _l10n = l10nOf(const Locale('en'));
-final _calls = () => FakeCallControl.instance;
+FakeCallControl _calls() => FakeCallControl.instance;
 
 Finder _radio(String code) =>
     find.widgetWithText(KezinRadio<ReportSeverity>, code);
@@ -114,7 +114,10 @@ void main() {
         'a snackbar and the status Triaged', (tester) async {
       await startAs(AdminStaffRole.moderator);
       await openCase(tester, SeededCase.report, size: tallContent);
-      expect(isDisabled(tester, buttonLabelled(_l10n.caseTriageSubmit)), isTrue);
+      expect(
+        isDisabled(tester, buttonLabelled(_l10n.caseTriageSubmit)),
+        isTrue,
+      );
       await tester.tap(_radio('S2'));
       await tester.pump();
       await tester.tap(buttonLabelled(_l10n.caseTriageSubmit));

@@ -38,15 +38,19 @@ final _scenarios = <_Scenario>[
     ReportCaseStatus.triaged,
     _none,
   ),
-  _Scenario('triaged S1 without an interim measure', SeededCase.report,
-      ReportCaseStatus.triaged, () {
-    FakeCaseSeeding.status(
-      Seeding.triage,
-      SeededCase.report,
-      AdminReportCaseStatus.triaged,
-      severity: AdminReportSeverity.s1,
-    );
-  }),
+  _Scenario(
+    'triaged S1 without an interim measure',
+    SeededCase.report,
+    ReportCaseStatus.triaged,
+    () {
+      FakeCaseSeeding.status(
+        Seeding.triage,
+        SeededCase.report,
+        AdminReportCaseStatus.triaged,
+        severity: AdminReportSeverity.s1,
+      );
+    },
+  ),
   _Scenario('decided', SeededCase.report, ReportCaseStatus.decided, () {
     FakeCaseSeeding.status(
       Seeding.triage,
