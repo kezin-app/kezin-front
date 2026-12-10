@@ -299,7 +299,7 @@ void main() {
   // misread the rule.
   group('filter panel', () {
     final l10n = _l10n(const Locale('en'));
-    final draft = EventLifecycle.draft;
+    const draft = EventLifecycle.draft;
 
     final close = lookupDesignSystemLocalizations(
       const Locale('en'),
@@ -360,7 +360,7 @@ void main() {
           matching: find.byType(KezinProgress),
         ),
         findsWidgets,
-        reason: 'a new query shows the list\'s own loading state',
+        reason: "a new query shows the list's own loading state",
       );
       FakeCallControl.instance.release(_list);
       await settleAdmin(tester);
