@@ -140,6 +140,20 @@ void main() {
     );
   });
 
+  testWidgets('the kind pill sits at the bottom-start of the media', (
+    tester,
+  ) async {
+    await pumpProduct(tester, _card(picker: false), width: 320);
+    final box = tester.getRect(find.byType(KezinLocationCard));
+    final kind = tester.getRect(find.text('Природа · парк'));
+    // Figma `Top row` is bottom-aligned: the pill ends 8 above the media end.
+    expect(
+      kind.center.dy,
+      greaterThan(box.top + KezinSize.locationCardMedia / 2),
+    );
+    expect(kind.center.dy, lessThan(box.top + KezinSize.locationCardMedia));
+  });
+
   testWidgets('RTL: kind pill and selected mark mirror', (tester) async {
     await pumpProduct(
       tester,
