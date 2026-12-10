@@ -12,9 +12,15 @@ final class UserSearchStartedEvent extends UserSearchEvent {
   const UserSearchStartedEvent();
 }
 
-/// Reload the current page (the retry and refresh buttons).
+/// Reload the current page (the retry and refresh buttons). [fromButton] is
+/// true for the Refresh button: it then shows the progress, not the table.
 final class UserSearchRefreshedEvent extends UserSearchEvent {
-  const UserSearchRefreshedEvent();
+  const UserSearchRefreshedEvent({this.fromButton = false});
+
+  final bool fromButton;
+
+  @override
+  List<Object?> get props => [fromButton];
 }
 
 /// Search for [text]; empty resets the search. Goes back to page one.

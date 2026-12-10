@@ -15,7 +15,9 @@ part 'user_search_state.dart';
 class UserSearchBloc extends Bloc<UserSearchEvent, UserSearchState> {
   UserSearchBloc(this._searchUsersUseCase) : super(const UserSearchState()) {
     on<UserSearchStartedEvent>((event, emit) => _load(emit));
-    on<UserSearchRefreshedEvent>((event, emit) => _load(emit));
+    on<UserSearchRefreshedEvent>(
+      (event, emit) => _load(emit, refreshing: event.fromButton),
+    );
     on<UserSearchSubmittedEvent>(
       (event, emit) => _load(
         emit,
@@ -51,6 +53,7 @@ class UserSearchBloc extends Bloc<UserSearchEvent, UserSearchState> {
     Emitter<UserSearchState> emit, {
     UserSearchQuery? query,
     int? page,
+    bool refreshing = false,
   }) async {
     final id = ++_request;
     final nextQuery = query ?? state.query;
@@ -59,6 +62,7 @@ class UserSearchBloc extends Bloc<UserSearchEvent, UserSearchState> {
     emit(
       state.copyWith(
         status: const StateStatus.loading(),
+        refreshing: refreshing,
         query: nextQuery,
         page: nextPage,
         // Rows of another search never stay under the new one.

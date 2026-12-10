@@ -29,7 +29,14 @@ final class UserProfileReasonChosenEvent extends UserProfileEvent {
   List<Object?> get props => [reason];
 }
 
-/// Read the profile again with the same reason (retry, refresh).
+/// Read the profile again with the same reason (retry, refresh, after an
+/// action). [fromButton] is true for the Refresh button: it then shows the
+/// progress, not a progress line.
 final class UserProfileRefreshedEvent extends UserProfileEvent {
-  const UserProfileRefreshedEvent();
+  const UserProfileRefreshedEvent({this.fromButton = false});
+
+  final bool fromButton;
+
+  @override
+  List<Object?> get props => [fromButton];
 }

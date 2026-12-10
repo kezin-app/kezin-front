@@ -8,6 +8,7 @@ final class UserSearchState extends Equatable {
     this.page = 1,
     this.totalPages = 1,
     this.totalItems = 0,
+    this.refreshing = false,
   });
 
   final StateStatus status;
@@ -22,6 +23,9 @@ final class UserSearchState extends Equatable {
   final int totalPages;
   final int totalItems;
 
+  /// The running reload was asked for by the Refresh button.
+  final bool refreshing;
+
   /// The failure of the last load, if it failed.
   Failure? get failure => switch (status) {
     ErrorStateStatus(:final failure) => failure,
@@ -35,6 +39,7 @@ final class UserSearchState extends Equatable {
     int? page,
     int? totalPages,
     int? totalItems,
+    bool? refreshing,
   }) => UserSearchState(
     status: status ?? this.status,
     users: users ?? this.users,
@@ -42,6 +47,7 @@ final class UserSearchState extends Equatable {
     page: page ?? this.page,
     totalPages: totalPages ?? this.totalPages,
     totalItems: totalItems ?? this.totalItems,
+    refreshing: refreshing ?? false,
   );
 
   @override
@@ -52,5 +58,6 @@ final class UserSearchState extends Equatable {
     page,
     totalPages,
     totalItems,
+    refreshing,
   ];
 }

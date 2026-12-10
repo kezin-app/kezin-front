@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 class UserProfileHeader extends StatelessWidget {
   const UserProfileHeader({
     required this.profile,
+    required this.loading,
     required this.refreshing,
     required this.onRefresh,
     required this.onBack,
@@ -19,6 +20,7 @@ class UserProfileHeader extends StatelessWidget {
   });
 
   final UserProfile profile;
+  final bool loading;
   final bool refreshing;
   final VoidCallback onRefresh;
   final VoidCallback onBack;
@@ -49,7 +51,8 @@ class UserProfileHeader extends StatelessWidget {
           type: KezinButtonType.text,
           size: KezinButtonSize.small,
           expand: false,
-          onPressed: refreshing ? null : onRefresh,
+          loading: loading && refreshing,
+          onPressed: loading && !refreshing ? null : onRefresh,
         ),
         KezinButton(
           label: l10n.profileBack,

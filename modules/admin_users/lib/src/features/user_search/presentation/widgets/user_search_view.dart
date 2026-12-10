@@ -112,7 +112,7 @@ class _UsersTable extends StatelessWidget {
     final filtered = query.status != UserStatusFilter.all;
     return UsersListView(
       users: state.users,
-      loading: loading,
+      loading: loading && !state.refreshing,
       failure: failure,
       searching: query.hasText || filtered,
       onRetry: () => bloc.add(const UserSearchRefreshedEvent()),
@@ -129,9 +129,12 @@ class _UsersTable extends StatelessWidget {
                 KezinButton(
                   label: l10n.usersRefresh,
                   type: KezinButtonType.text,
-                  onPressed: loading
+                  loading: loading && state.refreshing,
+                  onPressed: loading && !state.refreshing
                       ? null
-                      : () => bloc.add(const UserSearchRefreshedEvent()),
+                      : () => bloc.add(
+                          const UserSearchRefreshedEvent(fromButton: true),
+                        ),
                 ),
                 ...links,
               ],

@@ -156,7 +156,7 @@ class StaffAccountsView extends StatelessWidget {
           padding: const EdgeInsets.all(KezinSpacing.spacing24),
           child: KezinTable<StaffAccount>(
             rows: opened?.accounts ?? const [],
-            loading: loading,
+            loading: loading && !state.refreshing,
             empty: KezinTableMessage(
               title: l10n.staffEmptyTitle,
               description: l10n.staffEmptyDescription,
@@ -179,9 +179,12 @@ class StaffAccountsView extends StatelessWidget {
                 KezinButton(
                   label: l10n.usersRefresh,
                   type: KezinButtonType.text,
-                  onPressed: loading
+                  loading: loading && state.refreshing,
+                  onPressed: loading && !state.refreshing
                       ? null
-                      : () => bloc.add(const UserListRefreshedEvent()),
+                      : () => bloc.add(
+                          const UserListRefreshedEvent(fromButton: true),
+                        ),
                 ),
                 KezinButton(
                   label: l10n.profileBack,

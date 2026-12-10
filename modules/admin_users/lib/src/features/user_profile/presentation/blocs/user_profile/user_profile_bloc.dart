@@ -19,7 +19,8 @@ class UserProfileBloc extends Bloc<UserProfileEvent, UserProfileState> {
       (event, emit) => _load(emit, reason: event.reason),
     );
     on<UserProfileRefreshedEvent>(
-      (event, emit) => _load(emit, reason: state.reason),
+      (event, emit) =>
+          _load(emit, reason: state.reason, refreshing: event.fromButton),
     );
   }
 
@@ -46,9 +47,16 @@ class UserProfileBloc extends Bloc<UserProfileEvent, UserProfileState> {
   Future<void> _load(
     Emitter<UserProfileState> emit, {
     required UserAccessReason? reason,
+    bool refreshing = false,
   }) async {
     if (reason == null || state.status.isLoading) return;
-    emit(state.copyWith(status: const StateStatus.loading(), reason: reason));
+    emit(
+      state.copyWith(
+        status: const StateStatus.loading(),
+        reason: reason,
+        refreshing: refreshing,
+      ),
+    );
     final result = await _getUserProfileUseCase(
       UserProfileRequest(
         userId: state.userId,

@@ -7,6 +7,7 @@ final class UserProfileState extends Equatable {
     this.caseId,
     this.reason,
     this.opened,
+    this.refreshing = false,
   });
 
   final StateStatus status;
@@ -21,6 +22,9 @@ final class UserProfileState extends Equatable {
   /// The profile on screen; it stays while a reload runs or fails.
   final OpenedUserProfile? opened;
 
+  /// The running reload was asked for by the Refresh button.
+  final bool refreshing;
+
   /// Whether staff must choose the access reason before anything is read.
   bool get needsReason => reason == null;
 
@@ -33,14 +37,23 @@ final class UserProfileState extends Equatable {
     StateStatus? status,
     UserAccessReason? reason,
     OpenedUserProfile? opened,
+    bool? refreshing,
   }) => UserProfileState(
     status: status ?? this.status,
     userId: userId,
     caseId: caseId,
     reason: reason ?? this.reason,
     opened: opened ?? this.opened,
+    refreshing: refreshing ?? false,
   );
 
   @override
-  List<Object?> get props => [status, userId, caseId, reason, opened];
+  List<Object?> get props => [
+    status,
+    userId,
+    caseId,
+    reason,
+    opened,
+    refreshing,
+  ];
 }

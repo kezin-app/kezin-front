@@ -290,36 +290,104 @@ void main() {
         failWith: (statusCode: 500, errorCode: 'INTERNAL_ERROR'),
       );
     });
+  });
 
-    // Needs a loading parameter on KezinDesktopFilterPanel (modules/shared)
-    // and no table progress for the same load.
+  // Apply and Reset are a change of the query, not an action that loads on its
+  // own button: the panel closes and the list shows its own reload state
+  // (CLAUDE.md, Design: the button rule is for an action's progress). The
+  // first version of this test expected Apply to load on its button; that
+  // misread the rule.
+  group('filter panel', () {
+    final l10n = _l10n(const Locale('en'));
+    const draft = EventLifecycle.draft;
+
+    final close = lookupDesignSystemLocalizations(
+      const Locale('en'),
+    ).appBarClose;
+    Finder closeButton() => find.byWidgetPredicate(
+      (widget) => widget is KezinIconButton && widget.semanticLabel == close,
+      description: 'the panel Close button',
+    );
+
+    Finder listedStates(EventLifecycle state) => find.descendant(
+      of: find.byType(KezinTable<EventSummary>),
+      matching: find.text(state.label(l10n)),
+    );
+
+    Future<void> open(WidgetTester tester) async {
+      await pumpEvents(tester, role: AdminStaffRole.moderator, path: listPath);
+      await tester.tap(_button(l10n.eventsFilters));
+      await tester.pump();
+      await tester.tap(find.widgetWithText(KezinChoiceChip, draft.label(l10n)));
+      await tester.pump();
+    }
+
+    testWidgets('Apply sends one list request with the chosen filter and the '
+        'list shows the filtered rows', (tester) async {
+      await open(tester);
+      expect(listedStates(EventLifecycle.published), findsWidgets);
+      final before = FakeCallControl.instance.calls(_list);
+      await tester.tap(_button(l10n.eventsFiltersApply));
+      await settleAdmin(tester);
+      expect(FakeCallControl.instance.calls(_list), before + 1);
+      expect(listedStates(draft), findsWidgets);
+      for (final other in EventLifecycle.values.where((s) => s != draft)) {
+        expect(listedStates(other), findsNothing, reason: other.name);
+      }
+    });
+
     testWidgets(
-      'Apply in the filter panel loads on its own button '
-      '(SKIPPED: needs modules/shared KezinDesktopFilterPanel change)',
+      'Apply closes the panel (SKIPPED: events_view.dart keeps the panel open '
+      'after Apply; needs a change in modules/admin_events/lib)',
       skip: true,
       (tester) async {
-        await pumpEvents(
-          tester,
-          role: AdminStaffRole.moderator,
-          path: listPath,
-        );
-        final l10n = _l10n(const Locale('en'));
-        await tester.tap(_button(l10n.eventsFilters));
-        await tester.pump();
-        await tester.tap(
-          find.widgetWithText(
-            KezinChoiceChip,
-            EventLifecycle.draft.label(l10n),
-          ),
-        );
-        await tester.pump();
-        await expectActionLoadsOnItsButton(
-          tester,
-          button: _button(l10n.eventsFiltersApply),
-          operation: _list,
-        );
+        await open(tester);
+        await tester.tap(_button(l10n.eventsFiltersApply));
+        await settleAdmin(tester);
+        expect(find.byType(KezinDesktopFilterPanel), findsNothing);
       },
     );
+
+    testWidgets('Apply shows the list reload on the list, not on a button '
+        'of the panel', (tester) async {
+      await open(tester);
+      FakeCallControl.instance.hold(_list);
+      await tester.tap(_button(l10n.eventsFiltersApply));
+      await tester.pump();
+      expect(
+        find.descendant(
+          of: find.byType(KezinTable<EventSummary>),
+          matching: find.byType(KezinProgress),
+        ),
+        findsWidgets,
+        reason: "a new query shows the list's own loading state",
+      );
+      FakeCallControl.instance.release(_list);
+      await settleAdmin(tester);
+    });
+
+    testWidgets('Reset sends no request and keeps the list as it is', (
+      tester,
+    ) async {
+      await open(tester);
+      final before = FakeCallControl.instance.calls(_list);
+      await tester.tap(_button(l10n.eventsFiltersReset));
+      await settleAdmin(tester);
+      expect(FakeCallControl.instance.calls(_list), before);
+      expect(listedStates(draft), findsWidgets);
+      expect(listedStates(EventLifecycle.published), findsWidgets);
+    });
+
+    testWidgets('closing the panel without Apply sends no request and '
+        'changes nothing', (tester) async {
+      await open(tester);
+      final before = FakeCallControl.instance.calls(_list);
+      await tester.tap(closeButton());
+      await settleAdmin(tester);
+      expect(find.byType(KezinDesktopFilterPanel), findsNothing);
+      expect(FakeCallControl.instance.calls(_list), before);
+      expect(listedStates(EventLifecycle.published), findsWidgets);
+    });
   });
 
   group('layout', () {
