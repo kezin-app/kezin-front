@@ -28,6 +28,7 @@ void main() {
     'Card': KezinCard,
     'Divider': KezinDivider,
     'Callout': KezinCallout,
+    'SectionHeader': KezinSectionHeader,
   };
 
   List<WidgetbookComponent> components() => [
@@ -54,6 +55,7 @@ void main() {
       'Large Filled',
       'Large Outlined',
     ]);
+    expect(useCases['SectionHeader'], ['Default']);
   });
 
   final variants = <String, void Function(WidgetTester, String)>{

@@ -620,4 +620,44 @@ void main() {
       });
     }
   });
+
+  group('KezinSectionHeader', () {
+    testWidgets('shows title, description and a tappable action', (
+      tester,
+    ) async {
+      var taps = 0;
+      await pumpAction(
+        tester,
+        KezinSectionHeader(
+          title: 'Сегодня',
+          description: 'По вашим интересам: бег',
+          actionLabel: 'Все',
+          onAction: () => taps++,
+        ),
+        width: 440,
+        layout: _stretched,
+      );
+      expect(find.text('Сегодня'), findsOneWidget);
+      expect(find.text('По вашим интересам: бег'), findsOneWidget);
+      await tester.tap(find.text('Все'));
+      expect(taps, 1);
+      expect(
+        tester.getSize(find.byType(KezinButton)).height,
+        greaterThanOrEqualTo(KezinSize.buttonSmall),
+      );
+    });
+
+    testWidgets('hides the description and the action when absent', (
+      tester,
+    ) async {
+      await pumpAction(
+        tester,
+        const KezinSectionHeader(title: 'Позже'),
+        width: 440,
+        layout: _stretched,
+      );
+      expect(find.byType(KezinButton), findsNothing);
+      expect(find.byType(Text), findsOneWidget);
+    });
+  });
 }
