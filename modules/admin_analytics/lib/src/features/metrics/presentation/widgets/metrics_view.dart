@@ -52,7 +52,8 @@ class MetricsView extends StatelessWidget {
     final recalculated = state.lastRecalculatedAt;
     final exporting = exportState.status.isLoading;
     final canExport = state.access.canExport;
-    final showTables = failure == null;
+    // A failed reload keeps the figures of the period on screen.
+    final showTables = failure == null || state.loaded;
     return BlocListener<MetricsExportBloc, MetricsExportState>(
       listenWhen: (previous, current) =>
           previous.status != current.status && !current.status.isLoading,
@@ -83,7 +84,7 @@ class MetricsView extends StatelessWidget {
               description: l10n.metricsDescription,
               tab: AnalyticsTab.metrics,
               showUserCounts: state.access.canViewUserCounts,
-              refreshing: loading,
+              refreshing: loading && state.loaded,
               onRefresh: () => bloc.add(const MetricsRefreshedEvent()),
               note: recalculated == null
                   ? null

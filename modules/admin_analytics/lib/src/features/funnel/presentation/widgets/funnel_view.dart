@@ -45,7 +45,7 @@ class FunnelView extends StatelessWidget {
             description: l10n.funnelDescription,
             tab: AnalyticsTab.funnel,
             showUserCounts: state.access.canViewUserCounts,
-            refreshing: state.status.isLoading,
+            refreshing: state.status.isLoading && state.loaded,
             onRefresh: () {
               funnel.add(const FunnelRefreshedEvent());
               counters.add(const CountersRefreshedEvent());
@@ -78,8 +78,9 @@ class FunnelView extends StatelessWidget {
             AnalyticsFailureBanner(
               failure: failure,
               onRetry: () => funnel.add(const FunnelRefreshedEvent()),
-            )
-          else
+            ),
+          // A failed reload keeps the figures of the period on screen.
+          if (failure == null || state.loaded)
             FunnelSummary(
               totals: state.totals,
               days: state.days,

@@ -70,11 +70,16 @@ class MetricsBloc extends Bloc<MetricsEvent, MetricsState> {
     if (id != _request || emit.isDone) return;
     result.fold(
       (failure) => emit(
-        previous.copyWith(
-          status: StateStatus.error(failure),
-          period: next.period,
-          filters: next.filters,
-        ),
+        // The figures of the same period and filters stay on screen; those
+        // of another period or filters would be taken for the new ones.
+        next.period == previous.period && next.filters == previous.filters
+            ? previous.copyWith(status: StateStatus.error(failure))
+            : MetricsState(
+                status: StateStatus.error(failure),
+                period: next.period,
+                filters: next.filters,
+                access: previous.access,
+              ),
       ),
       (overview) => emit(
         state.copyWith(

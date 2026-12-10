@@ -75,6 +75,7 @@ class AnalyticsPageHeader extends StatelessWidget {
               label: l10n.analyticsRefresh,
               type: KezinButtonType.text,
               expand: false,
+              loading: refreshing,
               onPressed: refreshing ? null : onRefresh,
             ),
           ],
