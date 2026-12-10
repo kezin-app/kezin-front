@@ -89,7 +89,12 @@ class WaitlistSection extends StatelessWidget {
                       name: entry.name,
                       position: entry.position,
                       avatar: resolveMediaImage(entry.avatarUrl),
-                      onMore: state.promoteStatus.isLoading
+                      moreLoading: state.promotingEntryId == entry.entryId,
+                      // The promoted person keeps More (it shows the loading
+                      // state and ignores taps); the others lose it meanwhile.
+                      onMore:
+                          state.promoteStatus.isLoading &&
+                              state.promotingEntryId != entry.entryId
                           ? null
                           : () => _promote(context, entry),
                     ),

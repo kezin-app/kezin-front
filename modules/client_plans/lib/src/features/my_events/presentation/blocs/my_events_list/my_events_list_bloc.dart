@@ -36,7 +36,14 @@ class MyEventsListBloc extends Bloc<MyEventsListEvent, MyEventsListState> {
     final result = await _load(LoadMyEventsParams(section, ownerId));
     result.fold(
       (failure) => emit(
-        state.copyWith(loading: false, failure: failure, items: const []),
+        state.items.isEmpty
+            ? state.copyWith(loading: false, failure: failure)
+            // A refresh that fails keeps the content on screen.
+            : state.copyWith(
+                loading: false,
+                refreshFailure: failure,
+                refreshFailureSerial: state.refreshFailureSerial + 1,
+              ),
       ),
       (list) => emit(
         state.copyWith(

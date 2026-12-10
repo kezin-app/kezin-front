@@ -29,7 +29,16 @@ class MyEventsSectionList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return BlocBuilder<MyEventsListBloc, MyEventsListState>(
+    return BlocConsumer<MyEventsListBloc, MyEventsListState>(
+      listenWhen: (previous, current) =>
+          previous.refreshFailureSerial != current.refreshFailureSerial,
+      listener: (context, state) => KezinSnackbar.show(
+        context,
+        message: state.refreshFailure is NoConnectionFailure
+            ? l10n.planOfflineDescription
+            : l10n.planLoadErrorTitle,
+        tone: KezinSnackbarTone.error,
+      ),
       builder: (context, state) {
         void retry() => context.read<MyEventsListBloc>().add(
           const MyEventsListEvent.loaded(),

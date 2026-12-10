@@ -148,8 +148,9 @@ as bool,
 /// @nodoc
 mixin _$JoinRequestsState {
 
- StateStatus get status; List<JoinRequest> get requests;/// Requests whose decision is on its way.
- Set<String> get deciding; JoinRequestNotice? get notice;/// The failure of the last decision.
+ StateStatus get status; List<JoinRequest> get requests;/// Requests whose decision is on its way, by participation id: true for
+/// an approval, false for a decline (the button that shows loading).
+ Map<String, bool> get deciding; JoinRequestNotice? get notice;/// The failure of the last decision.
  Failure? get failure;
 /// Create a copy of JoinRequestsState
 /// with the given fields replaced by the non-null parameter values.
@@ -186,7 +187,7 @@ abstract mixin class $JoinRequestsStateCopyWith<$Res>  {
   factory $JoinRequestsStateCopyWith(JoinRequestsState value, $Res Function(JoinRequestsState) _then) = _$JoinRequestsStateCopyWithImpl;
 @useResult
 $Res call({
- StateStatus status, List<JoinRequest> requests, Set<String> deciding, JoinRequestNotice? notice, Failure? failure
+ StateStatus status, List<JoinRequest> requests, Map<String, bool> deciding, JoinRequestNotice? notice, Failure? failure
 });
 
 
@@ -208,7 +209,7 @@ class _$JoinRequestsStateCopyWithImpl<$Res>
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as StateStatus,requests: null == requests ? _self.requests : requests // ignore: cast_nullable_to_non_nullable
 as List<JoinRequest>,deciding: null == deciding ? _self.deciding : deciding // ignore: cast_nullable_to_non_nullable
-as Set<String>,notice: freezed == notice ? _self.notice : notice // ignore: cast_nullable_to_non_nullable
+as Map<String, bool>,notice: freezed == notice ? _self.notice : notice // ignore: cast_nullable_to_non_nullable
 as JoinRequestNotice?,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
 as Failure?,
   ));
@@ -231,7 +232,7 @@ $StateStatusCopyWith<$Res> get status {
 
 
 class _JoinRequestsState implements JoinRequestsState {
-  const _JoinRequestsState({this.status = const StateStatus.initial(),  List<JoinRequest> requests = const <JoinRequest>[],  Set<String> deciding = const <String>{}, this.notice, this.failure}): _requests = requests,_deciding = deciding;
+  const _JoinRequestsState({this.status = const StateStatus.initial(),  List<JoinRequest> requests = const <JoinRequest>[],  Map<String, bool> deciding = const <String, bool>{}, this.notice, this.failure}): _requests = requests,_deciding = deciding;
   
 
 @override@JsonKey() final  StateStatus status;
@@ -242,13 +243,15 @@ class _JoinRequestsState implements JoinRequestsState {
   return EqualUnmodifiableListView(_requests);
 }
 
-/// Requests whose decision is on its way.
- final  Set<String> _deciding;
-/// Requests whose decision is on its way.
-@override@JsonKey() Set<String> get deciding {
-  if (_deciding is EqualUnmodifiableSetView) return _deciding;
+/// Requests whose decision is on its way, by participation id: true for
+/// an approval, false for a decline (the button that shows loading).
+ final  Map<String, bool> _deciding;
+/// Requests whose decision is on its way, by participation id: true for
+/// an approval, false for a decline (the button that shows loading).
+@override@JsonKey() Map<String, bool> get deciding {
+  if (_deciding is EqualUnmodifiableMapView) return _deciding;
   // ignore: implicit_dynamic_type
-  return EqualUnmodifiableSetView(_deciding);
+  return EqualUnmodifiableMapView(_deciding);
 }
 
 @override final  JoinRequestNotice? notice;
@@ -287,7 +290,7 @@ abstract mixin class _$JoinRequestsStateCopyWith<$Res> implements $JoinRequestsS
   factory _$JoinRequestsStateCopyWith(_JoinRequestsState value, $Res Function(_JoinRequestsState) _then) = __$JoinRequestsStateCopyWithImpl;
 @override @useResult
 $Res call({
- StateStatus status, List<JoinRequest> requests, Set<String> deciding, JoinRequestNotice? notice, Failure? failure
+ StateStatus status, List<JoinRequest> requests, Map<String, bool> deciding, JoinRequestNotice? notice, Failure? failure
 });
 
 
@@ -309,7 +312,7 @@ class __$JoinRequestsStateCopyWithImpl<$Res>
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as StateStatus,requests: null == requests ? _self._requests : requests // ignore: cast_nullable_to_non_nullable
 as List<JoinRequest>,deciding: null == deciding ? _self._deciding : deciding // ignore: cast_nullable_to_non_nullable
-as Set<String>,notice: freezed == notice ? _self.notice : notice // ignore: cast_nullable_to_non_nullable
+as Map<String, bool>,notice: freezed == notice ? _self.notice : notice // ignore: cast_nullable_to_non_nullable
 as JoinRequestNotice?,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
 as Failure?,
   ));

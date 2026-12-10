@@ -36,7 +36,14 @@ class SavedEventsBloc extends Bloc<SavedEventsEvent, SavedEventsState> {
     final result = await _load(const NoParams());
     result.fold(
       (failure) => emit(
-        state.copyWith(loading: false, failure: failure, items: const []),
+        state.items.isEmpty
+            ? state.copyWith(loading: false, failure: failure)
+            // A refresh that fails keeps the content on screen.
+            : state.copyWith(
+                loading: false,
+                refreshFailure: failure,
+                refreshFailureSerial: state.refreshFailureSerial + 1,
+              ),
       ),
       (items) =>
           emit(state.copyWith(loading: false, failure: null, items: items)),

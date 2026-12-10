@@ -156,6 +156,69 @@ void main() {
     expect(taps, 1);
   });
 
+  testWidgets('request: a loading Approve ignores taps and keeps its size', (
+    tester,
+  ) async {
+    var approved = 0;
+    await pumpProduct(
+      tester,
+      _row(KezinParticipantRole.request, onApprove: () => approved++),
+    );
+    final before = tester.getSize(find.byType(KezinButton).last);
+    await pumpProduct(
+      tester,
+      KezinParticipantRow(
+        role: KezinParticipantRole.request,
+        name: _name,
+        declineLabel: 'Отклонить',
+        approveLabel: 'Одобрить',
+        approveLoading: true,
+        onApprove: () => approved++,
+      ),
+    );
+    final buttons = tester.widgetList<KezinButton>(find.byType(KezinButton));
+    expect(buttons.map((b) => b.loading), [false, true]);
+    expect(tester.getSize(find.byType(KezinButton).last), before);
+    await tester.tap(find.byType(KezinButton).last, warnIfMissed: false);
+    expect(approved, 0);
+  });
+
+  testWidgets('request: a loading Decline shows only on Decline', (
+    tester,
+  ) async {
+    await pumpProduct(
+      tester,
+      const KezinParticipantRow(
+        role: KezinParticipantRole.request,
+        name: _name,
+        declineLabel: 'Отклонить',
+        approveLabel: 'Одобрить',
+        declineLoading: true,
+      ),
+    );
+    final buttons = tester.widgetList<KezinButton>(find.byType(KezinButton));
+    expect(buttons.map((b) => b.loading), [true, false]);
+  });
+
+  testWidgets('More shows the loading state and ignores taps', (tester) async {
+    var more = 0;
+    await pumpProduct(
+      tester,
+      KezinParticipantRow(
+        role: KezinParticipantRole.waitlisted,
+        name: _name,
+        moreLoading: true,
+        onMore: () => more++,
+      ),
+    );
+    expect(
+      tester.widget<KezinIconButton>(find.byType(KezinIconButton)).loading,
+      isTrue,
+    );
+    await tester.tap(find.byType(KezinIconButton), warnIfMissed: false);
+    expect(more, 0);
+  });
+
   testWidgets('attendance: checkbox reports, locked organizer row', (
     tester,
   ) async {

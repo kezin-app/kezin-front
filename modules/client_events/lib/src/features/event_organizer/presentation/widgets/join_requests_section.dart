@@ -77,8 +77,14 @@ class JoinRequestsSection extends StatelessWidget {
                       avatar: resolveMediaImage(request.avatarUrl),
                       declineLabel: l10n.eventRequestsDecline,
                       approveLabel: l10n.eventRequestsApprove,
+                      // The pressed button shows the loading state (it
+                      // ignores taps meanwhile); the other one is disabled.
+                      declineLoading:
+                          state.deciding[request.participationId] == false,
+                      approveLoading:
+                          state.deciding[request.participationId] ?? false,
                       onDecline:
-                          state.deciding.contains(request.participationId)
+                          state.deciding[request.participationId] ?? false
                           ? null
                           : () => bloc.add(
                               JoinRequestsEvent.decided(
@@ -87,7 +93,7 @@ class JoinRequestsSection extends StatelessWidget {
                               ),
                             ),
                       onApprove:
-                          state.deciding.contains(request.participationId)
+                          state.deciding[request.participationId] == false
                           ? null
                           : () => bloc.add(
                               JoinRequestsEvent.decided(

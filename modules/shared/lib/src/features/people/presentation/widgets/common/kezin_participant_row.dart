@@ -69,10 +69,13 @@ class KezinParticipantRow extends StatelessWidget {
     this.position,
     this.onTap,
     this.onMore,
+    this.moreLoading = false,
     this.declineLabel,
     this.onDecline,
+    this.declineLoading = false,
     this.approveLabel,
     this.onApprove,
+    this.approveLoading = false,
     this.attended = false,
     this.attendanceLocked = false,
     this.onAttendedChanged,
@@ -103,15 +106,26 @@ class KezinParticipantRow extends StatelessWidget {
   /// only to the organizer.
   final VoidCallback? onMore;
 
+  /// More shows the loading state of the action it started (the project
+  /// rule: the progress of an action is the loading state of the button
+  /// that started it); taps are ignored and the size does not change.
+  final bool moreLoading;
+
   /// `Button/Text` of Role=Request, for example «Отклонить»; null or empty
   /// hides it.
   final String? declineLabel;
   final VoidCallback? onDecline;
 
+  /// Decline shows the loading state; taps are ignored, the size is kept.
+  final bool declineLoading;
+
   /// `Button/Primary` of Role=Request, for example «Одобрить»; null or
   /// empty hides it.
   final String? approveLabel;
   final VoidCallback? onApprove;
+
+  /// Approve shows the loading state; taps are ignored, the size is kept.
+  final bool approveLoading;
 
   /// Checkbox of Role=Attendance.
   final bool attended;
@@ -182,6 +196,7 @@ class KezinParticipantRow extends StatelessWidget {
             semanticLabel: context.l10n.participantMore(name),
             type: KezinButtonType.text,
             size: KezinButtonSize.small,
+            loading: moreLoading,
             onPressed: onMore,
           ),
         if (role == KezinParticipantRole.attendance)
@@ -226,6 +241,7 @@ class KezinParticipantRow extends StatelessWidget {
                           type: KezinButtonType.text,
                           size: KezinButtonSize.small,
                           expand: false,
+                          loading: declineLoading,
                           onPressed: onDecline,
                         ),
                       ),
@@ -236,6 +252,7 @@ class KezinParticipantRow extends StatelessWidget {
                           semanticLabel: context.l10n.participantApprove(name),
                           size: KezinButtonSize.small,
                           expand: false,
+                          loading: approveLoading,
                           onPressed: onApprove,
                         ),
                       ),

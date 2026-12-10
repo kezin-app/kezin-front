@@ -150,6 +150,10 @@ abstract final class ProductFolder {
               // Widgetbook knob name. hardcoded-ui-text: allow
               label: 'Locked (organizer)',
             );
+            final loading = context.knobs.boolean(
+              // Widgetbook knob name. hardcoded-ui-text: allow
+              label: 'Loading (Approve, Decline, More)',
+            );
             return ActionStage(
               width: _width(context, widths),
               child: SelectionValueHost<bool>(
@@ -163,10 +167,13 @@ abstract final class ProductFolder {
                   position: 2,
                   onTap: () {},
                   onMore: () {},
+                  moreLoading: loading,
                   declineLabel: decline,
                   onDecline: () {},
+                  declineLoading: loading,
                   approveLabel: approve,
                   onApprove: () {},
+                  approveLoading: loading,
                   attended: attended,
                   attendanceLocked: locked,
                   onAttendedChanged: onAttended,

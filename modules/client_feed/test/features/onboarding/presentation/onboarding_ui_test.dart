@@ -273,25 +273,28 @@ void main() {
     });
   });
 
-  // Skipped: the guest store is the real one on in-memory storage and
-  // answers at once, so the saving state cannot be held and looked at.
-  testWidgets(
-    'Continue shows its loading state, taps are ignored [skip: needs a hold '
-    'point in the guest store: LocalGuestChoicesStore is provided by '
-    'ClientFakeEnvironment (packages/client_test_support/lib/src/shared)]',
-    (tester) async {
-      final env = await ClientFakeEnvironment.create();
-      addTearDown(env.dispose);
-      await _pump(tester);
-      final l10n = await feedL10n(const Locale('en'));
-      await expectActionLoadsOnItsButton(
-        tester,
-        button: _button(l10n.onboardingContinue),
-        operation: 'guest_choices.finish',
-      );
-    },
-    skip: true,
-  );
+  // The guest store is the real one on in-memory storage with a hold point
+  // on `finish`, so the saving state can be looked at.
+  for (final failure in [false, true]) {
+    testWidgets(
+      'Continue shows its loading state, taps are ignored'
+      '${failure ? ', the save fails' : ''}',
+      (tester) async {
+        final env = await ClientFakeEnvironment.create();
+        addTearDown(env.dispose);
+        await _pump(tester);
+        final l10n = await feedL10n(const Locale('en'));
+        await expectActionLoadsOnItsButton(
+          tester,
+          button: _button(l10n.onboardingContinue),
+          operation: guestChoicesFinishOp,
+          failWith: failure
+              ? (statusCode: 500, errorCode: 'INTERNAL_ERROR')
+              : null,
+        );
+      },
+    );
+  }
 
   testWidgets('the screen meets the accessibility guidelines', (tester) async {
     final env = await ClientFakeEnvironment.create();

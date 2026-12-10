@@ -54,7 +54,7 @@ class JoinRequestsBloc extends Bloc<JoinRequestsEvent, JoinRequestsState> {
     final id = event.request.participationId;
     emit(
       state.copyWith(
-        deciding: {...state.deciding, id},
+        deciding: {...state.deciding, id: event.approve},
         notice: null,
         failure: null,
       ),

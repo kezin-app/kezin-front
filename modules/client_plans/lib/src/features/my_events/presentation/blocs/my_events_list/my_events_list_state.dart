@@ -11,5 +11,10 @@ sealed class MyEventsListState with _$MyEventsListState {
 
     /// The load failed and there is nothing to show.
     Failure? failure,
+
+    /// A refresh failed while the list was on screen: the list stays and the
+    /// view reports it with a snackbar (once per [refreshFailureSerial]).
+    Failure? refreshFailure,
+    @Default(0) int refreshFailureSerial,
   }) = _MyEventsListState;
 }

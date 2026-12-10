@@ -54,8 +54,8 @@ enum KezinSettingsAccessory {
 ///   [onTap].
 ///
 /// [loading] ignores taps and shows the 20 dp spinner in the accessory
-/// slot; [enabled] false draws the row at the disabled opacity and ignores
-/// input.
+/// slot (a toggle row keeps the size of the switch it replaces); [enabled]
+/// false draws the row at the disabled opacity and ignores input.
 class KezinSettingsRow extends StatelessWidget implements KezinGroupedRow {
   const KezinSettingsRow({
     required this.title,
@@ -151,7 +151,16 @@ class KezinSettingsRow extends StatelessWidget implements KezinGroupedRow {
 
     final Widget? accessoryWidget;
     if (loading) {
-      accessoryWidget = KezinActionSpinner(color: scheme.primary);
+      final spinner = KezinActionSpinner(color: scheme.primary);
+      // The spinner takes the place of the switch and keeps its size, so
+      // the row and its wrapped description do not change while it saves.
+      accessoryWidget = toggle
+          ? SizedBox(
+              width: KezinSize.switchTarget,
+              height: KezinSize.touchTargetMobile,
+              child: Center(child: spinner),
+            )
+          : spinner;
     } else {
       accessoryWidget = switch (accessory) {
         // A chevron promises navigation; a row without an action has none.

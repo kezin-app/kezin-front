@@ -37,6 +37,17 @@ class SavedEventsList extends StatelessWidget {
         ),
         BlocListener<SavedEventsBloc, SavedEventsState>(
           listenWhen: (previous, current) =>
+              previous.refreshFailureSerial != current.refreshFailureSerial,
+          listener: (context, state) => KezinSnackbar.show(
+            context,
+            message: state.refreshFailure is NoConnectionFailure
+                ? l10n.planOfflineDescription
+                : l10n.planLoadErrorTitle,
+            tone: KezinSnackbarTone.error,
+          ),
+        ),
+        BlocListener<SavedEventsBloc, SavedEventsState>(
+          listenWhen: (previous, current) =>
               previous.actionFailureSerial != current.actionFailureSerial,
           listener: (context, state) => KezinSnackbar.show(
             context,

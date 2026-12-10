@@ -571,22 +571,17 @@ void main() {
   });
 
   group('layout', () {
-    testWidgets(
-      'the calendar overlay at 200 % text',
-      // Skipped: KezinCalendarDay overflows its cell at 200 % text; needs
-      // modules/design_system/lib/src/common/pickers/internal/
-      // kezin_calendar_day.dart changed (reported to the coordinator).
-      skip: true,
-      (tester) async {
-        await openRegistration(
-          tester,
-          textScale: 2,
-          path: '$registrationPath/birth-date',
-        );
-        await tapAndSettle(tester, find.byType(KezinDateField));
-        expect(find.byType(KezinDatePicker), findsOneWidget);
-      },
-    );
+    testClientLayouts('the calendar overlay', (tester, layout) async {
+      await openRegistration(
+        tester,
+        locale: layout.locale,
+        size: layout.size,
+        textScale: layout.textScale,
+        path: '$registrationPath/birth-date',
+      );
+      await tapAndSettle(tester, find.byType(KezinDateField));
+      expect(find.byType(KezinDatePicker), findsOneWidget);
+    });
 
     testClientLayouts('the date of birth step', (tester, layout) async {
       await openRegistration(
