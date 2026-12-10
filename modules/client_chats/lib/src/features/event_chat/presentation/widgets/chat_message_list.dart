@@ -34,10 +34,15 @@ class ChatMessageList extends StatelessWidget {
       },
       child: ListView.separated(
         reverse: true,
-        padding: const EdgeInsets.all(KezinSpacing.spacing16),
+        padding: const EdgeInsets.fromLTRB(
+          KezinSpacing.spacing16,
+          KezinSpacing.spacing16,
+          KezinSpacing.spacing16,
+          KezinSpacing.spacing24,
+        ),
         itemCount: messages.length + (state.loadingOlder ? 1 : 0),
         separatorBuilder: (context, index) =>
-            const SizedBox(height: KezinSpacing.spacing8),
+            const SizedBox(height: KezinSpacing.spacing12),
         itemBuilder: (context, index) {
           if (index >= messages.length) {
             return const Center(
