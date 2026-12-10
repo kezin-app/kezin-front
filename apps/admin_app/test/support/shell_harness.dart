@@ -127,11 +127,13 @@ class ShellHarness {
     return harness;
   }
 
-  /// Opens the app at [initialPath] on a 1280 x 900 desktop window.
+  /// Opens the app at [initialPath] on a 1280 x 900 desktop window, in
+  /// [locale].
   Future<void> pump(
     WidgetTester tester, {
     String? initialPath,
     Size size = const Size(1280, 900),
+    Locale locale = const Locale('en'),
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -149,7 +151,7 @@ class ShellHarness {
         ],
         child: MaterialApp.router(
           theme: KezinTheme.light(),
-          locale: const Locale('en'),
+          locale: locale,
           localizationsDelegates:
               AppLocalizationConfig.appLocalizationsDelegates,
           supportedLocales: AppLocalizationConfig.supportedLocales,

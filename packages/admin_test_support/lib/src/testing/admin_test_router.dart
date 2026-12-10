@@ -7,10 +7,14 @@ const _home = EmptyShellRoute('AdminTestHomeRoute');
 /// itself. The shell's own behaviour (sidebar, the role gate of a section)
 /// is tested in `apps/admin_app`.
 class AdminTestRouter extends RootStackRouter {
-  AdminTestRouter(this.sectionRoutes);
+  AdminTestRouter(this.sectionRoutes, {this.mountedAt = '/home'});
 
   /// For example `adminUsersRoutes`.
   final List<AutoRoute> sectionRoutes;
+
+  /// Where the routes are mounted: `/home` for a section of the shell, `/`
+  /// for the routes beside it (sign-in).
+  final String mountedAt;
 
   /// The paths a screen asked the shell to open (`context.openAdminPath`),
   /// oldest first; each is also navigated.
@@ -18,6 +22,6 @@ class AdminTestRouter extends RootStackRouter {
 
   @override
   List<AutoRoute> get routes => [
-    AutoRoute(page: _home.page, path: '/home', children: sectionRoutes),
+    AutoRoute(page: _home.page, path: mountedAt, children: sectionRoutes),
   ];
 }

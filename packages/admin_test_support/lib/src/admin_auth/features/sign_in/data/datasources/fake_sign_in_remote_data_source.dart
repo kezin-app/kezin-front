@@ -4,6 +4,7 @@
 import 'package:admin_api/admin_api.dart';
 import 'package:admin_auth/src/features/sign_in/data/datasources/sign_in_remote_data_source.dart';
 import 'package:admin_test_support/src/admin_auth/common/data/fakes/fake_staff_auth_server.dart';
+import 'package:admin_test_support/src/testing/fake_call_control.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
@@ -40,6 +41,9 @@ class FakeSignInRemoteDataSource implements SignInRemoteDataSource {
   final FakeStaffAuthServer _server;
   final Duration delay;
 
+  /// The operation a test holds, counts or fails with `FakeCallControl`.
+  static const signInOp = 'sign_in.sign_in';
+
   static const password = 'kezin-admin-demo';
   static const _lockDuration = Duration(minutes: 15);
   static const _maxFailures = 5;
@@ -67,6 +71,7 @@ class FakeSignInRemoteDataSource implements SignInRemoteDataSource {
   Future<AuthStaffSessionResponse> signIn(
     AuthStaffSignInRequest request,
   ) async {
+    await FakeCallControl.instance.enter(signInOp);
     if (delay > Duration.zero) await Future<void>.delayed(delay);
     final now = _now().toUtc();
     final email = request.email.trim().toLowerCase();
