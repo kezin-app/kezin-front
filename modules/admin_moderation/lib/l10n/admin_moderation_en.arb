@@ -1402,5 +1402,9 @@
   "webPushOffFailed": "Notifications are allowed, but this browser could not be registered for them. The alerts below and the badge still work.",
   "webPushTryAgain": "Try again",
   "userActionLoading": "Opening a case on this user",
-  "userActionCaseDescription": "Opened by staff from the user profile to apply a moderation action."
+  "userActionCaseDescription": "Opened by staff from the user profile to apply a moderation action.",
+  "moderationErrorDateTimeRequired": "Enter the date and time.",
+  "@moderationErrorDateTimeRequired": {
+    "description": "Error of the case registration and police report dialogs when the date or the time field is empty or cannot be read."
+  }
 }

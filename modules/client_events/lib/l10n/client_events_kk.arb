@@ -474,8 +474,6 @@
   "eventEditorEnd": "Аяқталуы",
   "eventEditorDateLabel": "Күні",
   "eventEditorTimeLabel": "Уақыты",
-  "eventEditorDatePlaceholder": "КК.АА",
-  "eventEditorTimePlaceholder": "СС:ММ",
   "eventEditorDateExample": "Мысалы, 14.12",
   "eventEditorEndAfterStart": "Басталуынан кейін қойылады",
   "eventEditorSameDay": "Сол күні",

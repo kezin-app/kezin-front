@@ -2284,14 +2284,6 @@
   "@eventEditorTimeLabel": {
     "description": "Event editor (BRQ-04): Time"
   },
-  "eventEditorDatePlaceholder": "DD.MM",
-  "@eventEditorDatePlaceholder": {
-    "description": "Event editor (BRQ-04): DD.MM"
-  },
-  "eventEditorTimePlaceholder": "HH:MM",
-  "@eventEditorTimePlaceholder": {
-    "description": "Event editor (BRQ-04): HH:MM"
-  },
   "eventEditorDateExample": "For example, 14.12",
   "@eventEditorDateExample": {
     "description": "Event editor (BRQ-04): For example, 14.12"

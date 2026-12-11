@@ -40,6 +40,9 @@ class _AccessLogFilterPanelState extends State<AccessLogFilterPanel> {
   late DateTime? _to = widget.filter.to;
   bool _invalid = false;
 
+  /// Rebuilds the date fields on Reset, with any text that is not a date.
+  int _resets = 0;
+
   @override
   void dispose() {
     _actor.dispose();
@@ -88,6 +91,7 @@ class _AccessLogFilterPanelState extends State<AccessLogFilterPanel> {
     _objectId.clear();
     setState(() {
       _kind = null;
+      _resets++;
       _from = null;
       _to = null;
       _invalid = false;
@@ -144,6 +148,7 @@ class _AccessLogFilterPanelState extends State<AccessLogFilterPanel> {
             errorText: _idError(_objectId),
           ),
           LogDateRangeFields(
+            key: ValueKey(_resets),
             from: _from,
             to: _to,
             rangeError: _invalid && _rangeError,

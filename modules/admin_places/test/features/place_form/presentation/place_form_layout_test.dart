@@ -193,7 +193,12 @@ void main() {
       await pumpPlaceForm(tester, placeId: 'new', locale: locale);
       await expectOverlay(
         tester,
-        trigger: find.byType(KezinDateField).first,
+        trigger: find
+            .descendant(
+              of: find.byType(KezinDateField).first,
+              matching: find.byType(KezinIconButton),
+            )
+            .first,
         choice: find.text(l10n.placeFormPickerConfirm),
       );
     });

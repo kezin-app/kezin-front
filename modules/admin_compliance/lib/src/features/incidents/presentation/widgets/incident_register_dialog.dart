@@ -55,6 +55,7 @@ class IncidentRegisterDialogContent extends StatefulWidget {
 class _IncidentRegisterDialogContentState
     extends State<IncidentRegisterDialogContent> {
   final _now = DateTime.now();
+  final _timeFocus = FocusNode();
   final _title = TextEditingController();
   final _description = TextEditingController();
   final _responsible = TextEditingController();
@@ -62,13 +63,14 @@ class _IncidentRegisterDialogContentState
   final _categories = TextEditingController();
   final _subjects = TextEditingController();
   final _consequences = TextEditingController();
-  late DateTime _date = DateUtils.dateOnly(_now);
-  late TimeOfDay _time = TimeOfDay.fromDateTime(_now);
+  late DateTime? _date = DateUtils.dateOnly(_now);
+  late TimeOfDay? _time = TimeOfDay.fromDateTime(_now);
   Set<_Field> _errors = {};
   String? _failureMessage;
 
   @override
   void dispose() {
+    _timeFocus.dispose();
     _title.dispose();
     _description.dispose();
     _responsible.dispose();
@@ -84,8 +86,14 @@ class _IncidentRegisterDialogContentState
       if (part.trim().isNotEmpty) part.trim(),
   ];
 
-  DateTime get _discoveredAt =>
-      DateTime(_date.year, _date.month, _date.day, _time.hour, _time.minute);
+  /// Null while the fields hold no date or no time.
+  DateTime? get _discoveredAt {
+    final date = _date;
+    final time = _time;
+    return date == null || time == null
+        ? null
+        : DateTime(date.year, date.month, date.day, time.hour, time.minute);
+  }
 
   void _submit() {
     final title = _title.text.trim().length;
@@ -96,6 +104,7 @@ class _IncidentRegisterDialogContentState
     final subjectsText = _subjects.text.trim();
     final subjects = int.tryParse(subjectsText);
     final consequences = _consequences.text.trim().length;
+    final discoveredAt = _discoveredAt;
     final errors = <_Field>{
       if (title < IncidentRules.titleMin || title > IncidentRules.titleMax)
         _Field.title,
@@ -113,19 +122,20 @@ class _IncidentRegisterDialogContentState
       if (subjectsText.isNotEmpty && (subjects == null || subjects < 0))
         _Field.subjects,
       if (consequences > IncidentRules.consequencesMax) _Field.consequences,
-      if (_discoveredAt.isAfter(DateTime.now())) _Field.discovered,
+      if (discoveredAt == null || discoveredAt.isAfter(DateTime.now()))
+        _Field.discovered,
     };
     setState(() {
       _errors = errors;
       _failureMessage = null;
     });
-    if (errors.isNotEmpty) return;
+    if (errors.isNotEmpty || discoveredAt == null) return;
     context.read<RegisterIncidentBloc>().add(
       RegisterIncidentSubmittedEvent(
         RegisterIncidentRequest(
           title: _title.text,
           description: _description.text,
-          discoveredAt: _discoveredAt,
+          discoveredAt: discoveredAt,
           responsiblePerson: _responsible.text,
           systems: systems,
           dataCategories: categories,
@@ -211,11 +221,12 @@ class _IncidentRegisterDialogContentState
                       confirmLabel: l10n.incidentRegisterConfirm,
                       required: true,
                       errorText: _errors.contains(_Field.discovered)
-                          ? l10n.incidentFieldErrorDiscovered
+                          ? _discoveredAt == null
+                                ? l10n.incidentErrorDateTimeRequired
+                                : l10n.incidentFieldErrorDiscovered
                           : null,
-                      onChanged: (value) {
-                        if (value != null) setState(() => _date = value);
-                      },
+                      onChanged: (value) => setState(() => _date = value),
+                      onCompleted: _timeFocus.requestFocus,
                       availability: availability,
                     ),
                   ),
@@ -225,9 +236,8 @@ class _IncidentRegisterDialogContentState
                       value: _time,
                       confirmLabel: l10n.incidentRegisterConfirm,
                       required: true,
-                      onChanged: (value) {
-                        if (value != null) setState(() => _time = value);
-                      },
+                      onChanged: (value) => setState(() => _time = value),
+                      focusNode: _timeFocus,
                       availability: availability,
                     ),
                   ),

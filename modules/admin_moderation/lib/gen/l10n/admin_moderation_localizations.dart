@@ -4945,6 +4945,12 @@ abstract class AdminModerationLocalizations {
   /// In en, this message translates to:
   /// **'Opened by staff from the user profile to apply a moderation action.'**
   String get userActionCaseDescription;
+
+  /// Error of the case registration and police report dialogs when the date or the time field is empty or cannot be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the date and time.'**
+  String get moderationErrorDateTimeRequired;
 }
 
 class _AdminModerationLocalizationsDelegate

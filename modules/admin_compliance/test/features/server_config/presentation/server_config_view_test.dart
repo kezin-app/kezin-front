@@ -264,7 +264,7 @@ void main() {
         of: find.byType(KezinDateField),
         matching: find.byType(EditableText),
       ),
-      '12/31/2026',
+      '31.12.2026',
     );
     await tester.pump();
     await tester.tap(find.widgetWithText(KezinButton, 'Save day'));

@@ -119,7 +119,6 @@ class PlaceExceptionRow extends StatelessWidget {
                 firstDate: DateTime(now.year - 1),
                 lastDate: DateTime(now.year + 3),
                 confirmLabel: l10n.placeFormPickerConfirm,
-                placeholder: l10n.placeFormPickerEmptyValue,
                 availability: availability,
                 onChanged: (value) {
                   exception.date = value;

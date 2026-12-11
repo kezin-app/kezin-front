@@ -56,10 +56,11 @@ class _CaseRegistrationDialogContentState
   final _targetId = TextEditingController();
   final _description = TextEditingController();
   final _now = DateTime.now();
+  final _timeFocus = FocusNode();
 
   CaseRegistrationKind _kind = CaseRegistrationKind.guestComplaint;
-  late DateTime _receivedDate = DateUtils.dateOnly(_now);
-  late TimeOfDay _receivedTime = TimeOfDay.fromDateTime(_now);
+  late DateTime? _receivedDate = DateUtils.dateOnly(_now);
+  late TimeOfDay? _receivedTime = TimeOfDay.fromDateTime(_now);
   ReportTargetType _targetType = ReportTargetType.event;
   String? _category;
   bool _submitted = false;
@@ -73,26 +74,28 @@ class _CaseRegistrationDialogContentState
 
   @override
   void dispose() {
+    _timeFocus.dispose();
     _email.dispose();
     _targetId.dispose();
     _description.dispose();
     super.dispose();
   }
 
-  DateTime get _receivedAt => DateTime(
-    _receivedDate.year,
-    _receivedDate.month,
-    _receivedDate.day,
-    _receivedTime.hour,
-    _receivedTime.minute,
-  );
+  /// Null while the fields hold no date or no time.
+  DateTime? get _receivedAt {
+    final date = _receivedDate;
+    final time = _receivedTime;
+    return date == null || time == null
+        ? null
+        : DateTime(date.year, date.month, date.day, time.hour, time.minute);
+  }
 
   Set<RegistrationFieldError> get _errors {
     final description = _description.text.trim().length;
     return {
       if (_isGuest && !_emailPattern.hasMatch(_email.text.trim()))
         RegistrationFieldError.email,
-      if (_isGuest && _receivedAt.isAfter(DateTime.now()))
+      if (_isGuest && (_receivedAt?.isAfter(DateTime.now()) ?? true))
         RegistrationFieldError.receivedAt,
       if (_needsTarget && !_uuidPattern.hasMatch(_targetId.text.trim()))
         RegistrationFieldError.targetId,
@@ -117,7 +120,7 @@ class _CaseRegistrationDialogContentState
         CaseRegistration(
           kind: _kind,
           reporterEmail: _isGuest ? _email.text : null,
-          receivedAt: _isGuest ? _receivedAt.toUtc() : null,
+          receivedAt: _isGuest ? _receivedAt?.toUtc() : null,
           targetType: _targetType,
           targetId: _needsTarget ? _targetId.text : null,
           categoryCode: _category,
@@ -234,11 +237,12 @@ class _CaseRegistrationDialogContentState
                   required: true,
                   helperText: l10n.registerCaseReceivedHelper,
                   errorText: errors.contains(RegistrationFieldError.receivedAt)
-                      ? l10n.registerCaseErrorReceivedAt
+                      ? _receivedAt == null
+                            ? l10n.moderationErrorDateTimeRequired
+                            : l10n.registerCaseErrorReceivedAt
                       : null,
-                  onChanged: (value) {
-                    if (value != null) setState(() => _receivedDate = value);
-                  },
+                  onChanged: (value) => setState(() => _receivedDate = value),
+                  onCompleted: _timeFocus.requestFocus,
                   availability: availability,
                 ),
                 KezinTimeField(
@@ -246,9 +250,8 @@ class _CaseRegistrationDialogContentState
                   value: _receivedTime,
                   confirmLabel: l10n.registerCaseConfirm,
                   required: true,
-                  onChanged: (value) {
-                    if (value != null) setState(() => _receivedTime = value);
-                  },
+                  onChanged: (value) => setState(() => _receivedTime = value),
+                  focusNode: _timeFocus,
                   availability: availability,
                 ),
               ] else

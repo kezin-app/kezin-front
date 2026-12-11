@@ -134,7 +134,6 @@ class _LegalAnnounceDialogContentState
                 value: _day,
                 firstDate: first,
                 lastDate: DateTime(first.year + 5),
-                inputMode: KezinFieldInputMode.editable,
                 helperText: l10n.legalAnnounceDateHelper,
                 errorText: _invalid ? l10n.legalAnnounceDateError : null,
                 required: true,

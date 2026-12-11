@@ -128,7 +128,7 @@ Future<void> _typeAnnounceDate(WidgetTester tester) async {
       of: find.byType(KezinDateField),
       matching: find.byType(EditableText),
     ),
-    '${later.month}/${later.day}/${later.year}',
+    '${later.day}.${later.month}.${later.year}',
   );
   await tester.pump();
 }

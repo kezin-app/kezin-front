@@ -192,6 +192,12 @@ Pull to refresh uses one widget everywhere: `KezinRefreshIndicator` from
 spinner, or a custom one, so every screen shows the same spinner. A screen
 whose header stays put while the page is pulled passes the header's height as
 `edgeOffset`.
+Dates and times are entered only with `KezinDateField`, `KezinDateRangeField`
+and `KezinTimeField` from `design_system`: text typed under a mask
+(`ДД.ММ.ГГГГ` or `ДД.ММ`, `ЧЧ:ММ`) with the calendar or clock icon that opens
+the picker. Do not add a field that only opens a picker, or the Material
+pickers. `onChanged(null)` means the field holds no valid value, so a form
+keeps null and does not submit the previous one.
 Keep Blocs and Cubits focused on state coordination; never call
 `Analytics.track` from them. Track business-operation success or failure in the
 owning use case after the repository result, with event definitions under that

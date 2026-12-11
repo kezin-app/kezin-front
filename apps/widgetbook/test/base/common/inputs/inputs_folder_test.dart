@@ -72,7 +72,17 @@ void main() {
     expect(useCases['OTP/Input'], ['Length 4', 'Length 6']);
     expect(useCases['OTP/Resend'], ['Cooldown', 'Ready', 'Sending', 'Error']);
     for (final family in SelectionFieldUseCases.families) {
-      expect(useCases[family], SelectionFieldUseCases.variants.keys);
+      final masked = const {
+        'DateField',
+        'DateRangeField',
+        'TimeField',
+      }.contains(family);
+      expect(
+        useCases[family],
+        masked
+            ? SelectionFieldUseCases.maskedVariants.keys
+            : SelectionFieldUseCases.variants.keys,
+      );
     }
     expect(useCases['Slider'], SliderUseCases.sliderVariants.keys);
     expect(useCases['RangeSlider'], SliderUseCases.sliderVariants.keys);
@@ -110,26 +120,29 @@ void main() {
         expect(field.inputMode, mode, reason: reason);
         expect(field.values.isNotEmpty, filled, reason: reason);
       },
-      'DateField/$name': (tester, reason) {
-        final field = first<KezinDateField>(tester);
-        expect(field.inputMode, mode, reason: reason);
-        expect(field.value != null, filled, reason: reason);
-      },
-      'DateRangeField/$name': (tester, reason) {
-        final field = first<KezinDateRangeField>(tester);
-        expect(field.inputMode, mode, reason: reason);
-        expect(field.value != null, filled, reason: reason);
-      },
-      'TimeField/$name': (tester, reason) {
-        final field = first<KezinTimeField>(tester);
-        expect(field.inputMode, mode, reason: reason);
-        expect(field.value != null, filled, reason: reason);
-      },
       'Combobox/$name': (tester, reason) {
         final field = first<KezinCombobox<String>>(tester);
         expect(field.inputMode, mode, reason: reason);
         expect(field.value != null, filled, reason: reason);
       },
+    },
+    for (final MapEntry(key: name, value: filled)
+        in SelectionFieldUseCases.maskedVariants.entries) ...{
+      'DateField/$name': (tester, reason) => expect(
+        first<KezinDateField>(tester).value != null,
+        filled,
+        reason: reason,
+      ),
+      'DateRangeField/$name': (tester, reason) => expect(
+        first<KezinDateRangeField>(tester).value != null,
+        filled,
+        reason: reason,
+      ),
+      'TimeField/$name': (tester, reason) => expect(
+        first<KezinTimeField>(tester).value != null,
+        filled,
+        reason: reason,
+      ),
     },
     for (final MapEntry(key: name, value: divisions)
         in SliderUseCases.sliderVariants.entries) ...{

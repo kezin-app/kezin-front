@@ -82,6 +82,12 @@ Future<void> goToBirthDate(
   expect(find.text(l10n.registrationBirthDateHeadline), findsOneWidget);
 }
 
+/// The calendar icon of the date of birth field.
+Finder birthDateCalendar() => find.descendant(
+  of: find.byType(KezinDateField),
+  matching: find.byType(KezinIconButton),
+);
+
 /// Picks [date] in the calendar overlay: the year in the year grid, the day
 /// in the month of today (the picker opens on it).
 Future<void> pickBirthDate(
@@ -91,7 +97,7 @@ Future<void> pickBirthDate(
 ) async {
   final today = almatyToday();
   expect(date.month, today.month, reason: 'the picker opens on this month');
-  await tapAndSettle(tester, find.byType(KezinDateField));
+  await tapAndSettle(tester, birthDateCalendar());
   expect(find.byType(KezinDatePicker), findsOneWidget);
   if (date.year != today.year) {
     // The month and year heading (the picker opens on the month of the

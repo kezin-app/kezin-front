@@ -1,9 +1,10 @@
 import 'package:design_system/design_system.dart';
-import 'package:design_system/src/common/inputs/internal/kezin_pair_mask_formatter.dart';
+import 'package:design_system/src/common/inputs/internal/kezin_digit_mask_formatter.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../pickers/picker_harness.dart';
+import 'support/selection_harness.dart';
 
 Future<void> _pump(
   WidgetTester tester,
@@ -23,8 +24,8 @@ String _text(WidgetTester tester, [int index = 0]) => tester
     .text;
 
 void main() {
-  group('KezinPairMaskFormatter', () {
-    const mask = KezinPairMaskFormatter('.');
+  group('KezinDigitMaskFormatter', () {
+    const mask = KezinDigitMaskFormatter(KezinDigitMaskFormatter.dayMonth);
     String type(String before, String after) => mask
         .formatEditUpdate(
           TextEditingValue(text: before),
@@ -49,9 +50,342 @@ void main() {
       expect(type('14.', '14'), '1');
       expect(type('14.1', '14.'), '14');
     });
+
+    TextEditingValue edit(
+      String pattern,
+      (String, int, int) before,
+      (String, int) after,
+    ) => KezinDigitMaskFormatter(pattern).formatEditUpdate(
+      TextEditingValue(
+        text: before.$1,
+        selection: TextSelection(
+          baseOffset: before.$2,
+          extentOffset: before.$3,
+        ),
+      ),
+      TextEditingValue(
+        text: after.$1,
+        selection: TextSelection.collapsed(offset: after.$2),
+      ),
+    );
+
+    test('a full date, and a pasted one without its zeros', () {
+      const date = KezinDigitMaskFormatter.date;
+      expect(edit(date, ('', 0, 0), ('07112026', 8)).text, '07.11.2026');
+      expect(edit(date, ('', 0, 0), ('7.1.2026', 8)).text, '07.01.2026');
+    });
+
+    test('a separator after one digit completes the pair with a zero', () {
+      final value = edit(KezinDigitMaskFormatter.time, ('9', 1, 1), ('9:', 2));
+      expect(value.text, '09:');
+      expect(value.selection.extentOffset, 3);
+    });
+
+    test('a period: the mask writes the dash; Backspace passes it', () {
+      const range = KezinDigitMaskFormatter.dateRange;
+      expect(
+        edit(range, ('12.11.202', 9, 9), ('12.11.2026', 10)).text,
+        '12.11.2026 – ',
+      );
+      expect(
+        edit(range, ('12.11.2026 – ', 13, 13), ('12.11.2026 –', 12)).text,
+        '12.11.202',
+      );
+    });
+
+    test('a digit typed inside a complete text replaces the next one', () {
+      final value = edit(
+        KezinDigitMaskFormatter.date,
+        ('07.11.2026', 0, 0),
+        ('107.11.2026', 1),
+      );
+      expect(value.text, '17.11.2026');
+      expect(value.selection.extentOffset, 1);
+    });
+
+    test('typing over a selected text starts anew', () {
+      final value = edit(
+        KezinDigitMaskFormatter.time,
+        ('10:00', 0, 5),
+        (
+          '1',
+          1,
+        ),
+      );
+      expect(value.text, '1');
+      expect(value.selection.extentOffset, 1);
+    });
+
+    test('Delete before a separator removes the digit after it', () {
+      final value = edit(
+        KezinDigitMaskFormatter.time,
+        ('12:34', 2, 2),
+        (
+          '1234',
+          2,
+        ),
+      );
+      expect(value.text, '12:4');
+      expect(value.selection.extentOffset, 2);
+    });
   });
 
-  group('Masked DateField', () {
+  group('DateField', () {
+    Widget date(
+      List<DateTime?> changes, {
+      DateTime? value,
+      SelectableDayPredicate? predicate,
+      VoidCallback? onCompleted,
+      FocusNode? focusNode,
+    }) => SelectionHost<DateTime?>(
+      initial: value,
+      changes: changes,
+      builder: (value, onChanged) => KezinDateField(
+        label: 'Date',
+        value: value,
+        onChanged: onChanged,
+        onCompleted: onCompleted,
+        focusNode: focusNode,
+        firstDate: pickerFirst,
+        lastDate: pickerLast,
+        currentDate: pickerToday,
+        selectableDayPredicate: predicate,
+        confirmLabel: 'Done',
+      ),
+    );
+
+    for (final (locale, placeholder) in const [
+      (Locale('ru'), 'ДД.ММ.ГГГГ'),
+      (Locale('kk'), 'КК.АА.ЖЖЖЖ'),
+      (Locale('en'), 'DD.MM.YYYY'),
+    ]) {
+      testWidgets('one format in every locale ($locale)', (tester) async {
+        await _pump(tester, date([]), locale: locale);
+        expect(find.text(placeholder), findsOneWidget);
+        await _pump(
+          tester,
+          KeyedSubtree(
+            key: UniqueKey(),
+            child: date([], value: DateTime(2026, 11, 7)),
+          ),
+          locale: locale,
+        );
+        expect(_text(tester), '07.11.2026');
+      });
+    }
+
+    testWidgets('a complete date is reported at once and completes', (
+      tester,
+    ) async {
+      final changes = <DateTime?>[];
+      var completed = 0;
+      await _pump(tester, date(changes, onCompleted: () => completed++));
+      await tester.enterText(find.byType(EditableText), '0711');
+      await tester.pump();
+      expect(_text(tester), '07.11.');
+      expect(changes, isEmpty);
+      await tester.enterText(find.byType(EditableText), '07.11.2026');
+      await tester.pump();
+      expect(changes, [DateTime(2026, 11, 7)]);
+      expect(completed, 1);
+    });
+
+    testWidgets('31.02 and a day out of range: the error, the text stays, '
+        'the value is null', (tester) async {
+      final changes = <DateTime?>[];
+      await _pump(tester, date(changes, value: DateTime(2026, 11, 7)));
+      await tester.enterText(find.byType(EditableText), '31.02.2026');
+      await tester.pump();
+      expect(find.text('Введите дату в формате 31.12.2027'), findsOneWidget);
+      expect(_text(tester), '31.02.2026');
+      expect(changes, [null]);
+      await tester.enterText(find.byType(EditableText), '01.01.2030');
+      await tester.pump();
+      expect(
+        find.text('Выберите дату с 01.01.2026 по 31.12.2027'),
+        findsOneWidget,
+      );
+      expect(changes, [null]);
+    });
+
+    testWidgets('an unfinished date is null at once, an error on blur', (
+      tester,
+    ) async {
+      final changes = <DateTime?>[];
+      await _pump(tester, date(changes, value: DateTime(2026, 11, 7)));
+      await tester.enterText(find.byType(EditableText), '07.1');
+      await tester.pump();
+      expect(changes, [null]);
+      expect(find.textContaining('Введите дату'), findsNothing);
+      FocusManager.instance.primaryFocus?.unfocus();
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Введите дату'), findsOneWidget);
+      expect(_text(tester), '07.1');
+      expect(changes, [null]);
+    });
+
+    testWidgets('an emptied field reports null', (tester) async {
+      final changes = <DateTime?>[];
+      await _pump(tester, date(changes, value: DateTime(2026, 11, 7)));
+      await tester.enterText(find.byType(EditableText), '');
+      await tester.pump();
+      FocusManager.instance.primaryFocus?.unfocus();
+      await tester.pumpAndSettle();
+      expect(changes, [null]);
+      expect(_text(tester), '');
+    });
+
+    testWidgets('emptied, but the owner keeps the value: shown again', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        KezinDateField(
+          label: 'Date',
+          value: DateTime(2026, 11, 7),
+          onChanged: (_) {},
+          firstDate: pickerFirst,
+          lastDate: pickerLast,
+          confirmLabel: 'Done',
+        ),
+      );
+      await tester.enterText(find.byType(EditableText), '');
+      await tester.pump();
+      FocusManager.instance.primaryFocus?.unfocus();
+      await tester.pumpAndSettle();
+      await tester.pump();
+      expect(_text(tester), '07.11.2026');
+    });
+
+    testWidgets('a day rejected by the predicate is "not available"', (
+      tester,
+    ) async {
+      final changes = <DateTime?>[];
+      await _pump(
+        tester,
+        date(changes, predicate: (day) => day.weekday < DateTime.saturday),
+      );
+      await tester.enterText(find.byType(EditableText), '07.11.2026');
+      await tester.pump();
+      expect(find.text('Этот день недоступен'), findsOneWidget);
+      expect(changes, isEmpty);
+    });
+
+    for (final width in [390.0, 1280.0]) {
+      testWidgets('the icon opens the picker at $width; a day replaces the '
+          'text', (tester) async {
+        final changes = <DateTime?>[];
+        await pumpPickerApp(
+          tester,
+          width: width,
+          child: date(changes, value: DateTime(2026, 11, 7, 15, 30)),
+        );
+        await tester.tap(find.byType(KezinIconButton));
+        await tester.pumpAndSettle();
+        expect(
+          find.byType(KezinPopover),
+          width > 840 ? findsOneWidget : findsNothing,
+        );
+        // The same day again is no change.
+        await tester.tap(find.text('Done'));
+        await tester.pumpAndSettle();
+        expect(changes, isEmpty);
+        await tester.tap(find.byType(KezinIconButton));
+        await tester.pumpAndSettle();
+        await tester.tap(dayCell(20));
+        await tester.pump();
+        await tester.tap(find.text('Done'));
+        await tester.pumpAndSettle();
+        expect(changes, [DateTime(2026, 11, 20)]);
+        expect(_text(tester), '20.11.2026');
+      });
+    }
+  });
+
+  group('DateRangeField', () {
+    Widget range(
+      List<DateTimeRange?> changes, {
+      DateTimeRange? value,
+      SelectableDayPredicate? predicate,
+    }) => SelectionHost<DateTimeRange?>(
+      initial: value,
+      changes: changes,
+      builder: (value, onChanged) => KezinDateRangeField(
+        label: 'Period',
+        value: value,
+        onChanged: onChanged,
+        firstDate: pickerFirst,
+        lastDate: pickerLast,
+        currentDate: pickerToday,
+        selectableDayPredicate: predicate,
+        applyLabel: 'Apply',
+        cancelLabel: 'Cancel',
+      ),
+    );
+
+    testWidgets('a typed period is reported at once', (tester) async {
+      final changes = <DateTimeRange?>[];
+      await _pump(tester, range(changes));
+      expect(find.text('ДД.ММ.ГГГГ – ДД.ММ.ГГГГ'), findsOneWidget);
+      await tester.enterText(find.byType(EditableText), '2812202603012027');
+      await tester.pump();
+      expect(_text(tester), '28.12.2026 – 03.01.2027');
+      expect(changes, [
+        DateTimeRange(start: DateTime(2026, 12, 28), end: DateTime(2027, 1, 3)),
+      ]);
+    });
+
+    testWidgets('wrong order, an unavailable day, one date only', (
+      tester,
+    ) async {
+      final changes = <DateTimeRange?>[];
+      await _pump(
+        tester,
+        range(changes, predicate: (day) => day.weekday < DateTime.saturday),
+      );
+      final input = find.byType(EditableText);
+      await tester.enterText(input, '18.11.2026 – 12.11.2026');
+      await tester.pump();
+      expect(find.text('Конец периода раньше начала'), findsOneWidget);
+      await tester.enterText(input, '06.11.2026 – 09.11.2026');
+      await tester.pump();
+      expect(find.text('Этот день недоступен'), findsOneWidget);
+      await tester.enterText(input, '12.11.2026');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pump();
+      expect(find.textContaining('Введите период в формате'), findsOneWidget);
+      expect(changes, isEmpty);
+    });
+
+    testWidgets('the calendar icon applies a new period', (tester) async {
+      final changes = <DateTimeRange?>[];
+      await _pump(
+        tester,
+        range(
+          changes,
+          value: DateTimeRange(
+            start: DateTime(2026, 11, 12),
+            end: DateTime(2026, 11, 18),
+          ),
+        ),
+      );
+      expect(_text(tester), '12.11.2026 – 18.11.2026');
+      await tester.tap(find.byType(KezinIconButton));
+      await tester.pumpAndSettle();
+      expect(find.byType(KezinDateRangePicker), findsOneWidget);
+      await tester.tap(dayCell(2));
+      await tester.pump();
+      await tester.tap(dayCell(5));
+      await tester.pump();
+      await tester.tap(find.text('Apply'));
+      await tester.pumpAndSettle();
+      expect(changes, [
+        DateTimeRange(start: DateTime(2026, 11, 2), end: DateTime(2026, 11, 5)),
+      ]);
+    });
+  });
+
+  group('DateField without a year', () {
     Widget date({
       required List<KezinDayMonth?> typed,
       List<DateTime?>? picked,
@@ -61,8 +395,7 @@ void main() {
     }) => KezinDateField(
       label: 'Дата',
       value: value,
-      inputMode: KezinFieldInputMode.editable,
-      masked: true,
+      withYear: false,
       onDayMonthChanged: typed.add,
       onChanged: picked?.add,
       onCompleted: onCompleted,
@@ -70,7 +403,6 @@ void main() {
       lastDate: pickerLast,
       currentDate: pickerToday,
       confirmLabel: 'Выбрать дату',
-      placeholder: 'ДД.ММ',
       helperText: helperText,
     );
 
@@ -159,7 +491,7 @@ void main() {
     });
   });
 
-  group('Masked TimeField', () {
+  group('TimeField', () {
     Widget time({
       required List<TimeOfDay?> changes,
       TimeOfDay? value,
@@ -168,12 +500,9 @@ void main() {
     }) => KezinTimeField(
       label: 'Время',
       value: value,
-      inputMode: KezinFieldInputMode.editable,
-      masked: true,
       onChanged: changes.add,
       onCompleted: onCompleted,
       confirmLabel: 'Готово',
-      placeholder: 'ЧЧ:ММ',
       errorText: errorText,
     );
 
@@ -234,8 +563,6 @@ void main() {
         KezinTimeField(
           label: 'Время',
           value: const TimeOfDay(hour: 12, minute: 0),
-          inputMode: KezinFieldInputMode.editable,
-          masked: true,
           focusNode: focus,
           onChanged: changes.add,
           confirmLabel: 'Готово',
@@ -248,6 +575,28 @@ void main() {
         input.controller.selection,
         const TextSelection(baseOffset: 0, extentOffset: 5),
       );
+    });
+
+    testWidgets('typed minutes off the minute step are rejected', (
+      tester,
+    ) async {
+      final changes = <TimeOfDay?>[];
+      await _pump(
+        tester,
+        KezinTimeField(
+          label: 'Время',
+          onChanged: changes.add,
+          confirmLabel: 'Готово',
+          minuteStep: 5,
+        ),
+      );
+      await tester.enterText(find.byType(EditableText), '08:07');
+      await tester.pump();
+      expect(find.text('Выберите минуты с шагом 5'), findsOneWidget);
+      expect(changes, isEmpty);
+      await tester.enterText(find.byType(EditableText), '08:10');
+      await tester.pump();
+      expect(changes, [const TimeOfDay(hour: 8, minute: 10)]);
     });
 
     testWidgets('the caller error shows under the field', (tester) async {

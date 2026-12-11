@@ -2828,4 +2828,7 @@ class AdminModerationLocalizationsRu extends AdminModerationLocalizations {
   @override
   String get userActionCaseDescription =>
       'Открыто сотрудником из профиля пользователя для применения меры модерации.';
+
+  @override
+  String get moderationErrorDateTimeRequired => 'Укажите дату и время.';
 }

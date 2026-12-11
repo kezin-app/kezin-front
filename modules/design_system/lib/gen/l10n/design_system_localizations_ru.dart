@@ -314,4 +314,13 @@ class DesignSystemLocalizationsRu extends DesignSystemLocalizations {
 
   @override
   String get navigationLabel => 'Навигация';
+
+  @override
+  String get fieldDatePlaceholder => 'ДД.ММ.ГГГГ';
+
+  @override
+  String get fieldDayMonthPlaceholder => 'ДД.ММ';
+
+  @override
+  String get fieldTimePlaceholder => 'ЧЧ:ММ';
 }

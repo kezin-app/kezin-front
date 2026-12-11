@@ -31,6 +31,9 @@ class _EventsFilterPanelState extends State<EventsFilterPanel> {
   static const _all = 'all';
 
   late EventFilter _draft = widget.filter;
+
+  /// Rebuilds the period field on Reset, with any text that is not a period.
+  int _resets = 0;
   late final TextEditingController _organizer = TextEditingController(
     text: widget.filter.organizerId,
   );
@@ -51,15 +54,16 @@ class _EventsFilterPanelState extends State<EventsFilterPanel> {
 
   void _reset() {
     _organizer.clear();
-    setState(
-      () => _draft = _draft.copyWith(
+    setState(() {
+      _resets++;
+      _draft = _draft.copyWith(
         organizerId: '',
         clearState: true,
         clearKind: true,
         postReviewFlagged: false,
         clearRange: true,
-      ),
-    );
+      );
+    });
   }
 
   @override
@@ -137,13 +141,13 @@ class _EventsFilterPanelState extends State<EventsFilterPanel> {
             onChanged: (_) => setState(() {}),
           ),
           KezinDateRangeField(
+            key: ValueKey(_resets),
             label: l10n.eventsFilterStartRange,
             firstDate: DateTime(now.year - 3),
             lastDate: DateTime(now.year + 3, 12, 31),
             applyLabel: l10n.eventsFiltersApply,
             cancelLabel: l10n.eventsFilterCancel,
             value: _range,
-            clearable: true,
             onChanged: (range) => setState(
               () => _draft = range == null
                   ? _draft.copyWith(clearRange: true)
