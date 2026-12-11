@@ -37,7 +37,8 @@ class AccountDeletionsView extends StatelessWidget {
         }
         final bloc = context.read<AccountDeletionsBloc>();
         final page = state.data;
-        final loading = state.status.isLoading;
+        // Before the first request the list is not known to be empty.
+        final loading = state.status.isInitial || state.status.isLoading;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: KezinSpacing.spacing24,

@@ -149,7 +149,8 @@ class StaffAccountsView extends StatelessWidget {
         }
         final bloc = context.read<StaffAccountsBloc>();
         final opened = state.data;
-        final loading = state.status.isLoading;
+        // Before the first request the list is not known to be empty.
+        final loading = state.status.isInitial || state.status.isLoading;
         final format = AdminUsersFormatter(l10n);
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

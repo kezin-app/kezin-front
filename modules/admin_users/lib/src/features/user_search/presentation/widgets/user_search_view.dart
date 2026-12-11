@@ -113,7 +113,8 @@ class _UsersTable extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final bloc = context.read<UserSearchBloc>();
-    final loading = state.status.isLoading;
+    // Before the first request the list is not known to be empty.
+    final loading = state.status.isInitial || state.status.isLoading;
     final failure = state.users.isEmpty ? state.failure : null;
     final query = state.query;
     final filtered = query.status != UserStatusFilter.all;
@@ -169,7 +170,8 @@ class _UsersHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final loading = state.status.isLoading;
+    // Before the first request the list is not known to be empty.
+    final loading = state.status.isInitial || state.status.isLoading;
     final failed = state.users.isEmpty && state.failure != null;
     return UsersSectionHeader(
       screen: UsersSectionScreen.users,

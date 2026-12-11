@@ -47,7 +47,7 @@ class UserTabPanel extends StatelessWidget {
               ),
             KezinTable<UserTabRow>(
               rows: state.rows,
-              loading: state.status.isLoading,
+              loading: state.status.isInitial || state.status.isLoading,
               empty: KezinTableMessage(
                 title: l10n.profileTabEmptyTitle,
                 description: l10n.profileTabEmptyDescription,

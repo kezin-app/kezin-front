@@ -75,7 +75,8 @@ class DataRequestsView extends StatelessWidget {
         }
         final bloc = context.read<DataRequestsBloc>();
         final opened = state.data;
-        final loading = state.status.isLoading;
+        // Before the first request the list is not known to be empty.
+        final loading = state.status.isInitial || state.status.isLoading;
         final canManage = opened?.canManage ?? false;
         final page = opened?.page;
         final format = AdminUsersFormatter(l10n);

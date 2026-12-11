@@ -23,6 +23,7 @@ import 'package:shared/ui_desktop.dart';
 import '../../../../helpers/accessibility.dart';
 import '../../../../helpers/pump_users.dart';
 import '../../../../helpers/user_fixtures.dart';
+import '../../../../helpers/users_ui.dart';
 
 class _MockUseCase extends Mock implements SearchUsersUseCase {}
 
@@ -123,6 +124,28 @@ void main() {
     expect(find.text('No phone'), findsNWidgets(2));
     expect(find.text('Erased account'), findsOneWidget);
     expect(find.textContaining('+7'), findsNothing);
+  });
+
+  testWidgets('before the first request it shows loading rows, not empty', (
+    tester,
+  ) async {
+    final bloc = UserSearchBloc(useCase);
+    addTearDown(bloc.close);
+    await pumpUsers(
+      tester,
+      MultiBlocProvider(
+        providers: [
+          BlocProvider.value(value: bloc),
+          BlocProvider(
+            create: (_) => UsersSectionAccessBloc(_MockAccessUseCase()),
+          ),
+        ],
+        child: const UserSearchView(),
+      ),
+    );
+
+    expect(find.text('No users found'), findsNothing);
+    expect(tableSkeletonRows, findsWidgets);
   });
 
   testWidgets('shows the empty state', (tester) async {
