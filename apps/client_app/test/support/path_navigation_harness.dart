@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
-import 'package:client_app/src/common/config/router/client_app_route_guard.dart';
-import 'package:client_app/src/common/config/router/client_app_router.dart';
+import 'package:client_app/src/router/client_app_route_guard.dart';
+import 'package:client_app/src/router/client_app_router.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared/shared.dart';

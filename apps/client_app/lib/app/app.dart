@@ -1,7 +1,7 @@
 import 'package:auto_route/auto_route.dart' show DeepLink;
-import 'package:client_app/src/common/config/localization/app_localization_config.dart';
-import 'package:client_app/src/common/config/router/client_app_router.dart';
-import 'package:client_app/src/common/presentation/navigation/incoming_links.dart';
+import 'package:client_app/app/localization/app_localization_config.dart';
+import 'package:client_app/src/links/incoming_links.dart';
+import 'package:client_app/src/router/client_app_router.dart';
 import 'package:client_app/src/session/session_scope.dart';
 import 'package:client_app/src/shell/app_overlays.dart';
 import 'package:client_auth/client_auth.dart';

@@ -36,7 +36,6 @@ dependencies:
   talker_flutter: ^5.1.17
   get_it: ^9.2.0
   material_ui: ^1.11.1
-  dartz: ^0.10.1
 
 dev_dependencies:
   client_test_support:
