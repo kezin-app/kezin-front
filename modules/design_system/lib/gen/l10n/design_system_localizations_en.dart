@@ -313,4 +313,13 @@ class DesignSystemLocalizationsEn extends DesignSystemLocalizations {
 
   @override
   String get navigationLabel => 'Navigation';
+
+  @override
+  String get fieldDatePlaceholder => 'DD.MM.YYYY';
+
+  @override
+  String get fieldDayMonthPlaceholder => 'DD.MM';
+
+  @override
+  String get fieldTimePlaceholder => 'HH:MM';
 }

@@ -477,8 +477,6 @@
   "eventEditorEnd": "Конец",
   "eventEditorDateLabel": "Дата",
   "eventEditorTimeLabel": "Время",
-  "eventEditorDatePlaceholder": "ДД.ММ",
-  "eventEditorTimePlaceholder": "ЧЧ:ММ",
   "eventEditorDateExample": "Например, 14.12",
   "eventEditorEndAfterStart": "Подставим после начала",
   "eventEditorSameDay": "Тот же день",

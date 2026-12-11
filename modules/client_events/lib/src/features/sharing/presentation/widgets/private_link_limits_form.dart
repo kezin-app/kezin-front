@@ -47,7 +47,6 @@ class _PrivateLinkLimitsFormState extends State<PrivateLinkLimitsForm> {
           lastDate: DateTime(last.year, last.month, last.day),
           confirmLabel: l10n.privateLinkPickerConfirm,
           helperText: l10n.privateLinkExpiryHelper,
-          clearable: true,
           useRootNavigator: true,
           onChanged: (date) => setState(() => _expiresOn = date),
         ),

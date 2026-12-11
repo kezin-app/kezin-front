@@ -115,7 +115,6 @@ class _CalendarDayDialogContentState extends State<CalendarDayDialogContent> {
                 value: _day,
                 firstDate: DateTime(now.year - 1),
                 lastDate: DateTime(now.year + 5),
-                inputMode: KezinFieldInputMode.editable,
                 required: true,
                 errorText: _invalid && _day == null
                     ? l10n.calendarDayError

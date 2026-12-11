@@ -311,4 +311,13 @@ class DesignSystemLocalizationsKk extends DesignSystemLocalizations {
 
   @override
   String get navigationLabel => 'Навигация';
+
+  @override
+  String get fieldDatePlaceholder => 'КК.АА.ЖЖЖЖ';
+
+  @override
+  String get fieldDayMonthPlaceholder => 'КК.АА';
+
+  @override
+  String get fieldTimePlaceholder => 'СС:ММ';
 }

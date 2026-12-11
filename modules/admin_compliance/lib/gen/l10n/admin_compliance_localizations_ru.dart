@@ -1520,4 +1520,7 @@ class AdminComplianceLocalizationsRu extends AdminComplianceLocalizations {
   @override
   String get incidentFactJustification =>
       'Почему это не нарушение защиты персональных данных';
+
+  @override
+  String get incidentErrorDateTimeRequired => 'Укажите дату и время.';
 }

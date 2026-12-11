@@ -77,7 +77,7 @@ void main() {
         of: find.byType(KezinDateField),
         matching: find.byType(EditableText),
       ),
-      '${later.month}/${later.day}/${later.year}',
+      '${later.day}.${later.month}.${later.year}',
     );
     await tester.pump();
     await tester.tap(find.widgetWithText(KezinButton, 'Announce').last);
@@ -104,7 +104,7 @@ void main() {
         of: find.byType(KezinDateField),
         matching: find.byType(EditableText),
       ),
-      '${later.month}/${later.day}/${later.year}',
+      '${later.day}.${later.month}.${later.year}',
     );
     await tester.pump();
     await tester.tap(find.widgetWithText(KezinButton, 'Announce').last);

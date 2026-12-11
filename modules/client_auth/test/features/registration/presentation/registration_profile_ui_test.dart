@@ -65,7 +65,7 @@ void main() {
       await openRegistration(tester, path: '$registrationPath/birth-date');
       final l10n = await l10nOf(const Locale('en'));
       expect(isEnabled(tester, registrationContinue(l10n)), isFalse);
-      await tapAndSettle(tester, find.byType(KezinDateField));
+      await tapAndSettle(tester, birthDateCalendar());
       expect(find.byType(KezinDatePicker), findsOneWidget);
       // The step stays in the tree underneath.
       expect(find.text(l10n.registrationBirthDateHeadline), findsOneWidget);
@@ -121,6 +121,27 @@ void main() {
         expect(find.text(l10n.registrationProfileHeadline), findsOneWidget);
         expect(server().attempts, isEmpty);
       });
+    });
+
+    testWidgets('a typed date enables Continue; an unfinished one does not', (
+      tester,
+    ) async {
+      await openRegistration(tester, path: '$registrationPath/birth-date');
+      final l10n = await l10nOf(const Locale('en'));
+      final input = find.descendant(
+        of: find.byType(KezinDateField),
+        matching: find.byType(EditableText),
+      );
+      await tester.enterText(input, '05031996');
+      await settleClient(tester);
+      expect(
+        tester.widget<KezinDateField>(find.byType(KezinDateField)).value,
+        DateTime(1996, 3, 5),
+      );
+      expect(isEnabled(tester, registrationContinue(l10n)), isTrue);
+      await tester.enterText(input, '05.03.19');
+      await settleClient(tester);
+      expect(isEnabled(tester, registrationContinue(l10n)), isFalse);
     });
 
     testWidgets('a picked date is shown in the field', (tester) async {
@@ -579,7 +600,7 @@ void main() {
         textScale: layout.textScale,
         path: '$registrationPath/birth-date',
       );
-      await tapAndSettle(tester, find.byType(KezinDateField));
+      await tapAndSettle(tester, birthDateCalendar());
       expect(find.byType(KezinDatePicker), findsOneWidget);
     });
 

@@ -1837,12 +1837,6 @@ class ClientEventsLocalizationsRu extends ClientEventsLocalizations {
   String get eventEditorTimeLabel => 'Время';
 
   @override
-  String get eventEditorDatePlaceholder => 'ДД.ММ';
-
-  @override
-  String get eventEditorTimePlaceholder => 'ЧЧ:ММ';
-
-  @override
   String get eventEditorDateExample => 'Например, 14.12';
 
   @override

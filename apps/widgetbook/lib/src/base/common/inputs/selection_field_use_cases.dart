@@ -7,10 +7,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 /// The selection fields of `Base / Common / Inputs` (story 7): SelectField,
-/// Combobox, MultiSelect, DateField, DateRangeField and TimeField, one use
-/// case per Figma `Input Mode` × `Value` (Empty / Filled; `Default` looks
-/// like Filled). Availability, validation, required and helper are knobs;
-/// every use case holds its value, so the overlays can be tried.
+/// Combobox and MultiSelect, one use case per Figma `Input Mode` ×
+/// `Value` (Empty / Filled; `Default` looks like Filled), and the masked
+/// DateField, DateRangeField and TimeField, one per `Value`. Availability,
+/// validation, required and helper are knobs; every use case holds its
+/// value, so the overlays can be tried.
 abstract final class SelectionFieldUseCases {
   static const List<String> families = [
     'SelectField',
@@ -27,6 +28,12 @@ abstract final class SelectionFieldUseCases {
     'Picker Filled': (KezinFieldInputMode.picker, true),
     'Editable Empty': (KezinFieldInputMode.editable, false),
     'Editable Filled': (KezinFieldInputMode.editable, true),
+  };
+
+  /// Use-case names of the date and time fields: whether a value is set.
+  static const Map<String, bool> maskedVariants = {
+    'Empty': false,
+    'Filled': true,
   };
 
   // Catalogue sample texts (Figma samples), not app text.
@@ -75,10 +82,28 @@ abstract final class SelectionFieldUseCases {
     _component('SelectField', _SelectUseCase.new),
     _component('Combobox', _ComboboxUseCase.new),
     _component('MultiSelect', _MultiSelectUseCase.new),
-    _component('DateField', _DateUseCase.new),
-    _component('DateRangeField', _RangeUseCase.new),
-    _component('TimeField', _TimeUseCase.new),
+    _masked('DateField', _DateUseCase.new),
+    _masked('DateRangeField', _RangeUseCase.new),
+    _masked('TimeField', _TimeUseCase.new),
   ];
+
+  static WidgetbookComponent _masked(
+    String name,
+    Widget Function(bool filled) builder,
+  ) => WidgetbookComponent(
+    name: name,
+    useCases: [
+      for (final MapEntry(key: variant, value: filled)
+          in maskedVariants.entries)
+        WidgetbookUseCase(
+          name: variant,
+          builder: (context) => ActionStage(
+            width: ActionKnobs.width(context),
+            child: builder(filled),
+          ),
+        ),
+    ],
+  );
 
   static WidgetbookComponent _component(
     String name,
@@ -97,12 +122,6 @@ abstract final class SelectionFieldUseCases {
         ),
     ],
   );
-
-  /// The masked entry of the Editable date and time fields (ДД.ММ, ЧЧ:ММ).
-  static bool masked(BuildContext context, KezinFieldInputMode mode) =>
-      mode == KezinFieldInputMode.editable &&
-      // Widgetbook knob name. hardcoded-ui-text: allow
-      InputKnobs.flag(context, 'Masked entry');
 
   static String? helper(BuildContext context) =>
       // Widgetbook knob name. hardcoded-ui-text: allow
@@ -234,37 +253,38 @@ class _MultiSelectUseCase extends StatelessWidget {
 }
 
 class _DateUseCase extends StatelessWidget {
-  const _DateUseCase(this.mode, this.filled);
+  const _DateUseCase(this.filled);
 
-  final KezinFieldInputMode mode;
   final bool filled;
 
   @override
   Widget build(BuildContext context) {
     final validation = InputKnobs.validation(context);
+    // Widgetbook knob name. hardcoded-ui-text: allow
+    final withYear = !InputKnobs.flag(context, 'Without year');
     return SelectionValueHost<DateTime?>(
       initialValue: filled ? SelectionFieldUseCases.day : null,
       builder: (context, value, onChanged) => KezinDateField(
         label: InputKnobs.label(context, SelectionFieldUseCases.dateLabel),
         value: value,
         onChanged: onChanged,
-        inputMode: mode,
-        // The masked ДД.ММ entry has no year of its own: the sample keeps
+        withYear: withYear,
+        // Typed as ДД.ММ the field has no year of its own: the sample keeps
         // the year of the value it shows.
-        masked: SelectionFieldUseCases.masked(context, mode),
-        onDayMonthChanged: (typed) => onChanged(
-          typed == null
-              ? null
-              : DateTime(
-                  (value ?? SelectionFieldUseCases.day).year,
-                  typed.month,
-                  typed.day,
-                ),
-        ),
+        onDayMonthChanged: withYear
+            ? null
+            : (typed) => onChanged(
+                typed == null
+                    ? null
+                    : DateTime(
+                        (value ?? SelectionFieldUseCases.day).year,
+                        typed.month,
+                        typed.day,
+                      ),
+              ),
         firstDate: SelectionFieldUseCases.first,
         lastDate: SelectionFieldUseCases.last,
         confirmLabel: SelectionFieldUseCases.done,
-        placeholder: SelectionFieldUseCases.notSelected,
         helperText: SelectionFieldUseCases.helper(context),
         errorText: InputKnobs.errorOf(validation),
         successText: InputKnobs.successOf(validation),
@@ -276,9 +296,8 @@ class _DateUseCase extends StatelessWidget {
 }
 
 class _RangeUseCase extends StatelessWidget {
-  const _RangeUseCase(this.mode, this.filled);
+  const _RangeUseCase(this.filled);
 
-  final KezinFieldInputMode mode;
   final bool filled;
 
   @override
@@ -290,12 +309,10 @@ class _RangeUseCase extends StatelessWidget {
         label: InputKnobs.label(context, SelectionFieldUseCases.periodLabel),
         value: value,
         onChanged: onChanged,
-        inputMode: mode,
         firstDate: SelectionFieldUseCases.first,
         lastDate: SelectionFieldUseCases.last,
         applyLabel: SelectionFieldUseCases.apply,
         cancelLabel: SelectionFieldUseCases.cancel,
-        placeholder: SelectionFieldUseCases.notSelected,
         helperText: SelectionFieldUseCases.helper(context),
         errorText: InputKnobs.errorOf(validation),
         successText: InputKnobs.successOf(validation),
@@ -307,9 +324,8 @@ class _RangeUseCase extends StatelessWidget {
 }
 
 class _TimeUseCase extends StatelessWidget {
-  const _TimeUseCase(this.mode, this.filled);
+  const _TimeUseCase(this.filled);
 
-  final KezinFieldInputMode mode;
   final bool filled;
 
   @override
@@ -321,8 +337,6 @@ class _TimeUseCase extends StatelessWidget {
         label: InputKnobs.label(context, SelectionFieldUseCases.timeLabel),
         value: value,
         onChanged: onChanged,
-        inputMode: mode,
-        masked: SelectionFieldUseCases.masked(context, mode),
         confirmLabel: SelectionFieldUseCases.done,
         minuteStep: 5,
         quickTimes: const [
@@ -332,7 +346,6 @@ class _TimeUseCase extends StatelessWidget {
           TimeOfDay(hour: 19, minute: 30),
         ],
         timezoneLabel: SelectionFieldUseCases.timezone,
-        placeholder: SelectionFieldUseCases.notSelected,
         helperText: SelectionFieldUseCases.helper(context),
         errorText: InputKnobs.errorOf(validation),
         successText: InputKnobs.successOf(validation),

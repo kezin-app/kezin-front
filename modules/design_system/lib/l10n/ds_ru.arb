@@ -83,5 +83,8 @@
   "splitPaneResize": "Изменить размер панелей",
   "resizablePanelResize": "Изменить ширину: {title}",
   "navigationRailMenu": "Открыть меню",
-  "navigationLabel": "Навигация"
+  "navigationLabel": "Навигация",
+  "fieldDatePlaceholder": "ДД.ММ.ГГГГ",
+  "fieldDayMonthPlaceholder": "ДД.ММ",
+  "fieldTimePlaceholder": "ЧЧ:ММ"
 }

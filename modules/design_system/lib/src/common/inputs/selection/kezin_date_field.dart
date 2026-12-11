@@ -1,42 +1,33 @@
 import 'package:design_system/gen/l10n/design_system_localizations.dart';
-import 'package:design_system/src/common/inputs/internal/kezin_pair_mask_formatter.dart';
+import 'package:design_system/src/common/inputs/internal/kezin_digit_mask_formatter.dart';
 import 'package:design_system/src/common/inputs/internal/kezin_parsed_field.dart';
-import 'package:design_system/src/common/inputs/internal/kezin_picker_row.dart';
 import 'package:design_system/src/common/inputs/kezin_field_availability.dart';
-import 'package:design_system/src/common/inputs/selection/kezin_field_input_mode.dart';
 import 'package:design_system/src/common/pickers/internal/kezin_calendar_text.dart';
 import 'package:design_system/src/common/pickers/kezin_date_picker.dart';
 import 'package:design_system/src/foundation/icons/kezin_icons.dart';
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The day and month typed into a masked [KezinDateField].
+/// The day and month typed into a [KezinDateField] without a year.
 typedef KezinDayMonth = ({int day, int month});
 
-/// `Shared/DateField` (`Input Mode=Editable`) and `Shared/DateField/Picker`
-/// of page `01 — Base · Shared`: one day, as a date-only `DateTime`.
+/// `Shared/DateField` of page `01 — Base · Shared`: one day, as a
+/// date-only `DateTime`. The only date field of the apps.
 ///
-/// Picker (the default): the picker row with the calendar icon and the
-/// date in the locale's numeric format ("07.11.2026", "11/7/2026"); it
-/// opens `KezinDatePicker` (popover from 840 dp, bottom sheet below)
-/// with [confirmLabel]; the confirmed day calls [onChanged].
+/// `Shared/TextField/Filled/Compact` with the calendar icon at the end:
+/// the date is typed as `ДД.ММ.ГГГГ` on the numeric keyboard, the mask
+/// writes the points itself. A complete date is reported at once through
+/// [onChanged] and [onCompleted] lets the owner move the focus on. A text
+/// that is not a date, or a day outside [firstDate]…[lastDate] or rejected
+/// by [selectableDayPredicate], shows an error and keeps the text; it, an
+/// unfinished text and an emptied field report null. The calendar icon
+/// opens `KezinDatePicker` (popover from 840 dp, bottom sheet below) with
+/// [confirmLabel].
 ///
-/// Editable: `Shared/TextField/Filled/Compact` with the calendar icon;
-/// the typed date is read in the locale's numeric format when the field
-/// loses focus or on Enter. A text that is not a date, or a day outside
-/// [firstDate]…[lastDate] or rejected by [selectableDayPredicate], shows
-/// an error (a rejected day its own "not available" message) and keeps
-/// the text; an emptied field reports null. The chevron
-/// opens the same picker.
-///
-/// Editable with [masked]: the date is typed as `ДД.ММ` on the numeric
-/// keyboard, without a year; the mask writes the point itself. The field
-/// shows the day and month of [value] and has no year of its own: a
-/// complete typed text is reported at once through [onDayMonthChanged]
-/// (null when the field is emptied) and the owner resolves the year and
-/// passes the date back as [value]; [onCompleted] then lets the owner move
-/// the focus on. The calendar icon at the end opens the picker, whose day
-/// is reported through [onChanged] as a full date.
+/// With [withYear] false the date is typed as `ДД.ММ`. The field shows the
+/// day and month of [value] and has no year of its own: the typed pair is
+/// reported through [onDayMonthChanged] and the owner resolves the year
+/// and passes the date back as [value]; the picker's day is reported
+/// through [onChanged] as a full date.
 class KezinDateField extends StatefulWidget {
   KezinDateField({
     required this.label,
@@ -45,14 +36,12 @@ class KezinDateField extends StatefulWidget {
     required this.confirmLabel,
     this.value,
     this.onChanged,
-    this.inputMode = KezinFieldInputMode.picker,
-    this.masked = false,
+    this.withYear = true,
     this.onDayMonthChanged,
     this.onCompleted,
     this.pickerTitle,
     this.currentDate,
     this.selectableDayPredicate,
-    this.placeholder,
     this.helperText,
     this.errorText,
     this.successText,
@@ -61,12 +50,11 @@ class KezinDateField extends StatefulWidget {
     this.focusNode,
     this.autofocus = false,
     this.useRootNavigator = false,
-    this.clearable = false,
     super.key,
   }) : assert(label != '', 'A date field needs a label'),
        assert(
-         !masked || inputMode == KezinFieldInputMode.editable,
-         'Only an editable date field is masked',
+         withYear == (onDayMonthChanged == null),
+         'onDayMonthChanged is for a date without a year',
        ),
        assert(
          !DateUtils.dateOnly(lastDate).isBefore(DateUtils.dateOnly(firstDate)),
@@ -90,23 +78,17 @@ class KezinDateField extends StatefulWidget {
   final DateTime? currentDate;
   final SelectableDayPredicate? selectableDayPredicate;
 
-  /// Figma `Input Mode`.
-  final KezinFieldInputMode inputMode;
+  /// Whether the year is typed: `ДД.ММ.ГГГГ`, or `ДД.ММ` when false.
+  final bool withYear;
 
-  /// Editable: the date is typed as `ДД.ММ` under a mask, without a year.
-  final bool masked;
-
-  /// Masked: the typed day and month, as soon as the text is complete;
-  /// null when the field was emptied.
+  /// Without a year: the typed day and month, as soon as the text is
+  /// complete; null when the text is not a day.
   final ValueChanged<KezinDayMonth?>? onDayMonthChanged;
 
-  /// Masked: a complete date was typed.
+  /// A complete date was typed.
   final VoidCallback? onCompleted;
 
-  /// Figma `Placeholder`.
-  final String? placeholder;
-
-  /// Figma `Helper Text`, `Error Message`, `Success Message` (Editable).
+  /// Figma `Helper Text`, `Error Message`, `Success Message`.
   final String? helperText;
   final String? errorText;
   final String? successText;
@@ -118,16 +100,11 @@ class KezinDateField extends StatefulWidget {
   final bool autofocus;
   final bool useRootNavigator;
 
-  /// Picker: a clear button after the pill reports null.
-  final bool clearable;
-
   @override
   State<KezinDateField> createState() => _KezinDateFieldState();
 }
 
 class _KezinDateFieldState extends State<KezinDateField> {
-  bool _open = false;
-
   bool _inBounds(DateTime day) =>
       !day.isBefore(DateUtils.dateOnly(widget.firstDate)) &&
       !day.isAfter(DateUtils.dateOnly(widget.lastDate));
@@ -150,28 +127,14 @@ class _KezinDateFieldState extends State<KezinDateField> {
     );
   }
 
-  Future<void> _openPicker(BuildContext pill) async {
-    setState(() => _open = true);
-    final picked = await _pick(pill, widget.value);
-    if (!mounted) return;
-    setState(() => _open = false);
-    final value = widget.value;
-    // Compared as days: a value with a time is the same day.
-    if (picked != null &&
-        (value == null || picked != DateUtils.dateOnly(value))) {
-      widget.onChanged?.call(picked);
-    }
-  }
-
   KezinParseResult<DateTime> _parse(BuildContext context, String text) {
-    final calendar = KezinCalendarText.of(context);
     final l10n = DesignSystemLocalizations.of(context);
-    final day = calendar.parseNumericDate(text);
+    final day = KezinCalendarText.parseNumericDate(text);
     if (day == null) {
       return (
         value: null,
         error: l10n.fieldDateInvalid(
-          calendar.numericDate(DateUtils.dateOnly(widget.lastDate)),
+          KezinCalendarText.numericDate(DateUtils.dateOnly(widget.lastDate)),
         ),
       );
     }
@@ -179,8 +142,8 @@ class _KezinDateFieldState extends State<KezinDateField> {
       return (
         value: null,
         error: l10n.fieldDateOutOfRange(
-          calendar.numericDate(widget.firstDate),
-          calendar.numericDate(widget.lastDate),
+          KezinCalendarText.numericDate(widget.firstDate),
+          KezinCalendarText.numericDate(widget.lastDate),
         ),
       );
     }
@@ -190,7 +153,7 @@ class _KezinDateFieldState extends State<KezinDateField> {
     return (value: day, error: null);
   }
 
-  /// The masked text has no year: the picker's day goes out as a full
+  /// The text has no year: the picker's day goes out as a full
   /// date and the text follows [KezinDateField.value].
   Future<KezinDayMonth?> _pickDayMonth(
     BuildContext anchor,
@@ -235,74 +198,48 @@ class _KezinDateFieldState extends State<KezinDateField> {
   @override
   Widget build(BuildContext context) {
     final value = widget.value;
-    if (widget.masked) {
+    final l10n = DesignSystemLocalizations.of(context);
+    if (!widget.withYear) {
       return KezinParsedField<KezinDayMonth>(
         label: widget.label,
         value: value == null ? null : (day: value.day, month: value.month),
-        format: (_, typed) =>
-            KezinCalendarText.dayMonth(typed.day, typed.month),
+        format: (typed) => KezinCalendarText.dayMonth(typed.day, typed.month),
         parse: _parseDayMonth,
         openPicker: _pickDayMonth,
-        pickerLabel: DesignSystemLocalizations.of(context).fieldOpenCalendar,
+        pickerLabel: l10n.fieldOpenCalendar,
         trailingIcon: KezinIcons.plansOutline,
-        completeLength: KezinPairMaskFormatter.completeLength,
+        mask: KezinDigitMaskFormatter.dayMonth,
+        placeholder: l10n.fieldDayMonthPlaceholder,
         onCompleted: widget.onCompleted,
         onChanged: _onDayMonthChanged,
-        placeholder: widget.placeholder,
         helperText: widget.helperText,
         errorText: widget.errorText,
         successText: widget.successText,
         required: widget.required,
         availability: widget.availability,
-        keyboardType: TextInputType.number,
-        inputFormatters: const [
-          KezinPairMaskFormatter(KezinCalendarText.dayMonthSeparator),
-        ],
         focusNode: widget.focusNode,
         autofocus: widget.autofocus,
       );
     }
-    if (widget.inputMode == KezinFieldInputMode.editable) {
-      return KezinParsedField<DateTime>(
-        label: widget.label,
-        value: value == null ? null : DateUtils.dateOnly(value),
-        format: (context, day) =>
-            KezinCalendarText.of(context).numericDate(day),
-        parse: _parse,
-        openPicker: _pick,
-        pickerLabel: DesignSystemLocalizations.of(context).fieldOpenCalendar,
-        leadingIcon: KezinIcons.plansOutline,
-        onChanged: widget.onChanged,
-        placeholder: widget.placeholder,
-        helperText: widget.helperText,
-        errorText: widget.errorText,
-        successText: widget.successText,
-        required: widget.required,
-        availability: widget.availability,
-        keyboardType: TextInputType.datetime,
-        inputFormatters: [
-          FilteringTextInputFormatter.allow(RegExp(r'[0-9./\-]')),
-        ],
-        focusNode: widget.focusNode,
-        autofocus: widget.autofocus,
-      );
-    }
-    return KezinPickerRow(
+    return KezinParsedField<DateTime>(
       label: widget.label,
-      valueText: value == null
-          ? null
-          : KezinCalendarText.of(context).numericDate(value),
-      placeholder: widget.placeholder,
-      leadingIcon: KezinIcons.plansOutline,
+      value: value == null ? null : DateUtils.dateOnly(value),
+      format: KezinCalendarText.numericDate,
+      parse: _parse,
+      openPicker: _pick,
+      pickerLabel: l10n.fieldOpenCalendar,
+      trailingIcon: KezinIcons.plansOutline,
+      mask: KezinDigitMaskFormatter.date,
+      placeholder: l10n.fieldDatePlaceholder,
+      onCompleted: widget.onCompleted,
+      onChanged: widget.onChanged,
       helperText: widget.helperText,
       errorText: widget.errorText,
+      successText: widget.successText,
       required: widget.required,
       availability: widget.availability,
-      open: _open,
       focusNode: widget.focusNode,
       autofocus: widget.autofocus,
-      onOpen: _openPicker,
-      onClear: widget.clearable ? () => widget.onChanged?.call(null) : null,
     );
   }
 }

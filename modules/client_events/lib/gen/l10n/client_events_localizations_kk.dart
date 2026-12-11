@@ -1798,12 +1798,6 @@ class ClientEventsLocalizationsKk extends ClientEventsLocalizations {
   String get eventEditorTimeLabel => 'Уақыты';
 
   @override
-  String get eventEditorDatePlaceholder => 'КК.АА';
-
-  @override
-  String get eventEditorTimePlaceholder => 'СС:ММ';
-
-  @override
   String get eventEditorDateExample => 'Мысалы, 14.12';
 
   @override

@@ -37,7 +37,7 @@ abstract final class IncidentStepDialog {
   }
 }
 
-enum _Field { classification, note, evidence }
+enum _Field { classification, doneAt, note, evidence }
 
 class IncidentStepDialogContent extends StatefulWidget {
   const IncidentStepDialogContent({
@@ -56,10 +56,11 @@ class IncidentStepDialogContent extends StatefulWidget {
 
 class _IncidentStepDialogContentState extends State<IncidentStepDialogContent> {
   final _now = DateTime.now();
+  final _timeFocus = FocusNode();
   final _note = TextEditingController();
   final _evidence = TextEditingController();
-  late DateTime _date = DateUtils.dateOnly(_now);
-  late TimeOfDay _time = TimeOfDay.fromDateTime(_now);
+  late DateTime? _date = DateUtils.dateOnly(_now);
+  late TimeOfDay? _time = TimeOfDay.fromDateTime(_now);
   IncidentClassification? _classification;
   Set<_Field> _errors = {};
   String? _failureMessage;
@@ -69,12 +70,23 @@ class _IncidentStepDialogContentState extends State<IncidentStepDialogContent> {
 
   @override
   void dispose() {
+    _timeFocus.dispose();
     _note.dispose();
     _evidence.dispose();
     super.dispose();
   }
 
+  /// Null while the fields hold no date or no time.
+  DateTime? get _doneAt {
+    final date = _date;
+    final time = _time;
+    return date == null || time == null
+        ? null
+        : DateTime(date.year, date.month, date.day, time.hour, time.minute);
+  }
+
   void _submit() {
+    final doneAt = _doneAt;
     final note = _note.text.trim();
     final evidence = _evidence.text.trim();
     final errors = <_Field>{
@@ -82,6 +94,7 @@ class _IncidentStepDialogContentState extends State<IncidentStepDialogContent> {
           (_classification == null ||
               _classification == IncidentClassification.undetermined))
         _Field.classification,
+      if (doneAt == null) _Field.doneAt,
       if ((_isNote && note.isEmpty) || note.length > IncidentStepRules.noteMax)
         _Field.note,
       if (evidence.length > IncidentStepRules.evidenceMax) _Field.evidence,
@@ -90,19 +103,13 @@ class _IncidentStepDialogContentState extends State<IncidentStepDialogContent> {
       _errors = errors;
       _failureMessage = null;
     });
-    if (errors.isNotEmpty) return;
+    if (errors.isNotEmpty || doneAt == null) return;
     context.read<RecordStepBloc>().add(
       RecordStepSubmittedEvent(
         incidentId: widget.incidentId,
         request: RecordStepRequest(
           kind: widget.kind,
-          doneAt: DateTime(
-            _date.year,
-            _date.month,
-            _date.day,
-            _time.hour,
-            _time.minute,
-          ),
+          doneAt: doneAt,
           note: _note.text,
           evidenceRef: _evidence.text,
           classification: _isAssess ? _classification : null,
@@ -167,9 +174,11 @@ class _IncidentStepDialogContentState extends State<IncidentStepDialogContent> {
                       lastDate: DateUtils.dateOnly(_now),
                       confirmLabel: l10n.incidentStepConfirm,
                       required: true,
-                      onChanged: (value) {
-                        if (value != null) setState(() => _date = value);
-                      },
+                      errorText: _errors.contains(_Field.doneAt)
+                          ? l10n.incidentErrorDateTimeRequired
+                          : null,
+                      onChanged: (value) => setState(() => _date = value),
+                      onCompleted: _timeFocus.requestFocus,
                       availability: availability,
                     ),
                   ),
@@ -179,9 +188,8 @@ class _IncidentStepDialogContentState extends State<IncidentStepDialogContent> {
                       value: _time,
                       confirmLabel: l10n.incidentStepConfirm,
                       required: true,
-                      onChanged: (value) {
-                        if (value != null) setState(() => _time = value);
-                      },
+                      onChanged: (value) => setState(() => _time = value),
+                      focusNode: _timeFocus,
                       availability: availability,
                     ),
                   ),

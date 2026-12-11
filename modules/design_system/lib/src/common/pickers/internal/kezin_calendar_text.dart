@@ -53,67 +53,55 @@ class KezinCalendarText {
   /// What a screen reader says for a day cell: "Saturday, October 31, 2026".
   String dayLabel(DateTime date) => DateFormat.yMMMMEEEEd(_locale).format(date);
 
-  /// The locale's numeric date of the fields: "07.11.2026", "11/7/2026".
-  String numericDate(DateTime date) => DateFormat.yMd(_locale).format(date);
+  /// "07.11.2026": the date of the masked fields, the same in every locale.
+  static String numericDate(DateTime date) =>
+      '${dayMonth(date.day, date.month)}$dayMonthSeparator'
+      '${date.year.toString().padLeft(4, '0')}';
 
-  /// A period in the numeric format; the start drops the year when both
-  /// ends share it: "12.11 – 18.11.2026".
-  String numericRange(DateTimeRange range) {
-    final start = range.start.year == range.end.year
-        ? DateFormat.Md(_locale).format(range.start)
-        : numericDate(range.start);
-    return '$start$rangeSeparator${numericDate(range.end)}';
-  }
+  /// "12.11.2026 – 18.11.2026": the period of the masked field.
+  static String numericRange(DateTimeRange range) =>
+      '${numericDate(range.start)}$rangeSeparator${numericDate(range.end)}';
 
   /// Between the two dates of a period.
   static const String rangeSeparator = ' – ';
 
-  /// The date of [text] in the locale's numeric format, or null. Day and
-  /// month may have one digit; the date must exist (no 31.02).
-  DateTime? parseNumericDate(String text) =>
-      _parse(DateFormat.yMd(_locale), text.trim());
+  static final RegExp _numericDate = RegExp(r'^(\d{2})\.(\d{2})\.(\d{4})$');
 
-  /// The period of [text]: two numeric dates separated by a dash; the
-  /// start may leave out its year, which is then the end's (the year
-  /// before when the start would fall after the end). Null when
-  /// either date cannot be read; the order is not checked (the start can
-  /// be after the end).
-  ({DateTime start, DateTime end})? parseNumericRange(String text) {
-    final parts = text.trim().split(RegExp(r'\s*[-–—]\s*'));
-    if (parts.length != 2) return null;
-    final end = parseNumericDate(parts[1]);
-    if (end == null) return null;
-    var start = parseNumericDate(parts[0]);
-    if (start == null) {
-      final dayMonth = _parse(DateFormat.Md(_locale), parts[0]);
-      if (dayMonth == null) return null;
-      start = DateTime(end.year, dayMonth.month, dayMonth.day);
-      // "28.12 – 03.01.2027": a yearless start after the end is in the
-      // year before.
-      if (start.isAfter(end)) {
-        start = DateTime(end.year - 1, dayMonth.month, dayMonth.day);
-      }
-    }
-    return (start: start, end: end);
+  /// Reads a masked "ДД.ММ.ГГГГ" text; null when it is not a day of the
+  /// calendar (no 31.02).
+  static DateTime? parseNumericDate(String text) {
+    final match = _numericDate.firstMatch(text.trim());
+    if (match == null) return null;
+    final day = int.tryParse(match.group(1) ?? '');
+    final month = int.tryParse(match.group(2) ?? '');
+    final year = int.tryParse(match.group(3) ?? '');
+    if (day == null || month == null || year == null) return null;
+    final date = DateTime(year, month, day);
+    // A day the month does not have rolls over to another month.
+    return date.year == year && date.month == month && date.day == day
+        ? date
+        : null;
   }
 
-  static DateTime? _parse(DateFormat format, String text) {
-    if (text.isEmpty) return null;
-    try {
-      final date = format.parseStrict(text);
-      return DateTime(date.year, date.month, date.day);
-    } on FormatException {
-      return null;
-    }
+  /// Reads a masked period; null when either date cannot be read. The
+  /// order is not checked (the start can be after the end).
+  static ({DateTime start, DateTime end})? parseNumericRange(String text) {
+    final parts = text.split(rangeSeparator);
+    if (parts.length != 2) return null;
+    final start = parseNumericDate(parts[0]);
+    final end = parseNumericDate(parts[1]);
+    return start == null || end == null ? null : (start: start, end: end);
   }
 
   /// 24-hour time of the fields: "08:05".
   static String time(TimeOfDay time) =>
       '${_twoDigits(time.hour)}:${_twoDigits(time.minute)}';
 
-  /// The time of [text] ("8:05", "08:05", "0805", "8.05"), or null.
+  static final RegExp _time = RegExp(r'^(\d{2}):(\d{2})$');
+
+  /// Reads a masked "ЧЧ:ММ" text; null when it is not a time of day.
   static TimeOfDay? parseTime(String text) {
-    final match = RegExp(r'^(\d{1,2})[:.]?(\d{2})$').firstMatch(text.trim());
+    final match = _time.firstMatch(text.trim());
     if (match == null) return null;
     final hour = int.tryParse(match.group(1) ?? '');
     final minute = int.tryParse(match.group(2) ?? '');

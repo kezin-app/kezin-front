@@ -1505,4 +1505,7 @@ class AdminComplianceLocalizationsEn extends AdminComplianceLocalizations {
   @override
   String get incidentFactJustification =>
       'Why it is not a personal-data breach';
+
+  @override
+  String get incidentErrorDateTimeRequired => 'Enter the date and time.';
 }

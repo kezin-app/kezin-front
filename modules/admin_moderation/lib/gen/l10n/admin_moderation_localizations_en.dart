@@ -2790,4 +2790,7 @@ class AdminModerationLocalizationsEn extends AdminModerationLocalizations {
   @override
   String get userActionCaseDescription =>
       'Opened by staff from the user profile to apply a moderation action.';
+
+  @override
+  String get moderationErrorDateTimeRequired => 'Enter the date and time.';
 }

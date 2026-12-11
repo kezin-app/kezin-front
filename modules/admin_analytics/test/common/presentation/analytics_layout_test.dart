@@ -39,6 +39,11 @@ void main() {
         );
         expect(scrollables, findsWidgets);
         for (final state in tester.stateList<ScrollableState>(scrollables)) {
+          // The text of the period field scrolls inside its own input.
+          if (state.context.findAncestorWidgetOfExactType<EditableText>() !=
+              null) {
+            continue;
+          }
           expect(state.position.maxScrollExtent, 0);
         }
       });
