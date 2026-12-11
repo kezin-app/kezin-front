@@ -1,12 +1,23 @@
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
-import 'package:client_app/src/common/client_app_localization_x.dart';
-import 'package:client_app/src/common/presentation/widgets/app_support_items_list.dart';
-import 'package:client_app/src/common/presentation/widgets/app_version_view.dart';
-import 'package:client_app/src/common/presentation/widgets/user_preferences_items_list.dart';
-import 'package:client_preferences/client_preferences.dart';
-import 'package:client_profile/client_profile.dart';
+import 'package:client_profile/src/common/config/constants/client_profile_navigation_paths.dart';
+import 'package:client_profile/src/common/presentation/extensions/client_profile_context_x.dart';
+import 'package:client_profile/src/features/commercial/presentation/blocs/commercial/commercial_bloc.dart';
+import 'package:client_profile/src/features/commercial/presentation/widgets/commercial_status_group.dart';
+import 'package:client_profile/src/features/my_requests/presentation/blocs/requests_summary/requests_summary_bloc.dart';
+import 'package:client_profile/src/features/my_requests/presentation/widgets/my_requests_row.dart';
+import 'package:client_profile/src/features/own_profile/presentation/blocs/own_profile/own_profile_bloc.dart';
+import 'package:client_profile/src/features/own_profile/presentation/widgets/own_profile_view.dart';
+import 'package:client_profile/src/features/profile/presentation/blocs/user_profile/user_profile_bloc.dart';
+import 'package:client_profile/src/features/profile/presentation/widgets/profile_sign_out_group.dart';
+import 'package:client_profile/src/features/profile_photos/domain/entities/photo_kind.dart';
+import 'package:client_profile/src/features/profile_photos/domain/entities/profile_photo.dart';
+import 'package:client_profile/src/features/profile_photos/presentation/blocs/profile_photos/profile_photos_bloc.dart';
+import 'package:client_profile/src/features/profile_photos/presentation/widgets/profile_photos_host.dart';
+import 'package:client_profile/src/profile_tab/presentation/widgets/app_support_items_list.dart';
+import 'package:client_profile/src/profile_tab/presentation/widgets/app_version_view.dart';
+import 'package:client_profile/src/profile_tab/presentation/widgets/user_preferences_items_list.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -68,8 +79,8 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    void push(PageRouteInfo route) =>
-        context.read<CoreNavigationBloc>().add(CoreNavigationEvent.push(route));
+    final router = context.router;
+    void pushPath(String path) => unawaited(router.pushPath(path));
     return Scaffold(
       // Re-tapping the Profile tab scrolls back to the top (BRQ-01 R18).
       body: MainTabScrollToTop(
@@ -89,8 +100,9 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                 child: ProfilePhotosHost(
                   photoOf: (kind) => _photoOf(context, kind),
                   builder: (context, photos) => OwnProfileView(
-                    onSettings: () => push(const SettingsRoute()),
-                    onEdit: () => push(const ProfileEditorRoute()),
+                    onSettings: () => pushPath(ClientPreferencesPaths.settings),
+                    onEdit: () =>
+                        pushPath(ClientProfileNavigationPaths.profileEditor),
                     photos: photos,
                   ),
                 ),
@@ -99,17 +111,16 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                 child: KezinListView(
                   groups: [
                     const _CommercialGroup(),
-                    MyRequestsRow(onTap: () => push(const MyRequestsRoute())),
+                    MyRequestsRow(
+                      onTap: () => pushPath(ClientProfilePaths.myRequests),
+                    ),
                     UserPreferencesItemsList(
-                      onNotificationsTap: () => unawaited(
-                        context.router.pushPath(
-                          ClientNotificationsPaths.settings,
-                        ),
-                      ),
+                      onNotificationsTap: () =>
+                          pushPath(ClientNotificationsPaths.settings),
                       onAppearanceTap: () =>
-                          push(const UserPreferencesAppearanceRoute()),
+                          pushPath(ClientPreferencesPaths.appearance),
                       onLanguageTap: () =>
-                          push(const UserPreferencesLocaleRoute()),
+                          pushPath(ClientPreferencesPaths.locale),
                     ),
                     KezinListGroup(
                       fill: context.kezinColors.surfaceContainer,
@@ -119,7 +130,8 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                           title: context.l10n.profilePreferencesDevices,
                           leadingIcon: KezinIcons.settings,
                           leadingTone: KezinSettingsLeadingTone.primary,
-                          onTap: () => push(const SessionsRoute()),
+                          onTap: () =>
+                              pushPath(ClientProfileNavigationPaths.sessions),
                         ),
                       ],
                     ),

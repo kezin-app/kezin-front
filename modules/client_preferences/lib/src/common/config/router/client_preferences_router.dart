@@ -1,8 +1,8 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:client_preferences/src/common/config/constants/client_preferences_navigation_paths.dart';
 import 'package:client_preferences/src/features/user_preferences/presentation/screens/settings_screen.dart';
 import 'package:client_preferences/src/features/user_preferences/presentation/screens/user_preferences_appearance_screen.dart';
 import 'package:client_preferences/src/features/user_preferences/presentation/screens/user_preferences_locale_screen.dart';
+import 'package:shared/shared.dart';
 
 part 'client_preferences_router.gr.dart';
 
@@ -15,14 +15,14 @@ class ClientPreferencesRouter extends RootStackRouter {
 final List<AutoRoute> clientPreferencesRoutes = [
   AutoRoute(
     page: SettingsRoute.page,
-    path: ClientPreferencesNavigationPaths.settings,
+    path: ClientPreferencesPaths.settings,
   ),
   AutoRoute(
     page: UserPreferencesAppearanceRoute.page,
-    path: ClientPreferencesNavigationPaths.appearance,
+    path: ClientPreferencesPaths.appearance,
   ),
   AutoRoute(
     page: UserPreferencesLocaleRoute.page,
-    path: ClientPreferencesNavigationPaths.locale,
+    path: ClientPreferencesPaths.locale,
   ),
 ];
