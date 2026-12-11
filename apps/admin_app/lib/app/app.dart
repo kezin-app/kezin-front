@@ -5,6 +5,7 @@ import 'package:admin_app/src/common/config/localization/app_localization_config
 import 'package:admin_app/src/common/config/router/admin_app_router.dart';
 import 'package:admin_app/src/common/presentation/widgets/admin_desktop_gate.dart';
 import 'package:admin_auth/admin_auth.dart';
+import 'package:admin_moderation/admin_moderation.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -36,6 +37,7 @@ class _AppState extends State<App> {
   );
   // What modules use to show a count on their sidebar section.
   final AdminSectionBadges _sectionBadges = AdminSectionBadges();
+  bool _signingOut = false;
 
   @override
   void dispose() {
@@ -56,7 +58,7 @@ class _AppState extends State<App> {
     ],
     child: CoreNavigationListener(
       onAuthenticated: _checkSession,
-      onLoggedOut: _signOut,
+      onLoggedOut: () => unawaited(_signOut()),
       onRefreshUser: _checkSession,
       onNavigationError: _handleNavigationError,
       router: _appRouter,
@@ -96,8 +98,25 @@ class _AppState extends State<App> {
   void _checkSession() =>
       _sessionBloc.add(const StaffSessionEvent.checkRequested());
 
-  void _signOut() =>
-      _sessionBloc.add(const StaffSessionEvent.signOutRequested());
+  /// Everything an explicit sign-out does, whoever asked for it. A session
+  /// the server ended does not come here, so this browser keeps its alerts.
+  Future<void> _signOut() async {
+    if (_signingOut) return;
+    _signingOut = true;
+    try {
+      // This browser stops getting pushes for the member signing out. The
+      // wait is limited (StaffWebPushBloc.signOutWait).
+      await sl<StaffWebPushBloc>().unregisterBeforeSignOut();
+    } on Object catch (error, stackTrace) {
+      // The server removes the token with the session, so signing out goes on.
+      sl<Talker>().error('Push token removal failed', error, stackTrace);
+    } finally {
+      _signingOut = false;
+    }
+    if (!mounted) return;
+    _appRouter.markUrlStateForReplace();
+    _sessionBloc.add(const StaffSessionEvent.signOutRequested());
+  }
 
   void _handleNavigationError(Object error, StackTrace stackTrace) {
     sl<Talker>().error('Navigation command failed', error, stackTrace);

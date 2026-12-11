@@ -1,21 +1,17 @@
-import 'package:admin_app/src/common/admin_app_localization_x.dart';
-import 'package:admin_app/src/common/presentation/navigation/admin_root_route_resolver.dart';
+import 'package:admin_app/src/common/presentation/navigation/admin_root_routes.dart';
+import 'package:admin_app/src/common/presentation/widgets/session_error_page.dart';
 import 'package:admin_auth/admin_auth.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:core/core.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared/shared.dart';
-import 'package:shared/ui_desktop.dart';
 
 /// The root of the admin content. It starts the session check when it is
 /// first built; the desktop gate builds it only once the window has been
 /// wide, so a narrow window never sends the request.
 ///
-/// An auth-area deep link (such as the password setup link) is kept while
-/// nobody is signed in, and dropped once a staff member is. A session the
-/// server ended keeps the shell under the sign-in screen.
+/// [AdminRootRoutes] decides what each session state shows.
 @RoutePage()
 class RootNavigationScreen extends StatefulWidget {
   const RootNavigationScreen({super.key});
@@ -25,50 +21,16 @@ class RootNavigationScreen extends StatefulWidget {
 }
 
 class _RootNavigationScreenState extends State<RootNavigationScreen> {
-  bool _deepLinkRead = false;
-  PageRouteInfo<dynamic>? _authDeepLink;
-  PageRouteInfo<dynamic>? _mainDeepLink;
+  // The declarative router below never reads the routes the app was
+  // opened with; they wait here as this route's pending children.
+  late final AdminRootRoutes _rootRoutes = AdminRootRoutes([
+    for (final match in context.routeData.pendingChildren)
+      match.toPageRouteInfo(),
+  ]);
 
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (_deepLinkRead) return;
-    _deepLinkRead = true;
-    // The declarative router below never reads the routes the app was
-    // opened with; they wait here as this route's pending children.
-    final opened = [
-      for (final match in context.routeData.pendingChildren)
-        match.toPageRouteInfo(),
-    ];
-    _authDeepLink = adminAuthDeepLink(opened);
-    _mainDeepLink = adminMainDeepLink(opened);
-  }
-
-  bool _deepLinkShown = false;
-
-  /// The deep link opens the auth area once: when the session leaves the
-  /// signed-out state after it was shown (a sign-in, a re-check), it is
-  /// dropped, so a used setup link never comes back.
-  List<PageRouteInfo<dynamic>> _routes(StaffSessionState state) {
-    final signedOut = state.staff == null && state.status.isSuccess;
-    if (!signedOut && (_deepLinkShown || state.staff != null)) {
-      _authDeepLink = null;
-    }
-    // A section address opens after sign-in, once; a sign-out drops it.
-    if (state.staff == null && !state.keepsShell && state.status.isSuccess) {
-      _mainDeepLink = null;
-    }
-    final routes = adminRoutesForSessionState(
-      state,
-      authDeepLink: _authDeepLink,
-      mainDeepLink: _mainDeepLink,
-    );
-    if (_authDeepLink != null &&
-        routes.any((r) => identical(r, _authDeepLink))) {
-      _deepLinkShown = true;
-    }
-    return routes;
-  }
+  /// The routes of the last session state; empty only until the first one
+  /// is read.
+  List<PageRouteInfo> _routes = const [];
 
   @override
   void initState() {
@@ -79,38 +41,29 @@ class _RootNavigationScreenState extends State<RootNavigationScreen> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_routes.isNotEmpty) return;
+    _routes = _rootRoutes.update(context.read<StaffSessionBloc>().state);
+  }
+
+  void _onSessionChanged(BuildContext context, StaffSessionState state) =>
+      setState(() => _routes = _rootRoutes.update(state));
+
+  @override
   Widget build(BuildContext context) =>
       // Everything of the admin, sign-in included, and the overlays it opens.
       KezinDesktopTheme(
-        child: BlocBuilder<StaffSessionBloc, StaffSessionState>(
+        child: BlocConsumer<StaffSessionBloc, StaffSessionState>(
+          listener: _onSessionChanged,
           builder: (context, state) => Stack(
             children: [
               Positioned.fill(
-                child: AutoRouter.declarative(
-                  routes: (_) => _routes(state),
-                ),
+                child: AutoRouter.declarative(routes: (_) => _routes),
               ),
               if (state.staff == null)
                 if (state.status case ErrorStateStatus(:final failure))
-                  Positioned.fill(
-                    child: ColoredBox(
-                      color: context.kezinColors.surface,
-                      child: AdminAnswerPageFrame(
-                        child: KezinAnswerPage(
-                          status: failure is NoConnectionFailure
-                              ? KezinAnswerPageStatus.offline
-                              : KezinAnswerPageStatus.error,
-                          title: context.l10n.sessionLoadFailureTitle,
-                          description: failure.messageTextOrDefault(context),
-                          primaryActionLabel: context.l10n.retry,
-                          onPrimaryAction: () =>
-                              context.read<StaffSessionBloc>().add(
-                                const StaffSessionEvent.checkRequested(),
-                              ),
-                        ),
-                      ),
-                    ),
-                  ),
+                  Positioned.fill(child: SessionErrorPage(failure: failure)),
             ],
           ),
         ),
