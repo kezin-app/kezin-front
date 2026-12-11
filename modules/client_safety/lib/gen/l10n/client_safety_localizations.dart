@@ -596,12 +596,6 @@ abstract class ClientSafetyLocalizations {
   /// **'No connection. The appeal was not sent.'**
   String get appealErrorOffline;
 
-  /// No description provided for @caseOpenReply.
-  ///
-  /// In en, this message translates to:
-  /// **'Open reply'**
-  String get caseOpenReply;
-
   /// No description provided for @blockScreenTitle.
   ///
   /// In en, this message translates to:

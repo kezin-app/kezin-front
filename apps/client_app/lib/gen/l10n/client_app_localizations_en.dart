@@ -92,10 +92,4 @@ class ClientAppLocalizationsEn extends ClientAppLocalizations {
 
   @override
   String get sessionRevokedOk => 'OK';
-
-  @override
-  String get requestActionDownload => 'Download';
-
-  @override
-  String get requestActionCancelRequest => 'Cancel request';
 }

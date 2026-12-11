@@ -297,9 +297,6 @@ class ClientSafetyLocalizationsRu extends ClientSafetyLocalizations {
   String get appealErrorOffline => 'Нет соединения. Обжалование не отправлено.';
 
   @override
-  String get caseOpenReply => 'Открыть ответ';
-
-  @override
   String get blockScreenTitle => 'Блокировка';
 
   @override

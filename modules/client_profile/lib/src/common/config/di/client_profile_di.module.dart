@@ -6,6 +6,8 @@
 
 import 'dart:async' as _i687;
 
+import 'package:client_profile/src/common/domain/data_export_downloader.dart'
+    as _i67;
 import 'package:client_profile/src/common/domain/own_profile_changes.dart'
     as _i122;
 import 'package:client_profile/src/features/account_status/data/storage/in_memory_account_restriction_holder.dart'
@@ -38,6 +40,8 @@ import 'package:client_profile/src/features/data_export/data/services/url_launch
     as _i199;
 import 'package:client_profile/src/features/data_export/domain/repositories/data_export_repository.dart'
     as _i210;
+import 'package:client_profile/src/features/data_export/domain/services/use_case_data_export_downloader.dart'
+    as _i352;
 import 'package:client_profile/src/features/data_export/domain/usecases/load_data_export_use_case.dart'
     as _i263;
 import 'package:client_profile/src/features/data_export/domain/usecases/open_data_export_use_case.dart'
@@ -74,6 +78,10 @@ import 'package:client_profile/src/features/my_requests/data/repositories/reques
     as _i692;
 import 'package:client_profile/src/features/my_requests/domain/repositories/requests_repository.dart'
     as _i351;
+import 'package:client_profile/src/features/my_requests/domain/usecases/cancel_request_use_case.dart'
+    as _i1062;
+import 'package:client_profile/src/features/my_requests/domain/usecases/download_request_export_use_case.dart'
+    as _i776;
 import 'package:client_profile/src/features/my_requests/domain/usecases/get_request_detail_use_case.dart'
     as _i395;
 import 'package:client_profile/src/features/my_requests/domain/usecases/get_request_summary_use_case.dart'
@@ -82,6 +90,8 @@ import 'package:client_profile/src/features/my_requests/domain/usecases/get_requ
     as _i478;
 import 'package:client_profile/src/features/my_requests/presentation/blocs/my_requests/my_requests_bloc.dart'
     as _i273;
+import 'package:client_profile/src/features/my_requests/presentation/blocs/request_action/request_action_bloc.dart'
+    as _i211;
 import 'package:client_profile/src/features/my_requests/presentation/blocs/request_detail/request_detail_bloc.dart'
     as _i364;
 import 'package:client_profile/src/features/my_requests/presentation/blocs/requests_summary/requests_summary_bloc.dart'
@@ -217,6 +227,9 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
     );
     gh.singleton<_i632.PhotoSelector>(
       () => const _i503.ImagePickerPhotoSelector(),
+    );
+    gh.lazySingleton<_i1062.CancelRequestUseCase>(
+      () => _i1062.CancelRequestUseCase(gh<_i811.JoinRequestCanceller>()),
     );
     gh.singleton<_i694.UserProfileRemoteDataSource>(
       () => _i694.UserProfileRemoteDataSourceImpl(
@@ -517,6 +530,10 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
         gh<_i419.GetPublicProfileUseCase>(),
       ),
     );
+    gh.lazySingleton<_i67.DataExportDownloader>(
+      () =>
+          _i352.UseCaseDataExportDownloader(gh<_i802.OpenDataExportUseCase>()),
+    );
     gh.factory<_i29.ProfilePhotosBloc>(
       () => _i29.ProfilePhotosBloc(
         gh<_i691.ChangePhotoUseCase>(),
@@ -549,6 +566,15 @@ class ClientProfilePackageModule extends _i526.MicroPackageModule {
       () => _i707.OwnProfileBloc(
         gh<_i897.GetOwnProfileUseCase>(),
         gh<_i122.OwnProfileChanges>(),
+      ),
+    );
+    gh.lazySingleton<_i776.DownloadRequestExportUseCase>(
+      () => _i776.DownloadRequestExportUseCase(gh<_i67.DataExportDownloader>()),
+    );
+    gh.factory<_i211.RequestActionBloc>(
+      () => _i211.RequestActionBloc(
+        gh<_i1062.CancelRequestUseCase>(),
+        gh<_i776.DownloadRequestExportUseCase>(),
       ),
     );
   }

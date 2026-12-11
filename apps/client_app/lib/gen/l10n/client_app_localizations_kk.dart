@@ -92,10 +92,4 @@ class ClientAppLocalizationsKk extends ClientAppLocalizations {
 
   @override
   String get sessionRevokedOk => 'Түсінікті';
-
-  @override
-  String get requestActionDownload => 'Жүктеу';
-
-  @override
-  String get requestActionCancelRequest => 'Сұранысты болдырмау';
 }

@@ -54,7 +54,5 @@
   "sessionExpiredNotNow": "Қазір емес",
   "sessionRevokedTitle": "Сіз аккаунттан шықтыңыз",
   "sessionRevokedDescription": "Жалғастыру үшін қайта кіріңіз.",
-  "sessionRevokedOk": "Түсінікті",
-  "requestActionDownload": "Жүктеу",
-  "requestActionCancelRequest": "Сұранысты болдырмау"
+  "sessionRevokedOk": "Түсінікті"
 }

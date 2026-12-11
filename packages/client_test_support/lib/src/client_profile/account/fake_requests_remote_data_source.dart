@@ -26,6 +26,7 @@ class FakeRequest {
     this.eventId,
     this.exportId,
     this.caseId,
+    this.decisionId,
   });
 
   final String id;
@@ -54,6 +55,7 @@ class FakeRequest {
   final String? eventId;
   final String? exportId;
   final String? caseId;
+  final String? decisionId;
 }
 
 /// `requests_get_summary`, `requests_list_requests` and
@@ -176,7 +178,7 @@ class FakeRequestsRemoteDataSource implements RequestsRemoteDataSource {
         participationId: null,
         exportId: r.exportId,
         caseId: r.caseId,
-        decisionId: null,
+        decisionId: r.decisionId,
       ),
     );
   }

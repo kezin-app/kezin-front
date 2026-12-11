@@ -169,7 +169,6 @@
   "appealErrorAlreadyFiled": "You already appealed this.",
   "appealErrorNotAllowed": "This cannot be appealed.",
   "appealErrorOffline": "No connection. The appeal was not sent.",
-  "caseOpenReply": "Open reply",
   "blockScreenTitle": "Block",
   "blockConfirmTitle": "Block this person?",
   "blockEffects": "They will not see your events, open your event links, join them, invite you or message you. Their messages are hidden for you. They are not told.",

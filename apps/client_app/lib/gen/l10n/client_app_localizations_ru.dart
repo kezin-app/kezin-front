@@ -91,10 +91,4 @@ class ClientAppLocalizationsRu extends ClientAppLocalizations {
 
   @override
   String get sessionRevokedOk => 'Понятно';
-
-  @override
-  String get requestActionDownload => 'Скачать';
-
-  @override
-  String get requestActionCancelRequest => 'Отменить запрос';
 }

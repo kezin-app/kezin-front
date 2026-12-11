@@ -793,4 +793,16 @@ class ClientProfileLocalizationsRu extends ClientProfileLocalizations {
   @override
   String get requestWallDescription =>
       'Ваши запросы видны только вам после входа. Регистрация занимает пару минут.';
+
+  @override
+  String get requestActionDownload => 'Скачать';
+
+  @override
+  String get requestActionCancelRequest => 'Отменить запрос';
+
+  @override
+  String get requestActionOpenReply => 'Открыть ответ';
+
+  @override
+  String get requestActionAppeal => 'Обжаловать';
 }

@@ -293,9 +293,6 @@ class ClientSafetyLocalizationsEn extends ClientSafetyLocalizations {
   String get appealErrorOffline => 'No connection. The appeal was not sent.';
 
   @override
-  String get caseOpenReply => 'Open reply';
-
-  @override
   String get blockScreenTitle => 'Block';
 
   @override
