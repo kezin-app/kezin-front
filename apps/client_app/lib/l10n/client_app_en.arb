@@ -54,13 +54,5 @@
   "sessionExpiredNotNow": "Not now",
   "sessionRevokedTitle": "You were signed out",
   "sessionRevokedDescription": "Sign in again to continue.",
-  "sessionRevokedOk": "OK",
-  "requestActionDownload": "Download",
-  "@requestActionDownload": {
-    "description": "Button of a ready data export in My requests (BRQ-02 S8 step 4)."
-  },
-  "requestActionCancelRequest": "Cancel request",
-  "@requestActionCancelRequest": {
-    "description": "Button of a pending join request in My requests (BRQ-05 S2 step 3, AC15)."
-  }
+  "sessionRevokedOk": "OK"
 }

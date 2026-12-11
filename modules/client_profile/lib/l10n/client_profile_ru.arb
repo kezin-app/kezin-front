@@ -305,5 +305,9 @@
   "otherProfileWallBenefitJoin": "Запись на встречи и лист ожидания",
   "otherProfileWallBenefitChats": "Чаты встреч и напоминания",
   "requestWallTitle": "Зарегистрируйтесь, чтобы открыть запрос",
-  "requestWallDescription": "Ваши запросы видны только вам после входа. Регистрация занимает пару минут."
+  "requestWallDescription": "Ваши запросы видны только вам после входа. Регистрация занимает пару минут.",
+  "requestActionDownload": "Скачать",
+  "requestActionCancelRequest": "Отменить запрос",
+  "requestActionOpenReply": "Открыть ответ",
+  "requestActionAppeal": "Обжаловать"
 }

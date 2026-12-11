@@ -11,21 +11,18 @@ import 'package:client_app/src/common/presentation/navigation/incoming_links.dar
 import 'package:client_app/src/common/presentation/navigation/link_router.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_actions.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
-import 'package:client_app/src/common/presentation/navigation/request_actions.dart';
 import 'package:client_app/src/common/presentation/navigation/session_end_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/session_start_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/settled_user.dart';
 import 'package:client_app/src/common/presentation/navigation/user_bloc_current_user_reader.dart';
 import 'package:client_attendance/client_attendance.dart';
 import 'package:client_auth/client_auth.dart';
-import 'package:client_events/client_events.dart';
 import 'package:client_feed/client_feed.dart';
 import 'package:client_notifications/client_notifications.dart';
 import 'package:client_preferences/client_preferences.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:client_safety/client_safety.dart';
 import 'package:core/core.dart';
-import 'package:dartz/dartz.dart' show unit;
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -64,18 +61,6 @@ class _AppState extends State<App> {
   /// Epics 104-111 register the handlers of their pending actions here
   /// (Story 101.7, D5).
   final PendingActionRegistry _pendingActions = PendingActionRegistry();
-
-  /// The actions a request offers; Epics 104 and 111 register theirs
-  /// (Story 102.10).
-  late final RequestActionRegistry _requestActions = buildRequestActionRegistry(
-    downloadExport: sl<OpenDataExportUseCase>().call,
-    cancelJoinRequest: (eventId) async =>
-        (await sl<CancelJoinRequestUseCase>()(EventIdParams(eventId)))
-            .map((_) => unit),
-    openCase: (caseId) => _openPath(ClientSafetyPaths.reportCaseOf(caseId)),
-    openAppeal: (path) async =>
-        (await _appRouter.pushPath<bool>(path)) ?? false,
-  );
 
   /// Kezin links opened by the platform (Story 103.8); held until the user
   /// is settled.
@@ -226,7 +211,6 @@ class _AppState extends State<App> {
       RepositoryProvider<AccountDeletionHandler>.value(value: _accountDeletion),
       RepositoryProvider.value(value: _pendingTabSelection),
       RepositoryProvider.value(value: _pendingActions),
-      RepositoryProvider.value(value: _requestActions),
       RepositoryProvider<PhoneVerificationGate>.value(
         value: _phoneVerificationGate,
       ),

@@ -918,5 +918,21 @@
   "requestWallDescription": "Your requests are visible only to you after you sign in. Registration takes a couple of minutes.",
   "@requestWallDescription": {
     "description": "Description of the registration wall for a request."
+  },
+  "requestActionDownload": "Download",
+  "@requestActionDownload": {
+    "description": "Button of a ready data export in My requests (BRQ-02 S8 step 4)."
+  },
+  "requestActionCancelRequest": "Cancel request",
+  "@requestActionCancelRequest": {
+    "description": "Button of a pending join request in My requests (BRQ-05 S2 step 3, AC15)."
+  },
+  "requestActionOpenReply": "Open reply",
+  "@requestActionOpenReply": {
+    "description": "Button of an answered report in My requests: opens the reasoned reply (BRQ-11)."
+  },
+  "requestActionAppeal": "Appeal",
+  "@requestActionAppeal": {
+    "description": "Button of a report reply or a moderation decision in My requests: opens the appeal form (BRQ-11)."
   }
 }

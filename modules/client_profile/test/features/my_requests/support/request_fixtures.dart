@@ -1,6 +1,6 @@
+import 'package:client_profile/src/features/my_requests/domain/entities/request_action_refs.dart';
 import 'package:client_profile/src/features/my_requests/domain/entities/request_detail.dart';
 import 'package:client_profile/src/features/my_requests/domain/entities/request_item.dart';
-import 'package:shared/shared.dart';
 
 RequestItem item(
   String id, {
@@ -26,6 +26,7 @@ RequestDetail detail({
   List<RequestActionOffer> actions = const [],
   String? reason,
   String? replyOutcome,
+  RequestActionRefs refs = const RequestActionRefs(exportId: 'e-1'),
 }) => RequestDetail(
   id: 'r-1',
   type: type,
@@ -49,5 +50,5 @@ RequestDetail detail({
     ),
   ],
   actions: actions,
-  refs: const RequestActionRefs(exportId: 'e-1'),
+  refs: refs,
 );

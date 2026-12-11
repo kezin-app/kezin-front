@@ -3,15 +3,20 @@ import 'dart:async';
 import 'package:auto_route/auto_route.dart';
 
 import 'package:client_profile/gen/l10n/client_profile_localizations.dart';
+import 'package:client_profile/src/features/my_requests/domain/entities/request_action_refs.dart';
 import 'package:client_profile/src/features/my_requests/domain/entities/request_detail.dart';
 import 'package:client_profile/src/features/my_requests/domain/entities/request_group_filter.dart';
+import 'package:client_profile/src/features/my_requests/domain/usecases/cancel_request_use_case.dart';
+import 'package:client_profile/src/features/my_requests/domain/usecases/download_request_export_use_case.dart';
 import 'package:client_profile/src/features/my_requests/presentation/blocs/my_requests/my_requests_bloc.dart';
+import 'package:client_profile/src/features/my_requests/presentation/blocs/request_action/request_action_bloc.dart';
 import 'package:client_profile/src/features/my_requests/presentation/blocs/request_detail/request_detail_bloc.dart';
 import 'package:client_profile/src/features/my_requests/presentation/blocs/requests_summary/requests_summary_bloc.dart';
 import 'package:client_profile/src/features/my_requests/presentation/screens/my_requests_screen.dart';
 import 'package:client_profile/src/features/my_requests/presentation/screens/request_detail_screen.dart';
 import 'package:client_profile/src/features/my_requests/presentation/widgets/my_requests_row.dart';
 import 'package:core/core.dart';
+import 'package:dartz/dartz.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -29,6 +34,10 @@ class _MockListBloc extends Mock implements MyRequestsBloc {}
 class _MockDetailBloc extends Mock implements RequestDetailBloc {}
 
 class _MockSummaryBloc extends Mock implements RequestsSummaryBloc {}
+
+class _MockCancel extends Mock implements CancelRequestUseCase {}
+
+class _MockDownload extends Mock implements DownloadRequestExportUseCase {}
 
 Widget _app({
   required Widget child,
@@ -320,8 +329,12 @@ void main() {
 
   group('RequestDetailScreen', () {
     late _MockDetailBloc bloc;
+    late _MockCancel cancel;
+    late _MockDownload download;
 
     setUp(() {
+      cancel = _MockCancel();
+      download = _MockDownload();
       bloc = _MockDetailBloc();
       when(() => bloc.stream).thenAnswer((_) => const Stream.empty());
       when(() => bloc.add(any())).thenReturn(null);
@@ -330,22 +343,21 @@ void main() {
 
     Future<void> pump(
       WidgetTester tester,
-      RequestDetailState state, {
-      RequestActionRegistry? registry,
-    }) async {
+      RequestDetailState state,
+    ) async {
       when(() => bloc.state).thenReturn(state);
       tester.view.physicalSize = const Size(600, 1800);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
         _app(
-          providers: [
-            RepositoryProvider<RequestActionRegistry>.value(
-              value: registry ?? RequestActionRegistry(),
-            ),
-          ],
-          child: BlocProvider<RequestDetailBloc>.value(
-            value: bloc,
+          child: MultiBlocProvider(
+            providers: [
+              BlocProvider<RequestDetailBloc>.value(value: bloc),
+              BlocProvider<RequestActionBloc>(
+                create: (_) => RequestActionBloc(cancel, download),
+              ),
+            ],
             child: const RequestDetailScreen(requestId: 'r-1'),
           ),
         ),
@@ -385,33 +397,22 @@ void main() {
       expect(find.text('No violation was found.'), findsOneWidget);
     });
 
-    testWidgets('an action with no handler is not shown', (tester) async {
+    testWidgets('an action kind the client does not know is not shown', (
+      tester,
+    ) async {
       await pump(
         tester,
         loaded(
-          detail(
-            actions: [const RequestActionOffer(kind: 'appeal')],
-          ),
+          detail(actions: [const RequestActionOffer(kind: 'withdraw')]),
         ),
       );
 
       expect(find.byType(KezinButton), findsNothing);
     });
 
-    testWidgets('a registered Download runs its handler and reloads when '
-        'it says the request changed', (tester) async {
-      final ran = <RequestActionRefs>[];
-      final registry = RequestActionRegistry()
-        ..register(
-          RequestActionKind.downloadExport,
-          RequestActionHandler(
-            label: (_) => 'Download',
-            run: (context, refs) async {
-              ran.add(refs);
-              return true;
-            },
-          ),
-        );
+    testWidgets('Download runs its use case with the export and reloads the '
+        'request when it changed', (tester) async {
+      when(() => download(any())).thenAnswer((_) async => const Right(true));
       await pump(
         tester,
         loaded(
@@ -424,7 +425,6 @@ void main() {
             ],
           ),
         ),
-        registry: registry,
       );
 
       expect(find.textContaining('Available until'), findsOneWidget);
@@ -432,30 +432,41 @@ void main() {
       await tester.pump();
       await tester.pump();
 
-      expect(ran.single.exportId, 'e-1');
+      verify(() => download('e-1')).called(1);
       expect(
         verify(() => bloc.add(captureAny())).captured.single,
         const RequestDetailEvent.started(),
       );
     });
 
-    testWidgets('a handler that throws shows the reason, no reload', (
+    testWidgets('Download that opened the link changes nothing: no reload', (
       tester,
     ) async {
-      final registry = RequestActionRegistry()
-        ..register(
-          RequestActionKind.downloadExport,
-          RequestActionHandler(
-            label: (_) => 'Download',
-            run: (context, refs) async => throw Exception('no'),
-          ),
-        );
+      when(() => download(any())).thenAnswer((_) async => const Right(false));
       await pump(
         tester,
         loaded(
           detail(actions: [const RequestActionOffer(kind: 'download_export')]),
         ),
-        registry: registry,
+      );
+
+      await tester.tap(find.widgetWithText(KezinButton, 'Download'));
+      await tester.pump();
+      await tester.pump();
+
+      verify(() => download('e-1')).called(1);
+      verifyNever(() => bloc.add(any()));
+    });
+
+    testWidgets('a failed action shows the reason, no reload', (tester) async {
+      when(() => download(any())).thenAnswer(
+        (_) async => const Left(NoConnectionFailure(source: 't')),
+      );
+      await pump(
+        tester,
+        loaded(
+          detail(actions: [const RequestActionOffer(kind: 'download_export')]),
+        ),
       );
 
       await tester.tap(find.widgetWithText(KezinButton, 'Download'));
@@ -463,6 +474,29 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
 
       expect(find.text('The action did not work. Try again.'), findsOneWidget);
+      verifyNever(() => bloc.add(any()));
+    });
+
+    testWidgets('an action whose id is missing does nothing', (tester) async {
+      await pump(
+        tester,
+        loaded(
+          detail(
+            actions: [
+              const RequestActionOffer(kind: 'download_export'),
+              const RequestActionOffer(kind: 'cancel_join_request'),
+            ],
+            refs: const RequestActionRefs(),
+          ),
+        ),
+      );
+
+      await tester.tap(find.widgetWithText(KezinButton, 'Download'));
+      await tester.tap(find.widgetWithText(KezinButton, 'Cancel request'));
+      await tester.pump();
+
+      verifyNever(() => download(any()));
+      verifyNever(() => cancel(any()));
       verifyNever(() => bloc.add(any()));
     });
 

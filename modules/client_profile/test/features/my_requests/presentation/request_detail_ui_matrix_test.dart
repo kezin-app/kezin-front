@@ -4,8 +4,10 @@
 // bloc, use cases and repository; only the remote data source is a fake.
 import 'dart:async';
 
+import 'package:auto_route/auto_route.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:client_profile/src/features/data_export/data/api/exports.dart';
+import 'package:client_profile/src/features/my_requests/domain/entities/request_action_kind.dart';
 import 'package:client_profile/src/features/my_requests/presentation/helpers/request_labels.dart';
 import 'package:client_test_support/client_test_support.dart';
 import 'package:core/core.dart';
@@ -41,8 +43,45 @@ late ClientProfileLocalizations _en;
 
 FakeCallControl get _calls => FakeCallControl.instance;
 
-/// The action buttons of the handlers the tests register: "do (kind)".
-String _label(RequestActionKind kind) => 'do ${kind.name}';
+/// The text of the button of each action kind.
+String _label(RequestActionKind kind, ClientProfileLocalizations l10n) =>
+    switch (kind) {
+      RequestActionKind.cancelJoinRequest => l10n.requestActionCancelRequest,
+      RequestActionKind.downloadExport => l10n.requestActionDownload,
+      RequestActionKind.openReply => l10n.requestActionOpenReply,
+      RequestActionKind.appeal => l10n.requestActionAppeal,
+    };
+
+/// The page Appeal opens in the real app, standing in for it: filing the
+/// appeal closes it with true.
+const _appealPage = PageInfo('AppealStubRoute', builder: _buildAppealStub);
+
+Widget _buildAppealStub(RouteData<dynamic> data) => const _AppealStub();
+
+class _AppealStub extends StatelessWidget {
+  const _AppealStub();
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    body: Column(
+      children: [
+        KezinButton(
+          label: 'File appeal',
+          onPressed: () => unawaited(context.router.maybePop(true)),
+        ),
+        KezinButton(
+          label: 'Close appeal',
+          onPressed: () => unawaited(context.router.maybePop()),
+        ),
+      ],
+    ),
+  );
+}
+
+final _appealRoute = AutoRoute(
+  page: _appealPage,
+  path: ClientSafetyPaths.appeal,
+);
 
 const _serverKey = <RequestActionKind, String>{
   RequestActionKind.cancelJoinRequest: 'cancel_join_request',
@@ -246,8 +285,31 @@ FakeRequest _toRequest(_Case c, {String id = 'r-1'}) {
         note: null,
       ),
     ],
+    eventId: c.type == 'join_request' ? 'e-1' : null,
     exportId: 'export-1',
+    caseId: c.type == 'report' ? 'case-1' : null,
+    decisionId: c.type == 'moderation_decision' ? 'dec-1' : null,
   );
+}
+
+/// Opens the request [id] over My requests, in an environment the test made
+/// (to seed what an action reaches first).
+Future<ClientTestRouter> _pumpDetail(
+  WidgetTester tester,
+  List<FakeRequest> requests, {
+  Locale locale = const Locale('en'),
+  String id = 'r-1',
+}) async {
+  sl<FakeRequestsRemoteDataSource>().seed(requests);
+  final shell = await pumpClientRoutes(
+    tester,
+    routes: [...clientProfilePublicRoutes, _appealRoute],
+    path: ClientProfilePaths.myRequests,
+    locale: locale,
+  );
+  unawaited(shell.root.pushPath(ClientProfilePaths.requestDetailOf(id)));
+  await settleClient(tester);
+  return shell;
 }
 
 Future<ClientTestRouter> _openDetail(
@@ -256,41 +318,16 @@ Future<ClientTestRouter> _openDetail(
   List<FakeRequest> requests, {
   Locale locale = const Locale('en'),
   String id = 'r-1',
-  bool registerHandlers = true,
-  List<RequestActionKind>? ran,
 }) async {
   final env = await ClientFakeEnvironment.create(viewer: viewer);
   addTearDown(env.dispose);
-  sl<FakeRequestsRemoteDataSource>().seed(requests);
-  final shell = await pumpClientRoutes(
-    tester,
-    routes: clientProfilePublicRoutes,
-    path: ClientProfilePaths.myRequests,
-    locale: locale,
-  );
-  if (registerHandlers) _registerAll(shell, ran: ran);
-  unawaited(shell.root.pushPath(ClientProfilePaths.requestDetailOf(id)));
-  await settleClient(tester);
-  return shell;
+  return _pumpDetail(tester, requests, locale: locale, id: id);
 }
 
-void _registerAll(ClientTestRouter shell, {List<RequestActionKind>? ran}) {
-  for (final kind in RequestActionKind.values) {
-    shell.requestActions.register(
-      kind,
-      RequestActionHandler(
-        label: (_) => _label(kind),
-        run: (context, refs) async {
-          ran?.add(kind);
-          return false;
-        },
-      ),
-    );
-  }
-}
-
-Finder _actionButton(RequestActionKind kind) =>
-    find.widgetWithText(KezinButton, _label(kind));
+Finder _actionButton(
+  RequestActionKind kind, [
+  ClientProfileLocalizations? l10n,
+]) => find.widgetWithText(KezinButton, _label(kind, l10n ?? _en));
 
 void main() {
   setUpAll(() async => _en = await loadProfileL10n(const Locale('en')));
@@ -360,7 +397,7 @@ void main() {
           );
           for (final kind in RequestActionKind.values) {
             expect(
-              _actionButton(kind),
+              _actionButton(kind, l10n),
               c.actions.contains(kind) ? findsOneWidget : findsNothing,
               reason: '${kind.name} on ${c.name} (BRQ-02 S8 step 4)',
             );
@@ -418,18 +455,6 @@ void main() {
       expect(find.byType(KezinButton), findsNothing);
     });
 
-    testWidgets('an action without a registered handler is not shown', (
-      tester,
-    ) async {
-      await _openDetail(
-        tester,
-        _member,
-        [_toRequest(_cases.first)],
-        registerHandlers: false,
-      );
-      expect(find.byType(KezinButton), findsNothing);
-    });
-
     testWidgets('the availability of an action is shown as a date', (
       tester,
     ) async {
@@ -477,14 +502,83 @@ void main() {
   });
 
   group('actions', () {
-    testWidgets('a tap runs the handler of its kind with the refs', (
-      tester,
-    ) async {
-      final ran = <RequestActionKind>[];
-      await _openDetail(tester, _member, [_toRequest(_cases[13])], ran: ran);
+    testWidgets('Open reply opens the case of the report', (tester) async {
+      final shell = await _openDetail(tester, _member, [
+        _toRequest(_cases[13]),
+      ]);
       await tester.tap(_actionButton(RequestActionKind.openReply));
       await settleClient(tester);
-      expect(ran, [RequestActionKind.openReply]);
+      expect(shell.pushedPaths.last, ClientSafetyPaths.reportCaseOf('case-1'));
+    });
+
+    testWidgets('Appeal of a report opens the appeal of its reply', (
+      tester,
+    ) async {
+      final shell = await _openDetail(tester, _member, [
+        _toRequest(_cases[13]),
+      ]);
+      await tester.tap(_actionButton(RequestActionKind.appeal));
+      await settleClient(tester);
+      expect(
+        shell.pushedPaths.last,
+        ClientSafetyPaths.appealOf(
+          'case-1',
+          subject: AppealSubject.caseReply.name,
+        ),
+      );
+    });
+
+    testWidgets('Appeal of a decision opens the appeal of the decision', (
+      tester,
+    ) async {
+      final shell = await _openDetail(tester, _member, [
+        _toRequest(_cases[15]),
+      ]);
+      await tester.tap(_actionButton(RequestActionKind.appeal));
+      await settleClient(tester);
+      expect(shell.pushedPaths.last, ClientSafetyPaths.appealOf('dec-1'));
+    });
+
+    testWidgets('an appeal that was filed reloads the request', (tester) async {
+      await _openDetail(tester, _member, [_toRequest(_cases[15])]);
+      expect(_calls.calls(FakeRequestsRemoteDataSource.detailOp), 1);
+      await tester.tap(_actionButton(RequestActionKind.appeal));
+      await settleClient(tester);
+      await tester.tap(find.widgetWithText(KezinButton, 'File appeal'));
+      await settleClient(tester);
+      expect(_calls.calls(FakeRequestsRemoteDataSource.detailOp), 2);
+    });
+
+    testWidgets('an appeal page closed without filing leaves the request', (
+      tester,
+    ) async {
+      await _openDetail(tester, _member, [_toRequest(_cases[15])]);
+      await tester.tap(_actionButton(RequestActionKind.appeal));
+      await settleClient(tester);
+      await tester.tap(find.widgetWithText(KezinButton, 'Close appeal'));
+      await settleClient(tester);
+      expect(_calls.calls(FakeRequestsRemoteDataSource.detailOp), 1);
+    });
+
+    testWidgets('an action whose id is missing does nothing', (tester) async {
+      final request = _toRequest(_cases[10]);
+      final shell = await _openDetail(tester, _member, [
+        FakeRequest(
+          id: request.id,
+          type: request.type,
+          status: request.status,
+          statusDetail: request.statusDetail,
+          subjectLabel: request.subjectLabel,
+          createdAt: request.createdAt,
+          actions: request.actions,
+        ),
+      ]);
+      final pushed = shell.pushedPaths.length;
+      await tester.tap(_actionButton(RequestActionKind.downloadExport));
+      await settleClient(tester);
+      expect(_calls.calls(FakeDataExportRemoteDataSource.downloadOp), 0);
+      expect(find.byType(SnackBar), findsNothing);
+      expect(shell.pushedPaths, hasLength(pushed));
     });
 
     testWidgets('Download of a ready export opens a fresh link (D6)', (
@@ -493,79 +587,68 @@ void main() {
       final env = await ClientFakeEnvironment.create(viewer: _member);
       addTearDown(env.dispose);
       await tester.runAsync(() => seedDataExport(UserDataExportStatus.ready));
-      sl<FakeRequestsRemoteDataSource>().seed([_toRequest(_cases[10])]);
-      final shell = await pumpClientRoutes(
-        tester,
-        routes: clientProfilePublicRoutes,
-        path: ClientProfilePaths.myRequests,
-      );
-      // What the app registers: the use case of the data export feature.
-      shell.requestActions.register(
-        RequestActionKind.downloadExport,
-        RequestActionHandler(
-          label: (_) => _label(RequestActionKind.downloadExport),
-          run: (context, refs) async {
-            final exportId = refs.exportId;
-            if (exportId == null) return false;
-            final result = await sl<OpenDataExportUseCase>()(exportId);
-            return result.isLeft();
-          },
-        ),
-      );
-      unawaited(shell.root.pushPath(ClientProfilePaths.requestDetailOf('r-1')));
-      await settleClient(tester);
+      await _pumpDetail(tester, [_toRequest(_cases[10])]);
       await tester.tap(_actionButton(RequestActionKind.downloadExport));
       await settleClient(tester);
       expect(sl<FakeDataExportLauncher>().opened, hasLength(1));
       expect(_calls.calls(FakeDataExportRemoteDataSource.downloadOp), 1);
+      expect(_calls.calls(FakeRequestsRemoteDataSource.detailOp), 1);
     });
 
-    testWidgets('a handler that changed the request reloads it', (
+    testWidgets('Download of an expired export reloads the request', (
       tester,
     ) async {
       final env = await ClientFakeEnvironment.create(viewer: _member);
       addTearDown(env.dispose);
-      sl<FakeRequestsRemoteDataSource>().seed([_toRequest(_cases.first)]);
-      final shell = await pumpClientRoutes(
-        tester,
-        routes: clientProfilePublicRoutes,
-        path: ClientProfilePaths.myRequests,
-      );
-      shell.requestActions.register(
-        RequestActionKind.cancelJoinRequest,
-        RequestActionHandler(
-          label: (_) => _label(RequestActionKind.cancelJoinRequest),
-          run: (context, refs) async => true,
-        ),
-      );
-      unawaited(shell.root.pushPath(ClientProfilePaths.requestDetailOf('r-1')));
+      await tester.runAsync(() => seedDataExport(UserDataExportStatus.expired));
+      await _pumpDetail(tester, [_toRequest(_cases[10])]);
+      await tester.tap(_actionButton(RequestActionKind.downloadExport));
       await settleClient(tester);
-      expect(_calls.calls(FakeRequestsRemoteDataSource.detailOp), 1);
+      expect(sl<FakeDataExportLauncher>().opened, isEmpty);
+      expect(_calls.calls(FakeRequestsRemoteDataSource.detailOp), 2);
+      expect(find.byType(SnackBar), findsNothing);
+    });
+
+    testWidgets('Cancel request cancels the pending request and reloads it', (
+      tester,
+    ) async {
+      final env = await ClientFakeEnvironment.create(viewer: _member);
+      addTearDown(env.dispose);
+      final event = sl<FakeEventWorld>().seedEvent(
+        relation: FakeEventRelation.pending,
+      );
+      await _pumpDetail(tester, [_toRequest(_cases.first)]);
       await tester.tap(_actionButton(RequestActionKind.cancelJoinRequest));
       await settleClient(tester);
+      expect(
+        _calls.calls(FakeParticipationRemoteDataSource.cancelJoinRequestOp),
+        1,
+      );
+      expect(event.relation, FakeEventRelation.none);
       expect(_calls.calls(FakeRequestsRemoteDataSource.detailOp), 2);
     });
 
-    testWidgets('a handler that throws: a Snackbar, the request stays', (
+    testWidgets('a request decided meanwhile reloads, not an error', (
       tester,
     ) async {
       final env = await ClientFakeEnvironment.create(viewer: _member);
       addTearDown(env.dispose);
-      sl<FakeRequestsRemoteDataSource>().seed([_toRequest(_cases.first)]);
-      final shell = await pumpClientRoutes(
-        tester,
-        routes: clientProfilePublicRoutes,
-        path: ClientProfilePaths.myRequests,
-      );
-      shell.requestActions.register(
-        RequestActionKind.cancelJoinRequest,
-        RequestActionHandler(
-          label: (_) => _label(RequestActionKind.cancelJoinRequest),
-          run: (context, refs) async => throw StateError('no network'),
-        ),
-      );
-      unawaited(shell.root.pushPath(ClientProfilePaths.requestDetailOf('r-1')));
+      sl<FakeEventWorld>().seedEvent(relation: FakeEventRelation.going);
+      await _pumpDetail(tester, [_toRequest(_cases.first)]);
+      await tester.tap(_actionButton(RequestActionKind.cancelJoinRequest));
       await settleClient(tester);
+      expect(_calls.calls(FakeRequestsRemoteDataSource.detailOp), 2);
+      expect(find.byType(SnackBar), findsNothing);
+    });
+
+    testWidgets('a failed action: a Snackbar, the request stays', (
+      tester,
+    ) async {
+      final env = await ClientFakeEnvironment.create(viewer: _member);
+      addTearDown(env.dispose);
+      sl<FakeEventWorld>().seedEvent(relation: FakeEventRelation.pending);
+      await _pumpDetail(tester, [_toRequest(_cases.first)]);
+      _calls.failNext(FakeParticipationRemoteDataSource.cancelJoinRequestOp);
       await tester.tap(_actionButton(RequestActionKind.cancelJoinRequest));
       await settleClient(tester);
       expect(find.byType(SnackBar), findsOneWidget);

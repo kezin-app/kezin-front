@@ -1,5 +1,6 @@
+import 'package:client_profile/src/features/my_requests/domain/entities/request_action_kind.dart';
+import 'package:client_profile/src/features/my_requests/domain/entities/request_action_refs.dart';
 import 'package:equatable/equatable.dart';
-import 'package:shared/shared.dart';
 
 /// A step of a request's status timeline (BRQ-02 S8 step 4).
 class RequestTimelineEntry extends Equatable {
@@ -23,7 +24,7 @@ class RequestTimelineEntry extends Equatable {
 class RequestActionOffer extends Equatable {
   const RequestActionOffer({required this.kind, this.availableUntil});
 
-  /// The server's key; the ones this client has a handler for are shown.
+  /// The server's key; the ones this client knows are shown.
   final String kind;
 
   /// End of the appeal window (14 days) or of the export link (7 days).

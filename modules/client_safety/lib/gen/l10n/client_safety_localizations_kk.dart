@@ -294,9 +294,6 @@ class ClientSafetyLocalizationsKk extends ClientSafetyLocalizations {
   String get appealErrorOffline => 'Байланыс жоқ. Апелляция жіберілмеді.';
 
   @override
-  String get caseOpenReply => 'Жауапты ашу';
-
-  @override
   String get blockScreenTitle => 'Бұғаттау';
 
   @override

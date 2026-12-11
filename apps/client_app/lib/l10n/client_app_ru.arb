@@ -54,7 +54,5 @@
   "sessionExpiredNotNow": "Не сейчас",
   "sessionRevokedTitle": "Вы вышли из аккаунта",
   "sessionRevokedDescription": "Войдите снова, чтобы продолжить.",
-  "sessionRevokedOk": "Понятно",
-  "requestActionDownload": "Скачать",
-  "requestActionCancelRequest": "Отменить запрос"
+  "sessionRevokedOk": "Понятно"
 }
