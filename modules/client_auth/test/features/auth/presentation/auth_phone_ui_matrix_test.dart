@@ -265,7 +265,8 @@ void main() {
   });
 
   group('the limit sheet (R8, A11, AC7)', () {
-    Future<void> requestWithLimit(
+    /// Returns the retry time the server answers with.
+    Future<DateTime> requestWithLimit(
       WidgetTester tester,
       String errorCode, {
       required Duration retryIn,
@@ -274,13 +275,15 @@ void main() {
       await pump(tester, locale: locale);
       final l10n = await l10nOf(locale);
       await typeInto(tester, phoneInput(), kzDigits);
+      final retryAt = clock.now().add(retryIn);
       FakeCallControl.instance.failNext(
         FakeAuthRemoteDataSource.requestSmsCodeOp,
         statusCode: 429,
         errorCode: errorCode,
-        retryAt: clock.now().add(retryIn),
+        retryAt: retryAt,
       );
       await tapAndSettle(tester, buttonLabelled(l10n.authGetCode));
+      return retryAt;
     }
 
     for (final errorCode in const [
@@ -293,7 +296,7 @@ void main() {
           '$errorCode opens the sheet with the retry time and a countdown, '
           'Retry disabled until then (${locale.languageCode})',
           (tester) async {
-            await requestWithLimit(
+            final retryAt = await requestWithLimit(
               tester,
               errorCode,
               retryIn: const Duration(minutes: 30),
@@ -307,9 +310,7 @@ void main() {
                 MaterialLocalizations.of(
                   tester.element(find.byType(AuthOtpLimitSheet)),
                 ).formatTimeOfDay(
-                  TimeOfDay.fromDateTime(
-                    clock.now().add(const Duration(minutes: 30)).toLocal(),
-                  ),
+                  TimeOfDay.fromDateTime(retryAt.toLocal()),
                   alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(
                     tester.element(find.byType(AuthOtpLimitSheet)),
                   ),
