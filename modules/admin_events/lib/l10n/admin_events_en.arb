@@ -28,7 +28,6 @@
   "eventsFilterOrganizerHelper": "The user id from a profile.",
   "eventsFilterStartRange": "Start between",
   "eventsColumnTitle": "Title",
-  "eventsColumnKind": "Kind",
   "eventsColumnOrganizer": "Organizer",
   "eventsColumnStart": "Start",
   "eventsColumnCreated": "Created",
@@ -100,7 +99,14 @@
   "eventSectionContent": "Description and photos",
   "eventSectionHistory": "State history",
   "eventSectionChanges": "Edits",
-  "eventFactId": "Event id",
+  "eventIdValue": "Event id: {id}",
+  "@eventIdValue": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "eventFactOrganizer": "Organizer",
   "eventFactCategory": "Category",
   "eventFactLanguages": "Languages",
@@ -133,19 +139,45 @@
   "eventFactCreated": "Created",
   "eventFactFirstPublished": "First published",
   "eventFactRestriction": "Age and gender restriction",
-  "eventRestrictionValue": "Age from {ageMin} to {ageMax}; gender: {gender}; reason: {justification}",
-  "@eventRestrictionValue": {
+  "eventRestrictionAgeRange": "Age: {min} to {max}",
+  "@eventRestrictionAgeRange": {
     "placeholders": {
-      "ageMin": {
-        "type": "String"
+      "min": {
+        "type": "int"
       },
-      "ageMax": {
-        "type": "String"
-      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "eventRestrictionAgeFrom": "Age: from {min}",
+  "@eventRestrictionAgeFrom": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "eventRestrictionAgeTo": "Age: up to {max}",
+  "@eventRestrictionAgeTo": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "eventRestrictionGender": "gender: {gender}",
+  "@eventRestrictionGender": {
+    "placeholders": {
       "gender": {
         "type": "String"
-      },
-      "justification": {
+      }
+    }
+  },
+  "eventRestrictionReason": "reason: {reason}",
+  "@eventRestrictionReason": {
+    "placeholders": {
+      "reason": {
         "type": "String"
       }
     }
@@ -221,7 +253,6 @@
   "attendanceColumnRecord": "Record",
   "attendanceColumnMethods": "Methods",
   "attendanceColumnCreatedBy": "Created by",
-  "attendanceColumnCreatedAt": "Created",
   "attendanceColumnCorrections": "Corrections",
   "attendanceNoCorrections": "No corrections",
   "attendanceEmptyTitle": "No participants",

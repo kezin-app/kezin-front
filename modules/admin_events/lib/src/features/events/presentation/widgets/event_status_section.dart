@@ -13,11 +13,15 @@ class EventStatusSection extends StatelessWidget {
   const EventStatusSection({
     required this.event,
     required this.formatter,
+    this.divider = true,
     super.key,
   });
 
   final StaffEvent event;
   final EventFormatter formatter;
+
+  /// The line above the section; false for the first one of the page.
+  final bool divider;
 
   /// Whether there is anything to show.
   static bool hasContent(StaffEvent event) =>
@@ -35,6 +39,7 @@ class EventStatusSection extends StatelessWidget {
     final hiddenReason = event.hiddenReason;
     final removedAt = event.removedAt;
     return KezinCaseSection(
+      divider: divider,
       title: l10n.eventSectionStatus,
       child: KezinCaseFacts(
         facts: [

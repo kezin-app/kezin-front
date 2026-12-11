@@ -81,9 +81,6 @@ class AdminEventsLocalizationsKk extends AdminEventsLocalizations {
   String get eventsColumnTitle => 'Атауы';
 
   @override
-  String get eventsColumnKind => 'Түрі';
-
-  @override
   String get eventsColumnOrganizer => 'Ұйымдастырушы';
 
   @override
@@ -272,7 +269,9 @@ class AdminEventsLocalizationsKk extends AdminEventsLocalizations {
   String get eventSectionChanges => 'Өзгерістер';
 
   @override
-  String get eventFactId => 'Іс-шара идентификаторы';
+  String eventIdValue(String id) {
+    return 'Іс-шара идентификаторы: $id';
+  }
 
   @override
   String get eventFactOrganizer => 'Ұйымдастырушы';
@@ -326,13 +325,28 @@ class AdminEventsLocalizationsKk extends AdminEventsLocalizations {
   String get eventFactRestriction => 'Жас пен жыныс бойынша шектеу';
 
   @override
-  String eventRestrictionValue(
-    String ageMin,
-    String ageMax,
-    String gender,
-    String justification,
-  ) {
-    return 'Жасы $ageMin-ден $ageMax-ге дейін; жынысы: $gender; негіздеме: $justification';
+  String eventRestrictionAgeRange(int min, int max) {
+    return 'Жасы: $min–$max';
+  }
+
+  @override
+  String eventRestrictionAgeFrom(int min) {
+    return 'Ең кіші жасы: $min';
+  }
+
+  @override
+  String eventRestrictionAgeTo(int max) {
+    return 'Ең үлкен жасы: $max';
+  }
+
+  @override
+  String eventRestrictionGender(String gender) {
+    return 'жынысы: $gender';
+  }
+
+  @override
+  String eventRestrictionReason(String reason) {
+    return 'негіздеме: $reason';
   }
 
   @override
@@ -476,9 +490,6 @@ class AdminEventsLocalizationsKk extends AdminEventsLocalizations {
 
   @override
   String get attendanceColumnCreatedBy => 'Кім белгіледі';
-
-  @override
-  String get attendanceColumnCreatedAt => 'Қашан';
 
   @override
   String get attendanceColumnCorrections => 'Түзетулер';

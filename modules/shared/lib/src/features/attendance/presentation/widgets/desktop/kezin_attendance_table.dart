@@ -15,7 +15,6 @@ class KezinAttendanceTableLabels {
     required this.recordColumn,
     required this.methodsColumn,
     required this.createdByColumn,
-    required this.createdAtColumn,
     required this.correctionsColumn,
     required this.emptyValue,
     required this.noCorrections,
@@ -26,8 +25,9 @@ class KezinAttendanceTableLabels {
   final String personColumn;
   final String recordColumn;
   final String methodsColumn;
+
+  /// Title of the column with who created the record and, under it, when.
   final String createdByColumn;
-  final String createdAtColumn;
   final String correctionsColumn;
   final String emptyValue;
 
@@ -42,8 +42,10 @@ class KezinAttendanceTableLabels {
 /// every participant, each with the record's methods, who created it and
 /// when, and the earlier corrections (BRQ-13 S7 step 1, A20, A22, R13).
 ///
-/// The actions column, when there is one, sits right after the record so the
-/// controls stay in view when the table scrolls sideways.
+/// The columns fit the 1440 page with the sidebar open without a sideways
+/// scroll: who created the record and when share one cell. The actions
+/// column, when there is one, sits right after the record so the controls
+/// stay in view when a narrower table does scroll.
 ///
 /// The Organizer's row ([KezinAttendanceRow.lockedLabel]) is read-only, says
 /// so under its status and has no control. The table is one semantics
@@ -85,14 +87,14 @@ class KezinAttendanceTable extends StatelessWidget {
         columns: [
           KezinTableColumn(
             label: labels.personColumn,
-            width: 200,
+            width: 176,
             flex: 1,
             cellBuilder: (context, row) =>
                 KezinTableCell.user(row.personLabel, image: row.personImage),
           ),
           KezinTableColumn(
             label: labels.recordColumn,
-            width: 200,
+            width: 168,
             cellBuilder: (context, row) => KezinTableCell.custom(
               _Record(row: row),
             ),
@@ -100,32 +102,30 @@ class KezinAttendanceTable extends StatelessWidget {
           if (actionsColumn != null)
             KezinTableColumn(
               label: actionsColumn,
-              width: 320,
+              width: 208,
               cellBuilder: (context, row) =>
                   KezinTableCell.actions(row.actions),
             ),
           KezinTableColumn(
             label: labels.methodsColumn,
-            width: 160,
+            width: 152,
+            flex: 1,
             cellBuilder: (context, row) =>
                 KezinTableCell.text(row.methodsLabel ?? labels.emptyValue),
           ),
           KezinTableColumn(
             label: labels.createdByColumn,
-            width: 200,
-            cellBuilder: (context, row) =>
-                KezinTableCell.text(row.createdByLabel ?? labels.emptyValue),
-          ),
-          KezinTableColumn(
-            label: labels.createdAtColumn,
-            width: 168,
-            cellBuilder: (context, row) =>
-                KezinTableCell.text(row.createdAtLabel ?? labels.emptyValue),
+            width: 192,
+            flex: 1,
+            cellBuilder: (context, row) => KezinTableCell.text(
+              row.createdByLabel ?? labels.emptyValue,
+              secondary: row.createdAtLabel,
+            ),
           ),
           KezinTableColumn(
             label: labels.correctionsColumn,
-            width: 320,
-            flex: 2,
+            width: 184,
+            flex: 3,
             cellBuilder: (context, row) => KezinTableCell.custom(
               _Corrections(
                 lines: row.corrections,

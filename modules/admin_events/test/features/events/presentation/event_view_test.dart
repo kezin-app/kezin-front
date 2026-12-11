@@ -72,7 +72,7 @@ void main() {
     ]) {
       expect(find.text(section), findsWidgets, reason: section);
     }
-    expect(find.text('event-1'), findsOneWidget);
+    expect(find.text('Event id: event-1'), findsOneWidget);
     expect(find.text('Aigerim S.'), findsOneWidget);
     expect(find.text('Russian, Kazakh'), findsOneWidget);
     expect(

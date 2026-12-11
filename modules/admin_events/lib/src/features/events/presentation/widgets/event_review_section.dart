@@ -28,58 +28,50 @@ class EventReviewSection extends StatelessWidget {
     final caseId = review.reviewCaseId;
     return KezinCaseSection(
       title: l10n.eventSectionReview,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: KezinSpacing.spacing12,
-        children: [
-          KezinCaseFacts(
-            facts: [
-              KezinCaseFact(
-                label: l10n.eventReviewReasons,
-                value: review.reasons.isEmpty
-                    ? l10n.eventsEmptyValue
-                    : review.reasons.map((item) => item.label(l10n)).join(', '),
-              ),
-              KezinCaseFact(
-                label: l10n.eventReviewAlways,
-                value: review.alwaysReview ? l10n.eventYes : l10n.eventNo,
-              ),
-              KezinCaseFact(
-                label: l10n.eventReviewRequested,
-                value: formatter.dateTimeOrDash(review.requestedAt),
-              ),
-              KezinCaseFact(
-                label: l10n.eventReviewTarget,
-                value: formatter.dateTimeOrDash(review.targetDueAt),
-              ),
-              KezinCaseFact(
-                label: l10n.eventReviewMaximum,
-                value: formatter.dateTimeOrDash(review.dueAt),
-              ),
-              KezinCaseFact(
-                label: l10n.eventReviewPostFlag,
-                value: review.postReviewFlagged ? l10n.eventYes : l10n.eventNo,
-                isAlert: review.postReviewFlagged,
-              ),
-              KezinCaseFact(
-                label: l10n.eventReviewRound,
-                value: formatter.count(event.reviewRound),
-              ),
-            ],
-          ),
-          if (caseId != null)
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: KezinButton(
-                label: l10n.eventOpenReviewCase,
-                type: KezinButtonType.outlined,
-                size: KezinButtonSize.small,
-                expand: false,
-                onPressed: () => context.openAdminPath(
-                  AdminModerationPaths.caseOf(caseId),
-                ),
+      trailing: caseId == null
+          ? null
+          : KezinButton(
+              label: l10n.eventOpenReviewCase,
+              type: KezinButtonType.outlined,
+              size: KezinButtonSize.small,
+              expand: false,
+              onPressed: () => context.openAdminPath(
+                AdminModerationPaths.caseOf(caseId),
               ),
             ),
+      child: KezinCaseFacts(
+        facts: [
+          KezinCaseFact(
+            label: l10n.eventReviewReasons,
+            value: review.reasons.isEmpty
+                ? l10n.eventsEmptyValue
+                : review.reasons.map((item) => item.label(l10n)).join(', '),
+          ),
+          KezinCaseFact(
+            label: l10n.eventReviewAlways,
+            value: review.alwaysReview ? l10n.eventYes : l10n.eventNo,
+          ),
+          KezinCaseFact(
+            label: l10n.eventReviewRequested,
+            value: formatter.dateTimeOrDash(review.requestedAt),
+          ),
+          KezinCaseFact(
+            label: l10n.eventReviewTarget,
+            value: formatter.dateTimeOrDash(review.targetDueAt),
+          ),
+          KezinCaseFact(
+            label: l10n.eventReviewMaximum,
+            value: formatter.dateTimeOrDash(review.dueAt),
+          ),
+          KezinCaseFact(
+            label: l10n.eventReviewPostFlag,
+            value: review.postReviewFlagged ? l10n.eventYes : l10n.eventNo,
+            isAlert: review.postReviewFlagged,
+          ),
+          KezinCaseFact(
+            label: l10n.eventReviewRound,
+            value: formatter.count(event.reviewRound),
+          ),
         ],
       ),
     );

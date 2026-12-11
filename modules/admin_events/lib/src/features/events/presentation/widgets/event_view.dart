@@ -74,6 +74,7 @@ class EventView extends StatelessWidget {
               : offline
               ? l10n.eventsOfflineDescription
               : l10n.eventsErrorDescription,
+          expandAction: false,
           actionLabel: missing ? l10n.eventBack : l10n.eventsRetry,
           onAction: missing
               ? () => context.router.maybePop()

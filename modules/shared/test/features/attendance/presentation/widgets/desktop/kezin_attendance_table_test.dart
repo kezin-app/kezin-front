@@ -13,7 +13,6 @@ const _labels = KezinAttendanceTableLabels(
   recordColumn: 'Record',
   methodsColumn: 'Methods',
   createdByColumn: 'Created by',
-  createdAtColumn: 'Created',
   correctionsColumn: 'Corrections',
   emptyValue: '-',
   noCorrections: 'No corrections',
@@ -54,6 +53,7 @@ Future<void> _pump(
   KezinAttendanceTableLabels labels = _labels,
   bool loading = false,
   KezinTableMessage? error,
+  double width = 1400,
 }) => pumpProduct(
   tester,
   SizedBox(
@@ -66,7 +66,7 @@ Future<void> _pump(
       error: error,
     ),
   ),
-  width: 1400,
+  width: width,
   locale: const Locale('en'),
 );
 
@@ -104,8 +104,31 @@ void main() {
     await _pump(tester, [_participant('b')]);
 
     expect(find.text('No record'), findsOneWidget);
-    expect(find.text('-'), findsNWidgets(3));
+    // The methods and who created it.
+    expect(find.text('-'), findsNWidgets(2));
     expect(find.text('No corrections'), findsOneWidget);
+  });
+
+  testWidgets('who created the record and when share one cell', (tester) async {
+    await _pump(tester, [_participant('a', record: true)]);
+
+    final author = tester.getTopLeft(find.text('Organizer'));
+    final time = tester.getTopLeft(find.text('1 Dec, 13:00'));
+    expect(time.dx, author.dx);
+    expect(time.dy, greaterThan(author.dy));
+  });
+
+  testWidgets('fits the 1440 page without a sideways scroll', (tester) async {
+    // 1440 less the open sidebar (264) and the page margins (2 x 32).
+    await _pump(tester, [_author(), _participant('a')], width: 1112);
+
+    final horizontal = tester
+        .stateList<ScrollableState>(find.byType(Scrollable))
+        .where((state) => state.position.axis == Axis.horizontal);
+    expect(horizontal, isNotEmpty);
+    for (final state in horizontal) {
+      expect(state.position.maxScrollExtent, 0);
+    }
   });
 
   testWidgets('earlier corrections show action, actor, time and reason', (
@@ -169,7 +192,6 @@ void main() {
         recordColumn: 'Record',
         methodsColumn: 'Methods',
         createdByColumn: 'Created by',
-        createdAtColumn: 'Created',
         correctionsColumn: 'Corrections',
         emptyValue: '-',
         noCorrections: 'No corrections',
