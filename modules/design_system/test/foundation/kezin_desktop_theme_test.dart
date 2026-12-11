@@ -109,7 +109,7 @@ void main() {
 
     expect(await heightOf('', desktop: true), KezinSize.buttonMedium);
     expect(await heightOf('Dana', desktop: true), KezinSize.buttonMedium);
-    expect(await heightOf('Dana', desktop: false), 56);
+    expect(await heightOf('Dana', desktop: false), 48);
   });
 
   testWidgets('a state action hugs; a banner takes its tone', (tester) async {

@@ -6,7 +6,7 @@ import 'package:kezin_widgetbook/src/base/common/search/search_query_host.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 /// `Base / Common / Search`: `Shared/SearchBar`, `Shared/SearchQuickResults`
-/// and `Shared/SearchPanel` of page `01 — Base · Shared`, one use case per
+/// `Shared/SearchPanel` and `Shared/SearchHeader` of page `01 — Base · Shared`, one use case per
 /// Figma variant (`Interaction` is runtime state), with a container-width
 /// and a label-length knob on every use case.
 abstract final class SearchFolder {
@@ -16,6 +16,7 @@ abstract final class SearchFolder {
     'SearchBar',
     'SearchQuickResults',
     'SearchPanel',
+    'SearchHeader',
   ];
 
   /// `Shared/SearchBar` variants: `Value`, `Async` and `Availability`.
@@ -41,7 +42,12 @@ abstract final class SearchFolder {
 
   static WidgetbookFolder folder() => WidgetbookFolder(
     name: name,
-    children: [_searchBar(), _quickResults(), _searchPanel()],
+    children: [
+      _searchBar(),
+      _quickResults(),
+      _searchPanel(),
+      _searchHeader(),
+    ],
   );
 
   static WidgetbookComponent _searchBar() => WidgetbookComponent(
@@ -126,6 +132,31 @@ abstract final class SearchFolder {
             );
           },
         ),
+    ],
+  );
+
+  static WidgetbookComponent _searchHeader() => WidgetbookComponent(
+    name: 'SearchHeader',
+    useCases: [
+      WidgetbookUseCase(
+        name: 'Default',
+        builder: (context) => ActionStage(
+          width: ActionKnobs.width(context),
+          child: SearchQueryHost(
+            initialQuery: '',
+            builder: (context, controller) => KezinSearchHeader(
+              bar: KezinSearchBar(
+                placeholder: SearchKnobs.placeholder,
+                controller: controller,
+              ),
+              cancelLabel: SearchKnobs.longRows(context)
+                  ? SearchKnobs.longText
+                  : 'Cancel',
+              onCancel: () {},
+            ),
+          ),
+        ),
+      ),
     ],
   );
 }

@@ -101,6 +101,7 @@ export 'src/common/pickers/kezin_date_picker.dart';
 export 'src/common/pickers/kezin_date_range_picker.dart';
 export 'src/common/pickers/kezin_time_picker.dart';
 export 'src/common/search/kezin_search_bar.dart';
+export 'src/common/search/kezin_search_header.dart';
 export 'src/common/search/kezin_search_panel.dart';
 export 'src/common/search/kezin_search_quick_results.dart';
 export 'src/common/search/kezin_search_result.dart';

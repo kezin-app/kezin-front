@@ -67,7 +67,9 @@ void main() {
       );
     });
 
-    testWidgets('filled: 48 clear button with end padding 4', (tester) async {
+    testWidgets('filled: 48 clear button with end padding 4, same height', (
+      tester,
+    ) async {
       await pumpField(
         tester,
         KezinSearchBar(
@@ -79,7 +81,7 @@ void main() {
       final clear = tester.getRect(_clear);
       expect(clear.size, const Size.square(48));
       expect(bar.right - clear.right, 4);
-      expect(bar.height, 56);
+      expect(bar.height, 48, reason: 'as high as while empty');
       expect(
         clear.left - tester.getRect(find.byType(EditableText)).right,
         12,
@@ -177,7 +179,26 @@ void main() {
       expect(submitted, 'hike');
     });
 
-    testWidgets('focus shows the 2 dp Primary ring', (tester) async {
+    testWidgets('focus by touch shows no ring, also while typing', (
+      tester,
+    ) async {
+      await pumpField(tester, const KezinSearchBar(placeholder: _placeholder));
+      await tester.tap(_control);
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyA);
+      await tester.pump();
+      expect(_focusRing(tester), isNull);
+    });
+
+    testWidgets('focus by keyboard shows the 2 dp Primary ring', (
+      tester,
+    ) async {
+      FocusManager.instance.highlightStrategy =
+          FocusHighlightStrategy.alwaysTraditional;
+      addTearDown(
+        () => FocusManager.instance.highlightStrategy =
+            FocusHighlightStrategy.automatic,
+      );
       await pumpField(tester, const KezinSearchBar(placeholder: _placeholder));
       expect(_focusRing(tester), isNull);
       await tester.tap(_control);

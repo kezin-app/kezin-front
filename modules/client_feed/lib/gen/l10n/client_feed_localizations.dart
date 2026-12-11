@@ -644,11 +644,11 @@ abstract class ClientFeedLocalizations {
   /// **'Search events'**
   String get searchPlaceholder;
 
-  /// Accessible name of the Back button of the search screen.
+  /// Button beside the search field that closes the search screen.
   ///
   /// In en, this message translates to:
-  /// **'Back'**
-  String get searchBack;
+  /// **'Cancel'**
+  String get searchCancel;
 
   /// Header of the recent queries (S4 step 1).
   ///
@@ -662,17 +662,59 @@ abstract class ClientFeedLocalizations {
   /// **'Clear history'**
   String get searchClearHistory;
 
-  /// Title of the popular categories (S4 step 1).
+  /// Title of the frequent queries on the search panel (S4 step 1).
   ///
   /// In en, this message translates to:
-  /// **'Popular categories'**
-  String get searchPopularTitle;
+  /// **'Frequent searches'**
+  String get searchFrequentTitle;
 
-  /// Hint of the search screen with no history.
+  /// A frequent query: shown as a chip and searched as text, so it is a word that event titles use.
   ///
   /// In en, this message translates to:
-  /// **'Type at least 2 characters to search events by title or description.'**
-  String get searchHint;
+  /// **'Kok-Zhailau'**
+  String get searchFrequentKokZhailau;
+
+  /// A frequent query: shown as a chip and searched as text, so it is a word that event titles use.
+  ///
+  /// In en, this message translates to:
+  /// **'Medeu'**
+  String get searchFrequentMedeu;
+
+  /// A frequent query: shown as a chip and searched as text, so it is a word that event titles use.
+  ///
+  /// In en, this message translates to:
+  /// **'Hike'**
+  String get searchFrequentHike;
+
+  /// A frequent query: shown as a chip and searched as text, so it is a word that event titles use.
+  ///
+  /// In en, this message translates to:
+  /// **'Volleyball'**
+  String get searchFrequentVolleyball;
+
+  /// A frequent query: shown as a chip and searched as text, so it is a word that event titles use.
+  ///
+  /// In en, this message translates to:
+  /// **'Board games'**
+  String get searchFrequentBoardGames;
+
+  /// A frequent query: shown as a chip and searched as text, so it is a word that event titles use.
+  ///
+  /// In en, this message translates to:
+  /// **'Run'**
+  String get searchFrequentRun;
+
+  /// A frequent query: shown as a chip and searched as text, so it is a word that event titles use.
+  ///
+  /// In en, this message translates to:
+  /// **'Yoga'**
+  String get searchFrequentYoga;
+
+  /// A frequent query: shown as a chip and searched as text, so it is a word that event titles use.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get searchFrequentEnglish;
 
   /// Title when no event matches the query (BRQ-03 A4).
   ///

@@ -5,9 +5,12 @@ import 'package:design_system/src/foundation/tokens/kezin_state.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Figma frame `Search control` of `Shared/SearchBar`: the
-/// `Surface Container` pill (Corner/Full, at least 56 high), the
+/// `Surface Container` pill (Corner/Full, at least 48 high), the
 /// `Hover Layer` and the 2 dp `Primary` focus indicator, around the
 /// auto-layout content in [child].
+///
+/// The focus indicator shows only when the bar got the focus by keyboard or
+/// mouse; after a touch the cursor and the on-screen keyboard show it.
 ///
 /// The hover layer and the focus indicator are painted around the content
 /// and never change its layout. A tap on the padding focuses [focusNode];
@@ -37,6 +40,11 @@ class KezinSearchControl extends StatefulWidget {
 class _KezinSearchControlState extends State<KezinSearchControl> {
   bool _hovered = false;
 
+  /// The focus came by keyboard or mouse: decided when the bar gets it, so
+  /// typing after a tap does not bring the indicator up.
+  bool _ring = false;
+  bool _hadFocus = false;
+
   @override
   void initState() {
     super.initState();
@@ -58,7 +66,14 @@ class _KezinSearchControlState extends State<KezinSearchControl> {
     super.dispose();
   }
 
-  void _onFocus() => setState(() {});
+  void _onFocus() => setState(() {
+    final focused = widget.focusNode.hasFocus;
+    if (focused && _hadFocus) return;
+    _hadFocus = focused;
+    _ring =
+        focused &&
+        FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
+  });
 
   void _setHovered(bool hovered) {
     if (_hovered != hovered) setState(() => _hovered = hovered);
@@ -68,7 +83,7 @@ class _KezinSearchControlState extends State<KezinSearchControl> {
   Widget build(BuildContext context) {
     final colors = context.kezinColors;
     final enabled = widget.enabled;
-    final focused = enabled && widget.focusNode.hasFocus;
+    final ring = enabled && _ring;
 
     return TextFieldTapRegion(
       child: MouseRegion(
@@ -99,7 +114,7 @@ class _KezinSearchControlState extends State<KezinSearchControl> {
               ),
               child: DecoratedBox(
                 position: DecorationPosition.foreground,
-                decoration: focused
+                decoration: ring
                     ? ShapeDecoration(
                         shape: RoundedRectangleBorder(
                           borderRadius: KezinShape.radiusFull,

@@ -324,7 +324,7 @@ class ClientFeedLocalizationsKk extends ClientFeedLocalizations {
   String get searchPlaceholder => 'Кездесулерді іздеу';
 
   @override
-  String get searchBack => 'Артқа';
+  String get searchCancel => 'Бас тарту';
 
   @override
   String get searchRecentTitle => 'Соңғы сұраныстар';
@@ -333,11 +333,31 @@ class ClientFeedLocalizationsKk extends ClientFeedLocalizations {
   String get searchClearHistory => 'Тарихты тазалау';
 
   @override
-  String get searchPopularTitle => 'Танымал санаттар';
+  String get searchFrequentTitle => 'Жиі сұраныстар';
 
   @override
-  String get searchHint =>
-      'Кездесулерді атауы мен сипаттамасы бойынша іздеу үшін кемінде 2 таңба енгізіңіз.';
+  String get searchFrequentKokZhailau => 'Көк-Жайлау';
+
+  @override
+  String get searchFrequentMedeu => 'Медеу';
+
+  @override
+  String get searchFrequentHike => 'Жорық';
+
+  @override
+  String get searchFrequentVolleyball => 'Волейбол';
+
+  @override
+  String get searchFrequentBoardGames => 'Үстел ойындары';
+
+  @override
+  String get searchFrequentRun => 'Жүгіру';
+
+  @override
+  String get searchFrequentYoga => 'Йога';
+
+  @override
+  String get searchFrequentEnglish => 'Ағылшын';
 
   @override
   String get searchEmptyTitle => 'Ештеңе табылмады';

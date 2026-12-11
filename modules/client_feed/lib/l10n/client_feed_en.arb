@@ -409,9 +409,9 @@
   "@searchPlaceholder": {
     "description": "Placeholder of the search bar (BRQ-03 S4)."
   },
-  "searchBack": "Back",
-  "@searchBack": {
-    "description": "Accessible name of the Back button of the search screen."
+  "searchCancel": "Cancel",
+  "@searchCancel": {
+    "description": "Button beside the search field that closes the search screen."
   },
   "searchRecentTitle": "Recent searches",
   "@searchRecentTitle": {
@@ -421,13 +421,41 @@
   "@searchClearHistory": {
     "description": "Action that forgets all recent queries."
   },
-  "searchPopularTitle": "Popular categories",
-  "@searchPopularTitle": {
-    "description": "Title of the popular categories (S4 step 1)."
+  "searchFrequentTitle": "Frequent searches",
+  "@searchFrequentTitle": {
+    "description": "Title of the frequent queries on the search panel (S4 step 1)."
   },
-  "searchHint": "Type at least 2 characters to search events by title or description.",
-  "@searchHint": {
-    "description": "Hint of the search screen with no history."
+  "searchFrequentKokZhailau": "Kok-Zhailau",
+  "@searchFrequentKokZhailau": {
+    "description": "A frequent query: shown as a chip and searched as text, so it is a word that event titles use."
+  },
+  "searchFrequentMedeu": "Medeu",
+  "@searchFrequentMedeu": {
+    "description": "A frequent query: shown as a chip and searched as text, so it is a word that event titles use."
+  },
+  "searchFrequentHike": "Hike",
+  "@searchFrequentHike": {
+    "description": "A frequent query: shown as a chip and searched as text, so it is a word that event titles use."
+  },
+  "searchFrequentVolleyball": "Volleyball",
+  "@searchFrequentVolleyball": {
+    "description": "A frequent query: shown as a chip and searched as text, so it is a word that event titles use."
+  },
+  "searchFrequentBoardGames": "Board games",
+  "@searchFrequentBoardGames": {
+    "description": "A frequent query: shown as a chip and searched as text, so it is a word that event titles use."
+  },
+  "searchFrequentRun": "Run",
+  "@searchFrequentRun": {
+    "description": "A frequent query: shown as a chip and searched as text, so it is a word that event titles use."
+  },
+  "searchFrequentYoga": "Yoga",
+  "@searchFrequentYoga": {
+    "description": "A frequent query: shown as a chip and searched as text, so it is a word that event titles use."
+  },
+  "searchFrequentEnglish": "English",
+  "@searchFrequentEnglish": {
+    "description": "A frequent query: shown as a chip and searched as text, so it is a word that event titles use."
   },
   "searchEmptyTitle": "Nothing found",
   "@searchEmptyTitle": {
