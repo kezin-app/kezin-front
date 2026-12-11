@@ -3,10 +3,10 @@ import 'dart:async';
 import 'package:auto_route/auto_route.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
 import 'package:client_app/src/common/presentation/observers/bottom_nav_visibility_observer.dart';
-import 'package:client_app/src/common/presentation/widgets/chat_badge_sync.dart';
 import 'package:client_app/src/common/presentation/widgets/client_main_navigation_bar.dart';
-import 'package:client_app/src/common/presentation/widgets/notification_badge_sync.dart';
 import 'package:client_auth/client_auth.dart';
+import 'package:client_chats/client_chats.dart';
+import 'package:client_notifications/client_notifications.dart';
 import 'package:client_profile/client_profile.dart';
 import 'package:core/core.dart' show sl;
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -54,38 +54,47 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
             _bottomNavVisible.value = true;
             tabsRouter.setActiveIndex(ClientMainTab.feed.index);
           },
-          child: ChatBadgeSync(
-            child: NotificationBadgeSync(
-              child: _PendingTabOnSignIn(
-                tabsRouter: tabsRouter,
-                child: Scaffold(
-                  extendBody: true,
-                  body: MaintenanceBannerHost(
-                    child: AppUpdateBannerHost(child: child),
-                  ),
-                  bottomNavigationBar: ValueListenableBuilder<bool>(
-                    valueListenable: _bottomNavVisible,
-                    builder: (context, visible, child) => visible
-                        ? _MyEventsBadge(
-                            builder: (context, badge) => _NotificationsBadge(
-                              builder: (context, notificationsBadge) =>
-                                  ClientMainNavigationBar(
-                                    myEventsBadgeCount: badge,
-                                    notificationsBadgeCount: notificationsBadge,
-                                    selectedTab: ClientMainTab
-                                        .values[tabsRouter.activeIndex],
-                                    onTabSelected: (tab) {
-                                      if (tab.index == tabsRouter.activeIndex) {
-                                        _reselection.reselect();
-                                      } else {
-                                        tabsRouter.setActiveIndex(tab.index);
-                                      }
-                                    },
-                                    onCreate: () => _onCreate(context),
-                                  ),
-                            ),
-                          )
-                        : const SizedBox.shrink(),
+          // The id is the only thing the badges read of the user; they stay
+          // mounted, with everything below, when it changes.
+          child: BlocSelector<UserBloc, UserState, String?>(
+            selector: (state) => state.user?.id,
+            builder: (context, userId) => ChatBadgeSync(
+              userId: userId,
+              child: NotificationBadgeSync(
+                userId: userId,
+                child: _PendingTabOnSignIn(
+                  tabsRouter: tabsRouter,
+                  child: Scaffold(
+                    extendBody: true,
+                    body: MaintenanceBannerHost(
+                      child: AppUpdateBannerHost(child: child),
+                    ),
+                    bottomNavigationBar: ValueListenableBuilder<bool>(
+                      valueListenable: _bottomNavVisible,
+                      builder: (context, visible, child) => visible
+                          ? _MyEventsBadge(
+                              builder: (context, badge) => _NotificationsBadge(
+                                builder: (context, notificationsBadge) =>
+                                    ClientMainNavigationBar(
+                                      myEventsBadgeCount: badge,
+                                      notificationsBadgeCount:
+                                          notificationsBadge,
+                                      selectedTab: ClientMainTab
+                                          .values[tabsRouter.activeIndex],
+                                      onTabSelected: (tab) {
+                                        if (tab.index ==
+                                            tabsRouter.activeIndex) {
+                                          _reselection.reselect();
+                                        } else {
+                                          tabsRouter.setActiveIndex(tab.index);
+                                        }
+                                      },
+                                      onCreate: () => _onCreate(context),
+                                    ),
+                              ),
+                            )
+                          : const SizedBox.shrink(),
+                    ),
                   ),
                 ),
               ),
