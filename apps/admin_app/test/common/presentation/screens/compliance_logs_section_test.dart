@@ -68,12 +68,15 @@ void main() {
       path: '/home/compliance/action-log',
     );
     await tester.tap(find.widgetWithText(KezinButton, 'Filters'));
-    await tester.pump(const Duration(seconds: 1));
+    // The filters slide in over the page.
+    await ShellHarness.settle(tester);
     await tester.tap(find.text('Emergency admin only'));
     await tester.pump();
     await tester.tap(find.widgetWithText(KezinButton, 'Apply'));
     await tester.pump(const Duration(seconds: 1));
     await ShellHarness.settle(tester);
+    // Apply closes them, so the result is in view.
+    expect(find.text('Emergency admin only'), findsNothing);
     expect(find.text('Emergency admin'), findsWidgets);
     expect(find.text('Aigerim Admin'), findsNothing);
     expect(find.text('Marat Moderator'), findsNothing);

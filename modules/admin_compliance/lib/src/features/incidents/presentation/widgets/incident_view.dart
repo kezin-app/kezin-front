@@ -77,7 +77,8 @@ class IncidentView extends StatelessWidget {
                   ),
                 ],
               ),
-              IncidentDeadlineBanner(incident: incident),
+              if (IncidentDeadlineBanner.isShownFor(incident))
+                IncidentDeadlineBanner(incident: incident),
               IncidentFacts(incident: incident),
               IncidentWorkSections(incident: incident),
             ],
@@ -92,6 +93,11 @@ class IncidentView extends StatelessWidget {
 /// 75 % reached without the authority notified. Nothing when neither.
 class IncidentDeadlineBanner extends StatelessWidget {
   const IncidentDeadlineBanner({required this.incident, super.key});
+
+  /// Whether there is something to say, so the page leaves no empty gap.
+  static bool isShownFor(Incident incident) =>
+      incident.authorityNotifiedAt == null &&
+      (incident.summary.isAuthorityOverdue || incident.alerted75At != null);
 
   final Incident incident;
 
