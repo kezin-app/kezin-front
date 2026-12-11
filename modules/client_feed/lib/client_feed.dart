@@ -11,4 +11,4 @@ export 'src/common/location/presentation/blocs/near_you/near_you_bloc.dart';
 export 'src/common/popular_places/presentation/blocs/popular_places/popular_places_bloc.dart';
 export 'src/features/feed/presentation/blocs/feed/feed_bloc.dart';
 export 'src/features/feed/presentation/widgets/feed_view.dart';
-export 'src/features/onboarding/domain/usecases/should_show_onboarding_use_case.dart';
+export 'src/features/onboarding/presentation/helpers/onboarding_launcher.dart';

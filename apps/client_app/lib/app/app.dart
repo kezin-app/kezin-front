@@ -10,7 +10,6 @@ import 'package:client_app/src/common/presentation/navigation/app_account_deleti
 import 'package:client_app/src/common/presentation/navigation/auth_flow_routes.dart';
 import 'package:client_app/src/common/presentation/navigation/incoming_links.dart';
 import 'package:client_app/src/common/presentation/navigation/link_router.dart';
-import 'package:client_app/src/common/presentation/navigation/onboarding_launcher.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_actions.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_intent_coordinator.dart';
 import 'package:client_app/src/common/presentation/navigation/pending_tab_selection.dart';
@@ -212,9 +211,6 @@ class _AppState extends State<App> with WidgetsBindingObserver {
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => unawaited(
         OnboardingLauncher(
-          isDue: () async =>
-              (await sl<ShouldShowOnboardingUseCase>()(const NoParams()))
-                  .getOrElse(() => false),
           isGuest: () async => await settledUser(_userBloc) == null,
           open: () => unawaited(_appRouter.push(const OnboardingRoute())),
         ).run(),

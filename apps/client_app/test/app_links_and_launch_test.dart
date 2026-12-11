@@ -8,6 +8,7 @@ import 'package:core/core.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared/shared.dart';
 
 /// The platform hands the app a link while it runs (an app link or a
 /// universal link of the operating system).
@@ -259,9 +260,9 @@ void main() {
       expect(app.shows(OnboardingRoute.name), isFalse);
       expect(app.shows('FeedTabRoute'), isTrue);
       final due = await tester.runAsync(
-        () => sl<ShouldShowOnboardingUseCase>()(const NoParams()),
+        () => sl<GuestChoicesStore>().isOnboardingDone(),
       );
-      expect(due?.getOrElse(() => true), isFalse);
+      expect(due?.getOrElse(() => false), isTrue);
     });
 
     for (final viewer in [
