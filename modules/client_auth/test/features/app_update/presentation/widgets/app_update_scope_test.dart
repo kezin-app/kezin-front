@@ -1,4 +1,5 @@
 import 'package:client_auth/client_auth.dart';
+import 'package:core/core.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,19 +12,24 @@ void main() {
 
   late _MockAppUpdateBloc bloc;
 
-  setUp(() {
+  setUp(() async {
+    await sl.reset();
     bloc = _MockAppUpdateBloc();
     when(() => bloc.state).thenReturn(const AppUpdateState());
     when(() => bloc.stream).thenAnswer((_) => const Stream.empty());
     when(() => bloc.isClosed).thenReturn(false);
     when(() => bloc.add(any())).thenReturn(null);
     when(() => bloc.close()).thenAnswer((_) async {});
+    // The scope creates its bloc from the container.
+    sl.registerFactory<AppUpdateBloc>(() => bloc);
   });
 
+  tearDown(sl.reset);
+
   Future<void> pump(WidgetTester tester) => tester.pumpWidget(
-    Directionality(
+    const Directionality(
       textDirection: TextDirection.ltr,
-      child: AppUpdateScope(bloc: bloc, child: const SizedBox()),
+      child: AppUpdateScope(child: SizedBox()),
     ),
   );
 
@@ -80,7 +86,6 @@ void main() {
       Directionality(
         textDirection: TextDirection.ltr,
         child: AppUpdateScope(
-          bloc: bloc,
           child: Builder(
             builder: (context) {
               provided = context.read<AppUpdateBloc>();
@@ -94,5 +99,15 @@ void main() {
 
     expect(provided, same(bloc));
     verify(() => bloc.add(const AppUpdateEvent.started())).called(1);
+  });
+
+  testWidgets('the scope closes its bloc when removed', (tester) async {
+    await pump(tester);
+    await tester.pump();
+    verifyNever(() => bloc.close());
+
+    await tester.pumpWidget(const SizedBox());
+
+    verify(() => bloc.close()).called(1);
   });
 }

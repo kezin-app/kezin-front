@@ -46,7 +46,10 @@ class AccountStateCoordinator {
     factory.registerAccountStateHandler(handler);
   }
 
+  bool _disposed = false;
+
   void dispose() {
+    _disposed = true;
     unawaited(_noticeWait?.cancel());
     _noticeWait = null;
     final handler = _handler;
@@ -54,6 +57,7 @@ class AccountStateCoordinator {
   }
 
   void handle(AccountStateReport report) {
+    if (_disposed) return;
     switch (report) {
       case AccountRestrictionReport():
         _onRestriction(report);
