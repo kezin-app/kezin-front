@@ -28,7 +28,7 @@ Future<ClientAppHandle> _openProfileTab(WidgetTester tester) async {
 
 /// Everything a person sets up is behind the Settings action on the cover.
 Future<void> _openSettings(WidgetTester tester) async {
-  await tester.tap(find.bySemanticsLabel('Settings').first);
+  await tapVisible(tester, find.bySemanticsLabel('Settings').first);
   await settleApp(tester);
 }
 
